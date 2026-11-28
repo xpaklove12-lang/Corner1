@@ -652,7 +652,6 @@ namespace IntroCuttoon.EditorTools
             CuttoonTransformTween walk = AddTransformTween(street, citizen, 0f, 3.2f);
             TweenLocalPosition(walk, _citizenStart, _citizenEnd);
             SetCurve(walk, AnimationCurve.Linear(0f, 0f, 1f, 1f));
-            CreateLabel(street, streetSize, "1-1", "도시 거리", "비스듬히 내려다본 거리, 시민이 왼쪽에서 오른쪽으로 걷는다");
             panels.Add(FinishPanel(street));
 
             // 1-2 그림자: 같은 모양의 줌인용 세트를 1-1과 같은 위치와 각도에서 시야각만 좁혀 찍는다.
@@ -676,7 +675,6 @@ namespace IntroCuttoon.EditorTools
             // 운석이 부딪히기 전이라 1-2 칸 흔들림을 넣지 않는다.
             // 어두워지는 하늘을 먼저 느낀 흰 새 떼가 카메라 가까이를 지나 달아나고, 그 뒤 그림자가 들어온다.
             CreateBirdFlock(zoomSet, shadowCamera, zoomSet.TransformPoint(_citizenEnd), shadowPanel);
-            CreateLabel(shadowPanel, shadowSize, "1-2", "그림자", "같은 각도로 줌인, 놀란 흰 새 떼가 앞을 지나간 뒤 그림자가 점점 빨리 덮쳐 온다");
             panels.Add(FinishPanel(shadowPanel));
 
             // 1-3 올려다보기: 비스듬히 선 인물을 위에서 내려다보는 상반신 구도다. 카메라는 몸 정면 쪽에서 출발해 이 구도로 온다.
@@ -750,7 +748,6 @@ namespace IntroCuttoon.EditorTools
             SetBool(pin, "_follow", true);
             SetFloat(pin, "_gap", QUESTION_GAP);
             SetFloat(pin, "_heightRatio", QUESTION_HEIGHT_RATIO);
-            CreateLabel(lookUp, lookUpSize, "1-3", "올려다보기", "시민이 고개를 들어 오른쪽 위를 보고, 머리 옆에 ?가 뜬 뒤 카메라가 빠진다");
             panels.Add(FinishPanel(lookUp));
 
             return FinishPage(page, panels, 1f);
@@ -1521,7 +1518,6 @@ namespace IntroCuttoon.EditorTools
             CreateView(facePanel, faceCamera);
             // 호기심 어린 표정이 눈썹, 눈, 동공, 입 순서로 조금씩 겹치며 경악한 표정으로 바뀐다.
             AddFaceChange(facePanel, faceHead);
-            CreateLabel(facePanel, faceSize, "2-1", "시민의 얼굴", "위를 올려다본 얼굴 정면, 호기심 어린 표정이 점점 경악으로 바뀐다. 동공에 비친 운석이 점점 커진다");
             panels.Add(FinishPanel(facePanel));
 
             // 2-2 운석. 2-1의 시민이 길 양옆 건물 사이로 올려다본 하늘이다. 운석은 화면 가운데에 있다.
@@ -1602,7 +1598,6 @@ namespace IntroCuttoon.EditorTools
 
             // 효과음 글자는 싸 보여서 넣지 않는다.
             // 원인이 화면에 없는 2쪽 흔들림은 넣지 않는다.
-            CreateLabel(meteorPanel, meteorSize, "2-2", "운석", "시민이 올려다본 하늘, 흐릿하던 운석이 점점 빨라지며 하늘을 덮고, 달아오른 공기에 아래 구름이 뜯긴다");
             panels.Add(FinishPanel(meteorPanel));
 
             return FinishPage(page, panels, 0f);
@@ -2981,12 +2976,11 @@ namespace IntroCuttoon.EditorTools
             impact.GetComponent<Outline>().enabled = false;
             CuttoonFlash flashEffect = impact.gameObject.AddComponent<CuttoonFlash>();
             SetRef(flashEffect, "_overlay", flash);
-            CreateLabel(impact, new Vector2(PAGE_WIDTH, PAGE_HEIGHT), "3-1", "충돌", "화면이 하얗게 번쩍인 뒤 쪽 전체가 흰 종이가 된다");
             panels.Add(FinishPanel(impact));
 
             // 3-2 멸망과 출발
             // 3-2와 3-3 경계는 로켓이 날아가는 방향으로 기운다. 흰 종이 위에서도 칸이 보이게 검은 테두리를 두른다.
-            RectTransform departure = CreateShapedPanel(page, "3-2", _departureShape, Gray(0.06f), out Vector2 departureSize, out RectTransform departureClip, out Rect departureViewAnchors, out Rect departureLabelArea);
+            RectTransform departure = CreateShapedPanel(page, "3-2", _departureShape, Gray(0.06f), out Vector2 departureSize, out RectTransform departureClip, out Rect departureViewAnchors, out _);
             // 3D 지구와 로켓 세트를 칸 카메라로 찍어 보여 준다. 운석이 떨어진 한 점에서 불길과 충격파가 번지고, 지구에서 솟은 로켓이 거의 정면으로 다가온다.
             // 세트는 기울기 전 3-2 칸 비율로 배치해 시험판에서 고른 구도를 지키고, 카메라 그림만 기운 칸 크기로 찍는다.
             Vector2 launchFrame = new Vector2(0.7f * PAGE_WIDTH - GUTTER, 0.8f * PAGE_HEIGHT - GUTTER);
@@ -3015,12 +3009,10 @@ namespace IntroCuttoon.EditorTools
             SetFloat(flicker, "_duration", ROCKET_DURATION);
             SetFloat(flicker, "_frequency", FLAME_FLICKER_CYCLES / ROCKET_DURATION);
             SetFloat(flicker, "_amplitude", FLAME_FLICKER_AMPLITUDE);
-            CreateLabel(departure, departureLabelArea.size, "3-2", "멸망과 출발", "운석이 떨어진 자리에서 불길과 충격파가 번지고, 지구에서 솟은 로켓이 정면으로 다가온다");
-            departure.Find("Label").GetComponent<RectTransform>().anchoredPosition += departureLabelArea.position;
             panels.Add(FinishPanel(departure));
 
             // 3-3 뒤쫓는 충격파
-            RectTransform voyage = CreateShapedPanel(page, "3-3", _voyageShape, Gray(0.06f), out Vector2 voyageSize, out RectTransform voyageClip, out Rect voyageViewAnchors, out Rect voyageLabelArea);
+            RectTransform voyage = CreateShapedPanel(page, "3-3", _voyageShape, Gray(0.06f), out Vector2 voyageSize, out RectTransform voyageClip, out Rect voyageViewAnchors, out _);
             // 3D 세트를 옆 아래에서 비스듬히 올려다보는 칸 카메라로 찍는다. 로켓이 점점 빨리 달아나고, 충돌에서 퍼진 충격파와 파편이 뒤를 쫓다가 뒤처진다.
             Transform shockSet = BuildShockSet(out Transform shockRocket, out Transform shockRocketBody, out Transform shockFlameOuter, out Transform shockFlameCore, out Transform wave, out Transform[] debris, out Transform[] debrisSpins);
             Camera shockCamera = CreateSetCamera("Camera_3-3", shockSet, ShockCameraPosition(), new Vector3(0f, SHOCK_LOOK_START, 0f), SHOCK_FOV, Gray(0.06f), EnsureRenderTexture("3-3", voyageSize));
@@ -3068,8 +3060,6 @@ namespace IntroCuttoon.EditorTools
             CuttoonTransformTween pan = AddTransformTween(voyage, shockCamera.transform, 0f, SHOCK_PROGRESS_SECONDS);
             TweenLocalRotation(pan, lookFrom, lookTo);
             SetCurve(pan, AnimationCurve.Linear(0f, 0f, 1f, 1f));
-            CreateLabel(voyage, voyageLabelArea.size, "3-3", "뒤쫓는 충격파", "충돌에서 퍼진 충격파와 파편이 로켓 뒤를 쫓다가, 점점 빨라지는 로켓에게 뒤처진다");
-            voyage.Find("Label").GetComponent<RectTransform>().anchoredPosition += voyageLabelArea.position;
             panels.Add(FinishPanel(voyage));
 
             return FinishPage(page, panels, 0f);
@@ -3087,14 +3077,12 @@ namespace IntroCuttoon.EditorTools
             RectTransform window = CreatePanel(page, "4-1", 0f, 0.45f, 1f, 1f, Gray(0.06f), out Vector2 windowSize);
             // 주인공 시야로 유리 바로 앞에서 본 3D 지구를 칸 카메라로 찍는다. 구덩이에서 방사형으로 갈라진 조각이 벌어지며 흩어지고, 틈으로 외핵이 드러난다.
             CreateView(window, BuildShatterSet(window, windowSize));
-            CreateLabel(window, windowSize, "4-1", "창 너머 지구", "유리 너머 지구가 구덩이에서 방사형으로 갈라져 흩어지고, 틈으로 빛나는 외핵이 흘러나온다");
             panels.Add(FinishPanel(window));
 
             // 4-2 유리에 댄 손
             RectTransform handPanel = CreatePanel(page, "4-2", 0f, 0f, 0.62f, 0.45f, Gray(0.06f), out Vector2 handSize);
             // 4-1과 같은 주인공 시야로, 오른손이 아래에서 올라와 부서진 지구 옆 유리에 닿았다가 주먹을 쥐고 떠는 3D 세트를 칸 카메라로 찍는다.
             CreateView(handPanel, BuildHandSet(handPanel, handSize));
-            CreateLabel(handPanel, handSize, "4-2", "유리에 댄 손", "유리에 손바닥을 댔다가 손목이 꺾이며 주먹을 꽉 쥐고 떤다");
             panels.Add(FinishPanel(handPanel));
 
             // 4-3 주인공의 눈
@@ -3104,7 +3092,6 @@ namespace IntroCuttoon.EditorTools
             CreateFrameRing(heroEye, "Border", PANEL_BORDER, Gray(0.92f));
             // 눈물이 가득 고인 주인공의 왼쪽 눈을 귀 쪽으로 조금 비켜 찍는다. 동공에 부서진 지구가 비치고, 고인 눈물이 넘쳐 한 방울이 볼을 타고 흐른다.
             CreateView(heroEye, BuildHeroEyeSet(heroEye, heroEyeSize));
-            CreateLabel(heroEye, heroEyeSize, "4-3", "주인공의 눈", "고인 눈물이 넘쳐 흐르고, 동공에 부서진 지구");
             panels.Add(FinishPanel(heroEye));
 
             return FinishPage(page, panels, 0f);
@@ -3122,7 +3109,6 @@ namespace IntroCuttoon.EditorTools
             // 5-1 수면 캡슐. 서 있는 캡슐 하나를 정면에서 보고, 앞에 서 있던 주인공이 걸어 들어가 돌아선다.
             RectTransform podPanel = CreatePanelAt(page, "5-1", _podRect, Gray(0.06f), out Vector2 podSize);
             CreateView(podPanel, BuildPodSet(podPanel, podSize));
-            CreateLabel(podPanel, podSize, "5-1", "수면 캡슐", "캡슐 앞에 서 있던 주인공이 걸어 들어가 돌아선다");
             panels.Add(FinishPanel(podPanel));
 
             // 5-2 문이 닫힘. 캡슐 안 주인공 눈으로, 위가 붙은 유리문이 내려와 닫히고 잠기는 순간 아래 테두리가 그려진 뒤 김이 서린다.
@@ -3132,7 +3118,6 @@ namespace IntroCuttoon.EditorTools
             float lockTime = DOOR_CLOSE_DELAY + DOOR_CLOSE_DURATION;
             AddRoomHaze(roomPanel, roomSize, roomCamera, lockTime);
             AddLockLines(roomPanel, lockTime);
-            CreateLabel(roomPanel, roomSize, "5-2", "문이 닫힘", "캡슐 안에서 본 유리문이 위에서 내려와 닫히고, 유리 가장자리부터 김이 서린다");
             panels.Add(FinishPanel(roomPanel));
 
             // 5-3 눈을 감다. 주인공의 왼쪽 눈을 가로로 길게 보고, 눈꺼풀이 세 번에 걸쳐 내려온다. 끝나면 암전이 이어진다.
@@ -3144,7 +3129,6 @@ namespace IntroCuttoon.EditorTools
                 haze.color = new Color(1f, 1f, 1f, _sleepHazeAlphas[i]);
             }
 
-            CreateLabel(sleepPanel, sleepSize, "5-3", "눈을 감다", "옅은 김 너머 주인공의 눈이 세 번에 걸쳐 감기고, 암전");
             panels.Add(FinishPanel(sleepPanel));
 
             return FinishPage(page, panels, 0f);
@@ -3873,25 +3857,6 @@ namespace IntroCuttoon.EditorTools
             SetRef(cuttoonPanel, "_group", group);
             SetRefArray(cuttoonPanel, "_effects", panel.GetComponents<CuttoonEffect>());
             return cuttoonPanel;
-        }
-
-        /// <summary>
-        /// 칸 왼쪽 위에 어두운 상자를 두고 첫 줄에 칸 번호와 이름, 둘째 줄부터 내용을 적는다.
-        /// 상자 높이는 칸 너비 size.x와 내용 길이로 줄 수를 어림해 정한다.
-        /// </summary>
-        private static void CreateLabel(RectTransform panel, Vector2 size, string id, string title, string description)
-        {
-            float width = Mathf.Min(size.x - 20f, 620f);
-            int descriptionLines = Mathf.Max(1, Mathf.CeilToInt(description.Length * LABEL_FONT_SIZE / (width - 24f)));
-            float height = 20f + (1 + descriptionLines) * 30f;
-            Image box = CreateImage(panel, "Label", null, new Color(0f, 0f, 0f, 0.62f));
-            SetPoint(box.rectTransform, new Vector2(0f, 1f), new Vector2(width, height), new Vector2(0f, 1f));
-            box.rectTransform.anchoredPosition = new Vector2(10f, -10f);
-            Text text = CreateText(box.transform, "Text", "<b>" + id + "</b>  " + title + "\n" + description, LABEL_FONT_SIZE, Gray(0.92f), TextAnchor.UpperLeft);
-            SetAnchors(text.rectTransform, 0f, 0f, 1f, 1f);
-            text.rectTransform.offsetMin = new Vector2(12f, 8f);
-            text.rectTransform.offsetMax = new Vector2(-12f, -8f);
-            text.lineSpacing = 1.15f;
         }
 
         /// <summary>
