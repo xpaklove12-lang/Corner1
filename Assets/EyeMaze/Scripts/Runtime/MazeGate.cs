@@ -91,7 +91,7 @@ namespace EyeMaze
             _drawnKey = key;
 
             float d = _maze.SectorDeg;
-            Shapes.SetArc(_line, _maze.RingInner(_ring), _sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f, 6);
+            Shapes.SetPoints(_line, _maze.ArcPoints(_maze.RingInner(_ring), _sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f, 6), false);
             _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f);
             Color c = open ? _openColor : _lockedColor;
             // 문 색에 표시 투명도를 곱함

@@ -100,6 +100,8 @@ namespace EyeMaze
         [NonSerialized] private float _emotionTearLevel;
 
         public float Focus { get => _focus; set => _focus = value; }
+        public float ScleraWidth => _scleraWidth;
+        public float ScleraHeight => _scleraHeight;
 
         /// <summary>감정 표현의 눈꺼풀 닫힘 (0~1). 깜빡임과 함께 있으면 큰 쪽으로 그린다.</summary>
         public float EmotionClosed { get => _emotionClosed; set => _emotionClosed = Mathf.Clamp01(value); }
@@ -128,6 +130,17 @@ namespace EyeMaze
             // 깜빡임과 감정의 눈꺼풀 닫힘 중 큰 값으로 그림
             float y = _scleraHeight * 0.5f * _lens.Evaluate(Mathf.Clamp01(t)) * (1f - DrawnClosed);
             return new Vector3(x, y, 0f);
+        }
+
+        /// <summary>
+        /// 흰자 윤곽이 가로 위치 x에서 가운데 선으로부터 얼마나 높은지 계산한다. 눈꺼풀 닫힘은 보지 않는다.
+        /// x(눈 기준 로컬)와 흰자 크기를 사용하며, 흰자 밖이면 0을 반환한다.
+        /// </summary>
+        public float EdgeHalfHeight(float x)
+        {
+            float t = x / _scleraWidth + 0.5f;
+            if (t <= 0f || t >= 1f) return 0f;
+            return _scleraHeight * 0.5f * _lens.Evaluate(t);
         }
 
         void OnEnable() { _drawnKey = int.MinValue; }

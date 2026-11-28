@@ -41,7 +41,7 @@ namespace EyeMaze
         public int Ring => Maze != null ? Maze.RingAt(_radius) : 0;
         /// <summary>현재 칸 (화면 기준)</summary>
         public int Sector => Maze != null ? Maze.SectorAt(_angle) : 0;
-        public Vector3 LocalPos => Shapes.Polar(_radius, _angle);
+        public Vector3 LocalPos => Maze != null ? Maze.ToDisplay(_radius, _angle) : Shapes.Polar(_radius, _angle);
 
         private IrisMaze Maze => _maze != null ? _maze : (_maze = GetComponentInParent<IrisMaze>());
 
@@ -67,9 +67,7 @@ namespace EyeMaze
             // 씬 뷰에서 사용자가 직접 끌어 옮겼으면 그 위치를 받아들인다.
             if (_applied && (transform.localPosition - _appliedPos).sqrMagnitude > 1e-6f)
             {
-                Vector3 p = transform.localPosition;
-                _radius = new Vector2(p.x, p.y).magnitude;
-                _angle = Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg;
+                Maze.FromDisplay(transform.localPosition, out _radius, out _angle);
             }
             Apply();
 
@@ -92,7 +90,7 @@ namespace EyeMaze
             _radius = Mathf.Clamp(_radius, 0f, Maze.OuterRadius); // 0은 동공 한가운데(심연)다.
             _angle = Mathf.Repeat(_angle, 360f);
             // 표시 위치에만 깜빡임 회전 각도를 더함
-            Vector3 pos = Shapes.Polar(_radius, _angle + _blinkVisualDeg);
+            Vector3 pos = Maze.ToDisplay(_radius, _angle + _blinkVisualDeg);
             if (transform.localPosition != pos) transform.localPosition = pos;
             _appliedPos = pos;
             _applied = true;

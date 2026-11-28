@@ -17,6 +17,9 @@ namespace EyeMaze
     [ExecuteAlways]
     public class IrisMaze : MonoBehaviour
     {
+        private const int SHAPE_SAMPLES = 360;
+        private const int SHAPE_SEARCH_STEPS = 20;
+
         [Header("모양")]
         [SerializeField, FormerlySerializedAs("rings"), Range(2, 12)] private int _rings = 6;
         [SerializeField, FormerlySerializedAs("sectors"), Range(6, 32)] private int _sectors = 16;
@@ -42,8 +45,17 @@ namespace EyeMaze
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("person")] private Person _person;
 
+        [Header("흰자 모양")]
+        [Tooltip("연결하면 그릴 때 고리를 이 흰자 가장자리까지 늘린다. 비우면 둥근 미로다. 판정은 둥근 미로 좌표 그대로다")]
+        [SerializeField] private EyeVisual _shapeEye;
+        [Tooltip("흰자 가장자리 거리 중 미로 바깥이 닿는 비율")]
+        [SerializeField, Range(0.5f, 1f)] private float _shapeFill = 0.95f;
+
         // 층 문을 여는 플래그 목록. 0번이 1층으로 들어가는 문이다.
         [NonSerialized] private readonly List<string> _gateFlags = new List<string>();
+        // 1도마다 미로 바깥이 화면에 닿는 반지름. 흰자 크기가 바뀌면 다시 계산한다.
+        [NonSerialized] private float[] _shapeEdge;
+        [NonSerialized] private int _shapeEdgeKey = int.MinValue;
 
         public int Rings => _rings;
         public int Sectors => _sectors;
@@ -59,7 +71,9 @@ namespace EyeMaze
         public float FocusAlpha => Mathf.Lerp(0.12f, 1f, _focus * _focus);
         public Color WallColor => new Color(_wallColorBase.r, _wallColorBase.g, _wallColorBase.b, _wallColorBase.a * _wallAlpha * FocusAlpha);
         public float WallWidthNow => _wallWidth * (1f + (1f - _focus) * 3f);
-        public int GeometryKey => HashCode.Combine(_rings, _sectors, _ringsPerLayer, _outerRadius, _innerRadius);
+        public int GeometryKey => HashCode.Combine(_rings, _sectors, _ringsPerLayer, _outerRadius, _innerRadius, ShapeKey);
+        public bool IsShaped => _shapeEye != null;
+        private int ShapeKey => _shapeEye != null ? HashCode.Combine(_shapeEye.ScleraWidth, _shapeEye.ScleraHeight, _shapeFill) : 0;
 
         public float RingWidth => (_outerRadius - _innerRadius) / _rings;
         public float SectorDeg => 360f / _sectors;
@@ -120,7 +134,86 @@ namespace EyeMaze
         /// 칸 한가운데의 로컬 좌표를 계산한다.
         /// ring, sector를 사용하며, 미로 기준 로컬 좌표를 반환한다.
         /// </summary>
-        public Vector3 CellLocal(int ring, int sector) => Shapes.Polar(RingMid(ring), (sector + 0.5f) * SectorDeg);
+        public Vector3 CellLocal(int ring, int sector) => ToDisplay(RingMid(ring), (sector + 0.5f) * SectorDeg);
+
+        /// <summary>
+        /// 방향 deg에서 미로 바깥이 화면에 닿는 반지름을 계산한다. 둥근 미로면 바깥 반지름 그대로다.
+        /// deg와 흰자 가장자리 표를 사용하며, 반지름을 반환한다.
+        /// </summary>
+        public float DisplayOuter(float deg)
+        {
+            if (_shapeEye == null) return _outerRadius;
+            EnsureShapeEdge();
+            float t = Mathf.Repeat(deg, 360f) * SHAPE_SAMPLES / 360f;
+            int i = Mathf.FloorToInt(t) % SHAPE_SAMPLES;
+            return Mathf.Lerp(_shapeEdge[i], _shapeEdge[(i + 1) % SHAPE_SAMPLES], t - Mathf.Floor(t));
+        }
+
+        /// <summary>
+        /// 방향 deg에서 안쪽 반지름 바깥 부분이 화면에서 몇 배로 늘어나는지 계산한다. 둥근 미로면 1이다.
+        /// deg를 사용하며, 늘어난 비율을 반환한다.
+        /// </summary>
+        public float Stretch(float deg) => (DisplayOuter(deg) - _innerRadius) / (_outerRadius - _innerRadius);
+
+        /// <summary>
+        /// 둥근 미로 좌표(반지름, 각도)를 화면에 그릴 로컬 좌표로 바꾼다. 흰자 모양이면 안쪽 반지름 바깥을 흰자 가장자리까지 늘린다.
+        /// r, deg를 사용하며, 미로 기준 로컬 좌표를 반환한다.
+        /// </summary>
+        public Vector3 ToDisplay(float r, float deg)
+        {
+            if (_shapeEye == null || r <= _innerRadius) return Shapes.Polar(r, deg);
+            return Shapes.Polar(_innerRadius + (r - _innerRadius) * Stretch(deg), deg);
+        }
+
+        /// <summary>
+        /// 화면 로컬 좌표를 둥근 미로 좌표(반지름, 각도)로 되돌린다. ToDisplay의 반대다.
+        /// local을 사용하며, r과 deg를 돌려준다.
+        /// </summary>
+        public void FromDisplay(Vector3 local, out float r, out float deg)
+        {
+            deg = Mathf.Atan2(local.y, local.x) * Mathf.Rad2Deg;
+            float d = new Vector2(local.x, local.y).magnitude;
+            r = _shapeEye == null || d <= _innerRadius ? d : _innerRadius + (d - _innerRadius) / Stretch(deg);
+        }
+
+        /// <summary>
+        /// 둥근 미로 좌표의 원호를 화면에 그릴 점 목록으로 만든다.
+        /// r, a0, a1(도), seg(분할 수)를 사용하며, 점 배열을 반환한다.
+        /// </summary>
+        public Vector3[] ArcPoints(float r, float a0, float a1, int seg)
+        {
+            var points = new Vector3[seg + 1];
+            for (int i = 0; i <= seg; i++) points[i] = ToDisplay(r, Mathf.Lerp(a0, a1, i / (float)seg));
+            return points;
+        }
+
+        /// <summary>
+        /// 1도마다 미로 바깥이 닿을 흰자 가장자리 거리를 이분 탐색으로 구해 표에 둔다. 흰자 크기나 채움 비율이 바뀌었을 때만 다시 구한다.
+        /// _shapeEye의 흰자 윤곽, _shapeFill, _innerRadius를 사용하며, _shapeEdge와 _shapeEdgeKey를 바꾼다.
+        /// </summary>
+        private void EnsureShapeEdge()
+        {
+            int key = ShapeKey;
+            if (_shapeEdge != null && key == _shapeEdgeKey) return;
+            _shapeEdgeKey = key;
+            if (_shapeEdge == null) _shapeEdge = new float[SHAPE_SAMPLES];
+            float max = _shapeEye.ScleraWidth * 0.5f;
+            for (int i = 0; i < SHAPE_SAMPLES; i++)
+            {
+                Vector3 dir = Shapes.Polar(1f, i * 360f / SHAPE_SAMPLES);
+                float lo = 0f;
+                float hi = max;
+                for (int step = 0; step < SHAPE_SEARCH_STEPS; step++)
+                {
+                    float mid = (lo + hi) * 0.5f;
+                    bool inside = Mathf.Abs(dir.y * mid) <= _shapeEye.EdgeHalfHeight(dir.x * mid);
+                    if (inside) lo = mid;
+                    else hi = mid;
+                }
+                // 미로 바깥이 안쪽 반지름보다 안으로 들어가지 않게 한다.
+                _shapeEdge[i] = Mathf.Max(_innerRadius + 0.05f, lo * _shapeFill);
+            }
+        }
 
         /// <summary>
         /// 반지름이 몇 번째 고리에 있는지 계산한다.

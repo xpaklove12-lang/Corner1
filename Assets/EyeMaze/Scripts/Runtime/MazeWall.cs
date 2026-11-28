@@ -58,11 +58,11 @@ namespace EyeMaze
 
             float d = _maze.SectorDeg;
             if (_kind == Kind.Arc)
-                Shapes.SetArc(_line, _maze.RingInner(_ring), _sector * d, (_sector + 1) * d, 6);
+                Shapes.SetPoints(_line, _maze.ArcPoints(_maze.RingInner(_ring), _sector * d, (_sector + 1) * d, 6), false);
             else
             {
                 float a = (_sector + 1) * d;
-                Shapes.SetPoints(_line, new[] { Shapes.Polar(_maze.RingOuter(_ring), a), Shapes.Polar(_maze.RingInner(_ring), a) }, false);
+                Shapes.SetPoints(_line, new[] { _maze.ToDisplay(_maze.RingOuter(_ring), a), _maze.ToDisplay(_maze.RingInner(_ring), a) }, false);
             }
             _line.widthMultiplier = _maze.WallWidthNow;
             // 벽 색에 표시 투명도를 곱함
