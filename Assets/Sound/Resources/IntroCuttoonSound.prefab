@@ -237,7 +237,7 @@ MonoBehaviour:
           Data3: -1354818380
           Data4: 1639975032
         Path: event:/SFX/Intro/ShipDepart
-      _delay: 0.4
+      _delay: 0.3
       _duration: 0
       _parameter: 
       _from: 0
@@ -257,6 +257,21 @@ MonoBehaviour:
         Path: event:/AMB/Intro/ShipEngine
       _delay: 0
       _duration: 0.45
+      _parameter: 
+      _from: 0
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: 963681864
+          Data2: 1298592967
+          Data3: 252354978
+          Data4: -190232650
+        Path: event:/SFX/Intro/Shockwave
+      _delay: 0
+      _duration: 0
       _parameter: 
       _from: 0
       _to: 1
@@ -310,18 +325,48 @@ MonoBehaviour:
       _to: 1
       _easeIn: 0
       _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: -1922391788
+          Data2: 1223623753
+          Data3: -2110281856
+          Data4: -499718945
+        Path: event:/SFX/Intro/EarthShatter
+      _delay: 0.95
+      _duration: 0
+      _parameter: 
+      _from: 0
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
   - _page: 4
     _panel: 2
     _cues:
     - _kind: 0
       _event:
         Guid:
-          Data1: 1127046545
-          Data2: 1287742884
-          Data3: -492187745
-          Data4: -1476371566
-        Path: event:/SFX/Intro/CrowdWeep
-      _delay: 0.4
+          Data1: 1856351407
+          Data2: 1261299447
+          Data3: -2081081427
+          Data4: 1998147525
+        Path: event:/SFX/Intro/FistClench
+      _delay: 3.2
+      _duration: 0
+      _parameter: 
+      _from: 0
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: 173050423
+          Data2: 1218574696
+          Data3: -1990498374
+          Data4: 484255923
+        Path: event:/SFX/Intro/HandOnGlass
+      _delay: 1.9
       _duration: 0
       _parameter: 
       _from: 0
@@ -334,12 +379,12 @@ MonoBehaviour:
     - _kind: 0
       _event:
         Guid:
-          Data1: 1564087819
-          Data2: 1233058153
-          Data3: -1232504406
-          Data4: 1910171585
-        Path: event:/SFX/Intro/Breath
-      _delay: 0.5
+          Data1: -457876426
+          Data2: 1175537902
+          Data3: -382277979
+          Data4: -1808006481
+        Path: event:/SFX/Intro/TearBreath
+      _delay: 0.85
       _duration: 0
       _parameter: 
       _from: 0
@@ -379,6 +424,21 @@ MonoBehaviour:
       _to: 1
       _easeIn: 0
       _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: 188226425
+          Data2: 1190246699
+          Data3: -631774557
+          Data4: 536565093
+        Path: event:/SFX/Intro/Footsteps
+      _delay: 0
+      _duration: 0
+      _parameter: 
+      _from: 0
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
   - _page: 5
     _panel: 2
     _cues:
@@ -400,12 +460,27 @@ MonoBehaviour:
     - _kind: 0
       _event:
         Guid:
-          Data1: 158397410
-          Data2: 1288617682
-          Data3: 515158457
-          Data4: 1418329142
-        Path: event:/SFX/Intro/Frost
-      _delay: 1.7
+          Data1: 161441730
+          Data2: 1088942865
+          Data3: 1536050866
+          Data4: -2067663990
+        Path: event:/SFX/Intro/CapsuleSystem
+      _delay: 2.5
+      _duration: 0
+      _parameter: 
+      _from: 0
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: -1954793393
+          Data2: 1139016999
+          Data3: 1966459553
+          Data4: 1675388856
+        Path: event:/SFX/Intro/Mist
+      _delay: 2.5
       _duration: 0
       _parameter: 
       _from: 0
@@ -457,6 +532,21 @@ MonoBehaviour:
       _duration: 0.3
       _parameter: Fade
       _from: 0.6666667
+      _to: 1
+      _easeIn: 0
+      _keepOnSkip: 0
+    - _kind: 0
+      _event:
+        Guid:
+          Data1: 255415201
+          Data2: 1108690879
+          Data3: -754243668
+          Data4: 1597334360
+        Path: event:/SFX/Intro/SleepBreath
+      _delay: 0
+      _duration: 0
+      _parameter: 
+      _from: 0
       _to: 1
       _easeIn: 0
       _keepOnSkip: 0
