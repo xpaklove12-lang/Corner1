@@ -299,6 +299,55 @@ namespace IntroCuttoon.EditorTools
         private const int TEAR_TRAIL_SEGMENTS = 8;
         private const float TEAR_TRAIL_WIDTH = 0.0055f;
         private const float TEAR_TRAIL_LIFT = 0.004f;
+        // 2-2는 열린 뒤 달아오른 공기 띠가 칸 위아래에 닿을 즈음 테두리가 화면 끝까지 펼쳐진다.
+        private const float FRAME_EXPAND_DELAY = 2.45f;
+        private const float FRAME_EXPAND_DURATION = 0.4f;
+        // 3쪽 기운 칸을 자르는 다각형 그림의 크기(픽셀)다. 가장자리는 1픽셀 폭으로 부드럽게 칠한다.
+        private const int PANEL_MASK_SIZE = 1024;
+        // 3쪽 흰 종이 위 칸과 4-3 얹힌 칸이 두르는 흰 선과 그 바깥 검은 테두리의 두께(픽셀)다.
+        private const float PANEL_BORDER = 3f;
+        private const float PANEL_RIM = 12f;
+        // 5쪽 칸 카메라는 사람 키 높이의 세트를 가까이서 찍는다.
+        private const float SLEEP_NEAR = 0.03f;
+        private const float SLEEP_FAR = 60f;
+        // 5-1 캡슐 정면 카메라와 5-2 캡슐 안 카메라, 5-3 띠 칸 눈 카메라의 시야각이다.
+        private const float POD_FOV = 38f;
+        private const float ROOM_FOV = 56f;
+        private const float SLEEP_EYE_FOV = 25f;
+        // 캡슐 문은 맨 위가 붙어 있고, 열렸을 때 아랫부분이 앞쪽 위로 이 각도(도)만큼 들려 있다.
+        private const float POD_DOOR_OPEN_ANGLE = 100f;
+        private const float POD_DOOR_HEIGHT = 2.25f;
+        // 5-2 문은 열린 뒤 DOOR_CLOSE_DELAY초에 출발해 DOOR_CLOSE_DURATION초 동안 닫힌다. 잠기는 순간 아래 테두리가 그려지고 김이 서리기 시작한다.
+        private const float DOOR_CLOSE_DELAY = 0.3f;
+        private const float DOOR_CLOSE_DURATION = 2.2f;
+        private const float LOCK_LINE_LEAD = 0.15f;
+        private const float LOCK_LINE_DURATION = 0.2f;
+        // 김은 네 겹이 HAZE_LAYER_GAP초 간격으로 HAZE_LAYER_DURATION초씩 짙어지고, 흐림은 잠긴 뒤 BLUR_LAG초부터 BLUR_DURATION초 동안 짙어진다.
+        private const float HAZE_LAYER_GAP = 0.6f;
+        private const float HAZE_LAYER_DURATION = 1.2f;
+        private const float BLUR_LAG = 0.3f;
+        private const float BLUR_DURATION = 2.7f;
+        private const float BLUR_ALPHA = 0.75f;
+        private const int BLUR_DIVISOR = 12;
+        // 5-3 눈꺼풀은 칸이 열린 뒤 EYELID_FIRST초부터 EYELID_GAP초 간격으로 세 번 EYELID_DURATION초씩 내려온다.
+        private const float EYELID_FIRST = 0.6f;
+        private const float EYELID_GAP = 0.9f;
+        private const float EYELID_DURATION = 0.35f;
+        // 5-1 주인공은 열린 뒤 HERO_WALK_DELAY초에 걷기 시작해 캡슐로 들어가며 받침에 올라서고, 돌아선 뒤 한 걸음 물러난다.
+        // 걷는 동안 HERO_WALK_STEPS번 디딘다. 디딜 때마다 몸이 HERO_BOB만큼 오르내리고 팔이 HERO_ARM_SWING도씩 흔들린다.
+        private const float HERO_WALK_DELAY = 0.6f;
+        private const float HERO_WALK_DURATION = 0.9f;
+        private const float HERO_STEP_UP_DELAY = 0.8f;
+        private const float HERO_STEP_UP_DURATION = 0.4f;
+        private const float HERO_TURN_DELAY = 1.6f;
+        private const float HERO_TURN_DURATION = 0.6f;
+        private const float HERO_STEP_BACK_DELAY = 2.25f;
+        private const float HERO_STEP_BACK_DURATION = 0.5f;
+        private const int HERO_WALK_STEPS = 3;
+        private const float HERO_BOB = 0.02f;
+        private const float HERO_ARM_SWING = 15f;
+        // 곡선을 함수에서 뽑을 때 쓰는 키 개수다.
+        private const int SAMPLED_CURVE_KEYS = 24;
 
         private static readonly Color _fireColor = new Color(0.58f, 0.24f, 0.2f, 1f);
 
@@ -443,6 +492,41 @@ namespace IntroCuttoon.EditorTools
         private static readonly Color _tearTrailColor = new Color(0.85f, 0.92f, 1f, 0.28f);
         private static readonly Color _tearSparkColor = new Color(1f, 1f, 1f, 0.95f);
         private static readonly Vector3 _tearDropSize = new Vector3(0.028f, 0.033f, 0.02f);
+        // 3쪽 기운 칸의 안쪽(칸 화면이 보이는 곳) 다각형이다. 쪽 픽셀, 왼쪽 아래 기준이고 반시계 방향이다. 경계는 로켓이 날아가는 방향으로 기운다.
+        private static readonly Vector2[] _departureShape = { new Vector2(54f, 47f), new Vector2(1094f, 47f), new Vector2(1274f, 846f), new Vector2(54f, 846f) };
+        private static readonly Vector2[] _voyageShape = { new Vector2(1124f, 47f), new Vector2(1746f, 47f), new Vector2(1746f, 846f), new Vector2(1304f, 846f) };
+        // 4-3 얹힌 칸과 5쪽 칸 자리다. 쪽 픽셀, 왼쪽 아래 기준 (x, y, 너비, 높이)이다.
+        private static readonly Rect _heroEyeRect = new Rect(1029f, 150f, 759f, 459f);
+        private static readonly Rect _podRect = new Rect(12f, 12f, 588f, 916f);
+        private static readonly Rect _roomRect = new Rect(624f, 400f, 1164f, 528f);
+        private static readonly Rect _sleepEyeRect = new Rect(624f, 12f, 1164f, 364f);
+        // 5쪽 세트 자리다. 서로와 4쪽 세트의 카메라 원평면보다 멀리 둔다.
+        private static readonly Vector3 _podSetPosition = new Vector3(18000f, 0f, 0f);
+        private static readonly Vector3 _roomSetPosition = new Vector3(20000f, 0f, 0f);
+        private static readonly Vector3 _sleepEyeSetPosition = new Vector3(22000f, 0f, 0f);
+        // 5-1 카메라 자리와 보는 곳, 주인공이 서 있다 들어가 돌아서서 뒤로 물러나는 자리(세트 기준)다.
+        private static readonly Vector3 _podCameraPosition = new Vector3(0f, 1.3f, -4.4f);
+        private static readonly Vector3 _podCameraTarget = new Vector3(0f, 1.2f, 0.6f);
+        private static readonly Vector3 _heroStandPosition = new Vector3(0f, 0f, -0.65f);
+        private static readonly Vector3 _heroInsidePosition = new Vector3(0f, 0f, 0.42f);
+        private static readonly Vector3 _heroStepBack = new Vector3(0f, 0f, 0.18f);
+        private static readonly Vector3 _heroStepUp = new Vector3(0f, 0.15f, 0f);
+        // 5-2 카메라는 캡슐 안 주인공 눈높이에서 수면실 맞은편 벽을 본다.
+        private static readonly Vector3 _roomCameraPosition = new Vector3(0f, 1.72f, 0.55f);
+        private static readonly Vector3 _roomCameraTarget = new Vector3(0f, 1.6f, -5f);
+        // 수면실 조명 빛과 캡슐 문 유리 위쪽 경첩 자리(5-1은 캡슐 기준, 5-2는 세트 기준)다.
+        private static readonly Color _sleepLightColor = new Color(0.85f, 0.85f, 0.82f, 1f);
+        private static readonly Vector3 _podDoorHinge = new Vector3(0f, 2.4f, 0.2f);
+        private static readonly Vector3 _roomDoorHinge = new Vector3(0f, 2.4f, -0.22f);
+        // 5-2 김 네 겹이 덮기 시작하는 자리(가운데 0, 모서리 1)와 끝 투명도, 5-3 옅은 김 두 겹의 자리와 투명도다.
+        private static readonly float[] _roomHazeStarts = { 0.56f, 0.40f, 0.24f, 0.06f };
+        private static readonly float[] _roomHazeAlphas = { 0.34f, 0.28f, 0.22f, 0.16f };
+        private static readonly float[] _sleepHazeStarts = { 0.5f, 0.3f };
+        private static readonly float[] _sleepHazeAlphas = { 0.28f, 0.12f };
+        // 5-3 눈꺼풀의 처음 자리와 크기, 세 번 내려오는 거리(눈 기준)다.
+        private static readonly Vector3 _eyelidPosition = new Vector3(0f, 0.25f, -0.085f);
+        private static readonly Vector3 _eyelidSize = new Vector3(0.36f, 0.26f, 0.07f);
+        private static readonly float[] _eyelidDrops = { 0.09f, 0.08f, 0.075f };
 
         private static Sprite _circle;
         private static Sprite _triangle;
@@ -1240,18 +1324,30 @@ namespace IntroCuttoon.EditorTools
 
         /// <summary>
         /// 칸 id용 RenderTexture 애셋을 RENDER_TEXTURE_FOLDER에서 찾아 돌려준다. 없으면 칸 크기 size로 만든다.
+        /// 있는데 크기가 size와 다르면 크기를 size로 바꾼다.
         /// </summary>
         private static RenderTexture EnsureRenderTexture(string id, Vector2 size)
         {
             EnsureFolder(RENDER_TEXTURE_FOLDER);
             string path = RENDER_TEXTURE_FOLDER + "/RT_" + id + ".renderTexture";
             RenderTexture texture = AssetDatabase.LoadAssetAtPath<RenderTexture>(path);
+            int width = Mathf.RoundToInt(size.x);
+            int height = Mathf.RoundToInt(size.y);
             if (texture != null)
             {
+                // 칸 크기가 바뀐 칸은 씬을 만들 때 그림 크기도 맞춘다.
+                if (texture.width != width || texture.height != height)
+                {
+                    texture.Release();
+                    texture.width = width;
+                    texture.height = height;
+                    EditorUtility.SetDirty(texture);
+                }
+
                 return texture;
             }
 
-            texture = new RenderTexture(Mathf.RoundToInt(size.x), Mathf.RoundToInt(size.y), 24);
+            texture = new RenderTexture(width, height, 24);
             texture.antiAliasing = 4;
             texture.name = "RT_" + id;
             AssetDatabase.CreateAsset(texture, path);
@@ -1430,13 +1526,28 @@ namespace IntroCuttoon.EditorTools
 
             // 2-2 운석. 2-1의 시민이 길 양옆 건물 사이로 올려다본 하늘이다. 운석은 화면 가운데에 있다.
             RectTransform meteorPanel = CreatePanel(page, "2-2", 0.24f, 0f, 1f, 1f, Gray(0.16f), out Vector2 meteorSize);
+            // 2-2는 끝에 화면 끝까지 펼쳐지므로 2-1 뒤에 깐다. 칸 카메라는 화면 전체를 찍는다.
+            meteorPanel.SetAsFirstSibling();
+            Rect fill = Rect.MinMaxRect(-pagesRoot.offsetMin.x, -pagesRoot.offsetMin.y, PAGE_WIDTH - pagesRoot.offsetMax.x, PAGE_HEIGHT - pagesRoot.offsetMax.y);
             Vector3 eye = new Vector3(0f, POV_EYE_HEIGHT, 0f);
             Quaternion look = Quaternion.Euler(-POV_PITCH, POV_YAW, 0f);
             Vector3 forward = look * Vector3.forward;
-            Camera povCamera = CreateSetCamera("Camera_2-2", povSet, eye, eye + forward * 10f, POV_FOV, Gray(SKY_GRAY), EnsureRenderTexture("2-2", meteorSize));
+            Camera povCamera = CreateSetCamera("Camera_2-2", povSet, eye, eye + forward * 10f, POV_FOV, Gray(SKY_GRAY), EnsureRenderTexture("2-2", fill.size));
             // 처음 거리의 운석과 그 뒤의 구름까지 그린다.
             povCamera.farClipPlane = POV_FAR;
-            CreateView(meteorPanel, povCamera);
+            RawImage meteorView = CreateView(meteorPanel, povCamera);
+            // 칸 화면은 화면 크기로 칸 뒤에 고정되고, 칸 테두리가 창처럼 넓어지며 더 보여 준다. 편집 화면에서도 처음 모습이 보이게 자리를 넣어 둔다.
+            Vector2 meteorCenter = new Vector2(0.24f * PAGE_WIDTH + PAGE_WIDTH, PAGE_HEIGHT) * 0.5f;
+            SetPoint(meteorView.rectTransform, new Vector2(0.5f, 0.5f), fill.size);
+            meteorView.rectTransform.anchoredPosition = fill.center - meteorCenter;
+            CuttoonFrameExpand expand = meteorPanel.gameObject.AddComponent<CuttoonFrameExpand>();
+            SetRef(expand, "_panel", meteorPanel);
+            SetRef(expand, "_view", meteorView.rectTransform);
+            SetRef(expand, "_camera", povCamera);
+            SetRef(expand, "_fillArea", pagesRoot.parent);
+            SetFloat(expand, "_delay", FRAME_EXPAND_DELAY);
+            SetFloat(expand, "_duration", FRAME_EXPAND_DURATION);
+            SetCurve(expand, EaseOutCurve());
 
             // 운석은 크기 그대로 시선 방향으로 다가온다. 거의 멈춘 듯 묵직하게 떠나 점점 빨라지고, 끝에는 칸 위아래를 넘치게 차서 하늘을 닫는다.
             CuttoonTransformTween approach = AddTransformTween(meteorPanel, povMeteor, POV_APPROACH_DELAY, POV_APPROACH_DURATION);
@@ -2863,19 +2974,27 @@ namespace IntroCuttoon.EditorTools
             List<CuttoonPanel> panels = new List<CuttoonPanel>();
 
             // 3-1 충돌
-            RectTransform impact = CreatePanel(page, "3-1", 0f, 0.8f, 1f, 1f, Gray(0.92f), out Vector2 impactSize);
+            // 번쩍임 뒤 쪽 전체가 흰 종이가 된다. 테두리 없이 쪽을 덮고, 3-2와 3-3이 그 위에 놓인다.
+            RectTransform impact = CreatePanel(page, "3-1", 0f, 0f, 1f, 1f, Gray(0.92f), out _);
+            impact.offsetMin = Vector2.zero;
+            impact.offsetMax = Vector2.zero;
+            impact.GetComponent<Outline>().enabled = false;
             CuttoonFlash flashEffect = impact.gameObject.AddComponent<CuttoonFlash>();
             SetRef(flashEffect, "_overlay", flash);
-            CreateLabel(impact, impactSize, "3-1", "충돌", "칸 전체가 하얗게 번쩍인다");
+            CreateLabel(impact, new Vector2(PAGE_WIDTH, PAGE_HEIGHT), "3-1", "충돌", "화면이 하얗게 번쩍인 뒤 쪽 전체가 흰 종이가 된다");
             panels.Add(FinishPanel(impact));
 
             // 3-2 멸망과 출발
-            RectTransform departure = CreatePanel(page, "3-2", 0f, 0f, 0.7f, 0.8f, Gray(0.06f), out Vector2 departureSize);
+            // 3-2와 3-3 경계는 로켓이 날아가는 방향으로 기운다. 흰 종이 위에서도 칸이 보이게 검은 테두리를 두른다.
+            RectTransform departure = CreateShapedPanel(page, "3-2", _departureShape, Gray(0.06f), out Vector2 departureSize, out RectTransform departureClip, out Rect departureViewAnchors, out Rect departureLabelArea);
             // 3D 지구와 로켓 세트를 칸 카메라로 찍어 보여 준다. 운석이 떨어진 한 점에서 불길과 충격파가 번지고, 지구에서 솟은 로켓이 거의 정면으로 다가온다.
-            Transform launchSet = BuildLaunchSet(departureSize, out Transform burn, out Vector3 burnEnd, out Transform shockRing, out Transform rocket, out Vector3 rocketEnd, out Transform rocketBody, out Transform flameOuter, out Transform flameCore);
+            // 세트는 기울기 전 3-2 칸 비율로 배치해 시험판에서 고른 구도를 지키고, 카메라 그림만 기운 칸 크기로 찍는다.
+            Vector2 launchFrame = new Vector2(0.7f * PAGE_WIDTH - GUTTER, 0.8f * PAGE_HEIGHT - GUTTER);
+            Transform launchSet = BuildLaunchSet(launchFrame, out Transform burn, out Vector3 burnEnd, out Transform shockRing, out Transform rocket, out Vector3 rocketEnd, out Transform rocketBody, out Transform flameOuter, out Transform flameCore);
             Camera launchCamera = CreateSetCamera("Camera_3-2", launchSet, Vector3.zero, Vector3.forward * 10f, LAUNCH_FOV, Gray(0.06f), EnsureRenderTexture("3-2", departureSize));
             launchCamera.farClipPlane = LAUNCH_FAR;
-            CreateView(departure, launchCamera);
+            RawImage departureView = CreateView(departureClip, launchCamera);
+            SetAnchors(departureView.rectTransform, departureViewAnchors.xMin, departureViewAnchors.yMin, departureViewAnchors.xMax, departureViewAnchors.yMax);
             CuttoonTransformTween spread = AddTransformTween(departure, burn, 0f, BURN_DURATION);
             TweenLocalPosition(spread, burn.localPosition, burnEnd);
             SetCurve(spread, BurnCurve());
@@ -2896,17 +3015,19 @@ namespace IntroCuttoon.EditorTools
             SetFloat(flicker, "_duration", ROCKET_DURATION);
             SetFloat(flicker, "_frequency", FLAME_FLICKER_CYCLES / ROCKET_DURATION);
             SetFloat(flicker, "_amplitude", FLAME_FLICKER_AMPLITUDE);
-            CreateLabel(departure, departureSize, "3-2", "멸망과 출발", "운석이 떨어진 자리에서 불길과 충격파가 번지고, 지구에서 솟은 로켓이 정면으로 다가온다");
+            CreateLabel(departure, departureLabelArea.size, "3-2", "멸망과 출발", "운석이 떨어진 자리에서 불길과 충격파가 번지고, 지구에서 솟은 로켓이 정면으로 다가온다");
+            departure.Find("Label").GetComponent<RectTransform>().anchoredPosition += departureLabelArea.position;
             panels.Add(FinishPanel(departure));
 
             // 3-3 뒤쫓는 충격파
-            RectTransform voyage = CreatePanel(page, "3-3", 0.7f, 0f, 1f, 0.8f, Gray(0.06f), out Vector2 voyageSize);
+            RectTransform voyage = CreateShapedPanel(page, "3-3", _voyageShape, Gray(0.06f), out Vector2 voyageSize, out RectTransform voyageClip, out Rect voyageViewAnchors, out Rect voyageLabelArea);
             // 3D 세트를 옆 아래에서 비스듬히 올려다보는 칸 카메라로 찍는다. 로켓이 점점 빨리 달아나고, 충돌에서 퍼진 충격파와 파편이 뒤를 쫓다가 뒤처진다.
             Transform shockSet = BuildShockSet(out Transform shockRocket, out Transform shockRocketBody, out Transform shockFlameOuter, out Transform shockFlameCore, out Transform wave, out Transform[] debris, out Transform[] debrisSpins);
             Camera shockCamera = CreateSetCamera("Camera_3-3", shockSet, ShockCameraPosition(), new Vector3(0f, SHOCK_LOOK_START, 0f), SHOCK_FOV, Gray(0.06f), EnsureRenderTexture("3-3", voyageSize));
             shockCamera.farClipPlane = SHOCK_FAR;
             shockCamera.transform.localRotation = ShockCameraRotation(0f);
-            CreateView(voyage, shockCamera);
+            RawImage voyageView = CreateView(voyageClip, shockCamera);
+            SetAnchors(voyageView.rectTransform, voyageViewAnchors.xMin, voyageViewAnchors.yMin, voyageViewAnchors.xMax, voyageViewAnchors.yMax);
             float progressEnd = SHOCK_DURATION / SHOCK_PROGRESS_SECONDS;
             float waveGrowth = ShockWaveRadius(progressEnd) - ShockWaveRadius(0f);
             AnimationCurve waveCurve = QuadraticCurve(SHOCK_WAVE_SPEED * progressEnd / waveGrowth);
@@ -2947,7 +3068,8 @@ namespace IntroCuttoon.EditorTools
             CuttoonTransformTween pan = AddTransformTween(voyage, shockCamera.transform, 0f, SHOCK_PROGRESS_SECONDS);
             TweenLocalRotation(pan, lookFrom, lookTo);
             SetCurve(pan, AnimationCurve.Linear(0f, 0f, 1f, 1f));
-            CreateLabel(voyage, voyageSize, "3-3", "뒤쫓는 충격파", "충돌에서 퍼진 충격파와 파편이 로켓 뒤를 쫓다가, 점점 빨라지는 로켓에게 뒤처진다");
+            CreateLabel(voyage, voyageLabelArea.size, "3-3", "뒤쫓는 충격파", "충돌에서 퍼진 충격파와 파편이 로켓 뒤를 쫓다가, 점점 빨라지는 로켓에게 뒤처진다");
+            voyage.Find("Label").GetComponent<RectTransform>().anchoredPosition += voyageLabelArea.position;
             panels.Add(FinishPanel(voyage));
 
             return FinishPage(page, panels, 0f);
@@ -2976,7 +3098,10 @@ namespace IntroCuttoon.EditorTools
             panels.Add(FinishPanel(handPanel));
 
             // 4-3 주인공의 눈
-            RectTransform heroEye = CreatePanel(page, "4-3", 0.62f, 0f, 1f, 0.45f, Gray(0.14f), out Vector2 heroEyeSize);
+            // 4-3은 4-1 오른쪽 아래와 4-2 오른쪽 끝에 걸쳐 얹힌 칸이다. 아래 칸들과 구분되게 굵은 검은 테두리와 얇은 흰 선을 칸 밖으로 두른다.
+            RectTransform heroEye = CreatePanelAt(page, "4-3", _heroEyeRect, Gray(0.14f), out Vector2 heroEyeSize);
+            CreateFrameRing(heroEye, "Ring", PANEL_RIM + PANEL_BORDER, Color.black);
+            CreateFrameRing(heroEye, "Border", PANEL_BORDER, Gray(0.92f));
             // 눈물이 가득 고인 주인공의 왼쪽 눈을 귀 쪽으로 조금 비켜 찍는다. 동공에 부서진 지구가 비치고, 고인 눈물이 넘쳐 한 방울이 볼을 타고 흐른다.
             CreateView(heroEye, BuildHeroEyeSet(heroEye, heroEyeSize));
             CreateLabel(heroEye, heroEyeSize, "4-3", "주인공의 눈", "고인 눈물이 넘쳐 흐르고, 동공에 부서진 지구");
@@ -2986,88 +3111,565 @@ namespace IntroCuttoon.EditorTools
         }
 
         /// <summary>
-        /// 5쪽(5-1 수면 캡슐, 5-2 뚜껑이 닫힘, 5-3 눈을 감다)을 pagesRoot 아래에 깔고 쪽 컴포넌트를 돌려준다.
-        /// 5-3에는 뜬 눈, 반쯤 감은 눈, 감은 눈을 차례로 보이는 단계 연출을 단다.
+        /// 5쪽(5-1 수면 캡슐, 5-2 문이 닫힘, 5-3 눈을 감다)을 pagesRoot 아래에 깔고 쪽 컴포넌트를 돌려준다.
+        /// 5-1과 5-2는 새 3D 세트를, 5-3은 4-3 눈 세트의 복사본을 칸 카메라로 찍는다. 4-3 눈 세트가 먼저 만들어져 있어야 한다.
         /// </summary>
         private static CuttoonPage BuildPage5(RectTransform pagesRoot)
         {
             RectTransform page = CreatePage(pagesRoot, "Page5");
             List<CuttoonPanel> panels = new List<CuttoonPanel>();
 
-            // 5-1 수면 캡슐
-            RectTransform hall = CreatePanel(page, "5-1", 0f, 0.45f, 1f, 1f, Gray(0.18f), out Vector2 hallSize);
-            SetAnchors(CreateImage(hall, "Floor", null, Gray(0.24f)).rectTransform, 0f, 0f, 1f, 0.22f);
+            // 5-1 수면 캡슐. 서 있는 캡슐 하나를 정면에서 보고, 앞에 서 있던 주인공이 걸어 들어가 돌아선다.
+            RectTransform podPanel = CreatePanelAt(page, "5-1", _podRect, Gray(0.06f), out Vector2 podSize);
+            CreateView(podPanel, BuildPodSet(podPanel, podSize));
+            CreateLabel(podPanel, podSize, "5-1", "수면 캡슐", "캡슐 앞에 서 있던 주인공이 걸어 들어가 돌아선다");
+            panels.Add(FinishPanel(podPanel));
 
-            // 캡슐은 오른쪽으로 갈수록 작아지고 조금씩 높아져 멀리 이어지는 줄처럼 보이게 한다.
-            float capsuleX = 50f;
-            float capsuleScale = 1f;
-            for (int i = 0; i < 12; i++)
+            // 5-2 문이 닫힘. 캡슐 안 주인공 눈으로, 위가 붙은 유리문이 내려와 닫히고 잠기는 순간 아래 테두리가 그려진 뒤 김이 서린다.
+            RectTransform roomPanel = CreatePanelAt(page, "5-2", _roomRect, Gray(0.06f), out Vector2 roomSize);
+            Camera roomCamera = BuildRoomSet(roomPanel, roomSize);
+            CreateView(roomPanel, roomCamera);
+            float lockTime = DOOR_CLOSE_DELAY + DOOR_CLOSE_DURATION;
+            AddRoomHaze(roomPanel, roomSize, roomCamera, lockTime);
+            AddLockLines(roomPanel, lockTime);
+            CreateLabel(roomPanel, roomSize, "5-2", "문이 닫힘", "캡슐 안에서 본 유리문이 위에서 내려와 닫히고, 유리 가장자리부터 김이 서린다");
+            panels.Add(FinishPanel(roomPanel));
+
+            // 5-3 눈을 감다. 주인공의 왼쪽 눈을 가로로 길게 보고, 눈꺼풀이 세 번에 걸쳐 내려온다. 끝나면 암전이 이어진다.
+            RectTransform sleepPanel = CreatePanelAt(page, "5-3", _sleepEyeRect, Gray(0.14f), out Vector2 sleepSize);
+            CreateView(sleepPanel, BuildSleepEyeSet(sleepPanel, sleepSize));
+            for (int i = 0; i < _sleepHazeStarts.Length; i++)
             {
-                Vector2 capsuleSize = new Vector2(170f, 340f) * capsuleScale;
-                Image capsule = CreateImage(hall, "Capsule" + i, _rounded, Gray(0.5f));
-                SetPoint(capsule.rectTransform, Vector2.zero, capsuleSize, Vector2.zero);
-                capsule.rectTransform.anchoredPosition = new Vector2(capsuleX, hallSize.y * 0.2f + i * 9f);
-                SetAnchors(CreateImage(capsule.transform, "Glass", _rounded, Gray(0.28f)).rectTransform, 0.16f, 0.1f, 0.84f, 0.88f);
-                capsuleX += capsuleSize.x + 30f * capsuleScale;
-                capsuleScale *= 0.86f;
+                RawImage haze = CreateHaze(sleepPanel, "Haze" + i, EnsureHazeTexture("5-3_" + i, sleepSize, _sleepHazeStarts[i], 21 + i));
+                haze.color = new Color(1f, 1f, 1f, _sleepHazeAlphas[i]);
             }
 
-            RectTransform sleeper = CreatePerson(hall, "Sleeper0", new Vector2(0.05f, 0.08f), 44f, Gray(0.78f));
-            CreatePerson(hall, "Sleeper1", new Vector2(0.2f, 0.08f), 40f, Gray(0.78f));
-            CreatePerson(hall, "Sleeper2", new Vector2(0.33f, 0.1f), 36f, Gray(0.78f));
-            CuttoonTween enter = AddTween(hall, sleeper, 0.2f, 1.8f);
-            TweenPosition(enter, Vector2.zero, new Vector2(70f, 0f));
-            CreateLabel(hall, hallSize, "5-1", "수면 캡슐", "끝없이 늘어선 캡슐에 사람들이 하나씩 들어간다");
-            panels.Add(FinishPanel(hall));
-
-            // 5-2 뚜껑이 닫힘
-            RectTransform closing = CreatePanel(page, "5-2", 0f, 0f, 0.62f, 0.45f, Gray(0.16f), out Vector2 closingSize);
-            Image shell = CreateImage(closing, "Capsule", _rounded, Gray(0.5f));
-            SetAnchors(shell.rectTransform, 0.05f, 0.14f, 0.95f, 0.84f);
-            Image bed = CreateImage(shell.transform, "Bed", _rounded, Gray(0.3f));
-            SetAnchors(bed.rectTransform, 0.04f, 0.14f, 0.96f, 0.86f);
-            SetPoint(CreateImage(bed.transform, "Head", _circle, Gray(0.75f)).rectTransform, new Vector2(0.1f, 0.5f), new Vector2(96f, 96f));
-            SetAnchors(CreateImage(bed.transform, "Body", _rounded, Gray(0.62f)).rectTransform, 0.17f, 0.3f, 0.86f, 0.7f);
-            Image lid = CreateImage(closing, "GlassLid", _rounded, new Color(1f, 1f, 1f, 0.22f));
-            SetAnchors(lid.rectTransform, 0.06f, 0.17f, 0.94f, 0.81f);
-            RectTransform frost = CreateRect(lid.transform, "Frost");
-            SetAnchors(frost, 0f, 0f, 1f, 1f);
-            CanvasGroup frostGroup = frost.gameObject.AddComponent<CanvasGroup>();
-            frostGroup.blocksRaycasts = false;
-            frostGroup.interactable = false;
-            SetAnchors(CreateImage(frost, "Fill", _rounded, new Color(1f, 1f, 1f, 0.3f)).rectTransform, 0f, 0f, 1f, 1f);
-            CreateFrostDots(frost, new[] { 0.04f, 0.2f, 0.07f, 0.8f, 0.12f, 0.1f, 0.93f, 0.85f, 0.96f, 0.3f, 0.88f, 0.12f, 0.5f, 0.95f, 0.3f, 0.05f }, 0.8f);
-            CuttoonTween shut = AddTween(closing, lid.rectTransform, 0.3f, 1.4f);
-            TweenPosition(shut, new Vector2(1100f, 0f), Vector2.zero);
-            CuttoonTween freeze = AddTween(closing, frost, 1.7f, 1.8f);
-            TweenAlpha(freeze, frostGroup, 0f, 1f);
-            CreateLabel(closing, closingSize, "5-2", "뚜껑이 닫힘", "캡슐에 누운 주인공, 유리 뚜껑이 닫히고 서리가 낀다");
-            panels.Add(FinishPanel(closing));
-
-            // 5-3 눈을 감다
-            RectTransform sleep = CreatePanel(page, "5-3", 0.62f, 0f, 1f, 0.45f, Gray(0.12f), out Vector2 sleepSize);
-            RectTransform eye = CreateEye(sleep, sleepSize, 0.1f, 0.25f, 0.9f, 0.75f, Gray(0.42f));
-            RectTransform open = CreateRect(eye, "Step_Open");
-            SetAnchors(open, 0f, 0f, 1f, 1f);
-            RectTransform half = CreateRect(eye, "Step_Half");
-            SetAnchors(half, 0f, 0f, 1f, 1f);
-            SetAnchors(CreateImage(half, "Lid", null, Gray(0.62f)).rectTransform, -0.05f, 0.5f, 1.05f, 1.05f);
-            SetAnchors(CreateImage(half, "Lash", null, Gray(0.08f)).rectTransform, -0.05f, 0.47f, 1.05f, 0.53f);
-            RectTransform closed = CreateRect(eye, "Step_Closed");
-            SetAnchors(closed, 0f, 0f, 1f, 1f);
-            SetAnchors(CreateImage(closed, "Lid", null, Gray(0.62f)).rectTransform, -0.05f, -0.05f, 1.05f, 1.05f);
-            SetAnchors(CreateImage(closed, "Lash", null, Gray(0.08f)).rectTransform, -0.05f, 0.47f, 1.05f, 0.53f);
-            half.gameObject.SetActive(false);
-            closed.gameObject.SetActive(false);
-            SetAnchors(CreateImage(sleep, "Glass", null, new Color(1f, 1f, 1f, 0.07f)).rectTransform, 0f, 0f, 1f, 1f);
-            CreateFrostDots(sleep, new[] { 0.03f, 0.08f, 0.08f, 0.15f, 0.95f, 0.1f, 0.9f, 0.92f, 0.04f, 0.6f }, 0.5f);
-            CuttoonSteps steps = sleep.gameObject.AddComponent<CuttoonSteps>();
-            SetRefArray(steps, "_steps", new Object[] { open.gameObject, half.gameObject, closed.gameObject });
-            SetFloat(steps, "_delay", 0.6f);
-            CreateLabel(sleep, sleepSize, "5-3", "눈을 감다", "유리 너머 주인공의 눈이 천천히 감기고, 암전");
-            panels.Add(FinishPanel(sleep));
+            CreateLabel(sleepPanel, sleepSize, "5-3", "눈을 감다", "옅은 김 너머 주인공의 눈이 세 번에 걸쳐 감기고, 암전");
+            panels.Add(FinishPanel(sleepPanel));
 
             return FinishPage(page, panels, 0f);
+        }
+
+        /// <summary>
+        /// 5-1 서 있는 수면 캡슐과 주인공 3D 세트를 _podSetPosition에 만들고, 칸 panel에 주인공이 걸어 들어가 돌아서는 연출을 달아 칸 카메라를 돌려준다.
+        /// 캡슐 문은 위가 붙어 있고 아랫부분이 앞쪽 위로 들려 있다. 칸 카메라 그림 크기는 viewSize다.
+        /// </summary>
+        private static Camera BuildPodSet(RectTransform panel, Vector2 viewSize)
+        {
+            Transform root = CreateFromMenu(MENU_EMPTY, null, "Set_SleepPod").transform;
+            root.position = _podSetPosition;
+            root.rotation = Quaternion.identity;
+            Material frame = EnsureMaterial("GB_PodFrame", 0.52f);
+            Material cap = EnsureMaterial("GB_PodCap", 0.58f);
+            CreatePrimitive(MENU_CUBE, root, "Floor", new Vector3(0f, -0.05f, 0f), new Vector3(10f, 0.1f, 8f), EnsureMaterial("GB_SleepFloor", 0.3f));
+            CreatePrimitive(MENU_CUBE, root, "Wall", new Vector3(0f, 2.5f, 1.6f), new Vector3(10f, 5f, 0.1f), EnsureMaterial("GB_SleepWall", 0.2f));
+
+            Transform pod = CreatePivot(root, "Pod", Vector3.zero);
+            CreatePrimitive(MENU_CUBE, pod, "Back", new Vector3(0f, 1.3f, 1f), new Vector3(1.15f, 2.3f, 0.1f), EnsureMaterial("GB_PodBack", 0.42f));
+            CreatePrimitive(MENU_CUBE, pod, "PillarLeft", new Vector3(-0.6f, 1.3f, 0.62f), new Vector3(0.12f, 2.3f, 0.8f), frame);
+            CreatePrimitive(MENU_CUBE, pod, "PillarRight", new Vector3(0.6f, 1.3f, 0.62f), new Vector3(0.12f, 2.3f, 0.8f), frame);
+            CreatePrimitive(MENU_CUBE, pod, "Top", new Vector3(0f, 2.5f, 0.6f), new Vector3(1.38f, 0.2f, 0.9f), cap);
+            CreatePrimitive(MENU_CUBE, pod, "Base", new Vector3(0f, 0.075f, 0.6f), new Vector3(1.38f, 0.15f, 0.9f), cap);
+            CreatePrimitive(MENU_CUBE, pod, "Light", new Vector3(0f, 2.37f, 0.6f), new Vector3(0.9f, 0.04f, 0.5f), EnsureUnlitColorMaterial("GB_SleepLight", _sleepLightColor));
+            Transform door = CreatePodDoor(pod, "Door", _podDoorHinge, 1.12f);
+            door.localRotation = Quaternion.Euler(POD_DOOR_OPEN_ANGLE, 0f, 0f);
+
+            // 주인공은 캡슐을 향해 등을 보이고 서 있다. 걷기, 받침에 올라서기, 디딜 때 오르내림, 돌아서기, 물러나기를 한 겹씩 맡는다.
+            Transform hero = CreatePivot(root, "Hero", _heroStandPosition);
+            Transform stepBack = CreatePivot(hero, "StepBack", Vector3.zero);
+            Transform stepUp = CreatePivot(stepBack, "StepUp", Vector3.zero);
+            Transform bob = CreatePivot(stepUp, "Bob", Vector3.zero);
+            Transform turn = CreatePivot(bob, "Turn", Vector3.zero);
+            Material uniform = EnsureMaterial("GB_Uniform", 0.48f);
+            Material skin = EnsureMaterial("GB_Skin", 0.8f);
+            CreatePrimitive(MENU_CAPSULE, turn, "Body", new Vector3(0f, 0.86f, 0f), new Vector3(0.42f, 0.72f, 0.28f), uniform);
+            CreatePrimitive(MENU_SPHERE, turn, "Head", new Vector3(0f, 1.72f, 0f), new Vector3(0.24f, 0.27f, 0.25f), skin);
+            CreatePrimitive(MENU_SPHERE, turn, "Nose", new Vector3(0f, 1.71f, 0.12f), new Vector3(0.05f, 0.06f, 0.06f), skin);
+            Transform armLeft = CreatePivot(turn, "ArmLeft", new Vector3(-0.26f, 1.36f, 0f));
+            CreatePrimitive(MENU_CAPSULE, armLeft, "Arm", new Vector3(0f, -0.32f, 0f), new Vector3(0.1f, 0.32f, 0.1f), uniform);
+            Transform armRight = CreatePivot(turn, "ArmRight", new Vector3(0.26f, 1.36f, 0f));
+            CreatePrimitive(MENU_CAPSULE, armRight, "Arm", new Vector3(0f, -0.32f, 0f), new Vector3(0.1f, 0.32f, 0.1f), uniform);
+
+            CuttoonTransformTween walk = AddTransformTween(panel, hero, HERO_WALK_DELAY, HERO_WALK_DURATION);
+            TweenLocalPosition(walk, _heroStandPosition, _heroInsidePosition);
+            CuttoonTransformTween climb = AddTransformTween(panel, stepUp, HERO_STEP_UP_DELAY, HERO_STEP_UP_DURATION);
+            TweenLocalPosition(climb, Vector3.zero, _heroStepUp);
+            // 디딤은 걷기 진행에 맞춰 일어난다. 걷기가 부드럽게 출발하고 멈추므로 디딤 간격도 처음과 끝이 길다.
+            CuttoonTransformTween steps = AddTransformTween(panel, bob, HERO_WALK_DELAY, HERO_WALK_DURATION);
+            TweenLocalPosition(steps, Vector3.zero, Vector3.up * HERO_BOB);
+            SetCurve(steps, SampledCurve(t => Mathf.Abs(Mathf.Sin(HERO_WALK_STEPS * Mathf.PI * Mathf.SmoothStep(0f, 1f, t)))));
+            AnimationCurve swing = SampledCurve(t => Mathf.Sin(HERO_WALK_STEPS * Mathf.PI * Mathf.SmoothStep(0f, 1f, t)));
+            CuttoonTransformTween swingLeft = AddTransformTween(panel, armLeft, HERO_WALK_DELAY, HERO_WALK_DURATION);
+            TweenLocalRotation(swingLeft, Vector3.zero, Vector3.right * HERO_ARM_SWING);
+            SetCurve(swingLeft, swing);
+            CuttoonTransformTween swingRight = AddTransformTween(panel, armRight, HERO_WALK_DELAY, HERO_WALK_DURATION);
+            TweenLocalRotation(swingRight, Vector3.zero, Vector3.left * HERO_ARM_SWING);
+            SetCurve(swingRight, swing);
+            CuttoonTransformTween about = AddTransformTween(panel, turn, HERO_TURN_DELAY, HERO_TURN_DURATION);
+            TweenLocalRotation(about, Vector3.zero, new Vector3(0f, 180f, 0f));
+            CuttoonTransformTween settle = AddTransformTween(panel, stepBack, HERO_STEP_BACK_DELAY, HERO_STEP_BACK_DURATION);
+            TweenLocalPosition(settle, Vector3.zero, _heroStepBack);
+
+            foreach (CuttoonEffect effect in panel.GetComponents<CuttoonEffect>())
+            {
+                effect.ResetEffect();
+            }
+
+            Camera camera = CreateSetCamera("Camera_5-1", root, _podCameraPosition, _podCameraTarget, POD_FOV, Gray(0.06f), EnsureRenderTexture("5-1", viewSize));
+            camera.nearClipPlane = SLEEP_NEAR;
+            camera.farClipPlane = SLEEP_FAR;
+            return camera;
+        }
+
+        /// <summary>
+        /// 5-2 수면실과 캡슐 안 3D 세트를 _roomSetPosition에 만들고, 칸 panel에 위가 붙은 유리문이 내려와 닫히는 연출을 달아 칸 카메라를 돌려준다.
+        /// 카메라는 캡슐 안 주인공 눈높이에서 맞은편 벽의 조명 두 줄을 본다. 칸 카메라 그림 크기는 viewSize다.
+        /// </summary>
+        private static Camera BuildRoomSet(RectTransform panel, Vector2 viewSize)
+        {
+            Transform root = CreateFromMenu(MENU_EMPTY, null, "Set_SleepRoom").transform;
+            root.position = _roomSetPosition;
+            root.rotation = Quaternion.identity;
+            Material side = EnsureMaterial("GB_RoomSide", 0.18f);
+            Material light = EnsureUnlitColorMaterial("GB_SleepLight", _sleepLightColor);
+            CreatePrimitive(MENU_CUBE, root, "Floor", new Vector3(0f, -0.05f, -4f), new Vector3(8f, 0.1f, 10f), EnsureMaterial("GB_RoomFloor", 0.28f));
+            CreatePrimitive(MENU_CUBE, root, "Ceiling", new Vector3(0f, 3.6f, -4f), new Vector3(8f, 0.1f, 10f), EnsureMaterial("GB_RoomCeiling", 0.16f));
+            CreatePrimitive(MENU_CUBE, root, "WallFar", new Vector3(0f, 1.8f, -5f), new Vector3(8f, 3.6f, 0.1f), EnsureMaterial("GB_RoomWall", 0.22f));
+            CreatePrimitive(MENU_CUBE, root, "WallLeft", new Vector3(-3.2f, 1.8f, -3f), new Vector3(0.1f, 3.6f, 8f), side);
+            CreatePrimitive(MENU_CUBE, root, "WallRight", new Vector3(3.2f, 1.8f, -3f), new Vector3(0.1f, 3.6f, 8f), side);
+            CreatePrimitive(MENU_CUBE, root, "LightLeft", new Vector3(-1.5f, 1.7f, -4.93f), new Vector3(0.14f, 2.2f, 0.04f), light);
+            CreatePrimitive(MENU_CUBE, root, "LightRight", new Vector3(1.5f, 1.7f, -4.93f), new Vector3(0.14f, 2.2f, 0.04f), light);
+            CreatePrimitive(MENU_CUBE, root, "Exit", new Vector3(0f, 1.1f, -4.94f), new Vector3(1.1f, 2.2f, 0.04f), EnsureMaterial("GB_RoomExit", 0.1f));
+
+            // 캡슐 입구 틀이다. 카메라는 틀 안에 있어 양옆 기둥과 위아래 턱이 칸 가장자리에 걸친다.
+            Material frame = EnsureMaterial("GB_PodFrame", 0.52f);
+            Material cap = EnsureMaterial("GB_PodCap", 0.58f);
+            Transform entrance = CreatePivot(root, "PodEntrance", Vector3.zero);
+            CreatePrimitive(MENU_CUBE, entrance, "PillarLeft", new Vector3(-0.66f, 1.3f, 0.25f), new Vector3(0.12f, 2.6f, 0.9f), frame);
+            CreatePrimitive(MENU_CUBE, entrance, "PillarRight", new Vector3(0.66f, 1.3f, 0.25f), new Vector3(0.12f, 2.6f, 0.9f), frame);
+            CreatePrimitive(MENU_CUBE, entrance, "Top", new Vector3(0f, 2.5f, 0.25f), new Vector3(1.45f, 0.2f, 0.9f), cap);
+            CreatePrimitive(MENU_CUBE, entrance, "Base", new Vector3(0f, 0.075f, 0.25f), new Vector3(1.45f, 0.15f, 0.9f), cap);
+
+            // 문은 묵직하게 출발해 점점 빨라지고, 닫히기 직전에 부드럽게 멈춘다.
+            Transform door = CreatePodDoor(root, "Door", _roomDoorHinge, 1.25f);
+            CuttoonTransformTween close = AddTransformTween(panel, door, DOOR_CLOSE_DELAY, DOOR_CLOSE_DURATION);
+            TweenLocalRotation(close, new Vector3(POD_DOOR_OPEN_ANGLE, 0f, 0f), Vector3.zero);
+            SetCurve(close, SampledCurve(DoorCloseProgress));
+            close.ResetEffect();
+
+            Camera camera = CreateSetCamera("Camera_5-2", root, _roomCameraPosition, _roomCameraTarget, ROOM_FOV, Gray(0.06f), EnsureRenderTexture("5-2", viewSize));
+            camera.nearClipPlane = SLEEP_NEAR;
+            camera.farClipPlane = SLEEP_FAR;
+            return camera;
+        }
+
+        /// <summary>
+        /// 캡슐 유리문을 parent 아래 위쪽 경첩 자리 hinge에 만든다. 유리와 네 변의 틀이 경첩에서 아래로 POD_DOOR_HEIGHT만큼 내려오고 너비는 width다.
+        /// 문 회전 축(경첩) Transform을 돌려준다. 문은 그림자를 드리우지 않는다.
+        /// </summary>
+        private static Transform CreatePodDoor(Transform parent, string name, Vector3 hinge, float width)
+        {
+            Transform door = CreatePivot(parent, name, hinge);
+            Material glass = EnsureTransparentMaterial("GB_GlassSheen", _glassSheenColor, _glassSheen.texture, 0);
+            Material frame = EnsureMaterial("GB_WindowFrame", 0.3f);
+            float middle = -POD_DOOR_HEIGHT * 0.5f;
+            CreatePrimitive(MENU_CUBE, door, "Glass", new Vector3(0f, middle, 0f), new Vector3(width, POD_DOOR_HEIGHT, 0.02f), glass);
+            CreatePrimitive(MENU_CUBE, door, "FrameLeft", new Vector3(-width * 0.5f, middle, 0f), new Vector3(0.07f, POD_DOOR_HEIGHT, 0.05f), frame);
+            CreatePrimitive(MENU_CUBE, door, "FrameRight", new Vector3(width * 0.5f, middle, 0f), new Vector3(0.07f, POD_DOOR_HEIGHT, 0.05f), frame);
+            CreatePrimitive(MENU_CUBE, door, "FrameTop", Vector3.zero, new Vector3(width + 0.07f, 0.07f, 0.05f), frame);
+            CreatePrimitive(MENU_CUBE, door, "FrameBottom", new Vector3(0f, -POD_DOOR_HEIGHT, 0f), new Vector3(width + 0.07f, 0.07f, 0.05f), frame);
+            foreach (MeshRenderer meshRenderer in door.GetComponentsInChildren<MeshRenderer>())
+            {
+                meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            }
+
+            return door;
+        }
+
+        /// <summary>
+        /// 5-2 문 닫힘 진행 정도 t(0~1)에서 닫힌 정도를 돌려준다.
+        /// 0.85까지 지수 1.35로 묵직하게 출발해 빨라지며 0.9까지 닫히고, 나머지는 부드럽게 멈추며 닫힌다.
+        /// </summary>
+        private static float DoorCloseProgress(float t)
+        {
+            if (t < 0.85f)
+            {
+                return 0.9f * Mathf.Pow(t / 0.85f, 1.35f);
+            }
+
+            float rest = 1f - (t - 0.85f) / 0.15f;
+            return 0.9f + 0.1f * (1f - rest * rest);
+        }
+
+        /// <summary>
+        /// 함수 progress를 0~1에서 SAMPLED_CURVE_KEYS 구간으로 나눠 키를 찍은 곡선을 돌려준다. 키마다 기울기는 앞뒤 차이로 구한다.
+        /// </summary>
+        private static AnimationCurve SampledCurve(System.Func<float, float> progress)
+        {
+            Keyframe[] keys = new Keyframe[SAMPLED_CURVE_KEYS + 1];
+            float step = 1f / SAMPLED_CURVE_KEYS;
+            for (int i = 0; i <= SAMPLED_CURVE_KEYS; i++)
+            {
+                float t = i * step;
+                float before = Mathf.Max(0f, t - step * 0.5f);
+                float after = Mathf.Min(1f, t + step * 0.5f);
+                float slope = (progress(after) - progress(before)) / (after - before);
+                keys[i] = new Keyframe(t, progress(t), slope, slope);
+            }
+
+            return new AnimationCurve(keys);
+        }
+
+        /// <summary>
+        /// 5-2 칸 panel에 잠긴 뒤 서리는 김을 단다. 칸 카메라 camera 그림을 흐리게 줄여 보이는 흐림 화면과, 가장자리부터 번지는 김 네 겹을 칸 화면 위에 둔다.
+        /// 김은 잠기는 시점 lockTime부터 한 겹씩 짙어진다. 김 그림은 칸 크기 viewSize 비율로 만든다.
+        /// </summary>
+        private static void AddRoomHaze(RectTransform panel, Vector2 viewSize, Camera camera, float lockTime)
+        {
+            RenderTexture blurTexture = EnsureBlurTexture("5-2_Blur", viewSize / BLUR_DIVISOR);
+            RawImage blur = CreateHaze(panel, "Blur", blurTexture);
+            CanvasGroup blurGroup = AddHiddenGroup(blur.gameObject);
+            CuttoonBlurCopy copy = blur.gameObject.AddComponent<CuttoonBlurCopy>();
+            SetRef(copy, "_source", camera.targetTexture);
+            SetRef(copy, "_target", blurTexture);
+            SetRef(copy, "_group", blurGroup);
+            CuttoonTween soften = AddTween(panel, blur.rectTransform, lockTime + BLUR_LAG, BLUR_DURATION);
+            TweenAlpha(soften, blurGroup, 0f, BLUR_ALPHA);
+
+            for (int i = 0; i < _roomHazeStarts.Length; i++)
+            {
+                RawImage haze = CreateHaze(panel, "Haze" + i, EnsureHazeTexture("5-2_" + i, viewSize, _roomHazeStarts[i], 11 + i));
+                CanvasGroup group = AddHiddenGroup(haze.gameObject);
+                CuttoonTween mist = AddTween(panel, haze.rectTransform, lockTime + HAZE_LAYER_GAP * i, HAZE_LAYER_DURATION);
+                TweenAlpha(mist, group, 0f, _roomHazeAlphas[i]);
+            }
+        }
+
+        /// <summary>
+        /// UI Raw Image 메뉴로 panel을 꽉 채우는 김 화면 name을 만들고 texture를 보여 준다. 만든 RawImage를 돌려준다.
+        /// </summary>
+        private static RawImage CreateHaze(RectTransform panel, string name, Texture texture)
+        {
+            RawImage haze = CreateFromMenu(MENU_RAW_IMAGE, panel, name).GetComponent<RawImage>();
+            haze.texture = texture;
+            haze.raycastTarget = false;
+            SetAnchors(haze.rectTransform, 0f, 0f, 1f, 1f);
+            return haze;
+        }
+
+        /// <summary>
+        /// target에 투명도 0인 CanvasGroup을 달아 돌려준다. 입력은 받지 않는다.
+        /// </summary>
+        private static CanvasGroup AddHiddenGroup(GameObject target)
+        {
+            CanvasGroup group = target.AddComponent<CanvasGroup>();
+            group.alpha = 0f;
+            group.blocksRaycasts = false;
+            group.interactable = false;
+            return group;
+        }
+
+        /// <summary>
+        /// 5-2 칸 panel의 흰 테두리를 네 변의 선으로 바꾼다. 아래 선은 비어 있다가 잠기는 시점 lockTime에 맞춰 가운데서 양옆으로 그려진다.
+        /// 칸의 Outline은 끈다. 선은 칸 밖에 그려지므로 칸 잘라 내기를 받지 않는다.
+        /// </summary>
+        private static void AddLockLines(RectTransform panel, float lockTime)
+        {
+            panel.GetComponent<Outline>().enabled = false;
+            CreateEdgeLine(panel, "LineTop", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0f), new Vector2(-PANEL_BORDER, 0f), new Vector2(PANEL_BORDER, PANEL_BORDER));
+            CreateEdgeLine(panel, "LineLeft", Vector2.zero, new Vector2(0f, 1f), new Vector2(1f, 0.5f), new Vector2(-PANEL_BORDER, -PANEL_BORDER), new Vector2(0f, PANEL_BORDER));
+            CreateEdgeLine(panel, "LineRight", new Vector2(1f, 0f), Vector2.one, new Vector2(0f, 0.5f), new Vector2(0f, -PANEL_BORDER), new Vector2(PANEL_BORDER, PANEL_BORDER));
+            RectTransform bottom = CreateEdgeLine(panel, "LineBottom", Vector2.zero, new Vector2(1f, 0f), new Vector2(0.5f, 1f), new Vector2(-PANEL_BORDER, -PANEL_BORDER), new Vector2(PANEL_BORDER, 0f));
+            bottom.localScale = new Vector3(0f, 1f, 1f);
+            CuttoonTween draw = AddTween(panel, bottom, lockTime - LOCK_LINE_LEAD, LOCK_LINE_DURATION);
+            TweenScale(draw, new Vector3(0f, 1f, 1f), Vector3.one);
+        }
+
+        /// <summary>
+        /// panel 가장자리에 흰 선 name을 만든다. 앵커 anchorMin~anchorMax, 기준점 pivot, offset offsetMin~offsetMax로 자리를 정하고, 칸 잘라 내기를 받지 않게 한다.
+        /// 선의 RectTransform을 돌려준다.
+        /// </summary>
+        private static RectTransform CreateEdgeLine(RectTransform panel, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 pivot, Vector2 offsetMin, Vector2 offsetMax)
+        {
+            Image line = CreateImage(panel, name, null, Gray(0.92f));
+            line.maskable = false;
+            RectTransform rect = line.rectTransform;
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.pivot = pivot;
+            rect.offsetMin = offsetMin;
+            rect.offsetMax = offsetMax;
+            return rect;
+        }
+
+        /// <summary>
+        /// 5-3 눈 3D 세트를 4-3 눈 세트(Set_HeroEye)의 복사본으로 _sleepEyeSetPosition에 만들고, 칸 panel에 눈꺼풀이 세 번에 걸쳐 내려오는 연출을 달아 칸 카메라를 돌려준다.
+        /// 동공에 비친 지구와 흘러내리는 방울은 빼고, 고인 눈물은 남기며, 동공에 캡슐 안 조명 두 줄을 아주 희미하게 비춘다. 칸 카메라 그림 크기는 viewSize다.
+        /// </summary>
+        private static Camera BuildSleepEyeSet(RectTransform panel, Vector2 viewSize)
+        {
+            GameObject source = GameObject.Find("Set_HeroEye");
+            Transform root = Object.Instantiate(source).transform;
+            root.name = "Set_SleepEye";
+            root.position = _sleepEyeSetPosition;
+            Transform eye = root.Find("HeadPivot/EyeLeft");
+            Transform gaze = eye.Find("Gaze");
+            Object.DestroyImmediate(gaze.Find("Earth").gameObject);
+            Object.DestroyImmediate(eye.Find("Tear").gameObject);
+            for (int i = 0; i < TEAR_TRAIL_SEGMENTS; i++)
+            {
+                Object.DestroyImmediate(eye.Find("Trail" + i).gameObject);
+            }
+
+            // 조명 두 줄의 반사는 동공보다 조금 밝은 회색 세로 줄이다.
+            Material catchLight = EnsureUnlitMaterial("GB_CatchLight", 0.16f);
+            Vector3 pupil = gaze.Find("Pupil").localPosition;
+            CreatePrimitive(MENU_CUBE, gaze, "CatchLeft", pupil + new Vector3(-0.011f, 0.004f, -0.018f), new Vector3(0.005f, 0.026f, 0.002f), catchLight);
+            CreatePrimitive(MENU_CUBE, gaze, "CatchRight", pupil + new Vector3(0.011f, 0.004f, -0.018f), new Vector3(0.005f, 0.026f, 0.002f), catchLight);
+
+            // 눈꺼풀은 세 번 내려오는 거리를 한 겹씩 맡는 축 아래에 둔다. 위 눈꺼풀은 피부보다 조금 어두운 얇은 껍질이고, 아래 끝에 속눈썹이 있다.
+            Transform holder = eye;
+            for (int i = 0; i < _eyelidDrops.Length; i++)
+            {
+                Transform drop = CreatePivot(holder, "LidDrop" + i, Vector3.zero);
+                CuttoonTransformTween lower = AddTransformTween(panel, drop, EYELID_FIRST + EYELID_GAP * i, EYELID_DURATION);
+                TweenLocalPosition(lower, Vector3.zero, Vector3.down * _eyelidDrops[i]);
+                holder = drop;
+            }
+
+            Transform lid = CreatePrimitive(MENU_SPHERE, holder, "LidUpper", _eyelidPosition, _eyelidSize, EnsureMaterial("GB_Eyelid", 0.66f));
+            CreatePrimitive(MENU_SPHERE, lid, "Lash", new Vector3(0f, -0.47f, -0.2f), new Vector3(0.9f, 0.06f, 1f), EnsureMaterial("GB_Dark", 0.15f));
+            foreach (MeshRenderer meshRenderer in root.GetComponentsInChildren<MeshRenderer>())
+            {
+                meshRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            }
+
+            // 카메라는 4-3과 같은 자리에서 시야각만 좁혀 눈을 가로로 길게 담는다.
+            Camera camera = root.Find("Camera_4-3").GetComponent<Camera>();
+            camera.name = "Camera_5-3";
+            camera.fieldOfView = SLEEP_EYE_FOV;
+            camera.targetTexture = EnsureRenderTexture("5-3", viewSize);
+            return camera;
+        }
+
+        /// <summary>
+        /// 쪽 픽셀 사각형 pixels(왼쪽 아래 기준)에 칸 id를 만든다. 칸 자리가 pixels와 꼭 맞도록 CreatePanel의 칸 사이 간격을 미리 더해 넘긴다.
+        /// 칸 RectTransform을 돌려주고 칸 크기를 size로 내보낸다.
+        /// </summary>
+        private static RectTransform CreatePanelAt(RectTransform page, string id, Rect pixels, Color background, out Vector2 size)
+        {
+            float half = GUTTER * 0.5f;
+            RectTransform panel = CreatePanel(page, id, (pixels.xMin - half) / PAGE_WIDTH, (pixels.yMin - half) / PAGE_HEIGHT, (pixels.xMax + half) / PAGE_WIDTH, (pixels.yMax + half) / PAGE_HEIGHT, background, out _);
+            size = pixels.size;
+            return panel;
+        }
+
+        /// <summary>
+        /// 칸 panel 둘레에 칸 밖으로 extent 픽셀만큼 나간 색 color의 판 name을 만든다. 칸 화면보다 먼저 만들어야 그 뒤에 그려진다.
+        /// 칸 잘라 내기를 받지 않아 칸 밖으로 보인다.
+        /// </summary>
+        private static void CreateFrameRing(RectTransform panel, string name, float extent, Color color)
+        {
+            Image ring = CreateImage(panel, name, null, color);
+            ring.maskable = false;
+            SetAnchors(ring.rectTransform, 0f, 0f, 1f, 1f);
+            ring.rectTransform.offsetMin = new Vector2(-extent, -extent);
+            ring.rectTransform.offsetMax = new Vector2(extent, extent);
+        }
+
+        /// <summary>
+        /// 쪽 픽셀 다각형 shape(반시계 방향)를 칸 화면이 보이는 안쪽으로 하는 기운 칸 id를 만든다.
+        /// 칸 판은 PANEL_BORDER + PANEL_RIM만큼 넓힌 검은 다각형, 그 안의 흰 선은 PANEL_BORDER만큼 넓힌 다각형이고, 안쪽 다각형 Clip이 칸 화면을 잘라 낸다.
+        /// 칸 RectTransform을 돌려주고, 칸 화면 그림 크기 viewSize, 칸 화면을 넣을 clip, clip 안 칸 화면 앵커 viewAnchors를 내보낸다.
+        /// labelArea는 칸 이름표를 안쪽 윗변 왼쪽 끝으로 옮길 거리(position)와 이름표 너비를 정할 크기(윗변 길이, 안쪽 높이)다.
+        /// </summary>
+        private static RectTransform CreateShapedPanel(RectTransform page, string id, Vector2[] shape, Color background, out Vector2 viewSize, out RectTransform clip, out Rect viewAnchors, out Rect labelArea)
+        {
+            Vector2[] outer = OffsetPolygon(shape, PANEL_BORDER + PANEL_RIM);
+            Vector2[] middle = OffsetPolygon(shape, PANEL_BORDER);
+            Rect box = PolygonBounds(outer);
+            Rect content = PolygonBounds(shape);
+
+            RectTransform panel = CreatePanelAt(page, id, box, Color.black, out _);
+            panel.GetComponent<Outline>().enabled = false;
+            panel.GetComponent<Image>().sprite = EnsurePanelMask(id + "_Outer", outer, box);
+            Image border = CreateImage(panel, "Border", EnsurePanelMask(id + "_Border", middle, box), Gray(0.92f));
+            SetAnchors(border.rectTransform, 0f, 0f, 1f, 1f);
+            Image inside = CreateImage(panel, "Clip", EnsurePanelMask(id + "_Inside", shape, box), background);
+            SetAnchors(inside.rectTransform, 0f, 0f, 1f, 1f);
+            inside.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+
+            viewSize = content.size;
+            clip = inside.rectTransform;
+            viewAnchors = Rect.MinMaxRect((content.xMin - box.xMin) / box.width, (content.yMin - box.yMin) / box.height, (content.xMax - box.xMin) / box.width, (content.yMax - box.yMin) / box.height);
+            float topLeft = float.MaxValue;
+            float topRight = float.MinValue;
+            foreach (Vector2 point in shape)
+            {
+                if (point.y >= content.yMax)
+                {
+                    topLeft = Mathf.Min(topLeft, point.x);
+                    topRight = Mathf.Max(topRight, point.x);
+                }
+            }
+
+            labelArea = new Rect(topLeft - box.xMin, content.yMax - box.yMax, topRight - topLeft, content.height);
+            return panel;
+        }
+
+        /// <summary>
+        /// 볼록 다각형 polygon(반시계 방향)의 변을 바깥으로 distance만큼 민 다각형을 돌려준다. 꼭짓점은 이웃한 두 변을 민 선이 만나는 자리다.
+        /// </summary>
+        private static Vector2[] OffsetPolygon(Vector2[] polygon, float distance)
+        {
+            int count = polygon.Length;
+            Vector2[] result = new Vector2[count];
+            for (int i = 0; i < count; i++)
+            {
+                Vector2 previous = polygon[(i - 1 + count) % count];
+                Vector2 current = polygon[i];
+                Vector2 next = polygon[(i + 1) % count];
+                Vector2 edgeIn = (current - previous).normalized;
+                Vector2 edgeOut = (next - current).normalized;
+                Vector2 movedIn = current + new Vector2(edgeIn.y, -edgeIn.x) * distance;
+                Vector2 movedOut = current + new Vector2(edgeOut.y, -edgeOut.x) * distance;
+                float cross = edgeIn.x * edgeOut.y - edgeIn.y * edgeOut.x;
+                float along = ((movedOut.x - movedIn.x) * edgeOut.y - (movedOut.y - movedIn.y) * edgeOut.x) / cross;
+                result[i] = movedIn + edgeIn * along;
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// 다각형 polygon을 감싸는 가장 작은 축 정렬 사각형을 돌려준다.
+        /// </summary>
+        private static Rect PolygonBounds(Vector2[] polygon)
+        {
+            Vector2 min = polygon[0];
+            Vector2 max = polygon[0];
+            foreach (Vector2 point in polygon)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        /// <summary>
+        /// 칸 모양 그림 name을 SPRITE_FOLDER에서 찾아 돌려준다. 없으면 사각형 box를 그림 전체로 보고 다각형 polygon 안쪽을 흰색으로 칠한 PANEL_MASK_SIZE 그림을 만든다.
+        /// 다각형 변에서 1픽셀 폭으로 부드럽게 칠한다.
+        /// </summary>
+        private static Sprite EnsurePanelMask(string name, Vector2[] polygon, Rect box)
+        {
+            EnsureFolder(SPRITE_FOLDER);
+            string path = SPRITE_FOLDER + "/GB_PanelMask" + name + ".png";
+            if (!File.Exists(path))
+            {
+                int size = PANEL_MASK_SIZE;
+                Texture2D texture = new Texture2D(size, size, TextureFormat.RGBA32, false);
+                Color32[] pixels = new Color32[size * size];
+                for (int y = 0; y < size; y++)
+                {
+                    for (int x = 0; x < size; x++)
+                    {
+                        Vector2 point = new Vector2(box.xMin + (x + 0.5f) / size * box.width, box.yMin + (y + 0.5f) / size * box.height);
+                        float inside = float.MaxValue;
+                        for (int i = 0; i < polygon.Length; i++)
+                        {
+                            Vector2 from = polygon[i];
+                            Vector2 edge = (polygon[(i + 1) % polygon.Length] - from).normalized;
+                            inside = Mathf.Min(inside, edge.x * (point.y - from.y) - edge.y * (point.x - from.x));
+                        }
+
+                        byte alpha = (byte)Mathf.RoundToInt(Mathf.Clamp01(inside + 0.5f) * 255f);
+                        pixels[y * size + x] = new Color32(255, 255, 255, alpha);
+                    }
+                }
+
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                File.WriteAllBytes(path, texture.EncodeToPNG());
+                Object.DestroyImmediate(texture);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        /// <summary>
+        /// 김 그림 name을 SPRITE_FOLDER에서 찾아 돌려준다. 없으면 칸 크기 viewSize 비율의 그림을 만든다.
+        /// 가운데 0, 모서리 1인 거리가 start를 넘는 곳부터 짙어지며, 씨앗 seed의 잔물결로 경계를 흐트러뜨린다.
+        /// </summary>
+        private static Texture2D EnsureHazeTexture(string name, Vector2 viewSize, float start, int seed)
+        {
+            EnsureFolder(SPRITE_FOLDER);
+            string path = SPRITE_FOLDER + "/GB_Haze" + name + ".png";
+            if (!File.Exists(path))
+            {
+                int width = 512;
+                int height = Mathf.RoundToInt(width * viewSize.y / viewSize.x);
+                float aspect = (float)width / height;
+                Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                Color32[] pixels = new Color32[width * height];
+                for (int y = 0; y < height; y++)
+                {
+                    for (int x = 0; x < width; x++)
+                    {
+                        float u = (x + 0.5f) / width;
+                        float v = (y + 0.5f) / height;
+                        float du = (u - 0.5f) * 2f;
+                        float dv = (v - 0.5f) * 2f;
+                        float reach = Mathf.Sqrt(du * du * 0.5f + dv * dv * 0.5f);
+                        float broad = Mathf.PerlinNoise(u * aspect * 2.2f + seed * 7.3f, v * 2.2f + seed * 1.7f);
+                        float fine = Mathf.PerlinNoise(u * aspect * 14f + seed * 3.1f, v * 14f - seed * 2.9f);
+                        float edge = reach + 0.2f * (broad - 0.5f) + 0.04f * (fine - 0.5f);
+                        float alpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((edge - start) / 0.34f)) * (0.82f + 0.18f * fine);
+                        pixels[y * width + x] = new Color32(238, 242, 244, (byte)Mathf.RoundToInt(Mathf.Clamp01(alpha) * 255f));
+                    }
+                }
+
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                File.WriteAllBytes(path, texture.EncodeToPNG());
+                Object.DestroyImmediate(texture);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.filterMode = FilterMode.Bilinear;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        /// <summary>
+        /// 흐림 화면용 RenderTexture id를 크기 size로 찾거나 만들어 돌려준다. 다른 칸 그림과 달리 깊이와 계단 줄이기 없이 부드럽게 늘어나게 둔다.
+        /// </summary>
+        private static RenderTexture EnsureBlurTexture(string id, Vector2 size)
+        {
+            RenderTexture texture = EnsureRenderTexture(id, size);
+            if (texture.antiAliasing != 1 || texture.depth != 0)
+            {
+                texture.Release();
+                texture.antiAliasing = 1;
+                texture.depth = 0;
+            }
+
+            texture.filterMode = FilterMode.Bilinear;
+            EditorUtility.SetDirty(texture);
+            return texture;
         }
 
         /// <summary>
@@ -3293,38 +3895,6 @@ namespace IntroCuttoon.EditorTools
         }
 
         /// <summary>
-        /// 원 머리와 둥근 몸통으로 된 사람 도형을 parent의 정규화 위치 anchor에 발끝 기준으로 세운다.
-        /// 키는 너비 width의 2.1배다. 사람 묶음 RectTransform을 돌려준다.
-        /// </summary>
-        private static RectTransform CreatePerson(Transform parent, string name, Vector2 anchor, float width, Color color)
-        {
-            RectTransform person = CreateRect(parent, name);
-            SetPoint(person, anchor, new Vector2(width, width * 2.1f), new Vector2(0.5f, 0f));
-            SetAnchors(CreateImage(person, "Body", _rounded, color).rectTransform, 0f, 0f, 1f, 0.66f);
-            SetAnchors(CreateImage(person, "Head", _circle, color).rectTransform, 0.18f, 0.7f, 0.82f, 1f);
-            return person;
-        }
-
-        /// <summary>
-        /// 칸 안의 정규화 영역에 타원 눈을 만든다. 흰자 안에 홍채, 동공, 동공에 비친 reflection 색 원을 두고 흰자 밖은 잘라 낸다.
-        /// 홍채 크기는 칸 크기 panelSize로 구한 눈 높이에 맞춘다. 흰자 RectTransform을 돌려준다.
-        /// </summary>
-        private static RectTransform CreateEye(RectTransform panel, Vector2 panelSize, float xMin, float yMin, float xMax, float yMax, Color reflection)
-        {
-            Image white = CreateImage(panel, "Eye", _circle, Gray(0.86f));
-            SetAnchors(white.rectTransform, xMin, yMin, xMax, yMax);
-            white.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            float eyeHeight = (yMax - yMin) * panelSize.y;
-            Image iris = CreateImage(white.transform, "Iris", _circle, Gray(0.32f));
-            SetPoint(iris.rectTransform, new Vector2(0.5f, 0.5f), Vector2.one * (eyeHeight * 0.82f));
-            Image pupil = CreateImage(iris.transform, "Pupil", _circle, Gray(0.07f));
-            SetPoint(pupil.rectTransform, new Vector2(0.5f, 0.5f), Vector2.one * (eyeHeight * 0.42f));
-            Image glint = CreateImage(pupil.transform, "Reflection", _circle, reflection);
-            SetPoint(glint.rectTransform, new Vector2(0.38f, 0.62f), Vector2.one * (eyeHeight * 0.2f));
-            return white.rectTransform;
-        }
-
-        /// <summary>
         /// parent 안의 정규화 위치 points(x, y 쌍)마다 작은 별 점을 만든다.
         /// </summary>
         private static void CreateStars(RectTransform parent, float[] points)
@@ -3333,18 +3903,6 @@ namespace IntroCuttoon.EditorTools
             {
                 Image star = CreateImage(parent, "Star" + i, _circle, Gray(0.6f));
                 SetPoint(star.rectTransform, new Vector2(points[i * 2], points[i * 2 + 1]), new Vector2(5f, 5f));
-            }
-        }
-
-        /// <summary>
-        /// parent 안의 정규화 위치 points(x, y 쌍)마다 흰 서리 점을 alpha 투명도로 만든다. 점 크기는 차례로 조금씩 다르다.
-        /// </summary>
-        private static void CreateFrostDots(RectTransform parent, float[] points, float alpha)
-        {
-            for (int i = 0; i < points.Length / 2; i++)
-            {
-                Image dot = CreateImage(parent, "FrostDot" + i, _circle, new Color(1f, 1f, 1f, alpha));
-                SetPoint(dot.rectTransform, new Vector2(points[i * 2], points[i * 2 + 1]), Vector2.one * (20f + (i % 3) * 10f));
             }
         }
 
