@@ -297,6 +297,8 @@ namespace EyeMaze
         public float BlinkAmount => _blinkAmount;
         public string ReturnText => Strings.Get("ui.return_choice", _returnText);
         public float Burden => _burden;
+        /// <summary>테스트 전투 씬에서 켠다. 켜져 있으면 들여다보는 동안 깜빡임과 시간에 따른 부담감 차오름을 멈춘다. 기본은 꺼져 있다.</summary>
+        public bool BattleMode { get; set; }
         /// <summary>내담자의 휴식 신호가 나타난 상태인지</summary>
         public bool RestRequested => _restRequested;
         /// <summary>신호 동안 장면 설명 자리에 보여 줄 쉬자는 대사</summary>
@@ -486,9 +488,9 @@ namespace EyeMaze
             if (_mode == Mode.Gaze && !_inAbyss && !_reading)
             {
                 // 벽 변화 연출 중에는 깜빡임 시간을 세지 않는다.
-                if (_respawnEffectT < 0f) TickBlink(dt);
+                if (_respawnEffectT < 0f && !BattleMode) TickBlink(dt);
                 // 깜빡임 회전과 벽 변화 연출 중에는 부담감을 채우지 않음
-                if (Application.isPlaying && !_blinkTurning && !_wallChange.IsPlaying) TickBurden(dt);
+                if (Application.isPlaying && !_blinkTurning && !_wallChange.IsPlaying && !BattleMode) TickBurden(dt);
             }
             if (_reading) _readT += dt;
 
@@ -965,6 +967,15 @@ namespace EyeMaze
         }
 
         // 대화
+
+        /// <summary>
+        /// 부담감을 delta만큼 바꾼다. 테스트 전투 씬에서 맞을 때와 다시 시작할 때 쓴다. 가득 차도 상담을 끝내지 않는다.
+        /// delta를 사용하며, 0~1로 맞춘 _burden을 바꾼다.
+        /// </summary>
+        public void AddBurden(float delta)
+        {
+            _burden = Mathf.Clamp01(_burden + delta);
+        }
 
         /// <summary>
         /// 선택지를 고를 수 있는지 판단한다.
