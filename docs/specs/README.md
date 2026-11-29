@@ -27,9 +27,9 @@
 | 대사 CSV나 `Flashbacks.csv`에 새 열 | `dialogue-editor` + 그 열을 쓰는 영역 + 글 칸이면 `localization`(LOC-08) |
 | 새 감정 | `emotion-maze` + `dialogue-editor`(`emotion` 열) |
 | 깜빡임·회상 중 멈추는 것 | `blink-maze` + `burden`(BURDEN-01) + `memory-fragments`(MEM-03) |
-| 층 문 여는 조건 | `dialogue`(DLG-11, DLG-12, DLG-14) + `burden`(BURDEN-07) |
+| 층 문 여는 조건 | `dialogue`(DLG-06, DLG-11, DLG-12) + `memory-fragments`(MEM-08) + `burden`(BURDEN-07) |
 | 새 회상 | `memory-fragments` + 감정이 바뀌면 `emotion-maze` + 문을 열면 `dialogue` |
 | 눈 위 표현(눈물, 떨림, 눈꺼풀) | `burden` + `emotion-maze`(EMO-02) + `blink-maze`(BLINK-05) |
-| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) |
+| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) + `memory-fragments`(MEM-09) |
 | 새 컷신 구간 | 그 영역 + `dialogue`(DLG-09 빨리감기) |
 | 엔딩 조건 | `dialogue-editor`(EDITOR-10) + `burden`(BURDEN-03) |
