@@ -721,9 +721,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "\u25B6 \uCC3D\uBC16\uC744 \uD5A5\uD574 \uB3CC\uC544\uAC04 \uACE0\uAC1C.
-    \uD750\uB974\uB294 \uC801\uB9C9\uC744 \uAE68\uB294 \uAC74 \uC26C\uC9C0 \uC54A\uACE0
-    \uBB34\uB98E\uC744 \uCE58\uB294 \uC190\uAC00\uB77D \uC18C\uB9AC\uBFD0\uC774\uB2E4."
+  m_Text: "\uC740\uC7AC\uC758 \uB9C8\uC74C\uC774 \uB4E4\uB9B0\uB2E4."
 --- !u!1 &41425605
 GameObject:
   m_ObjectHideFlags: 0
@@ -17964,7 +17962,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "* \uC5B4\uAE68\uC5D0\uC11C \uD798\uC774 \uC870\uAE08 \uBE60\uC84C\uB2E4."
+  m_Text: "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uAC00\uC7A5 \uAE4A\uC740 \uACF3\uC73C\uB85C
+    \uB4E4\uC5B4\uC654\uB2E4."
 --- !u!114 &858146609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20069,7 +20068,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "   \uC120\uD0DD\uC9C0 2"
+  m_Text: "   \uC740\uC7AC\uC528, \uC624\uB298 \uC5B4\uB5A4 \uC77C\uB85C \uC624\uC168\uB098\uC694?"
 --- !u!222 &984894231
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21069,7 +21068,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "\u25B6 \uC120\uD0DD\uC9C0 1"
+  m_Text: "\u25B6 \uC1FC\uD33D \uB179\uD134 20\uBC88. \uC190\uAC00\uB77D\uC740\u2026
+    \uC544\uC9C1 \uADF8 \uACE1\uC744 \uAE30\uC5B5\uD558\uACE0 \uC788\uB098 \uBD10\uC694."
 --- !u!222 &1021435106
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -21391,7 +21391,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "   \uC120\uD0DD\uC9C0 3"
+  m_Text: "   \uC5B5\uC9C0\uB85C \uB9D0\uC500\uD558\uB824\uACE0 \uD558\uC9C0 \uC54A\uC73C\uC154\uB3C4
+    \uB3FC\uC694."
 --- !u!222 &1036565336
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22581,9 +22582,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.14619751, y: -0.06214306, z: -0}
+  - {x: -0.20415579, y: -0.048692606, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.14619751, y: 0.06214306, z: 0}
+  - {x: 0.20415579, y: 0.048692606, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -32527,7 +32528,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.39093426
+    widthMultiplier: 0.47979495
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -32554,8 +32555,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3254902}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3254902}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49803922}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49803922}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -39392,9 +39393,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.043450627, y: -0.10235929, z: -0}
+  - {x: 0.034015678, y: -0.14292553, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.043450627, y: 0.10235929, z: 0}
+  - {x: -0.034015678, y: 0.14292553, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -42008,7 +42009,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2037551238
 RectTransform:
   m_ObjectHideFlags: 0

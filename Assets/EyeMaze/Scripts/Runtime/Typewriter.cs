@@ -48,7 +48,8 @@ namespace EyeMaze
         void OnDisable()
         {
             _active.Remove(this);
-            Complete();
+            // 에디트 모드에서 꺼질 때는 씬에 저장된 글을 그대로 둔다.
+            if (Application.isPlaying) Complete();
         }
 
         void Update()
