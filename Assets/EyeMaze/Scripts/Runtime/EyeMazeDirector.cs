@@ -1746,8 +1746,15 @@ namespace EyeMaze
                 if (Application.isPlaying) CheckUnlockedChoices();
                 // 회상 방과 대본이 있으면 글 대신 회상을 재생한다
                 bool flashback = Application.isPlaying && _flashback != null && _flashback.CanPlay(f.Flag);
-                // 단서 대화만 쓰면 회상이 없는 파편은 글 대신 바로 단서 대화를 연다
-                if (!flashback && _clueTalkOnly && Application.isPlaying) { _velocity = Vector2.zero; StopBump(); StartClueTalk(f); return; }
+                // 단서 대화만 쓰면 회상이 없는 파편은 글 대신 바로 단서 대화를 연다. 회상 뒤에 나타나던 파편도 이때 나타난다.
+                if (!flashback && _clueTalkOnly && Application.isPlaying)
+                {
+                    _velocity = Vector2.zero;
+                    StopBump();
+                    ShowFragmentsAfter(f.Flag);
+                    StartClueTalk(f);
+                    return;
+                }
                 if (!flashback) _message = Strings.Get("msg.fragment", ("title", f.Title), ("text", f.Text));
                 if (Application.isPlaying) { _reading = true; _readT = 0f; _velocity = Vector2.zero; StopBump(); }
                 if (!flashback) continue;

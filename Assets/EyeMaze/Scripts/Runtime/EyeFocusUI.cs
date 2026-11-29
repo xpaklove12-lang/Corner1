@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 
 using UnityEngine;
 using UnityEngine.UI;
@@ -54,8 +55,8 @@ namespace EyeMaze
         [SerializeField] private GameObject _choicePanel;
         [SerializeField] private Button[] _optionButtons = new Button[3];
         [SerializeField] private Text[] _optionLabels = new Text[3];
-        [Tooltip("커서가 가리키는 선택지 앞에 붙는 표시")]
-        [SerializeField] private string _cursorMark = "▶ ";
+        [Tooltip("선택지마다 글 왼쪽에 있는 커서 표시. 커서가 가리키는 선택지의 것만 보인다")]
+        [SerializeField] private Text[] _cursorMarks = new Text[3];
         [SerializeField] private Color _selectedColor = new Color(1f, 0.85f, 0.4f, 1f);
         [SerializeField] private Color _unselectedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
 
@@ -187,10 +188,11 @@ namespace EyeMaze
                 SetActive(_optionButtons[i].gameObject, show);
                 if (!show) continue;
                 bool selected = i == d.ChoiceCursor;
-                string prefix = selected ? _cursorMark : new string(' ', _cursorMark.Length + 1);
-                Set(_optionLabels[i], prefix + choices[i].Text);
+                Set(_optionLabels[i], WrapByWord(_optionLabels[i], choices[i].Text));
+                if (_cursorMarks[i].enabled != selected) _cursorMarks[i].enabled = selected;
                 Color c = selected ? _selectedColor : _unselectedColor;
                 if (_optionLabels[i].color != c) _optionLabels[i].color = c;
+                if (_cursorMarks[i].color != c) _cursorMarks[i].color = c;
             }
         }
 
@@ -239,6 +241,35 @@ namespace EyeMaze
         private static void SetActive(GameObject go, bool on)
         {
             if (go.activeSelf != on) go.SetActive(on);
+        }
+
+        /// <summary>
+        /// 글을 띄어쓰기 자리에서만 끊어 글 칸 너비에 맞게 줄을 바꾼다. 한 단어가 칸보다 길면 그 단어는 Text가 알아서 끊는다.
+        /// t(글 칸의 글꼴, 크기, 너비)와 s를 사용하며, 줄바꿈을 넣은 글을 반환한다.
+        /// </summary>
+        private static string WrapByWord(Text t, string s)
+        {
+            float width = t.rectTransform.rect.width;
+            if (string.IsNullOrEmpty(s) || width <= 0f) return s;
+            // 줄을 바꾸지 않았을 때의 너비를 잰다.
+            TextGenerationSettings settings = t.GetGenerationSettings(new Vector2(float.MaxValue, float.MaxValue));
+            settings.horizontalOverflow = HorizontalWrapMode.Overflow;
+            TextGenerator generator = t.cachedTextGeneratorForLayout;
+            float unit = Mathf.Max(0.0001f, t.pixelsPerUnit);
+
+            var result = new StringBuilder();
+            string line = "";
+            foreach (string word in s.Split(' '))
+            {
+                string trial = line.Length == 0 ? word : line + " " + word;
+                if (line.Length > 0 && generator.GetPreferredWidth(trial, settings) / unit > width)
+                {
+                    result.Append(line).Append('\n');
+                    line = word;
+                }
+                else line = trial;
+            }
+            return result.Append(line).ToString();
         }
 
         /// <summary>
