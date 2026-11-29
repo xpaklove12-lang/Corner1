@@ -22418,9 +22418,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.17446236, y: -0.11462706, z: -0}
+  - {x: 0.15625843, y: -0.07844124, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.17446236, y: 0.11462706, z: 0}
+  - {x: -0.15625843, y: 0.07844124, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -25132,6 +25132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1265701163}
   - component: {fileID: 1265701164}
+  - component: {fileID: 1265701165}
   m_Layer: 0
   m_Name: "\uB208 (Eye)"
   m_TagString: Untagged
@@ -25212,6 +25213,25 @@ MonoBehaviour:
   - {fileID: 1987405902}
   - {fileID: 1470189084}
   - {fileID: 395232667}
+--- !u!114 &1265701165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1265701162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9228d5615c83884cbbf12e96081be1d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BurdenLashes
+  _director: {fileID: 534245099}
+  _eye: {fileID: 1265701164}
+  _fullColor: {r: 0.95, g: 0.2, b: 0.2, a: 1}
+  _followSeconds: 0.3
+  _trembleFrom: 0.8
+  _trembleAmount: 0.06
+  _trembleSpeed: 40
 --- !u!1 &1272689209
 GameObject:
   m_ObjectHideFlags: 0
@@ -28014,7 +28034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1385210473
 RectTransform:
   m_ObjectHideFlags: 0
@@ -32369,7 +32389,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.47782278
+    widthMultiplier: 0.4187725
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -32396,8 +32416,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49411765}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49411765}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.38039216}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.38039216}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -39240,9 +39260,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.08023948, y: -0.122123286, z: -0}
+  - {x: 0.054908376, y: 0.10938114, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.08023948, y: 0.122123286, z: 0}
+  - {x: -0.054908376, y: -0.10938114, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035

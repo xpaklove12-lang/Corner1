@@ -117,6 +117,8 @@ namespace EyeMaze
 
         /// <summary>눈꺼풀이 닫힌 정도 (0 = 뜸, 1 = 완전히 감김)</summary>
         public float Closed { get => _closed; set => _closed = Mathf.Clamp01(value); }
+        /// <summary>속눈썹 선 목록. 다른 연출이 색이나 모양을 덧입힐 때 읽는다.</summary>
+        public LineRenderer[] Lashes => _lashes;
 
         /// <summary>
         /// 윗눈꺼풀이 지나는 점을 계산한다. 눈이 감길수록 가운데 선으로 내려온다.
