@@ -22581,9 +22581,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.043164365, y: -0.15098268, z: -0}
+  - {x: -0.14619751, y: -0.06214306, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.043164365, y: 0.15098268, z: 0}
+  - {x: 0.14619751, y: 0.06214306, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -28541,7 +28541,7 @@ Camera:
   far clip plane: 50
   field of view: 60
   orthographic: 1
-  orthographic size: 4.5
+  orthographic size: 5.8
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -28574,7 +28574,7 @@ Transform:
   m_GameObject: {fileID: 1413807249}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.61, z: -10}
+  m_LocalPosition: {x: 100, y: -0.6, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32527,7 +32527,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.38775578
+    widthMultiplier: 0.39093426
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -32554,8 +32554,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.32156864}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.32156864}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3254902}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3254902}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -34715,7 +34715,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1665256227
 RectTransform:
   m_ObjectHideFlags: 0
@@ -39392,9 +39392,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.10567324, y: -0.030266184, z: -0}
+  - {x: 0.043450627, y: -0.10235929, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.10567324, y: 0.030266184, z: 0}
+  - {x: -0.043450627, y: 0.10235929, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
