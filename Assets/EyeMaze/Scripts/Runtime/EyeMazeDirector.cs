@@ -249,6 +249,8 @@ namespace EyeMaze
         // 단서 대화 중인지, 그 대화를 연 단서의 글
         [NonSerialized] private bool _clueTalk;
         [NonSerialized] private string _clueText;
+        // 단서 대화 선택지에서 커서가 가리키는 화면 번호
+        [NonSerialized] private int _choiceCursor;
         [NonSerialized] private float _readT;
         [NonSerialized] private bool _typingPrev;
         [NonSerialized] private bool _acceptedLastFrame;
@@ -331,6 +333,8 @@ namespace EyeMaze
         public bool InAbyss => _mode == Mode.Gaze && _inAbyss;
         /// <summary>단서를 봐서 선택지가 새로 열렸고 아직 대화로 돌아가지 않았는지</summary>
         public bool NewTalkReady => _newTalkReady;
+        /// <summary>단서 대화 선택지에서 커서가 가리키는 화면 번호 (0부터)</summary>
+        public int ChoiceCursor => _choiceCursor;
         /// <summary>단서를 주워 그 단서의 대화가 떠 있는지</summary>
         public bool InClueTalk => _mode == Mode.Talk && _clueTalk;
         /// <summary>단서 대화의 글. 지금 장면에 장면 설명이 있으면 그 글, 없으면 단서의 제목과 내용</summary>
@@ -1220,7 +1224,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 다른 장면으로 간다. 이미 지나온 장면이면 그곳까지 되감는다 (뒤로가기가 꼬이지 않게).
-        /// id를 사용하며, 지금 장면과 지나온 장면 목록을 바꾼다.
+        /// id를 사용하며, 지금 장면과 지나온 장면 목록, 선택지 커서를 바꾼다.
         /// </summary>
         public void GoTo(string id)
         {
@@ -1232,6 +1236,7 @@ namespace EyeMaze
             if (seen >= 0) _nodeHistory.RemoveRange(seen, _nodeHistory.Count - seen);
             else if (cur != null) _nodeHistory.Add(cur.Id);
             _currentNodeId = id;
+            _choiceCursor = 0;
         }
 
         /// <summary>
@@ -1491,14 +1496,23 @@ namespace EyeMaze
             {
                 // 대화는 단서 대화로만 하므로, 그 밖의 대화 모드는 눈 화면으로 되돌린다.
                 if (_mode == Mode.Talk && !_clueTalk) ToggleGaze();
-                bool close = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
-                             || (pad != null && pad.buttonSouth.wasPressedThisFrame);
-                // 선택지가 없는 단서 대화는 글이 다 찍힌 뒤 진행 키로 닫는다.
-                if (close && InClueTalk && !BlockTalkKeys && CurrentChoices().Count == 0
-                    && _readT > 0.3f && !Typewriter.AnyTyping && !_typingPrev)
+                bool confirm = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
+                               || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+                if (InClueTalk && !BlockTalkKeys)
                 {
-                    EndClueTalk();
-                    return;
+                    int count = CurrentChoices().Count;
+                    // 글이 다 찍힌 뒤에만 진행 키를 받는다. 찍히는 중의 진행 키는 GameFlow가 글을 다 보이는 데 쓴다.
+                    bool ready = confirm && _readT > 0.3f && !Typewriter.AnyTyping && !_typingPrev;
+                    // 선택지가 없는 단서 대화는 진행 키로 닫는다.
+                    if (count == 0)
+                    {
+                        if (ready) { EndClueTalk(); return; }
+                    }
+                    else
+                    {
+                        MoveChoiceCursor(kb, pad, count);
+                        if (ready) { ChooseOption(_choiceCursor); return; }
+                    }
                 }
             }
             if (_reading)
@@ -1822,6 +1836,20 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 위아래 입력으로 단서 대화 선택지의 커서를 옮긴다. 끝에서 넘어가면 반대쪽 끝으로 간다.
+        /// kb, pad와 선택지 수 count를 사용하며, _choiceCursor를 바꾼다.
+        /// </summary>
+        private void MoveChoiceCursor(Keyboard kb, Gamepad pad, int count)
+        {
+            int step = 0;
+            if (kb != null && (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame)) step--;
+            if (kb != null && (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame)) step++;
+            if (pad != null && pad.dpad.up.wasPressedThisFrame) step--;
+            if (pad != null && pad.dpad.down.wasPressedThisFrame) step++;
+            _choiceCursor = ((Mathf.Clamp(_choiceCursor, 0, count - 1) + step) % count + count) % count;
+        }
+
+        /// <summary>
         /// 주운 단서의 대화를 연다. 대사 CSV에 단서의 Flag ID와 같은 장면이 있으면 그 장면의 선택지가 나오고, 없으면 단서 글만 보인다.
         /// f(주운 파편)와 지금 대화를 사용하며, 모드, 단서 대화 상태, 지금 장면, 단서 글, 대화 기록을 바꾼다.
         /// </summary>
@@ -1835,6 +1863,7 @@ namespace EyeMaze
             _pendingGoto = null;
             _nodeHistory.Clear();
             _currentNodeId = f.Flag ?? "";
+            _choiceCursor = 0;
             _clueText = Strings.Get("msg.fragment", ("title", f.Title), ("text", f.Text));
             _message = "";
             // 단서 글을 대화 기록에 남기고, 같은 장면의 설명이 다시 남지 않게 한다.

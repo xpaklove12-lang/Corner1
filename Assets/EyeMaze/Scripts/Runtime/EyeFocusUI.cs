@@ -7,37 +7,42 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 눈에만 집중하는 화면의 UI. 상황마다 화면 하나만 켠다(단서, 반응, 엔딩, 들여다보는 중에는 없음).
+    /// 눈에만 집중하는 화면의 UI. 단서 대화는 아래 대화창(초상화, 이름, 대사)과 가운데 선택지 칸으로, 엔딩은 엔딩 화면으로 보여 준다.
     /// 부담감은 위쪽 가로 게이지로 늘 보여 준다. 에디트 모드에서도 갱신되고, 미리 볼 화면을 고르면 그 화면만 켠다.
     /// </summary>
     [ExecuteAlways]
     public class EyeFocusUI : MonoBehaviour
     {
         /// <summary>상황마다 보이는 화면</summary>
-        public enum FocusScreen { None, Clue, Response, Ending }
+        public enum FocusScreen { None, Talk, Choice, Ending }
 
         [Header("연결")]
         [SerializeField] private EyeMazeDirector _director;
 
         [Header("편집 미리보기")]
-        [Tooltip("에디트 모드에서 이 화면만 켜서 본다. None이면 씬에 저장된 대로 둔다")]
+        [Tooltip("에디트 모드에서 이 화면만 켜서 본다. Talk는 대화창, Choice는 대화창과 선택지 칸. None이면 씬에 저장된 대로 둔다")]
         [SerializeField] private FocusScreen _editPreview = FocusScreen.None;
 
-        [Header("단서 화면")]
-        [Tooltip("단서를 주웠을 때 뜨는 화면 (단서 글과 선택지)")]
-        [SerializeField] private GameObject _cluePanel;
-        [SerializeField] private Text _clueText;
+        [Header("대화창")]
+        [Tooltip("단서 글과 반응이 이어서 나오는 아래 대화창")]
+        [SerializeField] private GameObject _talkPanel;
+        [SerializeField] private Image _portrait;
+        [SerializeField] private Text _nameText;
+        [SerializeField] private Text _lineText;
+        [Tooltip("한 줄이 다 찍혀 넘길 수 있을 때 깜빡이는 표시")]
+        [SerializeField] private Text _advanceMark;
+        [Tooltip("넘김 표시가 한 번 깜빡이는 시간(초)")]
+        [SerializeField] private float _advanceBlinkSeconds = 0.8f;
+
+        [Header("선택지 칸")]
+        [Tooltip("대사가 다 찍힌 뒤 화면 가운데에 뜨는 선택지 칸")]
+        [SerializeField] private GameObject _choicePanel;
         [SerializeField] private Button[] _optionButtons = new Button[3];
         [SerializeField] private Text[] _optionLabels = new Text[3];
-        [Tooltip("단서 글 앞에 붙는 표시")]
-        [SerializeField] private string _cluePrefix = "▶ ";
-
-        [Header("반응 화면")]
-        [Tooltip("말을 고른 뒤 손님의 반응을 한 줄씩 보여 주는 화면")]
-        [SerializeField] private GameObject _responsePanel;
-        [SerializeField] private Text _responseText;
-        [Tooltip("반응 앞에 붙는 표시")]
-        [SerializeField] private string _responsePrefix = "* ";
+        [Tooltip("커서가 가리키는 선택지 앞에 붙는 표시")]
+        [SerializeField] private string _cursorMark = "▶ ";
+        [SerializeField] private Color _selectedColor = new Color(1f, 0.85f, 0.4f, 1f);
+        [SerializeField] private Color _unselectedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
 
         [Header("엔딩 화면")]
         [Tooltip("엔딩 설명과 엔딩 대사를 보여 주는 화면")]
@@ -67,6 +72,8 @@ namespace EyeMaze
 
         [NonSerialized] private float _burdenShown = -1f;
         [NonSerialized] private float _burdenAlpha = -1f;
+        // 마지막으로 초상화를 찾은 손님 이름
+        [NonSerialized] private string _portraitName;
 
         void Update()
         {
@@ -79,9 +86,8 @@ namespace EyeMaze
 
             if (Application.isPlaying)
             {
-                UpdateClue(d);
-                UpdateResponse(d);
-                UpdateEnding(d);
+                if (d.InClueTalk) UpdateTalk(d);
+                if (d.CurrentMode == EyeMazeDirector.Mode.Ending) UpdateEnding(d);
             }
 
             UpdateBurdenGauge(d.Burden);
@@ -96,55 +102,65 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 디렉터 상태에 맞는 화면을 고른다. 엔딩이면 엔딩, 단서 대화에서 반응을 넘기는 중이면 반응, 단서 대화면 단서, 그 밖에는 없음.
-        /// d의 모드와 단서 대화 상태를 사용하며, 보일 화면을 반환한다.
+        /// 디렉터 상태에 맞는 화면을 고른다. 엔딩이면 엔딩, 단서 대화에서 고를 말이 있고 반응을 넘기는 중이 아니면 선택지, 그 밖의 단서 대화는 대화창, 나머지는 없음.
+        /// 선택지 칸은 대사가 다 찍힌 뒤에 뜬다. d의 모드, 단서 대화 상태, 선택지를 사용하며, 보일 화면을 반환한다.
         /// </summary>
         private static FocusScreen ScreenOf(EyeMazeDirector d)
         {
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending) return FocusScreen.Ending;
-            if (d.InClueTalk) return d.IsReadingResponse ? FocusScreen.Response : FocusScreen.Clue;
-            return FocusScreen.None;
+            if (!d.InClueTalk) return FocusScreen.None;
+            bool choosing = !d.IsReadingResponse && d.CurrentChoices().Count > 0 && !Typewriter.AnyTyping;
+            return choosing ? FocusScreen.Choice : FocusScreen.Talk;
         }
 
         /// <summary>
-        /// 고른 화면 하나만 켜고 나머지 화면은 끈다. None이면 모두 끈다.
-        /// screen을 사용하며, 단서·반응·엔딩 화면의 활성 상태를 바꾼다.
+        /// 고른 화면만 켜고 나머지 화면은 끈다. 선택지 화면은 대화창과 선택지 칸을 함께 켠다. None이면 모두 끈다.
+        /// screen을 사용하며, 대화창, 선택지 칸, 엔딩 화면의 활성 상태를 바꾼다.
         /// </summary>
         private void ShowOnly(FocusScreen screen)
         {
-            SetActive(_cluePanel, screen == FocusScreen.Clue);
-            SetActive(_responsePanel, screen == FocusScreen.Response);
+            SetActive(_talkPanel, screen == FocusScreen.Talk || screen == FocusScreen.Choice);
+            SetActive(_choicePanel, screen == FocusScreen.Choice);
             SetActive(_endingPanel, screen == FocusScreen.Ending);
         }
 
         /// <summary>
-        /// 단서 화면의 단서 글과 선택지를 채운다. 선택지가 없으면 버튼을 모두 숨긴다.
-        /// d의 단서 글과 지금 선택지를 사용하며, 단서 글과 선택지 버튼의 활성 상태, 글을 바꾼다.
+        /// 대화창의 초상화, 이름, 대사와 넘김 표시, 선택지 칸의 글과 커서를 채운다. 반응을 넘기는 중이면 반응 줄을, 아니면 단서 글을 보여 준다.
+        /// d의 손님, 단서 글, 문구, 선택지, 커서를 사용하며, 대화창과 선택지 칸의 글, 색, 활성 상태, _portraitName을 바꾼다.
         /// </summary>
-        private void UpdateClue(EyeMazeDirector d)
+        private void UpdateTalk(EyeMazeDirector d)
         {
-            if (!d.InClueTalk || d.IsReadingResponse) return;
-            string clue = d.Personalize(d.ClueSituation);
-            Set(_clueText, string.IsNullOrEmpty(clue) ? "" : _cluePrefix + clue);
+            string name = d.Person != null ? d.Person.DisplayName : "";
+            // 손님이 바뀔 때만 씬의 필드 인물에서 초상화를 다시 찾는다. 못 찾으면 씬에 넣어 둔 초상화를 그대로 쓴다.
+            if (_portraitName != name)
+            {
+                _portraitName = name;
+                Sprite face = FieldNPC.PortraitOf(name);
+                if (face != null) _portrait.sprite = face;
+            }
+            Set(_nameText, Strings.Name(name));
+            Set(_lineText, d.Personalize(d.IsReadingResponse ? d.Message : d.ClueSituation));
 
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentChoices();
+            bool choosing = !d.IsReadingResponse && choices.Count > 0;
+            // 넘길 수 있을 때(반응 중이거나 고를 말이 없을 때) 글이 다 찍히면 넘김 표시가 깜빡인다.
+            bool canAdvance = !choosing && !Typewriter.AnyTyping;
+            bool blinkOn = Mathf.Repeat(Time.unscaledTime, Mathf.Max(0.1f, _advanceBlinkSeconds)) < _advanceBlinkSeconds * 0.6f;
+            bool mark = canAdvance && blinkOn;
+            if (_advanceMark.enabled != mark) _advanceMark.enabled = mark;
+
+            if (!choosing) return;
             for (int i = 0; i < _optionButtons.Length; i++)
             {
                 bool show = i < choices.Count;
                 SetActive(_optionButtons[i].gameObject, show);
-                // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
-                if (show) Set(_optionLabels[i], Strings.Get("ui.choice", ("n", i + 1), ("text", choices[i].Text)));
+                if (!show) continue;
+                bool selected = i == d.ChoiceCursor;
+                string prefix = selected ? _cursorMark : new string(' ', _cursorMark.Length + 1);
+                Set(_optionLabels[i], prefix + choices[i].Text);
+                Color c = selected ? _selectedColor : _unselectedColor;
+                if (_optionLabels[i].color != c) _optionLabels[i].color = c;
             }
-        }
-
-        /// <summary>
-        /// 반응 화면에 지금 반응 줄을 쓴다.
-        /// d의 문구를 사용하며, 반응 글을 바꾼다.
-        /// </summary>
-        private void UpdateResponse(EyeMazeDirector d)
-        {
-            if (!d.InClueTalk || !d.IsReadingResponse) return;
-            Set(_responseText, Prefixed(d.Personalize(d.Message), _responsePrefix));
         }
 
         /// <summary>
@@ -153,7 +169,6 @@ namespace EyeMaze
         /// </summary>
         private void UpdateEnding(EyeMazeDirector d)
         {
-            if (d.CurrentMode != EyeMazeDirector.Mode.Ending) return;
             EndingDef e = d.CurrentEnding;
             Person p = d.Person;
             string sit = e != null && !string.IsNullOrEmpty(e.Situation)
@@ -193,23 +208,6 @@ namespace EyeMaze
         private static void SetActive(GameObject go, bool on)
         {
             if (go.activeSelf != on) go.SetActive(on);
-        }
-
-        /// <summary>
-        /// 빈 줄이 아닌 각 문단 앞에 표시를 붙인다.
-        /// text, prefix를 사용하며, 표시가 붙은 글을 반환한다.
-        /// </summary>
-        private static string Prefixed(string text, string prefix)
-        {
-            if (string.IsNullOrEmpty(text)) return "";
-            string[] lines = text.Split('\n');
-            for (int i = 0; i < lines.Length; i++)
-            {
-                bool startsParagraph = i == 0 || lines[i - 1].Trim().Length == 0;
-                if (lines[i].Trim().Length > 0 && startsParagraph) lines[i] = prefix + lines[i];
-                else if (lines[i].Trim().Length > 0) lines[i] = new string(' ', prefix.Length) + lines[i];
-            }
-            return string.Join("\n", lines);
         }
 
         /// <summary>
