@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace EyeMaze
 {
@@ -23,6 +24,16 @@ namespace EyeMaze
         [SerializeField] private Camera _camera;
         [Tooltip("칸, 벽, 동공 자리를 정하는 사각 미로")]
         [SerializeField] private BoomSquareMaze _square;
+
+        [Header("미로 선택")]
+        [Tooltip("넣으면 손님 설정과 상관없이 이 미로로 시작한다. 레벨을 확인할 때 쓴다. 비우면 지금 손님의 폭발 미로를 쓴다")]
+        [SerializeField] private BoomMazeLayout _testLayout;
+        [Tooltip("Play 중 [ ] 키로 차례로 바꿔 볼 미로 목록. 바꾸면 시험할 미로가 되고 처음부터 시작한다")]
+        [SerializeField] private List<BoomMazeLayout> _testLayouts = new List<BoomMazeLayout>();
+        [Tooltip("공용 문구 파일에 msg.boom_layout이 없을 때 쓰는 글. {name} = 미로 에셋 이름")]
+        [SerializeField, TextArea(1, 2)] private string _layoutMessage = "미로: {name}";
+        [Tooltip("공용 문구 파일에 msg.boom_no_layout이 없을 때 쓰는 글")]
+        [SerializeField, TextArea(1, 2)] private string _noLayoutMessage = "폭발 미로 에셋이 없다.";
 
         [Header("진행")]
         [Tooltip("켜면 폭발 미로를 쓰는 동안 눈이 깜빡이지 않아 미로가 돌지 않는다")]
@@ -116,6 +127,8 @@ namespace EyeMaze
         private bool[,] _safeMap;
         // 문 플래그로 여는 문 중 지금까지 알린 열린 문 수
         private int _openedSeen;
+        // 다음 판을 시작할 때 미로 이름을 알릴지
+        private bool _announceLayout;
         // 단서 Flag ID로 찾은 손님의 파편
         private readonly Dictionary<string, MemoryFragment> _clueFragments = new Dictionary<string, MemoryFragment>();
 
@@ -136,6 +149,8 @@ namespace EyeMaze
             _director.GridOverride = _move;
             _director.SquareGrid = _square;
             _square.PixelSize = LocalPerPixel();
+            _square.CaseGateFlags = _director.ActiveCase != null ? _director.ActiveCase.GateFlags : null;
+            HandleLayoutKeys();
             // 단서 대화와 엔딩 중에는 판을 끝내지 않고 멈춰 둔다. 대화를 닫으면 그 자리에서 이어 간다.
             if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && !_director.InClueTalk)
             {
@@ -196,7 +211,10 @@ namespace EyeMaze
             _graceT = 0f;
             _stage = 0;
             _openedSeen = 0;
-            _square.Generate();
+            BoomMazeLayout layout = CurrentLayout();
+            if (!_square.Load(layout)) _director.Message = Strings.Get("msg.boom_no_layout", _noLayoutMessage);
+            else if (_announceLayout) _director.Message = Strings.Get("msg.boom_layout", _layoutMessage, ("name", layout.name));
+            _announceLayout = false;
             _square.Active = true;
             SetCheckpoint(_square.StartCell);
             _director.WarpGazeTo(_square.CellCenterMaze(_square.StartCell), false);
@@ -439,6 +457,13 @@ namespace EyeMaze
         private void CollectSafeZones()
         {
             Array.Clear(_safeMap, 0, _safeMap.Length);
+            // 미로 에셋을 불러왔으면 에셋의 안전지대를 쓴다.
+            if (_square.Layout != null)
+            {
+                foreach (Vector2Int c in _square.Layout.SafeCells)
+                    if (_square.InBounds(c)) _safeMap[c.x, c.y] = true;
+                return;
+            }
             foreach (BoomSafeZone z in GetComponentsInChildren<BoomSafeZone>())
                 _safeMap[Mathf.Clamp(z.Cell.x, 0, _square.Columns - 1), Mathf.Clamp(z.Cell.y, 0, _square.Rows - 1)] = true;
         }
@@ -690,6 +715,33 @@ namespace EyeMaze
         {
             MemoryFragment f = ClueFragment(flag);
             return f != null && f.Collected;
+        }
+    
+        /// <summary>
+        /// 이번 판에 불러올 미로를 고른다. 시험할 미로가 있으면 그것을, 없으면 지금 손님의 폭발 미로를 쓴다.
+        /// _testLayout과 디렉터의 지금 손님을 사용하며, 미로 에셋 또는 null을 반환한다.
+        /// </summary>
+        private BoomMazeLayout CurrentLayout()
+        {
+            if (_testLayout != null) return _testLayout;
+            return _director.ActiveCase != null ? _director.ActiveCase.BoomMaze : null;
+        }
+
+        /// <summary>
+        /// Play 중 [ ] 키로 넘겨 볼 미로 목록의 이전, 다음 미로를 시험할 미로로 정하고 처음부터 다시 시작한다. 바꾼 미로 이름은 다음 판을 시작할 때 알린다.
+        /// 키 입력, _testLayouts, 지금 미로를 사용하며, _testLayout, _announceLayout, 디렉터의 진행 상태를 바꾼다.
+        /// </summary>
+        private void HandleLayoutKeys()
+        {
+            Keyboard kb = Keyboard.current;
+            if (_testLayouts.Count == 0 || kb == null || !_director.AcceptInput || DialogueLog.BlocksInput) return;
+            int step = kb.rightBracketKey.wasPressedThisFrame ? 1 : kb.leftBracketKey.wasPressedThisFrame ? -1 : 0;
+            if (step == 0) return;
+            int index = _testLayouts.IndexOf(CurrentLayout());
+            index = index < 0 ? (step > 0 ? 0 : _testLayouts.Count - 1) : (index + step + _testLayouts.Count) % _testLayouts.Count;
+            _testLayout = _testLayouts[index];
+            _announceLayout = true;
+            _director.ResetAll();
         }
     }
 }

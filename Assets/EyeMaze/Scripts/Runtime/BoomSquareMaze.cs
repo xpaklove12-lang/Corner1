@@ -9,7 +9,8 @@ namespace EyeMaze
     /// 폭발 미로의 사각 미로. 홍채 원 안을 가로세로 칸이 바둑판처럼 채운다. 칸 전체가 원 안에 드는 칸만 시선이 다니는 미로 칸이고,
     /// 원에 걸친 바깥 칸은 쓰지 않고 그리지도 않는다. 미로를 두르는 테두리 선은 없다. 벽은 칸 경계를 따라 곧은 선이다.
     /// 미로는 바깥에서 안으로 원을 따라 층(외각, 내각)으로 나뉘고, 층 경계와 동공 자리 둘레에 문이 하나씩 있다.
-    /// 층마다 조각이 하나 있어 먹으면 그 층의 안쪽 문이 열린다. 단서 칸 목록이 있으면 조각 대신 단서를 칸에 두고, 문 플래그가 있으면 문은 그 플래그로 열린다. 칸 좌표는 열(0 = 왼쪽)과 행(0 = 아래)이고, 이 오브젝트의 로컬 원점이 원의 한가운데다.
+    /// 미로는 미리 만들어 둔 미로 에셋(BoomMazeLayout)에서 불러온다(Load). 시드 생성은 초안 만들기(BakeDraft)에서만 쓴다.
+    /// 미로 에셋의 단서를 칸에 두고, 문 플래그가 있으면 문은 그 플래그로 열린다. 칸 좌표는 열(0 = 왼쪽)과 행(0 = 아래)이고, 이 오브젝트의 로컬 원점이 원의 한가운데다.
     /// 켜져 있는 동안 원형 미로 층의 벽과 문 그림을 숨긴다. 원형 벽의 판정은 건드리지 않는다.
     /// </summary>
     public class BoomSquareMaze : MonoBehaviour
@@ -18,19 +19,6 @@ namespace EyeMaze
         private const int WALL_SORTING_ORDER = 5;
         private const int SHARD_SORTING_ORDER = 7;
         private const float FIT_EPSILON = 1e-4f;
-
-        /// <summary>단서 칸에 놓을 단서 하나 (단서의 Flag ID와 놓을 층)</summary>
-        [Serializable]
-        private class ClueSlot
-        {
-            [Tooltip("단서(기억 파편)의 Flag ID")]
-            [SerializeField] private string _flag = "";
-            [Tooltip("놓을 층 (0 = 외각)")]
-            [SerializeField, Min(0)] private int _layer;
-
-            public string Flag => _flag;
-            public int Layer => _layer;
-        }
 
         /// <summary>층 사이(또는 가장 안쪽 층과 동공 자리 사이)의 문 하나</summary>
         private class Gate
@@ -56,7 +44,7 @@ namespace EyeMaze
         [SerializeField] private List<float> _layerRadii = new List<float> { 1.9f };
 
         [Header("생성")]
-        [Tooltip("미로를 만드는 시드. 같은 시드면 언제나 같은 미로다")]
+        [Tooltip("초안 만들기의 기본 시드. 같은 시드면 언제나 같은 초안이다")]
         [SerializeField] private int _seed = 7;
         [Tooltip("막다른 길을 줄이기 위해 층 안에서 추가로 뚫는 벽 비율")]
         [SerializeField, Range(0f, 0.4f)] private float _loopChance = 0.08f;
@@ -82,13 +70,11 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _shardPulseRate = 1.5f;
 
         [Header("단서 칸")]
-        [Tooltip("비우지 않으면 조각 대신 이 단서들을 층마다 칸에 둔다. 단서를 줍는 일은 폭발 미로가 한다")]
-        [SerializeField] private List<ClueSlot> _clues = new List<ClueSlot>();
-        [Tooltip("같은 층의 단서 칸끼리, 그리고 층에 들어온 칸과 떨어져야 하는 최소 칸 거리(가로 + 세로)")]
+        [Tooltip("초안 만들기에서 같은 층의 단서 칸끼리, 그리고 층에 들어온 칸과 떨어져야 하는 최소 칸 거리(가로 + 세로)")]
         [SerializeField, Min(1)] private int _clueSpacing = 3;
 
         [Header("문 플래그")]
-        [Tooltip("비우지 않으면 문은 조각이 아니라 이 플래그가 켜질 때 열린다. 바깥 문부터 적는다")]
+        [Tooltip("비우지 않으면 문은 조각이 아니라 이 플래그가 켜질 때 열린다. 바깥 문부터 적는다. 손님의 문 플래그를 넘겨받으면 그쪽을 쓴다")]
         [SerializeField] private List<string> _gateFlags = new List<string>();
         [Tooltip("공용 문구 파일에 msg.boom_gate_locked_talk가 없을 때 쓰는 글")]
         [SerializeField, TextArea(1, 2)] private string _gateLockedTalkMessage = "아직 열리지 않는 문이다.";
@@ -109,7 +95,10 @@ namespace EyeMaze
         private LineRenderer[] _shardLines = new LineRenderer[0];
         // 단서마다 놓인 칸, 보이는지, 단서 그림
         private Vector2Int[] _clueCells = new Vector2Int[0];
+        private string[] _clueFlags = new string[0];
         private bool[] _clueVisible = new bool[0];
+        // 불러온 미로 에셋. 없으면 미로가 만들어지지 않은 상태다.
+        private BoomMazeLayout _layout;
         private LineRenderer[] _clueLines = new LineRenderer[0];
         // 그려진 벽과 문. 경계 하나에 선 하나다. 열린 경계와 원 테두리 쪽 경계는 없다.
         private LineRenderer[,] _wallV;
@@ -138,13 +127,31 @@ namespace EyeMaze
         /// <summary>층 수. 층 경계 원 수보다 하나 많다. 0이 가장 바깥(외각)이다.</summary>
         public int LayerCount => _layerRadii.Count + 1;
         /// <summary>시선이 시작하는 칸. 지정한 칸이 외각 칸이 아니면 같은 열의 가장 아래 외각 칸이다.</summary>
-        public Vector2Int StartCell => ResolveStart();
+        public Vector2Int StartCell => _layout != null ? _layout.StartCell : ResolveStart();
         /// <summary>
         /// 화면 한 픽셀이 이 미로 기준으로 얼마인지. 폭발 미로가 카메라로 구해 넘긴다. 0보다 크면 벽과 문 굵기를 이 값의 정수배로 맞춘다.
         /// </summary>
         public float PixelSize { get; set; }
-        /// <summary>미로 모양 설정이 바뀌었는지 알아보는 값</summary>
+        /// <summary>미로 모양 설정이 바뀌었는지 알아보는 값. 실행마다 달라질 수 있어 저장하지 않는다</summary>
         public int GeometryKey => HashCode.Combine(_cellSize, _outerRadius, _innerRadius);
+        /// <summary>
+        /// 미로 에셋에 저장해 모양이 같은지 비교하는 값. 칸 크기, 반지름, 층 경계를 천분의 일 단위로 반올림해 언제나 같은 값이 나온다.
+        /// </summary>
+        public int ShapeKey
+        {
+            get
+            {
+                unchecked
+                {
+                    int key = 17;
+                    key = key * 31 + Mathf.RoundToInt(_cellSize * 1000f);
+                    key = key * 31 + Mathf.RoundToInt(_outerRadius * 1000f);
+                    key = key * 31 + Mathf.RoundToInt(_innerRadius * 1000f);
+                    foreach (float r in _layerRadii) key = key * 31 + Mathf.RoundToInt(r * 1000f);
+                    return key;
+                }
+            }
+        }
         /// <summary>켜져 있으면 사각 벽을 그리고 원형 미로의 벽 그림을 숨긴다. 폭발 미로가 들여다보는 동안 켠다.</summary>
         public bool Active { get; set; }
         /// <summary>지금까지 연 문 수. 폭발 난이도 단계에 쓴다.</summary>
@@ -164,9 +171,20 @@ namespace EyeMaze
             ? Strings.Get("msg.boom_gate_locked_talk", _gateLockedTalkMessage)
             : Strings.Get("msg.boom_gate_locked", _gateLockedMessage);
         /// <summary>조각 대신 단서를 칸에 두는지</summary>
-        public bool UsesClues => _clues.Count > 0;
+        public bool UsesClues => _clueCells.Length > 0;
+        /// <summary>
+        /// 손님의 문 플래그. 폭발 미로가 지금 손님 설정에서 넘겨준다. 비어 있으면 Inspector의 문 플래그를 쓴다.
+        /// </summary>
+        public IReadOnlyList<string> CaseGateFlags { get; set; }
+        private IReadOnlyList<string> GateFlags => CaseGateFlags != null && CaseGateFlags.Count > 0 ? CaseGateFlags : _gateFlags;
         /// <summary>문을 조각 대신 플래그로 여는지</summary>
-        public bool UsesGateFlags => _gateFlags.Count > 0;
+        public bool UsesGateFlags => GateFlags.Count > 0;
+        /// <summary>미로 에셋을 불러와 미로가 만들어졌는지</summary>
+        public bool IsBuilt => _built;
+        /// <summary>불러온 미로 에셋. 없으면 null</summary>
+        public BoomMazeLayout Layout => _layout;
+        /// <summary>초안 만들기의 기본 시드</summary>
+        public int DraftSeed => _seed;
         /// <summary>칸에 둔 단서 수</summary>
         public int ClueCount => _clueCells.Length;
 
@@ -391,7 +409,7 @@ namespace EyeMaze
         /// 단서 번호의 Flag ID를 돌려준다.
         /// index와 단서 목록을 사용하며, Flag ID를 반환한다.
         /// </summary>
-        public string ClueFlag(int index) => _clues[index].Flag;
+        public string ClueFlag(int index) => _clueFlags[index];
 
         /// <summary>
         /// 단서를 칸에 보일지 정한다. 폭발 미로가 단서를 아직 줍지 않았고 나타날 때가 됐는지로 정해 매 프레임 넘긴다.
@@ -416,11 +434,87 @@ namespace EyeMaze
         // 생성
 
         /// <summary>
-        /// 시드로 미로를 새로 만든다. 바깥 층부터 층에 들어온 자리에서 무작위 깊이 우선 탐색으로 층 안의 칸을 잇고 벽 일부를 더 뚫는다.
-        /// 들어온 자리에서 가장 먼 칸에 조각을 두고, 안쪽 층(가장 안쪽 층은 동공 자리)으로 가는 경계 하나를 닫힌 문으로 둔다. 다음 층은 그 문 안쪽 칸에서 시작한다.
-        /// _seed, _loopChance, 모양과 층 설정을 사용하며, 경계 열림 기록, 문과 조각, 벽과 조각 그림, 빛남 기록을 바꾼다.
+        /// 미로 에셋을 불러와 벽, 문, 단서, 안전지대를 만든다. 문은 모두 닫힌 채로 시작하고 조각은 쓰지 않는다.
+        /// 에셋이 없거나 만들 때의 사각 미로 모양과 다르면 경고하고 만들지 않는다.
+        /// layout과 사각 미로 모양을 사용하며, 경계 열림 기록, 문, 단서, 벽과 단서 그림, _layout, _built를 바꾸고 불러왔으면 true를 반환한다.
         /// </summary>
-        public void Generate()
+        public bool Load(BoomMazeLayout layout)
+        {
+            _built = false;
+            _layout = null;
+            if (layout == null)
+            {
+                Debug.LogWarning("[폭발 미로] 불러올 미로 에셋이 없다. 손님 설정이나 시험할 미로에 미로 에셋을 넣는다.", this);
+                return false;
+            }
+            if (layout.Columns != Columns || layout.ShapeKey != ShapeKey)
+            {
+                Debug.LogWarning($"[폭발 미로] '{layout.name}'은 지금 사각 미로 모양(칸 크기, 반지름)과 다르게 만들어졌다. 초안을 다시 만든다.", layout);
+                return false;
+            }
+            int n = Columns;
+            _openV = new bool[n + 1, n];
+            _openH = new bool[n, n + 1];
+            for (int x = 0; x <= n; x++) for (int y = 0; y < n; y++) _openV[x, y] = layout.IsOpenV(x, y);
+            for (int x = 0; x < n; x++) for (int y = 0; y <= n; y++) _openH[x, y] = layout.IsOpenH(x, y);
+            _gateV = NewGateMap(n + 1, n);
+            _gateH = NewGateMap(n, n + 1);
+            _gates.Clear();
+            foreach (BoomMazeLayout.GateEntry entry in layout.Gates)
+            {
+                var gate = new Gate { Cell = entry.Cell, Dir = entry.Dir };
+                EdgeIndex(gate.Cell, gate.Dir, out bool vertical, out int x, out int y);
+                if (vertical) _gateV[x, y] = _gates.Count;
+                else _gateH[x, y] = _gates.Count;
+                _gates.Add(gate);
+            }
+            // 미로 에셋은 조각 대신 단서를 쓴다. 조각은 먹은 것으로 두어 그리지도, 지키지도 않는다.
+            _shards = new Vector2Int[LayerCount];
+            _shardTaken = new bool[LayerCount];
+            for (int i = 0; i < _shardTaken.Length; i++) _shardTaken[i] = true;
+            _clueCells = new Vector2Int[layout.Clues.Count];
+            _clueFlags = new string[layout.Clues.Count];
+            for (int i = 0; i < layout.Clues.Count; i++)
+            {
+                _clueCells[i] = layout.Clues[i].Cell;
+                _clueFlags[i] = layout.Clues[i].Flag;
+            }
+            _clueVisible = new bool[_clueCells.Length];
+            _layout = layout;
+            BuildWalls();
+            BuildShards();
+            BuildClues();
+            _built = true;
+            return true;
+        }
+
+        /// <summary>
+        /// 시드로 미로 초안을 만들어 미로 에셋에 저장한다. 에셋의 단서 목록(Flag ID와 층)대로 단서 칸을 정하고, safeCells 중 미로 칸을 안전지대로 넣는다.
+        /// 편집 도구의 초안 만들기에서 쓴다. 이 사각 미로 자체의 그림은 바꾸지 않는다.
+        /// layout, seed, safeCells, 모양과 층 설정, _loopChance, _clueSpacing을 사용하며, layout의 모양 값, 벽, 문, 시작 칸, 단서 칸, 안전지대를 바꾼다.
+        /// </summary>
+        public void BakeDraft(BoomMazeLayout layout, int seed, IEnumerable<Vector2Int> safeCells)
+        {
+            Carve(seed, layout.Clues);
+            int n = Columns;
+            layout.Reset(n, ShapeKey);
+            for (int x = 0; x <= n; x++) for (int y = 0; y < n; y++) layout.SetOpenV(x, y, _openV[x, y]);
+            for (int x = 0; x < n; x++) for (int y = 0; y <= n; y++) layout.SetOpenH(x, y, _openH[x, y]);
+            for (int i = 0; i < _gates.Count; i++) layout.SetGate(i, _gates[i].Cell, _gates[i].Dir);
+            layout.StartCell = ResolveStart();
+            foreach (Vector2Int c in safeCells) if (IsMazeCell(c)) layout.SetSafe(c, true);
+            // 만들던 기록은 판에 쓰지 않는다. 판은 Load로 다시 만든다.
+            _built = false;
+            _layout = null;
+        }
+
+        /// <summary>
+        /// 시드로 미로를 판다. 바깥 층부터 층에 들어온 자리에서 무작위 깊이 우선 탐색으로 층 안의 칸을 잇고 벽 일부를 더 뚫는다.
+        /// 들어온 자리에서 가장 먼 칸에 조각을 두고, 안쪽 층(가장 안쪽 층은 동공 자리)으로 가는 경계 하나를 닫힌 문으로 둔다. 다음 층은 그 문 안쪽 칸에서 시작한다.
+        /// clues가 있으면 층마다 그 층의 단서 칸을 정해 단서에 적는다.
+        /// seed, clues, _loopChance, 모양과 층 설정을 사용하며, 경계 열림 기록, 문과 조각, 단서의 칸을 바꾼다.
+        /// </summary>
+        private void Carve(int seed, List<BoomMazeLayout.ClueEntry> clues)
         {
             int n = Columns;
             _openV = new bool[n + 1, n];
@@ -431,8 +525,7 @@ namespace EyeMaze
             int layers = LayerCount;
             _shards = new Vector2Int[layers];
             _shardTaken = new bool[layers];
-            var clueCells = new Vector2Int[_clues.Count];
-            var rng = new System.Random(_seed);
+            var rng = new System.Random(seed);
 
             Vector2Int entry = StartCell;
             for (int layer = 0; layer < layers; layer++)
@@ -444,40 +537,32 @@ namespace EyeMaze
                 }
                 CarveLayer(layer, entry, rng);
                 _shards[layer] = FarthestCell(layer, entry);
-                // 단서를 쓰면 조각은 처음부터 먹은 것으로 두어 그리지도, 지키지도 않는다.
-                _shardTaken[layer] = UsesClues;
                 if (!PickGate(layer, rng, out Gate gate))
                 {
                     Debug.LogWarning($"[폭발 미로] {layer}번째 층에서 안쪽으로 가는 문 자리를 찾지 못했다.", this);
                     break;
                 }
-                if (UsesClues) PlaceClues(layer, entry, gate, clueCells);
+                if (clues != null) PlaceClues(layer, entry, gate, clues);
                 EdgeIndex(gate.Cell, gate.Dir, out bool vertical, out int x, out int y);
                 if (vertical) _gateV[x, y] = _gates.Count;
                 else _gateH[x, y] = _gates.Count;
                 _gates.Add(gate);
                 entry = gate.Cell + gate.Dir;
             }
-            _clueCells = UsesClues ? clueCells : new Vector2Int[0];
-            _clueVisible = new bool[_clueCells.Length];
-            BuildWalls();
-            BuildShards();
-            BuildClues();
-            _built = true;
         }
 
         /// <summary>
         /// 층에 놓을 단서들을 칸에 놓는다. 층에 들어온 칸에서 길로 먼 칸부터, 들어온 칸, 문 양쪽 칸, 이미 놓은 단서와 _clueSpacing 이상 떨어진 칸을 고른다.
         /// 자리가 모자라면 떨어짐 조건 없이 남은 먼 칸에 놓는다. 같은 시드면 언제나 같은 자리다.
-        /// layer, entry, gate, 단서 목록, _clueSpacing을 사용하며, cells(단서 번호별 칸)를 채운다.
+        /// layer, entry, gate, clues, _clueSpacing을 사용하며, 그 층 단서의 칸을 바꾼다.
         /// </summary>
-        private void PlaceClues(int layer, Vector2Int entry, Gate gate, Vector2Int[] cells)
+        private void PlaceClues(int layer, Vector2Int entry, Gate gate, List<BoomMazeLayout.ClueEntry> clues)
         {
             List<Vector2Int> order = CellsByDistance(layer, entry);
             var taken = new List<Vector2Int>();
-            for (int i = 0; i < _clues.Count; i++)
+            for (int i = 0; i < clues.Count; i++)
             {
-                if (_clues[i].Layer != layer) continue;
+                if (clues[i].Layer != layer) continue;
                 Vector2Int pick = entry;
                 bool found = false;
                 for (int pass = 0; pass < 2 && !found; pass++)
@@ -495,9 +580,9 @@ namespace EyeMaze
                         break;
                     }
                 }
-                if (!found) Debug.LogWarning($"[폭발 미로] {layer}번째 층에 단서 '{_clues[i].Flag}'를 놓을 칸이 없다.", this);
+                if (!found) Debug.LogWarning($"[폭발 미로] {layer}번째 층에 단서 '{clues[i].Flag}'를 놓을 칸이 없다.", this);
                 taken.Add(pick);
-                cells[i] = pick;
+                clues[i].Cell = pick;
             }
         }
 
@@ -535,13 +620,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 플래그가 켜진 닫힌 문을 연다. 열리는 문은 번쩍이며 사라진다.
-        /// _gateFlags, 플래그, 문 목록, 지금 시각을 사용하며, 문의 열림 상태와 열린 시각을 바꾼다.
+        /// 손님 또는 Inspector의 문 플래그, 플래그, 문 목록, 지금 시각을 사용하며, 문의 열림 상태와 열린 시각을 바꾼다.
         /// </summary>
         private void SyncGateFlags()
         {
-            for (int i = 0; i < _gates.Count && i < _gateFlags.Count; i++)
+            IReadOnlyList<string> flags = GateFlags;
+            for (int i = 0; i < _gates.Count && i < flags.Count; i++)
             {
-                if (_gates[i].Open || string.IsNullOrEmpty(_gateFlags[i]) || !Flags.IsOn(_gateFlags[i])) continue;
+                if (_gates[i].Open || string.IsNullOrEmpty(flags[i]) || !Flags.IsOn(flags[i])) continue;
                 _gates[i].Open = true;
                 _gates[i].OpenStart = Time.time;
             }

@@ -22,6 +22,8 @@ msg.boom_gate_open,,,문이 열렸다.,,,폭발 미로에서 층 조각을 먹�
 msg.boom_gate_locked,,,조각을 찾아야 열린다.,,,폭발 미로에서 조각을 먹기 전에 닫힌 문에 부딪힐 때,,,
 msg.boom_stage_up,,,폭발이 거세진다.,,,폭발 미로에서 문을 열어 폭발 난이도 단계가 오를 때 문 열림 안내 아래에 붙는다,,,
 msg.boom_gate_locked_talk,,,아직 열리지 않는 문이다.,,,EyeFocus 폭발 미로에서 대화로 여는 문이 아직 닫혀 있을 때,,,
+msg.boom_layout,,,미로: {name},,,EyeFocus에서 [ ] 키로 시험할 미로를 바꿨을 때. {name} = 미로 에셋 이름,,,
+msg.boom_no_layout,,,폭발 미로 에셋이 없다.,,,손님 설정과 시험할 미로에 폭발 미로 에셋이 없을 때,,,
 msg.fragment,,,파편 — {title}\n{text},,,{title} {text} = 파편 이름/글 (Flags.csv),,,
 msg.no_talk_in_gaze,,,들여다보는 중에는 말할 수 없다. (Space로 관찰 중지),,,,,,
 msg.locked_choice,,,아직 모르는 이야기다. 눈 속에서 단서를 찾아야 한다.,,,??? 선택지를 골랐을 때,,,

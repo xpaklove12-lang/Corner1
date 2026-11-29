@@ -31,6 +31,8 @@ namespace EyeMaze
         // 층 문을 여는 플래그 목록 추가
         [Tooltip("층 문을 여는 플래그. 0번이 1층으로 들어가는 문이다. 비우면 그 문은 신뢰로 열린다")]
         [SerializeField] private string[] _gateFlags = new string[0];
+        [Tooltip("이 손님(회차)에서 쓰는 사각 폭발 미로. 폭발 미로가 있는 씬에서만 쓴다")]
+        [SerializeField] private BoomMazeLayout _boomMaze;
 
         // 시작 감정과 감정별 눈 표현 추가
         [Header("감정")]
@@ -60,6 +62,7 @@ namespace EyeMaze
         public EndingScript EndingData => EndingScript.Get(_dialogueCsv);
         public List<GameObject> FragmentGroups => _fragmentGroups;
         public int MazeSeed => _mazeSeed;
+        public BoomMazeLayout BoomMaze => _boomMaze;
         // 시작 감정 공개
         // 문 플래그 목록 공개
         public string[] GateFlags => _gateFlags;
