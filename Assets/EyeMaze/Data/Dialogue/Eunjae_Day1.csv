@@ -15,15 +15,16 @@ talk,EunjaeMom,reveal,,정은재. 17세. 아직 얼굴에서 앳됨이 묻어나
 talk,EunjaeMom,reveal,,하지만 표정에는 그 나이답지 않은 짙은 그늘이 드리워져있다.,,,,,,,,,,,-,,,,,,,,
 talk,EunjaeMom,reveal,,"은재는 나를 잠깐 보더니, 말없이 창밖으로 시선을 돌렸다.",,,,,,,,,,,-,,,,,,,,
 talk,EunjaeMom,reveal,,흐르는 적막을 깨는 건 쉬지 않고 무릎을 두드리는 손가락 소리뿐이다.,,,,,,,,,,,-,,,,,,,,
-dialogue,Eunjae,window,창밖을 향해 돌아간 고개. 흐르는 적막을 깨는 건 쉬지 않고 무릎을 치는 손가락 소리뿐이다.,"은재씨, 오늘 어떤 일로 오셨나요?",대답이 없다. 그 질문은 이미 백 번쯤 들었다는 얼굴이다.,,,-1,0,,,,,,,,,,,,,,
-dialogue,Eunjae,window,,쇼팽 녹턴 20번. 손가락은… 아직 그 곡을 기억하고 있나 봐요.,손가락이 멈췄다. 놀란 표정. 처음으로 은재가 나를 똑바로 보았다.,eunjae_piano_hands|eunjae_closed_piano,eunjae_gate_1,1,0.15,phone,,,,,,,,,,,,,anxious
-dialogue,Eunjae,window,,억지로 말씀하려고 하지 않으셔도 돼요. 오늘은 잠시 쉬다 가셔요.,움츠러 들었던 어깨가 조금은 풀린 듯한 건 기분 탓일까.,,,1,0,,,,,,,,,,,,,,
-dialogue,Eunjae,phone,은재가 탁자 위 휴대폰을 만지작거린다. 화면은 여전히 아래를 향해 있다.,휴대폰은 잠깐 넣어 둘까요?,은재의 표정이 굳는 것이 보인다. 휴대폰을 더 꽉 쥐었다.,,,-1,0,,,,,,,,,,,,,,
-dialogue,Eunjae,phone,,"뒤집어 두신 건, 보고 싶지 않은 게 있어서겠죠. 아니면... 너무 보고 싶어서일 수도 있고요.","은재의 손이 떨렸다. 아주 작게, 고개를 끄덕였다.",eunjae_phone_flipped,,1,0.2,red_eyes,,,,,,,,,,,,,sad
-dialogue,Eunjae,phone,,그 악보… 은재 씨 연주를 정말 기다린 사람이 있었나 봐요.,눈이 흔들린다. 손가락이 그 곡의 첫 음을 짚었다.,clue_sheet_music,,1,0.1,,,,,,,,,,,,,,sad
-dialogue,Eunjae,red_eyes,은재의 눈가가 붉다. 무언가 말하려다 멈춘다.,자책하지 마세요. 무대 위였잖아요. 못 받은 건 어쩔 수 없었어요.,은재가 고개를 돌렸다. '못 받은 게' 아니라는 듯이.,,,-1,0,,,,,,,,,,,,,,
-dialogue,Eunjae,red_eyes,,"그날 일, 다들 아는 이야기랑 은재 씨가 기억하는 게… 조금 다르죠?","순간 숨이 멎은 듯 놀란 얼굴. 어떻게 알았을까, 하는 표정이다.",eunjae_red_button|eunjae_voicemail|eunjae_phone_flipped,eunjae_gate_2,2,0.25,,,,,,,,,,,,,,
-dialogue,Eunjae,red_eyes,,그 메시지... 들어 보면 마음이 편해질 거예요. 지금 같이 들어 봐요.,"""…어떻게 알아요?""\n세 달 만의 첫마디. 무표정했던 얼굴엔 적대심이 차오른다.\n""제가 마음이 편해지고 싶은지 어떤지, 그쪽이 어떻게 아시냐구요.""",eunjae_voicemail,,-2,0,,delete,,,,,,,,,,,trust_le_m2,
+dialogue,Eunjae,eunjae_piano_hands,,"은재씨, 오늘 어떤 일로 오셨나요?",대답이 없다. 그 질문은 이미 백 번쯤 들었다는 얼굴이다.,,,-1,0,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_piano_hands,,억지로 말씀하려고 하지 않으셔도 돼요. 오늘은 잠시 쉬다 가셔요.,움츠러 들었던 어깨가 조금은 풀린 듯한 건 기분 탓일까.,,,1,0,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_closed_piano,,쇼팽 녹턴 20번. 손가락은… 아직 그 곡을 기억하고 있나 봐요.,손가락이 멈췄다. 놀란 표정. 처음으로 은재가 나를 똑바로 보았다.,eunjae_piano_hands|eunjae_closed_piano,eunjae_gate_1,1,0.15,,,,,,,,,,,,,,anxious
+dialogue,Eunjae,eunjae_phone_flipped,,휴대폰은 잠깐 넣어 둘까요?,은재의 표정이 굳는 것이 보인다. 휴대폰을 더 꽉 쥐었다.,,,-1,0,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_phone_flipped,,"뒤집어 두신 건, 보고 싶지 않은 게 있어서겠죠. 아니면... 너무 보고 싶어서일 수도 있고요.","은재의 손이 떨렸다. 아주 작게, 고개를 끄덕였다.",eunjae_phone_flipped,,1,0.2,,,,,,,,,,,,,,sad
+dialogue,Eunjae,eunjae_phone_flipped,,"그날 일, 다들 아는 이야기랑 은재 씨가 기억하는 게… 조금 다르죠?","순간 숨이 멎은 듯 놀란 얼굴. 어떻게 알았을까, 하는 표정이다.",eunjae_red_button|eunjae_voicemail|eunjae_phone_flipped,eunjae_gate_2,2,0.25,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_red_button,,자책하지 마세요. 무대 위였잖아요. 못 받은 건 어쩔 수 없었어요.,은재가 고개를 돌렸다. '못 받은 게' 아니라는 듯이.,,,-1,0,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_red_button,,"그날 일, 다들 아는 이야기랑 은재 씨가 기억하는 게… 조금 다르죠?","순간 숨이 멎은 듯 놀란 얼굴. 어떻게 알았을까, 하는 표정이다.",eunjae_red_button|eunjae_voicemail|eunjae_phone_flipped,eunjae_gate_2,2,0.25,,,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_voicemail,,그 메시지... 들어 보면 마음이 편해질 거예요. 지금 같이 들어 봐요.,"""…어떻게 알아요?""\n세 달 만의 첫마디. 무표정했던 얼굴엔 적대심이 차오른다.\n""제가 마음이 편해지고 싶은지 어떤지, 그쪽이 어떻게 아시냐구요.""",eunjae_voicemail,,-2,0,,delete,,,,,,,,,,,,
+dialogue,Eunjae,eunjae_voicemail,,"그날 일, 다들 아는 이야기랑 은재 씨가 기억하는 게… 조금 다르죠?","순간 숨이 멎은 듯 놀란 얼굴. 어떻게 알았을까, 하는 표정이다.",eunjae_red_button|eunjae_voicemail|eunjae_phone_flipped,eunjae_gate_2,2,0.25,,,,,,,,,,,,,,
 ending,Eunjae,@intro,,눈을 들여다보면 그 사람의 마음 속으로 들어갈 수 있다.,,,,,,,,,,,,눈 속에 들어왔을 때 첫 문구,,,,,,,
 ending,Eunjae,@idle,,은재가 조용히 나를 바라보고 있다.,,,,,,,,,,,,기다릴 때 상황 칸 (대화 장면이 없을 때),,,,,,,
 ending,Eunjae,@abyss,,그녀의 마음 속에 들어왔다.,,,,,,,,,,,,심연(동공 안)에 들어왔을 때. 여러 줄이면 이어짐,,,,,,,

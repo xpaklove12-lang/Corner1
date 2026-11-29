@@ -12,7 +12,7 @@ namespace EyeMaze
     /// <summary>
     /// 필드 ↔ 만남(눈동자 미로) 흐름.
     /// 필드에서는 이동하고 Space / Enter로 말을 걸거나 살펴본다.
-    /// 말을 걸면 그 사람에게 줌인한 뒤 암전되고 눈 화면으로 들어간다. 만남에서 Q는 자리 떠나기(진행 유지)다.
+    /// 말을 걸면 그 사람에게 줌인한 뒤 암전되고 눈 화면으로 들어간다.
     /// 에디트 모드에서는 GameFlow 인스펙터의 버튼으로 필드 화면과 만남 화면을 오갈 수 있다.
     /// </summary>
     public class GameFlow : MonoBehaviour
@@ -32,6 +32,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("currentNpc")] private FieldNPC _currentNpc;
         [SerializeField, FormerlySerializedAs("fieldText"), TextArea(2, 4)] private string _fieldText;
         [SerializeField, FormerlySerializedAs("showingText")] private bool _showingText;
+        [Tooltip("켜면 Play 시작 때 필드를 거치지 않고 현재 상대(Current Npc)의 만남 화면으로 바로 들어간다")]
+        [SerializeField] private bool _startInEncounter;
 
         [Header("카메라")]
         [SerializeField, FormerlySerializedAs("fieldCamSize")] private float _fieldCamSize = 4.5f;
@@ -90,6 +92,8 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.isPlaying) return;
+            // 스토리를 건너뛰는 설정이면 필드 대신 만남 화면에서 시작한다.
+            if (_startInEncounter) { _state = State.Field; EnterEncounterNow(); return; }
             if (_director != null) _director.AcceptInput = _state == State.Encounter;
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
         }
@@ -106,7 +110,6 @@ namespace EyeMaze
             }
 
             bool interact = false;
-            bool leave = false;
             Vector2 move = Vector2.zero;
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
             // 파편 요약 패널이 열려 있어도 키 입력을 처리하지 않는다.
@@ -115,12 +118,12 @@ namespace EyeMaze
             Gamepad pad = blocked ? null : Gamepad.current;
             if (kb != null)
             {
-                // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 시선 조작이라 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
+                // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 엔딩 대사, 선택지 결과 줄, 파편 읽기와 단서 대화에서만 넘기기로 쓴다.
                 bool endingLines = _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.IsReadingResponse);
-                bool readingLines = _state == State.Encounter && _director != null && _director.IsReading;
+                // 단서 대화의 글이 찍히는 중에도 Space로 다 보이게 한다.
+                bool readingLines = _state == State.Encounter && _director != null && (_director.IsReading || _director.InClueTalk);
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
                 interact = kb.enterKey.wasPressedThisFrame || spaceAdvance;
-                leave = kb.qKey.wasPressedThisFrame;
                 bool skip = kb.xKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || spaceAdvance
                             || (readingLines && kb.spaceKey.wasPressedThisFrame);
                 if (skip && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
@@ -136,12 +139,9 @@ namespace EyeMaze
                 if (_state == State.Field && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
                 if (_state == State.Encounter && _director != null && _director.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
-                if (pad.buttonEast.wasPressedThisFrame) leave = true;
                 // 수정(016): 패드로는 회상 글이 다 찍힐 때까지 기다려야 하던 것을 아래 버튼으로 줄 전체를 바로 보이게 바꿨다.
                 if (FlashbackPlayer.IsPlaying && pad.buttonSouth.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
             }
-            // 회상이 재생되는 동안에는 Q(자리 떠나기)를 처리하지 않는다
-            if (FlashbackPlayer.IsPlaying) leave = false;
 
             switch (_state)
             {
@@ -196,8 +196,6 @@ namespace EyeMaze
                             else _director.NextHeartLine();
                         }
                         else if (_director.IsReadingResponse && interact) _director.NextResponseLine();
-                        // 대화 중 Q는 휴식 신호가 있으면 승낙을 기록하고 바로 나간다.
-                        else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && leave) LeaveTalk();
                     }
                     break;
 
@@ -208,16 +206,6 @@ namespace EyeMaze
             }
 
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
-        }
-
-        /// <summary>
-        /// 대화 중 자리를 뜬다. 휴식 신호가 있으면 쉬어 주기로 기록한 뒤 나간다.
-        /// 디렉터의 휴식 신호를 사용하며, 디렉터의 휴식 상태와 화면 상태를 바꾼다.
-        /// </summary>
-        private void LeaveTalk()
-        {
-            if (_director.RestRequested) _director.AcceptRest();
-            BeginReturn(false);
         }
 
         // 필드 글 상자
