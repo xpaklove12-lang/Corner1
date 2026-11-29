@@ -8,14 +8,14 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 눈에만 집중하는 화면의 UI. 단서 대화는 아래 대화창(초상화, 이름, 대사)과 가운데 선택지 칸으로, 엔딩은 엔딩 화면으로 보여 준다.
+    /// 눈에만 집중하는 화면의 UI. 단서 대화와 엔딩은 아래 대화창(초상화, 이름, 대사)으로, 고를 말은 선택지 칸으로 보여 준다.
     /// 부담감은 위쪽 가로 게이지로 늘 보여 준다. 에디트 모드에서도 갱신되고, 미리 볼 화면을 고르면 그 화면만 켠다.
     /// </summary>
     [ExecuteAlways]
     public class EyeFocusUI : MonoBehaviour
     {
         /// <summary>상황마다 보이는 화면</summary>
-        public enum FocusScreen { None, Talk, Choice, Ending }
+        public enum FocusScreen { None, Talk, Choice }
 
         /// <summary>대화창에서 초상화와 이름 칸이 서는 쪽</summary>
         public enum PortraitSide { Left, Right }
@@ -59,12 +59,6 @@ namespace EyeMaze
         [SerializeField] private Text[] _cursorMarks = new Text[3];
         [SerializeField] private Color _selectedColor = new Color(1f, 0.85f, 0.4f, 1f);
         [SerializeField] private Color _unselectedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
-
-        [Header("엔딩 화면")]
-        [Tooltip("엔딩 설명과 엔딩 대사를 보여 주는 화면")]
-        [SerializeField] private GameObject _endingPanel;
-        [SerializeField] private Text _endingSituation;
-        [SerializeField] private Text _endingLine;
 
         [Header("알림")]
         [Tooltip("들여다보는 동안 디렉터 문구(휩쓸림, 닫힌 문, 문 열림 등)를 잠깐 보여 주는 글")]
@@ -110,13 +104,14 @@ namespace EyeMaze
             // Play에서는 디렉터 상태로, 에디트 모드에서는 미리 볼 화면을 골랐을 때만 화면을 바꾼다.
             if (Application.isPlaying) ShowOnly(ScreenOf(d));
             else if (_editPreview != FocusScreen.None) ShowOnly(_editPreview);
-            ApplyPortraitSide();
+            bool ending = d.CurrentMode == EyeMazeDirector.Mode.Ending;
+            // 엔딩에서 서술 줄은 이름 칸 없이 보인다.
+            ApplyPortraitSide(!Application.isPlaying || !ending || d.EndingSpeaker.Length > 0);
 
             if (Application.isPlaying)
             {
                 UpdateNotice(d);
-                if (d.InClueTalk) UpdateTalk(d);
-                if (d.CurrentMode == EyeMazeDirector.Mode.Ending) UpdateEnding(d);
+                if (d.InClueTalk || ending) UpdateTalk(d);
             }
 
             UpdateBurdenGauge(d.Burden);
@@ -131,12 +126,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 디렉터 상태에 맞는 화면을 고른다. 엔딩이면 엔딩, 단서 대화에서 고를 말이 있고 반응을 넘기는 중이 아니면 선택지, 그 밖의 단서 대화는 대화창, 나머지는 없음.
+        /// 디렉터 상태에 맞는 화면을 고른다. 엔딩이면 대화창, 단서 대화에서 고를 말이 있고 반응을 넘기는 중이 아니면 선택지, 그 밖의 단서 대화는 대화창, 나머지는 없음.
         /// 선택지 칸은 대사가 다 찍힌 뒤에 뜬다. d의 모드, 단서 대화 상태, 선택지를 사용하며, 보일 화면을 반환한다.
         /// </summary>
         private static FocusScreen ScreenOf(EyeMazeDirector d)
         {
-            if (d.CurrentMode == EyeMazeDirector.Mode.Ending) return FocusScreen.Ending;
+            if (d.CurrentMode == EyeMazeDirector.Mode.Ending) return FocusScreen.Talk;
             if (!d.InClueTalk) return FocusScreen.None;
             bool choosing = !d.IsReadingResponse && d.CurrentChoices().Count > 0 && !Typewriter.AnyTyping;
             return choosing ? FocusScreen.Choice : FocusScreen.Talk;
@@ -144,31 +139,31 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 화면만 켜고 나머지 화면은 끈다. 선택지 화면은 대화창과 선택지 칸을 함께 켠다. None이면 모두 끈다.
-        /// screen을 사용하며, 대화창, 선택지 칸, 엔딩 화면의 활성 상태를 바꾼다.
+        /// screen을 사용하며, 대화창과 선택지 칸의 활성 상태를 바꾼다.
         /// </summary>
         private void ShowOnly(FocusScreen screen)
         {
             SetActive(_talkPanel, screen == FocusScreen.Talk || screen == FocusScreen.Choice);
             SetActive(_choicePanel, screen == FocusScreen.Choice);
-            SetActive(_endingPanel, screen == FocusScreen.Ending);
         }
 
         /// <summary>
-        /// 고른 쪽의 초상화와 이름 칸만 켜고 반대쪽은 끈다. 위치는 씬에 배치한 그대로 둔다.
-        /// _portraitSide를 사용하며, 양쪽 초상화와 이름 칸의 활성 상태를 바꾼다.
+        /// 고른 쪽의 초상화와 이름 칸만 켜고 반대쪽은 끈다. showName이 꺼져 있으면 이름 칸은 양쪽 모두 끈다. 위치는 씬에 배치한 그대로 둔다.
+        /// _portraitSide와 showName을 사용하며, 양쪽 초상화와 이름 칸의 활성 상태를 바꾼다.
         /// </summary>
-        private void ApplyPortraitSide()
+        private void ApplyPortraitSide(bool showName)
         {
             bool left = _portraitSide == PortraitSide.Left;
             SetActive(_leftPortrait.gameObject, left);
-            SetActive(_leftNameBox, left);
+            SetActive(_leftNameBox, left && showName);
             SetActive(_rightPortrait.gameObject, !left);
-            SetActive(_rightNameBox, !left);
+            SetActive(_rightNameBox, !left && showName);
         }
 
         /// <summary>
-        /// 대화창의 초상화, 이름, 대사와 넘김 표시, 선택지 칸의 글과 커서를 채운다. 반응을 넘기는 중이면 반응 줄을, 아니면 단서 글을 보여 준다.
-        /// d의 손님, 단서 글, 문구, 선택지, 커서를 사용하며, 대화창과 선택지 칸의 글, 색, 활성 상태, _portraitName을 바꾼다.
+        /// 대화창의 초상화, 이름, 대사와 넘김 표시, 선택지 칸의 글과 커서를 채운다. 엔딩이면 엔딩 줄과 그 줄을 말하는 사람을,
+        /// 반응을 넘기는 중이면 반응 줄을, 아니면 단서 글을 보여 준다.
+        /// d의 손님, 엔딩 줄과 말하는 사람, 단서 글, 문구, 선택지, 커서를 사용하며, 대화창과 선택지 칸의 글, 색, 활성 상태, _portraitName을 바꾼다.
         /// </summary>
         private void UpdateTalk(EyeMazeDirector d)
         {
@@ -180,13 +175,15 @@ namespace EyeMaze
                 Sprite face = FieldNPC.PortraitOf(name);
                 if (face != null) { _leftPortrait.sprite = face; _rightPortrait.sprite = face; }
             }
+            bool ending = d.CurrentMode == EyeMazeDirector.Mode.Ending;
+            string speaker = ending ? d.EndingSpeaker : name;
             // 초상화 쪽을 Play 중에 바꿔도 맞도록 양쪽 이름을 모두 채운다.
-            Set(_leftName, Strings.Name(name));
-            Set(_rightName, Strings.Name(name));
-            Set(_lineText, d.Personalize(d.IsReadingResponse ? d.Message : d.ClueSituation));
+            Set(_leftName, Strings.Name(speaker));
+            Set(_rightName, Strings.Name(speaker));
+            Set(_lineText, d.Personalize(ending || d.IsReadingResponse ? d.Message : d.ClueSituation));
 
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentChoices();
-            bool choosing = !d.IsReadingResponse && choices.Count > 0;
+            bool choosing = !ending && !d.IsReadingResponse && choices.Count > 0;
             // 넘길 수 있을 때(반응 중이거나 고를 말이 없을 때) 글이 다 찍히면 넘김 표시가 깜빡인다.
             bool canAdvance = !choosing && !Typewriter.AnyTyping;
             bool blinkOn = Mathf.Repeat(Time.unscaledTime, Mathf.Max(0.1f, _advanceBlinkSeconds)) < _advanceBlinkSeconds * 0.6f;
@@ -229,21 +226,6 @@ namespace EyeMaze
             Color c = _notice.color;
             c.a = Mathf.Clamp01(_noticeT / _noticeFadeSeconds);
             if (_notice.color != c) _notice.color = c;
-        }
-
-        /// <summary>
-        /// 엔딩 화면에 엔딩 설명과 지금 엔딩 대사를 쓴다.
-        /// d의 엔딩과 문구를 사용하며, 엔딩 설명과 엔딩 대사 글을 바꾼다.
-        /// </summary>
-        private void UpdateEnding(EyeMazeDirector d)
-        {
-            EndingDef e = d.CurrentEnding;
-            Person p = d.Person;
-            string sit = e != null && !string.IsNullOrEmpty(e.Situation)
-                ? e.Situation
-                : Strings.Get("ui.ending_situation", ("name", p != null ? Strings.Name(p.DisplayName) : ""));
-            Set(_endingSituation, d.Personalize(sit));
-            Set(_endingLine, d.Personalize(d.Message));
         }
 
         /// <summary>

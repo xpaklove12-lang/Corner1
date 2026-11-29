@@ -241,6 +241,8 @@ namespace EyeMaze
         [NonSerialized] private int _lastLayer = -1;
         [NonSerialized] private int _heartIndex;
         [NonSerialized] private List<string> _endingLines;
+        // 엔딩 줄마다 말하는 사람 (비면 서술). _endingLines와 같은 순서다.
+        [NonSerialized] private List<string> _endingSpeakers = new List<string>();
         [NonSerialized] private readonly HashSet<string> _usedOptions = new HashSet<string>();
         [NonSerialized] private bool _reading;
         // 파편을 읽은 뒤의 벽 변화 연출 경과 시간(음수면 재생 중 아님)
@@ -313,6 +315,8 @@ namespace EyeMaze
         public Mode CurrentMode => _mode;
         public bool AcceptInput { get => _acceptInput; set => _acceptInput = value; }
         public string Message { get => _message; set => _message = value; }
+        /// <summary>지금 엔딩 줄을 말하는 사람. 서술이거나 엔딩 중이 아니면 빈 문자열이다.</summary>
+        public string EndingSpeaker => _mode == Mode.Ending && _heartIndex < EndingLines.Count && _heartIndex < _endingSpeakers.Count ? _endingSpeakers[_heartIndex] : "";
         /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. 폭발 미로가 켠다.</summary>
         public bool BlinkPaused { get; set; }
         /// <summary>눈을 깜빡이는 중이거나 뜬 직후라 움직일 수 없는지</summary>
@@ -2335,22 +2339,31 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 엔딩에서 보여줄 줄 목록을 만든다.
-        /// e와 prefix를 사용하며, 앞줄 + 엔딩 대사 + 제목 줄 목록을 반환한다.
+        /// 엔딩에서 보여줄 줄 목록을 만들고, 줄마다 말하는 사람을 _endingSpeakers에 같은 순서로 적는다. 단서 대화만 쓰면 엔딩 설명을 첫 줄로 넣는다.
+        /// e와 prefix, _clueTalkOnly를 사용하며, (엔딩 설명) + 앞줄 + 엔딩 대사 + 제목 줄 목록을 반환하고 _endingSpeakers를 바꾼다.
         /// </summary>
         private List<string> BuildEndingLines(EndingDef e, string prefix)
         {
             var list = new List<string>();
+            _endingSpeakers = new List<string>();
+            void Add(string line, string speaker)
+            {
+                list.Add(line);
+                _endingSpeakers.Add(speaker ?? "");
+            }
+            // 대화창으로 보여 줄 때는 엔딩 설명이 따로 보이지 않으므로 첫 줄로 읽힌다.
+            if (_clueTalkOnly && e != null && !string.IsNullOrEmpty(e.Situation)) Add(e.Situation, "");
             // 직접 엔딩 선택지의 결과가 여러 줄이면 한 줄씩 넘긴다.
-            if (!string.IsNullOrEmpty(prefix)) foreach (string l in prefix.Split('\n')) if (l.Length > 0) list.Add(l);
+            if (!string.IsNullOrEmpty(prefix)) foreach (string l in prefix.Split('\n')) if (l.Length > 0) Add(l, "");
             if (e != null)
             {
-                if (e.Lines != null) foreach (string l in e.Lines) if (!string.IsNullOrEmpty(l)) list.Add(l);
+                for (int i = 0; e.Lines != null && i < e.Lines.Count; i++)
+                    if (!string.IsNullOrEmpty(e.Lines[i])) Add(e.Lines[i], i < e.Speakers.Count ? e.Speakers[i] : "");
                 // 제목을 감싸는 모양도 언어별 글(ui.ending_title)이 정한다.
-                list.Add(Strings.Get("ui.ending_title", ("title", e.Title)));
+                Add(Strings.Get("ui.ending_title", ("title", e.Title)), "");
             }
-            else if (!string.IsNullOrEmpty(_endingText)) list.Add(_endingText);
-            if (list.Count == 0) list.Add("…");
+            else if (!string.IsNullOrEmpty(_endingText)) Add(_endingText, "");
+            if (list.Count == 0) Add("…", "");
             return list;
         }
 

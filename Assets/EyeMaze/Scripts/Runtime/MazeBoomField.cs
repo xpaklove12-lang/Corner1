@@ -35,6 +35,16 @@ namespace EyeMaze
         [Tooltip("공용 문구 파일에 msg.boom_no_layout이 없을 때 쓰는 글")]
         [SerializeField, TextArea(1, 2)] private string _noLayoutMessage = "폭발 미로 에셋이 없다.";
 
+        [Header("문 비추기")]
+        [Tooltip("켜면 대화로 연 문이 열릴 때, 대화가 끝난 뒤 화면이 그 문으로 다가가 열리는 모습을 보여 주고 돌아온다")]
+        [SerializeField] private bool _focusGates;
+        [Tooltip("문을 비출 때의 카메라 크기(직교 크기). 작을수록 크게 확대된다")]
+        [SerializeField, Min(0.1f)] private float _focusSize = 2.5f;
+        [Tooltip("문으로 다가가는 시간, 돌아오는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _focusMoveSeconds = 0.5f;
+        [Tooltip("문이 열리는 동안 머무는 시간(초)")]
+        [SerializeField, Min(0f)] private float _focusHoldSeconds = 1f;
+
         [Header("진행")]
         [Tooltip("켜면 폭발 미로를 쓰는 동안 눈이 깜빡이지 않아 미로가 돌지 않는다")]
         [SerializeField] private bool _pauseBlink = true;
@@ -125,10 +135,16 @@ namespace EyeMaze
         private int _stage;
         // 칸마다 안전지대 오브젝트가 놓였는지. 매 프레임 다시 모아 Play 중에 옮겨도 바로 반영한다.
         private bool[,] _safeMap;
-        // 문 플래그로 여는 문 중 지금까지 알린 열린 문 수
-        private int _openedSeen;
         // 다음 판을 시작할 때 미로 이름을 알릴지
         private bool _announceLayout;
+        // 비추고 있는 문 번호(아니면 -1), 경과 시간, 문을 열었는지, 비추기 전 카메라 값과 다가갈 위치, 비추기 전 입력 상태
+        private int _focusGate = -1;
+        private float _focusT;
+        private bool _focusOpened;
+        private Vector3 _focusFromPos;
+        private float _focusFromSize;
+        private Vector3 _focusToPos;
+        private bool _focusInputWas;
         // 단서 Flag ID로 찾은 손님의 파편
         private readonly Dictionary<string, MemoryFragment> _clueFragments = new Dictionary<string, MemoryFragment>();
 
@@ -138,8 +154,8 @@ namespace EyeMaze
         private IrisMaze Maze => _director.Maze;
         private BoomStage Stage => _stages.Count > 0 ? _stages[Mathf.Clamp(_stage, 0, _stages.Count - 1)] : null;
 
-        // 깜빡임, 읽기, 회상, 단서 대화, 창, 탈출 뒤에는 무늬 시간이 멈춘다.
-        private bool IsPaused => !_director.AcceptInput || _director.IsReading || _director.IsBlinking
+        // 깜빡임, 읽기, 회상, 단서 대화, 문 비추기, 창, 탈출 뒤에는 무늬 시간이 멈춘다.
+        private bool IsPaused => _focusGate >= 0 || !_director.AcceptInput || _director.IsReading || _director.IsBlinking
                                  || _director.CurrentMode != EyeMazeDirector.Mode.Gaze
                                  || FlashbackPlayer.IsPlaying || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput;
 
@@ -163,7 +179,8 @@ namespace EyeMaze
             TrackCheckpoint();
             if (_square.UsesClues) UpdateClues();
             if (!IsPaused) TakeShard();
-            if (_square.UsesGateFlags && !IsPaused) AnnounceOpenedGates();
+            if (_focusGate >= 0) TickGateFocus();
+            else if (_square.UsesGateFlags && !IsPaused) OpenFlaggedGate();
             if (!IsPaused) Advance(Time.deltaTime);
             EvaluateCells();
             DrawCells();
@@ -199,7 +216,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 들여다보기가 시작될 때 사각 미로를 만들고 순서표를 처음부터 돌린다. 시선을 시작 칸에 놓고 그 칸을 돌아갈 칸으로 정한다.
+        /// 들여다보기가 시작될 때 사각 미로를 만들고 단서마다 짝 문을 정한 뒤 순서표를 처음부터 돌린다. 시선을 시작 칸에 놓고 그 칸을 돌아갈 칸으로 정한다.
         /// 사각 미로의 시작 칸을 사용하며, _running, _time, _loop, _hits, _graceT, 돌아갈 칸, 시선 위치와 칸 그림을 바꾼다.
         /// </summary>
         private void BeginRun()
@@ -210,10 +227,13 @@ namespace EyeMaze
             _hits = 0;
             _graceT = 0f;
             _stage = 0;
-            _openedSeen = 0;
             BoomMazeLayout layout = CurrentLayout();
             if (!_square.Load(layout)) _director.Message = Strings.Get("msg.boom_no_layout", _noLayoutMessage);
-            else if (_announceLayout) _director.Message = Strings.Get("msg.boom_layout", _layoutMessage, ("name", layout.name));
+            else
+            {
+                PairCluesWithGates();
+                if (_announceLayout) _director.Message = Strings.Get("msg.boom_layout", _layoutMessage, ("name", layout.name));
+            }
             _announceLayout = false;
             _square.Active = true;
             SetCheckpoint(_square.StartCell);
@@ -222,16 +242,57 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 들여다보기가 끝나면 순서표를 멈추고 칸 그림을 모두 숨긴다.
-        /// 입력값은 없으며, _running과 칸 그림의 표시 상태를 바꾼다.
+        /// 들여다보기가 끝나면 순서표를 멈추고 칸 그림을 모두 숨긴다. 문을 비추던 중이면 카메라와 입력을 되돌린다.
+        /// 비추기 전 카메라 값을 사용하며, _running, 칸 그림의 표시 상태, 카메라, 디렉터 입력, _focusGate를 바꾼다.
         /// </summary>
         private void StopRun()
         {
             _running = false;
+            // 문을 비추던 중이면 카메라와 입력을 바로 되돌린다.
+            if (_focusGate >= 0)
+            {
+                _camera.transform.position = _focusFromPos;
+                _camera.orthographicSize = _focusFromSize;
+                _director.AcceptInput = _focusInputWas;
+                _focusGate = -1;
+            }
             _square.Active = false;
             if (_cells == null) return;
             foreach (LineRenderer lr in _cells) if (lr != null) lr.enabled = false;
             foreach (LineRenderer lr in _gridLines) if (lr != null) lr.enabled = false;
+        }
+
+        /// <summary>
+        /// 단서마다 짝 문을 찾아 사각 미로에 넘긴다. 어떤 선택지가 문 플래그를 켜면, 그 선택지의 조건에 든 단서가 그 문의 짝이다.
+        /// 여러 문에 쓰이는 단서는 바깥 문을 짝으로 한다. 손님 대사 파일, 사각 미로의 문 플래그와 단서 목록을 사용하며, 사각 미로의 단서 짝 문을 바꾼다.
+        /// </summary>
+        private void PairCluesWithGates()
+        {
+            IReadOnlyList<string> gateFlags = _square.GateFlags;
+            var gateOf = new Dictionary<string, int>();
+            DialogueScript script = _director.Script;
+            if (script != null)
+                foreach (DialogueScript.Node node in script.Nodes)
+                    foreach (DialogueScript.Choice choice in node.Choices)
+                        foreach (string set in choice.Set)
+                        {
+                            int gate = IndexOf(gateFlags, set);
+                            if (gate < 0) continue;
+                            foreach (string need in choice.Need)
+                                if (!gateOf.TryGetValue(need, out int old) || gate < old) gateOf[need] = gate;
+                        }
+            for (int i = 0; i < _square.ClueCount; i++)
+                _square.SetClueGate(i, gateOf.TryGetValue(_square.ClueFlag(i), out int pair) ? pair : -1);
+        }
+
+        /// <summary>
+        /// 목록에서 값의 위치를 찾는다.
+        /// list와 value를 사용하며, 위치 또는 없으면 -1을 반환한다.
+        /// </summary>
+        private static int IndexOf(IReadOnlyList<string> list, string value)
+        {
+            for (int i = 0; i < list.Count; i++) if (list[i] == value) return i;
+            return -1;
         }
 
         /// <summary>
@@ -671,22 +732,69 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문 플래그로 문이 새로 열렸으면 문 열림 안내를 띄우고 난이도 단계를 올린다. 단서 대화가 끝나 들여다보기로 돌아온 뒤에 알린다.
-        /// 사각 미로의 열린 문 수, _openedSeen, _stages를 사용하며, _openedSeen, _stage, 디렉터 문구를 바꾼다.
+        /// 문 플래그가 켜진 닫힌 문이 있으면 연다. 문 비추기가 켜져 있으면 화면이 그 문으로 다가간 뒤 열고, 꺼져 있으면 바로 연다.
+        /// 사각 미로의 열 문, _focusGates를 사용하며, 문 비추기 상태 또는 문 열림 상태와 안내를 바꾼다.
         /// </summary>
-        private void AnnounceOpenedGates()
+        private void OpenFlaggedGate()
         {
-            int opened = _square.OpenedGateCount;
-            if (opened <= _openedSeen) return;
-            _openedSeen = opened;
+            int gate = _square.NextFlaggedGate();
+            if (gate < 0) return;
+            if (!_focusGates || _camera == null) { OpenAndAnnounce(gate); return; }
+            _focusGate = gate;
+            _focusT = 0f;
+            _focusFromPos = _camera.transform.position;
+            _focusFromSize = _camera.orthographicSize;
+            Vector3 target = _square.GateCenterWorld(gate);
+            _focusToPos = new Vector3(target.x, target.y, _focusFromPos.z);
+            _focusOpened = false;
+            _focusInputWas = _director.AcceptInput;
+            _director.AcceptInput = false;
+        }
+
+        /// <summary>
+        /// 문을 열고 문 열림 안내를 띄우며, 열린 문 수로 난이도 단계를 올린다.
+        /// gate, 사각 미로의 열린 문 수, _stages를 사용하며, 문 상태, _stage, 디렉터 문구를 바꾼다.
+        /// </summary>
+        private void OpenAndAnnounce(int gate)
+        {
+            _square.OpenGate(gate);
             string message = _square.GateOpenMessage;
-            int stage = Mathf.Min(opened, _stages.Count - 1);
+            int stage = Mathf.Min(_square.OpenedGateCount, _stages.Count - 1);
             if (stage > _stage)
             {
                 _stage = stage;
                 message += "\n" + Strings.Get("msg.boom_stage_up", _stageUpMessage);
             }
             _director.Message = message;
+        }
+
+        /// <summary>
+        /// 문 비추기를 한 프레임 진행한다. 화면이 문으로 다가가 확대되고, 다 다가가면 문을 열고 잠깐 머문 뒤 원래 위치와 크기로 돌아온다. 끝나면 입력을 되돌린다.
+        /// 실제 경과 시간, _focusMoveSeconds, _focusHoldSeconds, _focusSize, 비추기 시작 때의 카메라 값을 사용하며, 카메라 위치와 크기, 문 상태, _focusGate, 디렉터 입력을 바꾼다.
+        /// </summary>
+        private void TickGateFocus()
+        {
+            _focusT += Time.unscaledDeltaTime;
+            float move = Mathf.Max(0.01f, _focusMoveSeconds);
+            float k;
+            if (_focusT < move) k = Mathf.SmoothStep(0f, 1f, _focusT / move);
+            else if (_focusT < move + _focusHoldSeconds) k = 1f;
+            else k = 1f - Mathf.SmoothStep(0f, 1f, (_focusT - move - _focusHoldSeconds) / move);
+
+            if (!_focusOpened && _focusT >= move)
+            {
+                _focusOpened = true;
+                OpenAndAnnounce(_focusGate);
+            }
+            _camera.transform.position = Vector3.Lerp(_focusFromPos, _focusToPos, k);
+            _camera.orthographicSize = Mathf.Lerp(_focusFromSize, _focusSize, k);
+            if (_focusT < move * 2f + _focusHoldSeconds) return;
+
+            // 원래 카메라 값으로 정확히 돌려놓고 입력을 되돌린다.
+            _camera.transform.position = _focusFromPos;
+            _camera.orthographicSize = _focusFromSize;
+            _focusGate = -1;
+            _director.AcceptInput = _focusInputWas;
         }
 
         /// <summary>

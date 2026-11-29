@@ -50,8 +50,10 @@ namespace EyeMaze
         [SerializeField, Range(0f, 0.4f)] private float _loopChance = 0.08f;
 
         [Header("문")]
-        [Tooltip("닫힌 문의 색. 보통 벽과 구분되게 칠한다")]
+        [Tooltip("닫힌 문의 색. 문 색 목록이 비어 있을 때 쓴다")]
         [SerializeField] private Color _gateColor = new Color(1f, 0.78f, 0.3f, 1f);
+        [Tooltip("문 번호 순서(바깥 문부터)의 닫힌 문 색. 그 문을 여는 데 필요한 단서도 같은 색으로 보인다. 문이 더 많으면 마지막 색을 이어 쓴다")]
+        [SerializeField] private List<Color> _gateColors = new List<Color> { new Color(0.55f, 1f, 0.45f, 1f), new Color(1f, 0.45f, 0.8f, 1f) };
         [Tooltip("층 경계 벽과 문의 굵기 배율 (보통 벽 = 1). 1이면 보통 벽과 같은 굵기다")]
         [SerializeField, Min(1f)] private float _layerWallWidthScale = 1f;
         [Tooltip("문이 열릴 때 번쩍이며 사라지는 시간(초)")]
@@ -97,6 +99,8 @@ namespace EyeMaze
         private Vector2Int[] _clueCells = new Vector2Int[0];
         private string[] _clueFlags = new string[0];
         private bool[] _clueVisible = new bool[0];
+        // 단서마다 짝 문 번호. 어느 문에도 쓰이지 않으면 -1이다.
+        private int[] _clueGates = new int[0];
         // 불러온 미로 에셋. 없으면 미로가 만들어지지 않은 상태다.
         private BoomMazeLayout _layout;
         private LineRenderer[] _clueLines = new LineRenderer[0];
@@ -176,7 +180,7 @@ namespace EyeMaze
         /// 손님의 문 플래그. 폭발 미로가 지금 손님 설정에서 넘겨준다. 비어 있으면 Inspector의 문 플래그를 쓴다.
         /// </summary>
         public IReadOnlyList<string> CaseGateFlags { get; set; }
-        private IReadOnlyList<string> GateFlags => CaseGateFlags != null && CaseGateFlags.Count > 0 ? CaseGateFlags : _gateFlags;
+        public IReadOnlyList<string> GateFlags => CaseGateFlags != null && CaseGateFlags.Count > 0 ? CaseGateFlags : _gateFlags;
         /// <summary>문을 조각 대신 플래그로 여는지</summary>
         public bool UsesGateFlags => GateFlags.Count > 0;
         /// <summary>미로 에셋을 불러와 미로가 만들어졌는지</summary>
@@ -199,7 +203,6 @@ namespace EyeMaze
         {
             if (!Application.isPlaying) return;
             bool show = Active && _built;
-            if (_built && UsesGateFlags) SyncGateFlags();
             if (show) { DrawWalls(); DrawShards(); DrawClues(); }
             else if (_shown) HideAll();
             _shown = show;
@@ -418,6 +421,22 @@ namespace EyeMaze
         public void SetClueVisible(int index, bool visible) => _clueVisible[index] = visible;
 
         /// <summary>
+        /// 단서의 짝 문을 정한다. 단서는 짝 문과 같은 색으로 그려진다. 폭발 미로가 판을 시작할 때 손님 대사 파일에서 찾아 넘긴다.
+        /// index, gate(문 번호 또는 -1)를 사용하며, _clueGates를 바꾼다.
+        /// </summary>
+        public void SetClueGate(int index, int gate) => _clueGates[index] = gate;
+
+        /// <summary>
+        /// 문 번호의 닫힌 문 색을 구한다. 목록이 비어 있으면 _gateColor를, 문이 목록보다 많으면 마지막 색을 쓴다.
+        /// gate, _gateColors, _gateColor를 사용하며, 문 색을 반환한다.
+        /// </summary>
+        public Color GateColor(int gate)
+        {
+            if (_gateColors.Count == 0) return _gateColor;
+            return _gateColors[Mathf.Clamp(gate, 0, _gateColors.Count - 1)];
+        }
+
+        /// <summary>
         /// 칸의 dir 쪽 벽을 color로 빛나게 했다가 seconds 동안 원래 색으로 돌아오게 한다. 바깥 쪽 경계는 평소 안 보이다가 빛나는 동안만 보인다.
         /// cell(열, 행), dir(칸 방향), color, seconds를 사용하며, 그 경계의 빛남 시작 시각과 빛남 색, 시간을 바꾼다.
         /// </summary>
@@ -480,6 +499,8 @@ namespace EyeMaze
                 _clueFlags[i] = layout.Clues[i].Flag;
             }
             _clueVisible = new bool[_clueCells.Length];
+            _clueGates = new int[_clueCells.Length];
+            for (int i = 0; i < _clueGates.Length; i++) _clueGates[i] = -1;
             _layout = layout;
             BuildWalls();
             BuildShards();
@@ -619,18 +640,37 @@ namespace EyeMaze
         private static int Manhattan(Vector2Int a, Vector2Int b) => Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y);
 
         /// <summary>
-        /// 문 플래그가 켜진 닫힌 문을 연다. 열리는 문은 번쩍이며 사라진다.
-        /// 손님 또는 Inspector의 문 플래그, 플래그, 문 목록, 지금 시각을 사용하며, 문의 열림 상태와 열린 시각을 바꾼다.
+        /// 문 플래그가 켜졌는데 아직 닫혀 있는 문 중 가장 바깥 문을 찾는다. 문을 여는 일은 폭발 미로가 OpenGate로 한다.
+        /// 손님 또는 Inspector의 문 플래그, 플래그, 문 목록을 사용하며, 문 번호 또는 없으면 -1을 반환한다.
         /// </summary>
-        private void SyncGateFlags()
+        public int NextFlaggedGate()
         {
+            if (!_built) return -1;
             IReadOnlyList<string> flags = GateFlags;
             for (int i = 0; i < _gates.Count && i < flags.Count; i++)
-            {
-                if (_gates[i].Open || string.IsNullOrEmpty(flags[i]) || !Flags.IsOn(flags[i])) continue;
-                _gates[i].Open = true;
-                _gates[i].OpenStart = Time.time;
-            }
+                if (!_gates[i].Open && !string.IsNullOrEmpty(flags[i]) && Flags.IsOn(flags[i])) return i;
+            return -1;
+        }
+
+        /// <summary>
+        /// 문을 지금 연다. 문은 흰빛으로 번쩍이며 사라진다.
+        /// index와 지금 시각을 사용하며, 그 문의 열림 상태와 열린 시각을 바꾼다.
+        /// </summary>
+        public void OpenGate(int index)
+        {
+            _gates[index].Open = true;
+            _gates[index].OpenStart = Time.time;
+        }
+
+        /// <summary>
+        /// 문(두 칸 사이 경계) 한가운데의 월드 좌표를 계산한다. 화면이 문을 비출 때 쓴다.
+        /// index, 문의 칸과 방향, 이 오브젝트의 위치를 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 GateCenterWorld(int index)
+        {
+            Gate g = _gates[index];
+            Vector3 local = (CellCenterLocal(g.Cell) + CellCenterLocal(g.Cell + g.Dir)) * 0.5f;
+            return transform.TransformPoint(local);
         }
 
         /// <summary>
@@ -990,20 +1030,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 단서를 조각처럼 맥박치듯 반짝이게 그리고, 보이지 않는 단서는 끈다.
-        /// _clueVisible, _shardColor, _shardScale, _shardPulseRate, 원형 미로의 모드 투명도를 사용하며, 단서 LineRenderer의 표시 상태, 색, 크기를 바꾼다.
+        /// 보이는 단서를 조각처럼 맥박치듯 반짝이게 그리고, 보이지 않는 단서는 끈다. 짝 문이 있는 단서는 그 문의 색, 없으면 조각 색으로 칠한다.
+        /// _clueVisible, _clueGates, 문 색, _shardColor, _shardScale, _shardPulseRate, 원형 미로의 모드 투명도를 사용하며, 단서 LineRenderer의 표시 상태, 색, 크기를 바꾼다.
         /// </summary>
         private void DrawClues()
         {
             float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * _shardPulseRate * Mathf.PI * 2f);
-            Color c = Color.Lerp(_shardColor, Color.white, 0.35f * pulse);
-            c.a *= Maze.WallColor.a;
             for (int i = 0; i < _clueLines.Length; i++)
             {
                 LineRenderer lr = _clueLines[i];
                 bool visible = _clueVisible[i];
                 if (lr.enabled != visible) lr.enabled = visible;
                 if (!visible) continue;
+                Color baseColor = _clueGates[i] >= 0 ? GateColor(_clueGates[i]) : _shardColor;
+                Color c = Color.Lerp(baseColor, Color.white, 0.35f * pulse);
+                c.a *= Maze.WallColor.a;
                 Shapes.SetColor(lr, c);
                 float side = _cellSize * _shardScale * (0.9f + 0.15f * pulse);
                 Shapes.SetFilledRect(lr, side, side);
@@ -1012,21 +1053,20 @@ namespace EyeMaze
 
         /// <summary>
         /// 벽과 문을 원형 미로의 지금 벽 색으로 칠하고 켠다. 굵기는 화면 픽셀의 정수배로 맞춰 어디서나 같게 보인다.
-        /// 빛나는 벽은 빛남 색으로 물들고 굵어졌다가 돌아오며, 닫힌 문은 문 색으로, 열리는 문은 번쩍이며 사라졌다가 꺼진다. 바깥 경계는 빛나는 동안만 보인다.
+        /// 빛나는 벽은 빛남 색으로 물들고 굵어졌다가 돌아오며, 닫힌 문은 자기 번호의 문 색으로, 열리는 문은 번쩍이며 사라졌다가 꺼진다. 바깥 경계는 빛나는 동안만 보인다.
         /// 원형 미로의 WallColor, WallWidthNow, PixelSize, 빛남 기록, 문 상태를 사용하며, LineRenderer의 표시 상태, 색, 굵기를 바꾼다.
         /// </summary>
         private void DrawWalls()
         {
             Color wallColor = Maze.WallColor;
-            Color gateColor = new Color(_gateColor.r, _gateColor.g, _gateColor.b, _gateColor.a * wallColor.a);
             float width = SnapWidth(Maze.WallWidthNow);
             float layerWidth = SnapWidth(Maze.WallWidthNow * _layerWallWidthScale);
             for (int x = 0; x < _wallV.GetLength(0); x++)
                 for (int y = 0; y < _wallV.GetLength(1); y++)
-                    PaintEdge(_wallV[x, y], _gateV[x, y], _rimEdgeV[x, y], ref _glowStartV[x, y], wallColor, gateColor, _layerEdgeV[x, y] ? layerWidth : width);
+                    PaintEdge(_wallV[x, y], _gateV[x, y], _rimEdgeV[x, y], ref _glowStartV[x, y], wallColor, _layerEdgeV[x, y] ? layerWidth : width);
             for (int x = 0; x < _wallH.GetLength(0); x++)
                 for (int y = 0; y < _wallH.GetLength(1); y++)
-                    PaintEdge(_wallH[x, y], _gateH[x, y], _rimEdgeH[x, y], ref _glowStartH[x, y], wallColor, gateColor, _layerEdgeH[x, y] ? layerWidth : width);
+                    PaintEdge(_wallH[x, y], _gateH[x, y], _rimEdgeH[x, y], ref _glowStartH[x, y], wallColor, _layerEdgeH[x, y] ? layerWidth : width);
         }
 
         /// <summary>
@@ -1040,12 +1080,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 경계 하나를 칠한다. 문이면 닫혔을 때 문 색으로, 열리는 동안 흰빛으로 번쩍이며 투명해지다가 꺼진다. 바깥 경계는 빛나는 동안만 빛남 색으로 보인다.
+        /// 경계 하나를 칠한다. 문이면 닫혔을 때 그 문 번호의 문 색으로, 열리는 동안 흰빛으로 번쩍이며 투명해지다가 꺼진다. 바깥 경계는 빛나는 동안만 빛남 색으로 보인다.
         /// lr, gate(문 번호 또는 -1), rim(바깥 경계인지), glowStart(참조), 벽 색, 문 색, 굵기, _gateOpenSeconds를 사용하며, lr의 표시 상태, 색, 굵기를 바꾼다.
         /// </summary>
-        private void PaintEdge(LineRenderer lr, int gate, bool rim, ref float glowStart, Color wallColor, Color gateColor, float width)
+        private void PaintEdge(LineRenderer lr, int gate, bool rim, ref float glowStart, Color wallColor, float width)
         {
             if (lr == null) return;
+            Color gateColor = gate >= 0 ? GateColor(gate) : _gateColor;
+            gateColor.a *= wallColor.a;
             if (rim)
             {
                 // 평소 선이 없는 바깥 경계는 부딪혀 빛나는 동안만 빛남 색으로 나타났다 사라진다.

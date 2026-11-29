@@ -105,7 +105,11 @@ namespace EyeMaze
                 else if (r["title"].Length > 0 || r["situation"].Length > 0 || r["after"].Length > 0 || HasRule(r))
                     s.Errors.Add($"{r.Line}행 '{id}' 엔딩의 title/situation/after와 판정 기준은 첫 줄({firstRow[id]}행)에만 쓴다.");
                 if (firstRow[id] == r.Line) ReadRule(s, r, id);
-                if (line.Length > 0) e.Lines.Add(line);
+                if (line.Length > 0)
+                {
+                    e.Lines.Add(line);
+                    e.Speakers.Add(r["speaker"]);
+                }
             }
             if (byId.ContainsKey(TRUTH) && s.TruthTrust == null) s.Errors.Add($"{firstRow[TRUTH]}행 truth 엔딩에 truth_trust(신뢰 기준)가 없다.");
             if (byId.ContainsKey(LEAVE) && s.LeaveTrust == null) s.Errors.Add($"{firstRow[LEAVE]}행 leave 엔딩에 leave_trust(신뢰 기준)가 없다.");
