@@ -6678,7 +6678,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &246657569
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14538,7 +14538,6 @@ GameObject:
   - component: {fileID: 523666712}
   - component: {fileID: 523666711}
   - component: {fileID: 523666709}
-  - component: {fileID: 523666716}
   m_Layer: 0
   m_Name: UI (Canvas)
   m_TagString: Untagged
@@ -14676,44 +14675,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &523666716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 523666708}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 66d8d51adaf7eef45abcc7cc3eae9418, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeFocusUI
-  _director: {fileID: 534245099}
-  _situation: {fileID: 2031131637}
-  _message: {fileID: 929421023}
-  _talkPanels:
-  - {fileID: 905663166}
-  _situationPrefix: "\u25B6 "
-  _messagePrefix: '* '
-  _optionButtons:
-  - {fileID: 798086355}
-  - {fileID: 1146002104}
-  - {fileID: 1490724461}
-  _optionLabels:
-  - {fileID: 1021435105}
-  - {fileID: 984894230}
-  - {fileID: 1036565335}
-  _burdenFill: {fileID: 760425361}
-  _burdenFillGraphic: {fileID: 760425362}
-  _burdenLowColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
-  _burdenHighColor: {r: 0.75, g: 0.08, b: 0.1, a: 1}
-  _burdenPulseFrom: 0.8
-  _burdenPulseSeconds: 0.9
-  _burdenPulseMin: 0.55
-  _burdenAnimSpeed: 0.5
-  _burdenGraphics:
-  - {fileID: 1385210474}
-  - {fileID: 760425362}
 --- !u!1 &534245098
 GameObject:
   m_ObjectHideFlags: 0
@@ -23436,7 +23397,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 122577325}
-  m_Father: {fileID: 1971056411}
+  m_Father: {fileID: 1508425327}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.1, y: 0.03}
   m_AnchorMax: {x: 0.9, y: 0.31}
@@ -28062,9 +28023,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.10637828, y: 0.08812866, z: -0}
+  - {x: 0.09767336, y: 0.15297657, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.10637828, y: -0.08812866, z: 0}
+  - {x: -0.09767336, y: -0.15297657, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -36047,7 +36008,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 760425361}
-  m_Father: {fileID: 1971056411}
+  m_Father: {fileID: 1508425327}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.36, y: 0.945}
   m_AnchorMax: {x: 0.64, y: 0.958}
@@ -40318,6 +40279,148 @@ MonoBehaviour:
   _ring: 2
   _sector: 3
   _line: {fileID: 1507833488}
+--- !u!1 &1508425322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1508425327}
+  - component: {fileID: 1508425326}
+  - component: {fileID: 1508425325}
+  - component: {fileID: 1508425324}
+  - component: {fileID: 1508425323}
+  m_Layer: 5
+  m_Name: "\uB208 \uC9D1\uC911 UI (Canvas)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1508425323
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508425322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66d8d51adaf7eef45abcc7cc3eae9418, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeFocusUI
+  _director: {fileID: 534245099}
+  _situation: {fileID: 2031131637}
+  _message: {fileID: 929421023}
+  _talkPanels:
+  - {fileID: 905663166}
+  _situationPrefix: "\u25B6 "
+  _messagePrefix: '* '
+  _optionButtons:
+  - {fileID: 798086355}
+  - {fileID: 1146002104}
+  - {fileID: 1490724461}
+  _optionLabels:
+  - {fileID: 1021435105}
+  - {fileID: 984894230}
+  - {fileID: 1036565335}
+  _burdenFill: {fileID: 760425361}
+  _burdenFillGraphic: {fileID: 760425362}
+  _burdenLowColor: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+  _burdenHighColor: {r: 0.75, g: 0.08, b: 0.1, a: 1}
+  _burdenPulseFrom: 0.8
+  _burdenPulseSeconds: 0.9
+  _burdenPulseMin: 0.55
+  _burdenAnimSpeed: 0.5
+  _burdenGraphics:
+  - {fileID: 1385210474}
+  - {fileID: 760425362}
+--- !u!114 &1508425324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508425322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &1508425325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508425322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &1508425326
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508425322}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 10
+  m_TargetDisplay: 0
+--- !u!224 &1508425327
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1508425322}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1385210473}
+  - {fileID: 905663167}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1509289120
 GameObject:
   m_ObjectHideFlags: 0
@@ -41249,7 +41352,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.3548582
+    widthMultiplier: 0.43036577
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -41276,8 +41379,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.25490198}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.25490198}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.40392157}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.40392157}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -50193,9 +50296,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.06172608, y: -0.074434936, z: -0}
+  - {x: -0.10718395, y: 0.06821394, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.06172608, y: 0.074434936, z: 0}
+  - {x: 0.10718395, y: -0.06821394, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -51679,8 +51782,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1385210473}
-  - {fileID: 905663167}
   - {fileID: 693505696}
   - {fileID: 1499551618}
   m_Father: {fileID: 523666715}
@@ -52346,7 +52447,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2002549451
 RectTransform:
   m_ObjectHideFlags: 0
@@ -56264,3 +56365,4 @@ SceneRoots:
   - {fileID: 1757294119}
   - {fileID: 1564415404}
   - {fileID: 910000002}
+  - {fileID: 1508425327}

@@ -16,6 +16,7 @@
 - 들여다보기와 시선 거두기 전환이 없다. Space를 눌러도 눈 화면에 머물고, Q(잠시 휴식하기)는 쓰지 않는다. R과 L은 그대로 쓴다.
 - 신뢰 수치가 없다. 대사 파일의 신뢰 칸은 좋은 말과 안 좋은 말을 가르는 데만 쓰고, 부담감이 그에 따라 줄거나 는다. 진짜 엔딩은 열쇠 단서만 보고, 손님이 떠나는 엔딩은 부담감이 다 찼을 때만 나온다.
 - 상태 줄, 신뢰도 막대, 기억 목록, 조작 안내는 이 씬에 없다.
+- 눈과 UI를 따로 보고 편집할 수 있게, 게이지와 대화 칸은 눈 화면이 그려지는 `UI (Canvas)`와 다른 Canvas `눈 집중 UI (Canvas)`에 둔다. 이 씬에서 쓰지 않는 필드 UI와 시작 독백 화면은 꺼 둔다.
 
 ### 단서 대화 (DLG-14)
 
@@ -43,6 +44,7 @@
 - 디렉터 옵션 `_clueTalkOnly`(기본 꺼짐): 켜면 단서를 주울 때(`CheckFragment`, 회상 끝 `FinishFlashback`) `StartClueTalk`가 단서 Flag ID와 같은 장면으로 대화 모드에 들어가고, 대화 모드인데 단서 대화가 아니면 바로 들여다보기에 들어가며, Space 전환을 받지 않는다. 신뢰를 쌓지 않고(`ChooseOption`), 부담감 빠르기와 엔딩 판정에서 신뢰를 보지 않으며(`TickBurden`, `TouchCore`), 조건이 맞지 않는 선택지와 뒤로가기를 숨긴다(`IsHiddenChoice`, `CanGoBack`, `CanReturnToStart`). 끄면 `dev`와 같다.
 - `GameFlow` 옵션 `_startInEncounter`(기본 꺼짐): 켜면 Start에서 현재 상대로 바로 만남에 들어간다. 단서 대화 중에는 Q로 자리를 뜨지 않는다.
 - 화면: 새 컴포넌트 `EyeFocusUI`가 장면 설명, 반응, 선택지, 대화 칸 켜고 끄기(`_talkPanels`), 가로 부담감 게이지(`UpdateBurdenGauge`)를 맡는다. `EyeFocus` 씬의 `UI (Canvas)`에서 `EyeMazeUI`를 떼고 붙인다.
+- Canvas 분리: 에디터 메뉴(GameObject > UI (Canvas) > Canvas)로 `눈 집중 UI (Canvas)`를 만들고 `UI (Canvas)`와 같은 Canvas Scaler 값, 더 높은 정렬 순서를 준다. `부담감 게이지`와 `대화 칸`을 그 아래로 옮기고 `EyeFocusUI`도 그 Canvas로 옮긴다. `필드 UI`, `시작 독백 (Opening)`은 끈다.
 - 씬: 앞선 작업에서 만든 화면 구성을 그대로 `EyeFocus.unity`로 옮긴다(대화 칸 하나, 위쪽 게이지, 눈 카메라, 독백·컷신 끔). 손님 설정의 대사 파일을 새 `Eunjae_Day1_Clue.csv`로 바꾼다. 이 파일은 `Eunjae_Day1.csv`를 복사하고 dialogue 줄만 단서 장면으로 바꾼 것이다.
 
 ## 할 일
@@ -52,6 +54,7 @@
 - [x] 디렉터와 `GameFlow`에 옵션 뒤로 새 동작을 넣는다.
 - [x] `EyeFocus` 씬에 새 화면 컴포넌트, 옵션, 대사 파일을 연결한다.
 - [x] 컴파일 확인(오류 없음). `EyeMaze`를 다시 열어 원래 UI(파편들 칸, 부담감 막대, 상황 칸 등)가 있는 것을 확인했다.
+- [x] 게이지와 대화 칸을 별도 Canvas로 나누고 안 쓰는 UI를 끈다.
 - [ ] `EyeMaze`와 `EyeFocus` Play 확인 (사용자가 한다).
 - [ ] 영역 스펙 반영, 작업 문서 완료 처리.
 
