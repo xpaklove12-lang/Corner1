@@ -45,6 +45,10 @@ namespace EyeMaze
         [Tooltip("문이 열리는 동안 머무는 시간(초)")]
         [SerializeField, Min(0f)] private float _focusHoldSeconds = 1f;
 
+        [Header("단서")]
+        [Tooltip("켜면 단서 대화에서 그 단서 장면의 플래그를 하나도 켜지 못했을 때(오답) 단서가 칸에 다시 나타난다. 그 칸을 벗어났다가 다시 밟으면 또 고를 수 있다")]
+        [SerializeField] private bool _retryWrongClues;
+
         [Header("진행")]
         [Tooltip("켜면 폭발 미로를 쓰는 동안 눈이 깜빡이지 않아 미로가 돌지 않는다")]
         [SerializeField] private bool _pauseBlink = true;
@@ -145,6 +149,11 @@ namespace EyeMaze
         private float _focusFromSize;
         private Vector3 _focusToPos;
         private bool _focusInputWas;
+        // 지금 대화 중인 단서와 그 칸, 다시 줍지 않을 칸(시선이 벗어나면 풀린다)
+        private MemoryFragment _talkClue;
+        private Vector2Int _talkClueCell;
+        private bool _hasBlockedCell;
+        private Vector2Int _blockedCell;
         // 단서 Flag ID로 찾은 손님의 파편
         private readonly Dictionary<string, MemoryFragment> _clueFragments = new Dictionary<string, MemoryFragment>();
 
@@ -177,6 +186,8 @@ namespace EyeMaze
 
             CollectSafeZones();
             TrackCheckpoint();
+            if (_talkClue != null && !_director.InClueTalk) FinishClueTalk();
+            if (_hasBlockedCell && CursorCell() != _blockedCell) _hasBlockedCell = false;
             if (_square.UsesClues) UpdateClues();
             if (!IsPaused) TakeShard();
             if (_focusGate >= 0) TickGateFocus();
@@ -227,6 +238,8 @@ namespace EyeMaze
             _hits = 0;
             _graceT = 0f;
             _stage = 0;
+            _talkClue = null;
+            _hasBlockedCell = false;
             BoomMazeLayout layout = CurrentLayout();
             if (!_square.Load(layout)) _director.Message = Strings.Get("msg.boom_no_layout", _noLayoutMessage);
             else
@@ -263,35 +276,40 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서마다 짝 문을 찾아 사각 미로에 넘긴다. 어떤 선택지가 문 플래그를 켜면, 그 선택지의 조건에 든 단서가 그 문의 짝이다.
+        /// 단서마다 짝 문을 찾아 사각 미로에 넘긴다. 어떤 선택지가 문 플래그(a|b로 묶었으면 그 중 하나)를 켜면, 그 선택지의 조건에 든 단서와 그 선택지가 있는 장면(단서 장면)이 그 문의 짝이다.
         /// 여러 문에 쓰이는 단서는 바깥 문을 짝으로 한다. 손님 대사 파일, 사각 미로의 문 플래그와 단서 목록을 사용하며, 사각 미로의 단서 짝 문을 바꾼다.
         /// </summary>
         private void PairCluesWithGates()
         {
             IReadOnlyList<string> gateFlags = _square.GateFlags;
             var gateOf = new Dictionary<string, int>();
+            void Pair(string clue, int gate)
+            {
+                if (!gateOf.TryGetValue(clue, out int old) || gate < old) gateOf[clue] = gate;
+            }
             DialogueScript script = _director.Script;
             if (script != null)
                 foreach (DialogueScript.Node node in script.Nodes)
                     foreach (DialogueScript.Choice choice in node.Choices)
                         foreach (string set in choice.Set)
                         {
-                            int gate = IndexOf(gateFlags, set);
+                            int gate = GateOfFlag(gateFlags, set);
                             if (gate < 0) continue;
-                            foreach (string need in choice.Need)
-                                if (!gateOf.TryGetValue(need, out int old) || gate < old) gateOf[need] = gate;
+                            Pair(node.Id, gate);
+                            foreach (string need in choice.Need) Pair(need, gate);
                         }
             for (int i = 0; i < _square.ClueCount; i++)
                 _square.SetClueGate(i, gateOf.TryGetValue(_square.ClueFlag(i), out int pair) ? pair : -1);
         }
 
         /// <summary>
-        /// 목록에서 값의 위치를 찾는다.
-        /// list와 value를 사용하며, 위치 또는 없으면 -1을 반환한다.
+        /// 플래그가 들어 있는 문 플래그 칸(a|b 묶음 포함)의 문 번호를 찾는다.
+        /// gateFlags와 flag를 사용하며, 문 번호 또는 없으면 -1을 반환한다.
         /// </summary>
-        private static int IndexOf(IReadOnlyList<string> list, string value)
+        private static int GateOfFlag(IReadOnlyList<string> gateFlags, string flag)
         {
-            for (int i = 0; i < list.Count; i++) if (list[i] == value) return i;
+            for (int i = 0; i < gateFlags.Count; i++)
+                if (Array.IndexOf(BoomSquareMaze.GateFlagParts(gateFlags[i]), flag) >= 0) return i;
             return -1;
         }
 
@@ -723,12 +741,50 @@ namespace EyeMaze
         private void TakeClue()
         {
             if (_director.InAbyss || _director.IsGridStepping) return;
-            int index = _square.ClueAt(CursorCell());
+            Vector2Int cell = CursorCell();
+            if (_hasBlockedCell && cell == _blockedCell) return;
+            int index = _square.ClueAt(cell);
             if (index < 0) return;
             MemoryFragment f = ClueFragment(_square.ClueFlag(index));
             if (f == null || f.Collected) return;
             if (!string.IsNullOrEmpty(f.AppearAfter) && !IsCollected(f.AppearAfter)) return;
             _director.PickClue(f);
+            if (!_director.InClueTalk) return;
+            _talkClue = f;
+            _talkClueCell = cell;
+        }
+
+        /// <summary>
+        /// 단서 대화가 끝나면, 다시 나오기가 켜져 있고 그 단서 장면의 플래그를 하나도 켜지 못했을 때 단서를 줍지 않은 상태로 되돌린다.
+        /// 되돌린 단서 칸은 시선이 벗어날 때까지 다시 줍지 않는다.
+        /// _talkClue, _retryWrongClues, 손님 대사 파일, 플래그를 사용하며, 파편 수집 상태, _talkClue, 막은 칸을 바꾼다.
+        /// </summary>
+        private void FinishClueTalk()
+        {
+            MemoryFragment f = _talkClue;
+            _talkClue = null;
+            if (!_retryWrongClues || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || IsClueSolved(f.Flag)) return;
+            f.Collected = false;
+            _hasBlockedCell = true;
+            _blockedCell = _talkClueCell;
+        }
+
+        /// <summary>
+        /// 단서 장면을 풀었는지 판단한다. 장면이 없거나 장면의 선택지가 켜는 플래그가 없으면 푼 것으로 본다. 아니면 그 플래그 중 하나라도 켜져 있어야 푼 것이다.
+        /// flag(단서 장면 이름), 손님 대사 파일, 플래그를 사용하며, 풀었으면 true를 반환한다.
+        /// </summary>
+        private bool IsClueSolved(string flag)
+        {
+            DialogueScript.Node node = _director.Script != null ? _director.Script.Find(flag) : null;
+            if (node == null) return true;
+            bool anySet = false;
+            foreach (DialogueScript.Choice choice in node.Choices)
+                foreach (string set in choice.Set)
+                {
+                    anySet = true;
+                    if (Flags.IsOn(set)) return true;
+                }
+            return !anySet;
         }
 
         /// <summary>

@@ -20360,8 +20360,8 @@ MonoBehaviour:
   - {fileID: 2015256645}
   _mazeSeed: 7
   _gateFlags:
-  - eunjae_gate_1
-  - eunjae_gate_2
+  - eunjae_ok_piano_hands|eunjae_ok_closed_piano
+  - eunjae_ok_red_button|eunjae_ok_voicemail|eunjae_ok_phone_flipped|eunjae_ok_empty_seat
   _boomMaze: {fileID: 11400000, guid: a961005d5f6cdfa4f86fa5cf1a5033d4, type: 2}
   _startEmotion: 1
   _emotionLooks:
@@ -22418,9 +22418,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.17853762, y: 0.01105762, z: -0}
+  - {x: -0.17446236, y: -0.11462706, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.17853762, y: -0.01105762, z: 0}
+  - {x: 0.17446236, y: 0.11462706, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -32369,7 +32369,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.42580414
+    widthMultiplier: 0.47782278
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -32396,8 +32396,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.39607844}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.39607844}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49411765}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.49411765}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -39240,9 +39240,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.0077408906, y: 0.1249763, z: -0}
+  - {x: 0.08023948, y: -0.122123286, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.0077408906, y: -0.1249763, z: 0}
+  - {x: -0.08023948, y: 0.122123286, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -41055,6 +41055,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 732000003, guid: fc85397328084495a13adb45a8e26f23, type: 3}
       propertyPath: _focusGates
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 732000003, guid: fc85397328084495a13adb45a8e26f23, type: 3}
+      propertyPath: _retryWrongClues
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 732000003, guid: fc85397328084495a13adb45a8e26f23, type: 3}

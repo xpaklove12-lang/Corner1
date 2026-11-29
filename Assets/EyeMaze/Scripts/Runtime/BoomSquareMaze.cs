@@ -640,7 +640,7 @@ namespace EyeMaze
         private static int Manhattan(Vector2Int a, Vector2Int b) => Mathf.Abs(a.x - b.x) + Mathf.Abs(a.y - b.y);
 
         /// <summary>
-        /// 문 플래그가 켜졌는데 아직 닫혀 있는 문 중 가장 바깥 문을 찾는다. 문을 여는 일은 폭발 미로가 OpenGate로 한다.
+        /// 문 플래그가 켜졌는데 아직 닫혀 있는 문 중 가장 바깥 문을 찾는다. 문 플래그를 a|b처럼 묶어 적으면 모두 켜져야 켜진 것이다. 문을 여는 일은 폭발 미로가 OpenGate로 한다.
         /// 손님 또는 Inspector의 문 플래그, 플래그, 문 목록을 사용하며, 문 번호 또는 없으면 -1을 반환한다.
         /// </summary>
         public int NextFlaggedGate()
@@ -648,8 +648,24 @@ namespace EyeMaze
             if (!_built) return -1;
             IReadOnlyList<string> flags = GateFlags;
             for (int i = 0; i < _gates.Count && i < flags.Count; i++)
-                if (!_gates[i].Open && !string.IsNullOrEmpty(flags[i]) && Flags.IsOn(flags[i])) return i;
+                if (!_gates[i].Open && !string.IsNullOrEmpty(flags[i]) && Flags.AllSet(GateFlagParts(flags[i]))) return i;
             return -1;
+        }
+
+        /// <summary>
+        /// 문 플래그 칸 하나를 |로 나눈 플래그 목록으로 바꾼다. 앞뒤 빈칸은 지우고 빈 조각은 버린다.
+        /// gateFlag를 사용하며, 플래그 목록을 반환한다.
+        /// </summary>
+        public static string[] GateFlagParts(string gateFlag)
+        {
+            if (string.IsNullOrEmpty(gateFlag)) return new string[0];
+            var parts = new List<string>();
+            foreach (string p in gateFlag.Split('|'))
+            {
+                string t = p.Trim();
+                if (t.Length > 0) parts.Add(t);
+            }
+            return parts.ToArray();
         }
 
         /// <summary>

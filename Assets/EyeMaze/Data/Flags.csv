@@ -11,3 +11,9 @@ trust_le_m2,신뢰 -2 이하,계산,trust<=-2,,,
 eunjae_closed_piano,은재 · 닫힌 피아노,파편,,닫힌 피아노,뚜껑 위에 먼지가 얇게 쌓여 있다. 석 달쯤 된 먼지다.,스펙 016 추가 파편 (건반 치는 손가락 회상 뒤 나타남)
 eunjae_gate_1,은재 · 1층으로 가는 문 열림,선택지,,,,스펙 018 문 플래그
 eunjae_gate_2,은재 · 2층으로 가는 문 열림,선택지,,,,스펙 018 문 플래그
+eunjae_ok_piano_hands,은재 · EyeFocus 단서 1 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
+eunjae_ok_closed_piano,은재 · EyeFocus 단서 2 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
+eunjae_ok_red_button,은재 · EyeFocus 단서 3 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
+eunjae_ok_voicemail,은재 · EyeFocus 단서 4 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
+eunjae_ok_phone_flipped,은재 · EyeFocus 단서 5 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
+eunjae_ok_empty_seat,은재 · EyeFocus 단서 6 정답,선택지,,,,EyeFocus 자리표시 단서 대화의 정답 플래그
