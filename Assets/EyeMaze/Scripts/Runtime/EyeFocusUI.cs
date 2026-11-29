@@ -16,6 +16,9 @@ namespace EyeMaze
         /// <summary>상황마다 보이는 화면</summary>
         public enum FocusScreen { None, Talk, Choice, Ending }
 
+        /// <summary>대화창에서 초상화와 이름 칸이 서는 쪽</summary>
+        public enum PortraitSide { Left, Right }
+
         [Header("연결")]
         [SerializeField] private EyeMazeDirector _director;
 
@@ -26,13 +29,25 @@ namespace EyeMaze
         [Header("대화창")]
         [Tooltip("단서 글과 반응이 이어서 나오는 아래 대화창")]
         [SerializeField] private GameObject _talkPanel;
-        [SerializeField] private Image _portrait;
-        [SerializeField] private Text _nameText;
         [SerializeField] private Text _lineText;
         [Tooltip("한 줄이 다 찍혀 넘길 수 있을 때 깜빡이는 표시")]
         [SerializeField] private Text _advanceMark;
         [Tooltip("넘김 표시가 한 번 깜빡이는 시간(초)")]
         [SerializeField] private float _advanceBlinkSeconds = 0.8f;
+
+        [Header("초상화와 이름 칸")]
+        [Tooltip("초상화와 이름 칸이 대사 칸의 왼쪽에 설지 오른쪽에 설지")]
+        [SerializeField] private PortraitSide _portraitSide = PortraitSide.Left;
+        [Tooltip("왼쪽에 서는 초상화")]
+        [SerializeField] private Image _leftPortrait;
+        [Tooltip("왼쪽에 서는 이름 칸과 그 안의 이름")]
+        [SerializeField] private GameObject _leftNameBox;
+        [SerializeField] private Text _leftName;
+        [Tooltip("오른쪽에 서는 초상화")]
+        [SerializeField] private Image _rightPortrait;
+        [Tooltip("오른쪽에 서는 이름 칸과 그 안의 이름")]
+        [SerializeField] private GameObject _rightNameBox;
+        [SerializeField] private Text _rightName;
 
         [Header("선택지 칸")]
         [Tooltip("대사가 다 찍힌 뒤 화면 가운데에 뜨는 선택지 칸")]
@@ -83,6 +98,7 @@ namespace EyeMaze
             // Play에서는 디렉터 상태로, 에디트 모드에서는 미리 볼 화면을 골랐을 때만 화면을 바꾼다.
             if (Application.isPlaying) ShowOnly(ScreenOf(d));
             else if (_editPreview != FocusScreen.None) ShowOnly(_editPreview);
+            ApplyPortraitSide();
 
             if (Application.isPlaying)
             {
@@ -125,6 +141,19 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 고른 쪽의 초상화와 이름 칸만 켜고 반대쪽은 끈다. 위치는 씬에 배치한 그대로 둔다.
+        /// _portraitSide를 사용하며, 양쪽 초상화와 이름 칸의 활성 상태를 바꾼다.
+        /// </summary>
+        private void ApplyPortraitSide()
+        {
+            bool left = _portraitSide == PortraitSide.Left;
+            SetActive(_leftPortrait.gameObject, left);
+            SetActive(_leftNameBox, left);
+            SetActive(_rightPortrait.gameObject, !left);
+            SetActive(_rightNameBox, !left);
+        }
+
+        /// <summary>
         /// 대화창의 초상화, 이름, 대사와 넘김 표시, 선택지 칸의 글과 커서를 채운다. 반응을 넘기는 중이면 반응 줄을, 아니면 단서 글을 보여 준다.
         /// d의 손님, 단서 글, 문구, 선택지, 커서를 사용하며, 대화창과 선택지 칸의 글, 색, 활성 상태, _portraitName을 바꾼다.
         /// </summary>
@@ -136,9 +165,11 @@ namespace EyeMaze
             {
                 _portraitName = name;
                 Sprite face = FieldNPC.PortraitOf(name);
-                if (face != null) _portrait.sprite = face;
+                if (face != null) { _leftPortrait.sprite = face; _rightPortrait.sprite = face; }
             }
-            Set(_nameText, Strings.Name(name));
+            // 초상화 쪽을 Play 중에 바꿔도 맞도록 양쪽 이름을 모두 채운다.
+            Set(_leftName, Strings.Name(name));
+            Set(_rightName, Strings.Name(name));
             Set(_lineText, d.Personalize(d.IsReadingResponse ? d.Message : d.ClueSituation));
 
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentChoices();
