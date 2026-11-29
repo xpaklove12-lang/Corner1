@@ -66,6 +66,14 @@ namespace EyeMaze
         [SerializeField] private Text _endingSituation;
         [SerializeField] private Text _endingLine;
 
+        [Header("알림")]
+        [Tooltip("들여다보는 동안 디렉터 문구(휩쓸림, 닫힌 문, 문 열림 등)를 잠깐 보여 주는 글")]
+        [SerializeField] private Text _notice;
+        [Tooltip("알림이 또렷하게 보이는 시간(초)")]
+        [SerializeField, Min(0f)] private float _noticeSeconds = 2f;
+        [Tooltip("알림이 흐려지며 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _noticeFadeSeconds = 0.6f;
+
         [Header("부담감 게이지")]
         [Tooltip("부담감 게이지의 채움. 피벗을 왼쪽에 두고 가로 스케일로 채운다")]
         [SerializeField] private RectTransform _burdenFill;
@@ -90,6 +98,9 @@ namespace EyeMaze
         [NonSerialized] private float _burdenAlpha = -1f;
         // 마지막으로 초상화를 찾은 손님 이름
         [NonSerialized] private string _portraitName;
+        // 마지막으로 본 디렉터 문구와 알림이 남은 시간
+        [NonSerialized] private string _lastMessage;
+        [NonSerialized] private float _noticeT;
 
         void Update()
         {
@@ -103,6 +114,7 @@ namespace EyeMaze
 
             if (Application.isPlaying)
             {
+                UpdateNotice(d);
                 if (d.InClueTalk) UpdateTalk(d);
                 if (d.CurrentMode == EyeMazeDirector.Mode.Ending) UpdateEnding(d);
             }
@@ -194,6 +206,29 @@ namespace EyeMaze
                 if (_optionLabels[i].color != c) _optionLabels[i].color = c;
                 if (_cursorMarks[i].color != c) _cursorMarks[i].color = c;
             }
+        }
+
+        /// <summary>
+        /// 들여다보는 동안 디렉터 문구가 새로 바뀌면 알림 글로 잠깐 보였다가 흐려지게 한다. 대화와 엔딩 중의 문구는 알림으로 띄우지 않는다.
+        /// d의 모드와 문구, _noticeSeconds, _noticeFadeSeconds를 사용하며, _lastMessage, _noticeT, 알림 글과 색을 바꾼다.
+        /// </summary>
+        private void UpdateNotice(EyeMazeDirector d)
+        {
+            string message = d.Message ?? "";
+            if (message != _lastMessage)
+            {
+                _lastMessage = message;
+                if (d.CurrentMode == EyeMazeDirector.Mode.Gaze && message.Length > 0)
+                {
+                    Set(_notice, d.Personalize(message));
+                    _noticeT = _noticeSeconds + _noticeFadeSeconds;
+                }
+                else _noticeT = 0f;
+            }
+            if (_noticeT > 0f) _noticeT -= Time.deltaTime;
+            Color c = _notice.color;
+            c.a = Mathf.Clamp01(_noticeT / _noticeFadeSeconds);
+            if (_notice.color != c) _notice.color = c;
         }
 
         /// <summary>

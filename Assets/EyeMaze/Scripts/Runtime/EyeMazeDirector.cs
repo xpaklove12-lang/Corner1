@@ -103,6 +103,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("wallMargin")] private float _wallMargin = 0.07f;
         [Tooltip("에디트 모드에서 버튼 한 번에 움직이는 거리")]
         [SerializeField, FormerlySerializedAs("editNudge")] private float _editNudge = 0.2f;
+        [Tooltip("칸 단위 이동 설정. 폭발 미로처럼 다른 곳이 설정을 넘겨주면 그쪽 값을 쓴다")]
+        [SerializeField] private GridMoveSettings _grid = new GridMoveSettings();
 
         [Header("눈 깜빡임")]
         [Tooltip("들여다보는 동안 몇 초마다 눈을 깜빡이는지 (0이면 깜빡이지 않음)")]
@@ -279,6 +281,21 @@ namespace EyeMaze
         // 회상 중인 파편, 시선이 칸을 벗어날 때까지 줍지 않는 새로 나타난 파편
         [NonSerialized] private MemoryFragment _flashbackFragment;
         [NonSerialized] private readonly List<MemoryFragment> _pickupWait = new List<MemoryFragment>();
+        // 사각 미로 칸 단위 이동: 걸음 진행(음수면 멈춤), 출발과 도착 위치(미로 기준), 도착하면 심연에 들어가는지
+        [NonSerialized] private float _gridStepT = -1f;
+        [NonSerialized] private Vector2 _gridFromP;
+        [NonSerialized] private Vector2 _gridToP;
+        [NonSerialized] private bool _gridToAbyss;
+        // 이번 걸음이 누르고 있어 이어 가는 걸음인지, 막혀서 튕겼다 돌아오는 걸음인지
+        [NonSerialized] private bool _gridChained;
+        [NonSerialized] private bool _gridBounce;
+        // 이번 걸음의 방향(미로 기준 단위 벡터)과 착지 찌그러짐 경과(음수면 없음)
+        [NonSerialized] private Vector2 _gridMoveDir = Vector2.right;
+        [NonSerialized] private float _gridLandT = -1f;
+        // 누르고 있는 방향, 누른 시간, 새로 눌러 아직 한 칸 가지 않았는지
+        [NonSerialized] private Vector2 _gridHeld;
+        [NonSerialized] private float _gridHoldT;
+        [NonSerialized] private bool _gridPressPending;
 
         /// <summary>화면에 보여줄 선택지 하나 (뒤로가기 포함)</summary>
         public struct ChoiceView
@@ -296,6 +313,21 @@ namespace EyeMaze
         public Mode CurrentMode => _mode;
         public bool AcceptInput { get => _acceptInput; set => _acceptInput = value; }
         public string Message { get => _message; set => _message = value; }
+        /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. 폭발 미로가 켠다.</summary>
+        public bool BlinkPaused { get; set; }
+        /// <summary>눈을 깜빡이는 중이거나 뜬 직후라 움직일 수 없는지</summary>
+        public bool IsBlinking => _blinkPhase >= 0f || _blinkRecoverT > 0f;
+        /// <summary>사각 미로에서 한 칸 걸음이 진행 중인지</summary>
+        public bool IsGridStepping => _gridStepT >= 0f;
+        /// <summary>
+        /// 값이 있으면 디렉터 Inspector의 칸 단위 이동 설정 대신 쓴다. 폭발 미로처럼 이동 방식을 함께 들고 다니는 쪽이 넘겨주고, 비우면 Inspector 값으로 돌아간다.
+        /// </summary>
+        public GridMoveSettings GridOverride { get; set; }
+        private GridMoveSettings Grid => GridOverride ?? _grid;
+        /// <summary>
+        /// 값이 있으면 들여다보는 동안 시선이 이 사각 미로의 칸과 벽으로 한 칸씩 움직이고, 원형 미로의 파편은 줍지 않는다. 폭발 미로가 넘겨주고, 비우면 원형 미로로 돌아간다.
+        /// </summary>
+        public BoomSquareMaze SquareGrid { get; set; }
         public string IdleSituation => _activeCase != null && !string.IsNullOrEmpty(_activeCase.IdleSituation) ? _activeCase.IdleSituation : _idleSituation;
         /// <summary>지금 손님의 결말 목록 (엔딩 CSV가 바뀌면 바로 반영된다)</summary>
         public List<EndingDef> Endings => _activeCase != null ? _activeCase.Endings : _endings;
@@ -509,7 +541,7 @@ namespace EyeMaze
             if (_mode == Mode.Gaze && !_inAbyss && !_reading)
             {
                 // 벽 변화 연출 중에는 깜빡임 시간을 세지 않는다.
-                if (_respawnEffectT < 0f) TickBlink(dt);
+                if (_respawnEffectT < 0f && !BlinkPaused) TickBlink(dt);
                 // 깜빡임 회전과 벽 변화 연출 중에는 부담감을 채우지 않음
                 if (Application.isPlaying && !_blinkTurning && !_wallChange.IsPlaying) TickBurden(dt);
             }
@@ -621,6 +653,7 @@ namespace EyeMaze
             if (!CanGaze) return;
             _mode = Mode.Gaze;
             _velocity = Vector2.zero;
+            ResetGridStep();
             if (_cursor != null) _cursor.Visible = true;
             _lastLayer = _maze != null && _cursor != null ? _maze.LayerOfRing(_cursor.Ring) : -1;
             _message = Strings.Get("msg.gaze_on", ("name", Strings.Name(Name)));
@@ -638,6 +671,7 @@ namespace EyeMaze
             // 대화로 돌아오면 해금 안내를 끈다.
             _newTalkReady = false;
             _velocity = Vector2.zero;
+            ResetGridStep();
             if (_cursor != null) _cursor.Visible = false;
             _message = why;
             // 밀려남과 초점 요동을 멈춘다.
@@ -657,6 +691,8 @@ namespace EyeMaze
             if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f) { _velocity = Vector2.zero; return; }
             // 밀려나는 동안에는 이동 입력을 받지 않는다.
             if (_knockbackT >= 0f) { _velocity = Vector2.zero; return; }
+            // 사각 미로가 연결돼 있으면 미로 안에서는 칸 단위로, 심연에서는 아래의 자유 이동으로 움직인다.
+            if (Grid.Enabled && SquareGrid != null && !_inAbyss) { _velocity = Vector2.zero; SteerGrid(input, dt); return; }
             Vector2 target = Vector2.ClampMagnitude(input, 1f) * _moveSpeed;
             _velocity = Vector2.MoveTowards(_velocity, target, _acceleration * _moveSpeed * dt);
             if (_velocity.sqrMagnitude <= 1e-8f) return;
@@ -795,6 +831,216 @@ namespace EyeMaze
             _cursor.Radius = r;
             _cursor.Angle = Mathf.Repeat(a, 360f);
             OnMoved();
+        }
+
+        /// <summary>
+        /// 사각 미로 칸 단위 이동을 한 프레임 처리한다. 진행 중인 걸음을 마저 하고, 새로 누른 방향은 바로, 누르고 있는 방향은 잠깐 뒤부터 이어서 한 칸씩 간다.
+        /// input(화면 기준 방향), dt, 이동 설정의 이어 가기 시간을 사용하며, 누른 방향 기록과 걸음 상태, 시선 위치를 바꾼다.
+        /// </summary>
+        private void SteerGrid(Vector2 input, float dt)
+        {
+            // 누르고 있는지는 누른 키(화면 축)로 판단한다.
+            Vector2 axis = InputAxis(input);
+            if (axis != _gridHeld)
+            {
+                _gridHeld = axis;
+                _gridHoldT = 0f;
+                _gridPressPending = axis != Vector2.zero;
+            }
+            else if (axis != Vector2.zero) _gridHoldT += dt;
+
+            TickGridLanding(dt);
+            if (_gridStepT >= 0f && !AdvanceGridStep(dt)) return;
+            if (axis == Vector2.zero || _mode != Mode.Gaze || _inAbyss) return;
+            if (!_gridPressPending && _gridHoldT < Grid.RepeatDelay) return;
+            // 누르고 있어 이어 가는 걸음은 따로 정한 시간을 쓴다.
+            _gridChained = !_gridPressPending;
+            _gridPressPending = false;
+            StepSquare(axis);
+        }
+
+        /// <summary>
+        /// 진행 중인 한 칸 걸음을 dt만큼 옮긴다. 다 가면 걸음을 끝내고 착지 찌그러짐을 시작하며, 심연으로 가는 걸음이면 심연에 들어가 가운데 파편에 닿는다.
+        /// 걷는 동안 시선이 움직이는 쪽으로 늘어나고, 튕기는 걸음은 막힌 쪽으로 살짝 갔다가 찌그러지며 돌아온다.
+        /// dt, 이동 설정의 시간과 늘어남, 걸음의 출발·도착 위치와 종류를 사용하며, 시선 위치와 모양, 걸음 진행을 바꾸고, 걸음이 끝났으면 true를 반환한다.
+        /// </summary>
+        private bool AdvanceGridStep(float dt)
+        {
+            float seconds = Mathf.Max(0.01f, _gridBounce ? Grid.BumpSeconds : _gridChained ? Grid.ChainStepSeconds : Grid.StepSeconds);
+            _gridStepT = Mathf.Min(1f, _gridStepT + dt / seconds);
+            SetCursorLocal(Vector2.LerpUnclamped(_gridFromP, _gridToP, GridEase(_gridStepT)));
+            // 걷는 동안은 가는 쪽으로 늘어나고, 벽에 튕길 때는 벽 쪽으로 납작해진다.
+            float wave = Mathf.Sin(_gridStepT * Mathf.PI);
+            _cursor.Stretch = _gridBounce ? Perp(_gridMoveDir) * (Grid.Stretch * wave) : _gridMoveDir * (Grid.Stretch * wave);
+            OnMoved();
+            if (_gridStepT < 1f) return false;
+            _gridStepT = -1f;
+            _cursor.Stretch = Vector2.zero;
+            if (_gridBounce) { _gridBounce = false; return true; }
+            // 칸에 내려앉는 순간 가는 방향과 수직으로 살짝 찌그러졌다 돌아온다.
+            _gridLandT = 0f;
+            if (_gridToAbyss && _mode == Mode.Gaze)
+            {
+                EnterAbyss();
+                // 가운데에 도착했으므로 파편 닿음 판정을 바로 한다.
+                MoveInAbyss(Vector2.zero);
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 착지 찌그러짐을 한 프레임 진행한다. 내려앉은 직후 가는 방향과 수직으로 납작해졌다가 원래 모양으로 돌아온다.
+        /// dt, 이동 설정의 착지 찌그러짐 세기와 시간, 마지막 걸음 방향을 사용하며, _gridLandT와 시선 모양을 바꾼다.
+        /// </summary>
+        private void TickGridLanding(float dt)
+        {
+            if (_gridLandT < 0f || _gridStepT >= 0f) return;
+            _gridLandT += dt;
+            float k = 1f - _gridLandT / Mathf.Max(0.01f, Grid.LandSquashSeconds);
+            if (k <= 0f)
+            {
+                _gridLandT = -1f;
+                _cursor.Stretch = Vector2.zero;
+                return;
+            }
+            _cursor.Stretch = Perp(_gridMoveDir) * (Grid.LandSquash * k * k);
+        }
+
+        /// <summary>
+        /// 벡터를 90도 돌린다.
+        /// v를 사용하며, 돌린 벡터를 반환한다.
+        /// </summary>
+        private static Vector2 Perp(Vector2 v) => new Vector2(-v.y, v.x);
+
+        /// <summary>
+        /// 걸음 진행(0~1)을 움직인 비율로 바꾼다. 튕김은 갔다가 돌아오고(끝에서 0), 심연으로 가는 걸음은 부드럽게 멈추며,
+        /// 그 밖의 걸음은 빠르게 튀어 나가 칸 한가운데를 살짝 지나쳤다가 되돌아와 앉는다(ease-out-back).
+        /// t, _gridBounce, _gridToAbyss, 이동 설정의 지나침 세기를 사용하며, 출발에서 도착까지 움직인 비율을 반환한다.
+        /// </summary>
+        private float GridEase(float t)
+        {
+            if (_gridBounce) return Mathf.Sin(t * Mathf.PI) * (1f - 0.35f * t);
+            // 심연은 동공 한가운데로 들어가므로 지나치면 반대편으로 넘어간다. 지나침 없이 멈춘다.
+            if (_gridToAbyss) return t * t * t * (t * (t * 6f - 15f) + 10f);
+            float c1 = Grid.Overshoot;
+            float c3 = c1 + 1f;
+            float u = t - 1f;
+            return 1f + c3 * u * u * u + c1 * u * u;
+        }
+
+        /// <summary>
+        /// 입력을 위·아래·왼쪽·오른쪽 중 한 축으로 바꾼다. 두 축을 함께 누르면 더 크게 누른 축 하나만 쓴다.
+        /// input(화면 기준)을 사용하며, 단위 축 벡터 또는 누르지 않았으면 0 벡터를 반환한다.
+        /// </summary>
+        private static Vector2 InputAxis(Vector2 input)
+        {
+            if (input.sqrMagnitude < 0.25f) return Vector2.zero;
+            return Mathf.Abs(input.x) >= Mathf.Abs(input.y) ? new Vector2(Mathf.Sign(input.x), 0f) : new Vector2(0f, Mathf.Sign(input.y));
+        }
+
+        /// <summary>
+        /// 사각 미로에서 화면 기준으로 한 칸 간다. W(위)는 화면 위, S(아래)는 화면 아래, A(왼쪽)는 화면 왼쪽, D(오른쪽)는 화면 오른쪽 칸이다.
+        /// 막혔으면 막은 벽을 빛내고 튕기며, 닫힌 문이면 문 안내도 띄운다. 동공 자리로 들어서면 가운데 파편까지 곧장 간다.
+        /// axis(화면 기준), 지금 시선 위치, 사각 미로의 벽과 문을 사용하며, 걸음 상태와 막혔을 때의 벽 빛남, _bumpFlash, 문구를 바꾼다.
+        /// </summary>
+        private void StepSquare(Vector2 axis)
+        {
+            Vector2Int cell = SquareGrid.CellAtMaze(_cursor.LocalPos);
+            Vector2Int dir = SquareGrid.GridDirection(axis);
+            if (!SquareGrid.IsOpen(cell, dir))
+            {
+                if (SquareGrid.IsClosedGate(cell, dir)) _message = SquareGrid.GateLockedMessage;
+                SquareGrid.GlowWall(cell, dir, Grid.WallGlowColor, Grid.WallGlowSeconds);
+                _bumpFlash = Mathf.Max(_bumpFlash, 0.3f);
+                StartSquareBounce(dir);
+                return;
+            }
+            _gridToAbyss = SquareGrid.LeadsToHole(cell, dir);
+            _gridFromP = _cursor.LocalPos;
+            // 동공 자리는 벽이 없으므로 가운데 파편이 있는 미로 한가운데로 곧장 간다.
+            _gridToP = _gridToAbyss ? Vector2.zero : SquareGrid.CellCenterMaze(cell + dir);
+            _gridBounce = false;
+            SetGridMoveDir();
+            _gridLandT = -1f;
+            _gridStepT = 0f;
+        }
+
+        /// <summary>
+        /// 사각 미로에서 막힌 쪽으로 살짝 밀렸다가 제자리로 돌아오는 튕김 걸음을 시작한다. 밀리는 거리는 칸 반 폭을 넘지 않는다.
+        /// dir(칸 방향), 이동 설정의 튕김 거리, 사각 미로의 칸 크기, 지금 시선 위치를 사용하며, 걸음의 출발·도착 위치와 _gridBounce, _gridStepT를 바꾼다.
+        /// </summary>
+        private void StartSquareBounce(Vector2Int dir)
+        {
+            float distance = Mathf.Min(Grid.BumpDistance, SquareGrid.CellSizeMaze() * 0.45f);
+            _gridFromP = _cursor.LocalPos;
+            _gridToP = _gridFromP + SquareGrid.DirectionMaze(dir) * distance;
+            _gridToAbyss = false;
+            _gridBounce = true;
+            SetGridMoveDir();
+            _gridLandT = -1f;
+            _gridStepT = 0f;
+        }
+
+        /// <summary>
+        /// 이번 걸음의 출발점에서 도착점으로 가는 방향을 미로 기준 단위 벡터로 정한다. 늘어남과 찌그러짐의 방향에 쓴다.
+        /// 걸음의 출발·도착 위치를 사용하며, _gridMoveDir을 바꾼다.
+        /// </summary>
+        private void SetGridMoveDir()
+        {
+            Vector2 dp = _gridToP - _gridFromP;
+            if (dp.sqrMagnitude > 1e-10f) _gridMoveDir = dp.normalized;
+        }
+
+        /// <summary>
+        /// 칸 단위 걸음과 착지 찌그러짐을 멈추고 시선 모양을 둥근 점으로 되돌린다.
+        /// 입력값은 없으며, _gridStepT, _gridLandT, 시선의 늘어남을 바꾼다.
+        /// </summary>
+        private void ResetGridStep()
+        {
+            _gridStepT = -1f;
+            _gridLandT = -1f;
+            if (_cursor != null) _cursor.Stretch = Vector2.zero;
+        }
+
+        /// <summary>
+        /// 시선을 미로 기준 좌표로 옮긴다. 시선은 반지름과 각도로 위치를 가지므로 좌표를 그 둘로 바꾼다.
+        /// p(미로 기준 좌표)를 사용하며, 시선의 반지름과 각도를 바꾼다. 한가운데면 각도는 그대로 둔다.
+        /// </summary>
+        private void SetCursorLocal(Vector2 p)
+        {
+            _cursor.Radius = p.magnitude;
+            if (p.sqrMagnitude > 1e-10f) _cursor.Angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, 360f);
+        }
+
+        /// <summary>
+        /// 들여다보는 중의 시선을 벽 판정 없이 미로 기준 좌표로 옮기고, 걸음과 밀려남을 멈춘다. flash가 켜져 있으면 시선을 번쩍인다.
+        /// mazeLocal, flash를 사용하며, 시선 위치, _velocity, 걸음 상태, _lastLayer, _bumpFlash를 바꾼다. 들여다보는 중이 아니면 아무것도 하지 않는다.
+        /// </summary>
+        public void WarpGazeTo(Vector2 mazeLocal, bool flash)
+        {
+            if (_mode != Mode.Gaze || _inAbyss || _maze == null || _cursor == null) return;
+            StopBump();
+            _velocity = Vector2.zero;
+            ResetGridStep();
+            SetCursorLocal(mazeLocal);
+            _lastLayer = _maze.LayerOfRing(_cursor.Ring);
+            if (!flash) return;
+            _bumpFlash = 1f;
+            StartGlitch();
+        }
+
+        /// <summary>
+        /// 사각 미로의 단서 칸에서 단서를 줍고, 그 뒤에 나타날 단서를 나타낸 다음 단서 대화를 연다. 들여다보는 중이 아니거나 이미 주운 단서면 아무것도 하지 않는다.
+        /// f(주운 파편)를 사용하며, 파편의 수집 상태, 뒤에 나타날 파편, 모드와 단서 대화 상태를 바꾼다.
+        /// </summary>
+        public void PickClue(MemoryFragment f)
+        {
+            if (!Application.isPlaying || _mode != Mode.Gaze || f == null || f.Collected) return;
+            f.Collected = true;
+            _velocity = Vector2.zero;
+            StopBump();
+            ShowFragmentsAfter(f.Flag);
+            StartClueTalk(f);
         }
 
         /// <summary>
@@ -1373,10 +1619,13 @@ namespace EyeMaze
             _blinkRecoverT = 0f;
             _burden = 0f;
             _velocity = Vector2.zero;
+            ResetGridStep();
             // 옳은 대답으로 얻은 신뢰도 함께 초기화
             if (_person != null) { _person.Trust = 0; _person.EarnedTrust = 0; _person.Dilation = 0.2f; }
             ShowEncounterGuide(true);
             foreach (MemoryFragment f in Fragments) f.Collected = false;
+            // 사각 미로에서는 원형 파편 묶음이 꺼져 있으므로 손님의 파편을 모두 되돌린다.
+            if (SquareGrid != null && _activeCase != null) foreach (MemoryFragment f in _activeCase.Fragments()) f.Collected = false;
             // 기억의 자리를 지우고, 회상 뒤에 나타나는 파편을 다시 숨긴다
             ResetFlashbackFragments();
             if (_maze != null) foreach (MazeLayer l in _maze.Layers) l.Offset = 0;
@@ -1715,6 +1964,8 @@ namespace EyeMaze
         private void OnMoved()
         {
             if (_mode != Mode.Gaze || _cursor == null) return;
+            // 사각 미로에서는 원형 미로의 층 안내와 파편 줍기를 쓰지 않는다. 단서는 사각 미로가 줍는다.
+            if (SquareGrid != null) return;
             int layer = _maze.LayerOfRing(_cursor.Ring);
             if (layer != _lastLayer)
             {
@@ -1892,7 +2143,8 @@ namespace EyeMaze
             _mode = Mode.Gaze;
             _velocity = Vector2.zero;
             if (_cursor != null) _cursor.Visible = true;
-            RespawnMaze();
+            // 사각 미로에서는 원형 미로 벽을 다시 만들지 않는다.
+            if (SquareGrid == null) RespawnMaze();
         }
 
         /// <summary>
