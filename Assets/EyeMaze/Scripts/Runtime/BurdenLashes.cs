@@ -17,6 +17,8 @@ namespace EyeMaze
         [SerializeField] private Color _fullColor = new Color(0.95f, 0.2f, 0.2f, 1f);
         [Tooltip("속눈썹 색이 부담감을 따라가는 시간(초). 0이면 바로 바뀐다")]
         [SerializeField, Min(0f)] private float _followSeconds = 0.3f;
+        [Tooltip("속눈썹의 정렬 순서. 윗눈꺼풀 선(22)보다 낮게 두어 눈과 겹치는 뿌리 부분이 눈꺼풀 뒤로 가려지게 한다")]
+        [SerializeField] private int _sortingOrder = 21;
 
         [Header("떨림")]
         [Tooltip("이 부담감부터 속눈썹이 떨린다. 가득 찼을 때 가장 세다")]
@@ -106,11 +108,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 속눈썹에 점을 쓰고, 아래(첫 점)에서 fill 비율까지는 찬 색, 그 위는 기준 색으로 경계가 또렷하게 칠한다. 색은 점마다 정해지므로 경계 자리에 점 두 개를 바로 붙여 넣는다. 다시 그렸는지 알아보도록 쓴 값을 기록한다.
-        /// i, l, 두 점, fill, 기준 색, _fullColor를 사용하며, 속눈썹의 점과 색 그라디언트, 기록 배열을 바꾼다.
+        /// i, l, 두 점, fill, 기준 색, _fullColor, _sortingOrder를 사용하며, 속눈썹의 정렬 순서, 점과 색 그라디언트, 기록 배열을 바꾼다.
         /// </summary>
         private void Write(int i, LineRenderer l, Vector3 p0, Vector3 p1, float fill)
         {
             float edge = Mathf.Clamp(fill, 0.001f, 0.998f);
+            l.sortingOrder = _sortingOrder;
             l.positionCount = 4;
             l.SetPosition(0, p0);
             l.SetPosition(1, Vector3.Lerp(p0, p1, edge));
