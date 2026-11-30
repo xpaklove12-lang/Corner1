@@ -38,6 +38,8 @@ namespace EyeMaze
 
         public int Ring => _ring;
         public int Sector => _sector;
+        /// <summary>이 문을 여는 플래그. 비면 신뢰로 여는 문이다.</summary>
+        public string RequiredFlag => _requiredFlag;
         /// <summary>연출 중 문 색에 곱하는 투명도. 통과 판정에는 쓰지 않는다.</summary>
         public float VisualAlpha { get => _visualAlpha; set => _visualAlpha = value; }
         /// <summary>

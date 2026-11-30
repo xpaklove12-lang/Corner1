@@ -56,6 +56,8 @@ namespace EyeMaze.EditorTools
             "section", "actor", "id", "situation", "text", "response", "need", "set", "trust", "dilation",
             // 선택지의 감정 열 emotion 추가
             "goto", "ending", "back", "title", "after", "speaker", "memo", "truth_trust", "key_flag", "leave_trust", "burden_limit", "rest", "ending_need", "emotion",
+            // 미로 스테이지에서 장면에 들어오는 계기 열 trigger 추가
+            "trigger",
         };
 
         /// <summary>공용 문구 파일(Data/Loc/UI.csv)의 기본 머리글 순서</summary>
@@ -77,7 +79,8 @@ namespace EyeMaze.EditorTools
         {
             IdColumn = "id",
             BodyColumn = TEXT,
-            GroupColumns = new[] { "situation", "back" },
+            // 미로 스테이지의 계기와 한마디를 하는 사람을 장면 칸으로 둔다
+            GroupColumns = new[] { "situation", "back", "trigger", "speaker" },
             // 선택지 속성에 emotion 추가
             ItemColumns = new[] { "response", "need", "set", "trust", "dilation", "memo", "ending", "rest", "ending_need", "emotion" },
             NumberColumns = new[] { "trust", "dilation" },

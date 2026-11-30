@@ -8,7 +8,8 @@ namespace EyeMaze
     /// <summary>
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=dialogue 행을 읽은 결과.
     /// 줄 하나가 선택지 하나이고, 같은 id 값을 가진 줄들이 한 장면이 된다. 첫 장면이 시작 장면이다.
-    /// 열: id, situation, text, response, need, set, trust, dilation, goto, ending, back, rest, ending_need, emotion (그 밖의 열은 이 단계에서 무시).
+    /// 열: id, situation, text, response, need, set, trust, dilation, goto, ending, back, rest, ending_need, emotion, trigger, speaker (그 밖의 열은 이 단계에서 무시).
+    /// trigger가 있는 장면은 미로 스테이지에서 그 계기가 생길 때 들어온다. 선택지가 없는 trigger 장면은 situation을 한마디로 보여 준다.
     /// section 열이 없는 옛 형식 파일은 node 열을 장면 id로 읽는다.
     /// 자세한 규칙은 Data/README.md에 있다.
     /// </summary>
@@ -19,6 +20,12 @@ namespace EyeMaze
 
         /// <summary>back 칸에 이 값을 쓰면 그 장면에선 뒤로가기를 붙이지 않는다</summary>
         public const string NoBack = "-";
+
+        /// <summary>goto 칸에 이 값을 쓰면 그 선택지의 반응 뒤에 미로 스테이지를 시작한다</summary>
+        public const string MazeGoto = "@maze";
+
+        /// <summary>한마디 장면의 speaker 칸에 이 값을 쓰면 주인공의 말로 기록한다</summary>
+        public const string PlayerSpeaker = "player";
 
         /// <summary>선택지 하나</summary>
         public class Choice
@@ -46,8 +53,15 @@ namespace EyeMaze
             public string Id;
             public string Situation;
             public string BackLabel;
+            /// <summary>미로 스테이지에서 이 장면에 들어오는 계기. 비면 시작 대화나 goto로 이어지는 장면이다.</summary>
+            public string Trigger = "";
+            /// <summary>한마디를 하는 사람. 비면 서술, player면 주인공, 그 밖에는 그 인물의 원래 이름이다.</summary>
+            public string Speaker = "";
             public int Line;
             public readonly List<Choice> Choices = new List<Choice>();
+
+            /// <summary>선택지 없이 situation만 한마디로 보여 주는 장면인지</summary>
+            public bool IsBark => Choices.Count == 0;
         }
 
         private readonly List<Node> _nodes = new List<Node>();
@@ -55,7 +69,8 @@ namespace EyeMaze
 
         public string Name { get; private set; }
         public IReadOnlyList<Node> Nodes => _nodes;
-        public Node Root => _nodes.Count > 0 ? _nodes[0] : null;
+        /// <summary>시작 장면. trigger가 없는 첫 장면이다.</summary>
+        public Node Root => _nodes.Find(n => n.Trigger.Length == 0);
         public List<string> Errors { get; } = new List<string>();
 
         /// <summary>
@@ -63,6 +78,12 @@ namespace EyeMaze
         /// id를 사용하며, 찾은 장면 또는 null을 반환한다.
         /// </summary>
         public Node Find(string id) => !string.IsNullOrEmpty(id) && _byId.TryGetValue(id, out Node n) ? n : null;
+
+        /// <summary>
+        /// 계기로 들어오는 장면을 찾는다. 같은 계기의 장면이 여럿이면 CSV에서 먼저 나온 장면이다.
+        /// trigger를 사용하며, 찾은 장면 또는 null을 반환한다.
+        /// </summary>
+        public Node FindTrigger(string trigger) => string.IsNullOrEmpty(trigger) ? null : _nodes.Find(n => n.Trigger == trigger);
 
         /// <summary>
         /// 이 대화에서 선택지가 켜는 플래그를 모두 모은다.
@@ -128,6 +149,8 @@ namespace EyeMaze
                     else node.Situation = Text(r["situation"]);
                 }
                 if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
+                if (r["trigger"].Length > 0) node.Trigger = r["trigger"];
+                if (r["speaker"].Length > 0) node.Speaker = r["speaker"];
                 if (r["text"].Length == 0) continue;
 
                 node.Choices.Add(new Choice
@@ -150,11 +173,13 @@ namespace EyeMaze
 
             foreach (Node n in s._nodes)
             {
-                if (n.Choices.Count == 0) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
+                // 선택지 없는 장면은 trigger가 있을 때만 한마디로 쓴다.
+                if (n.Choices.Count == 0 && n.Trigger.Length == 0) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
+                if (n.IsBark && n.Trigger.Length > 0 && string.IsNullOrEmpty(n.Situation)) s.Errors.Add($"{n.Line}행 '{n.Id}' 한마디 장면에 situation이 없다.");
                 if (n.Choices.Count > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 3개까지 넣을 수 있다.");
                 foreach (Choice c in n.Choices)
                 {
-                    if (c.Goto.Length > 0 && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");
+                    if (c.Goto.Length > 0 && c.Goto != MazeGoto && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");
                     // 결과 분기 조건이 있으면 조건이 맞지 않을 때 goto로 가므로 함께 쓸 수 있다.
                     if (c.Goto.Length > 0 && c.Ending.Length > 0 && c.EndingNeed.Length == 0) s.Errors.Add($"{c.Line}행 goto와 ending을 함께 쓸 수 없다 (ending이 먼저 실행된다). 함께 쓰려면 ending_need를 채운다.");
                     if (c.EndingNeed.Length > 0 && c.Ending.Length == 0) s.Errors.Add($"{c.Line}행 ending_need는 ending이 있는 선택지에만 쓴다.");
