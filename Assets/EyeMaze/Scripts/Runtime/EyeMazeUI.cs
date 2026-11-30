@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -13,25 +14,31 @@ namespace EyeMaze
     {
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("director")] private EyeMazeDirector _director;
+        [Tooltip("상황 글이 바뀌면 화면 가운데에 띄우는 창")]
+        [SerializeField] private SituationPopupUI _situationPopup;
+        [Tooltip("대화 칸을 화면 아래에서 올리고 내리는 움직임")]
+        [SerializeField] private RisingPanel _dialoguePanel;
+        [Tooltip("잠긴 문에 막혔을 때 내담자에 대한 의문을 띄우는 화면 가운데 자막")]
+        [SerializeField] private CenterCaption _gateQuestion;
+        [Tooltip("의문 문장 창의 자물쇠. 그 문을 여는 열쇠의 색으로 칠한다")]
+        [SerializeField] private LockGraphic _gateLock;
 
         [Header("글")]
-        [SerializeField, FormerlySerializedAs("status")] private Text _status;
-        [SerializeField, FormerlySerializedAs("situation")] private Text _situation;
         [SerializeField, FormerlySerializedAs("message")] private Text _message;
         [SerializeField, FormerlySerializedAs("memories")] private Text _memories;
-        [SerializeField, FormerlySerializedAs("hint")] private Text _hint;
-        [Tooltip("상황 앞에 붙는 표시")]
-        [SerializeField, FormerlySerializedAs("situationPrefix")] private string _situationPrefix = "▶ ";
         [Tooltip("대화(반응) 앞에 붙는 표시")]
         [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "* ";
+
+        [Header("내담자 얼굴")]
+        [Tooltip("지금 상담 중인 내담자의 초상화를 보여 주는 Image. 초상화가 없으면 숨긴다")]
+        [SerializeField] private Image _clientFace;
 
         [Header("선택지")]
         [SerializeField, FormerlySerializedAs("optionButtons")] private Button[] _optionButtons = new Button[3];
         [SerializeField, FormerlySerializedAs("optionLabels")] private Text[] _optionLabels = new Text[3];
-        [Tooltip("첫 노드가 아닐 때 보이는 '처음 이야기로' 공통 선택지 버튼")]
+        [Tooltip("공통 선택지 버튼. 시작 대화에서는 '처음 이야기로', 미로 스테이지의 대화에서는 '다시 미로로'가 된다")]
         [SerializeField] private Button _returnButton;
         [SerializeField] private Text _returnLabel;
-        [SerializeField, FormerlySerializedAs("gazeButtonLabel")] private Text _gazeButtonLabel;
 
         [Header("부담감")]
         [Tooltip("부담감 막대의 채움. 피벗을 아래에 두고 세로 스케일로 채운다")]
@@ -65,28 +72,34 @@ namespace EyeMaze
         [SerializeField] private float _highlightSeconds = 0.6f;
 
         [NonSerialized] private float _highlightT;
-        [NonSerialized] private string _highlightTitle;
+        [NonSerialized] private string _highlightFlag;
         [NonSerialized] private Color _highlightColor;
-
-        // 단서로 선택지가 열렸을 때 관찰 중지 버튼 글의 맥동 색과 주기 추가
-        [Header("단서 해금 안내")]
-        [Tooltip("관찰 중지 버튼 글이 맥동할 때 오가는 색")]
-        [SerializeField] private Color _gazePulseColor = new Color(0.85f, 0.35f, 0.1f, 1f);
-        [Tooltip("관찰 중지 버튼 글 색이 한 번 오가는 시간(초)")]
-        [SerializeField] private float _newTalkPulseSeconds = 1.2f;
-
-        [NonSerialized] private bool _baseColorSaved;
-        [NonSerialized] private Color _gazeLabelBaseColor;
 
         // 기억 목록을 줄마다 누를 수 있는 버튼으로 표시
         [Header("기억 목록 줄")]
         [Tooltip("주운 파편을 한 줄씩 보여 주는 버튼. 비우면 기억 목록 글 하나로 보여 준다")]
         [SerializeField] private Button[] _memoryRows = new Button[0];
         [SerializeField] private Text[] _memoryRowLabels = new Text[0];
-        [Tooltip("줄을 눌렀을 때 여는 파편 요약 패널")]
-        [SerializeField] private FragmentRecapUI _recap;
+        [Tooltip("줄마다 글 왼쪽에 붙는 열쇠 모양. 파편마다 이빨 모양이 다르고, 색은 미로 속 그 파편의 색이다")]
+        [SerializeField] private KeyGraphic[] _memoryRowKeys = new KeyGraphic[0];
+        [Tooltip("새로 얻은 파편 줄의 열쇠가 들어올 때 처음 크기 배율")]
+        [SerializeField] private float _keyPopScale = 1.8f;
+        [Tooltip("줄을 눌렀을 때 단서 칸 왼쪽에 여는 사용하기, 조사하기, 조합하기 버튼 칸")]
+        [SerializeField] private ClueActionMenu _clueActions;
+        [Tooltip("조합하기로 여는 조합 화면. 여는 동안 줄을 누르면 두 번째 단서로 고른다")]
+        [SerializeField] private ClueCombiner _combiner;
+        [Tooltip("조합 화면에서 처음 고른 단서 줄의 흐린 색")]
+        [SerializeField] private Color _pickedRowColor = new Color(1f, 1f, 1f, 0.35f);
+        [Tooltip("Tab으로 꺼내고 넣는 파편 목록 칸. 처음에는 숨겨 둔다")]
+        [SerializeField] private SidePanel _memoryPanel;
+        [Tooltip("새 파편을 얻은 뒤 파편 목록 칸이 잠깐 나와 있는 시간(초). 회상이나 파편 글 읽기가 끝난 뒤부터 센다")]
+        [SerializeField] private float _peekSeconds = 2.5f;
 
-        [NonSerialized] private readonly List<MemoryFragment> _rowFragments = new List<MemoryFragment>();
+        [NonSerialized] private readonly List<string> _rowClues = new List<string>();
+        // 새 파편으로 목록을 잠깐 꺼낼 차례를 기다리는지, 잠깐 꺼내 둔 중인지, 남은 시간
+        [NonSerialized] private bool _peekPending;
+        [NonSerialized] private bool _peeking;
+        [NonSerialized] private float _peekT;
 
         // 깜빡임 전체 화면 페이드 필드 제거
 
@@ -97,20 +110,20 @@ namespace EyeMaze
             for (int i = 0; i < _memoryRows.Length; i++)
             {
                 int row = i;
-                _memoryRows[i].onClick.AddListener(() => OpenRecap(row));
+                _memoryRows[i].onClick.AddListener(() => OpenClueActions(row));
             }
         }
 
         // 파편 획득과 연출 정리 이벤트 구독
         void OnEnable()
         {
-            MemoryFragment.PickedUp += OnFragmentPickedUp;
+            if (_director != null) _director.ClueAdded += OnClueAdded;
             MemoryFragment.FeedbackCleared += OnFeedbackCleared;
         }
 
         void OnDisable()
         {
-            MemoryFragment.PickedUp -= OnFragmentPickedUp;
+            if (_director != null) _director.ClueAdded -= OnClueAdded;
             MemoryFragment.FeedbackCleared -= OnFeedbackCleared;
         }
 
@@ -120,30 +133,36 @@ namespace EyeMaze
             if (d == null) return;
             Person p = d.Person;
 
-            if (p != null)
-            {
-                Set(_status, Strings.Get("ui.status",
-                    ("trust", p.Trust > 0 ? "+" + p.Trust : p.Trust.ToString()), ("dilation", (p.Dilation * 100f).ToString("0")), ("mode", ModeName(d.CurrentMode))));
-                UpdateTrustBar(p.Trust, d.LeaveTrust, d.TruthTrust);
-            }
+            if (p != null) UpdateTrustBar(p.Trust, d.LeaveTrust, d.TruthTrust);
+            UpdateClientFace(d);
+            UpdateMemoryPanel(d);
+            // 단서 칸이 들어가면 버튼 칸도 닫는다.
+            if (!_memoryPanel.IsShown && _clueActions.IsOpen) _clueActions.Close();
+            // 잠긴 문 옆에 있는 동안 그 문의 의문 문장을 화면 가운데에 띄운다.
+            string question = d.ActiveGateQuestion;
+            _gateQuestion.SetShown(question != null, question != null ? d.Personalize(question) : null);
+            // 자물쇠는 그 문을 여는 열쇠의 색이다.
+            Color? lockColor = question != null ? d.ActiveGateKeyColor() : null;
+            if (lockColor.HasValue && _gateLock.color != lockColor.Value) _gateLock.color = lockColor.Value;
 
             DialogueScript.Node node = d.CurrentNode;
             string sit;
+            // 미로를 움직이는 동안에는 창을 띄우지 않는다.
+            bool gazing = false;
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
             {
                 EndingDef e = d.CurrentEnding;
                 sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", p != null ? Strings.Name(p.DisplayName) : ""));
             }
             else if (d.InAbyss) sit = Strings.Get("ui.abyss");
-            else if (d.IsReading) sit = Strings.Get("ui.reading");
             else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
             {
                 MazeLayer layer = d.CursorLayer;
-                sit = Strings.Get("ui.gaze_situation", ("name", p != null ? Strings.Name(p.DisplayName) : ""), ("layer", layer != null ? layer.DisplayName : ""));
-                // 신호 중 들여다보면 대화로 돌아오라는 온보딩 문구를 추가
-                if (d.RestRequested) sit += "\n" + Strings.Get("ui.rest_hint_gaze", ("name", p != null ? Strings.Name(p.DisplayName) : ""));
-                // 단서로 선택지가 열렸으면 대화로 돌아갈 이유를 알린다
-                if (d.NewTalkReady) sit += "\n" + Strings.Get("ui.new_talk_hint");
+                string name = p != null ? Strings.Name(p.DisplayName) : "";
+                string hints = GazeHints(d, name);
+                sit = Strings.Get("ui.gaze_situation", ("name", name), ("layer", layer != null ? layer.DisplayName : "")) + hints;
+                if (d.IsReading) sit = Strings.Get("ui.reading");
+                gazing = true;
             }
             // 신호 중에는 장면 설명 자리에 쉬자는 대사를 표시
             // 쉬게 해 줄 때임을 알리는 온보딩 문구를 대사 아래에 추가
@@ -151,13 +170,13 @@ namespace EyeMaze
             else sit = node != null ? node.Situation : d.IdleSituation;
             // 공용 문구 속 이름과 대명사를 지금 손님에 맞춘다.
             sit = d.Personalize(sit);
-            Set(_situation, string.IsNullOrEmpty(sit) ? "" : _situationPrefix + sit);
-            Set(_message, Prefixed(d.Personalize(d.Message), _messagePrefix));
+            // 열쇠로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            _situationPopup.Present(sit, gazing || d.IsAutoTalk || d.IsCombining ? null : sit);
             // 새로 얻은 파편 줄을 강조해 표시
             // 줄 버튼이 있으면 머리글만 글로 쓰고 파편은 줄 버튼으로 보인다
             if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.CollectedSummary()));
             else UpdateMemoryRows(d);
-            if (!_baseColorSaved) SaveBaseColor();
 
             // 선택지 결과를 한 줄씩 넘기는 동안에는 선택지를 숨긴다.
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.IsReadingResponse
@@ -193,81 +212,122 @@ namespace EyeMaze
                 foreach (Graphic g in _burdenGraphics) g.canvasRenderer.SetAlpha(burdenAlpha);
             }
 
-            bool showReturn = d.CanReturnToStart;
+            bool showReturn = d.CanReturnToStart || d.CanResumeMaze;
             if (_returnButton != null && _returnButton.gameObject.activeSelf != showReturn)
                 _returnButton.gameObject.SetActive(showReturn);
             if (showReturn)
             {
                 // 보이는 선택지 바로 다음 번호와 자리에 표시
-                Set(_returnLabel, Strings.Get("ui.choice", ("n", choices.Count + 1), ("text", d.ReturnText)));
+                string common = d.CanResumeMaze ? d.ResumeText : d.ReturnText;
+                Set(_returnLabel, Strings.Get("ui.choice", ("n", choices.Count + 1), ("text", common)));
                 PlaceReturnButton(choices.Count);
             }
 
-            // 들어갈 때는 마음 읽기, 나올 때는 관찰 중지로 표시
-            Set(_gazeButtonLabel, d.CurrentMode == EyeMazeDirector.Mode.Gaze ? Strings.Get("ui.gaze_button_gaze") : Strings.Get("ui.gaze_button"));
-            UpdateGazeLabelPulse(d);
-            Set(_hint, d.IsReading
-                ? Strings.Get("hint.reading")
-                : d.InAbyss
-                ? Strings.Get("hint.abyss")
-                : d.CurrentMode == EyeMazeDirector.Mode.Gaze
-                // 시선 조작 안내에서 금색 문, 하늘색 점 설명 삭제
-                ? Strings.Get("hint.gaze")
-                : d.CurrentMode == EyeMazeDirector.Mode.Ending ? (d.HeartFinished ? Strings.Get("hint.ending_done") : Strings.Get("hint.ending"))
-                // Q 안내를 잠시 휴식하기로 표시
-                : Strings.Get("hint.talk"));
+            // 보일 글이나 선택지가 있을 때만 대화 칸을 올리고, 다 올라온 뒤에 글을 찍는다.
+            // 대화 칸이 올라와 있는 동안은 미로에서 움직일 수 없으므로 언제나 뒤의 눈을 어둡게 한다.
+            string message = Prefixed(d.Personalize(d.Message), _messagePrefix);
+            _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
+            Set(_message, _dialoguePanel.IsRaised ? message : "");
         }
 
         /// <summary>
-        /// 새로 얻은 파편의 이름과 색을 기억하고 줄 강조를 시작한다.
-        /// fragment를 사용하며, _highlightTitle, _highlightColor, _highlightT를 바꾼다.
+        /// 만남 화면에서 Tab을 누르면 파편 목록 칸을 꺼내거나 넣는다. 새 파편을 얻으면 조사 글과 대화가 끝나 대화 칸이 내려간 뒤 _peekSeconds초 동안 꺼내 둔다. 만남 화면이 아니면 넣어 둔다.
+        /// 대화 기록 창, 파편 요약 창, 상황 창이 열려 있으면 Tab을 받지 않는다.
+        /// d의 입력 상태와 읽기 상태, Tab 입력을 사용하며, _memoryPanel의 표시 상태와 잠깐 꺼내기 상태, _highlightT를 바꾼다.
         /// </summary>
-        private void OnFragmentPickedUp(MemoryFragment fragment)
+        private void UpdateMemoryPanel(EyeMazeDirector d)
         {
-            _highlightTitle = fragment.Title;
-            _highlightColor = fragment.Tint;
-            _highlightT = _highlightSeconds;
-        }
-
-        /// <summary>
-        /// 관찰 버튼 글의 씬 저장 색을 기억해 맥동이 끝났을 때 되돌릴 기준으로 삼는다.
-        /// _gazeButtonLabel을 사용하며, _gazeLabelBaseColor와 _baseColorSaved를 바꾼다.
-        /// </summary>
-        private void SaveBaseColor()
-        {
-            _baseColorSaved = true;
-            _gazeLabelBaseColor = _gazeButtonLabel.color;
-        }
-
-        /// <summary>
-        /// 해금 안내 중 들여다보는 동안 관찰 중지 버튼 글의 색을 원래 색과 강조 색 사이에서 오가게 하고, 아니면 원래 색으로 되돌린다.
-        /// d의 모드와 NewTalkReady, _gazePulseColor, _newTalkPulseSeconds를 사용하며, _gazeButtonLabel의 색을 바꾼다.
-        /// </summary>
-        private void UpdateGazeLabelPulse(EyeMazeDirector d)
-        {
-            Color color = _gazeLabelBaseColor;
-            if (Application.isPlaying && d.NewTalkReady && d.CurrentMode == EyeMazeDirector.Mode.Gaze)
+            if (!Application.isPlaying) return;
+            if (!d.AcceptInput)
             {
-                // 패널이나 기록 창으로 시간이 멈춰도 맥동이 이어지도록 실제 시간을 쓴다.
-                float wave = 0.5f - 0.5f * Mathf.Cos(Time.unscaledTime / Mathf.Max(0.05f, _newTalkPulseSeconds) * Mathf.PI * 2f);
-                color = Color.Lerp(_gazeLabelBaseColor, _gazePulseColor, wave);
+                _peekPending = false;
+                _peeking = false;
+                if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
+                return;
             }
-            if (_gazeButtonLabel.color != color) _gazeButtonLabel.color = color;
+            // 조합 화면이 열려 있는 동안에는 단서 칸을 그대로 열어 둔다.
+            if (d.IsCombining) return;
+            // 새 파편을 얻었으면 조사 글과 그 파편의 대화가 끝나 대화 칸이 내려간 뒤 목록을 잠깐 꺼내고 그 줄을 강조한다.
+            if (_peekPending && !d.IsReading && !FlashbackPlayer.IsPlaying && !d.ClueRevealHeld && _dialoguePanel.IsLowered)
+            {
+                _peekPending = false;
+                _highlightT = _highlightSeconds;
+                if (!_memoryPanel.IsShown)
+                {
+                    _peeking = true;
+                    _peekT = _peekSeconds;
+                    _memoryPanel.SetShown(true);
+                }
+            }
+            if (_peeking)
+            {
+                _peekT -= Time.deltaTime;
+                if (_peekT <= 0f)
+                {
+                    _peeking = false;
+                    _memoryPanel.SetShown(false);
+                }
+            }
+            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput) return;
+            Keyboard kb = Keyboard.current;
+            if (kb == null || !kb.tabKey.wasPressedThisFrame) return;
+            // 잠깐 꺼내 둔 동안 Tab을 누르면 넣지 않고 그대로 열어 둔다.
+            if (_peeking) _peeking = false;
+            else _memoryPanel.SetShown(!_memoryPanel.IsShown);
         }
 
         /// <summary>
-        /// 기억 목록의 머리글을 쓰고, 주운 파편을 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 얻은 파편의 줄은 색을 강조한다.
-        /// d의 파편 목록과 요약 글, _highlightT를 사용하며, _memories 글, 줄 버튼의 활성 상태와 글, 글 색, _rowFragments, _highlightT를 바꾼다.
+        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다.
+        /// d의 상담 케이스와 그 내담자를 사용하며, _clientFace의 그림과 표시 상태를 바꾼다.
+        /// </summary>
+        private void UpdateClientFace(EyeMazeDirector d)
+        {
+            ClientCase c = d.ActiveCase;
+            Sprite face = c != null && c.Npc != null ? c.Npc.Portrait : null;
+            if (_clientFace.sprite != face) _clientFace.sprite = face;
+            bool show = face != null;
+            if (_clientFace.enabled != show) _clientFace.enabled = show;
+        }
+
+        /// <summary>
+        /// 마음 읽기 중 층 안내 아래에 붙일 안내 줄을 만든다. 휴식 신호와 새 선택지가 없으면 빈 글이다.
+        /// d의 신호 상태와 name을 사용하며, 줄마다 앞에 줄바꿈을 붙인 글을 반환한다.
+        /// </summary>
+        private static string GazeHints(EyeMazeDirector d, string name)
+        {
+            string hints = "";
+            // 신호 중 들여다보면 대화로 돌아오라는 온보딩 문구를 추가
+            if (d.RestRequested) hints += "\n" + Strings.Get("ui.rest_hint_gaze", ("name", name));
+            return hints;
+        }
+
+        /// <summary>
+        /// 새로 들어온 단서(주운 파편이나 조합한 열쇠)를 기억하고, 조사 글과 대화가 끝나면 목록을 잠깐 꺼내 그 줄을 강조하게 한다.
+        /// flag를 사용하며, _highlightFlag, _highlightColor, _highlightT, _peekPending을 바꾼다.
+        /// </summary>
+        private void OnClueAdded(string flag)
+        {
+            _highlightFlag = flag;
+            _highlightColor = _director.ClueColor(flag);
+            // 강조는 목록이 나올 때 시작한다.
+            _highlightT = 0f;
+            _peekPending = true;
+        }
+
+        /// <summary>
+        /// 기억 목록의 머리글을 쓰고, 단서(주운 파편과 조합한 열쇠)를 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 들어온 단서의 줄은 색을 강조하고, 조합 화면에서 처음 고른 단서의 줄은 흐리게 한다.
+        /// d의 단서 목록과 요약 글, _highlightT를 사용하며, _memories 글, 줄 버튼의 활성 상태와 글, 글 색, _rowClues, _highlightT를 바꾼다.
         /// </summary>
         private void UpdateMemoryRows(EyeMazeDirector d)
         {
-            _rowFragments.Clear();
-            foreach (MemoryFragment f in d.Fragments)
-                if (f.Collected && _rowFragments.Count < _memoryRows.Length) _rowFragments.Add(f);
+            // 자물쇠나 조합에 쓴 단서는 목록에 없다.
+            _rowClues.Clear();
+            foreach (string flag in d.Clues())
+                if (_rowClues.Count < _memoryRows.Length) _rowClues.Add(flag);
 
-            // 주운 파편이 없으면 요약 글의 '아직 없음' 줄까지 그대로 쓴다.
+            // 단서가 없으면 요약 글의 '아직 없음' 줄까지 그대로 쓴다.
             string summary = d.CollectedSummary();
-            Set(_memories, _rowFragments.Count == 0 ? summary : summary.Substring(0, summary.IndexOf('\n')));
+            Set(_memories, _rowClues.Count == 0 ? summary : summary.Substring(0, summary.IndexOf('\n')));
 
             // 줄 색이 원래 색에서 파편 색으로 갔다가 돌아온다
             if (_highlightT > 0f) _highlightT = Mathf.Max(0f, _highlightT - Time.deltaTime);
@@ -276,31 +336,62 @@ namespace EyeMaze
 
             for (int i = 0; i < _memoryRows.Length; i++)
             {
-                bool show = i < _rowFragments.Count;
+                bool show = i < _rowClues.Count;
                 if (_memoryRows[i].gameObject.activeSelf != show) _memoryRows[i].gameObject.SetActive(show);
                 if (!show) continue;
-                string title = _rowFragments[i].Title;
-                string line = "· " + title;
-                if (_memoryRowLabels[i].text != line) _memoryRowLabels[i].text = line;
-                Color color = _highlightT > 0f && title == _highlightTitle ? highlight : _memories.color;
+                string flag = _rowClues[i];
+                string title = d.ClueTitle(flag);
+                // 글 앞의 점 대신 열쇠 모양을 붙인다.
+                if (_memoryRowLabels[i].text != title) _memoryRowLabels[i].text = title;
+                bool fresh = _highlightT > 0f && flag == _highlightFlag;
+                bool picked = d.IsCombining && flag == d.CombineFirst;
+                Color color = picked ? _pickedRowColor : fresh ? highlight : _memories.color;
                 if (_memoryRowLabels[i].color != color) _memoryRowLabels[i].color = color;
+                Color keyColor = d.ClueColor(flag);
+                if (picked) keyColor.a *= _pickedRowColor.a;
+                UpdateRowKey(_memoryRowKeys[i], flag, keyColor, fresh ? progress : 1f);
             }
         }
 
         /// <summary>
-        /// 눌린 줄의 파편으로 요약 패널을 연다.
-        /// row(줄 번호)와 _rowFragments를 사용하며, 요약 패널의 상태를 바꾼다.
+        /// 줄의 열쇠를 그 파편의 이빨 모양과 색으로 맞춘다. 새로 들어온 열쇠는 크게 나타났다가 원래 크기로 줄어든다.
+        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 열쇠의 시드, 색, 크기를 바꾼다.
         /// </summary>
-        private void OpenRecap(int row)
+        private void UpdateRowKey(KeyGraphic key, string flag, Color color, float progress)
         {
-            if (row < _rowFragments.Count) _recap.Open(_rowFragments[row]);
+            key.Seed = KeyGraphic.SeedOf(flag);
+            if (key.color != color) key.color = color;
+            Vector3 scale = Vector3.one * Mathf.Lerp(_keyPopScale, 1f, Mathf.SmoothStep(0f, 1f, progress));
+            if (key.rectTransform.localScale != scale) key.rectTransform.localScale = scale;
         }
 
         /// <summary>
-        /// 재생 중인 줄 강조를 바로 지운다.
-        /// 입력값은 없으며, _highlightT를 0으로 바꾼다.
+        /// 눌린 줄의 단서로 단서 칸 왼쪽에 행동 버튼 칸을 열거나 닫는다. 잠깐 꺼내 둔 단서 칸이면 들어가지 않게 고정한다.
+        /// 조합 화면이 열려 있으면 버튼 칸 대신 두 번째 단서로 고른다(고르는 중이 아니면 무시한다).
+        /// row(줄 번호)와 _rowClues를 사용하며, 버튼 칸 상태, 조합 화면 상태, _peeking을 바꾼다.
         /// </summary>
-        private void OnFeedbackCleared() => _highlightT = 0f;
+        private void OpenClueActions(int row)
+        {
+            if (row >= _rowClues.Count) return;
+            var rowRect = (RectTransform)_memoryRows[row].transform;
+            if (_combiner.IsOpen)
+            {
+                if (_combiner.IsSelecting) _combiner.PickSecond(_rowClues[row], ClueActionMenu.KeyStartOf(rowRect));
+                return;
+            }
+            _peeking = false;
+            _clueActions.Toggle(_rowClues[row], rowRect);
+        }
+
+        /// <summary>
+        /// 재생 중인 줄 강조와 기다리는 목록 꺼내기를 바로 지운다.
+        /// 입력값은 없으며, _highlightT와 _peekPending을 바꾼다.
+        /// </summary>
+        private void OnFeedbackCleared()
+        {
+            _highlightT = 0f;
+            _peekPending = false;
+        }
 
         /// <summary>
         /// 강조 중이면 기억 목록에서 새 파편 줄에 색을 입히고 남은 시간을 줄인다.
@@ -314,7 +405,7 @@ namespace EyeMaze
             float progress = 1f - _highlightT / Mathf.Max(0.01f, _highlightSeconds);
             Color color = Color.Lerp(_memories.color, _highlightColor, Mathf.Sin(progress * Mathf.PI));
             string hex = ColorUtility.ToHtmlStringRGBA(color);
-            string target = "· " + _highlightTitle;
+            string target = "· " + _director.ClueTitle(_highlightFlag);
             string[] lines = summary.Split('\n');
             for (int i = 0; i < lines.Length; i++)
                 if (lines[i] == target) lines[i] = $"<color=#{hex}>{target}</color>";
@@ -466,20 +557,6 @@ namespace EyeMaze
                 else if (lines[i].Trim().Length > 0) lines[i] = new string(' ', prefix.Length) + lines[i];
             }
             return string.Join("\n", lines);
-        }
-
-        /// <summary>
-        /// 디렉터 모드를 화면에 보일 이름으로 바꾼다.
-        /// m을 사용하며, 모드 이름을 반환한다.
-        /// </summary>
-        private static string ModeName(EyeMazeDirector.Mode m)
-        {
-            switch (m)
-            {
-                case EyeMazeDirector.Mode.Gaze: return Strings.Get("mode.gaze");
-                case EyeMazeDirector.Mode.Ending: return Strings.Get("mode.ending");
-                default: return Strings.Get("mode.talk");
-            }
         }
 
         /// <summary>

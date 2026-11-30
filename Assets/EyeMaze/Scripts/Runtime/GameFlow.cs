@@ -27,6 +27,10 @@ namespace EyeMaze
         [Tooltip("눈 화면의 기준 (눈 오브젝트)")]
         [SerializeField, FormerlySerializedAs("eyeAnchor")] private Transform _eyeAnchor;
 
+        [Header("시작")]
+        [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
+        [SerializeField] private FieldNPC _startEncounterNpc;
+
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
         [SerializeField, FormerlySerializedAs("currentNpc")] private FieldNPC _currentNpc;
@@ -36,7 +40,7 @@ namespace EyeMaze
         [Header("카메라")]
         [SerializeField, FormerlySerializedAs("fieldCamSize")] private float _fieldCamSize = 4.5f;
         [SerializeField, FormerlySerializedAs("followAmount"), Range(0f, 1f)] private float _followAmount = 0.25f;
-        [Tooltip("눈 화면 카메라 크기 (눈이 화면 가운데 위쪽, 아래는 대화 칸)")]
+        [Tooltip("눈 화면 카메라 크기 (눈이 대화 칸 위 빈자리에 들어가는 크기)")]
         [SerializeField, FormerlySerializedAs("eyeCamSize")] private float _eyeCamSize = 6.6f;
         [SerializeField, FormerlySerializedAs("eyeCamOffset")] private Vector2 _eyeCamOffset = new Vector2(0f, -2.1f);
         [SerializeField, FormerlySerializedAs("fieldBackground")] private Color _fieldBackground = Color.black;
@@ -92,6 +96,12 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             if (_director != null) _director.AcceptInput = _state == State.Encounter;
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
+            // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
+            if (_startEncounterNpc != null)
+            {
+                _currentNpc = _startEncounterNpc;
+                EnterEncounterNow();
+            }
         }
 
         void Update()
@@ -109,13 +119,13 @@ namespace EyeMaze
             bool leave = false;
             Vector2 move = Vector2.zero;
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
-            // 파편 요약 패널이 열려 있어도 키 입력을 처리하지 않는다.
-            bool blocked = DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput;
+            // 파편 요약 패널이나 상황 창이 열려 있어도 키 입력을 처리하지 않는다.
+            bool blocked = DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput;
             Keyboard kb = blocked ? null : Keyboard.current;
             Gamepad pad = blocked ? null : Gamepad.current;
             if (kb != null)
             {
-                // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 시선 조작이라 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
+                // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
                 bool endingLines = _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.IsReadingResponse);
                 bool readingLines = _state == State.Encounter && _director != null && _director.IsReading;
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
@@ -196,8 +206,8 @@ namespace EyeMaze
                             else _director.NextHeartLine();
                         }
                         else if (_director.IsReadingResponse && interact) _director.NextResponseLine();
-                        // 대화 중 Q는 휴식 신호가 있으면 승낙을 기록하고 바로 나간다.
-                        else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && leave) LeaveTalk();
+                        // 시작 대화 중 Q는 휴식 신호가 있으면 승낙을 기록하고 바로 나간다. 미로 스테이지에서는 자리를 뜰 수 없다.
+                        else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && !_director.MazeStage && leave) LeaveTalk();
                     }
                     break;
 

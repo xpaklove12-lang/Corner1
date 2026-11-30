@@ -62,7 +62,7 @@ Flags.csv에 없는 이름을 쓰면 검사 오류가 납니다(오타 방지).
 인물 한 명의 한 회차(예: `Eunjae_Day1.csv`)에 필요한 대사를 한 파일에 둡니다. 머리글은 아래와 같습니다.
 
 ```
-section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,back,title,after,speaker,memo,truth_trust,key_flag,leave_trust,burden_limit,rest,ending_need,emotion
+section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,back,title,after,speaker,memo,truth_trust,key_flag,leave_trust,burden_limit,rest,ending_need,emotion,trigger
 ```
 
 | 열 | 뜻 |
@@ -78,7 +78,9 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 
 ### 2-1. section=dialogue — 눈 속 상담
 
-**한 줄 = 선택지 하나.** 같은 `id`를 가진 줄들이 한 장면이 됩니다. **첫 dialogue 장면이 시작 장면**입니다.
+**한 줄 = 선택지 하나.** 같은 `id`를 가진 줄들이 한 장면이 됩니다. **`trigger`가 비어 있는 첫 dialogue 장면이 시작 장면**입니다.
+
+상담은 시작 대화 → 미로 스테이지 순서로 흐릅니다. 시작 대화에서 `goto`가 `@maze`인 선택지를 고르면 미로 스테이지가 시작되고, 그 뒤로는 `trigger` 장면만 나옵니다(아래 2-2).
 
 | 열 | 뜻 | 예 |
 |---|---|---|
@@ -90,12 +92,14 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 | set | 고르면 켜지는 플래그 (`\|`로 여러 개) | `asked_piano` |
 | trust | 신뢰 변화 (정수) | `1` / `-1` |
 | dilation | 동공 변화 (-1 ~ 1) | `0.15` |
-| goto | 고르면 이동할 장면 id. 비우면 그 장면에 머뭅니다 | `phone` |
+| goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작합니다 | `phone` / `@maze` |
 | ending | 고르면 바로 이 엔딩으로 끝. 같은 파일 ending 단계의 id (goto와 같이 쓰지 않음) | `delete` |
 | rest | 채우면 고른 뒤 눈물 신호가 나타나고, Q를 누르면 이 대사가 나온다 (비우면 없음) | `"…잠시 쉬어도 될까요?"` |
 | ending_need | `ending`이 있는 선택지에만. 채우면 고른 뒤 이 플래그가 모두 켜져 있을 때만 엔딩으로 가고, 아니면 결과와 goto로 진행합니다. 이때는 goto와 같이 쓸 수 있습니다 (need는 선택지가 열리는 조건) | `trust_le_m2` |
 | emotion | 고른 뒤 내담자의 감정. `calm`(평온), `guarded`(경계), `anxious`(불안), `sad`(슬픔), `relieved`(안도) 중 하나. 비우면 감정을 바꾸지 않습니다. 감정이 바뀌면 눈 표현이 바뀝니다 | `anxious` |
 | back | 뒤로가기 문구 바꾸기 (아래 참고). 장면의 아무 줄에나 씁니다 | `잠깐, 다른 얘기를 해도 될까요?` |
+| trigger | 미로 스테이지에서 이 장면이 나오는 계기 (아래 2-2). 장면의 첫 줄에만 씁니다 | `gate:eunjae_gate_1` |
+| speaker | 한마디 장면(선택지 없음)을 말하는 사람. 비우면 서술, `player`면 주인공, 그 밖에는 인물 이름 | `player` |
 | memo | 자유. 게임에서 읽지 않습니다 | |
 
 - 열 순서는 바꿔도 되고, 모르는 열(메모 등)을 추가해도 무시됩니다.
@@ -103,8 +107,29 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 - 한 칸 안에서 줄을 바꾸려면 엑셀에서 Alt+Enter를 누르거나 `\n`을 적습니다.
 - 장면 하나에 선택지는 **최대 3개**입니다(뒤로가기 제외).
 
+### 2-2. 미로 스테이지의 장면 (trigger)
+
+미로를 걷다가 계기가 생기면 그 `trigger`의 장면이 나옵니다. 같은 계기의 장면이 여럿이면 위에 있는 장면이 나옵니다.
+
+- **선택지가 있는 장면**: 미로가 멈추고 상황 창과 선택지가 나옵니다. 마지막 선택지로 `(말없이 다시 눈을 들여다본다.)`가 자동으로 붙고, 뒤로가기는 붙지 않습니다. 고른 선택지에 `goto`가 없으면 반응 뒤 미로로 돌아갑니다.
+- **선택지가 없는 장면(한마디)**: `situation` 글이 대화 칸에 잠깐 흐르고 사라집니다. 미로는 멈추지 않습니다. `text` 없이 `situation`과 `trigger`만 적은 줄 하나로 만듭니다.
+
+| trigger | 나오는 때 | 횟수 |
+|---|---|---|
+| `gate:플래그` | 그 플래그로 여는 잠긴 문에 막혔고, 이 장면에 그 플래그를 `set`하는 고를 수 있는 선택지가 있을 때 | 다가갈 때마다 |
+| `gate_wait:플래그` | 그 문에 막혔지만 위 조건이 안 될 때 (단서가 모자람) | 처음 한 번 |
+| `gate_question:플래그` | 그 문에 막혔지만 위 조건이 안 될 때. 선택지 없이 `situation`(내담자에 대한 의문)을 대화 칸 대신 **화면 가운데 자막**으로 띄우고, 문 옆 칸을 벗어나면 사라집니다. 미로는 멈추지 않습니다 | 문 옆에 있는 동안 |
+| `gate_push:플래그` | 그 문을 계속 밀어 부담감이 올랐을 때 | 오를 때마다 |
+| `pickup:파편플래그` | 그 파편을 주웠을 때 (미로 스테이지에서는 회상이나 글 읽기 없이 바로 기억 목록에 들어간다) | 한 번 |
+| `layer:번호` | 그 층(바깥이 0)에 처음 들어섰을 때 | 한 번 |
+| `burden:값` | 부담감이 그 값(0~1)에 닿았을 때 | 한 번 |
+| `combine:플래그A+플래그B` | 단서 칸에서 두 열쇠를 조합할 때(순서 상관없음). `situation`이 추리 질문, 선택지가 답이다. 합친 열쇠 플래그를 `set`하는 선택지가 맞는 답이고, 맞으면 두 열쇠가 그 열쇠 하나가 된다. 합친 열쇠의 이름과 설명은 `Flags.csv`에 둔다 | 조합할 때마다 |
+
+- 파편을 읽어 어떤 문의 `gate:` 장면 선택지를 새로 고를 수 있게 되면, 그 파편의 한마디 아래에 "(닫혀 있던 문 앞에서 이 이야기를 꺼낼 수 있을 것 같다.)"가 붙습니다.
+- 한마디 장면에는 `memo`를 쓰지 않습니다. 대화 편집기로 저장하면 지워집니다.
+
 ### 뒤로가기 ("다른 질문을 해볼까요?")
-- **시작 장면이 아닌 모든 장면**에 자동으로 마지막 선택지 `다른 질문을 해볼까요?`가 붙습니다. 고르면 바로 전 장면으로 돌아갑니다.
+- 시작 대화에서 **시작 장면이 아닌 모든 장면**에 자동으로 마지막 선택지 `다른 질문을 해볼까요?`가 붙습니다. 고르면 바로 전 장면으로 돌아갑니다.
 - 문구를 바꾸려면 그 장면의 `back` 칸에 원하는 문구를 적습니다.
 - 그 장면에서 뒤로 못 가게 하려면 `back` 칸에 `-`를 적습니다.
 - 좋은 말(신뢰/동공이 오르는 선택지)은 한 번만 수치가 오릅니다. 뒤로 갔다가 같은 선택지로 다시 들어가면 수치 변화 없이 장면만 이동합니다.
