@@ -26,6 +26,10 @@ namespace EyeMaze
         [Tooltip("글 색이 바뀌는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _colorSeconds = 0.6f;
 
+        [Header("글")]
+        [Tooltip("단서 글의 둘째 줄부터(내용 줄)의 글자 크기. 첫 줄(제목)은 글 칸의 글자 크기를 쓴다")]
+        [SerializeField, Min(1)] private int _detailSize = 20;
+
         [Header("움직임")]
         [Tooltip("주운 칸 자리에서 떠다닐 자리까지 흘러가는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _appearSeconds = 1.5f;
@@ -91,7 +95,7 @@ namespace EyeMaze
             _shownAt[slot] = Time.time;
             _used[slot] = false;
             _from[slot] = ViewportToSlot(_slots[slot].rectTransform, viewport);
-            _slots[slot].text = text;
+            _slots[slot].text = Format(text);
             _slots[slot].color = new Color(_color.r, _color.g, _color.b, 0f);
             _slots[slot].enabled = true;
         }
@@ -109,6 +113,17 @@ namespace EyeMaze
                 _used[slot] = true;
                 _usedAt[slot] = Time.time;
             }
+        }
+
+        /// <summary>
+        /// 단서 글의 첫 줄은 제목으로 두고, 둘째 줄부터는 _detailSize 크기로 작게 보이게 서식을 붙인다.
+        /// text와 _detailSize를 사용하며, 서식을 붙인 글을 반환한다.
+        /// </summary>
+        private string Format(string text)
+        {
+            int br = text.IndexOf('\n');
+            if (br < 0) return text;
+            return text.Substring(0, br) + "\n<size=" + _detailSize + ">" + text.Substring(br + 1) + "</size>";
         }
 
         /// <summary>
