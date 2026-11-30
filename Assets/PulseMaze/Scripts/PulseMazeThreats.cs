@@ -98,8 +98,13 @@ namespace PulseMaze
             public float Time { get; set; }
             public Vector2 Position { get; set; }
             public Vector2 Velocity { get; set; }
-            public float Angle { get; set; }
-            public float Spin { get; set; }
+            // 벽에서 떨어져 가시로 모양이 바뀌는 중인지, 가시 끝이 가리키는 방향, 가운데 기준 밑동과 끝 점, 밑동과 끝의 반폭(칸), 가시 선
+            public bool Forming { get; set; }
+            public Vector2 Aim { get; set; }
+            public Vector2[] Shape { get; } = new Vector2[2];
+            public float BaseHalf { get; set; }
+            public float TipHalf { get; set; }
+            public LineRenderer Line { get; set; }
             public Transform Pivot { get; set; }
 
             /// <summary>
@@ -185,6 +190,8 @@ namespace PulseMaze
         private readonly List<Push> _started = new List<Push>();
         private readonly List<Push> _candidates = new List<Push>();
         private readonly HashSet<long> _usedCells = new HashSet<long>();
+        // 미는 벽 후보를 시선 점과의 거리, 같은 거리일 때의 순서와 함께 담는다.
+        private readonly List<(float distance, float order, Push push)> _rankedPushes = new List<(float distance, float order, Push push)>();
         private int _beatIndex;
         private float _time;
 
@@ -219,10 +226,14 @@ namespace PulseMaze
         [SerializeField] private Vector2 _flightDistance = new Vector2(1.2f, 3.2f);
         [Tooltip("벽이 붉게 떨며 예고하는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _flightWarning = 0.6f;
-        [Tooltip("조각이 날아가는 빠르기(칸/초)")]
-        [SerializeField, Min(0.1f)] private float _flightSpeed = 5.5f;
-        [Tooltip("조각이 도는 빠르기(라디안/초)")]
-        [SerializeField, Min(0f)] private float _flightSpin = 4f;
+        [Tooltip("가시가 날아가는 빠르기(칸/초)")]
+        [SerializeField, Min(0.1f)] private float _flightSpeed = 3f;
+        [Tooltip("벽이 떨어진 뒤 가시로 모양이 바뀌는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _spikeFormSeconds = 0.3f;
+        [Tooltip("가시 길이(칸)")]
+        [SerializeField, Min(0.1f)] private float _spikeLength = 1.8f;
+        [Tooltip("가시 밑동 폭(칸)")]
+        [SerializeField, Min(0.05f)] private float _spikeWidth = 0.7f;
         [Tooltip("조각이 이 거리(칸)만큼 홍채 밖으로 나가면 사라진다")]
         [SerializeField, Min(0f)] private float _flightExitMargin = 2f;
         [Tooltip("벽이 빠진 자리가 다시 막히기까지의 시간(초)")]
@@ -230,6 +241,8 @@ namespace PulseMaze
         [Tooltip("플레이어가 빠진 자리에서 이 거리(칸) 안에 있으면 떠날 때까지 기다렸다 막는다")]
         [SerializeField, Min(0f)] private float _gapClearance = 1f;
         private readonly List<Flight> _flights = new List<Flight>();
+        // 가시 선의 월드 좌표를 그릴 때 다시 쓰는 배열
+        private readonly Vector3[] _spikePoints = new Vector3[2];
         private readonly List<Gap> _gaps = new List<Gap>();
         private float _flightTimer;
         private bool _flightsBlocked;
@@ -389,7 +402,7 @@ namespace PulseMaze
             foreach (Flight f in _flights)
             {
                 // 예고 중이던 벽의 붉은 빛도 다음 프레임에 바로 사라지게 한다.
-                MazeWall wall = f.Flying ? null : _layout.WallAt(f.Wall);
+                MazeWall wall = f.Flying || f.Forming ? null : _layout.WallAt(f.Wall);
                 if (wall != null) wall.Glow(_flightWarningColor, PUSH_GLOW_SECONDS);
                 DestroyPiece(f);
             }
@@ -473,8 +486,8 @@ namespace PulseMaze
         private static long CellKey(int ring, int sector) => ((long)ring << 32) | (uint)sector;
 
         /// <summary>
-        /// 플레이어 가까운 벽 중에서 정해진 씨앗으로 예고할 벽을 고른다. 한 칸에는 한 벽만 밀어 늘 비켜 설 자리를 남긴다.
-        /// 벽은 플레이어가 있는 쪽 칸으로 민다. 파도 범위 안 칸, 파도가 쓰는 벽, 위협이 쉬는 칸, 날아오는 벽은 고르지 않는다.
+        /// 플레이어가 있는 층으로 밀고 들어오는 벽 중 플레이어에게 가까운 순서로 정해진 수만큼 예고할 벽을 고른다. 한 칸에는 한 벽만 밀어 늘 비켜 설 자리를 남긴다.
+        /// 벽은 플레이어가 있는 쪽 칸으로 민다. 다른 층으로 미는 벽, 파도 범위 안 칸, 파도가 쓰는 벽, 위협이 쉬는 칸, 날아오는 벽은 고르지 않는다.
         /// player, _pushReach, _pushPerBeat, 씨앗과 박동 번호를 사용하며, 미는 벽 목록에 예고를 더한다.
         /// </summary>
         private void SelectPushes(Vector2 player)
@@ -483,6 +496,8 @@ namespace PulseMaze
             CollectBusyFlights();
             float rho = player.magnitude;
             float phi = Mathf.Atan2(player.y, player.x);
+            // 층 사이 문 위에 걸쳐 있어도 몸 가운데가 있는 고리의 층 하나로 판정한다.
+            int playerLayer = _layout.Maze.LayerOfRing(_layout.RingAt(rho));
             for (int id = 0; id < _layout.WallCount; id++)
             {
                 if (!_layout.HasWall(id) || _busyWalls.Contains(id)) continue;
@@ -511,18 +526,19 @@ namespace PulseMaze
                     sector = ccwSide ? _layout.Mod(s + 1) : s;
                     side = ccwSide ? PushSide.Ccw : PushSide.Cw;
                 }
+                // 다른 층으로 미는 벽은 플레이어가 그 칸에 갈 수 없어 연출뿐이므로 고르지 않는다.
+                if (_layout.Maze.LayerOfRing(ring) != playerLayer) continue;
                 if (InWave(ring, sector) || _isProtected(ring, sector)) continue;
                 _candidates.Add(new Push(id, ring, sector, side, false, true, 0f));
             }
+            // 가까운 순서로 고르고, 거리가 같으면 정해진 씨앗 순서를 따른다.
             var order = new SeededRandom(unchecked((uint)(_seed * 1009 + _beatIndex * 7919 + 1)));
-            for (int i = _candidates.Count - 1; i > 0; i--)
-            {
-                int j = Mathf.FloorToInt(order.Next() * (i + 1));
-                (_candidates[i], _candidates[j]) = (_candidates[j], _candidates[i]);
-            }
+            _rankedPushes.Clear();
+            foreach (Push c in _candidates) _rankedPushes.Add((Vector2.Distance(player, _layout.WallMid(c.Wall)), order.Next(), c));
+            _rankedPushes.Sort((a, b) => a.distance != b.distance ? a.distance.CompareTo(b.distance) : a.order.CompareTo(b.order));
             _usedCells.Clear();
             int added = 0;
-            foreach (Push c in _candidates)
+            foreach ((float _, float _, Push c) in _rankedPushes)
             {
                 if (added >= _pushPerBeat) break;
                 if (!_usedCells.Add(CellKey(c.Ring, c.Sector))) continue;
@@ -621,7 +637,7 @@ namespace PulseMaze
 
             // 범위 안 칸으로 들어올 미는 벽 예고와 예고 중인 날아오는 벽을 지운다. 이미 밀거나 날고 있는 것은 끝까지 간다.
             _pushes.RemoveAll(p => p.Warning && p.Ring >= q0 && p.Ring <= q1 && secSet.Contains(p.Sector));
-            _flights.RemoveAll(f => !f.Flying);
+            _flights.RemoveAll(f => !f.Flying && !f.Forming);
             var busy = new HashSet<int>();
             foreach (Push p in _pushes) busy.Add(p.Wall);
             var mine = new HashSet<int>();
@@ -789,8 +805,8 @@ namespace PulseMaze
         }
 
         /// <summary>
-        /// 날아오는 벽을 진행한다. 켜져 있으면 정해진 간격마다 근처 벽 하나를 골라 예고하고, 예고가 끝나면 벽을 빼고 조각을 플레이어가 있던 쪽으로 날린다.
-        /// 날고 있는 조각은 곧게 나아가며 몸에 닿으면 맞음으로 친다.
+        /// 날아오는 벽을 진행한다. 켜져 있으면 정해진 간격마다 근처 벽 하나를 골라 예고하고, 예고가 끝나면 벽을 빼고 그 자리에서 가시로 모양을 바꾼 뒤
+        /// 가시 끝이 가리키는 쪽으로 돌지 않고 곧게 날린다. 날고 있는 가시가 몸에 닿으면 맞음으로 친다.
         /// dt, body, spawn(새 벽을 고를지)을 사용하며, 날아오는 벽 목록, 벽 활성 상태, 빠진 자리 목록을 바꾸고 맞았으면 true를 반환한다.
         /// </summary>
         private bool UpdateFlights(float dt, PlayerBody body, bool spawn)
@@ -809,19 +825,28 @@ namespace PulseMaze
             {
                 Flight f = _flights[i];
                 f.Time += dt;
-                if (!f.Flying)
+                if (!f.Flying && !f.Forming)
                 {
                     if (!_layout.HasWall(f.Wall))
                     {
                         _flights.RemoveAt(i);
                         continue;
                     }
-                    if (f.Time >= _flightWarning) Launch(f, body.Position);
+                    if (f.Time >= _flightWarning) Detach(f, body.Position);
+                    continue;
+                }
+                if (f.Forming)
+                {
+                    MorphSpike(f, Mathf.SmoothStep(0f, 1f, f.Time / _spikeFormSeconds));
+                    if (f.Time < _spikeFormSeconds) continue;
+                    f.Forming = false;
+                    f.Flying = true;
+                    f.Time = 0f;
+                    f.Velocity = f.Aim * _flightSpeed;
                     continue;
                 }
                 f.Position += f.Velocity * dt;
-                f.Angle += f.Spin * dt;
-                if (PieceDistance(f, body.Position) < body.Radius + _layout.HalfWall) hit = true;
+                if (PieceDistance(f, body.Position) < body.Radius) hit = true;
                 if (f.Position.magnitude <= _layout.Outer + _flightExitMargin) continue;
                 DestroyPiece(f);
                 _flights.RemoveAt(i);
@@ -850,37 +875,56 @@ namespace PulseMaze
         }
 
         /// <summary>
-        /// 예고가 끝난 벽을 빼고, 그 벽 그림을 복제한 조각을 플레이어가 있던 쪽으로 곧게 날린다. 빠진 자리는 정해진 시간 뒤 다시 막힌다.
-        /// f와 player를 사용하며, 벽 활성 상태, 빠진 자리 목록, 조각의 속도와 그림 오브젝트를 바꾼다.
+        /// 예고가 끝난 벽을 빼고 그 자리에 가시 선을 만든다. 가시 끝이 가리킬 방향은 이 순간 플레이어가 있는 쪽으로 정한다. 빠진 자리는 정해진 시간 뒤 다시 막힌다.
+        /// f와 player를 사용하며, 벽 활성 상태, 빠진 자리 목록, 가시의 방향·모양·그림 오브젝트와 진행 상태를 바꾼다.
         /// </summary>
-        private void Launch(Flight f, Vector2 player)
+        private void Detach(Flight f, Vector2 player)
         {
             MazeWall wall = _layout.WallAt(f.Wall);
-            f.Pivot = MakePiece(wall, f.Position);
+            f.Pivot = MakeSpike(wall.GetComponentInChildren<LineRenderer>(true));
+            f.Line = f.Pivot.GetComponent<LineRenderer>();
             ResetWall(f.Wall);
             _layout.SetWall(f.Wall, false);
             _gaps.Add(new Gap(f.Wall, _gapSeconds));
             Vector2 toward = player - f.Position;
-            f.Velocity = (toward.sqrMagnitude > 1e-8f ? toward.normalized : Vector2.up) * _flightSpeed;
-            f.Spin = (_random.Next() < 0.5f ? -1f : 1f) * _flightSpin;
-            f.Flying = true;
+            f.Aim = toward.sqrMagnitude > 1e-8f ? toward.normalized : Vector2.up;
+            f.Forming = true;
             f.Time = 0f;
+            MorphSpike(f, 0f);
         }
 
         /// <summary>
-        /// 조각 그림을 만든다. 벽 오브젝트를 지금 보이는 모양 그대로 복제해 홍채 미로 밖의 회전축 아래에 두고, 복제본의 벽 기능은 뗀다.
-        /// wall과 조각 가운데(칸)를 사용하며, 조각 회전축 Transform을 반환한다.
+        /// 가시 모양을 벽 모양과 가시 모양 사이 t만큼으로 정한다. 벽의 뒤쪽 끝은 가시 밑동으로, 앞쪽 끝은 가시 끝으로 옮기고, 끝으로 갈수록 가늘어지게 반폭을 줄인다.
+        /// f(벽 모양 점, 가시 방향)와 t(0 = 벽, 1 = 가시), 가시 길이와 폭, 벽 반폭을 사용하며, 가시의 밑동·끝 점과 반폭을 바꾼다.
         /// </summary>
-        private Transform MakePiece(MazeWall wall, Vector2 center)
+        private void MorphSpike(Flight f, float t)
         {
-            Transform maze = _layout.Maze.transform;
-            var pivot = new GameObject("날아가는 벽 조각").transform;
-            pivot.SetParent(_flightParent, false);
-            pivot.SetPositionAndRotation(_layout.ToWorld(center), maze.rotation);
-            GameObject piece = Instantiate(wall.gameObject, pivot, true);
-            Destroy(piece.GetComponent<MazeWall>());
-            piece.SetActive(true);
-            return pivot;
+            Vector2 a = f.Points[0];
+            Vector2 b = f.Points[f.Points.Length - 1];
+            // 가시 방향으로 더 앞에 있는 벽 끝이 가시 끝이 된다.
+            if (Vector2.Dot(a, f.Aim) > Vector2.Dot(b, f.Aim)) (a, b) = (b, a);
+            f.Shape[0] = Vector2.Lerp(a, -f.Aim * (_spikeLength * 0.35f), t);
+            f.Shape[1] = Vector2.Lerp(b, f.Aim * (_spikeLength * 0.65f), t);
+            f.BaseHalf = Mathf.Lerp(_layout.HalfWall, _spikeWidth * 0.5f, t);
+            f.TipHalf = Mathf.Lerp(_layout.HalfWall, 0f, t);
+        }
+
+        /// <summary>
+        /// 가시 선 오브젝트를 만든다. 밑동에서 끝으로 가늘어지는 선 하나로 그리고, 떨어진 벽 선의 재질과 그리기 순서를 따르며 날아오는 벽 예고 색으로 칠한다. 점은 월드 좌표로 그린다.
+        /// source(떨어진 벽의 선)와 _flightWarningColor를 사용하며, 가시 오브젝트 Transform을 반환한다.
+        /// </summary>
+        private Transform MakeSpike(LineRenderer source)
+        {
+            var go = new GameObject("가시");
+            go.transform.SetParent(_flightParent, false);
+            LineRenderer line = Shapes.Ensure(go, source.sharedMaterial, 0);
+            line.useWorldSpace = true;
+            line.loop = false;
+            line.positionCount = _spikePoints.Length;
+            line.widthMultiplier = 1f;
+            line.sortingOrder = source.sortingOrder + 1;
+            Shapes.SetColor(line, _flightWarningColor);
+            return go.transform;
         }
 
         /// <summary>
@@ -894,23 +938,15 @@ namespace PulseMaze
         }
 
         /// <summary>
-        /// 날아가는 조각의 지금 모양과 점 사이의 가장 짧은 거리를 계산한다.
-        /// f와 p를 사용하며, 칸 단위 거리를 반환한다.
+        /// 날아가는 가시의 겉면과 점 사이의 거리를 계산한다. 밑동에서 끝까지 가늘어지는 폭을 뺀다.
+        /// f와 p를 사용하며, 칸 단위 거리를 반환한다(겹치면 0보다 작다).
         /// </summary>
         private static float PieceDistance(Flight f, Vector2 p)
         {
-            float c = Mathf.Cos(f.Angle);
-            float s = Mathf.Sin(f.Angle);
-            float best = float.MaxValue;
-            Vector2 previous = Vector2.zero;
-            for (int i = 0; i < f.Points.Length; i++)
-            {
-                Vector2 q = f.Points[i];
-                Vector2 point = f.Position + new Vector2(q.x * c - q.y * s, q.x * s + q.y * c);
-                if (i > 0) best = Mathf.Min(best, PulseMazeLayout.SegmentDistance(p, previous, point));
-                previous = point;
-            }
-            return best;
+            Vector2 a = f.Position + f.Shape[0];
+            Vector2 ab = f.Shape[1] - f.Shape[0];
+            float t = ab.sqrMagnitude > 1e-8f ? Mathf.Clamp01(Vector2.Dot(p - a, ab) / ab.sqrMagnitude) : 0f;
+            return Vector2.Distance(p, a + ab * t) - Mathf.Lerp(f.BaseHalf, f.TipHalf, t);
         }
 
         /// <summary>
@@ -969,10 +1005,9 @@ namespace PulseMaze
                     }
                 }
             }
-            Transform maze = _layout.Maze.transform;
             foreach (Flight f in _flights)
             {
-                if (!f.Flying)
+                if (!f.Flying && !f.Forming)
                 {
                     MazeWall wall = _layout.WallAt(f.Wall);
                     if (wall == null) continue;
@@ -980,8 +1015,11 @@ namespace PulseMaze
                     wall.Glow(_flightWarningColor, _glowFadeSeconds);
                     continue;
                 }
-                if (f.Pivot == null) continue;
-                f.Pivot.SetPositionAndRotation(_layout.ToWorld(f.Position), maze.rotation * Quaternion.Euler(0f, 0f, f.Angle * Mathf.Rad2Deg));
+                if (f.Line == null) continue;
+                for (int k = 0; k < _spikePoints.Length; k++) _spikePoints[k] = _layout.ToWorld(f.Position + f.Shape[k]);
+                f.Line.SetPositions(_spikePoints);
+                f.Line.startWidth = f.BaseHalf * 2f * _layout.CellWorld;
+                f.Line.endWidth = f.TipHalf * 2f * _layout.CellWorld;
             }
         }
 

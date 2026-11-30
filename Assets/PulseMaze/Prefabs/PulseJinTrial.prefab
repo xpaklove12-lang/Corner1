@@ -1850,7 +1850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PulseMaze.PulseMazeThreats
   _flightParent: {fileID: 2603500068136630810}
-  _pushPerBeat: 5
+  _pushPerBeat: 3
   _pushWarning: 0.45
   _pushDuration: 0.28
   _pushDepth: 0.45
@@ -1867,8 +1867,10 @@ MonoBehaviour:
   _flightFirstDelay: 0.8
   _flightDistance: {x: 1.2, y: 3.2}
   _flightWarning: 0.6
-  _flightSpeed: 5.5
-  _flightSpin: 4
+  _flightSpeed: 3
+  _spikeFormSeconds: 0.3
+  _spikeLength: 1.8
+  _spikeWidth: 0.7
   _flightExitMargin: 2
   _gapSeconds: 3
   _gapClearance: 1
