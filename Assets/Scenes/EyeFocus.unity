@@ -6196,7 +6196,7 @@ MonoBehaviour:
   _followSeconds: 0.3
   _sortingOrder: 21
   _trembleFrom: 0.8
-  _trembleAmount: 0.06
+  _trembleAmount: 0
   _trembleSpeed: 40
 --- !u!1 &1272689209
 GameObject:
