@@ -12,6 +12,7 @@ Data/
   Loc/LocConfig.asset  ← 지원 언어와 시작 언어 규칙
   Dialogue/            ← 인물·회차 파일. 한 파일에 필드 대사(talk), 상담 선택지(dialogue), 엔딩·문구(ending)를 함께 둔다
     Eunjae_Day1.csv    ← 은재 1회차 (은재 어머니의 필드 대사 포함)
+    Navigator_Day1.csv ← 항로 관리자 1회차 (테스트 씬 NavigatorTest)
 ```
 
 CSV를 저장하면 Unity가 자동으로 다시 읽고 검사합니다. 오류는 Console과 **메뉴 EyeMaze → 플래그 관리자** 창에 나옵니다.
