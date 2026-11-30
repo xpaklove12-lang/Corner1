@@ -59,6 +59,12 @@ namespace EyeMaze
         [SerializeField] private Text[] _cursorMarks = new Text[3];
         [SerializeField] private Color _selectedColor = new Color(1f, 0.85f, 0.4f, 1f);
         [SerializeField] private Color _unselectedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
+        [Tooltip("바탕 단서를 아직 줍지 않아 고를 수 없는 선택지 대신 보일 글")]
+        [SerializeField] private string _lockedText = "???";
+        [Tooltip("바탕 단서를 아직 줍지 않은 선택지의 글 색")]
+        [SerializeField] private Color _lockedColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+        [Tooltip("이미 고른 선택지의 글 색. 연하고 투명하게 두어 꺼진 것처럼 보이게 한다")]
+        [SerializeField] private Color _usedColor = new Color(0.6f, 0.6f, 0.6f, 0.35f);
 
         [Header("알림")]
         [Tooltip("들여다보는 동안 디렉터 문구(휩쓸림, 닫힌 문, 문 열림 등)를 잠깐 보여 주는 글")]
@@ -184,8 +190,10 @@ namespace EyeMaze
 
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentChoices();
             bool choosing = !ending && !d.IsReadingResponse && choices.Count > 0;
-            // 넘길 수 있을 때(반응 중이거나 고를 말이 없을 때) 글이 다 찍히면 넘김 표시가 깜빡인다.
-            bool canAdvance = !choosing && !Typewriter.AnyTyping;
+            bool anySelectable = false;
+            foreach (EyeMazeDirector.ChoiceView c in choices) anySelectable |= c.Available && !c.Used;
+            // 넘길 수 있을 때(반응 중이거나 고를 수 있는 말이 없을 때) 글이 다 찍히면 넘김 표시가 깜빡인다.
+            bool canAdvance = (!choosing || !anySelectable) && !Typewriter.AnyTyping;
             bool blinkOn = Mathf.Repeat(Time.unscaledTime, Mathf.Max(0.1f, _advanceBlinkSeconds)) < _advanceBlinkSeconds * 0.6f;
             bool mark = canAdvance && blinkOn;
             if (_advanceMark.enabled != mark) _advanceMark.enabled = mark;
@@ -196,10 +204,13 @@ namespace EyeMaze
                 bool show = i < choices.Count;
                 SetActive(_optionButtons[i].gameObject, show);
                 if (!show) continue;
-                bool selected = i == d.ChoiceCursor;
-                Set(_optionLabels[i], WrapByWord(_optionLabels[i], choices[i].Text));
+                EyeMazeDirector.ChoiceView choice = choices[i];
+                bool selectable = choice.Available && !choice.Used;
+                bool selected = selectable && i == d.ChoiceCursor;
+                // 바탕 단서가 없는 말은 내용을 가리고, 이미 고른 말은 흐리게 보인다.
+                Set(_optionLabels[i], choice.Available ? WrapByWord(_optionLabels[i], choice.Text) : _lockedText);
                 if (_cursorMarks[i].enabled != selected) _cursorMarks[i].enabled = selected;
-                Color c = selected ? _selectedColor : _unselectedColor;
+                Color c = selected ? _selectedColor : choice.Used ? _usedColor : !choice.Available ? _lockedColor : _unselectedColor;
                 if (_optionLabels[i].color != c) _optionLabels[i].color = c;
                 if (_cursorMarks[i].color != c) _cursorMarks[i].color = c;
             }

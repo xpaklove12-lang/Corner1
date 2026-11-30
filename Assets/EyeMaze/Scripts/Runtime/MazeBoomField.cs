@@ -49,6 +49,14 @@ namespace EyeMaze
         [Tooltip("켜면 단서 대화에서 그 단서 장면의 플래그를 하나도 켜지 못했을 때(오답) 단서가 칸에 다시 나타난다. 그 칸을 벗어났다가 다시 밟으면 또 고를 수 있다")]
         [SerializeField] private bool _retryWrongClues;
 
+        [Header("문 앞 대화")]
+        [Tooltip("켜면 단서를 밟아도 대화가 열리지 않고 단서 글이 배경에 떠다닌다. 시선이 닫힌 문과 맞닿은 칸에 들어가면 그 문의 대화가 열린다")]
+        [SerializeField] private bool _gateTalk;
+        [Tooltip("문 번호 순서대로, 그 문 앞에서 열 대화 장면 이름(대사 CSV의 id). 비어 있는 문은 대화를 열지 않는다")]
+        [SerializeField] private List<string> _gateTalkScenes = new List<string>();
+        [Tooltip("주운 단서 글을 배경에 띄우는 컴포넌트")]
+        [SerializeField] private ClueDrift _clueDrift;
+
         [Header("진행")]
         [Tooltip("켜면 폭발 미로를 쓰는 동안 눈이 깜빡이지 않아 미로가 돌지 않는다")]
         [SerializeField] private bool _pauseBlink = true;
@@ -190,6 +198,7 @@ namespace EyeMaze
             if (_hasBlockedCell && CursorCell() != _blockedCell) _hasBlockedCell = false;
             if (_square.UsesClues) UpdateClues();
             if (!IsPaused) TakeShard();
+            if (_gateTalk && !IsPaused) TryGateTalk();
             if (_focusGate >= 0) TickGateFocus();
             else if (_square.UsesGateFlags && !IsPaused) OpenFlaggedGate();
             if (!IsPaused) Advance(Time.deltaTime);
@@ -276,7 +285,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서마다 짝 문을 찾아 사각 미로에 넘긴다. 어떤 선택지가 문 플래그(a|b로 묶었으면 그 중 하나)를 켜면, 그 선택지의 조건에 든 단서와 그 선택지가 있는 장면(단서 장면)이 그 문의 짝이다.
+        /// 단서마다 짝 문을 찾아 사각 미로에 넘긴다. 어떤 선택지가 문 플래그(a|b로 묶었으면 그 중 하나)를 켜면, 그 선택지의 조건에 든 단서와 그 선택지가 있는 장면(단서 장면), 같은 장면의 다른 선택지 조건에 든 단서가 그 문의 짝이다.
         /// 여러 문에 쓰이는 단서는 바깥 문을 짝으로 한다. 손님 대사 파일, 사각 미로의 문 플래그와 단서 목록을 사용하며, 사각 미로의 단서 짝 문을 바꾼다.
         /// </summary>
         private void PairCluesWithGates()
@@ -290,14 +299,22 @@ namespace EyeMaze
             DialogueScript script = _director.Script;
             if (script != null)
                 foreach (DialogueScript.Node node in script.Nodes)
+                {
+                    int nodeGate = -1;
                     foreach (DialogueScript.Choice choice in node.Choices)
                         foreach (string set in choice.Set)
                         {
                             int gate = GateOfFlag(gateFlags, set);
                             if (gate < 0) continue;
+                            if (nodeGate < 0 || gate < nodeGate) nodeGate = gate;
                             Pair(node.Id, gate);
                             foreach (string need in choice.Need) Pair(need, gate);
                         }
+                    if (nodeGate < 0) continue;
+                    // 문을 여는 장면(문 앞 대화)의 다른 선택지에 쓰인 단서도 그 문의 짝이다.
+                    foreach (DialogueScript.Choice choice in node.Choices)
+                        foreach (string need in choice.Need) Pair(need, nodeGate);
+                }
             for (int i = 0; i < _square.ClueCount; i++)
                 _square.SetClueGate(i, gateOf.TryGetValue(_square.ClueFlag(i), out int pair) ? pair : -1);
         }
@@ -748,10 +765,44 @@ namespace EyeMaze
             MemoryFragment f = ClueFragment(_square.ClueFlag(index));
             if (f == null || f.Collected) return;
             if (!string.IsNullOrEmpty(f.AppearAfter) && !IsCollected(f.AppearAfter)) return;
+            if (_gateTalk)
+            {
+                // 단서는 대화 없이 줍고, 그 단서 글을 주운 칸에서 배경으로 띄운다.
+                _director.CollectClue(f);
+                _clueDrift.Show(f.Flag, ClueText(f), _camera.WorldToViewportPoint(_square.CellCenterWorld(cell)));
+                return;
+            }
             _director.PickClue(f);
             if (!_director.InClueTalk) return;
             _talkClue = f;
             _talkClueCell = cell;
+        }
+
+        /// <summary>
+        /// 배경에 띄울 단서 글을 구한다. 대사 CSV에 단서 이름의 장면이 있으면 그 장면 설명을, 없으면 파편 제목을 쓴다.
+        /// f와 손님 대사 파일을 사용하며, 단서 글을 반환한다.
+        /// </summary>
+        private string ClueText(MemoryFragment f)
+        {
+            DialogueScript.Node node = _director.Script != null ? _director.Script.Find(f.Flag) : null;
+            return _director.Personalize(node != null && !string.IsNullOrEmpty(node.Situation) ? node.Situation : f.Title);
+        }
+
+        /// <summary>
+        /// 시선이 닫힌 문과 맞닿은 칸에 내려앉아 있으면 그 문의 대화를 연다. 대화를 연 칸은 시선이 벗어날 때까지 다시 열지 않는다. 걸음 중이거나 동공 안이면 넘어간다.
+        /// 시선 칸, 사각 미로의 닫힌 문, _gateTalkScenes를 사용하며, 디렉터의 대화 상태와 막은 칸을 바꾼다.
+        /// </summary>
+        private void TryGateTalk()
+        {
+            if (_director.InAbyss || _director.IsGridStepping || _director.CurrentMode != EyeMazeDirector.Mode.Gaze) return;
+            Vector2Int cell = CursorCell();
+            if (_hasBlockedCell && cell == _blockedCell) return;
+            int gate = _square.ClosedGateAt(cell);
+            if (gate < 0 || gate >= _gateTalkScenes.Count || string.IsNullOrEmpty(_gateTalkScenes[gate])) return;
+            _director.StartSceneTalk(_gateTalkScenes[gate]);
+            if (!_director.InClueTalk) return;
+            _hasBlockedCell = true;
+            _blockedCell = cell;
         }
 
         /// <summary>

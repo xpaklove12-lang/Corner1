@@ -60,6 +60,8 @@ namespace EyeMaze
         [Header("단서 대화")]
         [Tooltip("켜면 대화는 단서를 주웠을 때만 열린다. 대화 모드 전환, 뒤로가기, 신뢰 수치를 쓰지 않고 처음부터 눈을 들여다본다")]
         [SerializeField] private bool _clueTalkOnly;
+        [Tooltip("고른 선택지의 조건 단서를 흐리게 표시할 배경 단서 글. 없으면 비워 둔다")]
+        [SerializeField] private ClueDrift _clueDrift;
 
         [Header("이야기")]
         [Tooltip("첫 노드가 아닐 때 맨 마지막에 보이는 공통 선택지. 고르면 첫 노드로 돌아간다")]
@@ -305,6 +307,8 @@ namespace EyeMaze
             public string Text;
             public bool Available;
             public bool IsBack;
+            /// <summary>단서 대화에서 이미 고른 말이라 다시 고를 수 없는지</summary>
+            public bool Used;
             /// <summary>아직 켜지지 않은 need 플래그들</summary>
             public string Missing;
         }
@@ -1266,6 +1270,7 @@ namespace EyeMaze
                 {
                     Text = c.Text,
                     Available = ok,
+                    Used = _clueTalkOnly && _usedOptions.Contains(node.Id + ":" + i),
                     Missing = ok ? "" : string.Join(", ", c.Need.Where(f => !Flags.IsOn(f))),
                 });
             }
@@ -1317,8 +1322,8 @@ namespace EyeMaze
             // 안 좋은 말 판정을 IsWrongChoice로 모음
             // 신뢰와 동공만 바꾸는 좋은 말도 고른 뒤에는 숨긴다
             DialogueScript.Choice c = node.Choices[index];
-            // 단서 대화에서는 필요한 단서를 다 모은 선택지만 보인다.
-            if (_clueTalkOnly && !IsAvailable(c)) return true;
+            // 단서 대화에서는 단서가 없는 말과 이미 고른 말도 자리에 남겨 고를 수 없게만 보인다.
+            if (_clueTalkOnly) return false;
             return (IsWrongChoice(c) || IsPlainGoodChoice(c)) && _usedOptions.Contains(node.Id + ":" + index);
         }
 
@@ -1366,6 +1371,8 @@ namespace EyeMaze
             // 다른 장면으로 넘어가는 말이면 수치는 다시 주지 않고 그 장면으로만 간다 (뒤로 갔다가 다시 들어올 때).
             // 기록 키를 CSV 순번 기준으로 저장
             string key = node.Id + ":" + choiceIndex;
+            // 단서 대화에서 이미 고른 말은 다시 고를 수 없다.
+            if (_clueTalkOnly && _usedOptions.Contains(key)) return;
             bool helpful = o.Trust > 0 || o.Dilation > 0f;
             if (helpful && _usedOptions.Contains(key))
             {
@@ -1380,6 +1387,8 @@ namespace EyeMaze
                 return;
             }
             _usedOptions.Add(key);
+            // 고른 말의 바탕 단서 글을 배경에서 흐리게 한다.
+            if (_clueDrift != null) _clueDrift.MarkUsed(o.Need);
             // 고른 말을 대화 기록에 남긴다.
             DialogueLog.Add("", LogText(() => o.Text), true);
 
@@ -1524,6 +1533,18 @@ namespace EyeMaze
         /// 입력값은 없으며, ChooseOption(2)와 같은 상태를 바꾼다.
         /// </summary>
         public void ChooseOption2() => ChooseOption(2);
+
+        /// <summary>
+        /// 네 번째 선택지를 고른다. UI 버튼에서 쓴다.
+        /// 입력값은 없으며, ChooseOption(3)과 같은 상태를 바꾼다.
+        /// </summary>
+        public void ChooseOption3() => ChooseOption(3);
+
+        /// <summary>
+        /// 다섯 번째 선택지를 고른다. UI 버튼에서 쓴다.
+        /// 입력값은 없으며, ChooseOption(4)와 같은 상태를 바꾼다.
+        /// </summary>
+        public void ChooseOption4() => ChooseOption(4);
 
         /// <summary>
         /// 공통 선택지를 고르고 대화를 시작 장면으로 되돌린다. 신뢰, 동공, 파편, 이야기 기록은 그대로 둔다.
@@ -1753,17 +1774,16 @@ namespace EyeMaze
                                || (pad != null && pad.buttonSouth.wasPressedThisFrame);
                 if (InClueTalk && !BlockTalkKeys)
                 {
-                    int count = CurrentChoices().Count;
                     // 글이 다 찍힌 뒤에만 진행 키를 받는다. 찍히는 중의 진행 키는 GameFlow가 글을 다 보이는 데 쓴다.
                     bool ready = confirm && _readT > 0.3f && !Typewriter.AnyTyping && !_typingPrev;
-                    // 선택지가 없는 단서 대화는 진행 키로 닫는다.
-                    if (count == 0)
+                    // 고를 수 있는 말이 없는 단서 대화는 진행 키로 닫는다.
+                    if (FirstSelectableChoice() < 0)
                     {
-                        if (ready) { EndClueTalk(); return; }
+                        if (ready && !IsReadingResponse) { EndClueTalk(); return; }
                     }
                     else
                     {
-                        MoveChoiceCursor(kb, pad, count);
+                        MoveChoiceCursor(kb, pad);
                         if (ready) { ChooseOption(_choiceCursor); return; }
                     }
                 }
@@ -2098,17 +2118,46 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 위아래 입력으로 단서 대화 선택지의 커서를 옮긴다. 끝에서 넘어가면 반대쪽 끝으로 간다.
-        /// kb, pad와 선택지 수 count를 사용하며, _choiceCursor를 바꾼다.
+        /// 위아래 입력으로 단서 대화 선택지의 커서를 옮긴다. 고를 수 없는 말(단서가 없거나 이미 고른 말)은 건너뛰고, 끝에서 넘어가면 반대쪽 끝으로 간다.
+        /// kb, pad와 지금 선택지를 사용하며, _choiceCursor를 바꾼다.
         /// </summary>
-        private void MoveChoiceCursor(Keyboard kb, Gamepad pad, int count)
+        private void MoveChoiceCursor(Keyboard kb, Gamepad pad)
         {
             int step = 0;
             if (kb != null && (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame)) step--;
             if (kb != null && (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame)) step++;
             if (pad != null && pad.dpad.up.wasPressedThisFrame) step--;
             if (pad != null && pad.dpad.down.wasPressedThisFrame) step++;
-            _choiceCursor = ((Mathf.Clamp(_choiceCursor, 0, count - 1) + step) % count + count) % count;
+            IReadOnlyList<ChoiceView> choices = CurrentChoices();
+            int count = choices.Count;
+            // 커서가 고를 수 없는 말에 있으면 처음으로 고를 수 있는 말로 옮긴다.
+            if (_choiceCursor < 0 || _choiceCursor >= count || !IsSelectable(choices[_choiceCursor])) _choiceCursor = FirstSelectableChoice();
+            if (step == 0 || _choiceCursor < 0) return;
+            int next = _choiceCursor;
+            for (int i = 0; i < count; i++)
+            {
+                next = ((next + step) % count + count) % count;
+                if (IsSelectable(choices[next])) break;
+            }
+            _choiceCursor = next;
+        }
+
+        /// <summary>
+        /// 선택지를 지금 고를 수 있는지 판단한다. 단서가 모두 있고 이미 고른 말이 아니어야 한다.
+        /// c를 사용하며, 고를 수 있으면 true를 반환한다.
+        /// </summary>
+        private static bool IsSelectable(ChoiceView c) => c.Available && !c.Used;
+
+        /// <summary>
+        /// 지금 선택지 중 처음으로 고를 수 있는 말의 화면 번호를 찾는다.
+        /// 지금 선택지를 사용하며, 화면 번호 또는 없으면 -1을 반환한다.
+        /// </summary>
+        private int FirstSelectableChoice()
+        {
+            IReadOnlyList<ChoiceView> choices = CurrentChoices();
+            for (int i = 0; i < choices.Count; i++)
+                if (IsSelectable(choices[i])) return i;
+            return -1;
         }
 
         /// <summary>
@@ -2117,6 +2166,37 @@ namespace EyeMaze
         /// </summary>
         private void StartClueTalk(MemoryFragment f)
         {
+            OpenTalk(f.Flag, Strings.Get("msg.fragment", ("title", f.Title), ("text", f.Text)));
+        }
+
+        /// <summary>
+        /// 대사 CSV의 장면 이름으로 단서 대화와 같은 대화를 연다. 문 앞 대화에서 쓴다. 들여다보는 중이 아니거나 그 장면이 없으면 아무것도 하지 않는다.
+        /// nodeId와 지금 대화를 사용하며, 모드, 단서 대화 상태, 지금 장면, 대화 기록을 바꾼다.
+        /// </summary>
+        public void StartSceneTalk(string nodeId)
+        {
+            if (!Application.isPlaying || _mode != Mode.Gaze || Script == null || Script.Find(nodeId) == null) return;
+            StopBump();
+            OpenTalk(nodeId, "");
+        }
+
+        /// <summary>
+        /// 단서를 대화 없이 줍고, 그 뒤에 나타날 단서를 나타낸다. 들여다보는 중이 아니거나 이미 주운 단서면 아무것도 하지 않는다.
+        /// f(주운 파편)를 사용하며, 파편의 수집 상태와 뒤에 나타날 파편을 바꾼다.
+        /// </summary>
+        public void CollectClue(MemoryFragment f)
+        {
+            if (!Application.isPlaying || _mode != Mode.Gaze || f == null || f.Collected) return;
+            f.Collected = true;
+            ShowFragmentsAfter(f.Flag);
+        }
+
+        /// <summary>
+        /// 장면 nodeId로 단서 대화 모드에 들어간다. 커서는 처음으로 고를 수 있는 말에 둔다.
+        /// nodeId, clueText(장면 설명이 없을 때 보일 글)를 사용하며, 모드, 단서 대화 상태, 지금 장면, 단서 글, 커서, 대화 기록을 바꾼다.
+        /// </summary>
+        private void OpenTalk(string nodeId, string clueText)
+        {
             _mode = Mode.Talk;
             _clueTalk = true;
             _readT = 0f;
@@ -2124,9 +2204,9 @@ namespace EyeMaze
             _responseLines.Clear();
             _pendingGoto = null;
             _nodeHistory.Clear();
-            _currentNodeId = f.Flag ?? "";
-            _choiceCursor = 0;
-            _clueText = Strings.Get("msg.fragment", ("title", f.Title), ("text", f.Text));
+            _currentNodeId = nodeId ?? "";
+            _clueText = clueText;
+            _choiceCursor = Mathf.Max(0, FirstSelectableChoice());
             _message = "";
             // 단서 글을 대화 기록에 남기고, 같은 장면의 설명이 다시 남지 않게 한다.
             _loggedNode = CurrentNode;

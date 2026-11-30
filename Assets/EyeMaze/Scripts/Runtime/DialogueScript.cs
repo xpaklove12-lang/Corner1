@@ -150,8 +150,10 @@ namespace EyeMaze
 
             foreach (Node n in s._nodes)
             {
-                if (n.Choices.Count == 0) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
-                if (n.Choices.Count > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 3개까지 넣을 수 있다.");
+                // 장면 설명만 있는 장면은 단서 글로 쓰므로 선택지가 없어도 된다.
+                if (n.Choices.Count == 0 && string.IsNullOrEmpty(n.Situation)) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
+                // 문 앞 대화의 선택지 칸이 5개라 5개까지 둔다. 본 게임 화면은 3개까지 보인다.
+                if (n.Choices.Count > 5) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 5개까지 넣을 수 있다.");
                 foreach (Choice c in n.Choices)
                 {
                     if (c.Goto.Length > 0 && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");

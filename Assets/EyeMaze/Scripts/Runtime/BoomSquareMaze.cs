@@ -679,6 +679,27 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 칸과 맞닿은 닫힌 문을 찾는다. 문 양쪽 칸 중 하나면 맞닿은 것이다.
+        /// cell과 문 목록을 사용하며, 문 번호 또는 없으면 -1을 반환한다.
+        /// </summary>
+        public int ClosedGateAt(Vector2Int cell)
+        {
+            if (!_built) return -1;
+            for (int i = 0; i < _gates.Count; i++)
+            {
+                Gate g = _gates[i];
+                if (!g.Open && (g.Cell == cell || g.Cell + g.Dir == cell)) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// 칸 한가운데의 월드 좌표를 계산한다.
+        /// cell과 이 오브젝트의 Transform을 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 CellCenterWorld(Vector2Int cell) => transform.TransformPoint(CellCenterLocal(cell));
+
+        /// <summary>
         /// 문(두 칸 사이 경계) 한가운데의 월드 좌표를 계산한다. 화면이 문을 비출 때 쓴다.
         /// index, 문의 칸과 방향, 이 오브젝트의 위치를 사용하며, 월드 좌표를 반환한다.
         /// </summary>
