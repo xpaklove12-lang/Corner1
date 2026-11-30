@@ -1223,7 +1223,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4661532966577037019, guid: cfe99e4dd18b6a84db7fc6c3983a6c73, type: 3}
+  m_Sprite: {fileID: -4661532966577037019, guid: c85a5ed7c52842b2b5926bb23c0af08e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -15173,7 +15173,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -4661532966577037019, guid: cfe99e4dd18b6a84db7fc6c3983a6c73, type: 3}
+  m_Sprite: {fileID: -4661532966577037019, guid: c85a5ed7c52842b2b5926bb23c0af08e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -33658,7 +33658,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3373568495408583166, guid: 51ffeb9463791e34cae08a50685bfd48, type: 3}
+  m_Sprite: {fileID: -4661532966577037019, guid: 8db3de7fd8204e089ad4ab619032a43f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -61672,7 +61672,7 @@ GameObject:
   - component: {fileID: 1900000002}
   - component: {fileID: 1900000003}
   m_Layer: 0
-  m_Name: "\uce35 \ub9de\ucd94\uae30 \ud37c\uc990 \u00b7 \ube48 \uc88c\ud45c (\uadf8\ub9bc \uc784\uc2dc: \ud53c\uc544\ub178)"
+  m_Name: "\uce35 \ub9de\ucd94\uae30 \ud37c\uc990 \u00b7 \ube48 \uc88c\ud45c"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -61725,717 +61725,955 @@ MonoBehaviour:
   - _layer: 0
     _kind: 2
     _tone: 0
-    _angle: 139.686
-    _angleEnd: 124.56
-    _radiusFrom: 0.865563
-    _radiusTo: 0.68
+    _angle: 160.665
+    _angleEnd: 157.778
+    _radiusFrom: 0.906104
+    _radiusTo: 0.885791
   - _layer: 0
     _kind: 2
     _tone: 0
-    _angle: 55.4397
-    _angleEnd: 40.3141
-    _radiusFrom: 0.68
-    _radiusTo: 0.865563
+    _angle: 157.778
+    _angleEnd: 159.085
+    _radiusFrom: 0.885791
+    _radiusTo: 0.840372
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 159.085
+    _angleEnd: 162.091
+    _radiusFrom: 0.840372
+    _radiusTo: 0.861757
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 162.091
+    _angleEnd: 160.665
+    _radiusFrom: 0.861757
+    _radiusTo: 0.906104
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 145.369
+    _angleEnd: 142.035
+    _radiusFrom: 0.844645
+    _radiusTo: 0.837153
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 142.035
+    _angleEnd: 142.476
+    _radiusFrom: 0.837153
+    _radiusTo: 0.788051
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 142.476
+    _angleEnd: 146.01
+    _radiusFrom: 0.788051
+    _radiusTo: 0.796006
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 146.01
+    _angleEnd: 145.369
+    _radiusFrom: 0.796006
+    _radiusTo: 0.844645
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 159.905
+    _angleEnd: 143.973
+    _radiusFrom: 0.873155
+    _radiusTo: 0.816088
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 130.305
+    _angleEnd: 126.483
+    _radiusFrom: 0.734319
+    _radiusTo: 0.740017
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 126.483
+    _angleEnd: 125.875
+    _radiusFrom: 0.740017
+    _radiusTo: 0.691104
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 125.875
+    _angleEnd: 129.966
+    _radiusFrom: 0.691104
+    _radiusTo: 0.685
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 129.966
+    _angleEnd: 130.305
+    _radiusFrom: 0.685
+    _radiusTo: 0.734319
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 143.973
+    _angleEnd: 128.157
+    _radiusFrom: 0.816088
+    _radiusTo: 0.71218
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 124.56
-    _angleEnd: 55.4397
-    _radiusFrom: 0.68
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 40.3141
-    _angleEnd: 44.1186
-    _radiusFrom: 0.865563
-    _radiusTo: 0.919348
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 44.1186
-    _angleEnd: 70.2501
-    _radiusFrom: 0.919348
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 109.75
-    _angleEnd: 135.881
-    _radiusFrom: 0.68
-    _radiusTo: 0.919348
+    _angle: 118.811
+    _angleEnd: 114.161
+    _radiusFrom: 0.570636
+    _radiusTo: 0.586366
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 70.2501
-    _angleEnd: 109.75
-    _radiusFrom: 0.68
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 135.881
-    _angleEnd: 139.686
-    _radiusFrom: 0.919348
-    _radiusTo: 0.865563
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 136.975
-    _angleEnd: 151.928
-    _radiusFrom: 0.820731
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -151.928
-    _angleEnd: -134.061
-    _radiusFrom: 0.68
-    _radiusTo: 0.862786
+    _angle: 114.161
+    _angleEnd: 112.294
+    _radiusFrom: 0.586366
+    _radiusTo: 0.540393
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 151.928
-    _angleEnd: -151.928
-    _radiusFrom: 0.68
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 43.0251
-    _angleEnd: 28.0725
-    _radiusFrom: 0.820731
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -28.0725
-    _angleEnd: -45.9392
-    _radiusFrom: 0.68
-    _radiusTo: 0.862786
+    _angle: 112.294
+    _angleEnd: 117.3
+    _radiusFrom: 0.540393
+    _radiusTo: 0.523283
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 28.0725
-    _angleEnd: -28.0725
-    _radiusFrom: 0.68
-    _radiusTo: 0.68
+    _angle: 117.3
+    _angleEnd: 118.811
+    _radiusFrom: 0.523283
+    _radiusTo: 0.570636
   - _layer: 0
     _kind: 2
     _tone: 0
-    _angle: -136.79
-    _angleEnd: -114.25
-    _radiusFrom: 0.905539
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -65.7504
-    _angleEnd: -43.2101
-    _radiusFrom: 0.68
-    _radiusTo: 0.905539
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -114.25
-    _angleEnd: -65.7504
-    _radiusFrom: 0.68
+    _angle: 128.157
+    _angleEnd: 126.225
+    _radiusFrom: 0.71218
     _radiusTo: 0.68
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 158.629
-    _angleEnd: 151.726
-    _radiusFrom: 0.493964
-    _radiusTo: 0.38
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 28.2737
-    _angleEnd: 21.3706
-    _radiusFrom: 0.38
-    _radiusTo: 0.493964
+    _angle: 126.225
+    _angleEnd: 115.641
+    _radiusFrom: 0.68
+    _radiusTo: 0.554617
   - _layer: 2
     _kind: 2
     _tone: 0
-    _angle: 151.726
-    _angleEnd: 28.2737
-    _radiusFrom: 0.38
-    _radiusTo: 0.38
+    _angle: 130.006
+    _angleEnd: 122.412
+    _radiusFrom: 0.365548
+    _radiusTo: 0.373129
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 122.412
+    _angleEnd: 120.51
+    _radiusFrom: 0.373129
+    _radiusTo: 0.325
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 120.51
+    _angleEnd: 129.226
+    _radiusFrom: 0.325
+    _radiusTo: 0.316267
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 129.226
+    _angleEnd: 130.006
+    _radiusFrom: 0.316267
+    _radiusTo: 0.365548
   - _layer: 1
     _kind: 2
     _tone: 0
-    _angle: 21.3706
-    _angleEnd: 45
-    _radiusFrom: 0.493964
-    _radiusTo: 0.650538
+    _angle: 115.641
+    _angleEnd: 123.012
+    _radiusFrom: 0.554617
+    _radiusTo: 0.38
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 123.012
+    _angleEnd: 125.538
+    _radiusFrom: 0.38
+    _radiusTo: 0.344093
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 107.354
+    _angleEnd: 98.2759
+    _radiusFrom: 0.251446
+    _radiusTo: 0.277894
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 98.2759
+    _angleEnd: 91.1935
+    _radiusFrom: 0.277894
+    _radiusTo: 0.240052
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 91.1935
+    _angleEnd: 101.041
+    _radiusFrom: 0.240052
+    _radiusTo: 0.208866
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 101.041
+    _angleEnd: 107.354
+    _radiusFrom: 0.208866
+    _radiusTo: 0.251446
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 125.538
+    _angleEnd: 99.4623
+    _radiusFrom: 0.344093
+    _radiusTo: 0.243311
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 14.9314
+    _angleEnd: 16.5157
+    _radiusFrom: 0.85383
+    _radiusTo: 0.897009
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 16.5157
+    _angleEnd: 13.8101
+    _radiusFrom: 0.897009
+    _radiusTo: 0.921643
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 13.8101
+    _angleEnd: 12.1402
+    _radiusFrom: 0.921643
+    _radiusTo: 0.879673
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 12.1402
+    _angleEnd: 14.9314
+    _radiusFrom: 0.879673
+    _radiusTo: 0.85383
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 27.7608
+    _angleEnd: 28.3834
+    _radiusFrom: 0.68
+    _radiusTo: 0.704716
   - _layer: 1
     _kind: 2
+    _tone: 0
+    _angle: 27.1497
+    _angleEnd: 27.7608
+    _radiusFrom: 0.657438
+    _radiusTo: 0.68
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 28.3834
+    _angleEnd: 24.6085
+    _radiusFrom: 0.704716
+    _radiusTo: 0.720434
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 24.6085
+    _angleEnd: 23.3367
+    _radiusFrom: 0.720434
+    _radiusTo: 0.68
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 23.3367
+    _angleEnd: 23.1428
+    _radiusFrom: 0.68
+    _radiusTo: 0.674259
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 23.1428
+    _angleEnd: 27.1497
+    _radiusFrom: 0.674259
+    _radiusTo: 0.657438
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 14.3493
+    _angleEnd: 25.821
+    _radiusFrom: 0.887694
+    _radiusTo: 0.688767
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 19.0692
+    _angleEnd: 21.6891
+    _radiusFrom: 0.428515
+    _radiusTo: 0.473524
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 21.6891
+    _angleEnd: 16.4222
+    _radiusFrom: 0.473524
+    _radiusTo: 0.495202
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 16.4222
+    _angleEnd: 13.4218
+    _radiusFrom: 0.495202
+    _radiusTo: 0.452355
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 13.4218
+    _angleEnd: 19.0692
+    _radiusFrom: 0.452355
+    _radiusTo: 0.428515
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 25.821
+    _angleEnd: 25.6117
+    _radiusFrom: 0.688767
+    _radiusTo: 0.68
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 25.6117
+    _angleEnd: 17.6501
+    _radiusFrom: 0.68
+    _radiusTo: 0.461736
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -12.4174
+    _angleEnd: -8.33744
+    _radiusFrom: 0.558055
+    _radiusTo: 0.586195
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -8.33744
+    _angleEnd: -11.0409
+    _radiusFrom: 0.586195
+    _radiusTo: 0.626598
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -11.0409
+    _angleEnd: -14.9622
+    _radiusFrom: 0.626598
+    _radiusTo: 0.600354
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -14.9622
+    _angleEnd: -12.4174
+    _radiusFrom: 0.600354
+    _radiusTo: 0.558055
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 17.6501
+    _angleEnd: -11.6894
+    _radiusFrom: 0.461736
+    _radiusTo: 0.592284
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -21.413
+    _angleEnd: -18.3275
+    _radiusFrom: 0.821721
+    _radiusTo: 0.842748
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -18.3275
+    _angleEnd: -19.7624
+    _radiusFrom: 0.842748
+    _radiusTo: 0.887257
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -19.7624
+    _angleEnd: -22.7215
+    _radiusFrom: 0.887257
+    _radiusTo: 0.867309
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -22.7215
+    _angleEnd: -21.413
+    _radiusFrom: 0.867309
+    _radiusTo: 0.821721
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -15.4901
+    _angleEnd: -20.556
+    _radiusFrom: 0.68
+    _radiusTo: 0.8544
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -11.6894
+    _angleEnd: -15.4901
+    _radiusFrom: 0.592284
+    _radiusTo: 0.68
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -138.475
+    _angleEnd: -138.683
+    _radiusFrom: 0.874886
+    _radiusTo: 0.825485
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -138.683
+    _angleEnd: -135.246
+    _radiusFrom: 0.825485
+    _radiusTo: 0.823787
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -135.246
+    _angleEnd: -135.232
+    _radiusFrom: 0.823787
+    _radiusTo: 0.873284
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -135.232
+    _angleEnd: -138.475
+    _radiusFrom: 0.873284
+    _radiusTo: 0.874886
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -137.4
+    _angleEnd: -137.62
+    _radiusFrom: 0.590953
+    _radiusTo: 0.541503
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -137.62
+    _angleEnd: -132.38
+    _radiusFrom: 0.541503
+    _radiusTo: 0.541503
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -132.38
+    _angleEnd: -132.6
+    _radiusFrom: 0.541503
+    _radiusTo: 0.590953
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -132.6
+    _angleEnd: -137.4
+    _radiusFrom: 0.590953
+    _radiusTo: 0.590953
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -136.909
+    _angleEnd: -135.962
+    _radiusFrom: 0.848999
+    _radiusTo: 0.68
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -135.962
+    _angleEnd: -135
+    _radiusFrom: 0.68
+    _radiusTo: 0.565685
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -110.556
+    _angleEnd: -108.258
+    _radiusFrom: 0.55536
+    _radiusTo: 0.51071
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -108.258
+    _angleEnd: -103.517
+    _radiusFrom: 0.51071
+    _radiusTo: 0.534813
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -103.517
+    _angleEnd: -106.082
+    _radiusFrom: 0.534813
+    _radiusTo: 0.577603
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -106.082
+    _angleEnd: -110.556
+    _radiusFrom: 0.577603
+    _radiusTo: 0.55536
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -135
+    _angleEnd: -107.103
+    _radiusFrom: 0.565685
+    _radiusTo: 0.544059
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -86.3218
+    _angleEnd: -84.2224
+    _radiusFrom: 0.701445
+    _radiusTo: 0.68
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -84.2224
+    _angleEnd: -83.1402
+    _radiusFrom: 0.68
+    _radiusTo: 0.669795
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -82.4681
+    _angleEnd: -80.6705
+    _radiusFrom: 0.68
+    _radiusTo: 0.709384
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -83.1402
+    _angleEnd: -82.4681
+    _radiusFrom: 0.669795
+    _radiusTo: 0.68
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -80.6705
+    _angleEnd: -83.7882
+    _radiusFrom: 0.709384
+    _radiusTo: 0.739341
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -83.7882
+    _angleEnd: -86.3218
+    _radiusFrom: 0.739341
+    _radiusTo: 0.701445
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -85.7157
+    _angleEnd: -83.4802
+    _radiusFrom: 0.68
+    _radiusTo: 0.704557
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -107.103
+    _angleEnd: -85.7157
+    _radiusFrom: 0.544059
+    _radiusTo: 0.68
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: 17.6501
+    _angleEnd: 11.0657
+    _radiusFrom: 0.461736
+    _radiusTo: 0.38
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: 11.0657
+    _angleEnd: -14.0362
+    _radiusFrom: 0.38
+    _radiusTo: 0.247386
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -16.3139
+    _angleEnd: -5.94686
+    _radiusFrom: 0.2136
+    _radiusTo: 0.241299
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -5.94686
+    _angleEnd: -12.308
+    _radiusFrom: 0.241299
+    _radiusTo: 0.281469
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -12.308
+    _angleEnd: -21.5953
+    _radiusFrom: 0.281469
+    _radiusTo: 0.258118
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -21.5953
+    _angleEnd: -16.3139
+    _radiusFrom: 0.258118
+    _radiusTo: 0.2136
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -109.362
+    _angleEnd: -111.038
+    _radiusFrom: 0.68
+    _radiusTo: 0.835703
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -107.103
+    _angleEnd: -109.362
+    _radiusFrom: 0.544059
+    _radiusTo: 0.68
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -113.243
+    _angleEnd: -111.934
+    _radiusFrom: 0.848896
+    _radiusTo: 0.803134
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -111.934
+    _angleEnd: -108.765
+    _radiusFrom: 0.803134
+    _radiusTo: 0.823787
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -108.765
+    _angleEnd: -110.209
+    _radiusFrom: 0.823787
+    _radiusTo: 0.868461
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -110.209
+    _angleEnd: -113.243
+    _radiusFrom: 0.868461
+    _radiusTo: 0.848896
+  - _layer: 1
+    _kind: 2
+    _tone: 0
+    _angle: -135
+    _angleEnd: -137.808
+    _radiusFrom: 0.565685
+    _radiusTo: 0.38
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -137.808
+    _angleEnd: -140.711
+    _radiusFrom: 0.38
+    _radiusTo: 0.284253
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -144.782
+    _angleEnd: -146.611
+    _radiusFrom: 0.31213
+    _radiusTo: 0.263486
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -146.611
+    _angleEnd: -135.785
+    _radiusFrom: 0.263486
+    _radiusTo: 0.258118
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -135.785
+    _angleEnd: -135.659
+    _radiusFrom: 0.258118
+    _radiusTo: 0.307612
+  - _layer: 2
+    _kind: 2
+    _tone: 0
+    _angle: -135.659
+    _angleEnd: -144.782
+    _radiusFrom: 0.307612
+    _radiusTo: 0.31213
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 70.5465
+    _angleEnd: 69.5494
+    _radiusFrom: 0.827224
+    _radiusTo: 0.858615
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 69.5494
+    _angleEnd: 67.4114
+    _radiusFrom: 0.858615
+    _radiusTo: 0.844808
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 67.4114
+    _angleEnd: 68.3426
+    _radiusFrom: 0.844808
+    _radiusTo: 0.812884
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 68.3426
+    _angleEnd: 70.5465
+    _radiusFrom: 0.812884
+    _radiusTo: 0.827224
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 42.5469
+    _angleEnd: 42.6362
+    _radiusFrom: 0.916897
+    _radiusTo: 0.951515
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 42.6362
+    _angleEnd: 40.5557
+    _radiusFrom: 0.951515
+    _radiusTo: 0.953572
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 40.5557
+    _angleEnd: 40.3883
+    _radiusFrom: 0.953572
+    _radiusTo: 0.919032
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 40.3883
+    _angleEnd: 42.5469
+    _radiusFrom: 0.919032
+    _radiusTo: 0.916897
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 98.2373
+    _angleEnd: 96.4504
+    _radiusFrom: 0.868965
+    _radiusTo: 0.890135
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 96.4504
+    _angleEnd: 95.0172
+    _radiusFrom: 0.890135
+    _radiusTo: 0.863308
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 95.0172
+    _angleEnd: 96.8252
+    _radiusFrom: 0.863308
+    _radiusTo: 0.841463
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 96.8252
+    _angleEnd: 98.2373
+    _radiusFrom: 0.841463
+    _radiusTo: 0.868965
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -57.681
+    _angleEnd: -55.3885
+    _radiusFrom: 0.851986
+    _radiusTo: 0.845056
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -55.3885
+    _angleEnd: -54.9813
+    _radiusFrom: 0.845056
+    _radiusTo: 0.879159
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -54.9813
+    _angleEnd: -57.189
+    _radiusFrom: 0.879159
+    _radiusTo: 0.885822
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -57.189
+    _angleEnd: -57.681
+    _radiusFrom: 0.885822
+    _radiusTo: 0.851986
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -168.497
+    _angleEnd: -169.751
+    _radiusFrom: 0.90263
+    _radiusTo: 0.873945
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -169.751
+    _angleEnd: -167.842
+    _radiusFrom: 0.873945
+    _radiusTo: 0.85467
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -167.842
+    _angleEnd: -166.624
+    _radiusFrom: 0.85467
+    _radiusTo: 0.88398
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -166.624
+    _angleEnd: -168.497
+    _radiusFrom: 0.88398
+    _radiusTo: 0.90263
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 0
+    _angleEnd: 1.52545
+    _radiusFrom: 0.8955
+    _radiusTo: 0.920326
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 1.52545
+    _angleEnd: 0
+    _radiusFrom: 0.920326
+    _radiusTo: 0.9445
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: 0
+    _angleEnd: -1.52545
+    _radiusFrom: 0.9445
+    _radiusTo: 0.920326
+  - _layer: 0
+    _kind: 2
+    _tone: 0
+    _angle: -1.52545
+    _angleEnd: 0
+    _radiusFrom: 0.920326
+    _radiusTo: 0.8955
+  - _layer: 2
+    _kind: 1
+    _tone: 0
+    _angle: 0
+    _angleEnd: 45
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
     _angle: 45
+    _angleEnd: 90
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
+    _tone: 0
+    _angle: 90
     _angleEnd: 135
-    _radiusFrom: 0.650538
-    _radiusTo: 0.650538
-  - _layer: 1
-    _kind: 2
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
     _angle: 135
-    _angleEnd: 158.629
-    _radiusFrom: 0.650538
-    _radiusTo: 0.493964
-  - _layer: 0
-    _kind: 2
+    _angleEnd: 180
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
-    _angle: -131.496
-    _angleEnd: -130.119
-    _radiusFrom: 0.694262
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
+    _angle: 180
+    _angleEnd: 225
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
-    _angle: -49.8808
-    _angleEnd: -48.5035
-    _radiusFrom: 0.68
-    _radiusTo: 0.694262
-  - _layer: 1
-    _kind: 2
+    _angle: 225
+    _angleEnd: 270
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
-    _angle: -130.119
-    _angleEnd: -49.8808
-    _radiusFrom: 0.68
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
+    _angle: 270
+    _angleEnd: 315
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
+  - _layer: 2
+    _kind: 1
     _tone: 0
-    _angle: -48.5035
-    _angleEnd: -47.4315
-    _radiusFrom: 0.694262
-    _radiusTo: 0.68
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -47.4315
-    _angleEnd: -16.9275
-    _radiusFrom: 0.68
-    _radiusTo: 0.480833
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -16.9275
-    _angleEnd: -21.6183
-    _radiusFrom: 0.480833
-    _radiusTo: 0.38
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -158.382
-    _angleEnd: -163.072
-    _radiusFrom: 0.38
-    _radiusTo: 0.480833
+    _angle: 315
+    _angleEnd: 360
+    _radiusFrom: 0.09
+    _radiusTo: 0.09
   - _layer: 2
     _kind: 2
     _tone: 0
-    _angle: -21.6183
-    _angleEnd: -158.382
-    _radiusFrom: 0.38
-    _radiusTo: 0.38
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -132.568
-    _angleEnd: -131.496
-    _radiusFrom: 0.68
-    _radiusTo: 0.694262
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -163.072
-    _angleEnd: -132.568
-    _radiusFrom: 0.480833
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -176.634
-    _angleEnd: -176.628
-    _radiusFrom: 0.681175
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -3.37229
-    _angleEnd: -3.36646
-    _radiusFrom: 0.68
-    _radiusTo: 0.681175
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -176.628
-    _angleEnd: -173.958
-    _radiusFrom: 0.68
-    _radiusTo: 0.38
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -6.04233
-    _angleEnd: -3.37229
-    _radiusFrom: 0.38
-    _radiusTo: 0.68
+    _angle: 0
+    _angleEnd: 0
+    _radiusFrom: 0.13
+    _radiusTo: 0.22
   - _layer: 2
     _kind: 2
     _tone: 0
-    _angle: -173.958
-    _angleEnd: -6.04233
-    _radiusFrom: 0.38
-    _radiusTo: 0.38
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: -3.36646
-    _angleEnd: -2.66796e-07
-    _radiusFrom: 0.681175
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 2.66796e-07
-    _angleEnd: 8.36589
-    _radiusFrom: 0.68
-    _radiusTo: 0.687314
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 8.36589
-    _angleEnd: 8.45652
-    _radiusFrom: 0.687314
-    _radiusTo: 0.68
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 171.543
-    _angleEnd: 171.634
-    _radiusFrom: 0.68
-    _radiusTo: 0.687314
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 8.45652
-    _angleEnd: 15.2575
-    _radiusFrom: 0.68
-    _radiusTo: 0.38
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 164.742
-    _angleEnd: 171.543
-    _radiusFrom: 0.38
-    _radiusTo: 0.68
+    _angle: 180
+    _angleEnd: 180
+    _radiusFrom: 0.13
+    _radiusTo: 0.22
   - _layer: 2
     _kind: 2
     _tone: 0
-    _angle: 15.2575
-    _angleEnd: 164.742
-    _radiusFrom: 0.38
-    _radiusTo: 0.38
-  - _layer: 0
-    _kind: 2
-    _tone: 0
-    _angle: 171.634
-    _angleEnd: -176.634
-    _radiusFrom: 0.687314
-    _radiusTo: 0.681175
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -175.553
-    _angleEnd: 168.996
-    _radiusFrom: 0.515839
-    _radiusTo: 0.523918
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 176.266
-    _angleEnd: 175.933
-    _radiusFrom: 0.537427
-    _radiusTo: 0.493528
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 175.933
-    _angleEnd: 168.518
-    _radiusFrom: 0.493528
-    _radiusTo: 0.50234
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 168.518
-    _angleEnd: 169.437
-    _radiusFrom: 0.50234
-    _radiusTo: 0.545529
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 169.437
-    _angleEnd: 176.266
-    _radiusFrom: 0.545529
-    _radiusTo: 0.537427
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -174.668
-    _angleEnd: 166.866
-    _radiusFrom: 0.430434
-    _radiusTo: 0.440083
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 175.558
-    _angleEnd: 175.08
-    _radiusFrom: 0.451929
-    _radiusTo: 0.408075
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 175.08
-    _angleEnd: 166.182
-    _radiusFrom: 0.408075
-    _radiusTo: 0.418689
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 166.182
-    _angleEnd: 167.487
-    _radiusFrom: 0.418689
-    _radiusTo: 0.461535
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 167.487
-    _angleEnd: 175.558
-    _radiusFrom: 0.461535
-    _radiusTo: 0.451929
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -173.346
-    _angleEnd: 163.74
-    _radiusFrom: 0.345183
-    _radiusTo: 0.357143
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -171.158
-    _angleEnd: 158.749
-    _radiusFrom: 0.260235
-    _radiusTo: 0.275903
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 172.853
-    _angleEnd: 171.534
-    _radiusFrom: 0.281329
-    _radiusTo: 0.237733
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 171.534
-    _angleEnd: 156.961
-    _radiusFrom: 0.237733
-    _radiusTo: 0.255523
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 156.961
-    _angleEnd: 160.29
-    _radiusFrom: 0.255523
-    _radiusTo: 0.296514
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 160.29
-    _angleEnd: 172.853
-    _radiusFrom: 0.296514
-    _radiusTo: 0.281329
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -166.866
-    _angleEnd: 149.744
-    _radiusFrom: 0.176033
-    _radiusTo: 0.198463
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 169.744
-    _angleEnd: 166.818
-    _radiusFrom: 0.19657
-    _radiusTo: 0.153473
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 166.818
-    _angleEnd: 146.209
-    _radiusFrom: 0.153473
-    _radiusTo: 0.179802
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 146.209
-    _angleEnd: 152.662
-    _radiusFrom: 0.179802
-    _radiusTo: 0.217749
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 152.662
-    _angleEnd: 169.744
-    _radiusFrom: 0.217749
-    _radiusTo: 0.19657
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -154.983
-    _angleEnd: 130.601
-    _radiusFrom: 0.0945883
-    _radiusTo: 0.131708
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 161.999
-    _angleEnd: 151.219
-    _radiusFrom: 0.113258
-    _radiusTo: 0.0726946
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 151.219
-    _angleEnd: 122.503
-    _radiusFrom: 0.0726946
-    _radiusTo: 0.118573
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 122.503
-    _angleEnd: 137.127
-    _radiusFrom: 0.118573
-    _radiusTo: 0.146977
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 137.127
-    _angleEnd: 161.999
-    _radiusFrom: 0.146977
-    _radiusTo: 0.113258
+    _angle: 90
+    _angleEnd: 90
+    _radiusFrom: 0.13
+    _radiusTo: 0.22
   - _layer: 2
     _kind: 2
     _tone: 0
     _angle: -90
-    _angleEnd: 90
-    _radiusFrom: 0.04
-    _radiusTo: 0.1
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -25.0169
-    _angleEnd: 49.3987
-    _radiusFrom: 0.0945883
-    _radiusTo: 0.131708
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 28.7812
-    _angleEnd: 18.0007
-    _radiusFrom: 0.0726946
-    _radiusTo: 0.113258
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 18.0007
-    _angleEnd: 42.8731
-    _radiusFrom: 0.113258
-    _radiusTo: 0.146977
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 42.8731
-    _angleEnd: 57.497
-    _radiusFrom: 0.146977
-    _radiusTo: 0.118573
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 57.497
-    _angleEnd: 28.7812
-    _radiusFrom: 0.118573
-    _radiusTo: 0.0726946
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -13.134
-    _angleEnd: 30.2564
-    _radiusFrom: 0.176033
-    _radiusTo: 0.198463
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 13.1825
-    _angleEnd: 10.2564
-    _radiusFrom: 0.153473
-    _radiusTo: 0.19657
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 10.2564
-    _angleEnd: 27.3384
-    _radiusFrom: 0.19657
-    _radiusTo: 0.217749
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 27.3384
-    _angleEnd: 33.7911
-    _radiusFrom: 0.217749
-    _radiusTo: 0.179802
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 33.7911
-    _angleEnd: 13.1825
-    _radiusFrom: 0.179802
-    _radiusTo: 0.153473
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -8.84181
-    _angleEnd: 21.2505
-    _radiusFrom: 0.260235
-    _radiusTo: 0.275903
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: -6.65443
-    _angleEnd: 16.2602
-    _radiusFrom: 0.345183
-    _radiusTo: 0.357143
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 6.22537
-    _angleEnd: 5.4795
-    _radiusFrom: 0.32276
-    _radiusTo: 0.366532
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 5.4795
-    _angleEnd: 15.3272
-    _radiusFrom: 0.366532
-    _radiusTo: 0.378313
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 15.3272
-    _angleEnd: 17.3104
-    _radiusFrom: 0.378313
-    _radiusTo: 0.336079
-  - _layer: 2
-    _kind: 2
-    _tone: 0
-    _angle: 17.3104
-    _angleEnd: 6.22537
-    _radiusFrom: 0.336079
-    _radiusTo: 0.32276
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -5.33216
-    _angleEnd: 13.134
-    _radiusFrom: 0.430434
-    _radiusTo: 0.440083
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 4.92022
-    _angleEnd: 4.44177
-    _radiusFrom: 0.408075
-    _radiusTo: 0.451929
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 4.44177
-    _angleEnd: 12.5134
-    _radiusFrom: 0.451929
-    _radiusTo: 0.461535
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 12.5134
-    _angleEnd: 13.8181
-    _radiusFrom: 0.461535
-    _radiusTo: 0.418689
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 13.8181
-    _angleEnd: 4.92022
-    _radiusFrom: 0.418689
-    _radiusTo: 0.408075
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -4.44738
-    _angleEnd: 11.0035
-    _radiusFrom: 0.515839
-    _radiusTo: 0.523918
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 4.06671
-    _angleEnd: 3.73404
-    _radiusFrom: 0.493528
-    _radiusTo: 0.537427
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 3.73404
-    _angleEnd: 10.5625
-    _radiusFrom: 0.537427
-    _radiusTo: 0.545529
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 10.5625
-    _angleEnd: 11.4825
-    _radiusFrom: 0.545529
-    _radiusTo: 0.50234
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: 11.4825
-    _angleEnd: 4.06671
-    _radiusFrom: 0.50234
-    _radiusTo: 0.493528
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -101.689
-    _angleEnd: -95.9061
-    _radiusFrom: 0.592284
-    _radiusTo: 0.583095
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -92.9609
-    _angleEnd: -87.0391
-    _radiusFrom: 0.580775
-    _radiusTo: 0.580775
-  - _layer: 1
-    _kind: 2
-    _tone: 0
-    _angle: -84.0939
-    _angleEnd: -78.3106
-    _radiusFrom: 0.583095
-    _radiusTo: 0.592284
+    _angleEnd: -90
+    _radiusFrom: 0.13
+    _radiusTo: 0.22
   _whiteColor: {r: 0.96, g: 0.94, b: 0.9, a: 1}
   _blackColor: {r: 0.06, g: 0.05, b: 0.07, a: 1}
   _backdropColor: {r: 0, g: 0, b: 0, a: 1}
