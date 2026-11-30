@@ -2782,7 +2782,7 @@ MonoBehaviour:
   _currentNpc: {fileID: 0}
   _fieldText: 
   _showingText: 0
-  _startInEncounter: 0
+  _startInEncounter: 1
   _fieldCamSize: 4.5
   _followAmount: 0.25
   _eyeCamSize: 5.8
@@ -3023,7 +3023,7 @@ MonoBehaviour:
   _nodeHistory: []
   _message: "\uC5B4\uAE68\uC5D0\uC11C \uD798\uC774 \uC870\uAE08 \uBE60\uC84C\uB2E4."
   _inAbyss: 0
-  _clueTalkOnly: 0
+  _clueTalkOnly: 1
   _clueDrift: {fileID: 795617027}
   _returnText: "\uB2E4\uB978 \uC774\uC57C\uAE30\uB97C \uD574\uBCFC\uAE4C\uC694?"
   _returnMessage: "\uD654\uC81C\uB97C \uB3CC\uB838\uB2E4."
@@ -5733,7 +5733,7 @@ MonoBehaviour:
   _gateFlags:
   - eunjae_gate_1
   - eunjae_gate_2
-  _boomMaze: {fileID: 0}
+  _boomMaze: {fileID: 11400000, guid: a961005d5f6cdfa4f86fa5cf1a5033d4, type: 2}
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
