@@ -798,7 +798,8 @@ namespace EyeMaze
             // 파편을 읽은 뒤의 벽 변화 연출을 진행한다.
             if (_respawnEffectT >= 0f) TickRespawnEffect(dt);
             // 부담감을 없애며 들여다보는 동안 부담감을 채우던 것을 지움
-            if (_mode == Mode.Gaze && !_inAbyss && !_reading)
+            // 성도 퍼즐이 열려 있는 동안에도 깜빡임 시간을 세지 않음
+            if (_mode == Mode.Gaze && !_inAbyss && !_reading && !IsPuzzleOpen)
             {
                 // 벽 변화 연출 중에는 깜빡임 시간을 세지 않는다.
                 // 파편 글처럼 이동을 막는 글이 떠 있는 동안은 깜빡임 시간을 세지 않고, 파편 글이 다 닫히면 처음부터 셈

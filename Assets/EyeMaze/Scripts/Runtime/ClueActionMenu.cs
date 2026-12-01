@@ -176,7 +176,8 @@ namespace EyeMaze
             if (flag == null) return;
             // 열쇠가 자물쇠로 날아가는 동안에는 그 열쇠가 소비되기 전이라 조합을 막음
             // 심연으로 빨려 들어가는 동안에도 조합을 막음
-            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending || _director.IsAbyssPulling)
+            // 성도 퍼즐이 열려 있는 동안에도 조합을 막음
+            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending || _director.IsAbyssPulling || _director.IsPuzzleOpen)
             {
                 _director.Message = Strings.Get("msg.combine_not_now");
                 return;

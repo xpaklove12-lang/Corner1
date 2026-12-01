@@ -73,6 +73,8 @@ namespace EyeMaze
         private float _radius;
         private float _speedScale = 1f;
         private float _savedTimeScale = 1f;
+        // 조합 화면을 연 때의 디렉터 다시 시작 횟수. 바뀌면 상담을 처음부터 다시 한 것이다.
+        private int _resetCount;
         private float _orbitTime;
         private float _shake;
         private float _squashNow;
@@ -89,6 +91,12 @@ namespace EyeMaze
         void Update()
         {
             if (!Application.isPlaying || _phase == Phase.Idle) return;
+            // 상담을 처음부터 다시 하면 조합 화면을 닫고 게임 시간을 되돌림
+            if (_director.ResetCount != _resetCount)
+            {
+                End(false);
+                return;
+            }
             Keyboard kb = Keyboard.current;
             if (_phase == Phase.Select && kb != null && kb.escapeKey.wasPressedThisFrame)
             {
@@ -96,8 +104,9 @@ namespace EyeMaze
                 return;
             }
             if (_phase != Phase.Orbit && _phase != Phase.Merge && _phase != Phase.Split) return;
-            if (_phase == Phase.Orbit) TickHesitate(Time.unscaledDeltaTime);
-            _angle += _orbitDegreesPerSecond * _speedScale * Time.unscaledDeltaTime;
+            // 대화 기록 창이 열려 있으면 조합 연출 시간을 멈춤
+            if (_phase == Phase.Orbit) TickHesitate(FrameTime());
+            _angle += _orbitDegreesPerSecond * _speedScale * FrameTime();
             // 맞물리게 돌리는 각도를 두 조각에 반대로 줌
             PlaceOnOrbit(_keyA, _angle + 180f, _radius, -_fitTurn);
             PlaceOnOrbit(_keyB, _angle, _radius, _fitTurn);
@@ -126,6 +135,8 @@ namespace EyeMaze
             _first = flag;
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
+            // 다시 시작을 알아채도록 지금 횟수를 기억함
+            _resetCount = _director.ResetCount;
             gameObject.SetActive(true);
             _director.BeginCombine(flag);
             _director.CombineFinished += OnCombineFinished;
@@ -181,7 +192,7 @@ namespace EyeMaze
             float fromScale = rt.localScale.x;
             Quaternion fromRot = rt.localRotation;
             Quaternion toRot = Quaternion.Euler(0f, 0f, rotation);
-            for (float t = 0f; t < _flySeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _flySeconds; t += FrameTime())
             {
                 float k = Mathf.SmoothStep(0f, 1f, t / _flySeconds);
                 rt.position = Vector3.Lerp(from, target, k);
@@ -215,7 +226,8 @@ namespace EyeMaze
             yield return Fly(_keyB, CenterWorld(Vector2.right * _orbitRadius), 180f);
             _phase = Phase.Orbit;
             if (talk) yield break;
-            yield return new WaitForSecondsRealtime(_noMatchSeconds);
+            // 대화 기록 창이 열려 있으면 기다리는 시간도 멈춤
+            for (float t = 0f; t < _noMatchSeconds; t += FrameTime()) yield return null;
             yield return Split();
         }
 
@@ -239,7 +251,7 @@ namespace EyeMaze
             float from = _radius;
             float contact = ContactRadius();
             float fromSpeed = _speedScale;
-            for (float t = 0f; t < _rushSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _rushSeconds; t += FrameTime())
             {
                 float k = t / _rushSeconds;
                 // 점점 빨라지며 달려든다.
@@ -265,7 +277,7 @@ namespace EyeMaze
             // 두 조각 크기의 합이 온전한 구슬보다 작으면 빈자리 절반씩 서로 반대로 돌려 한쪽 면이 맞물리게 함
             float portionSum = (_keyA.Broken ? _keyA.Portion : 1f) + (_keyB.Broken ? _keyB.Portion : 1f);
             float fitHalf = Mathf.Max(0f, 90f * (1f - portionSum));
-            for (float t = 0f; t < _mergeSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _mergeSeconds; t += FrameTime())
             {
                 float k = t / _mergeSeconds;
                 _speedScale = Mathf.Lerp(5f, 12f, k);
@@ -294,7 +306,7 @@ namespace EyeMaze
             RectTransform rt = _keyA.rectTransform;
             rt.position = CenterWorld(Vector2.zero);
             rt.localRotation = Quaternion.identity;
-            for (float t = 0f; t < _resultSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _resultSeconds; t += FrameTime())
             {
                 float k = Mathf.Clamp01(t / (_resultSeconds * 0.5f));
                 // 합쳐진 구슬이 흰 빛에서 제 색으로 돌아오며 한 번 크게 부풀었다가 제 크기로 돌아온다.
@@ -318,7 +330,7 @@ namespace EyeMaze
             yield return Rush();
             // 맞닿은 순간 멈추고 크게 눌리며 떤다.
             _speedScale = 0f;
-            for (float t = 0f; t < _impactSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _impactSeconds; t += FrameTime())
             {
                 float k = t / _impactSeconds;
                 _squashNow = Mathf.Lerp(_squash, _squash * 0.5f, k);
@@ -329,7 +341,7 @@ namespace EyeMaze
             }
             float contact = _radius;
             float to = _orbitRadius * _bounceScale;
-            for (float t = 0f; t < _splitSeconds; t += Time.unscaledDeltaTime)
+            for (float t = 0f; t < _splitSeconds; t += FrameTime())
             {
                 float k = t / _splitSeconds;
                 float ease = 1f - Mathf.Pow(1f - k, 3f);
@@ -376,6 +388,15 @@ namespace EyeMaze
             Vector3 scale = new Vector3(size * (1f - _squashNow), size * (1f + _squashNow), 1f);
             _keyA.rectTransform.localScale = scale;
             _keyB.rectTransform.localScale = scale;
+        }
+
+        /// <summary>
+        /// 조합 연출에 쓰는 이번 프레임 시간을 돌려준다. 대화 기록 창이 열려 있으면 0을 돌려줘 연출을 멈춘다.
+        /// Time.unscaledDeltaTime과 DialogueLog.IsOpen을 사용하며, 이번 프레임 시간(초)을 반환한다.
+        /// </summary>
+        private static float FrameTime()
+        {
+            return DialogueLog.IsOpen ? 0f : Time.unscaledDeltaTime;
         }
 
         /// <summary>
