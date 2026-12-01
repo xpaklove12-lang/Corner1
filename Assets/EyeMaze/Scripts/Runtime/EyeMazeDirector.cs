@@ -23,7 +23,8 @@ namespace EyeMaze
         public enum Mode { Talk, Gaze, Ending }
 
         /// <summary>단서 칸의 열쇠를 사용했을 때의 결과</summary>
-        public enum KeyUseResult { NoLock, Wrong, Right }
+        // 깜빡임이나 미로 변화 중이라 열쇠를 쓰지 못하는 결과 추가
+        public enum KeyUseResult { NoLock, Wrong, Right, Busy }
 
         // 칸 단위 이동의 한 걸음 방향
         private enum GridStep { None, In, Out, Ccw, Cw }
@@ -43,8 +44,7 @@ namespace EyeMaze
         // 부담감을 없애며 잠긴 문 반복(gate_push)과 부담감(burden) 계기를 지움
         /// <summary>파편을 주웠을 때의 계기. 뒤에 파편 플래그가 붙는다</summary>
         private const string TRIGGER_PICKUP = "pickup:";
-        /// <summary>새 층에 처음 들어섰을 때의 계기. 뒤에 층 번호가 붙는다</summary>
-        private const string TRIGGER_LAYER = "layer:";
+        // 층에 들어서도 멈추지 않게 하며 층 진입(layer) 계기를 지움
         /// <summary>잠긴 문에 막힌 것을 기다리는 줄에 넣을 때 쓰는 내부 표시. 꺼낼 때 gate나 gate_wait로 바뀐다</summary>
         private const string PENDING_APPROACH = "approach:";
         /// <summary>두 열쇠를 조합할 때의 계기. 뒤에 두 단서 플래그를 +로 이어 붙인다(순서 상관없음)</summary>
@@ -153,6 +153,41 @@ namespace EyeMaze
         [Tooltip("눈을 뜬 직후 이동 입력을 받지 않는 시간(초)")]
         [SerializeField] private float _blinkRecoverSeconds = 0.2f;
 
+        // 문을 연 뒤 눈이 경련하다 감기며 미로가 바뀌는 장면 설정 추가
+        [Header("문을 연 뒤")]
+        [Tooltip("문 앞 대화가 끝난 뒤 눈이 경련하는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _doorConvulseSeconds = 0.7f;
+        [Tooltip("경련 중 눈꺼풀이 내려오는 최대 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _doorTwitchLid = 0.45f;
+        [Tooltip("경련 중 눈꺼풀과 떨림이 1초에 바뀌는 횟수")]
+        [SerializeField, Min(1f)] private float _doorTwitchRate = 14f;
+        [Tooltip("경련 중 화면이 떨리는 최대 거리(UI 단위)")]
+        [SerializeField, Min(0f)] private float _doorShakePixels = 3f;
+        [Tooltip("경련 중 떨릴 화면. 미로와 눈을 그리는 도트 화면 RawImage를 넣는다")]
+        [SerializeField] private RectTransform _doorShakeTarget;
+        [Tooltip("경련 뒤 눈을 꾹 감고, 감긴 순간 벽을 새로 만들어 뜰 때 동공 파문으로 바꾸는 깜빡임 설정")]
+        [SerializeField] private BlinkTurnPreset _doorChangePreset = new BlinkTurnPreset("문 연 뒤 동공 파문", 0.25f, 0.08f, 0.55f, 1f, 0f, BlinkLayerOrder.Together, false, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), BlinkChangeKind.PupilRipple);
+        [NonSerialized] private float _doorConvulseT = -1f;
+        [NonSerialized] private int _doorTwitchStep;
+        [NonSerialized] private Vector2 _doorShakeHome;
+        [NonSerialized] private bool _doorBarkPending;
+        [NonSerialized] private int _doorGateRing = -1;
+        [NonSerialized] private int _doorGateSector = -1;
+        [NonSerialized] private float _blinkCloseFrom;
+        [NonSerialized] private readonly System.Random _doorRandom = new System.Random();
+
+        // 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면 설정 추가
+        [Header("심연으로 빨려 들어가기")]
+        [Tooltip("시선이 동공 한가운데로 빨려 들어가는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _abyssPullSeconds = 1.4f;
+        [Tooltip("빨려 들어가는 동안 시선이 동공 쪽으로 늘어나는 최대 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _abyssPullStretch = 0.8f;
+        [NonSerialized] private float _abyssPullT = -1f;
+        [NonSerialized] private Vector2 _abyssPullDir;
+        [NonSerialized] private float _abyssStartRadius;
+        [NonSerialized] private float _abyssStartAngle;
+        [NonSerialized] private bool _fragmentTextShowing;
+
         [Header("파편 읽은 뒤")]
         [Tooltip("파편을 다 읽고 나면 지금 층을 뺀 나머지 층의 벽을 무작위로 다시 만든다 (멈춰 있는 동안 길을 외우지 못하게)")]
         [SerializeField, FormerlySerializedAs("respawnMazeAfterReading")] private bool _respawnMazeAfterReading = true;
@@ -246,7 +281,7 @@ namespace EyeMaze
         [NonSerialized] private float _glitchBaseFocus = 1f;
         [NonSerialized] private float _glitchSampleT;
         [NonSerialized] private float _glitchNoise;
-        [NonSerialized] private int _lastLayer = -1;
+        // 층 진입 알림을 없애며 마지막 층 기록을 지움
         [NonSerialized] private int _heartIndex;
         [NonSerialized] private List<string> _endingLines;
         [NonSerialized] private readonly HashSet<string> _usedOptions = new HashSet<string>();
@@ -357,7 +392,10 @@ namespace EyeMaze
         /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. 테스트 씬에서 쓴다.</summary>
         public bool BlinkPaused { get; set; }
         /// <summary>눈을 깜빡이는 중이거나 뜬 직후라 움직일 수 없는지</summary>
-        public bool IsBlinking => _blinkPhase >= 0f || _blinkRecoverT > 0f;
+        // 문을 연 뒤 눈이 경련하는 동안도 깜빡이는 중으로 침
+        public bool IsBlinking => _blinkPhase >= 0f || _blinkRecoverT > 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f;
+        /// <summary>빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 중인지</summary>
+        public bool IsAbyssPulling => _abyssPullT >= 0f;
         /// <summary>
         /// 값이 있으면 디렉터 Inspector의 칸 단위 이동 설정 대신 쓴다. 폭발 미로처럼 이동 방식을 함께 들고 다니는 쪽이 넘겨주고, 비우면 Inspector 값으로 돌아간다.
         /// </summary>
@@ -423,7 +461,9 @@ namespace EyeMaze
         public bool InAbyss => _mode == Mode.Gaze && _inAbyss;
         /// <summary>파편 요약 패널을 열 수 있는 상태인지</summary>
         public bool CanOpenRecap => Application.isPlaying && _acceptInput && _mode != Mode.Ending && !_inAbyss && !_reading
-            && !IsReadingResponse && _blinkPhase < 0f && !_wallChange.IsPlaying && !DialogueLog.BlocksInput;
+            && !IsReadingResponse && _blinkPhase < 0f && !_wallChange.IsPlaying && !DialogueLog.BlocksInput
+            // 문을 연 뒤 경련하거나 심연으로 빨려 들어가는 중에는 조사하기 창을 열지 않음
+            && _doorConvulseT < 0f && _abyssPullT < 0f;
 
         /// <summary>파편을 읽는 중이면 시선이 멈춘다.</summary>
         public bool IsReading => _mode == Mode.Gaze && _reading;
@@ -585,6 +625,10 @@ namespace EyeMaze
 
             // 감기, 완전히 감김, 뜨기 순서로 진행하고 눈꺼풀 값을 눈 그림에 전달한다.
             if (_blinkRecoverT > 0f) _blinkRecoverT -= dt;
+            // 문을 연 뒤의 경련을 진행하고, 끝나면 미로를 바꾸는 깜빡임으로 넘김
+            if (_doorConvulseT >= 0f) TickDoorConvulse(dt);
+            // 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 진행
+            if (_abyssPullT >= 0f) TickAbyssPull(dt);
             if (_blinkPhase >= 0f) AdvanceBlink(dt);
             if (_eye == null && _maze != null) _eye = _maze.GetComponentInParent<EyeVisual>();
             if (_eye != null) _eye.Closed = _blinkAmount;
@@ -606,7 +650,11 @@ namespace EyeMaze
             if (_mode == Mode.Gaze && !_inAbyss && !_reading)
             {
                 // 벽 변화 연출 중에는 깜빡임 시간을 세지 않는다.
-                if (_respawnEffectT < 0f && !BlinkPaused) TickBlink(dt);
+                // 파편 글처럼 이동을 막는 글이 떠 있는 동안은 깜빡임 시간을 세지 않고, 파편 글이 다 닫히면 처음부터 셈
+                bool textHolds = _lineQueue.Count > 0 || (MessageHoldsMaze && _message != _freeMoveBark);
+                if (_fragmentTextShowing && !textHolds) { _fragmentTextShowing = false; _blinkElapsed = 0f; }
+                // 문 여는 장면과 문을 연 뒤의 경련, 심연으로 빨려 들어가는 중에도 깜빡임 시간을 세지 않음
+                if (_respawnEffectT < 0f && !BlinkPaused && !_keyTalkPending && _doorConvulseT < 0f && _abyssPullT < 0f && !textHolds) TickBlink(dt);
             }
             if (_reading) _readT += dt;
 
@@ -724,7 +772,6 @@ namespace EyeMaze
             _gridStepT = -1f;
             _gridLandT = -1f;
             if (_cursor != null) { _cursor.Visible = true; _cursor.Stretch = Vector2.zero; }
-            _lastLayer = _maze != null && _cursor != null ? _maze.LayerOfRing(_cursor.Ring) : -1;
         }
 
         /// <summary>
@@ -787,7 +834,8 @@ namespace EyeMaze
         {
             // 깜빡임 중과 뜬 직후에는 이동 입력을 받지 않음
             // 파편을 읽은 뒤의 벽 변화 연출 중에도 이동 입력을 받지 않는다.
-            if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f) { _velocity = Vector2.zero; return; }
+            // 문을 연 뒤 경련하는 동안에도 움직이지 않게 함
+            if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f) { _velocity = Vector2.zero; return; }
             // 대화 칸에 글이 떠 있는 동안에는 움직이지 않는다.
             // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
             if (MessageHoldsMaze && _message != _freeMoveBark) { _velocity = Vector2.zero; return; }
@@ -1281,7 +1329,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 들여다보는 중의 시선을 벽 판정 없이 미로 기준 좌표로 옮기고, 걸음과 밀려남을 멈춘다. flash가 켜져 있으면 시선을 번쩍인다.
-        /// mazeLocal, flash를 사용하며, 시선 위치, _velocity, 걸음 상태, _lastLayer, _bumpFlash를 바꾼다. 들여다보는 중이 아니면 아무것도 하지 않는다.
+        /// mazeLocal, flash를 사용하며, 시선 위치, _velocity, 걸음 상태, _bumpFlash를 바꾼다. 들여다보는 중이 아니면 아무것도 하지 않는다.
         /// </summary>
         public void WarpGazeTo(Vector2 mazeLocal, bool flash)
         {
@@ -1292,7 +1340,6 @@ namespace EyeMaze
             _gridLandT = -1f;
             _cursor.Stretch = Vector2.zero;
             SetCursorLocal(mazeLocal);
-            _lastLayer = _maze.LayerOfRing(_cursor.Ring);
             if (!flash) return;
             _bumpFlash = 1f;
             StartGlitch();
@@ -1300,7 +1347,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 들여다보는 중의 시선을 벽 판정 없이 칸 한가운데로 옮기고, 속도와 밀려남을 멈춘 뒤 시선을 번쩍인다.
-        /// ring, sector(미로 기준)를 사용하며, 시선 위치, _velocity, _lastLayer, _bumpFlash를 바꾼다. 들여다보는 중이 아니면 아무것도 하지 않는다.
+        /// ring, sector(미로 기준)를 사용하며, 시선 위치, _velocity, _bumpFlash를 바꾼다. 들여다보는 중이 아니면 아무것도 하지 않는다.
         /// </summary>
         public void WarpGaze(int ring, int sector)
         {
@@ -1311,7 +1358,6 @@ namespace EyeMaze
             _gridLandT = -1f;
             _cursor.Stretch = Vector2.zero;
             _cursor.SnapTo(ring, sector);
-            _lastLayer = _maze.LayerOfRing(_cursor.Ring);
             _bumpFlash = 1f;
             StartGlitch();
         }
@@ -1469,6 +1515,8 @@ namespace EyeMaze
             _activePreset = _blinkPresets[Mathf.Clamp(_blinkPresetIndex, 0, _blinkPresets.Length - 1)];
             _blinkOpenFrom = Mathf.Max(0.01f, _activePreset.CloseSeconds) + Mathf.Max(0.01f, _activePreset.HoldSeconds);
             _blinkPhase = 0f;
+            // 평소 깜빡임은 다 뜬 눈에서 감기 시작함
+            _blinkCloseFrom = 0f;
             // 밀려남과 초점 요동을 멈춘다.
             StopBump();
             _blinkTurnFrom = _mazeTurnDeg;
@@ -1874,12 +1922,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 만남을 시작할 때 안내 문구를 보여준다.
-        /// first(처음 만나는지)를 사용하며, 문구를 바꾼다.
+        /// 만남을 시작할 때 안내 문구를 보여준다. Play 중 대화 상태면 시작 대화 없이 바로 미로 스테이지를 시작하고, 문구는 이동을 막지 않는 한마디로 띄운다.
+        /// first(처음 만나는지)와 지금 모드를 사용하며, 문구, 미로 스테이지 여부, 모드, 이동을 막지 않는 한마디를 바꾼다.
         /// </summary>
         public void ShowEncounterGuide(bool first)
         {
-            _message = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
+            string line = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
+            // 시작 대화를 빼고 만남에 들어오면 바로 눈을 들여다보게 함
+            if (!Application.isPlaying || _mode != Mode.Talk)
+            {
+                _message = line;
+                return;
+            }
+            StartMazeStage();
+            ShowBark(line, "");
+            _freeMoveBark = _message;
             // 부담감을 없애며 쉬어 주고 돌아왔을 때의 부담감 감소와 문구, 쉬어 주기 승낙을 지움
         }
 
@@ -1908,6 +1965,9 @@ namespace EyeMaze
             _blinkAmount = 0f;
             _blinkPhase = -1f;
             _blinkElapsed = 0f;
+            // 문을 연 뒤의 경련과 미로 변화 장면, 심연으로 빨려 들어가는 장면을 멈춤
+            StopDoorChange();
+            _fragmentTextShowing = false;
             // 진행 중인 화면 회전 각도를 바로 지움
             ClearBlinkVisual();
             // 진행 중인 벽 변화 연출을 바로 정리
@@ -1954,7 +2014,7 @@ namespace EyeMaze
             if (_cursor != null) _cursor.Stretch = Vector2.zero;
             // 신뢰를 없애며 동공만 초기화
             if (_person != null) _person.Dilation = 0.2f;
-            ShowEncounterGuide(true);
+            // 안내 문구가 바로 미로를 시작하므로 시선을 출발 칸으로 옮긴 뒤인 맨 끝으로 옮김
             foreach (MemoryFragment f in Fragments) f.Collected = false;
             // 무늬 벽을 다시 열고 숨은 벽을 바로 숨긴다.
             ForceDoubtCleared = false;
@@ -1965,6 +2025,7 @@ namespace EyeMaze
             ResetFlashbackFragments();
             if (_maze != null) foreach (MazeLayer l in _maze.Layers) l.Offset = 0;
             if (_cursor != null) { _cursor.SnapTo(_startRing, _startSector); _cursor.Visible = false; }
+            ShowEncounterGuide(true);
         }
 
         /// <summary>
@@ -2298,6 +2359,12 @@ namespace EyeMaze
             bool newPush = _gateIdleT >= _gatePushGap;
             _gateIdleT = 0f;
             if (!newPush) return;
+            // 빨간 문(동공 입구)은 미로에서도 새로 막힐 때 잠김 글을 이동을 막지 않는 한마디로 띄움
+            if (_mazeStage && _maze != null && gate.Ring == _maze.Rings - 1)
+            {
+                ShowBark(gate.LockedMessage, "");
+                _freeMoveBark = _message;
+            }
             // 부담감을 없애며 잠긴 문 접촉 횟수 세기와 gate_push 계기를 지움
             // 문을 여는 플래그가 있는 문이면 문 앞 대화의 계기를 기다리는 줄에 넣는다.
             if (string.IsNullOrEmpty(gate.RequiredFlag)) return;
@@ -2315,25 +2382,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선이 움직인 뒤 층이 바뀌었는지와 파편에 닿았는지 확인한다.
-        /// 시선 위치를 사용하며, 문구와 마지막 층 기록을 바꾼다.
+        /// 시선이 움직인 뒤 파편에 닿았는지 확인한다.
+        /// 시선 위치를 사용하며, CheckFragment가 바꾸는 상태를 바꾼다.
         /// </summary>
         private void OnMoved()
         {
             if (_mode != Mode.Gaze || _cursor == null) return;
-            int layer = _maze.LayerOfRing(_cursor.Ring);
-            // 사각 미로에는 층이 없으므로 고리 경계를 지나도 더 깊이 들어갔다고 알리지 않는다.
-            if (SquareGrid != null) _lastLayer = layer;
-            if (layer != _lastLayer)
-            {
-                MazeLayer l = _maze.GetLayer(layer);
-                if (layer > _lastLayer && l != null)
-                {
-                    _message = Strings.Get("msg.deeper", ("layer", l.DisplayName));
-                    QueueTrigger(TRIGGER_LAYER + layer);
-                }
-                _lastLayer = layer;
-            }
+            // 새 층에 들어설 때 띄우던 "더 깊은 곳" 문구와 층 진입 대화 계기를 지움
             CheckFragment();
         }
 
@@ -2509,6 +2564,8 @@ namespace EyeMaze
             DialogueScript.Choice choice = GateChoice(gateFlag, out _);
             bool right = choice != null && !Flags.IsOn(gateFlag) && Array.IndexOf(choice.Need, flag) >= 0 && IsAvailable(choice);
             if (!right) return KeyUseResult.Wrong;
+            // 맞는 열쇠라도 눈을 깜빡이거나 미로가 바뀌는 중이면 문 여는 장면과 겹치지 않게 쓰지 않음
+            if (_blinkPhase >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f) return KeyUseResult.Busy;
             // 열쇠는 자물쇠에 닿는 순간 문을 열며 함께 쓰므로 여기서는 맞는지만 정하고 열 문을 기억함
             _pendingKey = flag;
             _pendingGateFlag = gateFlag;
@@ -2610,6 +2667,14 @@ namespace EyeMaze
             ActiveGateQuestion = null;
             DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
             if (choice == null) return;
+            // 동공 입구(빨간 문)는 문 앞 대화와 먼지, 미로 변화 없이 심연으로 빨려 들어감
+            if (_maze != null && ring == _maze.Rings - 1)
+            {
+                _consumedClues.Add(key);
+                Flags.Set(gateFlag);
+                StartAbyssPull();
+                return;
+            }
             // 대화가 끝날 때 열던 문을, 열쇠가 닿는 순간 열쇠 차감과 함께 열고 먼지로 흩어지게 바꿈
             _consumedClues.Add(key);
             _keyGateOpened = true;
@@ -2621,6 +2686,9 @@ namespace EyeMaze
             // 선택지 조건을 문 플래그가 켜지기 전 상태로 확인하도록, 문 플래그와 먼지는 선택지를 고른 뒤로 옮김
             Flags.Set(gateFlag);
             MazeGate gate = FindKeyGate(gateFlag, ring);
+            // 문을 연 뒤 미로가 바뀌어도 이 문을 같은 자리에 두도록 고리와 칸을 기억함
+            _doorGateRing = gate != null ? gate.Ring : -1;
+            _doorGateSector = gate != null ? gate.Sector : -1;
             if (gate != null) gate.BeginDust();
             else if (_maze != null) _maze.MarkGateDissolved(ring);
         }
@@ -2674,12 +2742,126 @@ namespace EyeMaze
             // 문은 열쇠가 닿는 순간 이미 열렸으므로, 열쇠로 연 문도 대화 뒤에 열렸다고 알림
             bool keyOpened = _keyGateOpened;
             _keyGateOpened = false;
-            if (keyOpened || OpenGateCount() > openBefore)
+            // 문이 열렸으면 바로 알리지 않고 눈이 경련하다 감기며 미로가 바뀐 뒤에 알림
+            if (keyOpened || OpenGateCount() > openBefore) StartDoorChange();
+        }
+
+        /// <summary>
+        /// 문을 연 뒤의 장면을 시작한다. 눈이 경련하는 동안 떨릴 화면의 제자리를 기억하고, 끝난 뒤 문이 열렸다고 알리도록 표시한다.
+        /// _doorShakeTarget을 사용하며, _doorConvulseT, _doorTwitchStep, _doorShakeHome, _doorBarkPending을 바꾼다.
+        /// </summary>
+        private void StartDoorChange()
+        {
+            StopBump();
+            _doorConvulseT = 0f;
+            _doorTwitchStep = -1;
+            _doorShakeHome = _doorShakeTarget.anchoredPosition;
+            _doorBarkPending = true;
+        }
+
+        /// <summary>
+        /// 눈이 경련하게 한다. 정해진 빠르기로 눈꺼풀을 잘게 반쯤 감았다 뜨게 하고 화면을 조금씩 옮긴다. 경련 시간이 끝나면 화면을 제자리로 두고 미로를 바꾸는 깜빡임을 시작한다.
+        /// dt와 경련 설정, 따로 둔 난수를 사용하며, _doorConvulseT, _blinkAmount, 떨릴 화면의 자리, 깜빡임 단계를 바꾼다.
+        /// </summary>
+        private void TickDoorConvulse(float dt)
+        {
+            _doorConvulseT += dt;
+            int twitch = Mathf.FloorToInt(_doorConvulseT * _doorTwitchRate);
+            if (twitch != _doorTwitchStep)
             {
-                ShowBark(Strings.Get("msg.gate_open"), "");
-                // 대화가 끝나면 바로 문 자리를 지나갈 수 있도록 이 한마디는 이동을 막지 않게 함
-                _freeMoveBark = _message;
+                // 미로 생성의 무작위 순서에 끼어들지 않게 장면 전용 난수를 쓴다.
+                _doorTwitchStep = twitch;
+                _blinkAmount = _doorTwitchLid * (float)_doorRandom.NextDouble();
+                float angle = (float)_doorRandom.NextDouble() * Mathf.PI * 2f;
+                Vector2 shake = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (_doorShakePixels * (float)_doorRandom.NextDouble());
+                _doorShakeTarget.anchoredPosition = _doorShakeHome + new Vector2(Mathf.Round(shake.x), Mathf.Round(shake.y));
             }
+            if (_doorConvulseT < _doorConvulseSeconds) return;
+            _doorConvulseT = -1f;
+            _doorShakeTarget.anchoredPosition = _doorShakeHome;
+            BeginDoorBlink();
+        }
+
+        /// <summary>
+        /// 경련이 끝난 눈을 지금 눈꺼풀 높이에서 꾹 감기 시작한다. 감긴 순간 시선의 층을 뺀 벽을 새로 만들고, 뜰 때 동공 파문으로 바뀌는 모습을 보인다. 미로는 돌지 않는다.
+        /// _doorChangePreset과 지금 눈꺼풀 값을 사용하며, 재생 후보, 깜빡임 단계, 감기 시작 높이, 이번 회전량을 바꾼다.
+        /// </summary>
+        private void BeginDoorBlink()
+        {
+            StopRespawnEffect();
+            _activePreset = _doorChangePreset;
+            _blinkOpenFrom = Mathf.Max(0.01f, _activePreset.CloseSeconds) + Mathf.Max(0.01f, _activePreset.HoldSeconds);
+            _blinkPhase = 0f;
+            _blinkCloseFrom = _blinkAmount;
+            _blinkTurnFrom = _mazeTurnDeg;
+            _blinkTurnDelta = 0f;
+        }
+
+        /// <summary>
+        /// 문을 연 뒤의 장면을 마친다. 문이 열렸다는 한마디를 이동을 막지 않게 띄우고, 다음 깜빡임까지의 시간을 처음부터 센다.
+        /// 입력값은 없으며, _doorBarkPending, _blinkElapsed, 대화 칸 글, _freeMoveBark를 바꾼다.
+        /// </summary>
+        private void FinishDoorChange()
+        {
+            _doorBarkPending = false;
+            _blinkElapsed = 0f;
+            // 장면이 끝나면 회복 시간 없이 바로 움직일 수 있게 함
+            _blinkRecoverT = 0f;
+            ShowBark(Strings.Get("msg.gate_open"), "");
+            // 장면이 끝나면 바로 문 자리를 지나갈 수 있도록 이 한마디는 이동을 막지 않게 한다.
+            _freeMoveBark = _message;
+        }
+
+        /// <summary>
+        /// 문을 연 뒤의 장면을 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌린다.
+        /// _doorConvulseT와 _doorShakeHome을 사용하며, _doorConvulseT, _doorBarkPending, 떨릴 화면의 자리, _blinkCloseFrom을 바꾼다.
+        /// </summary>
+        private void StopDoorChange()
+        {
+            if (_doorConvulseT >= 0f) _doorShakeTarget.anchoredPosition = _doorShakeHome;
+            _doorConvulseT = -1f;
+            _doorBarkPending = false;
+            _blinkCloseFrom = 0f;
+            _abyssPullT = -1f;
+            _cursor.Size = 1f;
+            _cursor.Stretch = Vector2.zero;
+        }
+
+        /// <summary>
+        /// 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 시작한다. 지금 시선의 자리를 출발점으로 기억한다.
+        /// _cursor의 반지름과 각도를 사용하며, _abyssPullT, 출발 반지름과 각도, 이동 속도를 바꾼다.
+        /// </summary>
+        private void StartAbyssPull()
+        {
+            StopBump();
+            _velocity = Vector2.zero;
+            _abyssPullT = 0f;
+            _abyssStartRadius = _cursor.Radius;
+            _abyssStartAngle = _cursor.Angle;
+            // 동공 한가운데를 향하는 방향으로 시선을 늘여 끌려가는 모습을 보인다.
+            Vector2 local = _cursor.transform.localPosition;
+            _abyssPullDir = local.sqrMagnitude > 1e-8f ? -local.normalized : Vector2.zero;
+        }
+
+        /// <summary>
+        /// 시선을 동공 한가운데로 곧게 끌어당긴다. 끌려가는 쪽으로 늘어나며 점점 작아지고, 처음엔 느리고 점점 빨라지며, 다 빨려 들어가면 엔딩을 시작한다.
+        /// dt와 _abyssPullSeconds, _abyssPullStretch, 출발 반지름과 각도, 끌려가는 방향을 사용하며, _abyssPullT와 시선의 반지름, 각도, 늘이기, 크기, 모드를 바꾼다.
+        /// </summary>
+        private void TickAbyssPull(float dt)
+        {
+            _abyssPullT += dt;
+            float t = Mathf.Clamp01(_abyssPullT / _abyssPullSeconds);
+            // 가속은 약하게 두어 처음엔 천천히 끌리다 빨라지게 한다.
+            float pull = 1f - Mathf.Cos(t * Mathf.PI * 0.5f);
+            _cursor.Radius = Mathf.Lerp(_abyssStartRadius, 0f, pull);
+            _cursor.Angle = _abyssStartAngle;
+            _cursor.Stretch = _abyssPullDir * (_abyssPullStretch * Mathf.Sin(t * Mathf.PI * 0.5f));
+            _cursor.Size = 1f - pull;
+            if (t < 1f) return;
+            _abyssPullT = -1f;
+            _cursor.Size = 1f;
+            _cursor.Stretch = Vector2.zero;
+            TouchCore();
         }
 
         /// <summary>
@@ -2745,7 +2927,8 @@ namespace EyeMaze
         {
             // 대화 칸에 글이 떠 있는 동안에는 그 글이 끝날 때까지 기다린다.
             // 회상 방을 없애며 회상 재생 중 조건을 지우고, 열쇠가 자물쇠로 날아가는 동안에도 기다리게 함
-            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || _keyTalkPending || MessageHoldsMaze || IsCombining) return;
+            // 문을 연 뒤 경련하는 동안에도 대화 계기를 띄우지 않고 기다림
+            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f || _keyTalkPending || MessageHoldsMaze || IsCombining) return;
             string key = _pendingTriggers[0];
             _pendingTriggers.RemoveAt(0);
             if (key.StartsWith(PENDING_APPROACH))
@@ -2843,6 +3026,8 @@ namespace EyeMaze
             // 대화 칸에 두 줄 안으로 들어가도록 문장 끝과 줄바꿈마다 나눈다.
             foreach (string line in Regex.Split(text.Replace("\\n", "\n").Trim(), @"(?<=[.!?…])\s+|\n+"))
                 if (line.Trim().Length > 0) _lineQueue.Enqueue(line.Trim());
+            // 파편 글이 다 닫히면 깜빡임 시간을 처음부터 세도록 표시함
+            _fragmentTextShowing = _lineQueue.Count > 0;
             ShowNextLine();
         }
 
@@ -2931,7 +3116,8 @@ namespace EyeMaze
             if (_blinkTurning) ApplyBlinkVisual(next - openFrom - startDelay, turn, delay);
             if (_wallChange.IsPlaying) _wallChange.Tick(next - openFrom);
 
-            if (next < close) _blinkAmount = Mathf.SmoothStep(0f, 1f, next / close);
+            // 경련으로 반쯤 내려온 눈꺼풀에서도 이어서 감기도록 시작 높이를 둠
+            if (next < close) _blinkAmount = Mathf.Lerp(_blinkCloseFrom, 1f, Mathf.SmoothStep(0f, 1f, next / close));
             else if (next <= openFrom) _blinkAmount = 1f;
             else _blinkAmount = 1f - Mathf.SmoothStep(0f, 1f, (next - openFrom) / open);
 
@@ -2944,17 +3130,21 @@ namespace EyeMaze
             _blinkAmount = 0f;
             ClearBlinkVisual();
             _wallChange.Finish();
+            // 문을 연 뒤의 미로 변화가 끝나면 문이 열렸다고 알리고 깜빡임 시간을 처음부터 셈
+            if (_doorBarkPending) FinishDoorChange();
         }
 
         /// <summary>
         /// 눈이 완전히 감긴 순간 시선이 있는 층을 뺀 층의 벽과 문을 새로 만들고 벽 변화 연출을 준비한다.
-        /// 시선의 층을 사용하며, 미로의 벽과 _wallChange의 연출 상태를 바꾼다.
+        /// 시선의 층과, 문을 연 뒤라면 방금 연 문의 고리와 칸을 사용하며, 미로의 벽과 _wallChange의 연출 상태를 바꾼다.
         /// </summary>
         private void CommitBlinkWallChange()
         {
             int keepLayer = _maze.LayerOfRing(_cursor.Ring);
             _wallChange.Capture(_maze, keepLayer);
-            _maze.Generate(UnityEngine.Random.Range(1, 999999), keepLayer);
+            // 문을 연 뒤의 미로 변화에서는 방금 연 문을 같은 자리에 둠
+            int gateRing = _doorBarkPending ? _doorGateRing : -1;
+            _maze.Generate(UnityEngine.Random.Range(1, 999999), keepLayer, gateRing, _doorGateSector);
             _wallChange.Begin();
         }
 

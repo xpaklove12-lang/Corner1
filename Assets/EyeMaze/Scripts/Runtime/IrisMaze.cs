@@ -37,6 +37,11 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("seed")] private int _seed = 7;
         [Tooltip("막다른 길을 줄이기 위해 추가로 뚫는 벽 비율")]
         [SerializeField, FormerlySerializedAs("loopChance"), Range(0f, 0.4f)] private float _loopChance = 0.08f;
+        // 심연으로 가는 동공 입구를 빨간 문으로 그리는 색 추가
+        [Tooltip("심연으로 가는 동공 입구(마지막 문)의 잠긴 색")]
+        [SerializeField] private Color _abyssGateColor = new Color(0.975f, 0.335f, 0.335f, 1f);
+        [Tooltip("심연으로 가는 동공 입구의 잠긴 굵기 배율. 1이 다른 문과 같은 굵기")]
+        [SerializeField, Range(0.3f, 1f)] private float _abyssGateWidthScale = 0.8f;
         // 동공 입구를 문 플래그로 열게 하며 동공 입구의 동공 크기 조건을 지움
 
         [Header("상처 무늬")]
@@ -383,8 +388,10 @@ namespace EyeMaze
         /// <summary>
         /// 층마다 벽을 새로 만든다. 기억 조각과 층 설정은 그대로 둔다.
         /// newSeed를 사용하며, keepLayer(0 이상)를 주면 그 층의 벽은 그대로 두고 나머지 층만 새로 만든다.
+        /// keepGateRing(0 이상)을 주면 그 고리에 생기는 문은 무작위 대신 keepGateSector 칸에 둔다.
         /// </summary>
-        public void Generate(int newSeed, int keepLayer = -1)
+        // 방금 연 문을 같은 자리에 두도록 문 고리와 칸을 받는 매개변수 추가
+        public void Generate(int newSeed, int keepLayer = -1, int keepGateRing = -1, int keepGateSector = -1)
         {
             _seed = newSeed;
             foreach (MazeLayer layer in Layers)
@@ -464,6 +471,8 @@ namespace EyeMaze
                 {
                     int rb = r0 - 1;
                     int gs = rng.Next(sectorCount);
+                    // 정해 준 문 고리면 무작위 순서는 그대로 두고 문 칸만 정해 준 칸으로 둠
+                    if (rb == keepGateRing) gs = keepGateSector;
                     for (int s = 0; s < sectorCount; s++)
                     {
                         MazeWall w = MakeWall(container, MazeWall.Kind.Arc, rb, s);
@@ -482,6 +491,8 @@ namespace EyeMaze
                 if (r1 == _rings - 1)
                 {
                     int ps = rng.Next(sectorCount);
+                    // 정해 준 문 고리면 동공 입구 칸도 정해 준 칸으로 둠
+                    if (r1 == keepGateRing) ps = keepGateSector;
                     for (int s = 0; s < sectorCount; s++)
                     {
                         MazeWall w = MakeWall(container, MazeWall.Kind.Arc, r1, s);
@@ -489,8 +500,11 @@ namespace EyeMaze
                     }
                     // 동공 입구도 동공 크기 대신 문 플래그 목록의 마지막 칸(층 문 수 번째 칸)으로 열게 함
                     string pupilFlag = GateFlagAt(LayerCount - 1, "동공 입구");
-                    MakeGate(container, r1, ps, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
+                    // 동공 입구는 심연으로 가는 빨간 문으로 그림
+                    MazeGate pupilGate = MakeGate(container, r1, ps, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
                         "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
+                    pupilGate.SetLockedColor(_abyssGateColor);
+                    pupilGate.SetLockedWidthScale(_abyssGateWidthScale);
                 }
 
                 EyeHooks.Created(container.gameObject);

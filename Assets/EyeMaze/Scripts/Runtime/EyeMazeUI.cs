@@ -70,12 +70,20 @@ namespace EyeMaze
         [SerializeField] private SidePanel _memoryPanel;
         [Tooltip("새 파편을 얻은 뒤 파편 목록 칸이 잠깐 나와 있는 시간(초). 회상이나 파편 글 읽기가 끝난 뒤부터 센다")]
         [SerializeField] private float _peekSeconds = 2.5f;
+        // 열쇠 줄이 많을 때 단서 칸을 아래로 늘리는 옵션과 여백 추가
+        [Tooltip("켜면 열쇠 줄이 칸 아래로 넘칠 때 단서 칸을 마지막 줄 아래까지 늘린다. 줄이 적으면 씬에 저장된 높이로 둔다")]
+        [SerializeField] private bool _fitMemoryPanel;
+        [Tooltip("단서 칸을 늘릴 때 마지막 열쇠 줄 아래에 남기는 여백(캔버스 단위)")]
+        [SerializeField] private float _memoryPanelBottomPadding = 26f;
 
         [NonSerialized] private readonly List<string> _rowClues = new List<string>();
         // 새 파편으로 목록을 잠깐 꺼낼 차례를 기다리는지, 잠깐 꺼내 둔 중인지, 남은 시간
         [NonSerialized] private bool _peekPending;
         [NonSerialized] private bool _peeking;
         [NonSerialized] private float _peekT;
+        // 단서 칸의 씬에 저장된 높이와 줄 모서리를 재는 배열 추가
+        [NonSerialized] private float _memoryPanelMinHeight;
+        [NonSerialized] private readonly Vector3[] _rowCorners = new Vector3[4];
 
         // 깜빡임 전체 화면 페이드 필드 제거
 
@@ -88,6 +96,8 @@ namespace EyeMaze
                 int row = i;
                 _memoryRows[i].onClick.AddListener(() => OpenClueActions(row));
             }
+            // 단서 칸을 늘렸다 줄일 때 돌아올 씬 저장 높이를 기억함
+            _memoryPanelMinHeight = _memoryPanel.Panel.rect.height;
         }
 
         // 파편 획득과 연출 정리 이벤트 구독
@@ -212,7 +222,8 @@ namespace EyeMaze
                 return;
             }
             // 문 여는 장면이 나오는 동안에는 단서 칸을 넣어 두고 Tab을 받지 않음
-            if (d.KeyTalkPending)
+            // 심연으로 빨려 들어가는 동안에도 단서 칸을 넣어 두고 Tab을 받지 않음
+            if (d.KeyTalkPending || d.IsAbyssPulling)
             {
                 if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
                 return;
@@ -314,6 +325,26 @@ namespace EyeMaze
                 if (picked) keyColor.a *= _pickedRowColor.a;
                 UpdateRowKey(_memoryRowKeys[i], flag, keyColor, fresh ? progress : 1f);
             }
+            // 열쇠 줄이 칸 아래로 넘치면 칸을 늘림
+            if (_fitMemoryPanel && Application.isPlaying) FitMemoryPanel(_rowClues.Count);
+        }
+
+        /// <summary>
+        /// 보이는 마지막 열쇠 줄이 단서 칸 안에 들어오도록 칸 높이를 아래로 늘린다. 줄이 적으면 씬에 저장된 높이로 되돌린다.
+        /// shownRows(보이는 줄 수), _memoryPanelMinHeight, _memoryPanelBottomPadding을 사용하며, 단서 칸의 높이를 바꾼다.
+        /// </summary>
+        private void FitMemoryPanel(int shownRows)
+        {
+            RectTransform panel = _memoryPanel.Panel;
+            float height = _memoryPanelMinHeight;
+            if (shownRows > 0)
+            {
+                ((RectTransform)_memoryRows[shownRows - 1].transform).GetWorldCorners(_rowCorners);
+                // 칸 위끝에서 마지막 줄 아래끝까지의 거리를 칸 안 좌표로 잰다.
+                float rowBottom = panel.rect.yMax - panel.InverseTransformPoint(_rowCorners[0]).y;
+                height = Mathf.Max(height, rowBottom + _memoryPanelBottomPadding);
+            }
+            if (!Mathf.Approximately(panel.rect.height, height)) panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
         }
 
         /// <summary>

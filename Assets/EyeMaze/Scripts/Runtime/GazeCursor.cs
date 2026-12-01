@@ -29,6 +29,8 @@ namespace EyeMaze
         // 깜빡임 회전 때 화면에만 더하는 각도 추가
         [NonSerialized] private float _blinkVisualDeg;
         [NonSerialized] private Vector2 _stretch;
+        // 심연으로 빨려 들어갈 때 점을 줄이는 크기 배율 추가
+        [NonSerialized] private float _size = 1f;
         private IrisMaze _maze;
 
         public float Radius { get => _radius; set => _radius = value; }
@@ -41,6 +43,8 @@ namespace EyeMaze
         /// 시선 점을 늘이는 방향(미로 기준)과 세기(길이 0~1). 그 방향으로 길어지고 수직으로 가늘어진다. 0이면 둥근 점이다. 그림에만 쓴다.
         /// </summary>
         public Vector2 Stretch { get => _stretch; set => _stretch = value; }
+        /// <summary>시선 점 크기 배율(1이 기본)</summary>
+        public float Size { get => _size; set => _size = value; }
 
         /// <summary>현재 고리 (0 = 가장 바깥)</summary>
         public int Ring => Maze != null ? Maze.RingAt(_radius) : 0;
@@ -78,10 +82,11 @@ namespace EyeMaze
             }
             Apply();
 
-            int key = HashCode.Combine(_visible, _color, Maze.RingWidth, _stretch);
+            // 크기 배율이 바뀌어도 다시 그리도록 함
+            int key = HashCode.Combine(_visible, _color, Maze.RingWidth, _stretch, _size);
             if (_line == null || key == _drawnKey) return;
             _drawnKey = key;
-            DrawDot(Maze.RingWidth * 0.5f);
+            DrawDot(Maze.RingWidth * 0.5f * _size);
             Shapes.SetColor(_line, _color);
             _line.sortingOrder = 12;
             _line.enabled = _visible;

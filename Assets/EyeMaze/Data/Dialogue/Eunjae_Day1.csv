@@ -19,13 +19,13 @@ dialogue,Eunjae,window,창밖을 향해 돌아간 고개. 흐르는 적막을 �
 dialogue,Eunjae,window,,억지로 말씀하려고 하지 않으셔도 돼요. 오늘은 잠시 쉬다 가셔요.,움츠러 들었던 어깨가 조금은 풀린 듯한 건 기분 탓일까.,,,1,0,@maze,,,,,,시작 대화를 끝내고 미로 스테이지로,,,,,,,,
 dialogue,Eunjae,piano,은재의 손가락이 무릎 위에서 같은 마디를 되풀이한다.,쇼팽 녹턴 20번. 손가락은… 아직 그 곡을 기억하고 있나 봐요.,손가락이 멈췄다. 놀란 표정. 처음으로 은재가 나를 똑바로 보았다.,eunjae_key_nocturne,eunjae_gate_1,1,0.15,,,,,,,맞는 열쇠를 끼운 뒤 자동으로 이어지는 첫 문 앞 대화,,,,,,,anxious,gate:eunjae_gate_1
 dialogue,Eunjae,piano_question,은재는 왜 쉬지 않고 무릎을 두드리고 있을까?,,,,,,,,,,,,,,,,,,,,,gate_question:eunjae_gate_1
-dialogue,Eunjae,phone,은재가 탁자 위 휴대폰을 만지작거린다. 화면은 여전히 아래를 향해 있다.,휴대폰은 잠깐 넣어 둘까요?,은재의 표정이 굳는 것이 보인다. 휴대폰을 더 꽉 쥐었다.,,,-1,0,,,,,,,1층에 처음 들어섰을 때,,,,,,,,layer:1
-dialogue,Eunjae,phone,,그 악보… 은재 씨 연주를 정말 기다린 사람이 있었나 봐요.,눈이 흔들린다. 손가락이 그 곡의 첫 음을 짚었다.,clue_sheet_music,,1,0.1,,,,,,,,,,,,,,sad,
 dialogue,Eunjae,phone_flipped,은재가 휴대폰을 쥔 손에 힘을 준다. 화면은 여전히 아래를 향해 있다.,"뒤집어 두신 건, 보고 싶지 않은 게 있어서겠죠. 아니면... 너무 보고 싶어서일 수도 있고요.","은재의 손이 떨렸다. 아주 작게, 고개를 끄덕였다.",eunjae_phone_flipped,,1,0.2,,,,,,,뒤집힌 휴대폰 파편을 읽은 뒤,,,,,,,sad,pickup:eunjae_phone_flipped
 dialogue,Eunjae,phone_flipped,,자책하지 마세요. 무대 위였잖아요. 못 받은 건 어쩔 수 없었어요.,은재가 고개를 돌렸다. '못 받은 게' 아니라는 듯이.,,,-1,0,,,,,,,단서를 다 모으고 둘째 문에 막혔을 때,,,,,,,,
 dialogue,Eunjae,phone_flipped,,그 메시지... 들어 보면 마음이 편해질 거예요. 지금 같이 들어 봐요.,"""…어떻게 알아요?""\n세 달 만의 첫마디. 무표정했던 얼굴엔 적대심이 차오른다.\n""제가 마음이 편해지고 싶은지 어떤지, 그쪽이 어떻게 아시냐구요.""",eunjae_voicemail,,-2,0,,delete,,,,,,,,,,,trust_le_m2,,
 dialogue,Eunjae,red_eyes,은재의 눈가가 붉다. 무언가 말하려다 멈춘다.,"그날 일, 다들 아는 이야기랑 은재 씨가 기억하는 게… 조금 다르죠?","순간 숨이 멎은 듯 놀란 얼굴. 어떻게 알았을까, 하는 표정이다.",eunjae_key_that_day,eunjae_gate_2,2,0.25,,,,,,,맞는 열쇠를 끼운 뒤 자동으로 이어지는 둘째 문 앞 대화,,,,,,,,gate:eunjae_gate_2
 dialogue,Eunjae,red_question,"그날, 은재에게 무슨 일이 있었던 걸까?",,,,,,,,,,,,,,,,,,,,,gate_question:eunjae_gate_2
+dialogue,Eunjae,abyss,은재의 마음 깊은 곳에 닿았다. 이 문 너머는 심연이다.,(심연으로 들어간다.),,eunjae_empty_seat,eunjae_abyss,,,,,,,,,맞는 열쇠를 끼우면 대화 없이 심연으로 빨려 들어가는 빨간 문,,,,,,,,gate:eunjae_abyss
+dialogue,Eunjae,abyss_question,이 문을 열면 심연으로 들어간다. 문을 열까?,,,,,,,,,,,,,,,,,,,,,gate_question:eunjae_abyss
 dialogue,Eunjae,combine_nocturne,"무릎 위에서 쉬지 않는 손가락, 석 달째 먼지가 쌓인 피아노. 둘을 잇는 것은?",피아노에 질려서 그만둔 것이다.,아니다. 질린 사람의 손가락은 저렇게 그 곡을 되풀이하지 않는다.,,,-1,0,,,,,,,틀린 답 (신뢰가 깎인다),,,,,,,,combine:eunjae_piano_hands+eunjae_closed_piano
 dialogue,Eunjae,combine_nocturne,,"결선에서 치려던 곡, 쇼팽 녹턴 20번.","손가락이 치던 건 결선 곡이었다. 피아노는 닫혔지만, 손은 아직 그 곡을 기억한다.",,eunjae_key_nocturne,0,0,,,,,,,맞는 답 (조합한 열쇠를 만든다),,,,,,,,
 dialogue,Eunjae,combine_nocturne,,손을 다쳐서 칠 수 없게 된 것이다.,"손가락은 멀쩡히 움직인다. 치지 못하는 게 아니라, 치지 않는 것이다.",,,-1,0,,,,,,,틀린 답 (신뢰가 깎인다),,,,,,,,

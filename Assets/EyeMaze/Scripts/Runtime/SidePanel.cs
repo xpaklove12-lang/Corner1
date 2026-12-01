@@ -29,6 +29,9 @@ namespace EyeMaze
 
         /// <summary>패널을 보이게 하라고 한 상태인지</summary>
         public bool IsShown { get; private set; }
+        // 단서 칸 높이를 줄 수에 맞출 수 있게 밀어 내는 패널을 공개함
+        /// <summary>밀어 내고 넣는 패널</summary>
+        public RectTransform Panel => _panel;
 
         void Awake()
         {

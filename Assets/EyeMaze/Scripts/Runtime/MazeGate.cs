@@ -28,6 +28,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("openColor")] private Color _openColor = new Color(0.6f, 1f, 0.7f, 0.45f);
 
         [NonSerialized] private int _drawnKey = int.MinValue;
+        // 빨간 문을 조금 얇게 그리는 잠긴 문 굵기 배율 추가
+        [NonSerialized] private float _lockedWidthScale = 1f;
         // 연출 중 문 색에 곱할 투명도 추가
         [NonSerialized] private float _visualAlpha = 1f;
         // 먼지가 흩어진 시간(음수면 흩어지는 중이 아님), 이번에 먼지를 이미 날렸는지, 먼지 파티클
@@ -40,6 +42,26 @@ namespace EyeMaze
         public int Sector => _sector;
         /// <summary>이 문을 여는 플래그. 비면 닫힌 채로 남는 문이다.</summary>
         public string RequiredFlag => _requiredFlag;
+
+        /// <summary>
+        /// 잠긴 문의 색을 바꾼다. 심연으로 가는 문처럼 다른 문과 구별할 때 쓴다.
+        /// color를 사용하며, _lockedColor를 바꾼다.
+        /// </summary>
+        // 빨간 문을 위해 잠긴 색을 바꾸는 메서드 추가
+        public void SetLockedColor(Color color)
+        {
+            _lockedColor = color;
+        }
+
+        /// <summary>
+        /// 잠긴 문의 굵기 배율을 바꾼다. 1이 다른 문과 같은 굵기다.
+        /// scale을 사용하며, _lockedWidthScale을 바꾼다.
+        /// </summary>
+        // 빨간 문 굵기를 따로 정하는 메서드 추가
+        public void SetLockedWidthScale(float scale)
+        {
+            _lockedWidthScale = scale;
+        }
         /// <summary>연출 중 문 색에 곱하는 투명도. 통과 판정에는 쓰지 않는다.</summary>
         public float VisualAlpha { get => _visualAlpha; set => _visualAlpha = value; }
         /// <summary>
@@ -115,13 +137,14 @@ namespace EyeMaze
             // 열쇠로 열어 먼지로 사라진 문은 선을 투명하게 그려 벽을 다시 만들 때의 잔상에도 남지 않게 한다.
             bool dissolved = _maze.IsGateDissolved(_ring);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
-            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved), _visualAlpha);
+            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), _visualAlpha);
             if (key == _drawnKey) return;
             _drawnKey = key;
 
             float d = _maze.SectorDeg;
             Shapes.SetArc(_line, _maze.RingInner(_ring), _sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f, 6);
-            _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f);
+            // 잠긴 문 굵기에 문마다 정한 배율을 곱함
+            _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f * _lockedWidthScale);
             Color c = open ? _openColor : _lockedColor;
             // 문 색에 표시 투명도를 곱함
             c.a *= Mathf.Lerp(0.5f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * _visualAlpha * (dissolved ? 0f : 1f);

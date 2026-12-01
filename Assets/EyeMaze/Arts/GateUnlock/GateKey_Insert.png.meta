@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: eac14420269c4cae810b1875d624e800
+guid: f0afff69523b6d24c8bd89856ef323d3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -287617852522447350
-    second: HandKey_0
+      213: -882528899896099592
+    second: GateKey_Insert_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: HandKey_0
+      name: GateKey_Insert_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 768
-        height: 384
+        width: 1536
+        height: 928
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0eb655461d220cf0800000000000000
-      internalID: -287617852522447350
+      spriteID: 8fc3da134a0a0c3f0800000000000000
+      internalID: -882528899896099592
       vertices: []
       indices: 
       edges: []

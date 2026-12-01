@@ -44,6 +44,12 @@ namespace EyeMaze
             _combineButton.onClick.AddListener(Combine);
         }
 
+        // 리셋으로 열쇠 사용이 풀렸는데 문 여는 장면이 남아 있으면 닫도록 추가
+        void Update()
+        {
+            if (_gateScene.IsOpen && !_director.KeyTalkPending) _gateScene.Close();
+        }
+
         /// <summary>
         /// 단서의 버튼 칸을 그 줄 높이에 연다. 같은 단서의 칸이 이미 열려 있으면 닫는다.
         /// flag(단서 플래그)와 row(누른 줄)를 사용하며, _target, _targetRow, 버튼 칸의 활성 상태와 높이를 바꾼다.
@@ -108,6 +114,10 @@ namespace EyeMaze
                 case EyeMazeDirector.KeyUseResult.Wrong:
                     _lockAnimator.Play(flag, color, from, false, null);
                     break;
+                // 눈을 깜빡이거나 미로가 바뀌는 중에는 열쇠를 쓰지 않고 알림
+                case EyeMazeDirector.KeyUseResult.Busy:
+                    _director.Message = Strings.Get("msg.key_not_now");
+                    break;
                 case EyeMazeDirector.KeyUseResult.Right:
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 단서 칸을 닫은 뒤 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
                     _cluePanel.SetShown(false);
@@ -141,7 +151,8 @@ namespace EyeMaze
             Close();
             if (flag == null) return;
             // 열쇠가 자물쇠로 날아가는 동안에는 그 열쇠가 소비되기 전이라 조합을 막음
-            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending)
+            // 심연으로 빨려 들어가는 동안에도 조합을 막음
+            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending || _director.IsAbyssPulling)
             {
                 _director.Message = Strings.Get("msg.combine_not_now");
                 return;
