@@ -81,7 +81,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 회상이 없는 단서(조합으로 만든 열쇠)의 요약 패널을 이름과 설명만으로 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
+        /// 회상이 없는 단서(조합으로 만든 구슬)의 요약 패널을 이름과 설명만으로 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
         /// title과 text를 사용하며, 패널 글과 재생 버튼 표시, IsOpen, Time.timeScale을 바꾼다.
         /// </summary>
         public void OpenText(string title, string text)

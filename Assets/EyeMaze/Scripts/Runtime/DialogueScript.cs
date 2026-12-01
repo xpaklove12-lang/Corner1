@@ -8,7 +8,7 @@ namespace EyeMaze
     /// <summary>
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=dialogue 행을 읽은 결과.
     /// 줄 하나가 선택지 하나이고, 같은 id 값을 가진 줄들이 한 장면이 된다. 첫 장면이 시작 장면이다.
-    /// 열: id, situation, text, response, need, set, trust, dilation, goto, ending, back, rest, ending_need, emotion, trigger, speaker (그 밖의 열은 이 단계에서 무시).
+    /// 열: id, situation, text, response, need, set, dilation, goto, ending, back, rest, ending_need, emotion, trigger, speaker (그 밖의 열은 이 단계에서 무시).
     /// trigger가 있는 장면은 미로 스테이지에서 그 계기가 생길 때 들어온다. 선택지가 없는 trigger 장면은 situation을 한마디로 보여 준다.
     /// section 열이 없는 옛 형식 파일은 node 열을 장면 id로 읽는다.
     /// 자세한 규칙은 Data/README.md에 있다.
@@ -34,14 +34,11 @@ namespace EyeMaze
             public string Response;
             public string[] Need = Array.Empty<string>();
             public string[] Set = Array.Empty<string>();
-            public int Trust;
             public float Dilation;
             public string Goto;
             public string Ending;
             /// <summary>고른 뒤 ending으로 갈지 가르는 조건. 비면 고르는 즉시 ending으로 간다.</summary>
             public string[] EndingNeed = Array.Empty<string>();
-            // 내담자가 쉬자고 할 때의 대사 추가
-            public string Rest;
             // 고른 뒤 내담자의 감정 추가 (비었거나 정해지지 않은 값이면 null)
             public ClientEmotion? Emotion;
             public int Line;
@@ -159,12 +156,10 @@ namespace EyeMaze
                     Response = Text(r["response"]),
                     Need = r.List("need"),
                     Set = r.List("set"),
-                    Trust = r.Int("trust", s.Errors),
                     Dilation = r.Float("dilation", s.Errors),
                     Goto = r["goto"],
                     Ending = r["ending"],
                     EndingNeed = r.List("ending_need"),
-                    Rest = Text(r["rest"]),
                     // emotion 칸을 감정으로 읽는다
                     Emotion = ReadEmotion(r, s.Errors),
                     Line = r.Line,

@@ -20,7 +20,7 @@ namespace EyeMaze
         [SerializeField] private RisingPanel _dialoguePanel;
         [Tooltip("잠긴 문에 막혔을 때 내담자에 대한 의문을 띄우는 화면 가운데 자막")]
         [SerializeField] private CenterCaption _gateQuestion;
-        [Tooltip("의문 문장 창의 자물쇠. 그 문을 여는 열쇠의 색으로 칠한다")]
+        [Tooltip("의문 문장 창의 구슬 홈. 그 문을 여는 구슬의 색으로 칠한다")]
         [SerializeField] private LockGraphic _gateLock;
 
         [Header("글")]
@@ -32,6 +32,8 @@ namespace EyeMaze
         [Header("내담자 얼굴")]
         [Tooltip("지금 상담 중인 내담자의 초상화를 보여 주는 Image. 초상화가 없으면 숨긴다")]
         [SerializeField] private Image _clientFace;
+        [Tooltip("초상화를 담은 얼굴 칸 전체. 책상 화면의 시작 대화에서는 손님이 눈앞에 있으므로 숨긴다")]
+        [SerializeField] private GameObject _clientFacePanel;
 
         [Header("선택지")]
         [SerializeField, FormerlySerializedAs("optionButtons")] private Button[] _optionButtons = new Button[3];
@@ -39,32 +41,6 @@ namespace EyeMaze
         [Tooltip("공통 선택지 버튼. 시작 대화에서는 '처음 이야기로', 미로 스테이지의 대화에서는 '다시 미로로'가 된다")]
         [SerializeField] private Button _returnButton;
         [SerializeField] private Text _returnLabel;
-
-        [Header("부담감")]
-        [Tooltip("부담감 막대의 채움. 피벗을 아래에 두고 세로 스케일로 채운다")]
-        [SerializeField] private RectTransform _burdenFill;
-        [Tooltip("대화로 부담감이 갑자기 바뀔 때 막대가 따라가는 속도 (초당 0~1 비율)")]
-        [SerializeField] private float _burdenAnimSpeed = 0.5f;
-        // 깜빡일 때 가릴 부담감 표시 참조와 현재 투명도 추가
-        [Tooltip("깜빡일 때 함께 가려지는 부담감 막대와 글")]
-        [SerializeField] private Graphic[] _burdenGraphics = new Graphic[0];
-
-        [Header("신뢰도 막대")]
-        [Tooltip("신뢰도 막대의 핸들. 가운데가 신뢰 0, 왼쪽 끝이 손님이 떠나는 신뢰(leaveTrust), 오른쪽 끝이 진실 엔딩 신뢰(truthTrust)")]
-        [SerializeField] private RectTransform _trustHandle;
-        [Tooltip("가운데에서 핸들까지 칠하는 채움")]
-        [SerializeField] private RectTransform _trustFill;
-        [Tooltip("신뢰에 따라 색이 바뀌는 그림들 (핸들, 채움)")]
-        [SerializeField] private Graphic[] _trustTinted = new Graphic[0];
-        [SerializeField] private Color _trustNeutralColor = Color.white;
-        [SerializeField] private Color _trustNegativeColor = new Color(0.95f, 0.27f, 0.24f, 1f);
-        [SerializeField] private Color _trustPositiveColor = new Color(0.13f, 0.56f, 0.97f, 1f);
-        [Tooltip("신뢰가 바뀔 때 핸들이 따라가는 속도 (초당 -1~1 비율)")]
-        [SerializeField] private float _trustAnimSpeed = 3f;
-
-        [NonSerialized] private float _burdenShown = -1f;
-        [NonSerialized] private float _trustShown = float.NaN;
-        [NonSerialized] private float _burdenAlpha = -1f;
 
         // 기억 목록 줄 강조 시간과 현재 강조 상태 추가
         [Header("기억 목록 강조")]
@@ -80,9 +56,9 @@ namespace EyeMaze
         [Tooltip("주운 파편을 한 줄씩 보여 주는 버튼. 비우면 기억 목록 글 하나로 보여 준다")]
         [SerializeField] private Button[] _memoryRows = new Button[0];
         [SerializeField] private Text[] _memoryRowLabels = new Text[0];
-        [Tooltip("줄마다 글 왼쪽에 붙는 열쇠 모양. 파편마다 이빨 모양이 다르고, 색은 미로 속 그 파편의 색이다")]
+        [Tooltip("줄마다 글 왼쪽에 붙는 구슬 모양. 파편마다 속 무늬가 다르고, 색은 미로 속 그 파편의 색이다")]
         [SerializeField] private KeyGraphic[] _memoryRowKeys = new KeyGraphic[0];
-        [Tooltip("새로 얻은 파편 줄의 열쇠가 들어올 때 처음 크기 배율")]
+        [Tooltip("새로 얻은 파편 줄의 구슬이 들어올 때 처음 크기 배율")]
         [SerializeField] private float _keyPopScale = 1.8f;
         [Tooltip("줄을 눌렀을 때 단서 칸 왼쪽에 여는 사용하기, 조사하기, 조합하기 버튼 칸")]
         [SerializeField] private ClueActionMenu _clueActions;
@@ -133,7 +109,6 @@ namespace EyeMaze
             if (d == null) return;
             Person p = d.Person;
 
-            if (p != null) UpdateTrustBar(p.Trust, d.LeaveTrust, d.TruthTrust);
             UpdateClientFace(d);
             UpdateMemoryPanel(d);
             // 단서 칸이 들어가면 버튼 칸도 닫는다.
@@ -141,7 +116,7 @@ namespace EyeMaze
             // 잠긴 문 옆에 있는 동안 그 문의 의문 문장을 화면 가운데에 띄운다.
             string question = d.ActiveGateQuestion;
             _gateQuestion.SetShown(question != null, question != null ? d.Personalize(question) : null);
-            // 자물쇠는 그 문을 여는 열쇠의 색이다.
+            // 구슬 홈은 그 문을 여는 구슬의 색이다.
             Color? lockColor = question != null ? d.ActiveGateKeyColor() : null;
             if (lockColor.HasValue && _gateLock.color != lockColor.Value) _gateLock.color = lockColor.Value;
 
@@ -164,15 +139,13 @@ namespace EyeMaze
                 if (d.IsReading) sit = Strings.Get("ui.reading");
                 gazing = true;
             }
-            // 신호 중에는 장면 설명 자리에 쉬자는 대사를 표시
-            // 쉬게 해 줄 때임을 알리는 온보딩 문구를 대사 아래에 추가
-            else if (d.RestRequested) sit = d.RestLine + "\n" + Strings.Get("ui.rest_hint_talk");
             else sit = node != null ? node.Situation : d.IdleSituation;
             // 공용 문구 속 이름과 대명사를 지금 손님에 맞춘다.
             sit = d.Personalize(sit);
-            // 열쇠로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            _situationPopup.Present(sit, gazing || d.IsAutoTalk || d.IsCombining ? null : sit);
+            // 구슬로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            // 조합 대화와 추리 질문 문은 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            // 책상 화면의 시작 대화는 상황 글을 대화 칸에 한 줄로 보이므로 가운데 창을 띄우지 않는다.
+            _situationPopup.Present(sit, gazing || d.IsAutoTalk || d.IsCombining || d.IsGateAsk || d.SituationInDialogue ? null : sit);
             // 새로 얻은 파편 줄을 강조해 표시
             // 줄 버튼이 있으면 머리글만 글로 쓰고 파편은 줄 버튼으로 보인다
             if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.CollectedSummary()));
@@ -193,23 +166,6 @@ namespace EyeMaze
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
                 Set(_optionLabels[i], Strings.Get("ui.choice", ("n", i + 1), ("text", c.Available ? c.Text : Strings.Get("ui.locked_choice"))));
 
-            }
-
-            if (_burdenFill != null)
-            {
-                // Play에서는 막대가 실제 값을 일정한 속도로 따라가 차오르거나 떨어지는 모습이 보인다. 에디트 모드에서는 바로 맞춘다.
-                bool snap = !Application.isPlaying || _burdenShown < 0f;
-                _burdenShown = snap ? d.Burden : Mathf.MoveTowards(_burdenShown, d.Burden, _burdenAnimSpeed * Time.deltaTime);
-                Vector3 scale = new Vector3(1f, _burdenShown, 1f);
-                if (_burdenFill.localScale != scale) _burdenFill.localScale = scale;
-            }
-
-            // 눈꺼풀이 닫히는 만큼 부담감 막대와 글을 가린다.
-            float burdenAlpha = 1f - d.BlinkAmount;
-            if (!Mathf.Approximately(burdenAlpha, _burdenAlpha))
-            {
-                _burdenAlpha = burdenAlpha;
-                foreach (Graphic g in _burdenGraphics) g.canvasRenderer.SetAlpha(burdenAlpha);
             }
 
             bool showReturn = d.CanReturnToStart || d.CanResumeMaze;
@@ -247,6 +203,13 @@ namespace EyeMaze
             }
             // 조합 화면이 열려 있는 동안에는 단서 칸을 그대로 열어 둔다.
             if (d.IsCombining) return;
+            // 문이 열리는 연출 동안에는 단서 칸을 넣어 두고 Tab을 받지 않는다.
+            if (d.IsRevealingGate)
+            {
+                _peeking = false;
+                if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
+                return;
+            }
             // 새 파편을 얻었으면 조사 글과 그 파편의 대화가 끝나 대화 칸이 내려간 뒤 목록을 잠깐 꺼내고 그 줄을 강조한다.
             if (_peekPending && !d.IsReading && !FlashbackPlayer.IsPlaying && !d.ClueRevealHeld && _dialoguePanel.IsLowered)
             {
@@ -277,8 +240,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다.
-        /// d의 상담 케이스와 그 내담자를 사용하며, _clientFace의 그림과 표시 상태를 바꾼다.
+        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다. 책상 화면의 시작 대화 중에는 얼굴 칸을 통째로 숨긴다.
+        /// d의 상담 케이스와 그 내담자, d.SituationInDialogue를 사용하며, _clientFace의 그림과 표시 상태, _clientFacePanel의 활성 상태를 바꾼다.
         /// </summary>
         private void UpdateClientFace(EyeMazeDirector d)
         {
@@ -287,6 +250,8 @@ namespace EyeMaze
             if (_clientFace.sprite != face) _clientFace.sprite = face;
             bool show = face != null;
             if (_clientFace.enabled != show) _clientFace.enabled = show;
+            bool panel = !d.SituationInDialogue;
+            if (_clientFacePanel.activeSelf != panel) _clientFacePanel.SetActive(panel);
         }
 
         /// <summary>
@@ -297,12 +262,11 @@ namespace EyeMaze
         {
             string hints = "";
             // 신호 중 들여다보면 대화로 돌아오라는 온보딩 문구를 추가
-            if (d.RestRequested) hints += "\n" + Strings.Get("ui.rest_hint_gaze", ("name", name));
             return hints;
         }
 
         /// <summary>
-        /// 새로 들어온 단서(주운 파편이나 조합한 열쇠)를 기억하고, 조사 글과 대화가 끝나면 목록을 잠깐 꺼내 그 줄을 강조하게 한다.
+        /// 새로 들어온 단서(주운 파편이나 조합한 구슬)를 기억하고, 조사 글과 대화가 끝나면 목록을 잠깐 꺼내 그 줄을 강조하게 한다.
         /// flag를 사용하며, _highlightFlag, _highlightColor, _highlightT, _peekPending을 바꾼다.
         /// </summary>
         private void OnClueAdded(string flag)
@@ -315,19 +279,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기억 목록의 머리글을 쓰고, 단서(주운 파편과 조합한 열쇠)를 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 들어온 단서의 줄은 색을 강조하고, 조합 화면에서 처음 고른 단서의 줄은 흐리게 한다.
+        /// 기억 목록의 머리글을 쓰고, 단서(주운 파편과 조합한 구슬)를 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 들어온 단서의 줄은 색을 강조하고, 조합 화면에서 처음 고른 단서의 줄은 흐리게 한다.
         /// d의 단서 목록과 요약 글, _highlightT를 사용하며, _memories 글, 줄 버튼의 활성 상태와 글, 글 색, _rowClues, _highlightT를 바꾼다.
         /// </summary>
         private void UpdateMemoryRows(EyeMazeDirector d)
         {
-            // 자물쇠나 조합에 쓴 단서는 목록에 없다.
+            // 구슬 홈이나 조합에 쓴 단서는 목록에 없다.
             _rowClues.Clear();
             foreach (string flag in d.Clues())
                 if (_rowClues.Count < _memoryRows.Length) _rowClues.Add(flag);
 
-            // 단서가 없으면 요약 글의 '아직 없음' 줄까지 그대로 쓴다.
+            // 머리글만 쓰고, 단서 칸에 남은 단서가 없으면 '비어 있음' 줄을 붙인다.
+            // 주운 파편을 모두 쓴 뒤에도 요약 글의 파편 목록을 그대로 쓰지 않는다.
             string summary = d.CollectedSummary();
-            Set(_memories, _rowClues.Count == 0 ? summary : summary.Substring(0, summary.IndexOf('\n')));
+            string header = summary.Substring(0, summary.IndexOf('\n'));
+            Set(_memories, _rowClues.Count == 0 ? header + "\n" + Strings.Get("ui.fragments_none") : header);
 
             // 줄 색이 원래 색에서 파편 색으로 갔다가 돌아온다
             if (_highlightT > 0f) _highlightT = Mathf.Max(0f, _highlightT - Time.deltaTime);
@@ -341,7 +307,7 @@ namespace EyeMaze
                 if (!show) continue;
                 string flag = _rowClues[i];
                 string title = d.ClueTitle(flag);
-                // 글 앞의 점 대신 열쇠 모양을 붙인다.
+                // 글 앞의 점 대신 구슬 모양을 붙인다.
                 if (_memoryRowLabels[i].text != title) _memoryRowLabels[i].text = title;
                 bool fresh = _highlightT > 0f && flag == _highlightFlag;
                 bool picked = d.IsCombining && flag == d.CombineFirst;
@@ -354,12 +320,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 줄의 열쇠를 그 파편의 이빨 모양과 색으로 맞춘다. 새로 들어온 열쇠는 크게 나타났다가 원래 크기로 줄어든다.
-        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 열쇠의 시드, 색, 크기를 바꾼다.
+        /// 줄의 구슬을 그 파편의 속 무늬와 색으로 맞춘다. 새로 들어온 구슬은 크게 나타났다가 원래 크기로 줄어든다.
+        /// 다른 단서와 합쳐야 하는 단서면 반쪽 구슬로, 아니면 온전한 구슬로 그린다.
+        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 구슬의 시드, 깨짐, 색, 크기를 바꾼다.
         /// </summary>
         private void UpdateRowKey(KeyGraphic key, string flag, Color color, float progress)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
+            key.Broken = _director.NeedsCombining(flag);
             if (key.color != color) key.color = color;
             Vector3 scale = Vector3.one * Mathf.Lerp(_keyPopScale, 1f, Mathf.SmoothStep(0f, 1f, progress));
             if (key.rectTransform.localScale != scale) key.rectTransform.localScale = scale;
@@ -410,41 +378,6 @@ namespace EyeMaze
             for (int i = 0; i < lines.Length; i++)
                 if (lines[i] == target) lines[i] = $"<color=#{hex}>{target}</color>";
             return string.Join("\n", lines);
-        }
-
-        /// <summary>
-        /// 신뢰도 막대의 핸들 위치와 채움, 색을 신뢰에 맞춘다. 가운데가 0이고, 왼쪽 반은 0~leave를, 오른쪽 반은 0~truth를 같은 칸으로 나눈다.
-        /// trust, leave(음수), truth를 사용하며, 핸들과 채움의 앵커, _trustTinted의 색, _trustShown을 바꾼다.
-        /// </summary>
-        private void UpdateTrustBar(int trust, int leave, int truth)
-        {
-            if (_trustHandle == null && _trustFill == null) return;
-            // 음수 쪽은 떠나는 신뢰에서, 양수 쪽은 진실 엔딩 신뢰에서 막대 끝에 정확히 닿는다.
-            float target = trust < 0
-                ? -Mathf.Clamp01(trust / (float)Mathf.Min(-1, leave))
-                : Mathf.Clamp01(trust / (float)Mathf.Max(1, truth));
-            // Play에서는 핸들이 일정한 속도로 따라가고, 에디트 모드에서는 바로 맞춘다.
-            bool snap = !Application.isPlaying || float.IsNaN(_trustShown);
-            _trustShown = snap ? target : Mathf.MoveTowards(_trustShown, target, _trustAnimSpeed * Time.deltaTime);
-
-            float x = 0.5f + 0.5f * _trustShown;
-            if (_trustHandle != null)
-            {
-                Vector2 a = new Vector2(x, 0.5f);
-                if (_trustHandle.anchorMin != a) { _trustHandle.anchorMin = a; _trustHandle.anchorMax = a; }
-            }
-            if (_trustFill != null)
-            {
-                Vector2 min = new Vector2(Mathf.Min(0.5f, x), 0f);
-                Vector2 max = new Vector2(Mathf.Max(0.5f, x), 1f);
-                if (_trustFill.anchorMin != min) _trustFill.anchorMin = min;
-                if (_trustFill.anchorMax != max) _trustFill.anchorMax = max;
-            }
-            Color c = _trustShown < 0f
-                ? Color.Lerp(_trustNeutralColor, _trustNegativeColor, -_trustShown)
-                : Color.Lerp(_trustNeutralColor, _trustPositiveColor, _trustShown);
-            foreach (Graphic g in _trustTinted)
-                if (g != null && g.color != c) g.color = c;
         }
 
         /// <summary>

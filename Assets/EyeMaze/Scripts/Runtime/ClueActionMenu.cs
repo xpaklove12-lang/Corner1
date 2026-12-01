@@ -5,20 +5,20 @@ namespace EyeMaze
 {
     /// <summary>
     /// 단서 목록에서 단서를 누르면 단서 칸 왼쪽, 그 줄 높이에 사용하기, 조사하기, 조합하기 버튼을 띄운다.
-    /// 사용하기는 잠긴 문 옆에서 열쇠를 자물쇠에 끼우고, 조사하기는 그 단서의 요약 창을 열고, 조합하기는 조합 화면을 연다.
+    /// 사용하기는 잠긴 문 옆에서 구슬을 구슬 홈에 끼우고, 조사하기는 그 단서의 요약 창을 열고, 조합하기는 조합 화면을 연다.
     /// </summary>
     public class ClueActionMenu : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("단서 정보와 열쇠 사용을 맡는 디렉터")]
+        [Tooltip("단서 정보와 구슬 사용을 맡는 디렉터")]
         [SerializeField] private EyeMazeDirector _director;
         [Tooltip("조사하기로 여는 단서 요약 창")]
         [SerializeField] private FragmentRecapUI _recap;
-        [Tooltip("사용하기로 열쇠를 자물쇠에 끼우는 연출")]
+        [Tooltip("사용하기로 구슬을 구슬 홈에 끼우는 연출")]
         [SerializeField] private LockKeyAnimator _lockAnimator;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
-        [Tooltip("맞는 열쇠를 끼운 뒤 닫을 단서 칸")]
+        [Tooltip("맞는 구슬을 끼운 뒤 닫을 단서 칸")]
         [SerializeField] private SidePanel _cluePanel;
         [Tooltip("열고 닫을 버튼 칸. 기본으로 꺼 둔다")]
         [SerializeField] private RectTransform _menu;
@@ -73,8 +73,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 누른 줄의 열쇠 그림 자리를 찾는다. 열쇠 그림이 없으면 줄 자리다.
-        /// row를 사용하며, 열쇠가 날아갈 출발 자리를 반환한다.
+        /// 누른 줄의 구슬 그림 자리를 찾는다. 구슬 그림이 없으면 줄 자리다.
+        /// row를 사용하며, 구슬이 날아갈 출발 자리를 반환한다.
         /// </summary>
         public static RectTransform KeyStartOf(RectTransform row)
         {
@@ -83,9 +83,9 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 열쇠를 지금 서 있는 잠긴 문의 자물쇠에 끼운다. 문 옆이 아니면 쓸 곳이 없다고 안내한다.
+        /// 고른 구슬을 지금 서 있는 잠긴 문의 구슬 홈에 끼운다. 문 옆이 아니면 쓸 곳이 없다고 안내한다.
         /// 맞으면 끼우는 연출 뒤 단서 칸을 닫고 문 앞 대화를 시작하게 하고, 틀리면 튕겨 나오는 연출만 한다.
-        /// _target과 누른 줄의 열쇠 자리를 사용하며, 버튼 칸, 디렉터의 열쇠 사용 상태와 문구, 연출 상태를 바꾼다.
+        /// _target과 누른 줄의 구슬 자리를 사용하며, 버튼 칸, 디렉터의 구슬 사용 상태와 문구, 연출 상태를 바꾼다.
         /// </summary>
         private void Use()
         {
@@ -114,7 +114,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 단서의 요약 창을 열고 버튼 칸을 닫는다. 미로 파편은 회상 다시 보기를 함께 보이고, 조합한 열쇠는 이름과 설명만 보인다.
+        /// 고른 단서의 요약 창을 열고 버튼 칸을 닫는다. 미로 파편은 회상 다시 보기를 함께 보이고, 조합한 구슬은 이름과 설명만 보인다.
         /// _target과 디렉터의 단서 정보를 사용하며, 요약 창 상태와 버튼 칸을 바꾼다.
         /// </summary>
         private void Examine()
@@ -129,7 +129,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 단서로 조합 화면을 연다. 미로를 움직이는 중이 아니면 지금은 조합할 수 없다고 안내한다.
-        /// _target과 누른 줄의 열쇠 자리, 디렉터 상태를 사용하며, 버튼 칸과 조합 화면 상태를 바꾼다.
+        /// _target과 누른 줄의 구슬 자리, 디렉터 상태를 사용하며, 버튼 칸과 조합 화면 상태를 바꾼다.
         /// </summary>
         private void Combine()
         {

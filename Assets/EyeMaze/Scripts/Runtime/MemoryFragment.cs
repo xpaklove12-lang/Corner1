@@ -38,6 +38,10 @@ namespace EyeMaze
         [Tooltip("이 플래그의 회상이 끝난 뒤에 미로에 나타난다. 비우면 처음부터 있다")]
         [SerializeField] private string _appearAfter;
 
+        [Header("퍼즐")]
+        [Tooltip("닿으면 열리는 층 맞추기 퍼즐. 풀어야 주워진다. 비우면 닿자마자 줍는다")]
+        [SerializeField] private RingPuzzle _puzzle;
+
         [Header("그림")]
         [SerializeField, FormerlySerializedAs("color")] private Color _color = new Color(0.6f, 0.95f, 1f, 1f);
         [SerializeField, FormerlySerializedAs("line")] private LineRenderer _line;
@@ -70,6 +74,8 @@ namespace EyeMaze
         public string Flag => _flag;
         // 추가 파편 조건과 회상 본 상태 공개
         public string AppearAfter => _appearAfter;
+        /// <summary>닿으면 열리는 층 맞추기 퍼즐. 없으면 null</summary>
+        public RingPuzzle Puzzle => _puzzle;
 
         /// <summary>주웠는지. 바꾸면 플래그도 함께 켜지고 꺼진다.</summary>
         public bool Collected

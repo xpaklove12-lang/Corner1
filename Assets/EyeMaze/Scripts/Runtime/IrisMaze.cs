@@ -291,11 +291,11 @@ namespace EyeMaze
                     string locked = layerIndex == 1
                         ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
                         : "더 깊은 곳은 아직 잠겨 있다.";
-                    // 문 플래그가 있으면 선택지로 여는 문, 없으면 신뢰로 여는 문을 만든다.
+                    // 문 플래그가 있으면 선택지로 여는 문, 없으면 조건 없이 열린 문을 만든다.
                     string flag = layerIndex - 1 < _gateFlags.Count ? _gateFlags[layerIndex - 1] : "";
                     bool byFlag = !string.IsNullOrEmpty(flag);
-                    MakeGate(container, rb, gs, byFlag ? $"문 {layerIndex} (선택지로 열림)" : $"문 {layerIndex} (신뢰 {layerIndex} 필요)",
-                        byFlag ? -1 : layerIndex, -1f, locked, flag, layerIndex);
+                    MakeGate(container, rb, gs, byFlag ? $"문 {layerIndex} (선택지로 열림)" : $"문 {layerIndex} (열림)",
+                        -1f, locked, flag, layerIndex);
                 }
 
                 // 동공과의 경계는 마지막 층 소속이다.
@@ -307,8 +307,14 @@ namespace EyeMaze
                         MazeWall w = MakeWall(container, MazeWall.Kind.Arc, r1, s);
                         if (s == ps) w.gameObject.SetActive(false);
                     }
-                    MakeGate(container, r1, ps, "동공 입구 (동공이 열려야 함)", -1, _pupilDilationRequired,
-                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", "", 0);
+                    // 층 문이 쓰고 남은 다음 문 플래그가 있으면 동공 입구도 그 플래그로만 연다.
+                    string pupilFlag = layerIndex < _gateFlags.Count ? _gateFlags[layerIndex] : "";
+                    if (string.IsNullOrEmpty(pupilFlag))
+                        MakeGate(container, r1, ps, "동공 입구 (동공이 열려야 함)", _pupilDilationRequired,
+                            "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", "", 0);
+                    else
+                        MakeGate(container, r1, ps, "동공 입구 (선택지로 열림)", -1f,
+                            "더 깊은 곳은 아직 잠겨 있다.", pupilFlag, layerIndex + 1);
                 }
 
                 EyeHooks.Created(container.gameObject);
@@ -346,14 +352,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 오브젝트 하나를 만든다.
-        /// parent, r, s, 이름, 필요한 신뢰와 동공, 잠김 문구, 여는 플래그, 문 번호를 사용하며, 만든 MazeGate를 반환한다.
+        /// parent, r, s, 이름, 필요한 동공, 잠김 문구, 여는 플래그, 문 번호를 사용하며, 만든 MazeGate를 반환한다.
         /// </summary>
-        private MazeGate MakeGate(Transform parent, int r, int s, string gateName, int requiredTrust, float requiredDilation, string lockedMessage, string requiredFlag, int order)
+        private MazeGate MakeGate(Transform parent, int r, int s, string gateName, float requiredDilation, string lockedMessage, string requiredFlag, int order)
         {
             var go = new GameObject(gateName);
             go.transform.SetParent(parent, false);
             MazeGate g = go.AddComponent<MazeGate>();
-            g.Setup(r, s, requiredTrust, requiredDilation, lockedMessage, Shapes.Ensure(go, _lineMaterial, 4), requiredFlag, order);
+            g.Setup(r, s, requiredDilation, lockedMessage, Shapes.Ensure(go, _lineMaterial, 4), requiredFlag, order);
             return g;
         }
     }
