@@ -37,7 +37,7 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("seed")] private int _seed = 7;
         [Tooltip("막다른 길을 줄이기 위해 추가로 뚫는 벽 비율")]
         [SerializeField, FormerlySerializedAs("loopChance"), Range(0f, 0.4f)] private float _loopChance = 0.08f;
-        [SerializeField, FormerlySerializedAs("pupilDilationRequired"), Range(0f, 1f)] private float _pupilDilationRequired = 0.75f;
+        // 동공 입구를 문 플래그로 열게 하며 동공 입구의 동공 크기 조건을 지움
 
         [Header("상처 무늬")]
         [Tooltip("드러난 상처(숨은 무늬 벽)의 색. 보통 벽과 구분되게 칠한다")]
@@ -59,11 +59,27 @@ namespace EyeMaze
         [Tooltip("부딪혀 찾아낸 상처가 금 가듯 그려지는 시간(초)")]
         [SerializeField] private float _scarDiscoverSeconds = 0.25f;
 
+        [Header("문 먼지")]
+        [Tooltip("열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)")]
+        [SerializeField, Min(0.05f)] private float _dustSeconds = 1.4f;
+        [Tooltip("먼지 알갱이의 색")]
+        [SerializeField] private Color _dustColor = new Color(0.8f, 1f, 0.85f, 1f);
+        [Tooltip("먼지 알갱이 수")]
+        [SerializeField, Range(4, 200)] private int _dustCount = 80;
+        [Tooltip("먼지가 흩어지는 속도")]
+        [SerializeField, Min(0f)] private float _dustSpeed = 0.1f;
+        [Tooltip("먼지가 아래로 가라앉는 정도(중력 배율)")]
+        [SerializeField, Min(0f)] private float _dustFall = 0.015f;
+
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("person")] private Person _person;
 
-        // 층 문을 여는 플래그 목록. 0번이 1층으로 들어가는 문이다.
+        // 층 문과 동공 입구를 여는 플래그 목록. 0번이 1층으로 들어가는 문이고, 층 문 수 번째 칸이 동공 입구다.
         [NonSerialized] private readonly List<string> _gateFlags = new List<string>();
+        // 문 플래그가 빠졌다고 이미 알린 칸. 깜빡일 때마다 같은 경고를 반복하지 않는다.
+        [NonSerialized] private readonly HashSet<int> _warnedGateFlags = new HashSet<int>();
+        // 열쇠로 열어 먼지로 사라진 문의 고리. 벽을 다시 만들어 문 오브젝트가 바뀌어도 고리로 기억한다.
+        [NonSerialized] private readonly HashSet<int> _dissolvedGateRings = new HashSet<int>();
         // 손님의 홍채 무늬 장 목록. 파편을 읽을 때마다 한 장씩 숨은 벽으로 막힌다.
         [NonSerialized] private readonly List<IrisPatternSheet> _patternSheets = new List<IrisPatternSheet>();
         // 무늬가 모두 막히기까지의 단계 수와 지금 단계
@@ -97,6 +113,16 @@ namespace EyeMaze
         public float NormalWallAlpha => _hasPattern ? Mathf.Lerp(1f, _revealedNormalWallAlpha, _hiddenWallAlpha) : 1f;
         // 연출 오브젝트가 같은 선 재질을 쓰도록 공개
         public Material LineMaterial => _lineMaterial;
+        /// <summary>열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)</summary>
+        public float DustSeconds => _dustSeconds;
+        /// <summary>문 먼지 알갱이의 색</summary>
+        public Color DustColor => _dustColor;
+        /// <summary>문 먼지 알갱이 수</summary>
+        public int DustCount => _dustCount;
+        /// <summary>문 먼지가 흩어지는 속도</summary>
+        public float DustSpeed => _dustSpeed;
+        /// <summary>문 먼지가 아래로 가라앉는 정도(중력 배율)</summary>
+        public float DustFall => _dustFall;
 
         public float FocusAlpha => Mathf.Lerp(0.12f, 1f, _focus * _focus);
         public Color WallColor => new Color(_wallColorBase.r, _wallColorBase.g, _wallColorBase.b, _wallColorBase.a * _wallAlpha * FocusAlpha);
@@ -310,13 +336,48 @@ namespace EyeMaze
         // 생성
 
         /// <summary>
-        /// 층 문을 여는 플래그 목록을 정한다. 다음 Generate부터 문을 만들 때 넣는다.
-        /// flags(0번이 1층으로 들어가는 문)를 사용하며, _gateFlags를 바꾼다.
+        /// 층 문과 동공 입구를 여는 플래그 목록을 정한다. 다음 Generate부터 문을 만들 때 넣는다.
+        /// flags(0번이 1층으로 들어가는 문, 층 문 수 번째 칸이 동공 입구)를 사용하며, _gateFlags와 이미 알린 경고 기록을 바꾼다.
         /// </summary>
         public void SetGateFlags(IEnumerable<string> flags)
         {
             _gateFlags.Clear();
             _gateFlags.AddRange(flags);
+            _warnedGateFlags.Clear();
+        }
+
+        /// <summary>
+        /// 문 플래그 목록의 index번 칸을 가져온다. 칸이 없거나 비어 있으면 그 문은 닫힌 채로 남으므로 콘솔에 한 번 경고한다.
+        /// index(0번이 1층 문, 층 문 수 번째가 동공 입구)와 gateName(경고에 쓸 문 이름)을 사용하며, 플래그 또는 빈 글을 반환하고 _warnedGateFlags를 바꾼다.
+        /// </summary>
+        private string GateFlagAt(int index, string gateName)
+        {
+            string flag = index < _gateFlags.Count ? _gateFlags[index] ?? "" : "";
+            if (flag.Length > 0 || !_warnedGateFlags.Add(index)) return flag;
+            Debug.LogWarning($"[미로 문] {gateName}의 문 플래그가 빠졌다 (상담의 문 플래그 {index}번 칸). 이 문은 닫힌 채로 남는다.", this);
+            return flag;
+        }
+
+        /// <summary>
+        /// 열쇠로 열어 먼지로 사라진 문을 기억한다. 벽을 다시 만들어 문 오브젝트가 바뀌어도 고리로 기억한다.
+        /// 문이 있는 고리 ring을 사용하며, _dissolvedGateRings를 바꾼다.
+        /// </summary>
+        public void MarkGateDissolved(int ring) => _dissolvedGateRings.Add(ring);
+
+        /// <summary>
+        /// 그 고리의 문이 열쇠로 열려 먼지로 사라졌는지 판단한다.
+        /// 문이 있는 고리 ring을 사용하며, 사라졌으면 true를 반환한다.
+        /// </summary>
+        public bool IsGateDissolved(int ring) => _dissolvedGateRings.Contains(ring);
+
+        /// <summary>
+        /// 사라진 문 기록을 지우고 흩어지던 먼지를 멈춘다. 만남을 처음부터 다시 시작할 때 부른다.
+        /// 입력값은 없으며, _dissolvedGateRings와 문들의 먼지 상태를 바꾼다.
+        /// </summary>
+        public void ClearDissolvedGates()
+        {
+            _dissolvedGateRings.Clear();
+            foreach (MazeGate gate in GetComponentsInChildren<MazeGate>(true)) gate.CancelDust();
         }
 
         /// <summary>
@@ -411,11 +472,10 @@ namespace EyeMaze
                     string locked = layerIndex == 1
                         ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
                         : "더 깊은 곳은 아직 잠겨 있다.";
-                    // 문 플래그가 있으면 선택지로 여는 문, 없으면 신뢰로 여는 문을 만든다.
-                    string flag = layerIndex - 1 < _gateFlags.Count ? _gateFlags[layerIndex - 1] : "";
-                    bool byFlag = !string.IsNullOrEmpty(flag);
-                    MakeGate(container, rb, gs, byFlag ? $"문 {layerIndex} (선택지로 열림)" : $"문 {layerIndex} (신뢰 {layerIndex} 필요)",
-                        byFlag ? -1 : layerIndex, -1f, locked, flag, layerIndex);
+                    // 신뢰 문을 없애며 층 문은 문 플래그로만 열고, 빈 칸이면 닫힌 문으로 두고 경고함
+                    string flag = GateFlagAt(layerIndex - 1, $"{layerIndex}층 문");
+                    MakeGate(container, rb, gs, flag.Length > 0 ? $"문 {layerIndex} (선택지로 열림)" : $"문 {layerIndex} (문 플래그 빠짐)",
+                        locked, flag, layerIndex);
                 }
 
                 // 동공과의 경계는 마지막 층 소속이다.
@@ -427,8 +487,10 @@ namespace EyeMaze
                         MazeWall w = MakeWall(container, MazeWall.Kind.Arc, r1, s);
                         if (s == ps) w.gameObject.SetActive(false);
                     }
-                    MakeGate(container, r1, ps, "동공 입구 (동공이 열려야 함)", -1, _pupilDilationRequired,
-                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", "", 0);
+                    // 동공 입구도 동공 크기 대신 문 플래그 목록의 마지막 칸(층 문 수 번째 칸)으로 열게 함
+                    string pupilFlag = GateFlagAt(LayerCount - 1, "동공 입구");
+                    MakeGate(container, r1, ps, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
+                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
                 }
 
                 EyeHooks.Created(container.gameObject);
@@ -589,14 +651,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 오브젝트 하나를 만든다.
-        /// parent, r, s, 이름, 필요한 신뢰와 동공, 잠김 문구, 여는 플래그, 문 번호를 사용하며, 만든 MazeGate를 반환한다.
+        /// parent, r, s, 이름, 잠김 문구, 여는 플래그, 문 번호(0 = 동공 입구)를 사용하며, 만든 MazeGate를 반환한다.
         /// </summary>
-        private MazeGate MakeGate(Transform parent, int r, int s, string gateName, int requiredTrust, float requiredDilation, string lockedMessage, string requiredFlag, int order)
+        private MazeGate MakeGate(Transform parent, int r, int s, string gateName, string lockedMessage, string requiredFlag, int order)
         {
             var go = new GameObject(gateName);
             go.transform.SetParent(parent, false);
             MazeGate g = go.AddComponent<MazeGate>();
-            g.Setup(r, s, requiredTrust, requiredDilation, lockedMessage, Shapes.Ensure(go, _lineMaterial, 4), requiredFlag, order);
+            g.Setup(r, s, lockedMessage, Shapes.Ensure(go, _lineMaterial, 4), requiredFlag, order);
             return g;
         }
     }

@@ -19,10 +19,9 @@ namespace EyeMaze
         [SerializeField] private EyeMazeDirector _director;
 
         [Header("테스트 조건")]
-        [Tooltip("신뢰나 문 플래그 없이 모든 층 문을 열어 둔다")]
+        [Tooltip("문 플래그 없이 모든 층 문과 동공 입구를 열어 둔다")]
         [SerializeField] private bool _openAllGates = true;
-        [Tooltip("들여다보는 동안 부담감이 차지 않게 한다")]
-        [SerializeField] private bool _pauseBurden = true;
+        // 부담감을 없애며 부담감 멈춤 조건을 지움
         [Tooltip("시작할 때와 리셋한 뒤 손님의 의심이 풀린 상태로 두어 상처를 모두 보이게 한다. T로 바꿀 수 있다")]
         [SerializeField] private bool _showScars = true;
         [Tooltip("켜면 기억 파편을 모두 숨겨 회상이나 파편 글 없이 미로만 한다. 끄면 숨긴 파편이 다시 나타난다")]
@@ -75,12 +74,11 @@ namespace EyeMaze
 
         /// <summary>
         /// Inspector의 테스트 조건을 미로와 디렉터에 적용한다.
-        /// _openAllGates, _pauseBurden, _hideFragments를 사용하며, 미로의 OpenAllGates, 디렉터의 BurdenPaused, 파편의 활성 상태를 바꾼다.
+        /// _openAllGates, _hideFragments를 사용하며, 미로의 OpenAllGates, 파편의 활성 상태를 바꾼다.
         /// </summary>
         private void ApplyConditions()
         {
             _director.Maze.OpenAllGates = _openAllGates;
-            _director.BurdenPaused = _pauseBurden;
             ApplyFragmentVisibility();
         }
 

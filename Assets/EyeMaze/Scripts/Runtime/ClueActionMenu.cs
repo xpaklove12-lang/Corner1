@@ -16,6 +16,9 @@ namespace EyeMaze
         [SerializeField] private FragmentRecapUI _recap;
         [Tooltip("사용하기로 열쇠를 자물쇠에 끼우는 연출")]
         [SerializeField] private LockKeyAnimator _lockAnimator;
+        // 맞는 열쇠를 쓰면 보여 줄 문 여는 장면 연결 추가
+        [Tooltip("맞는 열쇠를 쓰면 보여 줄 문 여는 장면")]
+        [SerializeField] private GateUnlockScene _gateScene;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
         [Tooltip("맞는 열쇠를 끼운 뒤 닫을 단서 칸")]
@@ -47,6 +50,8 @@ namespace EyeMaze
         /// </summary>
         public void Toggle(string flag, RectTransform row)
         {
+            // 문 여는 장면이 끝나 열쇠를 쓰기 전에는 버튼 칸을 열지 않음
+            if (_director.KeyTalkPending) return;
             if (IsOpen && _target == flag)
             {
                 Close();
@@ -84,7 +89,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 열쇠를 지금 서 있는 잠긴 문의 자물쇠에 끼운다. 문 옆이 아니면 쓸 곳이 없다고 안내한다.
-        /// 맞으면 끼우는 연출 뒤 단서 칸을 닫고 문 앞 대화를 시작하게 하고, 틀리면 튕겨 나오는 연출만 한다.
+        /// 맞으면 단서 칸을 닫고 그 열쇠 색의 문 여는 장면을 보여 준 뒤 문을 열며 문 앞 대화를 시작하게 하고, 틀리면 튕겨 나오는 연출만 한다.
         /// _target과 누른 줄의 열쇠 자리를 사용하며, 버튼 칸, 디렉터의 열쇠 사용 상태와 문구, 연출 상태를 바꾼다.
         /// </summary>
         private void Use()
@@ -104,17 +109,15 @@ namespace EyeMaze
                     _lockAnimator.Play(flag, color, from, false, null);
                     break;
                 case EyeMazeDirector.KeyUseResult.Right:
-                    _lockAnimator.Play(flag, color, from, true, () =>
-                    {
-                        _cluePanel.SetShown(false);
-                        _director.StartKeyTalk();
-                    });
+                    // 맞는 열쇠는 자물쇠로 날아가지 않고 단서 칸을 닫은 뒤 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
+                    _cluePanel.SetShown(false);
+                    _gateScene.Open(color, _director.StartKeyTalk);
                     break;
             }
         }
 
         /// <summary>
-        /// 고른 단서의 요약 창을 열고 버튼 칸을 닫는다. 미로 파편은 회상 다시 보기를 함께 보이고, 조합한 열쇠는 이름과 설명만 보인다.
+        /// 고른 단서의 요약 창을 열고 버튼 칸을 닫는다. 미로 파편은 파편 이름과 글, 조합한 열쇠는 이름과 설명을 보인다.
         /// _target과 디렉터의 단서 정보를 사용하며, 요약 창 상태와 버튼 칸을 바꾼다.
         /// </summary>
         private void Examine()
@@ -128,7 +131,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 단서로 조합 화면을 연다. 미로를 움직이는 중이 아니면 지금은 조합할 수 없다고 안내한다.
+        /// 고른 단서로 조합 화면을 연다. 미로를 움직이는 중이 아니거나 맞는 열쇠가 자물쇠로 날아가는 중이면 지금은 조합할 수 없다고 안내한다.
         /// _target과 누른 줄의 열쇠 자리, 디렉터 상태를 사용하며, 버튼 칸과 조합 화면 상태를 바꾼다.
         /// </summary>
         private void Combine()
@@ -137,7 +140,8 @@ namespace EyeMaze
             RectTransform row = _targetRow;
             Close();
             if (flag == null) return;
-            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading)
+            // 열쇠가 자물쇠로 날아가는 동안에는 그 열쇠가 소비되기 전이라 조합을 막음
+            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending)
             {
                 _director.Message = Strings.Get("msg.combine_not_now");
                 return;

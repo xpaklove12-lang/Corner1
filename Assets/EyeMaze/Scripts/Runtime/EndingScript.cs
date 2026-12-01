@@ -107,9 +107,7 @@ namespace EyeMaze
                 if (firstRow[id] == r.Line) ReadRule(s, r, id);
                 if (line.Length > 0) e.Lines.Add(line);
             }
-            if (byId.ContainsKey(TRUTH) && s.TruthTrust == null) s.Errors.Add($"{firstRow[TRUTH]}행 truth 엔딩에 truth_trust(신뢰 기준)가 없다.");
-            if (byId.ContainsKey(LEAVE) && s.LeaveTrust == null) s.Errors.Add($"{firstRow[LEAVE]}행 leave 엔딩에 leave_trust(신뢰 기준)가 없다.");
-            if (byId.ContainsKey(LEAVE) && s.BurdenLimit == null) s.Errors.Add($"{firstRow[LEAVE]}행 leave 엔딩에 burden_limit(부담 기준)이 없다.");
+            // 신뢰와 부담감을 없애며 truth_trust, leave_trust, burden_limit이 빠졌다는 오류를 지움
             foreach (EndingDef e in s._endings)
             {
                 if (string.IsNullOrEmpty(e.Title)) s.Errors.Add($"{firstRow[e.Id]}행 '{e.Id}' 엔딩에 title이 없다.");

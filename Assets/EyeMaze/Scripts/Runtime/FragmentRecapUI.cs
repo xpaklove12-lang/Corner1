@@ -5,13 +5,13 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 기억 목록에서 고른 파편의 요약 패널. 제목과 획득 문구를 보여 주고, 회상이 있으면 다시 재생한다.
+    /// 기억 목록에서 고른 파편의 요약 패널. 제목과 획득 문구를 보여 준다.
     /// 패널이 열려 있는 동안 게임 시간을 멈춘다.
     /// </summary>
     public class FragmentRecapUI : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("패널을 열 수 있는지 묻고 회상 재생을 맡길 디렉터")]
+        [Tooltip("패널을 열 수 있는지 물을 디렉터")]
         [SerializeField] private EyeMazeDirector _director;
 
         [Header("패널")]
@@ -19,11 +19,9 @@ namespace EyeMaze
         [SerializeField] private GameObject _panel;
         [SerializeField] private Text _titleText;
         [SerializeField] private Text _bodyText;
-        [Tooltip("회상을 다시 재생하는 버튼. 회상이 없는 파편에서는 숨긴다")]
-        [SerializeField] private Button _playButton;
+        // 회상 방을 없애며 회상 다시 재생 버튼과 보던 파편 기억을 지움
         [SerializeField] private Button _closeButton;
 
-        private MemoryFragment _fragment;
         private float _savedTimeScale = 1f;
 
         /// <summary>패널이 열려 있는지</summary>
@@ -42,13 +40,11 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            _playButton.onClick.AddListener(Replay);
             _closeButton.onClick.AddListener(Close);
         }
 
         void OnDisable()
         {
-            _playButton.onClick.RemoveListener(Replay);
             _closeButton.onClick.RemoveListener(Close);
             if (IsOpen) Close();
         }
@@ -65,15 +61,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 파편의 요약 패널을 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
-        /// fragment의 제목과 획득 문구, 회상 유무를 사용하며, 패널 글과 재생 버튼 표시, IsOpen, Time.timeScale을 바꾼다.
+        /// fragment의 제목과 획득 문구를 사용하며, 패널 글, IsOpen, Time.timeScale을 바꾼다.
         /// </summary>
         public void Open(MemoryFragment fragment)
         {
             if (IsOpen || !_director.CanOpenRecap) return;
-            _fragment = fragment;
             _titleText.text = fragment.Title;
             _bodyText.text = fragment.Text;
-            _playButton.gameObject.SetActive(_director.CanReplay(fragment));
             _panel.SetActive(true);
             IsOpen = true;
             _savedTimeScale = Time.timeScale;
@@ -81,16 +75,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 회상이 없는 단서(조합으로 만든 열쇠)의 요약 패널을 이름과 설명만으로 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
-        /// title과 text를 사용하며, 패널 글과 재생 버튼 표시, IsOpen, Time.timeScale을 바꾼다.
+        /// 파편이 아닌 단서(조합으로 만든 열쇠)의 요약 패널을 이름과 설명만으로 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
+        /// title과 text를 사용하며, 패널 글, IsOpen, Time.timeScale을 바꾼다.
         /// </summary>
         public void OpenText(string title, string text)
         {
             if (IsOpen || !_director.CanOpenRecap) return;
-            _fragment = null;
             _titleText.text = title;
             _bodyText.text = text;
-            _playButton.gameObject.SetActive(false);
             _panel.SetActive(true);
             IsOpen = true;
             _savedTimeScale = Time.timeScale;
@@ -108,17 +100,6 @@ namespace EyeMaze
             ClosedFrame = Time.frameCount;
             Time.timeScale = _savedTimeScale;
             _panel.SetActive(false);
-        }
-
-        /// <summary>
-        /// 패널을 닫고 지금 보이던 파편의 회상을 다시 재생한다.
-        /// _fragment를 사용하며, 패널 상태와 디렉터의 회상 재생 상태를 바꾼다.
-        /// </summary>
-        private void Replay()
-        {
-            MemoryFragment fragment = _fragment;
-            Close();
-            _director.ReplayFlashback(fragment);
         }
     }
 }

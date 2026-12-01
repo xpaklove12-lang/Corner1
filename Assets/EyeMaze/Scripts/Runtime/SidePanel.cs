@@ -9,7 +9,8 @@ namespace EyeMaze
     public class SidePanel : MonoBehaviour
     {
         /// <summary>패널이 나오는 화면 가장자리</summary>
-        public enum Edge { Left, Bottom }
+        // 오른쪽 위 단서 칸이 오른쪽에서 나오도록 오른쪽 가장자리 추가
+        public enum Edge { Left, Bottom, Right }
 
         [Header("연결")]
         [Tooltip("밀어 내고 넣을 패널")]
@@ -40,9 +41,12 @@ namespace EyeMaze
             _progress = Mathf.MoveTowards(_progress, IsShown ? 1f : 0f, Time.unscaledDeltaTime / Mathf.Max(0.01f, _slideSeconds));
             // 패널 끝에서 화면 가장자리까지의 거리와 패널 크기만큼 밀어야 화면 밖으로 나간다.
             RectTransform parent = (RectTransform)_panel.parent;
+            // 오른쪽 가장자리는 패널 오른쪽 끝에서 화면 오른쪽 끝까지의 거리만큼 더 밀어 냄
             Vector2 hidden = _edge == Edge.Left
                 ? new Vector2(-(_panel.rect.width + _panel.anchorMin.x * parent.rect.width + _hiddenMargin), 0f)
-                : new Vector2(0f, -(_panel.rect.height + _panel.anchorMin.y * parent.rect.height + _hiddenMargin));
+                : _edge == Edge.Right
+                    ? new Vector2(_panel.rect.width + (1f - _panel.anchorMax.x) * parent.rect.width + _hiddenMargin, 0f)
+                    : new Vector2(0f, -(_panel.rect.height + _panel.anchorMin.y * parent.rect.height + _hiddenMargin));
             Vector2 pos = _shownPos + Vector2.Lerp(hidden, Vector2.zero, Mathf.SmoothStep(0f, 1f, _progress));
             if (_panel.anchoredPosition != pos) _panel.anchoredPosition = pos;
         }

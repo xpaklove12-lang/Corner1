@@ -28,8 +28,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("fragmentGroups")] private List<GameObject> _fragmentGroups = new List<GameObject>();
         [Tooltip("미로 모양 (seed)")]
         [SerializeField, FormerlySerializedAs("mazeSeed")] private int _mazeSeed = 12345;
-        // 층 문을 여는 플래그 목록 추가
-        [Tooltip("층 문을 여는 플래그. 0번이 1층으로 들어가는 문이다. 비우면 그 문은 신뢰로 열린다")]
+        // 신뢰 문을 없애며 동공 입구 칸을 더하고, 빈 칸은 닫힌 문이 되게 바꿈
+        [Tooltip("층 문과 동공 입구를 여는 플래그. 0번이 1층으로 들어가는 문이고, 마지막 칸(층 문 수 번째 칸)이 동공 입구다. 비우면 그 문은 닫힌 채로 남는다")]
         [SerializeField] private string[] _gateFlags = new string[0];
         [Tooltip("켜지면 손님의 의심이 풀린 것으로 보고 미로의 숨은 벽을 보여 주는 플래그. 비우면 숨은 벽이 처음부터 보인다")]
         [SerializeField] private string _doubtFlag = "";
@@ -84,14 +84,22 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>truth 판정 신뢰 기준. 회차 CSV truth 행의 truth_trust이며 없으면 null이다.</summary>
-        public int? TruthTrust => EndingData?.TruthTrust;
+        // 신뢰와 부담감을 없애며 truth·leave 판정 기준 공개를 지움
         /// <summary>truth 판정 열쇠 파편 Flag ID. 회차 CSV truth 행의 key_flag이며 비면 파편 조건이 없다.</summary>
         public string KeyFlag => EndingData?.KeyFlag ?? "";
-        /// <summary>leave 판정 신뢰 기준. 회차 CSV leave 행의 leave_trust이며 없으면 null이다.</summary>
-        public int? LeaveTrust => EndingData?.LeaveTrust;
-        /// <summary>leave 판정 부담 기준(0~1). 회차 CSV leave 행의 burden_limit이며 없으면 null이다.</summary>
-        public float? BurdenLimit => EndingData?.BurdenLimit;
+
+        void OnValidate()
+        {
+            // 층 문 수와 동공 입구까지 문 플래그 칸이 모자라면 편집기에서 알린다.
+            IrisMaze maze = FindAnyObjectByType<IrisMaze>(FindObjectsInactive.Include);
+            if (maze == null) return;
+            // 칸 수가 맞아도 비어 있는 칸을 함께 세어 알림
+            int missing = 0;
+            for (int i = 0; i < maze.LayerCount; i++)
+                if (i >= _gateFlags.Length || string.IsNullOrEmpty(_gateFlags[i])) missing++;
+            if (missing == 0) return;
+            Debug.LogWarning($"[상담] '{_personName}'의 문 플래그 {maze.LayerCount}칸 중 {missing}칸이 비었다. 층 문 {maze.LayerCount - 1}개와 동공 입구까지 {maze.LayerCount}칸이 필요하다. 빠진 문은 닫힌 채로 남는다.", this);
+        }
 
         /// <summary>
         /// 이 케이스의 파편 묶음 안에 있는 기억 파편을 모두 모은다 (꺼진 것 포함).

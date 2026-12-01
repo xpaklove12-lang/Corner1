@@ -228,7 +228,8 @@ namespace EyeMaze.EditorTools
             {
                 if (c.DialogueCsv == null) continue;
                 var ids = new HashSet<string>(c.Endings.Select(e => e.Id));
-                foreach (string must in new[] { "truth", "half", "leave" })
+                // 신뢰와 부담감을 없애며 게임이 더는 부르지 않는 leave 엔딩을 필수 목록에서 뺌
+                foreach (string must in new[] { "truth", "half" })
                     if (!ids.Contains(must)) Warn($"{c.DialogueCsv.name}.csv에 '{must}' 엔딩이 없다 (게임이 직접 부르는 엔딩).", c.DialogueCsv);
                 // 엔딩 판정의 열쇠 파편은 이 손님의 파편 중 Flag가 하나뿐인 것이어야 한다.
                 c.FindKeyFragment(out string keyError);
@@ -262,7 +263,7 @@ namespace EyeMaze.EditorTools
                 if (string.IsNullOrEmpty(f.Flag)) Warn($"파편 '{f.Title}'에 플래그가 없다.", f);
                 else if (!known.Contains(f.Flag)) Err($"파편 '{f.Title}'의 플래그 '{f.Flag}'가 Flags.csv에 없다.", f);
             }
-            // 회상 대본의 길이, 플래그, 사물 id를 검사한다
+            // 회상 대본의 길이와 플래그를 검사한다
             ValidateFlashbacks(known, Err, Warn);
             // 공용 문구와 씬 문구 파일의 번역을 검사한다
             TranslationCheck.Validate(Err, Warn);
@@ -270,10 +271,8 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 회상 대본(Flashbacks.csv)을 검사한다. 대본 줄이 12줄을 넘으면 경고, flag가 Flags.csv에 없거나 prop이 그 방에 없으면 오류로 알린다.
-        /// 방은 FlashbackPlayer.FindRoom과 같은 규칙으로 실제 재생될 방 하나다. 방은 플래그가 같은 첫 방이다.
-        /// 방이 없는 회상은 글로 나오므로 prop을 검사하지 않는다. 같은 플래그의 방이 둘 이상이면 경고한다.
-        /// known(Flags.csv의 id), err, warn과 열린 씬의 회상 방을 사용하며, err와 warn으로 문제를 남긴다. 파일이 없으면 검사하지 않는다.
+        /// 회상 대본(Flashbacks.csv)을 검사한다. 대본 줄이 12줄을 넘으면 경고, flag가 Flags.csv에 없으면 오류로 알린다.
+        /// known(Flags.csv의 id), err, warn을 사용하며, err와 warn으로 문제를 남긴다. 파일이 없으면 검사하지 않는다.
         /// </summary>
         private static void ValidateFlashbacks(HashSet<string> known, System.Action<string, Object> err, System.Action<string, Object> warn)
         {
@@ -282,46 +281,13 @@ namespace EyeMaze.EditorTools
             var errors = new List<string>();
             Dictionary<string, FlashbackScript.Flashback> flashbacks = FlashbackScript.Parse(asset, errors);
             foreach (string e in errors) err("Flashbacks.csv: " + e, asset);
-            // 후보 방을 합치지 않고 FindRoom처럼 실제 재생될 방 하나만 본다
-            FlashbackRoom[] rooms = PlayerRooms();
-            foreach (IGrouping<string, FlashbackRoom> g in rooms.GroupBy(r => r.Flag).Where(g => g.Count() > 1))
-                warn($"회상 방 플래그 '{g.Key}'를 쓰는 방이 {g.Count()}개다. 회상 재생기 목록의 첫 방 '{g.First().name}'만 재생된다.", g.First());
+            // 회상 방을 없애며 같은 플래그의 방이 여럿인지와 대본 사물이 방에 있는지 검사하던 것을 지움
             foreach (FlashbackScript.Flashback f in flashbacks.Values)
             {
                 if (f.LineCount > FLASHBACK_MAX_LINES)
                     warn($"Flashbacks.csv {f.Row}행 회상 '{f.Flag}'의 대본 줄이 {f.LineCount}줄이다. {FLASHBACK_MAX_LINES}줄 이하를 권장한다.", asset);
                 if (!known.Contains(f.Flag)) err($"Flashbacks.csv {f.Row}행 회상 플래그 '{f.Flag}'가 Flags.csv에 없다.", asset);
-
-                FlashbackRoom room = FirstRoom(rooms, f.Flag);
-                if (room == null) continue;
-                // 추가 소품 묶음 제거: 방 안의 모든 사물을 대본 사물 후보로 본다.
-                var propIds = new HashSet<string>();
-                foreach (FlashbackProp p in room.GetComponentsInChildren<FlashbackProp>(true))
-                    propIds.Add(p.Id);
-                foreach (FlashbackScript.Step s in f.Steps)
-                    if (!propIds.Contains(s.Prop)) err($"Flashbacks.csv {s.Row}행 prop '{s.Prop}'가 회상 '{f.Flag}'의 방에 없다.", asset);
             }
-        }
-
-        /// <summary>
-        /// 회상 재생기가 쓰는 회상 방 목록을 가져온다. 씬에 회상 재생기가 없으면 열린 씬의 모든 회상 방을 쓴다.
-        /// 열린 씬의 FlashbackPlayer와 FlashbackRoom을 사용하며, 빈 칸을 뺀 방 목록을 반환한다.
-        /// </summary>
-        private static FlashbackRoom[] PlayerRooms()
-        {
-            FlashbackPlayer player = Object.FindObjectsByType<FlashbackPlayer>(FindObjectsInactive.Include, FindObjectsSortMode.None).FirstOrDefault();
-            FlashbackRoom[] rooms = player != null ? player.Rooms : Object.FindObjectsByType<FlashbackRoom>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            return rooms.Where(r => r != null).ToArray();
-        }
-
-        /// <summary>
-        /// FlashbackPlayer.FindRoom과 같은 규칙으로 플래그가 같은 첫 방을 찾는다.
-        /// rooms와 flag를 사용하며, 찾은 방 또는 null을 반환한다.
-        /// </summary>
-        private static FlashbackRoom FirstRoom(FlashbackRoom[] rooms, string flag)
-        {
-            if (string.IsNullOrEmpty(flag)) return null;
-            return rooms.FirstOrDefault(r => r.Flag == flag);
         }
 
         /// <summary>

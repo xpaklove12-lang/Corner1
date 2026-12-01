@@ -147,11 +147,8 @@ namespace EyeMaze
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
                 if (_state == State.Encounter && _director != null && _director.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
-                // 수정(016): 패드로는 회상 글이 다 찍힐 때까지 기다려야 하던 것을 아래 버튼으로 줄 전체를 바로 보이게 바꿨다.
-                if (FlashbackPlayer.IsPlaying && pad.buttonSouth.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
             }
-            // 회상이 재생되는 동안에는 Q(자리 떠나기)를 처리하지 않는다
-            if (FlashbackPlayer.IsPlaying) leave = false;
+            // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 
             switch (_state)
             {
@@ -206,7 +203,7 @@ namespace EyeMaze
                             else _director.NextHeartLine();
                         }
                         else if (_director.IsReadingResponse && interact) _director.NextResponseLine();
-                        // 시작 대화 중 Q는 휴식 신호가 있으면 승낙을 기록하고 바로 나간다. 미로 스테이지에서는 자리를 뜰 수 없다.
+                        // 시작 대화 중 Q는 바로 나간다. 미로 스테이지에서는 자리를 뜰 수 없다.
                         else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && !_director.MazeStage && leave) LeaveTalk();
                     }
                     break;
@@ -221,12 +218,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화 중 자리를 뜬다. 휴식 신호가 있으면 쉬어 주기로 기록한 뒤 나간다.
-        /// 디렉터의 휴식 신호를 사용하며, 디렉터의 휴식 상태와 화면 상태를 바꾼다.
+        /// 대화 중 자리를 뜬다.
+        /// 입력값은 없으며, 화면 상태를 바꾼다.
         /// </summary>
         private void LeaveTalk()
         {
-            if (_director.RestRequested) _director.AcceptRest();
+            // 부담감을 없애며 휴식 신호를 쉬어 주기로 기록하던 것을 지움
             BeginReturn(false);
         }
 
@@ -411,8 +408,7 @@ namespace EyeMaze
                 if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
                 ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
             }
-            // 쉬어 주고 돌아오면 상담실에서 내담자의 리액션을 보여 준다.
-            else if (_director != null && _director.RestAccepted && _currentNpc != null) _currentNpc.TryTalk(this, TalkScript.Rest, null, null);
+            // 부담감을 없애며 쉬어 주고 돌아왔을 때 내담자의 리액션을 보여 주던 것을 지움
             _returnResolved = false;
         }
 

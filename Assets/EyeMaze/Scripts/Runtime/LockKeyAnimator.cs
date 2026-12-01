@@ -6,7 +6,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 단서 칸의 열쇠를 의문 문장 창의 자물쇠에 끼우는 연출. 열쇠가 날아가 열쇠 구멍에 들어간 뒤, 맞으면 자물쇠 고리가 열리고 틀리면 튕겨 나오며 자물쇠가 떨린다.
+    /// 단서 칸의 열쇠를 의문 문장 창의 자물쇠에 끼우는 연출. 열쇠가 날아가 열쇠 구멍에 들어간 뒤, 맞으면 자물쇠가 열쇠와 함께 먼지로 흩어지고 틀리면 튕겨 나오며 자물쇠가 떨린다.
     /// 게임이 멈춰도 실제 시간으로 움직이고, 의문 문장 창이 사라지면 자물쇠를 닫힌 모습으로 되돌린다.
     /// </summary>
     public class LockKeyAnimator : MonoBehaviour
@@ -25,9 +25,9 @@ namespace EyeMaze
         [Header("시간")]
         [SerializeField] private float _flySeconds = 0.35f;
         [SerializeField] private float _insertSeconds = 0.15f;
-        [SerializeField] private float _openSeconds = 0.25f;
-        [Tooltip("자물쇠가 열린 뒤 대화로 넘어가기 전까지 머무는 시간(초)")]
-        [SerializeField] private float _holdSeconds = 0.35f;
+        // 맞는 열쇠의 자물쇠 열림과 머무는 시간을 먼지로 흩어지는 시간으로 바꿈
+        [Tooltip("맞는 열쇠가 닿은 뒤 자물쇠와 열쇠가 먼지로 흩어지는 시간(초)")]
+        [SerializeField] private float _dustSeconds = 0.6f;
         [Tooltip("틀린 열쇠가 튕겨 나오고 자물쇠가 떠는 시간(초)")]
         [SerializeField] private float _rejectSeconds = 0.4f;
 
@@ -54,11 +54,12 @@ namespace EyeMaze
             if (!Application.isPlaying || _running != null || _group.alpha > 0f) return;
             // 창이 다 사라지면 다음 문을 위해 닫힌 자물쇠로 되돌린다.
             _lock.Open = 0f;
+            _lock.Dust = 0f;
             if (_key.gameObject.activeSelf) _key.gameObject.SetActive(false);
         }
 
         /// <summary>
-        /// 열쇠를 from 자리에서 자물쇠로 날려 끼운다. 맞으면 고리가 열린 뒤 done을 부르고, 틀리면 튕겨 나오며 자물쇠와 테두리가 떤다.
+        /// 열쇠를 from 자리에서 자물쇠로 날려 끼운다. 맞으면 열쇠가 자물쇠에 닿는 순간 done을 부르고 자물쇠와 열쇠가 먼지로 흩어지며, 틀리면 튕겨 나오며 자물쇠와 테두리가 떤 뒤 done을 부른다.
         /// flag(열쇠 모양), color, from(출발 자리), right, done을 사용하며, 열쇠와 자물쇠의 모습을 바꾼다.
         /// </summary>
         public void Play(string flag, Color color, RectTransform from, bool right, Action done)
@@ -68,12 +69,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 날아가기, 끼우기, 열리기 또는 튕기기를 차례로 진행한다.
-        /// flag, color, start(출발 월드 자리), right, done을 사용하며, 열쇠의 자리와 표시, 자물쇠의 열림과 자리를 바꾼다.
+        /// 날아가기, 끼우기, 먼지로 흩어지기 또는 튕기기를 차례로 진행한다.
+        /// flag, color, start(출발 월드 자리), right, done을 사용하며, 열쇠의 자리와 색과 표시, 자물쇠의 먼지 진행과 자리를 바꾼다.
         /// </summary>
         private IEnumerator Run(string flag, Color color, Vector3 start, bool right, Action done)
         {
             _lock.Open = 0f;
+            _lock.Dust = 0f;
             _lockRect.anchoredPosition = _lockBasePos;
             _key.Seed = KeyGraphic.SeedOf(flag);
             _key.color = color;
@@ -87,15 +89,20 @@ namespace EyeMaze
 
             if (right)
             {
-                for (float t = 0f; t < _openSeconds; t += Time.unscaledDeltaTime)
+                // 자물쇠가 열린 뒤 알리던 것을, 열쇠가 닿는 순간 알리고 자물쇠와 열쇠가 먼지로 흩어지게 바꿈
+                done?.Invoke();
+                Color keyColor = color;
+                for (float t = 0f; t < _dustSeconds; t += Time.unscaledDeltaTime)
                 {
-                    _lock.Open = Mathf.SmoothStep(0f, 1f, t / _openSeconds);
+                    float k = t / _dustSeconds;
+                    _lock.Dust = k;
+                    keyColor.a = color.a * (1f - Mathf.Clamp01(k * 2f));
+                    _key.color = keyColor;
                     yield return null;
                 }
-                _lock.Open = 1f;
-                yield return new WaitForSecondsRealtime(_holdSeconds);
+                _lock.Dust = 1f;
+                _key.gameObject.SetActive(false);
                 _running = null;
-                done?.Invoke();
                 yield break;
             }
 

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -13,7 +12,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 만남 화면의 흐름: 시작 대화 → 미로 스테이지(미로 탐색, 기억 파편 모으기, 문 앞과 파편 뒤의 대화) → 더 깊은 층 → 심연.
-    /// 미로 스테이지에서는 대화 CSV의 trigger 장면이 문에 막힘, 파편 읽기, 새 층, 부담감을 계기로 나온다.
+    /// 미로 스테이지에서는 대화 CSV의 trigger 장면이 문에 막힘, 파편 읽기, 새 층을 계기로 나온다.
     /// Play 모드에서는 WASD / 방향키 / 왼쪽 스틱으로 이동하고, 1~4로 대화를 고르고, R로 처음부터 한다.
     /// 대화는 지금 손님의 대화 CSV(ClientCase.DialogueCsv)에서 읽는다.
     /// 에디트 모드에서는 디렉터 인스펙터의 버튼으로 같은 조작을 한다.
@@ -41,14 +40,11 @@ namespace EyeMaze
         private const string TRIGGER_GATE_WAIT = "gate_wait:";
         /// <summary>단서가 모자란 잠긴 문에 막힐 때마다 화면 가운데에 띄울 내담자에 대한 의문. 뒤에 문을 여는 플래그가 붙는다</summary>
         private const string TRIGGER_GATE_QUESTION = "gate_question:";
-        /// <summary>잠긴 문을 계속 밀어 부담감이 올랐을 때의 계기</summary>
-        private const string TRIGGER_GATE_PUSH = "gate_push:";
+        // 부담감을 없애며 잠긴 문 반복(gate_push)과 부담감(burden) 계기를 지움
         /// <summary>파편을 주웠을 때의 계기. 뒤에 파편 플래그가 붙는다</summary>
         private const string TRIGGER_PICKUP = "pickup:";
         /// <summary>새 층에 처음 들어섰을 때의 계기. 뒤에 층 번호가 붙는다</summary>
         private const string TRIGGER_LAYER = "layer:";
-        /// <summary>부담감이 정해 둔 값에 닿았을 때의 계기. 뒤에 0~1 값이 붙는다</summary>
-        private const string TRIGGER_BURDEN = "burden:";
         /// <summary>잠긴 문에 막힌 것을 기다리는 줄에 넣을 때 쓰는 내부 표시. 꺼낼 때 gate나 gate_wait로 바뀐다</summary>
         private const string PENDING_APPROACH = "approach:";
         /// <summary>두 열쇠를 조합할 때의 계기. 뒤에 두 단서 플래그를 +로 이어 붙인다(순서 상관없음)</summary>
@@ -69,11 +65,9 @@ namespace EyeMaze
         [SerializeField] private TextAsset _flagsCsv;
         [Tooltip("공용 문구 표 (Data/Loc/UI.csv). 안내/시스템 문구를 여기서 읽는다")]
         [SerializeField] private TextAsset _stringsCsv;
-        // 회상 대본과 회상 재생기 연결 추가
-        [Tooltip("회상 대본 (Data/Flashbacks.csv). Flags.csv와 같은 때에 읽는다")]
+        // 회상 방을 없애며 회상 재생기 연결을 지우고 회상 대본만 남김
+        [Tooltip("회상 대본 (Data/Flashbacks.csv). 파편을 주울 때의 감정 변화와 뒤에 나타나는 파편을 여기서 읽는다")]
         [SerializeField] private TextAsset _flashbacksCsv;
-        [Tooltip("파편 회상을 재생하는 회상 화면. 비우면 모든 파편이 글로 나온다")]
-        [SerializeField] private FlashbackPlayer _flashback;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("mode")] private Mode _mode = Mode.Talk;
@@ -104,16 +98,11 @@ namespace EyeMaze
         [SerializeField] private float _barkSecondsPerChar = 0.08f;
 
         [Header("결말")]
-        [Tooltip("이 손님의 결말들. 파편에 닿거나, 신뢰가 바닥나거나, 특정 선택지를 고르면 끝난다")]
+        [Tooltip("이 손님의 결말들. 가장 반짝이는 파편에 닿거나 특정 선택지를 고르면 끝난다")]
         [SerializeField, FormerlySerializedAs("endings")] private List<EndingDef> _endings = new List<EndingDef>();
-        [Tooltip("파편에 닿았을 때 이 신뢰 이상 + 열쇠 파편을 모았으면 truth, 아니면 half 엔딩")]
-        [SerializeField, FormerlySerializedAs("truthTrust")] private int _truthTrust = 3;
-        [Tooltip("진짜 결말에 꼭 필요한 기억 파편 (없으면 신뢰만 봄). 케이스를 불러오면 회차 CSV의 key_flag로 찾은 파편으로 바뀐다")]
+        // 신뢰와 부담감을 없애며 truth 신뢰 기준과 leave 신뢰·부담 기준을 지움
+        [Tooltip("진짜 결말에 꼭 필요한 기억 파편. 파편에 닿았을 때 이 파편을 주웠으면 truth, 아니면 half 엔딩 (없으면 늘 truth). 케이스를 불러오면 회차 CSV의 key_flag로 찾은 파편으로 바뀐다")]
         [SerializeField, FormerlySerializedAs("keyFragment")] private MemoryFragment _keyFragment;
-        [Tooltip("신뢰가 이 값 이하로 떨어지면 leave 엔딩 (그 사람이 떠남)")]
-        [SerializeField, FormerlySerializedAs("leaveTrust")] private int _leaveTrust = -2;
-        [Tooltip("부담감이 이 값(0~1)에 닿으면 leave 엔딩. 케이스를 불러오면 회차 CSV의 burden_limit으로 바뀐다")]
-        [SerializeField, Range(0.01f, 1f)] private float _burdenLimit = 1f;
         [Tooltip("지금 진행 중인 엔딩 id")]
         [SerializeField, FormerlySerializedAs("currentEnding")] private string _currentEnding;
         // 케이스의 회차 CSV에서 읽은 열쇠 파편 Flag ID (비면 파편 조건 없음)
@@ -175,26 +164,7 @@ namespace EyeMaze
         [Tooltip("손님의 의심이 풀렸을 때 숨은 벽이 다 나타나기까지 걸리는 시간(초)")]
         [SerializeField] private float _hiddenWallRevealSeconds = 0.6f;
 
-        [Header("부담감")]
-        [Tooltip("지금 부담감 (0~1). 들여다보는 동안 차오르고, 가득 차면 leave 엔딩이 된다")]
-        [SerializeField, Range(0f, 1f)] private float _burden;
-        [Tooltip("신뢰 0일 때 0에서 가득까지 걸리는 들여다보기 시간(초)")]
-        [SerializeField] private float _burdenFillSeconds = 85.8f;
-        [Tooltip("신뢰 1당 늘어나는 시간(초)")]
-        [SerializeField] private float _burdenSecondsPerTrust = 17.2f;
-        [Tooltip("좋은 말을 처음 했을 때 줄어드는 양")]
-        [SerializeField, Range(0f, 1f)] private float _burdenRelief = 0.25f;
-        // 안 좋은 말을 했을 때 늘어나는 양 추가
-        [Tooltip("안 좋은 말을 했을 때 늘어나는 양")]
-        [SerializeField, Range(0f, 1f)] private float _burdenWrongChoice = 0.1f;
-        [Tooltip("가득 찼을 때 엔딩 앞에 보이는 한 줄. '은재'는 지금 손님 이름으로 바뀐다")]
-        [SerializeField, TextArea(1, 3)] private string _burdenEndLine = "은재가 시선을 피했다. 더는 마주 보기 힘든 것 같다.";
-        // 휴식 신호를 보고 쉬어 주었을 때의 감소량, 문구, 눈 연출 추가
-        [Tooltip("휴식 신호를 보고 쉬어 준 뒤 돌아왔을 때 줄어드는 양")]
-        [SerializeField, Range(0f, 1f)] private float _burdenRestRelief = 0.4f;
-        [Tooltip("쉬어 주고 돌아왔을 때 보이는 문구. '은재'는 지금 손님 이름으로 바뀐다")]
-        [SerializeField, TextArea(1, 3)] private string _restReturnMessage = "은재의 얼굴이 조금 편해졌다.\n(부담이 줄었다.)";
-        [SerializeField] private ClientTearCue _tearCue = new ClientTearCue();
+        // 부담감을 없애며 부담감 값, 차오름, 증감, 가득 참 문구, 휴식 신호와 눈물 신호 설정을 지움
 
         // 벽 부딪힘 밀려남 설정
         [Header("벽 부딪힘")]
@@ -209,15 +179,9 @@ namespace EyeMaze
         [SerializeField] private float _knockbackSeconds = 0.18f;
         [Tooltip("한 번 부딪힌 뒤 다시 부딪힘으로 치기까지 기다리는 시간(초)")]
         [SerializeField] private float _bumpCooldown = 0.45f;
-        // 부딪힘마다 오르던 부담감을 잠긴 문 반복 접촉 설정으로 바꿈
-        [Tooltip("부담감이 오르는 잠긴 문 접촉 횟수")]
-        [SerializeField] private int _gatePushCount = 3;
-        [Tooltip("접촉 횟수를 세는 제한 시간(초). 첫 접촉 뒤 이 시간이 지나면 다시 센다")]
-        [SerializeField] private float _gatePushWindow = 10f;
-        [Tooltip("새 접촉으로 세기 위해 문에서 떨어져 있어야 하는 시간(초)")]
+        // 부담감을 없애며 잠긴 문 반복 접촉의 횟수, 제한 시간, 부담감 증가 설정을 지움
+        [Tooltip("잠긴 문에 새로 닿은 것으로 세기 위해 문에서 떨어져 있어야 하는 시간(초)")]
         [SerializeField] private float _gatePushGap = 0.4f;
-        [Tooltip("횟수에 닿았을 때 오르는 부담감 (0~1)")]
-        [SerializeField, Range(0f, 1f)] private float _gatePushBurden = 0.1f;
         [Tooltip("부딪혔을 때 미로가 지지직 흐려지는 시간(초)")]
         [SerializeField] private float _glitchSeconds = 0.3f;
         [Tooltip("미로 초점이 가장 크게 떨어지는 양. 0이면 지지직 연출이 없다")]
@@ -233,6 +197,9 @@ namespace EyeMaze
         [SerializeField] private float _emotionEyeSeconds = 1f;
         [Tooltip("시선 피함으로 동공이 비켜날 수 있는 최대 거리")]
         [SerializeField] private float _gazeShiftMax = 0.05f;
+        // 감정별 눈 변화를 끄며 평상시 홍채 색을 Inspector에서 정하게 추가
+        [Tooltip("평상시 홍채에 섞는 색. 감정별 눈 변화를 꺼 두어 늘 이 색을 쓴다")]
+        [SerializeField] private Color _neutralIrisTint = new Color(0.5f, 0.52f, 0.58f, 0.3f);
 
         [Header("연출")]
         [SerializeField, FormerlySerializedAs("talkWallAlpha"), Range(0f, 1f)] private float _talkWallAlpha = 0.22f;
@@ -271,9 +238,7 @@ namespace EyeMaze
         [NonSerialized] private Vector2 _knockbackDir;
         [NonSerialized] private float _knockbackT = -1f;
         [NonSerialized] private float _bumpCooldownT;
-        // 잠긴 문 접촉 횟수, 첫 접촉 뒤 지난 시간, 마지막으로 막힌 뒤 지난 시간
-        [NonSerialized] private int _gatePushes;
-        [NonSerialized] private float _gatePushWindowT;
+        // 잠긴 문에 마지막으로 막힌 뒤 지난 시간
         [NonSerialized] private float _gateIdleT;
         // 초점 요동 중인지, 남은 시간, 요동 전 초점, 다음 무작위 값까지 남은 시간, 지금 무작위 값
         [NonSerialized] private bool _glitching;
@@ -299,7 +264,7 @@ namespace EyeMaze
         [NonSerialized] private readonly HashSet<string> _readyGatesBefore = new HashSet<string>();
         [NonSerialized] private readonly HashSet<string> _readyGatesNow = new HashSet<string>();
         [NonSerialized] private bool _gateHintPending;
-        // 자물쇠에 끼워 쓴 열쇠, 맞는 열쇠를 끼우는 연출을 기다리는 중인지, 자동 문 앞 대화 중인지, 그 대화가 끝날 때 켤 문 플래그
+        // 자물쇠에 끼워 쓴 열쇠, 맞는 열쇠가 자물쇠로 날아가는 중인지, 자동 문 앞 대화 중인지, 그 대화가 끝날 때 켤 플래그
         [NonSerialized] private readonly HashSet<string> _consumedClues = new HashSet<string>();
         // 조합으로 만든 열쇠와 그 색, 단서 칸에 보일 단서 목록과 플래그별 파편
         [NonSerialized] private readonly List<string> _madeKeys = new List<string>();
@@ -311,6 +276,14 @@ namespace EyeMaze
         [NonSerialized] private string _combineA;
         [NonSerialized] private string _combineB;
         [NonSerialized] private bool _keyTalkPending;
+        // 자물쇠로 날아가는 열쇠와 그 열쇠가 열 문의 플래그, 문이 있는 고리. 날아가는 동안 문이 다시 만들어져도 같은 문을 찾는 데 쓴다.
+        [NonSerialized] private string _pendingKey;
+        [NonSerialized] private string _pendingGateFlag;
+        [NonSerialized] private int _pendingGateRing = -1;
+        // 열쇠로 연 문 앞 대화가 끝날 때 문이 열렸다고 알릴지
+        [NonSerialized] private bool _keyGateOpened;
+        // 문 앞 대화 뒤 문이 열렸다는 한마디는 이동을 막지 않도록 그 글을 기억함
+        [NonSerialized] private string _freeMoveBark;
         [NonSerialized] private bool _autoTalk;
         [NonSerialized] private readonly List<string> _deferredFlags = new List<string>();
         // 파편을 주운 뒤 대화 칸에 차례로 띄울 조사 글
@@ -328,10 +301,7 @@ namespace EyeMaze
         [NonSerialized] private int _responseDoneFrame = -1;
         // 화면에 보이는 선택지의 CSV 순번 목록 추가
         [NonSerialized] private readonly List<int> _visibleChoiceIndices = new List<int>();
-        // 휴식 신호, 대사 표시, 승낙 상태 추가
-        [NonSerialized] private bool _restRequested;
-        [NonSerialized] private bool _restAccepted;
-        [NonSerialized] private string _restLine;
+        // 부담감을 없애며 휴식 신호, 대사 표시, 승낙 상태를 지움
         [NonSerialized] private Pupil _pupil;
         // 마지막으로 상황 문구를 대화 기록에 남긴 장면 추가
         [NonSerialized] private DialogueScript.Node _loggedNode;
@@ -384,8 +354,6 @@ namespace EyeMaze
         public string Message { get => _message; set => _message = value; }
         /// <summary>켜져 있으면 Space로 시선을 거두지 못하고 미로에 머문다. 테스트 씬에서 쓴다.</summary>
         public bool GazeLocked { get; set; }
-        /// <summary>켜져 있으면 들여다보는 동안 부담감이 차지 않는다. 테스트 씬에서 쓴다.</summary>
-        public bool BurdenPaused { get; set; }
         /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. 테스트 씬에서 쓴다.</summary>
         public bool BlinkPaused { get; set; }
         /// <summary>눈을 깜빡이는 중이거나 뜬 직후라 움직일 수 없는지</summary>
@@ -411,20 +379,8 @@ namespace EyeMaze
         private string IntroText => _activeCase != null && !string.IsNullOrEmpty(_activeCase.IntroMessage) ? _activeCase.IntroMessage : _introMessage;
         private string AbyssText => _activeCase != null && !string.IsNullOrEmpty(_activeCase.AbyssMessage) ? _activeCase.AbyssMessage : _abyssMessage;
         public ClientCase ActiveCase => _activeCase;
-        // 부담감 막대를 가리는 데 쓰는 눈꺼풀 닫힘 정도 공개
-        public float BlinkAmount => _blinkAmount;
+        // 부담감과 신뢰를 없애며 부담감 막대용 눈꺼풀 값, 부담감, 휴식 신호, 신뢰 기준 공개를 지움
         public string ReturnText => Strings.Get("ui.return_choice", _returnText);
-        public float Burden => _burden;
-        /// <summary>내담자의 휴식 신호가 나타난 상태인지</summary>
-        public bool RestRequested => _restRequested;
-        /// <summary>신호 동안 장면 설명 자리에 보여 줄 쉬자는 대사</summary>
-        public string RestLine => _restLine;
-        /// <summary>쉬어 주기로 해서 상담실로 돌아가는 중이거나 돌아온 상태인지</summary>
-        public bool RestAccepted => _restAccepted;
-        /// <summary>진실 엔딩에 필요한 신뢰 (지금 손님 기준)</summary>
-        public int TruthTrust => _truthTrust;
-        /// <summary>이 신뢰 이하가 되면 손님이 떠난다 (지금 손님 기준, 음수)</summary>
-        public int LeaveTrust => _leaveTrust;
 
         /// <summary>대화 중이고 시작 장면이 아니며 4번 칸이 비어 있으면 처음 이야기로 돌아가는 공통 선택지를 고를 수 있다.</summary>
         public bool CanReturnToStart
@@ -454,6 +410,9 @@ namespace EyeMaze
         public event Action<string> CombineFinished;
         /// <summary>조합 화면이 열려 있는지</summary>
         public bool IsCombining { get; private set; }
+        // 열쇠가 자물쇠로 날아가는 중인지 조합 메뉴에서 알 수 있게 공개함
+        /// <summary>맞는 열쇠가 자물쇠로 날아가는 중이라 아직 문을 열지 않았는지</summary>
+        public bool KeyTalkPending => _keyTalkPending;
         /// <summary>조합 화면에서 처음 고른 단서 플래그</summary>
         public string CombineFirst { get; private set; }
 
@@ -464,7 +423,7 @@ namespace EyeMaze
         public bool InAbyss => _mode == Mode.Gaze && _inAbyss;
         /// <summary>파편 요약 패널을 열 수 있는 상태인지</summary>
         public bool CanOpenRecap => Application.isPlaying && _acceptInput && _mode != Mode.Ending && !_inAbyss && !_reading
-            && !IsReadingResponse && !FlashbackPlayer.IsPlaying && _blinkPhase < 0f && !_wallChange.IsPlaying && !DialogueLog.BlocksInput;
+            && !IsReadingResponse && _blinkPhase < 0f && !_wallChange.IsPlaying && !DialogueLog.BlocksInput;
 
         /// <summary>파편을 읽는 중이면 시선이 멈춘다.</summary>
         public bool IsReading => _mode == Mode.Gaze && _reading;
@@ -574,14 +533,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 계산 플래그의 condition에서 쓰는 수치를 알려준다.
-        /// name(trust / dilation)을 사용하며, 지금 상대의 값 또는 null을 반환한다.
+        /// 계산 플래그의 condition에서 쓰는 수치를 알려준다. 신뢰(trust)는 값을 주지 않아 신뢰로 계산하는 플래그는 늘 꺼져 있다.
+        /// name(dilation)을 사용하며, 지금 상대의 값 또는 null을 반환한다.
         /// </summary>
         private float? FlagValue(string name)
         {
             switch (name)
             {
-                case "trust": return _person != null ? _person.Trust : (float?)null;
+                // 신뢰를 없애며 trust 값을 지워 신뢰 비교가 늘 거짓이 되게 함
                 case "dilation": return _person != null ? _person.Dilation : (float?)null;
                 default: return null;
             }
@@ -591,8 +550,8 @@ namespace EyeMaze
         {
             if (_maze != null)
             {
-                // 회상 중에는 회상 재생기가 가라앉힌 투명도를 곱한다
-                float a = (_mode == Mode.Gaze ? 1f : _talkWallAlpha) * (_flashback != null ? _flashback.MazeAlpha : 1f);
+                // 회상 방을 없애며 회상 재생기의 미로 투명도를 곱하던 것을 지움
+                float a = _mode == Mode.Gaze ? 1f : _talkWallAlpha;
                 if (!Mathf.Approximately(_maze.WallAlpha, a)) _maze.WallAlpha = a;
             }
             if (_cursor != null)
@@ -629,27 +588,25 @@ namespace EyeMaze
             if (_blinkPhase >= 0f) AdvanceBlink(dt);
             if (_eye == null && _maze != null) _eye = _maze.GetComponentInParent<EyeVisual>();
             if (_eye != null) _eye.Closed = _blinkAmount;
-            // 휴식 상태인 동안 동공 떨림과 눈물 신호를 보여 준다.
+            // 부담감을 없애며 휴식 신호의 동공 떨림과 눈물 신호를 지우고, 감정 눈 표현에 쓸 동공만 찾음
             if (_eye != null && _pupil == null) _pupil = _eye.GetComponentInChildren<Pupil>(true);
-            _tearCue.Tick(dt, _mode != Mode.Ending && (_restRequested || _restAccepted), _maze, _eye, _pupil);
-            // 휴식 신호 뒤에 감정 전환을 진행하고 눈 표현을 전달한다.
+            // 감정 전환을 진행하고 눈 표현을 전달한다.
             TickEmotion(dt);
 
             // 벽에 부딪힌 뒤 밀려남, 대기 시간, 초점 요동을 진행한다.
             TickKnockback(dt);
             TickGlitch(dt);
-            // 잠긴 문 반복 접촉의 시간을 잰다.
+            // 잠긴 문에서 떨어져 있던 시간을 잰다.
             TickGatePush(dt);
 
-            // 들여다보는 동안 정해진 시간마다 눈을 깜빡이고, 부담감이 차오른다.
+            // 들여다보는 동안 정해진 시간마다 눈을 깜빡인다.
             // 파편을 읽은 뒤의 벽 변화 연출을 진행한다.
             if (_respawnEffectT >= 0f) TickRespawnEffect(dt);
+            // 부담감을 없애며 들여다보는 동안 부담감을 채우던 것을 지움
             if (_mode == Mode.Gaze && !_inAbyss && !_reading)
             {
                 // 벽 변화 연출 중에는 깜빡임 시간을 세지 않는다.
                 if (_respawnEffectT < 0f && !BlinkPaused) TickBlink(dt);
-                // 깜빡임 회전과 벽 변화 연출 중에는 부담감을 채우지 않음
-                if (Application.isPlaying && !_blinkTurning && !_wallChange.IsPlaying && !BurdenPaused) TickBurden(dt);
             }
             if (_reading) _readT += dt;
 
@@ -679,15 +636,10 @@ namespace EyeMaze
             _activeCase = c;
             if (_person != null) _person.DisplayName = c.PersonName;
             _endings = c.Endings;
-            // 엔딩 판정 기준은 회차 CSV에서 읽는다. 값이 없거나 열쇠 파편을 못 찾으면 알리고, 파편 조건은 충족되지 않은 것으로 본다.
-            _truthTrust = c.TruthTrust ?? _truthTrust;
-            _leaveTrust = c.LeaveTrust ?? _leaveTrust;
-            _burdenLimit = c.BurdenLimit ?? _burdenLimit;
+            // 신뢰와 부담감을 없애며 엔딩 판정 기준은 열쇠 파편만 읽음. 열쇠 파편을 못 찾으면 알리고, 파편 조건은 충족되지 않은 것으로 본다.
             _keyFlag = c.KeyFlag;
             _keyFragment = c.FindKeyFragment(out string keyError);
             if (keyError.Length > 0) Debug.LogError($"[엔딩 판정] {keyError} truth 엔딩은 나오지 않는다.", c);
-            if (c.TruthTrust == null || c.LeaveTrust == null || c.BurdenLimit == null)
-                Debug.LogError($"[엔딩 판정] {c.PersonName}의 회차 CSV에 truth_trust, leave_trust, burden_limit 중 빠진 값이 있다. 디렉터의 값을 쓴다.", c);
             if (!string.IsNullOrEmpty(c.IntroMessage)) _introMessage = c.IntroMessage;
             if (!string.IsNullOrEmpty(c.IdleSituation)) _idleSituation = c.IdleSituation;
             if (!string.IsNullOrEmpty(c.AbyssMessage)) _abyssMessage = c.AbyssMessage;
@@ -825,8 +777,6 @@ namespace EyeMaze
             _message = why;
             // 밀려남과 초점 요동을 멈춘다.
             StopBump();
-            // 시선을 거두면 잠긴 문 접촉 횟수를 0으로 되돌린다.
-            ResetGatePush();
         }
 
         /// <summary>
@@ -839,7 +789,8 @@ namespace EyeMaze
             // 파편을 읽은 뒤의 벽 변화 연출 중에도 이동 입력을 받지 않는다.
             if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f) { _velocity = Vector2.zero; return; }
             // 대화 칸에 글이 떠 있는 동안에는 움직이지 않는다.
-            if (MessageHoldsMaze) { _velocity = Vector2.zero; return; }
+            // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
+            if (MessageHoldsMaze && _message != _freeMoveBark) { _velocity = Vector2.zero; return; }
             // 맞는 열쇠를 자물쇠에 끼우는 동안에는 움직이지 않는다.
             if (_keyTalkPending || IsCombining) { _velocity = Vector2.zero; return; }
             // 밀려나는 동안에는 이동 입력을 받지 않는다.
@@ -889,7 +840,6 @@ namespace EyeMaze
             // 일반 벽도 잠긴 문과 같이 시선을 번쩍이게 한다. 잠긴 문 문구는 GateBlocked가 이미 띄웠다.
             _bumpFlash = Mathf.Max(_bumpFlash, 0.6f);
             StartGlitch();
-            // 일반 벽 부딪힘으로는 부담감을 바꾸지 않는다. 잠긴 문 반복 접촉은 GateBlocked에서 센다.
         }
 
         /// <summary>
@@ -1529,46 +1479,7 @@ namespace EyeMaze
             if (Mathf.Abs(_mazeTurnDeg + _blinkTurnDelta) > _blinkTurnLimitDeg + 0.01f) _blinkTurnDelta = -_blinkTurnDelta;
         }
 
-        /// <summary>
-        /// 들여다보는 동안 부담감을 채운다. 신뢰가 높을수록 느리게 차고, 가득 차면 leave 엔딩을 시작한다.
-        /// dt와 상대의 신뢰를 사용하며, _burden과 모드를 바꾼다.
-        /// </summary>
-        private void TickBurden(float dt)
-        {
-            int trust = _person != null ? Mathf.Max(0, _person.Trust) : 0;
-            float seconds = Mathf.Max(0.1f, _burdenFillSeconds + _burdenSecondsPerTrust * trust);
-            _burden = Mathf.Min(1f, _burden + dt / seconds);
-            QueueBurdenTriggers();
-            if (_burden < _burdenLimit) return;
-            EndByBurden();
-        }
-
-        /// <summary>
-        /// 부담감이 burden 계기 장면의 값에 닿았으면 그 계기를 기다리는 줄에 넣는다.
-        /// 지금 대화의 장면들과 _burden, _firedTriggers를 사용하며, _pendingTriggers를 바꾼다.
-        /// </summary>
-        private void QueueBurdenTriggers()
-        {
-            DialogueScript s = Script;
-            if (!_mazeStage || s == null) return;
-            foreach (DialogueScript.Node n in s.Nodes)
-            {
-                if (!n.Trigger.StartsWith(TRIGGER_BURDEN) || _firedTriggers.Contains(n.Trigger)) continue;
-                if (float.TryParse(n.Trigger.Substring(TRIGGER_BURDEN.Length), NumberStyles.Float, CultureInfo.InvariantCulture, out float at) && _burden >= at)
-                    QueueTrigger(n.Trigger);
-            }
-        }
-
-        /// <summary>
-        /// 부담감이 가득 차서 상담을 끝낸다. leave 엔딩이 없는 손님이면 시선만 거둔다.
-        /// _burdenEndLine과 지금 손님의 엔딩 목록을 사용하며, 모드를 엔딩 또는 대화로 바꾼다.
-        /// </summary>
-        private void EndByBurden()
-        {
-            string line = Personalize(Strings.Get("msg.burden_end", _burdenEndLine));
-            if (FindEnding("leave") != null) StartEnding("leave", line);
-            else ExitGaze(line);
-        }
+        // 부담감을 없애며 부담감 차오름, burden 계기, 가득 차서 끝나는 처리를 지움
 
         /// <summary>
         /// 들여다본 시간을 쌓아 _blinkInterval초마다 눈을 깜빡인다.
@@ -1587,17 +1498,17 @@ namespace EyeMaze
         // 심연과 결말
 
         /// <summary>
-        /// 가장 반짝이는 파편에 닿아 마음이 들린다. 신뢰와 열쇠 파편에 따라 truth / half 엔딩이 된다.
-        /// 상대의 신뢰와 열쇠 파편을 사용하며, 엔딩을 시작한다. CoreTouchOverride가 있으면 엔딩 대신 그것을 부른다.
+        /// 가장 반짝이는 파편에 닿아 마음이 들린다. 열쇠 파편을 주웠는지에 따라 truth / half 엔딩이 된다.
+        /// 열쇠 파편을 사용하며, 엔딩을 시작한다. CoreTouchOverride가 있으면 엔딩 대신 그것을 부른다.
         /// </summary>
         public void TouchCore()
         {
             if (_core != null) _core.Touch();
             if (CoreTouchOverride != null) { CoreTouchOverride(); return; }
-            int trust = _person != null ? _person.Trust : 0;
             // key_flag가 정해져 있으면 그 파편을 주웠을 때만 충족된다. 파편을 못 찾았으면 충족되지 않는다.
             bool keyOk = string.IsNullOrEmpty(_keyFlag) ? _keyFragment == null || _keyFragment.Collected : _keyFragment != null && _keyFragment.Collected;
-            StartEnding(trust >= _truthTrust && keyOk ? "truth" : "half", null);
+            // 신뢰를 없애며 truth는 열쇠 파편만 보게 함
+            StartEnding(keyOk ? "truth" : "half", null);
         }
 
         /// <summary>
@@ -1726,36 +1637,37 @@ namespace EyeMaze
         private bool IsHiddenChoice(DialogueScript.Node node, int index)
         {
             // 안 좋은 말 판정을 IsWrongChoice로 모음
-            // 신뢰와 동공만 바꾸는 좋은 말도 고른 뒤에는 숨긴다
+            // 동공만 바꾸는 좋은 말도 고른 뒤에는 숨긴다
             DialogueScript.Choice c = node.Choices[index];
             return (IsWrongChoice(c) || IsPlainGoodChoice(c)) && _usedOptions.Contains(node.Id + ":" + index);
         }
 
         /// <summary>
-        /// 신뢰와 동공만 바꾸는 좋은 말인지 판단한다. 장면 이동, 엔딩, 플래그, 휴식 신호, 감정 변화가 하나도 없어야 한다.
-        /// c의 Trust, Dilation, Goto, Ending, Set, Rest, Emotion을 사용하며, 해당하면 true를 반환한다.
+        /// 동공만 바꾸는 좋은 말인지 판단한다. 장면 이동, 엔딩, 플래그, 감정 변화가 하나도 없어야 한다.
+        /// c의 Dilation, Goto, Ending, Set, Emotion을 사용하며, 해당하면 true를 반환한다.
         /// </summary>
         private static bool IsPlainGoodChoice(DialogueScript.Choice c)
         {
-            bool good = c.Trust > 0 || c.Dilation > 0f;
-            bool story = !string.IsNullOrEmpty(c.Goto) || !string.IsNullOrEmpty(c.Ending) || c.Set.Length > 0
-                || !string.IsNullOrEmpty(c.Rest) || c.Emotion.HasValue;
+            // 신뢰와 휴식 신호를 없애며 동공 변화만 좋은 말로 보고, rest 칸은 이야기 변화로 치지 않음
+            bool good = c.Dilation > 0f;
+            bool story = !string.IsNullOrEmpty(c.Goto) || !string.IsNullOrEmpty(c.Ending) || c.Set.Length > 0 || c.Emotion.HasValue;
             return good && !story;
         }
 
         /// <summary>
-        /// 안 좋은 말(신뢰 또는 동공이 내려가고 오르는 값이 없는 선택지)인지 판단한다.
-        /// c의 Trust와 Dilation을 사용하며, 안 좋은 말이면 true를 반환한다.
+        /// 안 좋은 말(동공이 줄어드는 선택지)인지 판단한다.
+        /// c의 Dilation을 사용하며, 안 좋은 말이면 true를 반환한다.
         /// </summary>
         private static bool IsWrongChoice(DialogueScript.Choice c)
         {
-            return c.Trust <= 0 && c.Dilation <= 0f && (c.Trust < 0 || c.Dilation < 0f);
+            // 신뢰를 없애며 동공 변화만 봄
+            return c.Dilation < 0f;
         }
 
         /// <summary>
-        /// 대화 선택지를 고른다. 좋은 말은 한 번만 통하며, 신뢰가 바닥나면 leave 엔딩이 된다.
+        /// 대화 선택지를 고른다. 동공을 키우는 좋은 말은 한 번만 통한다.
         /// 마지막 번호가 뒤로가기면 이전 장면으로 돌아간다.
-        /// index를 사용하며, 상대의 신뢰와 동공, 부담감, 플래그, 문구, 대화 장면 또는 엔딩을 바꾼다.
+        /// index를 사용하며, 상대의 동공, 플래그, 감정, 문구, 대화 장면 또는 엔딩을 바꾼다.
         /// </summary>
         public void ChooseOption(int index)
         {
@@ -1771,11 +1683,12 @@ namespace EyeMaze
             DialogueScript.Choice o = node.Choices[choiceIndex];
             if (!IsAvailable(o)) { _message = Strings.Get("msg.locked_choice"); return; }
 
-            // 같은 말을 반복해서 신뢰를 올릴 수 없게 좋은 말은 한 번만 통한다.
+            // 같은 말을 반복해서 동공을 키울 수 없게 좋은 말은 한 번만 통한다.
             // 다른 장면으로 넘어가는 말이면 수치는 다시 주지 않고 그 장면으로만 간다 (뒤로 갔다가 다시 들어올 때).
             // 기록 키를 CSV 순번 기준으로 저장
             string key = node.Id + ":" + choiceIndex;
-            bool helpful = o.Trust > 0 || o.Dilation > 0f;
+            // 신뢰를 없애며 동공을 키우는 말만 좋은 말로 봄
+            bool helpful = o.Dilation > 0f;
             if (helpful && _usedOptions.Contains(key))
             {
                 if (!string.IsNullOrEmpty(o.Goto) && string.IsNullOrEmpty(o.Ending))
@@ -1783,7 +1696,7 @@ namespace EyeMaze
                     // 다른 장면으로 넘어가는 말은 다시 골라도 대화 기록에 남긴다.
                     DialogueLog.Add("", LogText(() => o.Text), true);
                     DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
-                    ShowResponse(o.Response, "", o.Goto, null);
+                    ShowResponse(o.Response, "", o.Goto);
                 }
                 else _message = Strings.Get("msg.already", ("name", Strings.Name(Name)));
                 return;
@@ -1794,59 +1707,38 @@ namespace EyeMaze
 
             // 선택 전에 열려 있던 문 수를 기억
             int openBefore = OpenGateCount();
-            if (_person != null)
-            {
-                _person.Trust += o.Trust;
-                // 옳은 대답의 신뢰를 문 판정용으로 따로 누적
-                if (o.Trust > 0) _person.EarnedTrust += o.Trust;
-                _person.Dilation = Mathf.Clamp01(_person.Dilation + o.Dilation);
-            }
-            float burdenBefore = _burden;
-            if (helpful) _burden = Mathf.Max(0f, _burden - _burdenRelief);
-            // 안 좋은 말을 고르면 부담감을 올린다.
-            if (IsWrongChoice(o)) _burden = Mathf.Min(1f, _burden + _burdenWrongChoice);
-            // 열쇠로 연 문 앞 대화는 대화가 끝날 때 문 플래그를 켠다.
+            // 신뢰와 부담감을 없애며 신뢰 적용과 부담감 증감을 지우고 동공만 바꿈
+            if (_person != null) _person.Dilation = Mathf.Clamp01(_person.Dilation + o.Dilation);
+            // 열쇠로 연 문 앞 대화는 대화가 끝날 때 선택지의 플래그를 켠다. 문 플래그는 열쇠가 자물쇠에 닿는 순간 이미 켜졌다.
             foreach (string f in o.Set)
             {
                 if (_autoTalk) _deferredFlags.Add(f);
                 else Flags.Set(f);
             }
-            // 선택지의 emotion 값으로 감정 변경
-            if (o.Emotion.HasValue) ChangeEmotion(o.Emotion.Value);
+            // 감정별 눈 변화를 끄며 선택지의 emotion 값으로 감정을 바꾸던 것을 지움
             // 결과 분기 조건이 모두 맞을 때만 엔딩으로 가고, 아니면 일반 선택지처럼 진행한다.
             if (!string.IsNullOrEmpty(o.Ending) && Flags.AllSet(o.EndingNeed)) { StartEnding(o.Ending, o.Response); return; }
             var sb = new StringBuilder();
-            // 신뢰 안내와 문 안내를 따로 붙인다. 문은 선택지가 켠 플래그로 열린다.
-            if (o.Trust > 0) sb.Append("\n" + Strings.Get("msg.trust_up_no_gate"));
+            // 신뢰와 부담감을 없애며 신뢰·부담 안내 문구, 휴식 신호, 신뢰나 부담감으로 떠나는 결말을 지움
+            // 문은 선택지가 켠 플래그로 열린다.
             if (OpenGateCount() > openBefore) sb.Append("\n" + Strings.Get("msg.gate_open"));
-            if (o.Trust < 0) sb.Append(Strings.Get("msg.trust_down", "") is string td && td.Length > 0 ? "\n" + td : "");
             if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
             if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
-            if (_burden < burdenBefore) sb.Append("\n" + Strings.Get("msg.burden_down"));
-            // 부담감이 오른 선택지에 증가 문구를 붙인다.
-            if (_burden > burdenBefore) sb.Append("\n" + Strings.Get("msg.burden_up"));
-            // rest 대사가 있는 선택지를 처음 고르면 휴식 신호를 켠다.
-            if (!string.IsNullOrEmpty(o.Rest)) { _restRequested = true; _restLine = o.Rest; }
-            bool leave = _person != null && _person.Trust <= _leaveTrust && FindEnding("leave") != null;
-            // 신뢰 leave가 아니고 부담감이 가득 찼으면 _burdenEndLine으로 끝낸다.
-            if (!leave && _burden > burdenBefore && _burden >= _burdenLimit) { EndByBurden(); return; }
-            // 엔딩으로 이어지지 않을 때만 반응을 남긴다. 엔딩이면 엔딩 줄로 남는다.
-            if (!leave) DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
+            DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
             // 열쇠로 연 문 앞 대화는 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다.
             string response = _autoTalk ? AutoTalkLines(node, o) : o.Response;
-            ShowResponse(response, sb.ToString(), o.Goto, leave ? o.Response : null);
+            ShowResponse(response, sb.ToString(), o.Goto);
         }
 
         /// <summary>
-        /// 선택지 결과를 메시지 줄에 띄운다. 결과가 여러 줄이면 첫 줄만 띄우고 장면 이동을 마지막 줄 뒤로 미룬다. leave 판정이면 결과 줄을 앞줄로 leave 엔딩을 시작한다.
-        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, leaveLine(leave 엔딩 앞줄, 판정이 없으면 null)을 사용하며,
-        /// _message와 결과 넘기기 상태를 바꾸고, 한 줄이면 바로 엔딩이나 장면 이동을 한다.
+        /// 선택지 결과를 메시지 줄에 띄운다. 결과가 여러 줄이면 첫 줄만 띄우고 장면 이동을 마지막 줄 뒤로 미룬다.
+        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId를 사용하며,
+        /// _message와 결과 넘기기 상태를 바꾸고, 한 줄이면 바로 장면 이동을 한다.
         /// </summary>
-        private void ShowResponse(string response, string notes, string gotoId, string leaveLine)
+        private void ShowResponse(string response, string notes, string gotoId)
         {
             _responseLines.Clear();
-            // leave 엔딩이면 결과 줄을 엔딩 앞줄로 넘겨 엔딩 안에서 한 줄씩 보인다 (같은 줄을 두 번 보이지 않게).
-            if (leaveLine != null) { StartEnding("leave", leaveLine); return; }
+            // 신뢰를 없애며 leave 엔딩으로 넘기던 것을 지움
             string[] lines = (response ?? "").Split('\n');
             if (lines.Length <= 1)
             {
@@ -1957,7 +1849,7 @@ namespace EyeMaze
         public void ChooseOption2() => ChooseOption(2);
 
         /// <summary>
-        /// 공통 선택지를 고르고 대화를 시작 장면으로 되돌린다. 신뢰, 동공, 파편, 이야기 기록은 그대로 둔다.
+        /// 공통 선택지를 고르고 대화를 시작 장면으로 되돌린다. 동공, 파편, 이야기 기록은 그대로 둔다.
         /// 입력값은 없으며, 지금 장면과 지나온 장면 목록, 문구를 바꾼다.
         /// </summary>
         public void ReturnToStart()
@@ -1982,27 +1874,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 만남을 시작할 때 안내 문구를 보여준다. 휴식 신호를 보고 쉬어 준 뒤라면 부담감을 줄이고 돌아온 문구를 보여준다.
-        /// first(처음 만나는지)와 _restAccepted를 사용하며, 문구와 _burden, _restAccepted를 바꾼다.
+        /// 만남을 시작할 때 안내 문구를 보여준다.
+        /// first(처음 만나는지)를 사용하며, 문구를 바꾼다.
         /// </summary>
         public void ShowEncounterGuide(bool first)
         {
             _message = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
-            if (!_restAccepted) return;
-            // 막대가 내려가는 모습이 보이도록 돌아왔을 때 줄인다.
-            _restAccepted = false;
-            _burden = Mathf.Max(0f, _burden - _burdenRestRelief);
-            _message = Strings.Get("msg.rest_return", _restReturnMessage);
-        }
-
-        /// <summary>
-        /// 휴식 신호 중 Q를 눌러 쉬어 주기로 한 것을 기록한다.
-        /// 입력값은 없으며, _restRequested와 _restAccepted를 바꾼다.
-        /// </summary>
-        public void AcceptRest()
-        {
-            _restRequested = false;
-            _restAccepted = true;
+            // 부담감을 없애며 쉬어 주고 돌아왔을 때의 부담감 감소와 문구, 쉬어 주기 승낙을 지움
         }
 
         /// <summary>
@@ -2051,31 +1929,31 @@ namespace EyeMaze
             IsCombining = false;
             CombineFirst = null;
             _keyTalkPending = false;
+            _pendingKey = null;
+            _pendingGateFlag = null;
+            _pendingGateRing = -1;
+            _keyGateOpened = false;
             _autoTalk = false;
             _deferredFlags.Clear();
             _lastBlockedGate = null;
             _questionGate = null;
             ActiveGateQuestion = null;
-            // 밀려남과 초점 요동을 눈물 초점 복원보다 먼저 멈춘다.
+            // 먼지로 사라진 문 기록과 흩어지던 먼지를 지운다.
+            if (_maze != null) _maze.ClearDissolvedGates();
+            // 밀려남과 초점 요동을 멈춘다.
             StopBump();
-            // 잠긴 문 접촉 횟수를 0으로 되돌린다.
-            ResetGatePush();
-            // 휴식 상태와 눈물 신호를 바로 해제
-            _restRequested = false;
-            _restAccepted = false;
-            _tearCue.Clear(_maze, _eye, _pupil);
+            // 부담감을 없애며 잠긴 문 접촉 횟수, 휴식 상태, 눈물 신호, 부담감 초기화를 지움
             // 감정을 시작 감정으로 되돌리고 눈 표현과 사물 표시를 맞춤
             ResetEmotion();
             // 깜빡임으로 돌아간 미로를 원래 각도로 복원
             SetMazeTurn(0f);
             _blinkRecoverT = 0f;
-            _burden = 0f;
             _velocity = Vector2.zero;
             _gridStepT = -1f;
             _gridLandT = -1f;
             if (_cursor != null) _cursor.Stretch = Vector2.zero;
-            // 옳은 대답으로 얻은 신뢰도 함께 초기화
-            if (_person != null) { _person.Trust = 0; _person.EarnedTrust = 0; _person.Dilation = 0.2f; }
+            // 신뢰를 없애며 동공만 초기화
+            if (_person != null) _person.Dilation = 0.2f;
             ShowEncounterGuide(true);
             foreach (MemoryFragment f in Fragments) f.Collected = false;
             // 무늬 벽을 다시 열고 숨은 벽을 바로 숨긴다.
@@ -2148,27 +2026,29 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 눈 표현 값을 눈 그림과 동공의 감정 입력에 쓴다. 시선 피함은 _gazeShiftMax 길이로 줄이고 적용 비율을 곱한다.
-        /// _lookNow, _gazeShiftMax, _gazeShiftWeight를 사용하며, 눈 그림과 동공의 감정 값을 바꾼다.
+        /// 눈 그림과 동공의 감정 입력을 감정 효과 없는 평상시 값으로 둔다. 감정별 눈 변화를 꺼 두었기 때문이다.
+        /// _neutralIrisTint를 사용하며, 눈 그림과 동공의 감정 값을 바꾼다.
         /// </summary>
         private void ApplyEmotionLook()
         {
             if (_eye == null || _pupil == null) return;
-            _eye.EmotionClosed = _lookNow.LidClosed;
-            _eye.EmotionTint = _lookNow.IrisTint;
-            _eye.EmotionTearLevel = _lookNow.TearLevel;
-            _pupil.EmotionTrembleDistance = _lookNow.TrembleDistance;
-            _pupil.EmotionTrembleSpeed = _lookNow.TrembleSpeed;
-            _pupil.EmotionShift = Vector2.ClampMagnitude(_lookNow.GazeShift, _gazeShiftMax) * _gazeShiftWeight;
+            // 감정별 눈 변화를 끄며 눈꺼풀, 홍채 색, 눈물, 동공 떨림, 시선 피함에 감정 효과 없는 값을 넣음
+            _eye.EmotionClosed = 0f;
+            _eye.EmotionTint = _neutralIrisTint;
+            _eye.EmotionTearLevel = 0f;
+            _pupil.EmotionTrembleDistance = 0f;
+            _pupil.EmotionTrembleSpeed = 0f;
+            _pupil.EmotionShift = Vector2.zero;
         }
 
         /// <summary>
-        /// 감정을 지금 손님의 시작 감정으로 되돌리고, 눈 표현을 연출 없이 그 감정에 맞춘다.
-        /// _activeCase를 사용하며, _emotion, 전환 상태, 눈 그림과 동공의 감정 값을 바꾼다.
+        /// 감정을 평온으로 되돌리고, 눈 표현을 연출 없이 평상시 값으로 맞춘다.
+        /// 입력값은 없으며, _emotion, 전환 상태, 눈 그림과 동공의 감정 값을 바꾼다.
         /// </summary>
         private void ResetEmotion()
         {
-            if (_activeCase != null) _emotion = _activeCase.StartEmotion;
+            // 감정별 눈 변화를 끄며 상담의 시작 감정 대신 늘 평온으로 시작함
+            _emotion = ClientEmotion.Calm;
             _lookT = -1f;
             _gazeShiftWeight = 1f;
             _lookNow.CopyFrom(LookOf(_emotion));
@@ -2201,8 +2081,8 @@ namespace EyeMaze
                 // 찍히는 중의 Space는 GameFlow가 글자를 다 보여주는 데 쓰고, 다 찍힌 뒤의 입력으로 계속한다.
                 bool next = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
                             || (pad != null && pad.buttonSouth.wasPressedThisFrame);
-                // 회상 중의 진행 키는 회상 재생기가 받으므로 읽기를 끝내지 않는다
-                if (next && !FlashbackPlayer.IsPlaying && _readT > 0.3f && !Typewriter.AnyTyping && !_typingPrev)
+                // 회상 방을 없애며 회상 재생 중에는 읽기를 끝내지 않던 조건을 지움
+                if (next && _readT > 0.3f && !Typewriter.AnyTyping && !_typingPrev)
                 {
                     _reading = false;
                     RespawnMaze();
@@ -2413,53 +2293,25 @@ namespace EyeMaze
             if (!_mazeStage && _message != gate.LockedMessage) _message = gate.LockedMessage;
             _lastBlockedGate = gate;
             _bumpFlash = Mathf.Max(_bumpFlash, 0.6f);
-            // 문에서 떨어져 있다 다시 막힐 때만 접촉 1회로 센다.
+            // 문에서 떨어져 있다 다시 막힐 때만 새로 닿은 것으로 본다.
             if (!Application.isPlaying) return;
             bool newPush = _gateIdleT >= _gatePushGap;
             _gateIdleT = 0f;
             if (!newPush) return;
-            float burdenBefore = _burden;
-            CountGatePush();
+            // 부담감을 없애며 잠긴 문 접촉 횟수 세기와 gate_push 계기를 지움
             // 문을 여는 플래그가 있는 문이면 문 앞 대화의 계기를 기다리는 줄에 넣는다.
             if (string.IsNullOrEmpty(gate.RequiredFlag)) return;
-            if (_burden > burdenBefore) QueueTrigger(TRIGGER_GATE_PUSH + gate.RequiredFlag);
             QueueTrigger(PENDING_APPROACH + gate.RequiredFlag);
         }
 
         /// <summary>
-        /// 잠긴 문 접촉을 1회 세고, 횟수가 _gatePushCount에 닿으면 부담감을 올린 뒤 횟수를 0으로 되돌린다.
-        /// _gatePushCount, _gatePushBurden, _burdenLimit을 사용하며, _gatePushes, _gatePushWindowT, _burden을 바꾸고 부담감이 가득 차면 상담을 끝낸다.
-        /// </summary>
-        private void CountGatePush()
-        {
-            if (_gatePushes == 0) _gatePushWindowT = 0f;
-            _gatePushes++;
-            if (_gatePushes < _gatePushCount) return;
-            _gatePushes = 0;
-            _burden = Mathf.Min(1f, _burden + _gatePushBurden);
-            if (_burden >= _burdenLimit) EndByBurden();
-        }
-
-        /// <summary>
-        /// 잠긴 문에서 떨어져 있던 시간과 첫 접촉 뒤 시간을 잰다. 제한 시간이 지나면 접촉 횟수를 0으로 되돌린다.
-        /// dt와 _gatePushWindow를 사용하며, _gateIdleT, _gatePushWindowT, _gatePushes를 바꾼다.
+        /// 잠긴 문에서 떨어져 있던 시간을 잰다.
+        /// dt를 사용하며, _gateIdleT를 바꾼다.
         /// </summary>
         private void TickGatePush(float dt)
         {
+            // 부담감을 없애며 접촉 횟수의 제한 시간 재기를 지움
             _gateIdleT += dt;
-            if (_gatePushes == 0) return;
-            _gatePushWindowT += dt;
-            if (_gatePushWindowT >= _gatePushWindow) ResetGatePush();
-        }
-
-        /// <summary>
-        /// 잠긴 문 접촉 횟수와 제한 시간을 처음 상태로 되돌린다.
-        /// 입력값은 없으며, _gatePushes와 _gatePushWindowT를 바꾼다.
-        /// </summary>
-        private void ResetGatePush()
-        {
-            _gatePushes = 0;
-            _gatePushWindowT = 0f;
         }
 
         /// <summary>
@@ -2647,8 +2499,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 단서 칸의 열쇠를 지금 의문을 띄운 문의 자물쇠에 끼운다. 그 문의 gate 계기 장면에서 문 플래그를 켜는 선택지의 need에 이 열쇠가 있고, need를 모두 모았으면 맞는 열쇠다.
-        /// 맞으면 열쇠를 쓴 것으로 하고 끼우는 연출 동안 움직이지 않게 한다. 연출이 끝나면 StartKeyTalk를 불러야 한다.
-        /// flag(열쇠 단서 플래그)와 _questionGate, 대화 장면, 플래그를 사용하며, 결과를 반환하고 _consumedClues와 _keyTalkPending을 바꾼다.
+        /// 맞으면 문 여는 장면이 나오는 동안 움직이지 않게 하고, 열 문을 기억해 둔다. 장면이 끝나면 StartKeyTalk를 불러야 한다.
+        /// flag(열쇠 단서 플래그)와 _questionGate, 대화 장면, 플래그를 사용하며, 결과를 반환하고 _keyTalkPending과 기억해 둔 열쇠와 문을 바꾼다.
         /// </summary>
         public KeyUseResult UseKey(string flag)
         {
@@ -2657,7 +2509,10 @@ namespace EyeMaze
             DialogueScript.Choice choice = GateChoice(gateFlag, out _);
             bool right = choice != null && !Flags.IsOn(gateFlag) && Array.IndexOf(choice.Need, flag) >= 0 && IsAvailable(choice);
             if (!right) return KeyUseResult.Wrong;
-            _consumedClues.Add(flag);
+            // 열쇠는 자물쇠에 닿는 순간 문을 열며 함께 쓰므로 여기서는 맞는지만 정하고 열 문을 기억함
+            _pendingKey = flag;
+            _pendingGateFlag = gateFlag;
+            _pendingGateRing = _questionGate.Ring;
             _keyTalkPending = true;
             _velocity = Vector2.zero;
             return KeyUseResult.Right;
@@ -2737,24 +2592,49 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 맞는 열쇠를 끼우는 연출이 끝난 뒤 의문 문장을 지우고, 그 문의 문 앞 대화를 선택지 없이 시작한다. 대화가 끝나면 문이 열린다.
-        /// _questionGate와 그 문의 gate 계기 장면을 사용하며, 의문 문장, 모드, 지금 장면, 자동 대화 상태를 바꾸고 문을 여는 선택지를 고른다.
+        /// 맞는 열쇠의 문 여는 장면이 끝나는 순간 열쇠를 쓰고 문을 연다. 문은 먼지로 흩어지기 시작하고, 의문 문장을 지운 뒤 그 문의 문 앞 대화를 선택지 없이 바로 시작한다.
+        /// 장면이 나오는 동안 깜빡임으로 문이 다시 만들어졌으면 같은 고리에서 같은 문 플래그를 가진 지금 문을 연다.
+        /// 기억해 둔 열쇠와 문, 그 문의 gate 계기 장면을 사용하며, _consumedClues, 문 플래그, 문의 먼지, 의문 문장, 모드, 지금 장면, 자동 대화 상태를 바꾸고 문을 여는 선택지를 고른다.
         /// </summary>
         public void StartKeyTalk()
         {
             if (!_keyTalkPending) return;
             _keyTalkPending = false;
-            MazeGate gate = _questionGate;
+            string key = _pendingKey;
+            string gateFlag = _pendingGateFlag;
+            int ring = _pendingGateRing;
+            _pendingKey = null;
+            _pendingGateFlag = null;
+            _pendingGateRing = -1;
             _questionGate = null;
             ActiveGateQuestion = null;
-            if (gate == null) return;
-            DialogueScript.Choice choice = GateChoice(gate.RequiredFlag, out DialogueScript.Node node);
+            DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
             if (choice == null) return;
+            // 대화가 끝날 때 열던 문을, 열쇠가 닿는 순간 열쇠 차감과 함께 열고 먼지로 흩어지게 바꿈
+            _consumedClues.Add(key);
+            _keyGateOpened = true;
             EnterMazeTalk(node);
             _autoTalk = true;
             _deferredFlags.Clear();
             int screenIndex = VisibleChoiceIndices(node).IndexOf(node.Choices.IndexOf(choice));
             ChooseOption(screenIndex);
+            // 선택지 조건을 문 플래그가 켜지기 전 상태로 확인하도록, 문 플래그와 먼지는 선택지를 고른 뒤로 옮김
+            Flags.Set(gateFlag);
+            MazeGate gate = FindKeyGate(gateFlag, ring);
+            if (gate != null) gate.BeginDust();
+            else if (_maze != null) _maze.MarkGateDissolved(ring);
+        }
+
+        /// <summary>
+        /// 지금 미로에서 고리와 문 플래그가 같은 문을 찾는다. 깜빡임으로 문 오브젝트가 다시 만들어져도 같은 자리의 문을 찾는 데 쓴다.
+        /// flag(문 플래그)와 ring(문이 있는 고리)을 사용하며, 찾은 문 또는 null을 반환한다.
+        /// </summary>
+        private MazeGate FindKeyGate(string flag, int ring)
+        {
+            if (_maze == null) return null;
+            foreach (MazeGate g in _maze.GetComponentsInChildren<MazeGate>(false))
+                if (g.Ring == ring && g.RequiredFlag == flag) return g;
+            return null;
         }
 
         /// <summary>
@@ -2781,8 +2661,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 열쇠로 연 문 앞 대화가 끝났을 때 미뤄 둔 문 플래그를 켜 문을 열고 미로로 돌아간다. 문이 열렸으면 한마디로 알린다.
-        /// _deferredFlags를 사용하며, 플래그, 자동 대화 상태, 모드, 대화 칸 글을 바꾼다.
+        /// 열쇠로 연 문 앞 대화가 끝났을 때 미뤄 둔 플래그를 켜고 미로로 돌아간다. 열쇠로 문을 열었거나 새로 열린 문이 있으면 한마디로 알린다.
+        /// _deferredFlags와 _keyGateOpened를 사용하며, 플래그, 자동 대화 상태, _keyGateOpened, 모드, 대화 칸 글을 바꾼다.
         /// </summary>
         private void FinishAutoTalk()
         {
@@ -2791,7 +2671,15 @@ namespace EyeMaze
             foreach (string f in _deferredFlags) Flags.Set(f);
             _deferredFlags.Clear();
             ResumeMaze();
-            if (OpenGateCount() > openBefore) ShowBark(Strings.Get("msg.gate_open"), "");
+            // 문은 열쇠가 닿는 순간 이미 열렸으므로, 열쇠로 연 문도 대화 뒤에 열렸다고 알림
+            bool keyOpened = _keyGateOpened;
+            _keyGateOpened = false;
+            if (keyOpened || OpenGateCount() > openBefore)
+            {
+                ShowBark(Strings.Get("msg.gate_open"), "");
+                // 대화가 끝나면 바로 문 자리를 지나갈 수 있도록 이 한마디는 이동을 막지 않게 함
+                _freeMoveBark = _message;
+            }
         }
 
         /// <summary>
@@ -2849,14 +2737,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로를 움직이는 중이고 읽기, 깜빡임, 회상, 심연이 아니면 기다리는 계기를 하나 꺼내 장면을 띄운다.
+        /// 미로를 움직이는 중이고 읽기, 깜빡임, 열쇠 끼우기, 심연이 아니면 기다리는 계기를 하나 꺼내 장면을 띄운다.
         /// 잠긴 문 계기는 단서를 다 모았으면 gate, 아니면 gate_wait 장면이 된다. 파편 계기에는 새로 열린 문 안내를 붙인다.
         /// _pendingTriggers와 지금 상태를 사용하며, _pendingTriggers, _gateHintPending과 FireTrigger가 바꾸는 상태를 바꾼다.
         /// </summary>
         private void ProcessTriggers()
         {
             // 대화 칸에 글이 떠 있는 동안에는 그 글이 끝날 때까지 기다린다.
-            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || FlashbackPlayer.IsPlaying || MessageHoldsMaze || IsCombining) return;
+            // 회상 방을 없애며 회상 재생 중 조건을 지우고, 열쇠가 자물쇠로 날아가는 동안에도 기다리게 함
+            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || _keyTalkPending || MessageHoldsMaze || IsCombining) return;
             string key = _pendingTriggers[0];
             _pendingTriggers.RemoveAt(0);
             if (key.StartsWith(PENDING_APPROACH))
@@ -2867,7 +2756,8 @@ namespace EyeMaze
                 if (!IsGateTalkReady(flag)) FireTrigger(TRIGGER_GATE_WAIT + flag, true);
                 return;
             }
-            bool fired = FireTrigger(key, !key.StartsWith(TRIGGER_GATE_PUSH));
+            // 부담감을 없애며 gate_push 계기의 반복 허용을 지움
+            bool fired = FireTrigger(key, true);
             if (!key.StartsWith(TRIGGER_PICKUP) || !_gateHintPending) return;
             _gateHintPending = false;
             // 파편 장면이 대화를 시작했으면 안내는 붙이지 않는다.
@@ -2965,31 +2855,7 @@ namespace EyeMaze
             if (_lineQueue.Count > 0) ShowBark(_lineQueue.Dequeue(), "");
         }
 
-        /// <summary>
-        /// 파편에 다시 재생할 회상(회상 방과 대본)이 있는지 판단한다.
-        /// fragment의 플래그와 _flashback을 사용하며, 재생할 수 있으면 true를 반환한다.
-        /// </summary>
-        public bool CanReplay(MemoryFragment fragment) => _flashback != null && _flashback.CanPlay(fragment.Flag);
-
-        /// <summary>
-        /// 이미 본 파편의 회상을 처음부터 다시 재생한다. 재생하는 동안 읽기 상태로 두어 이동과 입력을 멈춘다.
-        /// fragment의 플래그를 사용하며, 읽기 상태와 속도, 밀려남, 회상 재생 상태를 바꾼다.
-        /// </summary>
-        public void ReplayFlashback(MemoryFragment fragment)
-        {
-            if (!CanOpenRecap || !CanReplay(fragment)) return;
-            _reading = true;
-            _readT = 0f;
-            _velocity = Vector2.zero;
-            StopBump();
-            _flashback.Play(fragment.Flag, FinishReplay);
-        }
-
-        /// <summary>
-        /// 다시 재생한 회상이 끝났을 때 읽기 상태만 끝낸다. 감정, 추가 파편, 미로 벽은 바꾸지 않는다.
-        /// 입력값은 없으며, _reading을 바꾼다.
-        /// </summary>
-        private void FinishReplay() => _reading = false;
+        // 회상 방을 없애며 회상 다시 재생의 가능 여부, 재생, 끝 처리를 지움
 
         /// <summary>
         /// 시선이 칸을 벗어난 새로 나타난 파편을 다시 주울 수 있게 한다.
@@ -3006,8 +2872,7 @@ namespace EyeMaze
         /// </summary>
         private void ApplyPickup(MemoryFragment f)
         {
-            FlashbackScript.Flashback script = FlashbackScript.Find(f.Flag);
-            if (script != null && script.EmotionAfter.HasValue) ChangeEmotion(script.EmotionAfter.Value);
+            // 감정별 눈 변화를 끄며 파편 뒤 감정을 바꾸던 것을 지움
             ShowFragmentsAfter(f.Flag);
             f.MarkSeen(_seenMarkColor);
             QueueInvestigation(f);

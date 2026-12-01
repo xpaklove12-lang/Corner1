@@ -15,8 +15,9 @@ namespace EyeMaze.EditorTools
             Object[] roots = EyeEditorOps.Roots(d);
 
             EditorGUILayout.LabelField("Play 없이 바로 플레이", EditorStyles.boldLabel);
+            // 신뢰와 부담감을 없애며 상태 줄에서 신뢰와 부담감을 뺌
             if (p != null)
-                EditorGUILayout.LabelField($"모드 {d.CurrentMode} · 신뢰 {p.Trust} · 동공 {p.Dilation * 100f:0}% · 부담감 {d.Burden * 100f:0}%", EditorStyles.miniBoldLabel);
+                EditorGUILayout.LabelField($"모드 {d.CurrentMode} · 동공 {p.Dilation * 100f:0}%", EditorStyles.miniBoldLabel);
 
             DialogueScript.Node node = d.CurrentNode;
             if (d.CurrentMode == EyeMazeDirector.Mode.Talk && node != null) GUILayout.Label(node.Situation, EyeEditorOps.Box);

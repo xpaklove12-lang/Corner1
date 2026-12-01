@@ -64,7 +64,7 @@ namespace EyeMaze
         /// <summary>
         /// 지금 상황 글과 기준 글을 받아, 기준 글이 지난번과 다르면 창을 연다. 창이 열려 있으면 글만 바꾼다.
         /// 기준 글이 같거나 null이면 상황 글이 바뀌어도 새로 띄우지 않는다. null은 지난 기준 글을 그대로 둔다.
-        /// 만남 화면이 아니면 기억을 지우고, 다시 들어온 뒤 처음 받는 상황 글은 띄우지 않고 기억만 한다. 회상이나 다른 창이 열린 동안은 그 창이 닫힐 때까지 미룬다.
+        /// 만남 화면이 아니면 기억을 지우고, 다시 들어온 뒤 처음 받는 상황 글은 띄우지 않고 기억만 한다. 다른 창이 열린 동안은 그 창이 닫힐 때까지 미룬다.
         /// text와 key를 사용하며, 창 활성 상태와 글, _shownText, _shownKey, IsOpen, Time.timeScale을 바꾼다.
         /// </summary>
         public void Present(string text, string key)
@@ -95,7 +95,8 @@ namespace EyeMaze
                 _shownText = text;
                 return;
             }
-            if (FlashbackPlayer.IsPlaying || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput) return;
+            // 회상 방을 없애며 회상 재생 중 조건을 지움
+            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput) return;
             _shownKey = key;
             _shownText = text;
             if (text.Length > 0) Open(text);
