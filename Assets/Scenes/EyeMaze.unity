@@ -4119,6 +4119,7 @@ MonoBehaviour:
   _activeWallColor: {r: 0.23529412, g: 0.5882353, b: 0.37254903, a: 1}
   _rimColor: {r: 0.6, g: 1, b: 0.7019608, a: 1}
   _linesColor: {r: 0.6, g: 1, b: 0.7019608, a: 1}
+  _fadeWindow: 0
   _appearSeconds: 0.2
   _pushSeconds: 0.6
   _pauseSeconds: 0.2
@@ -26209,7 +26210,7 @@ MonoBehaviour:
   - nav_gate_1
   - nav_gate_2
   - nav_gate_3
-  _doubtFlag: eunjae_gate_1
+  _doubtFlag: nav_gate_1
   _irisPattern:
   - _name: "\uB3D9\uACF5 \uC0B4"
     _shape: 0

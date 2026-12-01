@@ -113,9 +113,10 @@ namespace EyeMaze
         void Update()
         {
             float dt = Time.unscaledDeltaTime;
+            // 대화 기록 창이 열려 있는 동안에는 공전과 틀린 답 흔들림도 결론 연출처럼 멈춤
+            if (DialogueLog.IsOpen) return;
             if (_phase == Phase.Orbit) TickOrbit(dt);
-            // 대화 기록 창이 열려 있는 동안에는 결론 연출을 멈춤
-            else if (!DialogueLog.IsOpen) TickConclusion(dt);
+            else TickConclusion(dt);
         }
 
         /// <summary>
