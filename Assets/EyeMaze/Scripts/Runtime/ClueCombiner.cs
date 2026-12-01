@@ -6,8 +6,8 @@ using UnityEngine.InputSystem;
 namespace EyeMaze
 {
     /// <summary>
-    /// 열쇠 조합 화면. 처음 고른 열쇠를 화면 가운데에 크게 띄우고, 단서 칸에서 다른 열쇠를 고르면 두 열쇠가 서로 마주 보며 가운데를 돈다.
-    /// 추리 대화는 디렉터가 대화 칸으로 진행하고, 맞으면 두 열쇠가 합쳐지고 틀리거나 이어지지 않으면 갈라진다.
+    /// 구슬 조합 화면. 처음 고른 구슬을 화면 가운데에 크게 띄우고, 단서 칸에서 다른 구슬을 고르면 두 구슬이 서로 마주 보며 가운데를 돈다.
+    /// 추리 대화는 디렉터가 대화 칸으로 진행하고, 맞으면 두 구슬이 합쳐지고 틀리거나 이어지지 않으면 갈라진다.
     /// 열린 동안 게임 시간을 멈추고, 움직임은 실제 시간으로 진행한다.
     /// </summary>
     public class ClueCombiner : MonoBehaviour
@@ -21,29 +21,49 @@ namespace EyeMaze
         [SerializeField] private SidePanel _cluePanel;
         [Tooltip("두 번째 단서를 고르라는 안내. 고르는 동안만 보인다")]
         [SerializeField] private GameObject _prompt;
-        [Tooltip("처음 고른 열쇠. 피벗을 가운데에 둔다")]
+        [Tooltip("처음 고른 구슬. 피벗을 가운데에 둔다")]
         [SerializeField] private KeyGraphic _keyA;
-        [Tooltip("두 번째로 고른 열쇠. 피벗을 가운데에 둔다")]
+        [Tooltip("두 번째로 고른 구슬. 피벗을 가운데에 둔다")]
         [SerializeField] private KeyGraphic _keyB;
 
         [Header("자리")]
-        [Tooltip("화면 가운데에서 열쇠들이 도는 중심까지의 거리(캔버스 단위)")]
+        [Tooltip("화면 가운데에서 구슬들이 도는 중심까지의 거리(캔버스 단위)")]
         [SerializeField] private Vector2 _centerOffset = new Vector2(0f, 60f);
-        [Tooltip("두 열쇠가 도는 반지름(캔버스 단위)")]
+        [Tooltip("두 구슬이 도는 반지름(캔버스 단위)")]
         [SerializeField] private float _orbitRadius = 130f;
         [Tooltip("단서 칸에서 날아올 때의 처음 크기 배율")]
         [SerializeField] private float _startScale = 0.35f;
+        [Tooltip("추리 대화 동안 두 구슬이 서서히 다가가 머무는 반지름(캔버스 단위)")]
+        [SerializeField] private float _hesitateRadius = 75f;
+        [Tooltip("추리 대화 동안 두 구슬이 서로 끌리듯 안쪽으로 맥동하는 폭(캔버스 단위)")]
+        [SerializeField] private float _hesitatePulse = 12f;
+        [Tooltip("틀렸을 때 튕겨 나가는 끝 반지름 (도는 반지름 배율)")]
+        [SerializeField] private float _bounceScale = 3f;
+
+        [Header("부딪힘")]
+        [Tooltip("두 구슬이 맞닿을 때 반지름 방향으로 눌리는 정도 (0~1)")]
+        [SerializeField, Range(0f, 0.6f)] private float _squash = 0.3f;
+        [Tooltip("틀렸을 때 맞닿는 순간 구슬이 떨리는 최대 거리(캔버스 단위)")]
+        [SerializeField] private float _impactShake = 10f;
+        [Tooltip("맞닿거나 합쳐질 때 구슬이 흰색 쪽으로 빛나는 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _flash = 0.7f;
 
         [Header("시간")]
         [SerializeField] private float _flySeconds = 0.35f;
         [Tooltip("도는 빠르기(초당 도)")]
         [SerializeField] private float _orbitDegreesPerSecond = 70f;
-        [Tooltip("맞는 답일 때 빨리 돌며 가운데로 모이는 시간(초)")]
-        [SerializeField] private float _mergeSeconds = 0.7f;
-        [Tooltip("합쳐진 열쇠를 보여 주는 시간(초)")]
+        [Tooltip("추리 대화가 시작된 뒤 머무는 반지름까지 다가가는 시간(초)")]
+        [SerializeField] private float _hesitateSeconds = 2.5f;
+        [Tooltip("답이 정해지면 두 구슬이 가운데로 달려들어 맞닿기까지의 시간(초)")]
+        [SerializeField] private float _rushSeconds = 0.35f;
+        [Tooltip("맞는 답일 때 맞닿은 두 구슬이 빨리 돌며 하나로 녹아드는 시간(초)")]
+        [SerializeField] private float _mergeSeconds = 0.5f;
+        [Tooltip("틀렸을 때 맞닿은 채 멈칫하는 시간(초)")]
+        [SerializeField] private float _impactSeconds = 0.12f;
+        [Tooltip("합쳐진 구슬을 보여 주는 시간(초)")]
         [SerializeField] private float _resultSeconds = 0.9f;
-        [Tooltip("틀리거나 이어지지 않을 때 갈라지는 시간(초)")]
-        [SerializeField] private float _splitSeconds = 0.45f;
+        [Tooltip("틀리거나 이어지지 않을 때 튕겨 나가 사라지는 시간(초)")]
+        [SerializeField] private float _splitSeconds = 0.55f;
         [Tooltip("이어지지 않는 두 단서를 골랐을 때 갈라지기 전까지 도는 시간(초)")]
         [SerializeField] private float _noMatchSeconds = 1f;
 
@@ -53,6 +73,11 @@ namespace EyeMaze
         private float _radius;
         private float _speedScale = 1f;
         private float _savedTimeScale = 1f;
+        private float _orbitTime;
+        private float _shake;
+        private float _squashNow;
+        private Color _colorA;
+        private Color _colorB;
 
         /// <summary>조합 화면이 열려 있는지</summary>
         public bool IsOpen => _phase != Phase.Idle;
@@ -69,14 +94,28 @@ namespace EyeMaze
                 return;
             }
             if (_phase != Phase.Orbit && _phase != Phase.Merge && _phase != Phase.Split) return;
+            if (_phase == Phase.Orbit) TickHesitate(Time.unscaledDeltaTime);
             _angle += _orbitDegreesPerSecond * _speedScale * Time.unscaledDeltaTime;
             PlaceOnOrbit(_keyA, _angle + 180f, _radius);
             PlaceOnOrbit(_keyB, _angle, _radius);
         }
 
         /// <summary>
-        /// 조합 화면을 열고 처음 고른 열쇠를 단서 칸 자리에서 화면 가운데로 크게 띄운다. 게임 시간을 멈춘다.
-        /// flag(처음 고른 단서)와 from(단서 줄의 열쇠 자리)을 사용하며, 화면 표시, 단계, 게임 시간, 디렉터의 조합 상태를 바꾼다.
+        /// 추리 대화 동안 두 구슬이 서서히 다가가며 조금씩 빨리 돌고, 서로 끌리듯 안쪽으로 맥동하게 한다.
+        /// dt와 _orbitTime, 머무는 반지름 설정을 사용하며, _orbitTime, _radius, _speedScale을 바꾼다.
+        /// </summary>
+        private void TickHesitate(float dt)
+        {
+            _orbitTime += dt;
+            float k = Mathf.SmoothStep(0f, 1f, _orbitTime / _hesitateSeconds);
+            float pulse = (0.5f - 0.5f * Mathf.Cos(_orbitTime * Mathf.PI * 3f)) * _hesitatePulse * k;
+            _radius = Mathf.Lerp(_orbitRadius, _hesitateRadius, k) - pulse;
+            _speedScale = Mathf.Lerp(1f, 1.8f, k);
+        }
+
+        /// <summary>
+        /// 조합 화면을 열고 처음 고른 구슬을 단서 칸 자리에서 화면 가운데로 크게 띄운다. 게임 시간을 멈춘다.
+        /// flag(처음 고른 단서)와 from(단서 줄의 구슬 자리)을 사용하며, 화면 표시, 단계, 게임 시간, 디렉터의 조합 상태를 바꾼다.
         /// </summary>
         public void Begin(string flag, RectTransform from)
         {
@@ -96,8 +135,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 두 번째 단서를 골라 두 열쇠를 가운데로 모아 돌린다. 조합 장면이 있으면 추리 대화가 시작되고, 없으면 이어지지 않는다고 알린 뒤 갈라진다.
-        /// flag(두 번째 단서)와 from(단서 줄의 열쇠 자리)을 사용하며, 화면 표시, 단계, 디렉터의 조합 대화 상태를 바꾼다.
+        /// 두 번째 단서를 골라 두 구슬을 가운데로 모아 돌린다. 조합 장면이 있으면 추리 대화가 시작되고, 없으면 이어지지 않는다고 알린 뒤 갈라진다.
+        /// flag(두 번째 단서)와 from(단서 줄의 구슬 자리)을 사용하며, 화면 표시, 단계, 디렉터의 조합 대화 상태를 바꾼다.
         /// </summary>
         public void PickSecond(string flag, RectTransform from)
         {
@@ -112,12 +151,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 열쇠를 단서의 모양과 색으로 맞추고 출발 자리에 작게 놓는다.
-        /// key, flag, from을 사용하며, 열쇠의 모양, 색, 자리, 크기, 회전, 표시를 바꾼다.
+        /// 구슬을 단서의 모양과 색으로 맞추고 출발 자리에 작게 놓는다.
+        /// key, flag, from을 사용하며, 구슬의 모양, 깨짐, 색, 자리, 크기, 회전, 표시를 바꾼다.
         /// </summary>
         private void SetupKey(KeyGraphic key, string flag, RectTransform from)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
+            key.Broken = _director.NeedsCombining(flag);
             key.color = _director.ClueColor(flag);
             key.rectTransform.position = from.position;
             key.rectTransform.localRotation = Quaternion.identity;
@@ -126,8 +166,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 열쇠를 target 자리로 날리며 원래 크기로 키우고 rotation 각도로 돌린다.
-        /// key, target(월드 자리), rotation을 사용하며, 열쇠의 자리, 크기, 회전을 바꾼다.
+        /// 구슬을 target 자리로 날리며 원래 크기로 키우고 rotation 각도로 돌린다.
+        /// key, target(월드 자리), rotation을 사용하며, 구슬의 자리, 크기, 회전을 바꾼다.
         /// </summary>
         private IEnumerator Fly(KeyGraphic key, Vector3 target, float rotation)
         {
@@ -150,7 +190,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 처음 열쇠는 왼쪽, 두 번째 열쇠는 오른쪽으로 열쇠 끝이 서로를 보게 모은 뒤 돌기 시작한다. 이어지지 않는 짝이면 잠시 돌다 갈라진다.
+        /// 처음 구슬은 왼쪽, 두 번째 구슬은 오른쪽으로 서로 마주 보게 모은 뒤 돌기 시작한다. 이어지지 않는 짝이면 잠시 돌다 갈라진다.
         /// talk(추리 대화가 시작됐는지)를 사용하며, 단계, 회전 각도, 반지름을 바꾼다.
         /// </summary>
         private IEnumerator GatherAndOrbit(bool talk)
@@ -159,6 +199,11 @@ namespace EyeMaze
             _angle = 0f;
             _radius = _orbitRadius;
             _speedScale = 1f;
+            _orbitTime = 0f;
+            _shake = 0f;
+            _squashNow = 0f;
+            _colorA = _keyA.color;
+            _colorB = _keyB.color;
             StartCoroutine(Fly(_keyA, CenterWorld(Vector2.left * _orbitRadius), 0f));
             yield return Fly(_keyB, CenterWorld(Vector2.right * _orbitRadius), 180f);
             _phase = Phase.Orbit;
@@ -169,7 +214,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 조합 대화가 끝나면 맞은 경우 합치고, 틀렸거나 그만둔 경우 갈라진다.
-        /// made(만든 열쇠 플래그, 없으면 null)를 사용하며, 연출 단계를 바꾼다.
+        /// made(만든 구슬 플래그, 없으면 null)를 사용하며, 연출 단계를 바꾼다.
         /// </summary>
         private void OnCombineFinished(string made)
         {
@@ -179,55 +224,138 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 두 열쇠가 빨리 돌며 가운데로 모여 하나가 되고, 합쳐진 열쇠를 잠시 보인 뒤 화면을 닫는다.
-        /// made를 사용하며, 열쇠의 자리, 모양, 색, 크기와 단계를 바꾼다.
+        /// 두 구슬이 가운데로 달려들어 맞닿을 때까지 반지름을 줄이고 점점 빨리 돌린다. 맞닿기 직전에 빛나며 눌린다.
+        /// _rushSeconds와 구슬 크기를 사용하며, _radius, _speedScale, _squashNow, 구슬 색과 크기를 바꾼다.
+        /// </summary>
+        private IEnumerator Rush()
+        {
+            float from = _radius;
+            float contact = ContactRadius();
+            float fromSpeed = _speedScale;
+            for (float t = 0f; t < _rushSeconds; t += Time.unscaledDeltaTime)
+            {
+                float k = t / _rushSeconds;
+                // 점점 빨라지며 달려든다.
+                _radius = Mathf.Lerp(from, contact, k * k);
+                _speedScale = Mathf.Lerp(fromSpeed, 5f, k);
+                _squashNow = Mathf.Lerp(0f, _squash * 0.5f, k * k);
+                SetGlow(_flash * 0.5f * k * k);
+                ApplyScale(1f);
+                yield return null;
+            }
+            _radius = contact;
+        }
+
+        /// <summary>
+        /// 두 구슬이 달려들어 맞닿은 뒤 빨리 돌며 하나로 녹아들고, 합쳐진 구슬이 빛나며 부풀었다가 제 크기로 돌아온 뒤 화면을 닫는다.
+        /// made를 사용하며, 구슬의 자리, 모양, 색, 크기와 단계를 바꾼다.
         /// </summary>
         private IEnumerator Merge(string made)
         {
             _phase = Phase.Merge;
+            yield return Rush();
+            float contact = _radius;
             for (float t = 0f; t < _mergeSeconds; t += Time.unscaledDeltaTime)
             {
                 float k = t / _mergeSeconds;
-                _speedScale = Mathf.Lerp(1f, 8f, k);
-                _radius = Mathf.Lerp(_orbitRadius, 0f, k * k);
+                _speedScale = Mathf.Lerp(5f, 12f, k);
+                _radius = Mathf.Lerp(contact, 0f, Mathf.SmoothStep(0f, 1f, k));
+                // 맞닿은 두 구슬이 서로에게 스며들 듯 작아지고 더 밝아진다.
+                _squashNow = Mathf.Lerp(_squash * 0.5f, 0f, k);
+                SetGlow(Mathf.Lerp(_flash * 0.5f, _flash, k));
+                ApplyScale(Mathf.Lerp(1f, 0.7f, k));
                 yield return null;
             }
             _phase = Phase.Fly;
             _keyB.gameObject.SetActive(false);
             _keyA.Seed = KeyGraphic.SeedOf(made);
-            _keyA.color = _director.ClueColor(made);
+            _keyA.Broken = _director.NeedsCombining(made);
+            Color madeColor = _director.ClueColor(made);
             RectTransform rt = _keyA.rectTransform;
             rt.position = CenterWorld(Vector2.zero);
             rt.localRotation = Quaternion.identity;
             for (float t = 0f; t < _resultSeconds; t += Time.unscaledDeltaTime)
             {
-                // 합쳐진 열쇠가 한 번 크게 부풀었다가 제 크기로 돌아온다.
-                rt.localScale = Vector3.one * (1f + 0.35f * Mathf.Sin(Mathf.Clamp01(t / (_resultSeconds * 0.5f)) * Mathf.PI));
+                float k = Mathf.Clamp01(t / (_resultSeconds * 0.5f));
+                // 합쳐진 구슬이 흰 빛에서 제 색으로 돌아오며 한 번 크게 부풀었다가 제 크기로 돌아온다.
+                _keyA.color = Color.Lerp(Color.Lerp(madeColor, Color.white, _flash), madeColor, k);
+                rt.localScale = Vector3.one * (Mathf.Lerp(0.7f, 1f, k) + 0.5f * Mathf.Sin(k * Mathf.PI));
                 yield return null;
             }
-            // 성공하면 단서 칸은 닫힌 채로 두고, 새 열쇠는 단서 칸이 잠깐 나올 때 보인다.
+            _keyA.color = madeColor;
+            rt.localScale = Vector3.one;
+            // 성공하면 단서 칸은 닫힌 채로 두고, 새 구슬은 단서 칸이 잠깐 나올 때 보인다.
             End(false);
         }
 
         /// <summary>
-        /// 두 열쇠가 바깥으로 튕겨 나가며 작아진 뒤 화면을 닫는다.
-        /// 입력값은 없으며, 반지름, 열쇠 크기, 단계를 바꾼다.
+        /// 두 구슬이 달려들어 맞닿았다가 멈칫하며 떨고, 반대 방향으로 돌며 바깥으로 튕겨 나가 작아진 뒤 화면을 닫는다.
+        /// 입력값은 없으며, 반지름, 회전 빠르기, 떨림, 구슬 색과 크기, 단계를 바꾼다.
         /// </summary>
         private IEnumerator Split()
         {
             _phase = Phase.Split;
-            float fromRadius = _radius;
+            yield return Rush();
+            // 맞닿은 순간 멈추고 크게 눌리며 떤다.
+            _speedScale = 0f;
+            for (float t = 0f; t < _impactSeconds; t += Time.unscaledDeltaTime)
+            {
+                float k = t / _impactSeconds;
+                _squashNow = Mathf.Lerp(_squash, _squash * 0.5f, k);
+                _shake = _impactShake;
+                SetGlow(_flash * (1f - k * 0.5f));
+                ApplyScale(1f);
+                yield return null;
+            }
+            float contact = _radius;
+            float to = _orbitRadius * _bounceScale;
             for (float t = 0f; t < _splitSeconds; t += Time.unscaledDeltaTime)
             {
                 float k = t / _splitSeconds;
-                _radius = Mathf.Lerp(fromRadius, fromRadius * 3f, k);
-                Vector3 scale = Vector3.one * Mathf.Lerp(1f, 0f, k);
-                _keyA.rectTransform.localScale = scale;
-                _keyB.rectTransform.localScale = scale;
+                float ease = 1f - Mathf.Pow(1f - k, 3f);
+                // 세게 밀려났다가 점점 느려지고, 뒤로 갈수록 작아지며 사라진다.
+                _radius = Mathf.Lerp(contact, to, ease);
+                _speedScale = Mathf.Lerp(-4f, 0f, k);
+                _shake = _impactShake * (1f - k) * (1f - k);
+                _squashNow = Mathf.Lerp(-_squash * 0.5f, 0f, Mathf.Min(1f, k * 3f));
+                SetGlow(_flash * 0.5f * (1f - k));
+                ApplyScale(Mathf.Lerp(1f, 0f, Mathf.SmoothStep(0.3f, 1f, k)));
                 yield return null;
             }
             // 틀렸거나, 이어지지 않거나, 그만두면 단서 칸을 다시 연다.
             End(true);
+        }
+
+        /// <summary>
+        /// 두 구슬이 맞닿을 때의 도는 반지름을 구한다. 구슬 그림은 짧은 변을 지름으로 그리므로 그 절반이다.
+        /// _keyA의 크기를 사용하며, 반지름(캔버스 단위)을 반환한다.
+        /// </summary>
+        private float ContactRadius()
+        {
+            Rect r = _keyA.rectTransform.rect;
+            return Mathf.Min(r.width, r.height) * 0.5f;
+        }
+
+        /// <summary>
+        /// 두 구슬의 색을 처음 색에서 흰색 쪽으로 amount만큼 밝힌다.
+        /// amount와 _colorA, _colorB를 사용하며, 두 구슬의 색을 바꾼다.
+        /// </summary>
+        private void SetGlow(float amount)
+        {
+            _keyA.color = Color.Lerp(_colorA, Color.white, amount);
+            _keyB.color = Color.Lerp(_colorB, Color.white, amount);
+        }
+
+        /// <summary>
+        /// 두 구슬의 크기를 size로 하고, 반지름 방향으로 _squashNow만큼 눌린 모양으로 만든다. 음수면 반지름 방향으로 늘어난다.
+        /// size와 _squashNow를 사용하며, 두 구슬의 크기를 바꾼다.
+        /// </summary>
+        private void ApplyScale(float size)
+        {
+            // 구슬은 로컬 x축이 도는 중심을 향하므로 x를 줄이면 반지름 방향으로 눌린다.
+            Vector3 scale = new Vector3(size * (1f - _squashNow), size * (1f + _squashNow), 1f);
+            _keyA.rectTransform.localScale = scale;
+            _keyB.rectTransform.localScale = scale;
         }
 
         /// <summary>
@@ -247,13 +375,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 열쇠를 도는 원 위 angle 자리에 놓고, 열쇠 끝이 원의 가운데를 보게 돌린다.
-        /// key, angle(도), radius를 사용하며, 열쇠의 자리와 회전을 바꾼다.
+        /// 구슬을 도는 원 위 angle 자리에 놓고, 원의 가운데를 보게 돌린다. _shake가 있으면 그만큼 흔든다.
+        /// key, angle(도), radius, _shake를 사용하며, 구슬의 자리와 회전을 바꾼다.
         /// </summary>
         private void PlaceOnOrbit(KeyGraphic key, float angle, float radius)
         {
             float rad = angle * Mathf.Deg2Rad;
-            key.rectTransform.position = CenterWorld(new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * radius);
+            // 부딪힌 순간에는 _shake만큼 무작위로 흔들린다.
+            Vector2 jitter = _shake > 0f ? Random.insideUnitCircle * _shake : Vector2.zero;
+            key.rectTransform.position = CenterWorld(new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * radius + jitter);
             key.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle + 180f);
         }
 

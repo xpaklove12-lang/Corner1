@@ -20,7 +20,7 @@ namespace EyeMaze
         [SerializeField] private RisingPanel _dialoguePanel;
         [Tooltip("잠긴 문에 막혔을 때 내담자에 대한 의문을 띄우는 화면 가운데 자막")]
         [SerializeField] private CenterCaption _gateQuestion;
-        [Tooltip("의문 문장 창의 자물쇠. 그 문을 여는 열쇠의 색으로 칠한다")]
+        [Tooltip("의문 문장 창의 구슬 홈. 그 문을 여는 구슬의 색으로 칠한다")]
         [SerializeField] private LockGraphic _gateLock;
 
         [Header("글")]
@@ -32,10 +32,17 @@ namespace EyeMaze
         [Header("내담자 얼굴")]
         [Tooltip("지금 상담 중인 내담자의 초상화를 보여 주는 Image. 초상화가 없으면 숨긴다")]
         [SerializeField] private Image _clientFace;
+        [Tooltip("초상화를 담은 얼굴 칸 전체. 책상 화면의 시작 대화에서는 손님이 눈앞에 있으므로 숨긴다")]
+        [SerializeField] private GameObject _clientFacePanel;
 
         [Header("선택지")]
         [SerializeField, FormerlySerializedAs("optionButtons")] private Button[] _optionButtons = new Button[3];
         [SerializeField, FormerlySerializedAs("optionLabels")] private Text[] _optionLabels = new Text[3];
+        // 빨간 문 질문의 답 끝에 보일 구슬 아이콘 추가
+        [Tooltip("선택지마다 글 끝에 보일 구슬 아이콘. 선택지 글(Text)의 자식으로 두고 앵커를 왼쪽 가운데에 둔다. 빨간 문 질문의 답에만 보인다")]
+        [SerializeField] private KeyGraphic[] _optionOrbs = new KeyGraphic[3];
+        [Tooltip("선택지 글 끝과 구슬 아이콘 사이 간격(캔버스 단위)")]
+        [SerializeField] private float _optionOrbGap = 12f;
         [Tooltip("공통 선택지 버튼. 시작 대화에서는 '처음 이야기로', 미로 스테이지의 대화에서는 '다시 미로로'가 된다")]
         [SerializeField] private Button _returnButton;
         [SerializeField] private Text _returnLabel;
@@ -56,9 +63,9 @@ namespace EyeMaze
         [Tooltip("주운 파편을 한 줄씩 보여 주는 버튼. 비우면 기억 목록 글 하나로 보여 준다")]
         [SerializeField] private Button[] _memoryRows = new Button[0];
         [SerializeField] private Text[] _memoryRowLabels = new Text[0];
-        [Tooltip("줄마다 글 왼쪽에 붙는 열쇠 모양. 파편마다 이빨 모양이 다르고, 색은 미로 속 그 파편의 색이다")]
+        [Tooltip("줄마다 글 왼쪽에 붙는 구슬 모양. 파편마다 속 무늬가 다르고, 색은 미로 속 그 파편의 색이다")]
         [SerializeField] private KeyGraphic[] _memoryRowKeys = new KeyGraphic[0];
-        [Tooltip("새로 얻은 파편 줄의 열쇠가 들어올 때 처음 크기 배율")]
+        [Tooltip("새로 얻은 파편 줄의 구슬이 들어올 때 처음 크기 배율")]
         [SerializeField] private float _keyPopScale = 1.8f;
         [Tooltip("줄을 눌렀을 때 단서 칸 왼쪽에 여는 사용하기, 조사하기, 조합하기 버튼 칸")]
         [SerializeField] private ClueActionMenu _clueActions;
@@ -180,6 +187,8 @@ namespace EyeMaze
                 EyeMazeDirector.ChoiceView c = choices[i];
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
                 Set(_optionLabels[i], Strings.Get("ui.choice", ("n", i + 1), ("text", c.Available ? c.Text : Strings.Get("ui.locked_choice"))));
+                // 빨간 문 질문의 답이면 글 끝에 그 답이 쓰는 구슬을 보임
+                if (i < _optionOrbs.Length && _optionOrbs[i] != null) PlaceOptionOrb(_optionOrbs[i], _optionLabels[i], c.OrbFlag);
 
             }
 
@@ -230,6 +239,13 @@ namespace EyeMaze
             }
             // 조합 화면이 열려 있는 동안에는 단서 칸을 그대로 열어 둔다.
             if (d.IsCombining) return;
+            // 문이 열리는 연출 동안에는 단서 칸을 넣어 두고 Tab을 받지 않는다.
+            if (d.IsRevealingGate)
+            {
+                _peeking = false;
+                if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
+                return;
+            }
             // 새 파편을 얻었으면 조사 글과 그 파편의 대화가 끝나 대화 칸이 내려간 뒤 목록을 잠깐 꺼내고 그 줄을 강조한다.
             // 회상 방을 없애며 회상 재생 중 조건을 지움
             if (_peekPending && !d.IsReading && !d.ClueRevealHeld && _dialoguePanel.IsLowered)
@@ -261,8 +277,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다.
-        /// d의 상담 케이스와 그 내담자를 사용하며, _clientFace의 그림과 표시 상태를 바꾼다.
+        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다. 책상 화면의 시작 대화 중에는 얼굴 칸을 통째로 숨긴다.
+        /// d의 상담 케이스와 그 내담자, d.SituationInDialogue를 사용하며, _clientFace의 그림과 표시 상태, _clientFacePanel의 활성 상태를 바꾼다.
         /// </summary>
         private void UpdateClientFace(EyeMazeDirector d)
         {
@@ -271,12 +287,14 @@ namespace EyeMaze
             if (_clientFace.sprite != face) _clientFace.sprite = face;
             bool show = face != null;
             if (_clientFace.enabled != show) _clientFace.enabled = show;
+            bool panel = !d.SituationInDialogue;
+            if (_clientFacePanel.activeSelf != panel) _clientFacePanel.SetActive(panel);
         }
 
         // 부담감을 없애며 마음 읽기 중 휴식 신호 안내 줄을 만들던 처리를 지움
 
         /// <summary>
-        /// 새로 들어온 단서(주운 파편이나 조합한 열쇠)를 기억하고, 조사 글과 대화가 끝나면 목록을 잠깐 꺼내 그 줄을 강조하게 한다.
+        /// 새로 들어온 단서(주운 파편이나 조합한 구슬)를 기억하고, 조사 글과 대화가 끝나면 목록을 잠깐 꺼내 그 줄을 강조하게 한다.
         /// flag를 사용하며, _highlightFlag, _highlightColor, _highlightT, _peekPending을 바꾼다.
         /// </summary>
         private void OnClueAdded(string flag)
@@ -289,19 +307,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기억 목록의 머리글을 쓰고, 단서(주운 파편과 조합한 열쇠)를 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 들어온 단서의 줄은 색을 강조하고, 조합 화면에서 처음 고른 단서의 줄은 흐리게 한다.
+        /// 기억 목록의 머리글을 쓰고, 단서(주운 파편과 조합한 구슬)를 줄 버튼에 하나씩 채운 뒤 남는 줄을 숨긴다. 새로 들어온 단서의 줄은 색을 강조하고, 조합 화면에서 처음 고른 단서의 줄은 흐리게 한다.
         /// d의 단서 목록과 요약 글, _highlightT를 사용하며, _memories 글, 줄 버튼의 활성 상태와 글, 글 색, _rowClues, _highlightT를 바꾼다.
         /// </summary>
         private void UpdateMemoryRows(EyeMazeDirector d)
         {
-            // 자물쇠나 조합에 쓴 단서는 목록에 없다.
+            // 구슬 홈이나 조합에 쓴 단서는 목록에 없다.
             _rowClues.Clear();
             foreach (string flag in d.Clues())
                 if (_rowClues.Count < _memoryRows.Length) _rowClues.Add(flag);
 
-            // 단서가 없으면 요약 글의 '아직 없음' 줄까지 그대로 쓴다.
+            // 머리글만 쓰고, 단서 칸에 남은 단서가 없으면 '비어 있음' 줄을 붙인다.
+            // 주운 파편을 모두 쓴 뒤에도 요약 글의 파편 목록을 그대로 쓰지 않는다.
             string summary = d.CollectedSummary();
-            Set(_memories, _rowClues.Count == 0 ? summary : summary.Substring(0, summary.IndexOf('\n')));
+            string header = summary.Substring(0, summary.IndexOf('\n'));
+            Set(_memories, _rowClues.Count == 0 ? header + "\n" + Strings.Get("ui.fragments_none") : header);
 
             // 줄 색이 원래 색에서 파편 색으로 갔다가 돌아온다
             if (_highlightT > 0f) _highlightT = Mathf.Max(0f, _highlightT - Time.deltaTime);
@@ -315,7 +335,7 @@ namespace EyeMaze
                 if (!show) continue;
                 string flag = _rowClues[i];
                 string title = d.ClueTitle(flag);
-                // 글 앞의 점 대신 열쇠 모양을 붙인다.
+                // 글 앞의 점 대신 구슬 모양을 붙인다.
                 if (_memoryRowLabels[i].text != title) _memoryRowLabels[i].text = title;
                 bool fresh = _highlightT > 0f && flag == _highlightFlag;
                 bool picked = d.IsCombining && flag == d.CombineFirst;
@@ -348,12 +368,30 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 줄의 열쇠를 그 파편의 이빨 모양과 색으로 맞춘다. 새로 들어온 열쇠는 크게 나타났다가 원래 크기로 줄어든다.
-        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 열쇠의 시드, 색, 크기를 바꾼다.
+        /// 선택지 글 끝에 그 답이 쓰는 구슬 아이콘을 놓는다. 구슬이 없는 답이면 아이콘을 숨긴다.
+        /// orb, label, flag(답이 쓰는 구슬, 없으면 null)와 _optionOrbGap을 사용하며, 아이콘의 표시, 무늬, 색, 자리를 바꾼다.
+        /// </summary>
+        private void PlaceOptionOrb(KeyGraphic orb, Text label, string flag)
+        {
+            bool show = !string.IsNullOrEmpty(flag);
+            if (orb.gameObject.activeSelf != show) orb.gameObject.SetActive(show);
+            if (!show) return;
+            UpdateRowKey(orb, flag, _director.ClueColor(flag), 1f);
+            // 글이 칸보다 길면 칸 오른쪽 끝을 넘지 않게 한다.
+            float width = Mathf.Min(label.preferredWidth, label.rectTransform.rect.width);
+            Vector2 pos = new Vector2(width + _optionOrbGap + orb.rectTransform.rect.width * 0.5f, orb.rectTransform.anchoredPosition.y);
+            if (orb.rectTransform.anchoredPosition != pos) orb.rectTransform.anchoredPosition = pos;
+        }
+
+        /// <summary>
+        /// 줄의 구슬을 그 파편의 속 무늬와 색으로 맞춘다. 새로 들어온 구슬은 크게 나타났다가 원래 크기로 줄어든다.
+        /// 다른 단서와 합쳐야 하는 단서면 반쪽 구슬로, 아니면 온전한 구슬로 그린다.
+        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 구슬의 시드, 깨짐, 색, 크기를 바꾼다.
         /// </summary>
         private void UpdateRowKey(KeyGraphic key, string flag, Color color, float progress)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
+            key.Broken = _director.NeedsCombining(flag);
             if (key.color != color) key.color = color;
             Vector3 scale = Vector3.one * Mathf.Lerp(_keyPopScale, 1f, Mathf.SmoothStep(0f, 1f, progress));
             if (key.rectTransform.localScale != scale) key.rectTransform.localScale = scale;
@@ -420,6 +458,8 @@ namespace EyeMaze
             if (_bandMax < 0f) RememberBand();
             var buttons = new List<Button>(_optionButtons);
             var labels = new List<Text>(_optionLabels);
+            // 복제한 버튼의 구슬 아이콘도 함께 늘림
+            var orbs = new List<KeyGraphic>(_optionOrbs);
             while (buttons.Count < count)
             {
                 int idx = buttons.Count;
@@ -430,9 +470,11 @@ namespace EyeMaze
                 b.onClick.AddListener(() => { if (_director != null) _director.ChooseOption(idx); });
                 buttons.Add(b);
                 labels.Add(b.GetComponentInChildren<Text>(true));
+                orbs.Add(b.GetComponentInChildren<KeyGraphic>(true));
             }
             _optionButtons = buttons.ToArray();
             _optionLabels = labels.ToArray();
+            _optionOrbs = orbs.ToArray();
         }
 
         // 원래 버튼들이 차지하던 세로 범위 (anchor y). 보이는 버튼 수에 맞춰 이 안을 나눠 쓴다.

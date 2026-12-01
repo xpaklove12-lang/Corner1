@@ -47,7 +47,7 @@ namespace EyeMaze.EditorTools
             EditorApplication.playModeStateChanged -= OnPlayMode;
         }
 
-        // Play 중에는 신뢰 같은 수치가 바뀌면 계산 플래그도 바뀌므로 자주 다시 그린다.
+        // Play 중에는 동공 같은 수치가 바뀌면 계산 플래그도 바뀌므로 자주 다시 그린다.
         void OnInspectorUpdate() { if (Application.isPlaying) Repaint(); }
 
         void OnHierarchyChange() { if (!Application.isPlaying) Reload(); }
@@ -137,7 +137,7 @@ namespace EyeMaze.EditorTools
                 }
             }
             EditorGUILayout.EndScrollView();
-            EditorGUILayout.HelpBox("체크는 지금 상태만 바꾼다 (테스트용, 저장되지 않음). 플래그를 늘리려면 Flags.csv에 한 줄 추가한다.\n계산 플래그(condition)는 체크할 수 없고, 신뢰 등 지금 값으로 자동으로 켜지고 꺼진다.", MessageType.None);
+            EditorGUILayout.HelpBox("체크는 지금 상태만 바꾼다 (테스트용, 저장되지 않음). 플래그를 늘리려면 Flags.csv에 한 줄 추가한다.\n계산 플래그(condition)는 체크할 수 없고, 동공 등 지금 값으로 자동으로 켜지고 꺼진다.", MessageType.None);
         }
 
         /// <summary>

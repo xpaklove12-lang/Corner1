@@ -29,9 +29,6 @@ namespace EyeMaze.EditorTools
         private const float RESPONSE_LINE_HEIGHT = 34f;
         private const float FRAGMENT_HEIGHT = 82f;
         private const float NODE_PADDING = 6f;
-        private const float JUDGE_WIDTH = 170f;
-        private const float JUDGE_HEIGHT = 26f;
-        private const float JUDGE_GAP = 90f;
         private const float GAP_X = 40f;
         private const float GAP_Y = 60f;
         private const float SIDE_GAP = 16f;
@@ -57,7 +54,6 @@ namespace EyeMaze.EditorTools
             Response,
             After,
             Fragment,
-            // 신뢰와 부담감을 없애며 엔딩 기준값(신뢰 기준, 부담 기준) 편집을 지움
             /// <summary>선택지의 동공 변화량 배지</summary>
             Badge,
             /// <summary>직접 엔딩 조건에 더할 새 조건 변수(Flag ID)</summary>
@@ -70,8 +66,6 @@ namespace EyeMaze.EditorTools
         private enum EditTarget
         {
             None,
-            // 신뢰와 부담감을 없애며 truth 신뢰 기준, leave 신뢰·부담 기준 편집 대상을 지움
-            KeyFlag,
             /// <summary>선택지가 열리는 조건 (need)</summary>
             Need,
             /// <summary>고른 뒤 엔딩으로 갈지 가르는 조건 (ending_need)</summary>
@@ -83,7 +77,7 @@ namespace EyeMaze.EditorTools
         {
             public string Text;
             public EditTarget Target;
-            /// <summary>고칠 그룹 번호 (열쇠 파편은 truth 그룹, 선택지 항목은 그 Dialogue 그룹)</summary>
+            /// <summary>고칠 그룹 번호 (선택지 항목의 Dialogue 그룹)</summary>
             public int Group = -1;
             /// <summary>고칠 선택지 행 번호 (선택지 항목이 아니면 -1)</summary>
             public int Item = -1;
@@ -102,9 +96,6 @@ namespace EyeMaze.EditorTools
             After,
             Response,
             Fragment,
-            /// <summary>심연 핵심 접촉 판정 (truth·half로 갈라짐). CSV 그룹이 아닌 표시용 카드다.</summary>
-            Core,
-            // 신뢰와 부담감을 없애며 상담 중 판정(leave) 카드를 지움
         }
 
         /// <summary>화면에 놓인 상자 하나 (그룹 노드 또는 엔딩의 after 카드)</summary>
@@ -627,28 +618,16 @@ namespace EyeMaze.EditorTools
                 if (doc.Groups[g].Section == Csv.SECTION_ENDING && !doc.Groups[g].Id.StartsWith("@")) endings.Add(g);
             if (endings.Count > 0)
             {
-                // 판정 카드(심연 핵심 접촉)를 엔딩 줄 위에 두고 그 아래에 엔딩을 놓는다.
-                // 신뢰와 부담감을 없애며 leave로 가는 상담 중 판정 카드를 놓지 않음
-                int truth = doc.IndexOf(Csv.SECTION_ENDING, doc.Groups[endings[0]].Actor, EndingScript.TRUTH);
-                int half = doc.IndexOf(Csv.SECTION_ENDING, doc.Groups[endings[0]].Actor, EndingScript.HALF);
-                bool judge = truth >= 0 || half >= 0;
-                float endY = judge ? y + JUDGE_HEIGHT + JUDGE_GAP : y;
+                float endY = y;
                 float width = (endings.Count - 1) * GAP_X;
                 foreach (int g in endings) width += SizeOf(doc.Groups[g]).x;
                 float x = -width * 0.5f;
-                var centers = new Dictionary<int, float>();
                 foreach (int g in endings)
                 {
                     Box b = Add(g, x, endY, false);
-                    centers[g] = b.Canvas.center.x;
                     if (doc.Groups[g].Get("after").Length > 0)
                         boxes.Add(new Box { Kind = BoxKind.After, Group = g, Canvas = new Rect(x, b.Canvas.yMax + 30f, b.Canvas.width, AFTER_HEIGHT) });
                     x += b.Canvas.width + GAP_X;
-                }
-                if (truth >= 0 || half >= 0)
-                {
-                    float cx = truth >= 0 && half >= 0 ? (centers[truth] + centers[half]) * 0.5f : centers[truth >= 0 ? truth : half];
-                    boxes.Add(new Box { Kind = BoxKind.Core, Group = truth >= 0 ? truth : half, Canvas = new Rect(cx - JUDGE_WIDTH * 0.5f, y, JUDGE_WIDTH, JUDGE_HEIGHT) });
                 }
             }
 
@@ -750,20 +729,6 @@ namespace EyeMaze.EditorTools
             foreach (Box b in boxes)
             {
                 if (b.Kind == BoxKind.Response || b.Kind == BoxKind.Fragment) continue;
-                if (b.Kind == BoxKind.Core)
-                {
-                    // 판정 카드에서 엔딩으로 가는 진입선. 조건 글은 DrawSegments가 선 위에 그린다.
-                    string actor = doc.Groups[b.Group].Actor;
-                    string[] targets = { EndingScript.TRUTH, EndingScript.HALF };
-                    for (int lane = 0; lane < targets.Length; lane++)
-                    {
-                        int t = doc.IndexOf(Csv.SECTION_ENDING, actor, targets[lane]);
-                        if (t < 0 || !byGroup.TryGetValue(t, out Box target)) continue;
-                        (Vector2 from, Vector2 to) = JudgeLane(b, target, lane);
-                        DrawArrow(from, to, ENDING_COLOR, false);
-                    }
-                    continue;
-                }
                 DialogueEditorDocument.Group g = doc.Groups[b.Group];
                 if (b.Kind == BoxKind.After)
                 {
@@ -923,13 +888,6 @@ namespace EyeMaze.EditorTools
                     new GUIContent(Flat(fragment.Text), fragment.Text), _responseStyle);
                 return;
             }
-            if (b.Kind == BoxKind.Core)
-            {
-                // 판정 카드는 CSV 그룹이 아니라 엔딩으로 갈라지는 지점을 보여주는 표시용 카드다.
-                EditorGUI.DrawRect(b.Rect, new Color(0.36f, 0.20f, 0.30f));
-                GUI.Label(new Rect(b.Rect.x + Z(6f), b.Rect.y + Z(5f), b.Rect.width - Z(12f), b.Rect.height - Z(6f)), "심연 핵심 접촉 · 판정", _headerStyle);
-                return;
-            }
             DialogueEditorDocument.Group g = doc.Groups[b.Group];
             if (b.Kind == BoxKind.Response)
             {
@@ -1021,7 +979,6 @@ namespace EyeMaze.EditorTools
         private static string ScoreText(DialogueEditorDocument.Item item)
         {
             var parts = new List<string>();
-            // 신뢰를 없애며 수치 줄에 동공만 보임
             string dilation = item.Get("dilation");
             if (dilation.Length > 0 && float.TryParse(dilation, NumberStyles.Float, CultureInfo.InvariantCulture, out float d) && d != 0f)
                 parts.Add("동공 " + Signed(dilation));
@@ -1185,10 +1142,7 @@ namespace EyeMaze.EditorTools
             _selFragment = null;
             _selectionLine = doc.Groups[hit.Group].Items[row].TextLine;
             if (!editable) { Notify("텍스트 오류를 고치거나 검사가 끝난 뒤 수치를 바꿀 수 있다."); e.Use(); return; }
-            var menu = new GenericMenu();
-            // 신뢰를 없애며 신뢰 수치 편집 항목을 지움
-            menu.AddItem(new GUIContent("동공 (dilation)"), false, () => StartScoreEdit(doc, hit.Group, row, "dilation"));
-            menu.DropDown(new Rect(windowMouse, Vector2.zero));
+            StartScoreEdit(doc, hit.Group, row, "dilation");
             e.Use();
         }
 
@@ -1663,13 +1617,13 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 게임 코드가 이름으로 부르는 예약 그룹인지 본다. Talk의 enter·reveal, Ending의 truth·half·leave와 @로 시작하는 문구다.
+        /// 게임 코드가 이름으로 부르는 예약 그룹인지 본다. Talk의 enter·reveal, Ending의 truth와 @로 시작하는 문구다.
         /// g를 사용하며, 예약 ID면 true를 반환한다.
         /// </summary>
         private static bool IsReservedId(DialogueEditorDocument.Group g)
         {
-            if (g.Section == Csv.SECTION_TALK) return g.Id == TalkScript.Enter || g.Id == TalkScript.Reveal || g.Id == TalkScript.Rest;
-            if (g.Section == Csv.SECTION_ENDING) return g.Id == "truth" || g.Id == "half" || g.Id == "leave" || g.Id.StartsWith("@");
+            if (g.Section == Csv.SECTION_TALK) return g.Id == TalkScript.Enter || g.Id == TalkScript.Reveal;
+            if (g.Section == Csv.SECTION_ENDING) return g.Id == EndingScript.TRUTH || g.Id.StartsWith("@");
             return false;
         }
 
@@ -1908,16 +1862,6 @@ namespace EyeMaze.EditorTools
         // ---------------------------------------------------------------- 엔딩 진입 조건
 
         /// <summary>
-        /// 판정 카드에서 엔딩으로 가는 진입선의 시작·끝 위치를 구한다. 심연 핵심 접촉은 왼쪽 선이 truth, 오른쪽 선이 half다.
-        /// judge, target, lane(선 번호 0·1)을 사용하며, (시작, 끝)을 반환한다.
-        /// </summary>
-        private (Vector2 from, Vector2 to) JudgeLane(Box judge, Box target, int lane)
-        {
-            // 신뢰와 부담감을 없애며 상담 중 판정의 두 선(낮은 신뢰, 부담) 자리 계산을 지움
-            return (new Vector2(judge.Rect.center.x + (lane == 0 ? -Z(30f) : Z(30f)), judge.Rect.yMax), TopCenter(target.Rect));
-        }
-
-        /// <summary>
         /// 화살표 곡선 위의 한 점을 구한다. DrawArrow와 같은 접선을 쓴다.
         /// from, to, sideways, t(0~1)를 사용하며, 점을 반환한다.
         /// </summary>
@@ -1940,8 +1884,8 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 엔딩 진입선에 붙일 조건 글을 조각으로 만든다. truth·half는 열쇠 파편을 주웠는지,
-        /// 선택지에서 바로 가는 엔딩은 그 선택지의 need 플래그(없으면 '선택 시 즉시')다. 고칠 수 있는 조각에는 편집 대상을 붙인다.
+        /// 선택지에서 바로 가는 엔딩의 진입선에 붙일 조건 글을 조각으로 만든다. 그 선택지의 need와 ending_need 플래그(없으면 '선택 시 즉시')다.
+        /// 고칠 수 있는 조각에는 편집 대상을 붙인다.
         /// doc과 boxes를 사용하며, _segments를 새로 채운다.
         /// </summary>
         private void BuildSegments(DialogueEditorDocument doc, List<Box> boxes)
@@ -1950,30 +1894,6 @@ namespace EyeMaze.EditorTools
             if (doc.Kind != DialogueEditorKind.Day) return;
             var byGroup = new Dictionary<int, Box>();
             foreach (Box b in boxes) if (b.Kind == BoxKind.Group) byGroup[b.Group] = b;
-
-            foreach (Box judge in boxes)
-            {
-                if (judge.Kind != BoxKind.Core) continue;
-                string actor = doc.Groups[judge.Group].Actor;
-                // 신뢰와 부담감을 없애며 truth·half 조건에서 신뢰 기준을 빼고, leave의 신뢰·부담 기준 글을 지움
-                int truth = doc.IndexOf(Csv.SECTION_ENDING, actor, EndingScript.TRUTH);
-                int half = doc.IndexOf(Csv.SECTION_ENDING, actor, EndingScript.HALF);
-                string key = truth >= 0 ? doc.Groups[truth].Get(EndingScript.KEY_FLAG) : "";
-                EditTarget keyTarget = truth >= 0 ? EditTarget.KeyFlag : EditTarget.None;
-                string keyText = key.Length > 0 ? key : "없음";
-                if (truth >= 0 && byGroup.TryGetValue(truth, out Box tb))
-                {
-                    (Vector2 from, Vector2 to) = JudgeLane(judge, tb, 0);
-                    AddLabel(CurvePoint(from, to, false, 0.35f), ("파편 ", EditTarget.None, -1, -1), (keyText, keyTarget, truth, -1),
-                        (key.Length > 0 ? " 획득" : " (조건 없음)", EditTarget.None, -1, -1));
-                }
-                if (half >= 0 && byGroup.TryGetValue(half, out Box hb))
-                {
-                    (Vector2 from, Vector2 to) = JudgeLane(judge, hb, 1);
-                    AddLabel(CurvePoint(from, to, false, 0.7f), ("파편 ", EditTarget.None, -1, -1), (keyText, keyTarget, truth, -1),
-                        (key.Length > 0 ? " 미획득" : " (조건 없음 · 나오지 않음)", EditTarget.None, -1, -1));
-                }
-            }
 
             // 선택지에서 바로 가는 엔딩: 선택지가 열리는 조건(need)과 엔딩으로 가는 조건(ending_need)을 보인다.
             foreach (Box b in boxes)
@@ -2024,7 +1944,11 @@ namespace EyeMaze.EditorTools
         /// </summary>
         private static string FlagColumnOf(EditTarget target) => target == EditTarget.EndingNeed ? "ending_need" : "need";
 
-        // 신뢰와 부담감을 없애며 기준값과 부담 기준 백분율 글 만들기를 지움
+        /// <summary>
+        /// 기준값을 화면에 보일 글로 바꾼다. 비어 있으면 '?'다.
+        /// v를 사용하며, 글을 반환한다.
+        /// </summary>
+        private static string Value(string v) => v.Length > 0 ? v : "?";
 
         /// <summary>
         /// 조건 조각들을 한 줄로 이어 center에 가운데 맞춰 놓는다.
@@ -2067,7 +1991,7 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 진입선 조건의 고칠 수 있는 조각을 누르면 편집을 시작한다. 열쇠 파편과 need는 메뉴로 고르고, 수치 계산 플래그는 인라인으로 고친다.
+        /// 진입선 조건의 고칠 수 있는 조각을 누르면 편집을 시작한다. 수치 계산 플래그는 인라인 입력, 그 밖의 need는 메뉴로 고른다.
         /// 텍스트 오류·검사 대기 중에는 이유만 보인다. e, doc, inside, editable, windowMouse를 사용하며, 처리하면 이벤트를 사용 처리한다.
         /// </summary>
         private void HandleSegmentInput(Event e, DialogueEditorDocument doc, bool inside, bool editable, Vector2 windowMouse)
@@ -2083,9 +2007,6 @@ namespace EyeMaze.EditorTools
             if (hit.Group < 0 || hit.Group >= doc.Groups.Count) return;
             switch (hit.Target)
             {
-                case EditTarget.KeyFlag:
-                    KeyFlagMenu(doc, hit.Group).DropDown(new Rect(windowMouse, Vector2.zero));
-                    break;
                 case EditTarget.Need:
                 case EditTarget.EndingNeed:
                     // 수치 계산 플래그면 비교·수치를 고치고, 아니면 조건 켜고 끄기 메뉴를 띄운다.
@@ -2094,28 +2015,6 @@ namespace EyeMaze.EditorTools
                     else NeedMenu(doc, hit.Group, hit.Item, flagColumn).DropDown(new Rect(windowMouse, Vector2.zero));
                     break;
             }
-        }
-
-        // 신뢰와 부담감을 없애며 엔딩 기준값(신뢰 기준, 부담 기준)의 인라인 편집 시작, 열 이름, 확정을 지움
-
-        /// <summary>
-        /// 열쇠 파편 대상을 고르는 메뉴를 만든다. '없음'과 이 회차 손님의 파편 Flag(하나뿐인 것)만 고를 수 있다.
-        /// doc과 truth(그룹 번호)를 사용하며, 메뉴를 반환한다. 고르면 key_flag를 바꾼 복사본을 _pending에 둔다.
-        /// </summary>
-        private GenericMenu KeyFlagMenu(DialogueEditorDocument doc, int truth)
-        {
-            string current = doc.Groups[truth].Get(EndingScript.KEY_FLAG);
-            var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("없음 (늘 truth)"), current.Length == 0, () => _pending = WithGroupField(doc, truth, EndingScript.KEY_FLAG, ""));
-            (ClientCase owner, List<string> flags) = DialogueEditorFormat.CaseFragmentFlags(doc.AssetPath);
-            if (owner == null) { menu.AddDisabledItem(new GUIContent("열린 씬에서 이 파일의 손님을 찾지 못했다")); return menu; }
-            menu.AddSeparator("");
-            foreach (string flag in flags)
-            {
-                string f = flag;
-                menu.AddItem(new GUIContent(f), f == current, () => _pending = WithGroupField(doc, truth, EndingScript.KEY_FLAG, f));
-            }
-            return menu;
         }
 
         /// <summary>
@@ -2246,15 +2145,14 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// condition이 수치 하나와 숫자의 비교 하나인지 본다 (예: trust>=3).
+        /// condition이 수치 하나와 숫자의 비교 하나인지 본다 (예: dilation>=0.5).
         /// condition을 사용하며, 맞으면 true를 반환하고 변수·비교·수치(InvariantCulture 글)를 내보낸다.
         /// </summary>
         private static bool TryCompare(string condition, out string variable, out string op, out string value)
         {
             variable = op = value = "";
             System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(condition ?? "",
-                // 선택지 spring 수치 제거
-                @"^\s*(trust|dilation)\s*(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?)\s*$");
+                @"^\s*(dilation)\s*(>=|<=|==|!=|>|<)\s*(-?\d+(?:\.\d+)?)\s*$");
             if (!m.Success) return false;
             variable = m.Groups[1].Value;
             op = m.Groups[2].Value;
@@ -2343,9 +2241,7 @@ namespace EyeMaze.EditorTools
                 string opName = op == ">=" ? "" : op == "<=" ? "le_" : op == "<" ? "lt_" : op == ">" ? "gt_" : op == "==" ? "eq_" : "ne_";
                 target = $"{variable}_{opName}{value.Replace("-", "m").Replace(".", "_")}";
                 if (ids.Contains(target)) { error = $"'{target}'가 Flags.csv에 다른 조건으로 이미 있다. Flags.csv에서 조건을 확인한다."; return null; }
-                // 선택지 spring 수치 제거
-                string name = variable == "trust" ? "신뢰" : "동공";
-                (bool ok, string createError) = FlagCreator(target, $"{name} {value} {OpWord(op)}", "계산", $"{variable}{op}{value}");
+                (bool ok, string createError) = FlagCreator(target, $"동공 {value} {OpWord(op)}", "계산", $"{variable}{op}{value}");
                 if (!ok) { error = createError; return null; }
             }
             var flags = new List<string>();
@@ -2731,8 +2627,7 @@ namespace EyeMaze.EditorTools
             if (section == Csv.SECTION_DIALOGUE)
             {
                 g.Fields["situation"] = "새 상황";
-                // 선택지 spring 수치 제거
-                foreach (string c in new[] { "trust", "dilation" }) item.Fields[c] = "0";
+                item.Fields["dilation"] = "0";
             }
             if (section == Csv.SECTION_ENDING) g.Fields["title"] = "새 엔딩";
             g.Items.Add(item);
@@ -2831,8 +2726,7 @@ namespace EyeMaze.EditorTools
             if (g.Section == Csv.SECTION_DIALOGUE)
             {
                 item.Fields[DialogueEditorFormat.TEXT] = "새 선택지";
-                // 선택지 spring 수치 제거
-                foreach (string c in new[] { "trust", "dilation" }) item.Fields[c] = "0";
+                item.Fields["dilation"] = "0";
             }
             else
             {

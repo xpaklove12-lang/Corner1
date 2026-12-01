@@ -5,23 +5,23 @@ namespace EyeMaze
 {
     /// <summary>
     /// 단서 목록에서 단서를 누르면 단서 칸 왼쪽, 그 줄 높이에 사용하기, 조사하기, 조합하기 버튼을 띄운다.
-    /// 사용하기는 잠긴 문 옆에서 열쇠를 자물쇠에 끼우고, 조사하기는 그 단서의 요약 창을 열고, 조합하기는 조합 화면을 연다.
+    /// 사용하기는 잠긴 문 옆에서 구슬을 구슬 홈에 끼우고, 조사하기는 그 단서의 요약 창을 열고, 조합하기는 조합 화면을 연다.
     /// </summary>
     public class ClueActionMenu : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("단서 정보와 열쇠 사용을 맡는 디렉터")]
+        [Tooltip("단서 정보와 구슬 사용을 맡는 디렉터")]
         [SerializeField] private EyeMazeDirector _director;
         [Tooltip("조사하기로 여는 단서 요약 창")]
         [SerializeField] private FragmentRecapUI _recap;
-        [Tooltip("사용하기로 열쇠를 자물쇠에 끼우는 연출")]
+        [Tooltip("사용하기로 구슬을 구슬 홈에 끼우는 연출")]
         [SerializeField] private LockKeyAnimator _lockAnimator;
         // 맞는 열쇠를 쓰면 보여 줄 문 여는 장면 연결 추가
         [Tooltip("맞는 열쇠를 쓰면 보여 줄 문 여는 장면")]
         [SerializeField] private GateUnlockScene _gateScene;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
-        [Tooltip("맞는 열쇠를 끼운 뒤 닫을 단서 칸")]
+        [Tooltip("맞는 구슬을 끼운 뒤 닫을 단서 칸")]
         [SerializeField] private SidePanel _cluePanel;
         [Tooltip("열고 닫을 버튼 칸. 기본으로 꺼 둔다")]
         [SerializeField] private RectTransform _menu;
@@ -48,6 +48,28 @@ namespace EyeMaze
         void Update()
         {
             if (_gateScene.IsOpen && !_director.KeyTalkPending) _gateScene.Close();
+        }
+
+        // 빨간 문 질문의 답으로 고른 구슬을 넣는 장면을 보여 주도록 연결 추가
+        void OnEnable()
+        {
+            if (Application.isPlaying) _director.AnswerOrbChosen += ShowAnswerOrbScene;
+        }
+
+        void OnDisable()
+        {
+            if (Application.isPlaying) _director.AnswerOrbChosen -= ShowAnswerOrbScene;
+        }
+
+        /// <summary>
+        /// 빨간 문 질문에서 고른 답의 구슬을 넣는 장면을 보여 준다. 버튼 칸과 단서 칸을 닫고, 장면이 끝나면 디렉터가 심연으로 데려간다.
+        /// flag(답이 쓰는 구슬)와 그 구슬 색을 사용하며, 버튼 칸, 단서 칸 표시, 문 여는 장면 상태를 바꾼다.
+        /// </summary>
+        private void ShowAnswerOrbScene(string flag)
+        {
+            Close();
+            _cluePanel.SetShown(false);
+            _gateScene.Open(_director.ClueColor(flag), _director.StartKeyTalk);
         }
 
         /// <summary>
@@ -84,8 +106,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 누른 줄의 열쇠 그림 자리를 찾는다. 열쇠 그림이 없으면 줄 자리다.
-        /// row를 사용하며, 열쇠가 날아갈 출발 자리를 반환한다.
+        /// 누른 줄의 구슬 그림 자리를 찾는다. 구슬 그림이 없으면 줄 자리다.
+        /// row를 사용하며, 구슬이 날아갈 출발 자리를 반환한다.
         /// </summary>
         public static RectTransform KeyStartOf(RectTransform row)
         {

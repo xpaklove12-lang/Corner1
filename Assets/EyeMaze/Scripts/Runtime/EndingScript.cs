@@ -9,7 +9,7 @@ namespace EyeMaze
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=ending 행, 곧 한 사람의 엔딩과 문구를 읽은 결과.
     /// 열: id, title, situation, after, text, memo. section 열이 없는 옛 형식 파일은 line 열을 대사로 읽는다.
     /// - 엔딩: 줄 하나가 엔딩 대사 한 줄. 같은 id끼리 한 엔딩이고, title/situation/after는 그 엔딩의 첫 줄에 쓴다.
-    /// - 사람별 문구: id를 @intro(눈 속에 들어왔을 때), @idle(기다릴 때 상황), @abyss(심연에 들어왔을 때)로 쓰고 line에 글을 적는다.
+    /// - 사람별 문구: id를 @intro(눈 속에 들어왔을 때), @idle(기다릴 때 상황), @abyss(심연에 들어왔을 때), @greet(처음 마주 앉자마자 상대가 먼저 하는 말)로 쓰고 line에 글을 적는다.
     ///   같은 id를 여러 줄 쓰면 줄바꿈으로 이어진다. 아래 설명의 line은 통합 회차 CSV의 text 열이다.
     /// - 엔딩 판정 기준: truth 첫 줄의 truth_trust(정수)와 key_flag(열쇠 파편 Flag ID, 비우면 파편 조건 없음),
     ///   leave 첫 줄의 leave_trust(정수)와 burden_limit(0 초과 1 이하 실수).
@@ -19,6 +19,8 @@ namespace EyeMaze
         public const string Intro = "@intro";
         public const string Idle = "@idle";
         public const string Abyss = "@abyss";
+        // 처음 마주 앉자마자 상대가 먼저 하는 말 id 추가
+        public const string Greet = "@greet";
         public const string TRUTH = "truth";
         public const string HALF = "half";
         public const string LEAVE = "leave";
@@ -89,7 +91,7 @@ namespace EyeMaze
 
                 if (id.StartsWith("@"))
                 {
-                    if (id != Intro && id != Idle && id != Abyss) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss} 중 하나).");
+                    if (id != Intro && id != Idle && id != Abyss && id != Greet) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss}, {Greet} 중 하나).");
                     if (line.Length == 0) continue;
                     s._texts[id] = s._texts.TryGetValue(id, out string prev) ? prev + "\n" + line : line;
                     continue;

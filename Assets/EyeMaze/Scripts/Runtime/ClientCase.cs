@@ -53,6 +53,12 @@ namespace EyeMaze
         [Header("결말")]
         [SerializeField, FormerlySerializedAs("endings")] private List<EndingDef> _endings = new List<EndingDef>();
 
+        [Header("이어지는 상담")]
+        [Tooltip("엔딩이 끝나면 호출 없이 바로 이어서 시작할 상담. 같은 사람(FieldNPC)의 다른 상담 케이스를 둔다. 비우면 엔딩 뒤 대사로 끝난다")]
+        [SerializeField] private ClientCase _continueCase;
+        [Tooltip("이어지는 상담으로 넘어가는 엔딩 id")]
+        [SerializeField] private string _continueEnding = EndingScript.TRUTH;
+
         public int Order => _order;
         public string PersonName => _personName;
         public string Pronoun => _pronoun;
@@ -73,6 +79,8 @@ namespace EyeMaze
         public string IntroMessage => EndingData?.Text(EndingScript.Intro) ?? _introMessage;
         public string IdleSituation => EndingData?.Text(EndingScript.Idle) ?? _idleSituation;
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;
+        /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며 없으면 null이다.</summary>
+        public string GreetLines => EndingData?.Text(EndingScript.Greet);
         public string EntryLine => Strings.Scene(_entryLine);
         /// <summary>결말 목록. 엔딩 CSV가 있으면 그걸, 없으면 인스펙터의 목록을 쓴다.</summary>
         public List<EndingDef> Endings
@@ -111,6 +119,15 @@ namespace EyeMaze
             foreach (GameObject g in _fragmentGroups)
                 if (g != null) list.AddRange(g.GetComponentsInChildren<MemoryFragment>(true));
             return list;
+        }
+
+        /// <summary>
+        /// 끝난 엔딩 뒤에 이어서 시작할 상담을 찾는다.
+        /// endingId와 _continueCase, _continueEnding을 사용하며, 이어지는 상담 또는 (없으면) null을 반환한다.
+        /// </summary>
+        public ClientCase ContinueAfter(string endingId)
+        {
+            return _continueCase != null && _continueCase != this && endingId == _continueEnding ? _continueCase : null;
         }
 
         /// <summary>

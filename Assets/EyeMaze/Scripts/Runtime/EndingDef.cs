@@ -14,7 +14,7 @@ namespace EyeMaze
     public class EndingDef
     {
         [Header("결말")]
-        [Tooltip("선택지에서 부르는 이름 (truth, half, leave, delete …)")]
+        [Tooltip("선택지에서 부르는 이름 (truth …)")]
         [SerializeField, FormerlySerializedAs("id")] private string _id = "ending";
         [SerializeField, FormerlySerializedAs("title")] private string _title = "엔딩";
         [Tooltip("엔딩 동안 상황 칸에 뜨는 문장")]

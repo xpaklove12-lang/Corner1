@@ -2104,7 +2104,7 @@ GameObject:
   - component: {fileID: 103944951}
   - component: {fileID: 103944950}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uB300\uAE30\uC2E4\uC758 \uBE68\uAC04 \uBC84\uD2BC"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uACFC\uC5F4\uB41C \uC5F0\uC0B0 \uCF54\uC5B4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2271,9 +2271,10 @@ MonoBehaviour:
   _ring: 2
   _sector: 8
   _collected: 0
-  _flag: eunjae_red_button
+  _flag: nav_overheated_core
   _appearAfter: 
-  _color: {r: 0.45, g: 0.9, b: 0.5, a: 1}
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 0.55, b: 0.25, a: 1}
   _line: {fileID: 103944950}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
@@ -2540,7 +2541,7 @@ GameObject:
   - component: {fileID: 126971093}
   - component: {fileID: 126971092}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uB2EB\uD78C \uD53C\uC544\uB178"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD56D\uB85C \uADA4\uC801"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2707,9 +2708,10 @@ MonoBehaviour:
   _ring: 1
   _sector: 3
   _collected: 0
-  _flag: eunjae_closed_piano
-  _appearAfter: eunjae_piano_hands
-  _color: {r: 1, g: 0.45, b: 0.4, a: 1}
+  _flag: nav_course_trace
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.45, g: 0.75, b: 1, a: 1}
   _line: {fileID: 126971092}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
@@ -5988,7 +5990,6 @@ MonoBehaviour:
     \uB0B4\uAC00 \uBCF8 \uAC83\uC744 \uADF8\uB4E4\uB3C4 \uBCF4\uC558\uC73C\uBA74
     \uD574\uC11C."
   - "\uADF8\uD1A0\uB85D \uC544\uB984\uB2E4\uC6B4 \uB9C8\uC74C\uC758 \uC870\uAC01\uB4E4\uC744."
-  - "\uB775-\uB3D9"
   - ..?
   _group: {fileID: 246657571}
   _text: {fileID: 915767485}
@@ -6219,6 +6220,81 @@ MonoBehaviour:
   _sector: 10
   _closeAtStage: -1
   _line: {fileID: 264177999}
+--- !u!1 &273182112
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 273182113}
+  - component: {fileID: 273182115}
+  - component: {fileID: 273182114}
+  m_Layer: 0
+  m_Name: "\uB2F5 \uAD6C\uC2AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &273182113
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273182112}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1036565334}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 39, y: 39}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &273182114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273182112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d87046af7ce4316a8b9418286bab520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.KeyGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _seed: 0
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
+--- !u!222 &273182115
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 273182112}
+  m_CullTransparentMesh: 1
 --- !u!1 &275511731
 GameObject:
   m_ObjectHideFlags: 0
@@ -10046,7 +10122,7 @@ GameObject:
   - component: {fileID: 435395900}
   - component: {fileID: 435395899}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uB4A4\uC9D1\uD78C \uD734\uB300\uD3F0"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC9C0\uC6CC\uC9C4 \uBCC4\uB4E4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10213,14 +10289,90 @@ MonoBehaviour:
   _ring: 2
   _sector: 13
   _collected: 0
-  _flag: eunjae_phone_flipped
+  _flag: nav_crossed_stars
   _appearAfter: 
-  _color: {r: 0.35, g: 0.75, b: 1, a: 1}
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 0.75, b: 0.35, a: 1}
   _line: {fileID: 435395899}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+--- !u!1 &436592712
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 436592713}
+  - component: {fileID: 436592715}
+  - component: {fileID: 436592714}
+  m_Layer: 0
+  m_Name: "\uB2F5 \uAD6C\uC2AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &436592713
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436592712}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1021435104}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 39, y: 39}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &436592714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436592712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d87046af7ce4316a8b9418286bab520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.KeyGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _seed: 0
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
+--- !u!222 &436592715
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 436592712}
+  m_CullTransparentMesh: 1
 --- !u!1 &438578154
 GameObject:
   m_ObjectHideFlags: 0
@@ -11900,6 +12052,7 @@ MonoBehaviour:
   _player: {fileID: 280656058}
   _director: {fileID: 534245099}
   _eyeAnchor: {fileID: 1265701163}
+  _deskView: {fileID: 0}
   _startEncounterNpc: {fileID: 2118138529}
   _state: 0
   _currentNpc: {fileID: 2118138529}
@@ -11909,6 +12062,7 @@ MonoBehaviour:
   _followAmount: 0.25
   _eyeCamSize: 4.11
   _eyeCamOffset: {x: 0, y: 0.39}
+  _gateCloseUpSize: 2.4
   _fieldBackground: {r: 0, g: 0, b: 0, a: 1}
   _encounterBackground: {r: 0, g: 0, b: 0, a: 1}
   _zoomInSize: 1.1
@@ -12646,6 +12800,9 @@ MonoBehaviour:
   _line: {fileID: 507923113}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
+  _revealColor: {r: 1, g: 1, b: 1, a: 1}
+  _revealWidthScale: 1.6
+  _revealGlowPart: 0.4
 --- !u!1 &509605055
 GameObject:
   m_ObjectHideFlags: 0
@@ -12806,6 +12963,7 @@ MonoBehaviour:
   _memories: {fileID: 981459050}
   _messagePrefix: '* '
   _clientFace: {fileID: 900000124}
+  _clientFacePanel: {fileID: 900000101}
   _optionButtons:
   - {fileID: 798086355}
   - {fileID: 1146002104}
@@ -12814,6 +12972,11 @@ MonoBehaviour:
   - {fileID: 1021435105}
   - {fileID: 984894230}
   - {fileID: 1036565335}
+  _optionOrbs:
+  - {fileID: 436592714}
+  - {fileID: 1622602793}
+  - {fileID: 273182114}
+  _optionOrbGap: 12
   _returnButton: {fileID: 950528596}
   _returnLabel: {fileID: 242840088}
   _highlightSeconds: 0.6
@@ -13016,6 +13179,13 @@ MonoBehaviour:
     \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
   _barkBaseSeconds: 2
   _barkSecondsPerChar: 0.08
+  _clueOrbit: {fileID: 0}
+  _gateRevealLowerSeconds: 0.45
+  _gateRevealApproachSeconds: 0.8
+  _gateRevealHoldSeconds: 0.35
+  _gateRevealVanishSeconds: 1.1
+  _gateRevealAfterSeconds: 0.4
+  _gateRevealReturnSeconds: 0.7
   _endings:
   - _id: truth
     _title: "\uC5D4\uB529 \xB7 47\uCD08"
@@ -16603,6 +16773,194 @@ Transform:
   - {fileID: 664940667}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &669667056
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 669667057}
+  - component: {fileID: 669667059}
+  - component: {fileID: 669667058}
+  m_Layer: 0
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uBE48 \uC88C\uD45C"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &669667057
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669667056}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.2097222, y: -1.0543442, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2015256646}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!120 &669667058
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669667056}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 7
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: -0.0805, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0.0805, y: 0, z: 0}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 0.161
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5
+        value: 1
+        inSlope: 2
+        outSlope: -2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -2
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.54901963, b: 0.8509804, a: 0.49411765}
+      key1: {r: 1, g: 0.54901963, b: 0.8509804, a: 0.49411765}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 0
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
+--- !u!114 &669667059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 669667056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: scene.memoryfragment.title.8
+  _text: scene.memoryfragment.text.8
+  _ring: 5
+  _sector: 8
+  _collected: 0
+  _flag: nav_empty_coord
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 1, b: 1, a: 1}
+  _line: {fileID: 669667058}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &683343712
 GameObject:
   m_ObjectHideFlags: 0
@@ -21663,8 +22021,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 0
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000611
 GameObject:
   m_ObjectHideFlags: 0
@@ -21731,8 +22096,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 1
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000621
 GameObject:
   m_ObjectHideFlags: 0
@@ -21799,8 +22171,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 2
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000631
 GameObject:
   m_ObjectHideFlags: 0
@@ -21867,8 +22246,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 3
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000641
 GameObject:
   m_ObjectHideFlags: 0
@@ -21935,8 +22321,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 4
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000651
 GameObject:
   m_ObjectHideFlags: 0
@@ -22003,8 +22396,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 5
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000661
 GameObject:
   m_ObjectHideFlags: 0
@@ -22071,8 +22471,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 6
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000671
 GameObject:
   m_ObjectHideFlags: 0
@@ -22139,8 +22546,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 7
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900000701
 GameObject:
   m_ObjectHideFlags: 0
@@ -22206,15 +22620,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  _bodyRatio: 0.58
-  _shackleRatio: 0.14
+  _holeRatio: 0.55
+  _gapDegrees: 4
+  _openSpread: 0.3
   _holeColor: {r: 0.12, g: 0.09, b: 0.02, a: 1}
   _open: 0
-  _dustCount: 60
-  _dustGrainRatio: 0.06
-  _dustSpread: 0.6
-  _dustFall: 0.3
-  _dust: 0
 --- !u!1 &900000801
 GameObject:
   m_ObjectHideFlags: 0
@@ -23026,8 +23436,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 0
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!114 &900000905
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23047,7 +23464,8 @@ MonoBehaviour:
   _frame: {fileID: 900000507}
   _flySeconds: 0.35
   _insertSeconds: 0.15
-  _dustSeconds: 0.6
+  _openSeconds: 0.25
+  _holdSeconds: 0.35
   _rejectSeconds: 0.4
   _keyholeOffset: {x: 0, y: -8}
   _approachDistance: 36
@@ -23152,9 +23570,18 @@ MonoBehaviour:
   _centerOffset: {x: 0, y: 60}
   _orbitRadius: 130
   _startScale: 0.35
+  _hesitateRadius: 75
+  _hesitatePulse: 12
+  _bounceScale: 3
+  _squash: 0.3
+  _impactShake: 10
+  _flash: 0.7
   _flySeconds: 0.35
   _orbitDegreesPerSecond: 70
+  _hesitateSeconds: 2.5
+  _rushSeconds: 0.35
   _mergeSeconds: 0.7
+  _impactSeconds: 0.12
   _resultSeconds: 0.9
   _splitSeconds: 0.45
   _noMatchSeconds: 1
@@ -23319,8 +23746,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 0
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &900001031
 GameObject:
   m_ObjectHideFlags: 0
@@ -23387,8 +23821,15 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   _seed: 0
-  _holeRatio: 0.45
-  _shaftRatio: 0.2
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
 --- !u!1 &905663166
 GameObject:
   m_ObjectHideFlags: 0
@@ -25189,7 +25630,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "\uD30C\uD3B8\uB4E4\n\xB7 \uC544\uC9C1 \uC5C6\uC74C"
+  m_Text: "\uD30C\uD3B8\uB4E4\n\xB7 \uBE44\uC5B4 \uC788\uC74C"
 --- !u!222 &981459051
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -25227,7 +25668,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1622602792}
   m_Father: {fileID: 1146002103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -25733,7 +26175,7 @@ GameObject:
   - component: {fileID: 999279899}
   - component: {fileID: 999279898}
   m_Layer: 0
-  m_Name: "\uC0C1\uB2F4 1 \xB7 \uC740\uC7AC"
+  m_Name: "\uC0C1\uB2F4 1 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -25752,19 +26194,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
-  _personName: "\uC740\uC7AC"
-  _pronoun: "\uADF8\uB140"
+  _personName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
+  _pronoun: "\uADF8"
   _npc: {fileID: 2118138529}
-  _dialogueCsv: {fileID: 4900000, guid: cde56ac62c9d4e898f79edc8882a916f, type: 3}
+  _dialogueCsv: {fileID: 4900000, guid: c39f3dd0a38e4996af6e72507fd58980, type: 3}
   _fragmentGroups:
   - {fileID: 650812699}
   - {fileID: 1341038375}
   - {fileID: 2015256645}
   _mazeSeed: 7
   _gateFlags:
-  - eunjae_gate_1
-  - eunjae_gate_2
-  - eunjae_abyss
+  - nav_gate_1
+  - nav_gate_2
+  - nav_gate_3
   _doubtFlag: 
   _irisPattern: []
   _startEmotion: 1
@@ -25804,13 +26246,12 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.2
-  _introMessage: "\uC740\uC7AC\uB294 \uC11D \uB2EC\uC9F8 \uB9D0\uC744 \uD558\uC9C0
-    \uC54A\uC558\uB2E4. \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C
-    \uB4E4\uC5B4\uAC08 \uC218 \uC788\uB2E4."
-  _idleSituation: "\uC740\uC7AC\uAC00 \uC870\uC6A9\uD788 \uB098\uB97C \uBC14\uB77C\uBCF4\uACE0
-    \uC788\uB2E4."
-  _abyssMessage: "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
-    \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
+  _introMessage: "\uD56D\uB85C \uAD00\uB9AC\uC790\uB294 \uBC18\uB780 \uC774\uD6C4
+    \uB204\uAD6C\uC640\uB3C4 \uC5BC\uAD74\uC744 \uB9C8\uC8FC\uD558\uC9C0 \uC54A\uC558\uB2E4.
+    \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
+    \uC218 \uC788\uB2E4."
+  _idleSituation: "\uD56D\uB85C \uAD00\uB9AC\uC790\uAC00 \uC2DC\uACC4\uB97C \uBCF8\uB2E4."
+  _abyssMessage: "\uADF8\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
   _entryLine: 
   _endings:
   - _id: truth
@@ -25878,6 +26319,8 @@ MonoBehaviour:
       \uCC44, \uADF8 \uBAA9\uC18C\uB9AC\uB97C \uC9C0\uC6E0\uB2E4."
     _afterLine: "\"\u2026\" \uC740\uC7AC\uB294 \uB05D\uAE4C\uC9C0 \uB098\uB97C \uBCF4\uC9C0
       \uC54A\uC558\uB2E4."
+  _continueCase: {fileID: 0}
+  _continueEnding: truth
 --- !u!4 &999279899
 Transform:
   m_ObjectHideFlags: 0
@@ -26356,7 +26799,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 436592713}
   m_Father: {fileID: 798086354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -26729,7 +27173,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 273182113}
   m_Father: {fileID: 1490724460}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -27123,6 +27568,194 @@ MonoBehaviour:
   _sector: 14
   _closeAtStage: -1
   _line: {fileID: 1042565908}
+--- !u!1 &1067880261
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1067880262}
+  - component: {fileID: 1067880264}
+  - component: {fileID: 1067880263}
+  m_Layer: 0
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD478\uB978 \uD589\uC131 \uC0AC\uC9C4"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1067880262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067880261}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.2097222, y: -1.0543442, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2015256646}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!120 &1067880263
+LineRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067880261}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 0
+  m_LightProbeUsage: 0
+  m_ReflectionProbeUsage: 0
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 7
+  m_MaskInteraction: 0
+  m_Positions:
+  - {x: -0.0805, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0.0805, y: 0, z: 0}
+  m_Parameters:
+    serializedVersion: 3
+    widthMultiplier: 0.161
+    widthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5
+        value: 1
+        inSlope: 2
+        outSlope: -2
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -2
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    colorGradient:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.54901963, b: 0.8509804, a: 0.49411765}
+      key1: {r: 1, g: 0.54901963, b: 0.8509804, a: 0.49411765}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+    numCornerVertices: 0
+    numCapVertices: 0
+    alignment: 0
+    textureMode: 0
+    textureScale: {x: 1, y: 1}
+    shadowBias: 0.5
+    generateLightingData: 0
+  m_UseWorldSpace: 0
+  m_Loop: 0
+  m_ApplyActiveColorSpace: 1
+--- !u!114 &1067880264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1067880261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: scene.memoryfragment.title.8
+  _text: scene.memoryfragment.text.8
+  _ring: 4
+  _sector: 4
+  _collected: 0
+  _flag: nav_blue_planet
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.4, g: 0.65, b: 1, a: 1}
+  _line: {fileID: 1067880263}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &1073633214
 GameObject:
   m_ObjectHideFlags: 0
@@ -28183,9 +28816,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.19470234, y: 0.05220571, z: -0}
+  - {x: 0.2023271, y: -0.0059291166, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.19470234, y: -0.05220571, z: 0}
+  - {x: -0.2023271, y: 0.0059291166, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -28699,6 +29332,9 @@ MonoBehaviour:
   _line: {fileID: 1119559472}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
+  _revealColor: {r: 1, g: 1, b: 1, a: 1}
+  _revealWidthScale: 1.6
+  _revealGlowPart: 0.4
 --- !u!224 &1121345041
 RectTransform:
   m_ObjectHideFlags: 0
@@ -29727,6 +30363,9 @@ MonoBehaviour:
   _line: {fileID: 1173343884}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
+  _revealColor: {r: 1, g: 1, b: 1, a: 1}
+  _revealWidthScale: 1.6
+  _revealGlowPart: 0.4
 --- !u!1 &1173673399
 GameObject:
   m_ObjectHideFlags: 0
@@ -38981,7 +39620,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.46533638
+    widthMultiplier: 0.46678898
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -39008,8 +39647,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.47058824}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.47058824}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4745098}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4745098}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -40333,6 +40972,81 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 560, y: 224}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1622602791
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1622602792}
+  - component: {fileID: 1622602794}
+  - component: {fileID: 1622602793}
+  m_Layer: 0
+  m_Name: "\uB2F5 \uAD6C\uC2AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1622602792
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622602791}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 984894229}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 39, y: 39}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1622602793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622602791}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d87046af7ce4316a8b9418286bab520, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.KeyGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  _seed: 0
+  _bandLighten: 0.55
+  _bandWidth: 0.22
+  _highlightRatio: 0.2
+  _highlightAlpha: 0.75
+  _broken: 0
+  _crackSegments: 9
+  _crackJag: 0.12
+  _crackRimWidth: 0.07
+  _crackRimLighten: 0.7
+--- !u!222 &1622602794
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1622602791}
+  m_CullTransparentMesh: 1
 --- !u!1 &1624392686
 GameObject:
   m_ObjectHideFlags: 0
@@ -46090,9 +46804,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.03660993, y: -0.13627394, z: -0}
+  - {x: 0.003942282, y: 0.14163493, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.03660993, y: 0.13627394, z: 0}
+  - {x: -0.003942282, y: -0.14163493, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -46872,7 +47586,7 @@ GameObject:
   - component: {fileID: 1941098039}
   - component: {fileID: 1941098038}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uAC74\uBC18 \uCE58\uB294 \uC190\uAC00\uB77D"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uAC10\uC18D \uACF5\uC9C0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47039,9 +47753,10 @@ MonoBehaviour:
   _ring: 1
   _sector: 10
   _collected: 0
-  _flag: eunjae_piano_hands
+  _flag: nav_slowdown_notice
   _appearAfter: 
-  _color: {r: 1, g: 0.82, b: 0.3, a: 1}
+  _puzzle: {fileID: 0}
+  _color: {r: 0.35, g: 0.9, b: 0.85, a: 1}
   _line: {fileID: 1941098038}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
@@ -48319,6 +49034,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2097229962}
+  - {fileID: 1067880262}
+  - {fileID: 669667057}
   m_Father: {fileID: 1501518340}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2023833745
@@ -49110,8 +49827,7 @@ GameObject:
   - component: {fileID: 2051122685}
   - component: {fileID: 2051122684}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC74C\uC131 \uBA54\uC2DC\uC9C0 1\uAC74
-    (0:47)"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uBAA9\uB85D\uC758 \uCCAB \uC904"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -49278,9 +49994,10 @@ MonoBehaviour:
   _ring: 3
   _sector: 2
   _collected: 0
-  _flag: eunjae_voicemail
+  _flag: nav_first_line
   _appearAfter: 
-  _color: {r: 0.7, g: 0.5, b: 1, a: 1}
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 0.4, b: 0.35, a: 1}
   _line: {fileID: 2051122684}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
@@ -50073,7 +50790,7 @@ GameObject:
   - component: {fileID: 2097229964}
   - component: {fileID: 2097229963}
   m_Layer: 0
-  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uB9E8 \uB4B7\uC904\uC758 \uBE48\uC790\uB9AC"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC6D0\uBCF8 \uB370\uC774\uD130"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50240,9 +50957,10 @@ MonoBehaviour:
   _ring: 5
   _sector: 12
   _collected: 0
-  _flag: eunjae_empty_seat
+  _flag: nav_raw_data
   _appearAfter: 
-  _color: {r: 1, g: 0.55, b: 0.85, a: 1}
+  _puzzle: {fileID: 0}
+  _color: {r: 0.8, g: 0.85, b: 0.95, a: 1}
   _line: {fileID: 2097229963}
   _seenSprite: {fileID: 0}
   _seenRenderer: {fileID: 0}
@@ -50603,7 +51321,7 @@ GameObject:
   - component: {fileID: 2118138529}
   - component: {fileID: 2118138528}
   m_Layer: 0
-  m_Name: "\uC740\uC7AC (NPC)"
+  m_Name: "\uD56D\uB85C \uAD00\uB9AC\uC790 (NPC)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50757,19 +51475,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312895117fcef984e8733069c83ca936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FieldNPC
-  _displayName: "\uC740\uC7AC"
+  _displayName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
   _interactRange: 0.6
   _radius: 0.24
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineBefore: "\uCC3D\uBC16\uB9CC \uBC14\uB77C\uBCF4\uACE0 \uC788\uB2E4. \uBB34\uB98E
-    \uC704 \uC190\uAC00\uB77D\uC774 \uAC74\uBC18\uC744 \uCE58\uB4EF \uC6C0\uC9C1\uC778\uB2E4."
+  _lineBefore: "\uC758\uC790 \uB05D\uC5D0 \uAF3F\uAF3F\uC774 \uC549\uC544 \uC788\uB2E4.
+    \uC2DC\uC120\uC774 \uC790\uAFB8 \uBCBD\uC758 \uC2DC\uACC4\uB85C \uAC04\uB2E4."
   _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
   _met: 0
   _resolved: 0
-  _talkCsv: {fileID: 4900000, guid: cde56ac62c9d4e898f79edc8882a916f, type: 3}
-  _dialogueActorId: Eunjae
+  _talkCsv: {fileID: 4900000, guid: c39f3dd0a38e4996af6e72507fd58980, type: 3}
+  _dialogueActorId: Navigator
   _portrait: {fileID: -223924168, guid: 76af8779ced393f4fb322bcc8c7d0251, type: 3}
   _talkOnly: 0
   _talkLines: []

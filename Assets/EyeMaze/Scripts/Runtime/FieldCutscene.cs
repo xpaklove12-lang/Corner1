@@ -36,7 +36,7 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("betweenDelay")] private float _betweenDelay = 1.0f;
 
         [Header("문 앞 호출")]
-        [Tooltip("독백이 걷히고 띵-동이 뜬 뒤 첫 혼잣말이 나오기까지 (초)")]
+        [Tooltip("독백이 걷힌 뒤 첫 혼잣말이 나오기까지 (초)")]
         [SerializeField] private float _firstCallDelay = 2f;
         [Tooltip("첫 혼잣말. Loc/UI.csv의 field.call_first가 있으면 그걸 쓴다")]
         [SerializeField, TextArea(1, 3)] private string _firstCallLine = "뭐야? 한창 분위기 잡고있는데.";
@@ -110,7 +110,7 @@ namespace EyeMaze
             switch (_step)
             {
                 case Step.WaitOpening:
-                    if (!OpeningMonologue.IsPlaying) { _step = Step.CallFirst; _timer = _firstCallDelay; _door.ShowBell(true); }
+                    if (!OpeningMonologue.IsPlaying) { _step = Step.CallFirst; _timer = _firstCallDelay; }
                     break;
 
                 case Step.CallFirst:

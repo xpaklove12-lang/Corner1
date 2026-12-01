@@ -12,13 +12,13 @@ namespace EyeMaze
     /// 대화 선택지의 need 칸은 여기서 켜져 있는지를 본다.
     ///
     /// Flags.csv에서 condition 칸을 채운 플래그는 "계산 플래그"다. 직접 켜지 않고, 볼 때마다 조건으로 계산한다.
-    /// 예) trust_le_m2 = trust&lt;=-2,  not_asked = !asked_piano,  ready = trust>=2 &amp; clue_sheet_music
+    /// 예) dilation_0_5 = dilation>=0.5,  not_asked = !asked_piano,  ready = dilation>=0.5 &amp; clue_sheet_music
     /// </summary>
     public static class Flags
     {
         // 선택지 spring 수치 제거
         /// <summary>condition에서 쓸 수 있는 수치 이름 (값은 디렉터가 Values로 알려준다)</summary>
-        public static readonly string[] KnownValues = { "trust", "dilation" };
+        public static readonly string[] KnownValues = { "dilation" };
 
         private static readonly HashSet<string> On = new HashSet<string>();
         private static readonly Dictionary<string, Condition> Computed = new Dictionary<string, Condition>();
@@ -31,7 +31,7 @@ namespace EyeMaze
         /// <summary>플래그가 바뀔 때마다 불린다 (플래그 관리자 창 갱신용)</summary>
         public static event Action Changed;
 
-        /// <summary>수치 이름(trust 등)의 지금 값을 알려준다. 모르는 이름이면 null</summary>
+        /// <summary>수치 이름(dilation 등)의 지금 값을 알려준다. 모르는 이름이면 null</summary>
         public static Func<string, float?> Values { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -159,7 +159,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 계산 플래그의 조건. &amp;로 이어진 항이 모두 참이면 참이다.
-        /// 항: 플래그 이름 / !플래그 이름 / 수치 비교(trust&gt;=3, dilation&lt;0.5 …)
+        /// 항: 플래그 이름 / !플래그 이름 / 수치 비교(dilation&gt;=0.5, dilation&lt;0.5 …)
         /// </summary>
         public class Condition
         {

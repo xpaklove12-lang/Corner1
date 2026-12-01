@@ -26,6 +26,12 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("line")] private LineRenderer _line;
         [SerializeField, FormerlySerializedAs("lockedColor")] private Color _lockedColor = new Color(1f, 0.72f, 0.2f, 1f);
         [SerializeField, FormerlySerializedAs("openColor")] private Color _openColor = new Color(0.6f, 1f, 0.7f, 0.45f);
+        [Tooltip("열리는 연출에서 문이 가장 밝을 때의 색")]
+        [SerializeField] private Color _revealColor = Color.white;
+        [Tooltip("열리는 연출에서 문이 가장 밝을 때 굵어지는 배율")]
+        [SerializeField] private float _revealWidthScale = 1.6f;
+        [Tooltip("열리는 연출 진행도(0~1) 중 빛이 다 차오르는 지점. 그 뒤로는 사라진다")]
+        [SerializeField, Range(0.05f, 0.95f)] private float _revealGlowPart = 0.4f;
 
         [NonSerialized] private int _drawnKey = int.MinValue;
         // 빨간 문을 조금 얇게 그리는 잠긴 문 굵기 배율 추가
@@ -36,6 +42,7 @@ namespace EyeMaze
         [NonSerialized] private float _dustT = -1f;
         [NonSerialized] private bool _dustEmitted;
         [NonSerialized] private ParticleSystem _dust;
+        [NonSerialized] private float _reveal = -1f;
         private IrisMaze _maze;
 
         public int Ring => _ring;
@@ -66,6 +73,22 @@ namespace EyeMaze
         }
         /// <summary>연출 중 문 색에 곱하는 투명도. 통과 판정에는 쓰지 않는다.</summary>
         public float VisualAlpha { get => _visualAlpha; set => _visualAlpha = value; }
+        /// <summary>
+        /// 열리는 연출 진행도. 0 미만이면 연출 중이 아니다. 0~1 동안 잠긴 모양에서 밝게 빛났다가 사라진다.
+        /// 연출 중에는 문이 이미 열렸어도 잠긴 모양에서 시작한다. 통과 판정에는 쓰지 않는다.
+        /// </summary>
+        public float Reveal { get => _reveal; set => _reveal = value; }
+        /// <summary>문 선 가운데의 월드 자리. 열리는 연출에서 화면이 다가갈 곳이다.</summary>
+        public Vector3 WorldCenter
+        {
+            get
+            {
+                if (_maze == null) _maze = GetComponentInParent<IrisMaze>();
+                if (_maze == null) return transform.position;
+                Transform space = _line != null ? _line.transform : transform;
+                return space.TransformPoint(Shapes.Polar(_maze.RingInner(_ring), (_sector + 0.5f) * _maze.SectorDeg));
+            }
+        }
         /// <summary>
         /// 막혔을 때 문구. Loc/UI.csv의 gate.pupil(동공 문) / gate.first(첫 문) / gate.deep(그 안쪽 문)이 있으면 그걸 쓴다.
         /// </summary>

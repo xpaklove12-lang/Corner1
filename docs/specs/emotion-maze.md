@@ -46,7 +46,7 @@ flowchart TD
 
 - `EMO-01` 이미 한 좋은 말을 다시 고르면 감정도 바꾸지 않는다. `emotion` 열에 정해지지 않은 값은 검사 오류이고 감정을 바꾸지 않는다. 전환 연출 중 다시 바뀌면 진행 중인 전환을 끝 상태로 건너뛰고 새로 시작한다.
 - `EMO-02` 인물에 그 감정의 `EmotionLook`이 없으면 기본값(모두 0)을 쓴다. 감정 눈꺼풀과 깜빡임(`BLINK-05`)은 큰 값으로 그린다. 동공 떨림은 위치만 흔들고 크기와 심연 판정에는 쓰지 않는다.
-- `EMO-02` 감정 값은 `ClientTearCue`가 매 프레임 덮어쓰는 `Pupil.Tremble`, `EyeVisual.TearLevel`에 쓰지 않는다. 따로 둔 감정용 입력(`EmotionTrembleDistance`, `EmotionClosed` 등)에 쓰고 그릴 때 합친다.
+- `EMO-02` 감정 값은 `Pupil.Tremble`, `EyeVisual.TearLevel`에 쓰지 않는다. 따로 둔 감정용 입력(`EmotionTrembleDistance`, `EmotionClosed` 등)에 쓰고 그릴 때 합친다.
 - `EMO-02` 시선 피함(`_gazeShift`)은 `_gazeShiftMax`를 넘지 않는다. 동공이 홍채 가운데에서 조금만 비켜나게 쓴다.
 - 에디트 모드에서는 감정 전환이 일어나지 않는다.
 

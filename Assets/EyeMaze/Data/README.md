@@ -12,6 +12,8 @@ Data/
   Loc/LocConfig.asset  ← 지원 언어와 시작 언어 규칙
   Dialogue/            ← 인물·회차 파일. 한 파일에 필드 대사(talk), 상담 선택지(dialogue), 엔딩·문구(ending)를 함께 둔다
     Eunjae_Day1.csv    ← 은재 1회차 (은재 어머니의 필드 대사 포함)
+    Navigator_Day1.csv ← 항로 관리자 1회차 (테스트 씬 NavigatorTest)
+    Navigator_Day1_Mutiny.csv ← 1회차 진짜 엔딩 뒤 이어지는 대화와 반란 미로
 ```
 
 CSV를 저장하면 Unity가 자동으로 다시 읽고 검사합니다. 오류는 Console과 **메뉴 EyeMaze → 플래그 관리자** 창에 나옵니다.
@@ -41,11 +43,11 @@ CSV를 저장하면 Unity가 자동으로 다시 읽고 검사합니다. 오류�
 
 | id | condition | 뜻 |
 |---|---|---|
-| trust_le_m2 | `trust<=-2` | 신뢰 -2 이하 |
+| dilation_0_5 | `dilation>=0.5` | 동공 0.5 이상 |
 | not_asked_piano | `!asked_piano` | asked_piano가 **꺼져** 있을 때 |
-| eunjae_piano_ready | `trust>=2 & clue_sheet_music` | 둘 다 만족 (`&` = 그리고) |
+| eunjae_piano_ready | `dilation>=0.5 & clue_sheet_music` | 둘 다 만족 (`&` = 그리고) |
 
-- 쓸 수 있는 수치: `trust`(신뢰), `dilation`(동공 0~1)
+- 쓸 수 있는 수치: `dilation`(동공 0~1)
 - 비교: `>=` `<=` `>` `<` `==` `!=`
 - 다른 플래그 이름이나 `!플래그`를 `&`로 섞어도 됩니다.
 - 계산 플래그는 지금 값으로 계속 계산되므로, `set`으로 켤 수 없고 플래그 관리자에서 체크할 수도 없습니다.
@@ -62,7 +64,7 @@ Flags.csv에 없는 이름을 쓰면 검사 오류가 납니다(오타 방지).
 인물 한 명의 한 회차(예: `Eunjae_Day1.csv`)에 필요한 대사를 한 파일에 둡니다. 머리글은 아래와 같습니다.
 
 ```
-section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,back,title,after,speaker,memo,truth_trust,key_flag,leave_trust,burden_limit,rest,ending_need,emotion,trigger
+section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,title,after,speaker,memo,ending_need,emotion,trigger
 ```
 
 | 열 | 뜻 |
@@ -88,14 +90,12 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 | situation | 장면 상황 설명. 그 장면의 **첫 줄에만** 씁니다 | 은재가 창밖만 보고 있다. |
 | text | 내가 하는 말 (선택지) | 오늘은 좀 어떠세요? |
 | response | 상대 반응. 줄바꿈 표기 `\n`으로 나눈 줄은 게임에서 한 줄씩 넘긴다(빈 줄은 쓰지 않는다) | 대답이 없다. |
-| need | 이 선택지를 고르는 데 필요한 플래그. 여러 개면 `\|`로 구분하고, 모두 켜져야 합니다. 안 켜져 있으면 `???`로 보입니다 | `eunjae_piano_hands` |
+| need | 이 선택지를 고르는 데 필요한 플래그. 여러 개면 `\|`로 구분하고, 모두 켜져야 합니다. 안 켜져 있으면 그 선택지는 보이지 않습니다 | `eunjae_piano_hands` |
 | set | 고르면 켜지는 플래그 (`\|`로 여러 개) | `asked_piano` |
-| trust | 신뢰 변화 (정수) | `1` / `-1` |
 | dilation | 동공 변화 (-1 ~ 1) | `0.15` |
 | goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작합니다 | `phone` / `@maze` |
-| ending | 고르면 바로 이 엔딩으로 끝. 같은 파일 ending 단계의 id (goto와 같이 쓰지 않음) | `delete` |
-| rest | 채우면 고른 뒤 눈물 신호가 나타나고, Q를 누르면 이 대사가 나온다 (비우면 없음) | `"…잠시 쉬어도 될까요?"` |
-| ending_need | `ending`이 있는 선택지에만. 채우면 고른 뒤 이 플래그가 모두 켜져 있을 때만 엔딩으로 가고, 아니면 결과와 goto로 진행합니다. 이때는 goto와 같이 쓸 수 있습니다 (need는 선택지가 열리는 조건) | `trust_le_m2` |
+| ending | 고르면 바로 이 엔딩으로 끝. 같은 파일 ending 단계의 id (goto와 같이 쓰지 않음) | `expose` |
+| ending_need | `ending`이 있는 선택지에만. 채우면 고른 뒤 이 플래그가 모두 켜져 있을 때만 엔딩으로 가고, 아니면 결과와 goto로 진행합니다. 이때는 goto와 같이 쓸 수 있습니다 (need는 선택지가 열리는 조건) | `dilation_0_5` |
 | emotion | 고른 뒤 내담자의 감정. `calm`(평온), `guarded`(경계), `anxious`(불안), `sad`(슬픔), `relieved`(안도) 중 하나. 비우면 감정을 바꾸지 않습니다. 감정이 바뀌면 눈 표현이 바뀝니다 | `anxious` |
 | back | 뒤로가기 문구 바꾸기 (아래 참고). 장면의 아무 줄에나 씁니다 | `잠깐, 다른 얘기를 해도 될까요?` |
 | trigger | 미로 스테이지에서 이 장면이 나오는 계기 (아래 2-2). 장면의 첫 줄에만 씁니다 | `gate:eunjae_gate_1` |
@@ -111,19 +111,17 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 
 미로를 걷다가 계기가 생기면 그 `trigger`의 장면이 나옵니다. 같은 계기의 장면이 여럿이면 위에 있는 장면이 나옵니다.
 
-- **선택지가 있는 장면**: 미로가 멈추고 상황 창과 선택지가 나옵니다. 마지막 선택지로 `(말없이 다시 눈을 들여다본다.)`가 자동으로 붙고, 뒤로가기는 붙지 않습니다. 고른 선택지에 `goto`가 없으면 반응 뒤 미로로 돌아갑니다.
+- **선택지가 있는 장면**: 미로가 멈추고 상황 창과 선택지가 나옵니다. 미로로 그냥 돌아가는 선택지는 붙지 않으므로 하나를 골라야 합니다(고를 수 있는 선택지가 하나도 없을 때만 `(말없이 다시 눈을 들여다본다.)`가 붙습니다). 뒤로가기는 붙지 않습니다. 고른 선택지에 `goto`가 없으면 반응 뒤 미로로 돌아갑니다.
 - **선택지가 없는 장면(한마디)**: `situation` 글이 대화 칸에 잠깐 흐르고 사라집니다. 미로는 멈추지 않습니다. `text` 없이 `situation`과 `trigger`만 적은 줄 하나로 만듭니다.
 
 | trigger | 나오는 때 | 횟수 |
 |---|---|---|
 | `gate:플래그` | 그 플래그로 여는 잠긴 문에 막혔고, 이 장면에 그 플래그를 `set`하는 고를 수 있는 선택지가 있을 때 | 다가갈 때마다 |
 | `gate_wait:플래그` | 그 문에 막혔지만 위 조건이 안 될 때 (단서가 모자람) | 처음 한 번 |
-| `gate_question:플래그` | 그 문에 막혔지만 위 조건이 안 될 때. 선택지 없이 `situation`(내담자에 대한 의문)을 대화 칸 대신 **화면 가운데 자막**으로 띄우고, 문 옆 칸을 벗어나면 사라집니다. 미로는 멈추지 않습니다 | 문 옆에 있는 동안 |
-| `gate_push:플래그` | 그 문을 계속 밀어 부담감이 올랐을 때 | 오를 때마다 |
+| `gate_question:플래그` | 그 문에 막혔지만 위 조건이 안 될 때. 선택지 없이 `situation`(내담자에 대한 의문)을 대화 칸 대신 **화면 가운데 자막**으로 띄우고, 문 옆 칸을 벗어나면 사라집니다. 미로는 멈추지 않습니다. 이 장면에 선택지를 두면 **추리 질문 문**이 되어, 문에 닿을 때마다 미로가 멈추고 `situation`이 대화 칸에, 선택지가 답으로 나옵니다. 문 플래그를 `set`하는 선택지가 맞는 답이고 구슬은 쓰지 않습니다 | 문 옆에 있는 동안 |
 | `pickup:파편플래그` | 그 파편을 주웠을 때 (미로 스테이지에서는 회상이나 글 읽기 없이 바로 기억 목록에 들어간다) | 한 번 |
-| `layer:번호` | 그 층(바깥이 0)에 처음 들어섰을 때 | 한 번 |
-| `burden:값` | 부담감이 그 값(0~1)에 닿았을 때 | 한 번 |
-| `combine:플래그A+플래그B` | 단서 칸에서 두 열쇠를 조합할 때(순서 상관없음). `situation`이 추리 질문, 선택지가 답이다. 합친 열쇠 플래그를 `set`하는 선택지가 맞는 답이고, 맞으면 두 열쇠가 그 열쇠 하나가 된다. 합친 열쇠의 이름과 설명은 `Flags.csv`에 둔다 | 조합할 때마다 |
+| `layer:번호` | 그 층(바깥이 0)에 처음 들어섰을 때. 미로 스테이지가 시작될 때 시작한 층에 들어선 것으로 친다 | 한 번 |
+| `combine:플래그A+플래그B` | 단서 칸에서 두 구슬을 조합할 때(순서 상관없음). `situation`이 추리 질문, 선택지가 답이다. 합친 구슬 플래그를 `set`하는 선택지가 맞는 답이고, 맞으면 두 구슬이 그 구슬 하나가 된다. 합친 구슬의 이름과 설명은 `Flags.csv`에 둔다 | 조합할 때마다 |
 
 - 파편을 읽어 어떤 문의 `gate:` 장면 선택지를 새로 고를 수 있게 되면, 그 파편의 한마디 아래에 "(닫혀 있던 문 앞에서 이 이야기를 꺼낼 수 있을 것 같다.)"가 붙습니다.
 - 한마디 장면에는 `memo`를 쓰지 않습니다. 대화 편집기로 저장하면 지워집니다.
@@ -132,14 +130,15 @@ section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,bac
 - 시작 대화에서 **시작 장면이 아닌 모든 장면**에 자동으로 마지막 선택지 `다른 질문을 해볼까요?`가 붙습니다. 고르면 바로 전 장면으로 돌아갑니다.
 - 문구를 바꾸려면 그 장면의 `back` 칸에 원하는 문구를 적습니다.
 - 그 장면에서 뒤로 못 가게 하려면 `back` 칸에 `-`를 적습니다.
-- 좋은 말(신뢰/동공이 오르는 선택지)은 한 번만 수치가 오릅니다. 뒤로 갔다가 같은 선택지로 다시 들어가면 수치 변화 없이 장면만 이동합니다.
+- 좋은 말(동공이 오르는 선택지)은 한 번만 수치가 오릅니다. 뒤로 갔다가 같은 선택지로 다시 들어가면 수치 변화 없이 장면만 이동합니다.
+- 장면 이동, 엔딩, set, emotion이 하나도 없는 선택지와 동공이 줄어드는 선택지는 한 번 고르면 목록에서 빠집니다.
 
 ### 허브 구조 예시
 ```
-section,actor,id,situation,text,response,need,set,trust,dilation,goto,ending,back
-dialogue,Eunjae,hub,은재가 창밖을 본다.,요즘 피아노는 치세요?,…,,,0,0,piano,,
-dialogue,Eunjae,hub,,그 휴대폰 얘기 해도 될까요?,…,eunjae_phone_flipped,,1,0.1,phone,,
-dialogue,Eunjae,piano,손가락이 멈춘다.,그 곡 기억나요?,…,,asked_piano,1,0.1,,,
+section,actor,id,situation,text,response,need,set,dilation,goto,ending,back
+dialogue,Eunjae,hub,은재가 창밖을 본다.,요즘 피아노는 치세요?,…,,,0,piano,,
+dialogue,Eunjae,hub,,그 휴대폰 얘기 해도 될까요?,…,eunjae_phone_flipped,,0.1,phone,,
+dialogue,Eunjae,piano,손가락이 멈춘다.,그 곡 기억나요?,…,,asked_piano,0.1,,,
 dialogue,Eunjae,phone,휴대폰을 쥔다.,뒤집어 둔 이유가 있죠?,…,asked_piano,,1,0.2,,,그 얘긴 나중에 할까요?
 ```
 → `piano`, `phone`에는 뒤로가기가 자동으로 붙어 `hub`로 돌아갑니다. `phone`의 질문은 `piano`에서 `asked_piano`를 켜야 열립니다.
@@ -162,7 +161,6 @@ dialogue,Eunjae,phone,휴대폰을 쥔다.,뒤집어 둔 이유가 있죠?,…,a
 - 예약된 id:
   - `enter`: 컷신으로 들어와서 하는 말 (은재 어머니의 첫 대사 등)
   - `reveal`: 이 사람과 이야기한 뒤 다음 사람이 들어올 때의 서술
-  - `rest`: 휴식 신호 중 쉬어 주고 상담실로 돌아온 직후의 리액션
 - 상담 손님(은재)은 상담이 끝난 뒤에만 자기 actor의 talk 대화가 나옵니다. 맞는 대화가 없으면 엔딩의 after가 나옵니다.
 
 ```
@@ -187,13 +185,9 @@ talk,EunjaeMom,reveal,,,-,"은재는 나를 한 번 보더니, 말없이 창밖�
 | after | 필드로 돌아온 뒤 이 사람에게 말을 걸면 나오는 말. 첫 줄에만 |
 | text | 엔딩 대사 |
 | memo | 자유 |
-| truth_trust | `truth` 첫 줄에만. 심연 핵심에 닿았을 때 신뢰가 이 값 이상이고 열쇠 파편을 주웠으면 `truth`, 아니면 `half` (정수) |
-| key_flag | `truth` 첫 줄에만. 열쇠 파편의 Flag ID. 이 손님의 파편 중 Flag가 하나뿐인 것만 쓸 수 있고, 비우면 파편 조건 없이 신뢰만 봅니다 |
-| leave_trust | `leave` 첫 줄에만. 선택지를 고른 뒤 신뢰가 이 값 이하면 `leave` (정수) |
-| burden_limit | `leave` 첫 줄에만. 들여다보는 동안 부담감이 이 값에 닿으면 `leave`. 0 초과 1 이하 (`1` = 100%) |
 
-- `truth`, `half`, `leave`는 게임이 직접 부르는 엔딩이라 꼭 있어야 합니다(진짜 엔딩, 반쪽 엔딩, 신뢰가 바닥났을 때).
-- 그 밖의 엔딩(`delete`, `expose` 등)은 dialogue 줄의 `ending` 칸에서 부릅니다.
+- `truth`는 심연 핵심에 닿으면 게임이 직접 부르는 엔딩이라 꼭 있어야 합니다.
+- 그 밖의 엔딩(`expose` 등)은 dialogue 줄의 `ending` 칸에서 부릅니다.
 
 **사람별 문구**: `id`에 특수 id를 쓰고 `text`에 글을 적습니다. 여러 줄이면 줄바꿈으로 이어집니다.
 
@@ -202,6 +196,7 @@ talk,EunjaeMom,reveal,,,-,"은재는 나를 한 번 보더니, 말없이 창밖�
 | `@intro` | 이 사람 눈 속(만남 화면)에 처음 들어왔을 때 |
 | `@idle` | 대화 장면이 없을 때 상황 칸 |
 | `@abyss` | 미로를 지나 심연(동공 안)에 들어왔을 때 |
+| `@greet` | 처음 마주 앉자마자 이 사람이 먼저 하는 말. 줄마다 한 줄씩 넘기고, 다 넘기면 시작 장면의 선택지가 나온다 |
 
 ## 3. Loc/UI.csv — 공용 문구 (옛 Strings.csv)
 
