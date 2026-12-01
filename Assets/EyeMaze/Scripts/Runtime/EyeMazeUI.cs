@@ -209,7 +209,8 @@ namespace EyeMaze
             // 대화 칸이 올라와 있는 동안은 미로에서 움직일 수 없으므로 언제나 뒤의 눈을 어둡게 한다.
             string raw = d.Message;
             // 미로 안 대화에서 대화 칸 글이 비어 있으면 장면 글을 선택지 위에 보임
-            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.IsReadingResponse && node != null) raw = node.Situation;
+            // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 함
+            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.IsReadingResponse && !d.IsConcluding && node != null) raw = node.Situation;
             string message = Prefixed(d.Personalize(raw), _messagePrefix);
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
@@ -232,7 +233,8 @@ namespace EyeMaze
             }
             // 문 여는 장면이 나오는 동안에는 단서 칸을 넣어 두고 Tab을 받지 않음
             // 심연으로 빨려 들어가는 동안에도 단서 칸을 넣어 두고 Tab을 받지 않음
-            if (d.KeyTalkPending || d.IsAbyssPulling)
+            // 결론 구슬 연출 동안에도 단서 칸과 조사하기를 열지 않음
+            if (d.KeyTalkPending || d.IsAbyssPulling || d.IsConcluding)
             {
                 if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
                 return;
@@ -385,13 +387,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 줄의 구슬을 그 파편의 속 무늬와 색으로 맞춘다. 새로 들어온 구슬은 크게 나타났다가 원래 크기로 줄어든다.
-        /// 다른 단서와 합쳐야 하는 단서면 반쪽 구슬로, 아니면 온전한 구슬로 그린다.
-        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 구슬의 시드, 깨짐, 색, 크기를 바꾼다.
+        /// 다른 단서와 합쳐야 하는 단서면 문 구슬에서 차지하는 크기만큼의 조각으로, 아니면 온전한 구슬로 그린다.
+        /// key, flag(단서 플래그), color, progress(0이면 막 들어옴, 1이면 다 들어옴)를 사용하며, 구슬의 시드, 깨짐, 조각 크기, 색, 크기를 바꾼다.
         /// </summary>
         private void UpdateRowKey(KeyGraphic key, string flag, Color color, float progress)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
             key.Broken = _director.NeedsCombining(flag);
+            key.Portion = _director.CluePortion(flag);
             if (key.color != color) key.color = color;
             Vector3 scale = Vector3.one * Mathf.Lerp(_keyPopScale, 1f, Mathf.SmoothStep(0f, 1f, progress));
             if (key.rectTransform.localScale != scale) key.rectTransform.localScale = scale;

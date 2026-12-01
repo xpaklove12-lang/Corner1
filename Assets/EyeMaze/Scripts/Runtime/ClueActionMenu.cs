@@ -63,13 +63,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 빨간 문 질문에서 고른 답의 구슬을 넣는 장면을 보여 준다. 버튼 칸과 단서 칸을 닫고, 장면이 끝나면 디렉터가 심연으로 데려간다.
-        /// flag(답이 쓰는 구슬)와 그 구슬 색을 사용하며, 버튼 칸, 단서 칸 표시, 문 여는 장면 상태를 바꾼다.
+        /// orbColor(넣을 구슬 색, 결론 구슬이면 섞은 색)와 orbSeed(구슬 모양 씨앗)를 사용하며, 버튼 칸, 단서 칸 표시, 문 여는 장면 상태를 바꾼다.
         /// </summary>
-        private void ShowAnswerOrbScene(string flag)
+        private void ShowAnswerOrbScene(Color orbColor, int orbSeed)
         {
             Close();
             _cluePanel.SetShown(false);
-            _gateScene.Open(_director.ClueColor(flag), _director.StartKeyTalk);
+            // 장면 구슬 색과 모양을 디렉터가 넘긴 값으로 씀
+            _gateScene.Open(orbColor, orbSeed, _director.StartKeyTalk);
         }
 
         /// <summary>
@@ -143,7 +144,8 @@ namespace EyeMaze
                 case EyeMazeDirector.KeyUseResult.Right:
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 단서 칸을 닫은 뒤 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
                     _cluePanel.SetShown(false);
-                    _gateScene.Open(color, _director.StartKeyTalk);
+                    // 장면 구슬을 단서 칸 구슬과 같은 모양으로 그리도록 씨앗을 넘김
+                    _gateScene.Open(color, KeyGraphic.SeedOf(flag), _director.StartKeyTalk);
                     break;
             }
         }

@@ -66,6 +66,8 @@ namespace EyeMaze
             if (_running != null) StopCoroutine(_running);
             // 단서 칸 줄의 구슬과 같은 모양이 되도록 출발 구슬의 깨짐을 따른다.
             _key.Broken = from.TryGetComponent(out KeyGraphic fromKey) && fromKey.Broken;
+            // 출발 구슬의 조각 크기도 따름
+            if (_key.Broken) _key.Portion = fromKey.Portion;
             _running = StartCoroutine(Run(flag, color, from.position, right, done));
         }
 

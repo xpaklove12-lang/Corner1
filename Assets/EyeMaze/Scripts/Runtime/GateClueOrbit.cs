@@ -61,6 +61,11 @@ namespace EyeMaze
         [SerializeField] private float _missShake = 18f;
         [Tooltip("흔들리는 동안 가장 느려질 때의 빠르기 배율")]
         [SerializeField, Range(0f, 1f)] private float _missSlow = 0.3f;
+        // 틀린 답을 고른 순간 구슬이 물드는 실패 색과 그 세기 추가
+        [Tooltip("틀린 답을 골랐을 때 구슬이 물드는 색")]
+        [SerializeField] private Color _missColor = new Color(0.85f, 0.18f, 0.18f, 1f);
+        [Tooltip("고른 순간 실패 색으로 물드는 정도 (0이면 물들지 않음). 흔들림과 함께 서서히 돌아온다")]
+        [SerializeField, Range(0f, 1f)] private float _missTint = 0.55f;
 
         [Header("결론 연출")]
         [Tooltip("정답을 고른 뒤 대화 칸이 내려가기를 기다리는 시간(초)")]
@@ -88,6 +93,8 @@ namespace EyeMaze
         private float _angle;
         private float _alpha;
         private int _lastMisses;
+        // 마지막으로 본 다시 시작 횟수 추가
+        private int _lastResets;
         private float _missT = -1f;
         private Color _conclusionColor = Color.white;
         private string _conclusionText = "";
@@ -98,6 +105,7 @@ namespace EyeMaze
             Canvas canvas = GetComponentInParent<Canvas>();
             _canvasCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             _lastMisses = _director.GateAskMisses;
+            _lastResets = _director.ResetCount;
             ShowConclusion(false);
             ApplyOrbit(_radius, 0f, 0f, 0f);
         }
@@ -106,7 +114,8 @@ namespace EyeMaze
         {
             float dt = Time.unscaledDeltaTime;
             if (_phase == Phase.Orbit) TickOrbit(dt);
-            else TickConclusion(dt);
+            // 대화 기록 창이 열려 있는 동안에는 결론 연출을 멈춤
+            else if (!DialogueLog.IsOpen) TickConclusion(dt);
         }
 
         /// <summary>
@@ -120,6 +129,15 @@ namespace EyeMaze
                 BeginConclusion();
                 return;
             }
+            // 다시 시작하면 틀린 답으로 붙잡아 둔 구슬을 바로 지움
+            if (_director.ResetCount != _lastResets)
+            {
+                _lastResets = _director.ResetCount;
+                _missT = -1f;
+                _alpha = 0f;
+                _shown.Clear();
+                _lastMisses = _director.GateAskMisses;
+            }
             IReadOnlyList<string> clues = _director.GateAskClues();
             bool show = clues.Count > 0;
             if (show && !SameAs(clues))
@@ -127,16 +145,20 @@ namespace EyeMaze
                 _shown.Clear();
                 _shown.AddRange(clues);
             }
-            _alpha = Mathf.MoveTowards(_alpha, show ? 1f : 0f, _fadeSeconds > 0f ? dt / _fadeSeconds : 1f);
-            if (_alpha <= 0f) _shown.Clear();
-
+            // 틀린 답은 같은 순간 대화가 끝나므로 아직 보이던 구슬로 흔들림을 시작함
             if (_director.GateAskMisses != _lastMisses)
             {
                 _lastMisses = _director.GateAskMisses;
-                if (show) _missT = 0f;
+                if (show || _alpha > 0f) _missT = 0f;
             }
+            // 흔들리는 동안에는 대화가 끝나도 사라지지 않게 붙잡아 실패가 보이게 함
+            bool hold = show || _missT >= 0f;
+            _alpha = Mathf.MoveTowards(_alpha, hold ? 1f : 0f, _fadeSeconds > 0f ? dt / _fadeSeconds : 1f);
+            if (_alpha <= 0f) _shown.Clear();
+
             float speed = _degreesPerSecond;
             float shake = 0f;
+            float fail = 0f;
             if (_missT >= 0f)
             {
                 _missT += dt;
@@ -148,10 +170,12 @@ namespace EyeMaze
                     float env = 1f - k;
                     speed *= Mathf.Lerp(1f, _missSlow, env);
                     shake = _missShake * env;
+                    // 실패 색도 고른 순간 가장 진하고 흔들림과 함께 빠짐
+                    fail = _missTint * env;
                 }
             }
             _angle = Mathf.Repeat(_angle + speed * dt, 360f);
-            ApplyOrbit(_radius, _alpha, shake, 0f);
+            ApplyOrbit(_radius, _alpha, shake, 0f, fail);
         }
 
         /// <summary>
@@ -236,7 +260,16 @@ namespace EyeMaze
                     ApplyConclusionKey(_centerOffset, _conclusionScale * (1f + _conclusionPop * pop), 1f - Mathf.Clamp01(_phaseT / Mathf.Max(0.01f, _flashSeconds)));
                     int shownChars = _secondsPerChar > 0f ? Mathf.Min(_conclusionText.Length, Mathf.FloorToInt(_phaseT / _secondsPerChar)) : _conclusionText.Length;
                     ApplyConclusionLabel(shownChars, 1f);
-                    if (_phaseT >= typeSeconds + _conclusionHoldSeconds || skip) SetPhase(Phase.Fly);
+                    if (_phaseT >= typeSeconds + _conclusionHoldSeconds || skip)
+                    {
+                        // 빨간 문은 바로 뒤 장면에서 구슬을 끼우므로 날아가기 없이 끝냄
+                        if (_director.ConcludesToAbyss)
+                        {
+                            EndConclusion();
+                            _director.FinishConclusion();
+                        }
+                        else SetPhase(Phase.Fly);
+                    }
                     break;
                 }
 
@@ -295,10 +328,10 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 단서마다 구슬의 모양, 색, 자리, 크기와 이름을 맞추고 남는 구슬은 끈다.
-        /// radius(도는 반지름), labelAlpha(이름 진하기), shake(흔들림 폭), flash(흰빛으로 빛나는 정도)와 _shown, _angle, _alpha를 사용하며,
+        /// radius(도는 반지름), labelAlpha(이름 진하기), shake(흔들림 폭), flash(흰빛으로 빛나는 정도), fail(실패 색으로 물드는 정도)와 _shown, _angle, _alpha를 사용하며,
         /// 구슬과 이름 칸의 활성 상태, 모양, 색, 자리, 크기, 글을 바꾼다.
         /// </summary>
-        private void ApplyOrbit(float radius, float labelAlpha, float shake, float flash)
+        private void ApplyOrbit(float radius, float labelAlpha, float shake, float flash, float fail = 0f)
         {
             int n = _shown.Count;
             for (int i = 0; i < _keys.Length; i++)
@@ -311,7 +344,11 @@ namespace EyeMaze
                 string flag = _shown[i];
                 key.Seed = KeyGraphic.SeedOf(flag);
                 key.Broken = _director.NeedsCombining(flag);
+                // 조각 크기 넘기기
+                key.Portion = _director.CluePortion(flag);
                 Color c = Color.Lerp(_director.ClueColor(flag), Color.white, flash);
+                // 틀린 답이면 실패 색으로 물들임
+                c = Color.Lerp(c, _missColor, fail);
                 c.a = _alpha;
                 key.color = c;
 

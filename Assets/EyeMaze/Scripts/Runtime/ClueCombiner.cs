@@ -76,6 +76,8 @@ namespace EyeMaze
         private float _orbitTime;
         private float _shake;
         private float _squashNow;
+        // 합칠 때 갈라진 면이 맞물리도록 두 조각을 서로 반대로 돌리는 각도(도)
+        private float _fitTurn;
         private Color _colorA;
         private Color _colorB;
 
@@ -96,8 +98,9 @@ namespace EyeMaze
             if (_phase != Phase.Orbit && _phase != Phase.Merge && _phase != Phase.Split) return;
             if (_phase == Phase.Orbit) TickHesitate(Time.unscaledDeltaTime);
             _angle += _orbitDegreesPerSecond * _speedScale * Time.unscaledDeltaTime;
-            PlaceOnOrbit(_keyA, _angle + 180f, _radius);
-            PlaceOnOrbit(_keyB, _angle, _radius);
+            // 맞물리게 돌리는 각도를 두 조각에 반대로 줌
+            PlaceOnOrbit(_keyA, _angle + 180f, _radius, -_fitTurn);
+            PlaceOnOrbit(_keyB, _angle, _radius, _fitTurn);
         }
 
         /// <summary>
@@ -158,6 +161,8 @@ namespace EyeMaze
         {
             key.Seed = KeyGraphic.SeedOf(flag);
             key.Broken = _director.NeedsCombining(flag);
+            // 조각 크기 넘기기
+            key.Portion = _director.CluePortion(flag);
             key.color = _director.ClueColor(flag);
             key.rectTransform.position = from.position;
             key.rectTransform.localRotation = Quaternion.identity;
@@ -202,6 +207,8 @@ namespace EyeMaze
             _orbitTime = 0f;
             _shake = 0f;
             _squashNow = 0f;
+            // 맞물림 각도 초기화
+            _fitTurn = 0f;
             _colorA = _keyA.color;
             _colorB = _keyB.color;
             StartCoroutine(Fly(_keyA, CenterWorld(Vector2.left * _orbitRadius), 0f));
@@ -255,21 +262,34 @@ namespace EyeMaze
             _phase = Phase.Merge;
             yield return Rush();
             float contact = _radius;
+            // 두 조각 크기의 합이 온전한 구슬보다 작으면 빈자리 절반씩 서로 반대로 돌려 한쪽 면이 맞물리게 함
+            float portionSum = (_keyA.Broken ? _keyA.Portion : 1f) + (_keyB.Broken ? _keyB.Portion : 1f);
+            float fitHalf = Mathf.Max(0f, 90f * (1f - portionSum));
             for (float t = 0f; t < _mergeSeconds; t += Time.unscaledDeltaTime)
             {
                 float k = t / _mergeSeconds;
                 _speedScale = Mathf.Lerp(5f, 12f, k);
                 _radius = Mathf.Lerp(contact, 0f, Mathf.SmoothStep(0f, 1f, k));
+                _fitTurn = fitHalf * Mathf.SmoothStep(0f, 1f, k);
                 // 맞닿은 두 구슬이 서로에게 스며들 듯 작아지고 더 밝아진다.
                 _squashNow = Mathf.Lerp(_squash * 0.5f, 0f, k);
                 SetGlow(Mathf.Lerp(_flash * 0.5f, _flash, k));
                 ApplyScale(Mathf.Lerp(1f, 0.7f, k));
                 yield return null;
             }
+            // 가운데에서 맞물린 마지막 자세를 한 프레임 보인 뒤 결과 구슬로 바꿈
+            _radius = 0f;
+            _fitTurn = fitHalf;
+            _squashNow = 0f;
+            SetGlow(_flash);
+            ApplyScale(0.7f);
+            yield return null;
             _phase = Phase.Fly;
             _keyB.gameObject.SetActive(false);
             _keyA.Seed = KeyGraphic.SeedOf(made);
             _keyA.Broken = _director.NeedsCombining(made);
+            // 합쳐진 구슬의 조각 크기 넘기기
+            _keyA.Portion = _director.CluePortion(made);
             Color madeColor = _director.ClueColor(made);
             RectTransform rt = _keyA.rectTransform;
             rt.position = CenterWorld(Vector2.zero);
@@ -375,16 +395,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 구슬을 도는 원 위 angle 자리에 놓고, 원의 가운데를 보게 돌린다. _shake가 있으면 그만큼 흔든다.
-        /// key, angle(도), radius, _shake를 사용하며, 구슬의 자리와 회전을 바꾼다.
+        /// 구슬을 도는 원 위 angle 자리에 놓고, 원의 가운데를 보게 돌린 뒤 turn만큼 더 돌린다. _shake가 있으면 그만큼 흔든다.
+        /// key, angle(도), radius, turn(더 돌릴 각도, 도), _shake를 사용하며, 구슬의 자리와 회전을 바꾼다.
         /// </summary>
-        private void PlaceOnOrbit(KeyGraphic key, float angle, float radius)
+        private void PlaceOnOrbit(KeyGraphic key, float angle, float radius, float turn)
         {
             float rad = angle * Mathf.Deg2Rad;
             // 부딪힌 순간에는 _shake만큼 무작위로 흔들린다.
             Vector2 jitter = _shake > 0f ? Random.insideUnitCircle * _shake : Vector2.zero;
             key.rectTransform.position = CenterWorld(new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * radius + jitter);
-            key.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle + 180f);
+            // 맞물림 각도 turn을 회전에 더함
+            key.rectTransform.localRotation = Quaternion.Euler(0f, 0f, angle + 180f + turn);
         }
 
         /// <summary>
