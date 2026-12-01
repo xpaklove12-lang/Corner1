@@ -57,6 +57,7 @@
 - 확인(12-01, `EyeMazeTest` Play): 둘째 문 플래그를 켜도 빨간 문(`eunjae_abyss`)은 닫혀 있다(`PersonalWork/pv/abyss_pull/red_door_closed_crop.png`). 빨간 문 앞에서 "맨 뒷줄의 빈자리"를 쓰면 `Right`, 장면 뒤 시선이 동공으로 돌며 작아지고 엔딩(`Mode.Ending`)이 시작된다. 약 1.0초 반 바퀴, 중 1.4초 한 바퀴(기본), 강 1.8초 두 바퀴 비교 `PersonalWork/pv/abyss_pull/abyss_pull_sheet.png`. 색 비교 `PersonalWork/pv/abyss_pull/red_door_colors.png`. 콘솔 오류 0.
 - 사용자 결정(12-01): 빨간색은 원래(1.0, 0.25, 0.25)와 "약"(0.95, 0.42, 0.42)의 중간 (0.975, 0.335, 0.335), 빨간 문만 잠긴 굵기 0.8배(`IrisMaze._abyssGateWidthScale`). 빨려 들어가기는 돌지 않고 흡수되듯 끌려가게(1.4초, 늘이기 0.8). 확인 캡처 `PersonalWork/pv/abyss_pull/red_door_bark_crop.png`, `PersonalWork/pv/abyss_pull/abyss_pull_straight.png`.
 - 감시자 지적(12-01 14:29, 모두 사실 확인)으로 고침: 미로에서 빨간 문에 막혀도 잠김 글이 안 뜨던 것(새로 막힐 때 이동을 막지 않는 한마디로 띄움), 끌려가는 중 Tab과 조합이 되던 것(`IsAbyssPulling`으로 막음), 깜빡임 중 틀린 열쇠도 "지금은 쓸 수 없다"가 되던 것(맞는 열쇠만 `Busy`). 확인: 막힘 글 표시와 이동 가능, 깜빡임 중 틀린 열쇠 `Wrong`·맞는 열쇠 `Busy`.
+- 감시자 지적(12-01 14:47, 사실 확인)으로 고침: 빨간 문에 처음 닿으면 잠김 글이 사라질 때까지 가운데 문구가 뜨지 않고, 그사이 열쇠를 쓰면 "쓸 곳이 없다"가 됐다. 문에 닿은 계기는 움직여도 되는 한마디가 떠 있어도 기다리지 않게 했다(`EyeMazeDirector.ProcessTriggers`). 확인: `EyeMazeTest` Play에서 빨간 문에 막히게 하자 잠김 글과 가운데 문구가 함께 떴다(`PersonalWork/pv/abyss_pull/red_door_question_together.png`), 콘솔 오류 0. 가운데 문구 글은 지금 그대로 두기로 했다(사용자 결정).
 - 남은 결정(감시자 지적 높음): 빨간 문 열쇠가 진짜 결말의 열쇠 파편("맨 뒷줄의 빈자리")과 같아 심연에 들어가면 늘 진짜 결말이 되고 반쪽 결말에 갈 수 없다. 사용자 결정 대기.
 - 확인하지 못한 것: 실제 키로 문 여는 장면을 거쳐 여는 경로. 사용자 QA로 본다.
 

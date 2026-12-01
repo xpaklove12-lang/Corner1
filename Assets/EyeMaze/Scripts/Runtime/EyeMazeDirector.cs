@@ -29,6 +29,15 @@ namespace EyeMaze
         // 칸 단위 이동의 한 걸음 방향
         private enum GridStep { None, In, Out, Ccw, Cw }
 
+        // 문을 연 뒤 문 쪽으로 다가간 화면이 원래대로 돌아오는 시점 추가
+        public enum DoorZoomReturn
+        {
+            [InspectorName("눈이 감긴 사이")] WhileClosed,
+            [InspectorName("대화 중 천천히")] DuringTalk,
+            [InspectorName("대화 끝 빠르게")] AfterTalk,
+            [InspectorName("대화 끝 점프컷")] CutAfterTalk
+        }
+
         // 기본 후보를 F6 자물쇠 맞춤으로 지정
         private const int BLINK_DEFAULT_PRESET_INDEX = 1;
         /// <summary>공용 문구의 손님 이름 칸</summary>
@@ -175,6 +184,32 @@ namespace EyeMaze
         [NonSerialized] private int _doorGateSector = -1;
         [NonSerialized] private float _blinkCloseFrom;
         [NonSerialized] private readonly System.Random _doorRandom = new System.Random();
+
+        // 맞는 열쇠로 문을 열 때 화면이 문 쪽으로 다가가 먼지를 보여 주는 설정 추가
+        [Header("문 쪽으로 다가가기")]
+        [Tooltip("문의 화면 자리를 구할 때 쓰는, 도트 화면을 그리는 카메라")]
+        [SerializeField] private Camera _doorZoomCamera;
+        [Tooltip("다가갔을 때 도트 화면 배율. 1이면 다가가지 않는다")]
+        [SerializeField, Min(1f)] private float _doorZoomScale = 1.8f;
+        [Tooltip("문 쪽으로 다가가는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _doorZoomInSeconds = 0.5f;
+        [Tooltip("다가간 화면이 원래대로 돌아오는 시점")]
+        [SerializeField] private DoorZoomReturn _doorZoomReturn = DoorZoomReturn.DuringTalk;
+        [Tooltip("대화 중 천천히 돌아올 때 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _doorZoomSlowSeconds = 2f;
+        [Tooltip("대화 끝에 빠르게 돌아올 때 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _doorZoomFastSeconds = 0.3f;
+        [NonSerialized] private float _doorRevealT = -1f;
+        [NonSerialized] private string _doorRevealFlag;
+        [NonSerialized] private MazeGate _doorRevealGate;
+        [NonSerialized] private MazeGate _doorDustGate;
+        [NonSerialized] private float _doorZoomOutT = -1f;
+        [NonSerialized] private float _doorZoomOutSeconds;
+        [NonSerialized] private float _doorZoomAmount;
+        [NonSerialized] private bool _doorChangeAfterZoom;
+        [NonSerialized] private Vector2 _doorZoomHome;
+        [NonSerialized] private Vector3 _doorZoomHomeScale;
+        [NonSerialized] private Vector2 _doorZoomFocus;
 
         // 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면 설정 추가
         [Header("심연으로 빨려 들어가기")]
@@ -627,6 +662,8 @@ namespace EyeMaze
             if (_blinkRecoverT > 0f) _blinkRecoverT -= dt;
             // 문을 연 뒤의 경련을 진행하고, 끝나면 미로를 바꾸는 깜빡임으로 넘김
             if (_doorConvulseT >= 0f) TickDoorConvulse(dt);
+            // 문 쪽으로 다가가기와 먼지 기다리기, 원래대로 돌아오기를 진행
+            if (_doorRevealT >= 0f || _doorZoomOutT >= 0f) TickDoorZoom(dt);
             // 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 진행
             if (_abyssPullT >= 0f) TickAbyssPull(dt);
             if (_blinkPhase >= 0f) AdvanceBlink(dt);
@@ -654,7 +691,8 @@ namespace EyeMaze
                 bool textHolds = _lineQueue.Count > 0 || (MessageHoldsMaze && _message != _freeMoveBark);
                 if (_fragmentTextShowing && !textHolds) { _fragmentTextShowing = false; _blinkElapsed = 0f; }
                 // 문 여는 장면과 문을 연 뒤의 경련, 심연으로 빨려 들어가는 중에도 깜빡임 시간을 세지 않음
-                if (_respawnEffectT < 0f && !BlinkPaused && !_keyTalkPending && _doorConvulseT < 0f && _abyssPullT < 0f && !textHolds) TickBlink(dt);
+                // 대화 끝에 다가간 화면이 돌아오는 동안에도 깜빡임 시간을 멈춤
+                if (_respawnEffectT < 0f && !BlinkPaused && !_keyTalkPending && _doorConvulseT < 0f && _abyssPullT < 0f && !_doorChangeAfterZoom && !textHolds) TickBlink(dt);
             }
             if (_reading) _readT += dt;
 
@@ -835,7 +873,8 @@ namespace EyeMaze
             // 깜빡임 중과 뜬 직후에는 이동 입력을 받지 않음
             // 파편을 읽은 뒤의 벽 변화 연출 중에도 이동 입력을 받지 않는다.
             // 문을 연 뒤 경련하는 동안에도 움직이지 않게 함
-            if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f) { _velocity = Vector2.zero; return; }
+            // 대화 끝에 다가간 화면이 돌아오는 동안에도 움직이지 않게 함
+            if (_mode != Mode.Gaze || _reading || _blinkPhase >= 0f || _blinkRecoverT > 0f || _respawnEffectT >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f || _doorChangeAfterZoom) { _velocity = Vector2.zero; return; }
             // 대화 칸에 글이 떠 있는 동안에는 움직이지 않는다.
             // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
             if (MessageHoldsMaze && _message != _freeMoveBark) { _velocity = Vector2.zero; return; }
@@ -2678,19 +2717,128 @@ namespace EyeMaze
             // 대화가 끝날 때 열던 문을, 열쇠가 닿는 순간 열쇠 차감과 함께 열고 먼지로 흩어지게 바꿈
             _consumedClues.Add(key);
             _keyGateOpened = true;
+            MazeGate gate = FindKeyGate(gateFlag, ring);
+            // 문을 연 뒤 미로가 바뀌어도 이 문을 같은 자리에 두도록 고리와 칸을 기억함
+            _doorGateRing = gate != null ? gate.Ring : -1;
+            _doorGateSector = gate != null ? gate.Sector : -1;
+            // 먼지는 문 쪽으로 다 다가간 뒤에 흩어지기 시작함
+            if (gate == null && _maze != null) _maze.MarkGateDissolved(ring);
+            _doorRevealGate = gate;
+            // 문 앞 대화를 바로 띄우지 않고, 열쇠 사용 대기를 유지한 채 문 쪽으로 다가가 먼지가 다 흩어진 뒤 대화를 시작함
+            _keyTalkPending = true;
+            _doorRevealFlag = gateFlag;
+            _doorRevealT = 0f;
+            // 다가가는 동안 대화 칸에 남은 글이 화면을 가리지 않게 지움
+            _message = "";
+            BeginDoorZoom(gate);
+        }
+
+        /// <summary>
+        /// 문 쪽으로 다가가 먼지를 보여 준 뒤 문 앞 대화를 시작한다. 선택지는 문 플래그가 켜지기 전 상태로 고르고, 고른 뒤 문 플래그를 켠다.
+        /// _doorRevealFlag와 문 앞 대화 장면을 사용하며, _keyTalkPending, 모드, 자동 대화 상태, 플래그를 바꾼다.
+        /// </summary>
+        private void StartDoorTalk()
+        {
+            string gateFlag = _doorRevealFlag;
+            _doorRevealFlag = null;
+            _doorDustGate = null;
+            _doorRevealT = -1f;
+            _keyTalkPending = false;
+            DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
+            if (choice == null) return;
             EnterMazeTalk(node);
             _autoTalk = true;
             _deferredFlags.Clear();
             int screenIndex = VisibleChoiceIndices(node).IndexOf(node.Choices.IndexOf(choice));
             ChooseOption(screenIndex);
-            // 선택지 조건을 문 플래그가 켜지기 전 상태로 확인하도록, 문 플래그와 먼지는 선택지를 고른 뒤로 옮김
             Flags.Set(gateFlag);
-            MazeGate gate = FindKeyGate(gateFlag, ring);
-            // 문을 연 뒤 미로가 바뀌어도 이 문을 같은 자리에 두도록 고리와 칸을 기억함
-            _doorGateRing = gate != null ? gate.Ring : -1;
-            _doorGateSector = gate != null ? gate.Sector : -1;
-            if (gate != null) gate.BeginDust();
-            else if (_maze != null) _maze.MarkGateDissolved(ring);
+            if (_doorZoomReturn == DoorZoomReturn.DuringTalk) BeginDoorZoomOut(_doorZoomSlowSeconds);
+        }
+
+        /// <summary>
+        /// 도트 화면의 지금 크기와 자리를 기억하고, 문이 도트 화면에서 보이는 자리를 구해 문 쪽으로 다가가기 시작한다.
+        /// gate(먼지가 되는 문), _doorShakeTarget, _doorZoomCamera를 사용하며, _doorZoomHome, _doorZoomHomeScale, _doorZoomFocus, _doorZoomAmount를 바꾼다.
+        /// </summary>
+        private void BeginDoorZoom(MazeGate gate)
+        {
+            _doorZoomOutT = -1f;
+            _doorChangeAfterZoom = false;
+            _doorZoomHome = _doorShakeTarget.anchoredPosition;
+            _doorZoomHomeScale = _doorShakeTarget.localScale;
+            _doorZoomAmount = 0f;
+            _doorZoomFocus = Vector2.zero;
+            // 배율이 1이면 화면을 옮기지도 않게 함
+            if (gate == null || _doorZoomScale <= 1f) return;
+            // 문 선의 가운데를 도트 화면 카메라의 화면 비율 자리로 바꾸고, 도트 화면 가운데 기준의 자리로 옮긴다.
+            Vector3 viewport = _doorZoomCamera.WorldToViewportPoint(gate.GetComponent<LineRenderer>().bounds.center);
+            Vector2 size = _doorShakeTarget.rect.size;
+            _doorZoomFocus = new Vector2((viewport.x - 0.5f) * size.x, (viewport.y - 0.5f) * size.y);
+        }
+
+        /// <summary>
+        /// 도트 화면을 다가간 정도에 맞게 키우고 옮긴다. 다가갈수록 문이 원래 자리에서 화면 가운데로 옮겨 간다.
+        /// amount(0이면 원래, 1이면 다 다가감), _doorZoomScale, _doorZoomFocus, 기억한 원래 크기와 자리를 사용하며, 도트 화면의 크기와 자리, _doorZoomAmount를 바꾼다.
+        /// </summary>
+        private void ApplyDoorZoom(float amount)
+        {
+            _doorZoomAmount = amount;
+            float scale = Mathf.Lerp(1f, _doorZoomScale, amount);
+            _doorShakeTarget.localScale = _doorZoomHomeScale * scale;
+            _doorShakeTarget.anchoredPosition = _doorZoomHome + _doorZoomFocus * (1f - amount - scale);
+        }
+
+        /// <summary>
+        /// 다가간 화면이 정해진 시간 동안 원래대로 돌아오기 시작한다. 이미 원래 크기면 아무것도 하지 않는다.
+        /// seconds를 사용하며, _doorZoomOutT와 _doorZoomOutSeconds를 바꾼다.
+        /// </summary>
+        private void BeginDoorZoomOut(float seconds)
+        {
+            if (_doorZoomAmount <= 0f) return;
+            _doorZoomOutT = 0f;
+            _doorZoomOutSeconds = seconds;
+        }
+
+        /// <summary>
+        /// 다가간 화면을 바로 원래 크기와 자리로 돌린다.
+        /// 기억한 원래 크기와 자리를 사용하며, 도트 화면의 크기와 자리, _doorZoomAmount, _doorZoomOutT를 바꾼다.
+        /// </summary>
+        private void EndDoorZoom()
+        {
+            if (_doorZoomAmount <= 0f && _doorZoomOutT < 0f) return;
+            _doorZoomOutT = -1f;
+            ApplyDoorZoom(0f);
+        }
+
+        /// <summary>
+        /// 문 쪽으로 다가가기, 먼지 기다리기, 원래대로 돌아오기를 한 프레임 진행한다. 먼지가 다 흩어지면 문 앞 대화를 시작하고, 대화 끝에 돌아오는 경우 다 돌아오면 경련을 시작한다.
+        /// dt, 다가가기와 돌아오기 시간, 미로의 먼지 시간을 사용하며, _doorRevealT, _doorZoomOutT, 도트 화면의 크기와 자리, _doorChangeAfterZoom을 바꾼다.
+        /// </summary>
+        private void TickDoorZoom(float dt)
+        {
+            if (_doorRevealT >= 0f)
+            {
+                _doorRevealT += dt;
+                if (_doorZoomAmount < 1f || _doorRevealT <= _doorZoomInSeconds) ApplyDoorZoom(Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_doorRevealT / _doorZoomInSeconds)));
+                if (_doorRevealGate != null && _doorRevealT >= _doorZoomInSeconds)
+                {
+                    _doorRevealGate.BeginDust();
+                    _doorDustGate = _doorRevealGate;
+                    _doorRevealGate = null;
+                }
+                // 먼지 시간이 지나도 날리는 알갱이가 남아 있으면 다 사라질 때까지 기다림
+                bool dustLeft = _doorDustGate != null && _doorDustGate.HasDustLeft;
+                if (_doorRevealT >= _doorZoomInSeconds + _maze.DustSeconds && !dustLeft) StartDoorTalk();
+                return;
+            }
+            if (_doorZoomOutT < 0f) return;
+            _doorZoomOutT += dt;
+            float t = Mathf.Clamp01(_doorZoomOutT / _doorZoomOutSeconds);
+            ApplyDoorZoom(1f - Mathf.SmoothStep(0f, 1f, t));
+            if (t < 1f) return;
+            _doorZoomOutT = -1f;
+            if (!_doorChangeAfterZoom) return;
+            _doorChangeAfterZoom = false;
+            StartDoorChange();
         }
 
         /// <summary>
@@ -2743,7 +2891,12 @@ namespace EyeMaze
             bool keyOpened = _keyGateOpened;
             _keyGateOpened = false;
             // 문이 열렸으면 바로 알리지 않고 눈이 경련하다 감기며 미로가 바뀐 뒤에 알림
-            if (keyOpened || OpenGateCount() > openBefore) StartDoorChange();
+            if (!keyOpened && OpenGateCount() <= openBefore) return;
+            // 다가간 화면이 대화 끝에 돌아오는 경우 다 돌아온 뒤에 경련을 시작함
+            if (_doorZoomReturn == DoorZoomReturn.CutAfterTalk) EndDoorZoom();
+            else if (_doorZoomReturn == DoorZoomReturn.AfterTalk) BeginDoorZoomOut(_doorZoomFastSeconds);
+            if (_doorZoomOutT >= 0f) { _doorChangeAfterZoom = true; return; }
+            StartDoorChange();
         }
 
         /// <summary>
@@ -2753,6 +2906,8 @@ namespace EyeMaze
         private void StartDoorChange()
         {
             StopBump();
+            // 눈이 경련하다 감기는 동안 문 앞 대화의 마지막 글이 남지 않게 대화 칸을 비움
+            _message = "";
             _doorConvulseT = 0f;
             _doorTwitchStep = -1;
             _doorShakeHome = _doorShakeTarget.anchoredPosition;
@@ -2819,6 +2974,13 @@ namespace EyeMaze
         private void StopDoorChange()
         {
             if (_doorConvulseT >= 0f) _doorShakeTarget.anchoredPosition = _doorShakeHome;
+            // 문 쪽으로 다가간 화면과 먼지 기다리기도 바로 멈추고 원래대로 돌림
+            EndDoorZoom();
+            _doorRevealT = -1f;
+            _doorRevealFlag = null;
+            _doorRevealGate = null;
+            _doorDustGate = null;
+            _doorChangeAfterZoom = false;
             _doorConvulseT = -1f;
             _doorBarkPending = false;
             _blinkCloseFrom = 0f;
@@ -2928,8 +3090,11 @@ namespace EyeMaze
             // 대화 칸에 글이 떠 있는 동안에는 그 글이 끝날 때까지 기다린다.
             // 회상 방을 없애며 회상 재생 중 조건을 지우고, 열쇠가 자물쇠로 날아가는 동안에도 기다리게 함
             // 문을 연 뒤 경련하는 동안에도 대화 계기를 띄우지 않고 기다림
-            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f || _keyTalkPending || MessageHoldsMaze || IsCombining) return;
+            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || _blinkPhase >= 0f || _doorConvulseT >= 0f || _abyssPullT >= 0f || _keyTalkPending || IsCombining) return;
             string key = _pendingTriggers[0];
+            // 문에 닿은 계기는 움직여도 되는 한마디(빨간 문 잠김 글 등)가 떠 있어도 기다리지 않고 의문 문장을 띄움
+            bool approachOverBark = key.StartsWith(PENDING_APPROACH) && _message == _freeMoveBark;
+            if (MessageHoldsMaze && !approachOverBark) return;
             _pendingTriggers.RemoveAt(0);
             if (key.StartsWith(PENDING_APPROACH))
             {
@@ -3140,6 +3305,8 @@ namespace EyeMaze
         /// </summary>
         private void CommitBlinkWallChange()
         {
+            // 문을 연 뒤 다가간 채 감긴 화면은 어두운 이 순간 원래 크기와 자리로 돌림
+            if (_doorBarkPending) EndDoorZoom();
             int keepLayer = _maze.LayerOfRing(_cursor.Ring);
             _wallChange.Capture(_maze, keepLayer);
             // 문을 연 뒤의 미로 변화에서는 방금 연 문을 같은 자리에 둠

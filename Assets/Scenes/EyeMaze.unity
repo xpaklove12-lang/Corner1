@@ -13213,6 +13213,12 @@ MonoBehaviour:
       m_RotationOrder: 4
     _wallFadeAmount: 0
     _changeKind: 1
+  _doorZoomCamera: {fileID: 1413807250}
+  _doorZoomScale: 1.8
+  _doorZoomInSeconds: 0.5
+  _doorZoomReturn: 1
+  _doorZoomSlowSeconds: 2
+  _doorZoomFastSeconds: 0.3
   _abyssPullSeconds: 1.4
   _abyssPullStretch: 0.8
   _respawnMazeAfterReading: 1
