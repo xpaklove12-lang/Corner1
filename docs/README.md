@@ -89,3 +89,6 @@ SDD 작업을 시작할 때 이 파일을 가장 먼저 읽는다.
 | 046 | `specs/046-fragment-trace-puzzle.md` | 1층 파편을 열 때 4×4 점 사이 V자 조각을 돌려 모두 하나로 이으면 파편 획득, 퍼즐 중 미로 가리기 | 구현완료 |
 | 047 | `specs/047-fragment-flood-puzzle.md` | 2층 파편을 열 때 삼각형 판에 색을 부어 이어진 영역을 퍼뜨리고, 제한 수 안에 판 전체를 파편 감정색으로 채우면 획득 | 구현완료 |
 | 048 | `specs/048-puzzle-enter-transition.md` | 파편에 닿으면 파편이 커졌다가 눈 영역을 덮는 네모 퍼즐 창으로 펼쳐지고, 풀거나 그만두면 파편 자리로 줄어들며 눈으로 복귀 | 구현완료 |
+| 049 | `specs/049-max-texel-density-tool.md` | 3ds Max에서 텍셀 밀도를 측정하고 목표값에 맞게 UV를 스케일하는 MAXScript 도구 | 구현완료 |
+| 050 | `specs/050-environment-parent-material.md` | 환경 공용 URP 셰이더 그래프와 부모 머티리얼, 기존 환경 머티리얼의 Variant 전환 | 작성중 |
+| 051 | `specs/051-fbx-material-auto-remap.md` | FBX 임포트 시 Max 머티리얼과 같은 이름의 Unity 머티리얼을 자동 Remap하고, 없으면 M_EnvironmentParts 연결 | 구현완료 |
