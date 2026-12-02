@@ -18059,9 +18059,10 @@ MonoBehaviour:
   _eyeAnchor: {fileID: 1265701163}
   _deskView: {fileID: 0}
   _startEncounterNpc: {fileID: 2118138529}
-  _nextScene: 
+  _nextScene: FacilityEnd
   _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 0}
+  _nextSceneEnding: truth
   _state: 0
   _currentNpc: {fileID: 2118138529}
   _fieldText: 

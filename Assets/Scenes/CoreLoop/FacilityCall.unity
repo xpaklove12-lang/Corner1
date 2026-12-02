@@ -10325,7 +10325,7 @@ MonoBehaviour:
   _eyeAnchor: {fileID: 1265701163}
   _deskView: {fileID: 7700000102}
   _startEncounterNpc: {fileID: 0}
-  _nextScene: NavigatorTest
+  _nextScene: FacilityEyeMaze
   _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 0}
   _state: 0
@@ -19926,7 +19926,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1909009138}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 68fbb3782ad2469ab060f80d47af9621, type: 3}
   m_Name: 
@@ -24380,11 +24380,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
-  _personName: "\uAD00\uB9AC\uC790"
+  _personName: "\uC124\uBE44\uAD00\uB9AC\uC790"
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
-  _dialogueCsv: {fileID: 4900000, guid: 87efd814f010a23469230b04545aa47b, type: 3}
-  _returnToStartChoice: 0
+  _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}
+  _returnToStartChoice: 1
   _fragmentGroups: []
   _mazeSeed: 7
   _gateFlags:
@@ -40846,7 +40846,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d745e7f1d81efd49bed5ad330c3b697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Person
-  _displayName: "\uAD00\uB9AC\uC790"
+  _displayName: "\uC124\uBE44\uAD00\uB9AC\uC790"
   _dilation: 0.2
 --- !u!4 &1802569234
 Transform:
@@ -47741,7 +47741,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312895117fcef984e8733069c83ca936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FieldNPC
-  _displayName: "\uAD00\uB9AC\uC790"
+  _displayName: "\uC124\uBE44\uAD00\uB9AC\uC790"
   _interactRange: 0.6
   _radius: 0.24
   _blocks: 0

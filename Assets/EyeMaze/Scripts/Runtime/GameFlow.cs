@@ -22,6 +22,8 @@ namespace EyeMaze
 
         // 앞 씬이 눈으로 파고들며 이 씬을 불렀는지. 씬을 불러오기 직전에 켜고, 불러온 씬의 Start에서 읽고 끈다.
         private static bool _enterMazeOnLoad;
+        // 앞 씬이 어두운 화면으로 이 씬을 불렀는지. 불러온 씬은 어둠에서 밝아지며 시작한다.
+        private static bool _fadeInOnLoad;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
@@ -44,6 +46,8 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _nextSceneFadeSeconds = 1.5f;
         [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
         [SerializeField] private FieldNPC _mazeHandoffNpc;
+        [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
+        [SerializeField] private string _nextSceneEnding;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -90,6 +94,8 @@ namespace EyeMaze
         [NonSerialized] private bool _continuing;
         // 첫 프레임에 이어받은 미로로 들어가야 하는지. 디렉터의 Start가 시선을 시작 칸에 놓은 뒤에 들어가려고 미룬다.
         [NonSerialized] private bool _mazeHandoffPending;
+        // 엔딩 뒤에 다음 씬으로 넘어가는 중인지. 이때는 불러온 씬에서 미로를 이어받지 않는다.
+        [NonSerialized] private bool _leavingAfterEnding;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -128,12 +134,16 @@ namespace EyeMaze
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
             bool handoff = _enterMazeOnLoad;
             _enterMazeOnLoad = false;
+            bool arrived = _fadeInOnLoad;
+            _fadeInOnLoad = false;
             if (handoff && _mazeHandoffNpc != null)
             {
                 _mazeHandoffPending = true;
                 _fade = 1f;
                 return;
             }
+            // 앞 씬에서 어두운 화면으로 넘어왔으면 어둠에서 밝아지며 시작한다.
+            if (arrived) _fade = 1f;
             // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
             if (_startEncounterNpc != null)
             {
@@ -308,7 +318,8 @@ namespace EyeMaze
                     _fade = Mathf.MoveTowards(_fade, 1f, dt / _nextSceneFadeSeconds);
                     if (_fade >= 1f)
                     {
-                        _enterMazeOnLoad = true;
+                        _enterMazeOnLoad = !_leavingAfterEnding;
+                        _fadeInOnLoad = true;
                         SceneManager.LoadScene(_nextScene);
                     }
                     break;
@@ -337,7 +348,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화가 다음 씬을 요청하면 입력을 막고 화면을 어둡게 하기 시작한다. 다 어두워지면 SceneOut 상태에서 씬을 불러온다.
+        /// 대화나 엔딩이 다음 씬을 요청하면 입력을 막고 화면을 어둡게 하기 시작한다. 다 어두워지면 SceneOut 상태에서 씬을 불러온다.
         /// 입력값은 없으며, 흐름 상태와 디렉터 입력을 바꾼다.
         /// </summary>
         private void BeginNextScene()
@@ -348,12 +359,19 @@ namespace EyeMaze
 
         /// <summary>
         /// 엔딩 대사를 다 넘긴 뒤 돌아간다. 이 엔딩 뒤에 이어지는 상담이 있으면 돌아온 자리에서 그 상담을 바로 시작하도록 표시한다.
-        /// 디렉터의 지금 상담과 엔딩을 사용하며, _continueCase와 흐름 상태를 바꾼다.
+        /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)이면 돌아가지 않고 다음 씬을 부르기 시작한다.
+        /// 디렉터의 지금 상담과 엔딩, _nextScene, _nextSceneEnding을 사용하며, _continueCase, _leavingAfterEnding, 흐름 상태를 바꾼다.
         /// </summary>
         private void FinishEnding()
         {
             ClientCase current = _director.ActiveCase;
             EndingDef ending = _director.CurrentEnding;
+            if (ending != null && !string.IsNullOrEmpty(_nextScene) && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
+            {
+                _leavingAfterEnding = true;
+                BeginNextScene();
+                return;
+            }
             _continueCase = current != null && ending != null ? current.ContinueAfter(ending.Id) : null;
             BeginReturn(_continueCase == null);
         }
