@@ -26728,20 +26728,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedLabel
   _label: {fileID: 1875838420}
   _key: label.recap_close
---- !u!114 &910000013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d24e339f250b4091921c971ef4c967db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedLabel
-  _label: {fileID: 1727881674}
-  _key: label.bell
 --- !u!1 &914019898
 GameObject:
   m_ObjectHideFlags: 0
@@ -31543,9 +31529,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.19529256, y: -0.051710382, z: -0}
+  - {x: -0.15842435, y: -0.03194775, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.19529256, y: 0.051710382, z: 0}
+  - {x: 0.15842435, y: 0.03194775, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -36474,7 +36460,7 @@ MonoBehaviour:
   _interactRange: 0.5
   _radius: 0.4
   _blocks: 0
-  _bell: {fileID: 1727881674}
+  _bell: {fileID: 0}
   _camera: {fileID: 1413807250}
   _bellWorldOffset: {x: 0, y: 1.4}
   _ringCount: 1
@@ -37712,8 +37698,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "A D / \u2190 \u2192  \uC774\uB3D9   \xB7   Space  \uB9D0 \uAC78\uAE30
-    / \uC0B4\uD3B4\uBCF4\uAE30"
+  m_Text: "\uB9C8\uC6B0\uC2A4  \uB458\uB7EC\uBCF4\uAE30   \xB7   \uD074\uB9AD / Space 
+    \uACE0\uB974\uAE30"
 --- !u!222 &1361049010
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -43383,7 +43369,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.4661075
+    widthMultiplier: 0.39573514
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -43410,8 +43396,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4745098}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4745098}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3372549}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.3372549}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -47236,86 +47222,6 @@ MonoBehaviour:
   _sector: 14
   _closeAtStage: -1
   _line: {fileID: 1712905872}
---- !u!1 &1727881673
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1727881676}
-  - component: {fileID: 1727881675}
-  - component: {fileID: 1727881674}
-  - component: {fileID: 910000013}
-  m_Layer: 0
-  m_Name: "\uD638\uCD9C \uAE00\uC528 (\uB775-\uB3D9)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1727881674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
-    m_FontSize: 28
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1
-  m_Text: "\uB775-\uB3D9"
---- !u!222 &1727881675
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_CullTransparentMesh: 1
---- !u!224 &1727881676
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2002549451}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1747678044
 GameObject:
   m_ObjectHideFlags: 0
@@ -47900,7 +47806,7 @@ GameObject:
   - component: {fileID: 1802569234}
   - component: {fileID: 1802569233}
   m_Layer: 0
-  m_Name: "\ud56d\ub85c \uad00\ub9ac\uc790 (Person)"
+  m_Name: "\uD56D\uB85C \uAD00\uB9AC\uC790 (Person)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47918,7 +47824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d745e7f1d81efd49bed5ad330c3b697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Person
-  _displayName: "\ud56d\ub85c \uad00\ub9ac\uc790"
+  _displayName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
   _dilation: 0.2
 --- !u!4 &1802569234
 Transform:
@@ -51033,9 +50939,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.036263403, y: 0.13668726, z: -0}
+  - {x: 0.022309767, y: -0.11090785, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.036263403, y: -0.13668726, z: 0}
+  - {x: -0.022309767, y: 0.11090785, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -53040,7 +52946,6 @@ RectTransform:
   - {fileID: 1505797688}
   - {fileID: 538488315}
   - {fileID: 1361049011}
-  - {fileID: 1727881676}
   m_Father: {fileID: 523666715}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -56220,6 +56125,8 @@ MonoBehaviour:
   _guestEye: {fileID: 7700000241}
   _enterOffset: {x: 2.5, y: 0, z: 0}
   _enterDuration: 0.8
+  _thoughtBrightness: 0.45
+  _thoughtFadeSeconds: 0.2
   _talkCamOffset: {x: 0, y: -0.5}
   _talkCamSize: 4.5
   _vignette: {fileID: 7700000252}
@@ -56912,37 +56819,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &7700000240
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7700000241}
-  m_Layer: 0
-  m_Name: "\uB208 \uC790\uB9AC"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7700000241
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7700000240}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.79, y: -0.35, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7700000201}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7700000210
 GameObject:
   m_ObjectHideFlags: 0
@@ -57176,7 +57052,39 @@ MonoBehaviour:
   _radius: 0.3
   _blocks: 0
   _guest: {fileID: 2118138529}
-  _callLine: "(\uD638\uCD9C \uB2E8\uB9D0\uC744 \uB204\uB978\uB2E4. \uC9E7\uC740 \uC2E0\uD638\uC74C\uC774 \uBCF5\uB3C4 \uB05D\uAE4C\uC9C0 \uD37C\uC838 \uB098\uAC04\uB2E4.)"
+  _callLine: "(\uD638\uCD9C \uB2E8\uB9D0\uC744 \uB204\uB978\uB2E4. \uC9E7\uC740 \uC2E0\uD638\uC74C\uC774
+    \uBCF5\uB3C4 \uB05D\uAE4C\uC9C0 \uD37C\uC838 \uB098\uAC04\uB2E4.)"
+--- !u!1 &7700000240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7700000241}
+  m_Layer: 0
+  m_Name: "\uB208 \uC790\uB9AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7700000241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7700000240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.79, y: -0.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7700000201}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7700000250
 GameObject:
   m_ObjectHideFlags: 0
@@ -57279,7 +57187,7 @@ GameObject:
   - component: {fileID: 8800000002}
   - component: {fileID: 8800000003}
   m_Layer: 0
-  m_Name: "\uc0c1\ub2f4 2 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uC0C1\uB2F4 2 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57313,8 +57221,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 1
-  _personName: "\ud56d\ub85c \uad00\ub9ac\uc790"
-  _pronoun: "\uadf8"
+  _personName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
+  _pronoun: "\uADF8"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 7ab9a198e7f043688913ea50d9adb77d, type: 3}
   _fragmentGroups:
@@ -57326,6 +57234,8 @@ MonoBehaviour:
   - nav2_gate_1
   - nav2_gate_2
   - nav2_gate_3
+  _doubtFlag: 
+  _irisPattern: []
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
@@ -57381,7 +57291,7 @@ GameObject:
   - component: {fileID: 8800000005}
   - component: {fileID: 8800000006}
   m_Layer: 0
-  m_Name: "\uce35 \ub9de\ucd94\uae30 \ud37c\uc990 \u00b7 \ucea1\uc290 \ubc30\uce58\ub3c4"
+  m_Name: "\uCE35 \uB9DE\uCD94\uAE30 \uD37C\uC990 \xB7 \uCEA1\uC290 \uBC30\uCE58\uB3C4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57426,10 +57336,7 @@ MonoBehaviour:
   - 0.38
   - 0
   _steps: 8
-  _startOffsets:
-  - 2
-  - 5
-  - 7
+  _startOffsets: 020000000500000007000000
   _segments:
   - _layer: 0
     _kind: 2
@@ -58092,6 +57999,8 @@ MonoBehaviour:
   _whiteColor: {r: 0.96, g: 0.94, b: 0.9, a: 1}
   _blackColor: {r: 0.06, g: 0.05, b: 0.07, a: 1}
   _backdropColor: {r: 0, g: 0, b: 0, a: 1}
+  _useFragmentColor: 1
+  _fragmentColorAmount: 0.22
   _edgeColor: {r: 1, g: 1, b: 1, a: 0.15}
   _selectColor: {r: 1, g: 1, b: 1, a: 0.5}
   _solvedColor: {r: 1, g: 0.88, b: 0.5, a: 1}
@@ -58105,6 +58014,7 @@ MonoBehaviour:
   _zoomSeconds: 0.8
   _turnSeconds: 0.15
   _solvedHoldSeconds: 1.2
+  _startScale: 0.05
 --- !u!1 &8800000007
 GameObject:
   m_ObjectHideFlags: 0
@@ -58115,7 +58025,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000008}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58150,7 +58060,7 @@ GameObject:
   - component: {fileID: 8800000012}
   - component: {fileID: 8800000011}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ucd9c\ubc1c \ud654\ubb3c \ubaa9\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uCD9C\uBC1C \uD654\uBB3C \uBAA9\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58171,32 +58081,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 1
-  _sector: 10
-  _collected: 0
-  _flag: nav2_cargo_list
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.82, g: 0.78, b: 0.66, a: 1}
-  _line: {fileID: 8800000011}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000011
 LineRenderer:
   serializedVersion: 3
@@ -58326,6 +58210,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 1
+  _sector: 10
+  _collected: 0
+  _flag: nav2_cargo_list
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.82, g: 0.78, b: 0.66, a: 1}
+  _line: {fileID: 8800000011}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000013
 GameObject:
   m_ObjectHideFlags: 0
@@ -58338,7 +58248,7 @@ GameObject:
   - component: {fileID: 8800000016}
   - component: {fileID: 8800000015}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ud3ed\ubc1c \uc9c0\uc810 \uae30\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD3ED\uBC1C \uC9C0\uC810 \uAE30\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58359,32 +58269,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 1
-  _sector: 3
-  _collected: 0
-  _flag: nav2_blast_sites
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.66, g: 0.66, b: 0.7, a: 1}
-  _line: {fileID: 8800000015}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000015
 LineRenderer:
   serializedVersion: 3
@@ -58514,6 +58398,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 1
+  _sector: 3
+  _collected: 0
+  _flag: nav2_blast_sites
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.66, g: 0.66, b: 0.7, a: 1}
+  _line: {fileID: 8800000015}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000017
 GameObject:
   m_ObjectHideFlags: 0
@@ -58524,7 +58434,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000018}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58559,7 +58469,7 @@ GameObject:
   - component: {fileID: 8800000022}
   - component: {fileID: 8800000021}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uba85\ub2e8\uc5d0 \uc5c6\ub294 \ucea1\uc290"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uBA85\uB2E8\uC5D0 \uC5C6\uB294 \uCEA1\uC290"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58580,32 +58490,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 2
-  _sector: 8
-  _collected: 0
-  _flag: nav2_unlisted_capsule
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 1, g: 0.32, b: 0.26, a: 1}
-  _line: {fileID: 8800000021}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000021
 LineRenderer:
   serializedVersion: 3
@@ -58735,6 +58619,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 2
+  _sector: 8
+  _collected: 0
+  _flag: nav2_unlisted_capsule
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 0.32, b: 0.26, a: 1}
+  _line: {fileID: 8800000021}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000023
 GameObject:
   m_ObjectHideFlags: 0
@@ -58747,7 +58657,7 @@ GameObject:
   - component: {fileID: 8800000026}
   - component: {fileID: 8800000025}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc218\uc220 \uacbd\uacfc \uae30\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC218\uC220 \uACBD\uACFC \uAE30\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58768,32 +58678,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 2
-  _sector: 13
-  _collected: 0
-  _flag: nav2_surgery_log
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.95, g: 0.5, b: 0.38, a: 1}
-  _line: {fileID: 8800000025}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000025
 LineRenderer:
   serializedVersion: 3
@@ -58923,6 +58807,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 2
+  _sector: 13
+  _collected: 0
+  _flag: nav2_surgery_log
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.95, g: 0.5, b: 0.38, a: 1}
+  _line: {fileID: 8800000025}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000027
 GameObject:
   m_ObjectHideFlags: 0
@@ -58933,7 +58843,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000028}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58970,7 +58880,7 @@ GameObject:
   - component: {fileID: 8800000032}
   - component: {fileID: 8800000031}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ud68c\uc0ac\uc758 \uba85\ub839\ubb38"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD68C\uC0AC\uC758 \uBA85\uB839\uBB38"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58991,32 +58901,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 4
-  _sector: 4
-  _collected: 0
-  _flag: nav2_company_order
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.55, g: 0.72, b: 1, a: 1}
-  _line: {fileID: 8800000031}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000031
 LineRenderer:
   serializedVersion: 3
@@ -59146,6 +59030,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 4
+  _sector: 4
+  _collected: 0
+  _flag: nav2_company_order
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.55, g: 0.72, b: 1, a: 1}
+  _line: {fileID: 8800000031}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000033
 GameObject:
   m_ObjectHideFlags: 0
@@ -59158,7 +59068,7 @@ GameObject:
   - component: {fileID: 8800000036}
   - component: {fileID: 8800000035}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc751\ub2f5 \uc5c6\uc74c"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC751\uB2F5 \uC5C6\uC74C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59179,32 +59089,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000033}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 12
-  _collected: 0
-  _flag: nav2_no_reply
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.45, g: 0.6, b: 0.95, a: 1}
-  _line: {fileID: 8800000035}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000035
 LineRenderer:
   serializedVersion: 3
@@ -59334,6 +59218,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 12
+  _collected: 0
+  _flag: nav2_no_reply
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.45, g: 0.6, b: 0.95, a: 1}
+  _line: {fileID: 8800000035}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000037
 GameObject:
   m_ObjectHideFlags: 0
@@ -59346,7 +59256,7 @@ GameObject:
   - component: {fileID: 8800000040}
   - component: {fileID: 8800000039}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc791\uc740 \ucea1\uc290"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC791\uC740 \uCEA1\uC290"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59367,32 +59277,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000037}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 3
-  _collected: 0
-  _flag: nav2_small_capsule
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.72, g: 0.86, b: 1, a: 1}
-  _line: {fileID: 8800000039}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000039
 LineRenderer:
   serializedVersion: 3
@@ -59522,6 +59406,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 3
+  _collected: 0
+  _flag: nav2_small_capsule
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.72, g: 0.86, b: 1, a: 1}
+  _line: {fileID: 8800000039}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000041
 GameObject:
   m_ObjectHideFlags: 0
@@ -59534,7 +59444,7 @@ GameObject:
   - component: {fileID: 8800000044}
   - component: {fileID: 8800000043}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uae68\uc6cc\uc9c4 \ud55c \uc0ac\ub78c"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uAE68\uC6CC\uC9C4 \uD55C \uC0AC\uB78C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59555,32 +59465,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 8
-  _collected: 0
-  _flag: nav2_woken_one
-  _appearAfter: 
-  _puzzle: {fileID: 8800000006}
-  _color: {r: 0.88, g: 0.95, b: 1, a: 1}
-  _line: {fileID: 8800000043}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000043
 LineRenderer:
   serializedVersion: 3
@@ -59710,6 +59594,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 8
+  _collected: 0
+  _flag: nav2_woken_one
+  _appearAfter: 
+  _puzzle: {fileID: 8800000006}
+  _color: {r: 0.88, g: 0.95, b: 1, a: 1}
+  _line: {fileID: 8800000043}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
