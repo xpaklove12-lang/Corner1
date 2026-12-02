@@ -15,7 +15,7 @@
 | `BURDEN` | [`burden.md`](burden.md) | 벽·잠긴 문 부딪힘 (부담감 시스템은 없앴다) |
 | `EMO` | [`emotion-maze.md`](emotion-maze.md) | 손님 감정과 눈 표현 |
 | `MEM` | [`memory-fragments.md`](memory-fragments.md) | 파편 표시와 획득, 회상 방 재연, 해금 안내, 기억 다시 보기 |
-| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사 CSV, 대사 편집기, 엔딩 조건 |
+| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사 CSV, 엔딩 조건 (에디터 도구 없음) |
 | `LOC` | [`localization.md`](localization.md) | 언어 선택과 폰트, 화면 문구와 대사 번역, 번역 도구 |
 | `LAYOUT` | [`maze-layout.md`](maze-layout.md) | 미로 모양 만들기, 기억을 모을수록 새겨지는 상처 무늬, 부딪히거나 의심이 풀리면 드러나는 상처 |
 | `MTEST` | [`maze-test.md`](maze-test.md) | 필드와 대화 없이 눈 미로만 바로 플레이하는 테스트 씬, 테스트 조건, 탈출과 다시 하기 |
@@ -28,7 +28,7 @@
 |---|---|
 | 화면에 새 문구 | 그 문구의 영역 + `localization`(공용 문구 key) |
 | 대사 CSV나 `Flashbacks.csv`에 새 열 | `dialogue-editor` + 그 열을 쓰는 영역 + 글 칸이면 `localization`(LOC-08) |
-| 새 감정 | `emotion-maze` + `dialogue-editor`(`emotion` 열) |
+| 새 감정 | `emotion-maze` + 대사 CSV의 `emotion` 열 |
 | 깜빡임·회상 중 멈추는 것 | `blink-maze` + `memory-fragments`(MEM-03) |
 | 층 문 여는 조건 | `dialogue`(DLG-11, DLG-12) + `memory-fragments`(MEM-08) |
 | 새 회상 | `memory-fragments` + 감정이 바뀌면 `emotion-maze` + 문을 열면 `dialogue` |

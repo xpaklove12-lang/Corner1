@@ -31,10 +31,6 @@ flowchart TD
 - 눈꺼풀, 홍채 색, 동공 떨림, 눈물, 시선 피함이 감정과 사람마다 다르다.
 - 들여다보는 동안은 시선을 피하지 않는다.
 
-### 편집기의 감정 열 (EMO-05)
-
-대사 편집기에서 선택지마다 바뀔 감정을 적고 고칠 수 있다.
-
 ---
 
 ## 자세히
@@ -56,10 +52,6 @@ flowchart TD
 - 감정으로 미로 벽 자체를 다시 만들지 않는다. 벽 변화는 깜빡임(`BLINK-07`)에만 둔다.
 - 눈 표현 값을 디렉터 한 곳에 두지 않는다. 인물마다 다르다.
 
-### 구성
-
-- `emotion` 열을 더하거나 바꾸면 편집기 열 목록 세 곳(`DialogueEditorFormat`의 전체 열과 `ItemColumns`, `DialogueData`의 새 파일 열)을 함께 고친다.
-
 ### 코드 단서
 
 기능을 고칠 때 먼저 볼 곳이다.
@@ -68,6 +60,5 @@ flowchart TD
 |---|---|
 | EMO-01 | `EyeMazeDirector.ChangeEmotion`, `ClientEmotion` |
 | EMO-02 | `EyeMazeDirector.ApplyEmotionLook`, `EmotionLook` |
-| EMO-05 | `DialogueEditorFormat` |
 
 </details>
