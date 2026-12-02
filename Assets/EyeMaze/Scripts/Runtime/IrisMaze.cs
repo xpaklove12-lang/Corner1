@@ -89,6 +89,11 @@ namespace EyeMaze
         [NonSerialized] private readonly List<IrisPatternSheet> _patternSheets = new List<IrisPatternSheet>();
         // 무늬가 모두 막히기까지의 단계 수와 지금 단계
         [NonSerialized] private int _complexityStages;
+        // 정해 둔 구조 씨앗 중 하나로만 만들 층과 그 씨앗 목록 추가
+        [NonSerialized] private int _pooledLayer = -1;
+        [NonSerialized] private readonly List<int> _layerSeedPool = new List<int>();
+        [NonSerialized] private readonly List<Vector2Int> _poolOrder = new List<Vector2Int>();
+        [NonSerialized] private int _poolAbyssGateAfter = -1;
         [NonSerialized] private int _complexityStage;
         [NonSerialized] private float _hiddenWallAlpha;
         // 지금 미로에 무늬 벽이 있는지
@@ -418,45 +423,17 @@ namespace EyeMaze
                 int r1 = Mathf.Min(_rings - 1, r0 + _ringsPerLayer - 1);
                 if (r0 > _rings - 1) continue;
 
+                // 벽 자리와 무늬, 뚫을 자리를 먼저 정한 뒤 그대로 짓는다. 정해 둔 구조 씨앗이 있는 층은 그중 하나로 정한다.
+                List<(MazeWall.Kind, int, int)> keys = LayerWallKeys(r0, r1);
+                Dictionary<(MazeWall.Kind, int, int), int> pattern = PlanPattern(new HashSet<(MazeWall.Kind, int, int)>(keys), layerIndex, r0, r1, warnings);
+                LayerPlan plan = PlanLayer(PickLayerSeed(layerIndex, r0, r1, keys, pattern, keepGateRing, keepGateSector), r0, r1, keys, pattern);
+
                 Transform container = new GameObject(MazeLayer.WALL_CONTAINER_NAME).transform;
                 container.SetParent(layer.transform, false);
 
                 var walls = new Dictionary<(MazeWall.Kind, int, int), MazeWall>();
-                for (int r = r0; r <= r1; r++)
-                {
-                    for (int s = 0; s < sectorCount; s++)
-                    {
-                        walls[(MazeWall.Kind.Radial, r, s)] = MakeWall(container, MazeWall.Kind.Radial, r, s);
-                        if (r < r1) walls[(MazeWall.Kind.Arc, r, s)] = MakeWall(container, MazeWall.Kind.Arc, r, s);
-                    }
-                }
-
-                // 홍채 무늬 벽 자리와 막히는 단계를 먼저 정한다.
-                Dictionary<(MazeWall.Kind, int, int), int> pattern = PlanPattern(walls, layerIndex, r0, r1, warnings);
-
-                // 층 안은 무작위 깊이 우선 탐색으로 모든 칸이 이어진 미로를 만든다.
-                var rng = new System.Random(_seed * 31 + layerIndex * 7 + 1);
-                int rc = r1 - r0 + 1;
-                bool[,] vis = new bool[rc, sectorCount];
-                var stack = new Stack<(int r, int s)>();
-                var start = (r: r0, s: rng.Next(sectorCount));
-                vis[start.r - r0, start.s] = true;
-                stack.Push(start);
-                var nbrs = new List<(int r, int s, (MazeWall.Kind, int, int) key)>();
-                while (stack.Count > 0)
-                {
-                    (int r, int s) cur = stack.Peek();
-                    CollectNeighbors(cur, r0, r1, nbrs);
-                    // 무늬 벽 자리는 뚫지 않는다. 무늬는 층이 끊기지 않게 골라 두었으므로 모든 칸에 닿는다.
-                    nbrs.RemoveAll(n => vis[n.r - r0, n.s] || pattern.ContainsKey(n.key));
-                    if (nbrs.Count == 0) { stack.Pop(); continue; }
-                    (int r, int s, (MazeWall.Kind, int, int) key) n = nbrs[rng.Next(nbrs.Count)];
-                    walls[n.key].gameObject.SetActive(false);
-                    vis[n.r - r0, n.s] = true;
-                    stack.Push((n.r, n.s));
-                }
-                foreach (MazeWall w in walls.Values)
-                    if (w.gameObject.activeSelf && !pattern.ContainsKey((w.WallKind, w.Ring, w.Sector)) && rng.NextDouble() < _loopChance) w.gameObject.SetActive(false);
+                foreach ((MazeWall.Kind kind, int ring, int sector) k in keys) walls[k] = MakeWall(container, k.kind, k.ring, k.sector);
+                foreach ((MazeWall.Kind, int, int) k in plan.Open) walls[k].gameObject.SetActive(false);
                 // 무늬 벽은 정한 단계에서 막히는 숨은 벽이 된다.
                 foreach (KeyValuePair<(MazeWall.Kind, int, int), int> p in pattern)
                 {
@@ -470,7 +447,7 @@ namespace EyeMaze
                 if (layerIndex > 0)
                 {
                     int rb = r0 - 1;
-                    int gs = rng.Next(sectorCount);
+                    int gs = plan.Gate;
                     // 정해 준 문 고리면 무작위 순서는 그대로 두고 문 칸만 정해 준 칸으로 둠
                     if (rb == keepGateRing) gs = keepGateSector;
                     for (int s = 0; s < sectorCount; s++)
@@ -490,7 +467,7 @@ namespace EyeMaze
                 // 동공과의 경계는 마지막 층 소속이다.
                 if (r1 == _rings - 1)
                 {
-                    int ps = rng.Next(sectorCount);
+                    int ps = plan.Pupil;
                     // 정해 준 문 고리면 동공 입구 칸도 정해 준 칸으로 둠
                     if (r1 == keepGateRing) ps = keepGateSector;
                     for (int s = 0; s < sectorCount; s++)
@@ -564,9 +541,10 @@ namespace EyeMaze
         /// <summary>
         /// 이 층에 들어가는 홍채 무늬 벽 자리와 막히는 단계를 정한다. 장 순서대로 벽을 더하되, 더하면 층 안 칸이 끊기는 벽은 빼고 warnings에 적는다.
         /// 장 i는 1 + i * 단계 수 / 장 수 단계에 막혀, 장이 단계 수로 고르게 나뉜다.
-        /// walls(층 안 벽), layerIndex, r0, r1(층의 첫, 끝 고리), _patternSheets, _complexityStages를 사용하며, 벽 자리별 막히는 단계를 반환한다.
+        /// walls(층 안 벽 자리), layerIndex, r0, r1(층의 첫, 끝 고리), _patternSheets, _complexityStages를 사용하며, 벽 자리별 막히는 단계를 반환한다.
         /// </summary>
-        private Dictionary<(MazeWall.Kind, int, int), int> PlanPattern(Dictionary<(MazeWall.Kind, int, int), MazeWall> walls, int layerIndex, int r0, int r1, List<string> warnings)
+        // 벽 오브젝트 대신 벽 자리 목록을 받도록 바꿈
+        private Dictionary<(MazeWall.Kind, int, int), int> PlanPattern(HashSet<(MazeWall.Kind, int, int)> walls, int layerIndex, int r0, int r1, List<string> warnings)
         {
             var pattern = new Dictionary<(MazeWall.Kind, int, int), int>();
             if (_complexityStages <= 0 || _patternSheets.Count == 0) return pattern;
@@ -584,7 +562,7 @@ namespace EyeMaze
                     if (k.ring < r0 || k.ring > r1) continue;
                     var key = (k.kind, k.ring, k.sector);
                     // 층 안에 없는 자리는 층 경계 원호뿐이다. 경계는 문 자리라 무늬로 쓰지 않는다.
-                    if (!walls.ContainsKey(key)) { dropped++; continue; }
+                    if (!walls.Contains(key)) { dropped++; continue; }
                     if (pattern.ContainsKey(key)) continue;
                     closed.Add(key);
                     if (!IsLayerConnected(r0, r1, closed)) { closed.Remove(key); dropped++; continue; }
@@ -633,6 +611,188 @@ namespace EyeMaze
             if (text == _lastPatternWarning) return;
             _lastPatternWarning = text;
             if (text.Length > 0) Debug.LogWarning($"[홍채 무늬] {text}", this);
+        }
+
+        // 층 구조를 미리 계획하고, 정해 둔 구조 씨앗 중에서 고르는 기능 추가
+
+        /// <summary>
+        /// 한 층의 구조 계획. 뚫린 벽 자리와 바깥 문 칸, 동공 입구 칸을 담는다. 문이 없는 쪽은 -1이다.
+        /// </summary>
+        private sealed class LayerPlan
+        {
+            public readonly HashSet<(MazeWall.Kind, int, int)> Open = new HashSet<(MazeWall.Kind, int, int)>();
+            public int Gate = -1;
+            public int Pupil = -1;
+        }
+
+        /// <summary>
+        /// 정해 둔 구조 씨앗 목록을 그 층에 쓰게 한다. 그 층을 새로 만들 때마다 목록 중 지금 설정에서도 순서를 지키는 것 하나로만 만든다.
+        /// layer(층 번호), seeds(층 구조 씨앗, 비우면 무작위), orderedCells(지켜야 할 파편 칸 순서), abyssGateAfter를 사용하며,
+        /// _pooledLayer, _layerSeedPool, 순서 칸 목록을 바꾼다. 순서 칸이 없거나 그 층 밖이면 무작위로 만든다.
+        /// </summary>
+        public void SetLayerSeedPool(int layer, IReadOnlyList<int> seeds, IReadOnlyList<Vector2Int> orderedCells, int abyssGateAfter)
+        {
+            _layerSeedPool.Clear();
+            _poolOrder.Clear();
+            _pooledLayer = -1;
+            _poolAbyssGateAfter = abyssGateAfter;
+            if (seeds == null || seeds.Count == 0) return;
+            int r0 = layer * _ringsPerLayer;
+            int r1 = Mathf.Min(_rings - 1, r0 + _ringsPerLayer - 1);
+            if (orderedCells == null || orderedCells.Any(c => c.x < r0 || c.x > r1))
+            {
+                Debug.LogWarning($"[미로] {layer}층 순서 파편을 그 층에서 찾지 못해 구조 씨앗을 쓰지 않고 무작위로 만든다.", this);
+                return;
+            }
+            _layerSeedPool.AddRange(seeds);
+            _poolOrder.AddRange(orderedCells);
+            _pooledLayer = layer;
+        }
+
+        /// <summary>
+        /// 층 구조 씨앗 firstSeed부터 tries개를 시험해, 입구에서 orderedCells 순서대로만 닿을 수 있는 구조를 모은다.
+        /// 숨은 벽은 모두 열린 것으로 보고 따진다. abyssGateAfter(0 이상)를 주면 그 번째 칸을 지나야 동공 입구에 닿는 구조만 고른다.
+        /// layer, orderedCells(고리, 칸), abyssGateAfter, firstSeed, tries와 지금 무늬 장 설정을 사용하며, 맞는 씨앗과 그 구조의 입구 칸 목록을 반환한다.
+        /// </summary>
+        public List<(int seed, int gate)> FindOrderedLayerSeeds(int layer, IReadOnlyList<Vector2Int> orderedCells, int abyssGateAfter, int firstSeed, int tries)
+        {
+            var found = new List<(int seed, int gate)>();
+            int r0 = layer * _ringsPerLayer;
+            int r1 = Mathf.Min(_rings - 1, r0 + _ringsPerLayer - 1);
+            // 바깥 문이 없는 층은 입구를 정할 수 없어 따지지 않는다.
+            if (r0 <= 0 || r0 > _rings - 1) return found;
+            List<(MazeWall.Kind, int, int)> keys = LayerWallKeys(r0, r1);
+            Dictionary<(MazeWall.Kind, int, int), int> pattern = PlanPattern(new HashSet<(MazeWall.Kind, int, int)>(keys), layer, r0, r1, new List<string>());
+            for (int i = 0; i < tries; i++)
+            {
+                LayerPlan plan = PlanLayer(firstSeed + i, r0, r1, keys, pattern);
+                if (KeepsVisitOrder(plan, r0, r1, pattern, orderedCells, abyssGateAfter)) found.Add((firstSeed + i, plan.Gate));
+            }
+            return found;
+        }
+
+        /// <summary>
+        /// 층 안 벽 자리를 만드는 순서대로 모은다. 고리마다 칸 사이 벽, 그 다음 안쪽 원호 벽 순이다.
+        /// r0, r1(층의 첫, 끝 고리)과 _sectors를 사용하며, 벽 자리 목록을 반환한다.
+        /// </summary>
+        private List<(MazeWall.Kind, int, int)> LayerWallKeys(int r0, int r1)
+        {
+            var keys = new List<(MazeWall.Kind, int, int)>();
+            for (int r = r0; r <= r1; r++)
+            {
+                for (int s = 0; s < _sectors; s++)
+                {
+                    keys.Add((MazeWall.Kind.Radial, r, s));
+                    if (r < r1) keys.Add((MazeWall.Kind.Arc, r, s));
+                }
+            }
+            return keys;
+        }
+
+        /// <summary>
+        /// 층 구조 씨앗으로 뚫을 벽 자리와 문 칸을 정한다. 무작위 깊이 우선 탐색으로 모든 칸을 잇고, 일부 벽을 더 뚫어 돌아가는 길을 만든다.
+        /// layerSeed, r0, r1, keys(벽 자리 목록), pattern(무늬 벽 자리), _loopChance를 사용하며, 층 구조 계획을 반환한다.
+        /// </summary>
+        private LayerPlan PlanLayer(int layerSeed, int r0, int r1, List<(MazeWall.Kind, int, int)> keys, Dictionary<(MazeWall.Kind, int, int), int> pattern)
+        {
+            var plan = new LayerPlan();
+            var rng = new System.Random(layerSeed);
+            bool[,] vis = new bool[r1 - r0 + 1, _sectors];
+            var stack = new Stack<(int r, int s)>();
+            var start = (r: r0, s: rng.Next(_sectors));
+            vis[start.r - r0, start.s] = true;
+            stack.Push(start);
+            var nbrs = new List<(int r, int s, (MazeWall.Kind, int, int) key)>();
+            while (stack.Count > 0)
+            {
+                (int r, int s) cur = stack.Peek();
+                CollectNeighbors(cur, r0, r1, nbrs);
+                // 무늬 벽 자리는 뚫지 않는다. 무늬는 층이 끊기지 않게 골라 두었으므로 모든 칸에 닿는다.
+                nbrs.RemoveAll(n => vis[n.r - r0, n.s] || pattern.ContainsKey(n.key));
+                if (nbrs.Count == 0) { stack.Pop(); continue; }
+                (int r, int s, (MazeWall.Kind, int, int) key) n = nbrs[rng.Next(nbrs.Count)];
+                plan.Open.Add(n.key);
+                vis[n.r - r0, n.s] = true;
+                stack.Push((n.r, n.s));
+            }
+            foreach ((MazeWall.Kind, int, int) k in keys)
+                if (!plan.Open.Contains(k) && !pattern.ContainsKey(k) && rng.NextDouble() < _loopChance) plan.Open.Add(k);
+            if (r0 > 0) plan.Gate = rng.Next(_sectors);
+            if (r1 == _rings - 1) plan.Pupil = rng.Next(_sectors);
+            return plan;
+        }
+
+        /// <summary>
+        /// 층을 만들 구조 씨앗을 고른다. 정해 둔 씨앗 목록이 있는 층이면 그중 하나를, 아니면 미로 씨앗에서 나온 값을 쓴다.
+        /// 지금 벽 설정과 파편 자리에서 순서를 지키는 구조만 고르고, 문을 같은 자리에 둬야 하면 그 자리에 문이 있는 구조만 고른다.
+        /// layerIndex, r0, r1, keys, pattern, keepGateRing, keepGateSector, _seed, 씨앗 목록, 순서 칸을 사용하며, 층 구조 씨앗을 반환한다.
+        /// </summary>
+        private int PickLayerSeed(int layerIndex, int r0, int r1, List<(MazeWall.Kind, int, int)> keys, Dictionary<(MazeWall.Kind, int, int), int> pattern, int keepGateRing, int keepGateSector)
+        {
+            int baseSeed = _seed * 31 + layerIndex * 7 + 1;
+            if (layerIndex != _pooledLayer || _layerSeedPool.Count == 0) return baseSeed;
+            bool fixGate = r0 > 0 && keepGateRing == r0 - 1;
+            bool fixPupil = r1 == _rings - 1 && keepGateRing == r1;
+            var candidates = new List<int>();
+            foreach (int seed in _layerSeedPool)
+            {
+                LayerPlan plan = PlanLayer(seed, r0, r1, keys, pattern);
+                // 씨앗을 고른 뒤 벽 설정이나 파편 자리가 바뀌었으면 순서가 깨진 씨앗은 쓰지 않는다.
+                if (!KeepsVisitOrder(plan, r0, r1, pattern, _poolOrder, _poolAbyssGateAfter)) continue;
+                if (fixGate && plan.Gate != keepGateSector) continue;
+                if (fixPupil && plan.Pupil != keepGateSector) continue;
+                candidates.Add(seed);
+            }
+            if (candidates.Count == 0)
+            {
+                Debug.LogWarning($"[미로] {layerIndex}층 구조 씨앗 중 지금 설정에서 순서를 지키고 문 자리가 맞는 구조가 없어 무작위로 만든다. 편집기 메뉴로 구조를 다시 고른다.", this);
+                return baseSeed;
+            }
+            return candidates[((baseSeed % candidates.Count) + candidates.Count) % candidates.Count];
+        }
+
+        /// <summary>
+        /// 구조 계획에서 입구부터 orderedCells 순서대로만 닿을 수 있는지 판단한다. 각 칸을 막았을 때 그 뒤 칸들에 닿지 못해야 한다.
+        /// plan, r0, r1, pattern(열린 것으로 보는 숨은 벽 자리), orderedCells, abyssGateAfter를 사용하며, 순서가 지켜지면 true를 반환한다.
+        /// </summary>
+        private bool KeepsVisitOrder(LayerPlan plan, int r0, int r1, Dictionary<(MazeWall.Kind, int, int), int> pattern, IReadOnlyList<Vector2Int> orderedCells, int abyssGateAfter)
+        {
+            var entrance = (r: r0, s: plan.Gate);
+            for (int i = 0; i < orderedCells.Count; i++)
+            {
+                var blocked = (r: orderedCells[i].x, s: orderedCells[i].y);
+                bool[,] reach = ReachInLayer(plan, r0, r1, pattern, entrance, blocked);
+                for (int j = i + 1; j < orderedCells.Count; j++)
+                    if (reach[orderedCells[j].x - r0, orderedCells[j].y]) return false;
+                if (i == abyssGateAfter && plan.Pupil >= 0 && reach[r1 - r0, plan.Pupil]) return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// 층 안에서 from 칸부터 blocked 칸을 지나지 않고 닿는 칸을 찾는다. 뚫린 벽과 숨은 벽 자리는 지날 수 있다.
+        /// plan, r0, r1, pattern, from, blocked를 사용하며, 칸마다 닿는지를 담은 표를 반환한다.
+        /// </summary>
+        private bool[,] ReachInLayer(LayerPlan plan, int r0, int r1, Dictionary<(MazeWall.Kind, int, int), int> pattern, (int r, int s) from, (int r, int s) blocked)
+        {
+            bool[,] seen = new bool[r1 - r0 + 1, _sectors];
+            if (from == blocked) return seen;
+            var queue = new Queue<(int r, int s)>();
+            var nbrs = new List<(int r, int s, (MazeWall.Kind, int, int) key)>();
+            seen[from.r - r0, from.s] = true;
+            queue.Enqueue(from);
+            while (queue.Count > 0)
+            {
+                CollectNeighbors(queue.Dequeue(), r0, r1, nbrs);
+                foreach ((int r, int s, (MazeWall.Kind, int, int) key) n in nbrs)
+                {
+                    if (seen[n.r - r0, n.s] || (n.r, n.s) == blocked) continue;
+                    if (!plan.Open.Contains(n.key) && !pattern.ContainsKey(n.key)) continue;
+                    seen[n.r - r0, n.s] = true;
+                    queue.Enqueue((n.r, n.s));
+                }
+            }
+            return seen;
         }
 
         /// <summary>

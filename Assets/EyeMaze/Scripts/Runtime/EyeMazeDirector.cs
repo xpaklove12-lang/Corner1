@@ -715,6 +715,8 @@ namespace EyeMaze
             // 손님의 홍채 무늬 장과, 그 장을 나눠 막을 단계 수(파편 수)를 미로에 알린다.
             _maze.SetPatternSheets(c.IrisPattern);
             _maze.ComplexityStages = c.Fragments().Count;
+            // 손님이 정해 둔 마지막 층 구조 씨앗을 미로에 알림
+            _maze.SetLayerSeedPool(_maze.LayerCount - 1, c.LastLayerSeeds, c.LastLayerCells(_maze), c.AbyssGateAfterIndex);
             if (generate) _maze.Generate(c.MazeSeed);
         }
 
