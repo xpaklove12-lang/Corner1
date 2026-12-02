@@ -24384,13 +24384,20 @@ MonoBehaviour:
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}
-  _returnToStartChoice: 1
+  _returnToStartChoice: 0
   _fragmentGroups: []
   _mazeSeed: 7
   _gateFlags:
   - nav_gate_1
   - nav_gate_2
   - nav_gate_3
+  _doubtFlag: 
+  _irisPattern: []
+  _startInGaze: 0
+  _showGazeStart: 0
+  _lastLayerOrder: []
+  _abyssGateAfter: 
+  _lastLayerSeeds: 
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
