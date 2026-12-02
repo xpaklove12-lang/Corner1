@@ -21,6 +21,9 @@ namespace EyeMaze
         /// <summary>back 칸에 이 값을 쓰면 그 장면에선 뒤로가기를 붙이지 않는다</summary>
         public const string NoBack = "-";
 
+        /// <summary>back 칸에 이 값을 쓰면 그 장면에선 뒤로가기도, 처음 이야기로 돌아가는 공통 선택지도 붙이지 않는다</summary>
+        public const string NoExit = "none";
+
         /// <summary>goto 칸에 이 값을 쓰면 그 선택지의 반응 뒤에 미로 스테이지를 시작한다</summary>
         public const string MazeGoto = "@maze";
 

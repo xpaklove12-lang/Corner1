@@ -515,7 +515,8 @@ namespace EyeMaze
                 // CSV 장면 기준으로 판단하고 뒤로가기가 4번 칸을 차지하면 숨긴다.
                 DialogueScript.Node node = CurrentNode;
                 // 뒤로가기가 있는 장면에는 공통 선택지를 만들지 않음
-                return !_mazeStage && _mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack;
+                // 빠져나가는 선택지를 막은 장면에도 만들지 않는다.
+                return !_mazeStage && _mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack && node.BackLabel != DialogueScript.NoExit;
             }
         }
 
@@ -653,7 +654,7 @@ namespace EyeMaze
             {
                 // 미로 스테이지의 대화에는 뒤로가기 대신 미로로 돌아가는 공통 선택지가 붙는다.
                 DialogueScript.Node n = CurrentNode;
-                return !_mazeStage && n != null && n != Script.Root && n.BackLabel != DialogueScript.NoBack;
+                return !_mazeStage && n != null && n != Script.Root && n.BackLabel != DialogueScript.NoBack && n.BackLabel != DialogueScript.NoExit;
             }
         }
 
