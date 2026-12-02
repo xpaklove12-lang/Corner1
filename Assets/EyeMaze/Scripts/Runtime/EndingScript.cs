@@ -6,11 +6,11 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=ending 행, 곧 한 사람의 엔딩과 문구를 읽은 결과.
-    /// 열: id, situation, after, text, memo. section 열이 없는 옛 형식 파일은 line 열을 대사로 읽는다.
-    /// - 엔딩: 줄 하나가 엔딩 대사 한 줄. 같은 id끼리 한 엔딩이고, situation/after는 그 엔딩의 첫 줄에 쓴다.
-    /// - 사람별 문구: id를 @intro(눈 속에 들어왔을 때), @idle(기다릴 때 상황), @abyss(심연에 들어왔을 때), @greet(처음 마주 앉자마자 상대가 먼저 하는 말)로 쓰고 line에 글을 적는다.
-    ///   같은 id를 여러 줄 쓰면 줄바꿈으로 이어진다. 아래 설명의 line은 통합 회차 CSV의 text 열이다.
+    /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 ending 줄(엔딩)과 line 줄(사람별 문구)을 읽은 결과.
+    /// - 엔딩(section=ending): 열 id, text, situation, after. 줄 하나가 엔딩 대사 한 줄이고, 같은 id끼리 한 엔딩이다. situation/after는 그 엔딩의 첫 줄에 쓴다.
+    /// - 사람별 문구(section=line): id를 @wake(기상 독백), @call(호출 단말을 누를 때 서술), @greet(처음 마주 앉자마자 나오는 말), @idle(기다릴 때 상황),
+    ///   @intro(눈 속에 들어왔을 때), @gaze(미로를 처음 들여다볼 때 상대의 첫마디), @abyss(심연에 들어왔을 때)로 쓰고 text에 글을 적는다.
+    ///   같은 id를 여러 줄 쓰면 줄바꿈으로 이어진다.
     /// - 엔딩 판정 기준: truth 첫 줄의 truth_trust(정수)와 key_flag(열쇠 파편 Flag ID, 비우면 파편 조건 없음),
     ///   leave 첫 줄의 leave_trust(정수)와 burden_limit(0 초과 1 이하 실수).
     /// </summary>
@@ -23,6 +23,8 @@ namespace EyeMaze
         public const string Greet = "@greet";
         // 미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디 id 추가
         public const string Gaze = "@gaze";
+        public const string Wake = "@wake";
+        public const string Call = "@call";
         public const string TRUTH = "truth";
         public const string HALF = "half";
         public const string LEAVE = "leave";
@@ -84,21 +86,23 @@ namespace EyeMaze
             var byId = new Dictionary<string, EndingDef>();
             var firstRow = new Dictionary<string, int>();
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
-            string lineColumn = all.Count > 0 && all[0].Has(Csv.SECTION) ? "text" : "line";
-            foreach (Csv.Row r in Csv.Section(all, Csv.SECTION_ENDING))
+            foreach (Csv.Row r in all)
             {
+                string section = r[Csv.SECTION].ToLowerInvariant();
+                bool isLine = section == Csv.SECTION_LINE;
+                if (!isLine && section != Csv.SECTION_ENDING) continue;
                 string id = r["id"];
                 if (id.Length == 0) { s.Errors.Add($"{r.Line}행 id 칸이 비어 있다."); continue; }
-                string line = r[lineColumn].Replace("\\n", "\n");
+                string line = r["text"].Replace("\\n", "\n");
 
-                if (id.StartsWith("@"))
+                if (isLine)
                 {
-                    // 미로를 처음 들여다볼 때 상대의 첫마디 id(@gaze)도 받음
-                    if (id != Intro && id != Idle && id != Abyss && id != Greet && id != Gaze) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss}, {Greet}, {Gaze} 중 하나).");
+                    if (!IsTextId(id)) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 문구 id다 ({Wake}, {Call}, {Greet}, {Idle}, {Intro}, {Gaze}, {Abyss} 중 하나).");
                     if (line.Length == 0) continue;
                     s._texts[id] = s._texts.TryGetValue(id, out string prev) ? prev + "\n" + line : line;
                     continue;
                 }
+                if (id.StartsWith("@")) { s.Errors.Add($"{r.Line}행 '{id}' 문구는 ending이 아니라 line 줄에 쓴다."); continue; }
 
                 if (!byId.TryGetValue(id, out EndingDef e))
                 {
@@ -119,6 +123,12 @@ namespace EyeMaze
             }
             return s;
         }
+
+        /// <summary>
+        /// line 줄에 쓸 수 있는 사람별 문구 id인지 본다.
+        /// id를 사용하며, 정해진 문구 id면 true를 반환한다.
+        /// </summary>
+        private static bool IsTextId(string id) => id == Wake || id == Call || id == Greet || id == Idle || id == Intro || id == Gaze || id == Abyss;
 
         /// <summary>
         /// 줄에 판정 기준 칸(truth_trust, key_flag, leave_trust, burden_limit) 중 하나라도 적혀 있는지 본다.

@@ -5151,16 +5151,8 @@ MonoBehaviour:
   _playOnStart: 1
   _previewInEditor: 0
   _useScriptLines: 0
-  _lines:
-  - "\u2026\uCC28\uAC11\uB2E4."
-  - "\uBB34\uAC70\uC6B4 \uB208\uAEBC\uD480\uC744 \uACA8\uC6B0 \uB4E4\uC5B4 \uC62C\uB9B0\uB2E4. \uCEA1\uC290 \uB69C\uAED1\uC774 \uC5F4\uB824 \uC788\uB2E4."
-  - "\uB0AF\uC775\uC740 \uCC9C\uC7A5. \uB0B4 \uBC29\uC774\uB2E4."
-  - "\uB3C4\uCC29\uD55C \uAC78\uAE4C?"
-  - "\uCEA1\uC290 \uD328\uB110\uC5D0 \uB72C \uB3C4\uCC29 \uC608\uC815\uC77C\uC740 \uC544\uC9C1 \uD55C\uCC38 \uB0A8\uC544 \uC788\uB2E4."
-  - "\uB3C4\uCC29\uD55C \uAC8C \uC544\uB2C8\uB2E4. \uB098\uB9CC \uAE6C \uAC83\uC774\uB2E4."
-  - "\uCC45\uC0C1 \uC704\uC758 \uC0C1\uB2F4 \uC77C\uC9C0\uAC00 \uC7A0\uB4E4\uAE30 \uC804 \uADF8\uB300\uB85C \uB36E\uC5EC \uC788\uB2E4."
-  - "\uADF8 \uC606\uC5D0 \uAD00\uB9AC\uC790 \uD638\uCD9C \uB2E8\uB9D0\uC774 \uC788\uB2E4."
-  - "\uAD00\uB9AC\uC790\uB77C\uBA74 \uBB34\uC2A8 \uC77C\uC778\uC9C0 \uC54C\uACE0 \uC788\uC744 \uAC83\uC774\uB2E4."
+  _lines: []
+  _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}
   _group: {fileID: 246657571}
   _text: {fileID: 915767485}
   _nextMark: {fileID: 2135749116}
@@ -49015,8 +49007,8 @@ MonoBehaviour:
   _radius: 0.3
   _blocks: 0
   _guest: {fileID: 2118138529}
-  _callLine: "(\uD638\uCD9C \uB2E8\uB9D0\uC744 \uB204\uB978\uB2E4. \uC9E7\uC740 \uC2E0\uD638\uC74C\uC774
-    \uBCF5\uB3C4 \uB05D\uAE4C\uC9C0 \uD37C\uC838 \uB098\uAC04\uB2E4.)"
+  _callLine: 
+  _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}
   _hologram: {fileID: 7730000003}
 --- !u!1 &7700000240
 GameObject:

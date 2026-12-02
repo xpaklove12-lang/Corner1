@@ -18,8 +18,13 @@ namespace EyeMaze
         /// <summary>인물·회차 CSV에서 Talk를 말하는 FieldNPC 또는 상담 인물을 나누는 열</summary>
         public const string ACTOR = "actor";
         public const string SECTION_TALK = "talk";
-        public const string SECTION_DIALOGUE = "dialogue";
+        public const string SECTION_LINE = "line";
+        public const string SECTION_SCENE = "scene";
+        public const string SECTION_CHOICE = "choice";
+        public const string SECTION_REPLY = "reply";
         public const string SECTION_ENDING = "ending";
+        /// <summary>옛 형식에서 장면과 선택지를 한 줄에 적던 section. 지금은 읽지 않고 오류로 알린다.</summary>
+        public const string SECTION_OLD_DIALOGUE = "dialogue";
 
         /// <summary>
         /// 줄 목록에서 한 단계(section)의 줄만 고른다. section 열이 없는 옛 형식이면 모든 줄을 그대로 쓴다.

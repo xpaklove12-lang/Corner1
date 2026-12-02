@@ -6,11 +6,10 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=dialogue 행을 읽은 결과.
-    /// 줄 하나가 선택지 하나이고, 같은 id 값을 가진 줄들이 한 장면이 된다. 첫 장면이 시작 장면이다.
-    /// 열: id, situation, text, response, need, set, dilation, goto, ending, back, rest, ending_need, emotion, trigger, speaker (그 밖의 열은 이 단계에서 무시).
-    /// trigger가 있는 장면은 미로 스테이지에서 그 계기가 생길 때 들어온다. 선택지가 없는 trigger 장면은 situation을 한마디로 보여 준다.
-    /// section 열이 없는 옛 형식 파일은 node 열을 장면 id로 읽는다.
+    /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 scene, choice, reply 줄을 읽은 결과.
+    /// scene 줄이 장면 하나를 열고 text 칸이 그 장면의 상황 글이다. 그 아래 choice 줄이 선택지 하나, choice 바로 아래 reply 줄이 그 선택지의 반응 한 줄이다.
+    /// scene 열: id, text, back, trigger, speaker. choice 열: id(비우거나 장면 id), text, need, set, dilation, goto, ending, ending_need, emotion. reply 열: text.
+    /// 첫 장면 중 trigger가 없는 장면이 시작 장면이다. trigger가 있는 장면은 미로 스테이지에서 그 계기가 생길 때 들어오고, 선택지가 없으면 상황 글을 한마디로 보여 준다.
     /// 자세한 규칙은 Data/README.md에 있다.
     /// </summary>
     public class DialogueScript
@@ -132,51 +131,40 @@ namespace EyeMaze
         {
             var s = new DialogueScript { Name = asset != null ? asset.name : "" };
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
-            string idColumn = Csv.IdColumn(all, "node");
-            List<Csv.Row> rows = Csv.Section(all, Csv.SECTION_DIALOGUE);
-            if (all.Count > 0 && !all[0].Has(idColumn)) s.Errors.Add($"머리글에 {idColumn} 열이 없다.");
+            if (all.Count > 0 && !all[0].Has(Csv.SECTION)) s.Errors.Add($"머리글에 {Csv.SECTION} 열이 없다.");
 
-            foreach (Csv.Row r in rows)
+            Node node = null;
+            Choice choice = null;
+            foreach (Csv.Row r in all)
             {
-                string id = r[idColumn];
-                if (id.Length == 0) { s.Errors.Add($"{r.Line}행 {idColumn} 칸이 비어 있다."); continue; }
-                if (!s._byId.TryGetValue(id, out Node node))
+                string section = r[Csv.SECTION].ToLowerInvariant();
+                if (section == Csv.SECTION_SCENE)
                 {
-                    node = new Node { Id = id, Line = r.Line };
-                    s._byId[id] = node;
-                    s._nodes.Add(node);
+                    node = ReadScene(s, r);
+                    choice = null;
                 }
-                if (r["situation"].Length > 0)
+                else if (section == Csv.SECTION_CHOICE)
                 {
-                    if (!string.IsNullOrEmpty(node.Situation)) s.Errors.Add($"{r.Line}행 '{id}' 장면의 situation이 이미 {node.Line}행에 있다.");
-                    else node.Situation = Text(r["situation"]);
+                    choice = ReadChoice(s, r, node);
                 }
-                if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
-                if (r["trigger"].Length > 0) node.Trigger = r["trigger"];
-                if (r["speaker"].Length > 0) node.Speaker = r["speaker"];
-                if (r["text"].Length == 0) continue;
-
-                node.Choices.Add(new Choice
+                else if (section == Csv.SECTION_REPLY)
                 {
-                    Text = Text(r["text"]),
-                    Response = Text(r["response"]),
-                    Need = r.List("need"),
-                    Set = r.List("set"),
-                    Dilation = r.Float("dilation", s.Errors),
-                    Goto = r["goto"],
-                    Ending = r["ending"],
-                    EndingNeed = r.List("ending_need"),
-                    // emotion 칸을 감정으로 읽는다
-                    Emotion = ReadEmotion(r, s.Errors),
-                    Line = r.Line,
-                });
+                    AddReply(s, r, choice);
+                }
+                else
+                {
+                    if (section == Csv.SECTION_OLD_DIALOGUE) s.Errors.Add($"{r.Line}행 dialogue 줄은 옛 형식이다. scene, choice, reply 줄로 나눠 쓴다.");
+                    // 다른 종류의 줄이 끼면 위의 장면과 선택지는 거기서 끝난다.
+                    node = null;
+                    choice = null;
+                }
             }
 
             foreach (Node n in s._nodes)
             {
                 // 선택지 없는 장면은 trigger가 있을 때만 한마디로 쓴다.
                 if (n.Choices.Count == 0 && n.Trigger.Length == 0) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
-                if (n.IsBark && n.Trigger.Length > 0 && string.IsNullOrEmpty(n.Situation)) s.Errors.Add($"{n.Line}행 '{n.Id}' 한마디 장면에 situation이 없다.");
+                if (n.IsBark && n.Trigger.Length > 0 && string.IsNullOrEmpty(n.Situation)) s.Errors.Add($"{n.Line}행 '{n.Id}' 한마디 장면의 scene 줄에 상황 글(text)이 없다.");
                 if (n.Choices.Count > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 3개까지 넣을 수 있다.");
                 foreach (Choice c in n.Choices)
                 {
@@ -187,6 +175,69 @@ namespace EyeMaze
                 }
             }
             return s;
+        }
+
+        /// <summary>
+        /// scene 줄을 읽어 새 장면을 연다.
+        /// s와 r(id, text, back, trigger, speaker 칸)을 사용하며, 만든 장면을 s에 더해 반환하고 문제가 있으면 null을 반환한다.
+        /// </summary>
+        private static Node ReadScene(DialogueScript s, Csv.Row r)
+        {
+            string id = r["id"];
+            if (id.Length == 0) { s.Errors.Add($"{r.Line}행 scene 줄의 id 칸이 비어 있다."); return null; }
+            if (s._byId.TryGetValue(id, out Node old)) { s.Errors.Add($"{r.Line}행 '{id}' 장면이 이미 {old.Line}행에 있다."); return null; }
+
+            var node = new Node
+            {
+                Id = id,
+                Situation = Text(r["text"]),
+                Trigger = r["trigger"],
+                Speaker = r["speaker"],
+                Line = r.Line,
+            };
+            if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
+            s._byId[id] = node;
+            s._nodes.Add(node);
+            return node;
+        }
+
+        /// <summary>
+        /// choice 줄을 읽어 바로 위 장면에 선택지를 더한다.
+        /// s, r(id, text, need, set, dilation, goto, ending, ending_need, emotion 칸), node를 사용하며, 만든 선택지를 반환하고 문제가 있으면 null을 반환한다.
+        /// </summary>
+        private static Choice ReadChoice(DialogueScript s, Csv.Row r, Node node)
+        {
+            if (node == null) { s.Errors.Add($"{r.Line}행 choice 줄 위에 scene 줄이 없다."); return null; }
+            if (r["id"].Length > 0 && r["id"] != node.Id) { s.Errors.Add($"{r.Line}행 choice 줄의 id '{r["id"]}'가 위 장면 '{node.Id}'와 다르다."); return null; }
+            if (r["text"].Length == 0) { s.Errors.Add($"{r.Line}행 choice 줄의 text 칸이 비어 있다."); return null; }
+
+            var choice = new Choice
+            {
+                Text = Text(r["text"]),
+                Response = "",
+                Need = r.List("need"),
+                Set = r.List("set"),
+                Dilation = r.Float("dilation", s.Errors),
+                Goto = r["goto"],
+                Ending = r["ending"],
+                EndingNeed = r.List("ending_need"),
+                Emotion = ReadEmotion(r, s.Errors),
+                Line = r.Line,
+            };
+            node.Choices.Add(choice);
+            return choice;
+        }
+
+        /// <summary>
+        /// reply 줄의 글을 바로 위 선택지의 반응 끝에 한 줄로 붙인다.
+        /// s, r(text 칸), choice를 사용하며, choice.Response를 바꾸고 문제가 있으면 s.Errors에 남긴다.
+        /// </summary>
+        private static void AddReply(DialogueScript s, Csv.Row r, Choice choice)
+        {
+            if (choice == null) { s.Errors.Add($"{r.Line}행 reply 줄 위에 choice 줄이 없다."); return; }
+            string line = Text(r["text"]);
+            if (line.Length == 0) { s.Errors.Add($"{r.Line}행 reply 줄의 text 칸이 비어 있다."); return; }
+            choice.Response = choice.Response.Length == 0 ? line : choice.Response + "\n" + line;
         }
 
         /// <summary>

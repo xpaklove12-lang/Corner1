@@ -32,6 +32,8 @@ namespace EyeMaze
         [Tooltip("켜면 lines 대신 이 스크립트의 DefaultLines() 대사를 쓴다. 끄면 인스펙터의 lines를 쓴다")]
         [SerializeField, FormerlySerializedAs("useScriptLines")] private bool _useScriptLines = true;
         [SerializeField, FormerlySerializedAs("lines"), TextArea(1, 3)] private List<string> _lines = DefaultLines();
+        [Tooltip("지정하면 Play 때 이 대사 파일의 @wake 줄을 독백으로 쓰고, lines와 useScriptLines는 무시한다")]
+        [SerializeField] private TextAsset _dialogueCsv;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("group")] private CanvasGroup _group;
@@ -64,6 +66,7 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             _current = this;
             SyncLines();
+            UseDialogueLines();
             if (_playOnStart && _lines != null && _lines.Count > 0) Begin();
             else Hide();
         }
@@ -179,6 +182,17 @@ namespace EyeMaze
 #if UNITY_EDITOR
             if (!Application.isPlaying) UnityEditor.EditorUtility.SetDirty(this);
 #endif
+        }
+
+        /// <summary>
+        /// 대사 파일이 연결돼 있으면 그 파일의 @wake 줄을 독백으로 쓴다. Play 중에만 부르므로 씬에 저장된 lines는 바뀌지 않는다.
+        /// _dialogueCsv를 사용하며, @wake 글이 있으면 _lines를 그 줄들로 바꾼다.
+        /// </summary>
+        private void UseDialogueLines()
+        {
+            if (_dialogueCsv == null) return;
+            string wake = EndingScript.Get(_dialogueCsv).Text(EndingScript.Wake);
+            _lines = string.IsNullOrEmpty(wake) ? new List<string>() : new List<string>(wake.Split('\n'));
         }
 
         /// <summary>
