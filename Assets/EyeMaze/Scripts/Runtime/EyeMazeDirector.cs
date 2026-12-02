@@ -588,6 +588,11 @@ namespace EyeMaze
         public bool SituationInDialogue { get; set; }
 
         /// <summary>
+        /// 왼쪽 아래 손님 얼굴 칸을 숨길지. 책상 화면이 있는 씬에서 미로에 들어가기 전까지 GameFlow가 켠다.
+        /// </summary>
+        public bool ClientFaceHidden { get; set; }
+
+        /// <summary>
         /// 엔딩 뒤 대사(after)를 엔딩 대사의 마지막 줄로 대화 칸에 띄울지. 책상 화면을 쓰는 씬에서 GameFlow가 켠다.
         /// </summary>
         public bool AfterLineInEnding { get; set; }

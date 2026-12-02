@@ -45,7 +45,7 @@ namespace EyeMaze
         [Header("내담자 얼굴")]
         [Tooltip("지금 상담 중인 내담자의 초상화를 보여 주는 Image. 초상화가 없으면 숨긴다")]
         [SerializeField] private Image _clientFace;
-        [Tooltip("초상화를 담은 얼굴 칸 전체. 책상 화면의 시작 대화에서는 손님이 눈앞에 있으므로 숨긴다")]
+        [Tooltip("초상화를 담은 얼굴 칸 전체. 책상 화면에서는 손님이 눈앞에 있으므로 미로에 들어가기 전까지 숨긴다")]
         [SerializeField] private GameObject _clientFacePanel;
 
         [Header("선택지")]
@@ -412,8 +412,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다. 책상 화면의 시작 대화 중에는 얼굴 칸을 통째로 숨긴다.
-        /// d의 상담 케이스와 그 내담자, d.SituationInDialogue를 사용하며, _clientFace의 그림과 표시 상태, _clientFacePanel의 활성 상태를 바꾼다.
+        /// 지금 상담 중인 내담자의 초상화를 얼굴 칸에 넣고, 초상화가 없으면 숨긴다. 책상 화면에서 미로에 들어가기 전에는 얼굴 칸을 통째로 숨긴다.
+        /// d의 상담 케이스와 그 내담자, d.ClientFaceHidden을 사용하며, _clientFace의 그림과 표시 상태, _clientFacePanel의 활성 상태를 바꾼다.
         /// </summary>
         private void UpdateClientFace(EyeMazeDirector d)
         {
@@ -422,7 +422,7 @@ namespace EyeMaze
             if (_clientFace.sprite != face) _clientFace.sprite = face;
             bool show = face != null;
             if (_clientFace.enabled != show) _clientFace.enabled = show;
-            bool panel = !d.SituationInDialogue;
+            bool panel = !d.ClientFaceHidden;
             if (_clientFacePanel.activeSelf != panel) _clientFacePanel.SetActive(panel);
         }
 

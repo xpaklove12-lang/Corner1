@@ -1,4 +1,4 @@
-# [완료] 눈으로 파고드는 동안 얼굴 칸 숨기기
+# [완료] 책상 화면에서 손님 얼굴 칸 숨기기
 
 대상: DLG-38 · 영역: [대화](../../specs/dialogue.md)
 
@@ -6,34 +6,42 @@
 
 ## 무엇을 만드나
 
-### 파고드는 동안의 화면 (DLG-38)
+### 책상 화면의 얼굴 칸 (DLG-38)
 
-책상 화면에서 거짓말 순간에 Space를 눌러 손님의 눈으로 파고드는 동안, 왼쪽 아래 손님 얼굴 칸이 나타나지 않는다.
+책상 화면에서는 손님이 눈앞에 있으므로, 미로에 들어가기 전까지 왼쪽 아래 손님 얼굴 칸이 나타나지 않는다.
 
-- 손님이 눈앞에 있는 책상 화면과 똑같이 얼굴 칸을 숨긴 채로 파고든다.
+- 호출한 손님이 걸어 들어와 의자에 앉는 순간에도 얼굴 칸이 잠깐 보이지 않는다.
+- 거짓말 순간에 Space를 눌러 눈으로 파고드는 동안에도 얼굴 칸이 보이지 않는다.
 - 파고들기가 끝나고 미로가 시작되면 지금처럼 얼굴 칸이 보인다.
 
 ## 확인 방법
 
-- 책상 화면 씬에서 거짓말 순간에 Space를 누르면, 줌인하는 동안 왼쪽 아래에 초상화가 보이지 않는다.
+- 책상 화면 씬에서 관리자를 호출하고, 의자에 앉는 순간 왼쪽 아래에 초상화가 깜빡이지 않는다.
+- 거짓말 순간에 Space를 누르면 줌인하는 동안 왼쪽 아래에 초상화가 보이지 않는다.
 - 미로에 들어간 뒤에는 왼쪽 아래 초상화가 보인다.
 
 ## 범위 밖
 
-- 필드에서 들어가는 만남 화면의 얼굴 칸은 그대로 둔다.
+- 책상 화면이 없는 씬(필드에서 들어가는 만남 화면)의 얼굴 칸은 그대로 둔다.
 
 ## 어떻게 만드나
 
-얼굴 칸은 디렉터의 `SituationInDialogue`가 꺼져 있을 때 켜진다. GameFlow가 이 값을 `DeskTalk`으로 넣는데, `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이라 `BeginDive`가 상태를 `Dive`로 바꾸는 순간 꺼졌다.
-`GameFlow.Update`에서 `Dive` 상태도 책상 대화로 쳐서 `SituationInDialogue`를 켜 둔다. 같은 값을 쓰는 말 줄 표시와 가운데 상황 창 숨김도 파고드는 동안 책상 대화 그대로 유지된다. 손님 그림 어둡게 하기는 `DeskTalk`을 따로 써서 바뀌지 않는다.
+얼굴 칸은 디렉터의 `SituationInDialogue`가 꺼져 있을 때 켜졌다. GameFlow가 이 값을 `DeskTalk`으로 넣는데, `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이다. 그래서 두 곳에서 얼굴 칸이 새어 보였다.
+
+- 손님이 앉는 프레임: `GameFlow.Update`가 값을 먼저 넣은 뒤 같은 프레임에 상태를 `Encounter`로 바꿔, 만남 UI는 보이는데 값은 다음 프레임에야 켜진다.
+- 파고드는 동안: `BeginDive`가 상태를 `Dive`로 바꾸면 `DeskTalk`이 꺼진다.
+
+디렉터에 얼굴 칸 전용 값 `ClientFaceHidden`을 두고, GameFlow가 매 프레임 "책상 화면이 있고 미로 스테이지가 아님"으로 넣는다. 흐름 상태와 상관없이 필드에서 걸어 들어오는 동안에도 미리 켜져 있어 프레임 순서에 영향을 받지 않는다. `EyeMazeUI.UpdateClientFace`는 이 값으로 얼굴 칸을 숨긴다.
+`SituationInDialogue`를 `Dive`까지 넓히는 방법은 상황 글과 말 줄 표시까지 바꾸고 앉는 프레임은 못 막아서 버렸다. `EnterEncounterNow`에서 값을 바로 넣는 방법은 스크립트 실행 순서에 따라 한 프레임이 샐 수 있어 버렸다.
 
 ## 할 일
 
-- [x] `GameFlow.Update`에서 `Dive` 상태도 `SituationInDialogue`를 켜게 한다.
+- [x] 디렉터에 `ClientFaceHidden`을 두고 `GameFlow.Update`에서 넣는다.
+- [x] `EyeMazeUI.UpdateClientFace`가 이 값으로 얼굴 칸을 숨기게 한다.
 - [x] 영역 스펙 DLG-38 기능과 주의에 반영한다.
 
 ## 결과
 
-- DLG-38: `GameFlow.Update`의 `SituationInDialogue` 대입에 `Dive` 상태를 더했다.
-- 확인한 것: 코드 경로 검토(`BeginDive` → 상태 `Dive` → `DeskTalk` 거짓 → 얼굴 칸 켜짐이 원인).
+- DLG-38: `EyeMazeDirector.ClientFaceHidden` 추가, `GameFlow.Update`에서 설정, `EyeMazeUI.UpdateClientFace`에서 사용.
+- 확인한 것: 코드 경로 검토. FacilityCall 씬에서 얼굴 칸이 `만남 UI` 그룹 아래에 있어 Field 상태에서는 안 보이고, 상태가 바뀌는 프레임에 새는 것을 확인했다.
 - 확인하지 못한 것: Unity 컴파일과 Play에서의 확인. 에디터에서 위 확인 방법대로 봐야 한다.
