@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -40,6 +41,15 @@ namespace EyeMaze
         [Tooltip("켜면 만남에 들어가자마자 시작 대화 없이 눈을 들여다본다. 끄면 손님의 첫마디(@greet)와 시작 대화부터 한다")]
         [SerializeField] private bool _startInGaze = true;
 
+        // 이 상담에서만 쓰는 마지막 층 순서 설정 추가
+        [Header("마지막 층 순서")]
+        [Tooltip("마지막 층에서 입구부터 이 순서대로만 닿을 수 있게 할 파편 플래그. 비우면 마지막 층도 무작위로 만든다")]
+        [SerializeField] private string[] _lastLayerOrder = new string[0];
+        [Tooltip("이 파편을 지나야 빨간 문(동공 입구)에 닿게 한다. 비우면 빨간 문 자리는 따지지 않는다")]
+        [SerializeField] private string _abyssGateAfter = "";
+        [Tooltip("순서를 지키는 마지막 층 구조 씨앗. 마지막 층을 만들 때마다 이 중 하나가 나온다. 편집기 메뉴 EyeMaze > 마지막 층 순서 구조 고르기로 채우며, 미로 생성 설정·홍채 무늬·파편 자리를 바꾸면 다시 고른다")]
+        [SerializeField] private int[] _lastLayerSeeds = new int[0];
+
         // 시작 감정과 감정별 눈 표현 추가
         [Header("감정")]
         [Tooltip("상담 시작 때의 감정")]
@@ -81,12 +91,20 @@ namespace EyeMaze
         public string DoubtFlag => _doubtFlag;
         public List<IrisPatternSheet> IrisPattern => _irisPattern;
         public bool StartInGaze => _startInGaze;
+        public string[] LastLayerOrder => _lastLayerOrder;
+        public string AbyssGateAfter => _abyssGateAfter;
+        // 빨간 문 앞 파편이 비었으면 -1, 순서 목록에 없는 이름이면 -2를 낸다.
+        public int AbyssGateAfterIndex => string.IsNullOrEmpty(_abyssGateAfter) ? -1 : Array.IndexOf(_lastLayerOrder, _abyssGateAfter) is int i && i >= 0 ? i : -2;
+        // 순서 목록을 비우면 남은 씨앗이 있어도 마지막 층을 무작위로 만든다.
+        public int[] LastLayerSeeds => _lastLayerOrder.Length > 0 ? _lastLayerSeeds : new int[0];
         public ClientEmotion StartEmotion => _startEmotion;
         public string IntroMessage => EndingData?.Text(EndingScript.Intro) ?? _introMessage;
         public string IdleSituation => EndingData?.Text(EndingScript.Idle) ?? _idleSituation;
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;
         /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며 없으면 null이다.</summary>
         public string GreetLines => EndingData?.Text(EndingScript.Greet);
+        /// <summary>미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디. 회차 CSV의 @gaze이며 없으면 null이다.</summary>
+        public string GazeLine => EndingData?.Text(EndingScript.Gaze);
         public string EntryLine => Strings.Scene(_entryLine);
         /// <summary>결말 목록. 엔딩 CSV가 있으면 그걸, 없으면 인스펙터의 목록을 쓴다.</summary>
         public List<EndingDef> Endings
@@ -125,6 +143,23 @@ namespace EyeMaze
             foreach (GameObject g in _fragmentGroups)
                 if (g != null) list.AddRange(g.GetComponentsInChildren<MemoryFragment>(true));
             return list;
+        }
+
+        /// <summary>
+        /// 마지막 층 순서 플래그마다 파편을 찾아 (고리, 칸) 자리로 바꾼다. 칸 번호는 미로 칸 수 안으로 돌린다.
+        /// _lastLayerOrder, 파편 목록, maze를 사용하며, 순서대로의 칸 목록을 반환한다. 찾지 못한 파편이 있으면 null을 반환한다.
+        /// </summary>
+        public List<Vector2Int> LastLayerCells(IrisMaze maze)
+        {
+            var cells = new List<Vector2Int>();
+            List<MemoryFragment> fragments = Fragments();
+            foreach (string flag in _lastLayerOrder)
+            {
+                MemoryFragment f = fragments.Find(x => x.Flag == flag);
+                if (f == null) return null;
+                cells.Add(new Vector2Int(f.Ring, maze.Mod(f.Sector)));
+            }
+            return cells;
         }
 
         /// <summary>

@@ -396,6 +396,10 @@ namespace EyeMaze
         // 상황 글을 대화 칸에 띄울 때: 상황 글을 띄운 장면, 지금 줄을 넘긴 뒤 띄울 상황 글, 대화 칸의 글을 아직 넘기지 않았는지
         [NonSerialized] private string _situationShownNode;
         [NonSerialized] private string _pendingSituation;
+        // 미로 안에서 R로 다시 시작하는 중인지. 책상 화면이어도 인사 대신 미로로 바로 들어가게 한다.
+        [NonSerialized] private bool _restartToMaze;
+        // 이 만남에서 조합 안내를 이미 보였는지
+        [NonSerialized] private bool _combineHintShown;
         [NonSerialized] private bool _messageUnread;
         // 파편을 주운 뒤 대화 칸에 차례로 띄울 조사 글
         [NonSerialized] private readonly Queue<string> _lineQueue = new Queue<string>();
@@ -721,6 +725,8 @@ namespace EyeMaze
             // 손님의 홍채 무늬 장과, 그 장을 나눠 막을 단계 수(파편 수)를 미로에 알린다.
             _maze.SetPatternSheets(c.IrisPattern);
             _maze.ComplexityStages = c.Fragments().Count;
+            // 손님이 정해 둔 마지막 층 구조 씨앗을 미로에 알림
+            _maze.SetLayerSeedPool(_maze.LayerCount - 1, c.LastLayerSeeds, c.LastLayerCells(_maze), c.AbyssGateAfterIndex);
             if (generate) _maze.Generate(c.MazeSeed);
         }
 
@@ -2239,7 +2245,12 @@ namespace EyeMaze
                 FinishAutoTalk();
                 return;
             }
-            if (gotoId == DialogueScript.MazeGoto) StartMazeStage();
+            if (gotoId == DialogueScript.MazeGoto)
+            {
+                StartMazeStage();
+                // 책상 화면의 시작 대화 끝에서 미로로 들어갈 때도 안내와 상대의 첫마디를 띄움
+                ShowGazeStart(Strings.Get("msg.first_guide", _firstGuide), true);
+            }
             else if (gotoId == DialogueScript.NextSceneGoto) _nextSceneRequested = true;
             else if (!string.IsNullOrEmpty(gotoId)) GoTo(gotoId);
             else if (_mazeStage && _mode == Mode.Talk) ResumeMaze();
@@ -2325,13 +2336,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 만남을 시작할 때 안내 문구를 보여준다. 손님이 바로 들여다보기를 쓰면 Play 중 대화 상태일 때 시작 대화 없이 바로 미로 스테이지를 시작하고, 문구는 이동을 막지 않는 한마디로 띄운다.
-        /// 바로 들여다보기를 끈 손님은 처음 만날 때 먼저 하는 말(@greet)을 한 줄씩 보이고 시작 대화로 이어진다.
-        /// first(처음 만나는지), 지금 손님, 지금 모드를 사용하며, 문구, 결과 넘기기 상태, 미로 스테이지 여부, 모드, 이동을 막지 않는 한마디를 바꾼다.
+        /// 만남을 시작할 때 안내 문구를 보여준다. 손님이 바로 들여다보기를 쓰면 Play 중 대화 상태일 때 시작 대화 없이 바로 미로 스테이지를 시작하고, 문구와 처음이면 상대의 첫마디를 이동을 막지 않는 한마디로 띄운다.
+        /// 바로 들여다보기를 끈 손님은 처음 만날 때 먼저 하는 말(@greet)을 한 줄씩 보이고 시작 대화로 이어진다. 미로 안에서 다시 시작하면 손님과 상관없이 미로 출발 칸으로 간다.
+        /// first(처음 만나는지), 지금 손님, 지금 모드, _restartToMaze를 사용하며, 문구, 결과 넘기기 상태, 미로 스테이지 여부, 모드, 이동을 막지 않는 한마디를 바꾼다.
         /// </summary>
         public void ShowEncounterGuide(bool first)
         {
-            if (_activeCase != null && !_activeCase.StartInGaze)
+            // 미로 안에서 R로 다시 시작하면 인사 없이 미로 출발 칸으로 감
+            if (_activeCase != null && !_activeCase.StartInGaze && !_restartToMaze)
             {
                 ShowTalkStartGuide(first);
                 return;
@@ -2344,13 +2356,14 @@ namespace EyeMaze
                 return;
             }
             StartMazeStage();
-            ShowBark(line, "");
-            _freeMoveBark = _message;
+            // 안내와 첫마디 띄우기를 책상 화면의 미로 시작과 함께 쓰도록 ShowGazeStart로 옮김
+            ShowGazeStart(line, first);
             // 부담감을 없애며 쉬어 주고 돌아왔을 때의 부담감 감소와 문구, 쉬어 주기 승낙을 지움
         }
 
         /// <summary>
         /// 시작 대화부터 하는 손님의 만남 안내를 보여준다. 처음 만나는데 먼저 하는 말(@greet)이 있고 아직 시작 대화 중이면, 안내 대신 그 말을 한 줄씩 보인다.
+        /// 대화 중에 나갔다 돌아오면 안내로 덮지 않고 보던 대사와 선택지를 그대로 둔다.
         /// first(처음 만나는지)와 지금 손님의 먼저 하는 말을 사용하며, 문구 또는 결과 넘기기 상태와 대화 기록을 바꾼다.
         /// </summary>
         private void ShowTalkStartGuide(bool first)
@@ -2363,20 +2376,38 @@ namespace EyeMaze
                 ShowGreeting(greet);
                 return;
             }
+            // 대화 중에 나갔다 돌아오면 안내로 덮지 않고 보던 대사와 선택지를 그대로 이어 감
+            if (IsReadingResponse || !_mazeStage) return;
             _message = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
             _messageUnread = true;
         }
 
         /// <summary>
-        /// 손님이 먼저 하는 말을 대화 칸에 한 줄씩 보인다. 줄을 다 넘기기 전에는 선택지가 나오지 않고, 다 넘기면 시작 장면의 선택지가 나온다.
+        /// 미로를 들여다보기 시작할 때 안내 한 줄을 이동을 막지 않는 한마디로 띄우고, 처음이면 상대의 첫마디(@gaze)를 그 아래에 붙인다.
+        /// line(안내 한 줄), first(처음 들여다보는지), 상담의 첫마디를 사용하며, 한마디, 대화 기록, 이동을 막지 않는 한마디를 바꾼다.
+        /// </summary>
+        private void ShowGazeStart(string line, bool first)
+        {
+            ShowBark(line, "");
+            string gaze = first && _activeCase != null ? _activeCase.GazeLine : null;
+            // 첫마디를 대화 기록에 상대의 말로 남김
+            if (!string.IsNullOrEmpty(gaze)) AppendBark(gaze, Name);
+            _freeMoveBark = _message;
+        }
+
+        /// <summary>
+        /// 상대가 먼저 하는 말을 대화 칸에 한 줄씩 보인다. 줄을 다 넘기기 전에는 선택지가 나오지 않고, 다 넘기면 시작 장면의 선택지가 나온다.
         /// greet(줄바꿈으로 나눈 말)를 사용하며, 결과 넘기기 상태, _message, 대화 기록을 바꾼다.
         /// </summary>
         private void ShowGreeting(string greet)
         {
-            foreach (string line in greet.Split('\n'))
+            foreach (string l in greet.Split('\n'))
             {
-                string l = line;
-                if (l.Trim().Length > 0) DialogueLog.Add(Name, LogText(() => l), false, FieldNPC.PortraitOf(Name));
+                string text = l;
+                if (text.Trim().Length == 0) continue;
+                // 인사 속 서술 줄은 이름 없이 서술로 남김
+                bool spoken = IsSpokenLine(text);
+                DialogueLog.Add(spoken ? Name : "", LogText(() => text), false, spoken ? FieldNPC.PortraitOf(Name) : null);
             }
             ShowResponse(greet, "", null);
         }
@@ -2415,6 +2446,17 @@ namespace EyeMaze
         {
             string first = text.Split('\n')[0].TrimStart();
             return first.StartsWith("\"") || first.StartsWith("\u201C");
+        }
+
+        /// <summary>
+        /// R 키로 만남을 다시 시작한다. 미로 안에서 누르면 책상 화면이어도 인사로 돌아가지 않고 미로 출발 칸에서 바로 다시 시작한다.
+        /// 지금 미로 스테이지인지를 사용하며, ResetAll이 바꾸는 상태와 _restartToMaze를 바꾼다.
+        /// </summary>
+        private void RestartByKey()
+        {
+            _restartToMaze = _mazeStage;
+            ResetAll();
+            _restartToMaze = false;
         }
 
         /// <summary>
@@ -2468,6 +2510,7 @@ namespace EyeMaze
             _madeKeys.Clear();
             _madeKeyColors.Clear();
             _combineNode = null;
+            _combineHintShown = false;
             IsCombining = false;
             CombineFirst = null;
             _keyTalkPending = false;
@@ -2510,6 +2553,8 @@ namespace EyeMaze
             SyncHiddenWalls();
             // 기억의 자리를 지우고, 회상 뒤에 나타나는 파편을 다시 숨긴다
             ResetFlashbackFragments();
+            // 병합 때 빠진 파편 퍼즐 초기화 호출을 되살림
+            ResetPuzzles();
             if (_maze != null) foreach (MazeLayer l in _maze.Layers) l.Offset = 0;
             if (_cursor != null) { _cursor.SnapTo(_startRing, _startSector); _cursor.Visible = false; }
             ShowEncounterGuide(true);
@@ -2661,7 +2706,7 @@ namespace EyeMaze
             // 혼잣말 대신 선택지가 있는 파편 장면이 열리면 대화 입력은 아래에서 평소처럼 받는다.
             if (IsPuzzleOpen && _mode == Mode.Gaze)
             {
-                if (kb != null && kb.rKey.wasPressedThisFrame) ResetAll();
+                if (kb != null && kb.rKey.wasPressedThisFrame) RestartByKey();
                 bool skipLine = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
                 if (_puzzleReading && skipLine && MessageHoldsMaze)
                 {
@@ -2683,7 +2728,7 @@ namespace EyeMaze
                 if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1f;
 
                 // 결과 줄을 넘기는 동안 숫자는 받지 않는다. 줄 넘기기는 GameFlow가 한다.
-                if (kb.rKey.wasPressedThisFrame) ResetAll();
+                if (kb.rKey.wasPressedThisFrame) RestartByKey();
                 if (_mode == Mode.Talk && !BlockTalkKeys)
                 {
                     // 공통 선택지의 번호가 바뀌므로 모든 숫자키를 같은 처리로 보냄
@@ -3348,6 +3393,8 @@ namespace EyeMaze
             _combineNode = node;
             _combineA = a;
             _combineB = b;
+            // 답을 고르면 구슬 플래그가 바로 켜지므로, 새로 열 수 있게 된 문을 찾을 기준을 조합 전에 잡음
+            CollectReadyGates(_readyGatesBefore);
             EnterMazeTalk(node);
             _message = node.Situation;
             return true;
@@ -3370,7 +3417,6 @@ namespace EyeMaze
             ResumeMaze();
             if (made != null)
             {
-                CollectReadyGates(_readyGatesBefore);
                 _madeKeyColors[made] = Color.Lerp(ClueColor(_combineA), ClueColor(_combineB), 0.5f);
                 _consumedClues.Add(_combineA);
                 _consumedClues.Add(_combineB);
@@ -3850,14 +3896,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 떠 있는 한마디 아래에 서술 한 줄을 더하고, 머무는 시간을 그만큼 늘린다.
-        /// line을 사용하며, _message, _barkText, _barkT, 대화 기록을 바꾼다.
+        /// line과 speaker(말한 사람, 비면 서술)를 사용하며, _message, _barkText, _barkT, 대화 기록을 바꾼다.
         /// </summary>
-        private void AppendBark(string line)
+        private void AppendBark(string line, string speaker = "")
         {
             _message += "\n" + line;
             _barkText = _message;
             _barkT += _barkSecondsPerChar * line.Length;
-            DialogueLog.Add("", LogText(() => line));
+            // 말한 사람이 있으면 기록에 이름과 얼굴을 붙임
+            DialogueLog.Add(speaker, LogText(() => line), false, string.IsNullOrEmpty(speaker) ? null : FieldNPC.PortraitOf(speaker));
         }
 
         /// <summary>
@@ -3931,8 +3978,28 @@ namespace EyeMaze
             ShowFragmentsAfter(f.Flag);
             f.MarkSeen(_seenMarkColor);
             QueueInvestigation(f);
+            QueueCombineHint();
             FinishFragmentRead();
             ClueAdded?.Invoke(f.Flag);
+        }
+
+        /// <summary>
+        /// 조합할 수 있는 두 단서를 이 만남에서 처음 모았으면, 파편 글 뒤에 단서 칸을 열어 조합하라는 안내를 한 번 붙인다.
+        /// 대화의 combine 계기, 플래그, 만든 구슬 목록, _combineHintShown을 사용하며, _lineQueue와 _combineHintShown을 바꾼다.
+        /// </summary>
+        private void QueueCombineHint()
+        {
+            if (_combineHintShown || Script == null) return;
+            foreach (DialogueScript.Node node in Script.Nodes)
+            {
+                if (!node.Trigger.StartsWith(TRIGGER_COMBINE)) continue;
+                string[] pair = node.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+');
+                if (pair.Length != 2 || !Flags.IsOn(pair[0]) || !Flags.IsOn(pair[1])) continue;
+                if (_consumedClues.Contains(pair[0]) || _consumedClues.Contains(pair[1])) continue;
+                _combineHintShown = true;
+                _lineQueue.Enqueue(Strings.Get("msg.combine_hint"));
+                return;
+            }
         }
 
         /// <summary>

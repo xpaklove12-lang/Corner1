@@ -656,7 +656,8 @@ namespace EyeMaze
                 _returnAnchorMin = rt.anchorMin;
                 _returnAnchorMax = rt.anchorMax;
             }
-            bool hasSlot = count < _optionButtons.Length;
+            // 선택지를 다시 배치한 뒤에는 다음 버튼 자리가 예전 배치라 겹치므로 씬 저장 자리를 씀
+            bool hasSlot = _laidOut < 0 && count < _optionButtons.Length;
             RectTransform slot = hasSlot ? (RectTransform)_optionButtons[count].transform : null;
             rt.anchorMin = hasSlot ? slot.anchorMin : _returnAnchorMin;
             rt.anchorMax = hasSlot ? slot.anchorMax : _returnAnchorMax;
