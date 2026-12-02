@@ -4066,7 +4066,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 엔딩에서 보여줄 줄 목록을 만든다.
-        /// e와 prefix를 사용하며, 앞줄 + 엔딩 대사 + 제목 줄 목록을 반환한다.
+        /// e와 prefix를 사용하며, 앞줄 + 엔딩 대사 목록을 반환한다.
         /// </summary>
         private List<string> BuildEndingLines(EndingDef e, string prefix)
         {
@@ -4076,8 +4076,6 @@ namespace EyeMaze
             if (e != null)
             {
                 if (e.Lines != null) foreach (string l in e.Lines) if (!string.IsNullOrEmpty(l)) list.Add(l);
-                // 제목을 감싸는 모양도 언어별 글(ui.ending_title)이 정한다.
-                list.Add(Strings.Get("ui.ending_title", ("title", e.Title)));
             }
             else if (!string.IsNullOrEmpty(_endingText)) list.Add(_endingText);
             if (list.Count == 0) list.Add("…");
