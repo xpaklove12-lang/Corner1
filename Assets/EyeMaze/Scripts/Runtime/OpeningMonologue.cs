@@ -4,6 +4,7 @@ using System.Linq;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -11,7 +12,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 게임 시작 독백. 검은 화면에서 한 줄씩 한 글자씩 찍히고, 다 찍히면 ▼가 깜빡인다.
-    /// Space / Enter / 클릭으로 (찍히는 중이면 한 번에 다 보여주고) 다음 줄로 넘긴다.
+    /// 아무 키(보조 키 제외) / 클릭으로 (찍히는 중이면 한 번에 다 보여주고) 다음 줄로 넘긴다.
     /// 마지막 줄 다음엔 검은 화면이 서서히 걷히며 필드가 시작된다.
     /// 대사는 DefaultLines()에서 고치면 반영된다 (useScriptLines 켜짐). 인스펙터에서 고치려면 useScriptLines를 끈다.
     /// </summary>
@@ -45,6 +46,13 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("gapBetweenLines")] private float _gapBetweenLines = 0.25f;
         [Tooltip("넘김 표시가 한 번 켜졌다 꺼지는 데 걸리는 시간(초). 길수록 천천히 깜빡인다")]
         [SerializeField, Min(0.1f)] private float _nextMarkBlinkSeconds = 0.8f;
+
+        // 넘김 표시를 글 끝에 붙이는 옵션과 간격 추가
+        [Header("넘김 표시 위치")]
+        [Tooltip("켜면 줄이 다 찍힌 뒤 ▼를 마지막 줄 끝의 오른쪽 아래로 옮긴다. 끄면 씬에 놓인 자리 그대로 둔다")]
+        [SerializeField] private bool _markFollowsText;
+        [Tooltip("마지막 글자의 오른쪽 끝과 그 줄의 아래쪽에서 ▼ 가운데까지의 거리(글 칸 단위). 아래쪽은 음수")]
+        [SerializeField] private Vector2 _markOffset = new Vector2(45f, -20f);
 
         [NonSerialized] private bool _playing;
         [NonSerialized] private bool _finishing;
@@ -105,6 +113,8 @@ namespace EyeMaze
             {
                 _blinkT += dt;
                 bool show = !typing && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
+                // 넘김 표시를 보일 때 지금 줄의 끝 자리로 옮긴다.
+                if (show && _markFollowsText) PlaceMarkAtTextEnd();
                 if (_nextMark.enabled != show) _nextMark.enabled = show;
             }
 
@@ -187,6 +197,50 @@ namespace EyeMaze
         /// </summary>
         private void ShowLine() => Typewriter.SetText(_text, _lines[_index]);
 
+        // 넘김 표시를 마지막 줄 끝에 놓는 메서드 추가
+        /// <summary>
+        /// 넘김 표시를 지금 글의 마지막 글자 오른쪽 끝, 그 글자가 있는 줄의 아래쪽에서 _markOffset만큼 떨어진 자리로 옮긴다.
+        /// 독백 Text의 글자 배치(cachedTextGenerator)와 _markOffset을 사용하며, 넘김 표시 RectTransform의 위치를 바꾼다.
+        /// 그려진 글자가 없으면 옮기지 않는다.
+        /// </summary>
+        private void PlaceMarkAtTextEnd()
+        {
+            TextGenerator gen = _text.cachedTextGenerator;
+            IList<UIVertex> verts = gen.verts;
+            int count = Mathf.Min(gen.vertexCount, verts.Count);
+
+            // 글자마다 사각형 하나(꼭짓점 넷)다. 뒤에서부터 폭이 있는 사각형을 찾아 공백을 건너뛴다.
+            for (int i = count - 4; i >= 0; i -= 4)
+            {
+                float xMin = float.MaxValue, xMax = float.MinValue, yMin = float.MaxValue, yMax = float.MinValue;
+                for (int v = i; v < i + 4; v++)
+                {
+                    Vector3 p = verts[v].position;
+                    xMin = Mathf.Min(xMin, p.x);
+                    xMax = Mathf.Max(xMax, p.x);
+                    yMin = Mathf.Min(yMin, p.y);
+                    yMax = Mathf.Max(yMax, p.y);
+                }
+                if (xMax - xMin <= 0.01f) continue;
+
+                // 따옴표처럼 위에 붙은 글자로 끝나도 높이가 같도록 글자 대신 그 줄의 아래쪽을 쓴다.
+                float lineBottom = yMin;
+                float glyphMid = (yMin + yMax) * 0.5f;
+                IList<UILineInfo> lines = gen.lines;
+                for (int l = 0; l < gen.lineCount && l < lines.Count; l++)
+                {
+                    float top = lines[l].topY;
+                    float bottom = top - lines[l].height;
+                    if (glyphMid <= top && glyphMid >= bottom) { lineBottom = bottom; break; }
+                }
+
+                float ppu = _text.pixelsPerUnit;
+                Vector3 local = new Vector3(xMax / ppu + _markOffset.x, lineBottom / ppu + _markOffset.y, 0f);
+                _nextMark.rectTransform.position = _text.rectTransform.TransformPoint(local);
+                return;
+            }
+        }
+
         /// <summary>
         /// 독백을 끝내고 화면을 숨긴다.
         /// 입력값은 없으며, 재생 상태를 끄고 CanvasGroup을 숨긴다.
@@ -210,17 +264,55 @@ namespace EyeMaze
 
         /// <summary>
         /// 이번 프레임에 넘기기 입력이 들어왔는지 확인한다.
-        /// 키보드, 마우스, 게임패드 입력을 사용하며, 눌렸으면 true를 반환한다.
+        /// 키보드 아무 키(보조 키 제외), 마우스 왼쪽, 게임패드 아래 버튼 입력을 사용하며, 눌렸으면 true를 반환한다.
         /// </summary>
         private static bool Pressed()
         {
             Keyboard kb = Keyboard.current;
             Mouse mouse = Mouse.current;
             Gamepad pad = Gamepad.current;
-            if (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame)) return true;
+            // 넘기기 키를 보조 키를 뺀 아무 키로 넓힘
+            if (kb != null && kb.anyKey.wasPressedThisFrame && NonModifierKeyPressed(kb)) return true;
             if (mouse != null && mouse.leftButton.wasPressedThisFrame) return true;
             if (pad != null && pad.buttonSouth.wasPressedThisFrame) return true;
             return false;
+        }
+
+        // 보조 키를 뺀 키 입력 확인 메서드 추가
+        /// <summary>
+        /// 이번 프레임에 보조 키가 아닌 키보드 키가 눌렸는지 확인한다.
+        /// kb의 모든 키를 사용하며, 그런 키가 있으면 true를 반환한다.
+        /// </summary>
+        private static bool NonModifierKeyPressed(Keyboard kb)
+        {
+            foreach (KeyControl key in kb.allKeys)
+            {
+                if (key != null && key.wasPressedThisFrame && !IsModifierKey(key.keyCode)) return true;
+            }
+            return false;
+        }
+
+        // 넘기기에서 뺄 보조 키 판별 메서드 추가
+        /// <summary>
+        /// 키가 넘기기에서 빼는 보조 키인지 확인한다. Ctrl은 빨리감기 키이고, Alt와 Windows 키는 창 전환에 쓰인다.
+        /// key를 사용하며, Ctrl, Alt, Shift, Windows 키면 true를 반환한다.
+        /// </summary>
+        private static bool IsModifierKey(Key key)
+        {
+            switch (key)
+            {
+                case Key.LeftCtrl:
+                case Key.RightCtrl:
+                case Key.LeftAlt:
+                case Key.RightAlt:
+                case Key.LeftShift:
+                case Key.RightShift:
+                case Key.LeftMeta:
+                case Key.RightMeta:
+                    return true;
+                default:
+                    return false;
+            }
         }
     }
 }

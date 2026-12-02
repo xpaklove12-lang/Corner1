@@ -8426,6 +8426,8 @@ MonoBehaviour:
   _fadeOutSeconds: 1.4
   _gapBetweenLines: 0.25
   _nextMarkBlinkSeconds: 0.8
+  _markFollowsText: 0
+  _markOffset: {x: 45, y: -20}
 --- !u!225 &246657571
 CanvasGroup:
   m_ObjectHideFlags: 0

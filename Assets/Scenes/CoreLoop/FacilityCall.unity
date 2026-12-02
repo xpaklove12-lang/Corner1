@@ -5199,6 +5199,8 @@ MonoBehaviour:
   _fadeOutSeconds: 1.4
   _gapBetweenLines: 0.25
   _nextMarkBlinkSeconds: 2.4
+  _markFollowsText: 1
+  _markOffset: {x: 45, y: -20}
 --- !u!225 &246657571
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -22521,7 +22523,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 915767482}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14b9b316a904db446be10100c974b511, type: 3}
   m_Name: 
@@ -48150,7 +48152,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "Space \u25BC"
+  m_Text: "\u25BC"
 --- !u!222 &2135749117
 CanvasRenderer:
   m_ObjectHideFlags: 0
