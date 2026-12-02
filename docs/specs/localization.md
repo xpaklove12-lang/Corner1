@@ -83,7 +83,7 @@ flowchart TD
 빌드 씬과 대화 기록 창의 화면 글이 모두 KoPub바탕으로 그려진다.
 
 - 28px 이상인 글은 Medium, 26px 이하인 작은 글은 Bold다. 바탕체 획이 가늘어 작은 글이 흐려지지 않게 한다.
-- 글자 크기와 여러 줄 글의 높이는 도트 글꼴(갈무리11) 때와 같고 폭은 더 좁아서, 글이 글 상자 밖으로 넘치지 않는다.
+- 글자 크기와 여러 줄 글의 높이는 도트 글꼴(갈무리11) 때와 같다. 폭은 대부분 더 좁고, 넓어진 글(만남 대화의 상황 글 등)도 2px 안쪽이라 글 상자 밖으로 넘치지 않는다.
 - 만남 대화 칸은 질문 위·아래에 여백이 있고, 두 줄 질문과 선택지 네 개가 겹치지 않고 함께 들어간다.
 
 ---
@@ -108,7 +108,7 @@ flowchart TD
 | LOC-07 | `Strings.Scene`, `SceneTextAttribute`, `SceneTexts`, `SceneTextDrawer` |
 | LOC-09 | `Loc/UI.csv`, `Loc/Scene.csv` |
 | LOC-10 | `Loc/Glossary.csv` |
-| LOC-12 | `GameSettings.ApplyFonts`, `DialogueLogUI` |
+| LOC-12 | 빌드 씬과 DialogueLogCanvas 프리팹에 저장된 글꼴 값. 코드는 없다 |
 
 ### 메모
 
@@ -118,6 +118,7 @@ flowchart TD
 - 실행 중 프리팹으로 글 상자를 만들면 그 자리에서 `LOC-06` 폰트를 입혀야 한다.
 - 대화 기록의 필드 대화 줄과 엔딩 줄은 `LOC-08` 전까지 글자열로 남는다. 지금은 대사에 번역이 없어 화면 차이는 없다.
 - 새 uGUI `Text`는 KoPub바탕으로 만든다. 28px 이상은 `KoPub Batang Medium`, 26px 이하는 `KoPub Batang Bold`, 줄 간격은 도트 글꼴 때 값의 1.212배(1.15 → 1.39)다. TMP 글은 `KoPub Batang Medium SDF`를 쓴다.
+- 언어별 글꼴(`LocConfig`)은 모두 비어 있어 `GameSettings.ApplyFonts`가 씬에 저장된 KoPub바탕을 그대로 둔다.
 - 박동 미로 시험 씬(`PulseJinTrial`)은 빌드에 없어 갈무리11 그대로다.
 - KoPub 글꼴 약관은 배포할 때 약관 안내를 요구한다. 출시 전에 크레딧이나 동봉 문서에 넣는다.
 
