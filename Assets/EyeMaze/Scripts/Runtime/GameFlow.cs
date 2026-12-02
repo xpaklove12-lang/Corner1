@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 using Object = UnityEngine.Object;
@@ -17,7 +18,10 @@ namespace EyeMaze
     /// </summary>
     public class GameFlow : MonoBehaviour
     {
-        public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive }
+        public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive, SceneOut }
+
+        // 앞 씬이 눈으로 파고들며 이 씬을 불렀는지. 씬을 불러오기 직전에 켜고, 불러온 씬의 Start에서 읽고 끈다.
+        private static bool _enterMazeOnLoad;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
@@ -32,6 +36,14 @@ namespace EyeMaze
         [Header("시작")]
         [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
         [SerializeField] private FieldNPC _startEncounterNpc;
+
+        [Header("다음 씬")]
+        [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
+        [SerializeField] private string _nextScene;
+        [Tooltip("다음 씬으로 넘어가기 전에 화면이 완전히 어두워지는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _nextSceneFadeSeconds = 1.5f;
+        [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
+        [SerializeField] private FieldNPC _mazeHandoffNpc;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -76,6 +88,8 @@ namespace EyeMaze
         // 엔딩 뒤 돌아오자마자 이어서 시작할 상담과, 그 상담을 처음 만남으로 열지
         [NonSerialized] private ClientCase _continueCase;
         [NonSerialized] private bool _continuing;
+        // 첫 프레임에 이어받은 미로로 들어가야 하는지. 디렉터의 Start가 시선을 시작 칸에 놓은 뒤에 들어가려고 미룬다.
+        [NonSerialized] private bool _mazeHandoffPending;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -111,6 +125,15 @@ namespace EyeMaze
             if (_director != null) _director.AcceptInput = _state == State.Encounter;
             if (_director != null) _director.AfterLineInEnding = _deskView != null;
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
+            // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
+            bool handoff = _enterMazeOnLoad;
+            _enterMazeOnLoad = false;
+            if (handoff && _mazeHandoffNpc != null)
+            {
+                _mazeHandoffPending = true;
+                _fade = 1f;
+                return;
+            }
             // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
             if (_startEncounterNpc != null)
             {
@@ -124,6 +147,11 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             float dt = Time.deltaTime;
             // 책상 화면의 시작 대화에서는 상황 글을 대화 칸에 띄우고, 주인공의 생각이 떠 있는 동안 손님 그림을 어둡게 한다.
+            if (_mazeHandoffPending)
+            {
+                _mazeHandoffPending = false;
+                EnterHandoffMaze();
+            }
             if (_director != null) _director.SituationInDialogue = DeskTalk;
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingThought, dt);
             if (OpeningMonologue.IsPlaying)
@@ -227,6 +255,11 @@ namespace EyeMaze
 
                 case State.Encounter:
                     _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+                    if (_director != null && _director.NextSceneRequested)
+                    {
+                        BeginNextScene();
+                        break;
+                    }
                     UpdateGateRevealCamera();
                     if (DeskTalk)
                     {
@@ -270,9 +303,47 @@ namespace EyeMaze
                     _fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, _timer));
                     if (_timer >= 1f) FinishDive();
                     break;
+
+                case State.SceneOut:
+                    _fade = Mathf.MoveTowards(_fade, 1f, dt / _nextSceneFadeSeconds);
+                    if (_fade >= 1f)
+                    {
+                        _enterMazeOnLoad = true;
+                        SceneManager.LoadScene(_nextScene);
+                    }
+                    break;
             }
 
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+        }
+
+        /// <summary>
+        /// 앞 씬에서 이어받은 사람의 상담을 불러와 시작 대화 없이 미로 스테이지로 바로 들어간다.
+        /// _mazeHandoffNpc와 눈 화면 카메라 설정을 사용하며, 흐름 상태, 지금 상대, 디렉터 상담과 모드, 카메라, 암전 목표를 바꾼다.
+        /// </summary>
+        private void EnterHandoffMaze()
+        {
+            _currentNpc = _mazeHandoffNpc;
+            _currentNpc.Present = true;
+            _currentNpc.Met = true;
+            _state = State.Encounter;
+            _director.AcceptInput = true;
+            _director.LoadCase(FindCase(_currentNpc));
+            _director.StartMazeNow();
+            PlaceCamera(EyeCamPos, _eyeCamSize);
+            if (_cam != null) _cam.backgroundColor = _encounterBackground;
+            _fade = 1f;
+            _fadeTarget = 0f;
+        }
+
+        /// <summary>
+        /// 대화가 다음 씬을 요청하면 입력을 막고 화면을 어둡게 하기 시작한다. 다 어두워지면 SceneOut 상태에서 씬을 불러온다.
+        /// 입력값은 없으며, 흐름 상태와 디렉터 입력을 바꾼다.
+        /// </summary>
+        private void BeginNextScene()
+        {
+            _state = State.SceneOut;
+            _director.AcceptInput = false;
         }
 
         /// <summary>
@@ -482,6 +553,13 @@ namespace EyeMaze
             {
                 _director.AcceptInput = true;
                 _director.NextResponseLine();
+                // 다음 씬으로 넘어가는 거짓말이면 어두운 화면 그대로 다음 씬을 불러온다.
+                if (_director.NextSceneRequested)
+                {
+                    _fade = 1f;
+                    BeginNextScene();
+                    return;
+                }
             }
             PlaceCamera(EyeCamPos, _eyeCamSize);
             if (_cam != null) _cam.backgroundColor = _encounterBackground;

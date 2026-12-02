@@ -27,6 +27,9 @@ namespace EyeMaze
         /// <summary>goto 칸에 이 값을 쓰면 그 선택지의 반응 뒤에 미로 스테이지를 시작한다</summary>
         public const string MazeGoto = "@maze";
 
+        /// <summary>goto 칸에 이 값을 쓰면 그 선택지의 반응 뒤에 화면이 어두워지고 다음 씬으로 넘어간다</summary>
+        public const string NextSceneGoto = "@next";
+
         /// <summary>한마디 장면의 speaker 칸에 이 값을 쓰면 주인공의 말로 기록한다</summary>
         public const string PlayerSpeaker = "player";
 
@@ -177,7 +180,7 @@ namespace EyeMaze
                 if (n.Choices.Count > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 3개까지 넣을 수 있다.");
                 foreach (Choice c in n.Choices)
                 {
-                    if (c.Goto.Length > 0 && c.Goto != MazeGoto && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");
+                    if (c.Goto.Length > 0 && c.Goto != MazeGoto && c.Goto != NextSceneGoto && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");
                     // 결과 분기 조건이 있으면 조건이 맞지 않을 때 goto로 가므로 함께 쓸 수 있다.
                     if (c.Goto.Length > 0 && c.Ending.Length > 0 && c.EndingNeed.Length == 0) s.Errors.Add($"{c.Line}행 goto와 ending을 함께 쓸 수 없다 (ending이 먼저 실행된다). 함께 쓰려면 ending_need를 채운다.");
                     if (c.EndingNeed.Length > 0 && c.Ending.Length == 0) s.Errors.Add($"{c.Line}행 ending_need는 ending이 있는 선택지에만 쓴다.");
