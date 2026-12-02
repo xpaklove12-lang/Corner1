@@ -5153,17 +5153,19 @@ MonoBehaviour:
   _useScriptLines: 0
   _lines:
   - "\u2026\u2026"
-  - "\uCC28\uAC11\uB2E4. \uC228\uC744 \uB4E4\uC774\uC26C\uC790 \uAC00\uC2B4 \uC548\uCABD\uC774
-    \uC5BC\uC74C\uBB3C\uC5D0 \uC7A0\uAE34 \uAC83\uCC98\uB7FC \uC544\uD504\uB2E4."
-  - "\uCF5C\uB4DC\uC2AC\uB9BD \uCEA1\uC290\uC758 \uB69C\uAED1\uC774 \uC5F4\uB824
-    \uC788\uB2E4. \uACBD\uACE0\uC74C\uB3C4, \uC548\uB0B4 \uBC29\uC1A1\uB3C4 \uC5C6\uB2E4."
+  - "\uCC28\uAC11\uB2E4. \uC228\uC744 \uB4E4\uC774\uC26C\uC790 \uD3D0 \uC18D\uAE4C\uC9C0
+    \uC5BC\uC74C\uBB3C\uC774 \uCC28\uC624\uB974\uB294 \uAC83 \uAC19\uB2E4."
+  - "\uCEA1\uC290\uC758 \uB69C\uAED1\uC774 \uC5F4\uB824 \uC788\uB2E4. \uACBD\uACE0\uC74C\uB3C4,
+    \uC548\uB0B4 \uBC29\uC1A1\uB3C4 \uC5C6\uB2E4."
   - "\uD328\uB110\uC5D0 \uB72C \uAE30\uC0C1 \uC608\uC815\uC77C\uC740 \uC544\uC9C1
     \uD55C\uCC38 \uB4A4\uB2E4. \uB098\uB9CC \uBA3C\uC800 \uAE68\uC5B4\uB0AC\uB2E4."
-  - "\uB208\uC744 \uAC10\uC558\uB2E4 \uB72C\uB2E4. \uADF8 \uAC10\uAC01\uC740 \uC544\uC9C1
-    \uB0A8\uC544 \uC788\uB2E4. \uC0AC\uB78C\uC758 \uB208\uC744 \uBCF4\uBA74, \uADF8
-    \uB9C8\uC74C\uC774 \uBCF4\uC774\uB358 \uAC10\uAC01."
-  - "\uB204\uAD70\uAC00\uC5D0\uAC8C \uBB3C\uC5B4\uC57C \uD55C\uB2E4. \uC774 \uC774\uBBFC\uC120\uC774
-    \uC5B4\uB514\uB85C \uAC00\uACE0 \uC788\uB294\uC9C0 \uC544\uB294 \uC0AC\uB78C\uC5D0\uAC8C."
+  - "\uBCF5\uB3C4\uC5D0 \uB298\uC5B4\uC120 \uCEA1\uC290\uB4E4 \uC18D\uC5D0\uC11C\uB294
+    \uC544\uBB34\uB3C4 \uC6C0\uC9C1\uC774\uC9C0 \uC54A\uB294\uB2E4."
+  - "\uBCBD\uC744 \uC9DA\uC73C\uBA70 \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uBC29\uC5D0
+    \uB4E4\uC5B4\uC120\uB2E4. \uCC45\uC0C1 \uC704\uC5D0 \uAD00\uB9AC\uC790 \uD638\uCD9C
+    \uB2E8\uB9D0\uC774 \uB193\uC5EC \uC788\uB2E4."
+  - "\uB204\uAD70\uAC00\uC5D0\uAC8C \uBB3C\uC5B4\uC57C \uD55C\uB2E4. \uBB34\uC2A8
+    \uC77C\uC774 \uC77C\uC5B4\uB09C \uAC74\uC9C0"
   _group: {fileID: 246657571}
   _text: {fileID: 915767485}
   _nextMark: {fileID: 2135749116}
@@ -16204,10 +16206,10 @@ RectTransform:
   - {fileID: 1021435104}
   m_Father: {fileID: 963457030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450.8, y: -64.5}
-  m_SizeDelta: {x: 877.6, y: 105}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &798086355
 MonoBehaviour:
@@ -23041,10 +23043,10 @@ RectTransform:
   - {fileID: 751328766}
   m_Father: {fileID: 2003531881}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 460.8, y: -105.5}
-  m_SizeDelta: {x: 901.6, y: 191}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &963457031
 MonoBehaviour:
@@ -23685,10 +23687,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1146002103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 438.8, y: -28}
-  m_SizeDelta: {x: 845.6, y: 40}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &984894230
 MonoBehaviour:
@@ -23723,7 +23725,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "2. \uC81C\uAC00 \uC65C \uAE68\uC5B4\uB09C \uAC70\uC8E0?"
+  m_Text: "\uC81C\uAC00 \uAE68\uC5B4\uB098\uBA74 \uC548 \uB410\uB358 \uAC74\uAC00\uC694?"
 --- !u!222 &984894231
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -24620,10 +24622,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 798086354}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 438.8, y: -52.5}
-  m_SizeDelta: {x: 845.6, y: 89}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1021435105
 MonoBehaviour:
@@ -24658,7 +24660,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "1. \uC800\uB3C4 \uBAA8\uB974\uACA0\uC5B4\uC694. \uB208\uC744 \uB5A0 \uBCF4\uB2C8
+  m_Text: "\uC800\uB3C4 \uBAA8\uB974\uACA0\uC5B4\uC694. \uB208\uC744 \uB5A0 \uBCF4\uB2C8
     \uCEA1\uC290\uC774 \uC5F4\uB824 \uC788\uC5C8\uC5B4\uC694."
 --- !u!222 &1021435106
 CanvasRenderer:
@@ -26346,9 +26348,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.14593582, y: 0.016954817, z: -0}
+  - {x: -0.13825092, y: 0.14922325, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.14593582, y: -0.016954817, z: 0}
+  - {x: 0.13825092, y: -0.14922325, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -27097,10 +27099,10 @@ RectTransform:
   - {fileID: 984894229}
   m_Father: {fileID: 963457030}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 450.8, y: -151}
-  m_SizeDelta: {x: 877.6, y: 56}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1146002104
 MonoBehaviour:
@@ -36597,7 +36599,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.37014192
+    widthMultiplier: 0.46854612
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -36624,8 +36626,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.28627452}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.28627452}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.47843137}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.47843137}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -43366,9 +43368,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.0118189445, y: 0.1021608, z: -0}
+  - {x: -0.10431397, y: -0.09692901, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.0118189445, y: -0.1021608, z: 0}
+  - {x: 0.10431397, y: 0.09692901, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -45236,7 +45238,7 @@ RectTransform:
   m_AnchorMin: {x: 0.4, y: 0.32}
   m_AnchorMax: {x: 0.88, y: 0.32}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 211}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2003531882
 MonoBehaviour:
