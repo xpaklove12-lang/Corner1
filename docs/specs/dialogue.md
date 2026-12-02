@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-25`
+접두어 `DLG` · 다음 번호 `DLG-27`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -11,7 +11,7 @@ flowchart TD
     A[손님과 마주 앉음 DLG-02] --> B{입력}
     B -->|Space| C[눈을 들여다본다 DLG-01]
     C -->|Space| A
-    B -->|숫자키| D[선택지를 고른다]
+    B -->|"위아래로 골라 정한다 DLG-26"| D[선택지를 고른다]
     D --> E{좋은 말인가}
     E -->|처음| F[동공이 오른다 DLG-03]
     E -->|다시| G["이미 한 이야기다 DLG-05"]
@@ -20,6 +20,7 @@ flowchart TD
     I -->|set| J[문 플래그가 켜져 층 문이 열린다 DLG-11, DLG-12]
     B -->|"다른 이야기를 해볼까요?"| K[첫 노드로 돌아간다 DLG-04]
     B -->|L| L[대화 기록 창 DLG-08]
+    D -->|"goto @next"| N[눈을 들여다보고 다음 씬의 미로로 DLG-25]
 ```
 
 선택지는 손님의 동공을 바꾸고, 어떤 선택지는 단서를 모아야 고를 수 있다. 손님의 신뢰라는 수치는 없다. 층 문은 단서를 모아 고른 선택지로만 열린다. 오간 말은 대화 기록에 쌓여 언제든 다시 볼 수 있다.
@@ -51,6 +52,7 @@ flowchart TD
 - 첫 장면이 아니고 뒤로가기가 없는 장면에서만 보인다. 번호는 보이는 선택지 바로 다음이다.
 - 돌아가도 동공, 주운 파편, 미로 회전, 고른 말 기록은 그대로다.
 - 디렉터 인스펙터에도 같은 버튼이 있다.
+- 상담마다 이 선택지를 끌 수 있다. 끄면 한 줄로 이어지는 대화가 된다(DLG-25 도입부).
 
 ### 고른 말 정리 (DLG-05)
 
@@ -114,6 +116,22 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | 은재 | 0→1층 | `eunjae_piano_hands`, `eunjae_closed_piano` | `window` "쇼팽 녹턴 20번…" |
 | 은재 | 1→2층 | `eunjae_red_button`, `eunjae_voicemail`, `eunjae_phone_flipped` | `red_eyes` "그날 일, 다들 아는 이야기랑…" |
 
+### 다음 씬으로 이어지는 거짓말 (DLG-25)
+
+다음 장면 칸이 "다음 씬"인 선택지는 반응 마지막 줄에서 거짓말 연출을 보이고, 눈을 들여다보면 정해 둔 씬의 미로에서 바로 이어진다.
+
+- 책상 화면이면 주변이 어두워지며 얼굴로 다가가고 Space를 기다린다. 눈으로 파고든 뒤 어두운 화면 그대로 다음 씬을 부른다.
+- 불러온 씬에 이어받을 사람이 정해져 있으면 시작 대화 없이 그 사람 미로의 시작 칸에서 시작한다. 그 씬을 혼자 Play하면 평소처럼 시작한다.
+- 도입부 `NavigatorCall`: 검은 화면 기상 독백 → 호출 단말로 이민선 관리자를 부름 → 장면마다 선택지 둘인 한 줄짜리 대화 네 장면 → 관리자의 거짓말을 눈으로 알아챔 → `NavigatorTest` 미로. 화면에서는 관리자의 이름을 쓰지 않는다.
+
+### 선택지 창과 위아래로 고르기 (DLG-26)
+
+선택지를 위아래로 옮겨 고른다. 키보드, 패드, 마우스 모두 된다.
+
+- 방향키, W/S, 패드 십자키와 스틱으로 옮기고 Space, Enter, 패드 A로 정한다. 끝에서 더 가면 반대쪽 끝으로 돈다. 숫자키로 바로 고르는 것도 된다.
+- 고른 줄은 글자색이 다르다. 마우스를 올리면 그 줄이 골라진다. 대답 마지막 줄을 넘긴 누름으로는 선택지가 골라지지 않는다.
+- 선택지 창을 따로 둔 씬(`NavigatorCall`)에서는 고를 차례에만 대화 칸 위에 창이 뜨고 줄 수만큼 자란다. 긴 선택지는 다음 줄로 넘어가고, 번호는 붙이지 않는다.
+
 ---
 
 ## 자세히
@@ -136,6 +154,12 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-09` 줄을 넘기거나 대사창이 닫히면 자동 넘김 시간을 처음부터 다시 센다. 대사창 없이 이동만 진행 중이면 배속만 적용한다.
 - `DLG-11` 문 플래그는 미로를 새로 만들기 전에 넘긴다. 깜빡임으로 문이 새로 생겨도 같은 플래그를 받아 연 문은 열린 채다. 리셋하면 플래그가 지워져 다시 닫힌다.
 - `DLG-12` 문을 여는 선택지를 다시 골라도 `DLG-05`대로 반응이 반복되지 않는다.
+- `DLG-25` 이어받기는 씬을 부르기 직전에 켜는 정적 표시로 알린다. 불러온 씬의 `GameFlow.Start`가 읽자마자 끄므로 다음 Play에 남지 않는다. 디렉터의 `Start`가 시선을 시작 칸에 놓은 뒤에 들어가려고 첫 `Update`로 미룬다.
+- `DLG-25` `NavigatorCall`의 눈과 미로는 디렉터가 시작할 때 참조해서 빈 채로 남겨 두었다. 지우면 디렉터 `Start`가 멈춘다.
+- `DLG-25` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`NavigatorCall`, `NavigatorTest`).
+- `DLG-26` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `EyeMazeUI`가 고른 버튼의 클릭을 대신 부른다.
+- `DLG-26` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
+- `DLG-26` 선택지 라벨의 Best Fit을 켜면 칸에 맞춰 글자가 작아져 줄마다 크기가 달라진다. 선택지 창에서는 끄고 버튼이 라벨 높이만큼 자라게 둔다.
 
 ### 하지 않는 것
 
@@ -150,6 +174,8 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 ### 구성
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
+- `NavigatorCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `EyeMazeUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
+- `NavigatorCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 꺼 두었다. `GameFlow`의 다음 씬은 `NavigatorTest`이고, `NavigatorTest`의 `GameFlow`는 책상 손님을 이어받을 사람으로 둔다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 Galmuri11 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
 - 가로줄 셰이더 시간은 실제 시간으로 넘겨 배속과 관계없이 일정하다.
@@ -173,5 +199,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-12 | `Dialogue/Eunjae_Day1.csv` |
 | DLG-23 | `EyeMazeDirector.ChooseOption`, `EyeMazeDirector.TouchCore` |
 | DLG-24 | `EyeMazeDirector.TickGateReveal`, `GameFlow.UpdateGateRevealCamera` |
+| DLG-25 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
+| DLG-26 | `EyeMazeUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 
 </details>

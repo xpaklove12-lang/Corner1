@@ -93,7 +93,7 @@ section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,titl
 | need | 이 선택지를 고르는 데 필요한 플래그. 여러 개면 `\|`로 구분하고, 모두 켜져야 합니다. 안 켜져 있으면 그 선택지는 보이지 않습니다 | `eunjae_piano_hands` |
 | set | 고르면 켜지는 플래그 (`\|`로 여러 개) | `asked_piano` |
 | dilation | 동공 변화 (-1 ~ 1) | `0.15` |
-| goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작합니다 | `phone` / `@maze` |
+| goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작하고, `@next`면 반응 마지막 줄에서 눈을 들여다본 뒤 `GameFlow`에 정한 다음 씬의 미로로 넘어갑니다 | `phone` / `@maze` / `@next` |
 | ending | 고르면 바로 이 엔딩으로 끝. 같은 파일 ending 단계의 id (goto와 같이 쓰지 않음) | `expose` |
 | ending_need | `ending`이 있는 선택지에만. 채우면 고른 뒤 이 플래그가 모두 켜져 있을 때만 엔딩으로 가고, 아니면 결과와 goto로 진행합니다. 이때는 goto와 같이 쓸 수 있습니다 (need는 선택지가 열리는 조건) | `dilation_0_5` |
 | emotion | 고른 뒤 내담자의 감정. `calm`(평온), `guarded`(경계), `anxious`(불안), `sad`(슬픔), `relieved`(안도) 중 하나. 비우면 감정을 바꾸지 않습니다. 감정이 바뀌면 눈 표현이 바뀝니다 | `anxious` |

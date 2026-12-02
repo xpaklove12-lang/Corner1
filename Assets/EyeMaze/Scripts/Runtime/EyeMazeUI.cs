@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -41,6 +42,17 @@ namespace EyeMaze
         [Tooltip("공통 선택지 버튼. 시작 대화에서는 '처음 이야기로', 미로 스테이지의 대화에서는 '다시 미로로'가 된다")]
         [SerializeField] private Button _returnButton;
         [SerializeField] private Text _returnLabel;
+        [Tooltip("선택지 버튼만 따로 담는 창. 지정하면 고를 선택지가 있을 때만 켠다. 비우면 대화 칸 안의 선택지를 그대로 쓴다")]
+        [SerializeField] private GameObject _choiceWindow;
+        [Tooltip("선택지 글 앞에 번호(1. 2. ...)를 붙일지. 꺼도 숫자키로 고르는 것은 그대로 된다")]
+        [SerializeField] private bool _showChoiceNumbers = true;
+        [Tooltip("Play 중 위아래로 고른 선택지의 글자색. 고르지 않은 선택지는 씬에 저장된 라벨 색을 쓴다")]
+        [SerializeField] private Color _selectedLabelColor = new Color(1f, 0.82f, 0.3f, 1f);
+        // 위아래로 고를 수 있는 지금 보이는 버튼과 그 라벨, 그 목록이 바뀌었는지 알기 위한 장면 표시, 라벨의 원래 색
+        [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
+        [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
+        [NonSerialized] private string _cursorKey;
+        [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
 
         // 기억 목록 줄 강조 시간과 현재 강조 상태 추가
         [Header("기억 목록 강조")]
@@ -156,6 +168,9 @@ namespace EyeMaze
                 ? d.CurrentChoices() : System.Array.Empty<EyeMazeDirector.ChoiceView>();
             EnsureButtons(choices.Count);
             LayoutButtons(choices.Count);
+            bool showReturn = d.CanReturnToStart || d.CanResumeMaze;
+            bool anyChoice = choices.Count > 0 || showReturn;
+            if (_choiceWindow != null && _choiceWindow.activeSelf != anyChoice) _choiceWindow.SetActive(anyChoice);
             for (int i = 0; i < _optionButtons.Length; i++)
             {
                 bool show = i < choices.Count;
@@ -164,18 +179,17 @@ namespace EyeMaze
                 if (!show || i >= _optionLabels.Length) continue;
                 EyeMazeDirector.ChoiceView c = choices[i];
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
-                Set(_optionLabels[i], Strings.Get("ui.choice", ("n", i + 1), ("text", c.Available ? c.Text : Strings.Get("ui.locked_choice"))));
+                Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : Strings.Get("ui.locked_choice")));
 
             }
 
-            bool showReturn = d.CanReturnToStart || d.CanResumeMaze;
             if (_returnButton != null && _returnButton.gameObject.activeSelf != showReturn)
                 _returnButton.gameObject.SetActive(showReturn);
             if (showReturn)
             {
                 // 보이는 선택지 바로 다음 번호와 자리에 표시
                 string common = d.CanResumeMaze ? d.ResumeText : d.ReturnText;
-                Set(_returnLabel, Strings.Get("ui.choice", ("n", choices.Count + 1), ("text", common)));
+                Set(_returnLabel, ChoiceText(choices.Count + 1, common));
                 PlaceReturnButton(choices.Count);
             }
 
@@ -184,6 +198,106 @@ namespace EyeMaze
             string message = Prefixed(d.Personalize(d.Message), _messagePrefix);
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
+            UpdateChoiceCursor(d, node, choices.Count, showReturn);
+        }
+
+        /// <summary>
+        /// Play 중 보이는 선택지 버튼을 위아래로 고를 수 있게 잇고, 고른 버튼을 EventSystem의 선택으로 유지한다.
+        /// 옮기기와 Enter, 패드 A는 EventSystem의 UI 액션이 처리하고, Space는 여기서 고른 버튼의 클릭을 부른다.
+        /// 고른 선택지의 라벨은 _selectedLabelColor로 칠한다.
+        /// d, node, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey를 바꾼다.
+        /// </summary>
+        private void UpdateChoiceCursor(EyeMazeDirector d, DialogueScript.Node node, int count, bool showReturn)
+        {
+            EventSystem es = EventSystem.current;
+            if (!Application.isPlaying || es == null) return;
+            _cursorButtons.Clear();
+            _cursorLabels.Clear();
+            for (int i = 0; i < count && i < _optionButtons.Length; i++)
+            {
+                if (_optionButtons[i] == null) continue;
+                _cursorButtons.Add(_optionButtons[i]);
+                _cursorLabels.Add(i < _optionLabels.Length ? _optionLabels[i] : null);
+            }
+            if (showReturn && _returnButton != null)
+            {
+                _cursorButtons.Add(_returnButton);
+                _cursorLabels.Add(_returnLabel);
+            }
+            if (_cursorButtons.Count == 0)
+            {
+                _cursorKey = null;
+                return;
+            }
+            GameObject selected = es.currentSelectedGameObject;
+            Button current = _cursorButtons.Find(b => b.gameObject == selected);
+            // 다른 창이 입력을 막는 동안에는 선택을 비워 Enter가 선택지를 고르지 않게 한다.
+            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput)
+            {
+                if (current != null) es.SetSelectedGameObject(null);
+                PaintCursorLabels(null);
+                return;
+            }
+            string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
+            if (key != _cursorKey || current == null)
+            {
+                if (key != _cursorKey) LinkCursorNavigation();
+                _cursorKey = key;
+                current = _cursorButtons[0];
+                es.SetSelectedGameObject(current.gameObject);
+            }
+            PaintCursorLabels(current);
+            Keyboard kb = Keyboard.current;
+            if (kb != null && kb.spaceKey.wasPressedThisFrame && d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.TalkKeysBlocked)
+                current.onClick.Invoke();
+        }
+
+        /// <summary>
+        /// 보이는 선택지 버튼끼리 위아래 내비게이션을 잇는다. 맨 위에서 위로 가면 맨 아래로, 맨 아래에서 아래로 가면 맨 위로 돈다.
+        /// _cursorButtons를 사용하며, 각 버튼의 navigation을 바꾼다.
+        /// </summary>
+        private void LinkCursorNavigation()
+        {
+            int n = _cursorButtons.Count;
+            for (int i = 0; i < n; i++)
+            {
+                Navigation nav = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = _cursorButtons[(i - 1 + n) % n],
+                    selectOnDown = _cursorButtons[(i + 1) % n],
+                };
+                _cursorButtons[i].navigation = nav;
+            }
+        }
+
+        /// <summary>
+        /// 선택지 버튼에 쓸 글을 만든다. 번호를 붙이면 언어별 글(ui.choice)이 번호와 글을 잇는 순서를 정한다.
+        /// n(화면 번호), text, _showChoiceNumbers를 사용하며, 라벨에 쓸 글을 반환한다.
+        /// </summary>
+        private string ChoiceText(int n, string text)
+        {
+            return _showChoiceNumbers ? Strings.Get("ui.choice", ("n", n), ("text", text)) : text;
+        }
+
+        /// <summary>
+        /// 보이는 선택지 라벨을 칠한다. 고른 버튼의 라벨은 _selectedLabelColor, 나머지는 처음 칠하기 전의 원래 색이다.
+        /// selected(고른 버튼, 없으면 null), _cursorButtons, _cursorLabels를 사용하며, 라벨 색과 _labelBaseColors를 바꾼다.
+        /// </summary>
+        private void PaintCursorLabels(Button selected)
+        {
+            for (int i = 0; i < _cursorButtons.Count; i++)
+            {
+                Text label = _cursorLabels[i];
+                if (label == null) continue;
+                if (!_labelBaseColors.TryGetValue(label, out Color baseColor))
+                {
+                    baseColor = label.color;
+                    _labelBaseColors[label] = baseColor;
+                }
+                Color c = _cursorButtons[i] == selected ? _selectedLabelColor : baseColor;
+                if (label.color != c) label.color = c;
+            }
         }
 
         /// <summary>
