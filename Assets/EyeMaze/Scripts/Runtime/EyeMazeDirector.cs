@@ -340,6 +340,8 @@ namespace EyeMaze
         [NonSerialized] private float _respawnEffectT = -1f;
         // 미로 스테이지 진행 상태, 이미 나온 계기, 기다리는 계기, 한마디 표시 상태
         [NonSerialized] private bool _mazeStage;
+        // 시작 대화가 다음 씬으로 넘어가기를 요청했는지
+        [NonSerialized] private bool _nextSceneRequested;
         [NonSerialized] private readonly HashSet<string> _firedTriggers = new HashSet<string>();
         [NonSerialized] private readonly List<string> _pendingTriggers = new List<string>();
         [NonSerialized] private float _barkT;
@@ -507,7 +509,7 @@ namespace EyeMaze
         public float BlinkAmount => _blinkAmount;
         public string ReturnText => Strings.Get("ui.return_choice", _returnText);
 
-        /// <summary>대화 중이고 시작 장면이 아니며 4번 칸이 비어 있으면 처음 이야기로 돌아가는 공통 선택지를 고를 수 있다.</summary>
+        /// <summary>대화 중이고 시작 장면이 아니며 4번 칸이 비어 있으면 처음 이야기로 돌아가는 공통 선택지를 고를 수 있다. 상담에서 이 선택지를 끄면 고를 수 없다.</summary>
         public bool CanReturnToStart
         {
             get
@@ -516,14 +518,17 @@ namespace EyeMaze
                 DialogueScript.Node node = CurrentNode;
                 // 뒤로가기가 있는 장면에는 공통 선택지를 만들지 않음
                 // 빠져나가는 선택지를 막은 장면에도 만들지 않는다.
-                return !_mazeStage && _mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack && node.BackLabel != DialogueScript.NoExit;
+                return !_mazeStage && _mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack && node.BackLabel != DialogueScript.NoExit
+                       && (_activeCase == null || _activeCase.ReturnToStartChoice);
             }
         }
 
         /// <summary>시작 대화가 끝나 미로 스테이지에 들어와 있는지</summary>
         public bool MazeStage => _mazeStage;
+        /// <summary>시작 대화의 반응을 다 보여 주고 다음 씬으로 넘어가기를 요청했는지</summary>
+        public bool NextSceneRequested => _nextSceneRequested;
         // 결론 구슬 연출 중에는 미로로 돌아가는 선택지를 숨김
-        /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 조합 대화이거나, 고를 수 있는 선택지가 하나도 없을 때만 붙는다. 결론 구슬 연출 중에는 고를 수 없다.</summary>
+        /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
         public bool CanResumeMaze => _mazeStage && _mode == Mode.Talk && !IsReadingResponse && !_concluding;
         /// <summary>맞는 구슬을 끼운 뒤 선택지 없이 이어지는 문 앞 대화 중인지</summary>
         public bool IsAutoTalk => _autoTalk;
@@ -630,9 +635,11 @@ namespace EyeMaze
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => _mode == Mode.Talk && _responseLines.Count > 0;
         /// <summary>미로 스테이지로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 미로가 시작된다.</summary>
-        public bool AtMazeEntry => IsReadingResponse && _pendingGoto == DialogueScript.MazeGoto && _responseIndex >= _responseLines.Count - 1;
+        public bool AtMazeEntry => IsReadingResponse && (_pendingGoto == DialogueScript.MazeGoto || _pendingGoto == DialogueScript.NextSceneGoto) && _responseIndex >= _responseLines.Count - 1;
         // 마지막 결과 줄을 넘긴 그 프레임의 Space가 들여다보기를 켜지 않게 한다.
         private bool BlockTalkKeys => IsReadingResponse || _responseDoneFrame == Time.frameCount;
+        /// <summary>대답 줄을 넘기는 중이거나 마지막 줄을 막 넘긴 프레임이라 선택지를 고를 수 없는지</summary>
+        public bool TalkKeysBlocked => BlockTalkKeys;
 
         /// <summary>엔딩 대사를 끝까지 봤는지 (그 다음 입력부터 필드로 돌아갈 수 있음)</summary>
         public bool HeartFinished => _mode == Mode.Ending && _heartIndex >= EndingLines.Count - 1;
@@ -957,6 +964,17 @@ namespace EyeMaze
         {
             _mazeStage = true;
             EnterGaze();
+        }
+
+        /// <summary>
+        /// 시작 대화 없이 지금 상담의 미로 스테이지를 바로 시작한다. 앞 씬에서 눈으로 파고들어 넘어왔을 때 쓴다.
+        /// 입력값은 없으며, 대화 칸 문구를 비우고 _mazeStage와 모드, 시선 표시를 바꾼다.
+        /// </summary>
+        public void StartMazeNow()
+        {
+            _message = "";
+            _messageUnread = false;
+            StartMazeStage();
         }
 
         /// <summary>
@@ -2002,6 +2020,8 @@ namespace EyeMaze
         /// </summary>
         public void ChooseCommonChoice()
         {
+            // 대답 마지막 줄을 넘긴 그 누름이나, 만남 화면 밖의 누름으로 공통 선택지가 골라지지 않게 한다.
+            if (_responseDoneFrame == Time.frameCount || !_acceptInput) return;
             // 조합 대화에서는 조합을 그만두고 미로로 돌아간다. 추리 질문을 지워 대화 칸이 내려가게 한다.
             if (_combineNode != null && CanResumeMaze)
             {
@@ -2079,7 +2099,8 @@ namespace EyeMaze
         /// </summary>
         public void ChooseOption(int index)
         {
-            if (_mode == Mode.Ending || IsReadingResponse || _concluding) return;
+            // 대답 마지막 줄을 넘긴 그 누름(Enter, 패드 A)으로 다음 선택지가 골라지지 않게 한다.
+            if (_mode == Mode.Ending || BlockTalkKeys || _concluding) return;
             if (_mode == Mode.Gaze) { _message = Strings.Get("msg.no_talk_in_gaze"); return; }
             DialogueScript.Node node = CurrentNode;
             if (node == null || index < 0) return;
@@ -2202,9 +2223,9 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 선택지 반응을 다 보인 뒤 다음으로 넘어간다. @maze면 미로 스테이지를 시작하고, 장면 id면 그 장면으로 간다.
+        /// 선택지 반응을 다 보인 뒤 다음으로 넘어간다. @maze면 미로 스테이지를 시작하고, @next면 다음 씬 요청을 켜고, 장면 id면 그 장면으로 간다.
         /// 갈 곳이 없으면 시작 대화에서는 그 장면에 머물고, 미로 스테이지의 대화에서는 미로로 돌아간다.
-        /// gotoId를 사용하며, 지금 장면 또는 모드를 바꾼다.
+        /// gotoId를 사용하며, 지금 장면, 모드 또는 _nextSceneRequested를 바꾼다.
         /// </summary>
         private void AfterResponse(string gotoId)
         {
@@ -2219,6 +2240,7 @@ namespace EyeMaze
                 return;
             }
             if (gotoId == DialogueScript.MazeGoto) StartMazeStage();
+            else if (gotoId == DialogueScript.NextSceneGoto) _nextSceneRequested = true;
             else if (!string.IsNullOrEmpty(gotoId)) GoTo(gotoId);
             else if (_mazeStage && _mode == Mode.Talk) ResumeMaze();
         }
@@ -2259,22 +2281,22 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 첫 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(0)과 같은 상태를 바꾼다.
+        /// 첫 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(0)과 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption0() => ChooseOption(0);
+        public void ChooseOption0() { if (_acceptInput) ChooseOption(0); }
 
         /// <summary>
-        /// 두 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(1)과 같은 상태를 바꾼다.
+        /// 두 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(1)과 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption1() => ChooseOption(1);
+        public void ChooseOption1() { if (_acceptInput) ChooseOption(1); }
 
         /// <summary>
-        /// 세 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(2)와 같은 상태를 바꾼다.
+        /// 세 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(2)와 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption2() => ChooseOption(2);
+        public void ChooseOption2() { if (_acceptInput) ChooseOption(2); }
 
         /// <summary>
         /// 공통 선택지를 고르고 대화를 시작 장면으로 되돌린다. 동공, 파편, 이야기 기록은 그대로 둔다.

@@ -18,6 +18,9 @@ namespace EyeMaze
     [ExecuteAlways]
     public class OpeningMonologue : MonoBehaviour
     {
+        // 넘김 표시가 한 주기 중 보이는 비율
+        private const float NEXT_MARK_ON_RATIO = 0.625f;
+
         private static OpeningMonologue _current;
 
         [Header("재생")]
@@ -40,6 +43,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("fadeOutSeconds")] private float _fadeOutSeconds = 1.4f;
         [Tooltip("줄이 바뀔 때 잠깐 비워 두는 시간(초)")]
         [SerializeField, FormerlySerializedAs("gapBetweenLines")] private float _gapBetweenLines = 0.25f;
+        [Tooltip("넘김 표시가 한 번 켜졌다 꺼지는 데 걸리는 시간(초). 길수록 천천히 깜빡인다")]
+        [SerializeField, Min(0.1f)] private float _nextMarkBlinkSeconds = 0.8f;
 
         [NonSerialized] private bool _playing;
         [NonSerialized] private bool _finishing;
@@ -99,7 +104,7 @@ namespace EyeMaze
             if (_nextMark != null)
             {
                 _blinkT += dt;
-                bool show = !typing && Mathf.Repeat(_blinkT, 0.8f) < 0.5f;
+                bool show = !typing && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
                 if (_nextMark.enabled != show) _nextMark.enabled = show;
             }
 
