@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
+using TMPro;
+
 namespace EyeMaze
 {
     /// <summary>디렉터 상태를 UI에 보여준다. 에디트 모드에서도 갱신된다.</summary>
@@ -29,6 +31,16 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("memories")] private Text _memories;
         [Tooltip("대화(반응) 앞에 붙는 표시")]
         [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "* ";
+
+        [Header("말과 독백 구분")]
+        [Tooltip("켜면 책상 시작 대화에서 손님의 말 줄에 이름 칸을 띄우고 따옴표를 떼며, 독백 줄은 독백 색 기울임으로 보인다. 줄 앞 표시는 붙이지 않는다")]
+        [SerializeField] private bool _markSpeech;
+        [Tooltip("손님이 말하는 줄에서만 켜는 이름 칸. Play 중에만 켜고 끈다")]
+        [SerializeField] private GameObject _nameBox;
+        [Tooltip("이름 칸 안에 말하는 사람의 이름을 쓰는 글")]
+        [SerializeField] private TMP_Text _nameLabel;
+        [Tooltip("독백 줄의 글자색")]
+        [SerializeField] private Color _thoughtColor = new Color(0.68f, 0.68f, 0.68f, 1f);
 
         [Header("내담자 얼굴")]
         [Tooltip("지금 상담 중인 내담자의 초상화를 보여 주는 Image. 초상화가 없으면 숨긴다")]
@@ -195,9 +207,14 @@ namespace EyeMaze
 
             // 보일 글이나 선택지가 있을 때만 대화 칸을 올리고, 다 올라온 뒤에 글을 찍는다.
             // 대화 칸이 올라와 있는 동안은 미로에서 움직일 수 없으므로 언제나 뒤의 눈을 어둡게 한다.
-            string message = Prefixed(d.Personalize(d.Message), _messagePrefix);
+            bool marking = _markSpeech && d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
+            string message = marking
+                ? MarkSpeech(d.Personalize(d.Message), d.ShowingThought)
+                : Prefixed(d.Personalize(d.Message), _messagePrefix);
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
+            if (_markSpeech && Application.isPlaying)
+                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.ShowingThought, p);
             UpdateChoiceCursor(d, node, choices.Count, showReturn);
         }
 
@@ -604,6 +621,44 @@ namespace EyeMaze
                 else if (lines[i].Trim().Length > 0) lines[i] = new string(' ', prefix.Length) + lines[i];
             }
             return string.Join("\n", lines);
+        }
+
+        /// <summary>
+        /// 대화 칸 글을 말과 독백에 맞는 모양으로 바꾼다. 말이면 각 줄의 큰따옴표를 떼고, 독백이면 _thoughtColor 기울임으로 감싼다.
+        /// text와 thought(독백인지)를 사용하며, 바꾼 글을 반환한다.
+        /// </summary>
+        private string MarkSpeech(string text, bool thought)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            if (thought) return $"<i><color=#{ColorUtility.ToHtmlStringRGBA(_thoughtColor)}>{text}</color></i>";
+            string[] lines = text.Split('\n');
+            for (int i = 0; i < lines.Length; i++) lines[i] = Unquoted(lines[i]);
+            return string.Join("\n", lines);
+        }
+
+        /// <summary>
+        /// 큰따옴표로 감싼 줄에서 앞뒤 따옴표를 뗀다. 따옴표로 시작하지 않는 줄은 그대로 둔다.
+        /// line을 사용하며, 따옴표를 뗀 줄을 반환한다.
+        /// </summary>
+        private static string Unquoted(string line)
+        {
+            string s = line.Trim();
+            if (s.Length == 0 || (s[0] != '"' && s[0] != '“')) return line;
+            s = s.Substring(1);
+            if (s.Length > 0 && (s[s.Length - 1] == '"' || s[s.Length - 1] == '”')) s = s.Substring(0, s.Length - 1);
+            return s;
+        }
+
+        /// <summary>
+        /// 이름 칸을 켜거나 끄고, 켜면 지금 손님의 이름을 쓴다.
+        /// show와 p(지금 손님)를 사용하며, _nameBox의 활성 상태와 _nameLabel의 글을 바꾼다.
+        /// </summary>
+        private void UpdateNameBox(bool show, Person p)
+        {
+            if (_nameBox.activeSelf != show) _nameBox.SetActive(show);
+            if (!show) return;
+            string name = p != null ? Strings.Name(p.DisplayName) : "";
+            if (_nameLabel.text != name) _nameLabel.text = name;
         }
 
         /// <summary>
