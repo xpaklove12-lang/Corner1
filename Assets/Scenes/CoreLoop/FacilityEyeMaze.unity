@@ -8425,6 +8425,7 @@ MonoBehaviour:
   _nextMark: {fileID: 2135749116}
   _fadeOutSeconds: 1.4
   _gapBetweenLines: 0.25
+  _nextMarkBlinkSeconds: 0.8
 --- !u!225 &246657571
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -18058,6 +18059,9 @@ MonoBehaviour:
   _eyeAnchor: {fileID: 1265701163}
   _deskView: {fileID: 326856314}
   _startEncounterNpc: {fileID: 0}
+  _nextScene: 
+  _nextSceneFadeSeconds: 1.5
+  _mazeHandoffNpc: {fileID: 0}
   _state: 0
   _currentNpc: {fileID: 2118138529}
   _fieldText: 
@@ -20455,6 +20459,10 @@ MonoBehaviour:
   _message: {fileID: 929421023}
   _memories: {fileID: 981459050}
   _messagePrefix: '* '
+  _markSpeech: 0
+  _nameBox: {fileID: 0}
+  _nameLabel: {fileID: 0}
+  _thoughtColor: {r: 0.68, g: 0.68, b: 0.68, a: 1}
   _clientFace: {fileID: 900000124}
   _clientFacePanel: {fileID: 900000101}
   _optionButtons:
@@ -20472,6 +20480,9 @@ MonoBehaviour:
   _optionOrbGap: 12
   _returnButton: {fileID: 950528596}
   _returnLabel: {fileID: 242840088}
+  _choiceWindow: {fileID: 0}
+  _showChoiceNumbers: 1
+  _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
   _highlightSeconds: 0.6
   _memoryRows:
   - {fileID: 440333893}
@@ -41474,6 +41485,7 @@ MonoBehaviour:
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 085c26d92fdf5e84d837c42edb6f16b2, type: 3}
+  _returnToStartChoice: 1
   _fragmentGroups:
   - {fileID: 650812699}
   - {fileID: 1341038375}
@@ -41485,6 +41497,7 @@ MonoBehaviour:
   - fac_gate_3
   _doubtFlag: fac_gate_1
   _irisPattern: []
+  _startInGaze: 0
   _lastLayerOrder:
   - fac_blank_checklist
   - fac_draft_record
@@ -45276,9 +45289,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.07098866, y: -0.12558177, z: -0}
+  - {x: 0.05077481, y: 0.12865199, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.07098866, y: 0.12558177, z: 0}
+  - {x: -0.05077481, y: -0.12865199, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -56641,6 +56654,7 @@ GameObject:
   - component: {fileID: 1413807252}
   - component: {fileID: 1413807250}
   - component: {fileID: 1413807251}
+  - component: {fileID: 1413807253}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -56722,6 +56736,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1413807253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413807249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalCameraData
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!1 &1415303241
 GameObject:
   m_ObjectHideFlags: 0
@@ -62797,7 +62855,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.36550933
+    widthMultiplier: 0.3551506
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -62824,8 +62882,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.27450982}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.27450982}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.25490198}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.25490198}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -75778,9 +75836,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.08793127, y: 0.049649525, z: -0}
+  - {x: -0.090039186, y: 0.035585932, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.08793127, y: -0.049649525, z: 0}
+  - {x: 0.090039186, y: -0.035585932, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
