@@ -17,6 +17,8 @@ namespace EyeMaze
         [Tooltip("상담 순서 (작을수록 먼저)")]
         [SerializeField, FormerlySerializedAs("order")] private int _order;
         [SerializeField, FormerlySerializedAs("personName")] private string _personName = "은재";
+        [Tooltip("켜면 이 사람이 자기 이름을 말하는 줄 전까지 대화창과 대화 기록의 이름을 ???로 보인다")]
+        [SerializeField] private bool _hideNameUntilIntro;
         [Tooltip("엔딩/심연 문구에서 쓰는 3인칭 (그녀 / 그)")]
         [SerializeField, FormerlySerializedAs("pronoun")] private string _pronoun = "그녀";
         [Tooltip("필드에 앉아 있는 이 사람")]
@@ -77,6 +79,7 @@ namespace EyeMaze
 
         public int Order => _order;
         public string PersonName => _personName;
+        public bool HideNameUntilIntro => _hideNameUntilIntro;
         public string Pronoun => _pronoun;
         public FieldNPC Npc => _npc;
         public TextAsset DialogueCsv => _dialogueCsv;

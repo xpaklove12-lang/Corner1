@@ -24381,6 +24381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
   _personName: "\uB098\uB514\uC544"
+  _hideNameUntilIntro: 1
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}

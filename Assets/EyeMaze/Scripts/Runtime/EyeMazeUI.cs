@@ -246,7 +246,7 @@ namespace EyeMaze
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
             if (_markSpeech && Application.isPlaying)
-                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.ShowingThought, p);
+                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.ShowingThought, d.SpeakerName);
             UpdateChoiceCursor(d, node, choices.Count, showReturn);
         }
 
@@ -727,13 +727,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 이름 칸을 켜거나 끄고, 켜면 지금 손님의 이름을 쓴다.
-        /// show와 p(지금 손님)를 사용하며, _nameBox의 활성 상태와 _nameLabel의 글을 바꾼다.
+        /// show와 speaker(원래 이름, 자기소개 전이면 ???)를 사용하며, _nameBox의 활성 상태와 _nameLabel의 글을 바꾼다.
         /// </summary>
-        private void UpdateNameBox(bool show, Person p)
+        private void UpdateNameBox(bool show, string speaker)
         {
             if (_nameBox.activeSelf != show) _nameBox.SetActive(show);
             if (!show) return;
-            string name = p != null ? Strings.Name(p.DisplayName) : "";
+            string name = Strings.Name(speaker);
             if (_nameLabel.text != name) _nameLabel.text = name;
         }
 

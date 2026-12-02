@@ -414,6 +414,8 @@ namespace EyeMaze
         [NonSerialized] private int _responseIndex;
         [NonSerialized] private string _pendingGoto;
         [NonSerialized] private int _responseDoneFrame = -1;
+        // 손님이 자기 이름을 말하기 전이라 이름을 ???로 보이는 중인지
+        [NonSerialized] private bool _nameHidden;
         // 화면에 보이는 선택지의 CSV 순번 목록 추가
         [NonSerialized] private readonly List<int> _visibleChoiceIndices = new List<int>();
         // 부담감을 없애며 휴식 신호, 대사 표시, 승낙 상태를 지움
@@ -682,6 +684,9 @@ namespace EyeMaze
 
         private string Name => _person != null ? _person.DisplayName : "그 사람";
 
+        /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
+        public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _person != null ? _person.DisplayName : "";
+
         private List<string> EndingLines
         {
             get
@@ -870,6 +875,7 @@ namespace EyeMaze
             if (c == null) return;
             _activeCase = c;
             if (_person != null) _person.DisplayName = c.PersonName;
+            _nameHidden = c.HideNameUntilIntro;
             _endings = c.Endings;
             // 신뢰와 부담감을 없애며 엔딩 판정 기준은 열쇠 파편만 읽음. 열쇠 파편을 못 찾으면 알리고, 파편 조건은 충족되지 않은 것으로 본다.
             _keyFlag = c.KeyFlag;
@@ -2191,6 +2197,7 @@ namespace EyeMaze
             {
                 _message = (response ?? "") + notes;
                 _messageUnread = true;
+                RevealNameIfSaid();
                 AfterResponse(gotoId);
                 return;
             }
@@ -2199,6 +2206,7 @@ namespace EyeMaze
             _responseIndex = 0;
             _pendingGoto = gotoId;
             _message = _responseLines[0];
+            RevealNameIfSaid();
         }
 
         /// <summary>
@@ -2212,6 +2220,7 @@ namespace EyeMaze
             {
                 _responseIndex++;
                 _message = _responseLines[_responseIndex];
+                RevealNameIfSaid();
                 return;
             }
             // 마지막 줄은 메시지 줄에 남긴 채 다음 장면으로 간다. 이 줄 뒤에 띄울 상황 글이 있으면 그 글로 바꾼다.
@@ -2410,15 +2419,39 @@ namespace EyeMaze
         /// </summary>
         private void ShowGreeting(string greet)
         {
+            bool hidden = _nameHidden;
             foreach (string l in greet.Split('\n'))
             {
                 string text = l;
                 if (text.Trim().Length == 0) continue;
                 // 인사 속 서술 줄은 이름 없이 서술로 남김
                 bool spoken = IsSpokenLine(text);
-                DialogueLog.Add(spoken ? Name : "", LogText(() => text), false, spoken ? FieldNPC.PortraitOf(Name) : null);
+                // 자기 이름을 말하는 줄부터 기록에 이름을 남긴다.
+                if (hidden && SaysName(text)) hidden = false;
+                string speaker = hidden ? Strings.UNKNOWN_SPEAKER : Name;
+                DialogueLog.Add(spoken ? speaker : "", LogText(() => text), false, spoken ? FieldNPC.PortraitOf(Name) : null);
             }
             ShowResponse(greet, "", null);
+        }
+
+        /// <summary>
+        /// 이름을 숨긴 동안 대화 칸의 지금 줄이 손님이 자기 이름을 말하는 줄이면 이름을 보이게 한다.
+        /// _message와 지금 손님 이름을 사용하며, _nameHidden을 바꾼다.
+        /// </summary>
+        private void RevealNameIfSaid()
+        {
+            if (_nameHidden && SaysName(_message)) _nameHidden = false;
+        }
+
+        /// <summary>
+        /// line이 지금 손님이 하는 말이고 그 안에 손님 이름(원래 이름이나 지금 언어 이름)이 들어 있는지 돌려준다.
+        /// line과 지금 케이스의 이름을 사용하며, 이름을 말하는 줄이면 true를 반환한다.
+        /// </summary>
+        private bool SaysName(string line)
+        {
+            if (_activeCase == null || string.IsNullOrEmpty(line) || !IsSpokenLine(line)) return false;
+            string name = _activeCase.PersonName;
+            return line.Contains(name) || line.Contains(Strings.Name(name));
         }
 
         /// <summary>

@@ -26,7 +26,8 @@ namespace EyeMaze
         /// <summary>손님 3인칭 번역 key 앞부분. pron.원래이름</summary>
         public const string PRONOUN_PREFIX = "pron.";
         private const string NARRATION_SPEAKER = "-";
-        private const string UNKNOWN_SPEAKER = "???";
+        /// <summary>이름을 모르는 화자. 이름 번역을 거치지 않고 그대로 보인다.</summary>
+        public const string UNKNOWN_SPEAKER = "???";
         private const char HANGUL_FIRST = '가';
         private const char HANGUL_LAST = '힣';
         private const int HANGUL_FINAL_COUNT = 28;

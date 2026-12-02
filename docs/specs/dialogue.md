@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-44`
+접두어 `DLG` · 다음 번호 `DLG-45`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -135,6 +135,13 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 디렉터 인스펙터의 "엔딩 바로 보기" 버튼은 엔딩 id로 이름을 단다.
 
+### 자기소개 전 이름 숨기기 (DLG-44)
+
+처음 만난 손님이 자기 이름을 말하기 전에는 대화창 이름 칸과 대화 기록에 이름 대신 "???"를 보인다.
+
+- 손님이 자기 이름이 들어간 말을 하는 줄부터 이름을 보인다.
+- 상담마다 켜고 끈다. 기본은 꺼져 있다.
+
 ### 손님마다 만남 시작 방식 (DLG-35)
 
 손님마다 만남에 들어가자마자 눈을 들여다볼지, 손님의 첫마디와 시작 대화부터 할지를 정한다.
@@ -249,6 +256,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-36 | `EyeMazeUI`, `EyeMazeDirector.SituationInDialogue` |
 | DLG-37 | `EyeMazeDirector.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
+| DLG-44 | `ClientCase.HideNameUntilIntro`, `EyeMazeDirector.SpeakerName`, `EyeMazeDirector.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `EyeMazeUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 
