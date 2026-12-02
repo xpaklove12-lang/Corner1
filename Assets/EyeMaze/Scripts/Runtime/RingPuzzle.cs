@@ -13,7 +13,8 @@ namespace EyeMaze
     /// 풀리거나 그만두면 같은 연출을 거꾸로 하고, Open에 넘긴 콜백으로 결과를 알린다.
     /// </summary>
     [ExecuteAlways]
-    public class RingPuzzle : MonoBehaviour
+    // 파편 퍼즐 공통 바탕(FragmentPuzzle)을 잇도록 바꿈
+    public class RingPuzzle : FragmentPuzzle
     {
         private const float ANGLE_EPS = 0.01f;
         private const float RADIUS_EPS = 0.001f;
@@ -178,9 +179,8 @@ namespace EyeMaze
         private readonly List<float> _extraWidthBefore = new List<float>();
 
         /// <summary>퍼즐이 열려 있는지 (확대, 푸는 중, 풀린 뒤 머묾, 빠져나옴 모두)</summary>
-        public bool IsOpen => _phase != Phase.Closed;
-        /// <summary>다 맞췄는지. 리셋하면 다시 false가 된다</summary>
-        public bool IsSolved { get; private set; }
+        public override bool IsOpen => _phase != Phase.Closed;
+        // 다 맞췄는지(IsSolved)는 공통 바탕 FragmentPuzzle로 옮김
         /// <summary>미로 벽에 곱할 투명도. 퍼즐이 나타날수록 미로가 흐려진다</summary>
         public float MazeAlpha => 1f - _alpha;
         /// <summary>층 수</summary>
@@ -224,7 +224,8 @@ namespace EyeMaze
         /// 다 맞추면 빛나며 머문 뒤 onSolved를 부르고, 확대된 채 Close가 불릴 때까지 기다린다. onSolved가 없으면 바로 빠져나온다.
         /// onSolved(다 맞춘 뒤 부를 콜백), onClosed(닫힌 뒤 부를 콜백, 풀었으면 true), origin(월드 좌표), tint(파편 색), 미로를 사용하며, 단계, 층 상태, 뒤 원 색, 확대 중심, 미로의 원래 자리와 가림 설정을 바꾼다.
         /// </summary>
-        public void Open(Action onSolved, Action<bool> onClosed, Vector3 origin, Color tint)
+        // 공통 바탕의 열기를 재정의하도록 바꿈
+        public override void Open(Action onSolved, Action<bool> onClosed, Vector3 origin, Color tint)
         {
             // 파편 색을 검정에 조금 섞어 흰 그림이 잘 보이는 어두운 톤으로 만든다.
             _openBackdrop = _useFragmentColor ? Color.Lerp(Color.black, new Color(tint.r, tint.g, tint.b, 1f), _fragmentColorAmount) : _backdropColor;
@@ -255,7 +256,8 @@ namespace EyeMaze
         /// 퍼즐을 처음 어긋난 상태로 되돌린다. 열려 있으면 콜백 없이 바로 닫고 미로를 되돌린다.
         /// _startOffsets를 사용하며, 층 상태, IsSolved, 단계, 미로의 자리와 가림 설정을 바꾼다.
         /// </summary>
-        public void ResetState()
+        // 공통 바탕의 되돌리기를 재정의하도록 바꿈
+        public override void ResetState()
         {
             if (Application.isPlaying && IsOpen) RestoreMaze();
             _phase = Phase.Closed;
@@ -587,7 +589,8 @@ namespace EyeMaze
         /// 다 맞춘 뒤 기다리던 퍼즐을 닫는다. 눈동자 안이 파편에서 빠져나온 뒤 onClosed(true)를 부른다. 기다리는 중이 아니면 아무것도 하지 않는다.
         /// 입력값은 없으며, 단계와 _t를 바꾼다.
         /// </summary>
-        public void Close()
+        // 공통 바탕의 닫기를 재정의하도록 바꿈
+        public override void Close()
         {
             if (_phase == Phase.Waiting) BeginClose(true);
         }

@@ -21,6 +21,8 @@ namespace EyeMaze
         public const string Abyss = "@abyss";
         // 처음 마주 앉자마자 상대가 먼저 하는 말 id 추가
         public const string Greet = "@greet";
+        // 미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디 id 추가
+        public const string Gaze = "@gaze";
         public const string TRUTH = "truth";
         public const string HALF = "half";
         public const string LEAVE = "leave";
@@ -91,7 +93,8 @@ namespace EyeMaze
 
                 if (id.StartsWith("@"))
                 {
-                    if (id != Intro && id != Idle && id != Abyss && id != Greet) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss}, {Greet} 중 하나).");
+                    // 미로를 처음 들여다볼 때 상대의 첫마디 id(@gaze)도 받음
+                    if (id != Intro && id != Idle && id != Abyss && id != Greet && id != Gaze) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss}, {Greet}, {Gaze} 중 하나).");
                     if (line.Length == 0) continue;
                     s._texts[id] = s._texts.TryGetValue(id, out string prev) ? prev + "\n" + line : line;
                     continue;

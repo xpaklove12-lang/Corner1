@@ -86,7 +86,8 @@ namespace EyeMaze.EditorTools
             ClientCase first = AllCases().First(c => CsvName(c) == FIRST_CSV);
             var csv = AssetDatabase.LoadAssetAtPath<TextAsset>(MUTINY_CSV_PATH);
             MemoryFragment template = first.Fragments().FirstOrDefault();
-            MemoryFragment puzzleSource = first.Fragments().FirstOrDefault(f => f.Puzzle != null);
+            // 파편 퍼즐 칸이 공통 바탕이 되어 고리 퍼즐이 붙은 파편만 고름
+            MemoryFragment puzzleSource = first.Fragments().FirstOrDefault(f => f.Puzzle is RingPuzzle);
             if (csv == null || template == null || puzzleSource == null || first.FragmentGroups.Count < 3)
             {
                 EditorUtility.DisplayDialog("반란 미로", "반란 대화 CSV, 첫 상담의 파편 묶음 셋, 층 맞추기 퍼즐이 붙은 파편이 모두 있어야 한다.", "확인");
@@ -97,7 +98,8 @@ namespace EyeMaze.EditorTools
             int undoGroup = Undo.GetCurrentGroup();
 
             ClientCase mutiny = CreateCase(first, csv);
-            RingPuzzle puzzle = CreatePuzzle(puzzleSource.Puzzle);
+            // 공통 바탕 칸을 고리 퍼즐로 바꿔 읽음
+            RingPuzzle puzzle = CreatePuzzle((RingPuzzle)puzzleSource.Puzzle);
             GameObject[] groups = new GameObject[3];
             for (int layer = 0; layer < groups.Length; layer++)
                 groups[layer] = CreateGroup(first.FragmentGroups[layer]);

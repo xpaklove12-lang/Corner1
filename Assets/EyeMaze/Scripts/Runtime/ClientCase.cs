@@ -36,6 +36,7 @@ namespace EyeMaze
         [Tooltip("이 손님의 홍채 무늬 장. 파편을 읽을 때마다 앞에서부터 한 장씩 숨은 벽으로 막히고, 다 모으면 무늬가 완성된다")]
         [SerializeField] private List<IrisPatternSheet> _irisPattern = new List<IrisPatternSheet>();
 
+
         // 시작 감정과 감정별 눈 표현 추가
         [Header("감정")]
         [Tooltip("상담 시작 때의 감정")]
@@ -81,6 +82,8 @@ namespace EyeMaze
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;
         /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며 없으면 null이다.</summary>
         public string GreetLines => EndingData?.Text(EndingScript.Greet);
+        /// <summary>미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디. 회차 CSV의 @gaze이며 없으면 null이다.</summary>
+        public string GazeLine => EndingData?.Text(EndingScript.Gaze);
         public string EntryLine => Strings.Scene(_entryLine);
         /// <summary>결말 목록. 엔딩 CSV가 있으면 그걸, 없으면 인스펙터의 목록을 쓴다.</summary>
         public List<EndingDef> Endings

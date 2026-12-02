@@ -167,7 +167,8 @@ namespace EyeMaze
             // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             // 미로를 걷다 시작한 대화는 장면 글을 대화 칸에만 보이도록 가운데 창을 띄우지 않음
             bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            _situationPopup.Present(sit, gazing || mazeTalk || d.IsAutoTalk || d.IsCombining ? null : sit);
+            // 병합 때 빠진 책상 화면 조건을 되살림. 책상 화면의 시작 대화는 상황 글을 대화 칸에 보이므로 가운데 창을 띄우지 않음
+            _situationPopup.Present(sit, gazing || mazeTalk || d.IsAutoTalk || d.IsCombining || d.SituationInDialogue ? null : sit);
             // 새로 얻은 파편 줄을 강조해 표시
             // 줄 버튼이 있으면 머리글만 글로 쓰고 파편은 줄 버튼으로 보인다
             if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.CollectedSummary()));
@@ -523,7 +524,8 @@ namespace EyeMaze
                 _returnAnchorMin = rt.anchorMin;
                 _returnAnchorMax = rt.anchorMax;
             }
-            bool hasSlot = count < _optionButtons.Length;
+            // 선택지를 다시 배치한 뒤에는 다음 버튼 자리가 예전 배치라 겹치므로 씬 저장 자리를 씀
+            bool hasSlot = _laidOut < 0 && count < _optionButtons.Length;
             RectTransform slot = hasSlot ? (RectTransform)_optionButtons[count].transform : null;
             rt.anchorMin = hasSlot ? slot.anchorMin : _returnAnchorMin;
             rt.anchorMax = hasSlot ? slot.anchorMax : _returnAnchorMax;

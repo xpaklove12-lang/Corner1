@@ -413,6 +413,8 @@ namespace EyeMaze
             _state = State.Encounter;
             if (_director != null)
             {
+                // 상담을 불러오며 초기화할 때도 책상 화면을 알도록 먼저 알림
+                _director.StartsAtDesk = _deskView != null;
                 _director.AcceptInput = true;
                 if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.ExitGaze("");
             }
