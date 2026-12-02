@@ -18057,8 +18057,8 @@ MonoBehaviour:
   _player: {fileID: 280656058}
   _director: {fileID: 534245099}
   _eyeAnchor: {fileID: 1265701163}
-  _deskView: {fileID: 326856314}
-  _startEncounterNpc: {fileID: 0}
+  _deskView: {fileID: 0}
+  _startEncounterNpc: {fileID: 2118138529}
   _nextScene: 
   _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 0}
@@ -41497,7 +41497,7 @@ MonoBehaviour:
   - fac_gate_3
   _doubtFlag: fac_gate_1
   _irisPattern: []
-  _startInGaze: 0
+  _startInGaze: 1
   _lastLayerOrder:
   - fac_blank_checklist
   - fac_draft_record
