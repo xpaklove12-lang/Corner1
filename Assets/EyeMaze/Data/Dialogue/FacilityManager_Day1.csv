@@ -1,5 +1,8 @@
 ﻿section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,title,after,speaker,memo,ending_need,emotion,trigger
-dialogue,FacilityManager,confess_1,설비 관리자가 대답을 기다린다.,네. 듣고 있을게요.,"""좋습니다. 솔직하게 말할게요. 이번 한 번만.""\n""기록엔 '폭발, 자원 손실'이라고 되어 있죠.""\n""그 기록이 틀렸다는 거, 저는 처음부터 알고 있었어요.""",,,0.03,confess_2,,,,,,고백 1. 시작 장면. 첫마디 뒤 바로 나온다,,,
+dialogue,FacilityManager,lead_1,"내가 시선을 거두지 않자, 그녀의 웃음이 조금씩 가라앉는다.",그때의 폭발 이야기를 하실 때마다 목소리에 힘이 조금 들어가는 것 같아요. 혹시 알고 계셨어요?,"""제가요?""",,,0.03,lead_2,,,,,,유도 1. 시작 장면. 첫마디 뒤 바로 나온다,,,
+dialogue,FacilityManager,lead_2,,제가 듣기에는… 폭발의 원인이 단순히 설비가 고장 났다는 것만은 아닌 것 같다는 생각이 들었어요. 제가 틀렸을 수도 있고요.,"""….""",,,0.03,lead_3,,none,,,,유도 2,,,
+dialogue,FacilityManager,lead_3,,"혹시 말하기 망설여지는 이유가 있다면, 그것부터 이야기해 봐도 좋고요.","""……""\n설비 관리자가 늘 하던 대로 웃으려다, 그만둔다.\n""…아. 이건 농담으로 넘길 타이밍이 아니네요.""",,,0.03,confess_1,,none,,,,유도 3. 고르면 고백으로 간다,,anxious,
+dialogue,FacilityManager,confess_1,설비 관리자가 대답을 기다린다.,네. 듣고 있을게요.,"""좋습니다. 솔직하게 말할게요. 이번 한 번만.""\n""기록엔 '폭발, 자원 손실'이라고 되어 있죠.""\n""그 기록이 틀렸다는 거, 저는 처음부터 알고 있었어요.""",,,0.03,confess_2,,none,,,,고백 1,,,
 dialogue,FacilityManager,confess_2,설비 관리자가 내 얼굴을 살핀다. 놀라는지 보려는 것처럼.,틀린 기록이었어요?,"""반만요. 자원도 날아갔으니까. 다만 기록은 거기서 멈춰 있죠.""\n""그날 터진 건 사고가 아니었습니다. 반란이었어요.""",,,0.03,confess_3,,none,,,,고백 2,,,
 dialogue,FacilityManager,confess_2,,왜 바로잡지 않으셨어요?,"""그 얘기는 조금 이따 할게요. 순서대로 말하고 싶어서요.""\n""그날 터진 건 사고가 아니었습니다. 반란이었어요.""",,,0.03,confess_3,,,,,,,,,
 dialogue,FacilityManager,confess_3,설비 관리자가 잠시 말을 고른다.,그때 설비 관리자님은 어디 계셨어요?,"""고치러 뛰어갔죠. 불 끄고, 막힌 데 뚫고, 끊긴 데 잇고.""\n""제가 할 수 있는 건 전부 했어요.""",,,0.03,confess_4,,none,,,,고백 3,,,
@@ -17,8 +20,5 @@ ending,FacilityManager,@intro,,설비 관리자가 맞은편에 앉아 있다. �
 ending,FacilityManager,@greet,,"설비 관리자가 눈을 몇 번 깜빡이더니, 나를 마주 본다.",,,,,,,,,,,처음 마주 앉자마자 나오는 줄. 그녀는 주인공이 마음속을 들여다본 줄 모른다,,,
 ending,FacilityManager,@greet,,"""…왜 그렇게 빤히 보세요? 제 얼굴에 뭐 묻었어요?""",,,,,,,,,,,,,,
 ending,FacilityManager,@greet,,"""상담가님 눈빛이 꼭 고장 난 데 찾을 때 제 눈빛 같네요.""",,,,,,,,,,,,,,
-ending,FacilityManager,@greet,,"내가 시선을 거두지 않자, 그녀의 웃음이 조금씩 가라앉는다.",,,,,,,,,,,,,,
-ending,FacilityManager,@greet,,"설비 관리자가 늘 하던 대로 웃으려다, 그만둔다.",,,,,,,,,,,,,,
-ending,FacilityManager,@greet,,"""…아. 이건 농담으로 넘길 타이밍이 아니네요.""",,,,,,,,,,,,,,
 ending,FacilityManager,@idle,,설비 관리자가 손가락으로 책상 모서리를 톡톡 두드린다.,,,,,,,,,,,기다릴 때 상황 칸,,,
 ending,FacilityManager,truth,설비 관리자가 손을 털며 의자에 다시 앉는다.,"""자, 이제 보일 거예요.""",,,,,,,,엔딩 · 고칠 수 없는 것,,,호출 단말을 고친 뒤 엔딩. 제목은 인스펙터용,,,
