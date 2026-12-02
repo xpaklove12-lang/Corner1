@@ -167,7 +167,9 @@ namespace EyeMaze
             // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             // 미로를 걷다 시작한 대화는 장면 글을 대화 칸에만 보이도록 가운데 창을 띄우지 않음
             bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            _situationPopup.Present(sit, gazing || mazeTalk || d.IsAutoTalk || d.IsCombining ? null : sit);
+            // 책상 화면의 시작 대화는 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            bool deskTalk = d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
+            _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.IsAutoTalk || d.IsCombining ? null : sit);
             // 새로 얻은 파편 줄을 강조해 표시
             // 줄 버튼이 있으면 머리글만 글로 쓰고 파편은 줄 버튼으로 보인다
             if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.CollectedSummary()));
