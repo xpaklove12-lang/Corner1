@@ -162,8 +162,9 @@ namespace EyeMaze
                 _mazeHandoffPending = false;
                 EnterHandoffMaze();
             }
-            if (_director != null) _director.SituationInDialogue = DeskTalk;
-            if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingThought, dt);
+            // 눈으로 파고드는 동안에도 책상 화면이므로 얼굴 칸을 숨긴 채로 둔다.
+            if (_director != null) _director.SituationInDialogue = DeskTalk || _state == State.Dive;
+            if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
                 // 시작 독백 중에는 아무것도 움직이지 않는다.

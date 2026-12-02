@@ -598,6 +598,12 @@ namespace EyeMaze
         /// </summary>
         public bool ShowingThought => SituationInDialogue && _mode == Mode.Talk && !string.IsNullOrEmpty(_message) && !IsSpokenLine(_message);
 
+        /// <summary>
+        /// 상황 글을 대화 칸에 띄우는 중에, 대화 칸의 지금 줄이 대사 파일에서 주인공의 생각(speaker=player)으로 표시한 줄인지.
+        /// 책상 화면에서 손님 그림을 어둡게 할 때 쓴다. 표시 없는 서술 줄은 생각으로 보지 않는다.
+        /// </summary>
+        public bool ShowingPlayerThought => SituationInDialogue && _mode == Mode.Talk && IsPlayerThought(_message);
+
         /// <summary>문이 열리는 연출을 보여 주는 중인지. 이때는 움직이거나 단서 칸을 열 수 없다.</summary>
         public bool IsRevealingGate => _revealGate != null;
 
@@ -2488,6 +2494,18 @@ namespace EyeMaze
         {
             string first = text.Split('\n')[0].TrimStart();
             return first.StartsWith("\"") || first.StartsWith("\u201C");
+        }
+
+        /// <summary>
+        /// text\uC758 \uCCAB \uC904\uC774 \uC9C0\uAE08 \uC190\uB2D8 \uB300\uC0AC \uD30C\uC77C\uC5D0\uC11C \uC8FC\uC778\uACF5\uC758 \uC0DD\uAC01\uC73C\uB85C \uD45C\uC2DC\uD55C \uC904\uC778\uC9C0 \uBCF8\uB2E4. \uCCAB \uC904 \uB4A4\uC5D0 \uBD99\uB294 \uC548\uB0B4 \uBB38\uAD6C\uB294 \uBCF4\uC9C0 \uC54A\uB294\uB2E4.
+        /// text\uC640 \uC9C0\uAE08 \uCF00\uC774\uC2A4\uC758 \uB300\uD654, \uC5D4\uB529 \uBB38\uAD6C\uB97C \uC0AC\uC6A9\uD558\uBA70, \uC0DD\uAC01 \uC904\uC774\uBA74 true\uB97C \uBC18\uD658\uD55C\uB2E4.
+        /// </summary>
+        private bool IsPlayerThought(string text)
+        {
+            DialogueScript script = Script;
+            if (script == null || string.IsNullOrEmpty(text)) return false;
+            string first = text.Split('\n')[0];
+            return script.IsThought(first) || _activeCase.EndingData.IsThought(first);
         }
 
         /// <summary>

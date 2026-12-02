@@ -94,6 +94,7 @@ scene,arm,나디아가 소매를 끌어내린다.
 
 - 열 순서는 바꿔도 됩니다. 파일에 없는 열은 빈칸으로 읽으므로, 그 파일에서 쓰지 않는 열은 없어도 됩니다. 새 조건이 필요하면 그 열(예: `need`)을 머리글에 더합니다.
 - 큰따옴표가 있는 줄은 인물의 말, 없는 줄은 주인공의 생각이나 서술입니다.
+- 주인공의 생각인 줄(`line`, `scene`, `reply`)에는 `speaker` 칸에 `player`를 적습니다. 책상 화면에서 이 줄이 떠 있는 동안에만 손님 그림이 어두워집니다. 손님의 몸짓이나 표정을 보여 주는 서술 줄은 비워 둡니다.
 - 첫 칸이 `#`으로 시작하는 줄은 주석으로 처리됩니다.
 - `actor` 열은 필드 대사(`talk`)가 있는 파일에만 둡니다.
 - 씬 연결: 손님(ClientCase)의 `Dialogue Csv`에 이 파일을 놓으면 상담, 엔딩, 문구를 이 파일에서 읽습니다. 필드 NPC(FieldNPC)의 `Talk Csv`에 같은 파일을, `Dialogue Actor Id`에 그 NPC의 actor ID를 적으면 그 actor의 `talk` 줄만 읽습니다. 기상 독백(OpeningMonologue)과 호출 단말(DeskCallTerminal)의 `Dialogue Csv`에 놓으면 `@wake`, `@call` 줄을 씁니다.
@@ -131,7 +132,7 @@ scene,arm,나디아가 소매를 끌어내린다.
 | text | 장면 상황 글 | 은재가 창밖만 보고 있다. |
 | back | 뒤로가기 문구 바꾸기 (아래 참고) | `잠깐, 다른 얘기를 해도 될까요?` |
 | trigger | 미로 스테이지에서 이 장면이 나오는 계기 (2-3) | `gate:eunjae_gate_1` |
-| speaker | 한마디 장면(선택지 없음)을 말하는 사람. 비우면 서술, `player`면 주인공, 그 밖에는 인물 이름 | `player` |
+| speaker | 한마디 장면(선택지 없음)을 말하는 사람. 비우면 서술, `player`면 주인공, 그 밖에는 인물 이름. 시작 대화의 장면이면 `player`일 때 상황 글을 주인공의 생각으로 본다 | `player` |
 
 `choice` 줄에 쓰는 칸:
 
@@ -147,7 +148,7 @@ scene,arm,나디아가 소매를 끌어내린다.
 | emotion | 고른 뒤 내담자의 감정. `calm`(평온), `guarded`(경계), `anxious`(불안), `sad`(슬픔), `relieved`(안도) 중 하나. 비우면 감정을 바꾸지 않습니다. 감정이 바뀌면 눈 표현이 바뀝니다 | `anxious` |
 | memo | 자유. 게임에서 읽지 않습니다 | |
 
-`reply` 줄은 `text` 칸만 씁니다.
+`reply` 줄은 `text` 칸과, 주인공의 생각인 줄이면 `speaker` 칸(`player`)을 씁니다.
 
 ### 2-3. 미로 스테이지의 장면 (trigger)
 

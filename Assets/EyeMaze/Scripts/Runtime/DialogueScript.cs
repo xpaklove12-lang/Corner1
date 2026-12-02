@@ -8,7 +8,8 @@ namespace EyeMaze
     /// <summary>
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 scene, choice, reply 줄을 읽은 결과.
     /// scene 줄이 장면 하나를 열고 text 칸이 그 장면의 상황 글이다. 그 아래 choice 줄이 선택지 하나, choice 바로 아래 reply 줄이 그 선택지의 반응 한 줄이다.
-    /// scene 열: id, text, back, trigger, speaker. choice 열: id(비우거나 장면 id), text, need, set, dilation, goto, ending, ending_need, emotion. reply 열: text.
+    /// scene 열: id, text, back, trigger, speaker. choice 열: id(비우거나 장면 id), text, need, set, dilation, goto, ending, ending_need, emotion. reply 열: text, speaker.
+    /// scene과 reply의 speaker가 player면 그 상황 글이나 반응 줄은 주인공의 생각이다.
     /// 첫 장면 중 trigger가 없는 장면이 시작 장면이다. trigger가 있는 장면은 미로 스테이지에서 그 계기가 생길 때 들어오고, 선택지가 없으면 상황 글을 한마디로 보여 준다.
     /// 자세한 규칙은 Data/README.md에 있다.
     /// </summary>
@@ -68,6 +69,8 @@ namespace EyeMaze
 
         private readonly List<Node> _nodes = new List<Node>();
         private readonly Dictionary<string, Node> _byId = new Dictionary<string, Node>();
+        // speaker 칸에 player를 적은 상황 글과 반응 줄. 책상 화면에서 손님 그림을 어둡게 할 줄이다.
+        private readonly HashSet<string> _thoughtLines = new HashSet<string>();
 
         public string Name { get; private set; }
         public IReadOnlyList<Node> Nodes => _nodes;
@@ -86,6 +89,12 @@ namespace EyeMaze
         /// trigger를 사용하며, 찾은 장면 또는 null을 반환한다.
         /// </summary>
         public Node FindTrigger(string trigger) => string.IsNullOrEmpty(trigger) ? null : _nodes.Find(n => n.Trigger == trigger);
+
+        /// <summary>
+        /// 대사 파일에서 주인공의 생각(speaker=player)으로 표시한 상황 글이나 반응 줄인지 본다.
+        /// line(대화 칸에 뜬 한 줄)을 사용하며, 생각 줄이면 true를 반환한다.
+        /// </summary>
+        public bool IsThought(string line) => _thoughtLines.Contains(line);
 
         /// <summary>
         /// 이 대화에서 선택지가 켜는 플래그를 모두 모은다.
@@ -196,6 +205,7 @@ namespace EyeMaze
                 Line = r.Line,
             };
             if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
+            if (node.Speaker == PlayerSpeaker && node.Situation.Length > 0) s._thoughtLines.Add(node.Situation);
             s._byId[id] = node;
             s._nodes.Add(node);
             return node;
@@ -229,14 +239,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// reply 줄의 글을 바로 위 선택지의 반응 끝에 한 줄로 붙인다.
-        /// s, r(text 칸), choice를 사용하며, choice.Response를 바꾸고 문제가 있으면 s.Errors에 남긴다.
+        /// reply 줄의 글을 바로 위 선택지의 반응 끝에 한 줄로 붙인다. speaker 칸이 player면 그 줄을 주인공의 생각으로 기억한다.
+        /// s, r(text, speaker 칸), choice를 사용하며, choice.Response와 생각 줄 목록을 바꾸고 문제가 있으면 s.Errors에 남긴다.
         /// </summary>
         private static void AddReply(DialogueScript s, Csv.Row r, Choice choice)
         {
             if (choice == null) { s.Errors.Add($"{r.Line}행 reply 줄 위에 choice 줄이 없다."); return; }
             string line = Text(r["text"]);
             if (line.Length == 0) { s.Errors.Add($"{r.Line}행 reply 줄의 text 칸이 비어 있다."); return; }
+            string speaker = r["speaker"];
+            if (speaker.Length > 0 && speaker != PlayerSpeaker) s.Errors.Add($"{r.Line}행 reply 줄의 speaker는 비우거나 {PlayerSpeaker}(주인공의 생각)만 쓴다: {speaker}");
+            if (speaker == PlayerSpeaker) s._thoughtLines.Add(line);
             choice.Response = choice.Response.Length == 0 ? line : choice.Response + "\n" + line;
         }
 
