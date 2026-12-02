@@ -89,7 +89,7 @@ namespace EyeMaze.EditorTools
                     {
                         if (e == null) continue;
                         string id = e.Id;
-                        if (GUILayout.Button(e.Title.Replace("엔딩 · ", ""))) EyeEditorOps.Run("엔딩 보기", () => d.StartEnding(id, null), roots);
+                        if (GUILayout.Button(id)) EyeEditorOps.Run("엔딩 보기", () => d.StartEnding(id, null), roots);
                     }
             }
             EditorGUILayout.HelpBox("모든 버튼은 Ctrl+Z로 되돌릴 수 있다.", MessageType.None);

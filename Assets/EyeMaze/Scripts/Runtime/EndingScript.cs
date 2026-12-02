@@ -7,8 +7,8 @@ namespace EyeMaze
 {
     /// <summary>
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 section=ending 행, 곧 한 사람의 엔딩과 문구를 읽은 결과.
-    /// 열: id, title, situation, after, text, memo. section 열이 없는 옛 형식 파일은 line 열을 대사로 읽는다.
-    /// - 엔딩: 줄 하나가 엔딩 대사 한 줄. 같은 id끼리 한 엔딩이고, title/situation/after는 그 엔딩의 첫 줄에 쓴다.
+    /// 열: id, situation, after, text, memo. section 열이 없는 옛 형식 파일은 line 열을 대사로 읽는다.
+    /// - 엔딩: 줄 하나가 엔딩 대사 한 줄. 같은 id끼리 한 엔딩이고, situation/after는 그 엔딩의 첫 줄에 쓴다.
     /// - 사람별 문구: id를 @intro(눈 속에 들어왔을 때), @idle(기다릴 때 상황), @abyss(심연에 들어왔을 때), @greet(처음 마주 앉자마자 상대가 먼저 하는 말)로 쓰고 line에 글을 적는다.
     ///   같은 id를 여러 줄 쓰면 줄바꿈으로 이어진다. 아래 설명의 line은 통합 회차 CSV의 text 열이다.
     /// - 엔딩 판정 기준: truth 첫 줄의 truth_trust(정수)와 key_flag(열쇠 파편 Flag ID, 비우면 파편 조건 없음),
@@ -102,20 +102,19 @@ namespace EyeMaze
 
                 if (!byId.TryGetValue(id, out EndingDef e))
                 {
-                    e = new EndingDef(id, r["title"], r["situation"].Replace("\\n", "\n"), r["after"].Replace("\\n", "\n"));
+                    e = new EndingDef(id, r["situation"].Replace("\\n", "\n"), r["after"].Replace("\\n", "\n"));
                     byId[id] = e;
                     firstRow[id] = r.Line;
                     s._endings.Add(e);
                 }
-                else if (r["title"].Length > 0 || r["situation"].Length > 0 || r["after"].Length > 0 || HasRule(r))
-                    s.Errors.Add($"{r.Line}행 '{id}' 엔딩의 title/situation/after와 판정 기준은 첫 줄({firstRow[id]}행)에만 쓴다.");
+                else if (r["situation"].Length > 0 || r["after"].Length > 0 || HasRule(r))
+                    s.Errors.Add($"{r.Line}행 '{id}' 엔딩의 situation/after와 판정 기준은 첫 줄({firstRow[id]}행)에만 쓴다.");
                 if (firstRow[id] == r.Line) ReadRule(s, r, id);
                 if (line.Length > 0) e.Lines.Add(line);
             }
             // 신뢰와 부담감을 없애며 truth_trust, leave_trust, burden_limit이 빠졌다는 오류를 지움
             foreach (EndingDef e in s._endings)
             {
-                if (string.IsNullOrEmpty(e.Title)) s.Errors.Add($"{firstRow[e.Id]}행 '{e.Id}' 엔딩에 title이 없다.");
                 if (e.Lines.Count == 0) s.Errors.Add($"{firstRow[e.Id]}행 '{e.Id}' 엔딩에 대사(line)가 없다.");
             }
             return s;

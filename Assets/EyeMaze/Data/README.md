@@ -63,7 +63,7 @@ Flags.csv에 없는 이름을 쓰면 검사 오류가 납니다(오타 방지).
 인물 한 명의 한 회차(예: `Eunjae_Day1.csv`)에 필요한 대사를 한 파일에 둡니다. 머리글은 아래와 같습니다.
 
 ```
-section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,title,after,speaker,memo,ending_need,emotion,trigger
+section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,after,speaker,memo,ending_need,emotion,trigger
 ```
 
 | 열 | 뜻 |
@@ -179,7 +179,6 @@ talk,EunjaeMom,reveal,,,-,"은재는 나를 한 번 보더니, 말없이 창밖�
 |---|---|
 | actor | 상담 인물 ID (dialogue 단계와 같은 값) |
 | id | 엔딩 id. dialogue 줄의 `ending` 칸에서 부르는 이름 |
-| title | 엔딩 이름. 게임 화면에는 나오지 않고 디렉터 인스펙터의 엔딩 버튼에만 쓰입니다. 첫 줄에만 |
 | situation | 엔딩 동안 상황 칸 문장. 첫 줄에만 |
 | after | 필드로 돌아온 뒤 이 사람에게 말을 걸면 나오는 말. 첫 줄에만 |
 | text | 엔딩 대사 |

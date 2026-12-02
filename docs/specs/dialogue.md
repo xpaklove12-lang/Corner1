@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-43`
+접두어 `DLG` · 다음 번호 `DLG-44`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -127,7 +127,13 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 엔딩은 마지막 엔딩 대사에서 끝난다. 끝에 "— 엔딩 · 제목 —" 줄을 보이지 않는다.
 
-- 대화 CSV 엔딩의 제목 칸은 디렉터 인스펙터의 엔딩 버튼 이름으로만 쓴다.
+- 엔딩에는 제목이 없다(DLG-43).
+
+### 엔딩 제목 칸 없음 (DLG-43)
+
+대화 CSV에 엔딩 제목 칸이 없다. 엔딩은 id로만 부른다.
+
+- 디렉터 인스펙터의 "엔딩 바로 보기" 버튼은 엔딩 id로 이름을 단다.
 
 ### 손님마다 만남 시작 방식 (DLG-35)
 
@@ -242,6 +248,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-35 | `ClientCase.StartInGaze`, `EyeMazeDirector.ShowEncounterGuide` |
 | DLG-36 | `EyeMazeUI`, `EyeMazeDirector.SituationInDialogue` |
 | DLG-37 | `EyeMazeDirector.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
+| DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `EyeMazeUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 

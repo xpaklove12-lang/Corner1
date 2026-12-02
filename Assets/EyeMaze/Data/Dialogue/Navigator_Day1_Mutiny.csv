@@ -1,57 +1,57 @@
-﻿section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,title,after,speaker,memo,ending_need,emotion,trigger
-dialogue,Navigator,followup,항로 관리자는 의자 깊숙이 앉아 있다. 오늘은 시계를 보지 않는다.,그 발표회 이야기를 하고 싶어요.,"""…그날 말씀이군요.""",,,0,stage,,,,,,발표회 갈래로,,,
-dialogue,Navigator,followup,,"이 프로젝트, 돈은 어디서 나왔어요?","""숫자 이야기라면 자신 있습니다.""\n농담처럼 들리지 않는 목소리였다.",,,0,money,,,,,,돈 갈래로,,,
-dialogue,Navigator,followup,,"그 데이터, 누가 만들었죠?","그가 장갑 낀 손을 깍지 낀다.\n""그 질문에는, 조금 천천히 답하겠습니다.""",nav2_heard_stage|nav2_heard_money,,0,maker,,,,,,두 갈래에서 핵심 사실을 다 들은 뒤 열린다,,,
-dialogue,Navigator,stage,'발표회'라는 말에 그의 시선이 창밖의 별로 간다.,발표는 누가 했죠?,"""제가 했습니다. 다들 저를 천재라고 불렀지요.""\n장치는 조용하다. 사실이다. 다만 그는 그 말을 자랑처럼 하지 않았다.",,,0,,,,,,,회피하는 답,,,
-dialogue,Navigator,stage,,그 발표를 준비한 건 누구였죠?,"""…회사였습니다.""\n""무대도, 화면도, 박수가 터질 순서도.""\n""다들 울더군요. 서로 끌어안고. 저는… 그 박수를 받으며 서 있었습니다.""\n장치는 조용하다.",,nav2_heard_stage,0.05,,,,,,,핵심 사실. 누가 만들었나를 여는 조건 하나,,,
-dialogue,Navigator,stage,,그날 기분이 어떠셨어요?,"""그날 제 기분은 중요하지 않았습니다.""\n장치는 조용하다. 그는 정말 그렇게 믿고 있다.",,,0,,,,,,,회피하는 답,,,
-dialogue,Navigator,money,그가 잠시 숫자를 세듯 눈을 내리깐다.,이주선 하나 띄우는 데 돈이 많이 들었겠어요.,"""여러 곳에서 모았습니다. 나라에서도, 사람들에게서도.""\n장치는 조용하다. 하지만 가장 큰 이름이 빠져 있다.",,,0,,,,,,,회피하는 답,,,
-dialogue,Navigator,money,,그중 가장 큰 돈은 어디서 왔죠?,"긴 침묵.\n""…오르비스.""\n""이 배의 절반은 그 회사의 것입니다. 설계도, 엔진도, 그리고 발표회도.""\n장치는 조용하다.",,nav2_heard_money,0.05,,,,,,,핵심 사실. 누가 만들었나를 여는 조건 하나,,,
-dialogue,Navigator,money,,회사가 돈을 댄 건 좋은 일 아닌가요?,"""그렇게 보였지요. 모두에게.""\n그는 그 이상 말하지 않는다.",,,0,,,,,,,회피하는 답,,,
-dialogue,Navigator,maker,항로 관리자가 깍지 낀 손에 힘을 준다. 장갑 끝이 팽팽하게 당겨진다.,관측소에서 잘못 들어온 데이터인가요?,"""잘못 들어온 게 아닙니다. 누군가 넣었습니다.""\n장치는 조용하다.",,,0,,,,,,,사고가 아니었다는 것만 확인한다,,,
-dialogue,Navigator,maker,,회사가 꾸민 일이군요.,"""회사가 원했습니다.""\n장치는 조용하다. 원했다. 그는 '꾸몄다'고는 말하지 않았다.",,nav2_heard_wanted,0.05,,,,,,,회피. 다음 질문을 연다,,,
-dialogue,Navigator,maker,,회사가 원했고… 그걸 만든 사람은요?,"그는 오래 말이 없었다.\n""…제가 만들었습니다.""\n장치는 조용하다.\n""운석은 막을 수 없었습니다. 사람들을 배에 태우려면, 갈 곳이 있어야 했습니다.""\n""회사는 그 '갈 곳'을 원했고, 저는 그걸 만들었습니다. 아무도 본 적 없는 하늘에, 있어야 할 행성을.""\n""발표하던 날, 저는 화면 앞에서 웃고 있었습니다. 그래야 했으니까요.""",nav2_heard_wanted,nav2_heard_maker,0.1,mutiny_q,,,,,,고백. 정체(어떻게 만들었는지)는 말하지 않는다,,sad,
-dialogue,Navigator,mutiny_q,고백을 마친 그의 어깨가 조금 내려앉아 있다.,그럼 반란은요? 그것도 회사와 관계가 있나요?,"""회사는 배가 떠난 날 손을 뗐습니다.""\n""반란은 밖에서 준비해 온 세력이 벌인 일입니다. 다른 관리자분들께 보고한 그대로입니다.""\n손 안의 장치가 세게 떨렸다. 오늘 처음이다.\n그도 그 떨림을 보았다.   (Space: 장치로 그의 눈을 들여다본다)",,,0,@maze,,-,,,,거짓말. 장치가 반응하고 두 번째 미로로,,guarded,
-dialogue,Navigator,watched,"""…한 번 더 들여다보시는군요.""",,,,,,,,,,,항로 관리자,,,,layer:0
-dialogue,Navigator,prepared,그의 시선이 바닥 어딘가를 짚는다. 폭발이 시작된 자리처럼.,반란은 우발적이지 않았어요. 폭약은 처음부터 실려 있었죠.,"""…폭약은 출발할 때부터 실려 있었습니다.""\n""부품 상자에 섞어서. 받는 사람 칸을 비워 둔 채로.""\n누가 실었는지는, 그는 말하지 않았다.",nav2_key_planned_attack,nav2_gate_1,0.15,,,,,,,맞는 구슬을 끼운 뒤 자동으로 이어지는 첫 문 앞 대화,,anxious,gate:nav2_gate_1
-dialogue,Navigator,prepared_question,반란은 정말 밖에서 시작된 걸까?,,,,,,,,,,,,,,,gate_question:nav2_gate_1
-dialogue,Navigator,layer2,멀리서 경보음이 울린다. 오래전에 꺼졌어야 할 소리다.,,,,,,,,,,,,,,,layer:1
-dialogue,Navigator,chairman,그가 보이지 않는 팔걸이를 움켜쥔다.,회사는 떠나지 않았어요. 회장이 이 배에 타고 있었죠.,"""회사는 떠난 날 손을 뗐다고 했지요.""\n""…회장은 떠나지 않았습니다. 이 배에 타고 있었습니다.""\n""반란이 끝나면, 가장 먼저 깨어날 사람이었지요.""",nav2_key_chairman_waiting,nav2_gate_2,0.25,,,,,,,맞는 구슬을 끼운 뒤 자동으로 이어지는 둘째 문 앞 대화,,sad,gate:nav2_gate_2
-dialogue,Navigator,chairman_question,"반란이 성공했다면, 그 뒤에 깨어날 사람은 누구였을까?",,,,,,,,,,,,,,,gate_question:nav2_gate_2
-dialogue,Navigator,layer3,누군가 문을 두드리는 소리가 들리다 멈춘다.,,,,,,,,,,,,,,,layer:2
-dialogue,Navigator,secret_question,반란에서 그가 숨기고 있는 것은?,반란은 밖에서 준비해 온 세력이 일으켰다.,관리자들이 들은 이야기다. 폭약은 회사가 실었다.,,,0,,,,,,,마지막 문의 추리 질문. 틀린 답,,,gate_question:nav2_gate_3
-dialogue,Navigator,secret_question,,그는 회장과 한편이었다.,그랬다면 마흔 번의 요청에 한 번은 답했을 것이다.,,,0,,,,,,,틀린 답. 응답 없음 파편으로 걸러진다,,,
-dialogue,Navigator,secret_question,,그는 회장에게 배를 넘길 사람이었다. 그리고 넘기지 않았다.,"항로 관리자가 눈을 감는다.\n""…넘기라고 했습니다. 몇 번이고.""\n그는 끝내 그다음을 말하지 않았다. 대신 오래 울리던 경보음이 멎었다.",nav2_company_order|nav2_no_reply,nav2_gate_3,0.2,,,,,,,맞는 답 (마지막 문이 열린다). 3층 단서 둘을 모두 모아야 보인다,,,
-dialogue,Navigator,combine_attack,"무게가 세 배인 '부품' 상자, 관리자 구역에만 찍힌 폭발 지점. 둘을 잇는 것은?",정비 중에 사고로 터진 것이다.,사고라면 승객 구역은 왜 하나도 다치지 않았을까.,,,0,,,,,,,틀린 답,,,combine:nav2_cargo_list+nav2_blast_sites
-dialogue,Navigator,combine_attack,,누군가 처음부터 관리자들을 노리고 폭약을 실었다.,"부품 상자에 섞인 폭약, 관리자 구역만 겨눈 폭발. 반란은 준비되어 있었다.",,nav2_key_planned_attack,0,,,,,,,맞는 답 (조합한 구슬을 만든다),,,
-dialogue,Navigator,combine_attack,,반란을 일으킨 사람들이 배 안에서 폭약을 만들었다.,그렇다면 출발 화물의 무게가 맞지 않을 이유가 없다.,,,0,,,,,,,틀린 답,,,
-dialogue,Navigator,combine_chairman,"명단에 없는 큰 캡슐, '검증 끝나면 회장님 차례'라는 메모. 둘은 어떻게 이어질까?",회장은 배에 타지 못하고 지구에 남았다.,그렇다면 명단에 없는 캡슐에 회장의 이름표가 붙어 있을 리 없다.,,,0,,,,,,,틀린 답,,,combine:nav2_unlisted_capsule+nav2_surgery_log
-dialogue,Navigator,combine_chairman,,"회장은 관리자들로 수술을 시험하며, 깨어날 때를 기다리고 있었다.","관리자들은 시험대였다. 수술이 검증되면, 그다음은 회장이었다.",,nav2_key_chairman_waiting,0,,,,,,,맞는 답 (조합한 구슬을 만든다),,,
-dialogue,Navigator,combine_chairman,,관리자들의 수술은 그들을 살리기 위한 치료였다.,치료 기록이라면 맨 아래에 다른 사람의 '차례'를 적을 이유가 없다.,,,0,,,,,,,틀린 답,,,
-dialogue,Navigator,cargo_after,부품이라기엔 너무 무거운 상자들. 받는 사람은 끝내 적히지 않았다.,,,,,,,,,,,player,,,,pickup:nav2_cargo_list
-dialogue,Navigator,blast_after,항로 관리자의 턱이 굳는다.,보고서에는 외부 세력이라고 적으셨죠.,"""거짓은 아닙니다. 밖에서 들여온 것이니까요.""\n장치는 조용하다. 그는 또 거짓이 닿지 않는 말을 골랐다.",,,0.1,,,,,,,폭발 지점 기록을 주운 뒤,,anxious,pickup:nav2_blast_sites
-dialogue,Navigator,blast_after,,그때 많이 다쳤나요?,"""…보고서에 적힌 그대로입니다.""\n그 문장이 오늘은 조금 늦게 나왔다.",,,0,,,,,,,빗나간 말,,,
-dialogue,Navigator,unlisted_after,명단에 없는 캡슐. 누군가는 처음부터 특별한 자리에 누워 있었다.,,,,,,,,,,,player,,,,pickup:nav2_unlisted_capsule
-dialogue,Navigator,surgery_after,항로 관리자가 처음으로 시선을 피한다.,다른 관리자분들은 자기가 시험대였다는 걸 아나요?,"""모릅니다.""\n""모르는 편이 낫습니다. 그분들은 지금도 자기 일을 하고 계시니까요.""",,,0.1,,,,,,,수술 경과 기록을 주운 뒤,,sad,pickup:nav2_surgery_log
-dialogue,Navigator,surgery_after,,"그 수술, 관리자님도 받으셨나요?","""그 질문에는 답하지 않겠습니다.""\n장치는 조용하다. 답하지 않는 것은 거짓말이 아니다.",,,0,,,,,,,빗나간 말. 정체 쪽을 건드리지만 열지 않는다,,,
-dialogue,Navigator,order_after,선체 제어권을 넘겨라. 넘겨받을 사람의 이름은 회장이었다.,,,,,,,,,,,player,,,,pickup:nav2_company_order
-dialogue,Navigator,no_reply_after,마흔 번이 넘는 요청. 그는 한 번도 답하지 않았다.,,,,,,,,,,,player,,,,pickup:nav2_no_reply
-dialogue,Navigator,small_capsule_after,항로 관리자가 대답 대신 눈을 감는다. 감은 눈꺼풀이 미세하게 떨린다.,,,,,,,,,,,,,,,pickup:nav2_small_capsule
-dialogue,Navigator,woken_after,회장의 캡슐에서 그의 방까지. 깨어난 사람은 돌아오지 않았다.,,,,,,,,,,,player,,,,pickup:nav2_woken_one
-ending,Navigator,@intro,,손 안의 장치가 다시 떨린다. 그의 눈 속으로 한 번 더 들어간다.,,,,,,,,,,,눈 속에 들어왔을 때 첫 문구,,,
-ending,Navigator,@greet,,"그가 장갑을 벗으려다, 그만둔다.",,,,,,,,,,,엔딩 뒤 책상으로 돌아와 이어지는 대화의 첫 줄들. 큰따옴표 없는 줄은 주인공의 생각이다,,,
-ending,Navigator,@greet,,나는 하나만 더 묻기로 했다.,,,,,,,,,,,,,,
-ending,Navigator,@greet,,"""…물으실 줄 알았습니다.""",,,,,,,,,,,,,,
-ending,Navigator,@greet,,"""묻는 말에는 거짓 없이 답하겠습니다. 다만, 묻지 않은 것까지 말씀드리지는 않겠습니다.""",,,,,,,,,,,,,,
-ending,Navigator,@idle,,항로 관리자가 깍지 낀 손을 내려다본다.,,,,,,,,,,,기다릴 때 상황 칸 (대화 장면이 없을 때),,,
-ending,Navigator,@abyss,,그의 마음 속에 다시 들어왔다.,,,,,,,,,,,심연(동공 안)에 들어왔을 때. 여러 줄이면 이어짐,,,
-ending,Navigator,@abyss,,경보음이 멎은 자리에서 무언가 반짝인다.,,,,,,,,,,,,,,
-ending,Navigator,truth,항로 관리자의 마음이 들린다.,그의 마음 속 가장 깊은 곳으로 들어왔다.,,,,,,,,엔딩 · 넘기지 않은 배,"""…조금만 더, 여기 앉아 있어도 되겠습니까.""",,진짜 엔딩 (심연 핵심에 닿으면). 다음 비밀(정체)로 넘긴다,,,
-ending,Navigator,truth,,'회사는 저에게 배를 넘기라고 했습니다. 그게 제가 이 배에 탄 이유였으니까요.',,,,,,,,,,,,,,
-ending,Navigator,truth,,"'넘겼어야 했습니다. 그런데 폭발 소리가 들렸고, 로벨의 캡슐이 바로 옆이었습니다.'",,,,,,,,,,,,,,
-ending,Navigator,truth,,'로벨을 태워 주겠다고 약속한 건 저였습니다.',,,,,,,,,,,,,,
-ending,Navigator,truth,,'회장을 깨웠습니다. 제 방으로 불렀습니다. 그리고… 끝냈습니다.',,,,,,,,,,,,,,
-ending,Navigator,truth,,"'다른 관리자들에게는 말할 수 없었습니다. 회사가 무엇을 하려 했는지 말하면, 제가 무엇이었는지도 말해야 하니까요.'",,,,,,,,,,,,,,
-ending,Navigator,truth,,'그래서 얼굴을 마주하지 않기로 했습니다.',,,,,,,,,,,,,,
-ending,Navigator,truth,,항로 관리자가 깍지 낀 손을 천천히 푼다.,,,,,,,,,,,,,,
-ending,Navigator,truth,,회사는 그에게 부탁하지 않았다. 명령했다. 사람에게 하는 말투가 아니었다.,,,,,,,,,,,,,,
+﻿section,actor,id,situation,text,response,need,set,dilation,goto,ending,back,after,speaker,memo,ending_need,emotion,trigger
+dialogue,Navigator,followup,항로 관리자는 의자 깊숙이 앉아 있다. 오늘은 시계를 보지 않는다.,그 발표회 이야기를 하고 싶어요.,"""…그날 말씀이군요.""",,,0,stage,,,,,발표회 갈래로,,,
+dialogue,Navigator,followup,,"이 프로젝트, 돈은 어디서 나왔어요?","""숫자 이야기라면 자신 있습니다.""\n농담처럼 들리지 않는 목소리였다.",,,0,money,,,,,돈 갈래로,,,
+dialogue,Navigator,followup,,"그 데이터, 누가 만들었죠?","그가 장갑 낀 손을 깍지 낀다.\n""그 질문에는, 조금 천천히 답하겠습니다.""",nav2_heard_stage|nav2_heard_money,,0,maker,,,,,두 갈래에서 핵심 사실을 다 들은 뒤 열린다,,,
+dialogue,Navigator,stage,'발표회'라는 말에 그의 시선이 창밖의 별로 간다.,발표는 누가 했죠?,"""제가 했습니다. 다들 저를 천재라고 불렀지요.""\n장치는 조용하다. 사실이다. 다만 그는 그 말을 자랑처럼 하지 않았다.",,,0,,,,,,회피하는 답,,,
+dialogue,Navigator,stage,,그 발표를 준비한 건 누구였죠?,"""…회사였습니다.""\n""무대도, 화면도, 박수가 터질 순서도.""\n""다들 울더군요. 서로 끌어안고. 저는… 그 박수를 받으며 서 있었습니다.""\n장치는 조용하다.",,nav2_heard_stage,0.05,,,,,,핵심 사실. 누가 만들었나를 여는 조건 하나,,,
+dialogue,Navigator,stage,,그날 기분이 어떠셨어요?,"""그날 제 기분은 중요하지 않았습니다.""\n장치는 조용하다. 그는 정말 그렇게 믿고 있다.",,,0,,,,,,회피하는 답,,,
+dialogue,Navigator,money,그가 잠시 숫자를 세듯 눈을 내리깐다.,이주선 하나 띄우는 데 돈이 많이 들었겠어요.,"""여러 곳에서 모았습니다. 나라에서도, 사람들에게서도.""\n장치는 조용하다. 하지만 가장 큰 이름이 빠져 있다.",,,0,,,,,,회피하는 답,,,
+dialogue,Navigator,money,,그중 가장 큰 돈은 어디서 왔죠?,"긴 침묵.\n""…오르비스.""\n""이 배의 절반은 그 회사의 것입니다. 설계도, 엔진도, 그리고 발표회도.""\n장치는 조용하다.",,nav2_heard_money,0.05,,,,,,핵심 사실. 누가 만들었나를 여는 조건 하나,,,
+dialogue,Navigator,money,,회사가 돈을 댄 건 좋은 일 아닌가요?,"""그렇게 보였지요. 모두에게.""\n그는 그 이상 말하지 않는다.",,,0,,,,,,회피하는 답,,,
+dialogue,Navigator,maker,항로 관리자가 깍지 낀 손에 힘을 준다. 장갑 끝이 팽팽하게 당겨진다.,관측소에서 잘못 들어온 데이터인가요?,"""잘못 들어온 게 아닙니다. 누군가 넣었습니다.""\n장치는 조용하다.",,,0,,,,,,사고가 아니었다는 것만 확인한다,,,
+dialogue,Navigator,maker,,회사가 꾸민 일이군요.,"""회사가 원했습니다.""\n장치는 조용하다. 원했다. 그는 '꾸몄다'고는 말하지 않았다.",,nav2_heard_wanted,0.05,,,,,,회피. 다음 질문을 연다,,,
+dialogue,Navigator,maker,,회사가 원했고… 그걸 만든 사람은요?,"그는 오래 말이 없었다.\n""…제가 만들었습니다.""\n장치는 조용하다.\n""운석은 막을 수 없었습니다. 사람들을 배에 태우려면, 갈 곳이 있어야 했습니다.""\n""회사는 그 '갈 곳'을 원했고, 저는 그걸 만들었습니다. 아무도 본 적 없는 하늘에, 있어야 할 행성을.""\n""발표하던 날, 저는 화면 앞에서 웃고 있었습니다. 그래야 했으니까요.""",nav2_heard_wanted,nav2_heard_maker,0.1,mutiny_q,,,,,고백. 정체(어떻게 만들었는지)는 말하지 않는다,,sad,
+dialogue,Navigator,mutiny_q,고백을 마친 그의 어깨가 조금 내려앉아 있다.,그럼 반란은요? 그것도 회사와 관계가 있나요?,"""회사는 배가 떠난 날 손을 뗐습니다.""\n""반란은 밖에서 준비해 온 세력이 벌인 일입니다. 다른 관리자분들께 보고한 그대로입니다.""\n손 안의 장치가 세게 떨렸다. 오늘 처음이다.\n그도 그 떨림을 보았다.   (Space: 장치로 그의 눈을 들여다본다)",,,0,@maze,,-,,,거짓말. 장치가 반응하고 두 번째 미로로,,guarded,
+dialogue,Navigator,watched,"""…한 번 더 들여다보시는군요.""",,,,,,,,,,항로 관리자,,,,layer:0
+dialogue,Navigator,prepared,그의 시선이 바닥 어딘가를 짚는다. 폭발이 시작된 자리처럼.,반란은 우발적이지 않았어요. 폭약은 처음부터 실려 있었죠.,"""…폭약은 출발할 때부터 실려 있었습니다.""\n""부품 상자에 섞어서. 받는 사람 칸을 비워 둔 채로.""\n누가 실었는지는, 그는 말하지 않았다.",nav2_key_planned_attack,nav2_gate_1,0.15,,,,,,맞는 구슬을 끼운 뒤 자동으로 이어지는 첫 문 앞 대화,,anxious,gate:nav2_gate_1
+dialogue,Navigator,prepared_question,반란은 정말 밖에서 시작된 걸까?,,,,,,,,,,,,,,gate_question:nav2_gate_1
+dialogue,Navigator,layer2,멀리서 경보음이 울린다. 오래전에 꺼졌어야 할 소리다.,,,,,,,,,,,,,,layer:1
+dialogue,Navigator,chairman,그가 보이지 않는 팔걸이를 움켜쥔다.,회사는 떠나지 않았어요. 회장이 이 배에 타고 있었죠.,"""회사는 떠난 날 손을 뗐다고 했지요.""\n""…회장은 떠나지 않았습니다. 이 배에 타고 있었습니다.""\n""반란이 끝나면, 가장 먼저 깨어날 사람이었지요.""",nav2_key_chairman_waiting,nav2_gate_2,0.25,,,,,,맞는 구슬을 끼운 뒤 자동으로 이어지는 둘째 문 앞 대화,,sad,gate:nav2_gate_2
+dialogue,Navigator,chairman_question,"반란이 성공했다면, 그 뒤에 깨어날 사람은 누구였을까?",,,,,,,,,,,,,,gate_question:nav2_gate_2
+dialogue,Navigator,layer3,누군가 문을 두드리는 소리가 들리다 멈춘다.,,,,,,,,,,,,,,layer:2
+dialogue,Navigator,secret_question,반란에서 그가 숨기고 있는 것은?,반란은 밖에서 준비해 온 세력이 일으켰다.,관리자들이 들은 이야기다. 폭약은 회사가 실었다.,,,0,,,,,,마지막 문의 추리 질문. 틀린 답,,,gate_question:nav2_gate_3
+dialogue,Navigator,secret_question,,그는 회장과 한편이었다.,그랬다면 마흔 번의 요청에 한 번은 답했을 것이다.,,,0,,,,,,틀린 답. 응답 없음 파편으로 걸러진다,,,
+dialogue,Navigator,secret_question,,그는 회장에게 배를 넘길 사람이었다. 그리고 넘기지 않았다.,"항로 관리자가 눈을 감는다.\n""…넘기라고 했습니다. 몇 번이고.""\n그는 끝내 그다음을 말하지 않았다. 대신 오래 울리던 경보음이 멎었다.",nav2_company_order|nav2_no_reply,nav2_gate_3,0.2,,,,,,맞는 답 (마지막 문이 열린다). 3층 단서 둘을 모두 모아야 보인다,,,
+dialogue,Navigator,combine_attack,"무게가 세 배인 '부품' 상자, 관리자 구역에만 찍힌 폭발 지점. 둘을 잇는 것은?",정비 중에 사고로 터진 것이다.,사고라면 승객 구역은 왜 하나도 다치지 않았을까.,,,0,,,,,,틀린 답,,,combine:nav2_cargo_list+nav2_blast_sites
+dialogue,Navigator,combine_attack,,누군가 처음부터 관리자들을 노리고 폭약을 실었다.,"부품 상자에 섞인 폭약, 관리자 구역만 겨눈 폭발. 반란은 준비되어 있었다.",,nav2_key_planned_attack,0,,,,,,맞는 답 (조합한 구슬을 만든다),,,
+dialogue,Navigator,combine_attack,,반란을 일으킨 사람들이 배 안에서 폭약을 만들었다.,그렇다면 출발 화물의 무게가 맞지 않을 이유가 없다.,,,0,,,,,,틀린 답,,,
+dialogue,Navigator,combine_chairman,"명단에 없는 큰 캡슐, '검증 끝나면 회장님 차례'라는 메모. 둘은 어떻게 이어질까?",회장은 배에 타지 못하고 지구에 남았다.,그렇다면 명단에 없는 캡슐에 회장의 이름표가 붙어 있을 리 없다.,,,0,,,,,,틀린 답,,,combine:nav2_unlisted_capsule+nav2_surgery_log
+dialogue,Navigator,combine_chairman,,"회장은 관리자들로 수술을 시험하며, 깨어날 때를 기다리고 있었다.","관리자들은 시험대였다. 수술이 검증되면, 그다음은 회장이었다.",,nav2_key_chairman_waiting,0,,,,,,맞는 답 (조합한 구슬을 만든다),,,
+dialogue,Navigator,combine_chairman,,관리자들의 수술은 그들을 살리기 위한 치료였다.,치료 기록이라면 맨 아래에 다른 사람의 '차례'를 적을 이유가 없다.,,,0,,,,,,틀린 답,,,
+dialogue,Navigator,cargo_after,부품이라기엔 너무 무거운 상자들. 받는 사람은 끝내 적히지 않았다.,,,,,,,,,,player,,,,pickup:nav2_cargo_list
+dialogue,Navigator,blast_after,항로 관리자의 턱이 굳는다.,보고서에는 외부 세력이라고 적으셨죠.,"""거짓은 아닙니다. 밖에서 들여온 것이니까요.""\n장치는 조용하다. 그는 또 거짓이 닿지 않는 말을 골랐다.",,,0.1,,,,,,폭발 지점 기록을 주운 뒤,,anxious,pickup:nav2_blast_sites
+dialogue,Navigator,blast_after,,그때 많이 다쳤나요?,"""…보고서에 적힌 그대로입니다.""\n그 문장이 오늘은 조금 늦게 나왔다.",,,0,,,,,,빗나간 말,,,
+dialogue,Navigator,unlisted_after,명단에 없는 캡슐. 누군가는 처음부터 특별한 자리에 누워 있었다.,,,,,,,,,,player,,,,pickup:nav2_unlisted_capsule
+dialogue,Navigator,surgery_after,항로 관리자가 처음으로 시선을 피한다.,다른 관리자분들은 자기가 시험대였다는 걸 아나요?,"""모릅니다.""\n""모르는 편이 낫습니다. 그분들은 지금도 자기 일을 하고 계시니까요.""",,,0.1,,,,,,수술 경과 기록을 주운 뒤,,sad,pickup:nav2_surgery_log
+dialogue,Navigator,surgery_after,,"그 수술, 관리자님도 받으셨나요?","""그 질문에는 답하지 않겠습니다.""\n장치는 조용하다. 답하지 않는 것은 거짓말이 아니다.",,,0,,,,,,빗나간 말. 정체 쪽을 건드리지만 열지 않는다,,,
+dialogue,Navigator,order_after,선체 제어권을 넘겨라. 넘겨받을 사람의 이름은 회장이었다.,,,,,,,,,,player,,,,pickup:nav2_company_order
+dialogue,Navigator,no_reply_after,마흔 번이 넘는 요청. 그는 한 번도 답하지 않았다.,,,,,,,,,,player,,,,pickup:nav2_no_reply
+dialogue,Navigator,small_capsule_after,항로 관리자가 대답 대신 눈을 감는다. 감은 눈꺼풀이 미세하게 떨린다.,,,,,,,,,,,,,,pickup:nav2_small_capsule
+dialogue,Navigator,woken_after,회장의 캡슐에서 그의 방까지. 깨어난 사람은 돌아오지 않았다.,,,,,,,,,,player,,,,pickup:nav2_woken_one
+ending,Navigator,@intro,,손 안의 장치가 다시 떨린다. 그의 눈 속으로 한 번 더 들어간다.,,,,,,,,,,눈 속에 들어왔을 때 첫 문구,,,
+ending,Navigator,@greet,,"그가 장갑을 벗으려다, 그만둔다.",,,,,,,,,,엔딩 뒤 책상으로 돌아와 이어지는 대화의 첫 줄들. 큰따옴표 없는 줄은 주인공의 생각이다,,,
+ending,Navigator,@greet,,나는 하나만 더 묻기로 했다.,,,,,,,,,,,,,
+ending,Navigator,@greet,,"""…물으실 줄 알았습니다.""",,,,,,,,,,,,,
+ending,Navigator,@greet,,"""묻는 말에는 거짓 없이 답하겠습니다. 다만, 묻지 않은 것까지 말씀드리지는 않겠습니다.""",,,,,,,,,,,,,
+ending,Navigator,@idle,,항로 관리자가 깍지 낀 손을 내려다본다.,,,,,,,,,,기다릴 때 상황 칸 (대화 장면이 없을 때),,,
+ending,Navigator,@abyss,,그의 마음 속에 다시 들어왔다.,,,,,,,,,,심연(동공 안)에 들어왔을 때. 여러 줄이면 이어짐,,,
+ending,Navigator,@abyss,,경보음이 멎은 자리에서 무언가 반짝인다.,,,,,,,,,,,,,
+ending,Navigator,truth,항로 관리자의 마음이 들린다.,그의 마음 속 가장 깊은 곳으로 들어왔다.,,,,,,,,"""…조금만 더, 여기 앉아 있어도 되겠습니까.""",,진짜 엔딩 (심연 핵심에 닿으면). 다음 비밀(정체)로 넘긴다,,,
+ending,Navigator,truth,,'회사는 저에게 배를 넘기라고 했습니다. 그게 제가 이 배에 탄 이유였으니까요.',,,,,,,,,,,,,
+ending,Navigator,truth,,"'넘겼어야 했습니다. 그런데 폭발 소리가 들렸고, 로벨의 캡슐이 바로 옆이었습니다.'",,,,,,,,,,,,,
+ending,Navigator,truth,,'로벨을 태워 주겠다고 약속한 건 저였습니다.',,,,,,,,,,,,,
+ending,Navigator,truth,,'회장을 깨웠습니다. 제 방으로 불렀습니다. 그리고… 끝냈습니다.',,,,,,,,,,,,,
+ending,Navigator,truth,,"'다른 관리자들에게는 말할 수 없었습니다. 회사가 무엇을 하려 했는지 말하면, 제가 무엇이었는지도 말해야 하니까요.'",,,,,,,,,,,,,
+ending,Navigator,truth,,'그래서 얼굴을 마주하지 않기로 했습니다.',,,,,,,,,,,,,
+ending,Navigator,truth,,항로 관리자가 깍지 낀 손을 천천히 푼다.,,,,,,,,,,,,,
+ending,Navigator,truth,,회사는 그에게 부탁하지 않았다. 명령했다. 사람에게 하는 말투가 아니었다.,,,,,,,,,,,,,
