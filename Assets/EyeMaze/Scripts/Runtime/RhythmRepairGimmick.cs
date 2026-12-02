@@ -77,10 +77,14 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _workerFollow = 8f;
         [Tooltip("몸 기준점에서 어깨까지(px)")]
         [SerializeField] private Vector2 _shoulder = new Vector2(120f, 280f);
-        [Tooltip("위팔. 기준점은 어깨 쪽 끝이고 가로 길이가 팔 길이다")]
+        [Tooltip("위팔. 기준점은 어깨 관절이고 팔꿈치 쪽이 오른쪽(+x)이다")]
         [SerializeField] private RectTransform _upperArm;
-        [Tooltip("아래팔과 주먹. 기준점은 팔꿈치 쪽 끝이고 가로 길이가 주먹까지의 길이다")]
+        [Tooltip("아래팔과 주먹. 기준점은 팔꿈치 관절이고 주먹 쪽이 오른쪽(+x)이다")]
         [SerializeField] private RectTransform _foreArm;
+        [Tooltip("어깨 관절에서 팔꿈치 관절까지의 길이(px)")]
+        [SerializeField, Min(1f)] private float _upperArmLength = 136f;
+        [Tooltip("팔꿈치 관절에서 주먹이 손잡이를 쥐는 점까지의 길이(px)")]
+        [SerializeField, Min(1f)] private float _foreArmLength = 140f;
         [Tooltip("켜면 팔꿈치가 시계 방향(어깨에서 손을 볼 때 오른쪽)으로 굽는다")]
         [SerializeField] private bool _elbowClockwise;
         [Tooltip("머리. 기준점은 목이다")]
@@ -467,7 +471,7 @@ namespace EyeMaze
                 body.x = snap ? target : Mathf.Lerp(body.x, target, 1f - Mathf.Exp(-_workerFollow * dt));
                 // 망치가 갑자기 멀리 옮겨 가도 손이 손잡이에서 떨어지지 않게, 팔이 닿는 거리 안으로 몸을 당긴다.
                 Vector2 grip = _hammer.anchoredPosition;
-                float reach = _upperArm.rect.width + _foreArm.rect.width - 1f;
+                float reach = _upperArmLength + _foreArmLength - 1f;
                 float dy = grip.y - (body.y + _shoulder.y);
                 float dxMax = Mathf.Sqrt(Mathf.Max(0f, reach * reach - dy * dy));
                 body.x = Mathf.Clamp(body.x, grip.x - dxMax - _shoulder.x, grip.x + dxMax - _shoulder.x);
@@ -487,12 +491,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 어깨에서 손까지 위팔과 아래팔 두 마디로 잇는다. 닿지 않으면 손 쪽으로 쭉 뻗는다.
-        /// shoulder, hand, 두 팔의 가로 길이, _elbowClockwise를 사용하며, 위팔과 아래팔의 자리와 각도를 바꾼다.
+        /// shoulder, hand, 두 팔의 관절 사이 길이, _elbowClockwise를 사용하며, 위팔과 아래팔의 자리와 각도를 바꾼다.
         /// </summary>
         private void PlaceArm(Vector2 shoulder, Vector2 hand)
         {
-            float a = _upperArm.rect.width;
-            float b = _foreArm.rect.width;
+            float a = _upperArmLength;
+            float b = _foreArmLength;
             Vector2 d = hand - shoulder;
             float dist = Mathf.Clamp(d.magnitude, Mathf.Abs(a - b) + 0.01f, a + b - 0.01f);
             float baseAngle = Mathf.Atan2(d.y, d.x);
