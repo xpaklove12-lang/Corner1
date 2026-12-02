@@ -2384,10 +2384,19 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로를 들여다보기 시작할 때 안내 한 줄을 이동을 막지 않는 한마디로 띄우고, 처음이면 상대의 첫마디(@gaze)를 그 아래에 붙인다.
-        /// line(안내 한 줄), first(처음 들여다보는지), 상담의 첫마디를 사용하며, 한마디, 대화 기록, 이동을 막지 않는 한마디를 바꾼다.
+        /// 상담이 시작 한마디를 끄면 아무것도 띄우지 않고 대화 칸 글을 비운다.
+        /// line(안내 한 줄), first(처음 들여다보는지), 상담의 첫마디와 시작 한마디 설정을 사용하며, 한마디, 대화 기록, 이동을 막지 않는 한마디를 바꾼다.
         /// </summary>
         private void ShowGazeStart(string line, bool first)
         {
+            if (_activeCase != null && !_activeCase.ShowGazeStart)
+            {
+                // 대화 칸을 띄우지 않고 바로 미로를 움직이게 한다.
+                _message = "";
+                _messageUnread = false;
+                _freeMoveBark = _message;
+                return;
+            }
             ShowBark(line, "");
             string gaze = first && _activeCase != null ? _activeCase.GazeLine : null;
             // 첫마디를 대화 기록에 상대의 말로 남김

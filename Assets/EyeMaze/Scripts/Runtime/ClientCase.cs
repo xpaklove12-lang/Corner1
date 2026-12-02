@@ -40,6 +40,8 @@ namespace EyeMaze
         [SerializeField] private List<IrisPatternSheet> _irisPattern = new List<IrisPatternSheet>();
         [Tooltip("켜면 만남에 들어가자마자 시작 대화 없이 눈을 들여다본다. 끄면 손님의 첫마디(@greet)와 시작 대화부터 한다")]
         [SerializeField] private bool _startInGaze = true;
+        [Tooltip("끄면 미로를 들여다보기 시작할 때 안내 한 줄과 첫마디(@gaze)를 띄우지 않고 대화 칸 없이 바로 움직인다")]
+        [SerializeField] private bool _showGazeStart = true;
 
         // 이 상담에서만 쓰는 마지막 층 순서 설정 추가
         [Header("마지막 층 순서")]
@@ -91,6 +93,7 @@ namespace EyeMaze
         public string DoubtFlag => _doubtFlag;
         public List<IrisPatternSheet> IrisPattern => _irisPattern;
         public bool StartInGaze => _startInGaze;
+        public bool ShowGazeStart => _showGazeStart;
         public string[] LastLayerOrder => _lastLayerOrder;
         public string AbyssGateAfter => _abyssGateAfter;
         // 빨간 문 앞 파편이 비었으면 -1, 순서 목록에 없는 이름이면 -2를 낸다.

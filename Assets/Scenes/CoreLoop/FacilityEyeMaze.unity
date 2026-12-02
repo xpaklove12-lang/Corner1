@@ -41499,6 +41499,7 @@ MonoBehaviour:
   _doubtFlag: fac_gate_1
   _irisPattern: []
   _startInGaze: 1
+  _showGazeStart: 0
   _lastLayerOrder:
   - fac_blank_checklist
   - fac_draft_record
