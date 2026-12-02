@@ -399,9 +399,11 @@ namespace EyeMaze
         public void Generate(int newSeed, int keepLayer = -1, int keepGateRing = -1, int keepGateSector = -1)
         {
             _seed = newSeed;
+            // 정해 둔 구조 중 방금 연 문 자리에 맞는 것이 없으면 그 층은 지금 구조를 그대로 둔다.
+            int keepPooled = KeepsPooledLayer(keepLayer, keepGateRing, keepGateSector) ? _pooledLayer : -1;
             foreach (MazeLayer layer in Layers)
             {
-                if (layer.Index == keepLayer) continue;
+                if (layer.Index == keepLayer || layer.Index == keepPooled) continue;
                 Transform old = layer.transform.Find(MazeLayer.WALL_CONTAINER_NAME);
                 if (old != null)
                 {
@@ -414,11 +416,11 @@ namespace EyeMaze
             int sectorCount = _sectors;
             var warnings = new List<string>();
             // 다시 만들지 않고 남겨 둔 층의 무늬도 무늬로 친다.
-            _hasPattern = keepLayer >= 0 && GetComponentsInChildren<MazeWall>(true).Any(w => w.IsHidden);
+            _hasPattern = (keepLayer >= 0 || keepPooled >= 0) && GetComponentsInChildren<MazeWall>(true).Any(w => w.IsHidden);
             foreach (MazeLayer layer in Layers)
             {
                 int layerIndex = layer.Index;
-                if (layerIndex == keepLayer) continue;
+                if (layerIndex == keepLayer || layerIndex == keepPooled) continue;
                 int r0 = layerIndex * _ringsPerLayer;
                 int r1 = Mathf.Min(_rings - 1, r0 + _ringsPerLayer - 1);
                 if (r0 > _rings - 1) continue;
@@ -644,6 +646,12 @@ namespace EyeMaze
                 Debug.LogWarning($"[미로] {layer}층 순서 파편을 그 층에서 찾지 못해 구조 씨앗을 쓰지 않고 무작위로 만든다.", this);
                 return;
             }
+            // 빨간 문 앞 파편이 순서 목록에 없으면 빨간 문 자리는 따지지 않고 파편 순서만 지킨다.
+            if (abyssGateAfter < -1 || abyssGateAfter >= orderedCells.Count)
+            {
+                Debug.LogWarning($"[미로] 빨간 문 앞 파편이 순서 목록에 없어 빨간 문 자리는 따지지 않는다.", this);
+                _poolAbyssGateAfter = -1;
+            }
             _layerSeedPool.AddRange(seeds);
             _poolOrder.AddRange(orderedCells);
             _pooledLayer = layer;
@@ -731,9 +739,29 @@ namespace EyeMaze
         {
             int baseSeed = _seed * 31 + layerIndex * 7 + 1;
             if (layerIndex != _pooledLayer || _layerSeedPool.Count == 0) return baseSeed;
+            List<int> candidates = PooledCandidates(r0, r1, keys, pattern, keepGateRing, keepGateSector, out bool orderUsable);
+            if (candidates.Count == 0)
+            {
+                string why = orderUsable ? "지금 설정에서 순서를 지키는 구조가 없어" : "순서 파편 칸이 지금 미로 칸 수 밖이라";
+                Debug.LogWarning($"[미로] {layerIndex}층 구조 씨앗 중 {why} 무작위로 만든다. 편집기 메뉴로 구조를 다시 고른다.", this);
+                return baseSeed;
+            }
+            return candidates[((baseSeed % candidates.Count) + candidates.Count) % candidates.Count];
+        }
+
+        /// <summary>
+        /// 정해 둔 구조 씨앗 중 지금 벽 설정과 파편 자리에서 순서를 지키고, 문을 같은 자리에 둬야 하면 그 자리에 문이 있는 것을 모은다.
+        /// r0, r1, keys, pattern, keepGateRing, keepGateSector, 씨앗 목록, 순서 칸을 사용하며, 맞는 씨앗 목록을 반환하고
+        /// 순서 칸이 지금 칸 수 안에 있어 따질 수 있었는지를 orderUsable로 돌려준다.
+        /// </summary>
+        private List<int> PooledCandidates(int r0, int r1, List<(MazeWall.Kind, int, int)> keys, Dictionary<(MazeWall.Kind, int, int), int> pattern, int keepGateRing, int keepGateSector, out bool orderUsable)
+        {
+            var candidates = new List<int>();
+            // 상담을 불러온 뒤 칸 수가 바뀌면 저장한 칸 번호가 미로 밖일 수 있어 따지지 않는다.
+            orderUsable = _poolOrder.All(c => c.x >= r0 && c.x <= r1 && c.y >= 0 && c.y < _sectors);
+            if (!orderUsable) return candidates;
             bool fixGate = r0 > 0 && keepGateRing == r0 - 1;
             bool fixPupil = r1 == _rings - 1 && keepGateRing == r1;
-            var candidates = new List<int>();
             foreach (int seed in _layerSeedPool)
             {
                 LayerPlan plan = PlanLayer(seed, r0, r1, keys, pattern);
@@ -743,12 +771,29 @@ namespace EyeMaze
                 if (fixPupil && plan.Pupil != keepGateSector) continue;
                 candidates.Add(seed);
             }
-            if (candidates.Count == 0)
-            {
-                Debug.LogWarning($"[미로] {layerIndex}층 구조 씨앗 중 지금 설정에서 순서를 지키고 문 자리가 맞는 구조가 없어 무작위로 만든다. 편집기 메뉴로 구조를 다시 고른다.", this);
-                return baseSeed;
-            }
-            return candidates[((baseSeed % candidates.Count) + candidates.Count) % candidates.Count];
+            return candidates;
+        }
+
+        /// <summary>
+        /// 문을 같은 자리에 둬야 하는 깜빡임에서, 구조 씨앗을 쓰는 층을 지금 구조 그대로 둬야 하는지 판단한다.
+        /// 순서를 지키는 구조는 남아 있지만 방금 연 문 자리에 입구가 있는 구조가 없으면, 그 문이 있는 지금 구조를 둔다.
+        /// keepLayer, keepGateRing, keepGateSector, 씨앗 목록, 지금 지어진 벽을 사용하며, 그대로 둬야 하면 true를 반환한다.
+        /// </summary>
+        private bool KeepsPooledLayer(int keepLayer, int keepGateRing, int keepGateSector)
+        {
+            if (_pooledLayer < 0 || _pooledLayer == keepLayer || keepGateRing < 0 || _layerSeedPool.Count == 0) return false;
+            int r0 = _pooledLayer * _ringsPerLayer;
+            int r1 = Mathf.Min(_rings - 1, r0 + _ringsPerLayer - 1);
+            bool fixGate = r0 > 0 && keepGateRing == r0 - 1;
+            bool fixPupil = r1 == _rings - 1 && keepGateRing == r1;
+            if (!fixGate && !fixPupil) return false;
+            MazeLayer layer = GetLayer(_pooledLayer);
+            if (layer == null || layer.transform.Find(MazeLayer.WALL_CONTAINER_NAME) == null) return false;
+            List<(MazeWall.Kind, int, int)> keys = LayerWallKeys(r0, r1);
+            Dictionary<(MazeWall.Kind, int, int), int> pattern = PlanPattern(new HashSet<(MazeWall.Kind, int, int)>(keys), _pooledLayer, r0, r1, new List<string>());
+            if (PooledCandidates(r0, r1, keys, pattern, keepGateRing, keepGateSector, out bool orderUsable).Count > 0 || !orderUsable) return false;
+            // 문 자리를 빼면 순서를 지키는 구조가 남아 있을 때만 지금 구조를 둔다. 모두 깨졌으면 무작위로 만든다.
+            return PooledCandidates(r0, r1, keys, pattern, -1, -1, out _).Count > 0;
         }
 
         /// <summary>

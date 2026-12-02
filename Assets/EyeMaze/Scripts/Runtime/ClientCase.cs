@@ -87,7 +87,8 @@ namespace EyeMaze
         public List<IrisPatternSheet> IrisPattern => _irisPattern;
         public string[] LastLayerOrder => _lastLayerOrder;
         public string AbyssGateAfter => _abyssGateAfter;
-        public int AbyssGateAfterIndex => string.IsNullOrEmpty(_abyssGateAfter) ? -1 : Array.IndexOf(_lastLayerOrder, _abyssGateAfter);
+        // 빨간 문 앞 파편이 비었으면 -1, 순서 목록에 없는 이름이면 -2를 낸다.
+        public int AbyssGateAfterIndex => string.IsNullOrEmpty(_abyssGateAfter) ? -1 : Array.IndexOf(_lastLayerOrder, _abyssGateAfter) is int i && i >= 0 ? i : -2;
         // 순서 목록을 비우면 남은 씨앗이 있어도 마지막 층을 무작위로 만든다.
         public int[] LastLayerSeeds => _lastLayerOrder.Length > 0 ? _lastLayerSeeds : new int[0];
         public ClientEmotion StartEmotion => _startEmotion;
