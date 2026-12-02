@@ -1,6 +1,6 @@
-# [개발중] 손님마다 만남 시작 방식 고르기
+# [완료] 손님마다 만남 시작 방식 고르기
 
-대상: DLG-35 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-35 · 영역: [대화](../../specs/dialogue.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -42,9 +42,11 @@
 - [x] 디렉터의 만남 시작 분기와 첫마디 보이기 되살리기
 - [x] FacilityManagerScene, NavigatorTest 손님 설정 끄기
 - [x] 복사본 배치 Play 확인: FacilityManagerScene은 첫마디 세 줄 뒤 시작 선택지, 미로 시작 안 함. NavigatorTest는 미로가 바로 시작되지 않음
-- [ ] 실제 Play로 확인 방법대로 확인 (NavigatorTest 호출부터 거짓말까지, EyeMazeTest)
-- [ ] 영역 스펙 기능 반영, 작업 문서 완료 처리
+- [x] 실제 Play로 확인 방법대로 확인 (NavigatorTest 호출부터 거짓말까지, EyeMazeTest)
+- [x] 영역 스펙 기능 반영, 작업 문서 완료 처리
 
 ## 결과
 
-완료할 때 쓴다.
+- DLG-35: `ClientCase.StartInGaze`(기본 켜짐), `EyeMazeDirector.ShowEncounterGuide`가 꺼진 손님은 `ShowTalkStartGuide`와 되살린 `ShowGreeting`으로 첫마디부터 시작한다. FacilityManagerScene과 NavigatorTest의 손님을 껐다.
+- 확인한 것: 복사본 배치 Play에서 FacilityManagerScene은 첫마디 세 줄 뒤 시작 선택지가 나왔고, NavigatorTest는 미로가 바로 시작되지 않았다. 사용자가 에디터 Play로 세 씬의 확인 방법을 확인했다.
+- 확인하지 못한 것: 없음.

@@ -1,6 +1,6 @@
-# [개발중] 빠져나가는 선택지가 없는 장면
+# [완료] 빠져나가는 선택지가 없는 장면
 
-대상: DLG-33 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-33 · 영역: [대화](../../specs/dialogue.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -39,10 +39,12 @@
 - [x] `none` 상수 추가
 - [x] `CanGoBack`, `CanReturnToStart`에 `none` 반영
 - [x] 데이터 README에 `none` 설명 추가
-- [ ] Unity 컴파일 확인
-- [ ] `none` 장면을 만들어 Play에서 확인 방법대로 확인
-- [ ] 영역 스펙 기능 반영, 작업 문서 완료 처리
+- [x] Unity 컴파일 확인
+- [x] `none` 장면을 만들어 Play에서 확인 방법대로 확인
+- [x] 영역 스펙 기능 반영, 작업 문서 완료 처리
 
 ## 결과
 
-완료할 때 쓴다.
+- DLG-33: `DialogueScript.NoExit` 상수, `EyeMazeDirector.CanGoBack`와 `CanReturnToStart`가 `none` 장면을 거른다. 데이터 README에 `none` 설명을 더했다.
+- 확인한 것: 복사본 배치 컴파일 성공. 복사본 배치 Play에서 설비 관리자 고백 장면 일곱 개 모두 두 선택지가 붙지 않았다. 사용자가 에디터 Play로 확인 방법을 확인했다.
+- 확인하지 못한 것: 없음.
