@@ -35,6 +35,8 @@ namespace EyeMaze
         [SerializeField] private string _doubtFlag = "";
         [Tooltip("이 손님의 홍채 무늬 장. 파편을 읽을 때마다 앞에서부터 한 장씩 숨은 벽으로 막히고, 다 모으면 무늬가 완성된다")]
         [SerializeField] private List<IrisPatternSheet> _irisPattern = new List<IrisPatternSheet>();
+        [Tooltip("켜면 만남에 들어가자마자 시작 대화 없이 눈을 들여다본다. 끄면 손님의 첫마디(@greet)와 시작 대화부터 한다")]
+        [SerializeField] private bool _startInGaze = true;
 
         // 시작 감정과 감정별 눈 표현 추가
         [Header("감정")]
@@ -75,6 +77,7 @@ namespace EyeMaze
         public string[] GateFlags => _gateFlags;
         public string DoubtFlag => _doubtFlag;
         public List<IrisPatternSheet> IrisPattern => _irisPattern;
+        public bool StartInGaze => _startInGaze;
         public ClientEmotion StartEmotion => _startEmotion;
         public string IntroMessage => EndingData?.Text(EndingScript.Intro) ?? _introMessage;
         public string IdleSituation => EndingData?.Text(EndingScript.Idle) ?? _idleSituation;

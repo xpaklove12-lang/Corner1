@@ -28922,6 +28922,7 @@ MonoBehaviour:
   - nav_gate_3
   _doubtFlag: nav_gate_1
   _irisPattern: []
+  _startInGaze: 0
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
@@ -57235,6 +57236,7 @@ MonoBehaviour:
   - nav2_gate_3
   _doubtFlag: 
   _irisPattern: []
+  _startInGaze: 0
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0

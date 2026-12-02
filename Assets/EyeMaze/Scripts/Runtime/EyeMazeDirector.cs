@@ -2298,11 +2298,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 만남을 시작할 때 안내 문구를 보여준다. Play 중 대화 상태면 시작 대화 없이 바로 미로 스테이지를 시작하고, 문구는 이동을 막지 않는 한마디로 띄운다.
-        /// first(처음 만나는지)와 지금 모드를 사용하며, 문구, 미로 스테이지 여부, 모드, 이동을 막지 않는 한마디를 바꾼다.
+        /// 만남을 시작할 때 안내 문구를 보여준다. 손님이 바로 들여다보기를 쓰면 Play 중 대화 상태일 때 시작 대화 없이 바로 미로 스테이지를 시작하고, 문구는 이동을 막지 않는 한마디로 띄운다.
+        /// 바로 들여다보기를 끈 손님은 처음 만날 때 먼저 하는 말(@greet)을 한 줄씩 보이고 시작 대화로 이어진다.
+        /// first(처음 만나는지), 지금 손님, 지금 모드를 사용하며, 문구, 결과 넘기기 상태, 미로 스테이지 여부, 모드, 이동을 막지 않는 한마디를 바꾼다.
         /// </summary>
         public void ShowEncounterGuide(bool first)
         {
+            if (_activeCase != null && !_activeCase.StartInGaze)
+            {
+                ShowTalkStartGuide(first);
+                return;
+            }
             string line = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
             // 시작 대화를 빼고 만남에 들어오면 바로 눈을 들여다보게 함
             if (!Application.isPlaying || _mode != Mode.Talk)
@@ -2314,6 +2320,38 @@ namespace EyeMaze
             ShowBark(line, "");
             _freeMoveBark = _message;
             // 부담감을 없애며 쉬어 주고 돌아왔을 때의 부담감 감소와 문구, 쉬어 주기 승낙을 지움
+        }
+
+        /// <summary>
+        /// 시작 대화부터 하는 손님의 만남 안내를 보여준다. 처음 만나는데 먼저 하는 말(@greet)이 있고 아직 시작 대화 중이면, 안내 대신 그 말을 한 줄씩 보인다.
+        /// first(처음 만나는지)와 지금 손님의 먼저 하는 말을 사용하며, 문구 또는 결과 넘기기 상태와 대화 기록을 바꾼다.
+        /// </summary>
+        private void ShowTalkStartGuide(bool first)
+        {
+            string greet = _activeCase.GreetLines;
+            if (first && !_mazeStage && _mode == Mode.Talk && !string.IsNullOrEmpty(greet))
+            {
+                // 케이스를 불러오며 이미 먼저 하는 말을 시작했으면 다시 시작하지 않는다.
+                if (IsReadingResponse) return;
+                ShowGreeting(greet);
+                return;
+            }
+            _message = first ? Strings.Get("msg.first_guide", _firstGuide) : Strings.Get("msg.again_guide", _againGuide);
+            _messageUnread = true;
+        }
+
+        /// <summary>
+        /// 손님이 먼저 하는 말을 대화 칸에 한 줄씩 보인다. 줄을 다 넘기기 전에는 선택지가 나오지 않고, 다 넘기면 시작 장면의 선택지가 나온다.
+        /// greet(줄바꿈으로 나눈 말)를 사용하며, 결과 넘기기 상태, _message, 대화 기록을 바꾼다.
+        /// </summary>
+        private void ShowGreeting(string greet)
+        {
+            foreach (string line in greet.Split('\n'))
+            {
+                string l = line;
+                if (l.Trim().Length > 0) DialogueLog.Add(Name, LogText(() => l), false, FieldNPC.PortraitOf(Name));
+            }
+            ShowResponse(greet, "", null);
         }
 
         /// <summary>
