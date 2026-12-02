@@ -61,7 +61,7 @@ flowchart TD
 
 - 문짝과 손잡이 열림 연출을 넣지 않는다.
 - 호출 글씨를 씬의 `TextMesh`로 두지 않는다.
-- TextMeshPro를 쓰지 않는다. 한글 TMP 폰트 에셋이 없어 uGUI 레거시 `Text`(Galmuri11)를 쓴다. `AGENTS.md` TMP 규칙의 예외다.
+- TextMeshPro를 쓰지 않는다. 한글 TMP 폰트 에셋이 없어 uGUI 레거시 `Text`(KoPub바탕)를 쓴다. `AGENTS.md` TMP 규칙의 예외다.
 - 혼잣말 A 뒤에 창을 닫았다 B를 열지 않는다. 같은 창에 이어진다.
 - "띵-동" 글자를 독백 줄이나 문 위 글씨로 띄우지 않는다(OPEN-07). 문 위 글씨 오브젝트는 씬에 남아 있지만 켜지 않는다.
 

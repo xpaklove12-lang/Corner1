@@ -214,7 +214,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `NavigatorCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `EyeMazeUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
 - `NavigatorCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 꺼 두었다. `GameFlow`의 다음 씬은 `NavigatorTest`이고, `NavigatorTest`의 `GameFlow`는 책상 손님을 이어받을 사람으로 둔다.
-- 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 Galmuri11 uGUI `Text`다.
+- 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
 - 가로줄 셰이더 시간은 실제 시간으로 넘겨 배속과 관계없이 일정하다.
 

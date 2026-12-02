@@ -2593,7 +2593,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -2604,7 +2604,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: 
 --- !u!222 &115400328
 CanvasRenderer:
@@ -5874,7 +5874,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -5885,7 +5885,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774
     \uC549\uC544 \uC788\uC744\uAC8C\uC694."
 --- !u!1 &244456244
@@ -6129,6 +6129,7 @@ MonoBehaviour:
   _nextMark: {fileID: 2135749116}
   _fadeOutSeconds: 1.4
   _gapBetweenLines: 0.25
+  _nextMarkBlinkSeconds: 0.8
 --- !u!225 &246657571
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -7684,7 +7685,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -7695,7 +7696,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uB9C8\uC74C \uC77D\uAE30 (Space)"
 --- !u!222 &342704015
 CanvasRenderer:
@@ -8293,7 +8294,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 0
@@ -8304,7 +8305,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "Space \u25B6 \uB2EB\uAE30"
 --- !u!222 &378624207
 CanvasRenderer:
@@ -10781,7 +10782,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -10792,7 +10793,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &440333895
 CanvasRenderer:
@@ -12192,6 +12193,7 @@ MonoBehaviour:
   _nextScene: 
   _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 2118138529}
+  _nextSceneEnding: 
   _state: 0
   _currentNpc: {fileID: 2118138529}
   _fieldText: 
@@ -14205,6 +14207,10 @@ MonoBehaviour:
   _message: {fileID: 929421023}
   _memories: {fileID: 981459050}
   _messagePrefix: '* '
+  _markSpeech: 0
+  _nameBox: {fileID: 0}
+  _nameLabel: {fileID: 0}
+  _thoughtColor: {r: 0.68, g: 0.68, b: 0.68, a: 1}
   _clientFace: {fileID: 900000124}
   _clientFacePanel: {fileID: 900000101}
   _optionButtons:
@@ -14222,6 +14228,9 @@ MonoBehaviour:
   _optionOrbGap: 12
   _returnButton: {fileID: 950528596}
   _returnLabel: {fileID: 242840088}
+  _choiceWindow: {fileID: 0}
+  _showChoiceNumbers: 1
+  _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
   _highlightSeconds: 0.6
   _memoryRows:
   - {fileID: 440333893}
@@ -16760,7 +16769,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -16771,7 +16780,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "Space = \uB9C8\uC74C \uC77D\uAE30   \xB7   \uC22B\uC790\uD0A4 \uB300\uD654
     \xB7   Q \uC7A0\uC2DC \uD734\uC2DD\uD558\uAE30"
 --- !u!222 &630990376
@@ -21037,7 +21046,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -21048,7 +21057,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &763037665
 CanvasRenderer:
@@ -24301,7 +24310,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 36
     m_FontStyle: 0
     m_BestFit: 0
@@ -24312,7 +24321,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: 
 --- !u!1 &900000521
 GameObject:
@@ -25580,7 +25589,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -25591,7 +25600,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uC0AC\uC6A9\uD558\uAE30"
 --- !u!114 &900000819
 MonoBehaviour:
@@ -25795,7 +25804,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -25806,7 +25815,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uC870\uC0AC\uD558\uAE30"
 --- !u!114 &900000829
 MonoBehaviour:
@@ -26010,7 +26019,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -26021,7 +26030,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uC870\uD569\uD558\uAE30"
 --- !u!114 &900000839
 MonoBehaviour:
@@ -26320,7 +26329,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 36
     m_FontStyle: 0
     m_BestFit: 0
@@ -26331,7 +26340,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc
     \uCDE8\uC18C)"
 --- !u!114 &900001015
@@ -26617,7 +26626,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 44
     m_FontStyle: 0
     m_BestFit: 0
@@ -26628,7 +26637,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: 
 --- !u!222 &908772494
 CanvasRenderer:
@@ -27055,7 +27064,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -27066,7 +27075,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: 
 --- !u!222 &915767486
 CanvasRenderer:
@@ -27149,7 +27158,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -27160,7 +27169,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "* \uC5B4\uAE68\uC5D0\uC11C \uD798\uC774 \uC870\uAE08 \uBE60\uC84C\uB2E4."
 --- !u!222 &929421024
 CanvasRenderer:
@@ -27747,7 +27756,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 28
     m_FontStyle: 0
     m_BestFit: 0
@@ -27758,7 +27767,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &949077812
 CanvasRenderer:
@@ -28348,7 +28357,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -28359,7 +28368,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uD30C\uD3B8\uB4E4\n\xB7 \uBE44\uC5B4 \uC788\uC74C"
 --- !u!222 &981459051
 CanvasRenderer:
@@ -28428,7 +28437,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -28439,7 +28448,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "2. \uBC18\uB780 \uB54C \uC77C\uC740 \uC5B4\uB5BB\uAC8C \uC815\uB9AC\uB410\uB098\uC694?"
 --- !u!222 &984894231
 CanvasRenderer:
@@ -28928,6 +28937,7 @@ MonoBehaviour:
   _pronoun: "\uADF8"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: c39f3dd0a38e4996af6e72507fd58980, type: 3}
+  _returnToStartChoice: 1
   _fragmentGroups:
   - {fileID: 650812699}
   - {fileID: 1341038375}
@@ -28940,6 +28950,10 @@ MonoBehaviour:
   _doubtFlag: nav_gate_1
   _irisPattern: []
   _startInGaze: 0
+  _showGazeStart: 1
+  _lastLayerOrder: []
+  _abyssGateAfter: 
+  _lastLayerSeeds: 
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
@@ -29560,7 +29574,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -29571,7 +29585,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "1. \uBAB8\uC740 \uAD1C\uCC2E\uC73C\uC138\uC694? \uC548\uC0C9\uC774 \uC548
     \uC88B\uC544 \uBCF4\uC5EC\uC694."
 --- !u!222 &1021435106
@@ -29855,7 +29869,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -29866,7 +29880,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &1035912629
 CanvasRenderer:
@@ -29935,7 +29949,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -29946,7 +29960,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: 3. ???
 --- !u!222 &1036565336
 CanvasRenderer:
@@ -30760,7 +30774,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -30771,7 +30785,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &1073658067
 CanvasRenderer:
@@ -32145,7 +32159,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -32156,7 +32170,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uD30C\uD3B8\uC744 \uC5BB\uC5C8\uC744 \uB54C\uC758 \uAE00\uC774 \uC5EC\uAE30\uC5D0
     \uB098\uC628\uB2E4."
 --- !u!222 &1128111930
@@ -33231,7 +33245,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 28
     m_FontStyle: 0
     m_BestFit: 0
@@ -33242,7 +33256,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\u25BC"
 --- !u!222 &1173673402
 CanvasRenderer:
@@ -34206,7 +34220,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -34217,7 +34231,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &1217296022
 CanvasRenderer:
@@ -34308,7 +34322,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -34319,7 +34333,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: 
 --- !u!1 &1242175593
 GameObject:
@@ -36934,7 +36948,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -36945,7 +36959,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &1329425650
 CanvasRenderer:
@@ -37704,7 +37718,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -37715,7 +37729,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "A D / \u2190 \u2192  \uC774\uB3D9   \xB7   Space  \uB9D0 \uAC78\uAE30
     / \uC0B4\uD3B4\uBCF4\uAE30"
 --- !u!222 &1361049010
@@ -42100,7 +42114,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -42111,7 +42125,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: 
 --- !u!1 &1506377821
 GameObject:
@@ -47280,7 +47294,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 28
     m_FontStyle: 0
     m_BestFit: 0
@@ -47291,7 +47305,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\uB775-\uB3D9"
 --- !u!222 &1727881675
 CanvasRenderer:
@@ -47359,7 +47373,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -47370,7 +47384,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: 
 --- !u!222 &1747678046
 CanvasRenderer:
@@ -47684,7 +47698,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -47695,7 +47709,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: 
 --- !u!222 &1781693830
 CanvasRenderer:
@@ -47904,7 +47918,7 @@ GameObject:
   - component: {fileID: 1802569234}
   - component: {fileID: 1802569233}
   m_Layer: 0
-  m_Name: "\ud56d\ub85c \uad00\ub9ac\uc790 (Person)"
+  m_Name: "\uD56D\uB85C \uAD00\uB9AC\uC790 (Person)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -47922,7 +47936,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d745e7f1d81efd49bed5ad330c3b697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Person
-  _displayName: "\ud56d\ub85c \uad00\ub9ac\uc790"
+  _displayName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
   _dilation: 0.2
 --- !u!4 &1802569234
 Transform:
@@ -48289,7 +48303,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -48300,7 +48314,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &1819295218
 CanvasRenderer:
@@ -48331,7 +48345,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 154
     m_FontStyle: 0
     m_BestFit: 0
@@ -48342,7 +48356,7 @@ MonoBehaviour:
     m_RichText: 0
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\u25B6\u25B6"
 --- !u!1 &1835900051
 GameObject:
@@ -49614,7 +49628,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -49625,7 +49639,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uB2EB\uAE30"
 --- !u!222 &1875838421
 CanvasRenderer:
@@ -52991,7 +53005,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
@@ -53002,7 +53016,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: "\xB7 \uD30C\uD3B8 \uC774\uB984"
 --- !u!222 &2001480205
 CanvasRenderer:
@@ -53683,7 +53697,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
     m_FontSize: 33
     m_FontStyle: 0
     m_BestFit: 0
@@ -53694,7 +53708,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\uCC3D\uBC16\uC744 \uD5A5\uD574 \uB3CC\uC544\uAC04 \uACE0\uAC1C. \uD750\uB974\uB294
     \uC801\uB9C9\uC744 \uAE68\uB294 \uAC74 \uC26C\uC9C0 \uC54A\uACE0 \uBB34\uB98E\uC744
     \uCE58\uB294 \uC190\uAC00\uB77D \uC18C\uB9AC\uBFD0\uC774\uB2E4."
@@ -55582,7 +55596,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -55593,7 +55607,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
-    m_LineSpacing: 1
+    m_LineSpacing: 1.21
   m_Text: 
 --- !u!222 &2112341746
 CanvasRenderer:
@@ -55965,7 +55979,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_Font: {fileID: 12800000, guid: 4ebc9f1d2bb5b164482159bcb6b5754c, type: 3}
     m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
@@ -55976,7 +55990,7 @@ MonoBehaviour:
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
-    m_LineSpacing: 1.15
+    m_LineSpacing: 1.39
   m_Text: "\u25BC"
 --- !u!222 &2135749117
 CanvasRenderer:
@@ -56224,6 +56238,8 @@ MonoBehaviour:
   _guestEye: {fileID: 7700000241}
   _enterOffset: {x: 2.5, y: 0, z: 0}
   _enterDuration: 0.8
+  _thoughtBrightness: 0.45
+  _thoughtFadeSeconds: 0.2
   _talkCamOffset: {x: 0, y: -0.5}
   _talkCamSize: 4.5
   _vignette: {fileID: 7700000252}
@@ -56916,37 +56932,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &7700000240
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 7700000241}
-  m_Layer: 0
-  m_Name: "\uB208 \uC790\uB9AC"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &7700000241
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7700000240}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.79, y: -0.35, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7700000201}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7700000210
 GameObject:
   m_ObjectHideFlags: 0
@@ -57180,7 +57165,39 @@ MonoBehaviour:
   _radius: 0.3
   _blocks: 0
   _guest: {fileID: 2118138529}
-  _callLine: "(\uD638\uCD9C \uB2E8\uB9D0\uC744 \uB204\uB978\uB2E4. \uC9E7\uC740 \uC2E0\uD638\uC74C\uC774 \uBCF5\uB3C4 \uB05D\uAE4C\uC9C0 \uD37C\uC838 \uB098\uAC04\uB2E4.)"
+  _callLine: "(\uD638\uCD9C \uB2E8\uB9D0\uC744 \uB204\uB978\uB2E4. \uC9E7\uC740 \uC2E0\uD638\uC74C\uC774
+    \uBCF5\uB3C4 \uB05D\uAE4C\uC9C0 \uD37C\uC838 \uB098\uAC04\uB2E4.)"
+--- !u!1 &7700000240
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7700000241}
+  m_Layer: 0
+  m_Name: "\uB208 \uC790\uB9AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7700000241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7700000240}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.79, y: -0.35, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7700000201}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7700000250
 GameObject:
   m_ObjectHideFlags: 0
@@ -57283,7 +57300,7 @@ GameObject:
   - component: {fileID: 8800000002}
   - component: {fileID: 8800000003}
   m_Layer: 0
-  m_Name: "\uc0c1\ub2f4 2 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uC0C1\uB2F4 2 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57317,10 +57334,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 1
-  _personName: "\ud56d\ub85c \uad00\ub9ac\uc790"
-  _pronoun: "\uadf8"
+  _personName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
+  _pronoun: "\uADF8"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 7ab9a198e7f043688913ea50d9adb77d, type: 3}
+  _returnToStartChoice: 1
   _fragmentGroups:
   - {fileID: 8800000007}
   - {fileID: 8800000017}
@@ -57330,7 +57348,13 @@ MonoBehaviour:
   - nav2_gate_1
   - nav2_gate_2
   - nav2_gate_3
+  _doubtFlag: 
+  _irisPattern: []
   _startInGaze: 0
+  _showGazeStart: 1
+  _lastLayerOrder: []
+  _abyssGateAfter: 
+  _lastLayerSeeds: 
   _startEmotion: 1
   _emotionLooks:
   - _emotion: 0
@@ -57386,7 +57410,7 @@ GameObject:
   - component: {fileID: 8800000005}
   - component: {fileID: 8800000006}
   m_Layer: 0
-  m_Name: "\uce35 \ub9de\ucd94\uae30 \ud37c\uc990 \u00b7 \ucea1\uc290 \ubc30\uce58\ub3c4"
+  m_Name: "\uCE35 \uB9DE\uCD94\uAE30 \uD37C\uC990 \xB7 \uCEA1\uC290 \uBC30\uCE58\uB3C4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -57431,10 +57455,7 @@ MonoBehaviour:
   - 0.38
   - 0
   _steps: 8
-  _startOffsets:
-  - 2
-  - 5
-  - 7
+  _startOffsets: 020000000500000007000000
   _segments:
   - _layer: 0
     _kind: 2
@@ -58097,6 +58118,8 @@ MonoBehaviour:
   _whiteColor: {r: 0.96, g: 0.94, b: 0.9, a: 1}
   _blackColor: {r: 0.06, g: 0.05, b: 0.07, a: 1}
   _backdropColor: {r: 0, g: 0, b: 0, a: 1}
+  _useFragmentColor: 1
+  _fragmentColorAmount: 0.22
   _edgeColor: {r: 1, g: 1, b: 1, a: 0.15}
   _selectColor: {r: 1, g: 1, b: 1, a: 0.5}
   _solvedColor: {r: 1, g: 0.88, b: 0.5, a: 1}
@@ -58110,6 +58133,7 @@ MonoBehaviour:
   _zoomSeconds: 0.8
   _turnSeconds: 0.15
   _solvedHoldSeconds: 1.2
+  _startScale: 0.05
 --- !u!1 &8800000007
 GameObject:
   m_ObjectHideFlags: 0
@@ -58120,7 +58144,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000008}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58155,7 +58179,7 @@ GameObject:
   - component: {fileID: 8800000012}
   - component: {fileID: 8800000011}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ucd9c\ubc1c \ud654\ubb3c \ubaa9\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uCD9C\uBC1C \uD654\uBB3C \uBAA9\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58176,32 +58200,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000009}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 1
-  _sector: 10
-  _collected: 0
-  _flag: nav2_cargo_list
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.82, g: 0.78, b: 0.66, a: 1}
-  _line: {fileID: 8800000011}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000011
 LineRenderer:
   serializedVersion: 3
@@ -58331,6 +58329,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000009}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 1
+  _sector: 10
+  _collected: 0
+  _flag: nav2_cargo_list
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.82, g: 0.78, b: 0.66, a: 1}
+  _line: {fileID: 8800000011}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000013
 GameObject:
   m_ObjectHideFlags: 0
@@ -58343,7 +58367,7 @@ GameObject:
   - component: {fileID: 8800000016}
   - component: {fileID: 8800000015}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ud3ed\ubc1c \uc9c0\uc810 \uae30\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD3ED\uBC1C \uC9C0\uC810 \uAE30\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58364,32 +58388,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000008}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 1
-  _sector: 3
-  _collected: 0
-  _flag: nav2_blast_sites
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.66, g: 0.66, b: 0.7, a: 1}
-  _line: {fileID: 8800000015}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000015
 LineRenderer:
   serializedVersion: 3
@@ -58519,6 +58517,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 1
+  _sector: 3
+  _collected: 0
+  _flag: nav2_blast_sites
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.66, g: 0.66, b: 0.7, a: 1}
+  _line: {fileID: 8800000015}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000017
 GameObject:
   m_ObjectHideFlags: 0
@@ -58529,7 +58553,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000018}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58564,7 +58588,7 @@ GameObject:
   - component: {fileID: 8800000022}
   - component: {fileID: 8800000021}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uba85\ub2e8\uc5d0 \uc5c6\ub294 \ucea1\uc290"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uBA85\uB2E8\uC5D0 \uC5C6\uB294 \uCEA1\uC290"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58585,32 +58609,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000022
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 2
-  _sector: 8
-  _collected: 0
-  _flag: nav2_unlisted_capsule
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 1, g: 0.32, b: 0.26, a: 1}
-  _line: {fileID: 8800000021}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000021
 LineRenderer:
   serializedVersion: 3
@@ -58740,6 +58738,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 2
+  _sector: 8
+  _collected: 0
+  _flag: nav2_unlisted_capsule
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 1, g: 0.32, b: 0.26, a: 1}
+  _line: {fileID: 8800000021}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000023
 GameObject:
   m_ObjectHideFlags: 0
@@ -58752,7 +58776,7 @@ GameObject:
   - component: {fileID: 8800000026}
   - component: {fileID: 8800000025}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc218\uc220 \uacbd\uacfc \uae30\ub85d"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC218\uC220 \uACBD\uACFC \uAE30\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58773,32 +58797,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000018}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000026
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000023}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 2
-  _sector: 13
-  _collected: 0
-  _flag: nav2_surgery_log
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.95, g: 0.5, b: 0.38, a: 1}
-  _line: {fileID: 8800000025}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000025
 LineRenderer:
   serializedVersion: 3
@@ -58928,6 +58926,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 2
+  _sector: 13
+  _collected: 0
+  _flag: nav2_surgery_log
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.95, g: 0.5, b: 0.38, a: 1}
+  _line: {fileID: 8800000025}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000027
 GameObject:
   m_ObjectHideFlags: 0
@@ -58938,7 +58962,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8800000028}
   m_Layer: 0
-  m_Name: "\ud30c\ud3b8 \u00b7 \ud56d\ub85c \uad00\ub9ac\uc790 (\ubc18\ub780)"
+  m_Name: "\uD30C\uD3B8 \xB7 \uD56D\uB85C \uAD00\uB9AC\uC790 (\uBC18\uB780)"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58975,7 +58999,7 @@ GameObject:
   - component: {fileID: 8800000032}
   - component: {fileID: 8800000031}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \ud68c\uc0ac\uc758 \uba85\ub839\ubb38"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uD68C\uC0AC\uC758 \uBA85\uB839\uBB38"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -58996,32 +59020,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000029}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 4
-  _sector: 4
-  _collected: 0
-  _flag: nav2_company_order
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.55, g: 0.72, b: 1, a: 1}
-  _line: {fileID: 8800000031}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000031
 LineRenderer:
   serializedVersion: 3
@@ -59151,6 +59149,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 4
+  _sector: 4
+  _collected: 0
+  _flag: nav2_company_order
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.55, g: 0.72, b: 1, a: 1}
+  _line: {fileID: 8800000031}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000033
 GameObject:
   m_ObjectHideFlags: 0
@@ -59163,7 +59187,7 @@ GameObject:
   - component: {fileID: 8800000036}
   - component: {fileID: 8800000035}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc751\ub2f5 \uc5c6\uc74c"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC751\uB2F5 \uC5C6\uC74C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59184,32 +59208,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000036
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000033}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 12
-  _collected: 0
-  _flag: nav2_no_reply
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.45, g: 0.6, b: 0.95, a: 1}
-  _line: {fileID: 8800000035}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000035
 LineRenderer:
   serializedVersion: 3
@@ -59339,6 +59337,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000033}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 12
+  _collected: 0
+  _flag: nav2_no_reply
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.45, g: 0.6, b: 0.95, a: 1}
+  _line: {fileID: 8800000035}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000037
 GameObject:
   m_ObjectHideFlags: 0
@@ -59351,7 +59375,7 @@ GameObject:
   - component: {fileID: 8800000040}
   - component: {fileID: 8800000039}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uc791\uc740 \ucea1\uc290"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uC791\uC740 \uCEA1\uC290"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59372,32 +59396,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000040
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000037}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 3
-  _collected: 0
-  _flag: nav2_small_capsule
-  _appearAfter: 
-  _puzzle: {fileID: 0}
-  _color: {r: 0.72, g: 0.86, b: 1, a: 1}
-  _line: {fileID: 8800000039}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000039
 LineRenderer:
   serializedVersion: 3
@@ -59527,6 +59525,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 3
+  _collected: 0
+  _flag: nav2_small_capsule
+  _appearAfter: 
+  _puzzle: {fileID: 0}
+  _color: {r: 0.72, g: 0.86, b: 1, a: 1}
+  _line: {fileID: 8800000039}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1 &8800000041
 GameObject:
   m_ObjectHideFlags: 0
@@ -59539,7 +59563,7 @@ GameObject:
   - component: {fileID: 8800000044}
   - component: {fileID: 8800000043}
   m_Layer: 0
-  m_Name: "\uae30\uc5b5 \uc870\uac01 \u00b7 \uae68\uc6cc\uc9c4 \ud55c \uc0ac\ub78c"
+  m_Name: "\uAE30\uC5B5 \uC870\uAC01 \xB7 \uAE68\uC6CC\uC9C4 \uD55C \uC0AC\uB78C"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -59560,32 +59584,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8800000028}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8800000044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8800000041}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: 
-  _text: 
-  _ring: 5
-  _sector: 8
-  _collected: 0
-  _flag: nav2_woken_one
-  _appearAfter: 
-  _puzzle: {fileID: 8800000006}
-  _color: {r: 0.88, g: 0.95, b: 1, a: 1}
-  _line: {fileID: 8800000043}
-  _seenSprite: {fileID: 0}
-  _seenRenderer: {fileID: 0}
-  _pulseSeconds: 1.6
-  _pulseMinBrightness: 0.7
 --- !u!120 &8800000043
 LineRenderer:
   serializedVersion: 3
@@ -59715,6 +59713,32 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &8800000044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8800000041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
+  _title: 
+  _text: 
+  _ring: 5
+  _sector: 8
+  _collected: 0
+  _flag: nav2_woken_one
+  _appearAfter: 
+  _puzzle: {fileID: 8800000006}
+  _color: {r: 0.88, g: 0.95, b: 1, a: 1}
+  _line: {fileID: 8800000043}
+  _seenSprite: {fileID: 0}
+  _seenRenderer: {fileID: 0}
+  _pulseSeconds: 1.6
+  _pulseMinBrightness: 0.7
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
