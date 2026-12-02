@@ -1,6 +1,6 @@
 # [완료] 시작 독백을 한 글자씩 찍고 ▼를 글 끝에 두기
 
-대상: OPEN-08 · 영역: [시작 독백과 첫 손님 입장](../specs/opening.md)
+대상: OPEN-08 · 영역: [시작 독백과 첫 손님 입장](../../specs/opening.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -75,7 +75,8 @@
 확인하지 못한 것
 
 - 패드 A 버튼 넘기기. 원래 있던 입력이라 이번에 따로 확인하지 않았다.
+- 다른 키를 누른 채 새 키로 넘기기. 커밋 뒤 기록 담당이 `anyKey.wasPressedThisFrame` 때문에 Shift·Ctrl 등을 누르고 있으면 새로 누른 키를 받지 못한다고 짚어, `anyKey.isPressed`로 거르도록 고쳤다. 컴파일은 확인했고 실제 키 확인은 아직이다.
 
 남은 것
 
-- `dialogue.md`의 옛 씬 이름 `NavigatorCall`(지금 `FacilityCall`) 6곳과, 같은 줄의 다음 씬(`NavigatorTest`, 지금 `FacilityEyeMaze`)은 이번 범위 밖이라 그대로 두었다.
+- 없음. `dialogue.md`의 옛 씬 이름 `NavigatorCall`(지금 `FacilityCall`)과 다음 씬은 뒤이은 문서 정리 커밋에서 고쳤다.
