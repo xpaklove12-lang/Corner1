@@ -13,7 +13,8 @@ namespace EyeMaze
         [Tooltip("단말을 눌렀을 때 손님이 들어오기 전에 나오는 서술. 비우면 바로 들어온다")]
         [SerializeField, SceneText(2)] private string _callLine = "(호출 단말을 누른다. 짧은 신호음이 복도 끝까지 퍼져 나간다.)";
 
-        public override bool Available => !_guest.Present;
+        // 상담을 마치고 나간 손님은 다시 부르지 않도록 조건 추가
+        public override bool Available => !_guest.Present && !_guest.Resolved;
         public override string Verb => Strings.Get("verb.call");
 
         /// <summary>

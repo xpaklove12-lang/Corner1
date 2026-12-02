@@ -93,7 +93,8 @@ namespace EyeMaze
             if (!DialogueLog.IsOpen)
             {
                 // 시작 독백 중에는 기록 창을 열지 않는다.
-                if (toggle && !OpeningMonologue.IsPlaying) Open();
+                // 상담 기록 홀로그램 큰 창이 열려 있을 때도 열지 않도록 조건 추가
+                if (toggle && !OpeningMonologue.IsPlaying && !HologramUI.IsOpen) Open();
                 return;
             }
             if (toggle || back)

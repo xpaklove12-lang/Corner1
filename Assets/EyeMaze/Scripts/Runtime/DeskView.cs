@@ -126,6 +126,9 @@ namespace EyeMaze
         private bool _guestInit;
         private bool _guestWasPresent;
         private bool _seatedPending;
+        // 손님이 나가는 중인지와 다 나갔다는 알림 대기 추가
+        private bool _guestLeaving;
+        private bool _leftPending;
         private float _guestT = 1f;
         private float _lieT;
         private float _guestBrightness = 1f;
@@ -197,6 +200,18 @@ namespace EyeMaze
         {
             if (!_seatedPending) return null;
             _seatedPending = false;
+            return _guest;
+        }
+
+        // 손님이 다 나갔는지 알려 주는 메서드 추가
+        /// <summary>
+        /// 손님이 방을 다 나갔으면 그 손님을 한 번만 돌려준다.
+        /// _leftPending을 사용하며, 나간 손님(없으면 null)을 반환하고 대기 표시를 지운다.
+        /// </summary>
+        public FieldNPC TakeLeftGuest()
+        {
+            if (!_leftPending) return null;
+            _leftPending = false;
             return _guest;
         }
 
@@ -277,19 +292,36 @@ namespace EyeMaze
 
         /// <summary>
         /// 손님이 방에 있는지에 맞춰 그림을 켜고, 막 들어왔으면 문 쪽에서 자리로 옮기며 서서히 보이게 한다.
-        /// dt, _guest.Present, _enterOffset, _enterDuration, _guestBrightness를 사용하며, 손님 그림의 위치와 색, _guestT, 앉음 대기 표시를 바꾼다.
+        /// 방을 떠나면 들어올 때의 거리와 시간을 거꾸로 써서 문 쪽으로 밀려나며 사라지고, 다 사라지면 나감 대기 표시를 켠다.
+        /// dt, _guest.Present, _enterOffset, _enterDuration, _guestBrightness를 사용하며, 손님 그림의 위치와 색, _guestT, 앉음·나감 대기 표시를 바꾼다.
         /// </summary>
         private void UpdateGuest(float dt)
         {
             bool present = _guest.Present;
             // 첫 프레임에는 이미 앉아 있던 손님을 들어오는 중으로 보지 않는다.
             if (!_guestInit) { _guestInit = true; _guestWasPresent = present; }
-            if (present && !_guestWasPresent) _guestT = 0f;
+            if (present && !_guestWasPresent) { _guestT = 0f; _guestLeaving = false; }
+            // 손님이 방을 떠나면 나가는 연출을 시작하도록 추가
+            if (!present && _guestWasPresent) _guestLeaving = true;
             _guestWasPresent = present;
 
-            if (_guestSprite.enabled != present) _guestSprite.enabled = present;
-            if (!present) return;
-            if (_guestT < 1f)
+            // 나가는 동안에도 그림을 보이도록 조건 추가
+            bool visible = present || _guestLeaving;
+            if (_guestSprite.enabled != visible) _guestSprite.enabled = visible;
+            if (!visible) return;
+            if (_guestLeaving)
+            {
+                // 들어올 때의 시간을 거꾸로 써서 문 쪽으로 밀려나며 사라지는 처리 추가
+                _guestT = Mathf.Max(0f, _guestT - dt / Mathf.Max(0.01f, _enterDuration));
+                if (_guestT <= 0f)
+                {
+                    _guestLeaving = false;
+                    _leftPending = true;
+                    _guestSprite.enabled = false;
+                    return;
+                }
+            }
+            else if (_guestT < 1f)
             {
                 _guestT = Mathf.Min(1f, _guestT + dt / Mathf.Max(0.01f, _enterDuration));
                 if (_guestT >= 1f) _seatedPending = true;

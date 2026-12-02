@@ -832,7 +832,8 @@ namespace EyeMaze
 
             // 대화 기록 창이 열려 있으면 입력을 받지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 입력을 받지 않는다.
-            if (!_acceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput)
+            // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막도록 조건 추가
+            if (!_acceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || HologramUI.BlocksInput)
             {
                 // 필드 화면에서는 입력을 받지 않는다.
                 _velocity = Vector2.zero;
