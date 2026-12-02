@@ -81,6 +81,14 @@ flowchart TD
 
 - 다시 봐도 감정, 새 파편, 미로는 바뀌지 않는다.
 
+### 설비 관리자 상담 (MEM-24)
+
+FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대화를 시험한다. 미로 없이 책상에 마주 앉은 화면에서 시작한다.
+
+- 그녀가 주인공이 빤히 보는 것을 이상하게 여기다가 농담을 거두고, 반란 때 폭발로 사람들이 죽었다는 것을 알면서 기록을 바로잡지 않고 침묵한 일을 고백한다.
+- 고백 뒤 깨어나는 날, 관리자끼리의 규칙, 짐작 가는 사람을 묻고, 그녀가 책상의 호출 단말을 고쳐 준 뒤 "자, 이제 보일 거예요."로 상담이 끝난다.
+- 주인공은 기억에서 본 것을 먼저 꺼내지 않는다. 고백과 그 뒤 장면에는 빠져나가는 선택지가 없다(DLG-33).
+
 ---
 
 ## 자세히
@@ -141,6 +149,7 @@ flowchart TD
 | MEM-08 | `EyeMazeDirector.CheckUnlockedChoices` |
 | MEM-09 | `EyeMazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-10 | `EyeMazeDirector.ReplayFlashback` |
+| MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
 
 ### 메모
 
