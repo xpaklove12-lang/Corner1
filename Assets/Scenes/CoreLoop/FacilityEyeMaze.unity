@@ -41482,7 +41482,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
-  _personName: "\uC124\uBE44\uAD00\uB9AC\uC790"
+  _personName: "\uB098\uB514\uC544"
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 085c26d92fdf5e84d837c42edb6f16b2, type: 3}
@@ -41545,7 +41545,7 @@ MonoBehaviour:
     _tearLevel: 0.2
   _introMessage: "\uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C
     \uB4E4\uC5B4\uAC08 \uC218 \uC788\uB2E4."
-  _idleSituation: "\uC124\uBE44\uAD00\uB9AC\uC790\uAC00 \uC6C3\uB294 \uC5BC\uAD74\uB85C
+  _idleSituation: "\uB098\uB514\uC544\uAC00 \uC6C3\uB294 \uC5BC\uAD74\uB85C
     \uAE30\uB2E4\uB9B0\uB2E4."
   _abyssMessage: "\uADF8\uB140\uC758 \uB9C8\uC74C\uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
   _entryLine: 
@@ -78634,7 +78634,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\uC810\uAC80\uC790  \uC124\uBE44\uAD00\uB9AC\uC790"
+  m_Text: "\uC810\uAC80\uC790  \uB098\uB514\uC544"
 --- !u!222 &2002734147
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -82924,7 +82924,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312895117fcef984e8733069c83ca936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FieldNPC
-  _displayName: "\uC124\uBE44\uAD00\uB9AC\uC790"
+  _displayName: "\uB098\uB514\uC544"
   _interactRange: 0.6
   _radius: 0.24
   _blocks: 0
