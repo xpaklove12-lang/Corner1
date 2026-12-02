@@ -1,6 +1,6 @@
 ﻿<Solution>
-  <Project Path="FMODUnityResonance.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="FMODUnityResonance.csproj" />
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="FMODUnity.csproj" />
   <Project Path="FMODUnityEditor.csproj" />
