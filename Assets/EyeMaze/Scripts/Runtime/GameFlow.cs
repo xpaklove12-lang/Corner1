@@ -109,6 +109,7 @@ namespace EyeMaze
         {
             if (!Application.isPlaying) return;
             if (_director != null) _director.AcceptInput = _state == State.Encounter;
+            if (_director != null) _director.AfterLineInEnding = _deskView != null;
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
             // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
             if (_startEncounterNpc != null)
@@ -518,7 +519,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 바로 필드 화면으로 바꾼다. 에디트 모드 버튼과 줌아웃 끝에서 쓴다.
-        /// 상담이 끝났으면 상대를 해결 상태로 바꾸고 결말 뒤 대사를 띄운다.
+        /// 상담이 끝났으면 상대를 해결 상태로 바꾸고, 책상 화면이 아니면 결말 뒤 대사를 필드 글 상자로 띄운다.
         /// </summary>
         public void ReturnToFieldNow()
         {
@@ -550,7 +551,8 @@ namespace EyeMaze
                 _currentNpc.Resolved = true;
                 EndingDef ending = _director != null ? _director.CurrentEnding : null;
                 if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
-                ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
+                // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
+                if (_deskView == null) ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
             }
             // 부담감을 없애며 쉬어 주고 돌아왔을 때 내담자의 리액션을 보여 주던 것을 지움
             _returnResolved = false;

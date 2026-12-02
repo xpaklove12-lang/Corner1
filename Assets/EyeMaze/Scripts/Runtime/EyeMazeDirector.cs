@@ -577,6 +577,11 @@ namespace EyeMaze
         public bool SituationInDialogue { get; set; }
 
         /// <summary>
+        /// 엔딩 뒤 대사(after)를 엔딩 대사의 마지막 줄로 대화 칸에 띄울지. 책상 화면을 쓰는 씬에서 GameFlow가 켠다.
+        /// </summary>
+        public bool AfterLineInEnding { get; set; }
+
+        /// <summary>
         /// 상황 글을 대화 칸에 띄우는 중에, 대화 칸의 지금 줄이 손님의 말이 아니라 주인공의 생각이나 서술인지.
         /// 큰따옴표로 시작하는 줄을 손님의 말로 본다.
         /// </summary>
@@ -4104,7 +4109,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 엔딩에서 보여줄 줄 목록을 만든다.
-        /// e와 prefix를 사용하며, 앞줄 + 엔딩 대사 목록을 반환한다.
+        /// e와 prefix, AfterLineInEnding, 지금 손님의 이어지는 상담을 사용하며, 앞줄 + 엔딩 대사 (+ 엔딩 뒤 대사) 목록을 반환한다.
         /// </summary>
         private List<string> BuildEndingLines(EndingDef e, string prefix)
         {
@@ -4114,6 +4119,9 @@ namespace EyeMaze
             if (e != null)
             {
                 if (e.Lines != null) foreach (string l in e.Lines) if (!string.IsNullOrEmpty(l)) list.Add(l);
+                // 책상 화면에서는 엔딩 뒤 대사도 같은 대화 칸에서 마지막 줄로 보인다. 이어지는 상담이 있으면 원래처럼 보이지 않는다.
+                bool continues = _activeCase != null && _activeCase.ContinueAfter(e.Id) != null;
+                if (AfterLineInEnding && !continues && !string.IsNullOrEmpty(e.AfterLine)) list.Add(e.AfterLine);
             }
             else if (!string.IsNullOrEmpty(_endingText)) list.Add(_endingText);
             if (list.Count == 0) list.Add("…");
