@@ -248,8 +248,8 @@ namespace EyeMaze
             }
             GameObject selected = es.currentSelectedGameObject;
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
-            // 다른 창이 입력을 막는 동안에는 선택을 비워 Enter가 선택지를 고르지 않게 한다.
-            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput)
+            // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
+            if (!d.AcceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput)
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
@@ -530,7 +530,7 @@ namespace EyeMaze
                 b.name = $"선택지 {idx + 1}";
                 // 복제하면 원래 버튼의 클릭 연결(ChooseOption2)까지 따라오므로 새로 건다.
                 b.onClick = new Button.ButtonClickedEvent();
-                b.onClick.AddListener(() => { if (_director != null) _director.ChooseOption(idx); });
+                b.onClick.AddListener(() => { if (_director != null && _director.AcceptInput) _director.ChooseOption(idx); });
                 buttons.Add(b);
                 labels.Add(b.GetComponentInChildren<Text>(true));
             }

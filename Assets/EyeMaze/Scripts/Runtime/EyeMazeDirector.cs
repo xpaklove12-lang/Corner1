@@ -1327,8 +1327,8 @@ namespace EyeMaze
         /// </summary>
         public void ChooseCommonChoice()
         {
-            // 대답 마지막 줄을 넘긴 그 누름으로 공통 선택지가 골라지지 않게 한다.
-            if (_responseDoneFrame == Time.frameCount) return;
+            // 대답 마지막 줄을 넘긴 그 누름이나, 만남 화면 밖의 누름으로 공통 선택지가 골라지지 않게 한다.
+            if (_responseDoneFrame == Time.frameCount || !_acceptInput) return;
             // 조합 대화에서는 조합을 그만두고 미로로 돌아간다. 추리 질문을 지워 대화 칸이 내려가게 한다.
             if (_combineNode != null && CanResumeMaze)
             {
@@ -1572,22 +1572,22 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 첫 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(0)과 같은 상태를 바꾼다.
+        /// 첫 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(0)과 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption0() => ChooseOption(0);
+        public void ChooseOption0() { if (_acceptInput) ChooseOption(0); }
 
         /// <summary>
-        /// 두 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(1)과 같은 상태를 바꾼다.
+        /// 두 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(1)과 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption1() => ChooseOption(1);
+        public void ChooseOption1() { if (_acceptInput) ChooseOption(1); }
 
         /// <summary>
-        /// 세 번째 선택지를 고른다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, ChooseOption(2)와 같은 상태를 바꾼다.
+        /// 세 번째 선택지를 고른다. UI 버튼에서 쓰며, 만남 화면이 입력을 받지 않을 때는 무시한다.
+        /// _acceptInput을 사용하며, ChooseOption(2)와 같은 상태를 바꾼다.
         /// </summary>
-        public void ChooseOption2() => ChooseOption(2);
+        public void ChooseOption2() { if (_acceptInput) ChooseOption(2); }
 
         /// <summary>
         /// 공통 선택지를 고르고 대화를 시작 장면으로 되돌린다. 동공, 파편, 이야기 기록은 그대로 둔다.
