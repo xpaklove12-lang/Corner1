@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 상담 기록 홀로그램의 상태. 켜짐 여부, 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수를 담는다.
+    /// 상담 기록의 상태. 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수를 담는다.
     /// 씬을 넘어가도 남고, Play를 새로 시작하면 지운다.
     /// </summary>
     public static class HologramRecords
@@ -15,9 +15,6 @@ namespace EyeMaze
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
 
-        /// <summary>홀로그램이 켜져 있는지</summary>
-        public static bool On { get; set; } = true;
-
         /// <summary>만난 순서대로 놓인 사람들</summary>
         public static IReadOnlyList<HologramProfile> Met => _met;
 
@@ -26,7 +23,7 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 상태를 처음으로 돌린다.
-        /// 입력값은 없으며, _met, _written, _consulted, _nameKnown, On을 바꾼다.
+        /// 입력값은 없으며, _met, _written, _consulted, _nameKnown을 바꾼다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -35,7 +32,6 @@ namespace EyeMaze
             _written.Clear();
             _consulted.Clear();
             _nameKnown.Clear();
-            On = true;
         }
 
         /// <summary>

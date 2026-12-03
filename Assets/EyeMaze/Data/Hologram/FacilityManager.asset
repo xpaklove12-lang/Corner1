@@ -16,5 +16,4 @@ MonoBehaviour:
   _infoKey: holo.info.facility
   _recordKeys:
   - holo.record.facility
-  _photo: {fileID: 21300000, guid: 7090862d2cf494341839042e4a3db9da, type: 3}
-  _smallPhoto: {fileID: 21300000, guid: 7bb1e60347fdec34dbd62db0460717b5, type: 3}
+  _photo: {fileID: 0}
