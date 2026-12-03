@@ -123,7 +123,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 | 기능 | 찾을 곳 |
 |---|---|
 | BLINK-01 | `EyeMazeBlink.TickInterval`, `EyeMazeBlink.Advance` |
-| BLINK-02 | `EyeMazeDirector.RespawnMaze` |
+| BLINK-02 | `MazeExplorer.RespawnMaze` |
 | BLINK-03 | `EyeMazeBlink.CommitRotation` |
 | BLINK-04 | `EyeMazeDirector.ResetAll` |
 | BLINK-05 | `EyeVisual.Closed` |

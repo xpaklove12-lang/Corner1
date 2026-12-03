@@ -138,8 +138,8 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 |---|---|
 | MEM-01 | `MemoryFragment`, `FragmentFeedback.UpdateGlows` |
 | MEM-02 | `FragmentFeedback.PlayRing`, `MazeUI.OnClueAdded` |
-| MEM-03 | `EyeMazeDirector.CheckFragment` |
-| MEM-06 | `EyeMazeDirector.ApplyPickup`, `EyeMazeDirector.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
+| MEM-03 | `FragmentPickup.CheckFragment` |
+| MEM-06 | `FragmentPickup.ApplyPickup`, `FragmentPickup.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
 | MEM-09 | `MazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
 

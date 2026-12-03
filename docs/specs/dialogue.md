@@ -205,7 +205,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-38` 얼굴 칸은 `SituationInDialogue`가 아니라 `ClientFaceHidden`으로 숨긴다. `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이라, 손님이 앉는 프레임과 `Dive` 동안 얼굴 칸이 새어 보였다. `ClientFaceHidden`은 책상 화면이 있고 미로 스테이지가 아니면 흐름 상태와 상관없이 켜 둔다.
 - `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
 - `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `DialogueUI`가 고른 버튼의 클릭을 대신 부른다.
-- `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`ChooseOption0`~`2`, `ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
+- `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`DialogueUI`의 선택지 버튼 클릭, `DialogueRunner.ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
 - `DLG-39` 선택지 라벨의 Best Fit을 켜면 칸에 맞춰 글자가 작아져 줄마다 크기가 달라진다. 선택지 창에서는 끄고 버튼이 라벨 높이만큼 자라게 둔다.
 
@@ -238,26 +238,26 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 | 기능 | 찾을 곳 |
 |---|---|
-| DLG-01 | `EyeMazeDirector.ToggleGaze` |
-| DLG-02 | `EyeMazeDirector.ShowEncounterGuide` |
-| DLG-03 | `EyeMazeDirector.ChooseOption` |
-| DLG-04 | `EyeMazeDirector.ReturnToStart`, `EyeMazeDirector.CanReturnToStart` |
-| DLG-05 | `EyeMazeDirector.CurrentChoices`, `ChoiceFilter.IsHidden` |
+| DLG-01 | `MazeExplorer.ToggleGaze` |
+| DLG-02 | `EncounterGuide.ShowEncounterGuide` |
+| DLG-03 | `DialogueRunner.ChooseOption` |
+| DLG-04 | `DialogueRunner.ReturnToStart`, `DialogueRunner.CanReturnToStart` |
+| DLG-05 | `DialogueRunner.CurrentChoices`, `ChoiceFilter.IsHidden` |
 | DLG-07 | `DialogueLog.Add` |
 | DLG-08 | `DialogueLogUI` |
 | DLG-09 | `CutsceneFastForward` |
 | DLG-10 | `FastForwardOverlay` |
 | DLG-11 | `IrisMaze.SetGateFlags`, `MazeGate.CanPass` |
 | DLG-12 | `Dialogue/Facility_Day1.csv` |
-| DLG-23 | `EyeMazeDirector.ChooseOption`, `EyeMazeDirector.TouchCore` |
-| DLG-24 | `EyeMazeDirector.TickGateReveal`, `GameFlow.UpdateGateRevealCamera` |
-| DLG-33 | `DialogueScript.NoExit`, `EyeMazeDirector.CanGoBack` |
-| DLG-34 | `EyeMazeDirector.BuildEndingLines` |
-| DLG-35 | `ClientCase.StartInGaze`, `EyeMazeDirector.ShowEncounterGuide` |
-| DLG-36 | `DialogueUI`, `EyeMazeDirector.SituationInDialogue` |
-| DLG-37 | `EyeMazeDirector.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
+| DLG-23 | `DialogueRunner.ChooseOption`, `AbyssEnding.TouchCore` |
+| DLG-24 | `GateOpening.TickReveal`, `GameFlow.UpdateGateRevealCamera` |
+| DLG-33 | `DialogueScript.NoExit`, `DialogueRunner.CanGoBack` |
+| DLG-34 | `AbyssEnding.BuildEndingLines` |
+| DLG-35 | `ClientCase.StartInGaze`, `EncounterGuide.ShowEncounterGuide` |
+| DLG-36 | `DialogueUI`, `EncounterState.SituationInDialogue` |
+| DLG-37 | `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
-| DLG-44 | `ClientCase.HideNameUntilIntro`, `EyeMazeDirector.SpeakerName`, `EyeMazeDirector.RevealNameIfSaid` |
+| DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 

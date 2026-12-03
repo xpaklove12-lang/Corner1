@@ -87,8 +87,8 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | 기능 | 찾을 곳 |
 |---|---|
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
-| EDITOR-10 | `EyeMazeDirector.TouchCore`, `EndingScript` |
-| EDITOR-11 | `EyeMazeDirector.NextResponseLine` |
+| EDITOR-10 | `AbyssEnding.TouchCore`, `EndingScript` |
+| EDITOR-11 | `DialogueRunner.NextResponseLine` |
 | EDITOR-15 | `SceneTexts` |
 | EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
 | EDITOR-17 | `OpeningMonologue.UseDialogueLines` |
