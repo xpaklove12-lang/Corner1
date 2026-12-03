@@ -204,7 +204,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-38` `FacilityCall`의 눈과 미로는 디렉터가 시작할 때 참조해서 빈 채로 남겨 두었다. 지우면 디렉터 `Start`가 멈춘다.
 - `DLG-38` 얼굴 칸은 `SituationInDialogue`가 아니라 `ClientFaceHidden`으로 숨긴다. `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이라, 손님이 앉는 프레임과 `Dive` 동안 얼굴 칸이 새어 보였다. `ClientFaceHidden`은 책상 화면이 있고 미로 스테이지가 아니면 흐름 상태와 상관없이 켜 둔다.
 - `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
-- `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `EyeMazeUI`가 고른 버튼의 클릭을 대신 부른다.
+- `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `DialogueUI`가 고른 버튼의 클릭을 대신 부른다.
 - `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`ChooseOption0`~`2`, `ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
 - `DLG-39` 선택지 라벨의 Best Fit을 켜면 칸에 맞춰 글자가 작아져 줄마다 크기가 달라진다. 선택지 창에서는 끄고 버튼이 라벨 높이만큼 자라게 둔다.
@@ -226,7 +226,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 ### 구성
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
-- `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `EyeMazeUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
+- `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `DialogueUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
 - `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `GameFlow`의 다음 씬은 `FacilityEyeMaze`다. `NavigatorTest`의 `GameFlow`는 책상 손님을 이어받을 사람으로 둔다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
@@ -254,11 +254,11 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-33 | `DialogueScript.NoExit`, `EyeMazeDirector.CanGoBack` |
 | DLG-34 | `EyeMazeDirector.BuildEndingLines` |
 | DLG-35 | `ClientCase.StartInGaze`, `EyeMazeDirector.ShowEncounterGuide` |
-| DLG-36 | `EyeMazeUI`, `EyeMazeDirector.SituationInDialogue` |
+| DLG-36 | `DialogueUI`, `EyeMazeDirector.SituationInDialogue` |
 | DLG-37 | `EyeMazeDirector.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
 | DLG-44 | `ClientCase.HideNameUntilIntro`, `EyeMazeDirector.SpeakerName`, `EyeMazeDirector.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
-| DLG-39 | `EyeMazeUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
+| DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 
 </details>

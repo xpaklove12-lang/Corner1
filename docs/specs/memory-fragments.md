@@ -147,7 +147,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | MEM-06 | `EyeMazeDirector.FinishFlashback`, `EyeMazeDirector.ShowFragmentsAfter` |
 | MEM-07 | `FlashbackPlayer.Play` |
 | MEM-08 | `EyeMazeDirector.CheckUnlockedChoices` |
-| MEM-09 | `EyeMazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
+| MEM-09 | `MazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-10 | `EyeMazeDirector.ReplayFlashback` |
 | MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
 
