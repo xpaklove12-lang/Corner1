@@ -172,7 +172,8 @@ using Game.System;
   - 책상 화면(월드): Sprite Renderer의 Sorting Order. 배경 그림 -60, 손님 모습 -40, 거짓말 순간 어둠 -5.
   - UI 캔버스(Screen Space - Overlay): 자식 순서. 아래에서 위로 도트 화면, 필드 UI, 만남 UI, 상담 기록 홀로그램, 화면 전환, 시작 독백, 빨리감기 연출, 문 여는 장면. 새 UI는 맞는 자리에 넣는다.
 - `[ExecuteAlways]` 스크립트는 에디트 모드에서 씬에 저장되는 값을 바꾸지 않는다. 에디트 모드 미리보기가 필요하면 미리보기 옵션(기본 끔)으로 둔다.
-- 씬이나 프리팹 구성을 크게 바꾸기 전후에 메뉴 EyeMaze > 검사 > 씬 참조 검사를 돌려 `Temp/SceneCheck/refs-씬이름.txt`를 비교한다. 프리팹 인스턴스가 덮어쓴 값은 EyeMaze > 검사 > 프리팹 덮어쓰기 목록으로 본다.
+- UI 창 하나를 볼 때는 그 프리팹을 프리팹 모드로 연다. 프리팹 모드의 UI 환경은 `Assets/Scenes/Tools/UIPreview.unity`(1920×1080 빈 캔버스)로 정해 두었다. 씬 안에서는 Hierarchy의 눈 아이콘과 격리(Shift+H)를 쓴다. 이 보기 설정은 씬 파일에 저장되지 않는다.
+- 프리팹 인스턴스가 덮어쓴 값은 Inspector의 Overrides에서 본다.
 - 에디터에 열려 있는 씬 파일을 git으로 되돌리거나 바깥에서 고치지 않는다. 에디터가 다시 불러오기 창을 띄우고 멈춘다.
 
 ## 11. Spec-Driven Development (SDD)
