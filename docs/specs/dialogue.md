@@ -190,6 +190,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-38` 이어받기는 씬을 부르기 직전에 켜는 정적 표시로 알린다. 불러온 씬의 `GameFlow.Start`가 읽자마자 끄므로 다음 Play에 남지 않는다. 디렉터의 `Start`가 시선을 시작 칸에 놓은 뒤에 들어가려고 첫 `Update`로 미룬다.
 - `DLG-38` `NavigatorCall`의 눈과 미로는 디렉터가 시작할 때 참조해서 빈 채로 남겨 두었다. 지우면 디렉터 `Start`가 멈춘다.
 - `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`NavigatorCall`, `NavigatorTest`).
+- `DLG-38` 책상 화면 씬에서는 디렉터의 `SituationInDialogue`를 만남 상태와 상관없이 미로 밖이면 켜 둔다. 만남에 들어간 프레임에 켜면 `EyeMazeUI`가 먼저 돈 프레임에 손님 얼굴 칸과 가운데 상황 창이 한 번 보인다.
 - `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `EyeMazeUI`가 고른 버튼의 클릭을 대신 부른다.
 - `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`ChooseOption0`~`2`, `ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.

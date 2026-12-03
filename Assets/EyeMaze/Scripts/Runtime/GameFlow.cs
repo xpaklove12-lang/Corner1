@@ -162,7 +162,8 @@ namespace EyeMaze
                 _mazeHandoffPending = false;
                 EnterHandoffMaze();
             }
-            if (_director != null) _director.SituationInDialogue = DeskTalk;
+            // 책상 화면 씬에서는 만남으로 넘어가는 프레임에도 손님 얼굴 칸과 가운데 상황 창이 뜨지 않게, 미로 밖이면 늘 켜 둔다.
+            if (_director != null) _director.SituationInDialogue = _deskView != null && !_director.MazeStage;
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
