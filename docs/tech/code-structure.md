@@ -98,3 +98,20 @@ MonoBehaviour를 둘로 나눠야 하면 새 컴포넌트를 같은 오브젝트
 - 디렉터의 `Mode`를 상태 패턴 클래스로 바꾸지 않는다. 판정을 한곳에 모으는 데서 멈춘다. 4단계가 끝난 뒤 필요하면 따로 정한다.
 - 기능 추가, 대사와 데이터 수정, 씬 배치 변경은 하지 않는다.
 - 테스트 코드를 만들지 않는다.
+
+## 진행 상황
+
+2026-12-03 기준. 단계마다 커밋했고, 컴파일과 Play(FacilityEyeMaze의 파편 줍기·조합·열쇠·문 앞 대화·엔딩, FacilityCall·FacilityEnd의 책상 대화와 입력 막기)를 확인했다.
+
+- 1단계 끝: `ModalInput`
+- 2단계 끝: `ShowMessage`, `SetInputEnabled`, `SetBlinkPaused`, `UseDeskView`, `SetDeskTalk`
+- 3단계 끝: `IGazeContext`와 컴포넌트 이벤트
+- 4단계 일부: `ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`로 나눔. 디렉터 2839줄 → 2668줄
+- 6단계 끝: `FieldNPC`의 죽은 걷기 코드 삭제, `Client`로 이름 변경(GUID 유지)
+
+남은 것
+
+- 4단계 나머지: 선택지 고르기(`ChooseOption`, 보일 선택지 계산), 문 질문·결론 구슬·열쇠 대화(`GateSequence`)
+- 5단계: UI가 `Inventory` 말고도 필요한 객체만 보게 하기
+- 7단계: 500줄 넘는 클래스 나누기
+- 8단계: 영역 스펙 코드 단서 고치기
