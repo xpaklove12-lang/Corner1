@@ -197,7 +197,7 @@ namespace EyeMaze
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 키 입력을 처리하지 않는다.
             // 호출 홀로그램이 열려 있으면 칸을 클릭해서만 고른다. 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
-            bool blocked = DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || CallHologram.BlocksInput || HologramUI.BlocksInput;
+            bool blocked = ModalInput.Blocks(Modal.Encounter | Modal.Call);
             Keyboard kb = blocked ? null : Keyboard.current;
             Gamepad pad = blocked ? null : Gamepad.current;
             if (kb != null)
@@ -230,7 +230,7 @@ namespace EyeMaze
                         Nearest = null;
                         if (interact) AdvanceText();
                     }
-                    else if (CallHologram.BlocksInput)
+                    else if (ModalInput.Blocks(Modal.Call))
                     {
                         Nearest = null;
                     }

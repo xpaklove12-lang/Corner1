@@ -204,7 +204,7 @@ namespace EyeMaze
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
             // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
             // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막도록 조건 추가
-            if (!d.AcceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || HologramUI.BlocksInput)
+            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter))
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);

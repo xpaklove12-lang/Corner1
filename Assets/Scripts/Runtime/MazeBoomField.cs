@@ -124,7 +124,7 @@ namespace EyeMaze
         // 깜빡임, 읽기, 창, 탈출 뒤에는 무늬 시간이 멈춘다.
         // 회상 방을 없애며 회상 재생 중 조건을 지움
         private bool IsPaused => !_director.AcceptInput || _director.IsReading || _director.IsBlinking
-                                 || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput;
+                                 || ModalInput.Blocks(Modal.DialogueLog | Modal.Recap);
 
         void Update()
         {

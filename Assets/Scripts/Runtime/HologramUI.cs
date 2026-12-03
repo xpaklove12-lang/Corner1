@@ -81,8 +81,6 @@ namespace EyeMaze
 
         private static readonly int BLUR_ID = Shader.PropertyToID("_Blur");
 
-        private static int _closedFrame = -1;
-
         [Header("연결")]
         [Tooltip("책상 화면 흐름. 창을 보일 때와 열 수 있는 때, 화면 어두움을 읽는다")]
         [SerializeField] private GameFlow _flow;
@@ -227,10 +225,7 @@ namespace EyeMaze
         private bool _mouseTyping;
 
         /// <summary>큰 창이 열려 있는지</summary>
-        public static bool IsOpen { get; private set; }
-
-        /// <summary>큰 창이 열려 있거나 이번 프레임에 닫혔으면 true. 닫는 키가 같은 프레임에 게임 입력으로 쓰이지 않게 한다</summary>
-        public static bool BlocksInput => IsOpen || Time.frameCount == _closedFrame;
+        public static bool IsOpen => ModalInput.IsOpen(Modal.Hologram);
 
         /// <summary>대화 칸이 떠 있어 작은 창과 받침 불빛을 반투명하게 할 때 곱할 투명도</summary>
         private float TalkAlpha => Mathf.Lerp(1f, _talkAlpha, _talkT);
@@ -268,7 +263,7 @@ namespace EyeMaze
             // 큰 창이 열린 채로 씬이 바뀌면 멈춘 시간을 되돌린다.
             if (IsOpen)
             {
-                IsOpen = false;
+                ModalInput.Clear(Modal.Hologram);
                 Time.timeScale = _savedTimeScale;
             }
             Destroy(_blurMaterial);
@@ -332,17 +327,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Play를 새로 시작할 때 창 상태를 처음으로 돌린다.
-        /// 입력값은 없으며, IsOpen과 _closedFrame을 바꾼다.
-        /// </summary>
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            IsOpen = false;
-            _closedFrame = -1;
-        }
-
-        /// <summary>
         /// 상대가 나가 혼자 남은 시간을 시작한다. 그 사람의 기록을 써야 할 사람으로 두고, 다 쓰면 done을 부른다.
         /// leftGuest와 done을 사용하며, _alone, _aloneProfile, _onRecordDone을 바꾼다. 홀로그램 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
         /// </summary>
@@ -372,13 +356,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 큰 창을 열 수 있으면 연다. 보일 사람이 있고, 켜져 있고, 책상 화면에서 열 수 있는 때이고, 다른 창이 열려 있지 않아야 한다.
-        /// _selected, HologramRecords.On, _onT, 흐름 상태, 다른 창의 입력 막기를 사용하며, 열면 IsOpen, _openTime, 시간 흐름을 바꾼다.
+        /// _selected, HologramRecords.On, _onT, 흐름 상태, 다른 창의 입력 막기를 사용하며, 열면 창 열림 상태(ModalInput), _openTime, 시간 흐름을 바꾼다.
         /// </summary>
         private void TryOpen()
         {
             if (IsOpen || _selected == null || !HologramRecords.On || _onT < 1f || !_flow.HologramCanOpen) return;
-            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput) return;
-            IsOpen = true;
+            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Recap | Modal.Situation)) return;
+            ModalInput.Open(Modal.Hologram);
             _bigWindow.SetActive(true);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
@@ -397,13 +381,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 큰 창을 닫고 멈춘 시간을 되돌린다. 혼자 남은 시간의 기록을 다 썼으면 기록이 끝났다고 알린다.
-        /// _savedTimeScale을 사용하며, IsOpen, _closedFrame, 시간 흐름을 바꾼다.
+        /// _savedTimeScale을 사용하며, 창 열림 상태(ModalInput), 시간 흐름을 바꾼다.
         /// </summary>
         private void Close()
         {
             if (!IsOpen) return;
-            IsOpen = false;
-            _closedFrame = Time.frameCount;
+            ModalInput.Close(Modal.Hologram);
             _bigWindow.SetActive(false);
             Time.timeScale = _savedTimeScale;
             if (_alone && RecordComplete(_aloneProfile)) FinishRecord();
@@ -483,7 +466,7 @@ namespace EyeMaze
         /// </summary>
         private void ReadToggle(bool shown)
         {
-            if (!shown || OpeningMonologue.IsPlaying || DialogueLog.BlocksInput) return;
+            if (!shown || OpeningMonologue.IsPlaying || ModalInput.Blocks(Modal.DialogueLog)) return;
             Mouse mouse = Mouse.current;
             Gamepad pad = Gamepad.current;
             bool toggle = pad != null && pad.buttonWest.wasPressedThisFrame;

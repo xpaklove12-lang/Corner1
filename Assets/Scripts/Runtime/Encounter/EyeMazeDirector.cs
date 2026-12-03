@@ -371,7 +371,7 @@ namespace EyeMaze
         public bool InAbyss => _mode == Mode.Gaze && _inAbyss;
         /// <summary>파편 요약 패널을 열 수 있는 상태인지</summary>
         public bool CanOpenRecap => Application.isPlaying && _acceptInput && _mode != Mode.Ending && !_inAbyss && !_reading
-            && !IsReadingResponse && !BlinkPlaying && !WallChangePlaying && !DialogueLog.BlocksInput
+            && !IsReadingResponse && !BlinkPlaying && !WallChangePlaying && !ModalInput.Blocks(Modal.DialogueLog)
             // 문을 연 뒤 경련하거나 심연으로 빨려 들어가는 중에는 조사하기 창을 열지 않음
             && !DoorConvulsing && !AbyssPulling;
 
@@ -652,7 +652,7 @@ namespace EyeMaze
             // 대화 기록 창이 열려 있으면 입력을 받지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 입력을 받지 않는다.
             // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막도록 조건 추가
-            if (!_acceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || HologramUI.BlocksInput)
+            if (!_acceptInput || ModalInput.Blocks(Modal.Encounter))
             {
                 // 필드 화면에서는 입력을 받지 않는다.
                 if (_movement != null) _movement.Halt();

@@ -55,7 +55,7 @@ namespace EyeMaze
         {
             if (!Application.isPlaying || _shown >= _target.Length) return;
             // 상담 기록 홀로그램 큰 창이 열린 동안 글자 찍기를 멈추도록 조건 추가
-            if (HologramUI.IsOpen) return;
+            if (ModalInput.IsOpen(Modal.Hologram)) return;
             _timer += Time.unscaledDeltaTime;
             float interval = 1f / Mathf.Max(1f, _charsPerSecond);
             while (_timer >= interval && _shown < _target.Length)

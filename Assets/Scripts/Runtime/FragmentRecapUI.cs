@@ -25,18 +25,7 @@ namespace EyeMaze
         private float _savedTimeScale = 1f;
 
         /// <summary>패널이 열려 있는지</summary>
-        public static bool IsOpen { get; private set; }
-        /// <summary>패널을 닫은 프레임 번호</summary>
-        public static int ClosedFrame { get; private set; } = -1;
-        /// <summary>패널이 열려 있거나 이번 프레임에 닫혀서 게임 입력을 막아야 하는지</summary>
-        public static bool BlocksInput => IsOpen || ClosedFrame == Time.frameCount;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            IsOpen = false;
-            ClosedFrame = -1;
-        }
+        private static bool IsOpen => ModalInput.IsOpen(Modal.Recap);
 
         void OnEnable()
         {
@@ -52,7 +41,7 @@ namespace EyeMaze
         void Update()
         {
             // 대화 기록 창이 위에 열려 있으면 그 창이 닫힌 뒤에 닫을 수 있다.
-            if (!IsOpen || DialogueLog.BlocksInput) return;
+            if (!IsOpen || ModalInput.Blocks(Modal.DialogueLog)) return;
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
             bool back = (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame);
@@ -61,7 +50,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 파편의 요약 패널을 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
-        /// fragment의 제목과 획득 문구를 사용하며, 패널 글, IsOpen, Time.timeScale을 바꾼다.
+        /// fragment의 제목과 획득 문구를 사용하며, 패널 글, 패널 열림 상태(ModalInput), Time.timeScale을 바꾼다.
         /// </summary>
         public void Open(MemoryFragment fragment)
         {
@@ -69,14 +58,14 @@ namespace EyeMaze
             _titleText.text = fragment.Title;
             _bodyText.text = fragment.Text;
             _panel.SetActive(true);
-            IsOpen = true;
+            ModalInput.Open(Modal.Recap);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
         }
 
         /// <summary>
         /// 파편이 아닌 단서(조합으로 만든 열쇠)의 요약 패널을 이름과 설명만으로 연다. 디렉터가 열 수 없는 상태라고 하면 아무것도 하지 않는다.
-        /// title과 text를 사용하며, 패널 글, IsOpen, Time.timeScale을 바꾼다.
+        /// title과 text를 사용하며, 패널 글, 패널 열림 상태(ModalInput), Time.timeScale을 바꾼다.
         /// </summary>
         public void OpenText(string title, string text)
         {
@@ -84,20 +73,19 @@ namespace EyeMaze
             _titleText.text = title;
             _bodyText.text = text;
             _panel.SetActive(true);
-            IsOpen = true;
+            ModalInput.Open(Modal.Recap);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
         }
 
         /// <summary>
         /// 패널을 닫고 게임 시간을 열기 전 값으로 되돌린다.
-        /// _savedTimeScale을 사용하며, 패널 활성 상태와 IsOpen, ClosedFrame, Time.timeScale을 바꾼다.
+        /// _savedTimeScale을 사용하며, 패널 활성 상태와 패널 열림 상태(ModalInput), Time.timeScale을 바꾼다.
         /// </summary>
         public void Close()
         {
             if (!IsOpen) return;
-            IsOpen = false;
-            ClosedFrame = Time.frameCount;
+            ModalInput.Close(Modal.Recap);
             Time.timeScale = _savedTimeScale;
             _panel.SetActive(false);
         }

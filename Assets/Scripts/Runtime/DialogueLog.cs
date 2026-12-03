@@ -43,13 +43,6 @@ namespace EyeMaze
 
         public static IReadOnlyList<Entry> Entries => _entries;
         public static int Version { get; private set; }
-        public static bool IsOpen { get; set; }
-
-        /// <summary>창이 열려 있거나 이번 프레임에 닫혔으면 true. 닫는 키가 같은 프레임에 게임 입력으로 쓰이지 않게 한다</summary>
-        public static bool BlocksInput => IsOpen || Time.frameCount == ClosedFrame;
-
-        public static int ClosedFrame { get; set; } = -1;
-
         public static int MaxEntries
         {
             get => _maxEntries;
@@ -66,8 +59,6 @@ namespace EyeMaze
             _entries.Clear();
             _maxEntries = DEFAULT_MAX_ENTRIES;
             Version = 0;
-            IsOpen = false;
-            ClosedFrame = -1;
         }
 
         /// <summary>

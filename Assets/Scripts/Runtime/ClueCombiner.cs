@@ -392,11 +392,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 조합 연출에 쓰는 이번 프레임 시간을 돌려준다. 대화 기록 창이 열려 있으면 0을 돌려줘 연출을 멈춘다.
-        /// Time.unscaledDeltaTime과 DialogueLog.IsOpen을 사용하며, 이번 프레임 시간(초)을 반환한다.
+        /// Time.unscaledDeltaTime과 ModalInput.IsOpen(Modal.DialogueLog)을 사용하며, 이번 프레임 시간(초)을 반환한다.
         /// </summary>
         private static float FrameTime()
         {
-            return DialogueLog.IsOpen ? 0f : Time.unscaledDeltaTime;
+            return ModalInput.IsOpen(Modal.DialogueLog) ? 0f : Time.unscaledDeltaTime;
         }
 
         /// <summary>

@@ -47,8 +47,6 @@ namespace EyeMaze
             }
         }
 
-        private static int _closedFrame = -1;
-
         [Header("창")]
         [Tooltip("열고 닫을 홀로그램 창. 기본으로 꺼 둔다")]
         [SerializeField] private GameObject _window;
@@ -73,16 +71,7 @@ namespace EyeMaze
         private float _noiseTimer;
 
         /// <summary>홀로그램이 열려 있는지</summary>
-        public static bool IsOpen { get; private set; }
-        /// <summary>홀로그램이 열려 있거나 이번 프레임에 닫혀서 필드 입력을 막아야 하는지</summary>
-        public static bool BlocksInput => IsOpen || _closedFrame == Time.frameCount;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
-        {
-            IsOpen = false;
-            _closedFrame = -1;
-        }
+        public static bool IsOpen => ModalInput.IsOpen(Modal.Call);
 
         void Awake()
         {
@@ -109,12 +98,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 홀로그램 목록을 연다. 부를 수 있는 칸을 고르면 닫고 onCall을 부른다.
-        /// onCall을 사용하며, 창 활성 상태, IsOpen, _onCall을 바꾼다.
+        /// onCall을 사용하며, 창 활성 상태, 창 열림 상태(ModalInput), _onCall을 바꾼다.
         /// </summary>
         public void Open(Action onCall)
         {
             _onCall = onCall;
-            IsOpen = true;
+            ModalInput.Open(Modal.Call);
             _noiseTimer = 0f;
             _window.SetActive(true);
             RefreshSlots();
@@ -139,12 +128,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 홀로그램을 닫는다.
-        /// 입력값은 없으며, 창 활성 상태, IsOpen, _closedFrame, _onCall을 바꾼다.
+        /// 입력값은 없으며, 창 활성 상태, 창 열림 상태(ModalInput), _onCall을 바꾼다.
         /// </summary>
         private void Close()
         {
-            IsOpen = false;
-            _closedFrame = Time.frameCount;
+            ModalInput.Close(Modal.Call);
             _onCall = null;
             _window.SetActive(false);
         }

@@ -115,7 +115,7 @@ namespace EyeMaze
         void Update()
         {
             // 대화 기록 창이 열려 있으면 장면을 멈춘다.
-            if (!_open || DialogueLog.BlocksInput) return;
+            if (!_open || ModalInput.Blocks(Modal.DialogueLog)) return;
             _elapsed += Time.unscaledDeltaTime;
             Apply();
             if (_elapsed < TotalSeconds()) return;

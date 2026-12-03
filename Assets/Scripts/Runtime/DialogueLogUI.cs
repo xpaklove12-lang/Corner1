@@ -74,7 +74,7 @@ namespace EyeMaze
         void OnDisable()
         {
             Loc.LanguageChanged -= MarkDirty;
-            if (DialogueLog.IsOpen) Close();
+            if (ModalInput.IsOpen(Modal.DialogueLog)) Close();
         }
 
         /// <summary>
@@ -90,11 +90,11 @@ namespace EyeMaze
             bool toggle = (kb != null && kb.lKey.wasPressedThisFrame) || (pad != null && pad.selectButton.wasPressedThisFrame);
             bool back = (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame);
 
-            if (!DialogueLog.IsOpen)
+            if (!ModalInput.IsOpen(Modal.DialogueLog))
             {
                 // 시작 독백 중에는 기록 창을 열지 않는다.
                 // 상담 기록 홀로그램 큰 창이 열려 있을 때도 열지 않도록 조건 추가
-                if (toggle && !OpeningMonologue.IsPlaying && !HologramUI.IsOpen) Open();
+                if (toggle && !OpeningMonologue.IsPlaying && !ModalInput.IsOpen(Modal.Hologram)) Open();
                 return;
             }
             if (toggle || back)
@@ -108,12 +108,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 창을 열고 기록을 그린 뒤 맨 아래로 스크롤한다.
-        /// _pauseGame을 사용하며, 창 활성 상태와 DialogueLog.IsOpen, Time.timeScale을 바꾼다.
+        /// _pauseGame을 사용하며, 창 활성 상태, 대화 기록 창 열림 상태(ModalInput), Time.timeScale을 바꾼다.
         /// </summary>
         public void Open()
         {
-            if (DialogueLog.IsOpen) return;
-            DialogueLog.IsOpen = true;
+            if (ModalInput.IsOpen(Modal.DialogueLog)) return;
+            ModalInput.Open(Modal.DialogueLog);
             if (_pauseGame)
             {
                 _savedTimeScale = Time.timeScale;
@@ -128,13 +128,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 창을 닫고 멈췄던 시간을 되돌린다.
-        /// _savedTimeScale을 사용하며, 창 활성 상태와 DialogueLog.IsOpen, DialogueLog.ClosedFrame, Time.timeScale을 바꾼다.
+        /// _savedTimeScale을 사용하며, 창 활성 상태, 대화 기록 창 열림 상태(ModalInput), Time.timeScale을 바꾼다.
         /// </summary>
         public void Close()
         {
-            if (!DialogueLog.IsOpen) return;
-            DialogueLog.IsOpen = false;
-            DialogueLog.ClosedFrame = Time.frameCount;
+            if (!ModalInput.IsOpen(Modal.DialogueLog)) return;
+            ModalInput.Close(Modal.DialogueLog);
             if (_pauseGame) Time.timeScale = _savedTimeScale;
             _window.SetActive(false);
         }
