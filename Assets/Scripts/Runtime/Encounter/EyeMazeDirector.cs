@@ -190,9 +190,7 @@ namespace EyeMaze
         [NonSerialized] private bool _autoTalk;
         [NonSerialized] private readonly List<string> _deferredFlags = new List<string>();
         // 열리는 연출을 기다리는 문, 지금 연출 중인 문과 진행 시간(0 미만이면 대화 칸의 글이 사라지기를 기다리는 중)
-        [NonSerialized] private readonly List<MazeGate> _revealQueue = new List<MazeGate>();
-        [NonSerialized] private MazeGate _revealGate;
-        [NonSerialized] private float _revealT = -1f;
+        [NonSerialized] private readonly GateReveal _reveal = new GateReveal();
         // 결론 구슬 연출: 진행 중인지, 합쳐지는 단서, 고른 정답, 열릴 문, 고르기 전에 열려 있던 문
         [NonSerialized] private bool _concluding;
         [NonSerialized] private readonly List<string> _conclusionClues = new List<string>();
@@ -411,7 +409,7 @@ namespace EyeMaze
         public bool ShowingPlayerThought => SituationInDialogue && _mode == Mode.Talk && IsPlayerThought(_message);
 
         /// <summary>문이 열리는 연출을 보여 주는 중인지. 이때는 움직이거나 단서 칸을 열 수 없다.</summary>
-        public bool IsRevealingGate => _revealGate != null;
+        public bool IsRevealingGate => _reveal.Active;
 
         /// <summary>추리 문의 정답을 골라 결론 구슬 연출을 보여 주는 중인지. 이때는 선택지와 대화 칸을 숨기고 움직일 수 없다.</summary>
         public bool IsConcluding => _concluding;
@@ -433,22 +431,21 @@ namespace EyeMaze
         public int GateAskMisses { get; private set; }
 
         /// <summary>문이 열리는 연출에서 화면이 문으로 다가간 정도. 0이면 원래 자리, 1이면 문을 크게 비춘 자리다.</summary>
-        public float GateRevealZoom
+        public float GateRevealZoom => _reveal.Zoom(RevealTiming);
+
+        /// <summary>문이 열리는 연출의 단계별 시간. Inspector 값으로 매번 만들어 Play 중 바꾼 값도 바로 반영한다.</summary>
+        private GateReveal.Timing RevealTiming => new GateReveal.Timing
         {
-            get
-            {
-                if (_revealGate == null || _revealT < 0f) return 0f;
-                float t = _revealT - _gateRevealLowerSeconds;
-                if (t <= 0f) return 0f;
-                if (t < _gateRevealApproachSeconds) return Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, _gateRevealApproachSeconds));
-                t -= _gateRevealApproachSeconds + _gateRevealHoldSeconds + _gateRevealVanishSeconds + _gateRevealAfterSeconds;
-                if (t <= 0f) return 1f;
-                return 1f - Mathf.SmoothStep(0f, 1f, t / Mathf.Max(0.01f, _gateRevealReturnSeconds));
-            }
-        }
+            Lower = _gateRevealLowerSeconds,
+            Approach = _gateRevealApproachSeconds,
+            Hold = _gateRevealHoldSeconds,
+            Vanish = _gateRevealVanishSeconds,
+            After = _gateRevealAfterSeconds,
+            Return = _gateRevealReturnSeconds,
+        };
 
         /// <summary>문이 열리는 연출에서 화면이 다가갈 문의 월드 자리. 연출 중이 아니면 원점이다.</summary>
-        public Vector3 GateRevealTarget => _revealGate != null ? _revealGate.WorldCenter : Vector3.zero;
+        public Vector3 GateRevealTarget => _reveal.Target;
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => _mode == Mode.Talk && _responseLines.Count > 0;
@@ -697,7 +694,7 @@ namespace EyeMaze
                 return;
             }
             // 문이 열리는 연출이 시작되면 끝날 때까지 입력을 받지 않는다. 그 전에는 남은 글을 넘길 수 있다.
-            if (IsRevealingGate && _revealT >= 0f)
+            if (_reveal.Started)
             {
                 if (_movement != null) _movement.Halt();
                 _typingPrev = Typewriter.AnyTyping;
@@ -1069,7 +1066,7 @@ namespace EyeMaze
 
         /// <summary>
         /// before 뒤에 새로 열린 문을 찾는다. 미로 스테이지면 그 문을 잠긴 모양으로 붙잡아 두고 열리는 연출 차례에 넣는다.
-        /// before와 지금 열린 문, _mazeStage를 사용하며, 새로 열린 문의 수를 반환하고 문의 Reveal과 _revealQueue를 바꾼다.
+        /// before와 지금 열린 문, _mazeStage를 사용하며, 새로 열린 문의 수를 반환하고 문의 Reveal과 문 열림 차례를 바꾼다.
         /// </summary>
         private int QueueOpenedGates(HashSet<MazeGate> before)
         {
@@ -1080,7 +1077,7 @@ namespace EyeMaze
                 count++;
                 if (!_mazeStage) continue;
                 g.Reveal = 0f;
-                _revealQueue.Add(g);
+                _reveal.Enqueue(g);
             }
             return count;
         }
@@ -1088,36 +1085,14 @@ namespace EyeMaze
         /// <summary>
         /// 문이 열리는 연출을 진행한다. 미로로 돌아와 대화 칸의 글이 사라지면 대화 칸이 내려가기를 기다리고,
         /// 화면이 문으로 다가가 문이 빛나며 사라진 뒤 화면이 돌아온다. 문이 열린 것은 연출로만 보여 주고 따로 안내하지 않는다.
-        /// dt와 _revealQueue, 연출 시간 설정값을 사용하며, _revealGate, _revealT, 문의 Reveal을 바꾼다.
+        /// dt와 문 열림 차례, 연출 시간 설정값을 사용하며, 연출 상태, 문의 Reveal을 바꾼다.
         /// </summary>
         private void TickGateReveal(float dt)
         {
-            if (_revealGate == null)
-            {
-                // 깜빡임으로 층이 새로 만들어지면 기다리던 문이 사라질 수 있다.
-                _revealQueue.RemoveAll(g => g == null);
-                if (_revealQueue.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss) return;
-                _revealGate = _revealQueue[0];
-                _revealQueue.RemoveAt(0);
-                _revealT = -1f;
-                if (_movement != null) _movement.Halt();
-            }
-            if (_revealGate == null) { _revealT = -1f; return; }
-            if (_revealT < 0f)
-            {
-                // 남은 반응 글을 다 넘겨 대화 칸이 비면 연출을 시작한다.
-                if (!string.IsNullOrEmpty(_message) || _lineQueue.Count > 0 || _reading || BlinkPlaying) return;
-                _revealT = 0f;
-            }
-            _revealT += dt;
-            float vanishStart = _gateRevealLowerSeconds + _gateRevealApproachSeconds + _gateRevealHoldSeconds;
-            _revealGate.Reveal = Mathf.Clamp01((_revealT - vanishStart) / Mathf.Max(0.01f, _gateRevealVanishSeconds));
-            float total = vanishStart + _gateRevealVanishSeconds + _gateRevealAfterSeconds + _gateRevealReturnSeconds;
-            if (_revealT < total) return;
-            _revealGate.Reveal = -1f;
-            _revealGate = null;
-            _revealT = -1f;
-            if (_afterRevealResponse != null && _revealQueue.Count == 0) ShowAfterRevealResponse();
+            bool canTake = _mazeStage && _mode == Mode.Gaze && !_inAbyss;
+            bool textClear = string.IsNullOrEmpty(_message) && _lineQueue.Count == 0 && !_reading && !BlinkPlaying;
+            bool done = _reveal.Tick(dt, RevealTiming, canTake, textClear, () => { if (_movement != null) _movement.Halt(); });
+            if (done && _afterRevealResponse != null) ShowAfterRevealResponse();
         }
 
         /// <summary>
@@ -1219,15 +1194,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 문이 열리는 연출과 기다리는 문을 모두 지운다. 붙잡아 둔 문은 열린 모양으로 돌려놓는다.
-        /// _revealGate와 _revealQueue를 사용하며, 문의 Reveal과 연출 상태를 바꾼다.
+        /// 문 열림 차례를 사용하며, 문의 Reveal과 연출 상태를 바꾼다.
         /// </summary>
         private void ClearGateReveal()
         {
-            if (_revealGate != null) _revealGate.Reveal = -1f;
-            foreach (MazeGate g in _revealQueue) if (g != null) g.Reveal = -1f;
-            _revealQueue.Clear();
-            _revealGate = null;
-            _revealT = -1f;
+            _reveal.Clear();
         }
 
         /// <summary>
