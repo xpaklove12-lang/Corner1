@@ -132,14 +132,14 @@ namespace EyeMaze
             switch (_director.UseKey(flag))
             {
                 case EyeMazeDirector.KeyUseResult.NoLock:
-                    _director.Message = Strings.Get("msg.key_no_lock");
+                    _director.ShowMessage(Strings.Get("msg.key_no_lock"));
                     break;
                 case EyeMazeDirector.KeyUseResult.Wrong:
                     _lockAnimator.Play(flag, color, from, false, null);
                     break;
                 // 눈을 깜빡이거나 미로가 바뀌는 중에는 열쇠를 쓰지 않고 알림
                 case EyeMazeDirector.KeyUseResult.Busy:
-                    _director.Message = Strings.Get("msg.key_not_now");
+                    _director.ShowMessage(Strings.Get("msg.key_not_now"));
                     break;
                 case EyeMazeDirector.KeyUseResult.Right:
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 단서 칸을 닫은 뒤 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
@@ -179,7 +179,7 @@ namespace EyeMaze
             // 성도 퍼즐이 열려 있는 동안에도 조합을 막음
             if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending || _director.IsAbyssPulling || _director.IsPuzzleOpen)
             {
-                _director.Message = Strings.Get("msg.combine_not_now");
+                _director.ShowMessage(Strings.Get("msg.combine_not_now"));
                 return;
             }
             _combiner.Begin(flag, KeyStartOf(row));

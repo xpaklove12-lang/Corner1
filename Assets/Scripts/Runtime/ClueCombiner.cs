@@ -160,7 +160,7 @@ namespace EyeMaze
             _prompt.SetActive(false);
             SetupKey(_keyB, flag, from);
             bool talk = _director.StartCombineTalk(_first, flag);
-            if (!talk) _director.Message = Strings.Get("msg.combine_no_match");
+            if (!talk) _director.ShowMessage(Strings.Get("msg.combine_no_match"));
             StartCoroutine(GatherAndOrbit(talk));
         }
 

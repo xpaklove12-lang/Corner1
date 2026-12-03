@@ -128,7 +128,7 @@ namespace EyeMaze
 
         void Update()
         {
-            _director.BlinkPaused = _pauseBlink;
+            _director.SetBlinkPaused(_pauseBlink);
             _director.Movement.GridOverride = _move;
             _director.Movement.SquareGrid = _square;
             _square.PixelSize = LocalPerPixel();
@@ -154,7 +154,7 @@ namespace EyeMaze
             // 씬을 닫는 중이면 디렉터가 먼저 사라질 수 있다.
             if (_director != null)
             {
-                _director.BlinkPaused = false;
+                _director.SetBlinkPaused(false);
                 _director.Movement.GridOverride = null;
                 _director.Movement.SquareGrid = null;
             }
@@ -455,7 +455,7 @@ namespace EyeMaze
             _hits++;
             _graceT = _hitGraceSeconds;
             _director.Movement.WarpGazeTo(_square.CellCenterMaze(_checkpoint), true);
-            _director.Message = Strings.Get("msg.boom_hit", _hitMessage, ("hits", _hits));
+            _director.ShowMessage(Strings.Get("msg.boom_hit", _hitMessage, ("hits", _hits)));
         }
 
         /// <summary>
@@ -572,7 +572,7 @@ namespace EyeMaze
                 _stage = stage;
                 message += "\n" + Strings.Get("msg.boom_stage_up", _stageUpMessage);
             }
-            _director.Message = message;
+            _director.ShowMessage(message);
         }
 
         /// <summary>

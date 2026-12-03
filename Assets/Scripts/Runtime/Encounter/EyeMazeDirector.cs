@@ -251,6 +251,8 @@ namespace EyeMaze
         // 층 맞추기 퍼즐을 열어 둔 파편, 다 맞춘 퍼즐 안에서 파편 글을 읽는 중인지
         [NonSerialized] private MemoryFragment _puzzleFragment;
         [NonSerialized] private bool _puzzleReading;
+        // 책상 화면을 쓰는 씬인지. GameFlow가 시작할 때 알린다.
+        [NonSerialized] private bool _deskView;
 
         /// <summary>화면에 보여줄 선택지 하나 (뒤로가기 포함)</summary>
         // 빨간 문 질문에서 문을 여는 답을 골라 구슬 넣는 장면을 보여 줄 때 알림 추가
@@ -274,12 +276,10 @@ namespace EyeMaze
         public GazeCursor Cursor => _cursor;
         public Person Person => _person;
         public Mode CurrentMode => _mode;
-        public bool AcceptInput { get => _acceptInput; set => _acceptInput = value; }
-        public string Message { get => _message; set => _message = value; }
-        /// <summary>켜져 있으면 Space로 시선을 거두지 못하고 미로에 머문다. 테스트 씬에서 쓴다.</summary>
-        public bool GazeLocked { get; set; }
-        /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. 테스트 씬에서 쓴다.</summary>
-        public bool BlinkPaused { get; set; }
+        public bool AcceptInput => _acceptInput;
+        public string Message => _message;
+        /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않아 눈이 깜빡이지 않는다. SetBlinkPaused로 바꾼다.</summary>
+        public bool BlinkPaused { get; private set; }
         /// <summary>눈을 깜빡이는 중이거나 뜬 직후라 움직일 수 없는지</summary>
         // 문을 연 뒤 눈이 경련하는 동안도 깜빡이는 중으로 침
         public bool IsBlinking => BlinkPlaying || BlinkRecovering || DoorConvulsing || AbyssPulling;
@@ -301,12 +301,8 @@ namespace EyeMaze
         public EyeMazeDoorFx DoorFx => _doorFx;
         /// <summary>동공 한가운데의 가장 반짝이는 파편</summary>
         public CoreFragment Core => _core;
-        /// <summary>가장 반짝이는 파편에 닿았을 때 엔딩 대신 부를 처리. 비어 있으면 엔딩을 시작한다.</summary>
-        public Action CoreTouchOverride { get; set; }
-        /// <summary>켜져 있으면 의심 플래그와 상관없이 의심이 풀린 것으로 본다. 테스트 씬에서 쓰고, 리셋하면 꺼진다.</summary>
-        public bool ForceDoubtCleared { get; set; }
         /// <summary>손님의 의심이 풀려 숨은 벽을 보여 줄 때인지. 의심 플래그가 없는 손님은 처음부터 풀린 것으로 본다.</summary>
-        public bool DoubtCleared => ForceDoubtCleared || _activeCase == null || string.IsNullOrEmpty(_activeCase.DoubtFlag) || Flags.IsOn(_activeCase.DoubtFlag);
+        public bool DoubtCleared => _activeCase == null || string.IsNullOrEmpty(_activeCase.DoubtFlag) || Flags.IsOn(_activeCase.DoubtFlag);
         public string IdleSituation => _activeCase != null && !string.IsNullOrEmpty(_activeCase.IdleSituation) ? _activeCase.IdleSituation : _idleSituation;
         /// <summary>지금 손님의 결말 목록 (엔딩 CSV가 바뀌면 바로 반영된다)</summary>
         public List<EndingDef> Endings => _activeCase != null ? _activeCase.Endings : _endings;
@@ -398,17 +394,17 @@ namespace EyeMaze
         /// <summary>
         /// 시작 대화의 장면 상황 글을 가운데 상황 창 대신 대화 칸에 한 줄로 띄울지. 책상 화면의 시작 대화 동안 GameFlow가 켠다.
         /// </summary>
-        public bool SituationInDialogue { get; set; }
+        public bool SituationInDialogue { get; private set; }
 
         /// <summary>
-        /// 왼쪽 아래 손님 얼굴 칸을 숨길지. 책상 화면이 있는 씬에서 미로에 들어가기 전까지 GameFlow가 켠다.
+        /// 왼쪽 아래 손님 얼굴 칸을 숨길지. 책상 화면을 쓰는 씬에서 미로에 들어가기 전까지 숨긴다.
         /// </summary>
-        public bool ClientFaceHidden { get; set; }
+        public bool ClientFaceHidden => _deskView && !_mazeStage;
 
         /// <summary>
-        /// 엔딩 뒤 대사(after)를 엔딩 대사의 마지막 줄로 대화 칸에 띄울지. 책상 화면을 쓰는 씬에서 GameFlow가 켠다.
+        /// 엔딩 뒤 대사(after)를 엔딩 대사의 마지막 줄로 대화 칸에 띄울지. 책상 화면을 쓰는 씬에서 켠다.
         /// </summary>
-        public bool AfterLineInEnding { get; set; }
+        public bool AfterLineInEnding => _deskView;
 
         /// <summary>
         /// 상황 글을 대화 칸에 띄우는 중에, 대화 칸의 지금 줄이 손님의 말이 아니라 주인공의 생각이나 서술인지.
@@ -679,6 +675,38 @@ namespace EyeMaze
             _typingPrev = Typewriter.AnyTyping;
         }
 
+        // 바깥에서 바꾸는 상태
+
+        /// <summary>
+        /// 키 입력을 받을지 정한다. 필드 화면에 있거나 장면이 바뀌는 동안 GameFlow가 끈다.
+        /// on을 사용하며, _acceptInput을 바꾼다.
+        /// </summary>
+        public void SetInputEnabled(bool on) => _acceptInput = on;
+
+        /// <summary>
+        /// 대화 칸에 안내 글을 띄운다. 미로 스테이지에서 움직이는 중이면 Space로 넘길 때까지 이동을 멈춘다.
+        /// text를 사용하며, _message를 바꾼다.
+        /// </summary>
+        public void ShowMessage(string text) => _message = text;
+
+        /// <summary>
+        /// 들여다보는 동안 깜빡임 시간을 세지 않게 하거나 다시 세게 한다.
+        /// paused를 사용하며, BlinkPaused를 바꾼다.
+        /// </summary>
+        public void SetBlinkPaused(bool paused) => BlinkPaused = paused;
+
+        /// <summary>
+        /// 이 씬이 책상 화면을 쓰는지 알린다. 켜면 미로 전까지 얼굴 칸을 숨기고, 엔딩 뒤 대사를 엔딩 마지막 줄로 띄운다.
+        /// on을 사용하며, _deskView를 바꾼다.
+        /// </summary>
+        public void UseDeskView(bool on) => _deskView = on;
+
+        /// <summary>
+        /// 책상 화면의 시작 대화 중인지 알린다. 켜져 있으면 장면 상황 글을 상황 창 대신 대화 칸에 띄운다.
+        /// on을 사용하며, SituationInDialogue를 바꾼다.
+        /// </summary>
+        public void SetDeskTalk(bool on) => SituationInDialogue = on;
+
         // 케이스
 
         /// <summary>
@@ -761,7 +789,6 @@ namespace EyeMaze
         {
             if (_mode == Mode.Ending) return;
             if (_mode == Mode.Gaze && _inAbyss) { _message = AbyssText; return; }
-            if (_mode == Mode.Gaze && GazeLocked) return;
             // 관찰을 멈출 때의 문구를 "관찰을 잠시 멈추고 생각에 잠긴다."로 변경
             if (_mode == Mode.Gaze) { ExitGaze(Strings.Get("msg.gaze_off")); return; }
             if (!CanGaze) return;
@@ -903,12 +930,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 가장 반짝이는 파편에 닿아 마음이 들린다. 열쇠 파편을 주웠는지에 따라 truth / half 엔딩이 된다.
-        /// 열쇠 파편을 사용하며, 엔딩을 시작한다. CoreTouchOverride가 있으면 엔딩 대신 그것을 부른다.
+        /// 열쇠 파편을 사용하며, 엔딩을 시작한다.
         /// </summary>
         public void TouchCore()
         {
             if (_core != null) _core.Touch();
-            if (CoreTouchOverride != null) { CoreTouchOverride(); return; }
             // key_flag가 정해져 있으면 그 파편을 주웠을 때만 충족된다. 파편을 못 찾았으면 충족되지 않는다.
             bool keyOk = string.IsNullOrEmpty(_keyFlag) ? _keyFragment == null || _keyFragment.Collected : _keyFragment != null && _keyFragment.Collected;
             // 신뢰를 없애며 truth는 열쇠 파편만 보게 함
@@ -1744,7 +1770,6 @@ namespace EyeMaze
             // 안내 문구가 바로 미로를 시작하므로 시선을 출발 칸으로 옮긴 뒤인 맨 끝으로 옮김
             foreach (MemoryFragment f in Fragments) f.Collected = false;
             // 무늬 벽을 다시 열고 숨은 벽을 바로 숨긴다.
-            ForceDoubtCleared = false;
             _stageOverride = -1;
             if (_maze != null) { _maze.SetComplexityStage(0); _maze.ClearDiscovered(); }
             SyncHiddenWalls();

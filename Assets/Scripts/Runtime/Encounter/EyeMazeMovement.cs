@@ -621,7 +621,7 @@ namespace EyeMaze
             Vector2Int dir = SquareGrid.GridDirection(axis);
             if (!SquareGrid.IsOpen(cell, dir))
             {
-                if (SquareGrid.IsClosedGate(cell, dir)) _director.Message = SquareGrid.GateLockedMessage;
+                if (SquareGrid.IsClosedGate(cell, dir)) _director.ShowMessage(SquareGrid.GateLockedMessage);
                 SquareGrid.GlowWall(cell, dir, Grid.WallGlowColor, Grid.WallGlowSeconds);
                 _bumpFlash = Mathf.Max(_bumpFlash, 0.3f);
                 StartSquareBounce(dir);

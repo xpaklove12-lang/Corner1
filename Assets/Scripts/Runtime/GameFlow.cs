@@ -143,8 +143,8 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.isPlaying) return;
-            if (_director != null) _director.AcceptInput = _state == State.Encounter;
-            if (_director != null) _director.AfterLineInEnding = _deskView != null;
+            if (_director != null) _director.SetInputEnabled(_state == State.Encounter);
+            if (_director != null) _director.UseDeskView(_deskView != null);
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
             bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
@@ -174,9 +174,7 @@ namespace EyeMaze
                 _mazeHandoffPending = false;
                 EnterHandoffMaze();
             }
-            if (_director != null) _director.SituationInDialogue = DeskTalk;
-            // 책상 화면에서는 손님이 눈앞에 있으므로, 걸어 들어올 때부터 눈으로 파고들 때까지 얼굴 칸을 숨긴다.
-            if (_director != null) _director.ClientFaceHidden = _deskView != null && !_director.MazeStage;
+            if (_director != null) _director.SetDeskTalk(DeskTalk);
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
@@ -224,7 +222,7 @@ namespace EyeMaze
             switch (_state)
             {
                 case State.Field:
-                    if (_director != null && _director.AcceptInput) _director.AcceptInput = false;
+                    if (_director != null && _director.AcceptInput) _director.SetInputEnabled(false);
                     if (_showingText)
                     {
                         Nearest = null;
@@ -346,7 +344,7 @@ namespace EyeMaze
             _currentNpc.Present = true;
             _currentNpc.Met = true;
             _state = State.Encounter;
-            _director.AcceptInput = true;
+            _director.SetInputEnabled(true);
             _director.LoadCase(FindCase(_currentNpc));
             _director.StartMazeNow();
             PlaceCamera(EyeCamPos, _eyeCamSize);
@@ -362,7 +360,7 @@ namespace EyeMaze
         private void BeginNextScene()
         {
             _state = State.SceneOut;
-            _director.AcceptInput = false;
+            _director.SetInputEnabled(false);
             _transition.Begin(_fade, !_leavingAfterEnding);
         }
 
@@ -533,7 +531,7 @@ namespace EyeMaze
             _state = State.Encounter;
             if (_director != null)
             {
-                _director.AcceptInput = true;
+                _director.SetInputEnabled(true);
                 if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.ExitGaze("");
             }
             // 이 사람의 상담 케이스를 불러온다. 이미 이 사람의 상담(이어지는 상담 포함)을 불러왔으면 진행 상황을 유지한다.
@@ -590,7 +588,7 @@ namespace EyeMaze
             _timer = 0f;
             _zoomFrom = _cam != null ? _cam.transform.position : Vector3.zero;
             _zoomFromSize = _cam != null ? _cam.orthographicSize : _fieldCamSize;
-            if (_director != null) _director.AcceptInput = false;
+            if (_director != null) _director.SetInputEnabled(false);
         }
 
         /// <summary>
@@ -603,7 +601,7 @@ namespace EyeMaze
             _deskView.UpdateLieMoment(false, 0f);
             if (_director != null)
             {
-                _director.AcceptInput = true;
+                _director.SetInputEnabled(true);
                 _director.NextResponseLine();
                 // 다음 씬으로 넘어가는 거짓말이면 어두운 화면 그대로 다음 씬을 불러온다.
                 if (_director.NextSceneRequested)
@@ -644,7 +642,7 @@ namespace EyeMaze
             if (!Application.isPlaying || DeskTalk) { ReturnToFieldNow(); return; }
             _state = State.ZoomOut;
             _fadeTarget = 1f;
-            if (_director != null) _director.AcceptInput = false;
+            if (_director != null) _director.SetInputEnabled(false);
         }
 
         /// <summary>
@@ -656,7 +654,7 @@ namespace EyeMaze
             _state = State.Field;
             if (_director != null)
             {
-                _director.AcceptInput = false;
+                _director.SetInputEnabled(false);
                 if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.ExitGaze("");
             }
             PlaceCamera(FieldCamTarget, _fieldCamSize);
