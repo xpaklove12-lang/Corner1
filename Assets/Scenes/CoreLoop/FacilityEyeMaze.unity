@@ -3669,12 +3669,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uAD73\uAC8C \uC7A0\uAE34 \uBC38\uBE0C"
+  _title: "\uC704\uCE58 \uAE30\uB85D"
   _text: scene.memoryfragment.text.1
   _ring: 1
   _sector: 3
   _collected: 0
-  _flag: fac_closed_valves
+  _flag: fac_location_log
   _appearAfter: fac_bulged_bulkhead
   _puzzle: {fileID: 0}
   _color: {r: 0.45, g: 0.75, b: 1, a: 1}
@@ -15493,12 +15493,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uB05D\uB0B4 \uC5F4\uB9AC\uC9C0 \uC54A\uC740 \uACA9\uBCBD"
+  _title: "\uADF8\uC744\uB9B0 \uCEA1\uC290 \uCE78"
   _text: scene.memoryfragment.text.4
   _ring: 2
   _sector: 13
   _collected: 0
-  _flag: fac_stuck_bulkhead
+  _flag: fac_burnt_capsules
   _appearAfter: 
   _puzzle: {fileID: 0}
   _color: {r: 1, g: 0.75, b: 0.35, a: 1}
@@ -26654,14 +26654,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBA48\uCD98 \uC218\uB9AC \uBAA9\uB85D"
+  _title: "\uC9C0\uC6CC\uC9C0\uC9C0 \uC54A\uB294 \uADF8\uC744\uC74C"
   _text: scene.memoryfragment.text.8
   _ring: 5
   _sector: 8
   _collected: 0
-  _flag: fac_stopped_repairs
+  _flag: fac_soot
   _appearAfter: 
-  _puzzle: {fileID: 1312157320}
+  _puzzle: {fileID: 0}
   _color: {r: 1, g: 1, b: 1, a: 1}
   _line: {fileID: 669667058}
   _seenSprite: {fileID: 0}
@@ -41317,10 +41317,10 @@ MonoBehaviour:
   _startInGaze: 1
   _showGazeStart: 0
   _lastLayerOrder:
-  - fac_blank_checklist
-  - fac_draft_record
-  - fac_stopped_repairs
-  _abyssGateAfter: fac_draft_record
+  - fac_spec_sheet
+  - fac_night_torch
+  - fac_soot
+  _abyssGateAfter: fac_night_torch
   _lastLayerSeeds: d5020000e80b0000d20500005810000072000000660200006b0c0000c40a0000e9030000f0020000fd0500008a0f00009f0d0000770b0000d11c0000eb0000009c030000a40f0000b11900008e09000078030000ad2000001d1f0000a80e0000d70f0000b51e00001b030000d2040000cc1100001d1c00007f1500000e15000079320000eb4a0000ca2300000327000051040000290e0000c6120000ae230000f52b0000e5300000782a00003e3e00005a05000010120000f31800005c2400004c410000003d0000
   _startEmotion: 1
   _emotionLooks:
@@ -43774,14 +43774,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBE48 \uC810\uAC80\uD45C"
+  _title: "\uBC11\uC904 \uADF8\uC740 \uC2E0\uCCB4 \uC0AC\uC591\uC11C"
   _text: scene.memoryfragment.text.8
   _ring: 4
   _sector: 4
   _collected: 0
-  _flag: fac_blank_checklist
+  _flag: fac_spec_sheet
   _appearAfter: 
-  _puzzle: {fileID: 1859125776}
+  _puzzle: {fileID: 0}
   _color: {r: 0.4, g: 0.65, b: 1, a: 1}
   _line: {fileID: 1067880263}
   _seenSprite: {fileID: 0}
@@ -81485,14 +81485,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uACE0\uCCD0 \uC4F4 \uCD08\uC548"
+  _title: "\uBC24\uB9C8\uB2E4 \uCF1C\uC9C4 \uC6A9\uC811 \uD1A0\uCE58"
   _text: scene.memoryfragment.text.8
   _ring: 5
   _sector: 12
   _collected: 0
-  _flag: fac_draft_record
+  _flag: fac_night_torch
   _appearAfter: 
-  _puzzle: {fileID: 1848367361}
+  _puzzle: {fileID: 0}
   _color: {r: 0.8, g: 0.85, b: 0.95, a: 1}
   _line: {fileID: 2097229963}
   _seenSprite: {fileID: 0}
