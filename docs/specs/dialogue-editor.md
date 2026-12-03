@@ -43,7 +43,7 @@ flowchart TD
 
 ### 씬 대사를 대사 파일에서 읽기 (EDITOR-17)
 
-기상 독백과 호출 단말을 누를 때의 서술은 씬에 대사 파일이 연결돼 있으면 그 파일의 `@wake`, `@call` 줄을 쓴다. FacilityCall은 `Facility_Call.csv`에서 읽는다. 홀로그램의 관리자 이름 같은 화면 글은 씬에 둔다.
+기상 독백은 씬에 대사 파일이 연결돼 있으면 그 파일의 `@wake` 줄을 쓴다. 호출 단말은 FIELD-09로 지워져 `@call` 줄은 지금 쓰는 곳이 없다. FacilityCall은 `Facility_Call.csv`에서 읽는다. 홀로그램의 관리자 이름 같은 화면 글은 씬에 둔다.
 
 ### 에디터 도구 없음 (EDITOR-15)
 
@@ -78,7 +78,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 ### 구성
 
 - 씬의 `ClientCase._dialogueCsv`가 회차 CSV를 가리키고, 그 손님의 `FieldNPC._talkCsv`가 같은 파일을, `_dialogueActorId`로 자기 Talk 행을 고른다.
-- `OpeningMonologue._dialogueCsv`, `DeskCallTerminal._dialogueCsv`가 같은 씬의 대사 파일을 가리키면 `@wake`, `@call` 줄을 쓴다.
+- `OpeningMonologue._dialogueCsv`가 같은 씬의 대사 파일을 가리키면 `@wake` 줄을 쓴다.
 
 ### 코드 단서
 
@@ -91,7 +91,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-11 | `EyeMazeDirector.NextResponseLine` |
 | EDITOR-15 | `SceneTexts` |
 | EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
-| EDITOR-17 | `OpeningMonologue.UseDialogueLines`, `DeskCallTerminal.Call` |
+| EDITOR-17 | `OpeningMonologue.UseDialogueLines` |
 
 ### 메모
 

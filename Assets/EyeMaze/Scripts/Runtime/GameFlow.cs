@@ -38,6 +38,11 @@ namespace EyeMaze
         [Header("시작")]
         [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
         [SerializeField] private FieldNPC _startEncounterNpc;
+        // 시작 독백이 끝나면 상대가 저절로 들어오는 설정 추가
+        [Tooltip("시작 독백이 끝나면 방에 들어오는 사람. 비우면 아무도 들어오지 않는다")]
+        [SerializeField] private FieldNPC _arrivesAfterMonologue;
+        [Tooltip("시작 독백이 끝나고 그 사람이 들어오기까지 쉬는 시간(초)")]
+        [SerializeField, Min(0f)] private float _arriveDelaySeconds = 0.8f;
 
         [Header("다음 씬")]
         [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
@@ -48,6 +53,13 @@ namespace EyeMaze
         [SerializeField] private FieldNPC _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
         [SerializeField] private string _nextSceneEnding;
+
+        // 엔딩 뒤 손님이 나가고 혼자 남아 상담 기록을 쓰는 설정 추가
+        [Header("혼자 남은 시간")]
+        [Tooltip("책상 화면에서 상담을 마친 엔딩 뒤 손님이 방을 나가고 혼자 남는다. 끄면 엔딩 뒤 손님이 그대로 앉아 있다")]
+        [SerializeField] private bool _guestLeavesAfterEnding;
+        [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
+        [SerializeField] private HologramUI _hologram;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -96,6 +108,11 @@ namespace EyeMaze
         [NonSerialized] private bool _mazeHandoffPending;
         // 엔딩 뒤에 다음 씬으로 넘어가는 중인지. 이때는 불러온 씬에서 미로를 이어받지 않는다.
         [NonSerialized] private bool _leavingAfterEnding;
+        // 혼자 남은 시간의 기록을 다 써서 다음 씬 없이 화면이 어두워지며 끝났는지 표시 추가
+        [NonSerialized] private bool _recordEnded;
+        // 시작 독백이 끝난 뒤 들어올 사람을 기다린 시간과 들어왔는지 표시 추가
+        [NonSerialized] private float _arriveTimer;
+        [NonSerialized] private bool _arrived;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -110,6 +127,18 @@ namespace EyeMaze
         public bool UsesDeskView => _deskView != null;
 
         private Vector3 EyeCamPos => _eyeAnchor != null ? _eyeAnchor.position + (Vector3)_eyeCamOffset : Vector3.zero;
+
+        // 상담 기록 홀로그램이 보일 때와 큰 창을 열 수 있는 때 추가
+        /// <summary>책상 방이 화면에 보여 홀로그램을 보일 때인지 (눈 속 미로 화면에서는 false)</summary>
+        public bool HologramShown => _deskView != null && (_state == State.Field || DeskTalk || _state == State.Dive || _state == State.SceneOut);
+
+        /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백 중에는 false</summary>
+        public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
+                                       && (_state == State.Field || (DeskTalk && !_director.AtMazeEntry));
+
+        // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
+        /// <summary>책상 방에서 대화 칸(상담 대화나 필드 글 상자)이 떠 있는지</summary>
+        public bool DialogueBoxShown => DeskTalk || (_deskView != null && _showingText);
 
         /// <summary>책상 화면에서 미로에 들어가기 전의 시작 대화 중인지</summary>
         private bool DeskTalk => _deskView != null && _director != null && !_director.MazeStage && _state == State.Encounter;
@@ -172,14 +201,22 @@ namespace EyeMaze
                 if (_player != null) _player.Stop();
                 return;
             }
+            // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
+            TickArrival(dt);
+            // 기록을 다 써서 끝났으면 입력을 받지 않고 화면을 어둡게 하는 처리 추가
+            if (_recordEnded)
+            {
+                _fade = Mathf.MoveTowards(_fade, 1f, dt / _nextSceneFadeSeconds);
+                return;
+            }
 
             bool interact = false;
             bool leave = false;
             Vector2 move = Vector2.zero;
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 키 입력을 처리하지 않는다.
-            // 호출 홀로그램이 열려 있으면 칸을 클릭해서만 고른다.
-            bool blocked = DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || CallHologram.BlocksInput;
+            // 호출 홀로그램이 열려 있으면 칸을 클릭해서만 고른다. 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
+            bool blocked = DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || CallHologram.BlocksInput || HologramUI.BlocksInput;
             Keyboard kb = blocked ? null : Keyboard.current;
             Gamepad pad = blocked ? null : Gamepad.current;
             if (kb != null)
@@ -238,9 +275,13 @@ namespace EyeMaze
                             BeginEncounter(seated);
                             break;
                         }
+                        // 손님이 다 나가 방이 비면 혼자 남은 시간을 시작하는 처리 추가
+                        FieldNPC left = _deskView.TakeLeftGuest();
+                        if (left != null) BeginAloneTime(left);
                         // 책상 화면에서는 걷지 않고, 마우스로 가리킨 대상이나 지금 쓸 수 있는 대상을 고른다.
                         Nearest = _deskView.Pick(out bool clicked);
-                        if ((interact || clicked) && Nearest != null) Nearest.Interact(this);
+                        // 다른 창이 입력을 막는 동안에는 마우스 클릭으로 책상 대상을 고르지 않는 조건 추가
+                        if ((interact || (clicked && !blocked)) && Nearest != null) Nearest.Interact(this);
                     }
                     else
                     {
@@ -364,16 +405,48 @@ namespace EyeMaze
             _director.AcceptInput = false;
         }
 
+        // 혼자 남은 시간 시작과 끝 메서드 추가
+        /// <summary>
+        /// 손님이 나가 방이 비면 혼자 남은 시간을 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
+        /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// </summary>
+        private void BeginAloneTime(FieldNPC left)
+        {
+            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime);
+            else FinishAloneTime();
+        }
+
+        /// <summary>
+        /// 혼자 남은 시간의 기록을 다 쓰면 다음으로 넘어간다. 다음 씬이 있으면 그 씬을 부르고, 없으면 화면이 어두워지며 끝난다.
+        /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)을 정해 두었으면 그 엔딩으로 끝났을 때만 다음 씬을 부른다.
+        /// _nextScene, _nextSceneEnding, 디렉터의 지금 엔딩을 사용하며, _leavingAfterEnding과 흐름 상태, 또는 _recordEnded를 바꾼다.
+        /// </summary>
+        private void FinishAloneTime()
+        {
+            EndingDef ending = _director != null ? _director.CurrentEnding : null;
+            bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
+            if (!string.IsNullOrEmpty(_nextScene) && endingMatches)
+            {
+                _leavingAfterEnding = true;
+                BeginNextScene();
+                return;
+            }
+            _recordEnded = true;
+            Nearest = null;
+        }
+
         /// <summary>
         /// 엔딩 대사를 다 넘긴 뒤 돌아간다. 이 엔딩 뒤에 이어지는 상담이 있으면 돌아온 자리에서 그 상담을 바로 시작하도록 표시한다.
-        /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)이면 돌아가지 않고 다음 씬을 부르기 시작한다.
-        /// 디렉터의 지금 상담과 엔딩, _nextScene, _nextSceneEnding을 사용하며, _continueCase, _leavingAfterEnding, 흐름 상태를 바꾼다.
+        /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)이면 돌아가지 않고 다음 씬을 부르기 시작한다. 엔딩 뒤 손님이 나가게 해 두었으면 돌아가서 기록을 쓴 뒤 부른다.
+        /// 디렉터의 지금 상담과 엔딩, _nextScene, _nextSceneEnding, _guestLeavesAfterEnding을 사용하며, _continueCase, _leavingAfterEnding, 흐름 상태를 바꾼다.
         /// </summary>
         private void FinishEnding()
         {
             ClientCase current = _director.ActiveCase;
             EndingDef ending = _director.CurrentEnding;
-            if (ending != null && !string.IsNullOrEmpty(_nextScene) && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
+            // 엔딩 뒤 손님이 나가면 기록을 쓴 뒤 다음 씬을 부르므로 여기서 바로 부르지 않는 조건 추가
+            bool leaves = _deskView != null && _guestLeavesAfterEnding;
+            if (!leaves && ending != null && !string.IsNullOrEmpty(_nextScene) && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
             {
                 _leavingAfterEnding = true;
                 BeginNextScene();
@@ -381,6 +454,20 @@ namespace EyeMaze
             }
             _continueCase = current != null && ending != null ? current.ContinueAfter(ending.Id) : null;
             BeginReturn(_continueCase == null);
+        }
+
+        // 시작 독백 뒤 상대가 들어오는 메서드 추가
+        /// <summary>
+        /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
+        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
+        /// </summary>
+        private void TickArrival(float dt)
+        {
+            if (_arrived || _arrivesAfterMonologue == null) return;
+            _arriveTimer += dt;
+            if (_arriveTimer < _arriveDelaySeconds) return;
+            _arrived = true;
+            _arrivesAfterMonologue.Present = true;
         }
 
         /// <summary>
@@ -660,6 +747,8 @@ namespace EyeMaze
                 if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
                 // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
                 if (_deskView == null) ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
+                // 엔딩 뒤 손님이 방을 나가게 하는 처리 추가
+                if (_deskView != null && _guestLeavesAfterEnding) _currentNpc.Present = false;
             }
             // 부담감을 없애며 쉬어 주고 돌아왔을 때 내담자의 리액션을 보여 주던 것을 지움
             _returnResolved = false;

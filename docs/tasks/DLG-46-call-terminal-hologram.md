@@ -46,7 +46,7 @@
 - [x] `CallHologram`, `DeskCallTerminal`, `GameFlow` 코드
 - [x] `FacilityCall` 씬에 홀로그램 UI와 단말 연결
 - [x] 컴파일 (Unity 로그에서 오류 없음 확인)
-- [ ] Play 확인 (사용자)
+- [ ] Play 확인 (사용자). 12-03 UI_Develop 병합 때 FIELD-09로 호출 단말(`DeskCallTerminal`)을 지워 홀로그램을 여는 곳이 없다. `CallHologram` 코드와 씬 UI는 남아 있다. 이어 갈지, 지울지 정해야 한다
 - [ ] 영역 스펙 DLG에 기능 반영, 작업 문서 완료
 
 ## 결과

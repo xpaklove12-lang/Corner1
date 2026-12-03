@@ -283,7 +283,8 @@ namespace EyeMaze
             GameObject selected = es.currentSelectedGameObject;
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
             // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
-            if (!d.AcceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput)
+            // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막도록 조건 추가
+            if (!d.AcceptInput || DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || HologramUI.BlocksInput)
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
@@ -405,7 +406,8 @@ namespace EyeMaze
                     _memoryPanel.SetShown(false);
                 }
             }
-            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput) return;
+            // 상담 기록 홀로그램 큰 창이 열려 있을 때 Tab을 막도록 조건 추가
+            if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput || HologramUI.BlocksInput) return;
             Keyboard kb = Keyboard.current;
             if (kb == null || !kb.tabKey.wasPressedThisFrame) return;
             // 잠깐 꺼내 둔 동안 Tab을 누르면 넣지 않고 그대로 열어 둔다.
