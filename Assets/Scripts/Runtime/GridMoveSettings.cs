@@ -15,7 +15,7 @@ namespace EyeMaze
 
     /// <summary>
     /// 시선의 칸 단위 이동 설정 묶음. 켜기, 방향 방식, 한 칸 시간, 벽에 부딪혔을 때의 튕김과 벽 빛남을 담는다.
-    /// 디렉터가 자기 값을 갖고, 폭발 미로 같은 다른 곳이 통째로 넘겨 덮어쓸 수 있다.
+    /// 시선 이동 컴포넌트가 Inspector 값으로 갖는다.
     /// </summary>
     [Serializable]
     public class GridMoveSettings
@@ -70,17 +70,5 @@ namespace EyeMaze
         public float BumpSeconds => _bumpSeconds;
         public Color WallGlowColor => _wallGlowColor;
         public float WallGlowSeconds => _wallGlowSeconds;
-
-        public GridMoveSettings() { }
-
-        /// <summary>
-        /// 켜기와 방향 방식만 정해 만든다. 나머지는 기본값을 쓴다.
-        /// enabled, control을 사용하며, 새 설정 묶음을 만든다.
-        /// </summary>
-        public GridMoveSettings(bool enabled, GridControl control)
-        {
-            _enabled = enabled;
-            _control = control;
-        }
     }
 }
