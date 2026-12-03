@@ -149,6 +149,8 @@ namespace EyeMaze
             EyeMazeDirector d = _director;
             if (d == null) return;
             Person p = d.Person;
+            // 눈 화면용 인물이 없는 책상 씬에서는 상담 케이스의 이름을 쓴다.
+            string personName = p != null ? p.DisplayName : d.ActiveCase != null ? d.ActiveCase.PersonName : "";
 
             // 신뢰를 없애며 신뢰도 막대 갱신을 지움
             UpdateClientFace(d);
@@ -171,13 +173,13 @@ namespace EyeMaze
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
             {
                 EndingDef e = d.CurrentEnding;
-                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", p != null ? Strings.Name(p.DisplayName) : ""));
+                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
             }
             else if (d.InAbyss) sit = Strings.Get("ui.abyss");
             else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
             {
                 MazeLayer layer = d.CursorLayer;
-                string name = p != null ? Strings.Name(p.DisplayName) : "";
+                string name = Strings.Name(personName);
                 // 부담감을 없애며 휴식 신호 안내 줄을 붙이던 것을 지움
                 sit = Strings.Get("ui.gaze_situation", ("name", name), ("layer", layer != null ? layer.DisplayName : ""));
                 if (d.IsReading) sit = Strings.Get("ui.reading");
@@ -246,7 +248,7 @@ namespace EyeMaze
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
             if (_markSpeech && Application.isPlaying)
-                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.ShowingThought, p);
+                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.ShowingThought, d.SpeakerName);
             UpdateChoiceCursor(d, node, choices.Count, showReturn);
         }
 
@@ -727,13 +729,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 이름 칸을 켜거나 끄고, 켜면 지금 손님의 이름을 쓴다.
-        /// show와 p(지금 손님)를 사용하며, _nameBox의 활성 상태와 _nameLabel의 글을 바꾼다.
+        /// show와 personName(지금 줄을 말하는 사람의 원래 이름)을 사용하며, _nameBox의 활성 상태와 _nameLabel의 글을 바꾼다.
         /// </summary>
-        private void UpdateNameBox(bool show, Person p)
+        private void UpdateNameBox(bool show, string personName)
         {
             if (_nameBox.activeSelf != show) _nameBox.SetActive(show);
             if (!show) return;
-            string name = p != null ? Strings.Name(p.DisplayName) : "";
+            string name = Strings.Name(personName);
             if (_nameLabel.text != name) _nameLabel.text = name;
         }
 

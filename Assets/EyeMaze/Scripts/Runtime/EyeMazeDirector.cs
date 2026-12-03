@@ -412,6 +412,9 @@ namespace EyeMaze
         // 여러 줄 결과를 한 줄씩 넘기는 상태
         [NonSerialized] private readonly List<string> _responseLines = new List<string>();
         [NonSerialized] private int _responseIndex;
+        // 넘기는 대답 줄마다 정한 말하는 사람과, 지금 대화 칸 줄의 말하는 사람 (비면 상대 이름)
+        [NonSerialized] private readonly List<string> _responseSpeakers = new List<string>();
+        [NonSerialized] private string _lineSpeaker = "";
         // 넘기는 대답 줄을 보일 때마다 대화 기록에 남길지
         [NonSerialized] private bool _logResponseLines = true;
         [NonSerialized] private string _pendingGoto;
@@ -682,7 +685,9 @@ namespace EyeMaze
         public bool CanGaze => _mode == Mode.Talk;
         public MazeLayer CursorLayer => _maze != null && _cursor != null ? _maze.GetLayer(_maze.LayerOfRing(_cursor.Ring)) : null;
 
-        private string Name => _person != null ? _person.DisplayName : "그 사람";
+        private string Name => _person != null ? _person.DisplayName : _activeCase != null ? _activeCase.PersonName : "그 사람";
+        /// <summary>지금 대화 칸 줄을 말하는 사람의 원래 이름. 줄에 따로 정한 사람(??? 등)이 없으면 상대 이름이다.</summary>
+        public string SpeakerName => string.IsNullOrEmpty(_lineSpeaker) ? Name : _lineSpeaker;
 
         private List<string> EndingLines
         {
@@ -707,11 +712,12 @@ namespace EyeMaze
         void Start()
         {
             // 씬에 저장된 시선 위치와 무관하게 Play는 시작 칸에서 시작한다.
-            if (Application.isPlaying) _cursor.SnapTo(_startRing, _startSector);
+            // 미로 없이 시작 대화만 하는 책상 씬에는 시선과 미로가 없다.
+            if (Application.isPlaying && _cursor != null) _cursor.SnapTo(_startRing, _startSector);
             // 씬에 저장된 상담은 LoadCase를 거치지 않으므로 Play 시작 때 그 상담의 시작 감정으로 맞춘다.
             if (Application.isPlaying) ResetEmotion();
             // 씬에 저장된 상담으로 시작해도 층 문 플래그가 들어간 미로로 새로 만든다.
-            if (Application.isPlaying && _activeCase != null) RebuildMaze(_activeCase, true);
+            if (Application.isPlaying && _activeCase != null && _maze != null) RebuildMaze(_activeCase, true);
             // 처음부터 의심이 풀려 있는 손님은 숨은 벽을 번쩍이지 않고 바로 보인다.
             if (Application.isPlaying) SyncHiddenWalls();
         }
@@ -1838,15 +1844,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 손님의 미로에서 지나갈 수 있는 문의 수를 센다.
-        /// 활성화된 문과 _person을 사용하며, 열린 문의 수를 반환한다.
+        /// 활성화된 문과 _person을 사용하며, 열린 문의 수(미로가 없으면 0)를 반환한다.
         /// </summary>
-        private int OpenGateCount() => _maze.GetComponentsInChildren<MazeGate>(false).Count(g => g.CanPass(_person));
+        private int OpenGateCount() => _maze != null ? _maze.GetComponentsInChildren<MazeGate>(false).Count(g => g.CanPass(_person)) : 0;
 
         /// <summary>
         /// 지금 손님의 미로에서 지나갈 수 있는 문을 모은다.
-        /// 활성화된 문과 _person을 사용하며, 열린 문 집합을 반환한다.
+        /// 활성화된 문과 _person을 사용하며, 열린 문 집합(미로가 없으면 빈 집합)을 반환한다.
         /// </summary>
-        private HashSet<MazeGate> OpenGates() => new HashSet<MazeGate>(_maze.GetComponentsInChildren<MazeGate>(false).Where(g => g.CanPass(_person)));
+        private HashSet<MazeGate> OpenGates() => _maze != null ? new HashSet<MazeGate>(_maze.GetComponentsInChildren<MazeGate>(false).Where(g => g.CanPass(_person))) : new HashSet<MazeGate>();
 
         /// <summary>
         /// before 뒤에 새로 열린 문을 찾는다. 미로 스테이지면 그 문을 잠긴 모양으로 붙잡아 두고 열리는 연출 차례에 넣는다.
@@ -2182,9 +2188,12 @@ namespace EyeMaze
         /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, logLines(보인 줄을 대화 기록에 남길지)를 사용하며,
         /// _message, 결과 넘기기 상태, _logResponseLines, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다.
         /// </summary>
-        private void ShowResponse(string response, string notes, string gotoId, bool logLines = true)
+        private void ShowResponse(string response, string notes, string gotoId, bool logLines = true, List<string> speakers = null)
         {
             _responseLines.Clear();
+            _responseSpeakers.Clear();
+            if (speakers != null) _responseSpeakers.AddRange(speakers);
+            _lineSpeaker = LineSpeaker(0);
             _logResponseLines = logLines;
             // 신뢰를 없애며 leave 엔딩으로 넘기던 것을 지움
             string[] lines = (response ?? "").Split('\n');
@@ -2213,7 +2222,7 @@ namespace EyeMaze
             if (!_logResponseLines || string.IsNullOrEmpty(line)) return;
             string text = line.Split('\n')[0];
             if (text.Trim().Length == 0) return;
-            if (IsSpokenLine(text)) DialogueLog.Add(Name, LogText(() => text), false, FieldNPC.PortraitOf(Name));
+            if (IsSpokenLine(text)) DialogueLog.Add(SpeakerName, LogText(() => text), false, FieldNPC.PortraitOf(Name));
             else DialogueLog.Add("", LogText(() => text));
         }
 
@@ -2228,6 +2237,7 @@ namespace EyeMaze
             {
                 _responseIndex++;
                 _message = _responseLines[_responseIndex];
+                _lineSpeaker = LineSpeaker(_responseIndex);
                 LogShownLine(_message);
                 return;
             }
@@ -2427,9 +2437,15 @@ namespace EyeMaze
         /// </summary>
         private void ShowGreeting(string greet)
         {
-            // 줄은 대화 칸에 보일 때마다 하나씩 대화 기록에 남는다.
-            ShowResponse(greet, "", null);
+            // 줄은 대화 칸에 보일 때마다 하나씩 대화 기록에 남는다. 줄마다 정한 말하는 사람도 함께 넘긴다.
+            ShowResponse(greet, "", null, true, _activeCase.GreetSpeakers);
         }
+
+        /// <summary>
+        /// 넘기는 대답의 index번째 줄에 정한 말하는 사람을 가져온다.
+        /// index와 _responseSpeakers를 사용하며, 정한 이름 또는 (없으면) 빈 글을 반환한다.
+        /// </summary>
+        private string LineSpeaker(int index) => index >= 0 && index < _responseSpeakers.Count ? _responseSpeakers[index] : "";
 
         /// <summary>
         /// 상황 글을 대화 칸에 띄우는 중이면, 시작 대화에서 새로 들어선 장면의 상황 글을 대화 칸에 띄운다.
@@ -2493,6 +2509,8 @@ namespace EyeMaze
             _currentEnding = "";
             _endingLines = null;
             _responseLines.Clear();
+            _responseSpeakers.Clear();
+            _lineSpeaker = "";
             _pendingGoto = null;
             _usedOptions.Clear();
             if (_core != null) _core.ResetState();
@@ -3753,6 +3771,7 @@ namespace EyeMaze
             _doorBarkPending = false;
             _blinkCloseFrom = 0f;
             _abyssPullT = -1f;
+            if (_cursor == null) return;
             _cursor.Size = 1f;
             _cursor.Stretch = Vector2.zero;
         }

@@ -106,6 +106,8 @@ namespace EyeMaze
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;
         /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며 없으면 null이다.</summary>
         public string GreetLines => EndingData?.Text(EndingScript.Greet);
+        /// <summary>먼저 하는 말의 줄마다 정한 말하는 사람. 비어 있으면 손님 이름으로 보인다. @greet이 없으면 null이다.</summary>
+        public List<string> GreetSpeakers => EndingData?.Speakers(EndingScript.Greet);
         /// <summary>미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디. 회차 CSV의 @gaze이며 없으면 null이다.</summary>
         public string GazeLine => EndingData?.Text(EndingScript.Gaze);
         public string EntryLine => Strings.Scene(_entryLine);

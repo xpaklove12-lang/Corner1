@@ -33,6 +33,7 @@ namespace EyeMaze
 
         private readonly List<EndingDef> _endings = new List<EndingDef>();
         private readonly Dictionary<string, string> _texts = new Dictionary<string, string>();
+        private readonly Dictionary<string, List<string>> _speakers = new Dictionary<string, List<string>>();
 
         public string Name { get; private set; }
         /// <summary>truth 판정 신뢰 기준 (CSV에 없으면 null)</summary>
@@ -51,6 +52,12 @@ namespace EyeMaze
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
         public string Text(string id) => _texts.TryGetValue(id, out string s) ? s : null;
+
+        /// <summary>
+        /// 사람별 문구(@greet 등)의 줄마다 적힌 말하는 사람을 가져온다. 비어 있는 칸은 빈 글이다.
+        /// id를 사용하며, Text(id)를 줄바꿈으로 나눈 줄과 같은 순서의 목록 또는 (없으면) null을 반환한다.
+        /// </summary>
+        public List<string> Speakers(string id) => _speakers.TryGetValue(id, out List<string> list) ? list : null;
 
         private static readonly Dictionary<TextAsset, EndingScript> Cache = new Dictionary<TextAsset, EndingScript>();
 
@@ -97,6 +104,9 @@ namespace EyeMaze
                     if (id != Intro && id != Idle && id != Abyss && id != Greet && id != Gaze) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 특수 id다 ({Intro}, {Idle}, {Abyss}, {Greet}, {Gaze} 중 하나).");
                     if (line.Length == 0) continue;
                     s._texts[id] = s._texts.TryGetValue(id, out string prev) ? prev + "\n" + line : line;
+                    // 한 칸 안에서 여러 줄로 나뉘면 그 줄들은 모두 같은 사람이 말한다.
+                    if (!s._speakers.TryGetValue(id, out List<string> speakers)) s._speakers[id] = speakers = new List<string>();
+                    foreach (string _ in line.Split('\n')) speakers.Add(r["speaker"]);
                     continue;
                 }
 
