@@ -18,7 +18,7 @@
 | `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사 CSV, 엔딩 조건 (에디터 도구 없음) |
 | `LOC` | [`localization.md`](localization.md) | 언어 선택과 폰트, 화면 문구와 대사 번역, 번역 도구 |
 | `LAYOUT` | [`maze-layout.md`](maze-layout.md) | 미로 모양 만들기, 기억을 모을수록 새겨지는 상처 무늬, 부딪히거나 의심이 풀리면 드러나는 상처 |
-| `MTEST` | [`maze-test.md`](maze-test.md) | 필드와 대화 없이 눈 미로만 바로 플레이하는 테스트 씬, 테스트 조건, 탈출과 다시 하기 |
+| `MTEST` | [`maze-test.md`](maze-test.md) | (없앤 영역, 기록용) 필드와 대화 없이 눈 미로만 바로 플레이하는 테스트 씬, 테스트 조건, 탈출과 다시 하기 |
 | `BOOM` | [`maze-boom.md`](maze-boom.md) | 미로 칸이 무늬대로 경고 뒤 터지고, 휩쓸리면 층 입구로 돌아가는 폭발 미로 |
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | (없앤 영역, 기록용) 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
 | `HOLO` | [`hologram.md`](hologram.md) | 책상 오른쪽 상담 기록 홀로그램의 작은 창·큰 창, 사람 고르기, 기록 쓰기, 켜고 끄기 |
