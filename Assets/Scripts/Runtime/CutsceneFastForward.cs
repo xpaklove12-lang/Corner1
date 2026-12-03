@@ -28,19 +28,11 @@ namespace EyeMaze
         [Tooltip("한 줄이 끝까지 보인 뒤 자동으로 넘기기까지의 실제 시간 (초)")]
         [SerializeField] private float _autoAdvanceInterval = 0.15f;
 
-        [Header("안내")]
-        [Tooltip("컷신 중 필드 조작 안내 자리에 함께 띄우는 문구. Loc/UI.csv의 hint.fast_forward가 있으면 그걸 쓴다")]
-        [SerializeField] private string _hintText = "Ctrl  빨리감기";
-
         private bool _active;
         private float _advanceTimer;
 
         /// <summary>빨리감기가 적용 중인지.</summary>
         public static bool IsFastForwarding => _current != null && _current._active;
-
-        /// <summary>필드 컷신 중이면 빨리감기 안내 문구, 그 밖에는 null.</summary>
-        public static string Hint => _current != null && _current.isActiveAndEnabled && FieldCutscene.IsPlaying
-                                     ? Strings.Get("hint.fast_forward", _current._hintText) : null;
 
         void OnEnable() => _current = this;
 
@@ -61,7 +53,7 @@ namespace EyeMaze
             // 대화 기록 창이 열려 있으면 그 창의 일시정지를 따르고, timeScale과 진행 상태를 건드리지 않는다.
             if (DialogueLog.IsOpen) return;
 
-            bool inSegment = OpeningMonologue.IsPlaying || FieldCutscene.IsPlaying;
+            bool inSegment = OpeningMonologue.IsPlaying;
             SetActive(inSegment && Held());
             if (!_active) return;
 

@@ -21,8 +21,6 @@ namespace EyeMaze
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
-        [SerializeField, FormerlySerializedAs("room")] private FieldRoom _room;
-        [SerializeField, FormerlySerializedAs("player")] private FieldPlayer _player;
         [SerializeField, FormerlySerializedAs("director")] private EyeMazeDirector _director;
         [Tooltip("눈 화면의 기준 (눈 오브젝트)")]
         [SerializeField, FormerlySerializedAs("eyeAnchor")] private Transform _eyeAnchor;
@@ -61,7 +59,6 @@ namespace EyeMaze
 
         [Header("카메라")]
         [SerializeField, FormerlySerializedAs("fieldCamSize")] private float _fieldCamSize = 4.5f;
-        [SerializeField, FormerlySerializedAs("followAmount"), Range(0f, 1f)] private float _followAmount = 0.25f;
         [Tooltip("눈 화면 카메라 크기 (눈이 대화 칸 위 빈자리에 들어가는 크기)")]
         [SerializeField, FormerlySerializedAs("eyeCamSize")] private float _eyeCamSize = 6.6f;
         [SerializeField, FormerlySerializedAs("eyeCamOffset")] private Vector2 _eyeCamOffset = new Vector2(0f, -2.1f);
@@ -108,7 +105,6 @@ namespace EyeMaze
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
-        public FieldPlayer Player => _player;
         public EyeMazeDirector Director => _director;
         public FieldNPC CurrentNpc => _currentNpc;
         public string FieldText => _fieldText;
@@ -139,10 +135,8 @@ namespace EyeMaze
         {
             get
             {
-                if (_deskView != null) return _deskView.transform.position;
-                Vector2 c = _room != null ? (Vector2)_room.transform.position : Vector2.zero;
-                Vector2 p = _player != null ? _player.Position : c;
-                return Vector2.Lerp(c, p, _followAmount);
+                // 책상 화면이 없으면 원점을 비춘다.
+                return _deskView != null ? _deskView.transform.position : Vector3.zero;
             }
         }
 
@@ -186,8 +180,7 @@ namespace EyeMaze
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
-                // 시작 독백 중에는 아무것도 움직이지 않는다.
-                if (_player != null) _player.Stop();
+                // 시작 독백 중에는 다른 입력을 받지 않는다.
                 return;
             }
             // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
@@ -201,7 +194,6 @@ namespace EyeMaze
 
             bool interact = false;
             bool leave = false;
-            Vector2 move = Vector2.zero;
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 키 입력을 처리하지 않는다.
             // 호출 홀로그램이 열려 있으면 칸을 클릭해서만 고른다. 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
@@ -219,15 +211,9 @@ namespace EyeMaze
                 bool skip = kb.xKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || spaceAdvance
                             || (readingLines && kb.spaceKey.wasPressedThisFrame);
                 if (skip && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
-                if (kb.wKey.isPressed || kb.upArrowKey.isPressed) move.y += 1f;
-                if (kb.sKey.isPressed || kb.downArrowKey.isPressed) move.y -= 1f;
-                if (kb.dKey.isPressed || kb.rightArrowKey.isPressed) move.x += 1f;
-                if (kb.aKey.isPressed || kb.leftArrowKey.isPressed) move.x -= 1f;
             }
             if (pad != null)
             {
-                Vector2 s = pad.leftStick.ReadValue();
-                if (s.sqrMagnitude > 0.04f) move += s;
                 if (_state == State.Field && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
                 if (_state == State.Encounter && _director != null && _director.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
@@ -248,12 +234,6 @@ namespace EyeMaze
                     {
                         Nearest = null;
                     }
-                    else if (FieldCutscene.IsPlaying)
-                    {
-                        // 컷신 중에는 움직이지 않고 지켜본다.
-                        Nearest = null;
-                        if (_player != null) _player.Stop();
-                    }
                     else if (_deskView != null)
                     {
                         // 손님이 막 자리에 앉았으면 바로 시작 대화로 들어간다.
@@ -272,12 +252,8 @@ namespace EyeMaze
                         // 다른 창이 입력을 막는 동안에는 마우스 클릭으로 책상 대상을 고르지 않는 조건 추가
                         if ((interact || (clicked && !blocked)) && Nearest != null) Nearest.Interact(this);
                     }
-                    else
-                    {
-                        if (_player != null) _player.Steer(move, dt);
-                        Nearest = FindNearest();
-                        if (interact && Nearest != null) Nearest.Interact(this);
-                    }
+                    // 책상 화면이 없는 씬에서는 고를 대상이 없다.
+                    else Nearest = null;
                     if (_cam != null)
                     {
                         Vector3 t = FieldCamTarget;
@@ -482,7 +458,6 @@ namespace EyeMaze
             _fieldPortrait = portrait;
             _showingText = true;
             ShowConvLine();
-            if (_player != null) _player.Stop();
         }
 
         /// <summary>
@@ -530,29 +505,6 @@ namespace EyeMaze
             _convDone = null;
         }
 
-        /// <summary>
-        /// 플레이어가 상호작용할 수 있는 가장 가까운 대상을 찾는다.
-        /// 플레이어 위치와 각 대상의 상호작용 거리를 사용하며, 찾은 대상 또는 null을 반환한다.
-        /// </summary>
-        public FieldInteractable FindNearest()
-        {
-            if (_player == null) return null;
-            Transform scope = _player.transform.parent;
-            FieldInteractable[] all = scope != null ? scope.GetComponentsInChildren<FieldInteractable>(false)
-                                                    : Object.FindObjectsByType<FieldInteractable>(FindObjectsSortMode.None);
-            FieldInteractable best = null;
-            float bestD = float.MaxValue;
-            foreach (FieldInteractable it in all)
-            {
-                if (!it.Available) continue;
-                float d = it.DistanceTo(_player.Position, _player.Radius, _player.SideView);
-                if (d > it.InteractRange || d >= bestD) continue;
-                best = it;
-                bestD = d;
-            }
-            return best;
-        }
-
         // 화면 전환
 
         /// <summary>
@@ -563,7 +515,6 @@ namespace EyeMaze
         {
             if (_state != State.Field) return;
             _currentNpc = npc;
-            if (_player != null) _player.Stop();
             CloseText();
             // 책상 화면에서는 눈으로 줌인하지 않고 그 자리에서 시작 대화를 연다.
             if (!Application.isPlaying || _deskView != null) { EnterEncounterNow(Application.isPlaying); return; }
