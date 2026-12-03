@@ -5154,7 +5154,7 @@ MonoBehaviour:
   _lines:
   - "\u2026\uCC28\uAC11\uB2E4."
   - "\uBB34\uAC70\uC6B4 \uB208\uAEBC\uD480\uC744 \uACA8\uC6B0 \uB4E4\uC5B4 \uC62C\uB9B0\uB2E4.
-    \uCEA1\uC290 \uB69C\uAED1\uC774 \uC5F4\uB824 \uC788\uB2E4."
+    \uC218\uBA74 \uCEA1\uC290 \uB69C\uAED1\uC774 \uC5F4\uB824 \uC788\uB2E4."
   - "\uB3C4\uCC29\uD55C \uAC78\uAE4C?"
   - "\uC606 \uCEA1\uC290\uB4E4\uC744 \uB458\uB7EC\uBCF8\uB2E4. \uB2E4\uB4E4 \uC544\uC9C1
     \uACE4\uD788 \uC7A0\uB4E4\uC5B4 \uC788\uB2E4."
@@ -18566,7 +18566,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RisingPanel
   _panel: {fileID: 905663167}
   _backdrop: {fileID: 900000304}
-  _backdropAlpha: 0.45
+  _backdropAlpha: 0
   _riseSeconds: 0.2
   _hiddenMargin: 20
 --- !u!1 &900000301
