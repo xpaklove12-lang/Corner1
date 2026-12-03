@@ -286,6 +286,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1311497}
 --- !u!1 &2056947
 GameObject:
@@ -454,6 +455,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 2056949}
 --- !u!1 &16275590
 GameObject:
@@ -627,6 +629,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 16275592}
 --- !u!1 &41425605
 GameObject:
@@ -795,6 +798,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 41425607}
 --- !u!1 &46012406
 GameObject:
@@ -968,6 +972,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 46012408}
 --- !u!1 &75329033
 GameObject:
@@ -1141,6 +1146,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 75329035}
 --- !u!1 &79149153
 GameObject:
@@ -1309,6 +1315,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 79149155}
 --- !u!1 &80386143
 GameObject:
@@ -1628,6 +1635,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 93703362}
 --- !u!1 &93919157
 GameObject:
@@ -1801,6 +1809,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 93919159}
 --- !u!1 &105450283
 GameObject:
@@ -1969,6 +1978,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 105450285}
 --- !u!1 &122577324
 GameObject:
@@ -2213,6 +2223,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 139125556}
 --- !u!1 &149790917
 GameObject:
@@ -2381,6 +2392,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 149790919}
 --- !u!1 &152328642
 GameObject:
@@ -2549,6 +2561,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 152328644}
 --- !u!1 &160281209
 GameObject:
@@ -2722,6 +2735,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 160281211}
 --- !u!1 &172447396
 GameObject:
@@ -2895,6 +2909,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 172447398}
 --- !u!1 &173080588
 GameObject:
@@ -3063,6 +3078,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 173080590}
 --- !u!1 &178111340
 GameObject:
@@ -3382,6 +3398,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 182550061}
 --- !u!1 &197604569
 GameObject:
@@ -3555,6 +3572,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 197604571}
 --- !u!1 &204080088
 GameObject:
@@ -3723,6 +3741,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 204080090}
 --- !u!1 &204116351
 GameObject:
@@ -3896,6 +3915,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 204116353}
 --- !u!1 &207599874
 GameObject:
@@ -4064,6 +4084,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 207599876}
 --- !u!1 &219570280
 GameObject:
@@ -4232,6 +4253,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 219570282}
 --- !u!1 &220699743
 GameObject:
@@ -4400,6 +4422,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 220699745}
 --- !u!114 &228319711
 MonoBehaviour:
@@ -4723,6 +4746,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 239056673}
 --- !u!1 &240559189
 GameObject:
@@ -4891,6 +4915,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 240559191}
 --- !u!114 &242840088
 MonoBehaviour:
@@ -5094,6 +5119,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 244456246}
 --- !u!1 &246657568
 GameObject:
@@ -5155,12 +5181,14 @@ MonoBehaviour:
   - "\u2026\uCC28\uAC11\uB2E4."
   - "\uBB34\uAC70\uC6B4 \uB208\uAEBC\uD480\uC744 \uACA8\uC6B0 \uB4E4\uC5B4 \uC62C\uB9B0\uB2E4.
     \uC218\uBA74 \uCEA1\uC290 \uB69C\uAED1\uC774 \uC5F4\uB824 \uC788\uB2E4."
-  - "\uB3C4\uCC29\uD55C \uAC78\uAE4C?"
-  - "\uC606 \uCEA1\uC290\uB4E4\uC744 \uB458\uB7EC\uBCF8\uB2E4. \uB2E4\uB4E4 \uC544\uC9C1
-    \uACE4\uD788 \uC7A0\uB4E4\uC5B4 \uC788\uB2E4."
-  - "\uD328\uB110\uC5D0 \uB72C \uB3C4\uCC29 \uC608\uC815\uC77C\uC740 \uC544\uC9C1
-    \uD55C\uCC38 \uB0A8\uC544 \uC788\uB2E4."
-  - "\uB3C4\uCC29\uD55C \uAC8C \uC544\uB2C8\uB2E4. \uB098\uB9CC \uAE6C \uAC83\uC774\uB2E4."
+  - "\uC5EC\uAE34\u2026 \uC5B4\uB514\uC9C0?"
+  - "\uC606\uC5D0 \uAC19\uC740 \uCEA1\uC290\uC774 \uC904\uC9C0\uC5B4 \uC788\uB2E4.
+    \uB2E4\uB4E4 \uACE4\uD788 \uC7A0\uB4E4\uC5B4 \uC788\uB2E4."
+  - "\uD328\uB110\uC5D0 \uAE00\uC790\uAC00 \uB5A0 \uC788\uB2E4. '\uB3C4\uCC29\uAE4C\uC9C0
+    \uB0A8\uC740 \uC2DC\uAC04.' \uC22B\uC790\uB294 \uC544\uC9C1 \uD55C\uCC38 \uB0A8\uC544
+    \uC788\uB2E4."
+  - "\uC5B4\uB518\uAC00\uB85C \uAC00\uB294 \uC911\uC774\uB2E4. \uADF8\uB7F0\uB370
+    \uB098\uB9CC \uAE68\uC5B4 \uC788\uB2E4."
   - "\uC65C \uB098\uB9CC \uAE6C \uAC78\uAE4C."
   - "\uBAB8\uC744 \uC77C\uC73C\uCF1C \uAC00\uC7A5 \uAC00\uAE4C\uC6B4 \uBC29\uC73C\uB85C
     \uB4E4\uC5B4\uAC04\uB2E4. \uCC45\uC0C1 \uC704\uC5D0 \uAD00\uB9AC\uC790 \uD638\uCD9C
@@ -5395,6 +5423,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 264177999}
 --- !u!222 &282066010
 CanvasRenderer:
@@ -5571,6 +5600,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 287259816}
 --- !u!1 &288058433
 GameObject:
@@ -5739,6 +5769,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 288058435}
 --- !u!222 &293488809
 CanvasRenderer:
@@ -5915,6 +5946,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 296597236}
 --- !u!222 &321547363
 CanvasRenderer:
@@ -6262,6 +6294,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 330488455}
 --- !u!1 &342704012
 GameObject:
@@ -6700,6 +6733,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 353143823}
 --- !u!1 &365019589
 GameObject:
@@ -6868,6 +6902,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 365019591}
 --- !u!1 &378624204
 GameObject:
@@ -7116,6 +7151,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 381705342}
 --- !u!1 &383336736
 GameObject:
@@ -7289,6 +7325,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 383336738}
 --- !u!1 &391237213
 GameObject:
@@ -7462,6 +7499,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 391237215}
 --- !u!1 &395232665
 GameObject:
@@ -7781,6 +7819,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 410050487}
 --- !u!1 &423465398
 GameObject:
@@ -7949,6 +7988,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 423465400}
 --- !u!1 &423802388
 GameObject:
@@ -8117,6 +8157,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 423802390}
 --- !u!1 &430455522
 GameObject:
@@ -8506,6 +8547,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 431548538}
 --- !u!224 &432800429
 RectTransform:
@@ -8693,6 +8735,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 435009729}
 --- !u!1 &435341544
 GameObject:
@@ -8862,6 +8905,8 @@ MonoBehaviour:
   _person: {fileID: 1802569233}
   _minRadius: 0.3
   _maxRadius: 0.82
+  _fitMaze: {fileID: 0}
+  _fitInset: 0
   _pulse: 0
   _trembleDistance: 0.05
   _trembleSpeed: 28
@@ -9036,6 +9081,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 438578156}
 --- !u!1 &440333891
 GameObject:
@@ -9334,6 +9380,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 443414171}
 --- !u!1 &453819107
 GameObject:
@@ -9658,6 +9705,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 469249777}
 --- !u!224 &471188521
 RectTransform:
@@ -9850,6 +9898,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 471903384}
 --- !u!1 &476857444
 GameObject:
@@ -10114,6 +10163,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 477495039}
 --- !u!1 &487937201
 GameObject:
@@ -10287,6 +10337,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 487937203}
 --- !u!1 &495374272
 GameObject:
@@ -10328,6 +10379,7 @@ MonoBehaviour:
   _nextScene: FacilityEyeMaze
   _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 0}
+  _nextSceneEnding: 
   _state: 0
   _currentNpc: {fileID: 2118138529}
   _fieldText: 
@@ -10550,6 +10602,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 497590681}
 --- !u!1 &502670351
 GameObject:
@@ -10718,6 +10771,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 502670353}
 --- !u!1 &506588687
 GameObject:
@@ -10891,6 +10945,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 506588689}
 --- !u!1 &507923111
 GameObject:
@@ -11063,7 +11118,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MazeGate
   _ring: 5
   _sector: 5
-  _requiredDilation: 0.75
   _requiredFlag: 
   _order: 1
   _lockedMessage: "\uB3D9\uACF5\uC774 \uC881\uC544\uC838 \uC788\uB2E4. \uADF8\uB294
@@ -11071,6 +11125,7 @@ MonoBehaviour:
     \uC54A\uC558\uB2E4."
   _line: {fileID: 507923113}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
+  _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
   _revealColor: {r: 1, g: 1, b: 1, a: 1}
   _revealWidthScale: 1.6
   _revealGlowPart: 0.4
@@ -11293,6 +11348,11 @@ MonoBehaviour:
   - {fileID: 1021435105}
   - {fileID: 984894230}
   - {fileID: 1036565335}
+  _optionOrbs:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  _optionOrbGap: 12
   _returnButton: {fileID: 950528596}
   _returnLabel: {fileID: 242840088}
   _choiceWindow: {fileID: 2003531880}
@@ -11332,6 +11392,8 @@ MonoBehaviour:
   _pickedRowColor: {r: 1, g: 1, b: 1, a: 0.35}
   _memoryPanel: {fileID: 900000401}
   _peekSeconds: 2.5
+  _fitMemoryPanel: 0
+  _memoryPanelBottomPadding: 26
 --- !u!114 &523666711
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11475,7 +11537,6 @@ MonoBehaviour:
   _flagsCsv: {fileID: 4900000, guid: 9aec3d82c85b41d981f0deed6e4e0eb5, type: 3}
   _stringsCsv: {fileID: 4900000, guid: aeff16836a244fdab802a3a301fa3d7e, type: 3}
   _flashbacksCsv: {fileID: 4900000, guid: 98c4ff06eaae834439173cf3ea328ac9, type: 3}
-  _flashback: {fileID: 0}
   _mode: 0
   _currentNodeId: 
   _nodeHistory: []
@@ -11483,17 +11544,16 @@ MonoBehaviour:
   _inAbyss: 0
   _returnText: "\uB2E4\uB978 \uC774\uC57C\uAE30\uB97C \uD574\uBCFC\uAE4C\uC694?"
   _returnMessage: "\uD654\uC81C\uB97C \uB3CC\uB838\uB2E4."
-  _introMessage: "\uD56D\uB85C \uAD00\uB9AC\uC790\uB294 \uBC18\uB780 \uC774\uD6C4
-    \uB204\uAD6C\uC640\uB3C4 \uC5BC\uAD74\uC744 \uB9C8\uC8FC\uD558\uC9C0 \uC54A\uC558\uB2E4.
+  _introMessage: "{client|\uC774/\uAC00} \uB9DE\uC740\uD3B8\uC5D0 \uC549\uC544 \uC788\uB2E4.
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
     \uC218 \uC788\uB2E4."
-  _firstGuide: "Space\uB97C \uB204\uB974\uBA74 \uD56D\uB85C \uAD00\uB9AC\uC790\uC758
-    \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF8\uB2E4."
+  _firstGuide: "Space\uB97C \uB204\uB974\uBA74 {client}\uC758 \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF8\uB2E4."
   _againGuide: "\uB2E4\uC2DC \uB9C8\uC8FC \uC549\uC558\uB2E4. Space\uB97C \uB204\uB974\uBA74
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF8\uB2E4."
-  _idleSituation: "\uD56D\uB85C \uAD00\uB9AC\uC790\uAC00 \uC2DC\uACC4\uB97C \uBCF8\uB2E4."
-  _endingText: "\uADF8\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
-  _abyssMessage: "\uADF8\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
+  _idleSituation: "{client|\uC774/\uAC00} \uB300\uB2F5\uC744 \uAE30\uB2E4\uB9B0\uB2E4.
+    \uBB34\uB98E \uC704\uC758 \uC190\uAC00\uB77D\uC774 \uC26C\uC9C0 \uC54A\uB294\uB2E4."
+  _endingText: "{client_pron}\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
+  _abyssMessage: "{client_pron}\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
     \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
   _barkBaseSeconds: 2
   _barkSecondsPerChar: 0.08
@@ -11505,12 +11565,31 @@ MonoBehaviour:
   _gateRevealAfterSeconds: 0.4
   _gateRevealReturnSeconds: 0.7
   _endings: []
+  _keyFragment: {fileID: 0}
   _currentEnding: 
   _activeCase: {fileID: 999279898}
   _moveSpeed: 1.6
   _acceleration: 10
   _wallMargin: 0.07
   _editNudge: 0.2
+  _cornerAssist: 0
+  _cornerAssistDistance: 0.12
+  _slideMinRatio: 0.2
+  _grid:
+    _enabled: 0
+    _control: 0
+    _stepSeconds: 0.14
+    _chainStepSeconds: 0.12
+    _repeatDelay: 0.2
+    _slideMinDot: 0.5
+    _overshoot: 1.5
+    _stretch: 0.45
+    _landSquash: 0.3
+    _landSquashSeconds: 0.12
+    _bumpDistance: 0.08
+    _bumpSeconds: 0.16
+    _wallGlowColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+    _wallGlowSeconds: 0.4
   _blinkInterval: 8
   _blinkPresets:
   - _name: "F5 \uB3D9\uACF5 \uD30C\uBB38"
@@ -11616,8 +11695,58 @@ MonoBehaviour:
   _blinkTurnMaxSectors: 2
   _blinkTurnLimitDeg: 45
   _blinkRecoverSeconds: 0.2
+  _doorConvulseSeconds: 0.7
+  _doorTwitchLid: 0.45
+  _doorTwitchRate: 14
+  _doorShakePixels: 3
+  _doorShakeTarget: {fileID: 0}
+  _doorChangePreset:
+    _name: "\uBB38 \uC5F0 \uB4A4 \uB3D9\uACF5 \uD30C\uBB38"
+    _closeSeconds: 0.25
+    _holdSeconds: 0.08
+    _openSeconds: 0.55
+    _turnStartDelaySeconds: 0
+    _turnSeconds: 1
+    _layerDelaySeconds: 0
+    _layerOrder: 0
+    _alternateLayers: 0
+    _curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    _wallFadeAmount: 0
+    _changeKind: 1
+  _doorZoomCamera: {fileID: 0}
+  _doorZoomScale: 1.8
+  _doorZoomInSeconds: 0.5
+  _doorZoomReturn: 1
+  _doorZoomSlowSeconds: 2
+  _doorZoomFastSeconds: 0.3
+  _abyssPullSeconds: 1.4
+  _abyssPullStretch: 0.8
   _respawnMazeAfterReading: 1
   _seenMarkColor: {r: 0.6, g: 0.95, b: 1, a: 0.45}
+  _hiddenWallRevealSeconds: 0.6
   _bumpEnabled: 0
   _bumpMinSpeed: 0.8
   _knockbackDistance: 0.09
@@ -11630,6 +11759,7 @@ MonoBehaviour:
   _emotion: 0
   _emotionEyeSeconds: 3
   _gazeShiftMax: 0.05
+  _neutralIrisTint: {r: 0.5, g: 0.52, b: 0.58, a: 0.3}
   _talkWallAlpha: 0.22
   _startRing: 0
   _startSector: 4
@@ -11915,6 +12045,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 540202825}
 --- !u!1 &552746479
 GameObject:
@@ -12162,6 +12293,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 559927631}
 --- !u!1 &565921718
 GameObject:
@@ -12335,6 +12467,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 565921720}
 --- !u!1 &574130066
 GameObject:
@@ -12503,6 +12636,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 574130068}
 --- !u!1 &601580668
 GameObject:
@@ -12671,6 +12805,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 601580670}
 --- !u!1 &606909419
 GameObject:
@@ -12893,6 +13028,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 620418794}
 --- !u!1 &624437666
 GameObject:
@@ -13061,6 +13197,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 624437668}
 --- !u!1 &630990373
 GameObject:
@@ -13460,6 +13597,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 633547321}
 --- !u!1 &634266058
 GameObject:
@@ -13633,6 +13771,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 634266060}
 --- !u!1 &638101302
 GameObject:
@@ -13806,6 +13945,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 638101304}
 --- !u!1 &638877879
 GameObject:
@@ -13974,6 +14114,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 638877881}
 --- !u!1 &645646760
 GameObject:
@@ -14147,6 +14288,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 645646762}
 --- !u!1 &649406591
 GameObject:
@@ -14315,6 +14457,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 649406593}
 --- !u!1 &693505695
 GameObject:
@@ -14563,6 +14706,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 696548288}
 --- !u!1 &696820274
 GameObject:
@@ -14731,6 +14875,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 696820276}
 --- !u!1 &703694168
 GameObject:
@@ -14904,6 +15049,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 703694170}
 --- !u!1 &708071282
 GameObject:
@@ -15072,6 +15218,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 708071284}
 --- !u!1 &713819770
 GameObject:
@@ -15245,6 +15392,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 713819772}
 --- !u!1 &725690565
 GameObject:
@@ -15418,6 +15566,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 725690567}
 --- !u!224 &751328766
 RectTransform:
@@ -15606,6 +15755,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 757959989}
 --- !u!1 &763037661
 GameObject:
@@ -15899,6 +16049,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 776833772}
 --- !u!1 &777716208
 GameObject:
@@ -16067,6 +16218,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 777716210}
 --- !u!1 &779270118
 GameObject:
@@ -16310,6 +16462,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 782827019}
 --- !u!1 &798086353
 GameObject:
@@ -16672,6 +16825,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 808358019}
 --- !u!1 &816546293
 GameObject:
@@ -16840,6 +16994,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 816546295}
 --- !u!1 &817393229
 GameObject:
@@ -17008,6 +17163,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 817393231}
 --- !u!1 &818047950
 GameObject:
@@ -17176,6 +17332,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 818047952}
 --- !u!1 &827697957
 GameObject:
@@ -17344,6 +17501,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 827697959}
 --- !u!1 &829557943
 GameObject:
@@ -17517,6 +17675,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 829557945}
 --- !u!1 &848840651
 GameObject:
@@ -17685,6 +17844,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 848840653}
 --- !u!1 &851718512
 GameObject:
@@ -17853,6 +18013,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 851718514}
 --- !u!1 &874777826
 GameObject:
@@ -18293,6 +18454,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 898705329}
 --- !u!114 &900000001
 MonoBehaviour:
@@ -19242,6 +19404,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19317,6 +19480,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19392,6 +19556,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19467,6 +19632,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19542,6 +19708,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19617,6 +19784,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19692,6 +19860,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19767,6 +19936,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -19934,6 +20104,7 @@ MonoBehaviour:
   _director: {fileID: 534245099}
   _recap: {fileID: 1499551619}
   _lockAnimator: {fileID: 900000905}
+  _gateScene: {fileID: 0}
   _combiner: {fileID: 900001005}
   _cluePanel: {fileID: 900000401}
   _menu: {fileID: 900000802}
@@ -20656,6 +20827,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -20966,6 +21138,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21041,6 +21214,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21126,6 +21300,8 @@ MonoBehaviour:
   _missSeconds: 0.7
   _missShake: 18
   _missSlow: 0.3
+  _missColor: {r: 0.85, g: 0.18, b: 0.18, a: 1}
+  _missTint: 0.55
   _lowerSeconds: 0.45
   _accelerateSeconds: 1.8
   _maxDegreesPerSecond: 900
@@ -21206,6 +21382,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21361,6 +21538,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21516,6 +21694,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21671,6 +21850,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -21825,6 +22005,7 @@ MonoBehaviour:
   _highlightRatio: 0.2
   _highlightAlpha: 0.75
   _broken: 0
+  _portion: 0.5
   _crackSegments: 9
   _crackJag: 0.12
   _crackRimWidth: 0.07
@@ -22294,6 +22475,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 915279526}
 --- !u!1 &915767482
 GameObject:
@@ -22474,7 +22656,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "* \uC5B4\uAE68\uC5D0\uC11C \uD798\uC774 \uC870\uAE08 \uBE60\uC84C\uB2E4."
+  m_Text: 
 --- !u!222 &929421024
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -22650,6 +22832,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 932235179}
 --- !u!1 &932924865
 GameObject:
@@ -22818,6 +23001,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 932924867}
 --- !u!1 &942858113
 GameObject:
@@ -23408,6 +23592,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 968772128}
 --- !u!1 &977926168
 GameObject:
@@ -23576,6 +23761,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 977926170}
 --- !u!1 &980991309
 GameObject:
@@ -23854,7 +24040,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "\uC2E4\uC218\uB85C\uC694? \uADF8\uB7F0 \uC77C\uC774 \uC790\uC8FC \uC788\uB098\uC694?"
+  m_Text: "\uACE0\uCE58\uBA74 \uB2E4\uC2DC \uC7A0\uB4E4 \uC218 \uC788\uB294 \uAC70\uC8E0?"
 --- !u!222 &984894231
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -24349,6 +24535,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 990225338}
 --- !u!1 &999279897
 GameObject:
@@ -24435,12 +24622,12 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.1
-  _introMessage: "\uD56D\uB85C \uAD00\uB9AC\uC790\uB294 \uBC18\uB780 \uC774\uD6C4
-    \uB204\uAD6C\uC640\uB3C4 \uC5BC\uAD74\uC744 \uB9C8\uC8FC\uD558\uC9C0 \uC54A\uC558\uB2E4.
+  _introMessage: "{client|\uC774/\uAC00} \uB9DE\uC740\uD3B8\uC5D0 \uC549\uC544 \uC788\uB2E4.
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
     \uC218 \uC788\uB2E4."
-  _idleSituation: "\uD56D\uB85C \uAD00\uB9AC\uC790\uAC00 \uC2DC\uACC4\uB97C \uBCF8\uB2E4."
-  _abyssMessage: "\uADF8\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
+  _idleSituation: "{client|\uC774/\uAC00} \uB300\uB2F5\uC744 \uAE30\uB2E4\uB9B0\uB2E4.
+    \uBB34\uB98E \uC704\uC758 \uC190\uAC00\uB77D\uC774 \uC26C\uC9C0 \uC54A\uB294\uB2E4."
+  _abyssMessage: "{client_pron}\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
     \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
   _entryLine: 
   _endings: []
@@ -24628,6 +24815,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1015847997}
 --- !u!1 &1017376806
 GameObject:
@@ -24801,6 +24989,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1017376808}
 --- !u!1 &1021435103
 GameObject:
@@ -24872,7 +25061,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.15
-  m_Text: "\uAD1C\uCC2E\uC544\uC694. \uC870\uAE08 \uCDA5\uAE30\uB9CC \uD574\uC694."
+  m_Text: "\uC2E0\uD638\uAC00 \uAF2C\uC600\uB2E4\uACE0\uC694? \uADF8\uB7F0 \uC77C\uC774
+    \uC790\uC8FC \uC788\uB098\uC694?"
 --- !u!222 &1021435106
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -25048,6 +25238,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1028680625}
 --- !u!1 &1035912625
 GameObject:
@@ -25420,6 +25611,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1037863649}
 --- !u!1 &1042565906
 GameObject:
@@ -25593,6 +25785,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1042565908}
 --- !u!1 &1073633214
 GameObject:
@@ -25761,6 +25954,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1073633216}
 --- !u!1 &1073658063
 GameObject:
@@ -26211,6 +26405,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1080009751}
 --- !u!1 &1080583225
 GameObject:
@@ -26384,6 +26579,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1080583227}
 --- !u!1 &1085587178
 GameObject:
@@ -26552,6 +26748,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1085587180}
 --- !u!1 &1096130078
 GameObject:
@@ -26635,9 +26832,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: -0.13515896, y: -0.020074513, z: -0}
+  - {x: -0.14719422, y: 0.051290356, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: 0.13515896, y: 0.020074513, z: 0}
+  - {x: 0.14719422, y: -0.051290356, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -26881,6 +27078,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1113079793}
 --- !u!1 &1119559470
 GameObject:
@@ -27001,8 +27199,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 0.72156864, b: 0.2, a: 0}
-      key1: {r: 1, g: 0.72156864, b: 0.2, a: 0}
+      key0: {r: 1, g: 0.72156864, b: 0.2, a: 0.6117647}
+      key1: {r: 1, g: 0.72156864, b: 0.2, a: 0.6117647}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -27053,12 +27251,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MazeGate
   _ring: 3
   _sector: 14
-  _requiredDilation: -1
   _requiredFlag: 
   _order: 1
   _lockedMessage: "\uB354 \uAE4A\uC740 \uACF3\uC740 \uC544\uC9C1 \uC7A0\uACA8 \uC788\uB2E4."
   _line: {fileID: 1119559472}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
+  _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
   _revealColor: {r: 1, g: 1, b: 1, a: 1}
   _revealWidthScale: 1.6
   _revealGlowPart: 0.4
@@ -27348,6 +27546,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1132835981}
 --- !u!1 &1146002102
 GameObject:
@@ -27710,6 +27909,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1146707047}
 --- !u!1 &1169165876
 GameObject:
@@ -27878,6 +28078,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 1169165878}
 --- !u!1 &1173343882
 GameObject:
@@ -27998,8 +28199,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 0.72156864, b: 0.2, a: 0}
-      key1: {r: 1, g: 0.72156864, b: 0.2, a: 0}
+      key0: {r: 1, g: 0.72156864, b: 0.2, a: 0.6117647}
+      key1: {r: 1, g: 0.72156864, b: 0.2, a: 0.6117647}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -28050,13 +28251,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MazeGate
   _ring: 1
   _sector: 15
-  _requiredDilation: -1
   _requiredFlag: 
   _order: 1
   _lockedMessage: "\uB2E8\uB2E8\uD788 \uB2EB\uD78C \uBB38\uC774\uB2E4. \uADF8\uAC00
     \uC870\uAE08 \uB354 \uB9C8\uC74C\uC744 \uC5F4\uC5B4\uC57C \uD55C\uB2E4."
   _line: {fileID: 1173343884}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
+  _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
   _revealColor: {r: 1, g: 1, b: 1, a: 1}
   _revealWidthScale: 1.6
   _revealGlowPart: 0.4
@@ -28306,6 +28507,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1188368365}
 --- !u!1 &1188969559
 GameObject:
@@ -28474,6 +28676,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1188969561}
 --- !u!1 &1191743707
 GameObject:
@@ -28647,6 +28850,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 1191743709}
 --- !u!1 &1193364981
 GameObject:
@@ -28815,6 +29019,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1193364983}
 --- !u!1 &1209749109
 GameObject:
@@ -28983,6 +29188,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1209749111}
 --- !u!1 &1217296018
 GameObject:
@@ -29370,6 +29576,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1245229381}
 --- !u!1 &1263245907
 GameObject:
@@ -29543,6 +29750,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1263245909}
 --- !u!1 &1265701162
 GameObject:
@@ -29880,6 +30088,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1272912973}
 --- !u!1 &1278914035
 GameObject:
@@ -30048,6 +30257,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1278914037}
 --- !u!1 &1281791499
 GameObject:
@@ -30216,6 +30426,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1281791501}
 --- !u!1 &1283103393
 GameObject:
@@ -30389,6 +30600,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 1283103395}
 --- !u!1 &1293394357
 GameObject:
@@ -30557,6 +30769,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 1293394359}
 --- !u!1 &1294626406
 GameObject:
@@ -30725,6 +30938,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1294626408}
 --- !u!1 &1299408459
 GameObject:
@@ -30898,6 +31112,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1299408461}
 --- !u!1 &1308152577
 GameObject:
@@ -31066,6 +31281,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1308152579}
 --- !u!1 &1318932400
 GameObject:
@@ -31234,6 +31450,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1318932402}
 --- !u!1 &1326215278
 GameObject:
@@ -31407,6 +31624,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1326215280}
 --- !u!1 &1329425646
 GameObject:
@@ -31700,6 +31918,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 1336671188}
 --- !u!1 &1346211036
 GameObject:
@@ -31868,6 +32087,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1346211038}
 --- !u!1 &1347532869
 GameObject:
@@ -32036,6 +32256,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 1347532871}
 --- !u!1 &1352639766
 GameObject:
@@ -32204,6 +32425,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1352639768}
 --- !u!1 &1361049008
 GameObject:
@@ -32500,6 +32722,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1378718843}
 --- !u!222 &1380965094
 CanvasRenderer:
@@ -32760,6 +32983,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1396801883}
 --- !u!1 &1413807249
 GameObject:
@@ -33020,6 +33244,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1415303243}
 --- !u!1 &1418211789
 GameObject:
@@ -33357,6 +33582,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1420584363}
 --- !u!1 &1422651881
 GameObject:
@@ -33646,6 +33872,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1423244826}
 --- !u!1 &1425586069
 GameObject:
@@ -33814,6 +34041,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1425586071}
 --- !u!1 &1436327721
 GameObject:
@@ -33982,6 +34210,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1436327723}
 --- !u!114 &1468541722
 MonoBehaviour:
@@ -34333,6 +34562,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 1479734206}
 --- !u!1 &1480842371
 GameObject:
@@ -34657,6 +34887,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 1484884866}
 --- !u!1 &1487862217
 GameObject:
@@ -34901,6 +35132,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 1490060928}
 --- !u!1 &1490724459
 GameObject:
@@ -35263,6 +35495,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 1495636478}
 --- !u!1 &1499551617
 GameObject:
@@ -35317,7 +35550,6 @@ MonoBehaviour:
   _panel: {fileID: 1879031040}
   _titleText: {fileID: 949077811}
   _bodyText: {fileID: 1128111929}
-  _playButton: {fileID: 1422651883}
   _closeButton: {fileID: 988293112}
 --- !u!1 &1500209064
 GameObject:
@@ -35491,6 +35723,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1500209066}
 --- !u!1 &1501518339
 GameObject:
@@ -35786,6 +36019,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1506377823}
 --- !u!1 &1507833486
 GameObject:
@@ -35954,6 +36188,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 1507833488}
 --- !u!1 &1509289120
 GameObject:
@@ -36127,6 +36362,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1509289122}
 --- !u!1 &1514382521
 GameObject:
@@ -36295,6 +36531,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1514382523}
 --- !u!1 &1528381368
 GameObject:
@@ -36463,6 +36700,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1528381370}
 --- !u!1 &1529367133
 GameObject:
@@ -36631,6 +36869,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1529367135}
 --- !u!1 &1534210558
 GameObject:
@@ -36799,6 +37038,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1534210560}
 --- !u!1 &1538397756
 GameObject:
@@ -36886,7 +37126,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.35224664
+    widthMultiplier: 0.38574052
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -36913,8 +37153,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.2509804}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.2509804}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.31764707}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.31764707}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -37118,6 +37358,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1542918772}
 --- !u!1 &1555042431
 GameObject:
@@ -37286,6 +37527,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1555042433}
 --- !u!1 &1557113127
 GameObject:
@@ -37459,6 +37701,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 3
+  _closeAtStage: -1
   _line: {fileID: 1557113129}
 --- !u!1 &1572917975
 GameObject:
@@ -37627,6 +37870,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1572917977}
 --- !u!1 &1576282827
 GameObject:
@@ -37795,6 +38039,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1576282829}
 --- !u!1 &1582350813
 GameObject:
@@ -37963,6 +38208,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1582350815}
 --- !u!1 &1588763969
 GameObject:
@@ -38136,6 +38382,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1588763971}
 --- !u!224 &1617690532
 RectTransform:
@@ -38216,7 +38463,22 @@ MonoBehaviour:
   _focus: 1
   _seed: 7
   _loopChance: 0.08
-  _pupilDilationRequired: 0.75
+  _abyssGateColor: {r: 0.975, g: 0.335, b: 0.335, a: 1}
+  _abyssGateWidthScale: 0.8
+  _hiddenWallColor: {r: 0.95, g: 0.35, b: 0.42, a: 1}
+  _hiddenWallWidthScale: 1.6
+  _hiddenWallFlashSeconds: 1.2
+  _revealedNormalWallAlpha: 0.35
+  _scarCarveSeconds: 0.5
+  _scarSpreadSeconds: 0.8
+  _scarGlimpseSeconds: 0.6
+  _scarFadeSeconds: 0.8
+  _scarDiscoverSeconds: 0.25
+  _dustSeconds: 1.4
+  _dustColor: {r: 0.8, g: 1, b: 0.85, a: 1}
+  _dustCount: 80
+  _dustSpeed: 0.1
+  _dustFall: 0.015
   _person: {fileID: 1802569233}
 --- !u!1 &1639954322
 GameObject:
@@ -38390,6 +38652,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 1639954324}
 --- !u!114 &1648801510
 MonoBehaviour:
@@ -38646,6 +38909,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1652207331}
 --- !u!1 &1652607436
 GameObject:
@@ -38814,6 +39078,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1652607438}
 --- !u!1 &1656152064
 GameObject:
@@ -39065,6 +39330,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 1662780669}
 --- !u!1 &1666822500
 GameObject:
@@ -39238,6 +39504,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1666822502}
 --- !u!1 &1669071677
 GameObject:
@@ -39411,6 +39678,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 1669071679}
 --- !u!1 &1679193672
 GameObject:
@@ -39579,6 +39847,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1679193674}
 --- !u!1 &1695102802
 GameObject:
@@ -39898,6 +40167,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1697561814}
 --- !u!1001 &1700777001
 PrefabInstance:
@@ -40239,6 +40509,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 1705872301}
 --- !u!1 &1712905870
 GameObject:
@@ -40407,6 +40678,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1712905872}
 --- !u!1 &1772119124
 GameObject:
@@ -40575,6 +40847,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 1772119126}
 --- !u!1 &1772311361
 GameObject:
@@ -40823,6 +41096,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1797143724}
 --- !u!1 &1802569232
 GameObject:
@@ -41037,6 +41311,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1808953598}
 --- !u!1 &1811776717
 GameObject:
@@ -41446,6 +41721,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 1
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1835900053}
 --- !u!1 &1836646993
 GameObject:
@@ -41614,6 +41890,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 5
   _sector: 7
+  _closeAtStage: -1
   _line: {fileID: 1836646995}
 --- !u!1 &1846270688
 GameObject:
@@ -41782,6 +42059,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 1846270690}
 --- !u!1 &1854838887
 GameObject:
@@ -41950,6 +42228,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1854838889}
 --- !u!1 &1858187039
 GameObject:
@@ -42231,6 +42510,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 1859124220}
 --- !u!1 &1865515782
 GameObject:
@@ -42578,6 +42858,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1880164810}
 --- !u!1 &1886117523
 GameObject:
@@ -42746,6 +43027,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 15
+  _closeAtStage: -1
   _line: {fileID: 1886117525}
 --- !u!1 &1886707055
 GameObject:
@@ -42914,6 +43196,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 1886707057}
 --- !u!1 &1891407613
 GameObject:
@@ -43087,6 +43370,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 9
+  _closeAtStage: -1
   _line: {fileID: 1891407615}
 --- !u!1 &1892841853
 GameObject:
@@ -43255,6 +43539,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 1892841855}
 --- !u!1 &1909009138
 GameObject:
@@ -43507,6 +43792,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 1
+  _closeAtStage: -1
   _line: {fileID: 1917639981}
 --- !u!1 &1920178510
 GameObject:
@@ -43575,9 +43861,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.014191155, y: -0.094590515, z: -0}
+  - {x: -0.035953097, y: -0.10301857, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.014191155, y: 0.094590515, z: 0}
+  - {x: 0.035953097, y: 0.10301857, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -43836,6 +44122,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 11
+  _closeAtStage: -1
   _line: {fileID: 1922146565}
 --- !u!1 &1924397245
 GameObject:
@@ -44004,6 +44291,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 3
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 1924397247}
 --- !u!1 &1930326314
 GameObject:
@@ -44172,6 +44460,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 2
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 1930326316}
 --- !u!1 &1933351578
 GameObject:
@@ -44340,6 +44629,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 1933351580}
 --- !u!1 &1944515488
 GameObject:
@@ -44508,6 +44798,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 1944515490}
 --- !u!1 &1955432815
 GameObject:
@@ -44681,6 +44972,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 12
+  _closeAtStage: -1
   _line: {fileID: 1955432817}
 --- !u!1 &1971056409
 GameObject:
@@ -44910,6 +45202,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 1
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 1976616892}
 --- !u!1 &1987405900
 GameObject:
@@ -45229,6 +45522,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 1987624284}
 --- !u!1 &2001480201
 GameObject:
@@ -45696,6 +45990,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 6
+  _closeAtStage: -1
   _line: {fileID: 2004536503}
 --- !u!1 &2023833745
 GameObject:
@@ -45864,6 +46159,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 4
+  _closeAtStage: -1
   _line: {fileID: 2023833747}
 --- !u!1 &2027627108
 GameObject:
@@ -46032,6 +46328,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 2027627110}
 --- !u!1 &2031131634
 GameObject:
@@ -46301,6 +46598,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 5
+  _closeAtStage: -1
   _line: {fileID: 2042719604}
 --- !u!1 &2050775655
 GameObject:
@@ -46469,6 +46767,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 0
   _sector: 13
+  _closeAtStage: -1
   _line: {fileID: 2050775657}
 --- !u!1 &2062816632
 GameObject:
@@ -46642,6 +46941,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 8
+  _closeAtStage: -1
   _line: {fileID: 2062816634}
 --- !u!1 &2074498759
 GameObject:
@@ -46899,6 +47199,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 2
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 2090495389}
 --- !u!1 &2090943727
 GameObject:
@@ -47072,6 +47373,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 3
   _sector: 0
+  _closeAtStage: -1
   _line: {fileID: 2090943729}
 --- !u!1 &2094343443
 GameObject:
@@ -47240,6 +47542,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 4
   _sector: 14
+  _closeAtStage: -1
   _line: {fileID: 2094343445}
 --- !u!1 &2099675249
 GameObject:
@@ -47408,6 +47711,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 0
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 2099675251}
 --- !u!1 &2104613231
 GameObject:
@@ -47581,6 +47885,7 @@ MonoBehaviour:
   _kind: 0
   _ring: 5
   _sector: 2
+  _closeAtStage: -1
   _line: {fileID: 2104613233}
 --- !u!1 &2118138526
 GameObject:
@@ -48022,6 +48327,7 @@ MonoBehaviour:
   _kind: 1
   _ring: 4
   _sector: 10
+  _closeAtStage: -1
   _line: {fileID: 2147044792}
 --- !u!1 &7700000100
 GameObject:
