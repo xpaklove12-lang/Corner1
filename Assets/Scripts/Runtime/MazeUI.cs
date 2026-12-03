@@ -16,6 +16,10 @@ namespace EyeMaze
         [SerializeField] private EyeMazeDirector _director;
         [Tooltip("대화 칸. 새 파편을 얻은 뒤 대화 칸이 내려가야 파편 목록 칸을 잠깐 꺼낸다")]
         [SerializeField] private RisingPanel _dialoguePanel;
+        [Tooltip("공통 UI의 만남 UI 묶음. 만남 화면에서만 보이도록 이 묶음의 투명도와 입력 받기를 미로 UI에 그대로 따른다")]
+        [SerializeField] private CanvasGroup _encounterGroup;
+        [Tooltip("미로 UI 캔버스의 묶음. 만남 UI 묶음을 따라 보이고 숨는다")]
+        [SerializeField] private CanvasGroup _group;
         [Tooltip("잠긴 문에 막혔을 때 내담자에 대한 의문을 띄우는 화면 가운데 자막")]
         [SerializeField] private CenterCaption _gateQuestion;
         [Tooltip("의문 문장 창의 구슬 홈. 그 문을 여는 구슬의 색으로 칠한다")]
@@ -94,6 +98,7 @@ namespace EyeMaze
 
         void Update()
         {
+            FollowEncounterGroup();
             EyeMazeDirector d = _director;
             UpdateClientFace(d);
             UpdateMemoryPanel(d);
@@ -324,6 +329,18 @@ namespace EyeMaze
             for (int i = 0; i < lines.Length; i++)
                 if (lines[i] == target) lines[i] = $"<color=#{hex}>{target}</color>";
             return string.Join("\n", lines);
+        }
+
+        /// <summary>
+        /// 미로 UI 캔버스를 공통 UI의 만남 UI 묶음과 같은 투명도, 입력 받기 상태로 맞춘다. 만남 화면이 아닐 때 미로 UI가 함께 숨는다.
+        /// _encounterGroup을 사용하며, _group의 투명도, 상호작용, 입력 막기를 바꾼다.
+        /// </summary>
+        private void FollowEncounterGroup()
+        {
+            if (_encounterGroup == null || _group == null) return;
+            if (!Mathf.Approximately(_group.alpha, _encounterGroup.alpha)) _group.alpha = _encounterGroup.alpha;
+            if (_group.interactable != _encounterGroup.interactable) _group.interactable = _encounterGroup.interactable;
+            if (_group.blocksRaycasts != _encounterGroup.blocksRaycasts) _group.blocksRaycasts = _encounterGroup.blocksRaycasts;
         }
 
         /// <summary>
