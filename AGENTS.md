@@ -145,6 +145,7 @@ using Game.System;
 ## 8. Code Structure
 
 - Unity Lifecycle 순서와 Inspector 설정을 고려하여 불필요한 `null` check를 추가하지 않는다.
+- 단, 씬에 따라 없을 수 있는 것(눈, 미로, 시선, 디렉터의 깜빡임·이동·문 연출·감정 컴포넌트)은 없을 때도 오류 없이 그 기능을 건너뛰게 짠다.
 
 ## 9. 애셋 생성 및 Inspector 설정
 
@@ -158,7 +159,20 @@ using Game.System;
 - 기능상 반드시 필요한 이동과 초기화는 Inspector에 지정된 기준점과 설정값을 사용한다.
 - 서로 독립적으로 편집해야 하는 기계, 종이, 카메라의 설정을 분리한다.
 
-## 10. Spec-Driven Development (SDD)
+## 10. 씬과 프리팹
+
+- 여러 씬이 같이 쓰는 오브젝트는 프리팹에서만 고친다.
+  - UI: `Assets/Prefabs/UI/UICanvas.prefab`, 대화 창은 `Assets/Prefabs/UI/Dialogue/`
+  - 핵심 오브젝트: `Assets/Prefabs/Core/` (디렉터, 게임 흐름, 게임 설정, EventSystem, 두 카메라, 눈, 책상 화면)
+- 씬의 프리팹 인스턴스에는 씬 오브젝트 연결과 그 씬에만 있는 내용(손님 NPC, 파편, 층 맞추기 퍼즐, 씬 전용 UI)만 덮어쓰기나 덧붙인 오브젝트로 남긴다.
+- 씬에서 고친 값을 프리팹에 올릴 때는 Overrides에서 바꾼 항목만 골라 Apply한다. 씬의 덮어쓰기까지 함께 올라가므로 Apply All을 쓰지 않는다.
+- 지금 일부러 둔 씬별 값: FacilityCall의 상황 창과 필드 텍스트 상자 글자 찍힘 꺼짐, 문 질문 열쇠 구멍 위치 0, 도트 화면과 단서 메뉴 꺼짐, 필드 안내 글 위치.
+- 새 씬은 기존 씬을 복사하지 않고 공통 프리팹을 놓아 만든다.
+- `[ExecuteAlways]` 스크립트는 에디트 모드에서 씬에 저장되는 값을 바꾸지 않는다. 에디트 모드 미리보기가 필요하면 미리보기 옵션(기본 끔)으로 둔다.
+- 씬이나 프리팹 구성을 크게 바꾸기 전후에 메뉴 EyeMaze > 검사 > 씬 참조 검사를 돌려 `Temp/SceneCheck/refs-씬이름.txt`를 비교한다. 프리팹 인스턴스가 덮어쓴 값은 EyeMaze > 검사 > 프리팹 덮어쓰기 목록으로 본다.
+- 에디터에 열려 있는 씬 파일을 git으로 되돌리거나 바깥에서 고치지 않는다. 에디터가 다시 불러오기 창을 띄우고 멈춘다.
+
+## 11. Spec-Driven Development (SDD)
 
 - 작업 전에 `docs/README.md`에서 해당 문서 폴더를 찾는다. 기능 구현은 `docs/CONTRIBUTING.md`를 먼저 읽고 그 규칙과 절차를 따른다. `docs/design`, `docs/story`, `docs/art`, `docs/tech`는 자유 형식 자료이고 스펙 규칙을 따르지 않는다.
 - 작업 문서 없이 기능 구현을 시작하지 않는다. 작업 문서는 `docs/tasks/<첫 ID>-<이름>.md`이고 진행 상태와 승인(`[제안]` → `[개발중]` → `[완료]`)을 여기서만 관리한다. 영역 스펙 `docs/specs/영역-이름.md`는 그 영역의 역할과 완료된 기능만 적고, 목록과 걸치는 변경은 `docs/specs/README.md`, 양식은 각 폴더의 `_TEMPLATE.md`를 따른다.
