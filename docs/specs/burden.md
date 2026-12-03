@@ -60,7 +60,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| BURDEN-06 | `EyeMazeDirector.TryStartBump`, `EyeMazeDirector.TickKnockback` |
+| BURDEN-06 | `EyeMazeMovement.TryStartBump`, `EyeMazeMovement.TickKnockback` |
 | BURDEN-11 | `EyeMazeDirector.ChooseOption`, `GameFlow.LeaveTalk` |
 
 ### 메모

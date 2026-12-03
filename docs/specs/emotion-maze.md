@@ -58,7 +58,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| EMO-01 | `EyeMazeDirector.ChangeEmotion`, `ClientEmotion` |
-| EMO-02 | `EyeMazeDirector.ApplyEmotionLook`, `EmotionLook` |
+| EMO-01 | `EyeMazeEmotion.Change`, `ClientEmotion` |
+| EMO-02 | `EyeMazeEmotion.ApplyLook`, `EmotionLook` |
 
 </details>

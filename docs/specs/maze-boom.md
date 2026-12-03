@@ -163,13 +163,13 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | BOOM-01 | `MazeBoomField.EvaluateCells`, `MazeBoomField.DrawCells`, `BoomWave`, `BoomStage` |
-| BOOM-02 | `MazeBoomField.CheckHit`, `MazeBoomField.MarkJustBurst`, `EyeMazeDirector.WarpGazeTo` |
-| BOOM-03 | `MazeBoomField`, `EyeMazeDirector.GridOverride` |
+| BOOM-02 | `MazeBoomField.CheckHit`, `MazeBoomField.MarkJustBurst`, `EyeMazeMovement.WarpGazeTo` |
+| BOOM-03 | `MazeBoomField`, `EyeMazeMovement.GridOverride` |
 | BOOM-04 | `BoomSafeZone`, `MazeBoomField.CollectSafeZones` |
-| BOOM-05 | `EyeMazeDirector.TryRoundCorner` |
-| BOOM-06 | `EyeMazeDirector.StepSquare`, `EyeMazeDirector.GridEase`, `GridMoveSettings` |
+| BOOM-05 | `EyeMazeMovement.TryRoundCorner` |
+| BOOM-06 | `EyeMazeMovement.StepSquare`, `EyeMazeMovement.GridEase`, `GridMoveSettings` |
 | BOOM-07 | `MazeBoomField.BuildGrid`, `MazeBoomField.GridLineWidth` |
-| BOOM-08 | `EyeMazeDirector.StartSquareBounce`, `BoomSquareMaze.GlowWall` |
+| BOOM-08 | `EyeMazeMovement.StartSquareBounce`, `BoomSquareMaze.GlowWall` |
 | BOOM-09 | `BoomSquareMaze.Generate`, `BoomSquareMaze.IsMazeCell`, `BoomSquareMaze.SnapWidth` |
 | BOOM-10 | `BoomSquareMaze.TryTakeShard`, `BoomSquareMaze.PickGate`, `MazeBoomField.TakeShard` |
 
