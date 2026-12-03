@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 단서 칸에 든 단서(주운 미로 파편과 조합으로 만든 구슬)를 관리한다.
-    /// 단서의 이름, 글, 색, 쓴 단서, 조합 재료인지와 조각 크기를 알려 준다. 디렉터가 하나를 가지고, UI는 디렉터의 Inventory로 읽는다.
+    /// 단서의 이름, 글, 색, 쓴 단서, 조합 재료인지와 조각 크기를 알려 준다. 만남 묶음이 하나를 가지고, UI는 디렉터의 Inventory로 읽는다.
     /// </summary>
     public class ClueInventory
     {
@@ -29,6 +29,9 @@ namespace EyeMaze
         private readonly List<string> _clueList = new List<string>();
         private readonly Dictionary<string, MemoryFragment> _fragmentByFlag = new Dictionary<string, MemoryFragment>();
 
+        /// <summary>단서 칸에 단서(주운 파편이나 조합한 구슬)가 새로 들어올 때. 단서 플래그를 넘긴다</summary>
+        public event Action<string> ClueAdded;
+
         /// <summary>
         /// 단서 칸을 만든다.
         /// fragments(지금 손님의 미로 파편들을 주는 함수)와 script(지금 손님의 대화를 주는 함수)를 사용한다.
@@ -38,6 +41,12 @@ namespace EyeMaze
             _fragments = fragments;
             _script = script;
         }
+
+        /// <summary>
+        /// 단서 칸에 단서가 새로 들어왔다고 알린다.
+        /// flag를 사용하며, ClueAdded를 부른다.
+        /// </summary>
+        public void NotifyAdded(string flag) => ClueAdded?.Invoke(flag);
 
         /// <summary>
         /// 쓴 단서와 조합한 구슬을 모두 지운다. 상담을 처음부터 다시 할 때 쓴다.

@@ -50,19 +50,31 @@
 
 ### 4. 디렉터 나누기
 
-디렉터는 조율만 하고, 일은 아래 클래스가 한다. 모두 일반 C# 클래스다.
+디렉터가 만남 전체(손님, 대화, 미로, 파편, 문 질문, 조합, 열쇠, 심연, 엔딩, 다시 하기, 입력)를 혼자 맡지 않게 역할별 클래스로 나눈다. 모두 일반 C# 클래스이고, 디렉터는 이들을 만들고 연결하고 Update 순서와 다시 하기 순서만 정한다.
 
-| 새 클래스 | 맡는 것 | 디렉터에서 가져갈 것 |
-|---|---|---|
-| `ClueInventory` | 단서 목록, 제목·글·색, 쓴 단서, 조합한 구슬, 조각 크기, 조합이 필요한지 | `Clues`, `ClueTitle/Text/Color`, `IsClueConsumed`, `NeedsCombining`, `CluePortion`, `_madeKeys`, `_consumedClues` 등 |
-| `DialogueRunner` | 지금 장면, 지나온 장면, 보일 선택지, 대답 줄 넘기기, goto와 뒤로가기 | `CurrentNode`, `CurrentChoices`, `ChooseOption`, `ShowResponse`, `NextResponseLine`, `GoTo`, `GoBack` 등 |
-| `TriggerQueue` | 계기 기다리기와 한 번만 나오게 하기 | `QueueTrigger`, `ProcessTriggers`, `FireTrigger`, `_firedTriggers` |
-| `MazeMessages` | 대화 칸 글, 말풍선 시간, 조사 글 차례 | `ShowBark`, `AppendBark`, `TickBark`, `_lineQueue`, `_message` |
-| `GateSequence` | 문 질문, 결론 구슬, 문 열림 공개 | `StartGateAsk`, `StartConclusion`, `FinishConclusion`, `TickGateReveal`, `GateRevealZoom` 등 |
-| `EndingRunner` | 엔딩 줄 만들기와 넘기기 | `StartEnding`, `NextHeartLine`, `BuildEndingLines`, `HeartFinished` |
+| 클래스 | 맡는 것 |
+|---|---|
+| `EncounterState` | 모드, 미로 단계, 심연, 파편 읽기, 지금 장면 id와 지나온 장면, 대화 칸 글. 디렉터에 직렬화해 둔다 |
+| `EncounterJudge` | 상황 판단. 움직여도 되는지, 단서 칸을 열어도 되는지, 계기를 띄워도 되는지, 깜빡임 시간을 세는지 같은 판정을 여기서만 한다 |
+| `EncounterContext` | 상태, 씬 부품(미로, 시선, 깜빡임, 이동, 문 연출 등), 나눈 클래스들을 한곳에 모아 서로 찾게 한다 |
+| `ClientSession` | 지금 손님, 케이스 불러오기, 이름 숨기기, 문구의 손님 이름 채우기, 손님별 문구, 결말 목록 |
+| `EncounterMessages` | 대화 칸 글, 한마디 시간, 파편 조사 글 차례, 움직여도 되는 한마디 |
+| `DialogueRunner` | 지금 장면, 보일 선택지, 고르기, 대답 줄 넘기기, 장면 이동과 뒤로가기, 공통 선택지, 상황 글 |
+| `EncounterGuide` | 만남을 시작할 때의 안내, 먼저 하는 말, 들여다보기 시작 한마디 |
+| `MazeExplorer` | 들여다보기 시작과 끝, 미로 단계, 미로 다시 만들기, 상처 단계, 숨은 벽, 잠긴 문 막힘, 깜빡임 시간 |
+| `FragmentPickup` | 파편 줍기, 층 맞추기 퍼즐, 줍고 난 뒤 처리, 새로 나타나는 파편, 파편 요약 |
+| `MazeTriggers` | 미로 계기 차례와 장면 띄우기 |
+| `GateInquiry` | 잠긴 문의 의문 문장, 문 질문 대화, 결론 구슬, 빨간 문 구슬 |
+| `GateOpening` | 열린 문 세기, 문 열림 연출, 이야기를 꺼낼 수 있는 문, 문 앞 대화 선택지 찾기 |
+| `CombineTalk` | 조합 화면 상태, 조합 대화, 조합 안내 |
+| `KeyGate` | 열쇠 쓰기, 문 여는 장면 뒤 문 열기, 문 앞 자동 대화 |
+| `AbyssEnding` | 심연 들어가기, 가장 반짝이는 파편, 엔딩 줄 |
+| `EncounterInput` | 키 입력을 받아 위 클래스에 넘기기 |
 
-- 목표는 디렉터 800줄 이하, 나눈 클래스는 각각 500줄 이하다.
-- 상태 판정(`SteerBlocked`, `CanOpenRecap`, `MessageHoldsMaze` 등)은 디렉터의 한 부분에 모아 두고, 다른 클래스는 판정 결과만 받는다.
+- 이미 떼어 낸 작은 상태 클래스(`ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`, `ChoiceFilter`, `GateConclusion`, `KeyGateTalk`)는 위 클래스가 가진다.
+- Inspector 값과 씬 연결은 디렉터에 남기고, 나눈 클래스는 `IEncounterSetup`으로 읽는다. 씬과 프리팹을 고치지 않는다.
+- 바깥(UI, GameFlow, 에디터)은 디렉터의 속성으로 해당 클래스를 꺼내 쓴다. 이동·깜빡임·문 연출 컴포넌트는 지금처럼 `IGazeContext`만 본다.
+- 목표는 디렉터 300줄 안팎, 나눈 클래스는 각각 500줄 이하다.
 
 ### 5. UI가 필요한 것만 보게 하기
 

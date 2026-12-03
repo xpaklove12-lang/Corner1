@@ -122,7 +122,7 @@ namespace EyeMaze
 
         /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백 중에는 false</summary>
         public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
-                                       && (_state == State.Field || (DeskTalk && !_director.AtMazeEntry));
+                                       && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtMazeEntry));
 
         // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
         /// <summary>책상 방에서 대화 칸(상담 대화나 필드 글 상자)이 떠 있는지</summary>
@@ -175,7 +175,7 @@ namespace EyeMaze
                 EnterHandoffMaze();
             }
             if (_director != null) _director.SetDeskTalk(DeskTalk);
-            if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.ShowingPlayerThought, dt);
+            if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
                 // 시작 독백 중에는 다른 입력을 받지 않는다.
@@ -201,8 +201,8 @@ namespace EyeMaze
             if (kb != null)
             {
                 // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
-                bool endingLines = _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.IsReadingResponse);
-                bool readingLines = _state == State.Encounter && _director != null && _director.IsReading;
+                bool endingLines = _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse);
+                bool readingLines = _state == State.Encounter && _director != null && _director.Judge.IsReading;
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
                 interact = kb.enterKey.wasPressedThisFrame || spaceAdvance;
                 leave = kb.qKey.wasPressedThisFrame;
@@ -214,7 +214,7 @@ namespace EyeMaze
             {
                 if (_state == State.Field && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
-                if (_state == State.Encounter && _director != null && _director.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
+                if (_state == State.Encounter && _director != null && _director.Dialogue.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
@@ -285,7 +285,7 @@ namespace EyeMaze
                     if (DeskTalk)
                     {
                         // 책상 화면의 시작 대화. 거짓말 순간에는 주변이 어두워지며 얼굴로 천천히 다가가고, Space를 기다린다.
-                        bool lie = _director.AtMazeEntry && !Typewriter.AnyTyping;
+                        bool lie = _director.Dialogue.AtMazeEntry && !Typewriter.AnyTyping;
                         _deskView.UpdateLieMoment(lie, dt);
                         FollowDeskTalkCamera(dt);
                         if (lie && interact)
@@ -298,10 +298,10 @@ namespace EyeMaze
                     {
                         if (_director.CurrentMode == EyeMazeDirector.Mode.Ending && interact)
                         {
-                            if (_director.HeartFinished) FinishEnding();
-                            else _director.NextHeartLine();
+                            if (_director.Ending.HeartFinished) FinishEnding();
+                            else _director.Ending.NextHeartLine();
                         }
-                        else if (_director.IsReadingResponse && interact) _director.NextResponseLine();
+                        else if (_director.Dialogue.IsReadingResponse && interact) _director.Dialogue.NextResponseLine();
                         // 시작 대화 중 Q는 바로 나간다. 미로 스테이지에서는 자리를 뜰 수 없다.
                         else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && !_director.MazeStage && leave) LeaveTalk();
                     }
@@ -346,7 +346,7 @@ namespace EyeMaze
             _state = State.Encounter;
             _director.SetInputEnabled(true);
             _director.LoadCase(FindCase(_currentNpc));
-            _director.StartMazeNow();
+            _director.Explorer.StartMazeNow();
             PlaceCamera(EyeCamPos, _eyeCamSize);
             if (_cam != null) _cam.backgroundColor = _encounterBackground;
             _fade = 1f;
@@ -382,7 +382,7 @@ namespace EyeMaze
         /// </summary>
         private void FinishAloneTime()
         {
-            EndingDef ending = _director != null ? _director.CurrentEnding : null;
+            EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
             bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
             if (_transition.HasNextScene && endingMatches)
             {
@@ -401,8 +401,8 @@ namespace EyeMaze
         /// </summary>
         private void FinishEnding()
         {
-            ClientCase current = _director.ActiveCase;
-            EndingDef ending = _director.CurrentEnding;
+            ClientCase current = _director.Client.ActiveCase;
+            EndingDef ending = _director.Ending.CurrentEnding;
             // 엔딩 뒤 손님이 나가면 기록을 쓴 뒤 다음 씬을 부르므로 여기서 바로 부르지 않는 조건 추가
             bool leaves = _deskView != null && _guestLeavesAfterEnding;
             if (!leaves && ending != null && _transition.HasNextScene && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
@@ -532,12 +532,12 @@ namespace EyeMaze
             if (_director != null)
             {
                 _director.SetInputEnabled(true);
-                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.ExitGaze("");
+                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }
             // 이 사람의 상담 케이스를 불러온다. 이미 이 사람의 상담(이어지는 상담 포함)을 불러왔으면 진행 상황을 유지한다.
             if (_director != null && _currentNpc != null)
             {
-                ClientCase active = _director.ActiveCase;
+                ClientCase active = _director.Client.ActiveCase;
                 ClientCase c = FindCase(_currentNpc);
                 if (c != null && (active == null || active.Npc != _currentNpc)) _director.LoadCase(c);
             }
@@ -556,7 +556,7 @@ namespace EyeMaze
             bool first = _continuing || _currentNpc == null || !_currentNpc.Met;
             _continuing = false;
             if (_currentNpc != null && Application.isPlaying) _currentNpc.Met = true;
-            if (_director != null && Application.isPlaying) _director.ShowEncounterGuide(first);
+            if (_director != null && Application.isPlaying) _director.Guide.ShowEncounterGuide(first);
             _fadeTarget = 0f;
         }
 
@@ -602,7 +602,7 @@ namespace EyeMaze
             if (_director != null)
             {
                 _director.SetInputEnabled(true);
-                _director.NextResponseLine();
+                _director.Dialogue.NextResponseLine();
                 // 다음 씬으로 넘어가는 거짓말이면 어두운 화면 그대로 다음 씬을 불러온다.
                 if (_director.NextSceneRequested)
                 {
@@ -655,7 +655,7 @@ namespace EyeMaze
             if (_director != null)
             {
                 _director.SetInputEnabled(false);
-                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.ExitGaze("");
+                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }
             PlaceCamera(FieldCamTarget, _fieldCamSize);
             if (_cam != null) _cam.backgroundColor = _fieldBackground;
@@ -677,7 +677,7 @@ namespace EyeMaze
             if (_returnResolved && _currentNpc != null)
             {
                 _currentNpc.Resolved = true;
-                EndingDef ending = _director != null ? _director.CurrentEnding : null;
+                EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
                 if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
                 // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
                 if (_deskView == null) ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
@@ -711,9 +711,9 @@ namespace EyeMaze
         private void UpdateGateRevealCamera()
         {
             if (_cam == null || _director == null) return;
-            float zoom = _director.GateRevealZoom;
+            float zoom = _director.Gates.RevealZoom;
             if (zoom <= 0f && !_gateCamMoved) return;
-            Vector3 target = _director.GateRevealTarget;
+            Vector3 target = _director.Gates.RevealTarget;
             PlaceCamera(Vector3.Lerp(EyeCamPos, new Vector3(target.x, target.y, 0f), zoom), Mathf.Lerp(_eyeCamSize, _gateCloseUpSize, zoom));
             _gateCamMoved = zoom > 0f;
         }

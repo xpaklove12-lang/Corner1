@@ -54,7 +54,7 @@ namespace EyeMaze
         /// </summary>
         public void Open(MemoryFragment fragment)
         {
-            if (IsOpen || !_director.CanOpenRecap) return;
+            if (IsOpen || !_director.Judge.CanOpenRecap) return;
             _titleText.text = fragment.Title;
             _bodyText.text = fragment.Text;
             _panel.SetActive(true);
@@ -69,7 +69,7 @@ namespace EyeMaze
         /// </summary>
         public void OpenText(string title, string text)
         {
-            if (IsOpen || !_director.CanOpenRecap) return;
+            if (IsOpen || !_director.Judge.CanOpenRecap) return;
             _titleText.text = title;
             _bodyText.text = text;
             _panel.SetActive(true);

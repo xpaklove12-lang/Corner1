@@ -138,8 +138,8 @@ namespace EyeMaze
             // 다시 시작을 알아채도록 지금 횟수를 기억함
             _resetCount = _director.ResetCount;
             gameObject.SetActive(true);
-            _director.BeginCombine(flag);
-            _director.CombineFinished += OnCombineFinished;
+            _director.Combine.BeginCombine(flag);
+            _director.Combine.CombineFinished += OnCombineFinished;
             _cluePanel.SetShown(true);
             _prompt.SetActive(true);
             _keyB.gameObject.SetActive(false);
@@ -159,8 +159,8 @@ namespace EyeMaze
             _cluePanel.SetShown(false);
             _prompt.SetActive(false);
             SetupKey(_keyB, flag, from);
-            bool talk = _director.StartCombineTalk(_first, flag);
-            if (!talk) _director.ShowMessage(Strings.Get("msg.combine_no_match"));
+            bool talk = _director.Combine.StartCombineTalk(_first, flag);
+            if (!talk) _director.Messages.Show(Strings.Get("msg.combine_no_match"));
             StartCoroutine(GatherAndOrbit(talk));
         }
 
@@ -408,8 +408,8 @@ namespace EyeMaze
             if (_phase == Phase.Idle) return;
             _phase = Phase.Idle;
             StopAllCoroutines();
-            _director.CombineFinished -= OnCombineFinished;
-            _director.EndCombine();
+            _director.Combine.CombineFinished -= OnCombineFinished;
+            _director.Combine.EndCombine();
             Time.timeScale = _savedTimeScale;
             if (showPanel) _cluePanel.SetShown(true);
             gameObject.SetActive(false);

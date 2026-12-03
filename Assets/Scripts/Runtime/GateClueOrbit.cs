@@ -104,7 +104,7 @@ namespace EyeMaze
             _rect = (RectTransform)transform;
             Canvas canvas = GetComponentInParent<Canvas>();
             _canvasCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            _lastMisses = _director.GateAskMisses;
+            _lastMisses = _director.Inquiry.GateAskMisses;
             _lastResets = _director.ResetCount;
             ShowConclusion(false);
             ApplyOrbit(_radius, 0f, 0f, 0f);
@@ -125,7 +125,7 @@ namespace EyeMaze
         /// </summary>
         private void TickOrbit(float dt)
         {
-            if (_director.Conclusion.Active)
+            if (_director.Inquiry.Conclusion.Active)
             {
                 BeginConclusion();
                 return;
@@ -137,9 +137,9 @@ namespace EyeMaze
                 _missT = -1f;
                 _alpha = 0f;
                 _shown.Clear();
-                _lastMisses = _director.GateAskMisses;
+                _lastMisses = _director.Inquiry.GateAskMisses;
             }
-            IReadOnlyList<string> clues = _director.GateAskClues();
+            IReadOnlyList<string> clues = _director.Inquiry.GateAskClues();
             bool show = clues.Count > 0;
             if (show && !SameAs(clues))
             {
@@ -147,9 +147,9 @@ namespace EyeMaze
                 _shown.AddRange(clues);
             }
             // 틀린 답은 같은 순간 대화가 끝나므로 아직 보이던 구슬로 흔들림을 시작함
-            if (_director.GateAskMisses != _lastMisses)
+            if (_director.Inquiry.GateAskMisses != _lastMisses)
             {
-                _lastMisses = _director.GateAskMisses;
+                _lastMisses = _director.Inquiry.GateAskMisses;
                 if (show || _alpha > 0f) _missT = 0f;
             }
             // 흔들리는 동안에는 대화가 끝나도 사라지지 않게 붙잡아 실패가 보이게 함
@@ -186,10 +186,10 @@ namespace EyeMaze
         private void BeginConclusion()
         {
             _shown.Clear();
-            _shown.AddRange(_director.Conclusion.Clues);
+            _shown.AddRange(_director.Inquiry.Conclusion.Clues);
             _alpha = 1f;
             _missT = -1f;
-            _conclusionText = _director.Conclusion.Text;
+            _conclusionText = _director.Inquiry.Conclusion.Text;
             Color sum = Color.clear;
             foreach (string f in _shown) sum += _director.Inventory.ClueColor(f);
             _conclusionColor = _shown.Count > 0 ? sum / _shown.Count : Color.white;
@@ -205,7 +205,7 @@ namespace EyeMaze
         /// </summary>
         private void TickConclusion(float dt)
         {
-            if (!_director.Conclusion.Active)
+            if (!_director.Inquiry.Conclusion.Active)
             {
                 // 연출 중에 상담이 다시 시작되면 그대로 접는다.
                 EndConclusion();
@@ -264,10 +264,10 @@ namespace EyeMaze
                     if (_phaseT >= typeSeconds + _conclusionHoldSeconds || skip)
                     {
                         // 빨간 문은 바로 뒤 장면에서 구슬을 끼우므로 날아가기 없이 끝냄
-                        if (_director.Conclusion.ToAbyss)
+                        if (_director.Inquiry.Conclusion.ToAbyss)
                         {
                             EndConclusion();
-                            _director.FinishConclusion();
+                            _director.Inquiry.FinishConclusion();
                         }
                         else SetPhase(Phase.Fly);
                     }
@@ -284,7 +284,7 @@ namespace EyeMaze
                     if (k >= 1f || skip)
                     {
                         EndConclusion();
-                        _director.FinishConclusion();
+                        _director.Inquiry.FinishConclusion();
                     }
                     break;
                 }
@@ -310,7 +310,7 @@ namespace EyeMaze
             SetPhase(Phase.Orbit);
             _shown.Clear();
             _alpha = 0f;
-            _lastMisses = _director.GateAskMisses;
+            _lastMisses = _director.Inquiry.GateAskMisses;
             ShowConclusion(false);
             ApplyOrbit(_radius, 0f, 0f, 0f);
         }
@@ -412,7 +412,7 @@ namespace EyeMaze
         /// </summary>
         private Vector2 GateLocal()
         {
-            Vector3 screen = _worldCamera.WorldToScreenPoint(_director.Conclusion.GateWorld);
+            Vector3 screen = _worldCamera.WorldToScreenPoint(_director.Inquiry.Conclusion.GateWorld);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_rect, screen, _canvasCamera, out Vector2 local);
             return local;
         }

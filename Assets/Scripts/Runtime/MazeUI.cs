@@ -86,13 +86,13 @@ namespace EyeMaze
         // 파편 획득과 연출 정리 이벤트 구독
         void OnEnable()
         {
-            if (_director != null) _director.ClueAdded += OnClueAdded;
+            if (_director != null) _director.Inventory.ClueAdded += OnClueAdded;
             MemoryFragment.FeedbackCleared += OnFeedbackCleared;
         }
 
         void OnDisable()
         {
-            if (_director != null) _director.ClueAdded -= OnClueAdded;
+            if (_director != null) _director.Inventory.ClueAdded -= OnClueAdded;
             MemoryFragment.FeedbackCleared -= OnFeedbackCleared;
         }
 
@@ -105,15 +105,15 @@ namespace EyeMaze
             // 단서 칸이 들어가면 버튼 칸도 닫는다.
             if (!_memoryPanel.IsShown && _clueActions.IsOpen) _clueActions.Close();
             // 잠긴 문 옆에 있는 동안 그 문의 의문 문장을 화면 가운데에 띄운다.
-            string question = d.ActiveGateQuestion;
+            string question = d.Inquiry.ActiveGateQuestion;
             // 문 여는 장면이 나오는 동안에는 의문 창을 내림
-            bool showQuestion = question != null && !d.KeyTalk.Pending;
-            _gateQuestion.SetShown(showQuestion, showQuestion ? d.Personalize(question) : null);
+            bool showQuestion = question != null && !d.Keys.View.Pending;
+            _gateQuestion.SetShown(showQuestion, showQuestion ? d.Client.Personalize(question) : null);
             // 자물쇠는 그 문을 여는 열쇠의 색이다.
-            Color? lockColor = question != null ? d.ActiveGateKeyColor() : null;
+            Color? lockColor = question != null ? d.Inquiry.ActiveGateKeyColor() : null;
             if (lockColor.HasValue && _gateLock.color != lockColor.Value) _gateLock.color = lockColor.Value;
             // 줄 버튼이 있으면 머리글만 글로 쓰고 파편은 줄 버튼으로 보인다.
-            if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.CollectedSummary()));
+            if (_memoryRows.Length == 0) Set(_memories, HighlightedSummary(d.Fragments.CollectedSummary()));
             else UpdateMemoryRows(d);
         }
 
@@ -135,15 +135,15 @@ namespace EyeMaze
             // 문 여는 장면이 나오는 동안에는 단서 칸을 넣어 두고 Tab을 받지 않음
             // 심연으로 빨려 들어가는 동안에도 단서 칸을 넣어 두고 Tab을 받지 않음
             // 결론 구슬 연출 동안에도 단서 칸과 조사하기를 열지 않음
-            if (d.KeyTalk.Pending || d.IsAbyssPulling || d.Conclusion.Active)
+            if (d.Keys.View.Pending || d.Judge.AbyssPulling || d.Inquiry.Conclusion.Active)
             {
                 if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
                 return;
             }
             // 조합 화면이 열려 있는 동안에는 단서 칸을 그대로 열어 둔다.
-            if (d.IsCombining) return;
+            if (d.Combine.IsCombining) return;
             // 문이 열리는 연출 동안에는 단서 칸을 넣어 두고 Tab을 받지 않는다.
-            if (d.IsRevealingGate)
+            if (d.Gates.IsRevealing)
             {
                 _peeking = false;
                 if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
@@ -151,7 +151,7 @@ namespace EyeMaze
             }
             // 새 파편을 얻었으면 조사 글과 그 파편의 대화가 끝나 대화 칸이 내려간 뒤 목록을 잠깐 꺼내고 그 줄을 강조한다.
             // 회상 방을 없애며 회상 재생 중 조건을 지움
-            if (_peekPending && !d.IsReading && !d.ClueRevealHeld && _dialoguePanel.IsLowered)
+            if (_peekPending && !d.Judge.IsReading && !d.Judge.ClueRevealHeld && _dialoguePanel.IsLowered)
             {
                 _peekPending = false;
                 _highlightT = _highlightSeconds;
@@ -186,12 +186,12 @@ namespace EyeMaze
         /// </summary>
         private void UpdateClientFace(EyeMazeDirector d)
         {
-            ClientCase c = d.ActiveCase;
+            ClientCase c = d.Client.ActiveCase;
             Sprite face = c != null && c.Npc != null ? c.Npc.Portrait : null;
             if (_clientFace.sprite != face) _clientFace.sprite = face;
             bool show = face != null;
             if (_clientFace.enabled != show) _clientFace.enabled = show;
-            bool panel = !d.ClientFaceHidden;
+            bool panel = !d.Judge.ClientFaceHidden;
             if (_clientFacePanel.activeSelf != panel) _clientFacePanel.SetActive(panel);
         }
 
@@ -221,7 +221,7 @@ namespace EyeMaze
 
             // 머리글만 쓰고, 단서 칸에 남은 단서가 없으면 '비어 있음' 줄을 붙인다.
             // 주운 파편을 모두 쓴 뒤에도 요약 글의 파편 목록을 그대로 쓰지 않는다.
-            string summary = d.CollectedSummary();
+            string summary = d.Fragments.CollectedSummary();
             string header = summary.Substring(0, summary.IndexOf('\n'));
             Set(_memories, _rowClues.Count == 0 ? header + "\n" + Strings.Get("ui.fragments_none") : header);
 
@@ -240,7 +240,7 @@ namespace EyeMaze
                 // 글 앞의 점 대신 구슬 모양을 붙인다.
                 if (_memoryRowLabels[i].text != title) _memoryRowLabels[i].text = title;
                 bool fresh = _highlightT > 0f && flag == _highlightFlag;
-                bool picked = d.IsCombining && flag == d.CombineFirst;
+                bool picked = d.Combine.IsCombining && flag == d.Combine.CombineFirst;
                 Color color = picked ? _pickedRowColor : fresh ? highlight : _memories.color;
                 if (_memoryRowLabels[i].color != color) _memoryRowLabels[i].color = color;
                 Color keyColor = d.Inventory.ClueColor(flag);

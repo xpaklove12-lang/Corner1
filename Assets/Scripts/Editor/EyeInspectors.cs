@@ -19,9 +19,9 @@ namespace EyeMaze.EditorTools
             if (p != null)
                 EditorGUILayout.LabelField($"모드 {d.CurrentMode} · 동공 {p.Dilation * 100f:0}%", EditorStyles.miniBoldLabel);
 
-            DialogueScript.Node node = d.CurrentNode;
+            DialogueScript.Node node = d.Dialogue.CurrentNode;
             if (d.CurrentMode == EyeMazeDirector.Mode.Talk && node != null) GUILayout.Label(node.Situation, EyeEditorOps.Box);
-            if (!string.IsNullOrEmpty(d.Message)) GUILayout.Label("<i>" + d.Message + "</i>", EyeEditorOps.Box);
+            if (!string.IsNullOrEmpty(d.Messages.Text)) GUILayout.Label("<i>" + d.Messages.Text + "</i>", EyeEditorOps.Box);
 
             // 시선
             using (new EditorGUILayout.HorizontalScope())
@@ -55,19 +55,19 @@ namespace EyeMaze.EditorTools
             if (d.CurrentMode == EyeMazeDirector.Mode.Talk && node != null)
             {
                 EditorGUILayout.Space(4);
-                EditorGUILayout.LabelField($"장면 '{node.Id}'  ·  {d.Script?.Name}.csv", EditorStyles.miniLabel);
-                var choices = d.CurrentChoices();
+                EditorGUILayout.LabelField($"장면 '{node.Id}'  ·  {d.Client.Script?.Name}.csv", EditorStyles.miniLabel);
+                var choices = d.Dialogue.CurrentChoices();
                 for (int i = 0; i < choices.Count; i++)
                 {
-                    EyeMazeDirector.ChoiceView c = choices[i];
+                    DialogueRunner.ChoiceView c = choices[i];
                     int idx = i;
                     string label = c.Available ? $"{i + 1}. {c.Text}" : $"{i + 1}. ??? (플래그 {c.Missing} 필요)";
-                    if (GUILayout.Button(label)) EyeEditorOps.Run("대화 선택", () => d.ChooseOption(idx), roots);
+                    if (GUILayout.Button(label)) EyeEditorOps.Run("대화 선택", () => d.Dialogue.ChooseOption(idx), roots);
                 }
             }
             // 공통 선택지를 보이는 선택지 다음 번호로 표시
-            if (d.CanReturnToStart && GUILayout.Button($"{d.CurrentChoices().Count + 1}. {d.ReturnText}"))
-                EyeEditorOps.Run("처음 이야기로", d.ReturnToStart, roots);
+            if (d.Dialogue.CanReturnToStart && GUILayout.Button($"{d.Dialogue.CurrentChoices().Count + 1}. {d.Dialogue.ReturnText}"))
+                EyeEditorOps.Run("처음 이야기로", d.Dialogue.ReturnToStart, roots);
 
             EditorGUILayout.Space(4);
             using (new EditorGUILayout.HorizontalScope())
@@ -77,19 +77,19 @@ namespace EyeMaze.EditorTools
             }
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("반짝이는 파편에 닿기")) EyeEditorOps.Run("파편에 닿기", d.TouchCore, roots);
-                using (new EditorGUI.DisabledScope(d.CurrentMode != EyeMazeDirector.Mode.Ending || d.HeartFinished))
-                    if (GUILayout.Button("마음 다음 줄 ▶")) EyeEditorOps.Run("마음 다음 줄", d.NextHeartLine, roots);
+                if (GUILayout.Button("반짝이는 파편에 닿기")) EyeEditorOps.Run("파편에 닿기", d.Ending.TouchCore, roots);
+                using (new EditorGUI.DisabledScope(d.CurrentMode != EyeMazeDirector.Mode.Ending || d.Ending.HeartFinished))
+                    if (GUILayout.Button("마음 다음 줄 ▶")) EyeEditorOps.Run("마음 다음 줄", d.Ending.NextHeartLine, roots);
             }
-            if (d.Endings != null && d.Endings.Count > 0)
+            if (d.Client.Endings != null && d.Client.Endings.Count > 0)
             {
                 EditorGUILayout.LabelField("엔딩 바로 보기", EditorStyles.miniBoldLabel);
                 using (new EditorGUILayout.HorizontalScope())
-                    foreach (EndingDef e in d.Endings)
+                    foreach (EndingDef e in d.Client.Endings)
                     {
                         if (e == null) continue;
                         string id = e.Id;
-                        if (GUILayout.Button(id)) EyeEditorOps.Run("엔딩 보기", () => d.StartEnding(id, null), roots);
+                        if (GUILayout.Button(id)) EyeEditorOps.Run("엔딩 보기", () => d.Ending.StartEnding(id, null), roots);
                     }
             }
             EditorGUILayout.HelpBox("모든 버튼은 Ctrl+Z로 되돌릴 수 있다.", MessageType.None);

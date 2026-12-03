@@ -103,8 +103,6 @@ namespace EyeMaze
         public event Action EnteredAbyss;
         /// <summary>동공 한가운데의 가장 반짝이는 파편에 닿았을 때</summary>
         public event Action CoreTouched;
-        /// <summary>대화 칸에 띄울 안내 글이 생겼을 때. 글을 넘긴다</summary>
-        public event Action<string> MessageRaised;
         private IrisMaze Maze => _context.Maze;
         private GazeCursor Cursor => _context.Cursor;
         private bool Gazing => _context.Gazing;
