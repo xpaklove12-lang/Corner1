@@ -47,12 +47,14 @@ Shader "EyeMaze/UI Gamma Blend"
             #pragma multi_compile_local _ UNITY_UI_ALPHACLIP
             #include "UnityCG.cginc"
             #include "UnityUI.cginc"
+            #include "HologramShard.cginc"
 
             struct appdata_t
             {
                 float4 vertex : POSITION;
                 float4 color : COLOR;
                 float2 texcoord : TEXCOORD0;
+                float4 shard : TEXCOORD1;
             };
 
             struct v2f
@@ -71,10 +73,15 @@ Shader "EyeMaze/UI Gamma Blend"
             v2f vert (appdata_t v)
             {
                 v2f o;
+                float4 moved = v.vertex;
+                half shardAlpha;
+                // 홀로그램 조각 연출 중이면 조각마다 옮기고 투명도를 곱한다. 가림 영역은 움직이기 전 자리로 계산한다.
+                HoloShardMove(v.shard, moved, shardAlpha);
                 o.worldPosition = v.vertex;
-                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.vertex = UnityObjectToClipPos(moved);
                 o.texcoord = v.texcoord;
                 o.color = v.color * _Color;
+                o.color.a *= shardAlpha;
                 return o;
             }
 

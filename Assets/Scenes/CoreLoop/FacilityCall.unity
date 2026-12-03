@@ -378,8 +378,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774 \uC549\uC544
-    \uC788\uC744\uAC8C\uC694."
+  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774
+    \uC549\uC544 \uC788\uC744\uAC8C\uC694."
 --- !u!1 &246657568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1367,7 +1367,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PixelCamera
   _worldCamera: {fileID: 1413807250}
   _target: {fileID: 989149805}
-  _pixelate: 1
+  _pixelate: 0
   _height: 270
   _aspect: {x: 16, y: 9}
 --- !u!114 &523666712
@@ -5109,7 +5109,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc \uCDE8\uC18C)"
+  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc
+    \uCDE8\uC18C)"
 --- !u!114 &900001015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7347,7 +7348,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &989149805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7355,7 +7356,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 989149804}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
@@ -8760,7 +8761,7 @@ SpriteRenderer:
   m_PrefabAsset: {fileID: 0}
 --- !u!212 &1271414389 stripped
 SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 8674115719182271432, guid: 6d2e6f66b16db59449944898dd29acc6, type: 3}
+  m_CorrespondingSourceObject: {fileID: 483052017653291513, guid: 6d2e6f66b16db59449944898dd29acc6, type: 3}
   m_PrefabInstance: {fileID: 1271414385}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1272689209
@@ -9144,19 +9145,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_Pivot.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_Pivot.y
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_AnchorMin.x
@@ -9173,6 +9174,18 @@ PrefabInstance:
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2637423106583425411, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9251,15 +9264,15 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[0]
+      propertyPath: '_lightLayers.Array.data[0]'
       value: 
       objectReference: {fileID: 1839071140}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[1]
+      propertyPath: '_lightLayers.Array.data[1]'
       value: 
       objectReference: {fileID: 1839071139}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[2]
+      propertyPath: '_lightLayers.Array.data[2]'
       value: 
       objectReference: {fileID: 1839071141}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}

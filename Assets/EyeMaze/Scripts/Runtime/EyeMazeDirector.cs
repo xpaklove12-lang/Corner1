@@ -700,6 +700,10 @@ namespace EyeMaze
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
         public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _person != null ? _person.DisplayName : _activeCase != null ? _activeCase.PersonName : "";
 
+        // 홀로그램이 이름을 가릴지 읽게 이름 숨김 상태를 공개하는 프로퍼티 추가
+        /// <summary>지금 손님이 자기 이름을 말하기 전이라 대화창 이름을 숨기는 중인지</summary>
+        public bool NameHidden => _nameHidden;
+
         private List<string> EndingLines
         {
             get
@@ -727,6 +731,8 @@ namespace EyeMaze
             if (Application.isPlaying && _cursor != null) _cursor.SnapTo(_startRing, _startSector);
             // 씬에 저장된 상담은 LoadCase를 거치지 않으므로 Play 시작 때 그 상담의 시작 감정으로 맞춘다.
             if (Application.isPlaying) ResetEmotion();
+            // 씬에 저장된 상담으로 시작해도 자기소개 전 이름 숨김이 켜지게 함
+            if (Application.isPlaying && _activeCase != null) _nameHidden = _activeCase.HideNameUntilIntro;
             // 씬에 저장된 상담으로 시작해도 층 문 플래그가 들어간 미로로 새로 만든다.
             if (Application.isPlaying && _activeCase != null && _maze != null) RebuildMaze(_activeCase, true);
             // 처음부터 의심이 풀려 있는 손님은 숨은 벽을 번쩍이지 않고 바로 보인다.

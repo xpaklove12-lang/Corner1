@@ -41,45 +41,19 @@ namespace EyeMaze
             public Text Label => _label;
         }
 
-        /// <summary>큰 창을 열 때 펼쳐지는 판 한 장. 오른쪽 아래를 붙박은 채 장마다 왼쪽 위가 펼쳐진다.</summary>
-        [Serializable]
-        private class OpenPanel
+        /// <summary>작은 창이 화면에 있는 상태. 맺히고 흩어지는 동안도 화면에 있는 것으로 친다.</summary>
+        private enum SmallState
         {
-            [SerializeField] private RectTransform _rect;
-            [Tooltip("이 판이 처음 보이는 장 (1부터 센다)")]
-            [SerializeField, Min(1)] private int _firstFrame = 1;
-            [Tooltip("장마다 왼쪽 위가 다 펼친 자리에서 오른쪽 아래로 들어간 거리 (화면 px). 장 수보다 짧으면 나머지 장은 다 펼친 크기다")]
-            [SerializeField] private Vector2[] _frameInsets = new Vector2[0];
-
-            private Vector2 _fullSize;
-
-            /// <summary>
-            /// 프리팹에 놓인 크기를 다 펼친 크기로 기억한다.
-            /// _rect의 sizeDelta를 사용하며, _fullSize를 바꾼다.
-            /// </summary>
-            public void SaveFullSize()
-            {
-                _fullSize = _rect.sizeDelta;
-            }
-
-            /// <summary>
-            /// 여는 움직임의 장에 맞춰 판을 보이거나 감추고 크기를 맞춘다.
-            /// frame(1부터, 다 열렸으면 장 수보다 큰 값), _firstFrame, _frameInsets를 사용하며, _rect의 켜짐과 크기를 바꾼다.
-            /// </summary>
-            public void Apply(int frame)
-            {
-                bool shown = frame >= _firstFrame;
-                if (_rect.gameObject.activeSelf != shown) _rect.gameObject.SetActive(shown);
-                if (!shown) return;
-                Vector2 inset = frame - 1 < _frameInsets.Length ? _frameInsets[frame - 1] : Vector2.zero;
-                _rect.sizeDelta = _fullSize - inset;
-            }
+            Hidden,
+            Entering,
+            Shown,
+            Leaving,
         }
 
         // 여러 상담 칸의 글을 한 줄로 이을 때 칸 사이에 넣는 글자. 화면에는 나오지 않는다.
         private const char SLOT_BREAK = '\f';
 
-        private static readonly int BLUR_ID = Shader.PropertyToID("_Blur");
+        private static readonly int _blurId = Shader.PropertyToID("_Blur");
 
         private static int _closedFrame = -1;
 
@@ -94,7 +68,7 @@ namespace EyeMaze
         [SerializeField] private GuestProfile[] _guests = new GuestProfile[0];
 
         [Header("받침")]
-        [Tooltip("마우스로 이 그림 영역을 누르면 홀로그램을 켜고 끈다")]
+        [Tooltip("마우스로 이 그림 영역을 누르면 홀로그램을 켜고 끈다. 받침 몸체 전체를 넣는다. 작은 창이 보이거나 큰 창이 열려 있는 동안 작은 창 버튼 그림의 Raycast Padding까지 넓힌 자리와 UI 위는 빼고 친다")]
         [SerializeField] private Renderer _switchArea;
         [Tooltip("받침의 상태 불빛")]
         [SerializeField] private SpriteRenderer _baseLight;
@@ -135,15 +109,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _bigWindow;
         [Tooltip("판들을 담는 자리. 작은 창의 오른쪽 아래에 붙고, 판과 글은 이 점을 기준으로 놓인다")]
         [SerializeField] private RectTransform _bigPanel;
-        [Tooltip("열 때 펼쳐지는 판. 뒤 판, 가운데 판, 앞 판 순서로 둔다")]
-        [SerializeField] private OpenPanel[] _openPanels = new OpenPanel[0];
-        [Tooltip("여는 움직임의 장 수. 마지막 장이 지나면 얼굴과 글이 나타난다")]
-        [SerializeField, Min(1)] private int _openFrameCount = 6;
-        [Tooltip("여는 움직임 한 장이 머무는 시간 (초)")]
-        [SerializeField, Min(0.01f)] private float _openFrameSeconds = 0.06f;
-        [Tooltip("여는 움직임 첫 장에서 작은 창이 눌려 내려가는 거리 (화면 px)")]
-        [SerializeField] private Vector2 _smallPressOffset = new Vector2(0f, -4f);
-        [Tooltip("판이 다 펼쳐진 뒤 나타나는 얼굴, 글, 버튼 묶음")]
+        [Tooltip("큰 창이 조각으로 맺히는 동안 누를 수 없는 얼굴, 글, 버튼 묶음")]
         [SerializeField] private CanvasGroup[] _contentGroups = new CanvasGroup[0];
         [SerializeField] private Image _bigFace;
         [SerializeField] private Text _bigName;
@@ -182,7 +148,7 @@ namespace EyeMaze
 
         [Header("쓰기")]
         [Tooltip("키를 한 번 누를 때 써지는 글자 수 (띄어쓰기와 줄바꿈은 세지 않는다)")]
-        [SerializeField, Min(1)] private int _charsPerPress = 1;
+        [SerializeField, Min(1)] private int _charsPerPress = 2;
         [Tooltip("키를 누르고 있으면 이 시간 (초) 뒤부터 이어 써진다")]
         [SerializeField] private float _holdDelay = 0.4f;
         [Tooltip("키를 누르고 있을 때 1초에 써지는 글자 수")]
@@ -191,8 +157,10 @@ namespace EyeMaze
         [SerializeField] private float _dotSeconds = 0.35f;
 
         [Header("켜고 끄기")]
-        [Tooltip("켜고 끌 때 창이 빛 점처럼 깜빡이며 나타나고 사라지는 시간 (초)")]
-        [SerializeField] private float _switchSeconds = 0.35f;
+        [Tooltip("창이 세로로 긴 조각으로 맺히고 흩어지는 연출")]
+        [SerializeField] private HologramShards _shards;
+        [Tooltip("받침 빛이 켜지고 꺼지는 시간 (초). 켤 때는 받침 빛이 켜진 뒤 작은 창이 맺히고, 끌 때는 창이 다 흩어진 뒤 받침 빛이 꺼진다")]
+        [SerializeField] private float _switchSeconds = 0.12f;
 
         [Header("기록 안내")]
         [Tooltip("혼자 남았는데 꺼진 채로 오래 있으면 화면 아래에 뜨는 한 줄")]
@@ -200,15 +168,18 @@ namespace EyeMaze
         [Tooltip("아무것도 하지 않고 이만큼 (초) 지나면 안내가 뜬다")]
         [SerializeField] private float _needHintDelay = 5f;
 
+        [Header("상태")]
         private readonly StringBuilder _sb = new StringBuilder();
         private bool[] _guestWasPresent;
+        private ClientCase[] _guestCases;
         private HologramProfile _selected;
         private HologramProfile _aloneProfile;
         private Action _onRecordDone;
         private Material _blurMaterial;
         private float[] _appearTimes = new float[0];
         private float _onT = 1f;
-        private float _openTime;
+        private SmallState _smallState = SmallState.Shown;
+        private bool _folding;
         private Vector2 _smallRestPosition;
         private HologramProfile _layoutProfile;
         private string _layoutText;
@@ -238,16 +209,22 @@ namespace EyeMaze
         /// <summary>혼자 남은 시간에 지금 고른 사람의 기록을 쓸 수 있는지</summary>
         private bool Writable => _alone && _selected != null && _selected == _aloneProfile;
 
-        /// <summary>여는 움직임의 지금 장 (1부터)</summary>
-        private int OpenFrame => Mathf.FloorToInt(_openTime / _openFrameSeconds) + 1;
+        /// <summary>작은 창이 화면에 있는지. 맺히거나 흩어지는 중이어도 true다</summary>
+        private bool SmallVisible => _smallState != SmallState.Hidden;
 
-        /// <summary>판이 다 펼쳐져 얼굴과 글이 보이는지</summary>
-        private bool OpenDone => OpenFrame > _openFrameCount;
+        /// <summary>큰 창이 다 맺혀 얼굴, 글, 버튼을 쓸 수 있는지</summary>
+        private bool BigRevealed => !_shards.IsPlaying(HologramShards.BIG);
+
+        /// <summary>받침 빛이 켜져 있어야 하는지. 꺼도 창이 다 흩어질 때까지는 켜 둔다</summary>
+        private bool ProjectorLit => HologramRecords.On || SmallVisible || _bigWindow.activeSelf;
 
         void Awake()
         {
             _guestWasPresent = new bool[_guests.Length];
+            _guestCases = new ClientCase[_guests.Length];
+            for (int i = 0; i < _guests.Length; i++) _guestCases[i] = GameFlow.FindCase(_guests[i].Guest);
             _onT = HologramRecords.On ? 1f : 0f;
+            _smallState = HologramRecords.On ? SmallState.Shown : SmallState.Hidden;
             _smallButton.onClick.AddListener(TryOpen);
             for (int i = 0; i < _tabs.Length; i++)
             {
@@ -257,7 +234,6 @@ namespace EyeMaze
             // 재질 애셋을 바꾸지 않게 사본을 만들어 홀로그램 글에 씌운다.
             _blurMaterial = new Material(_blurTextMaterial);
             foreach (Text text in _blurTexts) text.material = _blurMaterial;
-            foreach (OpenPanel panel in _openPanels) panel.SaveFullSize();
             _smallRestPosition = _smallWindow.anchoredPosition;
             _bigWindow.SetActive(false);
             _needHint.enabled = false;
@@ -276,36 +252,48 @@ namespace EyeMaze
 
         void Update()
         {
-            float dt = Time.unscaledDeltaTime;
+            // 녹화 도구가 고정 프레임으로 찍을 때는 멈추지 않는 시간도 그 간격을 따른다.
+            float dt = Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime;
+            // 조각 연출이 끝나며 창 상태가 바뀌면 같은 프레임의 투명도에 바로 반영되도록 먼저 시간을 흘린다.
+            _shards.Tick(dt);
             TrackGuests();
             bool shown = _flow.HologramShown;
-            if (!shown && IsOpen) Close();
+            if (!shown && IsOpen) Close(false);
             if (!IsOpen) _selected = DefaultSelection();
 
             ReadToggle(shown);
-            _onT = Mathf.MoveTowards(_onT, HologramRecords.On ? 1f : 0f, dt / Mathf.Max(0.01f, _switchSeconds));
+            // 받침 빛은 켜지면 먼저 켜지고, 꺼질 때는 창이 다 흩어진 뒤에 꺼진다.
+            _onT = Mathf.MoveTowards(_onT, ProjectorLit ? 1f : 0f, dt / Mathf.Max(0.01f, _switchSeconds));
+            UpdateSmallState();
             _talkT = Mathf.MoveTowards(_talkT, _flow.DialogueBoxShown ? 1f : 0f, dt / Mathf.Max(0.01f, _talkFadeSeconds));
-            _blurMaterial.SetFloat(BLUR_ID, _talkBlur * _talkT);
-            if (_onT <= 0f && IsOpen) Close();
+            _blurMaterial.SetFloat(_blurId, _talkBlur * _talkT);
             _group.alpha = shown ? 1f - _flow.Fade : 0f;
 
             UpdateSmallWindow(shown);
             UpdateBaseLight();
             UpdateNeedHint(dt);
-            if (IsOpen) UpdateBigWindow(dt);
-            else if (shown) ReadOpenKey();
+            // 접는 동안에는 게임을 멈춰 둔 채 큰 창 입력을 읽지 않는다.
+            if (IsOpen && !_folding) UpdateBigWindow(dt);
         }
 
         void LateUpdate()
         {
+            PlaceWindows();
+        }
+
+        /// <summary>
+        /// 작은 창을 받침 위 자리에 붙이고, 큰 창이 켜져 있으면 판들을 작은 창 오른쪽 아래에 붙인다. 접는 연출 동안에도 큰 창이 보이므로 켜져 있는 동안 맞춘다.
+        /// _windowAnchor, _smallRestPosition, 작은 창 크기를 사용하며, _smallWindow와 _bigPanel의 앵커와 자리를 바꾼다.
+        /// </summary>
+        private void PlaceWindows()
+        {
             // 카메라 뷰포트 좌표를 앵커로 쓰면 도트 화면 여부와 관계없이 받침 위에 맞는다.
             Vector2 anchor = ViewportOf(_windowAnchor);
             SetAnchor(_smallWindow, anchor);
-            // 여는 움직임 첫 장에서는 작은 창이 눌려 내려간다.
-            _smallWindow.anchoredPosition = _smallRestPosition + (IsOpen && OpenFrame == 1 ? _smallPressOffset : Vector2.zero);
-            if (!IsOpen) return;
+            _smallWindow.anchoredPosition = _smallRestPosition;
+            if (!_bigWindow.activeSelf) return;
 
-            // 판들은 작은 창 오른쪽 아래에 붙은 점을 기준으로 놓이고, 판마다 그 근처를 붙박은 채 펼쳐진다.
+            // 판들은 작은 창 오른쪽 아래에 붙은 점을 기준으로 놓인다.
             SetAnchor(_bigPanel, anchor);
             _bigPanel.anchoredPosition = _smallRestPosition + new Vector2(_smallWindow.rect.width * (1f - _smallWindow.pivot.x), -_smallWindow.rect.height * _smallWindow.pivot.y);
         }
@@ -371,12 +359,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 큰 창을 열 수 있으면 연다. 보일 사람이 있고, 켜져 있고, 책상 화면에서 열 수 있는 때이고, 다른 창이 열려 있지 않아야 한다.
-        /// _selected, HologramRecords.On, _onT, 흐름 상태, 다른 창의 입력 막기를 사용하며, 열면 IsOpen, _openTime, 시간 흐름을 바꾼다.
+        /// 큰 창을 열 수 있으면 연다. 보일 사람이 있고, 켜져 있고, 작은 창이 다 맺혀 있고, 책상 화면에서 열 수 있는 때이고, 대화 칸과 다른 창이 떠 있지 않아야 한다.
+        /// 작은 창 조각이 큰 창의 같은 비율 자리로 퍼지며 흐려지고, 같은 때 큰 창 조각이 작은 창 자리에서 제자리로 퍼지며 맺힌다.
+        /// _selected, HologramRecords.On, _smallState, 흐름 상태, 다른 창의 입력 막기를 사용하며, 열면 IsOpen, _smallState, 시간 흐름을 바꾼다.
         /// </summary>
         private void TryOpen()
         {
-            if (IsOpen || _selected == null || !HologramRecords.On || _onT < 1f || !_flow.HologramCanOpen) return;
+            // 대화 칸이 떠 있는 동안 작은 창은 흐려져 있으므로 크게 펼치지 않는다.
+            if (IsOpen || _selected == null || !HologramRecords.On || !_flow.HologramCanOpen || _flow.DialogueBoxShown) return;
+            // 작은 창이 맺히는 중이거나 큰 창이 아직 접히는 중이면 열지 않는다.
+            if (_smallState != SmallState.Shown || _bigWindow.activeSelf) return;
             if (DialogueLog.BlocksInput || FragmentRecapUI.BlocksInput || SituationPopupUI.BlocksInput) return;
             IsOpen = true;
             _bigWindow.SetActive(true);
@@ -385,28 +377,132 @@ namespace EyeMaze
             _holdTimer = 0f;
             _holdCarry = 0f;
             _mouseTyping = false;
-            _openTime = 0f;
-            ApplyOpenLook();
+            SetContentClickable(false);
             ResetAppearTimes();
             _recordScroll.content.anchoredPosition = Vector2.zero;
             // 연 프레임에 프리팹에 저장된 사람 칸이 그대로 보이지 않게 바로 그린다.
             DrawBigWindow();
-            // 패드의 확인 버튼이 창 안의 버튼을 누르지 않게 고른 버튼을 비운다.
+            // 쓰기로 치는 Enter나 Space가 창 안의 버튼을 누르지 않게 고른 버튼을 비운다.
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+
+            // 큰 창 자리를 먼저 맞춰야 두 창 사이를 오가는 조각의 길이 맞다.
+            PlaceWindows();
+            _smallState = SmallState.Leaving;
+            _shards.Play(HologramShards.SMALL, HologramShards.Motion.SpreadOut, 0f, HideSmall);
+            _shards.Play(HologramShards.BIG, HologramShards.Motion.GatherIn, 0f, null);
         }
 
         /// <summary>
-        /// 큰 창을 닫고 멈춘 시간을 되돌린다. 혼자 남은 시간의 기록을 다 썼으면 기록이 끝났다고 알린다.
-        /// _savedTimeScale을 사용하며, IsOpen, _closedFrame, 시간 흐름을 바꾼다.
+        /// 큰 창을 닫는다. animate가 true면 큰 창 조각이 출입구(작은 창 왼쪽 위 모서리)로 날아 들어가 사라지고, 켜져 있으면 같은 때 작은 창이 출입구에서 나온 조각으로 다시 찬다.
+        /// 접는 동안에도 큰 창이 열린 것으로 쳐서 게임을 멈춰 두고 입력을 막으며, 다 접힌 뒤에 닫기를 마친다. false면 바로 감추고 닫기를 마친다.
+        /// animate, HologramRecords.On, _folding을 사용하며, 창마다 조각 연출, _smallState, _folding을 바꾼다.
         /// </summary>
-        private void Close()
+        private void Close(bool animate)
         {
             if (!IsOpen) return;
+            SetContentClickable(false);
+            if (animate)
+            {
+                if (_folding) return;
+                _folding = true;
+                Fold();
+                return;
+            }
+            _shards.Stop(HologramShards.BIG);
+            _shards.Stop(HologramShards.SMALL);
+            _smallState = HologramRecords.On ? SmallState.Shown : SmallState.Hidden;
+            FoldDone();
+        }
+
+        /// <summary>
+        /// 큰 창을 접는다. 큰 창 조각은 왼쪽 위부터 출입구(작은 창 왼쪽 위 모서리)로 날아 들어가고, 켜져 있으면 출입구를 지난 조각이 작은 창을 왼쪽 위부터 다시 채운다.
+        /// 펼치는 도중이면 지금 모습에서 거꾸로 돌린다. 꺼서 접을 때는 작은 창이 돌아오지 않는다.
+        /// _shards, HologramRecords.On, _smallState를 사용하며, 창마다 조각 연출과 _smallState를 바꾼다.
+        /// </summary>
+        private void Fold()
+        {
+            PlaceWindows();
+            if (!_shards.Reverse(HologramShards.BIG, FoldDone)) _shards.Play(HologramShards.BIG, HologramShards.Motion.GatherBack, 0f, FoldDone);
+            if (!HologramRecords.On) return;
+            bool wasLeaving = _smallState == SmallState.Leaving;
+            _smallState = SmallState.Entering;
+            if (wasLeaving && _shards.Reverse(HologramShards.SMALL, ShowSmall)) return;
+            _shards.Play(HologramShards.SMALL, HologramShards.Motion.SpreadBack, 0f, ShowSmall);
+        }
+
+        /// <summary>
+        /// 큰 창이 다 접히면 끄고 닫기를 마친다. 멈춘 시간을 되돌리고, 혼자 남은 시간의 기록을 다 썼으면 기록이 끝났다고 알린다.
+        /// _savedTimeScale을 사용하며, _bigWindow의 켜짐, _folding, IsOpen, _closedFrame, 시간 흐름을 바꾼다.
+        /// </summary>
+        private void FoldDone()
+        {
+            _folding = false;
+            _bigWindow.SetActive(false);
             IsOpen = false;
             _closedFrame = Time.frameCount;
-            _bigWindow.SetActive(false);
             Time.timeScale = _savedTimeScale;
             if (_alone && RecordComplete(_aloneProfile)) FinishRecord();
+        }
+
+        /// <summary>
+        /// 작은 창이 다 맺혔다고 적는다.
+        /// 입력값은 없으며, _smallState를 바꾼다.
+        /// </summary>
+        private void ShowSmall()
+        {
+            _smallState = SmallState.Shown;
+        }
+
+        /// <summary>
+        /// 작은 창이 다 사라졌다고 적는다.
+        /// 입력값은 없으며, _smallState를 바꾼다.
+        /// </summary>
+        private void HideSmall()
+        {
+            _smallState = SmallState.Hidden;
+        }
+
+        /// <summary>
+        /// 켜고 끈 상태에 맞춰 작은 창을 맺거나 흩는다. 켜면 받침 빛이 다 켜진 뒤 아래에서 올라와 맺히고, 끄면 내려가며 사라진다.
+        /// 큰 창이 떠 있는 동안에는 펼치고 접는 연출이 작은 창을 맡으므로 새로 맺지 않는다. 움직이는 중에 바뀌면 지금 모습에서 거꾸로 돈다.
+        /// HologramRecords.On, _smallState, _bigWindow, _onT, _switchSeconds를 사용하며, _smallState와 작은 창 조각 연출을 바꾼다.
+        /// </summary>
+        private void UpdateSmallState()
+        {
+            if (!HologramRecords.On)
+            {
+                if (_smallState == SmallState.Shown)
+                {
+                    _smallState = SmallState.Leaving;
+                    _shards.Play(HologramShards.SMALL, HologramShards.Motion.Sink, 0f, HideSmall);
+                }
+                else if (_smallState == SmallState.Entering)
+                {
+                    _smallState = SmallState.Leaving;
+                    if (!_shards.Reverse(HologramShards.SMALL, HideSmall)) HideSmall();
+                }
+                return;
+            }
+            if (_bigWindow.activeSelf) return;
+            if (_smallState == SmallState.Hidden)
+            {
+                _smallState = SmallState.Entering;
+                _shards.Play(HologramShards.SMALL, HologramShards.Motion.Rise, (1f - _onT) * _switchSeconds, ShowSmall);
+            }
+            else if (_smallState == SmallState.Leaving)
+            {
+                _smallState = SmallState.Entering;
+                if (!_shards.Reverse(HologramShards.SMALL, ShowSmall)) ShowSmall();
+            }
+        }
+
+        /// <summary>
+        /// 큰 창의 얼굴, 글, 버튼 묶음이 클릭을 받을지 정한다. 조각이 맺히거나 흩어지는 동안에는 받지 않는다.
+        /// clickable과 _contentGroups를 사용하며, 묶음의 blocksRaycasts를 바꾼다.
+        /// </summary>
+        private void SetContentClickable(bool clickable)
+        {
+            foreach (CanvasGroup group in _contentGroups) group.blocksRaycasts = clickable;
         }
 
         /// <summary>
@@ -423,8 +519,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 손님이 방에 막 들어왔으면 그 사람을 만난 사람으로 적는다.
-        /// _guests와 손님의 Present를 사용하며, HologramRecords의 만난 사람과 _guestWasPresent를 바꾼다.
+        /// 손님이 방에 막 들어왔으면 그 사람을 만난 사람으로 적고, 방에 있는 손님의 이름을 숨기지 않는 때가 되면 이름을 아는 것으로 적는다.
+        /// _guests와 손님의 Present, NameHiddenNow를 사용하며, HologramRecords의 만난 사람·이름을 아는 사람과 _guestWasPresent를 바꾼다.
         /// </summary>
         private void TrackGuests()
         {
@@ -432,8 +528,32 @@ namespace EyeMaze
             {
                 bool present = _guests[i].Guest.Present;
                 if (present && !_guestWasPresent[i]) HologramRecords.Meet(_guests[i].Profile);
+                if (present && !NameHiddenNow(i)) HologramRecords.KnowName(_guests[i].Profile);
                 _guestWasPresent[i] = present;
             }
+        }
+
+        /// <summary>
+        /// 손님의 이름을 대화창이 숨기는 때인지 돌려준다. 이 손님의 상담이 진행 중이면 대화창의 이름 숨김을 그대로 따르고, 아직 대화 전이면 첫 상담이 자기소개 전에 이름을 숨기는지를 따른다.
+        /// index(_guests의 자리), _guestCases, 디렉터의 지금 상담과 이름 숨김 상태를 사용하며, 숨기는 때면 true를 반환한다.
+        /// </summary>
+        private bool NameHiddenNow(int index)
+        {
+            EyeMazeDirector director = _flow.Director;
+            ClientCase active = director.ActiveCase;
+            // 이어지는 상담도 대화창과 같게 보이도록 진행 중인 상담을 먼저 본다.
+            if (active != null && active.Npc == _guests[index].Guest) return director.NameHidden;
+            ClientCase first = _guestCases[index];
+            return first != null && first.HideNameUntilIntro;
+        }
+
+        /// <summary>
+        /// 홀로그램에 보일 사람 이름을 돌려준다. 아직 이름을 모르는 사람은 대화창과 같은 ???로 보인다.
+        /// profile과 HologramRecords의 이름을 아는 사람을 사용하며, 이름 글을 반환한다.
+        /// </summary>
+        private string NameOf(HologramProfile profile)
+        {
+            return HologramRecords.NameKnown(profile) ? profile.DisplayName : Strings.UNKNOWN_SPEAKER;
         }
 
         /// <summary>
@@ -478,45 +598,32 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 켜고 끄는 입력을 읽는다. 패드 X, 받침 스위치 클릭으로 켜고 끈다. 키보드는 기록을 쓰다 글자 키에 꺼지지 않게 켜고 끄는 키를 두지 않는다.
-        /// shown, 마우스·패드 입력, _switchArea를 사용하며, HologramRecords.On을 바꾼다.
+        /// 켜고 끄는 입력을 읽는다. 받침 몸체 클릭으로만 켜고 끈다. 키보드는 기록을 쓰다 글자 키에 꺼지지 않게 켜고 끄는 키를 두지 않고, 패드 조작도 두지 않는다.
+        /// shown, 마우스 입력, _switchArea를 사용하며, HologramRecords.On을 바꾼다. 큰 창이 열려 있을 때 끄면 큰 창을 접는다.
         /// </summary>
         private void ReadToggle(bool shown)
         {
             if (!shown || OpeningMonologue.IsPlaying || DialogueLog.BlocksInput) return;
             Mouse mouse = Mouse.current;
-            Gamepad pad = Gamepad.current;
-            bool toggle = pad != null && pad.buttonWest.wasPressedThisFrame;
-            if (!toggle && mouse != null && mouse.leftButton.wasPressedThisFrame && OverSwitch(mouse)) toggle = true;
-            if (!toggle) return;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame || !OverSwitch(mouse)) return;
             HologramRecords.On = !HologramRecords.On;
             _idleTimer = 0f;
-            if (!HologramRecords.On) Close();
+            if (!HologramRecords.On) Close(true);
         }
 
         /// <summary>
-        /// 큰 창을 여는 패드 버튼을 읽는다. 패드 Y로 연다. 키보드는 다른 키를 치다 창이 열리지 않게 여는 키를 두지 않는다.
-        /// 패드 입력을 사용하며, 누르면 TryOpen을 부른다.
-        /// </summary>
-        private void ReadOpenKey()
-        {
-            Gamepad pad = Gamepad.current;
-            if (pad != null && pad.buttonNorth.wasPressedThisFrame) TryOpen();
-        }
-
-        /// <summary>
-        /// 작은 창에 고른 사람의 얼굴, 이름, 새 기록 표시를 보이고, 켜고 끌 때 빛 점처럼 깜빡이며 나타나고 사라지게 한다.
-        /// 큰 창이 열려 있으면 감추고, 대화 칸이 떠 있으면 반투명하게 한다.
-        /// shown, _selected, _onT, TalkAlpha, 혼자 남은 시간 상태를 사용하며, 작은 창의 그림, 글, 투명도, 눌림을 바꾼다.
+        /// 작은 창에 고른 사람의 얼굴, 이름, 새 기록 표시를 보인다. 나타나고 사라지는 모습은 조각 연출이 맡고, 화면에 없으면 감춘다.
+        /// 대화 칸이 떠 있으면 반투명하게 하고 클릭을 받지 않는다.
+        /// shown, _selected, _smallState, TalkAlpha, 대화 칸 상태, 혼자 남은 시간 상태를 사용하며, 작은 창의 그림, 글, 투명도, 눌림을 바꾼다.
         /// </summary>
         private void UpdateSmallWindow(bool shown)
         {
-            // 큰 창이 열리면 첫 장에서만 눌린 작은 창이 보이고, 그 뒤로는 판이 펼쳐지므로 감춘다.
-            _smallGroup.alpha = IsOpen && OpenFrame > 1 ? 0f : SwitchAlpha(_onT) * TalkAlpha;
-            _smallGroup.blocksRaycasts = shown && _onT >= 1f && !IsOpen;
+            _smallGroup.alpha = SmallVisible ? TalkAlpha : 0f;
+            // 대화 중에는 눌린 모양도 보이지 않게 클릭을 받지 않는다. 다 맺히기 전과 큰 창이 떠 있는 동안에도 받지 않는다.
+            _smallGroup.blocksRaycasts = shown && _smallState == SmallState.Shown && !_bigWindow.activeSelf && !_flow.DialogueBoxShown;
             _smallFace.sprite = _selected != null ? _selected.SmallPhoto : null;
             _smallFace.enabled = _smallFace.sprite != null;
-            _smallName.text = _selected != null ? _selected.DisplayName : "";
+            _smallName.text = _selected != null ? NameOf(_selected) : "";
             bool newRecord = _alone && !RecordComplete(_aloneProfile);
             _smallNewMark.text = Strings.Get("holo.new_record");
             _smallNewMark.enabled = newRecord && Mathf.Repeat(Time.unscaledTime, _newMarkBlinkSeconds) < _newMarkBlinkSeconds * 0.6f;
@@ -524,13 +631,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 받침 불빛을 켜짐 상태에 맞춘다. 혼자 남아 쓸 기록이 있는데 꺼져 있으면 깜빡인다.
-        /// 판 빛, 판 반사, 책상 빛은 켜고 끌 때 함께 나타나고 사라지며, 대화 칸이 떠 있으면 반투명해진다.
-        /// HologramRecords.On, 혼자 남은 시간 상태, _lightBlinkSeconds, _onT, TalkAlpha를 사용하며, _baseLight와 _lightLayers의 색을 바꾼다.
+        /// 판 빛, 판 반사, 책상 빛은 켤 때 창보다 먼저 나타나고 끌 때 창이 다 흩어진 뒤 사라지며, 대화 칸이 떠 있으면 반투명해진다.
+        /// ProjectorLit, 혼자 남은 시간 상태, _lightBlinkSeconds, _onT, TalkAlpha를 사용하며, _baseLight와 _lightLayers의 색을 바꾼다.
         /// </summary>
         private void UpdateBaseLight()
         {
             bool waiting = _alone && !HologramRecords.On;
-            bool lit = HologramRecords.On || (waiting && Mathf.Repeat(Time.unscaledTime, _lightBlinkSeconds) < _lightBlinkSeconds * 0.5f);
+            // 끌 때 창이 다 흩어질 때까지 받침 불빛도 켜 둔다.
+            bool lit = ProjectorLit || (waiting && Mathf.Repeat(Time.unscaledTime, _lightBlinkSeconds) < _lightBlinkSeconds * 0.5f);
             _baseLight.color = lit ? _lightOnColor : _lightOffColor;
             float layerAlpha = SwitchAlpha(_onT) * TalkAlpha;
             foreach (SpriteRenderer layer in _lightLayers)
@@ -563,38 +671,37 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 열린 큰 창을 한 프레임 진행한다. 창을 늘리고, 닫기와 사람 고르기 입력을 읽고, 다 늘어났고 쓸 수 있으면 쓰기 입력을 읽고, 창의 글을 갱신한다.
-        /// dt, 입력을 사용하며, _openTime, 고른 사람, 쓴 글자 수, 창의 글과 그림을 바꾼다. 다 써도 플레이어가 닫을 때까지 창을 그대로 둔다.
+        /// 열린 큰 창을 한 프레임 진행한다. 닫기와 사람 고르기 입력을 읽고, 다 맺혔고 쓸 수 있으면 쓰기 입력을 읽고, 창의 글을 갱신한다.
+        /// dt, 입력, 큰 창 조각 연출 상태를 사용하며, 고른 사람, 쓴 글자 수, 창의 글과 그림, 묶음의 클릭 받기를 바꾼다. 다 써도 플레이어가 닫을 때까지 창을 그대로 둔다.
         /// </summary>
         private void UpdateBigWindow(float dt)
         {
             Keyboard kb = Keyboard.current;
-            Gamepad pad = Gamepad.current;
-            // 닫기는 Esc, 패드 B, 닫기 버튼으로만 한다.
-            bool close = (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame);
-            if (close)
+            // 닫기는 Esc로만 한다.
+            if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
-                Close();
+                Close(true);
                 return;
             }
+            // 조각이 맺히는 동안에는 마우스처럼 방향키로도 사람을 바꾸지 않는다.
+            bool revealed = BigRevealed;
             int step = 0;
-            if ((kb != null && kb.leftArrowKey.wasPressedThisFrame) || (pad != null && pad.leftShoulder.wasPressedThisFrame)) step = -1;
-            if ((kb != null && kb.rightArrowKey.wasPressedThisFrame) || (pad != null && pad.rightShoulder.wasPressedThisFrame)) step = 1;
-            if (step != 0) StepSelection(step);
+            if (kb != null && kb.leftArrowKey.wasPressedThisFrame) step = -1;
+            if (kb != null && kb.rightArrowKey.wasPressedThisFrame) step = 1;
+            if (step != 0 && revealed) StepSelection(step);
 
-            _openTime += dt;
-            ApplyOpenLook();
+            SetContentClickable(revealed);
             bool writing = Writable && !RecordComplete(_selected);
-            if (OpenDone && writing) ReadTyping(dt, kb, pad);
+            if (revealed && writing) ReadTyping(dt, kb);
             DrawBigWindow();
-            UpdateRecordScroll(kb, OpenDone && !writing);
+            UpdateRecordScroll(kb, revealed && !writing);
         }
 
         /// <summary>
-        /// 쓰기 입력을 읽는다. 새로 누른 키, 버튼이 아닌 곳의 클릭, 패드 A는 한 번에 정한 글자 수를 쓰고, 누르고 있으면 천천히 이어 쓴다.
-        /// dt, kb, pad, 마우스, _charsPerPress, _holdDelay, _holdCharsPerSecond를 사용하며, 쓴 글자 수와 누름 시간을 바꾼다.
+        /// 쓰기 입력을 읽는다. 새로 누른 키와 버튼이 아닌 곳의 클릭은 한 번에 정한 글자 수를 쓰고, 누르고 있으면 천천히 이어 쓴다.
+        /// dt, kb, 마우스, _charsPerPress, _holdDelay, _holdCharsPerSecond를 사용하며, 쓴 글자 수와 누름 시간을 바꾼다.
         /// </summary>
-        private void ReadTyping(float dt, Keyboard kb, Gamepad pad)
+        private void ReadTyping(float dt, Keyboard kb)
         {
             Mouse mouse = Mouse.current;
             bool press = false;
@@ -607,13 +714,12 @@ namespace EyeMaze
                     break;
                 }
             }
-            // 받침 스위치를 누른 클릭은 켜고 끄기로, 넘치는 기록 판 위의 클릭은 끌어 내리기로 쓰므로 쓰기로 치지 않는다.
+            // 받침을 누른 클릭은 켜고 끄기로, 넘치는 기록 판 위의 클릭은 끌어 내리기로 쓰므로 쓰기로 치지 않는다.
             if (mouse != null && mouse.leftButton.wasPressedThisFrame && !PointerOnButton(mouse) && !OverSwitch(mouse) && !OverScrollingRecord(mouse))
             {
                 press = true;
                 _mouseTyping = true;
             }
-            if (pad != null && pad.buttonSouth.wasPressedThisFrame) press = true;
             if (press)
             {
                 Type(_charsPerPress);
@@ -633,7 +739,7 @@ namespace EyeMaze
                 }
             }
             if (mouse == null || !mouse.leftButton.isPressed) _mouseTyping = false;
-            holding |= _mouseTyping || (pad != null && pad.buttonSouth.isPressed);
+            holding |= _mouseTyping;
             if (!holding)
             {
                 _holdTimer = 0f;
@@ -750,7 +856,7 @@ namespace EyeMaze
         {
             _bigFace.sprite = _selected != null ? _selected.Photo : null;
             _bigFace.enabled = _bigFace.sprite != null;
-            _bigName.text = _selected != null ? _selected.DisplayName : "";
+            _bigName.text = _selected != null ? NameOf(_selected) : "";
             DrawInfo();
             DrawRecord();
             _bigHint.text = Strings.Get(Writable ? "holo.write_hint" : "holo.view_hint");
@@ -762,7 +868,7 @@ namespace EyeMaze
                 bool on = met.Count > 1 && i < met.Count;
                 if (_tabs[i].Button.gameObject.activeSelf != on) _tabs[i].Button.gameObject.SetActive(on);
                 if (!on) continue;
-                _tabs[i].Label.text = met[i].DisplayName;
+                _tabs[i].Label.text = NameOf(met[i]);
                 _tabs[i].Frame.color = met[i] == _selected ? _tabSelectedColor : _tabColor;
             }
         }
@@ -975,7 +1081,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 켜고 끄는 중의 창 투명도를 구한다. 다 켜지거나 꺼진 때는 그대로이고, 그 사이에는 빛 점처럼 깜빡인다.
+        /// 켜고 끄는 중의 받침 빛 투명도를 구한다. 다 켜지거나 꺼진 때는 그대로이고, 그 사이에는 빛 점처럼 깜빡인다.
         /// t(0 꺼짐 ~ 1 켜짐)를 사용하며, 투명도를 반환한다.
         /// </summary>
         private static float SwitchAlpha(float t)
@@ -986,27 +1092,48 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 여는 움직임의 장에 맞춰 판을 펼친다. 판이 다 펼쳐진 뒤에 얼굴과 글, 버튼이 나타난다.
-        /// _openTime, _openPanels, _contentGroups를 사용하며, 판의 켜짐과 크기, 묶음의 투명도와 눌림을 바꾼다.
-        /// </summary>
-        private void ApplyOpenLook()
-        {
-            int frame = OpenDone ? int.MaxValue : OpenFrame;
-            foreach (OpenPanel panel in _openPanels) panel.Apply(frame);
-            foreach (CanvasGroup group in _contentGroups)
-            {
-                group.alpha = OpenDone ? 1f : 0f;
-                group.blocksRaycasts = OpenDone;
-            }
-        }
-
-        /// <summary>
-        /// 마우스가 받침 스위치 그림 영역 안에 있는지 확인한다.
-        /// mouse와 _switchArea를 사용하며, 안이면 true를 반환한다.
+        /// 마우스 클릭이 켜고 끄기로 칠 받침 위에 있는지 확인한다. 받침 몸체 전체를 치되, 작은 창 판정 자리와 대화 칸 같은 UI 위는 뺀다.
+        /// mouse, _switchArea, 작은 창 판정 자리, EventSystem을 사용하며, 켜고 끄기로 치면 true를 반환한다.
         /// </summary>
         private bool OverSwitch(Mouse mouse)
         {
+            Vector2 screen = mouse.position.ReadValue();
+            // 작은 창을 누르려다 조금 아래 받침 윗판을 눌러 꺼지지 않게 작은 창 판정을 먼저 본다.
+            if (OverSmallWindow(screen) || PointerOnUI(screen)) return false;
             return _switchArea.bounds.Contains(MouseWorld(mouse));
+        }
+
+        /// <summary>
+        /// 화면 위치가 작은 창 판정 자리 안인지 확인한다. 판정 자리는 작은 창 버튼이 붙은 바탕 그림 칸을 그 그림의 Raycast Padding만큼 넓힌 것이다.
+        /// 조각으로 맺히거나 대화 칸 때문에 눌리지 않는 동안에도 작은 창이 보이면 같은 자리를 쓴다.
+        /// 큰 창이 열려 있을 때도 같은 자리를 쓴다. 큰 창 아래 끝이 작은 창 아래 끝과 같아서, 기록을 쓰려고 누르다 큰 창 바로 아래 받침을 눌러도 꺼지지 않는다.
+        /// screen, _smallState, _bigWindow, _smallButton을 사용하며, 안이면 true를 반환한다.
+        /// </summary>
+        private bool OverSmallWindow(Vector2 screen)
+        {
+            if (!SmallVisible && !_bigWindow.activeSelf) return false;
+            // 버튼 색을 바꾸는 대상 그림은 광학 판이라 클릭 여유가 없다. 클릭을 받는 바탕 그림의 칸과 여유를 본다.
+            Graphic target = _smallButton.GetComponent<Graphic>();
+            Canvas canvas = target.canvas.rootCanvas;
+            Camera eventCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            return RectTransformUtility.RectangleContainsScreenPoint(target.rectTransform, screen, eventCamera, target.raycastPadding);
+        }
+
+        /// <summary>
+        /// 화면 위치에 클릭을 받는 UI(대화 칸, 창 안 그림 등)가 있는지 확인한다. UI 위의 클릭은 받침 켜고 끄기로 치지 않는다.
+        /// 큰 창이 열려 있을 때 화면 전체를 덮는 큰 창의 투명 판은 UI로 치지 않는다. 그 판까지 치면 큰 창을 연 채 받침으로 끌 수 없다.
+        /// screen, EventSystem, _bigWindow를 사용하며, UI가 있으면 true를 반환한다.
+        /// </summary>
+        private bool PointerOnUI(Vector2 screen)
+        {
+            EventSystem system = EventSystem.current;
+            if (system == null) return false;
+            var data = new PointerEventData(system) { position = screen };
+            var hits = new List<RaycastResult>();
+            system.RaycastAll(data, hits);
+            foreach (RaycastResult hit in hits)
+                if (hit.gameObject != _bigWindow) return true;
+            return false;
         }
 
         /// <summary>

@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: HologramOpticsSmall
+  m_Shader: {fileID: 4800000, guid: 483b01b591f250149a64ed82c7c788a7, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _GlassBefore:
+        m_Texture: {fileID: 2800000, guid: 3aa12aa1e92054c479b5f42987cbd53a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlassBevel:
+        m_Texture: {fileID: 2800000, guid: 3310b7c9fd2f423409f19d2b939cb2a0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlassGuard:
+        m_Texture: {fileID: 2800000, guid: 4ca3165e520ed794dac2278846632151, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlassLip:
+        m_Texture: {fileID: 2800000, guid: 3d91b9276b4fe9148a4216b028200683, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GlassMap:
+        m_Texture: {fileID: 2800000, guid: 59e9e8751764e0b46bea3339f3fafe41, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrainTile:
+        m_Texture: {fileID: 2800000, guid: bee6e7f3174845e46a61aaae0fe99cb0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GrayBase:
+        m_Texture: {fileID: 2800000, guid: aa58377b0bc7e1d46b172503a5eae94e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GraySlope:
+        m_Texture: {fileID: 2800000, guid: 3e87d8ecb24518b4ab81f520891d1b26, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _GridTile:
+        m_Texture: {fileID: 2800000, guid: ff87ed54b7f1d114c8b0ceed6317b1f5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ScanTile:
+        m_Texture: {fileID: 2800000, guid: 6410a6bf8f81d164b9d45c0354b2ef05, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SummaryBefore:
+        m_Texture: {fileID: 2800000, guid: fbb152dc16dac4a438c1e96cbc4bdd87, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SummaryBevel:
+        m_Texture: {fileID: 2800000, guid: 565d006e3a82b9147a0180ac6c96a396, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SummaryLip:
+        m_Texture: {fileID: 2800000, guid: 8d8125ba105809f47a0922f94fe3423b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SummaryMap:
+        m_Texture: {fileID: 2800000, guid: 2ce6778517c6b314aa72d7965c6a5fea, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SurfaceGuard:
+        m_Texture: {fileID: 2800000, guid: 6845d13638bc69b42a9cab9579accd1c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

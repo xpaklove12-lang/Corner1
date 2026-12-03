@@ -5328,8 +5328,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774 \uC549\uC544
-    \uC788\uC744\uAC8C\uC694."
+  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774
+    \uC549\uC544 \uC788\uC744\uAC8C\uC694."
 --- !u!1 &244456244
 GameObject:
   m_ObjectHideFlags: 0
@@ -11750,7 +11750,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PixelCamera
   _worldCamera: {fileID: 1413807250}
   _target: {fileID: 989149805}
-  _pixelate: 1
+  _pixelate: 0
   _height: 270
   _aspect: {x: 16, y: 9}
 --- !u!114 &523666712
@@ -11909,7 +11909,6 @@ MonoBehaviour:
   _gateRevealReturnSeconds: 0.7
   _endings:
   - _id: truth
-    _title: "\uC5D4\uB529 \xB7 47\uCD08"
     _situation: "\uC740\uC7AC\uC758 \uB9C8\uC74C\uC774 \uB4E4\uB9B0\uB2E4."
     _lines:
     - "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.
@@ -11925,15 +11924,15 @@ MonoBehaviour:
       \uB0B4 \uCABD\uC73C\uB85C \uCC9C\uCC9C\uD788 \uBC00\uC5C8\uB2E4."
     - "\"\u2026\uAC19\uC774 \uB4E4\uC5B4 \uC904\uB798\uC694?\" \uC11D \uB2EC \uB9CC\uC758
       \uCCAB\uB9C8\uB514\uC600\uB2E4."
-    - "\u2014 \uC740\uC7AC\uC57C, \uC544\uBE60 \uC654\uC5B4. \uB9E8 \uB4A4\uC5D0 \uC549\uC544
-      \uC788\uC744\uAC8C. \uB5A8\uC9C0 \uB9C8. \uD2C0\uB824\uB3C4 \uB3FC. \u2014"
+    - "\u2014 \uC740\uC7AC\uC57C, \uC544\uBE60 \uC654\uC5B4. \uB9E8 \uB4A4\uC5D0
+      \uC549\uC544 \uC788\uC744\uAC8C. \uB5A8\uC9C0 \uB9C8. \uD2C0\uB824\uB3C4 \uB3FC.
+      \u2014"
     - "\uC740\uC7AC\uB294 \uC624\uB798 \uC6B8\uC5C8\uB2E4. \uADF8\uB9AC\uACE0 \uADF8\uB0A0
       \uCC98\uC74C\uC73C\uB85C, \uD53C\uC544\uB178 \uB69C\uAED1\uC744 \uC5F4\uC5C8\uB2E4."
     _afterLine: "\"\u2026\uB2E4\uC74C \uC8FC\uC5D0\uB3C4 \uC62C\uAC8C\uC694. \uADF8
       \uACE1, \uC544\uBE60\uD55C\uD14C \uB05D\uAE4C\uC9C0 \uB4E4\uB824\uC8FC\uACE0
       \uC2F6\uC5B4\uC694.\""
   - _id: half
-    _title: "\uC5D4\uB529 \xB7 \uBC18\uCABD\uC9DC\uB9AC \uC9C4\uC2EC"
     _situation: "\uB9C8\uC74C\uC758 \uC18C\uB9AC\uAC00 \uBA40\uB2E4."
     _lines:
     - "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.
@@ -11949,7 +11948,6 @@ MonoBehaviour:
     _afterLine: "\"\uAD1C\uCC2E\uC544\uC694. \uC815\uB9D0 \uAD1C\uCC2E\uC544\uC694.\"
       (\uAD1C\uCC2E\uC544 \uBCF4\uC774\uC9C0 \uC54A\uB294\uB2E4.)"
   - _id: leave
-    _title: "\uC5D4\uB529 \xB7 \uB2EB\uD78C \uB69C\uAED1"
     _situation: "\uC740\uC7AC\uAC00 \uC790\uB9AC\uC5D0\uC11C \uC77C\uC5B4\uB0AC\uB2E4."
     _lines:
     - "\uC740\uC7AC\uAC00 \uC790\uB9AC\uC5D0\uC11C \uC77C\uC5B4\uB0AC\uB2E4."
@@ -11959,7 +11957,6 @@ MonoBehaviour:
       \uC624\uC9C0 \uC54A\uC558\uB2E4."
     _afterLine: "\uBE48 \uC758\uC790\uB2E4. \uCC3D\uBC16 \uD48D\uACBD\uB9CC \uADF8\uB300\uB85C\uB2E4."
   - _id: delete
-    _title: "\uC5D4\uB529 \xB7 \uC0AD\uC81C"
     _situation: "\uC740\uC7AC\uC758 \uB208\uC774 \uCC28\uAC11\uAC8C \uC2DD\uC5C8\uB2E4."
     _lines:
     - "\"\u2026\uB2F9\uC2E0\uC774 \uBB58 \uC54C\uC544\uC694.\" \uC11D \uB2EC \uB9CC\uC758
@@ -21871,7 +21868,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc \uCDE8\uC18C)"
+  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc
+    \uCDE8\uC18C)"
 --- !u!114 &900001015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24166,7 +24164,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 989149804}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
@@ -24413,6 +24411,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
   _personName: "\uB098\uB514\uC544"
+  _hideNameUntilIntro: 0
   _pronoun: "\uADF8\uB140"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: a775b674d9e64371ba16db9258faf5eb, type: 3}
@@ -24473,7 +24472,6 @@ MonoBehaviour:
   _entryLine: 
   _endings:
   - _id: truth
-    _title: "\uC5D4\uB529 \xB7 47\uCD08"
     _situation: "\uC740\uC7AC\uC758 \uB9C8\uC74C\uC774 \uB4E4\uB9B0\uB2E4."
     _lines:
     - "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.
@@ -24489,15 +24487,15 @@ MonoBehaviour:
       \uB0B4 \uCABD\uC73C\uB85C \uCC9C\uCC9C\uD788 \uBC00\uC5C8\uB2E4."
     - "\"\u2026\uAC19\uC774 \uB4E4\uC5B4 \uC904\uB798\uC694?\" \uC11D \uB2EC \uB9CC\uC758
       \uCCAB\uB9C8\uB514\uC600\uB2E4."
-    - "\u2014 \uC740\uC7AC\uC57C, \uC544\uBE60 \uC654\uC5B4. \uB9E8 \uB4A4\uC5D0 \uC549\uC544
-      \uC788\uC744\uAC8C. \uB5A8\uC9C0 \uB9C8. \uD2C0\uB824\uB3C4 \uB3FC. \u2014"
+    - "\u2014 \uC740\uC7AC\uC57C, \uC544\uBE60 \uC654\uC5B4. \uB9E8 \uB4A4\uC5D0
+      \uC549\uC544 \uC788\uC744\uAC8C. \uB5A8\uC9C0 \uB9C8. \uD2C0\uB824\uB3C4 \uB3FC.
+      \u2014"
     - "\uC740\uC7AC\uB294 \uC624\uB798 \uC6B8\uC5C8\uB2E4. \uADF8\uB9AC\uACE0 \uADF8\uB0A0
       \uCC98\uC74C\uC73C\uB85C, \uD53C\uC544\uB178 \uB69C\uAED1\uC744 \uC5F4\uC5C8\uB2E4."
     _afterLine: "\"\u2026\uB2E4\uC74C \uC8FC\uC5D0\uB3C4 \uC62C\uAC8C\uC694. \uADF8
       \uACE1, \uC544\uBE60\uD55C\uD14C \uB05D\uAE4C\uC9C0 \uB4E4\uB824\uC8FC\uACE0
       \uC2F6\uC5B4\uC694.\""
   - _id: half
-    _title: "\uC5D4\uB529 \xB7 \uBC18\uCABD\uC9DC\uB9AC \uC9C4\uC2EC"
     _situation: "\uB9C8\uC74C\uC758 \uC18C\uB9AC\uAC00 \uBA40\uB2E4."
     _lines:
     - "\uADF8\uB140\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.
@@ -24513,7 +24511,6 @@ MonoBehaviour:
     _afterLine: "\"\uAD1C\uCC2E\uC544\uC694. \uC815\uB9D0 \uAD1C\uCC2E\uC544\uC694.\"
       (\uAD1C\uCC2E\uC544 \uBCF4\uC774\uC9C0 \uC54A\uB294\uB2E4.)"
   - _id: leave
-    _title: "\uC5D4\uB529 \xB7 \uB2EB\uD78C \uB69C\uAED1"
     _situation: "\uC740\uC7AC\uAC00 \uC790\uB9AC\uC5D0\uC11C \uC77C\uC5B4\uB0AC\uB2E4."
     _lines:
     - "\uC740\uC7AC\uAC00 \uC790\uB9AC\uC5D0\uC11C \uC77C\uC5B4\uB0AC\uB2E4."
@@ -24523,7 +24520,6 @@ MonoBehaviour:
       \uC624\uC9C0 \uC54A\uC558\uB2E4."
     _afterLine: "\uBE48 \uC758\uC790\uB2E4. \uCC3D\uBC16 \uD48D\uACBD\uB9CC \uADF8\uB300\uB85C\uB2E4."
   - _id: delete
-    _title: "\uC5D4\uB529 \xB7 \uC0AD\uC81C"
     _situation: "\uC740\uC7AC\uC758 \uB208\uC774 \uCC28\uAC11\uAC8C \uC2DD\uC5C8\uB2E4."
     _lines:
     - "\"\u2026\uB2F9\uC2E0\uC774 \uBB58 \uC54C\uC544\uC694.\" \uC11D \uB2EC \uB9CC\uC758
@@ -24967,9 +24963,9 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "1. \uADF8\uB54C\uC758 \uD3ED\uBC1C \uC774\uC57C\uAE30\uB97C \uD558\uC2E4
-    \uB54C\uB9C8\uB2E4 \uBAA9\uC18C\uB9AC\uC5D0 \uD798\uC774 \uC870\uAE08 \uB4E4\uC5B4\uAC00\uB294
-    \uAC83 \uAC19\uC544\uC694. \uD639\uC2DC \uC54C\uACE0 \uACC4\uC168\uC5B4\uC694?"
+  m_Text: "1. \uC544\uAE4C \uD314 \uC774\uC57C\uAE30\uB97C \uD558\uC2E4 \uB54C, \uBAA9\uC18C\uB9AC\uC5D0
+    \uD798\uC774 \uC870\uAE08 \uB4E4\uC5B4\uAC00\uB294 \uAC83 \uAC19\uC558\uC5B4\uC694.
+    \uD639\uC2DC \uC54C\uACE0 \uACC4\uC168\uC5B4\uC694?"
 --- !u!222 &1021435106
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -26664,9 +26660,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.104306, y: -0.16915731, z: -0}
+  - {x: 0.11358023, y: 0.075746626, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.104306, y: 0.16915731, z: 0}
+  - {x: -0.11358023, y: -0.075746626, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -28868,6 +28864,11 @@ MonoBehaviour:
   _sector: 9
   _closeAtStage: -1
   _line: {fileID: 1193364983}
+--- !u!212 &1204039150 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 483052017653291513, guid: 6d2e6f66b16db59449944898dd29acc6, type: 3}
+  m_PrefabInstance: {fileID: 5170523890508391049}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1209749109
 GameObject:
   m_ObjectHideFlags: 0
@@ -32324,7 +32325,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "\uB9C8\uC6B0\uC2A4  \uB458\uB7EC\uBCF4\uAE30   \xB7   \uD074\uB9AD / Space
+  m_Text: "\uB9C8\uC6B0\uC2A4  \uB458\uB7EC\uBCF4\uAE30   \xB7   \uD074\uB9AD / Space 
     \uACE0\uB974\uAE30"
 --- !u!222 &1361049010
 CanvasRenderer:
@@ -36790,7 +36791,7 @@ LineRenderer:
   - {x: 0, y: 0.001, z: 0}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 0.46037477
+    widthMultiplier: 0.3520368
     widthCurve:
       serializedVersion: 2
       m_Curve:
@@ -36817,8 +36818,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4627451}
-      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.4627451}
+      key0: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.2509804}
+      key1: {r: 0.54901963, g: 0.9490196, b: 1, a: 0.2509804}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -44003,9 +44004,9 @@ LineRenderer:
   m_SortingOrder: 11
   m_MaskInteraction: 0
   m_Positions:
-  - {x: 0.11844542, y: 0.072956905, z: -0}
+  - {x: -0.053139396, y: 0.079428166, z: -0}
   - {x: 0, y: 0, z: 0}
-  - {x: -0.11844542, y: -0.072956905, z: 0}
+  - {x: 0.053139396, y: -0.079428166, z: 0}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.035
@@ -48530,6 +48531,7 @@ MonoBehaviour:
   _thoughtFadeSeconds: 0.2
   _talkCamOffset: {x: 0, y: -0.5}
   _talkCamSize: 4.5
+  _talkCamFollowSpeed: 6
   _vignette: {fileID: 7700000252}
   _slowDarkness: 0.85
   _slowDarkenSeconds: 1.5
@@ -48985,11 +48987,6 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 1387586769341494233, guid: 6d2e6f66b16db59449944898dd29acc6, type: 3}
   m_PrefabInstance: {fileID: 5170523890508391049}
   m_PrefabAsset: {fileID: 0}
---- !u!212 &5170523890508391053 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 8674115719182271432, guid: 6d2e6f66b16db59449944898dd29acc6, type: 3}
-  m_PrefabInstance: {fileID: 5170523890508391049}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7532288689120461654
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -49105,7 +49102,7 @@ PrefabInstance:
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: _switchArea
       value: 
-      objectReference: {fileID: 5170523890508391053}
+      objectReference: {fileID: 1204039150}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
       propertyPath: _worldCamera
       value: 
@@ -49119,15 +49116,15 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[0]
+      propertyPath: '_lightLayers.Array.data[0]'
       value: 
       objectReference: {fileID: 1932179632}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[1]
+      propertyPath: '_lightLayers.Array.data[1]'
       value: 
       objectReference: {fileID: 1932179631}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[2]
+      propertyPath: '_lightLayers.Array.data[2]'
       value: 
       objectReference: {fileID: 1932179633}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
