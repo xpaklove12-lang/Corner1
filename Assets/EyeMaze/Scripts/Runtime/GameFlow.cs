@@ -38,6 +38,11 @@ namespace EyeMaze
         [Header("시작")]
         [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
         [SerializeField] private FieldNPC _startEncounterNpc;
+        // 시작 독백이 끝나면 상대가 저절로 들어오는 설정 추가
+        [Tooltip("시작 독백이 끝나면 방에 들어오는 사람. 비우면 아무도 들어오지 않는다")]
+        [SerializeField] private FieldNPC _arrivesAfterMonologue;
+        [Tooltip("시작 독백이 끝나고 그 사람이 들어오기까지 쉬는 시간(초)")]
+        [SerializeField, Min(0f)] private float _arriveDelaySeconds = 0.8f;
 
         [Header("다음 씬")]
         [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
@@ -105,6 +110,9 @@ namespace EyeMaze
         [NonSerialized] private bool _leavingAfterEnding;
         // 혼자 남은 시간의 기록을 다 써서 다음 씬 없이 화면이 어두워지며 끝났는지 표시 추가
         [NonSerialized] private bool _recordEnded;
+        // 시작 독백이 끝난 뒤 들어올 사람을 기다린 시간과 들어왔는지 표시 추가
+        [NonSerialized] private float _arriveTimer;
+        [NonSerialized] private bool _arrived;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -191,6 +199,8 @@ namespace EyeMaze
                 if (_player != null) _player.Stop();
                 return;
             }
+            // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
+            TickArrival(dt);
             // 기록을 다 써서 끝났으면 입력을 받지 않고 화면을 어둡게 하는 처리 추가
             if (_recordEnded)
             {
@@ -438,6 +448,20 @@ namespace EyeMaze
             }
             _continueCase = current != null && ending != null ? current.ContinueAfter(ending.Id) : null;
             BeginReturn(_continueCase == null);
+        }
+
+        // 시작 독백 뒤 상대가 들어오는 메서드 추가
+        /// <summary>
+        /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
+        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
+        /// </summary>
+        private void TickArrival(float dt)
+        {
+            if (_arrived || _arrivesAfterMonologue == null) return;
+            _arriveTimer += dt;
+            if (_arriveTimer < _arriveDelaySeconds) return;
+            _arrived = true;
+            _arrivesAfterMonologue.Present = true;
         }
 
         /// <summary>
