@@ -3613,6 +3613,7 @@ MonoBehaviour:
   _scrollHandle: {fileID: 2787485626234339163}
   _listTop: 376
   _listView: {x: 377, y: 902}
+  _wheelStep: 50
   _titleToBody: 52
   _linePitch: 50
   _lineInk: 30
@@ -4498,7 +4499,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0

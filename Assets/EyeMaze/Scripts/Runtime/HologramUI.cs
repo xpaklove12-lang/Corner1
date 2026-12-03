@@ -180,6 +180,8 @@ namespace EyeMaze
         [SerializeField] private float _listTop = 376f;
         [Tooltip("목록이 보이는 영역의 위 끝과 아래 끝 y")]
         [SerializeField] private Vector2 _listView = new Vector2(377f, 902f);
+        [Tooltip("보기 상태에서 마우스 휠 한 칸에 목록이 움직이는 양")]
+        [SerializeField, Min(1f)] private float _wheelStep = 50f;
         [Tooltip("머리말 잉크 위 끝에서 본문 첫 줄 잉크 위 끝까지")]
         [SerializeField] private float _titleToBody = 52f;
         [Tooltip("본문 줄 잉크 위 끝 사이 간격")]
@@ -248,6 +250,7 @@ namespace EyeMaze
         private float _holdTimer;
         private float _holdCarry;
         private float _hintTimer;
+        private float _viewScroll;
         private bool _alone;
         private bool _writingStarted;
         private bool _mouseTyping;
@@ -368,7 +371,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 모니터를 확대할 수 있으면 카메라가 다가가기 시작한다. 보일 사람이 있고, 책상 화면에서 열 수 있는 때이고, 대화 칸과 다른 창이 떠 있지 않아야 한다.
-        /// _selected, 흐름 상태, 다른 창의 입력 막기, 방 안 화면 자리를 사용하며, IsOpen, 시간 흐름, 카메라의 출발과 목표, 쓰기 시작 여부를 바꾼다.
+        /// _selected, 흐름 상태, 다른 창의 입력 막기, 방 안 화면 자리를 사용하며, IsOpen, 시간 흐름, 카메라의 출발과 목표, 쓰기 시작 여부, 목록을 올려 본 양을 바꾼다.
         /// </summary>
         private void TryOpen()
         {
@@ -381,6 +384,7 @@ namespace EyeMaze
             _holdCarry = 0f;
             _mouseTyping = false;
             _hintTimer = 0f;
+            _viewScroll = 0f;
             // 혼자 남아 모니터를 열면 이번 상담 기록 쓰기가 시작된다.
             if (Writable) _writingStarted = true;
 
@@ -647,8 +651,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기, ← →와 사람 칸 클릭은 사람 고르기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
-        /// dt와 입력을 사용하며, 확대 단계, 고른 사람, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
+        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기, ← →와 사람 칸 클릭은 사람 고르기, 마우스 휠은 기록 목록 올려 보기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
+        /// dt와 입력을 사용하며, 확대 단계, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
         /// </summary>
         private void ReadOpenInput(float dt)
         {
@@ -669,6 +673,9 @@ namespace EyeMaze
                 int tab = TabUnderMouse(mouse);
                 if (tab >= 0) SelectMet(tab);
             }
+            // 휠을 위로 굴리면 지난 칸 쪽으로 올라간다. 끝 값은 목록을 그릴 때 내용 높이로 막는다.
+            float wheel = mouse != null ? mouse.scroll.ReadValue().y : 0f;
+            if (wheel != 0f) _viewScroll = Mathf.Max(0f, _viewScroll + Mathf.Sign(wheel) * _wheelStep);
 
             if (Writable && !RecordComplete(_selected)) ReadTyping(dt, kb);
         }
@@ -853,22 +860,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 목록을 그린다. 다 쓴 칸을 위에서부터 쌓고, 쓰는 동안이면 그 아래에 쓰는 칸을, 아니면 구슬이 생긴 진행 중인 칸을 놓는다. 넘치면 맨 아래가 보이게 목록을 위로 옮긴다.
-        /// p, done(다 쓴 칸 수), writing을 사용하며, 상담 칸, 쓰는 칸, 빈 기록 안내, 스크롤 표시를 바꾼다.
+        /// 기록 목록을 그린다. 다 쓴 칸을 위에서부터 쌓고, 쓰는 동안이면 그 아래에 쓰는 칸을, 아니면 구슬이 생긴 진행 중인 칸을 놓는다. 넘치면 맨 아래에서 올려 본 양만큼 목록을 위로 옮긴다.
+        /// p, done(다 쓴 칸 수), writing, _viewScroll을 사용하며, 상담 칸, 쓰는 칸, 빈 기록 안내, 스크롤 표시와 _viewScroll의 범위를 바꾼다.
         /// </summary>
         private void DrawRecords(HologramProfile p, int done, bool writing)
         {
             float y = _listTop;
+            float lastBottom = _listTop;
             int used = 0;
             for (int i = 0; i < done && used < _blocks.Length; i++)
             {
                 RecordBlock block = _blocks[used++];
-                float bottom = PlaceBlock(block, y, i, Strings.Get("holo.slot_done"), p.SlotText(i), writing);
-                y = bottom + _blockGap;
+                lastBottom = PlaceBlock(block, y, i, Strings.Get("holo.slot_done"), p.SlotText(i), writing);
+                y = lastBottom + _blockGap;
             }
 
             CollectClues(p, done);
-            float contentBottom = y;
+            // 내용 아래 끝은 마지막 칸 글의 아래 끝이다. 다음 칸 앞 간격은 넣지 않는다.
+            float contentBottom = lastBottom;
             if (writing)
             {
                 float top = done > 0 ? y - _editPadding : _listTop;
@@ -886,17 +895,22 @@ namespace EyeMaze
             SetActive(_emptyText, !writing && used == 0);
             for (int i = used; i < _blocks.Length; i++) SetActive(_blocks[i].Root.gameObject, false);
 
-            float scroll = writing ? Mathf.Max(0f, contentBottom - _editBottom) : 0f;
+            // 넘치면 맨 아래(최근 칸)를 기본으로 보인다. 쓰는 동안은 늘 맨 아래이고, 확대해 볼 때만 휠로 올려 본다.
+            float maxScroll = Mathf.Max(0f, contentBottom - (writing ? _editBottom : _listView.y));
+            if (writing || !IsOpen) _viewScroll = 0f;
+            _viewScroll = Mathf.Min(_viewScroll, maxScroll);
+            float scroll = maxScroll - _viewScroll;
             _listContent.anchoredPosition = _listContentBase + new Vector2(0f, scroll);
             SetActive(_fadeTop, scroll > 0f);
-            SetActive(_scrollTrack, scroll > 0f);
-            if (scroll > 0f)
+            SetActive(_scrollTrack, maxScroll > 0f);
+            if (maxScroll > 0f)
             {
-                // 손잡이 길이와 자리는 보이는 높이와 내용 높이의 비로 정한다. 쓰는 동안은 늘 맨 아래다.
+                // 손잡이 길이는 보이는 높이와 내용 높이의 비로, 자리는 올려 본 양의 비로 정한다.
                 float view = _listView.y - _listView.x;
-                float handle = Mathf.Round(view * view / (view + scroll));
+                float handle = Mathf.Round(view * view / (view + maxScroll));
+                float handleTop = Mathf.Round((view - handle) * scroll / maxScroll);
                 _scrollHandle.sizeDelta = new Vector2(_scrollHandle.sizeDelta.x, handle);
-                _scrollHandle.anchoredPosition = new Vector2(_scrollHandle.anchoredPosition.x, -(view - handle));
+                _scrollHandle.anchoredPosition = new Vector2(_scrollHandle.anchoredPosition.x, -handleTop);
             }
         }
 
@@ -941,9 +955,10 @@ namespace EyeMaze
             _editBodyRow.anchoredPosition = new Vector2(_editBodyRow.anchoredPosition.x, -bodyTop);
             _editBody.text = typed;
 
+            // 글자 수는 쓰기와 같은 단위로 띄어쓰기와 줄바꿈을 빼고 센다. 키 한 번에 두 자씩 오른다.
             int typedChars = 0;
             foreach (char c in typed)
-                if (c != '\n') typedChars++;
+                if (c != '\n' && c != ' ') typedChars++;
             _charCount.text = Strings.Get("holo.char_count", ("written", typedChars), ("limit", _charLimit));
 
             Vector2 caret = CaretOf(_editBody, typed, out int typedLines);
