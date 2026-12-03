@@ -591,8 +591,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 칸 하나에 보일 글을 만든다. 쓴 글자까지만 보이고, 쓰는 칸이면 끝에 깜빡이는 쓰는 자리 글자를 붙인다.
-        /// full, start, written(칸 안에서 쓴 글자 수), cursor, _cursorMark를 사용하며, 보일 글을 반환한다.
+        /// 칸 하나에 보일 글을 만든다. 쓴 글자까지만 보이고, 쓰는 칸이면 끝에 쓰는 자리 글자를 0.8초마다 0.5초 동안 붙인다.
+        /// full, start, written(칸 안에서 쓴 글자 수), cursor, _cursorMark, Time.unscaledTime을 사용하며, 보일 글을 반환한다.
         /// </summary>
         private string SlotDisplay(string full, int start, int written, bool cursor)
         {
