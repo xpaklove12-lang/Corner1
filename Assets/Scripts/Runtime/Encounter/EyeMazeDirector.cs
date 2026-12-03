@@ -168,8 +168,7 @@ namespace EyeMaze
         [NonSerialized] private bool _nextSceneRequested;
         [NonSerialized] private readonly HashSet<string> _firedTriggers = new HashSet<string>();
         [NonSerialized] private readonly List<string> _pendingTriggers = new List<string>();
-        [NonSerialized] private float _barkT;
-        [NonSerialized] private string _barkText;
+        [NonSerialized] private BarkTimer _barkTimer;
         // 읽는 중인 새 파편과, 줍기 전과 읽은 뒤에 이야기를 꺼낼 수 있던 문
         [NonSerialized] private MemoryFragment _pickedFragment;
         [NonSerialized] private readonly HashSet<string> _readyGatesBefore = new HashSet<string>();
@@ -502,6 +501,9 @@ namespace EyeMaze
 
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
         public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _person != null ? _person.DisplayName : _activeCase != null ? _activeCase.PersonName : "";
+
+        /// <summary>대화 칸 한마디가 머무는 시간을 재는 시계. 처음 쓸 때 Inspector 값으로 만든다</summary>
+        private BarkTimer BarkTime => _barkTimer ??= new BarkTimer(_barkBaseSeconds, _barkSecondsPerChar);
 
         private EndingRunner EndingLines
         {
@@ -992,7 +994,7 @@ namespace EyeMaze
             if (_movement != null) _movement.Halt();
             _pendingTriggers.Clear();
             _lineQueue.Clear();
-            _barkT = 0f;
+            BarkTime.Stop();
             // 밀려남과 초점 요동을 멈춘다.
             if (_movement != null) _movement.StopBump();
             if (_cursor != null) _cursor.Visible = false;
@@ -1763,7 +1765,7 @@ namespace EyeMaze
             _mazeStage = false;
             _firedTriggers.Clear();
             _pendingTriggers.Clear();
-            _barkT = 0f;
+            BarkTime.Stop();
             _pickedFragment = null;
             _readyGatesBefore.Clear();
             _gateHintPending = false;
@@ -2538,13 +2540,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 한마디를 대화 칸에 띄우고 대화 기록에 남긴다. 글자 수에 비례한 시간이 지나면 대화 칸에서 지운다.
-        /// text(이름 칸을 채우기 전 글)와 speaker(비면 서술, player면 주인공, 그 밖에는 인물 이름)를 사용하며, _message, _barkText, _barkT, 대화 기록을 바꾼다.
+        /// text(이름 칸을 채우기 전 글)와 speaker(비면 서술, player면 주인공, 그 밖에는 인물 이름)를 사용하며, _message, 한마디 시계, 대화 기록을 바꾼다.
         /// </summary>
         private void ShowBark(string text, string speaker)
         {
             _message = text;
-            _barkText = text;
-            _barkT = _barkBaseSeconds + _barkSecondsPerChar * text.Length;
+            BarkTime.Start(text);
             if (string.IsNullOrEmpty(speaker)) DialogueLog.Add("", LogText(() => text));
             else if (speaker == DialogueScript.PlayerSpeaker) DialogueLog.Add("", LogText(() => text), true);
             else DialogueLog.Add(speaker, LogText(() => text), false, FieldNPC.PortraitOf(speaker));
@@ -2552,13 +2553,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 떠 있는 한마디 아래에 서술 한 줄을 더하고, 머무는 시간을 그만큼 늘린다.
-        /// line과 speaker(말한 사람, 비면 서술)를 사용하며, _message, _barkText, _barkT, 대화 기록을 바꾼다.
+        /// line과 speaker(말한 사람, 비면 서술)를 사용하며, _message, 한마디 시계, 대화 기록을 바꾼다.
         /// </summary>
         private void AppendBark(string line, string speaker = "")
         {
             _message += "\n" + line;
-            _barkText = _message;
-            _barkT += _barkSecondsPerChar * line.Length;
+            BarkTime.Extend(_message, line);
             // 말한 사람이 있으면 기록에 이름과 얼굴을 붙임
             DialogueLog.Add(speaker, LogText(() => line), false, string.IsNullOrEmpty(speaker) ? null : FieldNPC.PortraitOf(speaker));
         }
@@ -2566,25 +2566,17 @@ namespace EyeMaze
         /// <summary>
         /// 미로를 움직이는 동안 대화 칸의 글이 머무는 시간을 줄이고, 다 지나면 지운다. 한마디가 아닌 글(층 안내, 잠긴 문 문구, 반응)도 새로 바뀌면 글자 수에 맞춰 시간을 잰다.
         /// 미로 스테이지가 아니거나, 대화 중이거나, 파편을 읽는 중에는 지우지 않는다.
-        /// dt를 사용하며, _barkT, _barkText, _message를 바꾼다.
+        /// dt를 사용하며, 한마디 시계, _message를 바꾼다.
         /// </summary>
         private void TickBark(float dt)
         {
             if (!_mazeStage || _mode != Mode.Gaze || _reading || string.IsNullOrEmpty(_message))
             {
-                _barkT = 0f;
-                _barkText = null;
+                BarkTime.Stop();
                 return;
             }
-            if (_message != _barkText)
-            {
-                _barkText = _message;
-                _barkT = _barkBaseSeconds + _barkSecondsPerChar * _message.Length;
-            }
-            _barkT -= dt;
-            if (_barkT > 0f) return;
+            if (!BarkTime.Tick(_message, dt)) return;
             _message = "";
-            _barkText = null;
             ShowNextLine();
         }
 
