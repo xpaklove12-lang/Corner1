@@ -12,6 +12,7 @@ namespace EyeMaze
     {
         private static readonly List<HologramProfile> _met = new List<HologramProfile>();
         private static readonly Dictionary<HologramProfile, int> _written = new Dictionary<HologramProfile, int>();
+        private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
 
         /// <summary>홀로그램이 켜져 있는지</summary>
         public static bool On { get; set; } = true;
@@ -31,6 +32,7 @@ namespace EyeMaze
         {
             _met.Clear();
             _written.Clear();
+            _consulted.Clear();
             On = true;
         }
 
@@ -62,6 +64,25 @@ namespace EyeMaze
         {
             if (profile == null) return;
             _written[profile] = Mathf.Max(0, count);
+        }
+
+        /// <summary>
+        /// 사람과 상담을 몇 번 마쳤는지 가져온다. 마친 상담 수만큼 기록 판의 칸이 열린다.
+        /// profile을 사용하며, 마친 상담 수(없으면 0)를 반환한다.
+        /// </summary>
+        public static int Consulted(HologramProfile profile)
+        {
+            return profile != null && _consulted.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 사람과의 상담을 한 번 마친 것으로 센다.
+        /// profile을 사용하며, _consulted를 바꾼다.
+        /// </summary>
+        public static void AddConsultation(HologramProfile profile)
+        {
+            if (profile == null) return;
+            _consulted[profile] = Consulted(profile) + 1;
         }
     }
 }

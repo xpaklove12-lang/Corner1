@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 7c24f8f61dc8f674d86fbd890b4da926
+guid: d72ebdc2836701844be88b361b0ca090
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2974091321041867988
-    second: Hologram_grow_frame_0
+      213: -685454864564426657
+    second: Hologram_panel_mid_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -52,7 +52,7 @@ TextureImporter:
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 25
-  spriteBorder: {x: 4, y: 4, z: 4, w: 4}
+  spriteBorder: {x: 14, y: 10, z: 14, w: 10}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
   alphaIsTransparency: 1
@@ -139,13 +139,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Hologram_grow_frame_0
+      name: Hologram_panel_mid_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 110
-        height: 60
+        width: 286
+        height: 158
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -154,8 +154,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c2b2abf63b7e9b6d0800000000000000
-      internalID: -2974091321041867988
+      spriteID: f58e210be66cc76f0800000000000000
+      internalID: -685454864564426657
       vertices: []
       indices: 
       edges: []
