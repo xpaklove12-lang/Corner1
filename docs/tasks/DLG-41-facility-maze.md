@@ -68,7 +68,7 @@
 
 ## 어떻게 만드나
 
-- 데이터: 새 대사 CSV `Assets/EyeMaze/Data/Dialogue/Facility_Day1.csv`(조합 질문 셋, 1·2층 문 대화와 막힘 의문, 빨간 문 질문, 미로 시작 첫마디 `@gaze`, 임시 인사·심연·끝 글). `Flags.csv`에 `fac_` 플래그(파편 여덟의 제목·글, 조합 구슬 셋, 문 셋). 항로 관리자 데이터는 그대로 둔다.
+- 데이터: 새 대사 CSV `Assets/Data/Dialogue/Facility_Day1.csv`(조합 질문 셋, 1·2층 문 대화와 막힘 의문, 빨간 문 질문, 미로 시작 첫마디 `@gaze`, 임시 인사·심연·끝 글). `Flags.csv`에 `fac_` 플래그(파편 여덟의 제목·글, 조합 구슬 셋, 문 셋). 항로 관리자 데이터는 그대로 둔다.
 - 대사 데이터 읽기(`EndingScript`): 끝 글 키 `@gaze`를 더하고, 디렉터의 `ShowEncounterGuide`가 처음 들여다볼 때 그 줄을 안내 한 줄 아래에 붙인다.
 - 퍼즐 바탕(`FragmentPuzzle`, 새 파일): 디렉터가 파편 퍼즐에 쓰는 것(`Open`, `Close`, `ResetState`, `IsSolved`, `IsOpen`)을 모은 추상 클래스. `RingPuzzle`이 이것을 잇고, `MemoryFragment`의 퍼즐 칸 타입을 이것으로 바꾼다. 씬에 저장된 고리 퍼즐 연결은 그대로 유지된다. 편집기 도구 `NavigatorMutinySetup`은 고리 퍼즐로 바꿔 읽는다.
 - 3층 게임: 공통 바탕 `StoryGimmick`(`FragmentPuzzle`을 잇는 uGUI 창, Esc·멈춤·흔들림·화면 옮김), 게임별 `PenChecklistGimmick`(빈 점검표), `RhythmRepairGimmick`(멈춘 수리 목록), `ConsoleErrorGimmick`(고쳐 쓴 초안). 창은 편집기 메뉴로 만들어 씬에 두었다. 예전 `HoldGimmick`은 지웠다.
@@ -87,7 +87,7 @@
 - [x] 조합 선택지 겹침 고침: 선택지가 셋일 때 "(조합을 그만둔다.)" 줄이 예전 네 번째 칸 자리를 써서 3번 선택지를 덮었다(`EyeMazeUI.PlaceReturnButton`)
 - [x] 감시자 지적 고침: 끝까지 해야 하는 동작은 끝에서만 끝남, 누르는 중 다른 창이 열리면 판정 없이 되돌림, 기억 요약 창 중 멈춤, 바늘이 창 닫히기 전 0에 닿음, R은 미로 안이면 출발 칸에서 다시 시작, 상담을 불러오기 전에 책상 화면 알림, 첫마디·인사 기록 화자, 엔딩 뒤 대사(임시 `after`)
 - [x] 손맛: 누르는 동안 떨림, 범위 안에서 표시 밝아짐, 동작 끝 튐, 놓쳤을 때 흔들림(값은 Inspector)
-- [x] 그림: v01(예전 손동작용)은 게임이 바뀌어 쓰지 않음. v02(`PersonalWork/records/art-orders/hold-gimmick-v02.md`, 멈춘 수리 목록의 사람과 물건)를 12-02 밤 사용자 승인으로 `Assets/EyeMaze/Arts/Repair`에 넣고 창을 다시 만듦(팔 관절 길이·어깨·망치 쥐는 점을 그림 기준점에 맞춤, Play 캡처로 못 박기·빈 땅·던지기·고개 떨굼 확인)
+- [x] 그림: v01(예전 손동작용)은 게임이 바뀌어 쓰지 않음. v02(`PersonalWork/records/art-orders/hold-gimmick-v02.md`, 멈춘 수리 목록의 사람과 물건)를 12-02 밤 사용자 승인으로 `Assets/Arts/Repair`에 넣고 창을 다시 만듦(팔 관절 길이·어깨·망치 쥐는 점을 그림 기준점에 맞춤, Play 캡처로 못 박기·빈 땅·던지기·고개 떨굼 확인)
 - [ ] 그림: 빈 점검표(두 손, 폭발)와 제어반은 사람 그림체가 정해졌으니 다음에 맡긴다
 - [x] Play: 조합 화면(선택지 넷 따로 보임, 틀린 답 반응), R 다시 시작, 수리 목록 손동작(밸브 끝까지, 바늘 0)
 - [x] 3층 순서 구조(12-02 밤): 2만 개 중 181개가 순서를 지킴, 입구 칸마다 고르게 50개를 넣음. Play에서 50개를 실제로 지어 모두 순서를 지키는지, 문 자리 고정 때 입구가 그대로인지 확인, 세 구조 캡처

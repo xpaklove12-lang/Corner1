@@ -13,7 +13,7 @@ namespace EyeMaze
     {
         /// <summary>원문 언어 코드. 이 언어에서는 번역을 거치지 않는다.</summary>
         public const string SOURCE_LANGUAGE = "ko";
-        public const string DefaultConfigPath = "Assets/EyeMaze/Data/Loc/LocConfig.asset";
+        public const string DefaultConfigPath = "Assets/Data/Loc/LocConfig.asset";
 
         private static LocConfig _config;
         private static string _current = SOURCE_LANGUAGE;

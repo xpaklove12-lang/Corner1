@@ -149,7 +149,7 @@ flowchart TD
 
 ### 구성
 
-- `Assets/EyeMaze/Prefabs/MazeBoom.prefab`의 루트 `폭발 (Maze Boom)`에 `MazeBoomField`와 `BoomSquareMaze`가 있고, 자식으로 `안전지대 1~6`(`BoomSafeZone`)이 있다.
+- `Assets/Prefabs/MazeBoom.prefab`의 루트 `폭발 (Maze Boom)`에 `MazeBoomField`와 `BoomSquareMaze`가 있고, 자식으로 `안전지대 1~6`(`BoomSafeZone`)이 있다.
 - 사각 미로는 루트의 로컬 원점이 원의 한가운데다. 기본은 칸 0.3, 바깥 반지름 3(홍채, 눈 그림의 홍채 원판은 3.1), 안쪽 반지름 0.9(동공)로 21×21 바둑판에서 칸 전체가 원 안에 드는 232칸이 미로 칸이고, 원에 걸친 칸은 쓰지 않는다. 시작 칸은 (10, 1)이다. 층 경계 반지름은 1.9 하나다.
 - 사각 미로가 켜져 있는 동안 원형 미로 층의 벽과 문 그림(LineRenderer)만 끈다. 원형 벽 오브젝트와 판정은 그대로다.
 - 테스트 씬은 `미로 (Iris Maze)` 아래에 프리팹 인스턴스를 두어 미로가 돌면 함께 돈다. 디렉터와 카메라 연결만 인스턴스 오버라이드다.

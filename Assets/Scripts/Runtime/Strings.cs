@@ -13,9 +13,9 @@ namespace EyeMaze
     /// </summary>
     public static class Strings
     {
-        public const string DefaultPath = "Assets/EyeMaze/Data/Loc/UI.csv";
+        public const string DefaultPath = "Assets/Data/Loc/UI.csv";
         /// <summary>씬 인스펙터 문구 표의 기본 경로. LocConfig의 씬 문구 파일로 연결해 읽는다.</summary>
-        public const string SCENE_PATH = "Assets/EyeMaze/Data/Loc/Scene.csv";
+        public const string SCENE_PATH = "Assets/Data/Loc/Scene.csv";
         /// <summary>씬 문구 key 앞부분. 인스펙터 칸 값이 이것으로 시작하면 key로 본다.</summary>
         public const string SCENE_KEY_PREFIX = "scene.";
         /// <summary>원문 칸. 옛 형식(key, text, memo) 파일이면 text 칸을 원문으로 읽는다.</summary>

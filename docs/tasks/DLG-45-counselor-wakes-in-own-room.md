@@ -74,7 +74,7 @@
 
 ## 어떻게 만드나
 
-승인 뒤 쓴다. 고칠 곳은 `Assets/Scenes/CoreLoop/FacilityCall.unity`의 시작 독백(`OpeningMonologue._lines`)과 `Assets/EyeMaze/Data/Dialogue/Facility_Call.csv`의 `@greet`, `start`, `others` 줄, `FacilityManager_Day1.csv`의 `wake`, `terminal` 줄이다.
+승인 뒤 쓴다. 고칠 곳은 `Assets/Scenes/CoreLoop/FacilityCall.unity`의 시작 독백(`OpeningMonologue._lines`)과 `Assets/Data/Dialogue/Facility_Call.csv`의 `@greet`, `start`, `others` 줄, `FacilityManager_Day1.csv`의 `wake`, `terminal` 줄이다.
 
 ## 할 일
 

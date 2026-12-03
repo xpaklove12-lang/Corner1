@@ -85,7 +85,7 @@
 ## 어떻게 만드나
 
 - 데이터: `FacilityManager_Day1.csv`의 truth 엔딩 첫 줄 `after` 칸에 나가는 줄. 화면 글은 `Loc/UI.csv`에 `holo.`으로 시작하는 key로 둔다(이름, 기본 정보 줄, 상담 기록 줄, 빈 기록 문구, 새 기록 표시, 기록 안내 한 줄, 큰 창 조작 안내).
-- 새 코드 `HologramProfile`(ScriptableObject): 사람 id, 이름·기본 정보·상담 기록의 글 key, 얼굴 사진. 사람마다 애셋 하나(`Assets/EyeMaze/Data/Hologram/`).
+- 새 코드 `HologramProfile`(ScriptableObject): 사람 id, 이름·기본 정보·상담 기록의 글 key, 얼굴 사진. 사람마다 애셋 하나(`Assets/Data/Hologram/`).
 - 새 코드 `HologramRecords`(정적): 켜짐 여부, 만난 사람 순서, 사람마다 쓴 글자 수, 지금 기록할 사람. 씬을 넘어가도 남고 Play를 새로 시작하면 지운다.
 - 새 코드 `HologramUI`: 작은 창, 큰 창, 받침 불빛, 기록 안내 한 줄을 다룬다. 씬의 손님(FieldNPC)과 `HologramProfile`을 짝지은 목록을 갖고, 손님이 방에 들어오면 만난 사람으로 적는다. 작은 창은 받침 위 자리를 카메라 뷰포트 좌표로 따라간다(`FieldDoor`의 종 글씨와 같은 방식). 캔버스 투명도는 `GameFlow.Fade`를 따른다. 큰 창이 열린 동안 `Time.timeScale`을 0으로 두고, 쓰기 연출은 멈추지 않는 시간으로 돈다.
 - 입력 막기: 큰 창이 열려 있거나 이번 프레임에 닫혔으면 `HologramUI.BlocksInput`이 참이다. `GameFlow`, `EyeMazeDirector`, `EyeMazeUI`의 기존 입력 막기 조건에 더한다. 큰 창이 열린 동안 대화 기록 창(L)은 열리지 않고, 대사 글자 찍기(`Typewriter`)는 멈춘 시간과 상관없이 도는 시계를 쓰므로 큰 창이 열려 있으면 멈추게 한다.

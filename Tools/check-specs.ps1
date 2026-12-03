@@ -178,11 +178,11 @@ if (Test-Path $assetsDir) {
     }
 
     # 스펙 기능의 코드 단서 이름이 코드에 있는지 본다.
-    # 경로(/ 포함)는 Assets/EyeMaze/Data 아래 파일로 본다.
+    # 경로(/ 포함)는 Assets/Data 아래 파일로 본다.
     foreach ($c in ($clueNames | Where-Object { $doneIds.ContainsKey($_.Id) })) {
         $ok = $true
         if ($c.Name -match '/') {
-            $ok = Test-Path (Join-Path $root ('Assets/EyeMaze/Data/' + $c.Name))
+            $ok = Test-Path (Join-Path $root ('Assets/Data/' + $c.Name))
         } else {
             foreach ($part in $c.Name.Split('.')) {
                 if ($code -notmatch ('\b' + [regex]::Escape($part) + '\b')) { $ok = $false }

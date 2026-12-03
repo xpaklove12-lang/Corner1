@@ -103,7 +103,7 @@
 
 ## 어떻게 만드나
 
-승인 뒤 쓴다. 고칠 곳은 `Assets/EyeMaze/Data/Dialogue/Facility_Call.csv`의 `@greet`, `start` 줄, 새 `arm` 장면, `lie` 줄과, `FacilityManager_Day1.csv`의 `lead_1` 질문, `rule` 대답이다. `start`의 `goto`를 `arm`으로, `arm`의 `goto`를 `others`로 잇는다.
+승인 뒤 쓴다. 고칠 곳은 `Assets/Data/Dialogue/Facility_Call.csv`의 `@greet`, `start` 줄, 새 `arm` 장면, `lie` 줄과, `FacilityManager_Day1.csv`의 `lead_1` 질문, `rule` 대답이다. `start`의 `goto`를 `arm`으로, `arm`의 `goto`를 `others`로 잇는다.
 
 ## 할 일
 

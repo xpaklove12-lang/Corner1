@@ -100,7 +100,7 @@
 - 공통 선택지 버튼은 `ChooseCommonChoice`로 연결을 바꿔, 시작 대화에서는 처음 이야기로, 미로 대화에서는 미로로 돌아간다.
 - `GameFlow`는 미로 스테이지의 Q를 받지 않는다.
 - 씬(EyeMaze, EyeMazeTest): "들여다보기 버튼"을 끄고, 공통 선택지 버튼 클릭을 `ChooseCommonChoice`로 바꿨다. (부담감 차오름 시간 변경은 BURDEN-01에서 시스템째 없앴다.)
-- 대화 편집기가 `trigger`, `speaker`를 장면 칸으로 읽고 쓰게 했다. 데이터 규칙은 `Assets/EyeMaze/Data/README.md` 2-2에 적었다.
+- 대화 편집기가 `trigger`, `speaker`를 장면 칸으로 읽고 쓰게 했다. 데이터 규칙은 `Assets/Data/README.md` 2-2에 적었다.
 - 상황 창(DLG-13)은 미로를 움직이는 동안 뜨지 않고, 멈추는 대화의 장면 설명에서만 뜬다.
 
 ## 할 일
