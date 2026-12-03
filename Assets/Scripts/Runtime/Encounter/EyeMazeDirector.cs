@@ -160,7 +160,8 @@ namespace EyeMaze
         // 층 진입 알림을 없애며 마지막 층 기록을 지움
         // 엔딩 대사 줄과 지금 줄
         [NonSerialized] private readonly EndingRunner _ending = new EndingRunner();
-        [NonSerialized] private readonly HashSet<string> _usedOptions = new HashSet<string>();
+        // 이미 고른 선택지와 화면에 보일 선택지
+        [NonSerialized] private readonly ChoiceFilter _choiceFilter = new ChoiceFilter();
         [NonSerialized] private bool _reading;
         // 미로 스테이지 진행 상태, 이미 나온 계기, 기다리는 계기, 한마디 표시 상태
         [NonSerialized] private bool _mazeStage;
@@ -223,8 +224,6 @@ namespace EyeMaze
         [NonSerialized] private readonly ResponsePager _response = new ResponsePager();
         // 손님이 자기 이름을 말하기 전이라 이름을 ???로 보이는 중인지
         [NonSerialized] private bool _nameHidden;
-        // 화면에 보이는 선택지의 CSV 순번 목록 추가
-        [NonSerialized] private readonly List<int> _visibleChoiceIndices = new List<int>();
         // 마지막으로 상황 문구를 대화 기록에 남긴 장면 추가
         [NonSerialized] private DialogueScript.Node _loggedNode;
         // 시선이 칸을 벗어날 때까지 줍지 않는 새로 나타난 파편
@@ -1023,7 +1022,7 @@ namespace EyeMaze
             DialogueScript.Node node = CurrentNode;
             if (node == null || _concluding) return _choices;
             // 이미 고른 안 좋은 말을 목록에서 제외
-            foreach (int i in VisibleChoiceIndices(node))
+            foreach (int i in _choiceFilter.Visible(node))
             {
                 DialogueScript.Choice c = node.Choices[i];
                 bool ok = IsAvailable(c);
@@ -1227,64 +1226,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면에서 화면에 보일 선택지의 CSV 순번을 모은다. 이미 고른 말과 조건이 안 맞는 말은 빼고, 조건이 안 맞는 말은 가려 보이지도 않는다.
-        /// node, _usedOptions, 플래그를 사용하며, 다시 채운 _visibleChoiceIndices를 반환한다.
-        /// </summary>
-        private List<int> VisibleChoiceIndices(DialogueScript.Node node)
-        {
-            _visibleChoiceIndices.Clear();
-            for (int i = 0; i < node.Choices.Count; i++)
-                if (!IsHiddenChoice(node, i)) _visibleChoiceIndices.Add(i);
-            return _visibleChoiceIndices;
-        }
-
-        /// <summary>
-        /// 장면에 화면에 보일 선택지가 하나라도 있는지 판단한다. 선택지 순번 목록을 다시 채우지 않는다.
-        /// node, _usedOptions, 플래그를 사용하며, 하나라도 있으면 true를 반환한다.
-        /// </summary>
-        private bool HasVisibleChoice(DialogueScript.Node node)
-        {
-            if (node == null) return false;
-            for (int i = 0; i < node.Choices.Count; i++)
-                if (!IsHiddenChoice(node, i) && IsAvailable(node.Choices[i])) return true;
-            return false;
-        }
-
-        /// <summary>
-        /// 이미 고른 말이라 숨겨야 하는지 판단한다. 안 좋은 말과 이야기를 진행하지 않는 말은 고른 뒤 숨긴다.
-        /// node와 CSV 순번 index, _usedOptions를 사용하며, 숨겨야 하면 true를 반환한다.
-        /// </summary>
-        private bool IsHiddenChoice(DialogueScript.Node node, int index)
-        {
-            // 안 좋은 말 판정을 IsWrongChoice로 모음
-            // 동공만 바꾸는 좋은 말도 고른 뒤에는 숨긴다
-            DialogueScript.Choice c = node.Choices[index];
-            return (IsWrongChoice(c) || IsPlainChoice(c)) && _usedOptions.Contains(node.Id + ":" + index);
-        }
-
-        /// <summary>
-        /// 동공만 바꾸는 좋은 말인지 판단한다. 장면 이동, 엔딩, 플래그, 감정 변화가 하나도 없어야 한다.
-        /// c의 Dilation, Goto, Ending, Set, Emotion을 사용하며, 해당하면 true를 반환한다.
-        /// </summary>
-        private static bool IsPlainChoice(DialogueScript.Choice c)
-        {
-            // 신뢰와 휴식 신호를 없애며 동공 변화만 좋은 말로 보고, rest 칸은 이야기 변화로 치지 않음
-            bool good = c.Dilation > 0f;
-            bool story = !string.IsNullOrEmpty(c.Goto) || !string.IsNullOrEmpty(c.Ending) || c.Set.Length > 0 || c.Emotion.HasValue;
-            return good && !story;
-        }
-
-        /// <summary>
-        /// 안 좋은 말(동공이 줄어드는 선택지)인지 판단한다.
-        /// c의 Dilation을 사용하며, 안 좋은 말이면 true를 반환한다.
-        /// </summary>
-        private static bool IsWrongChoice(DialogueScript.Choice c)
-        {
-            // 신뢰를 없애며 동공 변화만 봄
-            return c.Dilation < 0f;
-        }
-
-        /// <summary>
         /// 대화 선택지를 고른다. 동공을 키우는 좋은 말은 한 번만 통한다.
         /// 마지막 번호가 뒤로가기면 이전 장면으로 돌아간다.
         /// index를 사용하며, 상대의 동공, 플래그, 감정, 문구, 대화 장면 또는 엔딩을 바꾼다.
@@ -1297,7 +1238,7 @@ namespace EyeMaze
             DialogueScript.Node node = CurrentNode;
             if (node == null || index < 0) return;
             // 화면 번호를 CSV 순번으로 변환
-            List<int> visible = VisibleChoiceIndices(node);
+            List<int> visible = _choiceFilter.Visible(node);
             if (index == visible.Count && CanGoBack) { GoBack(); return; }
             if (index >= visible.Count) return;
             int choiceIndex = visible[index];
@@ -1311,10 +1252,10 @@ namespace EyeMaze
             // 같은 말을 반복해서 동공을 키울 수 없게 좋은 말은 한 번만 통한다.
             // 다른 장면으로 넘어가는 말이면 수치는 다시 주지 않고 그 장면으로만 간다 (뒤로 갔다가 다시 들어올 때).
             // 기록 키를 CSV 순번 기준으로 저장
-            string key = node.Id + ":" + choiceIndex;
+            string key = ChoiceFilter.Key(node, choiceIndex);
             // 신뢰를 없애며 동공을 키우는 말만 좋은 말로 봄
             bool helpful = o.Dilation > 0f;
-            if (helpful && _usedOptions.Contains(key))
+            if (helpful && _choiceFilter.IsUsed(key))
             {
                 if (!string.IsNullOrEmpty(o.Goto) && string.IsNullOrEmpty(o.Ending))
                 {
@@ -1325,7 +1266,7 @@ namespace EyeMaze
                 else _message = Strings.Get("msg.already", ("name", Strings.Name(Name)));
                 return;
             }
-            _usedOptions.Add(key);
+            _choiceFilter.MarkUsed(key);
             // 고른 말을 대화 기록에 남긴다.
             DialogueLog.Add("", LogText(() => o.Text), true);
             // 빨간 문 질문에서 문을 여는 답을 고르면 돌던 구슬이 결론 구슬로 합쳐진 뒤 구슬 넣는 장면으로 넘어감
@@ -1701,7 +1642,7 @@ namespace EyeMaze
             _currentEnding = "";
             _ending.Clear();
             _response.Clear(true);
-            _usedOptions.Clear();
+            _choiceFilter.Clear();
             if (_core != null) _core.ResetState();
             DialogueScript script = Script;
             _currentNodeId = script != null && script.Root != null ? script.Root.Id : "";
@@ -2304,7 +2245,7 @@ namespace EyeMaze
             EnterMazeTalk(node);
             _autoTalk = true;
             _deferredFlags.Clear();
-            int screenIndex = VisibleChoiceIndices(node).IndexOf(node.Choices.IndexOf(choice));
+            int screenIndex = _choiceFilter.Visible(node).IndexOf(node.Choices.IndexOf(choice));
             ChooseOption(screenIndex);
             Flags.Set(gateFlag);
             if (_doorFx != null) _doorFx.OnDoorTalkStarted();
