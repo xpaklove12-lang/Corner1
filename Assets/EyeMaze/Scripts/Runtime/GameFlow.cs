@@ -494,7 +494,7 @@ namespace EyeMaze
             if (_player != null) _player.Stop();
             CloseText();
             // 책상 화면에서는 눈으로 줌인하지 않고 그 자리에서 시작 대화를 연다.
-            if (!Application.isPlaying || _deskView != null) { EnterEncounterNow(); return; }
+            if (!Application.isPlaying || _deskView != null) { EnterEncounterNow(Application.isPlaying); return; }
             _state = State.ZoomIn;
             _timer = 0f;
             _zoomFrom = _cam != null ? _cam.transform.position : Vector3.zero;
@@ -503,9 +503,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 바로 만남 화면으로 바꾼다. 에디트 모드 버튼과 줌인 끝에서 쓴다.
-        /// 현재 상대를 사용하며, 카메라와 디렉터, 상담 케이스, 안내 문구를 바꾼다.
+        /// 현재 상대와 easeDeskCamera(책상 화면 대화 자리로 카메라를 부드럽게 옮길지)를 사용하며, 카메라와 디렉터, 상담 케이스, 안내 문구를 바꾼다.
         /// </summary>
-        public void EnterEncounterNow()
+        public void EnterEncounterNow(bool easeDeskCamera = false)
         {
             _state = State.Encounter;
             if (_director != null)
@@ -521,7 +521,11 @@ namespace EyeMaze
                 if (c != null && (active == null || active.Npc != _currentNpc)) _director.LoadCase(c);
             }
             // 책상 화면의 시작 대화는 책상 앞에서, 그 밖에는 눈 화면에서 한다.
-            if (DeskTalk) PlaceCamera(_deskView.TalkCamPosition, _deskView.TalkCamSize);
+            // 책상 화면에서 손님이 앉아 넘어올 때는 바로 옮기지 않고 대화 중 따라가기로 부드럽게 옮긴다.
+            if (DeskTalk)
+            {
+                if (!easeDeskCamera) PlaceCamera(_deskView.TalkCamPosition, _deskView.TalkCamSize);
+            }
             else
             {
                 PlaceCamera(EyeCamPos, _eyeCamSize);
@@ -547,7 +551,7 @@ namespace EyeMaze
             Vector3 target = Vector3.Lerp(_deskView.TalkCamPosition, new Vector3(face.x, face.y, 0f), push);
             float size = Mathf.Lerp(_deskView.TalkCamSize, _deskView.SlowPushSize, push);
             // 다가가는 중에는 연출 곡선을 그대로 따르고, 그 밖에는 대화 자리로 부드럽게 옮긴다.
-            float k = push > 0f ? 1f : 1f - Mathf.Exp(-6f * dt);
+            float k = push > 0f ? 1f : 1f - Mathf.Exp(-_deskView.TalkCamFollowSpeed * dt);
             Vector3 p = _cam.transform.position;
             _cam.transform.position = Vector3.Lerp(p, new Vector3(target.x, target.y, p.z), k);
             _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, size, k);

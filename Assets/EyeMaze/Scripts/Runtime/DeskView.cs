@@ -99,6 +99,8 @@ namespace EyeMaze
         [SerializeField] private Vector2 _talkCamOffset = new Vector2(0f, -0.4f);
         [Tooltip("시작 대화 중 카메라 크기 (orthographicSize)")]
         [SerializeField] private float _talkCamSize = 4.5f;
+        [Tooltip("시작 대화로 넘어갈 때와 대화 중 카메라가 대화 자리로 다가가는 빠르기. 클수록 빨리 붙는다")]
+        [SerializeField] private float _talkCamFollowSpeed = 6f;
 
         [Header("거짓말 순간")]
         [Tooltip("주변을 어둡게 하는 그림. 가운데가 비어 있고 가장자리가 검다")]
@@ -132,6 +134,7 @@ namespace EyeMaze
 
         public Vector3 TalkCamPosition => transform.position + (Vector3)_talkCamOffset;
         public float TalkCamSize => _talkCamSize;
+        public float TalkCamFollowSpeed => _talkCamFollowSpeed;
         public Vector3 FacePosition => _guest.transform.position;
         public Vector3 GuestEyePosition => _guestEye.position;
         public float DiveSize => _diveSize;
