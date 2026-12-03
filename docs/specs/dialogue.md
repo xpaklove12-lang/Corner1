@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-51`
+접두어 `DLG` · 다음 번호 `DLG-52`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -242,7 +242,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-02 | `EyeMazeDirector.ShowEncounterGuide` |
 | DLG-03 | `EyeMazeDirector.ChooseOption` |
 | DLG-04 | `EyeMazeDirector.ReturnToStart`, `EyeMazeDirector.CanReturnToStart` |
-| DLG-05 | `EyeMazeDirector.CurrentChoices`, `EyeMazeDirector.IsHiddenChoice` |
+| DLG-05 | `EyeMazeDirector.CurrentChoices`, `ChoiceFilter.IsHidden` |
 | DLG-07 | `DialogueLog.Add` |
 | DLG-08 | `DialogueLogUI` |
 | DLG-09 | `CutsceneFastForward` |
