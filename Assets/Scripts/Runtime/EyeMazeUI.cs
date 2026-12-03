@@ -127,6 +127,13 @@ namespace EyeMaze
                 int row = i;
                 _memoryRows[i].onClick.AddListener(() => OpenClueActions(row));
             }
+            // 선택지 버튼은 프리팹이 씬의 디렉터를 몰라도 되도록 여기서 디렉터에 연결한다.
+            for (int i = 0; i < _optionButtons.Length; i++)
+            {
+                int idx = i;
+                _optionButtons[i].onClick.AddListener(() => { if (_director.AcceptInput) _director.ChooseOption(idx); });
+            }
+            _returnButton.onClick.AddListener(_director.ChooseCommonChoice);
             // 단서 칸을 늘렸다 줄일 때 돌아올 씬 저장 높이를 기억함
             _memoryPanelMinHeight = _memoryPanel.Panel.rect.height;
         }
