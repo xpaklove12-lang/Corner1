@@ -13,8 +13,8 @@ namespace EyeMaze
         // 기본 후보를 F6 자물쇠 맞춤으로 지정
         private const int DEFAULT_PRESET_INDEX = 1;
 
-        [Header("연결")]
-        [SerializeField] private EyeMazeDirector _director;
+        // 만남 상태. 디렉터가 Bind로 넘긴다.
+        private IGazeContext _context;
 
         [Header("눈 깜빡임")]
         [Tooltip("들여다보는 동안 몇 초마다 눈을 깜빡이는지 (0이면 깜빡이지 않음)")]
@@ -63,8 +63,14 @@ namespace EyeMaze
         /// <summary>벽 변화 연출(깜빡임이나 파편을 읽은 뒤)이 재생 중인지</summary>
         public bool IsWallChangePlaying => _wallChange.IsPlaying;
 
-        private IrisMaze Maze => _director.Maze;
-        private GazeCursor Cursor => _director.Cursor;
+        private IrisMaze Maze => _context.Maze;
+        private GazeCursor Cursor => _context.Cursor;
+
+        /// <summary>
+        /// 이 컴포넌트가 읽을 만남 상태를 정한다. 디렉터가 켜질 때 부른다.
+        /// context를 사용하며, _context를 바꾼다.
+        /// </summary>
+        public void Bind(IGazeContext context) => _context = context;
 
         /// <summary>
         /// 눈 깜빡임을 시작한다. 이미 깜빡이는 중이거나 후보가 없으면 시작하지 않는다. 이번 연출 후보와 미로가 돌 칸 수, 방향을 정한다.
@@ -270,7 +276,7 @@ namespace EyeMaze
             ClearVisual();
             _wallChange.Finish();
             // 문을 연 뒤의 미로 변화가 끝나면 문이 열렸다고 알리고 깜빡임 시간을 처음부터 셈
-            if (_director.DoorFx.ChangePending) _director.DoorFx.FinishChange();
+            if (_context.DoorFx.ChangePending) _context.DoorFx.FinishChange();
         }
 
         /// <summary>
@@ -279,7 +285,7 @@ namespace EyeMaze
         /// </summary>
         private void CommitWallChange()
         {
-            EyeMazeDoorFx door = _director.DoorFx;
+            EyeMazeDoorFx door = _context.DoorFx;
             // 문을 연 뒤 다가간 채 감긴 화면은 어두운 이 순간 원래 크기와 자리로 돌림
             if (door.ChangePending) door.EndZoom();
             int keepLayer = Maze.LayerOfRing(Cursor.Ring);

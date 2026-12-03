@@ -18,7 +18,7 @@ namespace EyeMaze
     /// 에디트 모드에서는 디렉터 인스펙터의 버튼으로 같은 조작을 한다.
     /// </summary>
     [ExecuteAlways]
-    public class EyeMazeDirector : MonoBehaviour
+    public class EyeMazeDirector : MonoBehaviour, IGazeContext
     {
         public enum Mode { Talk, Gaze, Ending }
 
@@ -499,6 +499,8 @@ namespace EyeMaze
         /// <summary>지금 케이스의 파편만 (다른 손님의 파편 묶음은 꺼져 있음)</summary>
         public MemoryFragment[] Fragments => _maze != null ? _maze.GetComponentsInChildren<MemoryFragment>(false) : new MemoryFragment[0];
 
+        /// <summary>눈을 들여다보는 중인지</summary>
+        public bool Gazing => _mode == Mode.Gaze;
         public bool CanGaze => _mode == Mode.Talk && HasMaze;
         public MazeLayer CursorLayer => _maze != null && _cursor != null ? _maze.GetLayer(_maze.LayerOfRing(_cursor.Ring)) : null;
 
@@ -563,6 +565,50 @@ namespace EyeMaze
             Flags.LoadDefinitions(_flagsCsv);
             // 회상 대본을 Flags.csv와 같은 때에 읽는다
             FlashbackScript.Load(_flashbacksCsv);
+            BindParts(true);
+        }
+
+        void OnDisable() => BindParts(false);
+
+        /// <summary>
+        /// 시선 이동, 깜빡임, 문 연출 컴포넌트에 만남 상태를 넘기고 그 알림을 구독하거나 구독을 푼다.
+        /// on을 사용하며, 각 컴포넌트의 상태 참조와 이벤트 구독을 바꾼다. 없는 컴포넌트는 건너뛴다.
+        /// </summary>
+        private void BindParts(bool on)
+        {
+            if (_movement != null)
+            {
+                _movement.Bind(this);
+                _movement.Moved -= OnMoved;
+                _movement.GateBlocked -= GateBlocked;
+                _movement.EnteredAbyss -= EnterAbyss;
+                _movement.CoreTouched -= TouchCore;
+                _movement.MessageRaised -= ShowMessage;
+                if (on)
+                {
+                    _movement.Moved += OnMoved;
+                    _movement.GateBlocked += GateBlocked;
+                    _movement.EnteredAbyss += EnterAbyss;
+                    _movement.CoreTouched += TouchCore;
+                    _movement.MessageRaised += ShowMessage;
+                }
+            }
+            if (_blink != null) _blink.Bind(this);
+            if (_doorFx != null)
+            {
+                _doorFx.Bind(this);
+                _doorFx.DoorOpened -= ShowDoorOpenedBark;
+                _doorFx.DoorTalkReady -= StartDoorTalk;
+                _doorFx.ChangeStarted -= OnDoorChangeStart;
+                _doorFx.CoreTouched -= TouchCore;
+                if (on)
+                {
+                    _doorFx.DoorOpened += ShowDoorOpenedBark;
+                    _doorFx.DoorTalkReady += StartDoorTalk;
+                    _doorFx.ChangeStarted += OnDoorChangeStart;
+                    _doorFx.CoreTouched += TouchCore;
+                }
+            }
         }
 
         /// <summary>
@@ -1905,7 +1951,7 @@ namespace EyeMaze
         /// 잠긴 문에 막혔을 때 문구를 띄우고 시선을 번쩍이게 한다. 이동 컴포넌트가 문에 막히면 부른다.
         /// gate를 사용하며, 문구와 시선 번쩍임, 문 앞 대화 계기를 바꾼다.
         /// </summary>
-        public void GateBlocked(MazeGate gate)
+        private void GateBlocked(MazeGate gate)
         {
             // 미로 스테이지에서는 잠긴 문에 닿아도 대화 칸을 올리지 않는다.
             if (!_mazeStage && _message != gate.LockedMessage) _message = gate.LockedMessage;
@@ -1942,7 +1988,7 @@ namespace EyeMaze
         /// 시선이 움직인 뒤 파편에 닿았는지 확인한다.
         /// 시선 위치를 사용하며, CheckFragment가 바꾸는 상태를 바꾼다.
         /// </summary>
-        public void OnMoved()
+        private void OnMoved()
         {
             if (_mode != Mode.Gaze || _cursor == null) return;
             // 새 층에 들어설 때 띄우던 "더 깊은 곳" 문구와 층 진입 대화 계기를 지움
@@ -2471,7 +2517,7 @@ namespace EyeMaze
         /// 문 쪽으로 다가가 먼지를 보여 준 뒤 문 앞 대화를 시작한다. 선택지는 문 플래그가 켜지기 전 상태로 고르고, 고른 뒤 문 플래그를 켠다.
         /// 문 연출 컴포넌트가 먼지가 다 흩어지면 부른다. gateFlag와 문 앞 대화 장면을 사용하며, _keyTalkPending, 모드, 자동 대화 상태, 플래그를 바꾼다.
         /// </summary>
-        public void StartDoorTalk(string gateFlag)
+        private void StartDoorTalk(string gateFlag)
         {
             _keyTalkPending = false;
             DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
@@ -2543,7 +2589,7 @@ namespace EyeMaze
         /// 문을 연 뒤 눈이 경련하기 시작할 때 문 연출 컴포넌트가 부른다. 밀려남을 멈추고, 문 앞 대화의 마지막 글이 남지 않게 대화 칸을 비운다.
         /// 입력값은 없으며, 이동 컴포넌트의 밀려남과 _message를 바꾼다.
         /// </summary>
-        public void OnDoorChangeStart()
+        private void OnDoorChangeStart()
         {
             if (_movement != null) _movement.StopBump();
             _message = "";
@@ -2553,7 +2599,7 @@ namespace EyeMaze
         /// 문을 연 뒤의 장면이 끝나면 문 연출 컴포넌트가 부른다. 문이 열렸다는 한마디를 이동을 막지 않게 띄운다.
         /// 입력값은 없으며, 대화 칸 글과 _freeMoveBark를 바꾼다.
         /// </summary>
-        public void ShowDoorOpenedBark()
+        private void ShowDoorOpenedBark()
         {
             ShowBark(Strings.Get("msg.gate_open"), "");
             // 장면이 끝나면 바로 문 자리를 지나갈 수 있도록 이 한마디는 이동을 막지 않게 한다.
@@ -2809,7 +2855,7 @@ namespace EyeMaze
         /// 미로의 가장 안쪽을 지나 동공(심연)으로 들어선다. 여기서부턴 벽이 없다.
         /// 입력값은 없으며, _inAbyss와 문구를 바꾼다.
         /// </summary>
-        public void EnterAbyss()
+        private void EnterAbyss()
         {
             _inAbyss = true;
             _message = AbyssText;

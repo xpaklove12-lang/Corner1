@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 namespace EyeMaze
@@ -18,8 +20,9 @@ namespace EyeMaze
         }
 
         [Header("연결")]
-        [SerializeField] private EyeMazeDirector _director;
         [SerializeField] private EyeMazeBlink _blink;
+        // 만남 상태. 디렉터가 Bind로 넘긴다.
+        private IGazeContext _context;
 
         [Header("문을 연 뒤")]
         [Tooltip("문 앞 대화가 끝난 뒤 눈이 경련하는 시간(초)")]
@@ -91,7 +94,21 @@ namespace EyeMaze
         /// <summary>방금 연 문이 있던 칸</summary>
         public int GateSector => _doorGateSector;
 
-        private GazeCursor Cursor => _director.Cursor;
+        /// <summary>문 앞 대화 뒤 문이 열렸다는 한마디를 띄울 때</summary>
+        public event Action DoorOpened;
+        /// <summary>문 쪽으로 다가가 먼지가 사라져 문 앞 대화를 시작할 때. 문 플래그를 넘긴다</summary>
+        public event Action<string> DoorTalkReady;
+        /// <summary>문을 연 뒤 미로 변화가 시작될 때</summary>
+        public event Action ChangeStarted;
+        /// <summary>심연으로 빨려 들어가 가장 반짝이는 파편에 닿았을 때</summary>
+        public event Action CoreTouched;
+        private GazeCursor Cursor => _context.Cursor;
+
+        /// <summary>
+        /// 이 컴포넌트가 읽을 만남 상태를 정한다. 디렉터가 켜질 때 부른다.
+        /// context를 사용하며, _context를 바꾼다.
+        /// </summary>
+        public void Bind(IGazeContext context) => _context = context;
 
         /// <summary>
         /// 문 쪽으로 다가가기, 먼지 기다리기와 돌아오기, 경련, 심연으로 빨려 들어가기를 한 프레임 진행한다.
@@ -165,7 +182,7 @@ namespace EyeMaze
             _blink.RestartInterval();
             // 장면이 끝나면 회복 시간 없이 바로 움직일 수 있게 함
             _blink.EndRecover();
-            _director.ShowDoorOpenedBark();
+            DoorOpened?.Invoke();
         }
 
         /// <summary>
@@ -266,13 +283,13 @@ namespace EyeMaze
                 }
                 // 먼지 시간이 지나도 날리는 알갱이가 남아 있으면 다 사라질 때까지 기다림
                 bool dustLeft = _doorDustGate != null && _doorDustGate.HasDustLeft;
-                if (_doorRevealT >= _doorZoomInSeconds + _director.Maze.DustSeconds && !dustLeft)
+                if (_doorRevealT >= _doorZoomInSeconds + _context.Maze.DustSeconds && !dustLeft)
                 {
                     string gateFlag = _doorRevealFlag;
                     _doorRevealFlag = null;
                     _doorDustGate = null;
                     _doorRevealT = -1f;
-                    _director.StartDoorTalk(gateFlag);
+                    DoorTalkReady?.Invoke(gateFlag);
                 }
                 return;
             }
@@ -293,7 +310,7 @@ namespace EyeMaze
         /// </summary>
         private void StartChange()
         {
-            _director.OnDoorChangeStart();
+            ChangeStarted?.Invoke();
             _doorConvulseT = 0f;
             _doorTwitchStep = -1;
             _doorShakeHome = _doorShakeTarget.anchoredPosition;
@@ -342,7 +359,7 @@ namespace EyeMaze
             _abyssPullT = -1f;
             Cursor.Size = 1f;
             Cursor.Stretch = Vector2.zero;
-            _director.TouchCore();
+            CoreTouched?.Invoke();
         }
     }
 }

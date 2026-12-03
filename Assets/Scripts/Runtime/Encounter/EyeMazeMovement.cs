@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 namespace EyeMaze
@@ -8,8 +10,8 @@ namespace EyeMaze
     /// </summary>
     public class EyeMazeMovement : MonoBehaviour
     {
-        [Header("연결")]
-        [SerializeField] private EyeMazeDirector _director;
+        // 만남 상태. 디렉터가 Bind로 넘긴다.
+        private IGazeContext _context;
 
         [Header("이동")]
         [Tooltip("초당 이동 거리")]
@@ -105,9 +107,25 @@ namespace EyeMaze
         public bool IsKnockedBack => _knockbackT >= 0f;
 
         private GridMoveSettings Grid => GridOverride ?? _grid;
-        private IrisMaze Maze => _director.Maze;
-        private GazeCursor Cursor => _director.Cursor;
-        private bool Gazing => _director.CurrentMode == EyeMazeDirector.Mode.Gaze;
+        /// <summary>시선이 움직였을 때</summary>
+        public event Action Moved;
+        /// <summary>지나갈 수 없는 잠긴 문에 막혔을 때. 막은 문을 넘긴다</summary>
+        public event Action<MazeGate> GateBlocked;
+        /// <summary>미로의 가장 안쪽을 지나 동공(심연)에 들어섰을 때</summary>
+        public event Action EnteredAbyss;
+        /// <summary>동공 한가운데의 가장 반짝이는 파편에 닿았을 때</summary>
+        public event Action CoreTouched;
+        /// <summary>대화 칸에 띄울 안내 글이 생겼을 때. 글을 넘긴다</summary>
+        public event Action<string> MessageRaised;
+        private IrisMaze Maze => _context.Maze;
+        private GazeCursor Cursor => _context.Cursor;
+        private bool Gazing => _context.Gazing;
+
+        /// <summary>
+        /// 이 컴포넌트가 읽을 만남 상태를 정한다. 디렉터가 켜질 때 부른다.
+        /// context를 사용하며, _context를 바꾼다.
+        /// </summary>
+        public void Bind(IGazeContext context) => _context = context;
 
         /// <summary>
         /// 속도를 0으로 두어 시선을 바로 멈춘다. 걸음과 밀려남은 그대로 둔다.
@@ -178,11 +196,11 @@ namespace EyeMaze
         public void Steer(Vector2 input, float dt)
         {
             // 들여다보는 중이 아니거나 깜빡임, 문 연출, 대화 칸의 글, 열쇠 끼우기 중이면 이동 입력을 받지 않는다.
-            if (_director.SteerBlocked) { _velocity = Vector2.zero; return; }
+            if (_context.SteerBlocked) { _velocity = Vector2.zero; return; }
             // 밀려나는 동안에는 이동 입력을 받지 않는다.
             if (_knockbackT >= 0f) { _velocity = Vector2.zero; return; }
             // 칸 단위 이동은 미로 안에서만 쓰고, 심연에서는 아래의 자유 이동을 쓴다.
-            if (Grid.Enabled && !_director.InAbyss) { _velocity = Vector2.zero; SteerGrid(input, dt); return; }
+            if (Grid.Enabled && !_context.InAbyss) { _velocity = Vector2.zero; SteerGrid(input, dt); return; }
             Vector2 target = Vector2.ClampMagnitude(input, 1f) * _moveSpeed;
             _velocity = Vector2.MoveTowards(_velocity, target, _acceleration * _moveSpeed * dt);
             if (_velocity.sqrMagnitude <= 1e-8f) return;
@@ -204,7 +222,7 @@ namespace EyeMaze
         {
             if (!_bumpEnabled) return;
             // 파편을 읽기 시작한 프레임에는 밀려남을 시작하지 않는다.
-            if (!Gazing || _director.InAbyss || _director.IsReading) return;
+            if (!Gazing || _context.InAbyss || _context.IsReading) return;
             if (_bumpCooldownT > 0f || _knockbackT >= 0f) return;
             if (_hitRadial == 0 && _hitTangent == 0) return;
 
@@ -292,7 +310,7 @@ namespace EyeMaze
         {
             if (_bumpCooldownT > 0f) _bumpCooldownT -= dt;
             if (_knockbackT < 0f) return;
-            if (!Gazing || _director.InAbyss || Maze == null || Cursor == null) { _knockbackT = -1f; return; }
+            if (!Gazing || _context.InAbyss || Maze == null || Cursor == null) { _knockbackT = -1f; return; }
 
             // 처음엔 빠르고 끝은 느리게 밀리도록 ease-out 곡선의 증가분만큼 옮긴다.
             float duration = Mathf.Max(0.01f, _knockbackSeconds);
@@ -319,7 +337,7 @@ namespace EyeMaze
 
             Cursor.Radius = r;
             Cursor.Angle = Mathf.Repeat(a, 360f);
-            _director.OnMoved();
+            Moved?.Invoke();
         }
 
         /// <summary>
@@ -340,7 +358,7 @@ namespace EyeMaze
 
             TickGridLanding(dt);
             if (_gridStepT >= 0f && !AdvanceGridStep(dt)) return;
-            if (axis == Vector2.zero || !Gazing || _director.InAbyss) return;
+            if (axis == Vector2.zero || !Gazing || _context.InAbyss) return;
             if (!_gridPressPending && _gridHoldT < Grid.RepeatDelay) return;
             // 누르고 있어 이어 가는 걸음은 따로 정한 시간을 쓴다.
             _gridChained = !_gridPressPending;
@@ -369,7 +387,7 @@ namespace EyeMaze
             // 걷는 동안은 가는 쪽으로 늘어나고, 벽에 튕길 때는 벽 쪽으로 납작해진다.
             float wave = Mathf.Sin(_gridStepT * Mathf.PI);
             Cursor.Stretch = _gridBounce ? Perp(_gridMoveDir) * (Grid.Stretch * wave) : _gridMoveDir * (Grid.Stretch * wave);
-            _director.OnMoved();
+            Moved?.Invoke();
             if (_gridStepT < 1f) return false;
             _gridStepT = -1f;
             Cursor.Stretch = Vector2.zero;
@@ -378,7 +396,7 @@ namespace EyeMaze
             _gridLandT = 0f;
             if (_gridToAbyss && Gazing)
             {
-                _director.EnterAbyss();
+                EnteredAbyss?.Invoke();
                 // 가운데에 도착했으므로 파편 닿음 판정을 바로 한다.
                 MoveInAbyss(Vector2.zero);
             }
@@ -533,10 +551,10 @@ namespace EyeMaze
                     toSector = Maze.Mod(s - 1);
                     break;
             }
-            if (open && gate != null && !gate.CanPass(_director.Person))
+            if (open && gate != null && !gate.CanPass(_context.Person))
             {
                 if (!report) return false;
-                _director.GateBlocked(gate);
+                GateBlocked?.Invoke(gate);
                 StartGridBounce(dir);
                 return false;
             }
@@ -621,7 +639,7 @@ namespace EyeMaze
             Vector2Int dir = SquareGrid.GridDirection(axis);
             if (!SquareGrid.IsOpen(cell, dir))
             {
-                if (SquareGrid.IsClosedGate(cell, dir)) _director.ShowMessage(SquareGrid.GateLockedMessage);
+                if (SquareGrid.IsClosedGate(cell, dir)) MessageRaised?.Invoke(SquareGrid.GateLockedMessage);
                 SquareGrid.GlowWall(cell, dir, Grid.WallGlowColor, Grid.WallGlowSeconds);
                 _bumpFlash = Mathf.Max(_bumpFlash, 0.3f);
                 StartSquareBounce(dir);
@@ -671,7 +689,7 @@ namespace EyeMaze
         /// </summary>
         public void WarpGazeTo(Vector2 mazeLocal, bool flash)
         {
-            if (!Gazing || _director.InAbyss || Maze == null || Cursor == null) return;
+            if (!Gazing || _context.InAbyss || Maze == null || Cursor == null) return;
             StopBump();
             _velocity = Vector2.zero;
             _gridStepT = -1f;
@@ -689,7 +707,7 @@ namespace EyeMaze
         /// </summary>
         public void WarpGaze(int ring, int sector)
         {
-            if (!Gazing || _director.InAbyss || Maze == null || Cursor == null) return;
+            if (!Gazing || _context.InAbyss || Maze == null || Cursor == null) return;
             StopBump();
             _velocity = Vector2.zero;
             _gridStepT = -1f;
@@ -724,7 +742,7 @@ namespace EyeMaze
             {
                 float r = Cursor.Radius;
                 float a = Cursor.Angle;
-                if (_director.InAbyss) { MoveInAbyss(step); continue; }
+                if (_context.InAbyss) { MoveInAbyss(step); continue; }
                 float rad = a * Mathf.Deg2Rad;
                 var radialU = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
                 var tangentU = new Vector2(-Mathf.Sin(rad), Mathf.Cos(rad));
@@ -740,15 +758,15 @@ namespace EyeMaze
                 if (Mathf.Abs(dr) > 1e-6f) ResolveRadial(ref r, ref a, dr);
                 if (!Gazing) return;
                 bool radialBlocked = _hitRadial != 0;
-                if (_cornerAssist && radialBlocked && !_director.InAbyss)
+                if (_cornerAssist && radialBlocked && !_context.InAbyss)
                 {
                     // 주로 안쪽/바깥쪽으로 가려던 걸음이면 옆 칸 입구로 비켜 가고, 아니면 벽을 따라 제 속도로 미끄러진다.
                     bool rounded = Mathf.Abs(dr) > Mathf.Abs(dTan) && TryRoundCorner(r, ref a, dr, len);
                     if (!rounded && Mathf.Abs(dTan) >= _slideMinRatio * len) dTan = Mathf.Sign(dTan) * len;
                 }
-                if (!_director.InAbyss && Mathf.Abs(dTan) > 1e-6f) ResolveAngular(ref r, ref a, dTan);
+                if (!_context.InAbyss && Mathf.Abs(dTan) > 1e-6f) ResolveAngular(ref r, ref a, dTan);
                 // 둘레로 막혔으면 남은 걸음을 안쪽/바깥쪽 이동에 돌려 벽을 따라 제 속도로 미끄러진다.
-                if (_cornerAssist && _hitTangent != 0 && !radialBlocked && !_director.InAbyss && Mathf.Abs(dr) >= _slideMinRatio * len)
+                if (_cornerAssist && _hitTangent != 0 && !radialBlocked && !_context.InAbyss && Mathf.Abs(dr) >= _slideMinRatio * len)
                 {
                     ResolveRadial(ref r, ref a, Mathf.Sign(dr) * (len - Mathf.Abs(dr)));
                     if (!Gazing) return;
@@ -759,7 +777,7 @@ namespace EyeMaze
                 Cursor.Radius = r;
                 Cursor.Angle = Mathf.Repeat(a, 360f);
             }
-            _director.OnMoved();
+            Moved?.Invoke();
         }
 
         /// <summary>
@@ -793,7 +811,7 @@ namespace EyeMaze
                 if (CanCrossArc(ring, s, r, ref a))
                 {
                     r = target;
-                    if (ring == Maze.Rings - 1 && r < innerB) _director.EnterAbyss();
+                    if (ring == Maze.Rings - 1 && r < innerB) EnteredAbyss?.Invoke();
                     return;
                 }
                 r = Mathf.Max(r, innerB + m);
@@ -859,7 +877,7 @@ namespace EyeMaze
         private bool CanCrossArc(int arcRing, int sector, float r, ref float a)
         {
             if (!Maze.IsArcOpen(arcRing, sector, out MazeGate gate)) return false;
-            if (gate != null && !gate.CanPass(_director.Person)) { _director.GateBlocked(gate); return false; }
+            if (gate != null && !gate.CanPass(_context.Person)) { GateBlocked?.Invoke(gate); return false; }
 
             float d = Maze.SectorDeg;
             float mDeg = _wallMargin / Mathf.Max(0.2f, r) * Mathf.Rad2Deg;
@@ -899,7 +917,7 @@ namespace EyeMaze
             int next = Maze.Mod(s + side);
             if (!Maze.IsRadialOpen(ring, side > 0 ? s : next)) return false;
             if (!Maze.IsArcOpen(arcRing, next, out MazeGate gate)) return false;
-            if (gate != null && !gate.CanPass(_director.Person)) return false;
+            if (gate != null && !gate.CanPass(_context.Person)) return false;
             // 경계를 넘어 벽 간격만큼 들어갈 때까지만 옮긴다.
             float move = Mathf.Min(len, dist + _wallMargin);
             a += side * move / rr * Mathf.Rad2Deg;
@@ -937,8 +955,8 @@ namespace EyeMaze
             if (p.magnitude > limit) p = p.normalized * limit;
             Cursor.Radius = p.magnitude;
             if (p.sqrMagnitude > 1e-8f) Cursor.Angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, 360f);
-            float touch = _director.Core != null ? _director.Core.TouchRadius : 0.22f;
-            if (Cursor.Radius <= touch) _director.TouchCore();
+            float touch = _context.Core != null ? _context.Core.TouchRadius : 0.22f;
+            if (Cursor.Radius <= touch) CoreTouched?.Invoke();
         }
     }
 }
