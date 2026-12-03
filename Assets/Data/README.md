@@ -13,7 +13,6 @@ Data/
   Dialogue/            ← 인물·회차 또는 씬 파일. 한 파일에 필드 대사(talk), 정해진 순간의 글(line), 상담 장면·선택지·반응(scene, choice, reply), 결말(ending)을 게임 순서대로 둔다
     Eunjae_Day1.csv    ← 은재 1회차 (은재 어머니의 필드 대사 포함)
     Navigator_Day1.csv ← 항로 관리자 1회차 (테스트 씬 NavigatorTest)
-    Navigator_Day1_Mutiny.csv ← 1회차 진짜 엔딩 뒤 이어지는 대화와 반란 미로
     Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
     Facility_Day1.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
     FacilityManager_Day1.csv ← FacilityEnd: 미로 뒤 나디아와의 대화
