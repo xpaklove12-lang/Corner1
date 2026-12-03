@@ -143,12 +143,27 @@ namespace EyeMaze
         private float _stageT;
         private Vector2 _throwFrom;
         private float _throwFromAngle;
+        // 망치질하는 사람 그리기
+        private RepairWorkerRig _rig;
 
         private int WorkDays => _beatCounts.Count;
         private int BeatsToday => _beatCounts[Mathf.Min(_day, WorkDays - 1)];
         private float IntervalToday => _beatIntervals[Mathf.Min(_day, _beatIntervals.Count - 1)] * (1f + _assistSlowPerLevel * _assistLevel);
         private float HitWindow => Mathf.Min(_hitWindow + _assistWindowPerLevel * _assistLevel, IntervalToday * 0.5f);
         private float SwingHoldEnd => _swingDownSeconds + _swingHoldSeconds;
+
+        /// <summary>망치질하는 사람을 그릴 값. Inspector 값으로 매번 만들어 Play 중 바꾼 값도 바로 반영한다.</summary>
+        private RepairWorkerRig.Pose WorkerPose => new RepairWorkerRig.Pose
+        {
+            GapX = _workerGapX,
+            Follow = _workerFollow,
+            Shoulder = _shoulder,
+            UpperArmLength = _upperArmLength,
+            ForeArmLength = _foreArmLength,
+            ElbowClockwise = _elbowClockwise,
+            HeadDropAngle = _headDropAngle,
+            RestHand = _restHand,
+        };
 
         protected override void Awake()
         {
@@ -160,6 +175,7 @@ namespace EyeMaze
             }
             _nailState = new int[_nails.Count];
             _nailT = new float[_nails.Count];
+            _rig = new RepairWorkerRig(_worker, _upperArm, _foreArm, _head);
         }
 
         /// <summary>
@@ -464,50 +480,8 @@ namespace EyeMaze
         /// </summary>
         private void UpdateWorker(float dt, bool snap)
         {
-            Vector2 body = _worker.anchoredPosition;
-            if (_stage != Stage.Throw)
-            {
-                float target = _hammer.anchoredPosition.x + _workerGapX;
-                body.x = snap ? target : Mathf.Lerp(body.x, target, 1f - Mathf.Exp(-_workerFollow * dt));
-                // 망치가 갑자기 멀리 옮겨 가도 손이 손잡이에서 떨어지지 않게, 팔이 닿는 거리 안으로 몸을 당긴다.
-                Vector2 grip = _hammer.anchoredPosition;
-                float reach = _upperArmLength + _foreArmLength - 1f;
-                float dy = grip.y - (body.y + _shoulder.y);
-                float dxMax = Mathf.Sqrt(Mathf.Max(0f, reach * reach - dy * dy));
-                body.x = Mathf.Clamp(body.x, grip.x - dxMax - _shoulder.x, grip.x + dxMax - _shoulder.x);
-                _worker.anchoredPosition = body;
-            }
-            Vector2 shoulder = body + _shoulder;
-            Vector2 hand = _hammer.anchoredPosition;
-            if (_stage == Stage.Throw)
-            {
-                // 던진 손이 천천히 내려가고 고개가 떨어진다.
-                float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_stageT / _throwSeconds));
-                hand = Vector2.Lerp(_throwFrom, shoulder + _restHand, t);
-                _head.localEulerAngles = new Vector3(0f, 0f, _headDropAngle * t);
-            }
-            PlaceArm(shoulder, hand);
-        }
-
-        /// <summary>
-        /// 어깨에서 손까지 위팔과 아래팔 두 마디로 잇는다. 닿지 않으면 손 쪽으로 쭉 뻗는다.
-        /// shoulder, hand, 두 팔의 관절 사이 길이, _elbowClockwise를 사용하며, 위팔과 아래팔의 자리와 각도를 바꾼다.
-        /// </summary>
-        private void PlaceArm(Vector2 shoulder, Vector2 hand)
-        {
-            float a = _upperArmLength;
-            float b = _foreArmLength;
-            Vector2 d = hand - shoulder;
-            float dist = Mathf.Clamp(d.magnitude, Mathf.Abs(a - b) + 0.01f, a + b - 0.01f);
-            float baseAngle = Mathf.Atan2(d.y, d.x);
-            float bend = Mathf.Acos(Mathf.Clamp((a * a + dist * dist - b * b) / (2f * a * dist), -1f, 1f)) * (_elbowClockwise ? -1f : 1f);
-            float upper = baseAngle + bend;
-            Vector2 elbow = shoulder + new Vector2(Mathf.Cos(upper), Mathf.Sin(upper)) * a;
-            Vector2 fore = hand - elbow;
-            _upperArm.anchoredPosition = shoulder;
-            _upperArm.localEulerAngles = new Vector3(0f, 0f, upper * Mathf.Rad2Deg);
-            _foreArm.anchoredPosition = elbow;
-            _foreArm.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(fore.y, fore.x) * Mathf.Rad2Deg);
+            if (_stage == Stage.Throw) _rig.Slump(Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_stageT / _throwSeconds)), _throwFrom, WorkerPose);
+            else _rig.Hold(dt, snap, _hammer.anchoredPosition, WorkerPose);
         }
 
         /// <summary>
