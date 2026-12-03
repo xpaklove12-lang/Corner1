@@ -2,6 +2,8 @@
 
 접두어 `PULSE` · 다음 번호 `PULSE-16`
 
+> 이 영역은 지금 게임에 없다. 박동 미로 시험 씬(`PulseJinTrial`)과 `Assets/PulseMaze` 폴더(스크립트, 그림, 프리팹)를 지웠다. 아래 내용은 다시 만들 때 참고하도록 남긴 기록이고, ID는 다시 쓰지 않는다. 코드는 커밋 `407c461`의 `Assets/PulseMaze/Scripts`에서 볼 수 있다.
+
 상대의 눈 속 동그란 미로를 돌아다니며, 심장 박동에 맞춰 밀고 들어오는 벽을 피하고 단서를 열어 상대의 반응을 버텨 낸다. 인물마다 바탕 위에 그 사람만의 패턴이 하나 더 얹힌다.
 
 ## 흐름
@@ -99,15 +101,15 @@ flowchart TD
 
 | 기능 | 코드 |
 | --- | --- |
-| PULSE-01 | `PulseMazeLayout.Generate`, `PulseMazeLayout.Move` |
-| PULSE-02 | `PulseMazeThreats.SelectPushes`, `PulseMazeThreats.PushContact` |
-| PULSE-03 | `PulseMazeTrial.RegisterHit`, `PulseMazeTrial.CheckClues`, `PulseMazeTrial.OnPuzzleSolved` |
-| PULSE-04 | `PulseFloodPuzzle.Open`, `PulseMazeTrial.OpenPuzzle` |
-| PULSE-05 | `PulseMazeTrial.ShowMessage`, `PulseMazeTrial.TickMessage` |
-| PULSE-06 | `PulseMazeTrial.StartReaction`, `PulseMazeThreats.BeginReaction` |
-| PULSE-07 | `PulseMazeTrial.TickRecovery`, `PulseMazeTrial.ApplyTurnVisual`, `PulseMazeThreats.CloseGapsInLayer` |
-| PULSE-08 | `PulseMazeThreats.UpdateFlights`, `PulseMazeThreats.RestoreGaps` |
-| PULSE-09 | `PulseMazeThreats.StartWave`, `PulseMazeThreats.FindClearRange`, `PulseMazeThreats.DrawWaveMarks` |
-| PULSE-10 | `PulseMazeTrial.ReturnToSavePoint`, `PulseMazeTrial.Finish` |
-| PULSE-11 | `PulseDevKeys`, `PulseMazeThreats.SetFlightsBlocked` |
-| PULSE-12 | `PulseMazeTrial.TickReturn`, `PulseMazeTrial.ApplyHitFade`, `PulseCursorDust.Burst` |
+| PULSE-01 | 지움. 커밋 407c461의 PulseMazeLayout.Generate, PulseMazeLayout.Move |
+| PULSE-02 | 지움. 커밋 407c461의 PulseMazeThreats.SelectPushes, PulseMazeThreats.PushContact |
+| PULSE-03 | 지움. 커밋 407c461의 PulseMazeTrial.RegisterHit, PulseMazeTrial.CheckClues, PulseMazeTrial.OnPuzzleSolved |
+| PULSE-04 | 지움. 커밋 407c461의 PulseFloodPuzzle.Open, PulseMazeTrial.OpenPuzzle |
+| PULSE-05 | 지움. 커밋 407c461의 PulseMazeTrial.ShowMessage, PulseMazeTrial.TickMessage |
+| PULSE-06 | 지움. 커밋 407c461의 PulseMazeTrial.StartReaction, PulseMazeThreats.BeginReaction |
+| PULSE-07 | 지움. 커밋 407c461의 PulseMazeTrial.TickRecovery, PulseMazeTrial.ApplyTurnVisual, PulseMazeThreats.CloseGapsInLayer |
+| PULSE-08 | 지움. 커밋 407c461의 PulseMazeThreats.UpdateFlights, PulseMazeThreats.RestoreGaps |
+| PULSE-09 | 지움. 커밋 407c461의 PulseMazeThreats.StartWave, PulseMazeThreats.FindClearRange, PulseMazeThreats.DrawWaveMarks |
+| PULSE-10 | 지움. 커밋 407c461의 PulseMazeTrial.ReturnToSavePoint, PulseMazeTrial.Finish |
+| PULSE-11 | 지움. 커밋 407c461의 PulseDevKeys, PulseMazeThreats.SetFlightsBlocked |
+| PULSE-12 | 지움. 커밋 407c461의 PulseMazeTrial.TickReturn, PulseMazeTrial.ApplyHitFade, PulseCursorDust.Burst |

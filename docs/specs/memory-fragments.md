@@ -140,7 +140,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | 기능 | 찾을 곳 |
 |---|---|
 | MEM-01 | `MemoryFragment`, `FragmentFeedback.UpdateGlows` |
-| MEM-02 | `FragmentFeedback.PlayRing`, `EyeMazeUI.OnFragmentPickedUp` |
+| MEM-02 | `FragmentFeedback.PlayRing`, `MazeUI.OnClueAdded` |
 | MEM-03 | `EyeMazeDirector.CheckFragment` |
 | MEM-04 | `FlashbackPlayer.Play`, `FlashbackPlayer.EnterRoom` |
 | MEM-05 | `FlashbackPlayer.TickRoom`, `FlashbackPlayer.Interact` |

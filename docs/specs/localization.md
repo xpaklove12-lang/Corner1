@@ -120,7 +120,6 @@ flowchart TD
 - 새 uGUI `Text`는 KoPub바탕으로 만든다. 28px 이상은 `KoPub Batang Medium`, 26px 이하는 `KoPub Batang Bold`, 줄 간격은 도트 글꼴 때 값의 1.212배(1.15 → 1.39)다. TMP 글은 `KoPub Batang Medium SDF`를 쓴다.
 - 예외로 만남 대화 칸의 `반응` 글(`만남 UI/대화 칸/속지/반응`)은 위아래 여백에 맞춰 줄 간격이 1.25다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
 - 언어별 글꼴(`LocConfig`)은 모두 비어 있어 `GameSettings.ApplyFonts`가 씬에 저장된 KoPub바탕을 그대로 둔다.
-- 박동 미로 시험 씬(`PulseJinTrial`)은 빌드에 없어 갈무리11 그대로다.
 - KoPub 글꼴 약관은 배포할 때 약관 안내를 요구한다. 출시 전에 크레딧이나 동봉 문서에 넣는다.
 
 </details>
