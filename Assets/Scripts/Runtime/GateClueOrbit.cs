@@ -191,7 +191,7 @@ namespace EyeMaze
             _missT = -1f;
             _conclusionText = _director.ConclusionText;
             Color sum = Color.clear;
-            foreach (string f in _shown) sum += _director.ClueColor(f);
+            foreach (string f in _shown) sum += _director.Inventory.ClueColor(f);
             _conclusionColor = _shown.Count > 0 ? sum / _shown.Count : Color.white;
             _conclusionColor.a = 1f;
             _conclusionKey.Seed = KeyGraphic.SeedOf(_conclusionText);
@@ -344,10 +344,10 @@ namespace EyeMaze
 
                 string flag = _shown[i];
                 key.Seed = KeyGraphic.SeedOf(flag);
-                key.Broken = _director.NeedsCombining(flag);
+                key.Broken = _director.Inventory.NeedsCombining(flag);
                 // 조각 크기 넘기기
-                key.Portion = _director.CluePortion(flag);
-                Color c = Color.Lerp(_director.ClueColor(flag), Color.white, flash);
+                key.Portion = _director.Inventory.CluePortion(flag);
+                Color c = Color.Lerp(_director.Inventory.ClueColor(flag), Color.white, flash);
                 // 틀린 답이면 실패 색으로 물들임
                 c = Color.Lerp(c, _missColor, fail);
                 c.a = _alpha;
@@ -362,7 +362,7 @@ namespace EyeMaze
                 key.rectTransform.localScale = Vector3.one * (1f - _depthScale * Mathf.Sin(rad) * 0.5f);
 
                 Text label = _labels[i];
-                string title = _director.ClueTitle(flag);
+                string title = _director.Inventory.ClueTitle(flag);
                 if (label.text != title) label.text = title;
                 Color lc = label.color;
                 lc.a = _alpha * labelAlpha;

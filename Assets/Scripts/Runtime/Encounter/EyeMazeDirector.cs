@@ -43,7 +43,7 @@ namespace EyeMaze
         /// <summary>잠긴 문에 막힌 것을 기다리는 줄에 넣을 때 쓰는 내부 표시. 꺼낼 때 gate나 gate_wait로 바뀐다</summary>
         private const string PENDING_APPROACH = "approach:";
         /// <summary>두 구슬을 조합할 때의 계기. 뒤에 두 단서 플래그를 +로 이어 붙인다(순서 상관없음)</summary>
-        private const string TRIGGER_COMBINE = "combine:";
+        private const string TRIGGER_COMBINE = ClueInventory.TRIGGER_COMBINE;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("maze")] private IrisMaze _maze;
@@ -175,17 +175,7 @@ namespace EyeMaze
         [NonSerialized] private readonly HashSet<string> _readyGatesBefore = new HashSet<string>();
         [NonSerialized] private readonly HashSet<string> _readyGatesNow = new HashSet<string>();
         [NonSerialized] private bool _gateHintPending;
-        // 자물쇠에 끼워 쓴 열쇠, 맞는 열쇠가 자물쇠로 날아가는 중인지, 자동 문 앞 대화 중인지, 그 대화가 끝날 때 켤 플래그
-        [NonSerialized] private readonly HashSet<string> _consumedClues = new HashSet<string>();
-        // 조합으로 만든 구슬과 그 색, 단서 칸에 보일 단서 목록과 플래그별 파편
-        [NonSerialized] private readonly List<string> _madeKeys = new List<string>();
-        [NonSerialized] private readonly Dictionary<string, Color> _madeKeyColors = new Dictionary<string, Color>();
-        // 단서별 조각 크기와 그 값을 계산한 대화 장면. 장면이 바뀌면 다시 계산한다.
-        [NonSerialized] private readonly Dictionary<string, float> _portionCache = new Dictionary<string, float>();
-        [NonSerialized] private DialogueScript _portionScript;
-        [NonSerialized] private readonly List<string> _clueList = new List<string>();
         [NonSerialized] private readonly List<string> _gateAskClues = new List<string>();
-        [NonSerialized] private readonly Dictionary<string, MemoryFragment> _fragmentByFlag = new Dictionary<string, MemoryFragment>();
         // 조합 대화의 장면과 두 단서
         [NonSerialized] private DialogueScript.Node _combineNode;
         [NonSerialized] private string _combineA;
@@ -253,6 +243,8 @@ namespace EyeMaze
         [NonSerialized] private bool _puzzleReading;
         // 책상 화면을 쓰는 씬인지. GameFlow가 시작할 때 알린다.
         [NonSerialized] private bool _deskView;
+        // 단서 칸. 처음 쓸 때 만든다.
+        [NonSerialized] private ClueInventory _inventory;
 
         /// <summary>화면에 보여줄 선택지 하나 (뒤로가기 포함)</summary>
         // 빨간 문 질문에서 문을 여는 답을 골라 구슬 넣는 장면을 보여 줄 때 알림 추가
@@ -272,6 +264,8 @@ namespace EyeMaze
             public string OrbFlag;
         }
 
+        /// <summary>단서 칸에 든 단서(주운 파편과 조합한 구슬)</summary>
+        public ClueInventory Inventory => _inventory ??= new ClueInventory(() => Fragments, () => Script);
         public IrisMaze Maze => _maze;
         public GazeCursor Cursor => _cursor;
         public Person Person => _person;
@@ -1167,7 +1161,7 @@ namespace EyeMaze
         /// <summary>
         /// 결론 구슬이 문에 박히면 GateClueOrbit이 부른다. 정답의 동공 변화, 플래그, 감정을 반영하고 열린 문을 연출 차례에 넣은 뒤 미로로 돌아간다.
         /// 정답 반응은 문 열림 연출 뒤에 보이도록 미뤄 둔다. 빨간 문 질문이면 대신 결론 구슬 색으로 구슬 넣는 장면을 열고 합쳐진 단서를 단서 칸에서 뺀다.
-        /// 결론 연출 상태를 사용하며, 동공, 플래그, 감정, 대화 기록, 문 열림 차례, 미뤄 둔 반응, 모드(빨간 문이면 열쇠 사용 대기와 _consumedClues)를 바꾸고 결론 연출 상태를 비운다.
+        /// 결론 연출 상태를 사용하며, 동공, 플래그, 감정, 대화 기록, 문 열림 차례, 미뤄 둔 반응, 모드(빨간 문이면 열쇠 사용 대기와 쓴 단서)를 바꾸고 결론 연출 상태를 비운다.
         /// </summary>
         public void FinishConclusion()
         {
@@ -1183,7 +1177,7 @@ namespace EyeMaze
             if (abyssNode != null && StartAnswerOrb(abyssNode, o, orbColor, KeyGraphic.SeedOf(o.Text)))
             {
                 // 합쳐진 구슬들은 결론 구슬 하나가 되었으므로 장면을 연 뒤 단서 칸에서 모두 뺌
-                foreach (string f in merged) _consumedClues.Add(f);
+                foreach (string f in merged) Inventory.Consume(f);
                 return;
             }
             if (_person != null) _person.Dilation = Mathf.Clamp01(_person.Dilation + o.Dilation);
@@ -1218,7 +1212,7 @@ namespace EyeMaze
         private Color ConclusionColor()
         {
             Color sum = Color.clear;
-            foreach (string f in _conclusionClues) sum += ClueColor(f);
+            foreach (string f in _conclusionClues) sum += Inventory.ClueColor(f);
             Color c = _conclusionClues.Count > 0 ? sum / _conclusionClues.Count : Color.white;
             c.a = 1f;
             return c;
@@ -1780,9 +1774,7 @@ namespace EyeMaze
             _situationShownNode = null;
             _pendingSituation = null;
             _messageUnread = false;
-            _consumedClues.Clear();
-            _madeKeys.Clear();
-            _madeKeyColors.Clear();
+            Inventory.Clear();
             _combineNode = null;
             _combineHintShown = false;
             IsCombining = false;
@@ -2011,7 +2003,7 @@ namespace EyeMaze
                 // 새로 나타난 파편은 시선이 그 칸을 벗어났다 다시 들어올 때 줍는다
                 if (_pickupWait.Contains(f)) continue;
                 // 층 맞추기 퍼즐이 붙은 파편은 퍼즐을 풀어야 줍는다. 조각은 힘이 약해 퍼즐 없이 줍고, 온전한 구슬만 퍼즐을 연다.
-                if (Application.isPlaying && f.Puzzle != null && !f.Puzzle.IsSolved && CluePortion(f.Flag) >= 1f)
+                if (Application.isPlaying && f.Puzzle != null && !f.Puzzle.IsSolved && Inventory.CluePortion(f.Flag) >= 1f)
                 {
                     OpenPuzzle(f);
                     return;
@@ -2153,67 +2145,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서 칸에 보일 단서 플래그 목록을 만든다. 주운 미로 파편(씬 순서) 뒤에 조합으로 만든 구슬(만든 순서)이 오고, 쓴 단서는 뺀다.
-        /// 파편들과 _madeKeys, _consumedClues를 사용하며, 다시 채운 목록을 반환하고 _fragmentByFlag를 다시 채운다.
-        /// </summary>
-        public IReadOnlyList<string> Clues()
-        {
-            _clueList.Clear();
-            _fragmentByFlag.Clear();
-            foreach (MemoryFragment f in Fragments)
-            {
-                _fragmentByFlag[f.Flag] = f;
-                if (f.Collected && !_consumedClues.Contains(f.Flag)) _clueList.Add(f.Flag);
-            }
-            foreach (string k in _madeKeys)
-                if (!_consumedClues.Contains(k)) _clueList.Add(k);
-            return _clueList;
-        }
-
-        /// <summary>
-        /// 단서 플래그의 미로 파편을 찾는다. 조합으로 만든 구슬이면 null이다.
-        /// flag와 _fragmentByFlag(없으면 파편들)를 사용하며, 파편 또는 null을 반환한다.
-        /// </summary>
-        public MemoryFragment ClueFragment(string flag)
-        {
-            if (string.IsNullOrEmpty(flag)) return null;
-            if (_fragmentByFlag.TryGetValue(flag, out MemoryFragment f)) return f;
-            foreach (MemoryFragment m in Fragments) if (m.Flag == flag) return m;
-            return null;
-        }
-
-        /// <summary>
-        /// 단서의 이름을 가져온다. 파편이면 파편 이름, 조합한 구슬이면 Flags.csv의 title이다.
-        /// flag를 사용하며, 이름을 반환한다.
-        /// </summary>
-        public string ClueTitle(string flag)
-        {
-            MemoryFragment f = ClueFragment(flag);
-            return f != null ? f.Title : Flags.TitleOf(flag) ?? flag;
-        }
-
-        /// <summary>
-        /// 단서의 설명 글을 가져온다. 파편이면 파편 글, 조합한 구슬이면 Flags.csv의 text다.
-        /// flag를 사용하며, 설명 글을 반환한다.
-        /// </summary>
-        public string ClueText(string flag)
-        {
-            MemoryFragment f = ClueFragment(flag);
-            return f != null ? f.Text : Flags.TextOf(flag) ?? "";
-        }
-
-        /// <summary>
-        /// 단서 구슬의 색을 가져온다. 파편이면 미로 속 빛 색, 조합한 구슬이면 조합한 두 구슬 색을 섞은 색이다.
-        /// flag를 사용하며, 색을 반환한다.
-        /// </summary>
-        public Color ClueColor(string flag)
-        {
-            MemoryFragment f = ClueFragment(flag);
-            if (f != null) return f.Tint;
-            return _madeKeyColors.TryGetValue(flag, out Color c) ? c : Color.white;
-        }
-
-        /// <summary>
         /// 지금 의문을 띄운 문을 여는 구슬의 색을 정한다. 그 구슬을 아직 만들지 않았어도 조합 장면을 거슬러 올라가 만들어질 색을 계산한다.
         /// _questionGate와 그 문의 gate 계기 장면을 사용하며, 색을 반환하고 문이 없거나 구슬을 알 수 없으면 null을 반환한다.
         /// </summary>
@@ -2222,32 +2153,8 @@ namespace EyeMaze
             if (_questionGate == null) return null;
             DialogueScript.Choice choice = GateChoice(_questionGate.RequiredFlag, out _);
             if (choice == null || choice.Need.Length == 0) return null;
-            return KeyColorOf(choice.Need[0], 0);
+            return Inventory.KeyColorOf(choice.Need[0]);
         }
-
-        /// <summary>
-        /// 단서 구슬의 색을 계산한다. 파편이나 이미 만든 구슬은 그 색이고, 아직 만들지 않은 구슬은 그 구슬을 만드는 조합 장면의 두 단서 색을 섞는다.
-        /// flag와 depth(조합을 거슬러 올라간 횟수)를 사용하며, 색을 반환한다.
-        /// </summary>
-        private Color KeyColorOf(string flag, int depth)
-        {
-            if (ClueFragment(flag) != null || _madeKeyColors.ContainsKey(flag) || depth > 8) return ClueColor(flag);
-            DialogueScript s = Script;
-            if (s == null) return Color.white;
-            foreach (DialogueScript.Node n in s.Nodes)
-            {
-                if (!n.Trigger.StartsWith(TRIGGER_COMBINE) || !n.Choices.Exists(c => Array.IndexOf(c.Set, flag) >= 0)) continue;
-                string[] pair = n.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+');
-                if (pair.Length == 2) return Color.Lerp(KeyColorOf(pair[0], depth + 1), KeyColorOf(pair[1], depth + 1), 0.5f);
-            }
-            return Color.white;
-        }
-
-        /// <summary>
-        /// 단서를 구슬 홈이나 조합에 써서 단서 칸에서 사라졌는지 판단한다.
-        /// flag와 _consumedClues를 사용하며, 쓴 단서면 true를 반환한다.
-        /// </summary>
-        public bool IsClueConsumed(string flag) => _consumedClues.Contains(flag);
 
         /// <summary>
         /// 장면이 빨간 문(동공 입구)의 질문 장면인지 판단한다. 미로 스테이지에서 그 문의 gate_question 계기 장면이면 빨간 문 질문이다.
@@ -2268,7 +2175,7 @@ namespace EyeMaze
         /// </summary>
         private string AnswerOrb(DialogueScript.Choice o)
         {
-            IReadOnlyList<string> clues = Clues();
+            IReadOnlyList<string> clues = Inventory.Clues();
             foreach (string f in o.Need)
                 if (clues.Contains(f)) return f;
             return null;
@@ -2292,84 +2199,8 @@ namespace EyeMaze
             _message = "";
             ResumeMaze();
             // 결론 구슬이면 섞은 색과 결론 씨앗, 아니면 답이 쓰는 구슬의 색과 씨앗을 넘김
-            AnswerOrbChosen?.Invoke(orbColor ?? ClueColor(orb), orbSeed ?? KeyGraphic.SeedOf(orb));
+            AnswerOrbChosen?.Invoke(orbColor ?? Inventory.ClueColor(orb), orbSeed ?? KeyGraphic.SeedOf(orb));
             return true;
-        }
-
-        /// <summary>
-        /// 단서가 다른 단서와 합쳐야 하는 반쪽 구슬인지 판단한다. 어떤 combine 계기 장면의 두 단서 중 하나면 반쪽이고, 아니면 처음부터 온전한 구슬이다.
-        /// flag와 대화 장면을 사용하며, 조합 재료면 true를 반환한다.
-        /// </summary>
-        public bool NeedsCombining(string flag)
-        {
-            DialogueScript s = Script;
-            if (s == null || string.IsNullOrEmpty(flag)) return false;
-            foreach (DialogueScript.Node n in s.Nodes)
-            {
-                if (!n.Trigger.StartsWith(TRIGGER_COMBINE)) continue;
-                if (Array.IndexOf(n.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+'), flag) >= 0) return true;
-            }
-            return false;
-        }
-
-        /// <summary>
-        /// 단서 구슬이 문 구슬 하나의 몇 분의 몇 조각인지 계산한다. combine 계기 장면을 따라 더는 재료가 아닌 구슬까지 올라가,
-        /// 그 구슬과 이 단서에 든 바닥 단서 수의 비로 정한다.
-        /// flag와 대화 장면을 사용하며, 조각 크기(0~1, 1이면 온전한 구슬)를 반환하고 계산값을 _portionCache에 기억한다.
-        /// </summary>
-        public float CluePortion(string flag)
-        {
-            DialogueScript s = Script;
-            if (s == null || string.IsNullOrEmpty(flag)) return 1f;
-            if (_portionScript != s)
-            {
-                _portionCache.Clear();
-                _portionScript = s;
-            }
-            if (_portionCache.TryGetValue(flag, out float portion)) return portion;
-            string root = flag;
-            // 데이터가 돌고 돌아도 멈추게 거슬러 오르는 횟수를 막는다.
-            for (int depth = 0; depth < 64; depth++)
-            {
-                string made = CombineResultOf(s, root);
-                if (made == null) break;
-                root = made;
-            }
-            portion = root == flag ? 1f : Mathf.Clamp01((float)LeafClueCount(s, flag, 0) / LeafClueCount(s, root, 0));
-            _portionCache[flag] = portion;
-            return portion;
-        }
-
-        /// <summary>
-        /// 단서를 재료로 쓰는 combine 계기 장면을 찾아 그 조합으로 만들어지는 구슬을 찾는다.
-        /// s(대화 장면)와 flag를 사용하며, 만들어지는 구슬 플래그를 반환한다. 재료가 아니면 null이다.
-        /// </summary>
-        private static string CombineResultOf(DialogueScript s, string flag)
-        {
-            foreach (DialogueScript.Node n in s.Nodes)
-            {
-                if (!n.Trigger.StartsWith(TRIGGER_COMBINE)) continue;
-                if (Array.IndexOf(n.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+'), flag) < 0) continue;
-                foreach (DialogueScript.Choice c in n.Choices)
-                    if (c.Set.Length > 0) return c.Set[0];
-            }
-            return null;
-        }
-
-        /// <summary>
-        /// 구슬 하나에 든 바닥 단서(조합으로 만들지 않은 단서) 수를 센다. 조합으로 만드는 구슬이면 그 combine 계기 장면의 두 재료에 든 수를 더한다.
-        /// s(대화 장면), flag, depth(거슬러 내려간 횟수)를 사용하며, 바닥 단서 수를 반환한다.
-        /// </summary>
-        private static int LeafClueCount(DialogueScript s, string flag, int depth)
-        {
-            if (depth > 64) return 1;
-            foreach (DialogueScript.Node n in s.Nodes)
-            {
-                if (!n.Trigger.StartsWith(TRIGGER_COMBINE) || !n.Choices.Exists(c => Array.IndexOf(c.Set, flag) >= 0)) continue;
-                string[] pair = n.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+');
-                if (pair.Length == 2) return LeafClueCount(s, pair[0], depth + 1) + LeafClueCount(s, pair[1], depth + 1);
-            }
-            return 1;
         }
 
         /// <summary>
@@ -2448,14 +2279,11 @@ namespace EyeMaze
             string made = null;
             foreach (DialogueScript.Choice c in node.Choices)
                 foreach (string f in c.Set)
-                    if (Flags.IsOn(f) && !_madeKeys.Contains(f)) made = f;
+                    if (Flags.IsOn(f) && !Inventory.IsMade(f)) made = f;
             ResumeMaze();
             if (made != null)
             {
-                _madeKeyColors[made] = Color.Lerp(ClueColor(_combineA), ClueColor(_combineB), 0.5f);
-                _consumedClues.Add(_combineA);
-                _consumedClues.Add(_combineB);
-                _madeKeys.Add(made);
+                Inventory.AddCombined(made, _combineA, _combineB);
                 CollectReadyGates(_readyGatesNow);
                 bool newGate = _readyGatesNow.Any(g => !_readyGatesBefore.Contains(g));
                 _readyGatesBefore.Clear();
@@ -2473,7 +2301,7 @@ namespace EyeMaze
         /// <summary>
         /// 맞는 열쇠의 문 여는 장면이 끝나는 순간 열쇠를 쓰고 문을 연다. 문은 먼지로 흩어지기 시작하고, 의문 문장을 지운 뒤 그 문의 문 앞 대화를 선택지 없이 바로 시작한다.
         /// 장면이 나오는 동안 깜빡임으로 문이 다시 만들어졌으면 같은 고리에서 같은 문 플래그를 가진 지금 문을 연다.
-        /// 기억해 둔 열쇠와 문, 그 문의 gate 계기 장면을 사용하며, _consumedClues, 문 플래그, 문의 먼지, 의문 문장, 모드, 지금 장면, 자동 대화 상태를 바꾸고 문을 여는 선택지를 고른다.
+        /// 기억해 둔 열쇠와 문, 그 문의 gate 계기 장면을 사용하며, 쓴 단서, 문 플래그, 문의 먼지, 의문 문장, 모드, 지금 장면, 자동 대화 상태를 바꾸고 문을 여는 선택지를 고른다.
         /// </summary>
         public void StartKeyTalk()
         {
@@ -2492,7 +2320,7 @@ namespace EyeMaze
             // 빨간 문은 질문의 답으로 여므로 문 앞 대화 장면이 없어도 열게 함
             if (_maze != null && ring == _maze.Rings - 1)
             {
-                _consumedClues.Add(key);
+                Inventory.Consume(key);
                 Flags.Set(gateFlag);
                 if (_movement != null) _movement.StopBump();
                 if (_movement != null) _movement.Halt();
@@ -2501,7 +2329,7 @@ namespace EyeMaze
             }
             if (choice == null) return;
             // 대화가 끝날 때 열던 문을, 열쇠가 닿는 순간 열쇠 차감과 함께 열고 먼지로 흩어지게 바꿈
-            _consumedClues.Add(key);
+            Inventory.Consume(key);
             _keyGateOpened = true;
             MazeGate gate = FindKeyGate(gateFlag, ring);
             // 먼지는 문 쪽으로 다 다가간 뒤에 흩어지기 시작함
@@ -2826,7 +2654,7 @@ namespace EyeMaze
                 if (!node.Trigger.StartsWith(TRIGGER_COMBINE)) continue;
                 string[] pair = node.Trigger.Substring(TRIGGER_COMBINE.Length).Split('+');
                 if (pair.Length != 2 || !Flags.IsOn(pair[0]) || !Flags.IsOn(pair[1])) continue;
-                if (_consumedClues.Contains(pair[0]) || _consumedClues.Contains(pair[1])) continue;
+                if (Inventory.IsConsumed(pair[0]) || Inventory.IsConsumed(pair[1])) continue;
                 _combineHintShown = true;
                 _lineQueue.Enqueue(Strings.Get("msg.combine_hint"));
                 return;

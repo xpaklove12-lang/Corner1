@@ -128,7 +128,7 @@ namespace EyeMaze
             Close();
             if (flag == null) return;
             RectTransform from = KeyStartOf(row);
-            Color color = _director.ClueColor(flag);
+            Color color = _director.Inventory.ClueColor(flag);
             switch (_director.UseKey(flag))
             {
                 case EyeMazeDirector.KeyUseResult.NoLock:
@@ -159,9 +159,9 @@ namespace EyeMaze
             string flag = _target;
             Close();
             if (flag == null) return;
-            MemoryFragment f = _director.ClueFragment(flag);
+            MemoryFragment f = _director.Inventory.ClueFragment(flag);
             if (f != null) _recap.Open(f);
-            else _recap.OpenText(_director.ClueTitle(flag), _director.ClueText(flag));
+            else _recap.OpenText(_director.Inventory.ClueTitle(flag), _director.Inventory.ClueText(flag));
         }
 
         /// <summary>

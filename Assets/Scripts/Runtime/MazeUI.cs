@@ -202,7 +202,7 @@ namespace EyeMaze
         private void OnClueAdded(string flag)
         {
             _highlightFlag = flag;
-            _highlightColor = _director.ClueColor(flag);
+            _highlightColor = _director.Inventory.ClueColor(flag);
             // 강조는 목록이 나올 때 시작한다.
             _highlightT = 0f;
             _peekPending = true;
@@ -216,7 +216,7 @@ namespace EyeMaze
         {
             // 구슬 홈이나 조합에 쓴 단서는 목록에 없다.
             _rowClues.Clear();
-            foreach (string flag in d.Clues())
+            foreach (string flag in d.Inventory.Clues())
                 if (_rowClues.Count < _memoryRows.Length) _rowClues.Add(flag);
 
             // 머리글만 쓰고, 단서 칸에 남은 단서가 없으면 '비어 있음' 줄을 붙인다.
@@ -236,14 +236,14 @@ namespace EyeMaze
                 if (_memoryRows[i].gameObject.activeSelf != show) _memoryRows[i].gameObject.SetActive(show);
                 if (!show) continue;
                 string flag = _rowClues[i];
-                string title = d.ClueTitle(flag);
+                string title = d.Inventory.ClueTitle(flag);
                 // 글 앞의 점 대신 구슬 모양을 붙인다.
                 if (_memoryRowLabels[i].text != title) _memoryRowLabels[i].text = title;
                 bool fresh = _highlightT > 0f && flag == _highlightFlag;
                 bool picked = d.IsCombining && flag == d.CombineFirst;
                 Color color = picked ? _pickedRowColor : fresh ? highlight : _memories.color;
                 if (_memoryRowLabels[i].color != color) _memoryRowLabels[i].color = color;
-                Color keyColor = d.ClueColor(flag);
+                Color keyColor = d.Inventory.ClueColor(flag);
                 if (picked) keyColor.a *= _pickedRowColor.a;
                 UpdateRowKey(_memoryRowKeys[i], flag, keyColor, fresh ? progress : 1f);
             }
@@ -277,8 +277,8 @@ namespace EyeMaze
         private void UpdateRowKey(KeyGraphic key, string flag, Color color, float progress)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
-            key.Broken = _director.NeedsCombining(flag);
-            key.Portion = _director.CluePortion(flag);
+            key.Broken = _director.Inventory.NeedsCombining(flag);
+            key.Portion = _director.Inventory.CluePortion(flag);
             if (key.color != color) key.color = color;
             Vector3 scale = Vector3.one * Mathf.Lerp(_keyPopScale, 1f, Mathf.SmoothStep(0f, 1f, progress));
             if (key.rectTransform.localScale != scale) key.rectTransform.localScale = scale;
@@ -324,7 +324,7 @@ namespace EyeMaze
             float progress = 1f - _highlightT / Mathf.Max(0.01f, _highlightSeconds);
             Color color = Color.Lerp(_memories.color, _highlightColor, Mathf.Sin(progress * Mathf.PI));
             string hex = ColorUtility.ToHtmlStringRGBA(color);
-            string target = "· " + _director.ClueTitle(_highlightFlag);
+            string target = "· " + _director.Inventory.ClueTitle(_highlightFlag);
             string[] lines = summary.Split('\n');
             for (int i = 0; i < lines.Length; i++)
                 if (lines[i] == target) lines[i] = $"<color=#{hex}>{target}</color>";

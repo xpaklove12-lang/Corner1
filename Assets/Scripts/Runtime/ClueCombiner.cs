@@ -171,10 +171,10 @@ namespace EyeMaze
         private void SetupKey(KeyGraphic key, string flag, RectTransform from)
         {
             key.Seed = KeyGraphic.SeedOf(flag);
-            key.Broken = _director.NeedsCombining(flag);
+            key.Broken = _director.Inventory.NeedsCombining(flag);
             // 조각 크기 넘기기
-            key.Portion = _director.CluePortion(flag);
-            key.color = _director.ClueColor(flag);
+            key.Portion = _director.Inventory.CluePortion(flag);
+            key.color = _director.Inventory.ClueColor(flag);
             key.rectTransform.position = from.position;
             key.rectTransform.localRotation = Quaternion.identity;
             key.rectTransform.localScale = Vector3.one * _startScale;
@@ -299,10 +299,10 @@ namespace EyeMaze
             _phase = Phase.Fly;
             _keyB.gameObject.SetActive(false);
             _keyA.Seed = KeyGraphic.SeedOf(made);
-            _keyA.Broken = _director.NeedsCombining(made);
+            _keyA.Broken = _director.Inventory.NeedsCombining(made);
             // 합쳐진 구슬의 조각 크기 넘기기
-            _keyA.Portion = _director.CluePortion(made);
-            Color madeColor = _director.ClueColor(made);
+            _keyA.Portion = _director.Inventory.CluePortion(made);
+            Color madeColor = _director.Inventory.ClueColor(made);
             RectTransform rt = _keyA.rectTransform;
             rt.position = CenterWorld(Vector2.zero);
             rt.localRotation = Quaternion.identity;

@@ -284,9 +284,9 @@ namespace EyeMaze
             if (orb.gameObject.activeSelf != show) orb.gameObject.SetActive(show);
             if (!show) return;
             orb.Seed = KeyGraphic.SeedOf(flag);
-            orb.Broken = _director.NeedsCombining(flag);
-            orb.Portion = _director.CluePortion(flag);
-            Color color = _director.ClueColor(flag);
+            orb.Broken = _director.Inventory.NeedsCombining(flag);
+            orb.Portion = _director.Inventory.CluePortion(flag);
+            Color color = _director.Inventory.ClueColor(flag);
             if (orb.color != color) orb.color = color;
             // 글이 칸보다 길면 칸 오른쪽 끝을 넘지 않게 한다.
             float width = Mathf.Min(label.preferredWidth, label.rectTransform.rect.width);
