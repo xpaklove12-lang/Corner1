@@ -3007,6 +3007,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI (Canvas)
       objectReference: {fileID: 0}
+    - target: {fileID: 5012751193706160883, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: _director
+      value: 
+      objectReference: {fileID: 534245099}
     - target: {fileID: 6165810472127190990, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0

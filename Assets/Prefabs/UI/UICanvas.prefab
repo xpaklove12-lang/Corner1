@@ -3146,6 +3146,7 @@ GameObject:
   - component: {fileID: 3538445648106952770}
   - component: {fileID: 235065091525892864}
   - component: {fileID: 7395157856495028093}
+  - component: {fileID: 5012751193706160883}
   m_Layer: 0
   m_Name: UICanvas
   m_TagString: Untagged
@@ -3272,18 +3273,13 @@ MonoBehaviour:
   _director: {fileID: 0}
   _situationPopup: {fileID: 7395157856495028093}
   _dialoguePanel: {fileID: 9084745415014651007}
-  _gateQuestion: {fileID: 669564418623758618}
-  _gateLock: {fileID: 5601849141767335161}
   _previewInEditor: 0
   _message: {fileID: 3208620278441812322}
-  _memories: {fileID: 2649517081240210264}
   _messagePrefix: '* '
   _markSpeech: 1
   _nameBox: {fileID: 7933685930858101673}
   _nameLabel: {fileID: 7891077854135532652}
   _thoughtColor: {r: 0.68, g: 0.68, b: 0.68, a: 1}
-  _clientFace: {fileID: 2093820464535858112}
-  _clientFacePanel: {fileID: 1653060337567849145}
   _optionButtons:
   - {fileID: 5874875916858834331}
   - {fileID: 7414953580770643979}
@@ -3302,42 +3298,6 @@ MonoBehaviour:
   _choiceWindow: {fileID: 5134452103051187760}
   _showChoiceNumbers: 0
   _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
-  _highlightSeconds: 0.6
-  _memoryRows:
-  - {fileID: 5546359145214737378}
-  - {fileID: 8578812536251146300}
-  - {fileID: 4062211728584353654}
-  - {fileID: 7616710893683062502}
-  - {fileID: 8440484436527416377}
-  - {fileID: 7511868660173948262}
-  - {fileID: 7562457946578819488}
-  - {fileID: 737360620794164668}
-  _memoryRowLabels:
-  - {fileID: 7978738089967739458}
-  - {fileID: 1144668302974139235}
-  - {fileID: 3980139477733847390}
-  - {fileID: 601146852387085943}
-  - {fileID: 3335864579175931139}
-  - {fileID: 962025801545611211}
-  - {fileID: 769908376580118561}
-  - {fileID: 3030116675263914528}
-  _memoryRowKeys:
-  - {fileID: 3777660714116859282}
-  - {fileID: 7392816356172246513}
-  - {fileID: 5811093417570124970}
-  - {fileID: 4360627642581130226}
-  - {fileID: 7357963926805345131}
-  - {fileID: 4679517996129843943}
-  - {fileID: 9193051285212925890}
-  - {fileID: 2713420078739753642}
-  _keyPopScale: 1.8
-  _clueActions: {fileID: 2781855132794900619}
-  _combiner: {fileID: 8530314626329553597}
-  _pickedRowColor: {r: 1, g: 1, b: 1, a: 0.35}
-  _memoryPanel: {fileID: 838251068069795100}
-  _peekSeconds: 2.5
-  _fitMemoryPanel: 1
-  _memoryPanelBottomPadding: 26
 --- !u!114 &235065091525892864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3380,6 +3340,61 @@ MonoBehaviour:
   _text: {fileID: 8221240328315049729}
   _typewriter: {fileID: 6297567777648364130}
   _pauseGame: 1
+--- !u!114 &5012751193706160883
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4762297378368377066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1b8ce06f6511254a9afce7b5ba92e40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MazeUI
+  _director: {fileID: 0}
+  _dialoguePanel: {fileID: 9084745415014651007}
+  _gateQuestion: {fileID: 669564418623758618}
+  _gateLock: {fileID: 5601849141767335161}
+  _clientFace: {fileID: 2093820464535858112}
+  _clientFacePanel: {fileID: 1653060337567849145}
+  _highlightSeconds: 0.6
+  _memories: {fileID: 2649517081240210264}
+  _memoryRows:
+  - {fileID: 5546359145214737378}
+  - {fileID: 8578812536251146300}
+  - {fileID: 4062211728584353654}
+  - {fileID: 7616710893683062502}
+  - {fileID: 8440484436527416377}
+  - {fileID: 7511868660173948262}
+  - {fileID: 7562457946578819488}
+  - {fileID: 737360620794164668}
+  _memoryRowLabels:
+  - {fileID: 7978738089967739458}
+  - {fileID: 1144668302974139235}
+  - {fileID: 3980139477733847390}
+  - {fileID: 601146852387085943}
+  - {fileID: 3335864579175931139}
+  - {fileID: 962025801545611211}
+  - {fileID: 769908376580118561}
+  - {fileID: 3030116675263914528}
+  _memoryRowKeys:
+  - {fileID: 3777660714116859282}
+  - {fileID: 7392816356172246513}
+  - {fileID: 5811093417570124970}
+  - {fileID: 4360627642581130226}
+  - {fileID: 7357963926805345131}
+  - {fileID: 4679517996129843943}
+  - {fileID: 9193051285212925890}
+  - {fileID: 2713420078739753642}
+  _keyPopScale: 1.8
+  _clueActions: {fileID: 2781855132794900619}
+  _combiner: {fileID: 8530314626329553597}
+  _pickedRowColor: {r: 1, g: 1, b: 1, a: 0.35}
+  _memoryPanel: {fileID: 838251068069795100}
+  _peekSeconds: 2.5
+  _fitMemoryPanel: 1
+  _memoryPanelBottomPadding: 26
 --- !u!1 &4783479862691089077
 GameObject:
   m_ObjectHideFlags: 0
