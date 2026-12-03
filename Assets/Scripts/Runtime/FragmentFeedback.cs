@@ -54,6 +54,12 @@ namespace EyeMaze
 
         void Start()
         {
+            // 눈과 미로가 없는 씬에서는 파편 빛 연출이 없으므로 스스로 꺼진다.
+            if (_maze == null)
+            {
+                enabled = false;
+                return;
+            }
             foreach (MemoryFragment fragment in _maze.GetComponentsInChildren<MemoryFragment>(true))
             {
                 _glows.Add(fragment, CreateGlow(fragment, "빛 번짐", GLOW_SORTING_ORDER));
