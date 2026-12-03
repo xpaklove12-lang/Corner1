@@ -179,17 +179,10 @@ namespace EyeMaze
         [NonSerialized] private DialogueScript.Node _combineNode;
         [NonSerialized] private string _combineA;
         [NonSerialized] private string _combineB;
-        [NonSerialized] private bool _keyTalkPending;
-        // 자물쇠로 날아가는 열쇠와 그 열쇠가 열 문의 플래그, 문이 있는 고리. 날아가는 동안 문이 다시 만들어져도 같은 문을 찾는 데 쓴다.
-        [NonSerialized] private string _pendingKey;
-        [NonSerialized] private string _pendingGateFlag;
-        [NonSerialized] private int _pendingGateRing = -1;
-        // 열쇠로 연 문 앞 대화가 끝날 때 문이 열렸다고 알릴지
-        [NonSerialized] private bool _keyGateOpened;
+        // 열쇠를 끼운 뒤 문 앞 대화가 끝날 때까지의 상태
+        [NonSerialized] private readonly KeyGateTalk _keyTalk = new KeyGateTalk();
         // 문 앞 대화 뒤 문이 열렸다는 한마디는 이동을 막지 않도록 그 글을 기억함
         [NonSerialized] private string _freeMoveBark;
-        [NonSerialized] private bool _autoTalk;
-        [NonSerialized] private readonly List<string> _deferredFlags = new List<string>();
         // 열리는 연출을 기다리는 문, 지금 연출 중인 문과 진행 시간(0 미만이면 대화 칸의 글이 사라지기를 기다리는 중)
         [NonSerialized] private readonly GateReveal _reveal = new GateReveal();
         // 결론 구슬 연출 상태와 문 열림 연출 뒤에 보일 정답 반응
@@ -310,7 +303,7 @@ namespace EyeMaze
         /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
         public bool CanResumeMaze => _mazeStage && _mode == Mode.Talk && !IsReadingResponse && !_conclusion.Active;
         /// <summary>맞는 구슬을 끼운 뒤 선택지 없이 이어지는 문 앞 대화 중인지</summary>
-        public bool IsAutoTalk => _autoTalk;
+        public bool IsAutoTalk => _keyTalk.AutoTalk;
         /// <summary>추리 질문 문의 질문에 답하는 대화 중인지. 질문은 대화 칸에 보인다.</summary>
         public bool IsGateAsk => _mazeStage && _mode == Mode.Talk && CurrentNode != null && CurrentNode.Trigger.StartsWith(TRIGGER_GATE_QUESTION);
         /// <summary>다시 미로로 돌아가는 공통 선택지의 글</summary>
@@ -328,7 +321,7 @@ namespace EyeMaze
         public bool IsCombining { get; private set; }
         // 열쇠가 자물쇠로 날아가는 중인지 조합 메뉴에서 알 수 있게 공개함
         /// <summary>맞는 열쇠가 자물쇠로 날아가는 중이라 아직 문을 열지 않았는지</summary>
-        public bool KeyTalkPending => _keyTalkPending;
+        public bool KeyTalkPending => _keyTalk.Pending;
         /// <summary>조합 화면에서 처음 고른 단서 플래그</summary>
         public string CombineFirst { get; private set; }
         /// <summary>파편의 층 맞추기 퍼즐이 열려 있는지</summary>
@@ -353,7 +346,7 @@ namespace EyeMaze
             || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom
             // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
             || (MessageHoldsMaze && _message != _freeMoveBark)
-            || _keyTalkPending || IsCombining;
+            || _keyTalk.Pending || IsCombining;
 
         /// <summary>파편을 읽는 중이면 시선이 멈춘다.</summary>
         public bool IsReading => _mode == Mode.Gaze && _reading;
@@ -661,7 +654,7 @@ namespace EyeMaze
                 if (_fragmentTextShowing && !textHolds) { _fragmentTextShowing = false; if (_blink != null) _blink.RestartInterval(); }
                 // 문 여는 장면과 문을 연 뒤의 경련, 심연으로 빨려 들어가는 중에도 깜빡임 시간을 세지 않음
                 // 대화 끝에 다가간 화면이 돌아오는 동안에도 깜빡임 시간을 멈춤
-                bool blinkHeld = RespawnPlaying || BlinkPaused || _keyTalkPending || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom || textHolds;
+                bool blinkHeld = RespawnPlaying || BlinkPaused || _keyTalk.Pending || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom || textHolds;
                 // 깜빡임이 시작되면 밀려남과 초점 요동을 멈춘다.
                 if (!blinkHeld && _blink != null && _blink.TickInterval(dt) && _movement != null) _movement.StopBump();
             }
@@ -1235,7 +1228,7 @@ namespace EyeMaze
             // 열쇠로 연 문 앞 대화는 대화가 끝날 때 선택지의 플래그를 켠다. 문 플래그는 열쇠가 자물쇠에 닿는 순간 이미 켜졌다.
             foreach (string f in o.Set)
             {
-                if (_autoTalk) _deferredFlags.Add(f);
+                if (_keyTalk.AutoTalk) _keyTalk.DeferFlag(f);
                 else Flags.Set(f);
             }
             // 감정별 눈 변화를 끄며 선택지의 emotion 값으로 감정을 바꾸던 것을 지움
@@ -1248,9 +1241,9 @@ namespace EyeMaze
             if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
             if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
             // 열쇠로 연 문 앞 대화는 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다. 이 줄들에는 내 말이 섞여 있어 반응만 한 번에 기록한다.
-            if (_autoTalk) DialogueLog.Add(Name, LogText(() => o.Response), false, Client.PortraitOf(Name));
-            string response = _autoTalk ? AutoTalkLines(node, o) : o.Response;
-            ShowResponse(response, sb.ToString(), o.Goto, !_autoTalk);
+            if (_keyTalk.AutoTalk) DialogueLog.Add(Name, LogText(() => o.Response), false, Client.PortraitOf(Name));
+            string response = _keyTalk.AutoTalk ? AutoTalkLines(node, o) : o.Response;
+            ShowResponse(response, sb.ToString(), o.Goto, !_keyTalk.AutoTalk);
         }
 
         /// <summary>
@@ -1328,7 +1321,7 @@ namespace EyeMaze
                 FinishCombineTalk();
                 return;
             }
-            if (_autoTalk)
+            if (_keyTalk.AutoTalk)
             {
                 FinishAutoTalk();
                 return;
@@ -1621,13 +1614,7 @@ namespace EyeMaze
             _combineHintShown = false;
             IsCombining = false;
             CombineFirst = null;
-            _keyTalkPending = false;
-            _pendingKey = null;
-            _pendingGateFlag = null;
-            _pendingGateRing = -1;
-            _keyGateOpened = false;
-            _autoTalk = false;
-            _deferredFlags.Clear();
+            _keyTalk.Clear();
             ClearGateReveal();
             _conclusion.Clear();
             _conclusion.ClearDeferred();
@@ -2032,10 +2019,7 @@ namespace EyeMaze
             string orb = AnswerOrb(o);
             if (orb == null) return false;
             string gateFlag = node.Trigger.Substring(TRIGGER_GATE_QUESTION.Length);
-            _pendingKey = orb;
-            _pendingGateFlag = gateFlag;
-            _pendingGateRing = _maze.Rings - 1;
-            _keyTalkPending = true;
+            _keyTalk.Hold(orb, gateFlag, _maze.Rings - 1);
             _message = "";
             ResumeMaze();
             // 결론 구슬이면 섞은 색과 결론 씨앗, 아니면 답이 쓰는 구슬의 색과 씨앗을 넘김
@@ -2046,11 +2030,11 @@ namespace EyeMaze
         /// <summary>
         /// 단서 칸의 열쇠를 지금 의문을 띄운 문의 자물쇠에 끼운다. 그 문의 gate 계기 장면에서 문 플래그를 켜는 선택지의 need에 이 열쇠가 있고, need를 모두 모았으면 맞는 열쇠다.
         /// 맞으면 문 여는 장면이 나오는 동안 움직이지 않게 하고, 열 문을 기억해 둔다. 장면이 끝나면 StartKeyTalk를 불러야 한다.
-        /// flag(열쇠 단서 플래그)와 _questionGate, 대화 장면, 플래그를 사용하며, 결과를 반환하고 _keyTalkPending과 기억해 둔 열쇠와 문을 바꾼다.
+        /// flag(열쇠 단서 플래그)와 _questionGate, 대화 장면, 플래그를 사용하며, 결과를 반환하고 _keyTalk.Pending과 기억해 둔 열쇠와 문을 바꾼다.
         /// </summary>
         public KeyUseResult UseKey(string flag)
         {
-            if (!_mazeStage || _mode != Mode.Gaze || _keyTalkPending || IsCombining || IsPuzzleOpen || IsRevealingGate || _questionGate == null || string.IsNullOrEmpty(flag)) return KeyUseResult.NoLock;
+            if (!_mazeStage || _mode != Mode.Gaze || _keyTalk.Pending || IsCombining || IsPuzzleOpen || IsRevealingGate || _questionGate == null || string.IsNullOrEmpty(flag)) return KeyUseResult.NoLock;
             string gateFlag = _questionGate.RequiredFlag;
             DialogueScript.Choice choice = GateChoice(gateFlag, out _);
             bool right = choice != null && !Flags.IsOn(gateFlag) && Array.IndexOf(choice.Need, flag) >= 0 && IsAvailable(choice);
@@ -2058,10 +2042,7 @@ namespace EyeMaze
             // 맞는 열쇠라도 눈을 깜빡이거나 미로가 바뀌는 중이면 문 여는 장면과 겹치지 않게 쓰지 않음
             if (BlinkPlaying || DoorConvulsing || AbyssPulling) return KeyUseResult.Busy;
             // 열쇠는 자물쇠에 닿는 순간 문을 열며 함께 쓰므로 여기서는 맞는지만 정하고 열 문을 기억함
-            _pendingKey = flag;
-            _pendingGateFlag = gateFlag;
-            _pendingGateRing = _questionGate.Ring;
-            _keyTalkPending = true;
+            _keyTalk.Hold(flag, gateFlag, _questionGate.Ring);
             if (_movement != null) _movement.Halt();
             return KeyUseResult.Right;
         }
@@ -2145,14 +2126,7 @@ namespace EyeMaze
         /// </summary>
         public void StartKeyTalk()
         {
-            if (!_keyTalkPending) return;
-            _keyTalkPending = false;
-            string key = _pendingKey;
-            string gateFlag = _pendingGateFlag;
-            int ring = _pendingGateRing;
-            _pendingKey = null;
-            _pendingGateFlag = null;
-            _pendingGateRing = -1;
+            if (!_keyTalk.TakeHeld(out string key, out string gateFlag, out int ring)) return;
             _questionGate = null;
             ActiveGateQuestion = null;
             DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
@@ -2170,12 +2144,11 @@ namespace EyeMaze
             if (choice == null) return;
             // 대화가 끝날 때 열던 문을, 열쇠가 닿는 순간 열쇠 차감과 함께 열고 먼지로 흩어지게 바꿈
             Inventory.Consume(key);
-            _keyGateOpened = true;
             MazeGate gate = FindKeyGate(gateFlag, ring);
             // 먼지는 문 쪽으로 다 다가간 뒤에 흩어지기 시작함
             if (gate == null && _maze != null) _maze.MarkGateDissolved(ring);
             // 문 앞 대화를 바로 띄우지 않고, 열쇠 사용 대기를 유지한 채 문 쪽으로 다가가 먼지가 다 흩어진 뒤 대화를 시작함
-            _keyTalkPending = true;
+            _keyTalk.WaitForDoor();
             // 다가가는 동안 대화 칸에 남은 글이 화면을 가리지 않게 지움
             _message = "";
             if (_doorFx != null) _doorFx.BeginKeyGate(gate, gateFlag);
@@ -2183,16 +2156,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 쪽으로 다가가 먼지를 보여 준 뒤 문 앞 대화를 시작한다. 선택지는 문 플래그가 켜지기 전 상태로 고르고, 고른 뒤 문 플래그를 켠다.
-        /// 문 연출 컴포넌트가 먼지가 다 흩어지면 부른다. gateFlag와 문 앞 대화 장면을 사용하며, _keyTalkPending, 모드, 자동 대화 상태, 플래그를 바꾼다.
+        /// 문 연출 컴포넌트가 먼지가 다 흩어지면 부른다. gateFlag와 문 앞 대화 장면을 사용하며, _keyTalk.Pending, 모드, 자동 대화 상태, 플래그를 바꾼다.
         /// </summary>
         private void StartDoorTalk(string gateFlag)
         {
-            _keyTalkPending = false;
+            _keyTalk.StopWaiting();
             DialogueScript.Choice choice = GateChoice(gateFlag, out DialogueScript.Node node);
             if (choice == null) return;
             EnterMazeTalk(node);
-            _autoTalk = true;
-            _deferredFlags.Clear();
+            _keyTalk.BeginAutoTalk();
             int screenIndex = _choiceFilter.Visible(node).IndexOf(node.Choices.IndexOf(choice));
             ChooseOption(screenIndex);
             Flags.Set(gateFlag);
@@ -2236,18 +2208,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 열쇠로 연 문 앞 대화가 끝났을 때 미뤄 둔 플래그를 켜고 미로로 돌아간다. 열쇠로 문을 열었거나 새로 열린 문이 있으면 한마디로 알린다.
-        /// _deferredFlags와 _keyGateOpened를 사용하며, 플래그, 자동 대화 상태, _keyGateOpened, 모드, 대화 칸 글을 바꾼다.
+        /// _keyTalk의 미뤄 둔 플래그와 열쇠로 문을 열었는지를 사용하며, 플래그, 자동 대화 상태, 모드, 대화 칸 글을 바꾼다.
         /// </summary>
         private void FinishAutoTalk()
         {
-            _autoTalk = false;
             int openBefore = OpenGateCount();
-            foreach (string f in _deferredFlags) Flags.Set(f);
-            _deferredFlags.Clear();
-            ResumeMaze();
             // 문은 열쇠가 닿는 순간 이미 열렸으므로, 열쇠로 연 문도 대화 뒤에 열렸다고 알림
-            bool keyOpened = _keyGateOpened;
-            _keyGateOpened = false;
+            bool keyOpened = _keyTalk.EndAutoTalk(f => Flags.Set(f));
+            ResumeMaze();
             // 문이 열렸으면 바로 알리지 않고 눈이 경련하다 감기며 미로가 바뀐 뒤에 알림
             if (!keyOpened && OpenGateCount() <= openBefore) return;
             if (_doorFx != null) _doorFx.OnDoorTalkFinished();
@@ -2338,7 +2306,7 @@ namespace EyeMaze
             // 대화 칸에 글이 떠 있는 동안에는 그 글이 끝날 때까지 기다린다.
             // 회상 방을 없애며 회상 재생 중 조건을 지우고, 열쇠가 자물쇠로 날아가는 동안에도 기다리게 함
             // 문을 연 뒤 경련하는 동안에도 대화 계기를 띄우지 않고 기다림
-            if (!_triggers.HasPending || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || BlinkPlaying || DoorConvulsing || AbyssPulling || _keyTalkPending || IsCombining) return;
+            if (!_triggers.HasPending || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || BlinkPlaying || DoorConvulsing || AbyssPulling || _keyTalk.Pending || IsCombining) return;
             string key = _triggers.Next;
             // 문에 닿은 계기는 움직여도 되는 한마디(빨간 문 잠김 글 등)가 떠 있어도 기다리지 않고 의문 문장을 띄움
             bool approachOverBark = key.StartsWith(PENDING_APPROACH) && _message == _freeMoveBark;
