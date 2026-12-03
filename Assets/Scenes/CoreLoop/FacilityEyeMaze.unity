@@ -3520,20 +3520,6 @@ PrefabInstance:
       addedObject: {fileID: 2015256646}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
---- !u!114 &910000013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d24e339f250b4091921c971ef4c967db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedLabel
-  _label: {fileID: 1727881674}
-  _key: label.bell
 --- !u!114 &914019899 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7174008046810478703, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
@@ -5259,86 +5245,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1001, guid: fdef98224d0d4afc8ce5a72f12a6d33f, type: 3}
   m_PrefabInstance: {fileID: 1700777001}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1727881673
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1727881676}
-  - component: {fileID: 1727881675}
-  - component: {fileID: 1727881674}
-  - component: {fileID: 910000013}
-  m_Layer: 0
-  m_Name: "\uD638\uCD9C \uAE00\uC528 (\uB775-\uB3D9)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1727881674
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 12800000, guid: 143075b81592c684685e44775f36088c, type: 3}
-    m_FontSize: 28
-    m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 1
-    m_VerticalOverflow: 1
-    m_LineSpacing: 1.21
-  m_Text: "\uB775-\uB3D9"
---- !u!222 &1727881675
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_CullTransparentMesh: 1
---- !u!224 &1727881676
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1727881673}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 8547927592496669273}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1802569232
 GameObject:
   m_ObjectHideFlags: 0
@@ -6934,11 +6840,6 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 7795474436436907804, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
   m_PrefabInstance: {fileID: 8590611060361248558}
   m_PrefabAsset: {fileID: 0}
---- !u!224 &8547927592496669273 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8547927592279233330, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-  m_PrefabInstance: {fileID: 8590611060361248558}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8590611060361248558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7153,9 +7054,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4331567866866139852, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       insertIndex: 4
       addedObject: {fileID: 246657569}
-    - targetCorrespondingSourceObject: {fileID: 8547927592279233330, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1727881676}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
 --- !u!1660057539 &9223372036854775807
