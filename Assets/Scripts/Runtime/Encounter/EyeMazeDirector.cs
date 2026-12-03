@@ -192,18 +192,8 @@ namespace EyeMaze
         [NonSerialized] private readonly List<string> _deferredFlags = new List<string>();
         // 열리는 연출을 기다리는 문, 지금 연출 중인 문과 진행 시간(0 미만이면 대화 칸의 글이 사라지기를 기다리는 중)
         [NonSerialized] private readonly GateReveal _reveal = new GateReveal();
-        // 결론 구슬 연출: 진행 중인지, 합쳐지는 단서, 고른 정답, 열릴 문, 고르기 전에 열려 있던 문
-        [NonSerialized] private bool _concluding;
-        [NonSerialized] private readonly List<string> _conclusionClues = new List<string>();
-        [NonSerialized] private DialogueScript.Choice _conclusionChoice;
-        [NonSerialized] private MazeGate _conclusionGate;
-        [NonSerialized] private HashSet<MazeGate> _conclusionOpenBefore;
-        // 빨간 문 질문에서 시작한 결론 연출이면 그 질문 장면. 끝나면 결론 구슬을 넣는 장면으로 넘어간다
-        [NonSerialized] private DialogueScript.Node _conclusionAbyssNode;
-        // 문 열림 연출 뒤에 대화 칸에 보일 정답 반응, 마지막 줄 뒤 안내, 그 뒤 갈 장면
-        [NonSerialized] private string _afterRevealResponse;
-        [NonSerialized] private string _afterRevealNotes;
-        [NonSerialized] private string _afterRevealGoto;
+        // 결론 구슬 연출 상태와 문 열림 연출 뒤에 보일 정답 반응
+        [NonSerialized] private readonly GateConclusion _conclusion = new GateConclusion();
         // 상황 글을 대화 칸에 띄울 때: 상황 글을 띄운 장면, 지금 줄을 넘긴 뒤 띄울 상황 글, 대화 칸의 글을 아직 넘기지 않았는지
         [NonSerialized] private string _situationShownNode;
         [NonSerialized] private string _pendingSituation;
@@ -318,7 +308,7 @@ namespace EyeMaze
         public bool NextSceneRequested => _nextSceneRequested;
         // 결론 구슬 연출 중에는 미로로 돌아가는 선택지를 숨김
         /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
-        public bool CanResumeMaze => _mazeStage && _mode == Mode.Talk && !IsReadingResponse && !_concluding;
+        public bool CanResumeMaze => _mazeStage && _mode == Mode.Talk && !IsReadingResponse && !_conclusion.Active;
         /// <summary>맞는 구슬을 끼운 뒤 선택지 없이 이어지는 문 앞 대화 중인지</summary>
         public bool IsAutoTalk => _autoTalk;
         /// <summary>추리 질문 문의 질문에 답하는 대화 중인지. 질문은 대화 칸에 보인다.</summary>
@@ -406,20 +396,20 @@ namespace EyeMaze
         public bool IsRevealingGate => _reveal.Active;
 
         /// <summary>추리 문의 정답을 골라 결론 구슬 연출을 보여 주는 중인지. 이때는 선택지와 대화 칸을 숨기고 움직일 수 없다.</summary>
-        public bool IsConcluding => _concluding;
+        public bool IsConcluding => _conclusion.Active;
 
         /// <summary>결론 구슬 연출에서 하나로 합쳐지는 단서들</summary>
-        public IReadOnlyList<string> ConclusionClues => _conclusionClues;
+        public IReadOnlyList<string> ConclusionClues => _conclusion.Clues;
 
         /// <summary>결론 구슬 아래에 새겨지는 결론 문장. 고른 정답의 글이다.</summary>
-        public string ConclusionText => _conclusionChoice != null ? _conclusionChoice.Text : "";
+        public string ConclusionText => _conclusion.Choice != null ? _conclusion.Choice.Text : "";
 
         /// <summary>결론 구슬이 날아가 박힐 문의 월드 위치</summary>
-        public Vector3 ConclusionGateWorld => _conclusionGate != null ? _conclusionGate.WorldCenter : Vector3.zero;
+        public Vector3 ConclusionGateWorld => _conclusion.Gate != null ? _conclusion.Gate.WorldCenter : Vector3.zero;
 
         // 빨간 문 결론 연출인지 알려 결론 구슬이 문으로 날아가지 않게 함
         /// <summary>빨간 문 질문에서 시작한 결론 연출인지. 이때는 결론 구슬이 문으로 날아가지 않고 구슬 넣는 장면으로 넘어간다.</summary>
-        public bool ConcludesToAbyss => _conclusionAbyssNode != null;
+        public bool ConcludesToAbyss => _conclusion.AbyssNode != null;
 
         /// <summary>추리 문 앞에서 틀린 답을 고른 횟수. 바뀌면 돌던 단서 구슬이 흔들린다.</summary>
         public int GateAskMisses { get; private set; }
@@ -695,7 +685,7 @@ namespace EyeMaze
                 return;
             }
             // 결론 구슬 연출 중에는 GateClueOrbit이 끝을 알릴 때까지 입력을 받지 않는다.
-            if (_concluding)
+            if (_conclusion.Active)
             {
                 if (_movement != null) _movement.Halt();
                 _typingPrev = Typewriter.AnyTyping;
@@ -1020,7 +1010,7 @@ namespace EyeMaze
         {
             _choices.Clear();
             DialogueScript.Node node = CurrentNode;
-            if (node == null || _concluding) return _choices;
+            if (node == null || _conclusion.Active) return _choices;
             // 이미 고른 안 좋은 말을 목록에서 제외
             foreach (int i in _choiceFilter.Visible(node))
             {
@@ -1086,21 +1076,16 @@ namespace EyeMaze
             bool canTake = _mazeStage && _mode == Mode.Gaze && !_inAbyss;
             bool textClear = string.IsNullOrEmpty(_message) && _lineQueue.Count == 0 && !_reading && !BlinkPlaying;
             bool done = _reveal.Tick(dt, RevealTiming, canTake, textClear, () => { if (_movement != null) _movement.Halt(); });
-            if (done && _afterRevealResponse != null) ShowAfterRevealResponse();
+            if (done && _conclusion.HasDeferredResponse) ShowAfterRevealResponse();
         }
 
         /// <summary>
         /// 결론 구슬로 문이 열린 뒤 미뤄 둔 정답 반응을 대화 칸에 보인다. 다 넘기면 미로로 돌아간다.
-        /// _afterRevealResponse, _afterRevealNotes, _afterRevealGoto를 사용하며, 모드와 결과 넘기기 상태를 바꾸고 미뤄 둔 반응을 비운다.
+        /// _conclusion에 미뤄 둔 반응을 사용하며, 모드와 결과 넘기기 상태를 바꾸고 미뤄 둔 반응을 비운다.
         /// </summary>
         private void ShowAfterRevealResponse()
         {
-            string response = _afterRevealResponse;
-            string notes = _afterRevealNotes;
-            string gotoId = _afterRevealGoto;
-            _afterRevealResponse = null;
-            _afterRevealNotes = null;
-            _afterRevealGoto = null;
+            _conclusion.TakeDeferred(out string response, out string notes, out string gotoId);
             _mode = Mode.Talk;
             if (_movement != null) _movement.Halt();
             ShowResponse(response, notes, gotoId);
@@ -1115,12 +1100,7 @@ namespace EyeMaze
             if (_clueOrbit == null || _lastBlockedGate == null) return false;
             IReadOnlyList<string> clues = GateAskClues();
             if (clues.Count == 0) return false;
-            _conclusionClues.Clear();
-            _conclusionClues.AddRange(clues);
-            _conclusionChoice = o;
-            _conclusionGate = _lastBlockedGate;
-            _conclusionOpenBefore = OpenGates();
-            _concluding = true;
+            _conclusion.Begin(clues, o, _lastBlockedGate, OpenGates());
             _message = "";
             _messageUnread = false;
             return true;
@@ -1133,14 +1113,14 @@ namespace EyeMaze
         /// </summary>
         public void FinishConclusion()
         {
-            if (!_concluding) return;
-            DialogueScript.Choice o = _conclusionChoice;
-            HashSet<MazeGate> openBefore = _conclusionOpenBefore;
+            if (!_conclusion.Active) return;
+            DialogueScript.Choice o = _conclusion.Choice;
+            HashSet<MazeGate> openBefore = _conclusion.OpenBefore;
             // 빨간 문이면 플래그와 반응 없이 결론 구슬 색으로 구슬 넣는 장면으로 넘어감
-            DialogueScript.Node abyssNode = _conclusionAbyssNode;
-            Color orbColor = ConclusionColor();
-            List<string> merged = new List<string>(_conclusionClues);
-            ClearConclusion();
+            DialogueScript.Node abyssNode = _conclusion.AbyssNode;
+            Color orbColor = _conclusion.MixColor(Inventory.ClueColor);
+            List<string> merged = new List<string>(_conclusion.Clues);
+            _conclusion.Clear();
             // 결론 구슬 모양은 돌던 결론 구슬처럼 결론 문장으로 정함
             if (abyssNode != null && StartAnswerOrb(abyssNode, o, orbColor, KeyGraphic.SeedOf(o.Text)))
             {
@@ -1152,38 +1132,8 @@ namespace EyeMaze
             foreach (string f in o.Set) Flags.Set(f);
             if (o.Emotion.HasValue && _eyeEmotion != null) _eyeEmotion.Change(o.Emotion.Value, _activeCase);
             QueueOpenedGates(openBefore);
-            _afterRevealResponse = o.Response ?? "";
-            _afterRevealNotes = o.Dilation > 0.05f ? "\n" + Strings.Get("msg.dilation_up") : "";
-            _afterRevealGoto = o.Goto;
+            _conclusion.Defer(o.Response ?? "", o.Dilation > 0.05f ? "\n" + Strings.Get("msg.dilation_up") : "", o.Goto);
             ResumeMaze();
-        }
-
-        /// <summary>
-        /// 결론 구슬 연출 상태를 비운다.
-        /// 입력값은 없으며, _concluding, _conclusionClues, _conclusionChoice, _conclusionGate, _conclusionOpenBefore, _conclusionAbyssNode를 바꾼다.
-        /// </summary>
-        private void ClearConclusion()
-        {
-            _concluding = false;
-            _conclusionClues.Clear();
-            _conclusionChoice = null;
-            _conclusionGate = null;
-            _conclusionOpenBefore = null;
-            // 빨간 문 질문 장면도 비움
-            _conclusionAbyssNode = null;
-        }
-
-        /// <summary>
-        /// 결론 구슬의 색을 구한다. 합쳐지는 단서들의 색을 고르게 섞는다.
-        /// _conclusionClues와 단서 색을 사용하며, 섞은 색(단서가 없으면 흰색)을 반환한다.
-        /// </summary>
-        private Color ConclusionColor()
-        {
-            Color sum = Color.clear;
-            foreach (string f in _conclusionClues) sum += Inventory.ClueColor(f);
-            Color c = _conclusionClues.Count > 0 ? sum / _conclusionClues.Count : Color.white;
-            c.a = 1f;
-            return c;
         }
 
         /// <summary>
@@ -1233,7 +1183,7 @@ namespace EyeMaze
         public void ChooseOption(int index)
         {
             // 대답 마지막 줄을 넘긴 그 누름(Enter, 패드 A)으로 다음 선택지가 골라지지 않게 한다.
-            if (_mode == Mode.Ending || BlockTalkKeys || _concluding) return;
+            if (_mode == Mode.Ending || BlockTalkKeys || _conclusion.Active) return;
             if (_mode == Mode.Gaze) { _message = Strings.Get("msg.no_talk_in_gaze"); return; }
             DialogueScript.Node node = CurrentNode;
             if (node == null || index < 0) return;
@@ -1272,7 +1222,7 @@ namespace EyeMaze
             // 빨간 문 질문에서 문을 여는 답을 고르면 돌던 구슬이 결론 구슬로 합쳐진 뒤 구슬 넣는 장면으로 넘어감
             if (opensAskedGate && IsAbyssQuestion(node) && StartConclusion(o))
             {
-                _conclusionAbyssNode = node;
+                _conclusion.MarkAbyss(node);
                 return;
             }
             // 빨간 문 질문에서 문을 여는 답을 고르면 반응 없이 그 답의 구슬을 넣는 장면으로 넘어감
@@ -1679,10 +1629,8 @@ namespace EyeMaze
             _autoTalk = false;
             _deferredFlags.Clear();
             ClearGateReveal();
-            ClearConclusion();
-            _afterRevealResponse = null;
-            _afterRevealNotes = null;
-            _afterRevealGoto = null;
+            _conclusion.Clear();
+            _conclusion.ClearDeferred();
             _lastBlockedGate = null;
             _questionGate = null;
             ActiveGateQuestion = null;
