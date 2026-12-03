@@ -672,10 +672,7 @@ MonoBehaviour:
   _returnToStartChoice: 0
   _fragmentGroups: []
   _mazeSeed: 7
-  _gateFlags:
-  - nav_gate_1
-  - nav_gate_2
-  - nav_gate_3
+  _gateFlags: []
   _doubtFlag: 
   _irisPattern: []
   _startInGaze: 0
@@ -1911,8 +1908,8 @@ MonoBehaviour:
   _lineAfterResolved: 
   _met: 0
   _resolved: 0
-  _talkCsv: {fileID: 4900000, guid: c39f3dd0a38e4996af6e72507fd58980, type: 3}
-  _dialogueActorId: Navigator
+  _talkCsv: {fileID: 0}
+  _dialogueActorId: 
   _portrait: {fileID: -223924168, guid: 76af8779ced393f4fb322bcc8c7d0251, type: 3}
   _talkOnly: 0
   _talkLines: []

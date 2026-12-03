@@ -6204,8 +6204,8 @@ MonoBehaviour:
   _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
   _met: 0
   _resolved: 0
-  _talkCsv: {fileID: 4900000, guid: c39f3dd0a38e4996af6e72507fd58980, type: 3}
-  _dialogueActorId: Facility
+  _talkCsv: {fileID: 0}
+  _dialogueActorId: 
   _portrait: {fileID: -223924168, guid: 76af8779ced393f4fb322bcc8c7d0251, type: 3}
   _talkOnly: 0
   _talkLines: []
