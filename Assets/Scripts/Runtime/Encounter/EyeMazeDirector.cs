@@ -166,8 +166,7 @@ namespace EyeMaze
         [NonSerialized] private bool _mazeStage;
         // 시작 대화가 다음 씬으로 넘어가기를 요청했는지
         [NonSerialized] private bool _nextSceneRequested;
-        [NonSerialized] private readonly HashSet<string> _firedTriggers = new HashSet<string>();
-        [NonSerialized] private readonly List<string> _pendingTriggers = new List<string>();
+        [NonSerialized] private readonly TriggerQueue _triggers = new TriggerQueue();
         [NonSerialized] private BarkTimer _barkTimer;
         // 읽는 중인 새 파편과, 줍기 전과 읽은 뒤에 이야기를 꺼낼 수 있던 문
         [NonSerialized] private MemoryFragment _pickedFragment;
@@ -382,7 +381,7 @@ namespace EyeMaze
 
         /// <summary>파편을 주운 뒤의 조사 글이나 그 파편의 대화가 아직 이어지는 중이라 단서 칸을 꺼내지 말아야 하는지</summary>
         public bool ClueRevealHeld => _lineQueue.Count > 0 || MessageHoldsMaze || (_mazeStage && _mode == Mode.Talk) || IsRevealingGate
-            || _pendingTriggers.Exists(k => k.StartsWith(TRIGGER_PICKUP));
+            || _triggers.HasPendingWith(TRIGGER_PICKUP);
 
         /// <summary>
         /// 시작 대화의 장면 상황 글을 가운데 상황 창 대신 대화 칸에 한 줄로 띄울지. 책상 화면의 시작 대화 동안 GameFlow가 켠다.
@@ -992,7 +991,7 @@ namespace EyeMaze
             _mode = Mode.Ending;
             _inAbyss = false;
             if (_movement != null) _movement.Halt();
-            _pendingTriggers.Clear();
+            _triggers.ClearPending();
             _lineQueue.Clear();
             BarkTime.Stop();
             // 밀려남과 초점 요동을 멈춘다.
@@ -1763,8 +1762,7 @@ namespace EyeMaze
             if (_blink != null) _blink.ResetState();
             // 시작 대화부터 다시 하고, 미로 스테이지의 계기와 한마디를 지운다.
             _mazeStage = false;
-            _firedTriggers.Clear();
-            _pendingTriggers.Clear();
+            _triggers.Clear();
             BarkTime.Stop();
             _pickedFragment = null;
             _readyGatesBefore.Clear();
@@ -2048,13 +2046,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 다 맞춘 퍼즐 안에서 파편 글과 혼잣말을 읽는 중이면, 남은 글과 파편 계기가 없고 대화 칸이 비었을 때 퍼즐을 닫아 눈동자 안이 파편에서 빠져나오게 한다.
-        /// _puzzleReading, _lineQueue, _pendingTriggers, _message, _mode, _puzzleFragment를 사용하며, _puzzleReading과 퍼즐 단계를 바꾼다.
+        /// _puzzleReading, _lineQueue, 기다리는 계기, _message, _mode, _puzzleFragment를 사용하며, _puzzleReading과 퍼즐 단계를 바꾼다.
         /// </summary>
         private void TickPuzzleReading()
         {
             if (!_puzzleReading || _lineQueue.Count > 0 || !string.IsNullOrEmpty(_message) || _mode != Mode.Gaze) return;
             // 파편 글 뒤의 혼잣말(파편 계기)이 아직 나오지 않았으면 기다린다.
-            if (_pendingTriggers.Exists(k => k.StartsWith(TRIGGER_PICKUP))) return;
+            if (_triggers.HasPendingWith(TRIGGER_PICKUP)) return;
             _puzzleReading = false;
             if (_puzzleFragment != null) _puzzleFragment.Puzzle.Close();
         }
@@ -2118,14 +2116,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 방금 막힌 문의 의문 문장을 화면 가운데에 띄운다. 그 문 옆을 떠나면 TickGateQuestion이 지운다. 처음 띄울 때만 대화 기록에 서술로 남긴다.
-        /// flag, _lastBlockedGate, gate_question 계기 장면을 사용하며, ActiveGateQuestion, _questionGate, _firedTriggers, 대화 기록을 바꾼다.
+        /// flag, _lastBlockedGate, gate_question 계기 장면을 사용하며, ActiveGateQuestion, _questionGate, 나온 계기 기록, 대화 기록을 바꾼다.
         /// </summary>
         private void ShowGateQuestion(string flag)
         {
             string key = TRIGGER_GATE_QUESTION + flag;
             DialogueScript.Node node = Script?.FindTrigger(key);
             if (node == null || _lastBlockedGate == null || _lastBlockedGate.RequiredFlag != flag) return;
-            if (_firedTriggers.Add(key)) DialogueLog.Add("", LogText(() => node.Situation));
+            if (_triggers.MarkFired(key)) DialogueLog.Add("", LogText(() => node.Situation));
             _questionGate = _lastBlockedGate;
             ActiveGateQuestion = node.Situation;
         }
@@ -2464,7 +2462,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 새로 주운 파편의 파편 계기를 기다리는 줄에 넣는다. 이 파편으로 새로 이야기를 꺼낼 수 있게 된 문이 있으면 안내를 붙이게 한다.
-        /// _pickedFragment와 줍기 전의 문 상태를 사용하며, _pickedFragment, _gateHintPending, _pendingTriggers를 바꾼다.
+        /// _pickedFragment와 줍기 전의 문 상태를 사용하며, _pickedFragment, _gateHintPending, 기다리는 계기를 바꾼다.
         /// </summary>
         private void FinishFragmentRead()
         {
@@ -2479,30 +2477,30 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로 스테이지의 계기를 기다리는 줄에 넣는다. 이미 줄에 있으면 넣지 않는다.
-        /// key와 _mazeStage를 사용하며, _pendingTriggers를 바꾼다.
+        /// key와 _mazeStage를 사용하며, 기다리는 계기를 바꾼다.
         /// </summary>
         private void QueueTrigger(string key)
         {
-            if (!_mazeStage || _pendingTriggers.Contains(key)) return;
-            _pendingTriggers.Add(key);
+            if (!_mazeStage) return;
+            _triggers.Enqueue(key);
         }
 
         /// <summary>
         /// 미로를 움직이는 중이고 읽기, 깜빡임, 열쇠 끼우기, 심연이 아니면 기다리는 계기를 하나 꺼내 장면을 띄운다.
         /// 잠긴 문 계기는 단서를 다 모았으면 gate, 아니면 gate_wait 장면이 된다. 파편 계기에는 새로 열린 문 안내를 붙인다.
-        /// _pendingTriggers와 지금 상태를 사용하며, _pendingTriggers, _gateHintPending과 FireTrigger가 바꾸는 상태를 바꾼다.
+        /// 기다리는 계기와 지금 상태를 사용하며, 기다리는 계기, _gateHintPending과 FireTrigger가 바꾸는 상태를 바꾼다.
         /// </summary>
         private void ProcessTriggers()
         {
             // 대화 칸에 글이 떠 있는 동안에는 그 글이 끝날 때까지 기다린다.
             // 회상 방을 없애며 회상 재생 중 조건을 지우고, 열쇠가 자물쇠로 날아가는 동안에도 기다리게 함
             // 문을 연 뒤 경련하는 동안에도 대화 계기를 띄우지 않고 기다림
-            if (_pendingTriggers.Count == 0 || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || BlinkPlaying || DoorConvulsing || AbyssPulling || _keyTalkPending || IsCombining) return;
-            string key = _pendingTriggers[0];
+            if (!_triggers.HasPending || !_mazeStage || _mode != Mode.Gaze || _inAbyss || _reading || BlinkPlaying || DoorConvulsing || AbyssPulling || _keyTalkPending || IsCombining) return;
+            string key = _triggers.Next;
             // 문에 닿은 계기는 움직여도 되는 한마디(빨간 문 잠김 글 등)가 떠 있어도 기다리지 않고 의문 문장을 띄움
             bool approachOverBark = key.StartsWith(PENDING_APPROACH) && _message == _freeMoveBark;
             if (MessageHoldsMaze && !approachOverBark) return;
-            _pendingTriggers.RemoveAt(0);
+            _triggers.Dequeue();
             if (key.StartsWith(PENDING_APPROACH))
             {
                 string flag = key.Substring(PENDING_APPROACH.Length);
@@ -2526,13 +2524,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 계기에 맞는 장면을 찾아 한마디로 보이거나 대화를 시작한다.
-        /// key와 once(이미 나온 계기면 다시 띄우지 않을지)를 사용하며, 장면을 띄웠으면 true를 반환하고 _firedTriggers와 모드 또는 한마디를 바꾼다.
+        /// key와 once(이미 나온 계기면 다시 띄우지 않을지)를 사용하며, 장면을 띄웠으면 true를 반환하고 나온 계기 기록와 모드 또는 한마디를 바꾼다.
         /// </summary>
         private bool FireTrigger(string key, bool once)
         {
             DialogueScript.Node node = Script?.FindTrigger(key);
-            if (node == null || (once && _firedTriggers.Contains(key))) return false;
-            _firedTriggers.Add(key);
+            if (node == null || (once && _triggers.WasFired(key))) return false;
+            _triggers.MarkFired(key);
             if (node.IsBark) ShowBark(node.Situation, node.Speaker);
             else EnterMazeTalk(node);
             return true;
