@@ -220,12 +220,7 @@ namespace EyeMaze
         [NonSerialized] private bool _typingPrev;
         [NonSerialized] private readonly List<ChoiceView> _choices = new List<ChoiceView>();
         // 여러 줄 결과를 한 줄씩 넘기는 상태
-        [NonSerialized] private readonly List<string> _responseLines = new List<string>();
-        [NonSerialized] private int _responseIndex;
-        // 넘기는 대답 줄을 보일 때마다 대화 기록에 남길지
-        [NonSerialized] private bool _logResponseLines = true;
-        [NonSerialized] private string _pendingGoto;
-        [NonSerialized] private int _responseDoneFrame = -1;
+        [NonSerialized] private readonly ResponsePager _response = new ResponsePager();
         // 손님이 자기 이름을 말하기 전이라 이름을 ???로 보이는 중인지
         [NonSerialized] private bool _nameHidden;
         // 화면에 보이는 선택지의 CSV 순번 목록 추가
@@ -448,11 +443,11 @@ namespace EyeMaze
         public Vector3 GateRevealTarget => _reveal.Target;
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
-        public bool IsReadingResponse => _mode == Mode.Talk && _responseLines.Count > 0;
+        public bool IsReadingResponse => _mode == Mode.Talk && _response.Active;
         /// <summary>미로 스테이지로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 미로가 시작된다.</summary>
-        public bool AtMazeEntry => IsReadingResponse && (_pendingGoto == DialogueScript.MazeGoto || _pendingGoto == DialogueScript.NextSceneGoto) && _responseIndex >= _responseLines.Count - 1;
+        public bool AtMazeEntry => IsReadingResponse && (_response.PendingGoto == DialogueScript.MazeGoto || _response.PendingGoto == DialogueScript.NextSceneGoto) && _response.AtLastLine;
         // 마지막 결과 줄을 넘긴 그 프레임의 Space가 들여다보기를 켜지 않게 한다.
-        private bool BlockTalkKeys => IsReadingResponse || _responseDoneFrame == Time.frameCount;
+        private bool BlockTalkKeys => IsReadingResponse || _response.JustFinished;
         /// <summary>대답 줄을 넘기는 중이거나 마지막 줄을 막 넘긴 프레임이라 선택지를 고를 수 없는지</summary>
         public bool TalkKeysBlocked => BlockTalkKeys;
 
@@ -995,7 +990,7 @@ namespace EyeMaze
             if (_movement != null) _movement.StopBump();
             if (_cursor != null) _cursor.Visible = false;
             _currentEnding = id;
-            _responseLines.Clear();
+            _response.Clear(false);
             _ending.Begin(BuildEndingLines(FindEnding(id), prefix));
             ShowHeartLine();
         }
@@ -1218,7 +1213,7 @@ namespace EyeMaze
         public void ChooseCommonChoice()
         {
             // 대답 마지막 줄을 넘긴 그 누름이나, 만남 화면 밖의 누름으로 공통 선택지가 골라지지 않게 한다.
-            if (_responseDoneFrame == Time.frameCount || !_acceptInput) return;
+            if (_response.JustFinished || !_acceptInput) return;
             // 조합 대화에서는 조합을 그만두고 미로로 돌아간다. 추리 질문을 지워 대화 칸이 내려가게 한다.
             if (_combineNode != null && CanResumeMaze)
             {
@@ -1370,12 +1365,11 @@ namespace EyeMaze
         /// <summary>
         /// 선택지 결과를 메시지 줄에 띄운다. 결과가 여러 줄이면 첫 줄만 띄우고 장면 이동을 마지막 줄 뒤로 미룬다.
         /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, logLines(보인 줄을 대화 기록에 남길지)를 사용하며,
-        /// _message, 결과 넘기기 상태, _logResponseLines, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다.
+        /// _message, 결과 넘기기 상태, 대화 기록 여부, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다.
         /// </summary>
         private void ShowResponse(string response, string notes, string gotoId, bool logLines = true)
         {
-            _responseLines.Clear();
-            _logResponseLines = logLines;
+            _response.SetLogOnly(logLines);
             // 신뢰를 없애며 leave 엔딩으로 넘기던 것을 지움
             string[] lines = (response ?? "").Split('\n');
             if (lines.Length <= 1)
@@ -1387,22 +1381,19 @@ namespace EyeMaze
                 AfterResponse(gotoId);
                 return;
             }
-            _responseLines.AddRange(lines);
-            _responseLines[_responseLines.Count - 1] += notes;
-            _responseIndex = 0;
-            _pendingGoto = gotoId;
-            _message = _responseLines[0];
+            lines[lines.Length - 1] += notes;
+            _message = _response.Begin(lines, gotoId, logLines);
             RevealNameIfSaid();
             LogShownLine(_message);
         }
 
         /// <summary>
         /// 대화 칸에 막 보인 대답 줄을 대화 기록에 남긴다. 큰따옴표로 시작하면 손님의 말로, 아니면 서술로 남긴다.
-        /// line(보인 줄, 줄바꿈 뒤에 붙은 안내 문구는 빼고 남김)과 _logResponseLines를 사용하며, 대화 기록을 바꾼다.
+        /// line(보인 줄, 줄바꿈 뒤에 붙은 안내 문구는 빼고 남김)과 대화 기록 여부를 사용하며, 대화 기록을 바꾼다.
         /// </summary>
         private void LogShownLine(string line)
         {
-            if (!_logResponseLines || string.IsNullOrEmpty(line)) return;
+            if (!_response.LogLines || string.IsNullOrEmpty(line)) return;
             string text = line.Split('\n')[0];
             if (text.Trim().Length == 0) return;
             if (IsSpokenLine(text)) DialogueLog.Add(SpeakerName, LogText(() => text), false, Client.PortraitOf(Name));
@@ -1416,19 +1407,15 @@ namespace EyeMaze
         public void NextResponseLine()
         {
             if (!IsReadingResponse) return;
-            if (_responseIndex < _responseLines.Count - 1)
+            if (_response.TryNext(out string next))
             {
-                _responseIndex++;
-                _message = _responseLines[_responseIndex];
+                _message = next;
                 RevealNameIfSaid();
                 LogShownLine(_message);
                 return;
             }
             // 마지막 줄은 메시지 줄에 남긴 채 다음 장면으로 간다. 이 줄 뒤에 띄울 상황 글이 있으면 그 글로 바꾼다.
-            string gotoId = _pendingGoto;
-            _responseLines.Clear();
-            _pendingGoto = null;
-            _responseDoneFrame = Time.frameCount;
+            string gotoId = _response.Finish();
             _messageUnread = false;
             if (_pendingSituation != null)
             {
@@ -1660,10 +1647,7 @@ namespace EyeMaze
             if (_messageUnread && !string.IsNullOrEmpty(_message))
             {
                 // 지금 줄을 한 줄짜리 결과로 다시 세워, 넘기면 상황 글로 바뀌게 한다.
-                _responseLines.Clear();
-                _responseLines.Add(_message);
-                _responseIndex = 0;
-                _pendingGoto = null;
+                _response.Begin(new[] { _message }, null, _response.LogLines);
                 _pendingSituation = situation;
             }
             else _message = situation;
@@ -1716,8 +1700,7 @@ namespace EyeMaze
             _reading = false;
             _currentEnding = "";
             _ending.Clear();
-            _responseLines.Clear();
-            _pendingGoto = null;
+            _response.Clear(true);
             _usedOptions.Clear();
             if (_core != null) _core.ResetState();
             DialogueScript script = Script;
