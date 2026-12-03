@@ -46,26 +46,26 @@ namespace EyeMaze
             if (!enc)
             {
                 FieldInteractable n = _flow.Nearest;
-                string p = _flow.ShowingText ? "" : n != null ? Strings.Get("hint.interact", ("verb", n.Verb), ("target", Strings.Name(n.DisplayName))) : "";
+                string p = _flow.Conversation.Showing ? "" : n != null ? Strings.Get("hint.interact", ("verb", n.Verb), ("target", Strings.Name(n.DisplayName))) : "";
                 if (_prompt != null && _prompt.text != p) _prompt.text = p;
-                if (_textBox != null && _textBox.activeSelf != _flow.ShowingText) _textBox.SetActive(_flow.ShowingText);
-                bool hasPortrait = _flow.ShowingText && _flow.FieldPortrait != null;
+                if (_textBox != null && _textBox.activeSelf != _flow.Conversation.Showing) _textBox.SetActive(_flow.Conversation.Showing);
+                bool hasPortrait = _flow.Conversation.Showing && _flow.Conversation.Portrait != null;
                 if (_portrait != null)
                 {
                     if (_portrait.enabled != hasPortrait) _portrait.enabled = hasPortrait;
-                    if (hasPortrait && _portrait.sprite != _flow.FieldPortrait) _portrait.sprite = _flow.FieldPortrait;
+                    if (hasPortrait && _portrait.sprite != _flow.Conversation.Portrait) _portrait.sprite = _flow.Conversation.Portrait;
                 }
                 if (_textBoxLabel != null)
                 {
                     RectTransform rt = _textBoxLabel.rectTransform;
                     float x = hasPortrait && _portrait != null ? _portraitWidth : 0f;
                     if (!Mathf.Approximately(rt.anchorMin.x, x)) rt.anchorMin = new Vector2(x, rt.anchorMin.y);
-                    Typewriter.SetText(_textBoxLabel, _flow.FieldText ?? "");
+                    Typewriter.SetText(_textBoxLabel, _flow.Conversation.Text ?? "");
                 }
-                if (_advanceMark != null && Application.isPlaying) UpdateAdvanceMark(_flow.ShowingText && !Typewriter.AnyTyping);
+                if (_advanceMark != null && Application.isPlaying) UpdateAdvanceMark(_flow.Conversation.Showing && !Typewriter.AnyTyping);
                 if (_fieldHint != null)
                 {
-                    string h = _flow.ShowingText ? Strings.Get("hint.text_next") : Strings.Get(_flow.UsesDeskView ? "hint.desk" : "hint.field");
+                    string h = _flow.Conversation.Showing ? Strings.Get("hint.text_next") : Strings.Get(_flow.UsesDeskView ? "hint.desk" : "hint.field");
                     if (_fieldHint.text != h) _fieldHint.text = h;
                 }
             }

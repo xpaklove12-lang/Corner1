@@ -54,8 +54,6 @@ namespace EyeMaze
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
         [SerializeField, FormerlySerializedAs("currentNpc")] private Client _currentNpc;
-        [SerializeField, FormerlySerializedAs("fieldText"), TextArea(2, 4)] private string _fieldText;
-        [SerializeField, FormerlySerializedAs("showingText")] private bool _showingText;
 
         [Header("카메라")]
         [SerializeField, FormerlySerializedAs("fieldCamSize")] private float _fieldCamSize = 4.5f;
@@ -73,23 +71,12 @@ namespace EyeMaze
         [Header("연출")]
         [SerializeField, FormerlySerializedAs("fade"), Range(0f, 1f)] private float _fade;
 
-        [Header("대화 상자")]
-        [Tooltip("지금 텍스트 상자에 보여줄 초상화 (없으면 글만)")]
-        [SerializeField, FormerlySerializedAs("fieldPortrait")] private Sprite _fieldPortrait;
-
+        // 필드 글 상자와 카메라 움직임
+        [NonSerialized] private readonly FieldConversation _conversation = new FieldConversation();
+        [NonSerialized] private FlowCamera _flowCamera;
         [NonSerialized] private float _timer;
         [NonSerialized] private float _fadeTarget;
-        [NonSerialized] private Vector3 _zoomFrom;
-        [NonSerialized] private float _zoomFromSize;
         [NonSerialized] private bool _returnResolved;
-        [NonSerialized] private List<string> _convLines;
-        [NonSerialized] private string _convSpeaker;
-        [NonSerialized] private List<string> _convSpeakers;
-        [NonSerialized] private List<Sprite> _convPortraits;
-        [NonSerialized] private int _convIndex;
-        [NonSerialized] private Action _convDone;
-        // 문이 열리는 연출로 카메라를 눈 화면 자리에서 옮겼는지
-        [NonSerialized] private bool _gateCamMoved;
         // 엔딩 뒤 돌아오자마자 이어서 시작할 상담과, 그 상담을 처음 만남으로 열지
         [NonSerialized] private ClientCase _continueCase;
         [NonSerialized] private bool _continuing;
@@ -107,12 +94,13 @@ namespace EyeMaze
         public Camera Cam => _cam;
         public EyeMazeDirector Director => _director;
         public Client CurrentNpc => _currentNpc;
-        public string FieldText => _fieldText;
-        public bool ShowingText => _showingText;
-        public Sprite FieldPortrait => _fieldPortrait;
+        /// <summary>필드 글 상자의 대화</summary>
+        public FieldConversation Conversation => _conversation;
         public float Fade => _fade;
         public FieldInteractable Nearest { get; private set; }
         public bool UsesDeskView => _deskView != null;
+
+        private FlowCamera FlowCam => _flowCamera ??= new FlowCamera(_cam);
 
         private Vector3 EyeCamPos => _eyeAnchor != null ? _eyeAnchor.position + (Vector3)_eyeCamOffset : Vector3.zero;
 
@@ -126,7 +114,7 @@ namespace EyeMaze
 
         // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
         /// <summary>책상 방에서 대화 칸(상담 대화나 필드 글 상자)이 떠 있는지</summary>
-        public bool DialogueBoxShown => DeskTalk || (_deskView != null && _showingText);
+        public bool DialogueBoxShown => DeskTalk || (_deskView != null && _conversation.Showing);
 
         /// <summary>책상 화면에서 미로에 들어가기 전의 시작 대화 중인지</summary>
         private bool DeskTalk => _deskView != null && _director != null && !_director.MazeStage && _state == State.Encounter;
@@ -145,7 +133,7 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             if (_director != null) _director.SetInputEnabled(_state == State.Encounter);
             if (_director != null) _director.UseDeskView(_deskView != null);
-            if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
+            if (_state == State.Field) FlowCam.Place(FieldCamTarget, _fieldCamSize);
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
             bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
             if (handoff && _mazeHandoffNpc != null)
@@ -223,10 +211,10 @@ namespace EyeMaze
             {
                 case State.Field:
                     if (_director != null && _director.AcceptInput) _director.SetInputEnabled(false);
-                    if (_showingText)
+                    if (_conversation.Showing)
                     {
                         Nearest = null;
-                        if (interact) AdvanceText();
+                        if (interact) _conversation.Advance();
                     }
                     else if (ModalInput.Blocks(Modal.Call))
                     {
@@ -252,24 +240,13 @@ namespace EyeMaze
                     }
                     // 책상 화면이 없는 씬에서는 고를 대상이 없다.
                     else Nearest = null;
-                    if (_cam != null)
-                    {
-                        Vector3 t = FieldCamTarget;
-                        Vector3 cp = Vector3.Lerp(_cam.transform.position, new Vector3(t.x, t.y, _cam.transform.position.z), 1f - Mathf.Exp(-6f * dt));
-                        _cam.transform.position = cp;
-                        _cam.orthographicSize = _fieldCamSize;
-                    }
+                    FlowCam.Follow(FieldCamTarget, _fieldCamSize, dt);
                     break;
 
                 case State.ZoomIn:
                     _timer += dt / Mathf.Max(0.05f, _zoomDuration);
                     float e = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_timer));
-                    if (_cam != null && _currentNpc != null)
-                    {
-                        Vector3 target = _currentNpc.transform.position;
-                        _cam.transform.position = Vector3.Lerp(_zoomFrom, new Vector3(target.x, target.y, _zoomFrom.z), e);
-                        _cam.orthographicSize = Mathf.Lerp(_zoomFromSize, _zoomInSize, e);
-                    }
+                    if (_currentNpc != null) FlowCam.ZoomToward(_currentNpc.transform.position, _zoomInSize, e);
                     _fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, _timer));
                     if (_timer >= 1f) { _fade = 1f; EnterEncounterNow(); }
                     break;
@@ -281,13 +258,13 @@ namespace EyeMaze
                         BeginNextScene();
                         break;
                     }
-                    UpdateGateRevealCamera();
+                    if (_director != null) FlowCam.FollowGateReveal(EyeCamPos, _eyeCamSize, _gateCloseUpSize, _director.Gates.RevealZoom, _director.Gates.RevealTarget);
                     if (DeskTalk)
                     {
                         // 책상 화면의 시작 대화. 거짓말 순간에는 주변이 어두워지며 얼굴로 천천히 다가가고, Space를 기다린다.
                         bool lie = _director.Dialogue.AtMazeEntry && !Typewriter.AnyTyping;
                         _deskView.UpdateLieMoment(lie, dt);
-                        FollowDeskTalkCamera(dt);
+                        FlowCam.FollowDeskTalk(_deskView, dt);
                         if (lie && interact)
                         {
                             BeginDive();
@@ -315,12 +292,7 @@ namespace EyeMaze
                 case State.Dive:
                     _timer += dt / Mathf.Max(0.05f, _zoomDuration);
                     float d = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_timer));
-                    if (_cam != null)
-                    {
-                        Vector3 eye = _deskView.GuestEyePosition;
-                        _cam.transform.position = Vector3.Lerp(_zoomFrom, new Vector3(eye.x, eye.y, _zoomFrom.z), d);
-                        _cam.orthographicSize = Mathf.Lerp(_zoomFromSize, _deskView.DiveSize, d);
-                    }
+                    FlowCam.ZoomToward(_deskView.GuestEyePosition, _deskView.DiveSize, d);
                     _fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, _timer));
                     if (_timer >= 1f) FinishDive();
                     break;
@@ -347,8 +319,8 @@ namespace EyeMaze
             _director.SetInputEnabled(true);
             _director.LoadCase(FindCase(_currentNpc));
             _director.Explorer.StartMazeNow();
-            PlaceCamera(EyeCamPos, _eyeCamSize);
-            if (_cam != null) _cam.backgroundColor = _encounterBackground;
+            FlowCam.Place(EyeCamPos, _eyeCamSize);
+            FlowCam.SetBackground(_encounterBackground);
             _fade = 1f;
             _fadeTarget = 0f;
         }
@@ -439,70 +411,6 @@ namespace EyeMaze
             BeginReturn(false);
         }
 
-        // 필드 글 상자
-
-        /// <summary>
-        /// 여러 줄 대화를 연다. Space로 한 줄씩 넘기고, 마지막 줄 다음 Space에서 닫히며 done이 불린다.
-        /// speaker, portrait, lines, done을 사용하며, 글 상자 상태와 초상화를 바꾸고 플레이어를 멈춘다.
-        /// </summary>
-        public void ShowConversation(string speaker, Sprite portrait, List<string> lines, Action done)
-        {
-            _convLines = lines != null && lines.Count > 0 ? lines : new List<string> { "…" };
-            _convSpeaker = speaker;
-            _convSpeakers = null;
-            _convPortraits = null;
-            _convIndex = 0;
-            _convDone = done;
-            _fieldPortrait = portrait;
-            _showingText = true;
-            ShowConvLine();
-        }
-
-        /// <summary>
-        /// 줄마다 말하는 사람과 초상화가 다른 대화를 연다 (필드 대화 CSV용).
-        /// speakers, portraits, lines(같은 길이), done을 사용하며, 글 상자 상태를 바꾸고 플레이어를 멈춘다.
-        /// </summary>
-        public void ShowConversationLines(List<string> speakers, List<Sprite> portraits, List<string> lines, Action done)
-        {
-            ShowConversation(speakers != null && speakers.Count > 0 ? speakers[0] : null,
-                portraits != null && portraits.Count > 0 ? portraits[0] : null, lines, done);
-            _convSpeakers = speakers;
-            _convPortraits = portraits;
-            ShowConvLine();
-        }
-
-        /// <summary>
-        /// 대화를 다음 줄로 넘기고, 마지막 줄이면 닫는다.
-        /// 입력값은 없으며, 닫힐 때 완료 콜백을 부른다.
-        /// </summary>
-        public void AdvanceText()
-        {
-            if (_convLines != null && _convIndex < _convLines.Count - 1)
-            {
-                _convIndex++;
-                ShowConvLine();
-                return;
-            }
-            Action done = _convDone;
-            CloseText();
-            done?.Invoke();
-        }
-
-        /// <summary>
-        /// 글 상자를 닫는다.
-        /// 입력값은 없으며, 글과 초상화, 대화 상태를 비운다.
-        /// </summary>
-        public void CloseText()
-        {
-            _showingText = false;
-            _fieldText = "";
-            _fieldPortrait = null;
-            _convLines = null;
-            _convSpeakers = null;
-            _convPortraits = null;
-            _convDone = null;
-        }
-
         // 화면 전환
 
         /// <summary>
@@ -513,13 +421,12 @@ namespace EyeMaze
         {
             if (_state != State.Field) return;
             _currentNpc = npc;
-            CloseText();
+            _conversation.Close();
             // 책상 화면에서는 눈으로 줌인하지 않고 그 자리에서 시작 대화를 연다.
             if (!Application.isPlaying || _deskView != null) { EnterEncounterNow(Application.isPlaying); return; }
             _state = State.ZoomIn;
             _timer = 0f;
-            _zoomFrom = _cam != null ? _cam.transform.position : Vector3.zero;
-            _zoomFromSize = _cam != null ? _cam.orthographicSize : _fieldCamSize;
+            FlowCam.BeginZoom(_fieldCamSize);
         }
 
         /// <summary>
@@ -545,12 +452,12 @@ namespace EyeMaze
             // 책상 화면에서 손님이 앉아 넘어올 때는 바로 옮기지 않고 대화 중 따라가기로 부드럽게 옮긴다.
             if (DeskTalk)
             {
-                if (!easeDeskCamera) PlaceCamera(_deskView.TalkCamPosition, _deskView.TalkCamSize);
+                if (!easeDeskCamera) FlowCam.Place(_deskView.TalkCamPosition, _deskView.TalkCamSize);
             }
             else
             {
-                PlaceCamera(EyeCamPos, _eyeCamSize);
-                if (_cam != null) _cam.backgroundColor = _encounterBackground;
+                FlowCam.Place(EyeCamPos, _eyeCamSize);
+                FlowCam.SetBackground(_encounterBackground);
             }
             // 엔딩 뒤 이어지는 상담은 처음 만남처럼 그 상담의 먼저 하는 말로 시작한다.
             bool first = _continuing || _currentNpc == null || !_currentNpc.Met;
@@ -561,24 +468,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 책상 화면의 시작 대화 중 카메라를 대화 자리로 부드럽게 옮긴다. 거짓말 순간에는 얼굴로 천천히 다가간다.
-        /// dt와 책상 화면의 대화 카메라 자리, 얼굴 자리, 다가간 정도를 사용하며, 카메라 위치와 크기를 바꾼다.
-        /// </summary>
-        private void FollowDeskTalkCamera(float dt)
-        {
-            if (_cam == null) return;
-            float push = _deskView.LiePush;
-            Vector3 face = _deskView.FacePosition;
-            Vector3 target = Vector3.Lerp(_deskView.TalkCamPosition, new Vector3(face.x, face.y, 0f), push);
-            float size = Mathf.Lerp(_deskView.TalkCamSize, _deskView.SlowPushSize, push);
-            // 다가가는 중에는 연출 곡선을 그대로 따르고, 그 밖에는 대화 자리로 부드럽게 옮긴다.
-            float k = push > 0f ? 1f : 1f - Mathf.Exp(-_deskView.TalkCamFollowSpeed * dt);
-            Vector3 p = _cam.transform.position;
-            _cam.transform.position = Vector3.Lerp(p, new Vector3(target.x, target.y, p.z), k);
-            _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, size, k);
-        }
-
-        /// <summary>
         /// 거짓말 순간에 Space를 눌러 손님 그림의 눈으로 줌인하기 시작한다.
         /// 지금 카메라 위치와 크기를 사용하며, 흐름 상태를 Dive로 바꾸고 디렉터 입력을 막는다.
         /// </summary>
@@ -586,8 +475,7 @@ namespace EyeMaze
         {
             _state = State.Dive;
             _timer = 0f;
-            _zoomFrom = _cam != null ? _cam.transform.position : Vector3.zero;
-            _zoomFromSize = _cam != null ? _cam.orthographicSize : _fieldCamSize;
+            FlowCam.BeginZoom(_fieldCamSize);
             if (_director != null) _director.SetInputEnabled(false);
         }
 
@@ -611,8 +499,8 @@ namespace EyeMaze
                     return;
                 }
             }
-            PlaceCamera(EyeCamPos, _eyeCamSize);
-            if (_cam != null) _cam.backgroundColor = _encounterBackground;
+            FlowCam.Place(EyeCamPos, _eyeCamSize);
+            FlowCam.SetBackground(_encounterBackground);
             _fade = 1f;
             _fadeTarget = 0f;
         }
@@ -657,8 +545,8 @@ namespace EyeMaze
                 _director.SetInputEnabled(false);
                 if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }
-            PlaceCamera(FieldCamTarget, _fieldCamSize);
-            if (_cam != null) _cam.backgroundColor = _fieldBackground;
+            FlowCam.Place(FieldCamTarget, _fieldCamSize);
+            FlowCam.SetBackground(_fieldBackground);
             // 거짓말 순간에 자리를 떠도 어두워진 주변이 남지 않게 한다.
             if (_deskView != null) _deskView.UpdateLieMoment(false, 0f);
             _fadeTarget = 0f;
@@ -680,7 +568,7 @@ namespace EyeMaze
                 EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
                 if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
                 // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
-                if (_deskView == null) ShowConversation(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
+                if (_deskView == null) _conversation.Show(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
                 // 엔딩 뒤 손님이 방을 나가게 하는 처리 추가
                 if (_deskView != null && _guestLeavesAfterEnding) _currentNpc.Present = false;
             }
@@ -688,45 +576,5 @@ namespace EyeMaze
             _returnResolved = false;
         }
 
-        /// <summary>
-        /// 지금 대화 줄을 글 상자 문자열로 만든다.
-        /// _convLines, _convIndex, _convSpeaker를 사용하며, _fieldText를 바꾼다.
-        /// </summary>
-        private void ShowConvLine()
-        {
-            int i = Mathf.Clamp(_convIndex, 0, _convLines.Count - 1);
-            string line = _convLines[i];
-            if (_convSpeakers != null && i < _convSpeakers.Count) _convSpeaker = _convSpeakers[i];
-            if (_convPortraits != null && i < _convPortraits.Count) _fieldPortrait = _convPortraits[i];
-            // 화면에는 현재 언어 이름을 보이고, 기록과 초상화는 원래 이름으로 둔다.
-            _fieldText = string.IsNullOrEmpty(_convSpeaker) ? line : $"{Strings.Name(_convSpeaker)}\n{line}";
-            // 글 상자에 나온 줄을 얼굴과 함께 대화 기록에 남긴다. 같은 줄을 다시 보여줘도 한 번만 남는다.
-            DialogueLog.Add(_convSpeaker, line, false, string.IsNullOrEmpty(_convSpeaker) ? null : _fieldPortrait);
-        }
-
-        /// <summary>
-        /// 문이 열리는 연출 동안 카메라를 눈 화면 자리에서 열릴 문 쪽으로 옮기고 확대한다. 연출이 끝나면 눈 화면 자리로 돌려놓는다.
-        /// 디렉터의 GateRevealZoom, GateRevealTarget, 눈 화면 카메라 설정, _gateCloseUpSize를 사용하며, 카메라 위치와 크기, _gateCamMoved를 바꾼다.
-        /// </summary>
-        private void UpdateGateRevealCamera()
-        {
-            if (_cam == null || _director == null) return;
-            float zoom = _director.Gates.RevealZoom;
-            if (zoom <= 0f && !_gateCamMoved) return;
-            Vector3 target = _director.Gates.RevealTarget;
-            PlaceCamera(Vector3.Lerp(EyeCamPos, new Vector3(target.x, target.y, 0f), zoom), Mathf.Lerp(_eyeCamSize, _gateCloseUpSize, zoom));
-            _gateCamMoved = zoom > 0f;
-        }
-
-        /// <summary>
-        /// 카메라 위치와 크기를 정한다.
-        /// pos, size를 사용하며, 카메라 Transform과 orthographicSize를 바꾼다.
-        /// </summary>
-        private void PlaceCamera(Vector3 pos, float size)
-        {
-            if (_cam == null) return;
-            _cam.transform.position = new Vector3(pos.x, pos.y, _cam.transform.position.z);
-            _cam.orthographicSize = size;
-        }
     }
 }

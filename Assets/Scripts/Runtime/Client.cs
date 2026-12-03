@@ -152,14 +152,14 @@ namespace EyeMaze
             {
                 bool first = !_talked;
                 if (TryTalk(flow, null, null, first ? () => FinishTalk(flow) : (Action)null)) return;
-                if (_talked) { flow.ShowConversation(DisplayName, _portrait, new List<string> { Strings.Scene(_lineAfterTalk) }, null); return; }
-                flow.ShowConversation(DisplayName, _portrait, _talkLines, () => FinishTalk(flow));
+                if (_talked) { flow.Conversation.Show(DisplayName, _portrait, new List<string> { Strings.Scene(_lineAfterTalk) }, null); return; }
+                flow.Conversation.Show(DisplayName, _portrait, _talkLines, () => FinishTalk(flow));
                 return;
             }
             if (_resolved)
             {
                 if (TryTalk(flow, null, null, null)) return;
-                flow.ShowConversation(DisplayName, _portrait, new List<string> { LineAfterResolved }, null);
+                flow.Conversation.Show(DisplayName, _portrait, new List<string> { LineAfterResolved }, null);
             }
             else flow.BeginEncounter(this);
         }
@@ -187,7 +187,7 @@ namespace EyeMaze
                 lines.Add(l.Text);
             }
             string[] set = g.Set;
-            flow.ShowConversationLines(speakers, portraits, lines, () =>
+            flow.Conversation.ShowLines(speakers, portraits, lines, () =>
             {
                 foreach (string f in set) Flags.Set(f);
                 done?.Invoke();
@@ -243,7 +243,7 @@ namespace EyeMaze
                 _revealAfterTalk.Present = true;
                 if (TryTalk(flow, TalkScript.Reveal, _revealAfterTalk.Portrait, null)) return;
                 if (!string.IsNullOrEmpty(_revealLine))
-                    flow.ShowConversation(null, _revealAfterTalk.Portrait, new List<string> { _revealLine }, null);
+                    flow.Conversation.Show(null, _revealAfterTalk.Portrait, new List<string> { _revealLine }, null);
             }
         }
     }

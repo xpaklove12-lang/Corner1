@@ -94,7 +94,7 @@ namespace EyeMaze
         private void AutoAdvance(float dt)
         {
             bool monologue = OpeningMonologue.IsPlaying;
-            bool ready = monologue ? _monologue.CanAdvance : _flow.ShowingText;
+            bool ready = monologue ? _monologue.CanAdvance : _flow.Conversation.Showing;
             // 줄 사이 공백이나 이동만 진행 중일 때는 다음 줄이 보인 뒤부터 다시 센다.
             if (!ready) { _advanceTimer = 0f; return; }
 
@@ -102,7 +102,7 @@ namespace EyeMaze
             if (_advanceTimer < _autoAdvanceInterval) return;
             _advanceTimer = 0f;
             if (monologue) _monologue.Advance();
-            else _flow.AdvanceText();
+            else _flow.Conversation.Advance();
         }
     }
 }
