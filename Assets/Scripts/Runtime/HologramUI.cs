@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -17,68 +15,6 @@ namespace EyeMaze
     /// </summary>
     public class HologramUI : MonoBehaviour
     {
-        /// <summary>책상 손님과 그 사람의 홀로그램 정보 짝.</summary>
-        [Serializable]
-        private class GuestProfile
-        {
-            [SerializeField] private Client _guest;
-            [SerializeField] private HologramProfile _profile;
-
-            public Client Guest => _guest;
-            public HologramProfile Profile => _profile;
-        }
-
-        /// <summary>큰 창에서 사람을 고르는 칸 하나. 만난 사람 수만큼 켠다.</summary>
-        [Serializable]
-        private class PersonTab
-        {
-            [SerializeField] private Button _button;
-            [SerializeField] private Image _frame;
-            [SerializeField] private Text _label;
-
-            public Button Button => _button;
-            public Image Frame => _frame;
-            public Text Label => _label;
-        }
-
-        /// <summary>큰 창을 열 때 펼쳐지는 판 한 장. 오른쪽 아래를 붙박은 채 장마다 왼쪽 위가 펼쳐진다.</summary>
-        [Serializable]
-        private class OpenPanel
-        {
-            [SerializeField] private RectTransform _rect;
-            [Tooltip("이 판이 처음 보이는 장 (1부터 센다)")]
-            [SerializeField, Min(1)] private int _firstFrame = 1;
-            [Tooltip("장마다 왼쪽 위가 다 펼친 자리에서 오른쪽 아래로 들어간 거리 (화면 px). 장 수보다 짧으면 나머지 장은 다 펼친 크기다")]
-            [SerializeField] private Vector2[] _frameInsets = new Vector2[0];
-
-            private Vector2 _fullSize;
-
-            /// <summary>
-            /// 프리팹에 놓인 크기를 다 펼친 크기로 기억한다.
-            /// _rect의 sizeDelta를 사용하며, _fullSize를 바꾼다.
-            /// </summary>
-            public void SaveFullSize()
-            {
-                _fullSize = _rect.sizeDelta;
-            }
-
-            /// <summary>
-            /// 여는 움직임의 장에 맞춰 판을 보이거나 감추고 크기를 맞춘다.
-            /// frame(1부터, 다 열렸으면 장 수보다 큰 값), _firstFrame, _frameInsets를 사용하며, _rect의 켜짐과 크기를 바꾼다.
-            /// </summary>
-            public void Apply(int frame)
-            {
-                bool shown = frame >= _firstFrame;
-                if (_rect.gameObject.activeSelf != shown) _rect.gameObject.SetActive(shown);
-                if (!shown) return;
-                Vector2 inset = frame - 1 < _frameInsets.Length ? _frameInsets[frame - 1] : Vector2.zero;
-                _rect.sizeDelta = _fullSize - inset;
-            }
-        }
-
-        // 여러 상담 칸의 글을 한 줄로 이을 때 칸 사이에 넣는 글자. 화면에는 나오지 않는다.
-        private const char SLOT_BREAK = '\f';
-
         private static readonly int BLUR_ID = Shader.PropertyToID("_Blur");
 
         [Header("연결")]
@@ -89,7 +25,7 @@ namespace EyeMaze
         [Tooltip("홀로그램 캔버스 전체의 투명도. 화면이 어두워지면 함께 어두워진다")]
         [SerializeField] private CanvasGroup _group;
         [Tooltip("이 씬의 책상 손님과 그 사람의 홀로그램 정보. 손님이 방에 들어오면 만난 사람이 된다")]
-        [SerializeField] private GuestProfile[] _guests = new GuestProfile[0];
+        [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
 
         [Header("받침")]
         [Tooltip("마우스로 이 그림 영역을 누르면 홀로그램을 켜고 끈다")]
@@ -134,7 +70,7 @@ namespace EyeMaze
         [Tooltip("판들을 담는 자리. 작은 창의 오른쪽 아래에 붙고, 판과 글은 이 점을 기준으로 놓인다")]
         [SerializeField] private RectTransform _bigPanel;
         [Tooltip("열 때 펼쳐지는 판. 뒤 판, 가운데 판, 앞 판 순서로 둔다")]
-        [SerializeField] private OpenPanel[] _openPanels = new OpenPanel[0];
+        [SerializeField] private HologramOpenPanel[] _openPanels = new HologramOpenPanel[0];
         [Tooltip("여는 움직임의 장 수. 마지막 장이 지나면 얼굴과 글이 나타난다")]
         [SerializeField, Min(1)] private int _openFrameCount = 6;
         [Tooltip("여는 움직임 한 장이 머무는 시간 (초)")]
@@ -152,7 +88,7 @@ namespace EyeMaze
         [Tooltip("큰 창 아래 조작 안내")]
         [SerializeField] private Text _bigHint;
         [Tooltip("만난 사람을 고르는 칸. 만난 사람 수만큼 앞에서부터 켠다")]
-        [SerializeField] private PersonTab[] _tabs = new PersonTab[0];
+        [SerializeField] private HologramPersonTab[] _tabs = new HologramPersonTab[0];
         [SerializeField] private Color _tabColor = new Color(0.55f, 1f, 0.95f, 0.12f);
         [SerializeField] private Color _tabSelectedColor = new Color(0.55f, 1f, 0.95f, 0.45f);
 
@@ -198,31 +134,19 @@ namespace EyeMaze
         [Tooltip("아무것도 하지 않고 이만큼 (초) 지나면 안내가 뜬다")]
         [SerializeField] private float _needHintDelay = 5f;
 
-        private readonly StringBuilder _sb = new StringBuilder();
-        private bool[] _guestWasPresent;
+        // 기록 판과 쓰기 입력
+        private HologramRecordBoard _board;
+        private HologramBigWindowView _bigView;
+        private readonly HologramTyping _typing = new HologramTyping();
+        private HologramVisitors _visitors;
         private HologramProfile _selected;
-        private HologramProfile _aloneProfile;
-        private Action _onRecordDone;
         private Material _blurMaterial;
-        private float[] _appearTimes = new float[0];
         private float _onT = 1f;
         private float _openTime;
         private Vector2 _smallRestPosition;
-        private HologramProfile _layoutProfile;
-        private string _layoutText;
-        private int[] _slotStart = new int[0];
-        private float[] _slotTop = new float[0];
-        private float[] _slotHeight = new float[0];
-        private float _contentHeight;
-        private int _writingSlot = -1;
-        private readonly TextGenerator _measure = new TextGenerator();
         private float _talkT;
         private float _savedTimeScale = 1f;
-        private float _holdTimer;
-        private float _holdCarry;
         private float _idleTimer;
-        private bool _alone;
-        private bool _mouseTyping;
 
         /// <summary>큰 창이 열려 있는지</summary>
         public static bool IsOpen => ModalInput.IsOpen(Modal.Hologram);
@@ -231,7 +155,7 @@ namespace EyeMaze
         private float TalkAlpha => Mathf.Lerp(1f, _talkAlpha, _talkT);
 
         /// <summary>혼자 남은 시간에 지금 고른 사람의 기록을 쓸 수 있는지</summary>
-        private bool Writable => _alone && _selected != null && _selected == _aloneProfile;
+        private bool Writable => _visitors.Alone && _selected != null && _selected == _visitors.AloneProfile;
 
         /// <summary>여는 움직임의 지금 장 (1부터)</summary>
         private int OpenFrame => Mathf.FloorToInt(_openTime / _openFrameSeconds) + 1;
@@ -239,9 +163,24 @@ namespace EyeMaze
         /// <summary>판이 다 펼쳐져 얼굴과 글이 보이는지</summary>
         private bool OpenDone => OpenFrame > _openFrameCount;
 
+        /// <summary>기록 판의 배치 값. Inspector 값으로 매번 만들어 Play 중 바꾼 값도 바로 반영한다.</summary>
+        private HologramRecordBoard.Layout RecordLayout => new HologramRecordBoard.Layout
+        {
+            SlotLinePitch = _slotLinePitch,
+            SlotLineBox = _slotLineBox,
+            SlotGap = _slotGap,
+            RecordPad = _recordPad,
+            EdgeFade = _edgeFade,
+            KeyScrollStep = _keyScrollStep,
+            CursorMark = _cursorMark,
+            DotSeconds = _dotSeconds,
+        };
+
         void Awake()
         {
-            _guestWasPresent = new bool[_guests.Length];
+            _visitors = new HologramVisitors(_guests);
+            _board = new HologramRecordBoard(_recordScroll, _recordMask, _recordSlots);
+            _bigView = new HologramBigWindowView(_bigFace, _bigName, _infoLabels, _infoValues, _bigHint, _tabs, _openPanels, _contentGroups);
             _onT = HologramRecords.On ? 1f : 0f;
             _smallButton.onClick.AddListener(TryOpen);
             for (int i = 0; i < _tabs.Length; i++)
@@ -252,7 +191,7 @@ namespace EyeMaze
             // 재질 애셋을 바꾸지 않게 사본을 만들어 홀로그램 글에 씌운다.
             _blurMaterial = new Material(_blurTextMaterial);
             foreach (Text text in _blurTexts) text.material = _blurMaterial;
-            foreach (OpenPanel panel in _openPanels) panel.SaveFullSize();
+            _bigView.SavePanelSizes();
             _smallRestPosition = _smallWindow.anchoredPosition;
             _bigWindow.SetActive(false);
             _needHint.enabled = false;
@@ -272,10 +211,10 @@ namespace EyeMaze
         void Update()
         {
             float dt = Time.unscaledDeltaTime;
-            TrackGuests();
+            _visitors.Track();
             bool shown = _flow.HologramShown;
             if (!shown && IsOpen) Close();
-            if (!IsOpen) _selected = DefaultSelection();
+            if (!IsOpen) _selected = _visitors.DefaultSelection();
 
             ReadToggle(shown);
             _onT = Mathf.MoveTowards(_onT, HologramRecords.On ? 1f : 0f, dt / Mathf.Max(0.01f, _switchSeconds));
@@ -328,30 +267,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 상대가 나가 혼자 남은 시간을 시작한다. 그 사람의 기록을 써야 할 사람으로 두고, 다 쓰면 done을 부른다.
-        /// leftGuest와 done을 사용하며, _alone, _aloneProfile, _onRecordDone을 바꾼다. 홀로그램 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
+        /// leftGuest와 done을 사용하며, 혼자 남은 시간 상태와 기다린 시간을 바꾼다. 홀로그램 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
         /// </summary>
         public void BeginAloneTime(Client leftGuest, Action done)
         {
-            HologramProfile profile = ProfileOf(leftGuest);
-            // 상담을 마칠 때마다 기록 판의 칸이 하나씩 열린다.
-            HologramRecords.AddConsultation(profile);
-            if (profile == null || profile.SlotText(HologramRecords.Consulted(profile) - 1).Length == 0)
-            {
-                // 짝지은 정보나 요약 글이 없으면 쓸 것이 없으므로 알리고 넘어간다.
-                Debug.LogWarning($"[HologramUI] '{leftGuest.name}'의 상담 기록 글이 없어 기록 없이 넘어간다. 손님과 홀로그램 정보 짝, 글 key를 확인한다.", this);
-                done?.Invoke();
-                return;
-            }
-            if (RecordComplete(profile))
-            {
-                done?.Invoke();
-                return;
-            }
-            HologramRecords.Meet(profile);
-            _alone = true;
-            _aloneProfile = profile;
-            _onRecordDone = done;
-            _idleTimer = 0f;
+            if (_visitors.Begin(leftGuest, done, this)) _idleTimer = 0f;
         }
 
         /// <summary>
@@ -366,13 +286,11 @@ namespace EyeMaze
             _bigWindow.SetActive(true);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
-            _holdTimer = 0f;
-            _holdCarry = 0f;
-            _mouseTyping = false;
+            _typing.Reset();
             _openTime = 0f;
             ApplyOpenLook();
-            ResetAppearTimes();
-            _recordScroll.content.anchoredPosition = Vector2.zero;
+            _board.ResetAppearTimes();
+            _board.ScrollToTop();
             // 연 프레임에 프리팹에 저장된 사람 칸이 그대로 보이지 않게 바로 그린다.
             DrawBigWindow();
             // 패드의 확인 버튼이 창 안의 버튼을 누르지 않게 고른 버튼을 비운다.
@@ -389,75 +307,7 @@ namespace EyeMaze
             ModalInput.Close(Modal.Hologram);
             _bigWindow.SetActive(false);
             Time.timeScale = _savedTimeScale;
-            if (_alone && RecordComplete(_aloneProfile)) FinishRecord();
-        }
-
-        /// <summary>
-        /// 혼자 남은 시간을 끝내고 기록이 끝났다고 알린다.
-        /// _onRecordDone을 사용하며, _alone, _aloneProfile, _onRecordDone을 비운다.
-        /// </summary>
-        private void FinishRecord()
-        {
-            _alone = false;
-            _aloneProfile = null;
-            Action done = _onRecordDone;
-            _onRecordDone = null;
-            done?.Invoke();
-        }
-
-        /// <summary>
-        /// 손님이 방에 막 들어왔으면 그 사람을 만난 사람으로 적는다.
-        /// _guests와 손님의 Present를 사용하며, HologramRecords의 만난 사람과 _guestWasPresent를 바꾼다.
-        /// </summary>
-        private void TrackGuests()
-        {
-            for (int i = 0; i < _guests.Length; i++)
-            {
-                bool present = _guests[i].Guest.Present;
-                if (present && !_guestWasPresent[i]) HologramRecords.Meet(_guests[i].Profile);
-                _guestWasPresent[i] = present;
-            }
-        }
-
-        /// <summary>
-        /// 창을 닫아 둔 동안 보일 사람을 정한다. 방에 있는 사람, 혼자 남은 시간의 사람, 가장 최근에 만난 사람 순서로 고른다.
-        /// _guests, _alone, _aloneProfile, HologramRecords.LastMet을 사용하며, 고른 사람(없으면 null)을 반환한다.
-        /// </summary>
-        private HologramProfile DefaultSelection()
-        {
-            foreach (GuestProfile g in _guests)
-                if (g.Guest.Present) return g.Profile;
-            if (_alone) return _aloneProfile;
-            return HologramRecords.LastMet;
-        }
-
-        /// <summary>
-        /// 손님에 짝지은 홀로그램 정보를 찾는다.
-        /// guest와 _guests를 사용하며, 찾은 정보(없으면 null)를 반환한다.
-        /// </summary>
-        private HologramProfile ProfileOf(Client guest)
-        {
-            foreach (GuestProfile g in _guests)
-                if (g.Guest == guest) return g.Profile;
-            return null;
-        }
-
-        /// <summary>
-        /// 사람의 기록을 끝까지 썼는지 확인한다.
-        /// profile과 쓴 글자 수를 사용하며, 다 썼으면 true를 반환한다.
-        /// </summary>
-        private static bool RecordComplete(HologramProfile profile)
-        {
-            return profile != null && HologramRecords.Written(profile) >= FullRecord(profile).Length;
-        }
-
-        /// <summary>
-        /// 사람과 마친 상담 수만큼 열린 칸의 글을 칸 나눔 글자로 이어 가져온다.
-        /// profile과 HologramRecords.Consulted를 사용하며, 이은 글을 반환한다.
-        /// </summary>
-        private static string FullRecord(HologramProfile profile)
-        {
-            return profile.RecordText(HologramRecords.Consulted(profile), SLOT_BREAK);
+            _visitors.FinishIfDone();
         }
 
         /// <summary>
@@ -500,7 +350,7 @@ namespace EyeMaze
             _smallFace.sprite = _selected != null ? _selected.SmallPhoto : null;
             _smallFace.enabled = _smallFace.sprite != null;
             _smallName.text = _selected != null ? _selected.DisplayName : "";
-            bool newRecord = _alone && !RecordComplete(_aloneProfile);
+            bool newRecord = _visitors.RecordPending;
             _smallNewMark.text = Strings.Get("holo.new_record");
             _smallNewMark.enabled = newRecord && Mathf.Repeat(Time.unscaledTime, _newMarkBlinkSeconds) < _newMarkBlinkSeconds * 0.6f;
         }
@@ -512,7 +362,7 @@ namespace EyeMaze
         /// </summary>
         private void UpdateBaseLight()
         {
-            bool waiting = _alone && !HologramRecords.On;
+            bool waiting = _visitors.Alone && !HologramRecords.On;
             bool lit = HologramRecords.On || (waiting && Mathf.Repeat(Time.unscaledTime, _lightBlinkSeconds) < _lightBlinkSeconds * 0.5f);
             _baseLight.color = lit ? _lightOnColor : _lightOffColor;
             float layerAlpha = SwitchAlpha(_onT) * TalkAlpha;
@@ -530,7 +380,7 @@ namespace EyeMaze
         /// </summary>
         private void UpdateNeedHint(float dt)
         {
-            bool waiting = _alone && !HologramRecords.On;
+            bool waiting = _visitors.Alone && !HologramRecords.On;
             if (!waiting)
             {
                 _idleTimer = 0f;
@@ -567,10 +417,10 @@ namespace EyeMaze
 
             _openTime += dt;
             ApplyOpenLook();
-            bool writing = Writable && !RecordComplete(_selected);
+            bool writing = Writable && !HologramRecordBoard.RecordComplete(_selected);
             if (OpenDone && writing) ReadTyping(dt, kb, pad);
             DrawBigWindow();
-            UpdateRecordScroll(kb, OpenDone && !writing);
+            _board.UpdateScroll(kb, OpenDone && !writing, RecordLayout);
         }
 
         /// <summary>
@@ -580,98 +430,15 @@ namespace EyeMaze
         private void ReadTyping(float dt, Keyboard kb, Gamepad pad)
         {
             Mouse mouse = Mouse.current;
-            bool press = false;
-            if (kb != null)
-            {
-                foreach (KeyControl key in kb.allKeys)
-                {
-                    if (key == null || !key.wasPressedThisFrame || !TypingKey(key.keyCode)) continue;
-                    press = true;
-                    break;
-                }
-            }
             // 받침 스위치를 누른 클릭은 켜고 끄기로, 넘치는 기록 판 위의 클릭은 끌어 내리기로 쓰므로 쓰기로 치지 않는다.
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !PointerOnButton(mouse) && !OverSwitch(mouse) && !OverScrollingRecord(mouse))
+            bool click = mouse != null && mouse.leftButton.wasPressedThisFrame && !HologramTyping.PointerOnButton(mouse) && !OverSwitch(mouse) && !_board.OverScrolling(mouse);
+            int now = _typing.Read(dt, kb, pad, mouse, click, _charsPerPress, _holdDelay, _holdCharsPerSecond);
+            if (now > 0)
             {
-                press = true;
-                _mouseTyping = true;
-            }
-            if (pad != null && pad.buttonSouth.wasPressedThisFrame) press = true;
-            if (press)
-            {
-                Type(_charsPerPress);
-                _holdTimer = 0f;
-                _holdCarry = 0f;
+                Type(now);
                 return;
             }
-
-            bool holding = false;
-            if (kb != null)
-            {
-                foreach (KeyControl key in kb.allKeys)
-                {
-                    if (key == null || !key.isPressed || !TypingKey(key.keyCode)) continue;
-                    holding = true;
-                    break;
-                }
-            }
-            if (mouse == null || !mouse.leftButton.isPressed) _mouseTyping = false;
-            holding |= _mouseTyping || (pad != null && pad.buttonSouth.isPressed);
-            if (!holding)
-            {
-                _holdTimer = 0f;
-                _holdCarry = 0f;
-                return;
-            }
-            _holdTimer += dt;
-            if (_holdTimer < _holdDelay) return;
-            _holdCarry += _holdCharsPerSecond * dt;
-            while (_holdCarry >= 1f && !RecordComplete(_selected))
-            {
-                _holdCarry -= 1f;
-                Type(1);
-            }
-        }
-
-        /// <summary>
-        /// 키가 쓰기로 치는 키인지 확인한다. 닫는 키, 사람 고르는 키, 보조 키는 치지 않는다.
-        /// key를 사용하며, 쓰기로 치면 true를 반환한다.
-        /// </summary>
-        private static bool TypingKey(Key key)
-        {
-            switch (key)
-            {
-                case Key.Escape:
-                case Key.LeftArrow:
-                case Key.RightArrow:
-                case Key.LeftCtrl:
-                case Key.RightCtrl:
-                case Key.LeftAlt:
-                case Key.RightAlt:
-                case Key.LeftShift:
-                case Key.RightShift:
-                case Key.LeftMeta:
-                case Key.RightMeta:
-                    return false;
-                default:
-                    return true;
-            }
-        }
-
-        /// <summary>
-        /// 마우스가 창 안의 버튼(사람 칸) 위에 있는지 확인한다. 버튼을 누른 클릭은 쓰기로 치지 않는다.
-        /// mouse와 EventSystem을 사용하며, 버튼 위면 true를 반환한다.
-        /// </summary>
-        private static bool PointerOnButton(Mouse mouse)
-        {
-            EventSystem system = EventSystem.current;
-            if (system == null) return false;
-            var data = new PointerEventData(system) { position = mouse.position.ReadValue() };
-            var hits = new List<RaycastResult>();
-            system.RaycastAll(data, hits);
-            foreach (RaycastResult hit in hits)
-                if (hit.gameObject.GetComponentInParent<Selectable>() != null) return true;
-            return false;
+            while (!HologramRecordBoard.RecordComplete(_selected) && _typing.TakeHeldChar()) Type(1);
         }
 
         /// <summary>
@@ -680,20 +447,18 @@ namespace EyeMaze
         /// </summary>
         private void Type(int count)
         {
-            string full = FullRecord(_selected);
+            string full = HologramRecordBoard.FullRecord(_selected);
             int written = HologramRecords.Written(_selected);
             if (written >= full.Length) return;
-            EnsureAppearTimes(full.Length);
             int target = written;
             int added = 0;
             while (target < full.Length && added < count)
             {
                 char c = full[target++];
-                if (c != ' ' && c != '\n' && c != SLOT_BREAK) added++;
+                if (!HologramRecordBoard.IsFreeChar(c)) added++;
             }
-            while (target < full.Length && (full[target] == ' ' || full[target] == '\n' || full[target] == SLOT_BREAK)) target++;
-            float now = Time.unscaledTime;
-            for (int i = written; i < target; i++) _appearTimes[i] = now;
+            while (target < full.Length && HologramRecordBoard.IsFreeChar(full[target])) target++;
+            _board.MarkAppeared(full.Length, written, target);
             HologramRecords.SetWritten(_selected, target);
             _idleTimer = 0f;
         }
@@ -711,7 +476,7 @@ namespace EyeMaze
                 if (met[i] == _selected) index = i;
             index = (index + step + met.Count) % met.Count;
             _selected = met[index];
-            ResetAppearTimes();
+            _board.ResetAppearTimes();
         }
 
         /// <summary>
@@ -722,7 +487,7 @@ namespace EyeMaze
         {
             if (!IsOpen || index >= HologramRecords.Met.Count) return;
             _selected = HologramRecords.Met[index];
-            ResetAppearTimes();
+            _board.ResetAppearTimes();
         }
 
         /// <summary>
@@ -731,230 +496,8 @@ namespace EyeMaze
         /// </summary>
         private void DrawBigWindow()
         {
-            _bigFace.sprite = _selected != null ? _selected.Photo : null;
-            _bigFace.enabled = _bigFace.sprite != null;
-            _bigName.text = _selected != null ? _selected.DisplayName : "";
-            DrawInfo();
-            DrawRecord();
-            _bigHint.text = Strings.Get(Writable ? "holo.write_hint" : "holo.view_hint");
-
-            IReadOnlyList<HologramProfile> met = HologramRecords.Met;
-            for (int i = 0; i < _tabs.Length; i++)
-            {
-                // 만난 사람이 한 명이면 이름표가 곧 그 사람이므로 고르는 칸을 두지 않는다.
-                bool on = met.Count > 1 && i < met.Count;
-                if (_tabs[i].Button.gameObject.activeSelf != on) _tabs[i].Button.gameObject.SetActive(on);
-                if (!on) continue;
-                _tabs[i].Label.text = met[i].DisplayName;
-                _tabs[i].Frame.color = met[i] == _selected ? _tabSelectedColor : _tabColor;
-            }
-        }
-
-        /// <summary>
-        /// 기본 정보 줄을 항목 이름과 값으로 나눠 그린다. 한 줄은 "항목  값"처럼 두 칸을 띄워 적는다.
-        /// _selected의 기본 정보, _infoLabels, _infoValues를 사용하며, 항목 이름과 값 글을 바꾼다.
-        /// </summary>
-        private void DrawInfo()
-        {
-            string[] lines = _selected != null ? _selected.InfoText().Split('\n') : new string[0];
-            for (int i = 0; i < _infoLabels.Length; i++)
-            {
-                string line = i < lines.Length ? lines[i] : "";
-                int cut = line.IndexOf("  ", StringComparison.Ordinal);
-                _infoLabels[i].text = cut >= 0 ? line.Substring(0, cut).Trim() : "";
-                _infoValues[i].text = cut >= 0 ? line.Substring(cut).Trim() : line.Trim();
-            }
-        }
-
-        /// <summary>
-        /// 기록 판의 칸을 그린다. 쓴 글자가 있는 칸과 지금 쓰는 칸만 보이고, 막 쓴 글자는 빛 점이 찍히듯 깜빡이며 나타난다.
-        /// _selected, 쓴 글자 수, 칸 자리, _appearTimes를 사용하며, 칸 글과 켜짐, _writingSlot을 바꾼다.
-        /// </summary>
-        private void DrawRecord()
-        {
-            string full = _selected != null ? FullRecord(_selected) : "";
-            int written = _selected != null ? Mathf.Min(HologramRecords.Written(_selected), full.Length) : 0;
-            bool writable = Writable && written < full.Length;
-            _writingSlot = -1;
-            if (written == 0 && !writable)
-            {
-                // 쓴 기록이 없으면 첫 칸 자리에 빈 기록 안내를 보인다.
-                string empty = Strings.Get("holo.record_empty");
-                if (_layoutProfile != _selected || _layoutText != empty) LayoutSlots(empty);
-                for (int i = 0; i < _recordSlots.Length; i++) SetSlot(i, i == 0, empty);
-                return;
-            }
-            if (_layoutProfile != _selected || _layoutText != full) LayoutSlots(full);
-            EnsureAppearTimes(full.Length);
-            for (int i = 0; i < _recordSlots.Length; i++)
-            {
-                bool exists = i < _slotStart.Length;
-                int length = exists ? SlotLength(full, i) : 0;
-                int local = exists ? Mathf.Clamp(written - _slotStart[i], 0, length) : 0;
-                bool writingHere = writable && exists && written >= _slotStart[i] && written <= _slotStart[i] + length;
-                if (writingHere) _writingSlot = i;
-                bool on = exists && (local > 0 || writingHere);
-                SetSlot(i, on, on ? SlotDisplay(full, _slotStart[i], local, writingHere) : "");
-            }
-        }
-
-        /// <summary>
-        /// 칸 하나를 켜거나 끄고, 켜면 자리와 글을 맞춘다.
-        /// index, on, text, _slotTop을 사용하며, 칸 글의 켜짐, 자리, 글을 바꾼다.
-        /// </summary>
-        private void SetSlot(int index, bool on, string text)
-        {
-            Text slot = _recordSlots[index];
-            if (slot.gameObject.activeSelf != on) slot.gameObject.SetActive(on);
-            if (!on) return;
-            Vector2 pos = slot.rectTransform.anchoredPosition;
-            slot.rectTransform.anchoredPosition = new Vector2(pos.x, -_slotTop[index]);
-            slot.text = text;
-        }
-
-        /// <summary>
-        /// 칸마다 다 쓴 글 기준으로 줄 수를 재어 자리와 높이를 정한다. 쓰는 동안 칸이 움직이지 않게 다 쓴 글로 잰다.
-        /// full(칸 나눔 글자로 이은 글), _recordSlots, 칸 간격 값을 사용하며, 칸 자리 표와 끌어 내릴 내용 높이를 바꾼다.
-        /// </summary>
-        private void LayoutSlots(string full)
-        {
-            _layoutProfile = _selected;
-            _layoutText = full;
-            string[] parts = full.Split(SLOT_BREAK);
-            _slotStart = new int[parts.Length];
-            _slotTop = new float[parts.Length];
-            _slotHeight = new float[parts.Length];
-            float y = _recordPad;
-            int start = 0;
-            for (int i = 0; i < parts.Length; i++)
-            {
-                Text measureText = _recordSlots[Mathf.Min(i, _recordSlots.Length - 1)];
-                int lines = Mathf.Max(1, LineCount(measureText, parts[i]));
-                _slotStart[i] = start;
-                _slotTop[i] = y;
-                _slotHeight[i] = (lines - 1) * _slotLinePitch + _slotLineBox;
-                y += _slotHeight[i] + _slotGap;
-                start += parts[i].Length + 1;
-            }
-            _contentHeight = y - _slotGap + _recordPad;
-            RectTransform content = _recordScroll.content;
-            content.sizeDelta = new Vector2(content.sizeDelta.x, _contentHeight);
-        }
-
-        /// <summary>
-        /// 글이 칸 너비에서 몇 줄로 나뉘는지 잰다.
-        /// text(칸 글 설정)와 line을 사용하며, 줄 수를 반환한다.
-        /// </summary>
-        private int LineCount(Text text, string line)
-        {
-            TextGenerationSettings settings = text.GetGenerationSettings(new Vector2(text.rectTransform.rect.width, 0f));
-            _measure.Populate(line, settings);
-            return _measure.lineCount;
-        }
-
-        /// <summary>
-        /// 칸 하나의 글자 수를 구한다.
-        /// full과 index, _slotStart를 사용하며, 칸 나눔 글자를 뺀 그 칸의 글자 수를 반환한다.
-        /// </summary>
-        private int SlotLength(string full, int index)
-        {
-            int end = index + 1 < _slotStart.Length ? _slotStart[index + 1] - 1 : full.Length;
-            return end - _slotStart[index];
-        }
-
-        /// <summary>
-        /// 칸 하나에 보일 글을 만든다. 쓴 글자까지만 보이고, 막 쓴 글자는 밝기가 들쭉날쭉하게 오르다가 자리를 잡는다. 쓰는 칸이면 끝에 깜빡이는 빛 점을 붙인다.
-        /// full, start, written(칸 안에서 쓴 글자 수), cursor, _appearTimes, _dotSeconds, 칸 글 색을 사용하며, 서식이 든 글을 반환한다.
-        /// </summary>
-        private string SlotDisplay(string full, int start, int written, bool cursor)
-        {
-            float now = Time.unscaledTime;
-            Color baseColor = _recordSlots[0].color;
-            _sb.Clear();
-            for (int i = start; i < start + written; i++)
-            {
-                char c = full[i];
-                float age = now - _appearTimes[i];
-                if (c == '\n' || age >= _dotSeconds)
-                {
-                    _sb.Append(c);
-                    continue;
-                }
-                float p = Mathf.Clamp01(age / Mathf.Max(0.01f, _dotSeconds));
-                float flicker = Mathf.Repeat(i * 0.618f + age * 23f, 1f) > 0.4f ? 1f : 0.35f;
-                Color c2 = baseColor;
-                c2.a *= p * flicker;
-                _sb.Append("<color=#").Append(ColorUtility.ToHtmlStringRGBA(c2)).Append('>').Append(c).Append("</color>");
-            }
-            if (cursor && Mathf.Repeat(now, 0.8f) < 0.5f) _sb.Append(_cursorMark);
-            return _sb.ToString();
-        }
-
-        /// <summary>
-        /// 기록 판을 끌어 내리는 위치를 맞춘다. 쓰는 동안은 쓰는 칸이 보이게 따라가고 끌거나 휠로 내릴 수 없다. 쓰지 않을 때는 끌기, 휠, ↑↓로 내린다. 잘리는 쪽 끝에만 글이 흐려지게 한다.
-        /// kb, keysScroll(↑↓로 내릴 수 있는지), _writingSlot, 칸 자리, _keyScrollStep, _edgeFade를 사용하며, 끌 수 있는지, 내용 위치, 가림의 흐림 범위를 바꾼다.
-        /// </summary>
-        private void UpdateRecordScroll(Keyboard kb, bool keysScroll)
-        {
-            RectTransform content = _recordScroll.content;
-            float view = _recordScroll.viewport.rect.height;
-            float max = Mathf.Max(0f, _contentHeight - view);
-            // 쓰는 동안은 끌 수 없게 해서 판 위 클릭도 쓰기로 친다.
-            _recordScroll.vertical = max > 0f && _writingSlot < 0;
-            float y = content.anchoredPosition.y;
-            if (keysScroll && kb != null)
-            {
-                if (kb.upArrowKey.wasPressedThisFrame) y -= _keyScrollStep;
-                if (kb.downArrowKey.wasPressedThisFrame) y += _keyScrollStep;
-            }
-            if (_writingSlot >= 0 && _writingSlot < _slotTop.Length)
-            {
-                // 쓰는 칸 전체가 영역 안에 들어오게 따라간다.
-                float bottom = _slotTop[_writingSlot] + _slotHeight[_writingSlot] + _recordPad;
-                if (bottom - y > view) y = bottom - view;
-                if (_slotTop[_writingSlot] - _recordPad < y) y = _slotTop[_writingSlot] - _recordPad;
-            }
-            y = Mathf.Clamp(y, 0f, max);
-            if (!Mathf.Approximately(y, content.anchoredPosition.y)) content.anchoredPosition = new Vector2(content.anchoredPosition.x, y);
-
-            // 잘리지 않는 쪽은 가림을 흐림 거리만큼 밖으로 넓혀 흐려지지 않게 한다.
-            bool clipTop = y > 0.5f;
-            bool clipBottom = y < max - 0.5f;
-            _recordMask.softness = new Vector2Int(0, _edgeFade);
-            _recordMask.padding = new Vector4(0f, clipBottom ? 0f : -_edgeFade, 0f, clipTop ? 0f : -_edgeFade);
-        }
-
-        /// <summary>
-        /// 마우스가 넘쳐서 끌어 내릴 수 있는 기록 판 위에 있는지 확인한다.
-        /// mouse, _recordScroll을 사용하며, 끌 수 있는 판 위면 true를 반환한다.
-        /// </summary>
-        private bool OverScrollingRecord(Mouse mouse)
-        {
-            if (!_recordScroll.vertical) return false;
-            Canvas canvas = _recordScroll.viewport.GetComponentInParent<Canvas>();
-            Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            return RectTransformUtility.RectangleContainsScreenPoint(_recordScroll.viewport, mouse.position.ReadValue(), cam);
-        }
-
-        /// <summary>
-        /// 글자 나타난 시각 표의 길이를 맞춘다. 새로 늘어난 칸은 이미 나타난 글자로 둔다.
-        /// length를 사용하며, _appearTimes를 바꾼다.
-        /// </summary>
-        private void EnsureAppearTimes(int length)
-        {
-            if (_appearTimes.Length == length) return;
-            int old = _appearTimes.Length;
-            Array.Resize(ref _appearTimes, length);
-            for (int i = old; i < length; i++) _appearTimes[i] = float.NegativeInfinity;
-        }
-
-        /// <summary>
-        /// 모든 글자를 이미 나타난 글자로 둔다. 창을 다시 열거나 사람을 바꾸면 다 쓴 글이 바로 보이게 한다.
-        /// 입력값은 없으며, _appearTimes를 바꾼다.
-        /// </summary>
-        private void ResetAppearTimes()
-        {
-            for (int i = 0; i < _appearTimes.Length; i++) _appearTimes[i] = float.NegativeInfinity;
+            _bigView.Draw(_selected, Writable, _tabColor, _tabSelectedColor);
+            _board.Draw(_selected, Writable, RecordLayout);
         }
 
         /// <summary>
@@ -972,16 +515,7 @@ namespace EyeMaze
         /// 여는 움직임의 장에 맞춰 판을 펼친다. 판이 다 펼쳐진 뒤에 얼굴과 글, 버튼이 나타난다.
         /// _openTime, _openPanels, _contentGroups를 사용하며, 판의 켜짐과 크기, 묶음의 투명도와 눌림을 바꾼다.
         /// </summary>
-        private void ApplyOpenLook()
-        {
-            int frame = OpenDone ? int.MaxValue : OpenFrame;
-            foreach (OpenPanel panel in _openPanels) panel.Apply(frame);
-            foreach (CanvasGroup group in _contentGroups)
-            {
-                group.alpha = OpenDone ? 1f : 0f;
-                group.blocksRaycasts = OpenDone;
-            }
-        }
+        private void ApplyOpenLook() => _bigView.ApplyOpenLook(OpenDone ? int.MaxValue : OpenFrame, OpenDone);
 
         /// <summary>
         /// 마우스가 받침 스위치 그림 영역 안에 있는지 확인한다.
