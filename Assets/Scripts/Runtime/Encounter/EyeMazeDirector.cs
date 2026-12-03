@@ -302,6 +302,8 @@ namespace EyeMaze
             Messages.TickBark(dt);
             Fragments.TickPuzzleReading();
             Inquiry.TickGateQuestion();
+            // 새로 열린 문이 있으면 화면이 그 문으로 다가가 문이 사라지는 연출을 진행하고, 끝나면 미뤄 둔 정답 반응을 보인다.
+            Gates.TickReveal(dt);
             Explorer.TickHiddenWalls(dt);
 
             // 감기, 완전히 감김, 뜨기 순서로 진행하고, 문을 연 뒤의 경련과 다가가기, 심연으로 빨려 들어가기를 진행한 뒤 눈꺼풀과 감정을 눈 그림에 전달한다.

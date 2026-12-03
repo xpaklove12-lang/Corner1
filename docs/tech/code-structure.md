@@ -14,7 +14,7 @@
 | `GameFlow`가 매 프레임 디렉터의 표시 옵션 넷을 다시 켠다 | `GameFlow.Update` | 캡슐화 |
 | 필드가 없어졌는데 `FieldNPC`가 손님 정보와 걷기·앉기 동작을 함께 든다. 걷기·앉기는 부르는 곳이 없다 | `FieldNPC`, `FieldInteractable` | 단일 책임, 죽은 코드 |
 | 상태 판정이 `_mode ==` 42곳과 조합 bool 수십 개로 흩어져 있다 | `EyeMazeDirector` | 응집 |
-| 500줄을 넘는 클래스가 여럿이다 | `RingPuzzle`, `HologramUI`, `EyeMazeMovement`, `IrisMaze`, `BoomSquareMaze`, `GameFlow`, `MazeBoomField`, `RhythmRepairGimmick` | 단일 책임 |
+| 여러 역할을 함께 맡은 큰 클래스가 여럿이다 | `RingPuzzle`, `HologramUI`, `EyeMazeMovement`, `IrisMaze`, `BoomSquareMaze`, `GameFlow`, `MazeBoomField`, `RhythmRepairGimmick` | 단일 책임 |
 
 잘된 곳은 그대로 둔다. 퍼즐은 `FragmentPuzzle` 추상 클래스를 `RingPuzzle`과 `StoryGimmick` 3종이 상속하는 구조이고, 싱글턴이나 `Find`로 남을 찾는 코드가 거의 없다.
 
@@ -24,7 +24,7 @@
 - 새로 나누는 클래스는 되도록 MonoBehaviour가 아닌 일반 C# 클래스로 만들어 디렉터가 가진다. 그러면 씬과 프리팹을 고치지 않아도 된다.
 - Inspector에 있는 값은 원래 컴포넌트에 남기고, 나눈 클래스에는 만들 때 넘긴다. 직렬화 경로가 바뀌어 값이 사라지는 일을 막는다.
 - MonoBehaviour 클래스 이름을 바꿀 때는 파일과 `.meta`를 함께 옮겨 GUID를 지킨다.
-- 코드 규칙(AGENTS.md)의 summary 주석, 필드 이름, 500줄 규칙을 따른다.
+- 코드 규칙(AGENTS.md)의 summary 주석, 필드 이름 규칙을 따른다. 클래스는 줄 수가 아니라 역할로 나눈다.
 
 ## 단계
 
@@ -74,7 +74,7 @@
 - 이미 떼어 낸 작은 상태 클래스(`ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`, `ChoiceFilter`, `GateConclusion`, `KeyGateTalk`)는 위 클래스가 가진다.
 - Inspector 값과 씬 연결은 디렉터에 남기고, 나눈 클래스는 `IEncounterSetup`으로 읽는다. 씬과 프리팹을 고치지 않는다.
 - 바깥(UI, GameFlow, 에디터)은 디렉터의 속성으로 해당 클래스를 꺼내 쓴다. 이동·깜빡임·문 연출 컴포넌트는 지금처럼 `IGazeContext`만 본다.
-- 목표는 디렉터 300줄 안팎, 나눈 클래스는 각각 500줄 이하다.
+- 기준은 줄 수가 아니라 역할이다. 한 클래스가 여러 역할을 맡지 않게 나눈다.
 
 ### 5. UI가 필요한 것만 보게 하기
 
@@ -87,7 +87,7 @@
 - 이름을 `Client`로 바꾸고(파일과 `.meta`를 함께 옮겨 GUID 유지), 필드 상호작용 바탕인 `FieldInteractable`은 다른 상속이 없으면 합친다.
 - 영향이 크면 이름 바꾸기는 빼고 죽은 코드만 지운다.
 
-### 7. 500줄 넘는 나머지 클래스 나누기
+### 7. 여러 역할을 맡은 나머지 클래스 나누기
 
 | 클래스 | 나눌 방향 |
 |---|---|
@@ -131,4 +131,4 @@ MonoBehaviour를 둘로 나눠야 하면 새 컴포넌트를 같은 오브젝트
 
 남은 것
 
-- 원래부터 있던 문제: 문 열림 연출을 진행하는 `GateOpening.TickReveal`(옛 `TickGateReveal`)을 부르는 곳이 정리 전부터 없다. 지금 데이터에서는 결론 구슬이 빨간 문으로만 이어져 이 연출을 타지 않는다. 고칠지는 따로 정한다
+- 원래부터 있던 문제를 고쳤다: 문 열림 연출을 진행하는 `GateOpening.TickReveal`(옛 `TickGateReveal`)을 부르는 곳이 정리 전부터 빠져 있어, 디렉터 Update의 원래 자리(문 의문 문장 갱신 뒤)에 되돌렸다. 구슬을 줍지 않고 단서 플래그만 켠 채 빨간 문 질문의 정답을 고르면 일반 결론 처리로 넘어가는데, 이때 문 열림 연출이 끝난 뒤 미뤄 둔 정답 반응이 대화 칸에 나오는 것을 Play로 확인했다(고치기 전에는 반응이 나오지 않았다)
