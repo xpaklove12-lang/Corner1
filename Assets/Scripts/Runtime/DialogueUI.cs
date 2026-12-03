@@ -119,7 +119,7 @@ namespace EyeMaze
             bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
             // 책상 화면의 시작 대화는 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             bool deskTalk = d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.IsAutoTalk || d.IsCombining ? null : sit);
+            _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.KeyTalk.AutoTalk || d.IsCombining ? null : sit);
 
             // 선택지 결과를 한 줄씩 넘기는 동안에는 선택지를 숨긴다.
             IReadOnlyList<EyeMazeDirector.ChoiceView> choices = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.IsReadingResponse
@@ -160,7 +160,7 @@ namespace EyeMaze
             string raw = d.Message;
             // 미로 안 대화에서 대화 칸 글이 비어 있으면 장면 글을 선택지 위에 보임
             // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 함
-            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.IsReadingResponse && !d.IsConcluding && node != null) raw = node.Situation;
+            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.IsReadingResponse && !d.Conclusion.Active && node != null) raw = node.Situation;
             bool marking = _markSpeech && d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
             string message = marking
                 ? MarkSpeech(d.Personalize(raw), d.ShowingThought)

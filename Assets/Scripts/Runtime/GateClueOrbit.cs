@@ -125,7 +125,7 @@ namespace EyeMaze
         /// </summary>
         private void TickOrbit(float dt)
         {
-            if (_director.IsConcluding)
+            if (_director.Conclusion.Active)
             {
                 BeginConclusion();
                 return;
@@ -186,10 +186,10 @@ namespace EyeMaze
         private void BeginConclusion()
         {
             _shown.Clear();
-            _shown.AddRange(_director.ConclusionClues);
+            _shown.AddRange(_director.Conclusion.Clues);
             _alpha = 1f;
             _missT = -1f;
-            _conclusionText = _director.ConclusionText;
+            _conclusionText = _director.Conclusion.Text;
             Color sum = Color.clear;
             foreach (string f in _shown) sum += _director.Inventory.ClueColor(f);
             _conclusionColor = _shown.Count > 0 ? sum / _shown.Count : Color.white;
@@ -205,7 +205,7 @@ namespace EyeMaze
         /// </summary>
         private void TickConclusion(float dt)
         {
-            if (!_director.IsConcluding)
+            if (!_director.Conclusion.Active)
             {
                 // 연출 중에 상담이 다시 시작되면 그대로 접는다.
                 EndConclusion();
@@ -264,7 +264,7 @@ namespace EyeMaze
                     if (_phaseT >= typeSeconds + _conclusionHoldSeconds || skip)
                     {
                         // 빨간 문은 바로 뒤 장면에서 구슬을 끼우므로 날아가기 없이 끝냄
-                        if (_director.ConcludesToAbyss)
+                        if (_director.Conclusion.ToAbyss)
                         {
                             EndConclusion();
                             _director.FinishConclusion();
@@ -412,7 +412,7 @@ namespace EyeMaze
         /// </summary>
         private Vector2 GateLocal()
         {
-            Vector3 screen = _worldCamera.WorldToScreenPoint(_director.ConclusionGateWorld);
+            Vector3 screen = _worldCamera.WorldToScreenPoint(_director.Conclusion.GateWorld);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_rect, screen, _canvasCamera, out Vector2 local);
             return local;
         }

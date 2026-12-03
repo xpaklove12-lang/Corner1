@@ -107,7 +107,7 @@ namespace EyeMaze
             // 잠긴 문 옆에 있는 동안 그 문의 의문 문장을 화면 가운데에 띄운다.
             string question = d.ActiveGateQuestion;
             // 문 여는 장면이 나오는 동안에는 의문 창을 내림
-            bool showQuestion = question != null && !d.KeyTalkPending;
+            bool showQuestion = question != null && !d.KeyTalk.Pending;
             _gateQuestion.SetShown(showQuestion, showQuestion ? d.Personalize(question) : null);
             // 자물쇠는 그 문을 여는 열쇠의 색이다.
             Color? lockColor = question != null ? d.ActiveGateKeyColor() : null;
@@ -135,7 +135,7 @@ namespace EyeMaze
             // 문 여는 장면이 나오는 동안에는 단서 칸을 넣어 두고 Tab을 받지 않음
             // 심연으로 빨려 들어가는 동안에도 단서 칸을 넣어 두고 Tab을 받지 않음
             // 결론 구슬 연출 동안에도 단서 칸과 조사하기를 열지 않음
-            if (d.KeyTalkPending || d.IsAbyssPulling || d.IsConcluding)
+            if (d.KeyTalk.Pending || d.IsAbyssPulling || d.Conclusion.Active)
             {
                 if (_memoryPanel.IsShown) _memoryPanel.SetShown(false);
                 return;

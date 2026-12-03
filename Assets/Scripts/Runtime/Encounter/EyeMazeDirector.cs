@@ -302,8 +302,6 @@ namespace EyeMaze
         // 결론 구슬 연출 중에는 미로로 돌아가는 선택지를 숨김
         /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
         public bool CanResumeMaze => _mazeStage && _mode == Mode.Talk && !IsReadingResponse && !_conclusion.Active;
-        /// <summary>맞는 구슬을 끼운 뒤 선택지 없이 이어지는 문 앞 대화 중인지</summary>
-        public bool IsAutoTalk => _keyTalk.AutoTalk;
         /// <summary>추리 질문 문의 질문에 답하는 대화 중인지. 질문은 대화 칸에 보인다.</summary>
         public bool IsGateAsk => _mazeStage && _mode == Mode.Talk && CurrentNode != null && CurrentNode.Trigger.StartsWith(TRIGGER_GATE_QUESTION);
         /// <summary>다시 미로로 돌아가는 공통 선택지의 글</summary>
@@ -319,9 +317,8 @@ namespace EyeMaze
         public int ResetCount { get; private set; }
         /// <summary>조합 화면이 열려 있는지</summary>
         public bool IsCombining { get; private set; }
-        // 열쇠가 자물쇠로 날아가는 중인지 조합 메뉴에서 알 수 있게 공개함
-        /// <summary>맞는 열쇠가 자물쇠로 날아가는 중이라 아직 문을 열지 않았는지</summary>
-        public bool KeyTalkPending => _keyTalk.Pending;
+        /// <summary>맞는 열쇠를 끼운 뒤 문 앞 대화가 끝날 때까지의 상태(읽기 전용)</summary>
+        public IKeyGateTalkView KeyTalk => _keyTalk;
         /// <summary>조합 화면에서 처음 고른 단서 플래그</summary>
         public string CombineFirst { get; private set; }
         /// <summary>파편의 층 맞추기 퍼즐이 열려 있는지</summary>
@@ -388,21 +385,8 @@ namespace EyeMaze
         /// <summary>문이 열리는 연출을 보여 주는 중인지. 이때는 움직이거나 단서 칸을 열 수 없다.</summary>
         public bool IsRevealingGate => _reveal.Active;
 
-        /// <summary>추리 문의 정답을 골라 결론 구슬 연출을 보여 주는 중인지. 이때는 선택지와 대화 칸을 숨기고 움직일 수 없다.</summary>
-        public bool IsConcluding => _conclusion.Active;
-
-        /// <summary>결론 구슬 연출에서 하나로 합쳐지는 단서들</summary>
-        public IReadOnlyList<string> ConclusionClues => _conclusion.Clues;
-
-        /// <summary>결론 구슬 아래에 새겨지는 결론 문장. 고른 정답의 글이다.</summary>
-        public string ConclusionText => _conclusion.Choice != null ? _conclusion.Choice.Text : "";
-
-        /// <summary>결론 구슬이 날아가 박힐 문의 월드 위치</summary>
-        public Vector3 ConclusionGateWorld => _conclusion.Gate != null ? _conclusion.Gate.WorldCenter : Vector3.zero;
-
-        // 빨간 문 결론 연출인지 알려 결론 구슬이 문으로 날아가지 않게 함
-        /// <summary>빨간 문 질문에서 시작한 결론 연출인지. 이때는 결론 구슬이 문으로 날아가지 않고 구슬 넣는 장면으로 넘어간다.</summary>
-        public bool ConcludesToAbyss => _conclusion.AbyssNode != null;
+        /// <summary>추리 문의 정답을 고른 뒤 결론 구슬 연출의 상태(읽기 전용)</summary>
+        public IConclusionView Conclusion => _conclusion;
 
         /// <summary>추리 문 앞에서 틀린 답을 고른 횟수. 바뀌면 돌던 단서 구슬이 흔들린다.</summary>
         public int GateAskMisses { get; private set; }

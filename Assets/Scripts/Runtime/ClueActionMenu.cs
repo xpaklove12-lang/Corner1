@@ -47,7 +47,7 @@ namespace EyeMaze
         // 리셋으로 열쇠 사용이 풀렸는데 문 여는 장면이 남아 있으면 닫도록 추가
         void Update()
         {
-            if (_gateScene.IsOpen && !_director.KeyTalkPending) _gateScene.Close();
+            if (_gateScene.IsOpen && !_director.KeyTalk.Pending) _gateScene.Close();
         }
 
         // 빨간 문 질문의 답으로 고른 구슬을 넣는 장면을 보여 주도록 연결 추가
@@ -80,7 +80,7 @@ namespace EyeMaze
         public void Toggle(string flag, RectTransform row)
         {
             // 문 여는 장면이 끝나 열쇠를 쓰기 전에는 버튼 칸을 열지 않음
-            if (_director.KeyTalkPending) return;
+            if (_director.KeyTalk.Pending) return;
             if (IsOpen && _target == flag)
             {
                 Close();
@@ -177,7 +177,7 @@ namespace EyeMaze
             // 열쇠가 자물쇠로 날아가는 동안에는 그 열쇠가 소비되기 전이라 조합을 막음
             // 심연으로 빨려 들어가는 동안에도 조합을 막음
             // 성도 퍼즐이 열려 있는 동안에도 조합을 막음
-            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalkPending || _director.IsAbyssPulling || _director.IsPuzzleOpen)
+            if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.IsReading || _director.KeyTalk.Pending || _director.IsAbyssPulling || _director.IsPuzzleOpen)
             {
                 _director.ShowMessage(Strings.Get("msg.combine_not_now"));
                 return;

@@ -9,7 +9,7 @@ namespace EyeMaze
     /// 추리 문의 정답을 고른 뒤 결론 구슬 연출의 상태와, 문 열림 연출 뒤로 미뤄 둔 정답 반응을 맡는다.
     /// 플래그, 동공, 장면 이동 같은 결과 반영은 디렉터가 한다.
     /// </summary>
-    public class GateConclusion
+    public class GateConclusion : IConclusionView
     {
         private readonly List<string> _clues = new List<string>();
         private string _deferredResponse;
@@ -33,6 +33,15 @@ namespace EyeMaze
 
         /// <summary>빨간 문 질문에서 시작한 결론이면 그 질문 장면. 끝나면 결론 구슬을 넣는 장면으로 넘어간다</summary>
         public DialogueScript.Node AbyssNode { get; private set; }
+
+        /// <summary>결론 구슬 아래에 새겨지는 결론 문장. 고른 정답의 글이다</summary>
+        public string Text => Choice != null ? Choice.Text : "";
+
+        /// <summary>결론 구슬이 날아가 박힐 문의 월드 위치</summary>
+        public Vector3 GateWorld => Gate != null ? Gate.WorldCenter : Vector3.zero;
+
+        /// <summary>빨간 문 질문에서 시작한 결론 연출인지</summary>
+        public bool ToAbyss => AbyssNode != null;
 
         /// <summary>문 열림 연출 뒤에 보일 정답 반응이 남아 있는지</summary>
         public bool HasDeferredResponse => _deferredResponse != null;

@@ -8,7 +8,7 @@ namespace EyeMaze
     /// 열 열쇠와 문을 기억해 두고, 문 앞 대화를 선택지 없이 진행하는 동안 켤 플래그를 미뤄 둔다.
     /// 문 열기, 연출, 대화 진행은 디렉터가 한다.
     /// </summary>
-    public class KeyGateTalk
+    public class KeyGateTalk : IKeyGateTalkView
     {
         private readonly List<string> _deferredFlags = new List<string>();
         private string _key;
