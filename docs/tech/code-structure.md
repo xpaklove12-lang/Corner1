@@ -113,17 +113,18 @@ MonoBehaviour를 둘로 나눠야 하면 새 컴포넌트를 같은 오브젝트
 
 ## 진행 상황
 
-2026-12-03 기준. 단계마다 커밋했고, 컴파일과 Play(FacilityEyeMaze의 파편 줍기·조합·열쇠·문 앞 대화·엔딩, FacilityCall·FacilityEnd의 책상 대화와 입력 막기)를 확인했다.
+2026-12-03 기준. 단계마다 커밋했다. 1~3단계, 6단계, `GateReveal`까지의 4단계는 컴파일과 Play(FacilityEyeMaze의 파편 줍기·조합·열쇠·문 앞 대화·엔딩, FacilityCall·FacilityEnd의 책상 대화와 입력 막기)를 확인했다. 그 뒤의 4·5·7·8단계는 컴파일까지만 확인했고 Play 확인이 남았다.
 
 - 1단계 끝: `ModalInput`
 - 2단계 끝: `ShowMessage`, `SetInputEnabled`, `SetBlinkPaused`, `UseDeskView`, `SetDeskTalk`
 - 3단계 끝: `IGazeContext`와 컴포넌트 이벤트
-- 4단계 일부: `ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`, `ChoiceFilter`(고른 선택지와 보일 선택지), `GateConclusion`(결론 구슬과 미룬 정답 반응), `KeyGateTalk`(열쇠 사용 대기와 문 앞 자동 대화)로 나눔. 디렉터 2839줄 → 2525줄. `ChoiceFilter`부터는 컴파일까지만 확인했고 Play 확인이 남았다
+- 4단계 끝: 디렉터를 위 표의 클래스로 나눔. 디렉터 2839줄 → 425줄(Inspector 필드와 연결, Update 순서, 다시 하기 순서). 나눈 클래스는 모두 500줄 이하다
+- 5단계 끝: UI, GameFlow, 에디터가 디렉터의 속성으로 해당 클래스를 꺼내 쓴다. 결론 구슬과 열쇠 대화 상태는 읽기 전용 인터페이스(`IConclusionView`, `IKeyGateTalkView`)로만 보인다
 - 6단계 끝: `FieldNPC`의 죽은 걷기 코드 삭제, `Client`로 이름 변경(GUID 유지)
+- 7단계 끝: 쓰지 않는 폭발 미로 코드와 프리팹을 지웠다. `RingPuzzle`(1140 → 522), `HologramUI`(1008 → 542), `IrisMaze`(884 → 575), `EyeMazeMovement`(864 → 545), `GameFlow`(732 → 580), `RhythmRepairGimmick`(554 → 528)에서 역할이 분명한 부분을 일반 클래스로 뺐다. 남은 줄은 대부분 Inspector 필드와 그 컴포넌트 자체의 일이라 partial로 파일만 쪼개지는 않았다
+- 8단계 끝: 영역 스펙 코드 단서를 옮겨 간 클래스 이름으로 고쳤다
 
 남은 것
 
-- 4단계 나머지: 디렉터에는 아직 상태를 읽고 여러 객체를 잇는 메서드(`ChooseOption`, `FinishConclusion`, `StartKeyTalk` 등)가 남아 800줄 목표와 멀다. 더 나누려면 조율 메서드 자체를 옮겨야 하므로 5단계와 함께 정한다
-- 5단계: UI가 `Inventory` 말고도 필요한 객체만 보게 하기
-- 7단계: 500줄 넘는 클래스 나누기
-- 8단계: 영역 스펙 코드 단서 고치기
+- Play 확인: 4단계 `ChoiceFilter`부터의 변경 전부
+- 원래부터 있던 문제: 문 열림 연출을 진행하는 `GateOpening.TickReveal`(옛 `TickGateReveal`)을 부르는 곳이 정리 전부터 없다. 지금 데이터에서는 결론 구슬이 빨간 문으로만 이어져 이 연출을 타지 않는다. 고칠지는 따로 정한다

@@ -250,7 +250,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-11 | `IrisMaze.SetGateFlags`, `MazeGate.CanPass` |
 | DLG-12 | `Dialogue/Facility_Day1.csv` |
 | DLG-23 | `DialogueRunner.ChooseOption`, `AbyssEnding.TouchCore` |
-| DLG-24 | `GateOpening.TickReveal`, `GameFlow.UpdateGateRevealCamera` |
+| DLG-24 | `GateOpening.TickReveal`, `FlowCamera.FollowGateReveal` |
 | DLG-33 | `DialogueScript.NoExit`, `DialogueRunner.CanGoBack` |
 | DLG-34 | `AbyssEnding.BuildEndingLines` |
 | DLG-35 | `ClientCase.StartInGaze`, `EncounterGuide.ShowEncounterGuide` |
