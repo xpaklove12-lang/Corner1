@@ -11,7 +11,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>디렉터 상태를 UI에 보여준다. 에디트 모드에서도 갱신된다.</summary>
+    /// <summary>디렉터 상태를 UI에 보여준다. 에디트 모드에서는 미리보기를 켰을 때만 갱신된다.</summary>
     [ExecuteAlways]
     public class EyeMazeUI : MonoBehaviour
     {
@@ -25,6 +25,10 @@ namespace EyeMaze
         [SerializeField] private CenterCaption _gateQuestion;
         [Tooltip("의문 문장 창의 구슬 홈. 그 문을 여는 구슬의 색으로 칠한다")]
         [SerializeField] private LockGraphic _gateLock;
+
+        [Header("에디트 모드")]
+        [Tooltip("켜면 에디트 모드에서도 디렉터 상태를 UI에 보여 준다. 켜 둔 채 저장하면 대화 칸과 선택지의 글, 배치가 씬에 함께 저장된다")]
+        [SerializeField] private bool _previewInEditor;
 
         [Header("글")]
         [SerializeField, FormerlySerializedAs("message")] private Text _message;
@@ -153,6 +157,8 @@ namespace EyeMaze
 
         void Update()
         {
+            // 에디트 모드에서 씬을 열기만 해도 UI 값이 바뀌어 저장되지 않도록, 미리보기를 켰을 때만 갱신한다.
+            if (!Application.isPlaying && !_previewInEditor) return;
             EyeMazeDirector d = _director;
             if (d == null) return;
             Person p = d.Person;

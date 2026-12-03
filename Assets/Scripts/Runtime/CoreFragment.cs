@@ -26,6 +26,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("color")] private Color _color = new Color(0.55f, 0.95f, 1f, 1f);
         [SerializeField, FormerlySerializedAs("outline")] private Color _outline = new Color(0f, 0f, 0f, 0.9f);
         [SerializeField, FormerlySerializedAs("material")] private Material _material;
+        [Tooltip("켜면 에디트 모드에서도 반짝이며 돈다. 켜 둔 채 저장하면 그때의 모양이 씬에 함께 저장된다")]
+        [SerializeField] private bool _previewInEditor;
 
         [Header("그림 (자동 생성)")]
         [SerializeField, FormerlySerializedAs("glow")] private LineRenderer _glow;
@@ -45,6 +47,8 @@ namespace EyeMaze
         {
             if (_glow == null || _rim == null || _core == null || _rayA == null || _rayB == null) EnsureParts();
             transform.localPosition = Vector3.zero;
+            // 에디트 모드에서 씬을 열기만 해도 선 모양이 바뀌어 저장되지 않도록, 미리보기를 켰을 때만 움직인다.
+            if (!Application.isPlaying && !_previewInEditor) return;
 
             float t = Application.isPlaying ? Time.time : (float)DateTime.Now.TimeOfDay.TotalSeconds;
             float tw = 0.5f + 0.5f * Mathf.Sin(t * _twinkleSpeed * Mathf.PI * 2f);
