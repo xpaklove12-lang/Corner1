@@ -860,7 +860,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 목록을 그린다. 다 쓴 칸을 위에서부터 쌓고, 쓰는 동안이면 그 아래에 쓰는 칸을, 아니면 구슬이 생긴 진행 중인 칸을 놓는다. 넘치면 맨 아래에서 올려 본 양만큼 목록을 위로 옮긴다.
+        /// 기록 목록을 그린다. 다 쓴 칸을 위에서부터 쌓고, 쓰는 동안이면 그 아래에 쓰는 칸을, 아니면 구슬이 생긴 진행 중인 칸을 놓는다. 넘치면 맨 아래 칸이 보이게 목록을 올리고, 휠로 올려 본 양만큼 덜 올린다.
         /// p, done(다 쓴 칸 수), writing, _viewScroll을 사용하며, 상담 칸, 쓰는 칸, 빈 기록 안내, 스크롤 표시와 _viewScroll의 범위를 바꾼다.
         /// </summary>
         private void DrawRecords(HologramProfile p, int done, bool writing)
@@ -955,7 +955,7 @@ namespace EyeMaze
             _editBodyRow.anchoredPosition = new Vector2(_editBodyRow.anchoredPosition.x, -bodyTop);
             _editBody.text = typed;
 
-            // 글자 수는 쓰기와 같은 단위로 띄어쓰기와 줄바꿈을 빼고 센다. 키 한 번에 두 자씩 오른다.
+            // 글자 수는 쓰기와 같은 단위로 띄어쓰기와 줄바꿈을 빼고 센다. 키 한 번에 _charsPerPress만큼 오른다.
             int typedChars = 0;
             foreach (char c in typed)
                 if (c != '\n' && c != ' ') typedChars++;
