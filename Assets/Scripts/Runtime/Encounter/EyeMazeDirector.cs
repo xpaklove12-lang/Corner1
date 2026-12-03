@@ -1362,7 +1362,7 @@ namespace EyeMaze
             if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
             if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
             // 열쇠로 연 문 앞 대화는 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다. 이 줄들에는 내 말이 섞여 있어 반응만 한 번에 기록한다.
-            if (_autoTalk) DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
+            if (_autoTalk) DialogueLog.Add(Name, LogText(() => o.Response), false, Client.PortraitOf(Name));
             string response = _autoTalk ? AutoTalkLines(node, o) : o.Response;
             ShowResponse(response, sb.ToString(), o.Goto, !_autoTalk);
         }
@@ -1405,7 +1405,7 @@ namespace EyeMaze
             if (!_logResponseLines || string.IsNullOrEmpty(line)) return;
             string text = line.Split('\n')[0];
             if (text.Trim().Length == 0) return;
-            if (IsSpokenLine(text)) DialogueLog.Add(SpeakerName, LogText(() => text), false, FieldNPC.PortraitOf(Name));
+            if (IsSpokenLine(text)) DialogueLog.Add(SpeakerName, LogText(() => text), false, Client.PortraitOf(Name));
             else DialogueLog.Add("", LogText(() => text));
         }
 
@@ -2517,7 +2517,7 @@ namespace EyeMaze
             BarkTime.Start(text);
             if (string.IsNullOrEmpty(speaker)) DialogueLog.Add("", LogText(() => text));
             else if (speaker == DialogueScript.PlayerSpeaker) DialogueLog.Add("", LogText(() => text), true);
-            else DialogueLog.Add(speaker, LogText(() => text), false, FieldNPC.PortraitOf(speaker));
+            else DialogueLog.Add(speaker, LogText(() => text), false, Client.PortraitOf(speaker));
         }
 
         /// <summary>
@@ -2529,7 +2529,7 @@ namespace EyeMaze
             _message += "\n" + line;
             BarkTime.Extend(_message, line);
             // 말한 사람이 있으면 기록에 이름과 얼굴을 붙임
-            DialogueLog.Add(speaker, LogText(() => line), false, string.IsNullOrEmpty(speaker) ? null : FieldNPC.PortraitOf(speaker));
+            DialogueLog.Add(speaker, LogText(() => line), false, string.IsNullOrEmpty(speaker) ? null : Client.PortraitOf(speaker));
         }
 
         /// <summary>

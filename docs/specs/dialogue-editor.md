@@ -77,7 +77,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 
 ### 구성
 
-- 씬의 `ClientCase._dialogueCsv`가 회차 CSV를 가리키고, 그 손님의 `FieldNPC._talkCsv`가 같은 파일을, `_dialogueActorId`로 자기 Talk 행을 고른다.
+- 씬의 `ClientCase._dialogueCsv`가 회차 CSV를 가리키고, 그 손님의 `Client._talkCsv`가 같은 파일을, `_dialogueActorId`로 자기 Talk 행을 고른다.
 - `OpeningMonologue._dialogueCsv`가 같은 씬의 대사 파일을 가리키면 `@wake` 줄을 쓴다.
 
 ### 코드 단서
@@ -86,7 +86,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 
 | 기능 | 찾을 곳 |
 |---|---|
-| EDITOR-08 | `ClientCase.DialogueCsv`, `FieldNPC.Talk` |
+| EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `EyeMazeDirector.TouchCore`, `EndingScript` |
 | EDITOR-11 | `EyeMazeDirector.NextResponseLine` |
 | EDITOR-15 | `SceneTexts` |

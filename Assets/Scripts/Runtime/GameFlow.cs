@@ -31,16 +31,16 @@ namespace EyeMaze
 
         [Header("시작")]
         [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
-        [SerializeField] private FieldNPC _startEncounterNpc;
+        [SerializeField] private Client _startEncounterNpc;
         // 시작 독백이 끝나면 상대가 저절로 들어오는 설정 추가
         [Tooltip("시작 독백이 끝나면 방에 들어오는 사람. 비우면 아무도 들어오지 않는다")]
-        [SerializeField] private FieldNPC _arrivesAfterMonologue;
+        [SerializeField] private Client _arrivesAfterMonologue;
         [Tooltip("시작 독백이 끝나고 그 사람이 들어오기까지 쉬는 시간(초)")]
         [SerializeField, Min(0f)] private float _arriveDelaySeconds = 0.8f;
 
         [Header("다음 씬")]
         [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
-        [SerializeField] private FieldNPC _mazeHandoffNpc;
+        [SerializeField] private Client _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
         [SerializeField] private string _nextSceneEnding;
 
@@ -53,7 +53,7 @@ namespace EyeMaze
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
-        [SerializeField, FormerlySerializedAs("currentNpc")] private FieldNPC _currentNpc;
+        [SerializeField, FormerlySerializedAs("currentNpc")] private Client _currentNpc;
         [SerializeField, FormerlySerializedAs("fieldText"), TextArea(2, 4)] private string _fieldText;
         [SerializeField, FormerlySerializedAs("showingText")] private bool _showingText;
 
@@ -106,7 +106,7 @@ namespace EyeMaze
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
         public EyeMazeDirector Director => _director;
-        public FieldNPC CurrentNpc => _currentNpc;
+        public Client CurrentNpc => _currentNpc;
         public string FieldText => _fieldText;
         public bool ShowingText => _showingText;
         public Sprite FieldPortrait => _fieldPortrait;
@@ -235,7 +235,7 @@ namespace EyeMaze
                     else if (_deskView != null)
                     {
                         // 손님이 막 자리에 앉았으면 바로 시작 대화로 들어간다.
-                        FieldNPC seated = _deskView.TakeSeatedGuest();
+                        Client seated = _deskView.TakeSeatedGuest();
                         if (seated != null)
                         {
                             Nearest = null;
@@ -243,7 +243,7 @@ namespace EyeMaze
                             break;
                         }
                         // 손님이 다 나가 방이 비면 혼자 남은 시간을 시작하는 처리 추가
-                        FieldNPC left = _deskView.TakeLeftGuest();
+                        Client left = _deskView.TakeLeftGuest();
                         if (left != null) BeginAloneTime(left);
                         // 책상 화면에서는 걷지 않고, 마우스로 가리킨 대상이나 지금 쓸 수 있는 대상을 고른다.
                         Nearest = _deskView.Pick(out bool clicked);
@@ -369,7 +369,7 @@ namespace EyeMaze
         /// 손님이 나가 방이 비면 혼자 남은 시간을 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
         /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
         /// </summary>
-        private void BeginAloneTime(FieldNPC left)
+        private void BeginAloneTime(Client left)
         {
             if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime);
             else FinishAloneTime();
@@ -509,7 +509,7 @@ namespace EyeMaze
         /// 사람의 눈 속으로 들어가기 시작한다. Play 모드에서는 줌인 연출을 거치고, 에디트 모드에서는 바로 들어간다.
         /// npc를 사용하며, 현재 상대와 흐름 상태를 바꾼다.
         /// </summary>
-        public void BeginEncounter(FieldNPC npc)
+        public void BeginEncounter(Client npc)
         {
             if (_state != State.Field) return;
             _currentNpc = npc;
@@ -621,7 +621,7 @@ namespace EyeMaze
         /// 필드의 사람에 해당하는 상담 케이스를 찾는다. 한 사람에게 상담이 여럿이면 순서(order)가 가장 앞선 상담을 고른다.
         /// npc를 사용하며, 찾은 ClientCase 또는 null을 반환한다.
         /// </summary>
-        public static ClientCase FindCase(FieldNPC npc)
+        public static ClientCase FindCase(Client npc)
         {
             if (npc == null) return null;
             ClientCase best = null;

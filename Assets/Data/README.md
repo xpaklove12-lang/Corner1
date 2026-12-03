@@ -96,7 +96,7 @@ scene,arm,나디아가 소매를 끌어내린다.
 - 주인공의 생각인 줄(`line`, `scene`, `reply`)에는 `speaker` 칸에 `player`를 적습니다. 책상 화면에서 이 줄이 떠 있는 동안에만 손님 그림이 어두워집니다. 손님의 몸짓이나 표정을 보여 주는 서술 줄은 비워 둡니다.
 - 첫 칸이 `#`으로 시작하는 줄은 주석으로 처리됩니다.
 - `actor` 열은 필드 대사(`talk`)가 있는 파일에만 둡니다.
-- 씬 연결: 손님(ClientCase)의 `Dialogue Csv`에 이 파일을 놓으면 상담, 엔딩, 문구를 이 파일에서 읽습니다. 필드 NPC(FieldNPC)의 `Talk Csv`에 같은 파일을, `Dialogue Actor Id`에 그 NPC의 actor ID를 적으면 그 actor의 `talk` 줄만 읽습니다. 기상 독백(OpeningMonologue)과 호출 단말(DeskCallTerminal)의 `Dialogue Csv`에 놓으면 `@wake`, `@call` 줄을 씁니다.
+- 씬 연결: 손님(ClientCase)의 `Dialogue Csv`에 이 파일을 놓으면 상담, 엔딩, 문구를 이 파일에서 읽습니다. 필드 NPC(Client)의 `Talk Csv`에 같은 파일을, `Dialogue Actor Id`에 그 NPC의 actor ID를 적으면 그 actor의 `talk` 줄만 읽습니다. 기상 독백(OpeningMonologue)과 호출 단말(DeskCallTerminal)의 `Dialogue Csv`에 놓으면 `@wake`, `@call` 줄을 씁니다.
 - 회차 번호(`Day2` 등)는 파일 이름으로만 나눕니다. 날짜에 따라 회차 파일을 바꾸는 기능은 아직 없습니다.
 
 ### 2-1. line — 정해진 순간의 글
@@ -263,5 +263,5 @@ talk,EunjaeMom,reveal,"은재는 나를 한 번 보더니, 말없이 창밖으�
 ## 4. 새 인물·회차 추가
 1. 기존 회차 파일(예: `Eunjae_Day1.csv`)을 복사해 `인물_Day1` 같은 이름으로 저장하고, 머리글만 남기고 줄을 새로 적습니다. Unity가 새 `.meta`를 만들게 둡니다.
 2. 씬의 손님(ClientCase) 인스펙터 `Dialogue Csv` 칸에 그 파일을 끌어다 놓습니다. 엔딩과 문구도 이 파일에서 읽습니다.
-3. 필드 대사가 있는 사람(FieldNPC)마다 `Talk Csv` 칸에 같은 파일을 놓고 `Dialogue Actor Id`에 그 사람의 actor ID를 적습니다. 보호자처럼 상담 인물이 아닌 사람의 대사도 같은 파일에 다른 actor로 적습니다.
+3. 필드 대사가 있는 사람(Client)마다 `Talk Csv` 칸에 같은 파일을 놓고 `Dialogue Actor Id`에 그 사람의 actor ID를 적습니다. 보호자처럼 상담 인물이 아닌 사람의 대사도 같은 파일에 다른 actor로 적습니다.
 4. Play로 대화를 진행해 흐름을 확인하고, Console에 `[대화 CSV]` 오류가 없는지 봅니다.

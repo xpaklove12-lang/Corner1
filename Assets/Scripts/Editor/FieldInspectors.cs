@@ -15,8 +15,8 @@ namespace EyeMaze.EditorTools
             var f = (GameFlow)target;
             EditorGUILayout.LabelField($"지금 화면: {f.CurrentState}", EditorStyles.boldLabel);
 
-            FieldNPC npc = f.CurrentNpc != null ? f.CurrentNpc
-                : Object.FindObjectsByType<FieldNPC>(FindObjectsSortMode.None).FirstOrDefault(n => !n.TalkOnly);
+            Client npc = f.CurrentNpc != null ? f.CurrentNpc
+                : Object.FindObjectsByType<Client>(FindObjectsSortMode.None).FirstOrDefault(n => !n.TalkOnly);
             var roots = new Object[]
             {
                 f, f.Cam != null ? f.Cam.transform : null,

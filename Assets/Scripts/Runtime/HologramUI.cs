@@ -21,10 +21,10 @@ namespace EyeMaze
         [Serializable]
         private class GuestProfile
         {
-            [SerializeField] private FieldNPC _guest;
+            [SerializeField] private Client _guest;
             [SerializeField] private HologramProfile _profile;
 
-            public FieldNPC Guest => _guest;
+            public Client Guest => _guest;
             public HologramProfile Profile => _profile;
         }
 
@@ -330,7 +330,7 @@ namespace EyeMaze
         /// 상대가 나가 혼자 남은 시간을 시작한다. 그 사람의 기록을 써야 할 사람으로 두고, 다 쓰면 done을 부른다.
         /// leftGuest와 done을 사용하며, _alone, _aloneProfile, _onRecordDone을 바꾼다. 홀로그램 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
         /// </summary>
-        public void BeginAloneTime(FieldNPC leftGuest, Action done)
+        public void BeginAloneTime(Client leftGuest, Action done)
         {
             HologramProfile profile = ProfileOf(leftGuest);
             // 상담을 마칠 때마다 기록 판의 칸이 하나씩 열린다.
@@ -435,7 +435,7 @@ namespace EyeMaze
         /// 손님에 짝지은 홀로그램 정보를 찾는다.
         /// guest와 _guests를 사용하며, 찾은 정보(없으면 null)를 반환한다.
         /// </summary>
-        private HologramProfile ProfileOf(FieldNPC guest)
+        private HologramProfile ProfileOf(Client guest)
         {
             foreach (GuestProfile g in _guests)
                 if (g.Guest == guest) return g.Profile;

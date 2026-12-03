@@ -15,7 +15,7 @@ namespace EyeMaze
     {
         /// <summary>인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 행의 단계를 나누는 열</summary>
         public const string SECTION = "section";
-        /// <summary>인물·회차 CSV에서 Talk를 말하는 FieldNPC 또는 상담 인물을 나누는 열</summary>
+        /// <summary>인물·회차 CSV에서 Talk를 말하는 Client 또는 상담 인물을 나누는 열</summary>
         public const string ACTOR = "actor";
         public const string SECTION_TALK = "talk";
         public const string SECTION_LINE = "line";

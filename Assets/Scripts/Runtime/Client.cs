@@ -6,9 +6,9 @@ using UnityEngine.Serialization;
 
 namespace EyeMaze
 {
-    /// <summary>필드의 사람. 말을 걸면 그 사람의 눈 속(만남 화면)으로 들어간다. 사이드뷰에서는 흰 테두리 캡슐로 그린다.</summary>
+    /// <summary>상담 손님. 이름, 초상화, 대화 CSV, 만남과 상담 상태를 가지고, 말을 걸면 그 사람의 눈 속(만남 화면)으로 들어간다.</summary>
     [ExecuteAlways]
-    public class FieldNPC : FieldInteractable
+    public class Client : FieldInteractable
     {
         [Header("사람")]
         [Tooltip("키 (0이면 동그라미로 그림, 탑뷰용)")]
@@ -38,7 +38,7 @@ namespace EyeMaze
         [Tooltip("대화를 마치면 방을 나간다")]
         [SerializeField, FormerlySerializedAs("leavesAfterTalk")] private bool _leavesAfterTalk;
         [Tooltip("대화를 마치면 이 사람이 들어온다")]
-        [SerializeField, FormerlySerializedAs("revealAfterTalk")] private FieldNPC _revealAfterTalk;
+        [SerializeField, FormerlySerializedAs("revealAfterTalk")] private Client _revealAfterTalk;
         [Tooltip("그 사람이 들어올 때 나오는 서술 (그 사람의 초상화와 함께)")]
         [SerializeField, FormerlySerializedAs("revealLine"), TextArea(1, 3)] private string _revealLine;
 
@@ -202,7 +202,7 @@ namespace EyeMaze
         /// </summary>
         public static Sprite PortraitOf(string name)
         {
-            foreach (FieldNPC n in FindObjectsByType<FieldNPC>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (Client n in FindObjectsByType<Client>(FindObjectsInactive.Include, FindObjectsSortMode.None))
                 if (n.DisplayName == name) return n.Portrait;
             return null;
         }

@@ -78,7 +78,7 @@ namespace EyeMaze
 
         [Header("손님")]
         [Tooltip("호출하면 들어와 맞은편에 앉는 사람. 이 오브젝트 위치를 얼굴 자리로 쓴다")]
-        [SerializeField] private FieldNPC _guest;
+        [SerializeField] private Client _guest;
         [Tooltip("맞은편에 앉은 손님 그림")]
         [SerializeField] private SpriteRenderer _guestSprite;
         [Tooltip("손님 그림의 눈 자리. 미로로 들어갈 때 이곳으로 줌인한다")]
@@ -199,7 +199,7 @@ namespace EyeMaze
         /// 손님이 막 자리에 앉았으면 그 손님을 한 번만 돌려준다.
         /// _seatedPending을 사용하며, 앉은 손님(없으면 null)을 반환하고 대기 표시를 지운다.
         /// </summary>
-        public FieldNPC TakeSeatedGuest()
+        public Client TakeSeatedGuest()
         {
             if (!_seatedPending) return null;
             _seatedPending = false;
@@ -211,7 +211,7 @@ namespace EyeMaze
         /// 손님이 방을 다 나갔으면 그 손님을 한 번만 돌려준다.
         /// _leftPending을 사용하며, 나간 손님(없으면 null)을 반환하고 대기 표시를 지운다.
         /// </summary>
-        public FieldNPC TakeLeftGuest()
+        public Client TakeLeftGuest()
         {
             if (!_leftPending) return null;
             _leftPending = false;

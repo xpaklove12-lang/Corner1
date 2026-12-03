@@ -22,7 +22,7 @@ namespace EyeMaze
         [Tooltip("엔딩/심연 문구에서 쓰는 3인칭 (그녀 / 그)")]
         [SerializeField, FormerlySerializedAs("pronoun")] private string _pronoun = "그녀";
         [Tooltip("필드에 앉아 있는 이 사람")]
-        [SerializeField, FormerlySerializedAs("npc")] private FieldNPC _npc;
+        [SerializeField, FormerlySerializedAs("npc")] private Client _npc;
 
         [Header("눈 속")]
         [Tooltip("이 사람의 인물·회차 CSV (UTF-8, Data/Dialogue/인물_DayN.csv). 상담 대화와 엔딩·문구를 함께 읽는다")]
@@ -72,7 +72,7 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("endings")] private List<EndingDef> _endings = new List<EndingDef>();
 
         [Header("이어지는 상담")]
-        [Tooltip("엔딩이 끝나면 호출 없이 바로 이어서 시작할 상담. 같은 사람(FieldNPC)의 다른 상담 케이스를 둔다. 비우면 엔딩 뒤 대사로 끝난다")]
+        [Tooltip("엔딩이 끝나면 호출 없이 바로 이어서 시작할 상담. 같은 사람(Client)의 다른 상담 케이스를 둔다. 비우면 엔딩 뒤 대사로 끝난다")]
         [SerializeField] private ClientCase _continueCase;
         [Tooltip("이어지는 상담으로 넘어가는 엔딩 id")]
         [SerializeField] private string _continueEnding = EndingScript.TRUTH;
@@ -81,7 +81,7 @@ namespace EyeMaze
         public string PersonName => _personName;
         public bool HideNameUntilIntro => _hideNameUntilIntro;
         public string Pronoun => _pronoun;
-        public FieldNPC Npc => _npc;
+        public Client Npc => _npc;
         public TextAsset DialogueCsv => _dialogueCsv;
         public bool ReturnToStartChoice => _returnToStartChoice;
         public DialogueScript Script => DialogueScript.Get(_dialogueCsv);
