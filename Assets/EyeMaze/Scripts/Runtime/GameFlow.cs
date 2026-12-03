@@ -289,7 +289,8 @@ namespace EyeMaze
                         Nearest = FindNearest();
                         if (interact && Nearest != null) Nearest.Interact(this);
                     }
-                    if (_cam != null)
+                    // 상담 기록 모니터가 확대 중이면 카메라를 모니터에 맡기는 조건 추가
+                    if (_cam != null && !HologramUI.IsOpen)
                     {
                         Vector3 t = FieldCamTarget;
                         Vector3 cp = Vector3.Lerp(_cam.transform.position, new Vector3(t.x, t.y, _cam.transform.position.z), 1f - Mathf.Exp(-6f * dt));

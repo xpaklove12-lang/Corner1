@@ -14,6 +14,7 @@ namespace EyeMaze
         private static readonly Dictionary<HologramProfile, int> _written = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
+        private static readonly List<string> _clueOrder = new List<string>();
 
         /// <summary>만난 순서대로 놓인 사람들</summary>
         public static IReadOnlyList<HologramProfile> Met => _met;
@@ -32,6 +33,7 @@ namespace EyeMaze
             _written.Clear();
             _consulted.Clear();
             _nameKnown.Clear();
+            _clueOrder.Clear();
         }
 
         /// <summary>
@@ -89,6 +91,25 @@ namespace EyeMaze
         public static int Consulted(HologramProfile profile)
         {
             return profile != null && _consulted.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 켜진 것을 본 순서로 적는다. 이미 적은 플래그는 그대로 둔다.
+        /// id를 사용하며, _clueOrder를 바꾼다.
+        /// </summary>
+        public static void NoteClue(string id)
+        {
+            if (!string.IsNullOrEmpty(id) && !_clueOrder.Contains(id)) _clueOrder.Add(id);
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 몇 번째로 켜졌는지 가져온다.
+        /// id와 _clueOrder를 사용하며, 순서(적지 않았으면 int.MaxValue)를 반환한다.
+        /// </summary>
+        public static int ClueRank(string id)
+        {
+            int index = _clueOrder.IndexOf(id);
+            return index >= 0 ? index : int.MaxValue;
         }
 
         /// <summary>
