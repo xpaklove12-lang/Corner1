@@ -21,7 +21,7 @@
 | `MTEST` | [`maze-test.md`](maze-test.md) | 필드와 대화 없이 눈 미로만 바로 플레이하는 테스트 씬, 테스트 조건, 탈출과 다시 하기 |
 | `BOOM` | [`maze-boom.md`](maze-boom.md) | 미로 칸이 무늬대로 경고 뒤 터지고, 휩쓸리면 층 입구로 돌아가는 폭발 미로 |
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
-| `HOLO` | [`hologram.md`](hologram.md) | 책상 오른쪽 상담 기록 홀로그램의 작은 창·큰 창, 사람 고르기, 기록 쓰기, 켜고 끄기 |
+| `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |
 
 ## 여러 스펙에 걸치는 변경
 
