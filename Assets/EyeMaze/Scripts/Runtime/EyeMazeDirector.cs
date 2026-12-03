@@ -412,6 +412,8 @@ namespace EyeMaze
         // 여러 줄 결과를 한 줄씩 넘기는 상태
         [NonSerialized] private readonly List<string> _responseLines = new List<string>();
         [NonSerialized] private int _responseIndex;
+        // 넘기는 대답 줄을 보일 때마다 대화 기록에 남길지
+        [NonSerialized] private bool _logResponseLines = true;
         [NonSerialized] private string _pendingGoto;
         [NonSerialized] private int _responseDoneFrame = -1;
         // 화면에 보이는 선택지의 CSV 순번 목록 추가
@@ -774,8 +776,8 @@ namespace EyeMaze
                 return;
             }
 
-            // 만남 중 장면이 바뀌면 그 장면의 상황 문구를 대화 기록에 남긴다.
-            if (_acceptInput && _mode != Mode.Ending) LogSituation();
+            // 만남 중 장면이 바뀌면 그 장면의 상황 문구를 대화 기록에 남긴다. 대답 줄을 넘기는 중이면 다 넘긴 뒤에 남긴다.
+            if (_acceptInput && _mode != Mode.Ending && !IsReadingResponse) LogSituation();
 
             float dt = Time.deltaTime;
             _bumpFlash = Mathf.MoveTowards(_bumpFlash, 0f, dt * 3f);
@@ -1962,7 +1964,6 @@ namespace EyeMaze
             foreach (string f in o.Set) Flags.Set(f);
             if (o.Emotion.HasValue) ChangeEmotion(o.Emotion.Value);
             QueueOpenedGates(openBefore);
-            DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
             _afterRevealResponse = o.Response ?? "";
             _afterRevealNotes = o.Dilation > 0.05f ? "\n" + Strings.Get("msg.dilation_up") : "";
             _afterRevealGoto = o.Goto;
@@ -2134,7 +2135,6 @@ namespace EyeMaze
                 {
                     // 다른 장면으로 넘어가는 말은 다시 골라도 대화 기록에 남긴다.
                     DialogueLog.Add("", LogText(() => o.Text), true);
-                    DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
                     ShowResponse(o.Response, "", o.Goto);
                 }
                 else _message = Strings.Get("msg.already", ("name", Strings.Name(Name)));
@@ -2171,26 +2171,28 @@ namespace EyeMaze
             if (OpenGateCount() > openBefore) sb.Append("\n" + Strings.Get("msg.gate_open"));
             if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
             if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
-            DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
-            // 열쇠로 연 문 앞 대화는 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다.
+            // 열쇠로 연 문 앞 대화는 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다. 이 줄들에는 내 말이 섞여 있어 반응만 한 번에 기록한다.
+            if (_autoTalk) DialogueLog.Add(Name, LogText(() => o.Response), false, FieldNPC.PortraitOf(Name));
             string response = _autoTalk ? AutoTalkLines(node, o) : o.Response;
-            ShowResponse(response, sb.ToString(), o.Goto);
+            ShowResponse(response, sb.ToString(), o.Goto, !_autoTalk);
         }
 
         /// <summary>
         /// 선택지 결과를 메시지 줄에 띄운다. 결과가 여러 줄이면 첫 줄만 띄우고 장면 이동을 마지막 줄 뒤로 미룬다.
-        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId를 사용하며,
-        /// _message와 결과 넘기기 상태를 바꾸고, 한 줄이면 바로 장면 이동을 한다.
+        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, logLines(보인 줄을 대화 기록에 남길지)를 사용하며,
+        /// _message, 결과 넘기기 상태, _logResponseLines, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다.
         /// </summary>
-        private void ShowResponse(string response, string notes, string gotoId)
+        private void ShowResponse(string response, string notes, string gotoId, bool logLines = true)
         {
             _responseLines.Clear();
+            _logResponseLines = logLines;
             // 신뢰를 없애며 leave 엔딩으로 넘기던 것을 지움
             string[] lines = (response ?? "").Split('\n');
             if (lines.Length <= 1)
             {
                 _message = (response ?? "") + notes;
                 _messageUnread = true;
+                LogShownLine(_message);
                 AfterResponse(gotoId);
                 return;
             }
@@ -2199,6 +2201,20 @@ namespace EyeMaze
             _responseIndex = 0;
             _pendingGoto = gotoId;
             _message = _responseLines[0];
+            LogShownLine(_message);
+        }
+
+        /// <summary>
+        /// 대화 칸에 막 보인 대답 줄을 대화 기록에 남긴다. 큰따옴표로 시작하면 손님의 말로, 아니면 서술로 남긴다.
+        /// line(보인 줄, 줄바꿈 뒤에 붙은 안내 문구는 빼고 남김)과 _logResponseLines를 사용하며, 대화 기록을 바꾼다.
+        /// </summary>
+        private void LogShownLine(string line)
+        {
+            if (!_logResponseLines || string.IsNullOrEmpty(line)) return;
+            string text = line.Split('\n')[0];
+            if (text.Trim().Length == 0) return;
+            if (IsSpokenLine(text)) DialogueLog.Add(Name, LogText(() => text), false, FieldNPC.PortraitOf(Name));
+            else DialogueLog.Add("", LogText(() => text));
         }
 
         /// <summary>
@@ -2212,6 +2228,7 @@ namespace EyeMaze
             {
                 _responseIndex++;
                 _message = _responseLines[_responseIndex];
+                LogShownLine(_message);
                 return;
             }
             // 마지막 줄은 메시지 줄에 남긴 채 다음 장면으로 간다. 이 줄 뒤에 띄울 상황 글이 있으면 그 글로 바꾼다.
@@ -2410,14 +2427,7 @@ namespace EyeMaze
         /// </summary>
         private void ShowGreeting(string greet)
         {
-            foreach (string l in greet.Split('\n'))
-            {
-                string text = l;
-                if (text.Trim().Length == 0) continue;
-                // 인사 속 서술 줄은 이름 없이 서술로 남김
-                bool spoken = IsSpokenLine(text);
-                DialogueLog.Add(spoken ? Name : "", LogText(() => text), false, spoken ? FieldNPC.PortraitOf(Name) : null);
-            }
+            // 줄은 대화 칸에 보일 때마다 하나씩 대화 기록에 남는다.
             ShowResponse(greet, "", null);
         }
 
