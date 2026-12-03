@@ -113,8 +113,8 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 | 인물 | 문 | 필요한 단서 | 여는 선택지 |
 |---|---|---|---|
-| 은재 | 0→1층 | `eunjae_piano_hands`, `eunjae_closed_piano` | `window` "쇼팽 녹턴 20번…" |
-| 은재 | 1→2층 | `eunjae_red_button`, `eunjae_voicemail`, `eunjae_phone_flipped` | `red_eyes` "그날 일, 다들 아는 이야기랑…" |
+| 나디아 | 1층 문 | `fac_key_explosion` | `gate1_talk` "D-4 구역 쪽은 지금 들어가 볼 수 있나요?" |
+| 나디아 | 2층 문 | `fac_key_self_anger` | `gate2_talk` "이 큰 우주선을 혼자 관리하시려면 많이 괴로우시겠어요." |
 
 ### 빠져나가는 선택지 없는 장면 (DLG-33)
 
@@ -248,7 +248,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-09 | `CutsceneFastForward` |
 | DLG-10 | `FastForwardOverlay` |
 | DLG-11 | `IrisMaze.SetGateFlags`, `MazeGate.CanPass` |
-| DLG-12 | `Dialogue/Eunjae_Day1.csv` |
+| DLG-12 | `Dialogue/Facility_Day1.csv` |
 | DLG-23 | `EyeMazeDirector.ChooseOption`, `EyeMazeDirector.TouchCore` |
 | DLG-24 | `EyeMazeDirector.TickGateReveal`, `GameFlow.UpdateGateRevealCamera` |
 | DLG-33 | `DialogueScript.NoExit`, `EyeMazeDirector.CanGoBack` |
