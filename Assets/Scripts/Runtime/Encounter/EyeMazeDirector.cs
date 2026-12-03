@@ -158,8 +158,8 @@ namespace EyeMaze
         // 잠긴 문에 마지막으로 막힌 뒤 지난 시간
         [NonSerialized] private float _gateIdleT;
         // 층 진입 알림을 없애며 마지막 층 기록을 지움
-        [NonSerialized] private int _heartIndex;
-        [NonSerialized] private List<string> _endingLines;
+        // 엔딩 대사 줄과 지금 줄
+        [NonSerialized] private readonly EndingRunner _ending = new EndingRunner();
         [NonSerialized] private readonly HashSet<string> _usedOptions = new HashSet<string>();
         [NonSerialized] private bool _reading;
         // 미로 스테이지 진행 상태, 이미 나온 계기, 기다리는 계기, 한마디 표시 상태
@@ -462,7 +462,7 @@ namespace EyeMaze
         public bool TalkKeysBlocked => BlockTalkKeys;
 
         /// <summary>엔딩 대사를 끝까지 봤는지 (그 다음 입력부터 필드로 돌아갈 수 있음)</summary>
-        public bool HeartFinished => _mode == Mode.Ending && _heartIndex >= EndingLines.Count - 1;
+        public bool HeartFinished => _mode == Mode.Ending && EndingLines.AtLastLine;
 
         public EndingDef CurrentEnding => FindEnding(_currentEnding);
         /// <summary>지금 손님의 대화 (CSV를 읽은 것)</summary>
@@ -503,12 +503,12 @@ namespace EyeMaze
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
         public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _person != null ? _person.DisplayName : _activeCase != null ? _activeCase.PersonName : "";
 
-        private List<string> EndingLines
+        private EndingRunner EndingLines
         {
             get
             {
-                if (_endingLines == null) _endingLines = BuildEndingLines(CurrentEnding, null);
-                return _endingLines;
+                if (!_ending.HasLines) _ending.Begin(BuildEndingLines(CurrentEnding, null));
+                return _ending;
             }
         }
 
@@ -998,8 +998,7 @@ namespace EyeMaze
             if (_cursor != null) _cursor.Visible = false;
             _currentEnding = id;
             _responseLines.Clear();
-            _endingLines = BuildEndingLines(FindEnding(id), prefix);
-            _heartIndex = 0;
+            _ending.Begin(BuildEndingLines(FindEnding(id), prefix));
             ShowHeartLine();
         }
 
@@ -1009,8 +1008,7 @@ namespace EyeMaze
         /// </summary>
         public void NextHeartLine()
         {
-            if (_mode != Mode.Ending || _heartIndex >= EndingLines.Count - 1) return;
-            _heartIndex++;
+            if (_mode != Mode.Ending || !EndingLines.Next()) return;
             ShowHeartLine();
         }
 
@@ -1744,9 +1742,8 @@ namespace EyeMaze
             _mode = Mode.Talk;
             _inAbyss = false;
             _reading = false;
-            _heartIndex = 0;
             _currentEnding = "";
-            _endingLines = null;
+            _ending.Clear();
             _responseLines.Clear();
             _pendingGoto = null;
             _usedOptions.Clear();
@@ -2695,29 +2692,18 @@ namespace EyeMaze
         /// </summary>
         private List<string> BuildEndingLines(EndingDef e, string prefix)
         {
-            var list = new List<string>();
-            // 직접 엔딩 선택지의 결과가 여러 줄이면 한 줄씩 넘긴다.
-            if (!string.IsNullOrEmpty(prefix)) foreach (string l in prefix.Split('\n')) if (l.Length > 0) list.Add(l);
-            if (e != null)
-            {
-                if (e.Lines != null) foreach (string l in e.Lines) if (!string.IsNullOrEmpty(l)) list.Add(l);
-                // 책상 화면에서는 엔딩 뒤 대사도 같은 대화 칸에서 마지막 줄로 보인다. 이어지는 상담이 있으면 원래처럼 보이지 않는다.
-                bool continues = _activeCase != null && _activeCase.ContinueAfter(e.Id) != null;
-                if (AfterLineInEnding && !continues && !string.IsNullOrEmpty(e.AfterLine)) list.Add(e.AfterLine);
-            }
-            else if (!string.IsNullOrEmpty(_endingText)) list.Add(_endingText);
-            if (list.Count == 0) list.Add("…");
-            return list;
+            // 책상 화면에서는 엔딩 뒤 대사도 같은 대화 칸에서 마지막 줄로 보인다. 이어지는 상담이 있으면 원래처럼 보이지 않는다.
+            bool continues = e != null && _activeCase != null && _activeCase.ContinueAfter(e.Id) != null;
+            return EndingRunner.Build(e, prefix, AfterLineInEnding && !continues, _endingText);
         }
 
         /// <summary>
         /// 지금 엔딩 줄을 문구로 띄운다.
-        /// _heartIndex를 사용하며, _message를 바꾼다.
+        /// 엔딩 줄을 사용하며, _message를 바꾼다.
         /// </summary>
         private void ShowHeartLine()
         {
-            List<string> l = EndingLines;
-            _message = l[Mathf.Clamp(_heartIndex, 0, l.Count - 1)];
+            _message = EndingLines.CurrentLine;
             // 엔딩 줄을 서술로 대화 기록에 남긴다. 남길 때의 손님으로 채운다.
             string line = _message;
             DialogueLog.Add("", LogText(() => line));
