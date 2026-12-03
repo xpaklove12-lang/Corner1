@@ -167,7 +167,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 책상 화면이면 주변이 어두워지며 얼굴로 다가가고 Space를 기다린다. 눈으로 파고든 뒤 어두운 화면 그대로 다음 씬을 부른다. 책상 화면에서는 손님이 걸어 들어올 때부터 눈으로 파고들 때까지 왼쪽 아래 손님 얼굴 칸을 숨기고, 미로에 들어가면 보인다.
 - 불러온 씬에 이어받을 사람이 정해져 있으면 시작 대화 없이 그 사람 미로의 시작 칸에서 시작한다. 그 씬을 혼자 Play하면 평소처럼 시작한다.
-- 도입부 `FacilityCall`: 검은 화면 기상 독백 → 이민선 관리자가 들어옴 → 장면마다 선택지 둘인 한 줄짜리 대화 네 장면 → 관리자의 거짓말을 눈으로 알아챔 → `NavigatorTest` 미로. 화면에서는 관리자의 이름을 쓰지 않는다.
+- 도입부 `FacilityCall`: 검은 화면 기상 독백 → 이민선 관리자가 들어옴 → 장면마다 선택지 둘인 한 줄짜리 대화 네 장면 → 관리자의 거짓말을 눈으로 알아챈 뒤 눈을 들여다보면 `FacilityEyeMaze`로 넘어간다. 화면에서는 관리자의 이름을 쓰지 않는다.
 
 ### 선택지 창과 위아래로 고르기 (DLG-39)
 
@@ -227,7 +227,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `EyeMazeUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
-- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `GameFlow`의 다음 씬은 `FacilityEyeMaze`다. `NavigatorTest`의 `GameFlow`는 책상 손님을 이어받을 사람으로 둔다.
+- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `FacilityEyeMaze`다. `FacilityEyeMaze`의 미로 뒤에는 `FacilityEnd`로 이어진다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
 - 가로줄 셰이더 시간은 실제 시간으로 넘겨 배속과 관계없이 일정하다.
