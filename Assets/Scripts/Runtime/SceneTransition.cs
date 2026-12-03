@@ -1,0 +1,71 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 다음 씬으로 넘어가는 일을 맡는다. 화면을 어둡게 한 뒤 씬을 불러오고, 불러온 씬에 어떻게 넘어왔는지 알려 준다.
+    /// GameFlow가 Begin으로 요청하고, 어두워지는 정도는 Fade로 읽어 화면 전환 그림에 쓴다.
+    /// </summary>
+    public class SceneTransition : MonoBehaviour
+    {
+        // 앞 씬이 눈으로 파고들며 이 씬을 불렀는지. 씬을 불러오기 직전에 켜고, 불러온 씬이 읽고 끈다.
+        private static bool _enterMazeOnLoad;
+        // 앞 씬이 어두운 화면으로 이 씬을 불렀는지. 불러온 씬은 어둠에서 밝아지며 시작한다.
+        private static bool _fadeInOnLoad;
+
+        [Header("다음 씬")]
+        [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
+        [SerializeField] private string _nextScene;
+        [Tooltip("다음 씬으로 넘어가기 전에 화면이 완전히 어두워지는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _fadeSeconds = 1.5f;
+
+        private bool _loading;
+        private bool _enterMaze;
+        private float _fade;
+
+        /// <summary>불러올 다음 씬이 정해져 있는지</summary>
+        public bool HasNextScene => !string.IsNullOrEmpty(_nextScene);
+        /// <summary>화면을 어둡게 하며 다음 씬을 불러오는 중인지</summary>
+        public bool IsLoading => _loading;
+        /// <summary>다음 씬으로 넘어가며 어두워진 정도 (0~1)</summary>
+        public float Fade => _fade;
+        /// <summary>화면이 완전히 어두워지는 데 걸리는 시간(초)</summary>
+        public float FadeSeconds => _fadeSeconds;
+
+        /// <summary>
+        /// 이 씬이 앞 씬에서 어떻게 넘어왔는지 한 번 읽고 지운다.
+        /// enterMaze에는 눈으로 파고들며 넘어왔는지를 쓰고, 어두운 화면으로 넘어왔으면 true를 반환한다.
+        /// </summary>
+        public static bool ConsumeArrival(out bool enterMaze)
+        {
+            enterMaze = _enterMazeOnLoad;
+            _enterMazeOnLoad = false;
+            bool arrived = _fadeInOnLoad;
+            _fadeInOnLoad = false;
+            return arrived;
+        }
+
+        /// <summary>
+        /// 화면을 지금 어두운 정도에서 더 어둡게 하기 시작하고, 다 어두워지면 다음 씬을 불러온다.
+        /// fromFade(지금 어두운 정도)와 enterMaze(다음 씬에서 미로로 바로 들어갈지)를 사용하며, 불러오기 상태와 Fade를 바꾼다.
+        /// </summary>
+        public void Begin(float fromFade, bool enterMaze)
+        {
+            _loading = true;
+            _enterMaze = enterMaze;
+            _fade = fromFade;
+        }
+
+        void Update()
+        {
+            if (!_loading) return;
+            _fade = Mathf.MoveTowards(_fade, 1f, Time.deltaTime / _fadeSeconds);
+            if (_fade < 1f) return;
+            _loading = false;
+            _enterMazeOnLoad = _enterMaze;
+            _fadeInOnLoad = true;
+            SceneManager.LoadScene(_nextScene);
+        }
+    }
+}

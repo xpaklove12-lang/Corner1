@@ -1004,6 +1004,7 @@ GameObject:
   - component: {fileID: 495374274}
   - component: {fileID: 495374273}
   - component: {fileID: 495374275}
+  - component: {fileID: 495374276}
   m_Layer: 0
   m_Name: "\uAC8C\uC784 \uD750\uB984 (Game Flow)"
   m_TagString: Untagged
@@ -1029,11 +1030,10 @@ MonoBehaviour:
   _director: {fileID: 534245099}
   _eyeAnchor: {fileID: 0}
   _deskView: {fileID: 7700000102}
+  _transition: {fileID: 495374276}
   _startEncounterNpc: {fileID: 0}
   _arrivesAfterMonologue: {fileID: 2118138529}
   _arriveDelaySeconds: 0.8
-  _nextScene: FacilityEyeMaze
-  _nextSceneFadeSeconds: 1.5
   _mazeHandoffNpc: {fileID: 0}
   _nextSceneEnding: 
   _guestLeavesAfterEnding: 0
@@ -1088,6 +1088,20 @@ MonoBehaviour:
   _timeScale: 4
   _autoAdvanceInterval: 0.15
   _hintText: "Ctrl  \uBE68\uB9AC\uAC10\uAE30"
+--- !u!114 &495374276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 495374272}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfb177352cd4d1346be3cff3b76a8d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SceneTransition
+  _nextScene: FacilityEyeMaze
+  _fadeSeconds: 1.5
 --- !u!1 &511547001
 GameObject:
   m_ObjectHideFlags: 0

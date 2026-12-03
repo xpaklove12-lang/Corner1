@@ -3,7 +3,6 @@ using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 using Object = UnityEngine.Object;
@@ -20,11 +19,6 @@ namespace EyeMaze
     {
         public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive, SceneOut }
 
-        // 앞 씬이 눈으로 파고들며 이 씬을 불렀는지. 씬을 불러오기 직전에 켜고, 불러온 씬의 Start에서 읽고 끈다.
-        private static bool _enterMazeOnLoad;
-        // 앞 씬이 어두운 화면으로 이 씬을 불렀는지. 불러온 씬은 어둠에서 밝아지며 시작한다.
-        private static bool _fadeInOnLoad;
-
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
         [SerializeField, FormerlySerializedAs("room")] private FieldRoom _room;
@@ -34,6 +28,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("eyeAnchor")] private Transform _eyeAnchor;
         [Tooltip("지정하면 필드에서 걷는 대신 책상에 앉은 1인칭 화면에서 대상을 고른다. 비우면 필드를 쓴다")]
         [SerializeField] private DeskView _deskView;
+        [Tooltip("화면을 어둡게 하며 다음 씬을 불러오는 컴포넌트")]
+        [SerializeField] private SceneTransition _transition;
 
         [Header("시작")]
         [Tooltip("지정하면 Play를 시작하자마자 필드를 건너뛰고 이 사람과의 만남 화면으로 들어간다. 비우면 필드에서 시작한다")]
@@ -45,10 +41,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _arriveDelaySeconds = 0.8f;
 
         [Header("다음 씬")]
-        [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
-        [SerializeField] private string _nextScene;
-        [Tooltip("다음 씬으로 넘어가기 전에 화면이 완전히 어두워지는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.05f)] private float _nextSceneFadeSeconds = 1.5f;
         [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
         [SerializeField] private FieldNPC _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
@@ -161,10 +153,7 @@ namespace EyeMaze
             if (_director != null) _director.AfterLineInEnding = _deskView != null;
             if (_state == State.Field) PlaceCamera(FieldCamTarget, _fieldCamSize);
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
-            bool handoff = _enterMazeOnLoad;
-            _enterMazeOnLoad = false;
-            bool arrived = _fadeInOnLoad;
-            _fadeInOnLoad = false;
+            bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
             if (handoff && _mazeHandoffNpc != null)
             {
                 _mazeHandoffPending = true;
@@ -206,7 +195,7 @@ namespace EyeMaze
             // 기록을 다 써서 끝났으면 입력을 받지 않고 화면을 어둡게 하는 처리 추가
             if (_recordEnded)
             {
-                _fade = Mathf.MoveTowards(_fade, 1f, dt / _nextSceneFadeSeconds);
+                _fade = Mathf.MoveTowards(_fade, 1f, dt / _transition.FadeSeconds);
                 return;
             }
 
@@ -363,13 +352,8 @@ namespace EyeMaze
                     break;
 
                 case State.SceneOut:
-                    _fade = Mathf.MoveTowards(_fade, 1f, dt / _nextSceneFadeSeconds);
-                    if (_fade >= 1f)
-                    {
-                        _enterMazeOnLoad = !_leavingAfterEnding;
-                        _fadeInOnLoad = true;
-                        SceneManager.LoadScene(_nextScene);
-                    }
+                    // 씬 전환 컴포넌트가 어둡게 한 정도를 화면 전환 그림에 그대로 쓴다.
+                    _fade = _transition.Fade;
                     break;
             }
 
@@ -396,13 +380,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화나 엔딩이 다음 씬을 요청하면 입력을 막고 화면을 어둡게 하기 시작한다. 다 어두워지면 SceneOut 상태에서 씬을 불러온다.
-        /// 입력값은 없으며, 흐름 상태와 디렉터 입력을 바꾼다.
+        /// 대화나 엔딩이 다음 씬을 요청하면 입력을 막고 씬 전환 컴포넌트에 다음 씬을 부르게 한다. 엔딩 뒤가 아니면 다음 씬에서 미로로 바로 들어간다.
+        /// _leavingAfterEnding과 _fade를 사용하며, 흐름 상태와 디렉터 입력, 씬 전환 상태를 바꾼다.
         /// </summary>
         private void BeginNextScene()
         {
             _state = State.SceneOut;
             _director.AcceptInput = false;
+            _transition.Begin(_fade, !_leavingAfterEnding);
         }
 
         // 혼자 남은 시간 시작과 끝 메서드 추가
@@ -419,13 +404,13 @@ namespace EyeMaze
         /// <summary>
         /// 혼자 남은 시간의 기록을 다 쓰면 다음으로 넘어간다. 다음 씬이 있으면 그 씬을 부르고, 없으면 화면이 어두워지며 끝난다.
         /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)을 정해 두었으면 그 엔딩으로 끝났을 때만 다음 씬을 부른다.
-        /// _nextScene, _nextSceneEnding, 디렉터의 지금 엔딩을 사용하며, _leavingAfterEnding과 흐름 상태, 또는 _recordEnded를 바꾼다.
+        /// 다음 씬이 정해져 있는지, _nextSceneEnding, 디렉터의 지금 엔딩을 사용하며, _leavingAfterEnding과 흐름 상태, 또는 _recordEnded를 바꾼다.
         /// </summary>
         private void FinishAloneTime()
         {
             EndingDef ending = _director != null ? _director.CurrentEnding : null;
             bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
-            if (!string.IsNullOrEmpty(_nextScene) && endingMatches)
+            if (_transition.HasNextScene && endingMatches)
             {
                 _leavingAfterEnding = true;
                 BeginNextScene();
@@ -438,7 +423,7 @@ namespace EyeMaze
         /// <summary>
         /// 엔딩 대사를 다 넘긴 뒤 돌아간다. 이 엔딩 뒤에 이어지는 상담이 있으면 돌아온 자리에서 그 상담을 바로 시작하도록 표시한다.
         /// 다음 씬으로 이어지는 엔딩(_nextSceneEnding)이면 돌아가지 않고 다음 씬을 부르기 시작한다. 엔딩 뒤 손님이 나가게 해 두었으면 돌아가서 기록을 쓴 뒤 부른다.
-        /// 디렉터의 지금 상담과 엔딩, _nextScene, _nextSceneEnding, _guestLeavesAfterEnding을 사용하며, _continueCase, _leavingAfterEnding, 흐름 상태를 바꾼다.
+        /// 디렉터의 지금 상담과 엔딩, 다음 씬이 정해져 있는지, _nextSceneEnding, _guestLeavesAfterEnding을 사용하며, _continueCase, _leavingAfterEnding, 흐름 상태를 바꾼다.
         /// </summary>
         private void FinishEnding()
         {
@@ -446,7 +431,7 @@ namespace EyeMaze
             EndingDef ending = _director.CurrentEnding;
             // 엔딩 뒤 손님이 나가면 기록을 쓴 뒤 다음 씬을 부르므로 여기서 바로 부르지 않는 조건 추가
             bool leaves = _deskView != null && _guestLeavesAfterEnding;
-            if (!leaves && ending != null && !string.IsNullOrEmpty(_nextScene) && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
+            if (!leaves && ending != null && _transition.HasNextScene && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
             {
                 _leavingAfterEnding = true;
                 BeginNextScene();
