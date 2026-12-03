@@ -129,8 +129,8 @@ namespace EyeMaze
         void Update()
         {
             _director.BlinkPaused = _pauseBlink;
-            _director.GridOverride = _move;
-            _director.SquareGrid = _square;
+            _director.Movement.GridOverride = _move;
+            _director.Movement.SquareGrid = _square;
             _square.PixelSize = LocalPerPixel();
             if (_director.CurrentMode != EyeMazeDirector.Mode.Gaze)
             {
@@ -155,8 +155,8 @@ namespace EyeMaze
             if (_director != null)
             {
                 _director.BlinkPaused = false;
-                _director.GridOverride = null;
-                _director.SquareGrid = null;
+                _director.Movement.GridOverride = null;
+                _director.Movement.SquareGrid = null;
             }
             if (_running) StopRun();
         }
@@ -191,7 +191,7 @@ namespace EyeMaze
             _square.Generate();
             _square.Active = true;
             SetCheckpoint(_square.StartCell);
-            _director.WarpGazeTo(_square.CellCenterMaze(_square.StartCell), false);
+            _director.Movement.WarpGazeTo(_square.CellCenterMaze(_square.StartCell), false);
             EnsureCells();
         }
 
@@ -454,7 +454,7 @@ namespace EyeMaze
         {
             _hits++;
             _graceT = _hitGraceSeconds;
-            _director.WarpGazeTo(_square.CellCenterMaze(_checkpoint), true);
+            _director.Movement.WarpGazeTo(_square.CellCenterMaze(_checkpoint), true);
             _director.Message = Strings.Get("msg.boom_hit", _hitMessage, ("hits", _hits));
         }
 

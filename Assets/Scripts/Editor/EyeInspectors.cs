@@ -36,15 +36,15 @@ namespace EyeMaze.EditorTools
             using (new EditorGUILayout.HorizontalScope())
             {
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("↑", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Nudge(Vector2.up), roots);
+                if (GUILayout.Button("↑", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Movement.Nudge(Vector2.up), roots);
                 GUILayout.FlexibleSpace();
             }
             using (new EditorGUILayout.HorizontalScope())
             {
                 GUILayout.FlexibleSpace();
-                if (GUILayout.Button("←", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Nudge(Vector2.left), roots);
-                if (GUILayout.Button("↓", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Nudge(Vector2.down), roots);
-                if (GUILayout.Button("→", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Nudge(Vector2.right), roots);
+                if (GUILayout.Button("←", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Movement.Nudge(Vector2.left), roots);
+                if (GUILayout.Button("↓", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Movement.Nudge(Vector2.down), roots);
+                if (GUILayout.Button("→", GUILayout.Width(60))) EyeEditorOps.Run("이동", () => d.Movement.Nudge(Vector2.right), roots);
                 GUILayout.FlexibleSpace();
             }
             if (d.Cursor != null)

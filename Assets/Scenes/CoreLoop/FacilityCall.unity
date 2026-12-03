@@ -378,8 +378,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774 \uC549\uC544
-    \uC788\uC744\uAC8C\uC694."
+  m_Text: "3. \uB9D0 \uC548 \uD574\uB3C4 \uB3FC\uC694. \uADF8\uB0E5 \uAC19\uC774
+    \uC549\uC544 \uC788\uC744\uAC8C\uC694."
 --- !u!1 &246657568
 GameObject:
   m_ObjectHideFlags: 0
@@ -1469,6 +1469,10 @@ GameObject:
   m_Component:
   - component: {fileID: 534245100}
   - component: {fileID: 534245099}
+  - component: {fileID: 534245104}
+  - component: {fileID: 534245103}
+  - component: {fileID: 534245102}
+  - component: {fileID: 534245101}
   m_Layer: 0
   m_Name: "\uAC8C\uC784 \uB514\uB809\uD130 (Director)"
   m_TagString: Untagged
@@ -1496,6 +1500,10 @@ MonoBehaviour:
   _flagsCsv: {fileID: 4900000, guid: 9aec3d82c85b41d981f0deed6e4e0eb5, type: 3}
   _stringsCsv: {fileID: 4900000, guid: aeff16836a244fdab802a3a301fa3d7e, type: 3}
   _flashbacksCsv: {fileID: 4900000, guid: 98c4ff06eaae834439173cf3ea328ac9, type: 3}
+  _eyeEmotion: {fileID: 534245104}
+  _blink: {fileID: 534245103}
+  _movement: {fileID: 534245102}
+  _doorFx: {fileID: 534245101}
   _mode: 0
   _currentNodeId: 
   _nodeHistory: []
@@ -1527,6 +1535,104 @@ MonoBehaviour:
   _keyFragment: {fileID: 0}
   _currentEnding: 
   _activeCase: {fileID: 999279898}
+  _respawnMazeAfterReading: 1
+  _seenMarkColor: {r: 0.6, g: 0.95, b: 1, a: 0.45}
+  _hiddenWallRevealSeconds: 0.6
+  _gatePushGap: 0.4
+  _talkWallAlpha: 0.22
+  _startRing: 0
+  _startSector: 4
+--- !u!4 &534245100
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534245098}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &534245101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534245098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f5f8fd1061c6c14e9ab13d24533bd68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeDoorFx
+  _director: {fileID: 534245099}
+  _blink: {fileID: 534245103}
+  _doorConvulseSeconds: 0.7
+  _doorTwitchLid: 0.45
+  _doorTwitchRate: 14
+  _doorShakePixels: 3
+  _doorShakeTarget: {fileID: 0}
+  _doorChangePreset:
+    _name: "\uBB38 \uC5F0 \uB4A4 \uB3D9\uACF5 \uD30C\uBB38"
+    _closeSeconds: 0.25
+    _holdSeconds: 0.08
+    _openSeconds: 0.55
+    _turnStartDelaySeconds: 0
+    _turnSeconds: 1
+    _layerDelaySeconds: 0
+    _layerOrder: 0
+    _alternateLayers: 0
+    _curve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    _wallFadeAmount: 0
+    _changeKind: 1
+  _doorZoomCamera: {fileID: 0}
+  _doorZoomScale: 1.8
+  _doorZoomInSeconds: 0.5
+  _doorZoomReturn: 1
+  _doorZoomSlowSeconds: 2
+  _doorZoomFastSeconds: 0.3
+  _abyssPullSeconds: 1.4
+  _abyssPullStretch: 0.8
+--- !u!114 &534245102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534245098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93eafbd81a10d5740ab960422c7a638d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeMovement
+  _director: {fileID: 534245099}
   _moveSpeed: 1.6
   _acceleration: 10
   _wallMargin: 0.07
@@ -1549,6 +1655,30 @@ MonoBehaviour:
     _bumpSeconds: 0.16
     _wallGlowColor: {r: 1, g: 0.45, b: 0.45, a: 1}
     _wallGlowSeconds: 0.4
+  _bumpEnabled: 0
+  _bumpMinSpeed: 0.8
+  _knockbackDistance: 0.09
+  _knockbackSeconds: 0.18
+  _bumpCooldown: 0.45
+  _glitchSeconds: 0.3
+  _glitchStrength: 0.6
+  _glitchRate: 20
+  _bumpFlash: 0
+  _cursorColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  _bumpColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &534245103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534245098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e4d68a16f8c0954e9ac60b95e1e3657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeBlink
+  _director: {fileID: 534245099}
   _blinkInterval: 8
   _blinkPresets:
   - _name: "F5 \uB3D9\uACF5 \uD30C\uBB38"
@@ -1654,92 +1784,22 @@ MonoBehaviour:
   _blinkTurnMaxSectors: 2
   _blinkTurnLimitDeg: 45
   _blinkRecoverSeconds: 0.2
-  _doorConvulseSeconds: 0.7
-  _doorTwitchLid: 0.45
-  _doorTwitchRate: 14
-  _doorShakePixels: 3
-  _doorShakeTarget: {fileID: 0}
-  _doorChangePreset:
-    _name: "\uBB38 \uC5F0 \uB4A4 \uB3D9\uACF5 \uD30C\uBB38"
-    _closeSeconds: 0.25
-    _holdSeconds: 0.08
-    _openSeconds: 0.55
-    _turnStartDelaySeconds: 0
-    _turnSeconds: 1
-    _layerDelaySeconds: 0
-    _layerOrder: 0
-    _alternateLayers: 0
-    _curve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    _wallFadeAmount: 0
-    _changeKind: 1
-  _doorZoomCamera: {fileID: 0}
-  _doorZoomScale: 1.8
-  _doorZoomInSeconds: 0.5
-  _doorZoomReturn: 1
-  _doorZoomSlowSeconds: 2
-  _doorZoomFastSeconds: 0.3
-  _abyssPullSeconds: 1.4
-  _abyssPullStretch: 0.8
-  _respawnMazeAfterReading: 1
-  _seenMarkColor: {r: 0.6, g: 0.95, b: 1, a: 0.45}
-  _hiddenWallRevealSeconds: 0.6
-  _bumpEnabled: 0
-  _bumpMinSpeed: 0.8
-  _knockbackDistance: 0.09
-  _knockbackSeconds: 0.18
-  _bumpCooldown: 0.45
-  _gatePushGap: 0.4
-  _glitchSeconds: 0.3
-  _glitchStrength: 0.6
-  _glitchRate: 20
-  _emotion: 0
-  _emotionEyeSeconds: 3
-  _gazeShiftMax: 0.05
-  _neutralIrisTint: {r: 0.5, g: 0.52, b: 0.58, a: 0.3}
-  _talkWallAlpha: 0.22
-  _startRing: 0
-  _startSector: 4
-  _bumpFlash: 0
-  _cursorColor: {r: 1, g: 0.25, b: 0.25, a: 1}
-  _bumpColor: {r: 1, g: 1, b: 1, a: 1}
---- !u!4 &534245100
-Transform:
+--- !u!114 &534245104
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 534245098}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7392a8685fdd14f4da254265d418d36f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeEmotion
+  _emotion: 0
+  _emotionEyeSeconds: 3
+  _gazeShiftMax: 0.05
+  _neutralIrisTint: {r: 0.5, g: 0.52, b: 0.58, a: 0.3}
 --- !u!1 &538488314
 GameObject:
   m_ObjectHideFlags: 0
@@ -5109,7 +5169,8 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc \uCDE8\uC18C)"
+  m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc
+    \uCDE8\uC18C)"
 --- !u!114 &900001015
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9251,15 +9312,15 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[0]
+      propertyPath: '_lightLayers.Array.data[0]'
       value: 
       objectReference: {fileID: 1839071140}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[1]
+      propertyPath: '_lightLayers.Array.data[1]'
       value: 
       objectReference: {fileID: 1839071139}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
-      propertyPath: _lightLayers.Array.data[2]
+      propertyPath: '_lightLayers.Array.data[2]'
       value: 
       objectReference: {fileID: 1839071141}
     - target: {fileID: 8795556687345121014, guid: 233151768e12e094a864fcab81bab9e8, type: 3}
