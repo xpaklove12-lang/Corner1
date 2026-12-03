@@ -106,12 +106,12 @@ MonoBehaviour를 둘로 나눠야 하면 새 컴포넌트를 같은 오브젝트
 - 1단계 끝: `ModalInput`
 - 2단계 끝: `ShowMessage`, `SetInputEnabled`, `SetBlinkPaused`, `UseDeskView`, `SetDeskTalk`
 - 3단계 끝: `IGazeContext`와 컴포넌트 이벤트
-- 4단계 일부: `ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`로 나눔. 디렉터 2839줄 → 2668줄
+- 4단계 일부: `ClueInventory`, `EndingRunner`, `BarkTimer`, `TriggerQueue`, `GateReveal`, `ResponsePager`, `ChoiceFilter`(고른 선택지와 보일 선택지), `GateConclusion`(결론 구슬과 미룬 정답 반응), `KeyGateTalk`(열쇠 사용 대기와 문 앞 자동 대화)로 나눔. 디렉터 2839줄 → 2525줄. `ChoiceFilter`부터는 컴파일까지만 확인했고 Play 확인이 남았다
 - 6단계 끝: `FieldNPC`의 죽은 걷기 코드 삭제, `Client`로 이름 변경(GUID 유지)
 
 남은 것
 
-- 4단계 나머지: 선택지 고르기(`ChooseOption`, 보일 선택지 계산), 문 질문·결론 구슬·열쇠 대화(`GateSequence`)
+- 4단계 나머지: 디렉터에는 아직 상태를 읽고 여러 객체를 잇는 메서드(`ChooseOption`, `FinishConclusion`, `StartKeyTalk` 등)가 남아 800줄 목표와 멀다. 더 나누려면 조율 메서드 자체를 옮겨야 하므로 5단계와 함께 정한다
 - 5단계: UI가 `Inventory` 말고도 필요한 객체만 보게 하기
 - 7단계: 500줄 넘는 클래스 나누기
 - 8단계: 영역 스펙 코드 단서 고치기
