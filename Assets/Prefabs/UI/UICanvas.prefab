@@ -1690,7 +1690,7 @@ GameObject:
   - component: {fileID: 6346609727211406187}
   - component: {fileID: 4712518929715306098}
   m_Layer: 0
-  m_Name: Label
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4758,7 +4758,7 @@ GameObject:
   - component: {fileID: 1272548248582343288}
   - component: {fileID: 8842367523763999447}
   m_Layer: 0
-  m_Name: Label
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

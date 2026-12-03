@@ -260,7 +260,7 @@ GameObject:
   - component: {fileID: 5850887313347414182}
   - component: {fileID: 2493411610549919013}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -475,7 +475,7 @@ GameObject:
   - component: {fileID: 4236673605071127516}
   - component: {fileID: 6708015656728645896}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -629,7 +629,7 @@ GameObject:
   - component: {fileID: 4130651835561590844}
   - component: {fileID: 4309700201087354653}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2600,7 +2600,7 @@ GameObject:
   - component: {fileID: 8071372123124340420}
   - component: {fileID: 8587540001543897881}
   m_Layer: 5
-  m_Name: Text (Legacy)
+  m_Name: "\uAE00"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

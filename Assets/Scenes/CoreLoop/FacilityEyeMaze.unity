@@ -955,7 +955,7 @@ GameObject:
   - component: {fileID: 76316238}
   - component: {fileID: 76316239}
   m_Layer: 0
-  m_Name: "\uCC3D\uBB38_1"
+  m_Name: "\uCC3D\uBB38 1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2115,7 +2115,7 @@ GameObject:
   - component: {fileID: 173286601}
   - component: {fileID: 173286602}
   m_Layer: 0
-  m_Name: "\uCEE4\uD2BC (1)"
+  m_Name: "\uCEE4\uD2BC 3"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8876,7 +8876,7 @@ GameObject:
   - component: {fileID: 509605056}
   - component: {fileID: 509605057}
   m_Layer: 0
-  m_Name: "\uCC3D\uBB38_2"
+  m_Name: "\uCC3D\uBB38 2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10606,7 +10606,7 @@ GameObject:
   - component: {fileID: 589280679}
   - component: {fileID: 589280680}
   m_Layer: 0
-  m_Name: "\uC18C\uD30C_1"
+  m_Name: "\uC18C\uD30C 1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15018,7 +15018,7 @@ GameObject:
   - component: {fileID: 802519153}
   - component: {fileID: 802519154}
   m_Layer: 0
-  m_Name: "\uCEE4\uD2BC (4)"
+  m_Name: "\uCEE4\uD2BC 1"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17866,7 +17866,7 @@ GameObject:
   m_Component:
   - component: {fileID: 997971639}
   m_Layer: 0
-  m_Name: seatpoint
+  m_Name: "\uC549\uB294 \uC790\uB9AC"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18074,7 +18074,7 @@ GameObject:
   - component: {fileID: 1009394374}
   - component: {fileID: 1009394375}
   m_Layer: 0
-  m_Name: "\uCEE4\uD2BC"
+  m_Name: "\uCEE4\uD2BC 2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -19681,7 +19681,7 @@ GameObject:
   - component: {fileID: 1115970374}
   - component: {fileID: 1115970375}
   m_Layer: 0
-  m_Name: "\uC18C\uD30C_2"
+  m_Name: "\uC18C\uD30C 2"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21450,7 +21450,7 @@ GameObject:
   - component: {fileID: 1242175594}
   - component: {fileID: 1242175595}
   m_Layer: 0
-  m_Name: "\uCEE4\uD2BC (2)"
+  m_Name: "\uCEE4\uD2BC 4"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36774,10 +36774,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 105423774}
     m_Modifications:
-    - target: {fileID: 3801439098020983321, guid: 5499602f83306f94091b84e46589d5d6, type: 3}
-      propertyPath: m_Name
-      value: EventSystem
-      objectReference: {fileID: 0}
     - target: {fileID: 6056576881446159451, guid: 5499602f83306f94091b84e46589d5d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
