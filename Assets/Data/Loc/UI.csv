@@ -106,3 +106,6 @@ holo.in_progress,,,진행 중,,,모니터 기록 목록에서 구슬만 생기�
 holo.writing,,,작성 중,,,모니터 쓰는 칸 머리말 오른쪽,,,
 holo.slot_done,,,기록 완료,,,모니터 기록 목록에서 다 쓴 상담 칸,,,
 holo.char_count,,,{written} / {limit}자,,,모니터 쓰는 칸 오른쪽 아래 글자 수. {written}=쓴 글자 수 {limit}=칸의 글자 수 한도,,,
+ui.hud_goal,,,지금 알아낼 것,,,걷기 화면 목표 제목,,,
+ui.hud_bag,,,모은 기억 {count},,,걷기 화면 구슬 줄 제목,,,
+ui.hud_bag_key,,,Tab  펼치기,,,걷기 화면 조작 안내,,,

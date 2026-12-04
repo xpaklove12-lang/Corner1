@@ -64,6 +64,9 @@ namespace EyeMaze
         private int _stageResetCount;
         private MazeGate _openGate;
 
+        /// <summary>문 화면이나 파편 보기 화면이 열려 있는지</summary>
+        public bool IsOpen => _view != View.Closed;
+
         /// <summary>문 화면이 열려 있어 문 질문을 보여야 하는지</summary>
         public bool IsDoorOpen => _view == View.Door && !_staging && !_combiner.IsSelecting;
 

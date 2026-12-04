@@ -159,7 +159,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | MEM-09 | `MazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
 | MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
-| MEM-29 | `ImageOutline`, `Shaders/ImageOutline.shader` |
+| MEM-29 | `ImageOutline` |
 
 ### 메모
 

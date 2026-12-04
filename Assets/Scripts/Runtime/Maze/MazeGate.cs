@@ -49,6 +49,8 @@ namespace EyeMaze
         public int Sector => _sector;
         /// <summary>이 문을 여는 플래그. 비면 닫힌 채로 남는 문이다.</summary>
         public string RequiredFlag => _requiredFlag;
+        /// <summary>여는 순서. 0은 동공 문이다</summary>
+        public int Order => _order;
         // 흩어진 먼지 알갱이가 아직 화면에 남아 있는지 알려 주는 속성 추가
         public bool HasDustLeft => _dust != null && _dust.particleCount > 0;
 
