@@ -204,6 +204,8 @@ namespace EyeMaze
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
                 if (_state == State.Encounter && _director != null && _director.Dialogue.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
+                // 글이 찍히는 중의 패드 A는 키보드처럼 글을 다 보여 주는 데만 쓴다.
+                if (pad.buttonSouth.wasPressedThisFrame && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 

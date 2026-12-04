@@ -62,6 +62,8 @@ namespace EyeMaze
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
         [NonSerialized] private string _cursorKey;
         [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
+        // 글이 마지막으로 찍히고 있던 프레임
+        [NonSerialized] private int _typingFrame = -1;
 
         // 신뢰와 부담감을 없애며 부담감 막대와 신뢰도 막대 설정을 지움
 
@@ -208,6 +210,17 @@ namespace EyeMaze
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
+                return;
+            }
+            // 글이 찍히는 동안과 다 찍힌 그 프레임에는 선택을 비워 Space, Enter, 패드 A가 선택지를 고르지 않게 한다.
+            // 찍히는 중의 Space는 글을 다 보여 주는 데만 쓴다. Enter와 패드 A는 GameFlow가 같은 일을 한다.
+            if (Typewriter.AnyTyping) _typingFrame = Time.frameCount;
+            if (_typingFrame >= Time.frameCount - 1)
+            {
+                if (current != null) es.SetSelectedGameObject(null);
+                PaintCursorLabels(null);
+                Keyboard typingKb = Keyboard.current;
+                if (typingKb != null && typingKb.spaceKey.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
                 return;
             }
             string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
