@@ -78,6 +78,18 @@ flowchart TD
 - 연출 동안에는 움직이거나 단서 칸을 열 수 없다.
 - 열린 문은 선으로 남지 않고 길이 트인 자리만 보인다.
 
+### 문 살펴보기 (DLG-56)
+
+잠긴 문에 막히면 문 위에 "Space  살펴보기"가 뜨고, 누르면 문 화면(MEM-28)에 문 질문과 구슬 홈이 나온다.
+
+- 걷는 동안에는 문 질문 창이 뜨지 않는다.
+
+### 문 확대와 눈 경련 (DLG-57)
+
+맞는 파편으로 문을 열 때의 문 쪽 확대와, 문 앞 대화 뒤의 눈 떨림은 미로 카메라를 움직여 보여 준다.
+
+- 도트 효과를 켜든 끄든 보이고, 대화창과 얼굴 칸은 움직이지 않는다.
+
 ### 대화 기록 (DLG-07)
 
 필드와 만남에서 오간 말을 대화 기록에 남긴다.
@@ -260,5 +272,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
+| DLG-56 | `DoorScreen.ShowHint`, `MazeUI` |
+| DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
 
 </details>

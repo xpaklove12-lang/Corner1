@@ -46,6 +46,16 @@ flowchart TD
 
 - 요약 창이 열린 동안 게임이 멈추고, 닫기나 Esc로 닫는다.
 
+### 문 화면 (MEM-28)
+
+문에서 Space를 누르면 미로가 어두워지고 문 질문, 구슬 홈, 내 파편 구슬 줄, 고른 파편의 이름과 설명, 조작 안내가 보인다. 파편 칸과 사용하기, 조사하기, 조합하기 버튼은 화면에 나오지 않는다.
+
+- A D나 좌우 키, 마우스로 고른다. Space로 끼우고 E로 합친다. Esc나 Tab으로 물러난다.
+- 합치는 동안에도 어두운 화면에 머물고, 끝나면 합치기 전 화면으로 돌아온다.
+- 문이 아닌 곳에서 Tab을 누르면 문 질문과 홈을 뺀 같은 화면이 열린다.
+- 화면이 열린 동안 이동과 깜빡임이 멈춘다.
+- 위의 기억 목록 강조(MEM-02)와 목록 줄 클릭(MEM-09)은 지금 미로 화면에서는 보이지 않는다.
+
 ### 설비 관리자 상담 (MEM-24)
 
 FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대화를 시험한다. 미로 없이 책상에 마주 앉은 화면에서 시작한다.
@@ -142,6 +152,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | MEM-06 | `FragmentPickup.ApplyPickup`, `FragmentPickup.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
 | MEM-09 | `MazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
+| MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
 
 ### 메모
 
