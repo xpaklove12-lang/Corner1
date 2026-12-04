@@ -87,10 +87,10 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| HOLO-01 | `HologramUI.TryOpen`, `HologramUI.UpdateZoom` |
-| HOLO-02 | `HologramUI.BeginAloneTime`, `HologramUI.ReadTyping` |
-| HOLO-04 | `HologramUI.NameHiddenNow` |
-| HOLO-06 | `HologramUI.CollectClues`, `HologramRecords.NoteClue` |
+| HOLO-01 | `HologramUI.TryOpen`, `HologramZoom.Tick` |
+| HOLO-02 | `HologramUI.BeginAloneTime`, `HologramTyping.Read` |
+| HOLO-04 | `HologramVisitors.NameHiddenNow` |
+| HOLO-06 | `HologramRecordBoard.CollectClues`, `HologramRecords.NoteClue` |
 
 ### 메모
 
