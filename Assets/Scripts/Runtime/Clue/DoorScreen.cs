@@ -1,0 +1,330 @@
+using TMPro;
+
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 문에서 파편을 골라 쓰는 화면. 문 옆에서 Space로 문 화면을, 다른 곳에서 Tab으로 파편 보기 화면을 연다.
+    /// 열린 동안에는 시선 이동과 깜빡임을 멈춘다.
+    /// </summary>
+    public class DoorScreen : MonoBehaviour
+    {
+        private enum View { Closed, Door, Browse }
+
+        [Header("연결")]
+        [SerializeField] private EyeMazeDirector _director;
+        [Tooltip("사용과 합치기를 실행하는 버튼 칸. 버튼 칸 자체는 열지 않는다")]
+        [SerializeField] private ClueActionMenu _clueActions;
+        [SerializeField] private ClueCombiner _combiner;
+        [Tooltip("미로를 그리는 카메라. 안내를 문 위에 놓을 때 쓴다")]
+        [SerializeField] private Camera _camera;
+
+        [Header("안내")]
+        [SerializeField] private RectTransform _hint;
+        [SerializeField] private TMP_Text _hintText;
+        [Tooltip("문 가운데에서 안내까지의 거리(캔버스 단위)")]
+        [SerializeField] private Vector2 _hintOffset = new Vector2(0f, 48f);
+
+        [Header("화면")]
+        [SerializeField] private GameObject _root;
+        [Tooltip("문 화면의 캔버스. 합칠 상대를 고르는 동안에는 조합 화면 아래로 내린다")]
+        [SerializeField] private Canvas _canvas;
+        [Tooltip("조합 화면의 바탕. 문 화면에서 상대를 고르는 동안에는 끈다")]
+        [SerializeField] private Graphic _combineBackdrop;
+        [SerializeField] private int _order = 35;
+        [Tooltip("상대를 고르는 동안의 순서. 조합 화면보다 낮아야 든 구슬이 보인다")]
+        [SerializeField] private int _pickingOrder = 19;
+        [SerializeField] private RectTransform[] _slots = new RectTransform[0];
+        [SerializeField] private KeyGraphic[] _orbs = new KeyGraphic[0];
+        [SerializeField] private TMP_Text _name;
+        [SerializeField] private TMP_Text _description;
+        [SerializeField] private TMP_Text _keys;
+
+        [Header("고른 구슬")]
+        [SerializeField, Min(1f)] private float _selectedScale = 1.5f;
+        [SerializeField, Range(0f, 1f)] private float _otherAlpha = 0.4f;
+
+        private View _view;
+        private int _index;
+        private bool _wasSelecting;
+        private bool _wasMessageHeld;
+        // 합치기 연출과 대화를 어두운 화면에서 보여 주는 중인지, 돌아올 문과 그때의 다시 시작 횟수
+        private bool _staging;
+        private MazeGate _stageGate;
+        private int _stageResetCount;
+        private MazeGate _openGate;
+
+        /// <summary>문 화면이 열려 있어 문 질문을 보여야 하는지</summary>
+        public bool IsDoorOpen => _view == View.Door && !_staging && !_combiner.IsSelecting;
+
+        void OnDisable() => SetView(View.Closed);
+
+        void Update()
+        {
+            MazeGate gate = _director.Inquiry.ActiveGateQuestion != null ? _director.Inquiry.QuestionGate : null;
+            bool messageHeld = _director.Judge.MessageHoldsMaze;
+            bool combining = _director.Combine.IsCombining || _combiner.IsOpen;
+            if (_view != View.Closed && !_staging && combining && !_combiner.IsSelecting) BeginStage();
+
+            if (_staging) TickStage(combining, messageHeld);
+            else
+            {
+                if (_view != View.Closed && (!CanStay() || (_view == View.Door && gate == null))) SetView(View.Closed);
+                if (_view == View.Closed) TryOpen(gate, messageHeld);
+                else
+                {
+                    if (gate != null) _openGate = gate;
+                    Browse(_wasMessageHeld || messageHeld);
+                }
+            }
+
+            Layer();
+            ShowHint(_view == View.Closed && CanStay() && !messageHeld ? gate : null);
+            _wasSelecting = _combiner.IsSelecting;
+            _wasMessageHeld = _director.Judge.MessageHoldsMaze;
+        }
+
+        /// <summary>
+        /// 화면을 열어 둘 수 있는 때인지 판단한다.
+        /// 디렉터의 입력, 모드, 연출 상태를 사용하며, 열어 둘 수 있으면 true를 반환한다.
+        /// </summary>
+        private bool CanStay()
+        {
+            return _director.AcceptInput && _director.MazeStage && _director.CurrentMode == EyeMazeDirector.Mode.Gaze
+                && !_director.Judge.IsReading && !_director.Keys.View.Pending && !_director.Judge.AbyssPulling
+                && !_director.Fragments.IsPuzzleOpen && !_director.Gates.IsRevealing
+                && (!_director.Combine.IsCombining || _combiner.IsSelecting)
+                && !ModalInput.Blocks(Modal.Encounter);
+        }
+
+        /// <summary>
+        /// 닫힌 상태의 입력을 받아 문 화면이나 파편 보기 화면을 연다.
+        /// gate와 messageHeld, 키 입력을 사용하며, _view를 바꾼다.
+        /// </summary>
+        private void TryOpen(MazeGate gate, bool messageHeld)
+        {
+            Keyboard kb = Keyboard.current;
+            if (kb == null || !CanStay()) return;
+            if (gate != null && !messageHeld && kb.spaceKey.wasPressedThisFrame) SetView(View.Door);
+            else if (kb.tabKey.wasPressedThisFrame) SetView(View.Browse);
+            if (_view != View.Closed) Refresh();
+        }
+
+        /// <summary>
+        /// 열린 화면의 고르기, 사용, 합치기, 닫기 입력을 처리한다.
+        /// messageHeld(대화 칸 글을 넘기는 중)와 키 입력을 사용하며, _index, _view, 열쇠 사용과 조합 상태를 바꾼다.
+        /// </summary>
+        private void Browse(bool messageHeld)
+        {
+            Keyboard kb = Keyboard.current;
+            bool selecting = _combiner.IsSelecting;
+            int count = ShownCount();
+            if (kb != null && count > 0)
+            {
+                if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) _index--;
+                if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) _index++;
+                _index = (_index + count) % count;
+            }
+            // 든 구슬은 상대로 고를 수 없어 그 자리를 건너뛴다.
+            if (selecting && count > 1 && Flag(Mathf.Clamp(_index, 0, count - 1)) == _director.Combine.CombineFirst)
+            {
+                bool left = kb != null && (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame);
+                _index = (_index + (left ? count - 1 : 1)) % count;
+            }
+            HoverSelect(count);
+            Refresh();
+            if (kb == null) return;
+            // 합치기 취소의 Esc는 조합 화면이 받으므로 그 프레임에는 화면을 닫지 않는다.
+            if (kb.escapeKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame)
+            {
+                if (!selecting && !_wasSelecting) SetView(View.Closed);
+                return;
+            }
+            if (count == 0) return;
+            // 대화 칸 글이 떠 있으면 Space는 글 넘기기에만 쓴다.
+            bool space = kb.spaceKey.wasPressedThisFrame && !messageHeld;
+            if (selecting && (space || kb.eKey.wasPressedThisFrame))
+            {
+                _combiner.PickSecond(Flag(_index), _orbs[_index].rectTransform);
+                if (!_combiner.IsSelecting) BeginStage();
+            }
+            else if (kb.eKey.wasPressedThisFrame) _clueActions.CombineClue(Flag(_index), _slots[_index]);
+            else if (space && _view == View.Door) _clueActions.UseClue(Flag(_index), _slots[_index]);
+        }
+
+        /// <summary>
+        /// 화면 상태를 바꾼다. 여는 동안 시선 이동과 깜빡임을 멈춘다.
+        /// view를 사용하며, _view, 화면 표시, 디렉터의 이동 멈춤과 깜빡임 멈춤을 바꾼다.
+        /// </summary>
+        private void SetView(View view)
+        {
+            if (view == View.Closed)
+            {
+                _staging = false;
+                ShowContent(true);
+            }
+            if (_view == view) return;
+            if (_view == View.Closed) _index = Mathf.Max(0, ShownCount() - 1);
+            _view = view;
+            bool open = view != View.Closed;
+            if (_root != null) _root.SetActive(open);
+            _director.SetPanelBrowsing(open);
+            _director.SetBlinkPaused(open);
+        }
+
+        /// <summary>
+        /// 구슬 줄, 이름, 설명, 조작 안내를 지금 단서에 맞춘다.
+        /// 단서 목록과 _index, _view를 사용하며, 화면의 표시와 글을 바꾼다.
+        /// </summary>
+        private void Refresh()
+        {
+            ClueInventory inventory = _director.Inventory;
+            int count = ShownCount();
+            _index = Mathf.Clamp(_index, 0, Mathf.Max(0, count - 1));
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                bool show = i < count;
+                if (_slots[i].gameObject.activeSelf != show) _slots[i].gameObject.SetActive(show);
+                if (!show) continue;
+                string flag = Flag(i);
+                KeyGraphic orb = _orbs[i];
+                orb.Seed = KeyGraphic.SeedOf(flag);
+                orb.Broken = inventory.NeedsCombining(flag);
+                orb.Portion = inventory.CluePortion(flag);
+                Color color = inventory.ClueColor(flag);
+                bool picked = _combiner.IsSelecting && flag == _director.Combine.CombineFirst;
+                if (i != _index || picked) color.a *= _otherAlpha;
+                if (orb.color != color) orb.color = color;
+                orb.rectTransform.localScale = Vector3.one * (i == _index ? _selectedScale : 1f);
+            }
+
+            bool selecting = _combiner.IsSelecting;
+            if (count == 0)
+            {
+                SetText(_name, Strings.Get("ui.fragments_none"));
+                SetText(_description, "");
+                SetText(_keys, Strings.Get("ui.door_keys_empty"));
+                return;
+            }
+            string selected = Flag(_index);
+            MemoryFragment f = inventory.ClueFragment(selected);
+            SetText(_name, inventory.ClueTitle(selected));
+            SetText(_description, f != null ? f.Text : inventory.ClueText(selected));
+            SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : _view == View.Door ? "ui.door_keys" : "ui.door_keys_browse"));
+        }
+
+        /// <summary>
+        /// 합치기 연출을 시작할 때 구슬 줄과 글을 숨기고 돌아올 문을 기억한다.
+        /// _openGate와 디렉터의 다시 시작 횟수를 사용하며, _staging, _stageGate와 화면 표시를 바꾼다.
+        /// </summary>
+        private void BeginStage()
+        {
+            if (_staging) return;
+            _staging = true;
+            _stageGate = _openGate;
+            _stageResetCount = _director.ResetCount;
+            ShowContent(false);
+        }
+
+        /// <summary>
+        /// 합치기 연출, 대화, 결과 글이 끝나면 합치기 전 화면으로 돌아온다. 다시 시작했으면 닫는다.
+        /// combining과 messageHeld를 사용하며, _staging, 문 질문, 화면 표시를 바꾼다.
+        /// </summary>
+        private void TickStage(bool combining, bool messageHeld)
+        {
+            if (_director.ResetCount != _stageResetCount)
+            {
+                SetView(View.Closed);
+                return;
+            }
+            if (combining || messageHeld || _director.CurrentMode != EyeMazeDirector.Mode.Gaze) return;
+            _staging = false;
+            // 합치기 대화 동안 지워진 문 질문을 다시 띄운다.
+            if (_view == View.Door && _stageGate != null)
+            {
+                _director.Inquiry.NoteBlocked(_stageGate);
+                _director.Inquiry.ShowGateQuestion(_stageGate.RequiredFlag);
+            }
+            _index = Mathf.Max(0, ShownCount() - 1);
+            ShowContent(true);
+            Refresh();
+        }
+
+        /// <summary>
+        /// 구슬 줄, 이름, 설명, 조작 안내를 보이거나 숨긴다. 어둠은 그대로 둔다.
+        /// show를 사용하며, 해당 오브젝트의 활성 상태를 바꾼다.
+        /// </summary>
+        private void ShowContent(bool show)
+        {
+            if (_slots.Length > 0 && _slots[0] != null) _slots[0].parent.gameObject.SetActive(show);
+            if (_name != null) _name.gameObject.SetActive(show);
+            if (_description != null) _description.gameObject.SetActive(show);
+            if (_keys != null) _keys.gameObject.SetActive(show);
+        }
+
+        /// <summary>
+        /// 합칠 상대를 고르는 동안 든 구슬이 문 화면 위에 보이도록 순서와 조합 바탕을 맞춘다.
+        /// _view와 조합 상태를 사용하며, 캔버스 순서와 조합 화면 바탕 표시를 바꾼다.
+        /// </summary>
+        private void Layer()
+        {
+            bool picking = _view != View.Closed && (_staging || _combiner.IsSelecting);
+            int order = picking ? _pickingOrder : _order;
+            if (_root.activeInHierarchy && _canvas.sortingOrder != order) _canvas.sortingOrder = order;
+            if (_combineBackdrop.enabled == picking) _combineBackdrop.enabled = !picking;
+        }
+
+        /// <summary>
+        /// 마우스를 움직여 구슬 위에 올리면 그 구슬을 고른다.
+        /// count와 마우스 자리를 사용하며, _index를 바꾼다.
+        /// </summary>
+        private void HoverSelect(int count)
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null || mouse.delta.ReadValue() == Vector2.zero) return;
+            Vector2 point = mouse.position.ReadValue();
+            for (int i = 0; i < count; i++)
+                if (RectTransformUtility.RectangleContainsScreenPoint(_slots[i], point)) _index = i;
+        }
+
+        /// <summary>
+        /// 살펴보기 안내를 문 위에 보이거나 숨긴다.
+        /// gate를 사용하며, null이 아니면 안내의 자리와 글을 바꾸고 보인다.
+        /// </summary>
+        private void ShowHint(MazeGate gate)
+        {
+            bool show = gate != null;
+            if (_hint.gameObject.activeSelf != show) _hint.gameObject.SetActive(show);
+            if (!show) return;
+            Vector2 point = _camera.WorldToViewportPoint(gate.WorldCenter);
+            _hint.anchorMin = point;
+            _hint.anchorMax = point;
+            _hint.anchoredPosition = _hintOffset;
+            SetText(_hintText, Strings.Get("ui.door_inspect"));
+        }
+
+        /// <summary>
+        /// 화면에 보일 단서 수를 센다.
+        /// 단서 목록과 구슬 자리 수를 사용하며, 개수를 반환한다.
+        /// </summary>
+        private int ShownCount() => Mathf.Min(_director.Inventory.Clues().Count, _slots.Length);
+
+        /// <summary>
+        /// 줄 번호의 단서 플래그를 알려 준다.
+        /// i를 사용하며, 플래그를 반환한다.
+        /// </summary>
+        private string Flag(int i) => _director.Inventory.Clues()[i];
+
+        /// <summary>
+        /// 글이 바뀔 때만 넣는다.
+        /// label과 value를 사용하며, label의 글을 바꾼다.
+        /// </summary>
+        private static void SetText(TMP_Text label, string value)
+        {
+            if (label.text != value) label.text = value;
+        }
+    }
+}

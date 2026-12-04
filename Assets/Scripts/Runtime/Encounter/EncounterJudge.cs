@@ -58,7 +58,7 @@ namespace EyeMaze
             || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom
             // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
             || (MessageHoldsMaze && !_ctx.Messages.IsFreeMoveBark)
-            || _ctx.Keys.Pending || _ctx.Combine.IsCombining;
+            || _ctx.Keys.Pending || _ctx.Combine.IsCombining || S.PanelBrowsing;
 
         /// <summary>파편 요약 패널을 열 수 있는 상태인지</summary>
         public bool CanOpenRecap => Application.isPlaying && _ctx.Setup.AcceptInput && S.Mode != Mode.Ending && !S.InAbyss && !S.Reading

@@ -47,6 +47,8 @@ namespace EyeMaze
         [SerializeField] private float _keyPopScale = 1.8f;
         [Tooltip("줄을 눌렀을 때 단서 칸 왼쪽에 여는 사용하기, 조사하기, 조합하기 버튼 칸")]
         [SerializeField] private ClueActionMenu _clueActions;
+        [Tooltip("지정하면 문 질문을 문 화면이 열린 동안에만 보인다")]
+        [SerializeField] private DoorScreen _doorScreen;
         [Tooltip("조합하기로 여는 조합 화면. 여는 동안 줄을 누르면 두 번째 단서로 고른다")]
         [SerializeField] private ClueCombiner _combiner;
         [Tooltip("조합 화면에서 처음 고른 단서 줄의 흐린 색")]
@@ -107,7 +109,8 @@ namespace EyeMaze
             // 잠긴 문 옆에 있는 동안 그 문의 의문 문장을 화면 가운데에 띄운다.
             string question = d.Inquiry.ActiveGateQuestion;
             // 문 여는 장면이 나오는 동안에는 의문 창을 내림
-            bool showQuestion = question != null && !d.Keys.View.Pending;
+            bool showQuestion = question != null && !d.Keys.View.Pending
+                && (_doorScreen == null || _doorScreen.IsDoorOpen);
             _gateQuestion.SetShown(showQuestion, showQuestion ? d.Client.Personalize(question) : null);
             // 자물쇠는 그 문을 여는 열쇠의 색이다.
             Color? lockColor = question != null ? d.Inquiry.ActiveGateKeyColor() : null;
@@ -242,9 +245,9 @@ namespace EyeMaze
                 bool fresh = _highlightT > 0f && flag == _highlightFlag;
                 bool picked = d.Combine.IsCombining && flag == d.Combine.CombineFirst;
                 Color color = picked ? _pickedRowColor : fresh ? highlight : _memories.color;
-                if (_memoryRowLabels[i].color != color) _memoryRowLabels[i].color = color;
                 Color keyColor = d.Inventory.ClueColor(flag);
                 if (picked) keyColor.a *= _pickedRowColor.a;
+                if (_memoryRowLabels[i].color != color) _memoryRowLabels[i].color = color;
                 UpdateRowKey(_memoryRowKeys[i], flag, keyColor, fresh ? progress : 1f);
             }
             // 열쇠 줄이 칸 아래로 넘치면 칸을 늘림

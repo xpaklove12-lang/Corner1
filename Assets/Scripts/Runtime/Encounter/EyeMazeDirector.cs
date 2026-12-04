@@ -351,6 +351,12 @@ namespace EyeMaze
         public void SetBlinkPaused(bool paused) => _state.BlinkPaused = paused;
 
         /// <summary>
+        /// 단서 칸을 키로 다루는 동안 시선 이동을 멈춘다.
+        /// browsing을 사용하며, 상태의 PanelBrowsing을 바꾼다.
+        /// </summary>
+        public void SetPanelBrowsing(bool browsing) => _state.PanelBrowsing = browsing;
+
+        /// <summary>
         /// 이 씬이 책상 화면을 쓰는지 알린다. 켜면 미로 전까지 얼굴 칸을 숨기고, 엔딩 뒤 대사를 엔딩 마지막 줄로 띄운다.
         /// on을 사용하며, 책상 화면 여부를 바꾼다.
         /// </summary>

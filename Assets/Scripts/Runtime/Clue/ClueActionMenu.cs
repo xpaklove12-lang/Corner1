@@ -107,6 +107,28 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 버튼 칸을 열지 않고 단서를 사용한다.
+        /// flag와 row를 사용하며, Use가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        public void UseClue(string flag, RectTransform row)
+        {
+            _target = flag;
+            _targetRow = row;
+            Use();
+        }
+
+        /// <summary>
+        /// 버튼 칸을 열지 않고 단서로 조합을 시작한다.
+        /// flag와 row를 사용하며, Combine이 바꾸는 상태를 바꾼다.
+        /// </summary>
+        public void CombineClue(string flag, RectTransform row)
+        {
+            _target = flag;
+            _targetRow = row;
+            Combine();
+        }
+
+        /// <summary>
         /// 누른 줄의 구슬 그림 자리를 찾는다. 구슬 그림이 없으면 줄 자리다.
         /// row를 사용하며, 구슬이 날아갈 출발 자리를 반환한다.
         /// </summary>

@@ -58,6 +58,9 @@ namespace EyeMaze
         /// <summary>켜져 있으면 들여다보는 동안 깜빡임 시간을 세지 않는다</summary>
         public bool BlinkPaused { get; set; }
 
+        /// <summary>단서 칸을 키로 다루는 중이라 시선을 움직이지 않는지</summary>
+        public bool PanelBrowsing { get; set; }
+
         /// <summary>상담을 처음부터 다시 시작한 횟수</summary>
         public int ResetCount { get; set; }
 
