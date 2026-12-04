@@ -58,6 +58,10 @@ flowchart TD
 - 화면이 열린 동안 이동과 깜빡임이 멈춘다.
 - 위의 기억 목록 강조(MEM-02)와 목록 줄 클릭(MEM-09)은 지금 미로 화면에서는 보이지 않는다.
 
+### 그림 외곽선 (MEM-29)
+
+UI 그림의 투명한 부분을 빼고 보이는 모양을 따라 외곽선을 켜고 끌 수 있다. 색과 굵기를 정할 수 있고, 선은 그림 칸 안에만 그려진다. 아직 붙인 화면은 없다.
+
 ### 설비 관리자 상담 (MEM-24)
 
 FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대화를 시험한다. 미로 없이 책상에 마주 앉은 화면에서 시작한다.
@@ -155,6 +159,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | MEM-09 | `MazeUI.UpdateMemoryRows`, `FragmentRecapUI` |
 | MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
 | MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
+| MEM-29 | `ImageOutline`, `Shaders/ImageOutline.shader` |
 
 ### 메모
 

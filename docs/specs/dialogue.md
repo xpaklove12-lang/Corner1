@@ -83,6 +83,7 @@ flowchart TD
 잠긴 문에 막히면 문 위에 "Space  살펴보기"가 뜨고, 누르면 문 화면(MEM-28)에 문 질문과 구슬 홈이 나온다.
 
 - 걷는 동안에는 문 질문 창이 뜨지 않는다.
+- 깜빡임, 눈 경련, 심연에 끌려가는 동안에는 안내를 숨기고 Space로 문 화면이 열리지 않는다. 끝난 뒤 시선이 문 옆이면 다시 보인다.
 
 ### 문 확대와 눈 경련 (DLG-57)
 
@@ -272,7 +273,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
-| DLG-56 | `DoorScreen.ShowHint`, `MazeUI` |
+| DLG-56 | `DoorScreen.ShowHint`, `DoorScreen.Settled`, `MazeUI` |
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
 
 </details>
