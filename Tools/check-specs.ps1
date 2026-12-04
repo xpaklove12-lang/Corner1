@@ -102,6 +102,17 @@ foreach ($name in $registered.Keys) {
             $doneIds[$id] = $true
         }
     }
+    # 없앤 기능은 "## 레거시" 절에 같은 제목 형식으로 남긴다. 그 ID를 가리키는 작업 문서는 그대로 두고, 코드 단서는 요구하지 않는다.
+    $legacy = [regex]::Match($text, '(?ms)^## 레거시[ \t]*\n(.*?)(?=^## |\z)')
+    if ($legacy.Success) {
+        foreach ($m in [regex]::Matches($legacy.Groups[1].Value, $reqPattern)) {
+            $id = "$($m.Groups[2].Value)-$($m.Groups[3].Value)"
+            if ($m.Groups[2].Value -ne $prefix) { $errors.Add("docs/specs/$name 의 $id 는 이 파일의 접두어 $prefix 와 다르다.") }
+            if ($seen.ContainsKey($id)) { $errors.Add("docs/specs/$name 에서 $id 가 기능과 레거시에 함께 나온다. 한 곳에만 둔다.") }
+            if ([int]$m.Groups[3].Value -ge $nextNumber) { $errors.Add("docs/specs/$name 의 $id 가 다음 번호보다 작지 않다. 다음 번호를 올린다.") }
+            $doneIds[$id] = $true
+        }
+    }
     if ($text -match '(?m)^\s*-\s*\*\*[A-Z]+-\d{2,3}\*\*') {
         $errors.Add("docs/specs/$name 에 옛 형식 요구사항 줄(- **ID**)이 있다. ""### 기능 이름 (ID)"" 제목으로 쓴다.")
     }
@@ -178,11 +189,11 @@ if (Test-Path $assetsDir) {
     }
 
     # 스펙 기능의 코드 단서 이름이 코드에 있는지 본다.
-    # 경로(/ 포함)는 Assets/EyeMaze/Data 아래 파일로 본다.
+    # 경로(/ 포함)는 Assets/Data 아래 파일로 본다.
     foreach ($c in ($clueNames | Where-Object { $doneIds.ContainsKey($_.Id) })) {
         $ok = $true
         if ($c.Name -match '/') {
-            $ok = Test-Path (Join-Path $root ('Assets/EyeMaze/Data/' + $c.Name))
+            $ok = Test-Path (Join-Path $root ('Assets/Data/' + $c.Name))
         } else {
             foreach ($part in $c.Name.Split('.')) {
                 if ($code -notmatch ('\b' + [regex]::Escape($part) + '\b')) { $ok = $false }

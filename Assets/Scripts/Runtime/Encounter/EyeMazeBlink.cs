@@ -1,0 +1,374 @@
+using System;
+
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 만남 화면의 눈 깜빡임과, 깜빡이는 사이 미로가 돌거나 벽이 바뀌는 연출을 맡는다.
+    /// 파편을 읽은 뒤 벽이 바뀌는 연출도 같은 벽 변화 설정으로 여기서 진행한다.
+    /// </summary>
+    public class EyeMazeBlink : MonoBehaviour
+    {
+        // 기본 후보를 F6 자물쇠 맞춤으로 지정
+        private const int DEFAULT_PRESET_INDEX = 1;
+
+        // 만남 상태. 디렉터가 Bind로 넘긴다.
+        private IGazeContext _context;
+
+        [Header("눈 깜빡임")]
+        [Tooltip("들여다보는 동안 몇 초마다 눈을 깜빡이는지 (0이면 깜빡이지 않음)")]
+        [SerializeField] private float _blinkInterval = 8f;
+        [Tooltip("깜빡임 연출 후보 목록. 쓸 후보는 아래 번호로 고른다")]
+        [SerializeField] private BlinkTurnPreset[] _blinkPresets = CreateDefaultPresets();
+        [Tooltip("시간 경과 깜빡임에 쓸 후보 번호 (0부터). 1은 F6 후보")]
+        [SerializeField] private int _blinkPresetIndex = DEFAULT_PRESET_INDEX;
+        [SerializeField] private MazeWallChangeEffect _wallChange = new MazeWallChangeEffect();
+        [SerializeField, Range(0f, 1f)] private float _blinkAmount;
+        [Tooltip("깜빡임 한 번에 미로가 도는 최소 칸 수")]
+        [SerializeField] private int _blinkTurnMinSectors = 1;
+        [Tooltip("깜빡임 한 번에 미로가 도는 최대 칸 수")]
+        [SerializeField] private int _blinkTurnMaxSectors = 2;
+        [Tooltip("처음 방향에서 벗어날 수 있는 최대 각도(도). 넘게 되면 반대로 돈다")]
+        [SerializeField] private float _blinkTurnLimitDeg = 45f;
+        [Tooltip("눈을 뜬 직후 이동 입력을 받지 않는 시간(초)")]
+        [SerializeField] private float _blinkRecoverSeconds = 0.2f;
+
+        private float _blinkPhase = -1f;
+        private float _blinkElapsed;
+        // 미로 누적 회전각과 이번 깜빡임의 회전량
+        private float _mazeTurnDeg;
+        private float _blinkTurnFrom;
+        private float _blinkTurnDelta;
+        // 화면 회전 진행 상태와 재생 중인 후보, 층 목록
+        private bool _blinkTurning;
+        private MazeLayer[] _blinkLayers = Array.Empty<MazeLayer>();
+        private BlinkTurnPreset _activePreset;
+        private float _blinkOpenFrom;
+        // 경련으로 반쯤 내려온 눈꺼풀에서 이어 감을 때의 시작 높이
+        private float _blinkCloseFrom;
+        // 눈을 뜬 직후 입력 유예 시간
+        private float _blinkRecoverT;
+        // 파편을 읽은 뒤의 벽 변화 연출 경과 시간(음수면 재생 중 아님)
+        private float _respawnEffectT = -1f;
+
+        /// <summary>눈꺼풀이 닫힌 정도 (0~1). 문을 연 뒤의 경련도 이 값을 바꾼다.</summary>
+        public float Amount { get => _blinkAmount; set => _blinkAmount = value; }
+        /// <summary>눈을 감았다 뜨는 중인지</summary>
+        public bool IsPlaying => _blinkPhase >= 0f;
+        /// <summary>눈을 뜬 직후라 아직 움직일 수 없는지</summary>
+        public bool IsRecovering => _blinkRecoverT > 0f;
+        /// <summary>파편을 읽은 뒤의 벽 변화 연출 중인지</summary>
+        public bool IsRespawnPlaying => _respawnEffectT >= 0f;
+        /// <summary>벽 변화 연출(깜빡임이나 파편을 읽은 뒤)이 재생 중인지</summary>
+        public bool IsWallChangePlaying => _wallChange.IsPlaying;
+
+        private IrisMaze Maze => _context.Maze;
+        private GazeCursor Cursor => _context.Cursor;
+
+        /// <summary>
+        /// 이 컴포넌트가 읽을 만남 상태를 정한다. 디렉터가 켜질 때 부른다.
+        /// context를 사용하며, _context를 바꾼다.
+        /// </summary>
+        public void Bind(IGazeContext context) => _context = context;
+
+        /// <summary>
+        /// 눈 깜빡임을 시작한다. 이미 깜빡이는 중이거나 후보가 없으면 시작하지 않는다. 이번 연출 후보와 미로가 돌 칸 수, 방향을 정한다.
+        /// 후보 목록, 칸 수 범위, _blinkTurnLimitDeg를 사용하며, 깜빡임 단계와 재생 후보, 이번 회전량을 바꾸고 시작했으면 true를 반환한다.
+        /// </summary>
+        public bool Begin()
+        {
+            // 칸 단위로 돌고 처음 방향에서 제한 각도를 넘으면 반대로 돈다.
+            if (_blinkPhase >= 0f || _blinkPresets.Length == 0) return false;
+            // 깜빡임이 시작되면 파편을 읽은 뒤의 벽 변화 연출을 정리한다.
+            StopRespawnEffect();
+            // 깜빡임이 끝날 때까지 시작할 때 고른 후보를 유지한다.
+            _activePreset = _blinkPresets[Mathf.Clamp(_blinkPresetIndex, 0, _blinkPresets.Length - 1)];
+            _blinkOpenFrom = Mathf.Max(0.01f, _activePreset.CloseSeconds) + Mathf.Max(0.01f, _activePreset.HoldSeconds);
+            _blinkPhase = 0f;
+            // 평소 깜빡임은 다 뜬 눈에서 감기 시작함
+            _blinkCloseFrom = 0f;
+            _blinkTurnFrom = _mazeTurnDeg;
+            float sectorDeg = Maze != null ? Maze.SectorDeg : 0f;
+            int sectors = UnityEngine.Random.Range(_blinkTurnMinSectors, _blinkTurnMaxSectors + 1);
+            float direction = UnityEngine.Random.value < 0.5f ? -1f : 1f;
+            _blinkTurnDelta = direction * sectors * sectorDeg;
+            if (Mathf.Abs(_mazeTurnDeg + _blinkTurnDelta) > _blinkTurnLimitDeg + 0.01f) _blinkTurnDelta = -_blinkTurnDelta;
+            return true;
+        }
+
+        /// <summary>
+        /// 경련이 끝난 눈을 지금 눈꺼풀 높이에서 꾹 감기 시작한다. 감긴 순간 시선의 층을 뺀 벽을 새로 만들고, 뜰 때 preset의 연출로 바뀌는 모습을 보인다. 미로는 돌지 않는다.
+        /// preset과 지금 눈꺼풀 값을 사용하며, 재생 후보, 깜빡임 단계, 감기 시작 높이, 이번 회전량을 바꾼다.
+        /// </summary>
+        public void BeginFromCurrentLid(BlinkTurnPreset preset)
+        {
+            StopRespawnEffect();
+            _activePreset = preset;
+            _blinkOpenFrom = Mathf.Max(0.01f, _activePreset.CloseSeconds) + Mathf.Max(0.01f, _activePreset.HoldSeconds);
+            _blinkPhase = 0f;
+            _blinkCloseFrom = _blinkAmount;
+            _blinkTurnFrom = _mazeTurnDeg;
+            _blinkTurnDelta = 0f;
+        }
+
+        /// <summary>
+        /// 들여다본 시간을 쌓아 _blinkInterval초마다 눈을 깜빡인다.
+        /// dt를 사용하며, _blinkElapsed와 깜빡임 단계를 바꾸고 깜빡임을 시작했으면 true를 반환한다.
+        /// </summary>
+        public bool TickInterval(float dt)
+        {
+            // 깜빡임이 끝난 뒤부터 다음 깜빡임 시간을 셈
+            if (_blinkInterval <= 0f || _blinkPhase >= 0f) return false;
+            _blinkElapsed += dt;
+            if (_blinkElapsed < _blinkInterval) return false;
+            _blinkElapsed -= _blinkInterval;
+            return Begin();
+        }
+
+        /// <summary>
+        /// 다음 깜빡임까지의 시간을 처음부터 센다.
+        /// 입력값은 없으며, _blinkElapsed를 바꾼다.
+        /// </summary>
+        public void RestartInterval()
+        {
+            _blinkElapsed = 0f;
+        }
+
+        /// <summary>
+        /// 눈을 뜬 직후의 입력 유예 시간을 dt만큼 줄인다.
+        /// dt를 사용하며, _blinkRecoverT를 바꾼다.
+        /// </summary>
+        public void TickRecover(float dt)
+        {
+            if (_blinkRecoverT > 0f) _blinkRecoverT -= dt;
+        }
+
+        /// <summary>
+        /// 눈을 뜬 직후의 입력 유예를 바로 끝낸다.
+        /// 입력값은 없으며, _blinkRecoverT를 바꾼다.
+        /// </summary>
+        public void EndRecover()
+        {
+            _blinkRecoverT = 0f;
+        }
+
+        /// <summary>
+        /// 경련에서 이어 감던 눈꺼풀 시작 높이를 지워 다음 깜빡임이 다 뜬 눈에서 감기게 한다.
+        /// 입력값은 없으며, _blinkCloseFrom을 바꾼다.
+        /// </summary>
+        public void ClearCloseFrom()
+        {
+            _blinkCloseFrom = 0f;
+        }
+
+        /// <summary>
+        /// 깜빡임과 화면 회전, 벽 변화 연출, 미로 회전각을 처음 상태로 되돌린다.
+        /// 입력값은 없으며, 깜빡임 상태, 층과 시선의 표시 각도, 미로 회전, _wallChange의 연출 상태를 바꾼다.
+        /// </summary>
+        public void ResetState()
+        {
+            _blinkAmount = 0f;
+            _blinkPhase = -1f;
+            _blinkElapsed = 0f;
+            // 진행 중인 화면 회전 각도를 바로 지움
+            ClearVisual();
+            // 진행 중인 벽 변화 연출을 바로 정리
+            _wallChange.Finish();
+            _respawnEffectT = -1f;
+            // 깜빡임으로 돌아간 미로를 원래 각도로 복원
+            SetMazeTurn(0f);
+            _blinkRecoverT = 0f;
+        }
+
+        /// <summary>
+        /// 파편을 읽은 뒤 벽을 새로 만들기 전에, 깜빡임이나 다른 벽 변화 연출과 겹치지 않으면 옛 벽을 잔상으로 남긴다.
+        /// keepLayer(벽을 그대로 둘 층)를 사용하며, _wallChange의 잔상을 바꾸고 연출을 보일지 반환한다.
+        /// </summary>
+        public bool CaptureRespawn(int keepLayer)
+        {
+            bool animate = Application.isPlaying && _blinkPhase < 0f && !_wallChange.IsPlaying;
+            if (animate) _wallChange.Capture(Maze, keepLayer);
+            return animate;
+        }
+
+        /// <summary>
+        /// 벽을 새로 만든 뒤 파편을 읽은 뒤의 벽 변화 연출을 시작한다.
+        /// 입력값은 없으며, _wallChange의 연출 상태와 _respawnEffectT를 바꾼다.
+        /// </summary>
+        public void StartRespawnEffect()
+        {
+            _wallChange.Begin();
+            _wallChange.Tick(0f);
+            _respawnEffectT = 0f;
+        }
+
+        /// <summary>
+        /// 파편을 읽은 뒤의 벽 변화 연출을 한 프레임 진행하고, 연출 시간이 지나면 정리한다.
+        /// dt와 _wallChange.Duration을 사용하며, _respawnEffectT와 파문, 잔상, 새 벽의 표시값을 바꾼다.
+        /// </summary>
+        public void TickRespawnEffect(float dt)
+        {
+            if (_respawnEffectT < 0f) return;
+            _respawnEffectT += dt;
+            if (_respawnEffectT < _wallChange.Duration) { _wallChange.Tick(_respawnEffectT); return; }
+            StopRespawnEffect();
+        }
+
+        /// <summary>
+        /// 파편을 읽은 뒤의 벽 변화 연출을 바로 정리한다. 재생 중이 아니면 아무것도 하지 않는다.
+        /// _respawnEffectT를 사용하며, _respawnEffectT와 _wallChange의 연출 상태를 바꾼다.
+        /// </summary>
+        public void StopRespawnEffect()
+        {
+            if (_respawnEffectT < 0f) return;
+            _respawnEffectT = -1f;
+            _wallChange.Finish();
+        }
+
+        /// <summary>
+        /// 깜빡임을 한 프레임 진행한다. 구간 경계에서 시간을 멈춰 눈을 뜨기 전에 화면 회전이나 벽 변화 연출이 시작되지 않게 한다.
+        /// dt와 깜빡임 시간 설정을 사용하며, _blinkPhase(경과 초), _blinkAmount, 미로 회전각, 화면 회전 각도, 벽과 벽 변화 연출을 바꾼다.
+        /// 깜빡이는 중이 아니면 아무것도 하지 않는다.
+        /// </summary>
+        public void Advance(float dt)
+        {
+            if (_blinkPhase < 0f) return;
+            // 감긴 채 머문 뒤 눈을 뜨면서 재생 중인 후보대로 화면 회전을 진행한다.
+            BlinkTurnPreset preset = _activePreset;
+            float close = Mathf.Max(0.01f, preset.CloseSeconds);
+            float open = Mathf.Max(0.01f, preset.OpenSeconds);
+            float turn = Mathf.Max(0.01f, preset.TurnSeconds);
+            float delay = preset.LayerOrder == BlinkLayerOrder.Together ? 0f : Mathf.Max(0f, preset.LayerDelaySeconds);
+            float openFrom = _blinkOpenFrom;
+            // 회전이 아닌 후보는 벽 변화 연출을 재생한다.
+            bool changesWalls = preset.ChangeKind != BlinkChangeKind.Rotate;
+
+            float prev = _blinkPhase;
+            float next = prev + dt;
+            if (prev < close) next = Mathf.Min(next, close);
+            else if (prev < openFrom) next = Mathf.Min(next, openFrom);
+            _blinkPhase = next;
+
+            if (prev < close && next >= close)
+            {
+                // 후보 종류에 따라 벽 교체 또는 회전을 확정
+                if (changesWalls) CommitWallChange();
+                else CommitRotation();
+            }
+            // 눈을 뜨기 시작한 뒤 후보의 출발 지연만큼 늦게 회전을 시작
+            float startDelay = Mathf.Max(0f, preset.TurnStartDelaySeconds);
+            if (_blinkTurning) ApplyVisual(next - openFrom - startDelay, turn, delay);
+            if (_wallChange.IsPlaying) _wallChange.Tick(next - openFrom);
+
+            // 경련으로 반쯤 내려온 눈꺼풀에서도 이어서 감기도록 시작 높이를 둠
+            if (next < close) _blinkAmount = Mathf.Lerp(_blinkCloseFrom, 1f, Mathf.SmoothStep(0f, 1f, next / close));
+            else if (next <= openFrom) _blinkAmount = 1f;
+            else _blinkAmount = 1f - Mathf.SmoothStep(0f, 1f, (next - openFrom) / open);
+
+            // 벽 변화 후보는 연출 길이가 끝날 때까지 깜빡임을 이어 간다.
+            // 회전 후보의 전체 길이에 출발 지연을 포함
+            float effectTotal = changesWalls ? _wallChange.Duration : startDelay + turn + delay * Mathf.Max(0, _blinkLayers.Length - 1);
+            if (next < openFrom + Mathf.Max(open, effectTotal)) return;
+            _blinkRecoverT = _blinkRecoverSeconds;
+            _blinkPhase = -1f;
+            _blinkAmount = 0f;
+            ClearVisual();
+            _wallChange.Finish();
+            // 문을 연 뒤의 미로 변화가 끝나면 문이 열렸다고 알리고 깜빡임 시간을 처음부터 셈
+            if (_context.DoorFx.ChangePending) _context.DoorFx.FinishChange();
+        }
+
+        /// <summary>
+        /// 눈이 완전히 감긴 순간 시선이 있는 층을 뺀 층의 벽과 문을 새로 만들고 벽 변화 연출을 준비한다.
+        /// 시선의 층과, 문을 연 뒤라면 방금 연 문의 고리와 칸을 사용하며, 미로의 벽과 _wallChange의 연출 상태를 바꾼다.
+        /// </summary>
+        private void CommitWallChange()
+        {
+            EyeMazeDoorFx door = _context.DoorFx;
+            // 문을 연 뒤 다가간 채 감긴 화면은 어두운 이 순간 원래 크기와 자리로 돌림
+            if (door.ChangePending) door.EndZoom();
+            int keepLayer = Maze.LayerOfRing(Cursor.Ring);
+            _wallChange.Capture(Maze, keepLayer);
+            // 문을 연 뒤의 미로 변화에서는 방금 연 문을 같은 자리에 둠
+            int gateRing = door.ChangePending ? door.GateRing : -1;
+            Maze.Generate(UnityEngine.Random.Range(1, 999999), keepLayer, gateRing, door.GateSector);
+            _wallChange.Begin();
+        }
+
+        /// <summary>
+        /// 눈이 완전히 감긴 순간 미로를 시선과 함께 최종 각도로 확정하고 화면 회전을 준비한다.
+        /// 이번 회전량과 미로의 층 목록을 사용하며, 미로의 회전각, _blinkLayers, _blinkTurning을 바꾼다.
+        /// </summary>
+        private void CommitRotation()
+        {
+            // 판정 각도는 눈이 감긴 순간 한 번에 확정한다.
+            SetMazeTurn(_blinkTurnFrom + _blinkTurnDelta);
+            _blinkLayers = Maze != null ? Maze.Layers : Array.Empty<MazeLayer>();
+            _blinkTurning = true;
+        }
+
+        /// <summary>
+        /// 층과 시선의 화면 표시 각도를 후보의 곡선에 맞춰 줄이고, 층이 도는 동안 벽과 문을 옅게 한다. 후보의 층 순서대로 시간차를 둔다.
+        /// elapsed(회전이 출발한 뒤 지난 초), turn(층 하나의 회전 시간), delay(층 사이 시간차)를 사용하며, 층과 시선의 BlinkVisualDeg, 벽과 문의 표시 투명도를 바꾼다.
+        /// </summary>
+        private void ApplyVisual(float elapsed, float turn, float delay)
+        {
+            int cursorLayer = Maze != null && Cursor != null ? Maze.LayerOfRing(Cursor.Ring) : -1;
+            for (int i = 0; i < _blinkLayers.Length; i++)
+            {
+                MazeLayer layer = _blinkLayers[i];
+                float timeRatio = Mathf.Clamp01((elapsed - delay * i) / turn);
+                float progress = _activePreset.Curve.Evaluate(timeRatio);
+                float side = _activePreset.AlternateLayers && layer.Index % 2 == 1 ? -1f : 1f;
+                float degrees = -_blinkTurnDelta * side * (1f - progress);
+                layer.BlinkVisualDeg = degrees;
+                // 층이 도는 동안 벽과 문이 옅어졌다가 멈추면서 선명해짐
+                layer.SetWallVisualAlpha(1f - _activePreset.WallFadeAmount * Mathf.Sin(timeRatio * Mathf.PI));
+                if (layer.Index == cursorLayer) Cursor.BlinkVisualDeg = degrees;
+            }
+        }
+
+        /// <summary>
+        /// 층과 시선의 화면 표시 각도와 벽과 문의 표시 투명도를 지우고 화면 회전을 끝낸다.
+        /// _blinkLayers를 사용하며, 층과 시선의 BlinkVisualDeg, 벽과 문의 표시 투명도, _blinkTurning을 바꾼다.
+        /// </summary>
+        private void ClearVisual()
+        {
+            _blinkTurning = false;
+            // 깜빡임이 끝나거나 초기화될 때 벽과 문의 표시 투명도를 복원
+            foreach (MazeLayer layer in _blinkLayers)
+            {
+                layer.BlinkVisualDeg = 0f;
+                layer.SetWallVisualAlpha(1f);
+            }
+            if (Cursor != null) Cursor.BlinkVisualDeg = 0f;
+        }
+
+        /// <summary>
+        /// 미로의 깜빡임 회전각을 지정한 값으로 맞춘다. 씬에 저장된 기본 각도는 그대로 두고 차이만큼만 돌린다.
+        /// degrees를 사용하며, 미로 Transform의 회전과 _mazeTurnDeg를 바꾼다.
+        /// </summary>
+        private void SetMazeTurn(float degrees)
+        {
+            if (Maze == null || Mathf.Approximately(degrees, _mazeTurnDeg)) return;
+            Maze.transform.Rotate(0f, 0f, degrees - _mazeTurnDeg, Space.Self);
+            _mazeTurnDeg = degrees;
+        }
+
+        /// <summary>
+        /// 기본 연출 후보 2종을 만든다.
+        /// 입력값은 없으며, F5와 F6 순서의 후보 배열을 반환한다.
+        /// </summary>
+        private static BlinkTurnPreset[] CreateDefaultPresets()
+        {
+            // 남긴 후보를 F5 동공 파문, F6 자물쇠 맞춤으로 구성
+            return new[]
+            {
+                new BlinkTurnPreset("F5 동공 파문", 0.4f, 0.08f, 0.55f, 1f, 0f, BlinkLayerOrder.Together, false, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), BlinkChangeKind.PupilRipple),
+                // F6 후보에 회전 출발 지연과 벽 옅어짐 값 추가
+                new BlinkTurnPreset("F6 자물쇠 맞춤", 0.4f, 0.08f, 0.55f, 1f, 0.12f, BlinkLayerOrder.OuterFirst, true, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), turnStartDelaySeconds: 0.2f, wallFadeAmount: 0.9f),
+            };
+        }
+    }
+}

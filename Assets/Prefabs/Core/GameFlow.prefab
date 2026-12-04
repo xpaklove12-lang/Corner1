@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4734874791103860634
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4996668115586142640}
+  - component: {fileID: 1652038862619061135}
+  - component: {fileID: 4754360023671880990}
+  - component: {fileID: 437160471038859455}
+  m_Layer: 0
+  m_Name: GameFlow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4996668115586142640
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4734874791103860634}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1652038862619061135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4734874791103860634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 543f9f6f131b6144bafbfa6274037d4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameFlow
+  _cam: {fileID: 0}
+  _director: {fileID: 0}
+  _eyeAnchor: {fileID: 0}
+  _deskView: {fileID: 0}
+  _transition: {fileID: 437160471038859455}
+  _startEncounterNpc: {fileID: 0}
+  _arrivesAfterMonologue: {fileID: 0}
+  _arriveDelaySeconds: 0.8
+  _mazeHandoffNpc: {fileID: 0}
+  _nextSceneEnding: truth
+  _guestLeavesAfterEnding: 0
+  _hologram: {fileID: 0}
+  _state: 0
+  _currentNpc: {fileID: 0}
+  _fieldText: 
+  _showingText: 0
+  _fieldCamSize: 4.5
+  _eyeCamSize: 4.11
+  _eyeCamOffset: {x: 0, y: 0.39}
+  _gateCloseUpSize: 2.4
+  _fieldBackground: {r: 0, g: 0, b: 0, a: 1}
+  _encounterBackground: {r: 0, g: 0, b: 0, a: 1}
+  _zoomInSize: 1.1
+  _zoomDuration: 0.7
+  _fadeSpeed: 3
+  _fade: 0
+  _fieldPortrait: {fileID: 0}
+--- !u!114 &4754360023671880990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4734874791103860634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ead5c7c57fdf0d6439ce6e74386de4e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CutsceneFastForward
+  _flow: {fileID: 1652038862619061135}
+  _monologue: {fileID: 0}
+  _key: 55
+  _padButton: 11
+  _timeScale: 4
+  _autoAdvanceInterval: 0.15
+--- !u!114 &437160471038859455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4734874791103860634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfb177352cd4d1346be3cff3b76a8d2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SceneTransition
+  _nextScene: FacilityEnd
+  _fadeSeconds: 1.5

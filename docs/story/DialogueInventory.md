@@ -1,6 +1,6 @@
 # 대사 목록
 
-> 기준: `Assets/EyeMaze/Data/`의 CSV(`Loc/UI.csv`, 인물·회차 파일 `Dialogue/*_Day1.csv` 등). CSV에 없는 대사는 `Assets/Scenes/EyeMaze.unity`의 직렬화 값.
+> 기준: `Assets/Data/`의 CSV(`Loc/UI.csv`, 인물·회차 파일 `Dialogue/*_Day1.csv` 등). CSV에 없는 대사는 `Assets/Scenes/EyeMaze.unity`의 직렬화 값.
 > 이 문서는 실제 저장된 대사와 서술을 옮긴 목록이다. 코드가 상황에 따라 조합하는 문구는 마지막 절에 규칙으로 표기한다.
 
 ## 시작 독백
@@ -178,14 +178,14 @@
 ## 코드에서 조합하는 문구
 
 - 선택 후 수치에 따라 반응 뒤에 `(신뢰가 깊어졌다.)`, `(동공이 조금 커졌다.)`, `(동공이 좁아졌다.)`가 추가될 수 있다. 선택지의 `set` 플래그로 층 문이 열리면 `(눈 속 어딘가의 문이 열렸다.)`도 붙는다.
-- 조건을 채우지 못한 선택지는 `아직 모르는 이야기다. 눈 속에서 단서를 찾아야 한다.`를 표시한다.
+- 조건을 채우지 못한 선택지는 보이지 않는다.
 - 긍정적 효과를 이미 받은 선택지를 다시 고르면 `이미 한 이야기다. {손님 이름}는 다음 말을 기다리고 있다.`를 표시한다.
 - 눈 속 탐색 중 선택지를 누르면 `들여다보는 중에는 말할 수 없다. (Space로 시선 거두기)`를 표시한다.
 
 ## 표시 및 진행 규칙
 
 - 필드 대화는 `GameFlow.ShowConversation`이 한 줄씩 표시한다. 대사 출력 중 넘기기 입력은 글자를 즉시 완성하고, 다음 입력이 다음 줄로 진행한다.
-- 상담에서는 현재 장면의 선택지만 표시한다. 필요한 파편이나 단서가 없으면 선택지 내용이 `??? (아직 모르는 이야기)`로 가려진다.
+- 상담에서는 현재 장면의 선택지만 표시한다. 필요한 파편이나 단서가 없으면 그 선택지는 목록에 나오지 않는다.
 - 긍정적 효과가 있는 같은 선택지는 한 장면에서 한 번만 효과를 낸다. `goto` 칸에 장면 id가 있는 선택지만 그 장면으로 이동하고, 비어 있으면 지금 장면에 머문다.
 - 엔딩은 선택 반응이 있으면 그 반응, 엔딩 줄 목록, `— 엔딩 제목 —` 순서로 표시한다.
 - 필드 대화, 상담 선택지와 반응, 회상, 엔딩 대사는 대화 기록(`DialogueLog`)에 쌓이고, L 키나 게임패드 Select로 여는 대화 기록 창(`DialogueLogUI`)에서 다시 볼 수 있다.
@@ -193,6 +193,6 @@
 ## 원본
 
 - `Assets/Scenes/EyeMaze.unity`
-- `Assets/EyeMaze/Scripts/Runtime/OpeningMonologue.cs`
-- `Assets/EyeMaze/Scripts/Runtime/GameFlow.cs`
-- `Assets/EyeMaze/Scripts/Runtime/EyeMazeDirector.cs`
+- `Assets/Scripts/Runtime/OpeningMonologue.cs`
+- `Assets/Scripts/Runtime/GameFlow.cs`
+- `Assets/Scripts/Runtime/EyeMazeDirector.cs`

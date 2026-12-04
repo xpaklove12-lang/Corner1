@@ -1,6 +1,6 @@
 # 눈 깜빡임과 미로 변화
 
-접두어 `BLINK` · 다음 번호 `BLINK-09`
+접두어 `BLINK` · 다음 번호 `BLINK-11`
 
 들여다보는 동안 눈이 주기적으로 깜빡이고 그때마다 미로가 바뀌어, 같은 길을 외워 가지 못하게 한다. 플레이어는 눈을 뜨는 동안 미로가 바뀌는 모습을 직접 본다.
 
@@ -29,7 +29,7 @@ flowchart TD
 들여다보는 동안 일정 시간마다 눈이 한 번 깜빡인다.
 
 - 다음 깜빡임까지의 시간은 이전 깜빡임이 끝난 뒤부터 센다.
-- 깜빡이는 동안과 끝난 직후 잠깐은 움직일 수 없고, 부담감도 차지 않는다.
+- 깜빡이는 동안과 끝난 직후 잠깐은 움직일 수 없다.
 - 어떤 연출로 깜빡일지는 후보 중에서 고르며, 기본은 F6(층 회전)이다.
 
 ### 단서를 닫을 때 (BLINK-02)
@@ -58,7 +58,6 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 깜빡일 때 위아래 눈꺼풀이 눈을 덮었다가 다시 연다.
 
 - 화면 전체를 어둡게 하지 않는다.
-- 부담감 막대만 눈꺼풀이 닫힌 만큼 함께 흐려진다.
 
 ### 눈을 뜨며 보이는 회전, F6 (BLINK-06)
 
@@ -79,7 +78,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 
 파편 글을 닫거나 회상이 끝나 벽이 바뀔 때도, 눈을 감지 않고 바로 F5 파문 연출을 보여 준다.
 
-- 연출 동안 움직일 수 없고, 부담감과 깜빡임 시간도 멈춘다.
+- 연출 동안 움직일 수 없고, 깜빡임 시간도 멈춘다.
 
 ---
 
@@ -123,17 +122,16 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 
 | 기능 | 찾을 곳 |
 |---|---|
-| BLINK-01 | `EyeMazeDirector.TickBlink`, `EyeMazeDirector.AdvanceBlink` |
-| BLINK-02 | `EyeMazeDirector.RespawnMaze` |
-| BLINK-03 | `EyeMazeDirector.CommitBlinkRotation` |
+| BLINK-01 | `EyeMazeBlink.TickInterval`, `EyeMazeBlink.Advance` |
+| BLINK-02 | `MazeExplorer.RespawnMaze` |
+| BLINK-03 | `EyeMazeBlink.CommitRotation` |
 | BLINK-04 | `EyeMazeDirector.ResetAll` |
 | BLINK-05 | `EyeVisual.Closed` |
-| BLINK-06 | `EyeMazeDirector.ApplyBlinkVisual`, `BlinkTurnPreset` |
-| BLINK-07 | `MazeWallChangeEffect`, `EyeMazeDirector.CommitBlinkWallChange` |
-| BLINK-08 | `EyeMazeDirector.TickRespawnEffect` |
+| BLINK-06 | `EyeMazeBlink.ApplyVisual`, `BlinkTurnPreset` |
+| BLINK-07 | `MazeWallChangeEffect`, `EyeMazeBlink.CommitWallChange` |
+| BLINK-08 | `EyeMazeBlink.TickRespawnEffect` |
 
 ### 메모
 
-- 깜빡임 중 부담감 정지는 `BURDEN-01`, 막대 가림은 `BURDEN-05`와 얽힌다.
 
 </details>

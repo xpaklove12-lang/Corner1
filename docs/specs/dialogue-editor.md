@@ -1,95 +1,56 @@
-# 대사 편집기
+# 대사 파일
 
-접두어 `EDITOR` · 다음 번호 `EDITOR-15`
+접두어 `EDITOR` · 다음 번호 `EDITOR-18`
 
-제작자가 한 인물·회차의 등장 대화, 상담 선택지, 결말을 CSV 하나와 두 뷰(텍스트, 노드 트리)에서 함께 편집하고 흐름을 확인한다. 엔딩 조건, 선택지 수치, 파편 문구도 같은 창에서 고친다.
+한 인물·회차의 등장 대화, 상담 선택지, 결말을 대사 CSV 하나에 적고, 게임이 그 파일로 상담과 결말을 실행한다. 대사 파일은 텍스트 편집기나 스프레드시트로 고친다.
 
 ## 흐름
 
 ```mermaid
 flowchart TD
-    A["Dialogue/인물_DayN.csv"] --> B[공통 모델 EDITOR-01]
-    B --> C[텍스트 뷰 EDITOR-02]
-    B --> D[노드 트리 EDITOR-03]
-    C -->|편집| E{검사 통과}
-    D -->|편집| E
-    E -->|예| F[CSV 저장·재임포트 EDITOR-05]
-    E -->|아니오| G[오류 표시, 마지막 정상 상태 유지]
-    F --> B
-    F --> H[게임이 같은 CSV로 상담·엔딩·필드 대사 실행 EDITOR-08]
+    A["Dialogue/인물_DayN.csv (게임 순서대로 적음 EDITOR-16)"] --> B[게임이 같은 CSV로 상담·엔딩·필드 대사 실행 EDITOR-08]
+    B --> C[선택지를 고르면 반응을 한 줄씩 EDITOR-11]
+    C --> D[결말 조건으로 결말을 정함 EDITOR-10]
 ```
 
-인물·회차마다 대사 파일 하나가 원본이다. 텍스트와 트리는 같은 내용을 두 가지로 보여 주므로, 어느 쪽에서 고쳐도 같은 검사를 거쳐 같은 파일에 저장된다. 트리의 위치나 크기 같은 화면 설정은 대사 파일에 들어가지 않는다.
+인물·회차마다 대사 파일 하나가 원본이다. Unity 에디터에는 대사 파일을 편집하거나 검사하는 메뉴와 도구가 없다(EDITOR-15).
 
 ## 기능
-
-### 대사 편집기 창 (EDITOR-01)
-
-메뉴 `EyeMaze/대사 편집기`에서 인물·회차 대사 파일 하나를 열어 등장 대화, 상담, 결말을 한곳에서 편집한다.
-
-- 파일 하나에 Talk(필드 대화), Dialogue(상담), Ending(결말)이 함께 들어 있다.
-- 공용 문구 파일(`Loc/UI.csv`)과 씬 문구 파일(`Loc/Scene.csv`)도 따로 열어, 한국어 원문을 고칠 수 있다.
-
-### 텍스트 뷰 (EDITOR-02)
-
-왼쪽 텍스트 뷰에서 대본을 글로 쓰고 고친다.
-
-- 라벨, 선택지, 대사, 명령, 오류 줄이 색으로 구분된다.
-- Tab으로 들여쓴다.
-
-### 노드 트리 (EDITOR-03)
-
-오른쪽 트리에서 등장 대화부터 상담 분기와 결말까지의 흐름을 한눈에 본다.
-
-- 이 손님의 기억 파편과, 파편이 열어 주는 선택지·결말을 선으로 잇는다.
-
-### 트리에서 편집하기 (EDITOR-04)
-
-트리에서 바로 흐름과 글을 고친다.
-
-- 선을 끌어 다음 장면을 바꾸고, 카드를 끌어 순서를 바꾼다.
-- 우클릭으로 선택지, 대사, 장면, 결말을 더하고, Delete로 지운다.
-- F2와 Enter로 이름, 대사, 화자, 파편 문구를 바로 고친다.
-
-### 저장과 오류 (EDITOR-05)
-
-올바르게 고치면 바로 저장되어 게임에 반영되고, 잘못 쓰면 오류 줄과 이유를 보여 주고 저장하지 않는다.
-
-### 실행 취소 (EDITOR-06)
-
-Ctrl+Z, Ctrl+Y로 편집을 되돌리고 다시 한다.
-
-### 화면 조절 (EDITOR-07)
-
-Ctrl+휠로 트리를 확대·축소하고, 두 뷰의 너비와 상자 크기를 끌어 바꾼다. 다시 열어도 그대로다.
 
 ### 게임 연결 (EDITOR-08)
 
 씬의 손님과 필드 인물은 연결된 대사 파일로 상담, 결말, 필드 대화를 실행한다.
 
-### 선택지 수치 (EDITOR-09)
-
-선택지마다 신뢰와 동공이 얼마나 바뀌는지 트리에 보이고, 눌러서 고친다.
-
 ### 결말 조건 (EDITOR-10)
 
-각 결말에 들어가는 조건을 트리의 선에 보이고 거기서 고친다. 게임은 이 조건으로 결말을 정한다.
+게임은 대사 파일에 적힌 조건으로 결말을 정한다.
 
-- truth: 신뢰가 충분하고 열쇠 파편을 주웠을 때. half: 그렇지 않을 때.
-- leave: 신뢰가 너무 낮거나 부담감이 가득 찼을 때.
+- truth: 심연 핵심에 닿으면 언제나 이 결말이다.
 - 선택지로 바로 가는 결말은 그 선택지를 고를 수 있는 조건과, 고른 뒤 결말로 갈 조건을 따로 둔다.
 
 ### 여러 줄 결과 (EDITOR-11)
 
 선택지를 고른 뒤의 반응을 여러 줄로 쓸 수 있고, 게임에서는 한 줄씩 넘기며 보여 준다.
 
-### 기억 파편 추가 (EDITOR-12)
+### 게임 순서대로 읽히는 대사 파일 (EDITOR-16)
 
-트리 빈 곳을 우클릭해 층을 고르면, 플래그와 씬의 파편 오브젝트를 함께 만든다.
+대사 파일은 위에서 아래로 읽으면 게임에서 나오는 순서가 되도록 적는다. 첫 칸이 줄의 종류를 말한다.
 
-### 모르는 칸 보존 (EDITOR-13)
+- `line`: 정해진 순간에 한 번 나오는 글(기상 독백 `@wake`, 호출 서술 `@call`, 인사 `@greet`, 기다릴 때 `@idle`, 미로 첫 문구 `@intro`, 미로 첫마디 `@gaze`, 심연 `@abyss`).
+- `scene`: 대화 장면의 시작과 그 장면의 상황 글. `choice`: 바로 위 장면의 선택지. `reply`: 바로 위 선택지의 반응 한 줄.
+- `ending`: 상담 결말. `talk`: 필드 대사.
+- 반응은 한 줄에 하나씩 적고, 칸 안에 줄바꿈 표기를 쓰지 않는다. 파일마다 쓰지 않는 칸은 두지 않는다.
 
-저장할 때 편집기가 모르는 칸(공용 문구의 언어 칸, 대사 파일의 추가 칸)을 지우지 않고 그대로 둔다.
+### 씬 대사를 대사 파일에서 읽기 (EDITOR-17)
+
+기상 독백은 씬에 대사 파일이 연결돼 있으면 그 파일의 `@wake` 줄을 쓴다. 호출 단말은 FIELD-09로 지워져 `@call` 줄은 지금 쓰는 곳이 없다. FacilityCall은 `Facility_Call.csv`에서 읽는다. 홀로그램의 관리자 이름 같은 화면 글은 씬에 둔다.
+
+### 에디터 도구 없음 (EDITOR-15)
+
+Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 데이터 검사, 새 대화 CSV 만들기, 플래그 관리자, 번역 도구, 씬 만들기 도구를 두지 않는다.
+
+- 대사 파일, `Flags.csv`, 번역 파일은 텍스트 편집기나 스프레드시트로 직접 고친다.
+- 파일을 저장해도 에디터가 따로 검사하지 않는다. 잘못된 줄은 게임을 실행할 때 Console에 나온다.
 
 ---
 
@@ -100,35 +61,24 @@ Ctrl+휠로 트리를 확대·축소하고, 두 뷰의 너비와 상자 크기�
 
 ### 주의
 
-- `EDITOR-01` `id`는 같은 section·actor 안에서만 고유하다. `goto`는 같은 상담 actor의 Dialogue에서, `ending`은 Ending에서 찾는다. 저장은 알려진 열과 `memo`를 지키고, 주석이나 원래 서식은 지키지 않는다.
-- `EDITOR-03` Dialogue의 첫 노드가 상담 시작 노드다. 순서를 바꾸면 CSV 순서도 바뀐다. Talk에서 상담으로 가는 선은 안내선일 뿐 CSV에 `goto`를 만들지 않는다. `again`, `@intro`, `@idle`, `@abyss`는 보조 카드다.
-- `EDITOR-04` 연결선 끝을 노드에 놓으면 그 선택지의 `ending`을 지운다. 다른 section이나 actor로 잇거나 옮기는 것은 거절한다. 자동 뒤로가기는 CSV 행이 아니라 연결 대상이 아니다.
-- `EDITOR-04` 예약 ID(`enter`, `reveal`, `rest`, `truth`, `half`, `leave`, `@`로 시작)와 `Loc/UI.csv` key는 이름을 바꾸거나 지울 수 없다. 중복, 빈 값, 공백·쉼표·따옴표가 든 ID는 확정하지 않는다.
-- `EDITOR-04` 그룹을 지우면 그 그룹을 가리키던 `goto`와 `ending`을 비운다. 파편 카드와 판정 카드는 지우지 않는다.
-- `EDITOR-05` 오류만 저장을 막고 경고(켜는 곳 없는 `need` 등)는 저장한다. 텍스트는 입력이 잠깐 멈추면 검사한다. 초안에 오류가 있거나 검사 대기 중이면 트리 편집, 우클릭 추가, F2, Enter 편집을 막는다. 저장은 UTF-8 BOM, CRLF이고 내용이 같으면 다시 쓰지 않는다.
-- `EDITOR-05` Dialogue 노드의 선택지는 최대 3개다. `goto`와 `ending`을 함께 쓰거나, 없는 대상을 가리키거나, 필수 ID가 비거나 겹치면 오류다.
-- `EDITOR-06` Ctrl+Z는 검사 전이나 오류 초안을 먼저 마지막 정상 글로 되돌린다. 취소 뒤 새로 편집하면 다시 실행 기록이 지워진다. 파일을 바꾸면 기록이 새로 시작한다.
-- `EDITOR-09` 트리의 부담 기준은 백분율, 동공은 `%p`로 보이지만 CSV에는 0~1 실수로 저장한다.
-- `EDITOR-10` `truth`는 `trust >= truth_trust`이고 `key_flag` 파편을 주웠을 때, `half`는 그 반대다. `leave`는 선택 뒤 `trust <= leave_trust` 또는 들여다보는 동안 `burden >= burden_limit`이다. 선택지의 직접 엔딩은 낮은 신뢰 판정보다 먼저 실행된다.
-- `EDITOR-10` `truth_trust`, `leave_trust`는 정수, `burden_limit`은 0 초과 1 이하 실수다. `key_flag`는 그 손님 파편의 Flag ID이거나 비어야 하고, 아니면 저장 오류다.
-- `EDITOR-10` 새 조건 변수 ID는 영문 소문자, 숫자, `_`만 쓴다.
-- `EDITOR-10` 조건 속 수치를 바로 고칠 수 있는 것은 `trust`, `dilation`과 숫자의 비교 하나인 계산 플래그다. 맞는 플래그가 없으면 `trust_3`, `trust_le_m2`, `dilation_0_5` 같은 ID로 `Flags.csv`에 더한다.
-- `EDITOR-10` `ending`이 없는 선택지에 `ending_need`를 쓰면 오류다. 판정은 그 선택지의 수치와 `set`을 반영한 뒤 한다.
-- `EDITOR-11` `response` 안의 빈 결과 줄은 저장 오류다. 마지막 결과 줄을 지우면 `response`를 비운다.
+- `EDITOR-10` `truth`는 게임이 직접 부르는 결말이라 회차 파일에 꼭 둔다.
+- `EDITOR-10` 조건 수치에 쓰는 계산 플래그는 `dilation_0_5`, `dilation_le_0_2` 같은 ID로 `Flags.csv`에 둔다.
+- `EDITOR-10` `ending`이 없는 선택지에 `ending_need`를 쓰지 않는다. 판정은 그 선택지의 수치와 `set`을 반영한 뒤 한다.
+- `EDITOR-11` 빈 `reply` 줄을 두지 않는다.
+- `EDITOR-16` `reply`는 바로 위 `choice`에, `choice`는 바로 위 `scene`에 붙는다. 사이에 다른 종류의 줄이 끼면 끊긴다.
+- `EDITOR-16` 옛 형식(`dialogue` 줄, `response` 칸, `ending` 줄의 `@` 문구)은 읽지 않고 오류로 알린다.
+- `EDITOR-17` 대사 파일이 연결된 컴포넌트는 인스펙터의 독백 줄과 호출 서술을 쓰지 않는다. FacilityCall 씬에서는 둘 다 비워 두었다.
 - `EDITOR-11` 결과 줄을 넘기는 동안 선택지 버튼을 숨기고 들여다보기와 숫자 선택을 받지 않는다. 수치 안내 문구는 마지막 줄 뒤에 붙인다.
-- `EDITOR-12` 씬에 그 손님이나 파편 묶음이 없거나 Play 중이면 메뉴를 끈다. 새 Flag ID는 `<인물>_fragment_N`이고, 같은 묶음의 기존 파편을 복제한다. 씬은 변경 표시만 하고 저장하지 않는다. 씬 추가는 Unity Undo, `Flags.csv` 변경은 창 Undo다.
 
 ### 하지 않는 것
 
-- SUDS 런타임이나 임포터를 들이지 않고 `.sud`를 두 번째 원본으로 저장하지 않는다. SUDS 표기만 참고한다.
-- Graph Toolkit, UI Toolkit을 쓰지 않는다. 에디터 창은 IMGUI다(uGUI 규칙의 허용된 예외).
-- 노드 화면 좌표를 CSV에 저장하지 않는다. 분할 너비와 노드 크기는 `EditorPrefs`에 둔다.
-- 날짜에 따른 회차 전환은 하지 않는다. Day2 이후 파일도 같은 형식으로 편집만 할 수 있다.
+- Unity 에디터 메뉴나 편집 창으로 대사 파일을 고치지 않는다(EDITOR-15).
+- 날짜에 따른 회차 전환은 하지 않는다. Day2 이후 파일도 같은 형식으로 둔다.
 
 ### 구성
 
-- 에디터 전용 창이라 씬이나 프리팹 오브젝트를 만들지 않는다. 예외는 `EDITOR-12`의 파편 추가다.
-- 씬의 `ClientCase._dialogueCsv`가 회차 CSV를 가리키고, 그 손님의 `FieldNPC._talkCsv`가 같은 파일을, `_dialogueActorId`로 자기 Talk 행을 고른다.
+- 씬의 `ClientCase._dialogueCsv`가 회차 CSV를 가리키고, 그 손님의 `Client._talkCsv`가 같은 파일을, `_dialogueActorId`로 자기 Talk 행을 고른다.
+- `OpeningMonologue._dialogueCsv`가 같은 씬의 대사 파일을 가리키면 `@wake` 줄을 쓴다.
 
 ### 코드 단서
 
@@ -136,25 +86,15 @@ Ctrl+휠로 트리를 확대·축소하고, 두 뷰의 너비와 상자 크기�
 
 | 기능 | 찾을 곳 |
 |---|---|
-| EDITOR-01 | `DialogueEditorWindow`, `DialogueEditorFormat.ReadCsv` |
-| EDITOR-02 | `DialogueEditorFormat.ParseText`, `DialogueEditorWindow.Highlight` |
-| EDITOR-03 | `DialogueEditorGraph.LayoutDay` |
-| EDITOR-04 | `DialogueEditorGraph.HandleEditInput`, `DialogueEditorGraph.HandleContextMenu` |
-| EDITOR-05 | `DialogueEditorFormat.Validate`, `DialogueEditorWindow.ApplyDraft` |
-| EDITOR-06 | `DialogueEditorWindow.UndoEdit` |
-| EDITOR-07 | `DialogueEditorGraph.HandleZoom`, `DialogueEditorWindow.HandleSplit` |
-| EDITOR-08 | `ClientCase.DialogueCsv`, `FieldNPC.Talk` |
-| EDITOR-09 | `DialogueEditorGraph.ScoreText` |
-| EDITOR-10 | `DialogueEditorGraph.BuildSegments`, `EyeMazeDirector.TouchCore` |
-| EDITOR-11 | `DialogueEditorGraph.BuildResponseMenu`, `EyeMazeDirector.NextResponseLine` |
-| EDITOR-12 | `DialogueEditorWindow.CreateFragment` |
-| EDITOR-13 | `DialogueEditorFormat.CarryHiddenColumns` |
+| EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
+| EDITOR-10 | `AbyssEnding.TouchCore`, `EndingScript` |
+| EDITOR-11 | `DialogueRunner.NextResponseLine` |
+| EDITOR-15 | `SceneTexts` |
+| EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
+| EDITOR-17 | `OpeningMonologue.UseDialogueLines` |
 
 ### 메모
 
-- `EDITOR-13` 보이지 않는 칸은 그룹 안 줄 순서로 짝을 맞춘다. 텍스트 뷰에서 중간에 줄을 넣거나 순서를 바꾸면 값이 한 줄씩 어긋날 수 있다. `EDITOR-14`가 들어오면 번역 번호로 짝을 맞춘다.
-
-- EDITOR-10, EDITOR-11, 38은 편집기가 아니라 게임 실행 동작이다.
-- `half`는 열 없이 `truth`의 반대로 계산한다.
+- 대사 편집기 창, 텍스트 뷰, 노드 트리, 트리 편집, 저장과 오류, 실행 취소, 화면 조절, 선택지 수치, 기억 파편 추가, 모르는 칸 보존(EDITOR-01~07, 09, 12, 13)은 EDITOR-15에서 도구와 함께 지웠다. 지운 번호는 다시 쓰지 않는다.
 
 </details>
