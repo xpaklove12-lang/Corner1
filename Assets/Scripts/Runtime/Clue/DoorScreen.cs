@@ -1,8 +1,10 @@
-using TMPro;
+using System.Text.RegularExpressions;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+
+using TMPro;
 
 namespace EyeMaze
 {
@@ -13,6 +15,9 @@ namespace EyeMaze
     public class DoorScreen : MonoBehaviour
     {
         private enum View { Closed, Door, Browse }
+
+        // 한글이 든 띄어쓰기 단위 낱말
+        private const string HANGUL_WORD = @"[^\s<>]*[가-힣][^\s<>]*";
 
         [Header("연결")]
         [SerializeField] private EyeMazeDirector _director;
@@ -39,6 +44,8 @@ namespace EyeMaze
         [SerializeField] private int _pickingOrder = 19;
         [SerializeField] private RectTransform[] _slots = new RectTransform[0];
         [SerializeField] private KeyGraphic[] _orbs = new KeyGraphic[0];
+        [Tooltip("구슬과 같은 순서의 외곽선. 고른 구슬의 것만 켠다")]
+        [SerializeField] private Outline[] _outlines = new Outline[0];
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _description;
         [SerializeField] private TMP_Text _keys;
@@ -199,6 +206,7 @@ namespace EyeMaze
                 if (i != _index || picked) color.a *= _otherAlpha;
                 if (orb.color != color) orb.color = color;
                 orb.rectTransform.localScale = Vector3.one * (i == _index ? _selectedScale : 1f);
+                _outlines[i].enabled = i == _index;
             }
 
             bool selecting = _combiner.IsSelecting;
@@ -212,9 +220,15 @@ namespace EyeMaze
             string selected = Flag(_index);
             MemoryFragment f = inventory.ClueFragment(selected);
             SetText(_name, inventory.ClueTitle(selected));
-            SetText(_description, f != null ? f.Text : inventory.ClueText(selected));
+            SetText(_description, KeepWords(f != null ? f.Text : inventory.ClueText(selected)));
             SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : _view == View.Door ? "ui.door_keys" : "ui.door_keys_browse"));
         }
+
+        /// <summary>
+        /// 줄이 낱말 중간에서 바뀌지 않도록 한글 낱말을 줄바꿈 금지 태그로 감싼다.
+        /// text를 사용하며, 감싼 글을 반환한다.
+        /// </summary>
+        private static string KeepWords(string text) => string.IsNullOrEmpty(text) ? text : Regex.Replace(text, HANGUL_WORD, "<nobr>$0</nobr>");
 
         /// <summary>
         /// 합치기 연출을 시작할 때 구슬 줄과 글을 숨기고 돌아올 문을 기억한다.
