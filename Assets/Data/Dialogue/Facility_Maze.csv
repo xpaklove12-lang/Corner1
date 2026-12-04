@@ -1,29 +1,29 @@
 ﻿section,id,text,goto,need,set,dilation,trigger,situation,after,memo
 line,@idle,나디아는 여전히 미소를 띤 채 무릎 위 손톱 밑을 습관처럼 문지르고 있다.,,,,,,,,
 line,@intro,일렁이는 눈동자 너머로 시야가 깊게 가라앉는다. 그녀가 숨겨 둔 기억의 틈으로 발을 디딘다.,,,,,,,,
-scene,combine_elsewhere,"늦게 닿은 격벽 앞, 반대편 구역을 가리키는 위치 기록. 폭발이 일어났을 때 그녀는 어디에 있었을까?",,,,,combine:fac_bulged_bulkhead+fac_location_log,,,
-choice,combine_elsewhere,다른 구역에 있었다.,,,fac_key_elsewhere,0,,,,맞는 답 (조합한 구슬을 만든다)
-reply,,D-4가 터졌을 때 그녀는 우주선의 반대편에 있었다. 그녀가 닿았을 땐 모든 게 끝난 뒤였다.,,,,,,,,
-choice,combine_elsewhere,D-4에서 수리하다 폭발에 휘말렸다.,,,,0,,,,틀린 답 (그녀가 미로 전에 한 말)
-reply,,아니다. 그 시각 그녀의 위치 기록은 반대편 구역을 가리킨다. 폭발 한가운데 있던 사람은 늦게 도착하지 않는다.,,,,,,,,
-choice,combine_elsewhere,폭발을 막으려고 D-4에 뛰어들었다.,,,,0,,,,틀린 답
-reply,,아니다. 그녀가 닿았을 때 격벽은 이미 휘어 있었다. 막을 수 있는 것은 남아 있지 않았다.,,,,,,,,
+scene,combine_elsewhere,"화재경보가 났을 때 보이는 구역번호 A-1, 경보등이 꺼진 뒤의 그을린 D-4. 이 기억들이 의미하는 것은?",,,,,combine:fac_bulged_bulkhead+fac_location_log,,,
+choice,combine_elsewhere,"그녀는 사고가 있었을 때, 다른 구역에 있었다.",,,fac_key_elsewhere,0,,,,맞는 답 (조합한 구슬을 만든다)
+reply,,"D-4 구역에서 사고가 생겼을 때, 그녀는 우주선의 반대편에 있었다. 그녀가 닿았을 땐 모든 게 끝난 뒤였다.",,,,,,,,
+choice,combine_elsewhere,그녀는 D-4에서 설비를 수리하다 폭발에 휘말렸다.,,,,0,,,,틀린 답 (그녀가 미로 전에 한 말)
+reply,,아니다. D-4 경보가 울렸을 때 그녀는 A-1 구역에 있었다. 폭발 한가운데 있던 사람은 늦게 도착하지 않는다.,,,,,,,,
+choice,combine_elsewhere,그녀는 불길을 막기위해 사고 현장에 뛰어들었다.,,,,0,,,,틀린 답
+reply,,아니다. 그녀가 닿았을 때 경보등은 이미 꺼지고 연기만 남아 있었다. 막을 수 있는 것은 남아 있지 않았다.,,,,,,,,
 scene,gate1_talk,나디아가 웃는 얼굴로 손톱 밑을 문지른다.,,,,,gate:fac_gate_1,,,1층 문을 구슬로 열 때 주인공이 넌지시 떠보는 말과 대답
 choice,gate1_talk,D-4 구역은 지금 들어가 볼 수 있나요?,,fac_key_elsewhere,fac_gate_1,,,,,
-reply,,"""D-4요? 그쪽은 휴면 구역과 맞닿아 있어서 출입을 권장하지는 않아요.""",,,,,,,,
+reply,,"""그곳이요? 지금은 출입을 권장하지는 않아요.""",,,,,,,,
 reply,,"""괜히 기기가 오작동해 수면 캡슐이라도 열리면 곤란하니까요.""",,,,,,,,
 reply,,"웃음은 그대로인데, 손가락 끝이 바르르 떨린다.",,,,,,,,
 scene,gate1_question,"그 사고가 났을 때, 그녀는 정말 현장에 있었을까?",,,,,gate_question:fac_gate_1,,,1층 문이 막혔을 때
-scene,combine_sleepers,"자원만 잃었다는 기록, 그을린 채 비어 버린 캡슐들. 그 날의 사고는 무엇을 앗아갔을까?",,,,,combine:fac_accident_record+fac_burnt_capsules,,,
+scene,combine_sleepers,"자원만 잃었다는 기록, 그을린 채 비어 버린 캡슐들. 그 날의 사고의",,,,,combine:fac_accident_record+fac_burnt_capsules,,,
 choice,combine_sleepers,기록대로 자원 창고만 날아갔다.,,,,0,,,,틀린 답 (기록에 적힌 말)
 reply,,아니다. 창고만 날아갔다면 캡슐 칸이 이렇게 검게 그을려 있을 리 없다.,,,,,,,,
 choice,combine_sleepers,"폭발이 캡슐 칸까지 휩쓸어, 잠든 사람들까지 휘말렸다.",,,fac_key_sleepers,0,,,,맞는 답 (조합한 구슬을 만든다)
-reply,,"폭발은 자원 창고에서 멈추지 않았다. 불길이 바로 옆 캡슐 칸까지 번졌고, 잠들어 있던 사람들은 닫힌 캡슐 안에 갇힌 채 불길에 휩싸였다.",,,,,,,,
+reply,,"폭발은 자원 창고에서 멈추지 않았다. 불길이 바로 옆 휴면 구역까지 번졌고, 휴면 구역에 잠들어 있던 사람들은 닫힌 캡슐 안에 갇힌 채 불길에 휩싸였다.",,,,,,,,
 choice,combine_sleepers,잠든 사람들은 캡슐을 열고 빠져나갔다.,,,,0,,,,틀린 답
 reply,,아니다. 뚜껑 안쪽에는 열려고 한 흔적조차 없다. 그들은 깨어나지도 못한 채 갇혀 있었다.,,,,,,,,
-scene,combine_lost_people,"캡슐 칸까지 번진 불길, 종이가 찢어질 만큼 세게 그어 놓은 이름들. 그녀는 그 이름들을 어떻게 여기고 있을까?",,,,,combine:fac_key_sleepers+fac_struck_list,,,
+scene,combine_lost_people,"휴면구역까지 번진 불길, 종이가 찢어질 만큼 세게 그어 놓은 이름들. 그녀는 그 이름들을 어떻게 여기고 있을까?",,,,,combine:fac_key_sleepers+fac_struck_list,,,
 choice,combine_lost_people,자기가 자리를 비운 사이에 잃은 사람들.,,,fac_key_lost_people,0,,,,맞는 답 (조합한 구슬을 만든다)
-reply,,그녀는 그 이름들을 사고의 희생자로 적지 않는다. 자기가 자리를 비운 사이에 잃은 사람들로 적는다.,,,,,,,,
+reply,,,,,,,,,,
 choice,combine_lost_people,모르는 사람들이라 상관없다.,,,,0,,,,틀린 답
 reply,,아니다. 상관없는 이름이라면 종이가 찢어질 만큼 세게 긋지 않는다.,,,,,,,,
 choice,combine_lost_people,기록을 정리하는 일일 뿐이다.,,,,0,,,,틀린 답
@@ -41,12 +41,12 @@ reply,,"아니다. 아픔을 느끼게 되었다면 ""통각: 해당 없음""에
 choice,secret_question,"폭발 때 입은 상처가 아직 낫지 않아, 밤마다 몰래 혼자 고치고 있다.",,fac_soot,,0,,,,빨간 문 틀린 답. 그을음 구슬이 있어야 보인다
 reply,,"아니다. 오래된 상처라면 그을음이 새로 생기지 않는다. 소매 안쪽에는 오래된 그을음 위로 새 그을음이 겹쳐 있다.",,,,,,,,
 line,@abyss,차갑게 닫혀 있던 마지막 문 너머로 타는 듯한 열기가 밀려온다.,,,,,,,,
-line,@abyss,가장 깊은 어둠 속에서 하얀 불꽃이 일렁이고 있다.,,,,,,,,
+line,@abyss,가장 깊은 어둠 속에서 푸른 불꽃이 일렁이고 있다.,,,,,,,,
 ending,truth,그 불꽃 앞에 아무도 보지 않는 그녀의 진심이 놓여 있다.,,,,,,나디아의 마음이 들린다.,,
 ending,truth,용접 토치의 불꽃이 푸르게 타오른다. 불꽃이 그녀의 팔 쪽으로 기운다.,,,,,,,,
-ending,truth,"아무리  불꽃에 팔을 갖다대도 그 몸은 아무것도 느끼지 못한다.",,,,,,,,
+ending,truth,아무리 불꽃에 팔을 갖다대도 그 몸은 아무것도 느끼지 못한다.,,,,,,,,
 ending,truth,그녀가 분노한 대상은 처음부터 한 사람뿐이었다.,,,,,,,,
-ending,truth,그 설비를 책임지던 자기 자신.
+ending,truth,그 설비를 책임지던 자기 자신.,,,,,,,,
 ending,truth,모든 게 끝난 뒤에야 도착한 자기 자신.,,,,,,,,
-ending,truth,그녀는 멀쩡한 팔을 불에 담그며 그 분노를 스스로에게 쏟아내고 있었다.
+ending,truth,그녀는 멀쩡한 팔을 불에 담그며 그 분노를 스스로에게 쏟아내고 있었다.,,,,,,,,
 ,,

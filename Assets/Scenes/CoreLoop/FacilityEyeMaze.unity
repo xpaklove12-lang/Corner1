@@ -673,7 +673,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uC704\uCE58 \uAE30\uB85D"
+  _title: "\uACBD\uBCF4 \uC544\uB798\uC758 \uAD6C\uC5ED \uBC88\uD638"
   _text: scene.memoryfragment.text.1
   _ring: 1
   _sector: 3
@@ -5606,7 +5606,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBC14\uAE65\uC73C\uB85C \uD71C \uACA9\uBCBD"
+  _title: "\uADF8\uC744\uB9B0 D-4"
   _text: scene.memoryfragment.text.11
   _ring: 1
   _sector: 10
