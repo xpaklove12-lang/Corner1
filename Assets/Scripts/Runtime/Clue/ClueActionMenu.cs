@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -117,6 +119,9 @@ namespace EyeMaze
             Use();
         }
 
+        /// <summary>끼운 구슬이 틀렸을 때 알린다</summary>
+        public event Action WrongKey;
+
         /// <summary>
         /// 버튼 칸을 열지 않고 단서로 조합을 시작한다.
         /// flag와 row를 사용하며, Combine이 바꾸는 상태를 바꾼다.
@@ -157,7 +162,9 @@ namespace EyeMaze
                     _director.Messages.Show(Strings.Get("msg.key_no_lock"));
                     break;
                 case KeyGate.UseResult.Wrong:
-                    _lockAnimator.Play(flag, color, from, false, null);
+                    // 문 화면처럼 따로 알리는 곳이 있으면 자물쇠 연출 대신 맡긴다.
+                    if (WrongKey != null) WrongKey.Invoke();
+                    else _lockAnimator.Play(flag, color, from, false, null);
                     break;
                 // 눈을 깜빡이거나 미로가 바뀌는 중에는 열쇠를 쓰지 않고 알림
                 case KeyGate.UseResult.Busy:

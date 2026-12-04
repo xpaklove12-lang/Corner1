@@ -29,6 +29,8 @@ namespace EyeMaze
         [Header("자리")]
         [Tooltip("화면 가운데에서 구슬들이 도는 중심까지의 거리(캔버스 단위)")]
         [SerializeField] private Vector2 _centerOffset = new Vector2(0f, 60f);
+        [Tooltip("두 번째 단서를 고르는 동안 든 구슬을 도는 중심보다 올리는 높이(캔버스 단위)")]
+        [SerializeField] private float _selectLift;
         [Tooltip("두 구슬이 도는 반지름(캔버스 단위)")]
         [SerializeField] private float _orbitRadius = 130f;
         [Tooltip("단서 칸에서 날아올 때의 처음 크기 배율")]
@@ -145,7 +147,7 @@ namespace EyeMaze
             _keyB.gameObject.SetActive(false);
             SetupKey(_keyA, flag, from);
             _phase = Phase.Select;
-            StartCoroutine(Fly(_keyA, CenterWorld(Vector2.zero), 0f));
+            StartCoroutine(Fly(_keyA, CenterWorld(Vector2.up * _selectLift), 0f));
         }
 
         /// <summary>

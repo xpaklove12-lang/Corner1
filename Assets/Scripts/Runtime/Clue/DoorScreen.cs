@@ -45,10 +45,18 @@ namespace EyeMaze
         [SerializeField] private RectTransform[] _slots = new RectTransform[0];
         [SerializeField] private KeyGraphic[] _orbs = new KeyGraphic[0];
         [Tooltip("구슬과 같은 순서의 외곽선. 고른 구슬의 것만 켠다")]
-        [SerializeField] private Outline[] _outlines = new Outline[0];
+        [SerializeField] private OrbOutline[] _outlines = new OrbOutline[0];
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _description;
         [SerializeField] private TMP_Text _keys;
+
+        [Header("안 될 때")]
+        [Tooltip("합쳐야 하거나 틀린 까닭을 보이는 글")]
+        [SerializeField] private TMP_Text _notice;
+        [Tooltip("합칠 수 없는 구슬이 흔들리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _shakeSeconds = 0.35f;
+        [Tooltip("흔들리는 최대 거리(캔버스 단위)")]
+        [SerializeField, Min(0f)] private float _shakeDistance = 10f;
 
         [Header("고른 구슬")]
         [SerializeField, Min(1f)] private float _selectedScale = 1.5f;
@@ -63,6 +71,10 @@ namespace EyeMaze
         private MazeGate _stageGate;
         private int _stageResetCount;
         private MazeGate _openGate;
+        // 틀렸다고 알린 구슬, 흔들 구슬 자리와 남은 시간
+        private string _wrongFlag;
+        private int _shakeIndex;
+        private float _shakeT;
 
         /// <summary>문 화면이나 파편 보기 화면이 열려 있는지</summary>
         public bool IsOpen => _view != View.Closed;
@@ -70,7 +82,13 @@ namespace EyeMaze
         /// <summary>문 화면이 열려 있어 문 질문을 보여야 하는지</summary>
         public bool IsDoorOpen => _view == View.Door && !_staging && !_combiner.IsSelecting;
 
-        void OnDisable() => SetView(View.Closed);
+        void OnEnable() => _clueActions.WrongKey += OnWrongKey;
+
+        void OnDisable()
+        {
+            _clueActions.WrongKey -= OnWrongKey;
+            SetView(View.Closed);
+        }
 
         void Update()
         {
@@ -162,13 +180,16 @@ namespace EyeMaze
             if (count == 0) return;
             // 대화 칸 글이 떠 있으면 Space는 글 넘기기에만 쓴다.
             bool space = kb.spaceKey.wasPressedThisFrame && !messageHeld;
-            if (selecting && (space || kb.eKey.wasPressedThisFrame))
+            bool whole = !_director.Inventory.NeedsCombining(Flag(_index));
+            // 온전한 구슬은 합치지 않고 흔들어 알린다.
+            if (whole && (kb.eKey.wasPressedThisFrame || (selecting && space))) Shake(_index);
+            else if (selecting && (space || kb.eKey.wasPressedThisFrame))
             {
                 _combiner.PickSecond(Flag(_index), _orbs[_index].rectTransform);
                 if (!_combiner.IsSelecting) BeginStage();
             }
             else if (kb.eKey.wasPressedThisFrame) _clueActions.CombineClue(Flag(_index), _slots[_index]);
-            else if (space && _view == View.Door) _clueActions.UseClue(Flag(_index), _slots[_index]);
+            else if (space && whole && _view == View.Door) _clueActions.UseClue(Flag(_index), _slots[_index]);
         }
 
         /// <summary>
@@ -185,6 +206,8 @@ namespace EyeMaze
             if (_view == view) return;
             if (_view == View.Closed) _index = Mathf.Max(0, ShownCount() - 1);
             _view = view;
+            _wrongFlag = null;
+            _shakeT = 0f;
             bool open = view != View.Closed;
             if (_root != null) _root.SetActive(open);
             _director.SetPanelBrowsing(open);
@@ -200,6 +223,7 @@ namespace EyeMaze
             ClueInventory inventory = _director.Inventory;
             int count = ShownCount();
             _index = Mathf.Clamp(_index, 0, Mathf.Max(0, count - 1));
+            _shakeT = Mathf.Max(0f, _shakeT - Time.unscaledDeltaTime);
             for (int i = 0; i < _slots.Length; i++)
             {
                 bool show = i < count;
@@ -216,6 +240,8 @@ namespace EyeMaze
                 if (orb.color != color) orb.color = color;
                 orb.rectTransform.localScale = Vector3.one * (i == _index ? _selectedScale : 1f);
                 _outlines[i].enabled = i == _index;
+                float shake = i == _shakeIndex ? _shakeT / _shakeSeconds : 0f;
+                orb.rectTransform.anchoredPosition = new Vector2(Mathf.Sin(shake * Mathf.PI * 8f) * _shakeDistance * shake, 0f);
             }
 
             bool selecting = _combiner.IsSelecting;
@@ -223,6 +249,7 @@ namespace EyeMaze
             {
                 SetText(_name, Strings.Get("ui.fragments_none"));
                 SetText(_description, "");
+                SetText(_notice, "");
                 SetText(_keys, Strings.Get("ui.door_keys_empty"));
                 return;
             }
@@ -230,7 +257,33 @@ namespace EyeMaze
             MemoryFragment f = inventory.ClueFragment(selected);
             SetText(_name, inventory.ClueTitle(selected));
             SetText(_description, KeepWords(f != null ? f.Text : inventory.ClueText(selected)));
-            SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : _view == View.Door ? "ui.door_keys" : "ui.door_keys_browse"));
+            bool broken = inventory.NeedsCombining(selected);
+            if (selected != _wrongFlag) _wrongFlag = null;
+            SetText(_notice, broken ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "");
+            string keys = _view != View.Door ? (broken ? "ui.door_keys_browse" : "ui.door_keys_browse_whole")
+                : broken ? "ui.door_keys_broken" : "ui.door_keys_whole";
+            SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : keys));
+        }
+
+        /// <summary>
+        /// 끼운 구슬이 틀리면 그 구슬을 흔들고 까닭을 보인다.
+        /// _index를 사용하며, _wrongFlag와 흔들림 상태를 바꾼다.
+        /// </summary>
+        private void OnWrongKey()
+        {
+            if (_view != View.Door || _index >= ShownCount()) return;
+            _wrongFlag = Flag(_index);
+            Shake(_index);
+        }
+
+        /// <summary>
+        /// 구슬 하나를 좌우로 흔들기 시작한다.
+        /// index를 사용하며, _shakeIndex와 _shakeT를 바꾼다.
+        /// </summary>
+        private void Shake(int index)
+        {
+            _shakeIndex = index;
+            _shakeT = _shakeSeconds;
         }
 
         /// <summary>
@@ -286,6 +339,7 @@ namespace EyeMaze
             if (_name != null) _name.gameObject.SetActive(show);
             if (_description != null) _description.gameObject.SetActive(show);
             if (_keys != null) _keys.gameObject.SetActive(show);
+            _notice.gameObject.SetActive(show);
         }
 
         /// <summary>

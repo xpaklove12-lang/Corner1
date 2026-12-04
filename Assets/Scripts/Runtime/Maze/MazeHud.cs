@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 using TMPro;
 
@@ -19,6 +20,12 @@ namespace EyeMaze
         [SerializeField] private GameObject _goalRoot;
         [SerializeField] private TMP_Text _goalTitle;
         [SerializeField] private TMP_Text _goalText;
+        [Tooltip("질문 앞의 문 색 점")]
+        [SerializeField] private Graphic _goalDot;
+        [Tooltip("목표 문이 밝아졌다 어두워지는 한 번의 시간(초)")]
+        [SerializeField, Min(0.1f)] private float _pulseSeconds = 1.8f;
+        [Tooltip("목표 문이 가장 어두울 때의 진하기")]
+        [SerializeField, Range(0f, 1f)] private float _pulseMinAlpha = 0.25f;
 
         [Header("모은 기억")]
         [SerializeField] private GameObject _bagRoot;
@@ -33,12 +40,19 @@ namespace EyeMaze
 
         private int _count;
         private float _newT;
+        private MazeGate _pulsing;
+
+        void OnDisable() => Pulse(null);
 
         void Update()
         {
             bool show = CanShow();
             _group.alpha = show ? 1f : 0f;
-            if (!show) return;
+            if (!show)
+            {
+                Pulse(null);
+                return;
+            }
             RefreshGoal();
             RefreshBag();
         }
@@ -58,16 +72,31 @@ namespace EyeMaze
 
         /// <summary>
         /// 다음에 열 문의 질문을 보인다. 남은 문이 없으면 숨긴다.
-        /// 디렉터의 다음 문 질문과 화면 문구를 사용하며, 목표 글과 표시를 바꾼다.
+        /// 디렉터의 다음 문과 화면 문구를 사용하며, 목표 글, 점 색, 표시, 문의 맥동을 바꾼다.
         /// </summary>
         private void RefreshGoal()
         {
-            string question = _director.Inquiry.NextGateQuestion();
+            MazeGate gate = _director.Inquiry.NextGate(out string question);
+            Pulse(gate);
             bool show = !string.IsNullOrEmpty(question);
             if (_goalRoot.activeSelf != show) _goalRoot.SetActive(show);
             if (!show) return;
+            if (_goalDot.color != gate.LockedColor) _goalDot.color = gate.LockedColor;
             SetText(_goalTitle, Strings.Get("ui.hud_goal"));
             SetText(_goalText, _director.Client.Personalize(question));
+        }
+
+        /// <summary>
+        /// 목표 문만 천천히 맥동하게 하고 앞서 맥동하던 문은 되돌린다.
+        /// gate(없으면 null)와 시간, 맥동 설정값을 사용하며, 문의 투명도 배율과 _pulsing을 바꾼다.
+        /// </summary>
+        private void Pulse(MazeGate gate)
+        {
+            if (_pulsing != null && _pulsing != gate) _pulsing.PulseAlpha = 1f;
+            _pulsing = gate;
+            if (gate == null) return;
+            float wave = 0.5f + 0.5f * Mathf.Cos(Time.time * Mathf.PI * 2f / _pulseSeconds);
+            gate.PulseAlpha = Mathf.Lerp(_pulseMinAlpha, 1f, wave);
         }
 
         /// <summary>

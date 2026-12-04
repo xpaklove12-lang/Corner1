@@ -109,3 +109,8 @@ holo.char_count,,,{written} / {limit}자,,,모니터 쓰는 칸 오른쪽 아래
 ui.hud_goal,,,지금 알아낼 것,,,걷기 화면 목표 제목,,,
 ui.hud_bag,,,모은 기억 {count},,,걷기 화면 구슬 줄 제목,,,
 ui.hud_bag_key,,,Tab  펼치기,,,걷기 화면 조작 안내,,,
+ui.door_broken,,,조각이 모자라다. 다른 조각과 합쳐야 한다.,,,문 화면 안내,,,
+ui.door_wrong,,,이 기억은 질문과 이어지지 않는다.,,,문 화면 안내,,,
+ui.door_keys_whole,,,A D  고르기   ·   Space  끼우기   ·   Esc  물러나기,,,온전한 구슬을 고른 문 화면 조작 안내,,,
+ui.door_keys_broken,,,A D  고르기   ·   E  합치기   ·   Esc  물러나기,,,반쪽 구슬을 고른 문 화면 조작 안내,,,
+ui.door_keys_browse_whole,,,A D  고르기   ·   Tab  닫기,,,온전한 구슬을 고른 파편 보기 조작 안내,,,

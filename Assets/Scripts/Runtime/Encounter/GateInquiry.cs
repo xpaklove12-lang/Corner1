@@ -113,17 +113,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 다음에 열 문의 의문 문장을 찾는다. 닫힌 문 중 순서가 빠른 것을 고르고 동공 문(순서 0)은 마지막이다.
-        /// 미로의 문과 순서, gate_question 계기 장면을 사용하며, 문장을 반환하고 없으면 null을 반환한다.
+        /// 다음에 열 문과 그 의문 문장을 찾는다. 닫힌 문 중 순서가 빠른 것을 고르고 동공 문(순서 0)은 마지막이다.
+        /// 미로의 문과 순서, gate_question 계기 장면을 사용하며, 문을 반환하고 문장을 question에 쓴다. 없으면 둘 다 null이다.
         /// </summary>
-        public string NextGateQuestion()
+        public MazeGate NextGate(out string question)
         {
+            question = null;
             if (Maze == null || _ctx.Client.Script == null) return null;
-            return Maze.GetComponentsInChildren<MazeGate>(false)
+            foreach (MazeGate g in Maze.GetComponentsInChildren<MazeGate>(false)
                 .Where(g => !g.CanPass(_ctx.Person))
-                .OrderBy(g => g.Order <= 0 ? int.MaxValue : g.Order)
-                .Select(g => _ctx.Client.Script.FindTrigger(TRIGGER_GATE_QUESTION + g.RequiredFlag)?.Situation)
-                .FirstOrDefault(s => !string.IsNullOrEmpty(s));
+                .OrderBy(g => g.Order <= 0 ? int.MaxValue : g.Order))
+            {
+                question = _ctx.Client.Script.FindTrigger(TRIGGER_GATE_QUESTION + g.RequiredFlag)?.Situation;
+                if (!string.IsNullOrEmpty(question)) return g;
+            }
+            return null;
         }
 
         /// <summary>
