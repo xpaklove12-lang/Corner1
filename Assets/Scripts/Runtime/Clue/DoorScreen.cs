@@ -80,7 +80,7 @@ namespace EyeMaze
             else
             {
                 if (_view != View.Closed && (!CanStay() || (_view == View.Door && gate == null))) SetView(View.Closed);
-                if (_view == View.Closed) TryOpen(gate, messageHeld);
+                if (_view == View.Closed) TryOpen(Settled(gate), messageHeld);
                 else
                 {
                     if (gate != null) _openGate = gate;
@@ -89,10 +89,16 @@ namespace EyeMaze
             }
 
             Layer();
-            ShowHint(_view == View.Closed && CanStay() && !messageHeld ? gate : null);
+            ShowHint(_view == View.Closed && CanStay() && !messageHeld ? Settled(gate) : null);
             _wasSelecting = _combiner.IsSelecting;
             _wasMessageHeld = _director.Judge.MessageHoldsMaze;
         }
+
+        /// <summary>
+        /// 미로가 도는 동안과 눈이 흔들리는 동안에는 문 앞이 아닌 것으로 본다.
+        /// gate와 깜빡임, 연출 상태를 사용하며, 그동안이면 null을, 아니면 gate를 반환한다.
+        /// </summary>
+        private MazeGate Settled(MazeGate gate) => _director.Judge.IsBlinking ? null : gate;
 
         /// <summary>
         /// 화면을 열어 둘 수 있는 때인지 판단한다.
