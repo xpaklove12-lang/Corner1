@@ -31,17 +31,17 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _doorTwitchLid = 0.45f;
         [Tooltip("경련 중 눈꺼풀과 떨림이 1초에 바뀌는 횟수")]
         [SerializeField, Min(1f)] private float _doorTwitchRate = 14f;
-        [Tooltip("경련 중 화면이 떨리는 최대 거리(UI 단위)")]
+        [Tooltip("경련 중 화면이 떨리는 최대 거리(UI 단위). 아래 화면 높이를 기준으로 카메라 거리로 바꾼다")]
         [SerializeField, Min(0f)] private float _doorShakePixels = 3f;
-        [Tooltip("경련 중 떨릴 화면. 미로와 눈을 그리는 도트 화면 RawImage를 넣는다")]
+        [Tooltip("떨림 거리의 UI 단위를 재는 화면 전체 RectTransform. 이 화면은 움직이지 않는다")]
         [SerializeField] private RectTransform _doorShakeTarget;
         [Tooltip("경련 뒤 눈을 꾹 감고, 감긴 순간 벽을 새로 만들어 뜰 때 동공 파문으로 바꾸는 깜빡임 설정")]
         [SerializeField] private BlinkTurnPreset _doorChangePreset = new BlinkTurnPreset("문 연 뒤 동공 파문", 0.25f, 0.08f, 0.55f, 1f, 0f, BlinkLayerOrder.Together, false, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), BlinkChangeKind.PupilRipple);
 
         [Header("문 쪽으로 다가가기")]
-        [Tooltip("문의 화면 자리를 구할 때 쓰는, 도트 화면을 그리는 카메라")]
+        [Tooltip("문 쪽으로 다가가고 경련 때 떠는, 미로와 눈을 그리는 카메라")]
         [SerializeField] private Camera _doorZoomCamera;
-        [Tooltip("다가갔을 때 도트 화면 배율. 1이면 다가가지 않는다")]
+        [Tooltip("다가갔을 때 보이는 크기 배율. 1이면 다가가지 않는다")]
         [SerializeField, Min(1f)] private float _doorZoomScale = 1.8f;
         [Tooltip("문 쪽으로 다가가는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _doorZoomInSeconds = 0.5f;
@@ -60,7 +60,7 @@ namespace EyeMaze
 
         private float _doorConvulseT = -1f;
         private int _doorTwitchStep;
-        private Vector2 _doorShakeHome;
+        private Vector3 _doorShakeHome;
         private bool _doorBarkPending;
         private int _doorGateRing = -1;
         private int _doorGateSector = -1;
@@ -73,9 +73,9 @@ namespace EyeMaze
         private float _doorZoomOutSeconds;
         private float _doorZoomAmount;
         private bool _doorChangeAfterZoom;
-        private Vector2 _doorZoomHome;
-        private Vector3 _doorZoomHomeScale;
-        private Vector2 _doorZoomFocus;
+        private Vector3 _doorZoomHome;
+        private float _doorZoomHomeSize;
+        private Vector3 _doorZoomFocus;
         private float _abyssPullT = -1f;
         private Vector2 _abyssPullDir;
         private float _abyssStartRadius;
@@ -112,7 +112,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 쪽으로 다가가기, 먼지 기다리기와 돌아오기, 경련, 심연으로 빨려 들어가기를 한 프레임 진행한다.
-        /// dt를 사용하며, 각 연출의 진행 상태와 도트 화면, 눈꺼풀, 시선을 바꾼다.
+        /// dt를 사용하며, 각 연출의 진행 상태와 카메라, 눈꺼풀, 시선을 바꾼다.
         /// </summary>
         public void Tick(float dt)
         {
@@ -126,7 +126,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 맞는 열쇠가 문에 닿은 순간 그 문 쪽으로 다가가기 시작한다. 다 다가가면 문이 먼지로 흩어지고, 먼지가 다 사라지면 디렉터가 문 앞 대화를 시작한다.
-        /// gate(먼지가 되는 문, 없으면 null)와 gateFlag(문 플래그)를 사용하며, 문 자리 기억, 다가가기 상태, 도트 화면의 기준 크기와 자리를 바꾼다.
+        /// gate(먼지가 되는 문, 없으면 null)와 gateFlag(문 플래그)를 사용하며, 문 자리 기억, 다가가기 상태, 카메라의 기준 자리와 크기를 바꾼다.
         /// </summary>
         public void BeginKeyGate(MazeGate gate, string gateFlag)
         {
@@ -163,7 +163,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 다가간 화면을 바로 원래 크기와 자리로 돌린다.
-        /// 기억한 원래 크기와 자리를 사용하며, 도트 화면의 크기와 자리, _doorZoomAmount, _doorZoomOutT를 바꾼다.
+        /// 기억한 원래 크기와 자리를 사용하며, 카메라의 자리와 크기, _doorZoomAmount, _doorZoomOutT를 바꾼다.
         /// </summary>
         public void EndZoom()
         {
@@ -187,11 +187,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌린다.
-        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 도트 화면의 자리와 크기, 시선의 크기와 늘이기를 바꾼다.
+        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 카메라의 자리와 크기, 시선의 크기와 늘이기를 바꾼다.
         /// </summary>
         public void Stop()
         {
-            if (_doorConvulseT >= 0f) _doorShakeTarget.anchoredPosition = _doorShakeHome;
+            if (_doorConvulseT >= 0f) _doorZoomCamera.transform.position = _doorShakeHome;
             // 문 쪽으로 다가간 화면과 먼지 기다리기도 바로 멈추고 원래대로 돌림
             EndZoom();
             _doorRevealT = -1f;
@@ -223,35 +223,33 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 도트 화면의 지금 크기와 자리를 기억하고, 문이 도트 화면에서 보이는 자리를 구해 문 쪽으로 다가가기 시작한다.
-        /// gate(먼지가 되는 문), _doorShakeTarget, _doorZoomCamera를 사용하며, _doorZoomHome, _doorZoomHomeScale, _doorZoomFocus, _doorZoomAmount를 바꾼다.
+        /// 카메라의 지금 자리와 보는 크기를 기억하고, 문까지의 거리를 구해 문 쪽으로 다가가기 시작한다.
+        /// gate(먼지가 되는 문)와 _doorZoomCamera를 사용하며, _doorZoomHome, _doorZoomHomeSize, _doorZoomFocus, _doorZoomAmount를 바꾼다.
         /// </summary>
         private void BeginZoom(MazeGate gate)
         {
             _doorZoomOutT = -1f;
             _doorChangeAfterZoom = false;
-            _doorZoomHome = _doorShakeTarget.anchoredPosition;
-            _doorZoomHomeScale = _doorShakeTarget.localScale;
+            _doorZoomHome = _doorZoomCamera.transform.position;
+            _doorZoomHomeSize = _doorZoomCamera.orthographicSize;
             _doorZoomAmount = 0f;
-            _doorZoomFocus = Vector2.zero;
+            _doorZoomFocus = Vector3.zero;
             // 배율이 1이면 화면을 옮기지도 않게 함
             if (gate == null || _doorZoomScale <= 1f) return;
-            // 문 선의 가운데를 도트 화면 카메라의 화면 비율 자리로 바꾸고, 도트 화면 가운데 기준의 자리로 옮긴다.
-            Vector3 viewport = _doorZoomCamera.WorldToViewportPoint(gate.GetComponent<LineRenderer>().bounds.center);
-            Vector2 size = _doorShakeTarget.rect.size;
-            _doorZoomFocus = new Vector2((viewport.x - 0.5f) * size.x, (viewport.y - 0.5f) * size.y);
+            Vector3 offset = gate.GetComponent<LineRenderer>().bounds.center - _doorZoomHome;
+            _doorZoomFocus = new Vector3(offset.x, offset.y, 0f);
         }
 
         /// <summary>
-        /// 도트 화면을 다가간 정도에 맞게 키우고 옮긴다. 다가갈수록 문이 원래 자리에서 화면 가운데로 옮겨 간다.
-        /// amount(0이면 원래, 1이면 다 다가감), _doorZoomScale, _doorZoomFocus, 기억한 원래 크기와 자리를 사용하며, 도트 화면의 크기와 자리, _doorZoomAmount를 바꾼다.
+        /// 카메라를 다가간 정도에 맞게 옮기고 좁게 본다. 다가갈수록 문이 원래 자리에서 화면 가운데로 옮겨 간다.
+        /// amount(0이면 원래, 1이면 다 다가감), _doorZoomScale, _doorZoomFocus, 기억한 원래 자리와 크기를 사용하며, 카메라 자리와 크기, _doorZoomAmount를 바꾼다.
         /// </summary>
         private void ApplyZoom(float amount)
         {
             _doorZoomAmount = amount;
             float scale = Mathf.Lerp(1f, _doorZoomScale, amount);
-            _doorShakeTarget.localScale = _doorZoomHomeScale * scale;
-            _doorShakeTarget.anchoredPosition = _doorZoomHome + _doorZoomFocus * (1f - amount - scale);
+            _doorZoomCamera.orthographicSize = _doorZoomHomeSize / scale;
+            _doorZoomCamera.transform.position = _doorZoomHome + _doorZoomFocus * ((scale + amount - 1f) / scale);
         }
 
         /// <summary>
@@ -267,7 +265,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 쪽으로 다가가기, 먼지 기다리기, 원래대로 돌아오기를 한 프레임 진행한다. 먼지가 다 흩어지면 디렉터가 문 앞 대화를 시작하고, 대화 끝에 돌아오는 경우 다 돌아오면 경련을 시작한다.
-        /// dt, 다가가기와 돌아오기 시간, 미로의 먼지 시간을 사용하며, _doorRevealT, _doorZoomOutT, 도트 화면의 크기와 자리, _doorChangeAfterZoom을 바꾼다.
+        /// dt, 다가가기와 돌아오기 시간, 미로의 먼지 시간을 사용하며, _doorRevealT, _doorZoomOutT, 카메라의 자리와 크기, _doorChangeAfterZoom을 바꾼다.
         /// </summary>
         private void TickZoom(float dt)
         {
@@ -305,21 +303,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문을 연 뒤의 장면을 시작한다. 눈이 경련하는 동안 떨릴 화면의 제자리를 기억하고, 끝난 뒤 문이 열렸다고 알리도록 표시한다.
-        /// _doorShakeTarget을 사용하며, _doorConvulseT, _doorTwitchStep, _doorShakeHome, _doorBarkPending을 바꾸고 디렉터의 이동과 대화 칸을 멈춘다.
+        /// 문을 연 뒤의 장면을 시작한다. 눈이 경련하는 동안 카메라의 제자리를 기억하고, 끝난 뒤 문이 열렸다고 알리도록 표시한다.
+        /// _doorZoomCamera를 사용하며, _doorConvulseT, _doorTwitchStep, _doorShakeHome, _doorBarkPending을 바꾸고 디렉터의 이동과 대화 칸을 멈춘다.
         /// </summary>
         private void StartChange()
         {
             ChangeStarted?.Invoke();
             _doorConvulseT = 0f;
             _doorTwitchStep = -1;
-            _doorShakeHome = _doorShakeTarget.anchoredPosition;
+            _doorShakeHome = _doorZoomCamera.transform.position;
             _doorBarkPending = true;
         }
 
         /// <summary>
         /// 눈이 경련하게 한다. 정해진 빠르기로 눈꺼풀을 잘게 반쯤 감았다 뜨게 하고 화면을 조금씩 옮긴다. 경련 시간이 끝나면 화면을 제자리로 두고 미로를 바꾸는 깜빡임을 시작한다.
-        /// dt와 경련 설정, 따로 둔 난수를 사용하며, _doorConvulseT, 눈꺼풀 값, 떨릴 화면의 자리, 깜빡임 단계를 바꾼다.
+        /// dt와 경련 설정, 따로 둔 난수를 사용하며, _doorConvulseT, 눈꺼풀 값, 카메라의 자리, 깜빡임 단계를 바꾼다.
         /// </summary>
         private void TickConvulse(float dt)
         {
@@ -332,11 +330,13 @@ namespace EyeMaze
                 _blink.Amount = _doorTwitchLid * (float)_doorRandom.NextDouble();
                 float angle = (float)_doorRandom.NextDouble() * Mathf.PI * 2f;
                 Vector2 shake = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (_doorShakePixels * (float)_doorRandom.NextDouble());
-                _doorShakeTarget.anchoredPosition = _doorShakeHome + new Vector2(Mathf.Round(shake.x), Mathf.Round(shake.y));
+                // 화면이 한쪽으로 밀려 보이도록 카메라는 반대로 옮긴다.
+                float unit = _doorZoomCamera.orthographicSize * 2f / _doorShakeTarget.rect.height;
+                _doorZoomCamera.transform.position = _doorShakeHome - new Vector3(Mathf.Round(shake.x), Mathf.Round(shake.y), 0f) * unit;
             }
             if (_doorConvulseT < _doorConvulseSeconds) return;
             _doorConvulseT = -1f;
-            _doorShakeTarget.anchoredPosition = _doorShakeHome;
+            _doorZoomCamera.transform.position = _doorShakeHome;
             // 경련이 끝난 눈을 지금 눈꺼풀 높이에서 꾹 감아, 감긴 순간 벽을 새로 만든다.
             _blink.BeginFromCurrentLid(_doorChangePreset);
         }
