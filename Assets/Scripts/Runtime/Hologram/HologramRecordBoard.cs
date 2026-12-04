@@ -265,7 +265,7 @@ namespace EyeMaze
             _editBodyRow.anchoredPosition = new Vector2(_editBodyRow.anchoredPosition.x, -bodyTop);
             _editBody.text = typed;
 
-            // 글자 수는 쓰기와 같은 단위로 띄어쓰기와 줄바꿈을 빼고 센다. 키 한 번에 _charsPerPress만큼 오른다.
+            // 글자 수는 쓰기와 같은 단위로 띄어쓰기와 줄바꿈을 빼고 센다. 키 한 번에 HologramUI의 _charsPerPress만큼 오르고, 요약 끝에서는 남은 글자만큼만 오른다.
             int typedChars = 0;
             foreach (char c in typed)
                 if (c != '\n' && c != ' ') typedChars++;
