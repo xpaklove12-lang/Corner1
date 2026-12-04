@@ -225,6 +225,8 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             // 씬에 저장된 시선 위치와 무관하게 Play는 시작 칸에서 시작한다. 미로 없이 시작 대화만 하는 책상 씬에는 시선과 미로가 없다.
             if (_cursor != null) _cursor.SnapTo(_startRing, _startSector);
+            // 씬에 저장된 상담으로 시작해도 자기소개 전 이름 숨김이 켜지게 한다.
+            Client.ResetNameHidden();
             // 씬에 저장된 상담은 LoadCase를 거치지 않으므로 Play 시작 때 그 상담의 시작 감정으로 맞추고, 층 문 플래그가 들어간 미로로 새로 만든다.
             if (_eyeEmotion != null) _eyeEmotion.ResetLook(_activeCase, _eye);
             if (_activeCase != null && _maze != null) Explorer.RebuildMaze(_activeCase, true);

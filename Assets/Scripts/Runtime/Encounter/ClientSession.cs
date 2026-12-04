@@ -52,6 +52,15 @@ namespace EyeMaze
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
         public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "";
 
+        /// <summary>지금 손님이 자기 이름을 말하기 전이라 대화창 이름을 숨기는 중인지</summary>
+        public bool NameHidden => _nameHidden;
+
+        /// <summary>
+        /// 지금 상담의 설정대로 이름 숨김을 처음 상태로 둔다.
+        /// ActiveCase를 사용하며, _nameHidden을 바꾼다.
+        /// </summary>
+        public void ResetNameHidden() => _nameHidden = ActiveCase != null && ActiveCase.HideNameUntilIntro;
+
         /// <summary>
         /// 손님 한 명의 데이터(이름, 결말, 열쇠 파편, 손님별 문구)를 읽고 그 손님의 파편 묶음만 켠다. 미로와 만남 되돌리기는 디렉터가 한다.
         /// c를 사용하며, 지금 손님, 이름 표시, 결말과 열쇠 파편, 손님별 문구, 파편 묶음의 활성 상태를 바꾼다.

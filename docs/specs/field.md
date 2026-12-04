@@ -20,7 +20,12 @@ flowchart TD
 
 ## 기능
 
-아직 없다. 지금 [작업 문서](../tasks/FIELD-01-field-characters.md)에서 만들고 있다.
+### 상담을 마친 상대가 나감 (FIELD-08)
+
+책상 화면에서 엔딩이 끝나면 상대가 들어올 때와 반대로 밀려나며 사라지고, 방이 비면 혼자 남은 시간이 시작된다.
+
+- 엔딩 뒤 상대가 나가는지는 씬마다 정한다. 정하지 않은 씬은 앉아 있는 화면으로 돌아온다.
+- 상담을 마치고 나간 사람은 다시 들어오지 않는다.
 
 ---
 
@@ -47,5 +52,13 @@ flowchart TD
 - 기존 인물 오브젝트에 `SpriteRenderer`를 연결하고 프레임과 표시 설정을 Inspector에서 지정한다. 주인공도 씬에서 지정한다.
 - NPC의 `SpriteRenderer`에 테두리 머티리얼(`NpcInteractionOutline.mat`)을 연결한다. 소파 앞부분 가림은 `SofaForeground`가 맡는다.
 - 걷기 애셋은 GIF에서 프레임을 뽑고 OpenCV 광학 흐름으로 중간 동작을 보간해 발 기준점을 맞춘 스프라이트다.
+
+### 코드 단서
+
+기능을 고칠 때 먼저 볼 곳이다.
+
+| 기능 | 찾을 곳 |
+|---|---|
+| FIELD-08 | `GameFlow.FinishEnding`, `DeskView.TakeLeftGuest` |
 
 </details>

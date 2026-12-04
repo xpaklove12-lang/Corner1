@@ -357,7 +357,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4429393026122983177}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
   m_Name: 
@@ -573,7 +573,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PixelCamera
   _worldCamera: {fileID: 0}
   _target: {fileID: 3886690086425596863}
-  _pixelate: 1
+  _pixelate: 0
   _height: 270
   _aspect: {x: 16, y: 9}
 --- !u!114 &3538445648106952770

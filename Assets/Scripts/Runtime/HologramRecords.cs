@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 상담 기록 홀로그램의 상태. 켜짐 여부, 만난 사람 순서, 사람마다 쓴 글자 수를 담는다.
+    /// 상담 기록의 상태. 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수를 담는다.
     /// 씬을 넘어가도 남고, Play를 새로 시작하면 지운다.
     /// </summary>
     public static class HologramRecords
@@ -13,9 +13,8 @@ namespace EyeMaze
         private static readonly List<HologramProfile> _met = new List<HologramProfile>();
         private static readonly Dictionary<HologramProfile, int> _written = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
-
-        /// <summary>홀로그램이 켜져 있는지</summary>
-        public static bool On { get; set; } = true;
+        private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
+        private static readonly List<string> _clueOrder = new List<string>();
 
         /// <summary>만난 순서대로 놓인 사람들</summary>
         public static IReadOnlyList<HologramProfile> Met => _met;
@@ -25,7 +24,7 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 상태를 처음으로 돌린다.
-        /// 입력값은 없으며, _met, _written, On을 바꾼다.
+        /// 입력값은 없으며, _met, _written, _consulted, _nameKnown을 바꾼다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -33,7 +32,8 @@ namespace EyeMaze
             _met.Clear();
             _written.Clear();
             _consulted.Clear();
-            On = true;
+            _nameKnown.Clear();
+            _clueOrder.Clear();
         }
 
         /// <summary>
@@ -45,6 +45,24 @@ namespace EyeMaze
             if (profile == null) return;
             _met.Remove(profile);
             _met.Add(profile);
+        }
+
+        /// <summary>
+        /// 사람의 이름을 알게 된 것으로 적는다. 한 번 적으면 씬이 넘어가도 남는다.
+        /// profile을 사용하며, _nameKnown을 바꾼다.
+        /// </summary>
+        public static void KnowName(HologramProfile profile)
+        {
+            if (profile != null) _nameKnown.Add(profile);
+        }
+
+        /// <summary>
+        /// 사람의 이름을 아는지 가져온다.
+        /// profile을 사용하며, 이름을 알면 true를 반환한다.
+        /// </summary>
+        public static bool NameKnown(HologramProfile profile)
+        {
+            return profile != null && _nameKnown.Contains(profile);
         }
 
         /// <summary>
@@ -73,6 +91,25 @@ namespace EyeMaze
         public static int Consulted(HologramProfile profile)
         {
             return profile != null && _consulted.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 켜진 것을 본 순서로 적는다. 이미 적은 플래그는 그대로 둔다.
+        /// id를 사용하며, _clueOrder를 바꾼다.
+        /// </summary>
+        public static void NoteClue(string id)
+        {
+            if (!string.IsNullOrEmpty(id) && !_clueOrder.Contains(id)) _clueOrder.Add(id);
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 몇 번째로 켜졌는지 가져온다.
+        /// id와 _clueOrder를 사용하며, 순서(적지 않았으면 int.MaxValue)를 반환한다.
+        /// </summary>
+        public static int ClueRank(string id)
+        {
+            int index = _clueOrder.IndexOf(id);
+            return index >= 0 ? index : int.MaxValue;
         }
 
         /// <summary>

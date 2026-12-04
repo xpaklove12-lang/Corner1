@@ -240,7 +240,8 @@ namespace EyeMaze
                     }
                     // 책상 화면이 없는 씬에서는 고를 대상이 없다.
                     else Nearest = null;
-                    FlowCam.Follow(FieldCamTarget, _fieldCamSize, dt);
+                    // 상담 기록 모니터가 확대 중이면 카메라를 모니터에 맡긴다.
+                    if (!HologramUI.IsOpen) FlowCam.Follow(FieldCamTarget, _fieldCamSize, dt);
                     break;
 
                 case State.ZoomIn:
