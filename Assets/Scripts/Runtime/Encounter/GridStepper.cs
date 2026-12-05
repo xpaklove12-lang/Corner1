@@ -217,14 +217,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 옆 칸 한가운데의 미로 기준 좌표를 계산한다. 가장 안쪽 고리에서 안쪽은 동공 한가운데다.
+        /// 옆 칸 한가운데의 미로 기준 좌표를 계산한다. 동공 바로 바깥 고리에서 안쪽은 동공 한가운데다.
         /// ring, s, dir을 사용하며, 미로 기준 좌표를 반환한다.
         /// </summary>
         private Vector2 NeighborCenter(int ring, int s, GridStep dir)
         {
             switch (dir)
             {
-                case GridStep.In: return ring == Maze.Rings - 1 ? Vector2.zero : (Vector2)Maze.CellLocal(ring + 1, s);
+                case GridStep.In: return Maze.IsPupilRing(ring) ? Vector2.zero : (Vector2)Maze.CellLocal(ring + 1, s);
                 case GridStep.Out: return Maze.CellLocal(ring - 1, s);
                 case GridStep.Ccw: return Maze.CellLocal(ring, Maze.Mod(s + 1));
                 default: return Maze.CellLocal(ring, Maze.Mod(s - 1));
@@ -250,7 +250,7 @@ namespace EyeMaze
                 case GridStep.In:
                     open = Maze.IsArcOpen(ring, s, out gate);
                     wall = Maze.ArcWallAt(ring, s);
-                    if (ring == Maze.Rings - 1) _toAbyss = true;
+                    if (Maze.IsPupilRing(ring)) _toAbyss = true;
                     else toRing = ring + 1;
                     break;
                 case GridStep.Out:

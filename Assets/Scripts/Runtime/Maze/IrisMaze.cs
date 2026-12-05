@@ -78,6 +78,18 @@ namespace EyeMaze
         [Tooltip("먼지가 아래로 가라앉는 정도(중력 배율)")]
         [SerializeField, Min(0f)] private float _dustFall = 0.015f;
 
+        [Header("깊이")]
+        [Tooltip("켜면 층 하나를 깊이 하나로 보고, 지금 깊이의 층만 미로 전체 크기로 보인다. 동공에 닿으면 다음 깊이로 파고든다")]
+        [SerializeField] private bool _depthMode;
+        [Tooltip("깊이 하나에 들어가는 층 수. 깊이 안의 층 사이는 잠기지 않은 통로이고, 잠긴 문은 깊이 경계에만 생긴다")]
+        [SerializeField, Range(1, 4)] private int _layersPerDepth = 1;
+        [Tooltip("깊이마다의 모양. 0번이 가장 바깥 깊이다. 칸이 없는 깊이는 위의 기본 벽 색과 굵기를 쓴다")]
+        [SerializeField] private MazeDepthLook[] _depthLooks = new MazeDepthLook[0];
+        [Tooltip("깊이 옵션을 켠 미로의 잠긴 문 색. 깊이와 상관없이 모든 잠긴 문(동공 입구 포함)을 이 색으로 칠한다")]
+        [SerializeField] private Color _depthGateColor = new Color(1f, 0.86f, 0.2f, 1f);
+        [Tooltip("에디트 모드에서 볼 깊이. Play에는 쓰지 않는다")]
+        [SerializeField, Min(0)] private int _editDepth;
+
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("person")] private Person _person;
 
@@ -96,6 +108,9 @@ namespace EyeMaze
         [NonSerialized] private bool _hasPattern;
         // 부딪혀 찾아낸 상처 자리 (종류, 고리, 층 기준 칸). 층을 다시 만들어도 남는다.
         [NonSerialized] private readonly HashSet<(MazeWall.Kind, int, int)> _discovered = new HashSet<(MazeWall.Kind, int, int)>();
+        // Play 중 지금 깊이와, 파고드는 동안 지금 깊이의 미로를 흐리게 하는 배율
+        [NonSerialized] private int _depth;
+        [NonSerialized] private float _depthFade = 1f;
 
         public int Rings => _rings;
         public int Sectors => _sectors;
@@ -121,7 +136,7 @@ namespace EyeMaze
         /// <summary>보통 벽에 곱하는 밝기. 무늬가 있으면 숨은 벽이 드러나는 만큼 어두워져 무늬가 떠오른다.</summary>
         public float NormalWallAlpha => _hasPattern ? Mathf.Lerp(1f, _revealedNormalWallAlpha, _hiddenWallAlpha) : 1f;
         /// <summary>보통 벽이 어두워질 때 섞는 바탕색</summary>
-        public Color WallDimColor => _wallDimColor;
+        public Color WallDimColor => CurrentLook != null ? CurrentLook.BackgroundColor : _wallDimColor;
         // 연출 오브젝트가 같은 선 재질을 쓰도록 공개
         public Material LineMaterial => _lineMaterial;
         /// <summary>열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)</summary>
@@ -135,21 +150,56 @@ namespace EyeMaze
         /// <summary>문 먼지가 아래로 가라앉는 정도(중력 배율)</summary>
         public float DustFall => _dustFall;
 
+        /// <summary>층 하나를 깊이 하나로 보여 주는지</summary>
+        public bool DepthMode => _depthMode;
+        /// <summary>지금 깊이(0 = 가장 바깥). 깊이 옵션이 꺼져 있으면 늘 0이다. 에디트 모드에서는 미리보기 깊이다.</summary>
+        public int Depth
+        {
+            get => !_depthMode ? 0 : Mathf.Clamp(Application.isPlaying ? _depth : _editDepth, 0, DepthCount - 1);
+            set => _depth = Mathf.Clamp(value, 0, DepthCount - 1);
+        }
+        /// <summary>층 문과 동공 입구를 합한 잠긴 문 수. 깊이 옵션을 켜면 깊이 경계의 문과 동공 입구를 센다.</summary>
+        public int GateCount => _depthMode ? DepthCount : LayerCount;
+        /// <summary>깊이 수. 깊이 옵션이 꺼져 있으면 1이다.</summary>
+        public int DepthCount => _depthMode ? Mathf.CeilToInt(LayerCount / (float)_layersPerDepth) : 1;
+        /// <summary>지금 깊이의 미로를 그리는 배율(0~1). 파고드는 장면이 바꾼다.</summary>
+        public float DepthFade { get => _depthFade; set => _depthFade = Mathf.Clamp01(value); }
+        /// <summary>지금 깊이의 가장 바깥 고리. 깊이 옵션이 꺼져 있으면 0이다.</summary>
+        public int DepthFirstRing => Depth * _layersPerDepth * _ringsPerLayer;
+        /// <summary>지금 깊이의 가장 안쪽 고리. 깊이 옵션이 꺼져 있으면 마지막 고리다.</summary>
+        public int DepthLastRing => _depthMode ? Mathf.Min(_rings - 1, DepthFirstRing + _layersPerDepth * _ringsPerLayer - 1) : _rings - 1;
+        /// <summary>지금 깊이 안쪽에 파고들 깊이가 더 있는지</summary>
+        public bool HasDeeperDepth => _depthMode && Depth < DepthCount - 1;
+        /// <summary>지금 깊이의 모양. 깊이 옵션이 꺼져 있거나 칸이 없으면 null이다.</summary>
+        public MazeDepthLook CurrentLook => _depthMode && Depth < _depthLooks.Length ? _depthLooks[Depth] : null;
+        // 지금 깊이에 보이는 고리 수
+        private int ShownRings => DepthLastRing - DepthFirstRing + 1;
+
         public float FocusAlpha => Mathf.Lerp(0.12f, 1f, _focus * _focus);
-        public Color WallColor => new Color(_wallColorBase.r, _wallColorBase.g, _wallColorBase.b, _wallColorBase.a * _wallAlpha * FocusAlpha);
+        public Color WallColor
+        {
+            get
+            {
+                Color c = CurrentLook != null ? CurrentLook.WallColor : _wallColorBase;
+                return new Color(c.r, c.g, c.b, c.a * _wallAlpha * FocusAlpha);
+            }
+        }
         /// <summary>드러난 숨은 벽의 색. 보통 벽처럼 모드 투명도와 초점을 곱한다.</summary>
         public Color HiddenWallColor => new Color(_hiddenWallColor.r, _hiddenWallColor.g, _hiddenWallColor.b, _hiddenWallColor.a * _wallAlpha * FocusAlpha);
         public float HiddenWallWidthScale => _hiddenWallWidthScale;
         public float HiddenWallFlashSeconds => _hiddenWallFlashSeconds;
         public float ScarGlimpseSeconds => _scarGlimpseSeconds;
         public float ScarFadeSeconds => _scarFadeSeconds;
-        public float WallWidthNow => _wallWidth * (1f + (1f - _focus) * 3f);
-        public int GeometryKey => HashCode.Combine(_rings, _sectors, _ringsPerLayer, _outerRadius, _innerRadius);
+        public float WallWidthNow => _wallWidth * (1f + (1f - _focus) * 3f) * (CurrentLook != null ? CurrentLook.WallWidthScale : 1f);
+        public int GeometryKey => HashCode.Combine(_rings, _sectors, _ringsPerLayer, _outerRadius, _innerRadius, _depthMode, Depth);
 
-        public float RingWidth => (_outerRadius - _innerRadius) / _rings;
+        /// <summary>고리 한 칸의 폭. 깊이 옵션이 켜져 있으면 지금 깊이의 고리가 안쪽 반지름부터 바깥 반지름까지 채우는 폭이다.</summary>
+        public float RingWidth => (_outerRadius - _innerRadius) / ShownRings;
         public float SectorDeg => 360f / _sectors;
         public int LayerCount => Mathf.CeilToInt(_rings / (float)_ringsPerLayer);
         public MazeLayer[] Layers => GetComponentsInChildren<MazeLayer>(true).OrderBy(l => l.Index).ToArray();
+        /// <summary>지금 깊이에 있는 층. 깊이 옵션이 꺼져 있으면 모든 층이다.</summary>
+        public MazeLayer[] LayersInDepth => Layers.Where(l => DepthOfLayer(l.Index) == Depth).ToArray();
 
         void OnValidate() => EyeHooks.Repaint();
 
@@ -159,25 +209,31 @@ namespace EyeMaze
         /// 고리의 바깥 반지름을 계산한다.
         /// 고리 번호 r을 사용하며, 반지름을 반환한다.
         /// </summary>
-        public float RingOuter(int r) => _outerRadius - r * RingWidth;
+        public float RingOuter(int r) => Mathf.Max(0f, _outerRadius - (r - DepthFirstRing) * RingWidth);
 
         /// <summary>
         /// 고리의 안쪽 반지름을 계산한다.
         /// 고리 번호 r을 사용하며, 반지름을 반환한다.
         /// </summary>
-        public float RingInner(int r) => _outerRadius - (r + 1) * RingWidth;
+        public float RingInner(int r) => Mathf.Max(0f, _outerRadius - (r + 1 - DepthFirstRing) * RingWidth);
 
         /// <summary>
         /// 고리의 가운데 반지름을 계산한다.
         /// 고리 번호 r을 사용하며, 반지름을 반환한다.
         /// </summary>
-        public float RingMid(int r) => _outerRadius - (r + 0.5f) * RingWidth;
+        public float RingMid(int r) => Mathf.Max(0f, _outerRadius - (r + 0.5f - DepthFirstRing) * RingWidth);
 
         /// <summary>
         /// 고리가 몇 번째 층에 속하는지 계산한다.
         /// 고리 번호 r을 사용하며, 층 번호를 반환한다.
         /// </summary>
         public int LayerOfRing(int r) => Mathf.Clamp(r / _ringsPerLayer, 0, LayerCount - 1);
+
+        /// <summary>
+        /// 층이 몇 번째 깊이에 속하는지 계산한다. 깊이 옵션이 꺼져 있으면 늘 0이다.
+        /// 층 번호 layer를 사용하며, 깊이 번호를 반환한다.
+        /// </summary>
+        public int DepthOfLayer(int layer) => _depthMode ? layer / _layersPerDepth : 0;
 
         /// <summary>
         /// 고리가 자기 층의 가장 안쪽 고리인지 판단한다.
@@ -211,7 +267,30 @@ namespace EyeMaze
         /// 반지름이 몇 번째 고리에 있는지 계산한다.
         /// radius를 사용하며, 고리 번호(0 = 가장 바깥)를 반환한다.
         /// </summary>
-        public int RingAt(float radius) => Mathf.Clamp(Mathf.FloorToInt((_outerRadius - radius) / RingWidth), 0, _rings - 1);
+        public int RingAt(float radius) => Mathf.Clamp(DepthFirstRing + Mathf.FloorToInt((_outerRadius - radius) / RingWidth), DepthFirstRing, _rings - 1);
+
+        /// <summary>
+        /// 고리가 지금 깊이에 있는지 판단한다. 깊이 옵션이 꺼져 있으면 늘 true다.
+        /// 고리 번호 ring을 사용하며, 지금 깊이의 고리면 true를 반환한다.
+        /// </summary>
+        public bool InDepth(int ring) => ring >= DepthFirstRing && ring <= DepthLastRing;
+
+        /// <summary>
+        /// 고리가 지금 깊이의 가장 안쪽 고리라 안쪽으로 가면 동공인지 판단한다. 깊이 옵션이 꺼져 있으면 마지막 고리다.
+        /// 고리 번호 ring을 사용하며, 동공 바로 바깥 고리면 true를 반환한다.
+        /// </summary>
+        public bool IsPupilRing(int ring) => ring == DepthLastRing;
+
+        /// <summary>
+        /// 그 고리의 벽, 문, 파편을 얼마나 보일지 계산한다. 지금 깊이가 아닌 고리는 0이고, 원호는 지금 깊이의 바깥 테두리도 보인다.
+        /// ring과 arc(원호 벽이나 문인지)를 사용하며, 깊이 옵션이 꺼져 있으면 1, 켜져 있으면 0 또는 DepthFade를 반환한다.
+        /// </summary>
+        public float RingVisibility(int ring, bool arc)
+        {
+            if (!_depthMode) return 1f;
+            int outermost = arc ? DepthFirstRing - 1 : DepthFirstRing;
+            return ring >= outermost && ring <= DepthLastRing ? _depthFade : 0f;
+        }
 
         /// <summary>
         /// 각도가 화면 기준 몇 번째 sector에 있는지 계산한다.
@@ -269,6 +348,8 @@ namespace EyeMaze
         /// </summary>
         public bool IsArcOpen(int r, int worldSector, out MazeGate gate)
         {
+            // 지금 깊이의 바깥 테두리는 지나갈 수 없어 앞 깊이로 되돌아가지 못한다.
+            if (r < DepthFirstRing) { gate = null; return false; }
             int owner = ArcOwner(r);
             int ls = Mod(worldSector - Offset(owner));
             gate = FindGate(r, ls);
@@ -400,6 +481,8 @@ namespace EyeMaze
         public void Generate(int newSeed, int keepLayer = -1, int keepGateRing = -1, int keepGateSector = -1)
         {
             _seed = newSeed;
+            // 깊이 옵션을 켠 미로는 깊이 하나를 한 미로로 만든다.
+            if (_depthMode) { GenerateByDepth(keepLayer, keepGateRing, keepGateSector); return; }
             // 정해 둔 구조 중 방금 연 문 자리에 맞는 것이 없으면 그 층은 지금 구조를 그대로 둔다.
             int keepPooled = Planner.KeepsPooledLayer(keepLayer, keepGateRing, keepGateSector) ? Planner.PooledLayer : -1;
             foreach (MazeLayer layer in Layers)
@@ -445,8 +528,19 @@ namespace EyeMaze
                 }
                 if (pattern.Count > 0) _hasPattern = true;
 
-                // 바깥 층과의 경계는 이 층 소속이고 문이 하나 있다.
-                if (layerIndex > 0)
+                // 바깥 층과의 경계는 이 층 소속이고 통로가 하나 있다. 깊이 옵션을 켠 미로에서는 깊이 경계에만 잠긴 문을 둔다.
+                if (layerIndex > 0 && _depthMode && layerIndex % _layersPerDepth != 0)
+                {
+                    int rb = r0 - 1;
+                    int gs = plan.Gate;
+                    if (rb == keepGateRing) gs = keepGateSector;
+                    for (int s = 0; s < sectorCount; s++)
+                    {
+                        MazeWall w = MakeWall(container, MazeWall.Kind.Arc, rb, s);
+                        if (s == gs) w.gameObject.SetActive(false);
+                    }
+                }
+                else if (layerIndex > 0)
                 {
                     int rb = r0 - 1;
                     int gs = plan.Gate;
@@ -457,13 +551,15 @@ namespace EyeMaze
                         MazeWall w = MakeWall(container, MazeWall.Kind.Arc, rb, s);
                         if (s == gs) w.gameObject.SetActive(false);
                     }
-                    string locked = layerIndex == 1
+                    // 깊이 옵션을 켠 미로에서는 깊이 경계마다 문 번호를 하나씩 센다.
+                    int door = _depthMode ? layerIndex / _layersPerDepth : layerIndex;
+                    string locked = door == 1
                         ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
                         : "더 깊은 곳은 아직 잠겨 있다.";
                     // 신뢰 문을 없애며 층 문은 문 플래그로만 열고, 빈 칸이면 닫힌 문으로 두고 경고함
-                    string flag = GateFlagAt(layerIndex - 1, $"{layerIndex}층 문");
-                    MakeGate(container, rb, gs, flag.Length > 0 ? $"문 {layerIndex} (선택지로 열림)" : $"문 {layerIndex} (문 플래그 빠짐)",
-                        locked, flag, layerIndex);
+                    string flag = GateFlagAt(door - 1, $"{door}층 문");
+                    MakeGate(container, rb, gs, flag.Length > 0 ? $"문 {door} (선택지로 열림)" : $"문 {door} (문 플래그 빠짐)",
+                        locked, flag, door);
                 }
 
                 // 동공과의 경계는 마지막 층 소속이다.
@@ -478,7 +574,7 @@ namespace EyeMaze
                         if (s == ps) w.gameObject.SetActive(false);
                     }
                     // 동공 입구도 동공 크기 대신 문 플래그 목록의 마지막 칸(층 문 수 번째 칸)으로 열게 함
-                    string pupilFlag = GateFlagAt(LayerCount - 1, "동공 입구");
+                    string pupilFlag = GateFlagAt(GateCount - 1, "동공 입구");
                     // 동공 입구는 심연으로 가는 빨간 문으로 그림
                     MazeGate pupilGate = MakeGate(container, r1, ps, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
                         "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
@@ -488,6 +584,98 @@ namespace EyeMaze
 
                 EyeHooks.Created(container.gameObject);
             }
+            ApplyComplexity();
+            Planner.ReportWarnings(warnings);
+            EyeHooks.Repaint();
+        }
+
+        /// <summary>
+        /// 깊이 옵션을 켠 미로의 벽을 깊이마다 한 미로로 새로 만든다. 길이 층을 넘나들고, 동공 쪽 문은 그 깊이의 입구에서 길로 가장 먼 칸에 둔다.
+        /// 앞 깊이의 가장 먼 칸이 다음 깊이의 입구 문 칸이 된다. 잠긴 문은 깊이 경계와 동공 입구에만 있다.
+        /// keepLayer(0 이상이면 그 층이 있는 깊이는 그대로 둔다), keepGateRing과 keepGateSector(그 고리의 문은 그 칸에 둔다)를 사용하며,
+        /// 다시 만드는 깊이의 층 벽 묶음, 문, 무늬 벽, _hasPattern을 바꾼다.
+        /// </summary>
+        private void GenerateByDepth(int keepLayer, int keepGateRing, int keepGateSector)
+        {
+            int keepDepth = keepLayer >= 0 ? DepthOfLayer(keepLayer) : -1;
+            var containers = new Dictionary<int, Transform>();
+            foreach (MazeLayer layer in Layers)
+            {
+                if (DepthOfLayer(layer.Index) == keepDepth) continue;
+                Transform old = layer.transform.Find(MazeLayer.WALL_CONTAINER_NAME);
+                if (old != null)
+                {
+                    // Play 모드의 Destroy는 프레임 끝에 일어나므로, 같은 프레임의 벽 검사에 안 걸리게 먼저 떼어 낸다.
+                    if (Application.isPlaying) { old.gameObject.SetActive(false); old.SetParent(null, false); }
+                    EyeHooks.Destroy(old.gameObject);
+                }
+                Transform container = new GameObject(MazeLayer.WALL_CONTAINER_NAME).transform;
+                container.SetParent(layer.transform, false);
+                containers[layer.Index] = container;
+            }
+
+            var warnings = new List<string>();
+            _hasPattern = keepDepth >= 0 && GetComponentsInChildren<MazeWall>(true).Any(w => w.IsHidden);
+            var rng = new System.Random(_seed * 17 + 3);
+            int farFromAbove = -1;
+            int ringsPerDepth = _layersPerDepth * _ringsPerLayer;
+            for (int depth = 0; depth < DepthCount; depth++)
+            {
+                int r0 = depth * ringsPerDepth;
+                int r1 = Mathf.Min(_rings - 1, r0 + ringsPerDepth - 1);
+                if (depth == keepDepth) { farFromAbove = -1; continue; }
+                // 다음 깊이의 입구는 앞 깊이에서 가장 먼 칸이다. 앞 깊이를 그대로 두었으면 무작위로 둔다.
+                int entrance = depth == 0 ? -1 : r0 - 1 == keepGateRing ? keepGateSector : farFromAbove >= 0 ? farFromAbove : rng.Next(_sectors);
+                MazeLayerPlanner.LayerPlan plan = Planner.PlanDepth(depth, r0, r1, entrance, warnings,
+                    out List<(MazeWall.Kind, int, int)> keys, out Dictionary<(MazeWall.Kind, int, int), int> pattern);
+                bool last = r1 == _rings - 1;
+                if (last && r1 == keepGateRing) plan.Pupil = keepGateSector;
+                farFromAbove = plan.Pupil;
+
+                foreach ((MazeWall.Kind kind, int ring, int sector) k in keys)
+                {
+                    int owner = k.kind == MazeWall.Kind.Arc ? ArcOwner(k.ring) : LayerOfRing(k.ring);
+                    if (!containers.TryGetValue(owner, out Transform container)) continue;
+                    MazeWall w = MakeWall(container, k.kind, k.ring, k.sector);
+                    if (plan.Open.Contains(k)) w.gameObject.SetActive(false);
+                    if (!pattern.TryGetValue(k, out int stage)) continue;
+                    w.CloseAtStage = stage;
+                    w.Discovered = _discovered.Contains(k);
+                }
+                if (pattern.Count > 0) _hasPattern = true;
+
+                // 앞 깊이와의 경계는 이 깊이의 첫 층 소속이고, 입구 칸에 잠긴 문이 하나 있다.
+                if (depth > 0 && containers.TryGetValue(ArcOwner(r0 - 1), out Transform entry))
+                {
+                    for (int s = 0; s < _sectors; s++)
+                    {
+                        MazeWall w = MakeWall(entry, MazeWall.Kind.Arc, r0 - 1, s);
+                        if (s == entrance) w.gameObject.SetActive(false);
+                    }
+                    string locked = depth == 1
+                        ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
+                        : "더 깊은 곳은 아직 잠겨 있다.";
+                    string flag = GateFlagAt(depth - 1, $"{depth}층 문");
+                    MazeGate gate = MakeGate(entry, r0 - 1, entrance, flag.Length > 0 ? $"문 {depth} (선택지로 열림)" : $"문 {depth} (문 플래그 빠짐)",
+                        locked, flag, depth);
+                    gate.SetLockedColor(_depthGateColor);
+                }
+
+                // 마지막 깊이의 동공과의 경계는 마지막 층 소속이고, 가장 먼 칸에 동공 입구가 있다. 다른 깊이의 문과 같은 색, 같은 굵기다.
+                if (last && containers.TryGetValue(LayerOfRing(r1), out Transform core))
+                {
+                    for (int s = 0; s < _sectors; s++)
+                    {
+                        MazeWall w = MakeWall(core, MazeWall.Kind.Arc, r1, s);
+                        if (s == plan.Pupil) w.gameObject.SetActive(false);
+                    }
+                    string pupilFlag = GateFlagAt(GateCount - 1, "동공 입구");
+                    MazeGate pupilGate = MakeGate(core, r1, plan.Pupil, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
+                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
+                    pupilGate.SetLockedColor(_depthGateColor);
+                }
+            }
+            foreach (Transform container in containers.Values) EyeHooks.Created(container.gameObject);
             ApplyComplexity();
             Planner.ReportWarnings(warnings);
             EyeHooks.Repaint();

@@ -103,12 +103,14 @@ namespace EyeMaze
         public Color Tint => _color;
         public float BodyDiameter => _maze.RingWidth * BODY_SIZE_RATIO;
         // 후광이 쓰는 맥동 없는 색과 맥동 파형(0~1) 추가
+        /// <summary>깊이 옵션을 켠 미로에서 이 파편을 보이는 정도(0~1). 지금 깊이가 아니면 0이다.</summary>
+        public float DepthShow => _maze != null ? _maze.RingVisibility(_ring, false) : 1f;
         public Color MazeColor
         {
             get
             {
                 Color c = _color;
-                c.a *= Mathf.Lerp(0.35f, 1f, _maze.WallAlpha) * _maze.FocusAlpha;
+                c.a *= Mathf.Lerp(0.35f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * DepthShow;
                 return c;
             }
         }
@@ -161,7 +163,7 @@ namespace EyeMaze
             if (_maze == null) _maze = GetComponentInParent<IrisMaze>();
             if (_maze == null || _line == null) return;
             // 기억의 자리 상태와 색이 바뀌어도 다시 그린다
-            int key = HashCode.Combine(HashCode.Combine(_ring, _sector, _maze.GeometryKey, _collected, _color, _maze.WallAlpha, _maze.Focus), _seen, _seenColor, _seenSprite);
+            int key = HashCode.Combine(HashCode.Combine(_ring, _sector, _maze.GeometryKey, _collected, _color, _maze.WallAlpha, _maze.Focus), _seen, _seenColor, _seenSprite, DepthShow);
             if (key == _drawnKey)
             {
                 // 그림이 그대로여도 Play 중에는 맥동 색을 매 프레임 갱신
@@ -170,9 +172,9 @@ namespace EyeMaze
             }
             _drawnKey = key;
 
-            _ring = Mathf.Clamp(_ring, 0, _maze.Rings - 1);
-            _sector = _maze.Mod(_sector);
-            transform.localPosition = _maze.CellLocal(_ring, _sector);
+            // 미로 크기를 잠깐 줄여도 저장된 자리는 그대로 두고, 그릴 자리만 미로 안으로 맞춘다.
+            int ring = Mathf.Clamp(_ring, 0, _maze.Rings - 1);
+            transform.localPosition = _maze.CellLocal(ring, _maze.Mod(_sector));
             transform.localRotation = Quaternion.identity;
             // 본체를 마름모로 그리고 표시 색을 공용 프로퍼티로 계산
             DrawDiamond(_line, BodyDiameter);
@@ -193,7 +195,7 @@ namespace EyeMaze
             bool sprite = mark && _seenSprite != null && _seenRenderer != null;
             // 미로가 흐려질 때 함께 흐려지도록 미로 투명도를 곱한다.
             Color c = _seenColor;
-            c.a *= Mathf.Lerp(0.35f, 1f, _maze.WallAlpha) * _maze.FocusAlpha;
+            c.a *= Mathf.Lerp(0.35f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * DepthShow;
             if (_seenRenderer != null)
             {
                 _seenRenderer.enabled = sprite;

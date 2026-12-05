@@ -38,6 +38,8 @@ namespace EyeMaze
         [SerializeField] private EyeMazeMovement _movement;
         [Tooltip("문을 연 뒤의 화면 연출")]
         [SerializeField] private EyeMazeDoorFx _doorFx;
+        [Tooltip("깊이 옵션을 켠 미로에서 동공에 닿으면 다음 깊이로 파고드는 장면. 비워 두면 장면 없이 바로 다음 깊이로 간다")]
+        [SerializeField] private EyeMazeDive _dive;
 
         [Header("상태")]
         [SerializeField] private EncounterState _state = new EncounterState();
@@ -174,6 +176,7 @@ namespace EyeMaze
         Object IEncounterSetup.Owner => this;
         EyeMazeEmotion IEncounterSetup.EyeEmotion => _eyeEmotion;
         EyeMazeBlink IEncounterSetup.Blink => _blink;
+        EyeMazeDive IEncounterSetup.Dive => _dive;
         GateClueOrbit IEncounterSetup.ClueOrbit => _clueOrbit;
         bool IEncounterSetup.AcceptInput { get => _acceptInput; set => _acceptInput = value; }
         ClientCase IEncounterSetup.ActiveCase { get => _activeCase; set => _activeCase = value; }
@@ -258,16 +261,24 @@ namespace EyeMaze
                 _movement.Moved -= Fragments.CheckFragment;
                 _movement.GateBlocked -= Explorer.GateBlocked;
                 _movement.EnteredAbyss -= Ending.EnterAbyss;
+                _movement.EnteredPupil -= DiveDeeper;
                 _movement.CoreTouched -= Ending.TouchCore;
                 if (on)
                 {
                     _movement.Moved += Fragments.CheckFragment;
                     _movement.GateBlocked += Explorer.GateBlocked;
                     _movement.EnteredAbyss += Ending.EnterAbyss;
+                    _movement.EnteredPupil += DiveDeeper;
                     _movement.CoreTouched += Ending.TouchCore;
                 }
             }
             if (_blink != null) _blink.Bind(this);
+            if (_dive != null)
+            {
+                _dive.Bind(this);
+                _dive.Finished -= OnDiveFinished;
+                if (on) _dive.Finished += OnDiveFinished;
+            }
             if (_doorFx != null)
             {
                 _doorFx.Bind(this);
@@ -311,6 +322,7 @@ namespace EyeMaze
             // 감기, 완전히 감김, 뜨기 순서로 진행하고, 문을 연 뒤의 경련과 다가가기, 심연으로 빨려 들어가기를 진행한 뒤 눈꺼풀과 감정을 눈 그림에 전달한다.
             if (_blink != null) _blink.TickRecover(dt);
             if (_doorFx != null) _doorFx.Tick(dt);
+            if (_dive != null) _dive.Tick(dt);
             if (_blink != null) _blink.Advance(dt);
             if (_eye == null && _maze != null) _eye = _maze.GetComponentInParent<EyeVisual>();
             if (_eye != null) _eye.Closed = _blink != null ? _blink.Amount : 0f;
@@ -343,6 +355,30 @@ namespace EyeMaze
         /// on을 사용하며, _acceptInput을 바꾼다.
         /// </summary>
         public void SetInputEnabled(bool on) => _acceptInput = on;
+
+        /// <summary>
+        /// 동공에 닿아 다음 깊이로 파고든다. 파고드는 장면이 없는 씬이면 깊이를 바로 올리고 시선을 새 깊이의 가장 바깥 칸에 둔다.
+        /// 미로의 깊이와 시선의 칸을 사용하며, 파고드는 장면을 시작하거나 미로의 깊이와 시선 위치를 바꾼다.
+        /// </summary>
+        private void DiveDeeper()
+        {
+            if (_dive != null) { _dive.Begin(); return; }
+            int sector = _cursor.Sector;
+            _maze.Depth = _maze.Depth + 1;
+            _cursor.SnapTo(_maze.DepthFirstRing, sector);
+            OnDiveFinished();
+        }
+
+        /// <summary>
+        /// 다음 깊이에 다 들어오면 깜빡임 시간을 처음부터 세고 눈을 한 번 깜빡인다. 깜빡임이 끝나야 움직일 수 있다.
+        /// 입력값은 없으며, 깜빡임 컴포넌트의 깜빡임 시간과 깜빡임 단계를 바꾼다. 깜빡임 컴포넌트가 없으면 건너뛴다.
+        /// </summary>
+        private void OnDiveFinished()
+        {
+            if (_blink == null) return;
+            _blink.RestartInterval();
+            _blink.Begin();
+        }
 
         /// <summary>
         /// 들여다보는 동안 깜빡임 시간을 세지 않게 하거나 다시 세게 한다.
@@ -404,6 +440,9 @@ namespace EyeMaze
             // 문을 연 뒤의 장면과 깜빡임, 화면 회전, 벽 변화 연출을 멈추고 미로를 원래 각도로 복원한다.
             if (_doorFx != null) _doorFx.Stop();
             if (_blink != null) _blink.ResetState();
+            // 파고드는 장면을 멈추고 첫째 깊이로 돌아간다.
+            if (_dive != null) _dive.Stop();
+            if (_maze != null) _maze.Depth = 0;
             // 시작 대화부터 다시 하고, 미로 스테이지의 계기와 단서, 조합, 열쇠, 문 질문을 지운다.
             _state.MazeStage = false;
             ctx.Triggers.Reset();

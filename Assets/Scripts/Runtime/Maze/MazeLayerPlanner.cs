@@ -11,6 +11,9 @@ namespace EyeMaze
     /// </summary>
     public class MazeLayerPlanner
     {
+        // 깊이 하나를 한 미로로 만들 때 시험해 보는 구조 수. 그중 길이 가장 긴 것을 고른다.
+        private const int DEPTH_PLAN_TRIES = 24;
+
         /// <summary>
         /// 한 층의 구조 계획. 뚫린 벽 자리와 바깥 문 칸, 동공 입구 칸을 담는다. 문이 없는 쪽은 -1이다.
         /// </summary>
@@ -125,6 +128,67 @@ namespace EyeMaze
             keys = LayerWallKeys(r0, r1);
             pattern = PlanPattern(new HashSet<(MazeWall.Kind, int, int)>(keys), layerIndex, r0, r1, warnings);
             return PlanLayer(PickLayerSeed(layerIndex, r0, r1, keys, pattern, keepGateRing, keepGateSector), r0, r1, keys, pattern);
+        }
+
+        /// <summary>
+        /// 깊이 하나(여러 층의 고리)를 한 미로로 계획한다. 구조를 여러 번 만들어 보고, 입구에서 가장 안쪽 고리까지 길이 가장 긴 구조를 고른다.
+        /// 입구는 entrance 칸(음수면 가장 바깥 고리 전체)이고, 동공 쪽 문 칸(Pupil)은 입구에서 길로 가장 먼 가장 안쪽 고리 칸이다.
+        /// depth, r0, r1(깊이의 첫, 끝 고리), entrance, warnings와 미로 씨앗, 무늬 장을 사용하며, 구조 계획을 반환하고 keys와 pattern을 돌려준다.
+        /// </summary>
+        public LayerPlan PlanDepth(int depth, int r0, int r1, int entrance, List<string> warnings,
+            out List<(MazeWall.Kind, int, int)> keys, out Dictionary<(MazeWall.Kind, int, int), int> pattern)
+        {
+            keys = LayerWallKeys(r0, r1);
+            pattern = PlanPattern(new HashSet<(MazeWall.Kind, int, int)>(keys), depth, r0, r1, warnings);
+            int baseSeed = _maze.Seed * 31 + depth * 13 + 5;
+            LayerPlan best = null;
+            int bestLength = -1;
+            for (int i = 0; i < DEPTH_PLAN_TRIES; i++)
+            {
+                LayerPlan plan = PlanLayer(baseSeed + i * 101, r0, r1, keys, pattern);
+                int[,] dist = PathDistances(plan, r0, r1, entrance);
+                int far = 0;
+                for (int s = 1; s < _maze.Sectors; s++)
+                    if (dist[r1 - r0, s] > dist[r1 - r0, far]) far = s;
+                plan.Gate = entrance;
+                plan.Pupil = far;
+                if (dist[r1 - r0, far] <= bestLength) continue;
+                bestLength = dist[r1 - r0, far];
+                best = plan;
+            }
+            return best;
+        }
+
+        /// <summary>
+        /// 구조 계획에서 입구부터 각 칸까지 뚫린 벽으로만 가는 걸음 수를 구한다. 숨은 벽 자리는 막힌 것으로 본다.
+        /// plan, r0, r1, entrance(음수면 가장 바깥 고리의 모든 칸에서 출발)를 사용하며, 칸마다 걸음 수(닿지 못하면 -1)를 담은 표를 반환한다.
+        /// </summary>
+        private int[,] PathDistances(LayerPlan plan, int r0, int r1, int entrance)
+        {
+            int sectors = _maze.Sectors;
+            var dist = new int[r1 - r0 + 1, sectors];
+            for (int r = 0; r <= r1 - r0; r++)
+                for (int s = 0; s < sectors; s++) dist[r, s] = -1;
+            var queue = new Queue<(int r, int s)>();
+            for (int s = 0; s < sectors; s++)
+            {
+                if (entrance >= 0 && s != entrance) continue;
+                dist[0, s] = 0;
+                queue.Enqueue((r0, s));
+            }
+            var nbrs = new List<(int r, int s, (MazeWall.Kind, int, int) key)>();
+            while (queue.Count > 0)
+            {
+                (int r, int s) cur = queue.Dequeue();
+                CollectNeighbors(cur, r0, r1, nbrs);
+                foreach ((int r, int s, (MazeWall.Kind, int, int) key) n in nbrs)
+                {
+                    if (dist[n.r - r0, n.s] >= 0 || !plan.Open.Contains(n.key)) continue;
+                    dist[n.r - r0, n.s] = dist[cur.r - r0, cur.s] + 1;
+                    queue.Enqueue((n.r, n.s));
+                }
+            }
+            return dist;
         }
 
         /// <summary>

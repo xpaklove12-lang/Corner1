@@ -164,8 +164,10 @@ namespace EyeMaze
                 float k = _maze.NormalWallAlpha;
                 baseColor = new Color(Mathf.Lerp(dim.r, baseColor.r, k), Mathf.Lerp(dim.g, baseColor.g, k), Mathf.Lerp(dim.b, baseColor.b, k), baseColor.a);
             }
+            // 깊이 옵션을 켠 미로에서는 지금 깊이의 벽만 보인다.
+            float depthShow = _maze.RingVisibility(_ring, _kind == Kind.Arc);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
-            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow));
+            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow));
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -195,7 +197,7 @@ namespace EyeMaze
                 hiddenAlpha = Mathf.Max(hiddenAlpha, glow);
             }
             // 벽 색에 표시 투명도를 곱하고, 상처는 보여야 하는 만큼만 보인다.
-            color.a *= _visualAlpha * hiddenAlpha;
+            color.a *= _visualAlpha * hiddenAlpha * depthShow;
             Shapes.SetColor(_line, color);
             _line.sortingOrder = 5;
         }

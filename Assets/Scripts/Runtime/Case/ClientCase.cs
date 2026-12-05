@@ -133,10 +133,10 @@ namespace EyeMaze
             if (maze == null) return;
             // 칸 수가 맞아도 비어 있는 칸을 함께 세어 알림
             int missing = 0;
-            for (int i = 0; i < maze.LayerCount; i++)
+            for (int i = 0; i < maze.GateCount; i++)
                 if (i >= _gateFlags.Length || string.IsNullOrEmpty(_gateFlags[i])) missing++;
             if (missing == 0) return;
-            Debug.LogWarning($"[상담] '{_personName}'의 문 플래그 {maze.LayerCount}칸 중 {missing}칸이 비었다. 층 문 {maze.LayerCount - 1}개와 동공 입구까지 {maze.LayerCount}칸이 필요하다. 빠진 문은 닫힌 채로 남는다.", this);
+            Debug.LogWarning($"[상담] '{_personName}'의 문 플래그 {maze.GateCount}칸 중 {missing}칸이 비었다. 층 문 {maze.GateCount - 1}개와 동공 입구까지 {maze.GateCount}칸이 필요하다. 빠진 문은 닫힌 채로 남는다.", this);
         }
 
         /// <summary>
