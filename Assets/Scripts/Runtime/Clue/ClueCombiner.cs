@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 namespace EyeMaze
 {
     /// <summary>
-    /// 구슬 조합 화면. 처음 고른 구슬을 화면 가운데에 크게 띄우고, 단서 칸에서 다른 구슬을 고르면 두 구슬이 서로 마주 보며 가운데를 돈다.
+    /// 구슬 조합 화면. 처음 고른 구슬을 화면 가운데에 크게 띄우고, 문 화면에서 다른 구슬을 고르면 두 구슬이 서로 마주 보며 가운데를 돈다.
     /// 추리 대화는 디렉터가 대화 칸으로 진행하고, 맞으면 두 구슬이 합쳐지고 틀리거나 이어지지 않으면 갈라진다.
     /// 열린 동안 게임 시간을 멈추고, 움직임은 실제 시간으로 진행한다.
     /// </summary>
@@ -17,8 +17,6 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("단서 정보와 조합 대화를 맡는 디렉터")]
         [SerializeField] private EyeMazeDirector _director;
-        [Tooltip("두 번째 단서를 고르는 동안 열어 두고, 조합하는 동안 닫는 단서 칸")]
-        [SerializeField] private SidePanel _cluePanel;
         [Tooltip("두 번째 단서를 고르라는 안내. 고르는 동안만 보인다")]
         [SerializeField] private GameObject _prompt;
         [Tooltip("처음 고른 구슬. 피벗을 가운데에 둔다")]
@@ -33,7 +31,7 @@ namespace EyeMaze
         [SerializeField] private float _selectLift;
         [Tooltip("두 구슬이 도는 반지름(캔버스 단위)")]
         [SerializeField] private float _orbitRadius = 130f;
-        [Tooltip("단서 칸에서 날아올 때의 처음 크기 배율")]
+        [Tooltip("문 화면 구슬 줄에서 날아올 때의 처음 크기 배율")]
         [SerializeField] private float _startScale = 0.35f;
         [Tooltip("추리 대화 동안 두 구슬이 서서히 다가가 머무는 반지름(캔버스 단위)")]
         [SerializeField] private float _hesitateRadius = 75f;
@@ -96,13 +94,13 @@ namespace EyeMaze
             // 상담을 처음부터 다시 하면 조합 화면을 닫고 게임 시간을 되돌림
             if (_director.ResetCount != _resetCount)
             {
-                End(false);
+                End();
                 return;
             }
             Keyboard kb = Keyboard.current;
             if (_phase == Phase.Select && kb != null && kb.escapeKey.wasPressedThisFrame)
             {
-                End(true);
+                End();
                 return;
             }
             if (_phase != Phase.Orbit && _phase != Phase.Merge && _phase != Phase.Split) return;
@@ -128,7 +126,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조합 화면을 열고 처음 고른 구슬을 단서 칸 자리에서 화면 가운데로 크게 띄운다. 게임 시간을 멈춘다.
+        /// 조합 화면을 열고 처음 고른 구슬을 문 화면 구슬 자리에서 화면 가운데로 크게 띄운다. 게임 시간을 멈춘다.
         /// flag(처음 고른 단서)와 from(단서 줄의 구슬 자리)을 사용하며, 화면 표시, 단계, 게임 시간, 디렉터의 조합 상태를 바꾼다.
         /// </summary>
         public void Begin(string flag, RectTransform from)
@@ -142,7 +140,6 @@ namespace EyeMaze
             gameObject.SetActive(true);
             _director.Combine.BeginCombine(flag);
             _director.Combine.CombineFinished += OnCombineFinished;
-            _cluePanel.SetShown(true);
             _prompt.SetActive(true);
             _keyB.gameObject.SetActive(false);
             SetupKey(_keyA, flag, from);
@@ -157,8 +154,6 @@ namespace EyeMaze
         public void PickSecond(string flag, RectTransform from)
         {
             if (_phase != Phase.Select || flag == _first) return;
-            // 두 단서를 고르면 조합하는 동안 단서 칸을 닫는다.
-            _cluePanel.SetShown(false);
             _prompt.SetActive(false);
             SetupKey(_keyB, flag, from);
             bool talk = _director.Combine.StartCombineTalk(_first, flag);
@@ -318,8 +313,7 @@ namespace EyeMaze
             }
             _keyA.color = madeColor;
             rt.localScale = Vector3.one;
-            // 성공하면 단서 칸은 닫힌 채로 두고, 새 구슬은 단서 칸이 잠깐 나올 때 보인다.
-            End(false);
+            End();
         }
 
         /// <summary>
@@ -356,8 +350,7 @@ namespace EyeMaze
                 ApplyScale(Mathf.Lerp(1f, 0f, Mathf.SmoothStep(0.3f, 1f, k)));
                 yield return null;
             }
-            // 틀렸거나, 이어지지 않거나, 그만두면 단서 칸을 다시 연다.
-            End(true);
+            End();
         }
 
         /// <summary>
@@ -402,10 +395,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 화면을 닫고 게임 시간을 되돌린다. showPanel이면 단서 칸을 연다.
-        /// showPanel과 _savedTimeScale을 사용하며, 단계, 화면 표시, 단서 칸 표시, 게임 시간, 디렉터의 조합 상태를 바꾼다.
+        /// 화면을 닫고 게임 시간을 되돌린다.
+        /// _savedTimeScale을 사용하며, 단계, 화면 표시, 게임 시간, 디렉터의 조합 상태를 바꾼다.
         /// </summary>
-        private void End(bool showPanel)
+        private void End()
         {
             if (_phase == Phase.Idle) return;
             _phase = Phase.Idle;
@@ -413,7 +406,6 @@ namespace EyeMaze
             _director.Combine.CombineFinished -= OnCombineFinished;
             _director.Combine.EndCombine();
             Time.timeScale = _savedTimeScale;
-            if (showPanel) _cluePanel.SetShown(true);
             gameObject.SetActive(false);
         }
 

@@ -153,11 +153,17 @@ namespace EyeMaze
             if (IsHidden) CarveState(out drawn, out glimpse, out carving);
             float heat = Mathf.Max(flash, carving ? 1f : 0f);
             float glow = GlowAmount();
-            // 보통 벽은 상처가 드러나는 만큼 어두워져 상처를 돋보이게 한다.
             float hiddenAlpha = IsHidden
                 ? (drawn > 0f ? Mathf.Max(Mathf.Max(_maze.HiddenWallAlpha, _discovered ? 1f : 0f), Mathf.Max(glimpse, flash)) : 0f)
-                : _maze.NormalWallAlpha;
+                : 1f;
             Color baseColor = IsHidden ? _maze.HiddenWallColor : _maze.WallColor;
+            // 보통 벽은 상처가 드러나는 만큼 바탕색 쪽으로 어두워져 상처를 돋보이게 한다. 투명도로 어둡게 하면 벽이 만나는 곳이 겹쳐 밝아진다.
+            if (!IsHidden)
+            {
+                Color dim = _maze.WallDimColor;
+                float k = _maze.NormalWallAlpha;
+                baseColor = new Color(Mathf.Lerp(dim.r, baseColor.r, k), Mathf.Lerp(dim.g, baseColor.g, k), Mathf.Lerp(dim.b, baseColor.b, k), baseColor.a);
+            }
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
             int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow));
             if (key == _drawnKey) return;

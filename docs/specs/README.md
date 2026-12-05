@@ -31,6 +31,6 @@
 | 층 문 여는 조건 | `dialogue`(DLG-11, DLG-12) + `memory-fragments`(MEM-08) |
 | 새 회상 | `memory-fragments` + 감정이 바뀌면 `emotion-maze` + 문을 열면 `dialogue` |
 | 눈 위 표현(눈물, 떨림, 눈꺼풀) | `emotion-maze`(EMO-02) + `blink-maze`(BLINK-05) |
-| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) + `memory-fragments`(MEM-09) |
+| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) |
 | 새 컷신 구간 | 그 영역 + `dialogue`(DLG-09 빨리감기) |
 | 엔딩 조건 | `dialogue-editor`(EDITOR-10) |

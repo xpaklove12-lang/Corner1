@@ -1173,6 +1173,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\uC0C1\uD669 \uCC3D"
       objectReference: {fileID: 0}
+    - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8119430800167180792, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
       propertyPath: m_Enabled
       value: 1

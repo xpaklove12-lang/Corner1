@@ -60,16 +60,6 @@ namespace EyeMaze
             || (MessageHoldsMaze && !_ctx.Messages.IsFreeMoveBark)
             || _ctx.Keys.Pending || _ctx.Combine.IsCombining || S.PanelBrowsing;
 
-        /// <summary>파편 요약 패널을 열 수 있는 상태인지</summary>
-        public bool CanOpenRecap => Application.isPlaying && _ctx.Setup.AcceptInput && S.Mode != Mode.Ending && !S.InAbyss && !S.Reading
-            && !_ctx.Dialogue.IsReadingResponse && !BlinkPlaying && !WallChangePlaying && !ModalInput.Blocks(Modal.DialogueLog)
-            // 문을 연 뒤 경련하거나 심연으로 빨려 들어가는 중에는 조사하기 창을 열지 않음
-            && !DoorConvulsing && !AbyssPulling;
-
-        /// <summary>파편을 주운 뒤의 조사 글이나 그 파편의 대화가 아직 이어지는 중이라 단서 칸을 꺼내지 말아야 하는지</summary>
-        public bool ClueRevealHeld => _ctx.Messages.HasQueuedLines || MessageHoldsMaze || (S.MazeStage && S.Mode == Mode.Talk) || _ctx.Gates.IsRevealing
-            || _ctx.Triggers.HasPendingPickup;
-
         /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
         public bool CanResumeMaze => S.MazeStage && S.Mode == Mode.Talk && !_ctx.Dialogue.IsReadingResponse && !_ctx.Inquiry.Conclusion.Active;
 

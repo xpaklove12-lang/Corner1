@@ -10,7 +10,7 @@ namespace EyeMaze
     public class CenterCaption : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("자막 전체의 투명도를 바꾸는 CanvasGroup. 씬에서는 투명하게 둔다")]
+        [Tooltip("자막 전체의 투명도를 바꾸는 CanvasGroup. 플레이가 시작되면 투명하게 내린다")]
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private Text _text;
 
@@ -19,6 +19,20 @@ namespace EyeMaze
         [SerializeField] private float _fadeSeconds = 0.3f;
 
         private bool _shown;
+
+        void Awake()
+        {
+            // 편집 모드에서 보이도록 프리팹은 불투명하게 저장하고, 플레이가 시작될 때 투명하게 내린다.
+            _group.alpha = 0f;
+        }
+
+        void OnDisable()
+        {
+            // 꺼진 동안에는 사라지는 연출이 돌지 않으므로, 다시 켜질 때 남은 글이 천천히 사라지지 않게 바로 숨긴다.
+            if (!Application.isPlaying) return;
+            _shown = false;
+            _group.alpha = 0f;
+        }
 
         void Update()
         {

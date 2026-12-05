@@ -10,12 +10,11 @@ namespace EyeMaze
     {
         None = 0,
         DialogueLog = 1 << 0,
-        Recap = 1 << 1,
         Situation = 1 << 2,
         Hologram = 1 << 3,
         Call = 1 << 4,
-        /// <summary>만남 화면 입력을 막는 네 창(대화 기록, 기억 요약, 상황 창, 상담 기록 홀로그램)</summary>
-        Encounter = DialogueLog | Recap | Situation | Hologram,
+        /// <summary>만남 화면 입력을 막는 세 창(대화 기록, 상황 창, 상담 기록 홀로그램)</summary>
+        Encounter = DialogueLog | Situation | Hologram,
     }
 
     /// <summary>
