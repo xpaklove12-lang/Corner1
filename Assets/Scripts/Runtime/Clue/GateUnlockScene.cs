@@ -116,7 +116,10 @@ namespace EyeMaze
         {
             // 대화 기록 창이 열려 있으면 장면을 멈춘다.
             if (!_open || ModalInput.Blocks(Modal.DialogueLog)) return;
+            float before = _elapsed;
             _elapsed += Time.unscaledDeltaTime;
+            // 구슬이 홈에 앉는 때와 빛줄기가 뻗기 시작하는 때를 이번 프레임에 지났으면 그 소리를 낸다.
+            PlayCrossedSounds(before, _elapsed);
             Apply();
             if (_elapsed < TotalSeconds()) return;
             Action done = _onFinished;
@@ -145,6 +148,8 @@ namespace EyeMaze
             _weakLines.color = _linesColor;
             _midLines.color = _linesColor;
             _onFinished = onFinished;
+            // 장면 창이 새로 열리는 순간 창 소리를 낸다.
+            if (!_open) GameSound.Play(SoundCue.PanelOpen);
             _open = true;
             _elapsed = 0f;
             Apply();
@@ -159,7 +164,21 @@ namespace EyeMaze
             _onFinished = null;
             if (!_open) return;
             _open = false;
+            // 장면 창이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 진행 시간이 이번 프레임에 구슬이 홈에 앉는 때나 빛줄기가 뻗기 시작하는 때를 지났으면 그 소리를 낸다.
+        /// from과 to(지난 프레임과 이번 프레임의 진행 시간), 각 구간의 시간 설정값을 사용하며, 상태는 바꾸지 않는다.
+        /// </summary>
+        private void PlayCrossedSounds(float from, float to)
+        {
+            float seatFrom = _appearSeconds + _pushSeconds + _pauseSeconds;
+            float linesFrom = seatFrom + _seatSeconds + _releaseSeconds + _handOutSeconds + _shakeSeconds;
+            if (from < seatFrom && to >= seatFrom) GameSound.Play(SoundCue.OrbSeat);
+            if (from < linesFrom && to >= linesFrom) GameSound.Play(SoundCue.LightBeam);
         }
 
         /// <summary>

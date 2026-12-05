@@ -33,6 +33,8 @@ namespace EyeMaze
         /// </summary>
         public void SetShown(bool shown, string text)
         {
+            // 매 프레임 불리므로 보이기가 바뀌는 순간에만 창 소리를 낸다.
+            if (shown != _shown) GameSound.Play(shown ? SoundCue.PanelOpen : SoundCue.PanelClose);
             _shown = shown;
             if (shown && _text.text != text) _text.text = text;
         }

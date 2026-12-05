@@ -303,7 +303,13 @@ namespace EyeMaze
             bool present = _guest.Present;
             // 첫 프레임에는 이미 앉아 있던 손님을 들어오는 중으로 보지 않는다.
             if (!_guestInit) { _guestInit = true; _guestWasPresent = present; }
-            if (present && !_guestWasPresent) { _guestT = 0f; _guestLeaving = false; }
+            if (present && !_guestWasPresent)
+            {
+                _guestT = 0f;
+                _guestLeaving = false;
+                // 손님이 들어오기 시작하면 옷 스치고 의자에 앉는 소리를 낸다.
+                GameSound.Play(SoundCue.ChairSit);
+            }
             // 손님이 방을 떠나면 나가는 연출을 시작하도록 추가
             if (!present && _guestWasPresent) _guestLeaving = true;
             _guestWasPresent = present;

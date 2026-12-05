@@ -220,6 +220,10 @@ namespace EyeMaze
             // 동공 한가운데를 향하는 방향으로 시선을 늘여 끌려가는 모습을 보인다.
             Vector2 local = Cursor.transform.localPosition;
             _abyssPullDir = local.sqrMagnitude > 1e-8f ? -local.normalized : Vector2.zero;
+            // 끌려 들어가는 소리를 내고, 미로 음악과 심장 소리는 끌려가는 시간 동안 잦아들게 한다.
+            GameSound.Play(SoundCue.AbyssPull);
+            GameSound.StopLoop(SoundLoop.MazeMusic, _abyssPullSeconds);
+            GameSound.StopLoop(SoundLoop.MazeHeartbeat, _abyssPullSeconds);
         }
 
         /// <summary>

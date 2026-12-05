@@ -114,6 +114,8 @@ namespace EyeMaze
         {
             if (ModalInput.IsOpen(Modal.DialogueLog)) return;
             ModalInput.Open(Modal.DialogueLog);
+            // 대화 기록 창이 열리는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelOpen);
             if (_pauseGame)
             {
                 _savedTimeScale = Time.timeScale;
@@ -134,6 +136,8 @@ namespace EyeMaze
         {
             if (!ModalInput.IsOpen(Modal.DialogueLog)) return;
             ModalInput.Close(Modal.DialogueLog);
+            // 대화 기록 창이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             if (_pauseGame) Time.timeScale = _savedTimeScale;
             _window.SetActive(false);
         }

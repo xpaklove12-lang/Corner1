@@ -122,6 +122,7 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             bool selecting = _combiner.IsSelecting;
             int count = ShownCount();
+            int indexBefore = _index;
             if (kb != null && count > 0)
             {
                 if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) _index--;
@@ -135,6 +136,8 @@ namespace EyeMaze
                 _index = (_index + (left ? count - 1 : 1)) % count;
             }
             HoverSelect(count);
+            // 키나 마우스로 고른 구슬이 바뀌면 커서 소리를 낸다.
+            if (_index != indexBefore) GameSound.Play(SoundCue.CursorMove);
             Refresh();
             if (kb == null) return;
             // 합치기 취소의 Esc는 조합 화면이 받으므로 그 프레임에는 화면을 닫지 않는다.
@@ -167,6 +170,8 @@ namespace EyeMaze
                 ShowContent(true);
             }
             if (_view == view) return;
+            // 화면이 열리거나 닫히는 순간 창 소리를 낸다.
+            if ((_view == View.Closed) != (view == View.Closed)) GameSound.Play(view == View.Closed ? SoundCue.PanelClose : SoundCue.PanelOpen);
             if (_view == View.Closed) _index = Mathf.Max(0, ShownCount() - 1);
             _view = view;
             bool open = view != View.Closed;

@@ -58,6 +58,11 @@ namespace EyeMaze
         /// 패널을 보일지 숨길지 정한다. 움직임은 Update에서 진행한다.
         /// shown을 사용하며, IsShown을 바꾼다.
         /// </summary>
-        public void SetShown(bool shown) => IsShown = shown;
+        public void SetShown(bool shown)
+        {
+            // 패널이 나오거나 들어가기 시작하는 순간 창 소리를 낸다.
+            if (shown != IsShown) GameSound.Play(shown ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            IsShown = shown;
+        }
     }
 }
