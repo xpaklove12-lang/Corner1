@@ -261,14 +261,14 @@ namespace EyeMaze
                 _movement.Moved -= Fragments.CheckFragment;
                 _movement.GateBlocked -= Explorer.GateBlocked;
                 _movement.EnteredAbyss -= Ending.EnterAbyss;
-                _movement.EnteredPupil -= DiveDeeper;
+                _movement.EnteredPupil -= Explorer.DiveDeeper;
                 _movement.CoreTouched -= Ending.TouchCore;
                 if (on)
                 {
                     _movement.Moved += Fragments.CheckFragment;
                     _movement.GateBlocked += Explorer.GateBlocked;
                     _movement.EnteredAbyss += Ending.EnterAbyss;
-                    _movement.EnteredPupil += DiveDeeper;
+                    _movement.EnteredPupil += Explorer.DiveDeeper;
                     _movement.CoreTouched += Ending.TouchCore;
                 }
             }
@@ -357,27 +357,12 @@ namespace EyeMaze
         public void SetInputEnabled(bool on) => _acceptInput = on;
 
         /// <summary>
-        /// 동공에 닿아 다음 깊이로 파고든다. 파고드는 장면이 없는 씬이면 깊이를 바로 올리고 시선을 새 깊이의 가장 바깥 칸에 둔다.
-        /// 미로의 깊이와 시선의 칸을 사용하며, 파고드는 장면을 시작하거나 미로의 깊이와 시선 위치를 바꾼다.
-        /// </summary>
-        private void DiveDeeper()
-        {
-            if (_dive != null) { _dive.Begin(); return; }
-            int sector = _cursor.Sector;
-            _maze.Depth = _maze.Depth + 1;
-            _cursor.SnapTo(_maze.DepthFirstRing, sector);
-            OnDiveFinished();
-        }
-
-        /// <summary>
-        /// 다음 깊이에 다 들어오면 깜빡임 시간을 처음부터 세고 눈을 한 번 깜빡인다. 깜빡임이 끝나야 움직일 수 있다.
-        /// 입력값은 없으며, 깜빡임 컴포넌트의 깜빡임 시간과 깜빡임 단계를 바꾼다. 깜빡임 컴포넌트가 없으면 건너뛴다.
+        /// 다음 깊이에 다 들어오면 깜빡임 시간을 처음부터 센다. 들어오자마자 깜빡이지 않게 한다.
+        /// 입력값은 없으며, 깜빡임 컴포넌트의 깜빡임 시간을 바꾼다. 깜빡임 컴포넌트가 없으면 건너뛴다.
         /// </summary>
         private void OnDiveFinished()
         {
-            if (_blink == null) return;
-            _blink.RestartInterval();
-            _blink.Begin();
+            if (_blink != null) _blink.RestartInterval();
         }
 
         /// <summary>

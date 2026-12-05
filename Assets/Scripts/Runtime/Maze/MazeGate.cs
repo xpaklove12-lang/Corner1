@@ -172,7 +172,7 @@ namespace EyeMaze
             // 깊이 옵션을 켠 미로에서는 지금 깊이의 문만 보인다.
             float depthShow = _maze.RingVisibility(_ring, true);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
-            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), HashCode.Combine(_visualAlpha, _pulseAlpha, depthShow));
+            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), HashCode.Combine(_visualAlpha, _pulseAlpha, depthShow, _maze.DepthFade, _maze.DepthBackground));
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -180,7 +180,8 @@ namespace EyeMaze
             Shapes.SetArc(_line, _maze.RingInner(_ring), _sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f, 6);
             // 잠긴 문 굵기에 문마다 정한 배율을 곱함
             _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f * _lockedWidthScale);
-            Color c = open ? _openColor : _lockedColor;
+            // 깊이를 오가는 동안에는 반투명 대신 바탕색과 섞어 흐리게 한다.
+            Color c = _maze.FadeToBackground(open ? _openColor : _lockedColor);
             // 문 색에 표시 투명도를 곱함
             c.a *= Mathf.Lerp(0.5f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * _visualAlpha * (dissolved ? 0f : 1f) * (open ? 1f : _pulseAlpha) * depthShow;
             Shapes.SetColor(_line, c);

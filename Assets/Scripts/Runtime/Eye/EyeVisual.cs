@@ -139,7 +139,7 @@ namespace EyeMaze
             DrawTear();
             float irisRadius = _maze != null ? _maze.OuterRadius : 3f;
             // 깊이 옵션을 켠 미로에서는 지금 깊이의 바탕색을 홍채 색으로 쓴다.
-            Color irisBase = _maze != null && _maze.CurrentLook != null ? _maze.CurrentLook.BackgroundColor : _irisColor;
+            Color irisBase = (_maze != null ? _maze.DepthBackground : null) ?? _irisColor;
             // 감정의 홍채 색조가 바뀌어도 다시 그림
             int key = HashCode.Combine(
                 HashCode.Combine(_scleraWidth, _scleraHeight, _scleraColor, irisBase, _rimColor, irisRadius, _focus, _irisDiscPadding),

@@ -111,6 +111,8 @@ namespace EyeMaze
         // Play 중 지금 깊이와, 파고드는 동안 지금 깊이의 미로를 흐리게 하는 배율
         [NonSerialized] private int _depth;
         [NonSerialized] private float _depthFade = 1f;
+        // 새 깊이에 들어오는 동안 눈 속 바탕색이 앞 깊이 색에서 새 깊이 색으로 바뀐 정도(1이면 다 바뀜)
+        [NonSerialized] private float _depthArrive = 1f;
 
         public int Rings => _rings;
         public int Sectors => _sectors;
@@ -136,7 +138,7 @@ namespace EyeMaze
         /// <summary>보통 벽에 곱하는 밝기. 무늬가 있으면 숨은 벽이 드러나는 만큼 어두워져 무늬가 떠오른다.</summary>
         public float NormalWallAlpha => _hasPattern ? Mathf.Lerp(1f, _revealedNormalWallAlpha, _hiddenWallAlpha) : 1f;
         /// <summary>보통 벽이 어두워질 때 섞는 바탕색</summary>
-        public Color WallDimColor => CurrentLook != null ? CurrentLook.BackgroundColor : _wallDimColor;
+        public Color WallDimColor => DepthBackground ?? _wallDimColor;
         // 연출 오브젝트가 같은 선 재질을 쓰도록 공개
         public Material LineMaterial => _lineMaterial;
         /// <summary>열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)</summary>
@@ -162,8 +164,24 @@ namespace EyeMaze
         public int GateCount => _depthMode ? DepthCount : LayerCount;
         /// <summary>깊이 수. 깊이 옵션이 꺼져 있으면 1이다.</summary>
         public int DepthCount => _depthMode ? Mathf.CeilToInt(LayerCount / (float)_layersPerDepth) : 1;
-        /// <summary>지금 깊이의 미로를 그리는 배율(0~1). 파고드는 장면이 바꾼다.</summary>
+        /// <summary>지금 깊이의 미로가 보이는 정도(0~1). 0이면 벽과 문이 바탕색에 녹아 보이지 않는다. 파고드는 장면이 바꾼다.</summary>
         public float DepthFade { get => _depthFade; set => _depthFade = Mathf.Clamp01(value); }
+        /// <summary>새 깊이에 들어오는 동안 눈 속 바탕색이 새 깊이 색으로 바뀐 정도(0~1). 파고드는 장면이 바꾼다.</summary>
+        public float DepthArrive { get => _depthArrive; set => _depthArrive = Mathf.Clamp01(value); }
+        /// <summary>
+        /// 지금 눈 속 바탕색. 깊이 옵션이 꺼져 있거나 깊이 모양이 없으면 null이다. 새 깊이에 들어오는 동안에는 앞 깊이 색에서 새 깊이 색으로 바뀌어 간다.
+        /// </summary>
+        public Color? DepthBackground
+        {
+            get
+            {
+                if (CurrentLook == null) return null;
+                Color now = CurrentLook.BackgroundColor;
+                int before = Depth - 1;
+                if (_depthArrive >= 1f || before < 0 || before >= _depthLooks.Length) return now;
+                return Color.Lerp(_depthLooks[before].BackgroundColor, now, _depthArrive);
+            }
+        }
         /// <summary>지금 깊이의 가장 바깥 고리. 깊이 옵션이 꺼져 있으면 0이다.</summary>
         public int DepthFirstRing => Depth * _layersPerDepth * _ringsPerLayer;
         /// <summary>지금 깊이의 가장 안쪽 고리. 깊이 옵션이 꺼져 있으면 마지막 고리다.</summary>
@@ -282,14 +300,24 @@ namespace EyeMaze
         public bool IsPupilRing(int ring) => ring == DepthLastRing;
 
         /// <summary>
-        /// 그 고리의 벽, 문, 파편을 얼마나 보일지 계산한다. 지금 깊이가 아닌 고리는 0이고, 원호는 지금 깊이의 바깥 테두리도 보인다.
-        /// ring과 arc(원호 벽이나 문인지)를 사용하며, 깊이 옵션이 꺼져 있으면 1, 켜져 있으면 0 또는 DepthFade를 반환한다.
+        /// 그 고리의 벽, 문, 파편을 보일지 계산한다. 지금 깊이가 아닌 고리는 0이고, 원호는 지금 깊이의 바깥 테두리도 보인다.
+        /// ring과 arc(원호 벽이나 문인지)를 사용하며, 깊이 옵션이 꺼져 있으면 1, 켜져 있으면 0 또는 1을 반환한다.
         /// </summary>
         public float RingVisibility(int ring, bool arc)
         {
             if (!_depthMode) return 1f;
             int outermost = arc ? DepthFirstRing - 1 : DepthFirstRing;
-            return ring >= outermost && ring <= DepthLastRing ? _depthFade : 0f;
+            return ring >= outermost && ring <= DepthLastRing ? 1f : 0f;
+        }
+
+        /// <summary>
+        /// 벽이나 문 색을 깊이가 보이는 정도만큼 눈 속 바탕색과 섞는다. 반투명하게 하지 않아 선 끝이 겹치는 곳이 밝게 보이지 않는다.
+        /// color와 DepthFade, DepthBackground를 사용하며, 섞은 색(투명도는 그대로)을 반환한다. 깊이 옵션이 꺼져 있으면 그대로 반환한다.
+        /// </summary>
+        public Color FadeToBackground(Color color)
+        {
+            if (_depthFade >= 1f || DepthBackground is not Color bg) return color;
+            return new Color(Mathf.Lerp(bg.r, color.r, _depthFade), Mathf.Lerp(bg.g, color.g, _depthFade), Mathf.Lerp(bg.b, color.b, _depthFade), color.a);
         }
 
         /// <summary>

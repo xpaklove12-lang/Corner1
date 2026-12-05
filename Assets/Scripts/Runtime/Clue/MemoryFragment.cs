@@ -104,7 +104,7 @@ namespace EyeMaze
         public float BodyDiameter => _maze.RingWidth * BODY_SIZE_RATIO;
         // 후광이 쓰는 맥동 없는 색과 맥동 파형(0~1) 추가
         /// <summary>깊이 옵션을 켠 미로에서 이 파편을 보이는 정도(0~1). 지금 깊이가 아니면 0이다.</summary>
-        public float DepthShow => _maze != null ? _maze.RingVisibility(_ring, false) : 1f;
+        public float DepthShow => _maze != null ? _maze.RingVisibility(_ring, false) * _maze.DepthFade : 1f;
         public Color MazeColor
         {
             get

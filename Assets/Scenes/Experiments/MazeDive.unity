@@ -5014,15 +5014,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._wallColor.b
-      value: 0.58
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._wallColor.g
-      value: 0.62
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._wallColor.r
-      value: 0.93
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._wallColor.a
@@ -5030,23 +5030,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._wallColor.b
-      value: 0.32
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._wallColor.g
-      value: 0.3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._wallColor.r
-      value: 0.96
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._blinkSeconds
-      value: 8
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._blinkSeconds
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[0]._wallWidthScale
@@ -5054,11 +5054,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._wallWidthScale
-      value: 0.8
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._wallWidthScale
-      value: 0.6
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[0]._backgroundColor.a
@@ -5070,15 +5070,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._backgroundColor.b
-      value: 0.035
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._backgroundColor.g
-      value: 0.025
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[1]._backgroundColor.r
-      value: 0.07
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._backgroundColor.a
@@ -5086,11 +5086,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._backgroundColor.b
-      value: 0.02
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[2]._backgroundColor.r
-      value: 0.13
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1400202067720348978, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: m_Positions.Array.data[0].x
@@ -12350,13 +12350,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14351d15259deea44a628369d3b0b777, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeDive
-  _camera: {fileID: 1413807250}
-  _zoomSeconds: 0.9
-  _zoomScale: 3.5
-  _fadeOutFrom: 0.3
-  _growSeconds: 1.1
-  _growFromScale: 0.08
-  _cameraReturnPortion: 0.45
+  _diveSeconds: 1
+  _oldFadeFrom: 0.25
+  _newFadeUntil: 0.6
+  _cursorUntil: 0.45
 --- !u!1001 &4150313800718166709
 PrefabInstance:
   m_ObjectHideFlags: 0

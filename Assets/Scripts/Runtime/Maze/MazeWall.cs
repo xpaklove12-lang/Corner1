@@ -167,6 +167,8 @@ namespace EyeMaze
             // 깊이 옵션을 켠 미로에서는 지금 깊이의 벽만 보인다.
             float depthShow = _maze.RingVisibility(_ring, _kind == Kind.Arc);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
+            // 깊이를 오가는 동안에는 반투명 대신 바탕색과 섞어 흐리게 한다.
+            baseColor = _maze.FadeToBackground(baseColor);
             int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow));
             if (key == _drawnKey) return;
             _drawnKey = key;
