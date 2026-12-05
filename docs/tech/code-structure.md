@@ -9,12 +9,12 @@
 | 한 클래스가 대화 진행, 단서와 조합, 문 질문과 결론, 엔딩, 파편 줍기, 말풍선, 리셋을 다 맡는다. public 멤버가 127개다 | `EyeMazeDirector`(2839줄) | 단일 책임 |
 | 다른 클래스가 디렉터 상태를 직접 바꾼다. `Message`를 5개 클래스가, `AcceptInput`을 `GameFlow`가 10곳에서 쓴다 | `ClueActionMenu`, `ClueCombiner`, `MazeBoomField`, `EyeMazeMovement`, `GameFlow` | 캡슐화 |
 | 디렉터에서 떼어 낸 컴포넌트가 다시 디렉터 메서드를 부른다. 서로가 서로를 안다 | `EyeMazeMovement`, `EyeMazeBlink`, `EyeMazeDoorFx` | 의존 방향 |
-| "열려 있으면 입력 막기"가 창마다 static으로 따로 있고, 디렉터가 그 창 클래스를 하나하나 안다 | `DialogueLog`, `FragmentRecapUI`, `SituationPopupUI`, `HologramUI`, `CallHologram` | 중복, 의존 역전 |
+| "열려 있으면 입력 막기"가 창마다 static으로 따로 있고, 디렉터가 그 창 클래스를 하나하나 안다 | `DialogueLog`, `SituationPopupUI`, `MonitorUI`, `CallHologram` | 중복, 의존 역전 |
 | UI가 디렉터 하나에 매달려 필요한 값을 다 꺼내 쓴다 | `ClueActionMenu`(14개), `GameFlow`(22개), `GateClueOrbit`(13개) | 인터페이스 분리 |
 | `GameFlow`가 매 프레임 디렉터의 표시 옵션 넷을 다시 켠다 | `GameFlow.Update` | 캡슐화 |
 | 필드가 없어졌는데 `FieldNPC`가 손님 정보와 걷기·앉기 동작을 함께 든다. 걷기·앉기는 부르는 곳이 없다 | `FieldNPC`, `FieldInteractable` | 단일 책임, 죽은 코드 |
 | 상태 판정이 `_mode ==` 42곳과 조합 bool 수십 개로 흩어져 있다 | `EyeMazeDirector` | 응집 |
-| 여러 역할을 함께 맡은 큰 클래스가 여럿이다 | `RingPuzzle`, `HologramUI`, `EyeMazeMovement`, `IrisMaze`, `BoomSquareMaze`, `GameFlow`, `MazeBoomField`, `RhythmRepairGimmick` | 단일 책임 |
+| 여러 역할을 함께 맡은 큰 클래스가 여럿이다 | `RingPuzzle`, `MonitorUI`, `EyeMazeMovement`, `IrisMaze`, `BoomSquareMaze`, `GameFlow`, `MazeBoomField`, `RhythmRepairGimmick` | 단일 책임 |
 
 잘된 곳은 그대로 둔다. 퍼즐은 `FragmentPuzzle` 추상 클래스를 `RingPuzzle`과 `StoryGimmick` 3종이 상속하는 구조이고, 싱글턴이나 `Find`로 남을 찾는 코드가 거의 없다.
 
@@ -93,7 +93,7 @@
 |---|---|
 | `EyeMazeMovement`(944) | 원형 이동과 칸 이동(격자)을 나눈다 |
 | `RingPuzzle`(1140) | 퍼즐 상태와 판정, 입력, 그리기를 나눈다 |
-| `HologramUI`(1025) | 목록, 큰 창, 스크롤과 열고 닫기를 나눈다 |
+| `MonitorUI`(1025, 옛 이름 `HologramUI`) | 목록, 큰 창, 스크롤과 열고 닫기를 나눈다 |
 | `IrisMaze`(884) | 미로 만들기, 벽 그리기, 칸 질의를 나눈다 |
 | `BoomSquareMaze`(883), `MazeBoomField`(610) | 격자 만들기와 폭발 판정, 그리기를 나눈다 |
 | `GameFlow`(734) | 장면 상태 흐름과 카메라, 대화 상자 표시를 나눈다 |
@@ -126,7 +126,7 @@ MonoBehaviour를 둘로 나눠야 하면 새 컴포넌트를 같은 오브젝트
 - 4단계 끝: 디렉터를 위 표의 클래스로 나눔. 디렉터 2839줄 → 425줄(Inspector 필드와 연결, Update 순서, 다시 하기 순서). 나눈 클래스는 모두 500줄 이하다
 - 5단계 끝: UI, GameFlow, 에디터가 디렉터의 속성으로 해당 클래스를 꺼내 쓴다. 결론 구슬과 열쇠 대화 상태는 읽기 전용 인터페이스(`IConclusionView`, `IKeyGateTalkView`)로만 보인다
 - 6단계 끝: `FieldNPC`의 죽은 걷기 코드 삭제, `Client`로 이름 변경(GUID 유지)
-- 7단계 끝: 쓰지 않는 폭발 미로 코드와 프리팹을 지웠다. `RingPuzzle`(1140 → 522), `HologramUI`(1008 → 542), `IrisMaze`(884 → 575), `EyeMazeMovement`(864 → 545), `GameFlow`(732 → 580), `RhythmRepairGimmick`(554 → 528)에서 역할이 분명한 부분을 일반 클래스로 뺐다. 남은 줄은 대부분 Inspector 필드와 그 컴포넌트 자체의 일이라 partial로 파일만 쪼개지는 않았다
+- 7단계 끝: 쓰지 않는 폭발 미로 코드와 프리팹을 지웠다. `RingPuzzle`(1140 → 522), `HologramUI`(1008 → 542, 지금 `MonitorUI`), `IrisMaze`(884 → 575), `EyeMazeMovement`(864 → 545), `GameFlow`(732 → 580), `RhythmRepairGimmick`(554 → 528)에서 역할이 분명한 부분을 일반 클래스로 뺐다. 남은 줄은 대부분 Inspector 필드와 그 컴포넌트 자체의 일이라 partial로 파일만 쪼개지는 않았다
 - 8단계 끝: 영역 스펙 코드 단서를 옮겨 간 클래스 이름으로 고쳤다
 
 남은 것

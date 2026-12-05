@@ -1,0 +1,147 @@
+using System.Collections.Generic;
+
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 상담 기록의 상태. 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수를 담는다.
+    /// 씬을 넘어가도 남고, Play를 새로 시작하면 지운다.
+    /// </summary>
+    public static class HologramRecords
+    {
+        private static readonly List<HologramProfile> _met = new List<HologramProfile>();
+        private static readonly Dictionary<HologramProfile, int> _written = new Dictionary<HologramProfile, int>();
+        // 저장 누름으로 확정한 글자 수를 쓴 글자 수와 따로 둔다.
+        private static readonly Dictionary<HologramProfile, int> _saved = new Dictionary<HologramProfile, int>();
+        private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
+        private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
+        private static readonly List<string> _clueOrder = new List<string>();
+
+        /// <summary>만난 순서대로 놓인 사람들</summary>
+        public static IReadOnlyList<HologramProfile> Met => _met;
+
+        /// <summary>가장 최근에 만난 사람 (없으면 null)</summary>
+        public static HologramProfile LastMet => _met.Count > 0 ? _met[_met.Count - 1] : null;
+
+        /// <summary>
+        /// Play를 새로 시작할 때 상태를 처음으로 돌린다.
+        /// 입력값은 없으며, _met, _written, _saved, _consulted, _nameKnown을 바꾼다.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _met.Clear();
+            _written.Clear();
+            _saved.Clear();
+            _consulted.Clear();
+            _nameKnown.Clear();
+            _clueOrder.Clear();
+        }
+
+        /// <summary>
+        /// 사람을 만난 사람 목록에 넣는다. 이미 있으면 맨 뒤로 옮겨 가장 최근에 만난 사람으로 둔다.
+        /// profile을 사용하며, _met을 바꾼다.
+        /// </summary>
+        public static void Meet(HologramProfile profile)
+        {
+            if (profile == null) return;
+            _met.Remove(profile);
+            _met.Add(profile);
+        }
+
+        /// <summary>
+        /// 사람의 이름을 알게 된 것으로 적는다. 한 번 적으면 씬이 넘어가도 남는다.
+        /// profile을 사용하며, _nameKnown을 바꾼다.
+        /// </summary>
+        public static void KnowName(HologramProfile profile)
+        {
+            if (profile != null) _nameKnown.Add(profile);
+        }
+
+        /// <summary>
+        /// 사람의 이름을 아는지 가져온다.
+        /// profile을 사용하며, 이름을 알면 true를 반환한다.
+        /// </summary>
+        public static bool NameKnown(HologramProfile profile)
+        {
+            return profile != null && _nameKnown.Contains(profile);
+        }
+
+        /// <summary>
+        /// 사람의 기록을 몇 글자까지 썼는지 가져온다.
+        /// profile을 사용하며, 쓴 글자 수(쓴 적 없으면 0)를 반환한다.
+        /// </summary>
+        public static int Written(HologramProfile profile)
+        {
+            return profile != null && _written.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 사람의 기록을 몇 글자까지 썼는지 적는다.
+        /// profile과 count를 사용하며, _written을 바꾼다.
+        /// </summary>
+        public static void SetWritten(HologramProfile profile, int count)
+        {
+            if (profile == null) return;
+            _written[profile] = Mathf.Max(0, count);
+        }
+
+        /// <summary>
+        /// 사람의 기록을 몇 글자까지 저장했는지 가져온다.
+        /// profile을 사용하며, 저장한 글자 수(저장한 적 없으면 0)를 반환한다.
+        /// </summary>
+        public static int Saved(HologramProfile profile)
+        {
+            return profile != null && _saved.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 지금까지 쓴 글자 수를 저장한 것으로 적는다.
+        /// profile과 _written을 사용하며, _saved를 바꾼다.
+        /// </summary>
+        public static void Save(HologramProfile profile)
+        {
+            if (profile == null) return;
+            _saved[profile] = Written(profile);
+        }
+
+        /// <summary>
+        /// 사람과 상담을 몇 번 마쳤는지 가져온다. 마친 상담 수만큼 기록 판의 칸이 열린다.
+        /// profile을 사용하며, 마친 상담 수(없으면 0)를 반환한다.
+        /// </summary>
+        public static int Consulted(HologramProfile profile)
+        {
+            return profile != null && _consulted.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 켜진 것을 본 순서로 적는다. 이미 적은 플래그는 그대로 둔다.
+        /// id를 사용하며, _clueOrder를 바꾼다.
+        /// </summary>
+        public static void NoteClue(string id)
+        {
+            if (!string.IsNullOrEmpty(id) && !_clueOrder.Contains(id)) _clueOrder.Add(id);
+        }
+
+        /// <summary>
+        /// 구슬 플래그가 몇 번째로 켜졌는지 가져온다.
+        /// id와 _clueOrder를 사용하며, 순서(적지 않았으면 int.MaxValue)를 반환한다.
+        /// </summary>
+        public static int ClueRank(string id)
+        {
+            int index = _clueOrder.IndexOf(id);
+            return index >= 0 ? index : int.MaxValue;
+        }
+
+        /// <summary>
+        /// 사람과의 상담을 한 번 마친 것으로 센다.
+        /// profile을 사용하며, _consulted를 바꾼다.
+        /// </summary>
+        public static void AddConsultation(HologramProfile profile)
+        {
+            if (profile == null) return;
+            _consulted[profile] = Consulted(profile) + 1;
+        }
+    }
+}

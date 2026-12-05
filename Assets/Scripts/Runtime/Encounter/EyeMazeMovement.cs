@@ -79,6 +79,8 @@ namespace EyeMaze
         public event Action<MazeGate> GateBlocked;
         /// <summary>미로의 가장 안쪽을 지나 동공(심연)에 들어섰을 때</summary>
         public event Action EnteredAbyss;
+        /// <summary>깊이 옵션을 켠 미로에서 다음 깊이가 있는 동공에 닿았다</summary>
+        public event Action EnteredPupil;
         /// <summary>동공 한가운데의 가장 반짝이는 파편에 닿았을 때</summary>
         public event Action CoreTouched;
         private IrisMaze Maze => _context.Maze;
@@ -109,10 +111,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 칸 단위 걸음이 동공 한가운데에 닿으면 심연에 들어섰다고 알리고, 가운데에 도착했으므로 파편 닿음 판정을 바로 한다.
-        /// 입력값은 없으며, EnteredAbyss를 알리고 시선 위치와 파편 닿음을 바꾼다.
+        /// 다음 깊이가 있는 동공이면 심연 대신 EnteredPupil만 알린다.
+        /// 입력값은 없으며, EnteredAbyss나 EnteredPupil을 알리고 시선 위치와 파편 닿음을 바꾼다.
         /// </summary>
         void IGridStepHost.OnStepEnteredAbyss()
         {
+            if (Maze.HasDeeperDepth) { EnteredPupil?.Invoke(); return; }
             EnteredAbyss?.Invoke();
             MoveInAbyss(Vector2.zero);
         }
@@ -409,7 +413,11 @@ namespace EyeMaze
                 if (CanCrossArc(ring, s, r, ref a))
                 {
                     r = target;
-                    if (ring == Maze.Rings - 1 && r < innerB) EnteredAbyss?.Invoke();
+                    if (Maze.IsPupilRing(ring) && r < innerB)
+                    {
+                        if (Maze.HasDeeperDepth) EnteredPupil?.Invoke();
+                        else EnteredAbyss?.Invoke();
+                    }
                     return;
                 }
                 r = Mathf.Max(r, innerB + m);

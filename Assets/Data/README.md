@@ -14,8 +14,8 @@ Data/
     Eunjae_Day1.csv    ← 은재 1회차 (은재 어머니의 필드 대사 포함)
     Navigator_Day1.csv ← 항로 관리자 1회차 (테스트 씬 NavigatorTest)
     Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
-    Facility_Day1.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
-    FacilityManager_Day1.csv ← FacilityEnd: 미로 뒤 나디아와의 대화
+    Facility_Maze.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
+    Facility_End.csv   ← FacilityEnd: 미로 뒤 나디아와의 대화
 ```
 
 CSV는 텍스트 편집기나 스프레드시트로 직접 고칩니다. Unity 에디터에는 이 파일들을 편집하거나 검사하는 메뉴가 없습니다. 잘못된 줄은 게임을 실행할 때 Console에 나옵니다.

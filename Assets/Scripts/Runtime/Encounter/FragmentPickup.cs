@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
 
@@ -56,6 +55,8 @@ namespace EyeMaze
             foreach (MemoryFragment f in All)
             {
                 if (f.Collected || f.Ring != Cursor.Ring || f.WorldSector != Cursor.Sector) continue;
+                // 동공으로 파고드는 동안 지나가는 다음 깊이의 파편은 줍지 않는다.
+                if (!maze.InDepth(f.Ring)) continue;
                 if (Vector3.Distance(pos, maze.CellLocal(f.Ring, f.WorldSector)) > maze.RingWidth * 0.55f) continue;
                 // 새로 나타난 파편은 시선이 그 칸을 벗어났다 다시 들어올 때 줍는다
                 if (_pickupWait.Contains(f)) continue;
@@ -193,18 +194,6 @@ namespace EyeMaze
                 Debug.Log($"[파편] '{f.Title}' 나타남 (고리 {f.Ring}, 칸 {f.WorldSector}, 켜짐 {f.gameObject.activeInHierarchy})", f);
                 if (f.Ring == Cursor.Ring && f.WorldSector == Cursor.Sector) _pickupWait.Add(f);
             }
-        }
-
-        /// <summary>
-        /// 지금 케이스에서 모은 파편 목록을 글로 만든다.
-        /// 활성화된 파편들을 사용하며, 화면에 보일 요약 글을 반환한다.
-        /// </summary>
-        public string CollectedSummary()
-        {
-            MemoryFragment[] all = All;
-            string[] got = all.Where(f => f.Collected).Select(f => "· " + f.Title).ToArray();
-            return Strings.Get("ui.fragments", ("got", got.Length), ("all", all.Length)) + "\n"
-                + (got.Length > 0 ? string.Join("\n", got) : Strings.Get("ui.fragments_none"));
         }
 
         /// <summary>

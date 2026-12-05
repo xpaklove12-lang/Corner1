@@ -21,6 +21,8 @@ namespace EyeMaze
         EyeMazeBlink Blink { get; }
         EyeMazeMovement Movement { get; }
         EyeMazeDoorFx DoorFx { get; }
+        /// <summary>다음 깊이로 파고드는 장면. 없는 씬이면 null이다</summary>
+        EyeMazeDive Dive { get; }
         GateClueOrbit ClueOrbit { get; }
 
         /// <summary>키 입력을 받을지. 필드 화면에 있을 땐 GameFlow가 끈다</summary>

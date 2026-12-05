@@ -159,7 +159,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 열쇠로 연 문 앞 대화가 끝났을 때 미뤄 둔 플래그를 켜고 미로로 돌아간다. 열쇠로 문을 열었거나 새로 열린 문이 있으면 눈이 경련하다 감기며 미로가 바뀐 뒤에 알린다.
-        /// 미뤄 둔 플래그와 열쇠로 문을 열었는지를 사용하며, 플래그, 자동 대화 상태, 모드, 문 연출을 바꾼다.
+        /// 깊이 옵션을 켠 미로에서 지금 깊이의 동공 쪽 문을 열쇠로 열었으면 경련 대신 바로 다음 깊이로 파고든다.
+        /// 미뤄 둔 플래그와 열쇠로 문을 열었는지, 연 문의 고리를 사용하며, 플래그, 자동 대화 상태, 모드, 문 연출이나 파고들기를 바꾼다.
         /// </summary>
         public void FinishAutoTalk()
         {
@@ -168,6 +169,14 @@ namespace EyeMaze
             bool keyOpened = _talk.EndAutoTalk(f => Flags.Set(f));
             _ctx.Explorer.ResumeMaze();
             if (!keyOpened && _ctx.Gates.OpenGateCount() <= openBefore) return;
+            // 깊이 옵션을 켠 미로에서 지금 깊이의 동공 쪽 문을 열었으면, 눈 경련과 미로 바뀜 없이 바로 다음 깊이로 파고든다.
+            IrisMaze maze = _ctx.Maze;
+            if (keyOpened && maze != null && maze.HasDeeperDepth && _ctx.DoorFx != null && _ctx.DoorFx.GateRing == maze.DepthLastRing)
+            {
+                _ctx.DoorFx.EndZoom();
+                _ctx.Explorer.DiveDeeper();
+                return;
+            }
             if (_ctx.DoorFx != null) _ctx.DoorFx.OnDoorTalkFinished();
         }
 

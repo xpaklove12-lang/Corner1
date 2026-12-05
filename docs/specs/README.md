@@ -11,7 +11,7 @@
 | `OPEN` | [`opening.md`](opening.md) | 시작 독백, 초인종, 문 앞 안내, 첫 손님 입장 |
 | `FIELD` | [`field.md`](field.md) | 필드 인물 전신, 걷기·앉기·퇴장, NPC 테두리 |
 | `DLG` | [`dialogue.md`](dialogue.md) | 들여다보기, 선택지 처리, 처음으로 돌아가기, 층 문, 대화 기록, 컷신 빨리감기 |
-| `BLINK` | [`blink-maze.md`](blink-maze.md) | 깜빡임 주기, 깜빡임 회전, 파문 벽 변화, 파편 뒤 벽 재생성 |
+| `BLINK` | [`blink-maze.md`](blink-maze.md) | 깜빡임 주기, 깜빡임 회전, 파문 벽 변화, 파편 뒤 벽 재생성, 깊이 미로와 파고들기 |
 | `BURDEN` | [`burden.md`](burden.md) | 벽·잠긴 문 부딪힘 (부담감 시스템은 없앴다) |
 | `EMO` | [`emotion-maze.md`](emotion-maze.md) | 손님 감정과 눈 표현 |
 | `MEM` | [`memory-fragments.md`](memory-fragments.md) | 파편 표시와 획득, 회상 방 재연, 해금 안내, 기억 다시 보기 |
@@ -19,6 +19,8 @@
 | `LOC` | [`localization.md`](localization.md) | 언어 선택과 폰트, 화면 문구와 대사 번역, 번역 도구 |
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | (없앤 영역, 기록용) 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
 | `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |
+| `SND` | [`sound.md`](sound.md) | 깔리는 소리와 음악, 순간마다 나는 효과음, 화면 조작 소리, FMOD 프로젝트와 뱅크 |
+| `FRAME` | [`screen-frame.md`](screen-frame.md) | 창 크기와 비율이 바뀌어도 16:9 칸 안에만 그리는 게임 그림과 화면 UI, 검은 띠 |
 
 ## 여러 스펙에 걸치는 변경
 
@@ -31,6 +33,6 @@
 | 층 문 여는 조건 | `dialogue`(DLG-11, DLG-12) + `memory-fragments`(MEM-08) |
 | 새 회상 | `memory-fragments` + 감정이 바뀌면 `emotion-maze` + 문을 열면 `dialogue` |
 | 눈 위 표현(눈물, 떨림, 눈꺼풀) | `emotion-maze`(EMO-02) + `blink-maze`(BLINK-05) |
-| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) + `memory-fragments`(MEM-09) |
+| 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) |
 | 새 컷신 구간 | 그 영역 + `dialogue`(DLG-09 빨리감기) |
 | 엔딩 조건 | `dialogue-editor`(EDITOR-10) |

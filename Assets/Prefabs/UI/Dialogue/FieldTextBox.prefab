@@ -232,7 +232,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: 
+  m_Text: "\uC784\uC2DC \uD14D\uC2A4\uD2B8 \uC785\uB2C8\uB2E4."
 --- !u!114 &8950686231679078056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,7 +343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2456291631073840185
 RectTransform:
   m_ObjectHideFlags: 0

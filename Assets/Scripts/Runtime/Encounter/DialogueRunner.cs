@@ -162,6 +162,8 @@ namespace EyeMaze
         {
             // 대답 마지막 줄을 넘긴 그 누름이나, 만남 화면 밖의 누름으로 공통 선택지가 골라지지 않게 한다.
             if (_response.JustFinished || !_ctx.Setup.AcceptInput) return;
+            // 공통 선택지를 고른 순간 고르는 소리를 낸다.
+            GameSound.Play(SoundCue.Select);
             if (_ctx.Combine.Active && _ctx.Judge.CanResumeMaze) _ctx.Combine.Cancel();
             else if (_ctx.Judge.CanResumeMaze) _ctx.Explorer.ResumeMaze();
             else ReturnToStart();
@@ -181,11 +183,19 @@ namespace EyeMaze
             if (node == null || index < 0) return;
             // 화면 번호를 CSV 순번으로 변환
             List<int> visible = _choiceFilter.Visible(node);
-            if (index == visible.Count && CanGoBack) { GoBack(); return; }
+            if (index == visible.Count && CanGoBack)
+            {
+                // 뒤로가기를 고른 순간 고르는 소리를 낸다.
+                GameSound.Play(SoundCue.Select);
+                GoBack();
+                return;
+            }
             if (index >= visible.Count) return;
             int choiceIndex = visible[index];
             DialogueScript.Choice o = node.Choices[choiceIndex];
             if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
+            // 고를 수 있는 선택지를 고른 순간 고르는 소리를 낸다.
+            GameSound.Play(SoundCue.Select);
             bool opensAskedGate = _ctx.Inquiry.CountAnswer(node, o);
 
             // 같은 말을 반복해서 동공을 키울 수 없게 좋은 말은 한 번만 통한다.
@@ -291,6 +301,8 @@ namespace EyeMaze
             {
                 S.Message = _pendingSituation;
                 _pendingSituation = null;
+                // 미뤄 둔 장면 글이 대화 칸에 뜨는 순간 그 장면에 정한 소리를 낸다.
+                GameSound.NoteSceneLine(_situationShownNode);
             }
             AfterResponse(gotoId);
         }
@@ -414,7 +426,12 @@ namespace EyeMaze
                 _response.Begin(new[] { S.Message }, null, _response.LogLines);
                 _pendingSituation = situation;
             }
-            else S.Message = situation;
+            else
+            {
+                S.Message = situation;
+                // 장면 글이 대화 칸에 뜨는 순간 그 장면에 정한 소리를 낸다.
+                GameSound.NoteSceneLine(node.Id);
+            }
             Messages.Unread = false;
         }
 

@@ -74,6 +74,9 @@ namespace EyeMaze
             }
             S.MazeStage = true;
             EnterGaze();
+            // 미로에 들어서면 미로 음악과 그 밑의 심장 소리를 깐다.
+            GameSound.StartLoop(SoundLoop.MazeMusic);
+            GameSound.StartLoop(SoundLoop.MazeHeartbeat);
         }
 
         /// <summary>
@@ -96,6 +99,20 @@ namespace EyeMaze
             S.Mode = Mode.Gaze;
             _ctx.Halt();
             _gateIdleT = 0f;
+        }
+
+        /// <summary>
+        /// 다음 깊이로 파고든다. 파고드는 장면이 있으면 그 장면을 시작하고, 없는 씬이면 깊이를 바로 올려 시선을 새 깊이의 가장 바깥 칸에 두고 깜빡임 시간을 처음부터 센다.
+        /// 동공에 닿았을 때와 깊이 문 앞 대화가 끝났을 때 부른다. 미로의 깊이와 시선의 칸을 사용하며, 파고드는 장면이나 미로의 깊이, 시선 위치, 깜빡임 시간을 바꾼다.
+        /// </summary>
+        public void DiveDeeper()
+        {
+            if (Maze == null || !Maze.HasDeeperDepth) return;
+            if (_ctx.Dive != null) { _ctx.Dive.Begin(); return; }
+            int sector = Cursor != null ? Cursor.Sector : 0;
+            Maze.Depth = Maze.Depth + 1;
+            if (Cursor != null) Cursor.SnapTo(Maze.DepthFirstRing, sector);
+            if (_ctx.Blink != null) _ctx.Blink.RestartInterval();
         }
 
         /// <summary>
@@ -216,6 +233,8 @@ namespace EyeMaze
             bool newPush = _gateIdleT >= _ctx.Setup.GatePushGap;
             _gateIdleT = 0f;
             if (!newPush) return;
+            // 새로 닿은 문이면 빨간 문은 무거운 박동, 다른 잠긴 문은 문고리 소리를 낸다.
+            GameSound.Play(Maze != null && gate.Ring == Maze.Rings - 1 ? SoundCue.RedGateTouch : SoundCue.GateTouch);
             // 빨간 문(동공 입구)은 미로에서도 새로 막힐 때 잠김 글을 이동을 막지 않는 한마디로 띄움
             if (S.MazeStage && Maze != null && gate.Ring == Maze.Rings - 1)
             {
