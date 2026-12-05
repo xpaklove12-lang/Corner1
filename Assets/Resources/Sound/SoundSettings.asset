@@ -472,6 +472,16 @@ MonoBehaviour:
       Path: event:/AMB/MazeHeartbeat
     _fadeInSeconds: 0.5
     _fadeOutSeconds: 1
+  - _loop: 5
+    _event:
+      Guid:
+        Data1: -1560287931
+        Data2: 1075745382
+        Data3: -1930976128
+        Data4: 1221405568
+      Path: event:/AMB/MazeHeartbeatClear
+    _fadeInSeconds: 0.3
+    _fadeOutSeconds: 1
   _sceneLoops:
   - _sceneName: FacilityEnd
     _loop: 1

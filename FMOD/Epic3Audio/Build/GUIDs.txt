@@ -10,6 +10,7 @@
 {3ff1c7dc-eea4-4432-b5b7-03fa195ca701} bus:/UI
 {be248f22-95f3-4dc5-b189-5a742492af60} event:/AMB/CryoBed
 {cb5fc404-68e3-422d-afbf-a786a53a7593} event:/AMB/MazeHeartbeat
+{a2ffe545-9266-401e-80a4-e78c802bcd48} event:/AMB/MazeHeartbeatClear
 {1cb3845a-4002-434e-9856-43fbf286f6f6} event:/AMB/RoomAir
 {00e5dcb8-14ee-4872-8c2a-8c34d27ba0b4} event:/AMB/RoomEngine
 {1e223b25-3af5-4c6e-a2ba-18dc0d40a9c7} event:/BGM/Maze

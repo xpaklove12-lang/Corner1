@@ -15,5 +15,8 @@ namespace EyeMaze
         MazeMusic,
         /// <summary>미로 밑에 깔리는 심장 소리</summary>
         MazeHeartbeat,
+        // 미로를 깬 뒤 느려진 심장 소리 추가
+        /// <summary>심연으로 끌려가기 시작한 뒤 씬이 바뀔 때까지 남는 느린 심장 소리</summary>
+        MazeHeartbeatClear,
     }
 }

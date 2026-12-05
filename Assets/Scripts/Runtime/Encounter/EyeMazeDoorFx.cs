@@ -186,8 +186,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌린다.
-        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 도트 화면의 자리와 크기, 시선의 크기와 늘이기를 바꾼다.
+        /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌리고, 클리어 뒤의 느린 심장 소리를 끈다.
+        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 도트 화면의 자리와 크기, 시선의 크기와 늘이기, 느린 심장 소리를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -203,6 +203,8 @@ namespace EyeMaze
             _doorBarkPending = false;
             _blink.ClearCloseFrom();
             _abyssPullT = -1f;
+            // 처음부터 다시 할 때 클리어 뒤의 느린 심장 소리를 끄도록 추가
+            GameSound.StopLoop(SoundLoop.MazeHeartbeatClear);
             if (Cursor == null) return;
             Cursor.Size = 1f;
             Cursor.Stretch = Vector2.zero;
@@ -220,10 +222,12 @@ namespace EyeMaze
             // 동공 한가운데를 향하는 방향으로 시선을 늘여 끌려가는 모습을 보인다.
             Vector2 local = Cursor.transform.localPosition;
             _abyssPullDir = local.sqrMagnitude > 1e-8f ? -local.normalized : Vector2.zero;
-            // 끌려 들어가는 소리를 내고, 미로 음악과 심장 소리는 끌려가는 시간 동안 잦아들게 한다.
+            // 끌려 들어가는 소리를 내고, 미로 음악은 끌려가는 시간 동안 잦아들게 한다.
             GameSound.Play(SoundCue.AbyssPull);
             GameSound.StopLoop(SoundLoop.MazeMusic, _abyssPullSeconds);
-            GameSound.StopLoop(SoundLoop.MazeHeartbeat, _abyssPullSeconds);
+            // 심장 소리는 끄지 않고 느린 심장 소리로 넘기도록 바꿈
+            GameSound.StopLoop(SoundLoop.MazeHeartbeat);
+            GameSound.StartLoop(SoundLoop.MazeHeartbeatClear);
         }
 
         /// <summary>

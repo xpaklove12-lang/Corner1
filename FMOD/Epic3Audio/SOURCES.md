@@ -14,7 +14,7 @@ CoreLoop 소리의 원본은 사용자 PC의 `Downloads\에픽프로젝트 사�
 | `ComputerRoomBeeps_SFXB.3634.wav` | Splice | 팩 이름 확인 필요 | Splice 라이선스 | 사용자 | `event:/AMB/CryoBed` |
 | `347576__djt4nn3r__thrusters_loop.wav` | Freesound | djt4nn3r, thrusters_loop, https://freesound.org/s/347576/ | CC0 | 사용자 | `event:/AMB/RoomEngine`, `event:/SFX/Dive` |
 | `776264__soundandmelodies__sfx-acair-conditioner-hum.m4a` | Freesound | soundandmelodies, SFX AC/Air Conditioner Hum, https://freesound.org/s/776264/ | CC0 | 사용자 | `event:/AMB/RoomAir`, `event:/SFX/Dive` |
-| `798674__richerlandtv__human-heartbeat.flac` | Freesound | RICHERlandTV, Human Heartbeat, https://freesound.org/s/798674/ | CC0 | 사용자 | `event:/AMB/MazeHeartbeat`, `event:/SFX/Dive` |
+| `798674__richerlandtv__human-heartbeat.flac` | Freesound | RICHERlandTV, Human Heartbeat, https://freesound.org/s/798674/ | CC0 | 사용자 | `event:/AMB/MazeHeartbeat`, `event:/AMB/MazeHeartbeatClear`, `event:/SFX/Dive` |
 | `suno_3108301d_CoreLoop maze theme - facility manager.wav` | Suno | https://suno.com/song/3108301d-7cce-4b0d-9874-d08e355c725f | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/BGM/Maze` |
 | `MECHHydr_Pneumatic cylinder small 1 (ID 1491)_BigSoundBank.com.wav` | BigSoundBank | Pneumatic cylinder small 1, ID 1491 | CC0 | 사용자 | `event:/SFX/CapsuleOpen`의 앞 철컥(인트로 잠김 편집본)이었으나 2026-12-04 울림 때문에 뺌, 지금은 게임에서 안 냄 |
 | `95738__makemebad__open-freezer.wav` | Freesound | makemebad, open freezer, https://freesound.org/s/95738/ | CC0 | 사용자 | `event:/SFX/CapsuleOpen` |

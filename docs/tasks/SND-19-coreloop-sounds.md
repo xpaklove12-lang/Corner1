@@ -25,7 +25,8 @@
 
 ### 눈 미로 장면 (SND-20)
 
-- 미로에 들어서면 미로 음악(드문 피아노와 낮은 현, 2분 반복)과 그 밑의 심장 소리가 깔린다. 심연으로 끌려가기 시작하면 잦아든다.
+- 미로에 들어서면 미로 음악(드문 피아노와 낮은 현, 2분 반복)과 그 밑의 심장 소리가 깔린다. 심장 소리는 분당 40번이다(사용자 결정, 2026-12-05 18차: "심장박동 한 번 한 번의 간격을 더 길게. 한 40bpm 근사치로", 원래 69.5번).
+- 심연으로 끌려가기 시작하면 미로 음악은 끌려가는 1.4초 동안 잦아들고, 심장 소리는 꺼지지 않고 분당 20번의 느린 심장 소리로 넘어가 씬이 바뀌거나 R로 처음부터 다시 할 때까지 남는다(사용자 지시, 2026-12-05: "클리어할 때 브금 소리 줄어드는 건 좋은데 심장소리가 들리게", 18차에서 평상시의 절반인 20번을 고름). 두 소리 모두 박 소리는 그대로 두고 박 사이 조용한 틈만 늘린 편집본이다.
 - 심장 소리에는 박동만 남긴다. 박동 사이의 쉬익 잡음은 걷어 낸다(사용자 지적, 2026-12-04: 잡음만 들리고 박동이 안 들림).
 - 잠긴 문에 닿으면 문고리가 두 번 덜컥거린다. 빨간 문에 닿으면 느리고 무거운 심장 박동이 한 번 울린다. 떨어졌다가 다시 닿을 때만 다시 난다.
 - 열쇠로 연 문이 먼지로 흩어질 때 흩어지는 소리가 1.4초 난다.
@@ -92,7 +93,7 @@
 | 팔 금속 톡톡 | `DialogueRunner`의 장면 id `others`(소리 설정에서 씬 `FacilityCall`로 한정) | 기다림 0.45 |
 | 무릎·책상 두드림, 숨 | `DialogueRunner.ShowSituationInDialogue`의 장면 id(`special`, `wake`, `rule`)와 기다릴 때 상황 칸(`@idle`) | `@idle`은 소리 설정에서 씬 이름 `FacilityEnd`로 한정 |
 | 눈 속으로 | `GameFlow.BeginDive` | `_zoomDuration` 0.7, 화면은 0.315초부터 어두워짐, 방 반복음은 0.1초에 넘김 |
-| 미로 음악·심장 | `MazeExplorer.StartMazeStage` ~ `EyeMazeDoorFx.StartAbyssPull`, `AbyssEnding.StartEnding` | |
+| 미로 음악·심장 | `MazeExplorer.StartMazeStage` ~ `EyeMazeDoorFx.StartAbyssPull`(음악 잦아듦, 심장은 `SoundLoop.MazeHeartbeatClear`로 넘김), `EyeMazeDoorFx.Stop`(다시 하기 때 느린 심장 끔), `AbyssEnding.StartEnding` | 소리 설정의 깔리는 소리 칸(`MazeHeartbeatClear` 켜기 0.3초, 끄기 1초), `_abyssPullSeconds` 1.4 |
 | 문·빨간 문 닿음 | `MazeExplorer.GateBlocked`의 새로 닿음 | `_gatePushGap` 0.4 |
 | 문 먼지 | `MazeGate.BeginDust` | `_dustSeconds` 1.4 |
 | 파편 | `MemoryFragment.PickedUp` | |
