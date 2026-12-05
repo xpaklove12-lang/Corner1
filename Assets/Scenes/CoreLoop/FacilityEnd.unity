@@ -539,6 +539,30 @@ PrefabInstance:
       propertyPath: _flow
       value: 
       objectReference: {fileID: 495374273}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1123506647609601937, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1714629416788043000, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: _worldCamera
       value: 
@@ -658,6 +682,10 @@ PrefabInstance:
     - target: {fileID: 4762297378368377066, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_Name
       value: UI (Canvas)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6165810472127190990, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6415880170455366673, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_IsActive
@@ -1294,14 +1322,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1653635356}
     m_Modifications:
-    - target: {fileID: 517225776331286302, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
-      propertyPath: m_Name
-      value: "\uBBF8\uB85C UI (Canvas)"
-      objectReference: {fileID: 0}
     - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: _director
       value: 
       objectReference: {fileID: 534245099}
+    - target: {fileID: 517225776331286302, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
+      propertyPath: m_Name
+      value: "\uBBF8\uB85C UI (Canvas)"
+      objectReference: {fileID: 0}
     - target: {fileID: 4191627061483454099, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1925,10 +1953,6 @@ PrefabInstance:
       propertyPath: _guests.Array.data[0]._guest
       value: 
       objectReference: {fileID: 2118138529}
-    - target: {fileID: 1548585652615518834, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2448525427938199822, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1974,6 +1998,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3637917941178188718, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4632295004360708475, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}

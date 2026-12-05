@@ -89,7 +89,12 @@ namespace EyeMaze
                 _collected = value;
                 Flags.Set(_flag, value);
                 if (!changed || !Application.isPlaying) return;
-                if (value) PickedUp?.Invoke(this);
+                if (value)
+                {
+                    // 파편을 주운 순간 물방울 소리를 낸다.
+                    GameSound.Play(SoundCue.FragmentPick);
+                    PickedUp?.Invoke(this);
+                }
                 else FeedbackCleared?.Invoke();
             }
         }

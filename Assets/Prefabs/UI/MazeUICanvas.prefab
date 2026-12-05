@@ -1836,6 +1836,7 @@ GameObject:
   - component: {fileID: 2645302026670405562}
   - component: {fileID: 53235837634633523}
   - component: {fileID: 4840114540171876351}
+  - component: {fileID: 3950796548945898546}
   - component: {fileID: 3359432476236632058}
   m_Layer: 5
   m_Name: MazeUICanvas
@@ -1882,7 +1883,7 @@ Canvas:
   m_GameObject: {fileID: 517225776331286302}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -1896,6 +1897,18 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 20
   m_TargetDisplay: 0
+--- !u!114 &3950796548945898546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 517225776331286302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
 --- !u!114 &9218590633441262622
 MonoBehaviour:
   m_ObjectHideFlags: 0

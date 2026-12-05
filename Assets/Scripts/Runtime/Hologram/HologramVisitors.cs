@@ -69,7 +69,7 @@ namespace EyeMaze
             if (profile == null || profile.SlotText(HologramRecords.Consulted(profile) - 1).Length == 0)
             {
                 // 짝지은 정보나 요약 글이 없으면 쓸 것이 없으므로 알리고 넘어간다.
-                Debug.LogWarning($"[HologramUI] '{leftGuest.name}'의 상담 기록 글이 없어 기록 없이 넘어간다. 손님과 기록 정보 짝, 글 key를 확인한다.", context);
+                Debug.LogWarning($"[MonitorUI] '{leftGuest.name}'의 상담 기록 글이 없어 기록 없이 넘어간다. 손님과 기록 정보 짝, 글 key를 확인한다.", context);
                 done?.Invoke();
                 return false;
             }

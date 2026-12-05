@@ -12,6 +12,8 @@ namespace EyeMaze
     {
         private static readonly List<HologramProfile> _met = new List<HologramProfile>();
         private static readonly Dictionary<HologramProfile, int> _written = new Dictionary<HologramProfile, int>();
+        // 저장 누름으로 확정한 글자 수를 쓴 글자 수와 따로 둔다.
+        private static readonly Dictionary<HologramProfile, int> _saved = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
         private static readonly List<string> _clueOrder = new List<string>();
@@ -24,13 +26,14 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 상태를 처음으로 돌린다.
-        /// 입력값은 없으며, _met, _written, _consulted, _nameKnown을 바꾼다.
+        /// 입력값은 없으며, _met, _written, _saved, _consulted, _nameKnown을 바꾼다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _met.Clear();
             _written.Clear();
+            _saved.Clear();
             _consulted.Clear();
             _nameKnown.Clear();
             _clueOrder.Clear();
@@ -82,6 +85,25 @@ namespace EyeMaze
         {
             if (profile == null) return;
             _written[profile] = Mathf.Max(0, count);
+        }
+
+        /// <summary>
+        /// 사람의 기록을 몇 글자까지 저장했는지 가져온다.
+        /// profile을 사용하며, 저장한 글자 수(저장한 적 없으면 0)를 반환한다.
+        /// </summary>
+        public static int Saved(HologramProfile profile)
+        {
+            return profile != null && _saved.TryGetValue(profile, out int n) ? n : 0;
+        }
+
+        /// <summary>
+        /// 지금까지 쓴 글자 수를 저장한 것으로 적는다.
+        /// profile과 _written을 사용하며, _saved를 바꾼다.
+        /// </summary>
+        public static void Save(HologramProfile profile)
+        {
+            if (profile == null) return;
+            _saved[profile] = Written(profile);
         }
 
         /// <summary>

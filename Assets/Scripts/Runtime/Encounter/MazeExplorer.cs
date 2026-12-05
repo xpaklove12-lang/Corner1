@@ -74,6 +74,9 @@ namespace EyeMaze
             }
             S.MazeStage = true;
             EnterGaze();
+            // 미로에 들어서면 미로 음악과 그 밑의 심장 소리를 깐다.
+            GameSound.StartLoop(SoundLoop.MazeMusic);
+            GameSound.StartLoop(SoundLoop.MazeHeartbeat);
         }
 
         /// <summary>
@@ -214,6 +217,8 @@ namespace EyeMaze
             bool newPush = _gateIdleT >= _ctx.Setup.GatePushGap;
             _gateIdleT = 0f;
             if (!newPush) return;
+            // 새로 닿은 문이면 빨간 문은 무거운 박동, 다른 잠긴 문은 문고리 소리를 낸다.
+            GameSound.Play(Maze != null && gate.Ring == Maze.Rings - 1 ? SoundCue.RedGateTouch : SoundCue.GateTouch);
             // 빨간 문(동공 입구)은 미로에서도 새로 막힐 때 잠김 글을 이동을 막지 않는 한마디로 띄움
             if (S.MazeStage && Maze != null && gate.Ring == Maze.Rings - 1)
             {

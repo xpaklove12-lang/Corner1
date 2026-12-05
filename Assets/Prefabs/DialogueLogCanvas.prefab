@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1003}
   - component: {fileID: 1004}
   - component: {fileID: 1005}
+  - component: {fileID: 8411663329622063701}
   m_Layer: 5
   m_Name: DialogueLogCanvas
   m_TagString: Untagged
@@ -49,7 +50,7 @@ Canvas:
   m_GameObject: {fileID: 1000}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -826,6 +827,18 @@ MonoBehaviour:
   _narrationTextColor: {r: 0.65, g: 0.65, b: 0.65, a: 1}
   _scrollSpeed: 600
   _pauseGame: 1
+--- !u!114 &8411663329622063701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
 --- !u!1 &2000
 GameObject:
   m_ObjectHideFlags: 0

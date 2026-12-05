@@ -1,0 +1,41 @@
+# 소리
+
+접두어 `SND` · 다음 번호 `SND-24`
+
+세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
+
+## 흐름
+
+```mermaid
+flowchart TD
+    A[게임 코드에서 순간이 일어남] -->|소리 신호| B[소리 설정 애셋에서 이벤트 찾기]
+    B -->|한 번 나는 소리| C[효과음 재생]
+    B -->|깔리는 소리 시작| D[환경음과 음악 반복]
+    D -->|끝내기 신호나 씬 전환| E[정한 시간 동안 잦아듦]
+```
+
+게임 코드는 FMOD를 모르고 소리 신호만 보낸다. 어느 신호에 어느 이벤트를 쓸지, 깔리는 소리가 몇 초에 걸쳐 잦아드는지는 소리 설정 애셋에서 정한다. 설정에 이벤트가 비어 있으면 그 신호는 아무 소리도 내지 않는다.
+
+## 기능
+
+아직 완료된 기능이 없다. 진행 중인 작업은 `docs/tasks/`의 `SND-` 작업 문서에 있다.
+
+---
+
+## 자세히
+
+<details>
+<summary>개발자용: 고칠 때 볼 것 (주의, 하지 않는 것, 구성, 코드 단서, 메모)</summary>
+
+### 구성
+
+- FMOD Studio 프로젝트는 `FMOD/Epic3Audio/`(FMOD Studio 2.04.00), 뱅크 빌드는 `FMOD/Epic3Audio/Build/`이고, Unity 설정은 `Assets/Resources/FMOD/FMODStudioSettings.asset`이 이 프로젝트를 가리킨다.
+- 이벤트는 `event:/AMB/…`(깔리는 소리), `event:/BGM/…`(음악), `event:/SFX/…`(효과음), `event:/UI/…`(화면 조작 소리)로 나누고, 같은 이름의 버스로 나간다. 음악은 Music 뱅크, 나머지는 SFX 뱅크에 넣는다.
+- Splice와 Suno에서 받은 원본과 편집본은 저장소에 올리지 않는다(`FMOD/Epic3Audio/Assets/Licensed/`는 `.gitignore`). 출처는 `FMOD/Epic3Audio/SOURCES.md`에 적는다.
+
+### 메모
+
+- FMOD Studio 2.04.00은 이벤트를 뱅크에 지정할 때(창, 명령줄 모두) 죽는다. 새 이벤트는 이벤트 XML에 뱅크 관계를 직접 넣고 `fmodstudiocl -diagnostic`, `-build`로 확인한다.
+- `SND-01`~`SND-18`은 쓰지 않게 된 인트로 컷툰 작업(`feature/cutscene`)에서 썼다. 다시 쓰지 않는다.
+
+</details>

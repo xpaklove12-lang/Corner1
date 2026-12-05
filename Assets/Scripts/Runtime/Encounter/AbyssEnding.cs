@@ -75,6 +75,9 @@ namespace EyeMaze
             _ctx.Dialogue.StopResponse();
             _ending.Begin(BuildEndingLines(_ctx.Client.FindEnding(id), prefix));
             ShowHeartLine();
+            // 엔딩에 들어서면 아직 깔린 미로 음악과 심장 소리를 정한 시간 동안 잦아들게 한다. 이미 잦아드는 중이면 그대로 둔다.
+            GameSound.StopLoop(SoundLoop.MazeMusic);
+            GameSound.StopLoop(SoundLoop.MazeHeartbeat);
         }
 
         /// <summary>

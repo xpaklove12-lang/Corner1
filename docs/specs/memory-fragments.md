@@ -144,7 +144,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 | MEM-02 | `FragmentFeedback.PlayRing`, `MazeHud` |
 | MEM-03 | `FragmentPickup.CheckFragment` |
 | MEM-06 | `FragmentPickup.ApplyPickup`, `FragmentPickup.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
-| MEM-24 | `Dialogue/FacilityManager_Day1.csv`, `ClientCase` |
+| MEM-24 | `Dialogue/Facility_End.csv`, `ClientCase` |
 | MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
 | MEM-29 | `ImageOutline` |
 

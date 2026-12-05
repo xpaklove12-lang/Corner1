@@ -48,6 +48,12 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("gapBetweenLines")] private float _gapBetweenLines = 0.25f;
         [Tooltip("넘김 표시가 한 번 켜졌다 꺼지는 데 걸리는 시간(초). 길수록 천천히 깜빡인다")]
         [SerializeField, Min(0.1f)] private float _nextMarkBlinkSeconds = 0.8f;
+        // 첫 줄 전에 캡슐 소리를 기다리는 시간 추가
+        [Tooltip("검은 화면에서 캡슐 열리는 소리가 끝나기를 기다린 뒤 첫 줄을 띄우는 시간(초)")]
+        [SerializeField, Min(0f)] private float _firstLineDelay = 3.3f;
+        // 한 번에 넘길 때 글자 소리를 한 번 내는 기준 추가
+        [Tooltip("찍히는 중에 넘겨 줄을 한 번에 보여 줄 때, 남은 글자(빈칸 제외)가 이 수보다 많으면 글자 소리를 한 번 낸다. 이 수 이하로 남았으면 소리 없이 보여 준다")]
+        [SerializeField, Min(0)] private int _skipSoundMinRemaining = 3;
 
         // 넘김 표시를 글 끝에 붙이는 옵션과 간격 추가
         [Header("넘김 표시 위치")]
@@ -72,6 +78,8 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.isPlaying) return;
+            // 편집용으로 프리팹에 둔 글이 첫 줄이 뜨기 전 잠깐 보이지 않게 바로 비운다.
+            if (_text != null) _text.text = "";
             _current = this;
             SyncLines();
             UseDialogueLines();
@@ -109,17 +117,26 @@ namespace EyeMaze
 
             Typewriter tw = _text != null ? _text.GetComponent<Typewriter>() : null;
             bool typing = tw != null && tw.IsTyping;
+            // 줄에 붙은 소리가 나는 동안은 넘김 표시를 숨기고 누름을 받지 않도록 추가
+            bool soundPlaying = GameSound.MonologueLineSoundPlaying;
 
             if (_nextMark != null)
             {
                 _blinkT += dt;
-                bool show = !typing && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
+                bool show = !typing && !soundPlaying && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
                 // 넘김 표시를 보일 때 지금 줄의 끝 자리로 옮긴다.
                 if (show && _markFollowsText) PlaceMarkAtTextEnd();
                 if (_nextMark.enabled != show) _nextMark.enabled = show;
             }
 
-            if (Pressed()) Advance();
+            if (!soundPlaying && Pressed())
+            {
+                // 다 찍힌 줄을 넘기는 누름이면 넘김 소리를 낸다.
+                if (!typing) GameSound.Play(SoundCue.Advance);
+                // 찍히는 줄을 한 번에 보여 주는 누름이면, 많이 남았을 때만 글자 소리를 한 번 내도록 추가
+                else if (tw.RemainingVisibleChars() > _skipSoundMinRemaining && CanAdvance) GameSound.Play(SoundCue.TextBlip, true);
+                Advance();
+            }
         }
 
         /// <summary>
@@ -138,6 +155,10 @@ namespace EyeMaze
                 _finishing = true;
                 Typewriter.SetText(_text, "");
                 if (_nextMark != null) _nextMark.enabled = false;
+                // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
+                GameSound.StopLoop(SoundLoop.CryoBed, _fadeOutSeconds / Mathf.Max(1f, Time.timeScale));
+                GameSound.StartLoop(SoundLoop.RoomEngine);
+                GameSound.StartLoop(SoundLoop.RoomAir);
             }
             else
             {
@@ -169,9 +190,14 @@ namespace EyeMaze
             _playing = true;
             _finishing = false;
             _index = 0;
-            _gap = 0f;
             SetGroup(1f, true);
-            ShowLine();
+            // 독백이 나오는 동안 수면실 기계음을 깐다.
+            GameSound.StartLoop(SoundLoop.CryoBed);
+            // 캡슐 소리를 먼저 내고 그 소리가 끝난 뒤 첫 줄을 띄우도록 바꿈
+            GameSound.Play(SoundCue.CapsuleOpen);
+            Typewriter.SetText(_text, "");
+            _gap = _firstLineDelay;
+            if (_gap <= 0f) ShowLine();
         }
 
         /// <summary>
@@ -207,7 +233,13 @@ namespace EyeMaze
         /// 지금 줄을 글자 연출로 띄운다.
         /// _index를 사용하며, 독백 Text의 목표 글을 바꾼다.
         /// </summary>
-        private void ShowLine() => Typewriter.SetText(_text, _lines[_index]);
+        private void ShowLine()
+        {
+            // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
+            Typewriter.SetText(_text, _lines[_index]);
+            // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가
+            GameSound.NoteMonologueLine(_index);
+        }
 
         // 넘김 표시를 마지막 줄 끝에 놓는 메서드 추가
         /// <summary>
@@ -285,7 +317,8 @@ namespace EyeMaze
             Gamepad pad = Gamepad.current;
             // 넘기기 키를 보조 키를 뺀 아무 키로 넓힘. 다른 키를 누르고 있어도 새로 누른 키를 받도록 isPressed로 거름
             if (kb != null && kb.anyKey.isPressed && NonModifierKeyPressed(kb)) return true;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame) return true;
+            // 검은 띠 클릭으로는 넘어가지 않도록 16:9 칸 안인지 확인 추가
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && CameraAspectFit.InFrame(mouse.position.ReadValue())) return true;
             if (pad != null && pad.buttonSouth.wasPressedThisFrame) return true;
             return false;
         }

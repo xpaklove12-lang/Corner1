@@ -47,7 +47,12 @@ namespace EyeMaze
             bool press = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
             if (!press) return;
             if (_typewriter.IsTyping) _typewriter.Complete();
-            else Close();
+            else
+            {
+                // 다 찍힌 상황 글을 넘겨 창을 닫는 순간 넘김 소리를 낸다.
+                GameSound.Play(SoundCue.Advance);
+                Close();
+            }
         }
 
         /// <summary>
@@ -98,6 +103,8 @@ namespace EyeMaze
         private void Open(string text)
         {
             ModalInput.Open(Modal.Situation);
+            // 상황 창이 열리는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelOpen);
             _openedFrame = Time.frameCount;
             if (_pauseGame)
             {
@@ -115,6 +122,8 @@ namespace EyeMaze
         private void Close()
         {
             ModalInput.Close(Modal.Situation);
+            // 상황 창이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             if (_pauseGame) Time.timeScale = _savedTimeScale;
             _window.SetActive(false);
         }
