@@ -28,12 +28,17 @@ CoreLoop 소리의 원본은 사용자 PC의 `Downloads\에픽프로젝트 사�
 | `suno_d939a871_CL3 red gate A.wav` | Suno | https://suno.com/song/d939a871-60ac-4ef9-93f3-cd4efbb3854b | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/SFX/RedGateTouch` |
 | `859912__digpro120__shifting-sand.m4a` | Freesound | digpro120, shifting sand, https://freesound.org/s/859912/ | CC0 | 사용자 | `event:/SFX/GateDust` |
 | `22438__lunardrive__drip.wav` | Freesound | Lunardrive, Drip.wav, https://freesound.org/s/22438/ | CC0 | 사용자 | `event:/SFX/FragmentPick` |
-| `suno_3af18faf_CL3 ring turn B.wav` | Suno | https://suno.com/song/3af18faf-72d4-4f49-bb0e-603fb1c70ea5 | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/SFX/RingTurn` |
+| `325585__cbenci__sliding-noise-v2.wav` | Freesound | cbenci, sliding noise v2, https://freesound.org/s/325585/ | CC0 | 사용자 | `event:/SFX/RingTurn` (2026-12-05 유리잔 소리에서 바꿈) |
 | `125404__jasonlon__metallic-clang.aiff` | Freesound | jasonLON, Metallic Clang.aif, https://freesound.org/s/125404/ | CC0 | 사용자 | `event:/SFX/OrbWrong` |
 | `suno_8b7c24ca_CL3b orb bounce D.wav` | Suno | https://suno.com/song/8b7c24ca-d381-48a2-a6fa-562704ac999c | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/SFX/OrbBounce` |
 | `368775__tkimura9__wglass2.wav` | Freesound | tkimura9, wglass2, https://freesound.org/s/368775/ | CC0 | 사용자 | `event:/SFX/OrbRiseShort`, `event:/SFX/OrbRiseLong` |
-| `842180__aardsreal__glass-clink-free.wav` | Freesound | aardsreal, glass clink free, https://freesound.org/s/842180/ | CC0 | 사용자 | `event:/SFX/OrbMerge` |
-| `637129__the_isot_is_back__glass.wav` | Freesound | the_isot_is_back, glass, https://freesound.org/s/637129/ | CC0 | 사용자 | `event:/SFX/OrbMerge` |
+| `842180__aardsreal__glass-clink-free.wav` | Freesound | aardsreal, glass clink free, https://freesound.org/s/842180/ | CC0 | 사용자 | 없음(2026-12-05 23차에 `event:/SFX/OrbMerge`에서 뺌) |
+| `637129__the_isot_is_back__glass.wav` | Freesound | the_isot_is_back, glass, https://freesound.org/s/637129/ | CC0 | 사용자 | 없음(2026-12-05 23차에 `event:/SFX/OrbMerge`에서 뺌) |
+| `718293__pazdalma__1-gong-tibetan-bowl.m4a` | Freesound | pazdalma, 1 gong Tibetan bowl, https://freesound.org/s/718293/ | CC0 | 사용자 | `event:/SFX/OrbMerge` (2026-12-05 23차, 16차 편집본에서 바꿈) |
+| `346702__deleted_user_2104797__fist-shoulder_02.wav` | Freesound | deleted_user_2104797, fist-shoulder_02, https://freesound.org/s/346702/ | CC0 | 사용자 | `event:/SFX/EyeTwitch` (2026-12-05 22차) |
+| `542643__warrick_lendon__pillow-fluff-up.wav` | Freesound | Warrick_Lendon, pillow fluff up, https://freesound.org/s/542643/ | CC0 | 사용자 | `event:/SFX/EyeSqueeze` (2026-12-05 22차), `event:/SFX/EyeBlink` (2026-12-05 25차, 같은 파일) |
+| `836841__bassimat__blip-water-drop-one-shot-with-reverb.wav` | Freesound | bassimat, Blip Water Drop One Shot with Reverb, https://freesound.org/s/836841/ | CC0 | 사용자 | `event:/SFX/MazeRipple` (2026-12-05 26차, 앞 2.4초) |
+| `519263__seanporio__face-touching.wav` | Freesound | SeanPorio, Face Touching, https://freesound.org/s/519263/ | CC0 | 사용자 | 없음(2026-12-05 24차에 골랐다가 25차에 안 넣기로 함) |
 | `235498__ekfink__glass-jar_set-on-table_2.wav` | Freesound | ekfink, glass jar_set on table_2.wav, https://freesound.org/s/235498/ | CC0 | 사용자 | `event:/SFX/OrbSeat` |
 | `suno_22bbed10_r4 light A heartbeat then branching crackle.wav` | Suno | https://suno.com/song/22bbed10-13c2-4903-98ab-b8c34c971a3c | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/SFX/LightBeam` |
 | `suno_335e493e_CL3 abyss A.wav` | Suno | https://suno.com/song/335e493e-8b2d-4fea-a65b-d8d15371670f | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/SFX/AbyssPull` |

@@ -421,6 +421,54 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+  - _cue: 34
+    _event:
+      Guid:
+        Data1: -1422303449
+        Data2: 1253593666
+        Data3: -1449470579
+        Data4: 1923256697
+      Path: event:/SFX/EyeTwitch
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 35
+    _event:
+      Guid:
+        Data1: -1870068997
+        Data2: 1277994332
+        Data3: -772925530
+        Data4: -366563340
+      Path: event:/SFX/EyeSqueeze
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 36
+    _event:
+      Guid:
+        Data1: -87679462
+        Data2: 1337658389
+        Data3: 589034645
+        Data4: 1506391341
+      Path: event:/SFX/EyeBlink
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 37
+    _event:
+      Guid:
+        Data1: 2077845614
+        Data2: 1198136436
+        Data3: 702013853
+        Data4: 1514995790
+      Path: event:/SFX/MazeRipple
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
   _loops:
   - _loop: 0
     _event:

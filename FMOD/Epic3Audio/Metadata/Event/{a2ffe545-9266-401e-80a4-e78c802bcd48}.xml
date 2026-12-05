@@ -75,9 +75,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{f771d9f7-0ceb-4d68-bfdf-16eb2f81e940}">
-		<property name="volume">
-			<value>-5</value>
-		</property>
 		<relationship name="effectChain">
 			<destination>{38a7e92d-d962-4e78-a3d3-d08024bd2a67}</destination>
 		</relationship>
@@ -106,6 +103,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{0c0e0695-0fca-4f55-a623-1d55c0a4bc31}">
+		<property name="volume">
+			<value>8.5</value>
+		</property>
 		<property name="name">
 			<value>MazeHeartbeatClear</value>
 		</property>
@@ -117,6 +117,20 @@
 		</relationship>
 		<relationship name="output">
 			<destination>{f771d9f7-0ceb-4d68-bfdf-16eb2f81e940}</destination>
+		</relationship>
+	</object>
+	<object class="LoopRegion" id="{35e20188-7acf-4a2f-aa01-cf314b28604a}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="length">
+			<value>105.000021</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{e5dd5e98-5053-4e08-9859-3b8658041ad4}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{be0c57ad-b283-4eb4-8c83-4b1d67c1f8cc}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{38a7e92d-d962-4e78-a3d3-d08024bd2a67}">
@@ -134,18 +148,4 @@
 	<object class="MixerBusPanner" id="{105f71b0-ac84-495c-b249-280bb2185b6a}" />
 	<object class="MixerBusFader" id="{94f5ecdc-66c2-49ea-9903-b05632011862}" />
 	<object class="MixerBusFader" id="{41244613-a58b-4aa0-a453-605243218f59}" />
-	<object class="LoopRegion" id="{35e20188-7acf-4a2f-aa01-cf314b28604a}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="length">
-			<value>105.000021</value>
-		</property>
-		<relationship name="timeline">
-			<destination>{e5dd5e98-5053-4e08-9859-3b8658041ad4}</destination>
-		</relationship>
-		<relationship name="markerTrack">
-			<destination>{be0c57ad-b283-4eb4-8c83-4b1d67c1f8cc}</destination>
-		</relationship>
-	</object>
 </objects>

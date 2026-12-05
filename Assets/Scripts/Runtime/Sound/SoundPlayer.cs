@@ -37,6 +37,8 @@ namespace EyeMaze
             public SoundCue Cue;
             public EventReference Event;
             public float PlayAt;
+            // 소리마다 다른 세기로 내도록 음량 배율 추가
+            public float Volume;
         }
 
         private SoundSettings _settings;
@@ -80,7 +82,7 @@ namespace EyeMaze
                 PendingCue p = _pending[i];
                 if (now < p.PlayAt) continue;
                 _pending.RemoveAt(i);
-                PlayNow(p.Cue, p.Event);
+                PlayNow(p.Cue, p.Event, p.Volume);
             }
             // 소리 먼저나 글 중간 멈춤인 대화 줄은 글이 뜨는 순간 남은 줄 소리를 줄여 끊도록 추가
             if (_lineCutAt > 0f && now >= _lineCutAt) CutSceneLineSound(false);
@@ -107,9 +109,10 @@ namespace EyeMaze
         /// <summary>
         /// 한 번 나는 소리를 낸다. 정한 최소 간격보다 가깝게 다시 오면 내지 않고(ignoreMinInterval이 참이면 낸다), 기다림이 있으면 그만큼 뒤에 낸다.
         /// 소리를 내라고 한 순간을 CueRequested로 알리고, 글 기다림이 있으면 찍히는 글을 그만큼 기다리게 한다.
-        /// cue, ignoreMinInterval과 그 설정 칸을 사용하며, _lastPlayAt, 기다리는 소리 목록, 재생 중인 소리 목록 또는 글 찍기 기다림을 바꾼다.
+        /// volume은 이번 소리의 음량 배율(1이면 이벤트 그대로)이다.
+        /// cue, ignoreMinInterval, volume과 그 설정 칸을 사용하며, _lastPlayAt, 기다리는 소리 목록, 재생 중인 소리 목록 또는 글 찍기 기다림을 바꾼다.
         /// </summary>
-        public void Play(SoundCue cue, bool ignoreMinInterval = false)
+        public void Play(SoundCue cue, bool ignoreMinInterval = false, float volume = 1f)
         {
             SoundSettings.CueEntry entry = _settings.FindCue(cue);
             if (_disabled || entry == null || entry.Event.IsNull) return;
@@ -125,8 +128,8 @@ namespace EyeMaze
             CueRequested?.Invoke(cue);
             // 이 소리 뒤에 찍히는 글이 소리와 겹치지 않게 기다리도록 추가
             if (entry.TextHoldSeconds > 0f) Typewriter.HoldAll(entry.TextHoldSeconds);
-            if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = now + entry.DelaySeconds });
-            else PlayNow(cue, entry.Event);
+            if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = now + entry.DelaySeconds, Volume = volume });
+            else PlayNow(cue, entry.Event, volume);
         }
 
         /// <summary>
@@ -364,15 +367,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 한 번 나는 소리를 바로 만들어 시작하고 놓아준다. 끝나면 FMOD가 지운다.
-        /// cue와 eventRef를 사용하며, 재생 중인 소리 목록을 바꾼다.
+        /// 한 번 나는 소리를 volume 배율로 바로 만들어 시작하고 놓아준다. 끝나면 FMOD가 지운다.
+        /// cue, eventRef, volume을 사용하며, 재생 중인 소리 목록을 바꾼다.
         /// </summary>
-        private void PlayNow(SoundCue cue, EventReference eventRef)
+        private void PlayNow(SoundCue cue, EventReference eventRef, float volume)
         {
             if (!TryCreate(eventRef, out EventInstance instance)) return;
+            // 음량 배율을 시작 전에 걸고, 끊을 때 잦아드는 시작 음량도 같은 값으로 둔다.
+            instance.setVolume(volume);
             instance.start();
             instance.release();
-            _cueVoices.Add(new Voice { Instance = instance, Cue = cue });
+            _cueVoices.Add(new Voice { Instance = instance, Cue = cue, Volume = volume, Target = volume });
         }
 
         /// <summary>

@@ -1,6 +1,6 @@
 # 감정 상태와 눈 표현
 
-접두어 `EMO` · 다음 번호 `EMO-16`
+접두어 `EMO` · 다음 번호 `EMO-17`
 
 선택지에 따라 내담자의 감정이 바뀌고, 그 감정이 눈 표현으로 드러난다.
 
@@ -31,6 +31,14 @@ flowchart TD
 - 눈꺼풀, 홍채 색, 동공 떨림, 눈물, 시선 피함이 감정과 사람마다 다르다.
 - 들여다보는 동안은 시선을 피하지 않는다.
 
+### 그림으로 그린 눈 (EMO-16)
+
+눈 미로의 흰자와 홍채 바닥이 목탄 결 그림으로 보인다.
+
+- 흰자는 회색 결에 양 끝이 뾰족하게 빠지고, 속눈썹은 없다.
+- 미로 벽, 단서, 문, 시선 점, 동공은 게임이 그림 위에 그린다.
+- 깜빡이면 검은 눈꺼풀이 그림 눈 양 끝까지 덮는다.
+
 ---
 
 ## 자세히
@@ -44,6 +52,7 @@ flowchart TD
 - `EMO-02` 인물에 그 감정의 `EmotionLook`이 없으면 기본값(모두 0)을 쓴다. 감정 눈꺼풀과 깜빡임(`BLINK-05`)은 큰 값으로 그린다. 동공 떨림은 위치만 흔들고 크기와 심연 판정에는 쓰지 않는다.
 - `EMO-02` 감정 값은 `Pupil.Tremble`, `EyeVisual.TearLevel`에 쓰지 않는다. 따로 둔 감정용 입력(`EmotionTrembleDistance`, `EmotionClosed` 등)에 쓰고 그릴 때 합친다.
 - `EMO-02` 시선 피함(`_gazeShift`)은 `_gazeShiftMax`를 넘지 않는다. 동공이 홍채 가운데에서 조금만 비켜나게 쓴다.
+- `EMO-16` `Eye.prefab`의 선 그림(흰자, 홍채, 홍채 테두리, 윗눈꺼풀)은 LineRenderer만 끄고 `EyeVisual` 연결은 비우지 않는다. 깜빡임 덮개와 눈물이 흰자 선의 재질을 쓰고, 흰자 연결이 비면 덮개를 만들지 않는다. 속눈썹은 코드가 `_lashCount`에 맞춰 켜고 끄므로 수를 0으로 둔다.
 - 에디트 모드에서는 감정 전환이 일어나지 않는다.
 
 ### 하지 않는 것
@@ -60,5 +69,6 @@ flowchart TD
 |---|---|
 | EMO-01 | `EyeMazeEmotion.Change`, `ClientEmotion` |
 | EMO-02 | `EyeMazeEmotion.ApplyLook`, `EmotionLook` |
+| EMO-16 | `Eye.prefab`의 흰자 그림·홍채 그림, `Assets/Arts/EyeMaze/`, `EyeVisual._scleraWidth`·`_scleraHeight`·`_lashCount` |
 
 </details>
