@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
+using System.Text.RegularExpressions;
 
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -25,6 +27,9 @@ namespace EyeMaze
             public float ExpireAt;
         }
 
+        // 아직 안 찍힌 글을 투명하게 까는 색 태그 추가
+        private const string HIDDEN_COLOR_TAG = "<color=#00000000>";
+
         private static readonly List<Typewriter> _active = new List<Typewriter>();
         // 소리를 먼저 낼 때 모든 글 찍기를 기다리게 하는 시각 추가
         private static float _heldUntil;
@@ -47,6 +52,10 @@ namespace EyeMaze
         [NonSerialized] private float _pausedUntil;
         // 글자 찍기가 꺼진 칸을 기다림 동안만 잠시 켜 둔 상태 추가
         [NonSerialized] private bool _instant;
+        // 글자 수가 그대로인 프레임에 중간까지 보인 글을 다시 만들지 않도록 마지막으로 만든 글 추가
+        [NonSerialized] private string _partial;
+        [NonSerialized] private string _partialTarget;
+        [NonSerialized] private int _partialShown = -1;
 
         public bool IsTyping => Application.isPlaying && isActiveAndEnabled && _shown < _target.Length;
 
@@ -184,6 +193,16 @@ namespace EyeMaze
         {
             if (seconds <= 0f) return;
             _heldUntil = Mathf.Max(_heldUntil, Time.unscaledTime + seconds);
+        }
+
+        // 대화가 다음 줄로 넘어가면 앞 줄 소리에 건 글 기다림을 푸는 메서드 추가
+        /// <summary>
+        /// HoldAll로 건 글 찍기 기다림을 지금 푼다.
+        /// 입력값은 없으며, _heldUntil을 지운다.
+        /// </summary>
+        public static void ReleaseHold()
+        {
+            _heldUntil = 0f;
         }
 
         // 글 중간에서 멈추고 소리를 내는 메서드 추가
@@ -328,9 +347,74 @@ namespace EyeMaze
             {
                 // 남은 글자를 투명하게 깔아 줄바꿈 위치를 미리 고정한다.
                 _text.supportRichText = true;
-                s = _target.Substring(0, _shown) + "<color=#00000000>" + _target.Substring(_shown) + "</color>";
+                // 서식 태그가 있는 글을 중간에서 잘라도 태그가 글자로 보이지 않게 잇도록 바꿈
+                // 찍힌 글자 수나 목표 글이 바뀐 때만 다시 만든다.
+                if (_partialShown != _shown || !ReferenceEquals(_partialTarget, _target))
+                {
+                    _partial = PartialText();
+                    _partialShown = _shown;
+                    _partialTarget = _target;
+                }
+                s = _partial;
             }
             if (_text.text != s) _text.text = s;
+        }
+
+        // 중간까지 보인 글의 서식 태그를 짝 맞춰 잇는 메서드 추가
+        /// <summary>
+        /// 찍힌 데까지 보이고 남은 글은 투명하게 깐 글을 만든다. 보인 부분에서 열린 서식 태그는 그 자리에서 닫고, 남은 글 앞에서 같은 태그를 다시 열어 짝이 어긋나지 않게 한다.
+        /// 찍는 자리가 태그 한가운데면 그 태그 앞에서 자른다. 남은 글의 색 태그는 모두 투명으로 바꾼다.
+        /// _target과 _shown을 사용하며, Text에 넣을 글을 반환한다.
+        /// </summary>
+        private string PartialText()
+        {
+            int cut = _shown;
+            if (cut > 0 && _target[cut - 1] != '>' && InTag(cut - 1)) cut = _target.LastIndexOf('<', cut - 1);
+            List<string> open = OpenTags(cut);
+            StringBuilder sb = new StringBuilder(_target.Length + 64);
+            sb.Append(_target, 0, cut);
+            for (int i = open.Count - 1; i >= 0; i--) sb.Append("</").Append(TagName(open[i])).Append('>');
+            sb.Append(HIDDEN_COLOR_TAG);
+            // 기울임과 크기 태그는 다시 열어 줄바꿈 자리를 그대로 두고, 색 태그는 투명으로 연다.
+            foreach (string tag in open) sb.Append(TagName(tag) == "color" ? HIDDEN_COLOR_TAG : tag);
+            sb.Append(Regex.Replace(_target.Substring(cut), "<color=[^>]*>", HIDDEN_COLOR_TAG));
+            sb.Append("</color>");
+            return sb.ToString();
+        }
+
+        // 보인 부분에서 닫히지 않은 서식 태그를 찾는 메서드 추가
+        /// <summary>
+        /// 목표 글의 처음부터 end 앞까지에서 열리고 아직 닫히지 않은 서식 태그를 연 순서대로 모은다.
+        /// end와 _target을 사용하며, 여는 태그 글(예: i, color 태그) 목록을 반환한다.
+        /// </summary>
+        private List<string> OpenTags(int end)
+        {
+            List<string> open = new List<string>();
+            int i = 0;
+            while (i < end)
+            {
+                int start = _target.IndexOf('<', i);
+                if (start < 0 || start >= end) break;
+                int close = _target.IndexOf('>', start);
+                if (close < 0 || close >= end) break;
+                string tag = _target.Substring(start, close - start + 1);
+                if (!tag.StartsWith("</", StringComparison.Ordinal)) open.Add(tag);
+                else if (open.Count > 0) open.RemoveAt(open.Count - 1);
+                i = close + 1;
+            }
+            return open;
+        }
+
+        // 서식 태그 이름을 꺼내는 메서드 추가
+        /// <summary>
+        /// 여는 태그 글에서 태그 이름만 꺼낸다(예: color=#fff 태그에서 color).
+        /// tag를 사용하며, 태그 이름을 반환한다.
+        /// </summary>
+        private static string TagName(string tag)
+        {
+            int end = 1;
+            while (end < tag.Length && tag[end] != '=' && tag[end] != '>' && tag[end] != ' ') end++;
+            return tag.Substring(1, end - 1);
         }
     }
 }

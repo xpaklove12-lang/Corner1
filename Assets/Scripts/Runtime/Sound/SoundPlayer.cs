@@ -61,6 +61,8 @@ namespace EyeMaze
         private bool _lineSounding;
         private int _lineFrame = -10;
         private float _lineCutAt;
+        // 줄이 뜬 직후의 글 바뀜 중 첫 번째만 그 줄이 뜬 것으로 보려고 이미 봤는지 추가
+        private bool _lineShownSeen;
         // 찾지 못했다고 이미 알린 이벤트
         private readonly HashSet<string> _warned = new HashSet<string>();
         // FMOD를 시작하지 못했으면 더는 부르지 않는다.
@@ -81,7 +83,7 @@ namespace EyeMaze
                 PlayNow(p.Cue, p.Event);
             }
             // 소리 먼저나 글 중간 멈춤인 대화 줄은 글이 뜨는 순간 남은 줄 소리를 줄여 끊도록 추가
-            if (_lineCutAt > 0f && now >= _lineCutAt) CutSceneLineSound();
+            if (_lineCutAt > 0f && now >= _lineCutAt) CutSceneLineSound(false);
             float dt = Time.unscaledDeltaTime;
             TickVoices(_cueVoices, dt);
             TickVoices(_loopVoices, dt);
@@ -211,40 +213,47 @@ namespace EyeMaze
         /// <summary>
         /// 대사 장면 글이 화면에 뜰 때 그 장면에 정한 소리를 그 장면의 글 순서대로 낸다. 정한 소리가 없으면 아무것도 하지 않는다.
         /// 앞 대화 줄 소리가 남아 있으면 먼저 줄여 끊는다.
-        /// sceneId, 지금 활성 씬 이름, 대사 장면 설정을 사용하며, Play가 바꾸는 상태와 글 찍기 기다림, 대화 줄 소리 상태(_lineCue, _lineSounding, _lineFrame, _lineCutAt)를 바꾼다.
+        /// sceneId, 지금 활성 씬 이름, 대사 장면 설정을 사용하며, Play가 바꾸는 상태와 글 찍기 기다림, 대화 줄 소리 상태(_lineCue, _lineSounding, _lineFrame, _lineShownSeen, _lineCutAt)를 바꾼다.
         /// </summary>
         public void NoteSceneLine(string sceneId)
         {
             if (!_settings.TryGetSceneLineCue(sceneId, SceneManager.GetActiveScene().name, out SoundCue cue, out SoundSettings.LineTextTiming timing)) return;
-            // 새 줄 소리를 내기 전에 앞 줄 소리를 끊고, 이 줄이 뜬 프레임을 적도록 추가
-            CutSceneLineSound();
+            // 새 줄 소리를 내기 전에 앞 줄 소리와 그 줄의 글 기다림을 풀고, 이 줄이 뜬 프레임을 적도록 추가
+            CutSceneLineSound(true);
             _lineFrame = Time.frameCount;
+            _lineShownSeen = false;
             PlayWithText(cue, timing, false);
         }
 
         // 대화 칸 글이 바뀌면 앞 줄 소리를 끊는 메서드 추가
         /// <summary>
-        /// 대화 칸이나 상황 창의 글이 바뀐 것을 받아, 앞 대화 줄에서 낸 소리가 아직 나면 줄여 끊는다.
-        /// 줄 소리를 낸 프레임과 그다음 프레임의 바뀜은 그 줄이 뜬 것이라 끊지 않는다.
-        /// Time.frameCount와 _lineFrame을 사용하며, 대화 줄 소리 상태와 재생 중인 소리의 음량 변화를 바꾼다.
+        /// 대화 칸이나 상황 창의 글이 바뀐 것을 받아, 앞 대화 줄에서 낸 소리가 아직 나면 줄여 끊고 그 줄에 건 글 기다림을 푼다.
+        /// 줄 소리를 낸 프레임과 그다음 프레임 안의 첫 바뀜은 그 줄이 뜬 것이라 끊지 않는다.
+        /// Time.frameCount, _lineFrame, _lineShownSeen을 사용하며, 대화 줄 소리 상태, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
         /// </summary>
         public void NoteDialogueTextChanged()
         {
-            if (Time.frameCount <= _lineFrame + 1) return;
-            CutSceneLineSound();
+            if (Time.frameCount <= _lineFrame + 1 && !_lineShownSeen)
+            {
+                _lineShownSeen = true;
+                return;
+            }
+            CutSceneLineSound(true);
         }
 
         // 대화 줄 소리를 줄여 끊는 메서드 추가
         /// <summary>
         /// 대화 줄에서 낸 소리가 아직 나면 소리 설정의 끊는 시간 동안 줄여 멈추고, 끊을 시각을 지운다.
-        /// _lineSounding과 _lineCue를 사용하며, _lineSounding, _lineCutAt, 재생 중인 소리의 음량 변화를 바꾼다.
+        /// releaseHold가 참이면 그 줄의 소리 먼저 기다림도 풀어, 다음 글이 남은 기다림 때문에 늦게 뜨지 않게 한다.
+        /// _lineSounding, _lineCue, releaseHold를 사용하며, _lineSounding, _lineCutAt, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
         /// </summary>
-        private void CutSceneLineSound()
+        private void CutSceneLineSound(bool releaseHold)
         {
             _lineCutAt = 0f;
             if (!_lineSounding) return;
             _lineSounding = false;
             Stop(_lineCue);
+            if (releaseHold) Typewriter.ReleaseHold();
         }
 
         // 시작 독백 줄 소리를 내는 메서드 추가
