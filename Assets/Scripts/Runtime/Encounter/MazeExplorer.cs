@@ -102,6 +102,20 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 다음 깊이로 파고든다. 파고드는 장면이 있으면 그 장면을 시작하고, 없는 씬이면 깊이를 바로 올려 시선을 새 깊이의 가장 바깥 칸에 두고 깜빡임 시간을 처음부터 센다.
+        /// 동공에 닿았을 때와 깊이 문 앞 대화가 끝났을 때 부른다. 미로의 깊이와 시선의 칸을 사용하며, 파고드는 장면이나 미로의 깊이, 시선 위치, 깜빡임 시간을 바꾼다.
+        /// </summary>
+        public void DiveDeeper()
+        {
+            if (Maze == null || !Maze.HasDeeperDepth) return;
+            if (_ctx.Dive != null) { _ctx.Dive.Begin(); return; }
+            int sector = Cursor != null ? Cursor.Sector : 0;
+            Maze.Depth = Maze.Depth + 1;
+            if (Cursor != null) Cursor.SnapTo(Maze.DepthFirstRing, sector);
+            if (_ctx.Blink != null) _ctx.Blink.RestartInterval();
+        }
+
+        /// <summary>
         /// 시선을 거두고 대화로 돌아온다.
         /// why(보여줄 문구)를 사용하며, 모드와 시선 표시, 읽기 상태, 밀려남을 바꾼다.
         /// </summary>

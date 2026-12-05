@@ -138,9 +138,11 @@ namespace EyeMaze
             // 수면이 일렁이므로 눈 모양 캐시와 상관없이 매 프레임 그린다.
             DrawTear();
             float irisRadius = _maze != null ? _maze.OuterRadius : 3f;
+            // 깊이 옵션을 켠 미로에서는 지금 깊이의 바탕색을 홍채 색으로 쓴다.
+            Color irisBase = (_maze != null ? _maze.DepthBackground : null) ?? _irisColor;
             // 감정의 홍채 색조가 바뀌어도 다시 그림
             int key = HashCode.Combine(
-                HashCode.Combine(_scleraWidth, _scleraHeight, _scleraColor, _irisColor, _rimColor, irisRadius, _focus, _irisDiscPadding),
+                HashCode.Combine(_scleraWidth, _scleraHeight, _scleraColor, irisBase, _rimColor, irisRadius, _focus, _irisDiscPadding),
                 HashCode.Combine(_rimWidth, _lidColor, _lidWidth, _lidOvershoot, _lashCount, _lashLength, _lashWidth, _lashSpread),
                 _lashes != null ? _lashes.Length : 0, _emotionTint);
             // 깜빡임 중에는 눈꺼풀 부분만 다시 그린다.
@@ -154,8 +156,8 @@ namespace EyeMaze
             float f = _focus * _focus * (3f - 2f * _focus);
             var dimSclera = Color.Lerp(_scleraColor * 0.45f, _scleraColor, f); dimSclera.a = _scleraColor.a;
             // 홍채 색에 감정 색조를 알파만큼 섞음
-            Color iris = Color.Lerp(_irisColor, new Color(_emotionTint.r, _emotionTint.g, _emotionTint.b, _irisColor.a), _emotionTint.a);
-            var dimIris = Color.Lerp(new Color(0.22f, 0.2f, 0.19f, _irisColor.a), iris, f);
+            Color iris = Color.Lerp(irisBase, new Color(_emotionTint.r, _emotionTint.g, _emotionTint.b, irisBase.a), _emotionTint.a);
+            var dimIris = Color.Lerp(new Color(0.22f, 0.2f, 0.19f, irisBase.a), iris, f);
             var softRim = _rimColor; softRim.a *= Mathf.Lerp(0.25f, 1f, f);
             var lid = Color.Lerp(_lidColor * 0.45f, _lidColor, f); lid.a = _lidColor.a;
 

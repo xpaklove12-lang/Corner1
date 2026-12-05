@@ -128,16 +128,18 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 들여다본 시간을 쌓아 _blinkInterval초마다 눈을 깜빡인다.
-        /// dt를 사용하며, _blinkElapsed와 깜빡임 단계를 바꾸고 깜빡임을 시작했으면 true를 반환한다.
+        /// 들여다본 시간을 쌓아 깜빡임 간격마다 눈을 깜빡인다. 깊이 옵션을 켠 미로는 지금 깊이에 정한 간격이 있으면 그 간격을 쓴다.
+        /// dt, _blinkInterval, 지금 깊이의 모양을 사용하며, _blinkElapsed와 깜빡임 단계를 바꾸고 깜빡임을 시작했으면 true를 반환한다.
         /// </summary>
         public bool TickInterval(float dt)
         {
+            MazeDepthLook look = Maze != null ? Maze.CurrentLook : null;
+            float interval = look != null && look.BlinkSeconds > 0f ? look.BlinkSeconds : _blinkInterval;
             // 깜빡임이 끝난 뒤부터 다음 깜빡임 시간을 셈
-            if (_blinkInterval <= 0f || _blinkPhase >= 0f) return false;
+            if (interval <= 0f || _blinkPhase >= 0f) return false;
             _blinkElapsed += dt;
-            if (_blinkElapsed < _blinkInterval) return false;
-            _blinkElapsed -= _blinkInterval;
+            if (_blinkElapsed < interval) return false;
+            _blinkElapsed -= interval;
             return Begin();
         }
 
@@ -344,7 +346,8 @@ namespace EyeMaze
         {
             // 판정 각도는 눈이 감긴 순간 한 번에 확정한다.
             SetMazeTurn(_blinkTurnFrom + _blinkTurnDelta);
-            _blinkLayers = Maze != null ? Maze.Layers : Array.Empty<MazeLayer>();
+            // 깊이 옵션을 켠 미로에서는 보이는 깊이의 층만 차례로 돌아 보인다.
+            _blinkLayers = Maze != null ? Maze.LayersInDepth : Array.Empty<MazeLayer>();
             _blinkTurning = true;
         }
 

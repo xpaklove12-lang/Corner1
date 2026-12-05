@@ -62,6 +62,7 @@ namespace EyeMaze
         public EyeMazeMovement Movement => Setup.Movement;
         public EyeMazeBlink Blink => Setup.Blink;
         public EyeMazeDoorFx DoorFx => Setup.DoorFx;
+        public EyeMazeDive Dive => Setup.Dive;
 
         /// <summary>
         /// 시선의 이동을 멈춘다. 이동 컴포넌트가 없는 씬에서는 아무것도 하지 않는다.

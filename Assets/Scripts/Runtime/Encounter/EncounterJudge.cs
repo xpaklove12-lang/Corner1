@@ -32,6 +32,9 @@ namespace EyeMaze
         /// <summary>눈을 깜빡이는 중이거나 뜬 직후, 문을 연 뒤 경련하거나 심연으로 빨려 들어가는 중이라 움직일 수 없는지</summary>
         public bool IsBlinking => BlinkPlaying || BlinkRecovering || DoorConvulsing || AbyssPulling;
 
+        /// <summary>동공으로 파고들어 다음 깊이로 가는 장면 중인지</summary>
+        public bool DivePlaying => _ctx.Dive != null && _ctx.Dive.IsPlaying;
+
         /// <summary>이 씬에 눈과 미로가 있는지. 없으면 들여다보기와 미로 스테이지에 들어가지 않는다.</summary>
         public bool HasMaze => _ctx.Maze != null && _ctx.Cursor != null;
 
@@ -54,7 +57,7 @@ namespace EyeMaze
         /// 시선이 움직일 수 없는 상태인지. 들여다보는 중이 아니거나, 파편을 읽거나, 깜빡임과 벽 변화, 문 연출 중이거나,
         /// 대화 칸의 글이 이동을 막거나, 열쇠를 끼우거나 조합하는 중이면 true다.
         /// </summary>
-        public bool SteerBlocked => S.Mode != Mode.Gaze || S.Reading || BlinkPlaying || BlinkRecovering || RespawnPlaying
+        public bool SteerBlocked => S.Mode != Mode.Gaze || S.Reading || BlinkPlaying || BlinkRecovering || RespawnPlaying || DivePlaying
             || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom
             // 문 앞 대화 뒤 문이 열렸다는 한마디가 떠 있을 때는 움직일 수 있게 함
             || (MessageHoldsMaze && !_ctx.Messages.IsFreeMoveBark)
@@ -67,7 +70,7 @@ namespace EyeMaze
         public bool ScenePlaying => _ctx.Gates.RevealStarted || _ctx.Inquiry.Conclusion.Active;
 
         /// <summary>미로를 움직이는 중이 아니거나 읽기, 깜빡임, 문 연출, 열쇠 끼우기, 조합 중이라 기다리는 계기를 띄우지 말아야 하는지</summary>
-        public bool TriggersHeld => !S.MazeStage || S.Mode != Mode.Gaze || S.InAbyss || S.Reading || BlinkPlaying || DoorConvulsing || AbyssPulling
+        public bool TriggersHeld => !S.MazeStage || S.Mode != Mode.Gaze || S.InAbyss || S.Reading || BlinkPlaying || DoorConvulsing || AbyssPulling || DivePlaying
             || _ctx.Keys.Pending || _ctx.Combine.IsCombining;
 
         /// <summary>들여다보는 중이고 심연, 파편 읽기, 층 맞추기 퍼즐이 아니라 깜빡임 시간을 셀 수 있는 때인지</summary>
@@ -77,7 +80,7 @@ namespace EyeMaze
         /// 깜빡임 시간을 세지 말아야 하는지. 벽 변화, 일시 정지, 문 여는 장면, 문을 연 뒤의 경련과 다가간 화면, 심연으로 빨려 들어가기,
         /// 이동을 막는 글이 있는 동안이다. textHolds(이동을 막는 글이 있는지)를 사용한다.
         /// </summary>
-        public bool BlinkHeld(bool textHolds) => RespawnPlaying || S.BlinkPaused || _ctx.Keys.Pending || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom || textHolds;
+        public bool BlinkHeld(bool textHolds) => RespawnPlaying || DivePlaying || S.BlinkPaused || _ctx.Keys.Pending || DoorConvulsing || AbyssPulling || DoorChangeAfterZoom || textHolds;
 
         /// <summary>단서 칸의 열쇠를 지금 자물쇠에 끼워 볼 수 있는 때인지</summary>
         public bool CanTryKey => S.MazeStage && S.Mode == Mode.Gaze && !_ctx.Keys.Pending && !_ctx.Combine.IsCombining

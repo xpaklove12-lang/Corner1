@@ -55,6 +55,8 @@ namespace EyeMaze
             foreach (MemoryFragment f in All)
             {
                 if (f.Collected || f.Ring != Cursor.Ring || f.WorldSector != Cursor.Sector) continue;
+                // 동공으로 파고드는 동안 지나가는 다음 깊이의 파편은 줍지 않는다.
+                if (!maze.InDepth(f.Ring)) continue;
                 if (Vector3.Distance(pos, maze.CellLocal(f.Ring, f.WorldSector)) > maze.RingWidth * 0.55f) continue;
                 // 새로 나타난 파편은 시선이 그 칸을 벗어났다 다시 들어올 때 줍는다
                 if (_pickupWait.Contains(f)) continue;

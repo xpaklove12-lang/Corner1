@@ -106,7 +106,8 @@ namespace EyeMaze
         /// </summary>
         private void UpdateGlow(MemoryFragment fragment, LineRenderer line, float sizeRatio, float alpha)
         {
-            line.enabled = !fragment.Collected;
+            // 깊이 옵션을 켠 미로에서는 지금 깊이의 파편만 후광이 보인다.
+            line.enabled = !fragment.Collected && fragment.DepthShow > 0f;
             if (!line.enabled) return;
             float wave = fragment.PulseWave;
             float diagonal = _maze.RingWidth * sizeRatio * Mathf.Lerp(_glowPulseMinScale, 1f, wave);
