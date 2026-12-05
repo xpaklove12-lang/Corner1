@@ -60,6 +60,8 @@ namespace EyeMaze
         [SerializeField] private ClientEmotion _startEmotion = ClientEmotion.Calm;
         [Tooltip("이 인물의 감정별 눈 표현. 없는 감정은 기본값(변화 없음)으로 그린다")]
         [SerializeField] private EmotionLook[] _emotionLooks = new EmotionLook[0];
+        [Tooltip("이 인물의 핵심 감정 색. 깊이 미로에서 안쪽 깊이로 들어갈수록 벽이 이 색으로 짙어진다. 깊이마다 드는 정도는 미로의 깊이별 모양에서 정하고, 이 색의 투명도만큼 곱해 섞는다. 투명도가 0이면 색이 들지 않는다")]
+        [SerializeField] private Color _mazeColor = new Color(1f, 1f, 1f, 0f);
 
         [Header("문구")]
         [SerializeField, FormerlySerializedAs("introMessage"), TextArea(2, 4)] private string _introMessage;
@@ -104,6 +106,7 @@ namespace EyeMaze
         // 순서 목록을 비우면 남은 씨앗이 있어도 마지막 층을 무작위로 만든다.
         public int[] LastLayerSeeds => _lastLayerOrder.Length > 0 ? _lastLayerSeeds : new int[0];
         public ClientEmotion StartEmotion => _startEmotion;
+        public Color MazeColor => _mazeColor;
         public string IntroMessage => EndingData?.Text(EndingScript.Intro) ?? _introMessage;
         public string IdleSituation => EndingData?.Text(EndingScript.Idle) ?? _idleSituation;
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;

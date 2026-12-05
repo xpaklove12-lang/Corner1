@@ -5049,6 +5049,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
+      propertyPath: _depthLooks.Array.data[0]._emotionAmount
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
+      propertyPath: _depthLooks.Array.data[1]._emotionAmount
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
+      propertyPath: _depthLooks.Array.data[2]._emotionAmount
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1313680835958458482, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
       propertyPath: _depthLooks.Array.data[0]._wallWidthScale
       value: 1
       objectReference: {fileID: 0}
@@ -9081,6 +9093,7 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.2
+  _mazeColor: {r: 0.92, g: 0.22, b: 0.22, a: 1}
   _introMessage: "\uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C
     \uB4E4\uC5B4\uAC08 \uC218 \uC788\uB2E4."
   _idleSituation: "\uB098\uB514\uC544\uAC00 \uC6C3\uB294 \uC5BC\uAD74\uB85C \uAE30\uB2E4\uB9B0\uB2E4."
@@ -12354,6 +12367,17 @@ MonoBehaviour:
   _oldFadeFrom: 0.25
   _newFadeUntil: 0.6
   _cursorUntil: 0.45
+  _eraseUntil: 0.35
+  _eraseSpan: 0.08
+  _rippleStyle: 2
+  _rippleSeconds: 0.6
+  _appearDelaySeconds: 0.15
+  _appearSeconds: 0.9
+  _cursorHideSeconds: 0.2
+  _dustPerLength: 30
+  _dustLineFadeSeconds: 0.12
+  _rippleWidthScale: 1.5
+  _rippleAlpha: 1
 --- !u!1001 &4150313800718166709
 PrefabInstance:
   m_ObjectHideFlags: 0

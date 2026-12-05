@@ -169,7 +169,8 @@ namespace EyeMaze
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
             // 깊이를 오가는 동안에는 반투명 대신 바탕색과 섞어 흐리게 한다.
             baseColor = _maze.FadeToBackground(baseColor);
-            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow));
+            // 벽 결 재질과 반복 길이가 바뀌어도 다시 그리도록 키에 넣는다.
+            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow, _maze.WallMaterial), _maze.WallTextureLength);
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -190,6 +191,15 @@ namespace EyeMaze
             }
             // 드러난 상처는 굵게 그리고, 새기거나 번쩍이는 동안 더 굵고 흰빛에 가깝게 그린다.
             _line.widthMultiplier = _maze.WallWidthNow * (IsHidden ? _maze.HiddenWallWidthScale * (1f + heat * 0.6f) : 1f) * (1f + glow);
+            // Play 중에만 벽 결 그림을 벽 굵기에 맞춘 길이로 반복해 입힌다. 에디트 모드에서는 저장된 선 재질을 그대로 둔다.
+            // 빛나며 잠깐 굵어지는 몫은 빼서 그동안 결이 미끄러지지 않게 한다.
+            if (Application.isPlaying)
+            {
+                float textureWidth = Mathf.Max(0.0001f, _maze.WallWidthNow * (IsHidden ? _maze.HiddenWallWidthScale : 1f));
+                _line.sharedMaterial = _maze.WallMaterial;
+                _line.textureMode = LineTextureMode.Tile;
+                _line.textureScale = new Vector2(1f / (textureWidth * _maze.WallTextureLength), 1f);
+            }
             Color color = baseColor;
             if (heat > 0f) color = Color.Lerp(color, new Color(1f, 1f, 1f, color.a), heat * 0.7f);
             // 부딪혀 빛나는 동안 빛남 색으로 물들고 굵어진다. 숨은 상처도 이때는 보인다.
@@ -200,6 +210,9 @@ namespace EyeMaze
             }
             // 벽 색에 표시 투명도를 곱하고, 상처는 보여야 하는 만큼만 보인다.
             color.a *= _visualAlpha * hiddenAlpha * depthShow;
+            // Play 중 결 벽이 바탕색에 거의 다 녹으면 투명해지게 한다. 깊이 사이 흐림과 상처가 드러날 때 보통 벽이 어두워지는 몫을 함께 센다.
+            if (Application.isPlaying)
+                color.a *= _maze.WallFadeAlpha((IsHidden ? 1f : _maze.NormalWallAlpha) * (_maze.DepthBackground.HasValue ? _maze.DepthFade : 1f));
             Shapes.SetColor(_line, color);
             _line.sortingOrder = 5;
         }
