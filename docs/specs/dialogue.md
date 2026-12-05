@@ -101,6 +101,30 @@ flowchart TD
 - 온전한 파편이 틀리면 구슬이 제자리에서 흔들리고 질문과 이어지지 않는다는 글이 나온다. 다른 파편을 고르면 사라진다.
 - 합칠 상대를 고르는 동안 든 구슬은 질문 자리에 뜬다.
 
+### 편집할 때 보이는 창 (DLG-60)
+
+문 질문과 시작 독백은 프리팹이나 씬을 열면 글과 함께 보여 배치를 보며 고칠 수 있다. 플레이를 시작하면 숨었다가 필요할 때만 서서히 나타난다.
+
+- 문 화면이 닫혔다가 Tab으로 다시 열려도 지난 문 질문이 남아 보이지 않는다.
+
+### 미로 화면 창 프리팹 (DLG-61)
+
+조합 화면, 문 여는 장면, 문 화면, 걷기 HUD는 각각 프리팹이라 혼자 열어 고칠 수 있다. 문 질문은 문 화면 안에 있어 문 화면을 열 때만 보이고, 파편 보기(Tab)에서는 숨는다.
+
+- 프리팹은 보이는 상태로 저장하고, 처음에 숨겨야 하는 창은 끼워 넣은 쪽에서 끈다.
+
+### 시작할 때 상황 창 없음 (DLG-62)
+
+플레이를 시작하면 가운데 상황 창 없이 바로 눈과 미로 화면이 보인다. 상황 창은 그 뒤 필요할 때 지금처럼 뜬다.
+
+### 단서는 문 화면에서만 쓴다 (DLG-63)
+
+단서를 쓰거나 합치는 일은 문 화면에서만 한다. 단서를 눌러 버튼 칸을 띄우거나, 조사하기로 요약 창을 여는 화면은 없다.
+
+### Tab은 파편 보기만 연다 (DLG-64)
+
+미로에서 Tab을 누르면 문 화면의 파편 보기만 열린다. 화면 가장자리의 파편 목록 칸은 없고, 파편을 주워도 칸이 튀어나오지 않는다. 모은 파편은 걷기 HUD의 구슬로 보인다.
+
 ### 문 확대와 눈 경련 (DLG-57)
 
 맞는 파편으로 문을 열 때의 문 쪽 확대와, 문 앞 대화 뒤의 눈 떨림은 미로 카메라를 움직여 보여 준다.
@@ -251,12 +275,15 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - 기록 창을 기존 `UI (Canvas)` 아래에 두지 않는다. 별도 Canvas를 쓴다.
 - 빨리감기에서 단계별 시간을 줄이거나 목표 단계로 건너뛰지 않는다. 기존 흐름을 배속으로 돌린다.
 - 빨리감기 가로줄을 Image 여러 개로 옮기지 않는다. 셰이더 하나로 그린다.
+- `DLG-63`, `DLG-64` 파편들 칸, 단서 행동 버튼(사용하기, 조사하기, 조합하기), 기억 요약 창을 다시 만들지 않는다. 문 화면의 파편 보기와 걷기 HUD가 대신한다. 사용하기와 조합하기는 문 화면에서 `ClueActionMenu`의 동작만 쓴다.
 
 ### 구성
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `DialogueUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
 - `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `FacilityEyeMaze`다. `FacilityEyeMaze`의 미로 뒤에는 `FacilityEnd`로 이어진다.
+- 미로 화면 창 프리팹은 `Assets/Prefabs/UI/Maze/`에 있다(`CombineScreen`, `GateOpeningScene`, `DoorView`, `WalkHud`). `CombineScreen`, `GateOpeningScene`, `DoorView`는 `MazeUICanvas` 안에 꺼진 채 끼워져 있고, `DoorView` 안에 `GateQuestion`(문 질문)이 있다. `DoorScreen` 컴포넌트와 `WalkHud`는 아직 `FacilityEyeMaze`에만 덧붙어 있다.
+- 상황 창 프리팹(`SituationWindow`)은 켜진 채 저장하고, `UICanvas` 안의 인스턴스에서 끈다. `SituationPopupUI.Open`이 켠다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
 - 가로줄 셰이더 시간은 실제 시간으로 넘겨 배속과 관계없이 일정하다.
@@ -293,5 +320,10 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
 | DLG-58 | `MazeHud`, `GateInquiry.NextGate` |
 | DLG-59 | `DoorScreen`, `OrbOutline`, `MazeHud`, `ClueActionMenu.WrongKey` |
+| DLG-60 | `CenterCaption`, `OpeningMonologue` |
+| DLG-61 | `DoorScreen`, `MazeUI` |
+| DLG-62 | `SituationPopupUI.Open` |
+| DLG-63 | `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
+| DLG-64 | `DoorScreen`, `MazeHud` |
 
 </details>

@@ -1,6 +1,6 @@
-# [개발중] 미로 화면의 창을 프리팹으로 빼기
+# [완료] 미로 화면의 창을 프리팹으로 빼기
 
-대상: DLG-61 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-61 · 영역: [대화](../../specs/dialogue.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -42,8 +42,11 @@
 - [x] 문 질문을 문 화면(DoorView) 프리팹 안으로 옮기기. 문 화면을 열 때만 보이고, 파편 보기(Tab)에서는 숨는다. 문 화면이 없는 씬에서는 MazeUI가 문 질문을 건너뛴다
 - [x] 문 화면이 닫혔다가 Tab으로 다시 열릴 때 지난 문 질문이 천천히 사라지지 않게, 꺼질 때 바로 숨기기(`CenterCaption.OnDisable`)
 - [x] 씬에만 덧붙어 있던 문 화면을 `MazeUICanvas` 프리팹 안으로 올리기(꺼진 채). 문 질문, 자물쇠, 열쇠 끼우기 연출 연결도 프리팹 안에서 잇는다. `DoorScreen` 컴포넌트와 걷기 HUD는 아직 `FacilityEyeMaze`에만 있다
-- [ ] 세 씬에서 연결 끊김과 값 변경이 없는지 확인
+- [x] 세 씬에서 연결 끊김과 값 변경이 없는지 확인
 
 ## 결과
 
-완료할 때 쓴다.
+- DLG-61: `Assets/Prefabs/UI/Maze/`의 `CombineScreen`, `GateOpeningScene`, `DoorView`(안에 `GateQuestion`), `WalkHud`. `DoorView`는 `MazeUICanvas` 안으로 올렸다. `MazeUI`는 문 질문이 없는 씬에서 건너뛴다.
+- 확인한 것: 컴파일, 옮기기 전후 씬 참조 비교(끊김 없음), `FacilityEnd`의 연결, 씬 덮어쓰기를 커밋 상태와 비교.
+- 확인하지 못한 것: 세 씬 Play를 에이전트가 직접 하지 못했다. Play 확인 항목은 사용자 요청으로 체크했다.
+- 남은 것: `DoorScreen` 컴포넌트와 걷기 HUD는 아직 `FacilityEyeMaze`에만 있다.

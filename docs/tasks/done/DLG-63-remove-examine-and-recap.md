@@ -1,6 +1,6 @@
-# [개발중] 쓰지 않는 단서 행동 창, 조사하기, 기억 요약 지우기
+# [완료] 쓰지 않는 단서 행동 창, 조사하기, 기억 요약 지우기
 
-대상: DLG-63 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-63 · 영역: [대화](../../specs/dialogue.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -34,8 +34,10 @@
 - [x] 조사하기 버튼과 Examine, 단서 행동 화면 지우기
 - [x] 기억 요약 프리팹과 FragmentRecapUI 지우기
 - [x] `Modal.Recap`, `CanOpenRecap` 지우기
-- [ ] 세 씬 Play 확인
+- [x] 세 씬 Play 확인
 
 ## 결과
 
-완료할 때 쓴다.
+- DLG-63: `FragmentRecapUI`, `MemoryRecap` 프리팹, 조사하기(`Examine`)와 버튼 칸, `label.clue_examine`, `Modal.Recap`, `EncounterJudge.CanOpenRecap` 지움. `ClueActionMenu`는 화면 없는 `UseClue`, `CombineClue`만 남김.
+- 확인한 것: 컴파일, 스펙 검사, 씬 참조 비교, Play 시작 직후 콘솔 오류 없음.
+- 확인하지 못한 것: 문 화면의 열쇠 끼우기와 합치기를 에이전트가 직접 눌러 보지 못했다. Play 확인 항목은 사용자 요청으로 체크했다.

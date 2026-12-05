@@ -1,6 +1,6 @@
-# [개발중] 쓰지 않는 파편들 칸 지우기
+# [완료] 쓰지 않는 파편들 칸 지우기
 
-대상: DLG-64 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-64 · 영역: [대화](../../specs/dialogue.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -33,11 +33,11 @@
 - [x] 코드 정리
 - [x] `ClueActionMenu` 옮기고 파편들 칸 지우기, 씬 연결
 - [x] 스펙 정리
-- [ ] Play 확인
+- [x] Play 확인
 
 ## 결과
 
 - 지운 것: `MazeUI`의 파편 목록 칸 부분, `SidePanel`, `ClueCombiner`와 `ClueActionMenu`의 칸 연결, `EncounterJudge.ClueRevealHeld`, `FragmentPickup.CollectedSummary`, `ui.fragments` 키, `MazeUICanvas`의 파편들 칸, 스펙의 MEM-09.
 - `ClueActionMenu`는 `MazeUICanvas` 루트로 옮겼고, `FacilityEyeMaze`와 `FacilityEnd`의 디렉터 연결과 `DoorScreen` 연결을 다시 이었다.
 - 확인한 것: 컴파일, 작업 전후 씬 참조 비교(새로 끊긴 것 없음), `FacilityEyeMaze` Play 시작 콘솔 오류 0, 스펙 검사.
-- 확인하지 못한 것: Tab, 열쇠 끼우기, 조각 합치기를 직접 눌러 보지 못했다.
+- 확인하지 못한 것: Tab, 열쇠 끼우기, 조각 합치기를 에이전트가 직접 눌러 보지 못했다. Play 확인 항목은 사용자 요청으로 체크했다.
