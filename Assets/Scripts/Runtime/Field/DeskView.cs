@@ -268,9 +268,9 @@ namespace EyeMaze
         /// </summary>
         private Vector2 MouseWorld(Mouse mouse)
         {
-            Vector2 m = mouse.position.ReadValue();
-            Vector3 v = new Vector3(m.x / Mathf.Max(1, Screen.width), m.y / Mathf.Max(1, Screen.height), 0f);
-            return _camera.ViewportToWorldPoint(v);
+            // 창 전체가 아니라 게임을 그리는 16:9 칸 기준으로 마우스 자리를 잰다.
+            Vector2 f = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());
+            return _camera.ViewportToWorldPoint(new Vector3(f.x, f.y, 0f));
         }
 
         /// <summary>
@@ -283,9 +283,10 @@ namespace EyeMaze
             Mouse mouse = Mouse.current;
             if (mouse != null)
             {
-                Vector2 m = mouse.position.ReadValue();
-                target.x = Mathf.Clamp(m.x / Mathf.Max(1, Screen.width) * 2f - 1f, -1f, 1f);
-                target.y = Mathf.Clamp(m.y / Mathf.Max(1, Screen.height) * 2f - 1f, -1f, 1f);
+                // 둘러보는 정도도 16:9 칸 가장자리를 끝으로 잰다.
+                Vector2 f = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());
+                target.x = Mathf.Clamp(f.x * 2f - 1f, -1f, 1f);
+                target.y = Mathf.Clamp(f.y * 2f - 1f, -1f, 1f);
             }
             _look = Vector2.Lerp(_look, target, 1f - Mathf.Exp(-_followSpeed * dt));
             // 고개를 돌린 쪽의 반대로 장면이 밀리므로 부호를 뒤집는다.
@@ -303,7 +304,13 @@ namespace EyeMaze
             bool present = _guest.Present;
             // 첫 프레임에는 이미 앉아 있던 손님을 들어오는 중으로 보지 않는다.
             if (!_guestInit) { _guestInit = true; _guestWasPresent = present; }
-            if (present && !_guestWasPresent) { _guestT = 0f; _guestLeaving = false; }
+            if (present && !_guestWasPresent)
+            {
+                _guestT = 0f;
+                _guestLeaving = false;
+                // 손님이 들어오기 시작하면 옷 스치고 의자에 앉는 소리를 낸다.
+                GameSound.Play(SoundCue.ChairSit);
+            }
             // 손님이 방을 떠나면 나가는 연출을 시작하도록 추가
             if (!present && _guestWasPresent) _guestLeaving = true;
             _guestWasPresent = present;

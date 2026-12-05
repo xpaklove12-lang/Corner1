@@ -60,12 +60,13 @@ namespace EyeMaze
         [SerializeField] private Color _write = Color.white;
 
         /// <summary>
-        /// 요소의 색을 볼 때나 쓸 때의 색으로 맞춘다.
-        /// writing, _view, _write를 사용하며, _target의 색을 바꾼다.
+        /// 요소의 색을 볼 때의 색과 쓸 때의 색 사이로 맞춘다.
+        /// amount(0이면 볼 때, 1이면 쓸 때), _view, _write를 사용하며, _target의 색을 바꾼다.
         /// </summary>
-        public void Apply(bool writing)
+        public void Apply(float amount)
         {
-            Color c = writing ? _write : _view;
+            // 쓰기 덮개가 서서히 걷히도록 두 색 사이를 섞는다.
+            Color c = Color.Lerp(_view, _write, amount);
             if (_target.color != c) _target.color = c;
         }
     }

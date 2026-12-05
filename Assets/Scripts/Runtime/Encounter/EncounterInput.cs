@@ -36,7 +36,12 @@ namespace EyeMaze
                 // 찍히는 중의 Space는 GameFlow가 글자를 다 보여주는 데 쓰고, 다 찍힌 뒤의 입력으로 계속한다.
                 bool next = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
                             || (pad != null && pad.buttonSouth.wasPressedThisFrame);
-                if (next && S.ReadT > 0.3f && !Typewriter.AnyTyping && !S.TypingPrev) _ctx.Fragments.FinishReading();
+                if (next && S.ReadT > 0.3f && !Typewriter.AnyTyping && !S.TypingPrev)
+                {
+                    // 파편 글을 넘기는 순간 넘김 소리를 낸다.
+                    GameSound.Play(SoundCue.Advance);
+                    _ctx.Fragments.FinishReading();
+                }
                 if (movement != null) movement.Steer(Vector2.zero, dt);
                 return;
             }
@@ -85,7 +90,12 @@ namespace EyeMaze
         private void SkipText()
         {
             if (Typewriter.AnyTyping) Typewriter.SkipAll();
-            else _ctx.Messages.Skip();
+            else
+            {
+                // 다 찍힌 대화 칸 글을 넘기는 순간 넘김 소리를 낸다.
+                GameSound.Play(SoundCue.Advance);
+                _ctx.Messages.Skip();
+            }
         }
 
         /// <summary>

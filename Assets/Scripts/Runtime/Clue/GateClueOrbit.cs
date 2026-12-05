@@ -150,7 +150,12 @@ namespace EyeMaze
             if (_director.Inquiry.GateAskMisses != _lastMisses)
             {
                 _lastMisses = _director.Inquiry.GateAskMisses;
-                if (show || _alpha > 0f) _missT = 0f;
+                if (show || _alpha > 0f)
+                {
+                    _missT = 0f;
+                    // 틀린 답으로 구슬들이 흔들리기 시작하면 쇠붙이 울림을 낸다.
+                    GameSound.Play(SoundCue.OrbWrong);
+                }
             }
             // 흔들리는 동안에는 대화가 끝나도 사라지지 않게 붙잡아 실패가 보이게 함
             bool hold = show || _missT >= 0f;
@@ -213,12 +218,19 @@ namespace EyeMaze
             }
             _phaseT += dt;
             bool skip = _phase >= Phase.Accelerate && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+            // 모여드는 동안 건너뛰면 모여드는 소리를 짧게 줄여 끊는다. 합쳐지는 소리는 결론 구슬이 생길 때 한 번만 난다.
+            if (skip && _phase <= Phase.Merge) GameSound.Stop(SoundCue.OrbRiseLong);
             switch (_phase)
             {
                 case Phase.Lower:
                     _angle = Mathf.Repeat(_angle + _degreesPerSecond * dt, 360f);
                     ApplyOrbit(_radius, 1f, 0f, 0f);
-                    if (_phaseT >= _lowerSeconds) SetPhase(Phase.Accelerate);
+                    if (_phaseT >= _lowerSeconds)
+                    {
+                        SetPhase(Phase.Accelerate);
+                        // 구슬들이 빨라지며 모여들기 시작하면 모여드는 소리를 낸다.
+                        GameSound.Play(SoundCue.OrbRiseLong);
+                    }
                     break;
 
                 case Phase.Accelerate:
@@ -243,6 +255,8 @@ namespace EyeMaze
                         _shown.Clear();
                         ApplyOrbit(0f, 0f, 0f, 0f);
                         ShowConclusion(true);
+                        // 결론 구슬이 생기는 순간 합쳐지는 소리를 낸다. 이 단계는 결론마다 한 번만 지난다.
+                        GameSound.Play(SoundCue.OrbMerge);
                         SetPhase(Phase.Conclude);
                     }
                     break;

@@ -37,6 +37,9 @@ namespace EyeMaze
         [SerializeField] private Client _arrivesAfterMonologue;
         [Tooltip("시작 독백이 끝나고 그 사람이 들어오기까지 쉬는 시간(초)")]
         [SerializeField, Min(0f)] private float _arriveDelaySeconds = 0.8f;
+        // 상대가 들어오기 전에 문 열리는 소리를 낼 앞당김 시간 추가
+        [Tooltip("그 사람이 들어오기 시작하기 몇 초 전에 문 열리는 소리를 낼지. 소리 파일에서 문이 다 열리는 순간까지의 길이로 맞춘다")]
+        [SerializeField, Min(0f)] private float _doorSoundLeadSeconds = 0.56f;
 
         [Header("다음 씬")]
         [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
@@ -49,7 +52,8 @@ namespace EyeMaze
         [Tooltip("책상 화면에서 상담을 마친 엔딩 뒤 손님이 방을 나가고 혼자 남는다. 끄면 엔딩 뒤 손님이 그대로 앉아 있다")]
         [SerializeField] private bool _guestLeavesAfterEnding;
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
-        [SerializeField] private HologramUI _hologram;
+        // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
+        [SerializeField] private MonitorUI _hologram;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -89,6 +93,8 @@ namespace EyeMaze
         // 시작 독백이 끝난 뒤 들어올 사람을 기다린 시간과 들어왔는지 표시 추가
         [NonSerialized] private float _arriveTimer;
         [NonSerialized] private bool _arrived;
+        // 문 열리는 소리를 냈는지 표시 추가
+        [NonSerialized] private bool _doorSounded;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -204,6 +210,8 @@ namespace EyeMaze
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
                 if (_state == State.Encounter && _director != null && _director.Dialogue.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
+                // 글이 찍히는 중의 패드 A는 키보드처럼 글을 다 보여 주는 데만 쓴다.
+                if (pad.buttonSouth.wasPressedThisFrame && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 
@@ -214,7 +222,12 @@ namespace EyeMaze
                     if (_conversation.Showing)
                     {
                         Nearest = null;
-                        if (interact) _conversation.Advance();
+                        if (interact)
+                        {
+                            // 필드 글 상자의 줄을 넘기는 순간 넘김 소리를 낸다.
+                            GameSound.Play(SoundCue.Advance);
+                            _conversation.Advance();
+                        }
                     }
                     else if (ModalInput.Blocks(Modal.Call))
                     {
@@ -241,7 +254,7 @@ namespace EyeMaze
                     // 책상 화면이 없는 씬에서는 고를 대상이 없다.
                     else Nearest = null;
                     // 상담 기록 모니터가 확대 중이면 카메라를 모니터에 맡긴다.
-                    if (!HologramUI.IsOpen) FlowCam.Follow(FieldCamTarget, _fieldCamSize, dt);
+                    if (!MonitorUI.IsOpen) FlowCam.Follow(FieldCamTarget, _fieldCamSize, dt);
                     break;
 
                 case State.ZoomIn:
@@ -274,6 +287,8 @@ namespace EyeMaze
                     }
                     if (_director != null)
                     {
+                        // 엔딩 줄이나 대답 줄을 넘기는 순간 넘김 소리를 낸다.
+                        if (interact && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse)) GameSound.Play(SoundCue.Advance);
                         if (_director.CurrentMode == EyeMazeDirector.Mode.Ending && interact)
                         {
                             if (_director.Ending.HeartFinished) FinishEnding();
@@ -355,6 +370,8 @@ namespace EyeMaze
         /// </summary>
         private void FinishAloneTime()
         {
+            // 화면이 어두워지는 시간 동안 엔진 소리를 잦아들게 한다.
+            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
             EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
             bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
             if (_transition.HasNextScene && endingMatches)
@@ -391,12 +408,19 @@ namespace EyeMaze
         // 시작 독백 뒤 상대가 들어오는 메서드 추가
         /// <summary>
         /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
-        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
+        /// 들어오기 _doorSoundLeadSeconds 전에는 문 열리는 소리를 한 번 낸다.
+        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds, _doorSoundLeadSeconds를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
         /// </summary>
         private void TickArrival(float dt)
         {
             if (_arrived || _arrivesAfterMonologue == null) return;
             _arriveTimer += dt;
+            // 문이 다 열리는 순간이 들어오기 시작하는 순간과 맞도록 문 소리를 앞당겨 내는 처리 추가
+            if (!_doorSounded && _arriveTimer >= _arriveDelaySeconds - _doorSoundLeadSeconds)
+            {
+                _doorSounded = true;
+                GameSound.Play(SoundCue.DoorOpen);
+            }
             if (_arriveTimer < _arriveDelaySeconds) return;
             _arrived = true;
             _arrivesAfterMonologue.Present = true;
@@ -478,6 +502,10 @@ namespace EyeMaze
             _timer = 0f;
             FlowCam.BeginZoom(_fieldCamSize);
             if (_director != null) _director.SetInputEnabled(false);
+            // 방 소리를 담은 눈 속으로 들어가는 소리를 내고, 깔린 엔진과 공기 소리는 짧게 줄여 그 소리에 넘겨준다.
+            GameSound.Play(SoundCue.Dive);
+            GameSound.StopLoop(SoundLoop.RoomEngine, GameSound.DiveRoomHandoffSeconds);
+            GameSound.StopLoop(SoundLoop.RoomAir, GameSound.DiveRoomHandoffSeconds);
         }
 
         /// <summary>

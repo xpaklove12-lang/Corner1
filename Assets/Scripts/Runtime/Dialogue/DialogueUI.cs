@@ -62,6 +62,13 @@ namespace EyeMaze
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
         [NonSerialized] private string _cursorKey;
         [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
+        // 글이 마지막으로 찍히고 있던 프레임
+        [NonSerialized] private int _typingFrame = -1;
+        // 지난 프레임에 고른 선택지 버튼과 선택지 창을 보였는지. 바뀔 때만 소리를 내려고 기억한다.
+        [NonSerialized] private Button _cursorSelected;
+        [NonSerialized] private bool _choiceWindowShown;
+        // 대화 칸 글과 상황 창 글이 바뀔 때 앞 줄 소리를 끊으려고 지난 프레임의 글 추가
+        [NonSerialized] private string _shownLineKey;
 
         // 신뢰와 부담감을 없애며 부담감 막대와 신뢰도 막대 설정을 지움
 
@@ -111,6 +118,9 @@ namespace EyeMaze
             }
             // 부담감을 없애며 휴식 신호 중 쉬자는 대사를 보이던 것을 지움
             else sit = node != null ? node.Situation : d.Client.IdleSituation;
+            // 기다릴 때 상황 글이 상황 창으로 새로 뜨는지 보려고 지금 글이 그 글인지와 창 상태를 기억한다.
+            bool idleLine = node == null && sit == d.Client.IdleSituation;
+            bool situationWasOpen = ModalInput.IsOpen(Modal.Situation);
             // 공용 문구 속 이름과 대명사를 지금 손님에 맞춘다.
             sit = d.Client.Personalize(sit);
             // 열쇠로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
@@ -120,6 +130,8 @@ namespace EyeMaze
             // 책상 화면의 시작 대화는 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             bool deskTalk = d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
             _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.Keys.View.AutoTalk || d.Combine.IsCombining ? null : sit);
+            // 기다릴 때 상황 글로 상황 창이 열린 순간 그 줄에 정한 소리를 낸다.
+            if (idleLine && !situationWasOpen && ModalInput.IsOpen(Modal.Situation)) GameSound.NoteSceneLine(EndingScript.Idle);
 
             // 선택지 결과를 한 줄씩 넘기는 동안에는 선택지를 숨긴다.
             IReadOnlyList<DialogueRunner.ChoiceView> choices = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.IsReadingResponse
@@ -128,6 +140,9 @@ namespace EyeMaze
             LayoutButtons(choices.Count);
             bool showReturn = d.Dialogue.CanReturnToStart || d.Judge.CanResumeMaze;
             bool anyChoice = choices.Count > 0 || showReturn;
+            // 선택지 창이 열리거나 닫히는 순간 창 소리를 낸다. 씬에 켜 둔 채 저장된 창을 처음 끌 때는 내지 않는다.
+            if (_choiceWindow != null && anyChoice != _choiceWindowShown) GameSound.Play(anyChoice ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            _choiceWindowShown = anyChoice;
             if (_choiceWindow != null && _choiceWindow.activeSelf != anyChoice) _choiceWindow.SetActive(anyChoice);
             for (int i = 0; i < _optionButtons.Length; i++)
             {
@@ -167,6 +182,13 @@ namespace EyeMaze
                 : Prefixed(d.Client.Personalize(raw), _messagePrefix);
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
+            // 대화 칸 글이나 상황 창 글이 바뀌면 앞 줄에서 낸 소리를 끊도록 알림 추가
+            string lineKey = raw + "\n\u0001" + (ModalInput.IsOpen(Modal.Situation) ? sit : "");
+            if (Application.isPlaying && lineKey != _shownLineKey)
+            {
+                _shownLineKey = lineKey;
+                GameSound.NoteDialogueTextChanged();
+            }
             if (_markSpeech && Application.isPlaying)
                 UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.Judge.ShowingThought, d.Client.SpeakerName);
             UpdateChoiceCursor(d, node, choices.Count, showReturn);
@@ -210,6 +232,17 @@ namespace EyeMaze
                 PaintCursorLabels(null);
                 return;
             }
+            // 글이 찍히는 동안과 다 찍힌 그 프레임에는 선택을 비워 Space, Enter, 패드 A가 선택지를 고르지 않게 한다.
+            // 찍히는 중의 Space는 글을 다 보여 주는 데만 쓴다. Enter와 패드 A는 GameFlow가 같은 일을 한다.
+            if (Typewriter.AnyTyping) _typingFrame = Time.frameCount;
+            if (_typingFrame >= Time.frameCount - 1)
+            {
+                if (current != null) es.SetSelectedGameObject(null);
+                PaintCursorLabels(null);
+                Keyboard typingKb = Keyboard.current;
+                if (typingKb != null && typingKb.spaceKey.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
+                return;
+            }
             string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
             if (key != _cursorKey || current == null)
             {
@@ -218,6 +251,9 @@ namespace EyeMaze
                 current = _cursorButtons[0];
                 es.SetSelectedGameObject(current.gameObject);
             }
+            // 키나 마우스로 고른 선택지가 바뀌면 커서 소리를 낸다. 장면이 바뀌어 첫 줄로 돌아갈 때는 내지 않는다.
+            else if (current != _cursorSelected) GameSound.Play(SoundCue.CursorMove);
+            _cursorSelected = current;
             PaintCursorLabels(current);
             Keyboard kb = Keyboard.current;
             if (kb != null && kb.spaceKey.wasPressedThisFrame && d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.TalkKeysBlocked)

@@ -2152,6 +2152,7 @@ GameObject:
   - component: {fileID: 2645302026670405562}
   - component: {fileID: 53235837634633523}
   - component: {fileID: 4840114540171876351}
+  - component: {fileID: 3950796548945898546}
   m_Layer: 5
   m_Name: MazeUICanvas
   m_TagString: Untagged
@@ -2199,7 +2200,7 @@ Canvas:
   m_GameObject: {fileID: 517225776331286302}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -2316,12 +2317,25 @@ MonoBehaviour:
   - {fileID: 4968174798914470329}
   _keyPopScale: 1.8
   _clueActions: {fileID: 8800248815115184865}
+  _doorScreen: {fileID: 0}
   _combiner: {fileID: 7704813382054685048}
   _pickedRowColor: {r: 1, g: 1, b: 1, a: 0.35}
   _memoryPanel: {fileID: 2577639118412699978}
   _peekSeconds: 2.5
   _fitMemoryPanel: 1
   _memoryPanelBottomPadding: 26
+--- !u!114 &3950796548945898546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 517225776331286302}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
 --- !u!1 &535198616151602903
 GameObject:
   m_ObjectHideFlags: 0
@@ -18099,6 +18113,23 @@ MonoBehaviour:
   _linesEasePower: 2
   _endHoldSeconds: 0.4
   _fadeSeconds: 0.2
+  _entry: 1
+  _rareEntry: 2
+  _rareChance: 0.15
+  _floatOrbCenter: {x: 760, y: 680}
+  _floatAmplitude: 15
+  _floatFrequency: 1.6
+  _floatSeconds: 0.35
+  _pullSeconds: 0.5
+  _pullPower: 1.5
+  _frontStartCenter: {x: 760, y: 520}
+  _frontStartDiameter: 380
+  _frontHoldSeconds: 0.25
+  _frontSeconds: 0.7
+  _frontPower: 1.25
+  _frontSnapDepth: 0.04
+  _snapDepth: 0.08
+  _snapSeconds: 0.12
 --- !u!223 &4665193538065213351
 Canvas:
   m_ObjectHideFlags: 0

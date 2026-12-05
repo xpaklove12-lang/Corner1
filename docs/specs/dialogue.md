@@ -187,6 +187,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 방향키, W/S, 패드 십자키와 스틱으로 옮기고 Space, Enter, 패드 A로 정한다. 끝에서 더 가면 반대쪽 끝으로 돈다. 숫자키로 바로 고르는 것도 된다.
 - 고른 줄은 글자색이 다르다. 마우스를 올리면 그 줄이 골라진다. 대답 마지막 줄을 넘긴 누름으로는 선택지가 골라지지 않는다.
+- 글이 찍히는 중의 Space, Enter, 패드 A는 그 글을 다 보여 주기만 하고 선택지를 고르지 않는다. 마우스 클릭은 바로 고른다.
 - 만남 화면이 아닐 때(책상 화면에서 손님을 부르는 중, 눈으로 파고드는 중 등)의 누름으로는 선택지가 골라지지 않는다.
 - 선택지 창을 따로 둔 씬(`FacilityCall`)에서는 고를 차례에만 대화 칸 위에 창이 뜨고 줄 수만큼 자란다. 긴 선택지는 다음 줄로 넘어가고, 번호는 붙이지 않는다.
 
@@ -219,6 +220,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `DialogueUI`가 고른 버튼의 클릭을 대신 부른다.
 - `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`DialogueUI`의 선택지 버튼 클릭, `DialogueRunner.ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
+- `DLG-39` 글이 찍히는 동안과 다 찍힌 다음 프레임까지 EventSystem 선택을 비운다. `GameFlow`가 Enter로 글을 끝낸 그 프레임에 EventSystem이 Submit을 처리하면 선택지가 함께 골라지기 때문이다. 찍히는 중의 패드 A도 `GameFlow`에서 글만 다 보여 준다.
 - `DLG-39` 선택지 라벨의 Best Fit을 켜면 칸에 맞춰 글자가 작아져 줄마다 크기가 달라진다. 선택지 창에서는 끄고 버튼이 라벨 높이만큼 자라게 둔다.
 
 - `DLG-33` `none` 장면에는 빠져나갈 선택지가 없으므로, 그 장면의 선택지마다 `goto`나 `ending`을 둔다. 그런 선택지는 고른 뒤에도 목록에서 빠지지 않는다(DLG-05).
@@ -260,7 +262,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-09 | `CutsceneFastForward` |
 | DLG-10 | `FastForwardOverlay` |
 | DLG-11 | `IrisMaze.SetGateFlags`, `MazeGate.CanPass` |
-| DLG-12 | `Dialogue/Facility_Day1.csv` |
+| DLG-12 | `Dialogue/Facility_Maze.csv` |
 | DLG-23 | `DialogueRunner.ChooseOption`, `AbyssEnding.TouchCore` |
 | DLG-24 | `GateOpening.TickReveal`, `FlowCamera.FollowGateReveal` |
 | DLG-33 | `DialogueScript.NoExit`, `DialogueRunner.CanGoBack` |

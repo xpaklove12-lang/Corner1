@@ -1,0 +1,187 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 게임 코드가 소리를 낼 때 부르는 유일한 입구. 한 번 나는 소리, 깔리는 소리 켜고 끄기, 대사 장면 표시를 신호로 받는다.
+    /// 처음 신호가 오면 Resources의 소리 설정 애셋(Sound/SoundSettings)을 읽어 씬이 바뀌어도 남는 재생 오브젝트를 만든다.
+    /// 씬 시작 소리가 정해진 씬이 열리면 신호가 오기 전이라도 재생 오브젝트를 만들어 그 소리를 깐다.
+    /// 설정 애셋이 없거나 Play 중이 아니면 아무것도 하지 않는다.
+    /// </summary>
+    public static class GameSound
+    {
+        private const string SETTINGS_PATH = "Sound/SoundSettings";
+
+        private static SoundSettings _settings;
+        private static bool _settingsLoaded;
+        private static SoundPlayer _player;
+        // Play를 끝내는 중이면 재생 오브젝트를 새로 만들지 않는다.
+        private static bool _quitting;
+
+        /// <summary>소리를 낼 수 있는 때인지. Play 중이고 끝내는 중이 아닐 때만 true다.</summary>
+        private static bool CanPlay => Application.isPlaying && !_quitting;
+
+        /// <summary>소리 설정 애셋. 처음 물을 때 한 번만 불러오고, 없으면 null이다.</summary>
+        private static SoundSettings Settings
+        {
+            get
+            {
+                if (_settingsLoaded) return _settings;
+                _settingsLoaded = true;
+                _settings = Resources.Load<SoundSettings>(SETTINGS_PATH);
+                return _settings;
+            }
+        }
+
+        /// <summary>눈 속으로 들어갈 때 엔진과 공기 소리를 줄여 끄는 시간(초). 설정 애셋이 없으면 0이다.</summary>
+        public static float DiveRoomHandoffSeconds => Settings != null ? Settings.DiveRoomHandoffSeconds : 0f;
+
+        /// <summary>재생 오브젝트. 없으면 지금 씬 기준으로 만들고, 설정 애셋이 없으면 null이다.</summary>
+        private static SoundPlayer Player
+        {
+            get
+            {
+                if (_player == null && Settings != null) _player = SoundPlayer.Create(Settings, SceneManager.GetActiveScene());
+                return _player;
+            }
+        }
+
+        /// <summary>
+        /// Play를 새로 시작할 때 지난 Play의 상태를 지운다.
+        /// 입력값은 없으며, 설정 애셋, 재생 오브젝트, 끝내는 중 표시를 처음 상태로 바꾼다.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _settings = null;
+            _settingsLoaded = false;
+            _player = null;
+            _quitting = false;
+        }
+
+        /// <summary>
+        /// 첫 씬이 불러와진 뒤 씬 바뀜과 Play 끝을 지켜보기 시작하고, 첫 씬에 시작 소리가 있으면 재생 오브젝트를 만든다.
+        /// 지금 씬을 사용하며, 씬과 종료 알림 구독과 재생 오브젝트를 바꾼다.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void WatchScenes()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            Application.quitting -= OnQuitting;
+            Application.quitting += OnQuitting;
+            CreateForSceneLoops(SceneManager.GetActiveScene());
+        }
+
+        /// <summary>
+        /// 한 번 나는 소리를 낸다. ignoreMinInterval이 참이면 정한 최소 간격 안이어도 낸다.
+        /// cue와 ignoreMinInterval을 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void Play(SoundCue cue, bool ignoreMinInterval = false)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.Play(cue, ignoreMinInterval);
+        }
+
+        /// <summary>
+        /// 재생 중인 그 신호의 소리를 모두 설정의 끊기 시간 동안 줄여 멈춘다.
+        /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void Stop(SoundCue cue)
+        {
+            if (CanPlay && _player != null) _player.Stop(cue);
+        }
+
+        /// <summary>
+        /// 깔리는 소리를 켠다. 이미 깔려 있고 잦아드는 중이 아니면 아무것도 하지 않는다.
+        /// loop를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void StartLoop(SoundLoop loop)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.StartLoop(loop);
+        }
+
+        /// <summary>
+        /// 깔리는 소리를 그 소리에 정한 잦아드는 시간 동안 줄여 끈다.
+        /// loop를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void StopLoop(SoundLoop loop)
+        {
+            if (CanPlay && _player != null) _player.StopLoop(loop);
+        }
+
+        /// <summary>
+        /// 깔리는 소리를 fadeSeconds 동안 줄여 끈다. 이미 잦아드는 중이면 그대로 둔다.
+        /// loop와 fadeSeconds를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void StopLoop(SoundLoop loop, float fadeSeconds)
+        {
+            if (CanPlay && _player != null) _player.StopLoop(loop, fadeSeconds);
+        }
+
+        /// <summary>
+        /// 대사 장면 글이 화면에 뜬 것을 알린다. 그 장면에 정한 소리가 있으면 낸다.
+        /// sceneId(대사 CSV의 scene id, 기다릴 때 상황 글은 @idle)를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void NoteSceneLine(string sceneId)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.NoteSceneLine(sceneId);
+        }
+
+        // 시작 독백 줄이 뜬 것을 알리는 입구 추가
+        /// <summary>
+        /// 시작 독백의 한 줄이 화면에 뜬 것을 알린다. 그 줄에 정한 소리가 있으면 낸다.
+        /// lineIndex(첫 줄이 0)를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void NoteMonologueLine(int lineIndex)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.NoteMonologueLine(lineIndex);
+        }
+
+        // 시작 독백 줄 소리가 나는 중인지 묻는 입구 추가
+        public static bool MonologueLineSoundPlaying => CanPlay && _player != null && _player.MonologueLineSoundPlaying;
+
+        // 대화 칸 글이 바뀐 것을 알리는 입구 추가
+        /// <summary>
+        /// 대화 칸이나 상황 창의 글이 바뀐 것을 알린다. 앞 대화 줄에서 낸 소리가 아직 나면 줄여 끊는다.
+        /// 입력값은 없으며, 재생 오브젝트가 있으면 그 대화 줄 소리 상태를 바꾼다.
+        /// </summary>
+        public static void NoteDialogueTextChanged()
+        {
+            if (CanPlay && _player != null) _player.NoteDialogueTextChanged();
+        }
+
+        /// <summary>
+        /// 새 씬이 불러와졌는데 재생 오브젝트가 아직 없으면, 그 씬에 시작 소리가 있을 때 만든다. 재생 오브젝트가 있으면 그 오브젝트가 씬 바뀜을 맡는다.
+        /// scene과 mode를 사용하며, 재생 오브젝트를 바꾼다.
+        /// </summary>
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (mode == LoadSceneMode.Single && _player == null) CreateForSceneLoops(scene);
+        }
+
+        /// <summary>
+        /// 씬에 시작 소리가 정해져 있으면 재생 오브젝트를 만들어 그 소리를 깐다.
+        /// scene과 소리 설정을 사용하며, 재생 오브젝트를 바꾼다.
+        /// </summary>
+        private static void CreateForSceneLoops(Scene scene)
+        {
+            if (!CanPlay || _player != null || Settings == null || !Settings.HasSceneLoops(scene.name)) return;
+            _player = SoundPlayer.Create(Settings, scene);
+        }
+
+        /// <summary>
+        /// Play가 끝날 때 재생 오브젝트를 새로 만들지 않게 표시한다.
+        /// 입력값은 없으며, _quitting을 바꾼다.
+        /// </summary>
+        private static void OnQuitting() => _quitting = true;
+    }
+}

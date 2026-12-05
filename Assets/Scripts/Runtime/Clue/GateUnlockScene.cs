@@ -13,6 +13,18 @@ namespace EyeMaze
     /// </summary>
     public class GateUnlockScene : MonoBehaviour
     {
+        // 구슬이 홈에 들어가는 방식 종류 추가
+        /// <summary>구슬이 홈에 들어가는 방식</summary>
+        public enum OrbEntry
+        {
+            /// <summary>손이 구슬을 밀어 넣는다</summary>
+            Hand,
+            /// <summary>떠 있던 구슬을 홈이 끌어당긴다</summary>
+            Pull,
+            /// <summary>화면 앞에서 크게 보이던 구슬이 작아지며 홈에 꽂힌다</summary>
+            Front,
+        }
+
         [Header("연결")]
         [Tooltip("창 전체의 투명도를 맡는 그룹. 나타나기와 사라지기에 쓴다")]
         [SerializeField] private CanvasGroup _group;
@@ -103,20 +115,82 @@ namespace EyeMaze
         [Tooltip("창이 사라지는 시간")]
         [SerializeField, Min(0f)] private float _fadeSeconds = 0.2f;
 
+        // 손 없이 구슬이 홈에 들어가는 방식을 고르는 설정 추가
+        [Header("구슬이 홈에 들어가는 방식")]
+        [Tooltip("손이 밀어 넣기, 홈이 끌어당기기, 화면 앞에서 다가오기 중 하나. 손이 아니면 손 층을 숨기고 손을 떼고 빼는 구간을 건너뛴다")]
+        [SerializeField] private OrbEntry _entry = OrbEntry.Hand;
+        // 매번 같지 않게 가끔 다른 방식으로 들어가게 하는 설정 추가
+        [Tooltip("가끔 섞어 나오는 방식. 들어가는 방식과 같으면 섞지 않는다")]
+        [SerializeField] private OrbEntry _rareEntry = OrbEntry.Front;
+        [Tooltip("문을 열 때마다 가끔 섞는 방식이 나올 확률. 바로 앞 장면에서 나왔으면 이번에는 나오지 않는다")]
+        [SerializeField, Range(0f, 0.5f)] private float _rareChance = 0.15f;
+        [Tooltip("끌어당기기: 구슬이 처음 떠 있는 자리(원화 픽셀)")]
+        [SerializeField] private Vector2 _floatOrbCenter = new Vector2(760f, 680f);
+        [Tooltip("끌어당기기: 떠 있는 동안 위아래로 흔들리는 폭(원화 픽셀)")]
+        [SerializeField, Min(0f)] private float _floatAmplitude = 15f;
+        [Tooltip("끌어당기기: 떠 있는 흔들림 빠르기(초당 왕복 수)")]
+        [SerializeField, Min(0f)] private float _floatFrequency = 1.6f;
+        [Tooltip("끌어당기기: 떠 있다가 끌려가기 시작할 때까지의 시간")]
+        [SerializeField, Min(0f)] private float _floatSeconds = 0.35f;
+        [Tooltip("끌어당기기: 홈까지 끌려 들어가는 시간")]
+        [SerializeField, Min(0.01f)] private float _pullSeconds = 0.5f;
+        [Tooltip("끌어당기기: 끌려갈 때의 가속 정도 (1이면 고른 속도, 클수록 처음이 느리고 끝이 빠르다)")]
+        [SerializeField, Range(1f, 3f)] private float _pullPower = 1.5f;
+        [Tooltip("앞에서 다가오기: 구슬이 처음 보이는 자리(원화 픽셀)")]
+        [SerializeField] private Vector2 _frontStartCenter = new Vector2(760f, 520f);
+        [Tooltip("앞에서 다가오기: 구슬이 처음 보이는 지름(원화 픽셀)")]
+        [SerializeField, Min(1f)] private float _frontStartDiameter = 380f;
+        [Tooltip("앞에서 다가오기: 처음 자리에 머문 뒤 움직이기 시작할 때까지의 시간")]
+        [SerializeField, Min(0f)] private float _frontHoldSeconds = 0.25f;
+        [Tooltip("앞에서 다가오기: 홈에 꽂힐 때까지의 시간")]
+        [SerializeField, Min(0.01f)] private float _frontSeconds = 0.7f;
+        [Tooltip("앞에서 다가오기: 다가갈 때의 가속 정도 (1이면 고른 속도, 클수록 처음이 느리고 끝이 빠르다)")]
+        [SerializeField, Range(1f, 3f)] private float _frontPower = 1.25f;
+        [Tooltip("앞에서 다가오기: 홈에 닿은 순간 구슬이 더 눌려 작아지는 정도 (끼운 지름에 대한 비율)")]
+        [SerializeField, Range(0f, 0.3f)] private float _frontSnapDepth = 0.04f;
+        [Tooltip("끌어당기기: 홈에 닿은 순간 구슬이 더 눌려 작아지는 정도 (끼운 지름에 대한 비율)")]
+        [SerializeField, Range(0f, 0.3f)] private float _snapDepth = 0.08f;
+        [Tooltip("손 없이 들어갈 때 눌렸다가 돌아오는 시간")]
+        [SerializeField, Min(0.01f)] private float _snapSeconds = 0.12f;
+
         private Sprite _pushHandSprite;
         private bool _saved;
         private bool _open;
         private float _elapsed;
         private Action _onFinished;
+        // 이번 장면에서 쓰는 방식과 바로 앞 장면에서 가끔 섞는 방식이 나왔는지 기억하도록 추가
+        private OrbEntry _playing;
+        private bool _rareShownLast;
 
         /// <summary>장면 창이 열려 재생 중인지</summary>
         public bool IsOpen => _open;
+
+        // 손 없이 들어가면 손만 움직이던 두 구간을 0초로 보는 프로퍼티 추가
+        /// <summary>손이 구슬을 밀어 넣는 방식인지</summary>
+        private bool HandEntry => _playing == OrbEntry.Hand;
+
+        /// <summary>손을 뗀 그림이 머무는 시간. 손 없이 들어가면 0이다</summary>
+        private float ReleaseSeconds => HandEntry ? _releaseSeconds : 0f;
+
+        /// <summary>손이 아래로 빠지는 시간. 손 없이 들어가면 0이다</summary>
+        private float HandOutSeconds => HandEntry ? _handOutSeconds : 0f;
+
+        /// <summary>창이 나타난 뒤 구슬이 홈에 앉을 때까지의 시간. 들어가는 방식마다 다르다</summary>
+        private float EntrySeconds => _playing switch
+        {
+            OrbEntry.Pull => _floatSeconds + _pullSeconds,
+            OrbEntry.Front => _frontHoldSeconds + _frontSeconds,
+            _ => _pushSeconds + _pauseSeconds,
+        };
 
         void Update()
         {
             // 대화 기록 창이 열려 있으면 장면을 멈춘다.
             if (!_open || ModalInput.Blocks(Modal.DialogueLog)) return;
+            float before = _elapsed;
             _elapsed += Time.unscaledDeltaTime;
+            // 구슬이 홈에 앉는 때와 빛줄기가 뻗기 시작하는 때를 이번 프레임에 지났으면 그 소리를 낸다.
+            PlayCrossedSounds(before, _elapsed);
             Apply();
             if (_elapsed < TotalSeconds()) return;
             Action done = _onFinished;
@@ -145,9 +219,25 @@ namespace EyeMaze
             _weakLines.color = _linesColor;
             _midLines.color = _linesColor;
             _onFinished = onFinished;
+            // 열 때마다 이번 장면에서 구슬이 들어가는 방식을 정한다.
+            _playing = PickEntry();
+            // 장면 창이 새로 열리는 순간 창 소리를 낸다.
+            if (!_open) GameSound.Play(SoundCue.PanelOpen);
             _open = true;
             _elapsed = 0f;
             Apply();
+        }
+
+        // 대부분은 들어가는 방식으로, 가끔만 섞는 방식으로 고르는 메서드 추가
+        /// <summary>
+        /// 이번 장면에서 구슬이 들어가는 방식을 고른다. _rareChance 확률로 가끔 섞는 방식을 고르되, 바로 앞 장면에서 나왔으면 고르지 않는다.
+        /// _entry, _rareEntry, _rareChance, _rareShownLast를 사용하며, 고른 방식을 반환하고 _rareShownLast를 바꾼다.
+        /// </summary>
+        private OrbEntry PickEntry()
+        {
+            bool rare = _rareEntry != _entry && !_rareShownLast && UnityEngine.Random.value < _rareChance;
+            _rareShownLast = rare;
+            return rare ? _rareEntry : _entry;
         }
 
         /// <summary>
@@ -159,7 +249,23 @@ namespace EyeMaze
             _onFinished = null;
             if (!_open) return;
             _open = false;
+            // 장면 창이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 진행 시간이 이번 프레임에 구슬이 홈에 앉는 때나 빛줄기가 뻗기 시작하는 때를 지났으면 그 소리를 낸다.
+        /// from과 to(지난 프레임과 이번 프레임의 진행 시간), 각 구간의 시간 설정값을 사용하며, 상태는 바꾸지 않는다.
+        /// </summary>
+        private void PlayCrossedSounds(float from, float to)
+        {
+            // 구슬이 앉는 때는 들어가는 방식마다 다르다.
+            float seatFrom = _appearSeconds + EntrySeconds;
+            // 손을 숨겼으면 빛줄기 소리도 건너뛴 구간만큼 당겨진다.
+            float linesFrom = seatFrom + _seatSeconds + ReleaseSeconds + HandOutSeconds + _shakeSeconds;
+            if (from < seatFrom && to >= seatFrom) GameSound.Play(SoundCue.OrbSeat);
+            if (from < linesFrom && to >= linesFrom) GameSound.Play(SoundCue.LightBeam);
         }
 
         /// <summary>
@@ -168,8 +274,9 @@ namespace EyeMaze
         /// </summary>
         private float TotalSeconds()
         {
-            return _appearSeconds + _pushSeconds + _pauseSeconds + _seatSeconds + _releaseSeconds
-                + _handOutSeconds + _shakeSeconds + _linesSeconds + _endHoldSeconds + _fadeSeconds;
+            // 손을 숨겼으면 손을 떼고 빼는 구간을 빼고 더한다.
+            return _appearSeconds + EntrySeconds + _seatSeconds + ReleaseSeconds
+                + HandOutSeconds + _shakeSeconds + _linesSeconds + _endHoldSeconds + _fadeSeconds;
         }
 
         /// <summary>
@@ -180,10 +287,11 @@ namespace EyeMaze
         {
             float t = _elapsed;
             float pushFrom = _appearSeconds;
-            float seatFrom = pushFrom + _pushSeconds + _pauseSeconds;
+            float seatFrom = pushFrom + EntrySeconds;
             float releaseFrom = seatFrom + _seatSeconds;
-            float handOutFrom = releaseFrom + _releaseSeconds;
-            float shakeFrom = handOutFrom + _handOutSeconds;
+            // 손을 숨겼으면 손을 떼고 빼는 구간이 0초라 끼운 그림 뒤에 바로 흔들린다.
+            float handOutFrom = releaseFrom + ReleaseSeconds;
+            float shakeFrom = handOutFrom + HandOutSeconds;
             float linesFrom = shakeFrom + _shakeSeconds;
             float fadeFrom = linesFrom + _linesSeconds + _endHoldSeconds;
 
@@ -204,6 +312,8 @@ namespace EyeMaze
             Vector2 handOut = ToLocalOffset(new Vector2(0f, _handOutDistance * Mathf.Pow(outK, _handOutPower)), scale);
             _hand.sprite = t < seatFrom ? _pushHandSprite : t < releaseFrom ? _seatHandSprite : _releaseHandSprite;
             _hand.rectTransform.anchoredPosition = seated ? handOut : pushOffset;
+            // 손 없이 들어가는 방식이면 손 층을 그리지 않는다.
+            _hand.enabled = HandEntry;
 
             // 끼운 뒤 구슬, 받침, 홈 테두리가 함께 흔들리고 폭은 0으로 줄어든다.
             Vector2 shake = Vector2.zero;
@@ -216,13 +326,34 @@ namespace EyeMaze
             }
 
             RectTransform orb = _orb.rectTransform;
-            orb.anchoredPosition = (seated ? ArtLocal(_holeCenter, scale) : ArtLocal(_pushOrbCenter, scale) + pushOffset) + shake;
-            float diameter = (seated ? _seatOrbDiameter : _pushOrbDiameter) * scale.x;
+            // 손 없이 들어가면 앉기 전에는 끌려오는 자세를, 앉은 직후에는 눌렸다 돌아오는 크기를 쓴다.
+            Vector2 orbAt;
+            float orbDiameter;
+            if (seated)
+            {
+                orbAt = ArtLocal(_holeCenter, scale);
+                orbDiameter = _seatOrbDiameter * SnapScale(t - seatFrom);
+            }
+            else if (HandEntry)
+            {
+                orbAt = ArtLocal(_pushOrbCenter, scale) + pushOffset;
+                orbDiameter = _pushOrbDiameter;
+            }
+            else
+            {
+                // 들어가는 방식에 맞는 앉기 전 자세를 쓴다.
+                if (_playing == OrbEntry.Front) FrontPose(t - pushFrom, scale, out orbAt, out orbDiameter);
+                else PullPose(t - pushFrom, scale, out orbAt, out orbDiameter);
+            }
+            orb.anchoredPosition = orbAt + shake;
+            float diameter = orbDiameter * scale.x;
             orb.sizeDelta = new Vector2(diameter, diameter);
 
             _wall.rectTransform.anchoredPosition = shake;
-            _wall.color = seated ? _activeWallColor : _idleWallColor;
-            _rim.enabled = seated;
+            // 손 없이 들어가면 눌렸다 돌아온 뒤에 받침과 홈 테두리가 켜져, 눌림이 테두리에 가리지 않는다. 흔들림보다 늦게 켜지지는 않는다.
+            bool lit = seated && (HandEntry || t >= seatFrom + Mathf.Min(_snapSeconds, _seatSeconds));
+            _wall.color = lit ? _activeWallColor : _idleWallColor;
+            _rim.enabled = lit;
             _rim.color = _rimColor;
             _rim.rectTransform.anchoredPosition = shake;
 
@@ -230,6 +361,47 @@ namespace EyeMaze
             float linesK = (t - linesFrom) / _linesSeconds;
             PlaceReveal(_weakReveal, _weakLines, RevealRadius(linesK, 0f), scale);
             PlaceReveal(_midReveal, _midLines, RevealRadius(linesK, _midLinesStart), scale);
+        }
+
+        // 홈이 끌어당기는 동안의 구슬 자리와 크기를 구하는 메서드 추가
+        /// <summary>
+        /// 홈이 끌어당기는 방식에서 앉기 전 구슬의 자리와 지름을 구한다. 떠 있는 동안은 제자리에서 위아래로 흔들리고, 그 뒤 처음은 느리고 끝이 빠르게 홈으로 끌려가며 끼운 지름까지 작아진다.
+        /// entry(창이 나타난 뒤 지난 시간, 나타나는 동안은 음수), scale과 떠 있기·끌려가기 설정값을 사용하며, 창 좌표 자리와 원화 픽셀 지름을 내보낸다.
+        /// </summary>
+        private void PullPose(float entry, Vector2 scale, out Vector2 at, out float diameter)
+        {
+            float k = Mathf.Clamp01((entry - _floatSeconds) / _pullSeconds);
+            float eased = Mathf.Pow(k, _pullPower);
+            // 흔들림은 창이 다 나타난 뒤 시작하고, 끌려가는 만큼 줄어 홈에 닿을 때 0이 된다.
+            float bob = _floatAmplitude * Mathf.Sin(2f * Mathf.PI * _floatFrequency * Mathf.Max(0f, entry)) * (1f - eased);
+            Vector2 from = ArtLocal(_floatOrbCenter, scale) + ToLocalOffset(new Vector2(0f, bob), scale);
+            at = Vector2.Lerp(from, ArtLocal(_holeCenter, scale), eased);
+            diameter = Mathf.Lerp(_pushOrbDiameter, _seatOrbDiameter, eased);
+        }
+
+        // 화면 앞에서 다가와 홈에 꽂히는 동안의 구슬 자리와 크기를 구하는 메서드 추가
+        /// <summary>
+        /// 앞에서 다가오는 방식에서 앉기 전 구슬의 자리와 지름을 구한다. 처음 자리에 크게 머문 뒤, 처음은 느리고 끝이 빠르게 홈 쪽으로 옮겨 가며 끼운 지름까지 작아진다.
+        /// entry(창이 나타난 뒤 지난 시간), scale과 앞에서 다가오기 설정값을 사용하며, 창 좌표 자리와 원화 픽셀 지름을 내보낸다.
+        /// </summary>
+        private void FrontPose(float entry, Vector2 scale, out Vector2 at, out float diameter)
+        {
+            float k = Mathf.Clamp01((entry - _frontHoldSeconds) / _frontSeconds);
+            float eased = Mathf.Pow(k, _frontPower);
+            at = Vector2.Lerp(ArtLocal(_frontStartCenter, scale), ArtLocal(_holeCenter, scale), eased);
+            diameter = Mathf.Lerp(_frontStartDiameter, _seatOrbDiameter, eased);
+        }
+
+        // 손 없이 홈에 닿은 순간 눌렸다 돌아오는 크기를 구하는 메서드 추가
+        /// <summary>
+        /// 손 없이 들어가는 방식에서 홈에 앉은 직후 구슬이 더 눌려 작아졌다가 돌아오는 비율을 구한다. 손이 밀어 넣는 방식이면 언제나 1이다.
+        /// sinceSeat(앉은 뒤 지난 시간), 이번 방식의 눌림 정도(_snapDepth 또는 _frontSnapDepth), _snapSeconds를 사용하며, 끼운 지름에 곱할 비율을 반환한다.
+        /// </summary>
+        private float SnapScale(float sinceSeat)
+        {
+            if (HandEntry || sinceSeat >= _snapSeconds) return 1f;
+            float depth = _playing == OrbEntry.Front ? _frontSnapDepth : _snapDepth;
+            return 1f - depth * Mathf.Sin(Mathf.PI * Mathf.Clamp01(sinceSeat / _snapSeconds));
         }
 
         /// <summary>

@@ -136,6 +136,8 @@ namespace EyeMaze
             _dustT = 0f;
             _dustEmitted = false;
             _drawnKey = int.MinValue;
+            // 문이 먼지로 흩어지기 시작하면 흩어지는 소리를 낸다.
+            GameSound.Play(SoundCue.GateDust);
         }
 
         /// <summary>

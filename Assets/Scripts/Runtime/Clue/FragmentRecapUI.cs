@@ -59,6 +59,8 @@ namespace EyeMaze
             _bodyText.text = fragment.Text;
             _panel.SetActive(true);
             ModalInput.Open(Modal.Recap);
+            // 요약 창이 열리는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelOpen);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
         }
@@ -74,6 +76,8 @@ namespace EyeMaze
             _bodyText.text = text;
             _panel.SetActive(true);
             ModalInput.Open(Modal.Recap);
+            // 요약 창이 열리는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelOpen);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
         }
@@ -86,6 +90,8 @@ namespace EyeMaze
         {
             if (!IsOpen) return;
             ModalInput.Close(Modal.Recap);
+            // 요약 창이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             Time.timeScale = _savedTimeScale;
             _panel.SetActive(false);
         }

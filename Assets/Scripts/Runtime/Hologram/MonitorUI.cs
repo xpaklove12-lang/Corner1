@@ -13,7 +13,8 @@ namespace EyeMaze
     /// 상대가 나가 혼자 남은 시간에는 확대한 화면에서 상담 기록을 써 넣게 한다.
     /// 사람 추적은 HologramVisitors, 확대는 HologramZoom, 쓰기는 HologramTyping, 그리기는 HologramProfileView와 HologramRecordBoard가 맡는다.
     /// </summary>
-    public class HologramUI : MonoBehaviour
+    // 상담 기록 모니터 화면이라 클래스 이름을 HologramUI에서 MonitorUI로 바꿈
+    public class MonitorUI : MonoBehaviour
     {
         [Header("연결")]
         [Tooltip("책상 화면 흐름. 화면을 보일 때와 열 수 있는 때, 화면 어두움, 카메라를 읽는다")]
@@ -36,12 +37,23 @@ namespace EyeMaze
         [SerializeField] private CanvasGroup _zoomGroup;
         [Tooltip("확대 화면 안의 1배 프로그램 화면. 사람 칸 클릭 위치를 이 안의 좌표로 바꾼다")]
         [SerializeField] private RectTransform _zoomScreen;
-        [Tooltip("카메라가 모니터로 다가가거나 돌아오는 시간 (초)")]
-        [SerializeField, Min(0.01f)] private float _zoomSeconds = 0.4f;
+        // 모니터 확대에 짧은 암전 시간표와 검은 막 칸 추가, 한 번에 다가가는 시간과 테두리 겹침 시작점 칸 제거
+        [Tooltip("모니터로 다가가거나 돌아오는 동안 화면을 가리는 검은 막")]
+        [SerializeField] private CanvasGroup _blackGroup;
+        [Tooltip("누른 뒤 화면이 완전히 어두워지기까지의 시간 (초)")]
+        [SerializeField, Min(0.01f)] private float _dimSeconds = 0.15f;
+        [Tooltip("화면이 완전히 까만 시간 (초). 이 사이에 확대의 가운데 구간을 건너뛴다")]
+        [SerializeField, Min(0f)] private float _blackSeconds = 0.0333f;
+        [Tooltip("다시 밝아지며 확대가 내려앉는 시간 (초)")]
+        [SerializeField, Min(0.01f)] private float _brightenSeconds = 0.3f;
+        [Tooltip("어두워지는 동안 다가가는 정도. 0은 방 화면, 1은 확대 끝이고 배율의 로그 비율이다")]
+        [SerializeField, Range(0f, 1f)] private float _progressBeforeBlack = 0.12f;
+        [Tooltip("다시 보일 때 이미 다가가 있는 정도. 0은 방 화면, 1은 확대 끝이고 배율의 로그 비율이다")]
+        [SerializeField, Range(0f, 1f)] private float _progressAfterBlack = 0.85f;
         [Tooltip("다가간 뒤 모니터 화면 구멍이 화면 높이에서 차지하는 비율. 확대 테두리 그림의 화면 구멍(990/1080)과 맞춘다")]
         [SerializeField, Range(0.1f, 1f)] private float _zoomScreenFill = 0.9166667f;
-        [Tooltip("다가가는 움직임의 이 지점부터 확대 테두리가 겹치기 시작한다 (0~1)")]
-        [SerializeField, Range(0f, 0.99f)] private float _bezelFadeFrom = 0.8f;
+        [Tooltip("다 다가가기 직전 이 시간 동안 확대 테두리가 겹친다 (초)")]
+        [SerializeField, Min(0.01f)] private float _bezelSeconds = 0.05f;
 
         [Header("프로그램 화면")]
         [Tooltip("사진, 이름, 기본 정보, 기록 머리글 묶음. 고른 사람이 없으면 끈다")]
@@ -110,6 +122,8 @@ namespace EyeMaze
         [Header("쓰는 칸")]
         [SerializeField] private RectTransform _editBox;
         [SerializeField] private Text _editTitle;
+        [Tooltip("머리말 오른쪽 상태 글. 작성 중, 작성 끝, 저장 중으로 바뀐다")]
+        [SerializeField] private Text _editStatus;
         [Tooltip("흐린 구슬 줄의 뿌리. 첫 줄 잉크 위 끝에 둔다")]
         [SerializeField] private RectTransform _editMaterialRow;
         [SerializeField] private Text _editMaterial;
@@ -118,6 +132,12 @@ namespace EyeMaze
         [SerializeField] private Text _editBody;
         [Tooltip("쓰는 자리 표시. 써진 글 끝에서 깜빡인다")]
         [SerializeField] private RectTransform _cursor;
+        [Tooltip("엔터를 기다리는 동안 쓰는 자리 대신 깜빡이는 좌우가 뒤집힌 ㄴ 모양 표시의 세로획")]
+        [SerializeField] private RectTransform _returnMark;
+        [Tooltip("엔터 표시의 받침. 세로획 바닥에서 왼쪽으로 뻗고, 그 폭만큼 표시가 글 끝에서 오른쪽으로 비켜 선다")]
+        [SerializeField] private RectTransform _returnFoot;
+        [Tooltip("글 끝과 엔터 표시 받침 왼쪽 끝 사이 여백 (쓰는 자리 여백에 더한다)")]
+        [SerializeField, Min(0f)] private float _returnGap = 6f;
         [SerializeField] private Text _charCount;
         [Tooltip("쓰는 칸 안쪽 여백")]
         [SerializeField] private float _editPadding = 24f;
@@ -135,10 +155,21 @@ namespace EyeMaze
         [Header("쓰기")]
         [Tooltip("키를 한 번 누를 때 써지는 글자 수 (띄어쓰기와 줄바꿈은 세지 않는다)")]
         [SerializeField, Min(1)] private int _charsPerPress = 2;
-        [Tooltip("키를 누르고 있으면 이 시간 (초) 뒤부터 이어 써진다")]
-        [SerializeField] private float _holdDelay = 0.4f;
-        [Tooltip("키를 누르고 있을 때 1초에 써지는 글자 수")]
-        [SerializeField] private float _holdCharsPerSecond = 6f;
+        // 연타로 기록이 한꺼번에 지나가지 않게 누름 사이 최소 간격 칸 추가
+        [Tooltip("앞에 받은 누름에서 이 시간(초) 안에 또 누르면 받지 않는다. 연타로 기록이 한꺼번에 지나가는 것을 조금 늦춘다 (0이면 끔)")]
+        [SerializeField, Min(0f)] private float _minPressSeconds = 0.08f;
+        [Tooltip("줄 끝에서 눌러 다음 줄로 넘길 때 쓰는 자리가 미끄러지는 시간 (초, 0이면 바로 옮긴다)")]
+        [SerializeField, Min(0f)] private float _lineSlideSeconds = 0.1f;
+        [Tooltip("다 쓴 뒤 저장 누름에서 \"저장 중\"으로 머무는 시간 (초)")]
+        [SerializeField, Min(0f)] private float _saveHoldSeconds = 0.4f;
+        [Tooltip("저장한 뒤 쓰기 덮개가 걷히는 시간 (초, 0이면 바로). 덮개가 깔릴 때와 사람을 바꿀 때는 바로 바뀐다")]
+        [SerializeField, Min(0f)] private float _writeFadeSeconds = 0.25f;
+        [Tooltip("머리 띠의 저장 점. 저장하면 한 번 밝게 켜졌다가 돌아온다")]
+        [SerializeField] private Graphic _saveDot;
+        [Tooltip("저장 점이 켜질 때의 색")]
+        [SerializeField] private Color _saveDotLit = new Color32(236, 236, 236, 255);
+        [Tooltip("저장 점이 켜졌다가 원래 밝기로 돌아오는 시간 (초)")]
+        [SerializeField, Min(0.01f)] private float _saveDotSeconds = 0.6f;
 
         [Header("기록 안내")]
         [Tooltip("혼자 남아 기록을 다 쓰기 전에 다른 행동을 하려 하면 화면 아래에 뜨는 한 줄")]
@@ -156,6 +187,13 @@ namespace EyeMaze
         private float _savedTimeScale = 1f;
         private float _hintTimer;
         private bool _writingStarted;
+        private bool _saving;
+        private float _saveTimer;
+        private HologramProfile _savingProfile;
+        private bool _closeAfterSave;
+        private float _writeBlend;
+        private bool _fadeAfterSave;
+        private float _saveDotTimer;
 
         /// <summary>모니터가 확대돼 있거나 다가가고 돌아오는 중인지. 이 동안 게임이 멈추고 카메라는 모니터가 맡는다</summary>
         public static bool IsOpen => ModalInput.IsOpen(Modal.Hologram);
@@ -169,8 +207,11 @@ namespace EyeMaze
         void Awake()
         {
             _visitors = new HologramVisitors(_guests, _flow);
-            _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _zoomSeconds, _zoomScreenFill, _bezelFadeFrom);
-            _typing = new HologramTyping(_charsPerPress, _holdDelay, _holdCharsPerSecond);
+            // 확대에 검은 막과 암전 시간표 값을 넘김
+            _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _dimSeconds, _blackSeconds, _brightenSeconds,
+                _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
+            // 누름 사이 최소 간격을 함께 넘기도록 추가
+            _typing = new HologramTyping(_charsPerPress, _minPressSeconds);
             _profileView = new HologramProfileView(new HologramProfileLayout
             {
                 PersonPanel = _personPanel,
@@ -217,11 +258,15 @@ namespace EyeMaze
                 BlockStatusDim = _blockStatusDim,
                 EditBox = _editBox,
                 EditTitle = _editTitle,
+                EditStatus = _editStatus,
                 EditMaterialRow = _editMaterialRow,
                 EditMaterial = _editMaterial,
                 EditBodyRow = _editBodyRow,
                 EditBody = _editBody,
                 Cursor = _cursor,
+                ReturnMark = _returnMark,
+                ReturnFoot = _returnFoot,
+                ReturnGap = _returnGap,
                 CharCount = _charCount,
                 EditPadding = _editPadding,
                 EditBottom = _editBottom,
@@ -229,6 +274,7 @@ namespace EyeMaze
                 EditBaseHeight = _editBaseHeight,
                 CursorGap = _cursorGap,
                 CharLimit = _charLimit,
+                LineSlideSeconds = _lineSlideSeconds,
             });
             _needHint.enabled = false;
         }
@@ -257,8 +303,11 @@ namespace EyeMaze
             if (shown && !IsOpen) clickedMonitor = ReadMonitorClick();
             if (clickedMonitor) TryOpen();
             UpdateNeedHint(dt, clickedMonitor);
+            if (IsOpen) UpdateSave(dt);
             if (IsOpen) UpdateZoom(dt);
-            if (shown) DrawProgram();
+            UpdateWriteBlend(dt);
+            if (IsOpen) UpdateCloseAfterSave();
+            if (shown) DrawProgram(dt);
         }
 
         /// <summary>
@@ -297,12 +346,13 @@ namespace EyeMaze
             ModalInput.Open(Modal.Hologram);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
-            _typing.Reset();
             _board.ResetScroll();
             _hintTimer = 0f;
             // 혼자 남아 모니터를 열면 이번 상담 기록 쓰기가 시작된다.
             if (Writable) _writingStarted = true;
             _zoom.Begin();
+            // 모니터로 다가가며 여는 소리를 낸다.
+            GameSound.Play(SoundCue.MonitorOpen);
             // 쓰기로 치는 Enter나 Space가 다른 UI 버튼을 누르지 않게 고른 버튼을 비운다.
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
@@ -313,7 +363,7 @@ namespace EyeMaze
         /// </summary>
         private void UpdateZoom(float dt)
         {
-            if (_zoom.IsFullyOpen) ReadOpenInput(dt);
+            if (_zoom.IsFullyOpen) ReadOpenInput();
             else if (_zoom.Tick(dt)) EndZoom();
         }
 
@@ -324,6 +374,9 @@ namespace EyeMaze
         private void EndZoom()
         {
             if (!IsOpen) return;
+            // 저장 중에 확대가 끝나면 닫힘 예약 없이 저장부터 마친다.
+            _closeAfterSave = false;
+            if (_saving) FinishSave();
             _zoom.Restore();
             ModalInput.Close(Modal.Hologram);
             Time.timeScale = _savedTimeScale;
@@ -346,7 +399,9 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             Mouse mouse = Mouse.current;
             bool keyAction = kb != null && kb.anyKey.wasPressedThisFrame;
-            bool clickAction = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame) && !clickedMonitor;
+            // 검은 띠 클릭으로는 안내를 띄우지 않도록 16:9 칸 안인지 확인 추가
+            bool clickAction = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame) && !clickedMonitor
+                               && CameraAspectFit.InFrame(mouse.position.ReadValue());
             if (keyAction || clickAction) _hintTimer = _needHintSeconds;
             else _hintTimer = Mathf.Max(0f, _hintTimer - dt);
             _needHint.text = Strings.Get("holo.need_record");
@@ -356,14 +411,28 @@ namespace EyeMaze
 
         /// <summary>
         /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기, ← →와 사람 칸 클릭은 사람 고르기, 마우스 휠은 기록 목록 올려 보기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
-        /// dt와 입력을 사용하며, 확대 단계, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
+        /// 입력을 사용하며, 확대 단계, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
         /// </summary>
-        private void ReadOpenInput(float dt)
+        private void ReadOpenInput()
         {
             Keyboard kb = Keyboard.current;
             // 닫기는 Esc로만 한다.
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
+                // 다 쓰고 저장하기 전이면 저장을 거친 뒤 닫는다.
+                if (_saving || (WritingNow && HologramRecordText.TypedAll(_selected)))
+                {
+                    // 머무는 시간이 0이면 BeginSave 안에서 바로 저장을 마치므로 닫기 예약을 먼저 둔다.
+                    _closeAfterSave = true;
+                    if (!_saving)
+                    {
+                        GameSound.Play(SoundCue.RecordSave);
+                        BeginSave();
+                    }
+                    return;
+                }
+                // 저장 뒤 닫기를 기다리는 중에 다시 누른 Esc는 바로 닫고 예약을 지운다.
+                _closeAfterSave = false;
                 _zoom.BeginClose();
                 return;
             }
@@ -379,8 +448,10 @@ namespace EyeMaze
             }
             if (mouse != null) _board.Scroll(mouse.scroll.ReadValue().y);
 
-            if (Writable && !HologramRecordText.Complete(_selected))
-                _typing.Read(_selected, dt, _profileView.TabUnderMouse(mouse) >= 0);
+            // 저장 중에는 누름을 받지 않고, 끝 글자 뒤의 누름은 저장을 시작한다.
+            if (Writable && !_saving && !HologramRecordText.Complete(_selected)
+                && _typing.Read(_selected, _profileView.TabUnderMouse(mouse) >= 0) == RecordPress.Save)
+                BeginSave();
         }
 
         /// <summary>
@@ -410,9 +481,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 프로그램 화면을 고른 사람에 맞게 그린다. 방 안 작은 화면과 확대 화면은 같은 그림이다.
-        /// _selected와 쓰기 상태를 사용하며, 프로그램 화면의 글, 그림, 켜짐, 자리를 바꾼다.
+        /// _selected, 쓰기 상태, dt(지난 프레임부터 흐른 시간)를 사용하며, 프로그램 화면의 글, 그림, 켜짐, 자리를 바꾼다.
         /// </summary>
-        private void DrawProgram()
+        private void DrawProgram(float dt)
         {
             HologramProfile p = _selected;
             bool writing = p != null && WritingNow;
@@ -420,8 +491,83 @@ namespace EyeMaze
             if (p == null) return;
             int done = HologramRecordText.DoneSlots(p);
             int consults = HologramRecords.Consulted(p) + (_visitors.InRoom(p) ? 1 : 0);
-            _profileView.DrawPerson(p, writing, done, consults);
-            _board.Draw(p, done, writing, IsOpen);
+            _profileView.DrawPerson(p, _writeBlend, done, consults);
+            // 저장하면 저장 점을 밝게 켰다가 원래 밝기로 돌린다.
+            if (_saveDotTimer > 0f) _saveDot.color = Color.Lerp(_saveDot.color, _saveDotLit, _saveDotTimer / _saveDotSeconds);
+            // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.
+            bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p);
+            _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
+        }
+
+        /// <summary>
+        /// 쓰는 칸 상태 글의 key를 고른다. 저장 중이면 저장 중, 끝 글자까지 썼으면 작성 끝, 아니면 작성 중이다.
+        /// _saving과 _selected의 쓴 글자 수를 사용하며, 글 key를 반환한다.
+        /// </summary>
+        private string EditStatusKey()
+        {
+            if (_saving) return "holo.saving";
+            return HologramRecordText.TypedAll(_selected) ? "holo.typed_done" : "holo.writing";
+        }
+
+        /// <summary>
+        /// 저장 누름을 받아 "저장 중" 머무름을 시작한다. 머무는 시간이 0이면 바로 저장한다.
+        /// _selected와 _saveHoldSeconds를 사용하며, 저장 상태와 저장할 사람을 바꾼다.
+        /// </summary>
+        private void BeginSave()
+        {
+            _saving = true;
+            _savingProfile = _selected;
+            _saveTimer = _saveHoldSeconds;
+            if (_saveTimer <= 0f) FinishSave();
+        }
+
+        /// <summary>
+        /// 저장 머무름을 한 프레임 진행하고, 다 머물렀으면 저장을 마친다.
+        /// dt와 _saveTimer를 사용하며, 저장 상태를 바꾼다.
+        /// </summary>
+        private void UpdateSave(float dt)
+        {
+            if (!_saving) return;
+            _saveTimer -= dt;
+            if (_saveTimer <= 0f) FinishSave();
+        }
+
+        /// <summary>
+        /// 저장을 마친다. 쓴 글을 저장한 것으로 적어 쓰는 칸이 저장된 칸으로 바뀌게 하고, 저장 점을 켜고 덮개 걷힘을 시작한다.
+        /// _savingProfile, _saveDotSeconds를 사용하며, 저장한 글자 수, 저장 상태, 저장 점 시간, 덮개 걷힘 상태를 바꾼다.
+        /// </summary>
+        private void FinishSave()
+        {
+            _saving = false;
+            HologramRecords.Save(_savingProfile);
+            _savingProfile = null;
+            _saveDotTimer = _saveDotSeconds;
+            _fadeAfterSave = true;
+        }
+
+        /// <summary>
+        /// Esc로 저장 뒤 닫기를 예약했으면, 저장 머무름과 덮개 걷힘이 다 끝난 뒤에 닫기 시작한다.
+        /// _closeAfterSave, _saving, _fadeAfterSave를 사용하며, 닫기 예약과 확대 단계를 바꾼다.
+        /// </summary>
+        private void UpdateCloseAfterSave()
+        {
+            // 저장 연출이 닫히는 확대와 겹치지 않도록 덮개가 다 걷힐 때까지 기다린다.
+            if (!_closeAfterSave || _saving || _fadeAfterSave) return;
+            _closeAfterSave = false;
+            _zoom.BeginClose();
+        }
+
+        /// <summary>
+        /// 쓰기 덮개와 쓰는 동안 색의 섞음 정도를 쓰는 중이면 1, 아니면 0으로 맞추고 저장 점 시간을 줄인다. 저장한 직후에만 정한 시간 동안 서서히 0으로 간다.
+        /// dt, 쓰기 상태, _writeFadeSeconds, _fadeAfterSave를 사용하며, _writeBlend, _fadeAfterSave, _saveDotTimer를 바꾼다.
+        /// </summary>
+        private void UpdateWriteBlend(float dt)
+        {
+            float target = _selected != null && WritingNow ? 1f : 0f;
+            if (target > 0f || !_fadeAfterSave || _writeFadeSeconds <= 0f) _fadeAfterSave = false;
+            _writeBlend = _fadeAfterSave ? Mathf.MoveTowards(_writeBlend, target, dt / _writeFadeSeconds) : target;
+            if (_writeBlend <= 0f) _fadeAfterSave = false;
+            _saveDotTimer = Mathf.Max(0f, _saveDotTimer - dt);
         }
     }
 }

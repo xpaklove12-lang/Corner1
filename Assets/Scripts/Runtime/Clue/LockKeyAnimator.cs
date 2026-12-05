@@ -107,6 +107,9 @@ namespace EyeMaze
 
             // 틀린 구슬은 튕겨 나오고 구슬 홈과 테두리가 떤다.
             _frame.Burst(_rejectSeconds, _frameShakeDistance);
+            // 틀린 구슬이 튕겨 나오기 시작하면 쇠붙이 울림과 튀는 소리를 낸다.
+            GameSound.Play(SoundCue.OrbWrong);
+            GameSound.Play(SoundCue.OrbBounce);
             for (float t = 0f; t < _rejectSeconds; t += Time.unscaledDeltaTime)
             {
                 float k = t / _rejectSeconds;

@@ -7288,10 +7288,6 @@ PrefabInstance:
       propertyPath: _guests.Array.data[0]._guest
       value: 
       objectReference: {fileID: 2118138529}
-    - target: {fileID: 1548585652615518834, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2448525427938199822, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7337,6 +7333,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3637917941178188718, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4632295004360708475, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}

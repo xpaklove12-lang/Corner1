@@ -137,6 +137,8 @@ namespace EyeMaze
             Time.timeScale = 0f;
             // 다시 시작을 알아채도록 지금 횟수를 기억함
             _resetCount = _director.ResetCount;
+            // 조합 화면이 열리는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelOpen);
             gameObject.SetActive(true);
             _director.Combine.BeginCombine(flag);
             _director.Combine.CombineFinished += OnCombineFinished;
@@ -272,6 +274,8 @@ namespace EyeMaze
         private IEnumerator Merge(string made)
         {
             _phase = Phase.Merge;
+            // 두 구슬이 모여들기 시작하면 모여드는 소리를 낸다.
+            GameSound.Play(SoundCue.OrbRiseShort);
             yield return Rush();
             float contact = _radius;
             // 두 조각 크기의 합이 온전한 구슬보다 작으면 빈자리 절반씩 서로 반대로 돌려 한쪽 면이 맞물리게 함
@@ -297,6 +301,8 @@ namespace EyeMaze
             ApplyScale(0.7f);
             yield return null;
             _phase = Phase.Fly;
+            // 합쳐진 구슬이 나타나는 순간 합쳐지는 소리를 낸다.
+            GameSound.Play(SoundCue.OrbMerge);
             _keyB.gameObject.SetActive(false);
             _keyA.Seed = KeyGraphic.SeedOf(made);
             _keyA.Broken = _director.Inventory.NeedsCombining(made);
@@ -328,6 +334,8 @@ namespace EyeMaze
         {
             _phase = Phase.Split;
             yield return Rush();
+            // 두 구슬이 맞닿은 순간 쇠붙이 울림을 낸다.
+            GameSound.Play(SoundCue.OrbWrong);
             // 맞닿은 순간 멈추고 크게 눌리며 떤다.
             _speedScale = 0f;
             for (float t = 0f; t < _impactSeconds; t += FrameTime())
@@ -339,6 +347,8 @@ namespace EyeMaze
                 ApplyScale(1f);
                 yield return null;
             }
+            // 멈칫한 뒤 튕겨 나가기 시작하면 튀는 소리를 낸다.
+            GameSound.Play(SoundCue.OrbBounce);
             float contact = _radius;
             float to = _orbitRadius * _bounceScale;
             for (float t = 0f; t < _splitSeconds; t += FrameTime())
@@ -407,6 +417,8 @@ namespace EyeMaze
         {
             if (_phase == Phase.Idle) return;
             _phase = Phase.Idle;
+            // 조합 화면이 닫히는 순간 창 소리를 낸다.
+            GameSound.Play(SoundCue.PanelClose);
             StopAllCoroutines();
             _director.Combine.CombineFinished -= OnCombineFinished;
             _director.Combine.EndCombine();
