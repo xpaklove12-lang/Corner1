@@ -90,7 +90,9 @@ namespace EyeMaze
         public int TabUnderMouse(Mouse mouse)
         {
             if (mouse == null) return -1;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_ui.ZoomScreen, mouse.position.ReadValue(), null, out Vector2 local)) return -1;
+            // 확대 화면도 16:9 틀 카메라로 그려지므로 그 캔버스의 카메라로 자리를 바꾼다.
+            Camera zoomCamera = _ui.ZoomScreen.GetComponentInParent<Canvas>().rootCanvas.worldCamera;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_ui.ZoomScreen, mouse.position.ReadValue(), zoomCamera, out Vector2 local)) return -1;
             Rect r = _ui.ZoomScreen.rect;
             Vector2 uv = new Vector2((local.x - r.xMin) / r.width, (local.y - r.yMin) / r.height);
             if (uv.x < 0f || uv.x > 1f || uv.y < 0f || uv.y > 1f) return -1;

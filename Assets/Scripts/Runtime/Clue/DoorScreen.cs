@@ -291,8 +291,10 @@ namespace EyeMaze
             Mouse mouse = Mouse.current;
             if (mouse == null || mouse.delta.ReadValue() == Vector2.zero) return;
             Vector2 point = mouse.position.ReadValue();
+            // 화면 UI가 16:9 틀 카메라로 그려지므로 캔버스 카메라로 판정
+            Camera canvasCamera = _canvas.rootCanvas.worldCamera;
             for (int i = 0; i < count; i++)
-                if (RectTransformUtility.RectangleContainsScreenPoint(_slots[i], point)) _index = i;
+                if (RectTransformUtility.RectangleContainsScreenPoint(_slots[i], point, canvasCamera)) _index = i;
         }
 
         /// <summary>

@@ -465,6 +465,7 @@ GameObject:
   - component: {fileID: 3538445648106952770}
   - component: {fileID: 235065091525892864}
   - component: {fileID: 7395157856495028093}
+  - component: {fileID: 5941680961475080036}
   m_Layer: 0
   m_Name: UICanvas
   m_TagString: Untagged
@@ -505,7 +506,7 @@ Canvas:
   m_GameObject: {fileID: 4762297378368377066}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -658,6 +659,18 @@ MonoBehaviour:
   _text: {fileID: 8221240328315049729}
   _typewriter: {fileID: 6297567777648364130}
   _pauseGame: 1
+--- !u!114 &5941680961475080036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4762297378368377066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
 --- !u!1 &6344027492190562436
 GameObject:
   m_ObjectHideFlags: 0

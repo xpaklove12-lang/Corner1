@@ -662,6 +662,7 @@ GameObject:
   - component: {fileID: 3953417162651428931}
   - component: {fileID: 4845628877609710533}
   - component: {fileID: 2851857945520715376}
+  - component: {fileID: 5917239391766759719}
   m_Layer: 5
   m_Name: "\uD655\uB300 \uD654\uBA74"
   m_TagString: Untagged
@@ -700,7 +701,7 @@ Canvas:
   m_GameObject: {fileID: 792356340529745897}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -730,7 +731,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -749,6 +750,18 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!114 &5917239391766759719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 792356340529745897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
 --- !u!1 &843322279589175505
 GameObject:
   m_ObjectHideFlags: 0
@@ -2135,10 +2148,10 @@ RectTransform:
   - {fileID: 6352803163646454304}
   m_Father: {fileID: 854153335007051944}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1920, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &6994362913423511148
 CanvasGroup:
@@ -3903,6 +3916,7 @@ MonoBehaviour:
   _cursorGap: 3
   _charLimit: 120
   _charsPerPress: 2
+  _minPressSeconds: 0.08
   _lineSlideSeconds: 0.1
   _saveHoldSeconds: 0.4
   _writeFadeSeconds: 0.25
@@ -5776,9 +5790,9 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 854153335007051944}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -960}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -960, y: -420}
   m_SizeDelta: {x: 1920, y: 60}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4894090939397538936

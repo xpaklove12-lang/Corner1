@@ -399,7 +399,9 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             Mouse mouse = Mouse.current;
             bool keyAction = kb != null && kb.anyKey.wasPressedThisFrame;
-            bool clickAction = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame) && !clickedMonitor;
+            // 검은 띠 클릭으로는 안내를 띄우지 않도록 16:9 칸 안인지 확인 추가
+            bool clickAction = mouse != null && (mouse.leftButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame) && !clickedMonitor
+                               && CameraAspectFit.InFrame(mouse.position.ReadValue());
             if (keyAction || clickAction) _hintTimer = _needHintSeconds;
             else _hintTimer = Mathf.Max(0f, _hintTimer - dt);
             _needHint.text = Strings.Get("holo.need_record");

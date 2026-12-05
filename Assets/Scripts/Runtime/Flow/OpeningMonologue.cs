@@ -317,7 +317,8 @@ namespace EyeMaze
             Gamepad pad = Gamepad.current;
             // 넘기기 키를 보조 키를 뺀 아무 키로 넓힘. 다른 키를 누르고 있어도 새로 누른 키를 받도록 isPressed로 거름
             if (kb != null && kb.anyKey.isPressed && NonModifierKeyPressed(kb)) return true;
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame) return true;
+            // 검은 띠 클릭으로는 넘어가지 않도록 16:9 칸 안인지 확인 추가
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && CameraAspectFit.InFrame(mouse.position.ReadValue())) return true;
             if (pad != null && pad.buttonSouth.wasPressedThisFrame) return true;
             return false;
         }

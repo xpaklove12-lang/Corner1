@@ -59,7 +59,8 @@ namespace EyeMaze
                     if (key.keyCode == Key.Enter || key.keyCode == Key.NumpadEnter) enter = true;
                 }
             }
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !overTab) press = true;
+            // 검은 띠 클릭은 쓰기로 받지 않도록 16:9 칸 안인지 확인 추가
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !overTab && CameraAspectFit.InFrame(mouse.position.ReadValue())) press = true;
             // 앞에 받은 누름에서 정한 간격 안에 또 누르면 받지 않도록 추가
             float now = Time.unscaledTime;
             bool tooSoon = now - _lastPressAt < _minPressSeconds;
