@@ -14,7 +14,7 @@ choice,gate1_talk,"그 팔, 배전실이 터질 때 다치신 거라고 하셨�
 reply,,"""네. 그때 제가 바로 그 앞에 있었거든요.""",,,,,,,,
 reply,,"웃음은 그대로인데, 손톱 밑을 문지르던 손가락이 멈춘다.",,,,,,,,
 scene,gate1_question,"그 사고가 났을 때, 그녀는 무엇을 하고 있었을까?",,,,,gate_question:fac_gate_1,,,1층 문이 막혔을 때
-scene,combine_sleepers,"그을린 채 빈 수면장치들, 줄 그어진 이름들. 이 기억들이 뜻하는 것은?",,,,,combine:fac_burnt_capsules+fac_struck_list,,,
+scene,combine_sleepers,"그을린 채 빈 수면장치들, 명단 속의 줄 그어진 이름들. 이 기억들이 뜻하는 것은?",,,,,combine:fac_burnt_capsules+fac_struck_list,,,
 choice,combine_sleepers,다친 사람은 없었다.,,,,0,,,,틀린 답 (그녀가 미로 전에 한 말)
 reply,,아니다. 다친 사람이 없었다면 굳이 이름을 지우고 있을 이유가 없다.,,,,,,,,
 choice,combine_sleepers,"불길이 휴면 구역까지 번져, 잠든 사람들이 깨어나지 못한 채 숨졌다.",,,fac_key_sleepers,0,,,,맞는 답 (조합한 구슬을 만든다)
@@ -22,17 +22,16 @@ reply,,"불길이 휴면 구역까지 번져, 잠든 사람들은 수면장치 �
 choice,combine_sleepers,잠든 사람들은 수면장치를 열고 빠져나갔다.,,,,0,,,,틀린 답
 reply,,아니다. 빠져나갔다면 그녀가 그 이름들에 줄을 그을 리 없다.,,,,,,,,
 scene,combine_lost_people,"깨어나지 못한 사람들, 통신 너머의 목소리. 이 기억들이 뜻하는 것은?",,,,,combine:fac_key_sleepers+fac_accident_record,,,
-choice,combine_lost_people,그녀는 자기가 지키지 못한 사람들을 제 손으로 수습해야 했다.,,,fac_key_lost_people,0,,,,맞는 답 (조합한 구슬을 만든다)
+choice,combine_lost_people,그녀는 화재로 숨진 사람들의 시신들을 자신의 손으로 수습했다.,,,fac_key_lost_people,0,,,,맞는 답 (조합한 구슬을 만든다)
 reply,,그녀가 처리를 물은 것은 수면장치에서 꺼낸 사람들이었다.,,,,,,,,
-choice,combine_lost_people,그녀가 처리한 것은 망가진 수면장치와 설비였다.,,,,0,,,,틀린 답
-reply,,아니다. 망가진 설비는 부패하지 않는다.,,,,,,,,
-choice,combine_lost_people,누군가 그녀에게 사고의 책임을 물었다.,,,,0,,,,틀린 답
-reply,,아니다. 통신 너머의 목소리는 오히려 자책하지 말라고 했다.,,,,,,,,
+choice,combine_lost_people,그녀는 사람들의 시신을 방치하고 있었다.,,,,0,,,,틀린 답
+reply,,아니다. 그녀는 시신의 처리에 대해서 누군가와 이야기를 했다. 그럼 통신의 내용이 설명되지 않는다.,,,,,,,,
+choice,combine_lost_people,누군가가 그녀에게 사고의 책임을 물었다.,,,,0,,,,틀린 답
+reply,,아니다. 통신 너머의 목소리는 오히려 그녀를 위로하고 있다.,,,,,,,,
 scene,gate2_talk,"나디아는 여전히 웃고 있지만, 손톱 밑을 문지르는 손은 조금 전보다 거칠다.",,,,,gate:fac_gate_2,,,2층 문을 구슬로 열 때
 choice,gate2_talk,그 사고 뒤처리는… 누가 하셨어요?,,fac_key_lost_people,fac_gate_2,,,,,
 reply,,"""제가 했죠. 수리는 원래 제 일이니까요.""",,,,,,,,
 reply,,"""망가진 건 꺼내서 넘기고, 빈자리는 새것으로 채우면 돼요.""",,,,,,,,
-reply,,"""저희 몸이랑 똑같아요.""",,,,,,,,
 reply,,웃음은 그대로다. 그 말 끝에 그녀가 그을린 팔 위로 소매를 끌어내린다.,,,,,,,,
 scene,gate2_question,사고 후에 그녀는 무엇을 했을까?,,,,,gate_question:fac_gate_2,,,2층 문이 막혔을 때
 scene,secret_question,그녀가 숨기고 있는 것은 무엇일까?,,,,,gate_question:fac_gate_3,,,
