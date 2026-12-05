@@ -35,6 +35,9 @@ namespace EyeMaze
         /// <summary>열쇠로 연 문 앞 대화를 선택지 없이 진행하는 중인지</summary>
         public bool AutoTalk => _talk.AutoTalk;
 
+        /// <summary>열쇠로 연 문 앞 대화에 이어지는 장면에서 선택지를 고르는 중인지</summary>
+        public bool FollowTalk => _talk.FollowTalk;
+
         /// <summary>
         /// 쓸 열쇠와 열 문을 기억하고 장면을 기다리게 한다. 빨간 문 질문의 답 구슬도 이 길로 문을 연다.
         /// key, gateFlag, ring을 사용하며, 열쇠 사용 대기 상태를 바꾼다.
@@ -126,6 +129,19 @@ namespace EyeMaze
             string name = _ctx.Client.Name;
             DialogueLog.Add(name, _ctx.Client.LogText(() => o.Response), false, Client.PortraitOf(name));
             _ctx.Dialogue.ShowResponse(AutoTalkLines(node, o), notes, o.Goto, false);
+        }
+
+        /// <summary>
+        /// 문 앞 대화의 반응이 끝난 뒤 이어지는 장면으로 간다. 그 장면의 장면 설명을 대화 칸에 띄우고 선택지를 고르게 한다.
+        /// 이 대화가 끝나면 FinishAutoTalk로 문 앞 대화를 마친다. gotoId(이어지는 장면)를 사용하며, 자동 대화 상태, 지금 장면, 대화 칸 글을 바꾼다.
+        /// </summary>
+        public void StartFollowTalk(string gotoId)
+        {
+            _talk.BeginFollowTalk();
+            _ctx.Dialogue.GoTo(gotoId);
+            DialogueScript.Node node = _ctx.Dialogue.CurrentNode;
+            S.Message = node != null ? node.Situation : "";
+            _ctx.Messages.Unread = false;
         }
 
         /// <summary>

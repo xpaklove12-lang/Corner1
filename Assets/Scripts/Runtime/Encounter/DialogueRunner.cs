@@ -310,6 +310,14 @@ namespace EyeMaze
             }
             if (_ctx.Keys.AutoTalk)
             {
+                // 문 앞 대화가 다른 장면으로 이어지면 그 장면의 대화가 끝난 뒤에 문 앞 대화를 마친다.
+                bool follow = !string.IsNullOrEmpty(gotoId) && gotoId != DialogueScript.MazeGoto && gotoId != DialogueScript.NextSceneGoto && Script?.Find(gotoId) != null;
+                if (follow) _ctx.Keys.StartFollowTalk(gotoId);
+                else _ctx.Keys.FinishAutoTalk();
+                return;
+            }
+            if (_ctx.Keys.FollowTalk && string.IsNullOrEmpty(gotoId))
+            {
                 _ctx.Keys.FinishAutoTalk();
                 return;
             }
