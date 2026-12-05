@@ -357,7 +357,7 @@ namespace EyeMaze
         {
             // 판정 각도는 눈이 감긴 순간 한 번에 확정한다.
             SetMazeTurn(_blinkTurnFrom + _blinkTurnDelta);
-            // 깊이 옵션을 켠 미로에서는 보이는 깊이의 층만 차례로 돌아 보인다.
+            // 깊이 옵션을 켠 미로에서는 보이는 깊이의 층만 돌아 보인다. 한 덩어리로 돌 때는 시간차 없이 함께 돈다.
             _blinkLayers = Maze != null ? Maze.LayersInDepth : Array.Empty<MazeLayer>();
             // 동공 둘레 벽과 문도 한 덩어리로 같이 돌도록 그 벽을 가진 층을 더함
             if (TurnsAsOne) _blinkLayers = WithPupilBoundary(_blinkLayers);
@@ -385,6 +385,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 층과 시선의 화면 표시 각도를 후보의 곡선에 맞춰 줄이고, 층이 도는 동안 벽과 문을 옅게 한다. 후보의 층 순서대로 시간차를 둔다.
+        /// 깊이 미로가 한 덩어리로 돌 때는 시간차(delay 0)와 번갈아 돌기 없이, 후보 곡선 대신 목표를 지나쳤다 맞물리는 곡선(DepthTurnProgress)을 쓴다.
         /// elapsed(회전이 출발한 뒤 지난 초), turn(층 하나의 회전 시간), delay(층 사이 시간차)를 사용하며, 층과 시선의 BlinkVisualDeg, 벽과 문의 표시 투명도를 바꾼다.
         /// </summary>
         private void ApplyVisual(float elapsed, float turn, float delay)
