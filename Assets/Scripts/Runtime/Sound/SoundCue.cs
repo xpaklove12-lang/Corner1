@@ -80,5 +80,11 @@ namespace EyeMaze
         EyeTwitch,
         /// <summary>경련이 끝난 눈을 꾹 감는다</summary>
         EyeSqueeze,
+        // 평소 눈 깜빡임 소리 추가. 설정 애셋에 저장된 번호가 밀리지 않게 맨 뒤에 둔다.
+        /// <summary>미로를 들여다보는 동안 눈이 깜빡여 다 감긴다. 경련 끝 꾹 감기와 같은 소리를 쓴다</summary>
+        EyeBlink,
+        // 경련 뒤 맵 바뀌는 소리 추가. 설정 애셋에 저장된 번호가 밀리지 않게 맨 뒤에 둔다.
+        /// <summary>문을 연 뒤 경련이 끝나 다시 뜨는 눈의 동공에서 파문이 퍼지며 미로 벽이 바뀐다</summary>
+        MazeRipple,
     }
 }

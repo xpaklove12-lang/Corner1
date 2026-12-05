@@ -20,6 +20,7 @@
 {9d319900-ebe1-45e4-9f43-3724f62f4794} event:/SFX/DeadSwitch
 {73b6aa2e-d611-4c68-a90f-78ed8fdf9087} event:/SFX/Dive
 {238140c5-d213-405f-868d-e05378e3ef95} event:/SFX/DoorOpen
+{fac61e1a-0c15-4fbb-95f4-1b232db5c959} event:/SFX/EyeBlink
 {908902fb-a55c-4c2c-a617-eed1f4af26ea} event:/SFX/EyeSqueeze
 {ab395f27-5242-4ab8-8dd5-9aa97991a272} event:/SFX/EyeTwitch
 {992d2270-7c56-4a05-8179-4134892594b1} event:/SFX/FingerTap
@@ -29,6 +30,7 @@
 {9a61f9af-662d-4e65-8496-614cdd180342} event:/SFX/GateTouch
 {9693e69f-18c8-4ed0-8dfa-1f3ba58e8482} event:/SFX/LightBeam
 {c0535203-dc14-4bec-9956-284c2f2ca93d} event:/SFX/LightOn
+{7bd9686e-1c74-476a-9de1-d7294e004d5a} event:/SFX/MazeRipple
 {0891cf3f-d1fe-495e-a7d8-346b5f72de88} event:/SFX/MetalTap
 {b3a51eb1-0b50-410f-8417-6f1d5c57c23b} event:/SFX/OrbBounce
 {aef29a4b-62d2-4289-afb6-41bb1913eb15} event:/SFX/OrbMerge

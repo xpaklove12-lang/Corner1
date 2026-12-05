@@ -445,6 +445,30 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+  - _cue: 36
+    _event:
+      Guid:
+        Data1: -87679462
+        Data2: 1337658389
+        Data3: 589034645
+        Data4: 1506391341
+      Path: event:/SFX/EyeBlink
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 37
+    _event:
+      Guid:
+        Data1: 2077845614
+        Data2: 1198136436
+        Data3: 702013853
+        Data4: 1514995790
+      Path: event:/SFX/MazeRipple
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
   _loops:
   - _loop: 0
     _event:

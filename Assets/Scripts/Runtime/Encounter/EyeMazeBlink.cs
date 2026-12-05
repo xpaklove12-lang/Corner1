@@ -33,8 +33,15 @@ namespace EyeMaze
         [SerializeField] private float _blinkTurnLimitDeg = 45f;
         [Tooltip("눈을 뜬 직후 이동 입력을 받지 않는 시간(초)")]
         [SerializeField] private float _blinkRecoverSeconds = 0.2f;
+        // 평소 깜빡임 소리 시점 값 추가. 경련 끝 꾹 감기와 같은 소리라 가장 큰 순간도 같다
+        [Tooltip("평소 깜빡임 소리가 시작해서 가장 커질 때까지의 초. 가장 큰 순간이 눈이 다 감기는 순간에 오도록 그만큼 먼저 낸다")]
+        [SerializeField, Min(0f)] private float _blinkSoundPeakSeconds = 0.052f;
 
         private float _blinkPhase = -1f;
+        // 이번 깜빡임에서 감기는 소리를 아직 내지 않았는지 기억하도록 추가
+        private bool _blinkSoundPending;
+        // 이번 깜빡임에서 맵 바뀌는 소리를 아직 내지 않았는지 기억하도록 추가
+        private bool _rippleSoundPending;
         private float _blinkElapsed;
         // 미로 누적 회전각과 이번 깜빡임의 회전량
         private float _mazeTurnDeg;
@@ -88,6 +95,10 @@ namespace EyeMaze
             _blinkPhase = 0f;
             // 평소 깜빡임은 다 뜬 눈에서 감기 시작함
             _blinkCloseFrom = 0f;
+            // 평소 깜빡임에서만 감기는 소리를 내도록 추가
+            _blinkSoundPending = true;
+            // 평소 깜빡임에서는 맵 바뀌는 소리를 내지 않도록 추가
+            _rippleSoundPending = false;
             _blinkTurnFrom = _mazeTurnDeg;
             float sectorDeg = Maze != null ? Maze.SectorDeg : 0f;
             int sectors = UnityEngine.Random.Range(_blinkTurnMinSectors, _blinkTurnMaxSectors + 1);
@@ -110,6 +121,10 @@ namespace EyeMaze
             _blinkCloseFrom = _blinkAmount;
             _blinkTurnFrom = _mazeTurnDeg;
             _blinkTurnDelta = 0f;
+            // 경련 끝 감기는 꾹 감는 소리를 따로 내므로 깜빡임 소리는 내지 않도록 추가
+            _blinkSoundPending = false;
+            // 경련 끝에 벽이 바뀌는 깜빡임이면 눈을 뜨기 시작할 때 맵 바뀌는 소리를 내도록 추가
+            _rippleSoundPending = preset.ChangeKind != BlinkChangeKind.Rotate;
         }
 
         /// <summary>
@@ -171,6 +186,12 @@ namespace EyeMaze
             _blinkAmount = 0f;
             _blinkPhase = -1f;
             _blinkElapsed = 0f;
+            // 처음부터 다시 할 때 아직 내지 않은 깜빡임 소리를 내지 않고, 이미 난 깜빡임 소리도 끄도록 추가
+            _blinkSoundPending = false;
+            GameSound.Stop(SoundCue.EyeBlink);
+            // 처음부터 다시 할 때 맵 바뀌는 소리도 내지 않고 끄도록 추가
+            _rippleSoundPending = false;
+            GameSound.Stop(SoundCue.MazeRipple);
             // 진행 중인 화면 회전 각도를 바로 지움
             ClearVisual();
             // 진행 중인 벽 변화 연출을 바로 정리
@@ -193,7 +214,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 벽을 새로 만든 뒤 파편을 읽은 뒤의 벽 변화 연출을 시작한다.
+        /// 벽을 새로 만든 뒤 파편을 읽은 뒤의 벽 변화 연출을 시작하고, 동공 파문이 퍼지기 시작하는 이 순간 맵 바뀌는 소리를 낸다.
         /// 입력값은 없으며, _wallChange의 연출 상태와 _respawnEffectT를 바꾼다.
         /// </summary>
         public void StartRespawnEffect()
@@ -201,6 +222,8 @@ namespace EyeMaze
             _wallChange.Begin();
             _wallChange.Tick(0f);
             _respawnEffectT = 0f;
+            // 파편을 읽은 뒤의 벽 변화도 문을 연 뒤와 같은 파문이라 맵 바뀌는 소리를 내도록 추가
+            GameSound.Play(SoundCue.MazeRipple);
         }
 
         /// <summary>
@@ -229,6 +252,8 @@ namespace EyeMaze
         /// <summary>
         /// 깜빡임을 한 프레임 진행한다. 구간 경계에서 시간을 멈춰 눈을 뜨기 전에 화면 회전이나 벽 변화 연출이 시작되지 않게 한다.
         /// dt와 깜빡임 시간 설정을 사용하며, _blinkPhase(경과 초), _blinkAmount, 미로 회전각, 화면 회전 각도, 벽과 벽 변화 연출을 바꾼다.
+        /// 평소 깜빡임이면 소리의 가장 큰 순간이 눈이 다 감기는 순간에 오도록 깜빡임 소리를 내고 _blinkSoundPending을 끈다.
+        /// 경련 끝 벽 변화면 눈을 뜨기 시작해 동공 파문이 퍼지는 순간 맵 바뀌는 소리를 내고 _rippleSoundPending을 끈다.
         /// 깜빡이는 중이 아니면 아무것도 하지 않는다.
         /// </summary>
         public void Advance(float dt)
@@ -250,11 +275,24 @@ namespace EyeMaze
             else if (prev < openFrom) next = Mathf.Min(next, openFrom);
             _blinkPhase = next;
 
+            // 소리의 가장 큰 순간이 눈이 다 감기는 순간에 오도록 감기 끝보다 조금 먼저 깜빡임 소리를 내도록 추가
+            if (_blinkSoundPending && next >= close - _blinkSoundPeakSeconds)
+            {
+                _blinkSoundPending = false;
+                GameSound.Play(SoundCue.EyeBlink);
+            }
+
             if (prev < close && next >= close)
             {
                 // 후보 종류에 따라 벽 교체 또는 회전을 확정
                 if (changesWalls) CommitWallChange();
                 else CommitRotation();
+            }
+            // 경련 끝 벽 변화에서 눈을 뜨기 시작해 동공 파문이 퍼지는 순간 맵 바뀌는 소리를 내도록 추가
+            if (_rippleSoundPending && next >= openFrom)
+            {
+                _rippleSoundPending = false;
+                if (_wallChange.IsPlaying) GameSound.Play(SoundCue.MazeRipple);
             }
             // 눈을 뜨기 시작한 뒤 후보의 출발 지연만큼 늦게 회전을 시작
             float startDelay = Mathf.Max(0f, preset.TurnStartDelaySeconds);

@@ -37,11 +37,13 @@ namespace EyeMaze
         [SerializeField] private RectTransform _doorShakeTarget;
         [Tooltip("경련 뒤 눈을 꾹 감고, 감긴 순간 벽을 새로 만들어 뜰 때 동공 파문으로 바꾸는 깜빡임 설정")]
         [SerializeField] private BlinkTurnPreset _doorChangePreset = new BlinkTurnPreset("문 연 뒤 동공 파문", 0.25f, 0.08f, 0.55f, 1f, 0f, BlinkLayerOrder.Together, false, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), BlinkChangeKind.PupilRipple);
-        // 경련 소리 설정 세 값 추가
-        [Tooltip("경련 중 눈꺼풀이 한 번에 이만큼 이상 움직인 걸음에만 튀는 소리를 낸다 (0~1)")]
-        [SerializeField, Range(0f, 1f)] private float _doorTwitchSoundMinJump = 0.2f;
-        [Tooltip("눈꺼풀이 한 번에 이만큼 이상 움직이면 튀는 소리를 가장 크게 내고, 덜 움직이면 움직인 비율만큼 작게 낸다 (0~1)")]
+        // 경련 소리 설정 값 추가. 문턱은 고른 약(0.1), 크기는 튄 크기에 비례해 -18dB에서 0dB로 나눔
+        [Tooltip("경련 중 눈꺼풀이 한 번에 이만큼 이상 움직인 걸음에만 튀는 소리를 낸다. 0.1이면 한 판에 평균 6번, 0.05면 8번, 0이면 화면이 떨리는 열 걸음 모두 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _doorTwitchSoundMinJump = 0.1f;
+        [Tooltip("눈꺼풀이 한 번에 이만큼 이상 움직이면 튀는 소리를 가장 크게(0dB) 낸다 (0~1)")]
         [SerializeField, Range(0.01f, 1f)] private float _doorTwitchSoundFullJump = 0.32f;
+        [Tooltip("눈꺼풀이 거의 안 움직인 걸음의 튀는 소리 크기(dB). 움직인 크기에 비례해 이 값에서 0dB까지 고르게 커진다")]
+        [SerializeField, Range(-40f, 0f)] private float _doorTwitchSoundMinDb = -18f;
         [Tooltip("경련 끝에 눈을 감는 소리가 시작해서 가장 커질 때까지의 초. 가장 큰 순간이 눈이 다 감기는 순간에 오도록 그만큼 먼저 낸다")]
         [SerializeField, Min(0f)] private float _doorSqueezeSoundPeakSeconds = 0.052f;
 
@@ -352,9 +354,14 @@ namespace EyeMaze
                 _doorTwitchStep = twitch;
                 float lastLid = _blink.Amount;
                 _blink.Amount = _doorTwitchLid * (float)_doorRandom.NextDouble();
-                // 눈꺼풀이 크게 튄 걸음에만, 튄 크기에 맞춘 세기로 튀는 소리를 내도록 추가
+                // 문턱을 넘어 튄 걸음마다, 튄 크기에 비례해 가장 작은 크기에서 0dB까지 dB로 고르게 키운 세기로 튀는 소리를 내도록 바꿈
+                // 경련 시간이 끝나는 프레임에 생긴 걸음은 화면이 흔들리지 않으므로 소리를 내지 않도록 바꿈
                 float jump = Mathf.Abs(_blink.Amount - lastLid);
-                if (jump >= _doorTwitchSoundMinJump) GameSound.Play(SoundCue.EyeTwitch, Mathf.Min(1f, jump / _doorTwitchSoundFullJump));
+                if (jump >= _doorTwitchSoundMinJump && _doorConvulseT < _doorConvulseSeconds)
+                {
+                    float db = Mathf.Lerp(_doorTwitchSoundMinDb, 0f, jump / _doorTwitchSoundFullJump);
+                    GameSound.Play(SoundCue.EyeTwitch, Mathf.Pow(10f, db / 20f));
+                }
                 float angle = (float)_doorRandom.NextDouble() * Mathf.PI * 2f;
                 Vector2 shake = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (_doorShakePixels * (float)_doorRandom.NextDouble());
                 // 화면이 한쪽으로 밀려 보이도록 카메라는 반대로 옮긴다.

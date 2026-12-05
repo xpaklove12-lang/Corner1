@@ -76,7 +76,7 @@
 	</object>
 	<object class="EventMixerMaster" id="{8d148d1c-0231-4c3b-8fa3-4a9ebf9f2dee}">
 		<property name="volume">
-			<value>-5</value>
+			<value>-2</value>
 		</property>
 		<relationship name="effectChain">
 			<destination>{4a8cbe3e-fe8b-40dd-a840-a198af9ac6c8}</destination>
@@ -96,7 +96,7 @@
 	<object class="MixerBusPanner" id="{f5026dbf-80a6-49a6-936c-49753b4e87ce}" />
 	<object class="SingleSound" id="{aec6e922-bab3-4d9b-a570-d8012b4dcb32}">
 		<property name="length">
-			<value>52.500021</value>
+			<value>52.500020999999997</value>
 		</property>
 		<property name="looping">
 			<value>true</value>
@@ -119,6 +119,20 @@
 			<destination>{8d148d1c-0231-4c3b-8fa3-4a9ebf9f2dee}</destination>
 		</relationship>
 	</object>
+	<object class="LoopRegion" id="{62495677-272b-48de-974b-9aaa4481a4c9}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="length">
+			<value>52.500020999999997</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{e6e5d8b9-d367-455f-a806-d0a0fa51ab79}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{a4faeabc-42d3-4a5f-b9e9-952d2e238910}</destination>
+		</relationship>
+	</object>
 	<object class="MixerBusEffectChain" id="{4a8cbe3e-fe8b-40dd-a840-a198af9ac6c8}">
 		<relationship name="effects">
 			<destination>{bd17f9c6-acec-493c-ab51-a96c0a077720}</destination>
@@ -134,18 +148,4 @@
 	<object class="MixerBusPanner" id="{772b4559-2445-4358-8eaf-5b24a67eace2}" />
 	<object class="MixerBusFader" id="{bd17f9c6-acec-493c-ab51-a96c0a077720}" />
 	<object class="MixerBusFader" id="{da0d0af5-993f-46af-8f38-d2d2317b8de4}" />
-	<object class="LoopRegion" id="{62495677-272b-48de-974b-9aaa4481a4c9}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="length">
-			<value>52.500021</value>
-		</property>
-		<relationship name="timeline">
-			<destination>{e6e5d8b9-d367-455f-a806-d0a0fa51ab79}</destination>
-		</relationship>
-		<relationship name="markerTrack">
-			<destination>{a4faeabc-42d3-4a5f-b9e9-952d2e238910}</destination>
-		</relationship>
-	</object>
 </objects>
