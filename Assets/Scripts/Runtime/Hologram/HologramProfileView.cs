@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>사람 정보와 사람 고르는 줄을 그리는 데 쓰는 UI 묶음. HologramUI의 Inspector 값을 담아 넘긴다.</summary>
+    /// <summary>사람 정보와 사람 고르는 줄을 그리는 데 쓰는 UI 묶음. MonitorUI의 Inspector 값을 담아 넘긴다.</summary>
     public struct HologramProfileLayout
     {
         public GameObject PersonPanel;
@@ -65,11 +65,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 사람의 정보를 그린다.
-        /// p, writing, done(다 쓴 칸 수), consults(상담 수)를 사용하며, 사진, 이름, 기본 정보, 기록 수, 순번, 밝기를 바꾼다.
+        /// p, writeBlend(쓰는 동안 색으로 섞는 정도 0~1), done(다 쓴 칸 수), consults(상담 수)를 사용하며, 사진, 이름, 기본 정보, 기록 수, 순번, 밝기를 바꾼다.
         /// </summary>
-        public void DrawPerson(HologramProfile p, bool writing, int done, int consults)
+        public void DrawPerson(HologramProfile p, float writeBlend, int done, int consults)
         {
-            foreach (HologramTone tone in _ui.Tones) tone.Apply(writing);
+            // 쓰기 덮개가 서서히 깔리고 걷히도록 쓰는 동안 색을 섞는 정도로 받는다.
+            foreach (HologramTone tone in _ui.Tones) tone.Apply(writeBlend);
             _ui.Photo.sprite = p.Photo != null ? p.Photo : _ui.UnknownPhoto;
             _ui.Name.text = HologramRecordText.NameOf(p);
             _ui.Info.text = string.Join(INFO_JOIN, p.InfoText().Split('\n'));
