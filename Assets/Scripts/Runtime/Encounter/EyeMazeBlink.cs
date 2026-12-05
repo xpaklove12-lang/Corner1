@@ -259,8 +259,8 @@ namespace EyeMaze
             // 눈을 뜨기 시작한 뒤 후보의 출발 지연만큼 늦게 회전을 시작
             float startDelay = Mathf.Max(0f, preset.TurnStartDelaySeconds);
             if (_blinkTurning) ApplyVisual(next - openFrom - startDelay, turn, delay);
-            // 이번 프레임에 회전을 출발한 층마다 고리 도는 소리를 낸다.
-            if (_blinkTurning) PlayLayerTurns(prev - openFrom - startDelay, next - openFrom - startDelay, delay);
+            // 이번 프레임에 첫 층이 회전을 출발하면 고리 도는 소리를 낸다.
+            if (_blinkTurning) PlayLayerTurns(prev - openFrom - startDelay, next - openFrom - startDelay);
             if (_wallChange.IsPlaying) _wallChange.Tick(next - openFrom);
 
             // 경련으로 반쯤 내려온 눈꺼풀에서도 이어서 감기도록 시작 높이를 둠
@@ -332,17 +332,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 회전이 출발한 뒤 지난 시간이 이번 프레임에 어떤 층의 출발 시각을 지났으면 그 층마다 고리 도는 소리를 한 번씩 낸다. 미로가 돌지 않는 깜빡임에서는 내지 않는다.
-        /// from과 to(회전이 출발한 뒤 지난 초의 지난 프레임 값과 이번 값), delay(층 사이 시간차), _blinkLayers, _blinkTurnDelta를 사용하며, 상태는 바꾸지 않는다.
+        /// 회전이 출발한 뒤 지난 시간이 이번 프레임에 첫 층의 출발 시각을 지났으면 고리 도는 소리를 한 번 낸다. 미로가 돌지 않는 깜빡임에서는 내지 않는다.
+        /// from과 to(회전이 출발한 뒤 지난 초의 지난 프레임 값과 이번 값), _blinkLayers, _blinkTurnDelta를 사용하며, 상태는 바꾸지 않는다.
         /// </summary>
-        private void PlayLayerTurns(float from, float to, float delay)
+        private void PlayLayerTurns(float from, float to)
         {
-            if (Mathf.Approximately(_blinkTurnDelta, 0f)) return;
-            for (int i = 0; i < _blinkLayers.Length; i++)
-            {
-                float start = delay * i;
-                if (from < start && to >= start) GameSound.Play(SoundCue.RingTurn);
-            }
+            if (Mathf.Approximately(_blinkTurnDelta, 0f) || _blinkLayers.Length == 0) return;
+            // 고리 소리는 첫 층이 출발할 때 한 번만 낸다(소리 하나가 세 층의 회전을 덮음).
+            if (from < 0f && to >= 0f) GameSound.Play(SoundCue.RingTurn);
         }
 
         /// <summary>

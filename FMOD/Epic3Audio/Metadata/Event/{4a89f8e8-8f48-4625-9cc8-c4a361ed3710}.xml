@@ -90,10 +90,7 @@
 	<object class="MixerBusPanner" id="{8b02b414-7390-4dd9-9757-e69d1aec0c41}" />
 	<object class="SingleSound" id="{5ab32ee6-946b-46fc-8d27-7fb4221f4894}">
 		<property name="length">
-			<value>1.55</value>
-		</property>
-		<property name="pitch">
-			<value>-4</value>
+			<value>1.4199999999999999</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{a04c2e0d-1b56-43b7-be9e-8bd34c007dd7}</destination>
@@ -101,7 +98,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{c9793273-8a49-40e2-9261-78cb2890482c}">
 		<property name="volume">
-			<value>-5.5</value>
+			<value>-8</value>
 		</property>
 		<property name="name">
 			<value>RingTurn</value>

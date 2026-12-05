@@ -37,6 +37,13 @@ namespace EyeMaze
         [SerializeField] private RectTransform _doorShakeTarget;
         [Tooltip("경련 뒤 눈을 꾹 감고, 감긴 순간 벽을 새로 만들어 뜰 때 동공 파문으로 바꾸는 깜빡임 설정")]
         [SerializeField] private BlinkTurnPreset _doorChangePreset = new BlinkTurnPreset("문 연 뒤 동공 파문", 0.25f, 0.08f, 0.55f, 1f, 0f, BlinkLayerOrder.Together, false, AnimationCurve.EaseInOut(0f, 0f, 1f, 1f), BlinkChangeKind.PupilRipple);
+        // 경련 소리 설정 세 값 추가
+        [Tooltip("경련 중 눈꺼풀이 한 번에 이만큼 이상 움직인 걸음에만 튀는 소리를 낸다 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _doorTwitchSoundMinJump = 0.2f;
+        [Tooltip("눈꺼풀이 한 번에 이만큼 이상 움직이면 튀는 소리를 가장 크게 내고, 덜 움직이면 움직인 비율만큼 작게 낸다 (0~1)")]
+        [SerializeField, Range(0.01f, 1f)] private float _doorTwitchSoundFullJump = 0.32f;
+        [Tooltip("경련 끝에 눈을 감는 소리가 시작해서 가장 커질 때까지의 초. 가장 큰 순간이 눈이 다 감기는 순간에 오도록 그만큼 먼저 낸다")]
+        [SerializeField, Min(0f)] private float _doorSqueezeSoundPeakSeconds = 0.052f;
 
         [Header("문 쪽으로 다가가기")]
         [Tooltip("문 쪽으로 다가가고 경련 때 떠는, 미로와 눈을 그리는 카메라")]
@@ -59,6 +66,8 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _abyssPullStretch = 0.8f;
 
         private float _doorConvulseT = -1f;
+        // 경련 끝에 눈을 감기 시작한 뒤 지난 초 추가. 감는 소리를 낼 때까지만 센다
+        private float _doorSqueezeSoundT = -1f;
         private int _doorTwitchStep;
         private Vector3 _doorShakeHome;
         private bool _doorBarkPending;
@@ -118,6 +127,8 @@ namespace EyeMaze
         {
             // 문을 연 뒤의 경련을 진행하고, 끝나면 미로를 바꾸는 깜빡임으로 넘김
             if (_doorConvulseT >= 0f) TickConvulse(dt);
+            // 경련 끝에 눈을 감는 소리를 다 감기는 순간에 맞춰 내도록 추가
+            if (_doorSqueezeSoundT >= 0f) TickSqueezeSound(dt);
             // 문 쪽으로 다가가기와 먼지 기다리기, 원래대로 돌아오기를 진행
             if (_doorRevealT >= 0f || _doorZoomOutT >= 0f) TickZoom(dt);
             // 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 진행
@@ -186,8 +197,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌리고, 클리어 뒤의 느린 심장 소리를 끈다.
-        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 카메라의 자리와 크기, 시선의 크기와 늘이기, 느린 심장 소리를 바꾼다.
+        /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌리고, 경련 소리와 클리어 뒤의 느린 심장 소리를 끈다.
+        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 카메라의 자리와 크기, 시선의 크기와 늘이기, 경련 소리와 느린 심장 소리를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -200,6 +211,10 @@ namespace EyeMaze
             _doorDustGate = null;
             _doorChangeAfterZoom = false;
             _doorConvulseT = -1f;
+            // 처음부터 다시 할 때 아직 내지 않은 감는 소리를 내지 않고, 이미 난 경련 소리도 끄도록 추가
+            _doorSqueezeSoundT = -1f;
+            GameSound.Stop(SoundCue.EyeTwitch);
+            GameSound.Stop(SoundCue.EyeSqueeze);
             _doorBarkPending = false;
             _blink.ClearCloseFrom();
             _abyssPullT = -1f;
@@ -335,7 +350,11 @@ namespace EyeMaze
             {
                 // 미로 생성의 무작위 순서에 끼어들지 않게 장면 전용 난수를 쓴다.
                 _doorTwitchStep = twitch;
+                float lastLid = _blink.Amount;
                 _blink.Amount = _doorTwitchLid * (float)_doorRandom.NextDouble();
+                // 눈꺼풀이 크게 튄 걸음에만, 튄 크기에 맞춘 세기로 튀는 소리를 내도록 추가
+                float jump = Mathf.Abs(_blink.Amount - lastLid);
+                if (jump >= _doorTwitchSoundMinJump) GameSound.Play(SoundCue.EyeTwitch, Mathf.Min(1f, jump / _doorTwitchSoundFullJump));
                 float angle = (float)_doorRandom.NextDouble() * Mathf.PI * 2f;
                 Vector2 shake = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (_doorShakePixels * (float)_doorRandom.NextDouble());
                 // 화면이 한쪽으로 밀려 보이도록 카메라는 반대로 옮긴다.
@@ -347,6 +366,22 @@ namespace EyeMaze
             _doorZoomCamera.transform.position = _doorShakeHome;
             // 경련이 끝난 눈을 지금 눈꺼풀 높이에서 꾹 감아, 감긴 순간 벽을 새로 만든다.
             _blink.BeginFromCurrentLid(_doorChangePreset);
+            // 감는 소리를 낼 때를 재기 시작하도록 추가
+            _doorSqueezeSoundT = 0f;
+        }
+
+        // 경련 끝에 감는 소리를 내는 메서드 추가
+        /// <summary>
+        /// 경련이 끝나 눈을 감기 시작한 뒤 지난 시간을 세어, 감는 소리의 가장 큰 순간이 눈이 다 감기는 순간에 오도록 소리를 낸다.
+        /// dt, _doorChangePreset의 감기 시간, _doorSqueezeSoundPeakSeconds를 사용하며, _doorSqueezeSoundT를 바꾼다.
+        /// </summary>
+        private void TickSqueezeSound(float dt)
+        {
+            // 디렉터가 같은 프레임에 깜빡임을 dt만큼 진행하므로 먼저 더해 깜빡임 경과 시간과 맞춘다.
+            _doorSqueezeSoundT += dt;
+            if (_doorSqueezeSoundT < _doorChangePreset.CloseSeconds - _doorSqueezeSoundPeakSeconds) return;
+            _doorSqueezeSoundT = -1f;
+            GameSound.Play(SoundCue.EyeSqueeze);
         }
 
         /// <summary>

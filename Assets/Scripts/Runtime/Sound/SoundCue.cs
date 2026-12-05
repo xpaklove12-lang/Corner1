@@ -75,5 +75,10 @@ namespace EyeMaze
         RecordReturn,
         /// <summary>상담 기록을 다 쓴 뒤 눌러 저장한다</summary>
         RecordSave,
+        // 문을 연 뒤 눈 경련 소리 둘 추가. 설정 애셋에 저장된 번호가 밀리지 않게 맨 뒤에 둔다.
+        /// <summary>문을 연 뒤 경련하는 눈꺼풀이 크게 튄다</summary>
+        EyeTwitch,
+        /// <summary>경련이 끝난 눈을 꾹 감는다</summary>
+        EyeSqueeze,
     }
 }
