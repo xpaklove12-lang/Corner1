@@ -114,10 +114,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 손님의 층 문 플래그와 홍채 무늬, 마지막 층 구조 씨앗을 미로에 알리고, generate가 켜져 있으면 그 손님의 시드로 미로를 새로 만든다.
+        /// 문 플래그가 하나도 없는 손님은 미로에 들어가지 않는 대화만 하는 상담으로 보고 미로를 건드리지 않는다.
         /// c(손님)와 generate를 사용하며, 미로의 문 플래그 목록과 벽을 바꾼다.
         /// </summary>
         public void RebuildMaze(ClientCase c, bool generate)
         {
+            if (c.GateFlags.Length == 0) return;
             Maze.SetGateFlags(c.GateFlags);
             // 손님의 홍채 무늬 장과, 그 장을 나눠 막을 단계 수(파편 수)를 미로에 알린다.
             Maze.SetPatternSheets(c.IrisPattern);
