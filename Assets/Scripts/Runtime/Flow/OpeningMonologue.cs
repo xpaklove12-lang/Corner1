@@ -78,6 +78,8 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.isPlaying) return;
+            // 편집용으로 프리팹에 둔 글이 첫 줄이 뜨기 전 잠깐 보이지 않게 바로 비운다.
+            if (_text != null) _text.text = "";
             _current = this;
             SyncLines();
             UseDialogueLines();
@@ -90,10 +92,8 @@ namespace EyeMaze
             if (!Application.isPlaying)
             {
                 SyncLines();
-                // 에디트 모드에서는 평소엔 숨기고, 미리보기를 켜면 첫 줄을 보여준다.
-                SetGroup(_previewInEditor ? 1f : 0f, false);
+                // 에디트 모드에서는 저장된 투명도를 그대로 두고, 미리보기를 켜면 첫 줄을 보여준다.
                 if (_previewInEditor && _text != null && _lines != null && _lines.Count > 0 && _text.text != _lines[0]) _text.text = _lines[0];
-                if (_nextMark != null && _nextMark.enabled != _previewInEditor) _nextMark.enabled = _previewInEditor;
                 return;
             }
             if (!_playing) return;

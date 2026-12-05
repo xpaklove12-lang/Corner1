@@ -96,7 +96,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 610301909374986740}
   m_Enabled: 1
-  m_Alpha: 0
+  m_Alpha: 1
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
@@ -724,4 +724,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
-  m_Text: 
+  m_Text: "\uC5EC\uAE30\uC5D0 \uBB38 \uC9C8\uBB38\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4"

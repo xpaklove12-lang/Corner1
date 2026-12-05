@@ -38,6 +38,7 @@ namespace EyeMaze
         [NonSerialized] private float _lockedWidthScale = 1f;
         // 연출 중 문 색에 곱할 투명도 추가
         [NonSerialized] private float _visualAlpha = 1f;
+        [NonSerialized] private float _pulseAlpha = 1f;
         // 먼지가 흩어진 시간(음수면 흩어지는 중이 아님), 이번에 먼지를 이미 날렸는지, 먼지 파티클
         [NonSerialized] private float _dustT = -1f;
         [NonSerialized] private bool _dustEmitted;
@@ -49,6 +50,11 @@ namespace EyeMaze
         public int Sector => _sector;
         /// <summary>이 문을 여는 플래그. 비면 닫힌 채로 남는 문이다.</summary>
         public string RequiredFlag => _requiredFlag;
+        public Color LockedColor => _lockedColor;
+        /// <summary>목표 문을 알릴 때 잠긴 문 색에 곱하는 투명도. 평소에는 1이다.</summary>
+        public float PulseAlpha { get => _pulseAlpha; set => _pulseAlpha = value; }
+        /// <summary>여는 순서. 0은 동공 문이다</summary>
+        public int Order => _order;
         // 흩어진 먼지 알갱이가 아직 화면에 남아 있는지 알려 주는 속성 추가
         public bool HasDustLeft => _dust != null && _dust.particleCount > 0;
 
@@ -164,7 +170,7 @@ namespace EyeMaze
             // 열쇠로 열어 먼지로 사라진 문은 선을 투명하게 그려 벽을 다시 만들 때의 잔상에도 남지 않게 한다.
             bool dissolved = _maze.IsGateDissolved(_ring);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
-            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), _visualAlpha);
+            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), HashCode.Combine(_visualAlpha, _pulseAlpha));
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -174,7 +180,7 @@ namespace EyeMaze
             _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f * _lockedWidthScale);
             Color c = open ? _openColor : _lockedColor;
             // 문 색에 표시 투명도를 곱함
-            c.a *= Mathf.Lerp(0.5f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * _visualAlpha * (dissolved ? 0f : 1f);
+            c.a *= Mathf.Lerp(0.5f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * _visualAlpha * (dissolved ? 0f : 1f) * (open ? 1f : _pulseAlpha);
             Shapes.SetColor(_line, c);
             _line.sortingOrder = 6;
         }

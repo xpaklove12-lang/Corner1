@@ -9,7 +9,7 @@
 | 한 클래스가 대화 진행, 단서와 조합, 문 질문과 결론, 엔딩, 파편 줍기, 말풍선, 리셋을 다 맡는다. public 멤버가 127개다 | `EyeMazeDirector`(2839줄) | 단일 책임 |
 | 다른 클래스가 디렉터 상태를 직접 바꾼다. `Message`를 5개 클래스가, `AcceptInput`을 `GameFlow`가 10곳에서 쓴다 | `ClueActionMenu`, `ClueCombiner`, `MazeBoomField`, `EyeMazeMovement`, `GameFlow` | 캡슐화 |
 | 디렉터에서 떼어 낸 컴포넌트가 다시 디렉터 메서드를 부른다. 서로가 서로를 안다 | `EyeMazeMovement`, `EyeMazeBlink`, `EyeMazeDoorFx` | 의존 방향 |
-| "열려 있으면 입력 막기"가 창마다 static으로 따로 있고, 디렉터가 그 창 클래스를 하나하나 안다 | `DialogueLog`, `FragmentRecapUI`, `SituationPopupUI`, `MonitorUI`, `CallHologram` | 중복, 의존 역전 |
+| "열려 있으면 입력 막기"가 창마다 static으로 따로 있고, 디렉터가 그 창 클래스를 하나하나 안다 | `DialogueLog`, `SituationPopupUI`, `MonitorUI`, `CallHologram` | 중복, 의존 역전 |
 | UI가 디렉터 하나에 매달려 필요한 값을 다 꺼내 쓴다 | `ClueActionMenu`(14개), `GameFlow`(22개), `GateClueOrbit`(13개) | 인터페이스 분리 |
 | `GameFlow`가 매 프레임 디렉터의 표시 옵션 넷을 다시 켠다 | `GameFlow.Update` | 캡슐화 |
 | 필드가 없어졌는데 `FieldNPC`가 손님 정보와 걷기·앉기 동작을 함께 든다. 걷기·앉기는 부르는 곳이 없다 | `FieldNPC`, `FieldInteractable` | 단일 책임, 죽은 코드 |

@@ -1322,6 +1322,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1653635356}
     m_Modifications:
+    - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
+      propertyPath: _director
+      value: 
+      objectReference: {fileID: 534245099}
     - target: {fileID: 517225776331286302, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Name
       value: "\uBBF8\uB85C UI (Canvas)"

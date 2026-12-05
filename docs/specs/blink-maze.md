@@ -1,6 +1,6 @@
 # 눈 깜빡임과 미로 변화
 
-접두어 `BLINK` · 다음 번호 `BLINK-11`
+접두어 `BLINK` · 다음 번호 `BLINK-12`
 
 들여다보는 동안 눈이 주기적으로 깜빡이고 그때마다 미로가 바뀌어, 같은 길을 외워 가지 못하게 한다. 플레이어는 눈을 뜨는 동안 미로가 바뀌는 모습을 직접 본다.
 
@@ -80,6 +80,12 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 
 - 연출 동안 움직일 수 없고, 깜빡임 시간도 멈춘다.
 
+### 문을 푼 뒤 보통 벽 (BLINK-11)
+
+문을 풀어 상처 무늬가 드러나면 보통 벽은 미로 바탕색 쪽으로 어두워진다. 벽이 만나는 곳이 겹쳐 밝아 보이지 않는다.
+
+- 섞는 바탕색은 미로의 Inspector에서 고친다. 대화 중 벽이 흐려지는 것은 여전히 투명도다.
+
 ---
 
 ## 자세히
@@ -130,6 +136,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 | BLINK-06 | `EyeMazeBlink.ApplyVisual`, `BlinkTurnPreset` |
 | BLINK-07 | `MazeWallChangeEffect`, `EyeMazeBlink.CommitWallChange` |
 | BLINK-08 | `EyeMazeBlink.TickRespawnEffect` |
+| BLINK-11 | `MazeWall`, `IrisMaze.WallDimColor` |
 
 ### 메모
 

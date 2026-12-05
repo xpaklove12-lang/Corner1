@@ -90,7 +90,7 @@ namespace EyeMaze
                 return;
             }
             // 회상 방을 없애며 회상 재생 중 조건을 지움
-            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Recap)) return;
+            if (ModalInput.Blocks(Modal.DialogueLog)) return;
             _shownKey = key;
             _shownText = text;
             if (text.Length > 0) Open(text);

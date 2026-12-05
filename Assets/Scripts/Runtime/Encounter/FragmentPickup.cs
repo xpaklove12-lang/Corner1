@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 using UnityEngine;
 
@@ -193,18 +192,6 @@ namespace EyeMaze
                 Debug.Log($"[파편] '{f.Title}' 나타남 (고리 {f.Ring}, 칸 {f.WorldSector}, 켜짐 {f.gameObject.activeInHierarchy})", f);
                 if (f.Ring == Cursor.Ring && f.WorldSector == Cursor.Sector) _pickupWait.Add(f);
             }
-        }
-
-        /// <summary>
-        /// 지금 케이스에서 모은 파편 목록을 글로 만든다.
-        /// 활성화된 파편들을 사용하며, 화면에 보일 요약 글을 반환한다.
-        /// </summary>
-        public string CollectedSummary()
-        {
-            MemoryFragment[] all = All;
-            string[] got = all.Where(f => f.Collected).Select(f => "· " + f.Title).ToArray();
-            return Strings.Get("ui.fragments", ("got", got.Length), ("all", all.Length)) + "\n"
-                + (got.Length > 0 ? string.Join("\n", got) : Strings.Get("ui.fragments_none"));
         }
 
         /// <summary>

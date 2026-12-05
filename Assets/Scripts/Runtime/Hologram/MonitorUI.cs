@@ -342,7 +342,7 @@ namespace EyeMaze
         private void TryOpen()
         {
             if (IsOpen || _selected == null || !_flow.HologramCanOpen || _flow.DialogueBoxShown) return;
-            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Recap | Modal.Situation)) return;
+            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation)) return;
             ModalInput.Open(Modal.Hologram);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;

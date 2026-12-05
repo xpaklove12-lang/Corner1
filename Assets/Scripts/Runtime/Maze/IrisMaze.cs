@@ -53,6 +53,8 @@ namespace EyeMaze
         [SerializeField] private float _hiddenWallFlashSeconds = 1.2f;
         [Tooltip("상처가 다 드러났을 때 보통 벽의 밝기. 낮을수록 상처 무늬가 또렷하게 떠오른다")]
         [SerializeField, Range(0f, 1f)] private float _revealedNormalWallAlpha = 0.35f;
+        [Tooltip("보통 벽이 어두워질 때 섞는 바탕색. 투명도 대신 이 색으로 섞어 벽이 만나는 곳이 겹쳐 밝아지지 않게 한다. 미로 바탕색에 맞춘다")]
+        [SerializeField] private Color _wallDimColor = new Color(0.13f, 0.13f, 0.145f, 1f);
         [Tooltip("파편을 읽어 새 상처가 생길 때, 금 하나가 끝까지 번지는 시간(초)")]
         [SerializeField] private float _scarCarveSeconds = 0.5f;
         [Tooltip("새 상처가 동공 쪽부터 가장 바깥까지 번져 나가는 데 걸리는 시간(초)")]
@@ -118,6 +120,8 @@ namespace EyeMaze
         public float HiddenWallAlpha { get => _hiddenWallAlpha; set => _hiddenWallAlpha = Mathf.Clamp01(value); }
         /// <summary>보통 벽에 곱하는 밝기. 무늬가 있으면 숨은 벽이 드러나는 만큼 어두워져 무늬가 떠오른다.</summary>
         public float NormalWallAlpha => _hasPattern ? Mathf.Lerp(1f, _revealedNormalWallAlpha, _hiddenWallAlpha) : 1f;
+        /// <summary>보통 벽이 어두워질 때 섞는 바탕색</summary>
+        public Color WallDimColor => _wallDimColor;
         // 연출 오브젝트가 같은 선 재질을 쓰도록 공개
         public Material LineMaterial => _lineMaterial;
         /// <summary>열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)</summary>

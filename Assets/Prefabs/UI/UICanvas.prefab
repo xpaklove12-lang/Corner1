@@ -1183,6 +1183,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 6675605924488841208}
     m_Modifications:
     - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
       propertyPath: m_Name
       value: "\uC0C1\uD669 \uCC3D"
       objectReference: {fileID: 0}
