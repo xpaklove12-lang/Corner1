@@ -449,7 +449,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uB3C4\uC7A5 \uCC0D\uD78C \uC0AC\uACE0 \uAE30\uB85D"
+  _title: "\uB204\uAD70\uAC00\uC640\uC758 \uB300\uD654"
   _text: scene.memoryfragment.text.2
   _ring: 2
   _sector: 8
