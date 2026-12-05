@@ -18113,6 +18113,23 @@ MonoBehaviour:
   _linesEasePower: 2
   _endHoldSeconds: 0.4
   _fadeSeconds: 0.2
+  _entry: 1
+  _rareEntry: 2
+  _rareChance: 0.15
+  _floatOrbCenter: {x: 760, y: 680}
+  _floatAmplitude: 15
+  _floatFrequency: 1.6
+  _floatSeconds: 0.35
+  _pullSeconds: 0.5
+  _pullPower: 1.5
+  _frontStartCenter: {x: 760, y: 520}
+  _frontStartDiameter: 380
+  _frontHoldSeconds: 0.25
+  _frontSeconds: 0.7
+  _frontPower: 1.25
+  _frontSnapDepth: 0.04
+  _snapDepth: 0.08
+  _snapSeconds: 0.12
 --- !u!223 &4665193538065213351
 Canvas:
   m_ObjectHideFlags: 0
