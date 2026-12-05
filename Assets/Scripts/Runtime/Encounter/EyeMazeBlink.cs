@@ -59,6 +59,14 @@ namespace EyeMaze
         // 파편을 읽은 뒤의 벽 변화 연출 경과 시간(음수면 재생 중 아님)
         private float _respawnEffectT = -1f;
 
+        [Header("깊이 미로 회전")]
+        [Tooltip("깊이 미로가 깜빡임 뒤 한 덩어리로 돌 때 목표를 지나치는 정도. 이번 회전량에 대한 비율 (0이면 지나치지 않음). 가속했다가 감속하며 이만큼 지나친 자리에서 멈춘 뒤 제자리에 맞물린다")]
+        [SerializeField, Range(0f, 0.5f)] private float _lockOvershoot = 0.2f;
+        [Tooltip("목표를 지나친 뒤 제자리로 돌아오는 데 쓰는 회전 시간의 몫 (0.05~0.5)")]
+        [SerializeField, Range(0.05f, 0.5f)] private float _lockSettleShare = 0.22f;
+        [Tooltip("목표를 지나칠 때까지 가속했다가 감속하는 정도. 1이면 고른 속도로 돌고, 클수록 출발과 멈춤은 느리고 가운데는 빠르다")]
+        [SerializeField, Range(1f, 4f)] private float _turnEasePower = 2f;
+
         /// <summary>눈꺼풀이 닫힌 정도 (0~1). 문을 연 뒤의 경련도 이 값을 바꾼다.</summary>
         public float Amount { get => _blinkAmount; set => _blinkAmount = value; }
         /// <summary>눈을 감았다 뜨는 중인지</summary>
@@ -72,6 +80,8 @@ namespace EyeMaze
 
         private IrisMaze Maze => _context.Maze;
         private GazeCursor Cursor => _context.Cursor;
+        // 깊이 미로는 층을 넘나드는 미로 하나라 보이는 깊이 전체가 한 덩어리로 돈다
+        private bool TurnsAsOne => Maze != null && Maze.DepthMode;
 
         /// <summary>
         /// 이 컴포넌트가 읽을 만남 상태를 정한다. 디렉터가 켜질 때 부른다.
@@ -266,7 +276,8 @@ namespace EyeMaze
             float close = Mathf.Max(0.01f, preset.CloseSeconds);
             float open = Mathf.Max(0.01f, preset.OpenSeconds);
             float turn = Mathf.Max(0.01f, preset.TurnSeconds);
-            float delay = preset.LayerOrder == BlinkLayerOrder.Together ? 0f : Mathf.Max(0f, preset.LayerDelaySeconds);
+            // 깊이 미로는 층 사이 시간차 없이 한 덩어리로 돈다
+            float delay = preset.LayerOrder == BlinkLayerOrder.Together || TurnsAsOne ? 0f : Mathf.Max(0f, preset.LayerDelaySeconds);
             float openFrom = _blinkOpenFrom;
             // 회전이 아닌 후보는 벽 변화 연출을 재생한다.
             bool changesWalls = preset.ChangeKind != BlinkChangeKind.Rotate;
@@ -348,7 +359,28 @@ namespace EyeMaze
             SetMazeTurn(_blinkTurnFrom + _blinkTurnDelta);
             // 깊이 옵션을 켠 미로에서는 보이는 깊이의 층만 차례로 돌아 보인다.
             _blinkLayers = Maze != null ? Maze.LayersInDepth : Array.Empty<MazeLayer>();
+            // 동공 둘레 벽과 문도 한 덩어리로 같이 돌도록 그 벽을 가진 층을 더함
+            if (TurnsAsOne) _blinkLayers = WithPupilBoundary(_blinkLayers);
             _blinkTurning = true;
+        }
+
+        /// <summary>
+        /// 지금 깊이의 층 목록에 동공 둘레 벽과 문을 가진 바로 안쪽 층을 더한다. 그 벽은 다음 깊이의 첫 층에 들어 있어, 빠지면 눈이 감긴 순간 혼자 최종 각도로 튄다.
+        /// layers(지금 깊이의 층)와 미로의 층 목록을 사용하며, 안쪽 층을 더한 배열을 반환한다. 안쪽 층이 없으면 layers를 그대로 반환한다.
+        /// </summary>
+        private MazeLayer[] WithPupilBoundary(MazeLayer[] layers)
+        {
+            int last = -1;
+            foreach (MazeLayer layer in layers) last = Mathf.Max(last, layer.Index);
+            foreach (MazeLayer layer in Maze.Layers)
+            {
+                if (layer.Index != last + 1) continue;
+                var result = new MazeLayer[layers.Length + 1];
+                layers.CopyTo(result, 0);
+                result[layers.Length] = layer;
+                return result;
+            }
+            return layers;
         }
 
         /// <summary>
@@ -362,14 +394,37 @@ namespace EyeMaze
             {
                 MazeLayer layer = _blinkLayers[i];
                 float timeRatio = Mathf.Clamp01((elapsed - delay * i) / turn);
-                float progress = _activePreset.Curve.Evaluate(timeRatio);
-                float side = _activePreset.AlternateLayers && layer.Index % 2 == 1 ? -1f : 1f;
+                float progress = TurnsAsOne ? DepthTurnProgress(timeRatio) : _activePreset.Curve.Evaluate(timeRatio);
+                // 깊이 미로는 번갈아 반대쪽에서 돌지 않는다
+                float side = _activePreset.AlternateLayers && !TurnsAsOne && layer.Index % 2 == 1 ? -1f : 1f;
                 float degrees = -_blinkTurnDelta * side * (1f - progress);
                 layer.BlinkVisualDeg = degrees;
                 // 층이 도는 동안 벽과 문이 옅어졌다가 멈추면서 선명해짐
                 layer.SetWallVisualAlpha(1f - _activePreset.WallFadeAmount * Mathf.Sin(timeRatio * Mathf.PI));
                 if (layer.Index == cursorLayer) Cursor.BlinkVisualDeg = degrees;
             }
+        }
+
+        /// <summary>
+        /// 깊이 미로가 한 덩어리로 돌 때 지난 시간 비율 t에 따른 회전 진행도를 계산한다. 가속했다가 감속하며 목표를 지나친 자리에서 멈춘 뒤, 제자리로 돌아와 맞물린다.
+        /// t(0~1), _lockOvershoot, _lockSettleShare, _turnEasePower를 사용하며, 진행도(1이 목표)를 반환한다.
+        /// </summary>
+        private float DepthTurnProgress(float t)
+        {
+            float main = 1f - _lockSettleShare;
+            if (t < main) return (1f + _lockOvershoot) * EaseInOut(t / main, _turnEasePower);
+            float settle = Mathf.SmoothStep(0f, 1f, (t - main) / _lockSettleShare);
+            return 1f + _lockOvershoot * (1f - settle);
+        }
+
+        /// <summary>
+        /// 0~1 구간을 앞 절반은 가속, 뒤 절반은 감속하며 진행한다.
+        /// x(0~1)와 power(1이면 고른 속도, 클수록 가운데가 빠름)를 사용하며, 진행도(0~1)를 반환한다.
+        /// </summary>
+        private static float EaseInOut(float x, float power)
+        {
+            x = Mathf.Clamp01(x);
+            return x < 0.5f ? 0.5f * Mathf.Pow(2f * x, power) : 1f - 0.5f * Mathf.Pow(2f - 2f * x, power);
         }
 
         /// <summary>

@@ -225,6 +225,13 @@ namespace EyeMaze
             go.transform.SetParent(parent, false);
             LineRenderer line = Shapes.Ensure(go, source.sharedMaterial, source.numCapVertices);
             line.widthMultiplier = source.widthMultiplier;
+            // 벽 결이 원본과 같은 길이로 반복되게 반복 방식과 배율을 복사한다.
+            line.textureMode = source.textureMode;
+            line.textureScale = source.textureScale;
+            // 결 띠 문의 선 길이와 흑백 부분 색도 원본과 같게 넘긴다.
+            var block = new MaterialPropertyBlock();
+            source.GetPropertyBlock(block);
+            line.SetPropertyBlock(block);
             line.sortingOrder = source.sortingOrder;
             Shapes.SetColor(line, source.startColor);
             return line;
