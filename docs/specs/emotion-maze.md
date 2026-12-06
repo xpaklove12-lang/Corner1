@@ -1,6 +1,6 @@
 # 감정 상태와 눈 표현
 
-접두어 `EMO` · 다음 번호 `EMO-21`
+접두어 `EMO` · 다음 번호 `EMO-22`
 
 선택지에 따라 내담자의 감정이 바뀌고, 그 감정이 눈 표현으로 드러난다.
 
@@ -61,6 +61,10 @@ flowchart TD
 - 감정으로 미로 벽 자체를 다시 만들지 않는다. 벽 변화는 깜빡임(`BLINK-07`)에만 둔다.
 - 눈 표현 값을 디렉터 한 곳에 두지 않는다. 인물마다 다르다.
 
+### 구성
+
+- `EMO-16` 눈 그림 파일은 `Assets/Arts/EyeMaze/`에 있고, `Eye.prefab`의 흰자 그림·홍채 그림 오브젝트가 이 그림을 보인다.
+
 ### 코드 단서
 
 기능을 고칠 때 먼저 볼 곳이다.
@@ -69,6 +73,6 @@ flowchart TD
 |---|---|
 | EMO-01 | `EyeMazeEmotion.Change`, `ClientEmotion` |
 | EMO-02 | `EyeMazeEmotion.ApplyLook`, `EmotionLook` |
-| EMO-16 | `Eye.prefab`의 흰자 그림·홍채 그림, `Assets/Arts/EyeMaze/`, `EyeVisual._scleraWidth`·`_scleraHeight`·`_lashCount` |
+| EMO-16 | `EyeVisual._scleraWidth`·`_scleraHeight`·`_lashCount` |
 
 </details>

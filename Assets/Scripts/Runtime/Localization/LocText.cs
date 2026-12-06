@@ -60,29 +60,40 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 표에서 key의 현재 언어 글을 찾는다. 현재 언어 글이 비었으면 원문 언어 글을 쓴다.
+        /// 표에서 key의 현재 언어 글을 찾는다. 현재 언어 글이 비었거나 아직 언어를 고르지 않았으면(에디트 모드) 원문 언어 글을 쓴다.
         /// table과 key를 사용하며, 찾으면 글을 text에 쓰고 true를 반환한다.
         /// </summary>
         public static bool TryGet(string table, string key, out string text)
         {
             text = null;
             if (string.IsNullOrEmpty(table) || string.IsNullOrEmpty(key)) return false;
-            LocalizedStringDatabase db = LocalizationSettings.StringDatabase;
-            if (TryEntry(db.GetTable(table), key, out text)) return true;
-            Locale source = LocalizationSettings.ProjectLocale;
-            return source != null && TryEntry(db.GetTable(table, source), key, out text);
+            return TryGet((TableReference)table, (TableEntryReference)key, out text);
         }
 
         /// <summary>
-        /// 문구 표 하나에서 key의 글을 꺼낸다.
-        /// table과 key를 사용하며, 빈 글이 아니면 text에 쓰고 true를 반환한다.
+        /// 표 참조와 항목 참조(이름이나 번호)로 현재 언어 글을 찾는다. 현재 언어 글이 비었거나 아직 언어를 고르지 않았으면 원문 언어 글을 쓴다.
+        /// table과 entry를 사용하며, 찾으면 글을 text에 쓰고 true를 반환한다.
         /// </summary>
-        private static bool TryEntry(StringTable table, string key, out string text)
+        private static bool TryGet(TableReference table, TableEntryReference entry, out string text)
         {
             text = null;
-            StringTableEntry entry = table != null ? table.GetEntry(key) : null;
-            if (entry == null || string.IsNullOrEmpty(entry.Value)) return false;
-            text = entry.GetLocalizedString();
+            LocalizedStringDatabase db = LocalizationSettings.StringDatabase;
+            Locale selected = LocalizationSettings.SelectedLocale;
+            if (selected != null && TryEntry(db.GetTable(table, selected), entry, out text)) return true;
+            Locale source = LocalizationSettings.ProjectLocale;
+            return source != null && TryEntry(db.GetTable(table, source), entry, out text);
+        }
+
+        /// <summary>
+        /// 문구 표 하나에서 항목의 글을 꺼낸다.
+        /// table과 entry를 사용하며, 빈 글이 아니면 text에 쓰고 true를 반환한다.
+        /// </summary>
+        private static bool TryEntry(StringTable table, TableEntryReference entry, out string text)
+        {
+            text = null;
+            StringTableEntry e = table != null ? table.GetEntryFromReference(entry) : null;
+            if (e == null || string.IsNullOrEmpty(e.Value)) return false;
+            text = e.GetLocalizedString();
             return true;
         }
 
@@ -109,13 +120,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 고정 문구 칸의 현재 언어 글을 가져와 {이름} 칸을 vars로 채운다.
-        /// text와 vars를 사용하며, 완성된 글 또는 (칸이 비었으면) 빈 문자열을 반환한다.
+        /// text와 vars를 사용하며, 완성된 글 또는 (칸이 비었거나 표에 글이 없으면) 빈 문자열을 반환한다.
         /// </summary>
-        public static string Get(LocalizedString text, params (string name, object value)[] vars)
-        {
-            if (text == null || text.IsEmpty) return "";
-            return Fill(text.GetLocalizedString(), vars);
-        }
+        public static string Get(LocalizedString text, params (string name, object value)[] vars) => Fill(GetOr(text, ""), vars);
 
         /// <summary>
         /// 고정 문구 칸이 가리키는 글을 가져오고, 칸이 비었거나 표에 글이 없으면 fallback을 쓴다.
@@ -124,19 +131,7 @@ namespace EyeMaze
         public static string GetOr(LocalizedString text, string fallback)
         {
             if (text == null || text.IsEmpty) return fallback ?? "";
-            return TryGet(text.TableReference.TableCollectionName, KeyOf(text), out string s) ? s : fallback ?? "";
-        }
-
-        /// <summary>
-        /// 고정 문구 칸이 가리키는 key 이름을 꺼낸다. key 대신 번호로 연결돼 있으면 표에서 이름을 찾는다.
-        /// text를 사용하며, key 이름 또는 빈 문자열을 반환한다.
-        /// </summary>
-        private static string KeyOf(LocalizedString text)
-        {
-            TableEntryReference entry = text.TableEntryReference;
-            if (entry.ReferenceType == TableEntryReference.Type.Name) return entry.Key;
-            StringTable table = LocalizationSettings.StringDatabase.GetTable(text.TableReference);
-            return table != null ? entry.ResolveKeyName(table.SharedData) ?? "" : "";
+            return TryGet(text.TableReference, text.TableEntryReference, out string s) ? s : fallback ?? "";
         }
 
         /// <summary>

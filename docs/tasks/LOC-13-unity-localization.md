@@ -119,6 +119,9 @@ Play 확인 뒤 `[완료]`로 바꾸고 `done/`으로 옮긴다. 지금까지 �
 - 코드가 부르는 UI key 60개가 모두 표에 있다.
 - 씬 4개와 프리팹 저장 diff에서 지워진 값은 옮긴 옛 문구 칸과 옛 라벨 컴포넌트뿐이다(FacilityEnd는 같은 덮어쓰기의 순서만 바뀜, CombineScreen은 코드에 없는 `_cluePanel` 칸이 빠짐).
 
+- dev(c77b830)를 합쳤다. 씬 3개와 `ConsultMonitor` 프리팹은 텍스트 3-way 병합으로 양쪽을 합쳤고(빠진 스크립트 없음, 문구 칸 연결 확인), dev에서 바뀐 `Facility_Call.csv`, `Facility_Maze.csv`는 dev 글을 다시 표로 옮겼다.
+- 에디트 모드처럼 언어를 아직 고르지 않았을 때도 문구 칸이 한국어를 쓰게 `LocText`가 원문 언어로 넘어간다.
+
 확인하지 못한 것:
 - Play 확인(확인 방법 전부).
 - 빌드. Addressables 빌드가 필요하고, Addressables가 "OnlyHash" 묶음 이름 경고를 낸다.

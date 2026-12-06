@@ -72,6 +72,9 @@ namespace EyeMaze
 
         public static bool IsPlaying => _current != null && _current._playing;
 
+        /// <summary>마지막 줄을 넘겨 검은 화면이 걷히는 중인지.</summary>
+        public static bool IsFinishing => IsPlaying && _current._finishing;
+
         /// <summary>줄 사이 공백이나 암전 해제 중이 아니라 넘기기 입력을 받을 수 있는 상태인지.</summary>
         public bool CanAdvance => _playing && !_finishing && _gap <= 0f;
 

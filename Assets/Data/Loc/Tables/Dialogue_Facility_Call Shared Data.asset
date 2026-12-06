@@ -15,279 +15,271 @@ MonoBehaviour:
   m_TableCollectionName: Dialogue_Facility_Call
   m_TableCollectionNameGuidString: ef6d4f61e8f294043ae6855d4c238765
   m_Entries:
-  - m_Id: 420839424
+  - m_Id: 114983188135936
     m_Key: '@wake.1'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782464
+  - m_Id: 114983288799232
     m_Key: '@wake.2'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782465
+  - m_Id: 114983292993536
     m_Key: '@wake.3'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782466
+  - m_Id: 114983292993537
     m_Key: '@wake.4'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782467
+  - m_Id: 114983292993538
     m_Key: '@wake.5'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782468
+  - m_Id: 114983292993539
     m_Key: '@wake.6'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782469
+  - m_Id: 114983292993540
     m_Key: '@wake.7'
     m_Metadata:
       m_Items: []
-  - m_Id: 462782470
+  - m_Id: 114983292993541
     m_Key: '@wake.8'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976768
+  - m_Id: 114983292993542
     m_Key: '@wake.9'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976769
+  - m_Id: 114983292993543
     m_Key: '@wake.10'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976770
+  - m_Id: 114983292993544
     m_Key: '@wake.11'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976771
+  - m_Id: 114983292993545
     m_Key: '@greet.1'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976772
+  - m_Id: 114983292993546
     m_Key: '@greet.2'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976773
+  - m_Id: 114983292993547
     m_Key: '@greet.3'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976774
+  - m_Id: 114983292993548
     m_Key: '@greet.4'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976775
+  - m_Id: 114983292993549
     m_Key: '@greet.5'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976776
+  - m_Id: 114983292993550
     m_Key: '@greet.6'
     m_Metadata:
       m_Items: []
-  - m_Id: 466976777
+  - m_Id: 114983292993551
     m_Key: greet_check
     m_Metadata:
       m_Items: []
-  - m_Id: 466976778
+  - m_Id: 114983292993552
     m_Key: greet_check.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976779
+  - m_Id: 114983292993553
     m_Key: greet_check.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976780
+  - m_Id: 114983292993554
     m_Key: greet_check.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976781
+  - m_Id: 114983292993555
     m_Key: greet_check.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976782
+  - m_Id: 114983292993556
     m_Key: special
     m_Metadata:
       m_Items: []
-  - m_Id: 466976783
+  - m_Id: 114983292993557
     m_Key: special.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976784
+  - m_Id: 114983292993558
     m_Key: special.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976785
+  - m_Id: 114983292993559
     m_Key: special.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976786
+  - m_Id: 114983292993560
     m_Key: special.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976787
+  - m_Id: 114983292993561
     m_Key: special.c1.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 466976788
+  - m_Id: 114983292993562
     m_Key: arm
     m_Metadata:
       m_Items: []
-  - m_Id: 466976789
+  - m_Id: 114983292993563
     m_Key: arm.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976790
+  - m_Id: 114983292993564
     m_Key: arm.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976791
+  - m_Id: 114983292993565
     m_Key: arm.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976792
+  - m_Id: 114983292993566
     m_Key: arm.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976793
+  - m_Id: 114983292993567
     m_Key: arm.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976794
+  - m_Id: 114983292993568
     m_Key: arm.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976795
+  - m_Id: 114983292993569
     m_Key: arm.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976796
+  - m_Id: 114983292993570
     m_Key: arm.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976797
+  - m_Id: 114983292993571
     m_Key: others
     m_Metadata:
       m_Items: []
-  - m_Id: 466976798
+  - m_Id: 114983292993572
     m_Key: others.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976799
+  - m_Id: 114983292993573
     m_Key: others.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976800
+  - m_Id: 114983292993574
     m_Key: others.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976801
+  - m_Id: 114983292993575
     m_Key: others.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976802
+  - m_Id: 114983292993576
     m_Key: others.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976803
+  - m_Id: 114983292993577
     m_Key: others.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976804
+  - m_Id: 114983292993578
     m_Key: lie
     m_Metadata:
       m_Items: []
-  - m_Id: 466976805
+  - m_Id: 114983292993579
     m_Key: lie.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976806
+  - m_Id: 114983292993580
     m_Key: lie.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976807
+  - m_Id: 114983292993581
     m_Key: lie.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976808
+  - m_Id: 114983292993582
     m_Key: lie.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976809
+  - m_Id: 114983292993583
     m_Key: lie.c1.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 466976810
+  - m_Id: 114983292993584
     m_Key: lie.c1.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 466976811
+  - m_Id: 114983292993585
     m_Key: lie.c1.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 466976812
+  - m_Id: 114983292993586
     m_Key: lie.c1.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 466976813
+  - m_Id: 114983292993587
     m_Key: lie.c1.r8
     m_Metadata:
       m_Items: []
-  - m_Id: 466976814
+  - m_Id: 114983292993588
     m_Key: lie.c1.r9
     m_Metadata:
       m_Items: []
-  - m_Id: 466976815
+  - m_Id: 114983292993589
     m_Key: lie.c1.r10
     m_Metadata:
       m_Items: []
-  - m_Id: 466976816
-    m_Key: lie.c1.r11
-    m_Metadata:
-      m_Items: []
-  - m_Id: 466976817
-    m_Key: lie.c1.r12
-    m_Metadata:
-      m_Items: []
-  - m_Id: 466976818
+  - m_Id: 114983292993590
     m_Key: lie.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976819
+  - m_Id: 114983292993591
     m_Key: lie.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 466976820
+  - m_Id: 114983292993592
     m_Key: lie.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 466976821
+  - m_Id: 114983292993593
     m_Key: lie.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 466976822
+  - m_Id: 114983292993594
     m_Key: lie.c2.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 466976823
+  - m_Id: 114983292993595
     m_Key: lie.c2.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 466976824
+  - m_Id: 114983292993596
     m_Key: lie.c2.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 466976825
+  - m_Id: 114983292993597
     m_Key: lie.c2.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 466976826
+  - m_Id: 114983292993598
     m_Key: lie.c2.r8
     m_Metadata:
       m_Items: []
-  - m_Id: 466976827
+  - m_Id: 114983292993599
     m_Key: lie.c2.r9
     m_Metadata:
       m_Items: []
-  - m_Id: 466976828
+  - m_Id: 114983292993600
     m_Key: lie.c2.r10
     m_Metadata:
       m_Items: []

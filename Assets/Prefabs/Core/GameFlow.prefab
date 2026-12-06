@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1652038862619061135}
   - component: {fileID: 4754360023671880990}
   - component: {fileID: 437160471038859455}
+  - component: {fileID: 8542700568465064325}
   m_Layer: 0
   m_Name: GameFlow
   m_TagString: Untagged
@@ -54,14 +55,18 @@ MonoBehaviour:
   _startEncounterNpc: {fileID: 0}
   _arrivesAfterMonologue: {fileID: 0}
   _arriveDelaySeconds: 0.8
+  _doorSoundLeadSeconds: 0.56
+  _arrivalDoor: {fileID: 0}
+  _arrivalDoorState: OpenDoor
+  _arrivalDoorEnterAt: 1
+  _doorClosesOnLeave: 0
+  _doorOpenHoldAt: 0.6
   _mazeHandoffNpc: {fileID: 0}
   _nextSceneEnding: truth
   _guestLeavesAfterEnding: 0
   _hologram: {fileID: 0}
   _state: 0
   _currentNpc: {fileID: 0}
-  _fieldText: 
-  _showingText: 0
   _fieldCamSize: 4.5
   _eyeCamSize: 4.11
   _eyeCamOffset: {x: 0, y: 0.39}
@@ -72,7 +77,6 @@ MonoBehaviour:
   _zoomDuration: 0.7
   _fadeSpeed: 3
   _fade: 0
-  _fieldPortrait: {fileID: 0}
 --- !u!114 &4754360023671880990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,3 +109,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SceneTransition
   _nextScene: FacilityEnd
   _fadeSeconds: 1.5
+--- !u!114 &8542700568465064325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4734874791103860634}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a002d4a9d275734e912bb649eaef4f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DevSceneSkip
+  _key: 95
+  _sceneName: FacilityEnd

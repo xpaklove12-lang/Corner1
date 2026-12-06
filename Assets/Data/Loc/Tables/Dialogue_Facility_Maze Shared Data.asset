@@ -15,480 +15,480 @@ MonoBehaviour:
   m_TableCollectionName: Dialogue_Facility_Maze
   m_TableCollectionNameGuidString: cde4a2404ca9b57409803a7c6e2de917
   m_Entries:
-  - m_Id: 404062208
+  - m_Id: 114982353469440
     m_Key: '@idle.1'
     m_Metadata:
       m_Items: []
-  - m_Id: 446005248
+  - m_Id: 114982412189696
     m_Key: '@intro.1'
     m_Metadata:
       m_Items: []
-  - m_Id: 446005249
+  - m_Id: 114982412189697
     m_Key: '@intro.2'
     m_Metadata:
       m_Items: []
-  - m_Id: 446005250
+  - m_Id: 114982412189698
     m_Key: combine_elsewhere
     m_Metadata:
       m_Items: []
-  - m_Id: 446005251
+  - m_Id: 114982412189699
     m_Key: combine_elsewhere.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005252
+  - m_Id: 114982412189700
     m_Key: combine_elsewhere.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005253
+  - m_Id: 114982412189701
     m_Key: combine_elsewhere.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005254
+  - m_Id: 114982412189702
     m_Key: combine_elsewhere.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005255
+  - m_Id: 114982412189703
     m_Key: combine_elsewhere.c3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005256
+  - m_Id: 114982412189704
     m_Key: combine_elsewhere.c3.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005257
+  - m_Id: 114982412189705
     m_Key: gate1_talk
     m_Metadata:
       m_Items: []
-  - m_Id: 446005258
+  - m_Id: 114982412189706
     m_Key: gate1_talk.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005259
+  - m_Id: 114982412189707
     m_Key: gate1_talk.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005260
+  - m_Id: 114982412189708
     m_Key: gate1_talk.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005261
+  - m_Id: 114982412189709
     m_Key: gate1_talk.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005262
+  - m_Id: 114982412189710
     m_Key: gate1_follow
     m_Metadata:
       m_Items: []
-  - m_Id: 446005263
+  - m_Id: 114982412189711
     m_Key: gate1_follow.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005264
+  - m_Id: 114982412189712
     m_Key: gate1_follow.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005265
+  - m_Id: 114982412189713
     m_Key: gate1_follow.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005266
+  - m_Id: 114982412189714
     m_Key: gate1_follow.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005267
+  - m_Id: 114982412189715
     m_Key: gate1_follow.c1.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 446005268
+  - m_Id: 114982412189716
     m_Key: gate1_follow.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005269
+  - m_Id: 114982412189717
     m_Key: gate1_follow.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005270
+  - m_Id: 114982412189718
     m_Key: gate1_follow.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005271
+  - m_Id: 114982412189719
     m_Key: gate1_follow.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005272
+  - m_Id: 114982412189720
     m_Key: gate1_press
     m_Metadata:
       m_Items: []
-  - m_Id: 446005273
+  - m_Id: 114982412189721
     m_Key: gate1_press.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005274
+  - m_Id: 114982412189722
     m_Key: gate1_press.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005275
+  - m_Id: 114982412189723
     m_Key: gate1_press.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005276
+  - m_Id: 114982412189724
     m_Key: gate1_press.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005277
+  - m_Id: 114982412189725
     m_Key: gate1_press.c1.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 446005278
+  - m_Id: 114982412189726
     m_Key: gate1_press.c1.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 446005279
+  - m_Id: 114982412189727
     m_Key: gate1_press.c1.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 446005280
+  - m_Id: 114982412189728
     m_Key: gate1_press.c1.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 446005281
+  - m_Id: 114982412189729
     m_Key: gate1_press.c1.r8
     m_Metadata:
       m_Items: []
-  - m_Id: 446005282
+  - m_Id: 114982412189730
     m_Key: gate1_press.c1.r9
     m_Metadata:
       m_Items: []
-  - m_Id: 446005283
+  - m_Id: 114982412189731
     m_Key: gate1_press.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005284
+  - m_Id: 114982412189732
     m_Key: gate1_press.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005285
+  - m_Id: 114982412189733
     m_Key: gate1_press.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005286
+  - m_Id: 114982412189734
     m_Key: gate1_press.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005287
+  - m_Id: 114982412189735
     m_Key: gate1_press.c2.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 446005288
+  - m_Id: 114982412189736
     m_Key: gate1_press.c2.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 446005289
+  - m_Id: 114982412189737
     m_Key: gate1_press.c2.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 446005290
+  - m_Id: 114982412189738
     m_Key: gate1_press.c2.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 446005291
+  - m_Id: 114982412189739
     m_Key: gate1_question
     m_Metadata:
       m_Items: []
-  - m_Id: 446005292
+  - m_Id: 114982412189740
     m_Key: combine_sleepers
     m_Metadata:
       m_Items: []
-  - m_Id: 446005293
+  - m_Id: 114982412189741
     m_Key: combine_sleepers.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005294
+  - m_Id: 114982412189742
     m_Key: combine_sleepers.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005295
+  - m_Id: 114982412189743
     m_Key: combine_sleepers.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005296
+  - m_Id: 114982412189744
     m_Key: combine_sleepers.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005297
+  - m_Id: 114982412189745
     m_Key: combine_sleepers.c3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005298
+  - m_Id: 114982412189746
     m_Key: combine_sleepers.c3.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005299
+  - m_Id: 114982412189747
     m_Key: combine_lost_people
     m_Metadata:
       m_Items: []
-  - m_Id: 446005300
+  - m_Id: 114982412189748
     m_Key: combine_lost_people.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005301
+  - m_Id: 114982412189749
     m_Key: combine_lost_people.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005302
+  - m_Id: 114982412189750
     m_Key: combine_lost_people.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005303
+  - m_Id: 114982412189751
     m_Key: combine_lost_people.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005304
+  - m_Id: 114982412189752
     m_Key: combine_lost_people.c3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005305
+  - m_Id: 114982412189753
     m_Key: combine_lost_people.c3.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005306
+  - m_Id: 114982412189754
     m_Key: gate2_talk
     m_Metadata:
       m_Items: []
-  - m_Id: 446005307
+  - m_Id: 114982412189755
     m_Key: gate2_talk.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005308
+  - m_Id: 114982412189756
     m_Key: gate2_talk.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005309
+  - m_Id: 114982412189757
     m_Key: gate2_talk.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005310
+  - m_Id: 114982412189758
     m_Key: gate2_talk.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005311
+  - m_Id: 114982412189759
     m_Key: gate2_follow
     m_Metadata:
       m_Items: []
-  - m_Id: 446005312
+  - m_Id: 114982412189760
     m_Key: gate2_follow.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005313
+  - m_Id: 114982412189761
     m_Key: gate2_follow.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005314
+  - m_Id: 114982412189762
     m_Key: gate2_follow.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005315
+  - m_Id: 114982412189763
     m_Key: gate2_follow.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005316
+  - m_Id: 114982412189764
+    m_Key: gate2_follow.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189765
+    m_Key: gate2_follow.c1.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189766
     m_Key: gate2_follow.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005317
+  - m_Id: 114982412189767
     m_Key: gate2_follow.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005318
+  - m_Id: 114982412189768
     m_Key: gate2_follow.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005319
+  - m_Id: 114982412189769
     m_Key: gate2_follow.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005320
+  - m_Id: 114982412189770
+    m_Key: gate2_follow.c2.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189771
+    m_Key: gate2_follow.c2.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189772
     m_Key: gate2_press
     m_Metadata:
       m_Items: []
-  - m_Id: 446005321
+  - m_Id: 114982412189773
     m_Key: gate2_press.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005322
+  - m_Id: 114982412189774
     m_Key: gate2_press.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 446005323
+  - m_Id: 114982412189775
     m_Key: gate2_press.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005324
+  - m_Id: 114982412189776
     m_Key: gate2_press.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 446005325
+  - m_Id: 114982412189777
     m_Key: gate2_press.c1.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 446005326
+  - m_Id: 114982412189778
     m_Key: gate2_press.c1.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 446005327
+  - m_Id: 114982412189779
     m_Key: gate2_press.c1.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 446005328
+  - m_Id: 114982412189780
     m_Key: gate2_press.c1.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 446005329
-    m_Key: gate2_press.c1.r8
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005330
-    m_Key: gate2_press.c1.r9
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005331
-    m_Key: gate2_press.c1.r10
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005332
-    m_Key: gate2_press.c1.r11
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005333
-    m_Key: gate2_press.c1.r12
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005334
-    m_Key: gate2_press.c1.r13
-    m_Metadata:
-      m_Items: []
-  - m_Id: 446005335
+  - m_Id: 114982412189781
     m_Key: gate2_press.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 446005336
+  - m_Id: 114982412189782
     m_Key: gate2_press.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393856
+  - m_Id: 114982412189783
     m_Key: gate2_press.c2.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 454393857
+  - m_Id: 114982412189784
     m_Key: gate2_press.c2.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 454393858
+  - m_Id: 114982412189785
     m_Key: gate2_press.c2.r4
     m_Metadata:
       m_Items: []
-  - m_Id: 454393859
+  - m_Id: 114982412189786
     m_Key: gate2_press.c2.r5
     m_Metadata:
       m_Items: []
-  - m_Id: 454393860
+  - m_Id: 114982412189787
     m_Key: gate2_press.c2.r6
     m_Metadata:
       m_Items: []
-  - m_Id: 454393861
+  - m_Id: 114982412189788
     m_Key: gate2_press.c2.r7
     m_Metadata:
       m_Items: []
-  - m_Id: 454393862
+  - m_Id: 114982412189789
     m_Key: gate2_press.c2.r8
     m_Metadata:
       m_Items: []
-  - m_Id: 454393863
-    m_Key: gate2_press.c2.r9
+  - m_Id: 114982412189790
+    m_Key: gate2_count
     m_Metadata:
       m_Items: []
-  - m_Id: 454393864
-    m_Key: gate2_press.c2.r10
+  - m_Id: 114982412189791
+    m_Key: gate2_count.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393865
-    m_Key: gate2_press.c2.r11
+  - m_Id: 114982412189792
+    m_Key: gate2_count.c1.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393866
-    m_Key: gate2_press.c2.r12
+  - m_Id: 114982412189793
+    m_Key: gate2_count.c1.r2
     m_Metadata:
       m_Items: []
-  - m_Id: 454393867
-    m_Key: gate2_press.c2.r13
+  - m_Id: 114982412189794
+    m_Key: gate2_count.c1.r3
     m_Metadata:
       m_Items: []
-  - m_Id: 454393868
+  - m_Id: 114982412189795
+    m_Key: gate2_count.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189796
+    m_Key: gate2_count.c1.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189797
+    m_Key: gate2_count.c1.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189798
+    m_Key: gate2_count.c1.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 114982412189799
     m_Key: gate2_question
     m_Metadata:
       m_Items: []
-  - m_Id: 454393869
+  - m_Id: 114982412189800
     m_Key: secret_question
     m_Metadata:
       m_Items: []
-  - m_Id: 454393870
+  - m_Id: 114982412189801
     m_Key: secret_question.c1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393871
+  - m_Id: 114982412189802
     m_Key: secret_question.c2
     m_Metadata:
       m_Items: []
-  - m_Id: 454393872
+  - m_Id: 114982412189803
     m_Key: secret_question.c2.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393873
+  - m_Id: 114982412189804
     m_Key: secret_question.c3
     m_Metadata:
       m_Items: []
-  - m_Id: 454393874
+  - m_Id: 114982412189805
     m_Key: secret_question.c3.r1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393875
+  - m_Id: 114982416384000
     m_Key: '@abyss.1'
     m_Metadata:
       m_Items: []
-  - m_Id: 454393876
+  - m_Id: 114982416384001
     m_Key: '@abyss.2'
     m_Metadata:
       m_Items: []
-  - m_Id: 454393877
+  - m_Id: 114982416384002
     m_Key: ending.truth.1
     m_Metadata:
       m_Items: []
-  - m_Id: 454393878
+  - m_Id: 114982416384003
     m_Key: ending.truth.1.situation
     m_Metadata:
       m_Items: []
-  - m_Id: 454393879
+  - m_Id: 114982416384004
     m_Key: ending.truth.2
     m_Metadata:
       m_Items: []
-  - m_Id: 454393880
+  - m_Id: 114982416384005
     m_Key: ending.truth.3
     m_Metadata:
       m_Items: []
-  - m_Id: 454393881
+  - m_Id: 114982416384006
     m_Key: ending.truth.4
     m_Metadata:
       m_Items: []
-  - m_Id: 454393882
+  - m_Id: 114982416384007
     m_Key: ending.truth.5
-    m_Metadata:
-      m_Items: []
-  - m_Id: 454393883
-    m_Key: ending.truth.6
-    m_Metadata:
-      m_Items: []
-  - m_Id: 454393884
-    m_Key: ending.truth.7
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -332,13 +332,19 @@ namespace EyeMaze
         /// <summary>
         /// 이번 프레임에 모니터 그림을 눌렀는지 확인한다.
         /// 마우스, 흐름의 카메라, _monitorBody의 영역을 사용하며, 눌렀으면 true를 반환한다.
+        /// 원근 카메라에서도 맞도록 눌린 자리의 카메라 광선이 모니터 그림 면과 만나는 점으로 판정한다.
         /// </summary>
         private bool ReadMonitorClick()
         {
             Mouse mouse = Mouse.current;
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return false;
-            Vector2 m = mouse.position.ReadValue();
-            Vector3 p = _flow.Cam.ScreenToWorldPoint(new Vector3(m.x, m.y, 0f));
+            // 창 전체가 아니라 게임을 그리는 16:9 칸 기준으로 눌린 자리를 잰다.
+            Vector2 f = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());
+            Ray ray = _flow.Cam.ViewportPointToRay(new Vector3(f.x, f.y, 0f));
+            Transform body = _monitorBody.transform;
+            Plane plane = new Plane(body.forward, body.position);
+            if (!plane.Raycast(ray, out float distance)) return false;
+            Vector3 p = ray.GetPoint(distance);
             Bounds b = _monitorBody.bounds;
             return p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y;
         }

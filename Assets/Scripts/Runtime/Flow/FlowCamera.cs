@@ -1,5 +1,7 @@
 using UnityEngine;
 
+using UnityEngine.Rendering.Universal;
+
 namespace EyeMaze
 {
     /// <summary>
@@ -14,6 +16,17 @@ namespace EyeMaze
         private float _zoomFromSize;
         // 문이 열리는 연출로 카메라를 눈 화면 자리에서 옮겼는지
         private bool _gateCamMoved;
+        // 책상 화면 원근 카메라를 쓰는 중인지와, 쓰기 전 원래 카메라 설정
+        private bool _deskView;
+        private bool _savedOrthographic;
+        private float _savedSize;
+        private float _savedFov;
+        private float _savedNear;
+        private float _savedFar;
+        private float _savedZ;
+        private CameraClearFlags _savedClear;
+        private bool _savedPostProcessing;
+        private AntialiasingMode _savedAntialiasing;
 
         /// <summary>
         /// 움직일 카메라를 받아 만든다.
@@ -39,6 +52,86 @@ namespace EyeMaze
         public void SetBackground(Color color)
         {
             if (_cam != null) _cam.backgroundColor = color;
+        }
+
+        /// <summary>
+        /// 책상 화면 원근 카메라로 손님 눈 속에 빨려 들어가는 연출을 한다. SetDeskView 뒤에 부른다.
+        /// target(눈 위치), sizeRatio(원래 카메라 기준 끝 크기 ÷ 처음 크기), e(0~1 진행도)를 사용하며, 카메라 회전과 시야각을 바꾼다.
+        /// </summary>
+        public void DiveDeskView(Vector3 target, float sizeRatio, float e)
+        {
+            if (_cam == null || !_deskView) return;
+            // 눈 쪽으로 고개를 돌리며, 원래 카메라가 크기를 줄이던 비율만큼 시야를 좁힌다.
+            Quaternion look = Quaternion.LookRotation(target - _cam.transform.position, Vector3.up);
+            _cam.transform.rotation = Quaternion.Slerp(_cam.transform.rotation, look, e);
+            float tanHalf = Mathf.Tan(_cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * Mathf.Lerp(1f, sizeRatio, e);
+            _cam.fieldOfView = 2f * Mathf.Atan(tanHalf) * Mathf.Rad2Deg;
+        }
+
+        /// <summary>
+        /// 책상 화면 원근 카메라를 켜거나 끈다. 켜 있는 동안은 매 프레임 템플릿의 자리와 설정을 따른다.
+        /// view(null이면 끔), rendererIndex, offset(템플릿 기준 카메라 이동 거리)을 사용하며, 켤 때 원래 설정을 기억했다가 끌 때 카메라 투영, 클리핑, 배경, Z, 렌더러, 후처리를 되돌린다.
+        /// </summary>
+        public void SetDeskView(Camera view, int rendererIndex, Vector3 offset)
+        {
+            if (_cam == null) return;
+            var data = _cam.GetComponent<UniversalAdditionalCameraData>();
+            if (view == null)
+            {
+                if (!_deskView) return;
+                _deskView = false;
+                _cam.orthographic = _savedOrthographic;
+                _cam.orthographicSize = _savedSize;
+                _cam.fieldOfView = _savedFov;
+                _cam.nearClipPlane = _savedNear;
+                _cam.farClipPlane = _savedFar;
+                _cam.clearFlags = _savedClear;
+                Vector3 p = _cam.transform.position;
+                _cam.transform.SetPositionAndRotation(new Vector3(p.x, p.y, _savedZ), Quaternion.identity);
+                if (data != null)
+                {
+                    data.SetRenderer(-1);
+                    data.renderPostProcessing = _savedPostProcessing;
+                    data.antialiasing = _savedAntialiasing;
+                }
+                return;
+            }
+
+            if (!_deskView)
+            {
+                _deskView = true;
+                _savedOrthographic = _cam.orthographic;
+                _savedSize = _cam.orthographicSize;
+                _savedFov = _cam.fieldOfView;
+                _savedNear = _cam.nearClipPlane;
+                _savedFar = _cam.farClipPlane;
+                _savedClear = _cam.clearFlags;
+                _savedZ = _cam.transform.position.z;
+                if (data != null)
+                {
+                    _savedPostProcessing = data.renderPostProcessing;
+                    _savedAntialiasing = data.antialiasing;
+                }
+            }
+
+            // 마우스 시선만큼 템플릿 자리에서 카메라 기준 방향으로 옮긴다.
+            _cam.transform.SetPositionAndRotation(view.transform.position + view.transform.rotation * offset, view.transform.rotation);
+            _cam.orthographic = view.orthographic;
+            _cam.orthographicSize = view.orthographicSize;
+            _cam.fieldOfView = view.fieldOfView;
+            _cam.nearClipPlane = view.nearClipPlane;
+            _cam.farClipPlane = view.farClipPlane;
+            _cam.clearFlags = view.clearFlags;
+            var viewData = view.GetComponent<UniversalAdditionalCameraData>();
+            if (data != null)
+            {
+                data.SetRenderer(rendererIndex);
+                if (viewData != null)
+                {
+                    data.renderPostProcessing = viewData.renderPostProcessing;
+                    data.antialiasing = viewData.antialiasing;
+                }
+            }
         }
 
         /// <summary>

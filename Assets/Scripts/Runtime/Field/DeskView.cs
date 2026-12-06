@@ -46,13 +46,15 @@ namespace EyeMaze
             public FieldInteractable Target => _target;
 
             /// <summary>
-            /// 월드 좌표가 대상 영역 안에 있는지 확인한다.
-            /// p를 사용하며, 영역 안이면 true를 반환한다.
+            /// 마우스 광선이 대상 그림 면에서 영역 안을 지나는지 확인한다.
+            /// ray를 사용하며, 영역 안이면 true를 반환한다.
             /// </summary>
-            public bool Contains(Vector2 p)
+            public bool Contains(Ray ray)
             {
-                if (_area == null) return false;
+                if (_area == null || Mathf.Approximately(ray.direction.z, 0f)) return false;
                 Bounds b = _area.bounds;
+                // 원근 카메라에서는 그림마다 깊이가 달라 그 그림의 면에서 마우스 자리를 잰다.
+                Vector3 p = ray.GetPoint((b.center.z - ray.origin.z) / ray.direction.z);
                 return p.x >= b.min.x && p.x <= b.max.x && p.y >= b.min.y && p.y <= b.max.y;
             }
         }
@@ -60,6 +62,14 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("마우스 위치를 월드 좌표로 바꿀 카메라")]
         [SerializeField] private Camera _camera;
+
+        [Header("원근 카메라")]
+        [Tooltip("지정하면 책상 화면이 보이는 동안 메인 카메라가 이 카메라의 위치, 시야각, 배경, 후처리를 따른다. Camera 컴포넌트는 꺼 둔다. 비우면 원래 카메라 그대로다")]
+        [SerializeField] private Camera _viewCamera;
+        [Tooltip("책상 화면 카메라가 쓸 렌더러 번호 (Render Pipeline Asset의 렌더러 목록 순서)")]
+        [SerializeField] private int _viewRendererIndex = 1;
+        [Tooltip("원근 카메라일 때 마우스가 화면 끝에 있으면 카메라가 옮겨 가는 거리 (가로, 세로). 이때 패럴랙스 레이어는 움직이지 않는다")]
+        [SerializeField] private Vector2 _viewCameraShift = new Vector2(0.15f, 0.08f);
 
         [Header("패럴랙스")]
         [SerializeField] private ParallaxLayer[] _layers = new ParallaxLayer[0];
@@ -135,6 +145,10 @@ namespace EyeMaze
         private float _lieT;
         private float _guestBrightness = 1f;
 
+        public Camera ViewCamera => _viewCamera;
+        public int ViewRendererIndex => _viewRendererIndex;
+        /// <summary>원근 카메라가 마우스 시선을 따라 템플릿 자리에서 옮겨 갈 거리 (카메라 기준 가로, 세로)</summary>
+        public Vector3 ViewCameraOffset => Vector2.Scale(_look, _viewCameraShift);
         public Vector3 TalkCamPosition => transform.position + (Vector3)_talkCamOffset;
         public float TalkCamSize => _talkCamSize;
         public float TalkCamFollowSpeed => _talkCamFollowSpeed;
@@ -182,10 +196,10 @@ namespace EyeMaze
             Mouse mouse = Mouse.current;
             if (mouse != null && _camera != null)
             {
-                Vector2 p = MouseWorld(mouse);
+                Ray ray = MouseRay(mouse);
                 foreach (Hotspot h in _hotspots)
                 {
-                    if (!CanPick(h.Target) || !h.Contains(p)) continue;
+                    if (!CanPick(h.Target) || !h.Contains(ray)) continue;
                     clicked = mouse.leftButton.wasPressedThisFrame;
                     return h.Target;
                 }
@@ -263,19 +277,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 마우스의 화면 위치를 월드 좌표로 바꾼다. 카메라가 낮은 해상도 텍스처에 그려도 화면 비율로 계산한다.
-        /// mouse와 _camera를 사용하며, 월드 좌표를 반환한다.
+        /// 마우스의 화면 위치에서 카메라가 보는 방향으로 나가는 광선을 만든다. 카메라가 낮은 해상도 텍스처에 그려도 화면 비율로 계산한다.
+        /// mouse와 _camera를 사용하며, 월드 광선을 반환한다.
         /// </summary>
-        private Vector2 MouseWorld(Mouse mouse)
+        private Ray MouseRay(Mouse mouse)
         {
             // 창 전체가 아니라 게임을 그리는 16:9 칸 기준으로 마우스 자리를 잰다.
             Vector2 f = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());
-            return _camera.ViewportToWorldPoint(new Vector3(f.x, f.y, 0f));
+            return _camera.ViewportPointToRay(new Vector3(f.x, f.y, 0f));
         }
 
         /// <summary>
-        /// 마우스 위치를 따라 시선 값을 부드럽게 옮기고 레이어마다 비중만큼 움직인다.
-        /// dt, 마우스 위치, _maxShift, _followSpeed를 사용하며, _look과 각 레이어 위치를 바꾼다.
+        /// 마우스 위치를 따라 시선 값을 부드럽게 옮기고 레이어마다 비중만큼 움직인다. 원근 카메라를 쓰면 레이어는 놓인 자리에 둔다.
+        /// dt, 마우스 위치, _maxShift, _followSpeed, _viewCamera를 사용하며, _look과 각 레이어 위치를 바꾼다.
         /// </summary>
         private void UpdateParallax(float dt)
         {
@@ -290,7 +304,8 @@ namespace EyeMaze
             }
             _look = Vector2.Lerp(_look, target, 1f - Mathf.Exp(-_followSpeed * dt));
             // 고개를 돌린 쪽의 반대로 장면이 밀리므로 부호를 뒤집는다.
-            Vector2 shift = -Vector2.Scale(_look, _maxShift);
+            // 원근 카메라를 쓰면 카메라가 시선을 따라 움직이므로 레이어는 놓인 자리에 둔다.
+            Vector2 shift = _viewCamera != null ? Vector2.zero : -Vector2.Scale(_look, _maxShift);
             foreach (ParallaxLayer layer in _layers) layer.Apply(shift);
         }
 
