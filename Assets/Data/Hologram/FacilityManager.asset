@@ -12,7 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6062cbbb818576d408fd4ce978bf1a83, type: 3}
   m_Name: FacilityManager
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HologramProfile
-  _nameKey: holo.name.facility
+  _name:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: holo.name.facility
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _infoKey: holo.info.facility
   _recordKeys:
   - holo.record.facility
@@ -20,3 +28,6 @@ MonoBehaviour:
   - fac_key_elsewhere,fac_key_sleepers,fac_key_lost_people
   _photo: {fileID: 21300000, guid: 5319e2279aa6dbd469c9aa975214f4d3, type: 3}
   _avatar: {fileID: 21300000, guid: 90d6a89588e2f4449b3586da4627db5c, type: 3}
+  references:
+    version: 2
+    RefIds: []

@@ -99,7 +99,7 @@ namespace EyeMaze
             string line = _lines[i];
             if (_speakers != null && i < _speakers.Count) _speaker = _speakers[i];
             if (_portraits != null && i < _portraits.Count) Portrait = _portraits[i];
-            Text = string.IsNullOrEmpty(_speaker) ? line : $"{Strings.Name(_speaker)}\n{line}";
+            Text = string.IsNullOrEmpty(_speaker) ? line : $"{LocText.Name(_speaker)}\n{line}";
             DialogueLog.Add(_speaker, line, false, string.IsNullOrEmpty(_speaker) ? null : Portrait);
         }
     }

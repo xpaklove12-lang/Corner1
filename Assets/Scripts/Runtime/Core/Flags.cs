@@ -22,8 +22,6 @@ namespace EyeMaze
 
         private static readonly HashSet<string> On = new HashSet<string>();
         private static readonly Dictionary<string, Condition> Computed = new Dictionary<string, Condition>();
-        private static readonly Dictionary<string, string> Titles = new Dictionary<string, string>();
-        private static readonly Dictionary<string, string> Texts = new Dictionary<string, string>();
         private static TextAsset _defsAsset;
         private static bool _built;
         private static int _depth;
@@ -50,14 +48,10 @@ namespace EyeMaze
             if (asset == null || (asset == _defsAsset && !force)) return;
             _defsAsset = asset;
             Computed.Clear();
-            Titles.Clear();
-            Texts.Clear();
             var errors = new List<string>();
             foreach (Csv.Row r in Csv.Read(asset, errors))
             {
                 string id = r["id"];
-                if (id.Length > 0 && r["title"].Length > 0) Titles[id] = r["title"].Replace("\\n", "\n");
-                if (id.Length > 0 && r["text"].Length > 0) Texts[id] = r["text"].Replace("\\n", "\n");
                 string cond = r["condition"];
                 if (id.Length == 0 || cond.Length == 0) continue;
                 Condition c = Condition.Parse(cond, errors, r.Line);
@@ -73,16 +67,16 @@ namespace EyeMaze
         public static void ReloadDefinitions() => LoadDefinitions(_defsAsset, true);
 
         /// <summary>
-        /// 플래그에 붙은 힌트 제목(Flags.csv의 title 칸)을 가져온다. 파편 이름으로 쓴다.
+        /// 플래그에 붙은 힌트 제목(파편 문구 표 Flags의 id.title 항목)을 현재 언어로 가져온다. 파편 이름으로 쓴다.
         /// id를 사용하며, 제목 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && Titles.TryGetValue(id, out string t) ? t : null;
+        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && LocText.TryGet(LocText.FLAGS, id + ".title", out string t) ? t : null;
 
         /// <summary>
-        /// 플래그에 붙은 힌트 글(Flags.csv의 text 칸)을 가져온다. 파편을 주울 때 나오는 글이다.
+        /// 플래그에 붙은 힌트 글(파편 문구 표 Flags의 id.text 항목)을 현재 언어로 가져온다. 파편을 주울 때 나오는 글이다.
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out string t) ? t : null;
+        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && LocText.TryGet(LocText.FLAGS, id + ".text", out string t) ? t : null;
 
         /// <summary>
         /// 계산 플래그인지 본다.

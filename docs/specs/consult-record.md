@@ -100,7 +100,7 @@ flowchart TD
 
 - 프리팹 `ConsultMonitor`를 세 씬(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`)의 책상 패럴랙스 층 `책상` 아래에 두고, 씬마다 `GameFlow`의 기록 칸과 손님·기록 정보 짝을 잇는다.
 - 프리팹 안에 방 안 물건 스프라이트(책상은 먼 쪽 가장자리 기준 1.1배), 방 안 화면(월드 캔버스), 프로그램 화면(1760×990 캔버스와 전용 카메라, `MonitorScreen.renderTexture`), 확대 화면, 안내 글, 확대 암전의 검은 막(화면 덮개 캔버스)이 있다.
-- 사람의 이름·정보·기록 글 key, 사진, 작은 얼굴, 상담 칸별 구슬 플래그는 `Data/Hologram`의 기록 정보 애셋에 둔다. 글은 `Loc/UI.csv`의 `holo.` 줄이다.
+- 사람의 이름·정보·기록 글 key, 사진, 작은 얼굴, 상담 칸별 구슬 플래그는 `Data/Hologram`의 기록 정보 애셋에 둔다. 글은 UI 문구 표의 `holo.` 항목이다(LOC-13).
 
 ### 코드 단서
 

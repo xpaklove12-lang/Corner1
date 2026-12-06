@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 
 using UnityEngine;
+using UnityEngine.Localization;
 
 using Mode = EyeMaze.EyeMazeDirector.Mode;
 
@@ -14,6 +15,26 @@ namespace EyeMaze
     /// </summary>
     public class DialogueRunner
     {
+        // 처음 이야기로 돌아가는 공통 선택지. 표에 없으면 디렉터의 글을 쓴다
+        private static readonly LocalizedString ReturnChoiceText = new LocalizedString(LocText.UI, "ui.return_choice");
+        // 조합 중 다시 미로로 돌아가는 공통 선택지
+        private static readonly LocalizedString CancelCombineText = new LocalizedString(LocText.UI, "dialogue.cancel_combine");
+        // 미로 스테이지에서 다시 미로로 돌아가는 공통 선택지
+        private static readonly LocalizedString ResumeMazeText = new LocalizedString(LocText.UI, "dialogue.resume_maze");
+        // 장면에 뒤로가기 말이 없을 때 쓰는 뒤로가기 말
+        private static readonly LocalizedString BackText = new LocalizedString(LocText.UI, "dialogue.back");
+        private static readonly LocalizedString NoTalkInGazeText = new LocalizedString(LocText.UI, "msg.no_talk_in_gaze");
+        private static readonly LocalizedString LockedChoiceText = new LocalizedString(LocText.UI, "msg.locked_choice");
+        // 이미 한 이야기를 다시 고를 때. {name}은 손님 이름
+        private static readonly LocalizedString AlreadyText = new LocalizedString(LocText.UI, "msg.already");
+        private static readonly LocalizedString GateOpenText = new LocalizedString(LocText.UI, "msg.gate_open");
+        private static readonly LocalizedString DilationUpText = new LocalizedString(LocText.UI, "msg.dilation_up");
+        private static readonly LocalizedString DilationDownText = new LocalizedString(LocText.UI, "msg.dilation_down");
+        // 처음 미로를 들여다볼 때 안내. 표에 없으면 디렉터의 글을 쓴다
+        private static readonly LocalizedString FirstGuideText = new LocalizedString(LocText.UI, "msg.first_guide");
+        // 처음 이야기로 돌아왔을 때 안내. 표에 없으면 디렉터의 글을 쓴다
+        private static readonly LocalizedString ReturnMessageText = new LocalizedString(LocText.UI, "msg.return");
+
         /// <summary>화면에 보여줄 선택지 하나 (뒤로가기 포함)</summary>
         public struct ChoiceView
         {
@@ -82,12 +103,12 @@ namespace EyeMaze
             }
         }
 
-        public string ReturnText => Strings.Get("ui.return_choice", _ctx.Setup.ReturnText);
+        public string ReturnText => LocText.GetOr(ReturnChoiceText, _ctx.Setup.ReturnText);
 
         /// <summary>다시 미로로 돌아가는 공통 선택지의 글</summary>
         public string ResumeText => _ctx.Combine.Active
-            ? Strings.Get("dialogue.cancel_combine", "(조합을 그만둔다.)")
-            : Strings.Get("dialogue.resume_maze", "(말없이 다시 눈을 들여다본다.)");
+            ? LocText.Get(CancelCombineText)
+            : LocText.Get(ResumeMazeText);
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
@@ -133,7 +154,7 @@ namespace EyeMaze
             if (CanGoBack)
                 _choices.Add(new ChoiceView
                 {
-                    Text = string.IsNullOrEmpty(node.BackLabel) ? Strings.Get("dialogue.back", DialogueScript.DefaultBackLabel) : node.BackLabel,
+                    Text = string.IsNullOrEmpty(node.BackLabel) ? LocText.Get(BackText) : node.BackLabel,
                     Available = true,
                     IsBack = true,
                     Missing = "",
@@ -181,7 +202,7 @@ namespace EyeMaze
         {
             // 대답 마지막 줄을 넘긴 그 누름(Enter, 패드 A)으로 다음 선택지가 골라지지 않게 한다.
             if (S.Mode == Mode.Ending || TalkKeysBlocked || _ctx.Inquiry.Conclusion.Active) return;
-            if (S.Mode == Mode.Gaze) { Messages.Show(Strings.Get("msg.no_talk_in_gaze")); return; }
+            if (S.Mode == Mode.Gaze) { Messages.Show(LocText.Get(NoTalkInGazeText)); return; }
             DialogueScript.Node node = CurrentNode;
             if (node == null || index < 0) return;
             // 화면 번호를 CSV 순번으로 변환
@@ -196,7 +217,7 @@ namespace EyeMaze
             if (index >= visible.Count) return;
             int choiceIndex = visible[index];
             DialogueScript.Choice o = node.Choices[choiceIndex];
-            if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
+            if (!IsAvailable(o)) { Messages.Show(LocText.Get(LockedChoiceText)); return; }
             // 고를 수 있는 선택지를 고른 순간 고르는 소리를 낸다.
             GameSound.Play(SoundCue.Select);
             bool opensAskedGate = _ctx.Inquiry.CountAnswer(node, o);
@@ -213,7 +234,7 @@ namespace EyeMaze
                     DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
                     ShowResponse(o.Response, "", o.Goto);
                 }
-                else Messages.Show(Strings.Get("msg.already", ("name", Strings.Name(_ctx.Client.Name))));
+                else Messages.Show(LocText.Get(AlreadyText, ("name", LocText.Name(_ctx.Client.Name))));
                 return;
             }
             _choiceFilter.MarkUsed(key);
@@ -235,9 +256,9 @@ namespace EyeMaze
             if (!string.IsNullOrEmpty(o.Ending) && Flags.AllSet(o.EndingNeed)) { _ctx.Ending.StartEnding(o.Ending, o.Response); return; }
             var sb = new StringBuilder();
             // 문은 선택지가 켠 플래그로 열린다.
-            if (_ctx.Gates.OpenGateCount() > openBefore) sb.Append("\n" + Strings.Get("msg.gate_open"));
-            if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
-            if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
+            if (_ctx.Gates.OpenGateCount() > openBefore) sb.Append("\n" + LocText.Get(GateOpenText));
+            if (o.Dilation > 0.05f) sb.Append("\n" + LocText.Get(DilationUpText));
+            if (o.Dilation < -0.05f) sb.Append("\n" + LocText.Get(DilationDownText));
             if (autoTalk)
             {
                 _ctx.Keys.ShowAutoTalkResponse(node, o, sb.ToString());
@@ -340,7 +361,7 @@ namespace EyeMaze
             {
                 _ctx.Explorer.StartMazeStage();
                 // 책상 화면의 시작 대화 끝에서 미로로 들어갈 때도 안내와 상대의 첫마디를 띄움
-                _ctx.Guide.ShowGazeStart(Strings.Get("msg.first_guide", _ctx.Setup.FirstGuide), true);
+                _ctx.Guide.ShowGazeStart(LocText.GetOr(FirstGuideText, _ctx.Setup.FirstGuide), true);
             }
             else if (gotoId == DialogueScript.NextSceneGoto) S.NextSceneRequested = true;
             else if (!string.IsNullOrEmpty(gotoId)) GoTo(gotoId);
@@ -386,7 +407,7 @@ namespace EyeMaze
             DialogueScript s = Script;
             DialogueScript.Node node = CurrentNode;
             if (s == null || node == null) return;
-            S.Message = string.IsNullOrEmpty(node.BackLabel) ? Strings.Get("dialogue.back", DialogueScript.DefaultBackLabel) : node.BackLabel;
+            S.Message = string.IsNullOrEmpty(node.BackLabel) ? LocText.Get(BackText) : node.BackLabel;
             Messages.Unread = true;
             List<string> history = S.NodeHistory;
             if (history.Count > 0)
@@ -406,7 +427,7 @@ namespace EyeMaze
             if (!CanReturnToStart) return;
             S.CurrentNodeId = Script.Root.Id;
             S.NodeHistory.Clear();
-            S.Message = Strings.Get("msg.return", _ctx.Setup.ReturnMessage);
+            S.Message = LocText.GetOr(ReturnMessageText, _ctx.Setup.ReturnMessage);
             Messages.Unread = true;
         }
 

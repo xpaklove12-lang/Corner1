@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 using Mode = EyeMaze.EyeMazeDirector.Mode;
 
@@ -9,6 +10,11 @@ namespace EyeMaze
     /// </summary>
     public class EncounterGuide
     {
+        // 처음 미로를 들여다볼 때 안내. 표에 없으면 디렉터의 글을 쓴다
+        private static readonly LocalizedString FirstGuideText = new LocalizedString(LocText.UI, "msg.first_guide");
+        // 다시 미로를 들여다볼 때 안내. 표에 없으면 디렉터의 글을 쓴다
+        private static readonly LocalizedString AgainGuideText = new LocalizedString(LocText.UI, "msg.again_guide");
+
         private readonly EncounterContext _ctx;
 
         /// <summary>
@@ -48,7 +54,7 @@ namespace EyeMaze
         /// 처음이거나 다시 마주 앉았을 때의 안내 한 줄을 고른다.
         /// first를 사용하며, 안내 문구를 반환한다.
         /// </summary>
-        private string GuideLine(bool first) => first ? Strings.Get("msg.first_guide", _ctx.Setup.FirstGuide) : Strings.Get("msg.again_guide", _ctx.Setup.AgainGuide);
+        private string GuideLine(bool first) => first ? LocText.GetOr(FirstGuideText, _ctx.Setup.FirstGuide) : LocText.GetOr(AgainGuideText, _ctx.Setup.AgainGuide);
 
         /// <summary>
         /// 시작 대화부터 하는 손님의 만남 안내를 보여준다. 처음 만나는데 먼저 하는 말(@greet)이 있고 아직 시작 대화 중이면, 안내 대신 그 말을 한 줄씩 보인다.

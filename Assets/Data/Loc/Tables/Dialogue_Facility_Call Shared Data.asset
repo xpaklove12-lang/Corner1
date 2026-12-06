@@ -1,0 +1,304 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue_Facility_Call Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dialogue_Facility_Call
+  m_TableCollectionNameGuidString: ef6d4f61e8f294043ae6855d4c238765
+  m_Entries:
+  - m_Id: 420839424
+    m_Key: '@wake.1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782464
+    m_Key: '@wake.2'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782465
+    m_Key: '@wake.3'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782466
+    m_Key: '@wake.4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782467
+    m_Key: '@wake.5'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782468
+    m_Key: '@wake.6'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782469
+    m_Key: '@wake.7'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782470
+    m_Key: '@wake.8'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976768
+    m_Key: '@wake.9'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976769
+    m_Key: '@wake.10'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976770
+    m_Key: '@wake.11'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976771
+    m_Key: '@greet.1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976772
+    m_Key: '@greet.2'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976773
+    m_Key: '@greet.3'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976774
+    m_Key: '@greet.4'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976775
+    m_Key: '@greet.5'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976776
+    m_Key: '@greet.6'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976777
+    m_Key: greet_check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976778
+    m_Key: greet_check.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976779
+    m_Key: greet_check.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976780
+    m_Key: greet_check.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976781
+    m_Key: greet_check.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976782
+    m_Key: special
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976783
+    m_Key: special.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976784
+    m_Key: special.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976785
+    m_Key: special.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976786
+    m_Key: special.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976787
+    m_Key: special.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976788
+    m_Key: arm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976789
+    m_Key: arm.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976790
+    m_Key: arm.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976791
+    m_Key: arm.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976792
+    m_Key: arm.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976793
+    m_Key: arm.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976794
+    m_Key: arm.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976795
+    m_Key: arm.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976796
+    m_Key: arm.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976797
+    m_Key: others
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976798
+    m_Key: others.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976799
+    m_Key: others.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976800
+    m_Key: others.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976801
+    m_Key: others.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976802
+    m_Key: others.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976803
+    m_Key: others.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976804
+    m_Key: lie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976805
+    m_Key: lie.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976806
+    m_Key: lie.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976807
+    m_Key: lie.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976808
+    m_Key: lie.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976809
+    m_Key: lie.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976810
+    m_Key: lie.c1.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976811
+    m_Key: lie.c1.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976812
+    m_Key: lie.c1.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976813
+    m_Key: lie.c1.r8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976814
+    m_Key: lie.c1.r9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976815
+    m_Key: lie.c1.r10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976816
+    m_Key: lie.c1.r11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976817
+    m_Key: lie.c1.r12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976818
+    m_Key: lie.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976819
+    m_Key: lie.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976820
+    m_Key: lie.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976821
+    m_Key: lie.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976822
+    m_Key: lie.c2.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976823
+    m_Key: lie.c2.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976824
+    m_Key: lie.c2.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976825
+    m_Key: lie.c2.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976826
+    m_Key: lie.c2.r8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976827
+    m_Key: lie.c2.r9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 466976828
+    m_Key: lie.c2.r10
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418078
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418078
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539123363

@@ -26,8 +26,6 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("acceptInput")] private bool _acceptInput = true;
         [Tooltip("플래그 목록 (Data/Flags.csv). condition이 있는 계산 플래그를 여기서 읽는다")]
         [SerializeField] private TextAsset _flagsCsv;
-        [Tooltip("공용 문구 표 (Data/Loc/UI.csv). 안내/시스템 문구를 여기서 읽는다")]
-        [SerializeField] private TextAsset _stringsCsv;
         [Tooltip("회상 대본 (Data/Flashbacks.csv). 파편을 주울 때의 감정 변화와 뒤에 나타나는 파편을 여기서 읽는다")]
         [SerializeField] private TextAsset _flashbacksCsv;
         [Tooltip("손님 감정과 눈 표현")]
@@ -214,14 +212,11 @@ namespace EyeMaze
 
         void OnValidate()
         {
-            Strings.Load(_stringsCsv);
             Flags.LoadDefinitions(_flagsCsv);
             // 회상 대본을 Flags.csv와 같은 때에 읽는다
             FlashbackScript.Load(_flashbacksCsv);
             EyeHooks.Repaint();
         }
-
-        void Awake() => Strings.Load(_stringsCsv);
 
         void Start()
         {
@@ -241,7 +236,6 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            Strings.Load(_stringsCsv);
             Flags.Values = Client.FlagValue;
             Flags.LoadDefinitions(_flagsCsv);
             // 회상 대본을 Flags.csv와 같은 때에 읽는다

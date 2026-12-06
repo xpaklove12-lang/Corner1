@@ -1,0 +1,504 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dialogue_Facility_Maze Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dialogue_Facility_Maze
+  m_TableCollectionNameGuidString: cde4a2404ca9b57409803a7c6e2de917
+  m_Entries:
+  - m_Id: 404062208
+    m_Key: '@idle.1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005248
+    m_Key: '@intro.1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005249
+    m_Key: '@intro.2'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005250
+    m_Key: combine_elsewhere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005251
+    m_Key: combine_elsewhere.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005252
+    m_Key: combine_elsewhere.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005253
+    m_Key: combine_elsewhere.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005254
+    m_Key: combine_elsewhere.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005255
+    m_Key: combine_elsewhere.c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005256
+    m_Key: combine_elsewhere.c3.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005257
+    m_Key: gate1_talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005258
+    m_Key: gate1_talk.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005259
+    m_Key: gate1_talk.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005260
+    m_Key: gate1_talk.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005261
+    m_Key: gate1_talk.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005262
+    m_Key: gate1_follow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005263
+    m_Key: gate1_follow.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005264
+    m_Key: gate1_follow.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005265
+    m_Key: gate1_follow.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005266
+    m_Key: gate1_follow.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005267
+    m_Key: gate1_follow.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005268
+    m_Key: gate1_follow.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005269
+    m_Key: gate1_follow.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005270
+    m_Key: gate1_follow.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005271
+    m_Key: gate1_follow.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005272
+    m_Key: gate1_press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005273
+    m_Key: gate1_press.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005274
+    m_Key: gate1_press.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005275
+    m_Key: gate1_press.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005276
+    m_Key: gate1_press.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005277
+    m_Key: gate1_press.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005278
+    m_Key: gate1_press.c1.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005279
+    m_Key: gate1_press.c1.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005280
+    m_Key: gate1_press.c1.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005281
+    m_Key: gate1_press.c1.r8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005282
+    m_Key: gate1_press.c1.r9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005283
+    m_Key: gate1_press.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005284
+    m_Key: gate1_press.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005285
+    m_Key: gate1_press.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005286
+    m_Key: gate1_press.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005287
+    m_Key: gate1_press.c2.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005288
+    m_Key: gate1_press.c2.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005289
+    m_Key: gate1_press.c2.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005290
+    m_Key: gate1_press.c2.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005291
+    m_Key: gate1_question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005292
+    m_Key: combine_sleepers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005293
+    m_Key: combine_sleepers.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005294
+    m_Key: combine_sleepers.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005295
+    m_Key: combine_sleepers.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005296
+    m_Key: combine_sleepers.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005297
+    m_Key: combine_sleepers.c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005298
+    m_Key: combine_sleepers.c3.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005299
+    m_Key: combine_lost_people
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005300
+    m_Key: combine_lost_people.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005301
+    m_Key: combine_lost_people.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005302
+    m_Key: combine_lost_people.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005303
+    m_Key: combine_lost_people.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005304
+    m_Key: combine_lost_people.c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005305
+    m_Key: combine_lost_people.c3.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005306
+    m_Key: gate2_talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005307
+    m_Key: gate2_talk.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005308
+    m_Key: gate2_talk.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005309
+    m_Key: gate2_talk.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005310
+    m_Key: gate2_talk.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005311
+    m_Key: gate2_follow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005312
+    m_Key: gate2_follow.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005313
+    m_Key: gate2_follow.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005314
+    m_Key: gate2_follow.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005315
+    m_Key: gate2_follow.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005316
+    m_Key: gate2_follow.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005317
+    m_Key: gate2_follow.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005318
+    m_Key: gate2_follow.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005319
+    m_Key: gate2_follow.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005320
+    m_Key: gate2_press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005321
+    m_Key: gate2_press.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005322
+    m_Key: gate2_press.c1.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005323
+    m_Key: gate2_press.c1.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005324
+    m_Key: gate2_press.c1.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005325
+    m_Key: gate2_press.c1.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005326
+    m_Key: gate2_press.c1.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005327
+    m_Key: gate2_press.c1.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005328
+    m_Key: gate2_press.c1.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005329
+    m_Key: gate2_press.c1.r8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005330
+    m_Key: gate2_press.c1.r9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005331
+    m_Key: gate2_press.c1.r10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005332
+    m_Key: gate2_press.c1.r11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005333
+    m_Key: gate2_press.c1.r12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005334
+    m_Key: gate2_press.c1.r13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005335
+    m_Key: gate2_press.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 446005336
+    m_Key: gate2_press.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393856
+    m_Key: gate2_press.c2.r2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393857
+    m_Key: gate2_press.c2.r3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393858
+    m_Key: gate2_press.c2.r4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393859
+    m_Key: gate2_press.c2.r5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393860
+    m_Key: gate2_press.c2.r6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393861
+    m_Key: gate2_press.c2.r7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393862
+    m_Key: gate2_press.c2.r8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393863
+    m_Key: gate2_press.c2.r9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393864
+    m_Key: gate2_press.c2.r10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393865
+    m_Key: gate2_press.c2.r11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393866
+    m_Key: gate2_press.c2.r12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393867
+    m_Key: gate2_press.c2.r13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393868
+    m_Key: gate2_question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393869
+    m_Key: secret_question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393870
+    m_Key: secret_question.c1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393871
+    m_Key: secret_question.c2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393872
+    m_Key: secret_question.c2.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393873
+    m_Key: secret_question.c3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393874
+    m_Key: secret_question.c3.r1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393875
+    m_Key: '@abyss.1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393876
+    m_Key: '@abyss.2'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393877
+    m_Key: ending.truth.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393878
+    m_Key: ending.truth.1.situation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393879
+    m_Key: ending.truth.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393880
+    m_Key: ending.truth.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393881
+    m_Key: ending.truth.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393882
+    m_Key: ending.truth.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393883
+    m_Key: ending.truth.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 454393884
+    m_Key: ending.truth.7
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418080
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418080
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539123593

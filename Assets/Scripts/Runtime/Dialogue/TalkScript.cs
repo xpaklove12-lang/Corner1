@@ -8,7 +8,7 @@ namespace EyeMaze
     /// <summary>
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 한 actor의 section=talk 행, 곧 필드에서 말을 걸었을 때 나오는 대사를 읽은 결과.
     /// 줄 하나가 대사 한 줄이고, 같은 id 값을 가진 줄들이 한 번의 대화가 된다 (Space로 한 줄씩 넘김).
-    /// 열: id, need, set, speaker, text (그 밖의 열은 메모로 무시). section 열이 없는 옛 형식 파일(Data/Talk/이름.csv)은 group 열을 대화 id로 읽는다.
+    /// 열: id, need, set, speaker, key (그 밖의 열은 메모로 무시). 글은 key가 가리키는 대사 문구 표(Dialogue_파일이름)의 항목이고, 읽을 때마다 현재 언어로 가져온다. section 열이 없는 옛 형식 파일(Data/Talk/이름.csv)은 group 열을 대화 id로 읽는다.
     ///
     /// 말을 걸면 위에서부터 need 플래그가 모두 켜진 첫 group을 보여준다. 그래서 조건이 까다로운 group을 위에 둔다.
     /// 예약된 group: enter(컷신으로 들어와서 하는 말), reveal(이 사람과의 대화 뒤 다음 사람이 들어올 때의 서술).
@@ -29,8 +29,13 @@ namespace EyeMaze
         {
             /// <summary>비면 말 건 사람, "-"면 서술, 그 밖에는 그 이름의 사람</summary>
             public string Speaker;
-            public string Text;
+            /// <summary>글을 담은 대사 문구 표 이름</summary>
+            public string Table;
+            /// <summary>글의 key</summary>
+            public string Key;
             public int Row;
+            /// <summary>현재 언어의 글</summary>
+            public string Text => LocText.Get(Table, Key, "");
         }
 
         /// <summary>한 번의 대화</summary>
@@ -119,12 +124,12 @@ namespace EyeMaze
                 }
                 if (r["need"].Length > 0) g.Need = Merge(g.Need, r.List("need"));
                 if (r["set"].Length > 0) g.Set = Merge(g.Set, r.List("set"));
-                string text = r["text"];
-                if (text.Length == 0) continue;
-                g.Lines.Add(new Line { Speaker = r["speaker"], Text = text.Replace("\\n", "\n"), Row = r.Line });
+                string key = r["key"];
+                if (key.Length == 0) continue;
+                g.Lines.Add(new Line { Speaker = r["speaker"], Table = LocText.DIALOGUE_PREFIX + s.Name, Key = key, Row = r.Line });
             }
             foreach (Group g in s._groups)
-                if (g.Lines.Count == 0) s.Errors.Add($"{g.Row}행 '{g.Id}' 대화에 대사(text)가 없다.");
+                if (g.Lines.Count == 0) s.Errors.Add($"{g.Row}행 '{g.Id}' 대화에 대사(key)가 없다.");
             return s;
         }
 

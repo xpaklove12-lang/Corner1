@@ -481,8 +481,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uB204\uAD70\uAC00\uC640\uC758 \uB300\uD654"
-  _text: scene.memoryfragment.text.2
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479681
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559684
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 7
   _sector: 8
   _collected: 0
@@ -495,6 +511,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &105423773
 GameObject:
   m_ObjectHideFlags: 0
@@ -705,8 +724,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBA48\uCDB0 \uC120 \uC2B9\uAC15\uAE30"
-  _text: scene.memoryfragment.text.1
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479680
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559682
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 5
   _sector: 3
   _collected: 0
@@ -719,6 +754,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &233656556
 GameObject:
   m_ObjectHideFlags: 0
@@ -1104,8 +1142,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uADF8\uC744\uB9B0 \uC218\uBA74\uC7A5\uCE58\uB4E4"
-  _text: scene.memoryfragment.text.4
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479683
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559689
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 11
   _sector: 13
   _collected: 0
@@ -1118,6 +1172,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!224 &437720116 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1032875180184639199, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
@@ -2917,8 +2974,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uB113\uC5B4\uC9C0\uB294 \uADF8\uC744\uC74C"
-  _text: scene.memoryfragment.text.8
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479686
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559697
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 17
   _sector: 8
   _collected: 0
@@ -2931,6 +3004,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &676630134
 GameObject:
   m_ObjectHideFlags: 0
@@ -9554,7 +9630,15 @@ MonoBehaviour:
     \uB4E4\uC5B4\uAC08 \uC218 \uC788\uB2E4."
   _idleSituation: "\uB098\uB514\uC544\uAC00 \uC6C3\uB294 \uC5BC\uAD74\uB85C \uAE30\uB2E4\uB9B0\uB2E4."
   _abyssMessage: "\uADF8\uB140\uC758 \uB9C8\uC74C\uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
-  _entryLine: 
+  _entryLineText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _endings:
   - _id: truth
     _situation: "\uC740\uC7AC\uC758 \uB9C8\uC74C\uC774 \uB4E4\uB9B0\uB2E4."
@@ -9619,6 +9703,9 @@ MonoBehaviour:
       \uC54A\uC558\uB2E4."
   _continueCase: {fileID: 0}
   _continueEnding: truth
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &999279899
 Transform:
   m_ObjectHideFlags: 0
@@ -9840,8 +9927,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uC544\uBB34\uAC83\uB3C4 \uB290\uB07C\uC9C0 \uBABB\uD558\uB294 \uC190"
-  _text: scene.memoryfragment.text.8
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479685
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559697
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 16
   _sector: 4
   _collected: 0
@@ -9854,6 +9957,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!224 &1135065395 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8712196105878745042, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
@@ -11898,8 +12004,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uADF8\uC744\uB9B0 \uBC30\uC804\uC2E4"
-  _text: scene.memoryfragment.text.11
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2537970565120
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559707
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 3
   _sector: 10
   _collected: 0
@@ -11912,6 +12034,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &1959315197 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2006515292969166134, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
@@ -12220,8 +12345,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uC904 \uADF8\uC740 \uBA85\uB2E8"
-  _text: scene.memoryfragment.text.5
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479682
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559693
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 9
   _sector: 2
   _collected: 0
@@ -12234,6 +12375,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2097229961
 GameObject:
   m_ObjectHideFlags: 0
@@ -12408,8 +12552,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uACE0\uCE60 \uAC83 \uC5C6\uB294 \uBC24"
-  _text: scene.memoryfragment.text.8
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2538033479684
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _bodyText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559697
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _ring: 17
   _sector: 12
   _collected: 0
@@ -12422,6 +12582,9 @@ MonoBehaviour:
   _seenRenderer: {fileID: 0}
   _pulseSeconds: 1.6
   _pulseMinBrightness: 0.7
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &2118138526
 GameObject:
   m_ObjectHideFlags: 0
@@ -12594,7 +12757,15 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
+  _lineAfterResolvedText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559702
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 0}
@@ -12602,7 +12773,15 @@ MonoBehaviour:
   _portrait: {fileID: 21300000, guid: 2fd7220b7cce77141a986b5eb36d26e6, type: 3}
   _talkOnly: 0
   _talkLines: []
-  _lineAfterTalk: scene.fieldnpc.lineaftertalk.2
+  _lineAfterTalkText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559703
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _leavesAfterTalk: 0
   _revealAfterTalk: {fileID: 0}
   _revealLine: 
@@ -12611,6 +12790,27 @@ MonoBehaviour:
   _body: {fileID: 0}
   _inner: {fileID: 0}
   _marker: {fileID: 0}
+  _talkVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _gazeVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.gaze
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &2322707581991427569
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13437,6 +13637,99 @@ MonoBehaviour:
   _shakeDistance: 10
   _selectedScale: 1.5
   _otherAlpha: 0.3
+  _noFragmentsText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.fragments_none
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysEmptyText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_empty
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _brokenText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_broken
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _wrongText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_wrong
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysPickText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_pick
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysBrowseText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_browse
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysBrowseWholeText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_browse_whole
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysBrokenText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_broken
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _keysWholeText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_keys_whole
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _inspectText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ui.door_inspect
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &6474449626689493941 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9084745415014651007, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}

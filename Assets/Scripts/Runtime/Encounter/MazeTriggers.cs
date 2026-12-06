@@ -1,3 +1,5 @@
+using UnityEngine.Localization;
+
 using Mode = EyeMaze.EyeMazeDirector.Mode;
 
 namespace EyeMaze
@@ -9,6 +11,9 @@ namespace EyeMaze
     {
         /// <summary>단서가 모자란 잠긴 문에 처음 막혔을 때의 계기</summary>
         private const string TRIGGER_GATE_WAIT = "gate_wait:";
+
+        // 구슬을 들고 이야기를 걸 수 있는 문이 생겼을 때 안내
+        private static readonly LocalizedString GateTalkReadyText = new LocalizedString(LocText.UI, "msg.gate_talk_ready");
 
         private readonly EncounterContext _ctx;
         private readonly TriggerQueue _triggers = new TriggerQueue();
@@ -72,7 +77,7 @@ namespace EyeMaze
             GateHintPending = false;
             // 파편 장면이 대화를 시작했으면 안내는 붙이지 않는다.
             if (S.Mode != Mode.Gaze) return;
-            string hint = Strings.Get("msg.gate_talk_ready");
+            string hint = LocText.Get(GateTalkReadyText);
             if (fired) _ctx.Messages.AppendBark(hint);
             else _ctx.Messages.ShowBark(hint, "");
         }

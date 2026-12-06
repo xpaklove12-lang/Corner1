@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 
 namespace EyeMaze
@@ -25,6 +26,14 @@ namespace EyeMaze
         [Tooltip("바깥에서 몇 번째 층 문인지 (0 = 동공 입구). 막혔을 때 문구를 고르는 데 쓴다")]
         [SerializeField] private int _order = 1;
         [SerializeField, FormerlySerializedAs("lockedMessage"), TextArea] private string _lockedMessage = "잠겨 있다.";
+
+        [Header("문구")]
+        [Tooltip("동공 입구(순서 0)가 막혔을 때 글. 표에 없으면 lockedMessage를 쓴다")]
+        [SerializeField] private LocalizedString _pupilLockedText = new LocalizedString(LocText.UI, "gate.pupil");
+        [Tooltip("첫 층 문(순서 1)이 막혔을 때 글")]
+        [SerializeField] private LocalizedString _firstLockedText = new LocalizedString(LocText.UI, "gate.first");
+        [Tooltip("더 깊은 층 문이 막혔을 때 글")]
+        [SerializeField] private LocalizedString _deepLockedText = new LocalizedString(LocText.UI, "gate.deep");
 
         [Header("그림")]
         [SerializeField, FormerlySerializedAs("line")] private LineRenderer _line;
@@ -102,9 +111,9 @@ namespace EyeMaze
             }
         }
         /// <summary>
-        /// 막혔을 때 문구. Loc/UI.csv의 gate.pupil(동공 문) / gate.first(첫 문) / gate.deep(그 안쪽 문)이 있으면 그걸 쓴다.
+        /// 막혔을 때 문구. UI 문구 표의 gate.pupil(동공 문) / gate.first(첫 문) / gate.deep(그 안쪽 문)이 있으면 그걸 쓴다.
         /// </summary>
-        public string LockedMessage => Strings.Get(_order <= 0 ? "gate.pupil" : _order <= 1 ? "gate.first" : "gate.deep", _lockedMessage);
+        public string LockedMessage => LocText.GetOr(_order <= 0 ? _pupilLockedText : _order <= 1 ? _firstLockedText : _deepLockedText, _lockedMessage);
 
         /// <summary>
         /// 새로 만든 문의 위치, 조건, 그림을 한 번에 설정한다.

@@ -6,7 +6,8 @@ namespace EyeMaze
 {
     /// <summary>
     /// 회상 대본(Data/Flashbacks.csv)을 읽어 플래그별 도입 줄, 단계, 회상 뒤 감정을 제공한다.
-    /// 열: flag, order, prop, speaker, text, emotion_after. prop이 적힌 줄에서 새 단계가 시작되고, 비운 줄은 앞줄과 같은 단계에 이어진다.
+    /// 열: flag, order, prop, speaker, key, emotion_after. prop이 적힌 줄에서 새 단계가 시작되고, 비운 줄은 앞줄과 같은 단계에 이어진다.
+    /// 글은 key가 가리키는 회상 문구 표(Flashbacks)의 항목이고, 읽을 때마다 현재 언어로 가져온다.
     /// </summary>
     public static class FlashbackScript
     {
@@ -14,8 +15,11 @@ namespace EyeMaze
         public class Line
         {
             public string Speaker { get; set; }
-            public string Text { get; set; }
+            /// <summary>회상 문구 표의 key</summary>
+            public string Key { get; set; }
             public int Row { get; set; }
+            /// <summary>현재 언어의 글</summary>
+            public string Text => LocText.Get(LocText.FLASHBACKS, Key, "");
         }
 
         /// <summary>사물 하나에 상호작용하면 나오는 줄 묶음</summary>
@@ -93,7 +97,7 @@ namespace EyeMaze
             {
                 string flag = r["flag"];
                 if (flag.Length == 0) { errors.Add($"{r.Line}행 flag가 비어 있다."); continue; }
-                if (r["text"].Length == 0) errors.Add($"{r.Line}행 text가 비어 있다.");
+                if (r["key"].Length == 0) errors.Add($"{r.Line}행 key가 비어 있다.");
                 if (!rowsByFlag.TryGetValue(flag, out List<(int, Csv.Row)> list))
                 {
                     rowsByFlag[flag] = list = new List<(int, Csv.Row)>();
@@ -121,7 +125,7 @@ namespace EyeMaze
                         else if (ClientEmotionCsv.TryParse(emotion, out ClientEmotion e)) f.EmotionAfter = e;
                         else errors.Add($"{r.Line}행 emotion_after '{emotion}'는 쓸 수 없는 값이다. ({ClientEmotionCsv.VALUES})");
                     }
-                    var line = new Line { Speaker = r["speaker"], Text = r["text"].Replace("\\n", "\n"), Row = r.Line };
+                    var line = new Line { Speaker = r["speaker"], Key = r["key"], Row = r.Line };
                     string prop = r["prop"];
                     if (prop.Length > 0)
                     {

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -60,6 +61,13 @@ namespace EyeMaze
     {
         // 구슬 제목 앞에 붙이는 글.
         private const string CLUE_MARK = "· ";
+
+        private static readonly LocalizedString SlotDoneText = new LocalizedString(LocText.UI, "holo.slot_done");
+        private static readonly LocalizedString InProgressText = new LocalizedString(LocText.UI, "holo.in_progress");
+        // 칸 제목. {n}은 칸 번호
+        private static readonly LocalizedString SlotTitleText = new LocalizedString(LocText.UI, "holo.slot_title");
+        // 글자 수. {written}은 쓴 글자 수, {limit}은 한도
+        private static readonly LocalizedString CharCountText = new LocalizedString(LocText.UI, "holo.char_count");
 
         private readonly RectTransform _listContent;
         private readonly Vector2 _listContentBase;
@@ -214,7 +222,7 @@ namespace EyeMaze
             for (int i = 0; i < done && used < _blocks.Length; i++)
             {
                 HologramRecordBlock block = _blocks[used++];
-                lastBottom = PlaceBlock(block, y, i, Strings.Get("holo.slot_done"), p.SlotText(i), writing);
+                lastBottom = PlaceBlock(block, y, i, LocText.Get(SlotDoneText), p.SlotText(i), writing);
                 y = lastBottom + _blockGap;
             }
 
@@ -230,7 +238,7 @@ namespace EyeMaze
             else if (_clues.Count > 0 && used < _blocks.Length)
             {
                 HologramRecordBlock block = _blocks[used++];
-                contentBottom = PlaceBlock(block, y, done, Strings.Get("holo.in_progress"), string.Join("\n", _clues), false);
+                contentBottom = PlaceBlock(block, y, done, LocText.Get(InProgressText), string.Join("\n", _clues), false);
             }
             // 구분선은 뒤에 상담 칸이 이어질 때만 보인다. 쓰는 칸 위는 칸 면이 경계가 된다.
             for (int i = 0; i < used; i++) HologramView.SetActive(_blocks[i].Divider.gameObject, i < used - 1);
@@ -266,7 +274,7 @@ namespace EyeMaze
             HologramView.SetActive(block.Root.gameObject, true);
             block.Root.anchoredPosition = new Vector2(block.Root.anchoredPosition.x, -inkTop);
             block.BodyRow.anchoredPosition = new Vector2(block.BodyRow.anchoredPosition.x, -_titleToBody);
-            block.Title.text = Strings.Get("holo.slot_title", ("n", slot + 1));
+            block.Title.text = LocText.Get(SlotTitleText, ("n", slot + 1));
             block.Status.text = status;
             // 쓴 뒤의 칸 글도 쓰는 동안과 같은 자리에서 낱말 단위로 줄을 나누도록 추가
             body = WrapLikeWhole(block.Body, body, body.Length);
@@ -291,7 +299,7 @@ namespace EyeMaze
             int written = Mathf.Clamp(HologramRecords.Written(p) - start, 0, Mathf.Max(0, full.Length - start));
             string typed = full.Substring(start, written).TrimEnd(HologramRecordText.SLOT_BREAK);
 
-            _editTitle.text = Strings.Get("holo.slot_title", ("n", slot + 1));
+            _editTitle.text = LocText.Get(SlotTitleText, ("n", slot + 1));
             if (_editStatus.text != status) _editStatus.text = status;
             _editMaterial.text = string.Join("\n", _clues);
             HologramView.SetActive(_editMaterialRow.gameObject, _clues.Count > 0);
@@ -313,7 +321,7 @@ namespace EyeMaze
             int typedChars = 0;
             foreach (char c in typed)
                 if (c != '\n' && c != ' ') typedChars++;
-            _charCount.text = Strings.Get("holo.char_count", ("written", typedChars), ("limit", _charLimit));
+            _charCount.text = LocText.Get(CharCountText, ("written", typedChars), ("limit", _charLimit));
 
             Vector2 caret = CaretOf(_editBody, shown, out int typedLines);
             Vector2 target = new Vector2(_editBodyRow.anchoredPosition.x + caret.x, -(bodyTop + caret.y));

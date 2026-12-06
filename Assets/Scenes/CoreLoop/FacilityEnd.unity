@@ -1034,13 +1034,22 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.2
+  _mazeColor: {r: 1, g: 1, b: 1, a: 0}
   _introMessage: "\uD56D\uB85C \uAD00\uB9AC\uC790\uB294 \uBC18\uB780 \uC774\uD6C4
     \uB204\uAD6C\uC640\uB3C4 \uC5BC\uAD74\uC744 \uB9C8\uC8FC\uD558\uC9C0 \uC54A\uC558\uB2E4.
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
     \uC218 \uC788\uB2E4."
   _idleSituation: "\uD56D\uB85C \uAD00\uB9AC\uC790\uAC00 \uC2DC\uACC4\uB97C \uBCF8\uB2E4."
   _abyssMessage: "\uADF8\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4."
-  _entryLine: 
+  _entryLineText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _endings:
   - _id: truth
     _situation: "\uC740\uC7AC\uC758 \uB9C8\uC74C\uC774 \uB4E4\uB9B0\uB2E4."
@@ -1105,6 +1114,9 @@ MonoBehaviour:
       \uC54A\uC558\uB2E4."
   _continueCase: {fileID: 0}
   _continueEnding: truth
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &999279899
 Transform:
   m_ObjectHideFlags: 0
@@ -1322,14 +1334,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1653635356}
     m_Modifications:
-    - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
-      propertyPath: _director
-      value: 
-      objectReference: {fileID: 534245099}
     - target: {fileID: 517225776331286302, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Name
       value: "\uBBF8\uB85C UI (Canvas)"
       objectReference: {fileID: 0}
+    - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
+      propertyPath: _director
+      value: 
+      objectReference: {fileID: 534245099}
     - target: {fileID: 4191627061483454099, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -1899,7 +1911,15 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
+  _lineAfterResolvedText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559702
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 4900000, guid: a775b674d9e64371ba16db9258faf5eb, type: 3}
@@ -1907,7 +1927,15 @@ MonoBehaviour:
   _portrait: {fileID: 21300000, guid: 2fd7220b7cce77141a986b5eb36d26e6, type: 3}
   _talkOnly: 0
   _talkLines: []
-  _lineAfterTalk: scene.fieldnpc.lineaftertalk.2
+  _lineAfterTalkText:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 479559703
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _leavesAfterTalk: 0
   _revealAfterTalk: {fileID: 0}
   _revealLine: 
@@ -1916,6 +1944,27 @@ MonoBehaviour:
   _body: {fileID: 0}
   _inner: {fileID: 0}
   _marker: {fileID: 0}
+  _talkVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _gazeVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.gaze
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &7700000102 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}

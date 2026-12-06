@@ -1,0 +1,484 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: e659f32351cffe642bdad81099c2c6e2
+  m_Entries:
+  - m_Id: 1863680000
+    m_Key: opening.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1943371776
+    m_Key: opening.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566080
+    m_Key: opening.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566081
+    m_Key: opening.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566082
+    m_Key: opening.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566083
+    m_Key: opening.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566084
+    m_Key: layer.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566085
+    m_Key: layer.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566086
+    m_Key: layer.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566087
+    m_Key: gate.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566088
+    m_Key: gate.deep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566089
+    m_Key: gate.pupil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566090
+    m_Key: msg.gaze_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566091
+    m_Key: msg.gaze_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566092
+    m_Key: msg.respawn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566093
+    m_Key: msg.maze_test_escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566094
+    m_Key: msg.maze_test_doubt_on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566095
+    m_Key: msg.maze_test_doubt_off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566096
+    m_Key: msg.maze_test_stage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566097
+    m_Key: msg.maze_test_help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566098
+    m_Key: msg.maze_test_no_pattern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566099
+    m_Key: msg.boom_hit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566100
+    m_Key: msg.boom_gate_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566101
+    m_Key: msg.boom_gate_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566102
+    m_Key: msg.boom_stage_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566103
+    m_Key: msg.no_talk_in_gaze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566104
+    m_Key: msg.locked_choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566105
+    m_Key: msg.already
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566106
+    m_Key: msg.gate_open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566107
+    m_Key: msg.dilation_up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566108
+    m_Key: msg.dilation_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566109
+    m_Key: dialogue.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566110
+    m_Key: ui.ending_situation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566111
+    m_Key: ui.abyss
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566112
+    m_Key: ui.reading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566113
+    m_Key: ui.gaze_situation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566114
+    m_Key: ui.locked_choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566115
+    m_Key: ui.fragments_none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566116
+    m_Key: ui.door_keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566117
+    m_Key: ui.door_keys_browse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566118
+    m_Key: ui.door_keys_pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566119
+    m_Key: ui.door_keys_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566120
+    m_Key: ui.door_inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566121
+    m_Key: dialogue.resume_maze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566122
+    m_Key: msg.gate_talk_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566123
+    m_Key: msg.combine_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566124
+    m_Key: hint.field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566125
+    m_Key: hint.desk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566126
+    m_Key: hint.text_next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566127
+    m_Key: hint.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566128
+    m_Key: field.call_first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566129
+    m_Key: field.call_second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566130
+    m_Key: verb.talk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566131
+    m_Key: verb.gaze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566132
+    m_Key: ui.choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566133
+    m_Key: ui.return_choice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566134
+    m_Key: hint.interact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566135
+    m_Key: verb.greet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566136
+    m_Key: msg.return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566137
+    m_Key: msg.first_guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566138
+    m_Key: msg.again_guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566139
+    m_Key: msg.rest_return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566140
+    m_Key: "name.\uC740\uC7AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566141
+    m_Key: "name.\uC740\uC7AC \uC5B4\uBA38\uB2C8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566142
+    m_Key: "name.\uBB38"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566143
+    m_Key: "name.\uC5C4\uB9C8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566144
+    m_Key: "name.\uC6D0\uBB34\uACFC \uC9C1\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566145
+    m_Key: "name.\uC811\uC218 \uC9C1\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566146
+    m_Key: "name.\uC9C4\uD589 \uC694\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566147
+    m_Key: "name.\uD300\uC7A5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566148
+    m_Key: "pron.\uC740\uC7AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566149
+    m_Key: label.recap_play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566150
+    m_Key: label.recap_close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566151
+    m_Key: label.bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566152
+    m_Key: label.log_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566153
+    m_Key: label.log_hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566154
+    m_Key: label.situation_close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566155
+    m_Key: label.clue_use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566156
+    m_Key: label.clue_combine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566157
+    m_Key: msg.key_no_lock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566158
+    m_Key: label.combine_pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566159
+    m_Key: msg.combine_no_match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566160
+    m_Key: msg.combine_not_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566161
+    m_Key: msg.key_not_now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566162
+    m_Key: dialogue.cancel_combine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566163
+    m_Key: holo.name.facility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566164
+    m_Key: holo.info.facility.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566165
+    m_Key: holo.info.facility.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566166
+    m_Key: holo.info.facility.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566167
+    m_Key: holo.record.facility.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566168
+    m_Key: holo.record.facility.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566169
+    m_Key: holo.record_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566170
+    m_Key: holo.record_empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566171
+    m_Key: holo.need_record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566172
+    m_Key: holo.saved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566173
+    m_Key: holo.key_close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566174
+    m_Key: holo.key_pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566175
+    m_Key: holo.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566176
+    m_Key: holo.records_label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566177
+    m_Key: holo.slot_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566178
+    m_Key: holo.in_progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566179
+    m_Key: holo.writing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566180
+    m_Key: holo.typed_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566181
+    m_Key: holo.saving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566182
+    m_Key: holo.slot_done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566183
+    m_Key: holo.char_count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566184
+    m_Key: ui.hud_goal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566185
+    m_Key: ui.hud_bag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566186
+    m_Key: ui.hud_bag_key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566187
+    m_Key: ui.door_broken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566188
+    m_Key: ui.door_wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566189
+    m_Key: ui.door_keys_whole
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566190
+    m_Key: ui.door_keys_broken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1947566191
+    m_Key: ui.door_keys_browse_whole
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418068
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418068
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539122446

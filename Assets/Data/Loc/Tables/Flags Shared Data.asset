@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Flags Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Flags
+  m_TableCollectionNameGuidString: da7f3640c69e4c74a845d1fb75d1d9de
+  m_Entries:
+  - m_Id: 425033728
+    m_Key: fac_bulged_bulkhead.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782464
+    m_Key: fac_bulged_bulkhead.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782465
+    m_Key: fac_location_log.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782466
+    m_Key: fac_location_log.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782467
+    m_Key: fac_accident_record.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782468
+    m_Key: fac_accident_record.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782469
+    m_Key: fac_burnt_capsules.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782470
+    m_Key: fac_burnt_capsules.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782471
+    m_Key: fac_struck_list.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782472
+    m_Key: fac_struck_list.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782473
+    m_Key: fac_spec_sheet.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782474
+    m_Key: fac_spec_sheet.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782475
+    m_Key: fac_night_torch.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782476
+    m_Key: fac_night_torch.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782477
+    m_Key: fac_soot.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782478
+    m_Key: fac_soot.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782479
+    m_Key: fac_key_elsewhere.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782480
+    m_Key: fac_key_elsewhere.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782481
+    m_Key: fac_key_sleepers.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782482
+    m_Key: fac_key_sleepers.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782483
+    m_Key: fac_key_lost_people.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 462782484
+    m_Key: fac_key_lost_people.text
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418076
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418076
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539123153

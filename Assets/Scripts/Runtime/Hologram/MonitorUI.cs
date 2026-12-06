@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -176,6 +177,13 @@ namespace EyeMaze
         [SerializeField] private Text _needHint;
         [Tooltip("안내가 떠 있는 시간 (초)")]
         [SerializeField, Min(0.1f)] private float _needHintSeconds = 2.5f;
+        [Tooltip("기록을 다 쓰기 전에 다른 행동을 하려 할 때 뜨는 글")]
+        [SerializeField] private LocalizedString _needHintText = new LocalizedString(LocText.UI, "holo.need_record");
+
+        [Header("쓰는 칸 상태 문구")]
+        [SerializeField] private LocalizedString _savingText = new LocalizedString(LocText.UI, "holo.saving");
+        [SerializeField] private LocalizedString _typedDoneText = new LocalizedString(LocText.UI, "holo.typed_done");
+        [SerializeField] private LocalizedString _writingText = new LocalizedString(LocText.UI, "holo.writing");
 
         [Header("상태")]
         private HologramVisitors _visitors;
@@ -404,7 +412,7 @@ namespace EyeMaze
                                && CameraAspectFit.InFrame(mouse.position.ReadValue());
             if (keyAction || clickAction) _hintTimer = _needHintSeconds;
             else _hintTimer = Mathf.Max(0f, _hintTimer - dt);
-            _needHint.text = Strings.Get("holo.need_record");
+            _needHint.text = LocText.Get(_needHintText);
             bool on = _hintTimer > 0f;
             if (_needHint.enabled != on) _needHint.enabled = on;
         }
@@ -496,17 +504,17 @@ namespace EyeMaze
             if (_saveDotTimer > 0f) _saveDot.color = Color.Lerp(_saveDot.color, _saveDotLit, _saveDotTimer / _saveDotSeconds);
             // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.
             bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p);
-            _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
+            _board.Draw(p, done, writing, IsOpen, LocText.Get(EditStatusText()), awaitingReturn, _saving, dt);
         }
 
         /// <summary>
-        /// 쓰는 칸 상태 글의 key를 고른다. 저장 중이면 저장 중, 끝 글자까지 썼으면 작성 끝, 아니면 작성 중이다.
-        /// _saving과 _selected의 쓴 글자 수를 사용하며, 글 key를 반환한다.
+        /// 쓰는 칸 상태 글을 고른다. 저장 중이면 저장 중, 끝 글자까지 썼으면 작성 끝, 아니면 작성 중이다.
+        /// _saving과 _selected의 쓴 글자 수를 사용하며, 고른 문구 칸을 반환한다.
         /// </summary>
-        private string EditStatusKey()
+        private LocalizedString EditStatusText()
         {
-            if (_saving) return "holo.saving";
-            return HologramRecordText.TypedAll(_selected) ? "holo.typed_done" : "holo.writing";
+            if (_saving) return _savingText;
+            return HologramRecordText.TypedAll(_selected) ? _typedDoneText : _writingText;
         }
 
         /// <summary>

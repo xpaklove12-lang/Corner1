@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using UnityEngine;
+using UnityEngine.Localization;
 
 using Mode = EyeMaze.EyeMazeDirector.Mode;
 
@@ -13,6 +14,8 @@ namespace EyeMaze
     /// </summary>
     public class GateInquiry
     {
+        private static readonly LocalizedString DilationUpText = new LocalizedString(LocText.UI, "msg.dilation_up");
+
         /// <summary>단서가 모자란 잠긴 문에 막힐 때마다 화면 가운데에 띄울 내담자에 대한 의문. 뒤에 문을 여는 플래그가 붙는다</summary>
         public const string TRIGGER_GATE_QUESTION = "gate_question:";
 
@@ -289,7 +292,7 @@ namespace EyeMaze
             EyeMazeEmotion emotion = _ctx.Setup.EyeEmotion;
             if (o.Emotion.HasValue && emotion != null) emotion.Change(o.Emotion.Value, _ctx.Client.ActiveCase);
             _ctx.Gates.QueueOpenedGates(openBefore);
-            _conclusion.Defer(o.Response ?? "", o.Dilation > 0.05f ? "\n" + Strings.Get("msg.dilation_up") : "", o.Goto);
+            _conclusion.Defer(o.Response ?? "", o.Dilation > 0.05f ? "\n" + LocText.Get(DilationUpText) : "", o.Goto);
             _ctx.Explorer.ResumeMaze();
         }
 

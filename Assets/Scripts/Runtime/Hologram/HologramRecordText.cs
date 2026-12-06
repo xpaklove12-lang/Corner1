@@ -114,7 +114,7 @@ namespace EyeMaze
         /// </summary>
         public static string NameOf(HologramProfile profile)
         {
-            return HologramRecords.NameKnown(profile) ? profile.DisplayName : Strings.UNKNOWN_SPEAKER;
+            return HologramRecords.NameKnown(profile) ? profile.DisplayName : LocText.UNKNOWN_SPEAKER;
         }
     }
 }

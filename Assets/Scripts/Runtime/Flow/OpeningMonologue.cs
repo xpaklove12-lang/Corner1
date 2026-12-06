@@ -21,6 +21,8 @@ namespace EyeMaze
     {
         // 넘김 표시가 한 주기 중 보이는 비율
         private const float NEXT_MARK_ON_RATIO = 0.625f;
+        // UI 문구 표에서 오프닝 독백 줄(opening.1, opening.2 …)의 key
+        private const string OPENING_KEY = "opening";
 
         private static OpeningMonologue _current;
 
@@ -207,9 +209,9 @@ namespace EyeMaze
         private void SyncLines()
         {
             if (!_useScriptLines) return;
-            // Loc/UI.csv에 opening 줄들이 있으면 그걸 쓴다 (Play 중에만, 씬은 바꾸지 않음).
-            List<string> csv = Application.isPlaying ? Strings.Lines("opening") : null;
-            if (csv != null) { _lines = csv; return; }
+            // UI 문구 표에 opening 줄들이 있으면 그걸 쓴다 (Play 중에만, 씬은 바꾸지 않음).
+            List<string> table = Application.isPlaying ? LocText.Lines(LocText.UI, OPENING_KEY) : null;
+            if (table != null) { _lines = table; return; }
             List<string> d = DefaultLines();
             if (_lines != null && _lines.Count == d.Count && _lines.SequenceEqual(d)) return;
             _lines = d;

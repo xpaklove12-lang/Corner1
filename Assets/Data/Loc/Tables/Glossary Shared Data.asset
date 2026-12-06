@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Glossary Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Glossary
+  m_TableCollectionNameGuidString: 556f3ae64ad841544ba49e09c5fdab2c
+  m_Entries:
+  - m_Id: 475365376
+    m_Key: "\uC740\uC7AC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114112
+    m_Key: "\uC740\uC7AC \uC5B4\uBA38\uB2C8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114113
+    m_Key: "\uD30C\uD3B8"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114114
+    m_Key: "\uC2EC\uC5F0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114115
+    m_Key: "\uB3D9\uACF5"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114116
+    m_Key: "\uBBF8\uB85C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114117
+    m_Key: "\uD68C\uC0C1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114118
+    m_Key: "\uCE35 \uBB38"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 513114119
+    m_Key: "\uAD00\uCC30"
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418075
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418075
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539123028

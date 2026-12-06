@@ -1,6 +1,7 @@
 using System.Linq;
 
 using UnityEngine;
+using UnityEngine.Localization;
 
 using Mode = EyeMaze.EyeMazeDirector.Mode;
 
@@ -12,6 +13,11 @@ namespace EyeMaze
     /// </summary>
     public class MazeExplorer
     {
+        private static readonly LocalizedString GazeOffText = new LocalizedString(LocText.UI, "msg.gaze_off");
+        // 들여다보기를 시작할 때. {name}은 손님 이름
+        private static readonly LocalizedString GazeOnText = new LocalizedString(LocText.UI, "msg.gaze_on");
+        private static readonly LocalizedString RespawnText = new LocalizedString(LocText.UI, "msg.respawn");
+
         /// <summary>잠긴 문에 막힌 것을 기다리는 줄에 넣을 때 쓰는 내부 표시. 꺼낼 때 gate나 gate_wait로 바뀐다</summary>
         public const string PENDING_APPROACH = "approach:";
 
@@ -44,10 +50,10 @@ namespace EyeMaze
         {
             if (S.Mode == Mode.Ending) return;
             if (S.Mode == Mode.Gaze && S.InAbyss) { S.Message = _ctx.Client.AbyssText; return; }
-            if (S.Mode == Mode.Gaze) { ExitGaze(Strings.Get("msg.gaze_off")); return; }
+            if (S.Mode == Mode.Gaze) { ExitGaze(LocText.Get(GazeOffText)); return; }
             if (!_ctx.Judge.CanGaze) return;
             EnterGaze();
-            S.Message = Strings.Get("msg.gaze_on", ("name", Strings.Name(_ctx.Client.Name)));
+            S.Message = LocText.Get(GazeOnText, ("name", LocText.Name(_ctx.Client.Name)));
         }
 
         /// <summary>
@@ -160,7 +166,7 @@ namespace EyeMaze
             if (animate) _ctx.Blink.StartRespawnEffect();
             // 벽을 새로 만든 뒤에 단계를 올려야 모든 층의 새 상처가 금이 번지듯 새겨진다.
             UpdateComplexityStage();
-            S.Message = Strings.Get("msg.respawn");
+            S.Message = LocText.Get(RespawnText);
         }
 
         /// <summary>

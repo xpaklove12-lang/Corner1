@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
@@ -20,6 +21,14 @@ namespace EyeMaze
         [SerializeField] private GateUnlockScene _gateScene;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
+
+        [Header("문구")]
+        [Tooltip("구슬을 끼울 문이 없을 때 안내")]
+        [SerializeField] private LocalizedString _keyNoLockText = new LocalizedString(LocText.UI, "msg.key_no_lock");
+        [Tooltip("지금은 구슬을 쓸 수 없을 때 안내")]
+        [SerializeField] private LocalizedString _keyNotNowText = new LocalizedString(LocText.UI, "msg.key_not_now");
+        [Tooltip("지금은 조합할 수 없을 때 안내")]
+        [SerializeField] private LocalizedString _combineNotNowText = new LocalizedString(LocText.UI, "msg.combine_not_now");
 
         private string _target;
         private RectTransform _targetRow;
@@ -101,7 +110,7 @@ namespace EyeMaze
             switch (_director.Keys.UseKey(flag))
             {
                 case KeyGate.UseResult.NoLock:
-                    _director.Messages.Show(Strings.Get("msg.key_no_lock"));
+                    _director.Messages.Show(LocText.Get(_keyNoLockText));
                     break;
                 case KeyGate.UseResult.Wrong:
                     // 문 화면처럼 따로 알리는 곳이 있으면 자물쇠 연출 대신 맡긴다.
@@ -110,7 +119,7 @@ namespace EyeMaze
                     break;
                 // 눈을 깜빡이거나 미로가 바뀌는 중에는 열쇠를 쓰지 않고 알림
                 case KeyGate.UseResult.Busy:
-                    _director.Messages.Show(Strings.Get("msg.key_not_now"));
+                    _director.Messages.Show(LocText.Get(_keyNotNowText));
                     break;
                 case KeyGate.UseResult.Right:
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
@@ -134,7 +143,7 @@ namespace EyeMaze
             // 성도 퍼즐이 열려 있는 동안에도 조합을 막음
             if (!_director.MazeStage || _director.CurrentMode != EyeMazeDirector.Mode.Gaze || _director.Judge.IsReading || _director.Keys.View.Pending || _director.Judge.AbyssPulling || _director.Fragments.IsPuzzleOpen)
             {
-                _director.Messages.Show(Strings.Get("msg.combine_not_now"));
+                _director.Messages.Show(LocText.Get(_combineNotNowText));
                 return;
             }
             _combiner.Begin(flag, KeyStartOf(row));

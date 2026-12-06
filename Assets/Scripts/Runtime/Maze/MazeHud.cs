@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 using TMPro;
@@ -37,6 +38,12 @@ namespace EyeMaze
         [Tooltip("새 구슬이 크고 진하게 보였다가 돌아오는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _newSeconds = 1.2f;
         [SerializeField, Min(1f)] private float _newScale = 1.8f;
+
+        [Header("문구")]
+        [SerializeField] private LocalizedString _goalTitleText = new LocalizedString(LocText.UI, "ui.hud_goal");
+        [Tooltip("모은 기억 제목. {count}는 모은 구슬 수")]
+        [SerializeField] private LocalizedString _bagTitleText = new LocalizedString(LocText.UI, "ui.hud_bag");
+        [SerializeField] private LocalizedString _bagKeyText = new LocalizedString(LocText.UI, "ui.hud_bag_key");
 
         private int _count;
         private float _newT;
@@ -82,7 +89,7 @@ namespace EyeMaze
             if (_goalRoot.activeSelf != show) _goalRoot.SetActive(show);
             if (!show) return;
             if (_goalDot.color != gate.LockedColor) _goalDot.color = gate.LockedColor;
-            SetText(_goalTitle, Strings.Get("ui.hud_goal"));
+            SetText(_goalTitle, LocText.Get(_goalTitleText));
             SetText(_goalText, _director.Client.Personalize(question));
         }
 
@@ -113,8 +120,8 @@ namespace EyeMaze
 
             if (_bagRoot.activeSelf != count > 0) _bagRoot.SetActive(count > 0);
             if (count == 0) return;
-            SetText(_bagTitle, Strings.Get("ui.hud_bag", ("count", inventory.Clues().Count)));
-            SetText(_bagKey, Strings.Get("ui.hud_bag_key"));
+            SetText(_bagTitle, LocText.Get(_bagTitleText, ("count", inventory.Clues().Count)));
+            SetText(_bagKey, LocText.Get(_bagKeyText));
             for (int i = 0; i < _orbs.Length; i++)
             {
                 bool show = i < count;

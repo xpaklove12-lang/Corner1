@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 
 namespace EyeMaze
@@ -22,8 +23,10 @@ namespace EyeMaze
         public static event Action FeedbackCleared;
 
         [Header("내용")]
-        [SerializeField, FormerlySerializedAs("title"), SceneText] private string _title = "기억";
-        [SerializeField, FormerlySerializedAs("text"), SceneText(5)] private string _text;
+        [Tooltip("파편 이름. 파편 플래그의 이름이 파편 문구 표에 있으면 그걸 쓴다")]
+        [SerializeField] private LocalizedString _titleText = new LocalizedString();
+        [Tooltip("파편을 주울 때 나오는 글. 파편 플래그의 글이 파편 문구 표에 있으면 그걸 쓴다")]
+        [SerializeField] private LocalizedString _bodyText = new LocalizedString();
 
         [Header("위치")]
         [SerializeField, FormerlySerializedAs("ring")] private int _ring;
@@ -66,10 +69,10 @@ namespace EyeMaze
         [NonSerialized] private Color _seenColor;
         [NonSerialized] private bool _appeared;
 
-        /// <summary>파편 이름. Flags.csv에서 이 파편 플래그 줄의 title 칸이 있으면 그걸 쓴다.</summary>
-        public string Title => Flags.TitleOf(_flag) ?? Strings.Scene(_title);
-        /// <summary>파편을 주울 때 나오는 글. Flags.csv의 text 칸이 있으면 그걸 쓴다.</summary>
-        public string Text => Flags.TextOf(_flag) ?? Strings.Scene(_text);
+        /// <summary>파편 이름. 파편 문구 표에 이 파편 플래그의 이름이 있으면 그걸 쓴다.</summary>
+        public string Title => Flags.TitleOf(_flag) ?? LocText.Get(_titleText);
+        /// <summary>파편을 주울 때 나오는 글. 파편 문구 표에 이 파편 플래그의 글이 있으면 그걸 쓴다.</summary>
+        public string Text => Flags.TextOf(_flag) ?? LocText.Get(_bodyText);
         public int Ring { get => _ring; set => _ring = value; }
         public int Sector { get => _sector; set => _sector = value; }
         public string Flag => _flag;

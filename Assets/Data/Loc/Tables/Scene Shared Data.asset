@@ -1,0 +1,216 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Scene Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Scene
+  m_TableCollectionNameGuidString: 68d88c250570f394ba921fb3d850107f
+  m_Entries:
+  - m_Id: 446005248
+    m_Key: scene.flashbackprop.displayname.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559680
+    m_Key: scene.flashbackprop.actiontext.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559681
+    m_Key: scene.memoryfragment.title.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559682
+    m_Key: scene.memoryfragment.text.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559683
+    m_Key: scene.memoryfragment.title.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559684
+    m_Key: scene.memoryfragment.text.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559685
+    m_Key: scene.flashbackprop.displayname.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559686
+    m_Key: scene.flashbackprop.actiontext.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559687
+    m_Key: scene.flashbackprop.looktext.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559688
+    m_Key: scene.memoryfragment.title.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559689
+    m_Key: scene.memoryfragment.text.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559690
+    m_Key: scene.flashbackprop.displayname.17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559691
+    m_Key: scene.flashbackprop.actiontext.19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559692
+    m_Key: scene.memoryfragment.title.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559693
+    m_Key: scene.memoryfragment.text.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559694
+    m_Key: scene.fieldnpc.lineafterresolved.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559695
+    m_Key: scene.fieldnpc.lineaftertalk.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559696
+    m_Key: scene.memoryfragment.title.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559697
+    m_Key: scene.memoryfragment.text.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559698
+    m_Key: scene.memoryfragment.title.12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559699
+    m_Key: scene.memoryfragment.text.12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559700
+    m_Key: scene.memoryfragment.title.13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559701
+    m_Key: scene.memoryfragment.text.13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559702
+    m_Key: scene.fieldnpc.lineafterresolved.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559703
+    m_Key: scene.fieldnpc.lineaftertalk.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559704
+    m_Key: scene.flashbackprop.displayname.30
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559705
+    m_Key: scene.flashbackprop.actiontext.35
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559706
+    m_Key: scene.memoryfragment.title.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 479559707
+    m_Key: scene.memoryfragment.text.11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529753923584
+    m_Key: scene.callhologram.callable.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529837809664
+    m_Key: scene.callhologram.nosignal.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529837809665
+    m_Key: scene.callhologram.managername.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529837809666
+    m_Key: scene.callhologram.managername.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529837809667
+    m_Key: scene.callhologram.managername.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2529837809668
+    m_Key: scene.callhologram.managername.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2537970565120
+    m_Key: scene.memoryfragment.title.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479680
+    m_Key: scene.memoryfragment.title.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479681
+    m_Key: scene.memoryfragment.title.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479682
+    m_Key: scene.memoryfragment.title.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479683
+    m_Key: scene.memoryfragment.title.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479684
+    m_Key: scene.memoryfragment.title.14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479685
+    m_Key: scene.memoryfragment.title.15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2538033479686
+    m_Key: scene.memoryfragment.title.16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2541384728576
+    m_Key: scene.memoryfragment.title.17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2541435060224
+    m_Key: scene.memoryfragment.title.18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2541435060225
+    m_Key: scene.memoryfragment.title.19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2541435060226
+    m_Key: scene.memoryfragment.title.20
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5720552431317418074
+  references:
+    version: 2
+    RefIds:
+    - rid: 5720552431317418074
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796539122912

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 
 namespace EyeMaze
@@ -14,7 +15,8 @@ namespace EyeMaze
         [Tooltip("키 (0이면 동그라미로 그림, 탑뷰용)")]
         [SerializeField, FormerlySerializedAs("height")] private float _height = 0.95f;
         [SerializeField, FormerlySerializedAs("bodyColor")] private Color _bodyColor = Color.white;
-        [SerializeField, FormerlySerializedAs("lineAfterResolved"), SceneText(4)] private string _lineAfterResolved = "\"…고마워요. 오늘은 조금 말하고 싶어졌어요.\"";
+        [Tooltip("상담을 마친 뒤 말을 걸면 나오는 말. 결말에 필드 뒤 대사가 있으면 그걸 쓴다")]
+        [SerializeField] private LocalizedString _lineAfterResolvedText = new LocalizedString();
         [Tooltip("한 번이라도 눈을 들여다봤는지")]
         [SerializeField, FormerlySerializedAs("met")] private bool _met;
         [Tooltip("상담이 끝났는지")]
@@ -34,7 +36,7 @@ namespace EyeMaze
         [Tooltip("talkOnly일 때 Space로 한 줄씩 넘기는 대사")]
         [SerializeField, FormerlySerializedAs("talkLines"), TextArea(1, 3)] private List<string> _talkLines = new List<string>();
         [Tooltip("대화를 마친 뒤 다시 말을 걸면 나오는 말")]
-        [SerializeField, FormerlySerializedAs("lineAfterTalk"), SceneText(2)] private string _lineAfterTalk = "…";
+        [SerializeField] private LocalizedString _lineAfterTalkText = new LocalizedString();
         [Tooltip("대화를 마치면 방을 나간다")]
         [SerializeField, FormerlySerializedAs("leavesAfterTalk")] private bool _leavesAfterTalk;
         [Tooltip("대화를 마치면 이 사람이 들어온다")]
@@ -56,6 +58,14 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("inner")] private LineRenderer _inner;
         [SerializeField, FormerlySerializedAs("marker")] private LineRenderer _marker;
 
+        [Header("문구")]
+        [Tooltip("대화만 하는 사람이나 상담을 마친 사람에게 다가갔을 때 할 일")]
+        [SerializeField] private LocalizedString _talkVerbText = new LocalizedString(LocText.UI, "verb.talk");
+        [Tooltip("눈을 들여다볼 수 있는 사람에게 다가갔을 때 할 일")]
+        [SerializeField] private LocalizedString _gazeVerbText = new LocalizedString(LocText.UI, "verb.gaze");
+
+        // 실행 중 결말의 필드 뒤 대사로 바꾼 상담 뒤 말. 비면 Inspector의 문구를 쓴다.
+        [NonSerialized] private string _resolvedLineOverride;
         [NonSerialized] private int _drawnKey = int.MinValue;
         [NonSerialized] private bool _present = true;
         [NonSerialized] private bool _talked;
@@ -65,7 +75,8 @@ namespace EyeMaze
 
         public bool Met { get => _met; set => _met = value; }
         public bool Resolved { get => _resolved; set => _resolved = value; }
-        public string LineAfterResolved { get => Strings.Scene(_lineAfterResolved); set => _lineAfterResolved = value; }
+        /// <summary>상담을 마친 뒤 말을 걸면 나오는 말. 실행 중에 결말의 필드 뒤 대사로 바꿀 수 있다.</summary>
+        public string LineAfterResolved { get => _resolvedLineOverride ?? LocText.Get(_lineAfterResolvedText); set => _resolvedLineOverride = value; }
         public Sprite Portrait => _portrait;
         public bool TalkOnly => _talkOnly;
         public List<string> TalkLines => _talkLines;
@@ -85,7 +96,7 @@ namespace EyeMaze
         }
 
         public override bool Available => Present;
-        public override string Verb => _talkOnly || _resolved ? Strings.Get("verb.talk") : Strings.Get("verb.gaze");
+        public override string Verb => LocText.Get(_talkOnly || _resolved ? _talkVerbText : _gazeVerbText);
 
         void OnEnable() { _drawnKey = int.MinValue; }
         protected override void OnValidate() { _drawnKey = int.MinValue; base.OnValidate(); }
@@ -152,7 +163,7 @@ namespace EyeMaze
             {
                 bool first = !_talked;
                 if (TryTalk(flow, null, null, first ? () => FinishTalk(flow) : (Action)null)) return;
-                if (_talked) { flow.Conversation.Show(DisplayName, _portrait, new List<string> { Strings.Scene(_lineAfterTalk) }, null); return; }
+                if (_talked) { flow.Conversation.Show(DisplayName, _portrait, new List<string> { LocText.Get(_lineAfterTalkText) }, null); return; }
                 flow.Conversation.Show(DisplayName, _portrait, _talkLines, () => FinishTalk(flow));
                 return;
             }

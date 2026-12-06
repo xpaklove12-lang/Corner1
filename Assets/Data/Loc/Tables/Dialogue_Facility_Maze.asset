@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Dialogue_Facility_Maze
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: cde4a2404ca9b57409803a7c6e2de917, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 137a61be1336406448b626accec894d4, type: 2}
+  - {fileID: 11400000, guid: 32e0513a9c3c98448b6aed55ac8850ad, type: 2}
+  - {fileID: 11400000, guid: 3f95d07a06fe8dc458bdcf4a3afe42d0, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

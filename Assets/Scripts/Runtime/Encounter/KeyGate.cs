@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
@@ -11,6 +12,8 @@ namespace EyeMaze
     /// </summary>
     public class KeyGate
     {
+        private static readonly LocalizedString GateOpenText = new LocalizedString(LocText.UI, "msg.gate_open");
+
         /// <summary>단서 칸의 열쇠를 사용했을 때의 결과. Busy는 깜빡임이나 미로 변화 중이라 지금은 쓰지 못한다는 뜻이다</summary>
         public enum UseResult { NoLock, Wrong, Right, Busy }
 
@@ -196,7 +199,7 @@ namespace EyeMaze
         /// </summary>
         public void ShowDoorOpenedBark()
         {
-            _ctx.Messages.ShowBark(Strings.Get("msg.gate_open"), "");
+            _ctx.Messages.ShowBark(LocText.Get(GateOpenText), "");
             _ctx.Messages.MarkFreeMove();
         }
 

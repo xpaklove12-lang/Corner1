@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -32,6 +33,16 @@ namespace EyeMaze
         [Tooltip("삼각형이 오르내리는 빠르기 (초당 왕복 수)")]
         [SerializeField] private float _markBobSpeed = 1.5f;
 
+        [Header("문구")]
+        [Tooltip("가까운 대상에 상호작용하는 안내. {verb}는 할 일, {target}은 대상 이름")]
+        [SerializeField] private LocalizedString _interactText = new LocalizedString(LocText.UI, "hint.interact");
+        [Tooltip("글 상자를 넘기는 안내")]
+        [SerializeField] private LocalizedString _textNextText = new LocalizedString(LocText.UI, "hint.text_next");
+        [Tooltip("책상 화면에서 조작 안내")]
+        [SerializeField] private LocalizedString _deskHintText = new LocalizedString(LocText.UI, "hint.desk");
+        [Tooltip("필드에서 조작 안내")]
+        [SerializeField] private LocalizedString _fieldHintText = new LocalizedString(LocText.UI, "hint.field");
+
         private bool _markBaseSaved;
         private Vector2 _markBasePos;
 
@@ -46,7 +57,7 @@ namespace EyeMaze
             if (!enc)
             {
                 FieldInteractable n = _flow.Nearest;
-                string p = _flow.Conversation.Showing ? "" : n != null ? Strings.Get("hint.interact", ("verb", n.Verb), ("target", Strings.Name(n.DisplayName))) : "";
+                string p = _flow.Conversation.Showing ? "" : n != null ? LocText.Get(_interactText, ("verb", n.Verb), ("target", LocText.Name(n.DisplayName))) : "";
                 if (_prompt != null && _prompt.text != p) _prompt.text = p;
                 if (_textBox != null && _textBox.activeSelf != _flow.Conversation.Showing) _textBox.SetActive(_flow.Conversation.Showing);
                 bool hasPortrait = _flow.Conversation.Showing && _flow.Conversation.Portrait != null;
@@ -65,7 +76,7 @@ namespace EyeMaze
                 if (_advanceMark != null && Application.isPlaying) UpdateAdvanceMark(_flow.Conversation.Showing && !Typewriter.AnyTyping);
                 if (_fieldHint != null)
                 {
-                    string h = _flow.Conversation.Showing ? Strings.Get("hint.text_next") : Strings.Get(_flow.UsesDeskView ? "hint.desk" : "hint.field");
+                    string h = LocText.Get(_flow.Conversation.Showing ? _textNextText : _flow.UsesDeskView ? _deskHintText : _fieldHintText);
                     if (_fieldHint.text != h) _fieldHint.text = h;
                 }
             }

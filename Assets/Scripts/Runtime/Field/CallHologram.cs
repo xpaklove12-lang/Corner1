@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -21,7 +22,7 @@ namespace EyeMaze
             [SerializeField] private Text _nameText;
             [SerializeField] private Text _statusText;
             [Tooltip("부를 수 있을 때 보이는 관리자 이름")]
-            [SerializeField, SceneText] private string _managerName;
+            [SerializeField] private LocalizedString _managerNameText = new LocalizedString();
             [Tooltip("이 칸의 관리자를 지금 부를 수 있는지. 끄면 이름 대신 노이즈가 보인다")]
             [SerializeField] private bool _callable;
 
@@ -42,7 +43,7 @@ namespace EyeMaze
             /// </summary>
             public void Refresh(string noise, string callableText, string noSignalText)
             {
-                _nameText.text = _callable ? Strings.Scene(_managerName) : noise;
+                _nameText.text = _callable ? LocText.Get(_managerNameText) : noise;
                 _statusText.text = _callable ? callableText : noSignalText;
             }
         }
@@ -57,9 +58,9 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("부를 수 있는 칸의 상태 글")]
-        [SerializeField, SceneText] private string _callableText = "호출";
+        [SerializeField] private LocalizedString _callableLabel = new LocalizedString();
         [Tooltip("부를 수 없는 칸의 상태 글")]
-        [SerializeField, SceneText] private string _noSignalText = "(신호 없음)";
+        [SerializeField] private LocalizedString _noSignalLabel = new LocalizedString();
 
         [Header("노이즈")]
         [Tooltip("노이즈 글자 수")]
@@ -143,8 +144,8 @@ namespace EyeMaze
         /// </summary>
         private void RefreshSlots()
         {
-            string callable = Strings.Scene(_callableText);
-            string noSignal = Strings.Scene(_noSignalText);
+            string callable = LocText.Get(_callableLabel);
+            string noSignal = LocText.Get(_noSignalLabel);
             foreach (Slot slot in _slots) slot.Refresh(MakeNoise(), callable, noSignal);
         }
 

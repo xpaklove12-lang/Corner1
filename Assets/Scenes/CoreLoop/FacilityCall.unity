@@ -717,6 +717,7 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.1
+  _mazeColor: {r: 1, g: 1, b: 1, a: 0}
   _introMessage: "{client|\uC774/\uAC00} \uB9DE\uC740\uD3B8\uC5D0 \uC549\uC544 \uC788\uB2E4.
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
     \uC218 \uC788\uB2E4."
@@ -724,10 +725,21 @@ MonoBehaviour:
     \uBB34\uB98E \uC704\uC758 \uC190\uAC00\uB77D\uC774 \uC26C\uC9C0 \uC54A\uB294\uB2E4."
   _abyssMessage: "{client_pron}\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
     \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
-  _entryLine: 
+  _entryLineText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _endings: []
   _continueCase: {fileID: 0}
   _continueEnding: truth
+  references:
+    version: 2
+    RefIds: []
 --- !u!4 &999279899
 Transform:
   m_ObjectHideFlags: 0
@@ -1849,7 +1861,15 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: 
+  _lineAfterResolvedText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 0}
@@ -1857,7 +1877,15 @@ MonoBehaviour:
   _portrait: {fileID: 21300000, guid: 2fd7220b7cce77141a986b5eb36d26e6, type: 3}
   _talkOnly: 0
   _talkLines: []
-  _lineAfterTalk: 
+  _lineAfterTalkText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _leavesAfterTalk: 0
   _revealAfterTalk: {fileID: 0}
   _revealLine: 
@@ -1866,6 +1894,27 @@ MonoBehaviour:
   _body: {fileID: 0}
   _inner: {fileID: 0}
   _marker: {fileID: 0}
+  _talkVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.talk
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _gazeVerbText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: verb.gaze
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &7700000102 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
@@ -1941,27 +1990,78 @@ MonoBehaviour:
   - _button: {fileID: 7730000016}
     _nameText: {fileID: 7730000020}
     _statusText: {fileID: 7730000024}
-    _managerName: "\uD56D\uB85C \uAD00\uB9AC\uC790"
+    _managerNameText:
+      m_TableReference:
+        m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+      m_TableEntryReference:
+        m_KeyId: 2529837809665
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _callable: 0
   - _button: {fileID: 7730000029}
     _nameText: {fileID: 7730000033}
     _statusText: {fileID: 7730000037}
-    _managerName: "\uC124\uBE44 \uAD00\uB9AC\uC790"
+    _managerNameText:
+      m_TableReference:
+        m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+      m_TableEntryReference:
+        m_KeyId: 2529837809666
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _callable: 1
   - _button: {fileID: 7730000042}
     _nameText: {fileID: 7730000046}
     _statusText: {fileID: 7730000050}
-    _managerName: "\uC218\uBA74\uC7A5\uCE58 \uAD00\uB9AC\uC790"
+    _managerNameText:
+      m_TableReference:
+        m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+      m_TableEntryReference:
+        m_KeyId: 2529837809667
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _callable: 0
   - _button: {fileID: 7730000055}
     _nameText: {fileID: 7730000059}
     _statusText: {fileID: 7730000063}
-    _managerName: "\uC790\uC6D0 \uAD00\uB9AC\uC790"
+    _managerNameText:
+      m_TableReference:
+        m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+      m_TableEntryReference:
+        m_KeyId: 2529837809668
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
     _callable: 0
-  _callableText: "\uD638\uCD9C"
-  _noSignalText: "(\uC2E0\uD638 \uC5C6\uC74C)"
+  _callableLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2529753923584
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _noSignalLabel:
+    m_TableReference:
+      m_TableCollectionName: GUID:68d88c250570f394ba921fb3d850107f
+    m_TableEntryReference:
+      m_KeyId: 2529837809664
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _noiseLength: 7
   _noiseInterval: 0.09
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7730000004
 GameObject:
   m_ObjectHideFlags: 0

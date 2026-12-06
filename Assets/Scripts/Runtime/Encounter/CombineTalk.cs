@@ -1,5 +1,7 @@
 using System;
 
+using UnityEngine.Localization;
+
 namespace EyeMaze
 {
     /// <summary>
@@ -9,6 +11,11 @@ namespace EyeMaze
     {
         /// <summary>두 구슬을 조합할 때의 계기. 뒤에 두 단서 플래그를 +로 이어 붙인다(순서 상관없음)</summary>
         private const string TRIGGER_COMBINE = ClueInventory.TRIGGER_COMBINE;
+
+        // 구슬을 들고 이야기를 걸 수 있는 문이 생겼을 때 안내
+        private static readonly LocalizedString GateTalkReadyText = new LocalizedString(LocText.UI, "msg.gate_talk_ready");
+        // 조합 대화를 시작할 때 안내
+        private static readonly LocalizedString CombineHintText = new LocalizedString(LocText.UI, "msg.combine_hint");
 
         private readonly EncounterContext _ctx;
         // 조합 대화의 장면과 두 단서
@@ -93,7 +100,7 @@ namespace EyeMaze
             if (made != null)
             {
                 _ctx.Inventory.AddCombined(made, _a, _b);
-                if (_ctx.Gates.TakeNewReadyGate()) _ctx.Messages.ShowOrAppendBark(Strings.Get("msg.gate_talk_ready"));
+                if (_ctx.Gates.TakeNewReadyGate()) _ctx.Messages.ShowOrAppendBark(LocText.Get(GateTalkReadyText));
                 _ctx.Inventory.NotifyAdded(made);
             }
             CombineFinished?.Invoke(made);
@@ -126,7 +133,7 @@ namespace EyeMaze
                 if (pair.Length != 2 || !Flags.IsOn(pair[0]) || !Flags.IsOn(pair[1])) continue;
                 if (_ctx.Inventory.IsConsumed(pair[0]) || _ctx.Inventory.IsConsumed(pair[1])) continue;
                 _hintShown = true;
-                _ctx.Messages.EnqueueLine(Strings.Get("msg.combine_hint"));
+                _ctx.Messages.EnqueueLine(LocText.Get(CombineHintText));
                 return;
             }
         }

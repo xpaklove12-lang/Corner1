@@ -2,7 +2,7 @@
 
 접두어 `EDITOR` · 다음 번호 `EDITOR-18`
 
-한 인물·회차의 등장 대화, 상담 선택지, 결말을 대사 CSV 하나에 적고, 게임이 그 파일로 상담과 결말을 실행한다. 대사 파일은 텍스트 편집기나 스프레드시트로 고친다.
+한 인물·회차의 등장 대화, 상담 선택지, 결말을 대사 CSV 하나에 적고, 게임이 그 파일로 상담과 결말을 실행한다. 대사 파일은 텍스트 편집기나 스프레드시트로 고치고, 글은 대사 문구 표(LOC-13)에 있다.
 
 ## 흐름
 
@@ -13,7 +13,7 @@ flowchart TD
     C --> D[결말 조건으로 결말을 정함 EDITOR-10]
 ```
 
-인물·회차마다 대사 파일 하나가 원본이다. Unity 에디터에는 대사 파일을 편집하거나 검사하는 메뉴와 도구가 없다(EDITOR-15).
+인물·회차마다 대사 파일 하나가 순서와 조건의 원본이고, 그 글은 같은 이름의 대사 문구 표(`Dialogue_파일 이름`)에 있다. Unity 에디터에는 대사 파일을 편집하거나 검사하는 메뉴와 도구가 없다(EDITOR-15).
 
 ## 기능
 
@@ -39,7 +39,8 @@ flowchart TD
 - `line`: 정해진 순간에 한 번 나오는 글(기상 독백 `@wake`, 호출 서술 `@call`, 인사 `@greet`, 기다릴 때 `@idle`, 미로 첫 문구 `@intro`, 미로 첫마디 `@gaze`, 심연 `@abyss`).
 - `scene`: 대화 장면의 시작과 그 장면의 상황 글. `choice`: 바로 위 장면의 선택지. `reply`: 바로 위 선택지의 반응 한 줄.
 - `ending`: 상담 결말. `talk`: 필드 대사.
-- 반응은 한 줄에 하나씩 적고, 칸 안에 줄바꿈 표기를 쓰지 않는다. 파일마다 쓰지 않는 칸은 두지 않는다.
+- 반응은 한 줄에 하나씩 적는다. 파일마다 쓰지 않는 칸은 두지 않는다.
+- 줄마다 `key` 칸에 글의 key를 적고, 글은 대사 문구 표의 그 항목에 둔다. 결말의 상황 글과 필드 뒤 대사, 장면의 뒤로가기 말은 key 뒤에 `.situation`, `.after`, `.back`을 붙인 항목이다.
 
 ### 씬 대사를 대사 파일에서 읽기 (EDITOR-17)
 
@@ -49,7 +50,7 @@ flowchart TD
 
 Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 데이터 검사, 새 대화 CSV 만들기, 플래그 관리자, 번역 도구, 씬 만들기 도구를 두지 않는다.
 
-- 대사 파일, `Flags.csv`, 번역 파일은 텍스트 편집기나 스프레드시트로 직접 고친다.
+- 대사 파일, `Flags.csv`는 텍스트 편집기나 스프레드시트로 직접 고친다. 글은 문구 표를 내려받아 고치고 올려넣는다(LOC-13).
 - 파일을 저장해도 에디터가 따로 검사하지 않는다. 잘못된 줄은 게임을 실행할 때 Console에 나온다.
 
 ---
@@ -67,6 +68,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 - `EDITOR-11` 빈 `reply` 줄을 두지 않는다.
 - `EDITOR-16` `reply`는 바로 위 `choice`에, `choice`는 바로 위 `scene`에 붙는다. 사이에 다른 종류의 줄이 끼면 끊긴다.
 - `EDITOR-16` 옛 형식(`dialogue` 줄, `response` 칸, `ending` 줄의 `@` 문구)은 읽지 않고 오류로 알린다.
+- `EDITOR-16` `key`는 파일 안에서 겹치지 않게 짓고 바꾸지 않는다. `back` 칸에는 `-`, `none`만 쓴다.
 - `EDITOR-17` 대사 파일이 연결된 컴포넌트는 인스펙터의 독백 줄과 호출 서술을 쓰지 않는다. FacilityCall 씬에서는 둘 다 비워 두었다.
 - `EDITOR-11` 결과 줄을 넘기는 동안 선택지 버튼을 숨기고 들여다보기와 숫자 선택을 받지 않는다. 수치 안내 문구는 마지막 줄 뒤에 붙인다.
 
@@ -89,7 +91,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `AbyssEnding.TouchCore`, `EndingScript` |
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |
-| EDITOR-15 | `SceneTexts` |
+| EDITOR-15 | 없음 |
 | EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
 | EDITOR-17 | `OpeningMonologue.UseDialogueLines` |
 

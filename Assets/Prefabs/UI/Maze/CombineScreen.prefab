@@ -92,7 +92,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClueCombiner
   _director: {fileID: 0}
-  _cluePanel: {fileID: 0}
   _prompt: {fileID: 7076130256422033782}
   _keyA: {fileID: 7393818510930882000}
   _keyB: {fileID: 479657807278535385}
@@ -115,6 +114,18 @@ MonoBehaviour:
   _resultSeconds: 0.9
   _splitSeconds: 0.45
   _noMatchSeconds: 1
+  _noMatchText:
+    m_TableReference:
+      m_TableCollectionName: UI
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: msg.combine_no_match
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5946975247435713801
 GameObject:
   m_ObjectHideFlags: 0
@@ -202,7 +213,7 @@ GameObject:
   - component: {fileID: 3636016581539828809}
   - component: {fileID: 5165454939639659174}
   - component: {fileID: 8748361739658960308}
-  - component: {fileID: 4949353926261369535}
+  - component: {fileID: 1476129494719981821}
   m_Layer: 0
   m_Name: "\uC548\uB0B4"
   m_TagString: Untagged
@@ -272,7 +283,7 @@ MonoBehaviour:
     m_LineSpacing: 1.39
   m_Text: "\uC870\uD569\uD560 \uB2E8\uC11C\uB97C \uACE0\uB974\uC138\uC694   (Esc
     \uCDE8\uC18C)"
---- !u!114 &4949353926261369535
+--- !u!114 &1476129494719981821
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -281,11 +292,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 7076130256422033782}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d24e339f250b4091921c971ef4c967db, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedLabel
-  _label: {fileID: 8748361739658960308}
-  _key: label.combine_pick
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:e659f32351cffe642bdad81099c2c6e2
+    m_TableEntryReference:
+      m_KeyId: 1947566158
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8748361739658960308}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Text, UnityEngine.UI
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7679879058477373239
 GameObject:
   m_ObjectHideFlags: 0

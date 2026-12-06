@@ -2,6 +2,7 @@ using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -37,6 +38,9 @@ namespace EyeMaze
     {
         // 기본 정보 줄에서 항목 사이에 넣는 글.
         private const string INFO_JOIN = "    ·    ";
+
+        // 상담 수와 기록 수 요약. {consults}는 상담 수, {records}는 기록 수
+        private static readonly LocalizedString SummaryText = new LocalizedString(LocText.UI, "holo.summary");
 
         private readonly HologramProfileLayout _ui;
 
@@ -74,7 +78,7 @@ namespace EyeMaze
             _ui.Photo.sprite = p.Photo != null ? p.Photo : _ui.UnknownPhoto;
             _ui.Name.text = HologramRecordText.NameOf(p);
             _ui.Info.text = string.Join(INFO_JOIN, p.InfoText().Split('\n'));
-            _ui.Summary.text = Strings.Get("holo.summary", ("consults", Mathf.Max(consults, done)), ("records", done));
+            _ui.Summary.text = LocText.Get(SummaryText, ("consults", Mathf.Max(consults, done)), ("records", done));
             _ui.RecordCount.text = done.ToString();
             IReadOnlyList<HologramProfile> met = HologramRecords.Met;
             int index = 0;

@@ -57,7 +57,7 @@ flowchart TD
 
 ### 띵-동 글자 없음 (OPEN-07)
 
-끝내지 못하고 접었다. 초인종을 "띵-동" 글자로 보이지 않게 하려 했다. 독백에서 그 줄은 빠졌고, 문 위 글씨를 띄우던 필드 컷신은 필드와 함께 없앴다. `label.bell` 문구는 `Loc/UI.csv`에 남아 있다.
+끝내지 못하고 접었다. 초인종을 "띵-동" 글자로 보이지 않게 하려 했다. 독백에서 그 줄은 빠졌고, 문 위 글씨를 띄우던 필드 컷신은 필드와 함께 없앴다. `label.bell` 문구는 UI 문구 표에 남아 있다.
 
 ---
 
@@ -78,8 +78,8 @@ flowchart TD
 ### 구성
 
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
-- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
-- 대사 원문은 `Data/Loc/UI.csv`의 `opening`이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
+- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 UI 문구 표의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
+- 대사 원문은 UI 문구 표의 `opening.1`, `opening.2` …이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
 
 ### 코드 단서
 

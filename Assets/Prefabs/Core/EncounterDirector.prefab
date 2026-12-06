@@ -55,7 +55,6 @@ MonoBehaviour:
   _core: {fileID: 0}
   _acceptInput: 0
   _flagsCsv: {fileID: 4900000, guid: 9aec3d82c85b41d981f0deed6e4e0eb5, type: 3}
-  _stringsCsv: {fileID: 4900000, guid: aeff16836a244fdab802a3a301fa3d7e, type: 3}
   _flashbacksCsv: {fileID: 4900000, guid: 98c4ff06eaae834439173cf3ea328ac9, type: 3}
   _eyeEmotion: {fileID: 1315099232165969711}
   _blink: {fileID: 7511731831671075354}

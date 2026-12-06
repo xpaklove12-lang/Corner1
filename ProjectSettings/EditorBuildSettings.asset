@@ -14,5 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CoreLoop/FacilityEnd.unity
     guid: 000641963a6f26d4aaa95e0702666d36
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 2edb6cbf197be5a46b0ae84b12fdb6fa, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: cbeea9eafad34ff4dae8cc03406e722c, type: 2}
   m_UseUCBPForAssetBundles: 0

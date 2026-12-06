@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 using TMPro;
@@ -61,6 +62,24 @@ namespace EyeMaze
         [Header("고른 구슬")]
         [SerializeField, Min(1f)] private float _selectedScale = 1.5f;
         [SerializeField, Range(0f, 1f)] private float _otherAlpha = 0.4f;
+
+        [Header("문구")]
+        [SerializeField] private LocalizedString _noFragmentsText = new LocalizedString(LocText.UI, "ui.fragments_none");
+        [SerializeField] private LocalizedString _keysEmptyText = new LocalizedString(LocText.UI, "ui.door_keys_empty");
+        [SerializeField] private LocalizedString _brokenText = new LocalizedString(LocText.UI, "ui.door_broken");
+        [SerializeField] private LocalizedString _wrongText = new LocalizedString(LocText.UI, "ui.door_wrong");
+        [Tooltip("구슬을 고르는 중 키 안내")]
+        [SerializeField] private LocalizedString _keysPickText = new LocalizedString(LocText.UI, "ui.door_keys_pick");
+        [Tooltip("구슬 둘러보기에서 조각난 구슬을 볼 때 키 안내")]
+        [SerializeField] private LocalizedString _keysBrowseText = new LocalizedString(LocText.UI, "ui.door_keys_browse");
+        [Tooltip("구슬 둘러보기에서 온전한 구슬을 볼 때 키 안내")]
+        [SerializeField] private LocalizedString _keysBrowseWholeText = new LocalizedString(LocText.UI, "ui.door_keys_browse_whole");
+        [Tooltip("문 앞에서 조각난 구슬을 볼 때 키 안내")]
+        [SerializeField] private LocalizedString _keysBrokenText = new LocalizedString(LocText.UI, "ui.door_keys_broken");
+        [Tooltip("문 앞에서 온전한 구슬을 볼 때 키 안내")]
+        [SerializeField] private LocalizedString _keysWholeText = new LocalizedString(LocText.UI, "ui.door_keys_whole");
+        [Tooltip("문을 살펴볼 수 있을 때 안내")]
+        [SerializeField] private LocalizedString _inspectText = new LocalizedString(LocText.UI, "ui.door_inspect");
 
         private View _view;
         private int _index;
@@ -252,10 +271,10 @@ namespace EyeMaze
             bool selecting = _combiner.IsSelecting;
             if (count == 0)
             {
-                SetText(_name, Strings.Get("ui.fragments_none"));
+                SetText(_name, LocText.Get(_noFragmentsText));
                 SetText(_description, "");
                 SetText(_notice, "");
-                SetText(_keys, Strings.Get("ui.door_keys_empty"));
+                SetText(_keys, LocText.Get(_keysEmptyText));
                 return;
             }
             string selected = Flag(_index);
@@ -264,10 +283,10 @@ namespace EyeMaze
             SetText(_description, KeepWords(f != null ? f.Text : inventory.ClueText(selected)));
             bool broken = inventory.NeedsCombining(selected);
             if (selected != _wrongFlag) _wrongFlag = null;
-            SetText(_notice, broken ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "");
-            string keys = _view != View.Door ? (broken ? "ui.door_keys_browse" : "ui.door_keys_browse_whole")
-                : broken ? "ui.door_keys_broken" : "ui.door_keys_whole";
-            SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : keys));
+            SetText(_notice, broken ? LocText.Get(_brokenText) : _wrongFlag != null ? LocText.Get(_wrongText) : "");
+            LocalizedString keys = _view != View.Door ? (broken ? _keysBrowseText : _keysBrowseWholeText)
+                : broken ? _keysBrokenText : _keysWholeText;
+            SetText(_keys, LocText.Get(selecting ? _keysPickText : keys));
         }
 
         /// <summary>
@@ -387,7 +406,7 @@ namespace EyeMaze
             _hint.anchorMin = point;
             _hint.anchorMax = point;
             _hint.anchoredPosition = _hintOffset;
-            SetText(_hintText, Strings.Get("ui.door_inspect"));
+            SetText(_hintText, LocText.Get(_inspectText));
         }
 
         /// <summary>

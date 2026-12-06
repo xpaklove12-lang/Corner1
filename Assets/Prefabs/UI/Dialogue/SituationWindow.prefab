@@ -88,7 +88,7 @@ GameObject:
   - component: {fileID: 7192203126922335991}
   - component: {fileID: 7971786740566078692}
   - component: {fileID: 9078021663160201916}
-  - component: {fileID: 755638945471446817}
+  - component: {fileID: 4404872324530704235}
   m_Layer: 0
   m_Name: "\uB2EB\uAE30 \uC548\uB0B4"
   m_TagString: Untagged
@@ -157,7 +157,7 @@ MonoBehaviour:
     m_VerticalOverflow: 1
     m_LineSpacing: 1.39
   m_Text: "Space \u25B6 \uB2EB\uAE30"
---- !u!114 &755638945471446817
+--- !u!114 &4404872324530704235
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -166,11 +166,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 884639264899306398}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d24e339f250b4091921c971ef4c967db, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedLabel
-  _label: {fileID: 9078021663160201916}
-  _key: label.situation_close
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:e659f32351cffe642bdad81099c2c6e2
+    m_TableEntryReference:
+      m_KeyId: 1947566154
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 9078021663160201916}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Text, UnityEngine.UI
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &3060457215870867838
 GameObject:
   m_ObjectHideFlags: 0

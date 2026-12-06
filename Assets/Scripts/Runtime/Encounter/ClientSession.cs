@@ -50,7 +50,7 @@ namespace EyeMaze
         public string Name => _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "그 사람";
 
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
-        public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "";
+        public string SpeakerName => _nameHidden ? LocText.UNKNOWN_SPEAKER : _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "";
 
         /// <summary>지금 손님이 자기 이름을 말하기 전이라 대화창 이름을 숨기는 중인지</summary>
         public bool NameHidden => _nameHidden;
@@ -122,8 +122,8 @@ namespace EyeMaze
         {
             if (string.IsNullOrEmpty(s) || c == null) return s;
             string name = c.PersonName;
-            s = Strings.Fill(s, CLIENT_PRONOUN_VAR, Strings.Get(Strings.PRONOUN_PREFIX + name, c.Pronoun));
-            return Strings.Fill(s, CLIENT_VAR, Strings.Name(name));
+            s = LocText.Fill(s, CLIENT_PRONOUN_VAR, LocText.Get(LocText.UI, LocText.PRONOUN_PREFIX + name, c.Pronoun));
+            return LocText.Fill(s, CLIENT_VAR, LocText.Name(name));
         }
 
         /// <summary>
@@ -153,7 +153,7 @@ namespace EyeMaze
         {
             if (ActiveCase == null || string.IsNullOrEmpty(line) || !IsSpokenLine(line)) return false;
             string name = ActiveCase.PersonName;
-            return line.Contains(name) || line.Contains(Strings.Name(name));
+            return line.Contains(name) || line.Contains(LocText.Name(name));
         }
 
         /// <summary>

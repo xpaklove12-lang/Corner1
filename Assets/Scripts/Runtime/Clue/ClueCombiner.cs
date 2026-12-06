@@ -2,6 +2,7 @@ using System.Collections;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
@@ -66,6 +67,10 @@ namespace EyeMaze
         [SerializeField] private float _splitSeconds = 0.55f;
         [Tooltip("이어지지 않는 두 단서를 골랐을 때 갈라지기 전까지 도는 시간(초)")]
         [SerializeField] private float _noMatchSeconds = 1f;
+
+        [Header("문구")]
+        [Tooltip("이어지지 않는 두 단서를 골랐을 때 안내")]
+        [SerializeField] private LocalizedString _noMatchText = new LocalizedString(LocText.UI, "msg.combine_no_match");
 
         private Phase _phase;
         private string _first;
@@ -159,7 +164,7 @@ namespace EyeMaze
             _prompt.SetActive(false);
             SetupKey(_keyB, flag, from);
             bool talk = _director.Combine.StartCombineTalk(_first, flag);
-            if (!talk) _director.Messages.Show(Strings.Get("msg.combine_no_match"));
+            if (!talk) _director.Messages.Show(LocText.Get(_noMatchText));
             StartCoroutine(GatherAndOrbit(talk));
         }
 

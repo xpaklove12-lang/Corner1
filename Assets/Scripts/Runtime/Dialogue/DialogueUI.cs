@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
@@ -57,6 +58,20 @@ namespace EyeMaze
         [SerializeField] private bool _showChoiceNumbers = true;
         [Tooltip("Play 중 위아래로 고른 선택지의 글자색. 고르지 않은 선택지는 씬에 저장된 라벨 색을 쓴다")]
         [SerializeField] private Color _selectedLabelColor = new Color(1f, 0.82f, 0.3f, 1f);
+
+        [Header("문구")]
+        [Tooltip("결말 동안 결말에 상황 글이 없을 때 상황 칸 글. {name}은 손님 이름")]
+        [SerializeField] private LocalizedString _endingSituationText = new LocalizedString(LocText.UI, "ui.ending_situation");
+        [Tooltip("심연에 들어왔을 때 상황 칸 글")]
+        [SerializeField] private LocalizedString _abyssText = new LocalizedString(LocText.UI, "ui.abyss");
+        [Tooltip("미로를 들여다보는 동안 상황 칸 글. {name}은 손님 이름, {layer}는 층 이름")]
+        [SerializeField] private LocalizedString _gazeSituationText = new LocalizedString(LocText.UI, "ui.gaze_situation");
+        [Tooltip("파편을 읽는 동안 상황 칸 글")]
+        [SerializeField] private LocalizedString _readingText = new LocalizedString(LocText.UI, "ui.reading");
+        [Tooltip("고를 수 없는 선택지 자리에 보이는 글")]
+        [SerializeField] private LocalizedString _lockedChoiceText = new LocalizedString(LocText.UI, "ui.locked_choice");
+        [Tooltip("선택지 번호와 글을 잇는 형식. {n}은 번호, {text}는 선택지 글")]
+        [SerializeField] private LocalizedString _choiceFormatText = new LocalizedString(LocText.UI, "ui.choice");
         // 위아래로 고를 수 있는 지금 보이는 버튼과 그 라벨, 그 목록이 바뀌었는지 알기 위한 장면 표시, 라벨의 원래 색
         [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
@@ -104,16 +119,16 @@ namespace EyeMaze
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
             {
                 EndingDef e = d.Ending.CurrentEnding;
-                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
+                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : LocText.Get(_endingSituationText, ("name", LocText.Name(personName)));
             }
-            else if (d.Judge.InAbyss) sit = Strings.Get("ui.abyss");
+            else if (d.Judge.InAbyss) sit = LocText.Get(_abyssText);
             else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
             {
                 MazeLayer layer = d.Explorer.CursorLayer;
-                string name = Strings.Name(personName);
+                string name = LocText.Name(personName);
                 // 부담감을 없애며 휴식 신호 안내 줄을 붙이던 것을 지움
-                sit = Strings.Get("ui.gaze_situation", ("name", name), ("layer", layer != null ? layer.DisplayName : ""));
-                if (d.Judge.IsReading) sit = Strings.Get("ui.reading");
+                sit = LocText.Get(_gazeSituationText, ("name", name), ("layer", layer != null ? layer.DisplayName : ""));
+                if (d.Judge.IsReading) sit = LocText.Get(_readingText);
                 gazing = true;
             }
             // 부담감을 없애며 휴식 신호 중 쉬자는 대사를 보이던 것을 지움
@@ -152,7 +167,7 @@ namespace EyeMaze
                 if (!show || i >= _optionLabels.Length) continue;
                 DialogueRunner.ChoiceView c = choices[i];
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
-                Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : Strings.Get("ui.locked_choice")));
+                Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : LocText.Get(_lockedChoiceText)));
                 // 빨간 문 질문의 답이면 글 끝에 그 답이 쓰는 구슬을 보임
                 if (i < _optionOrbs.Length && _optionOrbs[i] != null) PlaceOptionOrb(_optionOrbs[i], _optionLabels[i], c.OrbFlag);
 
@@ -285,7 +300,7 @@ namespace EyeMaze
         /// </summary>
         private string ChoiceText(int n, string text)
         {
-            return _showChoiceNumbers ? Strings.Get("ui.choice", ("n", n), ("text", text)) : text;
+            return _showChoiceNumbers ? LocText.Get(_choiceFormatText, ("n", n), ("text", text)) : text;
         }
 
         /// <summary>
@@ -483,7 +498,7 @@ namespace EyeMaze
         {
             if (_nameBox.activeSelf != show) _nameBox.SetActive(show);
             if (!show) return;
-            string name = Strings.Name(speaker);
+            string name = LocText.Name(speaker);
             if (_nameLabel.text != name) _nameLabel.text = name;
         }
 
