@@ -329,6 +329,8 @@ namespace EyeMaze
             if (_eye == null && _maze != null) _eye = _maze.GetComponentInParent<EyeVisual>();
             if (_eye != null) _eye.Closed = _blink != null ? _blink.Amount : 0f;
             if (_eyeEmotion != null) _eyeEmotion.Tick(dt, _state.Mode == Mode.Gaze, _eye);
+            // 지금 상대의 핵심 감정 색을 미로에 넘겨 안쪽 깊이일수록 그 색으로 짙어지게 한다.
+            if (Application.isPlaying && _maze != null) _maze.EmotionTint = Client.ActiveCase != null ? Client.ActiveCase.MazeColor : (Color?)null;
 
             // 벽에 부딪힌 뒤 밀려남, 대기 시간, 초점 요동과 잠긴 문에서 떨어져 있던 시간, 파편을 읽은 뒤의 벽 변화, 깜빡임 시간을 진행한다.
             if (_movement != null) _movement.Tick(dt);

@@ -14,7 +14,8 @@ namespace EyeMaze
     public class EyeVisual : MonoBehaviour
     {
         // 눈꺼풀 덮개 그리기 상수 추가
-        private const int COVER_COLUMNS = 33;
+        // 덮개가 그림 눈 윤곽 곡선을 매끄럽게 따르도록 열을 늘림
+        private const int COVER_COLUMNS = 65;
         private const int COVER_SORTING_ORDER = 21;
         private const float COVER_MARGIN = 0.05f;
         // 눈물 메시 그리기 상수 추가
@@ -46,6 +47,16 @@ namespace EyeMaze
         // 눈을 감을 때 덮는 색 추가
         [Tooltip("눈을 감을 때 눈 안쪽을 덮는 색")]
         [SerializeField] private Color _lidCoverColor = Color.black;
+        // 아래 눈꺼풀이 맡는 몫
+        [Tooltip("눈을 감을 때 아래 눈꺼풀이 올라오는 몫. 0.5면 위아래가 가운데에서 만나고, 작을수록 위 눈꺼풀이 더 많이 내려와 아래쪽에서 만난다")]
+        [SerializeField, Range(0f, 0.5f)] private float _lowerLidShare = 0.5f;
+        // 덮개와 속눈썹이 그림 눈 윤곽을 따르도록 위·아래 눈꺼풀 윤곽 곡선 추가
+        [Tooltip("뜬 눈의 위 눈꺼풀 윤곽. 가로 0~1(왼쪽 눈꼬리~오른쪽 눈꼬리)에서 흰자 반높이의 몇 배 높이인지")]
+        [SerializeField] private AnimationCurve _upperLidShape = new AnimationCurve(
+            new Keyframe(0f, 0f, 3f, 3f), new Keyframe(0.5f, 1f, 0f, 0f), new Keyframe(1f, 0f, -3f, -3f));
+        [Tooltip("뜬 눈의 아래 눈꺼풀 윤곽. 가로 0~1에서 흰자 반높이의 몇 배 깊이인지")]
+        [SerializeField] private AnimationCurve _lowerLidShape = new AnimationCurve(
+            new Keyframe(0f, 0f, 3f, 3f), new Keyframe(0.5f, 1f, 0f, 0f), new Keyframe(1f, 0f, -3f, -3f));
         [Tooltip("윗눈꺼풀 선 두께")]
         [SerializeField, FormerlySerializedAs("lidWidth")] private float _lidWidth = 0.22f;
         [Tooltip("눈꼬리 쪽으로 눈꺼풀 선이 흰자보다 더 뻗는 정도")]
@@ -111,6 +122,16 @@ namespace EyeMaze
         // 그릴 때 쓰는 눈꺼풀 닫힘과 눈물 수위 (기존 값과 감정 값 중 큰 쪽)
         private float DrawnClosed => Mathf.Max(_closed, _emotionClosed);
         private float DrawnTearLevel => Mathf.Max(_tearLevel, _emotionTearLevel);
+        // 위 눈꺼풀 가장자리가 흰자 반높이의 몇 배 자리에 있는지. 다 감기면 아래 눈꺼풀이 이 선까지 올라와 만난다
+        private float UpperLidRatio => 1f - 2f * (1f - _lowerLidShare) * DrawnClosed;
+
+        // 속눈썹이 같은 프레임의 덮개에 맞추도록 덮개를 그린 횟수와 그때의 닫힘·비율을 공개
+        /// <summary>눈꺼풀 덮개를 다시 그린 횟수. 값이 바뀌면 덮개 모양도 바뀐 것이다.</summary>
+        public int LidDrawCount { get; private set; }
+        /// <summary>덮개를 마지막으로 그릴 때 쓴 눈꺼풀 닫힘 (0~1)</summary>
+        public float CoverClosed { get; private set; }
+        /// <summary>덮개를 마지막으로 그릴 때 위 눈꺼풀 가장자리가 뜬 눈 윤곽의 몇 배 높이에 있었는지 (1 = 뜸)</summary>
+        public float CoverUpperRatio { get; private set; } = 1f;
 
         /// <summary>눈물 수위 (0 = 없음, 1 = 가득)</summary>
         public float TearLevel { get => _tearLevel; set => _tearLevel = Mathf.Clamp01(value); }
@@ -119,16 +140,33 @@ namespace EyeMaze
         public float Closed { get => _closed; set => _closed = Mathf.Clamp01(value); }
 
         /// <summary>
-        /// 윗눈꺼풀이 지나는 점을 계산한다. 눈이 감길수록 가운데 선으로 내려온다.
-        /// t(0 = 왼쪽 눈꼬리, 1 = 오른쪽 눈꼬리)와 _closed, _emotionClosed 중 큰 값을 사용하며, 로컬 좌표를 반환한다.
+        /// 윗눈꺼풀이 지나는 점을 계산한다. 눈이 감길수록 아래 눈꺼풀과 만나는 선으로 내려온다.
+        /// t(0 = 왼쪽 눈꼬리, 1 = 오른쪽 눈꼬리)와 _closed, _emotionClosed 중 큰 값, _lowerLidShare를 사용하며, 로컬 좌표를 반환한다.
         /// </summary>
         public Vector3 UpperEdge(float t)
         {
             float x = Mathf.Lerp(-_scleraWidth * 0.5f, _scleraWidth * 0.5f, t);
             // 깜빡임과 감정의 눈꺼풀 닫힘 중 큰 값으로 그림
-            float y = _scleraHeight * 0.5f * _lens.Evaluate(Mathf.Clamp01(t)) * (1f - DrawnClosed);
+            // 위 눈꺼풀은 아래 눈꺼풀이 맡지 않은 나머지만큼 내려온다
+            float y = _scleraHeight * 0.5f * _lens.Evaluate(Mathf.Clamp01(t)) * UpperLidRatio;
             return new Vector3(x, y, 0f);
         }
+
+        // 속눈썹 뿌리 자리를 계산하도록 뜬 눈 윤곽 높이와 덮개 열 수를 공개
+        /// <summary>
+        /// 뜬 눈의 위 눈꺼풀 윤곽 높이를 로컬 단위로 계산한다.
+        /// t(0 = 왼쪽 눈꼬리, 1 = 오른쪽 눈꼬리), _scleraHeight, _upperLidShape를 사용하며, 눈 중심선에서 잰 높이를 반환한다.
+        /// </summary>
+        public float OpenUpperLidHeight(float t)
+        {
+            return _scleraHeight * 0.5f * _upperLidShape.Evaluate(Mathf.Clamp01(t));
+        }
+
+        /// <summary>흰자 가로 길이 (로컬 단위)</summary>
+        public float ScleraWidth => _scleraWidth;
+
+        /// <summary>눈꺼풀 덮개를 나누는 열 수. 속눈썹 메시도 같은 열에 맞춘다.</summary>
+        public int LidColumns => COVER_COLUMNS;
 
         void OnEnable() { _drawnKey = int.MinValue; }
         void OnValidate() { _drawnKey = int.MinValue; EyeHooks.Repaint(); }
@@ -148,7 +186,8 @@ namespace EyeMaze
             // 깜빡임 중에는 눈꺼풀 부분만 다시 그린다.
             bool shapeChanged = key != _drawnKey;
             // 감정의 눈꺼풀 닫힘이 바뀌어도 눈꺼풀을 다시 그림
-            int lidKey = HashCode.Combine(key, _closed, _emotionClosed, _lidCoverColor);
+            // 아래 눈꺼풀 몫이 바뀌어도 눈꺼풀을 다시 그린다
+            int lidKey = HashCode.Combine(key, _closed, _emotionClosed, _lidCoverColor, _lowerLidShare);
             if (!shapeChanged && lidKey == _drawnLidKey) return;
             _drawnKey = key;
             _drawnLidKey = lidKey;
@@ -238,7 +277,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 위아래 눈꺼풀이 덮은 영역을 메시로 그린다. Play 중에만 그리고 눈을 뜨고 있으면 숨긴다.
-        /// _closed와 _emotionClosed 중 큰 값, 흰자 크기, _lidCoverColor를 사용하며, 덮개 메시의 정점과 표시 상태를 바꾼다.
+        /// _closed와 _emotionClosed 중 큰 값, _lowerLidShare, 흰자 크기, _lidCoverColor를 사용하며, 덮개 메시의 정점과 표시 상태를 바꾼다.
         /// </summary>
         private void DrawCover()
         {
@@ -246,22 +285,31 @@ namespace EyeMaze
             if (_coverMesh == null) CreateCover();
             // 깜빡임과 감정의 눈꺼풀 닫힘 중 큰 값으로 덮음
             float closed = DrawnClosed;
+            // 속눈썹이 읽을 덮개 상태 기록
+            CoverClosed = closed;
+            CoverUpperRatio = UpperLidRatio;
+            LidDrawCount++;
             _coverRenderer.enabled = closed > 0f;
             if (!_coverRenderer.enabled) return;
 
             float halfWidth = _scleraWidth * 0.5f;
             float halfHeight = _scleraHeight * 0.5f;
-            float open = 1f - closed;
+            // 위 덮개는 많이 내려오고 아래 덮개는 아래 눈꺼풀 몫만큼만 올라온다
+            float upper = UpperLidRatio;
+            float meetRatio = 2f * _lowerLidShare - 1f;
             for (int i = 0; i < COVER_COLUMNS; i++)
             {
                 float t = i / (COVER_COLUMNS - 1f);
                 float x = Mathf.Lerp(-halfWidth, halfWidth, t);
-                float edge = halfHeight * _lens.Evaluate(t);
+                // 위·아래 덮개 가장자리가 그림 눈의 위·아래 윤곽 곡선을 따름
+                float upperEdge = halfHeight * _upperLidShape.Evaluate(t);
+                float lowerEdge = halfHeight * _lowerLidShape.Evaluate(t);
                 int v = i * 4;
-                _coverVertices[v] = new Vector3(x, edge + COVER_MARGIN, 0f);
-                _coverVertices[v + 1] = new Vector3(x, edge * open, 0f);
-                _coverVertices[v + 2] = new Vector3(x, -edge * open, 0f);
-                _coverVertices[v + 3] = new Vector3(x, -edge - COVER_MARGIN, 0f);
+                _coverVertices[v] = new Vector3(x, upperEdge + COVER_MARGIN, 0f);
+                _coverVertices[v + 1] = new Vector3(x, upperEdge * upper, 0f);
+                // 위아래 윤곽이 달라도 다 감기면 틈 없이 만나도록 아래 덮개는 위 덮개가 멈추는 선까지 올라옴
+                _coverVertices[v + 2] = new Vector3(x, Mathf.Lerp(-lowerEdge, upperEdge * meetRatio, closed), 0f);
+                _coverVertices[v + 3] = new Vector3(x, -lowerEdge - COVER_MARGIN, 0f);
                 for (int c = 0; c < 4; c++) _coverColors[v + c] = _lidCoverColor;
             }
             _coverMesh.vertices = _coverVertices;

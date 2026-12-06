@@ -9,6 +9,10 @@ namespace EyeMaze
     [ExecuteAlways]
     public class MazeGate : MonoBehaviour
     {
+        // 결 띠 문 셰이더에 선마다 넘기는 값
+        private static readonly int LENGTH_U = Shader.PropertyToID("_LengthU");
+        private static readonly int NEUTRAL_COLOR = Shader.PropertyToID("_NeutralColor");
+
         [Header("위치")]
         [Tooltip("이 문이 있는 원호 자리 (ring과 ring+1 사이, 자기 층 기준 sector)")]
         [SerializeField, FormerlySerializedAs("ring")] private int _ring;
@@ -44,6 +48,8 @@ namespace EyeMaze
         [NonSerialized] private bool _dustEmitted;
         [NonSerialized] private ParticleSystem _dust;
         [NonSerialized] private float _reveal = -1f;
+        // 결 띠 문 셰이더에 선 길이와 흑백 부분 색을 넘기는 값 묶음
+        [NonSerialized] private MaterialPropertyBlock _fiberBlock;
         private IrisMaze _maze;
 
         public int Ring => _ring;
@@ -177,13 +183,15 @@ namespace EyeMaze
             _drawnKey = key;
 
             float d = _maze.SectorDeg;
-            Shapes.SetArc(_line, _maze.RingInner(_ring), _sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f, 6);
             // 잠긴 문 굵기에 문마다 정한 배율을 곱함
             _line.widthMultiplier = _maze.WallWidthNow * (open ? 1.2f : 2.4f * _lockedWidthScale);
+            SetGateArc(_sector * d + d * 0.12f, (_sector + 1) * d - d * 0.12f);
             // 깊이를 오가는 동안에는 반투명 대신 바탕색과 섞어 흐리게 한다.
             Color c = _maze.FadeToBackground(open ? _openColor : _lockedColor);
             // 문 색에 표시 투명도를 곱함
             c.a *= Mathf.Lerp(0.5f, 1f, _maze.WallAlpha) * _maze.FocusAlpha * _visualAlpha * (dissolved ? 0f : 1f) * (open ? 1f : _pulseAlpha) * depthShow;
+            // Play 중 결 띠 문이 바탕색에 거의 다 녹으면 벽과 같이 투명해지게 한다.
+            if (Application.isPlaying) c.a *= _maze.WallFadeAlpha(_maze.DepthBackground.HasValue ? _maze.DepthFade : 1f);
             Shapes.SetColor(_line, c);
             _line.sortingOrder = 6;
         }
@@ -200,7 +208,7 @@ namespace EyeMaze
             if (!_dustEmitted)
             {
                 _dustEmitted = true;
-                Shapes.SetArc(_line, _maze.RingInner(_ring), from, to, 6);
+                SetGateArc(from, to);
                 EmitDust(from, to);
             }
             _dustT += Time.deltaTime;
@@ -211,6 +219,41 @@ namespace EyeMaze
             if (progress < 1f) return;
             _dustT = -1f;
             _drawnKey = int.MinValue;
+        }
+
+        /// <summary>
+        /// 문 선을 고리 호로 그린다. Play 중에는 결 띠 재질을 입히고, 끝 그림이 둥근 끝을 맡도록 둥근 끝 꼭짓점을 끈 뒤 호를 양쪽으로 굵기 절반씩 늘려 같은 길이로 보이게 한다.
+        /// from, to(호 각도), _line의 굵기, 미로의 문 재질을 사용하며, _line의 점·재질·끝 꼭짓점·결 배율과 _fiberBlock을 바꾼다.
+        /// </summary>
+        private void SetGateArc(float from, float to)
+        {
+            float radius = _maze.RingInner(_ring);
+            int segments = 6;
+            // 에디트 모드에서는 저장된 선 재질과 둥근 끝을 그대로 둔다.
+            if (!Application.isPlaying)
+            {
+                Shapes.SetArc(_line, radius, from, to, segments);
+                return;
+            }
+            Material fiber = _maze.GateMaterial;
+            float width = Mathf.Max(0.0001f, _line.widthMultiplier);
+            float pad = width * 0.5f / Mathf.Max(0.0001f, radius) * Mathf.Rad2Deg;
+            Shapes.SetArc(_line, radius, from - pad, to + pad, segments);
+            _line.sharedMaterial = fiber;
+            _line.numCapVertices = 0;
+            _line.textureMode = LineTextureMode.Tile;
+            // 띠 그림 한 장이 문 굵기의 (가로 ÷ 세로)배 길이마다 반복되게 한다.
+            Texture tile = fiber.mainTexture;
+            float repeat = width * tile.width / tile.height;
+            _line.textureScale = new Vector2(1f / repeat, 1f);
+            // 셰이더가 끝 그림 자리를 알 수 있게, 호를 곧은 선으로 나눈 길이의 합을 띠 반복 단위로 넘긴다.
+            float step = (to - from + pad * 2f) / segments * Mathf.Deg2Rad;
+            float length = segments * 2f * radius * Mathf.Sin(step * 0.5f);
+            _fiberBlock ??= new MaterialPropertyBlock();
+            _line.GetPropertyBlock(_fiberBlock);
+            _fiberBlock.SetFloat(LENGTH_U, length / repeat);
+            _fiberBlock.SetColor(NEUTRAL_COLOR, _maze.FadeToBackground(Color.white));
+            _line.SetPropertyBlock(_fiberBlock);
         }
 
         /// <summary>
