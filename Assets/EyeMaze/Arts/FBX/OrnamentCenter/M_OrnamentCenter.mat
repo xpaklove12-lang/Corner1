@@ -8,17 +8,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_OrnamentCenter
-  m_Shader: {fileID: -6465566751694194690, guid: ffafc13a321a40141a6221ce906d375d, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 4ebce3c6691ea7246a444d86ece20535, type: 3}
   m_Parent: {fileID: 2100000, guid: 8321d44a1bf4d5f4f80805b3aa6e3dab, type: 2}
   m_ModifiedSerializedProperties: 2
-  m_ValidKeywords:
-  - _POINT_SAMPLING
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -44,8 +44,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _Brightness: 2
+    - _LightSoftness: 0.286
+    - _LightThreshold: 0
     - _Metallic: 0.885
     - _NormalStrength: 1.872
+    - _POINT_SAMPLING: 0
+    - _PatternThreshold: 0.226
     - _Saturation: 2
     - _Smoothness: 0.493
     m_Colors:

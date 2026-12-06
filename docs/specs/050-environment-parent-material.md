@@ -37,8 +37,8 @@
 
 | 구분 | 이름 | 역할 |
 |------|------|------|
-| 셰이더 그래프 | `Assets/EyeMaze/Arts/FBX/Level/SG_EnvironmentParts.shadergraph` | 환경 공용 Lit 셰이더 |
-| HLSL | `Assets/EyeMaze/Arts/FBX/Level/EnvironmentParts.hlsl` | Custom Function 본문 |
+| 셰이더 그래프 | `Assets/EyeMaze/Arts/SG/SG_EnvironmentParts.shadergraph` | 환경 공용 Lit 셰이더 |
+| HLSL | `Assets/EyeMaze/Arts/SG/EnvironmentParts.hlsl` | Custom Function 본문 |
 | 머티리얼 | `M_EnvironmentParts.mat` | 부모. 전체 공통 값 보관 |
 | 머티리얼 Variant | `M_desk`, `M_Cavinet`, `M_Corridor`, `M_LevelTile_01`, `T_wide_monitor` | 자식. 텍스처와 고유 값만 덮어씀 |
 | 프리팹 | 해당 없음 | 해당 없음 |

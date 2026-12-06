@@ -8,17 +8,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MI_Book 02
-  m_Shader: {fileID: -6465566751694194690, guid: ffafc13a321a40141a6221ce906d375d, type: 3}
+  m_Shader: {fileID: -6465566751694194690, guid: 4ebce3c6691ea7246a444d86ece20535, type: 3}
   m_Parent: {fileID: 2100000, guid: 3b1e6b5adbdb4fb4e93a7c5584a94db8, type: 2}
   m_ModifiedSerializedProperties: 2
-  m_ValidKeywords:
-  - _POINT_SAMPLING
+  m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 

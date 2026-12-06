@@ -92,3 +92,13 @@ SDD 작업을 시작할 때 이 파일을 가장 먼저 읽는다.
 | 049 | `specs/049-max-texel-density-tool.md` | 3ds Max에서 텍셀 밀도를 측정하고 목표값에 맞게 UV를 스케일하는 MAXScript 도구 | 구현완료 |
 | 050 | `specs/050-environment-parent-material.md` | 환경 공용 URP 셰이더 그래프와 부모 머티리얼, 기존 환경 머티리얼의 Variant 전환 | 작성중 |
 | 051 | `specs/051-fbx-material-auto-remap.md` | FBX 임포트 시 Max 머티리얼과 같은 이름의 Unity 머티리얼을 자동 Remap하고, 없으면 M_EnvironmentParts 연결 | 구현완료 |
+| 052 | `specs/052-environment-noir-shader.md` | 빛 닿는 곳(실시간, 라이트맵)은 흰색, 아닌 곳은 검은색으로 그리는 환경 흑백 Unlit 셰이더와 부모 셰이더 교체 전환 | 구현완료 |
+| 053 | `specs/053-noir-screen-outline.md` | 깊이와 노멀 차이로 물체 경계에 검은 외곽선을 그리는 PC 렌더러 풀스크린 패스 | 구현완료 |
+| 054 | `specs/054-environment-occlusion-map.md` | 환경 공용 셰이더에 AO 맵 입력을 추가해 Ambient Occlusion 출력에 연결 | 구현완료 |
+| 055 | `specs/055-environment-wind-shader.md` | 표면 Sub Graph에 꼭짓점 흔들림을 더한 컬러, 흑백 바람 셰이더와 씬 바람 설정 컴포넌트, 프리셋 머티리얼 | 구현완료 |
+| 056 | `specs/056-environment-surface-subgraph.md` | 환경 컬러, 흑백 셰이더의 표면 계산을 Sub Graph 두 개로 분리해 파생 셰이더와 공유 | 구현완료 |
+| 057 | `specs/057-occlusion-strength-noir-reflection.md` | 환경 셰이더 AO 세기 조절과 흑백 셰이더의 Reflection Probe 반사 | 구현완료 |
+| 058 | `specs/058-noir-shadow-outline-albedo.md` | 어두운 바탕 위 외곽선을 흰 선으로 바꾸고, 흑백 셰이더가 텍스처 밝기를 빛에 곱해 무늬를 드러냄 | 구현완료 |
+| 059 | `specs/059-noir-light-color.md` | 흑백 셰이더의 흰 영역이 받은 조명 색을 띠게 하는 Light Color Influence | 구현완료 |
+| 060 | `specs/060-noir-glass-shader.md` | 투명하게 창밖을 보이면서 반사와 가장자리만 흰 하이라이트로 그리는 흑백 유리 셰이더와 SM_Glass 적용 | 구현완료 |
+| 061 | `specs/061-environment-art-package.md` | 카메라, 후처리, 모델, 라이팅, 머티리얼, 텍스처, 셰이더를 폴더 구조 그대로 unitypackage로 내보냄 | 구현완료 |
