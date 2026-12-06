@@ -14,7 +14,7 @@ namespace EyeMaze
     public class EyeVisual : MonoBehaviour
     {
         // 눈꺼풀 덮개 그리기 상수 추가
-        // 덮개가 그림 눈 윤곽 곡선을 매끄럽게 따르도록 열을 늘림
+        // 덮개 열 수. 그림 눈 윤곽 곡선을 매끄럽게 따를 만큼 둔다
         private const int COVER_COLUMNS = 65;
         private const int COVER_SORTING_ORDER = 21;
         private const float COVER_MARGIN = 0.05f;
@@ -50,7 +50,7 @@ namespace EyeMaze
         // 아래 눈꺼풀이 맡는 몫
         [Tooltip("눈을 감을 때 아래 눈꺼풀이 올라오는 몫. 0.5면 위아래가 가운데에서 만나고, 작을수록 위 눈꺼풀이 더 많이 내려와 아래쪽에서 만난다")]
         [SerializeField, Range(0f, 0.5f)] private float _lowerLidShare = 0.5f;
-        // 덮개와 속눈썹이 그림 눈 윤곽을 따르도록 위·아래 눈꺼풀 윤곽 곡선 추가
+        // 덮개와 속눈썹이 따르는 그림 눈의 위·아래 눈꺼풀 윤곽
         [Tooltip("뜬 눈의 위 눈꺼풀 윤곽. 가로 0~1(왼쪽 눈꼬리~오른쪽 눈꼬리)에서 흰자 반높이의 몇 배 높이인지")]
         [SerializeField] private AnimationCurve _upperLidShape = new AnimationCurve(
             new Keyframe(0f, 0f, 3f, 3f), new Keyframe(0.5f, 1f, 0f, 0f), new Keyframe(1f, 0f, -3f, -3f));
@@ -277,7 +277,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 위아래 눈꺼풀이 덮은 영역을 메시로 그린다. Play 중에만 그리고 눈을 뜨고 있으면 숨긴다.
-        /// _closed와 _emotionClosed 중 큰 값, _lowerLidShare, 흰자 크기, _lidCoverColor를 사용하며, 덮개 메시의 정점과 표시 상태를 바꾼다.
+        /// _closed와 _emotionClosed 중 큰 값, _lowerLidShare, _upperLidShape·_lowerLidShape, 흰자 크기, _lidCoverColor를 사용하며,
+        /// 덮개 메시의 정점과 표시 상태, 속눈썹이 읽는 LidDrawCount·CoverClosed·CoverUpperRatio를 바꾼다.
         /// </summary>
         private void DrawCover()
         {
