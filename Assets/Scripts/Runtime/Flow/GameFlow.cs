@@ -40,6 +40,18 @@ namespace EyeMaze
         // 상대가 들어오기 전에 문 열리는 소리를 낼 앞당김 시간 추가
         [Tooltip("그 사람이 들어오기 시작하기 몇 초 전에 문 열리는 소리를 낼지. 소리 파일에서 문이 다 열리는 순간까지의 길이로 맞춘다")]
         [SerializeField, Min(0f)] private float _doorSoundLeadSeconds = 0.56f;
+        [Tooltip("지정하면 그 사람이 들어오기 전에 이 문 Animator의 상태를 한 번 재생하고, 정한 만큼 진행되면 들어온다. 문 소리는 문이 움직이기 시작할 때 낸다. 비우면 문 없이 들어온다")]
+        [SerializeField] private Animator _arrivalDoor;
+        [Tooltip("Bool을 켜면 재생되는 문 Animator 상태 이름. 이 상태의 진행도로 들어오고 나가는 때를 정한다")]
+        [SerializeField] private string _arrivalDoorState = "OpenDoor";
+        [Tooltip("문 애니메이션이 이만큼 진행되면 들어오기 시작한다 (0~1, 1이면 다 끝난 뒤)")]
+        [SerializeField, Range(0f, 1f)] private float _arrivalDoorEnterAt = 1f;
+        [Tooltip("문 Animator에서 켜면 문 애니메이션이 한 번 재생되는 Bool 파라미터 이름. 애니메이션이 시작되면 다시 끈다")]
+        [SerializeField] private string _doorOpenBool = "OnCharIn";
+        [Tooltip("켜면 엔딩 뒤 손님이 나갈 때(혼자 남은 시간의 '손님이 나간다'가 켜진 씬) 문 애니메이션을 재생하고, 문이 열리면 손님이 나간다")]
+        [SerializeField] private bool _doorOpensOnLeave;
+        [Tooltip("나갈 때 문 애니메이션이 이만큼 진행되면(문이 다 열리면) 손님이 나가기 시작한다 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _leaveDoorExitAt = 0.4f;
 
         [Header("다음 씬")]
         [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
@@ -95,6 +107,14 @@ namespace EyeMaze
         [NonSerialized] private bool _arrived;
         // 문 열리는 소리를 냈는지 표시 추가
         [NonSerialized] private bool _doorSounded;
+        // 들어오기 전 문 애니메이션이 재생 중인지
+        [NonSerialized] private bool _doorOpening;
+        // 문이 열리기를 기다렸다가 나갈 손님
+        [NonSerialized] private Client _leavingThroughDoor;
+        // 지금 문 애니메이션이 한 번이라도 재생 상태에 들어갔는지
+        [NonSerialized] private bool _doorSeenPlaying;
+        // 눈 속으로 빨려 들어가는 연출의 진행도 (0~1)
+        [NonSerialized] private float _diveProgress;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -177,6 +197,7 @@ namespace EyeMaze
             }
             // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
             TickArrival(dt);
+            TickLeaveDoor();
             // 기록을 다 써서 끝났으면 입력을 받지 않고 화면을 어둡게 하는 처리 추가
             if (_recordEnded)
             {
@@ -309,6 +330,7 @@ namespace EyeMaze
                     _timer += dt / Mathf.Max(0.05f, _zoomDuration);
                     float d = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_timer));
                     FlowCam.ZoomToward(_deskView.GuestEyePosition, _deskView.DiveSize, d);
+                    _diveProgress = d;
                     _fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, _timer));
                     if (_timer >= 1f) FinishDive();
                     break;
@@ -320,6 +342,18 @@ namespace EyeMaze
             }
 
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+        }
+
+        void LateUpdate()
+        {
+            if (!Application.isPlaying || _deskView == null) return;
+            // 책상 화면이 보이는 동안만 원근 카메라를 쓰고, 독백, 눈 화면, 미로, 줌 연출에서는 원래 카메라로 돌린다.
+            // 독백의 검은 화면이 걷히기 시작하면 책상 화면이 비쳐 보이므로 그때부터 원근 카메라를 쓴다.
+            // 눈 속으로 빨려 들어가는 동안에도 원근 카메라로 다가가고, 화면이 다 어두워져 미로로 넘어갈 때 원래 카메라로 돌린다.
+            bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
+            FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
+            if (deskShown && _state == State.Dive)
+                FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
         }
 
         /// <summary>
@@ -408,22 +442,75 @@ namespace EyeMaze
         // 시작 독백 뒤 상대가 들어오는 메서드 추가
         /// <summary>
         /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
-        /// 들어오기 _doorSoundLeadSeconds 전에는 문 열리는 소리를 한 번 낸다.
-        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds, _doorSoundLeadSeconds를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
+        /// 문이 없으면 들어오기 _doorSoundLeadSeconds 전에 문 열리는 소리를 한 번 낸다. 문이 있으면 문 Animator의 Bool을 켜 문 애니메이션을 재생하고 소리를 낸 뒤, _arrivalDoorEnterAt만큼 진행되면 들어오게 한다.
+        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds, _doorSoundLeadSeconds, _arrivalDoor를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
         /// </summary>
         private void TickArrival(float dt)
         {
             if (_arrived || _arrivesAfterMonologue == null) return;
+            if (_doorOpening)
+            {
+                if (DoorProgress() < _arrivalDoorEnterAt) return;
+                _doorOpening = false;
+                _arrived = true;
+                _arrivesAfterMonologue.Present = true;
+                return;
+            }
             _arriveTimer += dt;
             // 문이 다 열리는 순간이 들어오기 시작하는 순간과 맞도록 문 소리를 앞당겨 내는 처리 추가
-            if (!_doorSounded && _arriveTimer >= _arriveDelaySeconds - _doorSoundLeadSeconds)
+            if (_arrivalDoor == null && !_doorSounded && _arriveTimer >= _arriveDelaySeconds - _doorSoundLeadSeconds)
             {
                 _doorSounded = true;
                 GameSound.Play(SoundCue.DoorOpen);
             }
             if (_arriveTimer < _arriveDelaySeconds) return;
+            if (_arrivalDoor != null)
+            {
+                // 문을 한 번 재생하고, 문이 움직이기 시작할 때 소리를 낸다.
+                _doorOpening = true;
+                StartDoor();
+                return;
+            }
             _arrived = true;
             _arrivesAfterMonologue.Present = true;
+        }
+
+        /// <summary>
+        /// 문 Animator의 Bool을 켜 문 애니메이션을 한 번 시작하고 문 소리를 낸다.
+        /// _arrivalDoor와 _doorOpenBool을 사용하며, _doorSeenPlaying을 지운다.
+        /// </summary>
+        private void StartDoor()
+        {
+            _doorSeenPlaying = false;
+            _arrivalDoor.SetBool(_doorOpenBool, true);
+            GameSound.Play(SoundCue.DoorOpen);
+        }
+
+        /// <summary>
+        /// 시작한 문 애니메이션의 진행도를 구한다. 문 상태에 들어가면 Bool을 다시 꺼 애니메이션이 끝나면 닫힌 상태로 돌아가게 한다.
+        /// _arrivalDoor, _arrivalDoorState, _doorOpenBool을 사용하며, 시작 전 0, 재생 중 진행도, 끝난 뒤 1을 반환하고 _doorSeenPlaying을 바꾼다.
+        /// </summary>
+        private float DoorProgress()
+        {
+            AnimatorStateInfo door = _arrivalDoor.GetCurrentAnimatorStateInfo(0);
+            if (door.IsName(_arrivalDoorState))
+            {
+                _doorSeenPlaying = true;
+                _arrivalDoor.SetBool(_doorOpenBool, false);
+                return door.normalizedTime;
+            }
+            return _doorSeenPlaying ? 1f : 0f;
+        }
+
+        /// <summary>
+        /// 엔딩 뒤 나갈 손님이 문이 열리기를 기다리는 중이면, 문이 _leaveDoorExitAt만큼 열렸을 때 나가게 한다.
+        /// _leavingThroughDoor와 문 진행도를 사용하며, 그 손님의 Present를 끄고 _leavingThroughDoor를 지운다.
+        /// </summary>
+        private void TickLeaveDoor()
+        {
+            if (_leavingThroughDoor == null || DoorProgress() < _leaveDoorExitAt) return;
+            _leavingThroughDoor.Present = false;
+            _leavingThroughDoor = null;
         }
 
         /// <summary>
@@ -500,6 +587,7 @@ namespace EyeMaze
         {
             _state = State.Dive;
             _timer = 0f;
+            _diveProgress = 0f;
             FlowCam.BeginZoom(_fieldCamSize);
             if (_director != null) _director.SetInputEnabled(false);
             // 방 소리를 담은 눈 속으로 들어가는 소리를 내고, 깔린 엔진과 공기 소리는 짧게 줄여 그 소리에 넘겨준다.
@@ -599,7 +687,16 @@ namespace EyeMaze
                 // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
                 if (_deskView == null) _conversation.Show(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
                 // 엔딩 뒤 손님이 방을 나가게 하는 처리 추가
-                if (_deskView != null && _guestLeavesAfterEnding) _currentNpc.Present = false;
+                if (_deskView != null && _guestLeavesAfterEnding)
+                {
+                    // 문을 쓰면 문을 먼저 열고, 문이 열린 뒤에 손님이 나간다.
+                    if (_arrivalDoor != null && _doorOpensOnLeave && Application.isPlaying)
+                    {
+                        _leavingThroughDoor = _currentNpc;
+                        StartDoor();
+                    }
+                    else _currentNpc.Present = false;
+                }
             }
             // 부담감을 없애며 쉬어 주고 돌아왔을 때 내담자의 리액션을 보여 주던 것을 지움
             _returnResolved = false;
