@@ -127,8 +127,8 @@ namespace EyeMaze
             // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             // 미로를 걷다 시작한 대화는 장면 글을 대화 칸에만 보이도록 가운데 창을 띄우지 않음
             bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            // 책상 화면의 시작 대화는 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            bool deskTalk = d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
+            // 책상 화면의 시작 대화와 엔딩은 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
+            bool deskTalk = d.SituationInDialogue && (d.CurrentMode == EyeMazeDirector.Mode.Talk || d.CurrentMode == EyeMazeDirector.Mode.Ending);
             _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.Keys.View.AutoTalk || d.Combine.IsCombining ? null : sit);
             // 기다릴 때 상황 글로 상황 창이 열린 순간 그 줄에 정한 소리를 낸다.
             if (idleLine && !situationWasOpen && ModalInput.IsOpen(Modal.Situation)) GameSound.NoteSceneLine(EndingScript.Idle);

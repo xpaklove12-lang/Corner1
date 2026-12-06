@@ -192,15 +192,18 @@ namespace EyeMaze
             bool blocked = ModalInput.Blocks(Modal.Encounter | Modal.Call);
             Keyboard kb = blocked ? null : Keyboard.current;
             Gamepad pad = blocked ? null : Gamepad.current;
+            // 선택지를 고른 그 누름은 대답 첫 줄을 넘기거나 다 보여 주는 데 쓰지 않는다.
+            bool justChose = _state == State.Encounter && _director != null && _director.Dialogue.ResponseJustBegan;
             if (kb != null)
             {
                 // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
-                bool endingLines = _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse);
+                bool endingLines = !justChose && _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse);
                 bool readingLines = _state == State.Encounter && _director != null && _director.Judge.IsReading;
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
-                interact = kb.enterKey.wasPressedThisFrame || spaceAdvance;
+                bool enter = kb.enterKey.wasPressedThisFrame && !justChose;
+                interact = enter || spaceAdvance;
                 leave = kb.qKey.wasPressedThisFrame;
-                bool skip = kb.xKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || spaceAdvance
+                bool skip = kb.xKey.wasPressedThisFrame || enter || spaceAdvance
                             || (readingLines && kb.spaceKey.wasPressedThisFrame);
                 if (skip && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
             }
@@ -208,10 +211,10 @@ namespace EyeMaze
             {
                 if (_state == State.Field && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 // 선택지 결과 줄은 패드 아래 버튼으로도 넘긴다.
-                if (_state == State.Encounter && _director != null && _director.Dialogue.IsReadingResponse && pad.buttonSouth.wasPressedThisFrame) interact = true;
+                if (_state == State.Encounter && _director != null && _director.Dialogue.IsReadingResponse && !justChose && pad.buttonSouth.wasPressedThisFrame) interact = true;
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
                 // 글이 찍히는 중의 패드 A는 키보드처럼 글을 다 보여 주는 데만 쓴다.
-                if (pad.buttonSouth.wasPressedThisFrame && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
+                if (pad.buttonSouth.wasPressedThisFrame && !justChose && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 
@@ -354,10 +357,27 @@ namespace EyeMaze
 
         // 혼자 남은 시간 시작과 끝 메서드 추가
         /// <summary>
-        /// 손님이 나가 방이 비면 혼자 남은 시간을 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
-        /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// 손님이 나가 방이 비면 혼자 남은 시간을 시작한다. 그 손님의 상담에 혼자 남은 독백이 있으면 필드 글 상자로 한 줄씩 보인 뒤 시작한다.
+        /// left(방금 나간 손님)와 그 상담의 독백을 사용하며, 글 상자 상태를 바꾸거나 기록 기다리기를 시작한다.
         /// </summary>
         private void BeginAloneTime(Client left)
+        {
+            ClientCase leftCase = FindCase(left);
+            string alone = leftCase != null ? leftCase.AloneLines : null;
+            if (string.IsNullOrEmpty(alone))
+            {
+                WaitForRecord(left);
+                return;
+            }
+            // 독백을 다 넘겨야 기록을 기다리므로, 독백 중의 Space가 기록 안내를 띄우지 않는다.
+            _conversation.Show(null, null, new List<string>(alone.Split('\n')),() => WaitForRecord(left));
+        }
+
+        /// <summary>
+        /// 혼자 남아 상담 기록을 기다리기 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
+        /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// </summary>
+        private void WaitForRecord(Client left)
         {
             if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime);
             else FinishAloneTime();

@@ -2917,7 +2917,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uC9C0\uC6CC\uC9C0\uC9C0 \uC54A\uB294 \uADF8\uC744\uC74C"
+  _title: "\uB113\uC5B4\uC9C0\uB294 \uADF8\uC744\uC74C"
   _text: scene.memoryfragment.text.8
   _ring: 17
   _sector: 8
@@ -9371,7 +9371,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBC11\uC904 \uADF8\uC740 \uC2E0\uCCB4 \uC0AC\uC591\uC11C"
+  _title: "\uC544\uBB34\uAC83\uB3C4 \uB290\uB07C\uC9C0 \uBABB\uD558\uB294 \uC190"
   _text: scene.memoryfragment.text.8
   _ring: 16
   _sector: 4
@@ -11939,7 +11939,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uBC24\uB9C8\uB2E4 \uCF1C\uC9C4 \uC6A9\uC811 \uD1A0\uCE58"
+  _title: "\uACE0\uCE60 \uAC83 \uC5C6\uB294 \uBC24"
   _text: scene.memoryfragment.text.8
   _ring: 17
   _sector: 12

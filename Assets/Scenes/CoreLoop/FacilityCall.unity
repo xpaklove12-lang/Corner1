@@ -1951,7 +1951,7 @@ MonoBehaviour:
   - _button: {fileID: 7730000042}
     _nameText: {fileID: 7730000046}
     _statusText: {fileID: 7730000050}
-    _managerName: "\uC0DD\uBA85\uC7A5\uCE58 \uAD00\uB9AC\uC790"
+    _managerName: "\uC218\uBA74\uC7A5\uCE58 \uAD00\uB9AC\uC790"
     _callable: 0
   - _button: {fileID: 7730000055}
     _nameText: {fileID: 7730000059}
