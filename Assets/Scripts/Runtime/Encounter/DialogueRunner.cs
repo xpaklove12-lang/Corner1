@@ -98,6 +98,9 @@ namespace EyeMaze
         /// <summary>대답 줄을 넘기는 중이거나 마지막 줄을 막 넘긴 프레임이라 선택지를 고를 수 없는지. 마지막 줄을 넘긴 그 프레임의 Space가 들여다보기를 켜지 않게 한다</summary>
         public bool TalkKeysBlocked => IsReadingResponse || _response.JustFinished;
 
+        /// <summary>선택지를 골라 대답 첫 줄을 막 띄운 프레임인지. 고른 그 누름이 첫 줄을 넘기거나 다 보여 주지 않게 한다</summary>
+        public bool ResponseJustBegan => IsReadingResponse && _response.JustBegan;
+
         /// <summary>
         /// 선택지를 고를 수 있는지 판단한다.
         /// o의 need 플래그들을 사용하며, 모두 켜져 있으면 true를 반환한다.

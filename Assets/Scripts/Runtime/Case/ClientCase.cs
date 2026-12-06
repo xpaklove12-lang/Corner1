@@ -111,6 +111,8 @@ namespace EyeMaze
         public string GreetLines => EndingData?.Text(EndingScript.Greet);
         /// <summary>미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디. 회차 CSV의 @gaze이며 없으면 null이다.</summary>
         public string GazeLine => EndingData?.Text(EndingScript.Gaze);
+        /// <summary>손님이 나가 혼자 남았을 때 기록 전에 나오는 독백. 회차 CSV의 @alone이며 없으면 null이다.</summary>
+        public string AloneLines => EndingData?.Text(EndingScript.Alone);
         public string EntryLine => Strings.Scene(_entryLine);
         /// <summary>결말 목록. 엔딩 CSV가 있으면 그걸, 없으면 인스펙터의 목록을 쓴다.</summary>
         public List<EndingDef> Endings
