@@ -5498,7 +5498,7 @@ MonoBehaviour:
   _camera: {fileID: 0}
   _viewCamera: {fileID: 5655956102111256255}
   _viewRendererIndex: 1
-  _viewCameraShift: {x: 0.15, y: 0.08}
+  _viewCameraShift: {x: 0, y: 0}
   _layers:
   - _target: {fileID: 2702369505708573325}
     _weight: 0.15
