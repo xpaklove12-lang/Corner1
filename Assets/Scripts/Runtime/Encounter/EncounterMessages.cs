@@ -140,6 +140,17 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 주운 파편의 글을 대화 칸에 띄우지 않고 서술 글로 대화 기록에만 남긴다. 파편 글을 화면 옆에 띄울 때 쓴다.
+        /// text(파편 글)를 사용하며, 대화 기록을 바꾼다.
+        /// </summary>
+        public void LogInvestigation(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            string line = text.Replace("\\n", "\n").Trim();
+            DialogueLog.Add("", _ctx.Client.LogText(() => line));
+        }
+
+        /// <summary>
         /// 조사 글 차례의 맨 뒤에 한 줄을 넣는다.
         /// line을 사용하며, 조사 글 차례를 바꾼다.
         /// </summary>

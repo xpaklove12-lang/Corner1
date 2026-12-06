@@ -52,6 +52,7 @@ namespace EyeMaze
 
         bool RespawnMazeAfterReading { get; }
         Color SeenMarkColor { get; }
+        bool SideFragmentText { get; }
         float HiddenWallRevealSeconds { get; }
         float GatePushGap { get; }
         float TalkWallAlpha { get; }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 문에서 파편을 골라 쓰는 화면. 문 옆에서 Space로 문 화면을, 다른 곳에서 Tab으로 파편 보기 화면을 연다.
-    /// 열린 동안에는 시선 이동과 깜빡임을 멈춘다.
+    /// 열린 동안에는 시선 이동과 깜빡임을 멈춘다. 옆 파편 이름 고르기를 연결하면 가운데 구슬 줄과 글 대신 화면 옆 이름에서 고르고 아래 설명 칸에 적으며, Space 하나로 끼우기와 합치기를 한다.
     /// </summary>
     public class DoorScreen : MonoBehaviour
     {
@@ -26,6 +27,8 @@ namespace EyeMaze
         [SerializeField] private ClueCombiner _combiner;
         [Tooltip("미로를 그리는 카메라. 안내를 문 위에 놓을 때 쓴다")]
         [SerializeField] private Camera _camera;
+        [Tooltip("넣으면 가운데 구슬 줄과 이름·설명·안내 글을 숨기고, 화면 옆 파편 이름에서 골라 아래 설명 칸에 적으며, 조각은 Space로도 합친다. 비워 두면 지금처럼 구슬 줄에서 고른다")]
+        [SerializeField] private SideClueBrowser _sideBrowser;
 
         [Header("안내")]
         [SerializeField] private RectTransform _hint;
@@ -122,6 +125,12 @@ namespace EyeMaze
         private MazeGate Settled(MazeGate gate) => _director.Judge.IsBlinking ? null : gate;
 
         /// <summary>
+        /// 화면 옆 파편 이름에서 고르는 씬인지 판단한다.
+        /// _sideBrowser를 사용하며, 연결되어 있으면 true를 반환한다.
+        /// </summary>
+        private bool Side => _sideBrowser != null;
+
+        /// <summary>
         /// 화면을 열어 둘 수 있는 때인지 판단한다.
         /// 디렉터의 입력, 모드, 연출 상태를 사용하며, 열어 둘 수 있으면 true를 반환한다.
         /// </summary>
@@ -157,19 +166,27 @@ namespace EyeMaze
             bool selecting = _combiner.IsSelecting;
             int count = ShownCount();
             int indexBefore = _index;
-            if (kb != null && count > 0)
+            if (Side)
             {
-                if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) _index--;
-                if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) _index++;
-                _index = (_index + count) % count;
+                _sideBrowser.Step(selecting ? _director.Combine.CombineFirst : null, true);
+                SyncSideIndex();
             }
-            // 든 구슬은 상대로 고를 수 없어 그 자리를 건너뛴다.
-            if (selecting && count > 1 && Flag(Mathf.Clamp(_index, 0, count - 1)) == _director.Combine.CombineFirst)
+            else
             {
-                bool left = kb != null && (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame);
-                _index = (_index + (left ? count - 1 : 1)) % count;
+                if (kb != null && count > 0)
+                {
+                    if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) _index--;
+                    if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) _index++;
+                    _index = (_index + count) % count;
+                }
+                // 든 구슬은 상대로 고를 수 없어 그 자리를 건너뛴다.
+                if (selecting && count > 1 && Flag(Mathf.Clamp(_index, 0, count - 1)) == _director.Combine.CombineFirst)
+                {
+                    bool left = kb != null && (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame);
+                    _index = (_index + (left ? count - 1 : 1)) % count;
+                }
+                HoverSelect(count);
             }
-            HoverSelect(count);
             // 키나 마우스로 고른 구슬이 바뀌면 커서 소리를 낸다.
             if (_index != indexBefore) GameSound.Play(SoundCue.CursorMove);
             Refresh();
@@ -184,15 +201,18 @@ namespace EyeMaze
             // 대화 칸 글이 떠 있으면 Space는 글 넘기기에만 쓴다.
             bool space = kb.spaceKey.wasPressedThisFrame && !messageHeld;
             bool whole = !_director.Inventory.NeedsCombining(Flag(_index));
+            bool e = kb.eKey.wasPressedThisFrame;
+            // 옆 이름에서 고를 때는 Space 하나로 한다. 조각은 합치기를 시작하고, 문 앞이 아닌 곳의 온전한 구슬은 쓸 곳이 없어 흔든다.
+            bool sideCombine = Side && space && !whole;
             // 온전한 구슬은 합치지 않고 흔들어 알린다.
-            if (whole && (kb.eKey.wasPressedThisFrame || (selecting && space))) Shake(_index);
-            else if (selecting && (space || kb.eKey.wasPressedThisFrame))
+            if (whole && (e || (selecting && space) || (Side && space && _view != View.Door))) Shake(_index);
+            else if (selecting && (space || e))
             {
-                _combiner.PickSecond(Flag(_index), _orbs[_index].rectTransform);
+                _combiner.PickSecond(Flag(_index), Side ? _sideBrowser.SelectedRect : _orbs[_index].rectTransform);
                 if (!_combiner.IsSelecting) BeginStage();
             }
-            else if (kb.eKey.wasPressedThisFrame) _clueActions.CombineClue(Flag(_index), _slots[_index]);
-            else if (space && whole && _view == View.Door) _clueActions.UseClue(Flag(_index), _slots[_index]);
+            else if (e || sideCombine) _clueActions.CombineClue(Flag(_index), Side ? _sideBrowser.SelectedRect : _slots[_index]);
+            else if (space && whole && _view == View.Door) _clueActions.UseClue(Flag(_index), Side ? _sideBrowser.SelectedRect : _slots[_index]);
         }
 
         /// <summary>
@@ -210,11 +230,20 @@ namespace EyeMaze
             // 화면이 열리거나 닫히는 순간 창 소리를 낸다.
             if ((_view == View.Closed) != (view == View.Closed)) GameSound.Play(view == View.Closed ? SoundCue.PanelClose : SoundCue.PanelOpen);
             if (_view == View.Closed) _index = Mathf.Max(0, ShownCount() - 1);
+            bool wasOpen = _view != View.Closed;
             _view = view;
             _wrongFlag = null;
             _shakeT = 0f;
             bool open = view != View.Closed;
             if (_root != null) _root.SetActive(open);
+            // 옆 이름에서 고르면 열 때 가장 최근 이름을 고르고 가운데 구슬 줄을 숨긴다.
+            if (Side && open && !wasOpen)
+            {
+                ShowContent(true);
+                _sideBrowser.Begin();
+                SyncSideIndex();
+            }
+            else if (Side && !open) _sideBrowser.End();
             _director.SetPanelBrowsing(open);
             _director.SetBlinkPaused(open);
         }
@@ -229,7 +258,8 @@ namespace EyeMaze
             int count = ShownCount();
             _index = Mathf.Clamp(_index, 0, Mathf.Max(0, count - 1));
             _shakeT = Mathf.Max(0f, _shakeT - Time.unscaledDeltaTime);
-            for (int i = 0; i < _slots.Length; i++)
+            // 옆 이름에서 고를 때는 구슬 줄이 숨어 있어 그리지 않는다.
+            for (int i = 0; i < (Side ? 0 : _slots.Length); i++)
             {
                 bool show = i < count;
                 if (_slots[i].gameObject.activeSelf != show) _slots[i].gameObject.SetActive(show);
@@ -252,6 +282,7 @@ namespace EyeMaze
             bool selecting = _combiner.IsSelecting;
             if (count == 0)
             {
+                if (Side) _sideBrowser.ShowCaption(Strings.Get("ui.fragments_none"), Color.white, "", "");
                 SetText(_name, Strings.Get("ui.fragments_none"));
                 SetText(_description, "");
                 SetText(_notice, "");
@@ -260,13 +291,17 @@ namespace EyeMaze
             }
             string selected = Flag(_index);
             MemoryFragment f = inventory.ClueFragment(selected);
+            string description = f != null ? f.Text : inventory.ClueText(selected);
             SetText(_name, inventory.ClueTitle(selected));
-            SetText(_description, KeepWords(f != null ? f.Text : inventory.ClueText(selected)));
+            SetText(_description, KeepWords(description));
             bool broken = inventory.NeedsCombining(selected);
             if (selected != _wrongFlag) _wrongFlag = null;
-            SetText(_notice, broken ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "");
-            string keys = _view != View.Door ? (broken ? "ui.door_keys_browse" : "ui.door_keys_browse_whole")
-                : broken ? "ui.door_keys_broken" : "ui.door_keys_whole";
+            string notice = broken ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "";
+            SetText(_notice, notice);
+            // 옆 이름에서 고르면 이름, 안내, 설명을 아래 설명 칸에 적는다. 이름은 옆 이름과 같은 구슬 색이다.
+            if (Side) _sideBrowser.ShowCaption(inventory.ClueTitle(selected), _sideBrowser.NameColor(selected), description, notice);
+            string keys = _view != View.Door ? (broken ? (Side ? "ui.side_keys_browse" : "ui.door_keys_browse") : "ui.door_keys_browse_whole")
+                : broken ? (Side ? "ui.side_keys_door_broken" : "ui.door_keys_broken") : "ui.door_keys_whole";
             SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : keys));
         }
 
@@ -289,6 +324,7 @@ namespace EyeMaze
         {
             _shakeIndex = index;
             _shakeT = _shakeSeconds;
+            if (Side) _sideBrowser.Shake();
         }
 
         /// <summary>
@@ -308,6 +344,7 @@ namespace EyeMaze
             _stageGate = _openGate;
             _stageResetCount = _director.ResetCount;
             ShowContent(false);
+            if (Side) _sideBrowser.HideCaption();
         }
 
         /// <summary>
@@ -330,31 +367,50 @@ namespace EyeMaze
                 _director.Inquiry.ShowGateQuestion(_stageGate.RequiredFlag);
             }
             _index = Mathf.Max(0, ShownCount() - 1);
+            if (Side)
+            {
+                _sideBrowser.Begin();
+                SyncSideIndex();
+            }
             ShowContent(true);
             Refresh();
         }
 
         /// <summary>
-        /// 구슬 줄, 이름, 설명, 조작 안내를 보이거나 숨긴다. 어둠은 그대로 둔다.
-        /// show를 사용하며, 해당 오브젝트의 활성 상태를 바꾼다.
+        /// 옆 이름에서 고른 단서를 단서 목록의 자리 번호로 옮긴다. 고른 이름이 없으면 그대로 둔다.
+        /// _sideBrowser의 고른 단서와 단서 목록을 사용하며, _index를 바꾼다.
         /// </summary>
-        private void ShowContent(bool show)
+        private void SyncSideIndex()
         {
-            if (_slots.Length > 0 && _slots[0] != null) _slots[0].parent.gameObject.SetActive(show);
-            if (_name != null) _name.gameObject.SetActive(show);
-            if (_description != null) _description.gameObject.SetActive(show);
-            if (_keys != null) _keys.gameObject.SetActive(show);
-            _notice.gameObject.SetActive(show);
+            string selected = _sideBrowser.Selected;
+            if (selected == null) return;
+            IReadOnlyList<string> clues = _director.Inventory.Clues();
+            for (int i = 0; i < clues.Count; i++)
+                if (clues[i] == selected) _index = i;
         }
 
         /// <summary>
-        /// 합칠 상대를 고르는 동안 든 구슬이 문 화면 위에 보이도록 순서와 조합 바탕을 맞춘다.
-        /// _view와 조합 상태를 사용하며, 캔버스 순서와 조합 화면 바탕 표시를 바꾼다.
+        /// 구슬 줄, 이름, 설명, 조작 안내를 보이거나 숨긴다. 어둠은 그대로 둔다. 옆 이름에서 고르면 구슬 줄, 이름, 설명, 안내 글은 늘 숨긴다.
+        /// show와 _sideBrowser를 사용하며, 해당 오브젝트의 활성 상태를 바꾼다.
+        /// </summary>
+        private void ShowContent(bool show)
+        {
+            if (_slots.Length > 0 && _slots[0] != null) _slots[0].parent.gameObject.SetActive(show && !Side);
+            // 옆 이름에서 고르면 이름, 설명, 안내 글은 아래 설명 칸에 적으므로 가운데 글은 숨긴다.
+            if (_name != null) _name.gameObject.SetActive(show && !Side);
+            if (_description != null) _description.gameObject.SetActive(show && !Side);
+            if (_keys != null) _keys.gameObject.SetActive(show);
+            _notice.gameObject.SetActive(show && !Side);
+        }
+
+        /// <summary>
+        /// 합칠 상대를 고르는 동안 든 구슬이 문 화면 위에 보이도록 순서와 조합 바탕을 맞춘다. 옆 이름에서 고르면 늘 미로 UI 아래로 내려 어둠 위에 옆 이름이 보이게 한다.
+        /// _view, 조합 상태, _sideBrowser를 사용하며, 캔버스 순서와 조합 화면 바탕 표시를 바꾼다.
         /// </summary>
         private void Layer()
         {
             bool picking = _view != View.Closed && (_staging || _combiner.IsSelecting);
-            int order = picking ? _pickingOrder : _order;
+            int order = picking || Side ? _pickingOrder : _order;
             if (_root.activeInHierarchy && _canvas.sortingOrder != order) _canvas.sortingOrder = order;
             if (_combineBackdrop.enabled == picking) _combineBackdrop.enabled = !picking;
         }

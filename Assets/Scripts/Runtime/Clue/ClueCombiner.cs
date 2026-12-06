@@ -23,6 +23,8 @@ namespace EyeMaze
         [SerializeField] private KeyGraphic _keyA;
         [Tooltip("두 번째로 고른 구슬. 피벗을 가운데에 둔다")]
         [SerializeField] private KeyGraphic _keyB;
+        [Tooltip("켜면 두 구슬을 그리지 않는다. 화면 옆 파편 이름으로 합치는 씬에서 구슬 모양 없이 추리 대화만 보이게 한다. 흐름과 시간은 그대로다")]
+        [SerializeField] private bool _hideKeys;
 
         [Header("자리")]
         [Tooltip("화면 가운데에서 구슬들이 도는 중심까지의 거리(캔버스 단위)")]
@@ -164,8 +166,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 구슬을 단서의 모양과 색으로 맞추고 출발 자리에 작게 놓는다.
-        /// key, flag, from을 사용하며, 구슬의 모양, 깨짐, 색, 자리, 크기, 회전, 표시를 바꾼다.
+        /// 구슬을 단서의 모양과 색으로 맞추고 출발 자리에 작게 놓는다. _hideKeys가 켜져 있으면 보이지 않게 둔다.
+        /// key, flag, from, _hideKeys를 사용하며, 구슬의 모양, 깨짐, 색, 자리, 크기, 회전, 표시를 바꾼다.
         /// </summary>
         private void SetupKey(KeyGraphic key, string flag, RectTransform from)
         {
@@ -177,7 +179,7 @@ namespace EyeMaze
             key.rectTransform.position = from.position;
             key.rectTransform.localRotation = Quaternion.identity;
             key.rectTransform.localScale = Vector3.one * _startScale;
-            key.gameObject.SetActive(true);
+            key.gameObject.SetActive(!_hideKeys);
         }
 
         /// <summary>

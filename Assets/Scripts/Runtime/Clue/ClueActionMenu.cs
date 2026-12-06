@@ -20,6 +20,8 @@ namespace EyeMaze
         [SerializeField] private GateUnlockScene _gateScene;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
+        [Tooltip("넣으면 맞는 구슬을 끼울 때 문 여는 장면 대신 화면 옆 파편 이름을 문으로 날려 보낸 뒤 문을 연다. 비워 두면 지금처럼 문 여는 장면을 보인다")]
+        [SerializeField] private SideClueText _sideText;
 
         private string _target;
         private RectTransform _targetRow;
@@ -88,8 +90,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 열쇠를 지금 서 있는 잠긴 문의 자물쇠에 끼운다. 문 옆이 아니면 쓸 곳이 없다고 안내한다.
-        /// 맞으면 그 열쇠 색의 문 여는 장면을 보여 준 뒤 문을 열며 문 앞 대화를 시작하게 하고, 틀리면 튕겨 나오는 연출만 한다.
-        /// _target과 누른 줄의 열쇠 자리를 사용하며, 디렉터의 열쇠 사용 상태와 문구, 연출 상태를 바꾼다.
+        /// 맞으면 그 열쇠 색의 문 여는 장면을 보여 준 뒤(옆 파편 이름을 쓰면 이름을 문으로 날려 보낸 뒤) 문을 열며 문 앞 대화를 시작하게 하고, 틀리면 튕겨 나오는 연출만 한다.
+        /// _target과 누른 줄의 열쇠 자리, _sideText를 사용하며, 디렉터의 열쇠 사용 상태와 문구, 연출 상태를 바꾼다.
         /// </summary>
         private void Use()
         {
@@ -113,6 +115,13 @@ namespace EyeMaze
                     _director.Messages.Show(Strings.Get("msg.key_not_now"));
                     break;
                 case KeyGate.UseResult.Right:
+                    // 옆 파편 이름으로 고르는 씬에서는 구슬 모양 없이 이름 글자를 문으로 날려 보낸 뒤 문을 엶
+                    MazeGate gate = _director.Inquiry.QuestionGate;
+                    if (_sideText != null && gate != null)
+                    {
+                        _sideText.FlyInto(flag, gate.WorldCenter, _director.Keys.StartKeyTalk);
+                        break;
+                    }
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
                     // 장면 구슬을 문 화면 구슬과 같은 모양으로 그리도록 씨앗을 넘김
                     _gateScene.Open(color, KeyGraphic.SeedOf(flag), _director.Keys.StartKeyTalk);

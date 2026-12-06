@@ -22,6 +22,8 @@ namespace EyeMaze
         // 조합으로 만든 구슬과 그 색
         private readonly List<string> _madeKeys = new List<string>();
         private readonly Dictionary<string, Color> _madeKeyColors = new Dictionary<string, Color>();
+        // 조합 재료로 써서 다른 구슬에 합쳐진 단서
+        private readonly HashSet<string> _combinedAway = new HashSet<string>();
         // 단서별 조각 크기와 그 값을 계산한 대화. 대화가 바뀌면 다시 계산한다.
         private readonly Dictionary<string, float> _portionCache = new Dictionary<string, float>();
         private DialogueScript _portionScript;
@@ -57,6 +59,7 @@ namespace EyeMaze
             _consumed.Clear();
             _madeKeys.Clear();
             _madeKeyColors.Clear();
+            _combinedAway.Clear();
         }
 
         /// <summary>
@@ -165,8 +168,16 @@ namespace EyeMaze
             _madeKeyColors[made] = Color.Lerp(ClueColor(a), ClueColor(b), 0.5f);
             _consumed.Add(a);
             _consumed.Add(b);
+            _combinedAway.Add(a);
+            _combinedAway.Add(b);
             _madeKeys.Add(made);
         }
+
+        /// <summary>
+        /// 단서가 조합 재료로 쓰여 다른 구슬에 합쳐졌는지 판단한다. 문에 끼워 쓴 단서와 구별할 때 쓴다.
+        /// flag를 사용하며, 합쳐진 단서면 true를 반환한다.
+        /// </summary>
+        public bool IsCombinedAway(string flag) => _combinedAway.Contains(flag);
 
         /// <summary>
         /// 단서가 다른 단서와 합쳐야 하는 반쪽 구슬인지 판단한다. 어떤 combine 계기 장면의 두 단서 중 하나면 반쪽이고, 아니면 처음부터 온전한 구슬이다.

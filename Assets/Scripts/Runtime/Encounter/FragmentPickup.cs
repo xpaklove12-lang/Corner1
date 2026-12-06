@@ -166,13 +166,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 파편을 주운 뒤 처리를 바로 한다. 이 파편 뒤에 나타나는 파편, 기억의 자리 표시, 조사 글, 조합 안내, 파편 계기를 처리하고 단서가 들어왔다고 알린다.
-        /// f와 기억의 자리 색 설정을 사용하며, 추가 파편 표시, 파편의 기억의 자리 표시, 조사 글 차례, 기다리는 계기를 바꾼다.
+        /// 옆 파편 글 옵션이 켜져 있으면 파편 글을 대화 칸에 띄우지 않고 대화 기록에만 남긴다. 글은 화면 옆 글 칸이 단서가 들어왔다는 알림을 받아 띄운다.
+        /// f와 기억의 자리 색 설정, 옆 파편 글 옵션을 사용하며, 추가 파편 표시, 파편의 기억의 자리 표시, 조사 글 차례나 대화 기록, 기다리는 계기를 바꾼다.
         /// </summary>
         private void ApplyPickup(MemoryFragment f)
         {
             ShowFragmentsAfter(f.Flag);
             f.MarkSeen(_ctx.Setup.SeenMarkColor);
-            _ctx.Messages.QueueInvestigation(f.Text);
+            if (_ctx.Setup.SideFragmentText) _ctx.Messages.LogInvestigation(f.Text);
+            else _ctx.Messages.QueueInvestigation(f.Text);
             _ctx.Combine.QueueHint();
             FinishFragmentRead();
             _ctx.Inventory.NotifyAdded(f.Flag);

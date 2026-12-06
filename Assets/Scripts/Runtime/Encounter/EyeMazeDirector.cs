@@ -96,6 +96,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("respawnMazeAfterReading")] private bool _respawnMazeAfterReading = true;
         [Tooltip("회상을 본 파편 자리(기억의 자리)에 남는 표시 색")]
         [SerializeField] private Color _seenMarkColor = new Color(0.6f, 0.95f, 1f, 0.45f);
+        [Tooltip("켜면 주운 파편 글을 대화 칸 대신 화면 옆 여백에 띄우고 미로를 멈추지 않는다. 화면 옆 글 칸(SideClueText)이 있는 씬에서 켠다")]
+        [SerializeField] private bool _sideFragmentText;
 
         [Header("숨은 벽")]
         [Tooltip("손님의 의심이 풀렸을 때 숨은 벽이 다 나타나기까지 걸리는 시간(초)")]
@@ -144,6 +146,8 @@ namespace EyeMaze
         public AbyssEnding Ending => Ctx.Ending;
         /// <summary>단서 칸에 든 단서(주운 파편과 조합한 구슬)</summary>
         public ClueInventory Inventory => Ctx.Inventory;
+        /// <summary>주운 파편 글을 대화 칸 대신 화면 옆 여백에 띄우는지</summary>
+        public bool SideFragmentText => _sideFragmentText;
 
         // 씬 부품과 자주 보는 상태
         public IrisMaze Maze => _maze;
@@ -195,6 +199,7 @@ namespace EyeMaze
         float IEncounterSetup.BarkSecondsPerChar => _barkSecondsPerChar;
         bool IEncounterSetup.RespawnMazeAfterReading => _respawnMazeAfterReading;
         Color IEncounterSetup.SeenMarkColor => _seenMarkColor;
+        bool IEncounterSetup.SideFragmentText => _sideFragmentText;
         float IEncounterSetup.HiddenWallRevealSeconds => _hiddenWallRevealSeconds;
         float IEncounterSetup.GatePushGap => _gatePushGap;
         float IEncounterSetup.TalkWallAlpha => _talkWallAlpha;
