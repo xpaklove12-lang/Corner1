@@ -6,7 +6,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 열쇠로 문을 연 뒤의 화면 연출을 맡는다. 문 쪽으로 다가가 먼지를 보이고, 눈이 경련하다 감기며 미로가 바뀌고,
-    /// 빨간 문을 열면 시선이 심연으로 빨려 들어간다.
+    /// 빨간 문을 열면 시선이 심연으로 빨려 들어가고, 다음 깊이로 넘어갈 때도 같은 모습으로 빨려 들어간다.
     /// </summary>
     public class EyeMazeDoorFx : MonoBehaviour
     {
@@ -66,6 +66,8 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _abyssPullSeconds = 1.4f;
         [Tooltip("빨려 들어가는 동안 시선이 동공 쪽으로 늘어나는 최대 정도 (0~1)")]
         [SerializeField, Range(0f, 1f)] private float _abyssPullStretch = 0.8f;
+        [Tooltip("마지막 문이 아닌 동공 문으로 다음 깊이에 빨려 들어갈 때 끌려 들어가는 소리의 크기 배율 (0~1, 1이면 마지막 문과 같은 크기)")]
+        [SerializeField, Range(0f, 1f)] private float _depthPullVolume = 1f;
 
         private float _doorConvulseT = -1f;
         // 경련 끝에 눈을 감기 시작한 뒤 지난 초 추가. 감는 소리를 낼 때까지만 센다
@@ -88,13 +90,15 @@ namespace EyeMaze
         private float _doorZoomHomeSize;
         private Vector3 _doorZoomFocus;
         private float _abyssPullT = -1f;
+        // 다 빨려 들어가면 가운데 파편에 닿는 심연 빨려 들기인지. 거짓이면 다음 깊이로 넘어가는 빨려 들기다.
+        private bool _abyssPullToCore;
         private Vector2 _abyssPullDir;
         private float _abyssStartRadius;
         private float _abyssStartAngle;
 
         /// <summary>문 앞 대화가 끝난 뒤 눈이 경련하는 중인지</summary>
         public bool IsConvulsing => _doorConvulseT >= 0f;
-        /// <summary>빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 중인지</summary>
+        /// <summary>시선이 동공 한가운데로 빨려 들어가는 중인지. 마지막 문을 연 뒤 심연으로 들어갈 때와 다음 깊이로 넘어갈 때 모두 참이다</summary>
         public bool IsAbyssPulling => _abyssPullT >= 0f;
         /// <summary>대화 끝에 다가간 화면이 돌아오기를 기다렸다가 경련을 시작할 차례인지</summary>
         public bool ChangeAfterZoom => _doorChangeAfterZoom;
@@ -199,8 +203,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문을 연 뒤의 장면과 다가가기, 심연으로 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌리고, 경련 소리와 클리어 뒤의 느린 심장 소리를 끈다.
-        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 카메라의 자리와 크기, 시선의 크기와 늘이기, 경련 소리와 느린 심장 소리를 바꾼다.
+        /// 문을 연 뒤의 장면과 다가가기, 빨려 들어가기를 바로 멈춘다. 경련 중이면 떨린 화면을 제자리로 돌리고, 경련 소리, 끌려 들어가는 소리, 클리어 뒤의 느린 심장 소리를 끈다.
+        /// 기억한 제자리를 사용하며, 모든 문 연출 상태, 카메라의 자리와 크기, 시선의 크기와 늘이기, 경련 소리, 끌려 들어가는 소리, 느린 심장 소리를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -220,6 +224,8 @@ namespace EyeMaze
             _doorBarkPending = false;
             _blink.ClearCloseFrom();
             _abyssPullT = -1f;
+            // 처음부터 다시 할 때 끌려 들어가는 소리가 남지 않게 끈다.
+            GameSound.Stop(SoundCue.AbyssPull);
             // 처음부터 다시 할 때 클리어 뒤의 느린 심장 소리를 끄도록 추가
             GameSound.StopLoop(SoundLoop.MazeHeartbeatClear);
             if (Cursor == null) return;
@@ -228,10 +234,38 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 시작한다. 지금 시선의 자리를 출발점으로 기억한다.
-        /// 시선의 반지름과 각도를 사용하며, _abyssPullT, 출발 반지름과 각도, 끌려가는 방향을 바꾼다.
+        /// 빨간 문을 연 뒤 시선이 심연으로 빨려 들어가는 장면을 시작한다. 지금 시선의 자리를 출발점으로 기억하고, 다 빨려 들어가면 가운데 파편에 닿게 한다.
+        /// 시선의 반지름과 각도를 사용하며, _abyssPullT, 빨려 들기 종류, 출발 반지름과 각도, 끌려가는 방향, 미로 음악과 심장 소리를 바꾼다.
         /// </summary>
         public void StartAbyssPull()
+        {
+            _abyssPullToCore = true;
+            BeginPull();
+            // 끌려 들어가는 소리를 내고, 미로 음악은 끌려가는 시간 동안 잦아들게 한다.
+            GameSound.Play(SoundCue.AbyssPull);
+            GameSound.StopLoop(SoundLoop.MazeMusic, _abyssPullSeconds);
+            // 심장 소리는 끄지 않고 느린 심장 소리로 넘기도록 바꿈
+            GameSound.StopLoop(SoundLoop.MazeHeartbeat);
+            GameSound.StartLoop(SoundLoop.MazeHeartbeatClear);
+        }
+
+        /// <summary>
+        /// 다음 깊이로 넘어가기 전에 시선이 동공 한가운데로 빨려 들어가는 장면을 시작한다. 움직임은 심연으로 빨려 들 때와 같고, 다 빨려 들어가면 시선을 작아진 채로 둔다.
+        /// 시선의 반지름과 각도, _depthPullVolume을 사용하며, _abyssPullT, 빨려 들기 종류, 출발 반지름과 각도, 끌려가는 방향을 바꾸고 끌려 들어가는 소리를 낸다.
+        /// </summary>
+        public void StartDepthPull()
+        {
+            _abyssPullToCore = false;
+            BeginPull();
+            // 마지막 문이 아니므로 미로 음악과 심장 소리는 그대로 두고, 끌려 들어가는 소리만 줄인 크기로 낸다.
+            GameSound.Play(SoundCue.AbyssPull, _depthPullVolume);
+        }
+
+        /// <summary>
+        /// 빨려 들어가기를 시작한다. 지금 시선의 자리를 출발점으로 기억하고, 동공 한가운데를 향하는 방향을 정한다.
+        /// 시선의 반지름, 각도, 자리를 사용하며, _abyssPullT, 출발 반지름과 각도, 끌려가는 방향을 바꾼다.
+        /// </summary>
+        private void BeginPull()
         {
             _abyssPullT = 0f;
             _abyssStartRadius = Cursor.Radius;
@@ -239,12 +273,6 @@ namespace EyeMaze
             // 동공 한가운데를 향하는 방향으로 시선을 늘여 끌려가는 모습을 보인다.
             Vector2 local = Cursor.transform.localPosition;
             _abyssPullDir = local.sqrMagnitude > 1e-8f ? -local.normalized : Vector2.zero;
-            // 끌려 들어가는 소리를 내고, 미로 음악은 끌려가는 시간 동안 잦아들게 한다.
-            GameSound.Play(SoundCue.AbyssPull);
-            GameSound.StopLoop(SoundLoop.MazeMusic, _abyssPullSeconds);
-            // 심장 소리는 끄지 않고 느린 심장 소리로 넘기도록 바꿈
-            GameSound.StopLoop(SoundLoop.MazeHeartbeat);
-            GameSound.StartLoop(SoundLoop.MazeHeartbeatClear);
         }
 
         /// <summary>
@@ -393,7 +421,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 시선을 동공 한가운데로 곧게 끌어당긴다. 끌려가는 쪽으로 늘어나며 점점 작아지고, 처음엔 느리고 점점 빨라지며, 다 빨려 들어가면 디렉터가 가운데 파편에 닿은 것으로 처리한다.
-        /// dt와 _abyssPullSeconds, _abyssPullStretch, 출발 반지름과 각도, 끌려가는 방향을 사용하며, _abyssPullT와 시선의 반지름, 각도, 늘이기, 크기를 바꾼다.
+        /// 다음 깊이로 넘어가는 빨려 들기는 다 빨려 들어가면 시선을 작아진 채로 두고 파고들기 장면에 넘긴다.
+        /// dt와 _abyssPullSeconds, _abyssPullStretch, 출발 반지름과 각도, 끌려가는 방향, 빨려 들기 종류를 사용하며, _abyssPullT와 시선의 반지름, 각도, 늘이기, 크기를 바꾼다.
         /// </summary>
         private void TickAbyssPull(float dt)
         {
@@ -407,8 +436,10 @@ namespace EyeMaze
             Cursor.Size = 1f - pull;
             if (t < 1f) return;
             _abyssPullT = -1f;
-            Cursor.Size = 1f;
             Cursor.Stretch = Vector2.zero;
+            // 다음 깊이로 넘어갈 때는 크기를 되돌리지 않아, 파고들기가 시선을 바깥 문 앞으로 옮길 때까지 가운데에서 다시 보이지 않게 한다.
+            if (!_abyssPullToCore) return;
+            Cursor.Size = 1f;
             CoreTouched?.Invoke();
         }
     }

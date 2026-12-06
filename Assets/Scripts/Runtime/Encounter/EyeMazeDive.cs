@@ -8,7 +8,7 @@ namespace EyeMaze
     /// <summary>
     /// 깊이 옵션을 켠 미로에서 동공에 닿았을 때 다음 깊이로 파고드는 장면을 맡는다.
     /// 지금 미로를 잔상으로 떠서 바깥으로 키워 홍채 밖으로 밀어내고, 그 동공 안에 들어 있던 다음 깊이의 미로를 같은 비율로 키워 눈 안을 채운다.
-    /// 미로 안의 미로로 끊김 없이 다가가는 느낌을 준다.
+    /// 미로 안의 미로로 끊김 없이 다가가는 느낌을 준다. 먼지 방식은 시선이 동공 한가운데로 빨려 들어간 뒤 파동이 퍼지며 새 미로가 나타난다.
     /// </summary>
     public class EyeMazeDive : MonoBehaviour
     {
@@ -80,6 +80,8 @@ namespace EyeMaze
         private IGazeContext _context;
         // 장면 경과 시간(음수면 재생 중 아님)
         private float _t = -1f;
+        // 파동 장면 전에 시선이 동공 한가운데로 빨려 들어가기를 기다리는 중인지
+        private bool _pulling;
         // 장면을 시작할 때의 미로 크기, 시선이 들어온 칸, 한 깊이만큼 들어가는 확대 배율
         private Vector3 _baseScale = Vector3.one;
         private int _sector;
@@ -126,16 +128,34 @@ namespace EyeMaze
 
         /// <summary>
         /// 다음 깊이로 파고드는 장면을 시작한다. 이미 재생 중이거나 더 들어갈 깊이가 없으면 시작하지 않는다.
-        /// 지금 보이는 미로 선을 잔상으로 뜬 뒤 실제 미로를 다음 깊이로 바꾼다. 확대 방식은 새 미로를 지금 미로의 동공 크기로 줄여 바탕색에 녹인 채 두고, 먼지 방식은 파동과 맵 바뀌는 소리를 시작하고 새 미로를 초점이 풀린 채 보이지 않게 둔다.
-        /// 확대 방식은 시선 점을 보인 채 두고 지금 자리에서 새 깊이의 가장 바깥 칸까지 옮겨 갈 자리를 정한다. 먼지 방식은 장면 전 시선 점 색을 기억해 두고, 시선 점을 제자리에서 지웠다가 바깥 문 앞 칸에서 새 미로와 함께 나타낸다.
-        /// 미로의 지금 크기, 반지름, 시선의 자리와 칸을 사용하며, 잔상, 미로의 깊이와 크기, 깊이 흐림과 바탕색, 시선이 옮겨 갈 자리, 장면 상태를 바꾼다.
+        /// 먼지 방식이고 문 연출 컴포넌트와 시선이 있으면, 시선이 동공 한가운데로 빨려 들어가는 장면을 먼저 시작하고 끝나면 파동 장면을 시작한다. 그 밖에는 바로 파동 장면이나 확대 장면을 시작한다.
+        /// 시선의 칸과 문 연출 컴포넌트를 사용하며, 시선이 들어온 칸, 빨려 들기 대기 상태, 장면 상태를 바꾼다.
         /// </summary>
         public void Begin()
         {
             if (IsPlaying || Maze == null || !Maze.HasDeeperDepth) return;
+            _sector = Cursor != null ? Cursor.Sector : 0;
+            _t = 0f;
+            // 마지막 문을 열 때와 같은 모습으로 시선이 동공 한가운데로 빨려 들어간 뒤에 파동이 퍼진다
+            EyeMazeDoorFx doorFx = _context.DoorFx;
+            if (UsesDust && doorFx != null && Cursor != null)
+            {
+                _pulling = true;
+                doorFx.StartDepthPull();
+                return;
+            }
+            BeginScene();
+        }
+
+        /// <summary>
+        /// 지금 보이는 미로 선을 잔상으로 뜬 뒤 실제 미로를 다음 깊이로 바꾼다. 확대 방식은 새 미로를 지금 미로의 동공 크기로 줄여 바탕색에 녹인 채 두고, 먼지 방식은 파동과 맵 바뀌는 소리를 시작하고 새 미로를 보이지 않게 둔다. 초점은 새 미로가 나타나기 시작할 때부터 맞춘다.
+        /// 확대 방식은 시선 점을 보인 채 두고 지금 자리에서 새 깊이의 가장 바깥 칸까지 옮겨 갈 자리를 정한다. 먼지 방식은 장면 전 시선 점 색을 기억해 두고, 시선 점을 제자리에서 지웠다가 바깥 문 앞 칸에서 새 미로와 함께 나타낸다.
+        /// 미로의 지금 크기, 반지름, 시선의 자리와 Begin에서 정한 칸을 사용하며, 잔상, 미로의 깊이와 크기, 깊이 흐림과 바탕색, 시선이 옮겨 갈 자리, 장면 상태를 바꾼다.
+        /// </summary>
+        private void BeginScene()
+        {
             _baseScale = Maze.transform.localScale;
             _depthZoom = Maze.OuterRadius / Mathf.Max(0.01f, Maze.InnerRadius);
-            _sector = Cursor != null ? Cursor.Sector : 0;
             CaptureGhosts();
             Maze.Depth = Maze.Depth + 1;
             Maze.DepthArrive = 0f;
@@ -154,13 +174,22 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 한 프레임 진행한다. 장면이 끝나면 잔상을 지우고 시선을 새 깊이의 가장 바깥 칸에 둔 뒤 Finished를 알린다.
+        /// 장면을 한 프레임 진행한다. 시선이 빨려 들어가기를 기다리는 중이면 문 연출 컴포넌트의 빨려 들기가 끝난 프레임에 파동 장면을 시작한다.
+        /// 장면이 끝나면 잔상을 지우고 시선을 새 깊이의 가장 바깥 칸에 둔 뒤 Finished를 알린다.
         /// 확대 방식은 _diveSeconds 동안 잔상을 키우며 새 미로를 원래 크기로 키우고, 먼지 방식은 파동, 먼지, 새 미로의 초점과 진하기, 시선 점의 진하기를 시간대로 바꾼다.
         /// dt, _diveSeconds와 먼지 방식의 시간 값을 사용하며, 잔상과 미로의 크기, 깊이 흐림과 초점, 벽과 문의 표시 투명도, 시선 위치와 진하기를 바꾼다.
         /// </summary>
         public void Tick(float dt)
         {
             if (!IsPlaying) return;
+            // 시선이 다 빨려 들어가면 그 프레임에 파동 장면을 시작한다
+            if (_pulling)
+            {
+                if (_context.DoorFx.IsAbyssPulling) return;
+                _pulling = false;
+                BeginScene();
+                return;
+            }
             _t += dt;
             // 먼지 방식은 파동, 먼지, 새 미로가 나타나는 시간대로 진행한다
             if (UsesDust)
@@ -181,7 +210,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 재생 중인 장면을 멈추고 잔상을 지우며 미로 크기와 흐림, 바탕색, 시선 표시를 되돌린다. 처음부터 다시 할 때 부른다.
-        /// 입력값은 없으며, 장면이 끝난 뒤 흩어지는 중인 먼지는 늘 지우고, 재생 중이 아니면 그 밖에는 아무것도 하지 않는다. 먼지, 잔상, 미로 크기, 깊이 흐림과 바탕색, 시선 표시, 장면 상태를 바꾼다.
+        /// 입력값은 없으며, 장면이 끝난 뒤 흩어지는 중인 먼지는 늘 지우고, 재생 중이 아니면 그 밖에는 아무것도 하지 않는다. 빨려 들어가기를 기다리는 중이면 기다림만 멈춘다. 먼지, 잔상, 미로 크기, 깊이 흐림과 바탕색, 시선 표시, 빨려 들기 대기 상태, 장면 상태를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -189,6 +218,13 @@ namespace EyeMaze
             if (_leftDust != null) Destroy(_leftDust.gameObject);
             _leftDust = null;
             if (!IsPlaying) return;
+            // 빨려 들어가는 중이면 아직 미로를 바꾸지 않았으므로 기다림만 멈춘다. 시선 크기와 소리는 문 연출 컴포넌트가 되돌린다.
+            if (_pulling)
+            {
+                _pulling = false;
+                _t = -1f;
+                return;
+            }
             // 처음부터 다시 할 때 맵 바뀌는 소리도 끈다
             if (UsesDust) GameSound.Stop(SoundCue.MazeRipple);
             End(false);
@@ -377,6 +413,8 @@ namespace EyeMaze
                 if (_cursorHidden && !_cursorAtDoor)
                 {
                     Cursor.SnapTo(Maze.DepthFirstRing, _sector);
+                    // 동공으로 빨려 들어가며 작아진 시선 점은 다 사라진 뒤 문 앞으로 옮길 때 원래 크기로 되돌린다
+                    Cursor.Size = 1f;
                     _cursorAtDoor = true;
                 }
                 if (hide >= 1f) _cursorHidden = true;
@@ -492,7 +530,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 장면을 끝낸 상태로 둔다. 잔상을 지우고 미로를 원래 크기로, 깊이 흐림과 바탕색을 다 보이게 되돌리고 시선을 보인다.
-        /// keepDust(먼지를 끝까지 흩어지게 둘지)와 _baseScale을 사용하며, 잔상, 파동, 먼지와 남은 먼지 기억, 미로 크기, 깊이 흐림과 바탕색, 새 미로의 벽·문 표시 투명도와 초점, 시선 표시와 색, _t를 바꾼다.
+        /// keepDust(먼지를 끝까지 흩어지게 둘지)와 _baseScale을 사용하며, 잔상, 파동, 먼지와 남은 먼지 기억, 미로 크기, 깊이 흐림과 바탕색, 새 미로의 벽·문 표시 투명도와 초점, 시선 표시와 크기와 색, _t를 바꾼다.
         /// </summary>
         private void End(bool keepDust)
         {
@@ -517,7 +555,12 @@ namespace EyeMaze
             SetScale(Maze.transform, 1f);
             Maze.DepthFade = 1f;
             Maze.DepthArrive = 1f;
-            if (Cursor != null) Cursor.Visible = true;
+            if (Cursor != null)
+            {
+                Cursor.Visible = true;
+                // 빨려 들어가 작아진 채로 장면이 멈춰도 시선 점이 원래 크기로 보이게 한다
+                Cursor.Size = 1f;
+            }
             _t = -1f;
         }
 
