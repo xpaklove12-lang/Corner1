@@ -466,6 +466,7 @@ GameObject:
   - component: {fileID: 235065091525892864}
   - component: {fileID: 7395157856495028093}
   - component: {fileID: 5941680961475080036}
+  - component: {fileID: 4913655704249324893}
   m_Layer: 0
   m_Name: UICanvas
   m_TagString: Untagged
@@ -599,6 +600,7 @@ MonoBehaviour:
   _nameBox: {fileID: 7933685930858101673}
   _nameLabel: {fileID: 7891077854135532652}
   _thoughtColor: {r: 0.68, g: 0.68, b: 0.68, a: 1}
+  _platePlacement: {fileID: 4913655704249324893}
   _optionButtons:
   - {fileID: 5874875916858834331}
   - {fileID: 7414953580770643979}
@@ -671,6 +673,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fd3acf80ffbf9a459ac333c241368c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ScreenFrameCanvas
+--- !u!114 &4913655704249324893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4762297378368377066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76d59fd1bdd3b8e42a00debe0eb501c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DialoguePlatePlacement
+  _plate: {fileID: 653654438429516230}
+  _deskBottomAnchorMin: {x: 0.12, y: 0.03}
+  _deskBottomAnchorMax: {x: 0.88, y: 0.3}
+  _useHeadPlate: 1
+  _headAnchorMin: {x: 0.03125, y: 0.6343}
+  _headAnchorMax: {x: 0.40625, y: 0.8333}
+  _mazeAnchorMin: {x: 0.1672, y: 0.03}
+  _mazeAnchorMax: {x: 0.8328, y: 0.3}
+  _nameBand: {fileID: 6898965353897297297}
+  _headBandOnRight: 1
+  _bandOverlap: 3
+  _choiceWindow: {fileID: 6165810472127190990}
+  _choiceAboveAnchorMin: {x: 0.4, y: 0.32}
+  _choiceAboveAnchorMax: {x: 0.88, y: 0.32}
+  _choiceBottomAnchorMin: {x: 0.12, y: 0.03}
+  _choiceBottomAnchorMax: {x: 0.88, y: 0.03}
 --- !u!1 &6344027492190562436
 GameObject:
   m_ObjectHideFlags: 0
@@ -1183,12 +1213,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 6675605924488841208}
     m_Modifications:
     - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
       propertyPath: m_Name
       value: "\uC0C1\uD669 \uCC3D"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6651151913023055339, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8119430800167180792, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
       propertyPath: m_Enabled
@@ -1920,6 +1950,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!224 &6898965353897297297 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 461568171488063306, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
+  m_PrefabInstance: {fileID: 6474449625329347291}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &7891077854135532652 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3772715621454288567, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}

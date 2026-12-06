@@ -40,6 +40,11 @@ namespace EyeMaze
         [Tooltip("독백 줄의 글자색")]
         [SerializeField] private Color _thoughtColor = new Color(0.68f, 0.68f, 0.68f, 1f);
 
+        // 상대의 말 줄에 맞춰 판 자리를 옮기는 컴포넌트 참조
+        [Header("판 자리")]
+        [Tooltip("상대의 말이면 판을 머리 옆으로, 서술과 행동이면 아래로, 미로 화면이면 얼굴 칸 오른쪽으로 옮기는 컴포넌트")]
+        [SerializeField] private DialoguePlatePlacement _platePlacement;
+
         [Header("선택지")]
         [SerializeField, FormerlySerializedAs("optionButtons")] private Button[] _optionButtons = new Button[3];
         [SerializeField, FormerlySerializedAs("optionLabels")] private Text[] _optionLabels = new Text[3];
@@ -180,6 +185,8 @@ namespace EyeMaze
             string message = marking
                 ? MarkSpeech(d.Client.Personalize(raw), d.Judge.ShowingThought)
                 : Prefixed(d.Client.Personalize(raw), _messagePrefix);
+            // 글을 찍기 전에 판을 줄의 종류에 맞는 자리로 옮김
+            _platePlacement.Place(d.SituationInDialogue, marking && message.Length > 0 && !d.Judge.ShowingThought, anyChoice);
             _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
             // 대화 칸 글이나 상황 창 글이 바뀌면 앞 줄에서 낸 소리를 끊도록 알림 추가
