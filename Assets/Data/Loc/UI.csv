@@ -114,5 +114,4 @@ ui.door_wrong,,,이 기억은 질문과 이어지지 않는다.,,,문 화면 안
 ui.door_keys_whole,,,A D  고르기   ·   Space  끼우기   ·   Esc  물러나기,,,온전한 구슬을 고른 문 화면 조작 안내,,,
 ui.door_keys_broken,,,A D  고르기   ·   E  합치기   ·   Esc  물러나기,,,반쪽 구슬을 고른 문 화면 조작 안내,,,
 ui.door_keys_browse_whole,,,A D  고르기   ·   Tab  닫기,,,온전한 구슬을 고른 파편 보기 조작 안내,,,
-ui.side_keys_browse,,,A D  고르기   ·   Space  합치기   ·   Tab  닫기,,,조각을 고른 옆 이름 파편 보기 조작 안내,,,
 ui.side_keys_door_broken,,,A D  고르기   ·   Space  합치기   ·   Esc  물러나기,,,조각을 고른 옆 이름 문 화면 조작 안내,,,

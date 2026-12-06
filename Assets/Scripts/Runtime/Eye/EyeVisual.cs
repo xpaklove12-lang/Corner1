@@ -130,6 +130,17 @@ namespace EyeMaze
             return new Vector3(x, y, 0f);
         }
 
+        /// <summary>
+        /// 눈을 뜬 흰자 가장자리 위의 한 점을 월드 좌표로 계산한다. 눈꺼풀이 닫혀도 흰자 모양 그대로의 점을 준다.
+        /// t(0 = 왼쪽 눈꼬리, 1 = 오른쪽 눈꼬리), upper(위쪽 가장자리인지)와 흰자 크기를 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 ScleraEdgeWorld(float t, bool upper)
+        {
+            float x = Mathf.Lerp(-_scleraWidth * 0.5f, _scleraWidth * 0.5f, t);
+            float y = _scleraHeight * 0.5f * _lens.Evaluate(Mathf.Clamp01(t)) * (upper ? 1f : -1f);
+            return transform.TransformPoint(new Vector3(x, y, 0f));
+        }
+
         void OnEnable() { _drawnKey = int.MinValue; }
         void OnValidate() { _drawnKey = int.MinValue; EyeHooks.Repaint(); }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 using UnityEngine;
@@ -29,6 +30,9 @@ namespace EyeMaze
         [SerializeField] private Camera _camera;
         [Tooltip("넣으면 가운데 구슬 줄과 이름·설명·안내 글을 숨기고, 화면 옆 파편 이름에서 골라 아래 설명 칸에 적으며, 조각은 Space로도 합친다. 비워 두면 지금처럼 구슬 줄에서 고른다")]
         [SerializeField] private SideClueBrowser _sideBrowser;
+
+        [Tooltip("미로를 어둡게 덮는 칸. 옆 이름에서 고를 때는 눈을 가리지 않도록 끈다")]
+        [SerializeField] private Graphic _dim;
 
         [Header("안내")]
         [SerializeField] private RectTransform _hint;
@@ -74,6 +78,8 @@ namespace EyeMaze
         private MazeGate _stageGate;
         private int _stageResetCount;
         private MazeGate _openGate;
+        // 옆 이름 방식에서 Esc나 Tab으로 닫아 그 문에서 멀어질 때까지 다시 열지 않을 문
+        private MazeGate _dismissedGate;
         // 틀렸다고 알린 구슬, 흔들 구슬 자리와 남은 시간
         private string _wrongFlag;
         private int _shakeIndex;
@@ -98,6 +104,7 @@ namespace EyeMaze
             MazeGate gate = _director.Inquiry.ActiveGateQuestion != null ? _director.Inquiry.QuestionGate : null;
             bool messageHeld = _director.Judge.MessageHoldsMaze;
             bool combining = _director.Combine.IsCombining || _combiner.IsOpen;
+            if (_dismissedGate != null && gate != _dismissedGate) _dismissedGate = null;
             if (_view != View.Closed && !_staging && combining && !_combiner.IsSelecting) BeginStage();
 
             if (_staging) TickStage(combining, messageHeld);
@@ -113,7 +120,8 @@ namespace EyeMaze
             }
 
             Layer();
-            ShowHint(_view == View.Closed && CanStay() && !messageHeld ? Settled(gate) : null);
+            // 옆 이름 방식은 문 앞에 서면 저절로 열리므로 문 살펴보기 안내를 쓰지 않는다.
+            ShowHint(!Side && _view == View.Closed && CanStay() && !messageHeld ? Settled(gate) : null);
             _wasSelecting = _combiner.IsSelecting;
             _wasMessageHeld = _director.Judge.MessageHoldsMaze;
         }
@@ -144,14 +152,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 닫힌 상태의 입력을 받아 문 화면이나 파편 보기 화면을 연다.
-        /// gate와 messageHeld, 키 입력을 사용하며, _view를 바꾼다.
+        /// 닫힌 상태의 입력을 받아 문 화면이나 파편 보기 화면을 연다. 옆 이름 방식에서는 문 앞에 서면 입력 없이 문 화면을 연다.
+        /// gate와 messageHeld, 키 입력, _dismissedGate를 사용하며, _view를 바꾼다.
         /// </summary>
         private void TryOpen(MazeGate gate, bool messageHeld)
         {
             Keyboard kb = Keyboard.current;
             if (kb == null || !CanStay()) return;
-            if (gate != null && !messageHeld && kb.spaceKey.wasPressedThisFrame) SetView(View.Door);
+            // 옆 이름 방식에서는 문 앞에 서면 Space 없이 열고, 닫은 문은 Space로 다시 연다.
+            if (gate != null && !messageHeld && (kb.spaceKey.wasPressedThisFrame || (Side && gate != _dismissedGate))) SetView(View.Door);
             else if (kb.tabKey.wasPressedThisFrame) SetView(View.Browse);
             if (_view != View.Closed) Refresh();
         }
@@ -194,7 +203,12 @@ namespace EyeMaze
             // 합치기 취소의 Esc는 조합 화면이 받으므로 그 프레임에는 화면을 닫지 않는다.
             if (kb.escapeKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame)
             {
-                if (!selecting && !_wasSelecting) SetView(View.Closed);
+                if (!selecting && !_wasSelecting)
+                {
+                    // 문에서 닫았으면 그 문에서 멀어질 때까지 저절로 다시 열지 않는다.
+                    if (_view == View.Door) _dismissedGate = _openGate;
+                    SetView(View.Closed);
+                }
                 return;
             }
             if (count == 0) return;
@@ -204,8 +218,10 @@ namespace EyeMaze
             bool e = kb.eKey.wasPressedThisFrame;
             // 옆 이름에서 고를 때는 Space 하나로 한다. 조각은 합치기를 시작하고, 문 앞이 아닌 곳의 온전한 구슬은 쓸 곳이 없어 흔든다.
             bool sideCombine = Side && space && !whole;
+            // 옆 이름 방식에서는 문 앞이 아닌 곳에서 조각을 합칠 수 없어 흔들어 알린다.
+            bool noCombineHere = Side && _view != View.Door && !whole && (e || space);
             // 온전한 구슬은 합치지 않고 흔들어 알린다.
-            if (whole && (e || (selecting && space) || (Side && space && _view != View.Door))) Shake(_index);
+            if (noCombineHere || (whole && (e || (selecting && space) || (Side && space && _view != View.Door)))) Shake(_index);
             else if (selecting && (space || e))
             {
                 _combiner.PickSecond(Flag(_index), Side ? _sideBrowser.SelectedRect : _orbs[_index].rectTransform);
@@ -282,7 +298,7 @@ namespace EyeMaze
             bool selecting = _combiner.IsSelecting;
             if (count == 0)
             {
-                if (Side) _sideBrowser.ShowCaption(Strings.Get("ui.fragments_none"), Color.white, "", "");
+                if (Side) _sideBrowser.HideCaption();
                 SetText(_name, Strings.Get("ui.fragments_none"));
                 SetText(_description, "");
                 SetText(_notice, "");
@@ -296,13 +312,16 @@ namespace EyeMaze
             SetText(_description, KeepWords(description));
             bool broken = inventory.NeedsCombining(selected);
             if (selected != _wrongFlag) _wrongFlag = null;
-            string notice = broken ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "";
+            // 옆 이름 방식에서는 조각이라는 안내를 쓰지 않고, 틀린 까닭만 보인다.
+            string notice = broken && !Side ? Strings.Get("ui.door_broken") : _wrongFlag != null ? Strings.Get("ui.door_wrong") : "";
             SetText(_notice, notice);
-            // 옆 이름에서 고르면 이름, 안내, 설명을 아래 설명 칸에 적는다. 이름은 옆 이름과 같은 구슬 색이다.
-            if (Side) _sideBrowser.ShowCaption(inventory.ClueTitle(selected), _sideBrowser.NameColor(selected), description, notice);
-            string keys = _view != View.Door ? (broken ? (Side ? "ui.side_keys_browse" : "ui.door_keys_browse") : "ui.door_keys_browse_whole")
+            // 옆 이름에서 고르면 안내와 설명을 고른 이름 곁에 펼친다.
+            string keys = _view != View.Door ? (broken && !Side ? "ui.door_keys_browse" : "ui.door_keys_browse_whole")
                 : broken ? (Side ? "ui.side_keys_door_broken" : "ui.door_keys_broken") : "ui.door_keys_whole";
-            SetText(_keys, Strings.Get(selecting ? "ui.door_keys_pick" : keys));
+            string keysText = Strings.Get(selecting ? "ui.door_keys_pick" : keys);
+            SetText(_keys, keysText);
+            // 조작 안내는 고른 단서에 맞춰 설명 끝에 붙인다.
+            if (Side) _sideBrowser.ShowCaption(description, notice, keysText);
         }
 
         /// <summary>
@@ -374,6 +393,21 @@ namespace EyeMaze
             }
             ShowContent(true);
             Refresh();
+            // 문 앞에서 합쳐 문이 요구하는 구슬이 만들어졌으면 이름을 바로 문으로 날려 쓴다.
+            if (Side && _view == View.Door && _stageGate != null) UseGateClue(_stageGate);
+        }
+
+        /// <summary>
+        /// 문이 요구하는 구슬이 합쳐서 만들어져 온전하게 있으면 그 구슬을 문에 쓴다. 옆 이름 방식에서 문 앞에서 합친 뒤 이어서 부른다.
+        /// gate(문)와 디렉터의 단서 칸을 사용하며, 쓸 구슬이 있으면 열쇠 사용 상태와 이름 날아가기를 시작하게 한다.
+        /// </summary>
+        private void UseGateClue(MazeGate gate)
+        {
+            string flag = gate.RequiredFlag;
+            ClueInventory inventory = _director.Inventory;
+            if (string.IsNullOrEmpty(flag) || !inventory.IsMade(flag) || !inventory.Clues().Contains(flag) || inventory.NeedsCombining(flag) || inventory.IsConsumed(flag)) return;
+            RectTransform rect = _sideBrowser.RectOf(flag);
+            if (rect != null) _clueActions.UseClue(flag, rect);
         }
 
         /// <summary>
@@ -399,7 +433,7 @@ namespace EyeMaze
             // 옆 이름에서 고르면 이름, 설명, 안내 글은 아래 설명 칸에 적으므로 가운데 글은 숨긴다.
             if (_name != null) _name.gameObject.SetActive(show && !Side);
             if (_description != null) _description.gameObject.SetActive(show && !Side);
-            if (_keys != null) _keys.gameObject.SetActive(show);
+            if (_keys != null) _keys.gameObject.SetActive(show && !Side);
             _notice.gameObject.SetActive(show && !Side);
         }
 
@@ -413,6 +447,8 @@ namespace EyeMaze
             int order = picking || Side ? _pickingOrder : _order;
             if (_root.activeInHierarchy && _canvas.sortingOrder != order) _canvas.sortingOrder = order;
             if (_combineBackdrop.enabled == picking) _combineBackdrop.enabled = !picking;
+            // 옆 이름에서 고를 때는 눈을 어둡게 덮지 않는다.
+            if (Side && _dim != null && _dim.enabled) _dim.enabled = false;
         }
 
         /// <summary>
