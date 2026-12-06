@@ -23,10 +23,10 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 1
+  m_AmbientIntensity: 0
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 75196110195fb487ea816630c7adbf2a, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -93,8 +93,8 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
-  m_LightingSettings: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: a48be254484b4904eb35db6d2fbe90ec, type: 2}
+  m_LightingSettings: {fileID: 4890085278179872738, guid: 47579243135ef8444b11f03a10be9160, type: 2}
 --- !u!196 &4
 NavMeshSettings:
   serializedVersion: 2
@@ -809,8 +809,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2118138529}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _arrivalDoor
+      value: 
+      objectReference: {fileID: 4340678337773979001}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextSceneEnding
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _doorOpensOnLeave
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _startEncounterNpc
@@ -1034,6 +1042,7 @@ MonoBehaviour:
     _trembleSpeed: 28
     _gazeShift: {x: 0, y: 0}
     _tearLevel: 0.2
+  _mazeColor: {r: 1, g: 1, b: 1, a: 0}
   _introMessage: "\uD56D\uB85C \uAD00\uB9AC\uC790\uB294 \uBC18\uB780 \uC774\uD6C4
     \uB204\uAD6C\uC640\uB3C4 \uC5BC\uAD74\uC744 \uB9C8\uC8FC\uD558\uC9C0 \uC54A\uC558\uB2E4.
     \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
@@ -1322,14 +1331,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1653635356}
     m_Modifications:
-    - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
-      propertyPath: _director
-      value: 
-      objectReference: {fileID: 534245099}
     - target: {fileID: 517225776331286302, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Name
       value: "\uBBF8\uB85C UI (Canvas)"
       objectReference: {fileID: 0}
+    - target: {fileID: 3359432476236632058, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
+      propertyPath: _director
+      value: 
+      objectReference: {fileID: 534245099}
     - target: {fileID: 4191627061483454099, guid: 2c72ad556d0d14144ab68fdd61bb9675, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -2201,6 +2210,11 @@ PrefabInstance:
 --- !u!4 &4340678337773979000 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2251954921503852659, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 4340678337773978999}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4340678337773979001 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7735724283632380384, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
   m_PrefabInstance: {fileID: 4340678337773978999}
   m_PrefabAsset: {fileID: 0}
 --- !u!224 &5519521789594026262 stripped
