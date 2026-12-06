@@ -8,7 +8,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 화면에 떠 있는 파편 이름을 키와 마우스로 고르고, 고른 파편의 설명을 그 이름 곁에 펼친다. 문 화면에 연결하면 문 화면이 가운데 구슬 줄 대신 이 고르기를 쓴다.
+    /// 화면에 떠 있는 파편 이름을 키(누른 방향의 화면 이웃)와 마우스로 고르고, 고른 파편의 설명을 그 이름 곁에 펼친다. 문 화면에 연결하면 문 화면이 가운데 구슬 줄 대신 이 고르기를 쓴다.
     /// 화면을 열고 닫는 것과 끼우기·합치기는 DoorScreen이 맡고, 이 컴포넌트는 고른 단서, 그 강조, 곁 설명만 맡는다.
     /// </summary>
     public class SideClueBrowser : MonoBehaviour
@@ -26,6 +26,8 @@ namespace EyeMaze
         [SerializeField] private RectTransform _descBackdrop;
         [Tooltip("설명 글 둘레로 바탕이 더 나오는 크기(픽셀)")]
         [SerializeField, Min(0f)] private float _descPadding = 14f;
+        [Tooltip("이름에서 눈 반대쪽 옆으로 가는 설명 자리에 주는 감점. 클수록 설명이 눈 쪽으로 간다")]
+        [SerializeField, Min(0f)] private float _awayPenalty = 25f;
         [Tooltip("설명 자리를 고를 때 흰자를 가리는 것을 얼마나 싫어하는지. 낮을수록 눈과 겹쳐도 이름 바로 곁에 둔다")]
         [SerializeField, Range(0f, 1f)] private float _eyeCoverWeight = 0.08f;
         [Tooltip("조작 안내의 글 색")]
@@ -93,7 +95,12 @@ namespace EyeMaze
             float offset = nameHalf + height * 0.5f + _descGap;
             float halfWidth = (nameText.renderedWidth * Mathf.Abs(Mathf.Cos(radians)) + nameText.renderedHeight * Mathf.Abs(Mathf.Sin(radians))) * 0.5f * name.localScale.x;
             float across = halfWidth + _descWidth * 0.5f + _descGap;
-            Vector2 origin = name.anchoredPosition;
+            // 이름 칸과 설명 칸은 앵커가 달라(왼쪽 이름은 왼쪽, 오른쪽 이름은 오른쪽 기준) 부모 기준 자리로 맞춰 설명 칸의 앵커 기준으로 바꾼다.
+            RectTransform parent = (RectTransform)rect.parent;
+            Vector2 anchorPos = parent.rect.min + Vector2.Scale(parent.rect.size, Vector2.Lerp(rect.anchorMin, rect.anchorMax, 0.5f));
+            Vector2 origin = (Vector2)name.localPosition - anchorPos;
+            // 눈 쪽(왼쪽 이름이면 오른쪽, 오른쪽 이름이면 왼쪽)이 가로 안쪽이다.
+            float inward = name.anchorMin.x < 0.5f ? 1f : -1f;
             Vector2 size = rect.sizeDelta;
             Vector2 best = origin;
             float bestScore = float.MaxValue;
@@ -118,7 +125,9 @@ namespace EyeMaze
                 }
                 Vector2 candidate = origin + delta;
                 Vector2 kept = _side.KeepOnScreen(rect, candidate, _descWidth * 0.5f);
-                float score = _side.CoverScore(kept, size, rect, _selected, _eyeCoverWeight) + (kept - candidate).magnitude * 0.5f + i * 0.01f;
+                // 눈을 덮어도 되므로 눈 반대쪽 옆으로 가는 자리는 감점해 설명이 눈 쪽으로 가게 한다.
+                float away = delta.x * inward < 0f ? _awayPenalty : 0f;
+                float score = _side.CoverScore(kept, size, rect, _selected, _eyeCoverWeight) + (kept - candidate).magnitude * 0.5f + away + i * 0.01f;
                 if (score >= bestScore) continue;
                 bestScore = score;
                 best = kept;
@@ -173,16 +182,20 @@ namespace EyeMaze
                 return before != null;
             }
             int index = IndexOf(list, _selected);
-            int step = 0;
+            Vector2 direction = Vector2.zero;
             Keyboard kb = Keyboard.current;
             if (input && kb != null)
             {
-                if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame) step = -1;
-                if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame) step = 1;
+                if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) direction.x -= 1f;
+                if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) direction.x += 1f;
+                if (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame) direction.y += 1f;
+                if (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame) direction.y -= 1f;
             }
-            index = index < 0 ? count - 1 : (index + step + count) % count;
-            // 든 단서는 상대로 고를 수 없어 그 자리를 건너뛴다.
-            if (count > 1 && list[index] == held) index = (index + (step < 0 ? count - 1 : 1)) % count;
+            // 이름이 눈 둘레에 흩어져 있으므로 누른 방향 쪽의 화면 이웃으로 옮긴다. 아직 고른 이름이 없으면 가장 최근 이름을 고른다.
+            if (index < 0) index = count - 1;
+            else if (direction != Vector2.zero) index = Neighbor(list, index, direction, held);
+            // 든 단서는 상대로 고를 수 없어 건너뛴다.
+            if (count > 1 && list[index] == held) index = (index + 1) % count;
             if (input) index = HoverSelect(list, index);
             _selected = list[index];
             _side.SetBrowse(true, _selected, held);
@@ -194,6 +207,33 @@ namespace EyeMaze
         /// _selected를 사용하며, 옆 이름의 흔들림을 바꾼다.
         /// </summary>
         public void Shake() => _side.Shake(_selected);
+
+        /// <summary>
+        /// 누른 방향 쪽의 화면 이웃 이름을 찾는다. 그 방향으로 가깝고 어긋남이 적은 이름을 고르고, 그 방향에 이름이 없으면 반대쪽 끝으로 돌아간다.
+        /// list, index(지금 고른 자리), direction(누른 방향), held(건너뛸 단서)와 이름 칸의 화면 자리를 사용하며, 고른 자리 번호를 반환한다.
+        /// </summary>
+        private int Neighbor(IReadOnlyList<string> list, int index, Vector2 direction, string held)
+        {
+            Vector2 origin = _side.RectOf(list[index]).position;
+            int best = -1;
+            float bestScore = float.MaxValue;
+            int wrap = -1;
+            float wrapAlong = float.MaxValue;
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (i == index || list[i] == held) continue;
+                Vector2 delta = (Vector2)_side.RectOf(list[i]).position - origin;
+                float along = Vector2.Dot(delta, direction.normalized);
+                float across = Mathf.Abs(delta.x * direction.normalized.y - delta.y * direction.normalized.x);
+                if (along > 0f)
+                {
+                    float score = along + across * 2f;
+                    if (score < bestScore) { bestScore = score; best = i; }
+                }
+                else if (along < wrapAlong) { wrapAlong = along; wrap = i; }
+            }
+            return best >= 0 ? best : wrap >= 0 ? wrap : index;
+        }
 
         /// <summary>
         /// 마우스를 움직여 이름 위에 올리면 그 이름을 고른다.
