@@ -26,6 +26,18 @@ namespace EyeMaze
 
         [Header("그리기")]
         [SerializeField, FormerlySerializedAs("lineMaterial")] private Material _lineMaterial;
+        // 벽에만 쓰는 결 재질
+        [Tooltip("미로 벽에만 쓰는 재질. 결 그림을 벽 길이 방향으로 반복해 입힌다. 연출 선은 선 재질을 쓴다")]
+        [SerializeField] private Material _wallMaterial;
+        // 벽 결 그림이 반복되는 길이
+        [Tooltip("벽 결 그림 한 장이 벽 굵기의 몇 배 길이마다 반복되는지. 그림의 가로 ÷ 세로와 같게 두면 결이 늘어나거나 눌리지 않는다")]
+        [SerializeField, Min(0.1f)] private float _wallTextureLength = 8.6429f;
+        // 문 선에 쓰는 결 띠 재질
+        [Tooltip("미로 문 선에 쓰는 재질. Play 중 결 띠 그림을 문 길이 방향으로 반복하고 양 끝에 끝 그림을 입히며, 밝은 마디만 문 색으로 물든다")]
+        [SerializeField] private Material _gateMaterial;
+        // 결 벽이 바탕색에 끝까지 녹게 하는 투명도 시작점
+        [Tooltip("깊이 사이에서 결 벽이 바탕색에 녹을 때, 보이는 정도가 이 값 아래로 내려가면 투명도도 함께 줄인다. 결 그림은 바탕색에 곱해지면 바탕보다 어둡게 남기 때문이다")]
+        [SerializeField, Range(0.01f, 1f)] private float _wallFadeAlphaBelow = 0.3f;
         [SerializeField, FormerlySerializedAs("wallWidth")] private float _wallWidth = 0.05f;
         [SerializeField, FormerlySerializedAs("wallColorBase")] private Color _wallColorBase = new Color(0.96f, 0.86f, 0.66f, 1f);
         [Tooltip("디렉터가 모드에 따라 바꾼다 (대화 중엔 흐리게, 들여다볼 땐 선명하게)")]
@@ -38,7 +50,7 @@ namespace EyeMaze
         [Tooltip("막다른 길을 줄이기 위해 추가로 뚫는 벽 비율")]
         [SerializeField, FormerlySerializedAs("loopChance"), Range(0f, 0.4f)] private float _loopChance = 0.08f;
         // 심연으로 가는 동공 입구를 빨간 문으로 그리는 색 추가
-        [Tooltip("심연으로 가는 동공 입구(마지막 문)의 잠긴 색")]
+        [Tooltip("심연으로 가는 동공 입구(마지막 문)의 잠긴 색. 깊이 옵션을 켠 미로의 동공 입구는 이 색 대신 깊이 문 색을 쓴다")]
         [SerializeField] private Color _abyssGateColor = new Color(0.975f, 0.335f, 0.335f, 1f);
         [Tooltip("심연으로 가는 동공 입구의 잠긴 굵기 배율. 1이 다른 문과 같은 굵기")]
         [SerializeField, Range(0.3f, 1f)] private float _abyssGateWidthScale = 0.8f;
@@ -85,7 +97,7 @@ namespace EyeMaze
         [SerializeField, Range(1, 4)] private int _layersPerDepth = 1;
         [Tooltip("깊이마다의 모양. 0번이 가장 바깥 깊이다. 칸이 없는 깊이는 위의 기본 벽 색과 굵기를 쓴다")]
         [SerializeField] private MazeDepthLook[] _depthLooks = new MazeDepthLook[0];
-        [Tooltip("깊이 옵션을 켠 미로의 잠긴 문 색. 깊이와 상관없이 모든 잠긴 문(동공 입구 포함)을 이 색으로 칠한다")]
+        [Tooltip("깊이 옵션을 켠 미로의 잠긴 문 색. 마지막 깊이의 동공 입구를 포함한 모든 깊이 문을 이 색으로 칠한다")]
         [SerializeField] private Color _depthGateColor = new Color(1f, 0.86f, 0.2f, 1f);
         [Tooltip("에디트 모드에서 볼 깊이. Play에는 쓰지 않는다")]
         [SerializeField, Min(0)] private int _editDepth;
@@ -113,6 +125,8 @@ namespace EyeMaze
         [NonSerialized] private float _depthFade = 1f;
         // 새 깊이에 들어오는 동안 눈 속 바탕색이 앞 깊이 색에서 새 깊이 색으로 바뀐 정도(1이면 다 바뀜)
         [NonSerialized] private float _depthArrive = 1f;
+        // 디렉터가 넘긴 지금 상대의 핵심 감정 색(넘기기 전이면 null)
+        [NonSerialized] private Color? _emotionTint;
 
         public int Rings => _rings;
         public int Sectors => _sectors;
@@ -141,6 +155,18 @@ namespace EyeMaze
         public Color WallDimColor => DepthBackground ?? _wallDimColor;
         // 연출 오브젝트가 같은 선 재질을 쓰도록 공개
         public Material LineMaterial => _lineMaterial;
+        /// <summary>미로 벽에만 쓰는 결 재질</summary>
+        public Material WallMaterial => _wallMaterial;
+        /// <summary>벽 결 그림 한 장이 벽 굵기의 몇 배 길이마다 반복되는지</summary>
+        public float WallTextureLength => _wallTextureLength;
+        public Material GateMaterial => _gateMaterial;
+
+        // 결 벽이 바탕색에 녹을 때의 투명도 계산
+        /// <summary>
+        /// 결 벽이 바탕색에 녹는 동안 곱할 투명도를 계산한다. 거의 다 녹았을 때만 투명해져 바탕보다 어두운 자국이 남지 않는다.
+        /// shown(0 = 다 녹음, 1 = 다 보임)과 _wallFadeAlphaBelow를 사용하며, 0~1 값을 반환한다.
+        /// </summary>
+        public float WallFadeAlpha(float shown) => Mathf.Clamp01(shown / _wallFadeAlphaBelow);
         /// <summary>열쇠로 연 문이 먼지가 되어 사라지는 장면의 길이(초)</summary>
         public float DustSeconds => _dustSeconds;
         /// <summary>문 먼지 알갱이의 색</summary>
@@ -198,10 +224,12 @@ namespace EyeMaze
         {
             get
             {
-                Color c = CurrentLook != null ? CurrentLook.WallColor : _wallColorBase;
+                Color c = CurrentLook != null ? WithEmotion(CurrentLook.WallColor, CurrentLook.EmotionAmount) : _wallColorBase;
                 return new Color(c.r, c.g, c.b, c.a * _wallAlpha * FocusAlpha);
             }
         }
+        /// <summary>지금 상대의 핵심 감정 색. 디렉터가 Play 중에 넘기며, 넘기기 전이면 null이다. 깊이 모양의 감정 색 세기만큼 벽 색에 섞인다.</summary>
+        public Color? EmotionTint { get => _emotionTint; set => _emotionTint = value; }
         /// <summary>드러난 숨은 벽의 색. 보통 벽처럼 모드 투명도와 초점을 곱한다.</summary>
         public Color HiddenWallColor => new Color(_hiddenWallColor.r, _hiddenWallColor.g, _hiddenWallColor.b, _hiddenWallColor.a * _wallAlpha * FocusAlpha);
         public float HiddenWallWidthScale => _hiddenWallWidthScale;
@@ -308,6 +336,16 @@ namespace EyeMaze
             if (!_depthMode) return 1f;
             int outermost = arc ? DepthFirstRing - 1 : DepthFirstRing;
             return ring >= outermost && ring <= DepthLastRing ? 1f : 0f;
+        }
+
+        /// <summary>
+        /// color에 감정 색을 amount에 감정 색의 투명도를 곱한 만큼 섞는다. 감정 색이 없거나 섞는 양이 0이면 color를 그대로 반환한다.
+        /// color, amount(0~1)와 EmotionTint를 사용하며, 섞은 색(투명도는 color 그대로)을 반환한다.
+        /// </summary>
+        private Color WithEmotion(Color color, float amount)
+        {
+            if (_emotionTint is not Color tint || amount * tint.a <= 0f) return color;
+            return Color.Lerp(color, new Color(tint.r, tint.g, tint.b, color.a), amount * tint.a);
         }
 
         /// <summary>
@@ -689,7 +727,7 @@ namespace EyeMaze
                     gate.SetLockedColor(_depthGateColor);
                 }
 
-                // 마지막 깊이의 동공과의 경계는 마지막 층 소속이고, 가장 먼 칸에 동공 입구가 있다. 다른 깊이의 문과 같은 색, 같은 굵기다.
+                // 마지막 깊이의 동공과의 경계는 마지막 층 소속이고, 가장 먼 칸에 동공 입구가 있다. 굵기와 색은 다른 깊이의 문과 같다.
                 if (last && containers.TryGetValue(LayerOfRing(r1), out Transform core))
                 {
                     for (int s = 0; s < _sectors; s++)
@@ -700,6 +738,7 @@ namespace EyeMaze
                     string pupilFlag = GateFlagAt(GateCount - 1, "동공 입구");
                     MazeGate pupilGate = MakeGate(core, r1, plan.Pupil, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
                         "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
+                    // 벽이 상대의 미로 색으로 물들면 빨간 문이 벽에 묻힐 수 있어 동공 입구도 깊이 문 색으로 칠한다.
                     pupilGate.SetLockedColor(_depthGateColor);
                 }
             }
