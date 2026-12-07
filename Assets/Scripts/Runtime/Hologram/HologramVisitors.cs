@@ -133,7 +133,7 @@ namespace EyeMaze
         /// 손님에 짝지은 기록 정보를 찾는다.
         /// guest와 _guests를 사용하며, 찾은 정보(없으면 null)를 반환한다.
         /// </summary>
-        private HologramProfile ProfileOf(Client guest)
+        public HologramProfile ProfileOf(Client guest)
         {
             foreach (HologramGuest g in _guests)
                 if (g.Guest == guest) return g.Profile;

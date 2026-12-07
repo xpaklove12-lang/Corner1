@@ -337,6 +337,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 손님에 짝지은 기록 정보를 찾는다.
+        /// guest와 손님·기록 정보 짝을 사용하며, 찾은 정보(없으면 null)를 반환한다.
+        /// </summary>
+        public HologramProfile ProfileOf(Client guest) => _visitors.ProfileOf(guest);
+
+        /// <summary>
         /// 이번 프레임에 모니터 그림을 눌렀는지 확인한다.
         /// 마우스, 흐름의 카메라, _monitorBody의 영역을 사용하며, 눌렀으면 true를 반환한다.
         /// 원근 카메라에서도 맞도록 눌린 자리의 카메라 광선이 모니터 그림 면과 만나는 점으로 판정한다.

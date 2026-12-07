@@ -8,12 +8,13 @@
 ```
 Data/
   Flags.csv            ← 플래그 목록 + 파편 힌트 글 (전체 공용)
-  Loc/UI.csv           ← 공용 문구와 번역 (오프닝, 안내, 시스템 메시지, 층 이름, 잠긴 문)
+  Loc/UI.csv           ← 공용 문구와 번역 (안내, 시스템 메시지, 층 이름, 잠긴 문)
   Loc/LocConfig.asset  ← 지원 언어와 시작 언어 규칙
   Dialogue/            ← 인물·회차 또는 씬 파일. 한 파일에 필드 대사(talk), 정해진 순간의 글(line), 상담 장면·선택지·반응(scene, choice, reply), 결말(ending)을 게임 순서대로 둔다
     Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
     Facility_Maze.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
     Facility_End.csv   ← FacilityEnd: 미로 뒤 나디아와의 대화
+    Facility_Fail.csv  ← FacilityFail: 상담 실패 뒤 나디아와의 짧은 대화와 혼자 남은 독백 (임시 글)
 ```
 
 CSV는 텍스트 편집기나 스프레드시트로 직접 고칩니다. Unity 에디터에는 이 파일들을 편집하거나 검사하는 메뉴가 없습니다. 잘못된 줄은 게임을 실행할 때 Console에 나옵니다.
@@ -235,6 +236,8 @@ talk,FacilityManager,after,나디아가 벌써 의자에서 반쯤 일어나 있
 | memo | 자유 |
 
 - `truth`는 심연 핵심에 닿으면 게임이 직접 부르는 엔딩이라 꼭 있어야 합니다.
+- `fail`은 상담 실패 엔딩입니다. 잘못된 선택지의 `ending` 칸에 `fail`을 적고, 같은 파일에 `ending,fail,…` 줄을 씁니다. 엔딩 대사를 다 넘기면 게임오버 창이 떠서 "다시 하기"(이 씬을 처음부터)와 "그대로 진행"(실패 씬으로)을 고릅니다. 실패 씬과 창은 씬의 게임 흐름(GameFlow) 인스펙터 "상담 실패"에서 연결합니다.
+- 실패 씬의 대사는 손님마다 따로 둡니다(나디아는 `Facility_Fail.csv`). 짧은 대화 뒤 엔딩을 넘기면 손님이 나가고, 혼자 남은 독백(`@alone`) 뒤 모니터에 실패용 기록 글을 씁니다. 실패용 기록 글은 기록 정보 애셋의 `Fail Record Keys`에 적은 `Loc/UI.csv` key입니다.
 - 그 밖의 엔딩(`expose` 등)은 `choice` 줄의 `ending` 칸에서 부릅니다.
 - `@`로 시작하는 문구는 `ending`이 아니라 `line` 줄에 씁니다.
 
@@ -254,7 +257,7 @@ talk,FacilityManager,after,나디아가 벌써 의자에서 반쯤 일어나 있
 | ko_synced | 번역 도구가 쓰는 칸. 손대지 않습니다 |
 
 - `{name}`, `{n}`, `{layer}` 같은 칸은 게임이 채웁니다. key마다 쓸 수 있는 칸은 note를 참고하세요. 번역에도 같은 칸을 그대로 둡니다.
-- 같은 key를 여러 줄 쓰면 여러 줄짜리 글이 됩니다. `opening`(오프닝 독백)은 한 줄씩 넘어갑니다. 번역도 줄마다 적고, 번역이 빈 줄은 원문이 나옵니다.
+- 같은 key를 여러 줄 쓰면 여러 줄짜리 글이 됩니다. 번역도 줄마다 적고, 번역이 빈 줄은 원문이 나옵니다.
 - 코드나 인스펙터에 기본 글이 있는 key(`layer.0`, `gate.first` 등)는 표에서 줄을 지우면 그 기본 글이 나옵니다.
 - 지원 언어와 시작 언어 규칙은 `Loc/LocConfig.asset`에 있습니다.
 - 공용 문구에서 지금 손님을 가리킬 때는 `{client}`(이름), `{client_pron}`(그녀/그)을 씁니다. 이름은 `name.<이름>`, 대명사는 `pron.<이름>` 줄의 글로 바뀝니다.

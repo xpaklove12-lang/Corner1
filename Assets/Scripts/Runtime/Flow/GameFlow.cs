@@ -17,7 +17,7 @@ namespace EyeMaze
     /// </summary>
     public class GameFlow : MonoBehaviour
     {
-        public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive, SceneOut }
+        public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive, SceneOut, GameOver }
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
@@ -58,6 +58,14 @@ namespace EyeMaze
         [SerializeField] private Client _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
         [SerializeField] private string _nextSceneEnding;
+
+        [Header("상담 실패")]
+        [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 게임오버 창을 띄운다. 비우면 실패 엔딩이 없다")]
+        [SerializeField] private string _failEnding = "fail";
+        [Tooltip("게임오버 창에서 그대로 진행을 고르면 불러올 실패 씬 이름. 빌드 설정에 들어 있어야 한다. 비우면 화면이 어두워지며 끝난다")]
+        [SerializeField] private string _failScene;
+        [Tooltip("실패 엔딩 뒤에 띄우는 게임오버 창. 비우면 실패 엔딩도 다른 엔딩처럼 돌아간다")]
+        [SerializeField] private GameOverWindow _gameOver;
 
         // 엔딩 뒤 손님이 나가고 혼자 남아 상담 기록을 쓰는 설정 추가
         [Header("혼자 남은 시간")]
@@ -115,6 +123,9 @@ namespace EyeMaze
         [NonSerialized] private bool _doorSeenPlaying;
         // 눈 속으로 빨려 들어가는 연출의 진행도 (0~1)
         [NonSerialized] private float _diveProgress;
+        // 이 씬에 들어올 때의 플래그와 상담 기록. 다시 하기를 고르면 이 상태로 되돌린다.
+        [NonSerialized] private HashSet<string> _entryFlags;
+        [NonSerialized] private HologramRecords.State _entryRecords;
 
         public State CurrentState { get => _state; set => _state = value; }
         public Camera Cam => _cam;
@@ -157,6 +168,8 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.isPlaying) return;
+            _entryFlags = Flags.Snapshot();
+            _entryRecords = HologramRecords.Snapshot();
             if (_director != null) _director.SetInputEnabled(_state == State.Encounter);
             if (_director != null) _director.UseDeskView(_deskView != null);
             if (_state == State.Field) FlowCam.Place(FieldCamTarget, _fieldCamSize);
@@ -375,7 +388,9 @@ namespace EyeMaze
             // 책상 화면이 보이는 동안만 원근 카메라를 쓰고, 독백, 눈 화면, 미로, 줌 연출에서는 원래 카메라로 돌린다.
             // 독백의 검은 화면이 걷히기 시작하면 책상 화면이 비쳐 보이므로 그때부터 원근 카메라를 쓴다.
             // 눈 속으로 빨려 들어가는 동안에도 원근 카메라로 다가가고, 화면이 다 어두워져 미로로 넘어갈 때 원래 카메라로 돌린다.
-            bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
+            // 미로 전 대화에서 실패해 게임오버 창이 뜬 동안에도 책상 화면을 그대로 보인다.
+            bool deskGameOver = _state == State.GameOver && _director != null && !_director.MazeStage;
+            bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive || deskGameOver) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
             FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
             if (deskShown && _state == State.Dive)
                 FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
@@ -469,6 +484,11 @@ namespace EyeMaze
         {
             ClientCase current = _director.Client.ActiveCase;
             EndingDef ending = _director.Ending.CurrentEnding;
+            if (_gameOver != null && ending != null && !string.IsNullOrEmpty(_failEnding) && ending.Id == _failEnding)
+            {
+                ShowGameOver();
+                return;
+            }
             // 엔딩 뒤 손님이 나가면 기록을 쓴 뒤 다음 씬을 부르므로 여기서 바로 부르지 않는 조건 추가
             bool leaves = _deskView != null && _guestLeavesAfterEnding;
             if (!leaves && ending != null && _transition.HasNextScene && !string.IsNullOrEmpty(_nextSceneEnding) && ending.Id == _nextSceneEnding)
@@ -479,6 +499,48 @@ namespace EyeMaze
             }
             _continueCase = current != null && ending != null ? current.ContinueAfter(ending.Id) : null;
             BeginReturn(_continueCase == null);
+        }
+
+        /// <summary>
+        /// 실패 엔딩 뒤 입력을 막고 게임오버 창을 띄운다.
+        /// _gameOver를 사용하며, 흐름 상태와 디렉터 입력을 바꾼다.
+        /// </summary>
+        private void ShowGameOver()
+        {
+            _state = State.GameOver;
+            _director.SetInputEnabled(false);
+            _gameOver.Open(RetryCounsel, ProceedAfterFail);
+        }
+
+        /// <summary>
+        /// 이 씬에 들어올 때의 플래그와 상담 기록으로 되돌리고, 이 씬을 처음부터 다시 부른다.
+        /// _entryFlags, _entryRecords, _fade를 사용하며, 플래그, 상담 기록, 흐름 상태, 씬 전환 상태를 바꾼다.
+        /// </summary>
+        private void RetryCounsel()
+        {
+            Flags.Restore(_entryFlags);
+            HologramRecords.Restore(_entryRecords);
+            _state = State.SceneOut;
+            _transition.BeginReload(_fade);
+        }
+
+        /// <summary>
+        /// 이번 상담을 실패로 기록하고 실패 씬을 부른다. 실패 씬이 없으면 화면이 어두워지며 끝난다.
+        /// 지금 상대의 기록 정보와 마친 상담 수, _failScene, _fade를 사용하며, 상담 기록의 실패 칸, 흐름 상태, 씬 전환 상태를 바꾼다.
+        /// </summary>
+        private void ProceedAfterFail()
+        {
+            HologramProfile profile = _hologram != null ? _hologram.ProfileOf(_currentNpc) : null;
+            // 실패 씬에서 손님이 나가면 이번 상담 칸이 열리므로 그 칸을 실패로 적는다.
+            HologramRecords.MarkFailed(profile, HologramRecords.Consulted(profile));
+            if (string.IsNullOrEmpty(_failScene))
+            {
+                _recordEnded = true;
+                _state = State.Field;
+                return;
+            }
+            _state = State.SceneOut;
+            _transition.BeginLoad(_failScene, _fade, false);
         }
 
         // 시작 독백 뒤 상대가 들어오는 메서드 추가

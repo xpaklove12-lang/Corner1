@@ -146,6 +146,28 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 지금 켜진 플래그 목록을 복사해 가져온다.
+        /// 켜진 플래그 목록을 사용하며, 복사한 목록을 반환한다.
+        /// </summary>
+        public static HashSet<string> Snapshot()
+        {
+            Build();
+            return new HashSet<string>(On);
+        }
+
+        /// <summary>
+        /// 켜진 플래그를 적어 둔 목록과 똑같이 되돌린다.
+        /// saved를 사용하며, 켜진 플래그 목록을 바꾸고 Changed를 부른다.
+        /// </summary>
+        public static void Restore(HashSet<string> saved)
+        {
+            On.Clear();
+            On.UnionWith(saved);
+            _built = true;
+            Changed?.Invoke();
+        }
+
+        /// <summary>
         /// 처음 한 번, 씬에 저장된 파편(collected) 상태를 플래그로 옮긴다.
         /// 에디트 모드에서 스크립트가 다시 컴파일돼도 상태가 맞게 유지된다.
         /// </summary>

@@ -12995,6 +12995,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 105423774}
     m_Modifications:
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _failScene
+      value: FacilityFail
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _gameOver
+      value: 
+      objectReference: {fileID: 1844188916}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _cam
       value: 
       objectReference: {fileID: 1413807250}
@@ -14164,6 +14172,17 @@ PrefabInstance:
       addedObject: {fileID: 246657569}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+--- !u!114 &1844188916 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 8590611060361248558}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

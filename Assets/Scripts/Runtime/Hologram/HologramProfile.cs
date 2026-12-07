@@ -18,6 +18,8 @@ namespace EyeMaze
         [SerializeField] private string _infoKey = "holo.info.facility";
         [Tooltip("상담 기록 글 key. 상담 한 번이 기록 판의 한 칸이고, 상담을 마칠 때마다 앞에서부터 한 칸씩 열린다. 같은 key의 줄은 그 칸 안의 줄이다")]
         [SerializeField] private string[] _recordKeys = { "holo.record.facility" };
+        [Tooltip("상담이 실패로 끝났을 때 그 칸에 쓰는 글 key. 칸 순서는 상담 기록 글 key와 같다. 비우면 실패해도 상담 기록 글을 쓴다")]
+        [SerializeField] private string[] _failRecordKeys = new string[0];
 
         [Header("단서")]
         [Tooltip("상담 칸마다 그 상담에서 생기는 구슬 플래그 id를 쉼표로 잇는다. 칸 순서는 상담 기록 글 key와 같다. 구슬이 생기면 그 칸에 제목이 한 줄씩 보인다")]
@@ -69,13 +71,15 @@ namespace EyeMaze
         public int SlotCount => _recordKeys.Length;
 
         /// <summary>
-        /// 상담 한 칸의 글을 줄바꿈으로 이어 가져온다.
-        /// slot과 _recordKeys를 사용하며, 현재 언어 글(표에 없거나 칸 밖이면 빈 글)을 반환한다.
+        /// 상담 한 칸의 글을 줄바꿈으로 이어 가져온다. 실패로 끝난 칸이고 실패용 글 key가 있으면 그 글을 가져온다.
+        /// slot, _recordKeys, _failRecordKeys, 그 칸의 실패 여부를 사용하며, 현재 언어 글(표에 없거나 칸 밖이면 빈 글)을 반환한다.
         /// </summary>
         public string SlotText(int slot)
         {
             if (slot < 0 || slot >= _recordKeys.Length) return "";
-            List<string> lines = Strings.Lines(_recordKeys[slot]);
+            string key = _recordKeys[slot];
+            if (HologramRecords.SlotFailed(this, slot) && slot < _failRecordKeys.Length && !string.IsNullOrEmpty(_failRecordKeys[slot])) key = _failRecordKeys[slot];
+            List<string> lines = Strings.Lines(key);
             return lines != null ? string.Join("\n", lines) : "";
         }
 

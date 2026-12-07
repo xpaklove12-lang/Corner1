@@ -16,6 +16,8 @@ MonoBehaviour:
   _infoKey: holo.info.facility
   _recordKeys:
   - holo.record.facility
+  _failRecordKeys:
+  - holo.record_fail.facility
   _slotClues:
   - fac_key_elsewhere,fac_key_sleepers,fac_key_lost_people
   _photo: {fileID: 21300000, guid: b83ac24470a5a1543be9cc3c422ebe1d, type: 3}

@@ -214,7 +214,8 @@ namespace EyeMaze
             for (int i = 0; i < done && used < _blocks.Length; i++)
             {
                 HologramRecordBlock block = _blocks[used++];
-                lastBottom = PlaceBlock(block, y, i, Strings.Get("holo.slot_done"), p.SlotText(i), writing);
+                string status = Strings.Get(HologramRecords.SlotFailed(p, i) ? "holo.slot_failed" : "holo.slot_done");
+                lastBottom = PlaceBlock(block, y, i, status, p.SlotText(i), writing);
                 y = lastBottom + _blockGap;
             }
 

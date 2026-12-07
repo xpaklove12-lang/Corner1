@@ -13,6 +13,8 @@ namespace EyeMaze
         private static bool _enterMazeOnLoad;
         // 앞 씬이 어두운 화면으로 이 씬을 불렀는지. 불러온 씬은 어둠에서 밝아지며 시작한다.
         private static bool _fadeInOnLoad;
+        // 지금 씬이 눈으로 파고들며 넘어왔는지. 지금 씬을 다시 부를 때 같은 방식으로 부른다.
+        private static bool _arrivedIntoMaze;
 
         [Header("다음 씬")]
         [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
@@ -23,6 +25,8 @@ namespace EyeMaze
         private bool _loading;
         private bool _enterMaze;
         private float _fade;
+        // 비어 있지 않으면 다음 씬 대신 불러올 씬 이름
+        private string _sceneToLoad;
 
         /// <summary>불러올 다음 씬이 정해져 있는지</summary>
         public bool HasNextScene => !string.IsNullOrEmpty(_nextScene);
@@ -40,6 +44,7 @@ namespace EyeMaze
         public static bool ConsumeArrival(out bool enterMaze)
         {
             enterMaze = _enterMazeOnLoad;
+            _arrivedIntoMaze = enterMaze;
             _enterMazeOnLoad = false;
             bool arrived = _fadeInOnLoad;
             _fadeInOnLoad = false;
@@ -52,9 +57,28 @@ namespace EyeMaze
         /// </summary>
         public void Begin(float fromFade, bool enterMaze)
         {
+            BeginLoad(_nextScene, fromFade, enterMaze);
+        }
+
+        /// <summary>
+        /// 화면을 지금 어두운 정도에서 더 어둡게 하기 시작하고, 다 어두워지면 sceneName 씬을 불러온다.
+        /// sceneName, fromFade, enterMaze를 사용하며, 불러올 씬과 불러오기 상태, Fade를 바꾼다.
+        /// </summary>
+        public void BeginLoad(string sceneName, float fromFade, bool enterMaze)
+        {
+            _sceneToLoad = sceneName;
             _loading = true;
             _enterMaze = enterMaze;
             _fade = fromFade;
+        }
+
+        /// <summary>
+        /// 지금 씬을 처음부터 다시 부르기 시작한다. 이 씬에 들어올 때 미로로 바로 들어왔으면 다시 불러도 미로로 들어간다.
+        /// fromFade와 지금 씬이 넘어온 방식을 사용하며, 불러올 씬과 불러오기 상태를 바꾼다.
+        /// </summary>
+        public void BeginReload(float fromFade)
+        {
+            BeginLoad(SceneManager.GetActiveScene().name, fromFade, _arrivedIntoMaze);
         }
 
         void Update()
@@ -65,7 +89,7 @@ namespace EyeMaze
             _loading = false;
             _enterMazeOnLoad = _enterMaze;
             _fadeInOnLoad = true;
-            SceneManager.LoadScene(_nextScene);
+            SceneManager.LoadScene(_sceneToLoad);
         }
     }
 }

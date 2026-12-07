@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 상담 기록의 상태. 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수를 담는다.
+    /// 상담 기록의 상태. 만난 사람 순서, 이름을 아는 사람, 사람마다 쓴 글자 수, 실패로 끝난 상담 칸을 담는다.
     /// 씬을 넘어가도 남고, Play를 새로 시작하면 지운다.
     /// </summary>
     public static class HologramRecords
@@ -17,6 +17,20 @@ namespace EyeMaze
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
         private static readonly List<string> _clueOrder = new List<string>();
+        // 사람마다 실패로 끝난 상담 칸 번호
+        private static readonly Dictionary<HologramProfile, HashSet<int>> _failedSlots = new Dictionary<HologramProfile, HashSet<int>>();
+
+        /// <summary>상담 기록 상태 전체를 복사해 둔 것. 지금 씬을 처음부터 다시 할 때 되돌리는 데 쓴다.</summary>
+        public class State
+        {
+            public List<HologramProfile> Met { get; } = new List<HologramProfile>(_met);
+            public Dictionary<HologramProfile, int> Written { get; } = new Dictionary<HologramProfile, int>(_written);
+            public Dictionary<HologramProfile, int> Saved { get; } = new Dictionary<HologramProfile, int>(_saved);
+            public Dictionary<HologramProfile, int> Consulted { get; } = new Dictionary<HologramProfile, int>(_consulted);
+            public HashSet<HologramProfile> NameKnown { get; } = new HashSet<HologramProfile>(_nameKnown);
+            public List<string> ClueOrder { get; } = new List<string>(_clueOrder);
+            public Dictionary<HologramProfile, HashSet<int>> FailedSlots { get; } = CopyFailed(_failedSlots);
+        }
 
         /// <summary>만난 순서대로 놓인 사람들</summary>
         public static IReadOnlyList<HologramProfile> Met => _met;
@@ -37,6 +51,82 @@ namespace EyeMaze
             _consulted.Clear();
             _nameKnown.Clear();
             _clueOrder.Clear();
+            _failedSlots.Clear();
+        }
+
+        /// <summary>
+        /// 지금 상담 기록 상태 전체를 복사해 가져온다.
+        /// 모든 상담 기록 상태를 사용하며, 복사한 상태를 반환한다.
+        /// </summary>
+        public static State Snapshot() => new State();
+
+        /// <summary>
+        /// 상담 기록 상태 전체를 복사해 둔 상태로 되돌린다.
+        /// saved를 사용하며, 모든 상담 기록 상태를 바꾼다.
+        /// </summary>
+        public static void Restore(State saved)
+        {
+            _met.Clear();
+            _met.AddRange(saved.Met);
+            Refill(_written, saved.Written);
+            Refill(_saved, saved.Saved);
+            Refill(_consulted, saved.Consulted);
+            _nameKnown.Clear();
+            _nameKnown.UnionWith(saved.NameKnown);
+            _clueOrder.Clear();
+            _clueOrder.AddRange(saved.ClueOrder);
+            _failedSlots.Clear();
+            foreach (KeyValuePair<HologramProfile, HashSet<int>> pair in CopyFailed(saved.FailedSlots)) _failedSlots.Add(pair.Key, pair.Value);
+        }
+
+        /// <summary>
+        /// 사람의 한 상담 칸을 실패로 끝난 상담으로 적는다.
+        /// profile과 slot을 사용하며, _failedSlots를 바꾼다.
+        /// </summary>
+        public static void MarkFailed(HologramProfile profile, int slot)
+        {
+            if (profile == null) return;
+            if (!_failedSlots.TryGetValue(profile, out HashSet<int> slots)) _failedSlots[profile] = slots = new HashSet<int>();
+            slots.Add(slot);
+        }
+
+        /// <summary>
+        /// 사람의 한 상담 칸이 실패로 끝났는지 가져온다.
+        /// profile과 slot을 사용하며, 실패로 적혀 있으면 true를 반환한다.
+        /// </summary>
+        public static bool SlotFailed(HologramProfile profile, int slot)
+        {
+            return profile != null && _failedSlots.TryGetValue(profile, out HashSet<int> slots) && slots.Contains(slot);
+        }
+
+        /// <summary>
+        /// 사람과의 상담이 한 번이라도 실패로 끝났는지 가져온다. 실패한 손님을 다시 부르지 못하게 할 때 쓴다.
+        /// profile을 사용하며, 실패한 상담이 있으면 true를 반환한다.
+        /// </summary>
+        public static bool Failed(HologramProfile profile)
+        {
+            return profile != null && _failedSlots.TryGetValue(profile, out HashSet<int> slots) && slots.Count > 0;
+        }
+
+        /// <summary>
+        /// 사전을 비우고 다른 사전의 값으로 채운다.
+        /// target과 source를 사용하며, target을 바꾼다.
+        /// </summary>
+        private static void Refill(Dictionary<HologramProfile, int> target, Dictionary<HologramProfile, int> source)
+        {
+            target.Clear();
+            foreach (KeyValuePair<HologramProfile, int> pair in source) target.Add(pair.Key, pair.Value);
+        }
+
+        /// <summary>
+        /// 실패 칸 사전을 칸 번호 목록까지 새로 만들어 복사한다.
+        /// source를 사용하며, 복사한 사전을 반환한다.
+        /// </summary>
+        private static Dictionary<HologramProfile, HashSet<int>> CopyFailed(Dictionary<HologramProfile, HashSet<int>> source)
+        {
+            var copy = new Dictionary<HologramProfile, HashSet<int>>();
+            foreach (KeyValuePair<HologramProfile, HashSet<int>> pair in source) copy.Add(pair.Key, new HashSet<int>(pair.Value));
+            return copy;
         }
 
         /// <summary>
