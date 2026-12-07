@@ -65,6 +65,10 @@ namespace EyeMaze
         private float _lineCutAt;
         // 줄이 뜬 직후의 글 바뀜 중 첫 번째만 그 줄이 뜬 것으로 보려고 이미 봤는지 추가
         private bool _lineShownSeen;
+        // 배속 칸의 다음 글자 소리 시각 추가
+        private float _nextTextBlipAt;
+        // 끊은 줄 소리가 다 잦아드는 시각 추가
+        private float _lineFadingUntil;
         // 찾지 못했다고 이미 알린 이벤트
         private readonly HashSet<string> _warned = new HashSet<string>();
         // FMOD를 시작하지 못했으면 더는 부르지 않는다.
@@ -116,6 +120,8 @@ namespace EyeMaze
         {
             SoundSettings.CueEntry entry = _settings.FindCue(cue);
             if (_disabled || entry == null || entry.Event.IsNull) return;
+            // 글자 소리 전체 크기 적용
+            if (cue == SoundCue.TextBlip) volume *= _settings.TextBlipBaseVolume;
             float now = Time.unscaledTime;
             // 독백을 한 번에 넘길 때의 글자 소리가 직전 글자 소리 간격에 막히지 않게 간격 무시 옵션 추가
             if (!ignoreMinInterval && entry.MinIntervalSeconds > 0f && _lastPlayAt.TryGetValue(cue, out float last) && now - last < entry.MinIntervalSeconds) return;
@@ -130,6 +136,24 @@ namespace EyeMaze
             if (entry.TextHoldSeconds > 0f) Typewriter.HoldAll(entry.TextHoldSeconds);
             if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = now + entry.DelaySeconds, Volume = volume });
             else PlayNow(cue, entry.Event, volume);
+        }
+
+        // 배속별 간격으로 글자 소리를 내는 메서드 추가
+        /// <summary>
+        /// 배속 단계의 간격이 됐으면 글자 소리를 그 단계의 크기로 낸다.
+        /// level, _lineSounding, _lineFadingUntil, 소리 설정의 간격과 크기를 사용하며, 냈거나 줄 소리 때문에 건너뛰면 true를 반환하고 _nextTextBlipAt을 바꾼다.
+        /// </summary>
+        public bool TryPlayTextBlip(int level)
+        {
+            // 대화 줄 소리가 나는 동안에는 그 소리가 묻히지 않게 글자 소리를 내지 않는다.
+            float now = Time.unscaledTime;
+            if (_lineSounding || now < _lineFadingUntil) return true;
+            if (now < _nextTextBlipAt) return false;
+            float interval = _settings.TextBlipInterval(level);
+            // 프레임 오차가 쌓이지 않게 앞 시각에 간격을 더하되, 늦게 난 뒤에 두 소리가 붙지 않게 한다.
+            _nextTextBlipAt = Mathf.Max(_nextTextBlipAt + interval, now + interval * 0.8f);
+            Play(SoundCue.TextBlip, true, _settings.TextBlipVolume(level));
+            return true;
         }
 
         /// <summary>
@@ -161,7 +185,7 @@ namespace EyeMaze
         /// 그 신호의 기다리는 소리를 지우고 재생 중인 소리를 바로 멈춘다.
         /// cue를 사용하며, 기다리는 소리 목록과 재생 중인 소리의 음량을 바꾼다.
         /// </summary>
-        private void StopNow(SoundCue cue)
+        public void StopNow(SoundCue cue)
         {
             _pending.RemoveAll(p => p.Cue == cue);
             foreach (Voice v in _cueVoices)
@@ -248,13 +272,15 @@ namespace EyeMaze
         /// <summary>
         /// 대화 줄에서 낸 소리가 아직 나면 소리 설정의 끊는 시간 동안 줄여 멈추고, 끊을 시각을 지운다.
         /// releaseHold가 참이면 그 줄의 소리 먼저 기다림도 풀어, 다음 글이 남은 기다림 때문에 늦게 뜨지 않게 한다.
-        /// _lineSounding, _lineCue, releaseHold를 사용하며, _lineSounding, _lineCutAt, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
+        /// _lineSounding, _lineCue, releaseHold를 사용하며, _lineSounding, _lineCutAt, _lineFadingUntil, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
         /// </summary>
         private void CutSceneLineSound(bool releaseHold)
         {
             _lineCutAt = 0f;
             if (!_lineSounding) return;
             _lineSounding = false;
+            // 잦아드는 동안에도 글자 소리가 겹치지 않게 한다.
+            _lineFadingUntil = Time.unscaledTime + _settings.StopFadeSeconds;
             Stop(_lineCue);
             if (releaseHold) Typewriter.ReleaseHold();
         }
@@ -280,7 +306,7 @@ namespace EyeMaze
         private void PlayWithText(SoundCue cue, SoundSettings.LineTextTiming timing, bool monologue)
         {
             // 대화 줄은 글이 (다시) 뜨는 순간 남은 소리를 끊도록 그 시간을 넘긴다. 독백은 소리를 끝까지 둔다.
-            float cutAfter = monologue ? 0f : timing.TextWaitSeconds;
+            float cutAfter = monologue ? 0f : timing.SoundCutSeconds;
             switch (timing.Order)
             {
                 case SoundSettings.LineTextOrder.SoundFirst:
@@ -311,7 +337,9 @@ namespace EyeMaze
             }
             // 대화 줄 소리를 다음 줄로 넘어갈 때와 글이 뜰 때 끊을 수 있게 적도록 추가
             _lineCue = cue;
-            _lineSounding = true;
+            // 낼 소리가 없으면 글자 소리를 막지 않음
+            SoundSettings.CueEntry entry = _settings.FindCue(cue);
+            _lineSounding = !_disabled && entry != null && !entry.Event.IsNull;
             _lineCutAt = cutAfter > 0f ? Time.unscaledTime + cutAfter : 0f;
         }
 

@@ -18,6 +18,10 @@ namespace EyeMaze
         // 맞는 열쇠를 쓰면 보여 줄 문 여는 장면 연결 추가
         [Tooltip("맞는 열쇠를 쓰면 보여 줄 문 여는 장면")]
         [SerializeField] private GateUnlockScene _gateScene;
+        // 문 여는 장면을 숨기는 설정과 건너뛴 표시 추가
+        [Tooltip("켜면 맞는 구슬을 쓸 때 문 여는 장면을 보여 준다. 끄면 장면 없이 바로 문 열기로 넘어간다")]
+        [SerializeField] private bool _showGateScene;
+        private bool _gateSceneSkipped;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
 
@@ -27,6 +31,13 @@ namespace EyeMaze
         // 리셋으로 열쇠 사용이 풀렸는데 문 여는 장면이 남아 있으면 닫도록 추가
         void Update()
         {
+            // 장면을 건너뛴 경우 다음 갱신에서 장면이 끝난 것처럼 문 열기를 시작함
+            if (_gateSceneSkipped)
+            {
+                _gateSceneSkipped = false;
+                _director.Keys.StartKeyTalk();
+                return;
+            }
             if (_gateScene.IsOpen && !_director.Keys.View.Pending) _gateScene.Close();
         }
 
@@ -48,13 +59,24 @@ namespace EyeMaze
         private void ShowAnswerOrbScene(Color orbColor, int orbSeed)
         {
             // 장면 구슬 색과 모양을 디렉터가 넘긴 값으로 씀
-            _gateScene.Open(orbColor, orbSeed, _director.Keys.StartKeyTalk);
+            ShowGateScene(orbColor, orbSeed);
         }
 
         /// <summary>
         /// 단서를 사용한다.
         /// flag와 row를 사용하며, Use가 바꾸는 상태를 바꾼다.
         /// </summary>
+        // 장면을 보일지 건너뛸지 가르는 메서드 추가
+        /// <summary>
+        /// 맞는 구슬을 쓴 뒤 문 여는 장면을 열거나, 설정이 꺼져 있으면 건너뛴 표시를 남긴다.
+        /// orbColor와 orbSeed, _showGateScene을 사용하며, 장면 창이나 _gateSceneSkipped를 바꾼다.
+        /// </summary>
+        private void ShowGateScene(Color orbColor, int orbSeed)
+        {
+            if (_showGateScene) _gateScene.Open(orbColor, orbSeed, _director.Keys.StartKeyTalk);
+            else _gateSceneSkipped = true;
+        }
+
         public void UseClue(string flag, RectTransform row)
         {
             _target = flag;
@@ -115,7 +137,7 @@ namespace EyeMaze
                 case KeyGate.UseResult.Right:
                     // 맞는 열쇠는 자물쇠로 날아가지 않고 그 열쇠 색의 문 여는 장면을 보여 주고, 장면이 끝나면 문을 엶
                     // 장면 구슬을 문 화면 구슬과 같은 모양으로 그리도록 씨앗을 넘김
-                    _gateScene.Open(color, KeyGraphic.SeedOf(flag), _director.Keys.StartKeyTalk);
+                    ShowGateScene(color, KeyGraphic.SeedOf(flag));
                     break;
             }
         }

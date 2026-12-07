@@ -15,6 +15,9 @@ namespace EyeMaze
         /// <summary>지금 엔딩의 줄이 있는지</summary>
         public bool HasLines => _lines != null;
 
+        // 지금 엔딩 줄 번호(첫 줄이 0) 프로퍼티 추가
+        public int Index => _index;
+
         /// <summary>마지막 줄을 보고 있는지</summary>
         public bool AtLastLine => _lines != null && _index >= _lines.Count - 1;
 

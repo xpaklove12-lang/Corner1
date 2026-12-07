@@ -44,7 +44,7 @@ namespace EyeMaze
             if (!IsOpen || ModalInput.Blocks(Modal.DialogueLog) || _openedFrame == Time.frameCount) return;
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
-            bool press = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+            bool press = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame) || AdvanceClick.PressedThisFrame();
             if (!press) return;
             if (_typewriter.IsTyping) _typewriter.Complete();
             else

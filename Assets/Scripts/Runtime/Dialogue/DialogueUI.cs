@@ -70,6 +70,16 @@ namespace EyeMaze
         [SerializeField] private float _inPlateChoiceInterval = 0.08f;
         [Tooltip("판 안 선택지 한 줄이 투명에서 다 보이기까지 걸리는 시간(초)")]
         [SerializeField] private float _inPlateChoiceFadeSeconds = 0.12f;
+        // 선택지 창이 부드럽게 나타나는 시간 값 추가
+        [Tooltip("판 밖 선택지 창이 나타나기 전에 쉬는 시간(초)")]
+        [SerializeField, Min(0f)] private float _choiceFadeDelaySeconds = 0.12f;
+        [Tooltip("판 밖 선택지 창이 투명에서 다 보이기까지 걸리는 시간(초). 다 보인 뒤에 선택지 줄이 나타난다")]
+        [SerializeField, Min(0f)] private float _choiceFadeSeconds = 0.12f;
+        [Tooltip("판 밖 선택지 줄 사이의 간격(초). 0이면 모든 줄이 한 번에 나타난다")]
+        [SerializeField, Min(0f)] private float _choiceRowInterval;
+        [Tooltip("판 밖 선택지 한 줄이 투명에서 다 보이기까지 걸리는 시간(초). 모든 줄이 다 보인 뒤에 고를 수 있다")]
+        [SerializeField, Min(0f)] private float _choiceRowFadeSeconds = 0.15f;
+        [NonSerialized] private float _choiceShownAt = -1f;
         // 위아래로 고를 수 있는 지금 보이는 버튼과 그 라벨, 그 목록이 바뀌었는지 알기 위한 장면 표시, 라벨의 원래 색
         [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
@@ -102,10 +112,14 @@ namespace EyeMaze
             for (int i = 0; i < _optionButtons.Length; i++)
             {
                 int idx = i;
-                _optionButtons[i].onClick.AddListener(() => { if (_director.AcceptInput) _director.Dialogue.ChooseOption(idx); });
+                _optionButtons[i].onClick.AddListener(() => { if (_director.AcceptInput && !DialogueHide.SubmitIsHide) _director.Dialogue.ChooseOption(idx); });
             }
-            _returnButton.onClick.AddListener(_director.Dialogue.ChooseCommonChoice);
+            // 대화 칸을 내리는 Enter는 선택으로 치지 않음
+            _returnButton.onClick.AddListener(() => { if (!DialogueHide.SubmitIsHide) _director.Dialogue.ChooseCommonChoice(); });
         }
+
+        // 화면이 꺼지면 대화 칸 내림 상태를 비움
+        void OnDisable() => DialogueHide.Clear();
 
         void Update()
         {
@@ -177,8 +191,10 @@ namespace EyeMaze
 
             // 부담감을 없애며 부담감 막대 채움과 깜빡일 때 막대를 가리던 것을 지움
 
-            if (_returnButton != null && _returnButton.gameObject.activeSelf != showReturn)
-                _returnButton.gameObject.SetActive(showReturn);
+            // 대화 칸을 내린 동안에는 공통 선택지 버튼도 숨김
+            bool returnVisible = showReturn && !DialogueHide.IsHidden;
+            if (_returnButton != null && _returnButton.gameObject.activeSelf != returnVisible)
+                _returnButton.gameObject.SetActive(returnVisible);
             if (showReturn)
             {
                 // 보이는 선택지 바로 다음 번호와 자리에 표시
@@ -209,16 +225,31 @@ namespace EyeMaze
             bool inPlateChoices = anyChoice && _platePlacement.ChoicesInPlate;
             _dialoguePanel.SetShown(panelShown, d.SituationInDialogue || !_mazePlateInPlace);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
-            // 선택지도 판이 다 올라온 뒤에 보인다. 판 안 선택지는 판 글이 다 찍힌 뒤에 보인다.
-            bool choicesVisible = anyChoice && _dialoguePanel.IsRaised && !(inPlateChoices && _messageTyper.IsTyping);
+            // 판이 나타나는 동안 한마디 시간이 줄지 않게 알림. 보일 글이 없으면 막지 않음
+            if (Application.isPlaying) d.Messages.BoxRaised = !panelShown || _dialoguePanel.IsRaised;
+            // 넘김 표시는 글이 다 찍힌 뒤에 보이고, 선택지가 나올 줄에서는 숨김
+            _platePlacement.ShowAdvanceMark(!_platePlacement.ChoicesInPlate && !_messageTyper.IsTyping && !(anyChoice && !d.Dialogue.IsReadingResponse));
+            // 선택지는 판이 다 올라오고 판 글이 다 찍힌 뒤에 보인다.
+            // 상담실 대화 칸은 Enter로 내리고 올림. 내린 동안에는 선택지도 숨김
+            if (Application.isPlaying)
+            {
+                DialogueHide.Tick(deskTalk && panelShown, _dialoguePanel.IsRaised && !ModalInput.Blocks(Modal.Encounter | Modal.Call));
+                _dialoguePanel.Concealed = DialogueHide.IsHidden;
+            }
+            // 상대의 말이 다 찍히고 내렸던 판이 다 올라온 뒤에 선택지를 보임
+            bool choicesVisible = anyChoice && !DialogueHide.IsHidden && _dialoguePanel.IsRaised && !_dialoguePanel.IsConcealMoving && !_messageTyper.IsTyping;
             // 첫 줄이 나타나기 시작하는 순간 창 소리를 내고, 모든 줄이 다 나타난 뒤에 고를 수 있다.
             bool choicesSeen = choicesVisible;
             bool choicesReady = choicesVisible;
             if (Application.isPlaying)
             {
-                ShowChoiceGroup(choicesVisible);
-                choicesReady = RevealChoiceRows(choicesVisible && inPlateChoices, out bool firstRowShown) && choicesVisible;
-                choicesSeen = choicesVisible && firstRowShown;
+                // 판 밖 선택지는 창이 먼저 나타난 뒤 줄이, 판 안 선택지는 줄만 차례로 나타남
+                float groupAlpha = ShowChoiceGroup(choicesVisible, !inPlateChoices);
+                float lead = inPlateChoices ? _inPlateChoiceInterval : _choiceFadeDelaySeconds + _choiceFadeSeconds;
+                float interval = inPlateChoices ? _inPlateChoiceInterval : _choiceRowInterval;
+                float rowFade = inPlateChoices ? _inPlateChoiceFadeSeconds : _choiceRowFadeSeconds;
+                choicesReady = RevealChoiceRows(choicesVisible, lead, interval, rowFade, out bool firstRowShown) && choicesVisible;
+                choicesSeen = choicesVisible && (inPlateChoices ? firstRowShown : groupAlpha > 0f);
                 d.Dialogue.SetChoicesReady(choicesReady);
             }
             // 씬에 켜 둔 채 저장된 창을 처음 끌 때는 소리를 내지 않는다.
@@ -239,40 +270,50 @@ namespace EyeMaze
 
         /// <summary>
         /// 선택지 창을 켜 둔 채 보이거나 숨기고, 숨은 동안 클릭을 막는다. 창을 끄지 않으므로 판 안 선택지 높이는 계속 잴 수 있다.
-        /// visible을 사용하며, _choiceGroup의 투명도, 상호작용, 레이캐스트 막기를 바꾼다.
+        /// fade이면 잠깐 쉰 뒤 서서히 보이고 다 보이기 전에는 클릭을 막는다. 숨길 때는 바로 숨긴다.
+        /// visible, fade, 쉬는 시간과 나타나는 시간을 사용하며, _choiceShownAt과 _choiceGroup의 투명도, 상호작용, 레이캐스트 막기를 바꾸고 지금 투명도를 반환한다.
         /// </summary>
-        private void ShowChoiceGroup(bool visible)
+        private float ShowChoiceGroup(bool visible, bool fade)
         {
+            if (!visible) _choiceShownAt = -1f;
+            else if (_choiceShownAt < 0f) _choiceShownAt = Time.unscaledTime;
             float alpha = visible ? 1f : 0f;
+            if (visible && fade)
+            {
+                float elapsed = Time.unscaledTime - _choiceShownAt - _choiceFadeDelaySeconds;
+                alpha = elapsed < 0f ? 0f : _choiceFadeSeconds <= 0f ? 1f : Mathf.SmoothStep(0f, 1f, elapsed / _choiceFadeSeconds);
+            }
+            bool clickable = alpha >= 1f;
             if (_choiceGroup.alpha != alpha) _choiceGroup.alpha = alpha;
             if (_choiceGroup.interactable != visible) _choiceGroup.interactable = visible;
-            if (_choiceGroup.blocksRaycasts != visible) _choiceGroup.blocksRaycasts = visible;
+            if (_choiceGroup.blocksRaycasts != clickable) _choiceGroup.blocksRaycasts = clickable;
+            return alpha;
         }
 
         /// <summary>
-        /// 판 안 선택지를 판 글 다음 차례부터 위에서 한 줄씩 나타나게 한다. staggered가 아니면 모든 줄을 다 보인 상태로 둔다.
-        /// staggered, 보이는 선택지 버튼과 공통 선택지 버튼의 줄 순서, 나타나는 간격과 시간을 사용하며, _choiceRevealStart와 줄마다 CanvasGroup의 투명도, 레이캐스트 막기를 바꾼다.
+        /// 선택지를 lead 뒤부터 위에서 interval 간격으로 한 줄씩 fade 동안 나타나게 한다. interval이 0이면 모든 줄이 함께 나타나고, visible이 아니면 모든 줄을 다 보인 상태로 둔다.
+        /// visible, lead, interval, fade, 보이는 선택지 버튼과 공통 선택지 버튼의 줄 순서를 사용하며, _choiceRevealStart와 줄마다 CanvasGroup의 투명도, 레이캐스트 막기를 바꾼다.
         /// 모든 줄이 다 나타났는지를 반환하고, 첫 줄이 나타나기 시작했는지를 firstRowShown으로 돌려준다.
         /// </summary>
-        private bool RevealChoiceRows(bool staggered, out bool firstRowShown)
+        private bool RevealChoiceRows(bool visible, float lead, float interval, float fade, out bool firstRowShown)
         {
-            if (!staggered) _choiceRevealStart = -1f;
+            if (!visible) _choiceRevealStart = -1f;
             else if (_choiceRevealStart < 0f) _choiceRevealStart = Time.unscaledTime;
-            float elapsed = staggered ? Time.unscaledTime - _choiceRevealStart : float.MaxValue;
-            float fade = Mathf.Max(0.01f, _inPlateChoiceFadeSeconds);
+            float elapsed = visible ? Time.unscaledTime - _choiceRevealStart : float.MaxValue;
+            fade = Mathf.Max(0.01f, fade);
             _revealRows.Clear();
             foreach (Button b in _optionButtons)
                 if (b.gameObject.activeSelf) _revealRows.Add(b);
             if (_returnButton.gameObject.activeSelf) _revealRows.Add(_returnButton);
             // 세로 묶음은 형제 순서대로 위에서 아래로 놓이므로 그 순서로 차례를 매긴다.
             _revealRows.Sort((a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
-            // 판 글이 첫 차례라 첫 선택지도 한 간격 뒤에 나타나기 시작하고, 마지막 줄이 다 보여야 모든 줄이 나타난 것이다.
-            firstRowShown = _revealRows.Count > 0 && elapsed > _inPlateChoiceInterval;
-            bool allShown = elapsed >= _revealRows.Count * _inPlateChoiceInterval + fade;
+            // 첫 줄은 lead 뒤에 나타나기 시작하고, 마지막 줄이 다 보여야 모든 줄이 나타난 것이다.
+            firstRowShown = _revealRows.Count > 0 && elapsed > lead;
+            bool allShown = elapsed >= lead + Mathf.Max(0, _revealRows.Count - 1) * interval + fade;
             for (int i = 0; i < _revealRows.Count; i++)
             {
                 CanvasGroup row = _revealRows[i].GetComponent<CanvasGroup>();
-                float alpha = Mathf.Clamp01((elapsed - (i + 1) * _inPlateChoiceInterval) / fade);
+                float alpha = Mathf.Clamp01((elapsed - lead - i * interval) / fade);
                 if (row.alpha != alpha) row.alpha = alpha;
                 // 먼저 보인 줄도 모든 줄이 다 나타나기 전에는 누를 수 없어 키보드, 숫자 키와 같은 때부터 고른다.
                 if (row.blocksRaycasts != allShown) row.blocksRaycasts = allShown;
@@ -446,7 +487,7 @@ namespace EyeMaze
                 b.name = $"선택지 {idx + 1}";
                 // 복제하면 원래 버튼의 클릭 연결(ChooseOption2)까지 따라오므로 새로 건다.
                 b.onClick = new Button.ButtonClickedEvent();
-                b.onClick.AddListener(() => { if (_director != null && _director.AcceptInput) _director.Dialogue.ChooseOption(idx); });
+                b.onClick.AddListener(() => { if (_director != null && _director.AcceptInput && !DialogueHide.SubmitIsHide) _director.Dialogue.ChooseOption(idx); });
                 buttons.Add(b);
                 labels.Add(b.GetComponentInChildren<Text>(true));
                 orbs.Add(b.GetComponentInChildren<KeyGraphic>(true));

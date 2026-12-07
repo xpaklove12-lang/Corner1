@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -19,6 +20,8 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("책상 화면 흐름. 화면을 보일 때와 열 수 있는 때, 화면 어두움, 카메라를 읽는다")]
         [SerializeField] private GameFlow _flow;
+        // 고장 난 모니터의 꺼짐과 켜짐을 맡는 컴포넌트 연결 추가
+        [SerializeField] private MonitorPower _power;
         [Tooltip("이 씬의 책상 손님과 그 사람의 기록 정보. 손님이 방에 들어오면 만난 사람이 된다")]
         [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
 
@@ -40,6 +43,9 @@ namespace EyeMaze
         // 모니터 확대에 짧은 암전 시간표와 검은 막 칸 추가, 한 번에 다가가는 시간과 테두리 겹침 시작점 칸 제거
         [Tooltip("모니터로 다가가거나 돌아오는 동안 화면을 가리는 검은 막")]
         [SerializeField] private CanvasGroup _blackGroup;
+        // 확대 동안 화면 휨을 펴는 후처리 칸 추가
+        [Tooltip("확대한 동안 책상 화면의 휨(파니니 투영)을 펴는 후처리. 세기는 코드가 켜고 끈다")]
+        [SerializeField] private Volume _flatVolume;
         [Tooltip("누른 뒤 화면이 완전히 어두워지기까지의 시간 (초)")]
         [SerializeField, Min(0.01f)] private float _dimSeconds = 0.15f;
         [Tooltip("화면이 완전히 까만 시간 (초). 이 사이에 확대의 가운데 구간을 건너뛴다")]
@@ -158,6 +164,12 @@ namespace EyeMaze
         // 연타로 기록이 한꺼번에 지나가지 않게 누름 사이 최소 간격 칸 추가
         [Tooltip("앞에 받은 누름에서 이 시간(초) 안에 또 누르면 받지 않는다. 연타로 기록이 한꺼번에 지나가는 것을 조금 늦춘다 (0이면 끔)")]
         [SerializeField, Min(0f)] private float _minPressSeconds = 0.08f;
+        // 줄 끝과 저장 앞에서 다음 누름을 받기까지의 시간 추가
+        [Tooltip("줄 끝까지 쓴 뒤 이 시간이 지나야 다음 누름이 줄을 넘기거나 저장한다")]
+        [SerializeField, Min(0f)] private float _returnWaitSeconds = 0.5f;
+        // 타자 소리 크기를 흔드는 폭 칸 추가
+        [Tooltip("타자 소리 크기를 이 값부터 1 사이에서 매번 다르게 낸다 (1이면 늘 같은 크기)")]
+        [SerializeField, Range(0f, 1f)] private float _minTypeVolume = 0.85f;
         [Tooltip("줄 끝에서 눌러 다음 줄로 넘길 때 쓰는 자리가 미끄러지는 시간 (초, 0이면 바로 옮긴다)")]
         [SerializeField, Min(0f)] private float _lineSlideSeconds = 0.1f;
         [Tooltip("다 쓴 뒤 저장 누름에서 \"저장 중\"으로 머무는 시간 (초)")]
@@ -208,10 +220,10 @@ namespace EyeMaze
         {
             _visitors = new HologramVisitors(_guests, _flow);
             // 확대에 검은 막과 암전 시간표 값을 넘김
-            _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _dimSeconds, _blackSeconds, _brightenSeconds,
+            _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _flatVolume, _dimSeconds, _blackSeconds, _brightenSeconds,
                 _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
             // 누름 사이 최소 간격을 함께 넘기도록 추가
-            _typing = new HologramTyping(_charsPerPress, _minPressSeconds);
+            _typing = new HologramTyping(_charsPerPress, _minPressSeconds, _returnWaitSeconds, _minTypeVolume);
             _profileView = new HologramProfileView(new HologramProfileLayout
             {
                 PersonPanel = _personPanel,
@@ -299,8 +311,11 @@ namespace EyeMaze
             if (!IsOpen) _selected = _visitors.DefaultSelection();
             _overlayGroup.alpha = shown ? 1f - _flow.Fade : 0f;
 
+            // 수리 대사를 따라 전원을 켜고, 기록을 기다리면 반드시 켜 둠
+            _power.Follow(_flow.Director, _visitors.WaitingForRecord);
+
             bool clickedMonitor = false;
-            if (shown && !IsOpen) clickedMonitor = ReadMonitorClick();
+            if (shown && !IsOpen && _power.IsOn) clickedMonitor = ReadMonitorClick();
             if (clickedMonitor) TryOpen();
             UpdateNeedHint(dt, clickedMonitor);
             if (IsOpen) UpdateSave(dt);
@@ -332,6 +347,8 @@ namespace EyeMaze
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return false;
             // 창 전체가 아니라 게임을 그리는 16:9 칸 기준으로 눌린 자리를 잰다.
             Vector2 f = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());
+            // 필드 따라가기로 밀린 카메라로 판정하거나 확대 끝을 재지 않게 책상 자리로 되돌림
+            if (_flow.HologramCanOpen) _flow.SnapDeskCamera();
             Ray ray = _flow.Cam.ViewportPointToRay(new Vector3(f.x, f.y, 0f));
             Transform body = _monitorBody.transform;
             Plane plane = new Plane(body.forward, body.position);
@@ -347,7 +364,8 @@ namespace EyeMaze
         /// </summary>
         private void TryOpen()
         {
-            if (IsOpen || _selected == null || !_flow.HologramCanOpen || _flow.DialogueBoxShown) return;
+            // 여는 동안 시간이 멈춰 페이드가 굳으므로 화면이 다 밝아진 뒤에만 열게 함
+            if (IsOpen || _selected == null || !_flow.HologramCanOpen || _flow.Fade > 0f || _flow.DialogueBoxShown) return;
             if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation)) return;
             ModalInput.Open(Modal.Hologram);
             _savedTimeScale = Time.timeScale;
@@ -501,7 +519,8 @@ namespace EyeMaze
             // 저장하면 저장 점을 밝게 켰다가 원래 밝기로 돌린다.
             if (_saveDotTimer > 0f) _saveDot.color = Color.Lerp(_saveDot.color, _saveDotLit, _saveDotTimer / _saveDotSeconds);
             // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.
-            bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p);
+            // 누름을 받을 수 있게 된 뒤에 줄 넘김 표시를 보임
+            bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p) && _typing.ReturnReady;
             _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
         }
 

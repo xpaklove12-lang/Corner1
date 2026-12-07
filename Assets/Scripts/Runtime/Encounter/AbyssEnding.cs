@@ -25,6 +25,9 @@ namespace EyeMaze
         public EndingDef CurrentEnding => _ctx.Client.FindEnding(_ctx.Setup.CurrentEnding);
 
         /// <summary>엔딩 대사를 끝까지 봤는지 (그 다음 입력부터 필드로 돌아갈 수 있음)</summary>
+        // 지금 보이는 엔딩 줄 번호(첫 줄이 0) 프로퍼티 추가
+        public int LineIndex => _ending.Index;
+
         public bool HeartFinished => S.Mode == Mode.Ending && Lines.AtLastLine;
 
         /// <summary>엔딩 대사 줄. 줄이 없으면 지금 엔딩으로 만든다</summary>
