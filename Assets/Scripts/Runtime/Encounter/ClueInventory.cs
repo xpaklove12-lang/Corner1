@@ -213,6 +213,23 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 조합으로 만든 구슬의 문장을 찾는다. 그 구슬을 만드는 combine 계기 장면의 맞는 답 글이다.
+        /// made(만든 구슬 플래그)와 대화 장면을 사용하며, 맞는 답 글을 반환한다. 조합으로 만드는 구슬이 아니면 null이다.
+        /// </summary>
+        public string MadeText(string made)
+        {
+            DialogueScript s = _script();
+            if (s == null || string.IsNullOrEmpty(made)) return null;
+            foreach (DialogueScript.Node n in s.Nodes)
+            {
+                if (!n.Trigger.StartsWith(TRIGGER_COMBINE)) continue;
+                DialogueScript.Choice c = n.Choices.Find(x => Array.IndexOf(x.Set, made) >= 0);
+                if (c != null) return c.Text;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// 단서를 재료로 쓰는 combine 계기 장면을 찾아 그 조합으로 만들어지는 구슬을 찾는다.
         /// s(대화 장면)와 flag를 사용하며, 만들어지는 구슬 플래그를 반환한다. 재료가 아니면 null이다.
         /// </summary>

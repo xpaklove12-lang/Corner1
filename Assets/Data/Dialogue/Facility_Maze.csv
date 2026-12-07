@@ -104,12 +104,22 @@ reply,,"""한참 아무 말이 없더니, 너무 자책하지 말라고 하더�
 reply,,"""그런데 그게 안 돼요. 제가 그날 배전실을 비우지만 않았어도….""",,,,,,,,
 reply,,나디아가 소매를 끌어내려 그을린 팔을 덮는다.,,,,,,,,
 scene,gate2_question,사고 후에 그녀는 무엇을 했을까?,,,,,gate_question:fac_gate_2,,,2층 문이 막혔을 때
-scene,secret_question,그녀가 숨기고 있는 것은 무엇일까?,,,,,gate_question:fac_gate_3,,,
-choice,secret_question,팔의 상처는 폭발 때문이 아니라 그녀가 스스로 낸 것이다.,,fac_night_torch|fac_spec_sheet|fac_soot,fac_gate_3,0,,,,빨간 문 맞는 답. 구슬 셋이 있어야 고를 수 있다(첫 칸이 답 구슬). 이 문장이 결론 구슬이 되고 반응 없이 결론 구슬로 넘어간다(DLG-32)
-choice,secret_question,"그날 이후 몸에 이상이 생겨, 이제는 아픔을 느끼게 되었다.",,fac_spec_sheet,,0,,,,빨간 문 틀린 답. 아무것도 느끼지 못하는 손 구슬이 있어야 보인다
-reply,,아니다. 그녀의 손은 불에 타들어 가면서도 아무것도 느끼지 못했다.,,,,,,,,
-choice,secret_question,"폭발 때 입은 상처가 아직 낫지 않아, 밤마다 몰래 혼자 고치고 있다.",,fac_soot,,0,,,,빨간 문 틀린 답. 넓어지는 그을음 구슬이 있어야 보인다
-reply,,아니다. 고치고 있다면 그을린 자국이 날마다 넓어질 리 없다.,,,,,,,,
+scene,combine_new_wound,"그날 말끔하던 팔, 점점 넓어지는 자국. 이 기억들이 뜻하는 것은?",,,,,combine:fac_spec_sheet+fac_soot,,,3층 첫 조합. 미로 전 거짓말(저만 좀 그을렸죠)을 깬다. 두 단서는 팔로 이어진다
+choice,combine_new_wound,폭발 때 입은 상처가 아직 아물지 않았다.,,,,0,,,,틀린 답 (그녀가 미로 전에 한 말)
+reply,,"아니다. 배전실이 터진 그날, 수습을 다 마치고도 그녀의 팔엔 긁힌 자국 하나 없었다.",,,,,,,,
+choice,combine_new_wound,"팔의 상처는 폭발 때가 아니라 사고 뒤에 생겼고, 지금도 넓어지고 있다.",,,fac_key_new_wound,0,,,,맞는 답 (조합한 구슬을 만든다)
+reply,,"배전실이 터진 그날, 수습을 다 마치고도 그녀의 팔은 말끔했다. 상처는 그 뒤에 생겼고, 지금도 넓어지고 있다.",,,,,,,,
+choice,combine_new_wound,수면장치를 열다 덴 상처가 번졌다.,,,,0,,,,틀린 답
+reply,,아니다. 수면장치를 다 열고 난 뒤에도 그녀의 팔은 말끔했다.,,,,,,,,
+scene,combine_self_wound,"점점 넓어지는 자국, 고칠 것 없는 작업대. 이 기억들이 뜻하는 것은?",,,,,combine:fac_key_new_wound+fac_night_torch,,,3층 둘째 조합. 두 단서는 걷어 올린 왼쪽 소매로 이어진다. 맞는 답 문장이 결론이고 그 구슬로 빨간 문을 연다
+choice,combine_self_wound,"상처가 낫지 않아, 남몰래 혼자 고치고 있다.",,,,0,,,,틀린 답
+reply,,아니다. 고치고 있다면 자국이 점점 넓어질 리 없다.,,,,,,,,
+choice,combine_self_wound,근무가 끝난 뒤에도 정비 일을 하다 다치고 있다.,,,,0,,,,틀린 답
+reply,,아니다. 작업대 위에는 고칠 부품이 하나도 없었다.,,,,,,,,
+choice,combine_self_wound,"팔의 상처는 폭발이 아니라, 그녀가 스스로 낸 것이다.",,,fac_key_self_wound,0,,,,맞는 답 (조합한 구슬을 만든다). 반응 줄을 두지 않는다. 합쳐진 구슬 아래 이 문장이 큰 글씨로 새겨진다
+scene,gate3_open,나디아가 소매 끝을 쥔다.,,,,,gate:fac_gate_3,,,빨간 문을 구슬로 열 때. 빨간 문은 문 앞 대화 없이 심연으로 가므로 이 장면 글은 보이지 않는다
+choice,gate3_open,스스로 낸 상처,,fac_key_self_wound,fac_gate_3,,,,,결론 구슬을 빨간 문에 끼우면 문이 열린다
+scene,gate3_question,그녀가 숨기고 있는 것은 무엇일까?,,,,,gate_question:fac_gate_3,,,빨간 문이 막혔을 때
 line,@abyss,차갑게 닫혀 있던 마지막 문 너머로 타는 듯한 열기가 밀려온다.,,,,,,,,
 line,@abyss,가장 깊은 어둠 속에서 푸른 불꽃이 일렁이고 있다.,,,,,,,,
 ending,truth,그 불꽃 안에 아무도 몰랐던 그녀의 마음이 들어있다.,,,,,,나디아의 마음이 들린다.,,
