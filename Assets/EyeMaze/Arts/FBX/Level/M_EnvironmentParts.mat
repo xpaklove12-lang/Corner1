@@ -79,7 +79,7 @@ Material:
     - _DstBlendAlpha: 0
     - _LightColorInfluence: 0
     - _LightSoftness: 0.053
-    - _LightThreshold: 0.112
+    - _LightThreshold: 0.028
     - _Metallic: 0
     - _NormalStrength: 1
     - _OcclusionStrength: 0

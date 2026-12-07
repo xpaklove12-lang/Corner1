@@ -12143,7 +12143,7 @@ MonoBehaviour:
   _resolved: 0
   _talkCsv: {fileID: 0}
   _dialogueActorId: 
-  _portrait: {fileID: 21300000, guid: 2fd7220b7cce77141a986b5eb36d26e6, type: 3}
+  _portrait: {fileID: 21300000, guid: 6f2c45f9d018a194a8eb6a9802dbec9f, type: 3}
   _talkOnly: 0
   _talkLines: []
   _lineAfterTalk: scene.fieldnpc.lineaftertalk.2
