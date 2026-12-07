@@ -118,6 +118,16 @@ namespace EyeMaze
             if (CanPlay && _player != null) _player.Stop(cue);
         }
 
+        // 잦아듦 없이 바로 끊는 입구 추가
+        /// <summary>
+        /// 재생 중인 그 신호의 소리를 잦아듦 없이 바로 멈춘다.
+        /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void Cut(SoundCue cue)
+        {
+            if (CanPlay && _player != null) _player.StopNow(cue);
+        }
+
         /// <summary>
         /// 깔리는 소리를 켠다. 이미 깔려 있고 잦아드는 중이 아니면 아무것도 하지 않는다.
         /// loop를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.

@@ -185,7 +185,7 @@ namespace EyeMaze
         /// 그 신호의 기다리는 소리를 지우고 재생 중인 소리를 바로 멈춘다.
         /// cue를 사용하며, 기다리는 소리 목록과 재생 중인 소리의 음량을 바꾼다.
         /// </summary>
-        private void StopNow(SoundCue cue)
+        public void StopNow(SoundCue cue)
         {
             _pending.RemoveAll(p => p.Cue == cue);
             foreach (Voice v in _cueVoices)

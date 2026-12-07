@@ -358,6 +358,17 @@ namespace EyeMaze
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
         }
 
+        // 모니터 확대가 계산 전에 책상 카메라 자리를 잡는 입구 추가
+        /// <summary>
+        /// 책상 화면 카메라를 지금 바로 템플릿 자리에 놓는다. 이번 프레임의 필드 따라가기로 밀린 자리를 되돌릴 때 쓴다.
+        /// _deskView의 카메라 템플릿과 시선 이동 거리를 사용하며, 카메라 자리와 설정을 바꾼다.
+        /// </summary>
+        public void SnapDeskCamera()
+        {
+            if (_deskView == null) return;
+            FlowCam.SetDeskView(_deskView.ViewCamera, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
+        }
+
         void LateUpdate()
         {
             if (!Application.isPlaying || _deskView == null) return;
