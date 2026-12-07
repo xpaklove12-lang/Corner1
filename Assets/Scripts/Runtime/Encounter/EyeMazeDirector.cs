@@ -172,12 +172,6 @@ namespace EyeMaze
         bool IGazeContext.InAbyss => Judge.InAbyss;
         bool IGazeContext.IsReading => Judge.IsReading;
 
-        /// <summary>
-        /// 깜빡임에서 벽을 바꾸기 전에 시선을 지금 칸 가운데에 세운다.
-        /// 입력값은 없으며, 걸음 상태와 시선 위치를 바꾼다.
-        /// </summary>
-        void IGazeContext.SettleGaze() => Explorer.SettleGaze();
-
         // 나눈 클래스가 읽는 씬 연결과 Inspector 값
         Object IEncounterSetup.Owner => this;
         EyeMazeEmotion IEncounterSetup.EyeEmotion => _eyeEmotion;
@@ -323,7 +317,6 @@ namespace EyeMaze
             if (_movement != null) _movement.TickFlash(dt);
             Messages.TickBark(dt);
             Fragments.TickPuzzleReading();
-            Fragments.TickMazeChange();
             Inquiry.TickGateQuestion();
             // 새로 열린 문이 있으면 화면이 그 문으로 다가가 문이 사라지는 연출을 진행하고, 끝나면 미뤄 둔 정답 반응을 보인다.
             Gates.TickReveal(dt);

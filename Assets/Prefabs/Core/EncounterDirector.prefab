@@ -61,11 +61,13 @@ MonoBehaviour:
   _blink: {fileID: 7511731831671075354}
   _movement: {fileID: 4734072583920541616}
   _doorFx: {fileID: 4689048422916984296}
-  _mode: 0
-  _currentNodeId: 
-  _nodeHistory: []
-  _message: "\uC5B4\uAE68\uC5D0\uC11C \uD798\uC774 \uC870\uAE08 \uBE60\uC84C\uB2E4."
-  _inAbyss: 0
+  _dive: {fileID: 0}
+  _state:
+    _mode: 0
+    _currentNodeId: 
+    _nodeHistory: []
+    _message: 
+    _inAbyss: 0
   _returnText: "\uB2E4\uB978 \uC774\uC57C\uAE30\uB97C \uD574\uBCFC\uAE4C\uC694?"
   _returnMessage: "\uD654\uC81C\uB97C \uB3CC\uB838\uB2E4."
   _introMessage: "\uC740\uC7AC\uB294 \uC11D \uB2EC\uC9F8 \uB9D0\uC744 \uD558\uC9C0
@@ -209,7 +211,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e4d68a16f8c0954e9ac60b95e1e3657, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeBlink
-  _director: {fileID: 8912217607336665598}
   _blinkInterval: 12
   _blinkPresets:
   - _name: "F5 \uB3D9\uACF5 \uD30C\uBB38"
@@ -309,12 +310,16 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     _wallFadeSeconds: 0.35
-    _rippleSeconds: 0.9
+    _rippleSeconds: 1.4
   _blinkAmount: 0
   _blinkTurnMinSectors: 1
   _blinkTurnMaxSectors: 2
   _blinkTurnLimitDeg: 45
   _blinkRecoverSeconds: 0.2
+  _blinkSoundPeakSeconds: 0.052
+  _lockOvershoot: 0.2
+  _lockSettleShare: 0.22
+  _turnEasePower: 2
 --- !u!114 &4734072583920541616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -327,7 +332,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93eafbd81a10d5740ab960422c7a638d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeMovement
-  _director: {fileID: 8912217607336665598}
   _moveSpeed: 1.6
   _acceleration: 10
   _wallMargin: 0.07
@@ -373,7 +377,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f5f8fd1061c6c14e9ab13d24533bd68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeMazeDoorFx
-  _director: {fileID: 8912217607336665598}
   _blink: {fileID: 7511731831671075354}
   _doorConvulseSeconds: 0.7
   _doorTwitchLid: 0.45
@@ -416,6 +419,10 @@ MonoBehaviour:
       m_RotationOrder: 4
     _wallFadeAmount: 0
     _changeKind: 1
+  _doorTwitchSoundMinJump: 0.1
+  _doorTwitchSoundFullJump: 0.32
+  _doorTwitchSoundMinDb: -18
+  _doorSqueezeSoundPeakSeconds: 0.052
   _doorZoomCamera: {fileID: 0}
   _doorZoomScale: 1.8
   _doorZoomInSeconds: 0.5
@@ -424,3 +431,4 @@ MonoBehaviour:
   _doorZoomFastSeconds: 0.3
   _abyssPullSeconds: 1.4
   _abyssPullStretch: 0.8
+  _depthPullVolume: 1
