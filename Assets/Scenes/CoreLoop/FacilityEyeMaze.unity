@@ -13523,10 +13523,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\uAC77\uAE30 HUD"
       objectReference: {fileID: 0}
-    - target: {fileID: 2516536576133790429, guid: 10c9332fce5767049bf796762392f1c8, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2781299271668670852, guid: 10c9332fce5767049bf796762392f1c8, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1

@@ -154,10 +154,10 @@ MonoBehaviour:
   _currentEnding: 
   _activeCase: {fileID: 0}
   _respawnMazeAfterReading: 1
-  _seenMarkColor: {r: 0.6, g: 0.95, b: 1, a: 0.45}
+  _seenMarkColor: {r: 0.6, g: 0.95, b: 1, a: 0}
   _hiddenWallRevealSeconds: 0.6
   _gatePushGap: 0.4
-  _talkWallAlpha: 0.22
+  _talkWallAlpha: 1
   _startRing: 0
   _startSector: 4
 --- !u!114 &2566853553881937357
