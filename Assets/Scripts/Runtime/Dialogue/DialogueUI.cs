@@ -84,6 +84,8 @@ namespace EyeMaze
         [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
         [NonSerialized] private string _cursorKey;
+        // 같은 장면에서 선택이 잠시 비었다가 돌아올 때 다시 고를 줄 번호
+        [NonSerialized] private int _cursorIndex;
         [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
         // 글이 마지막으로 찍히고 있던 프레임
         [NonSerialized] private int _typingFrame = -1;
@@ -323,9 +325,9 @@ namespace EyeMaze
 
         /// <summary>
         /// Play 중 보이는 선택지 버튼을 위아래로 고를 수 있게 잇고, 고른 버튼을 EventSystem의 선택으로 유지한다.
-        /// 옮기기와 Enter, 패드 A는 EventSystem의 UI 액션이 처리하고, Space는 여기서 고른 버튼의 클릭을 부른다.
+        /// 위아래 옮기기는 여기서 키를 직접 받고, Enter와 패드 A는 EventSystem의 UI 액션이 처리하며, Space는 여기서 고른 버튼의 클릭을 부른다.
         /// 고른 선택지의 라벨은 _selectedLabelColor로 칠한다.
-        /// d, node, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey를 바꾼다.
+        /// d, node, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey, _cursorIndex를 바꾼다.
         /// </summary>
         private void UpdateChoiceCursor(EyeMazeDirector d, DialogueScript.Node node, int count, bool showReturn)
         {
@@ -361,13 +363,20 @@ namespace EyeMaze
             }
             // 글이 찍히는 동안과 다 찍힌 그 프레임에는 선택을 비워 Space, Enter, 패드 A가 선택지를 고르지 않게 한다.
             // 찍히는 중의 Space는 글을 다 보여 주는 데만 쓴다. Enter와 패드 A는 GameFlow가 같은 일을 한다.
+            string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
             if (Typewriter.AnyTyping) _typingFrame = Time.frameCount;
             if (_typingFrame >= Time.frameCount - 1)
             {
                 if (current != null) es.SetSelectedGameObject(null);
-                PaintCursorLabels(null);
                 Keyboard typingKb = Keyboard.current;
                 if (typingKb != null && typingKb.spaceKey.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
+                // 이미 고르던 장면이면 선택은 비운 채로 위아래 키만 직접 받아 기억한 줄을 옮긴다. 선택이 비어 있어 고르기는 막힌다.
+                if (key == _cursorKey && _choicesReady)
+                {
+                    MoveCursorIndex();
+                    PaintCursorLabels(_cursorButtons[_cursorIndex]);
+                }
+                else PaintCursorLabels(null);
                 return;
             }
             // 선택지가 모두 다 나타나기 전에도 선택을 비운다. 판 안 선택지는 글이 다 찍힌 뒤에 나타나므로 찍히는 중의 Space는 위에서 먼저 받는다.
@@ -377,17 +386,35 @@ namespace EyeMaze
                 PaintCursorLabels(null);
                 return;
             }
-            string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
             if (key != _cursorKey || current == null)
             {
-                if (key != _cursorKey) LinkCursorNavigation();
+                // 새 장면은 첫 줄부터, 같은 장면에서 선택이 비었다가 돌아오면 기억한 줄을 다시 고른다.
+                if (key != _cursorKey)
+                {
+                    LinkCursorNavigation();
+                    _cursorIndex = 0;
+                }
                 _cursorKey = key;
-                current = _cursorButtons[0];
+                _cursorIndex = Mathf.Clamp(_cursorIndex, 0, _cursorButtons.Count - 1);
+                current = _cursorButtons[_cursorIndex];
                 es.SetSelectedGameObject(current.gameObject);
             }
-            // 키나 마우스로 고른 선택지가 바뀌면 커서 소리를 낸다. 장면이 바뀌어 첫 줄로 돌아갈 때는 내지 않는다.
-            else if (current != _cursorSelected) GameSound.Play(SoundCue.CursorMove);
+            else
+            {
+                // 위아래 옮기기는 EventSystem의 Navigate 대신 여기서 키를 직접 받아, 다른 장치 입력이 옮기기 값을 덮어쓰지 않게 한다.
+                _cursorIndex = _cursorButtons.IndexOf(current);
+                int step = ReadCursorStep();
+                if (step != 0 && _cursorButtons.Count > 1)
+                {
+                    _cursorIndex = (_cursorIndex + step + _cursorButtons.Count) % _cursorButtons.Count;
+                    current = _cursorButtons[_cursorIndex];
+                    es.SetSelectedGameObject(current.gameObject);
+                }
+                // 키나 마우스로 고른 선택지가 바뀌면 커서 소리를 낸다. 장면이 바뀌어 첫 줄로 돌아갈 때는 내지 않는다.
+                if (current != _cursorSelected) GameSound.Play(SoundCue.CursorMove);
+            }
             _cursorSelected = current;
+            _cursorIndex = _cursorButtons.IndexOf(current);
             PaintCursorLabels(current);
             Keyboard kb = Keyboard.current;
             if (kb != null && kb.spaceKey.wasPressedThisFrame && d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.TalkKeysBlocked)
@@ -395,22 +422,44 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 선택지 버튼끼리 위아래 내비게이션을 잇는다. 맨 위에서 위로 가면 맨 아래로, 맨 아래에서 아래로 가면 맨 위로 돈다.
+        /// 이번 프레임에 눌린 위아래 키를 읽는다. W/S, 방향키, 패드 십자키와 왼쪽 스틱을 본다.
+        /// Keyboard.current, Gamepad.current를 사용하며, 위는 -1, 아래는 1, 없으면 0을 반환한다.
+        /// </summary>
+        private static int ReadCursorStep()
+        {
+            Keyboard kb = Keyboard.current;
+            Gamepad pad = Gamepad.current;
+            bool up = (kb != null && (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame))
+                      || (pad != null && (pad.dpad.up.wasPressedThisFrame || pad.leftStick.up.wasPressedThisFrame));
+            bool down = (kb != null && (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame))
+                        || (pad != null && (pad.dpad.down.wasPressedThisFrame || pad.leftStick.down.wasPressedThisFrame));
+            if (up == down) return 0;
+            return up ? -1 : 1;
+        }
+
+        /// <summary>
+        /// EventSystem 선택이 비어 있는 동안 위아래 키로 기억한 줄을 옮긴다. 끝에서는 반대쪽 끝으로 돈다.
+        /// ReadCursorStep, _cursorButtons를 사용하며, _cursorIndex와 _cursorSelected를 바꾸고 옮기면 커서 소리를 낸다.
+        /// </summary>
+        private void MoveCursorIndex()
+        {
+            int step = ReadCursorStep();
+            int n = _cursorButtons.Count;
+            _cursorIndex = Mathf.Clamp(_cursorIndex, 0, n - 1);
+            if (step == 0 || n < 2) return;
+            _cursorIndex = (_cursorIndex + step + n) % n;
+            _cursorSelected = _cursorButtons[_cursorIndex];
+            GameSound.Play(SoundCue.CursorMove);
+        }
+
+        /// <summary>
+        /// 보이는 선택지 버튼의 EventSystem 내비게이션을 끈다. 위아래 옮기기는 UpdateChoiceCursor가 직접 받으므로 두 번 옮겨지지 않게 한다.
         /// _cursorButtons를 사용하며, 각 버튼의 navigation을 바꾼다.
         /// </summary>
         private void LinkCursorNavigation()
         {
-            int n = _cursorButtons.Count;
-            for (int i = 0; i < n; i++)
-            {
-                Navigation nav = new Navigation
-                {
-                    mode = Navigation.Mode.Explicit,
-                    selectOnUp = _cursorButtons[(i - 1 + n) % n],
-                    selectOnDown = _cursorButtons[(i + 1) % n],
-                };
-                _cursorButtons[i].navigation = nav;
-            }
+            Navigation none = new Navigation { mode = Navigation.Mode.None };
+            foreach (Button button in _cursorButtons) button.navigation = none;
         }
 
         /// <summary>
