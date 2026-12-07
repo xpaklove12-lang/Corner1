@@ -44,6 +44,8 @@ namespace EyeMaze
         [Header("시간")]
         [SerializeField, Min(0.01f)] private float _backlightSeconds = 0.25f;
         [SerializeField, Min(0f)] private float _signalTextDelaySeconds = 0.5f;
+        [Tooltip("대사를 빨리 넘겨도 신호 없음 글이 보이는 가장 짧은 시간 (초)")]
+        [SerializeField, Min(0f)] private float _minNoSignalSeconds = 0.5f;
         [SerializeField, Min(0f)] private float _blankSeconds = 0.1f;
         [SerializeField, Min(0f)] private float _sectionStepSeconds = 0.15f;
         [SerializeField, Min(0.01f)] private float _sectionFadeSeconds = 0.2f;
@@ -80,9 +82,10 @@ namespace EyeMaze
 
         /// <summary>
         /// 수리 대사가 어디까지 왔는지 보고 전원 단계를 올린다. 기록을 기다리는 중이면 바로 켠다.
-        /// director의 지금 상태와 엔딩 줄, waitingForRecord를 사용하며, 전원 단계와 전원 층을 바꾼다.
+        /// 모니터가 화면에 보이는 동안의 수리 대사만 따르고, 대사를 빨리 넘겨도 신호 없음을 정한 시간만큼 보인 뒤 켠다.
+        /// director의 지금 상태와 엔딩 줄, waitingForRecord, deskShown(모니터가 보이는지)을 사용하며, 전원 단계와 전원 층을 바꾼다.
         /// </summary>
-        public void Follow(EyeMazeDirector director, bool waitingForRecord)
+        public void Follow(EyeMazeDirector director, bool waitingForRecord, bool deskShown)
         {
             if (_phase == Phase.On) return;
             if (waitingForRecord)
@@ -90,12 +93,14 @@ namespace EyeMaze
                 TurnOn();
                 return;
             }
-            if (director == null || director.CurrentMode != EyeMazeDirector.Mode.Ending) return;
+            // 미로처럼 모니터가 보이지 않는 곳의 같은 엔딩 줄은 수리로 치지 않는다.
+            if (!deskShown || director == null || director.CurrentMode != EyeMazeDirector.Mode.Ending) return;
             EndingDef ending = director.Ending.CurrentEnding;
             if (ending == null || ending.Id != _repairEnding) return;
             int line = director.Ending.LineIndex + 1;
-            if (line >= _onLine && _phase != Phase.Booting) BeginBoot();
-            else if (line >= _signalLine && _phase == Phase.Off) BeginSignal();
+            // 켜짐 줄로 바로 넘어와도 신호 없음 단계를 거치고, 그 글이 정한 시간만큼 보인 뒤 켜기 시작한다.
+            if (line >= _signalLine && _phase == Phase.Off) BeginSignal();
+            if (line >= _onLine && _phase == Phase.Signal && _time >= _signalTextDelaySeconds + _minNoSignalSeconds) BeginBoot();
         }
 
         /// <summary>

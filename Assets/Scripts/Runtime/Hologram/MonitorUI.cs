@@ -312,7 +312,7 @@ namespace EyeMaze
             _overlayGroup.alpha = shown ? 1f - _flow.Fade : 0f;
 
             // 수리 대사를 따라 전원을 켜고, 기록을 기다리면 반드시 켜 둠
-            _power.Follow(_flow.Director, _visitors.WaitingForRecord);
+            _power.Follow(_flow.Director, _visitors.WaitingForRecord, shown);
 
             bool clickedMonitor = false;
             if (shown && !IsOpen && _power.IsOn) clickedMonitor = ReadMonitorClick();
@@ -450,6 +450,9 @@ namespace EyeMaze
                     _closeAfterSave = true;
                     if (!_saving)
                     {
+                        // 마지막 타자 소리가 저장 소리와 겹치지 않게 끊음
+                        GameSound.Cut(SoundCue.RecordType);
+                        GameSound.Cut(SoundCue.RecordReturn);
                         GameSound.Play(SoundCue.RecordSave);
                         BeginSave();
                     }

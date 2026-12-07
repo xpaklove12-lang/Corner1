@@ -21,9 +21,10 @@ namespace EyeMaze
         // 문 여는 장면을 숨기는 설정과 건너뛴 표시 추가
         [Tooltip("켜면 맞는 구슬을 쓸 때 문 여는 장면을 보여 준다. 끄면 장면 없이 바로 문 열기로 넘어간다")]
         [SerializeField] private bool _showGateScene;
-        private bool _gateSceneSkipped;
         [Tooltip("조합하기로 여는 조합 화면")]
         [SerializeField] private ClueCombiner _combiner;
+
+        private bool _gateSceneSkipped;
 
         private string _target;
         private RectTransform _targetRow;
@@ -53,7 +54,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 빨간 문 질문에서 고른 답의 구슬을 넣는 장면을 보여 준다. 장면이 끝나면 디렉터가 심연으로 데려간다.
+        /// 빨간 문 질문에서 고른 답의 구슬을 넣는 장면을 보여 준다. 장면이 끝나면 디렉터가 심연으로 데려간다. 장면 설정이 꺼져 있으면 장면 없이 다음 갱신에서 바로 심연으로 간다.
         /// orbColor(넣을 구슬 색, 결론 구슬이면 섞은 색)와 orbSeed(구슬 모양 씨앗)를 사용하며, 문 여는 장면 상태를 바꾼다.
         /// </summary>
         private void ShowAnswerOrbScene(Color orbColor, int orbSeed)
@@ -62,10 +63,6 @@ namespace EyeMaze
             ShowGateScene(orbColor, orbSeed);
         }
 
-        /// <summary>
-        /// 단서를 사용한다.
-        /// flag와 row를 사용하며, Use가 바꾸는 상태를 바꾼다.
-        /// </summary>
         // 장면을 보일지 건너뛸지 가르는 메서드 추가
         /// <summary>
         /// 맞는 구슬을 쓴 뒤 문 여는 장면을 열거나, 설정이 꺼져 있으면 건너뛴 표시를 남긴다.
@@ -77,6 +74,10 @@ namespace EyeMaze
             else _gateSceneSkipped = true;
         }
 
+        /// <summary>
+        /// 단서를 사용한다.
+        /// flag와 row를 사용하며, Use가 바꾸는 상태를 바꾼다.
+        /// </summary>
         public void UseClue(string flag, RectTransform row)
         {
             _target = flag;
