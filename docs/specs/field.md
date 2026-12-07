@@ -1,6 +1,6 @@
 # 필드 인물 표시
 
-접두어 `FIELD` · 다음 번호 `FIELD-12`
+접두어 `FIELD` · 다음 번호 `FIELD-13`
 
 상담실 필드의 인물이 흑백 전신 모습으로 보이고, 걷고 앉고 나가는 모습이 자연스럽게 이어진다. 말을 걸 수 있는 손님은 테두리로 알아본다.
 
@@ -19,6 +19,16 @@ flowchart TD
 인물마다 초상화 특징을 살린 전신 그림을 쓰고, 이동 방향에 맞게 좌우를 뒤집는다. 걸음은 시간이 아니라 이동한 거리만큼 넘어간다. 테두리는 인물 실루엣을 따라 그린다.
 
 ## 기능
+
+### 나디아 상담실 캐릭터와 모니터 사진 (FIELD-12)
+
+손님 모습의 나디아는 `FemaleWorkSuit_Cutout_2048_BW_WhiteOutline` 전신 스프라이트로 고정하며 투명 배경과 흰 외곽선을 사용한다. 머리와 어깨를 따로 앞면 렌더링해 천장 조명에 가리지 않게 한다. 모니터 사진은 같은 그림의 머리와 어깨 부분만 사용한다. 모니터 사진과 인물 선택 아바타는 어깨 초상화를 사용한다. 책상 손님 모습은 지정 전신 스프라이트를 쓰고, 상담 호출·대화 및 미로 UI에는 허리 초상화를 사용한다.
+
+- 손님 모습 스프라이트: `Assets/Arts/FemaleWorkSuit_Cutout_2048_BW_WhiteOutline.png` (높이 2048px)
+- 어깨 사진 스프라이트: `Assets/Arts/FemaleWorkSuit_NadiaPortrait_2048.png` (높이 2048px)
+- 카메라 구도는 유지한다. 손님 SpriteRenderer의 Transform 크기는 지정 스프라이트에 맞춘다.
+- `FacilityManager`의 사진·아바타, 상담 모니터의 기본 사진, `DeskView` 손님 스프라이트는 전신 흰 외곽선 이미지, `MazeUICanvas`와 상담·미로·종료 씬의 초상화는 허리 크롭 이미지를 가리킨다.
+
 
 ### 상담을 마친 상대가 나감 (FIELD-08)
 
@@ -60,5 +70,6 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | FIELD-08 | `GameFlow.FinishEnding`, `DeskView.TakeLeftGuest` |
+| FIELD-12 | `FacilityCall`의 `머리 전면 렌더`, `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `FacilityManager` 사진·아바타, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기, `MazeUICanvas`의 `FemaleWorkSuit_NadiaWaist_2048`, 상담·미로·종료 씬 |
 
 </details>
