@@ -935,6 +935,22 @@ PrefabInstance:
       value: Main Camera
       objectReference: {fileID: 0}
     - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
+      propertyPath: m_ClearFlags
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
+      propertyPath: orthographic
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
+      propertyPath: field of view
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
+      propertyPath: far clip plane
+      value: 50
+      objectReference: {fileID: 0}
+    - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
       propertyPath: m_TargetTexture
       value: 
       objectReference: {fileID: 0}
