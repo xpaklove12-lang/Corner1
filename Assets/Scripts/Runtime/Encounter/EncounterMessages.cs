@@ -141,8 +141,8 @@ namespace EyeMaze
         public void QueueInvestigation(string text)
         {
             if (string.IsNullOrEmpty(text)) return;
-            // 대화 칸에 두 줄 안으로 들어가도록 문장 끝과 줄바꿈마다 나눈다.
-            foreach (string line in Regex.Split(text.Replace("\\n", "\n").Trim(), @"(?<=[.!?…])\s+|\n+"))
+            // 대화 칸에 두 줄 안으로 들어가도록 문장 끝과 줄바꿈마다 나눈다. 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 나눈다.
+            foreach (string line in Regex.Split(text.Replace("\\n", "\n").Trim(), @"(?<=[.!?…][""”]?)\s+|\n+"))
                 if (line.Trim().Length > 0) _lineQueue.Enqueue(line.Trim());
             // 파편 글이 다 닫히면 깜빡임 시간을 처음부터 세도록 표시함
             FragmentTextShowing = _lineQueue.Count > 0;
