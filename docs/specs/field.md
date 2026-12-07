@@ -1,6 +1,6 @@
 # 필드 인물 표시
 
-접두어 `FIELD` · 다음 번호 `FIELD-13`
+접두어 `FIELD` · 다음 번호 `FIELD-15`
 
 상담실 필드의 인물이 흑백 전신 모습으로 보이고, 걷고 앉고 나가는 모습이 자연스럽게 이어진다. 말을 걸 수 있는 손님은 테두리로 알아본다.
 
@@ -30,6 +30,13 @@ flowchart TD
 - `FacilityManager`의 사진·아바타, 상담 모니터의 기본 사진, `DeskView` 손님 스프라이트는 전신 흰 외곽선 이미지, `MazeUICanvas`와 상담·미로·종료 씬의 초상화는 허리 크롭 이미지를 가리킨다.
 
 
+### 창밖의 별 (FIELD-13)
+
+상담실 창밖의 검은 우주에 작은 별과 큰 별이 반짝인다.
+
+- 별은 저마다 다른 때에 나타나 밝기가 오르내리다 사라진다.
+- 창틀과 벽, 창밖 우주선이 별을 가린다.
+
 ### 상담을 마친 상대가 나감 (FIELD-08)
 
 책상 화면에서 엔딩이 끝나면 상대가 들어올 때와 반대로 밀려나며 사라지고, 방이 비면 혼자 남은 시간이 시작된다.
@@ -51,6 +58,8 @@ flowchart TD
 - `FIELD-03` 앉을 때 기존 좌석 위치와 방향을 유지한다. 앉은 높이는 씬의 `_seatPoint`와 앉은 키로 정해진다.
 - `FIELD-04` 테두리 갱신은 대상 판정 뒤(`LateUpdate`)에 한다. 화면에 없거나 꺼진 NPC와 문에는 테두리를 그리지 않는다.
 
+- `FIELD-13` 별 머티리얼은 투명으로 둔다. 불투명이면 외곽선 효과를 받는다. 책상 카메라가 그리는 거리보다 멀리 두지 않는다. 주기적으로 제자리로 돌아가는 `흐름` 아래에 두지 않는다.
+
 ### 하지 않는 것
 
 - 기존 캡슐 크기만 바꿔 동작을 표현하지 않는다.
@@ -71,5 +80,6 @@ flowchart TD
 |---|---|
 | FIELD-08 | `GameFlow.FinishEnding`, `DeskView.TakeLeftGuest` |
 | FIELD-12 | `FacilityCall`의 `머리 전면 렌더`, `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `FacilityManager` 사진·아바타, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기, `MazeUICanvas`의 `FemaleWorkSuit_NadiaWaist_2048`, 상담·미로·종료 씬 |
+| FIELD-13 | `DeskView` 프리팹의 `창밖 우주/별`, `Assets/Arts/Stars/` |
 
 </details>
