@@ -13,6 +13,7 @@ namespace EyeMaze
         private readonly List<string> _lines = new List<string>();
         private int _index;
         private int _doneFrame = -1;
+        private int _beganFrame = -1;
 
         /// <summary>넘길 줄이 남아 있는지(지금 줄 포함)</summary>
         public bool Active => _lines.Count > 0;
@@ -26,8 +27,14 @@ namespace EyeMaze
         /// <summary>마지막 줄을 보고 있는지</summary>
         public bool AtLastLine => Active && _index >= _lines.Count - 1;
 
+        /// <summary>지금 보고 있는 줄의 번호(0부터). 문 앞 대화에서 줄의 종류를 순서로 가르는 데 쓴다</summary>
+        public int Index => _index;
+
         /// <summary>마지막 줄을 막 넘긴 프레임인지. 그 누름이 다음 입력으로 새지 않게 한다</summary>
         public bool JustFinished => _doneFrame == Time.frameCount;
+
+        /// <summary>첫 줄을 막 띄운 프레임인지. 선택지를 고른 누름이 첫 줄을 넘기지 않게 한다</summary>
+        public bool JustBegan => _beganFrame == Time.frameCount;
 
         /// <summary>
         /// 넘길 줄을 정하고 첫 줄을 돌려준다.
@@ -40,6 +47,7 @@ namespace EyeMaze
             _index = 0;
             PendingGoto = gotoId;
             LogLines = logLines;
+            _beganFrame = Time.frameCount;
             return _lines.Count > 0 ? _lines[0] : "";
         }
 

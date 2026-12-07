@@ -11,6 +11,9 @@ namespace EyeMaze
     /// </summary>
     public class FieldConversation
     {
+        // 말하는 사람이 없는 줄(주인공의 서술, 생각, 행동) 앞에 붙는 표시
+        private const string NARRATION_PREFIX = "* ";
+
         private List<string> _lines;
         private string _speaker;
         private List<string> _speakers;
@@ -99,7 +102,9 @@ namespace EyeMaze
             string line = _lines[i];
             if (_speakers != null && i < _speakers.Count) _speaker = _speakers[i];
             if (_portraits != null && i < _portraits.Count) Portrait = _portraits[i];
-            Text = string.IsNullOrEmpty(_speaker) ? line : $"{Strings.Name(_speaker)}\n{line}";
+            // 말하는 사람이 없는 주인공 줄에만 줄 앞 표시를 붙임
+            // 말하는 사람이 있는 줄은 대화 칸과 같게 큰따옴표 없이 보인다.
+            Text = string.IsNullOrEmpty(_speaker) ? NARRATION_PREFIX + line : $"{Strings.Name(_speaker)}\n{DialogueUI.Unquote(line)}";
             DialogueLog.Add(_speaker, line, false, string.IsNullOrEmpty(_speaker) ? null : Portrait);
         }
     }

@@ -357,7 +357,9 @@ namespace EyeMaze
                 _hitRadial = 0;
                 _hitTangent = 0;
 
-                if (Mathf.Abs(dr) > 1e-6f) ResolveRadial(ref r, ref a, dr);
+                // 통로 모서리에서 두 보정이 서로를 지우지 않도록 이번 걸음에서 더 큰 쪽 이동을 살린다.
+                bool radialLead = Mathf.Abs(dr) >= Mathf.Abs(dTan);
+                if (Mathf.Abs(dr) > 1e-6f) ResolveRadial(ref r, ref a, dr, radialLead ? 0f : dTan);
                 if (!Gazing) return;
                 bool radialBlocked = _hitRadial != 0;
                 if (_cornerAssist && radialBlocked && !_context.InAbyss)
@@ -366,7 +368,8 @@ namespace EyeMaze
                     bool rounded = Mathf.Abs(dr) > Mathf.Abs(dTan) && TryRoundCorner(r, ref a, dr, len);
                     if (!rounded && Mathf.Abs(dTan) >= _slideMinRatio * len) dTan = Mathf.Sign(dTan) * len;
                 }
-                if (!_context.InAbyss && Mathf.Abs(dTan) > 1e-6f) ResolveAngular(ref r, ref a, dTan);
+                // 안쪽/바깥쪽 이동이 더 큰 걸음이면 통로를 지나는 중인지 알 수 있게 그 이동량을 함께 넘긴다.
+                if (!_context.InAbyss && Mathf.Abs(dTan) > 1e-6f) ResolveAngular(ref r, ref a, dTan, radialLead ? dr : 0f);
                 // 둘레로 막혔으면 남은 걸음을 안쪽/바깥쪽 이동에 돌려 벽을 따라 제 속도로 미끄러진다.
                 if (_cornerAssist && _hitTangent != 0 && !radialBlocked && !_context.InAbyss && Mathf.Abs(dr) >= _slideMinRatio * len)
                 {
@@ -384,10 +387,10 @@ namespace EyeMaze
 
         /// <summary>
         /// 안쪽/바깥쪽 이동을 벽과 문에 맞춰 보정한다.
-        /// r, a(참조), dr을 사용하며, 보정된 반지름과 각도를 r, a에 쓴다. 가장 안쪽을 지나면 심연에 들어간다.
+        /// r, a(참조), dr, sideStep(옆 이동이 더 큰 걸음의 반시계 이동량, 아니면 0)을 사용하며, 보정된 반지름과 각도를 r, a에 쓴다. 가장 안쪽을 지나면 심연에 들어간다.
         /// 벽이나 잠긴 문에 막히면 막힌 방향을 _hitRadial에 기록한다.
         /// </summary>
-        private void ResolveRadial(ref float r, ref float a, float dr)
+        private void ResolveRadial(ref float r, ref float a, float dr, float sideStep = 0f)
         {
             int ring = Maze.RingAt(r);
             int s = Maze.SectorAt(a);
@@ -400,8 +403,9 @@ namespace EyeMaze
             {
                 // 바깥쪽으로 움직인다.
                 if (target <= outerB - m) { r = target; return; }
-                if (ring > 0 && CanCrossArc(ring - 1, s, r, ref a)) { r = target; return; }
-                r = Mathf.Min(r, outerB - m);
+                if (ring > 0 && CanCrossArc(ring - 1, s, ring - 1, r, ref a, sideStep)) { r = target; return; }
+                // 막혀도 그 자리에 서지 않고 벽 앞 한계까지 다가간다.
+                r = Mathf.Min(target, outerB - m);
                 // 바깥쪽으로 가다 막혔음을 기록하고, 막은 벽이 숨은 상처면 드러낸다.
                 _hitRadial = 1;
                 if (ring > 0) TouchScar(Maze.ArcWallAt(ring - 1, s));
@@ -410,7 +414,7 @@ namespace EyeMaze
             {
                 // 안쪽으로 움직인다.
                 if (target >= innerB + m) { r = target; return; }
-                if (CanCrossArc(ring, s, r, ref a))
+                if (CanCrossArc(ring, s, ring + 1, r, ref a, sideStep))
                 {
                     r = target;
                     if (Maze.IsPupilRing(ring) && r < innerB)
@@ -420,7 +424,8 @@ namespace EyeMaze
                     }
                     return;
                 }
-                r = Mathf.Max(r, innerB + m);
+                // 막혀도 그 자리에 서지 않고 벽 앞 한계까지 다가간다.
+                r = Mathf.Max(target, innerB + m);
                 // 안쪽으로 가다 막혔음을 기록하고, 막은 벽이 숨은 상처면 드러낸다.
                 _hitRadial = -1;
                 TouchScar(Maze.ArcWallAt(ring, s));
@@ -429,10 +434,10 @@ namespace EyeMaze
 
         /// <summary>
         /// 둘레 방향 이동을 칸막이 벽에 맞춰 보정한다.
-        /// r, a(참조), dTan을 사용하며, 보정된 반지름과 각도를 r, a에 쓴다.
+        /// r, a(참조), dTan, dr(이번 걸음의 바깥쪽 이동량, 밀려날 때는 0)을 사용하며, 보정된 반지름과 각도를 r, a에 쓴다.
         /// 칸막이 벽에 막히면 막힌 방향을 _hitTangent에 기록한다.
         /// </summary>
-        private void ResolveAngular(ref float r, ref float a, float dTan)
+        private void ResolveAngular(ref float r, ref float a, float dTan, float dr = 0f)
         {
             int ring = Maze.RingAt(r);
             int s = Maze.SectorAt(a);
@@ -448,7 +453,8 @@ namespace EyeMaze
             {
                 // 반시계 방향으로 움직인다.
                 if (target <= d - mDeg) { a += dDeg; return; }
-                if (Maze.IsRadialOpen(ring, s)) { KeepInBand(ref r, ring); a += dDeg; return; }
+                // 열린 칸막이를 넘을 때 통로 안이면 옆 칸 통로와 이동 방향에 맞춰 넘는다.
+                if (Maze.IsRadialOpen(ring, s)) { CrossBoundary(ref r, ref a, ring, s, local, Maze.Mod(s + 1), s, dDeg, dr, d - mDeg); return; }
                 a = s * d + Mathf.Max(local, d - mDeg);
                 // 반시계 방향으로 가다 막혔음을 기록하고, 막은 벽이 숨은 상처면 드러낸다.
                 _hitTangent = 1;
@@ -458,7 +464,8 @@ namespace EyeMaze
             {
                 // 시계 방향으로 움직인다.
                 if (target >= mDeg) { a += dDeg; return; }
-                if (Maze.IsRadialOpen(ring, Maze.Mod(s - 1))) { KeepInBand(ref r, ring); a += dDeg; return; }
+                // 열린 칸막이를 넘을 때 통로 안이면 옆 칸 통로와 이동 방향에 맞춰 넘는다.
+                if (Maze.IsRadialOpen(ring, Maze.Mod(s - 1))) { CrossBoundary(ref r, ref a, ring, s, local, Maze.Mod(s - 1), Maze.Mod(s - 1), dDeg, dr, mDeg); return; }
                 a = s * d + Mathf.Min(local, mDeg);
                 // 시계 방향으로 가다 막혔음을 기록하고, 막은 벽이 숨은 상처면 드러낸다.
                 _hitTangent = -1;
@@ -477,10 +484,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 원호 통로를 지날 수 있는지 판단한다. 통로 가장자리에 걸쳐 있으면 살짝 가운데로 끌어당긴다.
-        /// arcRing, sector, r, a(참조)를 사용하며, 지날 수 있으면 true를 반환하고 a를 보정한다.
+        /// 원호 통로를 지날 수 있는지 판단한다. 통로 가장자리에 걸쳐 있고 그쪽 모서리에 걸릴 벽 끝이 있으면 살짝 가운데로 끌어당긴다.
+        /// 옆 이동이 더 큰 걸음인데 당기는 쪽이 그 반대면 넘지 않는다.
+        /// arcRing, sector, toRing(넘어갈 고리), r, a(참조), sideStep(옆 이동이 더 큰 걸음의 반시계 이동량, 아니면 0)을 사용하며, 지날 수 있으면 true를 반환하고 a를 보정한다.
         /// </summary>
-        private bool CanCrossArc(int arcRing, int sector, float r, ref float a)
+        private bool CanCrossArc(int arcRing, int sector, int toRing, float r, ref float a, float sideStep = 0f)
         {
             if (!Maze.IsArcOpen(arcRing, sector, out MazeGate gate)) return false;
             if (gate != null && !gate.CanPass(_context.Person)) { GateBlocked?.Invoke(gate); return false; }
@@ -488,9 +496,52 @@ namespace EyeMaze
             float d = Maze.SectorDeg;
             float mDeg = _wallMargin / Mathf.Max(0.2f, r) * Mathf.Rad2Deg;
             float local = Mathf.Repeat(a, 360f) - sector * d;
-            if (local < mDeg) a += mDeg - local;
-            else if (local > d - mDeg) a -= local - (d - mDeg);
+            int fromRing = Maze.RingAt(r);
+            // 옆 칸 통로와 두 고리의 칸막이까지 뚫린 모서리에서는 당기지 않아 옆으로 가던 걸음을 지우지 않는다.
+            bool pullCcw = local < mDeg && !IsCornerOpen(arcRing, Maze.Mod(sector - 1), Maze.Mod(sector - 1), fromRing, toRing);
+            bool pullCw = !pullCcw && local > d - mDeg && !IsCornerOpen(arcRing, Maze.Mod(sector + 1), sector, fromRing, toRing);
+            // 옆으로 가는 걸음이 더 큰데 당기면 그 걸음이 지워지므로, 통로를 넘지 않고 띠 끝에서 옆으로 가게 한다.
+            if ((pullCcw && sideStep < 0f) || (pullCw && sideStep > 0f)) return false;
+            if (pullCcw) a += mDeg - local;
+            else if (pullCw) a -= local - (d - mDeg);
             return true;
+        }
+
+        /// <summary>
+        /// 열린 칸막이를 넘어 옆 칸으로 간다. 고리 띠 안이면 그대로 넘는다. 통로 안이면 모서리가 다 뚫렸을 때 그대로 넘고,
+        /// 막혔으면 통로를 지나는 중에는 반지름을 두고 각도만 칸 경계 여유에서 멈추며, 아니면 반지름을 띠로 올린 뒤 넘는다.
+        /// r, a(참조), ring, s, local(칸 안 각도), next(옆 칸), boundary(칸막이 자리), dDeg, dr(이번 걸음의 바깥쪽 이동량), holdLocal(멈출 칸 안 각도)을 사용하며, r, a를 바꾼다.
+        /// </summary>
+        private void CrossBoundary(ref float r, ref float a, int ring, int s, float local, int next, int boundary, float dDeg, float dr, float holdLocal)
+        {
+            bool inner = r < Maze.RingInner(ring) + _wallMargin;
+            bool outer = r > Maze.RingOuter(ring) - _wallMargin;
+            if (inner || outer)
+            {
+                int arcRing = inner ? ring : ring - 1;
+                int beyond = inner ? ring + 1 : ring - 1;
+                if (IsCornerOpen(arcRing, next, boundary, ring, beyond)) { a += dDeg; return; }
+                // 띠로 되돌리면 통로를 지나던 걸음이 지워져 제자리에 서므로, 통로 쪽으로 가는 중이면 옆 이동만 멈춘다.
+                if ((inner && dr < 0f) || (outer && dr > 0f))
+                {
+                    a = s * Maze.SectorDeg + (dDeg > 0f ? Mathf.Max(local, holdLocal) : Mathf.Min(local, holdLocal));
+                    return;
+                }
+            }
+            KeepInBand(ref r, ring);
+            a += dDeg;
+        }
+
+        /// <summary>
+        /// 원호와 칸막이가 만나는 모서리가 다 뚫려 시선이 걸릴 벽 끝이 없는지 판단한다. 지금 깊이 밖의 고리는 막힌 것으로 본다.
+        /// arcRing, sideSector(옆 칸), boundary(칸막이 자리), ringA, ringB(칸막이를 볼 두 고리)를 사용하며, 다 뚫렸으면 true를 반환한다.
+        /// </summary>
+        private bool IsCornerOpen(int arcRing, int sideSector, int boundary, int ringA, int ringB)
+        {
+            if (ringB < Maze.DepthFirstRing || ringB > Maze.DepthLastRing) return false;
+            if (!Maze.IsArcOpen(arcRing, sideSector, out MazeGate gate)) return false;
+            if (gate != null && !gate.CanPass(_context.Person)) return false;
+            return Maze.IsRadialOpen(ringA, boundary) && Maze.IsRadialOpen(ringB, boundary);
         }
 
         /// <summary>

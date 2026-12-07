@@ -182,7 +182,8 @@ namespace EyeMaze
             row.Bubble.color = e.IsPlayer ? _playerBubbleColor : _otherBubbleColor;
             row.Body.color = e.IsPlayer ? _playerTextColor : narration ? _narrationTextColor : _otherTextColor;
             row.Body.alignment = narration ? TextAnchor.UpperCenter : TextAnchor.UpperLeft;
-            row.Body.text = e.Text;
+            // 상대의 말은 대화 칸과 같게 큰따옴표 없이 보인다.
+            row.Body.text = other ? DialogueUI.Unquote(e.Text) : e.Text;
 
             // 짧은 말은 글 길이만큼, 긴 말은 최대 너비에서 줄을 바꾼다.
             row.BodyLayout.preferredWidth = Mathf.Min(row.Body.preferredWidth, _bubbleMaxWidth);

@@ -6,6 +6,7 @@ namespace EyeMaze
     /// <summary>
     /// 패널을 화면 아래에서 솟아오르게 하고, 숨길 때는 화면 아래로 내린다. 올라오는 만큼 뒤를 가리는 그림을 어둡게 한다.
     /// 씬에 저장된 자리가 올라온 자리이고, 숨은 자리는 그 자리에서 패널이 화면 밖으로 완전히 나가는 만큼 아래다.
+    /// 올라오지 않게 보이라고 하면 제자리에서 투명도로 나타나고 같은 방식으로 사라진다.
     /// </summary>
     public class RisingPanel : MonoBehaviour
     {
@@ -14,6 +15,8 @@ namespace EyeMaze
         [SerializeField] private RectTransform _panel;
         [Tooltip("패널이 올라와 있는 동안 뒤를 어둡게 하는 그림. 씬에서는 투명하게 둔다")]
         [SerializeField] private Graphic _backdrop;
+        [Tooltip("제자리에 나타날 때 투명도를 바꿀 패널의 CanvasGroup")]
+        [SerializeField] private CanvasGroup _panelGroup;
 
         [Header("뒤 어둡게")]
         [Tooltip("패널이 다 올라왔을 때 뒤 그림의 불투명도 (0~1)")]
@@ -28,6 +31,8 @@ namespace EyeMaze
         private Vector2 _shownPos;
         private float _progress;
         private bool _shown;
+        // 아래에서 올라오고 내려가는지, 제자리에서 나타나고 사라지는지. 움직이는 중에는 바꾸지 않는다.
+        private bool _rise = true;
 
         /// <summary>패널이 다 올라와 있는지. 에디트 모드에서는 늘 올라와 있다.</summary>
         public bool IsRaised => !Application.isPlaying || _progress >= 1f;
@@ -48,18 +53,27 @@ namespace EyeMaze
             RectTransform parent = (RectTransform)_panel.parent;
             float hiddenY = -(_panel.rect.height + _panel.anchorMin.y * parent.rect.height + _hiddenMargin);
             float eased = Mathf.SmoothStep(0f, 1f, _progress);
-            float y = Mathf.Lerp(hiddenY, 0f, eased);
+            // 제자리에 나타날 때는 자리를 옮기지 않고 투명도만 바꾼다.
+            float y = _rise ? Mathf.Lerp(hiddenY, 0f, eased) : 0f;
             Vector2 pos = _shownPos + new Vector2(0f, y);
             if (_panel.anchoredPosition != pos) _panel.anchoredPosition = pos;
+            float alpha = _rise ? 1f : eased;
+            if (_panelGroup.alpha != alpha) _panelGroup.alpha = alpha;
             Color c = _backdrop.color;
             c.a = eased * _backdropAlpha;
             if (_backdrop.color != c) _backdrop.color = c;
         }
 
         /// <summary>
-        /// 패널을 올릴지 내릴지 정한다. 움직임과 뒤 어둡게 하기는 Update에서 진행한다.
-        /// shown을 사용하며, _shown을 바꾼다.
+        /// 패널을 보일지 숨길지 정한다. 움직임과 뒤 어둡게 하기는 Update에서 진행한다.
+        /// rise는 아래에서 올라오고 내려갈지, 제자리에서 나타나고 사라질지이며, 패널이 다 보이거나 다 숨어 있을 때만 바꾼다.
+        /// shown과 rise를 사용하며, _shown과 _rise를 바꾼다.
         /// </summary>
-        public void SetShown(bool shown) => _shown = shown;
+        public void SetShown(bool shown, bool rise = true)
+        {
+            // 다 보이거나 다 숨은 때는 두 방식의 자리와 투명도가 같아, 바꿔도 패널이 튀지 않는다.
+            if (IsLowered || IsRaised) _rise = rise;
+            _shown = shown;
+        }
     }
 }

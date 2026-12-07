@@ -230,6 +230,8 @@ namespace EyeMaze
             if (_cursor != null) _cursor.SnapTo(_startRing, _startSector);
             // 씬에 저장된 상담으로 시작해도 자기소개 전 이름 숨김이 켜지게 한다.
             Client.ResetNameHidden();
+            // 씬에 저장된 상담은 LoadCase를 거치지 않으므로 인물 이름도 Play 시작 때 그 상담의 이름으로 맞춘다.
+            if (_activeCase != null && _person != null) _person.DisplayName = _activeCase.PersonName;
             // 씬에 저장된 상담은 LoadCase를 거치지 않으므로 Play 시작 때 그 상담의 시작 감정으로 맞추고, 층 문 플래그가 들어간 미로로 새로 만든다.
             if (_eyeEmotion != null) _eyeEmotion.ResetLook(_activeCase, _eye);
             if (_activeCase != null && _maze != null) Explorer.RebuildMaze(_activeCase, true);
@@ -308,7 +310,8 @@ namespace EyeMaze
             }
 
             // 만남 중 장면이 바뀌면 그 장면의 상황 문구를 대화 기록에 남긴다. 대답 줄을 넘기는 중이면 다 넘긴 뒤에 남긴다.
-            if (_acceptInput && _state.Mode != Mode.Ending && !Dialogue.IsReadingResponse) Dialogue.LogSituation();
+            // 미로를 걷는 동안에는 장면 글이 화면에 없으므로 대화 중일 때만 남긴다.
+            if (_acceptInput && _state.Mode == Mode.Talk && !Dialogue.IsReadingResponse) Dialogue.LogSituation();
 
             float dt = Time.deltaTime;
             if (_movement != null) _movement.TickFlash(dt);

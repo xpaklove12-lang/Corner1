@@ -22,6 +22,9 @@ namespace EyeMaze
         /// <summary>열쇠로 연 문 앞 대화를 선택지 없이 진행하는 중인지</summary>
         public bool AutoTalk { get; private set; }
 
+        /// <summary>열쇠로 연 문 앞 대화에 이어지는 장면에서 선택지를 고르는 중인지. 이 대화가 끝나야 문 앞 대화가 끝난다</summary>
+        public bool FollowTalk { get; private set; }
+
         /// <summary>
         /// 쓸 열쇠와 열 문을 기억하고 장면을 기다리게 한다.
         /// key(열쇠 단서 플래그), gateFlag(문 플래그), ring(문이 있는 고리)을 사용하며, 기억한 열쇠와 문, Pending을 바꾼다.
@@ -79,6 +82,16 @@ namespace EyeMaze
         public void StopWaiting() => Pending = false;
 
         /// <summary>
+        /// 선택지 없이 진행하던 문 앞 대화를 이어지는 장면의 대화로 넘긴다. 미뤄 둔 플래그와 문을 열었는지는 문 앞 대화가 끝날 때까지 둔다.
+        /// 입력값은 없으며, AutoTalk와 FollowTalk를 바꾼다.
+        /// </summary>
+        public void BeginFollowTalk()
+        {
+            AutoTalk = false;
+            FollowTalk = true;
+        }
+
+        /// <summary>
         /// 문 앞 대화가 끝날 때 켤 플래그를 미뤄 둔다.
         /// flag를 사용하며, 미뤄 둔 플래그를 바꾼다.
         /// </summary>
@@ -86,11 +99,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 문 앞 대화를 끝내고 미뤄 둔 플래그를 켠다.
-        /// setFlag(플래그를 켜는 함수)를 사용하며, AutoTalk, 미뤄 둔 플래그, 문을 열었는지를 바꾸고 열쇠로 문을 열었으면 true를 반환한다.
+        /// setFlag(플래그를 켜는 함수)를 사용하며, AutoTalk, FollowTalk, 미뤄 둔 플래그, 문을 열었는지를 바꾸고 열쇠로 문을 열었으면 true를 반환한다.
         /// </summary>
         public bool EndAutoTalk(Action<string> setFlag)
         {
             AutoTalk = false;
+            FollowTalk = false;
             foreach (string f in _deferredFlags) setFlag(f);
             _deferredFlags.Clear();
             bool opened = _gateOpened;
@@ -100,7 +114,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 모든 상태를 처음으로 되돌린다.
-        /// 입력값은 없으며, 기억한 열쇠와 문, Pending, AutoTalk, 미뤄 둔 플래그, 문을 열었는지를 바꾼다.
+        /// 입력값은 없으며, 기억한 열쇠와 문, Pending, AutoTalk, FollowTalk, 미뤄 둔 플래그, 문을 열었는지를 바꾼다.
         /// </summary>
         public void Clear()
         {
@@ -110,6 +124,7 @@ namespace EyeMaze
             _gateRing = -1;
             _gateOpened = false;
             AutoTalk = false;
+            FollowTalk = false;
             _deferredFlags.Clear();
         }
     }

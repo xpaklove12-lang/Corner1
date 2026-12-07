@@ -9,7 +9,7 @@ namespace EyeMaze
     /// 인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 ending 줄(엔딩)과 line 줄(사람별 문구)을 읽은 결과.
     /// - 엔딩(section=ending): 열 id, text, situation, after. 줄 하나가 엔딩 대사 한 줄이고, 같은 id끼리 한 엔딩이다. situation/after는 그 엔딩의 첫 줄에 쓴다.
     /// - 사람별 문구(section=line): id를 @wake(기상 독백), @call(호출 단말을 누를 때 서술), @greet(처음 마주 앉자마자 나오는 말), @idle(기다릴 때 상황),
-    ///   @intro(눈 속에 들어왔을 때), @gaze(미로를 처음 들여다볼 때 상대의 첫마디), @abyss(심연에 들어왔을 때)로 쓰고 text에 글을 적는다.
+    ///   @intro(눈 속에 들어왔을 때), @gaze(미로를 처음 들여다볼 때 상대의 첫마디), @abyss(심연에 들어왔을 때), @alone(손님이 나가 혼자 남았을 때 독백)로 쓰고 text에 글을 적는다.
     ///   같은 id를 여러 줄 쓰면 줄바꿈으로 이어진다. speaker 칸이 player인 줄은 주인공의 생각이다.
     /// - 엔딩 판정 기준: truth 첫 줄의 truth_trust(정수)와 key_flag(열쇠 파편 Flag ID, 비우면 파편 조건 없음),
     ///   leave 첫 줄의 leave_trust(정수)와 burden_limit(0 초과 1 이하 실수).
@@ -25,6 +25,8 @@ namespace EyeMaze
         public const string Gaze = "@gaze";
         public const string Wake = "@wake";
         public const string Call = "@call";
+        // 손님이 나가 혼자 남았을 때 기록 전에 나오는 독백 id
+        public const string Alone = "@alone";
         public const string TRUTH = "truth";
         public const string HALF = "half";
         public const string LEAVE = "leave";
@@ -105,7 +107,7 @@ namespace EyeMaze
 
                 if (isLine)
                 {
-                    if (!IsTextId(id)) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 문구 id다 ({Wake}, {Call}, {Greet}, {Idle}, {Intro}, {Gaze}, {Abyss} 중 하나).");
+                    if (!IsTextId(id)) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 문구 id다 ({Wake}, {Call}, {Greet}, {Idle}, {Intro}, {Gaze}, {Abyss}, {Alone} 중 하나).");
                     if (line.Length == 0) continue;
                     string speaker = r["speaker"];
                     if (speaker.Length > 0 && speaker != DialogueScript.PlayerSpeaker) s.Errors.Add($"{r.Line}행 line 줄의 speaker는 비우거나 {DialogueScript.PlayerSpeaker}(주인공의 생각)만 쓴다: {speaker}");
@@ -139,7 +141,7 @@ namespace EyeMaze
         /// line 줄에 쓸 수 있는 사람별 문구 id인지 본다.
         /// id를 사용하며, 정해진 문구 id면 true를 반환한다.
         /// </summary>
-        private static bool IsTextId(string id) => id == Wake || id == Call || id == Greet || id == Idle || id == Intro || id == Gaze || id == Abyss;
+        private static bool IsTextId(string id) => id == Wake || id == Call || id == Greet || id == Idle || id == Intro || id == Gaze || id == Abyss || id == Alone;
 
         /// <summary>
         /// 줄에 판정 기준 칸(truth_trust, key_flag, leave_trust, burden_limit) 중 하나라도 적혀 있는지 본다.

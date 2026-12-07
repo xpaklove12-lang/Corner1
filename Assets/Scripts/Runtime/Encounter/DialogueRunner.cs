@@ -37,6 +37,12 @@ namespace EyeMaze
         private string _pendingSituation;
         // 마지막으로 상황 문구를 대화 기록에 남긴 장면
         private DialogueScript.Node _loggedNode;
+        // 문 앞 대화에서 결과 줄 중 내 말이 시작하는 줄 번호와 줄 수. 그보다 앞 줄은 대화를 시작할 때 이미 남긴 장면 글이다. 문 앞 대화가 아니면 -1이다.
+        private int _playerLineFrom = -1;
+        private int _playerLineCount;
+        // 대화 UI가 선택지가 모두 다 나타났다고 알렸는지와 그때의 장면. 장면이 바뀌면 다시 알릴 때까지 숫자키를 받지 않는다.
+        private bool _choicesReady;
+        private DialogueScript.Node _choicesReadyNode;
 
         /// <summary>
         /// 대화를 다룰 묶음을 받아 만든다.
@@ -99,6 +105,19 @@ namespace EyeMaze
         public bool TalkKeysBlocked => IsReadingResponse || _response.JustFinished;
 
         /// <summary>
+        /// 대화 칸의 선택지가 모두 다 나타났는지를 지금 장면과 함께 기억한다. 대화 UI가 매 프레임 부른다.
+        /// ready와 CurrentNode를 사용하며, 숫자키를 받을지 정하는 _choicesReady와 _choicesReadyNode를 바꾼다.
+        /// </summary>
+        public void SetChoicesReady(bool ready)
+        {
+            _choicesReady = ready;
+            _choicesReadyNode = CurrentNode;
+        }
+
+        /// <summary>선택지를 골라 대답 첫 줄을 막 띄운 프레임인지. 고른 그 누름이 첫 줄을 넘기거나 다 보여 주지 않게 한다</summary>
+        public bool ResponseJustBegan => IsReadingResponse && _response.JustBegan;
+
+        /// <summary>
         /// 선택지를 고를 수 있는지 판단한다.
         /// o의 need 플래그들을 사용하며, 모두 켜져 있으면 true를 반환한다.
         /// </summary>
@@ -145,11 +164,13 @@ namespace EyeMaze
         public int ScreenIndexOf(DialogueScript.Node node, DialogueScript.Choice choice) => _choiceFilter.Visible(node).IndexOf(node.Choices.IndexOf(choice));
 
         /// <summary>
-        /// 숫자키로 고른 번호를 처리한다. 공통 선택지의 번호면 공통 선택지를 고르고, 아니면 그 선택지를 고른다.
-        /// 화면 번호 index와 공통 선택지 표시 여부를 사용하며, ChooseCommonChoice 또는 ChooseOption이 바꾸는 상태를 바꾼다.
+        /// 숫자키로 고른 번호를 처리한다. 공통 선택지의 번호면 공통 선택지를 고르고, 아니면 그 선택지를 고른다. 선택지가 모두 다 나타나기 전에는 받지 않는다.
+        /// 화면 번호 index, 선택지가 다 나타났다고 알린 장면, 공통 선택지 표시 여부를 사용하며, ChooseCommonChoice 또는 ChooseOption이 바꾸는 상태를 바꾼다.
         /// </summary>
         public void PressChoice(int index)
         {
+            // 대화 UI가 아직 알리지 않았거나 알린 뒤 장면이 바뀌었으면 받지 않는다.
+            if (!_choicesReady || _choicesReadyNode != CurrentNode) return;
             if ((CanReturnToStart || _ctx.Judge.CanResumeMaze) && index == CurrentChoices().Count) ChooseCommonChoice();
             else ChooseOption(index);
         }
@@ -214,8 +235,8 @@ namespace EyeMaze
                 return;
             }
             _choiceFilter.MarkUsed(key);
-            // 고른 말을 대화 기록에 남긴다.
-            DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
+            // 고른 말을 대화 기록에 남긴다. 문 앞 대화의 내 말은 대화 칸에 보일 때 남긴다.
+            if (!_ctx.Keys.AutoTalk) DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
             // 빨간 문 질문에서 문을 여는 답은 반응 없이 결론 구슬이나 구슬 넣는 장면으로 넘어간다.
             if (opensAskedGate && _ctx.Inquiry.TakeOpeningAnswer(node, o)) return;
 
@@ -245,14 +266,18 @@ namespace EyeMaze
 
         /// <summary>
         /// 선택지 결과를 대화 칸에 띄운다. 결과가 여러 줄이면 첫 줄만 띄우고 장면 이동을 마지막 줄 뒤로 미룬다.
-        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, logLines(보인 줄을 대화 기록에 남길지)를 사용하며,
-        /// 대화 칸 글, 결과 넘기기 상태, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다.
+        /// response(줄바꿈으로 나눈 결과), notes(마지막 줄 뒤에 붙일 안내 문구), gotoId, logLines(보인 줄을 대화 기록에 남길지),
+        /// playerLineFrom(결과 줄 중 내 말이 시작하는 줄 번호, 없으면 -1), playerLineCount(내 말의 줄 수)를 사용하며,
+        /// 대화 칸 글, 결과 넘기기 상태, 대화 기록을 바꾸고, 한 줄이면 바로 장면 이동을 한다. 내 말이 든 문 앞 대화는 한 줄이어도 넘기기로 보인다.
         /// </summary>
-        public void ShowResponse(string response, string notes, string gotoId, bool logLines = true)
+        public void ShowResponse(string response, string notes, string gotoId, bool logLines = true, int playerLineFrom = -1, int playerLineCount = 0)
         {
             _response.SetLogOnly(logLines);
+            _playerLineFrom = playerLineFrom;
+            _playerLineCount = playerLineCount;
             string[] lines = (response ?? "").Split('\n');
-            if (lines.Length <= 1)
+            // 문 앞 대화의 내 말 한 줄은 바로 다음 장면 글에 덮이지 않도록 넘기기로 보여, 화면에 나온 뒤 기록되게 한다.
+            if (lines.Length <= 1 && playerLineFrom < 0)
             {
                 S.Message = (response ?? "") + notes;
                 Messages.Unread = true;
@@ -269,13 +294,25 @@ namespace EyeMaze
 
         /// <summary>
         /// 대화 칸에 막 보인 대답 줄을 대화 기록에 남긴다. 큰따옴표로 시작하면 손님의 말로, 아니면 서술로 남긴다.
-        /// line(보인 줄, 줄바꿈 뒤에 붙은 안내 문구는 빼고 남김)과 대화 기록 여부를 사용하며, 대화 기록을 바꾼다.
+        /// 결과 줄 사이에 내 말이 끼어 있으면 줄 번호로 가른다. 내 말보다 앞 줄(이미 남긴 장면 글)은 건너뛰고, 내 말 줄은 내 말로, 그 뒤 줄은 대답으로 남긴다.
+        /// line(보인 줄, 줄바꿈 뒤에 붙은 안내 문구는 빼고 남김), 대화 기록 여부, 지금 줄 번호, _playerLineFrom·_playerLineCount를 사용하며, 대화 기록을 바꾼다.
         /// </summary>
         private void LogShownLine(string line)
         {
             if (!_response.LogLines || string.IsNullOrEmpty(line)) return;
             string text = line.Split('\n')[0];
             if (text.Trim().Length == 0) return;
+            // 문 앞 대화는 장면 글, 내 말, 대답 순서로 보이므로 글자가 아니라 줄 번호로 가른다.
+            if (_playerLineFrom >= 0 && _response.Active)
+            {
+                int index = _response.Index;
+                if (index < _playerLineFrom) return;
+                if (index < _playerLineFrom + _playerLineCount)
+                {
+                    DialogueLog.Add("", _ctx.Client.LogText(() => text), true);
+                    return;
+                }
+            }
             if (ClientSession.IsSpokenLine(text)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => text), false, Client.PortraitOf(_ctx.Client.Name));
             else DialogueLog.Add("", _ctx.Client.LogText(() => text));
         }
@@ -321,6 +358,14 @@ namespace EyeMaze
                 return;
             }
             if (_ctx.Keys.AutoTalk)
+            {
+                // 문 앞 대화가 다른 장면으로 이어지면 그 장면의 대화가 끝난 뒤에 문 앞 대화를 마친다.
+                bool follow = !string.IsNullOrEmpty(gotoId) && gotoId != DialogueScript.MazeGoto && gotoId != DialogueScript.NextSceneGoto && Script?.Find(gotoId) != null;
+                if (follow) _ctx.Keys.StartFollowTalk(gotoId);
+                else _ctx.Keys.FinishAutoTalk();
+                return;
+            }
+            if (_ctx.Keys.FollowTalk && string.IsNullOrEmpty(gotoId))
             {
                 _ctx.Keys.FinishAutoTalk();
                 return;
@@ -428,7 +473,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 장면이 마지막으로 기록한 장면과 다르면 그 장면의 상황 문구를 대화 기록에 남긴다.
+        /// 지금 장면이 마지막으로 기록한 장면과 다르면 그 장면의 상황 문구를 대화 기록에 남긴다. 큰따옴표로 시작하면 손님의 말로, 아니면 서술로 남긴다.
         /// CurrentNode와 _loggedNode를 사용하며, 대화 기록과 _loggedNode를 바꾼다.
         /// </summary>
         public void LogSituation()
@@ -436,7 +481,9 @@ namespace EyeMaze
             DialogueScript.Node node = CurrentNode;
             if (node == null || node == _loggedNode) return;
             _loggedNode = node;
-            DialogueLog.Add("", _ctx.Client.LogText(() => node.Situation));
+            // 상대가 묻는 말로 여는 장면은 대답 줄과 같게 상대의 말풍선으로 남긴다.
+            if (ClientSession.IsSpokenLine(node.Situation)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => node.Situation), false, Client.PortraitOf(_ctx.Client.Name));
+            else DialogueLog.Add("", _ctx.Client.LogText(() => node.Situation));
         }
 
         /// <summary>
