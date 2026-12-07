@@ -114,6 +114,8 @@ namespace EyeMaze
             DialogueScript.Choice choice = _ctx.Gates.GateChoice(gateFlag, out DialogueScript.Node node);
             if (choice == null) return;
             _ctx.Dialogue.StartMazeTalk(node);
+            // 문 앞 대화는 곧바로 대답 줄을 넘기므로, 화면 첫 줄인 장면 설명을 내 말보다 먼저 기록한다.
+            _ctx.Dialogue.LogSituation();
             _talk.BeginAutoTalk();
             _ctx.Dialogue.ChooseOption(_ctx.Dialogue.ScreenIndexOf(node, choice));
             Flags.Set(gateFlag);
@@ -121,14 +123,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문 앞 대화에서 고른 선택지의 반응을 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다. 이 줄들에는 내 말이 섞여 있어 반응만 한 번에 기록한다.
+        /// 문 앞 대화에서 고른 선택지의 반응을 장면 설명, 내 말, 반응 순서로 한 줄씩 보인다.
+        /// 각 줄은 대화 칸에 보일 때 기록되며, 내 말은 내 말로, 따옴표로 시작하는 반응은 상대의 말로, 나머지는 서술로 남는다.
         /// node(문 앞 대화 장면), o(고른 선택지), notes(마지막 줄 뒤 안내)를 사용하며, 대화 기록과 결과 넘기기 상태를 바꾼다.
         /// </summary>
         public void ShowAutoTalkResponse(DialogueScript.Node node, DialogueScript.Choice o, string notes)
         {
-            string name = _ctx.Client.Name;
-            DialogueLog.Add(name, _ctx.Client.LogText(() => o.Response), false, Client.PortraitOf(name));
-            _ctx.Dialogue.ShowResponse(AutoTalkLines(node, o), notes, o.Goto, false);
+            // 넘기지 않은 반응이 대화 기록에 먼저 보이지 않도록 줄이 보일 때 기록하고, 내 말은 장면 설명 다음 줄 번호로 알려 준다.
+            int playerLineFrom = string.IsNullOrEmpty(node.Situation) ? 0 : node.Situation.Split('\n').Length;
+            _ctx.Dialogue.ShowResponse(AutoTalkLines(node, o), notes, o.Goto, true, playerLineFrom, o.Text.Split('\n').Length);
         }
 
         /// <summary>
@@ -145,14 +148,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 구슬로 연 문 앞 대화의 줄을 만든다. 장면 설명, 따옴표로 묶은 내 말, 반응 줄 순서다.
+        /// 구슬로 연 문 앞 대화의 줄을 만든다. 장면 설명, 내 말, 반응 줄 순서다.
         /// node의 장면 설명과 o의 글과 반응을 사용하며, 줄바꿈으로 이은 글을 반환한다.
         /// </summary>
         private static string AutoTalkLines(DialogueScript.Node node, DialogueScript.Choice o)
         {
             var lines = new List<string>();
             if (!string.IsNullOrEmpty(node.Situation)) lines.Add(node.Situation);
-            lines.Add("\"" + o.Text + "\"");
+            // 주인공의 말은 따옴표 없이 넣어 상대의 말과 구분되게 함
+            lines.Add(o.Text);
             if (!string.IsNullOrEmpty(o.Response)) lines.Add(o.Response);
             return string.Join("\n", lines);
         }

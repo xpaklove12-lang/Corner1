@@ -102,14 +102,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 엔딩 줄을 문구로 띄우고 서술로 대화 기록에 남긴다. 남길 때의 손님으로 채운다.
+        /// 지금 엔딩 줄을 문구로 띄우고, 큰따옴표로 시작하면 손님의 말로, 아니면 서술로 대화 기록에 남긴다. 남길 때의 손님으로 채운다.
         /// 엔딩 줄을 사용하며, 대화 칸 글과 대화 기록을 바꾼다.
         /// </summary>
         private void ShowHeartLine()
         {
             S.Message = Lines.CurrentLine;
             string line = S.Message;
-            DialogueLog.Add("", _ctx.Client.LogText(() => line));
+            // 대화 칸에서 상대의 말로 보이는 엔딩 줄은 기록에도 상대의 말로 남김
+            if (ClientSession.IsSpokenLine(line)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => line), false, Client.PortraitOf(_ctx.Client.Name));
+            else DialogueLog.Add("", _ctx.Client.LogText(() => line));
         }
 
         /// <summary>

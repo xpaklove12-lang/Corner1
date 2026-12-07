@@ -27,6 +27,9 @@ namespace EyeMaze
         /// <summary>마지막 줄을 보고 있는지</summary>
         public bool AtLastLine => Active && _index >= _lines.Count - 1;
 
+        /// <summary>지금 보고 있는 줄의 번호(0부터). 문 앞 대화에서 줄의 종류를 순서로 가르는 데 쓴다</summary>
+        public int Index => _index;
+
         /// <summary>마지막 줄을 막 넘긴 프레임인지. 그 누름이 다음 입력으로 새지 않게 한다</summary>
         public bool JustFinished => _doneFrame == Time.frameCount;
 

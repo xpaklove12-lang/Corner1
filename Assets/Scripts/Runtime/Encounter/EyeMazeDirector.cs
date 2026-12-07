@@ -310,7 +310,8 @@ namespace EyeMaze
             }
 
             // 만남 중 장면이 바뀌면 그 장면의 상황 문구를 대화 기록에 남긴다. 대답 줄을 넘기는 중이면 다 넘긴 뒤에 남긴다.
-            if (_acceptInput && _state.Mode != Mode.Ending && !Dialogue.IsReadingResponse) Dialogue.LogSituation();
+            // 미로를 걷는 동안에는 장면 글이 화면에 없으므로 대화 중일 때만 남긴다.
+            if (_acceptInput && _state.Mode == Mode.Talk && !Dialogue.IsReadingResponse) Dialogue.LogSituation();
 
             float dt = Time.deltaTime;
             if (_movement != null) _movement.TickFlash(dt);

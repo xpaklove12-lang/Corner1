@@ -188,7 +188,8 @@ namespace EyeMaze
                 _mazeHandoffPending = false;
                 EnterHandoffMaze();
             }
-            if (_director != null) _director.SetDeskTalk(DeskTalk);
+            // 눈으로 파고드는 동안에도 책상 화면이 보이므로 대화 칸을 책상 대화 모양으로 둠
+            if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive);
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {

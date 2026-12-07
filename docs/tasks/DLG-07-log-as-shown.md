@@ -34,7 +34,7 @@
 - `EyeMazeDirector.ShowResponse`가 첫 줄을, `NextResponseLine`이 넘긴 줄을 대화 칸에 띄울 때 `LogShownLine`으로 그 줄을 기록한다. 큰따옴표로 시작하면 손님 이름과 얼굴로, 아니면 서술로 남긴다. 마지막 줄 뒤에 붙는 안내 문구(동공 변화 등)는 빼고 남긴다.
 - 손님이 먼저 하는 말(`ShowGreeting`)이 처음에 전체를 기록하던 것, 선택지를 고를 때(`ChooseOption`, 다시 고른 장면 이동 말, `FinishConclusion`) 대답 전체를 한 칸으로 기록하던 것을 지운다.
 - 장면 상황 글(`LogSituation`)은 대답 줄을 넘기는 동안 미뤄, 대답을 다 넘긴 뒤 남긴다.
-- 열쇠로 연 문 앞 자동 대화는 보이는 줄에 내 말과 장면 설명이 섞여 있어 지금처럼 반응만 한 칸으로 남긴다(`ShowResponse`의 `logLines`를 끈다).
+- 열쇠로 연 문 앞 자동 대화도 줄이 보일 때 남긴다. 장면 설명은 대화를 시작할 때 서술로(`StartDoorTalk`의 `LogSituation`), 내 말은 보일 때 내 말로(`ShowResponse`의 `playerLineFrom`·`playerLineCount` 줄 번호), 반응은 줄마다 큰따옴표로 시작하면 상대의 말, 아니면 서술로 남긴다(12-07 DLG-66 할 일 줄에서 바꿈).
 
 ## 할 일
 
