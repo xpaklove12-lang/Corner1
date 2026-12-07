@@ -33,6 +33,8 @@ namespace EyeMaze
         private static readonly List<Typewriter> _active = new List<Typewriter>();
         // 소리를 먼저 낼 때 모든 글 찍기를 기다리게 하는 시각 추가
         private static float _heldUntil;
+        // 한 번에 보여 준 프레임 추가
+        private static int _skippedFrame = -1;
         // 아직 글이 오지 않은 글 중간 멈춤 요청 추가
         private static PauseRequest _pendingPause;
 
@@ -41,11 +43,16 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("charsPerSecond")] private float _charsPerSecond = 40f;
         [Tooltip("마침표·쉼표·물음표 뒤에서 멈추는 시간(초)")]
         [SerializeField, FormerlySerializedAs("punctuationPause")] private float _punctuationPause = 0.12f;
+        // 대화 배속을 따르는 칸 표시 추가
+        [Tooltip("켜면 대화 배속을 따르고 글자 소리를 배속별 간격과 크기로 낸다. 독백은 끈다")]
+        [SerializeField] private bool _useSpeedSetting;
 
         [NonSerialized] private Text _text;
         [NonSerialized] private string _target = "";
         [NonSerialized] private int _shown;
         [NonSerialized] private float _timer;
+        // 배속 칸에서 아직 소리를 내지 않은 글자가 있는지 추가
+        [NonSerialized] private bool _blipPending;
         // 글 중간에서 멈추고 소리를 내는 상태 추가
         [NonSerialized] private PauseRequest _pause;
         [NonSerialized] private int _pauseIndex = -1;
@@ -58,6 +65,9 @@ namespace EyeMaze
         [NonSerialized] private int _partialShown = -1;
 
         public bool IsTyping => Application.isPlaying && isActiveAndEnabled && _shown < _target.Length;
+
+        // 이번 프레임에 한 번에 보여 줬는지 묻는 프로퍼티 추가
+        public static bool SkippedThisFrame => _skippedFrame == Time.frameCount;
 
         public static bool AnyTyping
         {
@@ -105,18 +115,30 @@ namespace EyeMaze
                 return;
             }
             _timer += Time.unscaledDeltaTime;
-            float interval = 1f / Mathf.Max(1f, _charsPerSecond);
+            // 배속 칸은 글자 간격과 문장부호 쉼을 배속만큼 줄인다.
+            float speed = _useSpeedSetting ? TextSpeed.Multiplier : 1f;
+            float interval = 1f / (Mathf.Max(1f, _charsPerSecond) * speed);
             while (_timer >= interval && _shown < _target.Length)
             {
+                // 서식 태그는 시간을 쓰지 않고 건너뜀
+                SkipTags();
+                if (_shown >= _target.Length) break;
                 _timer -= interval;
                 _shown++;
                 char c = _target[_shown - 1];
-                if (".,!?…".IndexOf(c) >= 0) _timer -= _punctuationPause;
+                if (".,!?…".IndexOf(c) >= 0) _timer -= _punctuationPause / speed;
                 // 보이는 글자가 찍힐 때만 글자 소리를 낸다. 빈칸과 서식 태그의 글자에는 내지 않는다.
-                if (!char.IsWhiteSpace(c) && !InTag(_shown - 1)) GameSound.Play(SoundCue.TextBlip);
+                if (!char.IsWhiteSpace(c) && !InTag(_shown - 1))
+                {
+                    if (_useSpeedSetting) _blipPending = true;
+                    else GameSound.Play(SoundCue.TextBlip);
+                }
                 // 멈출 조각의 끝 글자가 찍히면 소리를 내고 기다리도록 추가
                 if (_shown == _pauseIndex) { ReachPause(now); break; }
             }
+            SkipTags();
+            // 배속 칸의 글자 소리는 글자 수가 아니라 정한 시간 간격으로 낸다.
+            if (_blipPending && GameSound.TryPlayTextBlip(TextSpeed.Level)) _blipPending = false;
             Apply();
         }
 
@@ -127,6 +149,7 @@ namespace EyeMaze
         public static void SkipAll()
         {
             foreach (Typewriter t in _active) if (t != null) t.Complete();
+            _skippedFrame = Time.frameCount;
         }
 
         /// <summary>
@@ -154,6 +177,7 @@ namespace EyeMaze
             if (s == _target) return;
             _target = s;
             _timer = 0f;
+            _blipPending = false;
             _shown = Application.isPlaying && isActiveAndEnabled ? 0 : s.Length;
             // 앞 글의 멈춤을 지우고, 기다리던 멈춤 요청이 이 글에 맞으면 붙이도록 추가
             _pause = null;
@@ -169,8 +193,10 @@ namespace EyeMaze
         /// </summary>
         public void Complete()
         {
+            _blipPending = false;
             // 멈출 자리 전에 누르면 그 자리까지만 보이고 거기서 소리를 내도록 추가
-            if (_pause != null && !_instant && _pauseIndex > _shown)
+            // 대화 배속 칸은 중간 멈춤이 있어도 한 번에 다 보인다.
+            if (_pause != null && !_instant && !_useSpeedSetting && _pauseIndex > _shown)
             {
                 _shown = _pauseIndex;
                 ReachPause(Time.unscaledTime);
@@ -319,6 +345,21 @@ namespace EyeMaze
             for (int i = _shown; i < _target.Length; i++)
                 if (!char.IsWhiteSpace(_target[i]) && !InTag(i)) count++;
             return count;
+        }
+
+        // 서식 태그를 건너뛰는 메서드 추가
+        /// <summary>
+        /// 찍을 자리가 서식 태그의 시작이면 태그 끝까지 한 번에 넘긴다.
+        /// _target과 _shown을 사용하며, _shown을 바꾼다.
+        /// </summary>
+        private void SkipTags()
+        {
+            while (_shown < _target.Length && _target[_shown] == '<')
+            {
+                int close = _target.IndexOf('>', _shown);
+                if (close < 0) return;
+                _shown = close + 1;
+            }
         }
 
         /// <summary>

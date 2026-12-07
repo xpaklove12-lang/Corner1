@@ -73,7 +73,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 화면과 줄의 종류에 맞춰 판, 이름 띠, 선택지 창의 앵커를 바꾼다.
-        /// deskTalk(책상 화면 대화인지), speech(상대의 말 줄인지), choicesShown(선택지 창이 떠 있는지), message(판에 보일 글)를 사용하며, 세 RectTransform의 앵커와 피벗, 선택지 창 테두리와 넘김 표시의 보임을 바꾼다.
+        /// deskTalk(책상 화면 대화인지), speech(상대의 말 줄인지), choicesShown(선택지 창이 떠 있는지), message(판에 보일 글)를 사용하며, 세 RectTransform의 앵커와 피벗, 선택지 창 테두리의 보임을 바꾼다.
         /// </summary>
         public void Place(bool deskTalk, bool speech, bool choicesShown, string message)
         {
@@ -102,10 +102,19 @@ namespace EyeMaze
                 SetInset(_choiceWindow, 0f, 0f);
             }
             if (!_mazeChoicesInPlate && !_deskChoicesInPlate) return;
-            // 판 안에서는 선택지 창 테두리를 숨겨 판의 일부로 보이게 하고, 마지막 선택지와 겹치는 넘김 표시를 숨긴다.
+            // 판 안에서는 선택지 창 테두리를 숨겨 판의 일부로 보이게 하고, 넘김 표시는 ShowAdvanceMark로 따로 켠다.
             float frameAlpha = inPlate ? 0f : 1f;
             if (_choiceFrame.canvasRenderer.GetAlpha() != frameAlpha) _choiceFrame.canvasRenderer.SetAlpha(frameAlpha);
-            if (_plateAdvanceMark.activeSelf == inPlate) _plateAdvanceMark.SetActive(!inPlate);
+        }
+
+        // 넘김 표시를 글 찍기 상태에 맞춰 켜는 메서드 추가
+        /// <summary>
+        /// 판의 넘김 표시를 켜거나 끈다.
+        /// show를 사용하며, _plateAdvanceMark의 활성 상태를 바꾼다.
+        /// </summary>
+        public void ShowAdvanceMark(bool show)
+        {
+            if (_plateAdvanceMark.activeSelf != show) _plateAdvanceMark.SetActive(show);
         }
 
         /// <summary>

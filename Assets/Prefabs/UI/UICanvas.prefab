@@ -601,6 +601,7 @@ MonoBehaviour:
   _nameLabel: {fileID: 7891077854135532652}
   _thoughtColor: {r: 0.68, g: 0.68, b: 0.68, a: 1}
   _platePlacement: {fileID: 4913655704249324893}
+  _mazePlateInPlace: 1
   _optionButtons:
   - {fileID: 5874875916858834331}
   - {fileID: 7414953580770643979}
@@ -620,6 +621,8 @@ MonoBehaviour:
   _choiceGroup: {fileID: 6344293916185933432}
   _showChoiceNumbers: 0
   _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
+  _inPlateChoiceInterval: 0.08
+  _inPlateChoiceFadeSeconds: 0.12
 --- !u!114 &235065091525892864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1230,10 +1233,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8119430800167180792, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 8822288044858458507, guid: 351133be302702f49bccfb6e2c86aca2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1442,10 +1441,6 @@ PrefabInstance:
     - target: {fileID: 8840340720680219437, guid: 4bcaaa9ad62fd3f4391bd5eee8f7dced, type: 3}
       propertyPath: m_Name
       value: "\uD14D\uC2A4\uD2B8 \uC0C1\uC790"
-      objectReference: {fileID: 0}
-    - target: {fileID: 8950686231679078056, guid: 4bcaaa9ad62fd3f4391bd5eee8f7dced, type: 3}
-      propertyPath: m_Enabled
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

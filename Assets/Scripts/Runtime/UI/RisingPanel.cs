@@ -31,8 +31,15 @@ namespace EyeMaze
         private Vector2 _shownPos;
         private float _progress;
         private bool _shown;
+        // 잠시 내려 둔 정도 추가. 0은 그대로, 1은 화면 밖
+        private float _concealProgress;
         // 아래에서 올라오고 내려가는지, 제자리에서 나타나고 사라지는지. 움직이는 중에는 바꾸지 않는다.
         private bool _rise = true;
+
+        // 올라온 상태와 글은 그대로 두고 화면 밖으로 잠시 내리는 값 추가
+        public bool Concealed { get; set; }
+        // 잠시 내리기나 다시 올리기가 끝나지 않았는지 묻는 프로퍼티 추가
+        public bool IsConcealMoving => _concealProgress > 0f;
 
         /// <summary>패널이 다 올라와 있는지. 에디트 모드에서는 늘 올라와 있다.</summary>
         public bool IsRaised => !Application.isPlaying || _progress >= 1f;
@@ -55,12 +62,18 @@ namespace EyeMaze
             float eased = Mathf.SmoothStep(0f, 1f, _progress);
             // 제자리에 나타날 때는 자리를 옮기지 않고 투명도만 바꾼다.
             float y = _rise ? Mathf.Lerp(hiddenY, 0f, eased) : 0f;
-            Vector2 pos = _shownPos + new Vector2(0f, y);
+            _concealProgress = Mathf.MoveTowards(_concealProgress, Concealed ? 1f : 0f, step);
+            float concealed = Mathf.SmoothStep(0f, 1f, _concealProgress);
+            Vector2 pos = _shownPos + new Vector2(0f, Mathf.Lerp(y, hiddenY, concealed));
             if (_panel.anchoredPosition != pos) _panel.anchoredPosition = pos;
-            float alpha = _rise ? 1f : eased;
+            // 이름 칸처럼 판 위로 나온 부분이 남지 않게 내리면서 함께 투명해진다.
+            float alpha = (_rise ? 1f : eased) * (1f - concealed);
             if (_panelGroup.alpha != alpha) _panelGroup.alpha = alpha;
+            // 숨은 패널의 버튼이 눌리지 않게 다 숨으면 레이캐스트를 막지 않는다.
+            bool clickable = _progress > 0f && !Concealed;
+            if (_panelGroup.blocksRaycasts != clickable) _panelGroup.blocksRaycasts = clickable;
             Color c = _backdrop.color;
-            c.a = eased * _backdropAlpha;
+            c.a = eased * _backdropAlpha * (1f - concealed);
             if (_backdrop.color != c) _backdrop.color = c;
         }
 

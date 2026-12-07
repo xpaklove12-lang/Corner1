@@ -276,13 +276,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3060457215870867838}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 14b9b316a904db446be10100c974b511, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Typewriter
-  _charsPerSecond: 40
-  _punctuationPause: 0.12
+  _charsPerSecond: 22
+  _punctuationPause: 0.25
+  _useSpeedSetting: 1
 --- !u!1 &6651151913023055339
 GameObject:
   m_ObjectHideFlags: 0

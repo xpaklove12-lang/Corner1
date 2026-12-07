@@ -29,6 +29,9 @@ namespace EyeMaze
         /// <summary>대화 칸 한마디가 머무는 시간을 재는 시계. 처음 쓸 때 Inspector 값으로 만든다</summary>
         private BarkTimer BarkTime => _barkTimer ??= new BarkTimer(_ctx.Setup.BarkBaseSeconds, _ctx.Setup.BarkSecondsPerChar);
 
+        // 대화 판이 다 나타났는지 추가. 대화 UI가 알린다
+        public bool BoxRaised { get; set; } = true;
+
         /// <summary>대화 칸의 지금 글</summary>
         public string Text => S.Message;
 
@@ -103,6 +106,8 @@ namespace EyeMaze
                 BarkTime.Stop();
                 return;
             }
+            // 글이 찍히는 동안은 머무는 시간을 줄이지 않는다.
+            if (!BoxRaised || Typewriter.AnyTyping) return;
             if (!BarkTime.Tick(S.Message, dt)) return;
             S.Message = "";
             ShowNextLine();

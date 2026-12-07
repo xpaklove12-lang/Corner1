@@ -85,6 +85,18 @@ namespace EyeMaze
             if (player != null) player.Play(cue, ignoreMinInterval);
         }
 
+        // 배속별 글자 소리 입구 추가
+        /// <summary>
+        /// 배속 단계의 간격이 됐으면 글자 소리를 낸다.
+        /// level을 사용하며, 냈거나 낼 수 없는 때면 true를 반환한다.
+        /// </summary>
+        public static bool TryPlayTextBlip(int level)
+        {
+            if (!CanPlay) return true;
+            SoundPlayer player = Player;
+            return player == null || player.TryPlayTextBlip(level);
+        }
+
         // 같은 소리를 움직임 크기에 따라 다른 세기로 내는 입구 추가
         /// <summary>
         /// 한 번 나는 소리를 volume 배율(0~1, 1이면 이벤트 그대로)로 낸다.
@@ -104,6 +116,16 @@ namespace EyeMaze
         public static void Stop(SoundCue cue)
         {
             if (CanPlay && _player != null) _player.Stop(cue);
+        }
+
+        // 잦아듦 없이 바로 끊는 입구 추가
+        /// <summary>
+        /// 재생 중인 그 신호의 소리를 잦아듦 없이 바로 멈춘다.
+        /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void Cut(SoundCue cue)
+        {
+            if (CanPlay && _player != null) _player.StopNow(cue);
         }
 
         /// <summary>

@@ -12,6 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7710ba50b02661498900dc057d9519c, type: 3}
   m_Name: SoundSettings
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SoundSettings
+  _textBlipIntervals:
+  - 0.09
+  - 0.075
+  - 0.065
+  _textBlipBaseVolume: 0.251
+  _textBlipVolumes:
+  - 1
+  - 0.84
+  - 0.71
   _cues:
   - _cue: 0
     _event:
@@ -539,36 +548,41 @@ MonoBehaviour:
     _cue: 3
     _textTiming:
       _order: 2
-      _pauseAfter: "\uB300\uB2F5\uC744 \uAE30\uB2E4\uB9B0\uB2E4."
-      _textWaitSeconds: 2.3
+      _pauseAfter: "\uB0B4 \uC5BC\uAD74\uC744 \uC0B4\uD540\uB2E4."
+      _textWaitSeconds: 0.7
+      _soundCutSeconds: 2.3
   - _sceneId: wake
     _sceneName: 
     _cue: 4
     _textTiming:
       _order: 1
       _pauseAfter: 
-      _textWaitSeconds: 1.35
+      _textWaitSeconds: 0.5
+      _soundCutSeconds: 2.6
   - _sceneId: rule
     _sceneName: 
-    _cue: 3
+    _cue: 4
     _textTiming:
       _order: 1
       _pauseAfter: 
-      _textWaitSeconds: 2.3
+      _textWaitSeconds: 0.5
+      _soundCutSeconds: 2.6
   - _sceneId: '@idle'
     _sceneName: FacilityEnd
     _cue: 3
     _textTiming:
       _order: 1
       _pauseAfter: 
-      _textWaitSeconds: 2.3
+      _textWaitSeconds: 0.7
+      _soundCutSeconds: 2.3
   - _sceneId: others
     _sceneName: FacilityCall
     _cue: 31
     _textTiming:
       _order: 1
       _pauseAfter: 
-      _textWaitSeconds: 0.9
+      _textWaitSeconds: 0.5
+      _soundCutSeconds: 0.77
   _monologueLines:
   - _sceneName: FacilityCall
     _lineIndex: 10
@@ -577,6 +591,7 @@ MonoBehaviour:
       _order: 1
       _pauseAfter: 
       _textWaitSeconds: 1.6
+      _soundCutSeconds: 0
   - _sceneName: FacilityCall
     _lineIndex: 13
     _cue: 28
@@ -584,6 +599,7 @@ MonoBehaviour:
       _order: 1
       _pauseAfter:
       _textWaitSeconds: 0.9
+      _soundCutSeconds: 0
   - _sceneName: FacilityCall
     _lineIndex: 17
     _cue: 29
@@ -591,5 +607,6 @@ MonoBehaviour:
       _order: 1
       _pauseAfter: 
       _textWaitSeconds: 1.75
+      _soundCutSeconds: 0
   _stopFadeSeconds: 0.15
   _diveRoomHandoffSeconds: 0.1
