@@ -17,6 +17,8 @@ namespace EyeMaze
         private BarkTimer _barkTimer;
         // 문 앞 대화 뒤 문이 열렸다는 한마디처럼 이동을 막지 않는 글
         private string _freeMoveBark;
+        // 조사 글 차례에서 마지막으로 띄운 줄. 따옴표가 있어도 서술로 보이게 한다.
+        private string _investigationLine;
 
         /// <summary>
         /// 대화 칸을 다룰 묶음을 받아 만든다.
@@ -29,6 +31,9 @@ namespace EyeMaze
         /// <summary>대화 칸 한마디가 머무는 시간을 재는 시계. 처음 쓸 때 Inspector 값으로 만든다</summary>
         private BarkTimer BarkTime => _barkTimer ??= new BarkTimer(_ctx.Setup.BarkBaseSeconds, _ctx.Setup.BarkSecondsPerChar);
 
+        // 대화 판이 다 나타났는지 추가. 대화 UI가 알린다
+        public bool BoxRaised { get; set; } = true;
+
         /// <summary>대화 칸의 지금 글</summary>
         public string Text => S.Message;
 
@@ -40,6 +45,9 @@ namespace EyeMaze
 
         /// <summary>지금 글이 이동을 막지 않는 한마디인지</summary>
         public bool IsFreeMoveBark => S.Message == _freeMoveBark;
+
+        /// <summary>지금 대화 칸 글이 조사 글 차례에서 띄운 줄로 시작하는지. 뒤에 붙은 안내 줄은 보지 않는다</summary>
+        public bool IsInvestigationLine => !string.IsNullOrEmpty(_investigationLine) && !string.IsNullOrEmpty(S.Message) && S.Message.StartsWith(_investigationLine);
 
         /// <summary>파편 글이 떠 있어 다 닫히면 깜빡임 시간을 처음부터 세야 하는지</summary>
         public bool FragmentTextShowing { get; set; }
@@ -103,6 +111,8 @@ namespace EyeMaze
                 BarkTime.Stop();
                 return;
             }
+            // 글이 찍히는 동안은 머무는 시간을 줄이지 않는다.
+            if (!BoxRaised || Typewriter.AnyTyping) return;
             if (!BarkTime.Tick(S.Message, dt)) return;
             S.Message = "";
             ShowNextLine();
@@ -131,8 +141,8 @@ namespace EyeMaze
         public void QueueInvestigation(string text)
         {
             if (string.IsNullOrEmpty(text)) return;
-            // 대화 칸에 두 줄 안으로 들어가도록 문장 끝과 줄바꿈마다 나눈다.
-            foreach (string line in Regex.Split(text.Replace("\\n", "\n").Trim(), @"(?<=[.!?…])\s+|\n+"))
+            // 대화 칸에 두 줄 안으로 들어가도록 문장 끝과 줄바꿈마다 나눈다. 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 나눈다.
+            foreach (string line in Regex.Split(text.Replace("\\n", "\n").Trim(), @"(?<=[.!?…][""”]?)\s+|\n+"))
                 if (line.Trim().Length > 0) _lineQueue.Enqueue(line.Trim());
             // 파편 글이 다 닫히면 깜빡임 시간을 처음부터 세도록 표시함
             FragmentTextShowing = _lineQueue.Count > 0;
@@ -147,20 +157,23 @@ namespace EyeMaze
 
         /// <summary>
         /// 차례를 기다리는 조사 글이 있으면 다음 글을 서술 한마디로 띄운다.
-        /// 조사 글 차례를 사용하며, 차례와 대화 칸 글, 대화 기록을 바꾼다.
+        /// 조사 글 차례를 사용하며, 차례, _investigationLine, 대화 칸 글, 대화 기록을 바꾼다.
         /// </summary>
         public void ShowNextLine()
         {
-            if (_lineQueue.Count > 0) ShowBark(_lineQueue.Dequeue(), "");
+            if (_lineQueue.Count == 0) return;
+            _investigationLine = _lineQueue.Dequeue();
+            ShowBark(_investigationLine, "");
         }
 
         /// <summary>
         /// 남은 조사 글과 한마디 시계를 지운다. 엔딩을 시작할 때 쓴다.
-        /// 입력값은 없으며, 조사 글 차례와 한마디 시계를 바꾼다.
+        /// 입력값은 없으며, 조사 글 차례, _investigationLine, 한마디 시계를 바꾼다.
         /// </summary>
         public void ClearLines()
         {
             _lineQueue.Clear();
+            _investigationLine = null;
             BarkTime.Stop();
         }
 

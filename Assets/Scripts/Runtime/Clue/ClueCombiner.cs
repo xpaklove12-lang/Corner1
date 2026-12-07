@@ -3,12 +3,15 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+using TMPro;
+
 namespace EyeMaze
 {
     /// <summary>
     /// 구슬 조합 화면. 처음 고른 구슬을 화면 가운데에 크게 띄우고, 문 화면에서 다른 구슬을 고르면 두 구슬이 서로 마주 보며 가운데를 돈다.
     /// 추리 대화는 디렉터가 대화 칸으로 진행하고, 맞으면 두 구슬이 합쳐지고 틀리거나 이어지지 않으면 갈라진다.
     /// 열린 동안 게임 시간을 멈추고, 움직임은 실제 시간으로 진행한다.
+    /// 합쳐진 구슬이 빨간 문을 여는 구슬이면 그 아래 결론 문장을 큰 글씨로 한 글자씩 새긴 뒤 닫는다.
     /// </summary>
     public class ClueCombiner : MonoBehaviour
     {
@@ -66,6 +69,16 @@ namespace EyeMaze
         [SerializeField] private float _splitSeconds = 0.55f;
         [Tooltip("이어지지 않는 두 단서를 골랐을 때 갈라지기 전까지 도는 시간(초)")]
         [SerializeField] private float _noMatchSeconds = 1f;
+
+        [Header("결론 문장")]
+        [Tooltip("빨간 문을 여는 구슬이 합쳐졌을 때 그 아래 새길 결론 문장. 비우면 새기지 않고 바로 닫는다")]
+        [SerializeField] private TMP_Text _conclusionLabel;
+        [Tooltip("결론 문장을 한 글자 새기는 시간(초)")]
+        [SerializeField] private float _secondsPerChar = 0.06f;
+        [Tooltip("다 새긴 결론 문장이 머무는 시간(초)")]
+        [SerializeField] private float _conclusionHoldSeconds = 1.6f;
+        [Tooltip("결론 문장이 흐려지며 사라지는 시간(초)")]
+        [SerializeField] private float _conclusionFadeSeconds = 0.4f;
 
         private Phase _phase;
         private string _first;
@@ -144,6 +157,7 @@ namespace EyeMaze
             _director.Combine.CombineFinished += OnCombineFinished;
             _prompt.SetActive(true);
             _keyB.gameObject.SetActive(false);
+            if (_conclusionLabel != null) _conclusionLabel.gameObject.SetActive(false);
             SetupKey(_keyA, flag, from);
             _phase = Phase.Select;
             StartCoroutine(Fly(_keyA, CenterWorld(Vector2.up * _selectLift), 0f));
@@ -319,7 +333,66 @@ namespace EyeMaze
             }
             _keyA.color = madeColor;
             rt.localScale = Vector3.one;
+            // 빨간 문을 여는 구슬이면 닫기 전에 결론 문장을 새김
+            if (_conclusionLabel != null && _director.Gates.OpensAbyssGate(made))
+                yield return StampConclusion(_director.Inventory.MadeText(made) ?? "");
             End();
+        }
+
+        /// <summary>
+        /// 합쳐진 구슬 아래 결론 문장을 한 글자씩 새기고, 잠깐 머문 뒤 흐려지게 한다. 새기는 중 Space를 누르면 다 새기고, 머무는 중 누르면 바로 흐려진다.
+        /// text(결론 문장)와 글자 시간, 머무는 시간, 흐려지는 시간을 사용하며, 결론 문장 칸의 글, 색, 표시를 바꾼다.
+        /// </summary>
+        private IEnumerator StampConclusion(string text)
+        {
+            Color baseColor = _conclusionLabel.color;
+            baseColor.a = 1f;
+            _conclusionLabel.color = baseColor;
+            _conclusionLabel.gameObject.SetActive(true);
+            float typeSeconds = text.Length * _secondsPerChar;
+            float t = 0f;
+            // 한 글자씩 새기고, Space를 누르면 남은 글자를 한 번에 새김
+            while (t < typeSeconds)
+            {
+                yield return null;
+                t += FrameTime();
+                if (SpacePressed()) t = typeSeconds;
+                int shown = _secondsPerChar > 0f ? Mathf.Min(text.Length, Mathf.FloorToInt(t / _secondsPerChar)) : text.Length;
+                SetConclusionText(text, shown);
+            }
+            SetConclusionText(text, text.Length);
+            for (t = 0f; t < _conclusionHoldSeconds; t += FrameTime())
+            {
+                yield return null;
+                if (SpacePressed()) break;
+            }
+            for (t = 0f; t < _conclusionFadeSeconds; t += FrameTime())
+            {
+                Color c = baseColor;
+                c.a = 1f - t / _conclusionFadeSeconds;
+                _conclusionLabel.color = c;
+                yield return null;
+            }
+            _conclusionLabel.gameObject.SetActive(false);
+        }
+
+        /// <summary>
+        /// 결론 문장을 앞에서부터 shown 글자만 보이게 한다. 나머지 글자는 투명하게 남겨 줄 배치가 흔들리지 않게 한다.
+        /// text와 shown을 사용하며, 결론 문장 칸의 글을 바꾼다.
+        /// </summary>
+        private void SetConclusionText(string text, int shown)
+        {
+            string s = shown >= text.Length ? text : text.Substring(0, shown) + "<color=#00000000>" + text.Substring(shown) + "</color>";
+            if (_conclusionLabel.text != s) _conclusionLabel.text = s;
+        }
+
+        /// <summary>
+        /// 이번 프레임에 Space를 눌렀는지 본다. 대화 기록 창이 열려 있으면 누르지 않은 것으로 본다.
+        /// Keyboard.current와 대화 기록 창 상태를 사용하며, 눌렀으면 true를 반환한다.
+        /// </summary>
+        private static bool SpacePressed()
+        {
+            return !ModalInput.IsOpen(Modal.DialogueLog) && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
         }
 
         /// <summary>

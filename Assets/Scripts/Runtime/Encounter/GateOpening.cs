@@ -98,6 +98,22 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 구슬이 빨간 문(동공 입구)을 여는 구슬인지 판단한다. 마지막 고리의 문 중 gate 계기 장면에서 문 플래그를 켜는 선택지의 need에 이 구슬이 있으면 그렇다.
+        /// key(구슬 플래그), 지금 미로의 문, 대화 장면을 사용하며, 빨간 문을 여는 구슬이면 true를 반환한다.
+        /// </summary>
+        public bool OpensAbyssGate(string key)
+        {
+            if (Maze == null || string.IsNullOrEmpty(key)) return false;
+            foreach (MazeGate g in Maze.GetComponentsInChildren<MazeGate>(true))
+            {
+                if (g.Ring != Maze.Rings - 1) continue;
+                DialogueScript.Choice choice = GateChoice(g.RequiredFlag, out _);
+                if (choice != null && Array.IndexOf(choice.Need, key) >= 0) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// 지금 미로에서 고리와 문 플래그가 같은 문을 찾는다. 깜빡임으로 문 오브젝트가 다시 만들어져도 같은 자리의 문을 찾는 데 쓴다.
         /// flag(문 플래그)와 ring(문이 있는 고리)을 사용하며, 찾은 문 또는 null을 반환한다.
         /// </summary>

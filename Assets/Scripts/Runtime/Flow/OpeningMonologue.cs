@@ -67,6 +67,7 @@ namespace EyeMaze
         [NonSerialized] private int _index;
         [NonSerialized] private float _gap;
         [NonSerialized] private float _blinkT;
+        private readonly OpeningChoices _choices = new OpeningChoices();
 
         public static bool IsPlaying => _current != null && _current._playing;
 
@@ -74,7 +75,7 @@ namespace EyeMaze
         public static bool IsFinishing => IsPlaying && _current._finishing;
 
         /// <summary>줄 사이 공백이나 암전 해제 중이 아니라 넘기기 입력을 받을 수 있는 상태인지.</summary>
-        public bool CanAdvance => _playing && !_finishing && _gap <= 0f;
+        public bool CanAdvance => _playing && !_finishing && _gap <= 0f && !_choices.IsOpen;
 
         void OnValidate() => EyeHooks.Repaint();
 
@@ -100,6 +101,12 @@ namespace EyeMaze
                 return;
             }
             if (!_playing) return;
+            if (_choices.IsOpen)
+            {
+                if (_nextMark != null) _nextMark.enabled = false;
+                if (_choices.Poll(_text)) Advance();
+                return;
+            }
 
             // 빨리감기 배속이 줄 간격과 암전 해제에도 적용되도록 timeScale을 따른다.
             float dt = Time.deltaTime;
@@ -148,9 +155,14 @@ namespace EyeMaze
         /// </summary>
         public void Advance()
         {
-            if (!_playing || _finishing || _gap > 0f) return;
+            if (!CanAdvance) return;
             Typewriter tw = _text != null ? _text.GetComponent<Typewriter>() : null;
             if (tw != null && tw.IsTyping) { tw.Complete(); return; }
+            if (_choices.Open(_index, _text, _lines[_index]))
+            {
+                if (_nextMark != null) _nextMark.enabled = false;
+                return;
+            }
 
             _index++;
             if (_index >= _lines.Count)
@@ -193,6 +205,7 @@ namespace EyeMaze
             _playing = true;
             _finishing = false;
             _index = 0;
+            _choices.Reset();
             SetGroup(1f, true);
             // 독백이 나오는 동안 수면실 기계음을 깐다.
             GameSound.StartLoop(SoundLoop.CryoBed);
@@ -228,8 +241,7 @@ namespace EyeMaze
         private void UseDialogueLines()
         {
             if (_dialogueCsv == null) return;
-            string wake = EndingScript.Get(_dialogueCsv).Text(EndingScript.Wake);
-            _lines = string.IsNullOrEmpty(wake) ? new List<string>() : new List<string>(wake.Split('\n'));
+            _lines = _choices.Read(_dialogueCsv);
         }
 
         /// <summary>
@@ -239,7 +251,7 @@ namespace EyeMaze
         private void ShowLine()
         {
             // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
-            Typewriter.SetText(_text, _lines[_index]);
+            Typewriter.SetText(_text, _choices.Resolve(_lines[_index]));
             // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가
             GameSound.NoteMonologueLine(_index);
         }

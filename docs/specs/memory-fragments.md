@@ -1,6 +1,6 @@
 # 기억 파편
 
-접두어 `MEM` · 다음 번호 `MEM-30`
+접두어 `MEM` · 다음 번호 `MEM-31`
 
 미로 속 파편이 잘 보이고 주운 순간을 바로 알게 한다. 파편에 닿으면 바로 읽고, 그 기억에 이어진 파편이 나타나며 본 자리에 표시가 남는다. 본 단서는 문 화면의 파편 보기에서 다시 볼 수 있다.
 
@@ -23,7 +23,7 @@ flowchart TD
 
 ### 파편 줍기 알림 (MEM-02)
 
-파편을 주우면 그 자리에서 고리가 퍼지고, 걷기 화면의 모은 기억 구슬이 늘어 잠깐 밝아진다.
+파편을 주우면 그 자리에서 고리가 퍼지고, 읽기를 마치면 빛가루가 걷기 화면의 모은 기억 칸으로 흘러가 구슬이 생긴다(DLG-68).
 
 ### 파편 읽기 (MEM-03)
 
@@ -31,6 +31,8 @@ flowchart TD
 
 - 읽는 동안 이동과 깜빡임이 멈추고 R과 Q도 받지 않는다.
 - 회상이 없는 파편은 제목과 글만 보여 준다.
+- 파편 글은 문장마다 대화 칸에 서술로 나온다. 큰따옴표로 시작하는 문장도 이름 칸을 띄우지 않는다.
+- 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 줄을 나눈다. 따옴표로 감싼 대사는 한 줄씩 따로 나온다.
 
 ### 주운 뒤 결과 (MEM-06)
 
@@ -62,6 +64,12 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 - 그녀가 주인공이 빤히 보는 것을 이상하게 여기다가 농담을 거두고, 반란 때 폭발로 사람들이 죽었다는 것을 알면서 기록을 바로잡지 않고 침묵한 일을 고백한다.
 - 고백 뒤 깨어나는 날, 관리자끼리의 규칙, 짐작 가는 사람을 묻고, 그녀가 책상의 호출 단말을 고쳐 준 뒤 "자, 이제 보일 거예요."로 상담이 끝난다.
 - 주인공은 기억에서 본 것을 먼저 꺼내지 않는다. 고백과 그 뒤 장면에는 빠져나가는 선택지가 없다(DLG-33).
+
+### 먹은 자리 흔적 없음 (MEM-30)
+
+눈 미로에서는 단서를 먹은 자리에 마름모나 사물 그림이 남지 않는다.
+
+- 디렉터의 기억의 자리 표시 색을 투명하게 둔다. 심장 박동 미로의 흔적은 남는다.
 
 ## 레거시
 
@@ -143,11 +151,12 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 |---|---|
 | MEM-01 | `MemoryFragment`, `FragmentFeedback.UpdateGlows` |
 | MEM-02 | `FragmentFeedback.PlayRing`, `MazeHud` |
-| MEM-03 | `FragmentPickup.CheckFragment` |
+| MEM-03 | `FragmentPickup.CheckFragment`, `EncounterMessages.IsInvestigationLine` |
 | MEM-06 | `FragmentPickup.ApplyPickup`, `FragmentPickup.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
 | MEM-24 | `Dialogue/Facility_End.csv`, `ClientCase` |
 | MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
 | MEM-29 | `ImageOutline` |
+| MEM-30 | `MemoryFragment.MarkSeen`, `EyeMazeDirector` |
 
 ### 메모
 

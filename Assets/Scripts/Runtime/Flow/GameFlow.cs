@@ -211,7 +211,8 @@ namespace EyeMaze
             // 대화 기록 창이 열려 있으면 키 입력을 처리하지 않는다.
             // 파편 요약 패널이나 상황 창이 열려 있어도 키 입력을 처리하지 않는다.
             // 호출 홀로그램이 열려 있으면 칸을 클릭해서만 고른다. 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
-            bool blocked = ModalInput.Blocks(Modal.Encounter | Modal.Call);
+            // 대화 칸을 내린 동안에는 글 넘기기와 상호작용을 받지 않음
+            bool blocked = ModalInput.Blocks(Modal.Encounter | Modal.Call) || DialogueHide.IsHidden;
             Keyboard kb = blocked ? null : Keyboard.current;
             Gamepad pad = blocked ? null : Gamepad.current;
             // 선택지를 고른 그 누름은 대답 첫 줄을 넘기거나 다 보여 주는 데 쓰지 않는다.
@@ -222,7 +223,8 @@ namespace EyeMaze
                 bool endingLines = !justChose && _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse);
                 bool readingLines = _state == State.Encounter && _director != null && _director.Judge.IsReading;
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
-                bool enter = kb.enterKey.wasPressedThisFrame && !justChose;
+                // 상담실 대화 칸이 떠 있으면 Enter는 내리기에만 씀
+                bool enter = kb.enterKey.wasPressedThisFrame && !justChose && !DialogueHide.OwnsEnter;
                 interact = enter || spaceAdvance;
                 leave = kb.qKey.wasPressedThisFrame;
                 bool skip = kb.xKey.wasPressedThisFrame || enter || spaceAdvance
@@ -237,6 +239,14 @@ namespace EyeMaze
                 if (pad.buttonEast.wasPressedThisFrame) leave = true;
                 // 글이 찍히는 중의 패드 A는 키보드처럼 글을 다 보여 주는 데만 쓴다.
                 if (pad.buttonSouth.wasPressedThisFrame && !justChose && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
+            }
+            // 마우스 클릭은 찍히는 글을 다 보여 주고, 다 찍힌 글 상자, 엔딩 줄, 대답 줄은 넘김
+            if (!blocked && AdvanceClick.PressedThisFrame())
+            {
+                if (Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
+                else if (_state == State.Field && _conversation.Showing) interact = true;
+                else if (_state == State.Encounter && _director != null && !justChose
+                         && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse)) interact = true;
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 
@@ -346,6 +356,17 @@ namespace EyeMaze
             }
 
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+        }
+
+        // 모니터 확대가 계산 전에 책상 카메라 자리를 잡는 입구 추가
+        /// <summary>
+        /// 책상 화면 카메라를 지금 바로 템플릿 자리에 놓는다. 이번 프레임의 필드 따라가기로 밀린 자리를 되돌릴 때 쓴다.
+        /// _deskView의 카메라 템플릿과 시선 이동 거리를 사용하며, 카메라 자리와 설정을 바꾼다.
+        /// </summary>
+        public void SnapDeskCamera()
+        {
+            if (_deskView == null) return;
+            FlowCam.SetDeskView(_deskView.ViewCamera, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
         }
 
         void LateUpdate()
