@@ -319,6 +319,7 @@ GameObject:
   - component: {fileID: 519260886724286598}
   - component: {fileID: 8476999715552438110}
   - component: {fileID: 2867282731759582884}
+  - component: {fileID: 9138254789129335840}
   m_Layer: 0
   m_Name: DialogueBox
   m_TagString: Untagged
@@ -400,9 +401,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RisingPanel
   _panel: {fileID: 5821996112371272477}
   _backdrop: {fileID: 0}
+  _panelGroup: {fileID: 9138254789129335840}
   _backdropAlpha: 0
   _riseSeconds: 0.2
   _hiddenMargin: 20
+--- !u!225 &9138254789129335840
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5723845010904689690}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6349164425684287004
 GameObject:
   m_ObjectHideFlags: 0

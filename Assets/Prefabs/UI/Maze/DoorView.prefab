@@ -509,7 +509,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: 180}
+  m_AnchoredPosition: {x: 0, y: 34.200012}
   m_SizeDelta: {x: 620, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1742425568180639519
@@ -2307,7 +2307,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.6
+      value: 0.735
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2370,20 +2370,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2313709994260166832, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: -0.2895999
+      objectReference: {fileID: 0}
+    - target: {fileID: 2313709994260166832, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 3121418946821565238, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3287259784320281877, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
-      propertyPath: m_Color.a
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4312891409260238307, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4610652716283769299, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2424,14 +2416,6 @@ PrefabInstance:
     - target: {fileID: 6368848805745144314, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_FontData.m_FontSize
       value: 46
-      objectReference: {fileID: 0}
-    - target: {fileID: 8118865908684397437, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8259491287314681977, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8738003421773893920, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: _approachDistance

@@ -27,11 +27,11 @@ namespace EyeMaze
 
         [Header("글")]
         [SerializeField, FormerlySerializedAs("message")] private Text _message;
-        [Tooltip("대화(반응) 앞에 붙는 표시")]
+        [Tooltip("주인공의 서술, 생각, 행동 줄 앞에 붙는 표시. 다른 인물의 말 줄에는 붙지 않는다")]
         [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "* ";
 
         [Header("말과 독백 구분")]
-        [Tooltip("켜면 책상 시작 대화에서 손님의 말 줄에 이름 칸을 띄우고 따옴표를 떼며, 독백 줄은 독백 색 기울임으로 보인다. 줄 앞 표시는 붙이지 않는다")]
+        [Tooltip("켜면 책상 화면과 미로의 다른 인물 말 줄에 이름 칸을 띄우고 따옴표와 줄 앞 표시를 떼며, 책상 화면의 주인공 줄은 독백 색 기울임으로 보인다")]
         [SerializeField] private bool _markSpeech;
         [Tooltip("손님이 말하는 줄에서만 켜는 이름 칸. Play 중에만 켜고 끈다")]
         [SerializeField] private GameObject _nameBox;
@@ -44,6 +44,8 @@ namespace EyeMaze
         [Header("판 자리")]
         [Tooltip("상대의 말이면 판을 머리 옆으로, 서술과 행동이면 아래로, 미로 화면이면 얼굴 칸 오른쪽으로 옮기는 컴포넌트")]
         [SerializeField] private DialoguePlatePlacement _platePlacement;
+        [Tooltip("켜면 미로 화면의 대화 판은 아래에서 올라오지 않고 제자리에서 나타나고 사라진다. 책상 화면의 판은 그대로 올라온다")]
+        [SerializeField] private bool _mazePlateInPlace = true;
 
         [Header("선택지")]
         [SerializeField, FormerlySerializedAs("optionButtons")] private Button[] _optionButtons = new Button[3];
@@ -58,10 +60,16 @@ namespace EyeMaze
         [SerializeField] private Text _returnLabel;
         [Tooltip("선택지 버튼만 따로 담는 창. 지정하면 고를 선택지가 있을 때만 켠다. 비우면 대화 칸 안의 선택지를 그대로 쓴다")]
         [SerializeField] private GameObject _choiceWindow;
+        [Tooltip("선택지 창의 CanvasGroup. 판이 다 올라오기 전에는 선택지를 투명하게 하고 누를 수 없게 한다")]
+        [SerializeField] private CanvasGroup _choiceGroup;
         [Tooltip("선택지 글 앞에 번호(1. 2. ...)를 붙일지. 꺼도 숫자키로 고르는 것은 그대로 된다")]
         [SerializeField] private bool _showChoiceNumbers = true;
         [Tooltip("Play 중 위아래로 고른 선택지의 글자색. 고르지 않은 선택지는 씬에 저장된 라벨 색을 쓴다")]
         [SerializeField] private Color _selectedLabelColor = new Color(1f, 0.82f, 0.3f, 1f);
+        [Tooltip("판 안 선택지가 판 글이 다 찍힌 뒤 위에서부터 한 줄씩 나타나는 간격(초). 줄마다 CanvasGroup이 있어야 한다")]
+        [SerializeField] private float _inPlateChoiceInterval = 0.08f;
+        [Tooltip("판 안 선택지 한 줄이 투명에서 다 보이기까지 걸리는 시간(초)")]
+        [SerializeField] private float _inPlateChoiceFadeSeconds = 0.12f;
         // 위아래로 고를 수 있는 지금 보이는 버튼과 그 라벨, 그 목록이 바뀌었는지 알기 위한 장면 표시, 라벨의 원래 색
         [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
         [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
@@ -72,6 +80,10 @@ namespace EyeMaze
         // 지난 프레임에 고른 선택지 버튼과 선택지 창을 보였는지. 바뀔 때만 소리를 내려고 기억한다.
         [NonSerialized] private Button _cursorSelected;
         [NonSerialized] private bool _choiceWindowShown;
+        // 판 안 선택지가 나타나기 시작한 실제 시간(없으면 -1), 판 글을 찍는 컴포넌트, 위에서부터 줄 세우기에 쓰는 보이는 줄 목록
+        [NonSerialized] private float _choiceRevealStart = -1f;
+        [NonSerialized] private Typewriter _messageTyper;
+        [NonSerialized] private readonly List<Button> _revealRows = new List<Button>();
         // 대화 칸 글과 상황 창 글이 바뀔 때 앞 줄 소리를 끊으려고 지난 프레임의 글 추가
         [NonSerialized] private string _shownLineKey;
 
@@ -81,6 +93,7 @@ namespace EyeMaze
 
         void Awake()
         {
+            _messageTyper = _message.GetComponent<Typewriter>();
             // 줄 버튼 클릭은 Play를 시작할 때 한 번만 연결한다.
             if (!Application.isPlaying) return;
             // 선택지 버튼은 프리팹이 씬의 디렉터를 몰라도 되도록 여기서 디렉터에 연결한다.
@@ -145,9 +158,6 @@ namespace EyeMaze
             LayoutButtons(choices.Count);
             bool showReturn = d.Dialogue.CanReturnToStart || d.Judge.CanResumeMaze;
             bool anyChoice = choices.Count > 0 || showReturn;
-            // 선택지 창이 열리거나 닫히는 순간 창 소리를 낸다. 씬에 켜 둔 채 저장된 창을 처음 끌 때는 내지 않는다.
-            if (_choiceWindow != null && anyChoice != _choiceWindowShown) GameSound.Play(anyChoice ? SoundCue.PanelOpen : SoundCue.PanelClose);
-            _choiceWindowShown = anyChoice;
             if (_choiceWindow != null && _choiceWindow.activeSelf != anyChoice) _choiceWindow.SetActive(anyChoice);
             for (int i = 0; i < _optionButtons.Length; i++)
             {
@@ -181,14 +191,32 @@ namespace EyeMaze
             // 미로 안 대화에서 대화 칸 글이 비어 있으면 장면 글을 선택지 위에 보임
             // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 함
             if (mazeTalk && string.IsNullOrEmpty(raw) && !d.Dialogue.IsReadingResponse && !d.Inquiry.Conclusion.Active && node != null) raw = node.Situation;
-            bool marking = _markSpeech && d.SituationInDialogue && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            string message = marking
-                ? MarkSpeech(d.Client.Personalize(raw), d.Judge.ShowingThought)
-                : Prefixed(d.Client.Personalize(raw), _messagePrefix);
-            // 글을 찍기 전에 판을 줄의 종류에 맞는 자리로 옮김
-            _platePlacement.Place(d.SituationInDialogue, marking && message.Length > 0 && !d.Judge.ShowingThought, anyChoice);
-            _dialoguePanel.SetShown(message.Length > 0 || choices.Count > 0 || showReturn);
+            // 따옴표로 시작하는 줄은 다른 인물의 말이고, 나머지는 주인공의 서술, 생각, 행동 줄이다.
+            bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw);
+            bool speech = _markSpeech && spoken;
+            // 줄 앞 표시는 주인공 줄에만 붙이고, 주인공 줄은 책상 화면과 미로 모두 독백 색으로 보이며 책상 화면에서만 기울임
+            string text = d.Client.Personalize(raw);
+            if (!speech) text = Prefixed(text, _messagePrefix);
+            string message = speech ? MarkSpeech(text, false, false) : _markSpeech ? MarkSpeech(text, true, deskTalk) : text;
+            bool panelShown = message.Length > 0 || choices.Count > 0 || showReturn;
+            // 글을 찍기 전에 판을 줄의 종류에 맞는 자리로 옮기고, 판이 내려갈 때는 자리를 두어 그 자리에서 내려가게 함
+            // 미로에서 선택지를 판 안에 넣을 때 판 높이를 글에 맞추도록 보일 글도 넘김
+            if (panelShown) _platePlacement.Place(d.SituationInDialogue, speech, anyChoice, message);
+            // 미로 화면의 판은 제자리에 나타나, 판 안 선택지를 볼 때 시선이 위에서 아래로만 움직이게 한다.
+            // 잠긴 문 글처럼 글만 먼저 뜨고 다음 프레임에 선택지가 붙는 판도 같은 방식으로 나타나도록 선택지 유무로 가르지 않는다.
+            bool inPlateChoices = anyChoice && _platePlacement.ChoicesInPlate;
+            _dialoguePanel.SetShown(panelShown, d.SituationInDialogue || !_mazePlateInPlace);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
+            // 선택지도 판이 다 올라온 뒤에 보이고 누를 수 있으며, 보이거나 숨는 순간 창 소리를 낸다. 씬에 켜 둔 채 저장된 창을 처음 끌 때는 내지 않는다.
+            // 판 안 선택지는 판 글이 다 찍힌 뒤에 보인다.
+            bool choicesVisible = anyChoice && _dialoguePanel.IsRaised && !(inPlateChoices && _messageTyper.IsTyping);
+            if (_choiceWindow != null && choicesVisible != _choiceWindowShown) GameSound.Play(choicesVisible ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            _choiceWindowShown = choicesVisible;
+            if (Application.isPlaying)
+            {
+                ShowChoiceGroup(choicesVisible);
+                RevealChoiceRows(choicesVisible && inPlateChoices);
+            }
             // 대화 칸 글이나 상황 창 글이 바뀌면 앞 줄에서 낸 소리를 끊도록 알림 추가
             string lineKey = raw + "\n\u0001" + (ModalInput.IsOpen(Modal.Situation) ? sit : "");
             if (Application.isPlaying && lineKey != _shownLineKey)
@@ -197,8 +225,46 @@ namespace EyeMaze
                 GameSound.NoteDialogueTextChanged();
             }
             if (_markSpeech && Application.isPlaying)
-                UpdateNameBox(marking && _dialoguePanel.IsRaised && message.Length > 0 && !d.Judge.ShowingThought, d.Client.SpeakerName);
+                UpdateNameBox(speech && _dialoguePanel.IsRaised, d.Client.SpeakerName);
             UpdateChoiceCursor(d, node, choices.Count, showReturn);
+        }
+
+        /// <summary>
+        /// 선택지 창을 켜 둔 채 보이거나 숨기고, 숨은 동안 클릭을 막는다. 창을 끄지 않으므로 판 안 선택지 높이는 계속 잴 수 있다.
+        /// visible을 사용하며, _choiceGroup의 투명도, 상호작용, 레이캐스트 막기를 바꾼다.
+        /// </summary>
+        private void ShowChoiceGroup(bool visible)
+        {
+            float alpha = visible ? 1f : 0f;
+            if (_choiceGroup.alpha != alpha) _choiceGroup.alpha = alpha;
+            if (_choiceGroup.interactable != visible) _choiceGroup.interactable = visible;
+            if (_choiceGroup.blocksRaycasts != visible) _choiceGroup.blocksRaycasts = visible;
+        }
+
+        /// <summary>
+        /// 판 안 선택지를 판 글 다음 차례부터 위에서 한 줄씩 나타나게 한다. staggered가 아니면 모든 줄을 다 보인 상태로 둔다.
+        /// staggered, 보이는 선택지 버튼과 공통 선택지 버튼의 줄 순서, 나타나는 간격과 시간을 사용하며, _choiceRevealStart와 줄마다 CanvasGroup의 투명도, 레이캐스트 막기를 바꾼다.
+        /// </summary>
+        private void RevealChoiceRows(bool staggered)
+        {
+            if (!staggered) _choiceRevealStart = -1f;
+            else if (_choiceRevealStart < 0f) _choiceRevealStart = Time.unscaledTime;
+            float elapsed = staggered ? Time.unscaledTime - _choiceRevealStart : float.MaxValue;
+            _revealRows.Clear();
+            foreach (Button b in _optionButtons)
+                if (b.gameObject.activeSelf) _revealRows.Add(b);
+            if (_returnButton.gameObject.activeSelf) _revealRows.Add(_returnButton);
+            // 세로 묶음은 형제 순서대로 위에서 아래로 놓이므로 그 순서로 차례를 매긴다.
+            _revealRows.Sort((a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
+            for (int i = 0; i < _revealRows.Count; i++)
+            {
+                CanvasGroup row = _revealRows[i].GetComponent<CanvasGroup>();
+                // 판 글이 첫 차례라 첫 선택지도 한 간격 뒤에 나타나기 시작한다.
+                float alpha = Mathf.Clamp01((elapsed - (i + 1) * _inPlateChoiceInterval) / Mathf.Max(0.01f, _inPlateChoiceFadeSeconds));
+                if (row.alpha != alpha) row.alpha = alpha;
+                bool shown = alpha > 0f;
+                if (row.blocksRaycasts != shown) row.blocksRaycasts = shown;
+            }
         }
 
         /// <summary>
@@ -232,8 +298,8 @@ namespace EyeMaze
             GameObject selected = es.currentSelectedGameObject;
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
             // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
-            // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막도록 조건 추가
-            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter))
+            // 상담 기록 홀로그램 큰 창이 열려 있을 때와 판이 다 올라오지 않아 선택지가 숨어 있을 때도 막는다.
+            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter) || !_choiceWindowShown)
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
@@ -457,29 +523,46 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화 칸 글을 말과 독백에 맞는 모양으로 바꾼다. 말이면 각 줄의 큰따옴표를 떼고, 독백이면 _thoughtColor 기울임으로 감싼다.
-        /// text와 thought(독백인지)를 사용하며, 바꾼 글을 반환한다.
+        /// 대화 칸 글을 말과 독백에 맞는 모양으로 바꾼다. 말이면 각 줄의 큰따옴표를 떼고, 독백이면 _thoughtColor로 칠하며 italic이면 기울인다.
+        /// text, thought(독백인지), italic(독백을 기울일지)을 사용하며, 바꾼 글을 반환한다.
         /// </summary>
-        private string MarkSpeech(string text, bool thought)
+        private string MarkSpeech(string text, bool thought, bool italic)
         {
             if (string.IsNullOrEmpty(text)) return "";
-            if (thought) return $"<i><color=#{ColorUtility.ToHtmlStringRGBA(_thoughtColor)}>{text}</color></i>";
-            string[] lines = text.Split('\n');
-            for (int i = 0; i < lines.Length; i++) lines[i] = Unquoted(lines[i]);
-            return string.Join("\n", lines);
+            if (!thought) return Unquote(text);
+            string colored = $"<color=#{ColorUtility.ToHtmlStringRGBA(_thoughtColor)}>{text}</color>";
+            return italic ? $"<i>{colored}</i>" : colored;
         }
 
         /// <summary>
-        /// 큰따옴표로 감싼 줄에서 앞뒤 따옴표를 뗀다. 따옴표로 시작하지 않는 줄은 그대로 둔다.
-        /// line을 사용하며, 따옴표를 뗀 줄을 반환한다.
+        /// 여러 줄 글에서 상대의 말을 감싼 큰따옴표를 뗀다. 대화 칸, 대화 기록 창, 필드 글 상자가 상대의 말을 같은 모양으로 보이게 쓴다.
+        /// 따옴표 한 쌍이 여러 줄에 걸치면 연 줄의 여는 따옴표와 닫는 줄의 닫는 따옴표를 뗀다.
+        /// “로 연 말은 ”로만 닫혀, 그 안에 "로 감싼 인용은 그대로 남는다.
+        /// text를 사용하며, 따옴표를 뗀 글을 반환한다. 따옴표 밖의 줄은 그대로 둔다.
         /// </summary>
-        private static string Unquoted(string line)
+        public static string Unquote(string text)
         {
-            string s = line.Trim();
-            if (s.Length == 0 || (s[0] != '"' && s[0] != '“')) return line;
-            s = s.Substring(1);
-            if (s.Length > 0 && (s[s.Length - 1] == '"' || s[s.Length - 1] == '”')) s = s.Substring(0, s.Length - 1);
-            return s;
+            if (string.IsNullOrEmpty(text)) return "";
+            string[] lines = text.Split('\n');
+            char opener = '\0';
+            for (int i = 0; i < lines.Length; i++)
+            {
+                string s = lines[i].Trim();
+                if (opener == '\0' && s.Length > 0 && (s[0] == '"' || s[0] == '“'))
+                {
+                    opener = s[0];
+                    s = s.Substring(1);
+                }
+                if (opener == '\0') continue;
+                char last = s.Length > 0 ? s[s.Length - 1] : '\0';
+                if (last == '”' || (opener == '"' && last == '"'))
+                {
+                    s = s.Substring(0, s.Length - 1);
+                    opener = '\0';
+                }
+                lines[i] = s;
+            }
+            return string.Join("\n", lines);
         }
 
         /// <summary>

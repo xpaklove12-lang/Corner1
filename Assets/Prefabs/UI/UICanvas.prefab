@@ -617,6 +617,7 @@ MonoBehaviour:
   _returnButton: {fileID: 7079524094867613558}
   _returnLabel: {fileID: 2798028514000307405}
   _choiceWindow: {fileID: 5134452103051187760}
+  _choiceGroup: {fileID: 6344293916185933432}
   _showChoiceNumbers: 0
   _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
 --- !u!114 &235065091525892864
@@ -688,7 +689,7 @@ MonoBehaviour:
   _plate: {fileID: 653654438429516230}
   _deskBottomAnchorMin: {x: 0.12, y: 0.03}
   _deskBottomAnchorMax: {x: 0.88, y: 0.3}
-  _useHeadPlate: 1
+  _useHeadPlate: 0
   _headAnchorMin: {x: 0.03125, y: 0.6343}
   _headAnchorMax: {x: 0.40625, y: 0.8333}
   _mazeAnchorMin: {x: 0.1672, y: 0.03}
@@ -701,6 +702,15 @@ MonoBehaviour:
   _choiceAboveAnchorMax: {x: 0.88, y: 0.32}
   _choiceBottomAnchorMin: {x: 0.12, y: 0.03}
   _choiceBottomAnchorMax: {x: 0.88, y: 0.03}
+  _mazeChoicesInPlate: 1
+  _deskChoicesInPlate: 0
+  _plateText: {fileID: 3208620278441812322}
+  _choiceFrame: {fileID: 4062332413883094334}
+  _plateAdvanceMark: {fileID: 5334191797530761468}
+  _inPlateSideInset: 32
+  _inPlateBottomPad: 18
+  _inPlateTopPad: 20
+  _inPlateGap: 28
 --- !u!1 &6344027492190562436
 GameObject:
   m_ObjectHideFlags: 0
@@ -1779,6 +1789,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &4062332413883094334 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8164911890819459445, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
+  m_PrefabInstance: {fileID: 5273668796318923851}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5134452103051187760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!114 &4258029207388331924 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8230428191206417375, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
@@ -1809,6 +1830,11 @@ MonoBehaviour:
 --- !u!224 &6165810472127190990 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
+  m_PrefabInstance: {fileID: 5273668796318923851}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &6344293916185933432 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1235288533246773811, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
   m_PrefabInstance: {fileID: 5273668796318923851}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &7079524094867613558 stripped
@@ -1950,6 +1976,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+--- !u!1 &5334191797530761468 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1431870405000639015, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
+  m_PrefabInstance: {fileID: 6474449625329347291}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &6898965353897297297 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 461568171488063306, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
