@@ -158,6 +158,9 @@ namespace EyeMaze
         // 연타로 기록이 한꺼번에 지나가지 않게 누름 사이 최소 간격 칸 추가
         [Tooltip("앞에 받은 누름에서 이 시간(초) 안에 또 누르면 받지 않는다. 연타로 기록이 한꺼번에 지나가는 것을 조금 늦춘다 (0이면 끔)")]
         [SerializeField, Min(0f)] private float _minPressSeconds = 0.08f;
+        // 줄 끝과 저장 앞에서 다음 누름을 받기까지의 시간 추가
+        [Tooltip("줄 끝까지 쓴 뒤 이 시간이 지나야 다음 누름이 줄을 넘기거나 저장한다")]
+        [SerializeField, Min(0f)] private float _returnWaitSeconds = 0.5f;
         [Tooltip("줄 끝에서 눌러 다음 줄로 넘길 때 쓰는 자리가 미끄러지는 시간 (초, 0이면 바로 옮긴다)")]
         [SerializeField, Min(0f)] private float _lineSlideSeconds = 0.1f;
         [Tooltip("다 쓴 뒤 저장 누름에서 \"저장 중\"으로 머무는 시간 (초)")]
@@ -211,7 +214,7 @@ namespace EyeMaze
             _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _dimSeconds, _blackSeconds, _brightenSeconds,
                 _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
             // 누름 사이 최소 간격을 함께 넘기도록 추가
-            _typing = new HologramTyping(_charsPerPress, _minPressSeconds);
+            _typing = new HologramTyping(_charsPerPress, _minPressSeconds, _returnWaitSeconds);
             _profileView = new HologramProfileView(new HologramProfileLayout
             {
                 PersonPanel = _personPanel,
@@ -501,7 +504,8 @@ namespace EyeMaze
             // 저장하면 저장 점을 밝게 켰다가 원래 밝기로 돌린다.
             if (_saveDotTimer > 0f) _saveDot.color = Color.Lerp(_saveDot.color, _saveDotLit, _saveDotTimer / _saveDotSeconds);
             // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.
-            bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p);
+            // 누름을 받을 수 있게 된 뒤에 줄 넘김 표시를 보임
+            bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p) && _typing.ReturnReady;
             _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
         }
 
