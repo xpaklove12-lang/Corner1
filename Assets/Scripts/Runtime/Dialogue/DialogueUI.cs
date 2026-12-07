@@ -106,7 +106,7 @@ namespace EyeMaze
                 EndingDef e = d.Ending.CurrentEnding;
                 sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
             }
-            else if (d.Judge.InAbyss) sit = Strings.Get("ui.abyss");
+            else if (d.Judge.InAbyss && !d.Judge.HeartFighting) sit = Strings.Get("ui.abyss");
             else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
             {
                 MazeLayer layer = d.Explorer.CursorLayer;

@@ -44,6 +44,15 @@ namespace EyeMaze
         /// <summary>미로를 지나 동공 안(심연)에 들어와 있는지</summary>
         public bool InAbyss => S.Mode == Mode.Gaze && S.InAbyss;
 
+        /// <summary>심장부 대면 중인지. 이때는 미로로 돌아가는 공통 선택지와 심연 상황 창을 띄우지 않는다</summary>
+        public bool HeartFighting { get; private set; }
+
+        /// <summary>
+        /// 심장부 대면이 시작되거나 끝났음을 알린다.
+        /// on을 사용하며, HeartFighting을 바꾼다.
+        /// </summary>
+        public void SetHeartFighting(bool on) => HeartFighting = on;
+
         /// <summary>파편을 읽는 중이면 시선이 멈춘다.</summary>
         public bool IsReading => S.Mode == Mode.Gaze && S.Reading;
 
@@ -64,7 +73,7 @@ namespace EyeMaze
             || _ctx.Keys.Pending || _ctx.Combine.IsCombining || S.PanelBrowsing;
 
         /// <summary>미로 스테이지의 대화 중이라 다시 미로로 돌아가는 공통 선택지를 고를 수 있는지. 대답을 읽는 중이나 결론 구슬 연출 중에는 고를 수 없다.</summary>
-        public bool CanResumeMaze => S.MazeStage && S.Mode == Mode.Talk && !_ctx.Dialogue.IsReadingResponse && !_ctx.Inquiry.Conclusion.Active && !_ctx.Keys.FollowTalk;
+        public bool CanResumeMaze => !HeartFighting && S.MazeStage && S.Mode == Mode.Talk && !_ctx.Dialogue.IsReadingResponse && !_ctx.Inquiry.Conclusion.Active && !_ctx.Keys.FollowTalk;
 
         /// <summary>문 열림 연출이나 결론 구슬 연출 중이라 만남 화면의 입력을 받지 않아야 하는지</summary>
         public bool ScenePlaying => _ctx.Gates.RevealStarted || _ctx.Inquiry.Conclusion.Active;

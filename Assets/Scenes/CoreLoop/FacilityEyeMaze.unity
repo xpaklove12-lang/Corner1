@@ -11717,6 +11717,7 @@ Transform:
   - {fileID: 1839160167}
   - {fileID: 1265701163}
   - {fileID: 1802569234}
+  - {fileID: 1974693459}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1886191648 stripped
@@ -11934,6 +11935,122 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f1a855c8c7b63e4091be15cbc12863f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.OrbOutline
+--- !u!1 &1974693456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1974693459}
+  - component: {fileID: 1974693458}
+  - component: {fileID: 1974693457}
+  - component: {fileID: 1974693460}
+  m_Layer: 0
+  m_Name: "\uC2EC\uC7A5\uBD80 (Heart Core)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1974693457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974693456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 735499b1f3a0c0b4b8ab9acc367af2bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HeartCore
+  _director: {fileID: 534245099}
+  _waveFlag: fac_heart_near
+  _aimedFlag: fac_heart_press
+  _closingFlag: fac_heart_cover
+  _radius: 3.1
+  _startPosition: {x: 0, y: -1.9}
+  _attackSeconds: 11
+  _damagePerSecond: 1.5
+  _shakeSeconds: 0.25
+  _shakeDistance: 0.08
+  _movingSpeed: 0.3
+  _backColor: {r: 0.05, g: 0.02, b: 0.04, a: 0}
+  _rimColor: {r: 0.9, g: 0.9, b: 0.95, a: 0.9}
+  _hitColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  _backSortingOrder: 11
+--- !u!114 &1974693458
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974693456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6544ec27d6e9ff4f9a6cdc67cc6d1f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HeartAttacks
+  _warnSeconds: 0.7
+  _gazeRadius: 0.03
+  _color: {r: 0.95, g: 0.95, b: 1, a: 1}
+  _stillColor: {r: 0.25, g: 0.65, b: 1, a: 1}
+  _moveColor: {r: 1, g: 0.6, b: 0.15, a: 1}
+  _sortingOrder: 14
+  _outlineColor: {r: 0, g: 0, b: 0, a: 0.85}
+  _outlineWidth: 0.1
+  _warnDistance: 0.45
+  _warnLength: 0.4
+  _warnSortingOrder: 24
+  _blockSize: 0.36
+  _blockSpeed: 2.8
+  _blockSpacing: 0.55
+  _blockGap: 1.5
+  _ringWidth: 0.24
+  _ringSpeed: 1.4
+  _ringGapDeg: 70
+  _gentleSpeed: 0.7
+  _gentleGap: 1.5
+  _barWidth: 0.16
+  _barSpinDeg: 75
+  _barSeconds: 3.2
+  _beamWidth: 0.55
+  _beamWarnSeconds: 0.85
+  _beamSeconds: 0.4
+--- !u!4 &1974693459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974693456}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1849817149}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1974693460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1974693456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef9fb4854b00fa74e9907378c37e7259, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HeartWallBreak
+  _seconds: 1.2
+  _speed: 1.6
+  _gravity: 2.5
+  _spinDeg: 220
+  _piecesPerWall: 3
 --- !u!1 &2000605429
 GameObject:
   m_ObjectHideFlags: 0
@@ -12781,6 +12898,10 @@ PrefabInstance:
       propertyPath: _clueOrbit
       value: 
       objectReference: {fileID: 2945306922566256204}
+    - target: {fileID: 8912217607336665598, guid: f8db1551f4b27bd45aa1d81bc54cea08, type: 3}
+      propertyPath: _heartCore
+      value: 
+      objectReference: {fileID: 1974693457}
     - target: {fileID: 8912217607336665598, guid: f8db1551f4b27bd45aa1d81bc54cea08, type: 3}
       propertyPath: _activeCase
       value: 

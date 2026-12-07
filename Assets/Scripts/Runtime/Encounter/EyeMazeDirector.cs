@@ -110,6 +110,10 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("startRing")] private int _startRing;
         [SerializeField, FormerlySerializedAs("startSector")] private int _startSector = 4;
 
+        [Header("심장부")]
+        [Tooltip("가장 반짝이는 파편에 닿기 전에 거치는 심장부 대면. 비워 두면 바로 엔딩이다")]
+        [SerializeField] private HeartCore _heartCore;
+
         // 일을 나눠 맡은 클래스들. 처음 쓸 때 만든다.
         private EncounterContext _ctx;
         // 눈꺼풀 값을 전달할 눈 그림
@@ -264,14 +268,14 @@ namespace EyeMaze
                 _movement.GateBlocked -= Explorer.GateBlocked;
                 _movement.EnteredAbyss -= Ending.EnterAbyss;
                 _movement.EnteredPupil -= Explorer.DiveDeeper;
-                _movement.CoreTouched -= Ending.TouchCore;
+                _movement.CoreTouched -= OnCoreReached;
                 if (on)
                 {
                     _movement.Moved += Fragments.CheckFragment;
                     _movement.GateBlocked += Explorer.GateBlocked;
                     _movement.EnteredAbyss += Ending.EnterAbyss;
                     _movement.EnteredPupil += Explorer.DiveDeeper;
-                    _movement.CoreTouched += Ending.TouchCore;
+                    _movement.CoreTouched += OnCoreReached;
                 }
             }
             if (_blink != null) _blink.Bind(this);
@@ -287,15 +291,25 @@ namespace EyeMaze
                 _doorFx.DoorOpened -= Keys.ShowDoorOpenedBark;
                 _doorFx.DoorTalkReady -= Keys.StartDoorTalk;
                 _doorFx.ChangeStarted -= Keys.OnDoorChangeStart;
-                _doorFx.CoreTouched -= Ending.TouchCore;
+                _doorFx.CoreTouched -= OnCoreReached;
                 if (on)
                 {
                     _doorFx.DoorOpened += Keys.ShowDoorOpenedBark;
                     _doorFx.DoorTalkReady += Keys.StartDoorTalk;
                     _doorFx.ChangeStarted += Keys.OnDoorChangeStart;
-                    _doorFx.CoreTouched += Ending.TouchCore;
+                    _doorFx.CoreTouched += OnCoreReached;
                 }
             }
+        }
+
+        /// <summary>
+        /// 시선이 파편에 닿으면 심장부 대면이 남아 있을 때는 대면을 시작하고, 아니면 엔딩으로 간다.
+        /// 입력값은 없으며, 심장부 대면이나 엔딩 상태를 바꾼다.
+        /// </summary>
+        private void OnCoreReached()
+        {
+            if (_heartCore != null && _heartCore.TryBegin()) return;
+            Ending.TouchCore();
         }
 
         void Update()

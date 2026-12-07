@@ -48,6 +48,8 @@ namespace EyeMaze
         public void CheckFragment()
         {
             if (S.Mode != Mode.Gaze || Cursor == null) return;
+            // 심장부 대면 중에는 숨겨 둔 파편을 줍지 않는다.
+            if (_ctx.Judge.HeartFighting) return;
             Vector3 pos = Cursor.LocalPos;
             IrisMaze maze = _ctx.Maze;
             // 시선이 벗어난 칸의 새 파편은 다시 주울 수 있게 한다

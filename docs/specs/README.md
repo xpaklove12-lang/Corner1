@@ -21,6 +21,7 @@
 | `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |
 | `SND` | [`sound.md`](sound.md) | 깔리는 소리와 음악, 순간마다 나는 효과음, 화면 조작 소리, FMOD 프로젝트와 뱅크 |
 | `FRAME` | [`screen-frame.md`](screen-frame.md) | 창 크기와 비율이 바뀌어도 16:9 칸 안에만 그리는 게임 그림과 화면 UI, 검은 띠 |
+| `HEART` | [`heart-core.md`](heart-core.md) | 동공 안 심장부의 공격 피하기, 선택지와 대답, 선택에 따른 공격 |
 
 ## 여러 스펙에 걸치는 변경
 

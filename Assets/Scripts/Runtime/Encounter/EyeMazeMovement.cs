@@ -83,6 +83,9 @@ namespace EyeMaze
         public event Action EnteredPupil;
         /// <summary>동공 한가운데의 가장 반짝이는 파편에 닿았을 때</summary>
         public event Action CoreTouched;
+
+        /// <summary>0보다 크면 심연에서 시선이 움직이는 범위를 이 반지름으로 넓히고 파편 닿음을 보지 않는다</summary>
+        public float ArenaRadius { get; set; }
         private IrisMaze Maze => _context.Maze;
         private GazeCursor Cursor => _context.Cursor;
         private bool Gazing => _context.Gazing;
@@ -608,12 +611,12 @@ namespace EyeMaze
         private void MoveInAbyss(Vector2 step)
         {
             Vector2 p = (Vector2)Shapes.Polar(Cursor.Radius, Cursor.Angle) + step;
-            float limit = Mathf.Max(0.1f, Maze.InnerRadius - _wallMargin);
+            float limit = ArenaRadius > 0f ? ArenaRadius - _wallMargin : Mathf.Max(0.1f, Maze.InnerRadius - _wallMargin);
             if (p.magnitude > limit) p = p.normalized * limit;
             Cursor.Radius = p.magnitude;
             if (p.sqrMagnitude > 1e-8f) Cursor.Angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, 360f);
             float touch = _context.Core != null ? _context.Core.TouchRadius : 0.22f;
-            if (Cursor.Radius <= touch) CoreTouched?.Invoke();
+            if (ArenaRadius <= 0f && Cursor.Radius <= touch) CoreTouched?.Invoke();
         }
     }
 }
