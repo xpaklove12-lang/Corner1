@@ -77,9 +77,11 @@ namespace EyeMaze
         [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
         // 글이 마지막으로 찍히고 있던 프레임
         [NonSerialized] private int _typingFrame = -1;
-        // 지난 프레임에 고른 선택지 버튼과 선택지 창을 보였는지. 바뀔 때만 소리를 내려고 기억한다.
+        // 지난 프레임에 고른 선택지 버튼과 선택지 첫 줄이 보였는지. 바뀔 때만 소리를 내려고 기억한다.
         [NonSerialized] private Button _cursorSelected;
         [NonSerialized] private bool _choiceWindowShown;
+        // 선택지가 모두 다 나타나 고를 수 있는지
+        [NonSerialized] private bool _choicesReady;
         // 판 안 선택지가 나타나기 시작한 실제 시간(없으면 -1), 판 글을 찍는 컴포넌트, 위에서부터 줄 세우기에 쓰는 보이는 줄 목록
         [NonSerialized] private float _choiceRevealStart = -1f;
         [NonSerialized] private Typewriter _messageTyper;
@@ -207,16 +209,22 @@ namespace EyeMaze
             bool inPlateChoices = anyChoice && _platePlacement.ChoicesInPlate;
             _dialoguePanel.SetShown(panelShown, d.SituationInDialogue || !_mazePlateInPlace);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
-            // 선택지도 판이 다 올라온 뒤에 보이고 누를 수 있으며, 보이거나 숨는 순간 창 소리를 낸다. 씬에 켜 둔 채 저장된 창을 처음 끌 때는 내지 않는다.
-            // 판 안 선택지는 판 글이 다 찍힌 뒤에 보인다.
+            // 선택지도 판이 다 올라온 뒤에 보인다. 판 안 선택지는 판 글이 다 찍힌 뒤에 보인다.
             bool choicesVisible = anyChoice && _dialoguePanel.IsRaised && !(inPlateChoices && _messageTyper.IsTyping);
-            if (_choiceWindow != null && choicesVisible != _choiceWindowShown) GameSound.Play(choicesVisible ? SoundCue.PanelOpen : SoundCue.PanelClose);
-            _choiceWindowShown = choicesVisible;
+            // 첫 줄이 나타나기 시작하는 순간 창 소리를 내고, 모든 줄이 다 나타난 뒤에 고를 수 있다.
+            bool choicesSeen = choicesVisible;
+            bool choicesReady = choicesVisible;
             if (Application.isPlaying)
             {
                 ShowChoiceGroup(choicesVisible);
-                RevealChoiceRows(choicesVisible && inPlateChoices);
+                choicesReady = RevealChoiceRows(choicesVisible && inPlateChoices, out bool firstRowShown) && choicesVisible;
+                choicesSeen = choicesVisible && firstRowShown;
+                d.Dialogue.SetChoicesReady(choicesReady);
             }
+            // 씬에 켜 둔 채 저장된 창을 처음 끌 때는 소리를 내지 않는다.
+            if (_choiceWindow != null && choicesSeen != _choiceWindowShown) GameSound.Play(choicesSeen ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            _choiceWindowShown = choicesSeen;
+            _choicesReady = choicesReady;
             // 대화 칸 글이나 상황 창 글이 바뀌면 앞 줄에서 낸 소리를 끊도록 알림 추가
             string lineKey = raw + "\n\u0001" + (ModalInput.IsOpen(Modal.Situation) ? sit : "");
             if (Application.isPlaying && lineKey != _shownLineKey)
@@ -244,27 +252,32 @@ namespace EyeMaze
         /// <summary>
         /// 판 안 선택지를 판 글 다음 차례부터 위에서 한 줄씩 나타나게 한다. staggered가 아니면 모든 줄을 다 보인 상태로 둔다.
         /// staggered, 보이는 선택지 버튼과 공통 선택지 버튼의 줄 순서, 나타나는 간격과 시간을 사용하며, _choiceRevealStart와 줄마다 CanvasGroup의 투명도, 레이캐스트 막기를 바꾼다.
+        /// 모든 줄이 다 나타났는지를 반환하고, 첫 줄이 나타나기 시작했는지를 firstRowShown으로 돌려준다.
         /// </summary>
-        private void RevealChoiceRows(bool staggered)
+        private bool RevealChoiceRows(bool staggered, out bool firstRowShown)
         {
             if (!staggered) _choiceRevealStart = -1f;
             else if (_choiceRevealStart < 0f) _choiceRevealStart = Time.unscaledTime;
             float elapsed = staggered ? Time.unscaledTime - _choiceRevealStart : float.MaxValue;
+            float fade = Mathf.Max(0.01f, _inPlateChoiceFadeSeconds);
             _revealRows.Clear();
             foreach (Button b in _optionButtons)
                 if (b.gameObject.activeSelf) _revealRows.Add(b);
             if (_returnButton.gameObject.activeSelf) _revealRows.Add(_returnButton);
             // 세로 묶음은 형제 순서대로 위에서 아래로 놓이므로 그 순서로 차례를 매긴다.
             _revealRows.Sort((a, b) => a.transform.GetSiblingIndex().CompareTo(b.transform.GetSiblingIndex()));
+            // 판 글이 첫 차례라 첫 선택지도 한 간격 뒤에 나타나기 시작하고, 마지막 줄이 다 보여야 모든 줄이 나타난 것이다.
+            firstRowShown = _revealRows.Count > 0 && elapsed > _inPlateChoiceInterval;
+            bool allShown = elapsed >= _revealRows.Count * _inPlateChoiceInterval + fade;
             for (int i = 0; i < _revealRows.Count; i++)
             {
                 CanvasGroup row = _revealRows[i].GetComponent<CanvasGroup>();
-                // 판 글이 첫 차례라 첫 선택지도 한 간격 뒤에 나타나기 시작한다.
-                float alpha = Mathf.Clamp01((elapsed - (i + 1) * _inPlateChoiceInterval) / Mathf.Max(0.01f, _inPlateChoiceFadeSeconds));
+                float alpha = Mathf.Clamp01((elapsed - (i + 1) * _inPlateChoiceInterval) / fade);
                 if (row.alpha != alpha) row.alpha = alpha;
-                bool shown = alpha > 0f;
-                if (row.blocksRaycasts != shown) row.blocksRaycasts = shown;
+                // 먼저 보인 줄도 모든 줄이 다 나타나기 전에는 누를 수 없어 키보드, 숫자 키와 같은 때부터 고른다.
+                if (row.blocksRaycasts != allShown) row.blocksRaycasts = allShown;
             }
+            return allShown;
         }
 
         /// <summary>
@@ -298,8 +311,8 @@ namespace EyeMaze
             GameObject selected = es.currentSelectedGameObject;
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
             // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
-            // 상담 기록 홀로그램 큰 창이 열려 있을 때와 판이 다 올라오지 않아 선택지가 숨어 있을 때도 막는다.
-            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter) || !_choiceWindowShown)
+            // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
+            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter))
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
@@ -314,6 +327,13 @@ namespace EyeMaze
                 PaintCursorLabels(null);
                 Keyboard typingKb = Keyboard.current;
                 if (typingKb != null && typingKb.spaceKey.wasPressedThisFrame && Typewriter.AnyTyping) Typewriter.SkipAll();
+                return;
+            }
+            // 선택지가 모두 다 나타나기 전에도 선택을 비운다. 판 안 선택지는 글이 다 찍힌 뒤에 나타나므로 찍히는 중의 Space는 위에서 먼저 받는다.
+            if (!_choicesReady)
+            {
+                if (current != null) es.SetSelectedGameObject(null);
+                PaintCursorLabels(null);
                 return;
             }
             string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
