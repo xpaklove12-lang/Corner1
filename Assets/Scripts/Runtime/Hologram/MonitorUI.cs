@@ -477,7 +477,7 @@ namespace EyeMaze
 
             // 저장 중에는 누름을 받지 않고, 끝 글자 뒤의 누름은 저장을 시작한다.
             if (Writable && !_saving && !HologramRecordText.Complete(_selected)
-                && _typing.Read(_selected, _profileView.TabUnderMouse(mouse) >= 0) == RecordPress.Save)
+                && _typing.Read(_selected) == RecordPress.Save)
                 BeginSave();
         }
 

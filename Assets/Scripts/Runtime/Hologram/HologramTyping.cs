@@ -19,7 +19,7 @@ namespace EyeMaze
     }
 
     /// <summary>
-    /// 상담 기록을 쓰는 입력을 읽는다. 새로 누른 키와 사람 칸이 아닌 곳을 새로 누른 클릭만 한 번에 정한 글자 수를 쓴다.
+    /// 상담 기록을 쓰는 입력을 읽는다. 새로 누른 키만 한 번에 정한 글자 수를 쓰고, 마우스 클릭으로는 쓰지 않는다.
     /// 누른 채로 있으면 더 써지지 않고, 앞에 받은 누름에서 정한 간격 안의 누름은 받지 않는다. 줄 끝에서는 한 번 눌러 줄을 넘기고, 끝 글자 뒤에는 한 번 눌러 저장한다.
     /// </summary>
     public class HologramTyping
@@ -55,12 +55,12 @@ namespace EyeMaze
         /// 이번 프레임에 새로 누른 쓰기 입력이 있으면 기록을 한 번 누른 만큼 진행하고 그에 맞는 소리를 한 번 낸다.
         /// 최소 간격보다 빨리 들어온 누름은 하나만 잡아 두었다가 간격이 되면 쓴다. 타자 소리는 앞 타자 소리를 끊고 조금씩 다른 크기로 낸다.
         /// 줄 끝과 끝 글자 뒤에서는 정한 시간이 지난 뒤의 누름 한 번으로 줄을 넘기거나 저장 누름을 돌려준다. 그 전의 누름은 소리 없이 넘긴다. 저장 자체는 부른 쪽이 한다.
-        /// profile, 키보드, 마우스, overTab(마우스가 사람 칸 위인지)을 사용하며, 쓴 글자 수를 바꾸고 이번 누름이 한 일을 반환한다.
+        /// 기록은 키보드로만 쓰고 마우스 클릭은 누름으로 받지 않는다.
+        /// profile과 키보드를 사용하며, 쓴 글자 수를 바꾸고 이번 누름이 한 일을 반환한다.
         /// </summary>
-        public RecordPress Read(HologramProfile profile, bool overTab)
+        public RecordPress Read(HologramProfile profile)
         {
             Keyboard kb = Keyboard.current;
-            Mouse mouse = Mouse.current;
             bool press = false;
             if (kb != null)
             {
@@ -70,8 +70,6 @@ namespace EyeMaze
                     press = true;
                 }
             }
-            // 검은 띠 클릭은 쓰기로 받지 않도록 16:9 칸 안인지 확인 추가
-            if (mouse != null && mouse.leftButton.wasPressedThisFrame && !overTab && CameraAspectFit.InFrame(mouse.position.ReadValue())) press = true;
             // 앞에 받은 누름에서 정한 간격 안에 또 누르면 받지 않도록 추가
             float now = Time.unscaledTime;
             bool tooSoon = now - _lastPressAt < _minPressSeconds;
