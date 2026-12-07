@@ -156,8 +156,8 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 0.6
-      minScalar: 0.3
+      scalar: 0.4
+      minScalar: 0.2
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -379,7 +379,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeY:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -432,7 +432,7 @@ ParticleSystem:
         m_RotationOrder: 4
     startSizeZ:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 3
       scalar: 1
       minScalar: 1
       maxCurve:
@@ -5204,9 +5204,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.OrbArrival
   _effect: {fileID: 4661883811817247888}
-  _seconds: 1
+  _seconds: 0.55
   _arcHeight: 80
-  _alpha: 0.28
+  _alpha: 0.18
 --- !u!1 &2982183068028175161
 GameObject:
   m_ObjectHideFlags: 0
@@ -5886,8 +5886,8 @@ RectTransform:
   - {fileID: 108572479885483275}
   m_Father: {fileID: 8932594738058223497}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.979, y: 0.026}
-  m_AnchorMax: {x: 0.979, y: 0.026}
+  m_AnchorMin: {x: 0.992, y: 0.026}
+  m_AnchorMax: {x: 0.992, y: 0.026}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 520, y: 140}
   m_Pivot: {x: 1, y: 0}

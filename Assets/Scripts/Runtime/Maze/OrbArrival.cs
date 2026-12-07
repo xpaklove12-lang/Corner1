@@ -12,11 +12,13 @@ namespace EyeMaze
         [SerializeField] private ParticleSystem _effect;
 
         [Header("빛 이동")]
-        [SerializeField, Min(0.05f)] private float _seconds = 1f;
+        [SerializeField, Min(0.05f)] private float _seconds = 0.55f;
         [Tooltip("길이 위로 휘는 높이(UI 단위)")]
         [SerializeField] private float _arcHeight = 80f;
         [Tooltip("빛가루의 진하기")]
-        [SerializeField, Range(0f, 1f)] private float _alpha = 0.5f;
+        [SerializeField, Range(0f, 1f)] private float _alpha = 0.18f;
+        [Tooltip("단서 색에 흰색을 섞는 정도")]
+        [SerializeField, Range(0f, 1f)] private float _whiten = 0.5f;
 
         private RectTransform _target;
         private Vector3 _start;
@@ -42,6 +44,7 @@ namespace EyeMaze
             particleRenderer.sortingOrder = canvas.sortingOrder + 1;
 
             ParticleSystem.MainModule main = _effect.main;
+            color = Color.Lerp(color, Color.white, _whiten);
             color.a = _alpha;
             main.startColor = color;
 
@@ -60,10 +63,10 @@ namespace EyeMaze
             _elapsed += dt;
             float time = Mathf.Clamp01(_elapsed / _seconds);
 
-            // 천천히 출발하고 천천히 닿는다.
-            float eased = time * time * time * (time * (time * 6f - 15f) + 10f);
+            // 부드럽게 출발해 속도를 잃지 않고 칸으로 들어간다.
+            float eased = time * time * (2f - time);
             Vector3 up = transform.up * (_arcHeight * transform.lossyScale.y);
-            _effect.transform.position = Vector3.Lerp(_start, _target.position, eased) + up * Mathf.Sin(eased * Mathf.PI);
+            _effect.transform.position = Vector3.Lerp(_start, _target.position, eased) + up * (4f * eased * (1f - eased));
             if (!_effect.isPlaying) _effect.Play();
 
             if (time < 1f) return false;

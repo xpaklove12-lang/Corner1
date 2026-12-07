@@ -13,8 +13,9 @@ namespace EyeMaze
     public class MazeHud : MonoBehaviour
     {
         [Header("연결")]
+        [Tooltip("비우면 씬에서 찾는다")]
         [SerializeField] private EyeMazeDirector _director;
-        [Tooltip("문 화면이 열린 동안에는 숨긴다")]
+        [Tooltip("문 화면이 열린 동안에는 숨긴다. 비우면 씬에서 찾는다")]
         [SerializeField] private DoorScreen _doorScreen;
         [SerializeField] private CanvasGroup _group;
 
@@ -56,7 +57,13 @@ namespace EyeMaze
         private MazeGate _pulsing;
         private Color _titleColor;
 
-        void Awake() => _titleColor = _bagTitle.color;
+        void Awake()
+        {
+            _titleColor = _bagTitle.color;
+            // 씬 오브젝트는 프리팹에 저장할 수 없으므로 연결 없이 놓아도 동작하게 찾는다.
+            if (_director == null) _director = FindFirstObjectByType<EyeMazeDirector>();
+            if (_doorScreen == null) _doorScreen = FindFirstObjectByType<DoorScreen>(FindObjectsInactive.Include);
+        }
 
         void OnDisable() => Pulse(null);
 
