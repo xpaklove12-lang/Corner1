@@ -309,7 +309,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     _wallFadeSeconds: 0.35
-    _rippleSeconds: 1.4
+    _rippleSeconds: 0.9
   _blinkAmount: 0
   _blinkTurnMinSectors: 1
   _blinkTurnMaxSectors: 2

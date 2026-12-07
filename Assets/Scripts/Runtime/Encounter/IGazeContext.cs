@@ -24,5 +24,11 @@ namespace EyeMaze
         bool InAbyss { get; }
         /// <summary>파편을 읽는 중인지</summary>
         bool IsReading { get; }
+
+        /// <summary>
+        /// 걸음을 멈추고 시선을 지금 칸 가운데에 세운다.
+        /// 입력값은 없으며, 걸음 상태와 시선 위치를 바꾼다.
+        /// </summary>
+        void SettleGaze();
     }
 }
