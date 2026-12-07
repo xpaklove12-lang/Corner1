@@ -571,21 +571,21 @@ MonoBehaviour:
       _textWaitSeconds: 0.9
   _monologueLines:
   - _sceneName: FacilityCall
-    _lineIndex: 3
+    _lineIndex: 10
     _cue: 27
     _textTiming:
       _order: 1
       _pauseAfter: 
       _textWaitSeconds: 1.6
   - _sceneName: FacilityCall
-    _lineIndex: 5
+    _lineIndex: 13
     _cue: 28
     _textTiming:
-      _order: 2
-      _pauseAfter: "\u2026\uC5BC\uB9C8\uB098 \uC9C0\uB0AC\uC744\uAE4C."
+      _order: 1
+      _pauseAfter:
       _textWaitSeconds: 0.9
   - _sceneName: FacilityCall
-    _lineIndex: 9
+    _lineIndex: 17
     _cue: 29
     _textTiming:
       _order: 1
