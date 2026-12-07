@@ -44,10 +44,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Brightness: 2
-    - _LightSoftness: 0.286
-    - _LightThreshold: 0
+    - _LightSoftness: 0
+    - _LightThreshold: 0.2
     - _Metallic: 0.885
-    - _NormalStrength: 1.872
+    - _NormalStrength: 1.83
     - _POINT_SAMPLING: 0
     - _PatternThreshold: 0.226
     - _Saturation: 2
