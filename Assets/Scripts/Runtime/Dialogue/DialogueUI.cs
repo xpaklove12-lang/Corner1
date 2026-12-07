@@ -212,7 +212,8 @@ namespace EyeMaze
             // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 함
             if (mazeTalk && string.IsNullOrEmpty(raw) && !d.Dialogue.IsReadingResponse && !d.Inquiry.Conclusion.Active && node != null) raw = node.Situation;
             // 따옴표로 시작하는 줄은 다른 인물의 말이고, 나머지는 주인공의 서술, 생각, 행동 줄이다.
-            bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw);
+            // 파편 조사 글은 따옴표가 있어도 누가 한 말인지 알 수 없으므로 서술로 본다.
+            bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw) && !d.Messages.IsInvestigationLine;
             bool speech = _markSpeech && spoken;
             // 줄 앞 표시는 주인공 줄에만 붙이고, 주인공 줄은 책상 화면과 미로 모두 독백 색으로 보이며 책상 화면에서만 기울임
             string text = d.Client.Personalize(raw);
