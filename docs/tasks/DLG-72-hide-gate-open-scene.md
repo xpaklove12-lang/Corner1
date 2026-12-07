@@ -1,6 +1,6 @@
 # [개발중] 문 여는 장면 숨기기
 
-대상: DLG-71 · 영역: [대화](../specs/dialogue.md)
+대상: DLG-72 · 영역: [대화](../specs/dialogue.md)
 
 ## 무엇을 만드나
 

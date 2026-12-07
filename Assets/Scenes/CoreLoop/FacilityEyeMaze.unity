@@ -2917,10 +2917,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uB113\uC5B4\uC9C0\uB294 \uADF8\uC744\uC74C"
+  _title: "\uB113\uC5B4\uC9C0\uB294 \uC790\uAD6D"
   _text: scene.memoryfragment.text.8
   _ring: 17
-  _sector: 8
+  _sector: 12
   _collected: 0
   _flag: fac_soot
   _appearAfter: 
@@ -9508,9 +9508,9 @@ MonoBehaviour:
   _showGazeStart: 0
   _lastLayerOrder:
   - fac_spec_sheet
-  - fac_night_torch
   - fac_soot
-  _abyssGateAfter: fac_night_torch
+  - fac_night_torch
+  _abyssGateAfter: fac_soot
   _lastLayerSeeds: d5020000e80b0000d20500005810000072000000660200006b0c0000c40a0000e9030000f0020000fd0500008a0f00009f0d0000770b0000d11c0000eb0000009c030000a40f0000b11900008e09000078030000ad2000001d1f0000a80e0000d70f0000b51e00001b030000d2040000cc1100001d1c00007f1500000e15000079320000eb4a0000ca2300000327000051040000290e0000c6120000ae230000f52b0000e5300000782a00003e3e00005a05000010120000f31800005c2400004c410000003d0000
   _startEmotion: 1
   _emotionLooks:
@@ -9840,7 +9840,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uC544\uBB34\uAC83\uB3C4 \uB290\uB07C\uC9C0 \uBABB\uD558\uB294 \uC190"
+  _title: "\uC218\uC2B5\uC744 \uB9C8\uCE5C \uB4A4"
   _text: scene.memoryfragment.text.8
   _ring: 16
   _sector: 4
@@ -12412,10 +12412,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd66addc7ecc7ca48bfe401d8cf3f570, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryFragment
-  _title: "\uACE0\uCE60 \uAC83 \uC5C6\uB294 \uBC24"
+  _title: "\uACE0\uCE60 \uAC83 \uC5C6\uB294 \uC791\uC5C5\uB300"
   _text: scene.memoryfragment.text.8
   _ring: 17
-  _sector: 12
+  _sector: 8
   _collected: 0
   _flag: fac_night_torch
   _appearAfter: 
@@ -13526,10 +13526,6 @@ PrefabInstance:
     - target: {fileID: 2516536576133790429, guid: 10c9332fce5767049bf796762392f1c8, type: 3}
       propertyPath: m_Name
       value: "\uAC77\uAE30 HUD"
-      objectReference: {fileID: 0}
-    - target: {fileID: 2516536576133790429, guid: 10c9332fce5767049bf796762392f1c8, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2781299271668670852, guid: 10c9332fce5767049bf796762392f1c8, type: 3}
       propertyPath: m_AnchorMax.y

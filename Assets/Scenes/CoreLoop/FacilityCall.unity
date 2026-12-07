@@ -1603,6 +1603,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1413807250}
     - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _guestEye
+      value: 
+      objectReference: {fileID: 1860485777}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: _hotspots.Array.data[0]._target
       value: 
       objectReference: {fileID: 2118138529}
@@ -2180,6 +2184,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6692522379142395910, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2118138527}
+    - targetCorrespondingSourceObject: {fileID: 9029896015461166104, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1860485777}
     - targetCorrespondingSourceObject: {fileID: 4628697637428899458, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1837908547}
@@ -2188,6 +2195,11 @@ PrefabInstance:
 --- !u!4 &1694314238 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2251954921503852659, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 1694314237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1694314239 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9029896015461166104, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
   m_PrefabInstance: {fileID: 1694314237}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1700777001
@@ -2439,6 +2451,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd6b77fb8d4279a499e5c89d6d120a7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.HologramUI
+--- !u!1 &1860485776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1860485777}
+  m_Layer: 0
+  m_Name: Eyes_Pos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1860485777
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1860485776}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.919, y: 6.304, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1694314239}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2118138526
 GameObject:
   m_ObjectHideFlags: 0

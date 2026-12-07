@@ -78,7 +78,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 조합 대화의 답을 다 보인 뒤 미로로 돌아간다. 맞는 답으로 구슬 플래그가 켜졌으면 두 단서를 쓰고 새 구슬을 단서 칸에 넣는다.
-        /// 새 구슬로 이야기를 꺼낼 수 있게 된 문이 생기면 안내를 붙인다.
+        /// 새 구슬로 이야기를 꺼낼 수 있게 된 문이 생기면 안내를 붙인다. 빨간 문을 여는 구슬이면 안내를 붙이지 않는다.
         /// 조합 대화 장면, 두 단서, 플래그를 사용하며, 단서 목록, 모드, 대화 칸 글을 바꾸고 CombineFinished를 부른다.
         /// </summary>
         public void Finish()
@@ -93,7 +93,9 @@ namespace EyeMaze
             if (made != null)
             {
                 _ctx.Inventory.AddCombined(made, _a, _b);
-                if (_ctx.Gates.TakeNewReadyGate()) _ctx.Messages.ShowOrAppendBark(Strings.Get("msg.gate_talk_ready"));
+                // 빨간 문을 여는 구슬은 조합 화면에 결론 문장이 새겨지므로 문 안내를 함께 띄우지 않는다.
+                bool gateReady = _ctx.Gates.TakeNewReadyGate();
+                if (gateReady && !_ctx.Gates.OpensAbyssGate(made)) _ctx.Messages.ShowOrAppendBark(Strings.Get("msg.gate_talk_ready"));
                 _ctx.Inventory.NotifyAdded(made);
             }
             CombineFinished?.Invoke(made);
