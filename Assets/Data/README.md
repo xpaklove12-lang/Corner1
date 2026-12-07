@@ -11,8 +11,6 @@ Data/
   Loc/UI.csv           ← 공용 문구와 번역 (오프닝, 안내, 시스템 메시지, 층 이름, 잠긴 문)
   Loc/LocConfig.asset  ← 지원 언어와 시작 언어 규칙
   Dialogue/            ← 인물·회차 또는 씬 파일. 한 파일에 필드 대사(talk), 정해진 순간의 글(line), 상담 장면·선택지·반응(scene, choice, reply), 결말(ending)을 게임 순서대로 둔다
-    Eunjae_Day1.csv    ← 은재 1회차 (은재 어머니의 필드 대사 포함)
-    Navigator_Day1.csv ← 항로 관리자 1회차 (테스트 씬 NavigatorTest)
     Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
     Facility_Maze.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
     Facility_End.csv   ← FacilityEnd: 미로 뒤 나디아와의 대화
@@ -45,8 +43,8 @@ CSV는 텍스트 편집기나 스프레드시트로 직접 고칩니다. Unity �
 | id | condition | 뜻 |
 |---|---|---|
 | dilation_0_5 | `dilation>=0.5` | 동공 0.5 이상 |
-| not_asked_piano | `!asked_piano` | asked_piano가 **꺼져** 있을 때 |
-| eunjae_piano_ready | `dilation>=0.5 & clue_sheet_music` | 둘 다 만족 (`&` = 그리고) |
+| not_asked_arm | `!asked_arm` | asked_arm이 **꺼져** 있을 때 |
+| fac_arm_ready | `dilation>=0.5 & fac_soot` | 둘 다 만족 (`&` = 그리고) |
 
 - 쓸 수 있는 수치: `dilation`(동공 0~1)
 - 비교: `>=` `<=` `>` `<` `==` `!=`
@@ -62,7 +60,7 @@ Flags.csv에 없는 이름을 쓰면 검사 오류가 납니다(오타 방지).
 
 ## 2. Dialogue/인물_DayN.csv — 한 인물의 한 회차
 
-인물 한 명의 한 회차(예: `Eunjae_Day1.csv`), 또는 한 씬(예: `Facility_Call.csv`)에 필요한 대사를 한 파일에 둡니다. **위에서 아래로 읽으면 게임에서 나오는 순서**가 되도록 적습니다.
+인물 한 명의 한 회차, 또는 한 씬(예: `Facility_Call.csv`)에 필요한 대사를 한 파일에 둡니다. **위에서 아래로 읽으면 게임에서 나오는 순서**가 되도록 적습니다.
 
 첫 칸 `section`이 그 줄이 무엇인지 말합니다.
 
@@ -130,10 +128,10 @@ scene,arm,나디아가 소매를 끌어내린다.
 
 | 열 | 뜻 | 예 |
 |---|---|---|
-| id | 장면 id | `window` |
-| text | 장면 상황 글 | 은재가 창밖만 보고 있다. |
+| id | 장면 id | `special` |
+| text | 장면 상황 글 | 나디아가 내 얼굴을 살핀다. |
 | back | 뒤로가기 문구 바꾸기 (아래 참고) | `잠깐, 다른 얘기를 해도 될까요?` |
-| trigger | 미로 스테이지에서 이 장면이 나오는 계기 (2-3) | `gate:eunjae_gate_1` |
+| trigger | 미로 스테이지에서 이 장면이 나오는 계기 (2-3) | `gate:fac_gate_1` |
 | speaker | 한마디 장면(선택지 없음)을 말하는 사람. 비우면 서술, `player`면 주인공, 그 밖에는 인물 이름. 시작 대화의 장면이면 `player`일 때 상황 글을 주인공의 생각으로 본다 | `player` |
 
 `choice` 줄에 쓰는 칸:
@@ -141,9 +139,9 @@ scene,arm,나디아가 소매를 끌어내린다.
 | 열 | 뜻 | 예 |
 |---|---|---|
 | text | 내가 하는 말 (선택지) | 오늘은 좀 어떠세요? |
-| goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작하고, `@next`면 반응 마지막 줄에서 눈을 들여다본 뒤 `GameFlow`에 정한 다음 씬의 미로로 넘어갑니다 | `phone` / `@maze` / `@next` |
-| need | 이 선택지를 고르는 데 필요한 플래그. 여러 개면 `\|`로 구분하고, 모두 켜져야 합니다. 안 켜져 있으면 그 선택지는 보이지 않습니다 | `eunjae_piano_hands` |
-| set | 고르면 켜지는 플래그 (`\|`로 여러 개) | `asked_piano` |
+| goto | 고르면 이동할 장면 id. 비우면 시작 대화에서는 그 장면에 머물고, 미로 스테이지에서는 미로로 돌아갑니다. `@maze`면 미로 스테이지를 시작하고, `@next`면 반응 마지막 줄에서 눈을 들여다본 뒤 `GameFlow`에 정한 다음 씬의 미로로 넘어갑니다 | `arm` / `@maze` / `@next` |
+| need | 이 선택지를 고르는 데 필요한 플래그. 여러 개면 `\|`로 구분하고, 모두 켜져야 합니다. 안 켜져 있으면 그 선택지는 보이지 않습니다 | `fac_location_log` |
+| set | 고르면 켜지는 플래그 (`\|`로 여러 개) | `asked_arm` |
 | dilation | 동공 변화 (-1 ~ 1) | `0.15` |
 | ending | 고르면 바로 이 엔딩으로 끝. 같은 파일 `ending` 줄의 id (goto와 같이 쓰지 않음) | `expose` |
 | ending_need | `ending`이 있는 선택지에만. 채우면 고른 뒤 이 플래그가 모두 켜져 있을 때만 엔딩으로 가고, 아니면 반응과 goto로 진행합니다. 이때는 goto와 같이 쓸 수 있습니다 (need는 선택지가 열리는 조건) | `dilation_0_5` |
@@ -181,19 +179,19 @@ scene,arm,나디아가 소매를 끌어내린다.
 ### 허브 구조 예시
 ```
 section,id,text,goto,need,set,dilation,back
-scene,hub,은재가 창밖을 본다.
-choice,hub,요즘 피아노는 치세요?,piano,,,0
+scene,hub,나디아가 소매 위로 팔을 톡톡 두드린다.
+choice,hub,팔은 어쩌다 그렇게 되셨어요?,arm,,,0
 reply,,…
-choice,hub,그 휴대폰 얘기 해도 될까요?,phone,eunjae_phone_flipped,,0.1
+choice,hub,그 승강기 얘기 해도 될까요?,lift,fac_location_log,,0.1
 reply,,…
-scene,piano,손가락이 멈춘다.
-choice,piano,그 곡 기억나요?,,,asked_piano,0.1
+scene,arm,시선을 느낀 그녀가 소매를 끌어내린다.
+choice,arm,배전실 사고 때 다치신 건가요?,,,asked_arm,0.1
 reply,,…
-scene,phone,휴대폰을 쥔다.,,,,,그 얘긴 나중에 할까요?
-choice,phone,뒤집어 둔 이유가 있죠?,,asked_piano,,0.2
+scene,lift,나디아가 손톱 밑을 문지른다.,,,,,그 얘긴 나중에 할까요?
+choice,lift,사고 때 승강기 안에 계셨던 거죠?,,asked_arm,,0.2
 reply,,…
 ```
-→ `piano`, `phone`에는 뒤로가기가 자동으로 붙어 `hub`로 돌아갑니다. `phone`의 질문은 `piano`에서 `asked_piano`를 켜야 열립니다.
+→ `arm`, `lift`에는 뒤로가기가 자동으로 붙어 `hub`로 돌아갑니다. `lift`의 질문은 `arm`에서 `asked_arm`을 켜야 열립니다.
 
 ### 2-4. talk — 필드에서 말 걸었을 때
 
@@ -211,16 +209,17 @@ reply,,…
 
 - 말을 걸면 그 actor의 대화 중 **위에서부터** need가 모두 켜진 첫 대화가 나옵니다. 그래서 "다시 말 걸었을 때"처럼 조건이 있는 대화를 위쪽에 둡니다.
 - 예약된 id:
-  - `enter`: 컷신으로 들어와서 하는 말 (은재 어머니의 첫 대사 등)
+  - `enter`: 컷신으로 들어와서 하는 말 (보호자의 첫 대사 등)
   - `reveal`: 이 사람과 이야기한 뒤 다음 사람이 들어올 때의 서술
-- 상담 손님(은재)은 상담이 끝난 뒤에만 자기 actor의 talk 대화가 나옵니다. 맞는 대화가 없으면 엔딩의 after가 나옵니다.
+- 상담 손님(나디아, actor `FacilityManager`)은 상담이 끝난 뒤에만 자기 actor의 talk 대화가 나옵니다. 맞는 대화가 없으면 엔딩의 after가 나옵니다.
+
+지금 대사 파일에는 talk 줄이 없습니다. 아래는 형식을 보이는 예입니다.
 
 ```
 section,actor,id,text,need,set,speaker
-talk,EunjaeMom,again,"""밖에서 기다릴게요.""",eunjae_mom_talked,,
-talk,EunjaeMom,enter,"선생님, 와 주셔서 감사해요.",,eunjae_mom_talked,
-talk,EunjaeMom,enter,우리 은재가… 석 달째 입을 열지 않아요.,,,
-talk,EunjaeMom,reveal,"은재는 나를 한 번 보더니, 말없이 창밖으로 시선을 돌렸다.",,,-
+talk,FacilityManager,again,"""컴퓨터는 금방 고쳐 둘게요.""",fac_manager_talked,,
+talk,FacilityManager,after,"""아직 하실 말씀이 남으셨어요?""",,fac_manager_talked,
+talk,FacilityManager,after,나디아가 벌써 의자에서 반쯤 일어나 있다.,,,-
 ```
 
 ### 2-5. ending — 상담 결말
@@ -256,15 +255,15 @@ talk,EunjaeMom,reveal,"은재는 나를 한 번 보더니, 말없이 창밖으�
 
 - `{name}`, `{n}`, `{layer}` 같은 칸은 게임이 채웁니다. key마다 쓸 수 있는 칸은 note를 참고하세요. 번역에도 같은 칸을 그대로 둡니다.
 - 같은 key를 여러 줄 쓰면 여러 줄짜리 글이 됩니다. `opening`(오프닝 독백)은 한 줄씩 넘어갑니다. 번역도 줄마다 적고, 번역이 빈 줄은 원문이 나옵니다.
-- 코드나 인스펙터에 기본 글이 있는 key(`layer.0`, `gate.first`, `field.call_first` 등)는 표에서 줄을 지우면 그 기본 글이 나옵니다.
+- 코드나 인스펙터에 기본 글이 있는 key(`layer.0`, `gate.first` 등)는 표에서 줄을 지우면 그 기본 글이 나옵니다.
 - 지원 언어와 시작 언어 규칙은 `Loc/LocConfig.asset`에 있습니다.
 - 공용 문구에서 지금 손님을 가리킬 때는 `{client}`(이름), `{client_pron}`(그녀/그)을 씁니다. 이름은 `name.<이름>`, 대명사는 `pron.<이름>` 줄의 글로 바뀝니다.
 - 이름 뒤 조사는 `{client|이/가}`, `{name|은/는}`, `{client|을/를}`처럼 적으면 받침에 맞춰 붙습니다(앞쪽 = 받침 있을 때).
-- 화면에 보이는 인물·대상 이름은 `name.<원래 이름>` 줄로 번역합니다(예: `name.은재 어머니`). 줄이 없으면 원래 이름이 보입니다.
+- 화면에 보이는 인물·대상 이름은 `name.<원래 이름>` 줄로 번역합니다. 줄이 없으면 원래 이름이 보입니다.
 - 코드가 기본 글 없이 부르는 key가 표에 없으면 화면에 key 이름이 보이고 Console에 경고가 나옵니다. 줄을 지우기 전에 코드에서 쓰는지 확인하세요.
 
 ## 4. 새 인물·회차 추가
-1. 기존 회차 파일(예: `Eunjae_Day1.csv`)을 복사해 `인물_Day1` 같은 이름으로 저장하고, 머리글만 남기고 줄을 새로 적습니다. Unity가 새 `.meta`를 만들게 둡니다.
+1. 기존 대사 파일(예: `Facility_Call.csv`)을 복사해 `인물_Day1` 같은 이름으로 저장하고, 머리글만 남기고 줄을 새로 적습니다. Unity가 새 `.meta`를 만들게 둡니다.
 2. 씬의 손님(ClientCase) 인스펙터 `Dialogue Csv` 칸에 그 파일을 끌어다 놓습니다. 엔딩과 문구도 이 파일에서 읽습니다.
 3. 필드 대사가 있는 사람(Client)마다 `Talk Csv` 칸에 같은 파일을 놓고 `Dialogue Actor Id`에 그 사람의 actor ID를 적습니다. 보호자처럼 상담 인물이 아닌 사람의 대사도 같은 파일에 다른 actor로 적습니다.
 4. Play로 대화를 진행해 흐름을 확인하고, Console에 `[대화 CSV]` 오류가 없는지 봅니다.
