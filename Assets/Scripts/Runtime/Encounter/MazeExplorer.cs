@@ -146,21 +146,32 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 파편을 읽은 뒤 지금 시선이 있는 층을 뺀 나머지 층의 벽을 무작위로 새로 만든다. Play 중에는 바뀌는 모습을 파문 교차 전환으로 보여 준다.
-        /// 지금 시선의 층을 사용하며, 미로의 벽과 문구, 깜빡임 컴포넌트의 벽 변화 연출을 바꾼다.
+        /// 파편을 읽은 뒤 길을 새로 만든다. 깊이 미로는 지금 깊이 전체가, 그 밖에는 시선의 층을 뺀 층이 바뀐다. Play 중에는 벽이 다시 그어지는 모습을 보여 준다.
+        /// 지금 시선의 칸을 사용하며, 시선 위치, 미로의 벽, 깜빡임 시간과 벽 변화 연출을 바꾼다.
         /// </summary>
         public void RespawnMaze()
         {
-            // 벽을 다시 만들지 않아도 읽은 파편 수만큼 상처 무늬를 새긴다.
-            if (!_ctx.Setup.RespawnMazeAfterReading || Maze == null) { UpdateComplexityStage(); return; }
-            int keep = Cursor != null ? Maze.LayerOfRing(Cursor.Ring) : -1;
+            if (!_ctx.Setup.RespawnMazeAfterReading || Maze == null) return;
+            if (Maze.DepthMode) SettleGaze();
+            int keep = !Maze.DepthMode && Cursor != null ? Maze.LayerOfRing(Cursor.Ring) : -1;
             // 깜빡임이나 다른 벽 변화 연출과 겹치지 않을 때만 옛 벽을 잔상으로 남긴다.
             bool animate = _ctx.Blink != null && _ctx.Blink.CaptureRespawn(keep);
-            Maze.Generate(Random.Range(1, 999999), keep);
+            Maze.ChangeWalls(Random.Range(1, 999999), keep);
             if (animate) _ctx.Blink.StartRespawnEffect();
-            // 벽을 새로 만든 뒤에 단계를 올려야 모든 층의 새 상처가 금이 번지듯 새겨진다.
-            UpdateComplexityStage();
-            S.Message = Strings.Get("msg.respawn");
+            if (_ctx.Blink != null) _ctx.Blink.RestartInterval();
+        }
+
+        /// <summary>
+        /// 걸음을 멈추고 시선을 지금 칸 가운데에 세운다. 새로 생기는 벽에 시선이 걸치지 않게 한다.
+        /// 지금 시선의 칸을 사용하며, 걸음 상태와 시선 위치를 바꾼다.
+        /// </summary>
+        public void SettleGaze()
+        {
+            if (Cursor == null) return;
+            if (_ctx.Movement != null) _ctx.Movement.ResetSteps();
+            _ctx.StopBump();
+            Cursor.Stretch = Vector2.zero;
+            Cursor.SnapTo(Cursor.Ring, Cursor.Sector);
         }
 
         /// <summary>

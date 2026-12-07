@@ -25,6 +25,8 @@ namespace EyeMaze
         [SerializeField] private Image _clientFace;
         [Tooltip("얼굴 칸 전체. 책상 화면에서 미로에 들어가기 전에는 숨긴다")]
         [SerializeField] private GameObject _clientFacePanel;
+        [Tooltip("눈 뒤에 그리는 얼굴 칸 캔버스의 묶음. 미로 UI와 같이 숨긴다")]
+        [SerializeField] private CanvasGroup _clientFaceGroup;
 
         [Header("문 화면")]
         [Tooltip("지정하면 문 질문을 문 화면이 열린 동안에만 보인다")]
@@ -65,11 +67,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로 UI 캔버스를 공통 UI의 만남 UI 묶음과 같은 투명도, 입력 받기 상태로 맞춘다. 만남 화면이 아닐 때 미로 UI가 함께 숨는다.
-        /// _encounterGroup을 사용하며, _group의 투명도, 상호작용, 입력 막기를 바꾼다.
+        /// _encounterGroup을 사용하며, _group의 투명도, 상호작용, 입력 막기와 얼굴 칸 묶음의 투명도를 바꾼다.
         /// </summary>
         private void FollowEncounterGroup()
         {
             if (_encounterGroup == null || _group == null) return;
+            if (_clientFaceGroup != null) _clientFaceGroup.alpha = _encounterGroup.alpha;
             if (!Mathf.Approximately(_group.alpha, _encounterGroup.alpha)) _group.alpha = _encounterGroup.alpha;
             if (_group.interactable != _encounterGroup.interactable) _group.interactable = _encounterGroup.interactable;
             if (_group.blocksRaycasts != _encounterGroup.blocksRaycasts) _group.blocksRaycasts = _encounterGroup.blocksRaycasts;
