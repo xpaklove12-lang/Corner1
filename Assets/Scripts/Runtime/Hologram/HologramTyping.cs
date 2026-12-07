@@ -84,6 +84,9 @@ namespace EyeMaze
                 _lastPressAt = now;
                 if (HologramRecordText.TypedAll(profile))
                 {
+                    // 남은 타자 소리를 끊고 저장 소리를 냄
+                    GameSound.Cut(SoundCue.RecordType);
+                    GameSound.Cut(SoundCue.RecordReturn);
                     GameSound.Play(SoundCue.RecordSave);
                     return RecordPress.Save;
                 }
