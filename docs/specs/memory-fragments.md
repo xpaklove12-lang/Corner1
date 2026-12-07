@@ -31,6 +31,7 @@ flowchart TD
 
 - 읽는 동안 이동과 깜빡임이 멈추고 R과 Q도 받지 않는다.
 - 회상이 없는 파편은 제목과 글만 보여 준다.
+- 파편 글은 문장마다 대화 칸에 서술로 나온다. 큰따옴표로 시작하는 문장도 이름 칸을 띄우지 않는다.
 
 ### 주운 뒤 결과 (MEM-06)
 
@@ -149,7 +150,7 @@ FacilityManagerScene에서 눈 미로를 돌파한 뒤의 설비 관리자 대�
 |---|---|
 | MEM-01 | `MemoryFragment`, `FragmentFeedback.UpdateGlows` |
 | MEM-02 | `FragmentFeedback.PlayRing`, `MazeHud` |
-| MEM-03 | `FragmentPickup.CheckFragment` |
+| MEM-03 | `FragmentPickup.CheckFragment`, `EncounterMessages.IsInvestigationLine` |
 | MEM-06 | `FragmentPickup.ApplyPickup`, `FragmentPickup.ShowFragmentsAfter`, `MemoryFragment.MarkSeen` |
 | MEM-24 | `Dialogue/Facility_End.csv`, `ClientCase` |
 | MEM-28 | `DoorScreen`, `ClueActionMenu.UseClue`, `ClueActionMenu.CombineClue` |
