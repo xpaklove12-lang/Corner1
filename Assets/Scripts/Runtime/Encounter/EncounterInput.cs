@@ -31,12 +31,15 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
             EyeMazeMovement movement = _ctx.Movement;
+            // 대화 칸을 내린 동안에는 선택과 넘기기 키를 받지 않음
+            if (DialogueHide.IsHidden) return;
             if (S.Reading)
             {
                 // 찍히는 중의 Space는 GameFlow가 글자를 다 보여주는 데 쓰고, 다 찍힌 뒤의 입력으로 계속한다.
                 bool next = (kb != null && (kb.enterKey.wasPressedThisFrame || kb.spaceKey.wasPressedThisFrame))
-                            || (pad != null && pad.buttonSouth.wasPressedThisFrame);
-                if (next && S.ReadT > 0.3f && !Typewriter.AnyTyping && !S.TypingPrev)
+                            || (pad != null && pad.buttonSouth.wasPressedThisFrame)
+                            || AdvanceClick.PressedThisFrame();
+                if (next && S.ReadT > 0.3f && !Typewriter.AnyTyping && !S.TypingPrev && !Typewriter.SkippedThisFrame)
                 {
                     // 파편 글을 넘기는 순간 넘김 소리를 낸다.
                     GameSound.Play(SoundCue.Advance);
@@ -50,7 +53,7 @@ namespace EyeMaze
             if (_ctx.Fragments.IsPuzzleOpen && S.Mode == Mode.Gaze)
             {
                 if (kb != null && kb.rKey.wasPressedThisFrame) RestartByKey();
-                bool skipLine = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+                bool skipLine = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame) || AdvanceClick.PressedThisFrame();
                 if (_ctx.Fragments.PuzzleReading && skipLine && _ctx.Judge.MessageHoldsMaze) SkipText();
                 if (movement != null) movement.Steer(Vector2.zero, dt);
                 return;
@@ -77,8 +80,8 @@ namespace EyeMaze
                 Vector2 stick = pad.leftStick.ReadValue();
                 if (stick.sqrMagnitude > 0.04f) move += stick;
             }
-            // 미로 중 대화 칸의 글은 Space(패드 A)로 넘긴다. 미로 대화의 마지막 반응 줄을 넘긴 프레임의 누름으로는 넘기지 않는다.
-            bool skip = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
+            // 미로 중 대화 칸의 글은 Space(패드 A)나 클릭으로 넘긴다. 미로 대화의 마지막 반응 줄을 넘긴 프레임의 누름으로는 넘기지 않는다.
+            bool skip = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame) || AdvanceClick.PressedThisFrame();
             if (skip && _ctx.Judge.MessageHoldsMaze && !_ctx.Dialogue.TalkKeysBlocked) SkipText();
             if (movement != null) movement.Steer(move, dt);
         }
@@ -90,7 +93,8 @@ namespace EyeMaze
         private void SkipText()
         {
             if (Typewriter.AnyTyping) Typewriter.SkipAll();
-            else
+            // 같은 누름으로 방금 다 보여 준 글은 넘기지 않는다.
+            else if (!S.TypingPrev && !Typewriter.SkippedThisFrame)
             {
                 // 다 찍힌 대화 칸 글을 넘기는 순간 넘김 소리를 낸다.
                 GameSound.Play(SoundCue.Advance);

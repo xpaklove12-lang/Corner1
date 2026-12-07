@@ -1236,20 +1236,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: UI (Canvas)
       objectReference: {fileID: 0}
-    - target: {fileID: 6025748505976670157, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6127086748195502664, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6165810472127190990, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6297567777648364130, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6969840062788750248, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}

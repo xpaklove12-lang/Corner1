@@ -106,10 +106,14 @@ namespace EyeMaze
             [SerializeField] private string _pauseAfter;
             [Tooltip("소리를 내라고 한 순간부터 글이 (다시) 찍히기까지 기다리는 시간(초). 소리 칸의 기다림을 포함해 적는다")]
             [SerializeField, Min(0f)] private float _textWaitSeconds;
+            // 줄 소리를 끊는 시각 칸 추가
+            [Tooltip("대화 줄 소리를 낸 순간부터 끊기까지 초. 0이면 글 기다림과 같다. 독백 줄에는 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _soundCutSeconds;
 
             public LineTextOrder Order => _order;
             public string PauseAfter => _pauseAfter;
             public float TextWaitSeconds => _textWaitSeconds;
+            public float SoundCutSeconds => _soundCutSeconds > 0f ? _soundCutSeconds : _textWaitSeconds;
         }
 
         /// <summary>대사 장면 하나가 화면에 뜰 때 낼 소리</summary>
@@ -152,6 +156,29 @@ namespace EyeMaze
             public SoundCue Cue => _cue;
             public LineTextTiming TextTiming => _textTiming;
         }
+
+        // 대화 배속별 글자 소리 간격과 크기 추가
+        [Header("대화 글자 소리")]
+        [Tooltip("배속 단계(1.0, 1.5, 2.0)마다 글자 소리 사이 간격(초)")]
+        [SerializeField] private float[] _textBlipIntervals = { 0.09f, 0.075f, 0.065f };
+        [Tooltip("독백과 대화의 모든 글자 소리에 곱하는 음량 배율. 0.251은 약 -12dB다")]
+        [SerializeField, Range(0f, 1f)] private float _textBlipBaseVolume = 0.251f;
+        [Tooltip("배속 단계마다 글자 소리 음량 배율")]
+        [SerializeField] private float[] _textBlipVolumes = { 1f, 0.84f, 0.71f };
+
+        public float TextBlipBaseVolume => _textBlipBaseVolume;
+
+        /// <summary>
+        /// 배속 단계의 글자 소리 간격을 찾는다.
+        /// level과 _textBlipIntervals를 사용하며, 초를 반환한다. 목록이 비면 0.09초를 반환한다.
+        /// </summary>
+        public float TextBlipInterval(int level) => _textBlipIntervals.Length > 0 ? _textBlipIntervals[Mathf.Clamp(level, 0, _textBlipIntervals.Length - 1)] : 0.09f;
+
+        /// <summary>
+        /// 배속 단계의 글자 소리 음량 배율을 찾는다.
+        /// level과 _textBlipVolumes를 사용하며, 배율을 반환한다. 목록이 비면 1을 반환한다.
+        /// </summary>
+        public float TextBlipVolume(int level) => _textBlipVolumes.Length > 0 ? _textBlipVolumes[Mathf.Clamp(level, 0, _textBlipVolumes.Length - 1)] : 1f;
 
         [Header("한 번 나는 소리")]
         [Tooltip("신호마다 낼 FMOD 이벤트, 기다림, 최소 간격. 같은 신호가 여럿이면 앞의 칸을 쓴다")]
