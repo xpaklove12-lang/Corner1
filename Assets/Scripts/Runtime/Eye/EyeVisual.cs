@@ -165,9 +165,6 @@ namespace EyeMaze
         /// <summary>흰자 가로 길이 (로컬 단위)</summary>
         public float ScleraWidth => _scleraWidth;
 
-        /// <summary>검은자위(홍채 원판) 반지름 (로컬 단위). 원판은 눈 중심에 그린다.</summary>
-        public float IrisRadius => (_maze != null ? _maze.OuterRadius : 3f) + _irisDiscPadding * 0.5f;
-
         /// <summary>눈꺼풀 덮개를 나누는 열 수. 속눈썹 메시도 같은 열에 맞춘다.</summary>
         public int LidColumns => COVER_COLUMNS;
 
