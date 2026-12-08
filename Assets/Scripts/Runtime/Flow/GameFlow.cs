@@ -145,6 +145,9 @@ namespace EyeMaze
         /// <summary>책상 방이 화면에 보여 홀로그램을 보일 때인지 (눈 속 미로 화면에서는 false)</summary>
         public bool HologramShown => _deskView != null && (_state == State.Field || DeskTalk || _state == State.Dive || _state == State.SceneOut);
 
+        /// <summary>모니터 상담 호출로 다른 씬에 넘어갈 수 있는지. 필드 상태이고 기록이 끝나 떠나는 중이 아닐 때다</summary>
+        public bool CanLeaveByCall => _state == State.Field && !_recordEnded && !_leavingAfterEnding;
+
         /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백 중에는 false</summary>
         public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
                                        && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtMazeEntry));
@@ -452,6 +455,18 @@ namespace EyeMaze
         {
             if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime);
             else FinishAloneTime();
+        }
+
+        /// <summary>
+        /// 모니터 상담 호출로 다른 씬에 넘어가기 시작한다. 엔진 소리를 잦아들게 하고 화면을 어둡게 하며 sceneName 씬을 부른다.
+        /// sceneName과 _fade를 사용하며, 흐름 상태와 씬 전환 상태를 바꾼다. 필드 상태가 아니면 아무것도 하지 않는다.
+        /// </summary>
+        public void BeginCallScene(string sceneName)
+        {
+            if (!CanLeaveByCall) return;
+            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            _state = State.SceneOut;
+            _transition.BeginLoad(sceneName, _fade, false);
         }
 
         /// <summary>

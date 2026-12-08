@@ -22,6 +22,10 @@ namespace EyeMaze
         [SerializeField] private GameFlow _flow;
         // 고장 난 모니터의 꺼짐과 켜짐을 맡는 컴포넌트 연결 추가
         [SerializeField] private MonitorPower _power;
+        [Tooltip("바탕 화면과 프로그램 창들. 상담 기록 창이 열려 있을 때만 프로그램 입력을 받는다")]
+        [SerializeField] private MonitorDesktop _desktop;
+        [Tooltip("관리자 화면의 상담 호출 버튼. 관리자를 볼 때, 기록을 쓰지 않는 동안 보인다")]
+        [SerializeField] private MonitorCallButton _callButton;
         [Tooltip("이 씬의 책상 손님과 그 사람의 기록 정보. 손님이 방에 들어오면 만난 사람이 된다")]
         [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
         [Tooltip("확대 화면에서 ← →로 넘겨 보는 관리자들. 이 순서로 보이고, 만나지 않은 관리자는 이름과 사진 없이 기본 정보만 보인다")]
@@ -208,6 +212,7 @@ namespace EyeMaze
         private float _writeBlend;
         private bool _fadeAfterSave;
         private float _saveDotTimer;
+        private HologramProfile _calling;
 
         /// <summary>모니터가 확대돼 있거나 다가가고 돌아오는 중인지. 이 동안 게임이 멈추고 카메라는 모니터가 맡는다</summary>
         public static bool IsOpen => ModalInput.IsOpen(Modal.Hologram);
@@ -324,7 +329,9 @@ namespace EyeMaze
             if (IsOpen) UpdateZoom(dt);
             UpdateWriteBlend(dt);
             if (IsOpen) UpdateCloseAfterSave();
+            UpdateCall();
             if (shown) DrawProgram(dt);
+            if (shown) _desktop.Draw(IsOpen && _zoom.IsFullyOpen);
         }
 
         /// <summary>
@@ -380,8 +387,8 @@ namespace EyeMaze
             Time.timeScale = 0f;
             _board.ResetScroll();
             _hintTimer = 0f;
-            // 혼자 남아 모니터를 열면 이번 상담 기록 쓰기가 시작된다.
-            if (Writable) _writingStarted = true;
+            // 혼자 남아 프로그램 창이 열린 모니터를 보면 이번 상담 기록 쓰기가 시작된다.
+            if (Writable && _desktop.ProgramOpen) _writingStarted = true;
             _zoom.Begin();
             // 모니터로 다가가며 여는 소리를 낸다.
             GameSound.Play(SoundCue.MonitorOpen);
@@ -442,8 +449,9 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기, ← →와 사람 칸 클릭은 사람 고르기, 마우스 휠은 기록 목록 올려 보기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
-        /// 입력을 사용하며, 확대 단계, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
+        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기이고, 클릭은 바탕 화면과 창 틀이 먼저 받는다.
+        /// 프로그램 창이 열려 있으면 ← →와 사람 칸 클릭은 사람 고르기, 마우스 휠은 기록 목록 올려 보기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
+        /// 입력을 사용하며, 확대 단계, 창 열림, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
         /// </summary>
         private void ReadOpenInput()
         {
@@ -471,21 +479,28 @@ namespace EyeMaze
                 _zoom.BeginClose();
                 return;
             }
+            // 저장 중에는 창을 닫지 못하게 한다.
+            DesktopClick click = _desktop.ReadClick(!_saving);
+            // 혼자 남아 프로그램 창을 열면 이번 상담 기록 쓰기가 시작된다.
+            if (click == DesktopClick.Opened && _desktop.ProgramOpen && Writable) _writingStarted = true;
+            if (!_desktop.ProgramOpen || click == DesktopClick.Opened) return;
             int step = 0;
             if (kb != null && kb.leftArrowKey.wasPressedThisFrame) step = -1;
             if (kb != null && kb.rightArrowKey.wasPressedThisFrame) step = 1;
             if (step != 0) StepSelection(step);
             Mouse mouse = Mouse.current;
+            bool overCall = CallButtonShown() && _desktop.IsUnderMouse(_callButton.Root, mouse);
             if (mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
                 int tab = _profileView.TabUnderMouse(mouse);
                 if (tab >= 0) SelectMet(tab);
+                if (overCall && _callButton.Press(_selected)) _calling = _selected;
             }
             if (mouse != null) _board.Scroll(mouse.scroll.ReadValue().y);
 
             // 저장 중에는 누름을 받지 않고, 끝 글자 뒤의 누름은 저장을 시작한다.
             if (Writable && !_saving && !HologramRecordText.Complete(_selected)
-                && _typing.Read(_selected, _profileView.TabUnderMouse(mouse) >= 0) == RecordPress.Save)
+                && _typing.Read(_selected, click != DesktopClick.None || overCall || _profileView.TabUnderMouse(mouse) >= 0) == RecordPress.Save)
                 BeginSave();
         }
 
@@ -525,6 +540,8 @@ namespace EyeMaze
             bool writing = p != null && WritingNow;
             IReadOnlyList<HologramProfile> roster = _visitors.Roster();
             _profileView.DrawFrame(p, writing, roster);
+            bool callShown = CallButtonShown();
+            _callButton.Draw(p, callShown, callShown && IsOpen && _zoom.IsFullyOpen && _desktop.IsUnderMouse(_callButton.Root, Mouse.current));
             if (p == null) return;
             int done = HologramRecordText.DoneSlots(p);
             int consults = HologramRecords.Consulted(p) + (_visitors.InRoom(p) ? 1 : 0);
@@ -535,6 +552,39 @@ namespace EyeMaze
             // 누름을 받을 수 있게 된 뒤에 줄 넘김 표시를 보임
             bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p) && _typing.ReturnReady;
             _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
+        }
+
+        /// <summary>
+        /// 상담 호출 버튼을 보일지 정한다. 관리자 목록에 있는 사람을 볼 때, 기록을 쓰지 않는 동안 보인다.
+        /// _selected, _managers, 쓰기 상태를 사용하며, 보이면 true를 반환한다.
+        /// </summary>
+        private bool CallButtonShown()
+        {
+            return _selected != null && Array.IndexOf(_managers, _selected) >= 0 && !WritingNow
+                   && !_visitors.WaitingForRecord && _flow.CanLeaveByCall;
+        }
+
+        /// <summary>
+        /// 호출 중이 끝난 관리자에게 상담 씬이 있으면 그 씬으로 넘어간다. 모니터가 열려 있으면 먼저 닫고, 닫힌 뒤 화면을 어둡게 하며 씬을 부른다.
+        /// _calling, 호출 버튼의 씬 연결, 확대 상태, 흐름 상태를 사용하며, 확대 단계와 _calling을 바꾸고 흐름에 씬 전환을 시작시킨다.
+        /// </summary>
+        private void UpdateCall()
+        {
+            if (_calling == null || !_callButton.CallingDone(_calling)) return;
+            string scene = _callButton.SceneOf(_calling);
+            if (scene == null || !_flow.CanLeaveByCall)
+            {
+                _calling = null;
+                return;
+            }
+            // 모니터가 열린 동안은 시간이 멈춰 화면 전환이 진행되지 않으므로 먼저 닫는다.
+            if (IsOpen)
+            {
+                if (_zoom.IsFullyOpen) _zoom.BeginClose();
+                return;
+            }
+            _calling = null;
+            _flow.BeginCallScene(scene);
         }
 
         /// <summary>
