@@ -118,7 +118,7 @@ namespace EyeMaze
             _radius = Mathf.Clamp(_radius, 0f, Maze.OuterRadius); // 0은 동공 한가운데(심연)다.
             _angle = Mathf.Repeat(_angle, 360f);
             // 표시 위치에만 깜빡임 회전 각도를 더함
-            Vector3 pos = Shapes.Polar(_radius, _angle + _blinkVisualDeg);
+            Vector3 pos = Maze.Shown(transform.parent, Shapes.Polar(_radius, _angle + _blinkVisualDeg));
             if (transform.localPosition != pos) transform.localPosition = pos;
             _appliedPos = pos;
             _applied = true;

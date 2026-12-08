@@ -310,6 +310,27 @@ namespace EyeMaze
         public Vector3 CellLocal(int ring, int sector) => Shapes.Polar(RingMid(ring), (sector + 0.5f) * SectorDeg);
 
         /// <summary>
+        /// 원형 좌표의 점을 화면에 그릴 자리로 바꾼다. 눈 모양 컴포넌트가 없거나 Play 중이 아니면 그대로 둔다.
+        /// local(space 기준 좌표)과 space를 사용하며, space 기준 좌표를 반환한다.
+        /// </summary>
+        public Vector3 Shown(Transform space, Vector3 local)
+        {
+            if (!Application.isPlaying || !TryGetComponent(out MazeEyeShape shape)) return local;
+            Transform eye = transform.parent;
+            Vector3 inEye = eye.InverseTransformPoint(space.TransformPoint(local));
+            return space.InverseTransformPoint(eye.TransformPoint(shape.Press(inEye, _innerRadius, _outerRadius)));
+        }
+
+        /// <summary>
+        /// 선의 점들을 화면에 그릴 자리로 옮긴다.
+        /// line을 사용하며, line의 점 목록을 바꾼다.
+        /// </summary>
+        public void Reshape(LineRenderer line)
+        {
+            for (int i = 0; i < line.positionCount; i++) line.SetPosition(i, Shown(line.transform, line.GetPosition(i)));
+        }
+
+        /// <summary>
         /// 반지름이 몇 번째 고리에 있는지 계산한다.
         /// radius를 사용하며, 고리 번호(0 = 가장 바깥)를 반환한다.
         /// </summary>

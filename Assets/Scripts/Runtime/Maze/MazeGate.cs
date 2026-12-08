@@ -98,7 +98,7 @@ namespace EyeMaze
                 if (_maze == null) _maze = GetComponentInParent<IrisMaze>();
                 if (_maze == null) return transform.position;
                 Transform space = _line != null ? _line.transform : transform;
-                return space.TransformPoint(Shapes.Polar(_maze.RingInner(_ring), (_sector + 0.5f) * _maze.SectorDeg));
+                return space.TransformPoint(_maze.Shown(space, Shapes.Polar(_maze.RingInner(_ring), (_sector + 0.5f) * _maze.SectorDeg)));
             }
         }
         /// <summary>
@@ -178,7 +178,7 @@ namespace EyeMaze
             // 깊이 옵션을 켠 미로에서는 지금 깊이의 문만 보인다.
             float depthShow = _maze.RingVisibility(_ring, true);
             // 표시 투명도가 바뀌어도 다시 칠하도록 키에 포함
-            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), HashCode.Combine(_visualAlpha, _pulseAlpha, depthShow, _maze.DepthFade, _maze.DepthBackground));
+            int key = HashCode.Combine(_ring, _sector, _maze.GeometryKey, open, _maze.WallAlpha, _maze.Focus, HashCode.Combine(_lockedColor, _openColor, dissolved, _lockedWidthScale), HashCode.Combine(_visualAlpha, _pulseAlpha, depthShow, _maze.DepthFade, _maze.DepthBackground, transform.rotation));
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -239,6 +239,7 @@ namespace EyeMaze
             float width = Mathf.Max(0.0001f, _line.widthMultiplier);
             float pad = width * 0.5f / Mathf.Max(0.0001f, radius) * Mathf.Rad2Deg;
             Shapes.SetArc(_line, radius, from - pad, to + pad, segments);
+            _maze.Reshape(_line);
             _line.sharedMaterial = fiber;
             _line.numCapVertices = 0;
             _line.textureMode = LineTextureMode.Tile;
@@ -304,7 +305,7 @@ namespace EyeMaze
                 float degrees = Mathf.Lerp(from, to, (i + UnityEngine.Random.value) / count);
                 var emit = new ParticleSystem.EmitParams
                 {
-                    position = transform.TransformPoint(Shapes.Polar(radius, degrees)),
+                    position = transform.TransformPoint(_maze.Shown(transform, Shapes.Polar(radius, degrees))),
                     velocity = UnityEngine.Random.insideUnitCircle * _maze.DustSpeed,
                     startLifetime = seconds * UnityEngine.Random.Range(0.6f, 1.3f),
                     startSize = grain * UnityEngine.Random.Range(0.7f, 1.8f),

@@ -170,7 +170,7 @@ namespace EyeMaze
             // 깊이를 오가는 동안에는 반투명 대신 바탕색과 섞어 흐리게 한다.
             baseColor = _maze.FadeToBackground(baseColor);
             // 벽 결 재질과 반복 길이가 바뀌어도 다시 그리도록 키에 넣는다.
-            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow, _maze.WallMaterial), _maze.WallTextureLength);
+            int key = HashCode.Combine(HashCode.Combine(_kind, _ring, _sector, _maze.GeometryKey, depthShow), baseColor, _maze.WallWidthNow, _visualAlpha, hiddenAlpha, heat, HashCode.Combine(drawn, glow, _maze.WallMaterial), HashCode.Combine(_maze.WallTextureLength, transform.rotation));
             if (key == _drawnKey) return;
             _drawnKey = key;
 
@@ -189,6 +189,7 @@ namespace EyeMaze
                 float outer = Mathf.Lerp(inner, _maze.RingOuter(_ring), drawn);
                 Shapes.SetPoints(_line, new[] { Shapes.Polar(outer, a), Shapes.Polar(inner, a) }, false);
             }
+            _maze.Reshape(_line);
             // 드러난 상처는 굵게 그리고, 새기거나 번쩍이는 동안 더 굵고 흰빛에 가깝게 그린다.
             _line.widthMultiplier = _maze.WallWidthNow * (IsHidden ? _maze.HiddenWallWidthScale * (1f + heat * 0.6f) : 1f) * (1f + glow);
             // Play 중에만 벽 결 그림을 벽 굵기에 맞춘 길이로 반복해 입힌다. 에디트 모드에서는 저장된 선 재질을 그대로 둔다.

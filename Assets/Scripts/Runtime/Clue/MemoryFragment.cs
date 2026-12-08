@@ -163,7 +163,7 @@ namespace EyeMaze
             if (_maze == null) _maze = GetComponentInParent<IrisMaze>();
             if (_maze == null || _line == null) return;
             // 기억의 자리 상태와 색이 바뀌어도 다시 그린다
-            int key = HashCode.Combine(HashCode.Combine(_ring, _sector, _maze.GeometryKey, _collected, _color, _maze.WallAlpha, _maze.Focus), _seen, _seenColor, _seenSprite, DepthShow);
+            int key = HashCode.Combine(HashCode.Combine(_ring, _sector, _maze.GeometryKey, _collected, _color, _maze.WallAlpha, _maze.Focus), _seen, _seenColor, _seenSprite, HashCode.Combine(DepthShow, transform.parent.rotation));
             if (key == _drawnKey)
             {
                 // 그림이 그대로여도 Play 중에는 맥동 색을 매 프레임 갱신
@@ -174,7 +174,7 @@ namespace EyeMaze
 
             // 미로 크기를 잠깐 줄여도 저장된 자리는 그대로 두고, 그릴 자리만 미로 안으로 맞춘다.
             int ring = Mathf.Clamp(_ring, 0, _maze.Rings - 1);
-            transform.localPosition = _maze.CellLocal(ring, _maze.Mod(_sector));
+            transform.localPosition = _maze.Shown(transform.parent, _maze.CellLocal(ring, _maze.Mod(_sector)));
             transform.localRotation = Quaternion.identity;
             // 본체를 마름모로 그리고 표시 색을 공용 프로퍼티로 계산
             DrawDiamond(_line, BodyDiameter);
@@ -257,7 +257,7 @@ namespace EyeMaze
         void LateUpdate()
         {
             if (!Application.isPlaying || _maze == null) return;
-            Vector3 world = transform.parent.TransformPoint(_maze.CellLocal(_ring, _sector));
+            Vector3 world = transform.parent.TransformPoint(_maze.Shown(transform.parent, _maze.CellLocal(_ring, _sector)));
             transform.SetPositionAndRotation(SnapToScreenPixel(world), Quaternion.identity);
         }
 
