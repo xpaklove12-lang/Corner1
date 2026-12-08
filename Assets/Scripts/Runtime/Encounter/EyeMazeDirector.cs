@@ -377,6 +377,16 @@ namespace EyeMaze
         public void SetBlinkPaused(bool paused) => _state.BlinkPaused = paused;
 
         /// <summary>
+        /// 대화 칸에 알림 글을 띄운다. text를 사용하며, 대화 칸 글을 바꾼다.
+        /// </summary>
+        public void ShowNotice(string text) => Messages.Show(text);
+
+        /// <summary>
+        /// 시선이 잠긴 문에 막힌 것과 같이 처리해 문 앞 대화를 연다. gate를 사용하며, 기다리는 계기를 바꾼다.
+        /// </summary>
+        public void TouchGate(MazeGate gate) => Explorer.GateBlocked(gate);
+
+        /// <summary>
         /// 단서 칸을 키로 다루는 동안 시선 이동을 멈춘다.
         /// browsing을 사용하며, 상태의 PanelBrowsing을 바꾼다.
         /// </summary>

@@ -73,6 +73,8 @@ namespace EyeMaze
 
         private GridMoveSettings Grid => _grid;
         private GridStepper Stepper => _stepper ??= new GridStepper(this);
+        /// <summary>켜면 이동 입력을 받지 않고 바깥의 자동 걷기가 시선을 옮긴다. 심연에서는 입력을 받는다.</summary>
+        public bool ExternalDrive { get; set; }
         /// <summary>시선이 움직였을 때</summary>
         public event Action Moved;
         /// <summary>지나갈 수 없는 잠긴 문에 막혔을 때. 막은 문을 넘긴다</summary>
@@ -207,6 +209,7 @@ namespace EyeMaze
         {
             // 들여다보는 중이 아니거나 깜빡임, 문 연출, 대화 칸의 글, 열쇠 끼우기 중이면 이동 입력을 받지 않는다.
             if (_context.SteerBlocked) { _velocity = Vector2.zero; return; }
+            if (ExternalDrive && !_context.InAbyss) { _velocity = Vector2.zero; return; }
             // 밀려나는 동안에는 이동 입력을 받지 않는다.
             if (_knockbackT >= 0f) { _velocity = Vector2.zero; return; }
             // 칸 단위 이동은 미로 안에서만 쓰고, 심연에서는 아래의 자유 이동을 쓴다.
@@ -318,6 +321,17 @@ namespace EyeMaze
             Cursor.SnapTo(ring, sector);
             _bumpFlash = 1f;
             _glitch.Start(Maze, _glitchSeconds);
+        }
+
+        /// <summary>
+        /// 시선을 벽 판정 없이 주어진 자리에 놓고 움직였다고 알린다. 자동 걷기가 쓴다.
+        /// radius, angle을 사용하며, 시선 위치를 바꾸고 Moved를 알린다.
+        /// </summary>
+        public void Place(float radius, float angle)
+        {
+            Cursor.Radius = radius;
+            Cursor.Angle = Mathf.Repeat(angle, 360f);
+            Moved?.Invoke();
         }
 
         /// <summary>
