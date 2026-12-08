@@ -311,11 +311,17 @@ namespace EyeMaze
 
         /// <summary>
         /// 손님이 방에 있는지에 맞춰 그림을 켜고, 막 들어왔으면 문 쪽에서 자리로 옮기며 서서히 보이게 한다.
-        /// 방을 떠나면 들어올 때의 거리와 시간을 거꾸로 써서 문 쪽으로 밀려나며 사라지고, 다 사라지면 나감 대기 표시를 켠다.
+        /// 방을 떠나면 들어올 때의 거리와 시간을 거꾸로 써서 문 쪽으로 밀려나며 사라지고, 다 사라지면 나감 대기 표시를 켠다. 손님이 지정되지 않은 씬이면 그림을 끈다.
         /// dt, _guest.Present, _enterOffset, _enterDuration, _guestBrightness를 사용하며, 손님 그림의 위치와 색, _guestT, 앉음·나감 대기 표시를 바꾼다.
         /// </summary>
         private void UpdateGuest(float dt)
         {
+            // 손님 없이 혼자 있는 방에서는 손님 그림을 끄고 더 다루지 않는다.
+            if (_guest == null)
+            {
+                if (_guestSprite.enabled) _guestSprite.enabled = false;
+                return;
+            }
             bool present = _guest.Present;
             // 첫 프레임에는 이미 앉아 있던 손님을 들어오는 중으로 보지 않는다.
             if (!_guestInit) { _guestInit = true; _guestWasPresent = present; }

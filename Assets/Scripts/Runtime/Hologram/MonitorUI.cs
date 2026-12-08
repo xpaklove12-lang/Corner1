@@ -24,6 +24,8 @@ namespace EyeMaze
         [SerializeField] private MonitorPower _power;
         [Tooltip("이 씬의 책상 손님과 그 사람의 기록 정보. 손님이 방에 들어오면 만난 사람이 된다")]
         [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
+        [Tooltip("확대 화면에서 ← →로 넘겨 보는 관리자들. 이 순서로 보이고, 만나지 않은 관리자는 이름과 사진 없이 기본 정보만 보인다")]
+        [SerializeField] private HologramProfile[] _managers = new HologramProfile[0];
 
         [Header("모니터")]
         [Tooltip("모니터 그림. 이 그림 영역 안을 누르면 확대한다")]
@@ -218,7 +220,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _visitors = new HologramVisitors(_guests, _flow);
+            _visitors = new HologramVisitors(_guests, _managers, _flow);
             // 확대에 검은 막과 암전 시간표 값을 넘김
             _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _flatVolume, _dimSeconds, _blackSeconds, _brightenSeconds,
                 _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
@@ -488,28 +490,29 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 다른 만난 사람으로 고른 사람을 옮긴다.
-        /// step(-1 앞, 1 뒤)과 HologramRecords.Met을 사용하며, _selected를 바꾼다.
+        /// 넘겨 보는 사람 목록에서 다음이나 앞 사람으로 고른 사람을 옮긴다.
+        /// step(-1 앞, 1 뒤)과 _visitors.Roster를 사용하며, _selected를 바꾼다.
         /// </summary>
         private void StepSelection(int step)
         {
-            IReadOnlyList<HologramProfile> met = HologramRecords.Met;
-            if (met.Count == 0) return;
+            IReadOnlyList<HologramProfile> roster = _visitors.Roster();
+            if (roster.Count == 0) return;
             int index = 0;
-            for (int i = 0; i < met.Count; i++)
-                if (met[i] == _selected) index = i;
-            index = (index + step + met.Count) % met.Count;
-            _selected = met[index];
+            for (int i = 0; i < roster.Count; i++)
+                if (roster[i] == _selected) index = i;
+            index = (index + step + roster.Count) % roster.Count;
+            _selected = roster[index];
         }
 
         /// <summary>
         /// 사람 칸을 눌러 그 사람을 고른다.
-        /// index(칸 순서)와 HologramRecords.Met을 사용하며, _selected를 바꾼다.
+        /// index(칸 순서)와 _visitors.Roster를 사용하며, _selected를 바꾼다.
         /// </summary>
         private void SelectMet(int index)
         {
-            if (!IsOpen || index >= HologramRecords.Met.Count) return;
-            _selected = HologramRecords.Met[index];
+            IReadOnlyList<HologramProfile> roster = _visitors.Roster();
+            if (!IsOpen || index >= roster.Count) return;
+            _selected = roster[index];
         }
 
         /// <summary>
@@ -520,11 +523,12 @@ namespace EyeMaze
         {
             HologramProfile p = _selected;
             bool writing = p != null && WritingNow;
-            _profileView.DrawFrame(p, writing);
+            IReadOnlyList<HologramProfile> roster = _visitors.Roster();
+            _profileView.DrawFrame(p, writing, roster);
             if (p == null) return;
             int done = HologramRecordText.DoneSlots(p);
             int consults = HologramRecords.Consulted(p) + (_visitors.InRoom(p) ? 1 : 0);
-            _profileView.DrawPerson(p, _writeBlend, done, consults);
+            _profileView.DrawPerson(p, _writeBlend, done, consults, roster);
             // 저장하면 저장 점을 밝게 켰다가 원래 밝기로 돌린다.
             if (_saveDotTimer > 0f) _saveDot.color = Color.Lerp(_saveDot.color, _saveDotLit, _saveDotTimer / _saveDotSeconds);
             // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.

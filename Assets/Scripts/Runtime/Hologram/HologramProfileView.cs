@@ -51,36 +51,36 @@ namespace EyeMaze
 
         /// <summary>
         /// 사람 정보 묶음의 켜짐과 사람 고르는 줄을 그린다. 고른 사람이 없으면 묶음을 끈다.
-        /// selected와 writing을 사용하며, 묶음과 사람 칸의 켜짐과 모습을 바꾼다.
+        /// selected, writing, roster(넘겨 보는 사람 목록)를 사용하며, 묶음과 사람 칸의 켜짐과 모습을 바꾼다.
         /// </summary>
-        public void DrawFrame(HologramProfile selected, bool writing)
+        public void DrawFrame(HologramProfile selected, bool writing, IReadOnlyList<HologramProfile> roster)
         {
             bool any = selected != null;
             HologramView.SetActive(_ui.PersonPanel, any);
             HologramView.SetActive(_ui.RecordPanel, any);
             if (_ui.PersonIndex.enabled != any) _ui.PersonIndex.enabled = any;
             HologramView.SetActive(_ui.ViewControls, !writing);
-            DrawTabs(selected);
+            DrawTabs(selected, roster);
         }
 
         /// <summary>
         /// 고른 사람의 정보를 그린다.
-        /// p, writeBlend(쓰는 동안 색으로 섞는 정도 0~1), done(다 쓴 칸 수), consults(상담 수)를 사용하며, 사진, 이름, 기본 정보, 기록 수, 순번, 밝기를 바꾼다.
+        /// p, writeBlend(쓰는 동안 색으로 섞는 정도 0~1), done(다 쓴 칸 수), consults(상담 수), roster(넘겨 보는 사람 목록)를 사용하며, 사진, 이름, 기본 정보, 기록 수, 순번, 밝기를 바꾼다.
         /// </summary>
-        public void DrawPerson(HologramProfile p, float writeBlend, int done, int consults)
+        public void DrawPerson(HologramProfile p, float writeBlend, int done, int consults, IReadOnlyList<HologramProfile> roster)
         {
             // 쓰기 덮개가 서서히 깔리고 걷히도록 쓰는 동안 색을 섞는 정도로 받는다.
             foreach (HologramTone tone in _ui.Tones) tone.Apply(writeBlend);
-            _ui.Photo.sprite = p.Photo != null ? p.Photo : _ui.UnknownPhoto;
+            // 만나지 않은 사람은 사진이 있어도 보이지 않는다.
+            _ui.Photo.sprite = p.Photo != null && HologramRecords.HasMet(p) ? p.Photo : _ui.UnknownPhoto;
             _ui.Name.text = HologramRecordText.NameOf(p);
             _ui.Info.text = string.Join(INFO_JOIN, p.InfoText().Split('\n'));
             _ui.Summary.text = Strings.Get("holo.summary", ("consults", Mathf.Max(consults, done)), ("records", done));
             _ui.RecordCount.text = done.ToString();
-            IReadOnlyList<HologramProfile> met = HologramRecords.Met;
             int index = 0;
-            for (int i = 0; i < met.Count; i++)
-                if (met[i] == p) index = i;
-            _ui.PersonIndex.text = $"{index + 1} / {Mathf.Max(1, met.Count)}";
+            for (int i = 0; i < roster.Count; i++)
+                if (roster[i] == p) index = i;
+            _ui.PersonIndex.text = $"{index + 1} / {Mathf.Max(1, roster.Count)}";
         }
 
         /// <summary>
@@ -106,22 +106,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 사람 고르는 줄을 그린다. 만난 사람이 둘 이상일 때만 만난 사람 수만큼 칸을 켜고, 고른 사람 칸에 밑줄을 긋는다.
-        /// HologramRecords.Met과 selected를 사용하며, 사람 칸의 켜짐, 얼굴, 이름, 글꼴, 색, 밑줄을 바꾼다.
+        /// 사람 고르는 줄을 그린다. 넘겨 보는 사람이 둘 이상일 때만 그 수만큼 칸을 켜고, 고른 사람 칸에 밑줄을 긋는다.
+        /// roster(넘겨 보는 사람 목록)와 selected를 사용하며, 사람 칸의 켜짐, 얼굴, 이름, 글꼴, 색, 밑줄을 바꾼다.
         /// </summary>
-        private void DrawTabs(HologramProfile selected)
+        private void DrawTabs(HologramProfile selected, IReadOnlyList<HologramProfile> roster)
         {
-            IReadOnlyList<HologramProfile> met = HologramRecords.Met;
             for (int i = 0; i < _ui.Tabs.Length; i++)
             {
                 HologramPersonTab tab = _ui.Tabs[i];
-                // 만난 사람이 한 명이면 큰 이름이 곧 그 사람이므로 고르는 줄을 두지 않는다.
-                bool on = selected != null && met.Count > 1 && i < met.Count;
+                // 넘겨 볼 사람이 한 명이면 큰 이름이 곧 그 사람이므로 고르는 줄을 두지 않는다.
+                bool on = selected != null && roster.Count > 1 && i < roster.Count;
                 HologramView.SetActive(tab.Root.gameObject, on);
                 if (!on) continue;
-                bool chosen = met[i] == selected;
-                tab.Face.sprite = met[i].Avatar != null ? met[i].Avatar : _ui.UnknownAvatar;
-                tab.Label.text = HologramRecordText.NameOf(met[i]);
+                bool chosen = roster[i] == selected;
+                tab.Face.sprite = roster[i].Avatar != null && HologramRecords.HasMet(roster[i]) ? roster[i].Avatar : _ui.UnknownAvatar;
+                tab.Label.text = HologramRecordText.NameOf(roster[i]);
                 tab.Label.font = chosen ? _ui.TabSelectedFont : _ui.TabFont;
                 tab.Label.color = chosen ? _ui.TabSelectedColor : _ui.TabColor;
                 HologramView.SetActive(tab.Underline.gameObject, chosen);

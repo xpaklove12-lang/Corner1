@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -11,6 +12,8 @@ namespace EyeMaze
     public class HologramVisitors
     {
         private readonly HologramGuest[] _guests;
+        private readonly HologramProfile[] _managers;
+        private readonly List<HologramProfile> _roster = new List<HologramProfile>();
         private readonly GameFlow _flow;
         private readonly bool[] _guestWasPresent;
         private readonly ClientCase[] _guestCases;
@@ -24,12 +27,13 @@ namespace EyeMaze
         public bool WaitingForRecord => Alone && !HologramRecordText.Complete(_aloneProfile);
 
         /// <summary>
-        /// 이 씬의 손님 짝과 흐름을 받아 만든다.
-        /// guests와 flow를 사용하며, 손님별 첫 상담과 방에 있었는지의 기록을 준비한다.
+        /// 이 씬의 손님 짝, 넘겨 보는 관리자, 흐름을 받아 만든다.
+        /// guests, managers, flow를 사용하며, 손님별 첫 상담과 방에 있었는지의 기록을 준비한다.
         /// </summary>
-        public HologramVisitors(HologramGuest[] guests, GameFlow flow)
+        public HologramVisitors(HologramGuest[] guests, HologramProfile[] managers, GameFlow flow)
         {
             _guests = guests;
+            _managers = managers;
             _flow = flow;
             _guestWasPresent = new bool[guests.Length];
             _guestCases = new ClientCase[guests.Length];
@@ -107,7 +111,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 확대하지 않은 동안 보일 사람을 정한다. 방에 있는 사람, 혼자 남은 시간의 사람, 가장 최근에 만난 사람 순서로 고른다.
+        /// 확대하지 않은 동안 보일 사람을 정한다. 방에 있는 사람, 혼자 남은 시간의 사람, 가장 최근에 만난 사람, 넘겨 보는 목록의 첫 사람 순서로 고른다.
         /// _guests, Alone, HologramRecords.LastMet을 사용하며, 고른 사람(없으면 null)을 반환한다.
         /// </summary>
         public HologramProfile DefaultSelection()
@@ -115,7 +119,24 @@ namespace EyeMaze
             foreach (HologramGuest g in _guests)
                 if (g.Guest.Present) return g.Profile;
             if (Alone) return _aloneProfile;
-            return HologramRecords.LastMet;
+            if (HologramRecords.LastMet != null) return HologramRecords.LastMet;
+            // 아무도 만나지 않았으면 넘겨 보는 목록의 첫 사람을 보인다.
+            IReadOnlyList<HologramProfile> roster = Roster();
+            return roster.Count > 0 ? roster[0] : null;
+        }
+
+        /// <summary>
+        /// 확대 화면에서 넘겨 보는 사람 목록을 만든다. 관리자를 정한 순서대로 먼저 두고, 관리자가 아닌 만난 사람을 만난 순서대로 뒤에 붙인다.
+        /// _managers와 HologramRecords.Met을 사용하며, 다시 채운 _roster를 반환한다.
+        /// </summary>
+        public IReadOnlyList<HologramProfile> Roster()
+        {
+            _roster.Clear();
+            foreach (HologramProfile m in _managers)
+                if (m != null && !_roster.Contains(m)) _roster.Add(m);
+            foreach (HologramProfile p in HologramRecords.Met)
+                if (!_roster.Contains(p)) _roster.Add(p);
+            return _roster;
         }
 
         /// <summary>

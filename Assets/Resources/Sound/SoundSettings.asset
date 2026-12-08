@@ -542,6 +542,8 @@ MonoBehaviour:
   _sceneLoops:
   - _sceneName: FacilityEnd
     _loop: 1
+  - _sceneName: CounselorRoom
+    _loop: 1
   _sceneLines:
   - _sceneId: special
     _sceneName: 

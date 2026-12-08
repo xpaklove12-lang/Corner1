@@ -141,6 +141,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 사람을 만난 적이 있는지 가져온다.
+        /// profile과 _met을 사용하며, 만난 적이 있으면 true를 반환한다.
+        /// </summary>
+        public static bool HasMet(HologramProfile profile)
+        {
+            return profile != null && _met.Contains(profile);
+        }
+
+        /// <summary>
         /// 사람의 이름을 알게 된 것으로 적는다. 한 번 적으면 씬이 넘어가도 남는다.
         /// profile을 사용하며, _nameKnown을 바꾼다.
         /// </summary>
