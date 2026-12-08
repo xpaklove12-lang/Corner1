@@ -1,0 +1,13 @@
+scene,book,sentences,memo
+combine_elsewhere,fac_bulged_bulkhead,2,도착했을 땐 이미 끝나 있었다
+combine_elsewhere,fac_location_log,1|2,승강기에 갇혔다
+combine_sleepers,fac_burnt_capsules,2,사람들이 보이지 않는다
+combine_sleepers,fac_struck_list,1|2,이름에 줄을 긋는다
+combine_lost_people,fac_burnt_capsules,2,
+combine_lost_people,fac_struck_list,1|2,
+combine_lost_people,fac_accident_record,3|5,시신 처리를 의논한다
+combine_new_wound,fac_spec_sheet,2,그날 팔은 말끔했다
+combine_new_wound,fac_soot,2,상처가 넓어졌다
+combine_self_wound,fac_spec_sheet,2,
+combine_self_wound,fac_soot,2,
+combine_self_wound,fac_night_torch,2|3,고칠 것 없이 토치에 불을 붙인다
