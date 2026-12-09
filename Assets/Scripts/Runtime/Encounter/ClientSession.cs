@@ -179,6 +179,17 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// text의 첫 줄이 지금 손님 대사 파일에서 손님의 거짓말(speaker=lie)로 표시한 줄인지 본다.
+        /// text와 지금 케이스의 대화를 사용하며, 거짓말 줄이면 true를 반환한다.
+        /// </summary>
+        public bool IsLieLine(string text)
+        {
+            DialogueScript script = Script;
+            if (script == null || string.IsNullOrEmpty(text)) return false;
+            return script.IsLie(text.Split('\n')[0]);
+        }
+
+        /// <summary>
         /// 계산 플래그의 condition에서 쓰는 수치를 알려준다. 신뢰(trust)는 값을 주지 않아 신뢰로 계산하는 플래그는 늘 꺼져 있다.
         /// name(dilation)을 사용하며, 지금 상대의 값 또는 null을 반환한다.
         /// </summary>

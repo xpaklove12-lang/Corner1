@@ -33,6 +33,9 @@ namespace EyeMaze
         /// <summary>한마디 장면의 speaker 칸에 이 값을 쓰면 주인공의 말로 기록한다</summary>
         public const string PlayerSpeaker = "player";
 
+        /// <summary>scene과 reply의 speaker 칸에 이 값을 쓰면 그 줄은 손님의 거짓말이다. 붉은 파형이 나오고 Space로 반격한다</summary>
+        public const string LieSpeaker = "lie";
+
         /// <summary>선택지 하나</summary>
         public class Choice
         {
@@ -71,6 +74,8 @@ namespace EyeMaze
         private readonly Dictionary<string, Node> _byId = new Dictionary<string, Node>();
         // speaker 칸에 player를 적은 상황 글과 반응 줄. 책상 화면에서 손님 그림을 어둡게 할 줄이다.
         private readonly HashSet<string> _thoughtLines = new HashSet<string>();
+        // speaker 칸에 lie를 적은 상황 글과 반응 줄. 손님의 거짓말이라 반격 박자가 붉게 나온다.
+        private readonly HashSet<string> _lieLines = new HashSet<string>();
 
         public string Name { get; private set; }
         public IReadOnlyList<Node> Nodes => _nodes;
@@ -95,6 +100,12 @@ namespace EyeMaze
         /// line(대화 칸에 뜬 한 줄)을 사용하며, 생각 줄이면 true를 반환한다.
         /// </summary>
         public bool IsThought(string line) => _thoughtLines.Contains(line);
+
+        /// <summary>
+        /// 대사 파일에서 손님의 거짓말(speaker=lie)로 표시한 상황 글이나 반응 줄인지 본다.
+        /// line(대화 칸에 뜬 한 줄)을 사용하며, 거짓말 줄이면 true를 반환한다.
+        /// </summary>
+        public bool IsLie(string line) => _lieLines.Contains(line);
 
         /// <summary>
         /// 이 대화에서 선택지가 켜는 플래그를 모두 모은다.
@@ -206,6 +217,7 @@ namespace EyeMaze
             };
             if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
             if (node.Speaker == PlayerSpeaker && node.Situation.Length > 0) s._thoughtLines.Add(node.Situation);
+            if (node.Speaker == LieSpeaker && node.Situation.Length > 0) s._lieLines.Add(node.Situation);
             s._byId[id] = node;
             s._nodes.Add(node);
             return node;
@@ -248,8 +260,9 @@ namespace EyeMaze
             string line = Text(r["text"]);
             if (line.Length == 0) { s.Errors.Add($"{r.Line}행 reply 줄의 text 칸이 비어 있다."); return; }
             string speaker = r["speaker"];
-            if (speaker.Length > 0 && speaker != PlayerSpeaker) s.Errors.Add($"{r.Line}행 reply 줄의 speaker는 비우거나 {PlayerSpeaker}(주인공의 생각)만 쓴다: {speaker}");
+            if (speaker.Length > 0 && speaker != PlayerSpeaker && speaker != LieSpeaker) s.Errors.Add($"{r.Line}행 reply 줄의 speaker는 비우거나 {PlayerSpeaker}(주인공의 생각), {LieSpeaker}(손님의 거짓말)만 쓴다: {speaker}");
             if (speaker == PlayerSpeaker) s._thoughtLines.Add(line);
+            if (speaker == LieSpeaker) s._lieLines.Add(line);
             choice.Response = choice.Response.Length == 0 ? line : choice.Response + "\n" + line;
         }
 

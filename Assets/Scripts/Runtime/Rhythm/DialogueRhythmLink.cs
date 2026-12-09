@@ -15,7 +15,7 @@ namespace EyeMaze
         [SerializeField] private RhythmWavePuzzle _puzzle;
 
         [Header("거짓말")]
-        [Tooltip("손님이 거짓말을 하는 줄. 줄에 이 글이 들어 있으면 붉은 파형이 나오고 Space로 반격한다. 나머지 줄은 잔잔한 파형만 흐른다")]
+        [Tooltip("대사 파일의 speaker=lie 말고 글로 거짓말 줄을 더 정할 때 쓴다. 줄에 이 글이 들어 있으면 붉은 파형이 나오고 Space로 반격한다. 나머지 줄은 잔잔한 파형만 흐른다")]
         [SerializeField] private List<string> _lieLines = new List<string>();
 
         [Header("잔잔한 파형")]
@@ -40,25 +40,25 @@ namespace EyeMaze
 
         private void OnEnable()
         {
-            _dialogue.SpokenLineShown += OnLineShown;
-            _dialogue.SpokenLineEnded += OnLineEnded;
+            _dialogue.LineShown += OnLineShown;
+            _dialogue.LineEnded += OnLineEnded;
         }
 
         private void OnDisable()
         {
-            _dialogue.SpokenLineShown -= OnLineShown;
-            _dialogue.SpokenLineEnded -= OnLineEnded;
+            _dialogue.LineShown -= OnLineShown;
+            _dialogue.LineEnded -= OnLineEnded;
         }
 
         /// <summary>
         /// 말 한 줄이 나오면 글에서 봉우리를 뽑아 퍼즐 한 판을 시작한다.
-        /// raw(보이는 글)를 사용하며, 퍼즐 상태를 바꾼다.
+        /// raw(보이는 글)와 markedLie(대사 파일이 거짓말로 표시한 줄인지)를 사용하며, 퍼즐 상태를 바꾼다.
         /// </summary>
-        private void OnLineShown(string raw)
+        private void OnLineShown(string raw, bool markedLie)
         {
             List<float> times = new List<float>();
             List<float> heights = new List<float>();
-            bool lie = IsLie(raw);
+            bool lie = markedLie || IsLie(raw);
             BuildPeaks(raw, times, heights, lie);
             if (times.Count == 0) { _puzzle.Close(); return; }
             _puzzle.StartLine(times, heights, lie ? Mathf.CeilToInt(times.Count * _requiredRatio) : 1, lie);

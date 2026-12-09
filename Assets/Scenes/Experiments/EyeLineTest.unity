@@ -1781,6 +1781,8 @@ MonoBehaviour:
   _jitter: 0.35
   _barColor: {r: 0.55, g: 0.75, b: 0.95, a: 0.9}
   _hitColor: {r: 1, g: 1, b: 1, a: 1}
+  _lieColor: {r: 0.95, g: 0.25, b: 0.28, a: 0.95}
+  _lieHitColor: {r: 1, g: 0.85, b: 0.85, a: 1}
   _missColor: {r: 0.3, g: 0.35, b: 0.45, a: 0.5}
   _hitWindow: 0.18
   _roundGap: 0.8
@@ -1852,6 +1854,62 @@ MonoBehaviour:
       Height: 0.6
       HalfWidth: 0.35
     - Time: 5.6
+      Height: 0.9
+      HalfWidth: 0.35
+    RequiredHits: 3
+  - Peaks:
+    - Time: 2.05
+      Height: 0.8
+      HalfWidth: 0.35
+    - Time: 3.25
+      Height: 1
+      HalfWidth: 0.35
+    - Time: 4.25
+      Height: 0.6
+      HalfWidth: 0.35
+    - Time: 5.65
+      Height: 0.9
+      HalfWidth: 0.35
+    RequiredHits: 3
+  - Peaks:
+    - Time: 2.05
+      Height: 0.8
+      HalfWidth: 0.35
+    - Time: 3.25
+      Height: 1
+      HalfWidth: 0.35
+    - Time: 4.25
+      Height: 0.6
+      HalfWidth: 0.35
+    - Time: 5.65
+      Height: 0.9
+      HalfWidth: 0.35
+    RequiredHits: 3
+  - Peaks:
+    - Time: 2.05
+      Height: 0.8
+      HalfWidth: 0.35
+    - Time: 3.25
+      Height: 1
+      HalfWidth: 0.35
+    - Time: 4.25
+      Height: 0.6
+      HalfWidth: 0.35
+    - Time: 5.65
+      Height: 0.9
+      HalfWidth: 0.35
+    RequiredHits: 3
+  - Peaks:
+    - Time: 2.05
+      Height: 0.8
+      HalfWidth: 0.35
+    - Time: 3.25
+      Height: 1
+      HalfWidth: 0.35
+    - Time: 4.25
+      Height: 0.6
+      HalfWidth: 0.35
+    - Time: 5.65
       Height: 0.9
       HalfWidth: 0.35
     RequiredHits: 3
@@ -2839,7 +2897,7 @@ MonoBehaviour:
   - {fileID: 1854343260}
   _fadeSeconds: 1.5
   _drawSeconds: 1.2
-  _piecesPerSolve: 2
+  _piecesPerSolve: 1
   _allDrawn:
     m_PersistentCalls:
       m_Calls:
