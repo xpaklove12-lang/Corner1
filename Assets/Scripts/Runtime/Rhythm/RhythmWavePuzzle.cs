@@ -65,6 +65,10 @@ namespace EyeMaze
         [Tooltip("라운드. 하나 풀 때마다 눈의 선이 늘어난다")]
         [SerializeField] private List<Round> _rounds = new List<Round>();
 
+        [Header("시작")]
+        [Tooltip("켜면 씬이 시작될 때 바로 퍼즐을 연다. 시험용이다")]
+        [SerializeField] private bool _openOnStart;
+
         [Header("이벤트")]
         [Tooltip("라운드 하나를 풀 때마다 부른다")]
         [SerializeField] private UnityEvent _roundSolved = new UnityEvent();
@@ -109,6 +113,11 @@ namespace EyeMaze
         {
             _running = false;
             if (_root != null) _root.SetActive(false);
+        }
+
+        private void Start()
+        {
+            if (_openOnStart) Open();
         }
 
         private void Update()
