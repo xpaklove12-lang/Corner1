@@ -44,8 +44,8 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _firstDelay = 1.2f;
         [Tooltip("잡아야 하는 봉우리 비율. 올림해서 최소 1개다")]
         [SerializeField, Range(0.1f, 1f)] private float _requiredRatio = 0.6f;
-        [Tooltip("이 글자 수보다 짧은 줄에는 파형을 열지 않는다")]
-        [SerializeField, Min(0)] private int _minChars = 8;
+        [Tooltip("거짓말 줄에서 만드는 붉은 봉우리의 가장 적은 수. 글이 짧아도 이만큼은 나온다")]
+        [SerializeField, Min(1)] private int _minLiePeaks = 3;
 
         // 글이 다 찍힌 채 기다린 시간
         private float _idle;
@@ -124,7 +124,7 @@ namespace EyeMaze
         /// </summary>
         private void BuildPeaks(string text, List<float> times, List<float> heights, bool lie)
         {
-            if (string.IsNullOrEmpty(text) || (lie && text.Length < _minChars)) return;
+            if (string.IsNullOrEmpty(text)) return;
             float t = 0f;
             float firstDelay = lie ? _firstDelay : 0f;
             float minGap = lie ? _minGap : 0.1f;
@@ -140,11 +140,22 @@ namespace EyeMaze
                 if (!wordEnd) continue;
                 int length = i - wordStart + 1;
                 wordStart = i + 1;
-                if (length < 2 || t < firstDelay || t - lastPeak < minGap) continue;
-                times.Add(t);
+                if (length < 2) continue;
+                // 거짓말 줄은 글이 짧아도 누를 수 있게 첫 봉우리 시각과 봉우리 간격을 지켜 뒤로 민다.
+                float peakTime = lie ? Mathf.Max(t, lastPeak + minGap) : t;
+                if (peakTime - lastPeak < minGap) continue;
+                times.Add(peakTime);
                 heights.Add(lie ? Mathf.Clamp(0.5f + length * 0.1f, 0.5f, 1f) : Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
-                lastPeak = t;
+                lastPeak = peakTime;
                 if (lie && times.Count >= _maxPeaks) break;
+            }
+            if (!lie) return;
+            // 글에서 봉우리가 모자라면 같은 간격으로 채워 거짓말 줄에는 늘 누를 봉우리가 있게 한다.
+            while (times.Count < _minLiePeaks)
+            {
+                lastPeak += minGap;
+                times.Add(lastPeak);
+                heights.Add(1f);
             }
         }
     }
