@@ -155,6 +155,18 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 가장 나중에 그린 조각 하나를 지운다. 잘못 눌러 패널티를 받았을 때 부른다. 선을 긋는 중이거나 그린 조각이 없으면 하지 않는다.
+        /// 입력값은 없으며, 그려진 수와 눈 그림의 투명도를 바꾼다.
+        /// </summary>
+        public void EraseLast()
+        {
+            if (!_ready || _running || _drawn <= 0) return;
+            _drawn--;
+            if (_order[_drawn] != null) _order[_drawn].positionCount = 0;
+            SetSpritesAlpha(0f);
+        }
+
+        /// <summary>
         /// 기다리는 조각을 하나씩 천천히 긋는다. 모두 그려지면 알린다.
         /// 입력값은 없으며, 선 조각의 점 수와 그려진 수를 바꾼다.
         /// </summary>

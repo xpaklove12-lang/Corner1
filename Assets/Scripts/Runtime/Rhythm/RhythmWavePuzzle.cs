@@ -59,13 +59,23 @@ namespace EyeMaze
         [Tooltip("못 잡았을 때 같은 붉은 봉우리가 다시 오기까지 기다리는 시간(초)")]
         [SerializeField, Min(0f)] private float _retryGap = 1.2f;
 
+        [Header("패널티")]
+        [Tooltip("진실 줄에서 Space를 누르거나, 거짓 줄에서 봉우리가 없는 때 눌렀을 때 파형이 이 색으로 변한다")]
+        [SerializeField] private Color _penaltyColor = new Color(0.35f, 0.15f, 0.2f, 0.9f);
+        [Tooltip("패널티를 받은 뒤 입력이 막히고 파형이 변해 있는 시간(초)")]
+        [SerializeField, Min(0f)] private float _penaltySeconds = 1f;
+
         [Header("이벤트")]
+        [Tooltip("잘못 눌러 패널티를 받았을 때 부른다")]
+        [SerializeField] private UnityEvent _penalty = new UnityEvent();
         [Tooltip("거짓말에 반격했을 때(정해진 수를 잡았을 때) 부른다")]
         [SerializeField] private UnityEvent _roundSolved = new UnityEvent();
 
         private readonly List<Peak> _peaks = new List<Peak>();
         private float[] _noise = new float[0];
         private float _time;
+        // 이 시각까지는 패널티로 입력이 막힌다
+        private float _penaltyUntil = -1f;
         private bool _running;
         // 봉우리가 맨 오른쪽 막대에서 기준선까지 흐르는 데 걸리는 시간(초)
         private float _travelSeconds;
@@ -177,9 +187,24 @@ namespace EyeMaze
         {
             if (!_running) return;
             _time += Time.deltaTime;
+            HandlePress();
             if (_lieActive) JudgeLie();
             Prune();
             DrawBars();
+        }
+
+        /// <summary>
+        /// Space 누름을 처리한다. 거짓말 줄에서 봉우리를 맞추면 잡고, 맞추지 못했거나 진실 줄이면 패널티를 준다.
+        /// 입력과 패널티 시간, 봉우리 목록을 사용하며, 봉우리 상태, 잡은 수, 패널티 시각을 바꾸고 패널티 이벤트를 부른다.
+        /// </summary>
+        private void HandlePress()
+        {
+            if (Keyboard.current == null || !Keyboard.current.spaceKey.wasPressedThisFrame) return;
+            if (ModalInput.IsOpen(Modal.DialogueLog | Modal.Situation | Modal.Hologram)) return;
+            if (_time < _penaltyUntil) return;
+            if (_lieActive && TryHit()) return;
+            _penaltyUntil = _time + _penaltySeconds;
+            _penalty.Invoke();
         }
 
         /// <summary>
@@ -188,7 +213,6 @@ namespace EyeMaze
         /// </summary>
         private void JudgeLie()
         {
-            if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame) TryHit();
             bool waiting = false;
             foreach (Peak p in _peaks)
             {
@@ -209,9 +233,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 누른 시각에 가장 가까운 기다리는 거짓말 봉우리를 허용 폭 안이면 잡는다.
-        /// 봉우리 목록을 사용하며, 봉우리 상태와 잡은 수를 바꾼다.
+        /// 봉우리 목록을 사용하며, 봉우리 상태와 잡은 수를 바꾸고 잡았으면 true를 반환한다.
         /// </summary>
-        private void TryHit()
+        private bool TryHit()
         {
             Peak best = null;
             float bestGap = _hitWindow;
@@ -223,9 +247,10 @@ namespace EyeMaze
                 bestGap = gap;
                 best = p;
             }
-            if (best == null) return;
+            if (best == null) return false;
             best.State = PeakState.Hit;
             _hits++;
+            return true;
         }
 
         /// <summary>
@@ -262,6 +287,7 @@ namespace EyeMaze
                     height = h;
                     color = p.State == PeakState.Hit ? _hitColor : p.State == PeakState.Missed ? _missColor : p.Lie ? _lieColor : _barColor;
                 }
+                if (_time < _penaltyUntil) color = _penaltyColor;
                 Vector2 size = rect.sizeDelta;
                 size.y = _idleHeight + height * (_peakHeight - _idleHeight);
                 rect.sizeDelta = size;
