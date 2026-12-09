@@ -36,16 +36,8 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _charsPerSecond = 40f;
         [Tooltip("문장부호 뒤에서 글이 멈추는 시간(초)")]
         [SerializeField, Min(0f)] private float _punctuationPause = 0.12f;
-        [Tooltip("한 줄에서 만드는 봉우리의 가장 많은 수")]
-        [SerializeField, Min(1)] private int _maxPeaks = 4;
-        [Tooltip("봉우리 사이의 가장 짧은 시간(초). 너무 가까우면 누를 수 없다")]
-        [SerializeField, Min(0.2f)] private float _minGap = 0.7f;
-        [Tooltip("첫 봉우리가 나오기 전 기다리는 시간(초)")]
+        [Tooltip("거짓말 줄의 붉은 봉우리가 닿는 가장 이른 시각(초). 글이 짧아도 이보다 일찍 닿지 않는다")]
         [SerializeField, Min(0f)] private float _firstDelay = 1.2f;
-        [Tooltip("잡아야 하는 봉우리 비율. 올림해서 최소 1개다")]
-        [SerializeField, Range(0.1f, 1f)] private float _requiredRatio = 0.6f;
-        [Tooltip("거짓말 줄에서 만드는 붉은 봉우리의 가장 적은 수. 글이 짧아도 이만큼은 나온다")]
-        [SerializeField, Min(1)] private int _minLiePeaks = 3;
 
         // 글이 다 찍힌 채 기다린 시간
         private float _idle;
@@ -95,7 +87,7 @@ namespace EyeMaze
             BuildPeaks(raw, times, heights, lie);
             _puzzle.Open();
             if (times.Count == 0) return;
-            if (lie) _puzzle.StartLie(times, heights, Mathf.CeilToInt(times.Count * _requiredRatio));
+            if (lie) _puzzle.StartLie(times, heights, 1);
             else _puzzle.ScheduleCalm(times, heights);
         }
 
@@ -126,9 +118,7 @@ namespace EyeMaze
         {
             if (string.IsNullOrEmpty(text)) return;
             float t = 0f;
-            float firstDelay = lie ? _firstDelay : 0f;
-            float minGap = lie ? _minGap : 0.1f;
-            float lastPeak = firstDelay - minGap;
+            float lastPeak = -0.1f;
             int wordStart = 0;
             for (int i = 0; i < text.Length; i++)
             {
@@ -136,27 +126,20 @@ namespace EyeMaze
                 if (!char.IsWhiteSpace(c)) t += 1f / _charsPerSecond;
                 bool punct = ".,!?…".IndexOf(c) >= 0;
                 if (punct) t += _punctuationPause;
+                if (lie) continue;
                 bool wordEnd = punct || (i == text.Length - 1) || char.IsWhiteSpace(c);
                 if (!wordEnd) continue;
                 int length = i - wordStart + 1;
                 wordStart = i + 1;
-                if (length < 2) continue;
-                // 거짓말 줄은 글이 짧아도 누를 수 있게 첫 봉우리 시각과 봉우리 간격을 지켜 뒤로 민다.
-                float peakTime = lie ? Mathf.Max(t, lastPeak + minGap) : t;
-                if (peakTime - lastPeak < minGap) continue;
-                times.Add(peakTime);
-                heights.Add(lie ? Mathf.Clamp(0.5f + length * 0.1f, 0.5f, 1f) : Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
-                lastPeak = peakTime;
-                if (lie && times.Count >= _maxPeaks) break;
+                if (length < 2 || t - lastPeak < 0.1f) continue;
+                times.Add(t);
+                heights.Add(Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
+                lastPeak = t;
             }
             if (!lie) return;
-            // 글에서 봉우리가 모자라면 같은 간격으로 채워 거짓말 줄에는 늘 누를 봉우리가 있게 한다.
-            while (times.Count < _minLiePeaks)
-            {
-                lastPeak += minGap;
-                times.Add(lastPeak);
-                heights.Add(1f);
-            }
+            // 거짓말 줄은 봉우리 하나가 글이 다 찍힐 즈음 기준선에 닿고, 그 한 번만 판정한다.
+            times.Add(Mathf.Max(t, _firstDelay));
+            heights.Add(1f);
         }
     }
 }
