@@ -13355,7 +13355,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DialogueRhythmLink
   _dialogue: {fileID: 8590611060361248559}
+  _director: {fileID: 534245099}
   _puzzle: {fileID: 1205787788}
+  _autoAdvance: 1
+  _holdSeconds: 1.2
   _lieLines: []
   _calmHeight: {x: 0.12, y: 0.3}
   _charsPerSecond: 40
