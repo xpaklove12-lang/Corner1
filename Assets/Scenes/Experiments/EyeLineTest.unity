@@ -2774,6 +2774,7 @@ MonoBehaviour:
   _eyePieces:
   - {fileID: 1854343270}
   - {fileID: 1854343269}
+  _lashes:
   - {fileID: 1854343268}
   - {fileID: 1854343267}
   - {fileID: 1854343266}
@@ -2787,6 +2788,8 @@ MonoBehaviour:
     - {fileID: 178596042}
     - {fileID: 1555447518}
   _person: {fileID: 2092417322}
+  _lineOpacity: 0.35
+  _spriteOpacity: 0.4
   _fadeInSprites:
   - {fileID: 1854343261}
   - {fileID: 1854343260}
