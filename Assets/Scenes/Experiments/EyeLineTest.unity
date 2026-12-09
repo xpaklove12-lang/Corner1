@@ -3071,7 +3071,6 @@ MonoBehaviour:
   _person: {fileID: 2092417322}
   _staticLines:
   - {fileID: 1854343270}
-  - {fileID: 1854343269}
   - {fileID: 1854343268}
   - {fileID: 1854343267}
   - {fileID: 1854343266}
@@ -3081,7 +3080,9 @@ MonoBehaviour:
   - {fileID: 1854343262}
   _staticSprites:
   - {fileID: 1854343261}
-  - {fileID: 1854343260}
+  _irisSprite: {fileID: 1854343260}
+  _irisRim: {fileID: 1854343269}
+  _irisOpacity: 0.12
   _lineOpacity: 0.35
   _spriteOpacity: 0.4
   _fadeInSprites: []

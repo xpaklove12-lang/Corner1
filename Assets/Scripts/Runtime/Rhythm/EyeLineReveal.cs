@@ -38,6 +38,14 @@ namespace EyeMaze
         [Tooltip("처음부터 보이는 눈 그림(흰자 그림, 홍채 그림). 배경으로 연하게 보인다")]
         [SerializeField] private List<SpriteRenderer> _staticSprites = new List<SpriteRenderer>();
 
+        [Header("홍채")]
+        [Tooltip("홍채 그림. 처음부터 아주 연하게 보인다")]
+        [SerializeField] private SpriteRenderer _irisSprite;
+        [Tooltip("홍채 테두리 선. 처음부터 아주 연하게 보인다")]
+        [SerializeField] private LineRenderer _irisRim;
+        [Tooltip("홍채 그림과 테두리의 진하기(0~1). 낮을수록 흐리다")]
+        [SerializeField, Range(0f, 1f)] private float _irisOpacity = 0.12f;
+
         [Header("농도")]
         [Tooltip("눈 모양 선의 진하기(0~1). 낮을수록 뒤 배경처럼 연하다. 마음 모양은 그대로 진하다")]
         [SerializeField, Range(0f, 1f)] private float _lineOpacity = 0.35f;
@@ -83,6 +91,10 @@ namespace EyeMaze
             {
                 if (sprite == null) continue;
                 Color c = sprite.color; c.a = _spriteOpacity; sprite.color = c;
+            }
+            if (_irisSprite != null)
+            {
+                Color c = _irisSprite.color; c.a = _irisOpacity; _irisSprite.color = c;
             }
             _ready = true;
         }
@@ -153,6 +165,11 @@ namespace EyeMaze
             foreach (LineRenderer piece in _eyePieces) FadeLine(piece);
             foreach (LineRenderer piece in _lashes) FadeLine(piece);
             foreach (LineRenderer piece in _staticLines) FadeLine(piece);
+            if (_irisRim != null)
+            {
+                Color rim = _irisRim.startColor;
+                if (!Mathf.Approximately(rim.a, _irisOpacity)) { rim.a = _irisOpacity; _irisRim.startColor = rim; _irisRim.endColor = rim; }
+            }
             // 눈 그림이 선을 다시 그려도 아직 그리지 않은 조각은 계속 숨긴다.
             for (int i = _drawn; i < _order.Count; i++)
             {
