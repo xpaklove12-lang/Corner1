@@ -1,0 +1,510 @@
+using System.Collections.Generic;
+
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 눈 안의 링 미로. 스테이지 배치를 읽어 층마다 경계, 벽, 노드를 그리고, 층을 칸 단위로 돌린다.
+    /// 층의 그림은 층마다 따로 묶여 있어 층을 돌리면 벽, 회전 노드, 워프홀이 함께 돈다. 고정 노드는 화면에 고정된다.
+    /// 한 층에는 고정 노드만 두거나, 회전 노드와 워프홀만 둔다. 고정 노드 층은 경계와 벽을 다른 색으로 그린다.
+    /// 동공을 감싸는 경계(가장 안쪽 층의 안쪽 경계)는 돌지 않는다.
+    /// 그림은 Play 중 이 오브젝트 아래에 만들며, 에디트 모드에서는 선택했을 때 기즈모로 지금 스테이지 배치를 보여 준다.
+    /// </summary>
+    public class RingMaze : MonoBehaviour
+    {
+        private const int ARC_SEGMENTS = 8;
+        private const int NODE_SEGMENTS = 20;
+        private const int MAX_CHECK_STATES = 4000000;
+
+        [Header("스테이지")]
+        [Tooltip("스테이지 배치 목록. 동공에 닿은 뒤 스페이스를 누르면 다음 스테이지로 간다")]
+        [SerializeField] private RingMazeLayout[] _stages = new RingMazeLayout[0];
+        [Tooltip("Play를 시작할 스테이지 번호. 기즈모도 이 스테이지를 보여 준다")]
+        [SerializeField, Min(0)] private int _startStage;
+
+        [Header("모양")]
+        [Tooltip("가장 바깥 층의 바깥 반지름")]
+        [SerializeField, Min(0.1f)] private float _outerRadius = 3f;
+        [Tooltip("가장 안쪽 층의 안쪽 반지름. 이 안이 동공이다")]
+        [SerializeField, Min(0.05f)] private float _innerRadius = 0.9f;
+        [Tooltip("층 한 칸이 돌아가는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _turnSeconds = 0.15f;
+
+        [Header("그리기")]
+        [Tooltip("경계, 벽, 노드에 쓰는 선 재질")]
+        [SerializeField] private Material _lineMaterial;
+        [SerializeField, Min(0.005f)] private float _wallWidth = 0.06f;
+        [SerializeField] private Color _wallColor = Color.white;
+        [Tooltip("고정 노드가 있는 층의 경계와 벽 색. 그 층은 벽과 뚫린 칸만 노드 밑에서 돈다")]
+        [SerializeField] private Color _fixedRingWallColor = new Color(0.7f, 1f, 0.75f, 1f);
+        [Tooltip("동공을 감싸는 돌지 않는 경계의 색")]
+        [SerializeField] private Color _coreWallColor = new Color(1f, 0.45f, 0.45f, 1f);
+        [Tooltip("W, S로 고른 층의 경계와 벽 색")]
+        [SerializeField] private Color _selectedWallColor = new Color(1f, 0.85f, 0.1f, 1f);
+        [Tooltip("고른 층 전체에 까는 띠의 색. 어느 층을 골랐는지 영역으로 보여 준다")]
+        [SerializeField] private Color _selectedBandColor = new Color(1f, 0.85f, 0.1f, 0.12f);
+        [Tooltip("고른 층에서 함께 도는 것(회전 노드, 워프홀)의 선 두께 배율")]
+        [SerializeField, Min(1f)] private float _selectedMoverWidthScale = 1.8f;
+        [SerializeField, Min(0.01f)] private float _nodeRadius = 0.13f;
+        [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
+        [Tooltip("층과 함께 도는 노드(원) 색")]
+        [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
+        [Tooltip("화면에 고정된 노드(네모) 색")]
+        [SerializeField] private Color _fixedNodeColor = new Color(0.5f, 1f, 0.55f, 1f);
+        [Tooltip("워프홀 쌍마다의 색. 쌍 번호 순서로 쓰고, 모자라면 처음부터 다시 쓴다")]
+        [SerializeField] private Color[] _warpColors =
+        {
+            new Color(0.75f, 0.45f, 1f, 1f),
+            new Color(1f, 0.55f, 0.2f, 1f),
+            new Color(0.3f, 1f, 0.9f, 1f),
+        };
+        [Tooltip("미로 선의 Sorting Order. 눈 그림 위, 플레이어 빛 아래에 둔다")]
+        [SerializeField] private int _sortingOrder = 6;
+
+        // 지금 스테이지의 그림을 모두 담는 오브젝트
+        private GameObject _drawing;
+        // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 선
+        private Transform[] _ringRoots = new Transform[0];
+        private List<LineRenderer>[] _ringWalls = new List<LineRenderer>[0];
+        // 층마다 그 층과 함께 도는 회전 노드와 워프홀의 선
+        private List<LineRenderer>[] _ringMovers = new List<LineRenderer>[0];
+        // 고른 층 전체에 까는 띠
+        private LineRenderer _selectedBand;
+        // 층마다 실제 회전(칸)과 화면에 보이는 회전
+        private int[] _turns = new int[0];
+        private float[] _shownTurns = new float[0];
+        private int _selectedRing = -1;
+        private int _stage;
+
+        public RingMazeLayout Layout => _stages[_stage];
+        public IReadOnlyList<int> Turns => _turns;
+        public bool IsTurning { get; private set; }
+        public int Stage => _stage;
+        public int StageCount => _stages.Length;
+
+        /// <summary>W, S로 고른 층. 고른 층의 경계와 벽을 다른 색으로 그린다.</summary>
+        public int SelectedRing
+        {
+            get => _selectedRing;
+            set
+            {
+                _selectedRing = value;
+                PaintRings();
+            }
+        }
+
+        void Awake()
+        {
+            LoadStage(Mathf.Clamp(_startStage, 0, _stages.Length - 1));
+        }
+
+        void Start()
+        {
+            ReportStages();
+        }
+
+        void Update()
+        {
+            IsTurning = AnimateTurns();
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            if (_stages.Length > 0) DrawLayoutGizmos(_stages[Mathf.Clamp(_startStage, 0, _stages.Length - 1)]);
+        }
+
+        /// <summary>
+        /// 스테이지를 바꾸고 그 배치로 그림을 다시 만든다.
+        /// stage 번호를 사용하며, _stage와 그림, 회전 상태를 바꾼다.
+        /// </summary>
+        public void LoadStage(int stage)
+        {
+            _stage = stage;
+            if (_drawing != null) Destroy(_drawing);
+            BuildLines();
+            ResetTurns();
+        }
+
+        /// <summary>
+        /// 모든 층을 배치의 시작 회전으로 되돌린다.
+        /// Layout의 층별 시작 회전을 사용하며, _turns, _shownTurns와 그림을 바꾼다.
+        /// </summary>
+        public void ResetTurns()
+        {
+            for (int r = 0; r < _turns.Length; r++)
+            {
+                _turns[r] = Layout.Ring(r).StartTurn;
+                _shownTurns[r] = _turns[r];
+                ApplyRotation(r);
+            }
+            IsTurning = false;
+        }
+
+        /// <summary>
+        /// 층 하나를 칸 단위로 돌린다. 양수가 시계 방향이다.
+        /// ring, delta를 사용하며, _turns를 바꾸고 보이는 회전은 Update에서 따라간다.
+        /// </summary>
+        public void Turn(int ring, int delta)
+        {
+            _turns[ring] += delta;
+            IsTurning = true;
+        }
+
+        /// <summary>
+        /// 노드가 지금 보이는 위치를 계산한다. 회전 노드는 보이는 층 회전을 따른다.
+        /// node 번호를 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 NodePosition(int node)
+        {
+            RingNode n = Layout.Node(node);
+            if (n.Kind == RingNodeKind.Rotating) return _ringRoots[n.Ring].TransformPoint(CellPoint(n.Ring, n.Sector));
+            return transform.TransformPoint(CellPoint(n.Ring, n.Sector));
+        }
+
+        /// <summary>
+        /// 노드가 지금 보이는 자리에서 날아갈 방향을 계산한다. 방향은 노드 자리의 반지름 방향을 기준으로 정해진다.
+        /// node 번호를 사용하며, 월드 기준 단위 벡터를 반환한다.
+        /// </summary>
+        public Vector3 NodeAim(int node)
+        {
+            Vector3 local = transform.InverseTransformPoint(NodePosition(node));
+            float angle = Mathf.Atan2(local.y, local.x) * Mathf.Rad2Deg;
+            return transform.TransformDirection(NodeDirection(Layout.Node(node).Direction, angle)).normalized;
+        }
+
+        /// <summary>
+        /// 비행 경로의 두 칸 사이 점을 계산한다. 반지름과 각도를 따로 보간해 옆으로 날 때 원을 따라간다.
+        /// from, to, t를 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 FlightPoint(RingFlightStep from, RingFlightStep to, float t)
+        {
+            float radius = Mathf.Lerp(MidRadius(from.Ring), MidRadius(to.Ring), t);
+            float angle = SectorAngle(Mathf.Lerp(from.Sector, to.Sector, t));
+            return transform.TransformPoint(Shapes.Polar(radius, angle));
+        }
+
+        /// <summary>
+        /// 스테이지마다 풀 수 있는지, 갇히는 상태가 있는지, 층마다 역할이 나뉘어 있는지 검사해 콘솔에 알린다.
+        /// _stages를 사용하며, 상태는 바꾸지 않는다.
+        /// </summary>
+        private void ReportStages()
+        {
+            for (int i = 0; i < _stages.Length; i++)
+            {
+                List<int> mixed = RingMazeRules.FindMixedRings(_stages[i]);
+                if (mixed.Count > 0) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 층 {string.Join(", ", mixed)}에 고정 노드와 회전 노드나 워프홀이 함께 있어 겹칠 수 있다", this);
+
+                RingMazeReport report = RingMazeRules.Analyze(_stages[i], MAX_CHECK_STATES);
+                if (!report.Checked) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 상태가 너무 많아 검사하지 않았다", this);
+                else if (report.MinMoves < 0) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 동공까지 갈 수 없다", this);
+                else if (report.DeadStates > 0) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 들어가면 동공까지 갈 수 없는 상태가 {report.DeadStates}개 있다 (전체 {report.ReachableStates}개)", this);
+                else Debug.Log($"링 미로 스테이지 {i + 1}: 최소 {report.MinMoves}수, 갇히는 상태 없음", this);
+            }
+        }
+
+        /// <summary>
+        /// 지금 스테이지의 층 묶음을 만들고 경계, 벽, 노드 선을 그린다.
+        /// Layout과 모양 설정을 사용하며, _drawing, _ringRoots, _ringWalls, _turns, _shownTurns를 만든다.
+        /// </summary>
+        private void BuildLines()
+        {
+            RingMazeLayout layout = Layout;
+            int ringCount = layout.RingCount;
+            _drawing = new GameObject("미로 그림");
+            _drawing.transform.SetParent(transform, false);
+            _ringRoots = new Transform[ringCount];
+            _ringWalls = new List<LineRenderer>[ringCount];
+            _ringMovers = new List<LineRenderer>[ringCount];
+            _turns = new int[ringCount];
+            _shownTurns = new float[ringCount];
+
+            _selectedBand = CreateLine("고른 층 띠", _drawing.transform, 1f);
+            _selectedBand.sortingOrder = _sortingOrder - 1;
+            _selectedBand.numCapVertices = 0;
+            Shapes.SetColor(_selectedBand, _selectedBandColor);
+
+            LineRenderer rim = CreateLine("바깥 테두리", _drawing.transform, _wallWidth);
+            Shapes.SetCircle(rim, _outerRadius, 96);
+            Shapes.SetColor(rim, _wallColor);
+
+            for (int r = 0; r < ringCount; r++)
+            {
+                GameObject root = new GameObject($"층 {r}");
+                root.transform.SetParent(_drawing.transform, false);
+                _ringRoots[r] = root.transform;
+                _ringWalls[r] = new List<LineRenderer>();
+                _ringMovers[r] = new List<LineRenderer>();
+                RingLayer ring = layout.Ring(r);
+
+                // 동공을 감싸는 경계는 층과 함께 돌지 않게 미로 그림 바로 아래에 그린다.
+                bool core = r == ringCount - 1;
+                for (int s = 0; s < layout.Sectors; s++)
+                {
+                    if (ring.HasGap(s)) continue;
+                    LineRenderer arc = CreateLine(core ? $"동공 경계 {s}" : $"경계 {s}", core ? _drawing.transform : root.transform, _wallWidth);
+                    Shapes.SetArc(arc, InnerRadius(r), BoundaryAngle(s), BoundaryAngle(s + 1), ARC_SEGMENTS);
+                    if (core) Shapes.SetColor(arc, _coreWallColor);
+                    else _ringWalls[r].Add(arc);
+                }
+                foreach (int s in ring.Walls)
+                {
+                    LineRenderer wall = CreateLine($"벽 {s}", root.transform, _wallWidth);
+                    float angle = BoundaryAngle(layout.Wrap(s) + 1);
+                    Shapes.SetPoints(wall, new[] { Shapes.Polar(InnerRadius(r), angle), Shapes.Polar(OuterRadius(r), angle) }, false);
+                    _ringWalls[r].Add(wall);
+                }
+            }
+
+            for (int i = 0; i < layout.NodeCount; i++) BuildNode(i);
+            for (int i = 0; i < layout.WarpCount; i++) BuildWarp(i);
+            PaintRings();
+        }
+
+        /// <summary>
+        /// 노드 하나를 종류에 맞는 모양과 방향 화살표로 그린다. 회전 노드는 원, 고정 노드는 네모다.
+        /// node 번호를 사용하며, 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 선을 만든다.
+        /// </summary>
+        private void BuildNode(int node)
+        {
+            RingNode n = Layout.Node(node);
+            if (n.Kind == RingNodeKind.Rotating) _ringMovers[n.Ring].AddRange(BuildNodeShape($"노드 {node}", _ringRoots[n.Ring], CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, NODE_SEGMENTS, 0f, _rotatingNodeColor));
+            else BuildNodeShape($"고정 노드 {node}", _drawing.transform, CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, 4, 45f, _fixedNodeColor);
+        }
+
+        /// <summary>
+        /// 워프홀 한 쌍을 그린다. 구멍마다 겹친 두 원이며, 놓인 층 묶음 아래에 그려 층과 함께 돈다. 쌍마다 색이 다르다.
+        /// warp 번호를 사용하며, 구멍 두 개의 선을 만든다.
+        /// </summary>
+        private void BuildWarp(int warp)
+        {
+            RingWarp w = Layout.Warp(warp);
+            Color color = _warpColors.Length > 0 ? _warpColors[warp % _warpColors.Length] : Color.white;
+            BuildWarpHole($"워프홀 {warp} 가", w.RingA, w.SectorA, color);
+            BuildWarpHole($"워프홀 {warp} 나", w.RingB, w.SectorB, color);
+        }
+
+        /// <summary>
+        /// 워프홀 구멍 하나를 겹친 두 원으로 그린다.
+        /// 이름 holeName, ring, 층 기준 sector, color를 사용하며, 그 층 묶음 아래에 선 두 개를 만든다.
+        /// </summary>
+        private void BuildWarpHole(string holeName, int ring, int sector, Color color)
+        {
+            Vector3 center = CellPoint(ring, sector);
+            float[] radii = { _nodeRadius * 1.2f, _nodeRadius * 0.6f };
+            for (int k = 0; k < radii.Length; k++)
+            {
+                LineRenderer circle = CreateLine($"{holeName} {k}", _ringRoots[ring], _nodeWidth);
+                _ringMovers[ring].Add(circle);
+                Vector3[] points = new Vector3[NODE_SEGMENTS];
+                for (int i = 0; i < NODE_SEGMENTS; i++) points[i] = center + Shapes.Polar(radii[k], 360f * i / NODE_SEGMENTS);
+                Shapes.SetPoints(circle, points, true);
+                Shapes.SetColor(circle, color);
+            }
+        }
+
+        /// <summary>
+        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다.
+        /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 꼭짓점 수 corners, 첫 꼭짓점 각도 cornerOffset, color를 사용하며, 만든 선 두 개를 반환한다.
+        /// </summary>
+        private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, int corners, float cornerOffset, Color color)
+        {
+
+            LineRenderer outline = CreateLine(shapeName, parent, _nodeWidth);
+            Vector3[] points = new Vector3[corners];
+            float radius = corners == NODE_SEGMENTS ? _nodeRadius : _nodeRadius * 1.25f;
+            for (int i = 0; i < corners; i++) points[i] = center + Shapes.Polar(radius, cornerOffset + 360f * i / corners);
+            Shapes.SetPoints(outline, points, true);
+            Shapes.SetColor(outline, color);
+
+            Vector3 dir = NodeDirection(direction, angle);
+            Vector3 side = new Vector3(-dir.y, dir.x, 0f);
+            float size = _nodeRadius * 0.6f;
+            LineRenderer arrow = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
+            Shapes.SetPoints(arrow, new[]
+            {
+                center - dir * size * 0.3f + side * size * 0.7f,
+                center + dir * size,
+                center - dir * size * 0.3f - side * size * 0.7f,
+            }, false);
+            Shapes.SetColor(arrow, color);
+            return new[] { outline, arrow };
+        }
+
+        /// <summary>
+        /// 이 미로에 쓰는 선 하나를 만든다.
+        /// 이름 lineName, 부모 parent, 두께 width를 사용하며, 설정된 LineRenderer를 반환한다.
+        /// </summary>
+        private LineRenderer CreateLine(string lineName, Transform parent, float width)
+        {
+            GameObject go = new GameObject(lineName);
+            go.transform.SetParent(parent, false);
+            LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
+            line.widthMultiplier = width;
+            line.sortingOrder = _sortingOrder;
+            return line;
+        }
+
+        /// <summary>
+        /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
+        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 회전 노드와 워프홀을 굵게 그린다.
+        /// _selectedRing과 Layout을 사용하며, _ringWalls, _ringMovers, _selectedBand를 바꾼다.
+        /// </summary>
+        private void PaintRings()
+        {
+            for (int r = 0; r < _ringWalls.Length; r++)
+            {
+                bool selected = r == _selectedRing;
+                Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
+                foreach (LineRenderer line in _ringWalls[r]) Shapes.SetColor(line, color);
+                foreach (LineRenderer line in _ringMovers[r]) line.widthMultiplier = _nodeWidth * (selected ? _selectedMoverWidthScale : 1f);
+            }
+
+            _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
+            if (!_selectedBand.enabled) return;
+            Shapes.SetCircle(_selectedBand, MidRadius(_selectedRing), 96);
+            _selectedBand.widthMultiplier = OuterRadius(_selectedRing) - InnerRadius(_selectedRing);
+        }
+
+        /// <summary>
+        /// 보이는 회전을 실제 회전 쪽으로 한 칸에 _turnSeconds 걸리는 속도로 옮긴다.
+        /// _turns를 사용하며, _shownTurns와 층 그림의 회전을 바꾸고, 아직 도는 층이 있으면 true를 반환한다.
+        /// </summary>
+        private bool AnimateTurns()
+        {
+            bool turning = false;
+            float step = Time.deltaTime / _turnSeconds;
+            for (int r = 0; r < _turns.Length; r++)
+            {
+                _shownTurns[r] = Mathf.MoveTowards(_shownTurns[r], _turns[r], step);
+                if (_shownTurns[r] != _turns[r]) turning = true;
+                ApplyRotation(r);
+            }
+            return turning;
+        }
+
+        /// <summary>
+        /// 층 그림 묶음을 보이는 회전만큼 돌린다. 시계 방향 회전이 양수다.
+        /// ring의 _shownTurns를 사용하며, 그 묶음의 localRotation을 바꾼다.
+        /// </summary>
+        private void ApplyRotation(int ring)
+        {
+            _ringRoots[ring].localRotation = Quaternion.Euler(0f, 0f, -_shownTurns[ring] * 360f / Layout.Sectors);
+        }
+
+        /// <summary>
+        /// 층 기준 방향을 노드 자리의 각도에 맞춘 단위 벡터로 바꾼다.
+        /// direction, 노드 자리 각도 angle(도)을 사용하며, 벡터를 반환한다.
+        /// </summary>
+        private static Vector3 NodeDirection(RingFlyDirection direction, float angle)
+        {
+            Vector3 outward = Shapes.Polar(1f, angle);
+            Vector3 clockwise = new Vector3(outward.y, -outward.x, 0f);
+            switch (direction)
+            {
+                case RingFlyDirection.Inward: return -outward;
+                case RingFlyDirection.Outward: return outward;
+                case RingFlyDirection.Clockwise: return clockwise;
+                default: return -clockwise;
+            }
+        }
+
+        /// <summary>
+        /// 층과 칸 가운데의 점을 미로 기준 좌표로 계산한다.
+        /// ring, sector(소수 가능)를 사용하며, 좌표를 반환한다.
+        /// </summary>
+        private Vector3 CellPoint(int ring, float sector) => Shapes.Polar(MidRadius(ring), SectorAngle(sector));
+
+        /// <summary>
+        /// 칸 가운데의 각도를 계산한다. 0번 칸이 맨 위이고 시계 방향으로 번호가 커진다.
+        /// sector(소수 가능)를 사용하며, 각도(도)를 반환한다.
+        /// </summary>
+        private float SectorAngle(float sector) => 90f - (sector + 0.5f) * 360f / Layout.Sectors;
+
+        /// <summary>
+        /// 칸 경계의 각도를 계산한다. 경계 b는 칸 b-1과 칸 b 사이다.
+        /// boundary를 사용하며, 각도(도)를 반환한다.
+        /// </summary>
+        private float BoundaryAngle(int boundary) => 90f - boundary * 360f / Layout.Sectors;
+
+        /// <summary>
+        /// 층의 바깥 반지름을 계산한다. 층 사이 간격은 같다.
+        /// ring을 사용하며, 반지름을 반환한다.
+        /// </summary>
+        private float OuterRadius(int ring) => Mathf.Lerp(_outerRadius, _innerRadius, ring / (float)Mathf.Max(1, Layout.RingCount));
+
+        /// <summary>
+        /// 층의 안쪽 반지름을 계산한다. 이 반지름의 원이 그 층의 안쪽 경계다.
+        /// ring을 사용하며, 반지름을 반환한다.
+        /// </summary>
+        private float InnerRadius(int ring) => OuterRadius(ring + 1);
+
+        /// <summary>
+        /// 층 가운데 반지름을 계산한다. 층 수와 같은 번호는 동공이라 0을 돌려준다.
+        /// ring을 사용하며, 반지름을 반환한다.
+        /// </summary>
+        private float MidRadius(int ring) => ring >= Layout.RingCount ? 0f : (OuterRadius(ring) + InnerRadius(ring)) * 0.5f;
+
+        /// <summary>
+        /// 스테이지의 시작 배치를 기즈모로 그린다. 경계와 벽은 선, 노드는 원과 방향 선이며 전환 노드는 A, B를 잇는다.
+        /// layout과 모양 설정을 사용하며, 상태는 바꾸지 않는다. 각도 계산은 기즈모용으로 _stage 대신 layout의 칸 수를 쓴다.
+        /// </summary>
+        private void DrawLayoutGizmos(RingMazeLayout layout)
+        {
+            if (layout.RingCount == 0) return;
+            float unit = 360f / layout.Sectors;
+            float Radius(int ring, float t) => Mathf.Lerp(_outerRadius, _innerRadius, (ring + t) / layout.RingCount);
+            Vector3 Cell(int ring, float sector) => Shapes.Polar(Radius(ring, 0.5f), 90f - (sector + 0.5f) * unit);
+
+            Gizmos.matrix = transform.localToWorldMatrix;
+            Gizmos.color = _wallColor;
+            for (int r = 0; r < layout.RingCount; r++)
+            {
+                RingLayer ring = layout.Ring(r);
+                float turn = ring.StartTurn * unit;
+                // 동공을 감싸는 경계는 돌지 않는다.
+                float boundaryTurn = r == layout.RingCount - 1 ? 0f : turn;
+                for (int s = 0; s < layout.Sectors; s++)
+                {
+                    if (ring.HasGap(s)) continue;
+                    for (int k = 0; k < ARC_SEGMENTS; k++)
+                    {
+                        float a0 = 90f - s * unit - boundaryTurn - k * unit / ARC_SEGMENTS;
+                        Gizmos.DrawLine(Shapes.Polar(Radius(r, 1f), a0), Shapes.Polar(Radius(r, 1f), a0 - unit / ARC_SEGMENTS));
+                    }
+                }
+                foreach (int s in ring.Walls)
+                {
+                    float angle = 90f - (layout.Wrap(s) + 1) * unit - turn;
+                    Gizmos.DrawLine(Shapes.Polar(Radius(r, 1f), angle), Shapes.Polar(Radius(r, 0f), angle));
+                }
+            }
+
+            for (int i = 0; i < layout.NodeCount; i++)
+            {
+                RingNode n = layout.Node(i);
+                if (n.Ring >= layout.RingCount) continue;
+                bool rotating = n.Kind == RingNodeKind.Rotating;
+                float sector = rotating ? n.Sector + layout.Ring(n.Ring).StartTurn : n.Sector;
+                Gizmos.color = rotating ? _rotatingNodeColor : _fixedNodeColor;
+                Vector3 center = Cell(n.Ring, sector);
+                Gizmos.DrawWireSphere(center, _nodeRadius);
+                Gizmos.DrawLine(center, center + NodeDirection(n.Direction, 90f - (sector + 0.5f) * unit) * _nodeRadius * 1.6f);
+            }
+
+            // 워프홀은 두 구멍을 원으로 그리고 선으로 잇는다.
+            for (int i = 0; i < layout.WarpCount; i++)
+            {
+                RingWarp w = layout.Warp(i);
+                if (w.RingA >= layout.RingCount || w.RingB >= layout.RingCount) continue;
+                Gizmos.color = _warpColors.Length > 0 ? _warpColors[i % _warpColors.Length] : Color.white;
+                Vector3 a = Cell(w.RingA, w.SectorA + layout.Ring(w.RingA).StartTurn);
+                Vector3 b = Cell(w.RingB, w.SectorB + layout.Ring(w.RingB).StartTurn);
+                Gizmos.DrawWireSphere(a, _nodeRadius * 1.2f);
+                Gizmos.DrawWireSphere(b, _nodeRadius * 1.2f);
+                Gizmos.DrawLine(a, b);
+            }
+            Gizmos.matrix = Matrix4x4.identity;
+        }
+    }
+}
