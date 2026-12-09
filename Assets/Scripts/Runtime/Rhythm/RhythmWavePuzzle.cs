@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 소리 파형이 오른쪽에서 왼쪽으로 흘러오는 박자 퍼즐이다. 큰 봉우리가 기준선에 닿을 때 Space나 마우스 왼쪽 버튼을 누르면 그 봉우리를 잡는다.
+    /// 소리 파형이 오른쪽에서 왼쪽으로 흘러오는 박자 퍼즐이다. 큰 봉우리가 기준선에 닿을 때 Space를 누르면 그 봉우리를 잡는다.
     /// 한 판(라운드)에서 정해진 수를 잡으면 라운드가 풀리고, 모든 라운드가 풀리면 퍼즐이 끝난다.
     /// </summary>
     public class RhythmWavePuzzle : MonoBehaviour
@@ -55,6 +55,10 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _jitter = 0.35f;
         [SerializeField] private Color _barColor = new Color(0.55f, 0.75f, 0.95f, 0.9f);
         [SerializeField] private Color _hitColor = Color.white;
+        [Tooltip("손님이 거짓말을 하는 줄의 파형 색")]
+        [SerializeField] private Color _lieColor = new Color(0.95f, 0.25f, 0.28f, 0.95f);
+        [Tooltip("거짓말 줄에서 잡은 봉우리 색")]
+        [SerializeField] private Color _lieHitColor = new Color(1f, 0.85f, 0.85f, 1f);
         [SerializeField] private Color _missColor = new Color(0.3f, 0.35f, 0.45f, 0.5f);
 
         [Header("박자")]
@@ -78,6 +82,7 @@ namespace EyeMaze
         private bool _running;
         // 대사 한 줄짜리 판으로 돌리는 중인지와 그 판
         private bool _lineMode;
+        private bool _lie;
         private Round _lineRound;
         private int _roundIndex;
         private float _time;
@@ -112,11 +117,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 대사 한 줄에 맞춘 한 판을 시작한다. 이 판을 풀면 라운드 해결 이벤트를 한 번 부르고 닫으며, 못 풀면 그냥 닫는다.
+        /// lie가 거짓이면 잔잔한 파형만 흐르고 누를 수 없으며, 참이면 붉은 파형에 맞춰 Space로 잡고 그동안 대화 입력을 막는다.
         /// times(봉우리 시각, 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 퍼즐 칸 표시와 판 상태를 바꾼다.
         /// </summary>
-        public void StartLine(IList<float> times, IList<float> heights, int required)
+        public void StartLine(IList<float> times, IList<float> heights, int required, bool lie)
         {
             if (times.Count == 0) return;
+            Close();
+            _lie = lie;
+            if (lie) ModalInput.Open(Modal.Rhythm);
             Round round = new Round { RequiredHits = Mathf.Clamp(required, 1, times.Count) };
             for (int i = 0; i < times.Count; i++) round.Peaks.Add(new Peak { Time = times[i], Height = heights[i], HalfWidth = 0.3f });
             _lineRound = round;
@@ -132,9 +141,15 @@ namespace EyeMaze
         /// </summary>
         public void Close()
         {
+            if (_lie) { ModalInput.Close(Modal.Rhythm); _lie = false; }
             _running = false;
             _lineMode = false;
             if (_root != null) _root.SetActive(false);
+        }
+
+        private void OnDisable()
+        {
+            if (_lie) Close();
         }
 
         private void Start()
@@ -147,7 +162,7 @@ namespace EyeMaze
             if (!_running) return;
             _time += Time.deltaTime;
             Round round = CurrentRound;
-            if (_time >= 0f)
+            if (_time >= 0f && (!_lineMode || _lie))
             {
                 if (PressedThisFrame()) TryHit(round);
                 MarkMissed(round);
@@ -189,12 +204,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 이번 프레임에 박자 키를 눌렀는지 알려 준다.
-        /// Space와 마우스 왼쪽 버튼을 사용하며, 눌렀으면 true를 반환한다.
+        /// Space를 사용하며, 눌렀으면 true를 반환한다.
         /// </summary>
         private static bool PressedThisFrame()
         {
-            return (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
-                || (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame);
+            return Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
         }
 
         /// <summary>
@@ -253,7 +267,7 @@ namespace EyeMaze
                 RectTransform rect = _bars[i].rectTransform;
                 float barTime = _time + (rect.anchoredPosition.x - judgeX) / _scrollSpeed;
                 float height = 0f;
-                Color color = _barColor;
+                Color color = _lineMode && _lie ? _lieColor : _barColor;
                 float wobble = 1f - _jitter + _jitter * _noise[i];
                 for (int p = 0; p < round.Peaks.Count; p++)
                 {
@@ -262,7 +276,8 @@ namespace EyeMaze
                     float h = peak.Height * shape * wobble;
                     if (h <= height) continue;
                     height = h;
-                    color = _states[p] == PeakState.Hit ? _hitColor : _states[p] == PeakState.Missed ? _missColor : _barColor;
+                    Color baseColor = _lineMode && _lie ? _lieColor : _barColor;
+                    color = _states[p] == PeakState.Hit ? (_lie ? _lieHitColor : _hitColor) : _states[p] == PeakState.Missed ? _missColor : baseColor;
                 }
                 Vector2 size = rect.sizeDelta;
                 size.y = _idleHeight + height * (_peakHeight - _idleHeight);

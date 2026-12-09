@@ -6,13 +6,21 @@ namespace EyeMaze
 {
     /// <summary>
     /// 손님의 말 한 줄이 대화 칸에 나올 때 그 글에서 봉우리를 뽑아 박자 파형 퍼즐을 시작하고, 말이 끝나면 닫는다.
-    /// 봉우리는 글이 찍히는 속도에 맞춰 단어 끝과 문장부호 자리에 놓는다.
+    /// 봉우리는 글이 찍히는 속도에 맞춰 단어 끝과 문장부호 자리에 놓는다. 거짓말 줄은 붉은 큰 봉우리를 Space로 잡고, 나머지 줄은 잔잔한 파형만 흐른다.
     /// </summary>
     public class DialogueRhythmLink : MonoBehaviour
     {
         [Header("연결")]
         [SerializeField] private DialogueUI _dialogue;
         [SerializeField] private RhythmWavePuzzle _puzzle;
+
+        [Header("거짓말")]
+        [Tooltip("손님이 거짓말을 하는 줄. 줄에 이 글이 들어 있으면 붉은 파형이 나오고 Space로 반격한다. 나머지 줄은 잔잔한 파형만 흐른다")]
+        [SerializeField] private List<string> _lieLines = new List<string>();
+
+        [Header("잔잔한 파형")]
+        [Tooltip("잔잔한 파형 봉우리의 높이 범위(0~1)")]
+        [SerializeField] private Vector2 _calmHeight = new Vector2(0.12f, 0.3f);
 
         [Header("봉우리")]
         [Tooltip("글이 찍히는 속도(초당 글자 수). 대화 글의 찍기 속도와 맞춘다")]
@@ -50,9 +58,23 @@ namespace EyeMaze
         {
             List<float> times = new List<float>();
             List<float> heights = new List<float>();
-            BuildPeaks(raw, times, heights);
+            bool lie = IsLie(raw);
+            BuildPeaks(raw, times, heights, lie);
             if (times.Count == 0) { _puzzle.Close(); return; }
-            _puzzle.StartLine(times, heights, Mathf.CeilToInt(times.Count * _requiredRatio));
+            _puzzle.StartLine(times, heights, lie ? Mathf.CeilToInt(times.Count * _requiredRatio) : 1, lie);
+        }
+
+        /// <summary>
+        /// 이 줄이 손님의 거짓말인지 본다.
+        /// raw(보이는 글)와 거짓말 줄 목록을 사용하며, 목록의 글이 줄에 들어 있으면 true를 반환한다.
+        /// </summary>
+        private bool IsLie(string raw)
+        {
+            foreach (string lie in _lieLines)
+            {
+                if (!string.IsNullOrEmpty(lie) && raw.Contains(lie)) return true;
+            }
+            return false;
         }
 
         /// <summary>
@@ -65,11 +87,13 @@ namespace EyeMaze
         /// 글에서 단어 끝과 문장부호 자리를 찾아, 찍히는 시각에 맞는 봉우리를 만든다.
         /// text를 사용하며, times와 heights에 봉우리를 채운다.
         /// </summary>
-        private void BuildPeaks(string text, List<float> times, List<float> heights)
+        private void BuildPeaks(string text, List<float> times, List<float> heights, bool lie)
         {
-            if (string.IsNullOrEmpty(text) || text.Length < _minChars) return;
+            if (string.IsNullOrEmpty(text) || (lie && text.Length < _minChars)) return;
             float t = 0f;
-            float lastPeak = _firstDelay - _minGap;
+            float firstDelay = lie ? _firstDelay : 0f;
+            float minGap = lie ? _minGap : 0.1f;
+            float lastPeak = firstDelay - minGap;
             int wordStart = 0;
             for (int i = 0; i < text.Length; i++)
             {
@@ -81,11 +105,11 @@ namespace EyeMaze
                 if (!wordEnd) continue;
                 int length = i - wordStart + 1;
                 wordStart = i + 1;
-                if (length < 2 || t < _firstDelay || t - lastPeak < _minGap) continue;
+                if (length < 2 || t < firstDelay || t - lastPeak < minGap) continue;
                 times.Add(t);
-                heights.Add(Mathf.Clamp(0.5f + length * 0.1f, 0.5f, 1f));
+                heights.Add(lie ? Mathf.Clamp(0.5f + length * 0.1f, 0.5f, 1f) : Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
                 lastPeak = t;
-                if (times.Count >= _maxPeaks) break;
+                if (lie && times.Count >= _maxPeaks) break;
             }
         }
     }
