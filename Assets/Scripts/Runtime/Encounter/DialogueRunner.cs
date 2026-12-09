@@ -96,6 +96,9 @@ namespace EyeMaze
             : Strings.Get("dialogue.resume_maze", "(말없이 다시 눈을 들여다본다.)");
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
+        /// <summary>선택지 반응의 마지막 줄을 보고 있는지</summary>
+        public bool ReadingLastResponseLine => IsReadingResponse && _response.AtLastLine;
+
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
 
         /// <summary>미로 스테이지로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 미로가 시작된다.</summary>

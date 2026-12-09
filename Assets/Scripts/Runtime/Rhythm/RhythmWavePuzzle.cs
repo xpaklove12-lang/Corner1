@@ -92,6 +92,9 @@ namespace EyeMaze
 
         private Round CurrentRound => _lineMode ? _lineRound : _rounds[_roundIndex];
 
+        /// <summary>거짓말 줄의 반격 판이 돌아가는 중인지. 이 동안 대화는 넘어가지 않는다</summary>
+        public bool LieRunning => _running && _lineMode && _lie;
+
         /// <summary>퍼즐이 열려 돌아가는 중인지</summary>
         public bool Running => _running;
 
@@ -116,7 +119,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 한 줄에 맞춘 한 판을 시작한다. 이 판을 풀면 라운드 해결 이벤트를 한 번 부르고 닫으며, 못 풀면 그냥 닫는다.
+        /// 대사 한 줄에 맞춘 한 판을 시작한다. 이 판을 풀면 라운드 해결 이벤트를 한 번 부르고 닫는다. 거짓말 판은 못 풀면 처음부터 다시 돈다.
         /// lie가 거짓이면 잔잔한 파형만 흐르고 누를 수 없으며, 참이면 붉은 파형에 맞춰 Space로 잡고 그동안 대화 입력을 막는다.
         /// times(봉우리 시각, 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 퍼즐 칸 표시와 판 상태를 바꾼다.
         /// </summary>
@@ -167,7 +170,7 @@ namespace EyeMaze
                 if (PressedThisFrame()) TryHit(round);
                 MarkMissed(round);
                 if (_hits >= round.RequiredHits) { SolveRound(); return; }
-                if (AllResolved()) { if (_lineMode) Close(); else BeginRound(); return; }
+                if (AllResolved()) { BeginRound(); return; }
             }
             DrawBars(round);
         }

@@ -12,7 +12,15 @@ namespace EyeMaze
     {
         [Header("연결")]
         [SerializeField] private DialogueUI _dialogue;
+        [Tooltip("대화를 자동으로 넘기려고 부른다")]
+        [SerializeField] private EyeMazeDirector _director;
         [SerializeField] private RhythmWavePuzzle _puzzle;
+
+        [Header("자동 넘기기")]
+        [Tooltip("켜면 거짓말이 아닌 반응 줄은 글이 다 찍힌 뒤 저절로 넘어간다. 마지막 줄과 선택지는 직접 고른다")]
+        [SerializeField] private bool _autoAdvance = true;
+        [Tooltip("글이 다 찍힌 뒤 다음 줄로 넘어가기까지 기다리는 시간(초)")]
+        [SerializeField, Min(0f)] private float _holdSeconds = 1.2f;
 
         [Header("거짓말")]
         [Tooltip("대사 파일의 speaker=lie 말고 글로 거짓말 줄을 더 정할 때 쓴다. 줄에 이 글이 들어 있으면 붉은 파형이 나오고 Space로 반격한다. 나머지 줄은 잔잔한 파형만 흐른다")]
@@ -38,6 +46,21 @@ namespace EyeMaze
         [Tooltip("이 글자 수보다 짧은 줄에는 파형을 열지 않는다")]
         [SerializeField, Min(0)] private int _minChars = 8;
 
+        // 글이 다 찍힌 채 기다린 시간
+        private float _idle;
+
+        private void Update()
+        {
+            DialogueRunner talk = _director != null ? _director.Dialogue : null;
+            bool canAdvance = _autoAdvance && talk != null && talk.IsReadingResponse && !talk.ReadingLastResponseLine
+                && !Typewriter.AnyTyping && !_puzzle.LieRunning && !ModalInput.Blocks(Modal.Encounter);
+            if (!canAdvance) { _idle = 0f; return; }
+            _idle += Time.deltaTime;
+            if (_idle < _holdSeconds) return;
+            _idle = 0f;
+            talk.NextResponseLine();
+        }
+
         private void OnEnable()
         {
             _dialogue.LineShown += OnLineShown;
@@ -56,6 +79,7 @@ namespace EyeMaze
         /// </summary>
         private void OnLineShown(string raw, bool markedLie)
         {
+            _idle = 0f;
             List<float> times = new List<float>();
             List<float> heights = new List<float>();
             bool lie = markedLie || IsLie(raw);
