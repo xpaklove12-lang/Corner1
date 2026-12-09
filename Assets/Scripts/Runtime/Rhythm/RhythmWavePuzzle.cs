@@ -67,6 +67,8 @@ namespace EyeMaze
         private float[] _noise = new float[0];
         private float _time;
         private bool _running;
+        // 봉우리가 맨 오른쪽 막대에서 기준선까지 흐르는 데 걸리는 시간(초)
+        private float _travelSeconds;
         // 지금 풀어야 하는 거짓말 한 줄의 봉우리와 잡아야 하는 수
         private bool _lieActive;
         private int _required;
@@ -85,6 +87,9 @@ namespace EyeMaze
             _noise = new float[_bars.Count];
             System.Random rng = new System.Random(1234);
             for (int i = 0; i < _noise.Length; i++) _noise[i] = (float)rng.NextDouble();
+            float rightX = float.MinValue;
+            foreach (Image bar in _bars) rightX = Mathf.Max(rightX, bar.rectTransform.anchoredPosition.x);
+            _travelSeconds = Mathf.Max(0f, (rightX - _judgeLine.anchoredPosition.x) / _scrollSpeed);
         }
 
         /// <summary>
@@ -117,17 +122,18 @@ namespace EyeMaze
 
         /// <summary>
         /// 잔잔한 봉우리를 지금부터 정한 시간 뒤에 기준선에 닿게 놓는다. 누를 수 없다.
-        /// times(지금부터 닿기까지의 초)와 heights(봉우리 높이 0~1)를 사용하며, 봉우리 목록을 바꾼다.
+        /// times(대사가 나온 때부터 봉우리가 맨 오른쪽에서 나타나기까지의 초)와 heights(봉우리 높이 0~1)를 사용하며, 봉우리 목록을 바꾼다.
+        /// 봉우리는 맨 오른쪽 막대에서 나타나 기준선까지 흘러온다.
         /// </summary>
         public void ScheduleCalm(IList<float> times, IList<float> heights)
         {
             Open();
-            for (int i = 0; i < times.Count; i++) _peaks.Add(new Peak { Time = _time + times[i], Height = heights[i], Lie = false });
+            for (int i = 0; i < times.Count; i++) _peaks.Add(new Peak { Time = _time + SpawnDelay + times[i], Height = heights[i], Lie = false });
         }
 
         /// <summary>
         /// 거짓말 한 줄에 반격할 붉은 봉우리를 놓고 반격을 시작한다. 정해진 수를 잡을 때까지 대화 입력을 막는다.
-        /// times(지금부터 닿기까지의 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 봉우리 목록과 반격 상태를 바꾼다.
+        /// times(대사가 나온 때부터 봉우리가 맨 오른쪽에서 나타나기까지의 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 봉우리 목록과 반격 상태를 바꾼다.
         /// </summary>
         public void StartLie(IList<float> times, IList<float> heights, int required)
         {
@@ -150,7 +156,7 @@ namespace EyeMaze
         private void ScheduleLiePeaks(float delay)
         {
             _hits = 0;
-            for (int i = 0; i < _lieOffsets.Count; i++) _peaks.Add(new Peak { Time = _time + delay + _lieOffsets[i], Height = _lieHeights[i], Lie = true });
+            for (int i = 0; i < _lieOffsets.Count; i++) _peaks.Add(new Peak { Time = _time + SpawnDelay + delay + _lieOffsets[i], Height = _lieHeights[i], Lie = true });
         }
 
         /// <summary>
@@ -163,6 +169,9 @@ namespace EyeMaze
             _lieActive = false;
             ModalInput.Close(Modal.Rhythm);
         }
+
+        // 봉우리가 맨 오른쪽 막대에 막 나타나게 하는 기다림(초). 봉우리 폭의 절반까지 더해 갑자기 솟지 않게 한다
+        private float SpawnDelay => _travelSeconds + _peakHalfWidth;
 
         private void Update()
         {
