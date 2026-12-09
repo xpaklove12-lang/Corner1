@@ -17,12 +17,16 @@ namespace EyeMaze
     {
         private enum PeakState { Waiting, Hit, Missed }
 
+        /// <summary>봉우리 종류. 잔잔한 봉우리, 거짓말 부분의 경고 봉우리(붉고 누르지 않음), 판정하는 붉은 봉우리</summary>
+        public enum PeakKind { Calm, Warn, Judge }
+
         private class Peak
         {
             public float Time;
             public float Height;
-            public bool Lie;
+            public PeakKind Kind;
             public PeakState State;
+            public bool Judged => Kind == PeakKind.Judge;
         }
 
         [Header("화면")]
@@ -131,42 +135,39 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 잔잔한 봉우리를 지금부터 정한 시간 뒤에 기준선에 닿게 놓는다. 누를 수 없다.
-        /// times(대사가 나온 때부터 봉우리가 맨 오른쪽에서 나타나기까지의 초)와 heights(봉우리 높이 0~1)를 사용하며, 봉우리 목록을 바꾼다.
-        /// 봉우리는 맨 오른쪽 막대에서 나타나 기준선까지 흘러온다.
+        /// 한 줄의 봉우리를 놓는다. 봉우리는 맨 오른쪽 막대에서 나타나 기준선까지 흘러온다.
+        /// 판정하는 봉우리(Judge)가 있으면 그것을 잡을 때까지 대화 입력을 막고, 못 잡으면 그 봉우리만 다시 보낸다.
+        /// times(대사가 나온 때부터 봉우리가 맨 오른쪽에서 나타나기까지의 초), heights(봉우리 높이 0~1), kinds(봉우리 종류)를 사용하며, 봉우리 목록과 반격 상태를 바꾼다.
         /// </summary>
-        public void ScheduleCalm(IList<float> times, IList<float> heights)
+        public void Schedule(IList<float> times, IList<float> heights, IList<PeakKind> kinds)
         {
             Open();
-            for (int i = 0; i < times.Count; i++) _peaks.Add(new Peak { Time = _time + SpawnDelay + times[i], Height = heights[i], Lie = false });
-        }
-
-        /// <summary>
-        /// 거짓말 한 줄에 반격할 붉은 봉우리를 놓고 반격을 시작한다. 정해진 수를 잡을 때까지 대화 입력을 막는다.
-        /// times(대사가 나온 때부터 봉우리가 맨 오른쪽에서 나타나기까지의 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 봉우리 목록과 반격 상태를 바꾼다.
-        /// </summary>
-        public void StartLie(IList<float> times, IList<float> heights, int required)
-        {
-            if (times.Count == 0) return;
-            Open();
-            EndLie();
-            _lieOffsets.Clear();
-            _lieHeights.Clear();
-            for (int i = 0; i < times.Count; i++) { _lieOffsets.Add(times[i]); _lieHeights.Add(heights[i]); }
-            _required = Mathf.Clamp(required, 1, times.Count);
+            bool hasJudge = false;
+            for (int i = 0; i < times.Count; i++) if (kinds[i] == PeakKind.Judge) hasJudge = true;
+            if (hasJudge) EndLie();
+            if (hasJudge) { _lieOffsets.Clear(); _lieHeights.Clear(); }
+            for (int i = 0; i < times.Count; i++)
+            {
+                _peaks.Add(new Peak { Time = _time + SpawnDelay + times[i], Height = heights[i], Kind = kinds[i] });
+                if (kinds[i] != PeakKind.Judge) continue;
+                _lieOffsets.Add(times[i]);
+                _lieHeights.Add(heights[i]);
+            }
+            if (!hasJudge) return;
+            _hits = 0;
+            _required = 1;
             _lieActive = true;
             ModalInput.Open(Modal.Rhythm);
-            ScheduleLiePeaks(0f);
         }
 
         /// <summary>
-        /// 거짓말 봉우리를 지금부터 delay초 뒤부터 놓고 잡은 수를 0으로 한다.
+        /// 못 잡은 판정 봉우리를 지금부터 delay초 뒤에 다시 보낸다.
         /// delay를 사용하며, 봉우리 목록과 잡은 수를 바꾼다.
         /// </summary>
-        private void ScheduleLiePeaks(float delay)
+        private void ResendJudgePeaks(float delay)
         {
             _hits = 0;
-            for (int i = 0; i < _lieOffsets.Count; i++) _peaks.Add(new Peak { Time = _time + SpawnDelay + delay + _lieOffsets[i], Height = _lieHeights[i], Lie = true });
+            for (int i = 0; i < _lieOffsets.Count; i++) _peaks.Add(new Peak { Time = _time + SpawnDelay + delay, Height = _lieHeights[i], Kind = PeakKind.Judge });
         }
 
         /// <summary>
@@ -216,7 +217,7 @@ namespace EyeMaze
             bool waiting = false;
             foreach (Peak p in _peaks)
             {
-                if (!p.Lie || p.State != PeakState.Waiting) continue;
+                if (!p.Judged || p.State != PeakState.Waiting) continue;
                 if (_time > p.Time + _hitWindow) p.State = PeakState.Missed;
                 else waiting = true;
             }
@@ -228,7 +229,7 @@ namespace EyeMaze
             }
             if (waiting) return;
             // 못 잡고 다 지나갔으면 같은 봉우리를 처음부터 다시 보낸다.
-            ScheduleLiePeaks(_retryGap);
+            ResendJudgePeaks(_retryGap);
         }
 
         /// <summary>
@@ -241,7 +242,7 @@ namespace EyeMaze
             float bestGap = _hitWindow;
             foreach (Peak p in _peaks)
             {
-                if (!p.Lie || p.State != PeakState.Waiting) continue;
+                if (!p.Judged || p.State != PeakState.Waiting) continue;
                 float gap = Mathf.Abs(p.Time - _time);
                 if (gap > bestGap) continue;
                 bestGap = gap;
@@ -285,7 +286,7 @@ namespace EyeMaze
                     float h = p.Height * shape * wobble;
                     if (h <= height) continue;
                     height = h;
-                    color = p.State == PeakState.Hit ? _hitColor : p.State == PeakState.Missed ? _missColor : p.Lie ? _lieColor : _barColor;
+                    color = p.State == PeakState.Hit ? _hitColor : p.State == PeakState.Missed ? _missColor : p.Kind != PeakKind.Calm ? _lieColor : _barColor;
                 }
                 if (_time < _penaltyUntil) color = _penaltyColor;
                 Vector2 size = rect.sizeDelta;

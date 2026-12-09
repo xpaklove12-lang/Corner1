@@ -16,6 +16,7 @@ namespace EyeMaze
         [Serializable]
         private class DemoLine
         {
+            [Tooltip("<lie>…</lie>로 감싼 부분만 거짓말이다")]
             public string Text;
             [Tooltip("켜면 손님의 거짓말 줄이다")]
             public bool Lie;
@@ -40,7 +41,7 @@ namespace EyeMaze
             {
                 foreach (DemoLine line in _lines)
                 {
-                    Typewriter.SetText(_text, line.Text);
+                    Typewriter.SetText(_text, line.Text.Replace("<lie>", "").Replace("</lie>", ""));
                     _link.OnLineShown(line.Text, line.Lie);
                     yield return null;
                     while (Typewriter.AnyTyping) yield return null;

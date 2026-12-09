@@ -120,7 +120,10 @@ namespace EyeMaze
         /// </summary>
         public static string PersonalizeFor(ClientCase c, string s)
         {
-            if (string.IsNullOrEmpty(s) || c == null) return s;
+            if (string.IsNullOrEmpty(s)) return s;
+            // 대사 파일의 거짓말 부분 표시는 글에 보이지 않게 지운다.
+            s = s.Replace("<lie>", "").Replace("</lie>", "");
+            if (c == null) return s;
             string name = c.PersonName;
             s = Strings.Fill(s, CLIENT_PRONOUN_VAR, Strings.Get(Strings.PRONOUN_PREFIX + name, c.Pronoun));
             return Strings.Fill(s, CLIENT_VAR, Strings.Name(name));

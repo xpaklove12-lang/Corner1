@@ -75,20 +75,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 말 한 줄이 나오면 글에서 봉우리를 뽑아 퍼즐 한 판을 시작한다.
-        /// raw(보이는 글)와 markedLie(대사 파일이 거짓말로 표시한 줄인지)를 사용하며, 퍼즐 상태를 바꾼다.
+        /// 줄이 나오면 글에서 봉우리를 뽑아 파형에 놓는다. 글이 찍히는 시각에 맞춰 봉우리가 맨 오른쪽에서 나타난다.
+        /// raw(<lie>…</lie> 표시가 들어 있을 수 있는 글)와 markedLie(대사 파일이 줄 전체를 거짓말로 표시했는지)를 사용하며, 파형의 봉우리와 반격 상태를 바꾼다.
         /// </summary>
         public void OnLineShown(string raw, bool markedLie)
         {
             _idle = 0f;
             List<float> times = new List<float>();
             List<float> heights = new List<float>();
-            bool lie = markedLie || IsLie(raw);
-            BuildPeaks(raw, times, heights, lie);
+            List<RhythmWavePuzzle.PeakKind> kinds = new List<RhythmWavePuzzle.PeakKind>();
+            BuildPeaks(raw, markedLie || IsLie(raw), times, heights, kinds);
             _puzzle.Open();
             if (times.Count == 0) return;
-            if (lie) _puzzle.StartLie(times, heights, 1);
-            else _puzzle.ScheduleCalm(times, heights);
+            _puzzle.Schedule(times, heights, kinds);
         }
 
         /// <summary>
@@ -112,34 +111,58 @@ namespace EyeMaze
 
         /// <summary>
         /// 글에서 단어 끝과 문장부호 자리를 찾아, 찍히는 시각에 맞는 봉우리를 만든다.
-        /// text를 사용하며, times와 heights에 봉우리를 채운다.
+        /// 거짓말 부분(<lie>…</lie> 사이, 또는 줄 전체)의 봉우리는 붉은 경고 봉우리이고, 그 마지막 하나가 판정하는 봉우리다.
+        /// text, wholeLine(줄 전체가 거짓말인지)을 사용하며, times, heights, kinds에 봉우리를 채운다.
         /// </summary>
-        private void BuildPeaks(string text, List<float> times, List<float> heights, bool lie)
+        private void BuildPeaks(string text, bool wholeLine, List<float> times, List<float> heights, List<RhythmWavePuzzle.PeakKind> kinds)
         {
             if (string.IsNullOrEmpty(text)) return;
             float t = 0f;
             float lastPeak = -0.1f;
             int wordStart = 0;
+            bool inLie = wholeLine;
+            bool sawLie = wholeLine;
+            int lastRed = -1;
             for (int i = 0; i < text.Length; i++)
             {
                 char c = text[i];
+                if (c == '<')
+                {
+                    int close = text.IndexOf('>', i);
+                    if (close > i)
+                    {
+                        string tag = text.Substring(i, close - i + 1);
+                        if (tag == "<lie>") { inLie = true; sawLie = true; }
+                        else if (tag == "</lie>") inLie = wholeLine;
+                        i = close;
+                        wordStart = i + 1;
+                        continue;
+                    }
+                }
                 if (!char.IsWhiteSpace(c)) t += 1f / _charsPerSecond;
                 bool punct = ".,!?…".IndexOf(c) >= 0;
                 if (punct) t += _punctuationPause;
-                if (lie) continue;
                 bool wordEnd = punct || (i == text.Length - 1) || char.IsWhiteSpace(c);
                 if (!wordEnd) continue;
                 int length = i - wordStart + 1;
                 wordStart = i + 1;
                 if (length < 2 || t - lastPeak < 0.1f) continue;
                 times.Add(t);
-                heights.Add(Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
+                heights.Add(inLie ? 1f : Mathf.Lerp(_calmHeight.x, _calmHeight.y, Mathf.Clamp01(length / 6f)));
+                kinds.Add(inLie ? RhythmWavePuzzle.PeakKind.Warn : RhythmWavePuzzle.PeakKind.Calm);
+                if (inLie) lastRed = times.Count - 1;
                 lastPeak = t;
             }
-            if (!lie) return;
-            // 거짓말 줄은 봉우리 하나가 글이 다 찍힐 즈음 기준선에 닿고, 그 한 번만 판정한다.
-            times.Add(Mathf.Max(t, _firstDelay));
-            heights.Add(1f);
+            if (!sawLie) return;
+            // 거짓말 부분에 봉우리가 없으면 부분이 끝나는 즈음에 하나 만든다. 마지막 붉은 봉우리 하나만 판정한다.
+            if (lastRed < 0)
+            {
+                times.Add(Mathf.Max(t, _firstDelay));
+                heights.Add(1f);
+                kinds.Add(RhythmWavePuzzle.PeakKind.Judge);
+                return;
+            }
+            kinds[lastRed] = RhythmWavePuzzle.PeakKind.Judge;
         }
     }
 }
