@@ -235,7 +235,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 누른 순간 기준선 위에 붉은 영역(붉은 봉우리가 지나가는 구간)이 있으면 반격에 성공한 것으로 친다.
-        /// 봉우리 목록을 사용하며, 성공하면 판정 봉우리 상태와 잡은 수를 바꾸고 true를 반환한다.
+        /// 봉우리 목록을 사용하며, 성공하면 붉은 봉우리 전부의 상태와 잡은 수를 바꾸고 true를 반환한다.
         /// </summary>
         private bool TryHit()
         {
@@ -246,7 +246,8 @@ namespace EyeMaze
                 if (Mathf.Abs(p.Time - _time) <= _peakHalfWidth) { onRed = true; break; }
             }
             if (!onRed) return false;
-            foreach (Peak p in _peaks) if (p.Judged && p.State == PeakState.Waiting) p.State = PeakState.Hit;
+            // 성공하면 붉은 영역 전체를 흰색으로 바꾼다.
+            foreach (Peak p in _peaks) if (p.Kind != PeakKind.Calm && p.State != PeakState.Missed) p.State = PeakState.Hit;
             _hits = _required;
             return true;
         }
