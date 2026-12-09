@@ -122,6 +122,18 @@ namespace EyeMaze
             }
         }
 
+        private void LateUpdate()
+        {
+            if (!_ready) return;
+            // 눈 그림이 선을 다시 그려도 아직 그리지 않은 조각은 계속 숨긴다.
+            for (int i = _drawn; i < _order.Count; i++)
+            {
+                if (_order[i] == null) continue;
+                if (_running && i == _drawn) continue;
+                if (_order[i].positionCount != 0) _order[i].positionCount = 0;
+            }
+        }
+
         /// <summary>
         /// 모든 선 조각을 보이지 않게 한다. 점 수를 0으로 두며, 그릴 때 기억해 둔 점으로 다시 긋는다.
         /// 입력값은 없으며, 선 조각의 점 수와 그려진 수를 바꾼다.

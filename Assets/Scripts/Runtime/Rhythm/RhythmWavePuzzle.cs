@@ -76,11 +76,16 @@ namespace EyeMaze
         [SerializeField] private UnityEvent _allSolved = new UnityEvent();
 
         private bool _running;
+        // 대사 한 줄짜리 판으로 돌리는 중인지와 그 판
+        private bool _lineMode;
+        private Round _lineRound;
         private int _roundIndex;
         private float _time;
         private int _hits;
         private PeakState[] _states = new PeakState[0];
         private float[] _noise = new float[0];
+
+        private Round CurrentRound => _lineMode ? _lineRound : _rounds[_roundIndex];
 
         /// <summary>퍼즐이 열려 돌아가는 중인지</summary>
         public bool Running => _running;
@@ -106,12 +111,29 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 대사 한 줄에 맞춘 한 판을 시작한다. 이 판을 풀면 라운드 해결 이벤트를 한 번 부르고 닫으며, 못 풀면 그냥 닫는다.
+        /// times(봉우리 시각, 초), heights(봉우리 높이 0~1), required(잡아야 하는 수)를 사용하며, 퍼즐 칸 표시와 판 상태를 바꾼다.
+        /// </summary>
+        public void StartLine(IList<float> times, IList<float> heights, int required)
+        {
+            if (times.Count == 0) return;
+            Round round = new Round { RequiredHits = Mathf.Clamp(required, 1, times.Count) };
+            for (int i = 0; i < times.Count; i++) round.Peaks.Add(new Peak { Time = times[i], Height = heights[i], HalfWidth = 0.3f });
+            _lineRound = round;
+            _lineMode = true;
+            if (_root != null) _root.SetActive(true);
+            _running = true;
+            BeginRound();
+        }
+
+        /// <summary>
         /// 퍼즐을 닫는다.
         /// 입력값은 없으며, 퍼즐 칸 표시와 진행 상태를 바꾼다.
         /// </summary>
         public void Close()
         {
             _running = false;
+            _lineMode = false;
             if (_root != null) _root.SetActive(false);
         }
 
@@ -124,13 +146,13 @@ namespace EyeMaze
         {
             if (!_running) return;
             _time += Time.deltaTime;
-            Round round = _rounds[_roundIndex];
+            Round round = CurrentRound;
             if (_time >= 0f)
             {
                 if (PressedThisFrame()) TryHit(round);
                 MarkMissed(round);
                 if (_hits >= round.RequiredHits) { SolveRound(); return; }
-                if (AllResolved()) { BeginRound(); return; }
+                if (AllResolved()) { if (_lineMode) Close(); else BeginRound(); return; }
             }
             DrawBars(round);
         }
@@ -141,7 +163,7 @@ namespace EyeMaze
         /// </summary>
         private void BeginRound()
         {
-            Round round = _rounds[_roundIndex];
+            Round round = CurrentRound;
             _time = -_roundGap;
             _hits = 0;
             _states = new PeakState[round.Peaks.Count];
@@ -154,6 +176,7 @@ namespace EyeMaze
         private void SolveRound()
         {
             _roundSolved.Invoke();
+            if (_lineMode) { Close(); return; }
             _roundIndex++;
             if (_roundIndex >= _rounds.Count)
             {

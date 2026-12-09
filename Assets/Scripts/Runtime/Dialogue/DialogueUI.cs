@@ -92,6 +92,13 @@ namespace EyeMaze
         // 지난 프레임에 고른 선택지 버튼과 선택지 첫 줄이 보였는지. 바뀔 때만 소리를 내려고 기억한다.
         [NonSerialized] private Button _cursorSelected;
         [NonSerialized] private bool _choiceWindowShown;
+        // 마지막으로 알린 다른 인물의 말 줄. 같은 줄을 다시 알리지 않게 한다
+        [NonSerialized] private string _lastSpokenRaw;
+
+        /// <summary>다른 인물의 말 한 줄이 대화 칸에 새로 보이기 시작하면 그 줄을 알린다</summary>
+        public event Action<string> SpokenLineShown;
+        /// <summary>다른 인물의 말이 아닌 글로 바뀌거나 대화 칸이 비면 알린다</summary>
+        public event Action SpokenLineEnded;
         // 선택지가 모두 다 나타나 고를 수 있는지
         [NonSerialized] private bool _choicesReady;
         // 판 안 선택지가 나타나기 시작한 실제 시간(없으면 -1), 판 글을 찍는 컴포넌트, 위에서부터 줄 세우기에 쓰는 보이는 줄 목록
@@ -228,6 +235,7 @@ namespace EyeMaze
             bool inPlateChoices = anyChoice && _platePlacement.ChoicesInPlate;
             _dialoguePanel.SetShown(panelShown, d.SituationInDialogue || !_mazePlateInPlace);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
+            if (Application.isPlaying) NotifySpokenLine(spoken && _dialoguePanel.IsRaised, raw);
             // 판이 나타나는 동안 한마디 시간이 줄지 않게 알림. 보일 글이 없으면 막지 않음
             if (Application.isPlaying) d.Messages.BoxRaised = !panelShown || _dialoguePanel.IsRaised;
             // 넘김 표시는 글이 다 찍힌 뒤에 보이고, 선택지가 나올 줄에서는 숨김
@@ -686,6 +694,24 @@ namespace EyeMaze
             if (!show) return;
             string name = Strings.Name(speaker);
             if (_nameLabel.text != name) _nameLabel.text = name;
+        }
+
+        /// <summary>
+        /// 다른 인물의 말 줄이 새로 보이기 시작하거나 끝났는지 알린다.
+        /// showing(지금 말 줄이 보이는지)과 raw(보이는 글)를 사용하며, 마지막으로 알린 줄을 바꾸고 이벤트를 부른다.
+        /// </summary>
+        private void NotifySpokenLine(bool showing, string raw)
+        {
+            if (showing)
+            {
+                if (raw == _lastSpokenRaw) return;
+                _lastSpokenRaw = raw;
+                SpokenLineShown?.Invoke(raw);
+                return;
+            }
+            if (_lastSpokenRaw == null) return;
+            _lastSpokenRaw = null;
+            SpokenLineEnded?.Invoke();
         }
 
         /// <summary>
