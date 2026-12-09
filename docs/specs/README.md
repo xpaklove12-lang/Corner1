@@ -20,6 +20,7 @@
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | (없앤 영역, 기록용) 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
 | `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |
 | `SND` | [`sound.md`](sound.md) | 깔리는 소리와 음악, 순간마다 나는 효과음, 화면 조작 소리, FMOD 프로젝트와 뱅크 |
+| `RHYTHM` | [`rhythm-puzzle.md`](rhythm-puzzle.md) | 파형 위 박자 맞춰 누르기 퍼즐 |
 | `FRAME` | [`screen-frame.md`](screen-frame.md) | 창 크기와 비율이 바뀌어도 16:9 칸 안에만 그리는 게임 그림과 화면 UI, 검은 띠 |
 
 ## 여러 스펙에 걸치는 변경
