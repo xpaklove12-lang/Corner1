@@ -51,6 +51,7 @@ namespace EyeMaze
         private int _drawn;
         private int _pending;
         private bool _running;
+        private bool _ready;
 
         /// <summary>마음 모양까지 모든 조각이 그려졌는지</summary>
         public bool Completed => _order.Count > 0 && _drawn >= _order.Count;
@@ -62,6 +63,7 @@ namespace EyeMaze
             BuildOrder();
             HideAll();
             SetSpritesAlpha(0f);
+            _ready = true;
         }
 
         /// <summary>
@@ -147,6 +149,7 @@ namespace EyeMaze
         private IEnumerator DrawRoutine()
         {
             _running = true;
+            while (!_ready) yield return null;
             while (_pending > 0 && _drawn < _order.Count)
             {
                 LineRenderer line = _order[_drawn];
