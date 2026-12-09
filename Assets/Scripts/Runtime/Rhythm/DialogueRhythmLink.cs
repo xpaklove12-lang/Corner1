@@ -62,6 +62,12 @@ namespace EyeMaze
             talk.NextResponseLine();
         }
 
+        private void Start()
+        {
+            // 첫 줄 전에도 파형이 잔잔하게 흐르게 한다.
+            _puzzle.Open();
+        }
+
         private void OnEnable()
         {
             if (_dialogue == null) return;
@@ -87,8 +93,10 @@ namespace EyeMaze
             List<float> heights = new List<float>();
             bool lie = markedLie || IsLie(raw);
             BuildPeaks(raw, times, heights, lie);
-            if (times.Count == 0) { _puzzle.Close(); return; }
-            _puzzle.StartLine(times, heights, lie ? Mathf.CeilToInt(times.Count * _requiredRatio) : 1, lie);
+            _puzzle.Open();
+            if (times.Count == 0) return;
+            if (lie) _puzzle.StartLie(times, heights, Mathf.CeilToInt(times.Count * _requiredRatio));
+            else _puzzle.ScheduleCalm(times, heights);
         }
 
         /// <summary>
@@ -105,10 +113,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 말이 끝나면 퍼즐을 닫는다.
-        /// 입력값은 없으며, 퍼즐 상태를 바꾼다.
+        /// 줄이 끝나도 파형은 계속 흐르므로 아무것도 하지 않는다.
+        /// 입력값은 없다.
         /// </summary>
-        public void OnLineEnded() => _puzzle.Close();
+        public void OnLineEnded() { }
 
         /// <summary>
         /// 글에서 단어 끝과 문장부호 자리를 찾아, 찍히는 시각에 맞는 봉우리를 만든다.
