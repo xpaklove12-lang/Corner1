@@ -17,6 +17,14 @@ namespace EyeMaze
         private const int NODE_SEGMENTS = 20;
         private const int MAX_CHECK_STATES = 4000000;
 
+        // 새 미로가 나타나는 동안 되돌릴 선 하나의 원래 굵기와 색
+        private struct AppearLine
+        {
+            public LineRenderer Line;
+            public float Width;
+            public Color Color;
+        }
+
         [Header("스테이지")]
         [Tooltip("스테이지 배치 목록. 동공에 닿은 뒤 스페이스를 누르면 다음 스테이지로 간다")]
         [SerializeField] private RingMazeLayout[] _stages = new RingMazeLayout[0];
@@ -80,8 +88,17 @@ namespace EyeMaze
         private float[] _shownTurns = new float[0];
         private int _selectedRing = -1;
         private int _stage;
+        // 새 미로가 나타나는 동안 원래 굵기와 색을 기억해 둔 선들. 다 나타나면 비운다.
+        private readonly List<AppearLine> _appearLines = new List<AppearLine>();
 
         public RingMazeLayout Layout => _stages[_stage];
+        public Material LineMaterial => _lineMaterial;
+        public float WallWidth => _wallWidth;
+        public Color WallColor => _wallColor;
+        /// <summary>가장 바깥 층의 바깥 반지름 (미로 기준)</summary>
+        public float MazeOuterRadius => _outerRadius;
+        /// <summary>동공 반지름 (미로 기준)</summary>
+        public float PupilRadius => _innerRadius;
         public IReadOnlyList<int> Turns => _turns;
         public bool IsTurning { get; private set; }
         public int Stage => _stage;
@@ -128,8 +145,54 @@ namespace EyeMaze
         {
             _stage = stage;
             if (_drawing != null) Destroy(_drawing);
+            _appearLines.Clear();
             BuildLines();
             ResetTurns();
+        }
+
+        /// <summary>
+        /// 지금 그림 묶음을 미로에서 떼어 넘긴다. 떼기 전 고른 층 띠는 끈다. 뗀 묶음은 받은 쪽이 지우며, 다음 LoadStage는 이 묶음을 지우지 않는다.
+        /// 뗀 뒤에는 LoadStage를 부를 때까지 미로에 층이 없어 아무것도 돌리지 않는다.
+        /// _drawing을 사용하며, 뗀 묶음의 Transform을 반환하고 _drawing, 층 묶음과 회전 상태, 나타남 기억을 비운다.
+        /// </summary>
+        public Transform DetachDrawing()
+        {
+            _selectedBand.enabled = false;
+            Transform old = _drawing.transform;
+            old.name = "옛 미로 그림";
+            _drawing = null;
+            _appearLines.Clear();
+            // 뗀 묶음이 지워진 뒤에도 Update가 옛 층 묶음을 돌리지 않게 층을 비운다.
+            _ringRoots = new Transform[0];
+            _ringWalls = new List<LineRenderer>[0];
+            _ringMovers = new List<LineRenderer>[0];
+            _turns = new int[0];
+            _shownTurns = new float[0];
+            IsTurning = false;
+            return old;
+        }
+
+        /// <summary>
+        /// 지금 그림이 나타난 정도를 정한다. 0이면 보이지 않고, 1이면 원래 굵기와 색이다. 그 사이에서는 선이 굵고 옅다가 가늘고 짙어진다.
+        /// 처음 1보다 작은 값으로 부를 때 선마다 원래 굵기와 색을 기억하고, 1이 되면 원래 값으로 되돌린 뒤 기억을 비운다.
+        /// a(0~1)와 widthScale(보이기 시작할 때의 굵기 배율)을 사용하며, 그림 선의 굵기와 색, _appearLines를 바꾼다.
+        /// </summary>
+        public void SetAppear(float a, float widthScale)
+        {
+            if (_appearLines.Count == 0)
+            {
+                if (a >= 1f) return;
+                foreach (LineRenderer line in _drawing.GetComponentsInChildren<LineRenderer>(true))
+                    _appearLines.Add(new AppearLine { Line = line, Width = line.widthMultiplier, Color = line.startColor });
+            }
+            foreach (AppearLine entry in _appearLines)
+            {
+                entry.Line.widthMultiplier = entry.Width * Mathf.Lerp(widthScale, 1f, a);
+                Color color = entry.Color;
+                color.a *= a;
+                Shapes.SetColor(entry.Line, color);
+            }
+            if (a >= 1f) _appearLines.Clear();
         }
 
         /// <summary>

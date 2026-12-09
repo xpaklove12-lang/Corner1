@@ -6042,6 +6042,7 @@ GameObject:
   - component: {fileID: 1900000011}
   - component: {fileID: 1900000012}
   - component: {fileID: 1900000013}
+  - component: {fileID: 1900000014}
   m_Layer: 0
   m_Name: "링 미로 (Ring Maze)"
   m_TagString: Untagged
@@ -6079,142 +6080,166 @@ MonoBehaviour:
   _stages:
   - _sectors: 8
     _rings:
-    - _gaps: 01000000
-      _walls: 04000000
+    - _gaps: 01000000040000000500000006000000
+      _walls: 0300000006000000
+      _startTurn: 4
+    - _gaps: 00000000010000000200000004000000050000000600000007000000
+      _walls: 010000000400000005000000
       _startTurn: 1
-    - _gaps: 0100000003000000
-      _walls: 0000000006000000
-      _startTurn: 0
-    - _gaps: 07000000
-      _walls: 020000000300000004000000
+    - _gaps: 0200000003000000
+      _walls: 020000000300000005000000
       _startTurn: 5
-    - _gaps: 01000000
-      _walls: 07000000
-      _startTurn: 7
+    - _gaps: 0000000001000000
+      _walls: 0400000005000000
+      _startTurn: 5
     _nodes:
     - _kind: 1
       _ring: 0
+      _sector: 4
+      _direction: 0
+    - _kind: 1
+      _ring: 0
+      _sector: 6
+      _direction: 0
+    - _kind: 1
+      _ring: 3
+      _sector: 7
+      _direction: 3
+    - _kind: 1
+      _ring: 3
       _sector: 0
       _direction: 3
     - _kind: 1
-      _ring: 2
-      _sector: 7
+      _ring: 3
+      _sector: 1
+      _direction: 0
+    - _kind: 0
+      _ring: 1
+      _sector: 0
+      _direction: 1
+    - _kind: 1
+      _ring: 0
+      _sector: 5
+      _direction: 2
+    _warps:
+    - _ringA: 1
+      _sectorA: 4
+      _ringB: 2
+      _sectorB: 1
+    _startNode: 0
+  - _sectors: 8
+    _rings:
+    - _gaps: 020000000400000005000000
+      _walls: 06000000
+      _startTurn: 6
+    - _gaps: 06000000
+      _walls: 0100000002000000030000000600000007000000
+      _startTurn: 1
+    - _gaps: 040000000500000006000000
+      _walls: 00000000020000000300000004000000050000000600000007000000
+      _startTurn: 3
+    - _gaps: 0000000002000000
+      _walls: 05000000
+      _startTurn: 7
+    _nodes:
+    - _kind: 0
+      _ring: 0
+      _sector: 1
+      _direction: 2
+    - _kind: 0
+      _ring: 3
+      _sector: 5
+      _direction: 0
+    - _kind: 0
+      _ring: 0
+      _sector: 2
+      _direction: 2
+    - _kind: 0
+      _ring: 0
+      _sector: 5
+      _direction: 2
+    - _kind: 0
+      _ring: 0
+      _sector: 3
       _direction: 2
     - _kind: 1
-      _ring: 2
-      _sector: 0
+      _ring: 1
+      _sector: 4
+      _direction: 0
+    - _kind: 0
+      _ring: 3
+      _sector: 1
+      _direction: 1
+    - _kind: 1
+      _ring: 1
+      _sector: 3
+      _direction: 1
+    _warps:
+    - _ringA: 0
+      _sectorA: 6
+      _ringB: 3
+      _sectorB: 6
+    _startNode: 0
+  - _sectors: 8
+    _rings:
+    - _gaps: 03000000040000000600000007000000
+      _walls: 0100000002000000030000000600000007000000
+      _startTurn: 1
+    - _gaps: 02000000030000000400000006000000
+      _walls: 020000000300000004000000050000000600000007000000
+      _startTurn: 6
+    - _gaps: 03000000
+      _walls: 00000000010000000600000007000000
+      _startTurn: 4
+    - _gaps: 0200000004000000
+      _walls: 0300000007000000
+      _startTurn: 6
+    _nodes:
+    - _kind: 1
+      _ring: 0
+      _sector: 4
       _direction: 0
     - _kind: 1
       _ring: 0
       _sector: 2
       _direction: 0
     - _kind: 1
-      _ring: 1
-      _sector: 7
-      _direction: 0
-    _warps:
-    - _ringA: 3
-      _sectorA: 6
-      _ringB: 3
-      _sectorB: 7
-    _startNode: 0
-  - _sectors: 8
-    _rings:
-    - _gaps: 04000000
-      _walls: 010000000500000007000000
-      _startTurn: 3
-    - _gaps: 0300000007000000
-      _walls: 0400000005000000
-      _startTurn: 7
-    - _gaps: 00000000
-      _walls: 05000000
-      _startTurn: 4
-    - _gaps: 04000000
-      _walls: 02000000
-      _startTurn: 2
-    _nodes:
-    - _kind: 1
       _ring: 0
-      _sector: 0
+      _sector: 3
       _direction: 3
-    - _kind: 1
-      _ring: 3
-      _sector: 3
-      _direction: 1
-    - _kind: 0
-      _ring: 1
-      _sector: 4
-      _direction: 1
-    - _kind: 1
-      _ring: 0
-      _sector: 3
-      _direction: 0
-    - _kind: 1
-      _ring: 0
-      _sector: 7
-      _direction: 0
     - _kind: 1
       _ring: 3
       _sector: 6
-      _direction: 3
+      _direction: 1
+    - _kind: 1
+      _ring: 0
+      _sector: 0
+      _direction: 0
+    - _kind: 1
+      _ring: 3
+      _sector: 4
+      _direction: 1
+    - _kind: 1
+      _ring: 3
+      _sector: 2
+      _direction: 0
+    - _kind: 1
+      _ring: 3
+      _sector: 5
+      _direction: 2
+    - _kind: 1
+      _ring: 0
+      _sector: 7
+      _direction: 2
     _warps:
     - _ringA: 1
       _sectorA: 6
       _ringB: 1
-      _sectorB: 7
-    _startNode: 0
-  - _sectors: 8
-    _rings:
-    - _gaps: 07000000
-      _walls: 050000000600000007000000
-      _startTurn: 4
-    - _gaps: 07000000
-      _walls: 07000000
-      _startTurn: 3
-    - _gaps: 04000000
-      _walls: 010000000400000005000000
-      _startTurn: 1
-    - _gaps: 01000000
-      _walls: 04000000
-      _startTurn: 3
-    _nodes:
-    - _kind: 1
-      _ring: 0
-      _sector: 0
-      _direction: 0
-    - _kind: 0
-      _ring: 3
-      _sector: 3
-      _direction: 2
-    - _kind: 1
-      _ring: 1
-      _sector: 3
-      _direction: 0
-    - _kind: 0
-      _ring: 3
-      _sector: 2
-      _direction: 1
-    - _kind: 1
-      _ring: 1
-      _sector: 7
-      _direction: 3
-    - _kind: 1
-      _ring: 1
-      _sector: 0
-      _direction: 3
-    - _kind: 0
-      _ring: 3
-      _sector: 5
-      _direction: 1
-    - _kind: 1
-      _ring: 0
-      _sector: 4
-      _direction: 0
-    _warps:
-    - _ringA: 3
+      _sectorB: 3
+    - _ringA: 2
       _sectorA: 4
-      _ringB: 3
-      _sectorB: 7
+      _ringB: 1
+      _sectorB: 4
     _startNode: 0
   - _sectors: 8
     _rings:
@@ -6307,6 +6332,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazePlayer
   _maze: {fileID: 1900000012}
+  _stageChange: {fileID: 1900000014}
   _cellsPerSecond: 5
   _returnCellsPerSecond: 10
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
@@ -6314,6 +6340,19 @@ MonoBehaviour:
   _orbColor: {r: 0.8, g: 0.95, b: 1, a: 1}
   _arrivedPulse: 0.4
   _sortingOrder: 13
+--- !u!114 &1900000014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e0feb0cee244a7b72edb8a742119de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazeStageChange
+  _maze: {fileID: 1900000012}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

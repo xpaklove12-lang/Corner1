@@ -5,20 +5,23 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CoreLoop/FacilityCall.unity
     guid: 457eaefbcb249bd48b2cb3b760256092
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CoreLoop/FacilityEyeMaze.unity
     guid: e1f3eaad57a6c804e958d7a79ae260e9
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CoreLoop/FacilityEnd.unity
     guid: 000641963a6f26d4aaa95e0702666d36
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CoreLoop/CounselorRoom.unity
     guid: f2f9c5109528aab45b2652197eef3a4d
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/CoreLoop/FacilityFail.unity
     guid: 0402ec5c94ba455fb94ed88139df3715
+  - enabled: 1
+    path: Assets/Scenes/CoreLoop/EyeMazeTest.unity
+    guid: 9d4e21223c76d6747a309027102a899d
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
