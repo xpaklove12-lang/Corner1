@@ -11,6 +11,7 @@ namespace EyeMaze
     public class DialogueRhythmLink : MonoBehaviour
     {
         [Header("연결")]
+        [Tooltip("대화 칸. 시험 씬처럼 대화 칸이 없으면 비워 두고 OnLineShown을 직접 부른다")]
         [SerializeField] private DialogueUI _dialogue;
         [Tooltip("대화를 자동으로 넘기려고 부른다")]
         [SerializeField] private EyeMazeDirector _director;
@@ -63,12 +64,14 @@ namespace EyeMaze
 
         private void OnEnable()
         {
+            if (_dialogue == null) return;
             _dialogue.LineShown += OnLineShown;
             _dialogue.LineEnded += OnLineEnded;
         }
 
         private void OnDisable()
         {
+            if (_dialogue == null) return;
             _dialogue.LineShown -= OnLineShown;
             _dialogue.LineEnded -= OnLineEnded;
         }
@@ -77,7 +80,7 @@ namespace EyeMaze
         /// 말 한 줄이 나오면 글에서 봉우리를 뽑아 퍼즐 한 판을 시작한다.
         /// raw(보이는 글)와 markedLie(대사 파일이 거짓말로 표시한 줄인지)를 사용하며, 퍼즐 상태를 바꾼다.
         /// </summary>
-        private void OnLineShown(string raw, bool markedLie)
+        public void OnLineShown(string raw, bool markedLie)
         {
             _idle = 0f;
             List<float> times = new List<float>();
@@ -105,7 +108,7 @@ namespace EyeMaze
         /// 말이 끝나면 퍼즐을 닫는다.
         /// 입력값은 없으며, 퍼즐 상태를 바꾼다.
         /// </summary>
-        private void OnLineEnded() => _puzzle.Close();
+        public void OnLineEnded() => _puzzle.Close();
 
         /// <summary>
         /// 글에서 단어 끝과 문장부호 자리를 찾아, 찍히는 시각에 맞는 봉우리를 만든다.

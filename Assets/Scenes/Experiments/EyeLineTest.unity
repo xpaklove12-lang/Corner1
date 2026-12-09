@@ -1658,6 +1658,7 @@ GameObject:
   m_Component:
   - component: {fileID: 413196599}
   - component: {fileID: 413196600}
+  - component: {fileID: 413196601}
   m_Layer: 0
   m_Name: "\uBC15\uC790 \uD37C\uC990 \uCEE8\uD2B8\uB864\uB7EC"
   m_TagString: Untagged
@@ -1927,7 +1928,7 @@ MonoBehaviour:
       Height: 0.9
       HalfWidth: 0.35
     RequiredHits: 3
-  _openOnStart: 1
+  _openOnStart: 0
   _roundSolved:
     m_PersistentCalls:
       m_Calls:
@@ -1946,6 +1947,32 @@ MonoBehaviour:
   _allSolved:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &413196601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 413196598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4df358bfedb9464bb8c982223753f62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DialogueRhythmLink
+  _dialogue: {fileID: 0}
+  _director: {fileID: 0}
+  _puzzle: {fileID: 413196600}
+  _autoAdvance: 0
+  _holdSeconds: 1.2
+  _lieLines: []
+  _calmHeight: {x: 0.12, y: 0.3}
+  _charsPerSecond: 40
+  _punctuationPause: 0.12
+  _maxPeaks: 4
+  _minGap: 0.7
+  _firstDelay: 1.2
+  _requiredRatio: 0.6
+  _minChars: 8
 --- !u!1 &423524187
 GameObject:
   m_ObjectHideFlags: 0
@@ -3350,6 +3377,7 @@ RectTransform:
   m_Children:
   - {fileID: 1290597525}
   - {fileID: 413196599}
+  - {fileID: 1207857710}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4857,6 +4885,128 @@ RectTransform:
   m_AnchoredPosition: {x: -596, y: 0}
   m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1207857709
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1207857710}
+  - component: {fileID: 1207857714}
+  - component: {fileID: 1207857713}
+  - component: {fileID: 1207857712}
+  - component: {fileID: 1207857711}
+  m_Layer: 0
+  m_Name: "\uB300\uC0AC"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1207857710
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207857709}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 783216929}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.1, y: 0}
+  m_AnchorMax: {x: 0.9, y: 0}
+  m_AnchoredPosition: {x: 0, y: 60}
+  m_SizeDelta: {x: 0, y: 120}
+  m_Pivot: {x: 0.5, y: 0}
+--- !u!114 &1207857711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207857709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f42af24866ecc5646bcf6c7cda048f34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RhythmLineDemo
+  _text: {fileID: 1207857713}
+  _link: {fileID: 413196601}
+  _puzzle: {fileID: 413196600}
+  _lines:
+  - Text: "\uC774\uAC74 \uC9C4\uC2E4\uC785\uB2C8\uB2E4. \uC815\uB9D0 \uC9C4\uC2E4\uC785\uB2C8\uB2E4."
+    Lie: 0
+  - Text: "\uC774\uAC83\uB3C4 \uC9C4\uC2E4\uC785\uB2C8\uB2E4. \uC815\uB9D0 \uC9C4\uC2E4\uC785\uB2C8\uB2E4."
+    Lie: 0
+  - Text: "\uC774\uAC83 \uC5ED\uC2DC \uC9C4\uC2E4\uC785\uB2C8\uB2E4. \uC815\uB9D0\uC785\uB2C8\uB2E4."
+    Lie: 0
+  - Text: "\uC774\uAC74 \uAC70\uC9D3\uC785\uB2C8\uB2E4. \uC815\uB9D0 \uAC70\uC9D3\uC785\uB2C8\uB2E4."
+    Lie: 1
+  _holdSeconds: 1.2
+  _loop: 1
+--- !u!114 &1207857712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207857709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b9b316a904db446be10100c974b511, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Typewriter
+  _charsPerSecond: 40
+  _punctuationPause: 0.12
+  _useSpeedSetting: 0
+--- !u!114 &1207857713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207857709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 12800000, guid: d6c7c57c89d060046b78887ca2a29c98, type: 3}
+    m_FontSize: 36
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: New Text
+--- !u!222 &1207857714
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1207857709}
+  m_CullTransparentMesh: 1
 --- !u!1 &1209597698
 GameObject:
   m_ObjectHideFlags: 0
