@@ -1,0 +1,146 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 눈 모양을 이루는 선 조각을 퍼즐을 풀 때마다 하나씩 천천히 그어 보인다.
+    /// 손님마다 다른 마음 모양 선도 같은 순서 끝에 이어 그리고, 모든 조각이 그려지면 알린다.
+    /// </summary>
+    public class EyeLineReveal : MonoBehaviour
+    {
+        [Serializable]
+        private class HeartShape
+        {
+            [Tooltip("이 마음 모양을 쓸 손님의 이름(Person의 이름)")]
+            public string PersonName;
+            [Tooltip("마음 모양을 이루는 선 조각")]
+            public List<LineRenderer> Lines = new List<LineRenderer>();
+        }
+
+        [Header("선 조각")]
+        [Tooltip("눈 모양 선 조각. 그려질 순서대로 적는다")]
+        [SerializeField] private List<LineRenderer> _eyePieces = new List<LineRenderer>();
+        [Tooltip("손님별 마음 모양. 눈 모양이 다 그려진 뒤에 그려진다")]
+        [SerializeField] private List<HeartShape> _hearts = new List<HeartShape>();
+        [Tooltip("지금 손님. 마음 모양을 고르는 데 쓴다")]
+        [SerializeField] private Person _person;
+
+        [Header("그리기")]
+        [Tooltip("선 한 조각이 그어지는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _drawSeconds = 1.2f;
+        [Tooltip("퍼즐 하나를 풀 때 그어지는 조각 수")]
+        [SerializeField, Min(1)] private int _piecesPerSolve = 1;
+
+        [Header("이벤트")]
+        [Tooltip("모든 조각이 그려지면 부른다")]
+        [SerializeField] private UnityEvent _allDrawn = new UnityEvent();
+
+        private readonly List<LineRenderer> _order = new List<LineRenderer>();
+        private readonly List<Vector3[]> _points = new List<Vector3[]>();
+        private int _drawn;
+        private int _pending;
+        private bool _running;
+
+        /// <summary>마음 모양까지 모든 조각이 그려졌는지</summary>
+        public bool Completed => _order.Count > 0 && _drawn >= _order.Count;
+
+        private void Awake()
+        {
+            BuildOrder();
+            HideAll();
+        }
+
+        /// <summary>
+        /// 그릴 순서를 만든다. 눈 모양 조각 뒤에 지금 손님의 마음 모양 조각을 잇고, 선 점을 기억해 둔다.
+        /// 지금 손님과 조각 목록을 사용하며, 그릴 순서와 점 목록을 채운다.
+        /// </summary>
+        private void BuildOrder()
+        {
+            _order.Clear();
+            _points.Clear();
+            _order.AddRange(_eyePieces);
+            string name = _person != null ? _person.DisplayName : null;
+            foreach (HeartShape heart in _hearts)
+            {
+                if (heart.PersonName == name) _order.AddRange(heart.Lines);
+            }
+            foreach (LineRenderer line in _order)
+            {
+                Vector3[] pts = new Vector3[line.positionCount];
+                line.GetPositions(pts);
+                _points.Add(pts);
+            }
+            foreach (HeartShape heart in _hearts)
+            {
+                if (heart.PersonName == name) continue;
+                foreach (LineRenderer line in heart.Lines) if (line != null) line.positionCount = 0;
+            }
+        }
+
+        /// <summary>
+        /// 모든 선 조각을 보이지 않게 한다. 점 수를 0으로 두며 모양은 기억해 둔 점으로 되살린다.
+        /// 입력값은 없으며, 선 조각의 점 수와 그려진 수를 바꾼다.
+        /// </summary>
+        private void HideAll()
+        {
+            _drawn = 0;
+            foreach (LineRenderer line in _order) if (line != null) line.positionCount = 0;
+        }
+
+        /// <summary>
+        /// 퍼즐 하나를 풀었을 때 부른다. 정해진 수만큼 다음 조각을 차례로 긋는다.
+        /// 입력값은 없으며, 그릴 조각 수를 늘리고 그리기를 시작한다.
+        /// </summary>
+        public void RevealNext()
+        {
+            _pending += _piecesPerSolve;
+            if (!_running) StartCoroutine(DrawRoutine());
+        }
+
+        /// <summary>
+        /// 기다리는 조각을 하나씩 천천히 긋는다. 모두 그려지면 알린다.
+        /// 입력값은 없으며, 선 조각의 점 수와 그려진 수를 바꾼다.
+        /// </summary>
+        private IEnumerator DrawRoutine()
+        {
+            _running = true;
+            while (_pending > 0 && _drawn < _order.Count)
+            {
+                LineRenderer line = _order[_drawn];
+                Vector3[] pts = _points[_drawn];
+                for (float t = 0f; t < _drawSeconds; t += Time.deltaTime)
+                {
+                    SetProgress(line, pts, t / _drawSeconds);
+                    yield return null;
+                }
+                SetProgress(line, pts, 1f);
+                _drawn++;
+                _pending--;
+            }
+            _pending = 0;
+            _running = false;
+            if (Completed) _allDrawn.Invoke();
+        }
+
+        /// <summary>
+        /// 선을 시작점부터 지정한 비율까지만 보이게 한다.
+        /// line, pts(원래 점), ratio(0~1)를 사용하며, 선의 점을 바꾼다.
+        /// </summary>
+        private static void SetProgress(LineRenderer line, Vector3[] pts, float ratio)
+        {
+            if (line == null || pts.Length < 2) return;
+            float f = Mathf.Clamp01(ratio) * (pts.Length - 1);
+            int whole = Mathf.Min(Mathf.FloorToInt(f), pts.Length - 1);
+            float frac = f - whole;
+            int count = whole + 1 + (whole < pts.Length - 1 ? 1 : 0);
+            line.positionCount = count;
+            for (int i = 0; i <= whole; i++) line.SetPosition(i, pts[i]);
+            if (whole < pts.Length - 1) line.SetPosition(whole + 1, Vector3.Lerp(pts[whole], pts[whole + 1], frac));
+        }
+    }
+}
