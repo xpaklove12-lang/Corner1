@@ -58,8 +58,6 @@ namespace EyeMaze
         [SerializeField] private Color _missColor = new Color(0.3f, 0.35f, 0.45f, 0.5f);
 
         [Header("박자")]
-        [Tooltip("봉우리 시각 앞뒤로 눌러도 잡은 것으로 치는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _hitWindow = 0.18f;
         [Tooltip("못 잡았을 때 같은 붉은 봉우리가 다시 오기까지 기다리는 시간(초)")]
         [SerializeField, Min(0f)] private float _retryGap = 1.2f;
 
@@ -221,7 +219,7 @@ namespace EyeMaze
             foreach (Peak p in _peaks)
             {
                 if (!p.Judged || p.State != PeakState.Waiting) continue;
-                if (_time > p.Time + _hitWindow) p.State = PeakState.Missed;
+                if (_time > p.Time + _peakHalfWidth) p.State = PeakState.Missed;
                 else waiting = true;
             }
             if (_hits >= _required)
@@ -236,24 +234,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 누른 시각에 가장 가까운 기다리는 거짓말 봉우리를 허용 폭 안이면 잡는다.
-        /// 봉우리 목록을 사용하며, 봉우리 상태와 잡은 수를 바꾸고 잡았으면 true를 반환한다.
+        /// 누른 순간 기준선 위에 붉은 영역(붉은 봉우리가 지나가는 구간)이 있으면 반격에 성공한 것으로 친다.
+        /// 봉우리 목록을 사용하며, 성공하면 판정 봉우리 상태와 잡은 수를 바꾸고 true를 반환한다.
         /// </summary>
         private bool TryHit()
         {
-            Peak best = null;
-            float bestGap = _hitWindow;
+            bool onRed = false;
             foreach (Peak p in _peaks)
             {
-                if (!p.Judged || p.State != PeakState.Waiting) continue;
-                float gap = Mathf.Abs(p.Time - _time);
-                if (gap > bestGap) continue;
-                bestGap = gap;
-                best = p;
+                if (p.Kind == PeakKind.Calm) continue;
+                if (Mathf.Abs(p.Time - _time) <= _peakHalfWidth) { onRed = true; break; }
             }
-            if (best == null) return false;
-            best.State = PeakState.Hit;
-            _hits++;
+            if (!onRed) return false;
+            foreach (Peak p in _peaks) if (p.Judged && p.State == PeakState.Waiting) p.State = PeakState.Hit;
+            _hits = _required;
             return true;
         }
 
