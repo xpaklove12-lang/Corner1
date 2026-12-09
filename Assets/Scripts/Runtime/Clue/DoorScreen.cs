@@ -142,7 +142,8 @@ namespace EyeMaze
         {
             Keyboard kb = Keyboard.current;
             if (kb == null || !CanStay()) return;
-            if (gate != null && !messageHeld && kb.spaceKey.wasPressedThisFrame) SetView(View.Door);
+            // 길을 정해 두었거나 걷는 중에는 스페이스가 출발과 멈춤에 쓰이므로 문 화면을 열지 않는다.
+            if (gate != null && !messageHeld && !_director.RouteHoldsSpace && kb.spaceKey.wasPressedThisFrame) SetView(View.Door);
             else if (kb.tabKey.wasPressedThisFrame) SetView(View.Browse);
             if (_view != View.Closed) Refresh();
         }

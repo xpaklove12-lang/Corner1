@@ -377,9 +377,38 @@ namespace EyeMaze
         public void SetBlinkPaused(bool paused) => _state.BlinkPaused = paused;
 
         /// <summary>
-        /// 대화 칸에 알림 글을 띄운다. text를 사용하며, 대화 칸 글을 바꾼다.
+        /// 누른 칸으로 길을 정해 두었거나 그 길을 걷는 중이면 true다. 이때 스페이스는 출발과 멈춤에 쓰여 문 화면이 열리지 않는다.
         /// </summary>
-        public void ShowNotice(string text) => Messages.Show(text);
+        public bool RouteHoldsSpace { get; set; }
+
+        /// <summary>
+        /// 이동을 막지 않는 한마디를 대화 칸에 띄운다. text를 사용하며, 대화 칸 글과 대화 기록을 바꾼다.
+        /// </summary>
+        public void ShowBark(string text)
+        {
+            Messages.ShowBark(text, "");
+            Messages.MarkFreeMove();
+        }
+
+        /// <summary>
+        /// 이동을 막지 않는 한마디가 대화 칸에 떠 있으면 지운다.
+        /// 대화 칸의 지금 글을 사용하며, 지웠으면 true를 반환하고 대화 칸 글을 바꾼다.
+        /// </summary>
+        public bool DismissBark()
+        {
+            if (string.IsNullOrEmpty(Messages.Text) || !Messages.IsFreeMoveBark) return false;
+            Messages.Show("");
+            return true;
+        }
+
+        // 시선이 기억을 스칠 때 눈을 한 번 깜빡이게 하는 메서드와 눈꺼풀이 감긴 정도 조회 추가
+        public float BlinkAmount => _blink != null ? _blink.Amount : 0f;
+
+        /// <summary>
+        /// 눈을 한 번 깜빡이게 한다. 깜빡임 컴포넌트가 없는 씬에서는 아무 일도 하지 않는다.
+        /// _blink를 사용하며, 깜빡임을 시작했으면 true를 반환한다.
+        /// </summary>
+        public bool PlayBlink() => _blink != null && _blink.Begin();
 
         /// <summary>
         /// 시선이 잠긴 문에 막힌 것과 같이 처리해 문 앞 대화를 연다. gate를 사용하며, 기다리는 계기를 바꾼다.
