@@ -30,6 +30,12 @@ namespace EyeMaze
         [Tooltip("지금 손님. 마음 모양을 고르는 데 쓴다")]
         [SerializeField] private Person _person;
 
+        [Header("농도")]
+        [Tooltip("눈 모양 선의 진하기(0~1). 낮을수록 뒤 배경처럼 연하다. 마음 모양은 그대로 진하다")]
+        [SerializeField, Range(0f, 1f)] private float _lineOpacity = 0.35f;
+        [Tooltip("다 그려진 뒤 나타나는 눈 그림의 진하기(0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _spriteOpacity = 0.4f;
+
         [Header("완성")]
         [Tooltip("선이 다 그려지면 서서히 나타나는 눈 그림(흰자 그림, 홍채 그림). 처음에는 투명하다")]
         [SerializeField] private List<SpriteRenderer> _fadeInSprites = new List<SpriteRenderer>();
@@ -75,7 +81,7 @@ namespace EyeMaze
             foreach (SpriteRenderer sprite in _fadeInSprites)
             {
                 if (sprite == null) continue;
-                Color c = sprite.color; c.a = alpha; sprite.color = c;
+                Color c = sprite.color; c.a = alpha * _spriteOpacity; sprite.color = c;
             }
         }
 
@@ -125,6 +131,16 @@ namespace EyeMaze
         private void LateUpdate()
         {
             if (!_ready) return;
+            // 눈 모양 선은 뒤 배경처럼 연하게 보이도록 매 프레임 진하기를 맞춘다.
+            foreach (LineRenderer piece in _eyePieces)
+            {
+                if (piece == null) continue;
+                Color c = piece.startColor;
+                if (Mathf.Approximately(c.a, _lineOpacity)) continue;
+                c.a = _lineOpacity;
+                piece.startColor = c;
+                piece.endColor = c;
+            }
             // 눈 그림이 선을 다시 그려도 아직 그리지 않은 조각은 계속 숨긴다.
             for (int i = _drawn; i < _order.Count; i++)
             {
