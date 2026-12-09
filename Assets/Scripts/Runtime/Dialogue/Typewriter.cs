@@ -64,6 +64,15 @@ namespace EyeMaze
         [NonSerialized] private string _partialTarget;
         [NonSerialized] private int _partialShown = -1;
 
+        // 다음에 바뀌는 글을 다시 찍지 않고 바로 보이게 하는 표시
+        [NonSerialized] private bool _keepProgressOnce;
+
+        /// <summary>
+        /// 다음에 바뀌는 글이 다 찍힌 글의 서식만 바꾼 것이면 다시 찍지 않고 바로 보이게 한다.
+        /// 입력값은 없으며, 표시를 켠다.
+        /// </summary>
+        public void KeepProgressOnNextText() => _keepProgressOnce = true;
+
         public bool IsTyping => Application.isPlaying && isActiveAndEnabled && _shown < _target.Length;
 
         // 이번 프레임에 한 번에 보여 줬는지 묻는 프로퍼티 추가
@@ -175,6 +184,15 @@ namespace EyeMaze
         {
             s = s ?? "";
             if (s == _target) return;
+            // 이미 다 찍힌 글의 서식만 바뀌는 경우에는 다시 찍지 않고 바로 바꿔 보인다.
+            if (_keepProgressOnce && _shown >= _target.Length)
+            {
+                _keepProgressOnce = false;
+                _target = s;
+                _shown = s.Length;
+                Apply();
+                return;
+            }
             _target = s;
             _timer = 0f;
             _blipPending = false;

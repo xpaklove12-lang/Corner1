@@ -90,6 +90,9 @@ namespace EyeMaze
         private readonly List<float> _lieOffsets = new List<float>();
         private readonly List<float> _lieHeights = new List<float>();
 
+        /// <summary>반격에 성공했을 때 부르는 이벤트. 코드에서 받을 때 쓴다</summary>
+        public UnityEvent RoundSolved => _roundSolved;
+
         /// <summary>파형이 흐르는 중인지</summary>
         public bool Running => _running;
 

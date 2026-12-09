@@ -34,13 +34,29 @@ namespace EyeMaze
         [Tooltip("켜면 마지막 줄 뒤에 처음으로 돌아가 되풀이한다")]
         [SerializeField] private bool _loop = true;
 
+        // 지금 보이는 줄의 원래 글. 반격에 성공하면 거짓말 부분을 붉게 다시 보인다
+        private DemoLine _current;
+
+        /// <summary>
+        /// 반격에 성공하면 지금 줄의 거짓말 부분을 붉게 보인다.
+        /// 입력값은 없으며, 글 칸의 글을 바꾼다.
+        /// </summary>
+        private void OnCaught()
+        {
+            if (_current == null) return;
+            _text.GetComponent<Typewriter>().KeepProgressOnNextText();
+            Typewriter.SetText(_text, LieMarkup.Colorize(_current.Text, _current.Lie, new Color(1f, 0.28f, 0.3f, 1f)));
+        }
+
         private IEnumerator Start()
         {
             yield return null;
+            _puzzle.RoundSolved.AddListener(OnCaught);
             do
             {
                 foreach (DemoLine line in _lines)
                 {
+                    _current = line;
                     Typewriter.SetText(_text, line.Text.Replace("<lie>", "").Replace("</lie>", ""));
                     _link.OnLineShown(line.Text, line.Lie);
                     yield return null;

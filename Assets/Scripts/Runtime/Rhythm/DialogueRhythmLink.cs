@@ -58,6 +58,16 @@ namespace EyeMaze
         {
             // 첫 줄 전에도 파형이 잔잔하게 흐르게 한다.
             _puzzle.Open();
+            _puzzle.RoundSolved.AddListener(OnCaught);
+        }
+
+        /// <summary>
+        /// 거짓말에 반격해 성공하면 대화 칸의 거짓말 부분을 붉게 보이게 한다. 대화 칸이 없으면 하지 않는다.
+        /// 입력값은 없으며, 대화 칸의 글 색을 바꾼다.
+        /// </summary>
+        private void OnCaught()
+        {
+            if (_dialogue != null) _dialogue.RevealLie();
         }
 
         private void OnEnable()

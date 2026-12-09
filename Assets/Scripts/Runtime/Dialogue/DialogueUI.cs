@@ -30,6 +30,10 @@ namespace EyeMaze
         [Tooltip("주인공의 서술, 생각, 행동 줄 앞에 붙는 표시. 다른 인물의 말 줄에는 붙지 않는다")]
         [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "* ";
 
+        [Header("거짓말 연출")]
+        [Tooltip("거짓말에 반격해 성공했을 때 대사의 거짓말 부분에 입히는 색")]
+        [SerializeField] private Color _lieTextColor = new Color(1f, 0.28f, 0.3f, 1f);
+
         [Header("말과 독백 구분")]
         [Tooltip("켜면 책상 화면과 미로의 다른 인물 말 줄에 이름 칸을 띄우고 따옴표와 줄 앞 표시를 떼며, 책상 화면의 주인공 줄은 독백 색 기울임으로 보인다")]
         [SerializeField] private bool _markSpeech;
@@ -94,6 +98,8 @@ namespace EyeMaze
         [NonSerialized] private bool _choiceWindowShown;
         // 마지막으로 알린 대화 칸의 줄. 같은 줄을 다시 알리지 않게 한다
         [NonSerialized] private string _lastSpokenRaw;
+        // 거짓말 부분을 붉게 보여 주기로 한 줄. 반격에 성공하면 지금 줄이 된다
+        [NonSerialized] private string _lieRevealedRaw;
 
         /// <summary>대화 칸에 새 줄이 보이기 시작하면 그 줄과 손님의 거짓말인지를 알린다</summary>
         public event Action<string, bool> LineShown;
@@ -223,7 +229,9 @@ namespace EyeMaze
             bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw) && !d.Messages.IsInvestigationLine;
             bool speech = _markSpeech && spoken;
             // 줄 앞 표시는 주인공 줄에만 붙이고, 주인공 줄은 책상 화면과 미로 모두 독백 색으로 보이며 책상 화면에서만 기울임
-            string text = d.Client.Personalize(raw);
+            // 반격에 성공한 줄은 거짓말 부분을 붉은 글자로 보인다.
+            string shownRaw = !string.IsNullOrEmpty(raw) && raw == _lieRevealedRaw ? LieMarkup.Colorize(raw, d.Client.IsLieLine(raw), _lieTextColor) : raw;
+            string text = d.Client.Personalize(shownRaw);
             if (!speech) text = Prefixed(text, _messagePrefix);
             string message = speech ? MarkSpeech(text, false, false) : _markSpeech ? MarkSpeech(text, true, deskTalk) : text;
             bool panelShown = message.Length > 0 || choices.Count > 0 || showReturn;
@@ -694,6 +702,17 @@ namespace EyeMaze
             if (!show) return;
             string name = Strings.Name(speaker);
             if (_nameLabel.text != name) _nameLabel.text = name;
+        }
+
+        /// <summary>
+        /// 거짓말에 반격해 성공했을 때 지금 줄의 거짓말 부분을 붉게 보이게 한다. 이미 찍힌 글은 다시 찍지 않는다.
+        /// 입력값은 없으며, 붉게 보일 줄을 정하고 글 칸을 바꾼다.
+        /// </summary>
+        public void RevealLie()
+        {
+            _lieRevealedRaw = _lastSpokenRaw;
+            Typewriter tw = _message.GetComponent<Typewriter>();
+            if (tw != null) tw.KeepProgressOnNextText();
         }
 
         /// <summary>
