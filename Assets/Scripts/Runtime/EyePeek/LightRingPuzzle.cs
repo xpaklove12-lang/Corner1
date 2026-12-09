@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 빛 길 잇기 퍼즐. 원을 고리 네 층으로 나누고, 바깥 층의 발사체가 쏜 빛이 벽에 막히거나 거울에서 꺾이며 나아간다.
-    /// 플레이어가 층을 골라 한 칸씩 돌려 빛이 가운데에 닿으면 풀린다. 층을 돌릴 때마다 빛의 길을 다시 구해 그린다.
+    /// 플레이어가 층을 골라 한 칸씩 돌린 뒤 발사 키로 빛을 쏘고, 쏜 빛이 가운데에 닿으면 풀린다. 층을 돌리면 쏜 빛은 사라진다.
     /// </summary>
     public class LightRingPuzzle : MonoBehaviour
     {
@@ -61,6 +61,8 @@ namespace EyeMaze
         [Header("시간")]
         [Tooltip("한 칸 도는 데 걸리는 시간(초)")]
         [SerializeField] private float _turnSeconds = 0.15f;
+        [Tooltip("쏜 빛이 1초에 나아가는 칸 수")]
+        [SerializeField, Min(0.1f)] private float _beamCellsPerSecond = 20f;
         [Tooltip("빛이 가운데에 닿은 뒤 밝아지는 시간(초)")]
         [SerializeField] private float _glowSeconds = 0.6f;
 
@@ -73,6 +75,8 @@ namespace EyeMaze
         private int _selected;
         private LightEnd _end;
         private float _glow;
+        private bool _fired;
+        private float _shotCells;
 
         /// <summary>빛이 가운데에 닿아 퍼즐이 풀렸는지</summary>
         public bool IsSolved { get; private set; }
@@ -108,11 +112,13 @@ namespace EyeMaze
         {
             if (!IsSolved) ReadInput();
             TurnVisuals(Time.deltaTime);
+            AdvanceShot(Time.deltaTime);
             LightRingView.Style style = BuildStyle();
             _view.SetSelected(IsSolved ? -1 : _selected, style);
             if (IsSolved) _glow = Mathf.MoveTowards(_glow, 1f, Time.deltaTime / Mathf.Max(0.01f, _glowSeconds));
-            // 빛은 돌린 뒤의 길로 바로 바뀌고, 도는 동안에는 칸마다 그 층과 함께 움직인다.
-            _view.DrawBeam(_path, _end, _glow, _lagDegs, style);
+            // 쏜 빛은 나아간 칸까지만 그리고, 층이 도는 동안에는 칸마다 그 층과 함께 움직인다.
+            int shownCells = _fired ? Mathf.FloorToInt(_shotCells) : 0;
+            _view.DrawBeam(_path, _end, shownCells, _glow, _lagDegs, style);
         }
 
         void OnDestroy()
@@ -121,8 +127,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 층 고르기와 돌리기 입력을 받는다. 돌리면 빛의 길을 다시 구한다.
-        /// 키보드와 게임패드 입력을 사용하며, _selected와 _offsets를 바꾼다.
+        /// 층 고르기, 돌리기, 빛 쏘기 입력을 받는다. 돌리면 빛의 길을 다시 구하고 쏜 빛을 거두며, 발사 키(스페이스, 게임패드 아래 버튼)를 누르면 빛을 처음부터 쏜다.
+        /// 키보드와 게임패드 입력을 사용하며, _selected, _offsets, _fired, _shotCells를 바꾼다.
         /// </summary>
         private void ReadInput()
         {
@@ -132,24 +138,43 @@ namespace EyeMaze
             bool down = (kb != null && (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame)) || (pad != null && pad.dpad.down.wasPressedThisFrame);
             bool left = (kb != null && (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame)) || (pad != null && pad.dpad.left.wasPressedThisFrame);
             bool right = (kb != null && (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame)) || (pad != null && pad.dpad.right.wasPressedThisFrame);
+            bool fire = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame);
 
             // 0번이 바깥 층이라 위는 바깥, 아래는 안쪽으로 고른다.
             if (up) _selected = Mathf.Max(0, _selected - 1);
             if (down) _selected = Mathf.Min(LayerCount - 1, _selected + 1);
-            if (left == right) return;
-            _offsets[_selected] += left ? 1 : -1;
-            RunTrace();
+            if (left != right)
+            {
+                _offsets[_selected] += left ? 1 : -1;
+                _fired = false;
+                RunTrace();
+            }
+            if (fire)
+            {
+                _fired = true;
+                _shotCells = 0f;
+            }
         }
 
         /// <summary>
-        /// 지금 돌린 칸 수로 빛을 따라가고, 가운데에 닿으면 풀린 상태로 둔다.
-        /// _offsets를 사용하며, _path, _end, IsSolved를 바꾼다.
+        /// 쏜 빛을 앞으로 나아가게 하고, 빛이 끝까지 가서 가운데에 닿았으면 풀린 상태로 둔다.
+        /// dt, _beamCellsPerSecond, _path, _end를 사용하며, _shotCells와 IsSolved를 바꾼다.
+        /// </summary>
+        private void AdvanceShot(float dt)
+        {
+            if (!_fired) return;
+            _shotCells = Mathf.Min(_path.Count, _shotCells + _beamCellsPerSecond * dt);
+            if (_end == LightEnd.Center && _shotCells >= _path.Count) IsSolved = true;
+        }
+
+        /// <summary>
+        /// 지금 돌린 칸 수로 빛이 지날 길을 구한다.
+        /// _offsets를 사용하며, _path와 _end를 바꾼다.
         /// </summary>
         private void RunTrace()
         {
             for (int l = 0; l < LayerCount; l++) _offsets[l] = _tracer.Wrap(_offsets[l]);
             _end = _tracer.Trace(_offsets, _path);
-            if (_end == LightEnd.Center) IsSolved = true;
         }
 
         /// <summary>

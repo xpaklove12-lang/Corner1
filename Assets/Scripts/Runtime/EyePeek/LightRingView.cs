@@ -239,12 +239,13 @@ namespace EyeMaze
         /// <summary>
         /// 빛이 지나간 칸을 따라 빛 선을 그린다. 고리를 따라 갈 때는 원호, 안팎으로 갈 때는 직선이다. 벽에 막히면 그 경계에서 끝난다.
         /// 층이 도는 동안에는 각 칸의 빛 조각을 그 층이 아직 덜 돈 각도만큼 돌려 그 층의 벽, 거울과 함께 움직이게 한다.
-        /// path(지나간 칸), end(끝난 까닭), glow(풀린 빛의 밝기 0~1), lagDegs(층마다 덜 돈 각도), s를 사용하며, 빛 선의 점, 색, 표시 상태를 바꾼다.
+        /// path(지나간 칸), end(끝난 까닭), shownCells(앞에서부터 그릴 칸 수), glow(풀린 빛의 밝기 0~1), lagDegs(층마다 덜 돈 각도), s를 사용하며, 빛 선의 점, 색, 표시 상태를 바꾼다.
         /// </summary>
-        public void DrawBeam(List<LightStep> path, LightEnd end, float glow, float[] lagDegs, in Style s)
+        public void DrawBeam(List<LightStep> path, LightEnd end, int shownCells, float glow, float[] lagDegs, in Style s)
         {
             _beamPoints.Clear();
-            for (int i = 0; i < path.Count; i++)
+            int count = Mathf.Min(path.Count, shownCells);
+            for (int i = 0; i < count; i++)
             {
                 LightStep step = path[i];
                 _pointLagDeg = step.Ring < lagDegs.Length ? lagDegs[step.Ring] : 0f;
@@ -253,7 +254,8 @@ namespace EyeMaze
                 else AddPoint(CellPoint(step.Ring, step.Sector, null, s));
                 AddHalf(step, step.Out, false, s);
             }
-            if (path.Count > 0)
+            // 끝 표시(가운데, 바깥으로 나감)는 빛이 끝까지 갔을 때만 더한다.
+            if (path.Count > 0 && count == path.Count)
             {
                 LightStep last = path[path.Count - 1];
                 if (end == LightEnd.Center) AddPoint(Vector3.zero);
