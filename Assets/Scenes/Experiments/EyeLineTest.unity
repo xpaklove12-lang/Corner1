@@ -2064,7 +2064,7 @@ MonoBehaviour:
   - {fileID: 33684612}
   _judgeLine: {fileID: 557933324}
   _root: {fileID: 1290597524}
-  _scrollSpeed: 700
+  _scrollSpeed: 900
   _idleHeight: 6
   _peakHeight: 260
   _jitter: 0.35
@@ -2687,7 +2687,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 100, y: 0}
+  m_AnchoredPosition: {x: -300, y: 0}
   m_SizeDelta: {x: 4, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &557933325
@@ -3122,12 +3122,25 @@ MonoBehaviour:
   _zoomSeconds: 2
   _stopDistance: 2
   _stopOrthoSize: 2
+  _autoStart: 1
   _broken:
     m_PersistentCalls:
       m_Calls: []
   _arrived:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1207857711}
+        m_TargetAssemblyTypeName: EyeMaze.RhythmLineDemo, Assembly-CSharp
+        m_MethodName: OnArrived
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &651941925
 Transform:
   m_ObjectHideFlags: 0
@@ -5118,6 +5131,8 @@ MonoBehaviour:
       \uAC70\uC9D3\uC785\uB2C8\uB2E4.</lie>"
     Lie: 0
   _holdSeconds: 1.2
+  _clearLine: "\uAC70\uC9D3\uB9D0\uD588\uC8E0."
+  _clearText: CLEAR
   _loop: 1
 --- !u!114 &1207857712
 MonoBehaviour:

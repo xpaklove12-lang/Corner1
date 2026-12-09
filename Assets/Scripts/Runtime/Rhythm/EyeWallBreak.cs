@@ -27,6 +27,10 @@ namespace EyeMaze
         [Tooltip("다 다가갔을 때 카메라 크기. 직교 카메라에서 쓴다")]
         [SerializeField, Min(0.1f)] private float _stopOrthoSize = 1.5f;
 
+        [Header("시작")]
+        [Tooltip("켜면 문양이 다 그려지는 즉시 클릭 없이 다가가기를 시작한다")]
+        [SerializeField] private bool _autoStart = true;
+
         [Header("이벤트")]
         [Tooltip("벽이 깨질 때 부른다")]
         [SerializeField] private UnityEvent _broken = new UnityEvent();
@@ -37,10 +41,16 @@ namespace EyeMaze
         private bool _done;
 
         /// <summary>
-        /// 눈이 다 그려졌을 때 부른다. 이 뒤부터 벽을 깰 수 있다.
-        /// 입력값은 없으며, 깰 수 있는 상태로 바꾼다.
+        /// 문양이 다 그려졌을 때 부른다. 자동 시작이면 바로 다가가기를 시작하고, 아니면 이 뒤부터 클릭으로 벽을 깰 수 있다.
+        /// 입력값은 없으며, 깰 수 있는 상태로 바꾸거나 다가가기를 시작한다.
         /// </summary>
-        public void AllowBreak() => _ready = true;
+        public void AllowBreak()
+        {
+            _ready = true;
+            if (!_autoStart || _done) return;
+            _done = true;
+            StartCoroutine(BreakRoutine());
+        }
 
         private void Update()
         {
