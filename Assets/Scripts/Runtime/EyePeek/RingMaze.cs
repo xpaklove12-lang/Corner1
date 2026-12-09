@@ -30,6 +30,10 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _innerRadius = 0.9f;
         [Tooltip("층 한 칸이 돌아가는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _turnSeconds = 0.15f;
+        [Tooltip("켜면 층 수에 맞춰 노드와 플레이어 크기를 줄이거나 키운다. 층 폭이 기준 층 수일 때와 같은 비율로 바뀐다")]
+        [SerializeField] private bool _scaleWithRings;
+        [Tooltip("노드와 플레이어가 Inspector에 적은 크기 그대로 보이는 층 수")]
+        [SerializeField, Min(1)] private int _sizeReferenceRings = 4;
 
         [Header("그리기")]
         [Tooltip("경계, 벽, 노드에 쓰는 선 재질")]
@@ -82,6 +86,8 @@ namespace EyeMaze
         public bool IsTurning { get; private set; }
         public int Stage => _stage;
         public int StageCount => _stages.Length;
+        /// <summary>지금 스테이지에서 노드와 플레이어 크기에 곱하는 배율. 층 수에 맞춘 크기 조절을 끄면 1이다.</summary>
+        public float SizeScale => SizeScaleOf(Layout);
 
         /// <summary>W, S로 고른 층. 고른 층의 경계와 벽을 다른 색으로 그린다.</summary>
         public int SelectedRing
@@ -163,17 +169,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드가 지금 보이는 자리에서 날아갈 방향을 계산한다. 방향은 노드 자리의 반지름 방향을 기준으로 정해진다.
-        /// node 번호를 사용하며, 월드 기준 단위 벡터를 반환한다.
-        /// </summary>
-        public Vector3 NodeAim(int node)
-        {
-            Vector3 local = transform.InverseTransformPoint(NodePosition(node));
-            float angle = Mathf.Atan2(local.y, local.x) * Mathf.Rad2Deg;
-            return transform.TransformDirection(NodeDirection(Layout.Node(node).Direction, angle)).normalized;
-        }
-
-        /// <summary>
         /// 비행 경로의 두 칸 사이 점을 계산한다. 반지름과 각도를 따로 보간해 옆으로 날 때 원을 따라간다.
         /// from, to, t를 사용하며, 월드 좌표를 반환한다.
         /// </summary>
@@ -182,6 +177,24 @@ namespace EyeMaze
             float radius = Mathf.Lerp(MidRadius(from.Ring), MidRadius(to.Ring), t);
             float angle = SectorAngle(Mathf.Lerp(from.Sector, to.Sector, t));
             return transform.TransformPoint(Shapes.Polar(radius, angle));
+        }
+
+        /// <summary>
+        /// 칸 가운데에서 날아가는 방향의 칸 경계(벽)까지 사이 점을 계산한다. 옆으로 날 때는 원을 따라간다.
+        /// 칸 cell, 날아가는 방향 direction, 칸 가운데 0부터 경계 1까지의 t를 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        public Vector3 WallPoint(RingFlightStep cell, RingFlyDirection direction, float t)
+        {
+            float radius = MidRadius(cell.Ring);
+            float sector = cell.Sector;
+            switch (direction)
+            {
+                case RingFlyDirection.Inward: radius = Mathf.Lerp(radius, InnerRadius(cell.Ring), t); break;
+                case RingFlyDirection.Outward: radius = Mathf.Lerp(radius, OuterRadius(cell.Ring), t); break;
+                case RingFlyDirection.Clockwise: sector += 0.5f * t; break;
+                default: sector -= 0.5f * t; break;
+            }
+            return transform.TransformPoint(Shapes.Polar(radius, SectorAngle(sector)));
         }
 
         /// <summary>
@@ -291,7 +304,8 @@ namespace EyeMaze
         private void BuildWarpHole(string holeName, int ring, int sector, Color color)
         {
             Vector3 center = CellPoint(ring, sector);
-            float[] radii = { _nodeRadius * 1.2f, _nodeRadius * 0.6f };
+            float nodeRadius = _nodeRadius * SizeScale;
+            float[] radii = { nodeRadius * 1.2f, nodeRadius * 0.6f };
             for (int k = 0; k < radii.Length; k++)
             {
                 LineRenderer circle = CreateLine($"{holeName} {k}", _ringRoots[ring], _nodeWidth);
@@ -312,14 +326,15 @@ namespace EyeMaze
 
             LineRenderer outline = CreateLine(shapeName, parent, _nodeWidth);
             Vector3[] points = new Vector3[corners];
-            float radius = corners == NODE_SEGMENTS ? _nodeRadius : _nodeRadius * 1.25f;
+            float nodeRadius = _nodeRadius * SizeScale;
+            float radius = corners == NODE_SEGMENTS ? nodeRadius : nodeRadius * 1.25f;
             for (int i = 0; i < corners; i++) points[i] = center + Shapes.Polar(radius, cornerOffset + 360f * i / corners);
             Shapes.SetPoints(outline, points, true);
             Shapes.SetColor(outline, color);
 
             Vector3 dir = NodeDirection(direction, angle);
             Vector3 side = new Vector3(-dir.y, dir.x, 0f);
-            float size = _nodeRadius * 0.6f;
+            float size = nodeRadius * 0.6f;
             LineRenderer arrow = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
             Shapes.SetPoints(arrow, new[]
             {
@@ -446,6 +461,16 @@ namespace EyeMaze
         private float MidRadius(int ring) => ring >= Layout.RingCount ? 0f : (OuterRadius(ring) + InnerRadius(ring)) * 0.5f;
 
         /// <summary>
+        /// 스테이지의 노드와 플레이어 크기 배율을 계산한다. 층 폭이 기준 층 수일 때보다 좁아진 만큼 줄인다.
+        /// layout의 층 수, _scaleWithRings, _sizeReferenceRings를 사용하며, 배율을 반환한다. 크기 조절을 끄면 1이다.
+        /// </summary>
+        private float SizeScaleOf(RingMazeLayout layout)
+        {
+            if (!_scaleWithRings || layout.RingCount == 0) return 1f;
+            return _sizeReferenceRings / (float)layout.RingCount;
+        }
+
+        /// <summary>
         /// 스테이지의 시작 배치를 기즈모로 그린다. 경계와 벽은 선, 노드는 원과 방향 선이며 전환 노드는 A, B를 잇는다.
         /// layout과 모양 설정을 사용하며, 상태는 바꾸지 않는다. 각도 계산은 기즈모용으로 _stage 대신 layout의 칸 수를 쓴다.
         /// </summary>
@@ -455,6 +480,7 @@ namespace EyeMaze
             float unit = 360f / layout.Sectors;
             float Radius(int ring, float t) => Mathf.Lerp(_outerRadius, _innerRadius, (ring + t) / layout.RingCount);
             Vector3 Cell(int ring, float sector) => Shapes.Polar(Radius(ring, 0.5f), 90f - (sector + 0.5f) * unit);
+            float nodeRadius = _nodeRadius * SizeScaleOf(layout);
 
             Gizmos.matrix = transform.localToWorldMatrix;
             Gizmos.color = _wallColor;
@@ -488,8 +514,8 @@ namespace EyeMaze
                 float sector = rotating ? n.Sector + layout.Ring(n.Ring).StartTurn : n.Sector;
                 Gizmos.color = rotating ? _rotatingNodeColor : _fixedNodeColor;
                 Vector3 center = Cell(n.Ring, sector);
-                Gizmos.DrawWireSphere(center, _nodeRadius);
-                Gizmos.DrawLine(center, center + NodeDirection(n.Direction, 90f - (sector + 0.5f) * unit) * _nodeRadius * 1.6f);
+                Gizmos.DrawWireSphere(center, nodeRadius);
+                Gizmos.DrawLine(center, center + NodeDirection(n.Direction, 90f - (sector + 0.5f) * unit) * nodeRadius * 1.6f);
             }
 
             // 워프홀은 두 구멍을 원으로 그리고 선으로 잇는다.
@@ -500,8 +526,8 @@ namespace EyeMaze
                 Gizmos.color = _warpColors.Length > 0 ? _warpColors[i % _warpColors.Length] : Color.white;
                 Vector3 a = Cell(w.RingA, w.SectorA + layout.Ring(w.RingA).StartTurn);
                 Vector3 b = Cell(w.RingB, w.SectorB + layout.Ring(w.RingB).StartTurn);
-                Gizmos.DrawWireSphere(a, _nodeRadius * 1.2f);
-                Gizmos.DrawWireSphere(b, _nodeRadius * 1.2f);
+                Gizmos.DrawWireSphere(a, nodeRadius * 1.2f);
+                Gizmos.DrawWireSphere(b, nodeRadius * 1.2f);
                 Gizmos.DrawLine(a, b);
             }
             Gizmos.matrix = Matrix4x4.identity;

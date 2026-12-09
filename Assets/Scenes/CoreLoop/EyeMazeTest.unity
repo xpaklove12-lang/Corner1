@@ -6216,10 +6216,71 @@ MonoBehaviour:
       _ringB: 3
       _sectorB: 7
     _startNode: 0
+  - _sectors: 8
+    _rings:
+    - _gaps: 04000000
+      _walls: 010000000500000007000000
+      _startTurn: 7
+    - _gaps: 02000000
+      _walls: 07000000
+      _startTurn: 7
+    - _gaps: 01000000020000000300000007000000
+      _walls: 000000000100000004000000
+      _startTurn: 4
+    - _gaps: 0000000004000000
+      _walls: 010000000400000005000000
+      _startTurn: 4
+    - _gaps: 0100000002000000
+      _walls: 01000000030000000400000005000000
+      _startTurn: 0
+    - _gaps: 02000000040000000600000007000000
+      _walls: 020000000500000006000000
+      _startTurn: 0
+    _nodes:
+    - _kind: 1
+      _ring: 0
+      _sector: 0
+      _direction: 3
+    - _kind: 1
+      _ring: 5
+      _sector: 3
+      _direction: 1
+    - _kind: 1
+      _ring: 1
+      _sector: 4
+      _direction: 1
+    - _kind: 1
+      _ring: 0
+      _sector: 3
+      _direction: 0
+    - _kind: 1
+      _ring: 0
+      _sector: 5
+      _direction: 0
+    - _kind: 1
+      _ring: 5
+      _sector: 6
+      _direction: 3
+    - _kind: 1
+      _ring: 1
+      _sector: 0
+      _direction: 3
+    - _kind: 1
+      _ring: 1
+      _sector: 5
+      _direction: 0
+    _warps:
+    - _ringA: 2
+      _sectorA: 6
+      _ringB: 2
+      _sectorB: 7
+    _startNode: 0
   _startStage: 0
   _outerRadius: 3
   _innerRadius: 0.9
   _turnSeconds: 0.15
+  _scaleWithRings: 1
+  _sizeReferenceRings: 4
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
   _wallWidth: 0.06
   _wallColor: {r: 1, g: 1, b: 1, a: 1}
@@ -6246,11 +6307,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazePlayer
   _maze: {fileID: 1900000012}
-  _cellsPerSecond: 10
-  _returnCellsPerSecond: 20
+  _cellsPerSecond: 5
+  _returnCellsPerSecond: 10
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
   _orbSize: 0.2
-  _orbColor: {r: 1, g: 0.85, b: 0.45, a: 1}
+  _orbColor: {r: 0.8, g: 0.95, b: 1, a: 1}
   _arrivedPulse: 0.4
   _sortingOrder: 13
 --- !u!1660057539 &9223372036854775807
