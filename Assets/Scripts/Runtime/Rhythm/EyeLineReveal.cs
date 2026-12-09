@@ -30,6 +30,12 @@ namespace EyeMaze
         [Tooltip("지금 손님. 마음 모양을 고르는 데 쓴다")]
         [SerializeField] private Person _person;
 
+        [Header("완성")]
+        [Tooltip("선이 다 그려지면 서서히 나타나는 눈 그림(흰자 그림, 홍채 그림). 처음에는 투명하다")]
+        [SerializeField] private List<SpriteRenderer> _fadeInSprites = new List<SpriteRenderer>();
+        [Tooltip("그림이 나타나는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _fadeSeconds = 1.5f;
+
         [Header("그리기")]
         [Tooltip("선 한 조각이 그어지는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _drawSeconds = 1.2f;
@@ -49,10 +55,40 @@ namespace EyeMaze
         /// <summary>마음 모양까지 모든 조각이 그려졌는지</summary>
         public bool Completed => _order.Count > 0 && _drawn >= _order.Count;
 
-        private void Awake()
+        private IEnumerator Start()
         {
+            // 눈 그림 컴포넌트가 첫 프레임에 선을 다 그린 뒤에 모양을 기억하고 숨긴다.
+            yield return null;
             BuildOrder();
             HideAll();
+            SetSpritesAlpha(0f);
+        }
+
+        /// <summary>
+        /// 눈 그림 스프라이트들의 투명도를 정한다.
+        /// alpha(0~1)를 사용하며, 스프라이트의 색 알파를 바꾼다.
+        /// </summary>
+        private void SetSpritesAlpha(float alpha)
+        {
+            foreach (SpriteRenderer sprite in _fadeInSprites)
+            {
+                if (sprite == null) continue;
+                Color c = sprite.color; c.a = alpha; sprite.color = c;
+            }
+        }
+
+        /// <summary>
+        /// 눈 그림 스프라이트를 서서히 나타낸다.
+        /// 입력값은 없으며, 스프라이트의 알파를 바꾼다.
+        /// </summary>
+        private IEnumerator FadeInRoutine()
+        {
+            for (float t = 0f; t < _fadeSeconds; t += Time.deltaTime)
+            {
+                SetSpritesAlpha(t / _fadeSeconds);
+                yield return null;
+            }
+            SetSpritesAlpha(1f);
         }
 
         /// <summary>
@@ -71,6 +107,8 @@ namespace EyeMaze
             }
             foreach (LineRenderer line in _order)
             {
+                if (line == null) { _points.Add(new Vector3[0]); continue; }
+                line.enabled = true;
                 Vector3[] pts = new Vector3[line.positionCount];
                 line.GetPositions(pts);
                 _points.Add(pts);
@@ -83,7 +121,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 모든 선 조각을 보이지 않게 한다. 점 수를 0으로 두며 모양은 기억해 둔 점으로 되살린다.
+        /// 모든 선 조각을 보이지 않게 한다. 점 수를 0으로 두며, 그릴 때 기억해 둔 점으로 다시 긋는다.
         /// 입력값은 없으며, 선 조각의 점 수와 그려진 수를 바꾼다.
         /// </summary>
         private void HideAll()
@@ -124,7 +162,11 @@ namespace EyeMaze
             }
             _pending = 0;
             _running = false;
-            if (Completed) _allDrawn.Invoke();
+            if (Completed)
+            {
+                yield return FadeInRoutine();
+                _allDrawn.Invoke();
+            }
         }
 
         /// <summary>
