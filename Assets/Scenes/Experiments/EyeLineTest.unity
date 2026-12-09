@@ -2064,7 +2064,7 @@ MonoBehaviour:
   - {fileID: 33684612}
   _judgeLine: {fileID: 557933324}
   _root: {fileID: 1290597524}
-  _scrollSpeed: 360
+  _scrollSpeed: 700
   _idleHeight: 6
   _peakHeight: 260
   _jitter: 0.35
@@ -2687,7 +2687,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -300, y: 0}
+  m_AnchoredPosition: {x: 100, y: 0}
   m_SizeDelta: {x: 4, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &557933325
