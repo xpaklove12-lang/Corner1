@@ -1,0 +1,621 @@
+using System.Collections.Generic;
+
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 모은 조각을 합쳐 결론을 만드는 장면. 합칠 조각들이 파편 칸(앞 결론은 동공)에서 나와 눈 테두리에 같은 간격으로 놓이고,
+    /// 조각마다 가운데까지 날아갈 소용돌이 궤적이 그려진다. 스페이스를 누르면 조각들이 궤적을 따라 같은 방향으로 돌며 가운데로 모여 합쳐진다.
+    /// 조각과 결론 구슬은 MemoryOrbGraphic(작은 홍채)으로 그리며, 모여들수록 고리의 틈이 맞물리고 합쳐진 뒤 다시 풀려 돈다.
+    /// 합쳐지면 결론 구슬이 번쩍이며 부풀고 충격파가 퍼진 뒤, 구슬 아래에 결론 문장이 큰 글씨로 한 글자씩 새겨진다.
+    /// 조합 화면에서는 합칠 조각들의 마음의 목소리가 모두 눈 둘레를 떠다니다 조각과 함께 가운데로 빨려 든다.
+    /// 기억 조각 세트마다 한 차례씩 Play(차례)로 시작한다. 결론을 다 새긴 뒤 스페이스로 넘기면 끝나고, Release로 결론이 옅어지며 사라진다. Stop으로 멈춘다.
+    /// </summary>
+    public class FragmentFusion : MonoBehaviour
+    {
+        private enum Phase { Idle, Gathering, Waiting, Spiraling, Merging, Stamping, Done, Releasing }
+
+        // 궤적 한 줄을 그리는 점 수
+        private const int PATH_POINTS = 48;
+        private const int RING_POINTS = 64;
+
+        [Header("연결")]
+        [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
+        [SerializeField] private RingMaze _maze;
+        [Tooltip("눈을 비추는 카메라")]
+        [SerializeField] private Camera _worldCamera;
+        [Tooltip("조각이 들어 있는 파편 칸을 알려 주는 마음의 목소리")]
+        [SerializeField] private PupilVoice _voice;
+        [Tooltip("테두리에 놓였다 발사되는 조각 그림들. 한 조합의 재료 수보다 많아야 한다")]
+        [SerializeField] private MemoryOrbGraphic[] _pieces;
+        [Tooltip("조각 곁에 보이는 조각 이름 글들. 조각 그림과 같은 순서다")]
+        [SerializeField] private TMP_Text[] _names;
+        [Tooltip("합쳐져 동공에 맺히는 결론 구슬 그림. 이 그림의 색이 결론의 색이다")]
+        [SerializeField] private MemoryOrbGraphic _result;
+        [Tooltip("결론 구슬 아래에 새기는 결론 문장 글")]
+        [SerializeField] private TMP_Text _conclusionLabel;
+
+        [Header("조합 차례")]
+        [Tooltip("차례대로 하는 조합들")]
+        [SerializeField] private FragmentFusionStep[] _steps;
+
+        [Header("테두리")]
+        [Tooltip("조각이 놓이는 눈 테두리 반지름 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _rimRadius = 1f;
+        [Tooltip("첫 조각이 놓이는 각도(도). 0이 오른쪽, 90이 위다. 다른 조각은 원을 같은 각도로 나눠 그 뒤에 선다")]
+        [SerializeField] private float _firstAngle = 90f;
+        [Tooltip("조각이 칸이나 동공에서 테두리까지 오는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _gatherSeconds = 1f;
+        [Tooltip("테두리에 놓인 조각 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _pieceSize = 0.14f;
+        [Tooltip("조각 이름이 조각에서 바깥쪽으로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField] private float _nameOffset = 0.18f;
+        [Tooltip("조각 이름 글 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _nameSize = 0.07f;
+        [Tooltip("조각 이름이 나타나고 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _textFadeSeconds = 0.4f;
+
+        [Header("일렁임")]
+        [Tooltip("조각과 결론이 일렁이며 커졌다 작아지는 폭 (크기에 대한 비율)")]
+        [SerializeField, Range(0f, 0.5f)] private float _wobbleScale = 0.1f;
+        [Tooltip("조각과 결론이 일렁이며 기우는 각도(도)")]
+        [SerializeField, Range(0f, 45f)] private float _wobbleAngle = 8f;
+        [Tooltip("일렁이는 빠르기")]
+        [SerializeField, Min(0f)] private float _wobbleSpeed = 2.5f;
+
+        [Header("소용돌이")]
+        [Tooltip("발사한 조각이 가운데에서 합쳐지기까지의 시간(초)")]
+        [SerializeField, Min(0.1f)] private float _spiralSeconds = 2f;
+        [Tooltip("합쳐지기까지 도는 바퀴 수. 음수면 반대로 돈다. 갈수록 빨라진다")]
+        [SerializeField] private float _spiralTurns = 1.5f;
+        [Tooltip("가운데에 닿을 때의 조각 크기 (테두리 크기에 대한 비율)")]
+        [SerializeField, Range(0.1f, 1f)] private float _spiralEndScale = 0.6f;
+        [Tooltip("가운데에 가까울수록 조각이 번쩍임 색 쪽으로 빛나는 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _spiralGlow = 0.8f;
+
+        [Header("궤적")]
+        [Tooltip("궤적 선을 그리는 재질")]
+        [SerializeField] private Material _lineMaterial;
+        [Tooltip("궤적 선과 충격파를 담을 부모")]
+        [SerializeField] private Transform _lineParent;
+        [Tooltip("궤적 선과 충격파의 Sorting Order. 조각(캔버스)보다 아래에 그린다")]
+        [SerializeField] private int _sortingOrder = 12;
+        [Tooltip("테두리에서 기다릴 때 보이는 날아갈 궤적의 색")]
+        [SerializeField] private Color _pathColor = new Color(0.5f, 0.75f, 1f, 0.35f);
+        [Tooltip("날아갈 궤적 선 두께 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.001f)] private float _pathWidth = 0.012f;
+        [Tooltip("날아가는 조각 뒤에 남는 꼬리의 색. 꼬리 끝으로 갈수록 투명해진다")]
+        [SerializeField] private Color _trailColor = new Color(0.7f, 0.85f, 1f, 0.9f);
+        [Tooltip("꼬리 머리 쪽 두께 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.001f)] private float _trailWidth = 0.05f;
+        [Tooltip("꼬리 길이 (소용돌이 전체 길이에 대한 비율)")]
+        [SerializeField, Range(0.01f, 1f)] private float _trailLength = 0.18f;
+
+        [Header("합쳐짐")]
+        [Tooltip("합쳐질 때 번쩍이며 결론 구슬이 맺히는 시간(초). 끝나면 결론 문장을 새긴다")]
+        [SerializeField, Min(0.01f)] private float _mergeSeconds = 0.9f;
+        [Tooltip("결론 구슬이 한 번 크게 부풀었다 돌아오는 폭 (크기에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _swell = 0.6f;
+        [Tooltip("합쳐지는 순간의 번쩍임 색. 맺히며 결론 색으로 돌아온다")]
+        [SerializeField] private Color _flashColor = Color.white;
+        [Tooltip("동공에 맺힌 결론 구슬 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _resultSize = 0.2f;
+        [Tooltip("합쳐질 때 퍼지는 충격파가 닿는 반지름 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _shockRadius = 1.4f;
+        [Tooltip("충격파가 퍼지며 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _shockSeconds = 0.7f;
+        [Tooltip("충격파 처음 두께 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.001f)] private float _shockWidth = 0.06f;
+
+        [Header("결론 문장")]
+        [Tooltip("결론 문장을 한 글자 새기는 시간(초)")]
+        [SerializeField, Min(0f)] private float _secondsPerChar = 0.08f;
+        [Tooltip("결론 문장이 동공 아래로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField] private float _conclusionOffset = 0.45f;
+        [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
+        [Tooltip("한 글자가 새겨질 때 그 글자가 커졌다 돌아오는 느낌을 주는, 새긴 직후 문장 전체의 크기 배율")]
+        [SerializeField, Min(1f)] private float _stampPunch = 1.04f;
+        [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _releaseSeconds = 0.5f;
+
+        private RectTransform _root;
+        private Canvas _canvas;
+        private Phase _phase = Phase.Idle;
+        private int _step;
+        // 단계 안에서 지난 시간과 장면 전체에서 지난 시간(일렁임에 쓴다), 충격파가 퍼진 시간(음수면 없음)
+        private float _t;
+        private float _clock;
+        private float _shockT = -1f;
+        // 이번 조합의 조각마다 나온 자리, 처음 크기, 색
+        private readonly List<Vector2> _from = new List<Vector2>();
+        private readonly List<float> _fromSize = new List<float>();
+        private readonly List<Color> _pieceColors = new List<Color>();
+        private Color _pieceColor;
+        private Color _resultColor;
+        private Color _nameColor;
+        private Color _conclusionColor;
+        // 동공에 맺힌 결론 구슬이 있는지, 새긴 결론 문장 글자 수
+        private bool _resultShown;
+        private int _stamped;
+        private string _conclusionText = "";
+        // 조각마다의 궤적 선과 꼬리 선, 충격파 선
+        private readonly List<LineRenderer> _paths = new List<LineRenderer>();
+        private readonly List<LineRenderer> _trails = new List<LineRenderer>();
+        private LineRenderer _shock;
+        private readonly Vector3[] _pathPoints = new Vector3[PATH_POINTS];
+        private readonly Vector3[] _ringPoints = new Vector3[RING_POINTS];
+        private Gradient _trailGradient = new Gradient();
+
+        /// <summary>조합이 아직 진행 중인지. 결론 문장을 다 새기고 넘긴 뒤에는 false다</summary>
+        public bool IsPlaying => _phase != Phase.Idle && _phase != Phase.Done && _phase != Phase.Releasing;
+        /// <summary>지금 조합 차례 번호</summary>
+        public int Step => _step;
+
+        // 이번 조합의 조각 수
+        private int PieceCount => Mathf.Min(_steps[_step].Inputs.Count, _pieces.Length);
+
+        void Awake()
+        {
+            _root = (RectTransform)transform;
+            _canvas = GetComponent<Canvas>();
+            _pieceColor = _pieces[0].color;
+            _resultColor = _result.color;
+            _nameColor = _names[0].color;
+            _conclusionColor = _conclusionLabel.color;
+            CreateLines();
+            HideAll();
+        }
+
+        void LateUpdate()
+        {
+            if (_phase != Phase.Idle) Advance(Time.deltaTime);
+        }
+
+        /// <summary>
+        /// 조합 하나를 처음부터 시작한다. 없는 차례면 아무것도 하지 않는다.
+        /// step 번호와 _steps를 사용하며, _step, _phase, _t, _clock, 결론 구슬이 있는지를 바꾼다.
+        /// </summary>
+        public void Play(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return;
+            Stop();
+            _step = step;
+            _clock = 0f;
+            _resultShown = false;
+            _phase = Phase.Gathering;
+            _t = -1f;
+        }
+
+        /// <summary>
+        /// 장면을 멈추고 모두 숨긴다. 결론을 넘기기 전이면 조합이 꺼내 간 조각의 파편 칸은 다시 채운다. 시작하지 않았으면 아무것도 하지 않는다.
+        /// _steps의 재료와 _phase를 사용하며, _phase, 조각과 글, 결론 구슬, 선, 파편 칸을 바꾼다.
+        /// </summary>
+        public void Stop()
+        {
+            if (_phase == Phase.Idle) return;
+            // 합치기 전에 멈추면 꺼내 간 조각을 칸에 돌려놓는다. 이미 합친 뒤면 칸은 빈 채로 둔다.
+            if (IsPlaying) foreach (string input in _steps[_step].Inputs) _voice.SetSlotFilled(input, true);
+            _phase = Phase.Idle;
+            _voice.EndChorus(true);
+            HideAll();
+        }
+
+        /// <summary>
+        /// 다 새긴 결론 구슬과 결론 문장을 옅어지며 사라지게 한다. 다 사라지면 장면이 끝난다. 끝난 상태가 아니면 아무것도 하지 않는다.
+        /// 입력값은 없으며, _phase와 _t를 바꾼다.
+        /// </summary>
+        public void Release()
+        {
+            if (_phase != Phase.Done) return;
+            SetPhase(Phase.Releasing);
+        }
+
+        /// <summary>
+        /// 스테이지 번호에서 끝나는 조합 차례를 찾는다. 재료 조각 중 가장 늦게 얻는 조각의 스테이지가 그 번호인 차례다.
+        /// stage와 _steps의 재료, 마음의 목소리의 스테이지 순서를 사용하며, 차례 번호를 반환한다. 없으면 -1이다.
+        /// </summary>
+        public int StepEndingAt(int stage)
+        {
+            for (int i = 0; i < _steps.Length; i++)
+            {
+                int last = -1;
+                foreach (string input in _steps[i].Inputs) last = Mathf.Max(last, _voice.StageOf(input));
+                if (last == stage) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// 조합 차례의 재료 조각 플래그들을 돌려준다.
+        /// step 번호를 사용하며, 재료 목록을 반환한다.
+        /// </summary>
+        public IReadOnlyList<string> InputsOf(int step) => _steps[step].Inputs;
+
+        /// <summary>
+        /// 조합 차례 뒤에 이어지는 대화의 첫 장면 id를 돌려준다.
+        /// step 번호를 사용하며, 장면 id를 반환한다. 대화가 없으면 빈 문자열이다.
+        /// </summary>
+        public string TalkSceneOf(int step) => _steps[step].TalkScene ?? "";
+
+        /// <summary>
+        /// 조각, 이름, 결론 구슬, 결론 문장, 궤적과 충격파 선을 모두 숨긴다.
+        /// 입력값은 없으며, 그 UI와 선들의 보이는지, _shockT를 바꾼다.
+        /// </summary>
+        private void HideAll()
+        {
+            foreach (MemoryOrbGraphic piece in _pieces) piece.enabled = false;
+            foreach (TMP_Text label in _names) label.enabled = false;
+            foreach (LineRenderer line in _paths) line.enabled = false;
+            foreach (LineRenderer line in _trails) line.enabled = false;
+            _result.enabled = false;
+            _conclusionLabel.enabled = false;
+            _shock.enabled = false;
+            _shockT = -1f;
+        }
+
+        /// <summary>
+        /// 조각마다의 궤적 선과 꼬리 선, 합쳐질 때의 충격파 선을 만든다. 선은 월드 좌표로 그린다.
+        /// _lineParent, _lineMaterial, _sortingOrder를 사용하며, _paths, _trails, _shock를 만든다.
+        /// </summary>
+        private void CreateLines()
+        {
+            Transform parent = _lineParent;
+            for (int i = 0; i < _pieces.Length; i++)
+            {
+                _paths.Add(CreateLine(parent, $"조합 궤적 {i}"));
+                LineRenderer trail = CreateLine(parent, $"조합 꼬리 {i}");
+                trail.widthCurve = AnimationCurve.Linear(0f, 0f, 1f, 1f);
+                _trails.Add(trail);
+            }
+            _shock = CreateLine(parent, "조합 충격파");
+            _trailGradient.SetKeys(
+                new[] { new GradientColorKey(_trailColor, 0f), new GradientColorKey(_trailColor, 1f) },
+                new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(_trailColor.a, 1f) });
+        }
+
+        /// <summary>
+        /// 월드 좌표로 그리는 선 하나를 parent 아래에 만든다.
+        /// parent, name, _lineMaterial, _sortingOrder를 사용하며, 만든 LineRenderer를 반환한다.
+        /// </summary>
+        private LineRenderer CreateLine(Transform parent, string name)
+        {
+            GameObject go = new GameObject(name);
+            go.transform.SetParent(parent, false);
+            LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
+            line.useWorldSpace = true;
+            line.sortingOrder = _sortingOrder;
+            line.enabled = false;
+            return line;
+        }
+
+        /// <summary>
+        /// 장면을 한 프레임 진행한다. 단계 시간이 차면 다음 단계로 넘기고, 조각, 이름, 궤적, 결론 구슬, 충격파, 결론 문장을 그 단계에 맞게 둔다.
+        /// dt, 미로의 자리와 바깥 반지름, 스페이스 입력을 사용하며, _phase, _t, _clock, _step과 그 UI와 선들을 바꾼다.
+        /// </summary>
+        private void Advance(float dt)
+        {
+            Transform maze = _maze.transform;
+            Vector2 pupil = ToCanvas(maze.position);
+            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
+            // 시작한 첫 프레임에는 조각이 나올 자리를 잡는다.
+            if (_t < 0f) BeginStep(pupil, unit);
+            _t += dt;
+            _clock += dt;
+            bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+
+            switch (_phase)
+            {
+                case Phase.Gathering:
+                    if (_t >= _gatherSeconds) SetPhase(Phase.Waiting);
+                    break;
+                case Phase.Waiting:
+                    if (!space) break;
+                    SetPhase(Phase.Spiraling);
+                    GameSound.Play(SoundCue.OrbRiseShort);
+                    break;
+                case Phase.Spiraling:
+                    if (_t < _spiralSeconds) break;
+                    _resultShown = true;
+                    _shockT = 0f;
+                    _voice.EndChorus(false);
+                    SetPhase(Phase.Merging);
+                    GameSound.Play(SoundCue.OrbMerge);
+                    break;
+                case Phase.Merging:
+                    if (_t < _mergeSeconds) break;
+                    _conclusionText = Strings.Scene(_steps[_step].Conclusion ?? "");
+                    _stamped = 0;
+                    SetPhase(Phase.Stamping);
+                    break;
+                case Phase.Stamping:
+                    AdvanceStamp(space);
+                    break;
+                case Phase.Releasing:
+                    if (_t < _releaseSeconds) break;
+                    _phase = Phase.Idle;
+                    HideAll();
+                    return;
+            }
+
+            if (_shockT >= 0f) _shockT += dt;
+            // 발사한 조각을 따라 마음의 목소리도 가운데로 빨려 든다.
+            if (_phase == Phase.Spiraling) _voice.ChorusPull = Mathf.Clamp01(_t / _spiralSeconds);
+            PlacePieces(pupil, unit);
+            PlaceNames(unit);
+            PlaceLines();
+            PlaceResult(pupil, unit);
+            PlaceConclusion(pupil, unit);
+        }
+
+        /// <summary>
+        /// 결론 문장을 한 글자씩 새긴다. 새기는 중 스페이스를 누르면 다 새기고, 다 새긴 뒤 스페이스를 누르면 끝난 상태로 둔다.
+        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _secondsPerChar, 결론 문장을 사용하며, _stamped와 _phase를 바꾼다.
+        /// </summary>
+        private void AdvanceStamp(bool space)
+        {
+            int length = _conclusionText.Length;
+            if (_stamped < length)
+            {
+                int shown = _secondsPerChar > 0f ? Mathf.FloorToInt(_t / _secondsPerChar) : length;
+                _stamped = space ? length : Mathf.Min(length, shown);
+                return;
+            }
+            // 다 새긴 문장은 스페이스로 넘긴다.
+            if (space) SetPhase(Phase.Done);
+        }
+
+        /// <summary>
+        /// 단계를 바꾸고 단계 시간을 처음으로 돌린다.
+        /// phase를 사용하며, _phase와 _t를 바꾼다.
+        /// </summary>
+        private void SetPhase(Phase phase)
+        {
+            _phase = phase;
+            _t = 0f;
+        }
+
+        /// <summary>
+        /// 이번 조합을 시작한다. 재료마다 나올 자리와 크기, 색을 잡는다. 앞 결론이면 동공의 결론 구슬에서 나오고 구슬을 숨기며, 아니면 파편 칸에서 나오고 그 칸을 비운다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, 이번 조합의 재료와 앞 조합의 결론을 사용하며, _from, _fromSize, _pieceColors, 조각 이름, 파편 칸, 결론 구슬이 있는지, 결론 문장, _phase를 바꾼다.
+        /// </summary>
+        private void BeginStep(Vector2 pupil, float unit)
+        {
+            _from.Clear();
+            _fromSize.Clear();
+            _pieceColors.Clear();
+            _conclusionText = "";
+            string previous = _step > 0 ? _steps[_step - 1].Result : null;
+            IReadOnlyList<string> inputs = _steps[_step].Inputs;
+            for (int i = 0; i < PieceCount; i++)
+            {
+                string input = inputs[i];
+                RectTransform slot = _voice.SlotOf(input);
+                if (input == previous || slot == null)
+                {
+                    _from.Add(pupil);
+                    _fromSize.Add(_resultSize * unit);
+                    _pieceColors.Add(input == previous ? _resultColor : _pieceColor);
+                    if (input == previous) _resultShown = false;
+                }
+                else
+                {
+                    _from.Add((Vector2)_root.InverseTransformPoint(slot.position) - _root.rect.center);
+                    _fromSize.Add(slot.rect.width);
+                    _pieceColors.Add(_pieceColor);
+                    _voice.SetSlotFilled(input, false);
+                }
+                _names[i].text = Flags.TitleOf(input) ?? input;
+            }
+            _voice.BeginChorus(inputs);
+            SetPhase(Phase.Gathering);
+        }
+
+        /// <summary>
+        /// 조각 하나가 소용돌이에서 u(0 테두리 ~ 1 가운데)만큼 갔을 때의 월드 자리를 구한다. 갈수록 빨리 돌며 가운데로 빨려 든다.
+        /// 조각 번호 i, 조각 수 count, u, 미로의 자리와 바깥 반지름, 테두리와 소용돌이 설정을 사용하며, 월드 좌표를 반환한다.
+        /// </summary>
+        private Vector3 SpiralPoint(int i, int count, float u)
+        {
+            Transform maze = _maze.transform;
+            float angle = _firstAngle + i * 360f / count + _spiralTurns * 360f * u * u;
+            float radius = _rimRadius * _maze.MazeOuterRadius * (1f - u * u);
+            return maze.position + maze.TransformVector(Shapes.Polar(radius, angle));
+        }
+
+        /// <summary>
+        /// 조각들을 단계에 맞게 둔다. 모일 때는 나온 자리에서 테두리로 오고, 기다릴 때는 테두리에서 일렁이며, 발사한 뒤에는 소용돌이 궤적을 따라 가운데로 모이며 빛난다. 합쳐진 뒤에는 숨긴다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각과 소용돌이 설정을 사용하며, 조각 그림의 자리, 크기, 기울기, 색, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlacePieces(Vector2 pupil, float unit)
+        {
+            bool show = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
+            int count = show ? PieceCount : 0;
+            for (int i = 0; i < _pieces.Length; i++)
+            {
+                MemoryOrbGraphic piece = _pieces[i];
+                if (i >= count)
+                {
+                    piece.enabled = false;
+                    continue;
+                }
+                float size = _pieceSize * unit;
+                float wobble = _clock * _wobbleSpeed + i * 1.9f;
+                float tilt = _wobbleAngle * Mathf.Sin(wobble * 1.7f);
+                Vector2 rim = ToCanvas(SpiralPoint(i, count, 0f));
+                Vector2 position;
+                Color color = _pieceColors[i];
+                if (_phase == Phase.Gathering)
+                {
+                    float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _gatherSeconds));
+                    position = Vector2.Lerp(_from[i], rim, u);
+                    size = Mathf.Lerp(_fromSize[i], size, u);
+                }
+                else if (_phase == Phase.Waiting)
+                {
+                    position = rim;
+                    size *= 1f + _wobbleScale * Mathf.Sin(wobble * 2.3f);
+                }
+                else
+                {
+                    float u = Mathf.Clamp01(_t / _spiralSeconds);
+                    position = ToCanvas(SpiralPoint(i, count, u));
+                    size *= Mathf.Lerp(1f, _spiralEndScale, u);
+                    tilt = _spiralTurns * 360f * u * u;
+                    color = Color.Lerp(color, _flashColor, _spiralGlow * u * u);
+                    // 가운데에 가까울수록 고리의 틈이 한 줄로 맞물려 간다.
+                    piece.Lock = u * u;
+                }
+                if (_phase != Phase.Spiraling) piece.Lock = 0f;
+                piece.enabled = true;
+                RectTransform rect = piece.rectTransform;
+                rect.anchoredPosition = position;
+                rect.sizeDelta = new Vector2(size, size);
+                rect.localRotation = Quaternion.Euler(0f, 0f, 45f + tilt);
+                piece.color = color;
+            }
+        }
+
+        /// <summary>
+        /// 조각 이름을 조각에서 동공 반대쪽 바깥으로 둔다. 조각이 테두리에 닿을 무렵 나타나 발사하면 사라진다.
+        /// 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각 자리, 글 설정을 사용하며, 이름 글의 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceNames(float unit)
+        {
+            float alpha = 0f;
+            if (_phase == Phase.Gathering) alpha = Mathf.Clamp01((_t - (_gatherSeconds - _textFadeSeconds)) / _textFadeSeconds);
+            else if (_phase == Phase.Waiting) alpha = 1f;
+            else if (_phase == Phase.Spiraling) alpha = 1f - Mathf.Clamp01(_t / _textFadeSeconds);
+            int count = alpha > 0f ? PieceCount : 0;
+            for (int i = 0; i < _names.Length; i++)
+            {
+                TMP_Text label = _names[i];
+                label.enabled = i < count && i < _pieces.Length;
+                if (!label.enabled) continue;
+                float angle = _firstAngle + i * 360f / count;
+                label.fontSize = _nameSize * unit;
+                label.rectTransform.anchoredPosition = _pieces[i].rectTransform.anchoredPosition + (Vector2)Shapes.Polar(_nameOffset * unit, angle);
+                Color color = _nameColor;
+                color.a *= alpha;
+                label.color = color;
+            }
+        }
+
+        /// <summary>
+        /// 궤적 선과 충격파를 그린다. 기다릴 때는 조각마다 가운데까지 날아갈 궤적이 나타나고, 날아가는 동안에는 남은 궤적이 옅어지며 조각 뒤에 꼬리가 남는다.
+        /// 합쳐진 뒤에는 충격파가 동공에서 퍼지며 사라진다.
+        /// _phase, _t, _shockT, 궤적과 충격파 설정, 미로의 크기를 사용하며, _paths, _trails, _shock의 점, 색, 두께, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceLines()
+        {
+            Transform maze = _maze.transform;
+            float world = maze.TransformVector(Vector3.right * _maze.MazeOuterRadius).magnitude;
+            int count = _phase == Phase.Waiting || _phase == Phase.Spiraling ? PieceCount : 0;
+            float u = _phase == Phase.Spiraling ? Mathf.Clamp01(_t / _spiralSeconds) : 0f;
+            float pathAlpha = _phase == Phase.Waiting ? Mathf.Clamp01(_t / _textFadeSeconds) : 1f - Mathf.Clamp01(u * 3f);
+            for (int i = 0; i < _paths.Count; i++)
+            {
+                LineRenderer path = _paths[i];
+                path.enabled = i < count && pathAlpha > 0f;
+                if (path.enabled)
+                {
+                    for (int p = 0; p < PATH_POINTS; p++) _pathPoints[p] = SpiralPoint(i, count, Mathf.Lerp(u, 1f, p / (float)(PATH_POINTS - 1)));
+                    Shapes.SetPoints(path, _pathPoints, false);
+                    path.widthMultiplier = _pathWidth * world;
+                    Color color = _pathColor;
+                    color.a *= pathAlpha;
+                    Shapes.SetColor(path, color);
+                }
+
+                LineRenderer trail = _trails[i];
+                trail.enabled = i < count && _phase == Phase.Spiraling && u > 0f;
+                if (!trail.enabled) continue;
+                float from = Mathf.Max(0f, u - _trailLength);
+                for (int p = 0; p < PATH_POINTS; p++) _pathPoints[p] = SpiralPoint(i, count, Mathf.Lerp(from, u, p / (float)(PATH_POINTS - 1)));
+                Shapes.SetPoints(trail, _pathPoints, false);
+                trail.widthMultiplier = _trailWidth * world * Mathf.Lerp(1f, _spiralEndScale, u);
+                trail.colorGradient = _trailGradient;
+            }
+
+            _shock.enabled = _shockT >= 0f && _shockT < _shockSeconds;
+            if (!_shock.enabled) return;
+            float k = _shockT / _shockSeconds;
+            float ease = 1f - (1f - k) * (1f - k);
+            float radius = _shockRadius * _maze.MazeOuterRadius * ease;
+            for (int p = 0; p < RING_POINTS; p++) _ringPoints[p] = maze.position + maze.TransformVector(Shapes.Polar(radius, 360f * p / RING_POINTS));
+            Shapes.SetPoints(_shock, _ringPoints, true);
+            _shock.widthMultiplier = _shockWidth * world * (1f - k);
+            Color shock = Color.Lerp(_flashColor, _resultColor, k);
+            shock.a *= 1f - k;
+            Shapes.SetColor(_shock, shock);
+        }
+
+        /// <summary>
+        /// 동공의 결론 구슬을 둔다. 합쳐지는 순간 흰 빛으로 작게 나타나 한 번 크게 부풀었다가 제 크기와 색으로 맺히고, 그 뒤로는 일렁인다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _phase, _t, 결론 구슬이 있는지, 합쳐짐과 일렁임 설정을 사용하며, 결론 구슬의 자리, 크기, 기울기, 색, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceResult(Vector2 pupil, float unit)
+        {
+            _result.enabled = _resultShown;
+            if (!_resultShown) return;
+            float wobble = _clock * _wobbleSpeed;
+            float size = _resultSize * unit * (1f + _wobbleScale * Mathf.Sin(wobble * 2.3f));
+            Color color = _resultColor;
+            _result.Lock = 0f;
+            if (_phase == Phase.Releasing) color.a *= 1f - Mathf.Clamp01(_t / _releaseSeconds);
+            if (_phase == Phase.Merging)
+            {
+                // 합쳐진 순간 고리들이 맞물려 멈췄다가 천천히 풀려 다시 돈다.
+                _result.Lock = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _mergeSeconds));
+                float k = Mathf.Clamp01(_t / _mergeSeconds);
+                float settle = Mathf.Clamp01(k * 2f);
+                size *= Mathf.Lerp(0.7f, 1f, settle) + _swell * Mathf.Sin(settle * Mathf.PI);
+                color = Color.Lerp(_flashColor, _resultColor, settle);
+            }
+            RectTransform rect = _result.rectTransform;
+            rect.anchoredPosition = pupil;
+            rect.sizeDelta = new Vector2(size, size);
+            rect.localRotation = Quaternion.Euler(0f, 0f, 45f + _wobbleAngle * Mathf.Sin(wobble * 1.7f));
+            _result.color = color;
+        }
+
+        /// <summary>
+        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 글자가 새겨지는 동안 문장이 살짝 커졌다 돌아온다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceConclusion(Vector2 pupil, float unit)
+        {
+            bool show = (_phase == Phase.Stamping || _phase == Phase.Done || _phase == Phase.Releasing) && _conclusionText.Length > 0;
+            _conclusionLabel.enabled = show;
+            if (!show) return;
+            string text = _stamped >= _conclusionText.Length
+                ? _conclusionText
+                : _conclusionText.Substring(0, _stamped) + "<color=#00000000>" + _conclusionText.Substring(_stamped) + "</color>";
+            if (_conclusionLabel.text != text) _conclusionLabel.text = text;
+            _conclusionLabel.fontSize = _conclusionSize * unit;
+            Color conclusion = _conclusionColor;
+            if (_phase == Phase.Releasing) conclusion.a *= 1f - Mathf.Clamp01(_t / _releaseSeconds);
+            _conclusionLabel.color = conclusion;
+            RectTransform rect = _conclusionLabel.rectTransform;
+            rect.anchoredPosition = pupil + Vector2.down * (_conclusionOffset * unit);
+            // 새 글자가 새겨진 직후 문장이 살짝 커졌다 돌아와 글자를 찍는 느낌을 준다.
+            float sinceChar = _secondsPerChar > 0f && _stamped < _conclusionText.Length ? (_t % _secondsPerChar) / _secondsPerChar : 1f;
+            rect.localScale = Vector3.one * Mathf.Lerp(_stampPunch, 1f, sinceChar);
+        }
+
+        /// <summary>
+        /// 월드 좌표를 이 캔버스의 가운데 기준 자리로 바꾼다. 캔버스 가운데에 앵커를 둔 칸의 anchoredPosition으로 쓴다.
+        /// world, _worldCamera, 캔버스 카메라를 사용하며, 캔버스 좌표를 반환한다.
+        /// </summary>
+        private Vector2 ToCanvas(Vector3 world)
+        {
+            Vector2 screen = _worldCamera.WorldToScreenPoint(world);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screen, _canvas.worldCamera, out Vector2 local);
+            return local - _root.rect.center;
+        }
+    }
+}
