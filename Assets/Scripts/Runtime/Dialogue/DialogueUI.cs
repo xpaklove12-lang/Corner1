@@ -11,18 +11,19 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>대화 칸, 이름 칸, 선택지와 상황 창을 디렉터 상태에 맞춘다. 미로 화면 UI는 MazeUI가 맡는다. 에디트 모드에서는 미리보기를 켰을 때만 갱신된다.</summary>
+    /// <summary>대화 칸, 이름 칸, 선택지와 상황 창을 IDialogueHost(상담은 디렉터)가 주는 내용에 맞춘다. 미로 화면 UI는 MazeUI가 맡는다. 에디트 모드에서는 미리보기를 켰을 때만 갱신된다.</summary>
     [ExecuteAlways]
     public class DialogueUI : MonoBehaviour
     {
         [Header("연결")]
-        [SerializeField, FormerlySerializedAs("director")] private EyeMazeDirector _director;
+        [Tooltip("보일 내용을 주고 고른 선택지를 받는 컴포넌트. IDialogueHost를 구현해야 한다(상담 씬은 디렉터)")]
+        [SerializeField, FormerlySerializedAs("_director"), FormerlySerializedAs("director")] private MonoBehaviour _host;
         [Tooltip("상황 글이 바뀌면 화면 가운데에 띄우는 창")]
         [SerializeField] private SituationPopupUI _situationPopup;
         [Tooltip("대화 칸을 화면 아래에서 올리고 내리는 움직임")]
         [SerializeField] private RisingPanel _dialoguePanel;
         [Header("에디트 모드")]
-        [Tooltip("켜면 에디트 모드에서도 디렉터 상태를 UI에 보여 준다. 켜 둔 채 저장하면 대화 칸과 선택지의 글, 배치가 씬에 함께 저장된다")]
+        [Tooltip("켜면 에디트 모드에서도 보일 내용을 UI에 보여 준다. 켜 둔 채 저장하면 대화 칸과 선택지의 글, 배치가 씬에 함께 저장된다")]
         [SerializeField] private bool _previewInEditor;
 
         [Header("글")]
@@ -100,6 +101,10 @@ namespace EyeMaze
         [NonSerialized] private readonly List<Button> _revealRows = new List<Button>();
         // 대화 칸 글과 상황 창 글이 바뀔 때 앞 줄 소리를 끊으려고 지난 프레임의 글 추가
         [NonSerialized] private string _shownLineKey;
+        // 매 프레임 IDialogueHost가 채우는 보일 내용
+        [NonSerialized] private readonly DialogueView _view = new DialogueView();
+
+        private IDialogueHost Host => _host as IDialogueHost;
 
         // 신뢰와 부담감을 없애며 부담감 막대와 신뢰도 막대 설정을 지움
 
@@ -110,14 +115,22 @@ namespace EyeMaze
             _messageTyper = _message.GetComponent<Typewriter>();
             // 줄 버튼 클릭은 Play를 시작할 때 한 번만 연결한다.
             if (!Application.isPlaying) return;
-            // 선택지 버튼은 프리팹이 씬의 디렉터를 몰라도 되도록 여기서 디렉터에 연결한다.
+            // 선택지 버튼은 프리팹이 씬의 대화 진행을 몰라도 되도록 여기서 연결한다.
             for (int i = 0; i < _optionButtons.Length; i++)
             {
                 int idx = i;
-                _optionButtons[i].onClick.AddListener(() => { if (_director.AcceptInput && !DialogueHide.SubmitIsHide) _director.Dialogue.ChooseOption(idx); });
+                _optionButtons[i].onClick.AddListener(() => { if (Host.AcceptInput && !DialogueHide.SubmitIsHide) Host.ChooseOption(idx); });
             }
             // 대화 칸을 내리는 Enter는 선택으로 치지 않음
-            _returnButton.onClick.AddListener(() => { if (!DialogueHide.SubmitIsHide) _director.Dialogue.ChooseCommonChoice(); });
+            _returnButton.onClick.AddListener(() => { if (!DialogueHide.SubmitIsHide) Host.ChooseCommonChoice(); });
+        }
+
+        void OnValidate()
+        {
+            // 오브젝트를 끌어 넣으면 첫 컴포넌트가 들어가므로, 그 오브젝트에서 IDialogueHost를 구현한 컴포넌트를 찾아 넣는다.
+            if (_host == null || _host is IDialogueHost) return;
+            _host = _host.GetComponent<IDialogueHost>() as MonoBehaviour;
+            if (_host == null) Debug.LogWarning("DialogueUI의 연결 칸에는 IDialogueHost를 구현한 컴포넌트를 넣어야 한다.", this);
         }
 
         // 화면이 꺼지면 대화 칸 내림 상태를 비움
@@ -127,54 +140,23 @@ namespace EyeMaze
         {
             // 에디트 모드에서 씬을 열기만 해도 UI 값이 바뀌어 저장되지 않도록, 미리보기를 켰을 때만 갱신한다.
             if (!Application.isPlaying && !_previewInEditor) return;
-            EyeMazeDirector d = _director;
-            if (d == null) return;
-            Person p = d.Person;
-            // 눈 화면용 인물이 없는 책상 씬에서는 상담 케이스의 이름을 쓴다.
-            string personName = p != null ? p.DisplayName : d.Client.ActiveCase != null ? d.Client.ActiveCase.PersonName : "";
-
-            DialogueScript.Node node = d.Dialogue.CurrentNode;
-            string sit;
-            // 미로를 움직이는 동안에는 창을 띄우지 않는다.
-            bool gazing = false;
-            if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
-            {
-                EndingDef e = d.Ending.CurrentEnding;
-                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
-            }
-            else if (d.Judge.InAbyss) sit = Strings.Get("ui.abyss");
-            else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
-            {
-                MazeLayer layer = d.Explorer.CursorLayer;
-                string name = Strings.Name(personName);
-                // 부담감을 없애며 휴식 신호 안내 줄을 붙이던 것을 지움
-                sit = Strings.Get("ui.gaze_situation", ("name", name), ("layer", layer != null ? layer.DisplayName : ""));
-                if (d.Judge.IsReading) sit = Strings.Get("ui.reading");
-                gazing = true;
-            }
-            // 부담감을 없애며 휴식 신호 중 쉬자는 대사를 보이던 것을 지움
-            else sit = node != null ? node.Situation : d.Client.IdleSituation;
-            // 기다릴 때 상황 글이 상황 창으로 새로 뜨는지 보려고 지금 글이 그 글인지와 창 상태를 기억한다.
-            bool idleLine = node == null && sit == d.Client.IdleSituation;
+            IDialogueHost host = Host;
+            if (host == null) return;
+            _view.Clear();
+            host.FillView(_view);
+            string sit = _view.Situation ?? "";
             bool situationWasOpen = ModalInput.IsOpen(Modal.Situation);
             // 공용 문구 속 이름과 대명사를 지금 손님에 맞춘다.
-            sit = d.Client.Personalize(sit);
-            // 열쇠로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            // 미로를 걷다 시작한 대화는 장면 글을 대화 칸에만 보이도록 가운데 창을 띄우지 않음
-            bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
-            // 책상 화면의 시작 대화와 엔딩은 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            bool deskTalk = d.SituationInDialogue && (d.CurrentMode == EyeMazeDirector.Mode.Talk || d.CurrentMode == EyeMazeDirector.Mode.Ending);
-            _situationPopup.Present(sit, gazing || mazeTalk || deskTalk || d.Keys.View.AutoTalk || d.Combine.IsCombining ? null : sit);
+            sit = host.Personalize(sit);
+            bool deskTalk = _view.DeskTalk;
+            _situationPopup.Present(sit, _view.PopupSituation ? sit : null);
             // 기다릴 때 상황 글로 상황 창이 열린 순간 그 줄에 정한 소리를 낸다.
-            if (idleLine && !situationWasOpen && ModalInput.IsOpen(Modal.Situation)) GameSound.NoteSceneLine(EndingScript.Idle);
+            if (_view.IdleSituation && !situationWasOpen && ModalInput.IsOpen(Modal.Situation)) GameSound.NoteSceneLine(EndingScript.Idle);
 
-            // 선택지 결과를 한 줄씩 넘기는 동안에는 선택지를 숨긴다.
-            IReadOnlyList<DialogueRunner.ChoiceView> choices = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.IsReadingResponse
-                ? d.Dialogue.CurrentChoices() : System.Array.Empty<DialogueRunner.ChoiceView>();
+            IReadOnlyList<DialogueRunner.ChoiceView> choices = _view.Choices;
             EnsureButtons(choices.Count);
             LayoutButtons(choices.Count);
-            bool showReturn = d.Dialogue.CanReturnToStart || d.Judge.CanResumeMaze;
+            bool showReturn = _view.ShowCommonChoice;
             bool anyChoice = choices.Count > 0 || showReturn;
             if (_choiceWindow != null && _choiceWindow.activeSelf != anyChoice) _choiceWindow.SetActive(anyChoice);
             for (int i = 0; i < _optionButtons.Length; i++)
@@ -187,7 +169,7 @@ namespace EyeMaze
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
                 Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : Strings.Get("ui.locked_choice")));
                 // 빨간 문 질문의 답이면 글 끝에 그 답이 쓰는 구슬을 보임
-                if (i < _optionOrbs.Length && _optionOrbs[i] != null) PlaceOptionOrb(_optionOrbs[i], _optionLabels[i], c.OrbFlag);
+                if (i < _optionOrbs.Length && _optionOrbs[i] != null) PlaceOptionOrb(host, _optionOrbs[i], _optionLabels[i], c.OrbFlag);
 
             }
 
@@ -200,38 +182,32 @@ namespace EyeMaze
             if (showReturn)
             {
                 // 보이는 선택지 바로 다음 번호와 자리에 표시
-                string common = d.Judge.CanResumeMaze ? d.Dialogue.ResumeText : d.Dialogue.ReturnText;
-                Set(_returnLabel, ChoiceText(choices.Count + 1, common));
+                Set(_returnLabel, ChoiceText(choices.Count + 1, _view.CommonChoiceText));
                 PlaceReturnButton(choices.Count);
             }
 
             // 보일 글이나 선택지가 있을 때만 대화 칸을 올리고, 다 올라온 뒤에 글을 찍는다.
             // 대화 칸이 올라와 있는 동안은 미로에서 움직일 수 없으므로 언제나 뒤의 눈을 어둡게 한다.
-            string raw = d.Messages.Text;
-            // 미로 안 대화에서 대화 칸 글이 비어 있으면 장면 글을 선택지 위에 보임
-            // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 함
-            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.Dialogue.IsReadingResponse && !d.Inquiry.Conclusion.Active && node != null) raw = node.Situation;
+            string raw = _view.Message ?? "";
             // 따옴표로 시작하는 줄은 다른 인물의 말이고, 나머지는 주인공의 서술, 생각, 행동 줄이다.
             // 파편 조사 글은 따옴표가 있어도 누가 한 말인지 알 수 없으므로 서술로 본다.
-            bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw) && !d.Messages.IsInvestigationLine;
+            bool spoken = !string.IsNullOrEmpty(raw) && ClientSession.IsSpokenLine(raw) && !_view.InvestigationLine;
             bool speech = _markSpeech && spoken;
             // 줄 앞 표시는 주인공 줄에만 붙이고, 주인공 줄은 책상 화면과 미로 모두 독백 색으로 보이며 책상 화면에서만 기울임
-            string text = d.Client.Personalize(raw);
+            string text = host.Personalize(raw);
             if (!speech) text = Prefixed(text, _messagePrefix);
             string message = speech ? MarkSpeech(text, false, false) : _markSpeech ? MarkSpeech(text, true, deskTalk) : text;
             bool panelShown = message.Length > 0 || choices.Count > 0 || showReturn;
             // 글을 찍기 전에 판을 줄의 종류에 맞는 자리로 옮기고, 판이 내려갈 때는 자리를 두어 그 자리에서 내려가게 함
             // 미로에서 선택지를 판 안에 넣을 때 판 높이를 글에 맞추도록 보일 글도 넘김
-            if (panelShown) _platePlacement.Place(d.SituationInDialogue, speech, anyChoice, message);
+            if (panelShown) _platePlacement.Place(_view.DeskScreen, speech, anyChoice, message);
             // 미로 화면의 판은 제자리에 나타나, 판 안 선택지를 볼 때 시선이 위에서 아래로만 움직이게 한다.
             // 잠긴 문 글처럼 글만 먼저 뜨고 다음 프레임에 선택지가 붙는 판도 같은 방식으로 나타나도록 선택지 유무로 가르지 않는다.
             bool inPlateChoices = anyChoice && _platePlacement.ChoicesInPlate;
-            _dialoguePanel.SetShown(panelShown, d.SituationInDialogue || !_mazePlateInPlace);
+            _dialoguePanel.SetShown(panelShown, _view.DeskScreen || !_mazePlateInPlace);
             Set(_message, _dialoguePanel.IsRaised ? message : "");
-            // 판이 나타나는 동안 한마디 시간이 줄지 않게 알림. 보일 글이 없으면 막지 않음
-            if (Application.isPlaying) d.Messages.BoxRaised = !panelShown || _dialoguePanel.IsRaised;
             // 넘김 표시는 글이 다 찍힌 뒤에 보이고, 선택지가 나올 줄에서는 숨김
-            _platePlacement.ShowAdvanceMark(!_platePlacement.ChoicesInPlate && !_messageTyper.IsTyping && !(anyChoice && !d.Dialogue.IsReadingResponse));
+            _platePlacement.ShowAdvanceMark(!_platePlacement.ChoicesInPlate && !_messageTyper.IsTyping && !(anyChoice && !_view.ReadingResponse));
             // 선택지는 판이 다 올라오고 판 글이 다 찍힌 뒤에 보인다.
             // 상담실 대화 칸은 Enter로 내리고 올림. 내린 동안에는 선택지도 숨김
             if (Application.isPlaying)
@@ -253,7 +229,8 @@ namespace EyeMaze
                 float rowFade = inPlateChoices ? _inPlateChoiceFadeSeconds : _choiceRowFadeSeconds;
                 choicesReady = RevealChoiceRows(choicesVisible, lead, interval, rowFade, out bool firstRowShown) && choicesVisible;
                 choicesSeen = choicesVisible && (inPlateChoices ? firstRowShown : groupAlpha > 0f);
-                d.Dialogue.SetChoicesReady(choicesReady);
+                // 판이 나타나는 동안 한마디 시간이 줄지 않게 알린다. 보일 글이 없으면 막지 않는다.
+                host.ReportView(!panelShown || _dialoguePanel.IsRaised, choicesReady);
             }
             // 씬에 켜 둔 채 저장된 창을 처음 끌 때는 소리를 내지 않는다.
             if (_choiceWindow != null && choicesSeen != _choiceWindowShown) GameSound.Play(choicesSeen ? SoundCue.PanelOpen : SoundCue.PanelClose);
@@ -267,8 +244,8 @@ namespace EyeMaze
                 GameSound.NoteDialogueTextChanged();
             }
             if (_markSpeech && Application.isPlaying)
-                UpdateNameBox(speech && _dialoguePanel.IsRaised, d.Client.SpeakerName);
-            UpdateChoiceCursor(d, node, choices.Count, showReturn);
+                UpdateNameBox(speech && _dialoguePanel.IsRaised, _view.SpeakerName);
+            UpdateChoiceCursor(host, choices.Count, showReturn);
         }
 
         /// <summary>
@@ -328,9 +305,9 @@ namespace EyeMaze
         /// Play 중 보이는 선택지 버튼을 위아래로 고를 수 있게 잇고, 고른 버튼을 EventSystem의 선택으로 유지한다.
         /// 위아래 옮기기는 여기서 키를 직접 받고, Enter와 패드 A는 EventSystem의 UI 액션이 처리하며, Space는 여기서 고른 버튼의 클릭을 부른다.
         /// 고른 선택지의 라벨은 _selectedLabelColor로 칠한다.
-        /// d, node, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey, _cursorIndex를 바꾼다.
+        /// host, _view의 선택지 구분 키와 Space로 고르는지, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey, _cursorIndex를 바꾼다.
         /// </summary>
-        private void UpdateChoiceCursor(EyeMazeDirector d, DialogueScript.Node node, int count, bool showReturn)
+        private void UpdateChoiceCursor(IDialogueHost host, int count, bool showReturn)
         {
             EventSystem es = EventSystem.current;
             if (!Application.isPlaying || es == null) return;
@@ -356,7 +333,7 @@ namespace EyeMaze
             Button current = _cursorButtons.Find(b => b.gameObject == selected);
             // 다른 창이 입력을 막거나 만남 화면이 입력을 받지 않는 동안에는 선택을 비워 Space와 Enter가 선택지를 고르지 않게 한다.
             // 상담 기록 홀로그램 큰 창이 열려 있을 때도 막는다.
-            if (!d.AcceptInput || ModalInput.Blocks(Modal.Encounter))
+            if (!host.AcceptInput || ModalInput.Blocks(Modal.Encounter))
             {
                 if (current != null) es.SetSelectedGameObject(null);
                 PaintCursorLabels(null);
@@ -364,7 +341,7 @@ namespace EyeMaze
             }
             // 글이 찍히는 동안과 다 찍힌 그 프레임에는 선택을 비워 Space, Enter, 패드 A가 선택지를 고르지 않게 한다.
             // 찍히는 중의 Space는 글을 다 보여 주는 데만 쓴다. Enter와 패드 A는 GameFlow가 같은 일을 한다.
-            string key = (node != null ? node.Id : "") + ":" + _cursorButtons.Count + ":" + d.MazeStage;
+            string key = _view.ChoiceKey + ":" + _cursorButtons.Count;
             if (Typewriter.AnyTyping) _typingFrame = Time.frameCount;
             if (_typingFrame >= Time.frameCount - 1)
             {
@@ -418,7 +395,7 @@ namespace EyeMaze
             _cursorIndex = _cursorButtons.IndexOf(current);
             PaintCursorLabels(current);
             Keyboard kb = Keyboard.current;
-            if (kb != null && kb.spaceKey.wasPressedThisFrame && d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.TalkKeysBlocked)
+            if (kb != null && kb.spaceKey.wasPressedThisFrame && _view.SpaceChooses)
                 current.onClick.Invoke();
         }
 
@@ -496,18 +473,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 선택지 글 끝에 그 답이 쓰는 구슬 아이콘을 놓는다. 구슬이 없는 답이면 아이콘을 숨긴다.
-        /// orb, label, flag(답이 쓰는 구슬, 없으면 null)와 _optionOrbGap을 사용하며, 아이콘의 표시, 무늬, 색, 자리를 바꾼다.
+        /// host, orb, label, flag(답이 쓰는 구슬, 없으면 null)와 _optionOrbGap을 사용하며, 아이콘의 표시, 무늬, 색, 자리를 바꾼다.
         /// </summary>
-        private void PlaceOptionOrb(KeyGraphic orb, Text label, string flag)
+        private void PlaceOptionOrb(IDialogueHost host, KeyGraphic orb, Text label, string flag)
         {
             bool show = !string.IsNullOrEmpty(flag);
             if (orb.gameObject.activeSelf != show) orb.gameObject.SetActive(show);
             if (!show) return;
-            orb.Seed = KeyGraphic.SeedOf(flag);
-            orb.Broken = _director.Inventory.NeedsCombining(flag);
-            orb.Portion = _director.Inventory.CluePortion(flag);
-            Color color = _director.Inventory.ClueColor(flag);
-            if (orb.color != color) orb.color = color;
+            host.PaintOrb(orb, flag);
             // 글이 칸보다 길면 칸 오른쪽 끝을 넘지 않게 한다.
             float width = Mathf.Min(label.preferredWidth, label.rectTransform.rect.width);
             Vector2 pos = new Vector2(width + _optionOrbGap + orb.rectTransform.rect.width * 0.5f, orb.rectTransform.anchoredPosition.y);
@@ -537,7 +510,7 @@ namespace EyeMaze
                 b.name = $"선택지 {idx + 1}";
                 // 복제하면 원래 버튼의 클릭 연결(ChooseOption2)까지 따라오므로 새로 건다.
                 b.onClick = new Button.ButtonClickedEvent();
-                b.onClick.AddListener(() => { if (_director != null && _director.AcceptInput && !DialogueHide.SubmitIsHide) _director.Dialogue.ChooseOption(idx); });
+                b.onClick.AddListener(() => { if (Host != null && Host.AcceptInput && !DialogueHide.SubmitIsHide) Host.ChooseOption(idx); });
                 buttons.Add(b);
                 labels.Add(b.GetComponentInChildren<Text>(true));
                 orbs.Add(b.GetComponentInChildren<KeyGraphic>(true));

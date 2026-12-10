@@ -12,7 +12,7 @@ namespace EyeMaze
     /// 에디트 모드에서는 디렉터 인스펙터의 버튼으로 같은 조작을 한다.
     /// </summary>
     [ExecuteAlways]
-    public class EyeMazeDirector : MonoBehaviour, IGazeContext, IEncounterSetup
+    public class EyeMazeDirector : MonoBehaviour, IGazeContext, IEncounterSetup, IDialogueHost
     {
         public enum Mode { Talk, Gaze, Ending }
 
@@ -116,6 +116,9 @@ namespace EyeMaze
         private EyeVisual _eye;
 
         private EncounterContext Ctx => _ctx ??= new EncounterContext(this, _state, ResetAll);
+        // 대화 화면에 만남 상태를 넘기는 클래스. 에디트 모드 미리보기에서도 쓰므로 처음 쓸 때 만든다.
+        private EncounterDialogueHost _dialogueHost;
+        private EncounterDialogueHost DialogueHost => _dialogueHost ??= new EncounterDialogueHost(this);
 
         // 일을 나눠 맡은 클래스
         /// <summary>상황 판단(움직여도 되는지, 단서 칸을 열어도 되는지 등)</summary>
@@ -177,6 +180,45 @@ namespace EyeMaze
         /// 입력값은 없으며, 걸음 상태와 시선 위치를 바꾼다.
         /// </summary>
         void IGazeContext.SettleGaze() => Explorer.SettleGaze();
+
+        // 대화 화면이 보는 상태와 고르기
+        bool IDialogueHost.AcceptInput => _acceptInput;
+
+        /// <summary>
+        /// 대화 화면에 보일 내용을 채운다. EncounterDialogueHost에 넘긴다.
+        /// view를 사용하며, view의 칸들을 바꾼다.
+        /// </summary>
+        void IDialogueHost.FillView(DialogueView view) => DialogueHost.FillView(view);
+
+        /// <summary>
+        /// 공용 문구 속 이름과 대명사를 지금 손님에 맞춘다.
+        /// text를 사용하며, 바꾼 글을 반환한다.
+        /// </summary>
+        string IDialogueHost.Personalize(string text) => DialogueHost.Personalize(text);
+
+        /// <summary>
+        /// 선택지 끝의 구슬 아이콘을 단서 칸의 그 단서 모양으로 칠한다.
+        /// orb, flag를 사용하며, orb의 모양을 바꾼다.
+        /// </summary>
+        void IDialogueHost.PaintOrb(KeyGraphic orb, string flag) => DialogueHost.PaintOrb(orb, flag);
+
+        /// <summary>
+        /// 대화 화면에서 고른 선택지를 대화 진행에 넘긴다.
+        /// index를 사용하며, DialogueRunner.ChooseOption이 바꾸는 상태를 바꾼다.
+        /// </summary>
+        void IDialogueHost.ChooseOption(int index) => Dialogue.ChooseOption(index);
+
+        /// <summary>
+        /// 대화 화면에서 고른 공통 선택지를 대화 진행에 넘긴다.
+        /// 입력값은 없으며, DialogueRunner.ChooseCommonChoice가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        void IDialogueHost.ChooseCommonChoice() => Dialogue.ChooseCommonChoice();
+
+        /// <summary>
+        /// 대화 칸이 다 올라왔는지와 선택지가 다 나타났는지를 받는다.
+        /// boxRaised, choicesReady를 사용하며, 한마디 시간과 숫자키를 받을지를 바꾼다.
+        /// </summary>
+        void IDialogueHost.ReportView(bool boxRaised, bool choicesReady) => DialogueHost.ReportView(boxRaised, choicesReady);
 
         // 나눈 클래스가 읽는 씬 연결과 Inspector 값
         Object IEncounterSetup.Owner => this;

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -11,8 +12,8 @@ namespace EyeMaze
     public class SituationPopupUI : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("만남 화면에서 입력을 받는 중인지 묻는 디렉터")]
-        [SerializeField] private EyeMazeDirector _director;
+        [Tooltip("입력을 받는 중인지 묻는 대화 진행 컴포넌트. IDialogueHost를 구현해야 한다(상담 씬은 디렉터)")]
+        [SerializeField, FormerlySerializedAs("_director")] private MonoBehaviour _host;
 
         [Header("창")]
         [Tooltip("열고 닫을 창. 화면 전체를 덮어 뒤의 클릭을 막는다. 기본으로 꺼 둔다")]
@@ -36,6 +37,14 @@ namespace EyeMaze
         void OnDisable()
         {
             if (IsOpen) Close();
+        }
+
+        void OnValidate()
+        {
+            // 오브젝트를 끌어 넣으면 첫 컴포넌트가 들어가므로, 그 오브젝트에서 IDialogueHost를 구현한 컴포넌트를 찾아 넣는다.
+            if (_host == null || _host is IDialogueHost) return;
+            _host = _host.GetComponent<IDialogueHost>() as MonoBehaviour;
+            if (_host == null) Debug.LogWarning("SituationPopupUI의 연결 칸에는 IDialogueHost를 구현한 컴포넌트를 넣어야 한다.", this);
         }
 
         void Update()
@@ -64,7 +73,7 @@ namespace EyeMaze
         public void Present(string text, string key)
         {
             if (!Application.isPlaying) return;
-            if (!_director.AcceptInput)
+            if (!((IDialogueHost)_host).AcceptInput)
             {
                 _shownText = null;
                 _shownKey = null;

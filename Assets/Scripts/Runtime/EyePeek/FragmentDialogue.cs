@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
@@ -5,41 +6,44 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-using TMPro;
-
 namespace EyeMaze
 {
     /// <summary>
-    /// 눈 속 조각과 결론을 설명하는 아래 대화창. 플래그를 받아 Flags.csv의 글을 이름 칸 없이 문장마다 한 장씩 본문에 한 글자씩 보인다.
-    /// 스페이스, Enter, 마우스 왼쪽으로 글을 끝까지 보이고 한 번 더 누르면 다음 장을 쓰거나, 마지막 장이면 닫는다. 다 내려간 대화창은 끈다.
-    /// 마음의 목소리와 조각 조합이 함께 쓰고, 내담자와의 대화는 Say로 이름과 글을 바로 넘겨 줄마다 대화창을 올린 채 이어 쓴다.
+    /// 눈 실험의 대화를 공통 대화 화면(DialogueUI)에 넘기는 IDialogueHost. 지금 보일 글, 말하는 사람, 선택지를 대화 화면에 주고, 글 넘기기와 숫자 키를 받는다.
+    /// 조각 설명은 플래그를 받아 Flags.csv의 글을 문장마다 한 장씩 파편 조사 글로 보이고, 마지막 장을 넘기면 대화 칸을 내린다.
+    /// 내담자와의 대화는 Say로 한 줄씩, Ask로 글과 선택지를 함께 보이며, 넘겨도 대화 칸을 올린 채 다음 줄을 기다린다. 보인 줄과 고른 말은 대화 기록에 남긴다.
     /// </summary>
-    public class FragmentDialogue : MonoBehaviour
+    public class FragmentDialogue : MonoBehaviour, IDialogueHost
     {
         [Header("연결")]
-        [Tooltip("조각의 제목과 설명을 읽는 플래그 표")]
+        [Tooltip("조각의 설명을 읽는 플래그 표")]
         [SerializeField] private TextAsset _flagsCsv;
-        [Tooltip("아래에서 올라오는 대화창")]
+        [Tooltip("공통 UI의 대화 판. 다 올라오기 전의 누름은 넘기기로 치지 않고, 다른 화면 글이 비켜 설 자리를 잴 때 쓴다")]
         [SerializeField] private RisingPanel _panel;
-        [Tooltip("설명을 한 글자씩 쓰는 본문")]
+        [Tooltip("공통 UI의 대화 판 글. 한 글자씩 찍히는 중인지 볼 때 쓴다")]
         [SerializeField] private Text _message;
-        [Tooltip("제목을 보이는 이름 칸")]
+        [Tooltip("공통 UI의 이름 칸. 다른 화면 글이 비켜 설 자리를 잴 때 쓴다")]
         [SerializeField] private GameObject _nameBox;
-        [Tooltip("이름 칸의 글")]
-        [SerializeField] private TMP_Text _nameLabel;
 
         private Typewriter _messageTyper;
         private Canvas _canvas;
-        // Say로 연 대화창인지, 넘겨도 대화창을 내리지 않고 다음 줄을 기다리는지, 넘기기를 받는지
-        private bool _holdPanel;
-        private bool _awaitSubmit = true;
-        // 대화창에 글을 쓴 프레임. 글을 쓰게 한 누름(선택지 고르기 등)이 바로 글을 넘기지 않게 그 프레임의 누름은 무시한다.
-        private int _writtenFrame = -1;
-        // Open으로 연 조각 설명을 문장마다 나눈 장들과 지금 보이는 장
+        // 지금 보일 글의 장들과 보이는 장, 말하는 사람, 파편 조사 글인지
         private readonly List<string> _pages = new List<string>();
         private int _page;
+        private string _speaker = "";
+        private bool _investigation;
+        // 넘기기를 받는지, 넘겨도 글을 남긴 채 다음 줄을 기다리는지
+        private bool _awaitSubmit;
+        private bool _holdPanel;
+        // 지금 보이는 선택지와 고르면 부를 곳, 선택지 목록을 가르는 번호, 선택지가 모두 다 나타났는지
+        private readonly List<DialogueRunner.ChoiceView> _choices = new List<DialogueRunner.ChoiceView>();
+        private Action<int> _onChoose;
+        private int _choiceSet;
+        private bool _choicesReady;
+        // 글을 쓴 프레임. 글을 쓰게 한 누름(선택지 고르기 등)이 바로 글을 넘기지 않게 그 프레임의 누름은 무시한다.
+        private int _writtenFrame = -1;
 
-        /// <summary>대화창이 열려 있어 넘기기를 기다리는지</summary>
+        /// <summary>대화 칸에 글이 떠 있어 넘기기나 고르기를 기다리는지</summary>
         public bool IsOpen { get; private set; }
 
         void Awake()
@@ -47,118 +51,225 @@ namespace EyeMaze
             _messageTyper = _message.GetComponent<Typewriter>();
             _canvas = _panel.GetComponentInParent<Canvas>().rootCanvas;
             Flags.LoadDefinitions(_flagsCsv);
-            // 내려간 대화창도 이름 칸이 판 위로 나와 보이므로, 열 때만 켠다.
-            _panel.gameObject.SetActive(false);
         }
 
         void LateUpdate()
         {
-            if (IsOpen && Time.frameCount != _writtenFrame && SubmitPressed())
+            if (!IsOpen || Time.frameCount == _writtenFrame || ModalInput.Blocks(Modal.Encounter) || !_panel.IsRaised) return;
+            if (_choices.Count > 0)
             {
-                // 글이 다 나오기 전에 누르면 끝까지 보이고, 다 나온 뒤에 누르면 다음 장을 쓰거나 닫는다. Say로 연 줄은 대화창을 올린 채 다음 줄을 기다린다.
-                if (_messageTyper.IsTyping) _messageTyper.Complete();
-                else if (_page + 1 < _pages.Count) WritePage(_page + 1);
-                else if (_awaitSubmit && _holdPanel) IsOpen = false;
-                else if (_awaitSubmit) Close();
+                // 선택지를 기다리는 동안의 누름은 글을 끝까지 보이는 데만 쓴다. 고르기는 대화 화면의 버튼과 숫자 키가 한다.
+                if (SubmitPressed() && _messageTyper.IsTyping) Typewriter.SkipAll();
+                ReadNumberKeys();
+                return;
             }
-            GameObject box = _panel.gameObject;
-            if (!IsOpen && box.activeSelf && _panel.IsLowered) box.SetActive(false);
+            if (!_awaitSubmit || !SubmitPressed()) return;
+            // 글이 다 나오기 전에 누르면 끝까지 보이고, 다 나온 뒤에 누르면 다음 장을 쓰거나 닫는다. Say로 쓴 줄은 대화 칸을 올린 채 다음 줄을 기다린다.
+            if (_messageTyper.IsTyping)
+            {
+                Typewriter.SkipAll();
+                return;
+            }
+            GameSound.Play(SoundCue.Advance);
+            if (_page + 1 < _pages.Count) WritePage(_page + 1);
+            else if (_holdPanel) IsOpen = false;
+            else Close();
         }
 
         /// <summary>
-        /// 대화창을 올리고 플래그의 글을 문장마다 한 장씩 본문에 쓴다. 조각 설명은 누가 하는 말이 아니므로 이름 칸은 숨긴다.
-        /// flag와 Flags의 글을 사용하며, IsOpen, 대화창, 이름 칸, _pages, 본문을 바꾼다.
+        /// 조각 설명을 대화 칸에 문장마다 한 장씩 파편 조사 글로 보인다. 누가 하는 말이 아니므로 이름 칸은 뜨지 않는다.
+        /// flag와 Flags의 글을 사용하며, IsOpen, 보일 글의 장들, 선택지, 대화 기록을 바꾼다.
         /// </summary>
         public void Open(string flag)
         {
-            _holdPanel = false;
-            _awaitSubmit = true;
-            _nameBox.SetActive(false);
-            _pages.Clear();
+            Begin("", true, true, false);
             string text = Flags.TextOf(flag) ?? "";
             // 원래 상담의 파편 글처럼 문장 끝과 줄바꿈마다 나눈다. 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 나눈다.
             foreach (string line in Regex.Split(text.Trim(), @"(?<=[.!?…][""”]?)\s+|\n+"))
                 if (line.Trim().Length > 0) _pages.Add(line.Trim());
             if (_pages.Count == 0) _pages.Add("");
-            _panel.gameObject.SetActive(true);
             WritePage(0);
-            _panel.SetShown(true);
-            IsOpen = true;
         }
 
         /// <summary>
-        /// 조각 설명의 한 장을 본문에 한 글자씩 쓴다.
-        /// page와 _pages를 사용하며, _page, 본문, _writtenFrame을 바꾼다.
+        /// 대화 칸에 한 줄을 보이고 넘기기를 기다린다. 큰따옴표로 시작하는 줄은 대화 화면이 speaker의 말로 보인다. 넘겨도 대화 칸은 내리지 않고 IsOpen만 끄므로, 다음 줄을 이어 쓰거나 Close로 내린다.
+        /// speaker(말하는 사람의 이름), text를 사용하며, IsOpen, 보일 글, 말하는 사람, 선택지, 대화 기록을 바꾼다.
         /// </summary>
-        private void WritePage(int page)
+        public void Say(string speaker, string text)
         {
-            _page = page;
-            Typewriter.SetText(_message, _pages[page]);
-            _writtenFrame = Time.frameCount;
+            Begin(speaker, false, true, true);
+            _pages.Add(text ?? "");
+            WritePage(0);
         }
 
         /// <summary>
-        /// 대화창을 올리고 이름과 글을 바로 쓴다. 이름이 비면 이름 칸을 숨긴다. 넘겨도 대화창은 내리지 않고 IsOpen만 끄므로, 다음 줄을 이어 쓰거나 Close로 내린다.
-        /// awaitSubmit이 거짓이면 넘기기로 글을 끝까지 보이기만 하고 IsOpen은 그대로 둔다(선택지를 함께 보일 때).
-        /// speaker, text, awaitSubmit을 사용하며, IsOpen, 대화창, 이름 칸, 본문, 넘기기 방식을 바꾼다.
+        /// 대화 칸에 글을 보이고, 글이 다 나오면 대화 화면이 선택지를 보인다. 고르면 그 화면 번호로 onChoose를 부른다.
+        /// speaker, text, choices(선택지 글들), onChoose를 사용하며, IsOpen, 보일 글, 선택지, _choiceSet, 대화 기록을 바꾼다.
         /// </summary>
-        public void Say(string speaker, string text, bool awaitSubmit)
+        public void Ask(string speaker, string text, IReadOnlyList<string> choices, Action<int> onChoose)
         {
-            _holdPanel = true;
-            _awaitSubmit = awaitSubmit;
-            _pages.Clear();
-            _nameBox.SetActive(!string.IsNullOrEmpty(speaker));
-            _nameLabel.text = speaker ?? "";
-            _panel.gameObject.SetActive(true);
-            Typewriter.SetText(_message, text ?? "");
-            _writtenFrame = Time.frameCount;
-            _panel.SetShown(true);
-            IsOpen = true;
+            Begin(speaker, false, false, true);
+            foreach (string choice in choices) _choices.Add(new DialogueRunner.ChoiceView { Text = choice, Available = true });
+            _onChoose = onChoose;
+            _choiceSet++;
+            _pages.Add(text ?? "");
+            WritePage(0);
         }
 
-        /// <summary>본문 글이 아직 한 글자씩 나오는 중인지</summary>
-        public bool IsTyping => _messageTyper.IsTyping;
-
         /// <summary>
-        /// 대화창을 내린다. 다 내려가면 LateUpdate에서 끈다. Say로 연 대화창은 넘긴 뒤에도 올라 있으므로 IsOpen과 상관없이 내린다.
-        /// 입력값은 없으며, IsOpen, 넘기기 방식, 대화창을 바꾼다.
+        /// 대화 칸을 내린다. 보일 글과 선택지를 비우면 대화 화면이 판을 내린다.
+        /// 입력값은 없으며, IsOpen, 보일 글, 선택지를 바꾼다.
         /// </summary>
-        public void Close()
-        {
-            if (!IsOpen && !_holdPanel) return;
-            _panel.SetShown(false);
-            IsOpen = false;
-            _holdPanel = false;
-            _awaitSubmit = true;
-            _pages.Clear();
-        }
+        public void Close() => Clear();
 
         /// <summary>
-        /// 대화창을 내리는 장면 없이 바로 끈다. 장면을 건너뛸 때 쓴다.
-        /// 입력값은 없으며, IsOpen과 대화창의 보이는지를 바꾼다.
+        /// 장면을 건너뛸 때 대화를 바로 멈춘다. 보일 글과 선택지를 비워 대화 화면이 판을 내리게 한다.
+        /// 입력값은 없으며, IsOpen, 보일 글, 선택지를 바꾼다.
         /// </summary>
-        public void HideNow()
-        {
-            if (IsOpen || _holdPanel) _panel.SetShown(false);
-            IsOpen = false;
-            _holdPanel = false;
-            _awaitSubmit = true;
-            _pages.Clear();
-            _panel.gameObject.SetActive(false);
-        }
+        public void HideNow() => Clear();
 
         /// <summary>
-        /// 떠 있는 대화창(이름 칸 포함)의 위쪽 끝을 화면 좌표로 찾는다. 다른 화면 글이 대화창에 가리지 않게 비켜 설 때 쓴다.
-        /// _panel, _nameBox의 자리와 대화창 캔버스의 카메라를 사용하며, 대화창이 켜져 있으면 true를 반환하고 화면 y를 top에 넣는다.
+        /// 떠 있는 대화 판(이름 칸 포함)의 위쪽 끝을 화면 좌표로 찾는다. 다른 화면 글이 대화 판에 가리지 않게 비켜 설 때 쓴다.
+        /// _panel, _nameBox의 자리와 대화 판 캔버스의 카메라를 사용하며, 대화 판이 다 내려가 있지 않으면 true를 반환하고 화면 y를 top에 넣는다.
         /// </summary>
         public bool TryGetScreenTop(out float top)
         {
             top = 0f;
-            if (!_panel.gameObject.activeInHierarchy) return false;
+            if (!_panel.gameObject.activeInHierarchy || _panel.IsLowered) return false;
             Camera cam = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
             top = ScreenTopOf((RectTransform)_panel.transform, cam);
-            if (_nameBox.activeSelf) top = Mathf.Max(top, ScreenTopOf((RectTransform)_nameBox.transform, cam));
+            if (_nameBox.activeInHierarchy) top = Mathf.Max(top, ScreenTopOf((RectTransform)_nameBox.transform, cam));
             return true;
+        }
+
+        /// <summary>눈 실험의 대화 화면은 늘 입력을 받는다.</summary>
+        bool IDialogueHost.AcceptInput => true;
+
+        /// <summary>
+        /// 지금 보일 장, 말하는 사람, 선택지를 대화 화면에 넘긴다. 상황 글은 쓰지 않는다.
+        /// view, _pages, _speaker, _investigation, _choices를 사용하며, view의 칸들을 바꾼다.
+        /// </summary>
+        void IDialogueHost.FillView(DialogueView view)
+        {
+            view.Message = _pages.Count > 0 ? _pages[_page] : "";
+            view.InvestigationLine = _investigation;
+            view.ReadingResponse = IsOpen && _awaitSubmit;
+            view.Choices = _choices;
+            view.SpeakerName = _speaker;
+            view.ChoiceKey = _choiceSet.ToString();
+            view.SpaceChooses = _choices.Count > 0;
+        }
+
+        /// <summary>
+        /// 눈 실험에는 손님 케이스가 없어 글을 그대로 돌려준다.
+        /// text를 사용하며, text를 반환한다.
+        /// </summary>
+        string IDialogueHost.Personalize(string text) => text;
+
+        /// <summary>
+        /// 눈 실험의 선택지에는 구슬 아이콘이 없어 아무것도 하지 않는다.
+        /// orb, flag를 받으며, 바꾸는 상태는 없다.
+        /// </summary>
+        void IDialogueHost.PaintOrb(KeyGraphic orb, string flag) { }
+
+        /// <summary>
+        /// 눈 실험의 대화에는 공통 선택지가 없어 아무것도 하지 않는다.
+        /// 입력값과 바꾸는 상태는 없다.
+        /// </summary>
+        void IDialogueHost.ChooseCommonChoice() { }
+
+        /// <summary>
+        /// 대화 화면의 버튼으로 고른 선택지를 받는다.
+        /// index를 사용하며, Choose가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        void IDialogueHost.ChooseOption(int index) => Choose(index);
+
+        /// <summary>
+        /// 선택지가 모두 다 나타났는지를 기억한다. 그 전에는 숫자 키와 버튼 고르기를 받지 않는다.
+        /// choicesReady를 사용하며, _choicesReady를 바꾼다. boxRaised는 쓰지 않는다.
+        /// </summary>
+        void IDialogueHost.ReportView(bool boxRaised, bool choicesReady) => _choicesReady = choicesReady;
+
+        /// <summary>
+        /// 새 글을 보이기 전에 지난 글과 선택지를 비우고 보일 방식을 정한다.
+        /// speaker, investigation(파편 조사 글인지), awaitSubmit(넘기기를 받는지), holdPanel(넘겨도 글을 남길지)을 사용하며, 보일 글의 장들, 선택지, 말하는 사람, 넘기기 방식, IsOpen을 바꾼다.
+        /// </summary>
+        private void Begin(string speaker, bool investigation, bool awaitSubmit, bool holdPanel)
+        {
+            Clear();
+            _speaker = speaker ?? "";
+            _investigation = investigation;
+            _awaitSubmit = awaitSubmit;
+            _holdPanel = holdPanel;
+            IsOpen = true;
+        }
+
+        /// <summary>
+        /// 보일 글과 선택지를 모두 비운다.
+        /// 입력값은 없으며, IsOpen, 보일 글의 장들, 선택지, 말하는 사람, 넘기기 방식을 바꾼다.
+        /// </summary>
+        private void Clear()
+        {
+            IsOpen = false;
+            _pages.Clear();
+            _page = 0;
+            _speaker = "";
+            _investigation = false;
+            _awaitSubmit = false;
+            _holdPanel = false;
+            _choices.Clear();
+            _onChoose = null;
+            _choicesReady = false;
+        }
+
+        /// <summary>
+        /// 보일 글의 한 장을 고르고 대화 기록에 남긴다. 파편 조사 글이 아니고 큰따옴표로 시작하면 말하는 사람의 말로 남긴다.
+        /// page, _pages, _speaker를 사용하며, _page, _writtenFrame, 대화 기록을 바꾼다.
+        /// </summary>
+        private void WritePage(int page)
+        {
+            _page = page;
+            _writtenFrame = Time.frameCount;
+            string text = _pages[page];
+            if (text.Trim().Length == 0) return;
+            if (!_investigation && ClientSession.IsSpokenLine(text)) DialogueLog.Add(_speaker, text, false, Client.PortraitOf(_speaker));
+            else DialogueLog.Add("", text);
+        }
+
+        /// <summary>
+        /// 화면 번호 index의 선택지를 골라 대화 기록에 남기고 고르면 부를 곳에 넘긴다. 선택지가 모두 다 나타나기 전이나 없는 번호면 받지 않는다.
+        /// index, _choices, _choicesReady, _onChoose를 사용하며, 선택지와 IsOpen을 비우고 onChoose가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        private void Choose(int index)
+        {
+            if (!_choicesReady || index < 0 || index >= _choices.Count) return;
+            GameSound.Play(SoundCue.Select);
+            DialogueLog.Add("", _choices[index].Text, true);
+            Action<int> onChoose = _onChoose;
+            _choices.Clear();
+            _onChoose = null;
+            _choicesReady = false;
+            IsOpen = false;
+            onChoose?.Invoke(index);
+        }
+
+        /// <summary>
+        /// 숫자 키 1~4로 그 번호의 선택지를 고른다.
+        /// Keyboard.current와 _choices를 사용하며, 눌린 번호가 있으면 그 선택지를 고른다.
+        /// </summary>
+        private void ReadNumberKeys()
+        {
+            Keyboard kb = Keyboard.current;
+            if (kb == null) return;
+            Key[] keys = { Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4 };
+            for (int i = 0; i < keys.Length && i < _choices.Count; i++)
+            {
+                if (kb[keys[i]].wasPressedThisFrame)
+                {
+                    Choose(i);
+                    return;
+                }
+            }
         }
 
         /// <summary>
@@ -175,15 +286,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 넘기기 입력이 이번 프레임에 들어왔는지 본다. 스페이스, Enter, 마우스 왼쪽 누름을 받는다.
-        /// Keyboard.current와 Mouse.current를 사용하며, 눌렸으면 true를 반환한다.
+        /// 넘기기 입력이 이번 프레임에 들어왔는지 본다. 원래 상담처럼 스페이스, Enter, 패드 A, 버튼이 아닌 곳의 마우스 왼쪽 누름을 받는다.
+        /// Keyboard.current, Gamepad.current, AdvanceClick을 사용하며, 눌렸으면 true를 반환한다.
         /// </summary>
         private static bool SubmitPressed()
         {
             Keyboard kb = Keyboard.current;
-            Mouse mouse = Mouse.current;
+            Gamepad pad = Gamepad.current;
             bool key = kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame);
-            return key || (mouse != null && mouse.leftButton.wasPressedThisFrame);
+            return key || (pad != null && pad.buttonSouth.wasPressedThisFrame) || AdvanceClick.PressedThisFrame();
         }
     }
 }
