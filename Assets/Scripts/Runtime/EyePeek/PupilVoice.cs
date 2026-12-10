@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.UI;
 
 using TMPro;
 
@@ -26,10 +27,14 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _lines;
         [Tooltip("동공이 깨지며 드러난 기억 구슬을 넘겨주는 봉인된 동공")]
         [SerializeField] private PupilSeal _seal;
-        [Tooltip("동공에서 일렁이다 파편 칸으로 날아가는 조각 그림")]
+        [Tooltip("동공에서 일렁이다 흰 빛을 내며 압축되는 기억 구슬 그림")]
         [SerializeField] private MemoryOrbGraphic _fragment;
-        [Tooltip("얻은 조각이 왼쪽부터 채워지는 칸들. 스테이지 순서다")]
-        [SerializeField] private MemoryOrbGraphic[] _slots;
+        [Tooltip("압축된 빛이 파편 칸으로 날아가며 남기는 꼬리")]
+        [SerializeField] private LightTrailGraphic _trail;
+        [Tooltip("공용 파편 칸 줄에 놓이는 조각 그림들. 얻는 순서대로 하나씩 꺼내 줄 끝에 붙이고, 자리는 줄의 Layout Group이 정한다. 조각처럼 쪼개진 모양으로 그린다")]
+        [SerializeField] private KeyGraphic[] _slots;
+        [Tooltip("조각이 결론 하나의 몇 분의 몇인지 알려 주는 조합. 그 몫만큼 쪼개진 조각으로 그린다")]
+        [SerializeField] private FragmentFusion _fusion;
 
         [Tooltip("조각의 설명을 보이는 아래 대화창")]
         [SerializeField] private FragmentDialogue _dialogue;
@@ -73,7 +78,21 @@ namespace EyeMaze
         [Header("넘긴 뒤")]
         [Tooltip("대화창을 넘긴 뒤 떠다니던 글이 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _voiceFadeSeconds = 0.6f;
-        [Tooltip("조각이 파편 칸까지 날아가는 시간(초)")]
+        [Tooltip("구슬이 흰 빛을 내며 압축되는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _compressSeconds = 0.7f;
+        [Tooltip("다 압축된 구슬 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.001f)] private float _compressSize = 0.04f;
+        [Tooltip("압축되는 동안 빛이 부풀었다 줄어드는 폭 (크기에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _compressSwell = 0.35f;
+        [Tooltip("구슬이 내는 빛의 색")]
+        [SerializeField] private Color _glowColor = Color.white;
+        [Tooltip("빛이 날아가며 깜빡이듯 커졌다 작아지는 폭 (크기에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _lightFlicker = 0.25f;
+        [Tooltip("꼬리가 남는 시간(초). 이보다 오래된 자리는 사라진다")]
+        [SerializeField, Min(0.01f)] private float _trailSeconds = 0.35f;
+        [Tooltip("파편 칸에 조각이 나타나며 흰 빛이 조각 색으로 가라앉는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _appearSeconds = 0.45f;
+        [Tooltip("빛이 파편 칸까지 날아가는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _flySeconds = 0.7f;
         [Tooltip("날아가는 길이 위로 휘는 높이 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField] private float _flyArc = 0.3f;
@@ -132,9 +151,17 @@ namespace EyeMaze
         // 넘길 때 조각이 있던 캔버스 자리와 크기
         private Vector2 _leaveFrom;
         private float _leaveSize;
+        // 빛이 지나온 자리와 그 시각(넘긴 뒤 경과 시간), 칸에 닿았는지
+        private readonly List<Vector2> _trailPoints = new List<Vector2>();
+        private readonly List<float> _trailTimes = new List<float>();
+        private readonly List<float> _trailFades = new List<float>();
+        private bool _arrived;
         // 칸이 커지는 장면 경과 시간(음수면 재생 중 아님)
         private float _popT = -1f;
         private int _popSlot;
+        // 조각 플래그마다 맡은 칸 번호, 날아가는 빛이 향하는 칸 번호
+        private readonly Dictionary<string, int> _slotOf = new Dictionary<string, int>();
+        private int _leaveSlot = -1;
         // 조합 화면에서 떠다니는 목소리 줄, 나온 뒤 지난 시간, 가운데로 빨려 든 정도, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
         private readonly List<string> _chorusLines = new List<string>();
         private float _chorusT;
@@ -169,11 +196,12 @@ namespace EyeMaze
             }
             _fragmentColor = _fragment.color;
             _fragment.enabled = false;
+            _trail.enabled = false;
             // 몇 개를 모아야 하는지 미리 보이지 않게, 얻기 전의 칸은 숨긴다.
             for (int i = 0; i < _slots.Length; i++)
             {
                 _slots[i].color = _filledColor;
-                _slots[i].enabled = false;
+                _slots[i].gameObject.SetActive(false);
             }
         }
 
@@ -207,7 +235,11 @@ namespace EyeMaze
         public void Skip(int stage)
         {
             Finish();
-            if (_popT >= 0f) _slots[_popSlot].rectTransform.localScale = Vector3.one;
+            if (_popT >= 0f)
+            {
+                _slots[_popSlot].rectTransform.localScale = Vector3.one;
+                _slots[_popSlot].color = _filledColor;
+            }
             _popT = -1f;
             Fill(stage, false);
         }
@@ -381,24 +413,44 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 플래그의 조각이 들어가는 파편 칸을 찾는다. 조합이 조각을 꺼내 오는 자리로 쓴다.
-        /// flag와 _stages의 플래그 순서를 사용하며, 그 칸의 RectTransform 또는 (없으면) null을 반환한다.
+        /// 플래그의 조각이 놓인 파편 칸을 찾는다. 조합이 조각을 꺼내 오는 자리로 쓴다.
+        /// flag와 칸 맡김을 사용하며, 그 칸의 RectTransform 또는 (맡은 칸이 없으면) null을 반환한다.
         /// </summary>
         public RectTransform SlotOf(string flag)
         {
-            int stage = StageOf(flag);
-            return stage >= 0 && stage < _slots.Length ? _slots[stage].rectTransform : null;
+            return _slotOf.TryGetValue(flag, out int slot) ? _slots[slot].rectTransform : null;
         }
 
         /// <summary>
-        /// 플래그의 조각이 들어가는 파편 칸을 채우거나 비운다. 조합이 조각을 꺼내 가면 비우고, 조합을 멈추면 다시 채운다.
-        /// flag와 filled를 사용하며, 그 칸의 보이는지를 바꾼다. 빈 칸은 숨긴다.
+        /// 플래그의 조각이 놓인 파편 칸을 채우거나 비운다. 조합이 조각을 꺼내 가면 줄에서 빼 남은 조각이 당겨 서고, 조합을 멈추면 같은 자리로 돌려놓는다.
+        /// flag와 filled, 칸 맡김을 사용하며, 그 칸이 줄에 있는지를 바꾼다.
         /// </summary>
         public void SetSlotFilled(string flag, bool filled)
         {
-            int stage = StageOf(flag);
-            if (stage < 0 || stage >= _slots.Length) return;
-            _slots[stage].enabled = filled;
+            if (!_slotOf.TryGetValue(flag, out int slot)) return;
+            _slots[slot].gameObject.SetActive(filled);
+        }
+
+        /// <summary>
+        /// 조각에 파편 칸 하나를 맡겨 공용 칸 줄 끝에 붙인다. 이미 맡은 칸이 있으면 그 칸을 쓴다. 칸은 줄에 들어가되 그림은 아직 숨긴다.
+        /// flag, 칸 맡김, 쓰지 않은 칸들을 사용하며, 칸 맡김, 그 칸의 줄 순서, 모양, 줄에 있는지, 그림의 보이는지를 바꾸고 칸 번호(남은 칸이 없으면 -1)를 반환한다.
+        /// </summary>
+        private int AssignSlot(string flag)
+        {
+            if (_slotOf.TryGetValue(flag, out int slot)) return slot;
+            slot = -1;
+            for (int i = 0; i < _slots.Length && slot < 0; i++)
+                if (!_slotOf.ContainsValue(i)) slot = i;
+            if (slot < 0) return -1;
+            _slotOf[flag] = slot;
+            KeyGraphic graphic = _slots[slot];
+            graphic.rectTransform.SetAsLastSibling();
+            Shape(graphic, flag);
+            graphic.enabled = false;
+            graphic.gameObject.SetActive(true);
+            // 빛이 이번 프레임에 날아갈 자리를 알도록 줄을 바로 다시 놓는다.
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)graphic.rectTransform.parent);
+            return slot;
         }
 
         /// <summary>
@@ -428,10 +480,25 @@ namespace EyeMaze
                 _lines[i].enabled = false;
             }
             _fragment.enabled = false;
+            _trail.enabled = false;
+            _trailPoints.Clear();
+            _trailTimes.Clear();
         }
 
         /// <summary>
-        /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 조각을 파편 칸으로 보낸다.
+        /// 조각 그림을 플래그의 무늬와, 조합에서의 몫만큼 쪼개진 모양으로 맞춘다.
+        /// graphic, flag와 조합의 몫을 사용하며, 그 그림의 무늬, 쪼개짐, 몫을 바꾼다.
+        /// </summary>
+        private void Shape(KeyGraphic graphic, string flag)
+        {
+            float portion = _fusion.PortionOf(flag);
+            graphic.Seed = KeyGraphic.SeedOf(flag);
+            graphic.Broken = portion < 1f;
+            graphic.Portion = portion;
+        }
+
+        /// <summary>
+        /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 빛으로 압축해 파편 칸으로 보내고 그 칸에 조각을 나타낸다.
         /// dt, 미로의 자리와 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, 글과 조각, 대화창, 칸을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -457,22 +524,28 @@ namespace EyeMaze
             PlaceLines(pupil, unit, voiceAlpha);
             PlaceFragment(pupil, unit);
 
-            if (_phase == Phase.Leaving && _leaveT >= Mathf.Max(_voiceFadeSeconds, _flySeconds))
+            // 빛이 칸에 닿으면 그 칸에 조각이 나타나고, 남은 꼬리가 다 사라지면 장면이 끝난다.
+            if (_phase == Phase.Leaving && !_arrived && _leaveT >= _compressSeconds + _flySeconds)
             {
+                _arrived = true;
                 Fill(_stage, true);
-                Finish();
             }
+            if (_phase == Phase.Leaving && _leaveT >= Mathf.Max(_voiceFadeSeconds, _compressSeconds + _flySeconds + _trailSeconds)) Finish();
         }
 
         /// <summary>
-        /// 대화창을 넘긴 뒤 조각이 파편 칸으로 날아가기 시작하게 한다. 날아가기 시작할 자리와 크기를 지금 일렁이는 조각에서 잡는다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit을 사용하며, _phase, _leaveT, _leaveFrom, _leaveSize를 바꾼다.
+        /// 대화창을 넘긴 뒤 구슬이 흰 빛을 내며 압축되기 시작하게 한다. 압축을 시작할 자리와 크기를 지금 일렁이는 구슬에서 잡는다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit을 사용하며, _phase, _leaveT, _leaveFrom, _leaveSize, _arrived, 꼬리 자리를 바꾼다.
         /// </summary>
         private void BeginLeaving(Vector2 pupil, float unit)
         {
             _leaveFrom = pupil;
             _leaveSize = _fragmentSize * unit;
             _leaveT = 0f;
+            _arrived = false;
+            _leaveSlot = AssignSlot(_stages[_stage].Flag);
+            _trailPoints.Clear();
+            _trailTimes.Clear();
             _phase = Phase.Leaving;
         }
 
@@ -518,30 +591,31 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 동공에서 넘겨받은 구슬을 조각 크기로 줄이며 그 자리에서 일렁이게 한다. 넘긴 뒤에는 파편 칸으로 날아가며 칸 크기로 줄어든다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _t, _phase, _startSize, 조각 설정, 이번 스테이지 칸을 사용하며, 조각 그림의 자리, 크기, 기울기, 색, 보이는지를 바꾼다.
+        /// 동공에서 넘겨받은 구슬을 조각 크기로 줄이며 그 자리에서 일렁이게 한다. 넘긴 뒤에는 흰 빛을 내며 작은 빛으로 압축되고, 그 빛이 꼬리를 남기며 파편 칸으로 날아간다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _t, _phase, _startSize, 조각 설정, 이번 스테이지 칸을 사용하며, 구슬 그림의 자리, 크기, 기울기, 색, 보이는지와 꼬리를 바꾼다.
         /// </summary>
         private void PlaceFragment(Vector2 pupil, float unit)
         {
+            if (_phase == Phase.Leaving && _leaveT >= _compressSeconds)
+            {
+                PlaceLight(unit);
+                return;
+            }
             float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));
             float time = _t * _wobbleSpeed;
             float size = Mathf.Lerp(_startSize, _fragmentSize * unit, shrink) * (1f + _wobbleScale * shrink * Mathf.Sin(time * 2.3f));
             float tilt = _wobbleAngle * Mathf.Sin(time * 1.7f);
             Vector2 position = pupil;
+            Color color = _fragmentColor;
             if (_phase == Phase.Leaving)
             {
-                float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_leaveT / _flySeconds));
-                Vector2 target = _leaveFrom;
-                float targetSize = _leaveSize;
-                if (_stage < _slots.Length)
-                {
-                    RectTransform slot = _slots[_stage].rectTransform;
-                    target = (Vector2)_root.InverseTransformPoint(slot.position) - _root.rect.center;
-                    targetSize = slot.rect.width;
-                }
-                position = Vector2.Lerp(_leaveFrom, target, u) + Vector2.up * (Mathf.Sin(u * Mathf.PI) * _flyArc * unit);
-                size = Mathf.Lerp(_leaveSize, targetSize, u);
-                tilt *= 1f - u;
+                // 흰 빛을 내며 부풀었다가 작은 빛으로 압축된다.
+                float u = Mathf.Clamp01(_leaveT / _compressSeconds);
+                float e = Mathf.SmoothStep(0f, 1f, u);
+                position = _leaveFrom;
+                size = Mathf.Lerp(_leaveSize, _compressSize * unit, e * e) * (1f + _compressSwell * Mathf.Sin(u * Mathf.PI));
+                tilt *= 1f - e;
+                color = Color.Lerp(_fragmentColor, _glowColor, Mathf.Clamp01(u * 2f));
             }
             _fragment.Seal = 0f;
             _fragment.Crack = 0f;
@@ -551,34 +625,81 @@ namespace EyeMaze
             rect.anchoredPosition = position;
             rect.sizeDelta = new Vector2(size, size);
             rect.localRotation = Quaternion.Euler(0f, 0f, tilt);
-            _fragment.color = _fragmentColor;
+            _fragment.color = color;
+            _trail.enabled = false;
         }
 
         /// <summary>
-        /// 스테이지의 파편 칸을 얻은 것으로 채운다. pop이면 칸이 잠깐 커졌다 돌아온다.
-        /// stage와 pop을 사용하며, 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
+        /// 압축된 빛을 위로 휘는 길을 따라 이번 스테이지의 파편 칸으로 날려 보내고, 지나온 자리에 꼬리를 남긴다. 칸에 닿으면 빛은 사라지고 꼬리만 옅어진다.
+        /// 바깥 반지름의 캔버스 길이 unit, _leaveT, _leaveFrom, 날아가기와 꼬리 설정, 이번 스테이지 칸을 사용하며, 구슬 그림과 꼬리, _trailPoints, _trailTimes를 바꾼다.
+        /// </summary>
+        private void PlaceLight(float unit)
+        {
+            float flyT = _leaveT - _compressSeconds;
+            float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(flyT / _flySeconds));
+            Vector2 target = _leaveFrom;
+            if (_leaveSlot >= 0) target = (Vector2)_root.InverseTransformPoint(_slots[_leaveSlot].rectTransform.position) - _root.rect.center;
+            Vector2 position = Vector2.Lerp(_leaveFrom, target, u) + Vector2.up * (Mathf.Sin(u * Mathf.PI) * _flyArc * unit);
+            if (!_arrived)
+            {
+                _trailPoints.Add(position);
+                _trailTimes.Add(_leaveT);
+            }
+            // 오래된 꼬리 자리는 버린다.
+            while (_trailTimes.Count > 0 && _leaveT - _trailTimes[0] > _trailSeconds)
+            {
+                _trailTimes.RemoveAt(0);
+                _trailPoints.RemoveAt(0);
+            }
+
+            _fragment.enabled = !_arrived;
+            if (!_arrived)
+            {
+                float size = _compressSize * unit * (1f + _lightFlicker * Mathf.Sin(_leaveT * 40f));
+                RectTransform rect = _fragment.rectTransform;
+                rect.anchoredPosition = position;
+                rect.sizeDelta = new Vector2(size, size);
+                rect.localRotation = Quaternion.identity;
+                _fragment.color = _glowColor;
+            }
+
+            _trailFades.Clear();
+            foreach (float time in _trailTimes) _trailFades.Add(Mathf.Clamp01((_leaveT - time) / _trailSeconds));
+            _trail.enabled = _trailPoints.Count > 1;
+            _trail.color = _glowColor;
+            _trail.SetPoints(_trailPoints, _trailFades, _compressSize * unit);
+        }
+
+        /// <summary>
+        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 칸이 잠깐 커졌다 돌아온다.
+        /// stage와 pop, 칸 맡김을 사용하며, 칸 맡김과 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
         /// </summary>
         private void Fill(int stage, bool pop)
         {
-            if (stage < 0 || stage >= _slots.Length) return;
-            _slots[stage].enabled = true;
-            if (!_collected.Contains(_stages[stage].Flag)) _collected.Add(_stages[stage].Flag);
+            if (stage < 0 || stage >= _stages.Length) return;
+            string flag = _stages[stage].Flag;
+            if (!_collected.Contains(flag)) _collected.Add(flag);
+            int slot = AssignSlot(flag);
+            if (slot < 0) return;
+            _slots[slot].enabled = true;
             if (!pop) return;
-            _popSlot = stage;
+            _popSlot = slot;
             _popT = 0f;
         }
 
         /// <summary>
-        /// 조각이 닿은 칸을 잠깐 키웠다가 제 크기로 돌린다.
-        /// _popT, _popSlot, 칸 커짐 설정을 사용하며, _popT와 그 칸의 크기를 바꾼다.
+        /// 빛이 닿은 칸에 조각이 흰 빛으로 나타나 잠깐 커졌다가 제 크기와 조각 색으로 돌아오게 한다.
+        /// _popT, _popSlot, 칸 커짐 설정, _appearSeconds를 사용하며, _popT와 그 칸의 크기, 색을 바꾼다.
         /// </summary>
         private void PlacePop()
         {
             if (_popT < 0f) return;
             _popT += Time.deltaTime;
             float u = Mathf.Clamp01(_popT / _fillPopSeconds);
-            _slots[_popSlot].rectTransform.localScale = Vector3.one * Mathf.Lerp(_fillPopScale, 1f, 1f - (1f - u) * (1f - u));
-            if (u >= 1f) _popT = -1f;
+            KeyGraphic slot = _slots[_popSlot];
+            slot.rectTransform.localScale = Vector3.one * Mathf.Lerp(_fillPopScale, 1f, 1f - (1f - u) * (1f - u));
+            slot.color = Color.Lerp(_glowColor, _filledColor, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_popT / _appearSeconds)));
+            if (_popT >= Mathf.Max(_fillPopSeconds, _appearSeconds)) _popT = -1f;
         }
 
         /// <summary>
