@@ -1,0 +1,515 @@
+using System.Collections.Generic;
+
+using UnityEngine;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 링 미로가 부서진 빈 눈에서 마음의 목소리와 조각을 보여 준다. 동공에서 속마음 글이 한 줄씩 나와 눈 둘레를 떠다니고,
+    /// 동공이 깨지며 드러난 구슬(PupilSeal에서 넘겨받음)이 조각 크기로 줄어 일렁이는 동안 아래 대화창(FragmentDialogue)에 Flags.csv에 적힌 그 조각의 설명이 이름 칸 없이 나온다.
+    /// 대화창을 넘기면 목소리가 옅어지고 조각이 파편 칸으로 날아가 칸이 채워진다.
+    /// 플레이어가 Play로 시작하고 IsPlaying으로 끝났는지 본다. 글과 칸, 대화창은 씬에 둔 UI를 참조만 한다.
+    /// </summary>
+    public class PupilVoice : MonoBehaviour
+    {
+        private enum Phase { Idle, Emerging, Reading, Leaving }
+
+        [Header("연결")]
+        [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
+        [SerializeField] private RingMaze _maze;
+        [Tooltip("눈을 비추는 카메라")]
+        [SerializeField] private Camera _worldCamera;
+        [Tooltip("눈을 떠다니는 글 칸들. 조합 화면에서는 합칠 조각들의 목소리 줄을 모두 보이므로 그 합보다 많아야 한다")]
+        [SerializeField] private TMP_Text[] _lines;
+        [Tooltip("동공이 깨지며 드러난 기억 구슬을 넘겨주는 봉인된 동공")]
+        [SerializeField] private PupilSeal _seal;
+        [Tooltip("동공에서 일렁이다 파편 칸으로 날아가는 조각 그림")]
+        [SerializeField] private MemoryOrbGraphic _fragment;
+        [Tooltip("얻은 조각이 왼쪽부터 채워지는 칸들. 스테이지 순서다")]
+        [SerializeField] private MemoryOrbGraphic[] _slots;
+
+        [Tooltip("조각의 설명을 보이는 아래 대화창")]
+        [SerializeField] private FragmentDialogue _dialogue;
+
+        [Header("문구")]
+        [Tooltip("스테이지 순서대로의 마음의 목소리와 조각 플래그")]
+        [SerializeField] private PupilVoiceStage[] _stages;
+
+        [Header("목소리")]
+        [Tooltip("다음 줄이 동공에서 나오기까지의 간격(초)")]
+        [SerializeField, Min(0.05f)] private float _lineInterval = 1f;
+        [Tooltip("한 줄이 동공에서 나와 떠다닐 자리에 닿기까지의 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _emergeSeconds = 1.4f;
+        [Tooltip("글이 떠다니는 원의 반지름 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _orbitRadius = 0.6f;
+        [Tooltip("글이 눈 둘레를 도는 빠르기(초당 도). 음수면 반대로 돈다")]
+        [SerializeField] private float _orbitSpeed = 6f;
+        [Tooltip("글이 떠다니며 출렁이는 폭 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _bob = 0.04f;
+        [Tooltip("글 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _lineSize = 0.1f;
+        [Tooltip("떠다니는 글의 진하기가 일렁이는 폭 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _lineShimmer = 0.25f;
+        [Tooltip("대화창이 떠 있을 때 글 아래 끝이 대화창(이름 칸 포함) 위쪽 끝에서 떨어지는 거리 (미로 바깥 반지름에 대한 비율). 글이 그보다 내려가면 위로 비켜 선다")]
+        [SerializeField, Min(0f)] private float _dialogueGap = 0.03f;
+
+        [Header("조각")]
+        [Tooltip("마지막 줄이 나오기 시작한 뒤 대화창이 올라오기까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _readDelay = 1.2f;
+        [Tooltip("드러난 구슬이 동공 크기에서 조각 크기로 줄어드는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _shrinkSeconds = 0.8f;
+        [Tooltip("동공에 맺힌 조각 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _fragmentSize = 0.16f;
+        [Tooltip("조각이 일렁이며 커졌다 작아지는 폭 (크기에 대한 비율)")]
+        [SerializeField, Range(0f, 0.5f)] private float _wobbleScale = 0.12f;
+        [Tooltip("조각이 일렁이며 기우는 각도(도)")]
+        [SerializeField, Range(0f, 45f)] private float _wobbleAngle = 10f;
+        [Tooltip("조각이 일렁이는 빠르기")]
+        [SerializeField, Min(0f)] private float _wobbleSpeed = 2.5f;
+
+        [Header("넘긴 뒤")]
+        [Tooltip("대화창을 넘긴 뒤 떠다니던 글이 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _voiceFadeSeconds = 0.6f;
+        [Tooltip("조각이 파편 칸까지 날아가는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _flySeconds = 0.7f;
+        [Tooltip("날아가는 길이 위로 휘는 높이 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField] private float _flyArc = 0.3f;
+
+        [Header("합쳐질 때 목소리")]
+        [Tooltip("조합 화면에서 다음 줄이 동공에서 나오기까지의 간격(초)")]
+        [SerializeField, Min(0.01f)] private float _chorusInterval = 0.3f;
+        [Tooltip("조합 화면에서 글이 떠다니는 원의 반지름 (미로 바깥 반지름에 대한 비율). 줄마다 안쪽과 바깥쪽을 번갈아 선다")]
+        [SerializeField, Min(0f)] private float _chorusRadius = 0.6f;
+        [Tooltip("번갈아 서는 안쪽과 바깥쪽 원이 기본 반지름에서 벌어진 정도 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _chorusSpread = 0.17f;
+        [Tooltip("조합 화면의 글 크기 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0.01f)] private float _chorusSize = 0.075f;
+        [Tooltip("조각이 가운데로 빨려 들 때 글이 함께 옅어지는 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _chorusPullFade = 0.6f;
+        [Tooltip("조각이 합쳐진 뒤 글이 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _chorusFadeSeconds = 0.35f;
+
+        [Header("파편 칸")]
+        [Tooltip("얻은 칸의 색")]
+        [SerializeField] private Color _filledColor = new Color(0.4f, 0.65f, 1f, 1f);
+        [Tooltip("조각이 닿은 칸이 잠깐 커지는 배율")]
+        [SerializeField, Min(1f)] private float _fillPopScale = 1.5f;
+        [Tooltip("커진 칸이 제 크기로 돌아오는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _fillPopSeconds = 0.35f;
+
+        private RectTransform _root;
+        private Canvas _canvas;
+        private Phase _phase = Phase.Idle;
+        // 장면 경과 시간과 넘긴 뒤 경과 시간
+        private float _t;
+        private float _leaveT;
+        private int _stage;
+        // 글 칸마다 지금 맡은 줄 번호(-1이면 쉬는 칸)와 처음 색
+        private int[] _labelLine;
+        private Color[] _labelColors;
+        private Color _fragmentColor;
+        // 동공에서 넘겨받은 구슬의 처음 캔버스 지름
+        private float _startSize;
+        // 넘길 때 조각이 있던 캔버스 자리와 크기
+        private Vector2 _leaveFrom;
+        private float _leaveSize;
+        // 칸이 커지는 장면 경과 시간(음수면 재생 중 아님)
+        private float _popT = -1f;
+        private int _popSlot;
+        // 조합 화면에서 떠다니는 목소리 줄, 나온 뒤 지난 시간, 가운데로 빨려 든 정도, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
+        private readonly List<string> _chorusLines = new List<string>();
+        private float _chorusT;
+        private float _chorusEndT = -1f;
+
+        /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
+        public bool IsPlaying => _phase != Phase.Idle;
+
+        /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
+        public float ChorusPull { get; set; }
+
+        // 목소리 줄 수와 대화창이 올라오는 시각
+        private int LineCount => _stages[_stage].Lines.Count;
+        private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
+
+        void Awake()
+        {
+            _root = (RectTransform)transform;
+            _canvas = GetComponent<Canvas>();
+            _labelLine = new int[_lines.Length];
+            _labelColors = new Color[_lines.Length];
+            for (int i = 0; i < _lines.Length; i++)
+            {
+                _labelLine[i] = -1;
+                _labelColors[i] = _lines[i].color;
+                _lines[i].enabled = false;
+            }
+            _fragmentColor = _fragment.color;
+            _fragment.enabled = false;
+            // 몇 개를 모아야 하는지 미리 보이지 않게, 얻기 전의 칸은 숨긴다.
+            for (int i = 0; i < _slots.Length; i++)
+            {
+                _slots[i].color = _filledColor;
+                _slots[i].enabled = false;
+            }
+        }
+
+        void LateUpdate()
+        {
+            if (IsPlaying) Advance(Time.deltaTime);
+            else if (_chorusLines.Count > 0) AdvanceChorus(Time.deltaTime);
+            PlacePop();
+        }
+
+        /// <summary>
+        /// 스테이지 하나의 목소리와 조각 장면을 처음부터 시작한다. 그 스테이지의 문구가 없으면 아무것도 하지 않는다.
+        /// stage(푼 스테이지 번호)와 _stages를 사용하며, _stage, _phase, _t, 글 칸이 맡은 줄을 바꾼다.
+        /// </summary>
+        public void Play(int stage)
+        {
+            if (stage < 0 || stage >= _stages.Length) return;
+            Finish();
+            _stage = stage;
+            _t = 0f;
+            // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다.
+            _startSize = _seal.TakeOrb();
+            _phase = Phase.Emerging;
+            Advance(0f);
+        }
+
+        /// <summary>
+        /// 장면을 건너뛴다. 목소리, 조각, 대화창을 바로 숨기고, 그 스테이지의 파편 칸은 얻은 것으로 채운다. 칸 커짐은 보이지 않는다.
+        /// stage(푼 스테이지 번호)를 사용하며, 장면 상태, 글과 조각, 대화창의 보이는지, 칸의 보이는지와 크기를 바꾼다.
+        /// </summary>
+        public void Skip(int stage)
+        {
+            Finish();
+            if (_popT >= 0f) _slots[_popSlot].rectTransform.localScale = Vector3.one;
+            _popT = -1f;
+            Fill(stage, false);
+        }
+
+        /// <summary>
+        /// 조합 화면에서 합칠 조각들의 마음의 목소리를 모두 동공에서 차례로 꺼내 눈 둘레에 떠다니게 한다. 스테이지 조각이 아닌 플래그는 건너뛴다.
+        /// flags(합칠 조각 플래그들)와 _stages의 목소리 문구를 사용하며, _chorusLines, _chorusT, _chorusEndT, ChorusPull, 글 칸을 바꾼다.
+        /// </summary>
+        public void BeginChorus(IReadOnlyList<string> flags)
+        {
+            EndChorus(true);
+            foreach (string flag in flags)
+            {
+                int stage = StageOf(flag);
+                if (stage < 0) continue;
+                foreach (string line in _stages[stage].Lines) _chorusLines.Add(Strings.Scene(line));
+            }
+            _chorusT = 0f;
+            ChorusPull = 0f;
+        }
+
+        /// <summary>
+        /// 조합 화면의 목소리를 끝낸다. immediate면 바로 숨기고, 아니면 옅어지며 사라진다.
+        /// immediate를 사용하며, _chorusLines, _chorusEndT, ChorusPull, 글 칸의 보이는지를 바꾼다.
+        /// </summary>
+        public void EndChorus(bool immediate)
+        {
+            if (_chorusLines.Count == 0) return;
+            if (!immediate)
+            {
+                if (_chorusEndT < 0f) _chorusEndT = 0f;
+                return;
+            }
+            _chorusLines.Clear();
+            _chorusEndT = -1f;
+            ChorusPull = 0f;
+            foreach (TMP_Text label in _lines) label.enabled = false;
+        }
+
+        /// <summary>
+        /// 조합 화면의 목소리를 한 프레임 진행한다. 줄마다 동공에서 나와 안쪽과 바깥쪽 원을 번갈아 서서 천천히 돌고, ChorusPull만큼 가운데로 빨려 들며 옅어진다. 끝나는 중이면 옅어지다 숨긴다.
+        /// dt, 미로의 자리와 바깥 반지름, _chorusLines, ChorusPull, 목소리와 합쳐질 때 목소리 설정을 사용하며, _chorusT, _chorusEndT, 글 칸의 글, 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// </summary>
+        private void AdvanceChorus(float dt)
+        {
+            _chorusT += dt;
+            float endAlpha = 1f;
+            if (_chorusEndT >= 0f)
+            {
+                _chorusEndT += dt;
+                endAlpha = 1f - Mathf.Clamp01(_chorusEndT / _chorusFadeSeconds);
+                if (endAlpha <= 0f)
+                {
+                    EndChorus(true);
+                    return;
+                }
+            }
+            Transform maze = _maze.transform;
+            Vector2 pupil = ToCanvas(maze.position);
+            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
+            int count = Mathf.Min(_chorusLines.Count, _lines.Length);
+            float pull = Mathf.Clamp01(ChorusPull);
+            bool avoid = TryDialogueFloor(unit, out float floor);
+            for (int i = 0; i < _lines.Length; i++)
+            {
+                TMP_Text label = _lines[i];
+                float age = _chorusT - i * _chorusInterval;
+                if (i >= count || age < 0f)
+                {
+                    label.enabled = false;
+                    continue;
+                }
+                if (label.text != _chorusLines[i]) label.text = _chorusLines[i];
+                float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));
+                // 이웃한 줄이 겹치지 않게 안쪽과 바깥쪽 원을 번갈아 선다.
+                float ring = _chorusRadius + (i % 2 == 0 ? _chorusSpread : -_chorusSpread);
+                float angle = 90f + i * 360f / count + _chorusT * _orbitSpeed + 360f * pull * pull;
+                float wave = Mathf.Sin(_chorusT * 1.3f + i * 2.1f);
+                float radius = (ring + _bob * wave) * unit * emerge * (1f - pull * pull);
+                label.enabled = true;
+                label.fontSize = _chorusSize * unit;
+                float scale = Mathf.Lerp(0.6f, 1f, emerge) * Mathf.Lerp(1f, 0.5f, pull);
+                Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
+                label.rectTransform.anchoredPosition = avoid ? AboveFloor(label, position, scale, floor) : position;
+                label.rectTransform.localScale = Vector3.one * scale;
+                Color color = _labelColors[i];
+                color.a *= emerge * endAlpha * (1f - _chorusPullFade * pull) * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_chorusT * 2f + i * 1.7f)));
+                label.color = color;
+            }
+        }
+
+        /// <summary>
+        /// 플래그의 조각이 들어가는 파편 칸을 찾는다. 조합이 조각을 꺼내 오는 자리로 쓴다.
+        /// flag와 _stages의 플래그 순서를 사용하며, 그 칸의 RectTransform 또는 (없으면) null을 반환한다.
+        /// </summary>
+        public RectTransform SlotOf(string flag)
+        {
+            int stage = StageOf(flag);
+            return stage >= 0 && stage < _slots.Length ? _slots[stage].rectTransform : null;
+        }
+
+        /// <summary>
+        /// 플래그의 조각이 들어가는 파편 칸을 채우거나 비운다. 조합이 조각을 꺼내 가면 비우고, 조합을 멈추면 다시 채운다.
+        /// flag와 filled를 사용하며, 그 칸의 보이는지를 바꾼다. 빈 칸은 숨긴다.
+        /// </summary>
+        public void SetSlotFilled(string flag, bool filled)
+        {
+            int stage = StageOf(flag);
+            if (stage < 0 || stage >= _slots.Length) return;
+            _slots[stage].enabled = filled;
+        }
+
+        /// <summary>
+        /// 플래그가 몇 번째 스테이지의 조각인지 찾는다.
+        /// flag와 _stages를 사용하며, 스테이지 번호 또는 (없으면) -1을 반환한다.
+        /// </summary>
+        public int StageOf(string flag)
+        {
+            for (int i = 0; i < _stages.Length; i++)
+            {
+                if (_stages[i].Flag == flag) return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// 장면을 끝낸 상태로 둔다. 글 칸과 조각을 숨기고 대화창을 내린다.
+        /// 입력값은 없으며, _phase, 글 칸이 맡은 줄과 보이는지, 조각의 보이는지, 대화창을 바꾼다.
+        /// </summary>
+        private void Finish()
+        {
+            if (_phase == Phase.Reading) _dialogue.HideNow();
+            _phase = Phase.Idle;
+            for (int i = 0; i < _lines.Length; i++)
+            {
+                _labelLine[i] = -1;
+                _lines[i].enabled = false;
+            }
+            _fragment.enabled = false;
+        }
+
+        /// <summary>
+        /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 조각을 파편 칸으로 보낸다.
+        /// dt, 미로의 자리와 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, 글과 조각, 대화창, 칸을 바꾼다.
+        /// </summary>
+        private void Advance(float dt)
+        {
+            _t += dt;
+            Transform maze = _maze.transform;
+            Vector2 pupil = ToCanvas(maze.position);
+            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
+
+            if (_phase == Phase.Emerging && _t >= ReadAt)
+            {
+                _dialogue.Open(_stages[_stage].Flag);
+                _phase = Phase.Reading;
+            }
+            else if (_phase == Phase.Reading && !_dialogue.IsOpen) BeginLeaving(pupil, unit);
+
+            float voiceAlpha = 1f;
+            if (_phase == Phase.Leaving)
+            {
+                _leaveT += dt;
+                voiceAlpha = 1f - Mathf.Clamp01(_leaveT / _voiceFadeSeconds);
+            }
+            PlaceLines(pupil, unit, voiceAlpha);
+            PlaceFragment(pupil, unit);
+
+            if (_phase == Phase.Leaving && _leaveT >= Mathf.Max(_voiceFadeSeconds, _flySeconds))
+            {
+                Fill(_stage, true);
+                Finish();
+            }
+        }
+
+        /// <summary>
+        /// 대화창을 넘긴 뒤 조각이 파편 칸으로 날아가기 시작하게 한다. 날아가기 시작할 자리와 크기를 지금 일렁이는 조각에서 잡는다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit을 사용하며, _phase, _leaveT, _leaveFrom, _leaveSize를 바꾼다.
+        /// </summary>
+        private void BeginLeaving(Vector2 pupil, float unit)
+        {
+            _leaveFrom = pupil;
+            _leaveSize = _fragmentSize * unit;
+            _leaveT = 0f;
+            _phase = Phase.Leaving;
+        }
+
+        /// <summary>
+        /// 나온 목소리 줄마다 글 칸 하나를 맡겨, 동공에서 나와 눈 둘레의 제자리로 퍼진 뒤 천천히 돌며 떠다니게 한다. 줄끼리는 원을 같은 각도로 나눠 갖는다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, 넘긴 뒤 옅어지는 정도 voiceAlpha, _t와 목소리 설정을 사용하며, 글 칸의 글, 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceLines(Vector2 pupil, float unit, float voiceAlpha)
+        {
+            IReadOnlyList<string> texts = _stages[_stage].Lines;
+            int count = Mathf.Min(texts.Count, _lines.Length);
+            bool avoid = TryDialogueFloor(unit, out float floor);
+            for (int i = 0; i < _lines.Length; i++)
+            {
+                TMP_Text label = _lines[i];
+                float age = _t - i * _lineInterval;
+                if (i >= count || age < 0f || voiceAlpha <= 0f)
+                {
+                    label.enabled = false;
+                    _labelLine[i] = -1;
+                    continue;
+                }
+                if (_labelLine[i] != i)
+                {
+                    label.text = Strings.Scene(texts[i]);
+                    _labelLine[i] = i;
+                }
+                float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));
+                // 첫 줄은 동공 위쪽에서 시작하고, 다음 줄들은 원을 같은 각도로 나눠 그 뒤에 선다.
+                float angle = 90f + i * 360f / count + _t * _orbitSpeed;
+                float wave = Mathf.Sin(_t * 1.3f + i * 2.1f);
+                float radius = (_orbitRadius + _bob * wave) * unit * emerge;
+                label.enabled = true;
+                label.fontSize = _lineSize * unit;
+                float scale = Mathf.Lerp(0.6f, 1f, emerge);
+                Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
+                label.rectTransform.anchoredPosition = avoid ? AboveFloor(label, position, scale, floor) : position;
+                label.rectTransform.localScale = Vector3.one * scale;
+                Color color = _labelColors[i];
+                color.a *= emerge * voiceAlpha * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_t * 2f + i * 1.7f)));
+                label.color = color;
+            }
+        }
+
+        /// <summary>
+        /// 동공에서 넘겨받은 구슬을 조각 크기로 줄이며 그 자리에서 일렁이게 한다. 넘긴 뒤에는 파편 칸으로 날아가며 칸 크기로 줄어든다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _t, _phase, _startSize, 조각 설정, 이번 스테이지 칸을 사용하며, 조각 그림의 자리, 크기, 기울기, 색, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceFragment(Vector2 pupil, float unit)
+        {
+            float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));
+            float time = _t * _wobbleSpeed;
+            float size = Mathf.Lerp(_startSize, _fragmentSize * unit, shrink) * (1f + _wobbleScale * shrink * Mathf.Sin(time * 2.3f));
+            float tilt = _wobbleAngle * Mathf.Sin(time * 1.7f);
+            Vector2 position = pupil;
+            if (_phase == Phase.Leaving)
+            {
+                float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_leaveT / _flySeconds));
+                Vector2 target = _leaveFrom;
+                float targetSize = _leaveSize;
+                if (_stage < _slots.Length)
+                {
+                    RectTransform slot = _slots[_stage].rectTransform;
+                    target = (Vector2)_root.InverseTransformPoint(slot.position) - _root.rect.center;
+                    targetSize = slot.rect.width;
+                }
+                position = Vector2.Lerp(_leaveFrom, target, u) + Vector2.up * (Mathf.Sin(u * Mathf.PI) * _flyArc * unit);
+                size = Mathf.Lerp(_leaveSize, targetSize, u);
+                tilt *= 1f - u;
+            }
+            _fragment.Seal = 0f;
+            _fragment.Crack = 0f;
+            _fragment.Shatter = 0f;
+            _fragment.enabled = true;
+            RectTransform rect = _fragment.rectTransform;
+            rect.anchoredPosition = position;
+            rect.sizeDelta = new Vector2(size, size);
+            rect.localRotation = Quaternion.Euler(0f, 0f, tilt);
+            _fragment.color = _fragmentColor;
+        }
+
+        /// <summary>
+        /// 스테이지의 파편 칸을 얻은 것으로 채운다. pop이면 칸이 잠깐 커졌다 돌아온다.
+        /// stage와 pop을 사용하며, 칸의 보이는지와 칸 커짐 상태를 바꾼다.
+        /// </summary>
+        private void Fill(int stage, bool pop)
+        {
+            if (stage < 0 || stage >= _slots.Length) return;
+            _slots[stage].enabled = true;
+            if (!pop) return;
+            _popSlot = stage;
+            _popT = 0f;
+        }
+
+        /// <summary>
+        /// 조각이 닿은 칸을 잠깐 키웠다가 제 크기로 돌린다.
+        /// _popT, _popSlot, 칸 커짐 설정을 사용하며, _popT와 그 칸의 크기를 바꾼다.
+        /// </summary>
+        private void PlacePop()
+        {
+            if (_popT < 0f) return;
+            _popT += Time.deltaTime;
+            float u = Mathf.Clamp01(_popT / _fillPopSeconds);
+            _slots[_popSlot].rectTransform.localScale = Vector3.one * Mathf.Lerp(_fillPopScale, 1f, 1f - (1f - u) * (1f - u));
+            if (u >= 1f) _popT = -1f;
+        }
+
+        /// <summary>
+        /// 아래 대화창이 떠 있으면 글이 내려갈 수 있는 가장 낮은 자리를 이 캔버스의 가운데 기준 y로 찾는다.
+        /// 바깥 반지름의 캔버스 길이 unit, 대화창의 화면 위쪽 끝, _dialogueGap을 사용하며, 대화창이 떠 있으면 true를 반환하고 그 y를 floor에 넣는다.
+        /// </summary>
+        private bool TryDialogueFloor(float unit, out float floor)
+        {
+            floor = 0f;
+            if (!_dialogue.TryGetScreenTop(out float top)) return false;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, new Vector2(0f, top), _canvas.worldCamera, out Vector2 local);
+            floor = local.y - _root.rect.center.y + _dialogueGap * unit;
+            return true;
+        }
+
+        /// <summary>
+        /// 글의 아래 끝이 floor보다 내려가지 않게 자리를 위로 올린다. 대화창에 글이 가리지 않게 한다.
+        /// 글 칸 label의 글 높이와 기준점, 캔버스 자리 position, 크기 배율 scale, floor를 사용하며, 올린 자리를 반환한다.
+        /// </summary>
+        private static Vector2 AboveFloor(TMP_Text label, Vector2 position, float scale, float floor)
+        {
+            float bottom = position.y - label.preferredHeight * label.rectTransform.pivot.y * scale;
+            if (bottom < floor) position.y += floor - bottom;
+            return position;
+        }
+
+        /// <summary>
+        /// 월드 좌표를 이 캔버스의 가운데 기준 자리로 바꾼다. 캔버스 가운데에 앵커를 둔 칸의 anchoredPosition으로 쓴다.
+        /// world, _worldCamera, 캔버스 카메라를 사용하며, 캔버스 좌표를 반환한다.
+        /// </summary>
+        private Vector2 ToCanvas(Vector3 world)
+        {
+            Vector2 screen = _worldCamera.WorldToScreenPoint(world);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, screen, _canvas.worldCamera, out Vector2 local);
+            return local - _root.rect.center;
+        }
+    }
+}
