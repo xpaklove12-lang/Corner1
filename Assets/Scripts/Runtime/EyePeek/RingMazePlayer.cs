@@ -9,11 +9,11 @@ namespace EyeMaze
     /// <summary>
     /// 링 미로의 플레이어. W, S로 층을 고르고 A, D로 그 층을 돌리며, 스페이스로 붙어 있는 노드의 방향으로 날아간다.
     /// 날아가다 노드에 닿으면 붙고, 벽에 막히면 원래 노드로 돌아오며, 동공에 닿으면 스테이지가 끝난다.
-    /// 끝나면 영혼이 동공으로 빨려 들며 봉인된 동공에 금이 가고, 동공이 깨져 기억 구슬이 드러난 뒤 옛 미로가 먼지로 흩어지고, 빈 눈에서 마음의 목소리와 파편이 나온 뒤 다음 스테이지가 나타난다. 마지막 스테이지 뒤에는 미로가 흩어진 채 모은 조각을 합치는 장면으로 넘어간다. R로 지금 스테이지를 처음부터 다시 한다. 워프홀을 지날 때는 짝 구멍으로 건너뛴다.
+    /// 끝나면 영혼이 동공으로 빨려 들며 봉인된 동공에 금이 가고, 동공이 깨지는 순간 옛 미로도 함께 먼지로 흩어지고, 빈 눈에서 마음의 목소리와 파편이 나온 뒤 다음 스테이지가 나타난다. 마지막 스테이지 뒤에는 미로가 흩어진 채 모은 조각을 합치는 장면으로 넘어간다. R로 지금 스테이지를 처음부터 다시 한다. 워프홀을 지날 때는 짝 구멍으로 건너뛴다.
     /// </summary>
     public class RingMazePlayer : MonoBehaviour
     {
-        private enum State { OnNode, Flying, Returning, Arrived, Pulling, Breaking, Changing, Cleared }
+        private enum State { OnNode, Flying, Returning, Arrived, Pulling, Changing, Cleared }
 
         private const int FLAME_POINTS = 10;
         // 미리보기 선에서 한 칸을 나누는 점 수. 옆으로 날 때 원을 따라 휘게 그린다.
@@ -22,7 +22,7 @@ namespace EyeMaze
         [Header("연결")]
         [SerializeField] private RingMaze _maze;
         [SerializeField] private RingMazeStageChange _stageChange;
-        [Tooltip("기억 구슬이 봉인된 동공. 영혼이 닿으면 금이 가고 깨진 뒤에 미로가 흩어진다. 비워 두면 깨지지 않고 바로 흩어진다")]
+        [Tooltip("기억 구슬이 봉인된 동공. 영혼이 닿으면 금이 가고, 깨지는 순간 미로도 함께 흩어진다. 비워 두면 깨지지 않고 미로만 흩어진다")]
         [SerializeField] private PupilSeal _seal;
         [Tooltip("켜면 씬을 시작할 때 스테이지가 바뀔 때처럼 파동 뒤에 미로가 나타나고 동공이 봉인된 뒤 영혼이 나타난다")]
         [SerializeField] private bool _introOnStart = true;
@@ -146,6 +146,8 @@ namespace EyeMaze
         private Gradient _flameGradient = new Gradient();
         private float _flameAlpha = -1f;
 
+        /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
+        private bool SealBreaking => _seal != null && _seal.IsBreaking;
         // 스테이지가 바뀔 때 영혼이 나타난 정도 (0~1). 봉인된 동공이 없으면 미로와 함께 나타난다.
         private float SoulAppear => _seal == null ? 1f : Mathf.Clamp01(_soulAppearT / _soulAppearSeconds);
 
@@ -204,7 +206,7 @@ namespace EyeMaze
                 return;
             }
             // 동공에 닿은 뒤 스테이지가 바뀌는 장면 동안과 모두 끝난 뒤에는 층을 고르지 않는다.
-            if (_state == State.Arrived || _state == State.Pulling || _state == State.Breaking || _state == State.Changing || _state == State.Cleared) return;
+            if (_state == State.Arrived || _state == State.Pulling || _state == State.Changing || _state == State.Cleared) return;
             if (kb.wKey.wasPressedThisFrame) SelectRing(_selectedRing - 1);
             if (kb.sKey.wasPressedThisFrame) SelectRing(_selectedRing + 1);
 
@@ -300,24 +302,14 @@ namespace EyeMaze
                 _arrivedTime += dt;
                 SetCrack(_nextStageDelay + _arrivedTime);
                 if (_arrivedTime < _pullSeconds) return;
-                if (_seal == null)
-                {
-                    BeginStageChange();
-                    return;
-                }
-                // 영혼이 빨려 든 동공이 깨져 기억 구슬이 드러난 뒤에 미로가 흩어진다.
-                _seal.Break();
-                _state = State.Breaking;
-            }
-            else if (_state == State.Breaking)
-            {
-                if (_seal.IsBreaking) return;
+                // 영혼이 빨려 든 동공이 깨지는 순간 미로도 함께 흩어진다.
+                if (_seal != null) _seal.Break();
                 BeginStageChange();
             }
             else if (_state == State.Cleared)
             {
                 _stageChange.Tick(dt);
-                AdvanceVoice(!_stageChange.IsPlaying);
+                AdvanceVoice(!_stageChange.IsPlaying && !SealBreaking);
                 AdvanceSet();
             }
             else if (_state == State.Changing)
@@ -325,7 +317,8 @@ namespace EyeMaze
                 // 새 미로는 동공이 다시 봉인되어 코어가 다 맺힌 뒤에 그 둘레부터 생긴다.
                 _stageChange.HoldForCore = _seal != null && !_seal.IsSealed;
                 _stageChange.Tick(dt);
-                AdvanceVoice(_stageChange.WaitingToAppear);
+                // 목소리는 동공이 다 깨져 구슬이 드러난 뒤에 시작한다.
+                AdvanceVoice(_stageChange.WaitingToAppear && !SealBreaking);
                 AdvanceSet();
                 // 새 미로가 맺히기 시작하면 빈 동공에도 다음 기억이 다시 봉인된다.
                 if (_voiceStage < 0 && _setStep < 0 && _seal != null && _seal.NeedsReform && (_stageChange.WaitingToAppear || !_stageChange.IsPlaying)) _seal.Reform();
@@ -609,7 +602,6 @@ namespace EyeMaze
                     position = _maze.NodePosition(_node);
                     alpha = _stageChange.Appear * SoulAppear;
                     break;
-                case State.Breaking:
                 case State.Cleared:
                     // 영혼은 동공으로 빨려 들어간 뒤 다시 나오지 않는다.
                     position = _maze.transform.position;
