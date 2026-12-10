@@ -10,6 +10,8 @@ namespace EyeMaze
     {
         None = 0,
         DialogueLog = 1 << 0,
+        /// <summary>눈 미로에서 모은 단서를 읽는 화면</summary>
+        Clues = 1 << 1,
         Situation = 1 << 2,
         Hologram = 1 << 3,
         Call = 1 << 4,

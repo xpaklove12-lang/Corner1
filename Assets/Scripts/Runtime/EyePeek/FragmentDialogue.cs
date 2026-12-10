@@ -55,7 +55,7 @@ namespace EyeMaze
 
         void LateUpdate()
         {
-            if (!IsOpen || Time.frameCount == _writtenFrame || ModalInput.Blocks(Modal.Encounter) || !_panel.IsRaised) return;
+            if (!IsOpen || Time.frameCount == _writtenFrame || ModalInput.Blocks(Modal.Encounter | Modal.Clues) || !_panel.IsRaised) return;
             if (_choices.Count > 0)
             {
                 // 선택지를 기다리는 동안의 누름은 글을 끝까지 보이는 데만 쓴다. 고르기는 대화 화면의 버튼과 숫자 키가 한다.
@@ -142,8 +142,8 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>눈 실험의 대화 화면은 늘 입력을 받는다.</summary>
-        bool IDialogueHost.AcceptInput => true;
+        /// <summary>눈 실험의 대화 화면은 모은 단서를 읽는 동안이 아니면 입력을 받는다.</summary>
+        bool IDialogueHost.AcceptInput => !ModalInput.Blocks(Modal.Clues);
 
         /// <summary>
         /// 지금 보일 장, 말하는 사람, 선택지를 대화 화면에 넘긴다. 상황 글은 쓰지 않는다.

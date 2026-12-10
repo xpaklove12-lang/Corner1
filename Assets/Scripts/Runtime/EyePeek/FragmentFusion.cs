@@ -137,6 +137,8 @@ namespace EyeMaze
         private int _step;
         // 의문 문장 글의 처음 자리
         private Vector2 _questionHome;
+        // 결론 문장을 넘겨 얻은 결론 구슬 플래그들
+        private readonly List<string> _made = new List<string>();
         // 단계 안에서 지난 시간과 장면 전체에서 지난 시간(일렁임에 쓴다), 충격파가 퍼진 시간(음수면 없음)
         private float _t;
         private float _clock;
@@ -165,6 +167,9 @@ namespace EyeMaze
         public bool IsPlaying => _phase != Phase.Idle && _phase != Phase.Done && _phase != Phase.Releasing;
         /// <summary>지금 조합 차례 번호</summary>
         public int Step => _step;
+
+        /// <summary>결론 문장을 넘겨 얻은 결론 구슬 플래그들 (얻은 순서)</summary>
+        public IReadOnlyList<string> Made => _made;
 
         // 이번 조합의 조각 수
         private int PieceCount => Mathf.Min(_steps[_step].Inputs.Count, _pieces.Length);
@@ -277,6 +282,49 @@ namespace EyeMaze
         public IReadOnlyList<string> TalkThoughtsOf(int step) => _steps[step].TalkThoughts;
 
         /// <summary>
+        /// 단서가 마지막에 합쳐지는 구슬 하나의 몇 분의 몇 조각인지 계산한다. 조합 차례들을 따라 더는 재료가 아닌 구슬까지 올라가, 그 구슬과 이 단서에 든 바닥 조각 수의 비로 정한다.
+        /// flag와 _steps의 재료와 결론을 사용하며, 조각 크기(0~1, 1이면 온전한 구슬)를 반환한다.
+        /// </summary>
+        public float PortionOf(string flag)
+        {
+            string root = flag;
+            // 데이터가 돌고 돌아도 멈추게 거슬러 오르는 횟수를 막는다.
+            for (int depth = 0; depth < 64; depth++)
+            {
+                FragmentFusionStep next = null;
+                foreach (FragmentFusionStep step in _steps)
+                    if (step.Inputs != null && IndexOf(step.Inputs, root) >= 0) next = step;
+                if (next == null) break;
+                root = next.Result;
+            }
+            return root == flag ? 1f : Mathf.Clamp01((float)LeafCount(flag, 0) / LeafCount(root, 0));
+        }
+
+        /// <summary>
+        /// 목록에서 플래그의 자리를 찾는다.
+        /// list와 flag를 사용하며, 자리 또는 (없으면) -1을 반환한다.
+        /// </summary>
+        private static int IndexOf(IReadOnlyList<string> list, string flag)
+        {
+            for (int i = 0; i < list.Count; i++) if (list[i] == flag) return i;
+            return -1;
+        }
+
+        /// <summary>
+        /// 조합으로 만드는 구슬에 든 바닥 조각 수를 센다. 조합으로 만들지 않는 조각은 1이다.
+        /// flag, depth(거슬러 내려간 횟수)와 _steps를 사용하며, 바닥 조각 수를 반환한다.
+        /// </summary>
+        private int LeafCount(string flag, int depth)
+        {
+            FragmentFusionStep made = null;
+            if (depth < 64) foreach (FragmentFusionStep step in _steps) if (step.Result == flag) made = step;
+            if (made == null || made.Inputs == null || made.Inputs.Count == 0) return 1;
+            int count = 0;
+            foreach (string input in made.Inputs) count += LeafCount(input, depth + 1);
+            return count;
+        }
+
+        /// <summary>
         /// 조각, 이름, 결론 구슬, 결론 문장, 궤적과 충격파 선을 모두 숨긴다.
         /// 입력값은 없으며, 그 UI와 선들의 보이는지, _shockT를 바꾼다.
         /// </summary>
@@ -340,7 +388,7 @@ namespace EyeMaze
             if (_t < 0f) BeginStep(pupil, unit);
             _t += dt;
             _clock += dt;
-            bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+            bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame && !ModalInput.Blocks(Modal.Clues);
 
             switch (_phase)
             {
@@ -400,7 +448,11 @@ namespace EyeMaze
                 return;
             }
             // 다 새긴 문장은 스페이스로 넘긴다.
-            if (space) SetPhase(Phase.Done);
+            if (space)
+            {
+                SetPhase(Phase.Done);
+                if (!_made.Contains(_steps[_step].Result)) _made.Add(_steps[_step].Result);
+            }
         }
 
         /// <summary>

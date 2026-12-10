@@ -121,6 +121,8 @@ namespace EyeMaze
         private float _t;
         private float _leaveT;
         private int _stage;
+        // 얻은 순서대로 모은 조각 플래그
+        private readonly List<string> _collected = new List<string>();
         // 글 칸마다 지금 맡은 줄 번호(-1이면 쉬는 칸)와 처음 색
         private int[] _labelLine;
         private Color[] _labelColors;
@@ -142,6 +144,9 @@ namespace EyeMaze
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
+
+        /// <summary>얻은 순서대로 모은 조각 플래그들. 조합에 쓴 조각도 남는다</summary>
+        public IReadOnlyList<string> Collected => _collected;
 
         /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
         public float ChorusPull { get; set; }
@@ -551,12 +556,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 스테이지의 파편 칸을 얻은 것으로 채운다. pop이면 칸이 잠깐 커졌다 돌아온다.
-        /// stage와 pop을 사용하며, 칸의 보이는지와 칸 커짐 상태를 바꾼다.
+        /// stage와 pop을 사용하며, 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
         /// </summary>
         private void Fill(int stage, bool pop)
         {
             if (stage < 0 || stage >= _slots.Length) return;
             _slots[stage].enabled = true;
+            if (!_collected.Contains(_stages[stage].Flag)) _collected.Add(_stages[stage].Flag);
             if (!pop) return;
             _popSlot = stage;
             _popT = 0f;
