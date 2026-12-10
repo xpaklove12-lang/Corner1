@@ -382,7 +382,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지마다 풀 수 있는지, 갇히는 상태가 있는지, 층마다 역할이 나뉘어 있는지 검사해 콘솔에 알린다.
+        /// 스테이지마다 풀 수 있는지, 갇히는 상태가 있는지, 층마다 역할이 나뉘어 있는지 검사해 문제가 있을 때만 콘솔에 경고한다.
         /// _stages를 사용하며, 상태는 바꾸지 않는다.
         /// </summary>
         private void ReportStages()
@@ -396,7 +396,6 @@ namespace EyeMaze
                 if (!report.Checked) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 상태가 너무 많아 검사하지 않았다", this);
                 else if (report.MinMoves < 0) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 동공까지 갈 수 없다", this);
                 else if (report.DeadStates > 0) Debug.LogWarning($"링 미로 스테이지 {i + 1}: 들어가면 동공까지 갈 수 없는 상태가 {report.DeadStates}개 있다 (전체 {report.ReachableStates}개)", this);
-                else Debug.Log($"링 미로 스테이지 {i + 1}: 최소 {report.MinMoves}수, 갇히는 상태 없음", this);
             }
         }
 
