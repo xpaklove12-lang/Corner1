@@ -211,6 +211,8 @@ namespace EyeMaze
         private bool _closeAfterSave;
         private float _writeBlend;
         private bool _fadeAfterSave;
+        // 혼자 남은 시간의 기록을 다 써 저장하면 Esc 없이 창을 닫을지
+        private bool _closeWhenRecorded;
         private float _saveDotTimer;
         private HologramProfile _calling;
 
@@ -336,11 +338,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 상대가 나가 혼자 남은 시간을 시작한다. 그 사람의 기록을 써야 할 사람으로 두고, 다 쓰면 done을 부른다.
-        /// leftGuest와 done을 사용하며, 쓰기 시작 여부와 안내 시간을 바꾼다. 기록 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
+        /// closeWhenRecorded면 기록을 다 써 저장했을 때 Esc를 기다리지 않고 창을 닫아 바로 done이 불리게 한다.
+        /// leftGuest, done, closeWhenRecorded를 사용하며, 쓰기 시작 여부, 안내 시간, _closeWhenRecorded를 바꾼다. 기록 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
         /// </summary>
-        public void BeginAloneTime(Client leftGuest, Action done)
+        public void BeginAloneTime(Client leftGuest, Action done, bool closeWhenRecorded = false)
         {
             if (!_visitors.BeginAlone(leftGuest, done, this)) return;
+            _closeWhenRecorded = closeWhenRecorded;
             _writingStarted = false;
             _hintTimer = 0f;
         }
@@ -419,7 +423,11 @@ namespace EyeMaze
             _zoom.Restore();
             ModalInput.Close(Modal.Hologram);
             Time.timeScale = _savedTimeScale;
-            if (_visitors.TryFinishRecord()) _writingStarted = false;
+            if (_visitors.TryFinishRecord())
+            {
+                _writingStarted = false;
+                _closeWhenRecorded = false;
+            }
         }
 
         /// <summary>
@@ -621,13 +629,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 저장을 마친다. 쓴 글을 저장한 것으로 적어 쓰는 칸이 저장된 칸으로 바뀌게 하고, 저장 점을 켜고 덮개 걷힘을 시작한다.
-        /// _savingProfile, _saveDotSeconds를 사용하며, 저장한 글자 수, 저장 상태, 저장 점 시간, 덮개 걷힘 상태를 바꾼다.
+        /// 저장을 마친다. 쓴 글을 저장한 것으로 적어 쓰는 칸이 저장된 칸으로 바뀌게 하고, 저장 점을 켜고 덮개 걷힘을 시작한다. 다 쓰면 닫기로 한 혼자 남은 시간의 기록을 다 썼으면 닫기를 예약한다.
+        /// _savingProfile, _saveDotSeconds, _closeWhenRecorded를 사용하며, 저장한 글자 수, 저장 상태, 저장 점 시간, 덮개 걷힘 상태, 닫기 예약을 바꾼다.
         /// </summary>
         private void FinishSave()
         {
             _saving = false;
             HologramRecords.Save(_savingProfile);
+            // 혼자 남은 시간의 기록을 다 썼으면 저장 연출 뒤 창을 닫아 기록이 끝났다고 알리게 한다.
+            if (_closeWhenRecorded && _visitors.CanWrite(_savingProfile) && HologramRecordText.Complete(_savingProfile)) _closeAfterSave = true;
             _savingProfile = null;
             _saveDotTimer = _saveDotSeconds;
             _fadeAfterSave = true;

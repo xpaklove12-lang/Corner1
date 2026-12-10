@@ -28,6 +28,9 @@ namespace EyeMaze
         // 비어 있지 않으면 다음 씬 대신 불러올 씬 이름
         private string _sceneToLoad;
 
+        /// <summary>지금 씬이 앞 씬에서 눈으로 파고들며 넘어왔는지</summary>
+        public static bool ArrivedIntoMaze => _arrivedIntoMaze;
+
         /// <summary>불러올 다음 씬이 정해져 있는지</summary>
         public bool HasNextScene => !string.IsNullOrEmpty(_nextScene);
         /// <summary>화면을 어둡게 하며 다음 씬을 불러오는 중인지</summary>

@@ -907,6 +907,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 105423774}
     m_Modifications:
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _gameOver
+      value: 
+      objectReference: {fileID: 1923100001}
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
       value: 
@@ -2397,6 +2401,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 456f6a25c66845c3bb8076315d43ce80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GateClueOrbit
+--- !u!114 &1923100001 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 641596658}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

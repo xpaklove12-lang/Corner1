@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
 using Object = UnityEngine.Object;
@@ -60,11 +61,11 @@ namespace EyeMaze
         [SerializeField] private string _nextSceneEnding;
 
         [Header("상담 실패")]
-        [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 게임오버 창을 띄운다. 비우면 실패 엔딩이 없다")]
+        [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 상담을 실패로 적은 뒤 실패 씬으로 간다. 비우면 실패 엔딩이 없다")]
         [SerializeField] private string _failEnding = "fail";
-        [Tooltip("게임오버 창에서 그대로 진행을 고르면 불러올 실패 씬 이름. 빌드 설정에 들어 있어야 한다. 비우면 화면이 어두워지며 끝난다")]
+        [Tooltip("실패 엔딩 뒤에 불러올 실패 씬 이름. 빌드 설정에 들어 있어야 한다. 비우면 실패 엔딩도 다른 엔딩처럼 돌아간다")]
         [SerializeField] private string _failScene;
-        [Tooltip("실패 엔딩 뒤에 띄우는 게임오버 창. 비우면 실패 엔딩도 다른 엔딩처럼 돌아간다")]
+        [Tooltip("실패 씬에서 상담 기록을 다 쓴 뒤 띄우는 게임오버 창. 실패한 씬에서 넘어왔을 때만 뜬다. 비우면 창 없이 넘어간다")]
         [SerializeField] private GameOverWindow _gameOver;
 
         // 엔딩 뒤 손님이 나가고 혼자 남아 상담 기록을 쓰는 설정 추가
@@ -453,7 +454,8 @@ namespace EyeMaze
         /// </summary>
         private void WaitForRecord(Client left)
         {
-            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime);
+            // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓰는 대로 모니터를 닫아 게임오버 창으로 잇는다.
+            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, _gameOver != null && CounselRetry.HasScene);
             else FinishAloneTime();
         }
 
@@ -475,6 +477,21 @@ namespace EyeMaze
         /// 다음 씬이 정해져 있는지, _nextSceneEnding, 디렉터의 지금 엔딩을 사용하며, _leavingAfterEnding과 흐름 상태, 또는 _recordEnded를 바꾼다.
         /// </summary>
         private void FinishAloneTime()
+        {
+            // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓴 뒤 게임오버 창으로 다시 할지 묻는다.
+            if (_gameOver != null && CounselRetry.HasScene)
+            {
+                ShowGameOver();
+                return;
+            }
+            ContinueAfterRecord();
+        }
+
+        /// <summary>
+        /// 기록을 다 쓴 뒤 다음으로 넘어간다. 다음 씬이 있으면 그 씬을 부르고, 없으면 화면이 어두워지며 끝난다.
+        /// 다음 씬이 정해져 있는지, _nextSceneEnding, 디렉터의 지금 엔딩을 사용하며, _leavingAfterEnding과 흐름 상태, 또는 _recordEnded를 바꾼다.
+        /// </summary>
+        private void ContinueAfterRecord()
         {
             // 화면이 어두워지는 시간 동안 엔진 소리를 잦아들게 한다.
             GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
@@ -499,9 +516,9 @@ namespace EyeMaze
         {
             ClientCase current = _director.Client.ActiveCase;
             EndingDef ending = _director.Ending.CurrentEnding;
-            if (_gameOver != null && ending != null && !string.IsNullOrEmpty(_failEnding) && ending.Id == _failEnding)
+            if (ending != null && !string.IsNullOrEmpty(_failEnding) && ending.Id == _failEnding && !string.IsNullOrEmpty(_failScene))
             {
-                ShowGameOver();
+                ProceedAfterFail();
                 return;
             }
             // 엔딩 뒤 손님이 나가면 기록을 쓴 뒤 다음 씬을 부르므로 여기서 바로 부르지 않는 조건 추가
@@ -517,43 +534,56 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 실패 엔딩 뒤 입력을 막고 게임오버 창을 띄운다.
+        /// 실패 씬에서 기록을 다 쓴 뒤 입력을 막고 게임오버 창을 띄운다.
         /// _gameOver를 사용하며, 흐름 상태와 디렉터 입력을 바꾼다.
         /// </summary>
         private void ShowGameOver()
         {
             _state = State.GameOver;
-            _director.SetInputEnabled(false);
-            _gameOver.Open(RetryCounsel, ProceedAfterFail);
+            if (_director != null) _director.SetInputEnabled(false);
+            _gameOver.Open(RetryCounsel, ProceedAfterGameOver);
         }
 
         /// <summary>
-        /// 이 씬에 들어올 때의 플래그와 상담 기록으로 되돌리고, 이 씬을 처음부터 다시 부른다.
-        /// _entryFlags, _entryRecords, _fade를 사용하며, 플래그, 상담 기록, 흐름 상태, 씬 전환 상태를 바꾼다.
+        /// 게임오버 창에서 그대로 진행을 고르면 실패한 씬의 기억을 지우고 기록 뒤처럼 다음으로 넘어간다.
+        /// 입력값은 없으며, 실패한 씬의 기억과 흐름 상태를 바꾼다.
+        /// </summary>
+        private void ProceedAfterGameOver()
+        {
+            CounselRetry.Forget();
+            _state = State.Field;
+            ContinueAfterRecord();
+        }
+
+        /// <summary>
+        /// 실패가 난 씬에 들어올 때의 플래그와 상담 기록으로 되돌리고, 그 씬을 처음부터 다시 부른다.
+        /// CounselRetry가 기억한 씬과 상태, _fade를 사용하며, 플래그, 상담 기록, 흐름 상태, 씬 전환 상태를 바꾼다.
         /// </summary>
         private void RetryCounsel()
         {
-            Flags.Restore(_entryFlags);
-            HologramRecords.Restore(_entryRecords);
+            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            string scene = CounselRetry.Restore(out bool enterMaze);
             _state = State.SceneOut;
-            _transition.BeginReload(_fade);
+            _transition.BeginLoad(scene, _fade, enterMaze);
         }
 
         /// <summary>
-        /// 이번 상담을 실패로 기록하고 실패 씬을 부른다. 실패 씬이 없으면 화면이 어두워지며 끝난다.
-        /// 지금 상대의 기록 정보와 마친 상담 수, _failScene, _fade를 사용하며, 상담 기록의 실패 칸, 흐름 상태, 씬 전환 상태를 바꾼다.
+        /// 실패 엔딩 뒤 이번 상담을 실패로 기록하고, 이 씬과 들어올 때의 상태를 기억한 뒤 실패 씬을 부른다. 실패 씬이 없으면 화면이 어두워지며 끝난다.
+        /// 지금 상대의 기록 정보와 마친 상담 수, _entryFlags, _entryRecords, _failScene, _fade를 사용하며, 상담 기록의 실패 칸, 기억한 실패 씬, 흐름 상태, 씬 전환 상태를 바꾼다.
         /// </summary>
         private void ProceedAfterFail()
         {
             HologramProfile profile = _hologram != null ? _hologram.ProfileOf(_currentNpc) : null;
             // 실패 씬에서 손님이 나가면 이번 상담 칸이 열리므로 그 칸을 실패로 적는다.
             HologramRecords.MarkFailed(profile, HologramRecords.Consulted(profile));
+            _director.SetInputEnabled(false);
             if (string.IsNullOrEmpty(_failScene))
             {
                 _recordEnded = true;
                 _state = State.Field;
                 return;
             }
+            CounselRetry.Remember(SceneManager.GetActiveScene().name, SceneTransition.ArrivedIntoMaze, _entryFlags, _entryRecords);
             _state = State.SceneOut;
             _transition.BeginLoad(_failScene, _fade, false);
         }
