@@ -6,7 +6,7 @@ namespace EyeMaze
     public readonly struct OrbCard
     {
         /// <summary>구슬 감정(색)의 종류 수. OrbEmotion의 값 수와 같다</summary>
-        public const int EMOTION_COUNT = 4;
+        public const int EMOTION_COUNT = 8;
 
         /// <summary>구슬의 감정</summary>
         public OrbEmotion Emotion { get; }

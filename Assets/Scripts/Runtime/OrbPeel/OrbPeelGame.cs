@@ -47,7 +47,7 @@ namespace EyeMaze
         [Tooltip("겹을 깰 때마다 보상으로 선택이 늘어나는 수")]
         [SerializeField, Min(1)] private int _selectUpgrade = 1;
         [Tooltip("한 겹에서 손의 구슬을 새로 뽑을 수 있는 횟수(리롤). 시도는 쓰지 않는다")]
-        [SerializeField, Min(0)] private int _rerollsPerLayer = 1;
+        [SerializeField, Min(0)] private int _rerollsPerLayer = 2;
         [Tooltip("한 판의 라이프 수. 시도를 다 쓰고도 목표에 모자랄 때마다 하나씩 잃고, 모두 잃으면 게임 오버다")]
         [SerializeField, Min(1)] private int _maxLives = 3;
         [Tooltip("라이프를 잃을 때 그 겹에서 더 주는 시도 수")]
@@ -157,7 +157,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 진행 중인 연출을 멈추고 점수와 핸드, 선택을 처음으로 되돌려 첫 겹부터 다시 시작한다.
+        /// 진행 중인 연출을 멈추고 점수와 핸드, 선택을 처음으로 되돌린 뒤 시작 유물을 고르고 첫 겹부터 다시 시작한다.
         /// 입력값은 없으며, 겹, 점수, 구슬, 가진 보물, 화면을 처음 상태로 바꾼다.
         /// </summary>
         private void Restart()
@@ -175,10 +175,23 @@ namespace EyeMaze
             _round = 0;
             _lives = _maxLives;
             _view.ShowLives(_lives, _maxLives);
-            _phase = Phase.Playing;
             _view.ShowLayer(Ring, _layer + 1, _layerCount, _round + 1, _roundCount);
             _view.ShowMessage("");
+            StartCoroutine(BeginRun());
+        }
+
+        /// <summary>
+        /// 첫 겹 전에 시작 유물을 고르게 한 뒤 첫 겹을 시작한다.
+        /// 유물 후보와 진행 단계를 사용하며, 가진 유물, 진행 단계, 첫 겹의 목표와 손을 바꾼다.
+        /// </summary>
+        private IEnumerator BeginRun()
+        {
+            _phase = Phase.Busy;
+            _view.SetInputEnabled(false);
+            yield return AskTreasure(Strings.Get("peel.treasure_start_title"));
+            _phase = Phase.Playing;
             StartStage();
+            _view.SetInputEnabled(true);
         }
 
         /// <summary>
@@ -402,7 +415,7 @@ namespace EyeMaze
                     _view.ShowMessage(Strings.Get("peel.done", ("total", _clearedScore)));
                     yield break;
                 }
-                yield return AskTreasure();
+                yield return AskTreasure(Strings.Get("peel.treasure_title", ("round", _round + 1)));
                 _round++;
                 _layer = 0;
                 _view.RestoreRings();
@@ -438,16 +451,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 한 라운드를 마친 뒤 유물 후보 중 하나를 고를 때까지 기다리고, 고른 유물을 가진다. 내놓을 유물이 하나도 없으면 바로 넘어간다.
-        /// 유물 후보, 가진 유물, 내놓을 수를 사용하며, 가진 유물과 확률 패널을 바꾼다.
+        /// 유물 창을 열어 유물 후보 중 하나를 고를 때까지 기다리고, 고른 유물을 가진다. 내놓을 유물이 하나도 없으면 바로 넘어간다.
+        /// title(유물 창 제목), 유물 후보, 가진 유물, 내놓을 수를 사용하며, 가진 유물과 확률 패널을 바꾼다.
         /// </summary>
-        private IEnumerator AskTreasure()
+        private IEnumerator AskTreasure(string title)
         {
             PickOffers();
             if (_offers.Count == 0) yield break;
 
             _reward = Reward.None;
-            _view.ShowTreasureChoice(_round + 1, _offers);
+            _view.ShowTreasureChoice(title, _offers);
             while (_reward == Reward.None) yield return null;
             _view.HideTreasureChoice();
             AddTreasure(_offers[_offerPicked]);

@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d908bc5dbdb57084aa02a34343dcc30c, type: 3}
-  m_Name: Treasure_Greed
+  m_Name: Treasure_Fear
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.OrbTreasure
-  _nameKey: peel.treasure.greed.name
-  _descriptionKey: peel.treasure.greed.desc
+  _nameKey: peel.treasure.fear.name
+  _descriptionKey: peel.treasure.fear.desc
   _effects:
   - _target: 0
-    _emotion: 1
+    _emotion: 2
     _number: 0
     _operation: 0
     _amount: 2
