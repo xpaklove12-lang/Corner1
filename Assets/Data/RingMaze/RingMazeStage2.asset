@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85c8d88a3e264718a294dc1968ef93ee, type: 3}
+  m_Name: RingMazeStage2
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazeStage
+  _layout:
+    _sectors: 8
+    _rings:
+    - _gaps: 020000000400000005000000
+      _walls: 06000000
+      _startTurn: 6
+    - _gaps: 06000000
+      _walls: 0100000002000000030000000600000007000000
+      _startTurn: 1
+    - _gaps: 040000000500000006000000
+      _walls: 00000000020000000300000004000000050000000600000007000000
+      _startTurn: 3
+    - _gaps: 0000000002000000
+      _walls: 05000000
+      _startTurn: 7
+    _nodes:
+    - _kind: 0
+      _ring: 0
+      _sector: 1
+      _direction: 2
+    - _kind: 0
+      _ring: 3
+      _sector: 5
+      _direction: 0
+    - _kind: 0
+      _ring: 0
+      _sector: 2
+      _direction: 2
+    - _kind: 0
+      _ring: 0
+      _sector: 5
+      _direction: 2
+    - _kind: 0
+      _ring: 0
+      _sector: 3
+      _direction: 2
+    - _kind: 1
+      _ring: 1
+      _sector: 4
+      _direction: 0
+    - _kind: 0
+      _ring: 3
+      _sector: 1
+      _direction: 1
+    - _kind: 1
+      _ring: 1
+      _sector: 3
+      _direction: 1
+    _warps:
+    - _ringA: 0
+      _sectorA: 6
+      _ringB: 3
+      _sectorB: 6
+    _startNode: 0

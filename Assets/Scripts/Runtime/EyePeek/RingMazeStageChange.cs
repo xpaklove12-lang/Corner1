@@ -6,7 +6,8 @@ namespace EyeMaze
 {
     /// <summary>
     /// 링 미로의 스테이지가 바뀌는 장면을 맡는다. 동공에서 파동이 바깥으로 퍼지며 옛 미로 선을 먼지로 흩뜨리고,
-    /// 파동이 끝나면 새 스테이지 미로가 굵고 옅은 선에서 가늘고 짙은 선으로 초점이 맞듯 나타난다. 마지막 스테이지 뒤에는 새 미로 없이 옛 미로만 흩어진다.
+    /// 파동이 끝나면 새 스테이지 미로가 마음을 감싸듯 동공 경계(박동)부터 안쪽 층, 바깥 층, 바깥 테두리 순으로 굵고 옅은 선에서 가늘고 짙은 선으로 맺히고, 다 닫힌 뒤 영혼이 나타날 차례가 된다.
+    /// 마지막 스테이지 뒤에는 새 미로 없이 옛 미로만 흩어진다.
     /// 장면은 플레이어가 Begin, Tick, Stop으로 진행한다.
     /// </summary>
     public class RingMazeStageChange : MonoBehaviour
@@ -53,10 +54,26 @@ namespace EyeMaze
         [Header("새 미로")]
         [Tooltip("파동이 바깥 테두리에 닿은 뒤 새 미로가 나타나기 시작하기까지의 시간(초). 옛 선이 사라지는 시간보다 짧으면 그 시간을 쓴다")]
         [SerializeField, Min(0f)] private float _appearDelaySeconds = 0.15f;
-        [Tooltip("새 미로가 다 나타나는 데 걸리는 시간(초)")]
+        [Tooltip("층 하나(그 층의 안쪽 경계, 벽, 노드, 워프홀)가 다 맺히는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _appearSeconds = 0.9f;
-        [Tooltip("새 미로가 보이기 시작할 때의 선 굵기 배율. 나타나며 1로 가늘어진다")]
+        [Tooltip("층이 보이기 시작할 때의 선 굵기 배율. 맺히며 1로 가늘어진다")]
         [SerializeField, Min(1f)] private float _appearWidthScale = 3f;
+        [Tooltip("한 층이 맺히기 시작한 뒤 바로 바깥 층이 맺히기 시작하기까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _layerInterval = 0.22f;
+
+        [Header("동공 경계 박동")]
+        [Tooltip("동공을 감싸는 경계가 나타나며 뛰는 시간(초). 이 시간이 지나야 첫 층이 맺히기 시작한다")]
+        [SerializeField, Min(0.05f)] private float _coreBeatSeconds = 0.7f;
+        [Tooltip("동공 경계가 뛰는 횟수")]
+        [SerializeField, Min(1)] private int _coreBeats = 2;
+        [Tooltip("동공 경계가 뛸 때 가장 굵어지는 선 굵기 배율")]
+        [SerializeField, Min(1f)] private float _coreBeatWidthScale = 2.5f;
+        [Tooltip("동공 경계가 다 진해지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _coreFadeSeconds = 0.2f;
+
+        [Header("영혼")]
+        [Tooltip("바깥 테두리까지 다 맺힌 뒤 영혼이 다 나타나는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _soulSeconds = 0.4f;
 
         [Header("그리기")]
         [Tooltip("파동과 먼지의 Sorting Order. 미로 선 위, 플레이어 궤적 아래에 둔다")]
@@ -76,12 +93,21 @@ namespace EyeMaze
 
         /// <summary>스테이지가 바뀌는 장면이 재생 중인지</summary>
         public bool IsPlaying => _t >= 0f;
-        /// <summary>새 미로가 나타난 정도(0~1). 장면 밖에서는 1이다.</summary>
+        /// <summary>새 미로가 다 맺힌 뒤 영혼이 나타난 정도(0~1). 장면 밖에서는 1이다.</summary>
         public float Appear { get; private set; } = 1f;
+        /// <summary>참이면 옛 미로가 다 흩어진 뒤 새 미로가 나타나기 직전에서 멈춰 기다린다. 거짓이 되면 이어서 나타난다.</summary>
+        public bool HoldBeforeAppear { get; set; }
+        /// <summary>참이면 HoldBeforeAppear처럼 새 미로가 나타나기 직전에서 기다린다. 동공 안의 코어가 다 맺히기를 기다릴 때 쓴다.</summary>
+        public bool HoldForCore { get; set; }
+        /// <summary>새 미로가 나타나기 직전 자리에 닿았는지. 새 미로를 나타내지 않는 장면에서는 늘 거짓이다.</summary>
+        public bool WaitingToAppear => IsPlaying && _showNext && _t >= AppearStartSeconds;
 
         // 옛 선이 다 사라진 뒤 새 미로가 나오기까지의 대기와 장면 전체 시간
         private float AppearWaitSeconds => Mathf.Max(_appearDelaySeconds, _dustLineFadeSeconds);
-        private float TotalSeconds => _showNext ? _rippleSeconds + AppearWaitSeconds + _appearSeconds : _rippleSeconds + _dustLineFadeSeconds;
+        private float AppearStartSeconds => _rippleSeconds + AppearWaitSeconds;
+        // 마지막 단계(바깥 테두리)까지 다 맺히는 시각
+        private float BuiltSeconds => StepStartSeconds(_maze.AppearSteps - 1) + _appearSeconds;
+        private float TotalSeconds => _showNext ? BuiltSeconds + _soulSeconds : _rippleSeconds + _dustLineFadeSeconds;
 
         /// <summary>
         /// 장면을 시작한다. 미로의 지금 그림을 떼어 옛 미로로 삼고, 파동과 먼지를 준비한 뒤 맵 바뀌는 소리를 낸다.
@@ -101,13 +127,31 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 옛 미로 없이 새 미로가 나타나는 장면만 시작한다. 씬을 시작할 때처럼 지금 미로를 숨긴 채 파동이 동공에서 퍼진 뒤 스테이지가 바뀔 때와 같이 나타난다. 맵 바뀌는 소리를 낸다.
+        /// 부른 뒤 Tick을 부르면 미로가 숨은 채로 시작한다. _maze의 모양 설정을 사용하며, _showNext, _ghosts, _ripple, _dust, Appear, _t를 바꾼다.
+        /// </summary>
+        public void BeginAppear()
+        {
+            if (IsPlaying) Stop();
+            _showNext = true;
+            _ghosts.Clear();
+            _ripple = MakeRipple();
+            _dust = MakeDust();
+            Appear = 0f;
+            _t = 0f;
+            GameSound.Play(SoundCue.MazeRipple);
+        }
+
+        /// <summary>
         /// 장면을 한 프레임 진행한다. 파동이 퍼지며 닿은 옛 선을 먼지로 흩뜨리고, 파동이 끝나면 새 미로를 나타낸다. 장면 시간이 다 지나면 끝낸다.
+        /// HoldBeforeAppear가 참이면 새 미로가 나타나기 직전에서 시간을 멈춘다. 이미 날린 먼지는 멈추지 않고 흩어진다.
         /// dt와 파동, 먼지, 나타남 시간 설정을 사용하며, 파동 선, 옛 선의 색과 보이는지, 먼지, Appear, 미로의 나타남, _t를 바꾼다.
         /// </summary>
         public void Tick(float dt)
         {
             if (!IsPlaying) return;
             _t += dt;
+            if ((HoldBeforeAppear || HoldForCore) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
 
             float q = Mathf.Clamp01(_t / _rippleSeconds);
             float radius = RippleRadius(q);
@@ -138,11 +182,38 @@ namespace EyeMaze
 
             if (_showNext)
             {
-                float a = Mathf.Clamp01((_t - _rippleSeconds - AppearWaitSeconds) / _appearSeconds);
-                Appear = Mathf.SmoothStep(0f, 1f, a);
-                _maze.SetAppear(Appear, _appearWidthScale);
+                PlaceAppear();
+                Appear = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_t - BuiltSeconds) / _soulSeconds));
             }
             if (_t >= TotalSeconds) End(true);
+        }
+
+        /// <summary>
+        /// 새 미로를 단계마다 맺히게 한다. 동공 경계는 진해지며 _coreBeats번 굵어졌다 돌아오고, 층과 바깥 테두리는 시작 시각부터 굵고 옅은 선에서 가늘고 짙은 선이 된다.
+        /// _t, 단계 시작 시각, 동공 경계 박동과 층 설정을 사용하며, 미로 선의 굵기와 색을 바꾼다.
+        /// </summary>
+        private void PlaceAppear()
+        {
+            float core = _t - AppearStartSeconds;
+            float coreAlpha = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(core / _coreFadeSeconds));
+            // 박동마다 0에서 올라갔다 0으로 돌아오므로 박동이 끝나면 원래 굵기다.
+            float beat = core < _coreBeatSeconds ? Mathf.Pow(Mathf.Sin(Mathf.PI * Mathf.Max(0f, core) / _coreBeatSeconds * _coreBeats), 2f) : 0f;
+            _maze.SetAppear(0, coreAlpha, Mathf.Lerp(1f, _coreBeatWidthScale, beat));
+            for (int step = 1; step < _maze.AppearSteps; step++)
+            {
+                float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_t - StepStartSeconds(step)) / _appearSeconds));
+                _maze.SetAppear(step, a, Mathf.Lerp(_appearWidthScale, 1f, a));
+            }
+        }
+
+        /// <summary>
+        /// 새 미로의 한 단계가 맺히기 시작하는 장면 시각을 계산한다. 동공 경계는 나타나기 시작할 때, 층은 경계가 다 뛴 뒤부터 층 간격마다 시작한다.
+        /// step, AppearStartSeconds, _coreBeatSeconds, _layerInterval을 사용하며, 장면 시작부터의 초를 반환한다.
+        /// </summary>
+        private float StepStartSeconds(int step)
+        {
+            if (step <= 0) return AppearStartSeconds;
+            return AppearStartSeconds + _coreBeatSeconds + (step - 1) * _layerInterval;
         }
 
         /// <summary>
@@ -316,7 +387,7 @@ namespace EyeMaze
             _leftDust = keepDust ? _dust : null;
             _dust = null;
             Appear = 1f;
-            _maze.SetAppear(1f, _appearWidthScale);
+            _maze.EndAppear();
             _t = -1f;
         }
     }

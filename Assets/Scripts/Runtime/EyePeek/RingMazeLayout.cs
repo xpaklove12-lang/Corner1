@@ -11,7 +11,7 @@ namespace EyeMaze
     public enum RingNodeKind { Rotating, Fixed }
 
     /// <summary>
-    /// 링 미로 한 스테이지의 배치. 층(0이 가장 바깥), 층마다 뚫린 칸과 벽, 노드, 워프홀 쌍, 시작 노드를 담는다.
+    /// 링 미로 한 스테이지의 배치. 층(0이 가장 바깥), 층마다 뚫린 칸과 벽, 노드, 워프홀 쌍, 시작 노드를 담는다. 노드는 32개까지 둔다.
     /// 칸 번호는 맨 위에서 시작해 시계 방향으로 센다. 뚫린 칸, 벽, 워프홀은 층 기준이다.
     /// </summary>
     [Serializable]
@@ -87,7 +87,7 @@ namespace EyeMaze
         public bool HasWall(int sector) => Array.IndexOf(_walls, sector) >= 0;
     }
 
-    /// <summary>노드 하나. 종류, 놓인 층과 칸, 날아가는 방향을 담는다.</summary>
+    /// <summary>노드 하나. 종류, 놓인 층과 칸, 날아가는 방향, 한 번 떠나면 사라지는지를 담는다.</summary>
     [Serializable]
     public class RingNode
     {
@@ -99,8 +99,11 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _sector;
         [Tooltip("스페이스를 누르면 날아가는 방향")]
         [SerializeField] private RingFlyDirection _direction;
+        [Tooltip("켜면 이 노드에서 한 번 날아가 다른 노드나 동공에 닿으면 노드가 사라진다. 사라진 자리는 빈 칸처럼 지나간다. 벽에 막혀 돌아오면 남는다")]
+        [SerializeField] private bool _oneShot;
 
         public RingNodeKind Kind => _kind;
+        public bool OneShot => _oneShot;
         public int Ring => _ring;
         public int Sector => _sector;
         public RingFlyDirection Direction => _direction;
