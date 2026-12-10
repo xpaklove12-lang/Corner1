@@ -35,7 +35,7 @@ namespace EyeMaze
         [SerializeField] private OrbView[] _handSlots = new OrbView[0];
         [Tooltip("선택한 구슬 칸. 자리는 지금 겹의 원 안에서 중력으로 쌓이도록 코드가 옮긴다. 선택이 늘어날 수 있는 만큼 둔다")]
         [SerializeField] private OrbView[] _boardSlots = new OrbView[0];
-        [Tooltip("감정 순서(기쁨, 신뢰, 두려움, 놀람, 슬픔, 혐오, 분노, 기대)대로 구슬 색")]
+        [Tooltip("감정 순서(오만, 탐욕, 질투, 분노)대로 구슬 색")]
         [SerializeField] private Color[] _emotionColors = new Color[0];
 
         [Header("겹")]
@@ -676,12 +676,12 @@ namespace EyeMaze
         public void HideReward() => _rewardPanel.SetActive(false);
 
         /// <summary>
-        /// 유물 창을 연다(시작할 때, 라운드를 마친 뒤). 내놓을 유물이 모자란 칸은 숨긴다.
-        /// title(창 제목)과 offers(내놓을 유물)를 사용하며, 유물 창의 제목, 글, 버튼을 바꾸고 켠다.
+        /// 한 라운드를 마친 뒤의 유물 창을 연다. 내놓을 유물이 모자란 칸은 숨긴다.
+        /// round(마친 라운드 번호, 1부터)와 offers(내놓을 유물)를 사용하며, 유물 창의 제목, 글, 버튼을 바꾸고 켠다.
         /// </summary>
-        public void ShowTreasureChoice(string title, IReadOnlyList<OrbTreasure> offers)
+        public void ShowTreasureChoice(int round, IReadOnlyList<OrbTreasure> offers)
         {
-            _treasureTitle.text = title;
+            _treasureTitle.text = Strings.Get("peel.treasure_title", ("round", round));
             for (int i = 0; i < _treasureButtons.Length; i++)
             {
                 bool has = i < offers.Count;

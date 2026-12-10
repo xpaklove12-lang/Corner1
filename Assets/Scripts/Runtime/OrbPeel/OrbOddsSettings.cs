@@ -38,8 +38,8 @@ namespace EyeMaze
         private const int DEFAULT_FIRST_NUMBER = 1;
         private const int DEFAULT_LAST_NUMBER = 9;
 
-        [Tooltip("기쁨, 신뢰, 두려움, 놀람, 슬픔, 혐오, 분노, 기대 순서의 가중치. 0이면 그 감정 구슬은 나오지 않는다")]
-        [SerializeField, Min(0f)] private float[] _emotionWeights = { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f };
+        [Tooltip("오만, 탐욕, 질투, 분노 순서의 가중치. 0이면 그 감정 구슬은 나오지 않는다")]
+        [SerializeField, Min(0f)] private float[] _emotionWeights = { 1f, 1f, 1f, 1f };
         [Tooltip("숫자별 가중치. 여기 적지 않은 숫자는 1이다")]
         [SerializeField] private NumberWeight[] _numberWeights = CreateDefaultNumberWeights();
 

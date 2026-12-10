@@ -9,7 +9,7 @@ namespace EyeMaze
     /// <summary>
     /// 선택한 구슬들의 점수를 시너지까지 붙여 계산한다. 시너지는 네 가지다.
     /// 같은 색 구슬이 둘 이상이면 그 색 구슬 점수의 합에 개수에 따른 배수를 곱하고, 같은 숫자 구슬이 둘 이상이면 정해진 수를 더한다.
-    /// 여기까지를 소계로 두고, 같은 숫자가 서로 다른 감정으로 있으면 감정 수에 따른 배수를, 1씩 이어지는 숫자가 여럿이면 숫자 수에 따른 배수를, 감정 바퀴에서 이웃한 두 감정이 함께 있으면(복합 감정) 그 수에 따른 배수를 소계에 곱한다.
+    /// 여기까지를 소계로 두고, 1씩 이어지는 숫자가 여럿이면 숫자 수에 따른 배수를, 서로 다른 색이 모두 모이면 정해진 배수를 소계에 곱한다.
     /// 점수가 어떻게 만들어졌는지는 한 줄씩 적은 계산 글과, 연출에 쓰는 단계 목록(Step)으로 알려 준다.
     /// </summary>
     [Serializable]
@@ -52,6 +52,8 @@ namespace EyeMaze
         // 시너지표의 이어진 숫자 예(4 + 5 + 6)의 숫자 수와 합
         private const int RUN_EXAMPLE_COUNT = 3;
         private const int RUN_EXAMPLE_SUM = 15;
+        // 시너지표의 다양한 색 예의 소계
+        private const int DIVERSITY_EXAMPLE_SUM = 30;
         // 시너지 글에서 구슬 이름을 잇는 글자
         private const string JOINER = "·";
         // 계산 글에서 구슬 숫자를 잇는 글자
@@ -64,13 +66,11 @@ namespace EyeMaze
         [Tooltip("같은 색(감정) 구슬이 둘 이상이면 그 색 구슬 숫자의 합에 배수를 곱한다")]
         [SerializeField] private bool _multiplySameEmotion = true;
         [Tooltip("같은 색 구슬이 하나 늘 때마다 늘어나는 배수. 배수는 1 + (개수 - 1) x 이 값이다. 1이면 개수만큼 곱해진다")]
-        [SerializeField, Range(0f, 2f)] private float _colorStep = 0.75f;
+        [SerializeField, Range(0f, 2f)] private float _colorStep = 0.5f;
 
         [Header("같은 숫자")]
         [Tooltip("같은 숫자 구슬이 둘 이상이면 숫자 종류마다 한 번 더하는 점수 (0이면 쓰지 않음)")]
         [SerializeField, Min(0)] private int _sameNumberBonus = 10;
-        [Tooltip("같은 숫자가 서로 다른 감정으로 모이면 최종 점수 배수에 숫자마다 (서로 다른 감정 수 - 1) x 이 값을 더한다 (0이면 쓰지 않음)")]
-        [SerializeField, Min(0f)] private float _sameNumberColorStep = 0.25f;
 
         [Header("이어진 숫자")]
         [Tooltip("1씩 이어지는 서로 다른 숫자가 이만큼 이상인 덩어리만 이어진 숫자로 센다 (2 미만이면 쓰지 않음)")]
@@ -78,9 +78,11 @@ namespace EyeMaze
         [Tooltip("이어진 숫자 하나마다 최종 점수 배수가 커지는 폭. 배수는 1 + (이어진 숫자 개수 x 이 값)이다 (0이면 쓰지 않음)")]
         [SerializeField, Min(0f)] private float _runStep = 0.15f;
 
-        [Header("복합 감정")]
-        [Tooltip("감정 바퀴에서 이웃한 두 감정이 함께 있어 생긴 복합 감정 하나마다 최종 점수 배수가 커지는 폭. 배수는 1 + (복합 감정 수 x 이 값)이다 (0이면 쓰지 않음)")]
-        [SerializeField, Min(0f)] private float _dyadStep = 0.2f;
+        [Header("다양한 색")]
+        [Tooltip("눈 속에 서로 다른 색이 이만큼 이상이면 최종 점수에 배수를 곱한다 (0이면 쓰지 않음)")]
+        [SerializeField, Range(0, EMOTION_COUNT)] private int _diversityColors = 4;
+        [Tooltip("다양한 색 시너지로 최종 점수에 곱하는 수 (1 이하면 쓰지 않음)")]
+        [SerializeField, Min(1f)] private float _diversityMultiplier = 1.5f;
 
         /// <summary>
         /// 선택한 구슬의 점수를 시너지까지 붙여 계산한다. log를 넘기면 어떤 구슬들로 난 시너지인지 적은 글을, steps를 넘기면 연출 단계(구슬마다 더하기, 보너스, 배수)를 채운다.
@@ -104,10 +106,12 @@ namespace EyeMaze
 
             // 감정마다 한 줄: 같은 색이 둘 이상이면 곱하고, 하나뿐이면 그대로 더한다.
             int total = 0;
+            int colorKinds = 0;
             var colorMultipliers = new float[EMOTION_COUNT];
             for (int i = 0; i < EMOTION_COUNT; i++)
             {
                 if (emotionValues[i] == null) continue;
+                colorKinds++;
                 int count = emotionValues[i].Count;
                 bool same = _multiplySameEmotion && count > 1;
                 float multiplier = same ? ColorMultiplier(count) : 1f;
@@ -154,27 +158,6 @@ namespace EyeMaze
             float finalMultiplier = 1f;
             int lineCount = log?.Count ?? 0;
 
-            // 같은 숫자 다른 색: 숫자마다 서로 다른 감정 수에 따라 배수가 커진다.
-            if (_sameNumberColorStep > 0f)
-            {
-                float added = 0f;
-                var parts = log != null ? new List<string>() : null;
-                foreach (KeyValuePair<int, List<OrbEmotion>> pair in valueEmotions)
-                {
-                    int kinds = DistinctCount(pair.Value);
-                    if (kinds < 2) continue;
-                    added += (kinds - 1) * _sameNumberColorStep;
-                    parts?.Add(Strings.Get("peel.syn_same_number_part", ("value", pair.Key), ("count", kinds)));
-                }
-                if (added > 0f)
-                {
-                    float numberMultiplier = 1f + added;
-                    finalMultiplier *= numberMultiplier;
-                    steps?.Add(new Step(StepKind.Multiply, -1, "×" + FormatMultiplier(numberMultiplier), Mathf.FloorToInt(subtotal * finalMultiplier + 0.5f)));
-                    log?.Add(Strings.Get("peel.syn_same_number_colors", ("parts", string.Join(", ", parts)), ("multiplier", FormatMultiplier(numberMultiplier))));
-                }
-            }
-
             // 이어진 숫자: 덩어리에 든 숫자 하나마다 배수가 커진다.
             if (RunEnabled)
             {
@@ -196,25 +179,12 @@ namespace EyeMaze
                 }
             }
 
-            // 복합 감정: 감정 바퀴에서 이웃한 두 감정이 모두 있으면 복합 감정 하나다.
-            if (_dyadStep > 0f)
+            // 다양한 색: 눈 속 전체에 한 번
+            if (DiversityEnabled && colorKinds >= _diversityColors)
             {
-                int dyadCount = 0;
-                var dyadNames = log != null ? new List<string>() : null;
-                for (int i = 0; i < EMOTION_COUNT; i++)
-                {
-                    int next = (i + 1) % EMOTION_COUNT;
-                    if (emotionValues[i] == null || emotionValues[next] == null) continue;
-                    dyadCount++;
-                    dyadNames?.Add(DyadName((OrbEmotion)i));
-                }
-                if (dyadCount > 0)
-                {
-                    float dyadMultiplier = DyadMultiplier(dyadCount);
-                    finalMultiplier *= dyadMultiplier;
-                    steps?.Add(new Step(StepKind.Multiply, -1, "×" + FormatMultiplier(dyadMultiplier), Mathf.FloorToInt(subtotal * finalMultiplier + 0.5f)));
-                    log?.Add(Strings.Get("peel.syn_dyad", ("names", string.Join(", ", dyadNames)), ("count", dyadCount), ("multiplier", FormatMultiplier(dyadMultiplier))));
-                }
+                finalMultiplier *= _diversityMultiplier;
+                steps?.Add(new Step(StepKind.Multiply, -1, "×" + FormatMultiplier(_diversityMultiplier), Mathf.FloorToInt(subtotal * finalMultiplier + 0.5f)));
+                log?.Add(Strings.Get("peel.syn_diversity", ("count", colorKinds), ("multiplier", FormatMultiplier(_diversityMultiplier))));
             }
 
             // 배수가 있으면 배수 줄 앞에 소계 줄을 넣는다.
@@ -236,8 +206,6 @@ namespace EyeMaze
                     ("two", FormatMultiplier(ColorMultiplier(2))), ("three", FormatMultiplier(ColorMultiplier(3))),
                     ("result", Mathf.FloorToInt(COLOR_EXAMPLE_SUM * ColorMultiplier(2) + 0.5f))));
             }
-            if (_sameNumberColorStep > 0f)
-                lines.Add(Strings.Get("peel.table_same_colors", ("step", FormatMultiplier(_sameNumberColorStep)), ("three", FormatMultiplier(1f + 2f * _sameNumberColorStep))));
             if (_sameNumberBonus > 0)
                 lines.Add(Strings.Get("peel.table_same", ("bonus", _sameNumberBonus), ("total", SAME_NUMBER_EXAMPLE_SUM + _sameNumberBonus)));
             if (RunEnabled)
@@ -247,8 +215,11 @@ namespace EyeMaze
                 lines.Add(Strings.Get("peel.table_run", ("length", _runLength), ("step", FormatMultiplier(_runStep)),
                     ("multiplier", FormatMultiplier(example)), ("result", Mathf.FloorToInt(RUN_EXAMPLE_SUM * example + 0.5f))));
             }
-            if (_dyadStep > 0f)
-                lines.Add(Strings.Get("peel.table_dyad", ("step", FormatMultiplier(_dyadStep)), ("two", FormatMultiplier(DyadMultiplier(2)))));
+            if (DiversityEnabled)
+            {
+                lines.Add(Strings.Get("peel.table_diversity", ("count", _diversityColors), ("multiplier", FormatMultiplier(_diversityMultiplier)),
+                    ("result", Mathf.FloorToInt(DIVERSITY_EXAMPLE_SUM * _diversityMultiplier + 0.5f))));
+            }
         }
 
         /// <summary>
@@ -266,36 +237,9 @@ namespace EyeMaze
             return multiplier.ToString("0.##", CultureInfo.InvariantCulture);
         }
 
-        // 이어진 숫자 시너지가 켜져 있는지
+        // 이어진 숫자 시너지와 다양한 색 시너지가 켜져 있는지
         private bool RunEnabled => _runStep > 0f && _runLength >= 2;
-
-        /// <summary>
-        /// 감정 목록에서 서로 다른 감정이 몇 가지인지 센다.
-        /// emotions를 사용하며, 서로 다른 감정 수를 반환한다.
-        /// </summary>
-        private static int DistinctCount(List<OrbEmotion> emotions)
-        {
-            int mask = 0;
-            foreach (OrbEmotion emotion in emotions) mask |= 1 << (int)emotion;
-            int count = 0;
-            for (; mask != 0; mask &= mask - 1) count++;
-            return count;
-        }
-
-        /// <summary>
-        /// 복합 감정이 count개일 때 최종 점수에 곱하는 수를 계산한다.
-        /// count와 복합 감정 폭 설정을 사용하며, 1 + count x 폭을 반환한다.
-        /// </summary>
-        public float DyadMultiplier(int count) => 1f + count * _dyadStep;
-
-        /// <summary>
-        /// 감정 바퀴에서 first와 그다음 감정이 만드는 복합 감정의 화면 이름을 가져온다(예: 기쁨과 신뢰 → 사랑).
-        /// first를 사용하며, 현재 언어의 복합 감정 이름을 반환한다.
-        /// </summary>
-        public static string DyadName(OrbEmotion first)
-        {
-            return Strings.Get("peel.dyad." + first.ToString().ToLowerInvariant());
-        }
+        private bool DiversityEnabled => _diversityMultiplier > 1f && _diversityColors > 0;
 
         /// <summary>
         /// 이어진 숫자가 count개일 때 최종 점수에 곱하는 수를 계산한다.
