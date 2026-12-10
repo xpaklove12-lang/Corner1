@@ -66,7 +66,9 @@ namespace EyeMaze
         [Tooltip("화면에 고정된 노드(네모) 색")]
         [SerializeField] private Color _fixedNodeColor = new Color(0.5f, 1f, 0.55f, 1f);
         [Tooltip("한 번 떠나면 사라지는 노드의 테두리를 끊어 그리는 토막 수")]
-        [SerializeField, Range(3, 16)] private int _oneShotDashes = 8;
+        [SerializeField, Range(3, 16)] private int _oneShotDashes = 5;
+        [Tooltip("사라지는 노드 테두리에서 토막 하나가 자기 몫 중 보이는 비율. 나머지가 틈이다. 둥근 선 끝까지 넣어 잰다")]
+        [SerializeField, Range(0.1f, 0.9f)] private float _oneShotDashFill = 0.5f;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _vanishSeconds = 0.35f;
         [Tooltip("사라지는 노드가 사라지며 굵어지는 선 두께 배율")]
@@ -534,7 +536,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그린다.
+        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
         /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 꼭짓점 수 corners, 첫 꼭짓점 각도 cornerOffset, color, dashed를 사용하며, 만든 선들을 반환한다.
         /// </summary>
         private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, int corners, float cornerOffset, Color color, bool dashed)
@@ -546,13 +548,18 @@ namespace EyeMaze
             for (int i = 0; i < corners; i++) points[i] = center + Shapes.Polar(radius, cornerOffset + 360f * i / corners);
             if (dashed)
             {
-                const int DASH_POINTS = 4;
+                const int DASH_POINTS = 8;
+                float perimeter = Vector3.Distance(points[0], points[1]) * corners;
+                // 둥근 선 끝은 선 두께의 절반씩 토막 밖으로 나오므로, 그만큼 안쪽에서 시작하고 끝내야 보이는 틈이 줄지 않는다.
+                float cap = _nodeWidth * 0.5f / perimeter;
+                float share = 1f / _oneShotDashes;
+                float drawn = Mathf.Max(share * 0.05f, share * _oneShotDashFill - 2f * cap);
                 for (int d = 0; d < _oneShotDashes; d++)
                 {
                     LineRenderer dash = CreateLine($"{shapeName} 토막 {d}", parent, _nodeWidth);
                     Vector3[] dashPoints = new Vector3[DASH_POINTS];
-                    // 한 토막은 자기 몫의 60%만 그려 토막 사이에 틈을 남긴다.
-                    for (int k = 0; k < DASH_POINTS; k++) dashPoints[k] = PolygonPoint(points, (d + 0.6f * k / (DASH_POINTS - 1)) / _oneShotDashes);
+                    float start = d * share + (share * _oneShotDashFill - drawn) * 0.5f;
+                    for (int k = 0; k < DASH_POINTS; k++) dashPoints[k] = PolygonPoint(points, start + drawn * k / (DASH_POINTS - 1));
                     Shapes.SetPoints(dash, dashPoints, false);
                     Shapes.SetColor(dash, color);
                     made.Add(dash);
