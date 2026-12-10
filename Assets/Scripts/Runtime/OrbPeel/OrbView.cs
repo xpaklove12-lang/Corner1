@@ -35,8 +35,16 @@ namespace EyeMaze
 
         [Tooltip("이번 시도에 새로 박은 구슬 테두리 색")]
         [SerializeField] private Color _embeddedRim = new Color(1f, 0.84f, 0.45f, 0.95f);
-        [Tooltip("제출해 고정된 구슬 테두리 색. 연하게 보여 새로 박은 구슬과 구분한다")]
-        [SerializeField] private Color _committedRim = new Color(0.85f, 0.78f, 0.62f, 0.5f);
+        [Tooltip("제출해 고정된 구슬 테두리 색. 투명하게 두어 이번 시도에 넣은 구슬과 구분한다")]
+        [SerializeField] private Color _committedRim = new Color(0.85f, 0.78f, 0.62f, 0f);
+        [Tooltip("제출해 고정된 구슬의 몸통 색에 곱하는 밝기(1이면 그대로)")]
+        [SerializeField, Range(0.3f, 1f)] private float _committedShade = 0.78f;
+        [Tooltip("이번 시도에 넣은(뺄 수 있는) 구슬의 테두리 굵기(캔버스 단위)")]
+        [SerializeField, Min(0f)] private float _embeddedRimWidth = 4.5f;
+        [Tooltip("이번 시도에 넣은 구슬 테두리가 밝아졌다 어두워지는 속도")]
+        [SerializeField, Min(0f)] private float _embeddedPulseSpeed = 4f;
+        [Tooltip("이번 시도에 넣은 구슬 테두리가 가장 어두울 때의 진하기")]
+        [SerializeField, Range(0f, 1f)] private float _embeddedPulseMin = 0.45f;
         [Tooltip("평소 테두리 굵기(캔버스 단위)")]
         [SerializeField, Min(0f)] private float _rimWidth = 2.5f;
         [Tooltip("마우스를 올렸을 때 테두리 굵기(캔버스 단위)")]
@@ -108,11 +116,19 @@ namespace EyeMaze
             // 손의 카드만 제자리에서 위로 뜬다. 눈 속 구슬의 자리는 물리가 정한다.
             if (_style == Style.Hand) Rect.anchoredPosition = _home + Vector2.up * (_hoverLift * eased);
 
-            // 손의 구슬 테두리는 은은하다가 마우스를 올리면 또렷해진다.
+            // 손의 카드 테두리는 은은하다가 마우스를 올리면 또렷해진다.
+            // 이번 시도에 넣은(뺄 수 있는) 구슬은 굵은 테두리가 밝아졌다 어두워지고, 고정된 구슬은 테두리가 없다.
             Color rim = _style == Style.Hand ? _handRim : _style == Style.Embedded ? _embeddedRim : _committedRim;
+            float width = _rimWidth;
             if (_style == Style.Hand) rim = Color.Lerp(rim, new Color(1f, 1f, 1f, 1f), eased);
+            else if (_style == Style.Embedded)
+            {
+                float wave = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * _embeddedPulseSpeed);
+                rim.a *= Mathf.Lerp(Mathf.Lerp(_embeddedPulseMin, 1f, wave), 1f, eased);
+                width = _embeddedRimWidth;
+            }
             _rim.effectColor = rim;
-            _rim.effectDistance = Vector2.one * Mathf.Lerp(_rimWidth, _hoverRimWidth, eased);
+            _rim.effectDistance = Vector2.one * Mathf.Lerp(width, Mathf.Max(width, _hoverRimWidth), eased);
             _group.alpha = _selectable ? 1f : _dimAlpha;
         }
 
@@ -144,7 +160,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 구슬을 이 칸에 보인다.
-        /// card, color(구슬 색), emotionName(감정 이름)을 사용하며, 칸을 켜고 숫자, 이름, 색을 바꾼다.
+        /// card, color(구슬 색), emotionName(감정 이름)과 지금 모양을 사용하며, 칸을 켜고 숫자, 이름, 색(고정된 구슬은 어둡게)을 바꾼다. 모양(SetStyle)을 먼저 정한 뒤 부른다.
         /// </summary>
         public void Show(OrbCard card, Color color, string emotionName)
         {
@@ -152,7 +168,8 @@ namespace EyeMaze
             bool appearing = !gameObject.activeSelf;
             gameObject.SetActive(true);
             if (appearing) _popT = 0f;
-            _body.color = color;
+            // 고정된 구슬은 조금 어둡게 보여 뺄 수 없음을 알린다.
+            _body.color = _style == Style.Committed ? new Color(color.r * _committedShade, color.g * _committedShade, color.b * _committedShade, color.a) : color;
             _value.text = card.Value.ToString();
             _emotionName.text = emotionName;
         }

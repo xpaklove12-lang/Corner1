@@ -9,7 +9,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 겹 벗기기의 흐름. 겹마다 목표 점수가 있고, 손의 구슬을 눈 속에 박아 선택한 뒤 제출하면 시너지가 붙은 시도 점수가 스테이지 점수에 쌓인다.
-    /// 스테이지 점수가 목표 이상이면 겹이 부서지고, 시도를 다 쓰고도 모자라면 눈이 깜빡이며 그 겹을 다시 한다.
+    /// 시도를 다 쓴 뒤 스테이지 점수가 목표 이상이면 겹이 부서지고, 모자라면 라이프를 하나 잃고 시도를 더 받는다. 라이프를 모두 잃으면 게임 오버다.
     /// 화면은 OrbPeelView에 넘기고, 입력은 그 화면이 알리는 구슬 누름과 제출 신호로 받는다.
     /// </summary>
     public class OrbPeelGame : MonoBehaviour
@@ -48,6 +48,10 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _selectUpgrade = 1;
         [Tooltip("한 겹에서 손의 구슬을 새로 뽑을 수 있는 횟수(리롤). 시도는 쓰지 않는다")]
         [SerializeField, Min(0)] private int _rerollsPerLayer = 1;
+        [Tooltip("한 판의 라이프 수. 시도를 다 쓰고도 목표에 모자랄 때마다 하나씩 잃고, 모두 잃으면 게임 오버다")]
+        [SerializeField, Min(1)] private int _maxLives = 3;
+        [Tooltip("라이프를 잃을 때 그 겹에서 더 주는 시도 수")]
+        [SerializeField, Min(1)] private int _attemptsOnFail = 1;
         [SerializeField] private OrbSynergyRules _rules = new OrbSynergyRules();
 
         [Header("목표 점수")]
@@ -99,7 +103,12 @@ namespace EyeMaze
         private int _selectNow;
         // 지금 겹에서 남은 리롤 수
         private int _rerollsLeft;
+        // 남은 라이프와 지금 겹에서 쓸 수 있는 시도 수(라이프를 잃으면 늘어난다)
+        private int _lives;
+        private int _attemptsNow;
 
+        // 라이프를 잃은 뒤 다시 누를 수 있게 되기까지 잠시 멈추는 시간(초)
+        private const float LIFE_LOST_PAUSE = 0.6f;
         // 목표 점수를 시험할 때 눈 속 구슬 수에 제한이 없음을 뜻하는 큰 수
         private const int NO_PILE_LIMIT = 99;
 
@@ -164,6 +173,8 @@ namespace EyeMaze
             _clearedScore = 0;
             _layer = 0;
             _round = 0;
+            _lives = _maxLives;
+            _view.ShowLives(_lives, _maxLives);
             _phase = Phase.Playing;
             _view.ShowLayer(Ring, _layer + 1, _layerCount, _round + 1, _roundCount);
             _view.ShowMessage("");
@@ -193,7 +204,8 @@ namespace EyeMaze
             _pile.Clear();
             _selected.Clear();
             _rerollsLeft = _rerollsPerLayer;
-            _attemptScores = new int[_attemptsPerLayer];
+            _attemptsNow = _attemptsPerLayer;
+            _attemptScores = new int[_attemptsNow];
             _attemptIndex = 0;
             _stageScore = 0;
             RefreshOdds();
@@ -243,7 +255,7 @@ namespace EyeMaze
             _view.ShowPreview("");
             _view.ShowTarget(Ring, _target);
             _view.ShowSum(preview);
-            _view.ShowTurns(_attemptsPerLayer - _attemptIndex);
+            _view.ShowTurns(_attemptsNow - _attemptIndex);
             _view.ShowSynergies(_synergyLog);
             _view.ShowCapacity(_handNow, _selected.Count, _selectNow, _inEye.Count);
             _view.ShowScores(_attemptScores, _attemptIndex, _stageScore, _target, _clearedScore + _stageScore);
@@ -350,7 +362,7 @@ namespace EyeMaze
             _selected.Clear();
             _hand.AddRange(OrbPeelDealer.Draw(_odds, used, _minValue, _maxValue));
             // 겹을 깰지는 시도를 다 쓴 뒤 최종 스테이지 점수로만 정한다. 중간에 목표를 넘겨도 남은 시도로 더 쌓을 수 있다.
-            bool lastAttempt = _attemptIndex >= _attemptsPerLayer;
+            bool lastAttempt = _attemptIndex >= _attemptsNow;
             if (!lastAttempt) _phase = Phase.Playing;
             Refresh();
             _view.PlaySubmitFx(score);
@@ -362,7 +374,7 @@ namespace EyeMaze
             }
             _view.ShowMessage(Strings.Get("peel.scored", ("score", score)));
             if (_stageScore >= _target) StartCoroutine(ClearLayer());
-            else StartCoroutine(RetryLayer());
+            else StartCoroutine(LoseLife());
         }
 
         /// <summary>
@@ -483,18 +495,30 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시도를 다 쓰고도 목표 점수에 모자란 겹을 눈이 감긴 사이 새 핸드로 처음부터 다시 한다(다시 하기). 목표 점수는 그대로다.
-        /// 진행 단계와 화면을 바꾸고, 눈이 감긴 순간 RedealStage로 손과 점수를 새로 한다.
+        /// 시도를 다 쓰고도 목표 점수에 모자라면 라이프를 하나 잃는다. 라이프가 남았으면 그 겹에서 시도를 더 받아 이어서 하고(눈 속 구슬, 점수, 손, 목표는 그대로), 모두 잃었으면 게임 오버다.
+        /// 라이프, 더 주는 시도 수, 점수를 사용하며, 라이프, 쓸 수 있는 시도 수, 진행 단계, 화면을 바꾼다.
         /// </summary>
-        private IEnumerator RetryLayer()
+        private IEnumerator LoseLife()
         {
             _phase = Phase.Busy;
             _view.SetInputEnabled(false);
             _view.SetSubmitInteractable(false);
-            _view.ShowMessage(Strings.Get("peel.blink"));
-            yield return _view.Blink(RedealStage);
-            _view.SetInputEnabled(true);
+            _lives--;
+            _view.ShowLives(_lives, _maxLives);
+            _view.Shake();
+            if (_lives <= 0)
+            {
+                _phase = Phase.Done;
+                _view.ShowGameOver(_clearedScore + _stageScore);
+                _view.ShowMessage("");
+                yield break;
+            }
+            _view.ShowMessage(Strings.Get("peel.life_lost", ("extra", _attemptsOnFail)));
+            _attemptsNow += _attemptsOnFail;
+            System.Array.Resize(ref _attemptScores, _attemptsNow);
+            yield return new WaitForSecondsRealtime(LIFE_LOST_PAUSE);
             _phase = Phase.Playing;
+            _view.SetInputEnabled(true);
             Refresh();
         }
 

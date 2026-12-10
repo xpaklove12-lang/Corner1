@@ -922,8 +922,12 @@ MonoBehaviour:
   _rim: {fileID: 1793965062116443661}
   _group: {fileID: 6764722637457968175}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -1741,8 +1745,12 @@ MonoBehaviour:
   _rim: {fileID: 3545927336465066133}
   _group: {fileID: 3368726288549870101}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -1924,8 +1932,12 @@ MonoBehaviour:
   _rim: {fileID: 8613331960208042536}
   _group: {fileID: 3767738905079675694}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -3670,8 +3682,12 @@ MonoBehaviour:
   _rim: {fileID: 3467955854565680681}
   _group: {fileID: 2396027029940020423}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -4215,8 +4231,12 @@ MonoBehaviour:
   _rim: {fileID: 7069641886601722501}
   _group: {fileID: 3037633566238570201}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -4976,8 +4996,12 @@ MonoBehaviour:
   _rim: {fileID: 3653736079634600074}
   _group: {fileID: 8565377885892003162}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -5234,8 +5258,12 @@ MonoBehaviour:
   _rim: {fileID: 6383859519548711376}
   _group: {fileID: 2992888066135486297}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -6641,8 +6669,12 @@ MonoBehaviour:
   _rim: {fileID: 5743894095543088665}
   _group: {fileID: 277071907122173854}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -7036,8 +7068,12 @@ MonoBehaviour:
   _rim: {fileID: 317998659189383862}
   _group: {fileID: 4345699764479922973}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -8086,6 +8122,81 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &1569996894639605691
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9074241850670010255}
+  - component: {fileID: 1964703406444594074}
+  - component: {fileID: 4230272590762640748}
+  m_Layer: 0
+  m_Name: "\uB77C\uC774\uD504 2"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &9074241850670010255
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569996894639605691}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8388467075805946245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 868, y: 382}
+  m_SizeDelta: {x: 30, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1964703406444594074
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569996894639605691}
+  m_CullTransparentMesh: 1
+--- !u!114 &4230272590762640748
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569996894639605691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.93, g: 0.33, b: 0.38, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 589b6c3894cdae54895f22a222ec8299, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1577645191210125075
 GameObject:
   m_ObjectHideFlags: 0
@@ -8935,6 +9046,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &1783224113569920508
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4108183479616110770}
+  - component: {fileID: 3188330680396130482}
+  - component: {fileID: 6901440620200750327}
+  m_Layer: 0
+  m_Name: "\uB77C\uC774\uD504 3"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4108183479616110770
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783224113569920508}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8388467075805946245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 902, y: 382}
+  m_SizeDelta: {x: 30, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &3188330680396130482
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783224113569920508}
+  m_CullTransparentMesh: 1
+--- !u!114 &6901440620200750327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783224113569920508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.93, g: 0.33, b: 0.38, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 589b6c3894cdae54895f22a222ec8299, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1789910350648550642
 GameObject:
   m_ObjectHideFlags: 0
@@ -9246,6 +9432,9 @@ RectTransform:
   - {fileID: 4649105941921737864}
   - {fileID: 8574523274272326969}
   - {fileID: 6936974369730133300}
+  - {fileID: 4536260135334382778}
+  - {fileID: 9074241850670010255}
+  - {fileID: 4108183479616110770}
   - {fileID: 6625252349414273788}
   - {fileID: 4589230750960944313}
   - {fileID: 6126915095660847598}
@@ -9271,6 +9460,7 @@ RectTransform:
   - {fileID: 2986051579537329453}
   - {fileID: 6686801580373649769}
   - {fileID: 3055143375575066549}
+  - {fileID: 1412025334788108511}
   - {fileID: 5721794678188755333}
   - {fileID: 5393388081354178689}
   - {fileID: 360197432474011310}
@@ -9419,6 +9609,12 @@ MonoBehaviour:
   - {fileID: 6716900823402144085}
   - {fileID: 3752986220402715018}
   _pupil: {fileID: 1583988216085233170}
+  _iris: {fileID: 2606205568828626484}
+  _irisTintStrength: 0.85
+  _irisTintFullCount: 6
+  _irisTintSeconds: 0.8
+  _pupilMaxScale: 1.3
+  _pupilSeconds: 0.9
   _layerRadii:
   - 320
   - 250
@@ -9501,6 +9697,15 @@ MonoBehaviour:
   - {fileID: 7431820070541644249}
   - {fileID: 661234378800690829}
   _numberBarColor: {r: 1, g: 0.85, b: 0.45, a: 0.9}
+  _lifeIcons:
+  - {fileID: 8665141922174942661}
+  - {fileID: 4230272590762640748}
+  - {fileID: 6901440620200750327}
+  _lifeOn: {r: 0.93, g: 0.33, b: 0.38, a: 1}
+  _lifeOff: {r: 1, g: 1, b: 1, a: 0.15}
+  _gameOverPanel: {fileID: 7503088524188077772}
+  _gameOverTitle: {fileID: 4853995267214583169}
+  _gameOverBody: {fileID: 8563414062859319260}
   _rewardPanel: {fileID: 6361139934623224155}
   _rewardTitle: {fileID: 7454208348935617126}
   _rewardHandButton: {fileID: 4375965173720410799}
@@ -10307,8 +10512,12 @@ MonoBehaviour:
   _rim: {fileID: 7263054563994616509}
   _group: {fileID: 21474257525785951}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -11775,8 +11984,12 @@ MonoBehaviour:
   _rim: {fileID: 1611657039175871160}
   _group: {fileID: 6081502346241242390}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -12733,8 +12946,12 @@ MonoBehaviour:
   _rim: {fileID: 2274966923928339507}
   _group: {fileID: 3161281298784249148}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -13320,8 +13537,12 @@ MonoBehaviour:
   _rim: {fileID: 1806300096080491757}
   _group: {fileID: 3137859006458830920}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -13790,8 +14011,12 @@ MonoBehaviour:
   _rim: {fileID: 20075210622381627}
   _group: {fileID: 4454294142175987221}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -14951,8 +15176,12 @@ MonoBehaviour:
   _rim: {fileID: 3179476843293930153}
   _group: {fileID: 113736202107870131}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -16344,8 +16573,12 @@ MonoBehaviour:
   _rim: {fileID: 4857145532505455803}
   _group: {fileID: 5829999556242108449}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -16664,8 +16897,12 @@ MonoBehaviour:
   _rim: {fileID: 1272193950435912857}
   _group: {fileID: 1880362394755087789}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -17487,8 +17724,12 @@ MonoBehaviour:
   _rim: {fileID: 1949712382720058558}
   _group: {fileID: 9167187815470678167}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -17745,8 +17986,12 @@ MonoBehaviour:
   _rim: {fileID: 6990617957685667020}
   _group: {fileID: 5788927843916552959}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -20459,8 +20704,12 @@ MonoBehaviour:
   _rim: {fileID: 2809078649355596317}
   _group: {fileID: 3061865810089242529}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -21066,8 +21315,12 @@ MonoBehaviour:
   _rim: {fileID: 6251539529578156935}
   _group: {fileID: 1648544296527423185}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -21686,8 +21939,12 @@ MonoBehaviour:
   _rim: {fileID: 266843037049020751}
   _group: {fileID: 5281915269357803440}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -22854,8 +23111,12 @@ MonoBehaviour:
   _rim: {fileID: 5348142448524790698}
   _group: {fileID: 6664741203406683648}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -22893,6 +23154,143 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!1 &4093798454119443298
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3221979714559929315}
+  - component: {fileID: 9183951288765467070}
+  - component: {fileID: 4853995267214583169}
+  m_Layer: 0
+  m_Name: "\uC81C\uBAA9"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3221979714559929315
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4093798454119443298}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1412025334788108511}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 62}
+  m_SizeDelta: {x: 520, y: 70}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &9183951288765467070
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4093798454119443298}
+  m_CullTransparentMesh: 1
+--- !u!114 &4853995267214583169
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4093798454119443298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uC81C\uBAA9"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
+  m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 0.93, g: 0.33, b: 0.38, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 56
+  m_fontSizeBase: 56
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 1
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &4094102159226440551
 GameObject:
   m_ObjectHideFlags: 0
@@ -23400,8 +23798,12 @@ MonoBehaviour:
   _rim: {fileID: 4065268056146988529}
   _group: {fileID: 3049368210756493621}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -23726,6 +24128,143 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &4308817069687588405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2157453874540221004}
+  - component: {fileID: 2855007053602754785}
+  - component: {fileID: 8563414062859319260}
+  m_Layer: 0
+  m_Name: "\uBCF8\uBB38"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2157453874540221004
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4308817069687588405}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1412025334788108511}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -42}
+  m_SizeDelta: {x: 520, y: 110}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &2855007053602754785
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4308817069687588405}
+  m_CullTransparentMesh: 1
+--- !u!114 &8563414062859319260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4308817069687588405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "\uBCF8\uBB38"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
+  m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 34
+  m_fontSizeBase: 34
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &4333665052921598062
 GameObject:
   m_ObjectHideFlags: 0
@@ -23870,8 +24409,12 @@ MonoBehaviour:
   _rim: {fileID: 564141999741061131}
   _group: {fileID: 8960138148549963026}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -24831,8 +25374,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 842, y: 382}
-  m_SizeDelta: {x: 26, y: 26}
+  m_AnchoredPosition: {x: 732, y: 382}
+  m_SizeDelta: {x: 22, y: 22}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8636723521340684854
 CanvasRenderer:
@@ -25570,8 +26113,12 @@ MonoBehaviour:
   _rim: {fileID: 4975864041273768333}
   _group: {fileID: 5938523333827867329}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -28102,8 +28649,12 @@ MonoBehaviour:
   _rim: {fileID: 8978645790244731591}
   _group: {fileID: 7493573384976556766}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -28250,8 +28801,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 882, y: 382}
-  m_SizeDelta: {x: 26, y: 26}
+  m_AnchoredPosition: {x: 762, y: 382}
+  m_SizeDelta: {x: 22, y: 22}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5237826643189803511
 CanvasRenderer:
@@ -28572,8 +29123,12 @@ MonoBehaviour:
   _rim: {fileID: 8636341567935261039}
   _group: {fileID: 1257524376669197590}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -29603,8 +30158,12 @@ MonoBehaviour:
   _rim: {fileID: 3489126364315148151}
   _group: {fileID: 3328005575502872566}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -33237,8 +33796,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 667, y: 382}
-  m_SizeDelta: {x: 150, y: 30}
+  m_AnchoredPosition: {x: 637, y: 382}
+  m_SizeDelta: {x: 90, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7382105339657241990
 CanvasRenderer:
@@ -33295,8 +33854,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 22
-  m_fontSizeBase: 22
+  m_fontSize: 20
+  m_fontSizeBase: 20
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -33833,8 +34392,12 @@ MonoBehaviour:
   _rim: {fileID: 2886679652591419707}
   _group: {fileID: 9047902088500506296}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -34427,8 +34990,12 @@ MonoBehaviour:
   _rim: {fileID: 9202108910493615201}
   _group: {fileID: 5719405528212406906}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -34610,8 +35177,12 @@ MonoBehaviour:
   _rim: {fileID: 7482753479081172153}
   _group: {fileID: 8595404718063361667}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -36084,8 +36655,12 @@ MonoBehaviour:
   _rim: {fileID: 2500695734123796894}
   _group: {fileID: 458780859888196298}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -36267,8 +36842,12 @@ MonoBehaviour:
   _rim: {fileID: 2766487953703049973}
   _group: {fileID: 1012506537871703330}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -36792,6 +37371,81 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &6550132975838348984
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4536260135334382778}
+  - component: {fileID: 8660226588986448009}
+  - component: {fileID: 8665141922174942661}
+  m_Layer: 0
+  m_Name: "\uB77C\uC774\uD504 1"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4536260135334382778
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550132975838348984}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8388467075805946245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 834, y: 382}
+  m_SizeDelta: {x: 30, y: 30}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8660226588986448009
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550132975838348984}
+  m_CullTransparentMesh: 1
+--- !u!114 &8665141922174942661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6550132975838348984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.93, g: 0.33, b: 0.38, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 589b6c3894cdae54895f22a222ec8299, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &6551040204655884810
 GameObject:
   m_ObjectHideFlags: 0
@@ -37285,8 +37939,12 @@ MonoBehaviour:
   _rim: {fileID: 2651304363808618867}
   _group: {fileID: 2133879012601900589}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -37695,8 +38353,12 @@ MonoBehaviour:
   _rim: {fileID: 1647401354498668796}
   _group: {fileID: 4717780395228095238}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -39541,8 +40203,12 @@ MonoBehaviour:
   _rim: {fileID: 5387973996651396059}
   _group: {fileID: 4872348643347434316}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -39936,8 +40602,12 @@ MonoBehaviour:
   _rim: {fileID: 6056424067834693979}
   _group: {fileID: 4287031205176422724}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -40618,8 +41288,12 @@ MonoBehaviour:
   _rim: {fileID: 7426856292363366851}
   _group: {fileID: 6628512345004201164}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -40917,8 +41591,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 802, y: 382}
-  m_SizeDelta: {x: 26, y: 26}
+  m_AnchoredPosition: {x: 702, y: 382}
+  m_SizeDelta: {x: 22, y: 22}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7759195200877358113
 CanvasRenderer:
@@ -41253,8 +41927,12 @@ MonoBehaviour:
   _rim: {fileID: 2906530569109172430}
   _group: {fileID: 6261264070783503207}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -42365,6 +43043,99 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!1 &7503088524188077772
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1412025334788108511}
+  - component: {fileID: 7472976335953036918}
+  - component: {fileID: 1730163907550641791}
+  - component: {fileID: 8465297586183191970}
+  m_Layer: 0
+  m_Name: "\uAC8C\uC784 \uC624\uBC84 \uCC3D"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1412025334788108511
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7503088524188077772}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3221979714559929315}
+  - {fileID: 2157453874540221004}
+  m_Father: {fileID: 8388467075805946245}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -20}
+  m_SizeDelta: {x: 560, y: 260}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7472976335953036918
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7503088524188077772}
+  m_CullTransparentMesh: 1
+--- !u!114 &1730163907550641791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7503088524188077772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.92}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8465297586183191970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7503088524188077772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0.85, g: 0.75, b: 0.78, a: 0.85}
+  m_EffectDistance: {x: 2, y: 2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &7512547023682860465
 GameObject:
   m_ObjectHideFlags: 0
@@ -44430,8 +45201,12 @@ MonoBehaviour:
   _rim: {fileID: 1138729272794096271}
   _group: {fileID: 6984996243908309853}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -45100,8 +45875,12 @@ MonoBehaviour:
   _rim: {fileID: 7705830315416212796}
   _group: {fileID: 7449223710770559108}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -45420,8 +46199,12 @@ MonoBehaviour:
   _rim: {fileID: 1175350881930792680}
   _group: {fileID: 7057388734116708177}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -45890,8 +46673,12 @@ MonoBehaviour:
   _rim: {fileID: 4032417830546697073}
   _group: {fileID: 6085644777705828962}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -47509,8 +48296,12 @@ MonoBehaviour:
   _rim: {fileID: 4040374991472526}
   _group: {fileID: 4847401101683900917}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -48342,8 +49133,12 @@ MonoBehaviour:
   _rim: {fileID: 2244016915020224681}
   _group: {fileID: 3067373536688246649}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -50178,8 +50973,12 @@ MonoBehaviour:
   _rim: {fileID: 2612965620068630237}
   _group: {fileID: 604364416937867006}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -50491,8 +51290,12 @@ MonoBehaviour:
   _rim: {fileID: 687377007285222941}
   _group: {fileID: 6627167426730673446}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -51173,8 +51976,12 @@ MonoBehaviour:
   _rim: {fileID: 6605322871237697533}
   _group: {fileID: 7388437929621939913}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4
@@ -53020,8 +53827,12 @@ MonoBehaviour:
   _rim: {fileID: 5667921514813493738}
   _group: {fileID: 153588001683010274}
   _handRim: {r: 1, g: 1, b: 1, a: 0.9}
-  _embeddedRim: {r: 1, g: 0.84, b: 0.45, a: 0.95}
-  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0.5}
+  _embeddedRim: {r: 1, g: 0.84, b: 0.4, a: 1}
+  _committedRim: {r: 0.85, g: 0.78, b: 0.62, a: 0}
+  _committedShade: 0.78
+  _embeddedRimWidth: 4.5
+  _embeddedPulseSpeed: 4
+  _embeddedPulseMin: 0.45
   _rimWidth: 2.5
   _hoverRimWidth: 4
   _popFrom: 0.4

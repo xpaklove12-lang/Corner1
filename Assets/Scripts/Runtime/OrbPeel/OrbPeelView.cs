@@ -41,7 +41,22 @@ namespace EyeMaze
         [Header("겹")]
         [Tooltip("바깥 원부터 원 선 그림. 안쪽 원부터 깨진다")]
         [SerializeField] private Image[] _layerRings = new Image[0];
+        [Tooltip("가운데 동공. 이번 겹 점수가 목표에 가까울수록 조금씩 커진다")]
         [SerializeField] private Image _pupil;
+        [Tooltip("홍채 그림. 눈 속 구슬 감정 색으로 서서히 물든다")]
+        [SerializeField] private Image _iris;
+
+        [Header("눈의 반응")]
+        [Tooltip("홍채가 감정 색으로 물드는 가장 큰 세기(0이면 물들지 않음)")]
+        [SerializeField, Range(0f, 1f)] private float _irisTintStrength = 0.85f;
+        [Tooltip("이 개수만큼 구슬이 쌓이면 홍채가 가장 진하게 물든다")]
+        [SerializeField, Min(1)] private int _irisTintFullCount = 6;
+        [Tooltip("홍채 색이 바뀌는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _irisTintSeconds = 0.8f;
+        [Tooltip("목표를 채웠을 때 동공 크기 배율. 1이면 바뀌지 않는다")]
+        [SerializeField, Range(1f, 1.6f)] private float _pupilMaxScale = 1.3f;
+        [Tooltip("동공 크기가 바뀌는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _pupilSeconds = 0.9f;
         [Tooltip("겹마다 원 선의 반지름(캔버스 단위). 바깥 겹부터. 원 선 그림의 반지름과 맞춘다")]
         [SerializeField] private float[] _layerRadii = new float[0];
         [Tooltip("지금 벗기는 겹의 진하기")]
@@ -146,6 +161,16 @@ namespace EyeMaze
         [Tooltip("숫자 게이지 바의 색")]
         [SerializeField] private Color _numberBarColor = new Color(1f, 0.85f, 0.45f, 0.9f);
 
+        [Header("라이프와 게임 오버")]
+        [Tooltip("라이프 하트들. 남은 라이프만큼 진하게, 잃은 것은 흐리게 보인다")]
+        [SerializeField] private Image[] _lifeIcons = new Image[0];
+        [SerializeField] private Color _lifeOn = new Color(0.93f, 0.33f, 0.38f, 1f);
+        [SerializeField] private Color _lifeOff = new Color(1f, 1f, 1f, 0.15f);
+        [Tooltip("라이프를 모두 잃었을 때 여는 창과 그 제목, 본문")]
+        [SerializeField] private GameObject _gameOverPanel;
+        [SerializeField] private TMP_Text _gameOverTitle;
+        [SerializeField] private TMP_Text _gameOverBody;
+
         [Header("보상")]
         [Tooltip("겹을 깬 뒤 핸드와 선택 중 하나를 고르는 창. 처음에는 꺼 둔다")]
         [SerializeField] private GameObject _rewardPanel;
@@ -193,6 +218,9 @@ namespace EyeMaze
         private readonly List<string> _oddsLines = new List<string>();
         // 지금 보이는 눈 속 구슬 수
         private int _boardCount;
+        // 홍채가 물들 목표 색과, 동공이 바뀌는 지금 크기
+        private Color _irisGoal = Color.white;
+        private float _pupilScale = 1f;
         // 다음에 쓸 알갱이 칸 번호
         private int _dustNext;
         // 올라가는 숫자: 보이는 값(소수)과 실제 값, 그리고 지금 글에 쓴 정수
@@ -248,6 +276,12 @@ namespace EyeMaze
             int stage = Mathf.RoundToInt(_shownStage);
             int total = Mathf.RoundToInt(_shownTotal);
             if (stage != _drawnStage || total != _drawnTotal) DrawScores(stage, total);
+            // 홍채는 감정 색 쪽으로, 동공은 이번 겹 점수의 진행만큼 천천히 바뀐다.
+            _iris.color = Color.Lerp(_iris.color, _irisGoal, 1f - Mathf.Exp(-3f / _irisTintSeconds * Time.unscaledDeltaTime));
+            float progress = _scoreTarget > 0 ? Mathf.Clamp01(_shownStage / _scoreTarget) : 0f;
+            float pupilGoal = Mathf.Lerp(1f, _pupilMaxScale, Mathf.SmoothStep(0f, 1f, progress));
+            _pupilScale = Mathf.Lerp(_pupilScale, pupilGoal, 1f - Mathf.Exp(-3f / _pupilSeconds * Time.unscaledDeltaTime));
+            _pupil.rectTransform.localScale = Vector3.one * _pupilScale;
             // 눈 속 구슬은 물리가 계산한 자리로 옮긴다.
             for (int i = 0; i < _boardCount; i++) _boardSlots[i].Rect.anchoredPosition = _pile.PositionOf(i);
         }
@@ -286,6 +320,7 @@ namespace EyeMaze
             _tableTitle.text = Strings.Get("peel.table_title");
             _oddsTitle.text = Strings.Get("peel.odds_title");
             _calcTitle.text = Strings.Get("peel.calc_title");
+            _gameOverTitle.text = Strings.Get("peel.gameover_title");
             _rewardTitle.text = Strings.Get("peel.reward_title");
             _submitLabel.text = Strings.Get("peel.submit");
             _attemptsLabel.text = Strings.Get("peel.attempts");
@@ -372,11 +407,15 @@ namespace EyeMaze
             foreach (OrbView slot in _boardSlots) slot.Hide();
             _boardCount = 0;
             _pile.Clear();
+            _irisGoal = _iris.color = Color.white;
+            _pupilScale = 1f;
+            _pupil.rectTransform.localScale = Vector3.one;
             ShowMessage("");
             _synergyLabel.text = "";
             _previewLabel.text = "";
             _rewardPanel.SetActive(false);
             _treasurePanel.SetActive(false);
+            _gameOverPanel.SetActive(false);
             SetInputEnabled(true);
             // 처음 상태로 돌아갈 때는 숫자와 막대가 0에서 올라오지 않고 바로 맞춘다.
             _shownStage = _targetStage = 0;
@@ -448,6 +487,22 @@ namespace EyeMaze
                 slot.Show(card, ColorOf(card.Emotion), OrbSynergyRules.EmotionName(card.Emotion));
             }
             for (int i = count; i < _boardSlots.Length; i++) _boardSlots[i].Hide();
+            _irisGoal = IrisTint(board, count);
+        }
+
+        /// <summary>
+        /// 눈 속 구슬의 감정 색을 구슬 수만큼 섞어 홍채가 물들 색을 정한다. 구슬이 적으면 옅고 많을수록 진하다.
+        /// board, count(보이는 구슬 수)와 홍채 물들기 설정을 사용하며, 홍채 그림에 곱할 색을 반환한다(구슬이 없으면 흰색).
+        /// </summary>
+        private Color IrisTint(IReadOnlyList<OrbCard> board, int count)
+        {
+            if (count == 0) return Color.white;
+            Color mix = Color.black;
+            for (int i = 0; i < count; i++) mix += ColorOf(board[i].Emotion);
+            mix /= count;
+            mix.a = 1f;
+            float strength = _irisTintStrength * Mathf.Clamp01((float)count / _irisTintFullCount);
+            return Color.Lerp(Color.white, mix, strength);
         }
 
         /// <summary>
@@ -717,6 +772,36 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 남은 라이프를 하트로 보인다. 남은 만큼 진하게, 잃은 것은 흐리게, 최대 라이프를 넘는 하트는 숨긴다.
+        /// lives(남은 라이프)와 maxLives(한 판의 라이프 수)를 사용하며, 하트의 켜짐과 색을 바꾼다.
+        /// </summary>
+        public void ShowLives(int lives, int maxLives)
+        {
+            for (int i = 0; i < _lifeIcons.Length; i++)
+            {
+                _lifeIcons[i].gameObject.SetActive(i < maxLives);
+                _lifeIcons[i].color = i < lives ? _lifeOn : _lifeOff;
+            }
+        }
+
+        /// <summary>
+        /// 라이프를 모두 잃었을 때 게임 오버 창을 연다. 구슬 칸과 계산 글은 끝 상태로 정리한다.
+        /// total(총 점수)을 사용하며, 게임 오버 창의 글과 켜짐, 끝 상태 화면을 바꾼다.
+        /// </summary>
+        public void ShowGameOver(int total)
+        {
+            ShowDone();
+            _gameOverBody.text = Strings.Get("peel.gameover_body", ("total", total));
+            _gameOverPanel.SetActive(true);
+        }
+
+        /// <summary>
+        /// 눈 속 화면을 짧게 흔든다. 라이프를 잃을 때 쓴다.
+        /// 입력값은 없으며, 흔들기 연출을 시작한다.
+        /// </summary>
+        public void Shake() => _fx.Shake();
+
+        /// <summary>
         /// 세 겹을 다 벗긴 끝 상태를 보인다. 구슬 칸을 숨기고 계산 글을 지운다.
         /// 입력값은 없으며, 구슬 칸, 글, 턴 점을 바꾼다.
         /// </summary>
@@ -727,6 +812,7 @@ namespace EyeMaze
             foreach (OrbView slot in _boardSlots) slot.Hide();
             _boardCount = 0;
             _pile.Clear();
+            _irisGoal = Color.white;
             _synergyLabel.text = "";
             ShowTurns(0);
         }
