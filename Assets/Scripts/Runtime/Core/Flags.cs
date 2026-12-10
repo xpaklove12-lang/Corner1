@@ -24,6 +24,7 @@ namespace EyeMaze
         private static readonly Dictionary<string, Condition> Computed = new Dictionary<string, Condition>();
         private static readonly Dictionary<string, string> Titles = new Dictionary<string, string>();
         private static readonly Dictionary<string, string> Texts = new Dictionary<string, string>();
+        private static readonly Dictionary<string, string[]> Voices = new Dictionary<string, string[]>();
         private static TextAsset _defsAsset;
         private static bool _built;
         private static int _depth;
@@ -52,12 +53,14 @@ namespace EyeMaze
             Computed.Clear();
             Titles.Clear();
             Texts.Clear();
+            Voices.Clear();
             var errors = new List<string>();
             foreach (Csv.Row r in Csv.Read(asset, errors))
             {
                 string id = r["id"];
                 if (id.Length > 0 && r["title"].Length > 0) Titles[id] = r["title"].Replace("\\n", "\n");
                 if (id.Length > 0 && r["text"].Length > 0) Texts[id] = r["text"].Replace("\\n", "\n");
+                if (id.Length > 0 && r["voice"].Length > 0) Voices[id] = SplitVoice(r["voice"]);
                 string cond = r["condition"];
                 if (id.Length == 0 || cond.Length == 0) continue;
                 Condition c = Condition.Parse(cond, errors, r.Line);
@@ -83,6 +86,27 @@ namespace EyeMaze
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
         public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out string t) ? t : null;
+
+        /// <summary>
+        /// 플래그에 붙은 마음의 목소리 줄들(Flags.csv의 voice 칸)을 가져온다. 눈 속에서 조각을 얻을 때 떠다니는 글이다.
+        /// id를 사용하며, 줄 목록 또는 (없으면) 빈 목록을 반환한다.
+        /// </summary>
+        public static IReadOnlyList<string> VoiceOf(string id) => !string.IsNullOrEmpty(id) && Voices.TryGetValue(id, out string[] v) ? v : Array.Empty<string>();
+
+        /// <summary>
+        /// voice 칸 글을 "/"로 나눠 줄 목록으로 만든다. 줄 앞뒤 빈칸과 빈 줄은 뺀다.
+        /// cell을 사용하며, 나눈 줄 배열을 반환한다.
+        /// </summary>
+        private static string[] SplitVoice(string cell)
+        {
+            var lines = new List<string>();
+            foreach (string part in cell.Split('/'))
+            {
+                string line = part.Trim();
+                if (line.Length > 0) lines.Add(line);
+            }
+            return lines.ToArray();
+        }
 
         /// <summary>
         /// 계산 플래그인지 본다.
