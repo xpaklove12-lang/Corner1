@@ -10,6 +10,7 @@ namespace EyeMaze
     /// 링 미로가 부서진 빈 눈에서 마음의 목소리와 조각을 보여 준다. 동공에서 속마음 글이 한 줄씩 나와 눈 둘레를 떠다니고,
     /// 동공이 깨지며 드러난 구슬(PupilSeal에서 넘겨받음)이 조각 크기로 줄어 일렁이는 동안 공통 대화 칸(FragmentDialogue를 거쳐)에 Flags.csv에 적힌 그 조각의 설명이 이름 칸 없이 나온다.
     /// 대화창을 넘기면 목소리가 옅어지고 조각이 파편 칸으로 날아가 칸이 채워진다.
+    /// 내담자에게 들켰을 때는 떠다니던 목소리가 붉게 변해 떨다가 글자마다 흩어지며 깨진다(ShatterChorus).
     /// 플레이어가 Play로 시작하고 IsPlaying으로 끝났는지 본다. 글과 칸, 대화창은 씬에 둔 UI를 참조만 한다.
     /// </summary>
     public class PupilVoice : MonoBehaviour
@@ -91,6 +92,20 @@ namespace EyeMaze
         [Tooltip("조각이 합쳐진 뒤 글이 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _chorusFadeSeconds = 0.35f;
 
+        [Header("들켰을 때")]
+        [Tooltip("들켰을 때 목소리 글이 변하는 색")]
+        [SerializeField] private Color _shatterColor = new Color(1f, 0.18f, 0.15f, 1f);
+        [Tooltip("글이 붉게 변하며 떠는 시간(초). 이 뒤에 글자마다 흩어진다")]
+        [SerializeField, Min(0.01f)] private float _shatterShakeSeconds = 0.6f;
+        [Tooltip("글이 떠는 폭 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _shatterShake = 0.025f;
+        [Tooltip("글자가 흩어지며 사라지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _shatterBreakSeconds = 0.7f;
+        [Tooltip("글자가 흩어지는 거리 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _shatterDistance = 0.35f;
+        [Tooltip("글자가 흩어지며 도는 최대 각도(도)")]
+        [SerializeField, Range(0f, 360f)] private float _shatterSpin = 120f;
+
         [Header("파편 칸")]
         [Tooltip("얻은 칸의 색")]
         [SerializeField] private Color _filledColor = new Color(0.4f, 0.65f, 1f, 1f);
@@ -122,6 +137,8 @@ namespace EyeMaze
         private readonly List<string> _chorusLines = new List<string>();
         private float _chorusT;
         private float _chorusEndT = -1f;
+        // 들켜 깨지기 시작한 뒤 지난 시간(음수면 깨지는 중 아님)
+        private float _shatterT = -1f;
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -197,12 +214,26 @@ namespace EyeMaze
         public void BeginChorus(IReadOnlyList<string> flags)
         {
             EndChorus(true);
+            _shatterT = -1f;
             foreach (string flag in flags)
             {
                 int stage = StageOf(flag);
                 if (stage < 0) continue;
                 foreach (string line in _stages[stage].Lines) _chorusLines.Add(Strings.Scene(line));
             }
+            _chorusT = 0f;
+            ChorusPull = 0f;
+        }
+
+        /// <summary>
+        /// 대화 동안 정해 둔 문구들을 동공에서 차례로 꺼내 합친 조각들의 목소리처럼 눈 둘레에 떠다니게 한다.
+        /// lines(씬 문구 key 또는 원문)를 사용하며, _chorusLines, _chorusT, _chorusEndT, ChorusPull, 글 칸을 바꾼다.
+        /// </summary>
+        public void BeginChorusLines(IReadOnlyList<string> lines)
+        {
+            EndChorus(true);
+            _shatterT = -1f;
+            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
             _chorusT = 0f;
             ChorusPull = 0f;
         }
@@ -221,8 +252,20 @@ namespace EyeMaze
             }
             _chorusLines.Clear();
             _chorusEndT = -1f;
+            _shatterT = -1f;
             ChorusPull = 0f;
             foreach (TMP_Text label in _lines) label.enabled = false;
+        }
+
+        /// <summary>
+        /// 떠다니는 목소리를 들킨 모습으로 깨뜨린다. 글이 붉게 변해 떨다가 글자마다 흩어지며 사라지고, 다 사라지면 목소리를 끝낸다. 목소리가 없거나 이미 깨지는 중이면 아무것도 하지 않는다.
+        /// 입력값은 없으며, _shatterT를 바꾼다.
+        /// </summary>
+        public void ShatterChorus()
+        {
+            if (_chorusLines.Count == 0 || _shatterT >= 0f) return;
+            _shatterT = 0f;
+            _chorusEndT = -1f;
         }
 
         /// <summary>
@@ -232,6 +275,15 @@ namespace EyeMaze
         private void AdvanceChorus(float dt)
         {
             _chorusT += dt;
+            if (_shatterT >= 0f)
+            {
+                _shatterT += dt;
+                if (_shatterT >= _shatterShakeSeconds + _shatterBreakSeconds)
+                {
+                    EndChorus(true);
+                    return;
+                }
+            }
             float endAlpha = 1f;
             if (_chorusEndT >= 0f)
             {
@@ -273,8 +325,54 @@ namespace EyeMaze
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
                 color.a *= emerge * endAlpha * (1f - _chorusPullFade * pull) * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_chorusT * 2f + i * 1.7f)));
-                label.color = color;
+                if (_shatterT >= 0f) ShatterLine(label, i, color, unit);
+                else label.color = color;
             }
+        }
+
+        /// <summary>
+        /// 깨지는 중인 목소리 줄 하나를 붉게 칠하고 떨게 하며, 떠는 시간이 지나면 글자마다 흩어지게 한다.
+        /// label, 줄 번호 index, 지금 색 color, 바깥 반지름의 캔버스 길이 unit, _shatterT와 들켰을 때 설정을 사용하며, 글 칸의 색, 자리, 글자 꼭짓점을 바꾼다.
+        /// </summary>
+        private void ShatterLine(TMP_Text label, int index, Color color, float unit)
+        {
+            float red = Mathf.Clamp01(_shatterT / (_shatterShakeSeconds * 0.4f));
+            Color shattered = new Color(_shatterColor.r, _shatterColor.g, _shatterColor.b, Mathf.Max(color.a, _shatterColor.a * red));
+            Color result = Color.Lerp(color, shattered, red);
+            // 떠는 폭은 깨지기 직전까지 점점 커진다.
+            float shake = _shatterShake * unit * Mathf.Lerp(0.4f, 1f, Mathf.Clamp01(_shatterT / _shatterShakeSeconds));
+            label.rectTransform.anchoredPosition += new Vector2(Mathf.PerlinNoise(_shatterT * 25f, index * 3.1f) - 0.5f, Mathf.PerlinNoise(index * 5.7f, _shatterT * 25f) - 0.5f) * 2f * shake;
+            float broken = Mathf.Clamp01((_shatterT - _shatterShakeSeconds) / _shatterBreakSeconds);
+            result.a *= 1f - broken * broken;
+            // 색을 바꾸면 글 그림을 다시 만들므로, 색을 먼저 칠한 뒤 글자 꼭짓점을 옮긴다.
+            label.color = result;
+            if (broken > 0f) ScatterLetters(label, index, broken, unit);
+        }
+
+        /// <summary>
+        /// 글자마다 제 방향으로 날아가며 돌게 글자 꼭짓점을 옮긴다. 방향과 회전은 줄과 글자 번호로 정해 매 프레임 같다.
+        /// label, 줄 번호 index, 흩어진 정도 broken(0~1), unit, _shatterDistance, _shatterSpin을 사용하며, 글 칸의 꼭짓점을 바꾼다.
+        /// </summary>
+        private void ScatterLetters(TMP_Text label, int index, float broken, float unit)
+        {
+            label.ForceMeshUpdate();
+            TMP_TextInfo info = label.textInfo;
+            float eased = 1f - (1f - broken) * (1f - broken);
+            // 캔버스 길이를 글 칸의 크기 배율로 나눠 글 칸 안의 길이로 바꾼다.
+            float distance = _shatterDistance * unit * eased / Mathf.Max(0.01f, label.rectTransform.localScale.x);
+            for (int c = 0; c < info.characterCount; c++)
+            {
+                TMP_CharacterInfo ch = info.characterInfo[c];
+                if (!ch.isVisible) continue;
+                float seed = index * 31.7f + c * 7.3f;
+                float angle = Mathf.PerlinNoise(seed, 0.5f) * 720f;
+                Vector3 move = Shapes.Polar(distance * Mathf.Lerp(0.5f, 1.2f, Mathf.PerlinNoise(0.5f, seed)), angle) + Vector3.down * distance * 0.4f * eased;
+                Quaternion spin = Quaternion.Euler(0f, 0f, (Mathf.PerlinNoise(seed, seed) - 0.5f) * 2f * _shatterSpin * eased);
+                Vector3[] vertices = info.meshInfo[ch.materialReferenceIndex].vertices;
+                Vector3 center = (vertices[ch.vertexIndex] + vertices[ch.vertexIndex + 2]) * 0.5f;
+                for (int v = 0; v < 4; v++) vertices[ch.vertexIndex + v] = center + spin * (vertices[ch.vertexIndex + v] - center) + move;
+            }
+            label.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices);
         }
 
         /// <summary>

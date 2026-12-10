@@ -1,17 +1,19 @@
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace EyeMaze
 {
     /// <summary>
     /// 기억 조각 세트를 합친 뒤 내담자와 나누는 대화. 대화 CSV의 장면에서 시작해 상황 글과 선택지를 보이고, 고른 선택지의 반응 줄을 한 줄씩 보인 뒤 다음 장면으로 간다.
-    /// 다음 장면이 없으면 끝난다. 엔딩이 걸린 선택지(실패)는 반응을 보인 뒤 같은 장면으로 돌아온다.
-    /// 대화하는 동안 그 세트 조각들의 마음의 목소리가 눈 둘레를 계속 떠다닌다. 글과 선택지는 FragmentDialogue를 거쳐 공통 대화 화면에 보인다.
+    /// 다음 장면이 없으면 끝난다. 엔딩이 걸린 선택지(실패)를 고르면 그 순간 속마음이 깨지고 눈이 동요하며, 반응과 그 엔딩 줄을 보인 뒤 원래 상담처럼 이번 상담을 실패로 적고, 이 씬과 들어올 때의 상태를 기억한 뒤 화면이 어두워지며 실패 씬으로 간다. 게임오버 창은 실패 씬에서 기록을 다 쓴 뒤 뜬다.
+    /// 대화하는 동안 지금 내담자의 심정(정해 두지 않았으면 그 세트 조각들의 마음의 목소리)이 눈 둘레를 계속 떠다닌다. 글과 선택지는 FragmentDialogue를 거쳐 공통 대화 화면에 보인다.
     /// </summary>
     public class ClientTalk : MonoBehaviour
     {
-        private enum Phase { Idle, Choosing, Reply }
+        private enum Phase { Idle, Choosing, Reply, Ending, Leaving }
 
         [Header("연결")]
         [Tooltip("장면, 선택지, 반응 줄을 읽는 대화 CSV")]
@@ -20,6 +22,18 @@ namespace EyeMaze
         [SerializeField] private FragmentDialogue _dialogue;
         [Tooltip("대화하는 동안 속마음을 띄우는 마음의 목소리")]
         [SerializeField] private PupilVoice _voice;
+        [Tooltip("실패 선택지를 골랐을 때 동요하는 눈")]
+        [SerializeField] private EyePanic _panic;
+
+        [Header("실패")]
+        [Tooltip("실패로 적을 내담자의 상담 기록")]
+        [SerializeField] private HologramProfile _clientProfile;
+        [Tooltip("화면을 어둡게 하며 실패 씬을 불러오는 씬 전환")]
+        [SerializeField] private SceneTransition _transition;
+        [Tooltip("실패 엔딩 뒤에 불러올 실패 씬 이름. 빌드 설정에 들어 있어야 한다")]
+        [SerializeField] private string _failScene = "FacilityFail";
+        [Tooltip("씬 전환의 어두운 정도를 칠할 공통 UI의 화면 전환 그림")]
+        [SerializeField] private Image _fadeOverlay;
 
         [Header("글")]
         [Tooltip("큰따옴표로 시작하는 줄(내담자의 말)의 이름 칸과 대화 기록에 쓸 이름")]
@@ -34,6 +48,9 @@ namespace EyeMaze
         private readonly List<string> _shownTexts = new List<string>();
         private string[] _lines = new string[0];
         private int _line;
+        // 실패 씬에서 이 씬을 다시 할 때 되돌릴, 이 씬에 들어올 때의 플래그와 상담 기록
+        private HashSet<string> _entryFlags;
+        private HologramRecords.State _entryRecords;
 
         /// <summary>대화가 진행 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -43,27 +60,36 @@ namespace EyeMaze
             _script = DialogueScript.Get(_dialogueCsv);
         }
 
+        void Start()
+        {
+            _entryFlags = Flags.Snapshot();
+            _entryRecords = HologramRecords.Snapshot();
+        }
+
         void Update()
         {
-            // 반응 줄을 넘기면 다음 줄을 쓴다. 선택지는 FragmentDialogue가 고른 번호로 Choose를 부른다.
-            if (_phase == Phase.Reply && !_dialogue.IsOpen) NextLine();
+            // 반응 줄과 엔딩 줄을 넘기면 다음 줄을 쓴다. 선택지는 FragmentDialogue가 고른 번호로 Choose를 부른다.
+            if ((_phase == Phase.Reply || _phase == Phase.Ending) && !_dialogue.IsOpen) NextLine();
+            // 이 씬에는 게임 흐름이 없어, 실패 씬으로 넘어가는 동안의 어둠을 여기서 칠한다.
+            if (_phase == Phase.Leaving) _fadeOverlay.color = new Color(0f, 0f, 0f, _transition.Fade);
         }
 
         /// <summary>
-        /// 장면 id에서 대화를 시작하고, 함께 띄울 조각들의 마음의 목소리를 꺼낸다. 장면이 없으면 아무것도 하지 않는다.
-        /// sceneId, voiceFlags(속마음을 띄울 조각 플래그들)와 대화 CSV를 사용하며, _phase, _node, 마음의 목소리, 대화 화면을 바꾼다.
+        /// 장면 id에서 대화를 시작하고, 눈 둘레에 지금 내담자의 심정을 띄운다. 심정이 없으면 합친 조각들의 마음의 목소리를 띄운다. 장면이 없으면 아무것도 하지 않는다.
+        /// sceneId, voiceFlags(합친 조각 플래그들), thoughts(대화 동안의 심정 문구들)와 대화 CSV를 사용하며, _phase, _node, 마음의 목소리, 대화 화면을 바꾼다.
         /// </summary>
-        public void Play(string sceneId, IReadOnlyList<string> voiceFlags)
+        public void Play(string sceneId, IReadOnlyList<string> voiceFlags, IReadOnlyList<string> thoughts)
         {
             DialogueScript.Node node = _script.Find(sceneId);
             if (node == null) return;
-            _voice.BeginChorus(voiceFlags);
+            if (thoughts.Count > 0) _voice.BeginChorusLines(thoughts);
+            else _voice.BeginChorus(voiceFlags);
             Enter(node);
         }
 
         /// <summary>
-        /// 대화를 바로 멈추고 대화 칸, 선택지, 마음의 목소리를 숨긴다. 진행 중이 아니면 아무것도 하지 않는다.
-        /// 입력값은 없으며, _phase, 대화 칸, 선택지, 마음의 목소리를 바꾼다.
+        /// 대화를 바로 멈추고 대화 칸, 선택지, 마음의 목소리, 눈의 동요를 숨긴다. 진행 중이 아니면 아무것도 하지 않는다.
+        /// 입력값은 없으며, _phase, 대화 칸, 선택지, 마음의 목소리, 눈의 동요를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -71,6 +97,7 @@ namespace EyeMaze
             _phase = Phase.Idle;
             _dialogue.HideNow();
             _voice.EndChorus(true);
+            _panic.Stop();
         }
 
         /// <summary>
@@ -99,6 +126,12 @@ namespace EyeMaze
         {
             if (_phase != Phase.Choosing || index < 0 || index >= _shown.Count) return;
             _choice = _shown[index];
+            // 실패 선택지는 고른 순간 들킨 것이라 속마음이 깨지고 눈이 동요한다.
+            if (!string.IsNullOrEmpty(_choice.Ending))
+            {
+                _voice.ShatterChorus();
+                _panic.Begin();
+            }
             _lines = string.IsNullOrEmpty(_choice.Response) ? new string[0] : _choice.Response.Split('\n');
             _line = -1;
             _phase = Phase.Reply;
@@ -114,21 +147,22 @@ namespace EyeMaze
             _line++;
             if (_line >= _lines.Length)
             {
-                FinishChoice();
+                if (_phase == Phase.Ending) ProceedAfterFail();
+                else FinishChoice();
                 return;
             }
             _dialogue.Say(Strings.Scene(_clientName), _lines[_line]);
         }
 
         /// <summary>
-        /// 고른 선택지의 반응을 다 보인 뒤 갈 곳을 정한다. 엔딩이 걸린 선택지는 같은 장면으로 돌아오고, 다음 장면이 있으면 그 장면으로, 없으면 대화를 끝낸다.
+        /// 고른 선택지의 반응을 다 보인 뒤 갈 곳을 정한다. 엔딩이 걸린 선택지는 그 엔딩 줄로, 다음 장면이 있으면 그 장면으로, 없으면 대화를 끝낸다.
         /// _choice, _node, 대화 CSV를 사용하며, _phase, 대화 화면, 마음의 목소리를 바꾼다.
         /// </summary>
         private void FinishChoice()
         {
             if (!string.IsNullOrEmpty(_choice.Ending))
             {
-                Enter(_node);
+                BeginEnding(_choice.Ending);
                 return;
             }
             DialogueScript.Node next = _script.Find(_choice.Goto);
@@ -140,6 +174,39 @@ namespace EyeMaze
             _phase = Phase.Idle;
             _dialogue.Close();
             _voice.EndChorus(false);
+        }
+
+        /// <summary>
+        /// 엔딩의 상황 글과 대사를 한 줄씩 보이기 시작한다. 대화 CSV에 그 엔딩이 없으면 바로 실패 씬으로 간다.
+        /// endingId와 대화 CSV의 엔딩들을 사용하며, _lines, _line, _phase, 대화 화면을 바꾼다.
+        /// </summary>
+        private void BeginEnding(string endingId)
+        {
+            EndingDef ending = EndingScript.Get(_dialogueCsv).Endings.Find(e => e.Id == endingId);
+            List<string> lines = new List<string>();
+            if (ending != null)
+            {
+                if (!string.IsNullOrEmpty(ending.Situation)) lines.Add(ending.Situation);
+                lines.AddRange(ending.Lines);
+            }
+            _lines = lines.ToArray();
+            _line = -1;
+            _phase = Phase.Ending;
+            NextLine();
+        }
+
+        /// <summary>
+        /// 엔딩 줄을 다 보인 뒤 원래 상담처럼 이번 상담 칸을 실패로 적고, 이 씬과 들어올 때의 상태를 기억한 뒤 화면을 어둡게 하며 실패 씬을 불러오기 시작한다.
+        /// _clientProfile, 지금까지 마친 상담 수, _entryFlags, _entryRecords, _failScene을 사용하며, 대화 칸, 상담 기록의 실패 칸, 기억한 실패 씬, 씬 전환, _phase를 바꾼다.
+        /// </summary>
+        private void ProceedAfterFail()
+        {
+            _dialogue.Close();
+            // 실패 씬에서 손님이 나가면 이번 상담 칸이 열리므로 그 칸을 실패로 적는다.
+            HologramRecords.MarkFailed(_clientProfile, HologramRecords.Consulted(_clientProfile));
+            CounselRetry.Remember(SceneManager.GetActiveScene().name, false, _entryFlags, _entryRecords);
+            _transition.BeginLoad(_failScene, 0f, false);
+            _phase = Phase.Leaving;
         }
     }
 }

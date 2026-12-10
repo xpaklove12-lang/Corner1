@@ -38,6 +38,14 @@ namespace EyeMaze
         [SerializeField] private MemoryOrbGraphic _result;
         [Tooltip("결론 구슬 아래에 새기는 결론 문장 글")]
         [SerializeField] private TMP_Text _conclusionLabel;
+        [Tooltip("합치는 동안 화면 위쪽에 의문 문장을 띄우는 자막. 비우면 의문을 띄우지 않는다")]
+        [SerializeField] private CenterCaption _question;
+        [Tooltip("의문 문장 글. 떠 있는 동안 제자리에서 살짝씩 움직인다")]
+        [SerializeField] private RectTransform _questionText;
+        [Tooltip("의문 문장이 움직이는 폭(캔버스 단위)")]
+        [SerializeField] private Vector2 _questionDrift = new Vector2(6f, 4f);
+        [Tooltip("의문 문장이 움직이는 빠르기")]
+        [SerializeField, Min(0f)] private float _questionDriftSpeed = 0.6f;
 
         [Header("조합 차례")]
         [Tooltip("차례대로 하는 조합들")]
@@ -127,6 +135,8 @@ namespace EyeMaze
         private Canvas _canvas;
         private Phase _phase = Phase.Idle;
         private int _step;
+        // 의문 문장 글의 처음 자리
+        private Vector2 _questionHome;
         // 단계 안에서 지난 시간과 장면 전체에서 지난 시간(일렁임에 쓴다), 충격파가 퍼진 시간(음수면 없음)
         private float _t;
         private float _clock;
@@ -161,6 +171,7 @@ namespace EyeMaze
 
         void Awake()
         {
+            if (_questionText != null) _questionHome = _questionText.anchoredPosition;
             _root = (RectTransform)transform;
             _canvas = GetComponent<Canvas>();
             _pieceColor = _pieces[0].color;
@@ -174,6 +185,23 @@ namespace EyeMaze
         void LateUpdate()
         {
             if (_phase != Phase.Idle) Advance(Time.deltaTime);
+            ShowQuestion();
+        }
+
+        /// <summary>
+        /// 조각이 모여 합쳐지는 동안 화면 위쪽에 이번 조합의 의문 문장을 띄워 제자리에서 살짝씩 움직이게 하고, 결론 문장을 새기기 시작하면 내린다. 의문 자막이 없는 씬에서는 건너뛴다.
+        /// _phase, 이번 차례의 의문, 움직임 설정을 사용하며, 자막의 보이는지와 글, 글의 자리를 바꾼다.
+        /// </summary>
+        private void ShowQuestion()
+        {
+            if (_question == null) return;
+            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling || _phase == Phase.Merging;
+            string text = gathering ? _steps[_step].Question : "";
+            bool show = text.Length > 0;
+            _question.SetShown(show, show ? Strings.Scene(text) : null);
+            float time = Time.time * _questionDriftSpeed;
+            Vector2 drift = new Vector2(Mathf.PerlinNoise(time, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, time) - 0.5f) * 2f;
+            _questionText.anchoredPosition = _questionHome + Vector2.Scale(drift, _questionDrift);
         }
 
         /// <summary>
@@ -241,6 +269,12 @@ namespace EyeMaze
         /// step 번호를 사용하며, 장면 id를 반환한다. 대화가 없으면 빈 문자열이다.
         /// </summary>
         public string TalkSceneOf(int step) => _steps[step].TalkScene ?? "";
+
+        /// <summary>
+        /// 조합 차례 뒤 대화 동안 떠다니는 지금 내담자의 심정을 돌려준다.
+        /// step 번호를 사용하며, 심정 문구들을 반환한다. 없으면 빈 목록이다.
+        /// </summary>
+        public IReadOnlyList<string> TalkThoughtsOf(int step) => _steps[step].TalkThoughts;
 
         /// <summary>
         /// 조각, 이름, 결론 구슬, 결론 문장, 궤적과 충격파 선을 모두 숨긴다.
