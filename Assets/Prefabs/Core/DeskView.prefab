@@ -28303,6 +28303,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: -5468336561951819966, guid: 9a61a20db2aa56742ab36687add95656, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ddb4a6f755c82c649bdbf07d6ca79935, type: 2}
     - target: {fileID: -5467825090951312191, guid: 9a61a20db2aa56742ab36687add95656, type: 3}
       propertyPath: m_StaticEditorFlags
       value: 1

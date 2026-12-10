@@ -656,26 +656,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 만남 도중에 길을 바꾼다. 깊이 옵션을 켠 미로는 지금 깊이까지 모두 새로 만들되 문은 있던 칸에 두고, 그 밖의 미로는 keepLayer 층을 남기고 새로 만든다.
-        /// newSeed, keepLayer, keepGateRing, keepGateSector(깊이 옵션이 꺼진 미로에서 제자리에 둘 문)를 사용하며, 미로의 벽과 문을 바꾼다.
-        /// </summary>
-        public void ChangeWalls(int newSeed, int keepLayer, int keepGateRing = -1, int keepGateSector = -1)
-        {
-            if (!_depthMode) { Generate(newSeed, keepLayer, keepGateRing, keepGateSector); return; }
-            var gates = new Dictionary<int, int>();
-            foreach (MazeGate gate in GetComponentsInChildren<MazeGate>(true)) gates[gate.Ring] = gate.Sector;
-            _seed = newSeed;
-            GenerateByDepth(-1, -1, -1, gates);
-        }
-
-        /// <summary>
         /// 깊이 옵션을 켠 미로의 벽을 깊이마다 한 미로로 새로 만든다. 길이 층을 넘나들고, 동공 쪽 문은 그 깊이의 입구에서 길로 가장 먼 칸에 둔다.
         /// 앞 깊이의 가장 먼 칸이 다음 깊이의 입구 문 칸이 된다. 잠긴 문은 깊이 경계와 동공 입구에만 있다.
         /// keepLayer(0 이상이면 그 층이 있는 깊이는 그대로 둔다), keepGateRing과 keepGateSector(그 고리의 문은 그 칸에 둔다)를 사용하며,
-        /// fixedGates(고리별 문 칸)를 주면 그 고리의 문은 모두 그 칸에 둔다.
         /// 다시 만드는 깊이의 층 벽 묶음, 문, 무늬 벽, _hasPattern을 바꾼다.
         /// </summary>
-        private void GenerateByDepth(int keepLayer, int keepGateRing, int keepGateSector, Dictionary<int, int> fixedGates = null)
+        private void GenerateByDepth(int keepLayer, int keepGateRing, int keepGateSector)
         {
             int keepDepth = keepLayer >= 0 ? DepthOfLayer(keepLayer) : -1;
             var containers = new Dictionary<int, Transform>();
@@ -706,12 +692,10 @@ namespace EyeMaze
                 if (depth == keepDepth) { farFromAbove = -1; continue; }
                 // 다음 깊이의 입구는 앞 깊이에서 가장 먼 칸이다. 앞 깊이를 그대로 두었으면 무작위로 둔다.
                 int entrance = depth == 0 ? -1 : r0 - 1 == keepGateRing ? keepGateSector : farFromAbove >= 0 ? farFromAbove : rng.Next(_sectors);
-                if (fixedGates != null && fixedGates.TryGetValue(r0 - 1, out int fixedEntrance)) entrance = fixedEntrance;
                 MazeLayerPlanner.LayerPlan plan = Planner.PlanDepth(depth, r0, r1, entrance, warnings,
                     out List<(MazeWall.Kind, int, int)> keys, out Dictionary<(MazeWall.Kind, int, int), int> pattern);
                 bool last = r1 == _rings - 1;
                 if (last && r1 == keepGateRing) plan.Pupil = keepGateSector;
-                if (last && fixedGates != null && fixedGates.TryGetValue(r1, out int fixedPupil)) plan.Pupil = fixedPupil;
                 farFromAbove = plan.Pupil;
 
                 foreach ((MazeWall.Kind kind, int ring, int sector) k in keys)

@@ -22,8 +22,6 @@ namespace EyeMaze
         // 층 맞추기 퍼즐을 열어 둔 파편, 다 맞춘 퍼즐 안에서 파편 글을 읽는 중인지
         private MemoryFragment _puzzleFragment;
         private bool _puzzleReading;
-        // 파편을 주워 글이 다 끝나면 길을 바꿔야 하는지
-        private bool _mazeChangePending;
 
         /// <summary>
         /// 파편을 다룰 묶음을 받아 만든다.
@@ -132,19 +130,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 주운 파편의 글, 혼잣말, 퍼즐이 모두 끝나고 미로를 걷는 상태가 되면 길을 바꾼다.
-        /// _mazeChangePending과 상황 판단을 사용하며, _mazeChangePending과 RespawnMaze가 바꾸는 상태를 바꾼다.
-        /// </summary>
-        public void TickMazeChange()
-        {
-            if (!_mazeChangePending || S.Mode != Mode.Gaze || S.InAbyss || IsPuzzleOpen) return;
-            if (_ctx.Triggers.HasPendingPickup || _ctx.Judge.TextHoldsMaze || _ctx.Judge.IsBlinking || _ctx.Judge.DivePlaying
-                || _ctx.Keys.Pending || _ctx.Combine.IsCombining) return;
-            _mazeChangePending = false;
-            _ctx.Explorer.RespawnMaze();
-        }
-
-        /// <summary>
         /// 층 맞추기 퍼즐이 닫힌 뒤 처리한다. 풀었으면 이미 주운 상태라 시선만 되돌리고, 그만뒀으면 시선이 칸을 벗어났다 다시 들어올 때 다시 열리게 한다.
         /// solved와 _puzzleFragment를 사용하며, _puzzleFragment, 시선 표시, _pickupWait를 바꾼다.
         /// </summary>
@@ -191,7 +176,6 @@ namespace EyeMaze
             _ctx.Combine.QueueHint();
             FinishFragmentRead();
             _ctx.Inventory.NotifyAdded(f.Flag);
-            _mazeChangePending = true;
         }
 
         /// <summary>
@@ -214,13 +198,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 만남을 다시 시작할 때 읽는 중이던 파편을 잊는다.
-        /// 입력값은 없으며, _pickedFragment와 _mazeChangePending을 바꾼다.
+        /// 입력값은 없으며, _pickedFragment를 바꾼다.
         /// </summary>
-        public void ForgetPicked()
-        {
-            _pickedFragment = null;
-            _mazeChangePending = false;
-        }
+        public void ForgetPicked() => _pickedFragment = null;
 
         /// <summary>
         /// 만남을 다시 시작할 때 지금 손님 파편을 모두 줍지 않은 상태로 되돌린다.

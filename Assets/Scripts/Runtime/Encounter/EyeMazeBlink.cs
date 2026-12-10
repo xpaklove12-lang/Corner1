@@ -21,7 +21,7 @@ namespace EyeMaze
         [SerializeField] private float _blinkInterval = 8f;
         [Tooltip("깜빡임 연출 후보 목록. 쓸 후보는 아래 번호로 고른다")]
         [SerializeField] private BlinkTurnPreset[] _blinkPresets = CreateDefaultPresets();
-        [Tooltip("시간 경과 깜빡임에 쓸 후보 번호 (0부터). 0은 F5 벽 바뀜, 1은 F6 회전")]
+        [Tooltip("시간 경과 깜빡임에 쓸 후보 번호 (0부터). 1은 F6 후보")]
         [SerializeField] private int _blinkPresetIndex = DEFAULT_PRESET_INDEX;
         [SerializeField] private MazeWallChangeEffect _wallChange = new MazeWallChangeEffect();
         [SerializeField, Range(0f, 1f)] private float _blinkAmount;
@@ -107,8 +107,8 @@ namespace EyeMaze
             _blinkCloseFrom = 0f;
             // 평소 깜빡임에서만 감기는 소리를 내도록 추가
             _blinkSoundPending = true;
-            // 벽이 바뀌는 후보면 눈을 뜨기 시작할 때 맵 바뀌는 소리를 낸다.
-            _rippleSoundPending = _activePreset.ChangeKind != BlinkChangeKind.Rotate;
+            // 평소 깜빡임에서는 맵 바뀌는 소리를 내지 않도록 추가
+            _rippleSoundPending = false;
             _blinkTurnFrom = _mazeTurnDeg;
             float sectorDeg = Maze != null ? Maze.SectorDeg : 0f;
             int sectors = UnityEngine.Random.Range(_blinkTurnMinSectors, _blinkTurnMaxSectors + 1);
@@ -302,7 +302,7 @@ namespace EyeMaze
                 else CommitRotation();
             }
             // 경련 끝 벽 변화에서 눈을 뜨기 시작해 동공 파문이 퍼지는 순간 맵 바뀌는 소리를 내도록 추가
-            if (_rippleSoundPending && next >= openFrom + _wallChange.StartDelay)
+            if (_rippleSoundPending && next >= openFrom)
             {
                 _rippleSoundPending = false;
                 if (_wallChange.IsPlaying) GameSound.Play(SoundCue.MazeRipple);
@@ -333,7 +333,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 눈이 완전히 감긴 순간 길을 새로 만들고 벽 변화 연출을 준비한다. 깊이 미로는 지금 깊이 전체가, 그 밖에는 시선의 층을 뺀 층이 바뀐다.
+        /// 눈이 완전히 감긴 순간 시선이 있는 층을 뺀 층의 벽과 문을 새로 만들고 벽 변화 연출을 준비한다.
         /// 시선의 층과, 문을 연 뒤라면 방금 연 문의 고리와 칸을 사용하며, 미로의 벽과 _wallChange의 연출 상태를 바꾼다.
         /// </summary>
         private void CommitWallChange()
@@ -341,13 +341,11 @@ namespace EyeMaze
             EyeMazeDoorFx door = _context.DoorFx;
             // 문을 연 뒤 다가간 채 감긴 화면은 어두운 이 순간 원래 크기와 자리로 돌림
             if (door.ChangePending) door.EndZoom();
-            // 깊이 미로는 시선의 층까지 바뀌므로 시선을 지금 칸 가운데에 세운다.
-            if (Maze.DepthMode) _context.SettleGaze();
-            int keepLayer = Maze.DepthMode ? -1 : Maze.LayerOfRing(Cursor.Ring);
+            int keepLayer = Maze.LayerOfRing(Cursor.Ring);
             _wallChange.Capture(Maze, keepLayer);
             // 문을 연 뒤의 미로 변화에서는 방금 연 문을 같은 자리에 둠
             int gateRing = door.ChangePending ? door.GateRing : -1;
-            Maze.ChangeWalls(UnityEngine.Random.Range(1, 999999), keepLayer, gateRing, door.GateSector);
+            Maze.Generate(UnityEngine.Random.Range(1, 999999), keepLayer, gateRing, door.GateSector);
             _wallChange.Begin();
         }
 
