@@ -77,7 +77,8 @@ MonoBehaviour:
   _fixedStrapColor: {r: 0.5, g: 1, b: 0.55, a: 0.7}
   _fixedStrapWidth: 0.025
   _fixedStrapPin: 0.06
-  _fixedStrapReach: 0.8
+  _fixedStrapLength: 0.11
+  _fixedStrapTilt: 40
   _fixedStrapStart: 0.21
   _warpPrefab: {fileID: 1817509217319657234, guid: c4a34257d9cb3bb4eaa64254a2623a71, type: 3}
   _vanishSeconds: 0.35

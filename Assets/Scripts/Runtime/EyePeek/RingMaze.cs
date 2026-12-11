@@ -74,16 +74,18 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
-        [Tooltip("고정 노드 양옆에서 그 층의 길을 따라 뻗어 노드를 붙잡아 두는 선의 색")]
+        [Tooltip("고정 노드 양옆에서 바닥(미로 안쪽)으로 비스듬히 내려 못 박은 선의 색")]
         [SerializeField] private Color _fixedStrapColor = new Color(0.5f, 1f, 0.55f, 0.7f);
-        [Tooltip("고정 노드를 붙잡는 선의 두께")]
+        [Tooltip("못 박은 선의 두께")]
         [SerializeField, Min(0.005f)] private float _fixedStrapWidth = 0.025f;
-        [Tooltip("고정 노드를 붙잡는 선 끝 고정점의 지름")]
+        [Tooltip("못 박은 선 끝 못 머리의 지름")]
         [SerializeField, Min(0f)] private float _fixedStrapPin = 0.06f;
-        [Tooltip("붙잡는 선이 칸 끝까지 뻗는 정도 (칸 절반 폭에 대한 비율)")]
-        [SerializeField, Range(0.3f, 1f)] private float _fixedStrapReach = 0.8f;
-        [Tooltip("붙잡는 선이 노드 가운데에서 떨어져 시작하는 거리. 노드 테두리 바로 바깥에 둔다")]
-        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.21f;
+        [Tooltip("못 박은 선의 길이. 노드 테두리에서 못 머리까지")]
+        [SerializeField, Min(0f)] private float _fixedStrapLength = 0.11f;
+        [Tooltip("못 박은 선이 옆에서 바닥 쪽으로 기운 각도(도). 0이면 길을 따라 옆으로, 90이면 곧장 안쪽으로 내린다")]
+        [SerializeField, Range(0f, 90f)] private float _fixedStrapTilt = 40f;
+        [Tooltip("못 박은 선이 시작하는 거리 (노드 가운데에서). 노드 테두리 바로 바깥에 둔다")]
+        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.2f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
@@ -544,34 +546,32 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고정 노드 양옆에서 그 층의 길(호)을 따라 칸 끝 가까이까지 뻗는 선과 끝 고정점을 놓아, 노드가 그 자리에 붙잡혀 있음을 보인다.
-        /// 선은 노드 그림 묶음 아래에 두어 노드와 함께 옅어지고 사라진다. 노드 view, 노드 배치 n, 붙잡는 선 설정, 층 반지름, 칸 수, SizeScale을 사용하며, 선과 고정점을 놓는다.
+        /// 고정 노드 양옆에서 바닥(미로 안쪽, 동공 쪽)으로 비스듬히 짧은 선을 내리고 끝에 못 머리를 박아, 노드가 그 자리에 못 박혀 있음을 보인다.
+        /// 짧아서 좁은 안쪽 층에서도 칸 안에 들어온다. 선은 노드 그림 묶음 아래에 두어 노드와 함께 옅어지고 사라진다.
+        /// 노드 view, 노드 배치 n, 못 박은 선 설정, SizeScale을 사용하며, 선과 못 머리를 놓는다.
         /// </summary>
         private void PlaceStraps(RingNodeView view, RingNode n)
         {
-            if (_fixedStrapColor.a <= 0f) return;
-            const int SEGMENTS = 6;
+            if (_fixedStrapColor.a <= 0f || _fixedStrapLength <= 0f) return;
             Transform body = view.Body;
             float scale = Mathf.Max(1e-4f, SizeScale);
-            float radius = MidRadius(n.Ring);
-            float center = SectorAngle(n.Sector);
-            float start = _fixedStrapStart * SizeScale / radius * Mathf.Rad2Deg;
-            float end = 180f / Layout.Sectors * _fixedStrapReach;
-            if (end <= start) return;
-            for (int side = -1; side <= 1; side += 2)
+            Vector3 center = CellPoint(n.Ring, n.Sector);
+            Vector3 inward = -center.normalized;
+            Vector3 side = new Vector3(-inward.y, inward.x, 0f);
+            float tilt = _fixedStrapTilt * Mathf.Deg2Rad;
+            for (int s = -1; s <= 1; s += 2)
             {
-                Vector3 previous = body.InverseTransformPoint(transform.TransformPoint(Shapes.Polar(radius, center + side * start)));
-                for (int k = 1; k <= SEGMENTS; k++)
-                {
-                    float angle = center + side * Mathf.Lerp(start, end, k / (float)SEGMENTS);
-                    Vector3 next = body.InverseTransformPoint(transform.TransformPoint(Shapes.Polar(radius, angle)));
-                    PlaceBar($"붙잡는 선 {(side < 0 ? "왼" : "오른")} {k}", body, previous, next, _fixedStrapColor, _fixedStrapWidth / scale).sortingOrder = _sortingOrder;
-                    previous = next;
-                }
+                Vector3 dir = side * (s * Mathf.Cos(tilt)) + inward * Mathf.Sin(tilt);
+                Vector3 from = center + dir * (_fixedStrapStart * SizeScale);
+                Vector3 to = from + dir * (_fixedStrapLength * SizeScale);
+                Vector3 localFrom = body.InverseTransformPoint(transform.TransformPoint(from));
+                Vector3 localTo = body.InverseTransformPoint(transform.TransformPoint(to));
+                string label = s < 0 ? "왼" : "오른";
+                PlaceBar($"못 박은 선 {label}", body, localFrom, localTo, _fixedStrapColor, _fixedStrapWidth / scale).sortingOrder = _sortingOrder;
                 if (_fixedStrapPin <= 0f) continue;
                 SpriteRenderer pin = PlacePrefab(_discPrefab, body);
-                pin.name = $"고정점 {(side < 0 ? "왼" : "오른")}";
-                pin.transform.localPosition = previous;
+                pin.name = $"못 머리 {label}";
+                pin.transform.localPosition = localTo;
                 pin.transform.localScale = Vector3.one * (_fixedStrapPin / scale);
                 Color pinColor = _fixedStrapColor;
                 pinColor.a = 1f;
