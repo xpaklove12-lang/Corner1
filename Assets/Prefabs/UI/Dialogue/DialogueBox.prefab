@@ -1172,7 +1172,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1.25
-  m_Text: "\uBC18\uC751 \uC608\uC2DC\uC785\uB2C8\uB2E4."
+  m_Text: 
 --- !u!114 &4399948398699521566
 MonoBehaviour:
   m_ObjectHideFlags: 0
