@@ -166,6 +166,7 @@ namespace EyeMaze
                     if (GUILayout.Button("저장 (Ctrl+S)", EditorStyles.toolbarButton)) Save();
                 using (new EditorGUI.DisabledScope(!_editable))
                     if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) Publish();
+                if (GUILayout.Button("모두 게임에 반영", EditorStyles.toolbarButton)) PublishAll();
                 if (GUILayout.Button("다시 읽기", EditorStyles.toolbarButton)) Reload();
                 if (GUILayout.Button("모두 보기", EditorStyles.toolbarButton)) _graph.FrameAll();
                 string snapshot = _doc != null ? ScenarioSync.SnapshotOf(Path.GetFileNameWithoutExtension(_path)) : null;
@@ -441,6 +442,89 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// DialogueSource 폴더의 모든 Markdown 문서를 검사해 각 짝인 CSV로 한꺼번에 반영한다.
+        /// 현재 열려 있는 문서에 저장하지 않은 수정이 있으면 먼저 저장하고, 오류가 있는 문서는 건너뛰며 결과를 오류 목록과 상태 글에 남긴다.
+        /// </summary>
+        private void PublishAll()
+        {
+            _graph.CommitInlineEdit();
+            if (_doc != null && _dirty && !Save()) return;
+
+            List<string> files = Documents();
+            if (files.Count == 0)
+            {
+                ShowIssues(new List<DialogueSourceIssue>(), "반영할 Markdown 문서가 없다.");
+                return;
+            }
+
+            var allErrors = new List<DialogueSourceIssue>();
+            var allWarnings = new List<string>();
+            int updated = 0, unchanged = 0, canceled = 0, failed = 0;
+
+            foreach (string path in files)
+            {
+                string fileName = Path.GetFileName(path);
+                DialogueSourceDocument doc;
+                if (path == _path && _doc != null && _editable)
+                {
+                    doc = _doc;
+                }
+                else
+                {
+                    var parseIssues = new List<DialogueSourceIssue>();
+                    string raw = File.ReadAllText(path, Utf8);
+                    doc = DialogueMarkdown.Parse(raw, parseIssues);
+                    if (parseIssues.Count > 0)
+                    {
+                        failed++;
+                        foreach (DialogueSourceIssue issue in parseIssues)
+                        {
+                            allErrors.Add(new DialogueSourceIssue
+                            {
+                                Line = issue.Line,
+                                Entry = path == _path ? issue.Entry : -1,
+                                Message = $"[{fileName}] {issue.Message}",
+                            });
+                        }
+                        continue;
+                    }
+                }
+
+                DialogueSourcePublisher.Check check = DialogueSourcePublisher.Publish(path, doc, out string message);
+                foreach (string w in check.Warnings) allWarnings.Add($"[{fileName}] {w}");
+                if (check.Errors.Count > 0)
+                {
+                    failed++;
+                    foreach (DialogueSourceIssue err in check.Errors)
+                    {
+                        allErrors.Add(new DialogueSourceIssue
+                        {
+                            Line = err.Line,
+                            Entry = path == _path ? err.Entry : -1,
+                            Message = $"[{fileName}] {err.Message}",
+                        });
+                    }
+                }
+                else if (message.Contains("이미 같은 내용")) unchanged++;
+                else if (message.Contains("취소")) canceled++;
+                else updated++;
+            }
+
+            var summary = new List<string>();
+            if (updated > 0) summary.Add($"{updated}개 반영");
+            if (unchanged > 0) summary.Add($"{unchanged}개 변경 없음");
+            if (canceled > 0) summary.Add($"{canceled}개 취소");
+            if (failed > 0) summary.Add($"{failed}개 오류");
+            ShowIssues(allErrors, "모두 게임에 반영: " + string.Join(", ", summary));
+            _warnings.AddRange(allWarnings);
+            if (allErrors.Count > 0 && allErrors[0].Entry >= 0)
+            {
+                Select(allErrors[0].Entry);
+                _graph.Reveal(allErrors[0].Entry);
+            }
+        }
+
+        /// <summary>
         /// 오류 목록과 상태 글을 바꾸고 오류 노드를 표시한다.
         /// issues와 status를 사용하며, 오류 목록과 노드 표시를 바꾼다.
         /// </summary>
@@ -571,7 +655,7 @@ namespace EyeMaze
             {
                 var lines = new StringBuilder();
                 foreach (int c in refs) lines.Append("· ").Append(Describe(c)).Append('\n');
-                string key = e.Section == DialogueSourceDocument.SECTION_SCENE ? "goto" : "ending";
+                string key = e.Section == DialogueSourceDocument.SECTION_SCENE || e.Section == DialogueSourceDocument.SECTION_LINE ? "goto" : "ending";
                 if (!EditorUtility.DisplayDialog($"{e.Section} {e.Id} 삭제",
                     $"이 {e.Section}을(를) 가리키는 선택지 {refs.Count}개의 {key}를 비우고 지운다.\n\n{lines}", "연결을 비우고 삭제", "취소")) return;
             }
