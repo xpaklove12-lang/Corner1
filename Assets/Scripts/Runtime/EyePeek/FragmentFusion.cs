@@ -128,13 +128,11 @@ namespace EyeMaze
         [Tooltip("결론 문장을 한 글자 새기는 시간(초)")]
         [SerializeField, Min(0f)] private float _secondsPerChar = 0.08f;
         [Tooltip("결론 문장이 동공 아래로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField] private float _conclusionOffset = 0.45f;
+        [SerializeField] private float _conclusionOffset = 0.38f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
+        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.1f;
         [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 문장이 이보다 길면 띄어쓰기 자리에서 줄을 나눠 홍채 안에 둔다")]
-        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.6f;
-        [Tooltip("한 글자가 새겨질 때 그 글자가 커졌다 돌아오는 느낌을 주는, 새긴 직후 문장 전체의 크기 배율")]
-        [SerializeField, Min(1f)] private float _stampPunch = 1.04f;
+        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.3f;
         [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _releaseSeconds = 0.5f;
 
@@ -804,8 +802,8 @@ namespace EyeMaze
         private float WidthOf(string text) => _conclusionLabel.GetPreferredValues(text).x;
 
         /// <summary>
-        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 글자가 새겨지는 동안 문장이 살짝 커졌다 돌아온다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지를 바꾼다.
+        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 한다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 글자 크기, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceConclusion(Vector2 pupil, float unit)
         {
@@ -822,9 +820,6 @@ namespace EyeMaze
             _conclusionLabel.color = conclusion;
             RectTransform rect = _conclusionLabel.rectTransform;
             rect.anchoredPosition = pupil + Vector2.down * (_conclusionOffset * unit);
-            // 새 글자가 새겨진 직후 문장이 살짝 커졌다 돌아와 글자를 찍는 느낌을 준다.
-            float sinceChar = _secondsPerChar > 0f && _stamped < _conclusionText.Length ? (_t % _secondsPerChar) / _secondsPerChar : 1f;
-            rect.localScale = Vector3.one * Mathf.Lerp(_stampPunch, 1f, sinceChar);
         }
 
         /// <summary>
