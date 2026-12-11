@@ -538,7 +538,7 @@ namespace EyeMaze
             var lines = new List<string>();
             foreach (Csv.Row r in DialogueSourceCsv.Read(text, new List<string>(), out _))
             {
-                if (r["section"] != Csv.SECTION_LINE || !DialogueSourceDocument.IsWakeId(r["id"])) continue;
+                if (r["section"] != Csv.SECTION_LINE || !DialogueSourceDocument.IsWakeMainId(r["id"])) continue;
                 string t = r["text"].Replace("\\n", "\n");
                 if (t.Length > 0) lines.AddRange(t.Split('\n'));
             }

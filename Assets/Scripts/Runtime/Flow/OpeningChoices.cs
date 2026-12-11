@@ -26,6 +26,7 @@ namespace EyeMaze
         {
             public string Id = "";
             public string Goto = "";
+            public int MainStartLine = -1;
             public readonly List<string> Lines = new List<string>();
             public readonly List<WakeOption> Choices = new List<WakeOption>();
             public bool IsMain => EndingScript.IsWakeMainId(Id);
@@ -52,6 +53,10 @@ namespace EyeMaze
         public bool HasCurrentLine => _blockIndex >= 0 && _blockIndex < _blocks.Count && _lineInBlock >= 0 && _lineInBlock < _blocks[_blockIndex].Lines.Count;
         public string CurrentLine => HasCurrentLine ? _blocks[_blockIndex].Lines[_lineInBlock] : "";
         public int PlayedLineIndex => _playedLineIndex;
+        /// <summary>효과음 매칭용 메인 독백 기준 줄 번호. 분기 대사창 재생 중에는 -1이다.</summary>
+        public int SoundLineIndex => HasCurrentLine && _blocks[_blockIndex].IsMain && _blocks[_blockIndex].MainStartLine >= 0
+            ? _blocks[_blockIndex].MainStartLine + _lineInBlock
+            : -1;
         /// <summary>오프닝 흐름 끝에서 특정 장면(scene)으로 이어지도록 지정된 ID. 없으면 빈 값이다.</summary>
         public string TargetSceneId { get; private set; } = "";
 
@@ -67,6 +72,7 @@ namespace EyeMaze
             var allLines = new List<string>();
             var errors = new List<string>();
             WakeBlock current = null;
+            int mainLineCount = 0;
 
             foreach (Csv.Row row in Csv.Read(asset, errors))
             {
@@ -81,6 +87,7 @@ namespace EyeMaze
                     if (startNew)
                     {
                         current = new WakeBlock { Id = id, Goto = go };
+                        if (current.IsMain) current.MainStartLine = mainLineCount;
                         if (!_byId.ContainsKey(id)) _byId[id] = _blocks.Count;
                         _blocks.Add(current);
                     }
@@ -89,6 +96,7 @@ namespace EyeMaze
                         string[] parts = text.Split('\n');
                         current.Lines.AddRange(parts);
                         allLines.AddRange(parts);
+                        if (current.IsMain) mainLineCount += parts.Length;
                     }
                 }
                 else if (section == "wake_choice")

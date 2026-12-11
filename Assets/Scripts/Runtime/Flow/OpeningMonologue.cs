@@ -294,10 +294,10 @@ namespace EyeMaze
         {
             // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
             string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
-            int soundIndex = UseBlockFlow ? _choices.PlayedLineIndex : _index;
+            int soundIndex = UseBlockFlow ? _choices.SoundLineIndex : _index;
             Typewriter.SetText(_text, line);
-            // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가
-            GameSound.NoteMonologueLine(soundIndex);
+            // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가 (분기 대사 중에는 메인 줄 번호를 건드리지 않는다)
+            if (soundIndex >= 0) GameSound.NoteMonologueLine(soundIndex);
         }
 
         // 넘김 표시를 마지막 줄 끝에 놓는 메서드 추가
