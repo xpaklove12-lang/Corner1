@@ -65,7 +65,9 @@ namespace EyeMaze
         private static readonly Color EDGE_HOVER = new Color(1f, 0.92f, 0.45f);
         private static readonly Color MULTI_SELECTED = new Color(0.45f, 0.8f, 1f);
         private static readonly Color MARQUEE_FILL = new Color(0.45f, 0.8f, 1f, 0.12f);
-        private static readonly Color ERROR = new Color(1f, 0.35f, 0.3f);
+        private static readonly Color ERROR = new Color(1f, 0.25f, 0.22f);
+        private static readonly Color ERROR_HEADER = new Color(0.76f, 0.14f, 0.14f);
+        private static readonly Color ERROR_TINT = new Color(1f, 0.18f, 0.18f, 0.16f);
         private static readonly Color REPLY_TEXT = new Color(0.72f, 0.72f, 0.74f);
         private static readonly Color SUMMARY_TEXT = new Color(0.6f, 0.75f, 0.9f);
         private static readonly Color TOKEN_TEXT = new Color(1f, 0.82f, 0.4f);
@@ -817,11 +819,15 @@ namespace EyeMaze
             Rect r = ToView(n.Rect);
             if (!new Rect(Vector2.zero, _view.size).Overlaps(r)) return;
             Rect body = BodyRect(n);
+            bool hasError = HasError(n);
             EditorGUI.DrawRect(r, n.Kind == NodeKind.Choice || n.Kind == NodeKind.Option ? CHOICE_BODY : NODE_BODY);
+            if (hasError) EditorGUI.DrawRect(body, ERROR_TINT);
             var header = new Rect(r.x, r.y, r.width, HEADER_HEIGHT * _state.Zoom);
-            EditorGUI.DrawRect(header, n.Header);
+            EditorGUI.DrawRect(header, hasError ? ERROR_HEADER : n.Header);
             float toggle = (n.Collapsible ? 16f : 0f) * _state.Zoom;
-            GUI.Label(new Rect(header.x + 4f, header.y + 2f * _state.Zoom, header.width - 8f - toggle, header.height), n.Title + (n.Tag.Length > 0 ? "   [" + n.Tag + "]" : ""), _title);
+            string tag = n.Tag.Length > 0 ? "   [" + n.Tag + "]" : "";
+            if (hasError) tag += "   [오류]";
+            GUI.Label(new Rect(header.x + 4f, header.y + 2f * _state.Zoom, header.width - 8f - toggle, header.height), n.Title + tag, _title);
             if (n.Collapsible) GUI.Label(CollapseRect(n), n.Collapsed ? "▸" : "▾", _title);
 
             for (int k = 0; k < n.Items.Count; k++)
@@ -848,14 +854,32 @@ namespace EyeMaze
                 if (summaryHeight > 0f) ClippedLabel(new Rect(ir.x + 10f * _state.Zoom, ir.yMax - summaryHeight, ir.width - 10f * _state.Zoom, summaryHeight), body, item.Summary, _small);
             }
 
-            if (n.HasPort) EditorGUI.DrawRect(ToView(PortRect(n)), _linkPort != PortKind.None && n.Key == _linkFromKey ? SELECTED : GOTO_EDGE);
+            if (n.HasPort) EditorGUI.DrawRect(ToView(PortRect(n)), _linkPort != PortKind.None && n.Key == _linkFromKey ? SELECTED : hasError ? ERROR : GOTO_EDGE);
             if (n.Kind != NodeKind.Terminal) DrawResizeHandle(n);
             bool dropHighlight = _linkPort != PortKind.None && CanDropOn(n) && ToView(n.Rect).Contains(_linkMouse);
             bool selected = n.Entry >= 0 && n.Entry == Selected;
             if (dropHighlight) Outline(r, DROP_TARGET);
+            else if (hasError)
+            {
+                Outline(r, ERROR, 3f);
+                if (selected) Outline(new Rect(r.x + 2f, r.y + 2f, r.width - 4f, r.height - 4f), SELECTED, 1.5f);
+            }
             else if (selected) Outline(r, SELECTED);
             else if (SelectedNodes.Contains(n.Key)) Outline(r, MULTI_SELECTED);
-            else if (n.Entry >= 0 && ErrorEntries.Contains(n.Entry)) Outline(r, ERROR);
+        }
+
+        /// <summary>
+        /// 노드에 오류가 걸린 항목이 있는지 본다. 반응 노드는 연결된 선택지의 오류도 함께 표시한다.
+        /// n을 사용하며, 오류가 있으면 true를 반환한다.
+        /// </summary>
+        private bool HasError(Node n)
+        {
+            if (n == null || ErrorEntries.Count == 0) return false;
+            if (n.Entry >= 0 && ErrorEntries.Contains(n.Entry)) return true;
+            if (n.Choice >= 0 && ErrorEntries.Contains(n.Choice)) return true;
+            foreach (Item item in n.Items)
+                if (item.Entry >= 0 && ErrorEntries.Contains(item.Entry)) return true;
+            return false;
         }
 
         /// <summary>
@@ -936,14 +960,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 사각형 테두리를 그린다.
-        /// r과 color를 사용한다.
+        /// r, color, thickness(두께)를 사용한다.
         /// </summary>
-        private static void Outline(Rect r, Color color)
+        private static void Outline(Rect r, Color color, float thickness = 2f)
         {
-            EditorGUI.DrawRect(new Rect(r.x - 2f, r.y - 2f, r.width + 4f, 2f), color);
-            EditorGUI.DrawRect(new Rect(r.x - 2f, r.yMax, r.width + 4f, 2f), color);
-            EditorGUI.DrawRect(new Rect(r.x - 2f, r.y, 2f, r.height), color);
-            EditorGUI.DrawRect(new Rect(r.xMax, r.y, 2f, r.height), color);
+            EditorGUI.DrawRect(new Rect(r.x - thickness, r.y - thickness, r.width + thickness * 2f, thickness), color);
+            EditorGUI.DrawRect(new Rect(r.x - thickness, r.yMax, r.width + thickness * 2f, thickness), color);
+            EditorGUI.DrawRect(new Rect(r.x - thickness, r.y, thickness, r.height), color);
+            EditorGUI.DrawRect(new Rect(r.xMax, r.y, thickness, r.height), color);
         }
 
         /// <summary>
@@ -1108,10 +1132,11 @@ namespace EyeMaze
                     continue;
                 }
                 bool hovered = i == _hoveredEdge && _linkPort == PortKind.None;
-                Color color = hovered ? EDGE_HOVER : edge.Color;
+                bool edgeError = !edge.IsFlow && !edge.IsDashed && HasError(edge.FromNode);
+                Color color = hovered ? EDGE_HOVER : edgeError ? ERROR : edge.Color;
                 if (edge.IsFlow) Flow(edge.From, edge.To, color, hovered);
                 else if (edge.IsDashed) Guide(edge.From, edge.To, edge.Label, color, hovered);
-                else Arrow(edge.From, edge.To, color, edge.Label, hovered);
+                else Arrow(edge.From, edge.To, color, edge.Label, hovered || edgeError);
             }
 
             // 오프닝 외 일반 문구(@greet, @abyss 등)와 결말 사이의 순서 안내 점선을 그린다.

@@ -67,6 +67,7 @@ namespace EyeMaze
                 foreach (string actor in TalkActors(check.Rows))
                     AddRuntime(check, $"필드 대사 {actor}", TalkScript.Parse(asset, actor).Errors);
                 CheckEndingTargets(check, doc, ending);
+                CheckDialogueFlow(check, doc);
             }
             finally
             {
@@ -285,15 +286,100 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 상담 장면의 흐름에서 빠져나갈 수 없는 순환 갇힘(무한 루프)을 찾는다.
+        /// 모든 선택지가 다른 장면으로만 이어지고 뒤로가기(back)도 막혀 있어 결말·@maze·@next·대화 종료로 빠져나갈 수 없는 장면을 오류로 보고한다.
+        /// check와 doc을 사용하며, 문제가 있는 장면을 check.Errors에 남긴다.
+        /// </summary>
+        private static void CheckDialogueFlow(Check check, DialogueSourceDocument doc)
+        {
+            var sceneIndex = new Dictionary<string, int>();
+            var scenes = new List<int>();
+            for (int i = 0; i < doc.Entries.Count; i++)
+            {
+                DialogueSourceEntry e = doc.Entries[i];
+                if (e.Section != DialogueSourceDocument.SECTION_SCENE || e.Id.Length == 0) continue;
+                if (!sceneIndex.ContainsKey(e.Id)) sceneIndex[e.Id] = i;
+                scenes.Add(i);
+            }
+            if (scenes.Count == 0) return;
+
+            int rootEntry = -1;
+            foreach (int s in scenes)
+                if (doc.Entries[s].Get("trigger").Length == 0) { rootEntry = s; break; }
+
+            // 출구(결말, @maze, @next, 빈 goto, 한마디 장면)에 도달할 수 있는 장면을 역방향으로 전파한다.
+            var canExit = new HashSet<int>();
+            var edges = new Dictionary<int, List<int>>();
+            foreach (int s in scenes)
+            {
+                DialogueSourceEntry scene = doc.Entries[s];
+                List<int> choices = doc.ChoicesOf(s);
+                edges[s] = new List<int>();
+                if (choices.Count == 0)
+                {
+                    if (scene.Get("trigger").Length > 0) canExit.Add(s);
+                    continue;
+                }
+                bool exit = false;
+                foreach (int c in choices)
+                {
+                    DialogueSourceEntry choice = doc.Entries[c];
+                    string go = choice.Get("goto"), end = choice.Get("ending");
+                    if (end.Length > 0 || go.Length == 0 || go == DialogueSourceEdits.MAZE_GOTO || go == DialogueSourceEdits.NEXT_SCENE_GOTO)
+                    {
+                        exit = true;
+                        continue;
+                    }
+                    if (sceneIndex.TryGetValue(go, out int target)) edges[s].Add(target);
+                }
+                string back = scene.Get("back");
+                if (rootEntry >= 0 && s != rootEntry && back != DialogueScript.NoBack && back != DialogueScript.NoExit)
+                    edges[s].Add(rootEntry);
+                if (exit) canExit.Add(s);
+            }
+
+            bool changed = true;
+            while (changed)
+            {
+                changed = false;
+                foreach (int s in scenes)
+                {
+                    if (canExit.Contains(s)) continue;
+                    foreach (int next in edges[s])
+                    {
+                        if (canExit.Contains(next)) { canExit.Add(s); changed = true; break; }
+                    }
+                }
+            }
+
+            foreach (int s in scenes)
+            {
+                if (canExit.Contains(s)) continue;
+                DialogueSourceEntry scene = doc.Entries[s];
+                if (doc.ChoicesOf(s).Count == 0) continue;
+                check.Errors.Add(new DialogueSourceIssue
+                {
+                    Line = scene.SourceLine,
+                    Entry = s,
+                    Message = $"[진행 불가] '{scene.Id}' 장면이 순환에 갇혀 결말이나 다음 단계(@maze/@next)로 빠져나갈 수 없다.",
+                });
+            }
+        }
+
+        /// <summary>
         /// 오프닝 장소 선택과 분기·합류 규칙을 본다. wake_choice는 오프닝 독백 뒤에 오고 글이 있어야 하며,
-        /// wake_choice와 오프닝 line의 goto는 문서 내 오프닝 line을 가리키고 순환하지 않아야 한다.
+        /// wake_choice와 오프닝 line의 goto는 문서 내 오프닝 line 또는 scene을 가리키고 순환(선택지 경유 포함)하지 않아야 한다.
         /// check를 사용하며, 오류와 경고를 check에 더한다.
         /// </summary>
         private static void CheckOpening(Check check)
         {
             var wakeIds = new HashSet<string>();
             var sceneIds = new HashSet<string>();
-            var lineGotos = new Dictionary<string, (string target, DialogueSourceCsv.Row row)>();
+            var wakeEntryById = new Dictionary<string, DialogueSourceCsv.Row>();
+            var wakeLineCountById = new Dictionary<string, int>();
+            var wakeEdges = new Dictionary<string, List<(string target, DialogueSourceCsv.Row row)>>();
+            string currentWakeId = "";
+
             foreach (DialogueSourceCsv.Row r in check.Rows)
             {
                 if (r["section"] == DialogueSourceDocument.SECTION_SCENE && r["id"].Length > 0)
@@ -301,10 +387,34 @@ namespace EyeMaze
                     sceneIds.Add(r["id"]);
                     continue;
                 }
-                if (r["section"] != DialogueSourceDocument.SECTION_LINE || !DialogueSourceDocument.IsWakeId(r["id"])) continue;
-                wakeIds.Add(r["id"]);
-                string go = r["goto"];
-                if (go.Length > 0 && go != EndingScript.EndGoto && !lineGotos.ContainsKey(r["id"])) lineGotos[r["id"]] = (go, r);
+                if (r["section"] == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(r["id"]))
+                {
+                    string id = r["id"];
+                    currentWakeId = id;
+                    wakeIds.Add(id);
+                    if (!wakeEntryById.ContainsKey(id)) wakeEntryById[id] = r;
+                    if (!wakeLineCountById.ContainsKey(id)) wakeLineCountById[id] = 0;
+                    if (r["text"].Length > 0) wakeLineCountById[id]++;
+                    if (!wakeEdges.ContainsKey(id)) wakeEdges[id] = new List<(string, DialogueSourceCsv.Row)>();
+                    string go = r["goto"];
+                    if (go.Length > 0 && go != EndingScript.EndGoto) wakeEdges[id].Add((go, r));
+                    continue;
+                }
+                if (r["section"] == DialogueSourceDocument.SECTION_WAKE_CHOICE && r["id"] != EndingScript.UnlinkedWake && DialogueSourceDocument.IsWakeId(r["id"]))
+                {
+                    string go = r["goto"];
+                    if (go.Length > 0 && go != EndingScript.EndGoto && currentWakeId.Length > 0 && r["id"] == currentWakeId)
+                    {
+                        if (!wakeEdges.ContainsKey(currentWakeId)) wakeEdges[currentWakeId] = new List<(string, DialogueSourceCsv.Row)>();
+                        wakeEdges[currentWakeId].Add((go, r));
+                    }
+                }
+            }
+
+            foreach (KeyValuePair<string, int> kv in wakeLineCountById)
+            {
+                if (kv.Value == 0)
+                    check.Errors.Add(Issue(wakeEntryById[kv.Key], $"[오프닝] '{kv.Key}' 대사창에 대사가 없어 진행할 수 없다."));
             }
 
             int wakeLines = 0;
@@ -340,22 +450,35 @@ namespace EyeMaze
                     check.Warnings.Add($"Markdown {r.SourceLine}줄: {WAKE_CHOICE_TOKEN}가 장소 선택보다 먼저 나와 빈칸으로 보인다.");
             }
 
-            // 오프닝 line의 goto가 순환(무한 루프)을 만들지 않는지 확인한다.
-            foreach (KeyValuePair<string, (string target, DialogueSourceCsv.Row row)> kv in lineGotos)
+            // 오프닝 line과 wake_choice를 거치는 모든 goto 경로에서 순환(무한 루프)을 찾는다.
+            var reportedCycleEntries = new HashSet<int>();
+            var visitState = new Dictionary<string, int>();
+            void Dfs(string node)
             {
-                var visited = new HashSet<string> { kv.Key };
-                string cur = kv.Value.target;
-                while (cur.Length > 0 && lineGotos.TryGetValue(cur, out var next))
+                visitState[node] = 1;
+                if (wakeEdges.TryGetValue(node, out List<(string target, DialogueSourceCsv.Row row)> list))
                 {
-                    if (!visited.Add(cur))
+                    foreach (var edge in list)
                     {
-                        check.Errors.Add(Issue(kv.Value.row, $"[오프닝] '{kv.Key}'에서 시작하는 goto 연결이 순환한다."));
-                        break;
+                        if (!wakeIds.Contains(edge.target) || edge.target == node) continue;
+                        visitState.TryGetValue(edge.target, out int st);
+                        if (st == 1)
+                        {
+                            if (reportedCycleEntries.Add(edge.row.Entry))
+                                check.Errors.Add(Issue(edge.row, $"[오프닝] '{node}' → '{edge.target}' 연결이 순환(무한 루프)을 만든다."));
+                        }
+                        else if (st == 0)
+                        {
+                            Dfs(edge.target);
+                        }
                     }
-                    cur = next.target;
                 }
-                if (cur == kv.Key && kv.Value.target != kv.Key)
-                    check.Errors.Add(Issue(kv.Value.row, $"[오프닝] '{kv.Key}'에서 시작하는 goto 연결이 순환한다."));
+                visitState[node] = 2;
+            }
+            foreach (string id in wakeIds)
+            {
+                visitState.TryGetValue(id, out int st);
+                if (st == 0) Dfs(id);
             }
         }
 
