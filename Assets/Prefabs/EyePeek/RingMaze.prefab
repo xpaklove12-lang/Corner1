@@ -72,8 +72,10 @@ MonoBehaviour:
   _nodeRadius: 0.17
   _nodeWidth: 0.05
   _nodeFillAlpha: 0.22
+  _pointerStyle: 1
   _pointerLengthRatio: 0.9
   _pointerWidthRatio: 0.8
+  _pointerStrokeRatio: 0.8
   _rotatingNodeColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   _fixedNodeColor: {r: 0.5, g: 1, b: 0.55, a: 1}
   _oneShotDashes: 15

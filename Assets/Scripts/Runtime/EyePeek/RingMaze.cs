@@ -69,7 +69,7 @@ namespace EyeMaze
         [Tooltip("노드 속을 채우는 진하기 (노드 색 알파에 대한 비율). 0이면 테두리만 그린다")]
         [SerializeField, Range(0f, 1f)] private float _nodeFillAlpha = 0.22f;
         [Tooltip("노드 안에서 날아갈 방향을 보여 주는 모양. 세모, 꺾쇠, 겹꺾쇠, 점(날아갈 쪽에 치우친 점), 바늘(가운데에서 날아갈 쪽으로 뻗은 선)")]
-        [SerializeField] private PointerStyle _pointerStyle = PointerStyle.Triangle;
+        [SerializeField] private PointerStyle _pointerStyle = PointerStyle.Chevron;
         [Tooltip("방향 표시의 길이 (노드 크기에 대한 비율)")]
         [SerializeField, Range(0.1f, 1.6f)] private float _pointerLengthRatio = 0.9f;
         [Tooltip("방향 표시의 폭 (노드 크기에 대한 비율). 세모는 밑변, 꺾쇠는 벌어진 폭, 점은 지름이다")]
@@ -735,11 +735,13 @@ namespace EyeMaze
             switch (_pointerStyle)
             {
                 case PointerStyle.Chevron:
-                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * length * 0.15f, dir, side, length * 0.5f, width * 0.5f), _pointerStrokeRatio, 4);
+                    // 끝과 날개 끝의 한가운데가 노드 가운데에 오게 둔다.
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * length * 0.25f, dir, side, length * 0.5f, width * 0.5f), _pointerStrokeRatio, 4);
                     break;
                 case PointerStyle.DoubleChevron:
-                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center - dir * length * 0.12f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
-                    AddPointerLine($"{shapeName} 둘째", parent, color, made, ChevronPoints(center + dir * length * 0.28f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    // 앞 꺾쇠 끝에서 뒤 꺾쇠 날개 끝까지의 한가운데가 노드 가운데에 오게 둔다.
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center - dir * length * 0.01f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    AddPointerLine($"{shapeName} 둘째", parent, color, made, ChevronPoints(center + dir * length * 0.39f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
                     break;
                 case PointerStyle.Dot:
                     // 아주 짧은 선에 둥근 끝을 달아 꽉 찬 점을 날아갈 쪽에 치우쳐 둔다.
