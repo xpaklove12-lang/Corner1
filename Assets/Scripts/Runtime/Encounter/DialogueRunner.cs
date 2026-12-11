@@ -478,7 +478,23 @@ namespace EyeMaze
             _situationShownNode = node.Id;
             string situation = node.Situation;
             if (string.IsNullOrEmpty(situation)) return;
-            if (Messages.Unread && !string.IsNullOrEmpty(S.Message))
+            bool unread = Messages.Unread && !string.IsNullOrEmpty(S.Message);
+            IReadOnlyList<string> lines = node.SituationLines;
+            if (lines.Count > 1)
+            {
+                var lead = new List<string>();
+                if (unread) lead.Add(S.Message);
+                for (int i = 0; i < lines.Count - 1; i++) lead.Add(lines[i]);
+                _response.Begin(lead.ToArray(), null, true);
+                _pendingSituation = situation;
+                if (!unread)
+                {
+                    S.Message = lines[0];
+                    GameSound.NoteSceneLine(node.Id);
+                    LogShownLine(lines[0]);
+                }
+            }
+            else if (unread)
             {
                 // 지금 줄을 한 줄짜리 결과로 다시 세워, 넘기면 상황 글로 바뀌게 한다.
                 _response.Begin(new[] { S.Message }, null, _response.LogLines);

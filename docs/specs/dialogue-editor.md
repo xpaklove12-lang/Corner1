@@ -1,6 +1,6 @@
 # 대사 파일
 
-접두어 `EDITOR` · 다음 번호 `EDITOR-26`
+접두어 `EDITOR` · 다음 번호 `EDITOR-27`
 
 한 인물·회차의 등장 대화, 상담 선택지, 결말을 대사 CSV 하나에 적고, 게임이 그 파일로 상담과 결말을 실행한다. 대사 원본은 같은 이름의 Markdown이고, Obsidian과 Unity 대사 편집기에서 고친 뒤 "게임에 반영"으로 CSV를 만든다.
 
@@ -126,6 +126,14 @@ Obsidian Script Writer 노트에서 "Unity에 적용"을 누르면 노트가 프
 - `Flags.md`는 `## flag ID` 형식으로 파편·결론·플래그 항목을 담으며, "게임에 반영" 시 `Assets/Data/Flags.csv`를 갱신하고 플래그 정의를 다시 읽는다.
 - `UI.md`는 `## ui 키` 형식으로 공용 UI·홀로그램 문구를 담으며, "게임에 반영" 시 `Assets/Data/Loc/UI.csv`를 갱신하고 공용 문구를 다시 읽는다.
 
+### 여러 줄 상황글 (EDITOR-26)
+
+장면(`scene`)의 상황글도 여러 줄(문단)로 적을 수 있고, 게임에서는 Space/클릭으로 한 줄씩 넘기며 보여 준 뒤 마지막 줄에서 선택지를 띄운다.
+
+- Markdown(`## scene ID`)에서 빈 줄로 문단을 나누면 CSV에 같은 `scene` ID의 연속 줄로 나가고, `back`·`trigger` 같은 장면 설정은 첫 줄에만 붙는다.
+- 대사 편집기에서 `scene` 노드의 속성 칸(`+ 줄 추가`)과 더블클릭(Shift+Enter)으로 상황글 줄을 여러 개 편집할 수 있다.
+- 책상 상담(`DialogueRunner`)과 미로 내담자 대화(`ClientTalk`) 모두 상황글 앞 줄을 한 줄씩 넘긴 뒤 마지막 줄과 함께 선택지를 보여 준다.
+
 ## 레거시
 
 ### 에디터 도구 없음 (EDITOR-15)
@@ -194,6 +202,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-24 | `DialogueGraphView.HitEdge`, `DialogueGraphView.DropLink`, `DialogueSourceEdits.LinkWakeChoice`, `DialogueSourceEdits.LinkLine` |
 | EDITOR-23 | `EndingScript.Parse`, `FragmentFusion.FusionDataOf`, `EyePanic.LoadWords` |
 | EDITOR-25 | `DialogueSourcePublisher.CsvPathOf`, `DialogueSourceCsv.ToRows`, `DialogueSourceDocument.IsFlagDocument` |
+| EDITOR-26 | `DialogueScript.AddSceneLine`, `DialogueRunner.ShowSituationInDialogue`, `ClientTalk.Enter` |
 
 ### 메모
 

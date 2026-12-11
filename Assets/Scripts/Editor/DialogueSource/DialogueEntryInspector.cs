@@ -177,6 +177,7 @@ namespace EyeMaze
             }
 
             string multiLabel = e.Section == DialogueSourceDocument.SECTION_WAKE_CHOICE ? "장소 선택지 (한 칸이 선택지 하나)"
+                : e.Section == DialogueSourceDocument.SECTION_SCENE ? "상황 글 (한 칸이 CSV 한 줄)"
                 : e.Section == DialogueSourceDocument.SECTION_FUSION ? "대화 중 심정 (한 칸이 CSV 한 줄)"
                 : e.Section == DialogueSourceDocument.SECTION_UI ? "한국어 문구 (한 칸이 CSV 한 줄)"
                 : "대사 (한 칸이 CSV 한 줄)";
