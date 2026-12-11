@@ -21,12 +21,19 @@ namespace EyeMaze
 
         /// <summary>다음 씬으로 넘어가는 중인지</summary>
         public bool IsLeaving => _leaving;
+        /// <summary>앞 씬에서 어두운 화면으로 넘어와 아직 밝아지는 중인지. 다 밝아지면 거짓이다.</summary>
+        public bool IsArriving => _arrivalFade > 0f;
 
-        void Start()
+        void Awake()
         {
+            // 다른 컴포넌트의 Start가 화면이 밝아지는 중인지 물을 수 있게 넘어온 방식을 Awake에서 읽는다.
             // 눈으로 파고들어 넘어왔는지는 이 씬에서 쓰지 않고, 어두운 화면으로 넘어왔는지만 쓴다.
             bool arrived = SceneTransition.ConsumeArrival(out bool _);
             _arrivalFade = arrived ? 1f : 0f;
+        }
+
+        void Start()
+        {
             PaintFade();
         }
 

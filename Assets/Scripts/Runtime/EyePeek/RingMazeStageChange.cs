@@ -94,6 +94,8 @@ namespace EyeMaze
         private ParticleSystem _leftDust;
         // 파동 뒤에 새 미로를 나타낼지
         private bool _showNext;
+        // 맵 바뀌는 소리를 아직 내지 않았는지. 장면 시각이 처음 흐르는 프레임에 낸다.
+        private bool _rippleSoundPending;
 
         /// <summary>스테이지가 바뀌는 장면이 재생 중인지</summary>
         public bool IsPlaying => _t >= 0f;
@@ -103,6 +105,8 @@ namespace EyeMaze
         public bool HoldBeforeAppear { get; set; }
         /// <summary>참이면 HoldBeforeAppear처럼 새 미로가 나타나기 직전에서 기다린다. 동공 안의 코어가 다 맺히기를 기다릴 때 쓴다.</summary>
         public bool HoldForCore { get; set; }
+        /// <summary>참이면 장면을 시작 자리에서 멈춰 두고 파동 선을 숨긴다. 거짓이 되면 파동과 맵 바뀌는 소리가 함께 시작한다. 화면이 다 밝아지기를 기다릴 때 쓴다.</summary>
+        public bool HoldAtStart { get; set; }
         /// <summary>새 미로가 나타나기 직전 자리에 닿았는지. 새 미로를 나타내지 않는 장면에서는 늘 거짓이다.</summary>
         public bool WaitingToAppear => IsPlaying && _showNext && _t >= AppearStartSeconds;
 
@@ -114,9 +118,9 @@ namespace EyeMaze
         private float TotalSeconds => _showNext ? BuiltSeconds + _soulSeconds : _rippleSeconds + _dustLineFadeSeconds;
 
         /// <summary>
-        /// 장면을 시작한다. 미로의 지금 그림을 떼어 옛 미로로 삼고, 파동과 먼지를 준비한 뒤 맵 바뀌는 소리를 낸다.
+        /// 장면을 시작한다. 미로의 지금 그림을 떼어 옛 미로로 삼고, 파동과 먼지를 준비한다. 맵 바뀌는 소리는 Tick에서 장면 시각이 처음 흐를 때 난다.
         /// showNext면 부른 뒤 새 스테이지를 불러오고 Tick을 부르면 새 미로가 숨은 채로 시작한다. 아니면 옛 미로가 다 흩어지면 끝나고 미로는 비어 있다.
-        /// showNext와 _maze의 그림과 모양 설정을 사용하며, _showNext, _ghostRoot, _ghosts, _ripple, _dust, Appear, _t를 바꾼다.
+        /// showNext와 _maze의 그림과 모양 설정을 사용하며, _showNext, _ghostRoot, _ghosts, _ripple, _dust, Appear, _t, _rippleSoundPending을 바꾼다.
         /// </summary>
         public void Begin(bool showNext)
         {
@@ -127,12 +131,12 @@ namespace EyeMaze
             _dust = MakeDust();
             Appear = 0f;
             _t = 0f;
-            GameSound.Play(SoundCue.MazeRipple);
+            _rippleSoundPending = true;
         }
 
         /// <summary>
-        /// 옛 미로 없이 새 미로가 나타나는 장면만 시작한다. 씬을 시작할 때처럼 지금 미로를 숨긴 채 파동이 동공에서 퍼진 뒤 스테이지가 바뀔 때와 같이 나타난다. 맵 바뀌는 소리를 낸다.
-        /// 부른 뒤 Tick을 부르면 미로가 숨은 채로 시작한다. _maze의 모양 설정을 사용하며, _showNext, _ghosts, _ripple, _dust, Appear, _t를 바꾼다.
+        /// 옛 미로 없이 새 미로가 나타나는 장면만 시작한다. 씬을 시작할 때처럼 지금 미로를 숨긴 채 파동이 동공에서 퍼진 뒤 스테이지가 바뀔 때와 같이 나타난다. 맵 바뀌는 소리는 Tick에서 장면 시각이 처음 흐를 때 난다.
+        /// 부른 뒤 Tick을 부르면 미로가 숨은 채로 시작한다. _maze의 모양 설정을 사용하며, _showNext, _ghosts, _ripple, _dust, Appear, _t, _rippleSoundPending을 바꾼다.
         /// </summary>
         public void BeginAppear()
         {
@@ -143,18 +147,27 @@ namespace EyeMaze
             _dust = MakeDust();
             Appear = 0f;
             _t = 0f;
-            GameSound.Play(SoundCue.MazeRipple);
+            _rippleSoundPending = true;
         }
 
         /// <summary>
         /// 장면을 한 프레임 진행한다. 파동이 퍼지며 닿은 옛 선을 먼지로 흩뜨리고, 파동이 끝나면 새 미로를 나타낸다. 장면 시간이 다 지나면 끝낸다.
+        /// HoldAtStart가 참이면 시작 자리에서 시간을 멈추고 파동 선을 숨기며, 풀리는 프레임에 맵 바뀌는 소리를 낸다.
         /// HoldBeforeAppear가 참이면 새 미로가 나타나기 직전에서 시간을 멈춘다. 이미 날린 먼지는 멈추지 않고 흩어진다.
         /// 새 미로가 나타나는 동안 차례마다 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
-        /// dt와 파동, 먼지, 나타남 시간 설정을 사용하며, 파동 선, 옛 선의 색과 보이는지, 먼지, Appear, 미로의 나타남, _t를 바꾼다.
+        /// dt와 파동, 먼지, 나타남 시간 설정을 사용하며, 파동 선, 옛 선의 색과 보이는지, 먼지, Appear, 미로의 나타남, _t, _rippleSoundPending을 바꾼다.
         /// </summary>
         public void Tick(float dt)
         {
             if (!IsPlaying) return;
+            // 시작 자리에서 기다리는 동안에는 시간을 흘리지 않고, 기다림이 없거나 풀린 첫 프레임에 맵 바뀌는 소리를 낸다.
+            bool waiting = HoldAtStart && _t <= 0f;
+            if (waiting) dt = 0f;
+            else if (_rippleSoundPending)
+            {
+                _rippleSoundPending = false;
+                GameSound.Play(SoundCue.MazeRipple);
+            }
             float before = _t;
             _t += dt;
             if ((HoldBeforeAppear || HoldForCore) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
@@ -162,7 +175,7 @@ namespace EyeMaze
 
             float q = Mathf.Clamp01(_t / _rippleSeconds);
             float radius = RippleRadius(q);
-            _ripple.enabled = q < 1f;
+            _ripple.enabled = q < 1f && !waiting;
             Shapes.SetCircle(_ripple, radius, RIPPLE_SEGMENTS);
             Color ring = _maze.WallColor;
             ring.a *= Mathf.Clamp01((1f - q) / RIPPLE_FADE_TAIL) * _rippleAlpha;
@@ -458,6 +471,7 @@ namespace EyeMaze
             if (_dust != null) Destroy(_dust.gameObject, keepDust ? _dustSeconds * 1.5f : 0f);
             _leftDust = keepDust ? _dust : null;
             _dust = null;
+            _rippleSoundPending = false;
             Appear = 1f;
             _maze.EndAppear();
             _t = -1f;

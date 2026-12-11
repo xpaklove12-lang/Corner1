@@ -580,6 +580,8 @@ namespace EyeMaze
             {
                 // 새 미로는 동공이 다시 봉인되어 코어가 다 맺힌 뒤에 그 둘레부터 생긴다.
                 _stageChange.HoldForCore = _seal != null && !_seal.IsSealed;
+                // 앞 씬에서 넘어와 화면이 밝아지는 동안에는 장면을 시작 자리에서 기다리게 한다.
+                _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
                 _stageChange.Tick(dt);
                 // 목소리는 동공이 다 깨져 구슬이 드러난 뒤에 시작한다.
                 AdvanceVoice(_stageChange.WaitingToAppear && !SealBreaking);
@@ -603,13 +605,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 씬을 시작할 때 첫 미로가 나타나는 장면을 시작한다. 옛 미로가 없는 것만 빼고 스테이지가 바뀔 때와 같이, 파동 뒤에 미로가 맺히고 빈 동공이 다시 봉인된 뒤 영혼이 나타난다.
-        /// 입력값은 없으며, 스테이지 바뀜 장면, 봉인된 동공, _voiceStage, _soulAppearT, _state, _lastOrbPosition을 바꾼다.
+        /// 앞 씬에서 넘어와 화면이 밝아지는 중이면 미로를 숨긴 채 기다리고, 다 밝아진 뒤에 파동과 소리가 시작한다.
+        /// 씬 전환의 밝아지는 중인지를 사용하며, 스테이지 바뀜 장면, 봉인된 동공, _voiceStage, _soulAppearT, _state, _lastOrbPosition을 바꾼다.
         /// </summary>
         private void BeginIntro()
         {
             _voiceStage = -1;
             _voiceStarted = false;
             _soulAppearT = 0f;
+            _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
             _stageChange.HoldBeforeAppear = false;
             _stageChange.BeginAppear();
             if (_seal != null) _seal.Empty();
