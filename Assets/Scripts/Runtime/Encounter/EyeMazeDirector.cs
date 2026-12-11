@@ -158,6 +158,12 @@ namespace EyeMaze
         public EyeMazeMovement Movement => _movement;
         /// <summary>문을 연 뒤의 화면 연출을 맡는 컴포넌트</summary>
         public EyeMazeDoorFx DoorFx => _doorFx;
+        /// <summary>손님 감정과 눈 표현을 맡는 컴포넌트</summary>
+        public EyeMazeEmotion EyeEmotion => _eyeEmotion;
+        /// <summary>눈 깜빡임과 미로 회전을 맡는 컴포넌트</summary>
+        public EyeMazeBlink Blink => _blink;
+        /// <summary>들여다보는 동안 깜빡임 시간을 멈춘 상태인지</summary>
+        public bool BlinkPaused => _state.BlinkPaused;
         public Mode CurrentMode => _state.Mode;
         public bool AcceptInput => _acceptInput;
         /// <summary>시작 대화가 끝나 미로 스테이지에 들어와 있는지</summary>

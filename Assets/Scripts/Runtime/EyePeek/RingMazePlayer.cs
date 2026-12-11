@@ -34,6 +34,8 @@ namespace EyeMaze
         [SerializeField] private FragmentFusion _fusion;
         [Tooltip("세트를 합친 뒤 내담자와 나누는 대화. 비워 두면 대화 없이 다음 스테이지로 넘어간다")]
         [SerializeField] private ClientTalk _talk;
+        [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
+        [SerializeField] private PeekSceneFlow _sceneFlow;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -191,6 +193,36 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 지정한 번호의 링 미로 스테이지로 즉시 이동해 처음 상태로 시작한다.
+        /// stage 번호를 사용하며, 진행 중인 연출(목소리·조합·대화·스테이지 전환)을 멈추고 미로와 플레이어 상태를 바꾼다.
+        /// </summary>
+        public void JumpToStage(int stage)
+        {
+            if (_maze == null || _maze.StageCount == 0) return;
+            int target = Mathf.Clamp(stage, 0, _maze.StageCount - 1);
+            SkipVoice();
+            if (_fusion != null) _fusion.Stop();
+            if (_talk != null) _talk.Stop();
+            _setStep = -1;
+            _talking = false;
+            if (_stageChange != null) _stageChange.Stop();
+            _maze.LoadStage(target);
+            Restart();
+            if (_seal != null) _seal.Show();
+        }
+
+        /// <summary>
+        /// 현재 플레이 중인 스테이지를 동공 도달 상태로 즉시 전환해 다음 스테이지 흐름을 진행한다.
+        /// 현재 플레이어 상태를 사용하며, _state와 _arrivedTime을 바꾼다.
+        /// </summary>
+        public void ClearCurrentStage()
+        {
+            if (_state != State.OnNode && _state != State.Flying && _state != State.Returning) return;
+            _state = State.Arrived;
+            _arrivedTime = 0f;
+        }
+
+        /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
         /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다.
         /// </summary>
@@ -215,6 +247,8 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             // 모은 단서를 읽는 동안에는 미로를 움직이지 않는다.
             if (kb == null || ModalInput.Blocks(Modal.Clues)) return;
+            // 다음 씬으로 넘어가는 동안에는 다시 하지 않는다.
+            if (_sceneFlow != null && _sceneFlow.IsLeaving) return;
 
             if (kb.rKey.wasPressedThisFrame)
             {
@@ -283,7 +317,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 날아가는 중이면 경로를 따라 나아가고, 끝에 닿으면 결과에 따라 상태를 바꾼다.
-        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다.
+        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다. 마지막 스테이지 뒤 장면이 모두 끝나면 씬 흐름에 다음 씬으로 넘기라고 알린다.
         /// dt와 _flight를 사용하며, _progress, _path, _node, _state, _arrivedTime과 미로 스테이지, 스테이지 바뀜 장면을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -336,6 +370,9 @@ namespace EyeMaze
                 _stageChange.Tick(dt);
                 AdvanceVoice(!_stageChange.IsPlaying && !SealBreaking);
                 AdvanceSet();
+                // 마지막 스테이지 뒤 목소리와 조합, 대화가 모두 끝나면 다음 씬으로 넘어간다.
+                bool done = _voiceStage < 0 && _setStep < 0 && !_stageChange.IsPlaying && !SealBreaking;
+                if (done && _sceneFlow != null) _sceneFlow.Finish();
             }
             else if (_state == State.Changing)
             {
