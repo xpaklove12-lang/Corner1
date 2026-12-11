@@ -1348,6 +1348,20 @@ namespace EyeMaze
         {
             bool inside = new Rect(Vector2.zero, rect.size).Contains(e.mousePosition);
             if (_inlineEntry >= 0 && HandleInlineInput(e)) return;
+
+            // Space 누름/뗌은 포커스 컨트롤이나 마우스 진입 순서와 무관하게 원본 이벤트로 추적한다.
+            if (e.type == EventType.KeyDown && e.keyCode == KeyCode.Space && !EditorGUIUtility.editingTextField)
+            {
+                _spaceHeld = true;
+                if (inside) e.Use();
+                return;
+            }
+            if (e.type == EventType.KeyUp && e.keyCode == KeyCode.Space)
+            {
+                _spaceHeld = false;
+                return;
+            }
+
             EventType type = e.GetTypeForControl(_control);
             switch (type)
             {
@@ -1365,7 +1379,7 @@ namespace EyeMaze
                     break;
                 case EventType.MouseDown when inside:
                     GUIUtility.keyboardControl = _control;
-                    if (e.button == 2 || (e.button == 0 && (e.alt || _spaceHeld))) { _panning = true; GUIUtility.hotControl = _control; e.Use(); }
+                    if (e.button == 2 || ((e.button == 0 || e.button == 1) && (e.alt || _spaceHeld))) { _panning = true; GUIUtility.hotControl = _control; e.Use(); }
                     else if (e.button == 0) MouseDown(e, editable);
                     else if (e.button == 1) { ContextMenu(e.mousePosition, editable); e.Use(); }
                     break;
@@ -1388,14 +1402,6 @@ namespace EyeMaze
                     ClearLinkDrag();
                     GUIUtility.hotControl = 0;
                     e.Use();
-                    break;
-                // Space를 누르고 있는 동안 왼쪽 단추로 끌면 화면이 옮겨진다. 글 칸을 고치는 중에는 Space를 글자로 둔다.
-                case EventType.KeyDown when e.keyCode == KeyCode.Space && inside && !EditorGUIUtility.editingTextField:
-                    _spaceHeld = true;
-                    e.Use();
-                    break;
-                case EventType.KeyUp when e.keyCode == KeyCode.Space:
-                    _spaceHeld = false;
                     break;
                 case EventType.KeyDown when GUIUtility.keyboardControl == _control:
                     if ((e.keyCode == KeyCode.Delete || e.keyCode == KeyCode.Backspace) && editable && Selected >= 0)
