@@ -124,6 +124,8 @@ namespace EyeMaze
         [NonSerialized] private bool _doorSeenPlaying;
         // 눈 속으로 빨려 들어가는 연출의 진행도 (0~1)
         [NonSerialized] private float _diveProgress;
+        // 지난 프레임에 책상 화면을 보였는지. 다음 씬으로 어두워지는 동안 이 값을 그대로 둔다.
+        [NonSerialized] private bool _deskShownBeforeLeave;
         // 이 씬에 들어올 때의 플래그와 상담 기록. 다시 하기를 고르면 이 상태로 되돌린다.
         [NonSerialized] private HashSet<string> _entryFlags;
         [NonSerialized] private HologramRecords.State _entryRecords;
@@ -395,6 +397,9 @@ namespace EyeMaze
             // 미로 전 대화에서 실패해 게임오버 창이 뜬 동안에도 책상 화면을 그대로 보인다.
             bool deskGameOver = _state == State.GameOver && _director != null && !_director.MazeStage;
             bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive || deskGameOver) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
+            // 다음 씬으로 어두워지는 동안에는 떠나기 직전의 화면을 그대로 두어, 카메라가 원래 시점으로 튀지 않게 한다.
+            if (_state == State.SceneOut) deskShown = _deskShownBeforeLeave;
+            _deskShownBeforeLeave = deskShown;
             FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
             if (deskShown && _state == State.Dive)
                 FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
