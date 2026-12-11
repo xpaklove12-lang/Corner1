@@ -74,14 +74,6 @@ MonoBehaviour:
   _nodeRadius: 0.17
   _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
   _fixedNodePrefab: {fileID: 3763563413605201937, guid: e2402ae4d796cb145b06109fd751a2b4, type: 3}
-  _screwHeadColor: {r: 0.5, g: 1, b: 0.55, a: 1}
-  _screwHeadSize: 0.08
-  _screwRadius: 0.17
-  _screwTilt: 40
-  _screwSortingOrder: 11
-  _screwPrefab: {fileID: 1732382806577189368, guid: 5104c8f3b39013e4a9e4912e1ed39d74, type: 3}
-  _screwColor: {r: 0.05, g: 0.18, b: 0.08, a: 1}
-  _screwSize: 0.6
   _warpPrefab: {fileID: 1817509217319657234, guid: c4a34257d9cb3bb4eaa64254a2623a71, type: 3}
   _vanishSeconds: 0.35
   _vanishGrowScale: 1.4
