@@ -31,9 +31,11 @@ flowchart TD
 
 - 한 줄 최대 너비는 Inspector 값(미로 바깥 반지름에 대한 비율, 기본 1.6)으로 정한다. 이보다 짧은 결론은 한 줄이다.
 
-### 목소리 글이 대화창을 부드럽게 피함 (PEEK-22)
+### 목소리 글은 처음부터 대화창 자리 위에 (PEEK-22)
 
-동공의 목소리 글과 대화 중 심정 글은 대화창이 올라오면 대화창 위로 비키고, 내려가면 제자리로 돌아온다. 한 프레임에 튀지 않고 Inspector에서 정한 시간(기본 0.2초) 동안 옮겨 간다.
+동공의 목소리 글과 대화 중 심정 글은 처음 나타날 때부터 대화창이 다 올라왔을 때의 자리보다 위에만 놓인다. 대화창이 오르내려도 글은 움직이지 않는다.
+
+- 대화창이 없을 때도 같은 자리를 비워 두므로, 글이 도는 원은 동공 위쪽으로 눌려 있다.
 
 ---
 
@@ -64,7 +66,7 @@ flowchart TD
 |---|---|
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 | PEEK-21 | `FragmentFusion.FitConclusion` |
-| PEEK-22 | `PupilVoice.DialogueAvoid` |
+| PEEK-22 | `PupilVoice.DialogueFloor`, `FragmentDialogue.RaisedScreenTop` |
 
 ### 메모
 
