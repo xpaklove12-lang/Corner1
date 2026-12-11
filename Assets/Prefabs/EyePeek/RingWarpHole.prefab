@@ -168,5 +168,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e979ec3c5fad084b8518ca0c74900dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingWarpView
-  _body: {fileID: 1558714517189659057}
-  _selectedScale: 1.12

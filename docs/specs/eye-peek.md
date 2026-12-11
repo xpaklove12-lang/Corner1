@@ -27,9 +27,9 @@ flowchart TD
 
 링 미로의 길, 노드, 내 자리, 갈 길이 홍채 무늬나 다른 그림에 묻히지 않고 한눈에 읽힌다. 미로의 모든 그림은 2D 스프라이트 프리팹 조각이라 프리팹과 그림 파일을 고쳐 모양을 바꾼다.
 
-- 미로가 나타나면 미로 영역에 반투명한 어두운 바탕이 깔리고, 눈과 미로가 화면에 크게 보인다. 벽은 모두 흰색이고 고른 층만 옅은 노란 벽과 띠로 표시된다.
-- 회전 노드는 하늘색 원이고, 고정 노드는 놓인 칸 모양 그대로의 초록 판이다. 속은 옅게 차 있고, 가운데의 꺾쇠가 날아갈 방향을 가리키며, 뒤에 어두운 그림자가 깔린다. 한 번 떠나면 사라지는 노드는 테두리가 짧은 선으로 끊겨 있다.
-- 영혼이 노드에 서 있으면 영혼은 숨고 노드 속에 노드 모양의 빛이 가운데에서 가장자리로 되풀이해 차오르며, 날아가면 지날 길이 옅은 점선으로 흐른다. 고정 노드가 놓인 층을 돌리는 동안 그 고정 노드가 밝아지며 버틴다. 대화 중 동공 둘레를 도는 목소리 글은 대화창 위에서 겹치지 않는다.
+- 미로가 나타나면 미로 영역에 반투명한 어두운 바탕이 깔리고, 눈과 미로가 화면에 크게 보인다. 벽은 모두 어두운 회색이고, W, S로 고른 층은 벽이 노랗게 바뀌고 층에 옅은 노란 띠가 깔린다. 층을 골라도 노드와 워프홀의 크기와 색은 바뀌지 않는다. 벽, 노드, 선의 가장자리는 확대해도 계단처럼 깨지지 않는다.
+- 회전 노드는 하늘색 원이고, 고정 노드는 놓인 칸 모양의 초록 판이다. 초록 판은 층 폭의 약 65%만 차지해 안쪽과 바깥쪽에 바탕이 보인다. 속은 옅게 차 있고, 가운데의 꺾쇠가 날아갈 방향을 가리키며, 뒤에 벽보다 아래로 어두운 그림자가 깔린다. 한 번 떠나면 사라지는 노드는 테두리가 짧은 선으로 끊겨 있다. 층을 돌려도 고정 노드는 그대로다.
+- 영혼이 노드에 서 있으면 영혼은 숨고, 노드 테두리를 따라 꼬리가 옅어지는 빛 두 줄기가 서로 반대편에서 돌며 서 있는 자리에 작은 빛이 맺힌다. 날아가면 지날 길이 옅은 점선으로 흐르고, 벽에 막히는 길은 붉은 점선과 함께 벽에 닿는 자리에 붉은 빛이 맺힌다. 날아가는 영혼 아래에는 어두운 테두리가 있어 벽 위에서도 보인다. 대화 중 동공 둘레를 도는 목소리 글은 대화창 위에서 겹치지 않는다.
 - 벽과 호는 막대 조각, 바탕과 고른 층 띠는 원 조각이고, 노드, 워프홀, 링 미로가 각각 프리팹이라 여러 씬이 같은 모양을 쓴다. 견본 씬 `RingNodeGallery`는 노드 종류를 모두 놓은 견본 스테이지를 Play 전에도 보여 준다.
 
 ### 결론 문장은 눈 안에 (PEEK-25)
@@ -98,11 +98,13 @@ flowchart TD
 
 - `PEEK-28` 씬 로드를 요청한 뒤에도 이전 씬이 마지막 프레임을 그릴 수 있다. 실제 씬 교체까지 전환 중 상태와 완전한 어둠을 유지하고, 중복 요청은 별도로 막는다.
 - `PEEK-18` 고정 노드의 판 그림(속, 그림자, 서 있음 표시)은 칸 크기에 맞춰 그 자리에서 텍스처로 만들고 노드가 없어질 때 지운다. 판 테두리는 막대 조각이다.
-- `PEEK-18` 노드와 워프홀 그림은 프리팹 안의 스프라이트 색을 원래 색으로 기억해 진하기, 커짐, 버티기를 곱한다. 런타임에 스프라이트 색을 직접 바꾸면 다음 갱신에서 덮인다.
-- `PEEK-18` 막대 조각은 둥근 끝이 늘어나지 않게 크기를 두께로 키우고 길이를 슬라이스 가로 크기로 맞춘다. 막대의 세로 크기를 따로 바꾸면 끝 모양이 찌그러진다.
+- `PEEK-18` 노드와 워프홀 그림은 프리팹 안의 스프라이트 색을 원래 색으로 기억해 진하기와 커짐을 곱한다. 런타임에 스프라이트 색을 직접 바꾸면 다음 갱신에서 덮인다.
+- `PEEK-18` 막대 조각은 둥근 끝이 늘어나지 않게 크기를 두께로 키우고 길이를 슬라이스 가로 크기로 맞춘다. 막대의 세로 크기를 따로 바꾸면 끝 모양이 찌그러진다. 막대 그림은 가장자리가 계단지지 않게 둘레에 투명 여백이 있고, `PlaceBar`가 그 여백만큼 슬라이스 크기를 키운다. 여백 없는 그림으로 바꾸면 가장자리가 메시 모서리가 되어 다시 계단진다.
 - `PEEK-18` 스테이지가 바뀌는 파동은 바깥 테두리 반지름에서 멈춘다. 옛 조각의 거리를 그보다 크게 재면 먼지가 되지 않고 남으므로, 거리를 바깥 반지름 이하로 맞춘다.
 - `PEEK-18` 미로가 숨어 있는 동안에는 고른 층 띠도 함께 숨긴다. 막대처럼 굵기를 바꾸면 띠가 찌그러져 진하기만 바꾼다.
 - `PEEK-18` 에디트 모드 미리보기는 씬에 저장하지 않는 오브젝트로 그린다. 미리보기를 켠 씬을 열어도 저장할 것이 생기지 않아야 한다.
+- `PEEK-18` 링 미로 그림은 화면에서 크게 줄여 그리므로 그림 파일과 코드로 만드는 판 텍스처에 밉맵(Trilinear)을 둔다. 선으로 그리는 영혼, 점선, 테두리 빛은 렌더링 설정의 MSAA(4x)로 부드러워진다. 고른 층 띠 안쪽 가장자리는 마스크로 잘라 계단이 조금 남는다.
+- `PEEK-18` 노드 그림자는 Sorting Order가 벽보다 낮아야 한다. 같거나 높으면 그림자가 둘레 벽을 덮어 옆 칸이 흐려 보인다.
 
 ### 구성
 
@@ -120,7 +122,7 @@ flowchart TD
 | PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
 | PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
 | PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
-| PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
+| PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingNodeView.UseOutlineRun`, `RingMazePlayer.PlacePreview`, `RingMazePlayer.PlaceGlow`, `RingMaze.PaintRings`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 | PEEK-25 | `FragmentFusion.FitConclusion` |
 | PEEK-26 | `PupilVoice.DialogueFloor`, `FragmentDialogue.RaisedScreenTop` |
 | PEEK-27 | `CenterCaption.SetShown`, `FragmentFusion` |

@@ -362,9 +362,6 @@ MonoBehaviour:
   _dashed: {fileID: 4760381927762507231}
   _pointer: {fileID: 5883825317734161365}
   _restMark: {fileID: 7128190844009517367}
-  _selectedScale: 1.12
-  _holdBrighten: 0.4
-  _holdScale: 1.03
 --- !u!1 &6340921372010856620
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,7 +441,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 6
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 621a9bdff00acf943a3c613828e1bf21, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.6}
