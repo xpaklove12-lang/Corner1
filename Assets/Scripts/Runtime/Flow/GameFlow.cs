@@ -59,6 +59,8 @@ namespace EyeMaze
         [SerializeField] private Client _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
         [SerializeField] private string _nextSceneEnding;
+        [Tooltip("앞 씬에서 어두운 화면 없이 밀려나듯 넘어왔을 때 첫 화면이 당겨진 채 흔들리다 자리 잡는 반동")]
+        [SerializeField] private ArrivalKnockback _arrivalKnockback = new ArrivalKnockback();
 
         [Header("상담 실패")]
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 상담을 실패로 적은 뒤 실패 씬으로 간다. 비우면 실패 엔딩이 없다")]
@@ -143,6 +145,8 @@ namespace EyeMaze
         /// <summary>필드 글 상자의 대화</summary>
         public FieldConversation Conversation => _conversation;
         public float Fade => _fade;
+        /// <summary>앞 씬에서 밀려나듯 넘어온 첫 화면을 덮는 번쩍임. 알파가 덮는 정도다</summary>
+        public Color ArrivalCover => _arrivalKnockback.Cover;
         /// <summary>혼자 남은 시간의 기록을 다 쓰고 다음 씬 없이 끝나, 화면이 어두워지는 중이거나 다 어두워졌는지</summary>
         public bool RecordEnded => _recordEnded;
         public FieldInteractable Nearest { get; private set; }
@@ -190,6 +194,8 @@ namespace EyeMaze
             if (_state == State.Field) FlowCam.Place(FieldCamTarget, _fieldCamSize);
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
             bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
+            // 앞 씬에서 밀려나듯 넘어왔으면 어둠 없이 첫 화면이 반동하며 시작한다.
+            if (SceneTransition.ArrivedKnockedBack) _arrivalKnockback.Begin();
             if (handoff && _mazeHandoffNpc != null)
             {
                 _mazeHandoffPending = true;
@@ -430,6 +436,8 @@ namespace EyeMaze
             FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
             if (deskShown && _state == State.Dive)
                 FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
+            // 책상 화면 카메라는 매 프레임 템플릿으로 다시 맞춰지므로 반동을 그 위에 얹는다.
+            _arrivalKnockback.Apply(deskShown ? _cam : null, Time.deltaTime);
         }
 
         /// <summary>

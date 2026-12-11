@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-27`
+접두어 `PEEK` · 다음 번호 `PEEK-28`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -76,6 +76,15 @@ flowchart TD
 - 앞 씬에서 어두운 화면으로 넘어온 씬은 어두워질 때와 같은 시간에 걸쳐 밝아진다.
 - 시작 독백이 있는 씬은 독백 뒤에, 눈으로 파고들어 미로로 바로 들어오는 씬은 처음부터 원래 빠르기로 밝아진다.
 
+### 상담 중에 튕겨 나감 (PEEK-27)
+
+나디아와의 대화가 실패 엔딩으로 끝나면, 검은 화면 없이 나디아에게 밀려나듯 FacilityFail로 이어진다.
+
+- 마지막 엔딩 줄을 넘기면 대화 칸이 닫히고, 화면이 움찔하며 뒤로 빠르게 멀어진다. 다 밀려났을 때 나디아의 크기와 얼굴 높이는 FacilityFail 첫 화면의 나디아와 같다.
+- 밀려나는 동안 FacilityFail을 미리 불러 두어, 넘어가는 순간 멈추지 않는다. 끝 무렵 화면이 하얗게 차오르고, 다 덮은 순간 씬이 바뀐다.
+- FacilityFail은 어둠에서 밝아지지 않는다. 하얀색이 빠르게 걷히는 동안 첫 화면이 조금 당겨진 채 흔들리다가 원래 구도로 물러나며 자리 잡는다.
+- 밀려나는 양과 시간, 흔들림, 번쩍임의 색과 시간은 EyeMazeTest의 대화와 FacilityFail의 게임 흐름 Inspector에서 조절한다.
+
 ---
 
 ## 자세히
@@ -97,6 +106,8 @@ flowchart TD
 - `PEEK-25` 빛의 길은 층을 다 돌린 뒤의 화면 자리로 계산한다. 떠날 노드와 도착할 노드는 매 프레임 보이는 자리(`RingMaze.NodePosition`)와 휘는 빛으로 이어야 길이 허공에서 시작하거나 끝나지 않는다.
 - `PEEK-26` 씬을 부르는 프레임에는 씬 전환이 이미 불러오는 중이 아닌 것으로 바뀐다. 어둠 값은 불러오는 중인지가 아니라 넘어가기 시작했는지로 골라야 마지막 프레임이 검게 남는다.
 - `PEEK-26` 어두운 화면에서 넘어온 뒤 천천히 밝아지는 표시는 다 밝아지거나, 다시 어두워지기 시작하거나, 필드와 만남이 아닌 연출로 넘어가거나, 시작 독백이 재생되면 꺼진다. 밝아지는 시간은 그 씬의 씬 전환이 가진 어두워지는 시간을 함께 쓴다.
+- `PEEK-27` 번쩍임의 색은 EyeMazeTest의 대화 쪽과 FacilityFail의 게임 흐름 쪽을 같은 색으로 둬야 이음매가 보이지 않는다. 눈 들여다보기 씬 흐름도 같은 화면 전환 그림을 Update에서 칠하므로 대화는 번쩍임을 LateUpdate에서 칠한다.
+- `PEEK-27` 밀려나는 배율과 끝 위치는 두 나디아 그림(EyeMazeTest 그림이 같은 그림을 1.33배로 키운 것), 그림 배율, 두 카메라 값으로 계산해 FacilityFail 첫 화면(반동으로 0.88배 당겨진 구도)과 맞춘 값이다. 어느 쪽 그림이나 카메라를 바꾸면 다시 맞춰야 한다.
 - `PEEK-25` 길 찾기는 스테이지마다 처음 켤 때 시작 상태에서 갈 수 있는 모든 상태를 한 번 센다. 상태가 최대 상태 수보다 많으면 빛의 길이 나오지 않는다. 보여 주던 발사가 여전히 가장 빠르면 그대로 두어야 길이 흔들리지 않는다.
 
 ### 구성
@@ -117,6 +128,7 @@ flowchart TD
 | PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
 | PEEK-25 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 | PEEK-26 | `PeekSceneFlow.PaintFade`, `GameFlow.FadeSpeed` |
+| PEEK-27 | `TalkKnockback.Tick`, `SceneTransition.ActivatePreload`, `ArrivalKnockback.Apply` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모

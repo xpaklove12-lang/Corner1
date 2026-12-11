@@ -9468,6 +9468,15 @@ MonoBehaviour:
   _transition: {fileID: 1926000001}
   _failScene: FacilityFail
   _fadeOverlay: {fileID: 1923000007}
+  _knockback:
+    _camera: {fileID: 1413807250}
+    _seconds: 0.4
+    _zoomOut: 1.43
+    _endShift: {x: 0, y: -0.43}
+    _shakeAmount: 0.05
+    _shakeSpeed: 40
+    _coverColor: {r: 1, g: 1, b: 1, a: 1}
+    _coverSeconds: 0.08
   _clientName: "\uB098\uB514\uC544"
   _showThoughts: 0
 --- !u!1 &1922000001
