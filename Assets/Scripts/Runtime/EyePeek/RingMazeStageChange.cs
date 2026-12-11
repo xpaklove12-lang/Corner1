@@ -260,7 +260,7 @@ namespace EyeMaze
                     if (!line.useWorldSpace) points[i] = line.transform.TransformPoint(points[i]);
                     sum += ((Vector2)center.InverseTransformPoint(points[i])).magnitude;
                 }
-                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Loop = line.loop, Mid = sum / points.Length, DustAt = -1f });
+                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Loop = line.loop, Mid = ReachableRadius(sum / points.Length), DustAt = -1f });
             }
             // 노드와 워프홀 스프라이트는 테두리 근처의 원을, 미로 막대는 막대의 가운데 선을 먼지를 날릴 점들로 삼는다.
             foreach (SpriteRenderer sprite in _ghostRoot.GetComponentsInChildren<SpriteRenderer>(false))
@@ -287,8 +287,17 @@ namespace EyeMaze
                 }
                 float mid = 0f;
                 foreach (Vector3 point in points) mid += ((Vector2)center.InverseTransformPoint(point)).magnitude;
-                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = loop, Mid = mid / points.Length, DustAt = -1f });
+                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = loop, Mid = ReachableRadius(mid / points.Length), DustAt = -1f });
             }
+        }
+
+        /// <summary>
+        /// 옛 그림 조각의 거리를 파동이 닿을 수 있는 거리로 맞춘다. 파동은 바깥 테두리 반지름에서 멈추므로, 바깥 테두리 위 조각이 계산 오차로 그보다 조금 멀게 재지면 먼지가 되지 않고 남는다.
+        /// 미로 가운데에서의 거리 radius와 미로 바깥 반지름을 사용하며, 바깥 반지름을 넘지 않는 거리를 반환한다.
+        /// </summary>
+        private float ReachableRadius(float radius)
+        {
+            return Mathf.Min(radius, _maze.MazeOuterRadius);
         }
 
         /// <summary>
