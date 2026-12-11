@@ -65,8 +65,6 @@ namespace EyeMaze
         [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
         [Tooltip("화면에 고정된 노드(네모) 색")]
         [SerializeField] private Color _fixedNodeColor = new Color(0.5f, 1f, 0.55f, 1f);
-        [Tooltip("고정 노드 네모의 네 모서리에 박는 못 크기 (노드 크기에 대한 비율). 0이면 못을 그리지 않는다")]
-        [SerializeField, Range(0f, 0.4f)] private float _fixedRivetRatio = 0.14f;
         [Tooltip("한 번 떠나면 사라지는 노드의 테두리를 끊어 그리는 토막 수")]
         [SerializeField, Range(3, 16)] private int _oneShotDashes = 5;
         [Tooltip("사라지는 노드 테두리에서 토막 하나가 자기 몫 중 보이는 비율. 나머지가 틈이다. 둥근 선 끝까지 넣어 잰다")]
@@ -580,7 +578,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다. 네모면 모서리 안쪽에 못을 박는다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
+        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
         /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 꼭짓점 수 corners, 첫 꼭짓점 각도 cornerOffset, color, dashed를 사용하며, 만든 선들을 반환한다.
         /// </summary>
         private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, int corners, float cornerOffset, Color color, bool dashed)
@@ -615,22 +613,6 @@ namespace EyeMaze
                 Shapes.SetPoints(outline, points, true);
                 Shapes.SetColor(outline, color);
                 made.Add(outline);
-            }
-
-            if (corners == 4 && _fixedRivetRatio > 0f)
-            {
-                // 네모 모서리 조금 안쪽에 작은 원을 박아 화면에 못 박힌 노드로 보이게 한다.
-                float rivet = nodeRadius * _fixedRivetRatio * 0.5f;
-                for (int i = 0; i < corners; i++)
-                {
-                    LineRenderer dot = CreateLine($"{shapeName} 못 {i}", parent, _nodeWidth);
-                    Vector3 at = Vector3.Lerp(center, points[i], 0.72f);
-                    Vector3[] ring = new Vector3[8];
-                    for (int k = 0; k < ring.Length; k++) ring[k] = at + Shapes.Polar(rivet, 360f * k / ring.Length);
-                    Shapes.SetPoints(dot, ring, true);
-                    Shapes.SetColor(dot, color);
-                    made.Add(dot);
-                }
             }
 
             Vector3 dir = NodeDirection(direction, angle);
