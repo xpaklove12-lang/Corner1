@@ -134,6 +134,8 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _previewCasingScale = 2.4f;
 
         [Header("서 있는 자리 빛")]
+        [Tooltip("노드에 붙어 있을 때 영혼이 서 있는 자리에 작은 빛을 맺을지")]
+        [SerializeField] private bool _showStandGlow = true;
         [Tooltip("노드에 붙어 있을 때 영혼이 서 있는 자리에 작게 맺히는 빛의 색. 날아갈 길이 보이는 동안 함께 보인다")]
         [SerializeField] private Color _standGlowColor = new Color(0.6f, 0.95f, 1f, 0.95f);
         [Tooltip("서 있는 자리 빛 크기")]
@@ -1008,7 +1010,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 흐르는 점선으로 그린다. 벽에 막히면 벽까지 막힘 색으로 그리고 벽에 닿는 자리에 빛이 맺히며, 노드나 동공에 닿으면 미리보기 색으로 칠한다.
-        /// 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다. 서 있는 자리에는 작은 빛이 맺힌다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
+        /// 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다. _showStandGlow가 켜져 있으면 서 있는 자리에 작은 빛이 맺힌다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
         /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 점선, 벽 빛, 서 있는 자리 빛의 점, 색, 보이는지를 바꾼다.
         /// </summary>
         private void PlacePreview()
@@ -1051,9 +1053,13 @@ namespace EyeMaze
                     hitShown = true;
                 }
                 DrawPreview(color);
-                Color stand = _standGlowColor;
-                stand.a *= _previewAlpha;
-                PlaceGlow(ref _standGlowCasing, ref _standGlow, "서 있는 자리 빛", start, stand, _standGlowSize * _maze.SizeScale);
+                if (_showStandGlow)
+                {
+                    Color stand = _standGlowColor;
+                    stand.a *= _previewAlpha;
+                    PlaceGlow(ref _standGlowCasing, ref _standGlow, "서 있는 자리 빛", start, stand, _standGlowSize * _maze.SizeScale);
+                }
+                else HideGlow(_standGlowCasing, _standGlow);
             }
             else HideGlow(_standGlowCasing, _standGlow);
             for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;

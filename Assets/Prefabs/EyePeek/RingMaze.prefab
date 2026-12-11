@@ -142,13 +142,14 @@ MonoBehaviour:
   _restSeconds: 0.15
   _restWaveSeconds: 1.4
   _restWaveStart: 0.15
-  _previewWidth: 0.03
+  _previewWidth: 0.05
   _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.45}
   _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.45}
   _previewFadeSeconds: 0.12
   _previewDashLength: 0.1
   _previewGapLength: 0.12
   _previewDashFlow: 0.25
+  _showStandGlow: 0
   _trailMaterial: {fileID: 2100000, guid: 074f109080b54eb5aa3b3618ce1a9a6f, type: 2}
   _trailSeconds: 0.4
   _trailWidth: 0.24
