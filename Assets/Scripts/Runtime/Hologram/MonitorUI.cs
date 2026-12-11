@@ -227,7 +227,8 @@ namespace EyeMaze
 
         void Awake()
         {
-            _visitors = new HologramVisitors(_guests, _managers, _flow);
+            // 상담 기록만 쓰는 모니터는 관리자를 넘겨 보지 않는다.
+            _visitors = new HologramVisitors(_guests, _desktop.RecordOnly ? new HologramProfile[0] : _managers, _flow);
             // 확대에 검은 막과 암전 시간표 값을 넘김
             _zoom = new HologramZoom(_flow, _roomScreen, _zoomGroup, _blackGroup, _flatVolume, _dimSeconds, _blackSeconds, _brightenSeconds,
                 _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
@@ -563,12 +564,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상담 호출 버튼을 보일지 정한다. 관리자 목록에 있는 사람을 볼 때, 기록을 쓰지 않는 동안 보인다.
-        /// _selected, _managers, 쓰기 상태를 사용하며, 보이면 true를 반환한다.
+        /// 상담 호출 버튼을 보일지 정한다. 관리자 목록에 있는 사람을 볼 때, 기록을 쓰지 않는 동안 보인다. 상담 기록만 쓰는 모니터에서는 보이지 않는다.
+        /// _selected, _managers, 쓰기 상태, 바탕 화면의 상담 기록만 쓰기를 사용하며, 보이면 true를 반환한다.
         /// </summary>
         private bool CallButtonShown()
         {
-            return _selected != null && Array.IndexOf(_managers, _selected) >= 0 && !WritingNow
+            return !_desktop.RecordOnly && _selected != null && Array.IndexOf(_managers, _selected) >= 0 && !WritingNow
                    && !_visitors.WaitingForRecord && _flow.CanLeaveByCall;
         }
 
