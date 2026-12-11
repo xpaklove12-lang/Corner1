@@ -158,24 +158,25 @@ namespace EyeMaze
         /// </summary>
         private void DrawToolbar()
         {
+            Action deferred = null;
             EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
             GUILayout.Label(_doc != null ? Path.GetFileName(_path) + (_dirty ? " *" : "") : "문서 없음", EditorStyles.boldLabel, GUILayout.Width(LIST_WIDTH - 8f));
             using (new EditorGUI.DisabledScope(_doc == null))
             {
                 using (new EditorGUI.DisabledScope(!_editable || !_dirty))
-                    if (GUILayout.Button("저장 (Ctrl+S)", EditorStyles.toolbarButton)) Save();
+                    if (GUILayout.Button("저장 (Ctrl+S)", EditorStyles.toolbarButton)) deferred = () => Save();
                 using (new EditorGUI.DisabledScope(!_editable))
-                    if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) Publish();
-                if (GUILayout.Button("모두 게임에 반영", EditorStyles.toolbarButton)) PublishAll();
-                if (GUILayout.Button("다시 읽기", EditorStyles.toolbarButton)) Reload();
+                    if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) deferred = Publish;
+                if (GUILayout.Button("모두 게임에 반영", EditorStyles.toolbarButton)) deferred = PublishAll;
+                if (GUILayout.Button("다시 읽기", EditorStyles.toolbarButton)) deferred = Reload;
                 if (GUILayout.Button("모두 보기", EditorStyles.toolbarButton)) _graph.FrameAll();
                 string snapshot = _doc != null ? ScenarioSync.SnapshotOf(Path.GetFileNameWithoutExtension(_path)) : null;
                 if (snapshot != null)
                 {
                     GUILayout.Space(8f);
                     using (new EditorGUI.DisabledScope(!_editable))
-                        if (GUILayout.Button(new GUIContent("시나리오에 적용", $"이 문서를 Obsidian 시나리오 {Path.GetFileName(snapshot)}에 되돌려 쓴다"), EditorStyles.toolbarButton)) ApplyScenario(snapshot);
-                    if (ScenarioSync.HasPendingImport(snapshot) && GUILayout.Button("시나리오 가져오기", EditorStyles.toolbarButton)) ImportScenario(snapshot);
+                        if (GUILayout.Button(new GUIContent("시나리오에 적용", $"이 문서를 Obsidian 시나리오 {Path.GetFileName(snapshot)}에 되돌려 쓴다"), EditorStyles.toolbarButton)) deferred = () => ApplyScenario(snapshot);
+                    if (ScenarioSync.HasPendingImport(snapshot) && GUILayout.Button("시나리오 가져오기", EditorStyles.toolbarButton)) deferred = () => ImportScenario(snapshot);
                 }
             }
             if (GUILayout.Button("폴더 열기", EditorStyles.toolbarButton)) EditorUtility.RevealInFinder(DialogueSourcePublisher.SOURCE_FOLDER);
@@ -183,6 +184,13 @@ namespace EyeMaze
             GUILayout.Label(_status, EditorStyles.miniLabel);
             GUILayout.FlexibleSpace();
             EditorGUILayout.EndHorizontal();
+
+            // 모달 대화상자를 띄울 수 있는 동작은 레이아웃 그룹을 닫은 뒤 실행해 IMGUI 스택 깨짐을 막는다.
+            if (deferred != null)
+            {
+                deferred();
+                GUIUtility.ExitGUI();
+            }
         }
 
         /// <summary>
@@ -191,6 +199,8 @@ namespace EyeMaze
         /// </summary>
         private void DrawList(Rect rect)
         {
+            string openDoc = null;
+            string createCsv = null;
             GUILayout.BeginArea(rect);
             _listScroll = EditorGUILayout.BeginScrollView(_listScroll);
             EditorGUILayout.LabelField("대사 문서", EditorStyles.boldLabel);
@@ -198,7 +208,7 @@ namespace EyeMaze
             {
                 bool current = doc == _path;
                 GUIStyle style = current ? EditorStyles.toolbarButton : EditorStyles.label;
-                if (GUILayout.Button(Path.GetFileNameWithoutExtension(doc) + (current && _dirty ? " *" : ""), style) && !current && ConfirmLeave()) Load(doc);
+                if (GUILayout.Button(Path.GetFileNameWithoutExtension(doc) + (current && _dirty ? " *" : ""), style) && !current) openDoc = doc;
             }
 
             List<string> missing = CsvWithoutSource();
@@ -207,10 +217,21 @@ namespace EyeMaze
                 EditorGUILayout.Space(8f);
                 EditorGUILayout.LabelField("Markdown 없는 CSV", EditorStyles.boldLabel);
                 foreach (string csv in missing)
-                    if (GUILayout.Button("만들기: " + Path.GetFileNameWithoutExtension(csv), EditorStyles.miniButton) && ConfirmLeave()) CreateFromCsv(csv);
+                    if (GUILayout.Button("만들기: " + Path.GetFileNameWithoutExtension(csv), EditorStyles.miniButton)) createCsv = csv;
             }
             EditorGUILayout.EndScrollView();
             GUILayout.EndArea();
+
+            if (openDoc != null)
+            {
+                if (ConfirmLeave()) Load(openDoc);
+                GUIUtility.ExitGUI();
+            }
+            else if (createCsv != null)
+            {
+                if (ConfirmLeave()) CreateFromCsv(createCsv);
+                GUIUtility.ExitGUI();
+            }
         }
 
         /// <summary>
