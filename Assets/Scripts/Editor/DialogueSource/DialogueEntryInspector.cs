@@ -271,13 +271,13 @@ namespace EyeMaze
                 case "goto":
                     if (entry.Section == DialogueSourceDocument.SECTION_WAKE_CHOICE || entry.Section == DialogueSourceDocument.SECTION_LINE)
                     {
-                        var wakes = new List<string>();
+                        var targets = new List<string>();
                         foreach (DialogueSourceEntry e in doc.Entries)
-                            if (e.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(e.Id) && !wakes.Contains(e.Id)) wakes.Add(e.Id);
+                            if (e.Section == DialogueSourceDocument.SECTION_LINE && e.Id.Length > 0 && !targets.Contains(e.Id)) targets.Add(e.Id);
                         foreach (string sceneId in doc.IdsOf(DialogueSourceDocument.SECTION_SCENE))
-                            if (!wakes.Contains(sceneId)) wakes.Add(sceneId);
-                        wakes.Add(DialogueSourceEdits.END_GOTO);
-                        return wakes;
+                            if (!targets.Contains(sceneId)) targets.Add(sceneId);
+                        targets.Add(DialogueSourceEdits.END_GOTO);
+                        return targets;
                     }
                     var gotos = doc.IdsOf(DialogueSourceDocument.SECTION_SCENE);
                     gotos.Add(DialogueSourceEdits.MAZE_GOTO);

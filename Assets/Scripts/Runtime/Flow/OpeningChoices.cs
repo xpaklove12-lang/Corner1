@@ -258,14 +258,14 @@ namespace EyeMaze
             {
                 if (_pendingGoto == EndingScript.EndGoto) return -1;
                 if (_byId.TryGetValue(_pendingGoto, out int target)) return target;
-                TargetSceneId = _pendingGoto;
+                if (!_pendingGoto.StartsWith("@")) TargetSceneId = _pendingGoto;
                 return -1;
             }
             if (block.Goto.Length > 0)
             {
                 if (block.Goto == EndingScript.EndGoto) return -1;
                 if (_byId.TryGetValue(block.Goto, out int target)) return target;
-                TargetSceneId = block.Goto;
+                if (!block.Goto.StartsWith("@")) TargetSceneId = block.Goto;
                 return -1;
             }
             // 분기 전용 블록(@wake.이름)은 goto가 비어 있으면 메인 글에 붙지 않고 독백을 끝낸다.

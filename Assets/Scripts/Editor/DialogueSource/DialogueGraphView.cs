@@ -1079,15 +1079,28 @@ namespace EyeMaze
             }
 
             // 메인 오프닝 독백에서 명시적 goto 없이 다음 문구로 이어지는 점선도 편집 가능한 선으로 모은다.
+            // 중간에 끼어든 독립 분기 노드(@wake.branch_*)는 건너뛰고 다음 비-분기 노드(@greet 등)로 잇는다.
             List<Node> order = PlayOrder();
             for (int k = 0; k + 1 < order.Count; k++)
             {
-                Node a = order[k], b = order[k + 1];
-                if (a.Kind == NodeKind.Option || b.Kind == NodeKind.Option) continue;
-                DialogueSourceEntry fromEntry = _doc.Entries[a.Entry], toEntry = _doc.Entries[b.Entry];
+                Node a = order[k];
+                if (a.Kind == NodeKind.Option || order[k + 1].Kind == NodeKind.Option) continue;
+                DialogueSourceEntry fromEntry = _doc.Entries[a.Entry];
                 if (fromEntry.Section != DialogueSourceDocument.SECTION_LINE || !DialogueSourceDocument.IsWakeMainId(fromEntry.Id)) continue;
                 if (fromEntry.Get("goto").Length > 0) continue;
-                if (toEntry.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(toEntry.Id) && !DialogueSourceDocument.IsWakeMainId(toEntry.Id)) continue;
+                Node b = null;
+                for (int next = k + 1; next < order.Count; next++)
+                {
+                    Node cand = order[next];
+                    if (cand.Kind == NodeKind.Option) break;
+                    DialogueSourceEntry candEntry = _doc.Entries[cand.Entry];
+                    if (candEntry.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(candEntry.Id) && !DialogueSourceDocument.IsWakeMainId(candEntry.Id))
+                        continue;
+                    b = cand;
+                    break;
+                }
+                if (b == null) continue;
+                DialogueSourceEntry toEntry = _doc.Entries[b.Entry];
                 if (toEntry.Section == DialogueSourceDocument.SECTION_SCENE && !IsRoot(b.Entry)) continue;
                 _edges.Add(new EditableEdge { Kind = EdgeKind.WakeLineImplicit, FromNode = a, ToNode = b, From = OutPoint(a), To = InPoint(b), Color = GUIDE_EDGE, IsDashed = true });
             }
@@ -1720,16 +1733,14 @@ namespace EyeMaze
             {
                 if (target.Kind != NodeKind.Top || target.Entry < 0) return false;
                 DialogueSourceEntry t = _doc.Entries[target.Entry];
-                return (t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id))
-                    || t.Section == DialogueSourceDocument.SECTION_SCENE;
+                return t.Section == DialogueSourceDocument.SECTION_LINE || t.Section == DialogueSourceDocument.SECTION_SCENE;
             }
             if (_linkPort == PortKind.WakeLine)
             {
                 if (target.Kind == NodeKind.Option) return true;
                 if (target.Kind != NodeKind.Top || target.Entry < 0 || target.Entry == _linkEntry) return false;
                 DialogueSourceEntry t = _doc.Entries[target.Entry];
-                return (t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id))
-                    || t.Section == DialogueSourceDocument.SECTION_SCENE;
+                return t.Section == DialogueSourceDocument.SECTION_LINE || t.Section == DialogueSourceDocument.SECTION_SCENE;
             }
             return false;
         }

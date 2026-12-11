@@ -374,6 +374,7 @@ namespace EyeMaze
         private static void CheckOpening(Check check)
         {
             var wakeIds = new HashSet<string>();
+            var allLineIds = new HashSet<string>();
             var sceneIds = new HashSet<string>();
             var wakeEntryById = new Dictionary<string, DialogueSourceCsv.Row>();
             var wakeLineCountById = new Dictionary<string, int>();
@@ -386,6 +387,10 @@ namespace EyeMaze
                 {
                     sceneIds.Add(r["id"]);
                     continue;
+                }
+                if (r["section"] == DialogueSourceDocument.SECTION_LINE && r["id"].Length > 0)
+                {
+                    allLineIds.Add(r["id"]);
                 }
                 if (r["section"] == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(r["id"]))
                 {
@@ -432,7 +437,7 @@ namespace EyeMaze
                     else if (wakeLines == 0) check.Errors.Add(Issue(r, "[오프닝] 장소 선택 앞에 오프닝 독백 줄이 없다."));
                     if (r["text"].Length == 0) check.Errors.Add(Issue(r, "[오프닝] 장소 선택지 글이 비어 있다."));
                     string go = r["goto"];
-                    if (go.Length > 0 && go != EndingScript.EndGoto && !wakeIds.Contains(go) && !sceneIds.Contains(go))
+                    if (go.Length > 0 && go != EndingScript.EndGoto && !allLineIds.Contains(go) && !sceneIds.Contains(go))
                         check.Errors.Add(Issue(r, $"[오프닝] 장소 선택지의 goto '{go}' 대사창이 이 문서에 없다."));
                     chosen = true;
                     continue;
@@ -442,7 +447,7 @@ namespace EyeMaze
                 if (lineGo.Length > 0 && lineGo != EndingScript.EndGoto)
                 {
                     if (lineGo == r["id"]) check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto가 자기 자신을 가리킨다."));
-                    else if (!wakeIds.Contains(lineGo) && !sceneIds.Contains(lineGo))
+                    else if (!allLineIds.Contains(lineGo) && !sceneIds.Contains(lineGo))
                         check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto '{lineGo}' 대사창이 이 문서에 없다."));
                 }
                 if (r["text"].Length > 0) wakeLines++;
