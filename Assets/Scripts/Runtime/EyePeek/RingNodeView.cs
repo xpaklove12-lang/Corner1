@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 namespace EyeMaze
@@ -26,10 +29,10 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _selectedScale = 1.12f;
 
         [Header("버티기")]
-        [Tooltip("고정 노드가 놓인 층을 돌리는 동안 노드 그림이 하양 쪽으로 밝아지는 정도 (0~1)")]
-        [SerializeField, Range(0f, 1f)] private float _holdBrighten = 0.4f;
-        [Tooltip("고정 노드가 놓인 층을 돌리는 동안 힘을 주듯 커지는 배율")]
-        [SerializeField, Min(1f)] private float _holdScale = 1.08f;
+        [Tooltip("고정 노드가 놓인 층을 돌리는 동안 버티는 부분(나사)이 하양 쪽으로 밝아지는 정도 (0~1)")]
+        [SerializeField, Range(0f, 1f)] private float _holdBrighten = 0.5f;
+        [Tooltip("고정 노드가 놓인 층을 돌리는 동안 나사 머리가 커지는 배율")]
+        [SerializeField, Min(1f)] private float _holdScale = 1.4f;
 
         private SpriteRenderer[] _sprites;
         private Color[] _baseColors;
@@ -37,6 +40,9 @@ namespace EyeMaze
         private float _grow = 1f;
         private bool _selected;
         private float _hold;
+        // 버틸 때 강조하는 부분(나사)과 그 원래 크기
+        private SpriteRenderer[] _holdParts = new SpriteRenderer[0];
+        private Vector3[] _holdBaseScales = new Vector3[0];
         private Color _restBaseColor;
         private bool _restCaptured;
 
@@ -76,13 +82,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고정 노드가 놓인 층이 도는 동안 버티는 정도를 정한다. 클수록 노드 그림이 밝아지고 힘을 주듯 커진다. 그림자나 나사 홈처럼 어두운 그림은 밝히지 않는다.
+        /// 고정 노드가 놓인 층이 도는 동안 버티는 정도를 정한다. 노드 가운데 그림은 그대로 두고, SetHoldParts로 받은 부분(나사)만 클수록 밝아지고 나사 머리는 커진다. 나사 홈처럼 어두운 그림은 밝히지 않는다.
         /// hold(0~1)를 사용하며, _hold와 스프라이트 색, _body 크기를 바꾼다.
         /// </summary>
         public void SetHold(float hold)
         {
             _hold = hold;
             Apply();
+        }
+
+        /// <summary>
+        /// 버틸 때 강조할 부분을 정한다. 링 미로가 고정 노드에 덧붙인 나사 그림을 넘긴다. 부분마다 지금 크기를 원래 크기로 기억한다.
+        /// parts를 사용하며, _holdParts와 _holdBaseScales를 바꾼다.
+        /// </summary>
+        public void SetHoldParts(List<SpriteRenderer> parts)
+        {
+            _holdParts = parts.ToArray();
+            _holdBaseScales = new Vector3[_holdParts.Length];
+            for (int i = 0; i < _holdParts.Length; i++) _holdBaseScales[i] = _holdParts[i].transform.localScale;
         }
 
         /// <summary>
@@ -113,15 +130,15 @@ namespace EyeMaze
             if (_sprites == null)
             {
                 // 서 있음 표시는 SetRest가 따로 다루므로 뺀다.
-                _sprites = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), sprite => sprite != _restMark);
+                _sprites = Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), sprite => sprite != _restMark);
                 _baseColors = new Color[_sprites.Length];
                 for (int i = 0; i < _sprites.Length; i++) _baseColors[i] = _sprites[i].color;
             }
             for (int i = 0; i < _sprites.Length; i++)
             {
                 Color color = _baseColors[i];
-                // 그림자나 나사 홈처럼 어두운 그림은 밝히지 않아 버티는 동안에도 형태가 또렷하다.
-                if (color.grayscale > 0.3f)
+                // 버티는 부분만 밝히고, 나사 홈처럼 어두운 그림은 밝히지 않아 형태가 또렷하다.
+                if (_hold > 0f && color.grayscale > 0.3f && Array.IndexOf(_holdParts, _sprites[i]) >= 0)
                 {
                     float a = color.a;
                     color = Color.Lerp(color, Color.white, _holdBrighten * _hold);
@@ -130,8 +147,13 @@ namespace EyeMaze
                 color.a *= _alpha;
                 _sprites[i].color = color;
             }
+            // 나사 머리와 홈처럼 늘이지 않은 그림만 키운다. 길이를 맞춘 선은 키우면 길이가 바뀐다.
             float hold = Mathf.Lerp(1f, _holdScale, _hold);
-            _body.localScale = Vector3.one * (_grow * (_selected ? _selectedScale : 1f) * hold);
+            for (int i = 0; i < _holdParts.Length; i++)
+            {
+                if (_holdParts[i].drawMode == SpriteDrawMode.Simple) _holdParts[i].transform.localScale = _holdBaseScales[i] * hold;
+            }
+            _body.localScale = Vector3.one * (_grow * (_selected ? _selectedScale : 1f));
         }
     }
 }
