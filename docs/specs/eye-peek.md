@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-15`
+접두어 `PEEK` · 다음 번호 `PEEK-17`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -16,7 +16,7 @@ flowchart TD
 
 ## 기능
 
-### 링 미로가 잘 보이게 (PEEK-14)
+### 링 미로가 잘 보이게 (PEEK-16)
 
 링 미로의 길, 노드, 내 자리, 갈 길이 홍채 무늬나 다른 그림에 묻히지 않고 한눈에 읽힌다. 미로의 모든 그림은 2D 스프라이트 프리팹 조각이라 프리팹과 그림 파일을 고쳐 모양을 바꾼다.
 
@@ -34,11 +34,11 @@ flowchart TD
 
 ### 주의
 
-- `PEEK-14` 노드와 워프홀 그림은 프리팹 안의 스프라이트 색을 원래 색으로 기억해 진하기, 커짐, 버티기를 곱한다. 런타임에 스프라이트 색을 직접 바꾸면 다음 갱신에서 덮인다.
-- `PEEK-14` 막대 조각은 둥근 끝이 늘어나지 않게 크기를 두께로 키우고 길이를 슬라이스 가로 크기로 맞춘다. 막대의 세로 크기를 따로 바꾸면 끝 모양이 찌그러진다.
-- `PEEK-14` 스테이지가 바뀌는 파동은 바깥 테두리 반지름에서 멈춘다. 옛 조각의 거리를 그보다 크게 재면 먼지가 되지 않고 남으므로, 거리를 바깥 반지름 이하로 맞춘다.
-- `PEEK-14` 미로가 숨어 있는 동안에는 고른 층 띠도 함께 숨긴다. 막대처럼 굵기를 바꾸면 띠가 찌그러져 진하기만 바꾼다.
-- `PEEK-14` 에디트 모드 미리보기는 씬에 저장하지 않는 오브젝트로 그린다. 미리보기를 켠 씬을 열어도 저장할 것이 생기지 않아야 한다.
+- `PEEK-16` 노드와 워프홀 그림은 프리팹 안의 스프라이트 색을 원래 색으로 기억해 진하기, 커짐, 버티기를 곱한다. 런타임에 스프라이트 색을 직접 바꾸면 다음 갱신에서 덮인다.
+- `PEEK-16` 막대 조각은 둥근 끝이 늘어나지 않게 크기를 두께로 키우고 길이를 슬라이스 가로 크기로 맞춘다. 막대의 세로 크기를 따로 바꾸면 끝 모양이 찌그러진다.
+- `PEEK-16` 스테이지가 바뀌는 파동은 바깥 테두리 반지름에서 멈춘다. 옛 조각의 거리를 그보다 크게 재면 먼지가 되지 않고 남으므로, 거리를 바깥 반지름 이하로 맞춘다.
+- `PEEK-16` 미로가 숨어 있는 동안에는 고른 층 띠도 함께 숨긴다. 막대처럼 굵기를 바꾸면 띠가 찌그러져 진하기만 바꾼다.
+- `PEEK-16` 에디트 모드 미리보기는 씬에 저장하지 않는 오브젝트로 그린다. 미리보기를 켠 씬을 열어도 저장할 것이 생기지 않아야 한다.
 
 ### 구성
 
@@ -51,7 +51,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| PEEK-14 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
+| PEEK-16 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
 

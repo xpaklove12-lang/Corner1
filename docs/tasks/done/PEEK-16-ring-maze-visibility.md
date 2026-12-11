@@ -1,6 +1,6 @@
 # [완료] 링 미로 시인성 개선
 
-대상: PEEK-14 · 영역: [눈 들여다보기 실험](../../specs/eye-peek.md)
+대상: PEEK-16 · 영역: [눈 들여다보기 실험](../../specs/eye-peek.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -8,7 +8,7 @@
 
 사용자 요청: "시작하면 보이는 링미로의 배경들이 잘안보여 어디로 가는지보여주는것들이", "시인성개선 브랜치 파서 진행". 진행하면서 "전면적으로 미로가 2d 쪽이었으면", "노드 따로 프리팹에 빼기"가 더해졌다.
 
-### 링 미로 시인성 (PEEK-14)
+### 링 미로 시인성 (PEEK-16)
 
 EyeMazeTest에서 링 미로의 길, 노드, 내 자리, 갈 길이 홍채 무늬나 다른 그림에 묻히지 않고 한눈에 읽히게 한다.
 
@@ -67,8 +67,9 @@ EyeMazeTest에서 링 미로의 길, 노드, 내 자리, 갈 길이 홍채 무�
 
 ## 결과
 
-- 바꾼 문서: 영역 스펙 `docs/specs/eye-peek.md`에 기능 "링 미로가 잘 보이게 (PEEK-14)"와 주의, 구성, 코드 단서를 더했다.
-- PEEK-14 코드: `RingMaze`(조각 놓기, 바탕, 노드와 워프홀 놓기, 서 있음 표시, 버티기, 에디트 모드 미리보기), `RingMazePlayer`(서 있음 표시, 갈 길 점선), `RingNodeView`, `RingWarpView`(새 파일), `RingMazeStageChange`(스프라이트 먼지, 바깥 테두리), `PupilVoice`(글 겹침). 프리팹 `Assets/Prefabs/EyePeek/`, 스프라이트 `Assets/Arts/EyeMaze/RingNode/`와 `Assets/Arts/EyeMaze/RingMaze/`, 견본 씬 `Assets/Scenes/Experiments/RingNodeGallery`, 견본 스테이지 `Assets/Data/RingMaze/RingMazeStageNodeGallery`.
+- 바꾼 문서: 영역 스펙 `docs/specs/eye-peek.md`에 기능 "링 미로가 잘 보이게 (PEEK-16)"와 주의, 구성, 코드 단서를 더했다.
+- PEEK-16 코드: `RingMaze`(조각 놓기, 바탕, 노드와 워프홀 놓기, 서 있음 표시, 버티기, 에디트 모드 미리보기), `RingMazePlayer`(서 있음 표시, 갈 길 점선), `RingNodeView`, `RingWarpView`(새 파일), `RingMazeStageChange`(스프라이트 먼지, 바깥 테두리), `PupilVoice`(글 겹침). 프리팹 `Assets/Prefabs/EyePeek/`, 스프라이트 `Assets/Arts/EyeMaze/RingNode/`와 `Assets/Arts/EyeMaze/RingMaze/`, 견본 씬 `Assets/Scenes/Experiments/RingNodeGallery`, 견본 스테이지 `Assets/Data/RingMaze/RingMazeStageNodeGallery`.
 - 확인한 것: 단계마다 컴파일 성공. 견본 씬과 EyeMazeTest를 4K로 찍어 바꾸기 전과 모양을 비교했다(선 노드와 스프라이트 노드, 선 미로와 스프라이트 미로가 거의 같음). EyeMazeTest와 견본 씬 Play 오류 없음. 바깥 테두리 막대 일부(192개 중 35개)가 먼지가 되지 않던 원인을 Play 화면에서 재어 확인했다. 사용자가 Play에서 전체를 확인했다("다 괜찮았어").
 - 확인하지 못한 것: 고정 노드가 안쪽 층에 있을 때의 모습(견본 스테이지의 고정 노드는 모두 바깥 층).
-- 남은 것: 작업 문서와 번호를 먼저 dev에 합치는 절차는 하지 않고 이 브랜치에만 있다. PEEK-01~13의 기능은 아직 영역 스펙에 옮기지 않았다.
+- 번호: 처음에는 PEEK-14로 작업했으나, 그사이 dev에 PEEK-14(씬 목록 잇기)와 PEEK-15(조각 여섯)가 먼저 들어와 늦게 합치는 이 작업을 PEEK-16으로 바꿨다. 이 브랜치 커밋 제목도 PEEK-16으로 고쳤다.
+- 남은 것: 작업 문서와 번호를 먼저 dev에 합치는 절차를 건너뛰어 번호가 겹쳤다. PEEK-01~13의 기능은 아직 영역 스펙에 옮기지 않았다.
