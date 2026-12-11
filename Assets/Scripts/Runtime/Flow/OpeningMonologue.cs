@@ -67,6 +67,8 @@ namespace EyeMaze
         [NonSerialized] private int _index;
         [NonSerialized] private float _gap;
         [NonSerialized] private float _blinkT;
+        // 타이틀 화면이 닫히기를 기다렸다가 시작하는지
+        [NonSerialized] private bool _waitingTitle;
         private readonly OpeningChoices _choices = new OpeningChoices();
 
         public static bool IsPlaying => _current != null && _current._playing;
@@ -87,7 +89,12 @@ namespace EyeMaze
             _current = this;
             SyncLines();
             UseDialogueLines();
-            if (_playOnStart && _lines != null && _lines.Count > 0) Begin();
+            if (_playOnStart && _lines != null && _lines.Count > 0)
+            {
+                // 타이틀 화면이 떠 있으면 닫힐 때까지 시작을 미룬다.
+                if (TitleScreen.IsOpen) _waitingTitle = true;
+                else Begin();
+            }
             else Hide();
         }
 
@@ -99,6 +106,11 @@ namespace EyeMaze
                 // 에디트 모드에서는 저장된 투명도를 그대로 두고, 미리보기를 켜면 첫 줄을 보여준다.
                 if (_previewInEditor && _text != null && _lines != null && _lines.Count > 0 && _text.text != _lines[0]) _text.text = _lines[0];
                 return;
+            }
+            if (_waitingTitle && !TitleScreen.IsOpen)
+            {
+                _waitingTitle = false;
+                Begin();
             }
             if (!_playing) return;
             if (_choices.IsOpen)

@@ -96,6 +96,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// FMOD 마스터 버스의 음량을 바꾼다. 버스를 찾지 못하면 아무것도 하지 않는다.
+        /// volume(0~1)을 사용하며, 마스터 버스 음량을 바꾼다.
+        /// </summary>
+        public static void SetMasterVolume(float volume)
+        {
+            if (RuntimeManager.StudioSystem.getBus("bus:/", out Bus bus) == FMOD.RESULT.OK) bus.setVolume(volume);
+        }
+
+        /// <summary>
         /// 씬이 바뀌어도 남는 재생 오브젝트를 만들고 scene의 시작 소리를 깐다.
         /// settings와 scene을 사용하며, 만든 재생 오브젝트를 반환한다.
         /// </summary>

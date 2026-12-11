@@ -68,6 +68,10 @@ namespace EyeMaze
         [Tooltip("실패 씬에서 상담 기록을 다 쓴 뒤 띄우는 게임오버 창. 실패한 씬에서 넘어왔을 때만 뜬다. 비우면 창 없이 넘어간다")]
         [SerializeField] private GameOverWindow _gameOver;
 
+        [Header("엔딩")]
+        [Tooltip("다음 씬 없이 끝나 화면이 다 어두워지면 띄우는 엔딩 화면. 비우면 어두운 화면에서 멈춘다")]
+        [SerializeField] private EndingScreen _endingScreen;
+
         // 엔딩 뒤 손님이 나가고 혼자 남아 상담 기록을 쓰는 설정 추가
         [Header("혼자 남은 시간")]
         [Tooltip("책상 화면에서 상담을 마친 엔딩 뒤 손님이 방을 나가고 혼자 남는다. 끄면 엔딩 뒤 손님이 그대로 앉아 있다")]
@@ -208,9 +212,9 @@ namespace EyeMaze
             // 눈으로 파고드는 동안에도 책상 화면이 보이므로 대화 칸을 책상 대화 모양으로 둠
             if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive);
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
-            if (OpeningMonologue.IsPlaying)
+            if (OpeningMonologue.IsPlaying || TitleScreen.IsOpen)
             {
-                // 시작 독백 중에는 다른 입력을 받지 않는다.
+                // 타이틀 화면과 시작 독백 중에는 다른 입력을 받지 않는다.
                 return;
             }
             // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
@@ -220,6 +224,8 @@ namespace EyeMaze
             if (_recordEnded)
             {
                 _fade = Mathf.MoveTowards(_fade, 1f, dt / _transition.FadeSeconds);
+                // 다 어두워지면 엔딩 화면을 띄운다.
+                if (_fade >= 1f && _endingScreen != null) _endingScreen.Open();
                 return;
             }
 

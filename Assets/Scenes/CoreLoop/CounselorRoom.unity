@@ -882,6 +882,10 @@ PrefabInstance:
       propertyPath: _hologram
       value: 
       objectReference: {fileID: 1170312787}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _endingScreen
+      value: 
+      objectReference: {fileID: 1565389021}
     - target: {fileID: 4734874791103860634, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: m_Name
       value: "\uAC8C\uC784 \uD750\uB984 (Game Flow)"
@@ -1076,6 +1080,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
+--- !u!114 &1565389021 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1882761946829730014, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 1565389018}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd33cee7d97203c46b2990378b9116e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EndingScreen
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

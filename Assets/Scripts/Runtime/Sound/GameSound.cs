@@ -110,6 +110,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 모든 소리의 전체 음량을 바꾼다.
+        /// volume(0~1)을 사용하며, 소리 엔진의 전체 음량을 바꾼다.
+        /// </summary>
+        public static void SetMasterVolume(float volume) => SoundPlayer.SetMasterVolume(volume);
+
+        /// <summary>
         /// 재생 중인 그 신호의 소리를 모두 설정의 끊기 시간 동안 줄여 멈춘다.
         /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
         /// </summary>

@@ -1056,6 +1056,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -12
       objectReference: {fileID: 0}
+    - target: {fileID: 1456052816159565574, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: _showOnStart
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1714629416788043000, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: _worldCamera
       value: 
@@ -1279,6 +1283,17 @@ PrefabInstance:
       addedObject: {fileID: 7730000002}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+--- !u!114 &1305005539 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1882761946829730014, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 1305005538}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd33cee7d97203c46b2990378b9116e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EndingScreen
 --- !u!20 &1413807250 stripped
 Camera:
   m_CorrespondingSourceObject: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
@@ -1435,6 +1450,17 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &1530680416 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 1305005538}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!95 &1579608071 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7735724283632380384, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
@@ -1749,14 +1775,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 305943707}
     m_Modifications:
-    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
-      propertyPath: _failScene
-      value: FacilityFail
-      objectReference: {fileID: 0}
-    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
-      propertyPath: _gameOver
-      value: 
-      objectReference: {fileID: 1530680416}
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
       value: FacilityEyeMaze
@@ -1774,9 +1792,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 534245099}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _gameOver
+      value: 
+      objectReference: {fileID: 1530680416}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _hologram
       value: 
       objectReference: {fileID: 1837908548}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _failScene
+      value: FacilityFail
+      objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _currentNpc
       value: 
@@ -1785,6 +1811,10 @@ PrefabInstance:
       propertyPath: _arrivalDoor
       value: 
       objectReference: {fileID: 1579608071}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _endingScreen
+      value: 
+      objectReference: {fileID: 1305005539}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextSceneEnding
       value: 
@@ -3828,17 +3858,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8547927592279233330, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
   m_PrefabInstance: {fileID: 1305005538}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1530680416 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-  m_PrefabInstance: {fileID: 1305005538}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
