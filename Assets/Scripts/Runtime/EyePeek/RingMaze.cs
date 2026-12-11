@@ -63,6 +63,10 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _selectedMoverWidthScale = 1.8f;
         [SerializeField, Min(0.01f)] private float _nodeRadius = 0.13f;
         [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
+        [Tooltip("노드 안 방향 세모의 길이 (노드 크기에 대한 비율)")]
+        [SerializeField, Range(0.2f, 1.6f)] private float _arrowLengthRatio = 1f;
+        [Tooltip("노드 안 방향 세모의 밑변 폭 (노드 크기에 대한 비율)")]
+        [SerializeField, Range(0.2f, 1.6f)] private float _arrowWidthRatio = 0.75f;
         [Tooltip("층과 함께 도는 노드(원) 색")]
         [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
         [Tooltip("화면에 고정된 노드(네모) 색")]
@@ -611,7 +615,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 모양 하나(다각형과 방향 화살표)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
+        /// 노드 모양 하나(다각형과 방향 세모)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
         /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 꼭짓점 수 corners, 첫 꼭짓점 각도 cornerOffset, color, dashed를 사용하며, 만든 선들을 반환한다.
         /// </summary>
         private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, int corners, float cornerOffset, Color color, bool dashed)
@@ -648,16 +652,17 @@ namespace EyeMaze
                 made.Add(outline);
             }
 
+            // 방향은 속이 찬 세모로 그린다. 선분 하나를 밑변에서 끝으로 갈수록 폭이 0이 되게 그려 모서리가 각지게 한다.
             Vector3 dir = NodeDirection(direction, angle);
-            Vector3 side = new Vector3(-dir.y, dir.x, 0f);
-            float size = nodeRadius * 0.6f;
+            float length = nodeRadius * _arrowLengthRatio;
             LineRenderer arrow = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
-            Shapes.SetPoints(arrow, new[]
-            {
-                center - dir * size * 0.3f + side * size * 0.7f,
-                center + dir * size,
-                center - dir * size * 0.3f - side * size * 0.7f,
-            }, false);
+            arrow.numCapVertices = 0;
+            arrow.numCornerVertices = 0;
+            // 카메라를 향해 펴면 폭 방향이 비스듬해져 세모가 비틀리므로, 미로 평면 위에서 편다.
+            arrow.alignment = LineAlignment.TransformZ;
+            // 노드 선 굵기는 _nodeWidth 기준 배율로 바뀌므로, 밑변 폭은 _nodeWidth에 대한 비율로 굵기 곡선에 넣는다.
+            arrow.widthCurve = AnimationCurve.Linear(0f, nodeRadius * _arrowWidthRatio / _nodeWidth, 1f, 0f);
+            Shapes.SetPoints(arrow, new[] { center - dir * length * 0.45f, center + dir * length * 0.55f }, false);
             Shapes.SetColor(arrow, color);
             made.Add(arrow);
             return made.ToArray();
