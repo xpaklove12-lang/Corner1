@@ -299,10 +299,10 @@ namespace EyeMaze
         public string TalkSceneOf(int step) => _steps[step].TalkScene ?? "";
 
         /// <summary>
-        /// 조합 차례 뒤 대화 동안 떠다니는 지금 내담자의 심정을 돌려준다.
-        /// step 번호를 사용하며, 심정 문구들을 반환한다. 없으면 빈 목록이다.
+        /// 조합 차례 뒤 대화의 한 장면 동안 떠다닐 심정을 돌려준다. 장면에 따로 정한 심정이 없으면 대화 동안의 심정이다.
+        /// step 번호와 scene(대화 장면 id)을 사용하며, 심정 목록(비어 있을 수 있다)을 반환한다.
         /// </summary>
-        public IReadOnlyList<string> TalkThoughtsOf(int step) => _steps[step].TalkThoughts;
+        public IReadOnlyList<string> SceneThoughtsOf(int step, string scene) => _steps[step].ThoughtsFor(scene);
 
         /// <summary>
         /// 단서가 마지막에 합쳐지는 구슬 하나의 몇 분의 몇 조각인지 계산한다. 조합 차례들을 따라 더는 재료가 아닌 구슬까지 올라가, 그 구슬과 이 단서에 든 바닥 조각 수의 비로 정한다.

@@ -452,7 +452,8 @@ namespace EyeMaze
                 if (talk || _state != State.Cleared) _fusion.Release();
                 if (talk)
                 {
-                    _talk.Play(scene, _fusion.InputsOf(_setStep), _fusion.TalkThoughtsOf(_setStep), _setStep);
+                    int step = _setStep;
+                    _talk.Play(scene, _fusion.InputsOf(step), talkScene => _fusion.SceneThoughtsOf(step, talkScene), step);
                     _talking = _talk.IsPlaying;
                     if (_talking) return;
                 }

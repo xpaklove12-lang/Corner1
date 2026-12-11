@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace EyeMaze
     /// <summary>
     /// 기억 조각 세트를 합친 뒤 내담자와 나누는 대화. 대화 CSV의 장면에서 시작해 상황 글과 선택지를 보이고, 고른 선택지의 반응 줄을 한 줄씩 보인 뒤 다음 장면으로 간다.
     /// 다음 장면이 없으면 끝난다. 엔딩이 걸린 선택지(실패)를 고르면 그 순간 속마음이 깨지고 눈이 동요하며, 반응과 그 엔딩 줄을 보인 뒤 원래 상담처럼 이번 상담을 실패로 적고, 이 씬과 대화를 시작할 때의 상태, 이어 할 세트를 기억한 뒤 화면이 어두워지며 실패 씬으로 간다. 다시 하면 그 세트의 결론 뒤 이 대화부터 한다. 게임오버 창은 실패 씬에서 기록을 다 쓴 뒤 뜬다.
-    /// 대화하는 동안 지금 내담자의 심정(정해 두지 않았으면 그 세트 조각들의 마음의 목소리)이 눈 둘레를 계속 떠다닌다. 글과 선택지는 FragmentDialogue를 거쳐 공통 대화 화면에 보인다.
+    /// 대화하는 동안 지금 내담자의 심정(정해 두지 않았으면 그 세트 조각들의 마음의 목소리)이 눈 둘레를 계속 떠다닌다. 장면마다 심정이 다르면 다음 장면으로 넘어갈 때 앞 심정이 옅어진 뒤 새 심정이 나온다. 글과 선택지는 FragmentDialogue를 거쳐 공통 대화 화면에 보인다.
     /// </summary>
     public class ClientTalk : MonoBehaviour
     {
@@ -52,6 +53,9 @@ namespace EyeMaze
         private HashSet<string> _entryFlags;
         private HologramRecords.State _entryRecords;
         private int _retryStep = -1;
+        // 장면 id로 그 장면의 심정을 찾는 곳과 지금 떠다니는 심정
+        private Func<string, IReadOnlyList<string>> _thoughtsOf;
+        private IReadOnlyList<string> _thoughts;
 
         /// <summary>대화가 진행 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -70,18 +74,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면 id에서 대화를 시작하고, 눈 둘레에 지금 내담자의 심정을 띄운다. 심정이 없으면 합친 조각들의 마음의 목소리를 띄운다. 장면이 없으면 아무것도 하지 않는다.
+        /// 장면 id에서 대화를 시작하고, 눈 둘레에 그 장면의 내담자 심정을 띄운다. 심정이 없으면 합친 조각들의 마음의 목소리를 띄운다. 장면이 없으면 아무것도 하지 않는다.
         /// 실패해 다시 할 때 되돌릴 지금의 플래그와 상담 기록, 이어 할 조합 차례를 적어 둔다.
-        /// sceneId, voiceFlags(합친 조각 플래그들), thoughts(대화 동안의 심정 문구들), retryStep(이 대화 앞의 조합 차례)과 대화 CSV를 사용하며, _phase, _node, 다시 할 때의 상태, 마음의 목소리, 대화 화면을 바꾼다.
+        /// sceneId, voiceFlags(합친 조각 플래그들), thoughtsOf(장면 id로 그 장면의 심정 문구들을 찾는 곳), retryStep(이 대화 앞의 조합 차례)과 대화 CSV를 사용하며, _phase, _node, 다시 할 때의 상태, 심정, 마음의 목소리, 대화 화면을 바꾼다.
         /// </summary>
-        public void Play(string sceneId, IReadOnlyList<string> voiceFlags, IReadOnlyList<string> thoughts, int retryStep)
+        public void Play(string sceneId, IReadOnlyList<string> voiceFlags, Func<string, IReadOnlyList<string>> thoughtsOf, int retryStep)
         {
             DialogueScript.Node node = _script.Find(sceneId);
             if (node == null) return;
             _entryFlags = Flags.Snapshot();
             _entryRecords = HologramRecords.Snapshot();
             _retryStep = retryStep;
-            if (thoughts.Count > 0) _voice.BeginChorusLines(thoughts);
+            _thoughtsOf = thoughtsOf;
+            _thoughts = thoughtsOf(node.Id);
+            if (_thoughts.Count > 0) _voice.BeginChorusLines(_thoughts);
             else _voice.BeginChorus(voiceFlags);
             Enter(node);
         }
@@ -167,12 +173,25 @@ namespace EyeMaze
             DialogueScript.Node next = _script.Find(_choice.Goto);
             if (next != null)
             {
+                ChangeThoughts(next.Id);
                 Enter(next);
                 return;
             }
             _phase = Phase.Idle;
             _dialogue.Close();
             _voice.EndChorus(false);
+        }
+
+        /// <summary>
+        /// 다음 장면의 심정이 지금 떠다니는 심정과 다르면 앞 심정이 옅어진 뒤 새 심정이 나오게 한다. 다음 장면에 심정이 없으면 지금 것을 그대로 둔다.
+        /// sceneId(다음 장면 id), _thoughtsOf, _thoughts를 사용하며, _thoughts와 마음의 목소리를 바꾼다.
+        /// </summary>
+        private void ChangeThoughts(string sceneId)
+        {
+            IReadOnlyList<string> next = _thoughtsOf(sceneId);
+            if (next.Count == 0 || ReferenceEquals(next, _thoughts)) return;
+            _thoughts = next;
+            _voice.ChangeChorusLines(next);
         }
 
         /// <summary>

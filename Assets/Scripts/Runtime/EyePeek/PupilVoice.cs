@@ -168,6 +168,8 @@ namespace EyeMaze
         private float _chorusEndT = -1f;
         // 들켜 깨지기 시작한 뒤 지난 시간(음수면 깨지는 중 아님)
         private float _shatterT = -1f;
+        // 지금 목소리가 다 사라진 뒤 이어서 띄울 문구들(없으면 null)
+        private IReadOnlyList<string> _nextChorusLines;
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -276,6 +278,22 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 떠다니는 문구를 바꾼다. 떠 있는 목소리가 있으면 옅어지며 사라진 뒤 새 문구가 동공에서 나오고, 없으면 바로 나온다. 깨지는 중이면 바꾸지 않는다.
+        /// lines(씬 문구 key 또는 원문)를 사용하며, _nextChorusLines, _chorusEndT, 또는 BeginChorusLines가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        public void ChangeChorusLines(IReadOnlyList<string> lines)
+        {
+            if (_shatterT >= 0f) return;
+            if (_chorusLines.Count == 0)
+            {
+                BeginChorusLines(lines);
+                return;
+            }
+            _nextChorusLines = lines;
+            if (_chorusEndT < 0f) _chorusEndT = 0f;
+        }
+
+        /// <summary>
         /// 조합 화면의 목소리를 끝낸다. immediate면 바로 숨기고, 아니면 옅어지며 사라진다.
         /// immediate를 사용하며, _chorusLines, _chorusEndT, ChorusPull, 글 칸의 보이는지를 바꾼다.
         /// </summary>
@@ -284,9 +302,11 @@ namespace EyeMaze
             if (_chorusLines.Count == 0) return;
             if (!immediate)
             {
+                _nextChorusLines = null;
                 if (_chorusEndT < 0f) _chorusEndT = 0f;
                 return;
             }
+            _nextChorusLines = null;
             _chorusLines.Clear();
             _chorusEndT = -1f;
             _shatterT = -1f;
@@ -303,6 +323,7 @@ namespace EyeMaze
             if (_chorusLines.Count == 0 || _shatterT >= 0f) return;
             _shatterT = 0f;
             _chorusEndT = -1f;
+            _nextChorusLines = null;
         }
 
         /// <summary>
@@ -328,7 +349,10 @@ namespace EyeMaze
                 endAlpha = 1f - Mathf.Clamp01(_chorusEndT / _chorusFadeSeconds);
                 if (endAlpha <= 0f)
                 {
+                    // 바꿀 문구가 있으면 다 사라진 뒤 이어서 띄운다.
+                    IReadOnlyList<string> next = _nextChorusLines;
                     EndChorus(true);
+                    if (next != null) BeginChorusLines(next);
                     return;
                 }
             }
