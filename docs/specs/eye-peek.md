@@ -40,7 +40,7 @@ flowchart TD
 
 ### 조합 질문은 아래 빈 자리에 (PEEK-23)
 
-조각을 합치는 동안 뜨는 질문(예: "그녀가 숨기고 있는 것은 무엇일까?")은 홍채 아래쪽, 목소리 글이 비워 둔 대화창 자리에 뜬다. 글 뒤에는 가장자리가 부드러운 어두운 배경이 깔려 회오리와 미로 벽이 글과 겹쳐 보이지 않는다.
+조각을 합치는 동안 뜨는 질문(예: "그녀가 숨기고 있는 것은 무엇일까?")은 홍채 아래쪽, 목소리 글이 비워 둔 대화창 자리에 움직이지 않고 고정되어 뜬다. 가장 긴 질문도 홍채 바깥 흰 고리 안쪽에 들어간다. 글 뒤에는 가장자리가 부드러운 반투명 어두운 배경이 깔려 회오리와 미로 벽을 옅게 가린다.
 
 - 배경 너비는 질문 길이에 맞춰진다. 대화는 조합이 끝난 뒤에 열리므로 질문과 대화창이 함께 뜨지 않는다.
 
@@ -65,7 +65,7 @@ flowchart TD
 - 프리팹은 `Assets/Prefabs/EyePeek/`에 있다. `RingMaze`(링 미로, 플레이어와 스테이지 바뀜 포함), `RingNodeRotating`, `RingNodeFixed`(노드, `모양` 아래 그림자, 속, 테두리, 끊긴 테두리, 방향/꺾쇠, 서 있음 표시), `RingWarpHole`, `RingMazeBar`, `RingMazeDisc`, `RingMazeBand`(원 + 안쪽 `SpriteMask`).
 - 스프라이트는 `Assets/Arts/EyeMaze/RingNode/`(노드, 워프홀)와 `Assets/Arts/EyeMaze/RingMaze/`(막대, 원)에 있다. 노드와 워프홀 그림은 흰색이고 색은 SpriteRenderer 색으로 준다.
 - EyeMazeTest의 링 미로는 프리팹 인스턴스이고, 씬에는 스테이지 목록, 위치, 씬 오브젝트 연결(봉인된 동공, 마음의 목소리, 조각 합치기, 조각 설명 대화)만 덮어쓴다. EyeMazeTest만 Main Camera의 보는 범위를 따로 줄여 눈을 크게 보인다.
-- EyeMazeTest의 조합 질문은 `GateQuestion` 프리팹 인스턴스(`UI/마음의 목소리/합치기 질문`)다. 씬에서 앵커를 홍채 아래쪽으로 덮어쓰고, 씬에만 있는 자식 `어두운 배경`(Raw Image, `Assets/Arts/EyeMaze/QuestionBackdrop.png`, 검은색)을 글 뒤에 덧붙여 질문 자막의 배경으로 연결했다. 미로 벽은 아주 밝은 색이라 배경 가운데가 완전히 불투명해야 비쳐 보이지 않는다.
+- EyeMazeTest의 조합 질문은 `GateQuestion` 프리팹 인스턴스(`UI/마음의 목소리/합치기 질문`)다. 씬에서 앵커를 홍채 아래쪽으로 덮어쓰고, 씬에만 있는 자식 `어두운 배경`(Raw Image, `Assets/Arts/EyeMaze/QuestionBackdrop.png`, 검은색, 불투명도 0.55)을 글 뒤에 덧붙여 질문 자막의 배경으로 연결했다. 글 크기도 씬에서 28로 덮어쓴다. 미로 벽은 아주 밝은 색이라 배경이 반투명하면 벽이 비쳐 보인다. 질문을 고정하는 것은 조각 합치기의 질문 흔들림 폭을 씬에서 0으로 둔 것이다.
 - 견본 씬 `Assets/Scenes/Experiments/RingNodeGallery`는 견본 스테이지 `RingMazeStageNodeGallery`만 덮어쓰고, 시작 연출을 끄고 에디트 모드 미리보기를 켠다.
 
 ### 코드 단서

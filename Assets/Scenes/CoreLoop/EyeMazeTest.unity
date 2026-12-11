@@ -203,7 +203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.55}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -7112,7 +7112,7 @@ MonoBehaviour:
   _conclusionLabel: {fileID: 1920000096}
   _question: {fileID: 6759779901492479017}
   _questionText: {fileID: 2313709994574335217}
-  _questionDrift: {x: 6, y: 4}
+  _questionDrift: {x: 0, y: 0}
   _questionDriftSpeed: 0.6
   _steps:
   - _inputs:
@@ -12150,7 +12150,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.24
+      value: 0.27
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_AnchorMin.x
@@ -12158,7 +12158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.1
+      value: 0.13
       objectReference: {fileID: 0}
     - target: {fileID: 1239884185631736881, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_SizeDelta.x
@@ -12211,6 +12211,10 @@ PrefabInstance:
     - target: {fileID: 4312891409260238307, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6368848805745144314, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
+      propertyPath: m_FontData.m_FontSize
+      value: 28
       objectReference: {fileID: 0}
     - target: {fileID: 6736427683376458515, guid: 86c76a0aa1a5e1e49a4fc4a04c5bb314, type: 3}
       propertyPath: m_IsActive
