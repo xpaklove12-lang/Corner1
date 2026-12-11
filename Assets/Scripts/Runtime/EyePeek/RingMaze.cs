@@ -10,7 +10,9 @@ namespace EyeMaze
     /// 한 층에는 고정 노드만 두거나, 회전 노드와 워프홀만 둔다. 고정 노드 층은 경계와 벽을 다른 색으로 그린다.
     /// 동공을 감싸는 경계(가장 안쪽 층의 안쪽 경계)는 돌지 않는다.
     /// 그림은 Play 중 이 오브젝트 아래에 만들며, 에디트 모드에서는 선택했을 때 기즈모로 지금 스테이지 배치를 보여 준다.
+    /// 에디트 모드 미리보기를 켜면 Play 전에도 시작 스테이지를 그려 보여 주며, 그 그림은 씬에 저장되지 않는다.
     /// </summary>
+    [ExecuteAlways]
     public class RingMaze : MonoBehaviour
     {
         private const int ARC_SEGMENTS = 8;
@@ -93,6 +95,10 @@ namespace EyeMaze
         [Tooltip("미로가 처음 나타나기 시작한 뒤 원판이 다 깔리는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _backdropFadeSeconds = 0.8f;
 
+        [Header("에디트 모드 미리보기")]
+        [Tooltip("켜면 Play 전 에디트 모드에서도 시작 스테이지 미로를 그려 보여 준다. 미리보기 그림은 씬에 저장되지 않는다")]
+        [SerializeField] private bool _editPreview;
+
         // 지금 스테이지의 그림을 모두 담는 오브젝트
         private GameObject _drawing;
         // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 선
@@ -119,6 +125,8 @@ namespace EyeMaze
         // 원판을 깔기 시작했는지와 깔린 정도(0~1)
         private bool _backdropShown;
         private float _backdropT;
+        // 에디트 모드 미리보기를 다시 그려야 하는지. Inspector 값이 바뀌면 켠다.
+        private bool _previewDirty = true;
 
         public RingMazeLayout Layout => _stages[_stage].Layout;
         public Material LineMaterial => _lineMaterial;
@@ -152,20 +160,45 @@ namespace EyeMaze
 
         void Awake()
         {
+            if (!Application.isPlaying) return;
             LoadStage(Mathf.Clamp(_startStage, 0, _stages.Length - 1));
         }
 
         void Start()
         {
+            if (!Application.isPlaying) return;
             ReportStages();
         }
 
         void Update()
         {
+            if (!Application.isPlaying)
+            {
+                RefreshEditPreview();
+                return;
+            }
             IsTurning = AnimateTurns();
             AnimateVanish();
             AnimateShake();
             AnimateBackdrop();
+        }
+
+        void OnEnable()
+        {
+            if (!Application.isPlaying) RefreshEditPreview();
+        }
+
+        void OnDisable()
+        {
+            if (!Application.isPlaying) ClearEditPreview();
+        }
+
+        void OnValidate()
+        {
+            _previewDirty = true;
+#if UNITY_EDITOR
+            if (!Application.isPlaying) UnityEditor.EditorApplication.QueuePlayerLoopUpdate();
+#endif
         }
 
         void OnDrawGizmosSelected()
@@ -662,6 +695,55 @@ namespace EyeMaze
             Color color = _backdropColor;
             color.a *= Mathf.SmoothStep(0f, 1f, _backdropT);
             Shapes.SetColor(_backdrop, color);
+        }
+
+        /// <summary>
+        /// 에디트 모드 미리보기를 맞춘다. 켜져 있으면 시작 스테이지 그림과 다 깔린 바탕을 그리고, 꺼져 있으면 지운다. 값이 바뀌었을 때만 다시 그린다.
+        /// _editPreview, _previewDirty, _stages, _startStage를 사용하며, 미리보기 그림과 _previewDirty를 바꾼다. 미리보기 오브젝트는 씬에 저장되지 않게 표시한다.
+        /// </summary>
+        private void RefreshEditPreview()
+        {
+            int stage = Mathf.Clamp(_startStage, 0, _stages.Length - 1);
+            if (!_editPreview || _stages.Length == 0 || _stages[stage] == null)
+            {
+                if (_drawing != null || _backdrop != null) ClearEditPreview();
+                return;
+            }
+            if (_drawing != null && !_previewDirty) return;
+
+            ClearEditPreview();
+            LoadStage(stage);
+            _backdropShown = true;
+            _backdropT = 1f;
+            AnimateBackdrop();
+            foreach (Transform child in GetComponentsInChildren<Transform>(true))
+            {
+                if (child != transform) child.gameObject.hideFlags = HideFlags.DontSave;
+            }
+            _previewDirty = false;
+        }
+
+        /// <summary>
+        /// 에디트 모드 미리보기로 그린 오브젝트를 모두 지우고 그림 상태를 비운다.
+        /// 이 오브젝트 아래의 저장하지 않는 자식들을 사용하며, _drawing, _backdrop, 노드와 층 목록, 바탕 상태를 비운다.
+        /// </summary>
+        private void ClearEditPreview()
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--)
+            {
+                GameObject child = transform.GetChild(i).gameObject;
+                if ((child.hideFlags & HideFlags.DontSave) != 0) DestroyImmediate(child);
+            }
+            _drawing = null;
+            _backdrop = null;
+            _ringRoots = new Transform[0];
+            _ringWalls = new List<LineRenderer>[0];
+            _ringMovers = new List<LineRenderer>[0];
+            _nodeLines = new List<LineRenderer>[0];
+            _vanishT = new float[0];
+            _backdropShown = false;
+            _backdropT = 0f;
+            _previewDirty = true;
         }
 
         /// <summary>
