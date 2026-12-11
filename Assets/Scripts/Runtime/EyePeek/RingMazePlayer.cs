@@ -293,6 +293,30 @@ namespace EyeMaze
             _arrivedTime = 0f;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// 마지막 미로와 조합을 마치고 결론 문장을 넘기기 직전으로 이동한다.
+        /// 미로의 마지막 스테이지와 조합 차례를 사용하며, 획득 조각과 결론, 미로 완료 상태와 결론 표시를 바꾼다.
+        /// </summary>
+        public void JumpToExitConclusion()
+        {
+            if (_voice == null || _fusion == null || _maze.StageCount == 0) return;
+            int last = _maze.StageCount - 1;
+            int step = _fusion.StepEndingAt(last);
+            if (step < 0) return;
+
+            JumpToStage(last);
+            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int done = 0; done < step; done++) _fusion.MarkMade(done);
+            BeginStageChange();
+            _stageChange.Stop();
+            if (_seal != null) _seal.Empty();
+            _voiceStage = -1;
+            _setStep = step;
+            _fusion.ShowConclusion(step);
+        }
+#endif
+
         /// <summary>
         /// 조작할 수 있는 상태가 되면 그 스테이지의 퍼즐 기록을 시작한다.
         /// _metricPending, _state, 미로 스테이지를 사용하며, 시작하면 _metricKey를 정하고 _metricPending을 끈다.

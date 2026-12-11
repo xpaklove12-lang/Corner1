@@ -27,6 +27,7 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _fadeSeconds = 1.5f;
 
         private bool _loading;
+        private bool _loadRequested;
         private bool _enterMaze;
         private float _fade;
         // 비어 있지 않으면 다음 씬 대신 불러올 씬 이름
@@ -77,12 +78,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 화면을 지금 어두운 정도에서 더 어둡게 하기 시작하고, 다 어두워지면 sceneName 씬을 불러온다.
-        /// sceneName, fromFade, enterMaze를 사용하며, 불러올 씬과 불러오기 상태, Fade를 바꾼다.
+        /// sceneName, fromFade, enterMaze를 사용하며, 불러올 씬과 불러오기 상태, 로드 요청 여부, Fade를 바꾼다.
         /// </summary>
         public void BeginLoad(string sceneName, float fromFade, bool enterMaze)
         {
             _sceneToLoad = sceneName;
             _loading = true;
+            _loadRequested = false;
             _enterMaze = enterMaze;
             _fade = fromFade;
         }
@@ -118,10 +120,11 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!_loading) return;
+            if (!_loading || _loadRequested) return;
             _fade = Mathf.MoveTowards(_fade, 1f, Time.deltaTime / _fadeSeconds);
             if (_fade < 1f) return;
-            _loading = false;
+            // 씬이 실제로 바뀔 때까지 전환 중 상태를 유지해 마지막 프레임의 어둠을 지키고, 로드는 한 번만 요청한다.
+            _loadRequested = true;
             _enterMazeOnLoad = _enterMaze;
             _fadeInOnLoad = true;
             SceneManager.LoadScene(_sceneToLoad);

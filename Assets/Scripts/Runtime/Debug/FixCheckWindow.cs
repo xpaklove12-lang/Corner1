@@ -140,7 +140,7 @@ namespace EyeMaze
                     "FacilityCall 시작 독백을 넘긴 직후. 나디아가 앉아 첫 줄이 뜰 때 대화판이 처음부터 책상 아래 크기인지 본다.",
                     MoveToFirstEncounter),
                 new Fix(0, "미로 완료 후 결론 문장이 눈 밖으로 넘어감",
-                    "EyeMazeTest 마지막 스테이지. 풀고 목소리 대화를 넘긴 뒤 Space로 조합하면 가장 긴 결론이 새겨진다. 두 줄로 홍채 안에 들어오는지 본다.",
+                    "EyeMazeTest 마지막 스테이지. 풀고 목소리 대화를 넘긴 뒤 Space로 조합하면 가장 긴 결론이 새겨진다. 어두운 배경 위 원 중앙에 한 줄로 나오고, 완성 후 문장 전체가 다시 튀지 않는지 본다.",
                     MoveToLongestConclusion),
                 new Fix(0, "대화창이 올라올 때 목소리 글이 위아래로 튐",
                     "EyeMazeTest 대화가 있는 첫 세트의 마지막 스테이지. 풀면 목소리 글이 뜬 채 대화창이 오르내린다. 글이 처음부터 대화창 자리 위에 있고, 대화창이 오르내려도 움직이지 않는지 본다.",
@@ -195,8 +195,8 @@ namespace EyeMaze
                     "FacilityCall 거짓말 순간(lie). 선택지를 고르면 눈으로 들어간다. 페이드와 파동 시작 타이밍, 빠진 소리를 본다.",
                     () => MoveToNode(FACILITY_CALL, "lie")),
                 new Fix(4, "미로 종료 후 깜빡임 전환",
-                    "EyeMazeTest 마지막 스테이지. 풀고 조합을 마치면 다음 씬으로 넘어간다. 화면이 여러 번 깜빡이는지 본다.",
-                    MoveToLongestConclusion),
+                    "마지막 결론 문장이 모두 나온 상태로 이동한다. Space를 한 번 눌러 다음 씬으로 넘어갈 때 화면이 여러 번 깜빡이는지 본다.",
+                    MoveToMazeExit),
                 new Fix(4, "상담 종료 후 씬 전환",
                     "FacilityEnd 컴퓨터(computer) 장면. 고르면 엔딩, 혼자 남은 독백, 모니터 기록으로 이어진다. 전환 오류와 \"의자가 비뚤어진 채\" 서술을 본다.",
                     () => MoveToNode(FACILITY_END, "computer")),
@@ -401,6 +401,17 @@ namespace EyeMaze
         private IEnumerator MoveToLongestConclusion()
         {
             yield return MoveToStage(int.MaxValue);
+        }
+
+        /// <summary>
+        /// EyeMazeTest를 불러와 마지막 결론 문장을 넘기기 직전에서 기다린다.
+        /// 입력값은 없으며, 활성 씬과 링 미로의 완료 상태, 조합의 결론 표시를 바꾼다.
+        /// </summary>
+        private IEnumerator MoveToMazeExit()
+        {
+            yield return LoadScene(EYE_MAZE_TEST);
+            RingMazePlayer player = FindFirstObjectByType<RingMazePlayer>();
+            if (player != null) player.JumpToExitConclusion();
         }
 
         /// <summary>
