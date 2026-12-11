@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-21`
+접두어 `PEEK` · 다음 번호 `PEEK-25`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -24,6 +24,41 @@ flowchart TD
 - 회전 노드는 하늘색 원이고, 고정 노드는 놓인 칸 모양 그대로의 초록 판이다. 속은 옅게 차 있고, 가운데의 꺾쇠가 날아갈 방향을 가리키며, 뒤에 어두운 그림자가 깔린다. 한 번 떠나면 사라지는 노드는 테두리가 짧은 선으로 끊겨 있다.
 - 영혼이 노드에 서 있으면 영혼은 숨고 노드 속에 노드 모양의 빛이 가운데에서 가장자리로 되풀이해 차오르며, 날아가면 지날 길이 옅은 점선으로 흐른다. 고정 노드가 놓인 층을 돌리는 동안 그 고정 노드가 밝아지며 버틴다. 대화 중 동공 둘레를 도는 목소리 글은 대화창 위에서 겹치지 않는다.
 - 벽과 호는 막대 조각, 바탕과 고른 층 띠는 원 조각이고, 노드, 워프홀, 링 미로가 각각 프리팹이라 여러 씬이 같은 모양을 쓴다. 견본 씬 `RingNodeGallery`는 노드 종류를 모두 놓은 견본 스테이지를 Play 전에도 보여 준다.
+
+### 링 미로 에디터 (PEEK-21)
+
+메뉴 "EyeMaze > 링 미로 에디터"로 링 미로 스테이지 에셋을 둥근 격자로 보며 고친다.
+
+- 칸을 클릭해 고르면 왼쪽 벽, 오른쪽 벽, 안쪽 길을 켜고 끈다.
+- 고른 칸에 놓을 수 있는 노드(회전, 고정)와 워프홀을 보여 주고, 못 놓는 것은 이유를 적는다. 놓은 노드는 날아갈 방향, 한 번 떠나면 사라짐, 시작 노드를 정한다.
+- 되돌리기, 다시 하기 버튼이 있고, 고칠 때마다 풀 수 있는지와 갇히는 상태를 검사해 보여 준다.
+
+### 링 미로 스테이지 만들기와 씬 연결 (PEEK-22)
+
+링 미로 에디터에서 스테이지를 새로 만들고, 도구 버튼으로 칸에 바로 놓고, 씬의 스테이지 목록과 확인 씬을 쓴다.
+
+- 위쪽 도구 줄에서 선택, 벽, 안쪽 길, 회전 노드, 고정 노드, 워프홀, 방향, 지우기 중 하나를 고르고 칸을 누르면 바로 적용된다. 벽은 칸의 왼쪽 절반이 왼쪽 벽, 오른쪽 절반이 오른쪽 벽이다. 워프홀은 두 칸을 차례로 눌러 한 쌍을 놓는다.
+- 노드의 날아갈 방향은 격자에서 화살표로 보이고, 방향 도구로 노드를 누를 때마다 동공 쪽, 바깥쪽, 시계, 반시계 순으로 돈다. 오른쪽 패널의 "놓을 방향" 화살표 버튼으로 새 노드의 처음 방향을 정한다.
+- 벽은 굵은 노란 선, 닫힌 안쪽 경계는 가는 회색 선으로 그린다. 벽 도구와 안쪽 길 도구에서는 마우스를 올린 칸에서 눌렀을 때 바뀔 자리가 청록색으로 밝아진다.
+- 왼쪽에서 층 수와 칸 수를 정해 빈 스테이지를 만든다. 만든 뒤에는 층과 칸 수를 바꾸지 않는다.
+- 왼쪽 목록은 열린 씬의 링 미로가 쓰는 스테이지다. 이름을 눌러 고치고, 순서를 옮기고, 빼고, 지금 스테이지를 더한다.
+- "확인 씬 열기"로 `RingMazeEditor` 씬을 연다. 고치는 스테이지가 씬 목록에 들어가 Play 없이 실제 그림으로 보이고 고칠 때마다 바뀌며, Play하면 그 스테이지를 해 볼 수 있다.
+
+### 씬 화면에서 바로 고치기 (PEEK-23)
+
+확인 씬의 씬 화면에서 실제 링 미로 그림을 눌러 바로 고친다.
+
+- 링 미로 위에 마우스를 올리면 칸과 벽 자리가 밝아지고, 클릭하면 창의 격자에서 누른 것과 똑같이 적용되어 그림이 바로 바뀐다.
+- 씬 화면 위쪽에 도구 줄과 놓을 방향 버튼이 떠서 창으로 가지 않고 도구를 바꾼다.
+- 에디터 창이 열려 있고 확인 씬일 때만 작동하며, 되돌리기는 창에서와 같다.
+
+### 방향 버튼이 고른 노드에 바로 적용 (PEEK-24)
+
+노드를 고른 채 방향 화살표 버튼을 누르면 그 노드의 날아갈 방향이 바로 바뀐다.
+
+- 노드를 고르면 방향 버튼 제목이 "고른 노드의 방향"으로 바뀌고, 그 노드의 방향 버튼이 눌린 모양이 된다. 창 격자, 확인 씬 그림, 씬 화면이 모두 바로 바뀐다.
+- 노드가 없는 칸을 고른 상태에서는 다음에 놓을 노드의 방향만 정한다.
+- 확인 씬에서 Play하면 시작 연출 없이 바로 노드에 서서 A, D로 링을 돌리고 스페이스로 날릴 수 있다.
 
 ---
 
@@ -52,10 +87,15 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
+| PEEK-21 | `RingMazeEditorWindow`, `RingMazeEditRules.CanPlaceFixed`, `RingMazeEditOps.ToggleWall` |
+| PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
+| PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
+| PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
 
+- 확인 씬 `Assets/Scenes/Experiments/RingMazeEditor`는 시스템, 카메라, 월드 묶음에 공통 프리팹(GameSettings, MainCamera, RingMaze)을 놓았고 링 미로 미리보기를 켜 두었다. 창이 이 씬에서 고르는 스테이지를 씬 목록과 시작 스테이지로 바꾸는데, 저장하지 않아도 된다.
 - 다른 PEEK 작업 문서(PEEK-01~13)의 기능은 아직 이 스펙에 옮기지 않았다.
 
 </details>

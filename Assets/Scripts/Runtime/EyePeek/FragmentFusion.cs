@@ -130,8 +130,14 @@ namespace EyeMaze
         [SerializeField] private float _conclusionOffset = 0.45f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
-        [Tooltip("한 글자가 새겨질 때 그 글자가 커졌다 돌아오는 느낌을 주는, 새긴 직후 문장 전체의 크기 배율")]
-        [SerializeField, Min(1f)] private float _stampPunch = 1.04f;
+        [Tooltip("새로 새겨진 글자가 처음 나타나는 크기 배율. 옅게 나타나 제 크기로 내려앉으며 진해진다")]
+        [SerializeField, Min(1f)] private float _glyphStartScale = 1.4f;
+        [Tooltip("새로 새겨진 글자가 제 크기로 내려앉는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _glyphSettleSeconds = 0.15f;
+        [Tooltip("결론 문장을 다 새긴 순간 문장 전체가 한 번 커지는 크기 배율")]
+        [SerializeField, Min(1f)] private float _sealPunch = 1.05f;
+        [Tooltip("다 새긴 순간 커진 문장이 제 크기로 내려앉는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _sealSeconds = 0.25f;
         [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _releaseSeconds = 0.5f;
 
@@ -159,6 +165,11 @@ namespace EyeMaze
         private bool _resultShown;
         private int _stamped;
         private string _conclusionText = "";
+        // 결론 문장 글자마다 새겨진 때(_clock 기준). 스페이스로 건너뛴 글자는 이미 내려앉은 것으로 둔다.
+        private readonly List<float> _glyphTimes = new List<float>();
+        // 결론 문장을 다 새긴 때(_clock 기준, 음수면 아직), 지난 프레임에 글자 꼭짓점을 바꿨는지
+        private float _sealClock = -1f;
+        private bool _glyphsMoving;
         // 조각마다의 궤적 선과 꼬리 선, 충격파 선
         private readonly List<LineRenderer> _paths = new List<LineRenderer>();
         private readonly List<LineRenderer> _trails = new List<LineRenderer>();
@@ -496,6 +507,9 @@ namespace EyeMaze
                     if (_t < _mergeSeconds) break;
                     _conclusionText = Strings.Scene(ConclusionOf(_step));
                     _stamped = 0;
+                    _glyphTimes.Clear();
+                    _sealClock = -1f;
+                    _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
                     break;
                 case Phase.Stamping:
@@ -520,7 +534,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 결론 문장을 한 글자씩 새긴다. 새기는 중 스페이스를 누르면 다 새기고, 다 새긴 뒤 스페이스를 누르면 끝난 상태로 둔다.
-        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _secondsPerChar, 결론 문장을 사용하며, _stamped와 _phase를 바꾼다.
+        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _clock, _secondsPerChar, 결론 문장을 사용하며, _stamped, 글자마다 새겨진 때, 다 새긴 때, _phase를 바꾼다.
         /// </summary>
         private void AdvanceStamp(bool space)
         {
@@ -529,6 +543,9 @@ namespace EyeMaze
             {
                 int shown = _secondsPerChar > 0f ? Mathf.FloorToInt(_t / _secondsPerChar) : length;
                 _stamped = space ? length : Mathf.Min(length, shown);
+                // 스페이스로 건너뛴 글자는 하나씩 찍지 않고, 다 새긴 순간 문장 전체로 찍는다.
+                while (_glyphTimes.Count < _stamped) _glyphTimes.Add(space ? float.NegativeInfinity : _clock);
+                if (_stamped >= length) _sealClock = _clock;
                 return;
             }
             // 다 새긴 문장은 스페이스로 넘긴다.
@@ -754,8 +771,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 글자가 새겨지는 동안 문장이 살짝 커졌다 돌아온다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지를 바꾼다.
+        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 다 새긴 순간 문장 전체가 한 번 커졌다가 내려앉는다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 다 새긴 때, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지, 글자 꼭짓점을 바꾼다.
         /// </summary>
         private void PlaceConclusion(Vector2 pupil, float unit)
         {
@@ -772,9 +789,46 @@ namespace EyeMaze
             _conclusionLabel.color = conclusion;
             RectTransform rect = _conclusionLabel.rectTransform;
             rect.anchoredPosition = pupil + Vector2.down * (_conclusionOffset * unit);
-            // 새 글자가 새겨진 직후 문장이 살짝 커졌다 돌아와 글자를 찍는 느낌을 준다.
-            float sinceChar = _secondsPerChar > 0f && _stamped < _conclusionText.Length ? (_t % _secondsPerChar) / _secondsPerChar : 1f;
-            rect.localScale = Vector3.one * Mathf.Lerp(_stampPunch, 1f, sinceChar);
+            // 다 새긴 순간 문장 전체가 한 번 커졌다가 빠르게 내려앉는다.
+            float seal = _sealClock >= 0f ? Mathf.Clamp01((_clock - _sealClock) / _sealSeconds) : 1f;
+            rect.localScale = Vector3.one * Mathf.Lerp(_sealPunch, 1f, 1f - (1f - seal) * (1f - seal));
+            StampGlyphs();
+        }
+
+        /// <summary>
+        /// 새로 새겨진 글자만 크고 옅게 나타났다가 제 크기로 내려앉으며 진해지게 한다. 이미 내려앉은 글자와 문장의 자리는 움직이지 않는다.
+        /// 글자마다 새겨진 때, _clock, 새 글자 처음 크기와 내려앉는 시간을 사용하며, 결론 문장 글의 글자 꼭짓점과 색을 바꾼다.
+        /// </summary>
+        private void StampGlyphs()
+        {
+            bool moving = false;
+            foreach (float time in _glyphTimes)
+                if (_clock - time < _glyphSettleSeconds) moving = true;
+            // 움직이는 글자가 없으면 TMP가 만든 메시를 그대로 둔다. 방금 멈췄으면 한 번 다시 만들어 바꾼 꼭짓점을 지운다.
+            if (!moving && !_glyphsMoving) return;
+            _glyphsMoving = moving;
+            _conclusionLabel.ForceMeshUpdate();
+            if (!moving) return;
+            TMP_TextInfo info = _conclusionLabel.textInfo;
+            int count = Mathf.Min(_glyphTimes.Count, info.characterCount);
+            for (int i = 0; i < count; i++)
+            {
+                float k = Mathf.Clamp01((_clock - _glyphTimes[i]) / _glyphSettleSeconds);
+                TMP_CharacterInfo ch = info.characterInfo[i];
+                if (k >= 1f || !ch.isVisible) continue;
+                float ease = 1f - (1f - k) * (1f - k);
+                float size = Mathf.Lerp(_glyphStartScale, 1f, ease);
+                Vector3[] vertices = info.meshInfo[ch.materialReferenceIndex].vertices;
+                Color32[] colors = info.meshInfo[ch.materialReferenceIndex].colors32;
+                Vector3 center = (vertices[ch.vertexIndex] + vertices[ch.vertexIndex + 2]) * 0.5f;
+                for (int v = 0; v < 4; v++)
+                {
+                    int index = ch.vertexIndex + v;
+                    vertices[index] = center + (vertices[index] - center) * size;
+                    colors[index].a = (byte)(colors[index].a * ease);
+                }
+            }
+            _conclusionLabel.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices | TMP_VertexDataUpdateFlags.Colors32);
         }
 
         /// <summary>
