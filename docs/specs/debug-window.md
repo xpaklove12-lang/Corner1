@@ -78,6 +78,7 @@ flowchart TD
 - 독백: `FacilityCall` 시작 독백을 지정한 줄(의자, 두통, "여긴가…?", 천장의 전등)까지 바로 넘긴다. 도중 선택지는 첫 항목을 고른다.
 - 대화: 씬을 불러와 만남에 들어가면 지정한 대화 장면(`greet_check`, `lie`, `cause`, `rule`, `computer`, `leave`)으로 바로 옮긴다.
 - 퍼즐: `EyeMazeTest` 링 미로의 첫째, 둘째, 대화가 있는 첫 세트의 마지막, 마지막 스테이지에서 시작한다.
+- 전환·결말의 "미로 종료 후 깜빡임 전환": 퍼즐과 조합 연출을 건너뛰고 마지막 결론 문장이 모두 나온 상태에서 기다린다. Space를 한 번 누르면 실제 종료 흐름으로 다음 씬에 넘어간다.
 - 창 크기는 그대로 두고, 한 쪽에 들어갈 항목 수를 창 높이로 정한다. 넘치는 항목은 "◀ 이전", "다음 ▶" 버튼으로 쪽을 넘겨 본다.
 
 ### 실행 기록 파일 (DBG-08)
@@ -157,7 +158,7 @@ flowchart TD
 | DBG-04 | `DebugMazeTab.Draw`, `RingMazePlayer.JumpToStage` |
 | DBG-05 | `DebugDialogueTab.Draw`, `DialogueRunner.JumpToNode` |
 | DBG-06 | `FixCheckWindow`, `RingMazePlayer.JumpToStage` |
-| DBG-07 | `FixCheckWindow.BuildFixes`, `OpeningMonologue.SkipToLine`, `DialogueRunner.JumpToNode` |
+| DBG-07 | `FixCheckWindow.BuildFixes`, `OpeningMonologue.SkipToLine`, `DialogueRunner.JumpToNode`, `RingMazePlayer.JumpToExitConclusion`, `FragmentFusion.ShowConclusion` |
 | DBG-08 | `LogManager.Bootstrap`, `PlayMetrics.OpenJsonFile` |
 | DBG-09 | `PlayMetrics.OnSceneLoaded`, `OpeningMonologue.Begin` |
 | DBG-10 | `PlayMetrics.PuzzleBegin`, `RingMazePlayer.BeginMetricWhenPlayable` |
