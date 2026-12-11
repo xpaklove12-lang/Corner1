@@ -6104,7 +6104,8 @@ MonoBehaviour:
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
   _wallWidth: 0.06
   _wallColor: {r: 1, g: 1, b: 1, a: 1}
-  _selectedWallColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  _selectedWallColor: {r: 1, g: 0.93, b: 0.6, a: 0.9}
+  _selectedBandColor: {r: 1, g: 0.9, b: 0.4, a: 0.05}
   _selectedMoverWidthScale: 1.3
   _nodeRadius: 0.17
   _nodeWidth: 0.05
