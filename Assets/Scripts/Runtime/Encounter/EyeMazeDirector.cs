@@ -443,6 +443,12 @@ namespace EyeMaze
         public void SetDeskTalk(bool on) => _state.SituationInDialogue = on;
 
         /// <summary>
+        /// 책상 화면의 필드 글 상자에 떠 있는 줄을 대화 칸에 보이도록 넘긴다. 줄이 비어 있으면 대화 칸은 만남 내용을 그대로 보인다.
+        /// line(원래 글)과 speaker(말하는 사람의 원래 이름, 주인공 줄이면 빈 글)를 사용하며, 대화 화면에 넘길 필드 줄을 바꾼다.
+        /// </summary>
+        public void SetDeskFieldLine(string line, string speaker) => DialogueHost.SetFieldLine(line, speaker);
+
+        /// <summary>
         /// 눈을 들여다보기 시작하거나 시선을 거둔다. 들여다보기 버튼이 부른다.
         /// 입력값은 없으며, MazeExplorer.ToggleGaze가 바꾸는 상태를 바꾼다.
         /// </summary>

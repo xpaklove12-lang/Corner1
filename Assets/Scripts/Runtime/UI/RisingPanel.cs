@@ -29,6 +29,7 @@ namespace EyeMaze
         [SerializeField] private float _hiddenMargin = 20f;
 
         private Vector2 _shownPos;
+        private bool _hasShownPos;
         private float _progress;
         private bool _shown;
         // 잠시 내려 둔 정도 추가. 0은 그대로, 1은 화면 밖
@@ -45,10 +46,13 @@ namespace EyeMaze
         public bool IsRaised => !Application.isPlaying || _progress >= 1f;
         /// <summary>패널이 다 내려가 화면 밖에 있는지. 에디트 모드에서는 늘 아니다.</summary>
         public bool IsLowered => Application.isPlaying && _progress <= 0f;
+        /// <summary>패널을 지금 자리에서 다 올라온 자리로 옮기는 월드 거리. 내려가 있어도 올라왔을 때의 자리를 미리 알 때 쓴다.</summary>
+        public Vector3 RaisedWorldOffset => _hasShownPos ? _panel.parent.TransformVector(_shownPos - _panel.anchoredPosition) : Vector3.zero;
 
         void Awake()
         {
             _shownPos = _panel.anchoredPosition;
+            _hasShownPos = true;
         }
 
         void Update()
