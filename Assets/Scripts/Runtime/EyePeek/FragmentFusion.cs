@@ -243,6 +243,19 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 조합 하나를 장면 없이 바로 마친 것으로 친다. 재료 조각의 파편 칸을 비우고 결론 구슬을 얻는다. 없는 차례면 아무것도 하지 않는다.
+        /// step 번호와 _steps의 재료와 결론을 사용하며, _step, _phase, _made, 파편 칸을 바꾼다.
+        /// </summary>
+        public void Skip(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return;
+            Stop();
+            _step = step;
+            foreach (string input in _steps[step].Inputs) _voice.SetSlotFilled(input, false);
+            if (!_made.Contains(_steps[step].Result)) _made.Add(_steps[step].Result);
+        }
+
+        /// <summary>
         /// 다 새긴 결론 구슬과 결론 문장을 옅어지며 사라지게 한다. 다 사라지면 장면이 끝난다. 끝난 상태가 아니면 아무것도 하지 않는다.
         /// 입력값은 없으며, _phase와 _t를 바꾼다.
         /// </summary>
