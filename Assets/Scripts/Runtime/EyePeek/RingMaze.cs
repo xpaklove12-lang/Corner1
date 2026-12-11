@@ -787,14 +787,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 에디트 모드 미리보기를 다시 그리도록 표시한다. 스테이지 에셋을 고친 뒤 부른다.
-        /// _previewDirty를 바꾸며, 다음 갱신에서 미리보기가 새로 그려진다.
+        /// 에디트 모드 미리보기를 바로 다시 그린다. 스테이지 에셋을 고친 뒤 부른다.
+        /// _previewDirty를 바꾸고 미리보기 그림을 새로 만들며, 열려 있는 화면을 다시 그리게 한다. 플레이 중에는 표시만 한다.
         /// </summary>
         public void RequestPreviewRefresh()
         {
             _previewDirty = true;
 #if UNITY_EDITOR
-            if (!Application.isPlaying) UnityEditor.EditorApplication.QueuePlayerLoopUpdate();
+            if (Application.isPlaying) return;
+            RefreshEditPreview();
+            UnityEditor.SceneView.RepaintAll();
+            UnityEditorInternal.InternalEditorUtility.RepaintAllViews();
 #endif
         }
 
