@@ -29,7 +29,7 @@ namespace EyeMaze
         [Header("글")]
         [SerializeField, FormerlySerializedAs("message")] private Text _message;
         [Tooltip("주인공의 서술, 생각, 행동 줄 앞에 붙는 표시. 다른 인물의 말 줄에는 붙지 않는다")]
-        [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "* ";
+        [SerializeField, FormerlySerializedAs("messagePrefix")] private string _messagePrefix = "";
 
         [Header("말과 독백 구분")]
         [Tooltip("켜면 책상 화면과 미로의 다른 인물 말 줄에 이름 칸을 띄우고 따옴표와 줄 앞 표시를 떼며, 책상 화면의 주인공 줄은 독백 색 기울임으로 보인다")]
@@ -594,6 +594,7 @@ namespace EyeMaze
         private static string Prefixed(string text, string prefix)
         {
             if (string.IsNullOrEmpty(text)) return "";
+            if (string.IsNullOrEmpty(prefix)) return text;
             string[] lines = text.Split('\n');
             for (int i = 0; i < lines.Length; i++)
             {
