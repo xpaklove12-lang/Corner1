@@ -388,7 +388,7 @@ namespace EyeMaze
             if (_t < 0f) BeginStep(pupil, unit);
             _t += dt;
             _clock += dt;
-            bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame && !ModalInput.Blocks(Modal.Clues);
+            bool space = Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame && !ModalInput.Blocks(Modal.Clues | Modal.Settings);
 
             switch (_phase)
             {

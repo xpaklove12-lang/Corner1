@@ -307,7 +307,7 @@ namespace EyeMaze
         {
             TurnVisuals(dt);
             // 퍼즐이 열린 프레임의 입력과 다른 창이 막은 입력은 받지 않는다.
-            if (_openFrame == Time.frameCount || ModalInput.Blocks(Modal.DialogueLog | Modal.Situation)) return;
+            if (_openFrame == Time.frameCount || ModalInput.Blocks(Modal.DialogueLog | Modal.Situation | Modal.Settings)) return;
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
             bool up = (kb != null && (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame)) || (pad != null && pad.dpad.up.wasPressedThisFrame);
@@ -318,6 +318,7 @@ namespace EyeMaze
 
             if (back)
             {
+                if (kb != null && kb.escapeKey.wasPressedThisFrame) EscapeKey.MarkUsed();
                 BeginClose(false);
                 return;
             }

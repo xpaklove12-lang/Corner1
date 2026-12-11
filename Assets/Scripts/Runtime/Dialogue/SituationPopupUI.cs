@@ -50,7 +50,7 @@ namespace EyeMaze
         void Update()
         {
             // 대화 기록 창이 위에 열려 있으면 그 창이 닫힌 뒤에 닫을 수 있다. 연 프레임의 누름으로는 닫지 않는다.
-            if (!IsOpen || ModalInput.Blocks(Modal.DialogueLog) || _openedFrame == Time.frameCount) return;
+            if (!IsOpen || ModalInput.Blocks(Modal.DialogueLog | Modal.Settings) || _openedFrame == Time.frameCount) return;
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
             bool press = (kb != null && kb.spaceKey.wasPressedThisFrame) || (pad != null && pad.buttonSouth.wasPressedThisFrame) || AdvanceClick.PressedThisFrame();

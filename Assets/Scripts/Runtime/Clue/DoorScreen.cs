@@ -177,6 +177,7 @@ namespace EyeMaze
             // 합치기 취소의 Esc는 조합 화면이 받으므로 그 프레임에는 화면을 닫지 않는다.
             if (kb.escapeKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame)
             {
+                if (kb.escapeKey.wasPressedThisFrame) EscapeKey.MarkUsed();
                 if (!selecting && !_wasSelecting) SetView(View.Closed);
                 return;
             }

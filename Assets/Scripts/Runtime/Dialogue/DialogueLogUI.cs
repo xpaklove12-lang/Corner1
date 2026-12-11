@@ -99,6 +99,7 @@ namespace EyeMaze
             }
             if (toggle || back)
             {
+                if (back) EscapeKey.MarkUsed();
                 Close();
                 return;
             }

@@ -64,7 +64,7 @@ namespace EyeMaze
         {
             if (CurrentPhase == Phase.Closed) return;
             // 기록 창이나 기억 요약 창이 열려 있는 동안에는 게임의 시간이 흐르지 않는다.
-            float dt = ModalInput.IsOpen(Modal.DialogueLog) ? 0f : Time.unscaledDeltaTime;
+            float dt = ModalInput.IsOpen(Modal.DialogueLog | Modal.Settings) ? 0f : Time.unscaledDeltaTime;
             switch (CurrentPhase)
             {
                 case Phase.FadeIn: TickFadeIn(dt); break;
@@ -337,7 +337,7 @@ namespace EyeMaze
         /// 이번 프레임에 입력을 받지 않아야 하는지 본다. 창이 열린 프레임과 다른 창(기록, 요약, 상황 창)이 막은 입력은 받지 않는다.
         /// _openFrame과 다른 창의 입력 막음 상태를 사용하며, 막아야 하면 true를 반환한다.
         /// </summary>
-        private bool InputBlocked() => _openFrame == Time.frameCount || ModalInput.Blocks(Modal.DialogueLog | Modal.Situation);
+        private bool InputBlocked() => _openFrame == Time.frameCount || ModalInput.Blocks(Modal.DialogueLog | Modal.Settings | Modal.Situation);
 
         /// <summary>
         /// 그만두기 입력(Esc, 패드 오른쪽 버튼)이 이번 프레임에 눌렸는지 본다.
@@ -347,7 +347,9 @@ namespace EyeMaze
         {
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;
-            return (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame);
+            bool escape = kb != null && kb.escapeKey.wasPressedThisFrame;
+            if (escape) EscapeKey.MarkUsed();
+            return escape || (pad != null && pad.buttonEast.wasPressedThisFrame);
         }
     }
 }

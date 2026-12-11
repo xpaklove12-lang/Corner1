@@ -190,7 +190,7 @@ namespace EyeMaze
         {
             Keyboard kb = Keyboard.current;
             // 모은 단서를 읽는 동안에는 미로를 움직이지 않는다.
-            if (kb == null || ModalInput.Blocks(Modal.Clues)) return;
+            if (kb == null || ModalInput.Blocks(Modal.Clues | Modal.Settings)) return;
 
             if (kb.rKey.wasPressedThisFrame)
             {

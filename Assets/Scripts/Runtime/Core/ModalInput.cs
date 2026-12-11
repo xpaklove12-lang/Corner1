@@ -15,8 +15,10 @@ namespace EyeMaze
         Situation = 1 << 2,
         Hologram = 1 << 3,
         Call = 1 << 4,
-        /// <summary>만남 화면 입력을 막는 세 창(대화 기록, 상황 창, 상담 기록 홀로그램)</summary>
-        Encounter = DialogueLog | Situation | Hologram,
+        /// <summary>Esc로 여는 설정 창. 열린 동안 게임이 멈춘다</summary>
+        Settings = 1 << 5,
+        /// <summary>만남 화면 입력을 막는 네 창(대화 기록, 상황 창, 상담 기록 홀로그램, 설정 창)</summary>
+        Encounter = DialogueLog | Situation | Hologram | Settings,
     }
 
     /// <summary>
@@ -25,7 +27,7 @@ namespace EyeMaze
     /// </summary>
     public static class ModalInput
     {
-        private const int MODAL_COUNT = 5;
+        private const int MODAL_COUNT = 6;
 
         private static Modal _open;
         private static readonly int[] _closedFrame = new int[MODAL_COUNT];

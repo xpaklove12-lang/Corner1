@@ -72,11 +72,12 @@ namespace EyeMaze
             }
             if (kb.tabKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)
             {
+                if (kb.escapeKey.wasPressedThisFrame) EscapeKey.MarkUsed();
                 SetOpen(false);
                 return;
             }
             int before = _index;
-            if (_clues.Count > 0 && !ModalInput.Blocks(Modal.DialogueLog))
+            if (_clues.Count > 0 && !ModalInput.Blocks(Modal.DialogueLog | Modal.Settings))
             {
                 if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame) _index--;
                 if (kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame) _index++;

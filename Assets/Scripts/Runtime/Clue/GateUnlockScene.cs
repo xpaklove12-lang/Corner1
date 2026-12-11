@@ -186,7 +186,7 @@ namespace EyeMaze
         void Update()
         {
             // 대화 기록 창이 열려 있으면 장면을 멈춘다.
-            if (!_open || ModalInput.Blocks(Modal.DialogueLog)) return;
+            if (!_open || ModalInput.Blocks(Modal.DialogueLog | Modal.Settings)) return;
             float before = _elapsed;
             _elapsed += Time.unscaledDeltaTime;
             // 구슬이 홈에 앉는 때와 빛줄기가 뻗기 시작하는 때를 이번 프레임에 지났으면 그 소리를 낸다.

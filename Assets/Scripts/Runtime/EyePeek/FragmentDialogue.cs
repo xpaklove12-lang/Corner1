@@ -143,7 +143,7 @@ namespace EyeMaze
         }
 
         /// <summary>눈 실험의 대화 화면은 모은 단서를 읽는 동안이 아니면 입력을 받는다.</summary>
-        bool IDialogueHost.AcceptInput => !ModalInput.Blocks(Modal.Clues);
+        bool IDialogueHost.AcceptInput => !ModalInput.Blocks(Modal.Clues | Modal.Settings);
 
         /// <summary>
         /// 지금 보일 장, 말하는 사람, 선택지를 대화 화면에 넘긴다. 상황 글은 쓰지 않는다.

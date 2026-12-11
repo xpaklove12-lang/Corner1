@@ -113,6 +113,7 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             if (_phase == Phase.Select && kb != null && kb.escapeKey.wasPressedThisFrame)
             {
+                EscapeKey.MarkUsed();
                 End();
                 return;
             }
@@ -392,7 +393,7 @@ namespace EyeMaze
         /// </summary>
         private static bool SpacePressed()
         {
-            return !ModalInput.IsOpen(Modal.DialogueLog) && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
+            return !ModalInput.IsOpen(Modal.DialogueLog | Modal.Settings) && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame;
         }
 
         /// <summary>
@@ -474,7 +475,7 @@ namespace EyeMaze
         /// </summary>
         private static float FrameTime()
         {
-            return ModalInput.IsOpen(Modal.DialogueLog) ? 0f : Time.unscaledDeltaTime;
+            return ModalInput.IsOpen(Modal.DialogueLog | Modal.Settings) ? 0f : Time.unscaledDeltaTime;
         }
 
         /// <summary>

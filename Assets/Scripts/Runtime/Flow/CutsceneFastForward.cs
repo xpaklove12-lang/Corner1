@@ -50,8 +50,8 @@ namespace EyeMaze
 
         void Update()
         {
-            // 대화 기록 창이 열려 있으면 그 창의 일시정지를 따르고, timeScale과 진행 상태를 건드리지 않는다.
-            if (ModalInput.IsOpen(Modal.DialogueLog)) return;
+            // 대화 기록 창이나 설정 창이 열려 있으면 그 창의 일시정지를 따르고, timeScale과 진행 상태를 건드리지 않는다.
+            if (ModalInput.IsOpen(Modal.DialogueLog | Modal.Settings)) return;
 
             bool inSegment = OpeningMonologue.IsPlaying;
             SetActive(inSegment && Held());

@@ -385,7 +385,7 @@ namespace EyeMaze
         {
             // 여는 동안 시간이 멈춰 페이드가 굳으므로 화면이 다 밝아진 뒤에만 열게 함
             if (IsOpen || _selected == null || !_flow.HologramCanOpen || _flow.Fade > 0f || _flow.DialogueBoxShown) return;
-            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation)) return;
+            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation | Modal.Settings)) return;
             ModalInput.Open(Modal.Hologram);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
@@ -467,6 +467,7 @@ namespace EyeMaze
             // 닫기는 Esc로만 한다.
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
             {
+                EscapeKey.MarkUsed();
                 // 다 쓰고 저장하기 전이면 저장을 거친 뒤 닫는다.
                 if (_saving || (WritingNow && HologramRecordText.TypedAll(_selected)))
                 {

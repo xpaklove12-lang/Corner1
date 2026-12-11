@@ -114,7 +114,7 @@ namespace EyeMaze
         {
             float dt = Time.unscaledDeltaTime;
             // 대화 기록 창이 열려 있는 동안에는 공전과 틀린 답 흔들림도 결론 연출처럼 멈춤
-            if (ModalInput.IsOpen(Modal.DialogueLog)) return;
+            if (ModalInput.IsOpen(Modal.DialogueLog | Modal.Settings)) return;
             if (_phase == Phase.Orbit) TickOrbit(dt);
             else TickConclusion(dt);
         }

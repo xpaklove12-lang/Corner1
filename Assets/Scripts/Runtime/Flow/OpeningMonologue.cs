@@ -113,6 +113,8 @@ namespace EyeMaze
                 Begin();
             }
             if (!_playing) return;
+            // 설정 창이 열린 동안에는 독백을 멈추고 넘김 입력을 받지 않는다.
+            if (ModalInput.Blocks(Modal.Settings)) return;
             if (_choices.IsOpen)
             {
                 if (_nextMark != null) _nextMark.enabled = false;
@@ -359,7 +361,8 @@ namespace EyeMaze
         {
             foreach (KeyControl key in kb.allKeys)
             {
-                if (key != null && key.wasPressedThisFrame && !IsModifierKey(key.keyCode)) return true;
+                // Esc는 설정 창을 여는 키라 넘기기에 쓰지 않는다.
+                if (key != null && key.wasPressedThisFrame && !IsModifierKey(key.keyCode) && key.keyCode != Key.Escape) return true;
             }
             return false;
         }
