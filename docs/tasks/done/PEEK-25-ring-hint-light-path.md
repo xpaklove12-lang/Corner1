@@ -1,6 +1,6 @@
-# [개발중] 링 미로에서 가야 할 길을 은은한 빛으로 알려 주기
+# [완료] 링 미로에서 가야 할 길을 은은한 빛으로 알려 주기
 
-대상: PEEK-25 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
+대상: PEEK-25 · 영역: [눈 들여다보기 실험](../../specs/eye-peek.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -69,9 +69,13 @@
 - [x] 빛의 길을 미로 위 판 하나에 셰이더로 한 번에 그리기 (`RingMazeHint.Paint`, `RingHintPath.shader`, dotnet build 오류 0, 셰이더 컴파일은 Unity에서 확인 필요)
 - [x] 길 전체 대신 다음 노드까지의 길만 그리기, 뒤 길 진하기 설정 지움 (`RingMazeHint.Build`, dotnet build 오류 0)
 - [x] 길 끝에서 도착할 노드의 지금 자리까지 휘는 빛 잇기 (`RingMazeHint.CollectRun`, dotnet build 오류 0)
-- [ ] Unity에서 프리팹과 씬이 오류 없이 열리는지, Play로 확인 방법 따라 하기
-- [ ] 영역 스펙에 기능 반영, 작업 문서 완료
+- [x] Unity에서 프리팹과 씬이 오류 없이 열리는지, Play로 확인 방법 따라 하기 (사용자 확인)
+- [x] 영역 스펙에 기능 반영, 작업 문서 완료
 
 ## 결과
 
-완료할 때 쓴다.
+- 바꾼 문서: 영역 스펙 `docs/specs/eye-peek.md`에 기능 "가야 할 길의 빛 (PEEK-25)", 주의, 구성, 코드 단서를 더했다.
+- PEEK-25 충족 코드: 길 찾기 `RingMazeGuide`(`Build`, `TryNextLaunch`, `TryRoute`), 빛의 길 `RingMazeHint`(`ReadInput`, `Refresh`, `Build`, `CollectRun`, `Paint`), 셰이더 `Assets/Shaders/RingHintPath.shader`와 재질 `Assets/Materials/RingHintPath.mat`, `RingMazePlayer`의 `CurrentNode`, `IsOnNode`, `IsFlying`과 `Restart`에서의 `Hide`, `RingMaze.prefab`의 힌트 컴포넌트와 연결.
+- 확인한 것: 단계마다 dotnet build 오류 0, 스펙 검사 통과. 사용자가 Unity에서 확인했다("확인했어").
+- 확인하지 못한 것: 상태가 많은 큰 스테이지에서 길 찾기와 셰이더의 부담, 점이 512개를 넘는 긴 길(지금 스테이지에서는 넘지 않을 것으로 본다).
+- 남은 것: 휘는 빛은 떠날 노드와 도착할 노드의 층만 보여 준다. 중간 층의 벽을 맞추는 회전은 빛의 길과 점선이 겹치는지로만 알 수 있다.

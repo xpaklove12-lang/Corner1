@@ -60,6 +60,14 @@ flowchart TD
 - 노드가 없는 칸을 고른 상태에서는 다음에 놓을 노드의 방향만 정한다.
 - 확인 씬에서 Play하면 시작 연출 없이 바로 노드에 서서 A, D로 링을 돌리고 스페이스로 날릴 수 있다.
 
+### 가야 할 길의 빛 (PEEK-25)
+
+링 미로에서 H를 누르면, 동공까지 가장 빨리 가는 방법에서 영혼 자리부터 다음에 닿을 노드(마지막이면 동공)까지의 길이 은은한 빛의 길로 깔린다.
+
+- 떠날 노드나 도착할 노드의 층을 돌려야 하면, 그 노드의 지금 자리와 날아갈 길 사이를 층을 따라 휘는 빛으로 잇는다. 층을 맞게 돌리면 휘는 빛이 줄어들고, 점선이 빛의 길에 겹칠 때 날리면 그 노드에 닿는다.
+- 빛의 길은 칸을 따라 각지게 꺾이는 넓고 옅은 빛이고, 날아갈 쪽으로 밝은 빛이 흐른다. 꺾이거나 겹치는 곳에서도 진하게 뭉치지 않는다.
+- 다른 층을 돌려 그 길이 더는 가장 빠르지 않으면 새 길로 서서히 바뀐다. 날아가는 동안 옅어지고, 닿은 노드에서 다음 길이 깔린다. H를 다시 누르거나 R, 스테이지 바뀜에 꺼지고, 갇힌 상태에서는 나오지 않는다.
+
 ---
 
 ## 자세히
@@ -75,12 +83,17 @@ flowchart TD
 - `PEEK-18` 스테이지가 바뀌는 파동은 바깥 테두리 반지름에서 멈춘다. 옛 조각의 거리를 그보다 크게 재면 먼지가 되지 않고 남으므로, 거리를 바깥 반지름 이하로 맞춘다.
 - `PEEK-18` 미로가 숨어 있는 동안에는 고른 층 띠도 함께 숨긴다. 막대처럼 굵기를 바꾸면 띠가 찌그러져 진하기만 바꾼다.
 - `PEEK-18` 에디트 모드 미리보기는 씬에 저장하지 않는 오브젝트로 그린다. 미리보기를 켠 씬을 열어도 저장할 것이 생기지 않아야 한다.
+- `PEEK-25` 빛의 길은 LineRenderer로 그리지 않는다. 넓은 선은 꺾이는 곳에서 접히고 선 끝이 겹쳐 뭉치거나 끊겨 보였다. 미로를 덮는 판 하나에 셰이더가 점마다 길까지의 거리로 빛을 정하고, 구간들 가운데 가장 밝은 값만 쓴다.
+- `PEEK-25` 셰이더가 받는 길의 점은 최대 512개다. 코드의 최대 수와 셰이더의 배열 크기를 함께 바꾼다. 안쪽, 바깥쪽 비행은 곧은 길이라 끝점만 넣어 점 수를 아낀다.
+- `PEEK-25` 빛의 길은 층을 다 돌린 뒤의 화면 자리로 계산한다. 떠날 노드와 도착할 노드는 매 프레임 보이는 자리(`RingMaze.NodePosition`)와 휘는 빛으로 이어야 길이 허공에서 시작하거나 끝나지 않는다.
+- `PEEK-25` 길 찾기는 스테이지마다 처음 켤 때 시작 상태에서 갈 수 있는 모든 상태를 한 번 센다. 상태가 최대 상태 수보다 많으면 빛의 길이 나오지 않는다. 보여 주던 발사가 여전히 가장 빠르면 그대로 두어야 길이 흔들리지 않는다.
 
 ### 구성
 
 - 프리팹은 `Assets/Prefabs/EyePeek/`에 있다. `RingMaze`(링 미로, 플레이어와 스테이지 바뀜 포함), `RingNodeRotating`, `RingNodeFixed`(노드, `모양` 아래 그림자, 속, 테두리, 끊긴 테두리, 방향/꺾쇠, 서 있음 표시), `RingWarpHole`, `RingMazeBar`, `RingMazeDisc`, `RingMazeBand`(원 + 안쪽 `SpriteMask`).
 - 스프라이트는 `Assets/Arts/EyeMaze/RingNode/`(노드, 워프홀)와 `Assets/Arts/EyeMaze/RingMaze/`(막대, 원)에 있다. 노드와 워프홀 그림은 흰색이고 색은 SpriteRenderer 색으로 준다.
 - EyeMazeTest의 링 미로는 프리팹 인스턴스이고, 씬에는 스테이지 목록, 위치, 씬 오브젝트 연결(봉인된 동공, 마음의 목소리, 조각 합치기, 조각 설명 대화)만 덮어쓴다. EyeMazeTest만 Main Camera의 보는 범위를 따로 줄여 눈을 크게 보인다.
+- 빛의 길 힌트(`RingMazeHint`)는 `RingMaze` 프리팹 루트에 붙어 있고 플레이어와 이어져 있다. 재질은 `Assets/Materials/RingHintPath.mat`(셰이더 `Assets/Shaders/RingHintPath.shader`)이고, Sorting Order 5로 미로 바탕 위, 미로 막대 아래에 깐다.
 - 견본 씬 `Assets/Scenes/Experiments/RingNodeGallery`는 견본 스테이지 `RingMazeStageNodeGallery`만 덮어쓰고, 시작 연출을 끄고 에디트 모드 미리보기를 켠다.
 
 ### 코드 단서
@@ -91,6 +104,7 @@ flowchart TD
 | PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
 | PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
 | PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
+| PEEK-25 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
