@@ -23,6 +23,7 @@ namespace EyeMaze
         public const string SECTION_CHOICE = "choice";
         public const string SECTION_REPLY = "reply";
         public const string SECTION_ENDING = "ending";
+        public const string SECTION_FUSION = "fusion";
         /// <summary>옛 형식에서 장면과 선택지를 한 줄에 적던 section. 지금은 읽지 않고 오류로 알린다.</summary>
         public const string SECTION_OLD_DIALOGUE = "dialogue";
 

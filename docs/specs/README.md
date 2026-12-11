@@ -15,7 +15,7 @@
 | `BURDEN` | [`burden.md`](burden.md) | 벽·잠긴 문 부딪힘 (부담감 시스템은 없앴다) |
 | `EMO` | [`emotion-maze.md`](emotion-maze.md) | 손님 감정과 눈 표현 |
 | `MEM` | [`memory-fragments.md`](memory-fragments.md) | 파편 표시와 획득, 회상 방 재연, 해금 안내, 기억 다시 보기 |
-| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사 CSV, 엔딩 조건 (에디터 도구 없음) |
+| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사 Markdown 원본과 CSV, 대사 편집기, 엔딩 조건 |
 | `LOC` | [`localization.md`](localization.md) | 언어 선택과 폰트, 화면 문구와 대사 번역, 번역 도구 |
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | (없앤 영역, 기록용) 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
 | `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |

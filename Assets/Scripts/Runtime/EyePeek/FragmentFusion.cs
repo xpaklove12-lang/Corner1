@@ -24,6 +24,8 @@ namespace EyeMaze
         private const int RING_POINTS = 64;
 
         [Header("연결")]
+        [Tooltip("조합 의문·결론·대화 심정 문구를 읽는 대사 CSV. 비우면 각 단계 인스펙터의 글을 쓴다")]
+        [SerializeField] private TextAsset _dialogueCsv;
         [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
         [Tooltip("눈을 비추는 카메라")]
@@ -201,7 +203,7 @@ namespace EyeMaze
         {
             if (_question == null) return;
             bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling || _phase == Phase.Merging;
-            string text = gathering ? _steps[_step].Question : "";
+            string text = gathering ? QuestionOf(_step) : "";
             bool show = text.Length > 0;
             _question.SetShown(show, show ? Strings.Scene(text) : null);
             float time = Time.time * _questionDriftSpeed;
@@ -276,10 +278,40 @@ namespace EyeMaze
         public string TalkSceneOf(int step) => _steps[step].TalkScene ?? "";
 
         /// <summary>
-        /// 조합 차례 뒤 대화 동안 떠다니는 지금 내담자의 심정을 돌려준다.
-        /// step 번호를 사용하며, 심정 문구들을 반환한다. 없으면 빈 목록이다.
+        /// 조합 차례 뒤 대화 동안 떠다니는 지금 내담자의 심정을 돌려준다. 대사 CSV에 해당 조합의 심정이 있으면 CSV를 우선 쓴다.
+        /// step 번호와 _dialogueCsv를 사용하며, 심정 문구들을 반환한다. 없으면 빈 목록이다.
         /// </summary>
-        public IReadOnlyList<string> TalkThoughtsOf(int step) => _steps[step].TalkThoughts;
+        public IReadOnlyList<string> TalkThoughtsOf(int step)
+        {
+            EndingScript.FusionDef fusion = FusionDataOf(step);
+            return fusion != null && fusion.Thoughts.Count > 0 ? fusion.Thoughts : _steps[step].TalkThoughts;
+        }
+
+        /// <summary>
+        /// 조합 차례의 의문 문장을 돌려준다. 대사 CSV에 있으면 CSV를 우선 쓴다.
+        /// step 번호와 _dialogueCsv를 사용하며, 의문 문장(없으면 빈 문자열)을 반환한다.
+        /// </summary>
+        private string QuestionOf(int step)
+        {
+            EndingScript.FusionDef fusion = FusionDataOf(step);
+            return fusion != null && fusion.Question.Length > 0 ? fusion.Question : _steps[step].Question;
+        }
+
+        /// <summary>
+        /// 조합 차례의 결론 문장을 돌려준다. 대사 CSV에 있으면 CSV를 우선 쓴다.
+        /// step 번호와 _dialogueCsv를 사용하며, 결론 문장(없으면 빈 문자열)을 반환한다.
+        /// </summary>
+        private string ConclusionOf(int step)
+        {
+            EndingScript.FusionDef fusion = FusionDataOf(step);
+            return fusion != null && fusion.Conclusion.Length > 0 ? fusion.Conclusion : _steps[step].Conclusion ?? "";
+        }
+
+        /// <summary>
+        /// 대사 CSV에서 조합 차례의 결과 플래그에 맞는 fusion 문구를 찾는다.
+        /// step 번호와 _dialogueCsv를 사용하며, 찾은 조합 문구 또는 null을 반환한다.
+        /// </summary>
+        private EndingScript.FusionDef FusionDataOf(int step) => _dialogueCsv != null ? EndingScript.Get(_dialogueCsv)?.Fusion(_steps[step].Result) : null;
 
         /// <summary>
         /// 단서가 마지막에 합쳐지는 구슬 하나의 몇 분의 몇 조각인지 계산한다. 조합 차례들을 따라 더는 재료가 아닌 구슬까지 올라가, 그 구슬과 이 단서에 든 바닥 조각 수의 비로 정한다.
@@ -410,7 +442,7 @@ namespace EyeMaze
                     break;
                 case Phase.Merging:
                     if (_t < _mergeSeconds) break;
-                    _conclusionText = Strings.Scene(_steps[_step].Conclusion ?? "");
+                    _conclusionText = Strings.Scene(ConclusionOf(_step));
                     _stamped = 0;
                     SetPhase(Phase.Stamping);
                     break;

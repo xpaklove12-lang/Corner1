@@ -7954,6 +7954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61865e0b007d457bb9c1d65b117c8269, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FragmentFusion
+  _dialogueCsv: {fileID: 4900000, guid: 085c26d92fdf5e84d837c42edb6f16b2, type: 3}
   _maze: {fileID: 1900000012}
   _worldCamera: {fileID: 1413807250}
   _voice: {fileID: 1920000005}
@@ -11821,6 +11822,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5145bb1f606449b9ab54dc1f921bdf9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyePanic
+  _dialogueCsv: {fileID: 4900000, guid: 085c26d92fdf5e84d837c42edb6f16b2, type: 3}
   _maze: {fileID: 1900000012}
   _worldCamera: {fileID: 1413807250}
   _eye: {fileID: 1900000001}
