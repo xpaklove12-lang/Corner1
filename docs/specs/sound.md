@@ -1,6 +1,6 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-25`
+접두어 `SND` · 다음 번호 `SND-26`
 
 세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
 
@@ -18,7 +18,14 @@ flowchart TD
 
 ## 기능
 
-아직 완료된 기능이 없다. 진행 중인 작업은 `docs/tasks/`의 `SND-` 작업 문서에 있다.
+진행 중인 작업은 `docs/tasks/`의 `SND-` 작업 문서에 있다.
+
+### 소리 크기 조절 (SND-25)
+
+전체, 음악, 효과음, 환경음 네 가지 소리 크기를 0에서 100까지 정한다. 제목 화면의 옵션 창([시작 독백](opening.md) OPEN-13)에서 바꾼다.
+
+- 전체는 모든 소리, 음악은 배경 음악, 효과음은 순간마다 나는 소리와 화면 조작 소리, 환경음은 장면에 깔리는 소리다.
+- 바꾸는 동안 바로 크기가 바뀐다. 정한 값은 저장되어 게임을 껐다 켜도, 어느 씬에서 시작해도 그대로다. 처음 값은 모두 100이다.
 
 ---
 
@@ -31,7 +38,16 @@ flowchart TD
 
 - FMOD Studio 프로젝트는 `FMOD/Epic3Audio/`(FMOD Studio 2.04.00), 뱅크 빌드는 `FMOD/Epic3Audio/Build/`이고, Unity 설정은 `Assets/Resources/FMOD/FMODStudioSettings.asset`이 이 프로젝트를 가리킨다.
 - 이벤트는 `event:/AMB/…`(깔리는 소리), `event:/BGM/…`(음악), `event:/SFX/…`(효과음), `event:/UI/…`(화면 조작 소리)로 나누고, 같은 이름의 버스로 나간다. 음악은 Music 뱅크, 나머지는 SFX 뱅크에 넣는다.
+- 소리 크기는 FMOD VCA(`vca:/Master`, `vca:/BGM`, `vca:/SFX`, `vca:/UI`, `vca:/AMB`)로 조절한다. 각 버스는 같은 이름의 VCA와 Master VCA에 걸려 있다. 효과음 값은 SFX와 UI VCA에 함께 넣는다.
 - Splice와 Suno에서 받은 원본과 편집본은 저장소에 올리지 않는다(`FMOD/Epic3Audio/Assets/Licensed/`는 `.gitignore`). 출처는 `FMOD/Epic3Audio/SOURCES.md`에 적는다.
+
+### 코드 단서
+
+기능을 고칠 때 먼저 볼 곳이다.
+
+| 기능 | 찾을 곳 |
+|---|---|
+| SND-25 | `SoundVolume.Set`, `SoundVolume.ApplyAll` |
 
 ### 메모
 
