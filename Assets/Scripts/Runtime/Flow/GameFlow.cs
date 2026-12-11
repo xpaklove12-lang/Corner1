@@ -77,6 +77,8 @@ namespace EyeMaze
         [SerializeField] private MonitorUI _hologram;
         [Tooltip("기록을 다 써 저장하면 모니터를 닫지 않고 확대 화면을 그대로 둔 채 기록이 끝났다고 본다. 그 위로 어두워지는 일은 ReturnToTitle이 맡는다")]
         [SerializeField] private bool _keepMonitorWhenRecorded;
+        [Tooltip("이 씬에서 쓰는 상담 기록은 언제나 실패 기록이다. 실패 뒤에만 오는 씬에서 켠다. 앞 씬을 거치지 않고 이 씬에서 바로 시작해도 실패 기록을 쓴다")]
+        [SerializeField] private bool _recordAsFailed;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -460,10 +462,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 혼자 남아 상담 기록을 기다리기 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
-        /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// left(방금 나간 손님), _hologram, _recordAsFailed를 사용하며, 홀로그램의 혼자 남은 시간 상태와 이번 상담 칸의 실패 표시를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
         /// </summary>
         private void WaitForRecord(Client left)
         {
+            // 실패 뒤에만 오는 씬이면 이제 열릴 상담 칸을 실패로 적어, 앞 씬을 거치지 않아도 실패 기록을 쓰게 한다.
+            if (_recordAsFailed && _hologram != null)
+            {
+                HologramProfile profile = _hologram.ProfileOf(left);
+                HologramRecords.MarkFailed(profile, HologramRecords.Consulted(profile));
+            }
             // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓰는 대로 모니터를 닫아 게임오버 창으로 잇는다.
             // 기록 뒤 모니터를 그대로 두는 씬이면 다 쓰는 대로 닫지 않고 기록 끝을 알린다.
             bool failRetry = _gameOver != null && CounselRetry.HasScene;

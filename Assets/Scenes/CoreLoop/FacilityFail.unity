@@ -908,6 +908,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 105423774}
     m_Modifications:
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _recordAsFailed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _gameOver
       value: 
       objectReference: {fileID: 1923100001}
