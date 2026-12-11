@@ -21,12 +21,19 @@ namespace EyeMaze
 
         /// <summary>다음 씬으로 넘어가는 중인지</summary>
         public bool IsLeaving => _leaving;
+        /// <summary>앞 씬에서 어두운 화면으로 넘어와 아직 밝아지는 중인지. 다 밝아지면 거짓이다.</summary>
+        public bool IsArriving => _arrivalFade > 0f;
 
-        void Start()
+        void Awake()
         {
+            // 다른 컴포넌트의 Start가 화면이 밝아지는 중인지 물을 수 있게 넘어온 방식을 Awake에서 읽는다.
             // 눈으로 파고들어 넘어왔는지는 이 씬에서 쓰지 않고, 어두운 화면으로 넘어왔는지만 쓴다.
             bool arrived = SceneTransition.ConsumeArrival(out bool _);
             _arrivalFade = arrived ? 1f : 0f;
+        }
+
+        void Start()
+        {
             PaintFade();
         }
 
@@ -48,12 +55,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 화면 전환 그림을 지금 어두운 정도로 칠한다. 씬을 불러오는 중이면 씬 전환의 어두운 정도를, 아니면 시작할 때 남은 어둠을 쓴다.
-        /// _transition의 불러오는 중인지와 Fade, _arrivalFade를 사용하며, _fadeOverlay의 색을 바꾼다.
+        /// 화면 전환 그림을 지금 어두운 정도로 칠한다. 다음 씬으로 넘어가는 중이면 씬 전환의 어두운 정도를, 아니면 시작할 때 남은 어둠을 쓴다.
+        /// _leaving, _transition의 Fade, _arrivalFade를 사용하며, _fadeOverlay의 색을 바꾼다.
         /// </summary>
         private void PaintFade()
         {
-            float fade = _transition.IsLoading ? _transition.Fade : _arrivalFade;
+            // 씬을 부르는 프레임에는 불러오기가 이미 끝난 것으로 바뀌므로, 넘어가는 중인지로 골라야 마지막 프레임도 검게 남는다.
+            float fade = _leaving ? _transition.Fade : _arrivalFade;
             Color color = new Color(0f, 0f, 0f, fade);
             if (_fadeOverlay.color != color) _fadeOverlay.color = color;
         }

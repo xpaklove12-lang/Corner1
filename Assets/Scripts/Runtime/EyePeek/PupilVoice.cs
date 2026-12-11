@@ -58,7 +58,7 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _lineSize = 0.1f;
         [Tooltip("떠다니는 글의 진하기가 일렁이는 폭 (0~1)")]
         [SerializeField, Range(0f, 1f)] private float _lineShimmer = 0.25f;
-        [Tooltip("대화창이 떠 있을 때 글 아래 끝이 대화창(이름 칸 포함) 위쪽 끝에서 떨어지는 거리 (미로 바깥 반지름에 대한 비율). 글이 그보다 내려가면 위로 비켜 선다")]
+        [Tooltip("글 아래 끝이 다 올라온 대화창(이름 칸 포함) 위쪽 끝에서 떨어지는 거리 (미로 바깥 반지름에 대한 비율). 대화창이 없을 때도 글은 처음부터 그 위에만 놓인다")]
         [SerializeField, Min(0f)] private float _dialogueGap = 0.03f;
 
         [Header("조각")]
@@ -394,7 +394,7 @@ namespace EyeMaze
             float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
             int count = Mathf.Max(newCount, oldCount);
             float pull = Mathf.Clamp01(ChorusPull);
-            bool avoid = TryDialogueFloor(unit, out float floor);
+            float floor = DialogueFloor(unit);
             for (int i = 0; i < _lines.Length; i++)
             {
                 TMP_Text label = _lines[i];
@@ -416,7 +416,7 @@ namespace EyeMaze
                 label.fontSize = _chorusSize * unit;
                 float scale = Mathf.Lerp(0.6f, 1f, emerge) * Mathf.Lerp(1f, 0.5f, pull);
                 Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
-                if (avoid) position = AboveFloor(label, SquashAboveFloor(pupil, position, (_chorusRadius + _chorusSpread + _bob) * unit + label.fontSize, floor), scale, floor);
+                position = AboveFloor(label, SquashAboveFloor(pupil, position, (_chorusRadius + _chorusSpread + _bob) * unit + label.fontSize, floor), scale, floor);
                 label.rectTransform.anchoredPosition = position;
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
@@ -685,7 +685,7 @@ namespace EyeMaze
         {
             IReadOnlyList<string> texts = _stages[_stage].Lines;
             int count = Mathf.Min(texts.Count, _lines.Length);
-            bool avoid = TryDialogueFloor(unit, out float floor);
+            float floor = DialogueFloor(unit);
             for (int i = 0; i < _lines.Length; i++)
             {
                 TMP_Text label = _lines[i];
@@ -710,7 +710,7 @@ namespace EyeMaze
                 label.fontSize = _lineSize * unit;
                 float scale = Mathf.Lerp(0.6f, 1f, emerge);
                 Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
-                if (avoid) position = AboveFloor(label, SquashAboveFloor(pupil, position, (_orbitRadius + _bob) * unit + label.fontSize, floor), scale, floor);
+                position = AboveFloor(label, SquashAboveFloor(pupil, position, (_orbitRadius + _bob) * unit + label.fontSize, floor), scale, floor);
                 label.rectTransform.anchoredPosition = position;
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
@@ -834,16 +834,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 아래 대화창이 떠 있으면 글이 내려갈 수 있는 가장 낮은 자리를 이 캔버스의 가운데 기준 y로 찾는다.
-        /// 바깥 반지름의 캔버스 길이 unit, 대화창의 화면 위쪽 끝, _dialogueGap을 사용하며, 대화창이 떠 있으면 true를 반환하고 그 y를 floor에 넣는다.
+        /// 아래 대화창이 다 올라왔을 때 글이 내려갈 수 있는 가장 낮은 자리를 이 캔버스의 가운데 기준 y로 찾는다. 대화창이 오르내려도 값이 같아 글이 움직이지 않는다.
+        /// 바깥 반지름의 캔버스 길이 unit, 다 올라온 대화창의 화면 위쪽 끝, _dialogueGap을 사용하며, 바닥 y를 반환한다.
         /// </summary>
-        private bool TryDialogueFloor(float unit, out float floor)
+        private float DialogueFloor(float unit)
         {
-            floor = 0f;
-            if (!_dialogue.TryGetScreenTop(out float top)) return false;
+            float top = _dialogue.RaisedScreenTop();
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, new Vector2(0f, top), _canvas.worldCamera, out Vector2 local);
-            floor = local.y - _root.rect.center.y + _dialogueGap * unit;
-            return true;
+            return local.y - _root.rect.center.y + _dialogueGap * unit;
         }
 
         /// <summary>

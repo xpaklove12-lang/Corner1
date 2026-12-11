@@ -23,7 +23,7 @@ line,@wake.part_2,"벽을 더듬어 전등의 스위치를 찾는다. 껐다 켰
 line,@wake.part_2,"밀려오는 현기증에 의자로 돌아와 쓰러지듯 앉은 뒤, 그대로 눈을 감는다.",,,,,,,
 line,@wake.part_2,....,,,,,,,
 line,@wake.part_1,깨질 듯한 두통 사이로 문밖의 기척이 파고든다.,,,,,,FootstepsOutside,
-line,@wake.part_1,"""여긴가…?""",,,,,,,
+line,@wake.part_1,"<color=#FFD84D>""여긴가…?""</color>",,,,,,,
 line,@wake.part_1,문틈으로 여성스러우면서도 차가운 목소리가 새어들어온다.,,,,,,,
 line,@wake.part_1,쏟아지는 빛이 눈을 찌른다. 반사적으로 눈을 감으며 고개를 돌린다.,,,,,,LightOn,
 line,@wake.part_1,"이윽고 조심스레 눈을 뜨자, 낯선 공간의 모습이 눈 안에 들어온다.",,,,,,,

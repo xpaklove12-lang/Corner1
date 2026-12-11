@@ -36,6 +36,8 @@ namespace EyeMaze
         [SerializeField] private ClientTalk _talk;
         [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
         [SerializeField] private PeekSceneFlow _sceneFlow;
+        [Tooltip("키를 누르면 다음에 날아갈 길을 빛으로 보여 주는 힌트. 다시 시작하거나 스테이지가 바뀌면 끈다. 비워 두면 힌트 없이 동작한다")]
+        [SerializeField] private RingMazeHint _hint;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -61,7 +63,7 @@ namespace EyeMaze
         [SerializeField] private Color _orbColor = new Color(0.8f, 0.95f, 1f, 1f);
         [Tooltip("동공에 닿은 뒤 빛이 커졌다 작아지는 폭 (빛 크기에 대한 비율)")]
         [SerializeField, Range(0f, 1f)] private float _arrivedPulse = 0.4f;
-        [Tooltip("영혼 빛무리와 불꽃의 Sorting Order. 미로 선과 동공 위에 둔다. 속 빛은 하나 위, 궤적은 하나 아래에 그린다")]
+        [Tooltip("영혼 테두리의 Sorting Order. 미로 선과 동공 위에 둔다. 빛무리와 불꽃은 하나 위, 속 빛은 둘 위, 궤적과 비행 미리보기 점선은 하나 아래에 그린다")]
         [SerializeField] private int _sortingOrder = 13;
 
         [Header("영혼")]
@@ -70,6 +72,10 @@ namespace EyeMaze
         [Tooltip("속 빛을 감싸는 빛무리 크기 (영혼 크기에 대한 비율)")]
         [SerializeField, Min(1f)] private float _glowRatio = 2.2f;
         [SerializeField] private Color _glowColor = new Color(0.3f, 0.6f, 1f, 0.35f);
+        [Tooltip("영혼 속 빛 밑에 까는 어두운 테두리 색. 흰 벽 위에서도 영혼 자리가 또렷하게 한다")]
+        [SerializeField] private Color _orbCasingColor = new Color(0f, 0f, 0f, 0.6f);
+        [Tooltip("영혼 테두리 크기 (속 빛 크기에 대한 비율)")]
+        [SerializeField, Min(1f)] private float _orbCasingRatio = 1.7f;
         [Tooltip("빛 크기와 밝기가 일렁이는 폭 (비율)")]
         [SerializeField, Range(0f, 0.5f)] private float _flicker = 0.15f;
         [Tooltip("일렁이는 빠르기. 불꽃이 흔들리는 빠르기도 이 값을 따른다")]
@@ -102,11 +108,11 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _restWaveStart = 0.15f;
 
         [Header("비행 미리보기")]
-        [Tooltip("노드에 붙어 있을 때 지금 날아가면 지날 길을 그리는 선의 두께")]
+        [Tooltip("노드에 붙어 있을 때 지금 날아가면 지날 길을 그리는 점선의 두께")]
         [SerializeField, Min(0.005f)] private float _previewWidth = 0.05f;
-        [Tooltip("노드나 동공에 닿는 비행의 미리보기 색")]
+        [Tooltip("노드나 동공에 닿는 비행의 점선 색")]
         [SerializeField] private Color _previewColor = new Color(0.55f, 0.85f, 1f, 0.6f);
-        [Tooltip("벽에 막혀 돌아오는 비행의 미리보기 색")]
+        [Tooltip("벽에 막혀 돌아오는 비행의 점선 색")]
         [SerializeField] private Color _previewBlockedColor = new Color(1f, 0.45f, 0.45f, 0.5f);
         [Tooltip("층이 다 돈 뒤 미리보기 선이 나타나는 데 걸리는 시간(초). 층이 도는 동안에는 선을 숨긴다")]
         [SerializeField, Min(0.01f)] private float _previewFadeSeconds = 0.12f;
@@ -117,13 +123,39 @@ namespace EyeMaze
         [Tooltip("미리보기 점선이 날아갈 쪽으로 흐르는 빠르기(초당 거리). 0이면 멈춰 있다")]
         [SerializeField, Min(0f)] private float _previewDashFlow = 0.25f;
 
+        [Header("벽에 막히는 자리 강조")]
+        [Tooltip("벽에 막히는 길이 벽에 닿는 자리에 맺히는 빛 색")]
+        [SerializeField] private Color _wallHitColor = new Color(1f, 0.4f, 0.4f, 0.95f);
+        [Tooltip("벽에 맺히는 빛 구슬 크기")]
+        [SerializeField, Min(0.01f)] private float _previewHitSize = 0.14f;
+        [Tooltip("벽에 맺히는 빛과 서 있는 자리 빛 밑에 까는 어두운 테두리 색. 흰 벽 위에서도 또렷하게 한다")]
+        [SerializeField] private Color _previewCasingColor = new Color(0f, 0f, 0f, 0.65f);
+        [Tooltip("어두운 테두리 크기 (빛 크기에 대한 배율)")]
+        [SerializeField, Min(1f)] private float _previewCasingScale = 2.4f;
+
+        [Header("서 있는 자리 빛")]
+        [Tooltip("노드에 붙어 있을 때 영혼이 서 있는 자리에 작은 빛을 맺을지")]
+        [SerializeField] private bool _showStandGlow = true;
+        [Tooltip("노드에 붙어 있을 때 영혼이 서 있는 자리에 작게 맺히는 빛의 색. 날아갈 길이 보이는 동안 함께 보인다")]
+        [SerializeField] private Color _standGlowColor = new Color(0.6f, 0.95f, 1f, 0.95f);
+        [Tooltip("서 있는 자리 빛 크기")]
+        [SerializeField, Min(0.01f)] private float _standGlowSize = 0.06f;
+
         [Header("궤적")]
-        [Tooltip("날아간 자리에 남은 궤적이 사라지는 데 걸리는 시간(초)")]
+        [Tooltip("궤적을 그리는 재질. 가운데가 밝고 가장자리가 번지며 아래 그림에 밝기를 더하는 빛줄기 재질을 쓴다")]
+        [SerializeField] private Material _trailMaterial;
+        [Tooltip("날아간 자리에 남은 궤적의 빛무리가 사라지는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _trailSeconds = 0.4f;
-        [Tooltip("궤적 머리 쪽 두께. 꼬리로 갈수록 가늘어진다")]
+        [Tooltip("궤적 빛무리의 머리 쪽 두께. 꼬리로 갈수록 가늘어진다")]
         [SerializeField, Min(0.005f)] private float _trailWidth = 0.12f;
-        [Tooltip("궤적 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
+        [Tooltip("궤적 빛무리의 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
         [SerializeField] private Color _trailColor = new Color(0.3f, 0.65f, 1f, 0.7f);
+        [Tooltip("궤적 가운데 밝은 속심의 두께. 빛무리 두께에 곱한다")]
+        [SerializeField, Range(0.05f, 1f)] private float _trailCoreRatio = 0.3f;
+        [Tooltip("속심이 사라지는 시간. 빛무리 시간에 곱한다")]
+        [SerializeField, Range(0.05f, 1f)] private float _trailCoreLife = 0.6f;
+        [Tooltip("속심의 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
+        [SerializeField] private Color _trailCoreColor = new Color(0.85f, 0.95f, 1f, 1f);
 
         private State _state;
         private int _node;
@@ -137,17 +169,27 @@ namespace EyeMaze
         // 합치는 중이거나 그 뒤 대화 중인 조합 차례(-1이면 없음)와 대화를 시작했는지
         private int _setStep = -1;
         private bool _talking;
+        // 퍼즐 기록: 지금 기록 중인 스테이지 이름, 조작할 수 있게 되면 기록을 시작해야 하는지
+        private string _metricKey;
+        private bool _metricPending;
         // 다음 스테이지에서 봉인된 동공이 다 닫힌 뒤 지난 시간
         private float _soulAppearT;
         private List<RingFlightStep> _path = new List<RingFlightStep>();
         private RingFlight _flight;
         private LineRenderer _orb;
+        private LineRenderer _orbCasing;
         private TrailRenderer _trail;
+        private TrailRenderer _trailCore;
         // 비행 미리보기 점선의 점들. 프레임마다 필요한 만큼 앞에서부터 쓰고 남는 것은 숨긴다.
         private List<LineRenderer> _previewDashes = new List<LineRenderer>();
         private int _previewDashUsed;
-        private List<Vector3> _previewPoints = new List<Vector3>();
         private List<Vector3> _dashPoints = new List<Vector3>();
+        // 벽에 맺히는 빛 구슬과 서 있는 자리 빛, 각각 밑의 어두운 테두리
+        private LineRenderer _wallHit;
+        private LineRenderer _wallHitCasing;
+        private LineRenderer _standGlow;
+        private LineRenderer _standGlowCasing;
+        private List<Vector3> _previewPoints = new List<Vector3>();
         // 미리보기 선의 보이는 정도. 층이 도는 동안 0이 되고, 다 돌면 1까지 차오른다.
         private float _previewAlpha;
         // 지금 경로에서 공이 이미 지난 칸 번호. 워프로 건너뛴 칸을 지났는지 알아내는 데 쓴다.
@@ -170,6 +212,13 @@ namespace EyeMaze
         // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
         private float _restT;
 
+        /// <summary>영혼이 붙어 있는 노드 번호</summary>
+        public int CurrentNode => _node;
+        /// <summary>영혼이 노드에 붙어 있어 층을 돌리고 날릴 수 있는 상태인지</summary>
+        public bool IsOnNode => _state == State.OnNode;
+        /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
+        public bool IsFlying => _state == State.Flying || _state == State.Returning;
+
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
         // 스테이지가 바뀔 때 영혼이 나타난 정도 (0~1). 봉인된 동공이 없으면 미로와 함께 나타난다.
@@ -187,6 +236,7 @@ namespace EyeMaze
 
         void Update()
         {
+            BeginMetricWhenPlayable();
             ReadInput();
             Advance(Time.deltaTime);
             PlaceOrb();
@@ -240,16 +290,66 @@ namespace EyeMaze
         public void ClearCurrentStage()
         {
             if (_state != State.OnNode && _state != State.Flying && _state != State.Returning) return;
+            EndMetric(true);
             _state = State.Arrived;
             _arrivedTime = 0f;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// 마지막 미로와 조합을 마치고 결론 문장을 넘기기 직전으로 이동한다.
+        /// 미로의 마지막 스테이지와 조합 차례를 사용하며, 획득 조각과 결론, 미로 완료 상태와 결론 표시를 바꾼다.
+        /// </summary>
+        public void JumpToExitConclusion()
+        {
+            if (_voice == null || _fusion == null || _maze.StageCount == 0) return;
+            int last = _maze.StageCount - 1;
+            int step = _fusion.StepEndingAt(last);
+            if (step < 0) return;
+
+            JumpToStage(last);
+            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int done = 0; done < step; done++) _fusion.MarkMade(done);
+            BeginStageChange();
+            _stageChange.Stop();
+            if (_seal != null) _seal.Empty();
+            _voiceStage = -1;
+            _setStep = step;
+            _fusion.ShowConclusion(step);
+        }
+#endif
+
+        /// <summary>
+        /// 조작할 수 있는 상태가 되면 그 스테이지의 퍼즐 기록을 시작한다.
+        /// _metricPending, _state, 미로 스테이지를 사용하며, 시작하면 _metricKey를 정하고 _metricPending을 끈다.
+        /// </summary>
+        private void BeginMetricWhenPlayable()
+        {
+            if (!_metricPending || _state != State.OnNode) return;
+            _metricPending = false;
+            _metricKey = "RingMaze-Stage" + _maze.Stage;
+            PlayMetrics.PuzzleBegin(_metricKey);
+        }
+
+        /// <summary>
+        /// 기록 중인 스테이지가 있으면 결과를 남기고 끝낸다.
+        /// cleared(동공에 닿아 풀었는지)를 사용하며, _metricKey를 비운다.
+        /// </summary>
+        private void EndMetric(bool cleared)
+        {
+            if (_metricKey == null) return;
+            PlayMetrics.PuzzleEnd(_metricKey, cleared);
+            _metricKey = null;
+        }
+
         /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
-        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다.
+        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다. 빛의 길 힌트가 있으면 끈다.
         /// </summary>
         private void Restart()
         {
+            EndMetric(false);
+            _metricPending = true;
             _maze.ResetTurns();
             _maze.ResetNodes();
             _node = _maze.Layout.StartNode;
@@ -257,7 +357,9 @@ namespace EyeMaze
             _selectedRing = _maze.Layout.Node(_node).Ring;
             _maze.SelectedRing = _selectedRing;
             _trail.widthMultiplier = _trailWidth * _maze.SizeScale;
-            _trail.Clear();
+            _trailCore.widthMultiplier = _trailWidth * _trailCoreRatio * _maze.SizeScale;
+            ClearTrails();
+            if (_hint != null) _hint.Hide();
         }
 
         /// <summary>
@@ -347,7 +449,11 @@ namespace EyeMaze
             _selectedRing = Mathf.Clamp(ring, 0, _maze.Layout.RingCount - 1);
             _maze.SelectedRing = _selectedRing;
             // 끝 층에서 더 넘어가 고른 층이 그대로면 소리를 내지 않는다.
-            if (_selectedRing != before) GameSound.Play(SoundCue.RingSelect);
+            if (_selectedRing != before)
+            {
+                GameSound.Play(SoundCue.RingSelect);
+                if (_metricKey != null) PlayMetrics.PuzzleMove(_metricKey);
+            }
         }
 
         /// <summary>
@@ -358,6 +464,7 @@ namespace EyeMaze
         {
             _maze.Turn(_selectedRing, delta);
             GameSound.Play(SoundCue.RingLayerTurn);
+            if (_metricKey != null) PlayMetrics.PuzzleMove(_metricKey);
         }
 
         /// <summary>
@@ -367,6 +474,7 @@ namespace EyeMaze
         private void Launch()
         {
             _flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
+            if (_metricKey != null) PlayMetrics.PuzzleSpace(_metricKey);
             // 한 번 떠나면 사라지는 노드는 다른 노드나 동공으로 날아가는 순간 사라진다.
             GameSound.Play(SoundCue.SoulLaunch);
             if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes)
@@ -418,6 +526,7 @@ namespace EyeMaze
                         GameSound.Play(SoundCue.SoulLand);
                         break;
                     case RingFlightEnd.Pupil:
+                        EndMetric(true);
                         _state = State.Arrived;
                         _arrivedTime = 0f;
                         break;
@@ -471,6 +580,8 @@ namespace EyeMaze
             {
                 // 새 미로는 동공이 다시 봉인되어 코어가 다 맺힌 뒤에 그 둘레부터 생긴다.
                 _stageChange.HoldForCore = _seal != null && !_seal.IsSealed;
+                // 앞 씬에서 넘어와 화면이 밝아지는 동안에는 장면을 시작 자리에서 기다리게 한다.
+                _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
                 _stageChange.Tick(dt);
                 // 목소리는 동공이 다 깨져 구슬이 드러난 뒤에 시작한다.
                 AdvanceVoice(_stageChange.WaitingToAppear && !SealBreaking);
@@ -494,13 +605,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 씬을 시작할 때 첫 미로가 나타나는 장면을 시작한다. 옛 미로가 없는 것만 빼고 스테이지가 바뀔 때와 같이, 파동 뒤에 미로가 맺히고 빈 동공이 다시 봉인된 뒤 영혼이 나타난다.
-        /// 입력값은 없으며, 스테이지 바뀜 장면, 봉인된 동공, _voiceStage, _soulAppearT, _state, _lastOrbPosition을 바꾼다.
+        /// 앞 씬에서 넘어와 화면이 밝아지는 중이면 미로를 숨긴 채 기다리고, 다 밝아진 뒤에 파동과 소리가 시작한다.
+        /// 씬 전환의 밝아지는 중인지를 사용하며, 스테이지 바뀜 장면, 봉인된 동공, _voiceStage, _soulAppearT, _state, _lastOrbPosition을 바꾼다.
         /// </summary>
         private void BeginIntro()
         {
             _voiceStage = -1;
             _voiceStarted = false;
             _soulAppearT = 0f;
+            _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
             _stageChange.HoldBeforeAppear = false;
             _stageChange.BeginAppear();
             if (_seal != null) _seal.Empty();
@@ -618,14 +731,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지우고 워프 소리를 낸다.
-        /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 _trail을 비운다.
+        /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 궤적을 비운다.
         /// </summary>
         private void ClearTrailIfWarpAhead()
         {
             for (int k = _reachedStep + 1; k < _path.Count; k++)
             {
                 if (!_path[k].Warped) continue;
-                _trail.Clear();
+                ClearTrails();
                 // 이 프레임에 상태가 바뀌어 공 그리기에서 건너뜀을 못 보므로 여기서 워프 소리를 낸다.
                 GameSound.Play(SoundCue.SoulWarp);
                 return;
@@ -649,7 +762,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 플레이어 영혼(속 빛, 빛무리, 불꽃 가닥)과 날아갈 때 남는 궤적을 만든다. 비행 미리보기 선은 필요할 때 PreviewLine에서 만든다.
-        /// 그리기, 영혼, 궤적 설정을 사용하며, _orb, _glow, _flames, _trail을 이 오브젝트 아래에 만든다.
+        /// 그리기, 영혼, 궤적 설정을 사용하며, _orb, _orbCasing, _glow, _flames, _trail, _trailCore를 이 오브젝트 아래에 만든다.
         /// </summary>
         private void CreateOrb()
         {
@@ -658,14 +771,21 @@ namespace EyeMaze
             _orb = Shapes.Ensure(go, _lineMaterial, 8);
             Shapes.SetBlob(_orb, _orbSize * _coreRatio);
             Shapes.SetColor(_orb, _orbColor);
-            _orb.sortingOrder = _sortingOrder + 1;
+            _orb.sortingOrder = _sortingOrder + 2;
+
+            GameObject casingObject = new GameObject("영혼 테두리");
+            casingObject.transform.SetParent(go.transform, false);
+            _orbCasing = Shapes.Ensure(casingObject, _lineMaterial, 8);
+            Shapes.SetBlob(_orbCasing, _orbSize * _coreRatio * _orbCasingRatio);
+            Shapes.SetColor(_orbCasing, _orbCasingColor);
+            _orbCasing.sortingOrder = _sortingOrder;
 
             GameObject glowObject = new GameObject("빛무리");
             glowObject.transform.SetParent(go.transform, false);
             _glow = Shapes.Ensure(glowObject, _lineMaterial, 8);
             Shapes.SetBlob(_glow, _orbSize * _glowRatio);
             Shapes.SetColor(_glow, _glowColor);
-            _glow.sortingOrder = _sortingOrder;
+            _glow.sortingOrder = _sortingOrder + 1;
 
             _flames = new LineRenderer[_flameCount];
             for (int k = 0; k < _flames.Length; k++)
@@ -676,31 +796,54 @@ namespace EyeMaze
                 flame.useWorldSpace = true;
                 flame.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
                 flame.positionCount = FLAME_POINTS;
-                flame.sortingOrder = _sortingOrder;
+                flame.sortingOrder = _sortingOrder + 1;
                 _flames[k] = flame;
             }
             _noiseSeed = Random.Range(0f, 100f);
 
-            GameObject trailObject = new GameObject("궤적");
-            trailObject.transform.SetParent(go.transform, false);
-            _trail = trailObject.AddComponent<TrailRenderer>();
-            _trail.sharedMaterial = _lineMaterial;
-            _trail.time = _trailSeconds;
-            _trail.widthMultiplier = _trailWidth;
-            _trail.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
-            _trail.minVertexDistance = 0.02f;
-            _trail.numCapVertices = 4;
-            _trail.alignment = LineAlignment.View;
-            _trail.shadowCastingMode = ShadowCastingMode.Off;
-            _trail.receiveShadows = false;
-            _trail.sortingOrder = _sortingOrder - 1;
-            _trail.emitting = false;
+            // 번지는 빛무리 위에 가늘고 밝은 속심을 겹쳐 빛줄기처럼 보이게 한다.
+            _trail = CreateTrail("궤적 빛무리", go.transform, _trailWidth, _trailColor, _trailSeconds, _sortingOrder - 2);
+            _trailCore = CreateTrail("궤적 속심", go.transform, _trailWidth * _trailCoreRatio, _trailCoreColor, _trailSeconds * _trailCoreLife, _sortingOrder - 1);
+        }
+
+        /// <summary>
+        /// 머리에서 꼬리로 가늘어지고 옅어지는 궤적 하나를 parent 아래에 만든다.
+        /// 오브젝트 이름 objectName, 부모 parent, 머리 쪽 두께 width, 머리 쪽 색 color, 사라지는 시간 seconds, Sorting Order order와 _trailMaterial을 사용하며, 만든 TrailRenderer를 반환한다.
+        /// </summary>
+        private TrailRenderer CreateTrail(string objectName, Transform parent, float width, Color color, float seconds, int order)
+        {
+            GameObject trailObject = new GameObject(objectName);
+            trailObject.transform.SetParent(parent, false);
+            TrailRenderer trail = trailObject.AddComponent<TrailRenderer>();
+            trail.sharedMaterial = _trailMaterial;
+            trail.textureMode = LineTextureMode.Stretch;
+            trail.time = seconds;
+            trail.widthMultiplier = width;
+            trail.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
+            trail.minVertexDistance = 0.02f;
+            trail.numCapVertices = 4;
+            trail.alignment = LineAlignment.View;
+            trail.shadowCastingMode = ShadowCastingMode.Off;
+            trail.receiveShadows = false;
+            trail.sortingOrder = order;
+            trail.emitting = false;
 
             Gradient gradient = new Gradient();
             gradient.SetKeys(
-                new[] { new GradientColorKey(_trailColor, 0f), new GradientColorKey(_trailColor, 1f) },
-                new[] { new GradientAlphaKey(_trailColor.a, 0f), new GradientAlphaKey(0f, 1f) });
-            _trail.colorGradient = gradient;
+                new[] { new GradientColorKey(color, 0f), new GradientColorKey(color, 1f) },
+                new[] { new GradientAlphaKey(color.a, 0f), new GradientAlphaKey(0f, 1f) });
+            trail.colorGradient = gradient;
+            return trail;
+        }
+
+        /// <summary>
+        /// 남아 있는 궤적을 모두 지운다.
+        /// _trail과 _trailCore의 점을 비운다.
+        /// </summary>
+        private void ClearTrails()
+        {
+            _trail.Clear();
+            _trailCore.Clear();
         }
 
         /// <summary>
@@ -778,8 +921,9 @@ namespace EyeMaze
             PlaceRestMark(alpha * rest);
             // 노드를 따라 층과 함께 돌 때는 궤적을 남기지 않고, 날아갈 때만 남긴다.
             _trail.emitting = (_state == State.Flying || _state == State.Returning) && !warpedNow;
+            _trailCore.emitting = _trail.emitting;
             // 건너뛴 프레임에는 공을 옮긴 뒤 궤적을 지워, 두 구멍 사이에 선이 이어지지 않게 한다.
-            if (warpedNow) _trail.Clear();
+            if (warpedNow) ClearTrails();
             // 공이 짝 구멍으로 건너뛰는 프레임에 워프 소리를 낸다.
             if (warpedNow) GameSound.Play(SoundCue.SoulWarp);
             PlacePreview();
@@ -795,12 +939,12 @@ namespace EyeMaze
             float t = Mathf.Repeat(Time.time / _restWaveSeconds, 1f);
             float grow = 1f - (1f - t) * (1f - t);
             float fade = (1f - t) * Mathf.Clamp01(t / 0.15f);
-            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * fade, Mathf.Lerp(_restWaveStart, 1f, grow));
+            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * fade, Mathf.Lerp(_restWaveStart, 1f, grow), alpha);
         }
 
         /// <summary>
         /// 영혼이 일렁이게 한다. 속 빛과 빛무리는 크기와 밝기가 흔들리고, 불꽃 가닥은 흔들리며 피어오르다 움직이면 뒤로 끌린다.
-        /// 영혼 위치 position, 크기 size, 진하기 alpha(0~1), 이번 프레임에 워프로 건너뛰었는지 jumped를 사용하며, _orb, _glow, _flames의 굵기와 색, _flameAngle, _lastOrbPosition을 바꾼다.
+        /// 영혼 위치 position, 크기 size, 진하기 alpha(0~1), 이번 프레임에 워프로 건너뛰었는지 jumped를 사용하며, _orb, _orbCasing, _glow, _flames의 굵기와 색, _flameAngle, _lastOrbPosition을 바꾼다.
         /// </summary>
         private void PlaceSoul(Vector3 position, float size, float alpha, bool jumped)
         {
@@ -812,6 +956,10 @@ namespace EyeMaze
             Color core = _orbColor;
             core.a *= alpha;
             Shapes.SetColor(_orb, core);
+            _orbCasing.widthMultiplier = size * _coreRatio * _orbCasingRatio;
+            Color casing = _orbCasingColor;
+            casing.a *= alpha;
+            Shapes.SetColor(_orbCasing, casing);
             Color glow = _glowColor;
             glow.a *= flicker * alpha;
             Shapes.SetColor(_glow, glow);
@@ -865,13 +1013,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 점선으로 그린다. 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다.
-        /// 벽에 막히면 벽까지 그리고 막힘 색으로, 노드나 동공에 닿으면 미리보기 색으로 칠한다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
-        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 _previewDashes의 점, 색, 보이는지를 바꾼다.
+        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 흐르는 점선으로 그린다. 벽에 막히면 벽까지 막힘 색으로 그리고 벽에 닿는 자리에 빛이 맺히며, 노드나 동공에 닿으면 미리보기 색으로 칠한다.
+        /// 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다. _showStandGlow가 켜져 있으면 서 있는 자리에 작은 빛이 맺힌다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
+        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 점선, 벽 빛, 서 있는 자리 빛의 점, 색, 보이는지를 바꾼다.
         /// </summary>
         private void PlacePreview()
         {
             _previewDashUsed = 0;
+            bool hitShown = false;
             // 미리보기는 다 돈 뒤의 회전으로 계산되므로, 층이 도는 동안 그리면 공보다 먼저 칸 단위로 튄다.
             bool settled = _state == State.OnNode && !_maze.IsTurning;
             _previewAlpha = settled ? Mathf.MoveTowards(_previewAlpha, 1f, Time.deltaTime / _previewFadeSeconds) : 0f;
@@ -879,10 +1028,12 @@ namespace EyeMaze
             {
                 RingFlight flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
                 List<RingFlightStep> path = flight.Path;
-                Color color = flight.End == RingFlightEnd.Blocked ? _previewBlockedColor : _previewColor;
+                bool wall = EndsAtWall(flight);
+                Color color = wall ? _previewBlockedColor : _previewColor;
                 color.a *= _previewAlpha;
                 _previewPoints.Clear();
-                _previewPoints.Add(_maze.FlightPoint(path[0], path[0], 0f));
+                Vector3 start = _maze.FlightPoint(path[0], path[0], 0f);
+                _previewPoints.Add(start);
                 for (int k = 1; k < path.Count; k++)
                 {
                     if (path[k].Warped)
@@ -893,14 +1044,30 @@ namespace EyeMaze
                     }
                     for (int p = 1; p <= PREVIEW_SUBSTEPS; p++) _previewPoints.Add(_maze.FlightPoint(path[k - 1], path[k], p / (float)PREVIEW_SUBSTEPS));
                 }
-                if (EndsAtWall(flight))
+                if (wall)
                 {
                     RingFlyDirection direction = _maze.Layout.Node(_node).Direction;
                     for (int p = 1; p <= PREVIEW_SUBSTEPS; p++) _previewPoints.Add(_maze.WallPoint(path[path.Count - 1], direction, p / (float)PREVIEW_SUBSTEPS));
                 }
+                if (wall && _previewPoints.Count > 0)
+                {
+                    Color hit = _wallHitColor;
+                    hit.a *= _previewAlpha;
+                    PlaceGlow(ref _wallHitCasing, ref _wallHit, "벽 빛", _previewPoints[_previewPoints.Count - 1], hit, _previewHitSize * _maze.SizeScale);
+                    hitShown = true;
+                }
                 DrawPreview(color);
+                if (_showStandGlow)
+                {
+                    Color stand = _standGlowColor;
+                    stand.a *= _previewAlpha;
+                    PlaceGlow(ref _standGlowCasing, ref _standGlow, "서 있는 자리 빛", start, stand, _standGlowSize * _maze.SizeScale);
+                }
+                else HideGlow(_standGlowCasing, _standGlow);
             }
+            else HideGlow(_standGlowCasing, _standGlow);
             for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;
+            if (!hitShown) HideGlow(_wallHitCasing, _wallHit);
         }
 
         /// <summary>
@@ -985,6 +1152,54 @@ namespace EyeMaze
                 _previewDashes.Add(line);
             }
             return _previewDashes[index];
+        }
+
+        /// <summary>
+        /// 자리에 어두운 테두리와 빛 구슬을 둔다. 처음 부를 때 두 구슬을 만든다. 테두리 진하기는 미리보기가 보이는 정도를 따른다.
+        /// 테두리 casing과 빛 glow 참조, 이름 glowName, 자리 position, 빛 색 color, 크기 size, 테두리 설정을 사용하며, 두 구슬의 위치, 크기, 색, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceGlow(ref LineRenderer casing, ref LineRenderer glow, string glowName, Vector3 position, Color color, float size)
+        {
+            if (glow == null)
+            {
+                casing = NewLaserBlob($"{glowName} 테두리", _sortingOrder);
+                glow = NewLaserBlob(glowName, _sortingOrder + 1);
+            }
+            Color dark = _previewCasingColor;
+            dark.a *= _previewAlpha;
+            casing.enabled = true;
+            glow.enabled = true;
+            casing.transform.position = position;
+            glow.transform.position = position;
+            casing.widthMultiplier = size * _previewCasingScale;
+            glow.widthMultiplier = size;
+            Shapes.SetColor(casing, dark);
+            Shapes.SetColor(glow, color);
+        }
+
+        /// <summary>
+        /// 빛 구슬과 그 테두리를 숨긴다. 아직 만들지 않았으면 아무것도 하지 않는다.
+        /// casing과 glow를 사용하며, 두 구슬의 보이는지를 바꾼다.
+        /// </summary>
+        private static void HideGlow(LineRenderer casing, LineRenderer glow)
+        {
+            if (glow == null) return;
+            casing.enabled = false;
+            glow.enabled = false;
+        }
+
+        /// <summary>
+        /// 벽 빛이나 서 있는 자리 빛에 쓰는 둥근 점 하나를 이 오브젝트 아래에 만든다. 자리는 쓸 때 오브젝트 위치로 옮긴다.
+        /// 이름 blobName, Sorting Order order, _lineMaterial을 사용하며, 만든 LineRenderer를 반환한다.
+        /// </summary>
+        private LineRenderer NewLaserBlob(string blobName, int order)
+        {
+            GameObject go = new GameObject(blobName);
+            go.transform.SetParent(transform, false);
+            LineRenderer blob = Shapes.Ensure(go, _lineMaterial, 8);
+            Shapes.SetBlob(blob, 0.1f);
+            blob.sortingOrder = order;
+            return blob;
         }
     }
 }

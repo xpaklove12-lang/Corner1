@@ -39,7 +39,8 @@ namespace EyeMaze
         {
             if (_flow == null) return;
             bool enc = _flow.CurrentState == GameFlow.State.Encounter || _flow.CurrentState == GameFlow.State.ZoomOut
-                       || _flow.CurrentState == GameFlow.State.Dive || _flow.CurrentState == GameFlow.State.SceneOut;
+                       || _flow.CurrentState == GameFlow.State.Dive || _flow.CurrentState == GameFlow.State.SceneOut
+                       || _flow.DeskFieldTalk;
             SetGroup(_encounterGroup, enc);
             SetGroup(_fieldGroup, !enc);
 
@@ -73,6 +74,9 @@ namespace EyeMaze
             if (_fadeOverlay != null)
             {
                 var c = new Color(0f, 0f, 0f, _flow.Fade);
+                // 앞 씬에서 밀려나듯 넘어온 첫 화면은 번쩍임이 어둠 위를 덮는다.
+                Color cover = _flow.ArrivalCover;
+                if (cover.a > 0f) c = Color.Lerp(c, new Color(cover.r, cover.g, cover.b, 1f), cover.a);
                 if (_fadeOverlay.color != c) _fadeOverlay.color = c;
             }
         }

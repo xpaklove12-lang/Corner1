@@ -30,6 +30,12 @@ namespace EyeMaze
         /// <summary>글 상자에 보일 얼굴 (없으면 글만)</summary>
         public Sprite Portrait { get; private set; }
 
+        /// <summary>지금 줄의 원래 글. 줄 앞 표시와 이름을 붙이기 전 글이다</summary>
+        public string Line { get; private set; } = "";
+
+        /// <summary>지금 줄을 말하는 사람의 원래 이름 (주인공 줄이면 빈 글)</summary>
+        public string Speaker => _speaker ?? "";
+
         /// <summary>
         /// 여러 줄 대화를 연다. Space로 한 줄씩 넘기고, 마지막 줄 다음 Space에서 닫히며 done이 불린다.
         /// speaker, portrait, lines, done을 사용하며, 글 상자 상태와 얼굴, 대화 기록을 바꾼다.
@@ -85,6 +91,8 @@ namespace EyeMaze
         {
             Showing = false;
             Text = "";
+            Line = "";
+            _speaker = null;
             Portrait = null;
             _lines = null;
             _speakers = null;
@@ -102,6 +110,7 @@ namespace EyeMaze
             string line = _lines[i];
             if (_speakers != null && i < _speakers.Count) _speaker = _speakers[i];
             if (_portraits != null && i < _portraits.Count) Portrait = _portraits[i];
+            Line = line;
             // 말하는 사람이 없는 주인공 줄에만 줄 앞 표시를 붙임
             // 말하는 사람이 있는 줄은 대화 칸과 같게 큰따옴표 없이 보인다.
             Text = string.IsNullOrEmpty(_speaker) ? NARRATION_PREFIX + line : $"{Strings.Name(_speaker)}\n{DialogueUI.Unquote(line)}";
