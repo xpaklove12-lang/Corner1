@@ -1892,7 +1892,7 @@ namespace EyeMaze
                     if (targetNode.Key == _linkFromKey) return;
                     int lineEntry = targetNode.Entry;
                     int moved = entry;
-                    Edit?.Invoke("장소 선택 연결 변경", d => moved = DialogueSourceEdits.AttachWakeChoice(d, lineEntry, entry, optionIndex));
+                    EditPreservingLayout("장소 선택 연결 변경", d => moved = DialogueSourceEdits.AttachWakeChoice(d, lineEntry, entry, optionIndex));
                     Selected = moved;
                     return;
                 }
@@ -1901,7 +1901,7 @@ namespace EyeMaze
                     if (targetNode.Key == _linkFromKey) return;
                     int sceneEntry = targetNode.Entry;
                     int moved = entry;
-                    Edit?.Invoke("선택지 장면 이동", d => moved = DialogueSourceEdits.MoveChoiceToScene(d, entry, sceneEntry));
+                    EditPreservingLayout("선택지 장면 이동", d => moved = DialogueSourceEdits.MoveChoiceToScene(d, entry, sceneEntry));
                     Selected = moved;
                     return;
                 }
@@ -1914,7 +1914,7 @@ namespace EyeMaze
                     if (targetNode.Key == MAZE_KEY || targetNode.Key == NEXT_KEY)
                     {
                         string command = targetNode.Key == MAZE_KEY ? DialogueSourceEdits.MAZE_GOTO : DialogueSourceEdits.NEXT_SCENE_GOTO;
-                        Edit?.Invoke("이동 대상 변경", d =>
+                        EditPreservingLayout("이동 대상 변경", d =>
                         {
                             if (existingEdge == EdgeKind.ChoiceEnding) d.Entries[entry].Set("ending", "");
                             DialogueSourceEdits.Link(d, entry, "", command);
@@ -1923,7 +1923,7 @@ namespace EyeMaze
                     }
                     DialogueSourceEntry target = _doc.Entries[targetNode.Entry];
                     string section = target.Section, id = target.Id;
-                    Edit?.Invoke("이동 대상 변경", d =>
+                    EditPreservingLayout("이동 대상 변경", d =>
                     {
                         if (existingEdge == EdgeKind.ChoiceEnding && section != DialogueSourceDocument.SECTION_ENDING) d.Entries[entry].Set("ending", "");
                         if (existingEdge == EdgeKind.ChoiceGoto && section == DialogueSourceDocument.SECTION_ENDING) d.Entries[entry].Set("goto", "");
@@ -1936,7 +1936,7 @@ namespace EyeMaze
                 {
                     int targetEntry = targetNode.Entry;
                     int linked = entry;
-                    Edit?.Invoke("오프닝 분기 연결", d => linked = DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, targetEntry));
+                    EditPreservingLayout("오프닝 분기 연결", d => linked = DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, targetEntry));
                     Selected = linked;
                     return;
                 }
@@ -1947,12 +1947,12 @@ namespace EyeMaze
                     {
                         int optEntry = targetNode.Entry, optIndex = targetNode.OptionIndex;
                         int attached = optEntry;
-                        Edit?.Invoke("독백에 장소 선택 연결", d => attached = DialogueSourceEdits.AttachWakeChoice(d, entry, optEntry, optIndex));
+                        EditPreservingLayout("독백에 장소 선택 연결", d => attached = DialogueSourceEdits.AttachWakeChoice(d, entry, optEntry, optIndex));
                         Selected = attached;
                         return;
                     }
                     int targetEntry = targetNode.Entry;
-                    Edit?.Invoke("오프닝 대사 연결", d => DialogueSourceEdits.LinkLine(d, entry, targetEntry));
+                    EditPreservingLayout("오프닝 대사 연결", d => DialogueSourceEdits.LinkLine(d, entry, targetEntry));
                     return;
                 }
                 return;
@@ -1963,13 +1963,13 @@ namespace EyeMaze
             if (existingEdge == EdgeKind.WakeAttach)
             {
                 int detached = entry;
-                Edit?.Invoke("장소 선택 연결 끊기", d => detached = DialogueSourceEdits.DetachWakeChoice(d, entry, optionIndex));
+                EditPreservingLayout("장소 선택 연결 끊기", d => detached = DialogueSourceEdits.DetachWakeChoice(d, entry, optionIndex));
                 Selected = detached;
                 return;
             }
             if (port == PortKind.Choice)
             {
-                Edit?.Invoke("연결 끊기", d =>
+                EditPreservingLayout("연결 끊기", d =>
                 {
                     DialogueSourceEntry c = d.Entries[entry];
                     if (existingEdge == EdgeKind.ChoiceEnding) c.Set("ending", "");
@@ -1981,13 +1981,84 @@ namespace EyeMaze
             else if (port == PortKind.WakeOption)
             {
                 int unlinked = entry;
-                Edit?.Invoke("오프닝 분기 연결 끊기", d => unlinked = DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, -1));
+                EditPreservingLayout("오프닝 분기 연결 끊기", d => unlinked = DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, -1));
                 Selected = unlinked;
             }
             else if (port == PortKind.WakeLine)
             {
-                Edit?.Invoke("오프닝 대사 연결 끊기", d => DialogueSourceEdits.LinkLine(d, entry, -1));
+                EditPreservingLayout("오프닝 대사 연결 끊기", d => DialogueSourceEdits.LinkLine(d, entry, -1));
             }
+        }
+
+        /// <summary>
+        /// 문서를 고친 뒤에도 모든 노드가 원래 화면 위치·크기·접기 상태를 그대로 유지하도록 상태를 이관한다.
+        /// label과 action을 사용하며, Edit 실행 전후의 노드를 내용 기준으로 맞춰 개인 설정에 위치를 기록한다.
+        /// </summary>
+        private void EditPreservingLayout(string label, Action<DialogueSourceDocument> action)
+        {
+            var snapshot = new Dictionary<string, (Vector2 pos, bool hasSize, Vector2 size, bool collapsed)>();
+            var beforeCounts = new Dictionary<string, int>();
+            foreach (Node n in _nodes)
+            {
+                string id = LayoutIdentity(n, beforeCounts);
+                snapshot[id] = (n.Rect.position, n.Sized, n.Rect.size, n.Collapsed);
+            }
+
+            Edit?.Invoke(label, action);
+            if (_doc == null || _state == null) return;
+
+            Build();
+            var afterCounts = new Dictionary<string, int>();
+            foreach (Node n in _nodes)
+            {
+                string id = LayoutIdentity(n, afterCounts);
+                if (!snapshot.TryGetValue(id, out var saved)) continue;
+                DialogueEditorPrefs.NodeState s = DialogueEditorPrefs.Instance.NodeOf(_state, n.Key, true);
+                s.Position = saved.pos;
+                s.HasPosition = true;
+                if (saved.hasSize)
+                {
+                    s.Size = saved.size;
+                    s.HasSize = true;
+                }
+                s.Collapsed = saved.collapsed;
+            }
+            DialogueEditorPrefs.Instance.Save();
+        }
+
+        /// <summary>
+        /// 연결 변경으로 항목 분리나 ID 변경이 일어나도 같은 노드를 찾을 수 있도록 내용 기준 식별 키를 만든다.
+        /// n과 counts(중복 순번 기록)를 사용하며, 고유 식별 문자열을 반환한다.
+        /// </summary>
+        private string LayoutIdentity(Node n, Dictionary<string, int> counts)
+        {
+            string baseKey;
+            if (n.Kind == NodeKind.Terminal)
+            {
+                baseKey = "T:" + n.Key;
+            }
+            else if (n.Kind == NodeKind.Option)
+            {
+                DialogueSourceEntry e = _doc.Entries[n.Entry];
+                string text = n.OptionIndex >= 0 && n.OptionIndex < e.Texts.Count ? e.Texts[n.OptionIndex] : e.Text;
+                baseKey = "O:" + text;
+            }
+            else if (n.Kind == NodeKind.Choice)
+            {
+                baseKey = "C:" + _doc.Entries[n.Choice].Text;
+            }
+            else if (n.Kind == NodeKind.Reply)
+            {
+                baseKey = "R:" + _doc.Entries[n.Choice].Text + "|" + _doc.Entries[n.Entry].Text;
+            }
+            else
+            {
+                DialogueSourceEntry e = _doc.Entries[n.Entry];
+                baseKey = "N:" + e.Section + ":" + e.Text;
+            }
+            counts.TryGetValue(baseKey, out int seq);
+            counts[baseKey] = seq + 1;
+            return baseKey + "#" + seq;
         }
 
         /// <summary>
@@ -2123,7 +2194,7 @@ namespace EyeMaze
                 var captured = item;
                 menu.AddItem(new GUIContent(captured.label), false, () =>
                 {
-                    Edit?.Invoke(captured.label, captured.action);
+                    EditPreservingLayout(captured.label, captured.action);
                     Selected = captured.select();
                 });
             }
