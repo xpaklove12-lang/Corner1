@@ -90,7 +90,7 @@
 	<object class="MixerBusFader" id="{f96ad3ee-67ad-42aa-8387-f8856996bd4c}" />
 	<object class="SingleSound" id="{e2769864-1bef-4f4f-b968-dc99620e0e70}">
 		<property name="length">
-			<value>0.34</value>
+			<value>0.663333</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{6148598f-43c8-42b3-96b9-63544398bfde}</destination>
