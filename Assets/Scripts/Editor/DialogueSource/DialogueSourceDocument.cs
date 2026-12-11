@@ -93,6 +93,12 @@ namespace EyeMaze
             !string.IsNullOrEmpty(id) && id.StartsWith(EndingScript.Wake + ".", StringComparison.Ordinal) && id.Length > EndingScript.Wake.Length + 1;
 
         /// <summary>
+        /// 오프닝 메인 독백 구간(@wake 또는 자동 분리된 @wake.part_N)인지 본다.
+        /// id를 사용하며, 메인 독백 구간이면 true를 반환한다.
+        /// </summary>
+        public static bool IsWakeMainId(string id) => EndingScript.IsWakeMainId(id);
+
+        /// <summary>
         /// 문서를 통째로 복사한다.
         /// 입력값은 없으며, 같은 내용의 새 문서를 반환한다.
         /// </summary>

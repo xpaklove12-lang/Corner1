@@ -28,7 +28,7 @@ namespace EyeMaze
             public string Goto = "";
             public readonly List<string> Lines = new List<string>();
             public readonly List<WakeOption> Choices = new List<WakeOption>();
-            public bool IsMain => Id == EndingScript.Wake;
+            public bool IsMain => EndingScript.IsWakeMainId(Id);
         }
 
         private readonly List<WakeBlock> _blocks = new List<WakeBlock>();
@@ -258,7 +258,7 @@ namespace EyeMaze
             for (int i = _blockIndex + 1; i < _blocks.Count; i++)
             {
                 WakeBlock candidate = _blocks[i];
-                if (candidate.Lines.Count == 0) continue;
+                if (candidate.Lines.Count == 0 || !candidate.IsMain) continue;
                 if (_branchTargets.Contains(candidate.Id)) continue;
                 return i;
             }

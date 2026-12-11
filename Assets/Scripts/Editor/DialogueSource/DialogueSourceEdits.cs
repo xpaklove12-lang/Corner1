@@ -20,6 +20,7 @@ namespace EyeMaze
         /// </summary>
         public static int AddTop(DialogueSourceDocument doc, string section, int after)
         {
+            if (section == DialogueSourceDocument.SECTION_LINE) return AddWakeBranch(doc, after);
             var entry = new DialogueSourceEntry { Section = section };
             switch (section)
             {
@@ -47,7 +48,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 오프닝 독백 분기·구간 대사창(line @wake.이름)을 새로 넣는다.
+        /// 연결되지 않은 독립 독백 대사창(line @wake.branch_N)을 새로 넣는다.
+        /// 기존 독백과 wake_choice 사이에 끼어들지 않도록 wake_choice 묶음 뒤에 삽입한다.
         /// doc과 after(기준 항목 위치, 없으면 -1)를 사용하며, 새 항목 위치를 반환한다.
         /// </summary>
         public static int AddWakeBranch(DialogueSourceDocument doc, int after)
@@ -57,11 +59,16 @@ namespace EyeMaze
                 Section = DialogueSourceDocument.SECTION_LINE,
                 Id = UniqueId(doc, DialogueSourceDocument.SECTION_LINE, EndingScript.Wake + ".branch"),
             };
-            entry.Texts.Add("분기 대사");
+            entry.Texts.Add("새 대사");
 
             int at = doc.Entries.Count;
             int owner = after >= 0 ? doc.OwnerOf(after) : -1;
-            if (owner >= 0) at = doc.BlockEnd(owner);
+            if (owner >= 0)
+            {
+                at = doc.BlockEnd(owner);
+                while (at < doc.Entries.Count && doc.Entries[at].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE)
+                    at = doc.BlockEnd(at);
+            }
             else
             {
                 for (int i = doc.Entries.Count - 1; i >= 0; i--)

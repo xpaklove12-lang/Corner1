@@ -192,6 +192,13 @@ namespace EyeMaze
             id == Wake || (!string.IsNullOrEmpty(id) && id.StartsWith(Wake + ".", System.StringComparison.Ordinal) && id.Length > Wake.Length + 1);
 
         /// <summary>
+        /// 오프닝 메인 독백 구간(@wake 또는 자동 분리된 @wake.part_N)인지 본다.
+        /// id를 사용하며, 메인 독백 구간이면 true를 반환한다.
+        /// </summary>
+        public static bool IsWakeMainId(string id) =>
+            id == Wake || (!string.IsNullOrEmpty(id) && id.StartsWith(Wake + ".part_", System.StringComparison.Ordinal));
+
+        /// <summary>
         /// line 줄에 쓸 수 있는 사람별 문구 id인지 본다.
         /// id를 사용하며, 정해진 문구 id면 true를 반환한다.
         /// </summary>

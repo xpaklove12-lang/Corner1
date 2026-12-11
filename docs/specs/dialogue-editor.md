@@ -1,6 +1,6 @@
 # 대사 파일
 
-접두어 `EDITOR` · 다음 번호 `EDITOR-25`
+접두어 `EDITOR` · 다음 번호 `EDITOR-26`
 
 한 인물·회차의 등장 대화, 상담 선택지, 결말을 대사 CSV 하나에 적고, 게임이 그 파일로 상담과 결말을 실행한다. 대사 원본은 같은 이름의 Markdown이고, Obsidian과 Unity 대사 편집기에서 고친 뒤 "게임에 반영"으로 CSV를 만든다.
 
@@ -83,6 +83,7 @@ flowchart TD
 - 마지막 반영 뒤 CSV가 다른 곳에서 바뀌었으면 달라지는 줄을 보여 주고 확인을 받는다. CSV에서 고친 내용은 Markdown으로 가져오지 않는다.
 - 오프닝 독백 줄의 수나 순서가 바뀌면 줄 번호에 걸린 효과음과 함께 알린다.
 - 파일 내용만 바꾸므로 `.meta`와 씬의 연결은 그대로다. 반영 뒤 대화, 결말, 필드 대사의 읽은 결과를 비운다.
+- "모두 게임에 반영"을 누르면 `DialogueSource`의 모든 Markdown 문서를 차례로 검사해 변경된 CSV를 한꺼번에 반영하고, 오류가 있는 문서는 건너뛰고 목록에 표시한다.
 
 ### 시나리오 가져오기 (EDITOR-21)
 
@@ -106,7 +107,7 @@ Obsidian Script Writer 노트에서 "Unity에 적용"을 누르면 노트가 프
 - 포트에서 끌어 다른 유효한 노드에 놓으면 이동 대상이 연결되거나 바뀌고, 빈 곳에 놓으면 기존 연결이 끊어진다.
 - 이미 그려진 화살표의 선이나 끝점에 마우스를 올리면 강조되고, 직접 잡아 다른 노드로 옮기거나 빈 곳에 놓아 뗄 수 있다.
 - 오프닝 장소 선택지와 오프닝 독백 노드에도 연결점이 있어 선택지 → 분기 대사창 → 메인 독백으로 화살표를 잇거나 뗄 수 있다.
-- 빈 곳 우클릭 메뉴에서 오프닝 분기 대사창을 추가하고, 반영 시 존재하지 않는 대상이나 순환 연결을 검사한다.
+- 빈 곳 우클릭 메뉴에서 "독백·문구 줄(line) 추가"를 고르면 앞뒤로 연결되지 않은 독립 독백 칸이 생성되고, 화살표를 연결한 순서대로 흐름이 정해지며, 반영 시 존재하지 않는 대상이나 순환 연결을 검사한다.
 
 ### 미로 조합·동요 문구를 대사 파일에서 읽기 (EDITOR-23)
 
@@ -115,6 +116,13 @@ Obsidian Script Writer 노트에서 "Unity에 적용"을 누르면 노트가 프
 - `fusion` 항목(`## fusion 결과플래그ID`)의 설정 블록에 `question`과 `conclusion`을 적고, 본문 문단으로 대화 중 심정 문구를 한 줄씩 적는다.
 - `line @panic` 항목의 본문 문단으로 실패 시 눈 둘레에 뜨는 동요 문구를 한 줄씩 적는다.
 - 대사 편집기에서 `fusion`과 `@panic`을 노드와 속성 칸으로 보고 편집·반영할 수 있다. 대사 파일이 연결되지 않았거나 해당 항목이 없으면 인스펙터 값을 쓴다.
+
+### 파편·플래그 글과 UI 문구를 대사 편집기에서 보고 반영하기 (EDITOR-25)
+
+파편 조사 글·파편별 마음의 목소리·결론 구슬 설명(`Flags.csv`)과 공용 UI·홀로그램·안내 문구(`Loc/UI.csv`)를 별도 Markdown 원본(`Flags.md`, `UI.md`)으로 두고 대사 편집기에서 보고 수정해 게임 CSV에 반영한다.
+
+- `Flags.md`는 `## flag ID` 형식으로 파편·결론·플래그 항목을 담으며, "게임에 반영" 시 `Assets/Data/Flags.csv`를 갱신하고 플래그 정의를 다시 읽는다.
+- `UI.md`는 `## ui 키` 형식으로 공용 UI·홀로그램 문구를 담으며, "게임에 반영" 시 `Assets/Data/Loc/UI.csv`를 갱신하고 공용 문구를 다시 읽는다.
 
 ## 레거시
 
@@ -153,7 +161,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 ### 하지 않는 것
 
 - CSV에서 고친 내용을 Markdown으로 자동으로 가져오지 않는다.
-- 옛 편집기의 텍스트 뷰, 공용 문구·플래그 편집, 신뢰도·부담감 표시는 두지 않는다.
+- 옛 편집기의 텍스트 뷰, 신뢰도·부담감 표시는 두지 않는다.
 - 시나리오와 대사 문서를 실시간으로 맞추지 않는다. 시나리오의 중첩 선택지와 Unity에서 새 챕터 만들기는 지원하지 않는다.
 - 날짜에 따른 회차 전환은 하지 않는다. Day2 이후 파일도 같은 형식으로 둔다.
 
@@ -183,6 +191,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-22 | `ScenarioFormat.Render`, `ScenarioSync.ApplyToScenario` |
 | EDITOR-24 | `DialogueGraphView.HitEdge`, `DialogueGraphView.DropLink`, `DialogueSourceEdits.LinkWakeChoice`, `DialogueSourceEdits.LinkLine` |
 | EDITOR-23 | `EndingScript.Parse`, `FragmentFusion.FusionDataOf`, `EyePanic.LoadWords` |
+| EDITOR-25 | `DialogueSourcePublisher.CsvPathOf`, `DialogueSourceCsv.ToRows`, `DialogueSourceDocument.IsFlagDocument` |
 
 ### 메모
 

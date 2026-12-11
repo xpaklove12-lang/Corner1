@@ -607,7 +607,8 @@ namespace EyeMaze
         /// </summary>
         private static string MomentOf(string id)
         {
-            if (DialogueSourceDocument.IsWakeBranchId(id)) return "오프닝 분기";
+            if (DialogueSourceDocument.IsWakeMainId(id)) return "오프닝 독백";
+            if (DialogueSourceDocument.IsWakeBranchId(id)) return "독백";
             switch (id)
             {
                 case EndingScript.Wake: return "오프닝 독백";
@@ -1013,8 +1014,8 @@ namespace EyeMaze
                 DialogueSourceEntry fromEntry = _doc.Entries[a.Entry], toEntry = _doc.Entries[b.Entry];
                 string from = fromEntry.Section, to = toEntry.Section;
                 if (from == DialogueSourceDocument.SECTION_SCENE) continue;
-                if (from == DialogueSourceDocument.SECTION_LINE && (fromEntry.Get("goto").Length > 0 || DialogueSourceDocument.IsWakeBranchId(fromEntry.Id))) continue;
-                if (to == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeBranchId(toEntry.Id)) continue;
+                if (from == DialogueSourceDocument.SECTION_LINE && (fromEntry.Get("goto").Length > 0 || (DialogueSourceDocument.IsWakeId(fromEntry.Id) && !DialogueSourceDocument.IsWakeMainId(fromEntry.Id)))) continue;
+                if (to == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(toEntry.Id) && !DialogueSourceDocument.IsWakeMainId(toEntry.Id)) continue;
                 if (to == DialogueSourceDocument.SECTION_SCENE && !IsRoot(b.Entry)) continue;
                 if (from == DialogueSourceDocument.SECTION_ENDING && to == DialogueSourceDocument.SECTION_ENDING) continue;
                 Guide(OutPoint(a), InPoint(b), "");
@@ -1044,7 +1045,7 @@ namespace EyeMaze
                 for (int j = groupEnd; j < _doc.Entries.Count && after == null; j = _doc.BlockEnd(j))
                 {
                     DialogueSourceEntry cand = _doc.Entries[j];
-                    if (cand.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(cand.Id) && !branchTargets.Contains(cand.Id))
+                    if (cand.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeMainId(cand.Id) && !branchTargets.Contains(cand.Id))
                         after = NodeOfEntry(j);
                 }
                 bool labeled = false;
@@ -1840,7 +1841,6 @@ namespace EyeMaze
                 AddCreate(menu, editable, "장면 추가", DialogueSourceDocument.SECTION_SCENE, at);
                 AddCreate(menu, editable, "결말 추가", DialogueSourceDocument.SECTION_ENDING, at);
                 AddCreate(menu, editable, "독백·문구 줄(line) 추가", DialogueSourceDocument.SECTION_LINE, at);
-                AddCreateWakeBranch(menu, editable, "오프닝 분기 대사(line @wake.…) 추가", at);
                 AddCreate(menu, editable, "오프닝 장소 선택(wake_choice) 추가", DialogueSourceDocument.SECTION_WAKE_CHOICE, at);
                 AddCreate(menu, editable, "필드 대사(talk) 추가", DialogueSourceDocument.SECTION_TALK, at);
                 AddCreate(menu, editable, "조합 문구(fusion) 추가", DialogueSourceDocument.SECTION_FUSION, at);
@@ -1871,23 +1871,6 @@ namespace EyeMaze
             {
                 int created = -1;
                 Edit?.Invoke(label, d => created = DialogueSourceEdits.AddTop(d, section, Selected >= 0 && Selected < d.Entries.Count ? Selected : -1));
-                if (created < 0) return;
-                Place(KeyOf(_doc, created), at);
-                Selected = created;
-            });
-        }
-
-        /// <summary>
-        /// 새 오프닝 분기 대사창(line @wake.branch_N) 메뉴 줄을 더한다. 만든 노드는 우클릭한 자리에 두고 선택한다.
-        /// menu, editable, label, at(노드 좌표)을 사용한다.
-        /// </summary>
-        private void AddCreateWakeBranch(GenericMenu menu, bool editable, string label, Vector2 at)
-        {
-            if (!editable) { menu.AddDisabledItem(new GUIContent(label)); return; }
-            menu.AddItem(new GUIContent(label), false, () =>
-            {
-                int created = -1;
-                Edit?.Invoke(label, d => created = DialogueSourceEdits.AddWakeBranch(d, Selected >= 0 && Selected < d.Entries.Count ? Selected : -1));
                 if (created < 0) return;
                 Place(KeyOf(_doc, created), at);
                 Selected = created;
