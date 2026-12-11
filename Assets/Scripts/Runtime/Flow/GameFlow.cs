@@ -105,6 +105,8 @@ namespace EyeMaze
         [NonSerialized] private FlowCamera _flowCamera;
         [NonSerialized] private float _timer;
         [NonSerialized] private float _fadeTarget;
+        // 앞 씬에서 어두운 화면으로 넘어와 씬 전환의 시간에 맞춰 밝아지는 중인지
+        [NonSerialized] private bool _arrivalFading;
         [NonSerialized] private bool _returnResolved;
         // 엔딩 뒤 돌아오자마자 이어서 시작할 상담과, 그 상담을 처음 만남으로 열지
         [NonSerialized] private ClientCase _continueCase;
@@ -195,7 +197,11 @@ namespace EyeMaze
                 return;
             }
             // 앞 씬에서 어두운 화면으로 넘어왔으면 어둠에서 밝아지며 시작한다.
-            if (arrived) _fade = 1f;
+            if (arrived)
+            {
+                _fade = 1f;
+                _arrivalFading = true;
+            }
             // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
             if (_startEncounterNpc != null)
             {
@@ -219,7 +225,8 @@ namespace EyeMaze
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
-                // 시작 독백 중에는 다른 입력을 받지 않는다.
+                // 시작 독백 중에는 다른 입력을 받지 않는다. 독백이 어둠을 맡았으므로 독백 뒤에는 원래 속도로 밝아진다.
+                _arrivalFading = false;
                 return;
             }
             // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
@@ -276,6 +283,9 @@ namespace EyeMaze
             }
             // 회상 방을 없애며 회상 중 패드 글 넘기기와 Q 막기를 지움
 
+            // 줌이나 씬 전환 같은 다른 연출이 어둠을 맡으면 그 뒤에는 원래 속도로 밝아진다.
+            if (_state != State.Field && _state != State.Encounter) _arrivalFading = false;
+
             switch (_state)
             {
                 case State.Field:
@@ -327,7 +337,7 @@ namespace EyeMaze
                     break;
 
                 case State.Encounter:
-                    _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+                    _fade = Mathf.MoveTowards(_fade, _fadeTarget, FadeSpeed() * dt);
                     if (_director != null && _director.NextSceneRequested)
                     {
                         BeginNextScene();
@@ -381,7 +391,17 @@ namespace EyeMaze
                     break;
             }
 
-            if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, _fadeSpeed * dt);
+            if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, FadeSpeed() * dt);
+        }
+
+        /// <summary>
+        /// 필드와 만남 화면에서 어두운 정도가 목표로 움직이는 속도(초당)를 정한다. 앞 씬에서 넘어와 밝아지는 동안은 씬 전환의 시간에 맞춰 천천히 밝아진다.
+        /// _arrivalFading, _fade, _fadeTarget, _transition의 시간, _fadeSpeed를 사용하며, 다 밝아졌거나 다시 어두워지기 시작하면 _arrivalFading을 끈다.
+        /// </summary>
+        private float FadeSpeed()
+        {
+            if (_arrivalFading && (_fade <= 0f || _fadeTarget > 0f)) _arrivalFading = false;
+            return _arrivalFading ? 1f / _transition.FadeSeconds : _fadeSpeed;
         }
 
         // 모니터 확대가 계산 전에 책상 카메라 자리를 잡는 입구 추가
