@@ -14,7 +14,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>114.3</value>
+			<value>133.2</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{eede489c-ed4d-4348-a8e0-b7511639aefd}</destination>

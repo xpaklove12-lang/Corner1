@@ -6,7 +6,7 @@ Splice와 Suno에서 받은 원본 음원은 저장소에 올리지 않는다(`A
 
 `Assets/Licensed/`로 옮기기 전의 음원은 파일 이름 칸에 받은 원본 이름을 적고, 옮길 때 새 경로로 고친다.
 
-CoreLoop 소리의 원본은 사용자 PC의 `Downloads\에픽프로젝트 사운드\버티컬슬라이스\CoreLoop\`에 있고, 편집본(`Assets/Licensed/CoreLoop/`)은 `PersonalWork/records/sound/coreloop/final/make_final.py`로 다시 만든다. 라이선스는 2026-12-03에 모두 확인했다. 인트로 소리는 쓰지 않기로 해(2026-12-04) 줄을 뺐다.
+CoreLoop 소리의 원본은 사용자 PC의 `Downloads\에픽프로젝트 사운드\버티컬슬라이스\CoreLoop\`에 있고, 편집본(`Assets/Licensed/CoreLoop/`)은 `PersonalWork/records/sound/coreloop/final/make_final.py`로 다시 만든다. 미로 음악(`BGM/bgm_coreloop_maze.wav`)만은 2026-12-11부터 `PersonalWork/records/sound/bgm_lyric/final/make_loop.py`로 만든다(위 스크립트에서는 뺐다). 라이선스는 2026-12-03에 모두 확인했다. 인트로 소리는 쓰지 않기로 해(2026-12-04) 줄을 뺐다.
 
 | 파일 이름 | 출처(Splice, Suno, Freesound, 직접 제작) | 샘플 이름과 팩, 원본 주소 | 라이선스 | 받은 사람 | 쓰인 이벤트 |
 | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,8 @@ CoreLoop 소리의 원본은 사용자 PC의 `Downloads\에픽프로젝트 사�
 | `347576__djt4nn3r__thrusters_loop.wav` | Freesound | djt4nn3r, thrusters_loop, https://freesound.org/s/347576/ | CC0 | 사용자 | `event:/AMB/RoomEngine`, `event:/SFX/Dive` |
 | `776264__soundandmelodies__sfx-acair-conditioner-hum.m4a` | Freesound | soundandmelodies, SFX AC/Air Conditioner Hum, https://freesound.org/s/776264/ | CC0 | 사용자 | `event:/AMB/RoomAir`, `event:/SFX/Dive` |
 | `798674__richerlandtv__human-heartbeat.flac` | Freesound | RICHERlandTV, Human Heartbeat, https://freesound.org/s/798674/ | CC0 | 사용자 | `event:/AMB/MazeHeartbeat`, `event:/AMB/MazeHeartbeatClear`, `event:/SFX/Dive` |
-| `suno_3108301d_CoreLoop maze theme - facility manager.wav` | Suno | https://suno.com/song/3108301d-7cce-4b0d-9874-d08e355c725f | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/BGM/Maze` |
+| `suno_3108301d_CoreLoop maze theme - facility manager.wav` | Suno | https://suno.com/song/3108301d-7cce-4b0d-9874-d08e355c725f | Suno 유료 구독 중 생성 | Claude(사용자 지시) | 없음(2026-12-11 `event:/BGM/Maze`를 아래 줄의 곡으로 바꿈, 새 곡의 바탕) |
+| `suno_186f785f_maze theme E-2.wav` | Suno | https://suno.com/song/186f785f-4b1b-4c25-900d-9ec85372225b | Suno 유료 구독 중 생성 | Claude(사용자 지시) | `event:/BGM/Maze`(2026-12-11, +1.8dB, 끝 4.8초에 주제 직전을 겹쳐 굽고 17.9~133.2초를 반복, 원본은 `Downloads\에픽프로젝트 사운드\버티컬슬라이스\새 BGM\`, 편집은 `PersonalWork/records/sound/bgm_lyric/final/make_loop.py`) |
 | `MECHHydr_Pneumatic cylinder small 1 (ID 1491)_BigSoundBank.com.wav` | BigSoundBank | Pneumatic cylinder small 1, ID 1491 | CC0 | 사용자 | `event:/SFX/CapsuleOpen`의 앞 철컥(인트로 잠김 편집본)이었으나 2026-12-04 울림 때문에 뺌, 지금은 게임에서 안 냄 |
 | `95738__makemebad__open-freezer.wav` | Freesound | makemebad, open freezer, https://freesound.org/s/95738/ | CC0 | 사용자 | `event:/SFX/CapsuleOpen` |
 | `131934__mcpable__slips-air-release-v1.wav` | Freesound | mcpable, slips air release v1, https://freesound.org/s/131934/ | CC0 | 사용자 | `event:/SFX/CapsuleOpen` |
