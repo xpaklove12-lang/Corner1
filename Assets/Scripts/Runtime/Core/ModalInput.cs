@@ -15,6 +15,8 @@ namespace EyeMaze
         Situation = 1 << 2,
         Hologram = 1 << 3,
         Call = 1 << 4,
+        /// <summary>개발용 디버그 오버레이 창</summary>
+        Debug = 1 << 5,
         /// <summary>만남 화면 입력을 막는 세 창(대화 기록, 상황 창, 상담 기록 홀로그램)</summary>
         Encounter = DialogueLog | Situation | Hologram,
     }
@@ -25,10 +27,13 @@ namespace EyeMaze
     /// </summary>
     public static class ModalInput
     {
-        private const int MODAL_COUNT = 5;
+        private const int MODAL_COUNT = 6;
 
         private static Modal _open;
         private static readonly int[] _closedFrame = new int[MODAL_COUNT];
+
+        /// <summary>지금 열려 있는 창 플래그 묶음</summary>
+        public static Modal CurrentOpen => _open;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -66,19 +71,31 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 모든 창의 열림 상태와 닫은 프레임 기록을 초기화한다.
+        /// 입력값은 없으며, 열린 창 목록과 닫은 프레임을 모두 비운다.
+        /// </summary>
+        public static void ClearAll()
+        {
+            _open = Modal.None;
+            for (int i = 0; i < MODAL_COUNT; i++) _closedFrame[i] = -1;
+        }
+
+        /// <summary>
         /// modals 가운데 하나라도 열려 있는지 반환한다.
         /// </summary>
         public static bool IsOpen(Modal modals) => (_open & modals) != 0;
 
         /// <summary>
         /// modals 가운데 하나라도 열려 있거나 이번 프레임에 닫혀 게임 입력을 막아야 하는지 반환한다.
+        /// 디버그 창이 입력 차단을 켜고 열려 있거나 이번 프레임에 닫혔을 때도 true를 반환한다.
         /// </summary>
         public static bool Blocks(Modal modals)
         {
-            if ((_open & modals) != 0) return true;
+            Modal check = modals | Modal.Debug;
+            if ((_open & check) != 0) return true;
             int frame = Time.frameCount;
             for (int i = 0; i < MODAL_COUNT; i++)
-                if (((int)modals & (1 << i)) != 0 && _closedFrame[i] == frame) return true;
+                if (((int)check & (1 << i)) != 0 && _closedFrame[i] == frame) return true;
             return false;
         }
     }

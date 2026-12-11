@@ -12746,7 +12746,6 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 0}

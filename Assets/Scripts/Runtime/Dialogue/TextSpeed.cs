@@ -25,6 +25,20 @@ namespace EyeMaze
         /// <summary>지금 배속</summary>
         public static float Multiplier => _multipliers[Level];
 
+        /// <summary>배속 단계 수</summary>
+        public static int LevelCount => _multipliers.Length;
+
+        /// <summary>
+        /// 배속 단계를 level로 바꾸고 저장한다. 범위를 벗어나면 가장 가까운 단계로 맞춘다.
+        /// level을 사용하며, 배속 단계와 PlayerPrefs를 바꾼다.
+        /// </summary>
+        public static void Set(int level)
+        {
+            _level = Mathf.Clamp(level, 0, _multipliers.Length - 1);
+            PlayerPrefs.SetInt(PREF_KEY, _level);
+            PlayerPrefs.Save();
+        }
+
         /// <summary>
         /// 다음 배속 단계로 바꾼다. 마지막 단계 다음은 처음이다.
         /// 입력값은 없으며, 배속 단계와 PlayerPrefs를 바꾼다.

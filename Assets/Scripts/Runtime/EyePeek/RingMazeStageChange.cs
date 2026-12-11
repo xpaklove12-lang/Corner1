@@ -149,13 +149,16 @@ namespace EyeMaze
         /// <summary>
         /// 장면을 한 프레임 진행한다. 파동이 퍼지며 닿은 옛 선을 먼지로 흩뜨리고, 파동이 끝나면 새 미로를 나타낸다. 장면 시간이 다 지나면 끝낸다.
         /// HoldBeforeAppear가 참이면 새 미로가 나타나기 직전에서 시간을 멈춘다. 이미 날린 먼지는 멈추지 않고 흩어진다.
+        /// 새 미로가 나타나는 동안 차례마다 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
         /// dt와 파동, 먼지, 나타남 시간 설정을 사용하며, 파동 선, 옛 선의 색과 보이는지, 먼지, Appear, 미로의 나타남, _t를 바꾼다.
         /// </summary>
         public void Tick(float dt)
         {
             if (!IsPlaying) return;
+            float before = _t;
             _t += dt;
             if ((HoldBeforeAppear || HoldForCore) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
+            if (_showNext) PlayAppearSounds(before);
 
             float q = Mathf.Clamp01(_t / _rippleSeconds);
             float radius = RippleRadius(q);
@@ -215,6 +218,28 @@ namespace EyeMaze
                 float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_t - StepStartSeconds(step)) / _appearSeconds));
                 _maze.SetAppear(step, a, Mathf.Lerp(_appearWidthScale, 1f, a));
             }
+        }
+
+        /// <summary>
+        /// 새 스테이지 장면 차례를 지나는 프레임에 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
+        /// before(지난 프레임의 장면 시각)와 차례별 시작 시각을 사용하며, 바꾸는 상태는 없다.
+        /// </summary>
+        private void PlayAppearSounds(float before)
+        {
+            // 기다리는 동안은 _t가 AppearStartSeconds에 멈춰 있으므로 그 시각을 지나야 경계가 뛰기 시작한 것이다.
+            if (Passed(before, AppearStartSeconds)) GameSound.Play(SoundCue.PupilBeat);
+            for (int step = 1; step < _maze.AppearSteps; step++)
+                if (Passed(before, StepStartSeconds(step))) GameSound.Play(SoundCue.LayerForm);
+            if (Passed(before, BuiltSeconds)) GameSound.Play(SoundCue.SoulAppear);
+        }
+
+        /// <summary>
+        /// 이번 프레임에 장면 시각이 at을 지났는지 확인한다.
+        /// before(지난 프레임의 장면 시각), at, _t를 사용하며, 지났으면 true를 반환한다.
+        /// </summary>
+        private bool Passed(float before, float at)
+        {
+            return before <= at && _t > at;
         }
 
         /// <summary>

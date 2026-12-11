@@ -75,6 +75,10 @@ namespace EyeMaze
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
         // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
         [SerializeField] private MonitorUI _hologram;
+        [Tooltip("기록을 다 써 저장하면 모니터를 닫지 않고 확대 화면을 그대로 둔 채 기록이 끝났다고 본다. 그 위로 어두워지는 일은 ReturnToTitle이 맡는다")]
+        [SerializeField] private bool _keepMonitorWhenRecorded;
+        [Tooltip("이 씬에서 쓰는 상담 기록은 언제나 실패 기록이다. 실패 뒤에만 오는 씬에서 켠다. 앞 씬을 거치지 않고 이 씬에서 바로 시작해도 실패 기록을 쓴다")]
+        [SerializeField] private bool _recordAsFailed;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -124,6 +128,8 @@ namespace EyeMaze
         [NonSerialized] private bool _doorSeenPlaying;
         // 눈 속으로 빨려 들어가는 연출의 진행도 (0~1)
         [NonSerialized] private float _diveProgress;
+        // 지난 프레임에 책상 화면을 보였는지. 다음 씬으로 어두워지는 동안 이 값을 그대로 둔다.
+        [NonSerialized] private bool _deskShownBeforeLeave;
         // 이 씬에 들어올 때의 플래그와 상담 기록. 다시 하기를 고르면 이 상태로 되돌린다.
         [NonSerialized] private HashSet<string> _entryFlags;
         [NonSerialized] private HologramRecords.State _entryRecords;
@@ -135,6 +141,8 @@ namespace EyeMaze
         /// <summary>필드 글 상자의 대화</summary>
         public FieldConversation Conversation => _conversation;
         public float Fade => _fade;
+        /// <summary>혼자 남은 시간의 기록을 다 쓰고 다음 씬 없이 끝나, 화면이 어두워지는 중이거나 다 어두워졌는지</summary>
+        public bool RecordEnded => _recordEnded;
         public FieldInteractable Nearest { get; private set; }
         public bool UsesDeskView => _deskView != null;
 
@@ -149,8 +157,9 @@ namespace EyeMaze
         /// <summary>모니터 상담 호출로 다른 씬에 넘어갈 수 있는지. 필드 상태이고 기록이 끝나 떠나는 중이 아닐 때다</summary>
         public bool CanLeaveByCall => _state == State.Field && !_recordEnded && !_leavingAfterEnding;
 
-        /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백 중에는 false</summary>
+        /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백, 손님이 나가는 중에는 false</summary>
         public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
+                                       && _leavingThroughDoor == null && !_deskView.GuestLeaving
                                        && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtMazeEntry));
 
         // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
@@ -395,6 +404,9 @@ namespace EyeMaze
             // 미로 전 대화에서 실패해 게임오버 창이 뜬 동안에도 책상 화면을 그대로 보인다.
             bool deskGameOver = _state == State.GameOver && _director != null && !_director.MazeStage;
             bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive || deskGameOver) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
+            // 다음 씬으로 어두워지는 동안에는 떠나기 직전의 화면을 그대로 두어, 카메라가 원래 시점으로 튀지 않게 한다.
+            if (_state == State.SceneOut) deskShown = _deskShownBeforeLeave;
+            _deskShownBeforeLeave = deskShown;
             FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
             if (deskShown && _state == State.Dive)
                 FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
@@ -450,12 +462,20 @@ namespace EyeMaze
 
         /// <summary>
         /// 혼자 남아 상담 기록을 기다리기 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
-        /// left(방금 나간 손님)와 _hologram을 사용하며, 홀로그램의 혼자 남은 시간 상태를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// left(방금 나간 손님), _hologram, _recordAsFailed를 사용하며, 홀로그램의 혼자 남은 시간 상태와 이번 상담 칸의 실패 표시를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
         /// </summary>
         private void WaitForRecord(Client left)
         {
+            // 실패 뒤에만 오는 씬이면 이제 열릴 상담 칸을 실패로 적어, 앞 씬을 거치지 않아도 실패 기록을 쓰게 한다.
+            if (_recordAsFailed && _hologram != null)
+            {
+                HologramProfile profile = _hologram.ProfileOf(left);
+                HologramRecords.MarkFailed(profile, HologramRecords.Consulted(profile));
+            }
             // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓰는 대로 모니터를 닫아 게임오버 창으로 잇는다.
-            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, _gameOver != null && CounselRetry.HasScene);
+            // 기록 뒤 모니터를 그대로 두는 씬이면 다 쓰는 대로 닫지 않고 기록 끝을 알린다.
+            bool failRetry = _gameOver != null && CounselRetry.HasScene;
+            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, failRetry, _keepMonitorWhenRecorded);
             else FinishAloneTime();
         }
 
@@ -541,18 +561,7 @@ namespace EyeMaze
         {
             _state = State.GameOver;
             if (_director != null) _director.SetInputEnabled(false);
-            _gameOver.Open(RetryCounsel, ProceedAfterGameOver);
-        }
-
-        /// <summary>
-        /// 게임오버 창에서 그대로 진행을 고르면 실패한 씬의 기억을 지우고 기록 뒤처럼 다음으로 넘어간다.
-        /// 입력값은 없으며, 실패한 씬의 기억과 흐름 상태를 바꾼다.
-        /// </summary>
-        private void ProceedAfterGameOver()
-        {
-            CounselRetry.Forget();
-            _state = State.Field;
-            ContinueAfterRecord();
+            _gameOver.Open(RetryCounsel);
         }
 
         /// <summary>
@@ -831,10 +840,6 @@ namespace EyeMaze
             if (_returnResolved && _currentNpc != null)
             {
                 _currentNpc.Resolved = true;
-                EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
-                if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
-                // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
-                if (_deskView == null) _conversation.Show(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
                 // 엔딩 뒤 손님이 방을 나가게 하는 처리 추가
                 if (_deskView != null && _guestLeavesAfterEnding)
                 {

@@ -34,6 +34,8 @@ namespace EyeMaze
         [SerializeField] private FragmentFusion _fusion;
         [Tooltip("세트를 합친 뒤 내담자와 나누는 대화. 비워 두면 대화 없이 다음 스테이지로 넘어간다")]
         [SerializeField] private ClientTalk _talk;
+        [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
+        [SerializeField] private PeekSceneFlow _sceneFlow;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -172,6 +174,8 @@ namespace EyeMaze
         void Start()
         {
             CreateOrb();
+            // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
+            if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
             Restart();
             if (_introOnStart) BeginIntro();
             else if (_seal != null) _seal.Show();
@@ -182,6 +186,58 @@ namespace EyeMaze
             ReadInput();
             Advance(Time.deltaTime);
             PlaceOrb();
+        }
+
+        /// <summary>
+        /// 다시 하기로 이 씬을 부른 경우, 조합 차례 step까지 모으고 합친 상태로 두고 그 세트 뒤 대화부터 시작한다. 다음 스테이지 미로는 대화가 끝난 뒤에 나타난다.
+        /// 마음의 목소리, 조합, 대화가 없거나, step 뒤에 대화나 다음 스테이지가 없으면 아무것도 하지 않는다.
+        /// step(이어 할 조합 차례, -1이면 처음부터)과 그 차례의 마지막 스테이지를 사용하며, 파편 칸, 얻은 결론, 미로 스테이지, 플레이어, 시작 장면, _setStep, _talking을 바꾸고 이었으면 true를 반환한다.
+        /// </summary>
+        private bool ResumeAfterSet(int step)
+        {
+            if (step < 0 || _voice == null || _fusion == null || _talk == null) return false;
+            int last = _fusion.LastStageOf(step);
+            if (last < 0 || last + 1 >= _maze.StageCount || _fusion.TalkSceneOf(step).Length == 0) return false;
+            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int done = 0; done <= step; done++) _fusion.MarkMade(done);
+            _maze.LoadStage(last + 1);
+            Restart();
+            BeginIntro();
+            // 대화는 다음 Advance에서 조합이 끝난 뒤처럼 시작하고, 끝나면 새 미로의 멈춤을 푼다.
+            _stageChange.HoldBeforeAppear = true;
+            _setStep = step;
+            _talking = false;
+            return true;
+        }
+
+        /// <summary>
+        /// 지정한 번호의 링 미로 스테이지로 즉시 이동해 처음 상태로 시작한다.
+        /// stage 번호를 사용하며, 진행 중인 연출(목소리·조합·대화·스테이지 전환)을 멈추고 미로와 플레이어 상태를 바꾼다.
+        /// </summary>
+        public void JumpToStage(int stage)
+        {
+            if (_maze == null || _maze.StageCount == 0) return;
+            int target = Mathf.Clamp(stage, 0, _maze.StageCount - 1);
+            SkipVoice();
+            if (_fusion != null) _fusion.Stop();
+            if (_talk != null) _talk.Stop();
+            _setStep = -1;
+            _talking = false;
+            if (_stageChange != null) _stageChange.Stop();
+            _maze.LoadStage(target);
+            Restart();
+            if (_seal != null) _seal.Show();
+        }
+
+        /// <summary>
+        /// 현재 플레이 중인 스테이지를 동공 도달 상태로 즉시 전환해 다음 스테이지 흐름을 진행한다.
+        /// 현재 플레이어 상태를 사용하며, _state와 _arrivedTime을 바꾼다.
+        /// </summary>
+        public void ClearCurrentStage()
+        {
+            if (_state != State.OnNode && _state != State.Flying && _state != State.Returning) return;
+            _state = State.Arrived;
+            _arrivedTime = 0f;
         }
 
         /// <summary>
@@ -209,6 +265,8 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             // 모은 단서를 읽는 동안에는 미로를 움직이지 않는다.
             if (kb == null || ModalInput.Blocks(Modal.Clues)) return;
+            // 다음 씬으로 넘어가는 동안에는 다시 하지 않는다.
+            if (_sceneFlow != null && _sceneFlow.IsLeaving) return;
 
             if (kb.rKey.wasPressedThisFrame)
             {
@@ -230,30 +288,48 @@ namespace EyeMaze
             if (kb.sKey.wasPressedThisFrame) SelectRing(_selectedRing + 1);
 
             if (_state != State.OnNode) return;
-            if (kb.aKey.wasPressedThisFrame) _maze.Turn(_selectedRing, -1);
-            if (kb.dKey.wasPressedThisFrame) _maze.Turn(_selectedRing, 1);
+            if (kb.aKey.wasPressedThisFrame) TurnSelected(-1);
+            if (kb.dKey.wasPressedThisFrame) TurnSelected(1);
             if (kb.spaceKey.wasPressedThisFrame && !_maze.IsTurning) Launch();
         }
 
         /// <summary>
-        /// 층을 고른다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
+        /// 층을 고르고, 고른 층이 바뀌었을 때만 층 고르는 소리를 낸다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
         /// ring을 사용하며, _selectedRing과 미로의 고른 층을 바꾼다.
         /// </summary>
         private void SelectRing(int ring)
         {
+            int before = _selectedRing;
             _selectedRing = Mathf.Clamp(ring, 0, _maze.Layout.RingCount - 1);
             _maze.SelectedRing = _selectedRing;
+            // 끝 층에서 더 넘어가 고른 층이 그대로면 소리를 내지 않는다.
+            if (_selectedRing != before) GameSound.Play(SoundCue.RingSelect);
         }
 
         /// <summary>
-        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다.
+        /// 고른 층을 한 칸 돌리고 층 돌리는 소리를 낸다. 양수가 시계 방향이다.
+        /// delta와 _selectedRing을 사용하며, 미로의 층 회전을 바꾼다.
+        /// </summary>
+        private void TurnSelected(int delta)
+        {
+            _maze.Turn(_selectedRing, delta);
+            GameSound.Play(SoundCue.RingLayerTurn);
+        }
+
+        /// <summary>
+        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다. 발사 소리를 내고, 노드가 사라지면 사라짐 소리 신호도 보낸다(그 신호에 연결된 소리가 있을 때만 난다).
         /// _node, 미로 회전, 사라진 노드를 사용하며, _flight, _path, _progress, _flyDirection, _wallReach, _state, 미로의 사라진 노드를 바꾼다.
         /// </summary>
         private void Launch()
         {
             _flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
             // 한 번 떠나면 사라지는 노드는 다른 노드나 동공으로 날아가는 순간 사라진다.
-            if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes) _maze.ConsumeNode(_node);
+            GameSound.Play(SoundCue.SoulLaunch);
+            if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes)
+            {
+                _maze.ConsumeNode(_node);
+                GameSound.Play(SoundCue.NodeVanish);
+            }
             _path = _flight.Path;
             _flyDirection = _maze.Layout.Node(_node).Direction;
             _wallReach = EndsAtWall(_flight) ? 0.5f : 0f;
@@ -278,6 +354,8 @@ namespace EyeMaze
         /// <summary>
         /// 날아가는 중이면 경로를 따라 나아가고, 끝에 닿으면 결과에 따라 상태를 바꾼다.
         /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다.
+        /// 노드에 붙으면 붙는 소리를, 벽에 막혀 돌아오면 막히는 소리를, 동공에 닿은 첫 프레임에는 금이 가는 소리를 내고 동공을 경련하듯 떨게 한다.
+        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다. 마지막 스테이지 뒤 장면이 모두 끝나면 씬 흐름에 다음 씬으로 넘기라고 알린다.
         /// dt와 _flight를 사용하며, _progress, _path, _node, _state, _arrivedTime과 미로 스테이지, 스테이지 바뀜 장면을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -293,12 +371,15 @@ namespace EyeMaze
                     case RingFlightEnd.Node:
                         _node = _flight.Node;
                         _state = State.OnNode;
+                        GameSound.Play(SoundCue.SoulLand);
                         break;
                     case RingFlightEnd.Pupil:
                         _state = State.Arrived;
                         _arrivedTime = 0f;
                         break;
                     default:
+                        // 벽에 부딪힌 때만 막힘 소리를 내고, 돌고 돌아 자기 노드에 닿은 때는 노드에 닿는 소리를 낸다.
+                        GameSound.Play(_wallReach > 0f ? SoundCue.SoulBlocked : SoundCue.SoulLand);
                         // 막히면 벽에서부터 지나온 길을 거꾸로 되짚어 원래 노드로 돌아온다.
                         _path = ReversePath(_flight.Path);
                         _progress = -_wallReach;
@@ -310,6 +391,14 @@ namespace EyeMaze
             else if (_state == State.Arrived)
             {
                 // 도착 연출을 잠시 보여 준 뒤 동공으로 빨려 든다.
+                // 비행으로 닿든 바로 도착 상태가 되든, 도착 연출의 첫 프레임에 금 소리를 내고 동공을 경련하듯 떨게 한다.
+                // 시간이 멈춰 dt가 0인 프레임에는 도착 연출을 진행하지 않아, 금 소리가 되풀이되지도 빠지지도 않는다.
+                if (dt <= 0f) return;
+                if (_arrivedTime <= 0f)
+                {
+                    GameSound.Play(SoundCue.PupilCrack);
+                    if (_seal != null) _seal.Twitch();
+                }
                 _arrivedTime += dt;
                 SetCrack(_arrivedTime);
                 if (_arrivedTime < _nextStageDelay) return;
@@ -330,6 +419,9 @@ namespace EyeMaze
                 _stageChange.Tick(dt);
                 AdvanceVoice(!_stageChange.IsPlaying && !SealBreaking);
                 AdvanceSet();
+                // 마지막 스테이지 뒤 목소리와 조합, 대화가 모두 끝나면 다음 씬으로 넘어간다.
+                bool done = _voiceStage < 0 && _setStep < 0 && !_stageChange.IsPlaying && !SealBreaking;
+                if (done && _sceneFlow != null) _sceneFlow.Finish();
             }
             else if (_state == State.Changing)
             {
@@ -446,7 +538,8 @@ namespace EyeMaze
                 if (talk || _state != State.Cleared) _fusion.Release();
                 if (talk)
                 {
-                    _talk.Play(scene, _fusion.InputsOf(_setStep), _fusion.TalkThoughtsOf(_setStep));
+                    int step = _setStep;
+                    _talk.Play(scene, _fusion.InputsOf(step), talkScene => _fusion.SceneThoughtsOf(step, talkScene), step);
                     _talking = _talk.IsPlaying;
                     if (_talking) return;
                 }
@@ -480,7 +573,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지운다.
+        /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지우고 워프 소리를 낸다.
         /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 _trail을 비운다.
         /// </summary>
         private void ClearTrailIfWarpAhead()
@@ -489,6 +582,8 @@ namespace EyeMaze
             {
                 if (!_path[k].Warped) continue;
                 _trail.Clear();
+                // 이 프레임에 상태가 바뀌어 공 그리기에서 건너뜀을 못 보므로 여기서 워프 소리를 낸다.
+                GameSound.Play(SoundCue.SoulWarp);
                 return;
             }
         }
@@ -566,7 +661,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 보이게 옅어지며 그 노드의 서 있음 표시가 켜지고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
-        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, 노드의 서 있음 표시, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
+        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, 노드의 서 있음 표시, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지우고 워프 소리를 낸다. 비행 미리보기도 다시 그린다.
         /// </summary>
         private void PlaceOrb()
         {
@@ -641,6 +736,8 @@ namespace EyeMaze
             _trail.emitting = (_state == State.Flying || _state == State.Returning) && !warpedNow;
             // 건너뛴 프레임에는 공을 옮긴 뒤 궤적을 지워, 두 구멍 사이에 선이 이어지지 않게 한다.
             if (warpedNow) _trail.Clear();
+            // 공이 짝 구멍으로 건너뛰는 프레임에 워프 소리를 낸다.
+            if (warpedNow) GameSound.Play(SoundCue.SoulWarp);
             PlacePreview();
         }
 

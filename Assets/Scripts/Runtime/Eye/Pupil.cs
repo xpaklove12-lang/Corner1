@@ -32,6 +32,14 @@ namespace EyeMaze
         [Tooltip("동공이 떨리는 빠르기")]
         [SerializeField] private float _trembleSpeed = 28f;
 
+        [Header("경련")]
+        [Tooltip("Twitch를 부르면 동공이 경련하듯 떨리는 거리. 떨림 거리와 같은 단위이고, 끝으로 갈수록 줄어 원래 자리로 돌아온다")]
+        [SerializeField, Min(0f)] private float _twitchDistance = 0.035f;
+        [Tooltip("경련이 이어지는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _twitchSeconds = 0.3f;
+        [Tooltip("경련의 빠르기. 클수록 잘게 떤다")]
+        [SerializeField] private float _twitchSpeed = 36f;
+
         [Header("그림")]
         [SerializeField, FormerlySerializedAs("color")] private Color _color = new Color(0.03f, 0.03f, 0.04f, 1f);
         [SerializeField, FormerlySerializedAs("line")] private LineRenderer _line;
@@ -47,6 +55,8 @@ namespace EyeMaze
         [NonSerialized] private float _emotionTrembleDistance;
         [NonSerialized] private float _emotionTrembleSpeed = 28f;
         [NonSerialized] private Vector2 _emotionShift;
+        // 경련이 끝나기까지 남은 시간. 0이면 경련하지 않는다.
+        [NonSerialized] private float _twitchLeft;
 
         /// <summary>동공 떨림 세기 (0~1). 0이면 원래 자리로 돌아온다.</summary>
         public float Tremble { get => _tremble; set => _tremble = Mathf.Clamp01(value); }
@@ -102,8 +112,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 떨림 세기에 맞춰 동공을 원래 자리 주변으로 흔든다. 떨림이 끝나면 원래 자리로 되돌린다.
-        /// 휴식 신호 떨림과 감정 떨림 중 거리가 큰 쪽으로 흔들고, 감정의 시선 피함만큼 비켜 둔다.
-        /// _tremble, _trembleDistance, _trembleSpeed, 감정 표현 값을 사용하며, Transform 위치와 _restPosition을 바꾼다.
+        /// 휴식 신호 떨림과 감정 떨림 중 거리가 큰 쪽으로 흔들고, 감정의 시선 피함만큼 비켜 둔다. 경련이 남아 있으면 끝으로 갈수록 줄어드는 잔떨림을 더한다.
+        /// _tremble, _trembleDistance, _trembleSpeed, 감정 표현 값, 경련 설정을 사용하며, Transform 위치, _restPosition, _twitchLeft를 바꾼다.
         /// </summary>
         private void ApplyTremble()
         {
@@ -112,7 +122,16 @@ namespace EyeMaze
             bool emotionWins = _emotionTrembleDistance > tearDistance;
             float distance = emotionWins ? _emotionTrembleDistance : tearDistance;
             float speed = emotionWins ? _emotionTrembleSpeed : _trembleSpeed;
-            if (distance <= 0f && _emotionShift == Vector2.zero)
+            // 경련이 남아 있으면 남은 시간에 따라 줄어드는 잔떨림을 따로 더한다.
+            Vector3 twitch = Vector3.zero;
+            if (_twitchLeft > 0f)
+            {
+                _twitchLeft = Mathf.Max(0f, _twitchLeft - Time.deltaTime);
+                float fade = _twitchLeft / _twitchSeconds;
+                float u = Time.time * _twitchSpeed;
+                twitch = new Vector3(Mathf.PerlinNoise(u, 7.3f) - 0.5f, Mathf.PerlinNoise(7.3f, u) - 0.5f, 0f) * (2f * _twitchDistance * fade * fade);
+            }
+            if (distance <= 0f && _emotionShift == Vector2.zero && twitch == Vector3.zero)
             {
                 if (_trembling) transform.localPosition = _restPosition;
                 _trembling = false;
@@ -126,7 +145,16 @@ namespace EyeMaze
             // 떨림 거리와 빠르기를 큰 쪽 값으로 바꾸고 시선 피함을 더함
             float t = Time.time * speed;
             var offset = new Vector3(Mathf.PerlinNoise(t, 0f) - 0.5f, Mathf.PerlinNoise(0f, t) - 0.5f, 0f) * (2f * distance);
-            transform.localPosition = _restPosition + offset + (Vector3)_emotionShift;
+            transform.localPosition = _restPosition + offset + (Vector3)_emotionShift + twitch;
+        }
+
+        /// <summary>
+        /// 동공을 한 번 경련하듯 짧게 떨게 한다. 떨림은 _twitchSeconds 동안 점점 줄어 원래 자리로 돌아온다.
+        /// 입력값은 없으며, _twitchLeft를 경련 시간으로 채운다.
+        /// </summary>
+        public void Twitch()
+        {
+            _twitchLeft = _twitchSeconds;
         }
     }
 }

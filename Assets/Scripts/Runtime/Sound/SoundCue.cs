@@ -86,5 +86,34 @@ namespace EyeMaze
         // 경련 뒤 맵 바뀌는 소리 추가. 설정 애셋에 저장된 번호가 밀리지 않게 맨 뒤에 둔다.
         /// <summary>문을 연 뒤 경련이 끝나 다시 뜨는 눈의 동공에서 파문이 퍼지며 미로 벽이 바뀐다</summary>
         MazeRipple,
+        // 링 미로 소리. 설정 애셋에 번호로 저장되므로 맨 뒤에 둔다.
+        /// <summary>링 미로: 고른 층이 한 칸 돈다</summary>
+        RingLayerTurn,
+        /// <summary>링 미로: 영혼이 노드를 떠나 날아간다</summary>
+        SoulLaunch,
+        /// <summary>링 미로: 날아가던 영혼이 노드에 붙는다</summary>
+        SoulLand,
+        /// <summary>링 미로: 날아가던 영혼이 벽에 막힌다</summary>
+        SoulBlocked,
+        /// <summary>링 미로: 날아가던 영혼이 워프홀로 짝 구멍에 건너뛴다</summary>
+        SoulWarp,
+        /// <summary>링 미로: 한 번 떠나면 사라지는 노드가 사라지기 시작한다</summary>
+        NodeVanish,
+        /// <summary>링 미로: 영혼이 동공에 닿아 껍질에 금이 퍼지기 시작한다</summary>
+        PupilCrack,
+        /// <summary>링 미로: 동공 껍질이 깨져 조각이 흩어진다</summary>
+        PupilBreak,
+        /// <summary>링 미로: 흩어진 껍질 조각이 돌아와 맞물리며 동공이 다시 봉인되기 시작한다. 한 소리가 코어가 다 맺힐 때까지 이어진다</summary>
+        PupilReseal,
+        /// <summary>링 미로: 동공을 감싸는 빨간 경계가 나타나 두 번 뛰고, 새 미로가 생기는 동안 흐르는 소리가 깔린다</summary>
+        PupilBeat,
+        /// <summary>링 미로: 새 미로의 층 하나가 맺히기 시작한다</summary>
+        LayerForm,
+        /// <summary>링 미로: 영혼이 시작 노드에서 나타나기 시작한다</summary>
+        SoulAppear,
+        /// <summary>조합: 조각들이 소용돌이치며 가운데로 모여들어 합쳐지는 순간까지 커진다</summary>
+        OrbSpiral,
+        /// <summary>링 미로: W·S로 돌릴 층을 바꿔 고른다</summary>
+        RingSelect,
     }
 }

@@ -220,7 +220,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 책상 화면을 쓰는 씬에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 같은 대화 칸에 보이고, 엔딩이 끝난 뒤 필드 글 상자를 띄우지 않는다.
 
 - 엔딩 뒤 이어지는 상담이 있는 엔딩은 엔딩 뒤 대사 없이 다음 상담으로 넘어간다.
-- 책상 화면이 아닌 씬은 지금처럼 필드 글 상자로 엔딩 뒤 대사를 띄운다.
+- 상담이 끝난 손님은 책상 화면에서 더는 고를 수 없다. 키를 연타하거나 손님을 눌러도 다시 말을 걸지 않는다.
 ### 다음 씬으로 이어지는 거짓말 (DLG-38)
 
 다음 장면 칸이 "다음 씬"인 선택지는 반응 마지막 줄에서 거짓말 연출을 보이고, 눈을 들여다보면 정해 둔 씬의 미로에서 바로 이어진다.
@@ -274,7 +274,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - `DLG-33` `none` 장면에는 빠져나갈 선택지가 없으므로, 그 장면의 선택지마다 `goto`나 `ending`을 둔다. 그런 선택지는 고른 뒤에도 목록에서 빠지지 않는다(DLG-05).
 - `DLG-35` 시작 방식 칸의 기본값은 바로 들여다보기다. 새 칸이라 씬에 값이 없던 손님도 기본값을 따른다.
-- `DLG-37` 엔딩 뒤 대사가 빈 엔딩은 책상 화면에서 엔딩 대사로 끝난다. 손님 설정에 남은 기본 문구는 나오지 않는다. 다시 말을 걸 때의 문구는 그대로 엔딩 뒤 대사다.
+- `DLG-37` 엔딩 뒤 대사가 빈 엔딩은 책상 화면에서 엔딩 대사로 끝난다. 손님에게 따로 두던 상담 뒤 대사 칸은 없앴다. 상담이 끝난 손님이 아직 자리에 있는 동안 넘김 키를 연타하면 그 대사가 다시 말 걸기로 뜨던 문제가 있었다.
 
 ### 하지 않는 것
 
@@ -321,7 +321,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-34 | `AbyssEnding.BuildEndingLines` |
 | DLG-35 | `ClientCase.StartInGaze`, `EncounterGuide.ShowEncounterGuide` |
 | DLG-36 | `DialogueUI`, `EncounterState.SituationInDialogue` |
-| DLG-37 | `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow` |
+| DLG-37 | `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow`, `DeskView.CanPick` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
 | DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |

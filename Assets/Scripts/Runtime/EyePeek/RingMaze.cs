@@ -41,8 +41,10 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _outerRadius = 3f;
         [Tooltip("가장 안쪽 층의 안쪽 반지름. 이 안이 동공이다")]
         [SerializeField, Min(0.05f)] private float _innerRadius = 0.9f;
-        [Tooltip("층 한 칸이 돌아가는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _turnSeconds = 0.15f;
+        [Tooltip("층 한 칸이 빠르게 출발해 천천히 멈추기까지 걸리는 시간(초). 돌고 있는 중에 다시 누르면 그 자리에서 이 시간만큼 다시 미끄러진다")]
+        [SerializeField, Min(0.01f)] private float _turnGlideSeconds = 0.28f;
+        [Tooltip("층이 멈출 때의 감속 정도. 1이면 같은 빠르기로 움직이다 멈추고, 클수록 처음에 빠르고 끝에서 더 천천히 멈춘다")]
+        [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [Tooltip("켜면 층 수에 맞춰 노드와 플레이어 크기를 줄이거나 키운다. 층 폭이 기준 층 수일 때와 같은 비율로 바뀐다")]
         [SerializeField] private bool _scaleWithRings;
         [Tooltip("노드와 플레이어가 Inspector에 적은 크기 그대로 보이는 층 수")]
@@ -130,6 +132,10 @@ namespace EyeMaze
         // 층마다 실제 회전(칸)과 화면에 보이는 회전
         private int[] _turns = new int[0];
         private float[] _shownTurns = new float[0];
+        // 층마다 지금 미끄러지는 출발 회전, 목표 회전(칸), 출발한 뒤 지난 시간
+        private float[] _glideFrom = new float[0];
+        private int[] _glideGoal = new int[0];
+        private float[] _glideTime = new float[0];
         private int _selectedRing = -1;
         private int _stage;
         // 새 미로가 나타나는 동안 원래 크기와 색을 기억해 둔 조각들. 다 나타나면 비운다.
@@ -404,6 +410,7 @@ namespace EyeMaze
             {
                 _turns[r] = Layout.Ring(r).StartTurn;
                 _shownTurns[r] = _turns[r];
+                _glideGoal[r] = _turns[r];
                 ApplyRotation(r);
             }
             IsTurning = false;
@@ -493,6 +500,9 @@ namespace EyeMaze
             _warpRings.Clear();
             _turns = new int[ringCount];
             _shownTurns = new float[ringCount];
+            _glideFrom = new float[ringCount];
+            _glideGoal = new int[ringCount];
+            _glideTime = new float[ringCount];
 
             _selectedBand = PlacePrefab(_bandPrefab, _drawing.transform);
             _selectedBand.name = "고른 층 띠";
@@ -899,16 +909,32 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 회전을 실제 회전 쪽으로 한 칸에 _turnSeconds 걸리는 속도로 옮긴다.
-        /// _turns를 사용하며, _shownTurns와 층 그림의 회전을 바꾸고, 아직 도는 층이 있으면 true를 반환한다.
+        /// 보이는 회전을 실제 회전 쪽으로 _turnGlideSeconds 동안 빠르게 출발해 천천히 멈추는 곡선으로 옮긴다.
+        /// 목표가 바뀌면 지금 보이는 회전에서 다시 출발한다.
+        /// _turns, _turnGlideSeconds, _turnEasePower를 사용하며, _shownTurns, _glideFrom, _glideGoal, _glideTime과 층 그림의 회전을 바꾸고, 아직 도는 층이 있으면 true를 반환한다.
         /// </summary>
         private bool AnimateTurns()
         {
             bool turning = false;
-            float step = Time.deltaTime / _turnSeconds;
             for (int r = 0; r < _turns.Length; r++)
             {
-                _shownTurns[r] = Mathf.MoveTowards(_shownTurns[r], _turns[r], step);
+                if (_shownTurns[r] == _turns[r])
+                {
+                    _glideGoal[r] = _turns[r];
+                    ApplyRotation(r);
+                    continue;
+                }
+                if (_glideGoal[r] != _turns[r])
+                {
+                    _glideFrom[r] = _shownTurns[r];
+                    _glideGoal[r] = _turns[r];
+                    _glideTime[r] = 0f;
+                }
+                _glideTime[r] += Time.deltaTime;
+                float t = Mathf.Clamp01(_glideTime[r] / _turnGlideSeconds);
+                // 1 - (1 - t)^감속 꼴이라 처음이 가장 빠르고 칸에 가까울수록 느려진다.
+                float eased = 1f - Mathf.Pow(1f - t, _turnEasePower);
+                _shownTurns[r] = t >= 1f ? _turns[r] : Mathf.LerpUnclamped(_glideFrom[r], _glideGoal[r], eased);
                 if (_shownTurns[r] != _turns[r]) turning = true;
                 ApplyRotation(r);
             }
