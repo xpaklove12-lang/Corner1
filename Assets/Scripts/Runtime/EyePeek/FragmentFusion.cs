@@ -264,6 +264,29 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 조합 차례의 재료 중 가장 늦게 얻는 조각의 스테이지를 찾는다. 그 스테이지를 풀면 이 차례를 합친다.
+        /// step 번호, 재료, 마음의 목소리의 스테이지 순서를 사용하며, 스테이지 번호를 반환한다. 없는 차례면 -1이다.
+        /// </summary>
+        public int LastStageOf(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return -1;
+            int last = -1;
+            foreach (string input in _steps[step].Inputs) last = Mathf.Max(last, _voice.StageOf(input));
+            return last;
+        }
+
+        /// <summary>
+        /// 장면 없이 조합 차례를 이미 합친 것으로 친다. 재료 조각의 파편 칸을 비우고 결론을 얻은 결론에 더한다. 다시 하기로 세트 뒤부터 이어 할 때 쓴다.
+        /// step 번호와 재료, 결론을 사용하며, 파편 칸과 _made를 바꾼다.
+        /// </summary>
+        public void MarkMade(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return;
+            foreach (string input in _steps[step].Inputs) _voice.SetSlotFilled(input, false);
+            if (!_made.Contains(_steps[step].Result)) _made.Add(_steps[step].Result);
+        }
+
+        /// <summary>
         /// 조합 차례의 재료 조각 플래그들을 돌려준다.
         /// step 번호를 사용하며, 재료 목록을 반환한다.
         /// </summary>

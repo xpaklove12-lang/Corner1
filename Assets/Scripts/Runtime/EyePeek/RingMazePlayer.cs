@@ -154,6 +154,8 @@ namespace EyeMaze
         void Start()
         {
             CreateOrb();
+            // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
+            if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
             Restart();
             if (_introOnStart) BeginIntro();
             else if (_seal != null) _seal.Show();
@@ -164,6 +166,28 @@ namespace EyeMaze
             ReadInput();
             Advance(Time.deltaTime);
             PlaceOrb();
+        }
+
+        /// <summary>
+        /// 다시 하기로 이 씬을 부른 경우, 조합 차례 step까지 모으고 합친 상태로 두고 그 세트 뒤 대화부터 시작한다. 다음 스테이지 미로는 대화가 끝난 뒤에 나타난다.
+        /// 마음의 목소리, 조합, 대화가 없거나, step 뒤에 대화나 다음 스테이지가 없으면 아무것도 하지 않는다.
+        /// step(이어 할 조합 차례, -1이면 처음부터)과 그 차례의 마지막 스테이지를 사용하며, 파편 칸, 얻은 결론, 미로 스테이지, 플레이어, 시작 장면, _setStep, _talking을 바꾸고 이었으면 true를 반환한다.
+        /// </summary>
+        private bool ResumeAfterSet(int step)
+        {
+            if (step < 0 || _voice == null || _fusion == null || _talk == null) return false;
+            int last = _fusion.LastStageOf(step);
+            if (last < 0 || last + 1 >= _maze.StageCount || _fusion.TalkSceneOf(step).Length == 0) return false;
+            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int done = 0; done <= step; done++) _fusion.MarkMade(done);
+            _maze.LoadStage(last + 1);
+            Restart();
+            BeginIntro();
+            // 대화는 다음 Advance에서 조합이 끝난 뒤처럼 시작하고, 끝나면 새 미로의 멈춤을 푼다.
+            _stageChange.HoldBeforeAppear = true;
+            _setStep = step;
+            _talking = false;
+            return true;
         }
 
         /// <summary>
@@ -428,7 +452,7 @@ namespace EyeMaze
                 if (talk || _state != State.Cleared) _fusion.Release();
                 if (talk)
                 {
-                    _talk.Play(scene, _fusion.InputsOf(_setStep), _fusion.TalkThoughtsOf(_setStep));
+                    _talk.Play(scene, _fusion.InputsOf(_setStep), _fusion.TalkThoughtsOf(_setStep), _setStep);
                     _talking = _talk.IsPlaying;
                     if (_talking) return;
                 }
