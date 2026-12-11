@@ -83,6 +83,12 @@ namespace EyeMaze
         [Tooltip("미로 선의 Sorting Order. 눈 그림 위, 플레이어 빛 아래에 둔다")]
         [SerializeField] private int _sortingOrder = 6;
 
+        [Header("미로 바탕")]
+        [Tooltip("미로 영역에 까는 원판 색. 홍채 결을 가려 선이 잘 보이게 한다. 알파가 0이면 깔지 않는다")]
+        [SerializeField] private Color _backdropColor = new Color(0f, 0f, 0f, 0.55f);
+        [Tooltip("미로가 처음 나타나기 시작한 뒤 원판이 다 깔리는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _backdropFadeSeconds = 0.8f;
+
         // 지금 스테이지의 그림을 모두 담는 오브젝트
         private GameObject _drawing;
         // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 선
@@ -104,6 +110,11 @@ namespace EyeMaze
         private Color[] _nodeColors = new Color[0];
         private int _gone;
         private float[] _vanishT = new float[0];
+        // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
+        private LineRenderer _backdrop;
+        // 원판을 깔기 시작했는지와 깔린 정도(0~1)
+        private bool _backdropShown;
+        private float _backdropT;
 
         public RingMazeLayout Layout => _stages[_stage].Layout;
         public Material LineMaterial => _lineMaterial;
@@ -149,6 +160,7 @@ namespace EyeMaze
         {
             IsTurning = AnimateTurns();
             AnimateVanish();
+            AnimateBackdrop();
         }
 
         void OnDrawGizmosSelected()
@@ -235,6 +247,7 @@ namespace EyeMaze
         public void SetAppear(int step, float a, float width)
         {
             if (_drawing == null) return;
+            if (a > 0f) _backdropShown = true;
             if (_appearLines.Count == 0) CaptureAppearLines();
             foreach (AppearLine entry in _appearLines)
             {
@@ -596,6 +609,29 @@ namespace EyeMaze
             float along = Mathf.Repeat(t, 1f) * points.Length;
             int edge = Mathf.Min(Mathf.FloorToInt(along), points.Length - 1);
             return Vector3.Lerp(points[edge], points[(edge + 1) % points.Length], along - edge);
+        }
+
+        /// <summary>
+        /// 미로 영역에 까는 원판을 한 프레임 진행한다. 처음 그릴 때 원판을 만들고, 미로가 나타나기 시작하면 _backdropFadeSeconds 동안 _backdropColor까지 짙어진다.
+        /// 나타나는 장면 없이 미로가 바로 보이면(나타남 기억이 비어 있으면) 그때부터 깐다.
+        /// _backdropColor, _backdropFadeSeconds, _outerRadius, _appearLines를 사용하며, _backdrop, _backdropShown, _backdropT를 바꾼다.
+        /// </summary>
+        private void AnimateBackdrop()
+        {
+            if (_backdropColor.a <= 0f) return;
+            if (_backdrop == null)
+            {
+                // 반지름의 절반 자리에 반지름만큼 굵은 원을 그려 가운데까지 채운다.
+                _backdrop = CreateLine("미로 바탕", transform, _outerRadius);
+                _backdrop.sortingOrder = _sortingOrder - 2;
+                _backdrop.numCapVertices = 0;
+                Shapes.SetCircle(_backdrop, _outerRadius * 0.5f, 96);
+            }
+            if (_appearLines.Count == 0) _backdropShown = true;
+            if (_backdropShown) _backdropT = Mathf.MoveTowards(_backdropT, 1f, Time.deltaTime / _backdropFadeSeconds);
+            Color color = _backdropColor;
+            color.a *= Mathf.SmoothStep(0f, 1f, _backdropT);
+            Shapes.SetColor(_backdrop, color);
         }
 
         /// <summary>

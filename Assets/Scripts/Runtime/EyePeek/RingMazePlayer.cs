@@ -96,6 +96,10 @@ namespace EyeMaze
         [SerializeField] private Color _previewBlockedColor = new Color(1f, 0.45f, 0.45f, 0.5f);
         [Tooltip("층이 다 돈 뒤 미리보기 선이 나타나는 데 걸리는 시간(초). 층이 도는 동안에는 선을 숨긴다")]
         [SerializeField, Min(0.01f)] private float _previewFadeSeconds = 0.12f;
+        [Tooltip("미리보기 선 밑에 까는 테두리 선이 양쪽으로 더 나오는 두께. 0이면 테두리를 그리지 않는다")]
+        [SerializeField, Min(0f)] private float _previewOutlineWidth = 0.025f;
+        [Tooltip("미리보기 선 밑에 까는 테두리 선 색. 밝은 띠 위에서도 선이 구분되게 한다")]
+        [SerializeField] private Color _previewOutlineColor = new Color(0f, 0f, 0f, 0.8f);
 
         [Header("궤적")]
         [Tooltip("날아간 자리에 남은 궤적이 사라지는 데 걸리는 시간(초)")]
@@ -125,6 +129,8 @@ namespace EyeMaze
         private TrailRenderer _trail;
         // 비행 미리보기 선들. 워프홀에서 선이 끊기므로 구간마다 하나씩 쓴다.
         private List<LineRenderer> _previewLines = new List<LineRenderer>();
+        // 미리보기 선마다 그 밑에 까는 테두리 선. 번호가 _previewLines와 같다.
+        private List<LineRenderer> _previewOutlines = new List<LineRenderer>();
         private List<Vector3> _previewPoints = new List<Vector3>();
         // 미리보기 선의 보이는 정도. 층이 도는 동안 0이 되고, 다 돌면 1까지 차오른다.
         private float _previewAlpha;
@@ -724,40 +730,66 @@ namespace EyeMaze
                 }
                 DrawPreview(used++, color);
             }
-            for (int k = used; k < _previewLines.Count; k++) _previewLines[k].enabled = false;
+            for (int k = used; k < _previewLines.Count; k++)
+            {
+                _previewLines[k].enabled = false;
+                _previewOutlines[k].enabled = false;
+            }
         }
 
         /// <summary>
-        /// 모아 둔 미리보기 점들로 선 하나를 그리고 점 목록을 비운다. 점이 둘보다 적으면 그 선은 숨긴다.
-        /// 선 번호 index, color, _previewPoints를 사용하며, 그 번호의 미리보기 선을 바꾼다.
+        /// 모아 둔 미리보기 점들로 선 하나와 그 밑의 테두리 선을 그리고 점 목록을 비운다. 점이 둘보다 적으면 그 선은 숨긴다.
+        /// 선 번호 index, color, _previewPoints, 테두리 두께와 색, _previewAlpha를 사용하며, 그 번호의 미리보기 선과 테두리 선을 바꾼다.
         /// </summary>
         private void DrawPreview(int index, Color color)
         {
             LineRenderer line = PreviewLine(index);
-            line.enabled = _previewPoints.Count >= 2;
+            LineRenderer outline = _previewOutlines[index];
+            Vector3[] points = _previewPoints.ToArray();
+            line.enabled = points.Length >= 2;
             line.widthMultiplier = _previewWidth * _maze.SizeScale;
-            Shapes.SetPoints(line, _previewPoints.ToArray(), false);
+            Shapes.SetPoints(line, points, false);
             Shapes.SetColor(line, color);
+
+            outline.enabled = line.enabled && _previewOutlineWidth > 0f;
+            if (outline.enabled)
+            {
+                outline.widthMultiplier = (_previewWidth + _previewOutlineWidth * 2f) * _maze.SizeScale;
+                Shapes.SetPoints(outline, points, false);
+                Color outlineColor = _previewOutlineColor;
+                outlineColor.a *= _previewAlpha;
+                Shapes.SetColor(outline, outlineColor);
+            }
             _previewPoints.Clear();
         }
 
         /// <summary>
-        /// 번호에 맞는 미리보기 선을 찾고, 없으면 이 오브젝트 아래에 만든다.
-        /// 선 번호 index와 그리기 설정을 사용하며, 그 LineRenderer를 반환한다.
+        /// 번호에 맞는 미리보기 선을 찾고, 없으면 이 오브젝트 아래에 그 선과 밑에 깔 테두리 선을 함께 만든다.
+        /// 선 번호 index와 그리기 설정을 사용하며, 그 미리보기 LineRenderer를 반환하고 _previewLines, _previewOutlines를 채운다.
         /// </summary>
         private LineRenderer PreviewLine(int index)
         {
             while (_previewLines.Count <= index)
             {
-                GameObject go = new GameObject($"비행 미리보기 {_previewLines.Count}");
-                go.transform.SetParent(transform, false);
-                LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
-                line.useWorldSpace = true;
                 // 궤적과 같은 층에 두어 영혼 아래에 그린다. 노드에 붙어 있을 때는 궤적이 없다.
-                line.sortingOrder = _sortingOrder - 1;
-                _previewLines.Add(line);
+                _previewOutlines.Add(MakePreviewLine($"비행 미리보기 테두리 {_previewLines.Count}", _sortingOrder - 2));
+                _previewLines.Add(MakePreviewLine($"비행 미리보기 {_previewLines.Count}", _sortingOrder - 1));
             }
             return _previewLines[index];
+        }
+
+        /// <summary>
+        /// 이 오브젝트 아래에 월드 좌표로 그리는 미리보기용 선 하나를 만든다.
+        /// 이름 lineName, 정렬 순서 sortingOrder, _lineMaterial을 사용하며, 만든 LineRenderer를 반환한다.
+        /// </summary>
+        private LineRenderer MakePreviewLine(string lineName, int sortingOrder)
+        {
+            GameObject go = new GameObject(lineName);
+            go.transform.SetParent(transform, false);
+            LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
+            line.useWorldSpace = true;
+            line.sortingOrder = sortingOrder;
+            return line;
         }
     }
 }
