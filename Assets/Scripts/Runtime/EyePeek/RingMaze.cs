@@ -65,10 +65,10 @@ namespace EyeMaze
         [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
         [Tooltip("노드 속을 채우는 진하기 (노드 색 알파에 대한 비율). 0이면 테두리만 그린다")]
         [SerializeField, Range(0f, 1f)] private float _nodeFillAlpha = 0.22f;
-        [Tooltip("테두리 밖으로 날아갈 쪽을 가리키는 뾰족한 표시의 길이 (노드 크기에 대한 비율)")]
-        [SerializeField, Range(0.1f, 1f)] private float _pointerLengthRatio = 0.55f;
-        [Tooltip("뾰족한 표시의 밑변 폭 (노드 크기에 대한 비율)")]
-        [SerializeField, Range(0.1f, 1.5f)] private float _pointerWidthRatio = 0.85f;
+        [Tooltip("노드 안에서 날아갈 쪽을 가리키는 세모의 길이 (노드 크기에 대한 비율)")]
+        [SerializeField, Range(0.1f, 1.6f)] private float _pointerLengthRatio = 0.9f;
+        [Tooltip("방향 세모의 밑변 폭 (노드 크기에 대한 비율)")]
+        [SerializeField, Range(0.1f, 1.5f)] private float _pointerWidthRatio = 0.8f;
         [Tooltip("층과 함께 도는 노드(원) 색")]
         [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
         [Tooltip("화면에 고정된 노드(네모) 색")]
@@ -523,7 +523,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 하나를 종류에 맞는 모양으로 그린다. 회전 노드는 원, 고정 노드는 네모이며 속을 옅게 채우고, 테두리 밖의 뾰족한 표시가 날아갈 방향을 가리킨다. 한 번 떠나면 사라지는 노드는 테두리를 끊어 그린다.
+        /// 노드 하나를 종류에 맞는 모양으로 그린다. 회전 노드는 원, 고정 노드는 네모이며 속을 옅게 채우고, 노드 안의 세모가 날아갈 방향을 가리킨다. 한 번 떠나면 사라지는 노드는 테두리를 끊어 그린다.
         /// node 번호를 사용하며, 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 선을 만들고 _nodeLines, _vanishT를 채운다. 속 채움은 고른 층에서 굵어지지 않게 층과 함께 도는 선 목록에서 뺀다.
         /// </summary>
         private void BuildNode(int node)
@@ -623,7 +623,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 모양 하나를 그린다. 회전 노드는 원, 고정 노드는 네모 테두리이고, 속을 옅게 채우며, 테두리 밖으로 튀어나온 뾰족한 표시가 날아갈 방향을 가리킨다.
+        /// 노드 모양 하나를 그린다. 회전 노드는 원, 고정 노드는 네모 테두리이고, 속을 옅게 채우며, 노드 안의 세모가 날아갈 방향을 가리킨다.
         /// dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그린다. 토막은 선 끝을 둥글리지 않아 토막이 많아도 짧은 선으로 보인다.
         /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 둥근 노드인지 round, color, dashed를 사용하며, 테두리와 뾰족한 표시 선들을 반환하고 속 채움 선을 fill로 넘긴다. 만든 선마다 원래 색과 굵기를 기억한다.
         /// </summary>
@@ -708,9 +708,9 @@ namespace EyeMaze
                 made.Add(outline);
             }
 
-            // 뾰족한 표시는 테두리에 밑변을 걸치고 밖으로 튀어나온 세모다. 선분 하나를 끝으로 갈수록 폭이 0이 되게 그린다.
+            // 방향은 노드 안 가운데에 놓인 세모로 가리킨다. 선분 하나를 끝으로 갈수록 폭이 0이 되게 그린다.
             Vector3 dir = NodeDirection(direction, angle);
-            float edge = round ? nodeRadius : half / Mathf.Max(Mathf.Abs(dir.x), Mathf.Abs(dir.y));
+            float length = nodeRadius * _pointerLengthRatio;
             LineRenderer pointer = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
             pointer.numCapVertices = 0;
             pointer.numCornerVertices = 0;
@@ -718,7 +718,7 @@ namespace EyeMaze
             pointer.sortingOrder = _sortingOrder + 1;
             // 노드 선 굵기는 _nodeWidth 기준 배율로 바뀌므로, 밑변 폭은 _nodeWidth에 대한 비율로 굵기 곡선에 넣는다.
             pointer.widthCurve = AnimationCurve.Linear(0f, nodeRadius * _pointerWidthRatio / _nodeWidth, 1f, 0f);
-            Shapes.SetPoints(pointer, new[] { center + dir * (edge - _nodeWidth * 0.5f), center + dir * (edge + nodeRadius * _pointerLengthRatio) }, false);
+            Shapes.SetPoints(pointer, new[] { center - dir * length * 0.4f, center + dir * length * 0.6f }, false);
             Shapes.SetColor(pointer, color);
             RememberNodeLine(pointer, color);
             made.Add(pointer);
