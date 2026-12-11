@@ -34,6 +34,8 @@ namespace EyeMaze
         [SerializeField, Min(0.005f)] private float _runWidth = 0.06f;
         [Tooltip("테두리를 따라 도는 빛의 길이 (테두리 한 바퀴에 대한 비율)")]
         [SerializeField, Range(0.05f, 0.9f)] private float _runLength = 0.4f;
+        [Tooltip("테두리를 따라 함께 도는 빛 줄기 수. 둘레를 같은 간격으로 나눠 서로 반대편에서 돈다")]
+        [SerializeField, Range(1, 4)] private int _runCount = 2;
         [Tooltip("테두리를 따라 도는 빛이 한 바퀴 도는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.1f)] private float _runSeconds = 1.6f;
         [Tooltip("테두리를 따라 도는 빛의 Sorting Order. 노드 테두리 위에 둔다")]
@@ -49,7 +51,7 @@ namespace EyeMaze
         // 칸 모양 판의 테두리 점과 점마다의 누적 거리, 테두리를 따라 도는 빛. 칸 모양 판이 아니면 비어 있다.
         private List<Vector3> _runOutline;
         private float[] _runAlong;
-        private LineRenderer _run;
+        private readonly List<LineRenderer> _runs = new List<LineRenderer>();
         private readonly List<Vector3> _runPoints = new List<Vector3>();
         // 테두리 빛 색과 지금 칠해 둔 진하기. 진하기가 바뀔 때만 다시 칠한다.
         private readonly Gradient _runGradient = new Gradient();
@@ -131,7 +133,7 @@ namespace EyeMaze
                 _restBaseColor = _restMark.color;
                 _restCaptured = true;
             }
-            if (_run != null)
+            if (_runs.Count > 0)
             {
                 _restMark.enabled = false;
                 PlaceRun(steady);
@@ -159,7 +161,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 칸 모양 판이나 원의 테두리를 따라 도는 빛을 준비한다. 빛은 판 테두리 위에 그리는 선이고, 꼬리로 갈수록 가늘고 투명해진다.
-        /// 판 가운데 기준 닫힌 테두리 점 outline과 선 재질 material, 테두리 빛 설정을 사용하며, _runOutline, _runAlong, _run을 만든다.
+        /// 판 가운데 기준 닫힌 테두리 점 outline과 선 재질 material, 테두리 빛 설정을 사용하며, _runOutline, _runAlong과 _runCount개의 빛 줄기 _runs를 만든다.
         /// </summary>
         public void UseOutlineRun(List<Vector3> outline, Material material)
         {
@@ -167,34 +169,49 @@ namespace EyeMaze
             _runAlong = new float[outline.Count + 1];
             for (int i = 0; i < outline.Count; i++) _runAlong[i + 1] = _runAlong[i] + Vector3.Distance(outline[i], outline[(i + 1) % outline.Count]);
 
-            GameObject go = new GameObject("테두리 도는 빛");
-            go.transform.SetParent(_body, false);
-            if (!Application.isPlaying) go.hideFlags = HideFlags.DontSave;
-            _run = Shapes.Ensure(go, material, 4);
-            _run.sortingOrder = _runSortingOrder;
-            _run.widthMultiplier = _runWidth;
-            _run.widthCurve = AnimationCurve.Linear(0f, 0.4f, 1f, 1f);
-            _run.enabled = false;
+            for (int k = 0; k < _runCount; k++)
+            {
+                GameObject go = new GameObject($"테두리 도는 빛 {k}");
+                go.transform.SetParent(_body, false);
+                if (!Application.isPlaying) go.hideFlags = HideFlags.DontSave;
+                LineRenderer run = Shapes.Ensure(go, material, 4);
+                run.sortingOrder = _runSortingOrder;
+                run.widthMultiplier = _runWidth;
+                run.widthCurve = AnimationCurve.Linear(0f, 0.4f, 1f, 1f);
+                run.enabled = false;
+                _runs.Add(run);
+            }
             _runAlpha = -1f;
         }
 
         /// <summary>
-        /// 테두리를 따라 도는 빛을 지금 시간에 맞는 자리에 그린다. 머리는 _runSeconds마다 한 바퀴 돌고, 꼬리는 테두리 한 바퀴의 _runLength만큼 뒤에 있다.
-        /// 진하기 alpha(0~1), _runOutline, _runAlong, 테두리 빛 설정을 사용하며, _run의 점, 진하기, 보이는지를 바꾼다.
+        /// 테두리를 따라 도는 빛 줄기들을 지금 시간에 맞는 자리에 그린다. 머리는 _runSeconds마다 한 바퀴 돌고, 줄기들은 둘레를 같은 간격으로 나눠 반대편에서 함께 돈다. 꼬리는 테두리 한 바퀴의 _runLength만큼 뒤에 있다.
+        /// 진하기 alpha(0~1), _runOutline, _runAlong, 테두리 빛 설정을 사용하며, _runs의 점, 진하기, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceRun(float alpha)
         {
-            _run.enabled = alpha > 0.001f;
-            if (!_run.enabled) return;
+            bool shown = alpha > 0.001f;
+            foreach (LineRenderer run in _runs) run.enabled = shown;
+            if (!shown) return;
             if (alpha != _runAlpha) PaintRun(alpha);
             float total = _runAlong[_runAlong.Length - 1];
-            float head = Mathf.Repeat(Time.time / _runSeconds, 1f) * total;
-            float tail = head - _runLength * total;
+            float lead = Mathf.Repeat(Time.time / _runSeconds, 1f) * total;
+            for (int k = 0; k < _runs.Count; k++)
+            {
+                float head = lead + total * k / _runs.Count;
+                PlaceRunLine(_runs[k], head, head - _runLength * total, total);
+            }
+        }
 
-            // 꼬리에서 머리까지 테두리 점을 순서대로 모은다. 한 바퀴 시작점을 지나면 앞 바퀴 거리로 잇는다.
+        /// <summary>
+        /// 빛 줄기 하나를 꼬리에서 머리까지 테두리를 따라 잇는다. 한 바퀴 시작점을 지나면 앞 바퀴 거리로 잇는다.
+        /// 선 run, 머리 거리 head, 꼬리 거리 tail, 둘레 total, _runOutline, _runAlong을 사용하며, run의 점과 _runPoints를 바꾼다.
+        /// </summary>
+        private void PlaceRunLine(LineRenderer run, float head, float tail, float total)
+        {
             _runPoints.Clear();
             _runPoints.Add(RunPointAt(tail));
-            for (int lap = -1; lap <= 0; lap++)
+            for (int lap = -1; lap <= 1; lap++)
             {
                 for (int i = 1; i < _runAlong.Length; i++)
                 {
@@ -203,19 +220,19 @@ namespace EyeMaze
                 }
             }
             _runPoints.Add(RunPointAt(head));
-            Shapes.SetPoints(_run, _runPoints.ToArray(), false);
+            Shapes.SetPoints(run, _runPoints.ToArray(), false);
         }
 
         /// <summary>
-        /// 테두리를 따라 도는 빛을 진하기에 맞춰 칠한다. 꼬리는 투명하고 머리로 갈수록 _runColor가 된다.
-        /// alpha(0~1)와 _runColor를 사용하며, _run의 색과 _runAlpha를 바꾼다.
+        /// 테두리를 따라 도는 빛 줄기들을 진하기에 맞춰 칠한다. 꼬리는 투명하고 머리로 갈수록 _runColor가 된다.
+        /// alpha(0~1)와 _runColor를 사용하며, _runs의 색과 _runAlpha를 바꾼다.
         /// </summary>
         private void PaintRun(float alpha)
         {
             _runGradient.SetKeys(
                 new[] { new GradientColorKey(_runColor, 0f), new GradientColorKey(_runColor, 1f) },
                 new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(_runColor.a * alpha, 1f) });
-            _run.colorGradient = _runGradient;
+            foreach (LineRenderer run in _runs) run.colorGradient = _runGradient;
             _runAlpha = alpha;
         }
 
