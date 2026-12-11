@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 언어, 소리 크기, 전체화면, 해상도를 바꾸는 설정 창.
+    /// 언어, 전체·배경음·효과음 크기, 전체화면, 해상도를 바꾸는 설정 창.
     /// 열 때 지금 값으로 칸을 채우고, 칸을 바꾸면 바로 적용한다. "돌아가기"나 Esc로 닫는다.
     /// 다른 창이 쓰지 않은 Esc를 누르면 어느 화면에서든 열리고, 열린 동안 게임 시간을 멈춘다.
     /// </summary>
@@ -20,6 +20,8 @@ namespace EyeMaze
         [SerializeField] private GameObject _window;
         [SerializeField] private Dropdown _languageDropdown;
         [SerializeField] private Slider _volumeSlider;
+        [SerializeField] private Slider _musicSlider;
+        [SerializeField] private Slider _effectsSlider;
         [SerializeField] private Toggle _fullscreenToggle;
         [SerializeField] private Dropdown _resolutionDropdown;
         [SerializeField] private Button _backButton;
@@ -43,6 +45,8 @@ namespace EyeMaze
         {
             _languageDropdown.onValueChanged.AddListener(OnLanguageChanged);
             _volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+            _musicSlider.onValueChanged.AddListener(OnMusicChanged);
+            _effectsSlider.onValueChanged.AddListener(OnEffectsChanged);
             _fullscreenToggle.onValueChanged.AddListener(OnFullscreenChanged);
             _resolutionDropdown.onValueChanged.AddListener(OnResolutionChanged);
             _backButton.onClick.AddListener(Close);
@@ -90,6 +94,8 @@ namespace EyeMaze
             _filling = true;
             FillLanguages();
             _volumeSlider.value = PlayerOptions.MasterVolume;
+            _musicSlider.value = PlayerOptions.MusicVolume;
+            _effectsSlider.value = PlayerOptions.EffectsVolume;
             _fullscreenToggle.isOn = Screen.fullScreenMode != FullScreenMode.Windowed;
             FillResolutions();
             _filling = false;
@@ -171,6 +177,26 @@ namespace EyeMaze
         {
             if (_filling) return;
             PlayerOptions.SetMasterVolume(value);
+        }
+
+        /// <summary>
+        /// 막대 값으로 배경음 크기를 바꾼다.
+        /// value(0~1)를 사용하며, 배경음 음량과 저장값을 바꾼다.
+        /// </summary>
+        private void OnMusicChanged(float value)
+        {
+            if (_filling) return;
+            PlayerOptions.SetMusicVolume(value);
+        }
+
+        /// <summary>
+        /// 막대 값으로 효과음 크기를 바꾼다.
+        /// value(0~1)를 사용하며, 효과음 음량과 저장값을 바꾼다.
+        /// </summary>
+        private void OnEffectsChanged(float value)
+        {
+            if (_filling) return;
+            PlayerOptions.SetEffectsVolume(value);
         }
 
         /// <summary>

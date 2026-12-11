@@ -116,6 +116,24 @@ namespace EyeMaze
         public static void SetMasterVolume(float volume) => SoundPlayer.SetMasterVolume(volume);
 
         /// <summary>
+        /// 음악과 깔리는 소리의 음량을 바꾼다. 소리 설정 애셋이 없으면 아무것도 하지 않는다.
+        /// volume(0~1)과 설정의 배경음 VCA 경로를 사용하며, 그 VCA 음량을 바꾼다.
+        /// </summary>
+        public static void SetMusicVolume(float volume)
+        {
+            if (Settings != null) SoundPlayer.SetVcaVolume(Settings.MusicVcas, volume);
+        }
+
+        /// <summary>
+        /// 순간 소리와 화면 조작 소리의 음량을 바꾼다. 소리 설정 애셋이 없으면 아무것도 하지 않는다.
+        /// volume(0~1)과 설정의 효과음 VCA 경로를 사용하며, 그 VCA 음량을 바꾼다.
+        /// </summary>
+        public static void SetEffectsVolume(float volume)
+        {
+            if (Settings != null) SoundPlayer.SetVcaVolume(Settings.EffectVcas, volume);
+        }
+
+        /// <summary>
         /// 재생 중인 그 신호의 소리를 모두 설정의 끊기 시간 동안 줄여 멈춘다.
         /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
         /// </summary>

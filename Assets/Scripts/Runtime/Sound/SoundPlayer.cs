@@ -105,6 +105,16 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// FMOD VCA들의 음량을 바꾼다. 찾지 못한 VCA는 건너뛴다.
+        /// paths(VCA 경로)와 volume(0~1)을 사용하며, 그 VCA 음량을 바꾼다.
+        /// </summary>
+        public static void SetVcaVolume(IReadOnlyList<string> paths, float volume)
+        {
+            foreach (string path in paths)
+                if (RuntimeManager.StudioSystem.getVCA(path, out VCA vca) == FMOD.RESULT.OK) vca.setVolume(volume);
+        }
+
+        /// <summary>
         /// 씬이 바뀌어도 남는 재생 오브젝트를 만들고 scene의 시작 소리를 깐다.
         /// settings와 scene을 사용하며, 만든 재생 오브젝트를 반환한다.
         /// </summary>
