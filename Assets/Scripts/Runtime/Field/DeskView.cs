@@ -159,6 +159,8 @@ namespace EyeMaze
         /// <summary>거짓말 순간 연출이 얼굴로 얼마나 다가갔는지 (0~1)</summary>
         public float LiePush => Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_lieT / Mathf.Max(0.01f, _slowPushSeconds)));
         public float SlowPushSize => _slowPushSize;
+        /// <summary>손님이 방을 나가는 중이거나, 다 나갔는데 아직 혼자 남은 시간이 시작되지 않았는지</summary>
+        public bool GuestLeaving => _guestLeaving || _leftPending;
 
         private bool GuestSeated => _guestT >= 1f;
 

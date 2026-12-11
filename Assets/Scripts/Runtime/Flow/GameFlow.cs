@@ -151,8 +151,9 @@ namespace EyeMaze
         /// <summary>모니터 상담 호출로 다른 씬에 넘어갈 수 있는지. 필드 상태이고 기록이 끝나 떠나는 중이 아닐 때다</summary>
         public bool CanLeaveByCall => _state == State.Field && !_recordEnded && !_leavingAfterEnding;
 
-        /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백 중에는 false</summary>
+        /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백, 손님이 나가는 중에는 false</summary>
         public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
+                                       && _leavingThroughDoor == null && !_deskView.GuestLeaving
                                        && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtMazeEntry));
 
         // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
