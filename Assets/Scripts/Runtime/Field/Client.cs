@@ -14,7 +14,6 @@ namespace EyeMaze
         [Tooltip("키 (0이면 동그라미로 그림, 탑뷰용)")]
         [SerializeField, FormerlySerializedAs("height")] private float _height = 0.95f;
         [SerializeField, FormerlySerializedAs("bodyColor")] private Color _bodyColor = Color.white;
-        [SerializeField, FormerlySerializedAs("lineAfterResolved"), SceneText(4)] private string _lineAfterResolved = "\"…고마워요. 오늘은 조금 말하고 싶어졌어요.\"";
         [Tooltip("한 번이라도 눈을 들여다봤는지")]
         [SerializeField, FormerlySerializedAs("met")] private bool _met;
         [Tooltip("상담이 끝났는지")]
@@ -65,7 +64,6 @@ namespace EyeMaze
 
         public bool Met { get => _met; set => _met = value; }
         public bool Resolved { get => _resolved; set => _resolved = value; }
-        public string LineAfterResolved { get => Strings.Scene(_lineAfterResolved); set => _lineAfterResolved = value; }
         public Sprite Portrait => _portrait;
         public bool TalkOnly => _talkOnly;
         public List<string> TalkLines => _talkLines;
@@ -156,11 +154,7 @@ namespace EyeMaze
                 flow.Conversation.Show(DisplayName, _portrait, _talkLines, () => FinishTalk(flow));
                 return;
             }
-            if (_resolved)
-            {
-                if (TryTalk(flow, null, null, null)) return;
-                flow.Conversation.Show(DisplayName, _portrait, new List<string> { LineAfterResolved }, null);
-            }
+            if (_resolved) TryTalk(flow, null, null, null);
             else flow.BeginEncounter(this);
         }
 

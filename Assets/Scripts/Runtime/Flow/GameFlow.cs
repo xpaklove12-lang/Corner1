@@ -825,10 +825,6 @@ namespace EyeMaze
             if (_returnResolved && _currentNpc != null)
             {
                 _currentNpc.Resolved = true;
-                EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
-                if (ending != null && !string.IsNullOrEmpty(ending.AfterLine)) _currentNpc.LineAfterResolved = ending.AfterLine;
-                // 책상 화면에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 이미 보였으므로 필드 글 상자를 띄우지 않는다.
-                if (_deskView == null) _conversation.Show(_currentNpc.DisplayName, _currentNpc.Portrait, new List<string> { _currentNpc.LineAfterResolved }, null);
                 // 엔딩 뒤 손님이 방을 나가게 하는 처리 추가
                 if (_deskView != null && _guestLeavesAfterEnding)
                 {

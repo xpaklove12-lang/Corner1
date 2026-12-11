@@ -267,12 +267,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대상을 지금 고를 수 있는지 확인한다. 들어오는 중인 손님은 앉을 때까지 고를 수 없다.
-        /// target과 손님 등장 상태를 사용하며, 고를 수 있으면 true를 반환한다.
+        /// 대상을 지금 고를 수 있는지 확인한다. 들어오는 중인 손님은 앉을 때까지, 상담이 끝난 손님은 더는 고를 수 없다.
+        /// target과 손님 등장 상태, 상담이 끝났는지를 사용하며, 고를 수 있으면 true를 반환한다.
         /// </summary>
         private bool CanPick(FieldInteractable target)
         {
             if (target == null || !target.Available) return false;
+            if (target is Client client && client.Resolved) return false;
             return target != _guest || GuestSeated;
         }
 
