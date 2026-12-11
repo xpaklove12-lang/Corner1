@@ -27,10 +27,6 @@ namespace EyeMaze
         [Tooltip("영혼이 이 노드에 서 있을 때 노드 속을 가운데에서 가장자리로 차오르는 빛. 크기 1이 속 채움 크기다")]
         [SerializeField] private SpriteRenderer _restMark;
 
-        [Header("고른 층")]
-        [Tooltip("층과 함께 도는 노드가 고른 층에 있을 때 커지는 배율")]
-        [SerializeField, Min(1f)] private float _selectedScale = 1.12f;
-
         [Header("버티기")]
         [Tooltip("고정 노드가 놓인 층을 돌리는 동안 노드 그림이 하양 쪽으로 밝아지는 정도 (0~1)")]
         [SerializeField, Range(0f, 1f)] private float _holdBrighten = 0.4f;
@@ -41,7 +37,6 @@ namespace EyeMaze
         private Color[] _baseColors;
         private float _alpha = 1f;
         private float _grow = 1f;
-        private bool _selected;
         private float _hold;
         private Color _restBaseColor;
         private bool _restCaptured;
@@ -111,16 +106,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 층에 있는지를 정한다. 고른 층에 있으면 _selectedScale만큼 커진다.
-        /// selected를 사용하며, _selected와 _body 크기를 바꾼다.
-        /// </summary>
-        public void SetSelected(bool selected)
-        {
-            _selected = selected;
-            Apply();
-        }
-
-        /// <summary>
         /// 고정 노드가 놓인 층이 도는 동안 버티는 정도를 정한다. 클수록 노드 그림이 밝아지고 힘을 주듯 커진다. 그림자나 나사 홈처럼 어두운 그림은 밝히지 않는다.
         /// hold(0~1)를 사용하며, _hold와 스프라이트 색, _body 크기를 바꾼다.
         /// </summary>
@@ -150,8 +135,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 진하기, 커지는 정도, 고른 층 여부, 버티는 정도를 그림에 적용한다. 처음 부를 때 스프라이트들의 원래 색을 기억한다.
-        /// _alpha, _grow, _selected, _selectedScale, _hold와 버티기 설정을 사용하며, 스프라이트 색과 _body 크기를 바꾼다.
+        /// 지금 진하기, 커지는 정도, 버티는 정도를 그림에 적용한다. 처음 부를 때 스프라이트들의 원래 색을 기억한다.
+        /// _alpha, _grow, _hold와 버티기 설정을 사용하며, 스프라이트 색과 _body 크기를 바꾼다.
         /// </summary>
         private void Apply()
         {
@@ -176,7 +161,7 @@ namespace EyeMaze
                 _sprites[i].color = color;
             }
             float hold = Mathf.Lerp(1f, _holdScale, _hold);
-            _body.localScale = Vector3.one * (_grow * (_selected ? _selectedScale : 1f) * hold);
+            _body.localScale = Vector3.one * (_grow * hold);
         }
     }
 }

@@ -897,8 +897,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
-        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 회전 노드와 워프홀을 크게 그린다.
-        /// _selectedRing과 Layout을 사용하며, _ringWalls, 노드와 워프홀 그림의 고른 층 표시, _selectedBand를 바꾼다.
+        /// 고른 층에는 띠를 깐다.
+        /// _selectedRing과 Layout을 사용하며, _ringWalls와 _selectedBand를 바꾼다.
         /// </summary>
         private void PaintRings()
         {
@@ -907,13 +907,6 @@ namespace EyeMaze
                 bool selected = r == _selectedRing;
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
                 foreach (SpriteRenderer bar in _ringWalls[r]) bar.color = color;
-            }
-            for (int i = 0; i < _warpViews.Count; i++) _warpViews[i].SetSelected(_warpRings[i] == _selectedRing);
-
-            for (int i = 0; i < _nodeViews.Length; i++)
-            {
-                RingNode n = Layout.Node(i);
-                _nodeViews[i].SetSelected(n.Kind == RingNodeKind.Rotating && n.Ring == _selectedRing);
             }
 
             _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
