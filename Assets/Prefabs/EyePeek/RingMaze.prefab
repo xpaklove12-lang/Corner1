@@ -1,0 +1,175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3960970475786677003
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6662480060682013228}
+  - component: {fileID: 3139322846235074676}
+  - component: {fileID: 2200070975688414066}
+  - component: {fileID: 8743615191755001710}
+  m_Layer: 0
+  m_Name: RingMaze
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6662480060682013228
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3960970475786677003}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 100, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3139322846235074676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3960970475786677003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7047ebcf201646be95382b5a8c76e7de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMaze
+  _stages:
+  - {fileID: 11400000, guid: 67fc9c5d3c8b4986ad8bfd0444882960, type: 2}
+  - {fileID: 11400000, guid: 0776ee8dc6f24fefbb47b25353929ea5, type: 2}
+  - {fileID: 11400000, guid: 9ea18c6dabaa4d3ba798c26a9ff86c74, type: 2}
+  - {fileID: 11400000, guid: 05e1d9a79bc54a01a84bde05269dede8, type: 2}
+  - {fileID: 11400000, guid: 8e94046b6dbb47d4aab31dea79b87912, type: 2}
+  - {fileID: 11400000, guid: 721ecffd2cb04a6b90ac05a53da9f9fb, type: 2}
+  - {fileID: 11400000, guid: d464d854c390465b8ca6429221dca461, type: 2}
+  - {fileID: 11400000, guid: fbdda7d2aaa04b5eaed5f46d7716ff2c, type: 2}
+  _startStage: 0
+  _outerRadius: 3
+  _innerRadius: 0.9
+  _turnSeconds: 0.15
+  _scaleWithRings: 1
+  _sizeReferenceRings: 4
+  _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
+  _wallWidth: 0.06
+  _wallColor: {r: 1, g: 1, b: 1, a: 1}
+  _fixedRingWallColor: {r: 0.7, g: 1, b: 0.75, a: 1}
+  _coreWallColor: {r: 1, g: 0.45, b: 0.45, a: 1}
+  _selectedWallColor: {r: 1, g: 0.93, b: 0.6, a: 0.9}
+  _selectedBandColor: {r: 1, g: 0.9, b: 0.4, a: 0.05}
+  _selectedMoverWidthScale: 1.3
+  _nodeRadius: 0.17
+  _nodeWidth: 0.05
+  _rotatingNodeColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  _fixedNodeColor: {r: 0.5, g: 1, b: 0.55, a: 1}
+  _oneShotDashes: 5
+  _oneShotDashFill: 0.5
+  _oneShotShake: 0.02
+  _oneShotShakeEvery: 1.4
+  _vanishSeconds: 0.35
+  _vanishWidthScale: 2.5
+  _warpColors:
+  - {r: 0.75, g: 0.45, b: 1, a: 1}
+  - {r: 1, g: 0.55, b: 0.2, a: 1}
+  - {r: 0.3, g: 1, b: 0.9, a: 1}
+  _sortingOrder: 6
+  _backdropColor: {r: 0, g: 0, b: 0, a: 0.55}
+  _backdropFadeSeconds: 0.8
+--- !u!114 &2200070975688414066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3960970475786677003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4913faaf6e72421a94ba858aa0403cda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazePlayer
+  _maze: {fileID: 3139322846235074676}
+  _stageChange: {fileID: 8743615191755001710}
+  _seal: {fileID: 0}
+  _introOnStart: 1
+  _soulAppearSeconds: 0.4
+  _voice: {fileID: 0}
+  _fusion: {fileID: 0}
+  _talk: {fileID: 0}
+  _cellsPerSecond: 5
+  _returnCellsPerSecond: 10
+  _nextStageDelay: 1
+  _pullSeconds: 0.4
+  _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
+  _orbSize: 0.2
+  _orbColor: {r: 0.8, g: 0.95, b: 1, a: 1}
+  _arrivedPulse: 0.4
+  _sortingOrder: 13
+  _coreRatio: 0.6
+  _glowRatio: 2.2
+  _glowColor: {r: 0.3, g: 0.6, b: 1, a: 0.35}
+  _flicker: 0.15
+  _flickerSpeed: 3
+  _flameCount: 3
+  _flameLength: 0.32
+  _flameWidth: 0.13
+  _flameSpread: 35
+  _flameSway: 0.05
+  _flameRestDirection: {x: 0, y: 1}
+  _flameDragSpeed: 2
+  _flameFollow: 10
+  _flameColor: {r: 0.35, g: 0.7, b: 1, a: 0.8}
+  _restAlpha: 0.5
+  _restSeconds: 0.15
+  _previewWidth: 0.03
+  _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.45}
+  _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.45}
+  _previewFadeSeconds: 0.12
+  _previewDashLength: 0.1
+  _previewGapLength: 0.12
+  _previewDashFlow: 0.25
+  _trailSeconds: 0.4
+  _trailWidth: 0.12
+  _trailColor: {r: 0.3, g: 0.65, b: 1, a: 0.7}
+--- !u!114 &8743615191755001710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3960970475786677003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76e0feb0cee244a7b72edb8a742119de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazeStageChange
+  _maze: {fileID: 3139322846235074676}
+  _rippleSeconds: 0.6
+  _rippleWidthScale: 1.5
+  _rippleAlpha: 1
+  _dustPerLength: 30
+  _dustLineFadeSeconds: 0.12
+  _dustSeconds: 1.4
+  _dustSpeed: 0.1
+  _dustFall: 0.015
+  _dustSizeScale: 1
+  _appearDelaySeconds: 0.15
+  _appearSeconds: 0.9
+  _appearWidthScale: 3
+  _layerInterval: 0.22
+  _coreBeatSeconds: 0.7
+  _coreBeats: 2
+  _coreBeatWidthScale: 2.5
+  _coreFadeSeconds: 0.2
+  _soulSeconds: 0.4
+  _sortingOrder: 7
