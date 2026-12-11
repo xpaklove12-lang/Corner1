@@ -71,16 +71,8 @@ MonoBehaviour:
   _selectedMoverWidthScale: 1.3
   _nodeRadius: 0.17
   _nodeWidth: 0.05
-  _nodeFillAlpha: 0.22
-  _pointerStyle: 1
-  _pointerLengthRatio: 0.9
-  _pointerWidthRatio: 0.8
-  _pointerStrokeRatio: 0.8
-  _rotatingNodeColor: {r: 0.45, g: 0.85, b: 1, a: 1}
-  _fixedNodeColor: {r: 0.5, g: 1, b: 0.55, a: 1}
-  _oneShotDashes: 15
-  _oneShotDashFill: 0.6
-  _oneShotDashWidthRatio: 0.55
+  _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
+  _fixedNodePrefab: {fileID: 3763563413605201937, guid: e2402ae4d796cb145b06109fd751a2b4, type: 3}
   _oneShotShake: 0.02
   _oneShotShakeEvery: 1.4
   _vanishSeconds: 0.35
