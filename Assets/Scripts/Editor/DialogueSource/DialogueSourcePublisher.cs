@@ -72,7 +72,7 @@ namespace EyeMaze
             }
             finally
             {
-                Object.DestroyImmediate(asset);
+                UnityEngine.Object.DestroyImmediate(asset);
             }
             CheckOpening(check);
             return check;
