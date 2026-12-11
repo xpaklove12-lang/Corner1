@@ -27,7 +27,7 @@ namespace EyeMaze
         public static readonly string[] KNOWN_KEYS =
         {
             "goto", "need", "set", "dilation", "ending", "ending_need", "emotion", "back", "trigger", "speaker",
-            "situation", "after", "actor", "question", "conclusion", "truth_trust", "key_flag", "leave_trust", "burden_limit", "tid", "memo",
+            "situation", "after", "actor", "question", "conclusion", "truth_trust", "key_flag", "leave_trust", "burden_limit", "sound", "tid", "memo",
             "description", "source", "condition", "title", "voice",
             "context", "maxlen", "en", "ja", "note", "en_ok", "ja_ok", "ko_synced",
         };

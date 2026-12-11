@@ -191,6 +191,13 @@ namespace EyeMaze
                     Edit?.Invoke("대사 순서", d => Swap(d.Entries[index].Texts, k, k - 1));
                 if (GUILayout.Button("↓", EditorStyles.miniButton) && k < e.Texts.Count - 1)
                     Edit?.Invoke("대사 순서", d => Swap(d.Entries[index].Texts, k, k + 1));
+                if (e.Section == DialogueSourceDocument.SECTION_LINE)
+                {
+                    string currentSound = k == 0 ? e.Get("sound") : "";
+                    string tip = currentSound.Length > 0 ? $"효과음: {currentSound} (클릭해 변경·해제)" : "이 줄에 효과음(sound) 지정";
+                    if (GUILayout.Button(new GUIContent("♪", tip), EditorStyles.miniButton))
+                        ShowSoundMenu(index, k, currentSound);
+                }
                 if (GUILayout.Button("✕", EditorStyles.miniButton))
                     Edit?.Invoke("대사 삭제", d => d.Entries[index].Texts.RemoveAt(k));
                 EditorGUILayout.EndVertical();
@@ -285,10 +292,38 @@ namespace EyeMaze
                     return gotos;
                 case "ending": return doc.IdsOf(DialogueSourceDocument.SECTION_ENDING);
                 case "emotion": return new List<string>(Array.ConvertAll(ClientEmotionCsv.VALUES.Split(','), v => v.Trim()));
+                case "sound": return new List<string>(Enum.GetNames(typeof(SoundCue)));
                 case "speaker": return new List<string> { DialogueScript.PlayerSpeaker, TalkScript.Narration, TalkScript.Unknown };
                 case "back": return new List<string> { DialogueScript.NoBack, DialogueScript.NoExit };
                 default: return null;
             }
+        }
+
+        /// <summary>
+        /// 대사 한 줄에 붙일 효과음(SoundCue) 고르기 메뉴를 띄운다.
+        /// index, textIndex, current(현재 지정된 효과음 이름)를 사용하며, 고르면 Edit와 SelectRequested를 부른다.
+        /// </summary>
+        private void ShowSoundMenu(int index, int textIndex, string current)
+        {
+            var menu = new GenericMenu();
+            menu.AddItem(new GUIContent(NONE), current.Length == 0, () =>
+            {
+                int selected = index;
+                Edit?.Invoke("효과음 해제", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, ""));
+                SelectRequested?.Invoke(selected);
+            });
+            menu.AddSeparator("");
+            foreach (string name in Enum.GetNames(typeof(SoundCue)))
+            {
+                string cue = name;
+                menu.AddItem(new GUIContent(cue), cue == current, () =>
+                {
+                    int selected = index;
+                    Edit?.Invoke("효과음 지정", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, cue));
+                    SelectRequested?.Invoke(selected);
+                });
+            }
+            menu.ShowAsContext();
         }
 
         /// <summary>

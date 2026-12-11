@@ -343,6 +343,49 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 여러 줄 대사(line)의 특정 줄에 효과음(sound)을 지정하거나 비운다.
+        /// 여러 줄이 한 항목에 묶여 있으면 해당 줄만 독립 항목으로 분리해 sound 설정을 붙이며, 원래 항목의 goto는 맨 마지막 조각에 남긴다.
+        /// doc, entry, textIndex, cueName(비우면 해제)을 사용하며, sound가 적용된 항목의 위치를 반환한다.
+        /// </summary>
+        public static int SetLineSound(DialogueSourceDocument doc, int entry, int textIndex, string cueName)
+        {
+            DialogueSourceEntry e = doc.Entries[entry];
+            if (e.Texts.Count <= 1 || textIndex <= 0 || textIndex >= e.Texts.Count)
+            {
+                e.Set("sound", cueName);
+                return entry;
+            }
+
+            string existingGoto = e.Get("goto");
+            var parts = new List<DialogueSourceEntry>();
+
+            var before = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
+            foreach (DialogueSourceSetting s in e.Settings)
+                if (s.Key != "goto") before.Settings.Add(new DialogueSourceSetting { Key = s.Key, Value = s.Value });
+            for (int i = 0; i < textIndex; i++) before.Texts.Add(e.Texts[i]);
+            parts.Add(before);
+
+            int targetOffset = parts.Count;
+            var current = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
+            current.Set("sound", cueName);
+            current.Texts.Add(e.Texts[textIndex]);
+            parts.Add(current);
+
+            if (textIndex + 1 < e.Texts.Count)
+            {
+                var after = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
+                for (int i = textIndex + 1; i < e.Texts.Count; i++) after.Texts.Add(e.Texts[i]);
+                parts.Add(after);
+            }
+
+            if (existingGoto.Length > 0) parts[parts.Count - 1].Set("goto", existingGoto);
+
+            doc.Entries.RemoveAt(entry);
+            doc.Entries.InsertRange(entry, parts);
+            return entry + targetOffset;
+        }
+
+        /// <summary>
         /// 장면의 선택지(와 그 반응 묶음)를 다른 장면 아래로 옮긴다.
         /// doc, choiceEntry, targetSceneEntry를 사용하며, 옮긴 선택지의 새 위치를 반환한다.
         /// </summary>

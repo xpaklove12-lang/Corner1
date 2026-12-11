@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -450,6 +451,9 @@ namespace EyeMaze
                     else if (!allLineIds.Contains(lineGo) && !sceneIds.Contains(lineGo))
                         check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto '{lineGo}' 대사창이 이 문서에 없다."));
                 }
+                string soundName = r["sound"];
+                if (soundName.Length > 0 && !Enum.TryParse(soundName, true, out SoundCue _))
+                    check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 sound '{soundName}'은(는) 없는 SoundCue다."));
                 if (r["text"].Length > 0) wakeLines++;
                 if (!chosen && r["text"].Contains(WAKE_CHOICE_TOKEN))
                     check.Warnings.Add($"Markdown {r.SourceLine}줄: {WAKE_CHOICE_TOKEN}가 장소 선택보다 먼저 나와 빈칸으로 보인다.");
@@ -499,7 +503,7 @@ namespace EyeMaze
         /// </summary>
         private static List<string> WakeLinesMoved(string current, string next)
         {
-            if (current == null) return null;
+            if (current == null || HasExplicitWakeSound(next)) return null;
             List<string> before = WakeLines(current), after = WakeLines(next);
             bool moved = before.Count != after.Count;
             for (int i = 0; !moved && i < before.Count; i++)
@@ -527,6 +531,17 @@ namespace EyeMaze
                 }
             }
             return lines;
+        }
+
+        /// <summary>
+        /// CSV에 sound 열로 효과음을 직접 지정한 오프닝 줄이 하나라도 있는지 본다.
+        /// text를 사용하며, 직접 지정된 효과음이 있으면 true를 반환한다.
+        /// </summary>
+        private static bool HasExplicitWakeSound(string text)
+        {
+            foreach (Csv.Row r in DialogueSourceCsv.Read(text, new List<string>(), out _))
+                if (r["section"] == Csv.SECTION_LINE && DialogueSourceDocument.IsWakeId(r["id"]) && r["sound"].Length > 0) return true;
+            return false;
         }
 
         /// <summary>

@@ -295,6 +295,18 @@ namespace EyeMaze
             if (_settings.TryGetMonologueLineCue(lineIndex, SceneManager.GetActiveScene().name, out SoundCue cue, out SoundSettings.LineTextTiming timing)) PlayWithText(cue, timing, true);
         }
 
+        /// <summary>
+        /// 대사 CSV에 직접 지정된 시작 독백 효과음을 낸다. SoundSettings에 같은 신호의 글 순서 설정이 있으면 그대로 따른다.
+        /// cue와 지금 활성 씬 이름을 사용하며, Play가 바꾸는 상태와 글 찍기 기다림을 바꾼다.
+        /// </summary>
+        public void NoteMonologueCue(SoundCue cue)
+        {
+            if (_settings.TryGetMonologueCueTiming(cue, SceneManager.GetActiveScene().name, out SoundSettings.LineTextTiming timing))
+                PlayWithText(cue, timing, true);
+            else
+                PlayLineSound(cue, true, 0f);
+        }
+
         // 독백 줄 소리가 나는 동안 넘김을 막도록 묻는 프로퍼티 추가
         public bool MonologueLineSoundPlaying => Time.unscaledTime < _monologueSoundUntil;
 

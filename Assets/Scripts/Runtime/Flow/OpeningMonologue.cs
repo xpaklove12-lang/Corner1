@@ -294,9 +294,15 @@ namespace EyeMaze
         {
             // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
             string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
-            int soundIndex = UseBlockFlow ? _choices.SoundLineIndex : _index;
             Typewriter.SetText(_text, line);
-            // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가 (분기 대사 중에는 메인 줄 번호를 건드리지 않는다)
+            // 대사 CSV에 sound 열이 지정된 파일이면 줄 번호 대신 그 줄의 sound 신호로 재생한다.
+            if (UseBlockFlow && _choices.HasExplicitSounds)
+            {
+                SoundCue? cue = _choices.CurrentSoundCue;
+                if (cue.HasValue) GameSound.NoteMonologueCue(cue.Value);
+                return;
+            }
+            int soundIndex = UseBlockFlow ? _choices.SoundLineIndex : _index;
             if (soundIndex >= 0) GameSound.NoteMonologueLine(soundIndex);
         }
 

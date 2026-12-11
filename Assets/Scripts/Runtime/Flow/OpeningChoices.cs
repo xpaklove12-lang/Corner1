@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -28,6 +29,7 @@ namespace EyeMaze
             public string Goto = "";
             public int MainStartLine = -1;
             public readonly List<string> Lines = new List<string>();
+            public readonly List<SoundCue?> LineSounds = new List<SoundCue?>();
             public readonly List<WakeOption> Choices = new List<WakeOption>();
             public bool IsMain => EndingScript.IsWakeMainId(Id);
         }
@@ -57,6 +59,12 @@ namespace EyeMaze
         public int SoundLineIndex => HasCurrentLine && _blocks[_blockIndex].IsMain && _blocks[_blockIndex].MainStartLine >= 0
             ? _blocks[_blockIndex].MainStartLine + _lineInBlock
             : -1;
+        /// <summary>CSV의 sound 열로 직접 효과음을 지정한 줄이 하나라도 있는지.</summary>
+        public bool HasExplicitSounds { get; private set; }
+        /// <summary>현재 줄에 CSV sound 열로 지정된 효과음. 없으면 null이다.</summary>
+        public SoundCue? CurrentSoundCue => HasCurrentLine && _lineInBlock < _blocks[_blockIndex].LineSounds.Count
+            ? _blocks[_blockIndex].LineSounds[_lineInBlock]
+            : null;
         /// <summary>오프닝 흐름 끝에서 특정 장면(scene)으로 이어지도록 지정된 ID. 없으면 빈 값이다.</summary>
         public string TargetSceneId { get; private set; } = "";
 
@@ -69,6 +77,7 @@ namespace EyeMaze
             _blocks.Clear();
             _byId.Clear();
             _branchTargets.Clear();
+            HasExplicitSounds = false;
             var allLines = new List<string>();
             var errors = new List<string>();
             WakeBlock current = null;
@@ -83,6 +92,20 @@ namespace EyeMaze
                 {
                     string text = row["text"].Replace("\\n", "\n");
                     string go = row["goto"];
+                    string soundName = row["sound"];
+                    SoundCue? lineCue = null;
+                    if (soundName.Length > 0)
+                    {
+                        if (Enum.TryParse(soundName, true, out SoundCue parsed))
+                        {
+                            lineCue = parsed;
+                            HasExplicitSounds = true;
+                        }
+                        else
+                        {
+                            errors.Add($"{row.Line}행 모르는 sound 값 '{soundName}'.");
+                        }
+                    }
                     bool startNew = current == null || current.Id != id || current.Choices.Count > 0 || current.Goto.Length > 0 || go.Length > 0;
                     if (startNew)
                     {
@@ -94,7 +117,11 @@ namespace EyeMaze
                     if (text.Length > 0)
                     {
                         string[] parts = text.Split('\n');
-                        current.Lines.AddRange(parts);
+                        for (int p = 0; p < parts.Length; p++)
+                        {
+                            current.Lines.Add(parts[p]);
+                            current.LineSounds.Add(p == 0 ? lineCue : null);
+                        }
                         allLines.AddRange(parts);
                         if (current.IsMain) mainLineCount += parts.Length;
                     }
