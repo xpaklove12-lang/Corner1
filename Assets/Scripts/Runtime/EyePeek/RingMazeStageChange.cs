@@ -15,13 +15,17 @@ namespace EyeMaze
         // 파동 선의 원 조각 수와 끝에서 투명해지는 구간
         private const int RIPPLE_SEGMENTS = 96;
         private const float RIPPLE_FADE_TAIL = 0.25f;
+        // 노드 스프라이트가 먼지를 날릴 둘레 점 수
+        private const int SPRITE_DUST_POINTS = 12;
 
-        // 옛 미로 선 하나와 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서 점들까지의 평균 거리, 먼지가 된 시점(음수면 아직)
+        // 옛 미로 선이나 노드 스프라이트 하나와 처음 색, 먼지를 날릴 월드 좌표 점들과 그 점들이 닫혀 있는지, 미로 가운데에서 점들까지의 평균 거리, 먼지가 된 시점(음수면 아직)
         private struct Ghost
         {
             public LineRenderer Line;
+            public SpriteRenderer Sprite;
             public Color Color;
             public Vector3[] Points;
+            public bool Loop;
             public float Mid;
             public float DustAt;
         }
@@ -176,11 +180,18 @@ namespace EyeMaze
                     _ghosts[i] = g;
                 }
                 float gone = g.DustAt < 0f ? 0f : Mathf.Clamp01((_t - g.DustAt) / _dustLineFadeSeconds);
-                g.Line.enabled = gone < 1f;
-                if (!g.Line.enabled) continue;
                 Color c = g.Color;
                 c.a *= 1f - gone;
-                Shapes.SetColor(g.Line, c);
+                if (g.Line != null)
+                {
+                    g.Line.enabled = gone < 1f;
+                    Shapes.SetColor(g.Line, c);
+                }
+                else
+                {
+                    g.Sprite.enabled = gone < 1f;
+                    g.Sprite.color = c;
+                }
             }
 
             if (_showNext)
@@ -255,7 +266,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로에서 지금 그림 묶음을 떼어 와 보이는 선마다 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서의 평균 거리를 기억한다.
+        /// 미로에서 지금 그림 묶음을 떼어 와 보이는 선과 노드 스프라이트마다 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서의 평균 거리를 기억한다.
         /// _maze를 사용하며, _ghostRoot와 _ghosts를 바꾼다.
         /// </summary>
         private void CaptureGhosts()
@@ -274,8 +285,44 @@ namespace EyeMaze
                     if (!line.useWorldSpace) points[i] = line.transform.TransformPoint(points[i]);
                     sum += ((Vector2)center.InverseTransformPoint(points[i])).magnitude;
                 }
-                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Mid = sum / points.Length, DustAt = -1f });
+                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Loop = line.loop, Mid = ReachableRadius(sum / points.Length), DustAt = -1f });
             }
+            // 노드와 워프홀 스프라이트는 테두리 근처의 원을, 미로 막대는 막대의 가운데 선을 먼지를 날릴 점들로 삼는다.
+            foreach (SpriteRenderer sprite in _ghostRoot.GetComponentsInChildren<SpriteRenderer>(false))
+            {
+                if (!sprite.enabled || sprite.color.a <= 0.01f) continue;
+                Vector3[] points;
+                bool loop;
+                if (sprite.drawMode == SpriteDrawMode.Simple)
+                {
+                    Bounds bounds = sprite.bounds;
+                    float radius = Mathf.Min(bounds.extents.x, bounds.extents.y) * 0.8f;
+                    points = new Vector3[SPRITE_DUST_POINTS];
+                    for (int i = 0; i < points.Length; i++) points[i] = bounds.center + Shapes.Polar(radius, 360f * i / points.Length);
+                    loop = true;
+                }
+                else
+                {
+                    // 길이를 슬라이스 크기로 맞춘 미로 막대는 둥근 끝을 뺀 가운데 선을 따라 먼지를 날린다.
+                    Vector3 scale = sprite.transform.lossyScale;
+                    float half = Mathf.Max(0f, sprite.size.x * scale.x - sprite.size.y * scale.y) * 0.5f;
+                    Vector3 along = sprite.transform.right * half;
+                    points = new[] { sprite.transform.position - along, sprite.transform.position + along };
+                    loop = false;
+                }
+                float mid = 0f;
+                foreach (Vector3 point in points) mid += ((Vector2)center.InverseTransformPoint(point)).magnitude;
+                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = loop, Mid = ReachableRadius(mid / points.Length), DustAt = -1f });
+            }
+        }
+
+        /// <summary>
+        /// 옛 그림 조각의 거리를 파동이 닿을 수 있는 거리로 맞춘다. 파동은 바깥 테두리 반지름에서 멈추므로, 바깥 테두리 위 조각이 계산 오차로 그보다 조금 멀게 재지면 먼지가 되지 않고 남는다.
+        /// 미로 가운데에서의 거리 radius와 미로 바깥 반지름을 사용하며, 바깥 반지름을 넘지 않는 거리를 반환한다.
+        /// </summary>
+        private float ReachableRadius(float radius)
+        {
+            return Mathf.Min(radius, _maze.MazeOuterRadius);
         }
 
         /// <summary>
@@ -331,7 +378,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 옛 미로 선 하나를 따라 그 선 색의 먼지 알갱이를 날린다. 알갱이는 천천히 흩어지며 가라앉고 작아지면서 사라진다.
+        /// 옛 미로 선이나 노드 스프라이트 하나를 따라 그 색의 먼지 알갱이를 날린다. 알갱이는 천천히 흩어지며 가라앉고 작아지면서 사라진다.
         /// g(선의 점들과 색), _dustPerLength, 먼지 빠르기, 남는 시간, 크기 설정을 사용하며, _dust에 알갱이를 내보낸다.
         /// </summary>
         private void EmitDust(Ghost g)
@@ -340,7 +387,7 @@ namespace EyeMaze
             if (pts.Length < 2) return;
             float length = 0f;
             for (int i = 1; i < pts.Length; i++) length += Vector3.Distance(pts[i - 1], pts[i]);
-            if (g.Line.loop) length += Vector3.Distance(pts[pts.Length - 1], pts[0]);
+            if (g.Loop) length += Vector3.Distance(pts[pts.Length - 1], pts[0]);
             int count = Mathf.Max(1, Mathf.RoundToInt(length * _dustPerLength));
             float grain = _maze.WallWidth * _dustSizeScale;
             for (int k = 0; k < count; k++)
@@ -348,7 +395,7 @@ namespace EyeMaze
                 float target = length * (k + Random.value) / count;
                 var emit = new ParticleSystem.EmitParams
                 {
-                    position = PointAlong(pts, g.Line.loop, target),
+                    position = PointAlong(pts, g.Loop, target),
                     velocity = Random.insideUnitCircle * _dustSpeed,
                     startLifetime = _dustSeconds * Random.Range(0.6f, 1.3f),
                     startSize = grain * Random.Range(0.7f, 1.8f),

@@ -5723,170 +5723,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyePeekDirector
   _eye: {fileID: 1900000001}
   _closed: 0
---- !u!1 &1900000010
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1900000011}
-  - component: {fileID: 1900000012}
-  - component: {fileID: 1900000013}
-  - component: {fileID: 1900000014}
-  m_Layer: 0
-  m_Name: "\uB9C1 \uBBF8\uB85C (Ring Maze)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1900000011
+--- !u!4 &1900000011 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+  m_PrefabInstance: {fileID: 7628349133636091383}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000010}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 100, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1849817149}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1900000012
+--- !u!114 &1900000012 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+  m_PrefabInstance: {fileID: 7628349133636091383}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000010}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7047ebcf201646be95382b5a8c76e7de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMaze
-  _stages:
-  - {fileID: 11400000, guid: 67fc9c5d3c8b4986ad8bfd0444882960, type: 2}
-  - {fileID: 11400000, guid: 0776ee8dc6f24fefbb47b25353929ea5, type: 2}
-  - {fileID: 11400000, guid: 9ea18c6dabaa4d3ba798c26a9ff86c74, type: 2}
-  - {fileID: 11400000, guid: 05e1d9a79bc54a01a84bde05269dede8, type: 2}
-  - {fileID: 11400000, guid: 8e94046b6dbb47d4aab31dea79b87912, type: 2}
-  - {fileID: 11400000, guid: 9af89706714546eb8c7702f53e70769f, type: 2}
-  _startStage: 0
-  _outerRadius: 3
-  _innerRadius: 0.9
-  _turnSeconds: 0.15
-  _scaleWithRings: 1
-  _sizeReferenceRings: 4
-  _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
-  _wallWidth: 0.06
-  _wallColor: {r: 1, g: 1, b: 1, a: 1}
-  _fixedRingWallColor: {r: 0.7, g: 1, b: 0.75, a: 1}
-  _coreWallColor: {r: 1, g: 0.45, b: 0.45, a: 1}
-  _selectedWallColor: {r: 1, g: 0.85, b: 0.1, a: 1}
-  _selectedBandColor: {r: 1, g: 0.85, b: 0.1, a: 0.12}
-  _selectedMoverWidthScale: 1.8
-  _nodeRadius: 0.13
-  _nodeWidth: 0.035
-  _rotatingNodeColor: {r: 0.45, g: 0.85, b: 1, a: 1}
-  _fixedNodeColor: {r: 0.5, g: 1, b: 0.55, a: 1}
-  _oneShotDashes: 5
-  _oneShotDashFill: 0.5
-  _vanishSeconds: 0.35
-  _vanishWidthScale: 2.5
-  _warpColors:
-  - {r: 0.75, g: 0.45, b: 1, a: 1}
-  - {r: 1, g: 0.55, b: 0.2, a: 1}
-  - {r: 0.3, g: 1, b: 0.9, a: 1}
-  _sortingOrder: 6
---- !u!114 &1900000013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4913faaf6e72421a94ba858aa0403cda, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazePlayer
-  _maze: {fileID: 1900000012}
-  _stageChange: {fileID: 1900000014}
-  _seal: {fileID: 1920000134}
-  _introOnStart: 1
-  _soulAppearSeconds: 0.4
-  _voice: {fileID: 1920000005}
-  _fusion: {fileID: 1920000060}
-  _talk: {fileID: 1921000007}
-  _sceneFlow: {fileID: 1931700001}
-  _cellsPerSecond: 5
-  _returnCellsPerSecond: 10
-  _nextStageDelay: 1
-  _pullSeconds: 0.4
-  _skipToTalkKey: 95
-  _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
-  _orbSize: 0.2
-  _orbColor: {r: 0.8, g: 0.95, b: 1, a: 1}
-  _arrivedPulse: 0.4
-  _sortingOrder: 13
-  _coreRatio: 0.6
-  _glowRatio: 2.2
-  _glowColor: {r: 0.3, g: 0.6, b: 1, a: 0.35}
-  _flicker: 0.15
-  _flickerSpeed: 3
-  _flameCount: 3
-  _flameLength: 0.32
-  _flameWidth: 0.13
-  _flameSpread: 35
-  _flameSway: 0.05
-  _flameRestDirection: {x: 0, y: 1}
-  _flameDragSpeed: 2
-  _flameFollow: 10
-  _flameColor: {r: 0.35, g: 0.7, b: 1, a: 0.8}
-  _previewWidth: 0.05
-  _previewColor: {r: 0.55, g: 0.85, b: 1, a: 0.6}
-  _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.5}
-  _previewFadeSeconds: 0.12
-  _trailSeconds: 0.4
-  _trailWidth: 0.12
-  _trailColor: {r: 0.3, g: 0.65, b: 1, a: 0.7}
---- !u!114 &1900000014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1900000010}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76e0feb0cee244a7b72edb8a742119de, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazeStageChange
-  _maze: {fileID: 1900000012}
-  _rippleSeconds: 0.6
-  _rippleWidthScale: 1.5
-  _rippleAlpha: 1
-  _dustPerLength: 30
-  _dustLineFadeSeconds: 0.12
-  _dustSeconds: 1.4
-  _dustSpeed: 0.1
-  _dustFall: 0.015
-  _dustSizeScale: 1
-  _appearDelaySeconds: 0.15
-  _appearSeconds: 0.9
-  _appearWidthScale: 3
-  _layerInterval: 0.22
-  _coreBeatSeconds: 0.7
-  _coreBeats: 2
-  _coreBeatWidthScale: 2.5
-  _coreFadeSeconds: 0.2
-  _soulSeconds: 0.4
-  _sortingOrder: 7
 --- !u!224 &1920000001
 RectTransform:
   m_ObjectHideFlags: 0
@@ -12452,7 +12304,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7791339305134638544, guid: 2707b6e3d31a96d48917813f150b1f86, type: 3}
       propertyPath: orthographic size
-      value: 4.835294
+      value: 4
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12641,6 +12493,111 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 9133798399484305180, guid: e54bd39f249cfec45a7410b41064babf, type: 3}
   m_PrefabInstance: {fileID: 1927000001}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7628349133636091383
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1849817149}
+    m_Modifications:
+    - target: {fileID: 2200070975688414066, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _seal
+      value: 
+      objectReference: {fileID: 1920000134}
+    - target: {fileID: 2200070975688414066, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _talk
+      value: 
+      objectReference: {fileID: 1921000007}
+    - target: {fileID: 2200070975688414066, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _voice
+      value: 
+      objectReference: {fileID: 1920000005}
+    - target: {fileID: 2200070975688414066, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _fusion
+      value: 
+      objectReference: {fileID: 1920000060}
+    - target: {fileID: 2200070975688414066, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _sceneFlow
+      value: 
+      objectReference: {fileID: 1931700001}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.size
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[0]
+      value: 
+      objectReference: {fileID: 11400000, guid: 67fc9c5d3c8b4986ad8bfd0444882960, type: 2}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[1]
+      value: 
+      objectReference: {fileID: 11400000, guid: 0776ee8dc6f24fefbb47b25353929ea5, type: 2}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[2]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9ea18c6dabaa4d3ba798c26a9ff86c74, type: 2}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[3]
+      value: 
+      objectReference: {fileID: 11400000, guid: 05e1d9a79bc54a01a84bde05269dede8, type: 2}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[4]
+      value: 
+      objectReference: {fileID: 11400000, guid: 8e94046b6dbb47d4aab31dea79b87912, type: 2}
+    - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: _stages.Array.data[5]
+      value: 
+      objectReference: {fileID: 11400000, guid: 9af89706714546eb8c7702f53e70769f, type: 2}
+    - target: {fileID: 3960970475786677003, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_Name
+      value: "\uB9C1 \uBBF8\uB85C (Ring Maze)"
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6662480060682013228, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
 --- !u!1 &1002874000
 GameObject:
   m_ObjectHideFlags: 0
@@ -12849,8 +12806,8 @@ Transform:
   m_GameObject: {fileID: 1699957700}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.485, z: 0}
-  m_LocalScale: {x: 0.93, y: 0.93, z: 0.93}
+  m_LocalPosition: {x: 0, y: 0.401, z: 0}
+  m_LocalScale: {x: 0.7693, y: 0.7693, z: 0.7693}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1002874001}
