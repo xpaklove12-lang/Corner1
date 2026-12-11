@@ -69,9 +69,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 본문 문단을 여러 개 써서 CSV 여러 줄이 되는 종류인지 본다.
-        /// section을 사용하며, line, ending, talk, wake_choice, fusion, ui이면 true를 반환한다.
+        /// section을 사용하며, line, scene, ending, talk, wake_choice, fusion, ui이면 true를 반환한다.
         /// </summary>
-        public static bool IsMultiRow(string section) => section == SECTION_LINE || section == SECTION_ENDING || section == SECTION_TALK || section == SECTION_WAKE_CHOICE || section == SECTION_FUSION || section == SECTION_UI;
+        public static bool IsMultiRow(string section) => section == SECTION_LINE || section == SECTION_SCENE || section == SECTION_ENDING || section == SECTION_TALK || section == SECTION_WAKE_CHOICE || section == SECTION_FUSION || section == SECTION_UI;
 
         /// <summary>
         /// 설정 블록에 쓸 수 있는 이름인지 본다.

@@ -117,7 +117,7 @@ speaker: player
 
 - 제목이 줄의 종류와 ID입니다. `line`, `scene`, `talk`, `ending`, `wake_choice`, `fusion`은 `## 종류 ID`, `choice`는 `### choice`, `reply`는 `#### reply`로 씁니다. 적은 순서가 CSV 줄 순서입니다.
 - 설정은 제목 바로 아래 ` ```dialogue ` 블록에 `이름: 값`으로 씁니다. 이름은 아래 CSV 열 이름과 같습니다(`goto`, `need`, `set`, `dilation`, `ending`, `ending_need`, `emotion`, `back`, `trigger`, `speaker`, `situation`, `after`, `actor`, `question`, `conclusion`, `memo` 등). 쓰지 않은 설정은 빈칸입니다.
-- 대사는 설정 아래 본문에 씁니다. `line`, `ending`, `talk`, `wake_choice`, `fusion`은 빈 줄로 나눈 문단 하나가 CSV 한 줄이고, 설정은 첫 줄에만 붙습니다. 둘째 줄 이후에 설정이 필요하면 같은 제목을 새로 씁니다. `scene`, `choice`, `reply`는 문단 하나만 씁니다. 반응을 한 줄 더하려면 `#### reply`를 하나 더 씁니다.
+- 대사는 설정 아래 본문에 씁니다. `line`, `scene`, `ending`, `talk`, `wake_choice`, `fusion`은 빈 줄로 나눈 문단 하나가 CSV 한 줄이고, 설정은 첫 줄에만 붙습니다. 둘째 줄 이후에 설정이 필요하면 같은 제목을 새로 씁니다. `choice`, `reply`는 문단 하나만 씁니다. 반응을 한 줄 더하려면 `#### reply`를 하나 더 씁니다.
 - `choice` 줄의 `id`는 위 장면 ID로, `reply` 줄의 `id`는 빈칸으로 나갑니다.
 - 맨 위 `columns`가 CSV 머리글 순서입니다. 여기에 없는 설정을 쓰면 머리글 끝에 더해집니다.
 - 모르는 설정 이름, 한 문단 안의 줄바꿈, 장면 밖의 `choice`, 선택지 밖의 `reply`는 오류로 알리고 반영하지 않습니다.

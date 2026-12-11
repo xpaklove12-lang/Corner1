@@ -754,7 +754,7 @@ situation: 나디아의 마음이 들린다.
 
 ```dialogue
 situation: 나디아가 굳은 얼굴로 나를 본다.
-memo: (임시 글) 상담 실패 엔딩. 다 넘기면 게임오버 창이 뜬다
+memo: (임시 글) 상담 실패 엔딩. 다 넘기면 화면이 어두워지며 FacilityFail로 간다
 ```
 
 "…지금 무슨 말씀을 하시는 거예요?"
@@ -764,8 +764,8 @@ memo: (임시 글) 상담 실패 엔딩. 다 넘기면 게임오버 창이 뜬�
 ## fusion fac_key_elsewhere
 
 ```dialogue
-question: 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
-conclusion: 사고가 났을 때\n나디야는 현장에 없었다.
+question: 그 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
+conclusion: 그녀는 사고가 났을 때 현장에 없었다.
 ```
 
 언제까지 숨길 수 있을까

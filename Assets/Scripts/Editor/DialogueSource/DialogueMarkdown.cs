@@ -177,7 +177,10 @@ namespace EyeMaze
                 doc.ExtraFrontmatter.Add(line);
             }
             if (doc.Columns.Count == 0) Add(issues, 1, -1, "머리말에 columns 목록이 없다.");
-            foreach (string s in DialogueSourceDocument.STRUCTURE_COLUMNS)
+            string[] required = doc.IsFlagDocument ? new[] { "id", "text" }
+                : doc.IsUiDocument ? new[] { "key", "ko" }
+                : DialogueSourceDocument.STRUCTURE_COLUMNS;
+            foreach (string s in required)
                 if (doc.Columns.Count > 0 && !doc.Columns.Contains(s)) Add(issues, 1, -1, $"columns에 {s}가 없다.");
             return end + 1;
         }

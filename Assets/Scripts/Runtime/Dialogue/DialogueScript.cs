@@ -54,7 +54,10 @@ namespace EyeMaze
         public class Node
         {
             public string Id;
+            /// <summary>상황 글의 마지막 줄 (선택지와 함께 보이는 줄). 한 줄 장면이면 그 줄이다.</summary>
             public string Situation;
+            /// <summary>상황 글의 모든 줄 (순서대로 한 줄씩 넘긴 뒤 마지막 줄에서 선택지를 보인다)</summary>
+            public readonly List<string> SituationLines = new List<string>();
             public string BackLabel;
             /// <summary>미로 스테이지에서 이 장면에 들어오는 계기. 비면 시작 대화나 goto로 이어지는 장면이다.</summary>
             public string Trigger = "";
@@ -149,8 +152,15 @@ namespace EyeMaze
                 string section = r[Csv.SECTION].ToLowerInvariant();
                 if (section == Csv.SECTION_SCENE)
                 {
-                    node = ReadScene(s, r);
-                    choice = null;
+                    if (node != null && node.Choices.Count == 0 && r["id"] == node.Id)
+                    {
+                        AddSceneLine(s, r, node);
+                    }
+                    else
+                    {
+                        node = ReadScene(s, r);
+                        choice = null;
+                    }
                 }
                 else if (section == Csv.SECTION_CHOICE)
                 {
@@ -205,10 +215,27 @@ namespace EyeMaze
                 Line = r.Line,
             };
             if (r["back"].Length > 0) node.BackLabel = Text(r["back"]);
+            if (node.Situation.Length > 0) node.SituationLines.Add(node.Situation);
             if (node.Speaker == PlayerSpeaker && node.Situation.Length > 0) s._thoughtLines.Add(node.Situation);
             s._byId[id] = node;
             s._nodes.Add(node);
             return node;
+        }
+
+        /// <summary>
+        /// 바로 위 장면과 같은 id로 이어지는 scene 줄을 그 장면의 다음 상황 글 줄로 더한다.
+        /// s, r, node를 사용하며, node.SituationLines와 node.Situation을 갱신한다.
+        /// </summary>
+        private static void AddSceneLine(DialogueScript s, Csv.Row r, Node node)
+        {
+            if (r["back"].Length > 0 || r["trigger"].Length > 0)
+                s.Errors.Add($"{r.Line}행 '{node.Id}' 장면의 back/trigger는 첫 줄({node.Line}행)에만 쓴다.");
+            string line = Text(r["text"]);
+            if (line.Length == 0) return;
+            node.SituationLines.Add(line);
+            node.Situation = line;
+            string speaker = r["speaker"].Length > 0 ? r["speaker"] : node.Speaker;
+            if (speaker == PlayerSpeaker) s._thoughtLines.Add(line);
         }
 
         /// <summary>

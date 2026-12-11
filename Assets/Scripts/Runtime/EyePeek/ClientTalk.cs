@@ -14,7 +14,7 @@ namespace EyeMaze
     /// </summary>
     public class ClientTalk : MonoBehaviour
     {
-        private enum Phase { Idle, Choosing, Reply, Ending, Leaving }
+        private enum Phase { Idle, Situation, Choosing, Reply, Ending, Leaving }
 
         [Header("연결")]
         [Tooltip("장면, 선택지, 반응 줄을 읽는 대화 CSV")]
@@ -76,8 +76,8 @@ namespace EyeMaze
 
         void Update()
         {
-            // 반응 줄과 엔딩 줄을 넘기면 다음 줄을 쓴다. 선택지는 FragmentDialogue가 고른 번호로 Choose를 부른다.
-            if ((_phase == Phase.Reply || _phase == Phase.Ending) && !_dialogue.IsOpen) NextLine();
+            // 상황 글 앞 줄, 반응 줄, 엔딩 줄을 넘기면 다음 줄을 쓴다. 선택지는 FragmentDialogue가 고른 번호로 Choose를 부른다.
+            if ((_phase == Phase.Situation || _phase == Phase.Reply || _phase == Phase.Ending) && !_dialogue.IsOpen) NextLine();
         }
 
         void LateUpdate()
@@ -136,6 +136,15 @@ namespace EyeMaze
                 _shown.Add(choice);
                 _shownTexts.Add(choice.Text);
             }
+            if (node.SituationLines.Count > 1)
+            {
+                _lines = new string[node.SituationLines.Count - 1];
+                for (int i = 0; i < _lines.Length; i++) _lines[i] = node.SituationLines[i];
+                _line = -1;
+                _phase = Phase.Situation;
+                NextLine();
+                return;
+            }
             _dialogue.Ask(Strings.Scene(_clientName), node.Situation, _shownTexts, Choose);
             _phase = Phase.Choosing;
         }
@@ -169,7 +178,12 @@ namespace EyeMaze
             _line++;
             if (_line >= _lines.Length)
             {
-                if (_phase == Phase.Ending) ProceedAfterFail();
+                if (_phase == Phase.Situation)
+                {
+                    _dialogue.Ask(Strings.Scene(_clientName), _node.Situation, _shownTexts, Choose);
+                    _phase = Phase.Choosing;
+                }
+                else if (_phase == Phase.Ending) ProceedAfterFail();
                 else FinishChoice();
                 return;
             }

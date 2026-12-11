@@ -387,7 +387,12 @@ namespace EyeMaze
             if (!n.Collapsed && settings.Length > 0) y = AddItem(n, ItemKind.Info, index, settings, "", y);
             if (e.Section == DialogueSourceDocument.SECTION_SCENE)
             {
-                if (!n.Collapsed) y = AddItem(n, ItemKind.Text, index, e.Text, "", y, 0);
+                if (n.Collapsed) y = AddItem(n, ItemKind.Info, index, $"{Mathf.Max(1, e.Texts.Count)}줄", "", y);
+                else
+                {
+                    for (int t = 0; t < e.Texts.Count; t++) y = AddItem(n, ItemKind.Text, index, e.Texts[t], "", y, t);
+                    if (e.Texts.Count == 0) y = AddItem(n, ItemKind.Text, index, "", "", y, 0);
+                }
                 if (_doc.ChoicesOf(index).Count == 0) y = AddItem(n, ItemKind.Info, index, e.Get("trigger").Length > 0 ? "선택지 없음: 한마디 장면" : "선택지 없음", "", y);
             }
             else if (n.Collapsed) y = AddItem(n, ItemKind.Info, index, $"{e.Texts.Count}줄", "", y);
