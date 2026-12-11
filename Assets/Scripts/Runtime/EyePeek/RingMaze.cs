@@ -16,7 +16,6 @@ namespace EyeMaze
     public class RingMaze : MonoBehaviour
     {
         private const int ARC_SEGMENTS = 8;
-        private const int NODE_SEGMENTS = 20;
         private const int MAX_CHECK_STATES = 4000000;
 
         // 새 미로가 나타나는 동안 되돌릴 선 하나의 원래 굵기와 색, 그 선이 나타나는 단계
@@ -59,16 +58,14 @@ namespace EyeMaze
         [SerializeField] private Color _selectedWallColor = new Color(1f, 0.85f, 0.1f, 1f);
         [Tooltip("고른 층 전체에 까는 띠의 색. 어느 층을 골랐는지 영역으로 보여 준다")]
         [SerializeField] private Color _selectedBandColor = new Color(1f, 0.85f, 0.1f, 0.12f);
-        [Tooltip("고른 층에서 함께 도는 것(회전 노드, 워프홀)의 선 두께 배율")]
-        [SerializeField, Min(1f)] private float _selectedMoverWidthScale = 1.8f;
-        [Tooltip("노드 크기의 기준. 워프홀 크기와 기즈모에 쓴다. 노드 그림의 크기는 노드 프리팹에서 정한다")]
+        [Tooltip("기즈모에 그리는 노드 크기. 노드와 워프홀 그림의 크기는 각 프리팹에서 정한다")]
         [SerializeField, Min(0.01f)] private float _nodeRadius = 0.13f;
-        [Tooltip("워프홀 선 두께")]
-        [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
         [Tooltip("회전 노드 프리팹. 층과 함께 돈다")]
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
+        [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
+        [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 곧 부서질 듯 파르르 떠는 폭. 0이면 떨지 않는다")]
         [SerializeField, Min(0f)] private float _oneShotShake = 0.02f;
         [Tooltip("사라지는 노드가 한 번 떨고 다음에 떨 때까지의 시간(초)")]
@@ -102,8 +99,9 @@ namespace EyeMaze
         // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 선
         private Transform[] _ringRoots = new Transform[0];
         private List<LineRenderer>[] _ringWalls = new List<LineRenderer>[0];
-        // 층마다 그 층과 함께 도는 회전 노드와 워프홀의 선
-        private List<LineRenderer>[] _ringMovers = new List<LineRenderer>[0];
+        // 워프홀 구멍마다의 그림과 놓인 층
+        private readonly List<RingWarpView> _warpViews = new List<RingWarpView>();
+        private readonly List<int> _warpRings = new List<int>();
         // 고른 층 전체에 까는 띠
         private LineRenderer _selectedBand;
         // 층마다 실제 회전(칸)과 화면에 보이는 회전
@@ -261,7 +259,8 @@ namespace EyeMaze
             // 뗀 묶음이 지워진 뒤에도 Update가 옛 층 묶음을 돌리지 않게 층을 비운다.
             _ringRoots = new Transform[0];
             _ringWalls = new List<LineRenderer>[0];
-            _ringMovers = new List<LineRenderer>[0];
+            _warpViews.Clear();
+            _warpRings.Clear();
             _turns = new int[0];
             _shownTurns = new float[0];
             _nodeViews = new RingNodeView[0];
@@ -288,10 +287,14 @@ namespace EyeMaze
                 color.a *= a;
                 Shapes.SetColor(entry.Line, color);
             }
-            // 노드 그림은 놓인 층과 같은 단계에 진해진다.
+            // 노드와 워프홀 그림은 놓인 층과 같은 단계에 진해진다.
             for (int i = 0; i < _nodeViews.Length; i++)
             {
                 if (_ringRoots.Length - Layout.Node(i).Ring == step) _nodeViews[i].SetLook(a, 1f);
+            }
+            for (int i = 0; i < _warpViews.Count; i++)
+            {
+                if (_ringRoots.Length - _warpRings[i] == step) _warpViews[i].SetLook(a);
             }
         }
 
@@ -308,6 +311,7 @@ namespace EyeMaze
             }
             _appearLines.Clear();
             foreach (RingNodeView view in _nodeViews) view.SetLook(1f, 1f);
+            foreach (RingWarpView view in _warpViews) view.SetLook(1f);
         }
 
         /// <summary>
@@ -457,7 +461,8 @@ namespace EyeMaze
             _drawing.transform.SetParent(transform, false);
             _ringRoots = new Transform[ringCount];
             _ringWalls = new List<LineRenderer>[ringCount];
-            _ringMovers = new List<LineRenderer>[ringCount];
+            _warpViews.Clear();
+            _warpRings.Clear();
             _turns = new int[ringCount];
             _shownTurns = new float[ringCount];
 
@@ -476,7 +481,6 @@ namespace EyeMaze
                 root.transform.SetParent(_drawing.transform, false);
                 _ringRoots[r] = root.transform;
                 _ringWalls[r] = new List<LineRenderer>();
-                _ringMovers[r] = new List<LineRenderer>();
                 RingLayer ring = layout.Ring(r);
 
                 // 동공을 감싸는 경계는 층과 함께 돌지 않게 미로 그림 바로 아래에 그린다.
@@ -514,7 +518,7 @@ namespace EyeMaze
             RingNode n = Layout.Node(node);
             bool rotating = n.Kind == RingNodeKind.Rotating;
             Transform parent = rotating ? _ringRoots[n.Ring] : _drawing.transform;
-            RingNodeView view = PlaceNodePrefab(rotating ? _rotatingNodePrefab : _fixedNodePrefab, parent);
+            RingNodeView view = PlacePrefab(rotating ? _rotatingNodePrefab : _fixedNodePrefab, parent);
             view.name = rotating ? $"노드 {node}" : $"고정 노드 {node}";
             view.transform.localPosition = CellPoint(n.Ring, n.Sector);
             view.transform.localScale = Vector3.one * SizeScale;
@@ -524,13 +528,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 프리팹을 parent 아래에 놓는다. 에디트 모드 미리보기에서는 프리팹과 연결된 인스턴스로 놓아, Hierarchy에서 프리팹으로 보이고 노드 프리팹을 고치면 바로 반영되게 한다.
-        /// 노드 프리팹 prefab과 부모 parent를 사용하며, 놓은 노드 그림을 반환한다.
+        /// 노드나 워프홀 프리팹을 parent 아래에 놓는다. 에디트 모드 미리보기에서는 프리팹과 연결된 인스턴스로 놓아, Hierarchy에서 프리팹으로 보이고 프리팹을 고치면 바로 반영되게 한다.
+        /// 프리팹 prefab과 부모 parent를 사용하며, 놓은 오브젝트의 그 컴포넌트를 반환한다.
         /// </summary>
-        private static RingNodeView PlaceNodePrefab(RingNodeView prefab, Transform parent)
+        private static T PlacePrefab<T>(T prefab, Transform parent) where T : Component
         {
 #if UNITY_EDITOR
-            if (!Application.isPlaying) return ((GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab.gameObject, parent)).GetComponent<RingNodeView>();
+            if (!Application.isPlaying) return ((GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab.gameObject, parent)).GetComponent<T>();
 #endif
             return Instantiate(prefab, parent, false);
         }
@@ -579,8 +583,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 워프홀 한 쌍을 그린다. 구멍마다 겹친 두 원이며, 놓인 층 묶음 아래에 그려 층과 함께 돈다. 쌍마다 색이 다르다.
-        /// warp 번호를 사용하며, 구멍 두 개의 선을 만든다.
+        /// 워프홀 한 쌍을 놓는다. 구멍마다 워프홀 프리팹을 놓인 층 묶음 아래에 놓아 층과 함께 돌고, 쌍마다 색이 다르다.
+        /// warp 번호와 _warpColors를 사용하며, 구멍 두 개를 놓는다.
         /// </summary>
         private void BuildWarp(int warp)
         {
@@ -591,23 +595,18 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 워프홀 구멍 하나를 겹친 두 원으로 그린다.
-        /// 이름 holeName, ring, 층 기준 sector, color를 사용하며, 그 층 묶음 아래에 선 두 개를 만든다.
+        /// 워프홀 구멍 하나를 워프홀 프리팹으로 그 층 묶음 아래에 놓고 쌍 색으로 칠한다.
+        /// 이름 holeName, ring, 층 기준 sector, color, _warpPrefab, SizeScale을 사용하며, _warpViews와 _warpRings에 더한다.
         /// </summary>
         private void BuildWarpHole(string holeName, int ring, int sector, Color color)
         {
-            Vector3 center = CellPoint(ring, sector);
-            float nodeRadius = _nodeRadius * SizeScale;
-            float[] radii = { nodeRadius * 1.2f, nodeRadius * 0.6f };
-            for (int k = 0; k < radii.Length; k++)
-            {
-                LineRenderer circle = CreateLine($"{holeName} {k}", _ringRoots[ring], _nodeWidth);
-                _ringMovers[ring].Add(circle);
-                Vector3[] points = new Vector3[NODE_SEGMENTS];
-                for (int i = 0; i < NODE_SEGMENTS; i++) points[i] = center + Shapes.Polar(radii[k], 360f * i / NODE_SEGMENTS);
-                Shapes.SetPoints(circle, points, true);
-                Shapes.SetColor(circle, color);
-            }
+            RingWarpView view = PlacePrefab(_warpPrefab, _ringRoots[ring]);
+            view.name = holeName;
+            view.transform.localPosition = CellPoint(ring, sector);
+            view.transform.localScale = Vector3.one * SizeScale;
+            view.SetColor(color);
+            _warpViews.Add(view);
+            _warpRings.Add(ring);
         }
 
         /// <summary>
@@ -674,7 +673,8 @@ namespace EyeMaze
             _backdrop = null;
             _ringRoots = new Transform[0];
             _ringWalls = new List<LineRenderer>[0];
-            _ringMovers = new List<LineRenderer>[0];
+            _warpViews.Clear();
+            _warpRings.Clear();
             _nodeViews = new RingNodeView[0];
             _vanishT = new float[0];
             _backdropShown = false;
@@ -698,8 +698,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
-        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 워프홀을 굵게, 회전 노드를 크게 그린다.
-        /// _selectedRing과 Layout을 사용하며, _ringWalls, _ringMovers, 노드 그림의 고른 층 표시, _selectedBand를 바꾼다.
+        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 회전 노드와 워프홀을 크게 그린다.
+        /// _selectedRing과 Layout을 사용하며, _ringWalls, 노드와 워프홀 그림의 고른 층 표시, _selectedBand를 바꾼다.
         /// </summary>
         private void PaintRings()
         {
@@ -708,9 +708,8 @@ namespace EyeMaze
                 bool selected = r == _selectedRing;
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
                 foreach (LineRenderer line in _ringWalls[r]) Shapes.SetColor(line, color);
-                float scale = selected ? _selectedMoverWidthScale : 1f;
-                foreach (LineRenderer line in _ringMovers[r]) line.widthMultiplier = _nodeWidth * scale;
             }
+            for (int i = 0; i < _warpViews.Count; i++) _warpViews[i].SetSelected(_warpRings[i] == _selectedRing);
 
             for (int i = 0; i < _nodeViews.Length; i++)
             {
