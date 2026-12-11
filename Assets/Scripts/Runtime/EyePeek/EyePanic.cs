@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 using UnityEngine;
 
 using TMPro;
@@ -11,6 +14,8 @@ namespace EyeMaze
     public class EyePanic : MonoBehaviour
     {
         [Header("연결")]
+        [Tooltip("동요 문구(@panic)를 읽는 대사 CSV. 비우면 아래 인스펙터의 말을 쓴다")]
+        [SerializeField] private TextAsset _dialogueCsv;
         [Tooltip("눈 안의 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
         [Tooltip("눈을 비추는 카메라")]
@@ -69,6 +74,8 @@ namespace EyeMaze
         // 동요 전의 홍채 색과 흔들 오브젝트들의 자리
         private Color _savedTint;
         private Vector3[] _basePositions;
+        // 이번 동요에서 쓰는 말 목록 (CSV 우선, 없으면 인스펙터 _words)
+        private string[] _activeWords;
 
         /// <summary>동요하는 중인지</summary>
         public bool IsActive => _t >= 0f;
@@ -102,10 +109,34 @@ namespace EyeMaze
         public void Begin()
         {
             if (IsActive) return;
+            _activeWords = LoadWords();
             _savedTint = _eye.EmotionTint;
             for (int i = 0; i < _shakeTargets.Length; i++) _basePositions[i] = _shakeTargets[i].localPosition;
             _t = 0f;
             _spawned = 0;
+        }
+
+        /// <summary>
+        /// 동요에 쓸 말 목록을 구한다. 대사 CSV의 @panic 줄이 있으면 그 줄들을 쓰고, 없으면 인스펙터의 _words를 쓴다.
+        /// _dialogueCsv와 _words를 사용하며, 말 배열을 반환한다.
+        /// </summary>
+        private string[] LoadWords()
+        {
+            if (_dialogueCsv != null)
+            {
+                string raw = EndingScript.Get(_dialogueCsv)?.Text(EndingScript.Panic);
+                if (!string.IsNullOrEmpty(raw))
+                {
+                    var list = new List<string>();
+                    foreach (string line in raw.Split('\n'))
+                    {
+                        string trimmed = line.Trim();
+                        if (trimmed.Length > 0) list.Add(trimmed);
+                    }
+                    if (list.Count > 0) return list.ToArray();
+                }
+            }
+            return _words != null && _words.Length > 0 ? _words : Array.Empty<string>();
         }
 
         /// <summary>
@@ -128,13 +159,14 @@ namespace EyeMaze
         private void Spawn(int index)
         {
             TMP_Text label = _labels[index];
-            label.text = Strings.Scene(_words[index % _words.Length]);
+            string[] words = _activeWords != null && _activeWords.Length > 0 ? _activeWords : _words;
+            label.text = words != null && words.Length > 0 ? Strings.Scene(words[index % words.Length]) : "";
             // 원을 나눠 차례로 돌아가며 놓아, 말이 한쪽에 몰리지 않게 한다.
-            float angle = index * 137.5f + Random.Range(-20f, 20f);
-            float radius = Mathf.Lerp(_innerRadius, _outerRadius, Mathf.Sqrt(Random.value));
+            float angle = index * 137.5f + UnityEngine.Random.Range(-20f, 20f);
+            float radius = Mathf.Lerp(_innerRadius, _outerRadius, Mathf.Sqrt(UnityEngine.Random.value));
             _spots[index] = Shapes.Polar(radius, angle);
-            _sizes[index] = Random.Range(_wordSize.x, _wordSize.y);
-            _tilts[index] = Random.Range(-_wordTilt, _wordTilt);
+            _sizes[index] = UnityEngine.Random.Range(_wordSize.x, _wordSize.y);
+            _tilts[index] = UnityEngine.Random.Range(-_wordTilt, _wordTilt);
             _bornAt[index] = _t;
             label.enabled = true;
         }
