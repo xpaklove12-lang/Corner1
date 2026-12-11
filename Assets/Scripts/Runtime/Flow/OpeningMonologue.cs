@@ -216,6 +216,7 @@ namespace EyeMaze
         private void FinishMonologue()
         {
             _finishing = true;
+            PlayMetrics.PrologueEnd();
             Typewriter.SetText(_text, "");
             if (_nextMark != null) _nextMark.enabled = false;
             // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
@@ -246,6 +247,7 @@ namespace EyeMaze
         {
             _playing = true;
             _finishing = false;
+            PlayMetrics.PrologueBegin();
             _index = 0;
             _choices.Reset();
             SetGroup(1f, true);

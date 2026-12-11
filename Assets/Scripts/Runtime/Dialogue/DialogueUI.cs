@@ -239,6 +239,7 @@ namespace EyeMaze
             // 씬에 켜 둔 채 저장된 창을 처음 끌 때는 소리를 내지 않는다.
             if (_choiceWindow != null && choicesSeen != _choiceWindowShown) GameSound.Play(choicesSeen ? SoundCue.PanelOpen : SoundCue.PanelClose);
             _choiceWindowShown = choicesSeen;
+            if (choicesReady && !_choicesReady) PlayMetrics.ChoiceShown();
             _choicesReady = choicesReady;
             // 대화 칸 글이나 상황 창 글이 바뀌면 앞 줄에서 낸 소리를 끊도록 알림 추가
             string lineKey = raw + "\n\u0001" + (ModalInput.IsOpen(Modal.Situation) ? sit : "");

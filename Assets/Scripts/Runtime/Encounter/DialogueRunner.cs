@@ -185,6 +185,7 @@ namespace EyeMaze
             if (_response.JustFinished || !_ctx.Setup.AcceptInput) return;
             // 공통 선택지를 고른 순간 고르는 소리를 낸다.
             GameSound.Play(SoundCue.Select);
+            PlayMetrics.ChoiceMade("dialogue", -1);
             if (_ctx.Combine.Active && _ctx.Judge.CanResumeMaze) _ctx.Combine.Cancel();
             else if (_ctx.Judge.CanResumeMaze) _ctx.Explorer.ResumeMaze();
             else ReturnToStart();
@@ -208,10 +209,12 @@ namespace EyeMaze
             {
                 // 뒤로가기를 고른 순간 고르는 소리를 낸다.
                 GameSound.Play(SoundCue.Select);
+                PlayMetrics.ChoiceMade("dialogue", index);
                 GoBack();
                 return;
             }
             if (index >= visible.Count) return;
+            PlayMetrics.ChoiceMade("dialogue", index);
             int choiceIndex = visible[index];
             DialogueScript.Choice o = node.Choices[choiceIndex];
             if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
