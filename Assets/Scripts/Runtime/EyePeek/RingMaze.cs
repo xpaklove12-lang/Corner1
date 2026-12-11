@@ -74,6 +74,20 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
+        [Tooltip("고정 노드를 칸 모양 판으로 그릴 때 칸 경계에서 판 테두리까지 들이는 거리")]
+        [SerializeField, Min(0f)] private float _tileInset = 0.07f;
+        [Tooltip("칸 모양 판의 테두리 두께")]
+        [SerializeField, Min(0.005f)] private float _tileOutlineWidth = 0.05f;
+        [Tooltip("사라지는 고정 노드의 끊긴 테두리 토막 두께")]
+        [SerializeField, Min(0.005f)] private float _tileDashWidth = 0.0275f;
+        [Tooltip("끊긴 테두리 토막 하나와 틈을 합친 길이")]
+        [SerializeField, Min(0.01f)] private float _tileDashPeriod = 0.11f;
+        [Tooltip("끊긴 테두리에서 토막이 차지하는 비율")]
+        [SerializeField, Range(0.1f, 0.9f)] private float _tileDashFill = 0.6f;
+        [Tooltip("칸 모양 판 뒤 그림자가 판보다 바깥으로 번지는 거리")]
+        [SerializeField, Min(0f)] private float _tileShadowSpread = 0.05f;
+        [Tooltip("칸 모양 판 그림(속, 그림자, 서 있음 표시)을 만들 때 미로 길이 1에 쓰는 픽셀 수")]
+        [SerializeField, Min(50f)] private float _tilePixelsPerUnit = 400f;
         [Tooltip("고정 노드가 놓인 층을 다 돌린 뒤 버티던 노드가 원래대로 돌아오는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _fixedHoldFadeSeconds = 0.35f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
@@ -535,8 +549,152 @@ namespace EyeMaze
             view.transform.localPosition = CellPoint(n.Ring, n.Sector);
             view.transform.localScale = Vector3.one * SizeScale;
             view.Setup(NodeDirection(n.Direction, SectorAngle(n.Sector)), n.OneShot);
+            if (!rotating) BuildTile(view, n);
             _nodeViews[node] = view;
             _vanishT[node] = -1f;
+        }
+
+        /// <summary>
+        /// 고정 노드를 그 칸 모양의 판으로 그린다. 칸 경계에서 _tileInset만큼 들인 판의 속, 그림자, 서 있음 표시 그림을 칸에 맞춰 만들고, 테두리는 막대 조각으로 잇는다.
+        /// 판은 칸 크기를 따르므로 노드 크기 배율을 쓰지 않고, 꺾쇠만 층 수 배율로 키운다. 노드 view, 노드 배치 n, 판 설정과 층 반지름, 칸 수를 사용하며, 노드 그림과 테두리 조각을 바꾼다.
+        /// </summary>
+        private void BuildTile(RingNodeView view, RingNode n)
+        {
+            view.transform.localScale = Vector3.one;
+            view.Pointer.localScale = Vector3.one * SizeScale;
+            float rIn = InnerRadius(n.Ring) + _tileInset;
+            float rOut = OuterRadius(n.Ring) - _tileInset;
+            float centerAngle = SectorAngle(n.Sector);
+            float half = 180f / Layout.Sectors;
+            Vector3 center = CellPoint(n.Ring, n.Sector);
+            if (rOut <= rIn) return;
+
+            float corner = _tileOutlineWidth * 0.5f;
+            Sprite fill = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, 0f);
+            Sprite shadow = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, _tileShadowSpread);
+            Sprite rest = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, 0f);
+            view.UseTile(fill, shadow, rest);
+
+            List<Vector3> outline = TileOutline(center, rIn, rOut, centerAngle, half, _tileInset);
+            Color color = view.OutlineColor;
+            for (int i = 0; i < outline.Count; i++)
+            {
+                PlaceBar($"판 테두리 {i}", view.OutlineRoot, outline[i], outline[(i + 1) % outline.Count], color, _tileOutlineWidth).sortingOrder = view.OutlineRoot.GetComponent<SpriteRenderer>().sortingOrder;
+            }
+            PlaceTileDashes(view, outline, color);
+        }
+
+        /// <summary>
+        /// 칸 모양 판 테두리의 점들을 구한다. 바깥 호, 한쪽 옆변, 안쪽 호, 다른 옆변 순서의 닫힌 다각형이며, 옆변은 칸 경계선에서 inset만큼 안으로 평행하게 들인 선이다.
+        /// 판 가운데 center, 안쪽과 바깥 반지름, 칸 가운데 각도와 절반 폭(도), inset을 사용하며, 판 가운데 기준 점들을 반환한다.
+        /// </summary>
+        private static List<Vector3> TileOutline(Vector3 center, float rIn, float rOut, float centerAngle, float half, float inset)
+        {
+            const int ARC_POINTS = 16;
+            var points = new List<Vector3>();
+            float outerReach = half - Mathf.Asin(Mathf.Clamp01(inset / rOut)) * Mathf.Rad2Deg;
+            float innerReach = half - Mathf.Asin(Mathf.Clamp01(inset / rIn)) * Mathf.Rad2Deg;
+            for (int k = 0; k <= ARC_POINTS; k++) points.Add(Shapes.Polar(rOut, centerAngle + Mathf.Lerp(outerReach, -outerReach, k / (float)ARC_POINTS)) - center);
+            for (int k = 0; k <= ARC_POINTS; k++) points.Add(Shapes.Polar(rIn, centerAngle + Mathf.Lerp(-innerReach, innerReach, k / (float)ARC_POINTS)) - center);
+            return points;
+        }
+
+        /// <summary>
+        /// 사라지는 고정 노드의 끊긴 테두리를 판 테두리를 따라 짧은 막대로 놓는다. 토막과 틈은 둘레 길이에 맞춰 고르게 나눈다.
+        /// 노드 view, 테두리 점 outline, color, 끊긴 테두리 설정을 사용하며, view의 끊긴 테두리 아래에 막대를 놓는다.
+        /// </summary>
+        private void PlaceTileDashes(RingNodeView view, List<Vector3> outline, Color color)
+        {
+            var along = new float[outline.Count + 1];
+            for (int i = 0; i < outline.Count; i++) along[i + 1] = along[i] + Vector3.Distance(outline[i], outline[(i + 1) % outline.Count]);
+            float total = along[outline.Count];
+            int count = Mathf.Max(4, Mathf.RoundToInt(total / _tileDashPeriod));
+            float period = total / count;
+            int order = view.DashedRoot.GetComponent<SpriteRenderer>().sortingOrder;
+            for (int d = 0; d < count; d++)
+            {
+                float from = d * period;
+                float to = from + period * _tileDashFill;
+                // 토막이 꺾이는 자리를 지나면 꺾인 점에서 나눠 놓아 모서리를 따라 휜다.
+                Vector3 previous = OutlinePointAt(outline, along, from);
+                for (int i = 1; i < along.Length - 1; i++)
+                {
+                    if (along[i] <= from || along[i] >= to) continue;
+                    Vector3 corner = outline[i % outline.Count];
+                    PlaceBar($"판 끊긴 테두리 {d}", view.DashedRoot, previous, corner, color, _tileDashWidth).sortingOrder = order;
+                    previous = corner;
+                }
+                PlaceBar($"판 끊긴 테두리 {d}", view.DashedRoot, previous, OutlinePointAt(outline, along, to), color, _tileDashWidth).sortingOrder = order;
+            }
+        }
+
+        /// <summary>
+        /// 닫힌 테두리를 따라 처음부터 distance만큼 간 점을 구한다.
+        /// 테두리 점 outline, 점마다의 누적 거리 along, distance를 사용하며, 그 점을 반환한다.
+        /// </summary>
+        private static Vector3 OutlinePointAt(List<Vector3> outline, float[] along, float distance)
+        {
+            for (int i = 1; i < along.Length; i++)
+            {
+                if (along[i] < distance) continue;
+                float length = along[i] - along[i - 1];
+                float t = length > 0f ? (distance - along[i - 1]) / length : 0f;
+                return Vector3.Lerp(outline[i - 1], outline[i % outline.Count], t);
+            }
+            return outline[0];
+        }
+
+        /// <summary>
+        /// 칸 모양 판 그림 하나를 텍스처로 그려 스프라이트로 만든다. 판 가운데가 스프라이트 기준점이고, 모서리는 corner만큼 둥글며, spread만큼 바깥으로 넓힌다.
+        /// 판 가운데 center, 안쪽과 바깥 반지름, 칸 가운데 각도와 절반 폭(도), 옆변을 들인 거리 inset, corner, spread, _tilePixelsPerUnit을 사용하며, 흰 판 스프라이트를 반환한다.
+        /// </summary>
+        private Sprite TileSprite(Vector3 center, float rIn, float rOut, float centerAngle, float half, float inset, float corner, float spread)
+        {
+            // 판을 corner만큼 줄인 모양까지의 거리에서 corner를 빼면 모서리가 둥근 판이 된다.
+            float innerR = rIn - spread + corner;
+            float outerR = rOut + spread - corner;
+            float sideInset = inset - spread + corner;
+            float round = corner + spread;
+            float a0 = (centerAngle + half) * Mathf.Deg2Rad;
+            float a1 = (centerAngle - half) * Mathf.Deg2Rad;
+            // 옆변 경계선의 안쪽을 향하는 법선
+            Vector2 n0 = new Vector2(Mathf.Sin(a0), -Mathf.Cos(a0));
+            Vector2 n1 = new Vector2(-Mathf.Sin(a1), Mathf.Cos(a1));
+
+            List<Vector3> bounds = TileOutline(center, rIn - spread, rOut + spread, centerAngle, half, Mathf.Max(0f, inset - spread));
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            foreach (Vector3 p in bounds) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
+            float pad = 2f / _tilePixelsPerUnit;
+            min -= Vector2.one * pad;
+            max += Vector2.one * pad;
+            int width = Mathf.Max(4, Mathf.CeilToInt((max.x - min.x) * _tilePixelsPerUnit));
+            int height = Mathf.Max(4, Mathf.CeilToInt((max.y - min.y) * _tilePixelsPerUnit));
+
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    Vector2 local = min + new Vector2((x + 0.5f) / _tilePixelsPerUnit, (y + 0.5f) / _tilePixelsPerUnit);
+                    Vector2 q = local + (Vector2)center;
+                    float radial = Mathf.Max(innerR - q.magnitude, q.magnitude - outerR);
+                    float side = Mathf.Max(sideInset - Vector2.Dot(q, n0), sideInset - Vector2.Dot(q, n1));
+                    float distance = radial > 0f && side > 0f ? Mathf.Sqrt(radial * radial + side * side) : Mathf.Max(radial, side);
+                    float coverage = Mathf.Clamp01(0.5f - (distance - round) * _tilePixelsPerUnit);
+                    pixels[y * width + x] = new Color32(255, 255, 255, (byte)(coverage * 255f));
+                }
+            }
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            Vector2 pivot = new Vector2(-min.x / (max.x - min.x), -min.y / (max.y - min.y));
+            Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height), pivot, _tilePixelsPerUnit);
+            if (!Application.isPlaying)
+            {
+                texture.hideFlags = HideFlags.DontSave;
+                sprite.hideFlags = HideFlags.DontSave;
+            }
+            return sprite;
         }
 
         /// <summary>

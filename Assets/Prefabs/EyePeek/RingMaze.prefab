@@ -74,6 +74,13 @@ MonoBehaviour:
   _nodeRadius: 0.17
   _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
   _fixedNodePrefab: {fileID: 3763563413605201937, guid: e2402ae4d796cb145b06109fd751a2b4, type: 3}
+  _tileInset: 0.07
+  _tileOutlineWidth: 0.05
+  _tileDashWidth: 0.0275
+  _tileDashPeriod: 0.11
+  _tileDashFill: 0.6
+  _tileShadowSpread: 0.05
+  _tilePixelsPerUnit: 400
   _fixedHoldFadeSeconds: 0.35
   _warpPrefab: {fileID: 1817509217319657234, guid: c4a34257d9cb3bb4eaa64254a2623a71, type: 3}
   _vanishSeconds: 0.35

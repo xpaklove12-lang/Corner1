@@ -83,6 +83,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingNodeView
   _body: {fileID: 3360516819628832039}
+  _fill: {fileID: 3412371275533653159}
+  _shadow: {fileID: 743979483271467809}
   _outline: {fileID: 3973015210074047302}
   _dashed: {fileID: 4953408516333414616}
   _pointer: {fileID: 7920616394878833}

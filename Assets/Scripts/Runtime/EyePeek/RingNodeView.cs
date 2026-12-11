@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 
 namespace EyeMaze
@@ -12,6 +14,10 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("노드 그림을 모두 담는 묶음. 크기 변화는 이 묶음에 준다")]
         [SerializeField] private Transform _body;
+        [Tooltip("노드 속을 옅게 채우는 그림")]
+        [SerializeField] private SpriteRenderer _fill;
+        [Tooltip("노드 뒤에 까는 어두운 그림자")]
+        [SerializeField] private SpriteRenderer _shadow;
         [Tooltip("보통 노드의 이어진 테두리")]
         [SerializeField] private SpriteRenderer _outline;
         [Tooltip("사라지는 노드의 끊긴 테두리")]
@@ -39,9 +45,48 @@ namespace EyeMaze
         private float _hold;
         private Color _restBaseColor;
         private bool _restCaptured;
+        // 칸 모양 판으로 그릴 때 이 노드가 만들어 가진 그림. 노드가 없어질 때 함께 지운다.
+        private readonly List<Object> _ownedArt = new List<Object>();
 
         /// <summary>노드 그림을 모두 담는 묶음. 노드에 덧붙이는 그림도 이 아래에 두면 함께 옅어지고 커진다.</summary>
         public Transform Body => _body;
+        /// <summary>보통 노드 테두리를 담는 오브젝트. 칸 모양 판의 테두리 조각은 이 아래에 둔다.</summary>
+        public Transform OutlineRoot => _outline.transform;
+        /// <summary>끊긴 테두리를 담는 오브젝트. 칸 모양 판의 끊긴 테두리 조각은 이 아래에 둔다.</summary>
+        public Transform DashedRoot => _dashed.transform;
+        /// <summary>방향 꺾쇠를 담는 오브젝트</summary>
+        public Transform Pointer => _pointer;
+        /// <summary>테두리 색</summary>
+        public Color OutlineColor => _outline.color;
+
+        void OnDestroy()
+        {
+            foreach (Object art in _ownedArt)
+            {
+                if (art != null) DestroyImmediate(art);
+            }
+            _ownedArt.Clear();
+        }
+
+        /// <summary>
+        /// 노드를 칸 모양 판으로 그리게 그림을 바꾼다. 속, 그림자, 서 있음 표시를 받은 스프라이트로 바꾸고, 프리팹의 테두리 스프라이트는 비워 테두리 조각을 대신 쓰게 한다.
+        /// 받은 스프라이트와 그 텍스처는 이 노드가 가지고 있다가 노드가 없어질 때 지운다. fill, shadow, rest 스프라이트를 사용하며, 그림과 _ownedArt를 바꾼다.
+        /// </summary>
+        public void UseTile(Sprite fill, Sprite shadow, Sprite rest)
+        {
+            _fill.sprite = fill;
+            _shadow.sprite = shadow;
+            _shadow.transform.localScale = Vector3.one;
+            _restMark.sprite = rest;
+            _outline.sprite = null;
+            _dashed.sprite = null;
+            foreach (Sprite sprite in new[] { fill, shadow, rest })
+            {
+                if (sprite == null || _ownedArt.Contains(sprite)) continue;
+                _ownedArt.Add(sprite);
+                _ownedArt.Add(sprite.texture);
+            }
+        }
 
         /// <summary>
         /// 날아갈 방향과 사라지는 노드인지에 맞춰 그림을 고른다. 사라지는 노드는 끊긴 테두리를, 보통 노드는 이어진 테두리를 보이고 꺾쇠를 방향으로 돌린다.
