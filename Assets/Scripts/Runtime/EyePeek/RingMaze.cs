@@ -74,6 +74,16 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
+        [Tooltip("고정 노드 양옆에서 그 층의 길을 따라 뻗어 노드를 붙잡아 두는 선의 색")]
+        [SerializeField] private Color _fixedStrapColor = new Color(0.5f, 1f, 0.55f, 0.7f);
+        [Tooltip("고정 노드를 붙잡는 선의 두께")]
+        [SerializeField, Min(0.005f)] private float _fixedStrapWidth = 0.025f;
+        [Tooltip("고정 노드를 붙잡는 선 끝 고정점의 지름")]
+        [SerializeField, Min(0f)] private float _fixedStrapPin = 0.06f;
+        [Tooltip("붙잡는 선이 칸 끝까지 뻗는 정도 (칸 절반 폭에 대한 비율)")]
+        [SerializeField, Range(0.3f, 1f)] private float _fixedStrapReach = 0.8f;
+        [Tooltip("붙잡는 선이 노드 가운데에서 떨어져 시작하는 거리. 노드 테두리 바로 바깥에 둔다")]
+        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.21f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
@@ -528,8 +538,46 @@ namespace EyeMaze
             view.transform.localPosition = CellPoint(n.Ring, n.Sector);
             view.transform.localScale = Vector3.one * SizeScale;
             view.Setup(NodeDirection(n.Direction, SectorAngle(n.Sector)), n.OneShot);
+            if (!rotating) PlaceStraps(view, n);
             _nodeViews[node] = view;
             _vanishT[node] = -1f;
+        }
+
+        /// <summary>
+        /// 고정 노드 양옆에서 그 층의 길(호)을 따라 칸 끝 가까이까지 뻗는 선과 끝 고정점을 놓아, 노드가 그 자리에 붙잡혀 있음을 보인다.
+        /// 선은 노드 그림 묶음 아래에 두어 노드와 함께 옅어지고 사라진다. 노드 view, 노드 배치 n, 붙잡는 선 설정, 층 반지름, 칸 수, SizeScale을 사용하며, 선과 고정점을 놓는다.
+        /// </summary>
+        private void PlaceStraps(RingNodeView view, RingNode n)
+        {
+            if (_fixedStrapColor.a <= 0f) return;
+            const int SEGMENTS = 6;
+            Transform body = view.Body;
+            float scale = Mathf.Max(1e-4f, SizeScale);
+            float radius = MidRadius(n.Ring);
+            float center = SectorAngle(n.Sector);
+            float start = _fixedStrapStart * SizeScale / radius * Mathf.Rad2Deg;
+            float end = 180f / Layout.Sectors * _fixedStrapReach;
+            if (end <= start) return;
+            for (int side = -1; side <= 1; side += 2)
+            {
+                Vector3 previous = body.InverseTransformPoint(transform.TransformPoint(Shapes.Polar(radius, center + side * start)));
+                for (int k = 1; k <= SEGMENTS; k++)
+                {
+                    float angle = center + side * Mathf.Lerp(start, end, k / (float)SEGMENTS);
+                    Vector3 next = body.InverseTransformPoint(transform.TransformPoint(Shapes.Polar(radius, angle)));
+                    PlaceBar($"붙잡는 선 {(side < 0 ? "왼" : "오른")} {k}", body, previous, next, _fixedStrapColor, _fixedStrapWidth / scale).sortingOrder = _sortingOrder;
+                    previous = next;
+                }
+                if (_fixedStrapPin <= 0f) continue;
+                SpriteRenderer pin = PlacePrefab(_discPrefab, body);
+                pin.name = $"고정점 {(side < 0 ? "왼" : "오른")}";
+                pin.transform.localPosition = previous;
+                pin.transform.localScale = Vector3.one * (_fixedStrapPin / scale);
+                Color pinColor = _fixedStrapColor;
+                pinColor.a = 1f;
+                pin.color = pinColor;
+                pin.sortingOrder = _sortingOrder + 1;
+            }
         }
 
         /// <summary>
@@ -662,19 +710,28 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 막대 조각 하나를 from에서 to까지 놓는다. 막대는 끝이 둥근 슬라이스 스프라이트라서, 두께만큼 크기를 키우고 길이는 슬라이스 크기로 맞춰 끝이 늘어나지 않게 한다.
+        /// 벽 두께로 막대 조각 하나를 from에서 to까지 놓는다. 막대는 끝이 둥근 슬라이스 스프라이트라서, 두께만큼 크기를 키우고 길이는 슬라이스 크기로 맞춰 끝이 늘어나지 않게 한다.
         /// 이름 barName, 부모 parent, 부모 기준 양 끝 from과 to, color, _barPrefab, _wallWidth, _sortingOrder를 사용하며, 놓은 막대를 반환한다.
         /// </summary>
         private SpriteRenderer PlaceBar(string barName, Transform parent, Vector3 from, Vector3 to, Color color)
+        {
+            return PlaceBar(barName, parent, from, to, color, _wallWidth);
+        }
+
+        /// <summary>
+        /// 막대 조각 하나를 두께 width로 from에서 to까지 놓는다. 두께만큼 크기를 키우고 길이는 슬라이스 크기로 맞춰 둥근 끝이 늘어나지 않게 한다.
+        /// 이름 barName, 부모 parent, 부모 기준 양 끝 from과 to, color, 부모 기준 두께 width, _barPrefab, _sortingOrder를 사용하며, 놓은 막대를 반환한다.
+        /// </summary>
+        private SpriteRenderer PlaceBar(string barName, Transform parent, Vector3 from, Vector3 to, Color color, float width)
         {
             SpriteRenderer bar = PlacePrefab(_barPrefab, parent);
             bar.name = barName;
             Vector3 delta = to - from;
             bar.transform.localPosition = (from + to) * 0.5f;
             bar.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-            bar.transform.localScale = Vector3.one * _wallWidth;
+            bar.transform.localScale = Vector3.one * width;
             // 막대 스프라이트는 높이가 1이고 양 끝이 반원이라, 둥근 끝까지 넣은 길이를 두께로 나눈 값이 슬라이스 가로 크기다.
-            bar.size = new Vector2((delta.magnitude + _wallWidth) / _wallWidth, 1f);
+            bar.size = new Vector2((delta.magnitude + width) / width, 1f);
             bar.sortingOrder = _sortingOrder;
             bar.color = color;
             return bar;

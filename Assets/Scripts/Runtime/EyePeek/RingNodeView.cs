@@ -33,6 +33,9 @@ namespace EyeMaze
         private Color _restBaseColor;
         private bool _restCaptured;
 
+        /// <summary>노드 그림을 모두 담는 묶음. 노드에 덧붙이는 그림도 이 아래에 두면 함께 옅어지고 커진다.</summary>
+        public Transform Body => _body;
+
         /// <summary>
         /// 날아갈 방향과 사라지는 노드인지에 맞춰 그림을 고른다. 사라지는 노드는 끊긴 테두리를, 보통 노드는 이어진 테두리를 보이고 꺾쇠를 방향으로 돌린다.
         /// 부모 기준 방향 direction과 oneShot을 사용하며, 테두리와 끊긴 테두리가 보이는지, _pointer의 회전을 바꾼다.
