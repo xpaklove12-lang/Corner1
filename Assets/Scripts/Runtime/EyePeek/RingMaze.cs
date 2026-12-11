@@ -81,11 +81,11 @@ namespace EyeMaze
         [Tooltip("못 박은 선 끝 못 머리의 지름")]
         [SerializeField, Min(0f)] private float _fixedStrapPin = 0.06f;
         [Tooltip("못 박은 선의 길이. 노드 테두리에서 못 머리까지")]
-        [SerializeField, Min(0f)] private float _fixedStrapLength = 0.11f;
+        [SerializeField, Min(0f)] private float _fixedStrapLength = 0.07f;
         [Tooltip("못 박은 선이 옆에서 안쪽이나 바깥쪽으로 기운 각도(도). 0이면 길을 따라 옆으로, 90이면 곧장 안쪽이나 바깥쪽으로 뻗는다")]
         [SerializeField, Range(0f, 90f)] private float _fixedStrapTilt = 40f;
         [Tooltip("못 박은 선이 시작하는 거리 (노드 가운데에서). 노드 테두리 바로 바깥에 둔다")]
-        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.2f;
+        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.17f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
