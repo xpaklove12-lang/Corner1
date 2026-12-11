@@ -88,6 +88,8 @@ MonoBehaviour:
   _pointer: {fileID: 7920616394878833}
   _restMark: {fileID: 8348349558598742561}
   _selectedScale: 1.12
+  _holdBrighten: 0.4
+  _holdScale: 1.08
 --- !u!1 &5099811633719656381
 GameObject:
   m_ObjectHideFlags: 0

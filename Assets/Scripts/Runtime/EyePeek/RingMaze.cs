@@ -74,6 +74,8 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
+        [Tooltip("고정 노드가 놓인 층을 다 돌린 뒤 버티던 노드가 원래대로 돌아오는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _fixedHoldFadeSeconds = 0.35f;
         [Tooltip("고정 노드 좌우에서 길을 따라 짧게 뻗어 나사로 박은 선의 색")]
         [SerializeField] private Color _fixedStrapColor = new Color(0.5f, 1f, 0.55f, 0.7f);
         [Tooltip("못 박은 선의 두께")]
@@ -138,6 +140,8 @@ namespace EyeMaze
         private RingNodeView[] _nodeViews = new RingNodeView[0];
         private int _gone;
         private float[] _vanishT = new float[0];
+        // 고정 노드마다 버티는 정도(0~1). 그 층이 도는 동안 1로, 다 돌면 서서히 0으로 간다.
+        private float[] _holdT = new float[0];
         // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
         private SpriteRenderer _backdrop;
         // 원판을 깔기 시작했는지와 깔린 정도(0~1)
@@ -196,6 +200,7 @@ namespace EyeMaze
                 return;
             }
             IsTurning = AnimateTurns();
+            AnimateHold();
             AnimateVanish();
             AnimateBackdrop();
         }
@@ -296,6 +301,7 @@ namespace EyeMaze
             _shownTurns = new float[0];
             _nodeViews = new RingNodeView[0];
             _vanishT = new float[0];
+            _holdT = new float[0];
             IsTurning = false;
             return old;
         }
@@ -525,6 +531,7 @@ namespace EyeMaze
 
             _nodeViews = new RingNodeView[layout.NodeCount];
             _vanishT = new float[layout.NodeCount];
+            _holdT = new float[layout.NodeCount];
             for (int i = 0; i < layout.NodeCount; i++) BuildNode(i);
             for (int i = 0; i < layout.WarpCount; i++) BuildWarp(i);
             PaintRings();
@@ -715,6 +722,7 @@ namespace EyeMaze
             _warpRings.Clear();
             _nodeViews = new RingNodeView[0];
             _vanishT = new float[0];
+            _holdT = new float[0];
             _backdropShown = false;
             _backdropT = 0f;
             _previewDirty = true;
@@ -806,6 +814,24 @@ namespace EyeMaze
                 ApplyRotation(r);
             }
             return turning;
+        }
+
+        /// <summary>
+        /// 고정 노드가 놓인 층이 도는 동안 그 노드가 버티는 표시를 하게 한다. 도는 동안에는 바로 버티고, 다 돌면 _fixedHoldFadeSeconds 동안 원래대로 돌아온다.
+        /// _turns, _shownTurns, Layout, _fixedHoldFadeSeconds를 사용하며, _holdT와 노드 그림의 버티는 정도를 바꾼다.
+        /// </summary>
+        private void AnimateHold()
+        {
+            for (int i = 0; i < _nodeViews.Length; i++)
+            {
+                RingNode n = Layout.Node(i);
+                if (n.Kind != RingNodeKind.Fixed) continue;
+                bool turning = _shownTurns[n.Ring] != _turns[n.Ring];
+                float next = turning ? 1f : Mathf.MoveTowards(_holdT[i], 0f, Time.deltaTime / _fixedHoldFadeSeconds);
+                if (next == _holdT[i]) continue;
+                _holdT[i] = next;
+                _nodeViews[i].SetHold(Mathf.SmoothStep(0f, 1f, next));
+            }
         }
 
         /// <summary>
