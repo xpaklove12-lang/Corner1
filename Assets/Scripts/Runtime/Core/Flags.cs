@@ -180,6 +180,22 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 현재 켜진 플래그와 Flags.csv에 등록된 모든 플래그 id를 중복 없이 정렬해 반환한다.
+        /// On, Titles, Texts, Computed를 사용하며, 정렬된 플래그 id 목록을 반환한다.
+        /// </summary>
+        public static IReadOnlyList<string> AllKnownIds()
+        {
+            Build();
+            var set = new HashSet<string>(On);
+            foreach (string id in Titles.Keys) set.Add(id);
+            foreach (string id in Texts.Keys) set.Add(id);
+            foreach (string id in Computed.Keys) set.Add(id);
+            var list = new List<string>(set);
+            list.Sort(StringComparer.OrdinalIgnoreCase);
+            return list;
+        }
+
+        /// <summary>
         /// 켜진 플래그를 적어 둔 목록과 똑같이 되돌린다.
         /// saved를 사용하며, 켜진 플래그 목록을 바꾸고 Changed를 부른다.
         /// </summary>

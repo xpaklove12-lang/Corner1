@@ -395,6 +395,27 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 지정한 대화 장면 id로 즉시 이동한다. 진행 중인 반응 넘기기와 이동 기록을 정리하고 대화 모드로 전환한다.
+        /// nodeId를 사용하며, 모드, 현재 장면 id, 지나온 장면 목록, 상황 글 표시 상태를 바꾼다.
+        /// </summary>
+        public void JumpToNode(string nodeId)
+        {
+            DialogueScript s = Script;
+            if (s == null || s.Find(nodeId) == null) return;
+            StopResponse();
+            S.Mode = Mode.Talk;
+            S.InAbyss = false;
+            S.Reading = false;
+            S.CurrentNodeId = nodeId;
+            S.NodeHistory.Clear();
+            _situationShownNode = null;
+            _pendingSituation = null;
+            DialogueScript.Node node = CurrentNode;
+            if (node != null && !string.IsNullOrEmpty(node.Situation)) S.Message = node.Situation;
+            Messages.Unread = false;
+        }
+
+        /// <summary>
         /// 다른 장면으로 간다. 이미 지나온 장면이면 그곳까지 되감는다 (뒤로가기가 꼬이지 않게).
         /// id를 사용하며, 지금 장면과 지나온 장면 목록을 바꾼다.
         /// </summary>
