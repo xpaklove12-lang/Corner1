@@ -10245,6 +10245,7 @@ MonoBehaviour:
   _director: {fileID: 534245099}
   _movement: {fileID: 3435087401457910442}
   _placer: {fileID: 1221623676}
+  _clientFace: {fileID: 1238658966}
   _clues:
   - {fileID: 1941098039}
   - {fileID: 126971093}

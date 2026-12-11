@@ -91,9 +91,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 눈 깜빡임을 시작한다. 이미 깜빡이는 중이거나 후보가 없으면 시작하지 않는다. 이번 연출 후보와 미로가 돌 칸 수, 방향을 정한다.
-        /// 후보 목록, 칸 수 범위, _blinkTurnLimitDeg를 사용하며, 깜빡임 단계와 재생 후보, 이번 회전량을 바꾸고 시작했으면 true를 반환한다.
+        /// turns(꺼지면 미로를 돌리지 않고 눈만 감았다 뜬다), 후보 목록, 칸 수 범위, _blinkTurnLimitDeg를 사용하며, 깜빡임 단계와 재생 후보, 이번 회전량을 바꾸고 시작했으면 true를 반환한다.
         /// </summary>
-        public bool Begin()
+        public bool Begin(bool turns = true)
         {
             // 칸 단위로 돌고 처음 방향에서 제한 각도를 넘으면 반대로 돈다.
             if (_blinkPhase >= 0f || _blinkPresets.Length == 0) return false;
@@ -115,6 +115,7 @@ namespace EyeMaze
             float direction = UnityEngine.Random.value < 0.5f ? -1f : 1f;
             _blinkTurnDelta = direction * sectors * sectorDeg;
             if (Mathf.Abs(_mazeTurnDeg + _blinkTurnDelta) > _blinkTurnLimitDeg + 0.01f) _blinkTurnDelta = -_blinkTurnDelta;
+            if (!turns) _blinkTurnDelta = 0f;
             return true;
         }
 

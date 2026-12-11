@@ -54,7 +54,8 @@ namespace EyeMaze
             if (_pickupWait.Count > 0) ReleasePickupWait();
             foreach (MemoryFragment f in All)
             {
-                if (f.Collected || f.Ring != Cursor.Ring || f.WorldSector != Cursor.Sector) continue;
+                // 길 판 추가: 길 판이 직접 줍는 파편은 시선 칸으로 줍지 않는다.
+                if (f.Collected || f.OnBoard || f.Ring != Cursor.Ring || f.WorldSector != Cursor.Sector) continue;
                 // 동공으로 파고드는 동안 지나가는 다음 깊이의 파편은 줍지 않는다.
                 if (!maze.InDepth(f.Ring)) continue;
                 if (Vector3.Distance(pos, maze.CellLocal(f.Ring, f.WorldSector)) > maze.RingWidth * 0.55f) continue;
@@ -75,6 +76,20 @@ namespace EyeMaze
                 f.Collected = true;
                 if (Application.isPlaying) ApplyPickup(f);
             }
+        }
+
+        // 길 판 추가: 시선 칸과 상관없이 파편 하나를 줍는다
+        /// <summary>
+        /// 길 판의 시선이 기억에 닿았을 때 그 파편을 줍는다. 퍼즐 없이 시선 칸으로 주울 때와 같은 뒤처리를 한다.
+        /// f를 사용하며, 파편의 수집 상태와 ApplyPickup이 바꾸는 상태를 바꾼다. 이미 주운 파편이면 아무것도 하지 않는다.
+        /// </summary>
+        public void Pick(MemoryFragment f)
+        {
+            if (f.Collected) return;
+            _ctx.Gates.CaptureReadyGates();
+            _pickedFragment = f;
+            f.Collected = true;
+            ApplyPickup(f);
         }
 
         /// <summary>

@@ -113,6 +113,10 @@ namespace EyeMaze
         /// <summary>다음 깊이의 미로가 눈 안을 다 채워 장면이 끝났다</summary>
         public event Action Finished;
 
+        // 길 판 추가: 새 깊이에서 시선이 나타날 미로 기준 자리(반지름, 각도)를 다른 컴포넌트가 정할 수 있게 한다
+        /// <summary>새 깊이에서 시선이 나타날 자리(x 반지름, y 각도)를 알려 주는 함수. 비우면 들어온 칸 방향의 가장 바깥 칸이다.</summary>
+        public Func<Vector2> ArrivalPolar { get; set; }
+
         private IrisMaze Maze => _context.Maze;
         private GazeCursor Cursor => _context.Cursor;
         // 먼지 방식인지, 옛 선이 다 사라진 뒤 새 미로가 나오기까지의 대기, 먼지 방식 장면 전체 시간
@@ -204,7 +208,7 @@ namespace EyeMaze
                 if (p < 1f) return;
             }
             End(true);
-            if (Cursor != null) Cursor.SnapTo(Maze.DepthFirstRing, _sector);
+            if (Cursor != null) SnapArrival();
             Finished?.Invoke();
         }
 
@@ -412,7 +416,7 @@ namespace EyeMaze
                 float hide = Mathf.Clamp01(time / Mathf.Min(_cursorHideSeconds, _rippleSeconds + AppearWaitSeconds));
                 if (_cursorHidden && !_cursorAtDoor)
                 {
-                    Cursor.SnapTo(Maze.DepthFirstRing, _sector);
+                    SnapArrival();
                     // 동공으로 빨려 들어가며 작아진 시선 점은 다 사라진 뒤 문 앞으로 옮길 때 원래 크기로 되돌린다
                     Cursor.Size = 1f;
                     _cursorAtDoor = true;
@@ -562,6 +566,23 @@ namespace EyeMaze
                 Cursor.Size = 1f;
             }
             _t = -1f;
+        }
+
+        // 길 판 추가: 새 깊이에서 시선을 놓는 자리를 ArrivalPolar가 정하면 그 자리에 놓는다
+        /// <summary>
+        /// 시선을 새 깊이의 나타날 자리에 놓는다. ArrivalPolar가 있으면 그 자리, 없으면 들어온 칸 방향의 가장 바깥 칸이다.
+        /// ArrivalPolar와 Begin에서 정한 칸을 사용하며, 시선의 자리를 바꾼다.
+        /// </summary>
+        private void SnapArrival()
+        {
+            if (ArrivalPolar == null)
+            {
+                Cursor.SnapTo(Maze.DepthFirstRing, _sector);
+                return;
+            }
+            Vector2 polar = ArrivalPolar();
+            Cursor.Radius = polar.x;
+            Cursor.Angle = Mathf.Repeat(polar.y, 360f);
         }
 
         /// <summary>

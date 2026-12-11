@@ -127,6 +127,10 @@ namespace EyeMaze
             }
         }
 
+        // 길 판 추가: 길 판이 기억을 대신 그리고 시선이 닿을 때 직접 줍는 파편인지
+        /// <summary>길 판이 이 파편을 대신 그리고 직접 줍는지. 켜면 파편은 스스로 그리지 않고, 시선 칸으로 줍지 않는다.</summary>
+        public bool OnBoard { get; set; }
+
         /// <summary>화면 기준 sector (층 회전 반영).</summary>
         public int WorldSector
         {
@@ -162,6 +166,14 @@ namespace EyeMaze
         {
             if (_maze == null) _maze = GetComponentInParent<IrisMaze>();
             if (_maze == null || _line == null) return;
+            // 길 판 추가: 길 판이 대신 그리는 동안에는 자기 그림을 끈다.
+            if (OnBoard)
+            {
+                _line.enabled = false;
+                if (_seenRenderer != null) _seenRenderer.enabled = false;
+                _drawnKey = int.MinValue;
+                return;
+            }
             // 기억의 자리 상태와 색이 바뀌어도 다시 그린다
             int key = HashCode.Combine(HashCode.Combine(_ring, _sector, _maze.GeometryKey, _collected, _color, _maze.WallAlpha, _maze.Focus), _seen, _seenColor, _seenSprite, DepthShow);
             if (key == _drawnKey)
@@ -256,7 +268,8 @@ namespace EyeMaze
         // 층이 돌아도 마름모가 같은 모양으로 찍히도록 Play 중 회전과 화면 픽셀 위치를 고정
         void LateUpdate()
         {
-            if (!Application.isPlaying || _maze == null) return;
+            // 길 판 추가: 길 판이 정한 자리를 덮어쓰지 않는다.
+            if (!Application.isPlaying || _maze == null || OnBoard) return;
             Vector3 world = transform.parent.TransformPoint(_maze.CellLocal(_ring, _sector));
             transform.SetPositionAndRotation(SnapToScreenPixel(world), Quaternion.identity);
         }

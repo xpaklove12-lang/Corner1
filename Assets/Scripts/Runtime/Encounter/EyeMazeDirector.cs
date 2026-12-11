@@ -396,19 +396,22 @@ namespace EyeMaze
         /// </summary>
         public bool DismissBark()
         {
-            if (string.IsNullOrEmpty(Messages.Text) || !Messages.IsFreeMoveBark) return false;
+            if (!BarkShowing) return false;
             Messages.Show("");
             return true;
         }
+
+        /// <summary>이동을 막지 않는 한마디가 대화 칸에 떠 있는지</summary>
+        public bool BarkShowing => !string.IsNullOrEmpty(Messages.Text) && Messages.IsFreeMoveBark;
 
         // 시선이 기억을 스칠 때 눈을 한 번 깜빡이게 하는 메서드와 눈꺼풀이 감긴 정도 조회 추가
         public float BlinkAmount => _blink != null ? _blink.Amount : 0f;
 
         /// <summary>
         /// 눈을 한 번 깜빡이게 한다. 깜빡임 컴포넌트가 없는 씬에서는 아무 일도 하지 않는다.
-        /// _blink를 사용하며, 깜빡임을 시작했으면 true를 반환한다.
+        /// turns(꺼지면 미로를 돌리지 않는다)와 _blink를 사용하며, 깜빡임을 시작했으면 true를 반환한다.
         /// </summary>
-        public bool PlayBlink() => _blink != null && _blink.Begin();
+        public bool PlayBlink(bool turns = true) => _blink != null && _blink.Begin(turns);
 
         /// <summary>
         /// 시선이 잠긴 문에 막힌 것과 같이 처리해 문 앞 대화를 연다. gate를 사용하며, 기다리는 계기를 바꾼다.
@@ -449,6 +452,18 @@ namespace EyeMaze
             Client.Load(c);
             if (_maze != null) Explorer.RebuildMaze(c, Application.isPlaying || _maze.Seed != c.MazeSeed);
             ResetAll();
+        }
+
+        // 길 판 추가: 상담에 실패했을 때 미로 출발부터 다시 시작
+        /// <summary>
+        /// 만남을 처음 상태로 되돌리되, 미로 스테이지였으면 시작 대화 없이 첫째 깊이의 출발 자리에서 다시 시작한다. 길 판에서 상대가 떠났을 때 부른다.
+        /// 지금 미로 스테이지인지를 사용하며, ResetAll이 바꾸는 상태와 RestartToMaze를 바꾼다.
+        /// </summary>
+        public void RestartMaze()
+        {
+            _state.RestartToMaze = _state.MazeStage;
+            ResetAll();
+            _state.RestartToMaze = false;
         }
 
         /// <summary>
