@@ -58,6 +58,8 @@ namespace EyeMaze
         private float _blinkRecoverT;
         // 파편을 읽은 뒤의 벽 변화 연출 경과 시간(음수면 재생 중 아님)
         private float _respawnEffectT = -1f;
+        // 눈이 완전히 감긴 순간을 센 횟수
+        private int _closedCount;
 
         [Header("깊이 미로 회전")]
         [Tooltip("깊이 미로가 깜빡임 뒤 한 덩어리로 돌 때 목표를 지나치는 정도. 이번 회전량에 대한 비율 (0이면 지나치지 않음). 가속했다가 감속하며 이만큼 지나친 자리에서 멈춘 뒤 제자리에 맞물린다")]
@@ -77,6 +79,8 @@ namespace EyeMaze
         public bool IsRespawnPlaying => _respawnEffectT >= 0f;
         /// <summary>벽 변화 연출(깜빡임이나 파편을 읽은 뒤)이 재생 중인지</summary>
         public bool IsWallChangePlaying => _wallChange.IsPlaying;
+        /// <summary>눈이 완전히 감긴 순간을 센 횟수. 값이 바뀌면 방금 눈이 감긴 것이다.</summary>
+        public int ClosedCount => _closedCount;
 
         private IrisMaze Maze => _context.Maze;
         private GazeCursor Cursor => _context.Cursor;
@@ -297,6 +301,7 @@ namespace EyeMaze
 
             if (prev < close && next >= close)
             {
+                _closedCount++;
                 // 후보 종류에 따라 벽 교체 또는 회전을 확정
                 if (changesWalls) CommitWallChange();
                 else CommitRotation();
