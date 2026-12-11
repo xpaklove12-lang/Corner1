@@ -908,6 +908,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 105423774}
     m_Modifications:
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _recordAsFailed
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _gameOver
       value: 
       objectReference: {fileID: 1923100001}
@@ -2067,7 +2071,6 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: scene.fieldnpc.lineafterresolved.2
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 4900000, guid: 53a1ecb541f7470689cd708c2bad8677, type: 3}
@@ -2192,6 +2195,10 @@ PrefabInstance:
     - target: {fileID: 8160339274914699529, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4573260396008108824, guid: 4db972dc4ec9ce246b24a774d084a80e, type: 3}
+      propertyPath: _startsOpen
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

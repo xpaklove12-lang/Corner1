@@ -62,6 +62,8 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _gatherSeconds = 1f;
         [Tooltip("테두리에 놓인 조각 크기 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField, Min(0.01f)] private float _pieceSize = 0.14f;
+        [Tooltip("켜면 테두리에 놓인 조각 곁에 조각 이름을 띄운다")]
+        [SerializeField] private bool _showNames = true;
         [Tooltip("조각 이름이 조각에서 바깥쪽으로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField] private float _nameOffset = 0.18f;
         [Tooltip("조각 이름 글 크기 (미로 바깥 반지름에 대한 비율)")]
@@ -227,8 +229,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 멈추고 모두 숨긴다. 결론을 넘기기 전이면 조합이 꺼내 간 조각의 파편 칸은 다시 채운다. 시작하지 않았으면 아무것도 하지 않는다.
-        /// _steps의 재료와 _phase를 사용하며, _phase, 조각과 글, 결론 구슬, 선, 파편 칸을 바꾼다.
+        /// 장면을 멈추고 모두 숨기며, 나고 있던 모여들기 소리를 멈춘다. 결론을 넘기기 전이면 조합이 꺼내 간 조각의 파편 칸은 다시 채운다. 시작하지 않았으면 아무것도 하지 않는다.
+        /// _steps의 재료와 _phase를 사용하며, _phase, 조각과 글, 결론 구슬, 선, 파편 칸, 소리 재생 상태를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -237,6 +239,8 @@ namespace EyeMaze
             if (IsPlaying) foreach (string input in _steps[_step].Inputs) _voice.SetSlotFilled(input, true);
             _phase = Phase.Idle;
             _voice.EndChorus(true);
+            // 소용돌이 도중에 멈추면 모여들기 소리도 함께 멈춘다.
+            GameSound.Stop(SoundCue.OrbSpiral);
             HideAll();
         }
 
@@ -266,6 +270,29 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 조합 차례의 재료 중 가장 늦게 얻는 조각의 스테이지를 찾는다. 그 스테이지를 풀면 이 차례를 합친다.
+        /// step 번호, 재료, 마음의 목소리의 스테이지 순서를 사용하며, 스테이지 번호를 반환한다. 없는 차례면 -1이다.
+        /// </summary>
+        public int LastStageOf(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return -1;
+            int last = -1;
+            foreach (string input in _steps[step].Inputs) last = Mathf.Max(last, _voice.StageOf(input));
+            return last;
+        }
+
+        /// <summary>
+        /// 장면 없이 조합 차례를 이미 합친 것으로 친다. 재료 조각의 파편 칸을 비우고 결론을 얻은 결론에 더한다. 다시 하기로 세트 뒤부터 이어 할 때 쓴다.
+        /// step 번호와 재료, 결론을 사용하며, 파편 칸과 _made를 바꾼다.
+        /// </summary>
+        public void MarkMade(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return;
+            foreach (string input in _steps[step].Inputs) _voice.SetSlotFilled(input, false);
+            if (!_made.Contains(_steps[step].Result)) _made.Add(_steps[step].Result);
+        }
+
+        /// <summary>
         /// 조합 차례의 재료 조각 플래그들을 돌려준다.
         /// step 번호를 사용하며, 재료 목록을 반환한다.
         /// </summary>
@@ -285,6 +312,16 @@ namespace EyeMaze
         {
             EndingScript.FusionDef fusion = FusionDataOf(step);
             return fusion != null && fusion.Thoughts.Count > 0 ? fusion.Thoughts : _steps[step].TalkThoughts;
+        }
+
+        /// <summary>
+        /// 조합 차례 뒤 대화의 한 장면 동안 떠다닐 심정을 돌려준다. 장면에 따로 정한 심정이 없으면 대사 CSV 또는 대화 동안의 심정이다.
+        /// step 번호와 scene(대화 장면 id)을 사용하며, 심정 목록(비어 있을 수 있다)을 반환한다.
+        /// </summary>
+        public IReadOnlyList<string> SceneThoughtsOf(int step, string scene)
+        {
+            IReadOnlyList<string> sceneThoughts = _steps[step].ThoughtsFor(scene);
+            return sceneThoughts != null && sceneThoughts.Count > 0 ? sceneThoughts : TalkThoughtsOf(step);
         }
 
         /// <summary>
@@ -409,6 +446,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 장면을 한 프레임 진행한다. 단계 시간이 차면 다음 단계로 넘기고, 조각, 이름, 궤적, 결론 구슬, 충격파, 결론 문장을 그 단계에 맞게 둔다.
+        /// 조각이 돌기 시작하면 모여들기 소리를, 합쳐지는 순간에는 합쳐짐 소리를 낸다.
         /// dt, 미로의 자리와 바깥 반지름, 스페이스 입력을 사용하며, _phase, _t, _clock, _step과 그 UI와 선들을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -430,7 +468,8 @@ namespace EyeMaze
                 case Phase.Waiting:
                     if (!space) break;
                     SetPhase(Phase.Spiraling);
-                    GameSound.Play(SoundCue.OrbRiseShort);
+                    // 조각이 도는 동안 합쳐지는 순간까지 커지는 모여들기 소리를 낸다.
+                    GameSound.Play(SoundCue.OrbSpiral);
                     break;
                 case Phase.Spiraling:
                     if (_t < _spiralSeconds) break;
@@ -599,8 +638,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조각 이름을 조각에서 동공 반대쪽 바깥으로 둔다. 조각이 테두리에 닿을 무렵 나타나 발사하면 사라진다.
-        /// 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각 자리, 글 설정을 사용하며, 이름 글의 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// 조각 이름을 조각에서 동공 반대쪽 바깥으로 둔다. 조각이 테두리에 닿을 무렵 나타나 발사하면 사라진다. 이름을 띄우지 않게 했으면 숨긴다.
+        /// 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각 자리, _showNames와 글 설정을 사용하며, 이름 글의 자리, 크기, 진하기, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceNames(float unit)
         {
@@ -608,7 +647,7 @@ namespace EyeMaze
             if (_phase == Phase.Gathering) alpha = Mathf.Clamp01((_t - (_gatherSeconds - _textFadeSeconds)) / _textFadeSeconds);
             else if (_phase == Phase.Waiting) alpha = 1f;
             else if (_phase == Phase.Spiraling) alpha = 1f - Mathf.Clamp01(_t / _textFadeSeconds);
-            int count = alpha > 0f ? PieceCount : 0;
+            int count = alpha > 0f && _showNames ? PieceCount : 0;
             for (int i = 0; i < _names.Length; i++)
             {
                 TMP_Text label = _names[i];

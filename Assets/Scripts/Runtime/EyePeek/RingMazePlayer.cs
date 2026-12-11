@@ -88,6 +88,14 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _flameFollow = 10f;
         [Tooltip("불꽃 밑동 색. 끝으로 갈수록 투명해진다")]
         [SerializeField] private Color _flameColor = new Color(0.35f, 0.7f, 1f, 0.8f);
+        [Tooltip("노드에 붙어 있을 때 영혼 진하기 배율. 낮추면 영혼이 비쳐 밑의 노드 모양과 방향 꺾쇠가 보인다. 0이면 영혼은 숨고 노드의 서 있음 표시만 보인다")]
+        [SerializeField, Range(0f, 1f)] private float _restAlpha = 1f;
+        [Tooltip("노드에 붙거나 떠날 때 영혼과 서 있음 표시가 바뀌는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _restSeconds = 0.15f;
+        [Tooltip("노드의 서 있음 표시가 가운데에서 가장자리까지 한 번 차오르는 데 걸리는 시간(초). 차오르고 나면 처음부터 다시 차오른다")]
+        [SerializeField, Min(0.1f)] private float _restWaveSeconds = 1.4f;
+        [Tooltip("차오르기 시작할 때의 크기 (노드 속 크기에 대한 비율)")]
+        [SerializeField, Range(0f, 1f)] private float _restWaveStart = 0.15f;
 
         [Header("비행 미리보기")]
         [Tooltip("노드에 붙어 있을 때 지금 날아가면 지날 길을 그리는 선의 두께")]
@@ -98,6 +106,12 @@ namespace EyeMaze
         [SerializeField] private Color _previewBlockedColor = new Color(1f, 0.45f, 0.45f, 0.5f);
         [Tooltip("층이 다 돈 뒤 미리보기 선이 나타나는 데 걸리는 시간(초). 층이 도는 동안에는 선을 숨긴다")]
         [SerializeField, Min(0.01f)] private float _previewFadeSeconds = 0.12f;
+        [Tooltip("미리보기 점선에서 점 하나의 길이")]
+        [SerializeField, Min(0.01f)] private float _previewDashLength = 0.1f;
+        [Tooltip("미리보기 점선에서 점 사이 틈의 길이")]
+        [SerializeField, Min(0.01f)] private float _previewGapLength = 0.12f;
+        [Tooltip("미리보기 점선이 날아갈 쪽으로 흐르는 빠르기(초당 거리). 0이면 멈춰 있다")]
+        [SerializeField, Min(0f)] private float _previewDashFlow = 0.25f;
 
         [Header("궤적")]
         [Tooltip("날아간 자리에 남은 궤적이 사라지는 데 걸리는 시간(초)")]
@@ -125,9 +139,11 @@ namespace EyeMaze
         private RingFlight _flight;
         private LineRenderer _orb;
         private TrailRenderer _trail;
-        // 비행 미리보기 선들. 워프홀에서 선이 끊기므로 구간마다 하나씩 쓴다.
-        private List<LineRenderer> _previewLines = new List<LineRenderer>();
+        // 비행 미리보기 점선의 점들. 프레임마다 필요한 만큼 앞에서부터 쓰고 남는 것은 숨긴다.
+        private List<LineRenderer> _previewDashes = new List<LineRenderer>();
+        private int _previewDashUsed;
         private List<Vector3> _previewPoints = new List<Vector3>();
+        private List<Vector3> _dashPoints = new List<Vector3>();
         // 미리보기 선의 보이는 정도. 층이 도는 동안 0이 되고, 다 돌면 1까지 차오른다.
         private float _previewAlpha;
         // 지금 경로에서 공이 이미 지난 칸 번호. 워프로 건너뛴 칸을 지났는지 알아내는 데 쓴다.
@@ -147,6 +163,8 @@ namespace EyeMaze
         // 불꽃 가닥 색과 지금 칠해 둔 영혼 진하기. 진하기가 바뀔 때만 불꽃 색을 다시 칠한다.
         private Gradient _flameGradient = new Gradient();
         private float _flameAlpha = -1f;
+        // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
+        private float _restT;
 
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
@@ -156,6 +174,8 @@ namespace EyeMaze
         void Start()
         {
             CreateOrb();
+            // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
+            if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
             Restart();
             if (_introOnStart) BeginIntro();
             else if (_seal != null) _seal.Show();
@@ -166,6 +186,28 @@ namespace EyeMaze
             ReadInput();
             Advance(Time.deltaTime);
             PlaceOrb();
+        }
+
+        /// <summary>
+        /// 다시 하기로 이 씬을 부른 경우, 조합 차례 step까지 모으고 합친 상태로 두고 그 세트 뒤 대화부터 시작한다. 다음 스테이지 미로는 대화가 끝난 뒤에 나타난다.
+        /// 마음의 목소리, 조합, 대화가 없거나, step 뒤에 대화나 다음 스테이지가 없으면 아무것도 하지 않는다.
+        /// step(이어 할 조합 차례, -1이면 처음부터)과 그 차례의 마지막 스테이지를 사용하며, 파편 칸, 얻은 결론, 미로 스테이지, 플레이어, 시작 장면, _setStep, _talking을 바꾸고 이었으면 true를 반환한다.
+        /// </summary>
+        private bool ResumeAfterSet(int step)
+        {
+            if (step < 0 || _voice == null || _fusion == null || _talk == null) return false;
+            int last = _fusion.LastStageOf(step);
+            if (last < 0 || last + 1 >= _maze.StageCount || _fusion.TalkSceneOf(step).Length == 0) return false;
+            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int done = 0; done <= step; done++) _fusion.MarkMade(done);
+            _maze.LoadStage(last + 1);
+            Restart();
+            BeginIntro();
+            // 대화는 다음 Advance에서 조합이 끝난 뒤처럼 시작하고, 끝나면 새 미로의 멈춤을 푼다.
+            _stageChange.HoldBeforeAppear = true;
+            _setStep = step;
+            _talking = false;
+            return true;
         }
 
         /// <summary>
@@ -246,30 +288,48 @@ namespace EyeMaze
             if (kb.sKey.wasPressedThisFrame) SelectRing(_selectedRing + 1);
 
             if (_state != State.OnNode) return;
-            if (kb.aKey.wasPressedThisFrame) _maze.Turn(_selectedRing, -1);
-            if (kb.dKey.wasPressedThisFrame) _maze.Turn(_selectedRing, 1);
+            if (kb.aKey.wasPressedThisFrame) TurnSelected(-1);
+            if (kb.dKey.wasPressedThisFrame) TurnSelected(1);
             if (kb.spaceKey.wasPressedThisFrame && !_maze.IsTurning) Launch();
         }
 
         /// <summary>
-        /// 층을 고른다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
+        /// 층을 고르고, 고른 층이 바뀌었을 때만 층 고르는 소리를 낸다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
         /// ring을 사용하며, _selectedRing과 미로의 고른 층을 바꾼다.
         /// </summary>
         private void SelectRing(int ring)
         {
+            int before = _selectedRing;
             _selectedRing = Mathf.Clamp(ring, 0, _maze.Layout.RingCount - 1);
             _maze.SelectedRing = _selectedRing;
+            // 끝 층에서 더 넘어가 고른 층이 그대로면 소리를 내지 않는다.
+            if (_selectedRing != before) GameSound.Play(SoundCue.RingSelect);
         }
 
         /// <summary>
-        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다.
+        /// 고른 층을 한 칸 돌리고 층 돌리는 소리를 낸다. 양수가 시계 방향이다.
+        /// delta와 _selectedRing을 사용하며, 미로의 층 회전을 바꾼다.
+        /// </summary>
+        private void TurnSelected(int delta)
+        {
+            _maze.Turn(_selectedRing, delta);
+            GameSound.Play(SoundCue.RingLayerTurn);
+        }
+
+        /// <summary>
+        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다. 발사 소리를 내고, 노드가 사라지면 사라짐 소리 신호도 보낸다(그 신호에 연결된 소리가 있을 때만 난다).
         /// _node, 미로 회전, 사라진 노드를 사용하며, _flight, _path, _progress, _flyDirection, _wallReach, _state, 미로의 사라진 노드를 바꾼다.
         /// </summary>
         private void Launch()
         {
             _flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
             // 한 번 떠나면 사라지는 노드는 다른 노드나 동공으로 날아가는 순간 사라진다.
-            if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes) _maze.ConsumeNode(_node);
+            GameSound.Play(SoundCue.SoulLaunch);
+            if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes)
+            {
+                _maze.ConsumeNode(_node);
+                GameSound.Play(SoundCue.NodeVanish);
+            }
             _path = _flight.Path;
             _flyDirection = _maze.Layout.Node(_node).Direction;
             _wallReach = EndsAtWall(_flight) ? 0.5f : 0f;
@@ -293,6 +353,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 날아가는 중이면 경로를 따라 나아가고, 끝에 닿으면 결과에 따라 상태를 바꾼다.
+        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다.
+        /// 노드에 붙으면 붙는 소리를, 벽에 막혀 돌아오면 막히는 소리를, 동공에 닿은 첫 프레임에는 금이 가는 소리를 내고 동공을 경련하듯 떨게 한다.
         /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다. 마지막 스테이지 뒤 장면이 모두 끝나면 씬 흐름에 다음 씬으로 넘기라고 알린다.
         /// dt와 _flight를 사용하며, _progress, _path, _node, _state, _arrivedTime과 미로 스테이지, 스테이지 바뀜 장면을 바꾼다.
         /// </summary>
@@ -309,12 +371,15 @@ namespace EyeMaze
                     case RingFlightEnd.Node:
                         _node = _flight.Node;
                         _state = State.OnNode;
+                        GameSound.Play(SoundCue.SoulLand);
                         break;
                     case RingFlightEnd.Pupil:
                         _state = State.Arrived;
                         _arrivedTime = 0f;
                         break;
                     default:
+                        // 벽에 부딪힌 때만 막힘 소리를 내고, 돌고 돌아 자기 노드에 닿은 때는 노드에 닿는 소리를 낸다.
+                        GameSound.Play(_wallReach > 0f ? SoundCue.SoulBlocked : SoundCue.SoulLand);
                         // 막히면 벽에서부터 지나온 길을 거꾸로 되짚어 원래 노드로 돌아온다.
                         _path = ReversePath(_flight.Path);
                         _progress = -_wallReach;
@@ -326,6 +391,14 @@ namespace EyeMaze
             else if (_state == State.Arrived)
             {
                 // 도착 연출을 잠시 보여 준 뒤 동공으로 빨려 든다.
+                // 비행으로 닿든 바로 도착 상태가 되든, 도착 연출의 첫 프레임에 금 소리를 내고 동공을 경련하듯 떨게 한다.
+                // 시간이 멈춰 dt가 0인 프레임에는 도착 연출을 진행하지 않아, 금 소리가 되풀이되지도 빠지지도 않는다.
+                if (dt <= 0f) return;
+                if (_arrivedTime <= 0f)
+                {
+                    GameSound.Play(SoundCue.PupilCrack);
+                    if (_seal != null) _seal.Twitch();
+                }
                 _arrivedTime += dt;
                 SetCrack(_arrivedTime);
                 if (_arrivedTime < _nextStageDelay) return;
@@ -465,7 +538,8 @@ namespace EyeMaze
                 if (talk || _state != State.Cleared) _fusion.Release();
                 if (talk)
                 {
-                    _talk.Play(scene, _fusion.InputsOf(_setStep), _fusion.TalkThoughtsOf(_setStep));
+                    int step = _setStep;
+                    _talk.Play(scene, _fusion.InputsOf(step), talkScene => _fusion.SceneThoughtsOf(step, talkScene), step);
                     _talking = _talk.IsPlaying;
                     if (_talking) return;
                 }
@@ -499,7 +573,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지운다.
+        /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지우고 워프 소리를 낸다.
         /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 _trail을 비운다.
         /// </summary>
         private void ClearTrailIfWarpAhead()
@@ -508,6 +582,8 @@ namespace EyeMaze
             {
                 if (!_path[k].Warped) continue;
                 _trail.Clear();
+                // 이 프레임에 상태가 바뀌어 공 그리기에서 건너뜀을 못 보므로 여기서 워프 소리를 낸다.
+                GameSound.Play(SoundCue.SoulWarp);
                 return;
             }
         }
@@ -584,12 +660,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
-        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도를 사용하며, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
+        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 보이게 옅어지며 그 노드의 서 있음 표시가 켜지고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
+        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, 노드의 서 있음 표시, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지우고 워프 소리를 낸다. 비행 미리보기도 다시 그린다.
         /// </summary>
         private void PlaceOrb()
         {
             Vector3 position;
+            bool resting = _state == State.OnNode || _state == State.Changing;
+            _restT = Mathf.MoveTowards(_restT, resting ? 1f : 0f, Time.deltaTime / _restSeconds);
+            float rest = Mathf.SmoothStep(0f, 1f, _restT);
             float size = _orbSize * _maze.SizeScale;
             float alpha = 1f;
             bool warpedNow = false;
@@ -651,12 +730,28 @@ namespace EyeMaze
                     break;
             }
             _orb.transform.position = position;
-            PlaceSoul(position, size, alpha, warpedNow);
+            PlaceSoul(position, size, alpha * Mathf.Lerp(1f, _restAlpha, rest), warpedNow);
+            PlaceRestMark(alpha * rest);
             // 노드를 따라 층과 함께 돌 때는 궤적을 남기지 않고, 날아갈 때만 남긴다.
             _trail.emitting = (_state == State.Flying || _state == State.Returning) && !warpedNow;
             // 건너뛴 프레임에는 공을 옮긴 뒤 궤적을 지워, 두 구멍 사이에 선이 이어지지 않게 한다.
             if (warpedNow) _trail.Clear();
+            // 공이 짝 구멍으로 건너뛰는 프레임에 워프 소리를 낸다.
+            if (warpedNow) GameSound.Play(SoundCue.SoulWarp);
             PlacePreview();
+        }
+
+        /// <summary>
+        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 모양의 빛)가 가운데에서 가장자리로 서서히 차오르며 옅어지기를 되풀이하게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
+        /// 진하기 alpha(0~1), _node, _restWaveSeconds, _restWaveStart를 사용하며, 미로 노드들의 서 있음 표시를 바꾼다.
+        /// </summary>
+        private void PlaceRestMark(float alpha)
+        {
+            // 가운데에서 빠르게 퍼지다 가장자리에서 느려지고, 차오를수록 옅어져 다음 물결로 자연스럽게 이어진다.
+            float t = Mathf.Repeat(Time.time / _restWaveSeconds, 1f);
+            float grow = 1f - (1f - t) * (1f - t);
+            float fade = (1f - t) * Mathf.Clamp01(t / 0.15f);
+            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * fade, Mathf.Lerp(_restWaveStart, 1f, grow));
         }
 
         /// <summary>
@@ -726,13 +821,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 선으로 그린다. 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다.
+        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 점선으로 그린다. 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다.
         /// 벽에 막히면 벽까지 그리고 막힘 색으로, 노드나 동공에 닿으면 미리보기 색으로 칠한다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
-        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 _previewLines의 점, 색, 보이는지를 바꾼다.
+        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 _previewDashes의 점, 색, 보이는지를 바꾼다.
         /// </summary>
         private void PlacePreview()
         {
-            int used = 0;
+            _previewDashUsed = 0;
             // 미리보기는 다 돈 뒤의 회전으로 계산되므로, 층이 도는 동안 그리면 공보다 먼저 칸 단위로 튄다.
             bool settled = _state == State.OnNode && !_maze.IsTurning;
             _previewAlpha = settled ? Mathf.MoveTowards(_previewAlpha, 1f, Time.deltaTime / _previewFadeSeconds) : 0f;
@@ -748,7 +843,7 @@ namespace EyeMaze
                 {
                     if (path[k].Warped)
                     {
-                        DrawPreview(used++, color);
+                        DrawPreview(color);
                         _previewPoints.Add(_maze.FlightPoint(path[k], path[k], 0f));
                         continue;
                     }
@@ -759,42 +854,93 @@ namespace EyeMaze
                     RingFlyDirection direction = _maze.Layout.Node(_node).Direction;
                     for (int p = 1; p <= PREVIEW_SUBSTEPS; p++) _previewPoints.Add(_maze.WallPoint(path[path.Count - 1], direction, p / (float)PREVIEW_SUBSTEPS));
                 }
-                DrawPreview(used++, color);
+                DrawPreview(color);
             }
-            for (int k = used; k < _previewLines.Count; k++) _previewLines[k].enabled = false;
+            for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;
         }
 
         /// <summary>
-        /// 모아 둔 미리보기 점들로 선 하나를 그리고 점 목록을 비운다. 점이 둘보다 적으면 그 선은 숨긴다.
-        /// 선 번호 index, color, _previewPoints를 사용하며, 그 번호의 미리보기 선을 바꾼다.
+        /// 모아 둔 미리보기 점들을 따라 점선을 그리고 점 목록을 비운다. 점선은 시간이 지나며 날아갈 쪽으로 흐른다.
+        /// color, _previewPoints, 점선 길이와 틈, 흐르는 빠르기, _previewWidth를 사용하며, _previewDashes와 _previewDashUsed를 바꾼다.
         /// </summary>
-        private void DrawPreview(int index, Color color)
+        private void DrawPreview(Color color)
         {
-            LineRenderer line = PreviewLine(index);
-            line.enabled = _previewPoints.Count >= 2;
-            line.widthMultiplier = _previewWidth * _maze.SizeScale;
-            Shapes.SetPoints(line, _previewPoints.ToArray(), false);
-            Shapes.SetColor(line, color);
+            int count = _previewPoints.Count;
+            if (count >= 2)
+            {
+                float scale = _maze.SizeScale;
+                float width = _previewWidth * scale;
+                float dash = _previewDashLength * scale;
+                float period = dash + _previewGapLength * scale;
+                // 둥근 선 끝이 양쪽으로 두께의 절반씩 나오므로 그만큼 짧게 그려야 점 길이가 맞는다.
+                float drawn = Mathf.Max(dash - width, dash * 0.2f);
+                float[] along = new float[count];
+                for (int i = 1; i < count; i++) along[i] = along[i - 1] + Vector3.Distance(_previewPoints[i - 1], _previewPoints[i]);
+                float total = along[count - 1];
+                float offset = Mathf.Repeat(Time.time * _previewDashFlow * scale, period);
+                for (float start = offset - period; start < total; start += period)
+                {
+                    float from = Mathf.Max(0f, start);
+                    float to = Mathf.Min(total, start + drawn);
+                    if (to - from < 0.001f) continue;
+                    DrawDash(along, from, to, width, color);
+                }
+            }
             _previewPoints.Clear();
         }
 
         /// <summary>
-        /// 번호에 맞는 미리보기 선을 찾고, 없으면 이 오브젝트 아래에 만든다.
-        /// 선 번호 index와 그리기 설정을 사용하며, 그 LineRenderer를 반환한다.
+        /// 미리보기 길을 따라 from에서 to 거리까지의 점 하나를 그린다. 그 사이의 꺾인 점도 넣어 원을 따라 휘게 한다.
+        /// 점마다의 누적 거리 along, 구간 from과 to, 두께 width, color, _previewPoints를 사용하며, 다음 점선 선 하나를 쓰고 _previewDashUsed를 늘린다.
         /// </summary>
-        private LineRenderer PreviewLine(int index)
+        private void DrawDash(float[] along, float from, float to, float width, Color color)
         {
-            while (_previewLines.Count <= index)
+            _dashPoints.Clear();
+            _dashPoints.Add(PreviewPointAt(along, from));
+            for (int i = 0; i < along.Length; i++)
+                if (along[i] > from && along[i] < to) _dashPoints.Add(_previewPoints[i]);
+            _dashPoints.Add(PreviewPointAt(along, to));
+
+            LineRenderer line = PreviewDash(_previewDashUsed++);
+            line.enabled = true;
+            line.widthMultiplier = width;
+            Shapes.SetPoints(line, _dashPoints.ToArray(), false);
+            Shapes.SetColor(line, color);
+        }
+
+        /// <summary>
+        /// 미리보기 길에서 처음부터 distance만큼 간 점을 구한다.
+        /// 점마다의 누적 거리 along, distance, _previewPoints를 사용하며, 그 점을 반환한다.
+        /// </summary>
+        private Vector3 PreviewPointAt(float[] along, float distance)
+        {
+            for (int i = 1; i < along.Length; i++)
             {
-                GameObject go = new GameObject($"비행 미리보기 {_previewLines.Count}");
+                if (along[i] < distance) continue;
+                float length = along[i] - along[i - 1];
+                float t = length > 0f ? (distance - along[i - 1]) / length : 0f;
+                return Vector3.Lerp(_previewPoints[i - 1], _previewPoints[i], t);
+            }
+            return _previewPoints[along.Length - 1];
+        }
+
+        /// <summary>
+        /// 번호에 맞는 점선 선을 찾고, 없으면 이 오브젝트 아래에 월드 좌표로 그리는 선을 만든다.
+        /// 선 번호 index와 _lineMaterial, _sortingOrder를 사용하며, 그 LineRenderer를 반환하고 _previewDashes를 채운다.
+        /// </summary>
+        private LineRenderer PreviewDash(int index)
+        {
+            while (_previewDashes.Count <= index)
+            {
+                GameObject go = new GameObject($"비행 미리보기 점 {_previewDashes.Count}");
                 go.transform.SetParent(transform, false);
                 LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
                 line.useWorldSpace = true;
                 // 궤적과 같은 층에 두어 영혼 아래에 그린다. 노드에 붙어 있을 때는 궤적이 없다.
                 line.sortingOrder = _sortingOrder - 1;
-                _previewLines.Add(line);
+                _previewDashes.Add(line);
             }
-            return _previewLines[index];
+            return _previewDashes[index];
         }
     }
 }

@@ -1,6 +1,6 @@
 # [완료] 대사 편집기 화살표 분기·합류 및 자유 연결/해제
 
-대상: EDITOR-24, OPEN-11 · 영역: [대사 파일](../specs/dialogue-editor.md), [시작 독백](../specs/opening.md)
+대상: EDITOR-24, OPEN-14 · 영역: [대사 파일](../specs/dialogue-editor.md), [시작 독백](../specs/opening.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -15,7 +15,7 @@
 - 오프닝 장소 선택지 노드와 오프닝 독백 노드에도 연결점을 두어 선택지 → 분기 대사창 → 메인 독백으로 화살표를 잇거나 뗄 수 있다.
 - 빈 곳 우클릭 메뉴에서 오프닝 분기 대사창을 새로 추가할 수 있다.
 
-### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-11)
+### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-14)
 
 기상 독백의 선택지마다 서로 다른 분기 대사창으로 이어지고, 분기 대사가 끝난 뒤 화살표로 연결한 메인 독백에 다시 합류해 이어서 재생한다.
 
@@ -58,7 +58,7 @@
   - `Assets/Scripts/Editor/DialogueSource/DialogueEntryInspector.cs`: 오프닝 `goto` 드롭다운, 들어오는 연결 표시, 도움말 갱신
   - `Assets/Scripts/Editor/DialogueSource/DialogueGraphView.cs`: `EditableEdge`, `CollectEdges`, `HitEdge`, 호버 강조, 포트/화살표 드래그로 연결·옮기기·떼기, 오프닝 분기 노드 추가 메뉴
   - `Assets/Scripts/Editor/DialogueSource/DialogueEditorWindow.cs`: `wantsMouseMove = true`
-- **OPEN-11 충족 코드**:
+- **OPEN-14 충족 코드**:
   - `Assets/Scripts/Runtime/Case/EndingScript.cs`: `IsWakeId`, `IsTextId` 확장
   - `Assets/Scripts/Runtime/Flow/OpeningChoices.cs`: `WakeBlock` 기반 파싱·선택지 분기·메인 독백 합류·종료 제어
   - `Assets/Scripts/Runtime/Flow/OpeningMonologue.cs`: `UseBlockFlow` 기반 재생·진행 및 `FinishMonologue` 분리
