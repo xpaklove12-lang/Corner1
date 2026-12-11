@@ -226,6 +226,9 @@ namespace EyeMaze
         /// <summary>혼자 남은 시간에 지금 고른 사람의 기록을 쓸 수 있는지</summary>
         private bool Writable => _visitors.CanWrite(_selected);
 
+        /// <summary>Esc로 모니터를 떠날 수 없는지. 상담 기록 창을 잠근 모니터에서 혼자 남아 기록을 다 쓰기 전이다</summary>
+        private bool EscLocked => _desktop.RecordLocked && _visitors.WaitingForRecord;
+
         /// <summary>지금 쓰는 칸을 보이는지. 혼자 남아 모니터를 열어 쓰기 시작했고 아직 다 쓰지 않았을 때다</summary>
         private bool WritingNow => Writable && _writingStarted && !HologramRecordText.Complete(_selected);
 
@@ -338,7 +341,7 @@ namespace EyeMaze
             if (IsOpen) UpdateCloseAfterSave();
             UpdateCall();
             if (shown) DrawProgram(dt);
-            if (shown) _desktop.Draw(IsOpen && _zoom.IsFullyOpen);
+            if (shown) _desktop.Draw(IsOpen && _zoom.IsFullyOpen, EscLocked);
         }
 
         /// <summary>
@@ -476,7 +479,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기이고, 클릭은 바탕 화면과 창 틀이 먼저 받는다.
+        /// 확대가 끝난 화면의 입력을 읽는다. Esc는 돌아오기이고, 클릭은 바탕 화면과 창 틀이 먼저 받는다. 상담 기록 창을 잠근 모니터는 혼자 남아 기록을 다 쓰기 전에는 Esc를 받지 않는다.
         /// 프로그램 창이 열려 있으면 ← →와 사람 칸 클릭은 사람 고르기, 마우스 휠은 기록 목록 올려 보기이고, 쓸 수 있으면 쓰기 입력을 읽는다.
         /// 입력을 사용하며, 확대 단계, 창 열림, 고른 사람, 목록을 올려 본 양, 쓴 글자 수를 바꾼다. 다 써도 플레이어가 닫을 때까지 확대를 그대로 둔다.
         /// </summary>
@@ -485,8 +488,8 @@ namespace EyeMaze
             // 기록이 끝나 화면을 그대로 둔 동안에는 닫기와 쓰기를 받지 않는다.
             if (_finishedOnScreen) return;
             Keyboard kb = Keyboard.current;
-            // 닫기는 Esc로만 한다.
-            if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            // 닫기는 Esc로만 한다. 잠근 모니터는 써야 할 기록이 남은 동안 떠날 수 없다.
+            if (kb != null && kb.escapeKey.wasPressedThisFrame && !EscLocked)
             {
                 // 다 쓰고 저장하기 전이면 저장을 거친 뒤 닫는다.
                 if (_saving || (WritingNow && HologramRecordText.TypedAll(_selected)))
