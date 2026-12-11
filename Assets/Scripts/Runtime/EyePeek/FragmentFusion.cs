@@ -225,8 +225,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 멈추고 모두 숨긴다. 결론을 넘기기 전이면 조합이 꺼내 간 조각의 파편 칸은 다시 채운다. 시작하지 않았으면 아무것도 하지 않는다.
-        /// _steps의 재료와 _phase를 사용하며, _phase, 조각과 글, 결론 구슬, 선, 파편 칸을 바꾼다.
+        /// 장면을 멈추고 모두 숨기며, 나고 있던 모여들기 소리를 멈춘다. 결론을 넘기기 전이면 조합이 꺼내 간 조각의 파편 칸은 다시 채운다. 시작하지 않았으면 아무것도 하지 않는다.
+        /// _steps의 재료와 _phase를 사용하며, _phase, 조각과 글, 결론 구슬, 선, 파편 칸, 소리 재생 상태를 바꾼다.
         /// </summary>
         public void Stop()
         {
@@ -235,6 +235,8 @@ namespace EyeMaze
             if (IsPlaying) foreach (string input in _steps[_step].Inputs) _voice.SetSlotFilled(input, true);
             _phase = Phase.Idle;
             _voice.EndChorus(true);
+            // 소용돌이 도중에 멈추면 모여들기 소리도 함께 멈춘다.
+            GameSound.Stop(SoundCue.OrbSpiral);
             HideAll();
         }
 
@@ -398,7 +400,8 @@ namespace EyeMaze
                 case Phase.Waiting:
                     if (!space) break;
                     SetPhase(Phase.Spiraling);
-                    GameSound.Play(SoundCue.OrbRiseShort);
+                    // 조각이 도는 동안 합쳐지는 순간까지 커지는 모여들기 소리를 낸다.
+                    GameSound.Play(SoundCue.OrbSpiral);
                     break;
                 case Phase.Spiraling:
                     if (_t < _spiralSeconds) break;

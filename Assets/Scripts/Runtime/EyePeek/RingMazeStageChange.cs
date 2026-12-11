@@ -150,8 +150,10 @@ namespace EyeMaze
         public void Tick(float dt)
         {
             if (!IsPlaying) return;
+            float before = _t;
             _t += dt;
             if ((HoldBeforeAppear || HoldForCore) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
+            if (_showNext) PlayAppearSounds(before);
 
             float q = Mathf.Clamp01(_t / _rippleSeconds);
             float radius = RippleRadius(q);
@@ -204,6 +206,28 @@ namespace EyeMaze
                 float a = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((_t - StepStartSeconds(step)) / _appearSeconds));
                 _maze.SetAppear(step, a, Mathf.Lerp(_appearWidthScale, 1f, a));
             }
+        }
+
+        /// <summary>
+        /// 새 스테이지 장면 차례를 지나는 프레임에 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
+        /// before(지난 프레임의 장면 시각)와 차례별 시작 시각을 사용하며, 바꾸는 상태는 없다.
+        /// </summary>
+        private void PlayAppearSounds(float before)
+        {
+            // 기다리는 동안은 _t가 AppearStartSeconds에 멈춰 있으므로 그 시각을 지나야 경계가 뛰기 시작한 것이다.
+            if (Passed(before, AppearStartSeconds)) GameSound.Play(SoundCue.PupilBeat);
+            for (int step = 1; step < _maze.AppearSteps; step++)
+                if (Passed(before, StepStartSeconds(step))) GameSound.Play(SoundCue.LayerForm);
+            if (Passed(before, BuiltSeconds)) GameSound.Play(SoundCue.SoulAppear);
+        }
+
+        /// <summary>
+        /// 이번 프레임에 장면 시각이 at을 지났는지 확인한다.
+        /// before(지난 프레임의 장면 시각), at, _t를 사용하며, 지났으면 true를 반환한다.
+        /// </summary>
+        private bool Passed(float before, float at)
+        {
+            return before <= at && _t > at;
         }
 
         /// <summary>

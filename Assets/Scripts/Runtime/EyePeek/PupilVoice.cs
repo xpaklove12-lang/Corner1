@@ -683,6 +683,8 @@ namespace EyeMaze
             if (slot < 0) return;
             _slots[slot].enabled = true;
             if (!pop) return;
+            // 빛이 칸에 닿아 조각이 튀어나올 때만 소리를 낸다.
+            GameSound.Play(SoundCue.FragmentPick);
             _popSlot = slot;
             _popT = 0f;
         }

@@ -141,6 +141,7 @@ namespace EyeMaze
         public void Break()
         {
             if (_phase == Phase.Hidden) return;
+            GameSound.Play(SoundCue.PupilBreak);
             _pupilDrawing.enabled = false;
             _coreSize = 0f;
             _phase = Phase.Breaking;
@@ -168,6 +169,7 @@ namespace EyeMaze
             _phase = Phase.Reforming;
             _t = 0f;
             Crack = 1f;
+            GameSound.Play(SoundCue.PupilReseal);
             _orb.Lock = 0f;
             _pupilDrawing.enabled = false;
             _coreSize = 0f;

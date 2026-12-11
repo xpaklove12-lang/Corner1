@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.04.00">
-	<object class="AudioFile" id="{03996941-3706-4cdc-8860-918d9596aaf6}">
+	<object class="AudioFile" id="{2f43d900-f468-437e-8355-29bed540c59f}">
 		<property name="assetPath">
-			<value>Licensed/CoreLoop/SFX/sfx_coreloop_wake_inhale.wav</value>
+			<value>Licensed/RingMaze/rm_soul_land.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -11,7 +11,7 @@
 			<value>1</value>
 		</property>
 		<property name="length">
-			<value>2.3</value>
+			<value>0.45</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{eede489c-ed4d-4348-a8e0-b7511639aefd}</destination>
