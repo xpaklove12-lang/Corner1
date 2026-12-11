@@ -277,7 +277,6 @@ namespace EyeMaze
             _stamped = _conclusionText.Length;
             _glyphTimes.Clear();
             for (int i = 0; i < _stamped; i++) _glyphTimes.Add(float.NegativeInfinity);
-            _sealClock = _clock;
             SetPhase(Phase.Stamping);
         }
 #endif
