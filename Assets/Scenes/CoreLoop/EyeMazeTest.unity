@@ -6132,6 +6132,7 @@ MonoBehaviour:
   _voice: {fileID: 1920000005}
   _fusion: {fileID: 1920000060}
   _talk: {fileID: 1921000007}
+  _sceneFlow: {fileID: 1931700001}
   _cellsPerSecond: 5
   _returnCellsPerSecond: 10
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
@@ -7284,6 +7285,7 @@ GameObject:
   - component: {fileID: 1921000007}
   - component: {fileID: 1926000001}
   - component: {fileID: 1927000002}
+  - component: {fileID: 1931700001}
   m_Layer: 5
   m_Name: "\uc870\uac01 \uc124\uba85 \ub300\ud654 (Fragment Dialogue)"
   m_TagString: Untagged
@@ -11865,8 +11867,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfb177352cd4d1346be3cff3b76a8d2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SceneTransition
-  _nextScene: 
+  _nextScene: FacilityEnd
   _fadeSeconds: 1.5
+--- !u!114 &1931700001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1921000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6277fb2990a4963a0232c5033b8104c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PeekSceneFlow
+  _transition: {fileID: 1926000001}
+  _fadeOverlay: {fileID: 1923000007}
 --- !u!114 &1923000007 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1891178018751849356, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}

@@ -34,6 +34,8 @@ namespace EyeMaze
         [SerializeField] private FragmentFusion _fusion;
         [Tooltip("세트를 합친 뒤 내담자와 나누는 대화. 비워 두면 대화 없이 다음 스테이지로 넘어간다")]
         [SerializeField] private ClientTalk _talk;
+        [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
+        [SerializeField] private PeekSceneFlow _sceneFlow;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -191,6 +193,8 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             // 모은 단서를 읽는 동안에는 미로를 움직이지 않는다.
             if (kb == null || ModalInput.Blocks(Modal.Clues)) return;
+            // 다음 씬으로 넘어가는 동안에는 다시 하지 않는다.
+            if (_sceneFlow != null && _sceneFlow.IsLeaving) return;
 
             if (kb.rKey.wasPressedThisFrame)
             {
@@ -259,7 +263,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 날아가는 중이면 경로를 따라 나아가고, 끝에 닿으면 결과에 따라 상태를 바꾼다.
-        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다.
+        /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다. 마지막 스테이지 뒤 장면이 모두 끝나면 씬 흐름에 다음 씬으로 넘기라고 알린다.
         /// dt와 _flight를 사용하며, _progress, _path, _node, _state, _arrivedTime과 미로 스테이지, 스테이지 바뀜 장면을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -312,6 +316,9 @@ namespace EyeMaze
                 _stageChange.Tick(dt);
                 AdvanceVoice(!_stageChange.IsPlaying && !SealBreaking);
                 AdvanceSet();
+                // 마지막 스테이지 뒤 목소리와 조합, 대화가 모두 끝나면 다음 씬으로 넘어간다.
+                bool done = _voiceStage < 0 && _setStep < 0 && !_stageChange.IsPlaying && !SealBreaking;
+                if (done && _sceneFlow != null) _sceneFlow.Finish();
             }
             else if (_state == State.Changing)
             {
