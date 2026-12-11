@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameSettings
   _locConfig: {fileID: 11400000, guid: bd473b1b502d455585728a927264cc4f, type: 2}
+  _stringsCsv: {fileID: 4900000, guid: aeff16836a244fdab802a3a301fa3d7e, type: 3}

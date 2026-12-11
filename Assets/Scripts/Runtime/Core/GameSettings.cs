@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 게임 전역 설정 매니저. 씬에 하나 두며, 다른 스크립트보다 먼저 초기화된다.
-    /// 언어 설정을 받아 시작 언어를 정하고, 현재 언어의 폰트를 화면 글에 입힌다.
+    /// 언어 설정을 받아 시작 언어를 정하고 문구 표를 읽으며, 현재 언어의 폰트를 화면 글에 입힌다.
     /// 현재 언어 코드는 어디서나 GameSettings.Language로 읽고, 바꿀 때는 GameSettings.SetLanguage를 부른다.
     /// 값은 정적 Loc에 보관하므로 이 오브젝트를 찾지 않아도 되고, 씬이 바뀌어도 유지된다. 씬마다 이 오브젝트를 하나씩 둔다.
     /// </summary>
@@ -17,13 +17,20 @@ namespace EyeMaze
         [Header("언어")]
         [Tooltip("언어 설정 (Data/Loc/LocConfig.asset). 지원 언어와 시작 언어 규칙, 언어별 폰트")]
         [SerializeField] private LocConfig _locConfig;
+        [Tooltip("공용 문구 파일 (Data/Loc/UI.csv). 언어 설정의 씬 문구 파일과 함께 씬을 시작할 때 읽는다")]
+        [SerializeField] private TextAsset _stringsCsv;
         /// <summary>글 상자마다 씬에 지정돼 있던 폰트. 언어 폰트가 비었을 때 되돌린다.</summary>
         private readonly Dictionary<Text, Font> _sceneFonts = new Dictionary<Text, Font>();
 
         /// <summary>현재 언어 코드 (예: ko, en, ja)</summary>
         public static string Language => Loc.Current;
 
-        void Awake() => Loc.Init(_locConfig);
+        void Awake()
+        {
+            Loc.Init(_locConfig);
+            // 상담 씬이 아닌 씬도 빌드에서 문구 표를 갖도록 언어를 정한 바로 뒤에 읽는다.
+            Strings.Load(_stringsCsv);
+        }
 
         void Start()
         {
