@@ -29,6 +29,8 @@ namespace EyeMaze.EditorTools
         private int _hoverScreen = -1;
         private bool _hoverRight;
         private RingMaze _maze;
+        private RingMaze _syncedMaze;
+        private RingMazeStage _syncedStage;
         private RingMazeTool _tool;
         private readonly RingMazeToolApplier _applier = new RingMazeToolApplier();
         private string _status = "";
@@ -77,6 +79,13 @@ namespace EyeMaze.EditorTools
             DrawTopBar();
             DrawToolBar();
             if (_maze == null) _maze = RingMazeSceneLink.FindMaze();
+            // 씬을 다른 방법으로 열었거나 고치는 스테이지가 바뀌었으면 확인 씬과 다시 잇는다.
+            if (Event.current.type == EventType.Layout && (_maze != _syncedMaze || _stage != _syncedStage))
+            {
+                _syncedMaze = _maze;
+                _syncedStage = _stage;
+                SyncPreview();
+            }
 
             Rect body = new Rect(0f, TOP_BAR_HEIGHT + TOOL_BAR_HEIGHT, position.width, position.height - TOP_BAR_HEIGHT - TOOL_BAR_HEIGHT);
             DrawLeft(new Rect(body.x, body.y, LEFT_WIDTH, body.height));
@@ -116,6 +125,8 @@ namespace EyeMaze.EditorTools
             DrawPanel(layout);
             GUILayout.EndScrollView();
             GUILayout.EndArea();
+            // 패널 버튼으로 고친 값도 같은 갱신 안에서 확인 씬과 검사 결과에 반영한다.
+            RefreshReport(layout, false);
         }
 
         /// <summary>
@@ -181,6 +192,7 @@ namespace EyeMaze.EditorTools
                 _selRing = ring;
                 _selScreen = screen;
                 _status = _applier.Apply(_so, layout, _tool, ring, screen, fraction >= 0.5f);
+                RefreshReport(layout, false);
             }
             else
             {
@@ -371,6 +383,7 @@ namespace EyeMaze.EditorTools
         /// </summary>
         private void DrawPanel(RingMazeLayout layout)
         {
+            DrawPreviewLink();
             DrawReport(layout);
             if (_status.Length > 0) EditorGUILayout.HelpBox(_status, MessageType.None);
             DrawDirectionPicker();
@@ -391,6 +404,22 @@ namespace EyeMaze.EditorTools
             DrawPlaceSection(layout);
             DrawNodeSection(layout);
             DrawWarpSection(layout);
+        }
+
+        /// <summary>
+        /// 확인 씬과 이어졌는지 알려 준다. 이어지지 않았으면 이유와 확인 씬 열기 버튼을 보여 준다.
+        /// _maze, _stage를 사용하며, 버튼을 누르면 확인 씬을 연다.
+        /// </summary>
+        private void DrawPreviewLink()
+        {
+            if (RingMazeSceneLink.IsPreviewScene(_maze))
+            {
+                int index = RingMazeSceneLink.IndexOf(_maze, _stage);
+                EditorGUILayout.HelpBox("확인 씬과 이어짐 (목록 " + index + "번). 고치면 씬 그림이 바로 바뀐다.", MessageType.None);
+                return;
+            }
+            EditorGUILayout.HelpBox("확인 씬이 열려 있지 않아 씬 그림은 바뀌지 않는다.", MessageType.Warning);
+            if (GUILayout.Button("확인 씬 열기")) OpenPreview();
         }
 
         /// <summary>
@@ -416,7 +445,7 @@ namespace EyeMaze.EditorTools
             string key = JsonUtility.ToJson(layout);
             if (!force && key == _reportKey) return;
             _reportKey = key;
-            if (RingMazeSceneLink.IsPreviewScene(_maze)) _maze.RequestPreviewRefresh();
+            if (_maze != null) _maze.RequestPreviewRefresh();
             _report = RingMazeRules.Analyze(layout, force ? FULL_CHECK_STATES : AUTO_CHECK_STATES);
             System.Collections.Generic.List<int> mixed = RingMazeRules.FindMixedRings(layout);
             _mixedText = mixed.Count == 0 ? "" : "고정 노드와 도는 것이 한 층에 섞였다: " + string.Join(", ", mixed) + "층";
