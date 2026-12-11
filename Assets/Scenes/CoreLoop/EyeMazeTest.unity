@@ -6093,8 +6093,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 05e1d9a79bc54a01a84bde05269dede8, type: 2}
   - {fileID: 11400000, guid: 8e94046b6dbb47d4aab31dea79b87912, type: 2}
   - {fileID: 11400000, guid: 721ecffd2cb04a6b90ac05a53da9f9fb, type: 2}
-  - {fileID: 11400000, guid: d464d854c390465b8ca6429221dca461, type: 2}
-  - {fileID: 11400000, guid: fbdda7d2aaa04b5eaed5f46d7716ff2c, type: 2}
   _startStage: 0
   _outerRadius: 3
   _innerRadius: 0.9
@@ -6793,158 +6791,6 @@ MonoBehaviour:
   _crackJag: 0.12
   _crackRimWidth: 0.07
   _crackRimLighten: 0.7
---- !u!1 &1920000031
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1920000028}
-  - component: {fileID: 1920000029}
-  - component: {fileID: 1920000030}
-  m_Layer: 5
-  m_Name: "\ud30c\ud3b8 \uce78 7"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1920000028
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000031}
-  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1920000022}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 155, y: 0}
-  m_SizeDelta: {x: 34, y: 34}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &1920000029
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000031}
-  m_CullTransparentMesh: 1
---- !u!114 &1920000030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d87046af7ce4316a8b9418286bab520, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.KeyGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.35, g: 0.9, b: 0.85, a: 0.18}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  _seed: 0
-  _bandLighten: 0.55
-  _bandWidth: 0.22
-  _highlightRatio: 0.2
-  _highlightAlpha: 0.75
-  _broken: 1
-  _portion: 0.5
-  _crackSegments: 9
-  _crackJag: 0.12
-  _crackRimWidth: 0.07
-  _crackRimLighten: 0.7
---- !u!1 &1920000035
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1920000032}
-  - component: {fileID: 1920000033}
-  - component: {fileID: 1920000034}
-  m_Layer: 5
-  m_Name: "\ud30c\ud3b8 \uce78 8"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1920000032
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000035}
-  m_LocalRotation: {x: 0, y: 0, z: 0.38268343, w: 0.9238795}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1920000022}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 45}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 205, y: 0}
-  m_SizeDelta: {x: 34, y: 34}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &1920000033
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000035}
-  m_CullTransparentMesh: 1
---- !u!114 &1920000034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1920000035}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d87046af7ce4316a8b9418286bab520, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.KeyGraphic
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.35, g: 0.9, b: 0.85, a: 0.18}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  _seed: 0
-  _bandLighten: 0.55
-  _bandWidth: 0.22
-  _highlightRatio: 0.2
-  _highlightAlpha: 0.75
-  _broken: 1
-  _portion: 0.5
-  _crackSegments: 9
-  _crackJag: 0.12
-  _crackRimWidth: 0.07
-  _crackRimLighten: 0.7
 --- !u!224 &1920000022
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6963,14 +6809,12 @@ RectTransform:
   - {fileID: 1920000152}
   - {fileID: 1920000156}
   - {fileID: 1920000024}
-  - {fileID: 1920000028}
-  - {fileID: 1920000032}
   m_Father: {fileID: 1920000001}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -60, y: -50}
-  m_SizeDelta: {x: 520, y: 70}
+  m_SizeDelta: {x: 284, y: 70}
   m_Pivot: {x: 1, y: 1}
 --- !u!1 &1920000054
 GameObject:
@@ -7229,17 +7073,13 @@ MonoBehaviour:
   - {fileID: 1920000154}
   - {fileID: 1920000158}
   - {fileID: 1920000026}
-  - {fileID: 1920000030}
-  - {fileID: 1920000034}
   _fusion: {fileID: 1920000060}
   _dialogue: {fileID: 1921000006}
   _stages:
   - _flag: fac_location_log
   - _flag: fac_bulged_bulkhead
   - _flag: fac_accident_record
-  - _flag: fac_burnt_capsules
   - _flag: fac_struck_list
-  - _flag: fac_spec_sheet
   - _flag: fac_soot
   - _flag: fac_night_torch
   _lineInterval: 1
@@ -7984,7 +7824,6 @@ MonoBehaviour:
     - "\ub208\uc744 \ud53c\ud558\uba74 \uc548 \ub3fc"
   - _inputs:
     - fac_accident_record
-    - fac_burnt_capsules
     - fac_struck_list
     _question: "\uC0AC\uACE0 \uD6C4\uC5D0 \uADF8\uB140\uB294 \uBB34\uC5C7\uC744 \uD588\uC744\uAE4C?"
     _result: fac_key_lost_people
@@ -7998,7 +7837,6 @@ MonoBehaviour:
     - "\ub0b4\uac00 \ub36e\uc740 \uac70\uc57c"
     - "\ub204\uad70\uac00\ub294 \uc54c\uc544\uc57c \ud558\ub294\ub370"
   - _inputs:
-    - fac_spec_sheet
     - fac_soot
     - fac_night_torch
     _question: "\uADF8\uB140\uAC00 \uC228\uAE30\uACE0 \uC788\uB294 \uAC83\uC740 \uBB34\uC5C7\uC77C\uAE4C?"
