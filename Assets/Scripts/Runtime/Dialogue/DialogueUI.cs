@@ -65,8 +65,8 @@ namespace EyeMaze
         [SerializeField] private CanvasGroup _choiceGroup;
         [Tooltip("선택지 글 앞에 번호(1. 2. ...)를 붙일지. 꺼도 숫자키로 고르는 것은 그대로 된다")]
         [SerializeField] private bool _showChoiceNumbers = true;
-        [Tooltip("Play 중 위아래로 고른 선택지의 글자색. 고르지 않은 선택지는 씬에 저장된 라벨 색을 쓴다")]
-        [SerializeField] private Color _selectedLabelColor = new Color(1f, 0.82f, 0.3f, 1f);
+        [Tooltip("고른 선택지의 바탕에 가로로 흐르는 연기 머티리얼")]
+        [SerializeField] private Material _selectedChoiceGlow;
         [Tooltip("판 안 선택지가 판 글이 다 찍힌 뒤 위에서부터 한 줄씩 나타나는 간격(초). 줄마다 CanvasGroup이 있어야 한다")]
         [SerializeField] private float _inPlateChoiceInterval = 0.08f;
         [Tooltip("판 안 선택지 한 줄이 투명에서 다 보이기까지 걸리는 시간(초)")]
@@ -81,13 +81,13 @@ namespace EyeMaze
         [Tooltip("판 밖 선택지 한 줄이 투명에서 다 보이기까지 걸리는 시간(초). 모든 줄이 다 보인 뒤에 고를 수 있다")]
         [SerializeField, Min(0f)] private float _choiceRowFadeSeconds = 0.15f;
         [NonSerialized] private float _choiceShownAt = -1f;
-        // 위아래로 고를 수 있는 지금 보이는 버튼과 그 라벨, 그 목록이 바뀌었는지 알기 위한 장면 표시, 라벨의 원래 색
+        // 위아래로 고를 수 있는 버튼과 그 목록을 구분하는 장면 표시.
         [NonSerialized] private readonly List<Button> _cursorButtons = new List<Button>();
-        [NonSerialized] private readonly List<Text> _cursorLabels = new List<Text>();
         [NonSerialized] private string _cursorKey;
         // 같은 장면에서 선택이 잠시 비었다가 돌아올 때 다시 고를 줄 번호
         [NonSerialized] private int _cursorIndex;
-        [NonSerialized] private readonly Dictionary<Text, Color> _labelBaseColors = new Dictionary<Text, Color>();
+        private Graphic _glowingChoice;
+        private Material _choiceBaseMaterial;
         // 글이 마지막으로 찍히고 있던 프레임
         [NonSerialized] private int _typingFrame = -1;
         // 지난 프레임에 고른 선택지 버튼과 선택지 첫 줄이 보였는지. 바뀔 때만 소리를 내려고 기억한다.
@@ -134,7 +134,11 @@ namespace EyeMaze
         }
 
         // 화면이 꺼지면 대화 칸 내림 상태를 비움
-        void OnDisable() => DialogueHide.Clear();
+        void OnDisable()
+        {
+            SetChoiceGlow(null);
+            DialogueHide.Clear();
+        }
 
         void Update()
         {
@@ -304,29 +308,24 @@ namespace EyeMaze
         /// <summary>
         /// Play 중 보이는 선택지 버튼을 위아래로 고를 수 있게 잇고, 고른 버튼을 EventSystem의 선택으로 유지한다.
         /// 위아래 옮기기는 여기서 키를 직접 받고, Enter와 패드 A는 EventSystem의 UI 액션이 처리하며, Space는 여기서 고른 버튼의 클릭을 부른다.
-        /// 고른 선택지의 라벨은 _selectedLabelColor로 칠한다.
-        /// host, _view의 선택지 구분 키와 Space로 고르는지, count(보이는 선택지 수), showReturn(공통 선택지 표시)을 사용하며, 버튼 내비게이션, EventSystem 선택, 라벨 색, _cursorButtons, _cursorKey, _cursorIndex를 바꾼다.
+        /// host, 선택지 구분 키, count와 showReturn을 사용하며 EventSystem의 선택, 커서와 선택지 바탕의 글로우를 바꾼다.
         /// </summary>
         private void UpdateChoiceCursor(IDialogueHost host, int count, bool showReturn)
         {
             EventSystem es = EventSystem.current;
             if (!Application.isPlaying || es == null) return;
             _cursorButtons.Clear();
-            _cursorLabels.Clear();
             for (int i = 0; i < count && i < _optionButtons.Length; i++)
             {
                 if (_optionButtons[i] == null) continue;
                 _cursorButtons.Add(_optionButtons[i]);
-                _cursorLabels.Add(i < _optionLabels.Length ? _optionLabels[i] : null);
             }
             if (showReturn && _returnButton != null)
-            {
                 _cursorButtons.Add(_returnButton);
-                _cursorLabels.Add(_returnLabel);
-            }
             if (_cursorButtons.Count == 0)
             {
                 _cursorKey = null;
+                SetChoiceGlow(null);
                 return;
             }
             GameObject selected = es.currentSelectedGameObject;
@@ -336,7 +335,7 @@ namespace EyeMaze
             if (!host.AcceptInput || ModalInput.Blocks(Modal.Encounter))
             {
                 if (current != null) es.SetSelectedGameObject(null);
-                PaintCursorLabels(null);
+                SetChoiceGlow(null);
                 return;
             }
             // 글이 찍히는 동안과 다 찍힌 그 프레임에는 선택을 비워 Space, Enter, 패드 A가 선택지를 고르지 않게 한다.
@@ -352,16 +351,16 @@ namespace EyeMaze
                 if (key == _cursorKey && _choicesReady)
                 {
                     MoveCursorIndex();
-                    PaintCursorLabels(_cursorButtons[_cursorIndex]);
+                    SetChoiceGlow(_cursorButtons[_cursorIndex]);
                 }
-                else PaintCursorLabels(null);
+                else SetChoiceGlow(null);
                 return;
             }
             // 선택지가 모두 다 나타나기 전에도 선택을 비운다. 판 안 선택지는 글이 다 찍힌 뒤에 나타나므로 찍히는 중의 Space는 위에서 먼저 받는다.
             if (!_choicesReady)
             {
                 if (current != null) es.SetSelectedGameObject(null);
-                PaintCursorLabels(null);
+                SetChoiceGlow(null);
                 return;
             }
             if (key != _cursorKey || current == null)
@@ -393,7 +392,7 @@ namespace EyeMaze
             }
             _cursorSelected = current;
             _cursorIndex = _cursorButtons.IndexOf(current);
-            PaintCursorLabels(current);
+            SetChoiceGlow(current);
             Keyboard kb = Keyboard.current;
             if (kb != null && kb.spaceKey.wasPressedThisFrame && _view.SpaceChooses)
                 current.onClick.Invoke();
@@ -450,23 +449,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 선택지 라벨을 칠한다. 고른 버튼의 라벨은 _selectedLabelColor, 나머지는 처음 칠하기 전의 원래 색이다.
-        /// selected(고른 버튼, 없으면 null), _cursorButtons, _cursorLabels를 사용하며, 라벨 색과 _labelBaseColors를 바꾼다.
+        /// 이전 선택지의 머티리얼을 복구하고 고른 선택지의 바탕에 글로우를 적용한다.
+        /// selected와 _selectedChoiceGlow를 사용하며, 강조하는 그래픽과 그 머티리얼을 바꾼다.
         /// </summary>
-        private void PaintCursorLabels(Button selected)
+        private void SetChoiceGlow(Button selected)
         {
-            for (int i = 0; i < _cursorButtons.Count; i++)
-            {
-                Text label = _cursorLabels[i];
-                if (label == null) continue;
-                if (!_labelBaseColors.TryGetValue(label, out Color baseColor))
-                {
-                    baseColor = label.color;
-                    _labelBaseColors[label] = baseColor;
-                }
-                Color c = _cursorButtons[i] == selected ? _selectedLabelColor : baseColor;
-                if (label.color != c) label.color = c;
-            }
+            Graphic next = selected != null && _selectedChoiceGlow != null ? selected.targetGraphic : null;
+            if (next == _glowingChoice) return;
+
+            if (_glowingChoice != null) _glowingChoice.material = _choiceBaseMaterial;
+            _glowingChoice = next;
+            _choiceBaseMaterial = null;
+            if (next == null) return;
+
+            _choiceBaseMaterial = next.material;
+            next.material = _selectedChoiceGlow;
         }
 
         // 부담감을 없애며 마음 읽기 중 휴식 신호 안내 줄을 만들던 처리를 지움
@@ -498,6 +495,7 @@ namespace EyeMaze
             if (!Application.isPlaying || count <= _optionButtons.Length || _optionButtons.Length == 0) return;
             Button last = _optionButtons[_optionButtons.Length - 1];
             if (last == null) return;
+            if (_glowingChoice != null && _glowingChoice == last.targetGraphic) SetChoiceGlow(null);
             if (_bandMax < 0f) RememberBand();
             var buttons = new List<Button>(_optionButtons);
             var labels = new List<Text>(_optionLabels);

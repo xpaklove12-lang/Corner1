@@ -621,7 +621,7 @@ MonoBehaviour:
   _choiceWindow: {fileID: 5134452103051187760}
   _choiceGroup: {fileID: 6344293916185933432}
   _showChoiceNumbers: 0
-  _selectedLabelColor: {r: 1, g: 0.82, b: 0.3, a: 1}
+  _selectedChoiceGlow: {fileID: 2100000, guid: 264db004651b4548998946178bf74e9e, type: 2}
   _inPlateChoiceInterval: 0.08
   _inPlateChoiceFadeSeconds: 0.12
 --- !u!114 &235065091525892864
@@ -696,17 +696,18 @@ MonoBehaviour:
   _useHeadPlate: 0
   _headAnchorMin: {x: 0.03125, y: 0.6343}
   _headAnchorMax: {x: 0.40625, y: 0.8333}
-  _mazeAnchorMin: {x: 0.1672, y: 0.03}
-  _mazeAnchorMax: {x: 0.8328, y: 0.3}
+  _mazeAnchorMin: {x: 0.065, y: 0.018}
+  _mazeAnchorMax: {x: 0.945, y: 0.315}
   _nameBand: {fileID: 6898965353897297297}
   _headBandOnRight: 1
-  _bandOverlap: 3
+  _bandSideInset: 48
+  _bandOverlap: 30
   _choiceWindow: {fileID: 6165810472127190990}
-  _choiceAboveAnchorMin: {x: 0.4, y: 0.32}
-  _choiceAboveAnchorMax: {x: 0.88, y: 0.32}
+  _choiceAboveAnchorMin: {x: 0.39, y: 0.315}
+  _choiceAboveAnchorMax: {x: 0.91, y: 0.315}
   _choiceBottomAnchorMin: {x: 0.12, y: 0.03}
   _choiceBottomAnchorMax: {x: 0.88, y: 0.03}
-  _mazeChoicesInPlate: 1
+  _mazeChoicesInPlate: 0
   _deskChoicesInPlate: 0
   _plateText: {fileID: 3208620278441812322}
   _choiceFrame: {fileID: 4062332413883094334}
@@ -1513,19 +1514,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.88
+      value: 0.91
       objectReference: {fileID: 0}
     - target: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.32
+      value: 0.315
       objectReference: {fileID: 0}
     - target: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.4
+      value: 0.39
       objectReference: {fileID: 0}
     - target: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.32
+      value: 0.315
       objectReference: {fileID: 0}
     - target: {fileID: 2071249149346507653, guid: ba01ed5bd76a1ea4a90de9274c85768b, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1881,19 +1882,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5821996112371272477, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.88
+      value: 0.945
       objectReference: {fileID: 0}
     - target: {fileID: 5821996112371272477, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.3
+      value: 0.315
       objectReference: {fileID: 0}
     - target: {fileID: 5821996112371272477, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.12
+      value: 0.065
       objectReference: {fileID: 0}
     - target: {fileID: 5821996112371272477, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.03
+      value: 0.018
       objectReference: {fileID: 0}
     - target: {fileID: 5821996112371272477, guid: 4c94a0ae0d55bd74c8762c771c47b92c, type: 3}
       propertyPath: m_SizeDelta.x
