@@ -76,22 +76,6 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _fixedNodePrefab;
         [Tooltip("고정 노드가 놓인 층을 다 돌린 뒤 버티던 노드가 원래대로 돌아오는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _fixedHoldFadeSeconds = 0.35f;
-        [Tooltip("고정 노드 좌우에서 길을 따라 짧게 뻗어 나사로 박은 선의 색")]
-        [SerializeField] private Color _fixedStrapColor = new Color(0.5f, 1f, 0.55f, 0.7f);
-        [Tooltip("못 박은 선의 두께")]
-        [SerializeField, Min(0.005f)] private float _fixedStrapWidth = 0.025f;
-        [Tooltip("못 박은 선 끝 못 머리의 지름")]
-        [SerializeField, Min(0f)] private float _fixedStrapPin = 0.08f;
-        [Tooltip("못 박은 선의 길이. 노드 테두리에서 못 머리까지")]
-        [SerializeField, Min(0f)] private float _fixedStrapLength = 0.1f;
-        [Tooltip("못 박은 선이 시작하는 거리 (노드 가운데에서). 노드 테두리 바로 바깥에 둔다")]
-        [SerializeField, Min(0f)] private float _fixedStrapStart = 0.17f;
-        [Tooltip("못 머리 위에 그리는 나사 X자 프리팹. 스프라이트 가로 1이 X자 크기다. 비우면 그리지 않는다")]
-        [SerializeField] private SpriteRenderer _screwPrefab;
-        [Tooltip("나사 X자 색. 못 머리 위에서 홈처럼 보이게 어둡게 둔다")]
-        [SerializeField] private Color _screwColor = new Color(0.05f, 0.18f, 0.08f, 1f);
-        [Tooltip("나사 X자 크기 (못 머리 지름에 대한 비율)")]
-        [SerializeField, Range(0.1f, 1f)] private float _screwSize = 0.6f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
@@ -551,57 +535,8 @@ namespace EyeMaze
             view.transform.localPosition = CellPoint(n.Ring, n.Sector);
             view.transform.localScale = Vector3.one * SizeScale;
             view.Setup(NodeDirection(n.Direction, SectorAngle(n.Sector)), n.OneShot);
-            if (!rotating) view.SetHoldParts(PlaceStraps(view, n));
             _nodeViews[node] = view;
             _vanishT[node] = -1f;
-        }
-
-        /// <summary>
-        /// 고정 노드 좌우에서 그 층의 길을 따라 짧은 선을 뻗고, 끝마다 X자 홈이 있는 나사 머리를 박아 노드가 그 자리에 나사로 박혀 있음을 보인다.
-        /// 짧아서 좁은 안쪽 층에서도 칸 안에 들어온다. 선과 나사는 노드 그림 묶음 아래에 두어 노드와 함께 옅어지고 사라진다.
-        /// 노드 view, 노드 배치 n, 박은 선과 나사 설정, SizeScale을 사용하며, 선, 나사 머리, X자 홈을 놓고 놓은 그림들을 반환한다(층을 돌릴 때 버티는 부분으로 쓴다).
-        /// </summary>
-        private List<SpriteRenderer> PlaceStraps(RingNodeView view, RingNode n)
-        {
-            var made = new List<SpriteRenderer>();
-            if (_fixedStrapColor.a <= 0f || _fixedStrapLength <= 0f) return made;
-            Transform body = view.Body;
-            float scale = Mathf.Max(1e-4f, SizeScale);
-            Vector3 center = CellPoint(n.Ring, n.Sector);
-            Vector3 inward = -center.normalized;
-            Vector3 side = new Vector3(-inward.y, inward.x, 0f);
-            for (int s = -1; s <= 1; s += 2)
-            {
-                Vector3 dir = side * s;
-                Vector3 from = center + dir * (_fixedStrapStart * SizeScale);
-                Vector3 to = from + dir * (_fixedStrapLength * SizeScale);
-                Vector3 localFrom = body.InverseTransformPoint(transform.TransformPoint(from));
-                Vector3 localTo = body.InverseTransformPoint(transform.TransformPoint(to));
-                string label = s < 0 ? "왼" : "오른";
-                SpriteRenderer bar = PlaceBar($"박은 선 {label}", body, localFrom, localTo, _fixedStrapColor, _fixedStrapWidth / scale);
-                bar.sortingOrder = _sortingOrder;
-                made.Add(bar);
-                if (_fixedStrapPin <= 0f) continue;
-                SpriteRenderer pin = PlacePrefab(_discPrefab, body);
-                pin.name = $"나사 머리 {label}";
-                pin.transform.localPosition = localTo;
-                pin.transform.localScale = Vector3.one * (_fixedStrapPin / scale);
-                Color pinColor = _fixedStrapColor;
-                pinColor.a = 1f;
-                pin.color = pinColor;
-                pin.sortingOrder = _sortingOrder + 1;
-                made.Add(pin);
-                if (_screwPrefab == null) continue;
-                // 나사 머리 위에 X자 홈을 그려 위에서 본 나사 머리처럼 보이게 한다.
-                SpriteRenderer screw = PlacePrefab(_screwPrefab, body);
-                screw.name = $"나사 홈 {label}";
-                screw.transform.localPosition = localTo;
-                screw.transform.localScale = Vector3.one * (_fixedStrapPin * _screwSize / scale);
-                screw.color = _screwColor;
-                screw.sortingOrder = _sortingOrder + 2;
-                made.Add(screw);
-            }
-            return made;
         }
 
         /// <summary>
