@@ -60,6 +60,8 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _gatherSeconds = 1f;
         [Tooltip("테두리에 놓인 조각 크기 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField, Min(0.01f)] private float _pieceSize = 0.14f;
+        [Tooltip("켜면 테두리에 놓인 조각 곁에 조각 이름을 띄운다")]
+        [SerializeField] private bool _showNames = true;
         [Tooltip("조각 이름이 조각에서 바깥쪽으로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField] private float _nameOffset = 0.18f;
         [Tooltip("조각 이름 글 크기 (미로 바깥 반지름에 대한 비율)")]
@@ -590,8 +592,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조각 이름을 조각에서 동공 반대쪽 바깥으로 둔다. 조각이 테두리에 닿을 무렵 나타나 발사하면 사라진다.
-        /// 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각 자리, 글 설정을 사용하며, 이름 글의 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// 조각 이름을 조각에서 동공 반대쪽 바깥으로 둔다. 조각이 테두리에 닿을 무렵 나타나 발사하면 사라진다. 이름을 띄우지 않게 했으면 숨긴다.
+        /// 바깥 반지름의 캔버스 길이 unit, _phase, _t, 조각 자리, _showNames와 글 설정을 사용하며, 이름 글의 자리, 크기, 진하기, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceNames(float unit)
         {
@@ -599,7 +601,7 @@ namespace EyeMaze
             if (_phase == Phase.Gathering) alpha = Mathf.Clamp01((_t - (_gatherSeconds - _textFadeSeconds)) / _textFadeSeconds);
             else if (_phase == Phase.Waiting) alpha = 1f;
             else if (_phase == Phase.Spiraling) alpha = 1f - Mathf.Clamp01(_t / _textFadeSeconds);
-            int count = alpha > 0f ? PieceCount : 0;
+            int count = alpha > 0f && _showNames ? PieceCount : 0;
             for (int i = 0; i < _names.Length; i++)
             {
                 TMP_Text label = _names[i];

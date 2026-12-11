@@ -7893,6 +7893,7 @@ MonoBehaviour:
   _firstAngle: 90
   _gatherSeconds: 1
   _pieceSize: 0.14
+  _showNames: 0
   _nameOffset: 0.18
   _nameSize: 0.07
   _textFadeSeconds: 0.4
