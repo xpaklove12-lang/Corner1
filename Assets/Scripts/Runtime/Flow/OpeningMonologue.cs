@@ -166,37 +166,62 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>대사 CSV의 블록 기반 독백·분기 흐름을 쓰는지.</summary>
+        private bool UseBlockFlow => _dialogueCsv != null && _choices.HasBlocks;
+
         /// <summary>
         /// 넘기기 입력 한 번을 처리한다. 찍히는 중이면 줄을 끝까지 보여주고, 다 보였으면 다음 줄로 넘기거나 암전 해제를 시작한다.
-        /// _index, _lines, Typewriter 상태를 사용하며, _index와 _gap 또는 _finishing을 바꾼다.
+        /// _index, _lines, _choices, Typewriter 상태를 사용하며, 진행 위치와 _gap 또는 _finishing을 바꾼다.
         /// </summary>
         public void Advance()
         {
             if (!CanAdvance) return;
             Typewriter tw = _text != null ? _text.GetComponent<Typewriter>() : null;
             if (tw != null && tw.IsTyping) { tw.Complete(); return; }
-            if (_choices.Open(_index, _text, _lines[_index]))
+            if (UseBlockFlow)
             {
-                if (_nextMark != null) _nextMark.enabled = false;
+                if (_choices.OpenCurrent(_text))
+                {
+                    if (_nextMark != null) _nextMark.enabled = false;
+                    return;
+                }
+                if (_choices.AdvanceLine())
+                {
+                    Typewriter.SetText(_text, "");
+                    _gap = _gapBetweenLines;
+                }
+                else
+                {
+                    FinishMonologue();
+                }
                 return;
             }
 
             _index++;
             if (_index >= _lines.Count)
             {
-                _finishing = true;
-                Typewriter.SetText(_text, "");
-                if (_nextMark != null) _nextMark.enabled = false;
-                // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
-                GameSound.StopLoop(SoundLoop.CryoBed, _fadeOutSeconds / Mathf.Max(1f, Time.timeScale));
-                GameSound.StartLoop(SoundLoop.RoomEngine);
-                GameSound.StartLoop(SoundLoop.RoomAir);
+                FinishMonologue();
             }
             else
             {
                 Typewriter.SetText(_text, "");
                 _gap = _gapBetweenLines;
             }
+        }
+
+        /// <summary>
+        /// 독백의 마지막 줄을 마치고 암전 해제와 방 환경음 전환을 시작한다.
+        /// 입력값은 없으며, _finishing과 사운드 루프를 바꾼다.
+        /// </summary>
+        private void FinishMonologue()
+        {
+            _finishing = true;
+            Typewriter.SetText(_text, "");
+            if (_nextMark != null) _nextMark.enabled = false;
+            // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
+            GameSound.StopLoop(SoundLoop.CryoBed, _fadeOutSeconds / Mathf.Max(1f, Time.timeScale));
+            GameSound.StartLoop(SoundLoop.RoomEngine);
+            GameSound.StartLoop(SoundLoop.RoomAir);
         }
 
         /// <summary>
@@ -263,14 +288,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 줄을 글자 연출로 띄운다.
-        /// _index를 사용하며, 독백 Text의 목표 글을 바꾼다.
+        /// _index 또는 _choices의 현재 줄을 사용하며, 독백 Text의 목표 글을 바꾼다.
         /// </summary>
         private void ShowLine()
         {
             // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
-            Typewriter.SetText(_text, _choices.Resolve(_lines[_index]));
+            string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
+            int soundIndex = UseBlockFlow ? _choices.PlayedLineIndex : _index;
+            Typewriter.SetText(_text, line);
             // 줄이 뜰 때 소리 설정에 그 줄 번호로 정한 소리를 내는 알림 추가
-            GameSound.NoteMonologueLine(_index);
+            GameSound.NoteMonologueLine(soundIndex);
         }
 
         // 넘김 표시를 마지막 줄 끝에 놓는 메서드 추가
