@@ -52,6 +52,8 @@ namespace EyeMaze
         public bool HasCurrentLine => _blockIndex >= 0 && _blockIndex < _blocks.Count && _lineInBlock >= 0 && _lineInBlock < _blocks[_blockIndex].Lines.Count;
         public string CurrentLine => HasCurrentLine ? _blocks[_blockIndex].Lines[_lineInBlock] : "";
         public int PlayedLineIndex => _playedLineIndex;
+        /// <summary>오프닝 흐름 끝에서 특정 장면(scene)으로 이어지도록 지정된 ID. 없으면 빈 값이다.</summary>
+        public string TargetSceneId { get; private set; } = "";
 
         /// <summary>
         /// CSV의 오프닝 독백(@wake 및 @wake.이름) 블록과 바로 뒤따르는 wake_choice 줄을 읽는다.
@@ -91,14 +93,16 @@ namespace EyeMaze
                 }
                 else if (section == "wake_choice")
                 {
+                    if (id == EndingScript.UnlinkedWake) continue;
                     if (current == null || current.Lines.Count == 0 || row["text"].Length == 0)
                     {
                         errors.Add($"{row.Line}행 기상 선택지 앞에 독백이 없거나 선택지 글이 비어 있다.");
                         continue;
                     }
+                    if (current.Id != id) continue;
                     string go = row["goto"];
                     current.Choices.Add(new WakeOption { Text = row["text"], Goto = go });
-                    if (go.Length > 0) _branchTargets.Add(go);
+                    if (go.Length > 0 && go != EndingScript.EndGoto) _branchTargets.Add(go);
                 }
             }
             foreach (string error in errors) Debug.LogError($"[기상 CSV] {asset.name}: {error}", asset);
@@ -116,6 +120,7 @@ namespace EyeMaze
             _active = null;
             _value = "";
             _pendingGoto = "";
+            TargetSceneId = "";
             _justChose = false;
             _selected = 0;
             _lineInBlock = 0;
@@ -250,9 +255,19 @@ namespace EyeMaze
         private int ResolveNextBlock(WakeBlock block)
         {
             if (_pendingGoto.Length > 0)
-                return _byId.TryGetValue(_pendingGoto, out int target) ? target : -1;
+            {
+                if (_pendingGoto == EndingScript.EndGoto) return -1;
+                if (_byId.TryGetValue(_pendingGoto, out int target)) return target;
+                TargetSceneId = _pendingGoto;
+                return -1;
+            }
             if (block.Goto.Length > 0)
-                return _byId.TryGetValue(block.Goto, out int target) ? target : -1;
+            {
+                if (block.Goto == EndingScript.EndGoto) return -1;
+                if (_byId.TryGetValue(block.Goto, out int target)) return target;
+                TargetSceneId = block.Goto;
+                return -1;
+            }
             // 분기 전용 블록(@wake.이름)은 goto가 비어 있으면 메인 글에 붙지 않고 독백을 끝낸다.
             if (!block.IsMain && !_justChose) return -1;
             for (int i = _blockIndex + 1; i < _blocks.Count; i++)

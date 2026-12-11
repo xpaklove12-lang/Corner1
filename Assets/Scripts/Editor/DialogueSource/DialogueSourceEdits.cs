@@ -10,6 +10,7 @@ namespace EyeMaze
     {
         public const string MAZE_GOTO = "@maze";
         public const string NEXT_SCENE_GOTO = "@next";
+        public const string END_GOTO = EndingScript.EndGoto;
 
         /// <summary>line 줄에 쓸 수 있는 문구 ID. 게임의 결말 파서가 받는 값과 같다.</summary>
         public static readonly string[] LINE_IDS = { "@wake", "@call", "@greet", "@idle", "@intro", "@gaze", "@abyss", "@alone", "@panic" };
@@ -27,7 +28,7 @@ namespace EyeMaze
                 case DialogueSourceDocument.SECTION_SCENE: entry.Id = UniqueId(doc, section, "scene"); entry.Texts.Add("상황 글"); break;
                 case DialogueSourceDocument.SECTION_ENDING: entry.Id = UniqueId(doc, section, "ending"); entry.Texts.Add("결말 대사"); break;
                 case DialogueSourceDocument.SECTION_TALK: entry.Id = UniqueId(doc, section, "talk"); entry.Texts.Add("새 대사"); break;
-                case DialogueSourceDocument.SECTION_WAKE_CHOICE: entry.Id = "@wake"; entry.Texts.Add("새 장소"); break;
+                case DialogueSourceDocument.SECTION_WAKE_CHOICE: entry.Id = EndingScript.UnlinkedWake; entry.Texts.Add("새 장소"); break;
                 case DialogueSourceDocument.SECTION_FUSION: entry.Id = UniqueId(doc, section, "fusion"); entry.Set("question", "의문 문장"); entry.Set("conclusion", "결론 문장"); break;
                 case DialogueSourceDocument.SECTION_FLAG: entry.Id = UniqueId(doc, section, "flag"); entry.Set("title", "새 파편"); entry.Texts.Add("설명 글"); break;
                 case DialogueSourceDocument.SECTION_UI: entry.Id = UniqueId(doc, section, "ui.key"); entry.Texts.Add("새 문구"); break;
@@ -269,28 +270,95 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 오프닝 장소 선택의 특정 선택지에 이동 대상(goto)을 연결하거나 비운다.
+        /// 오프닝 장소 선택의 특정 선택지에 이동 대상(goto)을 연결하거나 끊는다.
         /// 여러 선택지가 한 항목에 묶여 있으면 해당 선택지를 독립 항목으로 분리해 개별 설정을 저장한다.
-        /// doc, entry(wake_choice 위치), optionIndex(선택지 문단 번호), targetEntry(대상 line 위치, 비우면 -1)를 사용하며, 연결된 wake_choice 위치를 반환한다.
+        /// targetEntry가 -1이면 END_GOTO(@end)로 연결을 명시적으로 끊는다.
+        /// doc, entry(wake_choice 위치), optionIndex(선택지 문단 번호), targetEntry(대상 line 또는 scene 위치, 끊으면 -1)를 사용하며, 연결된 wake_choice 위치를 반환한다.
         /// </summary>
         public static int LinkWakeChoice(DialogueSourceDocument doc, int entry, int optionIndex, int targetEntry)
         {
-            string targetId = targetEntry >= 0 ? EnsureUniqueWakeId(doc, targetEntry) : "";
+            string targetId = END_GOTO;
+            if (targetEntry >= 0)
+            {
+                DialogueSourceEntry target = doc.Entries[targetEntry];
+                targetId = target.Section == DialogueSourceDocument.SECTION_LINE ? EnsureUniqueWakeId(doc, targetEntry) : target.Id;
+            }
             int isolated = IsolateWakeChoice(doc, entry, optionIndex);
             doc.Entries[isolated].Set("goto", targetId);
             return isolated;
         }
 
         /// <summary>
-        /// 오프닝 독백 줄(line @wake 또는 @wake.이름)의 이동 대상(goto)을 연결하거나 비운다.
-        /// doc, entry(출발 line 위치), targetEntry(대상 line 위치, 비우면 -1)를 사용하며, 출발 항목의 goto 설정을 바꾼다.
+        /// 오프닝 독백 줄(line @wake 또는 @wake.이름)의 이동 대상(goto)을 연결하거나 끊는다.
+        /// targetEntry가 -1이면 메인 구간은 END_GOTO(@end)로, 독립 분기 구간은 빈 값으로 끊는다.
+        /// doc, entry(출발 line 위치), targetEntry(대상 line 또는 scene 위치, 끊으면 -1)를 사용하며, 출발 항목의 goto 설정을 바꾼다.
         /// </summary>
         public static void LinkLine(DialogueSourceDocument doc, int entry, int targetEntry)
         {
-            if (targetEntry < 0) { doc.Entries[entry].Set("goto", ""); return; }
+            DialogueSourceEntry from = doc.Entries[entry];
+            if (targetEntry < 0)
+            {
+                from.Set("goto", DialogueSourceDocument.IsWakeMainId(from.Id) ? END_GOTO : "");
+                return;
+            }
             if (targetEntry == entry) return;
-            string targetId = EnsureUniqueWakeId(doc, targetEntry);
-            doc.Entries[entry].Set("goto", targetId);
+            DialogueSourceEntry target = doc.Entries[targetEntry];
+            string targetId = target.Section == DialogueSourceDocument.SECTION_LINE ? EnsureUniqueWakeId(doc, targetEntry) : target.Id;
+            from.Set("goto", targetId);
+        }
+
+        /// <summary>
+        /// 오프닝 독백 줄(line)에 장소 선택(wake_choice)을 연결한다.
+        /// 해당 선택지를 분리한 뒤 출발 line 바로 뒤(기존 wake_choice 묶음 끝)로 옮기고 ID를 맞춘다.
+        /// doc, lineEntry, wakeChoiceEntry, optionIndex를 사용하며, 옮긴 wake_choice의 새 위치를 반환한다.
+        /// </summary>
+        public static int AttachWakeChoice(DialogueSourceDocument doc, int lineEntry, int wakeChoiceEntry, int optionIndex)
+        {
+            if (lineEntry < 0 || wakeChoiceEntry < 0) return wakeChoiceEntry;
+            DialogueSourceEntry line = doc.Entries[lineEntry];
+            int isolated = IsolateWakeChoice(doc, wakeChoiceEntry, optionIndex);
+            // 분리하면서 앞쪽 항목이 늘었을 수 있으므로 line 위치를 다시 찾는다.
+            int currentLine = doc.Entries.IndexOf(line);
+            DialogueSourceEntry choice = doc.Entries[isolated];
+            choice.Id = line.Id;
+            doc.Entries.RemoveAt(isolated);
+            currentLine = doc.Entries.IndexOf(line);
+            int insertAt = doc.BlockEnd(currentLine);
+            while (insertAt < doc.Entries.Count && doc.Entries[insertAt].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && doc.Entries[insertAt].Id == line.Id)
+                insertAt = doc.BlockEnd(insertAt);
+            doc.Entries.Insert(insertAt, choice);
+            return insertAt;
+        }
+
+        /// <summary>
+        /// 오프닝 장소 선택(wake_choice)과 앞 독백 줄의 연결을 끊는다.
+        /// 해당 선택지를 분리해 미연결 ID(@wake.unlinked)로 바꾼다.
+        /// doc, wakeChoiceEntry, optionIndex를 사용하며, 분리된 항목의 위치를 반환한다.
+        /// </summary>
+        public static int DetachWakeChoice(DialogueSourceDocument doc, int wakeChoiceEntry, int optionIndex)
+        {
+            int isolated = IsolateWakeChoice(doc, wakeChoiceEntry, optionIndex);
+            doc.Entries[isolated].Id = EndingScript.UnlinkedWake;
+            return isolated;
+        }
+
+        /// <summary>
+        /// 장면의 선택지(와 그 반응 묶음)를 다른 장면 아래로 옮긴다.
+        /// doc, choiceEntry, targetSceneEntry를 사용하며, 옮긴 선택지의 새 위치를 반환한다.
+        /// </summary>
+        public static int MoveChoiceToScene(DialogueSourceDocument doc, int choiceEntry, int targetSceneEntry)
+        {
+            if (choiceEntry < 0 || targetSceneEntry < 0) return choiceEntry;
+            int owner = doc.OwnerOf(choiceEntry);
+            if (owner == targetSceneEntry) return choiceEntry;
+            DialogueSourceEntry targetScene = doc.Entries[targetSceneEntry];
+            int end = doc.ChoiceEnd(choiceEntry);
+            List<DialogueSourceEntry> block = doc.Entries.GetRange(choiceEntry, end - choiceEntry);
+            doc.Entries.RemoveRange(choiceEntry, end - choiceEntry);
+            int sceneIndex = doc.Entries.IndexOf(targetScene);
+            int insertAt = doc.BlockEnd(sceneIndex);
+            doc.Entries.InsertRange(insertAt, block);
+            return insertAt;
         }
 
         /// <summary>

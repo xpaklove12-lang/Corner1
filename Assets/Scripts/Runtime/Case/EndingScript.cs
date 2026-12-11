@@ -24,6 +24,8 @@ namespace EyeMaze
         // 미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디 id 추가
         public const string Gaze = "@gaze";
         public const string Wake = "@wake";
+        public const string EndGoto = "@end";
+        public const string UnlinkedWake = "@wake.unlinked";
         public const string Call = "@call";
         // 손님이 나가 혼자 남았을 때 기록 전에 나오는 독백 id
         public const string Alone = "@alone";

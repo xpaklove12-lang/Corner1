@@ -292,13 +292,19 @@ namespace EyeMaze
         private static void CheckOpening(Check check)
         {
             var wakeIds = new HashSet<string>();
+            var sceneIds = new HashSet<string>();
             var lineGotos = new Dictionary<string, (string target, DialogueSourceCsv.Row row)>();
             foreach (DialogueSourceCsv.Row r in check.Rows)
             {
+                if (r["section"] == DialogueSourceDocument.SECTION_SCENE && r["id"].Length > 0)
+                {
+                    sceneIds.Add(r["id"]);
+                    continue;
+                }
                 if (r["section"] != DialogueSourceDocument.SECTION_LINE || !DialogueSourceDocument.IsWakeId(r["id"])) continue;
                 wakeIds.Add(r["id"]);
                 string go = r["goto"];
-                if (go.Length > 0 && !lineGotos.ContainsKey(r["id"])) lineGotos[r["id"]] = (go, r);
+                if (go.Length > 0 && go != EndingScript.EndGoto && !lineGotos.ContainsKey(r["id"])) lineGotos[r["id"]] = (go, r);
             }
 
             int wakeLines = 0;
@@ -307,20 +313,27 @@ namespace EyeMaze
             {
                 if (r["section"] == DialogueSourceDocument.SECTION_WAKE_CHOICE)
                 {
+                    if (r["id"] == EndingScript.UnlinkedWake)
+                    {
+                        check.Warnings.Add($"Markdown {r.SourceLine}줄: 앞 독백에 연결되지 않은 장소 선택지 '{r["text"]}'가 있다.");
+                        continue;
+                    }
                     if (!DialogueSourceDocument.IsWakeId(r["id"])) check.Errors.Add(Issue(r, $"[오프닝] wake_choice의 ID는 {EndingScript.Wake} 또는 {EndingScript.Wake}.이름이다."));
                     else if (wakeLines == 0) check.Errors.Add(Issue(r, "[오프닝] 장소 선택 앞에 오프닝 독백 줄이 없다."));
                     if (r["text"].Length == 0) check.Errors.Add(Issue(r, "[오프닝] 장소 선택지 글이 비어 있다."));
                     string go = r["goto"];
-                    if (go.Length > 0 && !wakeIds.Contains(go)) check.Errors.Add(Issue(r, $"[오프닝] 장소 선택지의 goto '{go}' 대사창이 이 문서에 없다."));
+                    if (go.Length > 0 && go != EndingScript.EndGoto && !wakeIds.Contains(go) && !sceneIds.Contains(go))
+                        check.Errors.Add(Issue(r, $"[오프닝] 장소 선택지의 goto '{go}' 대사창이 이 문서에 없다."));
                     chosen = true;
                     continue;
                 }
                 if (r["section"] != DialogueSourceDocument.SECTION_LINE || !DialogueSourceDocument.IsWakeId(r["id"])) continue;
                 string lineGo = r["goto"];
-                if (lineGo.Length > 0)
+                if (lineGo.Length > 0 && lineGo != EndingScript.EndGoto)
                 {
                     if (lineGo == r["id"]) check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto가 자기 자신을 가리킨다."));
-                    else if (!wakeIds.Contains(lineGo)) check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto '{lineGo}' 대사창이 이 문서에 없다."));
+                    else if (!wakeIds.Contains(lineGo) && !sceneIds.Contains(lineGo))
+                        check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 goto '{lineGo}' 대사창이 이 문서에 없다."));
                 }
                 if (r["text"].Length > 0) wakeLines++;
                 if (!chosen && r["text"].Contains(WAKE_CHOICE_TOKEN))

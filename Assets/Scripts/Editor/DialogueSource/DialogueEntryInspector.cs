@@ -274,6 +274,9 @@ namespace EyeMaze
                         var wakes = new List<string>();
                         foreach (DialogueSourceEntry e in doc.Entries)
                             if (e.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(e.Id) && !wakes.Contains(e.Id)) wakes.Add(e.Id);
+                        foreach (string sceneId in doc.IdsOf(DialogueSourceDocument.SECTION_SCENE))
+                            if (!wakes.Contains(sceneId)) wakes.Add(sceneId);
+                        wakes.Add(DialogueSourceEdits.END_GOTO);
                         return wakes;
                     }
                     var gotos = doc.IdsOf(DialogueSourceDocument.SECTION_SCENE);

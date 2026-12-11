@@ -76,7 +76,17 @@ namespace EyeMaze
 
         private enum PortKind { None, Choice, WakeOption, WakeLine }
 
-        private enum EdgeKind { ChoiceGoto, ChoiceEnding, WakeOptionGoto, WakeLineGoto }
+        private enum EdgeKind
+        {
+            ChoiceGoto,
+            ChoiceEnding,
+            WakeOptionGoto,
+            WakeOptionImplicit,
+            WakeLineGoto,
+            WakeLineImplicit,
+            WakeAttach,
+            SceneChoice,
+        }
 
         private class EditableEdge
         {
@@ -87,6 +97,8 @@ namespace EyeMaze
             public Vector2 To;
             public Color Color;
             public string Label = "";
+            public bool IsDashed;
+            public bool IsFlow;
         }
 
         private class Item
@@ -456,7 +468,7 @@ namespace EyeMaze
                 Node n = NewNode(NodeKind.Option, key + "/option" + t, index, $"장소 선택 {numberBase + t + 1}", CHOICE_HEADER, CHOICE_WIDTH);
                 n.OptionIndex = t;
                 n.Port = PortKind.WakeOption;
-                string summary = t == 0 && go.Length > 0 ? "→ " + go : "";
+                string summary = t == 0 && go.Length > 0 ? (go == DialogueSourceEdits.END_GOTO ? "→ 끊김" : "→ " + go) : "";
                 float y = AddItem(n, ItemKind.Text, index, e.Texts[t], summary, HEADER_HEIGHT, t);
                 FinishHeight(n, y);
                 _nodes.Add(n);
@@ -935,8 +947,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 편집 가능한 실선 화살표(goto, ending, 오프닝 분기·합류)를 모두 모은다.
-        /// 입력 처리보다 먼저 불러야 마우스 호버와 화살표 직접 잡기가 정확히 맞는다.
+        /// 편집 가능한 모든 연결선(실선 화살표, 점선 흐름, 독백→장소 선택, 장면→선택지)을 모은다.
+        /// 입력 처리보다 먼저 불러야 마우스 호버와 연결선 직접 잡기가 정확히 맞는다.
         /// 입력값은 없으며, _edges를 다시 채운다.
         /// </summary>
         private void CollectEdges()
@@ -944,6 +956,13 @@ namespace EyeMaze
             _edges.Clear();
             foreach (Node n in _nodes)
             {
+                if (n.Kind == NodeKind.Choice && n.Parent.Length > 0)
+                {
+                    Node scene = NodeOfKey(n.Parent);
+                    if (scene != null)
+                        _edges.Add(new EditableEdge { Kind = EdgeKind.SceneChoice, FromNode = scene, ToNode = n, From = OutPoint(scene), To = InPoint(n), Color = CHOICE_LINK, IsFlow = true });
+                }
+
                 if (!n.HasPort) continue;
                 Vector2 from = ToView(PortRect(n).center);
                 if (n.Port == PortKind.Choice)
@@ -963,49 +982,139 @@ namespace EyeMaze
                 {
                     if (n.OptionIndex != 0) continue;
                     string go = _doc.Entries[n.Entry].Get("goto");
-                    Node target = go.Length > 0 ? NodeOfEntry(_doc.FindTop(DialogueSourceDocument.SECTION_LINE, go)) : null;
-                    if (target != null)
-                        _edges.Add(new EditableEdge { Kind = EdgeKind.WakeOptionGoto, FromNode = n, ToNode = target, From = from, To = InPoint(target), Color = GOTO_EDGE });
+                    if (go.Length > 0 && go != DialogueSourceEdits.END_GOTO)
+                    {
+                        Node target = FindWakeOrSceneTarget(go);
+                        if (target != null)
+                            _edges.Add(new EditableEdge { Kind = EdgeKind.WakeOptionGoto, FromNode = n, ToNode = target, From = from, To = InPoint(target), Color = GOTO_EDGE });
+                    }
                 }
                 else if (n.Port == PortKind.WakeLine)
                 {
                     string go = _doc.Entries[n.Entry].Get("goto");
-                    Node target = go.Length > 0 ? NodeOfEntry(_doc.FindTop(DialogueSourceDocument.SECTION_LINE, go)) : null;
-                    if (target != null)
-                        _edges.Add(new EditableEdge { Kind = EdgeKind.WakeLineGoto, FromNode = n, ToNode = target, From = from, To = InPoint(target), Color = GOTO_EDGE });
+                    if (go.Length > 0 && go != DialogueSourceEdits.END_GOTO)
+                    {
+                        Node target = FindWakeOrSceneTarget(go);
+                        if (target != null)
+                            _edges.Add(new EditableEdge { Kind = EdgeKind.WakeLineGoto, FromNode = n, ToNode = target, From = from, To = InPoint(target), Color = GOTO_EDGE });
+                    }
                 }
             }
+
+            // 오프닝 장소 선택지의 앞 독백 연결선과 기본 [choice] 치환 점선을 편집 가능한 선으로 모은다.
+            for (int i = 0; i < _doc.Entries.Count; i++)
+            {
+                DialogueSourceEntry entry = _doc.Entries[i];
+                if (entry.Section != DialogueSourceDocument.SECTION_WAKE_CHOICE) continue;
+                bool linked = entry.Id != EndingScript.UnlinkedWake;
+                int groupStart = i;
+                while (linked && groupStart > 0 && _doc.Entries[groupStart - 1].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && _doc.Entries[groupStart - 1].Id == entry.Id)
+                    groupStart--;
+                int groupEnd = _doc.BlockEnd(i);
+                while (linked && groupEnd < _doc.Entries.Count && _doc.Entries[groupEnd].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && _doc.Entries[groupEnd].Id == entry.Id)
+                    groupEnd = _doc.BlockEnd(groupEnd);
+
+                var branchTargets = new HashSet<string>();
+                for (int k = groupStart; k < groupEnd; k++)
+                {
+                    string go = _doc.Entries[k].Get("goto");
+                    if (go.Length > 0 && go != DialogueSourceEdits.END_GOTO) branchTargets.Add(go);
+                }
+
+                Node before = null;
+                if (linked)
+                {
+                    for (int p = groupStart - 1; p >= 0; p--)
+                    {
+                        DialogueSourceEntry prev = _doc.Entries[p];
+                        if (prev.Section == DialogueSourceDocument.SECTION_LINE && prev.Id == entry.Id) { before = NodeOfEntry(p); break; }
+                    }
+                }
+                Node after = null;
+                if (linked)
+                {
+                    for (int j = groupEnd; j < _doc.Entries.Count && after == null; j = _doc.BlockEnd(j))
+                    {
+                        DialogueSourceEntry cand = _doc.Entries[j];
+                        if (cand.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeMainId(cand.Id) && !branchTargets.Contains(cand.Id))
+                            after = NodeOfEntry(j);
+                    }
+                }
+
+                bool labeled = false;
+                foreach (Node option in _nodes)
+                {
+                    if (option.Kind != NodeKind.Option || option.Entry != i) continue;
+                    if (before != null)
+                        _edges.Add(new EditableEdge { Kind = EdgeKind.WakeAttach, FromNode = before, ToNode = option, From = OutPoint(before), To = InPoint(option), Color = CHOICE_LINK, IsFlow = true });
+                    string go = option.OptionIndex == 0 ? entry.Get("goto") : "";
+                    if (after == null || go.Length > 0) continue;
+                    _edges.Add(new EditableEdge { Kind = EdgeKind.WakeOptionImplicit, FromNode = option, ToNode = after, From = OutPoint(option), To = InPoint(after), Color = GUIDE_EDGE, Label = labeled ? "" : "[choice] 치환", IsDashed = true });
+                    labeled = true;
+                }
+            }
+
+            // 메인 오프닝 독백에서 명시적 goto 없이 다음 문구로 이어지는 점선도 편집 가능한 선으로 모은다.
+            List<Node> order = PlayOrder();
+            for (int k = 0; k + 1 < order.Count; k++)
+            {
+                Node a = order[k], b = order[k + 1];
+                if (a.Kind == NodeKind.Option || b.Kind == NodeKind.Option) continue;
+                DialogueSourceEntry fromEntry = _doc.Entries[a.Entry], toEntry = _doc.Entries[b.Entry];
+                if (fromEntry.Section != DialogueSourceDocument.SECTION_LINE || !DialogueSourceDocument.IsWakeMainId(fromEntry.Id)) continue;
+                if (fromEntry.Get("goto").Length > 0) continue;
+                if (toEntry.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(toEntry.Id) && !DialogueSourceDocument.IsWakeMainId(toEntry.Id)) continue;
+                if (toEntry.Section == DialogueSourceDocument.SECTION_SCENE && !IsRoot(b.Entry)) continue;
+                _edges.Add(new EditableEdge { Kind = EdgeKind.WakeLineImplicit, FromNode = a, ToNode = b, From = OutPoint(a), To = InPoint(b), Color = GUIDE_EDGE, IsDashed = true });
+            }
+
             if (_hoveredEdge >= _edges.Count) _hoveredEdge = -1;
         }
 
         /// <summary>
-        /// 장면 → 선택지 → 반응으로 이어지는 선, 이동 연결선, 오프닝 장소 선택 앞뒤의 선을 그린다.
+        /// 오프닝 이동 대상 ID(line 또는 scene)에 해당하는 노드를 찾는다.
+        /// id를 사용하며, 노드 또는 null을 반환한다.
+        /// </summary>
+        private Node FindWakeOrSceneTarget(string id)
+        {
+            int line = _doc.FindTop(DialogueSourceDocument.SECTION_LINE, id);
+            if (line >= 0) return NodeOfEntry(line);
+            int scene = _doc.FindScene(id);
+            return scene >= 0 ? NodeOfEntry(scene) : null;
+        }
+
+        /// <summary>
+        /// 모든 편집 가능한 연결선과 반응 흐름선, 비오프닝 안내 점선을 그린다.
         /// 입력값은 없으며, 지금 노드 목록과 _edges를 사용한다.
         /// </summary>
         private void DrawEdges()
         {
             foreach (Node n in _nodes)
             {
-                if (n.Parent.Length == 0) continue;
+                if (n.Kind != NodeKind.Reply || n.Parent.Length == 0) continue;
                 Node from = NodeOfKey(n.Parent);
-                Flow(OutPoint(from), InPoint(n));
+                if (from != null) Flow(OutPoint(from), InPoint(n), CHOICE_LINK, false);
             }
 
             for (int i = 0; i < _edges.Count; i++)
             {
                 EditableEdge edge = _edges[i];
                 bool detaching = _linkPort != PortKind.None && _linkExistingEdge.HasValue
-                    && edge.FromNode.Key == _linkFromKey && edge.Kind == _linkExistingEdge.Value;
+                    && edge.FromNode.Key == _linkFromKey && edge.Kind == _linkExistingEdge.Value
+                    && (edge.ToNode == null || edge.ToNode.Key == _linkOriginalTargetKey);
                 if (detaching)
                 {
-                    Guide(edge.From, edge.To, "");
+                    Guide(edge.From, edge.To, "", new Color(1f, 0.85f, 0.45f, 0.35f));
                     continue;
                 }
                 bool hovered = i == _hoveredEdge && _linkPort == PortKind.None;
-                Arrow(edge.From, edge.To, hovered ? EDGE_HOVER : edge.Color, edge.Label, hovered);
+                Color color = hovered ? EDGE_HOVER : edge.Color;
+                if (edge.IsFlow) Flow(edge.From, edge.To, color, hovered);
+                else if (edge.IsDashed) Guide(edge.From, edge.To, edge.Label, color, hovered);
+                else Arrow(edge.From, edge.To, color, edge.Label, hovered);
             }
 
-            // 게임에서 차례로 나오는 문구 줄, 시작 장면, 결말 사이를 점선으로 잇는다. 장면이나 명시적 goto·분기 대사에서 나가는 흐름은 화살표가 정하므로 잇지 않는다.
+            // 오프닝 외 일반 문구(@greet, @abyss 등)와 결말 사이의 순서 안내 점선을 그린다.
             List<Node> order = PlayOrder();
             for (int k = 0; k + 1 < order.Count; k++)
             {
@@ -1014,61 +1123,23 @@ namespace EyeMaze
                 DialogueSourceEntry fromEntry = _doc.Entries[a.Entry], toEntry = _doc.Entries[b.Entry];
                 string from = fromEntry.Section, to = toEntry.Section;
                 if (from == DialogueSourceDocument.SECTION_SCENE) continue;
-                if (from == DialogueSourceDocument.SECTION_LINE && (fromEntry.Get("goto").Length > 0 || (DialogueSourceDocument.IsWakeId(fromEntry.Id) && !DialogueSourceDocument.IsWakeMainId(fromEntry.Id)))) continue;
+                if (from == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(fromEntry.Id)) continue;
                 if (to == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(toEntry.Id) && !DialogueSourceDocument.IsWakeMainId(toEntry.Id)) continue;
                 if (to == DialogueSourceDocument.SECTION_SCENE && !IsRoot(b.Entry)) continue;
                 if (from == DialogueSourceDocument.SECTION_ENDING && to == DialogueSourceDocument.SECTION_ENDING) continue;
-                Guide(OutPoint(a), InPoint(b), "");
-            }
-
-            // 오프닝 장소 선택지는 바로 앞 독백에서 갈라지며, 별도 goto가 없는 선택지만 다음 메인 독백으로 [choice] 치환 점선을 잇는다.
-            for (int i = 0; i < _doc.Entries.Count; i++)
-            {
-                if (_doc.Entries[i].Section != DialogueSourceDocument.SECTION_WAKE_CHOICE) continue;
-                // 연속된 wake_choice 묶음의 맨 앞 항목 기준으로 앞뒤 독백을 찾는다.
-                int groupStart = i;
-                while (groupStart > 0 && _doc.Entries[groupStart - 1].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && _doc.Entries[groupStart - 1].Id == _doc.Entries[i].Id)
-                    groupStart--;
-                int groupEnd = _doc.BlockEnd(i);
-                while (groupEnd < _doc.Entries.Count && _doc.Entries[groupEnd].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && _doc.Entries[groupEnd].Id == _doc.Entries[i].Id)
-                    groupEnd = _doc.BlockEnd(groupEnd);
-
-                var branchTargets = new HashSet<string>();
-                for (int k = groupStart; k < groupEnd; k++)
-                {
-                    string go = _doc.Entries[k].Get("goto");
-                    if (go.Length > 0) branchTargets.Add(go);
-                }
-
-                Node before = groupStart > 0 ? NodeOfEntry(_doc.OwnerOf(groupStart - 1)) : null;
-                Node after = null;
-                for (int j = groupEnd; j < _doc.Entries.Count && after == null; j = _doc.BlockEnd(j))
-                {
-                    DialogueSourceEntry cand = _doc.Entries[j];
-                    if (cand.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeMainId(cand.Id) && !branchTargets.Contains(cand.Id))
-                        after = NodeOfEntry(j);
-                }
-                bool labeled = false;
-                foreach (Node option in _nodes)
-                {
-                    if (option.Kind != NodeKind.Option || option.Entry != i) continue;
-                    if (before != null) Flow(OutPoint(before), InPoint(option));
-                    bool hasGoto = option.OptionIndex == 0 && _doc.Entries[i].Get("goto").Length > 0;
-                    if (after == null || hasGoto) continue;
-                    Guide(OutPoint(option), InPoint(after), labeled ? "" : "[choice] 치환");
-                    labeled = true;
-                }
+                Guide(OutPoint(a), InPoint(b), "", GUIDE_EDGE);
             }
         }
 
         /// <summary>
-        /// 장면 → 선택지 → 반응처럼 같은 흐름 안의 노드를 옅은 곡선으로 잇는다.
-        /// from과 to(화면 위치)를 사용한다.
+        /// 장면 → 선택지 → 반응이나 독백 → 장소 선택 흐름을 곡선으로 잇는다.
+        /// from, to(화면 위치), color, highlight를 사용한다.
         /// </summary>
-        private void Flow(Vector2 from, Vector2 to)
+        private void Flow(Vector2 from, Vector2 to, Color color, bool highlight = false)
         {
             float bend = Mathf.Max(20f, Mathf.Abs(to.y - from.y) * 0.5f);
-            Handles.DrawBezier(from, to, from + new Vector2(0f, bend), to - new Vector2(0f, bend), CHOICE_LINK, null, Mathf.Max(1f, 2f * _state.Zoom));
+            float width = Mathf.Max(highlight ? 2.5f : 1f, (highlight ? 3.5f : 2f) * _state.Zoom);
+            Handles.DrawBezier(from, to, from + new Vector2(0f, bend), to - new Vector2(0f, bend), color, null, width);
         }
 
         /// <summary>
@@ -1134,9 +1205,22 @@ namespace EyeMaze
                     continue;
                 }
                 if (tipDist <= TIP_RADIUS && tipDist < bestDist) { bestDist = tipDist; best = i; }
-                Vector2 t1, t2;
-                ArrowTangents(edge.From, edge.To, out t1, out t2);
-                float d = DistanceToBezier(p, edge.From, t1, t2, edge.To);
+                float d;
+                if (edge.IsDashed)
+                {
+                    d = DistanceToSegment(p, edge.From, edge.To);
+                }
+                else if (edge.IsFlow)
+                {
+                    float bend = Mathf.Max(20f, Mathf.Abs(edge.To.y - edge.From.y) * 0.5f);
+                    d = DistanceToBezier(p, edge.From, edge.From + new Vector2(0f, bend), edge.To - new Vector2(0f, bend), edge.To);
+                }
+                else
+                {
+                    Vector2 t1, t2;
+                    ArrowTangents(edge.From, edge.To, out t1, out t2);
+                    d = DistanceToBezier(p, edge.From, t1, t2, edge.To);
+                }
                 if (d < bestDist) { bestDist = d; best = i; }
             }
             return best;
@@ -1176,14 +1260,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 실제 이동이 아닌 안내선을 점선으로 그린다.
-        /// from, to, label을 사용한다.
+        /// 안내선이나 기본 흐름선을 점선으로 그린다.
+        /// from, to, label, color, highlight를 사용한다.
         /// </summary>
-        private void Guide(Vector2 from, Vector2 to, string label)
+        private void Guide(Vector2 from, Vector2 to, string label, Color color, bool highlight = false)
         {
             Color old = Handles.color;
-            Handles.color = GUIDE_EDGE;
-            Handles.DrawDottedLine(from, to, 4f);
+            Handles.color = color;
+            Handles.DrawDottedLine(from, to, highlight ? 2.5f : 4f);
+            if (highlight)
+            {
+                float s = 6.5f * Mathf.Max(0.6f, _state.Zoom);
+                Handles.DrawAAConvexPolygon(to, to + new Vector2(-s, -s * 1.5f), to + new Vector2(s, -s * 1.5f));
+            }
             Handles.color = old;
             if (label.Length > 0) GUI.Label(new Rect((from + to) * 0.5f + new Vector2(6f, -8f), new Vector2(160f, 18f)), label, _small);
         }
@@ -1195,13 +1284,15 @@ namespace EyeMaze
         /// </summary>
         private void DrawLinkDrag()
         {
-            Node fromNode = NodeOfKey(_linkFromKey);
-            if (fromNode == null) return;
+            bool reparent = _linkExistingEdge == EdgeKind.WakeAttach || _linkExistingEdge == EdgeKind.SceneChoice;
+            Node anchorNode = reparent ? NodeOfKey(_linkOriginalTargetKey) : NodeOfKey(_linkFromKey);
+            if (anchorNode == null) return;
+            Vector2 anchor = reparent ? InPoint(anchorNode) : ToView(PortRect(anchorNode).center);
             Node hoverTarget = NodeAt(_linkMouse);
             bool validTarget = hoverTarget != null && CanDropOn(hoverTarget);
-            Arrow(ToView(PortRect(fromNode).center), _linkMouse, validTarget ? DROP_TARGET : SELECTED, "", true);
+            Arrow(anchor, _linkMouse, validTarget ? DROP_TARGET : SELECTED, "", true);
 
-            if (!validTarget && Vector2.Distance(_linkMouse, _linkStartMouse) >= 6f && HasExistingLink())
+            if (!validTarget && Vector2.Distance(_linkMouse, _linkStartMouse) >= 6f && HasExistingLink() && _linkExistingEdge != EdgeKind.SceneChoice)
             {
                 var badge = new Rect(_linkMouse.x + 12f, _linkMouse.y - 10f, 108f, 18f);
                 EditorGUI.DrawRect(badge, new Color(0.1f, 0.1f, 0.12f, 0.9f));
@@ -1503,11 +1594,38 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이미 그려진 화살표를 직접 잡아 옮기거나 떼기 시작한다.
+        /// 이미 그려진 연결선을 직접 잡아 옮기거나 떼기 시작한다.
         /// edge와 p(화면 위치)를 사용하며, 연결 끌기 상태와 선택을 바꾼다.
         /// </summary>
         private void BeginEdgeDrag(EditableEdge edge, Vector2 p)
         {
+            if (edge.Kind == EdgeKind.WakeAttach)
+            {
+                _linkPort = PortKind.WakeLine;
+                _linkEntry = edge.ToNode.Entry;
+                _linkOptionIndex = edge.ToNode.OptionIndex;
+                _linkFromKey = edge.FromNode.Key;
+                _linkExistingEdge = edge.Kind;
+                _linkOriginalTargetKey = edge.ToNode.Key;
+                _linkStartMouse = _linkMouse = p;
+                Selected = _linkEntry;
+                GUIUtility.hotControl = _control;
+                return;
+            }
+            if (edge.Kind == EdgeKind.SceneChoice)
+            {
+                _linkPort = PortKind.Choice;
+                _linkEntry = edge.ToNode.Choice;
+                _linkOptionIndex = -1;
+                _linkFromKey = edge.FromNode.Key;
+                _linkExistingEdge = edge.Kind;
+                _linkOriginalTargetKey = edge.ToNode.Key;
+                _linkStartMouse = _linkMouse = p;
+                Selected = _linkEntry;
+                GUIUtility.hotControl = _control;
+                return;
+            }
+
             Node n = edge.FromNode;
             _linkPort = n.Port;
             _linkEntry = n.Port == PortKind.Choice ? n.Choice : n.Entry;
@@ -1540,12 +1658,12 @@ namespace EyeMaze
         /// </summary>
         private bool HasExistingLink()
         {
-            if (_linkExistingEdge.HasValue) return true;
+            if (_linkExistingEdge.HasValue) return _linkExistingEdge.Value != EdgeKind.SceneChoice;
             if (_linkEntry < 0 || _linkEntry >= _doc.Entries.Count) return false;
             DialogueSourceEntry e = _doc.Entries[_linkEntry];
             if (_linkPort == PortKind.Choice) return e.Get("goto").Length > 0 || e.Get("ending").Length > 0;
-            if (_linkPort == PortKind.WakeOption) return _linkOptionIndex == 0 && e.Get("goto").Length > 0;
-            if (_linkPort == PortKind.WakeLine) return e.Get("goto").Length > 0;
+            if (_linkPort == PortKind.WakeOption) return e.Get("goto") != DialogueSourceEdits.END_GOTO;
+            if (_linkPort == PortKind.WakeLine) return e.Get("goto") != DialogueSourceEdits.END_GOTO && (e.Get("goto").Length > 0 || DialogueSourceDocument.IsWakeMainId(e.Id));
             return false;
         }
 
@@ -1556,6 +1674,16 @@ namespace EyeMaze
         private bool CanDropOn(Node target)
         {
             if (target == null) return false;
+            if (_linkExistingEdge == EdgeKind.WakeAttach)
+            {
+                if (target.Kind != NodeKind.Top || target.Entry < 0) return false;
+                DialogueSourceEntry t = _doc.Entries[target.Entry];
+                return t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id);
+            }
+            if (_linkExistingEdge == EdgeKind.SceneChoice)
+            {
+                return target.Kind == NodeKind.Top && target.Entry >= 0 && _doc.Entries[target.Entry].Section == DialogueSourceDocument.SECTION_SCENE;
+            }
             if (_linkPort == PortKind.Choice)
             {
                 if (target.Key == MAZE_KEY || target.Key == NEXT_KEY) return true;
@@ -1563,12 +1691,20 @@ namespace EyeMaze
                 string section = _doc.Entries[target.Entry].Section;
                 return section == DialogueSourceDocument.SECTION_SCENE || section == DialogueSourceDocument.SECTION_ENDING;
             }
-            if (_linkPort == PortKind.WakeOption || _linkPort == PortKind.WakeLine)
+            if (_linkPort == PortKind.WakeOption)
             {
                 if (target.Kind != NodeKind.Top || target.Entry < 0) return false;
-                if (_linkPort == PortKind.WakeLine && target.Entry == _linkEntry) return false;
                 DialogueSourceEntry t = _doc.Entries[target.Entry];
-                return t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id);
+                return (t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id))
+                    || t.Section == DialogueSourceDocument.SECTION_SCENE;
+            }
+            if (_linkPort == PortKind.WakeLine)
+            {
+                if (target.Kind == NodeKind.Option) return true;
+                if (target.Kind != NodeKind.Top || target.Entry < 0 || target.Entry == _linkEntry) return false;
+                DialogueSourceEntry t = _doc.Entries[target.Entry];
+                return (t.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(t.Id))
+                    || t.Section == DialogueSourceDocument.SECTION_SCENE;
             }
             return false;
         }
@@ -1725,7 +1861,28 @@ namespace EyeMaze
             if (targetNode != null)
             {
                 if (!CanDropOn(targetNode)) return;
-                if (existingEdge.HasValue && targetNode.Key == originalTarget) return;
+
+                if (existingEdge == EdgeKind.WakeAttach)
+                {
+                    if (targetNode.Key == _linkFromKey) return;
+                    int lineEntry = targetNode.Entry;
+                    int moved = entry;
+                    Edit?.Invoke("장소 선택 연결 변경", d => moved = DialogueSourceEdits.AttachWakeChoice(d, lineEntry, entry, optionIndex));
+                    Selected = moved;
+                    return;
+                }
+                if (existingEdge == EdgeKind.SceneChoice)
+                {
+                    if (targetNode.Key == _linkFromKey) return;
+                    int sceneEntry = targetNode.Entry;
+                    int moved = entry;
+                    Edit?.Invoke("선택지 장면 이동", d => moved = DialogueSourceEdits.MoveChoiceToScene(d, entry, sceneEntry));
+                    Selected = moved;
+                    return;
+                }
+
+                if (existingEdge.HasValue && targetNode.Key == originalTarget
+                    && existingEdge != EdgeKind.WakeOptionImplicit && existingEdge != EdgeKind.WakeLineImplicit) return;
 
                 if (port == PortKind.Choice)
                 {
@@ -1761,6 +1918,14 @@ namespace EyeMaze
 
                 if (port == PortKind.WakeLine)
                 {
+                    if (targetNode.Kind == NodeKind.Option)
+                    {
+                        int optEntry = targetNode.Entry, optIndex = targetNode.OptionIndex;
+                        int attached = optEntry;
+                        Edit?.Invoke("독백에 장소 선택 연결", d => attached = DialogueSourceEdits.AttachWakeChoice(d, entry, optEntry, optIndex));
+                        Selected = attached;
+                        return;
+                    }
                     int targetEntry = targetNode.Entry;
                     Edit?.Invoke("오프닝 대사 연결", d => DialogueSourceEdits.LinkLine(d, entry, targetEntry));
                     return;
@@ -1770,6 +1935,13 @@ namespace EyeMaze
 
             // 빈 곳에 놓으면(최소 끌기 거리 이상) 기존 연결을 끊는다.
             if (Vector2.Distance(p, _linkStartMouse) < 6f || !HasExistingLink()) return;
+            if (existingEdge == EdgeKind.WakeAttach)
+            {
+                int detached = entry;
+                Edit?.Invoke("장소 선택 연결 끊기", d => detached = DialogueSourceEdits.DetachWakeChoice(d, entry, optionIndex));
+                Selected = detached;
+                return;
+            }
             if (port == PortKind.Choice)
             {
                 Edit?.Invoke("연결 끊기", d =>
@@ -1783,7 +1955,9 @@ namespace EyeMaze
             }
             else if (port == PortKind.WakeOption)
             {
-                Edit?.Invoke("오프닝 분기 연결 끊기", d => DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, -1));
+                int unlinked = entry;
+                Edit?.Invoke("오프닝 분기 연결 끊기", d => unlinked = DialogueSourceEdits.LinkWakeChoice(d, entry, optionIndex, -1));
+                Selected = unlinked;
             }
             else if (port == PortKind.WakeLine)
             {
