@@ -199,13 +199,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조각이 모여 합쳐지는 동안 화면 위쪽에 이번 조합의 의문 문장을 띄워 제자리에서 살짝씩 움직이게 하고, 결론 문장을 새기기 시작하면 내린다. 의문 자막이 없는 씬에서는 건너뛴다.
+        /// 조각이 모여 날아가는 동안 이번 조합의 의문 문장을 띄워 제자리에서 살짝씩 움직이게 하고, 조각이 동공에 들어가 합쳐지기 시작하면 내린다. 의문 자막이 없는 씬에서는 건너뛴다.
         /// _phase, 이번 차례의 의문, 움직임 설정을 사용하며, 자막의 보이는지와 글, 글의 자리를 바꾼다.
         /// </summary>
         private void ShowQuestion()
         {
             if (_question == null) return;
-            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling || _phase == Phase.Merging;
+            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
             string text = gathering ? QuestionOf(_step) : "";
             bool show = text.Length > 0;
             _question.SetShown(show, show ? Strings.Scene(text) : null);
