@@ -526,7 +526,7 @@ namespace EyeMaze
             RingNode n = Layout.Node(node);
             bool rotating = n.Kind == RingNodeKind.Rotating;
             Transform parent = rotating ? _ringRoots[n.Ring] : _drawing.transform;
-            RingNodeView view = Instantiate(rotating ? _rotatingNodePrefab : _fixedNodePrefab, parent, false);
+            RingNodeView view = PlaceNodePrefab(rotating ? _rotatingNodePrefab : _fixedNodePrefab, parent);
             view.name = rotating ? $"노드 {node}" : $"고정 노드 {node}";
             view.transform.localPosition = CellPoint(n.Ring, n.Sector);
             view.transform.localScale = Vector3.one * SizeScale;
@@ -536,6 +536,18 @@ namespace EyeMaze
             foreach (LineRenderer line in _nodeLines[node]) RememberNodeLine(line, line.startColor);
             if (rotating) _ringMovers[n.Ring].AddRange(view.StrokeLines());
             _vanishT[node] = -1f;
+        }
+
+        /// <summary>
+        /// 노드 프리팹을 parent 아래에 놓는다. 에디트 모드 미리보기에서는 프리팹과 연결된 인스턴스로 놓아, Hierarchy에서 프리팹으로 보이고 노드 프리팹을 고치면 바로 반영되게 한다.
+        /// 노드 프리팹 prefab과 부모 parent를 사용하며, 놓은 노드 그림을 반환한다.
+        /// </summary>
+        private static RingNodeView PlaceNodePrefab(RingNodeView prefab, Transform parent)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying) return ((GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab.gameObject, parent)).GetComponent<RingNodeView>();
+#endif
+            return Instantiate(prefab, parent, false);
         }
 
         /// <summary>
