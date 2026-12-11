@@ -405,6 +405,173 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 오프닝 독백(@wake 계열)과 상담 장면(scene) 블록을 실제 화살표(goto) 흐름 순서로 정렬한다.
+        /// 선택지가 가리키는 분기 대사창이 먼저 나오고, 여러 분기가 합류하는 대상은 선행 분기 뒤에 배치되어 Obsidian에서 위에서 아래로 읽을 때 진행 순서와 맞는다.
+        /// doc을 사용하며, doc.Entries 순서를 바꾼다.
+        /// </summary>
+        public static void OrderByFlow(DialogueSourceDocument doc)
+        {
+            if (doc == null || doc.Entries.Count == 0 || doc.IsFlagDocument || doc.IsUiDocument) return;
+
+            // 1) 문서를 2단계 단위 블록으로 분해한다. 오프닝 line 바로 뒤의 같은 ID wake_choice들은 그 line과 한 단위로 묶는다.
+            var units = new List<List<DialogueSourceEntry>>();
+            int i = 0;
+            while (i < doc.Entries.Count)
+            {
+                int end = doc.BlockEnd(i);
+                DialogueSourceEntry head = doc.Entries[i];
+                if (head.Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(head.Id))
+                {
+                    while (end < doc.Entries.Count && doc.Entries[end].Section == DialogueSourceDocument.SECTION_WAKE_CHOICE && doc.Entries[end].Id == head.Id)
+                        end = doc.BlockEnd(end);
+                }
+                units.Add(doc.Entries.GetRange(i, end - i));
+                i = end;
+            }
+
+            // 2) 오프닝 블록들과 상담 장면 블록들의 슬롯 위치를 기억해 각 그룹 내부만 화살표 순서로 재배치한다.
+            ReorderGroup(units,
+                u => u[0].Section == DialogueSourceDocument.SECTION_LINE && DialogueSourceDocument.IsWakeId(u[0].Id),
+                u => u[0].Id,
+                WakeTargetsOf,
+                u => u[0].Id == EndingScript.Wake);
+
+            ReorderGroup(units,
+                u => u[0].Section == DialogueSourceDocument.SECTION_SCENE,
+                u => u[0].Id,
+                SceneTargetsOf,
+                u => u[0].Get("trigger").Length == 0);
+
+            doc.Entries.Clear();
+            foreach (List<DialogueSourceEntry> u in units) doc.Entries.AddRange(u);
+        }
+
+        /// <summary>
+        /// 같은 종류의 블록 묶음을 시작 노드 우선 + 화살표(goto) 위상 순서로 정렬해 원래 슬롯들에 채워 넣는다.
+        /// units, match(대상 판별), idOf, targetsOf, isRoot를 사용하며, units를 제자리에서 바꾼다.
+        /// </summary>
+        private static void ReorderGroup(
+            List<List<DialogueSourceEntry>> units,
+            System.Func<List<DialogueSourceEntry>, bool> match,
+            System.Func<List<DialogueSourceEntry>, string> idOf,
+            System.Func<List<DialogueSourceEntry>, List<string>> targetsOf,
+            System.Func<List<DialogueSourceEntry>, bool> isRoot)
+        {
+            var slots = new List<int>();
+            var group = new List<List<DialogueSourceEntry>>();
+            for (int k = 0; k < units.Count; k++)
+            {
+                if (!match(units[k])) continue;
+                slots.Add(k);
+                group.Add(units[k]);
+            }
+            if (group.Count <= 1) return;
+
+            int n = group.Count;
+            var byId = new Dictionary<string, int>();
+            for (int k = 0; k < n; k++)
+            {
+                string id = idOf(group[k]);
+                if (id.Length > 0 && !byId.ContainsKey(id)) byId[id] = k;
+            }
+
+            var outgoing = new List<int>[n];
+            var indegree = new int[n];
+            for (int k = 0; k < n; k++) outgoing[k] = new List<int>();
+            for (int k = 0; k < n; k++)
+            {
+                foreach (string targetId in targetsOf(group[k]))
+                {
+                    if (!byId.TryGetValue(targetId, out int to) || to == k || outgoing[k].Contains(to)) continue;
+                    outgoing[k].Add(to);
+                    indegree[to]++;
+                }
+            }
+
+            int root = -1;
+            for (int k = 0; k < n; k++)
+                if (isRoot(group[k])) { root = k; break; }
+
+            var placed = new bool[n];
+            var result = new List<List<DialogueSourceEntry>>(n);
+            var ready = new List<int>();
+
+            void AddReady(int idx)
+            {
+                if (!placed[idx] && !ready.Contains(idx)) ready.Add(idx);
+            }
+
+            // 시작 노드가 있으면 가장 먼저 배치한다(Root가 뒤로 밀려 시작 장면이 바뀌지 않게 한다).
+            if (root >= 0) AddReady(root);
+            for (int k = 0; k < n; k++)
+                if (indegree[k] == 0) AddReady(k);
+
+            while (result.Count < n)
+            {
+                int pick = -1;
+                if (ready.Count > 0)
+                {
+                    pick = ready[0];
+                    ready.RemoveAt(0);
+                }
+                else
+                {
+                    for (int k = 0; k < n; k++)
+                        if (!placed[k]) { pick = k; break; }
+                }
+                if (pick < 0) break;
+                placed[pick] = true;
+                result.Add(group[pick]);
+
+                // 방금 배치한 노드의 화살표 대상을 선택지 순서대로 우선 준비 목록 앞쪽에 넣는다.
+                int insertAt = 0;
+                foreach (int to in outgoing[pick])
+                {
+                    indegree[to]--;
+                    if (!placed[to] && indegree[to] <= 0 && !ready.Contains(to))
+                    {
+                        ready.Insert(insertAt++, to);
+                    }
+                }
+            }
+
+            for (int k = 0; k < n; k++) units[slots[k]] = result[k];
+        }
+
+        /// <summary>
+        /// 오프닝 블록(line + 소속 wake_choice)에서 나가는 goto 대상 ID들을 선택지 순서대로 모은다.
+        /// unit을 사용하며, 대상 ID 목록을 반환한다.
+        /// </summary>
+        private static List<string> WakeTargetsOf(List<DialogueSourceEntry> unit)
+        {
+            var targets = new List<string>();
+            for (int k = 1; k < unit.Count; k++)
+            {
+                string go = unit[k].Get("goto");
+                if (go.Length > 0 && go != END_GOTO) targets.Add(go);
+            }
+            string selfGo = unit[0].Get("goto");
+            if (selfGo.Length > 0 && selfGo != END_GOTO) targets.Add(selfGo);
+            return targets;
+        }
+
+        /// <summary>
+        /// 상담 장면 블록(scene + 소속 choice)에서 나가는 goto 장면 ID들을 선택지 순서대로 모은다.
+        /// unit을 사용하며, 대상 장면 ID 목록을 반환한다.
+        /// </summary>
+        private static List<string> SceneTargetsOf(List<DialogueSourceEntry> unit)
+        {
+            var targets = new List<string>();
+            for (int k = 1; k < unit.Count; k++)
+            {
+                if (unit[k].Section != DialogueSourceDocument.SECTION_CHOICE) continue;
+                string go = unit[k].Get("goto");
+                if (go.Length > 0 && !go.StartsWith("@")) targets.Add(go);
+            }
+            return targets;
+        }
+
+        /// <summary>
         /// 연결 대상인 오프닝 line 항목이 같은 ID를 여럿 공유하면 고유한 @wake.part_N ID를 부여한다.
         /// doc과 targetEntry를 사용하며, 확정된 대상 ID를 반환한다.
         /// </summary>

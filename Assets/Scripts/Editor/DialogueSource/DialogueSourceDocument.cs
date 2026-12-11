@@ -63,9 +63,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 종류의 Markdown 제목 단계를 구한다.
-        /// section을 사용하며, choice는 3, reply는 4, 나머지는 2를 반환한다.
+        /// section을 사용하며, choice와 wake_choice는 3, reply는 4, 나머지는 2를 반환한다.
         /// </summary>
-        public static int LevelOf(string section) => section == SECTION_CHOICE ? 3 : section == SECTION_REPLY ? 4 : 2;
+        public static int LevelOf(string section) => section == SECTION_CHOICE || section == SECTION_WAKE_CHOICE ? 3 : section == SECTION_REPLY ? 4 : 2;
 
         /// <summary>
         /// 본문 문단을 여러 개 써서 CSV 여러 줄이 되는 종류인지 본다.

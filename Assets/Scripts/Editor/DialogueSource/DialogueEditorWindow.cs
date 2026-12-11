@@ -351,6 +351,9 @@ namespace EyeMaze
             if (_doc == null || !_editable) return false;
             _graph.CommitInlineEdit();
             GUI.FocusControl(null);
+            DialogueSourceEntry selectedEntry = _selected >= 0 && _selected < _doc.Entries.Count ? _doc.Entries[_selected] : null;
+            DialogueSourceEdits.OrderByFlow(_doc);
+            if (selectedEntry != null) _selected = _doc.Entries.IndexOf(selectedEntry);
             var issues = new List<DialogueSourceIssue>();
             string text = DialogueMarkdown.Write(_doc, issues);
             if (issues.Count > 0)
