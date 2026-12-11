@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using System.Text;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 using TMPro;
 
@@ -12,7 +12,7 @@ namespace EyeMaze
     /// 모은 조각을 합쳐 결론을 만드는 장면. 합칠 조각들이 파편 칸(앞 결론은 동공)에서 나와 눈 테두리에 같은 간격으로 놓이고,
     /// 조각마다 가운데까지 날아갈 소용돌이 궤적이 그려진다. 스페이스를 누르면 조각들이 궤적을 따라 같은 방향으로 돌며 가운데로 모여 합쳐진다.
     /// 조각과 결론 구슬은 MemoryOrbGraphic(작은 홍채)으로 그리며, 모여들수록 고리의 틈이 맞물리고 합쳐진 뒤 다시 풀려 돈다.
-    /// 합쳐지면 결론 구슬이 번쩍이며 부풀고 충격파가 퍼진 뒤, 구슬 아래에 결론 문장이 큰 글씨로 한 글자씩 새겨진다.
+    /// 합쳐지면 결론 구슬이 번쩍이며 부풀고 충격파가 퍼진 뒤, 원 중앙의 어두운 배경 위에 결론 문장이 한 줄로 한 글자씩 새겨진다.
     /// 조합 화면에서는 합칠 조각들의 마음의 목소리가 모두 눈 둘레를 떠다니다 조각과 함께 가운데로 빨려 든다.
     /// 기억 조각 세트마다 한 차례씩 Play(차례)로 시작한다. 결론을 다 새긴 뒤 스페이스로 넘기면 끝나고, Release로 결론이 옅어지며 사라진다. Stop으로 멈춘다.
     /// </summary>
@@ -39,8 +39,10 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _names;
         [Tooltip("합쳐져 동공에 맺히는 결론 구슬 그림. 이 그림의 색이 결론의 색이다")]
         [SerializeField] private MemoryOrbGraphic _result;
-        [Tooltip("결론 구슬 아래에 새기는 결론 문장 글")]
+        [Tooltip("원 중앙에 한 줄로 새기는 결론 문장 글")]
         [SerializeField] private TMP_Text _conclusionLabel;
+        [Tooltip("결론 문장 뒤에 놓는 어두운 배경. 씬에서 질문과 같은 그림과 색으로 설정한다")]
+        [SerializeField] private RawImage _conclusionBackdrop;
         [Tooltip("합치는 동안 화면 위쪽에 의문 문장을 띄우는 자막. 비우면 의문을 띄우지 않는다")]
         [SerializeField] private CenterCaption _question;
         [Tooltip("의문 문장 글. 떠 있는 동안 제자리에서 살짝씩 움직인다")]
@@ -128,19 +130,17 @@ namespace EyeMaze
         [Tooltip("결론 문장을 한 글자 새기는 시간(초)")]
         [SerializeField, Min(0f)] private float _secondsPerChar = 0.08f;
         [Tooltip("결론 문장이 동공 아래로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField] private float _conclusionOffset = 0.38f;
+        [SerializeField] private float _conclusionOffset = 0f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.1f;
-        [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 문장이 이보다 길면 띄어쓰기 자리에서 줄을 나눠 홍채 안에 둔다")]
-        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.3f;
+        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
+        [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 긴 문장은 글 크기를 줄여 이 너비에 맞춘다")]
+        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.9f;
+        [Tooltip("결론 배경이 글 양옆으로 더 나가는 여백 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _conclusionBackdropPadding = 0.03f;
         [Tooltip("새로 새겨진 글자가 처음 나타나는 크기 배율. 옅게 나타나 제 크기로 내려앉으며 진해진다")]
         [SerializeField, Min(1f)] private float _glyphStartScale = 1.4f;
         [Tooltip("새로 새겨진 글자가 제 크기로 내려앉는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _glyphSettleSeconds = 0.15f;
-        [Tooltip("결론 문장을 다 새긴 순간 문장 전체가 한 번 커지는 크기 배율")]
-        [SerializeField, Min(1f)] private float _sealPunch = 1.05f;
-        [Tooltip("다 새긴 순간 커진 문장이 제 크기로 내려앉는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _sealSeconds = 0.25f;
         [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _releaseSeconds = 0.5f;
 
@@ -164,14 +164,15 @@ namespace EyeMaze
         private Color _resultColor;
         private Color _nameColor;
         private Color _conclusionColor;
+        private Color _conclusionBackdropColor;
+        private float _fittedConclusionSize;
         // 동공에 맺힌 결론 구슬이 있는지, 새긴 결론 문장 글자 수
         private bool _resultShown;
         private int _stamped;
         private string _conclusionText = "";
         // 결론 문장 글자마다 새겨진 때(_clock 기준). 스페이스로 건너뛴 글자는 이미 내려앉은 것으로 둔다.
         private readonly List<float> _glyphTimes = new List<float>();
-        // 결론 문장을 다 새긴 때(_clock 기준, 음수면 아직), 지난 프레임에 글자 꼭짓점을 바꿨는지
-        private float _sealClock = -1f;
+        // 지난 프레임에 글자 꼭짓점을 바꿨는지
         private bool _glyphsMoving;
         // 조각마다의 궤적 선과 꼬리 선, 충격파 선
         private readonly List<LineRenderer> _paths = new List<LineRenderer>();
@@ -201,6 +202,7 @@ namespace EyeMaze
             _resultColor = _result.color;
             _nameColor = _names[0].color;
             _conclusionColor = _conclusionLabel.color;
+            _conclusionBackdropColor = _conclusionBackdrop.color;
             CreateLines();
             HideAll();
         }
@@ -454,6 +456,7 @@ namespace EyeMaze
             foreach (LineRenderer line in _trails) line.enabled = false;
             _result.enabled = false;
             _conclusionLabel.enabled = false;
+            _conclusionBackdrop.enabled = false;
             _shock.enabled = false;
             _shockT = -1f;
         }
@@ -533,7 +536,6 @@ namespace EyeMaze
                     _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
                     _stamped = 0;
                     _glyphTimes.Clear();
-                    _sealClock = -1f;
                     _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
                     break;
@@ -559,7 +561,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 결론 문장을 한 글자씩 새긴다. 새기는 중 스페이스를 누르면 다 새기고, 다 새긴 뒤 스페이스를 누르면 끝난 상태로 둔다.
-        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _clock, _secondsPerChar, 결론 문장을 사용하며, _stamped, 글자마다 새겨진 때, 다 새긴 때, _phase를 바꾼다.
+        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _clock, _secondsPerChar, 결론 문장을 사용하며, _stamped, 글자마다 새겨진 때, _phase를 바꾼다.
         /// </summary>
         private void AdvanceStamp(bool space)
         {
@@ -568,9 +570,8 @@ namespace EyeMaze
             {
                 int shown = _secondsPerChar > 0f ? Mathf.FloorToInt(_t / _secondsPerChar) : length;
                 _stamped = space ? length : Mathf.Min(length, shown);
-                // 스페이스로 건너뛴 글자는 하나씩 찍지 않고, 다 새긴 순간 문장 전체로 찍는다.
+                // 스페이스로 건너뛴 글자는 등장 연출 없이 바로 보인다.
                 while (_glyphTimes.Count < _stamped) _glyphTimes.Add(space ? float.NegativeInfinity : _clock);
-                if (_stamped >= length) _sealClock = _clock;
                 return;
             }
             // 다 새긴 문장은 스페이스로 넘긴다.
@@ -796,46 +797,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 결론 문장이 한 줄 최대 너비보다 길면 띄어쓰기 자리에서 줄을 나눈다. 두 줄이면 두 줄 길이가 가장 비슷한 자리에서, 그보다 길면 앞에서부터 채우며 나눈다.
-        /// 낱말 가운데에서 끊기지 않도록 글 칸의 자동 줄바꿈 대신 쓴다. 띄어쓰기가 없거나 대사에 줄바꿈을 직접 적었으면 그대로 둔다.
-        /// text, 바깥 반지름의 캔버스 길이 unit, _conclusionSize, _conclusionWidth를 사용하며, 결론 문장 글의 글자 크기를 바꾸고 나눈 문장을 반환한다.
+        /// 결론의 줄바꿈을 공백으로 바꾸고 한 줄 최대 너비 안에 들어갈 글 크기를 정한다.
+        /// text, 바깥 반지름의 캔버스 길이 unit과 결론 크기·너비 설정을 사용하며, _fittedConclusionSize에 반지름 대비 글 크기를 저장하고 한 줄 문장을 반환한다.
         /// </summary>
         private string FitConclusion(string text, float unit)
         {
-            // 대사에 줄바꿈을 직접 적었으면 그 자리를 그대로 쓴다.
-            if (text.IndexOf('\n') >= 0) return text;
+            string singleLine = text.Replace("\r\n", " ").Replace('\r', ' ').Replace('\n', ' ');
             _conclusionLabel.fontSize = _conclusionSize * unit;
-            float max = _conclusionWidth * unit;
-            if (WidthOf(text) <= max) return text;
-            string[] words = text.Split(' ');
-            if (words.Length < 2) return text;
-            // 두 줄로 들어가면 긴 쪽 줄이 가장 짧아지는 자리에서 나눈다.
-            int best = -1;
-            float bestWidth = float.MaxValue;
-            for (int i = 1; i < words.Length; i++)
-            {
-                float longer = Mathf.Max(WidthOf(string.Join(" ", words, 0, i)), WidthOf(string.Join(" ", words, i, words.Length - i)));
-                if (longer < bestWidth) { bestWidth = longer; best = i; }
-            }
-            if (bestWidth <= max) return string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best);
-            // 두 줄로도 넘치면 앞에서부터 한 줄에 들어가는 만큼 채운다.
-            StringBuilder result = new StringBuilder(words[0]);
-            string line = words[0];
-            for (int i = 1; i < words.Length; i++)
-            {
-                string next = line + " " + words[i];
-                if (WidthOf(next) > max)
-                {
-                    result.Append('\n').Append(words[i]);
-                    line = words[i];
-                }
-                else
-                {
-                    result.Append(' ').Append(words[i]);
-                    line = next;
-                }
-            }
-            return result.ToString();
+            float width = WidthOf(singleLine);
+            _fittedConclusionSize = _conclusionSize * Mathf.Min(1f, _conclusionWidth * unit / Mathf.Max(1f, width));
+            return singleLine;
         }
 
         /// <summary>
@@ -845,27 +816,31 @@ namespace EyeMaze
         private float WidthOf(string text) => _conclusionLabel.GetPreferredValues(text).x;
 
         /// <summary>
-        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 다 새긴 순간 문장 전체가 한 번 커졌다가 내려앉는다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 다 새긴 때, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지, 글자 꼭짓점을 바꾼다.
+        /// 결론 문장과 어두운 배경을 원 중앙에 놓고 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 한 줄의 자리와 배경 너비가 흔들리지 않게 한다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped와 결론 설정을 사용하며, 글과 배경의 자리·크기·색·보이는지 및 글자 꼭짓점을 바꾼다.
         /// </summary>
         private void PlaceConclusion(Vector2 pupil, float unit)
         {
             bool show = (_phase == Phase.Stamping || _phase == Phase.Done || _phase == Phase.Releasing) && _conclusionText.Length > 0;
             _conclusionLabel.enabled = show;
+            _conclusionBackdrop.enabled = show;
             if (!show) return;
             string text = _stamped >= _conclusionText.Length
                 ? _conclusionText
                 : _conclusionText.Substring(0, _stamped) + "<color=#00000000>" + _conclusionText.Substring(_stamped) + "</color>";
             if (_conclusionLabel.text != text) _conclusionLabel.text = text;
-            _conclusionLabel.fontSize = _conclusionSize * unit;
+            _conclusionLabel.fontSize = _fittedConclusionSize * unit;
             Color conclusion = _conclusionColor;
             if (_phase == Phase.Releasing) conclusion.a *= 1f - Mathf.Clamp01(_t / _releaseSeconds);
             _conclusionLabel.color = conclusion;
             RectTransform rect = _conclusionLabel.rectTransform;
             rect.anchoredPosition = pupil + Vector2.down * (_conclusionOffset * unit);
-            // 다 새긴 순간 문장 전체가 한 번 커졌다가 빠르게 내려앉는다.
-            float seal = _sealClock >= 0f ? Mathf.Clamp01((_clock - _sealClock) / _sealSeconds) : 1f;
-            rect.localScale = Vector3.one * Mathf.Lerp(_sealPunch, 1f, 1f - (1f - seal) * (1f - seal));
+            RectTransform backdrop = _conclusionBackdrop.rectTransform;
+            backdrop.anchoredPosition = rect.anchoredPosition;
+            backdrop.sizeDelta = new Vector2(WidthOf(_conclusionText) + _conclusionBackdropPadding * unit * 2f, backdrop.sizeDelta.y);
+            Color backdropColor = _conclusionBackdropColor;
+            if (_phase == Phase.Releasing) backdropColor.a *= 1f - Mathf.Clamp01(_t / _releaseSeconds);
+            _conclusionBackdrop.color = backdropColor;
             StampGlyphs();
         }
 
