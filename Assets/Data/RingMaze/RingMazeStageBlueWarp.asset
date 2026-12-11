@@ -15,50 +15,47 @@ MonoBehaviour:
   _layout:
     _sectors: 8
     _rings:
-    - _gaps: 01000000030000000400000006000000
-      _walls: 020000000400000005000000
-      _startTurn: 2
-    - _gaps: 07000000
-      _walls: 0200000003000000
+    - _gaps: 06000000
+      _walls: 00000000
+      _startTurn: 4
+    - _gaps: 04000000
+      _walls: 0100000006000000
       _startTurn: 5
-    - _gaps: 0000000004000000
-      _walls: 000000000300000005000000
+    - _gaps: 0100000007000000
+      _walls: 020000000500000006000000
       _startTurn: 3
-    - _gaps: 000000000600000007000000
-      _walls: 020000000300000004000000
+    - _gaps: 06000000
+      _walls: 06000000
       _startTurn: 7
     _nodes:
     - _kind: 0
       _ring: 0
-      _sector: 7
-      _direction: 2
-    - _kind: 0
-      _ring: 0
-      _sector: 6
-      _direction: 0
-    - _kind: 0
-      _ring: 2
-      _sector: 4
-      _direction: 0
-    - _kind: 0
-      _ring: 2
-      _sector: 0
-      _direction: 1
-    - _kind: 0
-      _ring: 3
       _sector: 1
+      _direction: 2
+      _oneShot: 0
+    - _kind: 1
+      _ring: 1
+      _sector: 2
+      _direction: 1
+      _oneShot: 0
+    - _kind: 1
+      _ring: 2
+      _sector: 0
       _direction: 0
+      _oneShot: 0
     - _kind: 0
       _ring: 3
-      _sector: 7
-      _direction: 2
+      _sector: 6
+      _direction: 1
+      _oneShot: 0
     - _kind: 0
-      _ring: 0
-      _sector: 0
-      _direction: 2
+      _ring: 3
+      _sector: 5
+      _direction: 1
+      _oneShot: 0
     _warps:
-    - _ringA: 2
-      _sectorA: 7
+    - _ringA: 3
+      _sectorA: 1
       _ringB: 0
-      _sectorB: 2
+      _sectorB: 6
     _startNode: 0
