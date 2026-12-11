@@ -76,8 +76,10 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
-        [Tooltip("고정 노드를 칸 모양 판으로 그릴 때 칸 경계에서 판 테두리까지 들이는 거리")]
-        [SerializeField, Min(0f)] private float _tileInset = 0.07f;
+        [Tooltip("고정 노드의 칸 모양 판이 층 폭(안쪽에서 바깥쪽 방향)을 차지하는 비율. 남는 만큼을 안쪽과 바깥쪽 경계에서 반씩 들인다")]
+        [SerializeField, Range(0.3f, 1f)] private float _tileFill = 0.8f;
+        [Tooltip("고정 노드의 칸 모양 판을 칸의 양옆 경계에서 들이는 거리")]
+        [SerializeField, Min(0f)] private float _tileSideInset = 0.07f;
         [Tooltip("칸 모양 판의 테두리 두께")]
         [SerializeField, Min(0.005f)] private float _tileOutlineWidth = 0.05f;
         [Tooltip("사라지는 고정 노드의 끊긴 테두리 토막 두께")]
@@ -90,8 +92,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _tileShadowSpread = 0.05f;
         [Tooltip("칸 모양 판 그림(속, 그림자, 서 있음 표시)을 만들 때 미로 길이 1에 쓰는 픽셀 수")]
         [SerializeField, Min(50f)] private float _tilePixelsPerUnit = 400f;
-        [Tooltip("고정 노드가 놓인 층을 다 돌린 뒤 버티던 노드가 원래대로 돌아오는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _fixedHoldFadeSeconds = 0.35f;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
@@ -144,8 +144,6 @@ namespace EyeMaze
         private RingNodeView[] _nodeViews = new RingNodeView[0];
         private int _gone;
         private float[] _vanishT = new float[0];
-        // 고정 노드마다 버티는 정도(0~1). 그 층이 도는 동안 1로, 다 돌면 서서히 0으로 간다.
-        private float[] _holdT = new float[0];
         // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
         private SpriteRenderer _backdrop;
         // 원판을 깔기 시작했는지와 깔린 정도(0~1)
@@ -204,7 +202,6 @@ namespace EyeMaze
                 return;
             }
             IsTurning = AnimateTurns();
-            AnimateHold();
             AnimateVanish();
             AnimateBackdrop();
         }
@@ -261,11 +258,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 영혼이 서 있는 노드에 노드 모양을 따라 빛나는 표시를 보이고, 다른 노드의 표시는 숨긴다.
-        /// 노드 번호 node(-1이면 모두 숨김), 진하기 alpha, 크기 배율 scale을 사용하며, 노드 그림의 서 있음 표시를 바꾼다.
+        /// 노드 번호 node(-1이면 모두 숨김), 물결 진하기 alpha, 크기 배율 scale, 물결과 상관없는 진하기 steady(칸 모양 판의 테두리 빛에 쓴다)를 사용하며, 노드 그림의 서 있음 표시를 바꾼다.
         /// </summary>
-        public void SetRest(int node, float alpha, float scale)
+        public void SetRest(int node, float alpha, float scale, float steady)
         {
-            for (int i = 0; i < _nodeViews.Length; i++) _nodeViews[i].SetRest(i == node ? alpha : 0f, scale);
+            for (int i = 0; i < _nodeViews.Length; i++) _nodeViews[i].SetRest(i == node ? alpha : 0f, scale, i == node ? steady : 0f);
         }
 
         /// <summary>
@@ -305,7 +302,6 @@ namespace EyeMaze
             _shownTurns = new float[0];
             _nodeViews = new RingNodeView[0];
             _vanishT = new float[0];
-            _holdT = new float[0];
             IsTurning = false;
             return old;
         }
@@ -539,14 +535,13 @@ namespace EyeMaze
 
             _nodeViews = new RingNodeView[layout.NodeCount];
             _vanishT = new float[layout.NodeCount];
-            _holdT = new float[layout.NodeCount];
             for (int i = 0; i < layout.NodeCount; i++) BuildNode(i);
             for (int i = 0; i < layout.WarpCount; i++) BuildWarp(i);
             PaintRings();
         }
 
         /// <summary>
-        /// 노드 하나를 종류에 맞는 노드 프리팹으로 놓는다. 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 놓고, 날아갈 방향과 사라지는 노드인지를 알려 준다.
+        /// 노드 하나를 종류에 맞는 노드 프리팹으로 놓는다. 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 놓고, 날아갈 방향과 사라지는 노드인지를 알려 준다. 서 있을 때 테두리를 따라 도는 빛도 노드 모양(원이나 칸 모양 판)에 맞춰 준비한다.
         /// node 번호와 노드 프리팹, SizeScale을 사용하며, _nodeViews와 _vanishT를 채운다.
         /// </summary>
         private void BuildNode(int node)
@@ -560,32 +555,37 @@ namespace EyeMaze
             view.transform.localScale = Vector3.one * SizeScale;
             view.Setup(NodeDirection(n.Direction, SectorAngle(n.Sector)), n.OneShot);
             if (!rotating) BuildTile(view, n);
+            else view.UseCircleRun(_lineMaterial);
             _nodeViews[node] = view;
             _vanishT[node] = -1f;
         }
 
         /// <summary>
-        /// 고정 노드를 그 칸 모양의 판으로 그린다. 칸 경계에서 _tileInset만큼 들인 판의 속, 그림자, 서 있음 표시 그림을 칸에 맞춰 만들고, 테두리는 막대 조각으로 잇는다.
+        /// 고정 노드를 그 칸 모양의 판으로 그린다. 층 폭은 _tileFill 비율만 차고 양옆은 _tileSideInset만큼 들인 판의 속, 그림자, 서 있음 표시 그림을 칸에 맞춰 만들고, 테두리는 막대 조각으로 잇는다.
         /// 판은 칸 크기를 따르므로 노드 크기 배율을 쓰지 않고, 꺾쇠만 층 수 배율로 키운다. 노드 view, 노드 배치 n, 판 설정과 층 반지름, 칸 수를 사용하며, 노드 그림과 테두리 조각을 바꾼다.
         /// </summary>
         private void BuildTile(RingNodeView view, RingNode n)
         {
             view.transform.localScale = Vector3.one;
             view.Pointer.localScale = Vector3.one * SizeScale;
-            float rIn = InnerRadius(n.Ring) + _tileInset;
-            float rOut = OuterRadius(n.Ring) - _tileInset;
             float centerAngle = SectorAngle(n.Sector);
             float half = 180f / Layout.Sectors;
+            // 층 폭에서 차지하지 않는 만큼을 안쪽과 바깥쪽으로 나눠 들인다.
+            float radialInset = (OuterRadius(n.Ring) - InnerRadius(n.Ring)) * (1f - _tileFill) * 0.5f;
+            float sideInset = _tileSideInset;
+            float rIn = InnerRadius(n.Ring) + radialInset;
+            float rOut = OuterRadius(n.Ring) - radialInset;
             Vector3 center = CellPoint(n.Ring, n.Sector);
             if (rOut <= rIn) return;
 
             float corner = _tileOutlineWidth * 0.5f;
-            Sprite fill = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, 0f);
-            Sprite shadow = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, _tileShadowSpread);
-            Sprite rest = TileSprite(center, rIn, rOut, centerAngle, half, _tileInset, corner, 0f);
+            Sprite fill = TileSprite(center, rIn, rOut, centerAngle, half, sideInset, corner, 0f);
+            Sprite shadow = TileSprite(center, rIn, rOut, centerAngle, half, sideInset, corner, _tileShadowSpread);
+            Sprite rest = TileSprite(center, rIn, rOut, centerAngle, half, sideInset, corner, 0f);
             view.UseTile(fill, shadow, rest);
 
-            List<Vector3> outline = TileOutline(center, rIn, rOut, centerAngle, half, _tileInset);
+            List<Vector3> outline = TileOutline(center, rIn, rOut, centerAngle, half, sideInset);
+            view.UseOutlineRun(outline, _lineMaterial);
             Color color = view.OutlineColor;
             for (int i = 0; i < outline.Count; i++)
             {
@@ -680,7 +680,8 @@ namespace EyeMaze
             int width = Mathf.Max(4, Mathf.CeilToInt((max.x - min.x) * _tilePixelsPerUnit));
             int height = Mathf.Max(4, Mathf.CeilToInt((max.y - min.y) * _tilePixelsPerUnit));
 
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            // 판은 화면에서 줄여 그려지므로 밉맵을 두어 가장자리가 계단지지 않게 한다.
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
             var pixels = new Color32[width * height];
             for (int y = 0; y < height; y++)
             {
@@ -696,7 +697,7 @@ namespace EyeMaze
                 }
             }
             texture.SetPixels32(pixels);
-            texture.Apply();
+            texture.Apply(true);
             Vector2 pivot = new Vector2(-min.x / (max.x - min.x), -min.y / (max.y - min.y));
             Sprite sprite = Sprite.Create(texture, new Rect(0, 0, width, height), pivot, _tilePixelsPerUnit);
             if (!Application.isPlaying)
@@ -846,7 +847,6 @@ namespace EyeMaze
             _warpRings.Clear();
             _nodeViews = new RingNodeView[0];
             _vanishT = new float[0];
-            _holdT = new float[0];
             _backdropShown = false;
             _backdropT = 0f;
             _previewDirty = true;
@@ -873,8 +873,11 @@ namespace EyeMaze
             bar.transform.localPosition = (from + to) * 0.5f;
             bar.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
             bar.transform.localScale = Vector3.one * width;
-            // 막대 스프라이트는 높이가 1이고 양 끝이 반원이라, 둥근 끝까지 넣은 길이를 두께로 나눈 값이 슬라이스 가로 크기다.
-            bar.size = new Vector2((delta.magnitude + width) / width, 1f);
+            // 막대 스프라이트는 그려진 막대 높이가 1이고 양 끝이 반원이라, 둥근 끝까지 넣은 길이를 두께로 나눈 값이 그려진 막대의 가로 크기다.
+            // 가장자리가 계단지지 않게 막대 둘레에 투명한 여백을 두었으므로, 그 여백만큼 슬라이스 크기를 더 키운다.
+            float spriteHeight = bar.sprite.bounds.size.y;
+            float pad = (spriteHeight - 1f) * 0.5f;
+            bar.size = new Vector2((delta.magnitude + width) / width + pad * 2f, spriteHeight);
             bar.sortingOrder = _sortingOrder;
             bar.color = color;
             return bar;
@@ -897,8 +900,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
-        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 회전 노드와 워프홀을 크게 그린다.
-        /// _selectedRing과 Layout을 사용하며, _ringWalls, 노드와 워프홀 그림의 고른 층 표시, _selectedBand를 바꾼다.
+        /// 고른 층에는 띠를 깐다. 노드 그림은 고른 층이어도 바뀌지 않는다.
+        /// _selectedRing과 Layout을 사용하며, _ringWalls와 _selectedBand를 바꾼다.
         /// </summary>
         private void PaintRings()
         {
@@ -907,13 +910,6 @@ namespace EyeMaze
                 bool selected = r == _selectedRing;
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
                 foreach (SpriteRenderer bar in _ringWalls[r]) bar.color = color;
-            }
-            for (int i = 0; i < _warpViews.Count; i++) _warpViews[i].SetSelected(_warpRings[i] == _selectedRing);
-
-            for (int i = 0; i < _nodeViews.Length; i++)
-            {
-                RingNode n = Layout.Node(i);
-                _nodeViews[i].SetSelected(n.Kind == RingNodeKind.Rotating && n.Ring == _selectedRing);
             }
 
             _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
@@ -954,24 +950,6 @@ namespace EyeMaze
                 ApplyRotation(r);
             }
             return turning;
-        }
-
-        /// <summary>
-        /// 고정 노드가 놓인 층이 도는 동안 그 노드가 버티는 표시를 하게 한다. 도는 동안에는 바로 버티고, 다 돌면 _fixedHoldFadeSeconds 동안 원래대로 돌아온다.
-        /// _turns, _shownTurns, Layout, _fixedHoldFadeSeconds를 사용하며, _holdT와 노드 그림의 버티는 정도를 바꾼다.
-        /// </summary>
-        private void AnimateHold()
-        {
-            for (int i = 0; i < _nodeViews.Length; i++)
-            {
-                RingNode n = Layout.Node(i);
-                if (n.Kind != RingNodeKind.Fixed) continue;
-                bool turning = _shownTurns[n.Ring] != _turns[n.Ring];
-                float next = turning ? 1f : Mathf.MoveTowards(_holdT[i], 0f, Time.deltaTime / _fixedHoldFadeSeconds);
-                if (next == _holdT[i]) continue;
-                _holdT[i] = next;
-                _nodeViews[i].SetHold(Mathf.SmoothStep(0f, 1f, next));
-            }
         }
 
         /// <summary>
