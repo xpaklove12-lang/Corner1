@@ -7890,7 +7890,7 @@ MonoBehaviour:
     _talkThoughts: []
     _sceneThoughts: []
   _rimRadius: 1
-  _firstAngle: 90
+  _firstAngle: 180
   _gatherSeconds: 1
   _pieceSize: 0.14
   _showNames: 0
