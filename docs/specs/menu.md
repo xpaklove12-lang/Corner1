@@ -64,7 +64,8 @@ flowchart TD
 
 ### 구성
 
-- `UICanvas` 프리팹 아래 `엔딩 화면`(층 75), `타이틀 화면`(층 80), `설정 창`(층 85). 각자 꺼 둔 `창` 아래에 글과 버튼이 있다.
+- 세 화면은 각자 프리팹이다. `Assets/Prefabs/UI/Menu/`의 `EndingScreen`(층 75), `TitleScreen`(층 80), `SettingsWindow`(층 85). 각자 꺼 둔 `창` 아래에 글과 버튼이 있다.
+- 세 프리팹은 `UICanvas` 안에 중첩 프리팹(`엔딩 화면`, `타이틀 화면`, `설정 창`)으로 놓여 있어 공통 UI가 있는 씬에 함께 들어간다. 타이틀의 설정 창 연결은 `UICanvas` 안의 덮어쓰기로 둔다.
 - 글은 고정 라벨과 `Loc/UI.csv`의 `label.menu_*` key로 넣는다.
 
 ### 코드 단서

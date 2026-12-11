@@ -165,7 +165,7 @@ using Game.System;
 ## 10. 씬과 프리팹
 
 - 여러 씬이 같이 쓰는 오브젝트는 프리팹에서만 고친다.
-  - UI: 공통 UI `Assets/Prefabs/UI/UICanvas.prefab`(대화 칸, 선택지, 상황 창, 필드 UI, 화면 전환), 미로 화면 UI `Assets/Prefabs/UI/MazeUICanvas.prefab`(파편 칸, 조합, 문 질문, 얼굴 칸, 기억 요약, 미로 게임, 문 여는 장면). 대화 창은 `Assets/Prefabs/UI/Dialogue/`. 미로가 있는 씬만 미로 화면 UI를 놓는다.
+  - UI: 공통 UI `Assets/Prefabs/UI/UICanvas.prefab`(대화 칸, 선택지, 상황 창, 필드 UI, 화면 전환), 미로 화면 UI `Assets/Prefabs/UI/MazeUICanvas.prefab`(파편 칸, 조합, 문 질문, 얼굴 칸, 기억 요약, 미로 게임, 문 여는 장면). 대화 창은 `Assets/Prefabs/UI/Dialogue/`. 타이틀, 설정 창, 엔딩 화면은 `Assets/Prefabs/UI/Menu/`에 따로 있고 `UICanvas` 안에 중첩 프리팹으로 놓인다. 미로가 있는 씬만 미로 화면 UI를 놓는다.
   - 핵심 오브젝트: `Assets/Prefabs/Core/` (디렉터, 게임 흐름, 게임 설정, EventSystem, 두 카메라, 눈, 책상 화면)
 - 씬의 프리팹 인스턴스에는 씬 오브젝트 연결과 그 씬에만 있는 내용(손님 NPC, 파편, 층 맞추기 퍼즐, 씬 전용 UI)만 덮어쓰기나 덧붙인 오브젝트로 남긴다.
 - 씬에서 고친 값을 프리팹에 올릴 때는 Overrides에서 바꾼 항목만 골라 Apply한다. 씬의 덮어쓰기까지 함께 올라가므로 Apply All을 쓰지 않는다.
