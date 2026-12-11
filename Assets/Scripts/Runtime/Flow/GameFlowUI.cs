@@ -39,7 +39,8 @@ namespace EyeMaze
         {
             if (_flow == null) return;
             bool enc = _flow.CurrentState == GameFlow.State.Encounter || _flow.CurrentState == GameFlow.State.ZoomOut
-                       || _flow.CurrentState == GameFlow.State.Dive || _flow.CurrentState == GameFlow.State.SceneOut;
+                       || _flow.CurrentState == GameFlow.State.Dive || _flow.CurrentState == GameFlow.State.SceneOut
+                       || _flow.DeskFieldTalk;
             SetGroup(_encounterGroup, enc);
             SetGroup(_fieldGroup, !enc);
 

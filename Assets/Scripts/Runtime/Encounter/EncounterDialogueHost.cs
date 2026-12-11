@@ -9,6 +9,9 @@ namespace EyeMaze
     public class EncounterDialogueHost
     {
         private readonly EyeMazeDirector _director;
+        // 책상 화면의 필드 글 상자에서 넘어온 지금 줄과 말하는 사람. 줄이 비어 있으면 만남 내용을 보인다.
+        private string _fieldLine = "";
+        private string _fieldSpeaker = "";
 
         /// <summary>
         /// 상태를 읽을 디렉터를 받아 만든다.
@@ -17,11 +20,41 @@ namespace EyeMaze
         public EncounterDialogueHost(EyeMazeDirector director) => _director = director;
 
         /// <summary>
+        /// 대화 칸에 보일 책상 화면의 필드 줄을 정한다.
+        /// line과 speaker를 사용하며, _fieldLine과 _fieldSpeaker를 바꾼다.
+        /// </summary>
+        public void SetFieldLine(string line, string speaker)
+        {
+            _fieldLine = line ?? "";
+            _fieldSpeaker = speaker ?? "";
+        }
+
+        /// <summary>
+        /// 책상 화면의 필드 줄 하나만 대화 칸에 채운다. 상담 대화의 넘겨 읽는 줄과 같은 모양이 되게 선택지와 상황 글은 비운다.
+        /// view, _fieldLine, _fieldSpeaker를 사용하며, view의 대화 칸 칸들을 바꾼다.
+        /// </summary>
+        private void FillFieldLine(DialogueView view)
+        {
+            bool spoken = _fieldSpeaker.Length > 0;
+            // 말하는 사람이 있는 줄은 대화 칸이 말로 알아보도록 큰따옴표로 감싼다.
+            view.Message = spoken && !ClientSession.IsSpokenLine(_fieldLine) ? $"\"{_fieldLine}\"" : _fieldLine;
+            view.SpeakerName = _fieldSpeaker;
+            view.ReadingResponse = true;
+            view.DeskScreen = true;
+            view.DeskTalk = true;
+        }
+
+        /// <summary>
         /// 이번 프레임의 대화 화면 내용을 채운다. 엔딩, 심연, 들여다보기, 대화 장면마다 상황 글을 고르고, 미로 안 대화에서 대화 칸이 비면 장면 글을 대화 칸에 보인다.
         /// view와 디렉터의 모드, 장면, 대화 칸 글, 손님, 조합과 문 앞 대화 상태를 사용하며, view의 칸들을 바꾼다.
         /// </summary>
         public void FillView(DialogueView view)
         {
+            if (_fieldLine.Length > 0)
+            {
+                FillFieldLine(view);
+                return;
+            }
             EyeMazeDirector d = _director;
             Person p = d.Person;
             // 눈 화면용 인물이 없는 책상 씬에서는 상담 케이스의 이름을 쓴다.
