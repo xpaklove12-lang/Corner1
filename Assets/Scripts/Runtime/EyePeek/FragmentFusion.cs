@@ -258,6 +258,28 @@ namespace EyeMaze
             HideAll();
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// 지정한 조합의 결론을 모두 새긴 상태로 보여 주고 넘기기 입력을 기다린다.
+        /// step 번호와 조합 설정을 사용하며, 조합 차례, 표시 요소와 결론 글자 상태를 바꾼다.
+        /// </summary>
+        public void ShowConclusion(int step)
+        {
+            if (step < 0 || step >= _steps.Length) return;
+            Play(step);
+            Advance(0f);
+            _voice.EndChorus(false);
+            _resultShown = true;
+            _shockT = -1f;
+            _conclusionText = Strings.Scene(ConclusionOf(step));
+            _stamped = _conclusionText.Length;
+            _glyphTimes.Clear();
+            for (int i = 0; i < _stamped; i++) _glyphTimes.Add(float.NegativeInfinity);
+            _sealClock = _clock;
+            SetPhase(Phase.Stamping);
+        }
+#endif
+
         /// <summary>
         /// 조합 하나를 장면 없이 바로 마친 것으로 친다. 재료 조각의 파편 칸을 비우고 결론 구슬을 얻는다. 없는 차례면 아무것도 하지 않는다.
         /// step 번호와 _steps의 재료와 결론을 사용하며, _step, _phase, _made, 파편 칸을 바꾼다.
