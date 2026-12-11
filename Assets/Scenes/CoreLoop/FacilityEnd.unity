@@ -846,54 +846,6 @@ PrefabInstance:
       propertyPath: _director
       value: 
       objectReference: {fileID: 534245099}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 877.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 56
-      objectReference: {fileID: 0}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 450.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -102
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 845.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 40
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 438.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -28
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
