@@ -175,6 +175,7 @@ namespace EyeMaze
             WakeBlock block = _blocks[_blockIndex];
             if (_lineInBlock != block.Lines.Count - 1 || block.Choices.Count == 0 || _answeredBlocks.Contains(_blockIndex)) return false;
             _active = block.Choices;
+            PlayMetrics.ChoiceShown();
             _prompt = Resolve(block.Lines[_lineInBlock]);
             _selected = 0;
             Draw(text);
@@ -261,6 +262,7 @@ namespace EyeMaze
         public bool Choose(int index)
         {
             if (_active == null || index < 0 || index >= _active.Count) return false;
+            PlayMetrics.ChoiceMade("opening", index, _active.Count);
             WakeOption chosen = _active[index];
             _value = chosen.Text;
             _pendingGoto = chosen.Goto;
