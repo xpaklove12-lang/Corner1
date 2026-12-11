@@ -22,6 +22,7 @@
 | `SND` | [`sound.md`](sound.md) | 깔리는 소리와 음악, 순간마다 나는 효과음, 화면 조작 소리, FMOD 프로젝트와 뱅크 |
 | `FRAME` | [`screen-frame.md`](screen-frame.md) | 창 크기와 비율이 바뀌어도 16:9 칸 안에만 그리는 게임 그림과 화면 UI, 검은 띠 |
 | `PEEK` | [`eye-peek.md`](eye-peek.md) | EyeMazeTest 씬의 미로와 따로 도는 새 눈 들여다보기 기믹과 그 매니저 |
+| `DBG` | [`debug-window.md`](debug-window.md) | 에디터와 개발 빌드 전용 인게임 디버그 창(씬·흐름, 플래그·단서, 미로·눈, 대화·엔딩 제어) |
 
 ## 여러 스펙에 걸치는 변경
 

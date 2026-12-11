@@ -77,6 +77,23 @@ namespace EyeMaze
         /// <summary>줄 사이 공백이나 암전 해제 중이 아니라 넘기기 입력을 받을 수 있는 상태인지.</summary>
         public bool CanAdvance => _playing && !_finishing && _gap <= 0f && !_choices.IsOpen;
 
+        /// <summary>
+        /// 재생 중인 시작 독백을 즉시 끝내고 검은 화면을 걷어낸다.
+        /// 현재 재생 중인 독백 인스턴스를 사용하며, 재생 상태와 사운드 루프를 필드 상태로 전환한다.
+        /// </summary>
+        public static void SkipImmediate()
+        {
+            if (_current == null || !_current._playing) return;
+            _current._finishing = false;
+            _current._choices.Reset();
+            Typewriter.SetText(_current._text, "");
+            if (_current._nextMark != null) _current._nextMark.enabled = false;
+            GameSound.StopLoop(SoundLoop.CryoBed, 0.1f);
+            GameSound.StartLoop(SoundLoop.RoomEngine);
+            GameSound.StartLoop(SoundLoop.RoomAir);
+            _current.Hide();
+        }
+
         void OnValidate() => EyeHooks.Repaint();
 
         void Start()
