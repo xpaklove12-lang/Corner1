@@ -7143,11 +7143,11 @@ MonoBehaviour:
   _spiralTurns: 1.5
   _spiralEndScale: 0.6
   _spiralGlow: 0.8
-  _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
+  _lineMaterial: {fileID: 2100000, guid: ebc5b07322674cdcb90460d6231b875b, type: 2}
   _lineParent: {fileID: 1900000011}
   _sortingOrder: 12
   _pathColor: {r: 0.5, g: 0.75, b: 1, a: 0.35}
-  _pathWidth: 0.012
+  _pathWidth: 0.02
   _trailColor: {r: 0.7, g: 0.85, b: 1, a: 0.9}
   _trailWidth: 0.05
   _trailLength: 0.18
