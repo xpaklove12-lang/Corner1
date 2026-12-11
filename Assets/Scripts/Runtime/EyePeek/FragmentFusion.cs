@@ -756,11 +756,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 결론 문장이 한 줄 최대 너비보다 길면 띄어쓰기 자리에서 줄을 나눈다. 두 줄이면 두 줄 길이가 가장 비슷한 자리에서, 그보다 길면 앞에서부터 채우며 나눈다.
-        /// 낱말 가운데에서 끊기지 않도록 글 칸의 자동 줄바꿈 대신 쓴다. 띄어쓰기가 없으면 그대로 둔다.
+        /// 낱말 가운데에서 끊기지 않도록 글 칸의 자동 줄바꿈 대신 쓴다. 띄어쓰기가 없거나 대사에 줄바꿈을 직접 적었으면 그대로 둔다.
         /// text, 바깥 반지름의 캔버스 길이 unit, _conclusionSize, _conclusionWidth를 사용하며, 결론 문장 글의 글자 크기를 바꾸고 나눈 문장을 반환한다.
         /// </summary>
         private string FitConclusion(string text, float unit)
         {
+            // 대사에 줄바꿈을 직접 적었으면 그 자리를 그대로 쓴다.
+            if (text.IndexOf('\n') >= 0) return text;
             _conclusionLabel.fontSize = _conclusionSize * unit;
             float max = _conclusionWidth * unit;
             if (WidthOf(text) <= max) return text;
