@@ -262,7 +262,7 @@ namespace EyeMaze
         public bool Choose(int index)
         {
             if (_active == null || index < 0 || index >= _active.Count) return false;
-            PlayMetrics.ChoiceMade("opening", index);
+            PlayMetrics.ChoiceMade("opening", index, _active.Count);
             WakeOption chosen = _active[index];
             _value = chosen.Text;
             _pendingGoto = chosen.Goto;

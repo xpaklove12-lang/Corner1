@@ -1,6 +1,6 @@
 # 디버그 창
 
-접두어 `DBG` · 다음 번호 `DBG-13`
+접두어 `DBG` · 다음 번호 `DBG-14`
 
 개발자와 테스터가 플레이 도중 씬·흐름·플래그·미로·대화를 바로 확인하고 제어할 수 있는 인게임 개발자용 오버레이 창을 제공한다. 에디터와 개발 빌드에서만 동작하며 릴리즈 빌드에는 포함되지 않는다.
 
@@ -120,6 +120,13 @@ flowchart TD
 - 분류는 실행(시작, 끝), 장면(시작, 전환, 끝), 진행(프롤로그), 퍼즐(진입, 클리어, 중도 포기), 대사(줄, 선택지), 로그(오류, 예외, 단언 실패)이다.
 - 파일은 실행마다 하나씩 만들고 지우지 않는다.
 
+### 선택지 개수 기록 (DBG-13)
+
+선택지를 고른 기록에 그때 화면에 있던 선택지가 몇 개였는지도 남긴다.
+
+- 개수가 1이면 "다음으로" 같은 진행용 선택이라, 여러 개 중에 고른 선택과 분석에서 구분할 수 있다.
+- 개수를 알 수 없으면 -1로 남긴다.
+
 ---
 
 ## 자세히
@@ -155,6 +162,7 @@ flowchart TD
 | DBG-09 | `PlayMetrics.OnSceneLoaded`, `OpeningMonologue.Begin` |
 | DBG-10 | `PlayMetrics.PuzzleBegin`, `RingMazePlayer.BeginMetricWhenPlayable` |
 | DBG-11 | `Typewriter.EndLineMetric`, `PlayMetrics.ChoiceMade` |
+| DBG-13 | `PlayMetrics.ChoiceMade` |
 | DBG-12 | `PlayMetrics.Emit`, `PlayMetrics.LogIssue` |
 
 </details>
