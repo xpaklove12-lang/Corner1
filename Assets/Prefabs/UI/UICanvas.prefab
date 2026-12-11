@@ -596,7 +596,7 @@ MonoBehaviour:
   _dialoguePanel: {fileID: 9084745415014651007}
   _previewInEditor: 0
   _message: {fileID: 3208620278441812322}
-  _messagePrefix: '* '
+  _messagePrefix: 
   _markSpeech: 1
   _nameBox: {fileID: 7933685930858101673}
   _nameLabel: {fileID: 7891077854135532652}

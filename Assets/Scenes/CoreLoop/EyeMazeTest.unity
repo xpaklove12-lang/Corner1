@@ -12932,7 +12932,7 @@ PrefabInstance:
     - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: '_stages.Array.data[2]'
       value: 
-      objectReference: {fileID: 11400000, guid: 9ea18c6dabaa4d3ba798c26a9ff86c74, type: 2}
+      objectReference: {fileID: 11400000, guid: 9af89706714546eb8c7702f53e70769f, type: 2}
     - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: '_stages.Array.data[3]'
       value: 
@@ -12944,7 +12944,7 @@ PrefabInstance:
     - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: '_stages.Array.data[5]'
       value: 
-      objectReference: {fileID: 11400000, guid: 9af89706714546eb8c7702f53e70769f, type: 2}
+      objectReference: {fileID: 11400000, guid: 9ea18c6dabaa4d3ba798c26a9ff86c74, type: 2}
     - target: {fileID: 3960970475786677003, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: m_Name
       value: "\uB9C1 \uBBF8\uB85C (Ring Maze)"

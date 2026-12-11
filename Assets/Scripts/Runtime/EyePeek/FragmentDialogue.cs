@@ -243,6 +243,7 @@ namespace EyeMaze
         {
             if (!_choicesReady || index < 0 || index >= _choices.Count) return;
             GameSound.Play(SoundCue.Select);
+            PlayMetrics.ChoiceMade("fragment", index, _choices.Count);
             DialogueLog.Add("", _choices[index].Text, true);
             Action<int> onChoose = _onChoose;
             _choices.Clear();

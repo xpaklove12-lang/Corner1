@@ -24,7 +24,7 @@ line,@wake.part_2,"밀려오는 현기증에 의자로 돌아와 쓰러지듯 �
 line,@wake.part_2,....,,,,,,,
 line,@wake.part_1,깨질 듯한 두통 사이로 문밖의 기척이 울려퍼진다.,,,,,,FootstepsOutside,
 line,@wake.part_1,불러 보려 해도 목이 잠겨 소리가 나오지 않는다.,,,,,,,
-line,@wake.part_1,"""여긴가…?""",,,,,,,
+line,@wake.part_1,"<color=#FFD84D>""여긴가…?""</color>",,,,,,,
 line,@wake.part_1,문틈으로 여성스러우면서도 차가운 목소리가 새어들어온다.,,,,,,,
 line,@wake.part_1,얼마 지나지 않아 천장의 전등이 켜진다.,,,,,,LightOn,
 line,@wake.part_1,쏟아지는 빛이 눈을 찌른다. 반사적으로 눈을 감으며 고개를 돌린다.,,,,,,,

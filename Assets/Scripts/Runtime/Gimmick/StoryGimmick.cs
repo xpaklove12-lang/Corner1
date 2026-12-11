@@ -93,6 +93,7 @@ namespace EyeMaze
             OnOpenGame();
             if (_hint != null) _hint.SetActive(false);
             CurrentPhase = Phase.FadeIn;
+            PlayMetrics.PuzzleBegin(GetType().Name);
         }
 
         /// <summary>
@@ -261,6 +262,8 @@ namespace EyeMaze
                 BeginFadeOut(false);
                 return;
             }
+            if (DirectionPressed() != Vector2Int.zero) PlayMetrics.PuzzleMove(GetType().Name);
+            if (ConfirmPressed()) PlayMetrics.PuzzleSpace(GetType().Name);
             TickGame(dt);
         }
 
@@ -275,6 +278,7 @@ namespace EyeMaze
             if (!ended || _t < _solvedHoldSeconds) return;
             SteadyShake = 0f;
             IsSolved = true;
+            PlayMetrics.PuzzleEnd(GetType().Name, true);
             CurrentPhase = Phase.Waiting;
             Action solved = _onSolved;
             _onSolved = null;
@@ -310,6 +314,7 @@ namespace EyeMaze
         private void BeginFadeOut(bool solved)
         {
             _closingSolved = solved;
+            PlayMetrics.PuzzleEnd(GetType().Name, solved);
             SteadyShake = 0f;
             if (_hint != null) _hint.SetActive(false);
             _t = 0f;

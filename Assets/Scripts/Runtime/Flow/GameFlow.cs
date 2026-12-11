@@ -169,6 +169,9 @@ namespace EyeMaze
         /// <summary>책상 화면에서 미로에 들어가기 전의 시작 대화 중인지</summary>
         private bool DeskTalk => _deskView != null && _director != null && !_director.MazeStage && _state == State.Encounter;
 
+        /// <summary>책상 화면의 필드에서 글 상자 줄이 떠 있어 그 줄을 상담 대화 칸에 보이는 중인지</summary>
+        public bool DeskFieldTalk => _deskView != null && _director != null && _state == State.Field && _conversation.Showing;
+
         private Vector3 FieldCamTarget
         {
             get
@@ -215,7 +218,9 @@ namespace EyeMaze
                 EnterHandoffMaze();
             }
             // 눈으로 파고드는 동안에도 책상 화면이 보이므로 대화 칸을 책상 대화 모양으로 둠
-            if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive);
+            if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive || DeskFieldTalk);
+            // 책상 화면의 필드 글 상자 줄은 상담 대화와 같은 대화 칸에 보인다.
+            if (_director != null) _director.SetDeskFieldLine(DeskFieldTalk ? _conversation.Line : "", _conversation.Speaker);
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
             if (OpeningMonologue.IsPlaying)
             {
