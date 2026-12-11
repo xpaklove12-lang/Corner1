@@ -149,9 +149,13 @@ MonoBehaviour:
   _previewDashLength: 0.1
   _previewGapLength: 0.12
   _previewDashFlow: 0.25
+  _trailMaterial: {fileID: 2100000, guid: 074f109080b54eb5aa3b3618ce1a9a6f, type: 2}
   _trailSeconds: 0.4
-  _trailWidth: 0.12
+  _trailWidth: 0.24
   _trailColor: {r: 0.3, g: 0.65, b: 1, a: 0.7}
+  _trailCoreRatio: 0.3
+  _trailCoreLife: 0.6
+  _trailCoreColor: {r: 0.85, g: 0.95, b: 1, a: 1}
 --- !u!114 &8743615191755001710
 MonoBehaviour:
   m_ObjectHideFlags: 0
