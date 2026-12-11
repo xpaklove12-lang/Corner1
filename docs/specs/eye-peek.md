@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-23`
+접두어 `PEEK` · 다음 번호 `PEEK-24`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -38,6 +38,12 @@ flowchart TD
 
 - 대화창이 없을 때도 같은 자리를 비워 두므로, 글이 도는 원은 동공 위쪽으로 눌려 있다.
 
+### 조합 질문은 아래 빈 자리에 (PEEK-23)
+
+조각을 합치는 동안 뜨는 질문(예: "그녀가 숨기고 있는 것은 무엇일까?")은 홍채 아래쪽, 목소리 글이 비워 둔 대화창 자리에 뜬다. 글 뒤에는 가장자리가 부드러운 어두운 배경이 깔려 회오리와 미로 벽이 글과 겹쳐 보이지 않는다.
+
+- 배경 너비는 질문 길이에 맞춰진다. 대화는 조합이 끝난 뒤에 열리므로 질문과 대화창이 함께 뜨지 않는다.
+
 ---
 
 ## 자세히
@@ -59,6 +65,7 @@ flowchart TD
 - 프리팹은 `Assets/Prefabs/EyePeek/`에 있다. `RingMaze`(링 미로, 플레이어와 스테이지 바뀜 포함), `RingNodeRotating`, `RingNodeFixed`(노드, `모양` 아래 그림자, 속, 테두리, 끊긴 테두리, 방향/꺾쇠, 서 있음 표시), `RingWarpHole`, `RingMazeBar`, `RingMazeDisc`, `RingMazeBand`(원 + 안쪽 `SpriteMask`).
 - 스프라이트는 `Assets/Arts/EyeMaze/RingNode/`(노드, 워프홀)와 `Assets/Arts/EyeMaze/RingMaze/`(막대, 원)에 있다. 노드와 워프홀 그림은 흰색이고 색은 SpriteRenderer 색으로 준다.
 - EyeMazeTest의 링 미로는 프리팹 인스턴스이고, 씬에는 스테이지 목록, 위치, 씬 오브젝트 연결(봉인된 동공, 마음의 목소리, 조각 합치기, 조각 설명 대화)만 덮어쓴다. EyeMazeTest만 Main Camera의 보는 범위를 따로 줄여 눈을 크게 보인다.
+- EyeMazeTest의 조합 질문은 `GateQuestion` 프리팹 인스턴스(`UI/마음의 목소리/합치기 질문`)다. 씬에서 앵커를 홍채 아래쪽으로 덮어쓰고, 씬에만 있는 자식 `어두운 배경`(Raw Image, `Assets/Arts/EyeMaze/QuestionBackdrop.png`, 검은색)을 글 뒤에 덧붙여 질문 자막의 배경으로 연결했다. 미로 벽은 아주 밝은 색이라 배경 가운데가 완전히 불투명해야 비쳐 보이지 않는다.
 - 견본 씬 `Assets/Scenes/Experiments/RingNodeGallery`는 견본 스테이지 `RingMazeStageNodeGallery`만 덮어쓰고, 시작 연출을 끄고 에디트 모드 미리보기를 켠다.
 
 ### 코드 단서
@@ -68,6 +75,7 @@ flowchart TD
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 | PEEK-21 | `FragmentFusion.FitConclusion` |
 | PEEK-22 | `PupilVoice.DialogueFloor`, `FragmentDialogue.RaisedScreenTop` |
+| PEEK-23 | `CenterCaption.SetShown`, `FragmentFusion` |
 
 ### 메모
 

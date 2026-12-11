@@ -18,6 +18,12 @@ namespace EyeMaze
         [Tooltip("나타나거나 사라지는 데 걸리는 시간(초)")]
         [SerializeField] private float _fadeSeconds = 0.3f;
 
+        [Header("배경")]
+        [Tooltip("글 뒤에 까는 배경. 글이 바뀌면 너비를 글 너비에 맞춘다. 비우면 맞추지 않는다")]
+        [SerializeField] private RectTransform _backdrop;
+        [Tooltip("배경이 글 양옆으로 더 나가는 너비(캔버스 단위)")]
+        [SerializeField, Min(0f)] private float _backdropPadding = 90f;
+
         private bool _shown;
 
         void Awake()
@@ -43,14 +49,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 자막을 보일지 정하고, 보일 때는 글을 바꾼다. 사라지는 동안에는 마지막 글을 그대로 둔다.
-        /// shown과 text를 사용하며, _shown과 글을 바꾼다.
+        /// shown, text, _backdropPadding을 사용하며, _shown과 글을 바꾸고 배경이 있으면 배경 너비를 글에 맞춘다.
         /// </summary>
         public void SetShown(bool shown, string text)
         {
             // 매 프레임 불리므로 보이기가 바뀌는 순간에만 창 소리를 낸다.
             if (shown != _shown) GameSound.Play(shown ? SoundCue.PanelOpen : SoundCue.PanelClose);
             _shown = shown;
-            if (shown && _text.text != text) _text.text = text;
+            if (!shown || _text.text == text) return;
+            _text.text = text;
+            if (_backdrop != null) _backdrop.sizeDelta = new Vector2(_text.preferredWidth + _backdropPadding * 2f, _backdrop.sizeDelta.y);
         }
     }
 }
