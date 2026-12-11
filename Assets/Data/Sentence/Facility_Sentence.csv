@@ -1,0 +1,11 @@
+﻿id,word,with,text,flag,wrong,memo
+floor2.question,,,지금까지 있던 일을 되돌아보자.,,,2층 장소 질문
+floor2.say_sleepers,수면장치,사람들,그을린 수면장치의 사람들은 어디로 갔어요?,fac_say_sleepers,fac_say_sleepers_wrong,맞는 짝. 파편 그을린 수면장치들. 수면장치로 만든 문장은 상담실 recall_sleepers 칸에 들어간다
+floor2.say_sleepers,수면장치,줄,수면장치마다 줄을 그어 둔 건 왜예요?,,,틀린 짝. 줄은 명단에 그었다
+floor2.say_sleepers,수면장치,목소리,수면장치 안에서 누구 목소리가 들렸어요?,,,틀린 짝. 목소리는 통신기 너머에서 들렸다
+floor2.say_list,명단,줄,명단에 그은 줄은 무슨 뜻이에요?,fac_say_list,fac_say_list_wrong,맞는 짝. 파편 줄 그은 명단. 명단으로 만든 문장은 상담실 recall_list 칸에 들어간다
+floor2.say_list,명단,사람들,명단의 사람들을 누가 깨웠어요?,,,틀린 짝. 깨어난 사람은 없다
+floor2.say_list,명단,목소리,명단을 불러 준 목소리는 누구였어요?,,,틀린 짝. 명단의 줄은 그녀가 혼자 그었다
+floor2.say_voice,통신기,목소리,통신기 너머 목소리는 누구를 넘기라고 했어요?,fac_say_voice,fac_say_voice_wrong,맞는 짝. 파편 누군가와의 대화. 통신기로 만든 문장은 상담실 recall_voice 칸에 들어간다
+floor2.say_voice,통신기,사람들,통신기로 사람들을 불러 모았어요?,,,틀린 짝. 통신기로는 목소리 하나와만 이야기했다
+floor2.say_voice,통신기,줄,통신기 줄은 누가 끊었어요?,,,틀린 짝. 통신기는 끊기지 않았다

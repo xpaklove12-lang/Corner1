@@ -22,6 +22,7 @@
 | `SND` | [`sound.md`](sound.md) | 깔리는 소리와 음악, 순간마다 나는 효과음, 화면 조작 소리, FMOD 프로젝트와 뱅크 |
 | `FRAME` | [`screen-frame.md`](screen-frame.md) | 창 크기와 비율이 바뀌어도 16:9 칸 안에만 그리는 게임 그림과 화면 UI, 검은 띠 |
 | `GUIDE` | [`wall-guide.md`](wall-guide.md) | (실험) 실을 써서 그린 길을 시선이 스스로 걷는 육각 눈 판 |
+| `SENT` | [`sentence-building.md`](sentence-building.md) | 눈 속에 떠다니는 단서의 단어 둘을 맞붙여 문장을 만들고, 맞는 짝으로 만든 말은 맞는 선택지, 틀린 짝으로 만든 말은 안 좋은 말로 상담에 넣는 판 |
 
 ## 여러 스펙에 걸치는 변경
 
@@ -37,3 +38,4 @@
 | 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) |
 | 새 컷신 구간 | 그 영역 + `dialogue`(DLG-09 빨리감기) |
 | 엔딩 조건 | `dialogue-editor`(EDITOR-10) |
+| 상담 선택지를 여는 플래그(파편, 필드 대사, 눈 속 문장 만들기) | `dialogue` + `sentence-building`(SENT-03) |

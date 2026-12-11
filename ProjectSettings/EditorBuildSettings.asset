@@ -9,10 +9,16 @@ EditorBuildSettings:
     path: Assets/Scenes/CoreLoop/FacilityCall.unity
     guid: 457eaefbcb249bd48b2cb3b760256092
   - enabled: 1
-    path: Assets/Scenes/CoreLoop/FacilityEyeMaze.unity
-    guid: e1f3eaad57a6c804e958d7a79ae260e9
+    path: Assets/Scenes/Experiments/WallGuideEye.unity
+    guid: ebd1b58cc0273b24b83d35ff9a85ae58
+  - enabled: 1
+    path: Assets/Scenes/CoreLoop/FacilitySentence.unity
+    guid: 41f8241c035a2384090a8099b9f61e57
   - enabled: 1
     path: Assets/Scenes/CoreLoop/FacilityEnd.unity
     guid: 000641963a6f26d4aaa95e0702666d36
+  - enabled: 1
+    path: Assets/Scenes/CoreLoop/FacilityEyeMaze.unity
+    guid: e1f3eaad57a6c804e958d7a79ae260e9
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

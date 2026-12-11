@@ -174,7 +174,11 @@ namespace EyeMaze
                 // 선택지 없는 장면은 trigger가 있을 때만 한마디로 쓴다.
                 if (n.Choices.Count == 0 && n.Trigger.Length == 0) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면에 선택지가 없다.");
                 if (n.IsBark && n.Trigger.Length > 0 && string.IsNullOrEmpty(n.Situation)) s.Errors.Add($"{n.Line}행 '{n.Id}' 한마디 장면의 scene 줄에 상황 글(text)이 없다.");
-                if (n.Choices.Count > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {n.Choices.Count}개다. 뒤로가기를 빼고 3개까지 넣을 수 있다.");
+                // 같은 만든 문장 칸({made:...})을 쓰는 줄은 화면에 하나만 보이므로 한 칸으로 센다.
+                var madeSlots = new HashSet<string>();
+                int shownCount = 0;
+                foreach (Choice c in n.Choices) if (!MadeSentences.IsSlot(c.Text) || madeSlots.Add(c.Text)) shownCount++;
+                if (shownCount > 3) s.Errors.Add($"{n.Line}행 '{n.Id}' 장면의 선택지가 {shownCount}칸이다. 뒤로가기를 빼고 3칸까지 넣을 수 있다. 같은 만든 문장 칸을 쓰는 줄은 한 칸으로 센다.");
                 foreach (Choice c in n.Choices)
                 {
                     if (c.Goto.Length > 0 && c.Goto != MazeGoto && c.Goto != NextSceneGoto && s.Find(c.Goto) == null) s.Errors.Add($"{c.Line}행 goto '{c.Goto}' 장면이 없다.");

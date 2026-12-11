@@ -61,14 +61,42 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 화면에서 숨겨야 하는지 판단한다. 이미 고른 말이거나, 같은 만든 문장 칸을 쓰는 다른 줄이 대신 보이면 숨긴다.
+        /// node와 CSV 순번 index, 고른 선택지 기록, 플래그를 사용하며, 숨겨야 하면 true를 반환한다.
+        /// </summary>
+        private bool IsHidden(DialogueScript.Node node, int index)
+        {
+            if (IsUsedUp(node, index)) return true;
+            string text = node.Choices[index].Text;
+            return MadeSentences.IsSlot(text) && ShownSlotLine(node, text) != index;
+        }
+
+        /// <summary>
         /// 이미 고른 말이라 숨겨야 하는지 판단한다. 안 좋은 말과 이야기를 진행하지 않는 말은 고른 뒤 숨긴다.
         /// node와 CSV 순번 index, 고른 선택지 기록을 사용하며, 숨겨야 하면 true를 반환한다.
         /// </summary>
-        private bool IsHidden(DialogueScript.Node node, int index)
+        private bool IsUsedUp(DialogueScript.Node node, int index)
         {
             // 동공만 바꾸는 좋은 말도 고른 뒤에는 숨긴다.
             DialogueScript.Choice c = node.Choices[index];
             return (IsWrong(c) || IsPlain(c)) && _used.Contains(Key(node, index));
+        }
+
+        /// <summary>
+        /// 같은 만든 문장 칸을 쓰는 줄 가운데 화면에 보일 줄을 고른다. 고를 수 있는 줄이 있으면 그 줄, 없으면 첫 줄이 잠긴 채 보인다.
+        /// node, 칸 글 text, 고른 선택지 기록, 플래그를 사용하며, 보일 줄의 CSV 순번(없으면 -1)을 반환한다.
+        /// </summary>
+        private int ShownSlotLine(DialogueScript.Node node, string text)
+        {
+            int first = -1;
+            for (int i = 0; i < node.Choices.Count; i++)
+            {
+                DialogueScript.Choice c = node.Choices[i];
+                if (c.Text != text || IsUsedUp(node, i)) continue;
+                if (Flags.AllSet(c.Need)) return i;
+                if (first < 0) first = i;
+            }
+            return first;
         }
 
         /// <summary>

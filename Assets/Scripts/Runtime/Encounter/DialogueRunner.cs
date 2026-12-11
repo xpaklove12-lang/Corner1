@@ -139,7 +139,8 @@ namespace EyeMaze
                 bool ok = IsAvailable(c);
                 _choices.Add(new ChoiceView
                 {
-                    Text = c.Text,
+                    // 만든 문장 칸은 눈 속에서 만든 문장으로 채운다.
+                    Text = MadeSentences.Fill(c.Text),
                     Available = ok,
                     Missing = ok ? "" : string.Join(", ", c.Need.Where(f => !Flags.IsOn(f))),
                     // 빨간 문 질문의 고를 수 있는 답에는 그 답이 쓰는 구슬을 붙임
@@ -155,6 +156,17 @@ namespace EyeMaze
                     Missing = "",
                 });
             return _choices;
+        }
+
+        /// <summary>
+        /// 고른 말을 대화 기록에 남긴다. 만든 문장 칸은 고른 순간의 문장으로 굳혀 남겨, 뒤에 문장을 다시 만들어도 기록이 바뀌지 않게 한다.
+        /// o의 글과 지금 담긴 만든 문장을 사용하며, 대화 기록을 바꾼다.
+        /// </summary>
+        private void LogChoice(DialogueScript.Choice o)
+        {
+            bool made = MadeSentences.IsSlot(o.Text);
+            string said = MadeSentences.Fill(o.Text);
+            DialogueLog.Add("", _ctx.Client.LogText(() => made ? said : o.Text), true);
         }
 
         /// <summary>
@@ -228,7 +240,7 @@ namespace EyeMaze
                 if (!string.IsNullOrEmpty(o.Goto) && string.IsNullOrEmpty(o.Ending))
                 {
                     // 다른 장면으로 넘어가는 말은 다시 골라도 대화 기록에 남긴다.
-                    DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
+                    LogChoice(o);
                     ShowResponse(o.Response, "", o.Goto);
                 }
                 else Messages.Show(Strings.Get("msg.already", ("name", Strings.Name(_ctx.Client.Name))));
@@ -236,7 +248,7 @@ namespace EyeMaze
             }
             _choiceFilter.MarkUsed(key);
             // 고른 말을 대화 기록에 남긴다. 문 앞 대화의 내 말은 대화 칸에 보일 때 남긴다.
-            if (!_ctx.Keys.AutoTalk) DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
+            if (!_ctx.Keys.AutoTalk) LogChoice(o);
             // 빨간 문 질문에서 문을 여는 답은 반응 없이 결론 구슬이나 구슬 넣는 장면으로 넘어간다.
             if (opensAskedGate && _ctx.Inquiry.TakeOpeningAnswer(node, o)) return;
 

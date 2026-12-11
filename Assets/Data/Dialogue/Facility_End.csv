@@ -1,4 +1,4 @@
-﻿section,id,text,goto,dilation,ending,emotion,back,situation,memo,after
+﻿section,id,text,goto,dilation,ending,emotion,back,situation,memo,after,need
 line,@greet,"나디아가 눈을 몇 번 깜빡이더니, 나를 마주 본다.",,,,,,,처음 마주 앉자마자 나오는 줄. 미로 중 두 번 털어놓은 뒤라 들여다본 줄은 몰라도 경계가 풀려 있다
 line,@greet,"""…제가 왜 이런 얘기까지 했는지 모르겠네요.""",,,,,,,
 line,@greet,"""누구든 마주 앉으면 결국 속마음을 털어놓게 된다더니. 그 말, 진짜였나 봐요.""",,,,,,,
@@ -15,7 +15,39 @@ line,@alone,"아직 도착하지도 않았는데, 나는 왜 깨어난 걸까.",
 line,@alone,그리고 그녀의 눈 속에서 보았던 것들. 그건 대체 무엇이었을까.,,,,,,,
 line,@alone,책상 위 컴퓨터가 켜져 있다. 그녀가 고쳐 놓은 그대로다.,,,,,,,
 line,@alone,방금 했던 대화의 내용을 정리해 보자.,,,,,,,
-scene,arm,"내가 시선을 거두지 않자, 나디아가 소매 끝을 끌어당긴다. 그을린 자국은 이번에도 다 가려지지 않는다.",,,,,,,팔. 미로 1층에서 현장에 없었다고 털어놓았으니 팔이 폭발 때 다친 게 아님을 묻는다,
+scene,recall_sleepers,나디아가 무릎 위에 두 손을 얹고 내 말을 기다린다.,,,,,,,눈 속 문장 만들기에서 만든 말을 꺼내는 첫째 자리(수면장치),,
+choice,recall_sleepers,{made:floor2.say_sleepers},recall_list,0.03,,sad,,,눈 속 문장 만들기에서 맞는 짝 단어로 만든 말,,fac_say_sleepers
+reply,,"""……아까 말씀드린 그대로예요.""",,,,,,,,,
+reply,,"""불 났던 쪽에는, 이제 아무도 없어요.""",,,,,,,,,
+reply,,나디아가 무릎 위의 두 손을 꼭 쥔다.,,,,,,,,,
+choice,recall_sleepers,{made:floor2.say_sleepers},recall_list,-0.03,,,,,눈 속 문장 만들기에서 틀린 짝 단어로 만든 말. 안 좋은 말,,fac_say_sleepers_wrong
+reply,,"""…네?""",,,,,,,,,
+reply,,나디아가 고개를 갸웃한다.,,,,,,,,,
+reply,,"""무슨 말씀이신지 잘 모르겠어요.""",,,,,,,,,
+choice,recall_sleepers,(말을 삼킨다),recall_list,0,,,,,만든 말을 꺼내지 않고 넘어간다,,
+reply,,나디아가 내 얼굴을 잠시 살피다 시선을 거둔다.,,,,,,,,,
+scene,recall_list,나디아가 책상 위 한 점에 시선을 둔다.,,,,,none,,눈 속 문장 만들기에서 만든 말을 꺼내는 둘째 자리(명단),,
+choice,recall_list,{made:floor2.say_list},recall_voice,0.03,,sad,,,눈 속 문장 만들기에서 맞는 짝 단어로 만든 말,,fac_say_list
+reply,,"""……네.""",,,,,,,,,
+reply,,"""한 분씩 꺼내 드릴 때마다, 장치 번호로 이름을 찾아서 그었어요.""",,,,,,,,,
+reply,,"""그 줄 하나하나가, 제가 거둔 분들이에요.""",,,,,,,,,
+choice,recall_list,{made:floor2.say_list},recall_voice,-0.03,,,,,눈 속 문장 만들기에서 틀린 짝 단어로 만든 말. 안 좋은 말,,fac_say_list_wrong
+reply,,나디아의 얼굴에서 표정이 사라진다.,,,,,,,,,
+reply,,"""그런 일은 없었어요. 제가 무슨 말을 하길 바라시는 거예요?""",,,,,,,,,
+choice,recall_list,(말을 삼킨다),recall_voice,0,,,,,만든 말을 꺼내지 않고 넘어간다,,
+reply,,나디아가 작게 숨을 내쉰다.,,,,,,,,,
+scene,recall_voice,방 안에 잠시 정적이 내려앉는다.,,,,,none,,눈 속 문장 만들기에서 만든 말을 꺼내는 셋째 자리(통신기),,
+choice,recall_voice,{made:floor2.say_voice},arm,0.03,,sad,,,눈 속 문장 만들기에서 맞는 짝 단어로 만든 말,,fac_say_voice
+reply,,"""……돌아가신 분들이요.""",,,,,,,,,
+reply,,"""더 늦기 전에 그쪽으로 모시라고 했어요. 자기가 어떻게든 해 보겠다고.""",,,,,,,,,
+reply,,"""그 사람이 마지막에, 너무 자책하지 말라고 하더라고요.""",,,,,,,,,
+choice,recall_voice,{made:floor2.say_voice},arm,-0.03,,,,,눈 속 문장 만들기에서 틀린 짝 단어로 만든 말. 안 좋은 말,,fac_say_voice_wrong
+reply,,나디아가 고개를 든다.,,,,,,,,,
+reply,,"""…그게 무슨 말이에요?""",,,,,,,,,
+reply,,"""그날 일은, 제가 제일 잘 알아요.""",,,,,,,,,
+choice,recall_voice,(말을 삼킨다),arm,0,,,,,만든 말을 꺼내지 않고 넘어간다,,
+reply,,나디아가 고개를 숙인다.,,,,,,,,,
+scene,arm,"내가 시선을 거두지 않자, 나디아가 소매 끝을 끌어당긴다. 그을린 자국은 이번에도 다 가려지지 않는다.",,,,,none,,팔. 미로 1층에서 현장에 없었다고 털어놓았으니 팔이 폭발 때 다친 게 아님을 묻는다,
 choice,arm,그럼 그 팔은….,why,0.03,,anxious,,,,
 reply,,"""……""",,,,,,,,
 reply,,"""이건 사고 때 생긴 게 아니에요. 제가 했어요. 작업할 때 쓰는 토치로.""",,,,,,,,

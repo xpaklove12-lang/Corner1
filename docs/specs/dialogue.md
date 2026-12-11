@@ -291,7 +291,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `DialogueUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
-- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `FacilityEyeMaze`다. `FacilityEyeMaze`의 미로 뒤에는 `FacilityEnd`로 이어진다.
+- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 역할 A의 층 돌리기 실험 씬 `WallGuideEye`다. 그 미로 뒤에는 문장 만들기 `FacilitySentence`, 그 뒤에 `FacilityEnd`로 이어진다. `FacilityEyeMaze`는 지금 이 순서에 들지 않는다(다음 씬 `FacilityEnd`).
 - 미로 화면 창 프리팹은 `Assets/Prefabs/UI/Maze/`에 있다(`CombineScreen`, `GateOpeningScene`, `DoorView`, `WalkHud`). `CombineScreen`, `GateOpeningScene`, `DoorView`는 `MazeUICanvas` 안에 꺼진 채 끼워져 있고, `DoorView` 안에 `GateQuestion`(문 질문)이 있다. `DoorScreen` 컴포넌트와 `WalkHud`는 아직 `FacilityEyeMaze`에만 덧붙어 있다.
 - 상황 창 프리팹(`SituationWindow`)은 켜진 채 저장하고, `UICanvas` 안의 인스턴스에서 끈다. `SituationPopupUI.Open`이 켠다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
