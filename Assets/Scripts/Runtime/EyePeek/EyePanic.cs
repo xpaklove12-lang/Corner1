@@ -8,7 +8,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 내담자가 들켰다고 느껴 동요하는 눈. 눈 안에 부정적인 말이 하나씩 붉게 생겨나 떨며 쌓이고, 홍채가 붉게 물들며 눈이 살짝씩 흔들린다.
+    /// 내담자가 들켰다고 느껴 동요하는 눈. 홍채가 붉게 물들며 눈이 살짝씩 흔들리고, 말을 켜 두었으면 눈 안에 부정적인 말이 하나씩 붉게 생겨나 떨며 쌓인다.
     /// Begin으로 시작하고 Stop으로 말을 숨기며 홍채 색과 흔든 자리를 되돌린다. 글 칸은 씬에 둔 UI를 참조만 한다.
     /// </summary>
     public class EyePanic : MonoBehaviour
@@ -28,6 +28,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _labels;
 
         [Header("말")]
+        [Tooltip("동요하는 동안 부정적인 말을 띄울지. 끄면 홍채 물듦과 흔들림만 보인다")]
+        [SerializeField] private bool _showWords;
         [Tooltip("눈 안에 생겨나는 부정적인 말. 차례로 쓰고, 모자라면 처음부터 다시 쓴다")]
         [SerializeField, SceneText] private string[] _words = { "들켰어", "어쩌지?", "다 끝이야", "안 돼", "왜 알았지?", "숨겨야 해", "들키면 안 됐는데", "아니야", "다 망쳤어", "그만해", "도망쳐", "어떡해" };
         [Tooltip("말의 색")]
@@ -96,7 +98,7 @@ namespace EyeMaze
         {
             if (!IsActive) return;
             _t += Time.deltaTime;
-            while (_spawned < _labels.Length && _t >= _spawned * _spawnInterval) Spawn(_spawned++);
+            while (_showWords && _spawned < _labels.Length && _t >= _spawned * _spawnInterval) Spawn(_spawned++);
             _eye.EmotionTint = Color.Lerp(_savedTint, _irisTint, Mathf.SmoothStep(0f, 1f, _t / _tintSeconds));
             Shake();
             PlaceWords();

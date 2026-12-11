@@ -2075,7 +2075,7 @@ MonoBehaviour:
   _resolved: 0
   _talkCsv: {fileID: 4900000, guid: 53a1ecb541f7470689cd708c2bad8677, type: 3}
   _dialogueActorId: FacilityManager
-  _portrait: {fileID: 21300000, guid: 6f2c45f9d018a194a8eb6a9802dbec9f, type: 3}
+  _portrait: {fileID: 21300000, guid: 7dde8d8ac6248a2c8d328c42d490f2ce, type: 3}
   _talkOnly: 0
   _talkLines: []
   _lineAfterTalk: scene.fieldnpc.lineaftertalk.2
@@ -2310,6 +2310,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1849817149}
     m_Modifications:
+    - target: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 97e0193847c7f524405ca5959a3d75c5, type: 3}
     - target: {fileID: 2251954921503852659, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
