@@ -25,6 +25,14 @@ flowchart TD
 - 영혼이 노드에 서 있으면 영혼은 숨고 노드 속에 노드 모양의 빛이 가운데에서 가장자리로 되풀이해 차오르며, 날아가면 지날 길이 옅은 점선으로 흐른다. 고정 노드가 놓인 층을 돌리는 동안 그 고정 노드가 밝아지며 버틴다. 대화 중 동공 둘레를 도는 목소리 글은 대화창 위에서 겹치지 않는다.
 - 벽과 호는 막대 조각, 바탕과 고른 층 띠는 원 조각이고, 노드, 워프홀, 링 미로가 각각 프리팹이라 여러 씬이 같은 모양을 쓴다. 견본 씬 `RingNodeGallery`는 노드 종류를 모두 놓은 견본 스테이지를 Play 전에도 보여 준다.
 
+### 링 미로 에디터 (PEEK-21)
+
+메뉴 "EyeMaze > 링 미로 에디터"로 링 미로 스테이지 에셋을 둥근 격자로 보며 고친다.
+
+- 칸을 클릭해 고르면 왼쪽 벽, 오른쪽 벽, 안쪽 길을 켜고 끈다.
+- 고른 칸에 놓을 수 있는 노드(회전, 고정)와 워프홀을 보여 주고, 못 놓는 것은 이유를 적는다. 놓은 노드는 날아갈 방향, 한 번 떠나면 사라짐, 시작 노드를 정한다.
+- 되돌리기, 다시 하기 버튼이 있고, 고칠 때마다 풀 수 있는지와 갇히는 상태를 검사해 보여 준다.
+
 ---
 
 ## 자세히
@@ -52,6 +60,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
+| PEEK-21 | `RingMazeEditorWindow`, `RingMazeEditRules.CanPlaceFixed`, `RingMazeEditOps.ToggleWall` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
