@@ -70,19 +70,19 @@ MonoBehaviour:
   _wallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
   _fixedRingWallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
   _coreWallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
-  _selectedWallColor: {r: 1, g: 0.93, b: 0.6, a: 0.9}
+  _selectedWallColor: {r: 0.85, g: 0.77, b: 0.45, a: 0.9}
   _selectedBandColor: {r: 1, g: 0.9, b: 0.4, a: 0.05}
   _nodeRadius: 0.17
   _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
   _fixedNodePrefab: {fileID: 3763563413605201937, guid: e2402ae4d796cb145b06109fd751a2b4, type: 3}
-  _tileInset: 0.07
+  _tileFill: 0.65
+  _tileSideInset: 0.07
   _tileOutlineWidth: 0.05
   _tileDashWidth: 0.0275
   _tileDashPeriod: 0.11
   _tileDashFill: 0.6
   _tileShadowSpread: 0.05
   _tilePixelsPerUnit: 400
-  _fixedHoldFadeSeconds: 0.35
   _warpPrefab: {fileID: 1817509217319657234, guid: c4a34257d9cb3bb4eaa64254a2623a71, type: 3}
   _vanishSeconds: 0.35
   _vanishGrowScale: 1.4
@@ -91,7 +91,7 @@ MonoBehaviour:
   - {r: 1, g: 0.55, b: 0.2, a: 1}
   - {r: 0.3, g: 1, b: 0.9, a: 1}
   _sortingOrder: 6
-  _backdropColor: {r: 0, g: 0, b: 0, a: 0.55}
+  _backdropColor: {r: 0, g: 0, b: 0, a: 0.7}
   _backdropFadeSeconds: 0.8
   _editPreview: 0
 --- !u!114 &2200070975688414066
@@ -126,7 +126,7 @@ MonoBehaviour:
   _sortingOrder: 13
   _coreRatio: 0.6
   _glowRatio: 2.2
-  _glowColor: {r: 0.3, g: 0.6, b: 1, a: 0.35}
+  _glowColor: {r: 0.35, g: 0.7, b: 1, a: 0.5}
   _flicker: 0.15
   _flickerSpeed: 3
   _flameCount: 3

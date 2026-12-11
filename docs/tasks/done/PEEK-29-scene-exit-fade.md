@@ -1,6 +1,6 @@
 # [완료] EyeMazeTest에서 FacilityEnd로 넘어갈 때 화면 전환 매끄럽게
 
-대상: PEEK-26 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
+대상: PEEK-29 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -8,7 +8,7 @@
 
 ## 무엇을 만드나
 
-### 다음 씬으로 넘어가는 화면 전환 (PEEK-26)
+### 다음 씬으로 넘어가는 화면 전환 (PEEK-29)
 
 링 미로를 다 풀고 다음 씬으로 넘어갈 때, 화면이 끊김 없이 어두워졌다가 같은 빠르기로 밝아진다.
 
@@ -45,6 +45,6 @@
 
 ## 결과
 
-- PEEK-26 충족 코드: 번쩍임은 `PeekSceneFlow.PaintFade`(넘어가기 시작했는지로 어둠 값 고르기), 밝아지는 빠르기는 `GameFlow.Start`의 `_arrivalFading`과 `GameFlow.FadeSpeed`.
+- PEEK-29 충족 코드: 번쩍임은 `PeekSceneFlow.PaintFade`(넘어가기 시작했는지로 어둠 값 고르기), 밝아지는 빠르기는 `GameFlow.Start`의 `_arrivalFading`과 `GameFlow.FadeSpeed`.
 - 확인한 것: dotnet build 오류 0. 사용자가 Unity Play로 확인 방법을 따라 해 확인했다(2026-12-12, "다 확인했어").
 - 확인하지 못한 것: 없음.

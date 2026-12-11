@@ -1,6 +1,6 @@
 # [완료] 실패 씬으로 튕겨 나가듯 넘어가기
 
-대상: PEEK-27 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
+대상: PEEK-30 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -10,7 +10,7 @@
 
 지금은 실패 엔딩 줄을 다 넘기면 화면이 검게 어두워지고, 씬을 불러오는 동안 잠깐 멈춘 뒤, FacilityFail이 어둠에서 다시 밝아진다. 검은 화면이 두 번 끼고 멈춤이 있어 끊겨 보인다.
 
-### 상담 중에 튕겨 나감 (PEEK-27)
+### 상담 중에 튕겨 나감 (PEEK-30)
 
 EyeMazeTest(FacilityCall 다음의 눈 미로 씬)에서 나디아와 대화하다 실패 엔딩 줄을 다 넘기면, 검은 화면 없이 나디아에게 밀려나듯 FacilityFail로 이어진다.
 
@@ -53,6 +53,6 @@ EyeMazeTest(FacilityCall 다음의 눈 미로 씬)에서 나디아와 대화하�
 
 ## 결과
 
-- PEEK-27: `SceneTransition.Preload`, `SceneTransition.ActivatePreload`, `SceneTransition.ArrivedKnockedBack`, 새 `TalkKnockback`(밀려남, 흔들림, 번쩍임)과 `ClientTalk.ProceedAfterFail`, `ClientTalk.LateUpdate`, 새 `ArrivalKnockback`(첫 화면 반동과 번쩍임 걷힘)과 `GameFlow.Start`, `GameFlow.LateUpdate`, `GameFlowUI`의 화면 전환 그림 칠하기. EyeMazeTest의 `ClientTalk`에 카메라와 밀려남 값을 넣었다.
+- PEEK-30: `SceneTransition.Preload`, `SceneTransition.ActivatePreload`, `SceneTransition.ArrivedKnockedBack`, 새 `TalkKnockback`(밀려남, 흔들림, 번쩍임)과 `ClientTalk.ProceedAfterFail`, `ClientTalk.LateUpdate`, 새 `ArrivalKnockback`(첫 화면 반동과 번쩍임 걷힘)과 `GameFlow.Start`, `GameFlow.LateUpdate`, `GameFlowUI`의 화면 전환 그림 칠하기. EyeMazeTest의 `ClientTalk`에 카메라와 밀려남 값을 넣었다.
 - 확인한 것: 사용자가 Play에서 EyeMazeTest의 실패 엔딩 뒤 FacilityFail로 넘어가는 것을 확인했다("확인했어"). Unity 로그에 컴파일 오류가 없었다.
 - 확인하지 못한 것: 밀려난 끝의 얼굴 높이(카메라를 0.43 내림)는 그림의 눈 위치를 어림해 계산한 값이라 정확히 재지 않았다. 다시 하기로 EyeMazeTest에 돌아왔을 때의 전환은 이 작업에서 바꾸지 않았다.

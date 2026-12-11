@@ -217,6 +217,7 @@ namespace EyeMaze
             _t = 0f;
             _openFrame = Time.frameCount;
             _phase = Phase.ZoomIn;
+            PlayMetrics.PuzzleBegin(nameof(RingPuzzle));
         }
 
         /// <summary>
@@ -326,6 +327,7 @@ namespace EyeMaze
             if (down) _selected = Mathf.Min(LayerCount - 1, _selected + 1);
             if (!left && !right) return;
             _rings.Turn(_selected, left ? 1 : -1);
+            PlayMetrics.PuzzleMove(nameof(RingPuzzle));
             if (_rings.FindAlignment(_steps, out int shift)) BeginSolved(shift);
         }
 
@@ -407,6 +409,7 @@ namespace EyeMaze
         private void BeginSolved(int shift)
         {
             _rings.ShiftAll(shift);
+            PlayMetrics.PuzzleEnd(nameof(RingPuzzle), true);
             IsSolved = true;
             _t = 0f;
             _phase = Phase.Solved;
@@ -419,6 +422,7 @@ namespace EyeMaze
         /// </summary>
         private void BeginClose(bool solved)
         {
+            PlayMetrics.PuzzleEnd(nameof(RingPuzzle), solved);
             _solvedResult = solved;
             _t = 0f;
             _phase = Phase.ZoomOut;

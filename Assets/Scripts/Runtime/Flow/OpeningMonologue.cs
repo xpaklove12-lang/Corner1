@@ -21,6 +21,8 @@ namespace EyeMaze
     {
         // 넘김 표시가 한 주기 중 보이는 비율
         private const float NEXT_MARK_ON_RATIO = 0.625f;
+        // 줄 건너뛰기가 블록 고리에 빠지지 않게 하는 최대 진행 횟수
+        private const int MAX_SKIP_STEPS = 500;
 
         private static OpeningMonologue _current;
 
@@ -92,6 +94,33 @@ namespace EyeMaze
             GameSound.StartLoop(SoundLoop.RoomEngine);
             GameSound.StartLoop(SoundLoop.RoomAir);
             _current.Hide();
+        }
+
+        /// <summary>
+        /// 재생 중인 시작 독백을 text가 들어간 줄까지 바로 넘기고 그 줄을 띄운다. 도중에 선택지가 열리면 첫 항목을 고른다.
+        /// text를 사용하며, 독백 진행 위치와 선택 결과를 바꾼다. 그 줄을 찾았으면 true, 독백이 없거나 끝까지 못 찾았으면 false를 반환한다.
+        /// </summary>
+        public static bool SkipToLine(string text)
+        {
+            if (_current == null || !_current._playing || _current._finishing || !_current.UseBlockFlow) return false;
+            OpeningChoices choices = _current._choices;
+            for (int guard = 0; guard < MAX_SKIP_STEPS; guard++)
+            {
+                if (choices.IsOpen)
+                {
+                    choices.Choose(0);
+                    continue;
+                }
+                if (choices.HasCurrentLine && choices.Resolve(choices.CurrentLine).Contains(text))
+                {
+                    _current._gap = 0f;
+                    _current.ShowLine();
+                    return true;
+                }
+                if (choices.OpenCurrent(_current._text)) continue;
+                if (!choices.AdvanceLine()) return false;
+            }
+            return false;
         }
 
         void OnValidate() => EyeHooks.Repaint();
@@ -216,6 +245,7 @@ namespace EyeMaze
         private void FinishMonologue()
         {
             _finishing = true;
+            PlayMetrics.PrologueEnd();
             Typewriter.SetText(_text, "");
             if (_nextMark != null) _nextMark.enabled = false;
             // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
@@ -246,6 +276,7 @@ namespace EyeMaze
         {
             _playing = true;
             _finishing = false;
+            PlayMetrics.PrologueBegin();
             _index = 0;
             _choices.Reset();
             SetGroup(1f, true);
