@@ -53,6 +53,8 @@ namespace EyeMaze
         private readonly List<string> _shownTexts = new List<string>();
         private string[] _lines = new string[0];
         private int _line;
+        // 실패 엔딩에서 내담자의 첫 말(큰따옴표로 시작하는 줄)의 번호. 없으면 -1이다
+        private int _speechLine = -1;
         // 실패 씬에서 이 씬을 다시 할 때 되돌릴, 이 대화를 시작할 때의 플래그와 상담 기록, 이어 할 조합 차례
         private HashSet<string> _entryFlags;
         private HologramRecords.State _entryRecords;
@@ -63,6 +65,9 @@ namespace EyeMaze
 
         /// <summary>대화가 진행 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
+
+        /// <summary>실패 엔딩에서 내담자가 말을 꺼냈는지. 그 뒤의 줄과 실패 씬으로 넘어가는 동안에도 그대로 true다</summary>
+        public bool HasSpokenInEnding => _phase == Phase.Leaving || (_phase == Phase.Ending && _speechLine >= 0 && _line >= _speechLine);
 
         void Awake()
         {
@@ -209,7 +214,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 엔딩의 상황 글과 대사를 한 줄씩 보이기 시작한다. 대화 CSV에 그 엔딩이 없으면 바로 실패 씬으로 간다.
-        /// endingId와 대화 CSV의 엔딩들을 사용하며, _lines, _line, _phase, 대화 화면을 바꾼다.
+        /// endingId와 대화 CSV의 엔딩들을 사용하며, _lines, _speechLine, _line, _phase, 대화 화면을 바꾼다.
         /// </summary>
         private void BeginEnding(string endingId)
         {
@@ -221,6 +226,7 @@ namespace EyeMaze
                 lines.AddRange(ending.Lines);
             }
             _lines = lines.ToArray();
+            _speechLine = lines.FindIndex(line => line.StartsWith("\"") || line.StartsWith("“"));
             _line = -1;
             _phase = Phase.Ending;
             NextLine();

@@ -53,7 +53,13 @@ namespace EyeMaze
         /// </summary>
         public void Tick(float dt, SceneTransition transition, Image overlay)
         {
-            if (_t < 0f || _activated) return;
+            if (_t < 0f) return;
+            // 씬 흐름이 화면 전환 그림을 매 프레임 다시 칠하므로, 씬이 실제로 바뀔 때까지 번쩍임을 계속 덮는다.
+            if (_activated)
+            {
+                overlay.color = _coverColor;
+                return;
+            }
             _t += dt;
             float p = Mathf.Clamp01(_t / _seconds);
             // 처음에 크게 밀리고 끝에서 느려지게 한다.
