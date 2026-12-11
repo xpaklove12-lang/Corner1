@@ -36,6 +36,8 @@ namespace EyeMaze
         [SerializeField] private ClientTalk _talk;
         [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
         [SerializeField] private PeekSceneFlow _sceneFlow;
+        [Tooltip("키를 누르면 다음에 날아갈 길을 빛으로 보여 주는 힌트. 다시 시작하거나 스테이지가 바뀌면 끈다. 비워 두면 힌트 없이 동작한다")]
+        [SerializeField] private RingMazeHint _hint;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -170,6 +172,13 @@ namespace EyeMaze
         // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
         private float _restT;
 
+        /// <summary>영혼이 붙어 있는 노드 번호</summary>
+        public int CurrentNode => _node;
+        /// <summary>영혼이 노드에 붙어 있어 층을 돌리고 날릴 수 있는 상태인지</summary>
+        public bool IsOnNode => _state == State.OnNode;
+        /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
+        public bool IsFlying => _state == State.Flying || _state == State.Returning;
+
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
         // 스테이지가 바뀔 때 영혼이 나타난 정도 (0~1). 봉인된 동공이 없으면 미로와 함께 나타난다.
@@ -246,7 +255,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
-        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다.
+        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다. 빛의 길 힌트가 있으면 끈다.
         /// </summary>
         private void Restart()
         {
@@ -258,6 +267,7 @@ namespace EyeMaze
             _maze.SelectedRing = _selectedRing;
             _trail.widthMultiplier = _trailWidth * _maze.SizeScale;
             _trail.Clear();
+            if (_hint != null) _hint.Hide();
         }
 
         /// <summary>
