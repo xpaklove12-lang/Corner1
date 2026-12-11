@@ -218,7 +218,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 층을 고른다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
+        /// 층을 고르고, 고른 층이 바뀌었을 때만 층 고르는 소리를 낸다. 층 범위를 넘으면 끝 층에 머문다. 0이 가장 바깥(위층)이고 큰 번호일수록 안쪽(아래층)이다.
         /// ring을 사용하며, _selectedRing과 미로의 고른 층을 바꾼다.
         /// </summary>
         private void SelectRing(int ring)
@@ -241,7 +241,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다.
+        /// 붙어 있는 노드에서 지금 회전으로 날아간다. 벽에 막히는 비행이면 마지막 칸에서 벽까지 반 칸 더 가게 한다. 떠난 노드가 한 번 떠나면 사라지는 노드면 사라지게 한다. 발사 소리를 내고, 노드가 사라지면 사라짐 소리 신호도 보낸다(그 신호에 연결된 소리가 있을 때만 난다).
         /// _node, 미로 회전, 사라진 노드를 사용하며, _flight, _path, _progress, _flyDirection, _wallReach, _state, 미로의 사라진 노드를 바꾼다.
         /// </summary>
         private void Launch()
@@ -278,6 +278,7 @@ namespace EyeMaze
         /// <summary>
         /// 날아가는 중이면 경로를 따라 나아가고, 끝에 닿으면 결과에 따라 상태를 바꾼다.
         /// 동공에 닿은 뒤에는 _nextStageDelay 동안 맥박치고, _pullSeconds 동안 빨려 든 뒤 스테이지가 바뀌는 장면을 진행한다. 장면이 끝나면 노드에 붙은 상태가 된다.
+        /// 노드에 붙으면 붙는 소리를, 벽에 막혀 돌아오면 막히는 소리를, 동공에 닿은 첫 프레임에는 금이 가는 소리를 내고 동공을 경련하듯 떨게 한다.
         /// dt와 _flight를 사용하며, _progress, _path, _node, _state, _arrivedTime과 미로 스테이지, 스테이지 바뀜 장면을 바꾼다.
         /// </summary>
         private void Advance(float dt)
@@ -313,10 +314,14 @@ namespace EyeMaze
             else if (_state == State.Arrived)
             {
                 // 도착 연출을 잠시 보여 준 뒤 동공으로 빨려 든다.
-                // 비행으로 닿든 바로 도착 상태가 되든, 도착 연출의 첫 프레임에 금 소리를 낸다.
+                // 비행으로 닿든 바로 도착 상태가 되든, 도착 연출의 첫 프레임에 금 소리를 내고 동공을 경련하듯 떨게 한다.
                 // 시간이 멈춰 dt가 0인 프레임에는 도착 연출을 진행하지 않아, 금 소리가 되풀이되지도 빠지지도 않는다.
                 if (dt <= 0f) return;
-                if (_arrivedTime <= 0f) GameSound.Play(SoundCue.PupilCrack);
+                if (_arrivedTime <= 0f)
+                {
+                    GameSound.Play(SoundCue.PupilCrack);
+                    if (_seal != null) _seal.Twitch();
+                }
                 _arrivedTime += dt;
                 SetCrack(_arrivedTime);
                 if (_arrivedTime < _nextStageDelay) return;
@@ -575,7 +580,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
-        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도를 사용하며, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
+        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도를 사용하며, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지우고 워프 소리를 낸다. 비행 미리보기도 다시 그린다.
         /// </summary>
         private void PlaceOrb()
         {
