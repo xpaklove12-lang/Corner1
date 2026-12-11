@@ -138,10 +138,6 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _glyphStartScale = 1.4f;
         [Tooltip("새로 새겨진 글자가 제 크기로 내려앉는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _glyphSettleSeconds = 0.15f;
-        [Tooltip("결론 문장을 다 새긴 순간 문장 전체가 한 번 커지는 크기 배율")]
-        [SerializeField, Min(1f)] private float _sealPunch = 1.05f;
-        [Tooltip("다 새긴 순간 커진 문장이 제 크기로 내려앉는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _sealSeconds = 0.25f;
         [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _releaseSeconds = 0.5f;
 
@@ -171,8 +167,7 @@ namespace EyeMaze
         private string _conclusionText = "";
         // 결론 문장 글자마다 새겨진 때(_clock 기준). 스페이스로 건너뛴 글자는 이미 내려앉은 것으로 둔다.
         private readonly List<float> _glyphTimes = new List<float>();
-        // 결론 문장을 다 새긴 때(_clock 기준, 음수면 아직), 지난 프레임에 글자 꼭짓점을 바꿨는지
-        private float _sealClock = -1f;
+        // 지난 프레임에 글자 꼭짓점을 바꿨는지
         private bool _glyphsMoving;
         // 조각마다의 궤적 선과 꼬리 선, 충격파 선
         private readonly List<LineRenderer> _paths = new List<LineRenderer>();
@@ -515,7 +510,6 @@ namespace EyeMaze
                     _conclusionText = Strings.Scene(ConclusionOf(_step));
                     _stamped = 0;
                     _glyphTimes.Clear();
-                    _sealClock = -1f;
                     _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
                     break;
@@ -541,7 +535,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 결론 문장을 한 글자씩 새긴다. 새기는 중 스페이스를 누르면 다 새기고, 다 새긴 뒤 스페이스를 누르면 끝난 상태로 둔다.
-        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _clock, _secondsPerChar, 결론 문장을 사용하며, _stamped, 글자마다 새겨진 때, 다 새긴 때, _phase를 바꾼다.
+        /// 이번 프레임에 스페이스를 눌렀는지 space, _t, _clock, _secondsPerChar, 결론 문장을 사용하며, _stamped, 글자마다 새겨진 때, _phase를 바꾼다.
         /// </summary>
         private void AdvanceStamp(bool space)
         {
@@ -550,9 +544,8 @@ namespace EyeMaze
             {
                 int shown = _secondsPerChar > 0f ? Mathf.FloorToInt(_t / _secondsPerChar) : length;
                 _stamped = space ? length : Mathf.Min(length, shown);
-                // 스페이스로 건너뛴 글자는 하나씩 찍지 않고, 다 새긴 순간 문장 전체로 찍는다.
+                // 스페이스로 건너뛴 글자는 하나씩 찍지 않고 바로 다 보인다.
                 while (_glyphTimes.Count < _stamped) _glyphTimes.Add(space ? float.NegativeInfinity : _clock);
-                if (_stamped >= length) _sealClock = _clock;
                 return;
             }
             // 다 새긴 문장은 스페이스로 넘긴다.
@@ -804,8 +797,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 다 새긴 순간 문장 전체가 한 번 커졌다가 내려앉는다.
-        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 다 새긴 때, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 크기, 보이는지, 글자 꼭짓점을 바꾼다.
+        /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 한다.
+        /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _stamped, 결론 문장, 결론 문장 설정을 사용하며, 결론 문장 글의 글, 자리, 보이는지, 글자 꼭짓점을 바꾼다.
         /// </summary>
         private void PlaceConclusion(Vector2 pupil, float unit)
         {
@@ -822,9 +815,6 @@ namespace EyeMaze
             _conclusionLabel.color = conclusion;
             RectTransform rect = _conclusionLabel.rectTransform;
             rect.anchoredPosition = pupil + Vector2.down * (_conclusionOffset * unit);
-            // 다 새긴 순간 문장 전체가 한 번 커졌다가 빠르게 내려앉는다.
-            float seal = _sealClock >= 0f ? Mathf.Clamp01((_clock - _sealClock) / _sealSeconds) : 1f;
-            rect.localScale = Vector3.one * Mathf.Lerp(_sealPunch, 1f, 1f - (1f - seal) * (1f - seal));
             StampGlyphs();
         }
 
