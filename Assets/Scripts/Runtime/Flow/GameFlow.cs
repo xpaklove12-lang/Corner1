@@ -541,18 +541,7 @@ namespace EyeMaze
         {
             _state = State.GameOver;
             if (_director != null) _director.SetInputEnabled(false);
-            _gameOver.Open(RetryCounsel, ProceedAfterGameOver);
-        }
-
-        /// <summary>
-        /// 게임오버 창에서 그대로 진행을 고르면 실패한 씬의 기억을 지우고 기록 뒤처럼 다음으로 넘어간다.
-        /// 입력값은 없으며, 실패한 씬의 기억과 흐름 상태를 바꾼다.
-        /// </summary>
-        private void ProceedAfterGameOver()
-        {
-            CounselRetry.Forget();
-            _state = State.Field;
-            ContinueAfterRecord();
+            _gameOver.Open(RetryCounsel);
         }
 
         /// <summary>

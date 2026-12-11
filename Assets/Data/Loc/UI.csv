@@ -44,7 +44,6 @@ label.log_hint,,,L / Esc  닫기   ·   W S / ↑ ↓  스크롤,,,대화 기록
 label.situation_close,,,Space ▶ 닫기,,,가운데 상황 창 아래 닫기 안내,,,
 label.gameover_title,,,상담 실패,,,실패 엔딩 뒤 게임오버 창 제목 (임시 문구),,,
 label.gameover_retry,,,다시 하기,,,게임오버 창 버튼. 이 상담을 처음부터 다시 한다 (임시 문구),,,
-label.gameover_proceed,,,그대로 진행,,,게임오버 창 버튼. 실패를 기록하고 실패 씬으로 넘어간다 (임시 문구),,,
 msg.key_no_lock,,,여기서는 쓸 곳이 없다.,,,잠긴 문 옆이 아닌 곳에서 구슬을 사용했을 때,,,
 label.combine_pick,,,조합할 단서를 고르세요   (Esc 취소),,,조합 화면에서 두 번째 단서를 고르라는 안내,,,
 msg.combine_no_match,,,이 두 단서는 이어지지 않는 것 같다.,,,조합 장면이 없는 두 단서를 골랐을 때,,,
