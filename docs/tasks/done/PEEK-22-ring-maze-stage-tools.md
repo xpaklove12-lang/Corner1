@@ -1,4 +1,4 @@
-# [제안] 링 미로 스테이지 만들기와 씬 연결
+# [완료] 링 미로 스테이지 만들기와 씬 연결
 
 대상: PEEK-22 · 영역: [눈 들여다보기 실험](../specs/eye-peek.md)
 
@@ -44,12 +44,30 @@
 
 ## 어떻게 만드나
 
-승인 뒤 쓴다.
+PEEK-21의 `Assets/Scripts/Editor/RingMazeEditor/`에 역할별 파일을 더한다.
+
+- `RingMazeToolApplier`: 고른 도구(선택, 벽, 안쪽 길, 회전 노드, 고정 노드, 워프홀, 지우기)를 클릭한 칸에 적용한다. 워프홀 첫 구멍 상태를 들고 있다. 실제 쓰기는 `RingMazeEditOps`, 놓기 판단은 `RingMazeEditRules`를 쓴다.
+- `RingMazeStageFactory`: 층 수와 칸 수로 빈 스테이지 에셋을 만든다.
+- `RingMazeSceneLink`: 열린 씬의 링 미로를 찾아 스테이지 목록을 읽고 고치고, 확인 씬을 열고 미리보기를 다시 그리게 한다.
+- 창: 왼쪽에 씬 스테이지 목록과 새 스테이지, 위쪽에 도구 줄을 더한다.
+- 런타임은 `RingMaze`에 에디트 미리보기를 다시 그리라고 알리는 공개 메서드 하나만 더한다.
+- 확인 씬 `Assets/Scenes/Experiments/RingMazeEditor.unity`는 시스템, 카메라, 월드 묶음 아래 공통 프리팹(GameSettings, MainCamera, RingMaze)을 놓아 만든다. 링 미로의 미리보기 옵션은 켜 둔다.
+- 확인 씬에서는 고르는 스테이지를 씬 목록에 자동으로 넣고 시작 스테이지로 맞춘다. 이 연결은 저장하지 않아도 된다. 다른 씬은 목록만 고치고 시작 스테이지는 건드리지 않는다.
 
 ## 할 일
 
-- [ ] 승인 뒤 작성한다.
+- [x] RingMaze 미리보기 다시 그리기 알림 메서드
+- [x] 스테이지 만들기 파일
+- [x] 도구 적용 파일
+- [x] 씬 연결 파일
+- [x] 창에 도구 줄, 씬 목록, 새 스테이지, 확인 씬 열기 연결
+- [x] 확인 씬 만들기
+- [x] 확인 씬에서 미리보기와 편집, Play 확인
 
 ## 결과
 
-완료할 때 쓴다.
+PEEK-22: `Assets/Scripts/Editor/RingMazeEditor/`의 `RingMazeToolApplier`(도구 적용), `RingMazeStageFactory`(새 스테이지), `RingMazeSceneLink`(씬 목록, 확인 씬), `RingMazeEditorWindow`(도구 줄, 왼쪽 목록). 런타임은 `RingMaze.RequestPreviewRefresh` 하나를 더했다. 확인 씬은 `Assets/Scenes/Experiments/RingMazeEditor.unity`.
+
+- 확인한 것: 컴파일 오류 없음. 확인 씬에서 미리보기가 실제 그림으로 보이고, 빈 스테이지를 새로 만들어 씬 목록에 넣어도 오류가 없음. 도구별 적용(벽, 안쪽 길, 노드, 겹침 거절, 고정과 회전 섞임 거절, 워프홀 두 번 클릭, 지우기)이 의도대로 동작함. 확인 씬 Play에서 링 미로가 오류 없이 시작됨. 플레이 시작 뒤 창이 오류를 내던 문제를 고침.
+- 확인하지 못한 것: 마우스 클릭으로 도구를 쓰는 조작과 목록의 ▲▼✕ 버튼은 직접 눌러 보지 못했다(조작 코드는 스크립트로 확인). 확인 씬에서 Play 중 직접 플레이는 해 보지 않았다.
+- 남은 것: 확인 씬은 Play 중 편집 반영을 지원하지 않는다.

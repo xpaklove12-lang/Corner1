@@ -33,6 +33,15 @@ flowchart TD
 - 고른 칸에 놓을 수 있는 노드(회전, 고정)와 워프홀을 보여 주고, 못 놓는 것은 이유를 적는다. 놓은 노드는 날아갈 방향, 한 번 떠나면 사라짐, 시작 노드를 정한다.
 - 되돌리기, 다시 하기 버튼이 있고, 고칠 때마다 풀 수 있는지와 갇히는 상태를 검사해 보여 준다.
 
+### 링 미로 스테이지 만들기와 씬 연결 (PEEK-22)
+
+링 미로 에디터에서 스테이지를 새로 만들고, 도구 버튼으로 칸에 바로 놓고, 씬의 스테이지 목록과 확인 씬을 쓴다.
+
+- 위쪽 도구 줄에서 선택, 벽, 안쪽 길, 회전 노드, 고정 노드, 워프홀, 지우기 중 하나를 고르고 칸을 누르면 바로 적용된다. 벽은 칸의 왼쪽 절반이 왼쪽 벽, 오른쪽 절반이 오른쪽 벽이다. 워프홀은 두 칸을 차례로 눌러 한 쌍을 놓는다.
+- 왼쪽에서 층 수와 칸 수를 정해 빈 스테이지를 만든다. 만든 뒤에는 층과 칸 수를 바꾸지 않는다.
+- 왼쪽 목록은 열린 씬의 링 미로가 쓰는 스테이지다. 이름을 눌러 고치고, 순서를 옮기고, 빼고, 지금 스테이지를 더한다.
+- "확인 씬 열기"로 `RingMazeEditor` 씬을 연다. 고치는 스테이지가 씬 목록에 들어가 Play 없이 실제 그림으로 보이고 고칠 때마다 바뀌며, Play하면 그 스테이지를 해 볼 수 있다.
+
 ---
 
 ## 자세히
@@ -61,10 +70,12 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | PEEK-21 | `RingMazeEditorWindow`, `RingMazeEditRules.CanPlaceFixed`, `RingMazeEditOps.ToggleWall` |
+| PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
 
+- 확인 씬 `Assets/Scenes/Experiments/RingMazeEditor`는 시스템, 카메라, 월드 묶음에 공통 프리팹(GameSettings, MainCamera, RingMaze)을 놓았고 링 미로 미리보기를 켜 두었다. 창이 이 씬에서 고르는 스테이지를 씬 목록과 시작 스테이지로 바꾸는데, 저장하지 않아도 된다.
 - 다른 PEEK 작업 문서(PEEK-01~13)의 기능은 아직 이 스펙에 옮기지 않았다.
 
 </details>
