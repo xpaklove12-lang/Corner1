@@ -106,7 +106,8 @@ namespace EyeMaze
                             errors.Add($"{row.Line}행 모르는 sound 값 '{soundName}'.");
                         }
                     }
-                    bool startNew = current == null || current.Id != id || current.Choices.Count > 0 || current.Goto.Length > 0 || go.Length > 0;
+                    // 설정(goto)은 같은 블록의 첫 행에만 붙으므로, 뒤따르는 같은 ID의 빈 goto 행은 같은 블록에 이어 붙인다.
+                    bool startNew = current == null || current.Id != id || current.Choices.Count > 0 || go.Length > 0;
                     if (startNew)
                     {
                         current = new WakeBlock { Id = id, Goto = go };
