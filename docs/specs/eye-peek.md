@@ -68,6 +68,14 @@ flowchart TD
 - 빛의 길은 칸을 따라 각지게 꺾이는 넓고 옅은 빛이고, 날아갈 쪽으로 밝은 빛이 흐른다. 꺾이거나 겹치는 곳에서도 진하게 뭉치지 않는다.
 - 다른 층을 돌려 그 길이 더는 가장 빠르지 않으면 새 길로 서서히 바뀐다. 날아가는 동안 옅어지고, 닿은 노드에서 다음 길이 깔린다. H를 다시 누르거나 R, 스테이지 바뀜에 꺼지고, 갇힌 상태에서는 나오지 않는다.
 
+### 다음 씬으로 넘어가는 화면 전환 (PEEK-26)
+
+링 미로를 다 풀고 다음 씬으로 넘어갈 때, 화면이 끊김 없이 어두워졌다가 같은 빠르기로 밝아진다.
+
+- 화면이 다 어두워지는 순간 미로 화면이 다시 비치지 않는다.
+- 앞 씬에서 어두운 화면으로 넘어온 씬은 어두워질 때와 같은 시간에 걸쳐 밝아진다.
+- 시작 독백이 있는 씬은 독백 뒤에, 눈으로 파고들어 미로로 바로 들어오는 씬은 처음부터 원래 빠르기로 밝아진다.
+
 ---
 
 ## 자세히
@@ -86,6 +94,8 @@ flowchart TD
 - `PEEK-25` 빛의 길은 LineRenderer로 그리지 않는다. 넓은 선은 꺾이는 곳에서 접히고 선 끝이 겹쳐 뭉치거나 끊겨 보였다. 미로를 덮는 판 하나에 셰이더가 점마다 길까지의 거리로 빛을 정하고, 구간들 가운데 가장 밝은 값만 쓴다.
 - `PEEK-25` 셰이더가 받는 길의 점은 최대 512개다. 코드의 최대 수와 셰이더의 배열 크기를 함께 바꾼다. 안쪽, 바깥쪽 비행은 곧은 길이라 끝점만 넣어 점 수를 아낀다.
 - `PEEK-25` 빛의 길은 층을 다 돌린 뒤의 화면 자리로 계산한다. 떠날 노드와 도착할 노드는 매 프레임 보이는 자리(`RingMaze.NodePosition`)와 휘는 빛으로 이어야 길이 허공에서 시작하거나 끝나지 않는다.
+- `PEEK-26` 씬을 부르는 프레임에는 씬 전환이 이미 불러오는 중이 아닌 것으로 바뀐다. 어둠 값은 불러오는 중인지가 아니라 넘어가기 시작했는지로 골라야 마지막 프레임이 검게 남는다.
+- `PEEK-26` 어두운 화면에서 넘어온 뒤 천천히 밝아지는 표시는 다 밝아지거나, 다시 어두워지기 시작하거나, 필드와 만남이 아닌 연출로 넘어가거나, 시작 독백이 재생되면 꺼진다. 밝아지는 시간은 그 씬의 씬 전환이 가진 어두워지는 시간을 함께 쓴다.
 - `PEEK-25` 길 찾기는 스테이지마다 처음 켤 때 시작 상태에서 갈 수 있는 모든 상태를 한 번 센다. 상태가 최대 상태 수보다 많으면 빛의 길이 나오지 않는다. 보여 주던 발사가 여전히 가장 빠르면 그대로 두어야 길이 흔들리지 않는다.
 
 ### 구성
@@ -105,6 +115,7 @@ flowchart TD
 | PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
 | PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
 | PEEK-25 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
+| PEEK-26 | `PeekSceneFlow.PaintFade`, `GameFlow.FadeSpeed` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
