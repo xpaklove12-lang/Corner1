@@ -52,6 +52,14 @@ flowchart TD
 - 씬 화면 위쪽에 도구 줄과 놓을 방향 버튼이 떠서 창으로 가지 않고 도구를 바꾼다.
 - 에디터 창이 열려 있고 확인 씬일 때만 작동하며, 되돌리기는 창에서와 같다.
 
+### 방향 버튼이 고른 노드에 바로 적용 (PEEK-24)
+
+노드를 고른 채 방향 화살표 버튼을 누르면 그 노드의 날아갈 방향이 바로 바뀐다.
+
+- 노드를 고르면 방향 버튼 제목이 "고른 노드의 방향"으로 바뀌고, 그 노드의 방향 버튼이 눌린 모양이 된다. 창 격자, 확인 씬 그림, 씬 화면이 모두 바로 바뀐다.
+- 노드가 없는 칸을 고른 상태에서는 다음에 놓을 노드의 방향만 정한다.
+- 확인 씬에서 Play하면 시작 연출 없이 바로 노드에 서서 A, D로 링을 돌리고 스페이스로 날릴 수 있다.
+
 ---
 
 ## 자세히
@@ -82,6 +90,7 @@ flowchart TD
 | PEEK-21 | `RingMazeEditorWindow`, `RingMazeEditRules.CanPlaceFixed`, `RingMazeEditOps.ToggleWall` |
 | PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
 | PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
+| PEEK-24 | `RingMazeEditorWindow.ChooseDirection` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모

@@ -468,7 +468,8 @@ namespace EyeMaze.EditorTools
         /// </summary>
         private void DrawDirectionPicker()
         {
-            EditorGUILayout.LabelField("놓을 방향", EditorStyles.boldLabel);
+            bool onNode = SelectedNodeIndex() >= 0;
+            EditorGUILayout.LabelField(onNode ? "고른 노드의 방향" : "놓을 방향", EditorStyles.boldLabel);
             using (new EditorGUILayout.HorizontalScope())
             {
                 DrawDirectionButtons(30f, 54f);
@@ -476,15 +477,44 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 놓을 방향 버튼 네 개를 한 줄로 그린다. 고른 방향이 새 노드의 처음 방향이 된다.
-        /// 버튼 높이 height와 너비 width를 사용하며, _applier의 놓을 방향을 바꾼다.
+        /// 방향 버튼이 눌렸을 때 방향을 적용한다. 노드를 고른 상태면 그 노드의 방향을 바꾸고 확인 씬 그림을 다시 맞추며, 아니면 새 노드의 처음 방향을 정한다.
+        /// direction을 사용하며, 고른 노드의 방향이나 _applier의 놓을 방향을 바꾼다.
+        /// </summary>
+        private void ChooseDirection(RingFlyDirection direction)
+        {
+            int node = SelectedNodeIndex();
+            if (node < 0)
+            {
+                _applier.PlaceDirection = direction;
+                return;
+            }
+            RingMazeEditOps.SetDirection(_so, node, direction);
+            RefreshReport(_stage.Layout, false);
+            Repaint();
+        }
+
+        /// <summary>
+        /// 고른 칸에 있는 노드의 번호를 찾는다.
+        /// _stage, _selRing, _selScreen을 사용하며, 노드 번호를 반환한다. 고른 칸이 없거나 노드가 없으면 -1이다.
+        /// </summary>
+        private int SelectedNodeIndex()
+        {
+            if (_stage == null || _selRing < 0) return -1;
+            return RingMazeEditRules.FindNode(_stage.Layout, _selRing, _selScreen);
+        }
+
+        /// <summary>
+        /// 놓을 방향 버튼 네 개를 한 줄로 그린다. 노드를 고른 상태면 그 노드의 방향을 바꾸고, 아니면 새 노드의 처음 방향을 정한다.
+        /// 버튼 높이 height와 너비 width를 사용하며, 고른 노드의 방향이나 _applier의 놓을 방향을 바꾼다.
         /// </summary>
         private void DrawDirectionButtons(float height, float width)
         {
+            int node = SelectedNodeIndex();
+            RingFlyDirection shown = node >= 0 ? _stage.Layout.Node(node).Direction : _applier.PlaceDirection;
             foreach (RingFlyDirection d in RingMazeToolApplier.DIRECTION_ORDER)
             {
-                bool on = _applier.PlaceDirection == d;
-                if (GUILayout.Toggle(on, GUIContent.none, GUI.skin.button, GUILayout.Width(width), GUILayout.Height(height)) && !on) _applier.PlaceDirection = d;
+                bool on = shown == d;
+                if (GUILayout.Toggle(on, GUIContent.none, GUI.skin.button, GUILayout.Width(width), GUILayout.Height(height)) && !on) ChooseDirection(d);
                 Rect r = GUILayoutUtility.GetLastRect();
                 if (Event.current.type != EventType.Repaint) continue;
                 Handles.color = Color.white;
