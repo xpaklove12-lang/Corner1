@@ -299,6 +299,13 @@ namespace EyeMaze
                 color.a *= a;
                 entry.Sprite.color = color;
             }
+            // 고른 층 띠는 고른 층과 같은 단계에 진해진다. 막대처럼 굵기를 바꾸면 띠가 찌그러지므로 진하기만 바꾼다.
+            if (_selectedRing >= 0 && _ringRoots.Length - _selectedRing == step)
+            {
+                Color band = _selectedBandColor;
+                band.a *= a;
+                _selectedBand.color = band;
+            }
             // 노드와 워프홀 그림은 놓인 층과 같은 단계에 진해진다.
             for (int i = 0; i < _nodeViews.Length; i++)
             {
@@ -322,6 +329,7 @@ namespace EyeMaze
                 entry.Sprite.color = entry.Color;
             }
             _appearPieces.Clear();
+            if (_selectedBand != null) _selectedBand.color = _selectedBandColor;
             foreach (RingNodeView view in _nodeViews) view.SetLook(1f, 1f);
             foreach (RingWarpView view in _warpViews) view.SetLook(1f);
         }
