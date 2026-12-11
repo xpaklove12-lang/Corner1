@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 유니티 로그를 받아 등록된 출력처에 나눠 주는 정적 관리자.
-    /// 씬 오브젝트 없이 첫 씬이 열리기 전에 시작하며, 기본 출력처는 파일이다.
+    /// 씬 오브젝트 없이 첫 씬이 열리기 전에 시작하며, 기본 출력처는 오류를 기록 파일로 넘기는 출력처다.
     /// </summary>
     public static class LogManager
     {
@@ -16,7 +16,7 @@ namespace EyeMaze
         private static bool _started;
 
         /// <summary>
-        /// 기본 파일 출력처를 붙이고 로그 수신을 시작한다.
+        /// 기본 출력처를 붙이고 로그 수신을 시작한다.
         /// 입력값은 없으며, _sinks와 로그 이벤트 구독을 설정한다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -28,7 +28,7 @@ namespace EyeMaze
             Application.logMessageReceivedThreaded += OnLogReceived;
             Application.quitting += Shutdown;
 
-            AddSink(new FileLogSink());
+            AddSink(new IssueLogSink());
         }
 
         /// <summary>

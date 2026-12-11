@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Text;
 
 using UnityEngine;
@@ -34,6 +33,7 @@ namespace EyeMaze
         private static string _sessionId;
         private static StreamWriter _jsonWriter;
         private static bool _quitting;
+        private static readonly object _jsonLock = new object();
         private static bool _sessionStarted;
         private static float _choiceShownAt = -1f;
 
@@ -221,7 +221,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 한 건을 사람이 읽는 로그 한 줄과 분석용 JSON 한 줄로 함께 남긴다.
+        /// 기록 한 건을 콘솔 로그 한 줄과 분석용 JSON 한 줄로 함께 남긴다.
         /// text(로그 문장), category(큰 분류), eventName(세부 종류), fields(이름과 값 묶음)를 사용하며, Metrics 파일에 한 줄을 더한다.
         /// </summary>
         private static void Emit(string text, string category, string eventName, params (string key, object value)[] fields)
@@ -229,38 +229,66 @@ namespace EyeMaze
             // 종료 중에는 시간이 되돌아가 값이 어긋나므로 새로 남기지 않는다.
             if (_quitting) return;
             Debug.Log(TAG + text);
-            try
+            WriteJson(category, eventName, fields);
+        }
+
+        /// <summary>
+        /// 오류, 예외, 단언 실패 한 건을 분석용 파일에 남긴다. 글 길이는 2000자까지 자른다.
+        /// type(로그 종류), condition(메시지), stackTrace(발생 위치)를 사용하며, 일반 로그와 경고는 남기지 않는다.
+        /// </summary>
+        public static void LogIssue(LogType type, string condition, string stackTrace)
+        {
+            if (type == LogType.Log || type == LogType.Warning) return;
+            if (_quitting) return;
+            WriteJson("log", type.ToString().ToLowerInvariant(), ("message", Trim(condition)), ("stack", Trim(stackTrace)));
+        }
+
+        /// <summary>
+        /// 글이 너무 길면 앞부분만 남긴다.
+        /// text를 사용하며, 2000자 이하의 글을 반환한다.
+        /// </summary>
+        private static string Trim(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return "";
+            return text.Length > 2000 ? text.Substring(0, 2000) : text;
+        }
+
+        /// <summary>
+        /// 분석용 파일에 JSON 한 줄을 쓴다. 다른 스레드에서 불려도 줄이 섞이지 않게 잠근다.
+        /// category(큰 분류), eventName(세부 종류), fields(이름과 값 묶음)를 사용하며, 파일을 쓰지 못해도 게임은 계속 진행한다.
+        /// </summary>
+        private static void WriteJson(string category, string eventName, params (string key, object value)[] fields)
+        {
+            lock (_jsonLock)
             {
-                if (_jsonWriter == null) OpenJsonFile();
-                var sb = new StringBuilder(160);
-                sb.Append("{\"t\":\"").Append(DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz", CultureInfo.InvariantCulture)).Append('"');
-                sb.Append(",\"session\":\"").Append(_sessionId).Append('"');
-                sb.Append(",\"version\":").Append(Quote(Application.version));
-                sb.Append(",\"category\":").Append(Quote(category));
-                sb.Append(",\"event\":").Append(Quote(eventName));
-                foreach ((string key, object value) in fields) sb.Append(',').Append(Quote(key)).Append(':').Append(ToJson(value));
-                sb.Append('}');
-                _jsonWriter.WriteLine(sb.ToString());
-            }
-            catch (Exception)
-            {
-                // 분석용 파일을 쓰지 못해도 게임은 계속 진행한다.
+                try
+                {
+                    if (_jsonWriter == null) OpenJsonFile();
+                    var sb = new StringBuilder(160);
+                    sb.Append("{\"t\":\"").Append(DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffzzz", CultureInfo.InvariantCulture)).Append('"');
+                    sb.Append(",\"session\":\"").Append(_sessionId).Append('"');
+                    sb.Append(",\"version\":").Append(Quote(Application.version));
+                    sb.Append(",\"category\":").Append(Quote(category));
+                    sb.Append(",\"event\":").Append(Quote(eventName));
+                    foreach ((string key, object value) in fields) sb.Append(',').Append(Quote(key)).Append(':').Append(ToJson(value));
+                    sb.Append('}');
+                    _jsonWriter.WriteLine(sb.ToString());
+                }
+                catch (Exception)
+                {
+                    // 분석용 파일을 쓰지 못해도 게임은 계속 진행한다.
+                }
             }
         }
 
         /// <summary>
-        /// 분석용 JSON Lines 파일을 열고 오래된 파일은 최근 개수만 남기고 지운다.
-        /// 로그와 같은 폴더에 시작 시각 이름으로 만들며, _jsonWriter를 설정한다.
+        /// 분석용 JSON Lines 파일을 연다. 임시로 바탕화면의 Logs 폴더에 시작 시각 이름으로 만들고, 지우지 않고 계속 쌓는다.
+        /// _jsonWriter를 설정하며, 저장 위치를 바꿀 때는 이 메서드만 고친다.
         /// </summary>
         private static void OpenJsonFile()
         {
-            string folder = FileLogSink.GetFolderPath();
+            string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "Logs");
             Directory.CreateDirectory(folder);
-            foreach (FileInfo old in new DirectoryInfo(folder).GetFiles("Metrics_*.jsonl").OrderByDescending(f => f.Name).Skip(19))
-            {
-                try { old.Delete(); }
-                catch (Exception) { }
-            }
             string path = Path.Combine(folder, "Metrics_" + DateTime.Now.ToString("yyyy-MM-dd_HH-mm-ss") + ".jsonl");
             _jsonWriter = new StreamWriter(new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
         }

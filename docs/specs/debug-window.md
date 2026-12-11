@@ -80,13 +80,13 @@ flowchart TD
 - 퍼즐: `EyeMazeTest` 링 미로의 첫째, 둘째, 대화가 있는 첫 세트의 마지막, 마지막 스테이지에서 시작한다.
 - 창 크기는 그대로 두고, 한 쪽에 들어갈 항목 수를 창 높이로 정한다. 넘치는 항목은 "◀ 이전", "다음 ▶" 버튼으로 쪽을 넘겨 본다.
 
-### 실행 로그 파일 (DBG-08)
+### 실행 기록 파일 (DBG-08)
 
-게임을 실행할 때마다 시작 시각 이름의 로그 파일을 만들어 콘솔 로그를 쌓는다.
+게임을 실행할 때마다 시작 시각 이름의 기록 파일을 하나 만들고, 그 실행 동안의 기록을 한 줄씩 쌓는다.
 
-- 일반 로그, 경고, 오류, 예외가 시간과 종류와 함께 한 줄씩 남고, 오류와 예외는 발생 위치도 남는다.
-- 지금은 임시로 바탕화면의 로그 폴더에 저장하고, 오래된 파일은 최근 20개만 남긴다.
-- 로그를 받는 곳을 나눠 둬서 나중에 다른 곳으로 보내는 출력처를 끼워 넣을 수 있다. 지금은 파일 출력처만 있다.
+- 오류, 예외, 단언 실패는 메시지와 발생 위치와 함께 남는다. 일반 로그와 경고는 남기지 않는다.
+- 지금은 임시로 바탕화면의 로그 폴더에 저장하고, 오래된 파일도 지우지 않고 모두 남긴다.
+- 로그를 받는 곳을 나눠 둬서 나중에 다른 곳으로 보내는 출력처를 끼워 넣을 수 있다.
 - 에디터, 개발 빌드, 릴리즈 빌드 모두 동작한다.
 
 ### 장면 전환 기록 (DBG-09)
@@ -112,13 +112,13 @@ flowchart TD
 - 선택지는 다 나타난 뒤 고를 때까지의 시간과 고른 번호를 남긴다.
 - 대사와 선택지 문구는 남기지 않는다.
 
-### 분석용 기록 파일 (DBG-12)
+### 분석용 기록 형식 (DBG-12)
 
-위 기록을 한 줄에 JSON 하나씩 담은 분석용 파일로도 남긴다.
+기록은 사람이 읽는 로그 없이, 한 줄에 JSON 하나씩 담은 분석용 파일 하나로만 남긴다.
 
 - 줄마다 시각, 실행 ID, 빌드 버전, 큰 분류와 세부 종류가 들어 있어 여러 사람의 파일을 합쳐 볼 수 있다.
-- 분류는 실행(시작, 끝), 장면(시작, 전환, 끝), 진행(프롤로그), 퍼즐(진입, 클리어, 중도 포기), 대사(줄, 선택지)이다.
-- 로그 파일과 같은 폴더에 실행마다 하나씩 만들고 최근 20개만 남긴다.
+- 분류는 실행(시작, 끝), 장면(시작, 전환, 끝), 진행(프롤로그), 퍼즐(진입, 클리어, 중도 포기), 대사(줄, 선택지), 로그(오류, 예외, 단언 실패)이다.
+- 파일은 실행마다 하나씩 만들고 지우지 않는다.
 
 ---
 
@@ -151,10 +151,10 @@ flowchart TD
 | DBG-05 | `DebugDialogueTab.Draw`, `DialogueRunner.JumpToNode` |
 | DBG-06 | `FixCheckWindow`, `RingMazePlayer.JumpToStage` |
 | DBG-07 | `FixCheckWindow.BuildFixes`, `OpeningMonologue.SkipToLine`, `DialogueRunner.JumpToNode` |
-| DBG-08 | `LogManager.Bootstrap`, `FileLogSink.Open` |
+| DBG-08 | `LogManager.Bootstrap`, `PlayMetrics.OpenJsonFile` |
 | DBG-09 | `PlayMetrics.OnSceneLoaded`, `OpeningMonologue.Begin` |
 | DBG-10 | `PlayMetrics.PuzzleBegin`, `RingMazePlayer.BeginMetricWhenPlayable` |
 | DBG-11 | `Typewriter.EndLineMetric`, `PlayMetrics.ChoiceMade` |
-| DBG-12 | `PlayMetrics.Emit` |
+| DBG-12 | `PlayMetrics.Emit`, `PlayMetrics.LogIssue` |
 
 </details>
