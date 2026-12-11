@@ -90,8 +90,8 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _restAlpha = 1f;
         [Tooltip("노드에 붙거나 떠날 때 영혼과 서 있음 표시가 바뀌는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _restSeconds = 0.15f;
-        [Tooltip("노드의 서 있음 표시가 맥박치며 커졌다 작아지는 폭 (크기에 대한 비율)")]
-        [SerializeField, Range(0f, 0.5f)] private float _restPulse = 0.06f;
+        [Tooltip("노드의 서 있음 표시가 맥박치며 어두워지는 폭 (진하기에 대한 비율). 표시가 노드 테두리 위에 겹치므로 크기는 바꾸지 않는다")]
+        [SerializeField, Range(0f, 1f)] private float _restPulse = 0.35f;
         [Tooltip("노드의 서 있음 표시가 맥박치는 빠르기")]
         [SerializeField, Min(0f)] private float _restPulseSpeed = 2.5f;
 
@@ -645,13 +645,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 모양을 따라 빛나는 테두리)를 천천히 맥박치며 보이게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
+        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 테두리 위에 겹쳐 테두리가 제 색으로 빛나게 하는 그림)를 밝기로 천천히 맥박치며 보이게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
         /// 진하기 alpha(0~1), _node, 맥박 설정을 사용하며, 미로 노드들의 서 있음 표시를 바꾼다.
         /// </summary>
         private void PlaceRestMark(float alpha)
         {
-            float pulse = 1f + _restPulse * Mathf.Sin(Time.time * _restPulseSpeed);
-            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha, pulse);
+            float pulse = 1f - _restPulse * (0.5f + 0.5f * Mathf.Sin(Time.time * _restPulseSpeed));
+            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * pulse, 1f);
         }
 
         /// <summary>
