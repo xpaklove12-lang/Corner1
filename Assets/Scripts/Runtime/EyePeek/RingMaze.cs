@@ -5,7 +5,8 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 눈 안의 링 미로. 스테이지 배치를 읽어 층마다 경계, 벽, 노드를 그리고, 층을 칸 단위로 돌린다.
+    /// 눈 안의 링 미로. 스테이지 배치를 읽어 층마다 경계, 벽, 노드를 2D 스프라이트 프리팹 조각으로 놓고, 층을 칸 단위로 돌린다.
+    /// 경계 호와 바깥 테두리는 막대 조각을 이어 만들고, 벽은 막대 하나, 바탕과 고른 층 띠는 원 스프라이트로 만든다.
     /// 층의 그림은 층마다 따로 묶여 있어 층을 돌리면 벽, 회전 노드, 워프홀이 함께 돈다. 고정 노드는 화면에 고정된다.
     /// 한 층에는 고정 노드만 두거나, 회전 노드와 워프홀만 둔다. 고정 노드 층은 경계와 벽을 다른 색으로 그린다.
     /// 동공을 감싸는 경계(가장 안쪽 층의 안쪽 경계)는 돌지 않는다.
@@ -15,14 +16,16 @@ namespace EyeMaze
     [ExecuteAlways]
     public class RingMaze : MonoBehaviour
     {
+        // 층 경계 한 칸의 호와 바깥 테두리 한 바퀴를 잇는 막대 수
         private const int ARC_SEGMENTS = 8;
+        private const int RIM_SEGMENTS = 96;
         private const int MAX_CHECK_STATES = 4000000;
 
-        // 새 미로가 나타나는 동안 되돌릴 선 하나의 원래 굵기와 색, 그 선이 나타나는 단계
-        private struct AppearLine
+        // 새 미로가 나타나는 동안 되돌릴 조각 하나의 원래 크기와 색, 그 조각이 나타나는 단계
+        private struct AppearPiece
         {
-            public LineRenderer Line;
-            public float Width;
+            public SpriteRenderer Sprite;
+            public Vector3 Scale;
             public Color Color;
             public int Step;
         }
@@ -46,8 +49,15 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _sizeReferenceRings = 4;
 
         [Header("그리기")]
-        [Tooltip("경계, 벽, 노드에 쓰는 선 재질")]
+        [Tooltip("층 경계 호, 벽, 바깥 테두리를 이루는 막대 조각 프리팹. 끝이 둥근 막대 스프라이트이고, 길이는 코드가 맞춘다")]
+        [SerializeField] private SpriteRenderer _barPrefab;
+        [Tooltip("미로 바탕 원판 프리팹. 원 스프라이트이고, 크기는 코드가 미로 크기에 맞춘다")]
+        [SerializeField] private SpriteRenderer _discPrefab;
+        [Tooltip("고른 층 띠 프리팹. 원 스프라이트에 안쪽을 가리는 스프라이트 마스크가 달려 있고, 크기는 코드가 고른 층에 맞춘다")]
+        [SerializeField] private SpriteRenderer _bandPrefab;
+        [Tooltip("스테이지가 바뀔 때 퍼지는 파동 선 재질")]
         [SerializeField] private Material _lineMaterial;
+        [Tooltip("층 경계, 벽, 바깥 테두리 막대의 두께")]
         [SerializeField, Min(0.005f)] private float _wallWidth = 0.06f;
         [SerializeField] private Color _wallColor = Color.white;
         [Tooltip("고정 노드가 있는 층의 경계와 벽 색. 그 층은 벽과 뚫린 칸만 노드 밑에서 돈다")]
@@ -81,7 +91,7 @@ namespace EyeMaze
             new Color(1f, 0.55f, 0.2f, 1f),
             new Color(0.3f, 1f, 0.9f, 1f),
         };
-        [Tooltip("미로 선의 Sorting Order. 눈 그림 위, 플레이어 빛 아래에 둔다")]
+        [Tooltip("미로 막대의 Sorting Order. 눈 그림 위, 플레이어 빛 아래에 둔다. 고른 층 띠는 하나 아래, 바탕 원판은 둘 아래에 그린다")]
         [SerializeField] private int _sortingOrder = 6;
 
         [Header("미로 바탕")]
@@ -96,27 +106,28 @@ namespace EyeMaze
 
         // 지금 스테이지의 그림을 모두 담는 오브젝트
         private GameObject _drawing;
-        // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 선
+        // 층마다 그림을 묶는 오브젝트와 그 층의 경계, 벽 막대
         private Transform[] _ringRoots = new Transform[0];
-        private List<LineRenderer>[] _ringWalls = new List<LineRenderer>[0];
+        private List<SpriteRenderer>[] _ringWalls = new List<SpriteRenderer>[0];
         // 워프홀 구멍마다의 그림과 놓인 층
         private readonly List<RingWarpView> _warpViews = new List<RingWarpView>();
         private readonly List<int> _warpRings = new List<int>();
-        // 고른 층 전체에 까는 띠
-        private LineRenderer _selectedBand;
+        // 고른 층 전체에 까는 띠와 그 안쪽을 가리는 마스크
+        private SpriteRenderer _selectedBand;
+        private SpriteMask _selectedBandMask;
         // 층마다 실제 회전(칸)과 화면에 보이는 회전
         private int[] _turns = new int[0];
         private float[] _shownTurns = new float[0];
         private int _selectedRing = -1;
         private int _stage;
-        // 새 미로가 나타나는 동안 원래 굵기와 색을 기억해 둔 선들. 다 나타나면 비운다.
-        private readonly List<AppearLine> _appearLines = new List<AppearLine>();
+        // 새 미로가 나타나는 동안 원래 크기와 색을 기억해 둔 조각들. 다 나타나면 비운다.
+        private readonly List<AppearPiece> _appearPieces = new List<AppearPiece>();
         // 노드마다의 선과 색, 사라진 노드 비트, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
         private RingNodeView[] _nodeViews = new RingNodeView[0];
         private int _gone;
         private float[] _vanishT = new float[0];
         // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
-        private LineRenderer _backdrop;
+        private SpriteRenderer _backdrop;
         // 원판을 깔기 시작했는지와 깔린 정도(0~1)
         private bool _backdropShown;
         private float _backdropT;
@@ -212,7 +223,7 @@ namespace EyeMaze
         {
             _stage = stage;
             if (_drawing != null) Destroy(_drawing);
-            _appearLines.Clear();
+            _appearPieces.Clear();
             BuildLines();
             ResetTurns();
             _gone = 0;
@@ -255,10 +266,10 @@ namespace EyeMaze
             Transform old = _drawing.transform;
             old.name = "옛 미로 그림";
             _drawing = null;
-            _appearLines.Clear();
+            _appearPieces.Clear();
             // 뗀 묶음이 지워진 뒤에도 Update가 옛 층 묶음을 돌리지 않게 층을 비운다.
             _ringRoots = new Transform[0];
-            _ringWalls = new List<LineRenderer>[0];
+            _ringWalls = new List<SpriteRenderer>[0];
             _warpViews.Clear();
             _warpRings.Clear();
             _turns = new int[0];
@@ -272,20 +283,21 @@ namespace EyeMaze
         /// <summary>
         /// 한 단계의 선들이 나타난 정도를 정한다. a가 0이면 보이지 않고 1이면 원래 진하기이며, 굵기는 원래 굵기에 width를 곱한다.
         /// 처음 부를 때 그림의 선마다 원래 굵기와 색, 단계를 기억해 두며, EndAppear로 되돌린다.
-        /// step(0~AppearSteps-1), a(0~1), width(굵기 배율)를 사용하며, 그 단계 선의 굵기와 색, _appearLines를 바꾼다.
+        /// step(0~AppearSteps-1), a(0~1), width(굵기 배율)를 사용하며, 그 단계 선의 굵기와 색, _appearPieces를 바꾼다.
         /// </summary>
         public void SetAppear(int step, float a, float width)
         {
             if (_drawing == null) return;
             if (a > 0f) _backdropShown = true;
-            if (_appearLines.Count == 0) CaptureAppearLines();
-            foreach (AppearLine entry in _appearLines)
+            if (_appearPieces.Count == 0) CaptureAppearPieces();
+            foreach (AppearPiece entry in _appearPieces)
             {
                 if (entry.Step != step) continue;
-                entry.Line.widthMultiplier = entry.Width * width;
+                // 막대는 로컬 Y가 두께라서 Y만 키워 굵기를 바꾼다.
+                entry.Sprite.transform.localScale = new Vector3(entry.Scale.x, entry.Scale.y * width, entry.Scale.z);
                 Color color = entry.Color;
                 color.a *= a;
-                Shapes.SetColor(entry.Line, color);
+                entry.Sprite.color = color;
             }
             // 노드와 워프홀 그림은 놓인 층과 같은 단계에 진해진다.
             for (int i = 0; i < _nodeViews.Length; i++)
@@ -300,36 +312,37 @@ namespace EyeMaze
 
         /// <summary>
         /// 나타나는 중이던 선을 모두 원래 굵기와 색으로 되돌리고 기억을 비운다.
-        /// _appearLines를 사용하며, 그림 선의 굵기와 색, _appearLines를 바꾼다.
+        /// _appearPieces를 사용하며, 그림 선의 굵기와 색, _appearPieces를 바꾼다.
         /// </summary>
         public void EndAppear()
         {
-            foreach (AppearLine entry in _appearLines)
+            foreach (AppearPiece entry in _appearPieces)
             {
-                entry.Line.widthMultiplier = entry.Width;
-                Shapes.SetColor(entry.Line, entry.Color);
+                entry.Sprite.transform.localScale = entry.Scale;
+                entry.Sprite.color = entry.Color;
             }
-            _appearLines.Clear();
+            _appearPieces.Clear();
             foreach (RingNodeView view in _nodeViews) view.SetLook(1f, 1f);
             foreach (RingWarpView view in _warpViews) view.SetLook(1f);
         }
 
         /// <summary>
-        /// 그림의 선마다 원래 굵기와 색, 나타나는 단계를 기억한다. 층 묶음 아래 선은 그 층, 나머지는 미로 가운데에서의 평균 거리로 단계를 정한다. 노드 그림은 SetAppear가 따로 다룬다.
-        /// _drawing, _ringRoots를 사용하며, _appearLines를 채운다.
+        /// 그림의 막대 조각마다 원래 크기와 색, 나타나는 단계를 기억한다. 층 묶음 아래 조각은 그 층, 나머지는 미로 가운데에서의 거리로 단계를 정한다. 노드, 워프홀, 고른 층 띠는 넣지 않는다.
+        /// _drawing, _ringRoots를 사용하며, _appearPieces를 채운다.
         /// </summary>
-        private void CaptureAppearLines()
+        private void CaptureAppearPieces()
         {
             int rings = _ringRoots.Length;
-            var steps = new Dictionary<LineRenderer, int>();
+            var steps = new Dictionary<SpriteRenderer, int>();
             for (int r = 0; r < rings; r++)
             {
-                foreach (LineRenderer line in _ringRoots[r].GetComponentsInChildren<LineRenderer>(true)) steps[line] = rings - r;
+                foreach (SpriteRenderer sprite in _ringRoots[r].GetComponentsInChildren<SpriteRenderer>(true)) steps[sprite] = rings - r;
             }
-            foreach (LineRenderer line in _drawing.GetComponentsInChildren<LineRenderer>(true))
+            foreach (SpriteRenderer sprite in _drawing.GetComponentsInChildren<SpriteRenderer>(true))
             {
-                if (!steps.TryGetValue(line, out int step)) step = AppearStepAt(MeanRadius(line));
-                _appearLines.Add(new AppearLine { Line = line, Width = line.widthMultiplier, Color = line.startColor, Step = step });
+                if (sprite == _selectedBand || sprite.GetComponentInParent<RingNodeView>() != null || sprite.GetComponentInParent<RingWarpView>() != null) continue;
+                if (!steps.TryGetValue(sprite, out int step)) step = AppearStepAt(((Vector2)transform.InverseTransformPoint(sprite.transform.position)).magnitude);
+                _appearPieces.Add(new AppearPiece { Sprite = sprite, Scale = sprite.transform.localScale, Color = sprite.color, Step = step });
             }
         }
 
@@ -347,23 +360,6 @@ namespace EyeMaze
                 if (radius < OuterRadius(r) - _wallWidth) return rings - r;
             }
             return rings + 1;
-        }
-
-        /// <summary>
-        /// 선의 점들이 미로 가운데에서 떨어진 평균 거리를 계산한다. 층이 돌아도 거리는 같다.
-        /// line의 점과 Transform을 사용하며, 미로 기준 평균 거리를 반환한다.
-        /// </summary>
-        private float MeanRadius(LineRenderer line)
-        {
-            if (line.positionCount == 0) return 0f;
-            float sum = 0f;
-            for (int i = 0; i < line.positionCount; i++)
-            {
-                Vector3 point = line.GetPosition(i);
-                if (!line.useWorldSpace) point = line.transform.TransformPoint(point);
-                sum += ((Vector2)transform.InverseTransformPoint(point)).magnitude;
-            }
-            return sum / line.positionCount;
         }
 
         /// <summary>
@@ -460,27 +456,28 @@ namespace EyeMaze
             _drawing = new GameObject("미로 그림");
             _drawing.transform.SetParent(transform, false);
             _ringRoots = new Transform[ringCount];
-            _ringWalls = new List<LineRenderer>[ringCount];
+            _ringWalls = new List<SpriteRenderer>[ringCount];
             _warpViews.Clear();
             _warpRings.Clear();
             _turns = new int[ringCount];
             _shownTurns = new float[ringCount];
 
-            _selectedBand = CreateLine("고른 층 띠", _drawing.transform, 1f);
+            _selectedBand = PlacePrefab(_bandPrefab, _drawing.transform);
+            _selectedBand.name = "고른 층 띠";
             _selectedBand.sortingOrder = _sortingOrder - 1;
-            _selectedBand.numCapVertices = 0;
-            Shapes.SetColor(_selectedBand, _selectedBandColor);
+            _selectedBand.color = _selectedBandColor;
+            _selectedBandMask = _selectedBand.GetComponentInChildren<SpriteMask>();
+            _selectedBandMask.frontSortingOrder = _sortingOrder - 1;
+            _selectedBandMask.backSortingOrder = _sortingOrder - 2;
 
-            LineRenderer rim = CreateLine("바깥 테두리", _drawing.transform, _wallWidth);
-            Shapes.SetCircle(rim, _outerRadius, 96);
-            Shapes.SetColor(rim, _wallColor);
+            PlaceArc("바깥 테두리", _drawing.transform, _outerRadius, 0f, 360f, RIM_SEGMENTS, _wallColor, null);
 
             for (int r = 0; r < ringCount; r++)
             {
                 GameObject root = new GameObject($"층 {r}");
                 root.transform.SetParent(_drawing.transform, false);
                 _ringRoots[r] = root.transform;
-                _ringWalls[r] = new List<LineRenderer>();
+                _ringWalls[r] = new List<SpriteRenderer>();
                 RingLayer ring = layout.Ring(r);
 
                 // 동공을 감싸는 경계는 층과 함께 돌지 않게 미로 그림 바로 아래에 그린다.
@@ -488,17 +485,13 @@ namespace EyeMaze
                 for (int s = 0; s < layout.Sectors; s++)
                 {
                     if (ring.HasGap(s)) continue;
-                    LineRenderer arc = CreateLine(core ? $"동공 경계 {s}" : $"경계 {s}", core ? _drawing.transform : root.transform, _wallWidth);
-                    Shapes.SetArc(arc, InnerRadius(r), BoundaryAngle(s), BoundaryAngle(s + 1), ARC_SEGMENTS);
-                    if (core) Shapes.SetColor(arc, _coreWallColor);
-                    else _ringWalls[r].Add(arc);
+                    if (core) PlaceArc($"동공 경계 {s}", _drawing.transform, InnerRadius(r), BoundaryAngle(s), BoundaryAngle(s + 1), ARC_SEGMENTS, _coreWallColor, null);
+                    else PlaceArc($"경계 {s}", root.transform, InnerRadius(r), BoundaryAngle(s), BoundaryAngle(s + 1), ARC_SEGMENTS, _wallColor, _ringWalls[r]);
                 }
                 foreach (int s in ring.Walls)
                 {
-                    LineRenderer wall = CreateLine($"벽 {s}", root.transform, _wallWidth);
                     float angle = BoundaryAngle(layout.Wrap(s) + 1);
-                    Shapes.SetPoints(wall, new[] { Shapes.Polar(InnerRadius(r), angle), Shapes.Polar(OuterRadius(r), angle) }, false);
-                    _ringWalls[r].Add(wall);
+                    _ringWalls[r].Add(PlaceBar($"벽 {s}", root.transform, Shapes.Polar(InnerRadius(r), angle), Shapes.Polar(OuterRadius(r), angle), _wallColor));
                 }
             }
 
@@ -612,24 +605,23 @@ namespace EyeMaze
         /// <summary>
         /// 미로 영역에 까는 원판을 한 프레임 진행한다. 처음 그릴 때 원판을 만들고, 미로가 나타나기 시작하면 _backdropFadeSeconds 동안 _backdropColor까지 짙어진다.
         /// 나타나는 장면 없이 미로가 바로 보이면(나타남 기억이 비어 있으면) 그때부터 깐다.
-        /// _backdropColor, _backdropFadeSeconds, _outerRadius, _appearLines를 사용하며, _backdrop, _backdropShown, _backdropT를 바꾼다.
+        /// _backdropColor, _backdropFadeSeconds, _outerRadius, _appearPieces를 사용하며, _backdrop, _backdropShown, _backdropT를 바꾼다.
         /// </summary>
         private void AnimateBackdrop()
         {
             if (_backdropColor.a <= 0f) return;
             if (_backdrop == null)
             {
-                // 반지름의 절반 자리에 반지름만큼 굵은 원을 그려 가운데까지 채운다.
-                _backdrop = CreateLine("미로 바탕", transform, _outerRadius);
+                _backdrop = PlacePrefab(_discPrefab, transform);
+                _backdrop.name = "미로 바탕";
                 _backdrop.sortingOrder = _sortingOrder - 2;
-                _backdrop.numCapVertices = 0;
-                Shapes.SetCircle(_backdrop, _outerRadius * 0.5f, 96);
+                _backdrop.transform.localScale = Vector3.one * (_outerRadius * 2f);
             }
-            if (_appearLines.Count == 0) _backdropShown = true;
+            if (_appearPieces.Count == 0) _backdropShown = true;
             if (_backdropShown) _backdropT = Mathf.MoveTowards(_backdropT, 1f, Time.deltaTime / _backdropFadeSeconds);
             Color color = _backdropColor;
             color.a *= Mathf.SmoothStep(0f, 1f, _backdropT);
-            Shapes.SetColor(_backdrop, color);
+            _backdrop.color = color;
         }
 
         /// <summary>
@@ -672,7 +664,7 @@ namespace EyeMaze
             _drawing = null;
             _backdrop = null;
             _ringRoots = new Transform[0];
-            _ringWalls = new List<LineRenderer>[0];
+            _ringWalls = new List<SpriteRenderer>[0];
             _warpViews.Clear();
             _warpRings.Clear();
             _nodeViews = new RingNodeView[0];
@@ -683,17 +675,37 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이 미로에 쓰는 선 하나를 만든다.
-        /// 이름 lineName, 부모 parent, 두께 width를 사용하며, 설정된 LineRenderer를 반환한다.
+        /// 막대 조각 하나를 from에서 to까지 놓는다. 막대는 끝이 둥근 슬라이스 스프라이트라서, 두께만큼 크기를 키우고 길이는 슬라이스 크기로 맞춰 끝이 늘어나지 않게 한다.
+        /// 이름 barName, 부모 parent, 부모 기준 양 끝 from과 to, color, _barPrefab, _wallWidth, _sortingOrder를 사용하며, 놓은 막대를 반환한다.
         /// </summary>
-        private LineRenderer CreateLine(string lineName, Transform parent, float width)
+        private SpriteRenderer PlaceBar(string barName, Transform parent, Vector3 from, Vector3 to, Color color)
         {
-            GameObject go = new GameObject(lineName);
-            go.transform.SetParent(parent, false);
-            LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
-            line.widthMultiplier = width;
-            line.sortingOrder = _sortingOrder;
-            return line;
+            SpriteRenderer bar = PlacePrefab(_barPrefab, parent);
+            bar.name = barName;
+            Vector3 delta = to - from;
+            bar.transform.localPosition = (from + to) * 0.5f;
+            bar.transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+            bar.transform.localScale = Vector3.one * _wallWidth;
+            // 막대 스프라이트는 높이가 1이고 양 끝이 반원이라, 둥근 끝까지 넣은 길이를 두께로 나눈 값이 슬라이스 가로 크기다.
+            bar.size = new Vector2((delta.magnitude + _wallWidth) / _wallWidth, 1f);
+            bar.sortingOrder = _sortingOrder;
+            bar.color = color;
+            return bar;
+        }
+
+        /// <summary>
+        /// 원호를 짧은 막대 조각 여러 개로 이어 놓는다. 이웃 막대의 둥근 끝이 겹쳐 매끈한 호로 보인다.
+        /// 이름 arcName, 부모 parent, 반지름 radius, 시작각 a0와 끝각 a1(도), 막대 수 segments, color, 막대를 모을 목록 into(없으면 null)를 사용하며, 막대들을 놓는다.
+        /// </summary>
+        private void PlaceArc(string arcName, Transform parent, float radius, float a0, float a1, int segments, Color color, List<SpriteRenderer> into)
+        {
+            for (int k = 0; k < segments; k++)
+            {
+                Vector3 from = Shapes.Polar(radius, Mathf.Lerp(a0, a1, k / (float)segments));
+                Vector3 to = Shapes.Polar(radius, Mathf.Lerp(a0, a1, (k + 1) / (float)segments));
+                SpriteRenderer bar = PlaceBar($"{arcName} 조각 {k}", parent, from, to, color);
+                into?.Add(bar);
+            }
         }
 
         /// <summary>
@@ -707,7 +719,7 @@ namespace EyeMaze
             {
                 bool selected = r == _selectedRing;
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
-                foreach (LineRenderer line in _ringWalls[r]) Shapes.SetColor(line, color);
+                foreach (SpriteRenderer bar in _ringWalls[r]) bar.color = color;
             }
             for (int i = 0; i < _warpViews.Count; i++) _warpViews[i].SetSelected(_warpRings[i] == _selectedRing);
 
@@ -719,8 +731,9 @@ namespace EyeMaze
 
             _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
             if (!_selectedBand.enabled) return;
-            Shapes.SetCircle(_selectedBand, MidRadius(_selectedRing), 96);
-            _selectedBand.widthMultiplier = OuterRadius(_selectedRing) - InnerRadius(_selectedRing);
+            // 원판을 고른 층 바깥 반지름에 맞추고, 안쪽 반지름만큼을 마스크로 가려 띠로 만든다.
+            _selectedBand.transform.localScale = Vector3.one * (OuterRadius(_selectedRing) * 2f);
+            _selectedBandMask.transform.localScale = Vector3.one * (InnerRadius(_selectedRing) / OuterRadius(_selectedRing));
         }
 
         /// <summary>

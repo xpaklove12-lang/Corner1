@@ -61,6 +61,9 @@ MonoBehaviour:
   _turnSeconds: 0.15
   _scaleWithRings: 1
   _sizeReferenceRings: 4
+  _barPrefab: {fileID: 6656789737429931542, guid: 0a1a01342b8b23d4a8541843e08cff87, type: 3}
+  _discPrefab: {fileID: 7223370940508572745, guid: 9a981b322c7fc4d498bf5eca8ae96b0d, type: 3}
+  _bandPrefab: {fileID: 8723795985047580330, guid: 8c7d4fcc9af5904468fccf0aacf1c42d, type: 3}
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
   _wallWidth: 0.06
   _wallColor: {r: 1, g: 1, b: 1, a: 1}

@@ -262,16 +262,32 @@ namespace EyeMaze
                 }
                 _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Loop = line.loop, Mid = sum / points.Length, DustAt = -1f });
             }
-            // 노드 스프라이트는 그림 둘레를 따라 먼지를 날리도록 테두리 근처의 원을 점들로 삼는다.
+            // 노드와 워프홀 스프라이트는 테두리 근처의 원을, 미로 막대는 막대의 가운데 선을 먼지를 날릴 점들로 삼는다.
             foreach (SpriteRenderer sprite in _ghostRoot.GetComponentsInChildren<SpriteRenderer>(false))
             {
                 if (!sprite.enabled || sprite.color.a <= 0.01f) continue;
-                Bounds bounds = sprite.bounds;
-                float radius = Mathf.Min(bounds.extents.x, bounds.extents.y) * 0.8f;
-                var points = new Vector3[SPRITE_DUST_POINTS];
-                for (int i = 0; i < points.Length; i++) points[i] = bounds.center + Shapes.Polar(radius, 360f * i / points.Length);
-                float mid = ((Vector2)center.InverseTransformPoint(bounds.center)).magnitude;
-                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = true, Mid = mid, DustAt = -1f });
+                Vector3[] points;
+                bool loop;
+                if (sprite.drawMode == SpriteDrawMode.Simple)
+                {
+                    Bounds bounds = sprite.bounds;
+                    float radius = Mathf.Min(bounds.extents.x, bounds.extents.y) * 0.8f;
+                    points = new Vector3[SPRITE_DUST_POINTS];
+                    for (int i = 0; i < points.Length; i++) points[i] = bounds.center + Shapes.Polar(radius, 360f * i / points.Length);
+                    loop = true;
+                }
+                else
+                {
+                    // 길이를 슬라이스 크기로 맞춘 미로 막대는 둥근 끝을 뺀 가운데 선을 따라 먼지를 날린다.
+                    Vector3 scale = sprite.transform.lossyScale;
+                    float half = Mathf.Max(0f, sprite.size.x * scale.x - sprite.size.y * scale.y) * 0.5f;
+                    Vector3 along = sprite.transform.right * half;
+                    points = new[] { sprite.transform.position - along, sprite.transform.position + along };
+                    loop = false;
+                }
+                float mid = 0f;
+                foreach (Vector3 point in points) mid += ((Vector2)center.InverseTransformPoint(point)).magnitude;
+                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = loop, Mid = mid / points.Length, DustAt = -1f });
             }
         }
 
