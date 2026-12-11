@@ -77,6 +77,8 @@ namespace EyeMaze
         [SerializeField, Range(3, 16)] private int _oneShotDashes = 5;
         [Tooltip("사라지는 노드 테두리에서 토막 하나가 자기 몫 중 보이는 비율. 나머지가 틈이다. 둥근 선 끝까지 넣어 잰다")]
         [SerializeField, Range(0.1f, 0.9f)] private float _oneShotDashFill = 0.5f;
+        [Tooltip("사라지는 노드 테두리 토막의 두께 (노드 선 두께에 대한 비율)")]
+        [SerializeField, Range(0.2f, 1f)] private float _oneShotDashWidthRatio = 0.55f;
         [Tooltip("사라지는 노드가 곧 부서질 듯 파르르 떠는 폭. 0이면 떨지 않는다")]
         [SerializeField, Min(0f)] private float _oneShotShake = 0.02f;
         [Tooltip("사라지는 노드가 한 번 떨고 다음에 떨 때까지의 시간(초)")]
@@ -689,6 +691,8 @@ namespace EyeMaze
                     LineRenderer dash = CreateLine($"{shapeName} 토막 {d}", parent, _nodeWidth);
                     dash.numCapVertices = 0;
                     dash.sortingOrder = _sortingOrder + 1;
+                    // 노드 선 굵기는 _nodeWidth 기준 배율로 바뀌므로, 토막을 가늘게 하는 비율은 굵기 곡선에 넣는다.
+                    dash.widthCurve = AnimationCurve.Constant(0f, 1f, _oneShotDashWidthRatio);
                     Vector3[] dashPoints = new Vector3[DASH_POINTS];
                     float start = d * share;
                     for (int k = 0; k < DASH_POINTS; k++) dashPoints[k] = PolygonPoint(points, perimeter, start + drawn * k / (DASH_POINTS - 1));
