@@ -139,13 +139,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 선택지를 고른 순간을 남긴다. 고른 내용은 남기지 않고 번호와 걸린 시간만 남긴다.
-        /// source(선택지를 낸 곳)와 index(고른 번호)를 사용하며, 시작점이 없으면 시간은 -1로 남긴다.
+        /// source(선택지를 낸 곳), index(고른 번호), optionCount(화면에 있던 선택지 수, 모르면 -1)를 사용하며, 시작점이 없으면 시간은 -1로 남긴다.
         /// </summary>
-        public static void ChoiceMade(string source, int index)
+        public static void ChoiceMade(string source, int index, int optionCount)
         {
             float sec = _choiceShownAt >= 0f ? Time.realtimeSinceStartup - _choiceShownAt : -1f;
             _choiceShownAt = -1f;
-            Emit($"Choice {source} #{index} {sec:F1}s", "dialogue", "choice", ("source", source), ("choice_index", index), ("sec", sec));
+            Emit($"Choice {source} #{index}/{optionCount} {sec:F1}s", "dialogue", "choice", ("source", source), ("choice_index", index), ("option_count", optionCount), ("sec", sec));
         }
 
         /// <summary>
