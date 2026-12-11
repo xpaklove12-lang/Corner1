@@ -24,9 +24,13 @@ namespace EyeMaze
         // 미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디 id 추가
         public const string Gaze = "@gaze";
         public const string Wake = "@wake";
+        public const string EndGoto = "@end";
+        public const string UnlinkedWake = "@wake.unlinked";
         public const string Call = "@call";
         // 손님이 나가 혼자 남았을 때 기록 전에 나오는 독백 id
         public const string Alone = "@alone";
+        // 실패 선택지를 골라 동요할 때 눈 안에 떠다니는 문구 id
+        public const string Panic = "@panic";
         public const string TRUTH = "truth";
         public const string HALF = "half";
         public const string LEAVE = "leave";
@@ -35,8 +39,25 @@ namespace EyeMaze
         public const string LEAVE_TRUST = "leave_trust";
         public const string BURDEN_LIMIT = "burden_limit";
 
+        /// <summary>조합 단계 하나의 의문, 결론, 대화 중 심정 문구</summary>
+        public class FusionDef
+        {
+            public string Id { get; }
+            public string Question { get; }
+            public string Conclusion { get; }
+            public List<string> Thoughts { get; } = new List<string>();
+
+            public FusionDef(string id, string question, string conclusion)
+            {
+                Id = id;
+                Question = question;
+                Conclusion = conclusion;
+            }
+        }
+
         private readonly List<EndingDef> _endings = new List<EndingDef>();
         private readonly Dictionary<string, string> _texts = new Dictionary<string, string>();
+        private readonly Dictionary<string, FusionDef> _fusions = new Dictionary<string, FusionDef>();
         // speaker 칸에 player를 적은 문구 줄. 책상 화면에서 손님 그림을 어둡게 할 줄이다.
         private readonly HashSet<string> _thoughtLines = new HashSet<string>();
 
@@ -57,6 +78,12 @@ namespace EyeMaze
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
         public string Text(string id) => _texts.TryGetValue(id, out string s) ? s : null;
+
+        /// <summary>
+        /// 조합 단계 문구(의문, 결론, 대화 중 심정)를 결과 플래그 id로 가져온다.
+        /// id를 사용하며, 조합 문구 또는 (없으면) null을 반환한다.
+        /// </summary>
+        public FusionDef Fusion(string id) => !string.IsNullOrEmpty(id) && _fusions.TryGetValue(id, out FusionDef f) ? f : null;
 
         /// <summary>
         /// 사람별 문구 중 주인공의 생각(speaker=player)으로 표시한 줄인지 본다.
@@ -95,24 +122,41 @@ namespace EyeMaze
             var s = new EndingScript { Name = asset != null ? asset.name : "" };
             var byId = new Dictionary<string, EndingDef>();
             var firstRow = new Dictionary<string, int>();
+            var firstFusionRow = new Dictionary<string, int>();
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
             foreach (Csv.Row r in all)
             {
                 string section = r[Csv.SECTION].ToLowerInvariant();
                 bool isLine = section == Csv.SECTION_LINE;
-                if (!isLine && section != Csv.SECTION_ENDING) continue;
+                bool isFusion = section == Csv.SECTION_FUSION;
+                if (!isLine && !isFusion && section != Csv.SECTION_ENDING) continue;
                 string id = r["id"];
                 if (id.Length == 0) { s.Errors.Add($"{r.Line}행 id 칸이 비어 있다."); continue; }
                 string line = r["text"].Replace("\\n", "\n");
 
                 if (isLine)
                 {
-                    if (!IsTextId(id)) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 문구 id다 ({Wake}, {Call}, {Greet}, {Idle}, {Intro}, {Gaze}, {Abyss}, {Alone} 중 하나).");
+                    if (!IsTextId(id)) s.Errors.Add($"{r.Line}행 '{id}'는 모르는 문구 id다 ({Wake}, {Call}, {Greet}, {Idle}, {Intro}, {Gaze}, {Abyss}, {Alone}, {Panic} 중 하나).");
                     if (line.Length == 0) continue;
                     string speaker = r["speaker"];
                     if (speaker.Length > 0 && speaker != DialogueScript.PlayerSpeaker) s.Errors.Add($"{r.Line}행 line 줄의 speaker는 비우거나 {DialogueScript.PlayerSpeaker}(주인공의 생각)만 쓴다: {speaker}");
                     if (speaker == DialogueScript.PlayerSpeaker) s._thoughtLines.Add(line);
                     s._texts[id] = s._texts.TryGetValue(id, out string prev) ? prev + "\n" + line : line;
+                    continue;
+                }
+
+                if (isFusion)
+                {
+                    if (id.StartsWith("@")) { s.Errors.Add($"{r.Line}행 '{id}' 문구는 fusion이 아니라 line 줄에 쓴다."); continue; }
+                    if (!s._fusions.TryGetValue(id, out FusionDef f))
+                    {
+                        f = new FusionDef(id, r["question"].Replace("\\n", "\n"), r["conclusion"].Replace("\\n", "\n"));
+                        s._fusions[id] = f;
+                        firstFusionRow[id] = r.Line;
+                    }
+                    else if (r["question"].Length > 0 || r["conclusion"].Length > 0)
+                        s.Errors.Add($"{r.Line}행 '{id}' 조합의 question/conclusion은 첫 줄({firstFusionRow[id]}행)에만 쓴다.");
+                    if (line.Length > 0) f.Thoughts.Add(line);
                     continue;
                 }
                 if (id.StartsWith("@")) { s.Errors.Add($"{r.Line}행 '{id}' 문구는 ending이 아니라 line 줄에 쓴다."); continue; }
@@ -134,14 +178,33 @@ namespace EyeMaze
             {
                 if (e.Lines.Count == 0) s.Errors.Add($"{firstRow[e.Id]}행 '{e.Id}' 엔딩에 대사(line)가 없다.");
             }
+            foreach (FusionDef f in s._fusions.Values)
+            {
+                if (f.Question.Length == 0 && f.Conclusion.Length == 0 && f.Thoughts.Count == 0)
+                    s.Errors.Add($"{firstFusionRow[f.Id]}행 '{f.Id}' 조합에 question, conclusion, 심정 대사가 모두 비어 있다.");
+            }
             return s;
         }
+
+        /// <summary>
+        /// 오프닝 독백 계열 id(@wake 또는 @wake.이름)인지 본다.
+        /// id를 사용하며, 오프닝 독백 id면 true를 반환한다.
+        /// </summary>
+        public static bool IsWakeId(string id) =>
+            id == Wake || (!string.IsNullOrEmpty(id) && id.StartsWith(Wake + ".", System.StringComparison.Ordinal) && id.Length > Wake.Length + 1);
+
+        /// <summary>
+        /// 오프닝 메인 독백 구간(@wake 또는 자동 분리된 @wake.part_N)인지 본다.
+        /// id를 사용하며, 메인 독백 구간이면 true를 반환한다.
+        /// </summary>
+        public static bool IsWakeMainId(string id) =>
+            id == Wake || (!string.IsNullOrEmpty(id) && id.StartsWith(Wake + ".part_", System.StringComparison.Ordinal));
 
         /// <summary>
         /// line 줄에 쓸 수 있는 사람별 문구 id인지 본다.
         /// id를 사용하며, 정해진 문구 id면 true를 반환한다.
         /// </summary>
-        private static bool IsTextId(string id) => id == Wake || id == Call || id == Greet || id == Idle || id == Intro || id == Gaze || id == Abyss || id == Alone;
+        private static bool IsTextId(string id) => IsWakeId(id) || id == Call || id == Greet || id == Idle || id == Intro || id == Gaze || id == Abyss || id == Alone || id == Panic;
 
         /// <summary>
         /// 줄에 판정 기준 칸(truth_trust, key_flag, leave_trust, burden_limit) 중 하나라도 적혀 있는지 본다.

@@ -180,6 +180,17 @@ namespace EyeMaze
             if (player != null) player.NoteMonologueLine(lineIndex);
         }
 
+        /// <summary>
+        /// 대사 CSV에 직접 지정된 시작 독백 효과음을 낸다.
+        /// cue를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void NoteMonologueCue(SoundCue cue)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.NoteMonologueCue(cue);
+        }
+
         // 시작 독백 줄 소리가 나는 중인지 묻는 입구 추가
         public static bool MonologueLineSoundPlaying => CanPlay && _player != null && _player.MonologueLineSoundPlaying;
 

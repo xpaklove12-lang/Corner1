@@ -310,6 +310,23 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 시작 독백에서 지정한 SoundCue에 맞춰 둔 글 순서 설정(TextTiming)을 찾는다.
+        /// cue, sceneName, _monologueLines를 사용하며, 찾았으면 true와 timing을 반환한다.
+        /// </summary>
+        public bool TryGetMonologueCueTiming(SoundCue cue, string sceneName, out LineTextTiming timing)
+        {
+            timing = null;
+            foreach (MonologueLineEntry e in _monologueLines)
+            {
+                if (e.Cue != cue) continue;
+                if (!string.IsNullOrEmpty(e.SceneName) && e.SceneName != sceneName) continue;
+                timing = e.TextTiming;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>
         /// 애셋을 처음 만들 때 모든 신호의 빈 칸을 채운다.
         /// SoundCue의 값들을 사용하며, 신호마다 이벤트가 빈 칸 목록을 반환한다.
         /// </summary>

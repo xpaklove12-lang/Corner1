@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-14`
+접두어 `OPEN` · 다음 번호 `OPEN-15`
 
 주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -69,6 +69,14 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 - 질문을 다 읽고 넘기면 같은 검은 화면에 세 선택지가 보인다. 숫자 1~3, 위아래 키 또는 W/S와 Space/Enter, 패드 십자키와 아래 버튼, 선택지 클릭으로 고른다.
 - 선택 중에는 일반 넘김과 빨리감기가 다음 줄로 넘어가지 않는다. 새로 시작하면 선택 결과가 초기화된다.
 - 고른 장소의 받침에 맞게 문장 끝이 이어진다. 선택에 따른 정오답과 이야기 분기는 없다.
+
+### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-14)
+
+기상 독백의 선택지에 분기 대사창을 연결하면 고른 선택지마다 다른 대사를 먼저 보여 주고, 분기 끝에 메인 독백이 연결되어 있으면 다시 합류해 이어서 재생한다.
+
+- 선택지에 분기 대사창이 연결되어 있으면 그 분기 대사를 먼저 출력하고, 연결이 없으면 기존처럼 바로 다음 메인 독백으로 이어지며 `[choice]` 치환도 그대로 동작한다.
+- 분기 대사창 끝에 메인 독백이나 다른 분기 대사창이 연결되어 있으면 그 자리로 합류해 계속 재생하고, 연결이 없으면 그 분기 대사를 끝으로 기상 독백을 마친다.
+- 대사 CSV에 `sound` 열로 효과음이 직접 지정된 문서는 줄 번호 대신 해당 대사 줄의 `sound` 신호로 효과음을 재생한다.
 
 ## 레거시
 
@@ -139,6 +147,7 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |
+| OPEN-14 | `OpeningChoices.AdvanceLine`, `OpeningMonologue.Advance`, `EndingScript.IsWakeId` |
 
 ### 메모
 
