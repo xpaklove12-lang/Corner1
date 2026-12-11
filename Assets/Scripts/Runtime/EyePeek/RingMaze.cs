@@ -74,7 +74,7 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _rotatingNodePrefab;
         [Tooltip("고정 노드 프리팹. 화면에 고정된다")]
         [SerializeField] private RingNodeView _fixedNodePrefab;
-        [Tooltip("고정 노드 양옆에서 바닥(미로 안쪽)으로 비스듬히 내려 못 박은 선의 색")]
+        [Tooltip("고정 노드 양옆에서 미로 안쪽과 바깥쪽으로 비스듬히 뻗어 못 박은 선 넷의 색")]
         [SerializeField] private Color _fixedStrapColor = new Color(0.5f, 1f, 0.55f, 0.7f);
         [Tooltip("못 박은 선의 두께")]
         [SerializeField, Min(0.005f)] private float _fixedStrapWidth = 0.025f;
@@ -82,7 +82,7 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _fixedStrapPin = 0.06f;
         [Tooltip("못 박은 선의 길이. 노드 테두리에서 못 머리까지")]
         [SerializeField, Min(0f)] private float _fixedStrapLength = 0.11f;
-        [Tooltip("못 박은 선이 옆에서 바닥 쪽으로 기운 각도(도). 0이면 길을 따라 옆으로, 90이면 곧장 안쪽으로 내린다")]
+        [Tooltip("못 박은 선이 옆에서 안쪽이나 바깥쪽으로 기운 각도(도). 0이면 길을 따라 옆으로, 90이면 곧장 안쪽이나 바깥쪽으로 뻗는다")]
         [SerializeField, Range(0f, 90f)] private float _fixedStrapTilt = 40f;
         [Tooltip("못 박은 선이 시작하는 거리 (노드 가운데에서). 노드 테두리 바로 바깥에 둔다")]
         [SerializeField, Min(0f)] private float _fixedStrapStart = 0.2f;
@@ -546,7 +546,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고정 노드 양옆에서 바닥(미로 안쪽, 동공 쪽)으로 비스듬히 짧은 선을 내리고 끝에 못 머리를 박아, 노드가 그 자리에 못 박혀 있음을 보인다.
+        /// 고정 노드 양옆에서 미로 안쪽(동공 쪽)과 바깥쪽으로 비스듬히 짧은 선 넷을 뻗고 끝마다 못 머리를 박아, 노드가 그 자리에 못 박혀 있음을 보인다.
         /// 짧아서 좁은 안쪽 층에서도 칸 안에 들어온다. 선은 노드 그림 묶음 아래에 두어 노드와 함께 옅어지고 사라진다.
         /// 노드 view, 노드 배치 n, 못 박은 선 설정, SizeScale을 사용하며, 선과 못 머리를 놓는다.
         /// </summary>
@@ -559,14 +559,17 @@ namespace EyeMaze
             Vector3 inward = -center.normalized;
             Vector3 side = new Vector3(-inward.y, inward.x, 0f);
             float tilt = _fixedStrapTilt * Mathf.Deg2Rad;
-            for (int s = -1; s <= 1; s += 2)
+            // 왼쪽 안, 오른쪽 안, 왼쪽 바깥, 오른쪽 바깥 넷이다.
+            for (int k = 0; k < 4; k++)
             {
-                Vector3 dir = side * (s * Mathf.Cos(tilt)) + inward * Mathf.Sin(tilt);
+                int s = k % 2 == 0 ? -1 : 1;
+                int depth = k < 2 ? 1 : -1;
+                Vector3 dir = side * (s * Mathf.Cos(tilt)) + inward * (depth * Mathf.Sin(tilt));
                 Vector3 from = center + dir * (_fixedStrapStart * SizeScale);
                 Vector3 to = from + dir * (_fixedStrapLength * SizeScale);
                 Vector3 localFrom = body.InverseTransformPoint(transform.TransformPoint(from));
                 Vector3 localTo = body.InverseTransformPoint(transform.TransformPoint(to));
-                string label = s < 0 ? "왼" : "오른";
+                string label = (s < 0 ? "왼" : "오른") + (depth > 0 ? " 안" : " 바깥");
                 PlaceBar($"못 박은 선 {label}", body, localFrom, localTo, _fixedStrapColor, _fixedStrapWidth / scale).sortingOrder = _sortingOrder;
                 if (_fixedStrapPin <= 0f) continue;
                 SpriteRenderer pin = PlacePrefab(_discPrefab, body);
