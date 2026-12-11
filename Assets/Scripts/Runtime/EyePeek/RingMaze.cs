@@ -63,10 +63,8 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _selectedMoverWidthScale = 1.8f;
         [SerializeField, Min(0.01f)] private float _nodeRadius = 0.13f;
         [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
-        [Tooltip("노드 안 방향 세모의 길이 (노드 크기에 대한 비율)")]
-        [SerializeField, Range(0.2f, 1.6f)] private float _arrowLengthRatio = 1f;
-        [Tooltip("노드 안 방향 세모의 밑변 폭 (노드 크기에 대한 비율)")]
-        [SerializeField, Range(0.2f, 1.6f)] private float _arrowWidthRatio = 0.75f;
+        [Tooltip("노드 테두리가 날아갈 쪽으로 뾰족하게 나온 길이 (노드 크기에 대한 비율)")]
+        [SerializeField, Range(0.1f, 1f)] private float _tipRatio = 0.35f;
         [Tooltip("층과 함께 도는 노드(원) 색")]
         [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
         [Tooltip("화면에 고정된 노드(네모) 색")]
@@ -516,7 +514,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 하나를 종류에 맞는 모양과 방향 화살표로 그린다. 회전 노드는 원, 고정 노드는 네모이고, 한 번 떠나면 사라지는 노드는 테두리를 끊어 그린다.
+        /// 노드 하나를 종류에 맞는 모양으로 그린다. 회전 노드는 물방울 모양, 고정 노드는 한 변이 뾰족한 오각형이며 뾰족한 쪽이 날아갈 방향이다. 한 번 떠나면 사라지는 노드는 테두리를 끊어 그린다.
         /// node 번호를 사용하며, 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 선을 만들고 _nodeLines, _nodeColors, _vanishT를 채운다.
         /// </summary>
         private void BuildNode(int node)
@@ -525,10 +523,10 @@ namespace EyeMaze
             LineRenderer[] lines;
             if (n.Kind == RingNodeKind.Rotating)
             {
-                lines = BuildNodeShape($"노드 {node}", _ringRoots[n.Ring], CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, NODE_SEGMENTS, 0f, _rotatingNodeColor, n.OneShot);
+                lines = BuildNodeShape($"노드 {node}", _ringRoots[n.Ring], CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, true, _rotatingNodeColor, n.OneShot);
                 _ringMovers[n.Ring].AddRange(lines);
             }
-            else lines = BuildNodeShape($"고정 노드 {node}", _drawing.transform, CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, 4, 45f, _fixedNodeColor, n.OneShot);
+            else lines = BuildNodeShape($"고정 노드 {node}", _drawing.transform, CellPoint(n.Ring, n.Sector), SectorAngle(n.Sector), n.Direction, false, _fixedNodeColor, n.OneShot);
             _nodeLines[node] = new List<LineRenderer>(lines);
             _nodeColors[node] = n.Kind == RingNodeKind.Rotating ? _rotatingNodeColor : _fixedNodeColor;
             _vanishT[node] = -1f;
@@ -615,20 +613,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드 모양 하나(다각형과 방향 세모)를 그린다. dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
-        /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 꼭짓점 수 corners, 첫 꼭짓점 각도 cornerOffset, color, dashed를 사용하며, 만든 선들을 반환한다.
+        /// 노드 모양 하나를 그린다. 테두리가 날아갈 쪽으로 뾰족하게 나와 방향을 가리킨다. 회전 노드는 물방울 모양, 고정 노드는 한 변이 뾰족한 오각형이다.
+        /// dashed면 테두리를 _oneShotDashes개 토막으로 끊어 그리고, 토막마다 둥근 선 끝을 뺀 길이로 그려 보이는 틈이 _oneShotDashFill대로 남게 한다.
+        /// 이름 shapeName, 부모 parent, 중심 center, 자리 각도 angle(도), direction, 둥근 노드인지 round, color, dashed를 사용하며, 만든 선들을 반환한다.
         /// </summary>
-        private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, int corners, float cornerOffset, Color color, bool dashed)
+        private LineRenderer[] BuildNodeShape(string shapeName, Transform parent, Vector3 center, float angle, RingFlyDirection direction, bool round, Color color, bool dashed)
         {
             List<LineRenderer> made = new List<LineRenderer>();
-            Vector3[] points = new Vector3[corners];
             float nodeRadius = _nodeRadius * SizeScale;
-            float radius = corners == NODE_SEGMENTS ? nodeRadius : nodeRadius * 1.25f;
-            for (int i = 0; i < corners; i++) points[i] = center + Shapes.Polar(radius, cornerOffset + 360f * i / corners);
+            Vector3 dir = NodeDirection(direction, angle);
+            Vector3[] points = round ? TeardropPoints(center, dir, nodeRadius) : PointedSquarePoints(center, dir, nodeRadius);
             if (dashed)
             {
                 const int DASH_POINTS = 8;
-                float perimeter = Vector3.Distance(points[0], points[1]) * corners;
+                float perimeter = Perimeter(points);
                 // 둥근 선 끝은 선 두께의 절반씩 토막 밖으로 나오므로, 그만큼 안쪽에서 시작하고 끝내야 보이는 틈이 줄지 않는다.
                 float cap = _nodeWidth * 0.5f / perimeter;
                 float share = 1f / _oneShotDashes;
@@ -638,7 +636,7 @@ namespace EyeMaze
                     LineRenderer dash = CreateLine($"{shapeName} 토막 {d}", parent, _nodeWidth);
                     Vector3[] dashPoints = new Vector3[DASH_POINTS];
                     float start = d * share + (share * _oneShotDashFill - drawn) * 0.5f;
-                    for (int k = 0; k < DASH_POINTS; k++) dashPoints[k] = PolygonPoint(points, start + drawn * k / (DASH_POINTS - 1));
+                    for (int k = 0; k < DASH_POINTS; k++) dashPoints[k] = PolygonPoint(points, perimeter, start + drawn * k / (DASH_POINTS - 1));
                     Shapes.SetPoints(dash, dashPoints, false);
                     Shapes.SetColor(dash, color);
                     made.Add(dash);
@@ -651,32 +649,75 @@ namespace EyeMaze
                 Shapes.SetColor(outline, color);
                 made.Add(outline);
             }
-
-            // 방향은 속이 찬 세모로 그린다. 선분 하나를 밑변에서 끝으로 갈수록 폭이 0이 되게 그려 모서리가 각지게 한다.
-            Vector3 dir = NodeDirection(direction, angle);
-            float length = nodeRadius * _arrowLengthRatio;
-            LineRenderer arrow = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
-            arrow.numCapVertices = 0;
-            arrow.numCornerVertices = 0;
-            // 카메라를 향해 펴면 폭 방향이 비스듬해져 세모가 비틀리므로, 미로 평면 위에서 편다.
-            arrow.alignment = LineAlignment.TransformZ;
-            // 노드 선 굵기는 _nodeWidth 기준 배율로 바뀌므로, 밑변 폭은 _nodeWidth에 대한 비율로 굵기 곡선에 넣는다.
-            arrow.widthCurve = AnimationCurve.Linear(0f, nodeRadius * _arrowWidthRatio / _nodeWidth, 1f, 0f);
-            Shapes.SetPoints(arrow, new[] { center - dir * length * 0.45f, center + dir * length * 0.55f }, false);
-            Shapes.SetColor(arrow, color);
-            made.Add(arrow);
             return made.ToArray();
         }
 
         /// <summary>
-        /// 닫힌 다각형 둘레를 따라 t만큼 간 점을 구한다. 변마다 같은 몫으로 나눈다.
-        /// 꼭짓점 points, 둘레 비율 t(0~1)를 사용하며, 점을 반환한다.
+        /// 물방울 모양 테두리의 점들을 구한다. 원에서 날아갈 쪽에 뾰족한 끝을 두고, 끝에서 원에 닿는 접선으로 잇는다.
+        /// 중심 center, 날아갈 방향 dir, 원 반지름 radius, _tipRatio를 사용하며, 끝에서 시작해 한 바퀴 도는 점들을 반환한다.
         /// </summary>
-        private static Vector3 PolygonPoint(Vector3[] points, float t)
+        private Vector3[] TeardropPoints(Vector3 center, Vector3 dir, float radius)
         {
-            float along = Mathf.Repeat(t, 1f) * points.Length;
-            int edge = Mathf.Min(Mathf.FloorToInt(along), points.Length - 1);
-            return Vector3.Lerp(points[edge], points[(edge + 1) % points.Length], along - edge);
+            float tipDistance = radius * (1f + _tipRatio);
+            // 끝에서 그은 접선이 원에 닿는 자리는 날아갈 방향에서 이 각도만큼 벌어진다.
+            float touch = Mathf.Acos(radius / tipDistance) * Mathf.Rad2Deg;
+            float dirAngle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            Vector3[] points = new Vector3[NODE_SEGMENTS + 2];
+            points[0] = center + dir * tipDistance;
+            for (int i = 0; i <= NODE_SEGMENTS; i++)
+            {
+                float a = Mathf.Lerp(dirAngle + touch, dirAngle + 360f - touch, i / (float)NODE_SEGMENTS);
+                points[i + 1] = center + Shapes.Polar(radius, a);
+            }
+            return points;
+        }
+
+        /// <summary>
+        /// 한 변이 뾰족한 오각형 테두리의 점들을 구한다. 날아갈 쪽을 향한 네모의 앞 변 가운데를 앞으로 당겨 끝을 만든다.
+        /// 중심 center, 날아갈 방향 dir, 노드 반지름 radius, _tipRatio를 사용하며, 끝에서 시작해 한 바퀴 도는 점들을 반환한다.
+        /// </summary>
+        private Vector3[] PointedSquarePoints(Vector3 center, Vector3 dir, float radius)
+        {
+            // 원과 비슷한 크기로 보이게 네모 반 변을 원 반지름보다 조금 작게 둔다.
+            float half = radius * 0.88f;
+            Vector3 side = new Vector3(-dir.y, dir.x, 0f);
+            return new[]
+            {
+                center + dir * (half + radius * _tipRatio),
+                center + dir * half + side * half,
+                center - dir * half + side * half,
+                center - dir * half - side * half,
+                center + dir * half - side * half,
+            };
+        }
+
+        /// <summary>
+        /// 닫힌 다각형의 둘레 길이를 구한다.
+        /// 꼭짓점 points를 사용하며, 둘레 길이를 반환한다.
+        /// </summary>
+        private static float Perimeter(Vector3[] points)
+        {
+            float length = 0f;
+            for (int i = 0; i < points.Length; i++) length += Vector3.Distance(points[i], points[(i + 1) % points.Length]);
+            return length;
+        }
+
+        /// <summary>
+        /// 닫힌 다각형 둘레를 따라 t만큼 간 점을 구한다. 실제 길이로 나눠 변 길이가 달라도 고르게 간다.
+        /// 꼭짓점 points, 둘레 길이 perimeter, 둘레 비율 t(0~1)를 사용하며, 점을 반환한다.
+        /// </summary>
+        private static Vector3 PolygonPoint(Vector3[] points, float perimeter, float t)
+        {
+            float left = Mathf.Repeat(t, 1f) * perimeter;
+            for (int i = 0; i < points.Length; i++)
+            {
+                Vector3 a = points[i];
+                Vector3 b = points[(i + 1) % points.Length];
+                float edge = Vector3.Distance(a, b);
+                if (left <= edge || i == points.Length - 1) return Vector3.Lerp(a, b, edge > 0f ? Mathf.Clamp01(left / edge) : 0f);
+                left -= edge;
+            }
+            return points[0];
         }
 
         /// <summary>

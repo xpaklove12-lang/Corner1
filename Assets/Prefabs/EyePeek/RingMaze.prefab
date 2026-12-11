@@ -73,8 +73,8 @@ MonoBehaviour:
   _nodeWidth: 0.05
   _rotatingNodeColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   _fixedNodeColor: {r: 0.5, g: 1, b: 0.55, a: 1}
-  _oneShotDashes: 5
-  _oneShotDashFill: 0.5
+  _oneShotDashes: 8
+  _oneShotDashFill: 0.7
   _oneShotShake: 0.02
   _oneShotShakeEvery: 1.4
   _vanishSeconds: 0.35
