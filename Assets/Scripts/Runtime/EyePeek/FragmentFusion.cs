@@ -132,11 +132,11 @@ namespace EyeMaze
         [Tooltip("결론 문장이 동공 아래로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField] private float _conclusionOffset = 0f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.1f;
+        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
         [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 긴 문장은 글 크기를 줄여 이 너비에 맞춘다")]
-        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.7f;
+        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.9f;
         [Tooltip("결론 배경이 글 양옆으로 더 나가는 여백 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField, Min(0f)] private float _conclusionBackdropPadding = 0.1f;
+        [SerializeField, Min(0f)] private float _conclusionBackdropPadding = 0.03f;
         [Tooltip("새로 새겨진 글자가 처음 나타나는 크기 배율. 옅게 나타나 제 크기로 내려앉으며 진해진다")]
         [SerializeField, Min(1f)] private float _glyphStartScale = 1.4f;
         [Tooltip("새로 새겨진 글자가 제 크기로 내려앉는 시간(초)")]

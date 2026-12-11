@@ -7306,9 +7306,9 @@ MonoBehaviour:
   _shockWidth: 0.06
   _secondsPerChar: 0.08
   _conclusionOffset: 0
-  _conclusionSize: 0.1
-  _conclusionWidth: 1.7
-  _conclusionBackdropPadding: 0.1
+  _conclusionSize: 0.13
+  _conclusionWidth: 1.9
+  _conclusionBackdropPadding: 0.03
   _glyphStartScale: 1.4
   _glyphSettleSeconds: 0.15
   _releaseSeconds: 0.5
