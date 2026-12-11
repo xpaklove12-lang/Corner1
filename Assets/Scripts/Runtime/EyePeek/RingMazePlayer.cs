@@ -86,9 +86,9 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _flameFollow = 10f;
         [Tooltip("불꽃 밑동 색. 끝으로 갈수록 투명해진다")]
         [SerializeField] private Color _flameColor = new Color(0.35f, 0.7f, 1f, 0.8f);
-        [Tooltip("노드에 붙어 있을 때 영혼 크기 배율. 작게 하면 밑의 노드 모양과 방향 꺾쇠가 보인다. 1이면 줄이지 않는다")]
-        [SerializeField, Range(0.2f, 1f)] private float _restScale = 1f;
-        [Tooltip("노드에 붙거나 떠날 때 영혼 크기가 바뀌는 데 걸리는 시간(초)")]
+        [Tooltip("노드에 붙어 있을 때 영혼 진하기 배율. 낮추면 영혼이 비쳐 밑의 노드 모양과 방향 꺾쇠가 보인다. 1이면 그대로다")]
+        [SerializeField, Range(0.1f, 1f)] private float _restAlpha = 1f;
+        [Tooltip("노드에 붙거나 떠날 때 영혼 진하기가 바뀌는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _restSeconds = 0.15f;
 
         [Header("비행 미리보기")]
@@ -157,7 +157,7 @@ namespace EyeMaze
         // 불꽃 가닥 색과 지금 칠해 둔 영혼 진하기. 진하기가 바뀔 때만 불꽃 색을 다시 칠한다.
         private Gradient _flameGradient = new Gradient();
         private float _flameAlpha = -1f;
-        // 노드에 붙어 작아진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
+        // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
         private float _restT;
 
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
@@ -561,15 +561,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 보이게 작아지고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
-        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 크기 배율을 사용하며, _restT, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
+        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 비쳐 보이게 옅어지고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
+        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
         /// </summary>
         private void PlaceOrb()
         {
             Vector3 position;
             bool resting = _state == State.OnNode || _state == State.Changing;
             _restT = Mathf.MoveTowards(_restT, resting ? 1f : 0f, Time.deltaTime / _restSeconds);
-            float restSize = Mathf.Lerp(1f, _restScale, Mathf.SmoothStep(0f, 1f, _restT));
+            float restAlpha = Mathf.Lerp(1f, _restAlpha, Mathf.SmoothStep(0f, 1f, _restT));
             float size = _orbSize * _maze.SizeScale;
             float alpha = 1f;
             bool warpedNow = false;
@@ -577,7 +577,7 @@ namespace EyeMaze
             {
                 case State.Flying:
                 case State.Returning:
-                    size *= restSize;
+                    alpha *= restAlpha;
                     // 막힌 비행에서 마지막 칸 가운데를 지나 벽까지 간 정도. 돌아올 때는 벽에서 출발한다.
                     float beyond = _state == State.Flying ? _progress - (_path.Count - 1) : -_progress;
                     int reached;
@@ -619,8 +619,7 @@ namespace EyeMaze
                     break;
                 case State.Changing:
                     position = _maze.NodePosition(_node);
-                    size *= restSize;
-                    alpha = _stageChange.Appear * SoulAppear;
+                    alpha = _stageChange.Appear * SoulAppear * restAlpha;
                     break;
                 case State.Cleared:
                     // 영혼은 동공으로 빨려 들어간 뒤 다시 나오지 않는다.
@@ -630,7 +629,7 @@ namespace EyeMaze
                     break;
                 default:
                     position = _maze.NodePosition(_node);
-                    size *= restSize;
+                    alpha *= restAlpha;
                     break;
             }
             _orb.transform.position = position;
