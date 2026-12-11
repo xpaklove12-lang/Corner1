@@ -1,4 +1,4 @@
-# [개발중] 성공 정리 기록 뒤 제목으로 돌아가기
+# [완료] 성공 정리 기록 뒤 제목으로 돌아가기
 
 대상: OPEN-12, HOLO-19 · 영역: [시작 독백](../specs/opening.md), [상담 기록 모니터](../specs/consult-record.md)
 
@@ -79,9 +79,13 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 - [x] `AGENTS.md` 층 목록에 95
 - [x] 다 쓰면 모니터를 그대로 두고 그 위로 천천히 검게 (게임 흐름 설정, 모니터 그대로 두기와 바로 닫기, 95 캔버스의 검은 그림, FacilityEnd에서 켬)
 - [x] 상담 기록만 쓰는 모니터 (바탕 화면 설정, 관리자와 호출 버튼 없애기, FacilityEnd에서 켬)
-- [ ] Play에서 확인 방법대로 확인
-- [ ] 영역 스펙 반영, 작업 문서 완료
+- [x] Play에서 확인 방법대로 확인
+- [x] 영역 스펙 반영, 작업 문서 완료
 
 ## 결과
 
-완료할 때 쓴다.
+- OPEN-12: `ReturnToTitle`(검은 그림 칠하기, `ShowButton`, `GoToTitle`, 인사 글과 버튼 글), `MonitorUI`의 다 써도 그대로 두기(`BeginAloneTime`의 stayWhenRecorded, `UpdateCloseAfterSave`, `CloseNow`), `GameFlow._keepMonitorWhenRecorded`와 `RecordEnded`, `TitleScreen.ResetProgress`와 각 `ResetForNewGame`, `Loc/Scene.csv`의 `scene.returntotitle.button.0`, `scene.returntotitle.message.0`, FacilityEnd의 `타이틀로 돌아가기 UI` 캔버스(95)와 다음 씬 비우기, `AGENTS.md` 층 95.
+- HOLO-19: `MonitorDesktop._recordOnly`(`RecordOnly`, 다른 아이콘 숨기기와 누름 막기), `MonitorUI`의 관리자 목록 비우기와 `CallButtonShown`, FacilityEnd 모니터 인스턴스 덮어쓰기.
+- 확인한 것: 사용자가 완료로 해 달라고 했다. 그 전에 사용자 피드백으로 검어지는 시점(Esc 없이 바로), 속도(천천히), 모니터를 연 채로 검어지기를 차례로 고쳤다. 스펙 규칙 검사를 통과했다.
+- 확인하지 못한 것: 패드 입력, 언어를 바꿨을 때의 글 바뀜, 빌드한 실행 파일에서의 동작. 제목으로 돌아가 다시 시작했을 때 모든 진행 상태가 지워지는지는 코드로만 확인했다.
+- 씬 파일은 사용자의 요청으로 직접 썼다(OPEN-11과 같음).

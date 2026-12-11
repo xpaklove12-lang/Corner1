@@ -60,6 +60,15 @@ flowchart TD
 - 혼자 남아 기록을 쓰는 동안에는 쓰는 칸과 "Esc 닫기"를 뺀 화면 전체가 평상시 밝기의 35% 안팎으로 가라앉는다. 쓰는 칸은 밝은 테두리(4px)를 두른 가장 밝은 면이다.
 - 다 쓰면 원래 밝기로 돌아온다. 평상시에는 테두리를 두른 밝은 칸이 화면 어디에도 없다.
 
+### 상담 기록만 쓰는 모니터 (HOLO-19)
+
+FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 없다.
+
+- 바탕 화면에는 상담 기록 아이콘만 있다. 메모장, 휴지통, 상담 메뉴얼 아이콘은 보이지 않고 열 수 없다.
+- 상담 기록 창에서 ← →로 넘겨 볼 수 있는 사람은 이번 손님뿐이다. 관리자는 목록에 없고 상담 호출 버튼도 나오지 않는다.
+- 기록을 다 쓰면 모니터가 닫히지 않은 채 그 위로 화면이 검어진다([시작 독백](opening.md) OPEN-12).
+- 모니터마다 켜고 끄는 설정이고, FacilityEnd만 켠다.
+
 ### 창 비율에 맞춰 줄고 커지는 책상과 확대 화면 (HOLO-11)
 
 게임 창이 16:9가 아니어도 방, 책상, 모니터가 창 가운데 16:9 칸([화면 틀](screen-frame.md) FRAME-01) 안에 다 들어오고, 창 크기에 맞춰 함께 줄고 커진다. 모니터를 열면 확대 화면도 같은 칸 안에서 방 모니터와 겹친다.
@@ -113,6 +122,7 @@ flowchart TD
 | HOLO-04 | `HologramVisitors.NameHiddenNow` |
 | HOLO-06 | `HologramRecordBoard.CollectClues`, `HologramRecords.NoteClue` |
 | HOLO-07 | `HologramTone.Apply`, `HologramProfileView.DrawPerson`(프리팹 "쓰기 덮개"와 쓰기 색 목록) |
+| HOLO-19 | `MonitorDesktop.RecordOnly`, `MonitorUI.CallButtonShown`, FacilityEnd 모니터 인스턴스의 `_recordOnly` |
 | HOLO-11 | `CameraAspectFit.Fit`(메인 카메라 프리팹), 상담 기록 모니터 프리팹 "확대 화면"의 Canvas Scaler와 `ScreenFrameCanvas` |
 
 ### 메모
