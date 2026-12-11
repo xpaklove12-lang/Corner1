@@ -1,4 +1,4 @@
-# [개발중] 장면 전환, 퍼즐, 대사 시간을 로그에 남기기
+# [완료] 장면 전환, 퍼즐, 대사 시간을 로그에 남기기
 
 대상: DBG-07, DBG-08, DBG-09 · 영역: [디버그 창](../specs/debug-window.md)
 
@@ -59,15 +59,11 @@
   - 스토리 기믹(`StoryGimmick`): 열릴 때 시작, 방향 입력이 움직임, 확인 키가 스페이스바, 풀면 cleared, Esc로 그만두면 left.
 - 대사(DBG-09): 모든 글이 거치는 `Typewriter`가 줄이 나온 때, 다 찍힌 때, 바뀌거나 꺼진 때를 재 한 줄을 남긴다. 글 칸 이름(예: "반응")만 남기고 내용은 남기지 않는다. 대사 말고 `Typewriter`를 쓰는 글(상황 창, 선택지 글)도 같이 남는다.
 
-## 할 일
-
-- [x] 승인
-- [x] PlayMetrics 작성과 각 후크
-- [x] 컴파일 확인
-- [x] Play에서 장면 전환, 링 미로(left, cleared), 대사 줄 로그 확인
-- [ ] 프롤로그, 링 퍼즐, 스토리 기믹 로그는 Play에서 확인하지 못함
-- [ ] 스펙 반영과 완료 처리
-
 ## 결과
 
-완료할 때 쓴다.
+- DBG-07: `PlayMetrics.OnSceneLoaded`, `PlayMetrics.LogFirstScene`, `OpeningMonologue.Begin`, `OpeningMonologue.FinishMonologue`.
+- DBG-08: `PlayMetrics.PuzzleBegin`/`PuzzleEnd`, `RingMazePlayer`, `RingPuzzle`, `StoryGimmick`.
+- DBG-09: `Typewriter`의 줄 기록, `PlayMetrics.ChoiceShown`/`ChoiceMade`(`DialogueUI`, `DialogueRunner`, `FragmentDialogue`, `OpeningChoices`).
+- 확인한 것: 컴파일 오류 없음. Play(EyeMazeTest)에서 씬 시작·전환·끝, 링 미로의 진입·중도 포기·클리어(개발용 즉시 클리어), 대사 줄 시간, 파편 대화 선택지 시간.
+- 확인하지 못한 것: 프롤로그 시작·끝, 링 퍼즐, 스토리 기믹 퍼즐, 일반 대화와 시작 선택지의 기록. 후크만 달았다.
+- 바뀐 범위: 단서 조합과 파편 합치기는 퍼즐이 아니라 연출이라 뺐다.

@@ -1,4 +1,4 @@
-# [개발중] 플레이 기록을 분석용 JSON 파일로 남기기
+# [완료] 플레이 기록을 분석용 JSON 파일로 남기기
 
 대상: DBG-10 · 영역: [디버그 창](../specs/debug-window.md)
 
@@ -37,14 +37,9 @@ DBG-07~09의 기록을 사람이 읽는 로그 줄과 함께, 분석용 JSON 파
 
 `PlayMetrics.Emit`이 `[Metric]` 로그 한 줄과 JSON 한 줄을 함께 남긴다. JSON은 직접 조립한다(필드 수가 종류마다 달라서). 실행 ID는 12자리 무작위 값이다. 종료 중에는 시간이 되돌아가 값이 어긋나므로 남기지 않는다. 저장 폴더는 `FileLogSink.GetFolderPath`를 함께 쓴다.
 
-## 할 일
-
-- [x] Emit과 JSON 조립
-- [x] 컴파일, Play에서 씬, 퍼즐, 대사 줄 확인
-- [x] 분류(category), 대사 대기 시간, 선택지 시간 추가와 Play 확인
-- [ ] 프롤로그, 링 퍼즐, 스토리 기믹 로그는 Play에서 확인하지 못함
-- [ ] 스펙 반영과 완료 처리
-
 ## 결과
 
-완료할 때 쓴다.
+- DBG-10: `PlayMetrics.Emit`, `PlayMetrics.OpenJsonFile`. 사람이 읽는 로그 줄과 분석용 JSON 줄을 함께 남긴다.
+- 확인한 것: 컴파일 오류 없음. Play에서 session, scene, puzzle, dialogue 분류의 JSON 줄이 올바르게 나오고 종료 때 파일이 더 만들어지지 않는 것.
+- 확인하지 못한 것: 프롤로그(flow), 링 퍼즐, 스토리 기믹의 JSON 줄.
+- 남은 것: 저장 위치 이동, 서버로 보내는 출력처(동의와 끄기 옵션 포함)는 만들지 않았다.
