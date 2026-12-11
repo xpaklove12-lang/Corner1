@@ -15,13 +15,17 @@ namespace EyeMaze
         // 파동 선의 원 조각 수와 끝에서 투명해지는 구간
         private const int RIPPLE_SEGMENTS = 96;
         private const float RIPPLE_FADE_TAIL = 0.25f;
+        // 노드 스프라이트가 먼지를 날릴 둘레 점 수
+        private const int SPRITE_DUST_POINTS = 12;
 
-        // 옛 미로 선 하나와 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서 점들까지의 평균 거리, 먼지가 된 시점(음수면 아직)
+        // 옛 미로 선이나 노드 스프라이트 하나와 처음 색, 먼지를 날릴 월드 좌표 점들과 그 점들이 닫혀 있는지, 미로 가운데에서 점들까지의 평균 거리, 먼지가 된 시점(음수면 아직)
         private struct Ghost
         {
             public LineRenderer Line;
+            public SpriteRenderer Sprite;
             public Color Color;
             public Vector3[] Points;
+            public bool Loop;
             public float Mid;
             public float DustAt;
         }
@@ -173,11 +177,18 @@ namespace EyeMaze
                     _ghosts[i] = g;
                 }
                 float gone = g.DustAt < 0f ? 0f : Mathf.Clamp01((_t - g.DustAt) / _dustLineFadeSeconds);
-                g.Line.enabled = gone < 1f;
-                if (!g.Line.enabled) continue;
                 Color c = g.Color;
                 c.a *= 1f - gone;
-                Shapes.SetColor(g.Line, c);
+                if (g.Line != null)
+                {
+                    g.Line.enabled = gone < 1f;
+                    Shapes.SetColor(g.Line, c);
+                }
+                else
+                {
+                    g.Sprite.enabled = gone < 1f;
+                    g.Sprite.color = c;
+                }
             }
 
             if (_showNext)
@@ -230,7 +241,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로에서 지금 그림 묶음을 떼어 와 보이는 선마다 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서의 평균 거리를 기억한다.
+        /// 미로에서 지금 그림 묶음을 떼어 와 보이는 선과 노드 스프라이트마다 처음 색, 먼지를 날릴 월드 좌표 점들, 미로 가운데에서의 평균 거리를 기억한다.
         /// _maze를 사용하며, _ghostRoot와 _ghosts를 바꾼다.
         /// </summary>
         private void CaptureGhosts()
@@ -249,7 +260,18 @@ namespace EyeMaze
                     if (!line.useWorldSpace) points[i] = line.transform.TransformPoint(points[i]);
                     sum += ((Vector2)center.InverseTransformPoint(points[i])).magnitude;
                 }
-                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Mid = sum / points.Length, DustAt = -1f });
+                _ghosts.Add(new Ghost { Line = line, Color = line.startColor, Points = points, Loop = line.loop, Mid = sum / points.Length, DustAt = -1f });
+            }
+            // 노드 스프라이트는 그림 둘레를 따라 먼지를 날리도록 테두리 근처의 원을 점들로 삼는다.
+            foreach (SpriteRenderer sprite in _ghostRoot.GetComponentsInChildren<SpriteRenderer>(false))
+            {
+                if (!sprite.enabled || sprite.color.a <= 0.01f) continue;
+                Bounds bounds = sprite.bounds;
+                float radius = Mathf.Min(bounds.extents.x, bounds.extents.y) * 0.8f;
+                var points = new Vector3[SPRITE_DUST_POINTS];
+                for (int i = 0; i < points.Length; i++) points[i] = bounds.center + Shapes.Polar(radius, 360f * i / points.Length);
+                float mid = ((Vector2)center.InverseTransformPoint(bounds.center)).magnitude;
+                _ghosts.Add(new Ghost { Sprite = sprite, Color = sprite.color, Points = points, Loop = true, Mid = mid, DustAt = -1f });
             }
         }
 
@@ -306,7 +328,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 옛 미로 선 하나를 따라 그 선 색의 먼지 알갱이를 날린다. 알갱이는 천천히 흩어지며 가라앉고 작아지면서 사라진다.
+        /// 옛 미로 선이나 노드 스프라이트 하나를 따라 그 색의 먼지 알갱이를 날린다. 알갱이는 천천히 흩어지며 가라앉고 작아지면서 사라진다.
         /// g(선의 점들과 색), _dustPerLength, 먼지 빠르기, 남는 시간, 크기 설정을 사용하며, _dust에 알갱이를 내보낸다.
         /// </summary>
         private void EmitDust(Ghost g)
@@ -315,7 +337,7 @@ namespace EyeMaze
             if (pts.Length < 2) return;
             float length = 0f;
             for (int i = 1; i < pts.Length; i++) length += Vector3.Distance(pts[i - 1], pts[i]);
-            if (g.Line.loop) length += Vector3.Distance(pts[pts.Length - 1], pts[0]);
+            if (g.Loop) length += Vector3.Distance(pts[pts.Length - 1], pts[0]);
             int count = Mathf.Max(1, Mathf.RoundToInt(length * _dustPerLength));
             float grain = _maze.WallWidth * _dustSizeScale;
             for (int k = 0; k < count; k++)
@@ -323,7 +345,7 @@ namespace EyeMaze
                 float target = length * (k + Random.value) / count;
                 var emit = new ParticleSystem.EmitParams
                 {
-                    position = PointAlong(pts, g.Line.loop, target),
+                    position = PointAlong(pts, g.Loop, target),
                     velocity = Random.insideUnitCircle * _dustSpeed,
                     startLifetime = _dustSeconds * Random.Range(0.6f, 1.3f),
                     startSize = grain * Random.Range(0.7f, 1.8f),

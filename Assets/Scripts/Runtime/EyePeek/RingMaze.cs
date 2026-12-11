@@ -75,8 +75,8 @@ namespace EyeMaze
         [SerializeField, Min(0.3f)] private float _oneShotShakeEvery = 1.4f;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _vanishSeconds = 0.35f;
-        [Tooltip("사라지는 노드가 사라지며 굵어지는 선 두께 배율")]
-        [SerializeField, Min(1f)] private float _vanishWidthScale = 2.5f;
+        [Tooltip("사라지는 노드가 사라지며 커지는 배율")]
+        [SerializeField, Min(1f)] private float _vanishGrowScale = 1.4f;
         [Tooltip("워프홀 쌍마다의 색. 쌍 번호 순서로 쓰고, 모자라면 처음부터 다시 쓴다")]
         [SerializeField] private Color[] _warpColors =
         {
@@ -114,11 +114,7 @@ namespace EyeMaze
         // 새 미로가 나타나는 동안 원래 굵기와 색을 기억해 둔 선들. 다 나타나면 비운다.
         private readonly List<AppearLine> _appearLines = new List<AppearLine>();
         // 노드마다의 선과 색, 사라진 노드 비트, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
-        private List<LineRenderer>[] _nodeLines = new List<LineRenderer>[0];
         private RingNodeView[] _nodeViews = new RingNodeView[0];
-        // 노드 선마다 원래 색과 굵기. 사라졌다 돌아올 때와 사라지는 동안 이 값을 기준으로 한다.
-        private readonly Dictionary<LineRenderer, Color> _nodeLineColors = new Dictionary<LineRenderer, Color>();
-        private readonly Dictionary<LineRenderer, float> _nodeLineWidths = new Dictionary<LineRenderer, float>();
         private int _gone;
         private float[] _vanishT = new float[0];
         // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
@@ -236,20 +232,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 사라진 노드를 모두 되돌려 다시 보인다.
-        /// 입력값은 없으며, _gone, _vanishT, 노드 선의 보이는지, 색, 굵기를 바꾼다.
+        /// 입력값은 없으며, _gone, _vanishT, 노드 그림의 보이는지, 진하기, 크기를 바꾼다.
         /// </summary>
         public void ResetNodes()
         {
             _gone = 0;
-            for (int i = 0; i < _nodeLines.Length; i++)
+            for (int i = 0; i < _nodeViews.Length; i++)
             {
                 _vanishT[i] = -1f;
-                foreach (LineRenderer line in _nodeLines[i])
-                {
-                    line.enabled = true;
-                    line.widthMultiplier = _nodeLineWidths[line];
-                    Shapes.SetColor(line, _nodeLineColors[line]);
-                }
+                _nodeViews[i].gameObject.SetActive(true);
+                _nodeViews[i].SetLook(1f, 1f);
             }
             PaintRings();
         }
@@ -272,10 +264,7 @@ namespace EyeMaze
             _ringMovers = new List<LineRenderer>[0];
             _turns = new int[0];
             _shownTurns = new float[0];
-            _nodeLines = new List<LineRenderer>[0];
             _nodeViews = new RingNodeView[0];
-            _nodeLineColors.Clear();
-            _nodeLineWidths.Clear();
             _vanishT = new float[0];
             IsTurning = false;
             return old;
@@ -299,6 +288,11 @@ namespace EyeMaze
                 color.a *= a;
                 Shapes.SetColor(entry.Line, color);
             }
+            // 노드 그림은 놓인 층과 같은 단계에 진해진다.
+            for (int i = 0; i < _nodeViews.Length; i++)
+            {
+                if (_ringRoots.Length - Layout.Node(i).Ring == step) _nodeViews[i].SetLook(a, 1f);
+            }
         }
 
         /// <summary>
@@ -313,20 +307,17 @@ namespace EyeMaze
                 Shapes.SetColor(entry.Line, entry.Color);
             }
             _appearLines.Clear();
+            foreach (RingNodeView view in _nodeViews) view.SetLook(1f, 1f);
         }
 
         /// <summary>
-        /// 그림의 선마다 원래 굵기와 색, 나타나는 단계를 기억한다. 층 묶음 아래 선은 그 층, 노드 선은 노드의 층, 나머지는 미로 가운데에서의 평균 거리로 단계를 정한다.
-        /// _drawing, _ringRoots, _nodeLines, Layout을 사용하며, _appearLines를 채운다.
+        /// 그림의 선마다 원래 굵기와 색, 나타나는 단계를 기억한다. 층 묶음 아래 선은 그 층, 나머지는 미로 가운데에서의 평균 거리로 단계를 정한다. 노드 그림은 SetAppear가 따로 다룬다.
+        /// _drawing, _ringRoots를 사용하며, _appearLines를 채운다.
         /// </summary>
         private void CaptureAppearLines()
         {
             int rings = _ringRoots.Length;
             var steps = new Dictionary<LineRenderer, int>();
-            for (int i = 0; i < _nodeLines.Length; i++)
-            {
-                foreach (LineRenderer line in _nodeLines[i]) steps[line] = rings - Layout.Node(i).Ring;
-            }
             for (int r = 0; r < rings; r++)
             {
                 foreach (LineRenderer line in _ringRoots[r].GetComponentsInChildren<LineRenderer>(true)) steps[line] = rings - r;
@@ -507,10 +498,7 @@ namespace EyeMaze
                 }
             }
 
-            _nodeLines = new List<LineRenderer>[layout.NodeCount];
             _nodeViews = new RingNodeView[layout.NodeCount];
-            _nodeLineColors.Clear();
-            _nodeLineWidths.Clear();
             _vanishT = new float[layout.NodeCount];
             for (int i = 0; i < layout.NodeCount; i++) BuildNode(i);
             for (int i = 0; i < layout.WarpCount; i++) BuildWarp(i);
@@ -519,7 +507,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 노드 하나를 종류에 맞는 노드 프리팹으로 놓는다. 회전 노드는 그 층 묶음 아래에, 고정 노드는 미로 그림 아래에 놓고, 날아갈 방향과 사라지는 노드인지를 알려 준다.
-        /// node 번호와 노드 프리팹, SizeScale을 사용하며, _nodeViews, _nodeLines, _vanishT를 채우고 선마다 원래 색과 굵기를 기억한다. 속 채움은 고른 층에서 굵어지지 않게 층과 함께 도는 선 목록에서 뺀다.
+        /// node 번호와 노드 프리팹, SizeScale을 사용하며, _nodeViews와 _vanishT를 채운다.
         /// </summary>
         private void BuildNode(int node)
         {
@@ -532,9 +520,6 @@ namespace EyeMaze
             view.transform.localScale = Vector3.one * SizeScale;
             view.Setup(NodeDirection(n.Direction, SectorAngle(n.Sector)), n.OneShot);
             _nodeViews[node] = view;
-            _nodeLines[node] = view.AllLines();
-            foreach (LineRenderer line in _nodeLines[node]) RememberNodeLine(line, line.startColor);
-            if (rotating) _ringMovers[n.Ring].AddRange(view.StrokeLines());
             _vanishT[node] = -1f;
         }
 
@@ -551,8 +536,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 사라지는 중인 노드 그림을 한 프레임 진행한다. 선이 굵어지며 옅어지고, 다 사라지면 숨긴다.
-        /// Time.deltaTime, _vanishSeconds, _vanishWidthScale, 노드 선마다의 원래 색과 굵기를 사용하며, _vanishT와 노드 선의 굵기, 색, 보이는지를 바꾼다.
+        /// 사라지는 중인 노드 그림을 한 프레임 진행한다. 그림이 커지며 옅어지고, 다 사라지면 숨긴다.
+        /// Time.deltaTime, _vanishSeconds, _vanishGrowScale을 사용하며, _vanishT와 노드 그림의 진하기, 크기, 보이는지를 바꾼다.
         /// </summary>
         private void AnimateVanish()
         {
@@ -561,15 +546,10 @@ namespace EyeMaze
                 if (_vanishT[i] < 0f) continue;
                 _vanishT[i] += Time.deltaTime;
                 float u = Mathf.Clamp01(_vanishT[i] / _vanishSeconds);
-                foreach (LineRenderer line in _nodeLines[i])
-                {
-                    Color color = _nodeLineColors[line];
-                    color.a *= 1f - u;
-                    line.enabled = u < 1f;
-                    line.widthMultiplier = _nodeLineWidths[line] * Mathf.Lerp(1f, _vanishWidthScale, u);
-                    Shapes.SetColor(line, color);
-                }
-                if (u >= 1f) _vanishT[i] = -1f;
+                _nodeViews[i].SetLook(1f - u, Mathf.Lerp(1f, _vanishGrowScale, u));
+                if (u < 1f) continue;
+                _nodeViews[i].gameObject.SetActive(false);
+                _vanishT[i] = -1f;
             }
         }
 
@@ -628,16 +608,6 @@ namespace EyeMaze
                 Shapes.SetPoints(circle, points, true);
                 Shapes.SetColor(circle, color);
             }
-        }
-
-        /// <summary>
-        /// 노드 선 하나의 원래 색과 지금 굵기를 기억한다.
-        /// line과 color를 사용하며, _nodeLineColors와 _nodeLineWidths를 채운다.
-        /// </summary>
-        private void RememberNodeLine(LineRenderer line, Color color)
-        {
-            _nodeLineColors[line] = color;
-            _nodeLineWidths[line] = line.widthMultiplier;
         }
 
         /// <summary>
@@ -705,10 +675,7 @@ namespace EyeMaze
             _ringRoots = new Transform[0];
             _ringWalls = new List<LineRenderer>[0];
             _ringMovers = new List<LineRenderer>[0];
-            _nodeLines = new List<LineRenderer>[0];
             _nodeViews = new RingNodeView[0];
-            _nodeLineColors.Clear();
-            _nodeLineWidths.Clear();
             _vanishT = new float[0];
             _backdropShown = false;
             _backdropT = 0f;
@@ -731,8 +698,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
-        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 회전 노드와 워프홀을 굵게 그린다.
-        /// _selectedRing과 Layout을 사용하며, _ringWalls, _ringMovers, _selectedBand를 바꾼다.
+        /// 고른 층에는 띠를 깔고, 그 층과 함께 도는 워프홀을 굵게, 회전 노드를 크게 그린다.
+        /// _selectedRing과 Layout을 사용하며, _ringWalls, _ringMovers, 노드 그림의 고른 층 표시, _selectedBand를 바꾼다.
         /// </summary>
         private void PaintRings()
         {
@@ -742,7 +709,13 @@ namespace EyeMaze
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
                 foreach (LineRenderer line in _ringWalls[r]) Shapes.SetColor(line, color);
                 float scale = selected ? _selectedMoverWidthScale : 1f;
-                foreach (LineRenderer line in _ringMovers[r]) line.widthMultiplier = (_nodeLineWidths.TryGetValue(line, out float width) ? width : _nodeWidth) * scale;
+                foreach (LineRenderer line in _ringMovers[r]) line.widthMultiplier = _nodeWidth * scale;
+            }
+
+            for (int i = 0; i < _nodeViews.Length; i++)
+            {
+                RingNode n = Layout.Node(i);
+                _nodeViews[i].SetSelected(n.Kind == RingNodeKind.Rotating && n.Ring == _selectedRing);
             }
 
             _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
