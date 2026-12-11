@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-13`
+접두어 `OPEN` · 다음 번호 `OPEN-14`
 
 주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -9,6 +9,8 @@
 ```mermaid
 flowchart TD
     T[제목 화면 OPEN-11] -->|게임 시작 버튼| A
+    T -->|옵션 버튼| O[옵션 창 OPEN-13]
+    O -->|닫기| T
     A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[장소 선택 OPEN-10]
     C --> D[고른 장소를 넣어 독백 계속 OPEN-10]
     D --> B[첫 상담 시작]
@@ -26,6 +28,15 @@ flowchart TD
 - 한 번 누르면 넘어가는 동안 다시 눌리지 않는다.
 - 게임 이름과 버튼 글은 씬 문구 파일에 있어 언어를 바꾸면 따라 바뀐다.
 - 게임을 시작하면 앞서 한 게임의 진행 상태(켜진 플래그, 상담 기록, 대화 기록, 다시 하기 기억)를 처음으로 되돌린다. 어느 길로 제목에 와도 같다.
+
+### 제목 화면의 옵션 창 (OPEN-13)
+
+제목 화면의 "게임 시작" 아래 "옵션" 버튼을 누르면 가운데에 옵션 창이 뜬다. 전체, 음악, 효과음, 환경음 소리 크기([소리](sound.md) SND-25)와 대사 속도를 고른다.
+
+- 소리 크기는 슬라이더로 0~100을 10 단위로 고른다. 대사 속도는 `< 1배 >`처럼 1배, 1.5배, 2배 중에 고르고, 대화 창의 배속 버튼과 같은 값이다.
+- 마우스로도, 키보드와 패드로도 다룬다. 위아래로 줄을 고르고 좌우로 값을 바꾼다.
+- 닫기 버튼, Esc, 패드 B로 닫으면 옵션 버튼이 다시 골라진다. 창이 열린 동안 시작과 옵션 버튼은 눌리지 않는다.
+- 바꾼 값은 저장되어 게임을 다시 켜도 남는다. 옵션 창은 제목 화면에서만 연다.
 
 ### 기록 뒤 제목으로 돌아가기 (OPEN-12)
 
@@ -109,6 +120,7 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 ### 구성
 
 - 제목 화면은 빌드 0번 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`FacilityCall`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
+- 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
 - 기록 뒤 제목으로 돌아가기(`FacilityEnd`): 게임 흐름의 다음 씬을 비우고 "기록 뒤 모니터 그대로 두기"(`_keepMonitorWhenRecorded`)를 켠다. UI 묶음 아래 씬 전용 캔버스 `타이틀로 돌아가기 UI`(Sort Order 95, 홀로그램 큰 창 90 위)에 검은 그림, 처음에 꺼 둔 창, 인사 글과 버튼(TMP)이 있고 `ReturnToTitle`로 잇는다. 검어지는 시간(`_fadeSeconds`)과 제목 씬 이름은 그 인스펙터에 있다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
 - 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
@@ -122,6 +134,7 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
+| OPEN-13 | `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
 | OPEN-12 | `ReturnToTitle`, `MonitorUI.UpdateCloseAfterSave`, `MonitorUI.CloseNow`, `GameFlow.RecordEnded` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
