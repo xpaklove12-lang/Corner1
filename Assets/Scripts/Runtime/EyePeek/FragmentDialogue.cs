@@ -129,17 +129,16 @@ namespace EyeMaze
         public void HideNow() => Clear();
 
         /// <summary>
-        /// 떠 있는 대화 판(이름 칸 포함)의 위쪽 끝을 화면 좌표로 찾는다. 다른 화면 글이 대화 판에 가리지 않게 비켜 설 때 쓴다.
-        /// _panel, _nameBox의 자리와 대화 판 캔버스의 카메라를 사용하며, 대화 판이 다 내려가 있지 않으면 true를 반환하고 화면 y를 top에 넣는다.
+        /// 대화 판이 다 올라왔을 때의 위쪽 끝(이름 칸 포함)을 화면 좌표로 찾는다. 판이 내려가 있거나 이름 칸이 꺼져 있어도 같은 값을 내, 다른 화면 글이 처음부터 그 위에만 놓이게 한다.
+        /// _panel의 올라온 자리, _nameBox의 자리, 대화 판 캔버스의 카메라를 사용하며, 화면 y를 반환한다.
         /// </summary>
-        public bool TryGetScreenTop(out float top)
+        public float RaisedScreenTop()
         {
-            top = 0f;
-            if (!_panel.gameObject.activeInHierarchy || _panel.IsLowered) return false;
             Camera cam = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
-            top = ScreenTopOf((RectTransform)_panel.transform, cam);
-            if (_nameBox.activeInHierarchy) top = Mathf.Max(top, ScreenTopOf((RectTransform)_nameBox.transform, cam));
-            return true;
+            // 이름 칸은 판의 자식이라 판과 같은 거리만큼 올린다.
+            Vector3 offset = _panel.RaisedWorldOffset;
+            float top = ScreenTopOf((RectTransform)_panel.transform, cam, offset);
+            return Mathf.Max(top, ScreenTopOf((RectTransform)_nameBox.transform, cam, offset));
         }
 
         /// <summary>눈 실험의 대화 화면은 모은 단서를 읽는 동안이 아니면 입력을 받는다.</summary>
@@ -274,15 +273,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 칸의 네 모서리 중 가장 높은 화면 y를 찾는다.
-        /// rect와 캔버스 카메라 cam을 사용하며, 화면 y를 반환한다.
+        /// 칸을 월드 거리 offset만큼 옮겼을 때 네 모서리 중 가장 높은 화면 y를 찾는다.
+        /// rect, 캔버스 카메라 cam, offset을 사용하며, 화면 y를 반환한다.
         /// </summary>
-        private static float ScreenTopOf(RectTransform rect, Camera cam)
+        private static float ScreenTopOf(RectTransform rect, Camera cam, Vector3 offset)
         {
             Vector3[] corners = new Vector3[4];
             rect.GetWorldCorners(corners);
             float top = float.MinValue;
-            foreach (Vector3 corner in corners) top = Mathf.Max(top, RectTransformUtility.WorldToScreenPoint(cam, corner).y);
+            foreach (Vector3 corner in corners) top = Mathf.Max(top, RectTransformUtility.WorldToScreenPoint(cam, corner + offset).y);
             return top;
         }
 

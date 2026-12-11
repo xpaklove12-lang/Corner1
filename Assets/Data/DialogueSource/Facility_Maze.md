@@ -764,8 +764,8 @@ memo: (임시 글) 상담 실패 엔딩. 다 넘기면 게임오버 창이 뜬�
 ## fusion fac_key_elsewhere
 
 ```dialogue
-question: 그 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
-conclusion: 그녀는 사고가 났을 때 현장에 없었다.
+question: 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
+conclusion: 사고가 났을 때\n나디야는 현장에 없었다.
 ```
 
 언제까지 숨길 수 있을까

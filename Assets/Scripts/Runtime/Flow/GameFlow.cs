@@ -713,6 +713,8 @@ namespace EyeMaze
             _state = State.Encounter;
             if (_director != null)
             {
+                // Update 맨 앞에서 알린 값은 만남 전 상태라, 같은 프레임의 대화 화면이 책상 대화로 보도록 바로 다시 알린다.
+                _director.SetDeskTalk(DeskTalk);
                 _director.SetInputEnabled(true);
                 if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }

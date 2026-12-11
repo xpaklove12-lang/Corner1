@@ -143,7 +143,7 @@ namespace EyeMaze
                     "EyeMazeTest 마지막 스테이지. 풀고 목소리 대화를 넘긴 뒤 Space로 조합하면 가장 긴 결론이 새겨진다. 두 줄로 홍채 안에 들어오는지 본다.",
                     MoveToLongestConclusion),
                 new Fix(0, "대화창이 올라올 때 목소리 글이 위아래로 튐",
-                    "EyeMazeTest 대화가 있는 첫 세트의 마지막 스테이지. 풀면 목소리 글이 뜬 채 대화창이 오르내린다. 글이 튀지 않고 부드럽게 비키는지 본다.",
+                    "EyeMazeTest 대화가 있는 첫 세트의 마지막 스테이지. 풀면 목소리 글이 뜬 채 대화창이 오르내린다. 글이 처음부터 대화창 자리 위에 있고, 대화창이 오르내려도 움직이지 않는지 본다.",
                     MoveToFirstTalkVoice),
 
                 new Fix(1, "시작 독백 처음부터",

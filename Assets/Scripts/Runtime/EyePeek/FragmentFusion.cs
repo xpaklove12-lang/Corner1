@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -127,9 +128,11 @@ namespace EyeMaze
         [Tooltip("결론 문장을 한 글자 새기는 시간(초)")]
         [SerializeField, Min(0f)] private float _secondsPerChar = 0.08f;
         [Tooltip("결론 문장이 동공 아래로 떨어진 거리 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField] private float _conclusionOffset = 0.45f;
+        [SerializeField] private float _conclusionOffset = 0.38f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
-        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
+        [SerializeField, Min(0.01f)] private float _conclusionSize = 0.1f;
+        [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 문장이 이보다 길면 띄어쓰기 자리에서 줄을 나눠 홍채 안에 둔다")]
+        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.3f;
         [Tooltip("새로 새겨진 글자가 처음 나타나는 크기 배율. 옅게 나타나 제 크기로 내려앉으며 진해진다")]
         [SerializeField, Min(1f)] private float _glyphStartScale = 1.4f;
         [Tooltip("새로 새겨진 글자가 제 크기로 내려앉는 시간(초)")]
@@ -209,13 +212,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조각이 모여 합쳐지는 동안 화면 위쪽에 이번 조합의 의문 문장을 띄워 제자리에서 살짝씩 움직이게 하고, 결론 문장을 새기기 시작하면 내린다. 의문 자막이 없는 씬에서는 건너뛴다.
+        /// 조각이 모여 날아가는 동안 이번 조합의 의문 문장을 띄워 제자리에서 살짝씩 움직이게 하고, 조각이 동공에 들어가 합쳐지기 시작하면 내린다. 의문 자막이 없는 씬에서는 건너뛴다.
         /// _phase, 이번 차례의 의문, 움직임 설정을 사용하며, 자막의 보이는지와 글, 글의 자리를 바꾼다.
         /// </summary>
         private void ShowQuestion()
         {
             if (_question == null) return;
-            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling || _phase == Phase.Merging;
+            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
             string text = gathering ? QuestionOf(_step) : "";
             bool show = text.Length > 0;
             _question.SetShown(show, show ? Strings.Scene(text) : null);
@@ -505,7 +508,7 @@ namespace EyeMaze
                     break;
                 case Phase.Merging:
                     if (_t < _mergeSeconds) break;
-                    _conclusionText = Strings.Scene(ConclusionOf(_step));
+                    _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
                     _stamped = 0;
                     _glyphTimes.Clear();
                     _sealClock = -1f;
@@ -769,6 +772,55 @@ namespace EyeMaze
             rect.localRotation = Quaternion.Euler(0f, 0f, 45f + _wobbleAngle * Mathf.Sin(wobble * 1.7f));
             _result.color = color;
         }
+
+        /// <summary>
+        /// 결론 문장이 한 줄 최대 너비보다 길면 띄어쓰기 자리에서 줄을 나눈다. 두 줄이면 두 줄 길이가 가장 비슷한 자리에서, 그보다 길면 앞에서부터 채우며 나눈다.
+        /// 낱말 가운데에서 끊기지 않도록 글 칸의 자동 줄바꿈 대신 쓴다. 띄어쓰기가 없거나 대사에 줄바꿈을 직접 적었으면 그대로 둔다.
+        /// text, 바깥 반지름의 캔버스 길이 unit, _conclusionSize, _conclusionWidth를 사용하며, 결론 문장 글의 글자 크기를 바꾸고 나눈 문장을 반환한다.
+        /// </summary>
+        private string FitConclusion(string text, float unit)
+        {
+            // 대사에 줄바꿈을 직접 적었으면 그 자리를 그대로 쓴다.
+            if (text.IndexOf('\n') >= 0) return text;
+            _conclusionLabel.fontSize = _conclusionSize * unit;
+            float max = _conclusionWidth * unit;
+            if (WidthOf(text) <= max) return text;
+            string[] words = text.Split(' ');
+            if (words.Length < 2) return text;
+            // 두 줄로 들어가면 긴 쪽 줄이 가장 짧아지는 자리에서 나눈다.
+            int best = -1;
+            float bestWidth = float.MaxValue;
+            for (int i = 1; i < words.Length; i++)
+            {
+                float longer = Mathf.Max(WidthOf(string.Join(" ", words, 0, i)), WidthOf(string.Join(" ", words, i, words.Length - i)));
+                if (longer < bestWidth) { bestWidth = longer; best = i; }
+            }
+            if (bestWidth <= max) return string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best);
+            // 두 줄로도 넘치면 앞에서부터 한 줄에 들어가는 만큼 채운다.
+            StringBuilder result = new StringBuilder(words[0]);
+            string line = words[0];
+            for (int i = 1; i < words.Length; i++)
+            {
+                string next = line + " " + words[i];
+                if (WidthOf(next) > max)
+                {
+                    result.Append('\n').Append(words[i]);
+                    line = words[i];
+                }
+                else
+                {
+                    result.Append(' ').Append(words[i]);
+                    line = next;
+                }
+            }
+            return result.ToString();
+        }
+
+        /// <summary>
+        /// 결론 문장 글의 지금 글자 크기로 한 줄 글의 너비를 잰다.
+        /// text와 _conclusionLabel의 글꼴과 크기를 사용하며, 캔버스 단위 너비를 반환한다.
+        /// </summary>
+        private float WidthOf(string text) => _conclusionLabel.GetPreferredValues(text).x;
 
         /// <summary>
         /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 다 새긴 순간 문장 전체가 한 번 커졌다가 내려앉는다.

@@ -249,6 +249,10 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - 대사판과 선택지판의 흰 선은 두께를 비슷하게 맞추고 짧게 튀어나온 손그림 선을 남긴다. 각 머티리얼에서 바탕 색과 투명도, 튀어나온 선의 양을 조절할 수 있다.
 - 필드 대화, 상황 대화판과 문 질문판도 공용 대사판과 같은 배경 그림을 쓴다. 문 질문판은 기존 자물쇠 흔들림에 맞춰 배경이 흔들린다.
 
+### 책상 대화판은 첫 줄부터 제자리 (DLG-81)
+
+책상 화면에서 손님이 앉아 첫 줄이 뜰 때, 대화판은 처음부터 책상 아래 판 자리에 나타난다. 미로 화면 판 자리에 넓게 한 번 보였다가 줄어들지 않는다.
+
 ### 책상 화면의 필드 글을 대화 칸으로 (DLG-82)
 
 책상 화면을 쓰는 씬에서 필드 글(혼자 남은 독백, 책상 대상을 눌렀을 때의 글 등)은 필드 글 상자 대신 상담 대화와 같은 대화 칸에 나온다. 그래서 씬마다 글자 크기와 자리가 달라 보이지 않는다.
@@ -352,6 +356,8 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 | DLG-78 | `DialoguePlatePlacement`, `DialogueUI.SetChoiceGlow` |
+| DLG-81 | `GameFlow.EnterEncounterNow` |
+
 | DLG-82 | `GameFlow.DeskFieldTalk`, `EncounterDialogueHost.SetFieldLine`, `GameFlowUI` |
 | DLG-56 | `DoorScreen.ShowHint`, `DoorScreen.Settled`, `MazeUI` |
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
