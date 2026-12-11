@@ -1,6 +1,10 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-26`
+<<<<<<< HEAD
+접두어 `SND` · 다음 번호 `SND-32`
+=======
+접두어 `SND` · 다음 번호 `SND-31`
+>>>>>>> dev
 
 세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
 
@@ -20,7 +24,7 @@ flowchart TD
 
 진행 중인 작업은 `docs/tasks/`의 `SND-` 작업 문서에 있다.
 
-### 소리 크기 조절 (SND-25)
+### 소리 크기 조절 (SND-31)
 
 전체, 음악, 효과음, 환경음 네 가지 소리 크기를 0에서 100까지 정한다. 제목 화면의 옵션 창([시작 독백](opening.md) OPEN-13)에서 바꾼다.
 
@@ -47,7 +51,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| SND-25 | `SoundVolume.Set`, `SoundVolume.ApplyAll` |
+| SND-31 | `SoundVolume.Set`, `SoundVolume.ApplyAll` |
 
 ### 메모
 

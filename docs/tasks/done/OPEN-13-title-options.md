@@ -1,6 +1,6 @@
 # [완료] 제목 화면의 옵션 창과 소리 크기 조절
 
-대상: OPEN-13, SND-25 · 영역: [시작 독백](../specs/opening.md), [소리](../specs/sound.md)
+대상: OPEN-13, SND-31 · 영역: [시작 독백](../specs/opening.md), [소리](../specs/sound.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     T[제목 화면 OPEN-11] -->|옵션 버튼| O[옵션 창 OPEN-13]
-    O -->|슬라이더| V[소리 크기 바뀜, 저장 SND-25]
+    O -->|슬라이더| V[소리 크기 바뀜, 저장 SND-31]
     O -->|대사 속도| S[대사 속도 바뀜, 저장]
     O -->|닫기나 Esc| T
 ```
@@ -39,7 +39,7 @@ flowchart TD
 - 창의 글은 화면 문구 파일에 두어 언어를 바꾸면 따라 바뀐다.
 - 옵션 창은 제목 화면에서만 연다. 게임 중에는 열 수 없다.
 
-### 소리 크기 조절 (SND-25)
+### 소리 크기 조절 (SND-31)
 
 전체, 음악, 효과음, 환경음 네 가지 소리 크기를 0에서 100까지 정한다.
 
@@ -64,7 +64,7 @@ flowchart TD
 
 ## 어떻게 만드나
 
-- 소리 크기(SND-25): `Assets/Scripts/Runtime/Sound/SoundVolume.cs`(정적 클래스). FMOD 프로젝트에 이미 있는 VCA(Master, BGM, AMB, SFX, UI)를 `RuntimeManager.GetVCA("vca:/…")`로 잡아 `setVolume`한다. 효과음 값은 SFX와 UI 두 VCA에 함께 넣는다. 값은 `TextSpeed`처럼 PlayerPrefs에 저장하고, 게임이 켜질 때(씬 로드 뒤 한 번) 저장된 값을 VCA에 넣어 어느 씬에서 Play해도 적용된다. 게임 코드는 지금처럼 FMOD를 모르고 `SoundVolume`만 부른다.
+- 소리 크기(SND-31): `Assets/Scripts/Runtime/Sound/SoundVolume.cs`(정적 클래스). FMOD 프로젝트에 이미 있는 VCA(Master, BGM, AMB, SFX, UI)를 `RuntimeManager.GetVCA("vca:/…")`로 잡아 `setVolume`한다. 효과음 값은 SFX와 UI 두 VCA에 함께 넣는다. 값은 `TextSpeed`처럼 PlayerPrefs에 저장하고, 게임이 켜질 때(씬 로드 뒤 한 번) 저장된 값을 VCA에 넣어 어느 씬에서 Play해도 적용된다. 게임 코드는 지금처럼 FMOD를 모르고 `SoundVolume`만 부른다.
 - VCA 확인: FMOD 프로젝트의 AMB, BGM, SFX, UI 버스가 각자 같은 이름의 VCA와 Master VCA에 걸려 있고, 빌드된 마스터 문자열 뱅크에 `vca:/` 경로가 있다. FMOD 쪽은 고치지 않는다. 런타임에 VCA를 찾지 못하면 경고만 남기고 넘어간다.
 - 옵션 창(OPEN-13): 제목 화면에서만 쓰므로 `Assets/Scripts/Runtime/Title/`에 둔다. 역할별로 셋으로 나눈다.
   - `OptionsWindow`: 창 열고 닫기, 첫 줄 고르기, Esc와 패드 B, 창 제목과 닫기 글. 제목 화면 오브젝트에 있다(창이 꺼져 있어도 Update가 돈다).
@@ -89,7 +89,8 @@ flowchart TD
 ## 결과
 
 - OPEN-13: `OptionsWindow`(열고 닫기, Esc와 패드 B), `VolumeOption`(소리 한 줄), `TextSpeedOption`(대사 속도 줄, 좌우 입력), `TitleScreen`의 옵션 버튼(`OpenOptions`, `CloseOptions`), `TextSpeed.Set`과 `LevelCount`, `Title` 씬의 옵션 버튼과 옵션 창, `Loc/Scene.csv`의 `scene.titlescreen.*` key 8개.
-- SND-25: `SoundVolume`(VCA 넣기, PlayerPrefs 저장, 첫 씬 뒤 한 번 적용).
+- SND-31: `SoundVolume`(VCA 넣기, PlayerPrefs 저장, 첫 씬 뒤 한 번 적용).
+- 소리 크기 조절은 처음에 SND-25로 만들었으나, dev의 링 미로 소리 작업이 SND-25~SND-30을 먼저 써서 SND-31로 바꿨다. 커밋 `4ee3502`, `14333e2`의 제목에는 SND-25로 남아 있다(`git log --grep=SND-25`).
 - 확인한 것: 사용자가 Play에서 옵션 창이 뜨는 것을 확인했다. 처음에는 새 스크립트가 컴파일되기 전에 Title 씬이 열려 창이 연결되지 않았고, 씬을 다시 연 뒤 됐다. FMOD 버스와 VCA 연결은 프로젝트 파일로 확인했다. 스펙 규칙 검사를 통과했다.
 - 확인하지 못한 것: 소리 크기가 실제로 들리는 크기를 바꾸는지, 키보드·패드 조작, 껐다 켠 뒤 값 유지, 언어를 바꿨을 때의 글 바뀜, 빌드한 실행 파일에서의 동작. 창 배치는 사용자가 따로 고치자고 하지 않았다.
 - 씬 파일은 이전처럼 직접 썼다.
