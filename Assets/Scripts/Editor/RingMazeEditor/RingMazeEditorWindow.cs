@@ -69,10 +69,15 @@ namespace EyeMaze.EditorTools
         void OnEnable()
         {
             Undo.undoRedoPerformed += OnUndoRedo;
+            SceneView.duringSceneGui += OnSceneGUI;
             wantsMouseMove = true;
         }
 
-        void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
+        void OnDisable()
+        {
+            Undo.undoRedoPerformed -= OnUndoRedo;
+            SceneView.duringSceneGui -= OnSceneGUI;
+        }
 
         void OnGUI()
         {
@@ -156,6 +161,8 @@ namespace EyeMaze.EditorTools
         {
             if (_so != null) _so.Update();
             _applier.CancelWarp();
+            // 창이 보이지 않아도 확인 씬 그림이 되돌린 값을 따라가게 한다.
+            if (_maze != null) _maze.RequestPreviewRefresh();
             Repaint();
         }
 
@@ -189,10 +196,7 @@ namespace EyeMaze.EditorTools
             if (e.type != EventType.MouseDown || e.button != 0 || !geo.Canvas.Contains(e.mousePosition)) return;
             if (geo.HitTest(e.mousePosition, out int ring, out int screen, out float fraction))
             {
-                _selRing = ring;
-                _selScreen = screen;
-                _status = _applier.Apply(_so, layout, _tool, ring, screen, fraction >= 0.5f);
-                RefreshReport(layout, false);
+                ApplyAtCell(layout, ring, screen, fraction >= 0.5f);
             }
             else
             {
@@ -202,6 +206,109 @@ namespace EyeMaze.EditorTools
             }
             e.Use();
             Repaint();
+        }
+
+        /// <summary>
+        /// 고른 칸을 선택하고 고른 도구를 그 칸에 적용한 뒤 검사와 확인 씬 그림을 새로 맞춘다. 창의 격자와 씬 화면이 함께 쓴다.
+        /// layout, 층, 화면 칸, 칸의 오른쪽 절반인지를 사용하며, 선택 상태, 알림 글, 스테이지 에셋을 바꾼다.
+        /// </summary>
+        private void ApplyAtCell(RingMazeLayout layout, int ring, int screen, bool rightHalf)
+        {
+            _selRing = ring;
+            _selScreen = screen;
+            _status = _applier.Apply(_so, layout, _tool, ring, screen, rightHalf);
+            RefreshReport(layout, false);
+            Repaint();
+        }
+
+        /// <summary>
+        /// 씬 화면 입력을 처리한다. 확인 씬이고 고치는 스테이지가 있을 때 마우스를 올린 칸을 밝히고, 클릭하면 고른 도구를 적용한다. 씬 화면 위에 도구 줄도 그린다.
+        /// view를 사용하며, 올린 칸 값과 스테이지 에셋을 바꾼다.
+        /// </summary>
+        private void OnSceneGUI(SceneView view)
+        {
+            if (_stage == null || _so == null || !RingMazeSceneLink.IsPreviewScene(_maze)) return;
+            RingMazeLayout layout = _stage.Layout;
+            if (layout.RingCount == 0) return;
+            Event e = Event.current;
+            Rect bar = DrawSceneToolbar();
+            bool overBar = bar.Contains(e.mousePosition);
+
+            bool hit = false;
+            int ring = -1;
+            int screen = -1;
+            float fraction = 0f;
+            if (!overBar && !e.alt) hit = RingMazeSceneGeometry.HitTest(_maze, layout, HandleUtility.GUIPointToWorldRay(e.mousePosition), out ring, out screen, out fraction);
+
+            if (e.type == EventType.Layout) HandleUtility.AddDefaultControl(GUIUtility.GetControlID(FocusType.Passive));
+            if (e.type == EventType.MouseMove || e.type == EventType.MouseDrag)
+            {
+                SetHover(hit ? ring : -1, hit ? screen : -1, fraction >= 0.5f);
+                view.Repaint();
+            }
+            else if (e.type == EventType.MouseDown && e.button == 0 && hit)
+            {
+                SetHover(ring, screen, fraction >= 0.5f);
+                ApplyAtCell(layout, ring, screen, fraction >= 0.5f);
+                e.Use();
+                view.Repaint();
+            }
+            if (e.type == EventType.Repaint) DrawSceneHighlights(layout);
+        }
+
+        /// <summary>
+        /// 올린 칸 값을 정한다. 바뀌면 창도 다시 그린다.
+        /// 층, 화면 칸, 오른쪽 절반인지를 사용하며, 올린 칸 값을 바꾼다.
+        /// </summary>
+        private void SetHover(int ring, int screen, bool right)
+        {
+            if (ring == _hoverRing && screen == _hoverScreen && right == _hoverRight) return;
+            _hoverRing = ring;
+            _hoverScreen = screen;
+            _hoverRight = right;
+            Repaint();
+        }
+
+        /// <summary>
+        /// 씬 화면 위쪽에 도구 줄과 놓을 방향 버튼, 알림 글을 그린다.
+        /// _tool과 _applier의 놓을 방향을 바꾸며, 줄이 차지한 영역을 반환한다.
+        /// </summary>
+        private Rect DrawSceneToolbar()
+        {
+            Rect area = new Rect(60f, 8f, 640f, 64f);
+            Handles.BeginGUI();
+            GUILayout.BeginArea(area);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUI.BeginChangeCheck();
+                _tool = (RingMazeTool)GUILayout.Toolbar((int)_tool, TOOL_LABELS, GUILayout.Height(26f), GUILayout.Width(480f));
+                if (EditorGUI.EndChangeCheck())
+                {
+                    _applier.CancelWarp();
+                    _status = TOOL_HINTS[(int)_tool];
+                    Repaint();
+                }
+                DrawDirectionButtons(22f, 40f);
+            }
+            if (_status.Length > 0) GUILayout.Label(_status, EditorStyles.helpBox);
+            GUILayout.EndArea();
+            Handles.EndGUI();
+            return area;
+        }
+
+        /// <summary>
+        /// 확인 씬의 씬 화면에 마우스를 올린 칸, 눌렀을 때 바뀔 벽 자리나 안쪽 경계, 고른 칸, 워프홀 첫 구멍을 덧그린다.
+        /// layout을 사용하며, 씬 화면에 그린다.
+        /// </summary>
+        private void DrawSceneHighlights(RingMazeLayout layout)
+        {
+            if (_selRing >= 0) RingMazeSceneGeometry.FillCell(_maze, layout, _selRing, _selScreen, new Color(1f, 0.8f, 0.2f, 0.22f));
+            if (_applier.WarpPending) RingMazeSceneGeometry.FillCell(_maze, layout, _applier.WarpRing, _applier.WarpScreen, new Color(0.9f, 0.3f, 0.9f, 0.35f));
+            if (_hoverRing < 0) return;
+            if (_tool != RingMazeTool.Select) RingMazeSceneGeometry.FillCell(_maze, layout, _hoverRing, _hoverScreen, new Color(1f, 1f, 1f, 0.16f));
+            Color accent = new Color(0.3f, 1f, 1f, 0.95f);
+            if (_tool == RingMazeTool.Wall) RingMazeSceneGeometry.DrawWallSpot(_maze, layout, _hoverRing, _hoverRight ? _hoverScreen + 1 : _hoverScreen, accent, 8f);
+            else if (_tool == RingMazeTool.Gap) RingMazeSceneGeometry.DrawInnerArc(_maze, layout, _hoverRing, _hoverScreen, accent, 6f);
         }
 
         /// <summary>
@@ -364,16 +471,25 @@ namespace EyeMaze.EditorTools
             EditorGUILayout.LabelField("놓을 방향", EditorStyles.boldLabel);
             using (new EditorGUILayout.HorizontalScope())
             {
-                foreach (RingFlyDirection d in RingMazeToolApplier.DIRECTION_ORDER)
-                {
-                    bool on = _applier.PlaceDirection == d;
-                    if (GUILayout.Toggle(on, GUIContent.none, GUI.skin.button, GUILayout.Width(54f), GUILayout.Height(30f)) && !on) _applier.PlaceDirection = d;
-                    Rect r = GUILayoutUtility.GetLastRect();
-                    if (Event.current.type != EventType.Repaint) continue;
-                    Handles.color = Color.white;
-                    // 칸의 맨 위에서 본 모양이라 위쪽이 바깥, 가운데 점이 동공 쪽이다.
-                    DrawArrow(r.center, 0f, d, 9f, 2.5f);
-                }
+                DrawDirectionButtons(30f, 54f);
+            }
+        }
+
+        /// <summary>
+        /// 놓을 방향 버튼 네 개를 한 줄로 그린다. 고른 방향이 새 노드의 처음 방향이 된다.
+        /// 버튼 높이 height와 너비 width를 사용하며, _applier의 놓을 방향을 바꾼다.
+        /// </summary>
+        private void DrawDirectionButtons(float height, float width)
+        {
+            foreach (RingFlyDirection d in RingMazeToolApplier.DIRECTION_ORDER)
+            {
+                bool on = _applier.PlaceDirection == d;
+                if (GUILayout.Toggle(on, GUIContent.none, GUI.skin.button, GUILayout.Width(width), GUILayout.Height(height)) && !on) _applier.PlaceDirection = d;
+                Rect r = GUILayoutUtility.GetLastRect();
+                if (Event.current.type != EventType.Repaint) continue;
+                Handles.color = Color.white;
+                // 칸의 맨 위에서 본 모양이라 위쪽이 바깥, 가운데 점이 동공 쪽이다.
+                DrawArrow(r.center, 0f, d, height * 0.3f, 2.5f);
             }
         }
 

@@ -44,6 +44,14 @@ flowchart TD
 - 왼쪽 목록은 열린 씬의 링 미로가 쓰는 스테이지다. 이름을 눌러 고치고, 순서를 옮기고, 빼고, 지금 스테이지를 더한다.
 - "확인 씬 열기"로 `RingMazeEditor` 씬을 연다. 고치는 스테이지가 씬 목록에 들어가 Play 없이 실제 그림으로 보이고 고칠 때마다 바뀌며, Play하면 그 스테이지를 해 볼 수 있다.
 
+### 씬 화면에서 바로 고치기 (PEEK-23)
+
+확인 씬의 씬 화면에서 실제 링 미로 그림을 눌러 바로 고친다.
+
+- 링 미로 위에 마우스를 올리면 칸과 벽 자리가 밝아지고, 클릭하면 창의 격자에서 누른 것과 똑같이 적용되어 그림이 바로 바뀐다.
+- 씬 화면 위쪽에 도구 줄과 놓을 방향 버튼이 떠서 창으로 가지 않고 도구를 바꾼다.
+- 에디터 창이 열려 있고 확인 씬일 때만 작동하며, 되돌리기는 창에서와 같다.
+
 ---
 
 ## 자세히
@@ -73,6 +81,7 @@ flowchart TD
 |---|---|
 | PEEK-21 | `RingMazeEditorWindow`, `RingMazeEditRules.CanPlaceFixed`, `RingMazeEditOps.ToggleWall` |
 | PEEK-22 | `RingMazeToolApplier.Apply`, `RingMazeStageFactory.Create`, `RingMazeSceneLink.OpenPreviewScene`, `RingMaze.RequestPreviewRefresh` |
+| PEEK-23 | `RingMazeSceneGeometry.HitTest`, `RingMazeEditorWindow.OnSceneGUI` |
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
 
 ### 메모
