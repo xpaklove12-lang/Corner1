@@ -18,7 +18,7 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _dashed;
         [Tooltip("날아갈 방향을 가리키는 꺾쇠를 담는 오브젝트. 꺾쇠 스프라이트는 이 오브젝트의 +X를 가리키게 두고, Setup이 이 오브젝트를 돌린다")]
         [SerializeField] private Transform _pointer;
-        [Tooltip("영혼이 이 노드에 서 있을 때 노드 모양을 따라 빛나는 표시")]
+        [Tooltip("영혼이 이 노드에 서 있을 때 노드 속을 가운데에서 가장자리로 차오르는 빛. 크기 1이 속 채움 크기다")]
         [SerializeField] private SpriteRenderer _restMark;
 
         [Header("고른 층")]

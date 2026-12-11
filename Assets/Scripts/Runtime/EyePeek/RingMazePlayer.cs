@@ -90,10 +90,10 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _restAlpha = 1f;
         [Tooltip("노드에 붙거나 떠날 때 영혼과 서 있음 표시가 바뀌는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _restSeconds = 0.15f;
-        [Tooltip("노드의 서 있음 표시가 맥박치며 어두워지는 폭 (진하기에 대한 비율). 표시가 노드 테두리 위에 겹치므로 크기는 바꾸지 않는다")]
-        [SerializeField, Range(0f, 1f)] private float _restPulse = 0.35f;
-        [Tooltip("노드의 서 있음 표시가 맥박치는 빠르기")]
-        [SerializeField, Min(0f)] private float _restPulseSpeed = 2.5f;
+        [Tooltip("노드의 서 있음 표시가 가운데에서 가장자리까지 한 번 차오르는 데 걸리는 시간(초). 차오르고 나면 처음부터 다시 차오른다")]
+        [SerializeField, Min(0.1f)] private float _restWaveSeconds = 1.4f;
+        [Tooltip("차오르기 시작할 때의 크기 (노드 속 크기에 대한 비율)")]
+        [SerializeField, Range(0f, 1f)] private float _restWaveStart = 0.15f;
 
         [Header("비행 미리보기")]
         [Tooltip("노드에 붙어 있을 때 지금 날아가면 지날 길을 그리는 선의 두께")]
@@ -645,13 +645,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 테두리 위에 겹쳐 테두리가 제 색으로 빛나게 하는 그림)를 밝기로 천천히 맥박치며 보이게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
-        /// 진하기 alpha(0~1), _node, 맥박 설정을 사용하며, 미로 노드들의 서 있음 표시를 바꾼다.
+        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 모양의 빛)가 가운데에서 가장자리로 서서히 차오르며 옅어지기를 되풀이하게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
+        /// 진하기 alpha(0~1), _node, _restWaveSeconds, _restWaveStart를 사용하며, 미로 노드들의 서 있음 표시를 바꾼다.
         /// </summary>
         private void PlaceRestMark(float alpha)
         {
-            float pulse = 1f - _restPulse * (0.5f + 0.5f * Mathf.Sin(Time.time * _restPulseSpeed));
-            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * pulse, 1f);
+            // 가운데에서 빠르게 퍼지다 가장자리에서 느려지고, 차오를수록 옅어져 다음 물결로 자연스럽게 이어진다.
+            float t = Mathf.Repeat(Time.time / _restWaveSeconds, 1f);
+            float grow = 1f - (1f - t) * (1f - t);
+            float fade = (1f - t) * Mathf.Clamp01(t / 0.15f);
+            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha * fade, Mathf.Lerp(_restWaveStart, 1f, grow));
         }
 
         /// <summary>

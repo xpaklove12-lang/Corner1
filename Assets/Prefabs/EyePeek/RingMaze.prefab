@@ -75,8 +75,6 @@ MonoBehaviour:
   _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
   _fixedNodePrefab: {fileID: 3763563413605201937, guid: e2402ae4d796cb145b06109fd751a2b4, type: 3}
   _warpPrefab: {fileID: 1817509217319657234, guid: c4a34257d9cb3bb4eaa64254a2623a71, type: 3}
-  _oneShotShake: 0.02
-  _oneShotShakeEvery: 1.4
   _vanishSeconds: 0.35
   _vanishGrowScale: 1.4
   _warpColors:
@@ -132,8 +130,8 @@ MonoBehaviour:
   _flameColor: {r: 0.35, g: 0.7, b: 1, a: 0.8}
   _restAlpha: 0
   _restSeconds: 0.15
-  _restPulse: 0.35
-  _restPulseSpeed: 2.5
+  _restWaveSeconds: 1.4
+  _restWaveStart: 0.15
   _previewWidth: 0.03
   _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.45}
   _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.45}
