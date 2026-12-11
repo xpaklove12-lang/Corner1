@@ -96,10 +96,12 @@ namespace EyeMaze
         [SerializeField] private Color _previewBlockedColor = new Color(1f, 0.45f, 0.45f, 0.5f);
         [Tooltip("층이 다 돈 뒤 미리보기 선이 나타나는 데 걸리는 시간(초). 층이 도는 동안에는 선을 숨긴다")]
         [SerializeField, Min(0.01f)] private float _previewFadeSeconds = 0.12f;
-        [Tooltip("미리보기 선 밑에 까는 테두리 선이 양쪽으로 더 나오는 두께. 0이면 테두리를 그리지 않는다")]
-        [SerializeField, Min(0f)] private float _previewOutlineWidth = 0.025f;
-        [Tooltip("미리보기 선 밑에 까는 테두리 선 색. 밝은 띠 위에서도 선이 구분되게 한다")]
-        [SerializeField] private Color _previewOutlineColor = new Color(0f, 0f, 0f, 0.8f);
+        [Tooltip("미리보기 점선에서 점 하나의 길이")]
+        [SerializeField, Min(0.01f)] private float _previewDashLength = 0.1f;
+        [Tooltip("미리보기 점선에서 점 사이 틈의 길이")]
+        [SerializeField, Min(0.01f)] private float _previewGapLength = 0.12f;
+        [Tooltip("미리보기 점선이 날아갈 쪽으로 흐르는 빠르기(초당 거리). 0이면 멈춰 있다")]
+        [SerializeField, Min(0f)] private float _previewDashFlow = 0.25f;
 
         [Header("궤적")]
         [Tooltip("날아간 자리에 남은 궤적이 사라지는 데 걸리는 시간(초)")]
@@ -127,11 +129,11 @@ namespace EyeMaze
         private RingFlight _flight;
         private LineRenderer _orb;
         private TrailRenderer _trail;
-        // 비행 미리보기 선들. 워프홀에서 선이 끊기므로 구간마다 하나씩 쓴다.
-        private List<LineRenderer> _previewLines = new List<LineRenderer>();
-        // 미리보기 선마다 그 밑에 까는 테두리 선. 번호가 _previewLines와 같다.
-        private List<LineRenderer> _previewOutlines = new List<LineRenderer>();
+        // 비행 미리보기 점선의 점들. 프레임마다 필요한 만큼 앞에서부터 쓰고 남는 것은 숨긴다.
+        private List<LineRenderer> _previewDashes = new List<LineRenderer>();
+        private int _previewDashUsed;
         private List<Vector3> _previewPoints = new List<Vector3>();
+        private List<Vector3> _dashPoints = new List<Vector3>();
         // 미리보기 선의 보이는 정도. 층이 도는 동안 0이 되고, 다 돌면 1까지 차오른다.
         private float _previewAlpha;
         // 지금 경로에서 공이 이미 지난 칸 번호. 워프로 건너뛴 칸을 지났는지 알아내는 데 쓴다.
@@ -695,13 +697,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 선으로 그린다. 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다.
+        /// 노드에 붙어 있을 때만 지금 회전으로 날아가면 지날 길을 점선으로 그린다. 워프홀에서는 선을 끊고 짝 구멍에서 다시 잇는다.
         /// 벽에 막히면 벽까지 그리고 막힘 색으로, 노드나 동공에 닿으면 미리보기 색으로 칠한다. 층이 도는 동안에는 숨기고, 다 돌면 서서히 나타낸다.
-        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 _previewLines의 점, 색, 보이는지를 바꾼다.
+        /// _state, _node, 미로 회전과 돌고 있는지를 사용하며, _previewAlpha와 _previewDashes의 점, 색, 보이는지를 바꾼다.
         /// </summary>
         private void PlacePreview()
         {
-            int used = 0;
+            _previewDashUsed = 0;
             // 미리보기는 다 돈 뒤의 회전으로 계산되므로, 층이 도는 동안 그리면 공보다 먼저 칸 단위로 튄다.
             bool settled = _state == State.OnNode && !_maze.IsTurning;
             _previewAlpha = settled ? Mathf.MoveTowards(_previewAlpha, 1f, Time.deltaTime / _previewFadeSeconds) : 0f;
@@ -717,7 +719,7 @@ namespace EyeMaze
                 {
                     if (path[k].Warped)
                     {
-                        DrawPreview(used++, color);
+                        DrawPreview(color);
                         _previewPoints.Add(_maze.FlightPoint(path[k], path[k], 0f));
                         continue;
                     }
@@ -728,68 +730,93 @@ namespace EyeMaze
                     RingFlyDirection direction = _maze.Layout.Node(_node).Direction;
                     for (int p = 1; p <= PREVIEW_SUBSTEPS; p++) _previewPoints.Add(_maze.WallPoint(path[path.Count - 1], direction, p / (float)PREVIEW_SUBSTEPS));
                 }
-                DrawPreview(used++, color);
+                DrawPreview(color);
             }
-            for (int k = used; k < _previewLines.Count; k++)
-            {
-                _previewLines[k].enabled = false;
-                _previewOutlines[k].enabled = false;
-            }
+            for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;
         }
 
         /// <summary>
-        /// 모아 둔 미리보기 점들로 선 하나와 그 밑의 테두리 선을 그리고 점 목록을 비운다. 점이 둘보다 적으면 그 선은 숨긴다.
-        /// 선 번호 index, color, _previewPoints, 테두리 두께와 색, _previewAlpha를 사용하며, 그 번호의 미리보기 선과 테두리 선을 바꾼다.
+        /// 모아 둔 미리보기 점들을 따라 점선을 그리고 점 목록을 비운다. 점선은 시간이 지나며 날아갈 쪽으로 흐른다.
+        /// color, _previewPoints, 점선 길이와 틈, 흐르는 빠르기, _previewWidth를 사용하며, _previewDashes와 _previewDashUsed를 바꾼다.
         /// </summary>
-        private void DrawPreview(int index, Color color)
+        private void DrawPreview(Color color)
         {
-            LineRenderer line = PreviewLine(index);
-            LineRenderer outline = _previewOutlines[index];
-            Vector3[] points = _previewPoints.ToArray();
-            line.enabled = points.Length >= 2;
-            line.widthMultiplier = _previewWidth * _maze.SizeScale;
-            Shapes.SetPoints(line, points, false);
-            Shapes.SetColor(line, color);
-
-            outline.enabled = line.enabled && _previewOutlineWidth > 0f;
-            if (outline.enabled)
+            int count = _previewPoints.Count;
+            if (count >= 2)
             {
-                outline.widthMultiplier = (_previewWidth + _previewOutlineWidth * 2f) * _maze.SizeScale;
-                Shapes.SetPoints(outline, points, false);
-                Color outlineColor = _previewOutlineColor;
-                outlineColor.a *= _previewAlpha;
-                Shapes.SetColor(outline, outlineColor);
+                float scale = _maze.SizeScale;
+                float width = _previewWidth * scale;
+                float dash = _previewDashLength * scale;
+                float period = dash + _previewGapLength * scale;
+                // 둥근 선 끝이 양쪽으로 두께의 절반씩 나오므로 그만큼 짧게 그려야 점 길이가 맞는다.
+                float drawn = Mathf.Max(dash - width, dash * 0.2f);
+                float[] along = new float[count];
+                for (int i = 1; i < count; i++) along[i] = along[i - 1] + Vector3.Distance(_previewPoints[i - 1], _previewPoints[i]);
+                float total = along[count - 1];
+                float offset = Mathf.Repeat(Time.time * _previewDashFlow * scale, period);
+                for (float start = offset - period; start < total; start += period)
+                {
+                    float from = Mathf.Max(0f, start);
+                    float to = Mathf.Min(total, start + drawn);
+                    if (to - from < 0.001f) continue;
+                    DrawDash(along, from, to, width, color);
+                }
             }
             _previewPoints.Clear();
         }
 
         /// <summary>
-        /// 번호에 맞는 미리보기 선을 찾고, 없으면 이 오브젝트 아래에 그 선과 밑에 깔 테두리 선을 함께 만든다.
-        /// 선 번호 index와 그리기 설정을 사용하며, 그 미리보기 LineRenderer를 반환하고 _previewLines, _previewOutlines를 채운다.
+        /// 미리보기 길을 따라 from에서 to 거리까지의 점 하나를 그린다. 그 사이의 꺾인 점도 넣어 원을 따라 휘게 한다.
+        /// 점마다의 누적 거리 along, 구간 from과 to, 두께 width, color, _previewPoints를 사용하며, 다음 점선 선 하나를 쓰고 _previewDashUsed를 늘린다.
         /// </summary>
-        private LineRenderer PreviewLine(int index)
+        private void DrawDash(float[] along, float from, float to, float width, Color color)
         {
-            while (_previewLines.Count <= index)
-            {
-                // 궤적과 같은 층에 두어 영혼 아래에 그린다. 노드에 붙어 있을 때는 궤적이 없다.
-                _previewOutlines.Add(MakePreviewLine($"비행 미리보기 테두리 {_previewLines.Count}", _sortingOrder - 2));
-                _previewLines.Add(MakePreviewLine($"비행 미리보기 {_previewLines.Count}", _sortingOrder - 1));
-            }
-            return _previewLines[index];
+            _dashPoints.Clear();
+            _dashPoints.Add(PreviewPointAt(along, from));
+            for (int i = 0; i < along.Length; i++)
+                if (along[i] > from && along[i] < to) _dashPoints.Add(_previewPoints[i]);
+            _dashPoints.Add(PreviewPointAt(along, to));
+
+            LineRenderer line = PreviewDash(_previewDashUsed++);
+            line.enabled = true;
+            line.widthMultiplier = width;
+            Shapes.SetPoints(line, _dashPoints.ToArray(), false);
+            Shapes.SetColor(line, color);
         }
 
         /// <summary>
-        /// 이 오브젝트 아래에 월드 좌표로 그리는 미리보기용 선 하나를 만든다.
-        /// 이름 lineName, 정렬 순서 sortingOrder, _lineMaterial을 사용하며, 만든 LineRenderer를 반환한다.
+        /// 미리보기 길에서 처음부터 distance만큼 간 점을 구한다.
+        /// 점마다의 누적 거리 along, distance, _previewPoints를 사용하며, 그 점을 반환한다.
         /// </summary>
-        private LineRenderer MakePreviewLine(string lineName, int sortingOrder)
+        private Vector3 PreviewPointAt(float[] along, float distance)
         {
-            GameObject go = new GameObject(lineName);
-            go.transform.SetParent(transform, false);
-            LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
-            line.useWorldSpace = true;
-            line.sortingOrder = sortingOrder;
-            return line;
+            for (int i = 1; i < along.Length; i++)
+            {
+                if (along[i] < distance) continue;
+                float length = along[i] - along[i - 1];
+                float t = length > 0f ? (distance - along[i - 1]) / length : 0f;
+                return Vector3.Lerp(_previewPoints[i - 1], _previewPoints[i], t);
+            }
+            return _previewPoints[along.Length - 1];
+        }
+
+        /// <summary>
+        /// 번호에 맞는 점선 선을 찾고, 없으면 이 오브젝트 아래에 월드 좌표로 그리는 선을 만든다.
+        /// 선 번호 index와 _lineMaterial, _sortingOrder를 사용하며, 그 LineRenderer를 반환하고 _previewDashes를 채운다.
+        /// </summary>
+        private LineRenderer PreviewDash(int index)
+        {
+            while (_previewDashes.Count <= index)
+            {
+                GameObject go = new GameObject($"비행 미리보기 점 {_previewDashes.Count}");
+                go.transform.SetParent(transform, false);
+                LineRenderer line = Shapes.Ensure(go, _lineMaterial, 4);
+                line.useWorldSpace = true;
+                // 궤적과 같은 층에 두어 영혼 아래에 그린다. 노드에 붙어 있을 때는 궤적이 없다.
+                line.sortingOrder = _sortingOrder - 1;
+                _previewDashes.Add(line);
+            }
+            return _previewDashes[index];
         }
     }
 }

@@ -6139,9 +6139,9 @@ MonoBehaviour:
   _orbSize: 0.2
   _orbColor: {r: 0.8, g: 0.95, b: 1, a: 1}
   _arrivedPulse: 0.4
-  _previewWidth: 0.07
-  _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.95}
-  _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.9}
+  _previewWidth: 0.03
+  _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.45}
+  _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.45}
   _sortingOrder: 13
 --- !u!114 &1900000014
 MonoBehaviour:
