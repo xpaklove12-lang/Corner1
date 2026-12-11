@@ -69,7 +69,7 @@ MonoBehaviour:
   _wallColor: {r: 1, g: 1, b: 1, a: 1}
   _fixedRingWallColor: {r: 1, g: 1, b: 1, a: 1}
   _coreWallColor: {r: 1, g: 1, b: 1, a: 1}
-  _selectedWallColor: {r: 1, g: 1, b: 1, a: 1}
+  _selectedWallColor: {r: 1, g: 0.93, b: 0.6, a: 0.9}
   _selectedBandColor: {r: 1, g: 0.9, b: 0.4, a: 0.05}
   _nodeRadius: 0.17
   _rotatingNodePrefab: {fileID: 1784359435055585390, guid: b2eb87a5209f8d849b2ae2fab6f3d3ac, type: 3}
