@@ -416,7 +416,8 @@ namespace EyeMaze
                 label.fontSize = _chorusSize * unit;
                 float scale = Mathf.Lerp(0.6f, 1f, emerge) * Mathf.Lerp(1f, 0.5f, pull);
                 Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
-                label.rectTransform.anchoredPosition = avoid ? AboveFloor(label, position, scale, floor) : position;
+                if (avoid) position = AboveFloor(label, SquashAboveFloor(pupil, position, (_chorusRadius + _chorusSpread + _bob) * unit + label.fontSize, floor), scale, floor);
+                label.rectTransform.anchoredPosition = position;
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
                 color.a *= emerge * endAlpha * (1f - _chorusPullFade * pull) * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_chorusT * 2f + i * 1.7f)));
@@ -709,7 +710,8 @@ namespace EyeMaze
                 label.fontSize = _lineSize * unit;
                 float scale = Mathf.Lerp(0.6f, 1f, emerge);
                 Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
-                label.rectTransform.anchoredPosition = avoid ? AboveFloor(label, position, scale, floor) : position;
+                if (avoid) position = AboveFloor(label, SquashAboveFloor(pupil, position, (_orbitRadius + _bob) * unit + label.fontSize, floor), scale, floor);
+                label.rectTransform.anchoredPosition = position;
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
                 color.a *= emerge * voiceAlpha * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_t * 2f + i * 1.7f)));
@@ -845,7 +847,22 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 글의 아래 끝이 floor보다 내려가지 않게 자리를 위로 올린다. 대화창에 글이 가리지 않게 한다.
+        /// 글들이 도는 원이 대화창 위까지 내려가면, 원 전체를 대화창 위 공간에 맞게 세로로 눌러 자리를 옮긴다.
+        /// 줄마다 따로 올리면 아래쪽 줄들이 같은 높이에 모여 겹치므로, 원의 맨 위는 두고 위아래 순서와 간격 비율은 지킨 채 줄인다.
+        /// 동공의 캔버스 자리 pupil, 글 자리 position, 원 가운데에서 글 가장자리까지의 가장 먼 거리 reach, floor를 사용하며, 옮긴 자리를 반환한다.
+        /// </summary>
+        private static Vector2 SquashAboveFloor(Vector2 pupil, Vector2 position, float reach, float floor)
+        {
+            float top = pupil.y + reach;
+            float lowest = pupil.y - reach;
+            if (lowest >= floor || top <= floor) return position;
+            float squash = (top - floor) / (top - lowest);
+            position.y = top - (top - position.y) * squash;
+            return position;
+        }
+
+        /// <summary>
+        /// 글의 아래 끝이 floor보다 내려가지 않게 자리를 위로 올린다. 원을 눌러 옮긴 뒤에도 남는 글 높이만큼을 마저 막아 대화창에 글이 가리지 않게 한다.
         /// 글 칸 label의 글 높이와 기준점, 캔버스 자리 position, 크기 배율 scale, floor를 사용하며, 올린 자리를 반환한다.
         /// </summary>
         private static Vector2 AboveFloor(TMP_Text label, Vector2 position, float scale, float floor)
