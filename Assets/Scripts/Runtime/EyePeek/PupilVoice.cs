@@ -798,7 +798,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 칸이 잠깐 커졌다 돌아온다.
+        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 조각을 얻는 소리를 내고 칸이 잠깐 커졌다 돌아온다.
         /// stage와 pop, 칸 맡김을 사용하며, 칸 맡김과 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
         /// </summary>
         private void Fill(int stage, bool pop)
@@ -810,6 +810,8 @@ namespace EyeMaze
             if (slot < 0) return;
             _slots[slot].enabled = true;
             if (!pop) return;
+            // 빛이 칸에 닿아 조각이 튀어나올 때만 소리를 낸다.
+            GameSound.Play(SoundCue.FragmentPick);
             _popSlot = slot;
             _popT = 0f;
         }

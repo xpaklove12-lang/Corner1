@@ -37,11 +37,11 @@ MonoBehaviour:
   - _cue: 1
     _event:
       Guid:
-        Data1: -345688723
-        Data2: 1180386369
-        Data3: -1612691300
-        Data4: 2100709362
-      Path: event:/SFX/WakeInhale
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path:
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -478,6 +478,162 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+  - _cue: 38
+    _event:
+      Guid:
+        Data1: -1650390087
+        Data2: 1339742960
+        Data3: 602295172
+        Data4: 233846552
+      Path: event:/SFX/RingLayerTurn
+    _delaySeconds: 0
+    _minIntervalSeconds: 0.03
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 39
+    _event:
+      Guid:
+        Data1: 2138466954
+        Data2: 1095860883
+        Data3: -1617697915
+        Data4: 1476818786
+      Path: event:/SFX/SoulLaunch
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 40
+    _event:
+      Guid:
+        Data1: -404793823
+        Data2: 1210927628
+        Data3: -1398409567
+        Data4: -75708697
+      Path: event:/SFX/SoulLand
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 41
+    _event:
+      Guid:
+        Data1: -1197602293
+        Data2: 1292681463
+        Data3: 1804892824
+        Data4: -109071933
+      Path: event:/SFX/SoulBlocked
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 42
+    _event:
+      Guid:
+        Data1: 2033012750
+        Data2: 1200962439
+        Data3: 132532652
+        Data4: 368668527
+      Path: event:/SFX/SoulWarp
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 44
+    _event:
+      Guid:
+        Data1: -2050246559
+        Data2: 1321387883
+        Data3: -1847440476
+        Data4: -226982210
+      Path: event:/SFX/PupilCrack
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 45
+    _event:
+      Guid:
+        Data1: -611264381
+        Data2: 1200794764
+        Data3: 1760289700
+        Data4: 802687340
+      Path: event:/SFX/PupilBreak
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 46
+    _event:
+      Guid:
+        Data1: -925061796
+        Data2: 1189994608
+        Data3: -1175581302
+        Data4: -1714062008
+      Path: event:/SFX/PupilReseal
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 47
+    _event:
+      Guid:
+        Data1: -1401773713
+        Data2: 1208384001
+        Data3: -552366158
+        Data4: 1929663845
+      Path: event:/SFX/PupilBeat
+    _delaySeconds: 0.08
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 48
+    _event:
+      Guid:
+        Data1: 890081070
+        Data2: 1336224476
+        Data3: 1038875312
+        Data4: 971822374
+      Path: event:/SFX/LayerForm
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 49
+    _event:
+      Guid:
+        Data1: 2097761105
+        Data2: 1236179532
+        Data3: 1699438779
+        Data4: 1745833628
+      Path: event:/SFX/SoulAppear
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 50
+    _event:
+      Guid:
+        Data1: 1341785506
+        Data2: 1080182358
+        Data3: 1147609495
+        Data4: 690270043
+      Path: event:/SFX/OrbSpiral
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+  - _cue: 51
+    _event:
+      Guid:
+        Data1: -1909797535
+        Data2: 1103920638
+        Data3: 272551345
+        Data4: 1909689829
+      Path: event:/SFX/RingSelect
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
   _loops:
   - _loop: 0
     _event:
@@ -544,6 +700,10 @@ MonoBehaviour:
     _loop: 1
   - _sceneName: CounselorRoom
     _loop: 1
+  - _sceneName: EyeMazeTest
+    _loop: 3
+  - _sceneName: EyeMazeTest
+    _loop: 4
   _sceneLines:
   - _sceneId: special
     _sceneName: 
