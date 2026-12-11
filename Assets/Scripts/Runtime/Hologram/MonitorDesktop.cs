@@ -72,6 +72,8 @@ namespace EyeMaze
         [SerializeField] private Color _closeHoverColor = new Color32(150, 52, 52, 255);
         [Tooltip("씬을 시작할 때 상담 기록 창이 열려 있는지")]
         [SerializeField] private bool _startsOpen;
+        [Tooltip("상담 기록만 쓰는 모니터인지. 켜면 다른 프로그램 아이콘을 숨겨 열 수 없고, 관리자 보기와 상담 호출 버튼도 없다")]
+        [SerializeField] private bool _recordOnly;
 
         private int _openApp = NONE;
         private int _selectedIcon = NONE;
@@ -79,10 +81,16 @@ namespace EyeMaze
 
         /// <summary>상담 기록 프로그램 창이 열려 있는지</summary>
         public bool ProgramOpen => _openApp == RECORD_APP;
+        /// <summary>상담 기록만 쓰는 모니터인지</summary>
+        public bool RecordOnly => _recordOnly;
 
         void Awake()
         {
             _openApp = _startsOpen ? RECORD_APP : NONE;
+            // 상담 기록만 쓰는 모니터는 다른 프로그램 아이콘을 숨긴다.
+            if (_recordOnly)
+                for (int i = 0; i < _apps.Length; i++)
+                    if (i != RECORD_APP) _apps[i].Icon.gameObject.SetActive(false);
         }
 
         /// <summary>
@@ -109,7 +117,7 @@ namespace EyeMaze
             }
             int hit = NONE;
             for (int i = 0; i < _apps.Length; i++)
-                if (IsUnderMouse(_apps[i].Icon, mouse)) hit = i;
+                if ((!_recordOnly || i == RECORD_APP) && IsUnderMouse(_apps[i].Icon, mouse)) hit = i;
             float now = Time.unscaledTime;
             bool doubleClick = hit != NONE && hit == _selectedIcon && now - _lastIconClickAt <= _doubleClickSeconds;
             _lastIconClickAt = now;

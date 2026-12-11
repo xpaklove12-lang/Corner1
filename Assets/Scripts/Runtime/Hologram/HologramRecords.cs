@@ -55,6 +55,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 새 게임을 시작할 때 상담 기록 상태를 모두 지운다.
+        /// 입력값은 없으며, 만난 사람, 쓴 줄, 저장, 상담 수, 이름, 단서 순서, 실패 칸을 비운다.
+        /// </summary>
+        public static void ResetForNewGame() => ResetStatics();
+
+        /// <summary>
         /// 지금 상담 기록 상태 전체를 복사해 가져온다.
         /// 모든 상담 기록 상태를 사용하며, 복사한 상태를 반환한다.
         /// </summary>

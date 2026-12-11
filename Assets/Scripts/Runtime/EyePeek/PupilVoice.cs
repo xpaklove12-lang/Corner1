@@ -125,6 +125,24 @@ namespace EyeMaze
         [Tooltip("글자가 흩어지며 도는 최대 각도(도)")]
         [SerializeField, Range(0f, 360f)] private float _shatterSpin = 120f;
 
+        [Header("속마음이 바뀔 때")]
+        [Tooltip("한 줄의 앞 글자가 모두 부서져 사라지기까지의 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _morphBreakSeconds = 0.6f;
+        [Tooltip("한 줄의 새 글자가 모두 모여 또렷해지기까지의 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _morphFormSeconds = 0.8f;
+        [Tooltip("줄마다 바뀌기 시작하는 시간차(초)")]
+        [SerializeField, Min(0f)] private float _morphStagger = 0.15f;
+        [Tooltip("한 줄 안에서 글자끼리 움직이기 시작하는 때가 퍼진 정도 (0이면 한꺼번에, 클수록 왼쪽부터 한 글자씩)")]
+        [SerializeField, Range(0f, 0.95f)] private float _morphLetterSpread = 0.65f;
+        [Tooltip("글자가 흩날리는 거리 (미로 바깥 반지름에 대한 비율). 들켰을 때보다 작게 둔다")]
+        [SerializeField, Min(0f)] private float _morphDistance = 0.06f;
+        [Tooltip("글자가 흩날리는 방향이 위쪽에서 벌어지는 최대 각도(도)")]
+        [SerializeField, Range(0f, 180f)] private float _morphScatterAngle = 70f;
+        [Tooltip("글자가 흩날리며 도는 최대 각도(도)")]
+        [SerializeField, Range(0f, 360f)] private float _morphSpin = 30f;
+        [Tooltip("흩날린 글자가 줄어드는 크기 (원래 크기에 대한 비율)")]
+        [SerializeField, Range(0f, 1f)] private float _morphShrink = 0.4f;
+
         [Header("파편 칸")]
         [Tooltip("얻은 칸의 색")]
         [SerializeField] private Color _filledColor = new Color(0.4f, 0.65f, 1f, 1f);
@@ -168,6 +186,9 @@ namespace EyeMaze
         private float _chorusEndT = -1f;
         // 들켜 깨지기 시작한 뒤 지난 시간(음수면 깨지는 중 아님)
         private float _shatterT = -1f;
+        // 속마음이 바뀌기 전의 문구들과 바뀌기 시작한 뒤 지난 시간(음수면 바뀌는 중 아님)
+        private readonly List<string> _morphFrom = new List<string>();
+        private float _morphT = -1f;
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -276,6 +297,25 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 떠다니는 문구를 바꾼다. 떠 있는 줄마다 제자리에서 앞 글자가 부서지고, 그 자리에 새 글자가 모여 바뀐다. 떠 있는 목소리가 없거나 사라지는 중이면 새 문구가 동공에서 나온다. 깨지는 중이면 바꾸지 않는다.
+        /// lines(씬 문구 key 또는 원문)와 지금 문구를 사용하며, _morphFrom, _morphT, _chorusLines, 또는 BeginChorusLines가 바꾸는 상태를 바꾼다.
+        /// </summary>
+        public void ChangeChorusLines(IReadOnlyList<string> lines)
+        {
+            if (_shatterT >= 0f) return;
+            if (_chorusLines.Count == 0 || _chorusEndT >= 0f)
+            {
+                BeginChorusLines(lines);
+                return;
+            }
+            _morphFrom.Clear();
+            _morphFrom.AddRange(_chorusLines);
+            _chorusLines.Clear();
+            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
+            _morphT = 0f;
+        }
+
+        /// <summary>
         /// 조합 화면의 목소리를 끝낸다. immediate면 바로 숨기고, 아니면 옅어지며 사라진다.
         /// immediate를 사용하며, _chorusLines, _chorusEndT, ChorusPull, 글 칸의 보이는지를 바꾼다.
         /// </summary>
@@ -287,6 +327,8 @@ namespace EyeMaze
                 if (_chorusEndT < 0f) _chorusEndT = 0f;
                 return;
             }
+            _morphFrom.Clear();
+            _morphT = -1f;
             _chorusLines.Clear();
             _chorusEndT = -1f;
             _shatterT = -1f;
@@ -303,11 +345,14 @@ namespace EyeMaze
             if (_chorusLines.Count == 0 || _shatterT >= 0f) return;
             _shatterT = 0f;
             _chorusEndT = -1f;
+            // 바뀌던 중이면 새 문구로 바로 두고 깨뜨린다.
+            _morphFrom.Clear();
+            _morphT = -1f;
         }
 
         /// <summary>
-        /// 조합 화면의 목소리를 한 프레임 진행한다. 줄마다 동공에서 나와 안쪽과 바깥쪽 원을 번갈아 서서 천천히 돌고, ChorusPull만큼 가운데로 빨려 들며 옅어진다. 끝나는 중이면 옅어지다 숨긴다.
-        /// dt, 미로의 자리와 바깥 반지름, _chorusLines, ChorusPull, 목소리와 합쳐질 때 목소리 설정을 사용하며, _chorusT, _chorusEndT, 글 칸의 글, 자리, 크기, 진하기, 보이는지를 바꾼다.
+        /// 조합 화면의 목소리를 한 프레임 진행한다. 줄마다 동공에서 나와 안쪽과 바깥쪽 원을 번갈아 서서 천천히 돌고, ChorusPull만큼 가운데로 빨려 들며 옅어진다. 끝나는 중이면 옅어지다 숨기고, 문구가 바뀌는 중이면 줄마다 제자리에서 부서졌다 새 글자로 모인다.
+        /// dt, 미로의 자리와 바깥 반지름, _chorusLines, ChorusPull, 바뀌기 전 문구, 목소리와 합쳐질 때와 바뀔 때 설정을 사용하며, _chorusT, _chorusEndT, _morphT, 글 칸의 글, 자리, 크기, 진하기, 글자 꼭짓점, 보이는지를 바꾼다.
         /// </summary>
         private void AdvanceChorus(float dt)
         {
@@ -332,22 +377,35 @@ namespace EyeMaze
                     return;
                 }
             }
+            int newCount = Mathf.Min(_chorusLines.Count, _lines.Length);
+            int oldCount = _morphT >= 0f ? Mathf.Min(_morphFrom.Count, _lines.Length) : 0;
+            if (_morphT >= 0f)
+            {
+                _morphT += dt;
+                if (_morphT >= (Mathf.Max(newCount, oldCount) - 1) * _morphStagger + _morphBreakSeconds + _morphFormSeconds)
+                {
+                    _morphFrom.Clear();
+                    _morphT = -1f;
+                    oldCount = 0;
+                }
+            }
             Transform maze = _maze.transform;
             Vector2 pupil = ToCanvas(maze.position);
             float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
-            int count = Mathf.Min(_chorusLines.Count, _lines.Length);
+            int count = Mathf.Max(newCount, oldCount);
             float pull = Mathf.Clamp01(ChorusPull);
             bool avoid = TryDialogueFloor(unit, out float floor);
             for (int i = 0; i < _lines.Length; i++)
             {
                 TMP_Text label = _lines[i];
                 float age = _chorusT - i * _chorusInterval;
-                if (i >= count || age < 0f)
+                string text = MorphLine(i, newCount, oldCount, out float progress, out bool forming);
+                if (i >= count || age < 0f || text == null)
                 {
                     label.enabled = false;
                     continue;
                 }
-                if (label.text != _chorusLines[i]) label.text = _chorusLines[i];
+                if (label.text != text) label.text = text;
                 float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));
                 // 이웃한 줄이 겹치지 않게 안쪽과 바깥쪽 원을 번갈아 선다.
                 float ring = _chorusRadius + (i % 2 == 0 ? _chorusSpread : -_chorusSpread);
@@ -363,8 +421,77 @@ namespace EyeMaze
                 Color color = _labelColors[i];
                 color.a *= emerge * endAlpha * (1f - _chorusPullFade * pull) * (1f - _lineShimmer * 0.5f * (1f + Mathf.Sin(_chorusT * 2f + i * 1.7f)));
                 if (_shatterT >= 0f) ShatterLine(label, i, color, unit);
-                else label.color = color;
+                else
+                {
+                    // 색을 바꾸면 글 그림을 다시 만들므로, 색을 먼저 칠한 뒤 글자 꼭짓점을 옮긴다.
+                    label.color = color;
+                    if (forming ? progress < 1f : progress > 0f) MorphLetters(label, i, progress, forming, unit);
+                }
             }
+        }
+
+        /// <summary>
+        /// 속마음이 바뀌는 동안 줄 하나에 보일 글과 그 단계의 진행을 정한다. 줄마다 시간차를 두고, 앞 글자가 부서지는 단계 뒤에 새 글자가 모이는 단계가 온다. 앞이나 새 글이 없는 줄은 그 단계 동안 숨긴다.
+        /// 줄 번호 index, 새 줄 수 newCount, 앞 줄 수 oldCount, _morphT, _morphFrom, _chorusLines, 바뀔 때 설정을 사용하며, 보일 글(숨기면 null)을 반환하고 progress(그 단계의 진행 0~1)와 forming(모이는 단계인지)을 내보낸다.
+        /// </summary>
+        private string MorphLine(int index, int newCount, int oldCount, out float progress, out bool forming)
+        {
+            progress = 0f;
+            forming = false;
+            string next = index < newCount ? _chorusLines[index] : null;
+            if (_morphT < 0f) return next;
+            float local = _morphT - index * _morphStagger;
+            if (local < _morphBreakSeconds)
+            {
+                if (index >= oldCount) return null;
+                progress = Mathf.Clamp01(local / _morphBreakSeconds);
+                return _morphFrom[index];
+            }
+            forming = true;
+            progress = Mathf.Clamp01((local - _morphBreakSeconds) / _morphFormSeconds);
+            return next;
+        }
+
+        /// <summary>
+        /// 속마음이 바뀌는 동안 글자마다 따로 움직인다. 왼쪽부터 조금씩 어긋나게, 부서질 때는 글자가 작아지며 위로 흩날려 옅어지고, 모일 때는 흩날린 자리에서 작게 나타나 부드럽게 제자리로 내려앉는다.
+        /// label, 줄 번호 index, progress(단계 진행 0~1), forming(모이는 단계인지), unit과 바뀔 때 설정을 사용하며, 글 칸 글자의 꼭짓점과 진하기를 바꾼다.
+        /// </summary>
+        private void MorphLetters(TMP_Text label, int index, float progress, bool forming, float unit)
+        {
+            label.ForceMeshUpdate();
+            TMP_TextInfo info = label.textInfo;
+            int count = info.characterCount;
+            float spread = Mathf.Clamp(_morphLetterSpread, 0f, 0.95f);
+            // 캔버스 길이를 글 칸의 크기 배율로 나눠 글 칸 안의 길이로 바꾼다.
+            float reach = _morphDistance * unit / Mathf.Max(0.01f, label.rectTransform.localScale.x);
+            for (int c = 0; c < count; c++)
+            {
+                TMP_CharacterInfo ch = info.characterInfo[c];
+                if (!ch.isVisible) continue;
+                float seed = index * 31.7f + c * 7.3f + (forming ? 53.1f : 0f);
+                // 왼쪽 글자부터 움직이되, 글자마다 시작이 조금씩 어긋난다.
+                float order = count > 1 ? (float)c / (count - 1) : 0f;
+                float start = Mathf.Clamp01(order * 0.8f + Mathf.PerlinNoise(seed, 1.3f) * 0.2f) * spread;
+                float u = Mathf.Clamp01((progress - start) / (1f - spread));
+                float away = forming ? 1f - u : u;
+                float eased = away * away * (3f - 2f * away);
+                if (eased <= 0f) continue;
+                float angle = 90f + (Mathf.PerlinNoise(seed, 0.5f) - 0.5f) * 2f * _morphScatterAngle;
+                Vector3 move = Shapes.Polar(reach * Mathf.Lerp(0.6f, 1.2f, Mathf.PerlinNoise(0.5f, seed)) * eased, angle);
+                Quaternion turn = Quaternion.Euler(0f, 0f, (Mathf.PerlinNoise(seed, seed) - 0.5f) * 2f * _morphSpin * eased);
+                float size = Mathf.Lerp(1f, _morphShrink, eased);
+                TMP_MeshInfo mesh = info.meshInfo[ch.materialReferenceIndex];
+                Vector3 center = (mesh.vertices[ch.vertexIndex] + mesh.vertices[ch.vertexIndex + 2]) * 0.5f;
+                for (int v = 0; v < 4; v++)
+                {
+                    int k = ch.vertexIndex + v;
+                    mesh.vertices[k] = center + turn * ((mesh.vertices[k] - center) * size) + move;
+                    Color32 color = mesh.colors32[k];
+                    color.a = (byte)(color.a * (1f - eased));
+                    mesh.colors32[k] = color;
+                }
+            }
+            label.UpdateVertexData(TMP_VertexDataUpdateFlags.Vertices | TMP_VertexDataUpdateFlags.Colors32);
         }
 
         /// <summary>
@@ -671,7 +798,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 칸이 잠깐 커졌다 돌아온다.
+        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 조각을 얻는 소리를 내고 칸이 잠깐 커졌다 돌아온다.
         /// stage와 pop, 칸 맡김을 사용하며, 칸 맡김과 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
         /// </summary>
         private void Fill(int stage, bool pop)
@@ -683,6 +810,8 @@ namespace EyeMaze
             if (slot < 0) return;
             _slots[slot].enabled = true;
             if (!pop) return;
+            // 빛이 칸에 닿아 조각이 튀어나올 때만 소리를 낸다.
+            GameSound.Play(SoundCue.FragmentPick);
             _popSlot = slot;
             _popT = 0f;
         }

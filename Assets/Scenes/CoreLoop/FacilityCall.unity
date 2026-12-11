@@ -1759,7 +1759,7 @@ PrefabInstance:
       objectReference: {fileID: 1530680416}
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
-      value: FacilityEyeMaze
+      value: EyeMazeTest
       objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _cam
@@ -2293,7 +2293,6 @@ MonoBehaviour:
   _blocks: 0
   _height: 0.9
   _bodyColor: {r: 1, g: 1, b: 1, a: 1}
-  _lineAfterResolved: 
   _met: 0
   _resolved: 0
   _talkCsv: {fileID: 0}

@@ -135,12 +135,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 껍질을 깨뜨리기 시작한다. 원래 동공 그림을 끄고, 같은 크기와 색의 껍질 조각이 흩어지며 안의 구슬이 드러난다.
+        /// 껍질을 깨뜨리기 시작하고 깨지는 소리를 낸다. 원래 동공 그림을 끄고, 같은 크기와 색의 껍질 조각이 흩어지며 안의 구슬이 드러난다.
         /// 입력값은 없으며, _phase, _t, Crack, 원래 동공 그림의 켜짐을 바꾼다.
         /// </summary>
         public void Break()
         {
             if (_phase == Phase.Hidden) return;
+            GameSound.Play(SoundCue.PupilBreak);
             _pupilDrawing.enabled = false;
             _coreSize = 0f;
             _phase = Phase.Breaking;
@@ -160,7 +161,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 깨져 비어 있는 동공을 다시 봉인하기 시작한다. 껍질 조각이 돌아와 맞물리고, 금이 닫히고, 빛 알갱이가 모여들며 반짝이는 파편이 맺힌다.
+        /// 깨져 비어 있는 동공을 다시 봉인하기 시작하고, 파편이 다 맺힐 때까지 이어지는 다시 봉인 소리를 낸다. 껍질 조각이 돌아와 맞물리고, 금이 닫히고, 빛 알갱이가 모여들며 반짝이는 파편이 맺힌다.
         /// 입력값은 없으며, _phase, _t, Crack, 원래 동공 그림의 켜짐, Core 크기를 바꾼다.
         /// </summary>
         public void Reform()
@@ -168,10 +169,20 @@ namespace EyeMaze
             _phase = Phase.Reforming;
             _t = 0f;
             Crack = 1f;
+            GameSound.Play(SoundCue.PupilReseal);
             _orb.Lock = 0f;
             _pupilDrawing.enabled = false;
             _coreSize = 0f;
             Place();
+        }
+
+        /// <summary>
+        /// 원래 동공을 한 번 경련하듯 짧게 떨게 한다. 금과 새는 빛, 반짝이는 파편도 동공 자리를 따라 함께 떨린다.
+        /// 떨림 거리와 시간은 동공(_pupil)의 경련 설정을 사용하며, 동공의 경련 상태를 바꾼다.
+        /// </summary>
+        public void Twitch()
+        {
+            _pupil.Twitch();
         }
 
         /// <summary>
