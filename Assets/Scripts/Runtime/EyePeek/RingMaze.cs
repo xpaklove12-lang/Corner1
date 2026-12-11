@@ -732,16 +732,18 @@ namespace EyeMaze
             float length = nodeRadius * _pointerLengthRatio;
             float width = nodeRadius * _pointerWidthRatio;
             Vector3 side = new Vector3(-dir.y, dir.x, 0f);
+            float stroke = _nodeWidth * _pointerStrokeRatio;
             switch (_pointerStyle)
             {
                 case PointerStyle.Chevron:
-                    // 끝과 날개 끝의 한가운데가 노드 가운데에 오게 둔다.
-                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * length * 0.25f, dir, side, length * 0.5f, width * 0.5f), _pointerStrokeRatio, 4);
+                    // 날개 끝의 둥근 선 끝은 뒤로 튀어나오고 꺾인 끝은 앞으로 덜 나와, 점만 가운데에 두면 뒤로 치우쳐 보인다.
+                    // 그래서 끝과 날개 끝의 한가운데보다 선 두께의 절반만큼 앞으로 당겨 보이는 모양이 노드 가운데에 오게 한다.
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * (length * 0.25f + stroke * 0.5f), dir, side, length * 0.5f, width * 0.5f), _pointerStrokeRatio, 4);
                     break;
                 case PointerStyle.DoubleChevron:
-                    // 앞 꺾쇠 끝에서 뒤 꺾쇠 날개 끝까지의 한가운데가 노드 가운데에 오게 둔다.
-                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center - dir * length * 0.01f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
-                    AddPointerLine($"{shapeName} 둘째", parent, color, made, ChevronPoints(center + dir * length * 0.39f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    // 앞 꺾쇠 끝에서 뒤 꺾쇠 날개 끝까지의 한가운데를, 꺾쇠 하나일 때처럼 선 두께의 절반만큼 앞으로 당겨 둔다.
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * (-length * 0.01f + stroke * 0.5f), dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    AddPointerLine($"{shapeName} 둘째", parent, color, made, ChevronPoints(center + dir * (length * 0.39f + stroke * 0.5f), dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
                     break;
                 case PointerStyle.Dot:
                     // 아주 짧은 선에 둥근 끝을 달아 꽉 찬 점을 날아갈 쪽에 치우쳐 둔다.
