@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-21`
+접두어 `PEEK` · 다음 번호 `PEEK-23`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -24,6 +24,16 @@ flowchart TD
 - 회전 노드는 하늘색 원이고, 고정 노드는 놓인 칸 모양 그대로의 초록 판이다. 속은 옅게 차 있고, 가운데의 꺾쇠가 날아갈 방향을 가리키며, 뒤에 어두운 그림자가 깔린다. 한 번 떠나면 사라지는 노드는 테두리가 짧은 선으로 끊겨 있다.
 - 영혼이 노드에 서 있으면 영혼은 숨고 노드 속에 노드 모양의 빛이 가운데에서 가장자리로 되풀이해 차오르며, 날아가면 지날 길이 옅은 점선으로 흐른다. 고정 노드가 놓인 층을 돌리는 동안 그 고정 노드가 밝아지며 버틴다. 대화 중 동공 둘레를 도는 목소리 글은 대화창 위에서 겹치지 않는다.
 - 벽과 호는 막대 조각, 바탕과 고른 층 띠는 원 조각이고, 노드, 워프홀, 링 미로가 각각 프리팹이라 여러 씬이 같은 모양을 쓴다. 견본 씬 `RingNodeGallery`는 노드 종류를 모두 놓은 견본 스테이지를 Play 전에도 보여 준다.
+
+### 결론 문장은 눈 안에 (PEEK-21)
+
+조합 뒤 새기는 결론 문장은 홍채 안 너비를 넘으면 띄어쓰기 자리에서 줄을 바꿔 두 줄로 쓴다. 두 줄은 길이가 비슷하게 나누고 낱말 가운데에서 끊지 않으며, 흰자 위로 넘어가지 않는다.
+
+- 한 줄 최대 너비는 Inspector 값(미로 바깥 반지름에 대한 비율, 기본 1.6)으로 정한다. 이보다 짧은 결론은 한 줄이다.
+
+### 목소리 글이 대화창을 부드럽게 피함 (PEEK-22)
+
+동공의 목소리 글과 대화 중 심정 글은 대화창이 올라오면 대화창 위로 비키고, 내려가면 제자리로 돌아온다. 한 프레임에 튀지 않고 Inspector에서 정한 시간(기본 0.2초) 동안 옮겨 간다.
 
 ---
 
@@ -53,6 +63,8 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | PEEK-18 | `RingMaze.PlaceBar`, `RingMaze.PlaceArc`, `RingMaze.AnimateBackdrop`, `RingNodeView.Setup`, `RingMaze.BuildTile`, `RingWarpView.SetColor`, `RingMazePlayer.PlaceRestMark`, `RingMazePlayer.PlacePreview`, `RingMaze.AnimateHold`, `RingMazeStageChange.CaptureGhosts`, `RingMaze.RefreshEditPreview`, `PupilVoice.SquashAboveFloor` |
+| PEEK-21 | `FragmentFusion.FitConclusion` |
+| PEEK-22 | `PupilVoice.DialogueAvoid` |
 
 ### 메모
 

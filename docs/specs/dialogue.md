@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-81`
+접두어 `DLG` · 다음 번호 `DLG-82`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -249,6 +249,10 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - 대사판과 선택지판의 흰 선은 두께를 비슷하게 맞추고 짧게 튀어나온 손그림 선을 남긴다. 각 머티리얼에서 바탕 색과 투명도, 튀어나온 선의 양을 조절할 수 있다.
 - 필드 대화, 상황 대화판과 문 질문판도 공용 대사판과 같은 배경 그림을 쓴다. 문 질문판은 기존 자물쇠 흔들림에 맞춰 배경이 흔들린다.
 
+### 책상 대화판은 첫 줄부터 제자리 (DLG-81)
+
+책상 화면에서 손님이 앉아 첫 줄이 뜰 때, 대화판은 처음부터 책상 아래 판 자리에 나타난다. 미로 화면 판 자리에 넓게 한 번 보였다가 줄어들지 않는다.
+
 ## 레거시
 
 ### 미로 자막판 불길 등장 (DLG-79)
@@ -343,6 +347,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 | DLG-78 | `DialoguePlatePlacement`, `DialogueUI.SetChoiceGlow` |
+| DLG-81 | `GameFlow.EnterEncounterNow` |
 | DLG-56 | `DoorScreen.ShowHint`, `DoorScreen.Settled`, `MazeUI` |
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
 | DLG-58 | `MazeHud`, `GateInquiry.NextGate` |

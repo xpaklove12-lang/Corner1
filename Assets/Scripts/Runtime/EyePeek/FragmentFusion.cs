@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Text;
 
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -130,6 +131,8 @@ namespace EyeMaze
         [SerializeField] private float _conclusionOffset = 0.45f;
         [Tooltip("결론 문장 글 크기 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField, Min(0.01f)] private float _conclusionSize = 0.13f;
+        [Tooltip("결론 문장 한 줄의 최대 너비 (미로 바깥 반지름에 대한 비율). 문장이 이보다 길면 띄어쓰기 자리에서 줄을 나눠 홍채 안에 둔다")]
+        [SerializeField, Min(0.1f)] private float _conclusionWidth = 1.6f;
         [Tooltip("한 글자가 새겨질 때 그 글자가 커졌다 돌아오는 느낌을 주는, 새긴 직후 문장 전체의 크기 배율")]
         [SerializeField, Min(1f)] private float _stampPunch = 1.04f;
         [Tooltip("다음으로 넘어갈 때 결론 구슬과 결론 문장이 옅어지며 사라지는 시간(초)")]
@@ -494,7 +497,7 @@ namespace EyeMaze
                     break;
                 case Phase.Merging:
                     if (_t < _mergeSeconds) break;
-                    _conclusionText = Strings.Scene(ConclusionOf(_step));
+                    _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
                     _stamped = 0;
                     SetPhase(Phase.Stamping);
                     break;
@@ -752,6 +755,53 @@ namespace EyeMaze
             rect.localRotation = Quaternion.Euler(0f, 0f, 45f + _wobbleAngle * Mathf.Sin(wobble * 1.7f));
             _result.color = color;
         }
+
+        /// <summary>
+        /// 결론 문장이 한 줄 최대 너비보다 길면 띄어쓰기 자리에서 줄을 나눈다. 두 줄이면 두 줄 길이가 가장 비슷한 자리에서, 그보다 길면 앞에서부터 채우며 나눈다.
+        /// 낱말 가운데에서 끊기지 않도록 글 칸의 자동 줄바꿈 대신 쓴다. 띄어쓰기가 없으면 그대로 둔다.
+        /// text, 바깥 반지름의 캔버스 길이 unit, _conclusionSize, _conclusionWidth를 사용하며, 결론 문장 글의 글자 크기를 바꾸고 나눈 문장을 반환한다.
+        /// </summary>
+        private string FitConclusion(string text, float unit)
+        {
+            _conclusionLabel.fontSize = _conclusionSize * unit;
+            float max = _conclusionWidth * unit;
+            if (WidthOf(text) <= max) return text;
+            string[] words = text.Split(' ');
+            if (words.Length < 2) return text;
+            // 두 줄로 들어가면 긴 쪽 줄이 가장 짧아지는 자리에서 나눈다.
+            int best = -1;
+            float bestWidth = float.MaxValue;
+            for (int i = 1; i < words.Length; i++)
+            {
+                float longer = Mathf.Max(WidthOf(string.Join(" ", words, 0, i)), WidthOf(string.Join(" ", words, i, words.Length - i)));
+                if (longer < bestWidth) { bestWidth = longer; best = i; }
+            }
+            if (bestWidth <= max) return string.Join(" ", words, 0, best) + "\n" + string.Join(" ", words, best, words.Length - best);
+            // 두 줄로도 넘치면 앞에서부터 한 줄에 들어가는 만큼 채운다.
+            StringBuilder result = new StringBuilder(words[0]);
+            string line = words[0];
+            for (int i = 1; i < words.Length; i++)
+            {
+                string next = line + " " + words[i];
+                if (WidthOf(next) > max)
+                {
+                    result.Append('\n').Append(words[i]);
+                    line = words[i];
+                }
+                else
+                {
+                    result.Append(' ').Append(words[i]);
+                    line = next;
+                }
+            }
+            return result.ToString();
+        }
+
+        /// <summary>
+        /// 결론 문장 글의 지금 글자 크기로 한 줄 글의 너비를 잰다.
+        /// text와 _conclusionLabel의 글꼴과 크기를 사용하며, 캔버스 단위 너비를 반환한다.
+        /// </summary>
+        private float WidthOf(string text) => _conclusionLabel.GetPreferredValues(text).x;
 
         /// <summary>
         /// 결론 문장을 결론 구슬 아래에 새긴 글자만큼 보인다. 남은 글자는 투명하게 두어 줄 배치가 흔들리지 않게 하고, 글자가 새겨지는 동안 문장이 살짝 커졌다 돌아온다.
