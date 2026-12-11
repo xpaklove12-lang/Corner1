@@ -18,6 +18,8 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _dashed;
         [Tooltip("날아갈 방향을 가리키는 꺾쇠를 담는 오브젝트. 꺾쇠 스프라이트는 이 오브젝트의 +X를 가리키게 두고, Setup이 이 오브젝트를 돌린다")]
         [SerializeField] private Transform _pointer;
+        [Tooltip("영혼이 이 노드에 서 있을 때 노드 모양을 따라 빛나는 표시")]
+        [SerializeField] private SpriteRenderer _restMark;
 
         [Header("고른 층")]
         [Tooltip("층과 함께 도는 노드가 고른 층에 있을 때 커지는 배율")]
@@ -28,6 +30,8 @@ namespace EyeMaze
         private float _alpha = 1f;
         private float _grow = 1f;
         private bool _selected;
+        private Color _restBaseColor;
+        private bool _restCaptured;
 
         /// <summary>
         /// 날아갈 방향과 사라지는 노드인지에 맞춰 그림을 고른다. 사라지는 노드는 끊긴 테두리를, 보통 노드는 이어진 테두리를 보이고 꺾쇠를 방향으로 돌린다.
@@ -71,6 +75,25 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 영혼이 이 노드에 서 있음을 보이는 표시의 진하기와 크기를 정한다. 진하기가 0이면 숨긴다.
+        /// alpha(0~1)와 크기 배율 scale을 사용하며, _restMark의 색, 크기, 보이는지를 바꾼다.
+        /// </summary>
+        public void SetRest(float alpha, float scale)
+        {
+            if (!_restCaptured)
+            {
+                _restBaseColor = _restMark.color;
+                _restCaptured = true;
+            }
+            _restMark.enabled = alpha > 0.001f;
+            if (!_restMark.enabled) return;
+            Color color = _restBaseColor;
+            color.a *= alpha;
+            _restMark.color = color;
+            _restMark.transform.localScale = Vector3.one * scale;
+        }
+
+        /// <summary>
         /// 지금 진하기, 커지는 정도, 고른 층 여부를 그림에 적용한다. 처음 부를 때 스프라이트들의 원래 색을 기억한다.
         /// _alpha, _grow, _selected, _selectedScale을 사용하며, 스프라이트 색과 _body 크기를 바꾼다.
         /// </summary>
@@ -78,7 +101,8 @@ namespace EyeMaze
         {
             if (_sprites == null)
             {
-                _sprites = GetComponentsInChildren<SpriteRenderer>(true);
+                // 서 있음 표시는 SetRest가 따로 다루므로 뺀다.
+                _sprites = System.Array.FindAll(GetComponentsInChildren<SpriteRenderer>(true), sprite => sprite != _restMark);
                 _baseColors = new Color[_sprites.Length];
                 for (int i = 0; i < _sprites.Length; i++) _baseColors[i] = _sprites[i].color;
             }

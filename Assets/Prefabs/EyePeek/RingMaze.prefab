@@ -132,10 +132,8 @@ MonoBehaviour:
   _flameColor: {r: 0.35, g: 0.7, b: 1, a: 0.8}
   _restAlpha: 0
   _restSeconds: 0.15
-  _restRingPrefab: {fileID: 7706855911795502158, guid: e251fc073f08a0442a74dede192aa912, type: 3}
-  _restRingSize: 0.62
-  _restRingPulse: 0.06
-  _restRingPulseSpeed: 2.5
+  _restPulse: 0.06
+  _restPulseSpeed: 2.5
   _previewWidth: 0.03
   _previewColor: {r: 0.6, g: 0.9, b: 1, a: 0.45}
   _previewBlockedColor: {r: 1, g: 0.45, b: 0.45, a: 0.45}

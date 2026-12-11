@@ -86,18 +86,14 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _flameFollow = 10f;
         [Tooltip("불꽃 밑동 색. 끝으로 갈수록 투명해진다")]
         [SerializeField] private Color _flameColor = new Color(0.35f, 0.7f, 1f, 0.8f);
-        [Tooltip("노드에 붙어 있을 때 영혼 진하기 배율. 낮추면 영혼이 비쳐 밑의 노드 모양과 방향 꺾쇠가 보인다. 0이면 영혼은 숨고 빛 고리만 보인다")]
+        [Tooltip("노드에 붙어 있을 때 영혼 진하기 배율. 낮추면 영혼이 비쳐 밑의 노드 모양과 방향 꺾쇠가 보인다. 0이면 영혼은 숨고 노드의 서 있음 표시만 보인다")]
         [SerializeField, Range(0f, 1f)] private float _restAlpha = 1f;
-        [Tooltip("노드에 붙거나 떠날 때 영혼과 빛 고리가 바뀌는 데 걸리는 시간(초)")]
+        [Tooltip("노드에 붙거나 떠날 때 영혼과 서 있음 표시가 바뀌는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _restSeconds = 0.15f;
-        [Tooltip("노드에 붙어 있을 때 노드를 감싸는 빛 고리 프리팹. 비우면 고리를 그리지 않는다")]
-        [SerializeField] private SpriteRenderer _restRingPrefab;
-        [Tooltip("빛 고리 스프라이트를 키우는 크기. 층 수에 맞춘 크기 배율을 함께 곱한다")]
-        [SerializeField, Min(0.01f)] private float _restRingSize = 0.62f;
-        [Tooltip("빛 고리가 맥박치며 커졌다 작아지는 폭 (크기에 대한 비율)")]
-        [SerializeField, Range(0f, 0.5f)] private float _restRingPulse = 0.06f;
-        [Tooltip("빛 고리가 맥박치는 빠르기")]
-        [SerializeField, Min(0f)] private float _restRingPulseSpeed = 2.5f;
+        [Tooltip("노드의 서 있음 표시가 맥박치며 커졌다 작아지는 폭 (크기에 대한 비율)")]
+        [SerializeField, Range(0f, 0.5f)] private float _restPulse = 0.06f;
+        [Tooltip("노드의 서 있음 표시가 맥박치는 빠르기")]
+        [SerializeField, Min(0f)] private float _restPulseSpeed = 2.5f;
 
         [Header("비행 미리보기")]
         [Tooltip("노드에 붙어 있을 때 지금 날아가면 지날 길을 그리는 선의 두께")]
@@ -167,9 +163,6 @@ namespace EyeMaze
         private float _flameAlpha = -1f;
         // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
         private float _restT;
-        // 노드에 붙어 있을 때 노드를 감싸는 빛 고리와 프리팹의 원래 색
-        private SpriteRenderer _restRing;
-        private Color _restRingColor;
 
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
@@ -549,14 +542,6 @@ namespace EyeMaze
             }
             _noiseSeed = Random.Range(0f, 100f);
 
-            if (_restRingPrefab != null)
-            {
-                _restRing = Instantiate(_restRingPrefab, transform, false);
-                _restRing.name = "머무는 빛 고리";
-                _restRingColor = _restRing.color;
-                _restRing.enabled = false;
-            }
-
             GameObject trailObject = new GameObject("궤적");
             trailObject.transform.SetParent(go.transform, false);
             _trail = trailObject.AddComponent<TrailRenderer>();
@@ -580,8 +565,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 보이게 옅어지며 노드를 감싸는 빛 고리로 바뀌고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
-        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, 빛 고리, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
+        /// 상태에 맞는 자리에 플레이어 빛을 둔다. 노드에 붙어 있으면 노드를 따라 함께 돈다. 노드에 붙어 있는 동안에는 밑의 노드가 보이게 옅어지며 그 노드의 서 있음 표시가 켜지고, 빨려 드는 동안에는 동공 가운데에서 작아지고, 스테이지가 바뀌는 동안에는 시작 노드에서 새 미로와 함께 짙어진다.
+        /// _state, _node, _path, _progress, _arrivedTime, 스테이지 바뀜 장면의 나타난 정도, 쉴 때 진하기 배율을 사용하며, _restT, 노드의 서 있음 표시, _orb의 위치, 영혼의 일렁임, 궤적을 남길지를 바꾸고, 워프로 건너뛴 프레임에는 궤적을 지운다. 비행 미리보기도 다시 그린다.
         /// </summary>
         private void PlaceOrb()
         {
@@ -651,7 +636,7 @@ namespace EyeMaze
             }
             _orb.transform.position = position;
             PlaceSoul(position, size, alpha * Mathf.Lerp(1f, _restAlpha, rest), warpedNow);
-            PlaceRestRing(position, alpha * rest);
+            PlaceRestMark(alpha * rest);
             // 노드를 따라 층과 함께 돌 때는 궤적을 남기지 않고, 날아갈 때만 남긴다.
             _trail.emitting = (_state == State.Flying || _state == State.Returning) && !warpedNow;
             // 건너뛴 프레임에는 공을 옮긴 뒤 궤적을 지워, 두 구멍 사이에 선이 이어지지 않게 한다.
@@ -660,20 +645,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 노드에 붙어 있을 때 노드를 감싸는 빛 고리를 두고 천천히 맥박치게 한다. 영혼이 옅어지는 만큼 고리가 짙어져, 노드 모양을 가리지 않고 지금 자리를 보여 준다.
-        /// 고리 자리 position, 진하기 alpha(0~1), 빛 고리 크기와 맥박 설정, 미로의 크기 배율을 사용하며, _restRing의 자리, 크기, 색, 보이는지를 바꾼다.
+        /// 노드에 붙어 있을 때 그 노드의 서 있음 표시(노드 모양을 따라 빛나는 테두리)를 천천히 맥박치며 보이게 한다. 영혼이 옅어지는 만큼 표시가 짙어진다.
+        /// 진하기 alpha(0~1), _node, 맥박 설정을 사용하며, 미로 노드들의 서 있음 표시를 바꾼다.
         /// </summary>
-        private void PlaceRestRing(Vector3 position, float alpha)
+        private void PlaceRestMark(float alpha)
         {
-            if (_restRing == null) return;
-            _restRing.enabled = alpha > 0.001f;
-            if (!_restRing.enabled) return;
-            float pulse = 1f + _restRingPulse * Mathf.Sin(Time.time * _restRingPulseSpeed);
-            _restRing.transform.position = position;
-            _restRing.transform.localScale = Vector3.one * (_restRingSize * _maze.SizeScale * pulse);
-            Color color = _restRingColor;
-            color.a *= alpha;
-            _restRing.color = color;
+            float pulse = 1f + _restPulse * Mathf.Sin(Time.time * _restPulseSpeed);
+            _maze.SetRest(alpha > 0.001f ? _node : -1, alpha, pulse);
         }
 
         /// <summary>

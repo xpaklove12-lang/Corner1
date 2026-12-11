@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: ce0dcc65568de3d41a09d1407c58907e
+guid: 161e1d834446ae64585b673e5a5625f7
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1274452639019798485
-    second: SoulRing_0
+      213: 2659387962863901692
+    second: NodeRestCircle_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 512
+  spritePixelsToUnits: 853.3333
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: SoulRing_0
+      name: NodeRestCircle_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: b207a20c31c305ee0800000000000000
-      internalID: -1274452639019798485
+      spriteID: cfbd37e134b08e420800000000000000
+      internalID: 2659387962863901692
       vertices: []
       indices: 
       edges: []

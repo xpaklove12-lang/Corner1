@@ -240,6 +240,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 영혼이 서 있는 노드에 노드 모양을 따라 빛나는 표시를 보이고, 다른 노드의 표시는 숨긴다.
+        /// 노드 번호 node(-1이면 모두 숨김), 진하기 alpha, 크기 배율 scale을 사용하며, 노드 그림의 서 있음 표시를 바꾼다.
+        /// </summary>
+        public void SetRest(int node, float alpha, float scale)
+        {
+            for (int i = 0; i < _nodeViews.Length; i++) _nodeViews[i].SetRest(i == node ? alpha : 0f, scale);
+        }
+
+        /// <summary>
         /// 사라진 노드를 모두 되돌려 다시 보인다.
         /// 입력값은 없으며, _gone, _vanishT, 노드 그림의 보이는지, 진하기, 크기를 바꾼다.
         /// </summary>
