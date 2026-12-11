@@ -5,12 +5,12 @@ namespace EyeMaze
     /// <summary>
     /// 링 미로 노드 하나의 그림. 노드 프리팹의 뿌리에 붙어 속 채움, 테두리, 끊긴 테두리, 방향 꺾쇠 스프라이트를 묶는다.
     /// 링 미로는 칸마다 이 프리팹을 놓고 Setup으로 날아갈 방향과 사라지는 노드인지만 정한다. 모양과 색은 프리팹의 스프라이트에서 고친다.
-    /// 진하기, 커지는 정도, 고른 층 표시, 흔들림은 링 미로가 알려 주는 대로 그림 묶음에 적용한다.
+    /// 진하기, 커지는 정도, 고른 층 표시는 링 미로가 알려 주는 대로 그림 묶음에 적용한다.
     /// </summary>
     public class RingNodeView : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("노드 그림을 모두 담는 묶음. 흔들림과 크기 변화는 이 묶음에 준다")]
+        [Tooltip("노드 그림을 모두 담는 묶음. 크기 변화는 이 묶음에 준다")]
         [SerializeField] private Transform _body;
         [Tooltip("보통 노드의 이어진 테두리")]
         [SerializeField] private SpriteRenderer _outline;
@@ -42,15 +42,6 @@ namespace EyeMaze
             _outline.gameObject.SetActive(!oneShot);
             _dashed.gameObject.SetActive(oneShot);
             _pointer.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
-        }
-
-        /// <summary>
-        /// 노드 그림을 흔든다. offset만큼 그림 묶음을 옮긴다.
-        /// offset을 사용하며, _body의 로컬 위치를 바꾼다.
-        /// </summary>
-        public void SetShake(Vector3 offset)
-        {
-            _body.localPosition = offset;
         }
 
         /// <summary>

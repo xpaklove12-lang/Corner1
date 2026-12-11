@@ -76,10 +76,6 @@ namespace EyeMaze
         [SerializeField] private RingNodeView _fixedNodePrefab;
         [Tooltip("워프홀 구멍 프리팹. 놓인 층과 함께 돌고, 쌍마다 워프홀 색으로 칠한다")]
         [SerializeField] private RingWarpView _warpPrefab;
-        [Tooltip("사라지는 노드가 곧 부서질 듯 파르르 떠는 폭. 0이면 떨지 않는다")]
-        [SerializeField, Min(0f)] private float _oneShotShake = 0.02f;
-        [Tooltip("사라지는 노드가 한 번 떨고 다음에 떨 때까지의 시간(초)")]
-        [SerializeField, Min(0.3f)] private float _oneShotShakeEvery = 1.4f;
         [Tooltip("사라지는 노드가 옅어지며 사라지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _vanishSeconds = 0.35f;
         [Tooltip("사라지는 노드가 사라지며 커지는 배율")]
@@ -185,7 +181,6 @@ namespace EyeMaze
             }
             IsTurning = AnimateTurns();
             AnimateVanish();
-            AnimateShake();
             AnimateBackdrop();
         }
 
@@ -564,31 +559,6 @@ namespace EyeMaze
                 if (u < 1f) continue;
                 _nodeViews[i].gameObject.SetActive(false);
                 _vanishT[i] = -1f;
-            }
-        }
-
-        /// <summary>
-        /// 아직 남은 사라지는 노드를 _oneShotShakeEvery초마다 잠깐 파르르 떨게 한다. 노드마다 떠는 때를 어긋나게 한다.
-        /// Time.time, _oneShotShake, _oneShotShakeEvery, Layout, _gone을 사용하며, 그 노드 그림의 흔들림을 바꾼다.
-        /// </summary>
-        private void AnimateShake()
-        {
-            if (_oneShotShake <= 0f) return;
-            const float SHAKE_SECONDS = 0.3f;
-            const float SHAKE_SPEED = 45f;
-            for (int i = 0; i < _nodeViews.Length; i++)
-            {
-                if (!Layout.Node(i).OneShot) continue;
-                float phase = Mathf.Repeat(Time.time + i * 0.37f, _oneShotShakeEvery);
-                Vector3 offset = Vector3.zero;
-                if ((_gone & (1 << i)) == 0 && phase < SHAKE_SECONDS)
-                {
-                    // 떨기 시작할 때 가장 세고 점점 잦아든다.
-                    float amount = _oneShotShake * SizeScale * (1f - phase / SHAKE_SECONDS);
-                    float t = Time.time * SHAKE_SPEED;
-                    offset = new Vector3(Mathf.Sin(t + i), Mathf.Sin(t * 1.3f + i * 2f), 0f) * amount;
-                }
-                _nodeViews[i].SetShake(offset);
             }
         }
 
