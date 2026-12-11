@@ -47,6 +47,10 @@ namespace EyeMaze
         [Tooltip("맥박친 뒤 영혼이 작아지며 동공으로 빨려 들어가 사라지는 시간(초). 사라지면 스테이지가 바뀌는 장면이 시작된다")]
         [SerializeField, Min(0.01f)] private float _pullSeconds = 0.4f;
 
+        [Header("개발자 키")]
+        [Tooltip("누르면 지금 기억 조각 세트의 남은 미로를 다 푼 것으로 치고 그 세트의 대화로 바로 넘어가는 키. 에디터와 Development Build에서만 동작한다")]
+        [SerializeField] private Key _skipToTalkKey = Key.F2;
+
         [Header("그리기")]
         [SerializeField] private Material _lineMaterial;
         [Tooltip("영혼 크기의 기준. 속 빛, 빛무리, 불꽃 크기가 이 값을 따라 커진다")]
@@ -206,6 +210,11 @@ namespace EyeMaze
                 if (_seal != null) _seal.Show();
                 return;
             }
+            if ((Application.isEditor || Debug.isDebugBuild) && _skipToTalkKey != Key.None && kb[_skipToTalkKey].wasPressedThisFrame)
+            {
+                SkipToTalk();
+                return;
+            }
             // 동공에 닿은 뒤 스테이지가 바뀌는 장면 동안과 모두 끝난 뒤에는 층을 고르지 않는다.
             if (_state == State.Arrived || _state == State.Pulling || _state == State.Changing || _state == State.Cleared) return;
             if (kb.wKey.wasPressedThisFrame) SelectRing(_selectedRing - 1);
@@ -215,6 +224,41 @@ namespace EyeMaze
             if (kb.aKey.wasPressedThisFrame) _maze.Turn(_selectedRing, -1);
             if (kb.dKey.wasPressedThisFrame) _maze.Turn(_selectedRing, 1);
             if (kb.spaceKey.wasPressedThisFrame && !_maze.IsTurning) Launch();
+        }
+
+        /// <summary>
+        /// 지금 기억 조각 세트의 남은 미로를 다 푼 것으로 치고 조각과 결론을 얻은 뒤, 그 세트의 대화로 바로 넘어간다. 대화가 없는 마지막 세트는 합치는 장면으로 넘어간다.
+        /// 대화 중이거나 남은 세트가 없으면 아무것도 하지 않는다. 미로의 스테이지, _voiceStage, _setStep, 조합 차례를 사용하며, 파편 칸, 조합, 미로 스테이지, 스테이지 바뀜 장면, 봉인된 동공, _setStep을 바꾼다.
+        /// </summary>
+        private void SkipToTalk()
+        {
+            if (_voice == null || _fusion == null || _talk == null || _talking) return;
+            // 이미 푼 스테이지의 목소리나 조합이 나오는 중이면 미로는 다음 스테이지를 불러온 뒤라, 푼 스테이지의 세트를 찾는다.
+            bool pending = _voiceStage >= 0 || _setStep >= 0;
+            if (_state == State.Cleared && !pending) return;
+            int first = _voiceStage >= 0 ? _voiceStage : _setStep >= 0 ? 0 : _maze.Stage;
+            int last = first;
+            while (last < _maze.StageCount && (_setStep >= 0 ? _fusion.StepEndingAt(last) != _setStep : _fusion.StepEndingAt(last) < 0)) last++;
+            if (last >= _maze.StageCount) return;
+
+            int step = _fusion.StepEndingAt(last);
+            bool talk = _fusion.TalkSceneOf(step).Length > 0;
+            // 대화가 없는 마지막 세트를 이미 합치는 중이면 더 건너뛸 곳이 없다.
+            if (_setStep >= 0 && !talk) return;
+            _fusion.Stop();
+            if (_setStep < 0) for (int stage = first; stage <= last; stage++) _voice.Skip(stage);
+            if (talk) _fusion.Skip(step);
+            else _fusion.Play(step);
+
+            // 세트의 마지막 스테이지를 막 푼 것처럼 옛 미로를 흩뜨리고, 새 미로는 대화가 끝날 때까지 멈춰 둔다.
+            _stageChange.Stop();
+            // 마지막 스테이지를 푼 뒤에는 미로가 이미 흩어져 비었으므로 다시 그린 뒤 흩뜨린다.
+            if (_maze.Stage != last || _state == State.Cleared) _maze.LoadStage(last);
+            BeginStageChange();
+            if (_seal != null) _seal.Empty();
+            _voiceStage = -1;
+            _setStep = step;
+            _stageChange.HoldBeforeAppear = true;
         }
 
         /// <summary>

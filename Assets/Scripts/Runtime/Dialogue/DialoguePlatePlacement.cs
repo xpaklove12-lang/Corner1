@@ -33,6 +33,8 @@ namespace EyeMaze
         [SerializeField] private RectTransform _nameBand;
         [Tooltip("머리 옆 판에서 이름 띠를 상대 쪽인 오른쪽 끝에 붙일지. 끄면 왼쪽 끝에 붙인다")]
         [SerializeField] private bool _headBandOnRight = true;
+        [Tooltip("판의 좌우 끝에서 이름 띠를 안쪽으로 넣는 거리")]
+        [SerializeField, Min(0f)] private float _bandSideInset;
         [Tooltip("이름 띠 아래 끝이 판 위 가장자리 안으로 들어가는 깊이. 판 테두리 두께와 같게 둔다")]
         [SerializeField] private float _bandOverlap = 3f;
 
@@ -91,7 +93,7 @@ namespace EyeMaze
             SetAnchors(_nameBand, new Vector2(side, 1f), new Vector2(side, 1f));
             Vector2 pivot = new Vector2(side, 0f);
             if (_nameBand.pivot != pivot) _nameBand.pivot = pivot;
-            Vector2 bandPos = new Vector2(0f, -_bandOverlap);
+            Vector2 bandPos = new Vector2(side == 0f ? _bandSideInset : -_bandSideInset, -_bandOverlap);
             if (_nameBand.anchoredPosition != bandPos) _nameBand.anchoredPosition = bandPos;
 
             if (!inPlate)
