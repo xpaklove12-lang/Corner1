@@ -364,33 +364,27 @@ namespace EyeMaze
                 SetChoiceGlow(null);
                 return;
             }
-            if (key != _cursorKey || current == null)
+            bool newScene = key != _cursorKey;
+            if (newScene)
             {
-                // 새 장면은 첫 줄부터, 같은 장면에서 선택이 비었다가 돌아오면 기억한 줄을 다시 고른다.
-                if (key != _cursorKey)
-                {
-                    LinkCursorNavigation();
-                    _cursorIndex = 0;
-                }
+                // 새 장면은 첫 줄부터 고른다.
+                LinkCursorNavigation();
+                _cursorIndex = 0;
                 _cursorKey = key;
-                _cursorIndex = Mathf.Clamp(_cursorIndex, 0, _cursorButtons.Count - 1);
-                current = _cursorButtons[_cursorIndex];
-                es.SetSelectedGameObject(current.gameObject);
             }
-            else
-            {
-                // 위아래 옮기기는 EventSystem의 Navigate 대신 여기서 키를 직접 받아, 다른 장치 입력이 옮기기 값을 덮어쓰지 않게 한다.
-                _cursorIndex = _cursorButtons.IndexOf(current);
-                int step = ReadCursorStep();
-                if (step != 0 && _cursorButtons.Count > 1)
-                {
-                    _cursorIndex = (_cursorIndex + step + _cursorButtons.Count) % _cursorButtons.Count;
-                    current = _cursorButtons[_cursorIndex];
-                    es.SetSelectedGameObject(current.gameObject);
-                }
-                // 키나 마우스로 고른 선택지가 바뀌면 커서 소리를 낸다. 장면이 바뀌어 첫 줄로 돌아갈 때는 내지 않는다.
-                if (current != _cursorSelected) GameSound.Play(SoundCue.CursorMove);
-            }
+            // 마우스로 가리켜 선택이 옮겨졌으면 그 줄을 따르고, 선택이 비어 있으면 기억한 줄을 쓴다.
+            else if (current != null) _cursorIndex = _cursorButtons.IndexOf(current);
+            _cursorIndex = Mathf.Clamp(_cursorIndex, 0, _cursorButtons.Count - 1);
+            // 위아래 옮기기는 EventSystem의 Navigate 대신 여기서 키를 직접 받아, 다른 장치 입력이 옮기기 값을 덮어쓰지 않게 한다.
+            // 선택이 비었다가 돌아오는 프레임에도 키를 받아, 빠르게 오갈 때 누름이 묻히지 않게 한다.
+            int step = newScene ? 0 : ReadCursorStep();
+            if (step != 0 && _cursorButtons.Count > 1)
+                _cursorIndex = (_cursorIndex + step + _cursorButtons.Count) % _cursorButtons.Count;
+            Button target = _cursorButtons[_cursorIndex];
+            if (selected != target.gameObject) es.SetSelectedGameObject(target.gameObject);
+            // 키나 마우스로 고른 선택지가 바뀌면 커서 소리를 낸다. 장면이 바뀌어 첫 줄로 돌아갈 때는 내지 않는다.
+            if (!newScene && target != _cursorSelected) GameSound.Play(SoundCue.CursorMove);
+            current = target;
             _cursorSelected = current;
             _cursorIndex = _cursorButtons.IndexOf(current);
             SetChoiceGlow(current);
