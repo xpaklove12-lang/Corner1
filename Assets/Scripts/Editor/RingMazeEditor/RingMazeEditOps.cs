@@ -48,9 +48,9 @@ namespace EyeMaze.EditorTools
 
         /// <summary>
         /// 노드를 새로 놓는다.
-        /// so, kind, ring, sector(회전 노드는 층 기준, 고정 노드는 화면 기준)를 사용하며, 노드 목록 끝에 더한다.
+        /// so, kind, ring, sector(회전 노드는 층 기준, 고정 노드는 화면 기준), 날아갈 방향 direction을 사용하며, 노드 목록 끝에 더한다.
         /// </summary>
-        public static void AddNode(SerializedObject so, RingNodeKind kind, int ring, int sector)
+        public static void AddNode(SerializedObject so, RingNodeKind kind, int ring, int sector, RingFlyDirection direction)
         {
             so.Update();
             SerializedProperty nodes = so.FindProperty("_layout._nodes");
@@ -59,7 +59,7 @@ namespace EyeMaze.EditorTools
             n.FindPropertyRelative("_kind").enumValueIndex = (int)kind;
             n.FindPropertyRelative("_ring").intValue = ring;
             n.FindPropertyRelative("_sector").intValue = sector;
-            n.FindPropertyRelative("_direction").enumValueIndex = (int)RingFlyDirection.Inward;
+            n.FindPropertyRelative("_direction").enumValueIndex = (int)direction;
             n.FindPropertyRelative("_oneShot").boolValue = false;
             so.ApplyModifiedProperties();
         }
@@ -75,6 +75,17 @@ namespace EyeMaze.EditorTools
             SerializedProperty start = so.FindProperty("_layout._startNode");
             if (start.intValue == index) start.intValue = 0;
             else if (start.intValue > index) start.intValue--;
+            so.ApplyModifiedProperties();
+        }
+
+        /// <summary>
+        /// 노드의 날아갈 방향을 바꾼다.
+        /// so, index, direction을 사용하며, 그 노드의 방향 값을 바꾼다.
+        /// </summary>
+        public static void SetDirection(SerializedObject so, int index, RingFlyDirection direction)
+        {
+            so.Update();
+            so.FindProperty("_layout._nodes.Array.data[" + index + "]._direction").enumValueIndex = (int)direction;
             so.ApplyModifiedProperties();
         }
 

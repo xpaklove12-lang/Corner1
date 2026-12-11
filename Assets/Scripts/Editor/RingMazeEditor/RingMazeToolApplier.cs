@@ -3,7 +3,7 @@ using UnityEditor;
 namespace EyeMaze.EditorTools
 {
     /// <summary>에디터 창에서 고를 수 있는 도구.</summary>
-    public enum RingMazeTool { Select, Wall, Gap, RotatingNode, FixedNode, Warp, Erase }
+    public enum RingMazeTool { Select, Wall, Gap, RotatingNode, FixedNode, Warp, Direction, Erase }
 
     /// <summary>
     /// 고른 도구를 클릭한 칸에 적용한다. 워프홀을 두 번에 나눠 놓는 상태를 들고 있다.
@@ -11,6 +11,12 @@ namespace EyeMaze.EditorTools
     /// </summary>
     public class RingMazeToolApplier
     {
+        public static readonly RingFlyDirection[] DIRECTION_ORDER =
+        {
+            RingFlyDirection.Inward, RingFlyDirection.Outward, RingFlyDirection.Clockwise, RingFlyDirection.CounterClockwise
+        };
+
+        public RingFlyDirection PlaceDirection { get; set; } = RingFlyDirection.Inward;
         public bool WarpPending { get; private set; }
         public int WarpRing { get; private set; }
         public int WarpScreen { get; private set; }
@@ -44,14 +50,16 @@ namespace EyeMaze.EditorTools
                 }
                 case RingMazeTool.RotatingNode:
                     if (!RingMazeEditRules.CanPlaceRotating(layout, ring, screen, out reason)) return reason;
-                    RingMazeEditOps.AddNode(so, RingNodeKind.Rotating, ring, local);
+                    RingMazeEditOps.AddNode(so, RingNodeKind.Rotating, ring, local, PlaceDirection);
                     return "회전 노드를 놓았다.";
                 case RingMazeTool.FixedNode:
                     if (!RingMazeEditRules.CanPlaceFixed(layout, ring, screen, out reason)) return reason;
-                    RingMazeEditOps.AddNode(so, RingNodeKind.Fixed, ring, screen);
+                    RingMazeEditOps.AddNode(so, RingNodeKind.Fixed, ring, screen, PlaceDirection);
                     return "고정 노드를 놓았다.";
                 case RingMazeTool.Warp:
                     return ApplyWarp(so, layout, ring, screen, local);
+                case RingMazeTool.Direction:
+                    return TurnDirection(so, layout, ring, screen);
                 case RingMazeTool.Erase:
                     return Erase(so, layout, ring, screen);
                 default:
@@ -77,6 +85,19 @@ namespace EyeMaze.EditorTools
             RingMazeEditOps.AddWarp(so, WarpRing, RingMazeEditRules.LocalSector(layout, WarpRing, WarpScreen), ring, local);
             WarpPending = false;
             return "워프홀 한 쌍을 놓았다.";
+        }
+
+        /// <summary>
+        /// 칸의 노드 방향을 다음 방향으로 돌린다. 순서는 동공 쪽, 바깥쪽, 시계, 반시계다.
+        /// so, layout, ring, screen을 사용하며, 그 노드의 방향을 바꾸고 알릴 말을 반환한다.
+        /// </summary>
+        private static string TurnDirection(SerializedObject so, RingMazeLayout layout, int ring, int screen)
+        {
+            int node = RingMazeEditRules.FindNode(layout, ring, screen);
+            if (node < 0) return "방향을 돌릴 노드가 없다.";
+            int next = (System.Array.IndexOf(DIRECTION_ORDER, layout.Node(node).Direction) + 1) % DIRECTION_ORDER.Length;
+            RingMazeEditOps.SetDirection(so, node, DIRECTION_ORDER[next]);
+            return "방향을 돌렸다.";
         }
 
         /// <summary>

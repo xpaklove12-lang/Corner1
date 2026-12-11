@@ -14,7 +14,7 @@ namespace EyeMaze.EditorTools
     {
         private const float TOP_BAR_HEIGHT = 26f;
         private const float TOOL_BAR_HEIGHT = 32f;
-        private const float LEFT_WIDTH = 210f;
+        private const float LEFT_WIDTH = 250f;
         private const float PANEL_WIDTH = 320f;
         private const float PUPIL_RATIO = 0.12f;
         private const int ARC_STEPS = 6;
@@ -25,6 +25,9 @@ namespace EyeMaze.EditorTools
         private SerializedObject _so;
         private int _selRing = -1;
         private int _selScreen = -1;
+        private int _hoverRing = -1;
+        private int _hoverScreen = -1;
+        private bool _hoverRight;
         private RingMaze _maze;
         private RingMazeTool _tool;
         private readonly RingMazeToolApplier _applier = new RingMazeToolApplier();
@@ -37,7 +40,7 @@ namespace EyeMaze.EditorTools
         private RingMazeReport _report;
         private string _mixedText = "";
         private Vector2 _scroll;
-        private static readonly string[] TOOL_LABELS = { "선택", "벽", "안쪽 길", "회전 노드", "고정 노드", "워프홀", "지우기" };
+        private static readonly string[] TOOL_LABELS = { "선택", "벽", "안쪽 길", "회전 노드", "고정 노드", "워프홀", "방향", "지우기" };
         private static readonly string[] TOOL_HINTS =
         {
             "칸을 눌러 고른다.",
@@ -46,6 +49,7 @@ namespace EyeMaze.EditorTools
             "누른 칸에 회전 노드를 놓는다.",
             "누른 칸에 고정 노드를 놓는다.",
             "칸 두 곳을 차례로 눌러 워프홀 한 쌍을 놓는다.",
+            "노드를 누를 때마다 날아갈 방향이 돈다. 동공 쪽, 바깥쪽, 시계, 반시계 순이다.",
             "누른 칸의 노드나 워프홀을 지운다."
         };
         private GUIStyle _labelStyle;
@@ -60,7 +64,11 @@ namespace EyeMaze.EditorTools
             if (Selection.activeObject is RingMazeStage stage) w.SetStage(stage);
         }
 
-        void OnEnable() => Undo.undoRedoPerformed += OnUndoRedo;
+        void OnEnable()
+        {
+            Undo.undoRedoPerformed += OnUndoRedo;
+            wantsMouseMove = true;
+        }
 
         void OnDisable() => Undo.undoRedoPerformed -= OnUndoRedo;
 
@@ -166,6 +174,7 @@ namespace EyeMaze.EditorTools
         private void HandleClick(Geo geo, RingMazeLayout layout)
         {
             Event e = Event.current;
+            if (e.type == EventType.MouseMove || e.type == EventType.MouseDown || e.type == EventType.MouseDrag) UpdateHover(geo, e.mousePosition);
             if (e.type != EventType.MouseDown || e.button != 0 || !geo.Canvas.Contains(e.mousePosition)) return;
             if (geo.HitTest(e.mousePosition, out int ring, out int screen, out float fraction))
             {
@@ -180,6 +189,24 @@ namespace EyeMaze.EditorTools
                 _status = "";
             }
             e.Use();
+            Repaint();
+        }
+
+        /// <summary>
+        /// 마우스가 올라간 칸과 칸의 어느 쪽 절반인지 기록한다. 바뀌면 다시 그린다.
+        /// geo, 마우스 위치 mouse를 사용하며, 올린 칸 값을 바꾼다.
+        /// </summary>
+        private void UpdateHover(Geo geo, Vector2 mouse)
+        {
+            int ring = -1;
+            int screen = -1;
+            bool right = false;
+            if (geo.Canvas.Contains(mouse) && geo.HitTest(mouse, out ring, out screen, out float fraction)) right = fraction >= 0.5f;
+            else { ring = -1; screen = -1; }
+            if (ring == _hoverRing && screen == _hoverScreen && right == _hoverRight) return;
+            _hoverRing = ring;
+            _hoverScreen = screen;
+            _hoverRight = right;
             Repaint();
         }
 
@@ -207,6 +234,7 @@ namespace EyeMaze.EditorTools
                     Color fill = new Color(shade, shade, shade + 0.03f, 1f);
                     if (r == _selRing && k == _selScreen) fill = new Color(0.75f, 0.6f, 0.15f, 1f);
                     else if (_applier.WarpPending && r == _applier.WarpRing && k == _applier.WarpScreen) fill = new Color(0.6f, 0.2f, 0.6f, 1f);
+                    else if (_tool != RingMazeTool.Select && r == _hoverRing && k == _hoverScreen) fill = new Color(0.32f, 0.36f, 0.46f, 1f);
                     geo.FillCell(r, k, fill);
                 }
             }
@@ -220,14 +248,20 @@ namespace EyeMaze.EditorTools
                 for (int k = 0; k < sectors; k++)
                 {
                     int gapSector = r == last ? k : RingMazeEditRules.LocalSector(layout, r, k);
-                    if (!ring.HasGap(gapSector)) geo.DrawArc(geo.InnerRadius(r), k, k + 1f, 3f);
+                    if (!ring.HasGap(gapSector))
+                    {
+                        Handles.color = new Color(0.62f, 0.64f, 0.7f, 0.75f);
+                        geo.DrawArc(geo.InnerRadius(r), k, k + 1f, 2f);
+                    }
                 }
+                Handles.color = new Color(1f, 0.93f, 0.5f, 1f);
                 foreach (int wall in ring.Walls)
                 {
                     int k = RingMazeEditRules.ScreenSector(layout, r, wall);
-                    geo.DrawRadial(geo.InnerRadius(r), geo.OuterRadius(r), k + 1f, 5f);
+                    geo.DrawRadial(geo.InnerRadius(r), geo.OuterRadius(r), k + 1f, 8f);
                 }
             }
+            DrawHoverTarget(geo, layout);
 
             for (int i = 0; i < layout.NodeCount; i++)
             {
@@ -236,8 +270,11 @@ namespace EyeMaze.EditorTools
                 Vector2 p = geo.CellCenter(n.Ring, RingMazeEditRules.NodeScreenSector(layout, n));
                 Handles.color = n.Kind == RingNodeKind.Fixed ? new Color(0.45f, 0.95f, 0.5f) : new Color(0.45f, 0.85f, 1f);
                 Handles.DrawSolidDisc(p, Vector3.forward, geo.NodeRadius);
-                string text = DirectionText(n.Direction) + (n.OneShot ? "*" : "") + (i == layout.StartNode ? "\nS" : "");
-                GUI.Label(new Rect(p.x - 20f, p.y - 14f, 40f, 28f), text, _labelStyle);
+                float theta = (RingMazeEditRules.NodeScreenSector(layout, n) + 0.5f) / layout.Sectors * Mathf.PI * 2f;
+                Handles.color = Color.black;
+                DrawArrow(p, theta, n.Direction, geo.NodeRadius * 0.75f, 2.5f);
+                string mark = (i == layout.StartNode ? "S" : "") + (n.OneShot ? "*" : "");
+                if (mark.Length > 0) GUI.Label(new Rect(p.x - 20f, p.y + geo.NodeRadius, 40f, 14f), mark, _warpLabelStyle);
             }
             for (int i = 0; i < layout.WarpCount; i++)
             {
@@ -264,17 +301,67 @@ namespace EyeMaze.EditorTools
         }
 
         /// <summary>
-        /// 방향을 한 글자로 바꾼다.
-        /// direction을 사용하며, 격자에 쓸 글자를 반환한다.
+        /// 벽 도구나 안쪽 길 도구일 때 마우스를 올린 칸에서 눌렀을 때 바뀔 자리를 밝게 덧그린다.
+        /// geo, layout을 사용하며, 화면에 그린다.
         /// </summary>
-        private static string DirectionText(RingFlyDirection direction)
+        private void DrawHoverTarget(Geo geo, RingMazeLayout layout)
         {
+            if (_hoverRing < 0 || (_tool != RingMazeTool.Wall && _tool != RingMazeTool.Gap)) return;
+            Handles.color = new Color(0.3f, 1f, 1f, 0.95f);
+            if (_tool == RingMazeTool.Wall)
+            {
+                float boundary = _hoverRight ? _hoverScreen + 1f : _hoverScreen;
+                geo.DrawRadial(geo.InnerRadius(_hoverRing), geo.OuterRadius(_hoverRing), boundary, 8f);
+            }
+            else
+            {
+                geo.DrawArc(geo.InnerRadius(_hoverRing), _hoverScreen, _hoverScreen + 1f, 6f);
+            }
+        }
+
+        /// <summary>
+        /// 노드 방향을 가리키는 화살표를 그린다. 화면 각도 theta에서 동공 쪽은 중심으로, 바깥쪽은 바깥으로, 시계와 반시계는 칸을 따라 가리킨다.
+        /// 중심 center, 각도 theta, 방향 direction, 반 길이 half, 선 굵기 width를 사용하며, 현재 Handles 색으로 그린다.
+        /// </summary>
+        private static void DrawArrow(Vector2 center, float theta, RingFlyDirection direction, float half, float width)
+        {
+            Vector2 outward = new Vector2(Mathf.Sin(theta), -Mathf.Cos(theta));
+            Vector2 clockwise = new Vector2(Mathf.Cos(theta), Mathf.Sin(theta));
+            Vector2 d;
             switch (direction)
             {
-                case RingFlyDirection.Inward: return "안";
-                case RingFlyDirection.Outward: return "밖";
-                case RingFlyDirection.Clockwise: return "시";
-                default: return "반";
+                case RingFlyDirection.Inward: d = -outward; break;
+                case RingFlyDirection.Outward: d = outward; break;
+                case RingFlyDirection.Clockwise: d = clockwise; break;
+                default: d = -clockwise; break;
+            }
+            Vector2 side = new Vector2(-d.y, d.x);
+            Vector2 tail = center - d * half;
+            Vector2 tip = center + d * half;
+            Vector2 headBack = tip - d * half * 0.8f;
+            Handles.DrawAAPolyLine(width, tail, tip);
+            Handles.DrawAAPolyLine(width, headBack + side * half * 0.6f, tip, headBack - side * half * 0.6f);
+        }
+
+        /// <summary>
+        /// 놓을 방향 버튼 네 개를 그린다. 글자 없이 화살표 그림이며 고른 방향은 눌린 모양이다.
+        /// _applier를 사용하며, 누르면 새 노드의 방향을 바꾼다.
+        /// </summary>
+        private void DrawDirectionPicker()
+        {
+            EditorGUILayout.LabelField("놓을 방향", EditorStyles.boldLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                foreach (RingFlyDirection d in RingMazeToolApplier.DIRECTION_ORDER)
+                {
+                    bool on = _applier.PlaceDirection == d;
+                    if (GUILayout.Toggle(on, GUIContent.none, GUI.skin.button, GUILayout.Width(54f), GUILayout.Height(30f)) && !on) _applier.PlaceDirection = d;
+                    Rect r = GUILayoutUtility.GetLastRect();
+                    if (Event.current.type != EventType.Repaint) continue;
+                    Handles.color = Color.white;
+                    // 칸의 맨 위에서 본 모양이라 위쪽이 바깥, 가운데 점이 동공 쪽이다.
+                    DrawArrow(r.center, 0f, d, 9f, 2.5f);
+                }
             }
         }
 
@@ -286,9 +373,10 @@ namespace EyeMaze.EditorTools
         {
             DrawReport(layout);
             if (_status.Length > 0) EditorGUILayout.HelpBox(_status, MessageType.None);
+            DrawDirectionPicker();
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("노드 " + layout.NodeCount + "/" + RingMazeEditRules.MAX_NODES + "  워프홀 " + layout.WarpCount + "쌍");
-            EditorGUILayout.HelpBox("시작 회전을 적용한 시작 상태 모습이다. 파랑은 회전 노드, 초록은 고정 노드, 보라는 워프홀이고, 글자는 날아갈 방향(안, 밖, 시, 반)이다. *는 한 번 떠나면 사라지는 노드, S는 시작 노드다.", MessageType.None);
+            EditorGUILayout.HelpBox("시작 회전을 적용한 시작 상태 모습이다. 파랑은 회전 노드, 초록은 고정 노드, 보라는 워프홀이고, 화살표는 날아갈 방향이다. 노란 선이 벽이다. *는 한 번 떠나면 사라지는 노드, S는 시작 노드다.", MessageType.None);
             EditorGUILayout.Space();
 
             if (_selRing < 0)
@@ -451,7 +539,8 @@ namespace EyeMaze.EditorTools
         private void DrawLeft(Rect rect)
         {
             GUILayout.BeginArea(new Rect(rect.x + 4f, rect.y + 4f, rect.width - 8f, rect.height - 8f));
-            _leftScroll = GUILayout.BeginScrollView(_leftScroll);
+            _leftScroll = GUILayout.BeginScrollView(_leftScroll, GUIStyle.none, GUI.skin.verticalScrollbar);
+            EditorGUIUtility.labelWidth = 50f;
             EditorGUILayout.LabelField("씬 스테이지 목록", EditorStyles.boldLabel);
             if (_maze == null)
             {
@@ -470,6 +559,7 @@ namespace EyeMaze.EditorTools
             _newSectors = EditorGUILayout.IntSlider("칸 수", _newSectors, 4, 24);
             if (GUILayout.Button("빈 스테이지 만들기")) CreateStage();
             EditorGUILayout.LabelField("만든 뒤에는 층과 칸 수를 바꾸지 않는다.", EditorStyles.wordWrappedMiniLabel);
+            EditorGUIUtility.labelWidth = 0f;
             GUILayout.EndScrollView();
             GUILayout.EndArea();
         }
