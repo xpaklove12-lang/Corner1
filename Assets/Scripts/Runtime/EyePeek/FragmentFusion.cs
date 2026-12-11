@@ -21,7 +21,7 @@ namespace EyeMaze
         private enum Phase { Idle, Gathering, Waiting, Spiraling, Merging, Stamping, Done, Releasing }
 
         // 궤적 한 줄을 그리는 점 수
-        private const int PATH_POINTS = 48;
+        private const int PATH_POINTS = 96;
         private const int RING_POINTS = 64;
 
         [Header("연결")]
@@ -103,6 +103,10 @@ namespace EyeMaze
         [SerializeField] private Color _pathColor = new Color(0.5f, 0.75f, 1f, 0.35f);
         [Tooltip("날아갈 궤적 선 두께 (미로 바깥 반지름에 대한 비율)")]
         [SerializeField, Min(0.001f)] private float _pathWidth = 0.012f;
+        [Tooltip("날아갈 궤적이 가운데에 닿는 끝의 색. 조각 쪽 색에서 이 색으로 바뀐다")]
+        [SerializeField] private Color _pathEndColor = new Color(1f, 0.95f, 0.85f, 0.55f);
+        [Tooltip("날아갈 궤적의 양 끝이 옅어지는 길이 (궤적 길이에 대한 비율)")]
+        [SerializeField, Range(0f, 0.5f)] private float _pathFadeLength = 0.12f;
         [Tooltip("날아가는 조각 뒤에 남는 꼬리의 색. 꼬리 끝으로 갈수록 투명해진다")]
         [SerializeField] private Color _trailColor = new Color(0.7f, 0.85f, 1f, 0.9f);
         [Tooltip("꼬리 머리 쪽 두께 (미로 바깥 반지름에 대한 비율)")]
@@ -181,6 +185,9 @@ namespace EyeMaze
         private readonly Vector3[] _pathPoints = new Vector3[PATH_POINTS];
         private readonly Vector3[] _ringPoints = new Vector3[RING_POINTS];
         private Gradient _trailGradient = new Gradient();
+        private Gradient _pathGradient = new Gradient();
+        private readonly GradientColorKey[] _pathColorKeys = new GradientColorKey[2];
+        private readonly GradientAlphaKey[] _pathAlphaKeys = new GradientAlphaKey[4];
 
         /// <summary>조합이 아직 진행 중인지. 결론 문장을 다 새기고 넘긴 뒤에는 false다</summary>
         public bool IsPlaying => _phase != Phase.Idle && _phase != Phase.Done && _phase != Phase.Releasing;
@@ -735,19 +742,17 @@ namespace EyeMaze
                 path.enabled = i < count && pathAlpha > 0f;
                 if (path.enabled)
                 {
-                    for (int p = 0; p < PATH_POINTS; p++) _pathPoints[p] = SpiralPoint(i, count, Mathf.Lerp(u, 1f, p / (float)(PATH_POINTS - 1)));
+                    FillSpiral(i, count, u, 1f);
                     Shapes.SetPoints(path, _pathPoints, false);
                     path.widthMultiplier = _pathWidth * world;
-                    Color color = _pathColor;
-                    color.a *= pathAlpha;
-                    Shapes.SetColor(path, color);
+                    path.colorGradient = PathGradient(pathAlpha);
                 }
 
                 LineRenderer trail = _trails[i];
                 trail.enabled = i < count && _phase == Phase.Spiraling && u > 0f;
                 if (!trail.enabled) continue;
                 float from = Mathf.Max(0f, u - _trailLength);
-                for (int p = 0; p < PATH_POINTS; p++) _pathPoints[p] = SpiralPoint(i, count, Mathf.Lerp(from, u, p / (float)(PATH_POINTS - 1)));
+                FillSpiral(i, count, from, u);
                 Shapes.SetPoints(trail, _pathPoints, false);
                 trail.widthMultiplier = _trailWidth * world * Mathf.Lerp(1f, _spiralEndScale, u);
                 trail.colorGradient = _trailGradient;
@@ -764,6 +769,34 @@ namespace EyeMaze
             Color shock = Color.Lerp(_flashColor, _resultColor, k);
             shock.a *= 1f - k;
             Shapes.SetColor(_shock, shock);
+        }
+
+        /// <summary>
+        /// 조각 하나의 소용돌이에서 from부터 to까지를 _pathPoints에 채운다. 바퀴 각도가 고르게 나뉘도록 u² 기준으로 같은 간격으로 찍는다.
+        /// 조각 번호 i, 조각 수 count, from, to(0 테두리 ~ 1 가운데)를 사용하며, _pathPoints를 바꾼다.
+        /// </summary>
+        private void FillSpiral(int i, int count, float from, float to)
+        {
+            float a = from * from, b = to * to;
+            for (int p = 0; p < PATH_POINTS; p++)
+                _pathPoints[p] = SpiralPoint(i, count, Mathf.Sqrt(Mathf.Lerp(a, b, p / (float)(PATH_POINTS - 1))));
+        }
+
+        /// <summary>
+        /// 날아갈 궤적의 색을 정한다. 조각 쪽 색에서 가운데 끝 색으로 바뀌고, 양 끝은 옅어진다.
+        /// alpha(궤적 전체 진하기)와 _pathColor, _pathEndColor, _pathFadeLength를 사용하며, 고친 _pathGradient를 반환한다.
+        /// </summary>
+        private Gradient PathGradient(float alpha)
+        {
+            float fade = Mathf.Clamp(_pathFadeLength, 0.001f, 0.499f);
+            _pathColorKeys[0] = new GradientColorKey(_pathColor, 0f);
+            _pathColorKeys[1] = new GradientColorKey(_pathEndColor, 1f);
+            _pathAlphaKeys[0] = new GradientAlphaKey(0f, 0f);
+            _pathAlphaKeys[1] = new GradientAlphaKey(Mathf.Lerp(_pathColor.a, _pathEndColor.a, fade) * alpha, fade);
+            _pathAlphaKeys[2] = new GradientAlphaKey(Mathf.Lerp(_pathColor.a, _pathEndColor.a, 1f - fade) * alpha, 1f - fade);
+            _pathAlphaKeys[3] = new GradientAlphaKey(0f, 1f);
+            _pathGradient.SetKeys(_pathColorKeys, _pathAlphaKeys);
+            return _pathGradient;
         }
 
         /// <summary>

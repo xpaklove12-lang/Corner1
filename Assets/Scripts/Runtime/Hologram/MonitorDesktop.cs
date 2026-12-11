@@ -70,10 +70,14 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _doubleClickSeconds = 0.4f;
         [SerializeField] private Color _closeColor = new Color32(28, 28, 28, 255);
         [SerializeField] private Color _closeHoverColor = new Color32(150, 52, 52, 255);
+        [Tooltip("Esc로 닫는다는 안내들. 잠근 모니터에서 써야 할 기록이 남은 동안 숨긴다")]
+        [SerializeField] private GameObject[] _escHints = new GameObject[0];
         [Tooltip("씬을 시작할 때 상담 기록 창이 열려 있는지")]
         [SerializeField] private bool _startsOpen;
         [Tooltip("상담 기록만 쓰는 모니터인지. 켜면 다른 프로그램 아이콘을 숨겨 열 수 없고, 관리자 보기와 상담 호출 버튼도 없다")]
         [SerializeField] private bool _recordOnly;
+        [Tooltip("상담 기록 창을 닫을 수 없게 할지. 켜면 씬을 시작할 때부터 상담 기록 창이 열려 있고 닫기 단추를 숨긴다")]
+        [SerializeField] private bool _recordLocked;
 
         private int _openApp = NONE;
         private int _selectedIcon = NONE;
@@ -83,10 +87,14 @@ namespace EyeMaze
         public bool ProgramOpen => _openApp == RECORD_APP;
         /// <summary>상담 기록만 쓰는 모니터인지</summary>
         public bool RecordOnly => _recordOnly;
+        /// <summary>상담 기록 창을 닫을 수 없게 잠근 모니터인지</summary>
+        public bool RecordLocked => _recordLocked;
 
         void Awake()
         {
-            _openApp = _startsOpen ? RECORD_APP : NONE;
+            _openApp = _startsOpen || _recordLocked ? RECORD_APP : NONE;
+            // 닫을 수 없는 상담 기록 창은 닫기 단추를 보이지 않는다.
+            if (_recordLocked) _apps[RECORD_APP].CloseButton.gameObject.SetActive(false);
             // 상담 기록만 쓰는 모니터는 다른 프로그램 아이콘을 숨긴다.
             if (_recordOnly)
                 for (int i = 0; i < _apps.Length; i++)
@@ -95,7 +103,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 이번 프레임의 왼쪽 클릭을 바탕 화면과 창 틀에 먼저 준다. 창이 없으면 아이콘 고르기와 두 번 눌러 열기를, 창이 있으면 닫기 단추와 제목 띠를 다룬다.
-        /// 마우스, canClose(지금 창을 닫아도 되는지), 아이콘과 창 틀 영역을 사용하며, 열린 창과 고른 아이콘을 바꾸고 클릭이 한 일을 반환한다.
+        /// 마우스, canClose(지금 창을 닫아도 되는지), _recordLocked, 아이콘과 창 틀 영역을 사용하며, 열린 창과 고른 아이콘을 바꾸고 클릭이 한 일을 반환한다.
         /// </summary>
         public DesktopClick ReadClick(bool canClose)
         {
@@ -106,7 +114,7 @@ namespace EyeMaze
                 DesktopApp open = _apps[_openApp];
                 if (IsUnderMouse(open.CloseButton, mouse))
                 {
-                    if (!canClose) return DesktopClick.Consumed;
+                    if (!canClose || _recordLocked) return DesktopClick.Consumed;
                     _openApp = NONE;
                     _selectedIcon = NONE;
                     return DesktopClick.Closed;
@@ -129,11 +137,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 바탕 화면과 창을 그린다. 열린 프로그램의 창과 작업 표시줄 칸만 켜고, 아이콘 고름 칸과 닫기 단추 색을 맞춘다.
-        /// hover(마우스 위를 보일지, 확대가 끝난 동안만 true)와 마우스를 사용하며, 창, 작업 표시줄 칸, 고름 칸의 켜짐과 닫기 단추 색을 바꾼다.
+        /// 바탕 화면과 창을 그린다. 열린 프로그램의 창과 작업 표시줄 칸만 켜고, 아이콘 고름 칸과 닫기 단추 색을 맞춘다. Esc로 떠날 수 없는 동안은 Esc 안내를 숨긴다.
+        /// hover(마우스 위를 보일지, 확대가 끝난 동안만 true), escLocked(Esc로 떠날 수 없는지)와 마우스를 사용하며, 창, 작업 표시줄 칸, 고름 칸, Esc 안내의 켜짐과 닫기 단추 색을 바꾼다.
         /// </summary>
-        public void Draw(bool hover)
+        public void Draw(bool hover, bool escLocked)
         {
+            foreach (GameObject hint in _escHints) HologramView.SetActive(hint, !escLocked);
             for (int i = 0; i < _apps.Length; i++)
             {
                 DesktopApp app = _apps[i];

@@ -7123,6 +7123,12 @@ MonoBehaviour:
   _closeColor: {r: 0.10980392, g: 0.10980392, b: 0.10980392, a: 1}
   _closeHoverColor: {r: 0.5882353, g: 0.20392157, b: 0.20392157, a: 1}
   _startsOpen: 0
+  _escHints:
+  - {fileID: 8484068502067524200}
+  - {fileID: 5496252799170567214}
+  - {fileID: 4109749763060187095}
+  - {fileID: 4673908919534193776}
+  - {fileID: 2498160237635092250}
 --- !u!114 &423694906985014201
 MonoBehaviour:
   m_ObjectHideFlags: 0

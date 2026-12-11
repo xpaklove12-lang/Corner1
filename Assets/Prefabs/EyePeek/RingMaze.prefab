@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3139322846235074676}
   - component: {fileID: 2200070975688414066}
   - component: {fileID: 8743615191755001710}
+  - component: {fileID: 5187296034418820917}
   m_Layer: 0
   m_Name: RingMaze
   m_TagString: Untagged
@@ -66,9 +67,9 @@ MonoBehaviour:
   _bandPrefab: {fileID: 8723795985047580330, guid: 8c7d4fcc9af5904468fccf0aacf1c42d, type: 3}
   _lineMaterial: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
   _wallWidth: 0.06
-  _wallColor: {r: 0.58, g: 0.6, b: 0.65, a: 1}
-  _fixedRingWallColor: {r: 0.58, g: 0.6, b: 0.65, a: 1}
-  _coreWallColor: {r: 0.58, g: 0.6, b: 0.65, a: 1}
+  _wallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
+  _fixedRingWallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
+  _coreWallColor: {r: 0.68, g: 0.71, b: 0.75, a: 1}
   _selectedWallColor: {r: 0.85, g: 0.77, b: 0.45, a: 0.9}
   _selectedBandColor: {r: 1, g: 0.9, b: 0.4, a: 0.05}
   _nodeRadius: 0.17
@@ -113,6 +114,7 @@ MonoBehaviour:
   _voice: {fileID: 0}
   _fusion: {fileID: 0}
   _talk: {fileID: 0}
+  _hint: {fileID: 5187296034418820917}
   _cellsPerSecond: 5
   _returnCellsPerSecond: 10
   _nextStageDelay: 1
@@ -147,9 +149,13 @@ MonoBehaviour:
   _previewDashLength: 0.1
   _previewGapLength: 0.12
   _previewDashFlow: 0.25
+  _trailMaterial: {fileID: 2100000, guid: 074f109080b54eb5aa3b3618ce1a9a6f, type: 2}
   _trailSeconds: 0.4
-  _trailWidth: 0.12
+  _trailWidth: 0.24
   _trailColor: {r: 0.3, g: 0.65, b: 1, a: 0.7}
+  _trailCoreRatio: 0.3
+  _trailCoreLife: 0.6
+  _trailCoreColor: {r: 0.85, g: 0.95, b: 1, a: 1}
 --- !u!114 &8743615191755001710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,3 +188,29 @@ MonoBehaviour:
   _coreFadeSeconds: 0.2
   _soulSeconds: 0.4
   _sortingOrder: 7
+--- !u!114 &5187296034418820917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3960970475786677003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c68ec88fe82406586e7b7b3024343fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.RingMazeHint
+  _maze: {fileID: 3139322846235074676}
+  _player: {fileID: 2200070975688414066}
+  _toggleKey: 22
+  _maxStates: 4000000
+  _material: {fileID: 2100000, guid: 8e1faa718fa8480ba6287b4e18f32bd1, type: 2}
+  _color: {r: 0.75, g: 0.9, b: 1, a: 0.18}
+  _width: 0.3
+  _endFade: 0.15
+  _sortingOrder: 5
+  _flowSpeed: 0.8
+  _flowLength: 0.8
+  _flowBoost: 1.2
+  _fadeSeconds: 0.6
+  _flyingAlpha: 0.35

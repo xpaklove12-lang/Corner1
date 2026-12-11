@@ -36,6 +36,8 @@ namespace EyeMaze
         [SerializeField] private ClientTalk _talk;
         [Tooltip("마지막 스테이지의 목소리, 조합, 대화가 모두 끝나면 다음 씬으로 넘기는 씬 흐름. 비워 두면 끝난 채로 머문다")]
         [SerializeField] private PeekSceneFlow _sceneFlow;
+        [Tooltip("키를 누르면 다음에 날아갈 길을 빛으로 보여 주는 힌트. 다시 시작하거나 스테이지가 바뀌면 끈다. 비워 두면 힌트 없이 동작한다")]
+        [SerializeField] private RingMazeHint _hint;
 
         [Header("비행")]
         [Tooltip("날아갈 때 1초에 지나는 칸 수")]
@@ -138,12 +140,20 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _standGlowSize = 0.06f;
 
         [Header("궤적")]
-        [Tooltip("날아간 자리에 남은 궤적이 사라지는 데 걸리는 시간(초)")]
+        [Tooltip("궤적을 그리는 재질. 가운데가 밝고 가장자리가 번지며 아래 그림에 밝기를 더하는 빛줄기 재질을 쓴다")]
+        [SerializeField] private Material _trailMaterial;
+        [Tooltip("날아간 자리에 남은 궤적의 빛무리가 사라지는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _trailSeconds = 0.4f;
-        [Tooltip("궤적 머리 쪽 두께. 꼬리로 갈수록 가늘어진다")]
+        [Tooltip("궤적 빛무리의 머리 쪽 두께. 꼬리로 갈수록 가늘어진다")]
         [SerializeField, Min(0.005f)] private float _trailWidth = 0.12f;
-        [Tooltip("궤적 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
+        [Tooltip("궤적 빛무리의 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
         [SerializeField] private Color _trailColor = new Color(0.3f, 0.65f, 1f, 0.7f);
+        [Tooltip("궤적 가운데 밝은 속심의 두께. 빛무리 두께에 곱한다")]
+        [SerializeField, Range(0.05f, 1f)] private float _trailCoreRatio = 0.3f;
+        [Tooltip("속심이 사라지는 시간. 빛무리 시간에 곱한다")]
+        [SerializeField, Range(0.05f, 1f)] private float _trailCoreLife = 0.6f;
+        [Tooltip("속심의 머리 쪽 색. 꼬리로 갈수록 투명해진다")]
+        [SerializeField] private Color _trailCoreColor = new Color(0.85f, 0.95f, 1f, 1f);
 
         private State _state;
         private int _node;
@@ -167,6 +177,7 @@ namespace EyeMaze
         private LineRenderer _orb;
         private LineRenderer _orbCasing;
         private TrailRenderer _trail;
+        private TrailRenderer _trailCore;
         // 비행 미리보기 점선의 점들. 프레임마다 필요한 만큼 앞에서부터 쓰고 남는 것은 숨긴다.
         private List<LineRenderer> _previewDashes = new List<LineRenderer>();
         private int _previewDashUsed;
@@ -198,6 +209,13 @@ namespace EyeMaze
         private float _flameAlpha = -1f;
         // 노드에 붙어 옅어진 정도(0~1). 붙어 있으면 1로, 날아가면 0으로 간다.
         private float _restT;
+
+        /// <summary>영혼이 붙어 있는 노드 번호</summary>
+        public int CurrentNode => _node;
+        /// <summary>영혼이 노드에 붙어 있어 층을 돌리고 날릴 수 있는 상태인지</summary>
+        public bool IsOnNode => _state == State.OnNode;
+        /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
+        public bool IsFlying => _state == State.Flying || _state == State.Returning;
 
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
@@ -324,7 +342,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
-        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다.
+        /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다. 빛의 길 힌트가 있으면 끈다.
         /// </summary>
         private void Restart()
         {
@@ -337,7 +355,9 @@ namespace EyeMaze
             _selectedRing = _maze.Layout.Node(_node).Ring;
             _maze.SelectedRing = _selectedRing;
             _trail.widthMultiplier = _trailWidth * _maze.SizeScale;
-            _trail.Clear();
+            _trailCore.widthMultiplier = _trailWidth * _trailCoreRatio * _maze.SizeScale;
+            ClearTrails();
+            if (_hint != null) _hint.Hide();
         }
 
         /// <summary>
@@ -705,14 +725,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 경로가 끝나는 프레임에 아직 지나지 않은 칸 중 워프로 건너뛴 칸이 있으면 궤적을 지우고 워프 소리를 낸다.
-        /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 _trail을 비운다.
+        /// _path와 _reachedStep을 사용하며, 건너뛴 칸이 있으면 궤적을 비운다.
         /// </summary>
         private void ClearTrailIfWarpAhead()
         {
             for (int k = _reachedStep + 1; k < _path.Count; k++)
             {
                 if (!_path[k].Warped) continue;
-                _trail.Clear();
+                ClearTrails();
                 // 이 프레임에 상태가 바뀌어 공 그리기에서 건너뜀을 못 보므로 여기서 워프 소리를 낸다.
                 GameSound.Play(SoundCue.SoulWarp);
                 return;
@@ -736,7 +756,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 플레이어 영혼(속 빛, 빛무리, 불꽃 가닥)과 날아갈 때 남는 궤적을 만든다. 비행 미리보기 선은 필요할 때 PreviewLine에서 만든다.
-        /// 그리기, 영혼, 궤적 설정을 사용하며, _orb, _orbCasing, _glow, _flames, _trail을 이 오브젝트 아래에 만든다.
+        /// 그리기, 영혼, 궤적 설정을 사용하며, _orb, _orbCasing, _glow, _flames, _trail, _trailCore를 이 오브젝트 아래에 만든다.
         /// </summary>
         private void CreateOrb()
         {
@@ -775,20 +795,23 @@ namespace EyeMaze
             }
             _noiseSeed = Random.Range(0f, 100f);
 
-            _trail = CreateTrail("궤적", go.transform, _trailWidth, _trailColor, _sortingOrder - 1);
+            // 번지는 빛무리 위에 가늘고 밝은 속심을 겹쳐 빛줄기처럼 보이게 한다.
+            _trail = CreateTrail("궤적 빛무리", go.transform, _trailWidth, _trailColor, _trailSeconds, _sortingOrder - 2);
+            _trailCore = CreateTrail("궤적 속심", go.transform, _trailWidth * _trailCoreRatio, _trailCoreColor, _trailSeconds * _trailCoreLife, _sortingOrder - 1);
         }
 
         /// <summary>
         /// 머리에서 꼬리로 가늘어지고 옅어지는 궤적 하나를 parent 아래에 만든다.
-        /// 오브젝트 이름 objectName, 부모 parent, 머리 쪽 두께 width, 머리 쪽 색 color, Sorting Order order와 _trailSeconds를 사용하며, 만든 TrailRenderer를 반환한다.
+        /// 오브젝트 이름 objectName, 부모 parent, 머리 쪽 두께 width, 머리 쪽 색 color, 사라지는 시간 seconds, Sorting Order order와 _trailMaterial을 사용하며, 만든 TrailRenderer를 반환한다.
         /// </summary>
-        private TrailRenderer CreateTrail(string objectName, Transform parent, float width, Color color, int order)
+        private TrailRenderer CreateTrail(string objectName, Transform parent, float width, Color color, float seconds, int order)
         {
             GameObject trailObject = new GameObject(objectName);
             trailObject.transform.SetParent(parent, false);
             TrailRenderer trail = trailObject.AddComponent<TrailRenderer>();
-            trail.sharedMaterial = _lineMaterial;
-            trail.time = _trailSeconds;
+            trail.sharedMaterial = _trailMaterial;
+            trail.textureMode = LineTextureMode.Stretch;
+            trail.time = seconds;
             trail.widthMultiplier = width;
             trail.widthCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
             trail.minVertexDistance = 0.02f;
@@ -805,6 +828,16 @@ namespace EyeMaze
                 new[] { new GradientAlphaKey(color.a, 0f), new GradientAlphaKey(0f, 1f) });
             trail.colorGradient = gradient;
             return trail;
+        }
+
+        /// <summary>
+        /// 남아 있는 궤적을 모두 지운다.
+        /// _trail과 _trailCore의 점을 비운다.
+        /// </summary>
+        private void ClearTrails()
+        {
+            _trail.Clear();
+            _trailCore.Clear();
         }
 
         /// <summary>
@@ -882,8 +915,9 @@ namespace EyeMaze
             PlaceRestMark(alpha * rest);
             // 노드를 따라 층과 함께 돌 때는 궤적을 남기지 않고, 날아갈 때만 남긴다.
             _trail.emitting = (_state == State.Flying || _state == State.Returning) && !warpedNow;
+            _trailCore.emitting = _trail.emitting;
             // 건너뛴 프레임에는 공을 옮긴 뒤 궤적을 지워, 두 구멍 사이에 선이 이어지지 않게 한다.
-            if (warpedNow) _trail.Clear();
+            if (warpedNow) ClearTrails();
             // 공이 짝 구멍으로 건너뛰는 프레임에 워프 소리를 낸다.
             if (warpedNow) GameSound.Play(SoundCue.SoulWarp);
             PlacePreview();

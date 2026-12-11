@@ -30,6 +30,12 @@ flowchart TD
 - `FacilityManager`의 사진·아바타, 상담 모니터의 기본 사진, `DeskView` 손님 스프라이트는 전신 흰 외곽선 이미지, `MazeUICanvas`와 상담·미로·종료 씬의 초상화는 허리 크롭 이미지를 가리킨다.
 
 
+### 패닉 뒤 상담실의 기운 없는 나디아 (FIELD-17)
+
+눈 미로에서 튕겨 나온 뒤 `FacilityFail` 상담실에서 이야기하는 나디아는 기운 없는 얼굴이다.
+
+- 책상 너머의 손님 모습과 필드 대화의 초상화가 모두 기운 없는 그림이다. 모니터의 기록 사진은 평소 얼굴이다.
+
 ### 창밖의 별 (FIELD-13)
 
 상담실 창밖의 검은 우주에 작은 별과 큰 별이 반짝인다.
@@ -81,5 +87,6 @@ flowchart TD
 | FIELD-08 | `GameFlow.FinishEnding`, `DeskView.TakeLeftGuest` |
 | FIELD-12 | `FacilityCall`의 `머리 전면 렌더`, `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `FacilityManager` 사진·아바타, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기, `MazeUICanvas`의 `FemaleWorkSuit_NadiaWaist_2048`, 상담·미로·종료 씬 |
 | FIELD-13 | `DeskView` 프리팹의 `창밖 우주/별`, `Assets/Arts/Stars/` |
+| FIELD-17 | `DeskView`, `Client` |
 
 </details>
