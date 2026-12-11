@@ -19,6 +19,9 @@ namespace EyeMaze
         private const int NODE_SEGMENTS = 20;
         private const int MAX_CHECK_STATES = 4000000;
 
+        // 노드 안에서 날아갈 방향을 보여 주는 모양
+        private enum PointerStyle { Triangle, Chevron, DoubleChevron, Dot, Needle }
+
         // 새 미로가 나타나는 동안 되돌릴 선 하나의 원래 굵기와 색, 그 선이 나타나는 단계
         private struct AppearLine
         {
@@ -65,10 +68,14 @@ namespace EyeMaze
         [SerializeField, Min(0.005f)] private float _nodeWidth = 0.035f;
         [Tooltip("노드 속을 채우는 진하기 (노드 색 알파에 대한 비율). 0이면 테두리만 그린다")]
         [SerializeField, Range(0f, 1f)] private float _nodeFillAlpha = 0.22f;
-        [Tooltip("노드 안에서 날아갈 쪽을 가리키는 세모의 길이 (노드 크기에 대한 비율)")]
+        [Tooltip("노드 안에서 날아갈 방향을 보여 주는 모양. 세모, 꺾쇠, 겹꺾쇠, 점(날아갈 쪽에 치우친 점), 바늘(가운데에서 날아갈 쪽으로 뻗은 선)")]
+        [SerializeField] private PointerStyle _pointerStyle = PointerStyle.Triangle;
+        [Tooltip("방향 표시의 길이 (노드 크기에 대한 비율)")]
         [SerializeField, Range(0.1f, 1.6f)] private float _pointerLengthRatio = 0.9f;
-        [Tooltip("방향 세모의 밑변 폭 (노드 크기에 대한 비율)")]
+        [Tooltip("방향 표시의 폭 (노드 크기에 대한 비율). 세모는 밑변, 꺾쇠는 벌어진 폭, 점은 지름이다")]
         [SerializeField, Range(0.1f, 1.5f)] private float _pointerWidthRatio = 0.8f;
+        [Tooltip("꺾쇠와 바늘 선의 두께 (노드 선 두께에 대한 비율)")]
+        [SerializeField, Range(0.2f, 2f)] private float _pointerStrokeRatio = 0.8f;
         [Tooltip("층과 함께 도는 노드(원) 색")]
         [SerializeField] private Color _rotatingNodeColor = new Color(0.45f, 0.85f, 1f, 1f);
         [Tooltip("화면에 고정된 노드(네모) 색")]
@@ -712,21 +719,70 @@ namespace EyeMaze
                 made.Add(outline);
             }
 
-            // 방향은 노드 안 가운데에 놓인 세모로 가리킨다. 선분 하나를 끝으로 갈수록 폭이 0이 되게 그린다.
-            Vector3 dir = NodeDirection(direction, angle);
-            float length = nodeRadius * _pointerLengthRatio;
-            LineRenderer pointer = CreateLine($"{shapeName} 방향", parent, _nodeWidth);
-            pointer.numCapVertices = 0;
-            pointer.numCornerVertices = 0;
-            pointer.alignment = LineAlignment.TransformZ;
-            pointer.sortingOrder = _sortingOrder + 1;
-            // 노드 선 굵기는 _nodeWidth 기준 배율로 바뀌므로, 밑변 폭은 _nodeWidth에 대한 비율로 굵기 곡선에 넣는다.
-            pointer.widthCurve = AnimationCurve.Linear(0f, nodeRadius * _pointerWidthRatio / _nodeWidth, 1f, 0f);
-            Shapes.SetPoints(pointer, new[] { center - dir * length * 0.4f, center + dir * length * 0.6f }, false);
-            Shapes.SetColor(pointer, color);
-            RememberNodeLine(pointer, color);
-            made.Add(pointer);
+            BuildPointer(shapeName, parent, center, NodeDirection(direction, angle), nodeRadius, color, made);
             return made.ToArray();
+        }
+
+        /// <summary>
+        /// 노드 안에 날아갈 방향을 보여 주는 표시를 _pointerStyle 모양으로 그린다. 굵기 비율은 굵기 곡선에 넣어, 다른 곳에서 _nodeWidth 기준 배율로 굵기를 바꿔도 비율이 지켜진다.
+        /// 이름 shapeName, 부모 parent, 중심 center, 날아갈 방향 dir, 노드 반지름 nodeRadius, color, 표시 길이와 폭, 선 두께 비율을 사용하며, 만든 선을 made에 더하고 원래 색과 굵기를 기억한다.
+        /// </summary>
+        private void BuildPointer(string shapeName, Transform parent, Vector3 center, Vector3 dir, float nodeRadius, Color color, List<LineRenderer> made)
+        {
+            float length = nodeRadius * _pointerLengthRatio;
+            float width = nodeRadius * _pointerWidthRatio;
+            Vector3 side = new Vector3(-dir.y, dir.x, 0f);
+            switch (_pointerStyle)
+            {
+                case PointerStyle.Chevron:
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center + dir * length * 0.15f, dir, side, length * 0.5f, width * 0.5f), _pointerStrokeRatio, 4);
+                    break;
+                case PointerStyle.DoubleChevron:
+                    AddPointerLine(shapeName, parent, color, made, ChevronPoints(center - dir * length * 0.12f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    AddPointerLine($"{shapeName} 둘째", parent, color, made, ChevronPoints(center + dir * length * 0.28f, dir, side, length * 0.38f, width * 0.45f), _pointerStrokeRatio, 4);
+                    break;
+                case PointerStyle.Dot:
+                    // 아주 짧은 선에 둥근 끝을 달아 꽉 찬 점을 날아갈 쪽에 치우쳐 둔다.
+                    Vector3 at = center + dir * length * 0.5f;
+                    AddPointerLine(shapeName, parent, color, made, new[] { at, at + dir * 0.001f }, width / _nodeWidth, 10);
+                    break;
+                case PointerStyle.Needle:
+                    AddPointerLine(shapeName, parent, color, made, new[] { center, center + dir * length * 0.75f }, _pointerStrokeRatio * 1.4f, 4);
+                    break;
+                default:
+                    // 선분 하나를 끝으로 갈수록 폭이 0이 되게 그린 속 찬 세모다.
+                    LineRenderer triangle = AddPointerLine(shapeName, parent, color, made, new[] { center - dir * length * 0.4f, center + dir * length * 0.6f }, 1f, 0);
+                    triangle.widthCurve = AnimationCurve.Linear(0f, width / _nodeWidth, 1f, 0f);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 꺾쇠 하나의 세 점을 구한다. 끝은 tip에 있고, 두 날개가 날아갈 반대쪽으로 벌어진다.
+        /// 끝 tip, 방향 dir, 옆 방향 side, 날개 길이 back, 날개 벌어진 반폭 spread를 사용하며, 날개-끝-날개 순서의 점들을 반환한다.
+        /// </summary>
+        private static Vector3[] ChevronPoints(Vector3 tip, Vector3 dir, Vector3 side, float back, float spread)
+        {
+            return new[] { tip - dir * back + side * spread, tip, tip - dir * back - side * spread };
+        }
+
+        /// <summary>
+        /// 방향 표시 선 하나를 만든다. 선 두께는 _nodeWidth에 stroke 비율을 곱한 값으로 굵기 곡선에 넣고, 미로 평면 위에서 편다.
+        /// 이름 lineName, 부모 parent, color, made, 점 points, 두께 비율 stroke, 둥근 끝과 꺾임 점 수 round를 사용하며, 만든 LineRenderer를 반환하고 made에 더한다.
+        /// </summary>
+        private LineRenderer AddPointerLine(string lineName, Transform parent, Color color, List<LineRenderer> made, Vector3[] points, float stroke, int round)
+        {
+            LineRenderer line = CreateLine($"{lineName} 방향", parent, _nodeWidth);
+            line.numCapVertices = round;
+            line.numCornerVertices = round;
+            line.alignment = LineAlignment.TransformZ;
+            line.sortingOrder = _sortingOrder + 1;
+            line.widthCurve = AnimationCurve.Constant(0f, 1f, stroke);
+            Shapes.SetPoints(line, points, false);
+            Shapes.SetColor(line, color);
+            RememberNodeLine(line, color);
+            made.Add(line);
+            return line;
         }
 
         /// <summary>
