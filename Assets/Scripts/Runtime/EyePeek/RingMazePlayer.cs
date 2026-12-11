@@ -167,6 +167,36 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 지정한 번호의 링 미로 스테이지로 즉시 이동해 처음 상태로 시작한다.
+        /// stage 번호를 사용하며, 진행 중인 연출(목소리·조합·대화·스테이지 전환)을 멈추고 미로와 플레이어 상태를 바꾼다.
+        /// </summary>
+        public void JumpToStage(int stage)
+        {
+            if (_maze == null || _maze.StageCount == 0) return;
+            int target = Mathf.Clamp(stage, 0, _maze.StageCount - 1);
+            SkipVoice();
+            if (_fusion != null) _fusion.Stop();
+            if (_talk != null) _talk.Stop();
+            _setStep = -1;
+            _talking = false;
+            if (_stageChange != null) _stageChange.Stop();
+            _maze.LoadStage(target);
+            Restart();
+            if (_seal != null) _seal.Show();
+        }
+
+        /// <summary>
+        /// 현재 플레이 중인 스테이지를 동공 도달 상태로 즉시 전환해 다음 스테이지 흐름을 진행한다.
+        /// 현재 플레이어 상태를 사용하며, _state와 _arrivedTime을 바꾼다.
+        /// </summary>
+        public void ClearCurrentStage()
+        {
+            if (_state != State.OnNode && _state != State.Flying && _state != State.Returning) return;
+            _state = State.Arrived;
+            _arrivedTime = 0f;
+        }
+
+        /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
         /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다.
         /// </summary>
