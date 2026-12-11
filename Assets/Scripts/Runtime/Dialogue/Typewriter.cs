@@ -59,6 +59,10 @@ namespace EyeMaze
         [NonSerialized] private float _pausedUntil;
         // 글자 찍기가 꺼진 칸을 기다림 동안만 잠시 켜 둔 상태 추가
         [NonSerialized] private bool _instant;
+        // 지금 나온 줄의 시작 시각, 다 찍힌 시각, 건너뜀 여부 (줄이 없으면 시작 시각이 음수)
+        [NonSerialized] private float _lineStart = -1f;
+        [NonSerialized] private float _lineTyped = -1f;
+        [NonSerialized] private bool _lineSkipped;
         // 글자 수가 그대로인 프레임에 중간까지 보인 글을 다시 만들지 않도록 마지막으로 만든 글 추가
         [NonSerialized] private string _partial;
         [NonSerialized] private string _partialTarget;
@@ -87,6 +91,7 @@ namespace EyeMaze
         void OnDisable()
         {
             _active.Remove(this);
+            EndLineMetric();
             Complete();
         }
 
@@ -97,6 +102,7 @@ namespace EyeMaze
             ExpirePendingPause();
             if (_shown >= _target.Length)
             {
+                MarkLineTyped(false);
                 EndInstant();
                 return;
             }
@@ -143,6 +149,41 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 새 줄이 나온 시각을 기록한다.
+        /// 현재 시각을 _lineStart에 두고 다 찍힘과 건너뜀 상태를 비운다.
+        /// </summary>
+        private void BeginLineMetric()
+        {
+            _lineStart = Time.realtimeSinceStartup;
+            _lineTyped = -1f;
+            _lineSkipped = false;
+        }
+
+        /// <summary>
+        /// 줄이 다 찍힌 시각을 처음 한 번만 기록한다.
+        /// skipped(찍는 도중 건너뛰었는지)를 사용하며, 줄이 없거나 이미 기록했으면 아무것도 하지 않는다.
+        /// </summary>
+        private void MarkLineTyped(bool skipped)
+        {
+            if (_lineStart < 0f || _lineTyped >= 0f) return;
+            _lineTyped = Time.realtimeSinceStartup;
+            _lineSkipped = skipped;
+        }
+
+        /// <summary>
+        /// 지금 나온 줄이 있으면 나온 뒤 지난 시간과 찍는 데 걸린 시간을 로그로 남기고 줄을 비운다.
+        /// 줄이 없으면 아무것도 하지 않는다.
+        /// </summary>
+        private void EndLineMetric()
+        {
+            if (_lineStart < 0f) return;
+            float now = Time.realtimeSinceStartup;
+            float typed = _lineTyped >= 0f ? _lineTyped : now;
+            PlayMetrics.Line(name, now - _lineStart, typed - _lineStart, _lineSkipped);
+            _lineStart = -1f;
+        }
+
+        /// <summary>
         /// 찍히고 있는 모든 글을 한 번에 끝까지 보여준다.
         /// 입력값은 없으며, 활성화된 모든 Typewriter를 완료 상태로 바꾼다.
         /// </summary>
@@ -175,7 +216,9 @@ namespace EyeMaze
         {
             s = s ?? "";
             if (s == _target) return;
+            EndLineMetric();
             _target = s;
+            if (Application.isPlaying && s.Length > 0) BeginLineMetric();
             _timer = 0f;
             _blipPending = false;
             _shown = Application.isPlaying && isActiveAndEnabled ? 0 : s.Length;
@@ -194,6 +237,7 @@ namespace EyeMaze
         public void Complete()
         {
             _blipPending = false;
+            MarkLineTyped(_shown < _target.Length);
             // 멈출 자리 전에 누르면 그 자리까지만 보이고 거기서 소리를 내도록 추가
             // 대화 배속 칸은 중간 멈춤이 있어도 한 번에 다 보인다.
             if (_pause != null && !_instant && !_useSpeedSetting && _pauseIndex > _shown)
