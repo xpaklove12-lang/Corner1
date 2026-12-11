@@ -213,6 +213,10 @@ namespace EyeMaze
         private bool _fadeAfterSave;
         // 혼자 남은 시간의 기록을 다 써 저장하면 Esc 없이 창을 닫을지
         private bool _closeWhenRecorded;
+        // 다 써도 창을 닫지 않고 그대로 둔 채 기록이 끝났다고 알리는지
+        private bool _stayWhenRecorded;
+        // 기록이 끝났다고 알린 뒤 화면을 그대로 두고 입력을 받지 않는 중인지
+        private bool _finishedOnScreen;
         private float _saveDotTimer;
         private HologramProfile _calling;
 
@@ -340,12 +344,14 @@ namespace EyeMaze
         /// <summary>
         /// 상대가 나가 혼자 남은 시간을 시작한다. 그 사람의 기록을 써야 할 사람으로 두고, 다 쓰면 done을 부른다.
         /// closeWhenRecorded면 기록을 다 써 저장했을 때 Esc를 기다리지 않고 창을 닫아 바로 done이 불리게 한다.
-        /// leftGuest, done, closeWhenRecorded를 사용하며, 쓰기 시작 여부, 안내 시간, _closeWhenRecorded를 바꾼다. 기록 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
+        /// stayWhenRecorded면 그때 창을 닫지 않고 확대 화면을 그대로 둔 채 done을 부르고, 그 뒤 입력을 받지 않는다. 화면은 CloseNow로 닫는다.
+        /// leftGuest, done, closeWhenRecorded, stayWhenRecorded를 사용하며, 쓰기 시작 여부, 안내 시간, _closeWhenRecorded, _stayWhenRecorded를 바꾼다. 기록 정보가 없거나 이미 다 쓴 사람이면 바로 done을 부른다.
         /// </summary>
-        public void BeginAloneTime(Client leftGuest, Action done, bool closeWhenRecorded = false)
+        public void BeginAloneTime(Client leftGuest, Action done, bool closeWhenRecorded = false, bool stayWhenRecorded = false)
         {
             if (!_visitors.BeginAlone(leftGuest, done, this)) return;
             _closeWhenRecorded = closeWhenRecorded;
+            _stayWhenRecorded = stayWhenRecorded;
             _writingStarted = false;
             _hintTimer = 0f;
         }
@@ -428,7 +434,19 @@ namespace EyeMaze
             {
                 _writingStarted = false;
                 _closeWhenRecorded = false;
+                _stayWhenRecorded = false;
             }
+        }
+
+        /// <summary>
+        /// 기록이 끝난 뒤 그대로 둔 확대 화면을 닫는 확대 없이 바로 닫고 방 화면으로 돌린다. 열려 있지 않으면 아무것도 하지 않는다.
+        /// 입력값은 없으며, 카메라, 창 열림 상태, 시간 흐름, _finishedOnScreen을 바꾼다.
+        /// </summary>
+        public void CloseNow()
+        {
+            if (!IsOpen) return;
+            _finishedOnScreen = false;
+            EndZoom();
         }
 
         /// <summary>
@@ -464,6 +482,8 @@ namespace EyeMaze
         /// </summary>
         private void ReadOpenInput()
         {
+            // 기록이 끝나 화면을 그대로 둔 동안에는 닫기와 쓰기를 받지 않는다.
+            if (_finishedOnScreen) return;
             Keyboard kb = Keyboard.current;
             // 닫기는 Esc로만 한다.
             if (kb != null && kb.escapeKey.wasPressedThisFrame)
@@ -638,7 +658,7 @@ namespace EyeMaze
             _saving = false;
             HologramRecords.Save(_savingProfile);
             // 혼자 남은 시간의 기록을 다 썼으면 저장 연출 뒤 창을 닫아 기록이 끝났다고 알리게 한다.
-            if (_closeWhenRecorded && _visitors.CanWrite(_savingProfile) && HologramRecordText.Complete(_savingProfile)) _closeAfterSave = true;
+            if ((_closeWhenRecorded || _stayWhenRecorded) && _visitors.CanWrite(_savingProfile) && HologramRecordText.Complete(_savingProfile)) _closeAfterSave = true;
             _savingProfile = null;
             _saveDotTimer = _saveDotSeconds;
             _fadeAfterSave = true;
@@ -646,13 +666,22 @@ namespace EyeMaze
 
         /// <summary>
         /// Esc로 저장 뒤 닫기를 예약했으면, 저장 머무름과 덮개 걷힘이 다 끝난 뒤에 닫기 시작한다.
-        /// _closeAfterSave, _saving, _fadeAfterSave를 사용하며, 닫기 예약과 확대 단계를 바꾼다.
+        /// 다 써도 그대로 두기로 했으면 닫지 않고 기록이 끝났다고 알린 뒤 입력을 막는다.
+        /// _closeAfterSave, _saving, _fadeAfterSave, _stayWhenRecorded를 사용하며, 닫기 예약, 확대 단계, 쓰기 상태, _finishedOnScreen을 바꾼다.
         /// </summary>
         private void UpdateCloseAfterSave()
         {
             // 저장 연출이 닫히는 확대와 겹치지 않도록 덮개가 다 걷힐 때까지 기다린다.
             if (!_closeAfterSave || _saving || _fadeAfterSave) return;
             _closeAfterSave = false;
+            if (_stayWhenRecorded && _visitors.CanWrite(_selected) && HologramRecordText.Complete(_selected))
+            {
+                _finishedOnScreen = true;
+                _stayWhenRecorded = false;
+                _writingStarted = false;
+                _visitors.TryFinishRecord();
+                return;
+            }
             _zoom.BeginClose();
         }
 

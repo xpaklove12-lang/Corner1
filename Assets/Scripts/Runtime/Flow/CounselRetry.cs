@@ -34,6 +34,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 새 게임을 시작할 때 기억을 지운다.
+        /// 입력값은 없으며, 기억한 씬과 상태, 이어 할 자리 번호를 비운다.
+        /// </summary>
+        public static void ResetForNewGame() => ResetStatics();
+
+        /// <summary>
         /// 실패가 난 씬과 그 씬에 들어올 때의 상태를 기억한다.
         /// scene, enterMaze(그 씬에 미로로 바로 들어왔는지), flags, records, resumePoint(그 씬이 이어 할 자리 번호, -1이면 처음부터)를 사용하며, 기억한 씬과 상태를 바꾼다.
         /// </summary>

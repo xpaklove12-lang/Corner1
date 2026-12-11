@@ -28,3 +28,5 @@ scene.memoryfragment.title.11,눈 (Eye)/미로 (Iris Maze)/층 1 · 바깥 — �
 scene.memoryfragment.text.11,눈 (Eye)/미로 (Iris Maze)/층 1 · 바깥 — 보여주는 얼굴/파편 · 은재/기억 조각 · 건반 치는 손가락,,무릎 위에서 손가락이 쉬지 않고 움직인다. 쇼팽 녹턴 20번. 결선 곡이었다.,,,,,,
 scene.titlescreen.title.0,제목 화면 (Title)/제목 화면 · 게임 이름,,Inside The Eyes,,,,,,
 scene.titlescreen.start.0,제목 화면 (Title)/제목 화면 · 시작 버튼,,게임 시작,,,,,,
+scene.returntotitle.button.0,FacilityEnd/기록 뒤 제목으로 · 버튼,,타이틀로 돌아가기,,,,,,
+scene.returntotitle.message.0,FacilityEnd/기록 뒤 제목으로 · 인사 글,,준비된 게임은 여기까지입니다.\n플레이해 주셔서 감사합니다.,,,,,,

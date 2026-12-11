@@ -75,6 +75,8 @@ namespace EyeMaze
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
         // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
         [SerializeField] private MonitorUI _hologram;
+        [Tooltip("기록을 다 써 저장하면 모니터를 닫지 않고 확대 화면을 그대로 둔 채 기록이 끝났다고 본다. 그 위로 어두워지는 일은 ReturnToTitle이 맡는다")]
+        [SerializeField] private bool _keepMonitorWhenRecorded;
 
         [Header("상태")]
         [SerializeField, FormerlySerializedAs("state")] private State _state = State.Field;
@@ -137,6 +139,8 @@ namespace EyeMaze
         /// <summary>필드 글 상자의 대화</summary>
         public FieldConversation Conversation => _conversation;
         public float Fade => _fade;
+        /// <summary>혼자 남은 시간의 기록을 다 쓰고 다음 씬 없이 끝나, 화면이 어두워지는 중이거나 다 어두워졌는지</summary>
+        public bool RecordEnded => _recordEnded;
         public FieldInteractable Nearest { get; private set; }
         public bool UsesDeskView => _deskView != null;
 
@@ -461,7 +465,9 @@ namespace EyeMaze
         private void WaitForRecord(Client left)
         {
             // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓰는 대로 모니터를 닫아 게임오버 창으로 잇는다.
-            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, _gameOver != null && CounselRetry.HasScene);
+            // 기록 뒤 모니터를 그대로 두는 씬이면 다 쓰는 대로 닫지 않고 기록 끝을 알린다.
+            bool failRetry = _gameOver != null && CounselRetry.HasScene;
+            if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, failRetry, _keepMonitorWhenRecorded);
             else FinishAloneTime();
         }
 

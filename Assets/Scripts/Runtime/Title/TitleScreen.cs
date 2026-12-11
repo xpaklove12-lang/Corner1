@@ -7,7 +7,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 제목 화면. 게임 이름과 시작 버튼 글을 현재 언어로 넣고, 시작 버튼을 누르면 화면을 어둡게 한 뒤 첫 씬을 불러온다.
+    /// 제목 화면. 게임 이름과 시작 버튼 글을 현재 언어로 넣고, 시작 버튼을 누르면 진행 상태를 처음으로 되돌린 뒤 화면을 어둡게 하고 첫 씬을 불러온다.
     /// 켜질 때 시작 버튼을 골라 두어 키보드와 패드로도 누를 수 있게 한다.
     /// </summary>
     public class TitleScreen : MonoBehaviour
@@ -68,14 +68,27 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시작 버튼을 막고 화면을 어둡게 하며 첫 씬을 불러오기 시작한다.
-        /// _firstScene을 사용하며, 시작 버튼의 누를 수 있음과 씬 전환의 불러오기 상태를 바꾼다.
+        /// 시작 버튼을 막고, 앞서 한 게임의 진행 상태를 지운 뒤 화면을 어둡게 하며 첫 씬을 불러오기 시작한다.
+        /// _firstScene을 사용하며, 시작 버튼의 누를 수 있음, 진행 상태, 씬 전환의 불러오기 상태를 바꾼다.
         /// </summary>
         private void StartGame()
         {
             if (_transition.IsLoading) return;
             _startButton.interactable = false;
+            ResetProgress();
             _transition.BeginLoad(_firstScene, 0f, false);
+        }
+
+        /// <summary>
+        /// 제목으로 돌아와 다시 시작할 때 앞 게임의 진행이 섞이지 않게 진행 상태를 처음으로 되돌린다.
+        /// 입력값은 없으며, 플래그, 상담 기록, 대화 기록, 다시 하기 기억을 비운다.
+        /// </summary>
+        private void ResetProgress()
+        {
+            Flags.ResetAll();
+            HologramRecords.ResetForNewGame();
+            DialogueLog.ResetForNewGame();
+            CounselRetry.ResetForNewGame();
         }
     }
 }

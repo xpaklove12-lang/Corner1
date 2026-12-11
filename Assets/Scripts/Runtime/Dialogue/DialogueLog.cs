@@ -62,6 +62,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 새 게임을 시작할 때 대화 기록을 모두 지운다.
+        /// 입력값은 없으며, 기록 줄과 최대 줄 수, Version을 처음으로 되돌린다.
+        /// </summary>
+        public static void ResetForNewGame() => ResetStatics();
+
+        /// <summary>
         /// 기록 끝에 대사 한 줄을 더한다. Play Mode가 아니거나 글이 비었거나 바로 앞 기록과 같으면 더하지 않는다.
         /// speaker(비면 서술), text, isPlayer(플레이어가 고른 말인지), portrait(말한 사람 얼굴)를 사용하며, _entries와 Version을 바꾼다.
         /// </summary>
