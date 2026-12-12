@@ -206,12 +206,12 @@ MonoBehaviour:
   _toggleKey: 22
   _maxStates: 4000000
   _material: {fileID: 2100000, guid: 8e1faa718fa8480ba6287b4e18f32bd1, type: 2}
-  _color: {r: 0.75, g: 0.9, b: 1, a: 0.18}
+  _color: {r: 0.82, g: 0.58, b: 1, a: 0.6}
   _width: 0.3
   _endFade: 0.15
   _sortingOrder: 5
   _flowSpeed: 0.8
   _flowLength: 0.8
-  _flowBoost: 1.2
+  _flowBoost: 0.6
   _fadeSeconds: 0.6
   _flyingAlpha: 0.35
