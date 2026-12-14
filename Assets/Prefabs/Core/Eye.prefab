@@ -10032,9 +10032,7 @@ MonoBehaviour:
   _sector: 5
   _requiredFlag: 
   _order: 1
-  _lockedMessage: "\uB3D9\uACF5\uC774 \uC881\uC544\uC838 \uC788\uB2E4. \uC740\uC7AC\uB294
-    \uC544\uC9C1 \uC9C4\uC2EC\uC744 \uBCF4\uC5EC\uC904 \uC900\uBE44\uAC00 \uB418\uC9C0
-    \uC54A\uC558\uB2E4."
+  _lockedMessage: "\uB3D9\uACF5\uC774 \uC881\uC544\uC838 \uC788\uB2E4. \uC544\uC9C1 \uC9C4\uC2EC\uC744 \uBCF4\uC5EC\uC904 \uC900\uBE44\uAC00 \uB418\uC9C0 \uC54A\uC558\uB2E4."
   _line: {fileID: 4951811734075789861}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}
@@ -35707,8 +35705,7 @@ MonoBehaviour:
   _sector: 15
   _requiredFlag: 
   _order: 1
-  _lockedMessage: "\uB2E8\uB2E8\uD788 \uB2EB\uD78C \uBB38\uC774\uB2E4. \uC740\uC7AC\uAC00
-    \uC870\uAE08 \uB354 \uB9C8\uC74C\uC744 \uC5F4\uC5B4\uC57C \uD55C\uB2E4."
+  _lockedMessage: "\uB2E8\uB2E8\uD788 \uB2EB\uD78C \uBB38\uC774\uB2E4. \uC870\uAE08 \uB354 \uB9C8\uC74C\uC744 \uC5F4\uC5B4\uC57C \uD55C\uB2E4."
   _line: {fileID: 4050722959843094359}
   _lockedColor: {r: 1, g: 0.72, b: 0.2, a: 1}
   _openColor: {r: 0.6, g: 1, b: 0.7, a: 0.45}

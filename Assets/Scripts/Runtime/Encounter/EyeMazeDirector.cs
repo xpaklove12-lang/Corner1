@@ -49,10 +49,10 @@ namespace EyeMaze
         [SerializeField, TextArea(1, 2)] private string _returnText = "다른 이야기를 해볼까요?";
         [Tooltip("공통 선택지를 고른 뒤 보이는 문구")]
         [SerializeField, TextArea(1, 2)] private string _returnMessage = "화제를 돌렸다.";
-        [SerializeField, FormerlySerializedAs("introMessage"), TextArea(2, 4)] private string _introMessage = "은재는 석 달째 말을 하지 않았다. 눈을 들여다보면 마음속으로 들어갈 수 있다.";
-        [SerializeField, TextArea(2, 4)] private string _firstGuide = "Space를 누르면 은재의 눈을 들여다본다.";
+        [SerializeField, FormerlySerializedAs("introMessage"), TextArea(2, 4)] private string _introMessage = "눈을 들여다보면 마음속으로 들어갈 수 있다.";
+        [SerializeField, TextArea(2, 4)] private string _firstGuide = "Space를 누르면 눈을 들여다본다.";
         [SerializeField, TextArea(2, 4)] private string _againGuide = "다시 마주 앉았다. Space를 누르면 눈을 들여다본다.";
-        [SerializeField, FormerlySerializedAs("idleSituation"), TextArea(2, 4)] private string _idleSituation = "은재가 조용히 나를 바라보고 있다.";
+        [SerializeField, FormerlySerializedAs("idleSituation"), TextArea(2, 4)] private string _idleSituation = "상대가 조용히 나를 바라보고 있다.";
         [SerializeField, FormerlySerializedAs("endingText"), TextArea(3, 6)] private string _endingText;
         [Tooltip("미로를 지나 동공(심연)에 들어섰을 때")]
         [SerializeField, FormerlySerializedAs("abyssMessage"), TextArea(1, 3)] private string _abyssMessage = "그녀의 마음 속 심연에 들어왔다.\n가장 깊은 곳에서 무언가가 반짝인다.";

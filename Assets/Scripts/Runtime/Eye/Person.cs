@@ -7,7 +7,7 @@ namespace EyeMaze
     public class Person : MonoBehaviour
     {
         [Header("상태")]
-        [SerializeField, FormerlySerializedAs("displayName")] private string _displayName = "은재";
+        [SerializeField, FormerlySerializedAs("displayName")] private string _displayName;
         // 신뢰를 없애며 신뢰 값과 옳은 대답 신뢰 누적값을 지움
         [Tooltip("동공 크기. 높을수록 마음이 열려 있음")]
         [SerializeField, FormerlySerializedAs("dilation"), Range(0f, 1f)] private float _dilation = 0.2f;

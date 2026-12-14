@@ -141,7 +141,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 - `눈 (Eye)` 아래 `미로 (Iris Maze)`가 층과 `시선 (Gaze)`을 자식으로 가진다. `동공 (Pupil)`은 미로의 형제라 함께 돌지 않는다.
 - 잔상과 파문은 판정 없는 표시 전용 `LineRenderer`이고 Play 중 만들고 지운다. 눈꺼풀 덮개도 Play 중 코드로 만든다.
 - 연출 후보는 디렉터의 `_blinkPresets`에 F5, F6 순서로 둘이 있다.
-- `BLINK-12` FacilityEyeMaze와 실험 씬 `Assets/Scenes/Experiments/MazeDive.unity`는 내용이 같다(MazeDive를 덮어쓰고 FacilityEyeMaze의 GUID를 유지). 미로는 고리 18개, 층 9개(깊이당 3개), 둘레 24칸이고 깊이 옵션이 켜져 있다. 층 4~9는 씬에서 더한 오브젝트이고, 층마다 `파편 · 은재` 묶음이 있어 상담 케이스의 Fragment Groups 9칸에 들어 있다. 파편은 이 묶음 아래에 둬야 상담 파편으로 잡힌다.
+- `BLINK-12` FacilityEyeMaze와 실험 씬 `Assets/Scenes/Experiments/MazeDive.unity`는 내용이 같다(MazeDive를 덮어쓰고 FacilityEyeMaze의 GUID를 유지). 미로는 고리 18개, 층 9개(깊이당 3개), 둘레 24칸이고 깊이 옵션이 켜져 있다. 층 4~9는 씬에서 더한 오브젝트이고, 층마다 `파편 · 나디아` 묶음이 있어 상담 케이스의 Fragment Groups 9칸에 들어 있다. 파편은 이 묶음 아래에 둬야 상담 파편으로 잡힌다.
 - `BLINK-12` 파고드는 장면은 디렉터 오브젝트의 `EyeMazeDive`가 맡고 디렉터의 `_dive`에 연결한다. 없으면 장면 없이 바로 다음 깊이로 간다. 잔상은 Play 중 만들고 지우는 표시 전용 `LineRenderer`다.
 
 ### 코드 단서

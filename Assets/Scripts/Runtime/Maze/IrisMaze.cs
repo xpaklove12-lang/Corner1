@@ -620,7 +620,7 @@ namespace EyeMaze
                     // 깊이 옵션을 켠 미로에서는 깊이 경계마다 문 번호를 하나씩 센다.
                     int door = _depthMode ? layerIndex / _layersPerDepth : layerIndex;
                     string locked = door == 1
-                        ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
+                        ? "단단히 닫힌 문이다. 조금 더 마음을 열어야 한다."
                         : "더 깊은 곳은 아직 잠겨 있다.";
                     // 신뢰 문을 없애며 층 문은 문 플래그로만 열고, 빈 칸이면 닫힌 문으로 두고 경고함
                     string flag = GateFlagAt(door - 1, $"{door}층 문");
@@ -643,7 +643,7 @@ namespace EyeMaze
                     string pupilFlag = GateFlagAt(GateCount - 1, "동공 입구");
                     // 동공 입구는 심연으로 가는 빨간 문으로 그림
                     MazeGate pupilGate = MakeGate(container, r1, ps, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
-                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
+                        "동공이 좁아져 있다. 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
                     pupilGate.SetLockedColor(_abyssGateColor);
                     pupilGate.SetLockedWidthScale(_abyssGateWidthScale);
                 }
@@ -719,7 +719,7 @@ namespace EyeMaze
                         if (s == entrance) w.gameObject.SetActive(false);
                     }
                     string locked = depth == 1
-                        ? "단단히 닫힌 문이다. 은재가 조금 더 마음을 열어야 한다."
+                        ? "단단히 닫힌 문이다. 조금 더 마음을 열어야 한다."
                         : "더 깊은 곳은 아직 잠겨 있다.";
                     string flag = GateFlagAt(depth - 1, $"{depth}층 문");
                     MazeGate gate = MakeGate(entry, r0 - 1, entrance, flag.Length > 0 ? $"문 {depth} (선택지로 열림)" : $"문 {depth} (문 플래그 빠짐)",
@@ -737,7 +737,7 @@ namespace EyeMaze
                     }
                     string pupilFlag = GateFlagAt(GateCount - 1, "동공 입구");
                     MazeGate pupilGate = MakeGate(core, r1, plan.Pupil, pupilFlag.Length > 0 ? "동공 입구 (선택지로 열림)" : "동공 입구 (문 플래그 빠짐)",
-                        "동공이 좁아져 있다. 은재는 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
+                        "동공이 좁아져 있다. 아직 진심을 보여줄 준비가 되지 않았다.", pupilFlag, 0);
                     // 벽이 상대의 미로 색으로 물들면 빨간 문이 벽에 묻힐 수 있어 동공 입구도 깊이 문 색으로 칠한다.
                     pupilGate.SetLockedColor(_depthGateColor);
                 }

@@ -6143,7 +6143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d745e7f1d81efd49bed5ad330c3b697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.Person
-  _displayName: "\uC740\uC7AC"
+  _displayName: 
   _dilation: 0.2
 --- !u!4 &1802569234
 Transform:

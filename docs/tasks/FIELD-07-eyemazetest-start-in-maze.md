@@ -32,7 +32,7 @@
 
 - 코드는 고치지 않는다. 흐름의 시작 상대(`GameFlow._startEncounterNpc`)에 설비관리자를 넣으면 필드 없이 만남으로 들어가고, 상담의 바로 들여다보기(`ClientCase._startInGaze`)를 켜면 시작 대화 없이 미로를 시작한다(DLG-35).
 - 흐름의 책상 화면 연결(`GameFlow._deskView`)을 비운다. 연결이 남아 있으면 만남 카메라가 책상 자리에 머문다.
-- 책상 화면 오브젝트(`책상 화면 (Desk View)`)는 에디터에서 지운다. 설비관리자 NPC가 그 아래 `손님 자리`에 들어 있어 상담, 컷신, 은재 어머니가 참조하므로, 먼저 NPC를 루트로 빼낸 뒤 지운다.
+- 책상 화면 오브젝트(`책상 화면 (Desk View)`)는 에디터에서 지운다. 설비관리자 NPC가 그 아래 `손님 자리`에 들어 있어 상담, 컷신, 첫 손님의 보호자 NPC가 참조하므로, 먼저 NPC를 루트로 빼낸 뒤 지운다.
 - 대사: `Facility_Day1.csv`에서 `@greet` 다섯 줄과 `report`, `health`, `accident`, `facility` 장면 열두 줄을 지운다. `Flags.csv`에서 `fac_asked_health`, `fac_asked_accident`를 지운다. 시작 장면이 없어지므로 대화의 시작 장면은 비고, 처음 이야기로 돌아가는 선택지는 미로 밖에서만 붙어 나오지 않는다.
 - FIELD-06(이 씬에 책상 화면 넣기)과 겹친다. `FacilityEyeMaze`(옛 `EyeMazeTest`)에서는 이 작업이 FIELD-06의 책상 화면을 되돌린다.
 
