@@ -109,6 +109,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 정해 둔 다음 씬을 뒤에서 미리 불러 두기 시작한다.
+        /// _nextScene을 사용하며, 미리 불러 둔 씬을 바꾼다.
+        /// </summary>
+        public void PreloadNext() => Preload(_nextScene);
+
+        /// <summary>
         /// 미리 불러 둔 씬으로 어두운 화면 없이 바로 바꾼다. 불러온 씬은 밀려나듯 넘어온 것으로 안다.
         /// 미리 불러 둔 씬을 사용하며, 밀려나며 넘어옴 표시와 씬 활성화를 바꾼다.
         /// </summary>

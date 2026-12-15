@@ -5,14 +5,14 @@ using UnityEngine.Rendering;
 namespace EyeMaze
 {
     /// <summary>
-    /// 책상 위의 기계눈 판독기. 기계눈이 하나씩 들어와 안에 차고, 창에는 한 번에 하나만 보인다. 단추로 눈 넘기기, 눈 들기, 눈 속으로 들어가기를 맡는다.
+    /// 책상 위의 기계눈 판독기. 기계눈이 하나씩 들어와 안에 차고, 창에는 한 번에 하나만 보인다. 단추로 눈 넘기기, 창에 다가가 미로로 잇기, 미로에서 돌아와 물러나기를 맡는다.
     /// 고르기 입력은 책상 화면이 고른 대상으로 받고, 책상 카메라가 자리를 잡은 뒤에 시선을 판독기 쪽으로 돌린다.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public class EyeReader : FieldInteractable
     {
         /// <summary>판독기가 지금 하는 일</summary>
-        private enum Phase { Empty, Loading, Idle, Open, Holding, Entering }
+        private enum Phase { Empty, Loading, Idle, Open, Entering, Leaving }
 
         [Header("연결")]
         [Tooltip("책상 화면의 게임 흐름. 카메라와 씬 넘기기를 쓴다")]
@@ -75,38 +75,27 @@ namespace EyeMaze
         [Tooltip("다가갔을 때 방이 가장 어두울 때의 불투명도")]
         [SerializeField, Range(0f, 1f)] private float _roomShadeAlpha = 0.6f;
 
-        [Header("눈 들기")]
-        [Tooltip("든 눈을 카메라에서 얼마나 앞에 둘지")]
-        [SerializeField, Min(0.5f)] private float _heldDistance = 4f;
-        [Tooltip("눈앞까지 올라오거나 내려가는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.05f)] private float _holdSeconds = 0.5f;
-        [Tooltip("든 눈 뒤를 어둡게 하는 그림")]
-        [SerializeField] private SpriteRenderer _shade;
-        [Tooltip("든 눈 뒤가 가장 어두울 때의 불투명도")]
-        [SerializeField, Range(0f, 1f)] private float _shadeAlpha = 0.7f;
-        [Tooltip("든 눈을 그리는 순서. 뒤를 어둡게 하는 그림보다 커야 한다")]
-        [SerializeField] private int _heldOrder = 21;
-
         [Header("들어가기")]
-        [Tooltip("든 눈이 미로의 렌즈 테와 같은 크기로 커지는 데 걸리는 시간(초)")]
+        [Tooltip("눈의 창에 다가갔을 때 카메라가 놓일 자리와 방향. 미로 씬의 기계 그림과 같은 크기로 보여야 이어져 보인다")]
+        [SerializeField] private Transform _enterPoint;
+        [Tooltip("눈의 창에 다가갔을 때의 시야각")]
+        [SerializeField, Range(1f, 90f)] private float _enterFov = 31.8f;
+        [Tooltip("다가가거나 물러나는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _enterSeconds = 1.6f;
-        [Tooltip("다 커졌을 때 기계눈 그림의 높이. 화면 높이가 1이다. 미로 씬의 렌즈 그림과 같아야 이어져 보인다")]
-        [SerializeField, Min(0.1f)] private float _enterHeight = 1.24f;
-        [Tooltip("다 커졌을 때 기계눈 가운데의 세로 자리. 화면 아래가 0, 위가 1이다. 미로 씬의 렌즈 그림과 같아야 이어져 보인다")]
-        [SerializeField, Range(0f, 1f)] private float _enterCenterY = 0.45f;
-        [Tooltip("커지는 동안 이만큼 지나면 렌즈 안의 불빛을 끈다")]
+        [Tooltip("다 다가갔을 때 기계눈 그림의 크기. 렌즈 안쪽이 창을 꽉 채워야 하고, 미로 씬의 렌즈 그림과 같아야 이어져 보인다")]
+        [SerializeField, Min(0.01f)] private float _enterScale = 1.547f;
+        [Tooltip("다가가는 동안 이만큼 지나면 렌즈 안의 불빛을 끈다")]
         [SerializeField, Range(0f, 1f)] private float _enterLightOff = 0.45f;
         [Tooltip("들어가는 동안 함께 옅어지는 이 방의 화면 색감. 미로 씬과 색이 이어지게 한다")]
         [SerializeField] private Volume[] _roomLooks = new Volume[0];
 
         [Header("돌아옴")]
-        [Tooltip("미로에서 돌아와 화면이 밝아진 뒤 그 눈의 단서가 나오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _checkDelaySeconds = 0.4f;
+        [Tooltip("미로에서 돌아온 첫 화면의 렌즈 불빛 세기. 미로의 흐려진 렌즈 안과 밝기를 맞춘다")]
+        [SerializeField, Range(0f, 1f)] private float _returnLight = 0.15f;
 
         private Phase _phase = Phase.Empty;
         private float _timer;
         private float _focus;
-        private float _hold;
         // 명단 쪽으로 옮겨 간 정도 (0~1)
         private float _roster;
         private bool _rosterView;
@@ -123,19 +112,18 @@ namespace EyeMaze
         private int _turnTarget;
         private float _turn;
         private float _turnVelocity;
-        private EyeSocket _held;
-        // 이번 프레임에 고르기로 상태가 바뀌었는지. 같은 누름이 내려놓기로 다시 쓰이지 않게 한다.
-        private int _choseFrame = -1;
         // 물러나기 입력을 다른 곳에서 이미 쓴 프레임
         private int _skipBackFrame = -1;
-        // 돌아와서 아직 단서를 보이지 않은 눈 번호. 없으면 -1이다.
-        private int _returned = -1;
 
         public override bool Available => _phase == Phase.Idle && _focus <= 0f;
         public override string Verb => Strings.Get("verb.use");
 
-        /// <summary>눈을 고르거나 판독기 화면을 만질 수 있는 때인지. 다가가는 중이거나 눈을 들고 있으면 거짓이다</summary>
-        public bool CanOperate => _phase == Phase.Open && _focus >= 1f && _hold <= 0f && _returned < 0;
+        /// <summary>눈을 고르거나 판독기 화면을 만질 수 있는 때인지. 판독기나 창으로 다가가거나 물러나는 중이면 거짓이다</summary>
+        public bool CanOperate => _phase == Phase.Open && _focus >= 1f;
+        /// <summary>창의 눈 속으로 들어가는 중인지</summary>
+        public bool IsEntering => _phase == Phase.Entering;
+        /// <summary>미로에서 돌아와 눈의 창에서 물러나는 중인지</summary>
+        public bool IsLeaving => _phase == Phase.Leaving;
         /// <summary>지금 창에 보이는 눈 번호</summary>
         public int Selected => _selected;
         /// <summary>창에 보일 눈이 기계에 들어와 있는지</summary>
@@ -144,11 +132,11 @@ namespace EyeMaze
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => _sockets[_selected].Clues;
-        /// <summary>지금 보이는 눈을 보고 돌아왔는지. 막 돌아와 단서가 아직 나오지 않았으면 거짓이다</summary>
-        public bool SelectedSeen => _selected != _returned && EyeReaderProgress.IsDone(_selected);
+        /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
+        public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
 
-        /// <summary>지금 보이는 눈의 마음의 소리. 들여다보기 전과 뒤가 다르다</summary>
-        public string SelectedVoice => SelectedSeen ? _sockets[_selected].SeenVoice : _sockets[_selected].Voice;
+        /// <summary>지금 보이는 눈의 마음의 소리. 들여다보기 전과 뒤가 다르고, 미로에서 돌아와 다 물러날 때까지는 들여다보기 전의 것이다</summary>
+        public string SelectedVoice => SelectedSeen && !IsLeaving ? _sockets[_selected].SeenVoice : _sockets[_selected].Voice;
 
         /// <summary>넘기던 눈이 창 가운데에 멈췄는지</summary>
         private bool IsSettled => Mathf.Approximately(_turn, _turnTarget);
@@ -157,17 +145,19 @@ namespace EyeMaze
         {
             _signalAlpha = _signal.color.a;
             // 이미 받은 눈이 있으면 미로에 다녀온 것이므로 들어오는 장면을 되풀이하지 않는다.
-            if (EyeReaderProgress.TakeReturned(out _returned))
+            if (EyeReaderProgress.TakeReturned(out int returned))
             {
-                _phase = Phase.Open;
+                _phase = Phase.Leaving;
                 _focus = 1f;
-                _selected = _turnTarget = _returned;
-                _turn = _returned;
+                _enter = 1f;
+                PaintRoomLooks();
+                _sockets[returned].SnapLight(_returnLight);
+                _selected = _turnTarget = returned;
+                _turn = returned;
                 _loaded = _sockets.Length;
             }
             for (int i = 0; i < _sockets.Length; i++) _sockets[i].SetLoaded(i < _loaded ? 1f : 0f);
             PaintAlpha(_signal, 0f);
-            PaintAlpha(_shade, 0f);
         }
 
         void Update()
@@ -177,19 +167,16 @@ namespace EyeMaze
             {
                 case Phase.Empty: TickEmpty(dt); break;
                 case Phase.Loading: TickLoading(dt); break;
-                case Phase.Open: TickOpen(dt); break;
-                case Phase.Holding: TickHolding(); break;
+                case Phase.Open: TickOpen(); break;
                 case Phase.Entering: TickEntering(dt); break;
+                case Phase.Leaving: TickLeaving(dt); break;
             }
 
-            bool near = _phase == Phase.Open || _phase == Phase.Holding || _phase == Phase.Entering;
+            bool near = _phase == Phase.Open || _phase == Phase.Entering || _phase == Phase.Leaving;
             _focus = Mathf.MoveTowards(_focus, near ? 1f : 0f, dt / _focusSeconds);
             _roster = Mathf.MoveTowards(_roster, _rosterView && _phase == Phase.Open ? 1f : 0f, dt / _rosterSeconds);
             TickTurn(dt);
 
-            bool holding = _phase == Phase.Holding || _phase == Phase.Entering;
-            _hold = Mathf.MoveTowards(_hold, holding ? 1f : 0f, dt / _holdSeconds);
-            if (!holding && _hold <= 0f) _held = null;
             for (int i = 0; i < _sockets.Length; i++)
             {
                 EyeSocket socket = _sockets[i];
@@ -201,18 +188,9 @@ namespace EyeMaze
         {
             Camera cam = _flow.Cam;
             if (_focus > 0f) AimCamera(cam);
-            Transform eye = cam.transform;
-            float held = Mathf.SmoothStep(0f, 1f, _hold);
             float enter = Mathf.SmoothStep(0f, 1f, _enter);
-            float screenHeight = 2f * _heldDistance * HalfTan(cam.fieldOfView);
-            Vector3 front = eye.position + eye.forward * _heldDistance + eye.up * ((_enterCenterY - 0.5f) * screenHeight * enter);
-            foreach (EyeSocket socket in _sockets)
-            {
-                bool isHeld = socket == _held;
-                socket.Place(front, eye.rotation, isHeld ? held : 0f, _heldOrder, isHeld ? enter : 0f, _enterHeight * screenHeight);
-            }
-            PaintAlpha(_shade, Mathf.Lerp(held * _shadeAlpha, 1f, enter));
-            PaintAlpha(_roomShade, Mathf.SmoothStep(0f, 1f, _focus) * _roomShadeAlpha);
+            for (int i = 0; i < _sockets.Length; i++) _sockets[i].Place(i == _selected ? enter : 0f, _enterScale);
+            PaintAlpha(_roomShade, Mathf.Lerp(Mathf.SmoothStep(0f, 1f, _focus) * _roomShadeAlpha, 1f, enter));
         }
 
         /// <summary>
@@ -222,24 +200,14 @@ namespace EyeMaze
         public override void Interact(GameFlow flow)
         {
             _phase = Phase.Open;
-            _choseFrame = Time.frameCount;
         }
 
         /// <summary>
-        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있고, 눈을 들었으면 든 눈만 누를 수 있다.
-        /// socket과 _phase, CanOperate, 보이는 눈을 사용하며, 누를 수 있으면 true를 반환한다.
+        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있다.
+        /// socket과 CanOperate, 보이는 눈을 사용하며, 누를 수 있으면 true를 반환한다.
         /// </summary>
-        public bool CanPick(EyeSocket socket)
-        {
-            if (_phase == Phase.Holding) return socket == _held && _hold >= 1f;
-            return CanOperate && IsSettled && socket == _sockets[_selected] && !EyeReaderProgress.IsDone(_selected);
-        }
-
-        /// <summary>
-        /// 그 칸의 눈을 지금 눈앞에 들고 있는지 알려 준다.
-        /// socket을 사용하며, 들고 있으면 true를 반환한다.
-        /// </summary>
-        public bool IsHolding(EyeSocket socket) => socket == _held;
+        public bool CanPick(EyeSocket socket) =>
+            CanOperate && IsSettled && socket == _sockets[_selected] && !EyeReaderProgress.IsDone(_selected);
 
         /// <summary>
         /// 판독기 앞에서 그 대상을 가리키고 있는지 알려 준다.
@@ -269,7 +237,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선을 명단 쪽으로 옮길지 정한다. 눈을 들거나 물러나면 저절로 돌아온다.
+        /// 시선을 명단 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
         /// on을 사용하며, _rosterView를 바꾼다.
         /// </summary>
         public void SetRosterView(bool on) => _rosterView = on;
@@ -281,19 +249,11 @@ namespace EyeMaze
         public void SkipBack() => _skipBackFrame = Time.frameCount;
 
         /// <summary>
-        /// 창에 보이는 눈이면 눈앞으로 들고, 이미 든 눈이면 그 속으로 들어가기 시작한다.
-        /// socket과 _mazeScene을 사용하며, _phase와 든 눈, 들어간 눈 기억, 씬 전환 상태를 바꾼다.
+        /// 창에 보이는 눈 속으로 들어가기 시작한다.
+        /// socket과 _mazeScene을 사용하며, _phase와 들어간 눈 기억, 씬 전환 상태를 바꾼다.
         /// </summary>
         public void Choose(EyeSocket socket)
         {
-            _choseFrame = Time.frameCount;
-            if (_phase == Phase.Open)
-            {
-                _held = socket;
-                _phase = Phase.Holding;
-                GameSound.Play(SoundCue.Select);
-                return;
-            }
             _phase = Phase.Entering;
             EyeReaderProgress.Enter(System.Array.IndexOf(_sockets, socket));
             GameSound.Play(SoundCue.Dive);
@@ -301,15 +261,35 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 든 눈을 미로의 렌즈 크기로 키우며 방의 색감을 걷어 내고, 다 커지면 미로 씬으로 바로 잇는다.
-        /// dt, _enterSeconds, _roomLooks를 사용하며, _enter와 색감의 세기, _cut, 씬 전환 상태를 바꾼다.
+        /// 눈의 창으로 다가가며 방의 색감을 걷어 내고, 다 다가가면 미로 씬으로 바로 잇는다.
+        /// dt, _enterSeconds를 사용하며, _enter와 색감의 세기, _cut, 씬 전환 상태를 바꾼다.
         /// </summary>
         private void TickEntering(float dt)
         {
             _enter = Mathf.MoveTowards(_enter, 1f, dt / _enterSeconds);
+            PaintRoomLooks();
+            // 다 다가간 모습이 한 번은 그려진 뒤에 바꾸도록 불빛까지 꺼졌는지 본다.
+            if (!_cut && _enter >= 1f && _sockets[_selected].IsLightOff) _cut = _flow.TryCutScene();
+        }
+
+        /// <summary>
+        /// 미로에서 돌아와 눈의 창에서 판독기 앞으로 물러나며 방의 색감을 되돌린다.
+        /// dt, _enterSeconds를 사용하며, _enter와 색감의 세기, 다 물러나면 _phase를 바꾼다.
+        /// </summary>
+        private void TickLeaving(float dt)
+        {
+            _enter = Mathf.MoveTowards(_enter, 0f, dt / _enterSeconds);
+            PaintRoomLooks();
+            if (_enter <= 0f) _phase = Phase.Open;
+        }
+
+        /// <summary>
+        /// 창에 다가간 만큼 방의 화면 색감을 옅게 한다.
+        /// _enter와 _roomLooks를 사용하며, 색감의 세기를 바꾼다.
+        /// </summary>
+        private void PaintRoomLooks()
+        {
             foreach (Volume look in _roomLooks) look.weight = 1f - Mathf.SmoothStep(0f, 1f, _enter);
-            // 다 커진 모습이 한 번은 그려진 뒤에 바꾸도록 불빛까지 꺼졌는지 본다.
-            if (!_cut && _enter >= 1f && _held.IsLightOff) _cut = _flow.TryCutScene();
         }
 
         /// <summary>
@@ -384,12 +364,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더, 눈앞에 들면 가장 밝게 한다. 들어가는 중에는 끈다.
-        /// index와 든 눈, 보이는 눈, _enter를 사용하며, 세기(0~1)를 반환한다.
+        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더 밝게 한다. 눈 속으로 들어가는 중에는 끈다.
+        /// index와 _phase, 보이는 눈, _enter를 사용하며, 세기(0~1)를 반환한다.
         /// </summary>
         private float LightOf(int index)
         {
-            if (_sockets[index] == _held && _phase != Phase.Open) return _enter > _enterLightOff ? 0f : 1f;
+            if (_phase == Phase.Entering && _enter > _enterLightOff) return 0f;
             return IsShown(index) ? _selectedLight + (IsPointed(_sockets[index]) ? _hoverLight : 0f) : 0f;
         }
 
@@ -397,7 +377,7 @@ namespace EyeMaze
         /// 판독기 앞에서 그 눈이 창 가운데에 멈춰 보이는지 알려 준다.
         /// index, _phase, 보이는 눈을 사용하며, 보이면 true를 반환한다.
         /// </summary>
-        private bool IsShown(int index) => index == _selected && IsSettled && (_phase == Phase.Open || _phase == Phase.Holding || _phase == Phase.Entering);
+        private bool IsShown(int index) => index == _selected && IsSettled && (_phase == Phase.Open || _phase == Phase.Entering || _phase == Phase.Leaving);
 
         /// <summary>
         /// 왼쪽과 오른쪽 키(A, D, 화살표, 패드 십자 키)로 눈을 넘긴다. 다른 창이 열려 있으면 받지 않는다.
@@ -417,38 +397,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 판독기 앞에서 돌아온 눈을 본 것으로 바꾸고, 눈 고르기와 물러나기 입력을 읽는다.
-        /// dt, _returned, 흐름의 어두운 정도를 사용하며, _returned, _timer, 보이는 눈, _phase를 바꾼다.
+        /// 판독기 앞에서 눈 고르기와 물러나기 입력을 읽는다.
+        /// 고르기 키와 물러나기 입력을 사용하며, 보이는 눈과 _phase를 바꾼다.
         /// </summary>
-        private void TickOpen(float dt)
+        private void TickOpen()
         {
-            if (_returned >= 0)
-            {
-                if (_flow.Fade > 0f) return;
-                _timer += dt;
-                if (_timer < _checkDelaySeconds) return;
-                _timer = 0f;
-                _returned = -1;
-                return;
-            }
             if (!CanOperate) return;
             ReadSelectKeys();
             if (_skipBackFrame != Time.frameCount && BackPressed()) _phase = Phase.Idle;
-        }
-
-        /// <summary>
-        /// 든 눈의 바깥을 누르거나 물러나기 입력을 하면 눈을 제자리에 내려놓는다.
-        /// 마우스와 키보드 입력, _choseFrame을 사용하며, _phase를 바꾼다.
-        /// </summary>
-        private void TickHolding()
-        {
-            if (_hold < 1f || _choseFrame == Time.frameCount) return;
-            Mouse mouse = Mouse.current;
-            // 든 눈을 눌렀으면 이미 들어가기 시작했으므로, 여기까지 온 누름은 눈 바깥이다.
-            bool outside = mouse != null && mouse.leftButton.wasPressedThisFrame && !ModalInput.Blocks(Modal.Encounter | Modal.Call);
-            if (!outside && !BackPressed()) return;
-            _phase = Phase.Open;
-            GameSound.Play(SoundCue.PanelClose);
         }
 
         /// <summary>
@@ -467,8 +423,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 책상 카메라를 판독기 앞으로 옮기며 시야를 좁힌다. 명단을 보는 동안에는 옆으로 더 옮긴다.
-        /// cam, _viewPoint, _focusPoint, _focus, _roster를 사용하며, 카메라의 자리와 회전, 시야각을 바꾼다.
+        /// 책상 카메라를 판독기 앞으로 옮기며 시야를 좁힌다. 명단을 보는 동안에는 옆으로 더 옮기고, 눈 속으로 들어갈 때는 눈의 창 바로 앞까지 간다.
+        /// cam, _viewPoint, _focusPoint, _enterPoint, _focus, _roster, _enter를 사용하며, 카메라의 자리와 회전, 시야각을 바꾼다.
         /// </summary>
         private void AimCamera(Camera cam)
         {
@@ -479,6 +435,9 @@ namespace EyeMaze
             t.rotation = Quaternion.Slerp(t.rotation, Quaternion.LookRotation(_focusPoint.position - _viewPoint.position, Vector3.up), focus);
             t.position += t.right * (_rosterShift * Mathf.SmoothStep(0f, 1f, _roster) * focus);
             float size = Mathf.Lerp(HalfTan(cam.fieldOfView), HalfTan(_focusFov), focus);
+            float enter = Mathf.SmoothStep(0f, 1f, _enter);
+            t.SetPositionAndRotation(Vector3.Lerp(t.position, _enterPoint.position, enter), Quaternion.Slerp(t.rotation, _enterPoint.rotation, enter));
+            size = Mathf.Lerp(size, HalfTan(_enterFov), enter);
             cam.fieldOfView = 2f * Mathf.Atan(size) * Mathf.Rad2Deg;
         }
 

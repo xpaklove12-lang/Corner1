@@ -15,9 +15,20 @@ namespace EyeMaze
         private static readonly Dictionary<int, string> _owners = new Dictionary<int, string>();
         private static int _entered = NONE;
 
+        /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
+        public static int Entered => _entered;
+        /// <summary>들어간 눈에서 나오던 마음의 소리. 씬 문구 key이고, 판독기를 거치지 않았으면 비어 있다</summary>
+        public static string CarriedVoice { get; private set; } = "";
+        /// <summary>들어간 눈의 단서들. 씬 문구 key이고, 판독기를 거치지 않았으면 비어 있다</summary>
+        public static string[] CarriedClues { get; private set; } = new string[0];
+        /// <summary>눈에 들어갈 때의 진행도 (0~1)</summary>
+        public static float CarriedFrom { get; private set; }
+        /// <summary>미로를 다 풀면 닿는 진행도 (0~1)</summary>
+        public static float CarriedTo { get; private set; } = 1f;
+
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈과 미로에 넘긴 내용을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -25,6 +36,7 @@ namespace EyeMaze
             _done.Clear();
             _owners.Clear();
             _entered = NONE;
+            CarryToMaze("", new string[0], 0f, 1f);
         }
 
         /// <summary>
@@ -56,6 +68,18 @@ namespace EyeMaze
         /// index를 사용하며, 들어간 눈을 바꾼다.
         /// </summary>
         public static void Enter(int index) => _entered = index;
+
+        /// <summary>
+        /// 미로 씬의 기계에도 이어 보일 마음의 소리와 진행도, 미로를 풀며 얻을 단서를 넘긴다.
+        /// voice와 clues(씬 문구 key), from(들어갈 때의 진행도), to(미로를 다 풀었을 때의 진행도)를 사용하며, 넘긴 내용을 바꾼다.
+        /// </summary>
+        public static void CarryToMaze(string voice, string[] clues, float from, float to)
+        {
+            CarriedVoice = voice;
+            CarriedClues = clues;
+            CarriedFrom = from;
+            CarriedTo = to;
+        }
 
         /// <summary>
         /// 눈 속에서 돌아왔으면 그 눈을 마친 것으로 적고 한 번만 알려 준다.

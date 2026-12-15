@@ -219,6 +219,11 @@ namespace EyeMaze
         /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
         public bool IsFlying => _state == State.Flying || _state == State.Returning;
 
+        /// <summary>지금까지 동공에 닿아 푼 스테이지 수</summary>
+        public int SolvedStages => _maze.Stage + (_state == State.Arrived || _state == State.Pulling || _state == State.Cleared ? 1 : 0);
+        /// <summary>판을 푼 뒤 목소리와 다음 미로를 멈춰 둘지. 푼 판의 단서를 보이는 쪽이 켜고 끈다</summary>
+        public bool HoldAfterClear { get; set; }
+
         /// <summary>동공 껍질이 아직 깨지는 중인지</summary>
         private bool SealBreaking => _seal != null && _seal.IsBreaking;
         // 스테이지가 바뀔 때 영혼이 나타난 정도 (0~1). 봉인된 동공이 없으면 미로와 함께 나타난다.
@@ -653,7 +658,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 방금 푼 스테이지의 목소리 장면을 진행한다. 옛 미로가 다 흩어져 ready가 되면 목소리를 시작하고, 목소리가 끝나면 새 미로의 멈춤을 푼다.
+        /// 방금 푼 스테이지의 목소리 장면을 진행한다. 옛 미로가 다 흩어져 ready가 되고 HoldAfterClear가 풀리면 목소리를 시작하고, 목소리가 끝나면 새 미로의 멈춤을 푼다.
         /// 그 스테이지로 기억 조각 세트가 다 모였으면 멈춤을 풀지 않고 세트를 합치는 장면을 시작한다.
         /// ready, _voiceStage, _voiceStarted, _voice의 재생 중인지, 조합 차례를 사용하며, _voiceStage, _voiceStarted, _setStep, 조합, 스테이지 바뀜 장면의 멈춤을 바꾼다.
         /// </summary>
@@ -662,7 +667,7 @@ namespace EyeMaze
             if (_voiceStage < 0) return;
             if (!_voiceStarted)
             {
-                if (!ready) return;
+                if (!ready || HoldAfterClear) return;
                 _voice.Play(_voiceStage);
                 _voiceStarted = true;
             }

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 안에 든 기계눈 하나. 창에 보일 때 렌즈 안에 불이 들어오고, 누르면 눈앞까지 올라온다.
+    /// 판독기 안에 든 기계눈 하나. 창에 보일 때 렌즈 안에 불이 들어오고, 누르면 창 가까이 다가와 렌즈 안쪽이 창을 채운다.
     /// 어떤 눈이 보이고 누르면 무엇을 할지는 판독기가 정한다.
     /// </summary>
     public class EyeSocket : FieldInteractable
@@ -11,7 +11,7 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("이 칸이 들어 있는 판독기")]
         [SerializeField] private EyeReader _reader;
-        [Tooltip("기계눈 그림. 이 오브젝트가 떠오르고 눈앞까지 올라온다")]
+        [Tooltip("기계눈 그림. 이 오브젝트가 떠오르고 창으로 다가온다")]
         [SerializeField] private SpriteRenderer _eye;
         [Tooltip("렌즈 안에 들어오는 불빛 그림")]
         [SerializeField] private SpriteRenderer _light;
@@ -31,9 +31,6 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _hoverScale = 1.06f;
         [Tooltip("떠오르거나 가라앉는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _hoverSeconds = 0.15f;
-        [Tooltip("눈앞까지 올라왔을 때의 크기 배율")]
-        [SerializeField, Min(0.01f)] private float _heldScale = 0.75f;
-
         [Tooltip("기계 안으로 들어올 때 이만큼 위에서 내려온다")]
         [SerializeField] private float _loadHeight = 1.2f;
 
@@ -42,17 +39,14 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _lightSeconds = 0.5f;
 
         private Vector3 _restPosition;
-        private Quaternion _restRotation;
         private Vector3 _restScale;
-        private int _restOrder;
-        private int _restLightOrder;
         private float _hover;
         private float _lightNow;
         private float _slide;
         private float _loaded = 1f;
 
         public override bool Available => _reader.CanPick(this);
-        public override string Verb => Strings.Get(_reader.IsHolding(this) ? "verb.look_into" : "verb.take_out");
+        public override string Verb => Strings.Get("verb.look_into");
 
         /// <summary>이 눈에서 모은 단서 문구</summary>
         public string[] Clues => _clues;
@@ -67,10 +61,7 @@ namespace EyeMaze
         {
             Transform eye = _eye.transform;
             _restPosition = eye.localPosition;
-            _restRotation = eye.localRotation;
             _restScale = eye.localScale;
-            _restOrder = _eye.sortingOrder;
-            _restLightOrder = _light.sortingOrder;
             PaintLight();
         }
 
@@ -93,6 +84,16 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 불빛을 서서히 바꾸지 않고 바로 그 세기로 둔다.
+        /// light(0~1)를 사용하며, _lightNow와 불빛 그림의 투명도를 바꾼다.
+        /// </summary>
+        public void SnapLight(float light)
+        {
+            _lightNow = light;
+            PaintLight();
+        }
+
+        /// <summary>
         /// 창 가운데에서 옆으로 벗어난 거리를 정한다.
         /// slide를 사용하며, _slide를 바꾼다.
         /// </summary>
@@ -110,30 +111,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기계눈을 판독기 안 제자리와 눈앞 사이에 놓는다.
-        /// heldPosition과 heldRotation(눈앞 자리), held(0이면 제자리, 1이면 눈앞), heldOrder(눈앞에 있을 때의 그리는 순서), enter(들어가는 정도, 0~1)와 enterHeight(다 들어갔을 때 그림의 높이)를 사용하며, 기계눈의 자리와 크기, 그리는 순서를 바꾼다.
+        /// 기계눈을 판독기 안에 놓는다. 들어가는 동안에는 창으로 다가오듯 커지고, 창 밖으로 나간 부분은 가려진다.
+        /// enter(들어가는 정도, 0~1)와 enterScale(다 들어갔을 때의 크기)을 사용하며, 기계눈의 자리와 크기를 바꾼다.
         /// </summary>
-        public void Place(Vector3 heldPosition, Quaternion heldRotation, float held, int heldOrder, float enter, float enterHeight)
+        public void Place(float enter, float enterScale)
         {
             Transform eye = _eye.transform;
-            Transform parent = eye.parent;
             float hover = Mathf.SmoothStep(0f, 1f, _hover);
-            Vector3 rest = parent.TransformPoint(_restPosition + Vector3.right * _slide + Vector3.up * (_hoverLift * hover + _loadHeight * (1f - _loaded * _loaded)));
-            eye.SetPositionAndRotation(Vector3.Lerp(rest, heldPosition, held), Quaternion.Slerp(parent.rotation * _restRotation, heldRotation, held));
-            eye.localScale = _restScale * Mathf.Lerp(Mathf.Lerp(1f, _hoverScale, hover), _heldScale, held);
-            if (enter > 0f)
-            {
-                float enterScale = enterHeight / (_eye.sprite.bounds.size.y * parent.lossyScale.y);
-                // 크기를 비율로 키워 끝까지 같은 빠르기로 다가오는 것처럼 보이게 한다.
-                eye.localScale *= Mathf.Pow(enterScale / eye.localScale.y, enter);
-            }
-            bool front = held > 0f;
-            // 기계 안에서는 창 밖으로 나간 부분을 가리고, 눈앞에 들면 통째로 보인다.
-            SpriteMaskInteraction mask = front ? SpriteMaskInteraction.None : SpriteMaskInteraction.VisibleInsideMask;
-            _eye.maskInteraction = mask;
-            _light.maskInteraction = mask;
-            _eye.sortingOrder = front ? heldOrder : _restOrder;
-            _light.sortingOrder = front ? heldOrder + 1 : _restLightOrder;
+            eye.localPosition = _restPosition + Vector3.right * _slide + Vector3.up * (_hoverLift * hover * (1f - enter) + _loadHeight * (1f - _loaded * _loaded));
+            eye.localScale = _restScale * Mathf.Lerp(1f, _hoverScale, hover);
+            // 크기를 비율로 키워 끝까지 같은 빠르기로 다가오는 것처럼 보이게 한다.
+            if (enter > 0f) eye.localScale *= Mathf.Pow(enterScale / eye.localScale.y, enter);
         }
 
         /// <summary>
