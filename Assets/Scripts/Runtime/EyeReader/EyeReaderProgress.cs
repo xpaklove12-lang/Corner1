@@ -1,0 +1,73 @@
+using System.Collections.Generic;
+
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 누구의 눈이라고 적었는지를 씬이 바뀌어도 기억한다.
+    /// </summary>
+    public static class EyeReaderProgress
+    {
+        private const int NONE = -1;
+
+        private static readonly HashSet<int> _done = new HashSet<int>();
+        private static readonly Dictionary<int, string> _owners = new Dictionary<int, string>();
+        private static int _entered = NONE;
+
+        /// <summary>
+        /// Play를 새로 시작할 때 기억을 지운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈을 비운다.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetStatics()
+        {
+            _done.Clear();
+            _owners.Clear();
+            _entered = NONE;
+        }
+
+        /// <summary>
+        /// 새 게임을 시작할 때 기억을 지운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈을 비운다.
+        /// </summary>
+        public static void ResetForNewGame() => ResetStatics();
+
+        /// <summary>
+        /// 그 눈을 마쳤는지 알려 준다.
+        /// index(판독기 안의 눈 번호)를 사용하며, 마쳤으면 true를 반환한다.
+        /// </summary>
+        public static bool IsDone(int index) => _done.Contains(index);
+
+        /// <summary>
+        /// 그 눈의 주인으로 적은 이름을 알려 준다.
+        /// index를 사용하며, 적은 이름(없으면 빈 글)을 반환한다.
+        /// </summary>
+        public static string OwnerOf(int index) => _owners.TryGetValue(index, out string owner) ? owner : "";
+
+        /// <summary>
+        /// 그 눈의 주인 이름을 적는다. 이미 적었으면 바꾼다.
+        /// index와 owner(명단의 원래 이름)를 사용하며, 적은 이름을 바꾼다.
+        /// </summary>
+        public static void SetOwner(int index, string owner) => _owners[index] = owner;
+
+        /// <summary>
+        /// 눈 속으로 들어간다고 기억한다.
+        /// index를 사용하며, 들어간 눈을 바꾼다.
+        /// </summary>
+        public static void Enter(int index) => _entered = index;
+
+        /// <summary>
+        /// 눈 속에서 돌아왔으면 그 눈을 마친 것으로 적고 한 번만 알려 준다.
+        /// index에 돌아온 눈 번호를 쓰고 들어간 눈을 비우며, 눈에서 돌아온 것이면 true를 반환한다.
+        /// </summary>
+        public static bool TakeReturned(out int index)
+        {
+            index = _entered;
+            _entered = NONE;
+            if (index == NONE) return false;
+            _done.Add(index);
+            return true;
+        }
+    }
+}

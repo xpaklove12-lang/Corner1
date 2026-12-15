@@ -24,6 +24,9 @@ namespace EyeMaze
         /// <summary>지금 상호작용할 수 있는지 (예: 아직 방에 들어오지 않은 사람은 false)</summary>
         public virtual bool Available => true;
 
+        /// <summary>마우스로 가리켰을 때만 고르는지. 참이면 아무것도 가리키지 않고 Space를 눌렀을 때의 대상이 되지 않는다</summary>
+        public virtual bool PointOnly => false;
+
         protected virtual void OnValidate() => EyeHooks.Repaint();
 
         /// <summary>

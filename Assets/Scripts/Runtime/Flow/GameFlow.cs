@@ -151,6 +151,8 @@ namespace EyeMaze
         public bool RecordEnded => _recordEnded;
         public FieldInteractable Nearest { get; private set; }
         public bool UsesDeskView => _deskView != null;
+        /// <summary>둘러보지 않을 때 책상 화면 카메라가 놓이는 자리</summary>
+        public Vector3 DeskCameraPosition => _deskView.ViewCamera.transform.position;
 
         private FlowCamera FlowCam => _flowCamera ??= new FlowCamera(_cam);
 
@@ -514,13 +516,15 @@ namespace EyeMaze
 
         /// <summary>
         /// 모니터 상담 호출로 다른 씬에 넘어가기 시작한다. 엔진 소리를 잦아들게 하고 화면을 어둡게 하며 sceneName 씬을 부른다.
-        /// sceneName과 _fade를 사용하며, 흐름 상태와 씬 전환 상태를 바꾼다. 필드 상태가 아니면 아무것도 하지 않는다.
+        /// sceneName과 _fade를 사용하며, 흐름 상태와 고를 대상, 씬 전환 상태를 바꾼다. 필드 상태가 아니면 아무것도 하지 않는다.
         /// </summary>
         public void BeginCallScene(string sceneName)
         {
             if (!CanLeaveByCall) return;
             GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
             _state = State.SceneOut;
+            // 떠나는 동안 고를 대상 안내를 지운다.
+            Nearest = null;
             _transition.BeginLoad(sceneName, _fade, false);
         }
 

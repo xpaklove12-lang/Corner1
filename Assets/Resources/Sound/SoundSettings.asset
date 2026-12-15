@@ -700,6 +700,8 @@ MonoBehaviour:
     _loop: 1
   - _sceneName: CounselorRoom
     _loop: 1
+  - _sceneName: EyeDelivery
+    _loop: 1
   - _sceneName: EyeMazeTest
     _loop: 3
   - _sceneName: EyeMazeTest

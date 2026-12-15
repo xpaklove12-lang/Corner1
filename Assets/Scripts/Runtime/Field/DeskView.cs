@@ -207,7 +207,7 @@ namespace EyeMaze
                 }
             }
             foreach (Hotspot h in _hotspots)
-                if (CanPick(h.Target)) return h.Target;
+                if (CanPick(h.Target) && !h.Target.PointOnly) return h.Target;
             return null;
         }
 

@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/CoreLoop/PracticeEye.unity
     guid: d591b47cfeec2f44a9d4d49f55935c81
   - enabled: 1
+    path: Assets/Scenes/CoreLoop/EyeDelivery.unity
+    guid: 80c2a884e7f50bb4a8685645cc828228
+  - enabled: 1
     path: Assets/Scenes/CoreLoop/FacilityCall.unity
     guid: 457eaefbcb249bd48b2cb3b760256092
   - enabled: 1
