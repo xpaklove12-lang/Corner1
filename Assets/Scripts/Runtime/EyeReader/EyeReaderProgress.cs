@@ -23,6 +23,8 @@ namespace EyeMaze
         public static string CarriedVoice { get; private set; } = "";
         /// <summary>들어간 눈의 단서들. 씬 문구 key이고, 판독기를 거치지 않았으면 비어 있다</summary>
         public static string[] CarriedClues { get; private set; } = new string[0];
+        /// <summary>들어간 눈에서 판마다 얻는 조각 플래그. 조각이 정해지지 않은 눈이면 비어 있다</summary>
+        public static string[] CarriedFragments { get; private set; } = new string[0];
         /// <summary>눈에 들어갈 때의 진행도 (0~1)</summary>
         public static float CarriedFrom { get; private set; }
         /// <summary>미로를 다 풀면 닿는 진행도 (0~1)</summary>
@@ -39,7 +41,7 @@ namespace EyeMaze
             _owners.Clear();
             _inserted.Clear();
             _entered = NONE;
-            CarryToMaze("", new string[0], 0f, 1f);
+            CarryToMaze("", new string[0], new string[0], 0f, 1f);
         }
 
         /// <summary>
@@ -85,13 +87,14 @@ namespace EyeMaze
         public static void Enter(int index) => _entered = index;
 
         /// <summary>
-        /// 미로 씬의 기계에도 이어 보일 마음의 소리와 진행도, 미로를 풀며 얻을 단서를 넘긴다.
-        /// voice와 clues(씬 문구 key), from(들어갈 때의 진행도), to(미로를 다 풀었을 때의 진행도)를 사용하며, 넘긴 내용을 바꾼다.
+        /// 미로 씬의 기계에도 이어 보일 마음의 소리와 진행도, 미로를 풀며 얻을 조각과 단서를 넘긴다.
+        /// voice와 clues(씬 문구 key), fragments(판마다의 조각 플래그), from(들어갈 때의 진행도), to(미로를 다 풀었을 때의 진행도)를 사용하며, 넘긴 내용을 바꾼다.
         /// </summary>
-        public static void CarryToMaze(string voice, string[] clues, float from, float to)
+        public static void CarryToMaze(string voice, string[] clues, string[] fragments, float from, float to)
         {
             CarriedVoice = voice;
             CarriedClues = clues;
+            CarriedFragments = fragments;
             CarriedFrom = from;
             CarriedTo = to;
         }

@@ -70,7 +70,7 @@ namespace EyeMaze
             if (_reader.IsEntering && !_carried)
             {
                 _carried = true;
-                EyeReaderProgress.CarryToMaze(VoiceKey, _reader.SelectedClues, Goal(), Goal() + _seenAmount);
+                EyeReaderProgress.CarryToMaze(VoiceKey, _reader.SelectedClues, _reader.SelectedFragments, Goal(), Goal() + _seenAmount);
             }
 
             // 판독기에 다가가 있는 동안에만 글자가 나온다.

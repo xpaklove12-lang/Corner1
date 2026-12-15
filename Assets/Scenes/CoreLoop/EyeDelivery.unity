@@ -6391,6 +6391,7 @@ MonoBehaviour:
   - "\uD558\uBAA8\uB2C8\uCE74\uB97C \uBD84\uB2E4"
   - "\uC190\uB4F1\uC5D0 \uC8FC\uB984\uC774 \uB9CE\uB2E4"
   - "\uAC1D\uC2E4 \uCC3D\uAC00\uC5D0 \uC549\uC544 \uC788\uB2E4"
+  _fragments: []
   _candidates:
   - "\uC624\uD1A0"
   - "\uB85C\uC790"
@@ -6815,6 +6816,7 @@ MonoBehaviour:
   - "\uC544\uC774\uAC00 \uC190\uC744 \uD754\uB4E0\uB2E4"
   - "\uC548\uACBD\uC5D0 \uAE40\uC774 \uC11C\uB9B0\uB2E4"
   - "\uD658\uC790 \uC774\uB984\uC744 \uBD80\uB978\uB2E4"
+  _fragments: []
   _candidates:
   - "\uB2E4\uB2C8\uC5D8"
   - "\uC18C\uD53C\uC544"
@@ -7746,6 +7748,7 @@ MonoBehaviour:
   - "\uACE0\uC591\uC774\uAC00 \uBC1C\uCE58\uC5D0 \uC788\uB2E4"
   - "\uB2E8\uACE8\uC774 \uC778\uC0AC\uD55C\uB2E4"
   - "\uC55E\uCE58\uB9C8\uAC00 \uC816\uC5B4 \uC788\uB2E4"
+  _fragments: []
   _candidates:
   - "\uBE0C\uB8E8\uB178"
   - "\uC5D8\uB808\uB098"
@@ -10260,10 +10263,15 @@ MonoBehaviour:
   _eye: {fileID: 306634925}
   _light: {fileID: 1578207364}
   _clues:
-  - "\uACF5\uAD6C\uB97C \uC67C\uC190\uC73C\uB85C \uC954\uB2E4"
-  - "\uC190\uB4F1\uC5D0 \uB370\uC778 \uC790\uAD6D\uC774 \uC788\uB2E4"
   - "\uC5D4\uC9C4 \uC18C\uB9AC\uAC00 \uB4E4\uB9B0\uB2E4"
   - "\uC190\uD1B1 \uBC11\uC774 \uAE4C\uB9E3\uB2E4"
+  - "\uC190\uB4F1\uC5D0 \uB370\uC778 \uC790\uAD6D\uC774 \uC788\uB2E4"
+  - "\uACF5\uAD6C\uB97C \uC67C\uC190\uC73C\uB85C \uC954\uB2E4"
+  _fragments:
+  - eye01_engine
+  - eye01_coffee
+  - eye01_pipe
+  - eye01_tool
   _candidates:
   - "\uB8E8\uCE74\uC2A4"
   - "\uD14C\uC624"

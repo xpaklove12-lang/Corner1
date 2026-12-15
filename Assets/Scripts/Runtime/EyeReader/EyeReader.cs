@@ -132,6 +132,8 @@ namespace EyeMaze
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => _sockets[_selected].Clues;
+        /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
+        public string[] SelectedFragments => _sockets[_selected].Fragments;
         /// <summary>지금 보이는 눈의 단서를 모두 넣으면 명단에 남는 사람들의 이름</summary>
         public string[] SelectedCandidates => _sockets[_selected].Candidates;
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>

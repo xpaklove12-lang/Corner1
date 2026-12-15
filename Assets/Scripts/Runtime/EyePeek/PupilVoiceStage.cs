@@ -15,6 +15,12 @@ namespace EyeMaze
         [Tooltip("얻는 조각의 플래그. Flags.csv의 voice를 눈에 띄우고, text를 이름 칸 없이 대화창 본문에 보인다")]
         [SerializeField] private string _flag;
 
+        /// <summary>
+        /// 조각 플래그 하나로 스테이지를 만든다.
+        /// flag(비우면 조각이 없는 스테이지)를 사용하며, _flag를 정한다.
+        /// </summary>
+        public PupilVoiceStage(string flag) => _flag = flag;
+
         /// <summary>떠다니는 속마음 글. Flags.csv의 voice 칸을 "/"로 나눈 줄들</summary>
         public IReadOnlyList<string> Lines => Flags.VoiceOf(_flag);
         /// <summary>얻는 조각의 플래그 이름</summary>

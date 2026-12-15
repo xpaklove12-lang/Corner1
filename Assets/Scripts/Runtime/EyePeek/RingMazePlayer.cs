@@ -658,7 +658,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 방금 푼 스테이지의 목소리 장면을 진행한다. 옛 미로가 다 흩어져 ready가 되고 HoldAfterClear가 풀리면 목소리를 시작하고, 목소리가 끝나면 새 미로의 멈춤을 푼다.
+        /// 방금 푼 스테이지의 목소리 장면을 진행한다. 옛 미로가 다 흩어져 ready가 되고 HoldAfterClear가 풀리면 목소리를 시작하고, 목소리가 끝나고 HoldAfterClear도 풀려 있으면 새 미로의 멈춤을 푼다.
         /// 그 스테이지로 기억 조각 세트가 다 모였으면 멈춤을 풀지 않고 세트를 합치는 장면을 시작한다.
         /// ready, _voiceStage, _voiceStarted, _voice의 재생 중인지, 조합 차례를 사용하며, _voiceStage, _voiceStarted, _setStep, 조합, 스테이지 바뀜 장면의 멈춤을 바꾼다.
         /// </summary>
@@ -671,7 +671,7 @@ namespace EyeMaze
                 _voice.Play(_voiceStage);
                 _voiceStarted = true;
             }
-            if (_voice.IsPlaying) return;
+            if (_voice.IsPlaying || HoldAfterClear) return;
             int stage = _voiceStage;
             _voiceStage = -1;
             // 이 스테이지로 기억 조각 세트가 다 모였으면 새 미로를 멈춰 둔 채 그 세트를 합친다.

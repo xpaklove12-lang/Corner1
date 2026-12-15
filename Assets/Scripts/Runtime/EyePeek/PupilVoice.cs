@@ -38,6 +38,8 @@ namespace EyeMaze
 
         [Tooltip("조각의 설명을 보이는 아래 대화창")]
         [SerializeField] private FragmentDialogue _dialogue;
+        [Tooltip("조각의 설명을 대화창 대신 적는 칸. 비워 두면 대화창을 쓴다")]
+        [SerializeField] private FragmentNote _note;
 
         [Header("문구")]
         [Tooltip("스테이지 순서대로의 마음의 목소리와 조각 플래그")]
@@ -202,6 +204,8 @@ namespace EyeMaze
         // 목소리 줄 수와 대화창이 올라오는 시각
         private int LineCount => _stages[_stage].Lines.Count;
         private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
+        // 조각의 설명이 떠 있는지
+        private bool IsTextOpen => _note != null ? _note.IsOpen : _dialogue.IsOpen;
 
         void Awake()
         {
@@ -231,6 +235,16 @@ namespace EyeMaze
             if (IsPlaying) Advance(Time.deltaTime);
             else if (_chorusLines.Count > 0) AdvanceChorus(Time.deltaTime);
             PlacePop();
+        }
+
+        /// <summary>
+        /// 스테이지마다 얻는 조각을 씬에 적힌 것 대신 넘겨받은 것으로 바꾼다. 첫 스테이지를 풀기 전에 부른다.
+        /// flags(스테이지 순서의 조각 플래그. 모자란 스테이지에는 조각이 없다)를 사용하며, _stages를 바꾼다.
+        /// </summary>
+        public void UseFragments(IReadOnlyList<string> flags)
+        {
+            _stages = new PupilVoiceStage[flags.Count];
+            for (int i = 0; i < flags.Count; i++) _stages[i] = new PupilVoiceStage(flags[i]);
         }
 
         /// <summary>
@@ -606,7 +620,7 @@ namespace EyeMaze
         /// </summary>
         private void Finish()
         {
-            if (_phase == Phase.Reading) _dialogue.HideNow();
+            if (_phase == Phase.Reading) CloseText();
             _phase = Phase.Idle;
             for (int i = 0; i < _lines.Length; i++)
             {
@@ -617,6 +631,26 @@ namespace EyeMaze
             _trail.enabled = false;
             _trailPoints.Clear();
             _trailTimes.Clear();
+        }
+
+        /// <summary>
+        /// 조각의 설명을 띄운다. 적는 칸이 있으면 그 칸에, 없으면 대화창에 띄운다.
+        /// flag를 사용하며, 칸이나 대화창의 글을 바꾼다.
+        /// </summary>
+        private void OpenText(string flag)
+        {
+            if (_note != null) _note.Open(flag);
+            else _dialogue.Open(flag);
+        }
+
+        /// <summary>
+        /// 떠 있는 조각의 설명을 바로 지운다.
+        /// 입력값은 없으며, 칸이나 대화창의 글을 바꾼다.
+        /// </summary>
+        private void CloseText()
+        {
+            if (_note != null) _note.Close();
+            else _dialogue.HideNow();
         }
 
         /// <summary>
@@ -644,10 +678,10 @@ namespace EyeMaze
 
             if (_phase == Phase.Emerging && _t >= ReadAt)
             {
-                _dialogue.Open(_stages[_stage].Flag);
+                OpenText(_stages[_stage].Flag);
                 _phase = Phase.Reading;
             }
-            else if (_phase == Phase.Reading && !_dialogue.IsOpen) BeginLeaving(pupil, unit);
+            else if (_phase == Phase.Reading && !IsTextOpen) BeginLeaving(pupil, unit);
 
             float voiceAlpha = 1f;
             if (_phase == Phase.Leaving)
@@ -841,10 +875,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 아래 대화창이 다 올라왔을 때 글이 내려갈 수 있는 가장 낮은 자리를 이 캔버스의 가운데 기준 y로 찾는다. 대화창이 오르내려도 값이 같아 글이 움직이지 않는다.
-        /// 바깥 반지름의 캔버스 길이 unit, 다 올라온 대화창의 화면 위쪽 끝, _dialogueGap을 사용하며, 바닥 y를 반환한다.
+        /// 바깥 반지름의 캔버스 길이 unit, 다 올라온 대화창의 화면 위쪽 끝, _dialogueGap을 사용하며, 바닥 y를 반환한다. 대화창을 쓰지 않으면 바닥이 없는 값을 반환한다.
         /// </summary>
         private float DialogueFloor(float unit)
         {
+            if (_note != null) return float.MinValue;
             float top = _dialogue.RaisedScreenTop();
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_root, new Vector2(0f, top), _canvas.worldCamera, out Vector2 local);
             return local.y - _root.rect.center.y + _dialogueGap * unit;

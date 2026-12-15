@@ -19,6 +19,8 @@ namespace EyeMaze
         [Header("단서")]
         [Tooltip("이 눈을 들여다본 뒤 판독기 화면에 나오는 단서. 한 칸이 한 줄이다")]
         [SerializeField, SceneText] private string[] _clues = new string[0];
+        [Tooltip("미로를 한 판 풀 때마다 얻는 조각의 플래그. 단서와 같은 순서이고, 조각을 조사하고 나면 같은 번째 단서가 적힌다. 비우면 조각 없이 단서만 나온다")]
+        [SerializeField] private string[] _fragments = new string[0];
         [Tooltip("단서를 모두 넣으면 명단에 남는 사람들. 탑승 명단의 이름과 똑같이 적는다. 나오는 순서는 탑승 명단의 순서이고, 명단의 줄 수까지만 보인다")]
         [SerializeField] private string[] _candidates = new string[0];
         [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
@@ -52,6 +54,8 @@ namespace EyeMaze
 
         /// <summary>이 눈에서 모은 단서 문구</summary>
         public string[] Clues => _clues;
+        /// <summary>미로를 한 판 풀 때마다 얻는 조각 플래그</summary>
+        public string[] Fragments => _fragments;
         /// <summary>단서를 모두 넣으면 명단에 남는 사람들의 이름</summary>
         public string[] Candidates => _candidates;
         /// <summary>들여다보기 전에 나오는 마음의 소리</summary>

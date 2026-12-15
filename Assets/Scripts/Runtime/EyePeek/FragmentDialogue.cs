@@ -83,12 +83,21 @@ namespace EyeMaze
         public void Open(string flag)
         {
             Begin("", true, true, false);
-            string text = Flags.TextOf(flag) ?? "";
-            // 원래 상담의 파편 글처럼 문장 끝과 줄바꿈마다 나눈다. 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 나눈다.
-            foreach (string line in Regex.Split(text.Trim(), @"(?<=[.!?…][""”]?)\s+|\n+"))
-                if (line.Trim().Length > 0) _pages.Add(line.Trim());
-            if (_pages.Count == 0) _pages.Add("");
+            _pages.AddRange(SplitPages(Flags.TextOf(flag)));
             WritePage(0);
+        }
+
+        /// <summary>
+        /// 조각 설명을 원래 상담의 파편 글처럼 문장 끝과 줄바꿈마다 장으로 나눈다. 문장 끝 뒤에 닫는 따옴표가 붙어도 그 뒤에서 나눈다.
+        /// text(없으면 null)를 사용하며, 한 장 이상의 목록을 반환한다.
+        /// </summary>
+        public static List<string> SplitPages(string text)
+        {
+            var pages = new List<string>();
+            foreach (string line in Regex.Split((text ?? "").Trim(), @"(?<=[.!?…][""”]?)\s+|\n+"))
+                if (line.Trim().Length > 0) pages.Add(line.Trim());
+            if (pages.Count == 0) pages.Add("");
+            return pages;
         }
 
         /// <summary>
@@ -289,7 +298,7 @@ namespace EyeMaze
         /// 넘기기 입력이 이번 프레임에 들어왔는지 본다. 원래 상담처럼 스페이스, Enter, 패드 A, 버튼이 아닌 곳의 마우스 왼쪽 누름을 받는다.
         /// Keyboard.current, Gamepad.current, AdvanceClick을 사용하며, 눌렸으면 true를 반환한다.
         /// </summary>
-        private static bool SubmitPressed()
+        public static bool SubmitPressed()
         {
             Keyboard kb = Keyboard.current;
             Gamepad pad = Gamepad.current;

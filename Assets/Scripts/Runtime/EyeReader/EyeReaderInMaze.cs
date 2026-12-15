@@ -7,7 +7,8 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 미로 씬의 미로를 두른 판독기 기계. 판독기에서 넘겨받은 마음의 소리를 같은 자리에 이어 보이고, 미로를 한 판 풀 때마다 진행도 막대를 채우고 그 눈의 단서를 하나씩 써 보인다.
+    /// 미로 씬의 미로를 두른 판독기 기계. 판독기에서 넘겨받은 마음의 소리를 같은 자리에 이어 보이고, 미로를 한 판 풀 때마다 진행도 막대를 채운다.
+    /// 동공에서 나오는 조각을 그 눈의 것으로 바꾸고, 조각을 조사해 얻을 때마다 단서를 하나씩 써 보인다.
     /// 기계의 그림과 글은 판독기 씬과 같은 크기와 자리로 놓여 있어야 씬이 바뀔 때 이어져 보인다.
     /// </summary>
     public class EyeReaderInMaze : MonoBehaviour
@@ -66,9 +67,14 @@ namespace EyeMaze
         private float _clueTimer;
         private readonly StringBuilder _builder = new StringBuilder();
 
+        /// <summary>판독기에서 고른 눈으로 들어왔는지. 연습으로 바로 들어왔으면 거짓이다</summary>
+        private static bool FromReader => EyeReaderProgress.Entered >= 0;
+
         void Start()
         {
             Loc.LanguageChanged += Refresh;
+            // 판독기를 거쳐 들어온 눈에서는 연습용 조각이 나오지 않게 그 눈의 조각으로 바꾼다.
+            if (FromReader) _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
             Refresh();
             _amount = EyeReaderProgress.CarriedFrom;
             PaintBar();
@@ -90,12 +96,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 판을 풀어 새로 얻은 단서가 있으면 한 글자씩 쓰고, 다 쓰고 읽을 시간이 지날 때까지 다음 미로를 멈춰 둔다. 미로를 떠날 때는 글을 옅게 한다.
-        /// dt, _solved, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, 플레이어의 멈춤을 바꾼다.
+        /// 새로 얻은 단서가 있으면 한 글자씩 쓰고, 다 쓰고 읽을 시간이 지날 때까지 다음 미로를 멈춰 둔다. 미로를 떠날 때는 글을 옅게 한다.
+        /// dt, 얻은 단서 수, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, 플레이어의 멈춤을 바꾼다.
         /// </summary>
         private void TickClues(float dt)
         {
-            int count = CluesFor(_solved);
+            int count = EarnedClues();
             if (count > _clueCount)
             {
                 // 이미 쓴 글자 뒤에서부터 이어 나오게 한다.
@@ -123,6 +129,14 @@ namespace EyeMaze
             _clues.alpha = alpha;
             _cluesTitle.alpha = alpha;
         }
+
+        /// <summary>
+        /// 지금까지 얻은 단서 수를 구한다. 조각이 있는 눈은 조각이 칸에 들어간 만큼, 없는 눈은 푼 판만큼 얻는다.
+        /// 넘겨받은 조각과 단서, 모은 조각 수, _solved를 사용하며, 단서 수를 반환한다.
+        /// </summary>
+        private int EarnedClues() => EyeReaderProgress.CarriedFragments.Length > 0
+            ? Mathf.Min(_pupilVoice.Collected.Count, EyeReaderProgress.CarriedClues.Length)
+            : CluesFor(_solved);
 
         /// <summary>
         /// 그만큼 판을 풀었을 때 얻은 단서 수를 구한다. 단서를 판에 고르게 나누되 첫 판에서 첫 단서를 준다.
