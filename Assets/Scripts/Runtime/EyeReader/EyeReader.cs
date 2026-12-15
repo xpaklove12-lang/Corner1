@@ -122,6 +122,8 @@ namespace EyeMaze
         public bool CanOperate => _phase == Phase.Open && _focus >= 1f;
         /// <summary>창의 눈 속으로 들어가는 중인지</summary>
         public bool IsEntering => _phase == Phase.Entering;
+        /// <summary>눈의 창으로 다가간 정도. 판독기 앞이면 0, 미로로 이어지는 자리면 1이다</summary>
+        public float EnterAmount => Mathf.SmoothStep(0f, 1f, _enter);
         /// <summary>미로에서 돌아와 눈의 창에서 물러나는 중인지</summary>
         public bool IsLeaving => _phase == Phase.Leaving;
         /// <summary>지금 창에 보이는 눈 번호</summary>
