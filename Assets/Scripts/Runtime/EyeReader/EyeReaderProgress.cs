@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 누구의 눈이라고 적었는지를 씬이 바뀌어도 기억한다.
+    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 검색에 어떤 단서를 넣었고 누구의 눈이라고 적었는지를 씬이 바뀌어도 기억한다.
     /// </summary>
     public static class EyeReaderProgress
     {
@@ -13,6 +13,8 @@ namespace EyeMaze
 
         private static readonly HashSet<int> _done = new HashSet<int>();
         private static readonly Dictionary<int, string> _owners = new Dictionary<int, string>();
+        // 눈마다 검색에 넣은 단서 번호
+        private static readonly HashSet<(int eye, int clue)> _inserted = new HashSet<(int eye, int clue)>();
         private static int _entered = NONE;
 
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
@@ -28,20 +30,21 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈과 미로에 넘긴 내용을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 넣은 단서, 들어간 눈과 미로에 넘긴 내용을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             _done.Clear();
             _owners.Clear();
+            _inserted.Clear();
             _entered = NONE;
             CarryToMaze("", new string[0], 0f, 1f);
         }
 
         /// <summary>
         /// 새 게임을 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 들어간 눈을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 넣은 단서, 들어간 눈을 비운다.
         /// </summary>
         public static void ResetForNewGame() => ResetStatics();
 
@@ -62,6 +65,18 @@ namespace EyeMaze
         /// index와 owner(명단의 원래 이름)를 사용하며, 적은 이름을 바꾼다.
         /// </summary>
         public static void SetOwner(int index, string owner) => _owners[index] = owner;
+
+        /// <summary>
+        /// 그 단서를 검색에 넣었는지 알려 준다.
+        /// eye(눈 번호)와 clue(그 눈의 단서 번호)를 사용하며, 넣었으면 true를 반환한다.
+        /// </summary>
+        public static bool IsInserted(int eye, int clue) => _inserted.Contains((eye, clue));
+
+        /// <summary>
+        /// 그 단서를 검색에 넣는다.
+        /// eye(눈 번호)와 clue(그 눈의 단서 번호)를 사용하며, 넣은 단서를 바꾼다.
+        /// </summary>
+        public static void InsertClue(int eye, int clue) => _inserted.Add((eye, clue));
 
         /// <summary>
         /// 눈 속으로 들어간다고 기억한다.
