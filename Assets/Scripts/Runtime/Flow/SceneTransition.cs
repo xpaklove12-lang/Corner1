@@ -118,6 +118,12 @@ namespace EyeMaze
             _preload.allowSceneActivation = true;
         }
 
+        /// <summary>
+        /// 미리 불러 둔 씬으로 어두운 화면 없이 그대로 잇는다. 두 씬의 화면이 같은 모습일 때 쓴다.
+        /// 미리 불러 둔 씬을 사용하며, 씬 활성화를 바꾼다.
+        /// </summary>
+        public void CutToPreload() => _preload.allowSceneActivation = true;
+
         void Update()
         {
             if (!_loading || _loadRequested) return;

@@ -162,6 +162,9 @@ namespace EyeMaze
         /// <summary>책상 방이 화면에 보여 홀로그램을 보일 때인지 (눈 속 미로 화면에서는 false)</summary>
         public bool HologramShown => _deskView != null && (_state == State.Field || DeskTalk || _state == State.Dive || _state == State.SceneOut);
 
+        /// <summary>화면을 어둡게 하지 않고 다른 씬으로 이어 넘어가는 중인지. 두 화면이 같아 보이도록 이때는 안내 글을 숨긴다</summary>
+        public bool IsCutting { get; private set; }
+
         /// <summary>모니터 상담 호출로 다른 씬에 넘어갈 수 있는지. 필드 상태이고 기록이 끝나 떠나는 중이 아닐 때다</summary>
         public bool CanLeaveByCall => _state == State.Field && !_recordEnded && !_leavingAfterEnding;
 
@@ -526,6 +529,31 @@ namespace EyeMaze
             // 떠나는 동안 고를 대상 안내를 지운다.
             Nearest = null;
             _transition.BeginLoad(sceneName, _fade, false);
+        }
+
+        /// <summary>
+        /// 화면을 어둡게 하지 않고 다른 씬으로 이어 넘어갈 준비를 한다. 엔진 소리를 잦아들게 하고 sceneName 씬을 뒤에서 미리 부른다.
+        /// sceneName을 사용하며, 흐름 상태와 고를 대상, 씬 전환 상태를 바꾼다. 필드 상태가 아니면 아무것도 하지 않는다.
+        /// </summary>
+        public void PrepareCutScene(string sceneName)
+        {
+            if (!CanLeaveByCall) return;
+            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            _state = State.SceneOut;
+            Nearest = null;
+            IsCutting = true;
+            _transition.Preload(sceneName);
+        }
+
+        /// <summary>
+        /// PrepareCutScene으로 부른 씬이 다 불러졌으면 그 씬으로 바로 바꾼다.
+        /// 씬 전환의 미리 부르기 상태를 사용하며, 바꿨으면 true를 반환한다.
+        /// </summary>
+        public bool TryCutScene()
+        {
+            if (!_transition.PreloadReady) return false;
+            _transition.CutToPreload();
+            return true;
         }
 
         /// <summary>

@@ -46,7 +46,7 @@ namespace EyeMaze
             if (_flow.CurrentState == GameFlow.State.SceneOut) enc = _encShownBeforeLeave;
             _encShownBeforeLeave = enc;
             SetGroup(_encounterGroup, enc);
-            SetGroup(_fieldGroup, !enc);
+            SetGroup(_fieldGroup, !enc && !_flow.IsCutting);
 
             if (!enc)
             {
