@@ -28,6 +28,8 @@ namespace EyeMaze
 
         [Header("재생")]
         [SerializeField, FormerlySerializedAs("playOnStart")] private bool _playOnStart = true;
+        [Tooltip("켜면 독백을 재생하지 않는 씬에서도 시작할 때 엔진과 상담실 공기 소리를 켠다. 독백을 재생하면 독백이 끝날 때 켜지므로 쓰지 않는다")]
+        [SerializeField] private bool _roomSoundWithoutMonologue;
         [Tooltip("에디트 모드에서 검은 화면과 첫 줄을 미리 보기")]
         [SerializeField, FormerlySerializedAs("previewInEditor")] private bool _previewInEditor;
 
@@ -133,8 +135,13 @@ namespace EyeMaze
             _current = this;
             SyncLines();
             UseDialogueLines();
-            if (_playOnStart && _lines != null && _lines.Count > 0) Begin();
-            else Hide();
+            if (_playOnStart && _lines != null && _lines.Count > 0)
+            {
+                Begin();
+                return;
+            }
+            Hide();
+            if (_roomSoundWithoutMonologue) StartRoomSound();
         }
 
         void Update()
@@ -250,6 +257,15 @@ namespace EyeMaze
             if (_nextMark != null) _nextMark.enabled = false;
             // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
             GameSound.StopLoop(SoundLoop.CryoBed, _fadeOutSeconds / Mathf.Max(1f, Time.timeScale));
+            StartRoomSound();
+        }
+
+        /// <summary>
+        /// 상담실에 깔리는 엔진과 공기 소리를 켠다.
+        /// 입력값은 없으며, 두 소리의 재생 상태를 바꾼다.
+        /// </summary>
+        private static void StartRoomSound()
+        {
             GameSound.StartLoop(SoundLoop.RoomEngine);
             GameSound.StartLoop(SoundLoop.RoomAir);
         }
@@ -406,7 +422,7 @@ namespace EyeMaze
         /// 이번 프레임에 넘기기 입력이 들어왔는지 확인한다.
         /// 키보드 아무 키(보조 키 제외), 마우스 왼쪽, 게임패드 아래 버튼 입력을 사용하며, 눌렸으면 true를 반환한다.
         /// </summary>
-        private static bool Pressed()
+        public static bool Pressed()
         {
             Keyboard kb = Keyboard.current;
             Mouse mouse = Mouse.current;

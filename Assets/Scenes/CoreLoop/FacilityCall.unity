@@ -3812,6 +3812,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -19.350891
       objectReference: {fileID: 0}
+    - target: {fileID: 6181202007680966474, guid: ef656a53314e3ce449c2b20c47857344, type: 3}
+      propertyPath: _playOnStart
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6181202007680966474, guid: ef656a53314e3ce449c2b20c47857344, type: 3}
+      propertyPath: _roomSoundWithoutMonologue
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
