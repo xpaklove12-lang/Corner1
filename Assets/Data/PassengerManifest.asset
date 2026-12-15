@@ -13,27 +13,138 @@ MonoBehaviour:
   m_Name: PassengerManifest
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PassengerManifest
   _passengers:
-  - _name: "\uD0D1\uC2B9\uC790 \uAC00"
+  - _name: "\uD55C\uB3C4\uC724"
     _age: 34
     _job: "\uC815\uBE44\uC0AC"
-    _cabin: "\uC784\uC2DC 1"
-  - _name: "\uD0D1\uC2B9\uC790 \uB098"
-    _age: 51
-    _job: "\uC694\uB9AC\uC0AC"
-    _cabin: "\uC784\uC2DC 2"
-  - _name: "\uD0D1\uC2B9\uC790 \uB2E4"
-    _age: 42
-    _job: "\uC758\uC0AC"
-    _cabin: "\uC784\uC2DC 3"
-  - _name: "\uD0D1\uC2B9\uC790 \uB77C"
+    _cabin: "204\uD638"
+    _note: "\uC67C\uC190\uC7A1\uC774. \uC190\uB4F1\uC5D0 \uD654\uC0C1 \uD749\uD130"
+  - _name: "\uC11C\uBBF8\uB798"
     _age: 29
     _job: "\uC870\uC885\uC0AC"
-    _cabin: "\uC784\uC2DC 4"
-  - _name: "\uD0D1\uC2B9\uC790 \uB9C8"
+    _cabin: "101\uD638"
+    _note: "\uC67C\uC190\uC7A1\uC774. \uACE0\uC591\uC774\uB97C \uAE38\uB800\uC74C"
+  - _name: "\uC624\uC138\uD6C8"
+    _age: 42
+    _job: "\uC758\uC0AC"
+    _cabin: "112\uD638"
+    _note: "\uC548\uACBD\uC744 \uC500. \uB538\uC774 \uC788\uC74C"
+  - _name: "\uBB38\uAC00\uC601"
     _age: 38
-    _job: "\uC5F0\uAD6C\uC6D0"
-    _cabin: "\uC784\uC2DC 5"
-  - _name: "\uD0D1\uC2B9\uC790 \uBC14"
+    _job: "\uC758\uC0AC"
+    _cabin: "113\uD638"
+    _note: "\uC624\uB978\uC190\uC5D0 \uBC18\uC9C0. \uC9C0\uAD6C\uB85C \uB3CC\uC544\uAC00\uB294
+      \uAE38"
+  - _name: "\uBC30\uC815\uD638"
+    _age: 51
+    _job: "\uC694\uB9AC\uC0AC"
+    _cabin: "207\uD638"
+    _note: "\uACE0\uC591\uC774 \uC54C\uB808\uB974\uAE30. \uC548\uACBD\uC744 \uC500"
+  - _name: "\uC784\uC218\uBE48"
+    _age: 26
+    _job: "\uC694\uB9AC\uC0AC"
+    _cabin: "208\uD638"
+    _note: "\uACE0\uC591\uC774\uB97C \uAE38\uB800\uC74C. \uB2E8\uACE8\uC774 \uB9CE\uC74C"
+  - _name: "\uAD8C\uD0DC\uC2DD"
     _age: 63
     _job: "\uC2B9\uAC1D"
-    _cabin: "\uC784\uC2DC 6"
+    _cabin: "305\uD638"
+    _note: "\uC9C0\uD321\uC774\uB97C \uC9DA\uC74C. \uD558\uBAA8\uB2C8\uCE74\uB97C
+      \uBD8A"
+  - _name: "\uC7A5\uC724\uC11C"
+    _age: 45
+    _job: "\uC5F0\uAD6C\uC6D0"
+    _cabin: "115\uD638"
+    _note: "\uC548\uACBD\uC744 \uC500. \uC67C\uC190\uC7A1\uC774"
+  - _name: "\uB178\uD604\uC6B0"
+    _age: 31
+    _job: "\uC815\uBE44\uC0AC"
+    _cabin: "205\uD638"
+    _note: "\uACE0\uC18C \uACF5\uD3EC\uC99D. \uD558\uBAA8\uB2C8\uCE74\uB97C \uBD8A"
+  - _name: "\uBC31\uC11C\uC9C4"
+    _age: 57
+    _job: "\uC815\uBE44\uC0AC"
+    _cabin: "206\uD638"
+    _note: "\uC190\uB4F1\uC5D0 \uD654\uC0C1 \uD749\uD130. \uB538\uC774 \uC788\uC74C"
+  - _name: "\uCC9C\uBBF8\uC219"
+    _age: 68
+    _job: "\uC2B9\uAC1D"
+    _cabin: "306\uD638"
+    _note: "\uC9C0\uD321\uC774\uB97C \uC9DA\uC74C. \uB538\uC774 \uC788\uC74C"
+  - _name: "\uACE0\uC740\uC11D"
+    _age: 33
+    _job: "\uC758\uC0AC"
+    _cabin: "114\uD638"
+    _note: "\uC67C\uC190\uC7A1\uC774. \uC7A0\uC744 \uBABB \uC7A0"
+  - _name: "\uC2E0\uC544\uB77C"
+    _age: 24
+    _job: "\uC2B9\uBB34\uC6D0"
+    _cabin: "102\uD638"
+    _note: "\uBC18\uC9C0\uB97C \uB07C\uC9C0 \uC54A\uC74C. \uACE0\uC591\uC774\uB97C
+      \uAE38\uB800\uC74C"
+  - _name: "\uC720\uC7AC\uD76C"
+    _age: 47
+    _job: "\uC694\uB9AC\uC0AC"
+    _cabin: "209\uD638"
+    _note: "\uD654\uC0C1 \uD749\uD130. \uD63C\uC790 \uC0B6"
+  - _name: "\uD669\uBCF4\uACBD"
+    _age: 39
+    _job: "\uC5F0\uAD6C\uC6D0"
+    _cabin: "116\uD638"
+    _note: "\uD654\uCD08\uB97C \uAE30\uB984. \uC190\uB4F1\uC5D0 \uD749\uD130"
+  - _name: "\uB0A8\uAD81\uC194"
+    _age: 61
+    _job: "\uC2B9\uAC1D"
+    _cabin: "307\uD638"
+    _note: "\uD558\uBAA8\uB2C8\uCE74\uB97C \uBD8A. \uC548\uACBD\uC744 \uC500"
+  - _name: "\uCC28\uBBFC\uADDC"
+    _age: 28
+    _job: "\uC870\uC885\uC0AC"
+    _cabin: "103\uD638"
+    _note: "\uC548\uACBD\uC744 \uC500. \uC74C\uC545\uC744 \uC88B\uC544\uD568"
+  - _name: "\uD53C\uD604\uC8FC"
+    _age: 44
+    _job: "\uC2B9\uBB34\uC6D0"
+    _cabin: "104\uD638"
+    _note: "\uB538\uC774 \uC788\uC74C. \uC9C0\uD321\uC774\uB97C \uC9DA\uC5C8\uB358
+      \uC801\uC774 \uC788\uC74C"
+  - _name: "\uAD6C\uBCF8\uD0C1"
+    _age: 72
+    _job: "\uC2B9\uAC1D"
+    _cabin: "308\uD638"
+    _note: "\uC9C0\uD321\uC774\uB97C \uC9DA\uC74C. \uADC0\uAC00 \uC5B4\uB450\uC6C0"
+  - _name: "\uB3C4\uC608\uB9B0"
+    _age: 19
+    _job: "\uC2B9\uAC1D"
+    _cabin: "309\uD638"
+    _note: "\uC67C\uC190\uC7A1\uC774. \uD63C\uC790 \uD0D0"
+  - _name: "\uB9C8\uB3D9\uC218"
+    _age: 53
+    _job: "\uD654\uBB3C \uB2F4\uB2F9"
+    _cabin: "210\uD638"
+    _note: "\uD654\uC0C1 \uD749\uD130. \uACE0\uC591\uC774\uB97C \uC2EB\uC5B4\uD568"
+  - _name: "\uC11D\uC9C0\uBBFC"
+    _age: 36
+    _job: "\uC5F0\uAD6C\uC6D0"
+    _cabin: "117\uD638"
+    _note: "\uB538\uC774 \uC788\uC74C. \uC7A0\uC744 \uBABB \uC7A0"
+  - _name: "\uD0C1\uACBD\uC544"
+    _age: 41
+    _job: "\uD654\uBB3C \uB2F4\uB2F9"
+    _cabin: "211\uD638"
+    _note: "\uC67C\uC190\uC7A1\uC774. \uC548\uACBD\uC744 \uC500"
+  - _name: "\uD3B8\uC2B9\uD638"
+    _age: 66
+    _job: "\uC2B9\uAC1D"
+    _cabin: "310\uD638"
+    _note: "\uD558\uBAA8\uB2C8\uCE74\uB97C \uBAA8\uC74C. \uD654\uCD08\uB97C \uAE30\uB984"
+  _sameWords:
+  - "\uC758\uC0AC, \uB2E5\uD130, \uC758\uB8CC\uC9C4, \uC120\uC0DD\uB2D8"
+  - "\uC815\uBE44\uC0AC, \uC5D4\uC9C0\uB2C8\uC5B4, \uAE30\uC220\uC790, \uC218\uB9AC"
+  - "\uC694\uB9AC\uC0AC, \uC8FC\uBC29\uC7A5, \uC170\uD504, \uC870\uB9AC\uC0AC, \uC8FC\uBC29"
+  - "\uC870\uC885\uC0AC, \uD30C\uC77C\uB7FF"
+  - "\uC5F0\uAD6C\uC6D0, \uACFC\uD559\uC790"
+  - "\uD654\uC0C1, \uB374, \uB370\uC778"
+  - "\uB538, \uC544\uC774, \uC790\uC2DD"
+  - "\uC548\uACBD, \uB80C\uC988"
+  - "\uC2B9\uAC1D, \uC190\uB2D8"
+  _ageWords: scene.eyereader.age_words.0
