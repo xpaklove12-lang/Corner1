@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 안에 든 기계눈 하나. 창에 보일 때 조리개가 열리며 불이 들어오고, 누르면 눈앞까지 올라온다.
+    /// 판독기 안에 든 기계눈 하나. 창에 보일 때 렌즈 안에 불이 들어오고, 누르면 눈앞까지 올라온다.
     /// 어떤 눈이 보이고 누르면 무엇을 할지는 판독기가 정한다.
     /// </summary>
     public class EyeSocket : FieldInteractable
@@ -13,14 +13,16 @@ namespace EyeMaze
         [SerializeField] private EyeReader _reader;
         [Tooltip("기계눈 그림. 이 오브젝트가 떠오르고 눈앞까지 올라온다")]
         [SerializeField] private SpriteRenderer _eye;
-        [Tooltip("렌즈 안에 들어오는 불빛 그림. 조리개가 닫히면 가려진다")]
+        [Tooltip("렌즈 안에 들어오는 불빛 그림")]
         [SerializeField] private SpriteRenderer _light;
-        [Tooltip("렌즈를 여닫는 조리개 그림")]
-        [SerializeField] private SpriteRenderer _iris;
 
         [Header("단서")]
         [Tooltip("이 눈을 들여다본 뒤 판독기 화면에 나오는 단서. 한 칸이 한 줄이다")]
         [SerializeField, SceneText] private string[] _clues = new string[0];
+        [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
+        [SerializeField, SceneText] private string _voice;
+        [Tooltip("들여다보고 온 뒤의 마음의 소리. 비우면 침묵으로 나온다")]
+        [SerializeField, SceneText] private string _seenVoice;
 
         [Header("움직임")]
         [Tooltip("가리켰을 때 떠오르는 거리")]
@@ -39,21 +41,13 @@ namespace EyeMaze
         [Tooltip("불이 들어오거나 꺼지는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _lightSeconds = 0.5f;
 
-        [Header("조리개")]
-        [Tooltip("조리개가 벌어지는 단계별 그림. 첫 장이 닫힌 모습, 마지막 장이 다 열린 모습이다")]
-        [SerializeField] private Sprite[] _irisFrames = new Sprite[0];
-        [Tooltip("닫힌 조리개가 다 열리는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _irisSeconds = 0.45f;
-
         private Vector3 _restPosition;
         private Quaternion _restRotation;
         private Vector3 _restScale;
         private int _restOrder;
         private int _restLightOrder;
-        private int _restIrisOrder;
         private float _hover;
         private float _lightNow;
-        private float _openNow;
         private float _slide;
         private float _loaded = 1f;
 
@@ -62,6 +56,12 @@ namespace EyeMaze
 
         /// <summary>이 눈에서 모은 단서 문구</summary>
         public string[] Clues => _clues;
+        /// <summary>들여다보기 전에 나오는 마음의 소리</summary>
+        public string Voice => _voice;
+        /// <summary>들여다보고 온 뒤에 나오는 마음의 소리</summary>
+        public string SeenVoice => _seenVoice;
+        /// <summary>렌즈 안의 불빛이 다 꺼졌는지</summary>
+        public bool IsLightOff => _lightNow <= 0f;
 
         void Awake()
         {
@@ -71,9 +71,7 @@ namespace EyeMaze
             _restScale = eye.localScale;
             _restOrder = _eye.sortingOrder;
             _restLightOrder = _light.sortingOrder;
-            _restIrisOrder = _iris.sortingOrder;
             PaintLight();
-            PaintIris();
         }
 
         /// <summary>
@@ -92,9 +90,6 @@ namespace EyeMaze
             Color color = _eye.color;
             color.a = Mathf.Clamp01(loaded * 2f);
             _eye.color = color;
-            color = _iris.color;
-            color.a = _eye.color.a;
-            _iris.color = color;
         }
 
         /// <summary>
@@ -104,23 +99,21 @@ namespace EyeMaze
         public void SetSlide(float slide) => _slide = slide;
 
         /// <summary>
-        /// 가리킨 정도와 불빛, 조리개를 한 프레임 옮긴다.
-        /// hovered(가리켰는지), light(불빛이 향할 세기), open(조리개가 향할 벌어짐, 0~1), dt를 사용하며, _hover와 불빛의 세기, 조리개 그림을 바꾼다.
+        /// 가리킨 정도와 불빛을 한 프레임 옮긴다.
+        /// hovered(가리켰는지), light(불빛이 향할 세기), dt를 사용하며, _hover와 불빛의 세기를 바꾼다.
         /// </summary>
-        public void Tick(bool hovered, float light, float open, float dt)
+        public void Tick(bool hovered, float light, float dt)
         {
             _hover = Mathf.MoveTowards(_hover, hovered ? 1f : 0f, dt / _hoverSeconds);
             _lightNow = Mathf.MoveTowards(_lightNow, light, dt / _lightSeconds);
-            _openNow = Mathf.MoveTowards(_openNow, open, dt / _irisSeconds);
             PaintLight();
-            PaintIris();
         }
 
         /// <summary>
         /// 기계눈을 판독기 안 제자리와 눈앞 사이에 놓는다.
-        /// heldPosition과 heldRotation(눈앞 자리), held(0이면 제자리, 1이면 눈앞), heldOrder(눈앞에 있을 때의 그리는 순서)를 사용하며, 기계눈의 자리와 크기, 그리는 순서를 바꾼다.
+        /// heldPosition과 heldRotation(눈앞 자리), held(0이면 제자리, 1이면 눈앞), heldOrder(눈앞에 있을 때의 그리는 순서), enter(들어가는 정도, 0~1)와 enterHeight(다 들어갔을 때 그림의 높이)를 사용하며, 기계눈의 자리와 크기, 그리는 순서를 바꾼다.
         /// </summary>
-        public void Place(Vector3 heldPosition, Quaternion heldRotation, float held, int heldOrder)
+        public void Place(Vector3 heldPosition, Quaternion heldRotation, float held, int heldOrder, float enter, float enterHeight)
         {
             Transform eye = _eye.transform;
             Transform parent = eye.parent;
@@ -128,22 +121,20 @@ namespace EyeMaze
             Vector3 rest = parent.TransformPoint(_restPosition + Vector3.right * _slide + Vector3.up * (_hoverLift * hover + _loadHeight * (1f - _loaded * _loaded)));
             eye.SetPositionAndRotation(Vector3.Lerp(rest, heldPosition, held), Quaternion.Slerp(parent.rotation * _restRotation, heldRotation, held));
             eye.localScale = _restScale * Mathf.Lerp(Mathf.Lerp(1f, _hoverScale, hover), _heldScale, held);
+            if (enter > 0f)
+            {
+                float enterScale = enterHeight / (_eye.sprite.bounds.size.y * parent.lossyScale.y);
+                // 크기를 비율로 키워 끝까지 같은 빠르기로 다가오는 것처럼 보이게 한다.
+                eye.localScale *= Mathf.Pow(enterScale / eye.localScale.y, enter);
+            }
             bool front = held > 0f;
             // 기계 안에서는 창 밖으로 나간 부분을 가리고, 눈앞에 들면 통째로 보인다.
             SpriteMaskInteraction mask = front ? SpriteMaskInteraction.None : SpriteMaskInteraction.VisibleInsideMask;
             _eye.maskInteraction = mask;
             _light.maskInteraction = mask;
-            _iris.maskInteraction = mask;
             _eye.sortingOrder = front ? heldOrder : _restOrder;
             _light.sortingOrder = front ? heldOrder + 1 : _restLightOrder;
-            _iris.sortingOrder = front ? heldOrder + 2 : _restIrisOrder;
         }
-
-        /// <summary>
-        /// 조리개 그림을 지금 벌어진 정도에 맞는 장으로 바꾼다.
-        /// _openNow와 _irisFrames를 사용하며, 조리개 그림을 바꾼다.
-        /// </summary>
-        private void PaintIris() => _iris.sprite = _irisFrames[Mathf.RoundToInt(_openNow * (_irisFrames.Length - 1))];
 
         /// <summary>
         /// 불빛 그림을 지금 세기로 칠한다.

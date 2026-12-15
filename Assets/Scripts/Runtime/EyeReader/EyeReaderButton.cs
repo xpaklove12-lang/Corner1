@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 양쪽의 단추 하나. 누르면 안에 든 기계눈이 한 칸 돌아 다음 눈이 창에 나온다.
+    /// 판독기의 눈 위에 있는 넘김 단추 하나. 누르면 안에 든 기계눈이 한 칸 돌아 다음 눈이 창에 나온다.
     /// </summary>
     public class EyeReaderButton : FieldInteractable
     {
