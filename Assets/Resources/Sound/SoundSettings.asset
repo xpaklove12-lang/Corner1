@@ -704,6 +704,10 @@ MonoBehaviour:
     _loop: 3
   - _sceneName: EyeMazeTest
     _loop: 4
+  - _sceneName: PracticeEye
+    _loop: 3
+  - _sceneName: PracticeEye
+    _loop: 4
   _sceneLines:
   - _sceneId: special
     _sceneName: 

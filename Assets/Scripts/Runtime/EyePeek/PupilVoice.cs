@@ -33,7 +33,7 @@ namespace EyeMaze
         [SerializeField] private LightTrailGraphic _trail;
         [Tooltip("공용 파편 칸 줄에 놓이는 조각 그림들. 얻는 순서대로 하나씩 꺼내 줄 끝에 붙이고, 자리는 줄의 Layout Group이 정한다. 조각처럼 쪼개진 모양으로 그린다")]
         [SerializeField] private KeyGraphic[] _slots;
-        [Tooltip("조각이 결론 하나의 몇 분의 몇인지 알려 주는 조합. 그 몫만큼 쪼개진 조각으로 그린다")]
+        [Tooltip("조각이 결론 하나의 몇 분의 몇인지 알려 주는 조합. 그 몫만큼 쪼개진 조각으로 그린다. 비워 두면 온전한 조각으로 그린다")]
         [SerializeField] private FragmentFusion _fusion;
 
         [Tooltip("조각의 설명을 보이는 아래 대화창")]
@@ -234,12 +234,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지 하나의 목소리와 조각 장면을 처음부터 시작한다. 그 스테이지의 문구가 없으면 아무것도 하지 않는다.
+        /// 스테이지 하나의 목소리와 조각 장면을 처음부터 시작한다. 그 스테이지에 조각이 없으면 아무것도 하지 않는다.
         /// stage(푼 스테이지 번호)와 _stages를 사용하며, _stage, _phase, _t, 글 칸이 맡은 줄을 바꾼다.
         /// </summary>
         public void Play(int stage)
         {
-            if (stage < 0 || stage >= _stages.Length) return;
+            if (!HasFragment(stage)) return;
             Finish();
             _stage = stage;
             _t = 0f;
@@ -248,6 +248,12 @@ namespace EyeMaze
             _phase = Phase.Emerging;
             Advance(0f);
         }
+
+        /// <summary>
+        /// 스테이지를 풀면 얻는 조각이 정해져 있는지 본다.
+        /// stage와 _stages를 사용하며, 목록에 있고 플래그가 비어 있지 않으면 true를 반환한다.
+        /// </summary>
+        private bool HasFragment(int stage) => stage >= 0 && stage < _stages.Length && !string.IsNullOrEmpty(_stages[stage].Flag);
 
         /// <summary>
         /// 장면을 건너뛴다. 목소리, 조각, 대화창을 바로 숨기고, 그 스테이지의 파편 칸은 얻은 것으로 채운다. 칸 커짐은 보이지 않는다.
@@ -619,7 +625,7 @@ namespace EyeMaze
         /// </summary>
         private void Shape(KeyGraphic graphic, string flag)
         {
-            float portion = _fusion.PortionOf(flag);
+            float portion = _fusion != null ? _fusion.PortionOf(flag) : 1f;
             graphic.Seed = KeyGraphic.SeedOf(flag);
             graphic.Broken = portion < 1f;
             graphic.Portion = portion;
@@ -805,7 +811,7 @@ namespace EyeMaze
         /// </summary>
         private void Fill(int stage, bool pop)
         {
-            if (stage < 0 || stage >= _stages.Length) return;
+            if (!HasFragment(stage)) return;
             string flag = _stages[stage].Flag;
             if (!_collected.Contains(flag)) _collected.Add(flag);
             int slot = AssignSlot(flag);
