@@ -94,14 +94,15 @@ namespace EyeMaze
 
         public static bool HasInstance => _instance != null;
 
-        /// <summary>편집기 미리보기 항목이 남아 있는지. 끝 모습을 남긴 지속 효과와 페이드도 멈추기 전까지 남는다</summary>
+        /// <summary>편집기 미리보기 항목이 남아 있는지. 끝 모습을 남긴 지속 효과와 페이드도 멈추기 전까지 남는다. 앞 줄에서 옮긴 사본과 꺼 둔 효과는 세지 않는다</summary>
         public bool PreviewHolding
         {
             get
             {
                 foreach (FxPlaying play in _plays)
                 {
-                    if (play.Preview) return true;
+                    // 앞 줄에서 옮긴 사본은 게임에도 같은 모습이 남아 있고 꺼 둔 효과는 보이지 않으므로, 이 줄 미리보기를 붙잡지 않게 함
+                    if (play.Preview && play.Effect.Enabled && !(play.Lingering && play.ReleasedAt < 0f)) return true;
                 }
                 return false;
             }
@@ -114,7 +115,9 @@ namespace EyeMaze
             {
                 foreach (FxPlaying play in _plays)
                 {
-                    if (play.Preview && !play.Ended && !play.Held) return true;
+                    // 앞 줄에서 옮긴 사본은 이 줄의 Reset이 풀어 돌아가는 동안만 이 줄 미리보기의 길이에 넣는다.
+                    // 꺼 둔 효과는 보이지 않으므로 반복을 기다리게 하지 않는다.
+                    if (play.Preview && play.Effect.Enabled && !play.Ended && !play.Held && !(play.Lingering && play.ReleasedAt < 0f)) return true;
                 }
                 return false;
             }
@@ -250,12 +253,35 @@ namespace EyeMaze
         /// </summary>
         private static FxEffect MatchedEffect(FxEffect effect, IReadOnlyList<FxEffect> effects)
         {
-            if (!(effect is FxSfx sfx) || !sfx.MatchEffect || string.IsNullOrEmpty(sfx.MatchKey)) return null;
-            foreach (FxEffect other in effects)
+            // 맞출 효과를 찾는 규칙은 효과음 상자 한 곳에 두어 시간 줄 표시와 재생이 같은 효과를 고르게 함
+            return effect is FxSfx sfx ? sfx.FindMatched(effects) : null;
+        }
+
+        /// <summary>
+        /// 장면 바로 가기로 닿은 줄 앞의 지속 화면 효과를 다시 건다. 앞 줄을 실제로 지나왔을 때처럼 다 걸린 모습부터 보이고, 닿은 줄의 효과 아래에 쌓인다.
+        /// keepLine(닿은 줄)과 lingering(남아 있어야 할 효과와 그 효과를 건 줄)을 사용하며, 닿은 줄 밖의 지속 화면 효과를 지우고 다시 더한다.
+        /// </summary>
+        public void RestoreLingering(string keepLine, IReadOnlyList<KeyValuePair<FxEffect, string>> lingering)
+        {
+            for (int i = _plays.Count - 1; i >= 0; i--)
             {
-                if (other != null && other != effect && other.Key == sfx.MatchKey) return other;
+                FxPlaying play = _plays[i];
+                if (play.Preview || play.Line == keepLine || !play.Effect.Persists || play.Effect is FxSoundEffect) continue;
+                RemoveAt(i);
             }
-            return null;
+            int insertAt = _plays.Count;
+            for (int i = 0; i < _plays.Count; i++)
+            {
+                if (_plays[i].Preview || _plays[i].Line != keepLine) continue;
+                insertAt = i;
+                break;
+            }
+            foreach (KeyValuePair<FxEffect, string> item in lingering)
+            {
+                FxCue cue = Table() != null ? Table().Find(item.Value) : null;
+                FxEffect matched = cue != null ? MatchedEffect(item.Key, cue.Effects) : null;
+                _plays.Insert(insertAt++, new FxPlaying(item.Key, Time.unscaledTime - item.Key.ReachedAt - LINGER_START_SECONDS, false) { Line = item.Value, Matched = matched });
+            }
         }
 
         /// <summary>
@@ -264,16 +290,16 @@ namespace EyeMaze
         /// </summary>
         public void PlayLine(string line)
         {
+            // 같은 줄이 다시 뜨거나 적용으로 효과가 바뀌면, 효과 객체가 달라져도 그 줄의 앞 재생과 예약이 남지 않게 줄 글로 지움
+            for (int i = _plays.Count - 1; i >= 0; i--)
+            {
+                if (!_plays[i].Preview && _plays[i].Line == line) RemoveAt(i);
+            }
             FxCue cue = Table() != null ? Table().Find(line) : null;
             if (cue == null) return;
             foreach (FxEffect effect in cue.Effects)
             {
                 if (effect == null || !effect.Enabled) continue;
-                // 같은 줄이 다시 뜨면 그 줄의 지속 효과가 겹쳐 쌓이지 않도록 앞 재생을 지운다.
-                for (int i = _plays.Count - 1; i >= 0; i--)
-                {
-                    if (!_plays[i].Preview && _plays[i].Effect == effect) RemoveAt(i);
-                }
                 _plays.Add(new FxPlaying(effect, Time.unscaledTime, false) { Line = line, Matched = MatchedEffect(effect, cue.Effects) });
             }
         }
@@ -327,16 +353,21 @@ namespace EyeMaze
             bool hasSound = false;
             foreach (FxEffect effect in effects)
             {
+                if (effect == null || !effect.Enabled) continue;
+                if (effect is FxReset) hasReset = true;
+                if (effect is FxSoundEffect || (effect is FxReset reset && reset.StopsSounds)) hasSound = true;
+            }
+            // 앞 줄에서 지속 중인 화면 효과를 이 줄 효과보다 먼저 넣어, 게임에서 이 줄이 뜰 때와 같은 화면 위에 같은 순서로 겹쳐 보이게 함
+            CopyLingeringToPreview(line, hasReset, Mathf.Max(startAt, 0f));
+            foreach (FxEffect effect in effects)
+            {
                 if (effect == null) continue;
                 FxPlaying play = new FxPlaying(effect, Time.unscaledTime - Mathf.Max(startAt, 0f), true) { Matched = MatchedEffect(effect, effects) };
                 if (effect is FxSoundEffect oneShot && oneShot.IsOneShot) SkipShotsBefore(play, oneShot, startAt);
                 _plays.Add(play);
-                if (effect is FxReset && effect.Enabled) hasReset = true;
-                if (effect.Enabled && (effect is FxSoundEffect || (effect is FxReset reset && reset.StopsSounds))) hasSound = true;
             }
-            if (hasReset) CopyLingeringToPreview(line);
             // 소리 상자나 소리를 끄는 Reset이 있으면 그 줄에 원래 붙은 소리를 가리고, 지금 깔린 음악과 환경음은 미리보기 쪽으로 이어 틀어 그 위에서 어떻게 들리는지 듣게 한다.
-            if (hasSound) GameSound.BeginPreviewSounds(true);
+            if (hasSound) GameSound.BeginPreviewSounds(true, Mathf.Max(startAt, 0f));
         }
 
         /// <summary>
@@ -385,14 +416,14 @@ namespace EyeMaze
                     {
                         FireReset(reset, play.Preview, SoundStart(play) + reset.Start, play.Line, true);
                         // 소리 상자가 낸 소리는 재생 목록에 남지 않으므로 소리 재생기에서 끈다.
-                        if (reset.StopsSounds) GameSound.StopBoxSounds(reset.UseOwnTiming ? -1f : reset.EaseOut, play.Preview);
+                        if (reset.StopsSounds) GameSound.StopBoxSounds(reset.UseOwnTiming ? -1f : reset.EaseOut, play.Preview, due.Late);
                     }
                     play.SoundStopped = true;
                     continue;
                 }
                 FxSoundEffect sound = (FxSoundEffect)play.Effect;
-                // 꺼 둔 상자와, 미리보기 중 게임 쪽의 한 번 나는 소리는 내지 않고 넘긴다.
-                if (sound.Enabled && (play.Preview || !_previewHold || !sound.IsOneShot)) sound.Fire(play.Preview, due.VolumeScale);
+                // 꺼 둔 상자와, 미리보기 소리가 게임 소리를 가리는 동안 게임 쪽의 한 번 나는 소리는 내지 않고 넘긴다. 소리 없는 미리보기는 게임 소리를 그대로 둔다.
+                if (sound.Enabled && (play.Preview || !GameSound.GameSoundsHidden || !sound.IsOneShot)) sound.Fire(play.Preview, due.VolumeScale, due.Late);
                 play.Shots = due.Shot + 1;
                 play.LastShotAt = due.At;
             }
@@ -486,24 +517,44 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 앞 줄에서 걸려 지속 중인 효과를 미리보기 항목으로 복사한다. Reset만 붙인 줄도 미리보기에서 그 효과가 풀리는 모습이 보이게 한다.
-        /// 지금 재생 목록의 게임 항목을 사용하며, 같은 시작 시각의 미리보기 항목을 더한다.
+        /// 앞 줄에서 걸려 지속 중인 효과를 미리보기 항목으로 복사해, 미리보기 중에도 게임에서 이 줄이 뜰 때와 같은 화면이 보이게 한다.
+        /// Reset이 있으면 소리 상자와 이 줄의 Reset이 푼 효과까지 넣어 풀리는 모습이 보이게 하고, 없으면 다른 줄의 화면 효과만 넣는다.
+        /// 사본은 줄이 뜬 때의 모습으로 보고 skipSeconds(뒤 시점부터 미리 볼 때 건너뛴 초)만큼 앞당겨 시작해, 그 사이 진행과 이 줄 Reset의 풀기 판정이 줄 시간에 맞는다.
+        /// line(미리 보는 줄), withReset(이 줄에 Reset이 있는지), skipSeconds, 지금 재생 목록의 게임 항목을 사용하며, 앞 줄 사본 표시를 단 미리보기 항목을 더한다.
         /// </summary>
-        private void CopyLingeringToPreview(string line)
+        private void CopyLingeringToPreview(string line, bool withReset, float skipSeconds)
         {
             int count = _plays.Count;
             for (int i = 0; i < count; i++)
             {
                 FxPlaying play = _plays[i];
-                if (play.Preview || play.Ended || !play.Effect.Persists || play.ReleasedAt >= 0f) continue;
+                if (play.Preview || play.Ended || !play.Effect.Persists) continue;
+                // 앞 줄 Reset이 아직 푸는 중인 화면 효과는 남은 모습이 게임에 보이므로 옮기고, 이미 푼 소리 상자는 소리 미리보기를 따른다.
+                if (play.ReleasedAt >= 0f && play.Effect is FxSoundEffect) continue;
+                // 이 줄의 효과는 편집 사본이 대신 보이므로 Reset이 있어도 넣지 않는다. Reset이 없으면 소리 상자는 소리 미리보기가 이어 튼다.
+                // 음악 줄이기 배율은 이어 튼 음악에 옮겨지지 않으므로 그 상자는 Reset이 없어도 넣는다.
+                if (play.Line == line || (!withReset && play.Effect is FxSoundEffect lingering && !lingering.UsesEnvelope)) continue;
                 // 소리 상자는 소리 시계로 센 시작 시각을 옮겨, 편집기 멈춤으로 늦춰진 만큼 미리보기도 같은 자리부터 이어진다.
-                _plays.Add(new FxPlaying(play.Effect, play.Effect is FxSoundEffect ? SoundStart(play) : play.StartTime, true));
+                float start = (play.Effect is FxSoundEffect ? SoundStart(play) : play.StartTime) - skipSeconds;
+                FxPlaying copy = new FxPlaying(play.Effect, start, true) { Lingering = true };
+                if (play.ReleasedAt >= 0f)
+                {
+                    // 푸는 중인 효과는 풀린 시각과 Reset이 정한 나가는 시간을 그대로 옮긴다.
+                    copy.ReleasedAt = play.ReleasedAt;
+                    copy.HasOverride = play.HasOverride;
+                    copy.OutSeconds = play.OutSeconds;
+                    copy.OutEase = play.OutEase;
+                    copy.OutCurve = play.OutCurve;
+                }
+                _plays.Add(copy);
             }
+            if (!withReset) return;
             // 이 줄의 Reset이 이미 푼 효과도 걸린 모습부터 다시 보여, 반복할 때마다 풀리는 모습이 나온다. 다른 줄의 Reset이 푼 효과는 넣지 않는다.
             foreach (KeyValuePair<FxEffect, string> released in _releasedByReset)
             {
                 if (released.Key == null || released.Value != line) continue;
-                _plays.Add(new FxPlaying(released.Key, Time.unscaledTime - released.Key.ReachedAt - LINGER_START_SECONDS, true));
+                // 건너뛴 시간만큼 앞당겨, 뒤 시점부터 미리 봐도 이 줄의 Reset이 다시 푼다.
+                _plays.Add(new FxPlaying(released.Key, Time.unscaledTime - skipSeconds - released.Key.ReachedAt - LINGER_START_SECONDS, true));
             }
         }
 
@@ -709,7 +760,8 @@ namespace EyeMaze
                 float start = sound ? SoundStart(play) : play.StartTime;
                 // Reset보다 늦게 시작하는 효과는 Reset이 풀 대상이 아니다.
                 if (firedAt < start + play.Effect.Start) continue;
-                if (!preview) _releasedByReset[play.Effect] = line;
+                // 같은 줄의 효과는 미리보기에서 편집 사본이 대신 보이므로, 그 줄 Reset이 푼 기록에 남기지 않아 미리보기에 다시 살아나지 않게 함
+                if (!preview && play.Line != line) _releasedByReset[play.Effect] = line;
                 // 풀린 시각은 Reset의 시작 시각으로 둔다. 미리보기를 그 뒤 시점부터 돌려도 그 시점의 모습부터 보인다.
                 play.ReleasedAt = Mathf.Max(firedAt - start, 0f);
                 play.Held = false;
@@ -895,6 +947,8 @@ namespace EyeMaze
             /// <summary>소리 상자의 몇 번째 소리인지. Reset의 두 일은 RESET, RESET_SOUND다</summary>
             public int Shot { get; }
             public long LateKey { get; }
+            /// <summary>예정 시각보다 늦은 초. 시간 줄 중간부터 미리보면 음악·환경음 바뀜을 지난 만큼 진행한 자리부터 잇는 데 쓴다</summary>
+            public float Late { get; }
             public float At { get; }
             public float VolumeScale { get; }
 
@@ -907,6 +961,7 @@ namespace EyeMaze
                 Play = play;
                 Shot = shot;
                 LateKey = (long)Mathf.Round(late * KEY_STEPS_PER_SECOND);
+                Late = late;
                 At = at;
                 VolumeScale = volumeScale;
             }
@@ -926,6 +981,8 @@ namespace EyeMaze
             public bool Ended { get; set; }
             /// <summary>미리보기에서 지속 효과가 끝 모습에 닿아 한 번의 재생이 끝난 것으로 보는지</summary>
             public bool Held { get; set; }
+            /// <summary>앞 줄에서 걸려 지속 중인 효과를 미리보기로 옮긴 사본인지. 이 줄의 Reset이 풀기 전에는 미리보기 한 번의 끝 판정에 넣지 않는다</summary>
+            public bool Lingering { get; set; }
             public float Time { get; set; }
             public float Envelope { get; set; }
             /// <summary>Reset이 자기 나가는 시간으로 풀었는지와 그 시간, 보간</summary>

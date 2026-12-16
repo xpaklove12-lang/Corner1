@@ -16,6 +16,11 @@ namespace EyeMaze
         private const string PANIC_ID = "@panic";
 
         /// <summary>
+        /// 대사 CSV가 바뀔 때마다 1씩 늘어나는 번호다. 편집기 창은 자기가 읽은 번호와 다르면 줄 목록을 다시 읽는다.
+        /// </summary>
+        public static int Version { get; private set; }
+
+        /// <summary>
         /// 대사 파일 하나와 그 안의 장면 묶음.
         /// </summary>
         public class LineFile
@@ -62,6 +67,39 @@ namespace EyeMaze
             {
                 Id = id;
             }
+        }
+
+        /// <summary>
+        /// 대사 CSV가 바뀌었다고 표시한다.
+        /// Version을 1 늘린다.
+        /// </summary>
+        public static void MarkChanged()
+        {
+            Version++;
+        }
+
+        /// <summary>
+        /// 대사 파일에서 line보다 위에 적힌 줄들을 적힌 순서대로 모은다. 대화가 알려 준 장면(nodeId)에서 line을 먼저 찾고,
+        /// 그 장면에 없으면(선택지가 바로 여는 엔딩처럼 장면 id가 앞 장면에 머무는 때) 파일에서 처음 나오는 line을 쓴다.
+        /// files, fileName, nodeId, line을 사용하며, 위 줄 목록을, 그 파일이나 줄을 찾지 못하면 null을 반환한다.
+        /// </summary>
+        public static List<string> LinesBefore(List<LineFile> files, string fileName, string nodeId, string line)
+        {
+            LineFile file = files.Find(f => f.Name == fileName);
+            if (file == null) return null;
+            LineGroup home = file.Groups.Find(g => g.Id == nodeId && g.Lines.Contains(line)) ?? file.Groups.Find(g => g.Lines.Contains(line));
+            if (home == null) return null;
+            List<string> before = new List<string>();
+            foreach (LineGroup group in file.Groups)
+            {
+                if (group == home)
+                {
+                    before.AddRange(group.Lines.GetRange(0, group.Lines.IndexOf(line)));
+                    return before;
+                }
+                before.AddRange(group.Lines);
+            }
+            return null;
         }
 
         /// <summary>

@@ -18,6 +18,11 @@ namespace EyeMaze
         private const string PREF_SCENE = "EyeMaze.Fx.Scene.";
         private const string EYE_ON_ICON = "animationvisibilitytoggleon";
         private const string EYE_OFF_ICON = "animationvisibilitytoggleoff";
+        // 스크립트를 다시 읽는 동안 적용하지 않은 편집 사본과 그 줄의 자리를 남겨 둘 SessionState 키 추가
+        private const string KEPT_DRAFT = "EyeMaze.Fx.KeptDraft";
+        private const string KEPT_PLACE = "EyeMaze.Fx.KeptPlace.";
+        // 대사 파일에 없는 줄의 연출에 비슷한 줄로 내놓을 가장 낮은 글자 일치 비율 추가
+        private const float SIMILAR_RATIO = 0.5f;
 
         private static readonly Dictionary<string, string> LEVEL_TIPS = new Dictionary<string, string>();
         private const string CLIPBOARD_NAME = "FxEditorClipboard";
@@ -26,10 +31,19 @@ namespace EyeMaze
 
         [Header("목록")]
         private List<FxLineSource.LineFile> _files = new List<FxLineSource.LineFile>();
+        // 줄 목록을 읽을 때의 대사 CSV 번호 추가. 대사 CSV가 바뀌면 줄 목록을 저절로 다시 읽는 데 쓴다.
+        private int _filesVersion = -1;
         private readonly HashSet<string> _openFolds = new HashSet<string>();
         private string _search = "";
         private Vector2 _listScroll;
         private bool _follow = true;
+        // 대사 파일에 없는 줄의 연출 목록을 펼쳤는지, 대사 파일의 줄 글 모음과 그 모음을 만든 목록, 줄마다 찾아 둔 비슷한 줄 추가
+        private bool _lostOpen = true;
+        private readonly HashSet<string> _knownLines = new HashSet<string>();
+        private List<FxLineSource.LineFile> _knownFor;
+        private readonly Dictionary<string, string> _similarLines = new Dictionary<string, string>();
+        // 같은 정도로 비슷한 줄이 여럿이라 하나로 정하지 못한 줄과 그 후보들을 이은 글 추가
+        private readonly Dictionary<string, string> _similarTies = new Dictionary<string, string>();
 
         [Header("고른 줄")]
         private string _selectedLine;
@@ -39,6 +53,9 @@ namespace EyeMaze
         private FxDraft _draft;
         private SerializedObject _draftObject;
         private bool _dirty;
+        // 고른 줄의 연출 표 저장값을 마지막으로 읽거나 저장했을 때의 비교용 글 추가. 실행 취소가 저장값을 바꿨는지 보는 데 쓴다.
+        private string _storedSnapshot = "";
+        private readonly HashSet<int> _lostCueGroups = new HashSet<int>();
         private bool _dialogShown;
         private Vector2 _boxScroll;
 
@@ -62,6 +79,8 @@ namespace EyeMaze
         private int _missingEffects;
         private double _restartAt = -1.0;
         private double _previewStartedAt;
+        // 미리보기를 시작할 때 게임 화면에 떠 있던 줄
+        private string _previewGameLine = "";
         private int _dragBar = -1;
         private float _dragOffset;
         private float _dragSpan;
@@ -89,19 +108,27 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            _draft = CreateInstance<FxDraft>();
-            // 고칠 수 없음 표시(NotEditable)가 들어간 HideAndDontSave를 쓰면 값 칸이 모두 잠겨 저장만 막는다.
-            _draft.hideFlags = HideFlags.DontSave;
+            // 스크립트를 다시 읽기 전에 남겨 둔 편집 사본이 있으면 이어 써서 적용하지 않은 수정을 잃지 않게 함
+            bool kept = TakeKeptDraft();
+            if (!kept)
+            {
+                _draft = CreateInstance<FxDraft>();
+                // 고칠 수 없음 표시(NotEditable)가 들어간 HideAndDontSave를 쓰면 값 칸이 모두 잠겨 저장만 막는다.
+                _draft.hideFlags = HideFlags.DontSave;
+            }
             _draftObject = new SerializedObject(_draft);
             _picker.UndoTarget = _draft;
             _picker.UsePreview(() => _previewing || GameFx.PreviewHolding, StopPreview);
             RefreshAssets();
             _files = FxLineSource.Load();
+            _filesVersion = FxLineSource.Version;
             GameFx.LineShown += OnLineShown;
             EditorApplication.update += Tick;
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
-            Undo.undoRedoPerformed += OnUndoRedo;
-            if (!string.IsNullOrEmpty(_selectedLine)) LoadDraft();
+            Undo.undoRedoEvent += OnUndoRedo;
+            AssemblyReloadEvents.beforeAssemblyReload += KeepDraftForReload;
+            if (!kept && !string.IsNullOrEmpty(_selectedLine)) LoadDraft();
+            else if (kept) _storedSnapshot = StoredSnapshot();
         }
 
         void OnDisable()
@@ -109,10 +136,51 @@ namespace EyeMaze
             GameFx.LineShown -= OnLineShown;
             EditorApplication.update -= Tick;
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
-            Undo.undoRedoPerformed -= OnUndoRedo;
+            Undo.undoRedoEvent -= OnUndoRedo;
+            AssemblyReloadEvents.beforeAssemblyReload -= KeepDraftForReload;
             StopPreview();
             _picker.Clear();
-            if (_draft != null) DestroyImmediate(_draft);
+            // 스크립트를 다시 읽으려고 남겨 둔 편집 사본은 지우지 않고 다시 켜질 때 이어 씀
+            if (_draft != null && SessionState.GetInt(KEPT_DRAFT, 0) != _draft.GetInstanceID()) DestroyImmediate(_draft);
+        }
+
+        /// <summary>
+        /// 스크립트를 다시 읽기 직전에 적용하지 않은 변경이 있으면 편집 사본과 고른 줄의 자리를 SessionState에 남긴다.
+        /// 편집 사본, 고른 줄, 대사 파일, 장면, 선택지를 사용하며, SessionState 값을 바꾼다.
+        /// </summary>
+        private void KeepDraftForReload()
+        {
+            if (_draft == null || !HasChanges()) return;
+            SessionState.SetInt(KEPT_DRAFT, _draft.GetInstanceID());
+            SessionState.SetString(KEPT_PLACE + "Line", _selectedLine ?? "");
+            SessionState.SetString(KEPT_PLACE + "File", _selectedFile ?? "");
+            SessionState.SetString(KEPT_PLACE + "Node", _selectedNode ?? "");
+            SessionState.SetString(KEPT_PLACE + "Choice", _selectedChoice ?? "");
+        }
+
+        /// <summary>
+        /// 스크립트를 다시 읽기 전에 남겨 둔 편집 사본이 있으면 되찾아 고른 줄의 자리와 함께 이어 쓴다. 남긴 값은 지운다.
+        /// SessionState 값을 사용하며, 되찾으면 _draft, 고른 줄, 대사 파일, 장면, 선택지, _dirty를 바꾸고 true를 반환한다.
+        /// </summary>
+        private bool TakeKeptDraft()
+        {
+            int id = SessionState.GetInt(KEPT_DRAFT, 0);
+            if (id == 0) return false;
+            SessionState.EraseInt(KEPT_DRAFT);
+            string line = SessionState.GetString(KEPT_PLACE + "Line", "");
+            string file = SessionState.GetString(KEPT_PLACE + "File", "");
+            string node = SessionState.GetString(KEPT_PLACE + "Node", "");
+            string choice = SessionState.GetString(KEPT_PLACE + "Choice", "");
+            foreach (string key in new[] { "Line", "File", "Node", "Choice" }) SessionState.EraseString(KEPT_PLACE + key);
+            FxDraft kept = EditorUtility.InstanceIDToObject(id) as FxDraft;
+            if (kept == null) return false;
+            _draft = kept;
+            _selectedLine = line;
+            _selectedFile = file.Length > 0 ? file : null;
+            _selectedNode = node.Length > 0 ? node : null;
+            _selectedChoice = choice.Length > 0 ? choice : null;
+            _dirty = true;
+            return true;
         }
 
         void OnFocus()
@@ -179,6 +247,13 @@ namespace EyeMaze
                 Repaint();
                 return;
             }
+            // 게임에서 다음 줄로 넘어가거나 대화가 끝나면, 앞 줄 미리보기가 새 줄의 효과와 소리를 가리지 않게 멈춘다.
+            if (GameFx.CurrentLine != _previewGameLine)
+            {
+                StopPreview();
+                Repaint();
+                return;
+            }
             if (GameFx.PreviewRunning) return;
             if (!_loop)
             {
@@ -193,24 +268,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Play를 나가면 미리보기를 끝낸다.
+        /// Play를 나가면 미리보기를 끝낸다. Play를 켤 때 적용하지 않은 변경은 스크립트를 다시 읽는 동안 남겨 두었다가 이어 쓰므로 묻지 않는다.
         /// state를 사용하며, 미리보기 상태를 바꾼다.
         /// </summary>
         private void OnPlayModeChanged(PlayModeStateChange state)
         {
             if (state == PlayModeStateChange.ExitingPlayMode) _previewing = false;
-            // Unity의 Play 버튼으로 켜도 스크립트를 다시 불러 편집 사본이 새로 만들어지므로, 적용하지 않은 변경이 있으면 적용할지 묻는다.
-            if (state == PlayModeStateChange.ExitingEditMode && HasChanges())
-            {
-                int answer = EditorUtility.DisplayDialogComplex("연출 편집기", "Play를 켜면 적용하지 않은 변경이 사라진다.", "적용하고 Play", "Play 취소", "버리고 Play");
-                // 취소하거나 적용을 끝내지 못하면 Play에 들어가지 않고 편집을 그대로 둔다.
-                if (answer == 1 || (answer == 0 && !ApplyToTable()))
-                {
-                    EditorApplication.isPlaying = false;
-                    FxSceneJump.Forget();
-                }
-                else if (answer == 2) LoadDraft();
-            }
             Repaint();
         }
 
@@ -295,16 +358,13 @@ namespace EyeMaze
             }
             EditorGUILayout.BeginHorizontal();
             _search = EditorGUILayout.TextField(_search, EditorStyles.toolbarSearchField);
-            if (GUILayout.Button("새로 읽기", GUILayout.Width(70f)))
-            {
-                _files = FxLineSource.Load();
-                FxSceneJump.ForgetScenes();
-                RefreshSelectedSource();
-                RefreshAssets();
-            }
+            // 대사 CSV가 바뀌었으면 누르지 않아도 다시 읽어, 옛 줄 글에 연출을 적용하는 일을 막음
+            if (GUILayout.Button("새로 읽기", GUILayout.Width(70f)) || _filesVersion != FxLineSource.Version) ReloadLines();
             EditorGUILayout.EndHorizontal();
             string query = (_search ?? "").Trim();
             _listScroll = EditorGUILayout.BeginScrollView(_listScroll);
+            // 대사 글이 바뀌어 게임에서 재생되지 않게 된 연출을 목록 맨 위에 보여 옮기거나 지우게 함
+            DrawLostCues();
             foreach (FxLineSource.LineFile file in _files)
             {
                 string fileKey = "f:" + file.Name;
@@ -339,6 +399,208 @@ namespace EyeMaze
                 EditorGUI.indentLevel--;
             }
             EditorGUILayout.EndScrollView();
+        }
+
+        /// <summary>
+        /// 대사 CSV와 연출 애셋을 다시 읽고 고른 줄의 자리를 새 내용에 맞춘다.
+        /// 대사 폴더와 FxLineSource.Version을 사용하며, _files, _filesVersion, 고른 줄의 자리, 연출 표와 묶음을 바꾼다.
+        /// </summary>
+        private void ReloadLines()
+        {
+            _files = FxLineSource.Load();
+            _filesVersion = FxLineSource.Version;
+            FxSceneJump.ForgetScenes();
+            RefreshSelectedSource();
+            RefreshAssets();
+        }
+
+        /// <summary>
+        /// 연출 표에 효과가 있지만 대사 파일에서 찾지 못한 줄을 접는 칸으로 보인다. 대사 글이 바뀐 줄의 연출은 게임에서 재생되지 않으므로 줄마다 옮기기, 고르기, 복사, 지우기를 둔다.
+        /// _files와 연출 표를 사용하며, 누른 단추에 따라 연출 표, 복사 그릇, 고른 줄을 바꾼다.
+        /// </summary>
+        private void DrawLostCues()
+        {
+            if (_table == null) return;
+            RefreshKnownLines();
+            List<FxCue> lost = new List<FxCue>();
+            foreach (FxCue cue in _table.Cues)
+            {
+                if (cue != null && cue.Effects.Count > 0 && !_knownLines.Contains(cue.Line)) lost.Add(cue);
+            }
+            if (lost.Count == 0) return;
+            Color oldColor = GUI.color;
+            GUI.color = new Color(1f, 0.8f, 0.35f);
+            _lostOpen = EditorGUILayout.Foldout(_lostOpen, new GUIContent("대사 파일에 없는 줄의 연출 (" + lost.Count + ")", "대사 글이 바뀌었거나 대사 파일 밖에서 나오는 줄이다. 대사 글이 바뀐 줄의 연출은 게임에서 재생되지 않으니 바뀐 줄로 옮긴다."), true);
+            GUI.color = oldColor;
+            if (!_lostOpen) return;
+            foreach (FxCue cue in lost) DrawLostCue(cue);
+            EditorGUILayout.Space(6f);
+        }
+
+        /// <summary>
+        /// 대사 파일에 없는 줄 하나를 그린다. 대사 파일에서 가장 비슷한 줄을 함께 보이고, 그 줄이 비어 있으면 통째로 옮길 수 있게 한다.
+        /// cue를 사용하며, 누른 단추에 따라 연출 표, 복사 그릇, 고른 줄을 바꾼다.
+        /// </summary>
+        private void DrawLostCue(FxCue cue)
+        {
+            string similar = SimilarLine(cue.Line);
+            _similarTies.TryGetValue(cue.Line, out string ties);
+            EditorGUILayout.LabelField(new GUIContent("효과 " + cue.Effects.Count + "개 · " + cue.Line, cue.Line), EditorStyles.wordWrappedMiniLabel);
+            if (similar != null) EditorGUILayout.LabelField(new GUIContent("→ 비슷한 줄: " + similar, similar), EditorStyles.wordWrappedMiniLabel);
+            else if (ties != null) EditorGUILayout.LabelField(new GUIContent("→ 같은 정도로 비슷한 줄이 여럿: " + ties, ties), EditorStyles.wordWrappedMiniLabel);
+            // 고친 채 적용하지 않은 줄이 옮기는 양쪽 중 하나면 사본을 다시 읽어 그 변경이 사라지므로 막는다.
+            bool editing = (_selectedLine == cue.Line || (similar != null && _selectedLine == similar)) && HasChanges();
+            string moveTip = ties != null ? "같은 정도로 비슷한 줄이 여럿이라 하나로 정할 수 없다. 복사해서 맞는 줄을 고른 뒤 효과 추가에서 붙여 넣는다"
+                : similar == null ? "비슷한 줄을 찾지 못했다. 복사해서 바뀐 줄을 고른 뒤 효과 추가에서 붙여 넣는다"
+                : _table.CountFor(similar) > 0 ? "그 줄에 이미 효과가 있다. 복사해서 그 줄을 고른 뒤 효과 추가에서 붙여 넣는다"
+                : editing ? "적용하지 않은 변경이 있는 줄이다. 먼저 적용하거나 버린다"
+                : "이 줄의 효과를 모두 비슷한 줄로 옮기고 이 줄에서 지운다";
+            EditorGUILayout.BeginHorizontal();
+            using (new EditorGUI.DisabledScope(similar == null || editing || _table.CountFor(similar) > 0))
+            {
+                if (GUILayout.Button(new GUIContent("비슷한 줄로 옮기기", moveTip), EditorStyles.miniButton)) MoveLostCue(cue.Line, similar);
+            }
+            if (GUILayout.Button(new GUIContent("고르기", "이 줄을 골라 효과를 보고 미리보기한다"), EditorStyles.miniButton, GUILayout.Width(44f)))
+            {
+                Select(cue.Line, true);
+                ExitIfDialogShown();
+            }
+            if (GUILayout.Button(new GUIContent("복사", "이 줄의 상자를 모두 복사한다. 다른 줄을 골라 효과 추가에서 붙여 넣는다"), EditorStyles.miniButton, GUILayout.Width(40f)))
+            {
+                CopyToClipboard(cue.Effects);
+                ShowNotification(new GUIContent("복사했다"));
+            }
+            using (new EditorGUI.DisabledScope(_selectedLine == cue.Line && HasChanges()))
+            {
+                if (GUILayout.Button(new GUIContent("지우기", "이 줄의 연출을 연출 표에서 지운다. Ctrl+Z로 되돌린다"), EditorStyles.miniButton, GUILayout.Width(44f))) DeleteLostCue(cue.Line);
+            }
+            EditorGUILayout.EndHorizontal();
+        }
+
+        /// <summary>
+        /// 줄의 연출을 다른 줄로 통째로 옮기고 원래 줄의 연출은 지운다. 효과 목록을 그대로 옮기므로 효과음이 맞출 효과의 이름표도 그대로 맞는다.
+        /// from(원래 줄 글)과 to(효과가 없는 옮겨 갈 줄 글)를 사용하며, 연출 표를 바꾸고 고른 줄이 그 둘 중 하나면 편집 사본을 다시 읽는다.
+        /// </summary>
+        private void MoveLostCue(string from, string to)
+        {
+            FxCue cue = _table.Find(from);
+            if (cue == null) return;
+            // 코드에서 사라진 효과는 빈 값으로 읽혀 옮기지 못하고 원래 줄과 함께 지워지므로 먼저 묻는다.
+            int missing = 0;
+            foreach (FxEffect effect in cue.Effects) if (effect == null) missing++;
+            if (missing > 0)
+            {
+                _dialogShown = true;
+                if (!EditorUtility.DisplayDialog("연출 옮기기", "이 줄에 남은, 코드에서 사라진 효과 " + missing + "개는 옮겨지지 않고 지워진다. 옮길까?", "옮기기", "취소"))
+                {
+                    ExitIfDialogShown();
+                    return;
+                }
+            }
+            Undo.RecordObject(_table, "연출 옮기기");
+            // 이 묶음을 되돌리면 사본도 다시 읽도록 실행 취소 묶음 번호를 남긴다.
+            _lostCueGroups.Add(Undo.GetCurrentGroup());
+            _table.SetEffects(to, cue.Effects);
+            _table.SetEffects(from, new List<FxEffect>());
+            EditorUtility.SetDirty(_table);
+            AssetDatabase.SaveAssetIfDirty(_table);
+            if (_selectedLine == from || _selectedLine == to) LoadDraft();
+            ShowNotification(new GUIContent("옮겼다"));
+            _dialogShown = false;
+            GUIUtility.ExitGUI();
+        }
+
+        /// <summary>
+        /// 묻고 나서 줄의 연출을 연출 표에서 지운다.
+        /// line(지울 줄 글)을 사용하며, 연출 표를 바꾸고 고른 줄이면 편집 사본을 다시 읽는다.
+        /// </summary>
+        private void DeleteLostCue(string line)
+        {
+            FxCue cue = _table.Find(line);
+            if (cue == null) return;
+            _dialogShown = true;
+            if (EditorUtility.DisplayDialog("연출 지우기", "대사 파일에 없는 줄의 효과 " + cue.Effects.Count + "개를 연출 표에서 지운다. Ctrl+Z로 되돌릴 수 있다.", "지우기", "취소"))
+            {
+                Undo.RecordObject(_table, "연출 지우기");
+                // 이 묶음을 되돌리면 사본도 다시 읽도록 실행 취소 묶음 번호를 남긴다.
+                _lostCueGroups.Add(Undo.GetCurrentGroup());
+                _table.SetEffects(line, new List<FxEffect>());
+                EditorUtility.SetDirty(_table);
+                AssetDatabase.SaveAssetIfDirty(_table);
+                if (_selectedLine == line) LoadDraft();
+            }
+            ExitIfDialogShown();
+        }
+
+        /// <summary>
+        /// 대사 파일 목록이 새로 읽혔으면 줄 글 모음을 다시 만들고 찾아 둔 비슷한 줄을 지운다.
+        /// _files를 사용하며, _knownLines, _knownFor, _similarLines를 바꾼다.
+        /// </summary>
+        private void RefreshKnownLines()
+        {
+            if (_knownFor == _files) return;
+            _knownFor = _files;
+            _knownLines.Clear();
+            _similarLines.Clear();
+            _similarTies.Clear();
+            foreach (FxLineSource.LineFile file in _files)
+            {
+                foreach (FxLineSource.LineGroup group in file.Groups)
+                {
+                    foreach (string line in group.Lines) _knownLines.Add(line.Trim());
+                }
+            }
+        }
+
+        /// <summary>
+        /// 대사 파일의 줄 중 주어진 글과 가장 비슷한 줄을 글자 편집 거리로 찾는다. 같은 정도로 비슷한 줄이 여럿이면 하나로 정하지 않는다. 찾은 결과는 대사 파일을 다시 읽을 때까지 남긴다.
+        /// line과 _knownLines를 사용하며, 일치 비율이 SIMILAR_RATIO 이상인 가장 비슷한 줄을 반환한다. 없거나 여럿이면 null이고, 여럿이면 후보를 _similarTies에 남긴다.
+        /// </summary>
+        private string SimilarLine(string line)
+        {
+            if (_similarLines.TryGetValue(line, out string cached)) return cached;
+            List<string> best = new List<string>();
+            float bestRatio = SIMILAR_RATIO;
+            foreach (string known in _knownLines)
+            {
+                int longer = Mathf.Max(line.Length, known.Length);
+                if (longer == 0) continue;
+                // 길이 차이만으로 지금 가장 비슷한 줄에 못 미치는 줄은 거리 계산을 건너뛴다.
+                if (1f - (float)Mathf.Abs(line.Length - known.Length) / longer < bestRatio - 0.0001f) continue;
+                float ratio = 1f - (float)EditDistance(line, known) / longer;
+                if (ratio < bestRatio - 0.0001f) continue;
+                if (best.Count > 0 && ratio > bestRatio + 0.0001f) best.Clear();
+                best.Add(known);
+                bestRatio = Mathf.Max(bestRatio, ratio);
+            }
+            string found = best.Count == 1 ? best[0] : null;
+            if (best.Count > 1) _similarTies[line] = string.Join("  /  ", best);
+            _similarLines[line] = found;
+            return found;
+        }
+
+        /// <summary>
+        /// 두 글의 글자 편집 거리(넣기, 빼기, 바꾸기 횟수)를 구한다.
+        /// a와 b를 사용하며, 거리를 반환한다.
+        /// </summary>
+        private static int EditDistance(string a, string b)
+        {
+            int[] previous = new int[b.Length + 1];
+            int[] current = new int[b.Length + 1];
+            for (int j = 0; j <= b.Length; j++) previous[j] = j;
+            for (int i = 1; i <= a.Length; i++)
+            {
+                current[0] = i;
+                for (int j = 1; j <= b.Length; j++)
+                {
+                    int cost = a[i - 1] == b[j - 1] ? 0 : 1;
+                    current[j] = Mathf.Min(Mathf.Min(previous[j] + 1, current[j - 1] + 1), previous[j - 1] + cost);
+                }
+                int[] swap = previous;
+                previous = current;
+                current = swap;
+            }
+            return previous[b.Length];
         }
 
         /// <summary>
@@ -385,6 +647,8 @@ namespace EyeMaze
             }
             EditorGUILayout.LabelField(_selectedLine, _selectedText);
             if (!string.IsNullOrEmpty(_selectedFile)) EditorGUILayout.LabelField(_selectedFile + " / " + _selectedNode, EditorStyles.miniLabel);
+            // 대사 파일에서 찾지 못한 줄은 적용해도 게임에서 재생되지 않을 수 있음을 알림
+            else EditorGUILayout.HelpBox("대사 파일에서 이 줄을 찾지 못했다. 대사 글이 바뀌었으면 여기에 적용해도 게임에서 재생되지 않으니 왼쪽 목록에서 바뀐 줄을 고른다. 대사 파일 밖에서 나오는 줄이면 그대로 써도 된다.", MessageType.Warning);
             string shared = SharedPlaces(_selectedLine);
             if (shared.Length > 0) EditorGUILayout.HelpBox("같은 글이 " + shared + "에도 있다. 연출은 글로 저장되므로 적용하면 그곳에도 같이 걸린다.", MessageType.Warning);
             DrawGoRow();
@@ -432,13 +696,9 @@ namespace EyeMaze
             using (new EditorGUI.DisabledScope(!found || !showable))
             if (GUILayout.Button(new GUIContent("그 장면으로", goTip), GUILayout.Width(90f)))
             {
-                // Play를 새로 켜면 스크립트를 다시 불러 편집 사본이 새로 만들어지므로, 적용하지 않은 변경이 있으면 먼저 묻는다.
-                if (!FxSceneJump.WillRestartPlay(scenePath) || ConfirmLeave())
-                {
-                    string message = FxSceneJump.Go(scenePath, _selectedFile, _selectedNode, _selectedLine, _selectedChoice);
-                    ShowNotification(new GUIContent(message));
-                }
-                ExitIfDialogShown();
+                // Play를 새로 켜도 적용하지 않은 변경은 스크립트를 다시 읽는 동안 남겨 두므로 묻지 않고 바로 간다.
+                string message = FxSceneJump.Go(scenePath, _selectedFile, _selectedNode, _selectedLine, _selectedChoice);
+                ShowNotification(new GUIContent(message));
             }
             using (new EditorGUI.DisabledScope(!Application.isPlaying))
             {
@@ -591,6 +851,13 @@ namespace EyeMaze
                 }
                 DrawTargetRow(effect);
                 if (effect.UsesElement) DrawElementRow(i, effect);
+                // FMOD 소리 고르기 창은 이 창의 값 바뀜 확인을 거치지 않고 소리를 넣으므로, 고른 소리가 바뀌었는지 따로 보고 사본에 반영한다.
+                // 접힌 상자도 같은 이름으로 덮어써 소리 길이가 바뀌었거나 약·중·강으로 바뀌는 시간이 바뀌면 시간 줄 길이를 맞춘다.
+                if (effect is FxSoundEffect soundBox && FxSoundBoxDrawer.EventChanged(soundBox))
+                {
+                    FxSoundBoxDrawer.FitLength(soundBox);
+                    DraftChangedFromCode();
+                }
                 if (element.isExpanded)
                 {
                     if (FxSoundBoxDrawer.ShowsGraph(effect)) DrawEnvelopeGraph(effect);
@@ -610,10 +877,11 @@ namespace EyeMaze
             float span = 1f;
             foreach (FxEffect effect in effects)
             {
-                if (effect != null) span = Mathf.Max(span, EndOf(effect) + 0.5f);
+                if (effect != null && BarSpan(effect, effects, out _, out float barEnd)) span = Mathf.Max(span, barEnd + 0.5f);
+                else if (effect != null) span = Mathf.Max(span, EndOf(effect) + 0.5f);
             }
-            // 끄는 동안 시간 줄 길이가 바뀌면 막대가 손을 따라오지 않으므로 누를 때의 길이를 쓴다.
-            if (_dragBar >= 0) span = Mathf.Max(span, _dragSpan);
+            // 끄는 동안 시간 줄 길이가 바뀌면 같은 자리에 놓아도 시각이 달라지므로, 놓을 때까지 누를 때의 길이로 고정함
+            if (_dragBar >= 0) span = _dragSpan;
             const float rowHeight = 9f;
             Rect rect = GUILayoutUtility.GetRect(10f, effects.Count * (rowHeight + 2f) + 16f, GUILayout.ExpandWidth(true));
             EditorGUI.DrawRect(rect, new Color(0f, 0f, 0f, 0.22f));
@@ -624,19 +892,26 @@ namespace EyeMaze
                 if (effect == null) continue;
                 float y = bars.y + i * (rowHeight + 2f);
                 GUI.Label(new Rect(rect.x + 2f, y - 3f, 16f, 14f), (i + 1).ToString(), EditorStyles.miniLabel);
-                bool open = effect.Persists || effect.UntilNextLine;
-                float x0 = bars.x + bars.width * effect.Start / span;
-                float x1 = open ? bars.xMax : bars.x + bars.width * EndOf(effect) / span;
+                // 효과에 맞춘 효과음은 맞춘 효과가 소리를 내는 때에 막대를 그리고, 시작 시각을 그 효과가 정하므로 끌지 않는다.
+                bool linked = BarSpan(effect, effects, out float barStart, out float barStop);
+                bool open = !linked && (effect.Persists || effect.UntilNextLine);
+                float x0 = bars.x + bars.width * barStart / span;
+                float x1 = open ? bars.xMax : Mathf.Min(bars.x + bars.width * barStop / span, bars.xMax);
                 Color color = FxScreenPicker.ColorOf(i);
                 if (!effect.Enabled) color.a = 0.3f;
                 EditorGUI.DrawRect(new Rect(x0, y, Mathf.Max(x1 - x0, 2f), rowHeight), color);
-                if (effect.EaseIn > 0f && !open && effect.Duration > 0f)
+                if (!linked && effect.EaseIn > 0f && !open && effect.Duration > 0f)
                 {
                     // 들어가는 구간은 옅게 덧칠해 효과가 다 걸리는 때를 보인다.
                     float xi = bars.x + bars.width * effect.ReachedAt / span;
                     EditorGUI.DrawRect(new Rect(x0, y, Mathf.Max(xi - x0, 1f), rowHeight), new Color(1f, 1f, 1f, 0.25f));
                 }
                 if (open) GUI.Label(new Rect(bars.xMax - 70f, y - 3f, 70f, 14f), effect.Persists ? "지속 →" : "다음 줄 →", EditorStyles.miniLabel);
+                if (linked)
+                {
+                    GUI.Label(new Rect(x0 + 2f, y - 3f, 120f, 14f), "효과에 맞춤", EditorStyles.miniLabel);
+                    continue;
+                }
                 Rect hit = new Rect(x0, y - 1f, Mathf.Max(x1 - x0, 8f), rowHeight + 2f);
                 EditorGUIUtility.AddCursorRect(hit, MouseCursor.ResizeHorizontal);
                 DragBar(i, effect, hit, bars, span);
@@ -694,7 +969,8 @@ namespace EyeMaze
                 case EventType.MouseDrag when _dragBar == index:
                     // 값이 바뀌는 틀마다 기록하고, 놓을 때 한 번의 실행 취소로 묶는다.
                     Undo.RecordObject(_draft, "연출 편집기: 시작 시각 옮기기");
-                    effect.Start = Mathf.Round((timeAtMouse - _dragOffset) / 0.05f) * 0.05f;
+                    // 고정한 시간 줄 안에서만 옮기고, 더 뒤로는 놓은 뒤 늘어난 시간 줄에서 다시 끈다.
+                    effect.Start = Mathf.Clamp(Mathf.Round((timeAtMouse - _dragOffset) / 0.05f) * 0.05f, 0f, span);
                     _draftObject.Update();
                     _dirty = true;
                     e.Use();
@@ -707,6 +983,25 @@ namespace EyeMaze
                     DraftChangedFromCode();
                     break;
             }
+        }
+
+        /// <summary>
+        /// 시간 줄에 그릴 막대의 시작과 끝을 구한다. 효과에 맞춘 효과음은 맞춘 효과가 소리를 내는 때를 쓴다.
+        /// effect와 effects(같은 줄의 효과들)를 사용하며, start와 end(초)를 내보내고 효과에 맞춘 효과음이면 true를 반환한다.
+        /// </summary>
+        private static bool BarSpan(FxEffect effect, IReadOnlyList<FxEffect> effects, out float start, out float end)
+        {
+            FxEffect matched = effect is FxSfx sfx ? sfx.FindMatched(effects) : null;
+            if (matched == null)
+            {
+                start = effect.Start;
+                end = EndOf(effect);
+                return false;
+            }
+            FxSfx linked = (FxSfx)effect;
+            start = linked.ShownStart(matched);
+            end = start + linked.ShownLength(matched);
+            return true;
         }
 
         /// <summary>
@@ -967,17 +1262,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 효과 상자 하나의 값 칸을 차례로 그린다. 지금 대상에서 쓰지 않는 칸은 숨기고, 다음 줄까지 머무는 효과의 길이 칸은 흐리게 한다.
+        /// 소리 상자는 "소리" 칸 아래에 듣기 단추를 두고, 미리보기 중 음량 칸만 바꾸면 처음부터 다시 틀지 않고 울리는 소리 음량을 바로 바꾼다.
         /// element(사본 목록의 효과 하나)와 effect를 사용하며, 값이 바뀌면 사본에 넣는다.
         /// </summary>
         private void DrawEffectFields(SerializedProperty element, FxEffect effect)
         {
             FxSoundEffect sound = effect as FxSoundEffect;
-            // FMOD 소리 고르기 창은 이 창의 값 바뀜 확인을 거치지 않고 소리를 넣으므로, 고른 소리가 바뀌었는지 따로 보고 사본에 반영한다.
-            if (sound != null && FxSoundBoxDrawer.EventChanged(sound))
-            {
-                FxSoundBoxDrawer.FitLength(sound);
-                DraftChangedFromCode();
-            }
+            // 음량 칸 말고 다른 칸이 바뀌었는지. 음량만 바뀐 소리 상자는 미리보기를 다시 틀지 않는다.
+            bool otherChanged = false;
             EditorGUI.BeginChangeCheck();
             SerializedProperty field = element.Copy();
             SerializedProperty end = element.GetEndProperty();
@@ -988,25 +1280,44 @@ namespace EyeMaze
                 if (IsHiddenField(effect, field.name)) continue;
                 using (new EditorGUI.DisabledScope(IsUnusedField(effect, field.name)))
                 {
-                    if (sound != null && field.name == "_event") EditorGUILayout.PropertyField(field, new GUIContent("소리"), true);
+                    EditorGUI.BeginChangeCheck();
+                    if (sound != null && field.name == "_event")
+                    {
+                        EditorGUILayout.PropertyField(field, new GUIContent("소리"), true);
+                        FxSoundBoxDrawer.DrawAudition(sound);
+                    }
                     else EditorGUILayout.PropertyField(field, true);
+                    if (EditorGUI.EndChangeCheck() && (sound == null || field.name != "_volume")) otherChanged = true;
                 }
             }
             if (sound != null)
             {
+                EditorGUI.BeginChangeCheck();
                 string branch = FxSoundHistory.BranchNotice(_files, _table, _selectedFile, _selectedNode, _selectedLine, _draft.Effects);
-                FxSoundBoxDrawer.DrawExtras(element, sound, _draft.Effects, branch);
+                string before = sound is FxSfx ? null : FxSoundHistory.BeforeLineNote(_files, _table, _selectedFile, _selectedNode, _selectedLine);
+                FxSoundBoxDrawer.DrawExtras(element, sound, _draft.Effects, branch, before);
+                if (EditorGUI.EndChangeCheck()) otherChanged = true;
             }
             if (EditorGUI.EndChangeCheck())
             {
-                // 소리 상자는 고른 소리와 바뀌는 시간에 맞춰 시간 줄 길이를 다시 정한다.
-                if (sound != null)
+                if (sound != null && !otherChanged && _previewing)
                 {
                     _draftObject.ApplyModifiedProperties();
-                    FxSoundBoxDrawer.FitLength(sound);
                     _draftObject.Update();
+                    _dirty = true;
+                    FxSoundBoxDrawer.ApplyLiveVolume(sound);
                 }
-                ApplyDraftChange();
+                else
+                {
+                    // 소리 상자는 고른 소리와 바뀌는 시간에 맞춰 시간 줄 길이를 다시 정한다.
+                    if (sound != null)
+                    {
+                        _draftObject.ApplyModifiedProperties();
+                        FxSoundBoxDrawer.FitLength(sound);
+                        _draftObject.Update();
+                    }
+                    ApplyDraftChange();
+                }
             }
             if (effect is FxDutchAngle dutch && dutch.FillZoom > 1.0001f)
             {
@@ -1320,6 +1631,47 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 고른 줄의 연출 표 저장값을 비교할 글로 만든다. 코드에서 사라진 효과는 값을 읽을 수 없어 그 수만 붙인다.
+        /// _selectedLine과 연출 표를 사용하며, 비교용 글을 반환한다. 저장값이 없으면 빈 글이다.
+        /// </summary>
+        private string StoredSnapshot()
+        {
+            FxCue cue = StoredCue();
+            if (cue == null) return "";
+            return Snapshot(cue.Effects) + MissingMark(CountMissing(cue));
+        }
+
+        /// <summary>
+        /// 고른 줄의 연출 표 항목을 찾는다.
+        /// _selectedLine과 연출 표를 사용하며, 항목을 반환한다. 표나 항목이 없으면 null이다.
+        /// </summary>
+        private FxCue StoredCue()
+        {
+            return _table != null && !string.IsNullOrEmpty(_selectedLine) ? _table.Find(_selectedLine) : null;
+        }
+
+        /// <summary>
+        /// 연출 표 항목에서 코드에서 사라져 빈 값으로 읽힌 효과 수를 센다.
+        /// cue를 사용하며, 그 수를 반환한다. cue가 null이면 0이다.
+        /// </summary>
+        private static int CountMissing(FxCue cue)
+        {
+            int missing = 0;
+            if (cue == null) return missing;
+            foreach (FxEffect effect in cue.Effects) if (effect == null) missing++;
+            return missing;
+        }
+
+        /// <summary>
+        /// 코드에서 사라진 효과 수를 비교용 글 끝에 붙일 표시로 만든다.
+        /// missing을 사용하며, 0이면 빈 글을 반환한다.
+        /// </summary>
+        private static string MissingMark(int missing)
+        {
+            return missing > 0 ? "#missing:" + missing : "";
+        }
+
+        /// <summary>
         /// 효과 목록을 비교할 글로 만든다. 효과마다 종류 이름과 저장 값을 잇는다.
         /// effects를 사용하며, 비교용 글을 반환한다. 목록이 없으면 빈 글을 반환한다.
         /// </summary>
@@ -1368,6 +1720,7 @@ namespace EyeMaze
             // 다른 줄의 편집이 실행 취소로 이 줄에 섞이지 않게 앞 기록을 지운다.
             Undo.ClearUndo(_draft);
             _dirty = false;
+            _storedSnapshot = StoredSnapshot();
             if (_previewing) StartPreview();
         }
 
@@ -1390,7 +1743,10 @@ namespace EyeMaze
             EditorUtility.SetDirty(_table);
             AssetDatabase.SaveAssetIfDirty(_table);
             _dirty = false;
+            _storedSnapshot = StoredSnapshot();
             _missingEffects = 0;
+            // Play 중 지금 화면의 줄을 적용하면, 그 줄에 걸려 있던 예전 효과와 예약 대신 고친 효과를 처음부터 다시 건다.
+            if (Application.isPlaying && FxPlayer.HasInstance && GameFx.CurrentLine == _selectedLine) FxPlayer.Instance.PlayLine(_selectedLine);
             ShowNotification(new GUIContent("적용했다"));
             return true;
         }
@@ -1430,12 +1786,28 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 실행 취소나 다시 실행으로 편집 사본이 바뀌면 칸과 미리보기를 맞춘다.
-        /// 입력값은 없으며, 사본을 다시 읽고 변경 표시와 미리보기를 갱신한다.
+        /// 실행 취소나 다시 실행으로 편집 사본이나 연출 표가 바뀌면 칸과 미리보기를 맞춘다.
+        /// info(되돌린 실행 취소 묶음)를 사용하며, 대사 파일에 없는 줄의 옮기기·지우기를 되돌렸으면 사본을 다시 읽고, 사라진 효과 수와 변경 표시, 미리보기를 갱신한다.
         /// </summary>
-        private void OnUndoRedo()
+        private void OnUndoRedo(in UndoRedoInfo info)
         {
             if (_draft == null || _draftObject == null) return;
+            string stored = StoredSnapshot();
+            if (stored != _storedSnapshot)
+            {
+                // 사본에는 사라진 효과가 없으므로 읽을 때 센 수를 붙여 저장값과 같은 모양으로 비교한다.
+                bool edited = Snapshot(_draft.Effects) + MissingMark(_missingEffects) != _storedSnapshot;
+                _storedSnapshot = stored;
+                // 사라진 효과 수는 표의 저장값에서 세므로, 적용을 되돌려도 경고와 적용 전 확인이 돌아오게 다시 센다.
+                _missingEffects = CountMissing(StoredCue());
+                // 옮기기·지우기는 사본도 다시 읽었으므로 그 묶음을 되돌릴 때만 사본을 다시 읽는다. 적용을 되돌리면 고친 사본이 남아 다시 적용할 수 있다.
+                if (!edited && _lostCueGroups.Contains(info.undoGroup))
+                {
+                    LoadDraft();
+                    Repaint();
+                    return;
+                }
+            }
             _draftObject.Update();
             _picker.ResetSelection();
             _dirty = true;
@@ -1463,6 +1835,7 @@ namespace EyeMaze
             _previewing = true;
             _previewScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().handle;
             _previewStartedAt = EditorApplication.timeSinceStartup - startAt;
+            _previewGameLine = GameFx.CurrentLine;
             GameFx.Preview(_draft.Effects, startAt, _selectedLine);
         }
 

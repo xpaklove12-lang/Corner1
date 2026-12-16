@@ -58,6 +58,8 @@ namespace EyeMaze
         private static double _heldSince = -1.0;
         // 앞 대화로 돌아가려고 씬을 다시 부른 경우, 다시 부르기 전 씬과 이미 다시 불렀는지
         private static int _reloadFrom;
+        // Play를 켤 때의 대사 CSV 변경 번호. 달라지면 진행 중인 대화가 예전 글을 쓰고 있다
+        private static int _playVersion;
         private static bool _reloadWaiting;
         private static bool _reloaded;
 
@@ -107,6 +109,8 @@ namespace EyeMaze
         }
         /// <summary>장면으로 가는 중에 창에 보일 진행 글. 할 일이 없으면 빈 글이다</summary>
         public static string Status { get; private set; } = "";
+        /// <summary>지금 알리는 도착이 장면을 옮기지 않은 제자리 도착인지. 화면과 소리가 이미 그 줄의 상태라 앞 줄 상태를 다시 깔지 않는다</summary>
+        public static bool ArrivedInPlace { get; private set; }
 
         /// <summary>
         /// Play 상태 변화와 화면에 뜬 줄을 받도록 등록한다.
@@ -130,11 +134,22 @@ namespace EyeMaze
             // 같은 장면 id가 다른 대사 파일에도 있으므로, 고른 줄의 대사 파일을 함께 기억해 그 파일의 장면으로만 옮긴다.
             _jumpFile = fileName ?? "";
             if (!Application.isPlaying) return StartPlay(scenePath, nodeId, line, choice);
+            // 진행 중인 대화는 시작할 때 읽은 대사를 쓰므로, Play 중 대사 파일이 바뀌었으면 Play를 다시 켜서 새 글로 간다.
+            if (FxLineSource.Version != _playVersion)
+            {
+                SessionState.SetString(RESTART_SCENE, scenePath);
+                Remember(nodeId, line, choice);
+                EditorApplication.ExitPlaymode();
+                return "대사 파일이 바뀌어 Play를 다시 켜서 간다";
+            }
             // 같은 글이 다른 장면에도 있으므로 글과 장면이 함께 맞을 때만 지금 줄로 본다.
             if (IsCurrentLine(line) && !IsOtherScene(scenePath) && IsCurrentNode(nodeId) && IsCurrentChoice(choice))
             {
                 End("");
+                // 제자리 도착은 화면과 소리가 이미 그 줄의 상태라, 도착을 받는 쪽이 앞 줄 상태를 다시 깔지 않게 알린다.
+                ArrivedInPlace = true;
                 Arrive();
+                ArrivedInPlace = false;
                 return "지금 화면의 줄이라 바로 멈췄다";
             }
             if (IsOtherScene(scenePath))
@@ -147,16 +162,6 @@ namespace EyeMaze
             }
             Begin(nodeId, line, choice);
             return "그 장면으로 가는 중이다. 그 줄이 뜨면 멈춘다";
-        }
-
-        /// <summary>
-        /// "그 장면으로"가 Play를 새로 켜게 되는지 본다. 새로 켜면 편집기가 스크립트를 다시 불러 적용하지 않은 편집이 사라지므로 편집기 창이 먼저 묻는 데 쓴다.
-        /// scenePath와 지금 Play 상태를 사용하며, 새로 켜면 true를 반환한다.
-        /// </summary>
-        public static bool WillRestartPlay(string scenePath)
-        {
-            if (!Application.isPlaying) return true;
-            return IsOtherScene(scenePath);
         }
 
         /// <summary>
@@ -922,6 +927,7 @@ namespace EyeMaze
         {
             if (state == PlayModeStateChange.EnteredPlayMode)
             {
+                _playVersion = FxLineSource.Version;
                 string line = SessionState.GetString(PENDING_LINE, "");
                 string node = SessionState.GetString(PENDING_NODE, "");
                 string choice = SessionState.GetString(PENDING_CHOICE, "");
@@ -1083,7 +1089,53 @@ namespace EyeMaze
         {
             _pauseLine = null;
             Pause();
+            if (!ArrivedInPlace) RestoreScreen(GameFx.CurrentLine);
             JumpArrived?.Invoke(GameFx.CurrentLine);
+        }
+
+        /// <summary>
+        /// 닿은 줄 앞의 줄들이 건 지속 화면 효과를 다시 건다. 앞 줄을 건너뛰고 왔어도 직접 진행한 것과 같은 화면이 되게 한다.
+        /// 앞 줄의 지속 효과는 남기고, Reset은 그보다 먼저 걸린 맞는 효과를 지운다. 소리 상자는 소리 되살리기가 맡는다.
+        /// line(닿은 줄), 지금 대화의 대사 파일과 장면, 연출 표를 사용하며, 연출 재생기의 지속 화면 효과를 바꾼다.
+        /// </summary>
+        private static void RestoreScreen(string line)
+        {
+            if (string.IsNullOrWhiteSpace(line) || !FxPlayer.HasInstance || !CurrentPlace(out string fileName, out string nodeId)) return;
+            FxCueTable table = Resources.Load<FxCueTable>(FxCueTable.RESOURCE_PATH);
+            if (table == null) return;
+            string key = line.Trim();
+            List<string> before = FxLineSource.LinesBefore(FxLineSource.Load(), fileName, nodeId, key);
+            if (before == null) return;
+            FxPlayer.Instance.RestoreLingering(key, LingeringAfter(table, before));
+        }
+
+        /// <summary>
+        /// 앞 줄들을 차례로 지나왔을 때 남아 있을 지속 화면 효과를 모은다. 지속 효과는 남기고, Reset은 그보다 먼저 걸린 맞는 효과를 지운다.
+        /// table과 before(앞 줄 글, 적힌 순서)를 사용하며, 남은 효과와 그 효과를 건 줄의 목록을 건 순서대로 반환한다.
+        /// </summary>
+        private static List<KeyValuePair<FxEffect, string>> LingeringAfter(FxCueTable table, List<string> before)
+        {
+            List<KeyValuePair<FxEffect, string>> lingering = new List<KeyValuePair<FxEffect, string>>();
+            List<KeyValuePair<FxEffect, string>> added = new List<KeyValuePair<FxEffect, string>>();
+            foreach (string earlier in before)
+            {
+                FxCue cue = table.Find(earlier);
+                if (cue == null) continue;
+                added.Clear();
+                foreach (FxEffect effect in cue.Effects)
+                {
+                    if (effect != null && effect.Enabled && effect.Persists && !(effect is FxSoundEffect)) added.Add(new KeyValuePair<FxEffect, string>(effect, earlier));
+                }
+                foreach (FxEffect effect in cue.Effects)
+                {
+                    if (!(effect is FxReset reset) || !reset.Enabled) continue;
+                    lingering.RemoveAll(item => reset.Matches(item.Key));
+                    // 같은 줄에서는 Reset보다 늦게 시작하는 효과를 풀지 않는다.
+                    added.RemoveAll(item => reset.Matches(item.Key) && item.Key.Start <= reset.Start);
+                }
+                lingering.AddRange(added);
+            }
+            return lingering;
         }
     }
 }
