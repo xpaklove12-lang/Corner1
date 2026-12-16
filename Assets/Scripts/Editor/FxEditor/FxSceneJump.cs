@@ -817,21 +817,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 씬을 열고 Play를 시작한다. 시작하면 기다리던 장면과 줄을 이어받는다. 열린 씬에 저장하지 않은 변경이 있을 때만 저장을 묻는다.
+        /// 고른 씬을 열고 Play를 시작한다. 시작하면 기다리던 장면과 줄을 이어받는다. 다른 씬을 열어야 하고 열린 씬에 저장하지 않은 변경이 있을 때만 저장을 묻는다.
         /// scenePath, nodeId, line, choice를 사용하며, 열린 씬과 Play 상태를 바꾸고 알릴 글을 반환한다.
         /// </summary>
         private static string StartPlay(string scenePath, string nodeId, string line, string choice)
         {
-            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            // 같은 씬으로 켤 때는 Play 단추처럼 저장하지 않은 변경을 그대로 들고 들어가므로, 다른 씬을 열 때만 저장을 묻는다.
+            bool otherScene = !string.IsNullOrEmpty(scenePath) && EditorSceneManager.GetActiveScene().path != scenePath;
+            if (otherScene && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
             {
                 // 씬 저장을 취소하면 기다리던 장면 옮기기도 지워, 다음에 Play를 직접 켤 때 이어받지 않게 한다.
                 Forget();
                 return "씬 저장을 취소했다";
             }
-            if (!string.IsNullOrEmpty(scenePath) && EditorSceneManager.GetActiveScene().path != scenePath)
-            {
-                EditorSceneManager.OpenScene(scenePath);
-            }
+            if (otherScene) EditorSceneManager.OpenScene(scenePath);
             Remember(nodeId, line, choice);
             EditorApplication.EnterPlaymode();
             return "Play를 시작한다. 앞부분을 넘기고 그 줄로 간다";

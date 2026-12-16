@@ -1787,7 +1787,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 실행 취소나 다시 실행으로 편집 사본이나 연출 표가 바뀌면 칸과 미리보기를 맞춘다.
-        /// info(되돌린 실행 취소 묶음)를 사용하며, 대사 파일에 없는 줄의 옮기기·지우기를 되돌렸으면 사본을 다시 읽고, 사라진 효과 수와 변경 표시, 미리보기를 갱신한다.
+        /// info(되돌린 실행 취소 묶음)를 사용하며, 대사 파일에 없는 줄의 옮기기·지우기를 되돌렸으면 사본을 다시 읽고, 사라진 효과 수와 변경 표시, 미리보기, Play 중 지금 줄의 효과를 갱신한다.
         /// </summary>
         private void OnUndoRedo(in UndoRedoInfo info)
         {
@@ -1800,6 +1800,8 @@ namespace EyeMaze
                 _storedSnapshot = stored;
                 // 사라진 효과 수는 표의 저장값에서 세므로, 적용을 되돌려도 경고와 적용 전 확인이 돌아오게 다시 센다.
                 _missingEffects = CountMissing(StoredCue());
+                // Play 중 지금 화면의 줄을 되돌리면, 적용할 때처럼 그 줄 효과를 되돌린 표의 값으로 다시 건다.
+                if (Application.isPlaying && FxPlayer.HasInstance && GameFx.CurrentLine == _selectedLine) FxPlayer.Instance.PlayLine(_selectedLine);
                 // 옮기기·지우기는 사본도 다시 읽었으므로 그 묶음을 되돌릴 때만 사본을 다시 읽는다. 적용을 되돌리면 고친 사본이 남아 다시 적용할 수 있다.
                 if (!edited && _lostCueGroups.Contains(info.undoGroup))
                 {
