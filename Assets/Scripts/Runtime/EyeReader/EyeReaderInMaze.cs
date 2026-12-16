@@ -7,36 +7,28 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 미로 씬의 미로를 두른 판독기 기계. 판독기에서 넘겨받은 마음의 소리를 같은 자리에 이어 보이고, 미로를 한 판 풀 때마다 진행도 막대를 채운다.
-    /// 동공에서 나오는 조각을 그 눈의 것으로 바꾸고, 조각을 조사해 얻을 때마다 단서를 하나씩 써 보인다.
-    /// 기계의 그림과 글은 판독기 씬과 같은 크기와 자리로 놓여 있어야 씬이 바뀔 때 이어져 보인다.
+    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 미로 수를 그 눈의 것으로 바꾼다.
+    /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
     /// </summary>
     public class EyeReaderInMaze : MonoBehaviour
     {
         [Header("연결")]
         [SerializeField] private RingMaze _maze;
         [SerializeField] private RingMazePlayer _player;
-        [Tooltip("동공에서 나오는 목소리. 나오는 동안 기계의 마음의 소리를 옅게 한다")]
+        [Tooltip("동공에서 나오는 목소리와 조각")]
         [SerializeField] private PupilVoice _pupilVoice;
-        [Tooltip("미로를 떠나는 중인지 알려 주는 씬 흐름")]
-        [SerializeField] private PeekSceneFlow _sceneFlow;
-        [Tooltip("몇 번째 눈인지 알리는 작은 등. 순서가 눈 번호다")]
-        [SerializeField] private SpriteRenderer[] _lamps = new SpriteRenderer[0];
+        [Tooltip("조각 조사 글이 적히는 칸")]
+        [SerializeField] private FragmentNote _note;
+        [Tooltip("조각을 조사하는 동안에만 나오는 아래 창")]
+        [SerializeField] private SideWindow _noteWindow;
+        [Tooltip("빛 가루가 막대로 모이고 단서를 얻을 때만 나오는 오른쪽 창")]
+        [SerializeField] private SideWindow _window;
 
         [Header("진행도")]
-        [SerializeField] private TMP_Text _progressTitle;
-        [SerializeField, SceneText] private string _progressLabel;
         [Tooltip("진행도만큼 차는 막대. 부모의 너비 안에서 늘어난다")]
         [SerializeField] private RectTransform _progressBar;
         [Tooltip("막대가 비었다가 다 차는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _fillSeconds = 2f;
-
-        [Header("마음의 소리")]
-        [SerializeField] private TMP_Text _voice;
-        [Tooltip("동공에서 다른 목소리가 나오는 동안 남는 글의 진하기")]
-        [SerializeField, Range(0f, 1f)] private float _dimAlpha = 0.2f;
-        [Tooltip("글이 옅어지거나 돌아오는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _dimSeconds = 0.6f;
 
         [Header("단서")]
         [SerializeField] private TMP_Text _cluesTitle;
@@ -50,21 +42,17 @@ namespace EyeMaze
         [Tooltip("단서가 다 나온 뒤 다음 미로로 넘어가기까지 읽을 시간(초)")]
         [SerializeField, Min(0f)] private float _clueReadSeconds = 1.5f;
 
-        [Header("작은 등")]
-        [Tooltip("들어온 눈의 등 밝기")]
-        [SerializeField, Range(0f, 1f)] private float _lampSelected = 1f;
-        [Tooltip("보고 온 눈의 등 밝기")]
-        [SerializeField, Range(0f, 1f)] private float _lampDone = 0.45f;
-        [Tooltip("아직 보지 않은 눈의 등 밝기")]
-        [SerializeField, Range(0f, 1f)] private float _lampIdle = 0.12f;
-
         private float _amount;
         // 푼 판을 다시 시작해도 줄지 않는, 가장 많이 푼 판 수
         private int _solved;
+        // 조각이 없는 눈에서, 푼 판 가운데 단서까지 얻어 진행도에 넣은 판 수
+        private int _counted;
         // 지금까지 얻은 단서 수
         private int _clueCount;
         private float _clueLetters;
         private float _clueTimer;
+        // 조사 글이 뜬 때부터 빛 가루가 막대에 다 모일 때까지인지
+        private bool _inspecting;
         private readonly StringBuilder _builder = new StringBuilder();
 
         /// <summary>판독기에서 고른 눈으로 들어왔는지. 연습으로 바로 들어왔으면 거짓이다</summary>
@@ -74,11 +62,13 @@ namespace EyeMaze
         {
             Loc.LanguageChanged += Refresh;
             // 판독기를 거쳐 들어온 눈에서는 연습용 조각이 나오지 않게 그 눈의 조각으로 바꾼다.
-            if (FromReader) _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
+            if (FromReader)
+            {
+                _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
+                _maze.LimitStages(EyeReaderProgress.CarriedMazeCount);
+            }
             Refresh();
-            _amount = EyeReaderProgress.CarriedFrom;
             PaintBar();
-            PaintLamps();
         }
 
         void OnDestroy() => Loc.LanguageChanged -= Refresh;
@@ -87,17 +77,28 @@ namespace EyeMaze
         {
             _solved = Mathf.Max(_solved, _player.SolvedStages);
             TickClues(Time.deltaTime);
-            float goal = Mathf.Lerp(EyeReaderProgress.CarriedFrom, EyeReaderProgress.CarriedTo, (float)_solved / _maze.StageCount);
-            _amount = Mathf.MoveTowards(_amount, goal, Time.deltaTime / _fillSeconds);
+            // 판독기를 거치지 않은 연습에는 단서가 없어 푼 판을 바로 센다.
+            if (!FromReader) _counted = _solved;
+            _amount = Mathf.MoveTowards(_amount, Goal(), Time.deltaTime / _fillSeconds);
             PaintBar();
-
-            float alpha = Mathf.MoveTowards(_voice.alpha, _pupilVoice.IsPlaying ? _dimAlpha : 1f, (1f - _dimAlpha) * Time.deltaTime / _dimSeconds);
-            if (!Mathf.Approximately(_voice.alpha, alpha)) _voice.alpha = alpha;
+            TickWindows();
         }
 
         /// <summary>
-        /// 새로 얻은 단서가 있으면 한 글자씩 쓰고, 다 쓰고 읽을 시간이 지날 때까지 다음 미로를 멈춰 둔다. 미로를 떠날 때는 글을 옅게 한다.
-        /// dt, 얻은 단서 수, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, 플레이어의 멈춤을 바꾼다.
+        /// 막대가 찰 값을 구한다. 조각이 있는 눈은 빛 가루가 막대에 닿은 만큼, 없는 눈은 단서까지 얻은 판만큼이다.
+        /// 넘겨받은 조각, 모은 조각 수, 닿은 가루의 비율, _counted, 판 수를 사용하며, 값(0~1)을 반환한다.
+        /// </summary>
+        private float Goal()
+        {
+            int fragments = EyeReaderProgress.CarriedFragments.Length;
+            if (!FromReader || fragments == 0) return (float)_counted / _maze.StageCount;
+            return (_pupilVoice.Collected.Count + _pupilVoice.Delivering) / fragments;
+        }
+
+        /// <summary>
+        /// 새로 얻은 단서가 있으면 한 글자씩 쓰고, 다 쓰고 읽을 시간이 지날 때까지 다음 미로를 멈춰 둔다.
+        /// 단서를 다 쓰면 그 판을 진행도에 넣는다.
+        /// dt, 얻은 단서 수, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, _counted, 플레이어의 멈춤을 바꾼다.
         /// </summary>
         private void TickClues(float dt)
         {
@@ -120,29 +121,37 @@ namespace EyeMaze
                     _clueLetters = Mathf.Min(_clues.text.Length, _clueLetters + _clueLettersPerSecond * dt);
                     _clueTimer = _clueDelay;
                 }
+                if (_clueLetters >= _clues.text.Length) _counted = _solved;
                 if (_clueTimer >= _clueDelay + _clueReadSeconds) _player.HoldAfterClear = false;
                 _clues.maxVisibleCharacters = Mathf.FloorToInt(_clueLetters);
             }
-
-            float alpha = Mathf.MoveTowards(_clues.alpha, _sceneFlow.IsLeaving ? 0f : 1f, dt / _dimSeconds);
-            if (Mathf.Approximately(_clues.alpha, alpha)) return;
-            _clues.alpha = alpha;
-            _cluesTitle.alpha = alpha;
         }
 
         /// <summary>
-        /// 지금까지 얻은 단서 수를 구한다. 조각이 있는 눈은 조각이 칸에 들어간 만큼, 없는 눈은 푼 판만큼 얻는다.
-        /// 넘겨받은 조각과 단서, 모은 조각 수, _solved를 사용하며, 단서 수를 반환한다.
+        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다.
+        /// 조사 글이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
         /// </summary>
-        private int EarnedClues() => EyeReaderProgress.CarriedFragments.Length > 0
-            ? Mathf.Min(_pupilVoice.Collected.Count, EyeReaderProgress.CarriedClues.Length)
-            : CluesFor(_solved);
+        private void TickWindows()
+        {
+            if (_note.IsOpen) _inspecting = true;
+            else if (!_pupilVoice.IsPlaying) _inspecting = false;
+            _noteWindow.SetShown(_note.IsOpen);
+            _window.SetShown((_inspecting && !_note.IsOpen) || _player.HoldAfterClear);
+        }
 
         /// <summary>
-        /// 그만큼 판을 풀었을 때 얻은 단서 수를 구한다. 단서를 판에 고르게 나누되 첫 판에서 첫 단서를 준다.
-        /// solved(푼 판 수)와 넘겨받은 단서 수, 판 수를 사용하며, 단서 수를 반환한다.
+        /// 지금까지 얻은 단서 수를 구한다. 조각이 있는 눈은 빛 가루가 막대에 다 모인 조각만큼, 없는 눈은 푼 판만큼 얻는다.
+        /// 넘겨받은 조각, 모은 조각 수, _solved, 판 수를 사용하며, 단서 수를 반환한다.
         /// </summary>
-        private int CluesFor(int solved) => Mathf.CeilToInt((float)solved * EyeReaderProgress.CarriedClues.Length / _maze.StageCount);
+        private int EarnedClues() => EyeReaderProgress.CarriedFragments.Length > 0
+            ? CluesFor(_pupilVoice.Collected.Count, EyeReaderProgress.CarriedFragments.Length)
+            : CluesFor(_solved, _maze.StageCount);
+
+        /// <summary>
+        /// 전체 가운데 그만큼 했을 때 얻은 단서 수를 구한다. 단서를 고르게 나누되 처음에 첫 단서를 준다.
+        /// done(얻은 조각이나 푼 판 수)과 total(전체 수), 넘겨받은 단서 수를 사용하며, 단서 수를 반환한다.
+        /// </summary>
+        private static int CluesFor(int done, int total) => Mathf.CeilToInt((float)done * EyeReaderProgress.CarriedClues.Length / total);
 
         /// <summary>
         /// 얻은 단서를 현재 언어로 한 줄씩 쓴다. 얻은 단서가 없으면 제목도 비운다.
@@ -170,28 +179,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 들어온 눈과 보고 온 눈에 맞춰 작은 등을 칠한다.
-        /// 들어간 눈 번호와 마친 눈 기억, 등 밝기를 사용하며, 작은 등의 불투명도를 바꾼다.
-        /// </summary>
-        private void PaintLamps()
-        {
-            for (int i = 0; i < _lamps.Length; i++)
-            {
-                Color color = _lamps[i].color;
-                color.a = i == EyeReaderProgress.Entered ? _lampSelected : EyeReaderProgress.IsDone(i) ? _lampDone : _lampIdle;
-                _lamps[i].color = color;
-            }
-        }
-
-        /// <summary>
-        /// 진행도 제목과 넘겨받은 마음의 소리, 얻은 단서를 현재 언어로 다시 쓴다.
-        /// _progressLabel과 넘겨받은 글을 사용하며, 화면 글을 바꾼다.
+        /// 얻은 단서를 현재 언어로 다시 쓴다.
+        /// _clueCount와 넘겨받은 단서를 사용하며, 단서 제목과 단서 글을 바꾼다.
         /// </summary>
         private void Refresh()
         {
-            _progressTitle.text = Strings.Scene(_progressLabel);
-            string voice = EyeReaderProgress.CarriedVoice;
-            _voice.text = string.IsNullOrEmpty(voice) ? "" : Strings.Scene(voice);
             WriteClues();
             // 언어를 바꾸면 글자 수가 달라지므로 쓰던 단서는 바로 다 보인다.
             _clueLetters = _clues.text.Length;

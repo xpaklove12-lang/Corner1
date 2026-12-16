@@ -5,8 +5,8 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기의 눈 오른쪽 칸. 위의 막대로 보이는 눈을 얼마나 알아냈는지 알리고, 아래 창에 그 눈에서 나오는 마음의 소리를 한 글자씩 쓴다.
-    /// 눈 속으로 들어갈 때는 미로 씬의 같은 자리에 이어 보일 내용을 넘긴다.
+    /// 판독기의 눈 오른쪽 칸. 위의 막대로 보이는 눈의 미로를 얼마나 풀었는지 알리고, 아래 창에 그 눈에서 나오는 마음의 소리를 한 글자씩 쓴다. 조각을 얻은 눈이면 그 창은 조각 목록이 쓰므로 비운다.
+    /// 눈 속으로 들어갈 때는 미로 씬에서 쓸 단서와 조각을 넘긴다.
     /// </summary>
     public class EyeReaderMind : MonoBehaviour
     {
@@ -17,12 +17,8 @@ namespace EyeMaze
         [SerializeField] private EyeReader _reader;
 
         [Header("진행도")]
-        [SerializeField] private TMP_Text _progressTitle;
-        [SerializeField, SceneText] private string _progressLabel;
         [Tooltip("진행도만큼 차는 막대. 부모의 너비 안에서 늘어난다")]
         [SerializeField] private RectTransform _progressBar;
-        [Tooltip("눈을 들여다보고 왔을 때 차는 정도. 나머지는 주인 이름을 적으면 찬다")]
-        [SerializeField, Range(0f, 1f)] private float _seenAmount = 0.5f;
         [Tooltip("막대가 비었다가 다 차는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _fillSeconds = 0.8f;
 
@@ -70,39 +66,31 @@ namespace EyeMaze
             if (_reader.IsEntering && !_carried)
             {
                 _carried = true;
-                EyeReaderProgress.CarryToMaze(VoiceKey, _reader.SelectedClues, _reader.SelectedFragments, Goal(), Goal() + _seenAmount);
+                EyeReaderProgress.CarryToMaze(_reader.SelectedClues, _reader.SelectedFragments, _reader.SelectedMazeCount);
             }
 
             // 판독기에 다가가 있는 동안에만 글자가 나온다.
             if (_reader.CanOperate || _reader.IsEntering) _letters += _lettersPerSecond * Time.deltaTime;
-            // 미로에서 돌아와 물러나는 동안에는 미로에서 보이던 글을 그대로 이어 보인다.
+            // 미로에서 돌아와 물러나는 동안에는 글이 이미 다 나와 있다.
             if (_reader.IsLeaving) _letters = _voice.text.Length;
             _voice.maxVisibleCharacters = Mathf.FloorToInt(_letters);
         }
 
         /// <summary>
-        /// 진행도 제목과 마음의 소리를 보이는 눈에 맞춰 현재 언어로 다시 쓴다.
+        /// 마음의 소리를 보이는 눈에 맞춰 현재 언어로 다시 쓴다. 조각 목록이 나오는 눈이면 비운다.
         /// 판독기의 보이는 눈과 그 눈의 글을 사용하며, 화면 글과 _shownEye, _shownVoice를 바꾼다.
         /// </summary>
         private void Refresh()
         {
             _shownEye = _reader.HasEye ? _reader.Selected : NONE;
             _shownVoice = VoiceKey;
-            _progressTitle.text = Strings.Scene(_progressLabel);
-            _voice.text = _shownEye == NONE ? "" : Strings.Scene(VoiceKey);
+            _voice.text = _shownEye == NONE || _reader.ShowsFragments ? "" : Strings.Scene(VoiceKey);
         }
 
         /// <summary>
-        /// 보이는 눈을 얼마나 알아냈는지 구한다.
-        /// 눈을 보고 왔는지와 주인 이름을 적었는지를 사용하며, 0~1 사이의 값을 반환한다.
+        /// 보이는 눈의 미로를 얼마나 풀었는지 구한다. 미로는 다 풀어야 돌아오므로 보고 온 눈은 가득 찬다.
+        /// 눈이 들어와 있는지와 보고 왔는지를 사용하며, 0 또는 1을 반환한다.
         /// </summary>
-        private float Goal()
-        {
-            if (!_reader.HasEye) return 0f;
-            // 미로에서 이미 차오른 만큼을 돌아온 첫 화면부터 그대로 보인다.
-            float seen = EyeReaderProgress.IsDone(_reader.Selected) ? _seenAmount : 0f;
-            bool named = EyeReaderProgress.OwnerOf(_reader.Selected).Length > 0;
-            return seen + (named ? 1f - _seenAmount : 0f);
-        }
+        private float Goal() => _reader.HasEye && _reader.SelectedSeen ? 1f : 0f;
     }
 }

@@ -16,10 +16,14 @@ namespace EyeMaze
         [Tooltip("렌즈 안에 들어오는 불빛 그림")]
         [SerializeField] private SpriteRenderer _light;
 
+        [Header("미로")]
+        [Tooltip("이 눈에서 푸는 미로 수. 미로 씬의 스테이지 목록 앞에서부터 이만큼 쓴다")]
+        [SerializeField, Range(2, 3)] private int _mazeCount = 2;
+
         [Header("단서")]
         [Tooltip("이 눈을 들여다본 뒤 판독기 화면에 나오는 단서. 한 칸이 한 줄이다")]
         [SerializeField, SceneText] private string[] _clues = new string[0];
-        [Tooltip("미로를 한 판 풀 때마다 얻는 조각의 플래그. 단서와 같은 순서이고, 조각을 조사하고 나면 같은 번째 단서가 적힌다. 비우면 조각 없이 단서만 나온다")]
+        [Tooltip("미로를 한 판 풀 때마다 얻는 조각의 플래그. 미로 수만큼 적는다. 단서를 조각에 고르게 나눠, 조각을 조사하고 나면 그 몫의 단서가 순서대로 적힌다. 비우면 조각 없이 단서만 나온다")]
         [SerializeField] private string[] _fragments = new string[0];
         [Tooltip("단서를 모두 넣으면 명단에 남는 사람들. 탑승 명단의 이름과 똑같이 적는다. 나오는 순서는 탑승 명단의 순서이고, 명단의 줄 수까지만 보인다")]
         [SerializeField] private string[] _candidates = new string[0];
@@ -52,6 +56,8 @@ namespace EyeMaze
         public override bool Available => _reader.CanPick(this);
         public override string Verb => Strings.Get("verb.look_into");
 
+        /// <summary>이 눈에서 푸는 미로 수</summary>
+        public int MazeCount => _mazeCount;
         /// <summary>이 눈에서 모은 단서 문구</summary>
         public string[] Clues => _clues;
         /// <summary>미로를 한 판 풀 때마다 얻는 조각 플래그</summary>

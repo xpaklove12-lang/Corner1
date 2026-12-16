@@ -10,7 +10,7 @@ namespace EyeMaze
     /// <summary>
     /// 링 미로가 부서진 빈 눈에서 마음의 목소리와 조각을 보여 준다. 동공에서 속마음 글이 한 줄씩 나와 눈 둘레를 떠다니고,
     /// 동공이 깨지며 드러난 구슬(PupilSeal에서 넘겨받음)이 조각 크기로 줄어 일렁이는 동안 공통 대화 칸(FragmentDialogue를 거쳐)에 Flags.csv에 적힌 그 조각의 설명이 이름 칸 없이 나온다.
-    /// 대화창을 넘기면 목소리가 옅어지고 조각이 파편 칸으로 날아가 칸이 채워진다.
+    /// 대화창을 넘기면 목소리가 옅어지고 조각이 파편 칸으로 날아가 칸이 채워진다. 빛 가루가 이어져 있으면 칸 대신 조각이 가루로 흩날려 막대로 모인다.
     /// 내담자에게 들켰을 때는 떠다니던 목소리가 붉게 변해 떨다가 글자마다 흩어지며 깨진다(ShatterChorus).
     /// 플레이어가 Play로 시작하고 IsPlaying으로 끝났는지 본다. 글과 칸, 대화창은 씬에 둔 UI를 참조만 한다.
     /// </summary>
@@ -31,6 +31,10 @@ namespace EyeMaze
         [SerializeField] private MemoryOrbGraphic _fragment;
         [Tooltip("압축된 빛이 파편 칸으로 날아가며 남기는 꼬리")]
         [SerializeField] private LightTrailGraphic _trail;
+        [Tooltip("조각이 흩날리는 빛 가루. 비워 두면 조각이 파편 칸으로 날아간다")]
+        [SerializeField] private LightDustGraphic _dust;
+        [Tooltip("빛 가루가 모이는 막대. 가루는 막대가 찬 끝으로 간다. 빛 가루를 쓸 때만 필요하다")]
+        [SerializeField] private RectTransform _dustTarget;
         [Tooltip("공용 파편 칸 줄에 놓이는 조각 그림들. 얻는 순서대로 하나씩 꺼내 줄 끝에 붙이고, 자리는 줄의 Layout Group이 정한다. 조각처럼 쪼개진 모양으로 그린다")]
         [SerializeField] private KeyGraphic[] _slots;
         [Tooltip("조각이 결론 하나의 몇 분의 몇인지 알려 주는 조합. 그 몫만큼 쪼개진 조각으로 그린다. 비워 두면 온전한 조각으로 그린다")]
@@ -198,12 +202,17 @@ namespace EyeMaze
         /// <summary>얻은 순서대로 모은 조각 플래그들. 조합에 쓴 조각도 남는다</summary>
         public IReadOnlyList<string> Collected => _collected;
 
+        /// <summary>지금 조각에서 나온 빛 가루가 막대에 닿은 정도 (0~1). 다 닿아 모은 조각에 들어가면 0으로 돌아간다</summary>
+        public float Delivering => _phase == Phase.Leaving && _dust != null && !_arrived ? _dust.Arrived : 0f;
+
         /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
         public float ChorusPull { get; set; }
 
         // 목소리 줄 수와 대화창이 올라오는 시각
         private int LineCount => _stages[_stage].Lines.Count;
         private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
+        // 압축이 끝난 뒤 빛이 칸이나 막대에 닿기까지의 시간
+        private float DeliverSeconds => _dust != null ? _dust.Duration : _flySeconds;
         // 조각의 설명이 떠 있는지
         private bool IsTextOpen => _note != null ? _note.IsOpen : _dialogue.IsOpen;
 
@@ -222,6 +231,7 @@ namespace EyeMaze
             _fragmentColor = _fragment.color;
             _fragment.enabled = false;
             _trail.enabled = false;
+            if (_dust != null) _dust.enabled = false;
             // 몇 개를 모아야 하는지 미리 보이지 않게, 얻기 전의 칸은 숨긴다.
             for (int i = 0; i < _slots.Length; i++)
             {
@@ -629,6 +639,7 @@ namespace EyeMaze
             }
             _fragment.enabled = false;
             _trail.enabled = false;
+            if (_dust != null) _dust.enabled = false;
             _trailPoints.Clear();
             _trailTimes.Clear();
         }
@@ -693,12 +704,12 @@ namespace EyeMaze
             PlaceFragment(pupil, unit);
 
             // 빛이 칸에 닿으면 그 칸에 조각이 나타나고, 남은 꼬리가 다 사라지면 장면이 끝난다.
-            if (_phase == Phase.Leaving && !_arrived && _leaveT >= _compressSeconds + _flySeconds)
+            if (_phase == Phase.Leaving && !_arrived && _leaveT >= _compressSeconds + DeliverSeconds)
             {
                 _arrived = true;
                 Fill(_stage, true);
             }
-            if (_phase == Phase.Leaving && _leaveT >= Mathf.Max(_voiceFadeSeconds, _compressSeconds + _flySeconds + _trailSeconds)) Finish();
+            if (_phase == Phase.Leaving && _leaveT >= Mathf.Max(_voiceFadeSeconds, _compressSeconds + DeliverSeconds + _trailSeconds)) Finish();
         }
 
         /// <summary>
@@ -714,6 +725,7 @@ namespace EyeMaze
             _leaveSlot = AssignSlot(_stages[_stage].Flag);
             _trailPoints.Clear();
             _trailTimes.Clear();
+            if (_dust != null) _dust.Begin(_leaveFrom, _leaveSize);
             _phase = Phase.Leaving;
         }
 
@@ -767,7 +779,8 @@ namespace EyeMaze
         {
             if (_phase == Phase.Leaving && _leaveT >= _compressSeconds)
             {
-                PlaceLight(unit);
+                if (_dust != null) PlaceDust();
+                else PlaceLight(unit);
                 return;
             }
             float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));
@@ -778,11 +791,11 @@ namespace EyeMaze
             Color color = _fragmentColor;
             if (_phase == Phase.Leaving)
             {
-                // 흰 빛을 내며 부풀었다가 작은 빛으로 압축된다.
+                // 흰 빛을 내며 부풀었다가 작은 빛으로 압축된다. 가루로 흩날릴 때는 압축되지 않고 제 크기로 돌아온다.
                 float u = Mathf.Clamp01(_leaveT / _compressSeconds);
                 float e = Mathf.SmoothStep(0f, 1f, u);
                 position = _leaveFrom;
-                size = Mathf.Lerp(_leaveSize, _compressSize * unit, e * e) * (1f + _compressSwell * Mathf.Sin(u * Mathf.PI));
+                size = Mathf.Lerp(_leaveSize, _dust != null ? _leaveSize : _compressSize * unit, e * e) * (1f + _compressSwell * Mathf.Sin(u * Mathf.PI));
                 tilt *= 1f - e;
                 color = Color.Lerp(_fragmentColor, _glowColor, Mathf.Clamp01(u * 2f));
             }
@@ -796,6 +809,28 @@ namespace EyeMaze
             rect.localRotation = Quaternion.Euler(0f, 0f, tilt);
             _fragment.color = color;
             _trail.enabled = false;
+        }
+
+        /// <summary>
+        /// 흰 빛이 가루로 흩날려 막대가 찬 끝으로 모여들게 한다. 가루가 떨어져 나간 만큼 빛은 작고 옅어진다.
+        /// _leaveT, _leaveFrom, _leaveSize, _dustTarget을 사용하며, 빛 가루와 구슬 그림의 자리, 크기, 색, 보이는지를 바꾼다.
+        /// </summary>
+        private void PlaceDust()
+        {
+            // 막대가 차는 동안에도 가루가 찬 끝을 따라가도록 자리를 매 프레임 다시 잰다.
+            Rect bar = _dustTarget.rect;
+            Vector3 tip = _dustTarget.TransformPoint(new Vector3(bar.xMax, bar.center.y, 0f));
+            _dust.Place(_leaveT - _compressSeconds, (Vector2)_root.InverseTransformPoint(tip) - _root.rect.center);
+
+            float left = 1f - _dust.Released;
+            _fragment.enabled = left > 0f;
+            RectTransform rect = _fragment.rectTransform;
+            rect.anchoredPosition = _leaveFrom;
+            rect.sizeDelta = Vector2.one * (_leaveSize * Mathf.Sqrt(left));
+            rect.localRotation = Quaternion.identity;
+            Color color = _glowColor;
+            color.a *= left;
+            _fragment.color = color;
         }
 
         /// <summary>
@@ -840,7 +875,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. pop이면 조각을 얻는 소리를 내고 칸이 잠깐 커졌다 돌아온다.
+        /// 스테이지의 조각을 공용 칸 줄에 놓아 보이고 모은 조각에 더한다. 빛 가루를 쓰면 칸에 놓지 않는다. pop이면 조각을 얻는 소리를 내고 칸이 잠깐 커졌다 돌아온다.
         /// stage와 pop, 칸 맡김을 사용하며, 칸 맡김과 칸의 보이는지, _collected, 칸 커짐 상태를 바꾼다.
         /// </summary>
         private void Fill(int stage, bool pop)
@@ -848,6 +883,11 @@ namespace EyeMaze
             if (!HasFragment(stage)) return;
             string flag = _stages[stage].Flag;
             if (!_collected.Contains(flag)) _collected.Add(flag);
+            if (_dust != null)
+            {
+                if (pop) GameSound.Play(SoundCue.FragmentPick);
+                return;
+            }
             int slot = AssignSlot(flag);
             if (slot < 0) return;
             _slots[slot].enabled = true;

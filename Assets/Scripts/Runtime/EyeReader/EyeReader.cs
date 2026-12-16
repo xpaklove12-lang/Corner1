@@ -76,7 +76,7 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _roomShadeAlpha = 0.6f;
 
         [Header("들어가기")]
-        [Tooltip("눈의 창에 다가갔을 때 카메라가 놓일 자리와 방향. 미로 씬의 기계 그림과 같은 크기로 보여야 이어져 보인다")]
+        [Tooltip("눈의 창에 다가갔을 때 카메라가 놓일 자리와 방향. 창이 화면 한가운데에 오고 미로 씬의 렌즈와 같은 크기로 보여야 이어져 보인다")]
         [SerializeField] private Transform _enterPoint;
         [Tooltip("눈의 창에 다가갔을 때의 시야각")]
         [SerializeField, Range(1f, 90f)] private float _enterFov = 31.8f;
@@ -86,6 +86,10 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _enterScale = 1.547f;
         [Tooltip("다가가는 동안 이만큼 지나면 렌즈 안의 불빛을 끈다")]
         [SerializeField, Range(0f, 1f)] private float _enterLightOff = 0.45f;
+        [Tooltip("눈의 창으로 다가가는 동안 창 둘레의 기계를 검게 가리는 그림. 기계와 글보다 앞, 눈보다 뒤에 그려야 한다")]
+        [SerializeField] private SpriteRenderer _machineShade;
+        [Tooltip("눈의 창으로 다가가는 동안 사라지는 유리 반사 그림")]
+        [SerializeField] private SpriteRenderer _glass;
         [Tooltip("들어가는 동안 함께 옅어지는 이 방의 화면 색감. 미로 씬과 색이 이어지게 한다")]
         [SerializeField] private Volume[] _roomLooks = new Volume[0];
 
@@ -103,6 +107,8 @@ namespace EyeMaze
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
         private float _signalAlpha;
+        // 씬에 정해 둔 유리 반사의 불투명도
+        private float _glassAlpha;
         private float _signalTimer;
         // 자리를 잡은 눈의 수
         private int _loaded;
@@ -132,6 +138,8 @@ namespace EyeMaze
         public bool HasEye => _selected < _loaded;
         /// <summary>판독기의 눈 자리 수</summary>
         public int SocketCount => _sockets.Length;
+        /// <summary>지금 보이는 눈에서 푸는 미로 수</summary>
+        public int SelectedMazeCount => _sockets[_selected].MazeCount;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => _sockets[_selected].Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
@@ -140,6 +148,8 @@ namespace EyeMaze
         public string[] SelectedCandidates => _sockets[_selected].Candidates;
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
+        /// <summary>눈 오른쪽 창에 마음의 소리 대신 얻은 조각의 목록을 보일지. 조각이 있는 눈을 보고 왔을 때다</summary>
+        public bool ShowsFragments => HasEye && SelectedSeen && SelectedFragments.Length > 0;
 
         /// <summary>지금 보이는 눈의 마음의 소리. 들여다보기 전과 뒤가 다르고, 미로에서 돌아와 다 물러날 때까지는 들여다보기 전의 것이다</summary>
         public string SelectedVoice => SelectedSeen && !IsLeaving ? _sockets[_selected].SeenVoice : _sockets[_selected].Voice;
@@ -150,6 +160,7 @@ namespace EyeMaze
         void Start()
         {
             _signalAlpha = _signal.color.a;
+            _glassAlpha = _glass.color.a;
             // 이미 받은 눈이 있으면 미로에 다녀온 것이므로 들어오는 장면을 되풀이하지 않는다.
             if (EyeReaderProgress.TakeReturned(out int returned))
             {
@@ -197,6 +208,8 @@ namespace EyeMaze
             float enter = Mathf.SmoothStep(0f, 1f, _enter);
             for (int i = 0; i < _sockets.Length; i++) _sockets[i].Place(i == _selected ? enter : 0f, _enterScale);
             PaintAlpha(_roomShade, Mathf.Lerp(Mathf.SmoothStep(0f, 1f, _focus) * _roomShadeAlpha, 1f, enter));
+            PaintAlpha(_machineShade, enter);
+            PaintAlpha(_glass, _glassAlpha * (1f - enter));
         }
 
         /// <summary>
