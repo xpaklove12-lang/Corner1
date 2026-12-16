@@ -21,7 +21,7 @@ namespace EyeMaze
         [Header("렌즈 초점")]
         [Tooltip("화면에 남은 어둠이 이만큼 줄면 초점을 맞추기 시작한다")]
         [SerializeField, Range(0f, 1f)] private float _focusAtFade = 0.3f;
-        [Tooltip("켜면 떠날 때 렌즈 안이 다 흐려진 뒤 화면을 어둡게 하지 않고 다음 씬으로 바로 바꾼다. 다음 씬이 같은 모습에서 시작할 때 쓴다")]
+        [Tooltip("켜면 떠날 때 렌즈 안이 다 흐려진 뒤 화면을 어둡게 하지 않고 다음 씬으로 바로 바꾼다. 다음 씬이 같은 모습에서 시작할 때 쓴다. 판독기에서 고른 눈이 아니라 연습으로 들어왔으면 켜도 어두워지며 넘어간다")]
         [SerializeField] private bool _cutWhenBlurred;
 
         // 씬을 시작할 때 남은 어둠 (0~1). 앞 씬에서 넘어왔으면 1에서 시작해 0으로 밝아진다.
@@ -29,6 +29,9 @@ namespace EyeMaze
         private bool _leaving;
         // 떠나려고 렌즈 안이 다 흐려지기를 기다리는 중인지
         private bool _blurring;
+
+        /// <summary>떠날 때 어두워지지 않고 바로 이을지. 연습으로 들어왔으면 돌아갈 화면이 눈의 창이 아니므로 잇지 않는다</summary>
+        private bool CutsToNext => _cutWhenBlurred && EyeReaderProgress.Entered >= 0;
 
         /// <summary>다음 씬으로 넘어가는 중인지</summary>
         public bool IsLeaving => _leaving;
@@ -52,10 +55,10 @@ namespace EyeMaze
         {
             _arrivalFade = Mathf.MoveTowards(_arrivalFade, 0f, Time.deltaTime / _transition.FadeSeconds);
             if (_focus != null && !_leaving && _arrivalFade <= _focusAtFade) _focus.SetFocused(true);
-            if (_blurring && _focus.IsBlurred && (!_cutWhenBlurred || _transition.PreloadReady))
+            if (_blurring && _focus.IsBlurred && (!CutsToNext || _transition.PreloadReady))
             {
                 _blurring = false;
-                if (_cutWhenBlurred) _transition.CutToPreload();
+                if (CutsToNext) _transition.CutToPreload();
                 else _transition.Begin(_arrivalFade, false);
             }
             PaintFade();
@@ -73,7 +76,7 @@ namespace EyeMaze
             {
                 _blurring = true;
                 _focus.SetFocused(false);
-                if (_cutWhenBlurred) _transition.PreloadNext();
+                if (CutsToNext) _transition.PreloadNext();
                 return;
             }
             _transition.Begin(_arrivalFade, false);

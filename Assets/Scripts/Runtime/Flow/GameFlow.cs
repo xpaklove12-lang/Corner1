@@ -74,6 +74,8 @@ namespace EyeMaze
         [Header("혼자 남은 시간")]
         [Tooltip("책상 화면에서 상담을 마친 엔딩 뒤 손님이 방을 나가고 혼자 남는다. 끄면 엔딩 뒤 손님이 그대로 앉아 있다")]
         [SerializeField] private bool _guestLeavesAfterEnding;
+        [Tooltip("켜면 손님이 나간 뒤 상담 기록이나 다음 씬 없이 이 방에 그대로 남는다")]
+        [SerializeField] private bool _staysAfterGuestLeaves;
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
         // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
         [SerializeField] private MonitorUI _hologram;
@@ -149,6 +151,8 @@ namespace EyeMaze
         public Color ArrivalCover => _arrivalKnockback.Cover;
         /// <summary>혼자 남은 시간의 기록을 다 쓰고 다음 씬 없이 끝나, 화면이 어두워지는 중이거나 다 어두워졌는지</summary>
         public bool RecordEnded => _recordEnded;
+        /// <summary>손님이 나간 뒤 이 방에 혼자 남았는지. 혼자 남게 해 둔 씬에서만 참이 된다</summary>
+        public bool GuestGone { get; private set; }
         public FieldInteractable Nearest { get; private set; }
         public bool UsesDeskView => _deskView != null;
         /// <summary>둘러보지 않을 때 책상 화면 카메라가 놓이는 자리</summary>
@@ -500,10 +504,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 혼자 남아 상담 기록을 기다리기 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
-        /// left(방금 나간 손님), _hologram, _recordAsFailed를 사용하며, 홀로그램의 혼자 남은 시간 상태와 이번 상담 칸의 실패 표시를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// left(방금 나간 손님), _staysAfterGuestLeaves, _hologram, _recordAsFailed를 사용하며, 홀로그램의 혼자 남은 시간 상태와 이번 상담 칸의 실패 표시를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
+        /// 이 방에 남게 해 두었으면 기록 없이 GuestGone만 켠다.
         /// </summary>
         private void WaitForRecord(Client left)
         {
+            if (_staysAfterGuestLeaves)
+            {
+                GuestGone = true;
+                return;
+            }
             // 실패 뒤에만 오는 씬이면 이제 열릴 상담 칸을 실패로 적어, 앞 씬을 거치지 않아도 실패 기록을 쓰게 한다.
             if (_recordAsFailed && _hologram != null)
             {
@@ -663,6 +673,18 @@ namespace EyeMaze
         }
 
         // 시작 독백 뒤 상대가 들어오는 메서드 추가
+        /// <summary>
+        /// 그 사람이 쉬는 시간 뒤에 문을 열고 들어와 앉게 한다.
+        /// visitor를 사용하며, 들어올 사람과 기다린 시간, 들어왔는지를 바꾼다.
+        /// </summary>
+        public void BeginArrival(Client visitor)
+        {
+            _arrivesAfterMonologue = visitor;
+            _arriveTimer = 0f;
+            _arrived = false;
+            _doorSounded = false;
+        }
+
         /// <summary>
         /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
         /// 문이 없으면 들어오기 _doorSoundLeadSeconds 전에 문 열리는 소리를 한 번 낸다. 문이 있으면 문 Animator의 Bool을 켜 문 애니메이션을 재생하고 소리를 낸 뒤, _arrivalDoorEnterAt만큼 진행되면 들어오게 한다.

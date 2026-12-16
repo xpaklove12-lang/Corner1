@@ -261,7 +261,7 @@ MonoBehaviour:
   _transition: {fileID: 78194005}
   _fadeOverlay: {fileID: 1167030868}
   _skipLabel: {fileID: 1368602791}
-  _nextScene: FacilityCall
+  _nextScene: EyeDelivery
   _skipHintSeconds: 2.5
   _skipText: scene.introcutscene.skip.0
 --- !u!114 &78194004

@@ -5,5 +5,4 @@
 - 이야기를 새로 쓰는 중이다. 배경인 우주선과 아트 애셋은 그대로 쓰고, 인물과 사건은 새로 정한다.
 - 게임이 읽는 대사 원본은 `Assets/Data/DialogueSource/`의 Markdown이다. 대사 편집기(`EDITOR-01`)로 고친다.
 - 새 세계관과 이번 사건의 설정은 [`world.md`](world.md)에 있다.
-- 인트로 바로 다음 장면의 대사 초안은 [`scene-01-nadia.md`](scene-01-nadia.md)에 있다. 사용자가 다듬는 중이고 게임에는 아직 넣지 않았다.
-- 그다음, 전달구로 기계눈을 받는 장면의 초안은 [`scene-02-delivery.md`](scene-02-delivery.md)에 있다. 게임에는 아직 넣지 않았다.
+- 인트로 바로 다음 장면의 대사는 [`scene-01-nadia.md`](scene-01-nadia.md)에 있다. 게임에는 `Eye_Delivery.md`로 들어 있다. 고칠 때는 둘을 같이 고친다.

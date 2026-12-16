@@ -21,6 +21,8 @@ namespace EyeMaze
         [SerializeField] private EyeSocket[] _sockets = new EyeSocket[0];
         [Tooltip("기계눈을 고르면 부를 미로 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _mazeScene;
+        [Tooltip("기계눈이 들어오기 전에 동료가 찾아오는 장면. 끝나야 기계눈이 들어온다. 비우면 바로 들어온다")]
+        [SerializeField] private ReaderBriefing _briefing;
 
         [Tooltip("눈을 넘기는 단추들")]
         [SerializeField] private EyeReaderButton[] _buttons = new EyeReaderButton[0];
@@ -349,12 +351,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 화면이 밝아지고 쉬는 시간이 지나면 기계눈이 들어오게 한다.
-        /// dt, 흐름의 어두운 정도, _loadDelaySeconds를 사용하며, _timer와 _phase를 바꾼다.
+        /// 화면이 밝아지고 동료와의 장면이 끝난 뒤 쉬는 시간이 지나면 기계눈이 들어오게 한다.
+        /// dt, 흐름의 어두운 정도, _briefing, _loadDelaySeconds를 사용하며, _timer와 _phase를 바꾼다.
         /// </summary>
         private void TickEmpty(float dt)
         {
-            if (_flow.Fade > 0f) return;
+            if (_flow.Fade > 0f || (_briefing != null && !_briefing.Finished)) return;
             _timer += dt;
             if (_timer < _loadDelaySeconds) return;
             _timer = 0f;

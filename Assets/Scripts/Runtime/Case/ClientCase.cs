@@ -79,6 +79,9 @@ namespace EyeMaze
         [Tooltip("이어지는 상담으로 넘어가는 엔딩 id")]
         [SerializeField] private string _continueEnding = EndingScript.TRUTH;
 
+        // 이 씬에서는 먼저 하는 말을 건너뛸지
+        [NonSerialized] private bool _greetSkipped;
+
         public int Order => _order;
         public string PersonName => _personName;
         public bool HideNameUntilIntro => _hideNameUntilIntro;
@@ -110,8 +113,8 @@ namespace EyeMaze
         public string IntroMessage => EndingData?.Text(EndingScript.Intro) ?? _introMessage;
         public string IdleSituation => EndingData?.Text(EndingScript.Idle) ?? _idleSituation;
         public string AbyssMessage => EndingData?.Text(EndingScript.Abyss) ?? _abyssMessage;
-        /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며 없으면 null이다.</summary>
-        public string GreetLines => EndingData?.Text(EndingScript.Greet);
+        /// <summary>처음 마주 앉자마자 손님이 먼저 하는 말. 회차 CSV의 @greet이며, 없거나 건너뛰기로 했으면 null이다.</summary>
+        public string GreetLines => _greetSkipped ? null : EndingData?.Text(EndingScript.Greet);
         /// <summary>미로를 처음 들여다볼 때 안내 한 줄 아래에 붙는 상대의 첫마디. 회차 CSV의 @gaze이며 없으면 null이다.</summary>
         public string GazeLine => EndingData?.Text(EndingScript.Gaze);
         /// <summary>손님이 나가 혼자 남았을 때 기록 전에 나오는 독백. 회차 CSV의 @alone이며 없으면 null이다.</summary>
@@ -143,6 +146,12 @@ namespace EyeMaze
             if (missing == 0) return;
             Debug.LogWarning($"[상담] '{_personName}'의 문 플래그 {maze.GateCount}칸 중 {missing}칸이 비었다. 층 문 {maze.GateCount - 1}개와 동공 입구까지 {maze.GateCount}칸이 필요하다. 빠진 문은 닫힌 채로 남는다.", this);
         }
+
+        /// <summary>
+        /// 이 씬에서는 손님이 먼저 하는 말을 건너뛰게 한다. 다른 씬에 다녀와 이미 들은 말을 되풀이하지 않을 때 쓴다.
+        /// 입력값은 없으며, _greetSkipped를 켠다.
+        /// </summary>
+        public void SkipGreet() => _greetSkipped = true;
 
         /// <summary>
         /// 이 케이스의 파편 묶음 안에 있는 기억 파편을 모두 모은다 (꺼진 것 포함).

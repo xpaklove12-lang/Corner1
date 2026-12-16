@@ -12,6 +12,7 @@ Data/
   Loc/LocConfig.asset  ← 지원 언어와 시작 언어 규칙
   DialogueSource/      ← 대사 원본 Markdown. Dialogue/의 CSV와 이름이 같다. Obsidian 볼트로 열 수 있다
   Dialogue/            ← 게임이 읽는 대사 CSV. 대사 편집기의 "게임에 반영"이 DialogueSource/에서 만든다. 한 파일에 필드 대사(talk), 정해진 순간의 글(line), 상담 장면·선택지·반응(scene, choice, reply), 결말(ending)을 게임 순서대로 둔다
+    Eye_Delivery.csv   ← EyeDelivery: 기계눈이 도착하기 전 나디아와의 대화, 연습할지 고르기
     Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
     Facility_Maze.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
     Facility_End.csv   ← FacilityEnd: 미로 뒤 나디아와의 대화

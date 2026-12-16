@@ -23,7 +23,7 @@ namespace EyeMaze
 
         [Header("씬")]
         [Tooltip("인트로 뒤에 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
-        [SerializeField] private string _nextScene = "FacilityCall";
+        [SerializeField] private string _nextScene = "EyeDelivery";
 
         [Header("건너뛰기")]
         [Tooltip("건너뛰기 안내가 떠 있는 시간(초). 이 동안 다시 누르면 건너뛴다")]

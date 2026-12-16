@@ -1810,7 +1810,7 @@ PrefabInstance:
       objectReference: {fileID: 353560229}
     - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: _hotspots.Array.size
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: _hotspots.Array.data[0]._area
@@ -1868,12 +1868,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\uCC45\uC0C1 \uD654\uBA74 (Desk View)"
       objectReference: {fileID: 0}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _guest
+      value: 
+      objectReference: {fileID: 2118138529}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _hotspots.Array.data[6]._area
+      value: 
+      objectReference: {fileID: 1702938471}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _hotspots.Array.data[6]._target
+      value: 
+      objectReference: {fileID: 2118138529}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4628697637428899458, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1570683182}
+    - targetCorrespondingSourceObject: {fileID: 6692522379142395910, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2118138527}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
 --- !u!4 &294896615 stripped
@@ -3963,7 +3978,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
-      value: 
+      value: PracticeEye
       objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _cam
@@ -4028,6 +4043,22 @@ PrefabInstance:
     - target: {fileID: 4996668115586142640, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _arrivalDoor
+      value: 
+      objectReference: {fileID: 1702938473}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _doorOpensOnLeave
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _guestLeavesAfterEnding
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _staysAfterGuestLeaves
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12709,6 +12740,7 @@ Transform:
   - {fileID: 437357332}
   - {fileID: 402478727}
   - {fileID: 967025899}
+  - {fileID: 616554189}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1828092986
@@ -13263,6 +13295,7 @@ MonoBehaviour:
   - {fileID: 933195908}
   - {fileID: 1037393601}
   _mazeScene: PracticeEye
+  _briefing: {fileID: 2118138531}
   _buttons:
   - {fileID: 1618567640}
   - {fileID: 506727006}
@@ -13833,6 +13866,248 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2072998624}
   m_CullTransparentMesh: 1
+--- !u!212 &1702938471 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 294896614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1702938472 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6692522379142395910, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 294896614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1702938473 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 7735724283632380384, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 294896614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2118138526
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2118138527}
+  - component: {fileID: 2118138529}
+  - component: {fileID: 2118138531}
+  m_Layer: 0
+  m_Name: "\uB098\uB514\uC544 (NPC)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2118138527
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -0.8, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1702938472}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2118138529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 312895117fcef984e8733069c83ca936, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FieldNPC
+  _displayName: "\uB098\uB514\uC544"
+  _interactRange: 0.6
+  _radius: 0.24
+  _blocks: 0
+  _height: 0.9
+  _bodyColor: {r: 1, g: 1, b: 1, a: 1}
+  _met: 0
+  _resolved: 0
+  _talkCsv: {fileID: 0}
+  _dialogueActorId: 
+  _portrait: {fileID: 21300000, guid: 6f2c45f9d018a194a8eb6a9802dbec9f, type: 3}
+  _talkOnly: 0
+  _talkLines: []
+  _lineAfterTalk: 
+  _leavesAfterTalk: 0
+  _revealAfterTalk: {fileID: 0}
+  _revealLine: 
+  _appearsLater: 1
+  _seatPoint: {fileID: 0}
+  _body: {fileID: 0}
+  _inner: {fileID: 0}
+  _marker: {fileID: 0}
+--- !u!114 &2118138531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc68fc8d29584cba9461aac4df29c51b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ReaderBriefing
+  _flow: {fileID: 437357333}
+  _visitor: {fileID: 2118138529}
+  _case: {fileID: 999279898}
+  _practicedEnding: practiced
+  _lastEnding: arrived
+  _roomSoundFadeSeconds: 1.5
+--- !u!1 &616554188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 616554189}
+  m_Layer: 0
+  m_Name: "\uC0C1\uB2F4 \uCF00\uC774\uC2A4 (Cases)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &616554189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 616554188}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 999279899}
+  m_Father: {fileID: 1812639074}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &999279897
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999279899}
+  - component: {fileID: 999279898}
+  m_Layer: 0
+  m_Name: "\uAE30\uACC4\uB208 \uB3C4\uCC29 \uC804 \u00B7 \uB098\uB514\uC544"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &999279899
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999279897}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 616554189}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &999279898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999279897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9358239990ec3d54c969bc30e9ed47d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
+  _order: 0
+  _personName: "\uB098\uB514\uC544"
+  _hideNameUntilIntro: 0
+  _pronoun: "\uADF8\uB140"
+  _npc: {fileID: 2118138529}
+  _dialogueCsv: {fileID: 4900000, guid: 6eeede19c73f4d75b3058d6fe3b3ef0a, type: 3}
+  _returnToStartChoice: 0
+  _fragmentGroups: []
+  _mazeSeed: 7
+  _gateFlags: []
+  _doubtFlag: 
+  _irisPattern: []
+  _startInGaze: 0
+  _showGazeStart: 0
+  _lastLayerOrder: []
+  _abyssGateAfter: 
+  _lastLayerSeeds: 
+  _startEmotion: 1
+  _emotionLooks:
+  - _emotion: 0
+    _lidClosed: 0.08
+    _irisTint: {r: 0.6, g: 0.75, b: 0.85, a: 0.12}
+    _trembleDistance: 0
+    _trembleSpeed: 28
+    _gazeShift: {x: 0, y: 0}
+    _tearLevel: 0
+  - _emotion: 1
+    _lidClosed: 0.16
+    _irisTint: {r: 0.5, g: 0.62, b: 0.75, a: 0.3}
+    _trembleDistance: 0.006
+    _trembleSpeed: 34
+    _gazeShift: {x: -0.06, y: -0.01}
+    _tearLevel: 0
+  - _emotion: 2
+    _lidClosed: 0.04
+    _irisTint: {r: 0.8, g: 0.92, b: 1, a: 0.25}
+    _trembleDistance: 0.03
+    _trembleSpeed: 46
+    _gazeShift: {x: 0.03, y: 0}
+    _tearLevel: 0
+  - _emotion: 3
+    _lidClosed: 0.14
+    _irisTint: {r: 0.35, g: 0.45, b: 0.75, a: 0.3}
+    _trembleDistance: 0.01
+    _trembleSpeed: 16
+    _gazeShift: {x: 0, y: -0.03}
+    _tearLevel: 0.25
+  - _emotion: 4
+    _lidClosed: 0.04
+    _irisTint: {r: 0.85, g: 0.92, b: 1, a: 0.12}
+    _trembleDistance: 0
+    _trembleSpeed: 28
+    _gazeShift: {x: 0, y: 0}
+    _tearLevel: 0.1
+  _mazeColor: {r: 1, g: 1, b: 1, a: 0}
+  _introMessage: "{client|\uC774/\uAC00} \uB9DE\uC740\uD3B8\uC5D0 \uC549\uC544 \uC788\uB2E4.
+    \uB208\uC744 \uB4E4\uC5EC\uB2E4\uBCF4\uBA74 \uB9C8\uC74C\uC18D\uC73C\uB85C \uB4E4\uC5B4\uAC08
+    \uC218 \uC788\uB2E4."
+  _idleSituation: "{client|\uC774/\uAC00} \uB300\uB2F5\uC744 \uAE30\uB2E4\uB9B0\uB2E4.
+    \uBB34\uB98E \uC704\uC758 \uC190\uAC00\uB77D\uC774 \uC26C\uC9C0 \uC54A\uB294\uB2E4."
+  _abyssMessage: "{client_pron}\uC758 \uB9C8\uC74C \uC18D \uC2EC\uC5F0\uC5D0 \uB4E4\uC5B4\uC654\uB2E4.\n\uAC00\uC7A5
+    \uAE4A\uC740 \uACF3\uC5D0\uC11C \uBB34\uC5B8\uAC00\uAC00 \uBC18\uC9DD\uC778\uB2E4."
+  _entryLine: 
+  _endings: []
+  _continueCase: {fileID: 0}
+  _continueEnding: truth
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
