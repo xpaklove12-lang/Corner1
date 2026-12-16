@@ -1,6 +1,6 @@
-# [개발중] 연출 편집기와 첫 효과 열 가지
+# [완료] 연출 편집기와 첫 효과 열 가지
 
-대상: FX-01, FX-02, FX-03, FX-04, FX-05, FX-06, FX-07, FX-08, FX-09, FX-10, FX-11, FX-12, FX-13, FX-14, FX-15, FX-16, FX-17, FX-18, FX-19 · 영역: [연출 효과](../specs/fx.md)
+대상: FX-01, FX-02, FX-03, FX-04, FX-05, FX-06, FX-07, FX-08, FX-09, FX-10, FX-11, FX-12, FX-13, FX-14, FX-15, FX-16, FX-17, FX-18, FX-19 · 영역: [연출 효과](../../specs/fx.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -380,4 +380,25 @@ Unity 메뉴 EyeMaze > 연출 편집기를 열면 왼쪽에 연출을 붙일 대
 
 ## 결과
 
-완료할 때 쓴다.
+- 바꾼 문서: 영역 스펙 `docs/specs/fx.md`(FX-01~FX-19 기능, 주의, 하지 않는 것, 구성, 코드 단서), 이 작업 문서.
+- FX-01: `FxEditorWindow`(줄 목록, 따라가기, 멈춤/계속, 같은 글 경고), `FxSceneJump`(그 장면으로, 선택지 고르기, 앞 줄 넘기기, 미로 대화 넘기기), `FxLineSource`(대사 CSV 줄 목록).
+- FX-02: `FxEffect`(공통 값과 세기 곡선), `FxDraft`(편집 사본), `FxLabelDrawer`, `FxEditorWindow`(시간 줄, 약·중·강, 미리보기, 적용, 되돌리기).
+- FX-03: `FxPreset`, `FxEditorWindow`의 묶음 갈래.
+- FX-04: `GameFx.NoteLine`(`DialogueUI`에서 부름), `FxPlayer.PlayLine`, `FxRendererFeature`.
+- FX-05: `FxWiggle`, `FxZoomIn`, `FxZoomOut`.
+- FX-06: `FxScreenFlash`, `FxFadeOutIn`, `FxFadeInOut`, `FxColorOverlay.shader`.
+- FX-07: `FxGaussianBlur`, `FxDepthOfField`, `FxZoomBlur`, `FxRadialBlur`, `FxBlur.shader`, `FxZoomBlur.shader`, `FxRadialBlur.shader`.
+- FX-08: `FxElement`, `FxElementState`, `FxScreenPicker`, `FxMask.shader`.
+- FX-09: `FxReset`, `FxPlayer.FireReset`, `FxPlayer.RestoreLingering`.
+- FX-10: `FxGrayscale`, `FxVignette`, `FxChromaticAberration`, `FxLetterbox`, `FxLens.shader`.
+- FX-11: `FxHandheld`, `FxPunchIn`, `FxTint`.
+- FX-12: `FxBlink`, `FxShockwave`, `FxGlitch`, `FxCatalog`(찾기와 설명 글), `FxEditorWindow`의 복사·붙여넣기.
+- FX-13: `FxKenBurns`, `FxInvert`, `FxWave`, `FxSpeedLines`.
+- FX-14: `FxDutchAngle`, `FxIris`, `FxSepia`.
+- FX-15: `FxWhipPan`, `FxSpotlight`, `FxImpactFrame`.
+- FX-16: `FxHop`, `FxBrightnessContrast`, `FxHeatHaze`, `FxPosterize`.
+- FX-17: `FxColorTemperature`.
+- FX-18: `FxLightLeak`, `FxTwirl`, `FxDuotone`.
+- FX-19: `FxEditorWindow.DrawLostCues`, `FxEditorWindow.MoveLostCue`, `FxEditorWindow.DeleteLostCue`, `FxDialogueWatcher`.
+- 확인한 것: 컴파일(Unity 컴파일 오류 0, 셰이더 오류 없음). eval 회귀(효과 42개 훑기, 적용 되돌리기 네 경우, 앞 줄 지속 효과 다시 걸기). Play(EyeMazeTest, Facility_Maze gate1_press, 뒤쪽 실행): 그 장면으로 11줄, 앞 줄 지속 효과 다시 걸기(앞으로·뒤로·Reset), 적용과 Ctrl+Z·Ctrl+Y, 미리보기 멈춤, 대사 바뀜 뒤 다시 켜기, 시간 줄 막대 창 캡처. 감시자 검토 반영.
+- 확인하지 못한 것: 시간 줄 막대를 마우스로 끄는 동안 눈금 길이가 그대로이고 막대가 마우스를 따라가는지. 포커스 없이 마우스 입력을 보낼 수 없어 사용자 확인으로 남겼다. 효과별 화면 모습은 이번 Play 확인에서 Sepia와 Vignette만 다시 캡처로 봤다.
