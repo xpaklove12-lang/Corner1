@@ -23,6 +23,8 @@ namespace EyeMaze
         public static BriefingStage Briefing { get; set; }
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
+        /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
+        public static bool CameFromReader => _entered != NONE || Briefing == BriefingStage.Practicing;
         /// <summary>들어간 눈의 단서들. 씬 문구 key이고, 판독기를 거치지 않았으면 비어 있다</summary>
         public static string[] CarriedClues { get; private set; } = new string[0];
         /// <summary>들어간 눈에서 판마다 얻는 조각 플래그. 조각이 정해지지 않은 눈이면 비어 있다</summary>

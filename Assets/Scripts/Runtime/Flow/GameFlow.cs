@@ -76,6 +76,8 @@ namespace EyeMaze
         [SerializeField] private bool _guestLeavesAfterEnding;
         [Tooltip("켜면 손님이 나간 뒤 상담 기록이나 다음 씬 없이 이 방에 그대로 남는다")]
         [SerializeField] private bool _staysAfterGuestLeaves;
+        [Tooltip("켜면 대화가 다음 씬(@next)을 부를 때 화면을 어둡게 하지 않고 미리 불러만 둔다. 화면을 이어 주는 쪽이 다 이어졌을 때 씬을 바꾼다")]
+        [SerializeField] private bool _cutsToNextScene;
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
         // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
         [SerializeField] private MonitorUI _hologram;
@@ -360,7 +362,8 @@ namespace EyeMaze
                     _fade = Mathf.MoveTowards(_fade, _fadeTarget, FadeSpeed() * dt);
                     if (_director != null && _director.NextSceneRequested)
                     {
-                        BeginNextScene();
+                        if (_cutsToNextScene) PrepareCutFromTalk();
+                        else BeginNextScene();
                         break;
                     }
                     if (_director != null) FlowCam.FollowGateReveal(EyeCamPos, _eyeCamSize, _gateCloseUpSize, _director.Gates.RevealZoom, _director.Gates.RevealTarget);
@@ -556,7 +559,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// PrepareCutScene으로 부른 씬이 다 불러졌으면 그 씬으로 바로 바꾼다.
+        /// 대화를 끝내고, 화면을 어둡게 하지 않고 정해 둔 다음 씬으로 이어 넘어갈 준비를 한다. 대화 칸을 감추고 엔진 소리를 잦아들게 하며 씬을 뒤에서 미리 부른다.
+        /// 씬 전환의 다음 씬을 사용하며, 흐름 상태와 디렉터 입력, IsCutting, 씬 전환 상태를 바꾼다.
+        /// </summary>
+        private void PrepareCutFromTalk()
+        {
+            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            _state = State.SceneOut;
+            _director.SetInputEnabled(false);
+            IsCutting = true;
+            _transition.PreloadNext();
+        }
+
+        /// <summary>
+        /// PrepareCutScene이나 PrepareCutFromTalk으로 부른 씬이 다 불러졌으면 그 씬으로 바로 바꾼다.
         /// 씬 전환의 미리 부르기 상태를 사용하며, 바꿨으면 true를 반환한다.
         /// </summary>
         public bool TryCutScene()

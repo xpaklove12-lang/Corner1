@@ -45,7 +45,7 @@ namespace EyeMaze
             // 다른 씬으로 어두워지는 동안에는 떠나기 직전의 UI를 그대로 둔다. 필드나 게임오버에서 떠날 때 지난 대화가 다시 보이지 않게 한다.
             if (_flow.CurrentState == GameFlow.State.SceneOut) enc = _encShownBeforeLeave;
             _encShownBeforeLeave = enc;
-            SetGroup(_encounterGroup, enc);
+            SetGroup(_encounterGroup, enc && !_flow.IsCutting);
             SetGroup(_fieldGroup, !enc && !_flow.IsCutting);
 
             if (!enc)

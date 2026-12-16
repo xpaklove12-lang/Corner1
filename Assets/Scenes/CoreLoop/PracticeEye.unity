@@ -1318,7 +1318,7 @@ PrefabInstance:
       objectReference: {fileID: 2088589430}
     - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: _stages.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3139322846235074676, guid: db795ab3c56c7a949a8672879c2280f9, type: 3}
       propertyPath: '_stages.Array.data[0]'
@@ -2501,7 +2501,6 @@ MonoBehaviour:
   _dialogue: {fileID: 2088589431}
   _note: {fileID: 609051608}
   _stages:
-  - _flag: 
   - _flag: 
   - _flag: 
   - _flag: practice_sample

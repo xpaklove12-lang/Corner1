@@ -17,14 +17,14 @@ namespace EyeMaze
         [SerializeField] private Client _visitor;
         [Tooltip("동료와의 대화")]
         [SerializeField] private ClientCase _case;
+        [Tooltip("연습할 때 교보재 속으로 들어갈 판독기")]
+        [SerializeField] private EyeReader _reader;
 
         [Header("연습한 뒤")]
         [Tooltip("연습하고 돌아왔을 때만 앞에 붙는 말의 엔딩 id")]
         [SerializeField] private string _practicedEnding = "practiced";
         [Tooltip("연습을 했든 안 했든 나오는 마지막 말의 엔딩 id. 다 넘기면 동료가 나간다")]
         [SerializeField] private string _lastEnding = "arrived";
-        [Tooltip("연습하러 갈 때 방의 엔진 소리가 잦아드는 시간(초)")]
-        [SerializeField, Min(0f)] private float _roomSoundFadeSeconds = 1.5f;
 
         [Header("들고 온 판독기")]
         [Tooltip("책상에 놓일 판독기 전체. 씬에 놓아 둔 자리가 내려놓을 자리다")]
@@ -99,7 +99,8 @@ namespace EyeMaze
                 WatchPractice();
                 return;
             }
-            if (_flow.Fade > 0f) return;
+            // 연습하고 돌아왔으면 교보재에서 책상까지 다 물러난 뒤에 말을 잇는다.
+            if (_flow.Fade > 0f || !_reader.IsAtDesk) return;
             _started = true;
             if (EyeReaderProgress.Briefing == EyeReaderProgress.BriefingStage.Practicing) ResumeAfterPractice();
             else _flow.BeginArrival(_visitor);
@@ -178,14 +179,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화에서 연습을 골라 다음 씬으로 넘어가기 시작하면 연습하러 갔다고 기억한다.
-        /// 디렉터의 다음 씬 요청을 사용하며, 장면이 어디까지 왔는지의 기억과 방의 엔진 소리를 바꾼다.
+        /// 대화에서 연습을 고르면 연습하러 갔다고 기억하고, 판독기의 교보재 속으로 들어가게 한다.
+        /// 디렉터의 다음 씬 요청을 사용하며, 장면이 어디까지 왔는지의 기억과 판독기의 상태를 바꾼다.
         /// </summary>
         private void WatchPractice()
         {
             if (EyeReaderProgress.Briefing != EyeReaderProgress.BriefingStage.NotStarted || !_flow.Director.NextSceneRequested) return;
             EyeReaderProgress.Briefing = EyeReaderProgress.BriefingStage.Practicing;
-            GameSound.StopLoop(SoundLoop.RoomEngine, _roomSoundFadeSeconds);
+            // 줄 번호가 대화와 맞지 않았어도 들여다볼 것이 있게 한다.
+            PlaceMachine();
+            _sampleShown = true;
+            _reader.EnterSample();
         }
 
         /// <summary>

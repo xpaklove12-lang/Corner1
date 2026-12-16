@@ -63,7 +63,8 @@ namespace EyeMaze
             _amount = Mathf.MoveTowards(_amount, Goal(), Time.deltaTime / _fillSeconds);
             if (!Mathf.Approximately(_progressBar.anchorMax.x, _amount)) _progressBar.anchorMax = new Vector2(_amount, 1f);
 
-            if (_reader.IsEntering && !_carried)
+            // 기계눈이 들어오기 전에 들어가는 것은 연습이라 넘길 단서와 조각이 없다.
+            if (_reader.IsEntering && _reader.HasEye && !_carried)
             {
                 _carried = true;
                 EyeReaderProgress.CarryToMaze(_reader.SelectedClues, _reader.SelectedFragments, _reader.SelectedMazeCount);
