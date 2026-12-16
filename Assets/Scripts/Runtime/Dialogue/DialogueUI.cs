@@ -101,6 +101,8 @@ namespace EyeMaze
         [NonSerialized] private readonly List<Button> _revealRows = new List<Button>();
         // 대화 칸 글과 상황 창 글이 바뀔 때 앞 줄 소리를 끊으려고 지난 프레임의 글 추가
         [NonSerialized] private string _shownLineKey;
+        // 대화 칸이 다 올라와 글이 보인 줄만 연출에 알리려고 마지막으로 알린 줄 추가
+        [NonSerialized] private string _fxLineKey;
         // 매 프레임 IDialogueHost가 채우는 보일 내용
         [NonSerialized] private readonly DialogueView _view = new DialogueView();
 
@@ -247,6 +249,12 @@ namespace EyeMaze
             {
                 _shownLineKey = lineKey;
                 GameSound.NoteDialogueTextChanged();
+            }
+            // 바뀐 줄의 원래 글로 그 줄에 붙은 연출을 재생하도록 알림 추가. 대화 칸이 올라오는 동안은 글이 비어 있어 다 올라온 뒤에 알린다.
+            if (Application.isPlaying && lineKey != _fxLineKey && (raw.Length == 0 || _dialoguePanel.IsRaised))
+            {
+                _fxLineKey = lineKey;
+                GameFx.NoteLine(raw, ModalInput.IsOpen(Modal.Situation) ? _view.Situation : "");
             }
             if (_markSpeech && Application.isPlaying)
                 UpdateNameBox(speech && _dialoguePanel.IsRaised, _view.SpeakerName);
