@@ -109,8 +109,12 @@ namespace EyeMaze
             // 줄 소리를 끊는 시각 칸 추가
             [Tooltip("대화 줄 소리를 낸 순간부터 끊기까지 초. 0이면 글 기다림과 같다. 독백 줄에는 쓰지 않는다")]
             [SerializeField, Min(0f)] private float _soundCutSeconds;
+            // 줄 소리를 연출 편집기의 효과음 상자가 내게 하는 칸 추가
+            [Tooltip("켜면 이 줄의 소리는 연출 편집기에서 그 줄에 둔 효과음 상자(이 신호의 소리 설정 규칙을 따르는 상자)가 내고, 여기서는 글 순서와 줄 소리 끊기만 정한다")]
+            [SerializeField] private bool _soundFromBox;
 
             public LineTextOrder Order => _order;
+            public bool SoundFromBox => _soundFromBox;
             public string PauseAfter => _pauseAfter;
             public float TextWaitSeconds => _textWaitSeconds;
             public float SoundCutSeconds => _soundCutSeconds > 0f ? _soundCutSeconds : _textWaitSeconds;
@@ -233,6 +237,21 @@ namespace EyeMaze
         {
             foreach (LoopEntry e in _loops)
                 if (e.Loop == loop) return e;
+            return null;
+        }
+
+        // 상자가 씬 기본 소리로 깐 이벤트의 깔리는 소리 칸을 찾는 메서드 추가
+        /// <summary>
+        /// 이벤트가 같은 깔리는 소리 칸을 찾는다. 같은 이벤트가 여럿이면 앞의 칸을 쓴다.
+        /// guid(FMOD 이벤트 GUID)와 _loops를 사용하며, 찾은 칸(없으면 null)을 반환한다.
+        /// </summary>
+        public LoopEntry FindLoopByEvent(FMOD.GUID guid)
+        {
+            foreach (LoopEntry e in _loops)
+            {
+                FMOD.GUID g = e.Event.Guid;
+                if (g.Data1 == guid.Data1 && g.Data2 == guid.Data2 && g.Data3 == guid.Data3 && g.Data4 == guid.Data4) return e;
+            }
             return null;
         }
 

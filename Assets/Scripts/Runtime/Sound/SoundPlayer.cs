@@ -56,6 +56,23 @@ namespace EyeMaze
             public object Owner;
             /// <summary>상자의 끄기로 소리만 꺼 둔 코드 소리인지. 효과 없애기로는 돌아오지 않고, 그 상자보다 앞 줄로 장면 가기를 하거나 코드가 다시 켜면 돌아온다</summary>
             public bool Silenced;
+            // 상자 소리가 따르는 소리 설정 신호와, 깔리는 소리 번호가 정해졌는지 표시 추가
+            /// <summary>상자 효과음이 Cue 신호의 소리 설정 규칙을 따르는지. 그 신호를 끊는 일이 이 소리도 끊는다</summary>
+            public bool Ruled;
+            /// <summary>Loop가 정해진 깔리는 소리인지. 상자가 씬 기본 소리로 깐 소리는 같은 이벤트의 깔리는 소리 칸이 있을 때만 정해진다</summary>
+            public bool HasLoop;
+        }
+
+        // 줄 소리 자리에 붙잡아 둔 상자 소리 추가
+        /// <summary>내기 전에 붙잡아 둔 상자 효과음 하나</summary>
+        private struct HeldSound
+        {
+            public EventReference Event;
+            public float Volume;
+            public float Pitch;
+            public object Owner;
+            public bool Ruled;
+            public SoundCue Cue;
         }
 
         /// <summary>기다렸다가 낼 한 번 나는 소리</summary>
@@ -110,6 +127,18 @@ namespace EyeMaze
         private float _nextTextBlipAt;
         // 끊은 줄 소리가 다 잦아드는 시각 추가
         private float _lineFadingUntil;
+        // 상자가 낸 대화 줄 소리. 같은 신호를 쓰는 다음 줄 소리를 끊지 않도록 신호 대신 이 소리를 끊는다.
+        private Voice _lineVoice;
+        // 줄 소리 자리: 대사 장면이나 시작 독백 줄이 뜨면 열고, 같은 신호 규칙을 따르는 상자 소리가 오면 그 줄 소리로 다룬다.
+        private bool _slotOpen;
+        private int _slotSerial;
+        private SoundCue _slotCue;
+        private SoundSettings.LineTextTiming _slotTiming;
+        private bool _slotMonologue;
+        private bool _slotTaken;
+        private bool _slotPauseReached;
+        private bool _slotHasHeld;
+        private HeldSound _slotHeld;
         // 찾지 못했다고 이미 알린 이벤트
         private readonly HashSet<string> _warned = new HashSet<string>();
         // FMOD를 시작하지 못했으면 더는 부르지 않는다.
@@ -174,11 +203,27 @@ namespace EyeMaze
             if (_disabled || entry == null || entry.Event.IsNull) return;
             // 글자 소리 전체 크기 적용
             if (cue == SoundCue.TextBlip) volume *= _settings.TextBlipBaseVolume;
+            // 규칙 판정을 상자 효과음과 같은 곳에서 하도록 PassCueRules로 옮김
+            if (!PassCueRules(cue, entry, ignoreMinInterval)) return;
+            // 편집기 멈춤 동안에는 한 번 나는 소리를 내지 않는다. 멈춘 채 만들어 두면 풀 때 한꺼번에 난다.
+            if (PauseClock.Paused) return;
+            if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = PauseClock.Now + entry.DelaySeconds, Volume = volume });
+            else PlayNow(cue, entry.Event, volume);
+        }
+
+        // 신호 규칙을 소리 설정 소리와 상자 효과음이 함께 쓰도록 메서드 추가
+        /// <summary>
+        /// 신호의 소리 설정 규칙을 거친다. 최소 간격 안에 다시 왔거나 같은 순간에 이 소리를 끊는 소리가 났으면 막는다.
+        /// 통과하면 이 신호를 낸 시각을 적고, 같은 순간에 먼저 난 이 소리가 끊는 소리를 멈추고, 소리 요청을 알리고, 뒤 글 기다림을 건다.
+        /// cue, entry(그 신호의 설정 칸), ignoreMinInterval을 사용하며, 통과하면 true를 반환하고 _lastPlayAt, 재생 중인 소리, 글 찍기 기다림을 바꾼다.
+        /// </summary>
+        private bool PassCueRules(SoundCue cue, SoundSettings.CueEntry entry, bool ignoreMinInterval)
+        {
             float now = PauseClock.Now;
             // 독백을 한 번에 넘길 때의 글자 소리가 직전 글자 소리 간격에 막히지 않게 간격 무시 옵션 추가
-            if (!ignoreMinInterval && entry.MinIntervalSeconds > 0f && _lastPlayAt.TryGetValue(cue, out float last) && now - last < entry.MinIntervalSeconds) return;
+            if (!ignoreMinInterval && entry.MinIntervalSeconds > 0f && _lastPlayAt.TryGetValue(cue, out float last) && now - last < entry.MinIntervalSeconds) return false;
             // 같은 순간에 이 소리를 끊는 소리가 이미 났으면 내지 않도록 추가
-            if (CutByRecent(cue, now)) return;
+            if (CutByRecent(cue, now)) return false;
             _lastPlayAt[cue] = now;
             // 같은 순간에 먼저 난, 이 소리가 끊는 소리를 바로 멈추도록 추가
             foreach (SoundCue cut in entry.Cuts)
@@ -186,10 +231,7 @@ namespace EyeMaze
             CueRequested?.Invoke(cue);
             // 이 소리 뒤에 찍히는 글이 소리와 겹치지 않게 기다리도록 추가
             if (entry.TextHoldSeconds > 0f) Typewriter.HoldAll(entry.TextHoldSeconds);
-            // 편집기 멈춤 동안에는 한 번 나는 소리를 내지 않는다. 멈춘 채 만들어 두면 풀 때 한꺼번에 난다.
-            if (PauseClock.Paused) return;
-            if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = now + entry.DelaySeconds, Volume = volume });
-            else PlayNow(cue, entry.Event, volume);
+            return true;
         }
 
         // 배속별 간격으로 글자 소리를 내는 메서드 추가
@@ -211,7 +253,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 재생 중인 그 신호의 소리를 모두 끊을 때 잦아드는 시간 동안 줄여 멈추고, 아직 기다리는 그 신호도 지운다.
+        /// 재생 중인 그 신호의 소리를 모두 끊을 때 잦아드는 시간 동안 줄여 멈추고, 아직 기다리는 그 신호도 지운다. 그 신호 규칙을 따르는 게임 쪽 상자 효과음도 끊는다.
         /// cue와 _settings.StopFadeSeconds를 사용하며, 기다리는 소리 목록과 재생 중인 소리의 음량 변화를 바꾼다.
         /// </summary>
         public void Stop(SoundCue cue)
@@ -219,6 +261,9 @@ namespace EyeMaze
             _pending.RemoveAll(p => p.Cue == cue);
             foreach (Voice v in _cueVoices)
                 if (v.Cue == cue) FadeOut(v, _settings.StopFadeSeconds);
+            // 신호 규칙을 따르는 상자 효과음도 같은 신호로 끊도록 추가
+            foreach (Voice v in _boxVoices)
+                if (v.Ruled && !v.Preview && v.Cue == cue) FadeOut(v, _settings.StopFadeSeconds);
         }
 
         // 같은 순간에 끊긴 소리인지 보는 메서드 추가
@@ -236,7 +281,7 @@ namespace EyeMaze
 
         // 소리를 잦아듦 없이 바로 멈추는 메서드 추가
         /// <summary>
-        /// 그 신호의 기다리는 소리를 지우고 재생 중인 소리를 바로 멈춘다.
+        /// 그 신호의 기다리는 소리를 지우고 재생 중인 소리를 바로 멈춘다. 그 신호 규칙을 따르는 게임 쪽 상자 효과음도 멈춘다.
         /// cue를 사용하며, 기다리는 소리 목록과 재생 중인 소리의 음량을 바꾼다.
         /// </summary>
         public void StopNow(SoundCue cue)
@@ -244,6 +289,9 @@ namespace EyeMaze
             _pending.RemoveAll(p => p.Cue == cue);
             foreach (Voice v in _cueVoices)
                 if (v.Cue == cue) FadeOut(v, 0f);
+            // 신호 규칙을 따르는 상자 효과음도 같은 신호로 멈추도록 추가
+            foreach (Voice v in _boxVoices)
+                if (v.Ruled && !v.Preview && v.Cue == cue) FadeOut(v, 0f);
         }
 
         /// <summary>
@@ -254,7 +302,8 @@ namespace EyeMaze
         {
             foreach (Voice v in _loopVoices)
             {
-                if (v.Loop != loop || v.Stopping || !v.Instance.isValid()) continue;
+                // 상자가 씬 기본 소리로 깐 소리 중 깔리는 소리 번호가 없는 것은 건너뛰도록 HasLoop 확인 추가
+                if (!v.HasLoop || v.Loop != loop || v.Stopping || !v.Instance.isValid()) continue;
                 if (!v.Silenced) return;
                 // 상자가 소리만 꺼 둔 소리를 코드가 다시 켜면, 꺼 두기 전처럼 새로 깔아 처음부터 들리게 한다.
                 FadeOut(v, 0f);
@@ -266,6 +315,7 @@ namespace EyeMaze
             {
                 Instance = instance,
                 Loop = loop,
+                HasLoop = true,
                 Volume = fade ? 0f : 1f,
                 Target = 1f,
                 Speed = fade ? 1f / entry.FadeInSeconds : 0f,
@@ -304,13 +354,14 @@ namespace EyeMaze
         public void StopLoop(SoundLoop loop, float fadeSeconds)
         {
             foreach (Voice v in _loopVoices)
-                if (v.Loop == loop) FadeOut(v, fadeSeconds);
+                if (v.HasLoop && v.Loop == loop) FadeOut(v, fadeSeconds);
         }
 
         /// <summary>
         /// 대사 장면 글이 화면에 뜰 때 그 장면에 정한 소리를 그 장면의 글 순서대로 낸다. 정한 소리가 없으면 아무것도 하지 않는다.
         /// 앞 대화 줄 소리가 남아 있으면 먼저 줄여 끊는다.
-        /// sceneId, 지금 활성 씬 이름, 대사 장면 설정을 사용하며, Play가 바꾸는 상태와 글 찍기 기다림, 대화 줄 소리 상태(_lineCue, _lineSounding, _lineFrame, _lineShownSeen, _lineCutAt)를 바꾼다.
+        /// 소리를 연출 상자가 내게 정한 장면이면 소리는 내지 않고 줄 소리 자리를 연다.
+        /// sceneId, 지금 활성 씬 이름, 대사 장면 설정을 사용하며, Play가 바꾸는 상태와 글 찍기 기다림, 대화 줄 소리 상태(_lineCue, _lineSounding, _lineFrame, _lineShownSeen, _lineCutAt)와 줄 소리 자리를 바꾼다.
         /// </summary>
         public void NoteSceneLine(string sceneId)
         {
@@ -319,7 +370,9 @@ namespace EyeMaze
             CutSceneLineSound(true);
             _lineFrame = Time.frameCount;
             _lineShownSeen = false;
-            PlayWithText(cue, timing, false);
+            // 소리를 상자가 내는 장면은 줄 소리 자리만 열도록 추가
+            if (timing.SoundFromBox) OpenLineSlot(cue, timing, false);
+            else PlayWithText(cue, timing, false);
         }
 
         // 대화 칸 글이 바뀌면 앞 줄 소리를 끊는 메서드 추가
@@ -340,19 +393,100 @@ namespace EyeMaze
 
         // 대화 줄 소리를 줄여 끊는 메서드 추가
         /// <summary>
-        /// 대화 줄에서 낸 소리가 아직 나면 소리 설정의 끊는 시간 동안 줄여 멈추고, 끊을 시각을 지운다.
+        /// 대화 줄에서 낸 소리가 아직 나면 소리 설정의 끊는 시간 동안 줄여 멈추고, 끊을 시각을 지운다. 열린 줄 소리 자리도 닫는다.
         /// releaseHold가 참이면 그 줄의 소리 먼저 기다림도 풀어, 다음 글이 남은 기다림 때문에 늦게 뜨지 않게 한다.
-        /// _lineSounding, _lineCue, releaseHold를 사용하며, _lineSounding, _lineCutAt, _lineFadingUntil, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
+        /// _lineSounding, _lineCue, _lineVoice, releaseHold를 사용하며, _lineSounding, _lineCutAt, _lineFadingUntil, _lineVoice, 줄 소리 자리, 재생 중인 소리의 음량 변화, 글 찍기 기다림을 바꾼다.
         /// </summary>
         private void CutSceneLineSound(bool releaseHold)
         {
             _lineCutAt = 0f;
+            // 다음 글이 뜨거나 끊는 시각이 지나면 그 줄의 소리 자리도 닫도록 추가
+            CloseLineSlot();
             if (!_lineSounding) return;
             _lineSounding = false;
             // 잦아드는 동안에도 글자 소리가 겹치지 않게 한다.
             _lineFadingUntil = PauseClock.Now + _settings.StopFadeSeconds;
-            Stop(_lineCue);
+            // 상자가 낸 줄 소리는 그 소리만 끊도록 추가
+            if (_lineVoice != null) FadeOut(_lineVoice, _settings.StopFadeSeconds);
+            else Stop(_lineCue);
+            _lineVoice = null;
             if (releaseHold) Typewriter.ReleaseHold();
+        }
+
+        // 줄 소리 자리를 여는 메서드 추가
+        /// <summary>
+        /// 대사 장면이나 시작 독백 줄이 뜰 때 소리는 내지 않고 그 줄의 소리 자리를 연다. 소리 먼저면 글을 지금처럼 기다리게 하고, 글 중간 멈춤이면 글이 정한 조각에서 멈추게 한다.
+        /// 같은 신호 규칙을 따르는 상자 효과음이 오면 PlayBoxSound가 이 자리의 줄 소리로 낸다. 독백이면 소리 설정의 그 신호 길이만큼 넘김을 먼저 막는다.
+        /// cue, timing, monologue를 사용하며, 줄 소리 자리, 글 찍기 기다림, _monologueSoundUntil을 바꾼다.
+        /// </summary>
+        private void OpenLineSlot(SoundCue cue, SoundSettings.LineTextTiming timing, bool monologue)
+        {
+            CloseLineSlot();
+            _slotOpen = true;
+            int serial = ++_slotSerial;
+            _slotCue = cue;
+            _slotTiming = timing;
+            _slotMonologue = monologue;
+            _slotTaken = false;
+            _slotPauseReached = false;
+            if (timing.Order == SoundSettings.LineTextOrder.PauseInText)
+            {
+                Typewriter.PauseAfter(timing.PauseAfter, timing.TextWaitSeconds, () => OnSlotPauseReached(serial));
+                return;
+            }
+            if (timing.Order == SoundSettings.LineTextOrder.SoundFirst) Typewriter.HoldAll(timing.TextWaitSeconds);
+            // 상자 소리가 오기 전에 넘어가지 않게 소리 설정의 그 신호 길이로 먼저 막는다.
+            if (monologue) _monologueSoundUntil = Mathf.Max(_monologueSoundUntil, PauseClock.Now + CueSeconds(cue));
+        }
+
+        // 줄 소리 자리를 닫는 메서드 추가
+        /// <summary>
+        /// 줄 소리 자리를 닫고, 글이 멈추기를 기다리며 붙잡아 둔 상자 소리를 버린다.
+        /// 입력값은 없으며, _slotOpen과 _slotHasHeld를 바꾼다.
+        /// </summary>
+        private void CloseLineSlot()
+        {
+            _slotOpen = false;
+            _slotHasHeld = false;
+        }
+
+        // 글 중간 멈춤에 닿으면 붙잡아 둔 줄 소리를 내는 메서드 추가
+        /// <summary>
+        /// 글이 정한 조각에서 멈추면 그 자리의 줄 소리를 낸다. 상자 소리가 아직 안 왔으면 오는 즉시 내도록 표시한다. 닫히거나 바뀐 자리의 알림은 무시한다.
+        /// serial(그 자리를 연 번호), 줄 소리 자리를 사용하며, _slotPauseReached, _slotHasHeld, _monologueSoundUntil, 재생 중인 소리를 바꾼다.
+        /// </summary>
+        private void OnSlotPauseReached(int serial)
+        {
+            if (serial != _slotSerial || !_slotOpen) return;
+            _slotPauseReached = true;
+            if (_slotMonologue) _monologueSoundUntil = Mathf.Max(_monologueSoundUntil, PauseClock.Now + CueSeconds(_slotCue));
+            if (!_slotHasHeld) return;
+            _slotHasHeld = false;
+            StartLineSound(_slotHeld);
+        }
+
+        // 상자 소리를 줄 소리로 내는 메서드 추가
+        /// <summary>
+        /// 줄 소리 자리에 온 상자 효과음을 신호 규칙을 거쳐 낸다. 대화 줄이면 끊는 시각과 다음 글 끊기, 글자 소리 막기를 걸고, 독백이면 그 소리 길이만큼 넘김을 막는다.
+        /// sound와 줄 소리 자리의 글 순서를 사용하며, 재생 중인 소리, _lineVoice, _lineSounding, _lineCutAt, _monologueSoundUntil을 바꾼다.
+        /// </summary>
+        private void StartLineSound(HeldSound sound)
+        {
+            SoundSettings.CueEntry entry = _settings.FindCue(sound.Cue);
+            if (entry != null && !PassCueRules(sound.Cue, entry, false)) return;
+            Voice voice = StartBoxSfx(sound, false);
+            if (voice == null) return;
+            float now = PauseClock.Now;
+            if (_slotMonologue)
+            {
+                _monologueSoundUntil = Mathf.Max(_monologueSoundUntil, now + EventSeconds(sound.Event));
+                return;
+            }
+            // 대화 줄은 글이 (다시) 뜨는 순간 남은 소리를 끊도록 그 시간을 건다. 함께 나오는 줄은 시간으로 끊지 않는다.
+            float cutAfter = _slotTiming.Order == SoundSettings.LineTextOrder.Together ? 0f : _slotTiming.SoundCutSeconds;
+            _lineVoice = voice;
+            _lineSounding = true;
+            _lineCutAt = cutAfter > 0f ? now + cutAfter : 0f;
         }
 
         // 시작 독백 줄 소리를 내는 메서드 추가
@@ -362,7 +496,10 @@ namespace EyeMaze
         /// </summary>
         public void NoteMonologueLine(int lineIndex)
         {
-            if (_settings.TryGetMonologueLineCue(lineIndex, SceneManager.GetActiveScene().name, out SoundCue cue, out SoundSettings.LineTextTiming timing)) PlayWithText(cue, timing, true);
+            if (!_settings.TryGetMonologueLineCue(lineIndex, SceneManager.GetActiveScene().name, out SoundCue cue, out SoundSettings.LineTextTiming timing)) return;
+            // 소리를 상자가 내는 줄은 줄 소리 자리만 열도록 추가
+            if (timing.SoundFromBox) OpenLineSlot(cue, timing, true);
+            else PlayWithText(cue, timing, true);
         }
 
         /// <summary>
@@ -371,10 +508,13 @@ namespace EyeMaze
         /// </summary>
         public void NoteMonologueCue(SoundCue cue)
         {
-            if (_settings.TryGetMonologueCueTiming(cue, SceneManager.GetActiveScene().name, out SoundSettings.LineTextTiming timing))
-                PlayWithText(cue, timing, true);
-            else
+            // 소리를 상자가 내는 줄은 줄 소리 자리만 열도록 추가
+            if (!_settings.TryGetMonologueCueTiming(cue, SceneManager.GetActiveScene().name, out SoundSettings.LineTextTiming timing))
                 PlayLineSound(cue, true, 0f);
+            else if (timing.SoundFromBox)
+                OpenLineSlot(cue, timing, true);
+            else
+                PlayWithText(cue, timing, true);
         }
 
         // 독백 줄 소리가 나는 동안 넘김을 막도록 묻는 프로퍼티 추가
@@ -434,10 +574,22 @@ namespace EyeMaze
         {
             SoundSettings.CueEntry entry = _settings.FindCue(cue);
             if (_disabled || entry == null || entry.Event.IsNull) return 0f;
+            // 이벤트 길이 읽기를 상자 소리와 함께 쓰도록 EventSeconds로 옮김
+            return entry.DelaySeconds + EventSeconds(entry.Event);
+        }
+
+        // 이벤트 길이를 읽는 메서드 추가
+        /// <summary>
+        /// FMOD 이벤트의 길이를 초로 읽는다.
+        /// eventRef를 사용하며, 초를 반환한다. 이벤트를 찾지 못하거나 FMOD가 시작되지 않았으면 0을 반환한다.
+        /// </summary>
+        private float EventSeconds(EventReference eventRef)
+        {
+            if (_disabled || eventRef.IsNull) return 0f;
             try
             {
-                RuntimeManager.GetEventDescription(entry.Event).getLength(out int lengthMs);
-                return entry.DelaySeconds + Mathf.Max(0, lengthMs) / 1000f;
+                RuntimeManager.GetEventDescription(eventRef).getLength(out int lengthMs);
+                return Mathf.Max(0, lengthMs) / 1000f;
             }
             catch (EventNotFoundException)
             {
@@ -459,11 +611,10 @@ namespace EyeMaze
             _sceneHandle = scene.handle;
             // 앞 씬에서 기다리던 한 번 나는 소리는 새 씬에서 나지 않게 지운다.
             _pending.Clear();
-            foreach (Voice v in _loopVoices)
-            {
-                SoundSettings.LoopEntry entry = _settings.FindLoop(v.Loop);
-                FadeOut(v, entry != null ? entry.FadeOutSeconds : 0f);
-            }
+            // 앞 씬 줄의 소리 자리가 새 씬의 상자 소리를 줄 소리로 받지 않게 닫도록 추가
+            CloseLineSlot();
+            // 상자가 씬 기본 소리로 깐 소리도 각자 정한 잦아드는 시간으로 줄이도록 StopFade를 씀
+            foreach (Voice v in _loopVoices) FadeOut(v, v.StopFade);
             // 상자가 건 소리도 앞 씬의 소리라 각자의 시간으로 잦아들게 하고, 미리보기 소리는 바로 줄여 끈다.
             foreach (Voice v in _boxVoices) FadeOut(v, v.Preview ? PREVIEW_STOP_FADE_SECONDS : v.StopFade);
             _muteTarget = 1f;
@@ -632,9 +783,139 @@ namespace EyeMaze
         /// </summary>
         public void PlayBoxSound(EventReference eventRef, float volume, float pitch, bool preview)
         {
-            if (eventRef.IsNull || (!preview && PauseClock.Paused) || !TryCreate(eventRef, out EventInstance instance)) return;
-            Voice voice = new Voice { Instance = instance, Box = true, Preview = preview, Event = eventRef.Guid, Base = volume, StopFade = BOX_SFX_STOP_FADE_SECONDS };
-            StartVoice(voice, pitch);
+            PlayBoxSound(eventRef, volume, pitch, preview, null, false, default);
+        }
+
+        // 건 상자를 기억하고 소리 설정 규칙을 따르는 상자 효과음 입구 추가
+        /// <summary>
+        /// 연출 효과음 상자의 소리를 한 번 낸다. 게임 쪽 소리는 편집기 멈춤 동안 내지 않는다.
+        /// 게임 쪽이고 ruled가 참이면 rule 신호의 소리 설정 규칙(최소 간격, 끊기, 뒤 글 기다림, 소리 요청 알림)을 거친다.
+        /// 열린 줄 소리 자리의 신호와 같으면 그 줄 소리로 내고, 글 중간 멈춤이면 글이 멈출 때까지 붙잡는다.
+        /// eventRef, volume, pitch, preview, owner(건 상자, 그 상자 소리만 끌 때 씀), ruled, rule을 사용하며, 상자 소리 목록과 줄 소리 자리를 바꾼다.
+        /// </summary>
+        public void PlayBoxSound(EventReference eventRef, float volume, float pitch, bool preview, object owner, bool ruled, SoundCue rule)
+        {
+            if (eventRef.IsNull || (!preview && PauseClock.Paused) || _disabled) return;
+            HeldSound sound = new HeldSound { Event = eventRef, Volume = volume, Pitch = pitch, Owner = owner, Ruled = ruled && !preview, Cue = rule };
+            if (sound.Ruled && _slotOpen && !_slotTaken && _slotCue == rule)
+            {
+                _slotTaken = true;
+                if (_slotTiming.Order == SoundSettings.LineTextOrder.PauseInText && !_slotPauseReached)
+                {
+                    _slotHeld = sound;
+                    _slotHasHeld = true;
+                    return;
+                }
+                // 소리 먼저인 줄은 상자 소리가 늦게 와도 소리와 글 사이가 전과 같게 다시 건다. 글 기다림은 소리 설정의 기다림을 포함한 값이라 그만큼 뺀다.
+                if (_slotTiming.Order == SoundSettings.LineTextOrder.SoundFirst)
+                {
+                    SoundSettings.CueEntry slotEntry = _settings.FindCue(rule);
+                    Typewriter.HoldAll(_slotTiming.TextWaitSeconds - (slotEntry != null ? slotEntry.DelaySeconds : 0f));
+                }
+                StartLineSound(sound);
+                return;
+            }
+            if (sound.Ruled)
+            {
+                SoundSettings.CueEntry entry = _settings.FindCue(rule);
+                if (entry != null && !PassCueRules(rule, entry, false)) return;
+            }
+            StartBoxSfx(sound, preview);
+        }
+
+        // 상자 효과음 소리를 만들어 시작하는 메서드 추가
+        /// <summary>
+        /// 상자 효과음 하나를 만들어 시작하고 상자 소리 목록에 넣는다. 신호 규칙을 따르는 소리는 소리 설정의 끊는 시간으로 잦아든다.
+        /// sound와 preview를 사용하며, 만든 소리(만들지 못하면 null)를 반환하고 상자 소리 목록을 바꾼다.
+        /// </summary>
+        private Voice StartBoxSfx(HeldSound sound, bool preview)
+        {
+            if (!TryCreate(sound.Event, out EventInstance instance)) return null;
+            Voice voice = new Voice
+            {
+                Instance = instance, Box = true, Preview = preview, Event = sound.Event.Guid, Base = sound.Volume, Owner = sound.Owner,
+                Ruled = sound.Ruled, Cue = sound.Cue, StopFade = sound.Ruled ? _settings.StopFadeSeconds : BOX_SFX_STOP_FADE_SECONDS,
+            };
+            StartVoice(voice, sound.Pitch);
+            return voice;
+        }
+
+        // 상자 하나가 낸 소리만 끄는 입구 추가
+        /// <summary>
+        /// owner 상자가 낸 소리를 각자의 잦아드는 시간으로 끈다. 게임 순간을 중간에 멈출 때 쓴다. 줄 소리 자리에 붙잡아 둔 그 상자 소리도 버린다.
+        /// 그 상자가 음량을 정한 코드 소리는 원래 음량으로 돌리고, 끈 상자 음악에 가려 있던 코드 음악은 다른 상자 음악이 남지 않았으면 다시 들리게 한다.
+        /// owner와 preview를 사용하며, 상자 소리의 잦아듦, 코드 소리의 음량과 가림, 줄 소리 자리를 바꾼다.
+        /// </summary>
+        public void StopBoxSoundsOf(object owner, bool preview)
+        {
+            if (owner == null) return;
+            if (!preview && _slotHasHeld && _slotHeld.Owner == owner) _slotHasHeld = false;
+            CollectSide(preview);
+            bool musicStopped = false;
+            float back = 0f;
+            foreach (Voice v in _side)
+            {
+                if (v.Owner != owner) continue;
+                if (!v.Box)
+                {
+                    ReleaseCodeVoice(v, v.StopFade);
+                    continue;
+                }
+                if (v.Music && !v.Stopping)
+                {
+                    musicStopped = true;
+                    back = Mathf.Max(back, v.StopFade);
+                }
+                FadeOut(v, v.StopFade);
+            }
+            if (!musicStopped) return;
+            foreach (Voice v in _side)
+                if (v.Box && v.Music && !v.Stopping) return;
+            foreach (Voice v in _side)
+                if (!v.Box && v.Music && !v.Silenced) SetHidden(v, false, back);
+        }
+
+        // 상자 소리를 씬 기본 소리로 까는 입구 추가
+        /// <summary>
+        /// 상자의 음악·환경음을 코드가 깐 소리와 같은 쪽의 씬 기본 소리로 깐다. 다른 상자 음악에 가려졌다가 돌아오고, 효과 없애기와 장면 가기 되살리기에서 씬 시작 소리처럼 다룬다.
+        /// 같은 소리가 이미 깔려 있으면 음량만 맞추고, 상자의 끄기로 소리만 꺼 둔 소리면 새로 깐다. 음악이면 코드가 음악을 깔 때처럼 게임 쪽 상자 음악을 줄여 끈다.
+        /// 씬이 바뀔 때 잦아드는 시간은 같은 이벤트의 깔리는 소리 칸이 있으면 그 값, 없으면 fadeSeconds다.
+        /// eventRef, fadeSeconds(키우는 시간), volume, music을 사용하며, 코드 쪽 깔리는 소리 목록과 상자 음악의 잦아듦을 바꾼다.
+        /// </summary>
+        public void StartBaseLoop(EventReference eventRef, float fadeSeconds, float volume, bool music)
+        {
+            if (eventRef.IsNull) return;
+            foreach (Voice v in _loopVoices)
+            {
+                if (v.Stopping || !v.Instance.isValid() || !SameEvent(v.Event, eventRef.Guid)) continue;
+                if (!v.Silenced)
+                {
+                    v.Base = volume;
+                    return;
+                }
+                FadeOut(v, 0f);
+            }
+            if (!TryCreate(eventRef, out EventInstance instance)) return;
+            SoundSettings.LoopEntry entry = _settings.FindLoopByEvent(eventRef.Guid);
+            bool fade = fadeSeconds > 0f;
+            Voice voice = new Voice
+            {
+                Instance = instance, HasLoop = entry != null, Loop = entry != null ? entry.Loop : default,
+                Volume = fade ? 0f : 1f, Target = 1f, Speed = fade ? 1f / fadeSeconds : 0f,
+                Looping = true, Music = music, Event = eventRef.Guid, Base = volume,
+                StopFade = entry != null ? entry.FadeOutSeconds : fadeSeconds,
+            };
+            voice.Applied = voice.Volume * voice.Base * GainFactor(voice);
+            instance.setVolume(voice.Applied);
+            instance.start();
+            instance.release();
+            if (PauseClock.Paused) instance.setPaused(true);
+            _loopVoices.Add(voice);
+            if (!music) return;
+            foreach (Voice v in _boxVoices)
+                if (!v.Preview && v.Music) FadeOut(v, v.StopFade);
+            foreach (Voice v in _loopVoices)
+                if (v.Music && v != voice) ReleaseCodeVoice(v, fadeSeconds);
         }
 
         /// <summary>

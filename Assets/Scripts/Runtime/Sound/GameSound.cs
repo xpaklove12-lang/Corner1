@@ -172,6 +172,40 @@ namespace EyeMaze
             if (player != null) player.PlayBoxSound(eventRef, volume, pitch, preview);
         }
 
+        // 건 상자를 기억하고 소리 설정 규칙을 따르는 상자 효과음 입구 추가
+        /// <summary>
+        /// 연출 효과음 상자의 소리를 FMOD 이벤트로 한 번 낸다. 게임 쪽이고 ruled가 참이면 rule 신호의 소리 설정 규칙과 대사 장면·시작 독백의 줄 소리 자리를 따른다.
+        /// eventRef, volume, pitch, preview, owner(건 상자), ruled, rule을 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// </summary>
+        public static void PlayBoxSound(EventReference eventRef, float volume, float pitch, bool preview, object owner, bool ruled, SoundCue rule)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.PlayBoxSound(eventRef, volume, pitch, preview, owner, ruled, rule);
+        }
+
+        // 상자 하나가 낸 소리만 끄는 입구 추가
+        /// <summary>
+        /// owner 상자가 낸 소리를 각자의 잦아드는 시간으로 끈다. 게임 순간을 중간에 멈출 때 쓴다.
+        /// owner와 preview를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// </summary>
+        public static void StopBoxSoundsOf(object owner, bool preview)
+        {
+            if (CanPlay && _player != null) _player.StopBoxSoundsOf(owner, preview);
+        }
+
+        // 상자 소리를 씬 기본 소리로 까는 입구 추가
+        /// <summary>
+        /// 상자의 음악·환경음을 코드가 깐 소리와 같은 쪽의 씬 기본 소리로 깐다.
+        /// eventRef, fadeSeconds, volume, music을 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void StartBaseLoop(EventReference eventRef, float fadeSeconds, float volume, bool music)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.StartBaseLoop(eventRef, fadeSeconds, volume, music);
+        }
+
         /// <summary>
         /// 음악을 FMOD 이벤트로 fadeSeconds에 걸쳐 바꾼다. 게임 쪽이면 코드가 깐 음악보다 나중에 건 이 음악이 이긴다.
         /// eventRef, fadeSeconds, volume, owner(건 상자, 없으면 null), preview, elapsedSeconds(바뀌기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 음악을 바꾼다.
