@@ -141,7 +141,8 @@ namespace EyeMaze
         public void Break()
         {
             if (_phase == Phase.Hidden) return;
-            GameSound.Play(SoundCue.PupilBreak);
+            // 깨짐 순간을 알려 연출 편집기에서 붙인 깨짐 소리와 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_PUPIL_BREAK);
             _pupilDrawing.enabled = false;
             _coreSize = 0f;
             _phase = Phase.Breaking;
@@ -169,7 +170,8 @@ namespace EyeMaze
             _phase = Phase.Reforming;
             _t = 0f;
             Crack = 1f;
-            GameSound.Play(SoundCue.PupilReseal);
+            // 다시 봉인 순간을 알려 연출 편집기에서 붙인 봉인 소리와 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_RESEAL);
             _orb.Lock = 0f;
             _pupilDrawing.enabled = false;
             _coreSize = 0f;

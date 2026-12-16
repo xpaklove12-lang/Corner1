@@ -27,6 +27,10 @@ namespace EyeMaze
         [SerializeField] private bool _pauseGame = true;
 
         private float _savedTimeScale = 1f;
+
+        // 연출 편집기가 이 창이 시간을 멈추는지 알도록 공개 프로퍼티 추가
+        /// <summary>열린 동안 게임 시간을 멈추는지</summary>
+        public bool PausesGame => _pauseGame;
         private string _shownText;
         private string _shownKey;
         private int _openedFrame = -1;

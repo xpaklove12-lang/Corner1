@@ -52,6 +52,8 @@ namespace EyeMaze
             if (_leaving || !_transition.HasNextScene) return;
             _leaving = true;
             _transition.Begin(_arrivalFade, false);
+            // 끝 씬으로 넘어가는 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_SCENE_FINISH);
         }
 
         /// <summary>

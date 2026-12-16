@@ -169,6 +169,8 @@ namespace EyeMaze
         // 합치는 중이거나 그 뒤 대화 중인 조합 차례(-1이면 없음)와 대화를 시작했는지
         private int _setStep = -1;
         private bool _talking;
+        // 연출 편집기의 장면 바로 가기가 고른 장면부터 대화를 시작하도록 시작 장면 필드 추가
+        private string _talkStart;
         // 퍼즐 기록: 지금 기록 중인 스테이지 이름, 조작할 수 있게 되면 기록을 시작해야 하는지
         private string _metricKey;
         private bool _metricPending;
@@ -296,6 +298,63 @@ namespace EyeMaze
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // 연출 편집기의 장면 바로 가기가 미로 대화 장면으로 가도록 대화 바로 시작 추가
+        /// <summary>
+        /// 대화 장면 sceneId부터 대화를 바로 시작한다. 그 장면에 닿는 대화를 가진 조합 차례까지 모으고 합친 상태로 두고, 다음 스테이지 미로는 대화가 끝난 뒤에 나타난다.
+        /// 진행 중인 목소리, 조합, 대화, 스테이지 바뀜 장면은 멈춘다. 그 장면에 닿는 차례가 없거나 그 차례 뒤에 스테이지가 없으면 아무것도 하지 않는다.
+        /// sceneId와 조합 차례의 대화 장면을 사용하며, 파편 칸, 얻은 결론, 미로 스테이지, 플레이어, _setStep, _talking, _talkStart를 바꾸고 시작했으면 true를 반환한다.
+        /// </summary>
+        public bool JumpToTalk(string sceneId)
+        {
+            int step = TalkStepOf(sceneId);
+            // 실패 엔딩 뒤 씬을 떠나는 중에 대화를 멈추면 씬 전환이 끊기므로 옮기지 않는다.
+            if (step < 0 || _talk.IsLeaving) return false;
+            int last = _fusion.LastStageOf(step);
+            if (last < 0 || last + 1 >= _maze.StageCount) return false;
+            SkipVoice();
+            _fusion.Stop();
+            _talk.Stop();
+            if (_stageChange != null) _stageChange.Stop();
+            _setStep = -1;
+            _talking = false;
+            if (!ResumeAfterSet(step)) return false;
+            _talkStart = sceneId;
+            return true;
+        }
+
+        // 장면 바로 가기가 앞 대화로 돌아갈 때 씬을 다시 부를지 정하도록 뒤 진행 확인 추가
+        /// <summary>
+        /// 조합 차례 step의 대화보다 뒤까지 이미 진행했는지 본다. 뒤 스테이지의 조각이나 뒤 차례의 결론을 얻었으면 그 대화 때의 단서 상태가 아니다.
+        /// step, 마음의 목소리의 모은 조각, 조합의 얻은 결론을 사용하며, 뒤까지 진행했으면 true를 반환한다.
+        /// </summary>
+        public bool IsPastTalk(int step)
+        {
+            if (_voice == null || _fusion == null || step < 0) return false;
+            int last = _fusion.LastStageOf(step);
+            // 뒤 스테이지의 목소리가 도는 중이면 옮길 때 그 조각을 얻은 것으로 치므로 뒤까지 진행한 것으로 본다.
+            if (_voiceStage > last) return true;
+            foreach (string flag in _voice.Collected)
+            {
+                if (_voice.StageOf(flag) > last) return true;
+            }
+            return _fusion.Made.Count > step + 1;
+        }
+
+        /// <summary>
+        /// 대화 장면 sceneId에 닿는 대화를 가진 조합 차례를 찾는다. 차례의 첫 대화 장면에서 선택지를 따라가 닿는지 본다.
+        /// sceneId, 조합 차례의 대화 장면, 대화를 사용하며, 찾은 차례 번호(없으면 -1)를 반환한다.
+        /// </summary>
+        public int TalkStepOf(string sceneId)
+        {
+            if (_talk == null || _fusion == null || _voice == null || string.IsNullOrEmpty(sceneId)) return -1;
+            for (int step = 0; step < _fusion.StepCount; step++)
+            {
+                string start = _fusion.TalkSceneOf(step);
+                if (start.Length > 0 && _talk.Reaches(start, sceneId)) return step;
+            }
+            return -1;
+        }
+
         /// <summary>
         /// 마지막 미로와 조합을 마치고 결론 문장을 넘기기 직전으로 이동한다.
         /// 미로의 마지막 스테이지와 조합 차례를 사용하며, 획득 조각과 결론, 미로 완료 상태와 결론 표시를 바꾼다.
@@ -549,7 +608,8 @@ namespace EyeMaze
                 if (dt <= 0f) return;
                 if (_arrivedTime <= 0f)
                 {
-                    GameSound.Play(SoundCue.PupilCrack);
+                    // 도착 순간을 알려 연출 편집기에서 붙인 금 소리와 연출이 나오게 한다.
+                    GameFx.NoteMoment(FxMoments.RING_ARRIVE);
                     if (_seal != null) _seal.Twitch();
                 }
                 _arrivedTime += dt;
@@ -562,7 +622,8 @@ namespace EyeMaze
             {
                 _arrivedTime += dt;
                 SetCrack(_nextStageDelay + _arrivedTime);
-                if (_arrivedTime < _pullSeconds) return;
+                // 도착 순간에 게임 이어가기를 두면 그 시각까지 동공이 깨지지 않고 기다린다.
+                if (_arrivedTime < _pullSeconds || GameFx.Holding(FxMoments.RING_ARRIVE)) return;
                 // 영혼이 빨려 든 동공이 깨지는 순간 미로도 함께 흩어진다.
                 if (_seal != null) _seal.Break();
                 BeginStageChange();
@@ -690,7 +751,9 @@ namespace EyeMaze
             if (!_talking)
             {
                 if (_fusion.IsPlaying) return;
-                string scene = _fusion.TalkSceneOf(_setStep);
+                // 장면 바로 가기로 고른 장면이 있으면 그 장면부터 대화를 시작한다.
+                string scene = string.IsNullOrEmpty(_talkStart) ? _fusion.TalkSceneOf(_setStep) : _talkStart;
+                _talkStart = null;
                 bool talk = _talk != null && scene.Length > 0;
                 if (talk || _state != State.Cleared) _fusion.Release();
                 if (talk)

@@ -20,6 +20,25 @@ MonoBehaviour:
   passIndex: 0
   bindDepthStencilAttachment: 0
   m_Version: 1
+--- !u!114 &-4820822887745095303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca3ff3947a465004abd3f886a5bde94e, type: 3}
+  m_Name: Fx
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FxRendererFeature
+  m_Active: 1
+  _colorOverlay: {fileID: 4800000, guid: 7aa58c771ce69804f81abbf980c460bd, type: 3}
+  _blur: {fileID: 4800000, guid: 02f59c0f837092e418daea5b43a68c06, type: 3}
+  _zoomBlur: {fileID: 4800000, guid: 643ceec3958738043acdc4cef5e38f13, type: 3}
+  _radialBlur: {fileID: 4800000, guid: b25bbd83d7269bd44b43e990e874fc8f, type: 3}
+  _mask: {fileID: 4800000, guid: 7a490eda788451e41bb9ca758f578167, type: 3}
+  _lens: {fileID: 4800000, guid: a4d854d110978e14c8c8c4718fa7d1e5, type: 3}
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -48,7 +67,8 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: 6661936310143968460}
   - {fileID: -6286004639752924826}
-  m_RendererFeatureMap: ad6b866f10d7b46ccc646812c7f3735c66d111b715a0c3a8
+  - {fileID: -4820822887745095303}
+  m_RendererFeatureMap: ad6b866f10d7b46ccc646812c7f3735c66d111b715a0c3a87979e11a20ff18bd
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
