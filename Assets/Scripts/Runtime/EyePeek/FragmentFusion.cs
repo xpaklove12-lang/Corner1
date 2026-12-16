@@ -252,6 +252,9 @@ namespace EyeMaze
             _resultShown = false;
             _phase = Phase.Gathering;
             _t = -1f;
+            // 조합 시작 순간과 의문 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_FUSION_START);
+            if (_question != null) GameFx.NoteText(Strings.Scene(QuestionOf(step)));
         }
 
         /// <summary>
@@ -267,6 +270,8 @@ namespace EyeMaze
             _voice.EndChorus(true);
             // 소용돌이 도중에 멈추면 모여들기 소리도 함께 멈춘다.
             GameSound.Stop(SoundCue.OrbSpiral);
+            // 소용돌이 도중에 멈추면 그 순간에 붙인 연출도 함께 지운다.
+            GameFx.StopMoment(FxMoments.RING_FUSION_SPIRAL);
             HideAll();
         }
 
@@ -531,6 +536,8 @@ namespace EyeMaze
                     SetPhase(Phase.Spiraling);
                     // 조각이 도는 동안 합쳐지는 순간까지 커지는 모여들기 소리를 낸다.
                     GameSound.Play(SoundCue.OrbSpiral);
+                    // 소용돌이 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                    GameFx.NoteMoment(FxMoments.RING_FUSION_SPIRAL);
                     break;
                 case Phase.Spiraling:
                     if (_t < _spiralSeconds) break;
@@ -539,14 +546,20 @@ namespace EyeMaze
                     _voice.EndChorus(false);
                     SetPhase(Phase.Merging);
                     GameSound.Play(SoundCue.OrbMerge);
+                    // 합쳐짐 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                    GameFx.NoteMoment(FxMoments.RING_FUSION_MERGE);
                     break;
                 case Phase.Merging:
-                    if (_t < _mergeSeconds) break;
+                    // 합쳐짐 순간에 게임 이어가기를 두면 그 시각까지 결론을 새기지 않고 기다린다.
+                    if (_t < _mergeSeconds || GameFx.Holding(FxMoments.RING_FUSION_MERGE)) break;
                     _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
                     _stamped = 0;
                     _glyphTimes.Clear();
                     _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
+                    // 결론 새김 순간과 결론 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                    GameFx.NoteMoment(FxMoments.RING_FUSION_STAMP);
+                    GameFx.NoteText(Strings.Scene(ConclusionOf(_step)));
                     break;
                 case Phase.Stamping:
                     AdvanceStamp(space);

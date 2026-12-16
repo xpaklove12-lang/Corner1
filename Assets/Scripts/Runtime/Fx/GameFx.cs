@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace EyeMaze
 {
@@ -13,9 +14,14 @@ namespace EyeMaze
     {
         private static string _message = "";
         private static string _situation = "";
+        // 순간 열쇠마다 마지막으로 일어난 게임 시각. 게임 이어가기가 이 시각부터 세므로 시간이 멈춘 동안은 세지 않는다.
+        private static readonly Dictionary<string, float> _momentAt = new Dictionary<string, float>();
 
         /// <summary>화면에 새 줄이 뜰 때마다 그 줄의 열쇠(원래 글의 첫 줄)로 알린다. 연출 편집기가 따라가기와 멈춤에 쓴다</summary>
         public static event Action<string> LineShown;
+
+        /// <summary>게임 순간이 일어날 때마다 그 순간의 열쇠로 알린다. 연출 편집기가 따라가기와 순간에서 멈추기에 쓴다</summary>
+        public static event Action<string> MomentShown;
 
         /// <summary>마지막으로 화면에 뜬 줄의 열쇠(원래 글의 첫 줄)</summary>
         public static string CurrentLine { get; private set; } = "";
@@ -55,6 +61,67 @@ namespace EyeMaze
             player.ReleaseLine(null);
             if (messageChanged && message.Length > 0) ShowLine(player, LineKey(message));
             if (situationChanged && situation.Length > 0) ShowLine(player, LineKey(situation));
+        }
+
+        /// <summary>
+        /// 대화창 없이 일어난 게임 순간을 알린다. 그 순간에 붙인 연출을 재생하고, 대사 줄의 "다음 줄까지" 효과는 끝내지 않는다.
+        /// id(FxMoments의 순간 id)를 사용하며, 순간이 일어난 시각을 기록하고 MomentShown을 부른다.
+        /// </summary>
+        public static void NoteMoment(string id)
+        {
+            if (!Application.isPlaying || string.IsNullOrEmpty(id)) return;
+            string key = FxMoments.KeyOf(id);
+            _momentAt[key] = Time.time;
+            FxPlayer.Instance.PlayLine(key);
+            MomentShown?.Invoke(key);
+        }
+
+        /// <summary>
+        /// 대화 칸이 아닌 곳(화면 가운데 글 등)에 뜬 글을 알린다. 그 글에 붙인 연출을 재생하고, 대사 줄의 "다음 줄까지" 효과는 끝내지 않는다.
+        /// text(화면에 뜬 원래 글)를 사용하며, 편집기 따라가기를 위해 MomentShown을 부른다.
+        /// </summary>
+        public static void NoteText(string text)
+        {
+            if (!Application.isPlaying) return;
+            string key = LineKey(text);
+            if (key.Length == 0) return;
+            FxPlayer.Instance.PlayLine(key);
+            MomentShown?.Invoke(key);
+        }
+
+        /// <summary>
+        /// 중간에 끊긴 게임 순간의 연출을 지운다. 장면이 처음부터 다시 시작하거나 멈출 때 부른다.
+        /// id를 사용하며, 그 순간이 건 재생 항목을 지운다.
+        /// </summary>
+        public static void StopMoment(string id)
+        {
+            if (!Application.isPlaying || string.IsNullOrEmpty(id) || !FxPlayer.HasInstance) return;
+            FxPlayer.Instance.StopLine(FxMoments.KeyOf(id));
+        }
+
+        /// <summary>
+        /// 게임 순간 뒤 다음 단계를 아직 기다려야 하는지 본다. 그 순간의 연출에 켜진 게임 이어가기 상자가 있으면 그 시각까지 기다린다.
+        /// id를 사용하며, 순간이 일어난 뒤 이어가기 시각이 지나기 전이면 true를 반환한다. 상자가 없거나 0초면 false다.
+        /// </summary>
+        public static bool Holding(string id)
+        {
+            if (!Application.isPlaying || string.IsNullOrEmpty(id)) return false;
+            string key = FxMoments.KeyOf(id);
+            if (!_momentAt.TryGetValue(key, out float at)) return false;
+            float hold = FxPlayer.Instance.HoldSecondsFor(key);
+            return hold > 0f && Time.time - at < hold;
+        }
+
+        /// <summary>
+        /// 씬이 열린 순간을 알린다. 그 씬의 "씬 시작" 순간이 목록에 있으면 그 순간을 알린다.
+        /// sceneName을 사용하며, 맞는 순간이 있으면 NoteMoment를 부른다.
+        /// </summary>
+        public static void NoteSceneStart(string sceneName)
+        {
+            foreach (FxMoments.Moment moment in FxMoments.All)
+            {
+                if (moment.Scene == sceneName && moment.Id.EndsWith(".scene_start", StringComparison.Ordinal)) NoteMoment(moment.Id);
+            }
         }
 
         /// <summary>
@@ -137,6 +204,19 @@ namespace EyeMaze
         private static void ResetState()
         {
             ForgetLine();
+            _momentAt.Clear();
+        }
+
+        /// <summary>
+        /// Play를 시작한 첫 씬의 "씬 시작" 순간을 알린다. 다음 씬부터는 재생기가 씬을 불러올 때 알린다.
+        /// 지금 열린 씬을 사용하며, 재생기를 만들고 그 씬의 시작 순간을 알린다.
+        /// </summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void NoteFirstScene()
+        {
+            // 재생기를 첫 씬부터 두어, 대사가 없는 씬에서 시작해도 다음 씬의 시작 순간을 재생기가 알린다.
+            _ = FxPlayer.Instance;
+            NoteSceneStart(SceneManager.GetActiveScene().name);
         }
 
         /// <summary>

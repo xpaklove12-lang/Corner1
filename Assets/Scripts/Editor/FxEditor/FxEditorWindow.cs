@@ -37,6 +37,8 @@ namespace EyeMaze
         private string _search = "";
         private Vector2 _listScroll;
         private bool _follow = true;
+        // Play 중 마지막으로 일어난 게임 순간의 열쇠. 줄 목록 위에 보여 바로 고르게 한다.
+        private string _lastMoment = "";
         // 대사 파일에 없는 줄의 연출 목록을 펼쳤는지, 대사 파일의 줄 글 모음과 그 모음을 만든 목록, 줄마다 찾아 둔 비슷한 줄 추가
         private bool _lostOpen = true;
         private readonly HashSet<string> _knownLines = new HashSet<string>();
@@ -123,6 +125,7 @@ namespace EyeMaze
             _files = FxLineSource.Load();
             _filesVersion = FxLineSource.Version;
             GameFx.LineShown += OnLineShown;
+            GameFx.MomentShown += OnMomentShown;
             EditorApplication.update += Tick;
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
             Undo.undoRedoEvent += OnUndoRedo;
@@ -134,6 +137,7 @@ namespace EyeMaze
         void OnDisable()
         {
             GameFx.LineShown -= OnLineShown;
+            GameFx.MomentShown -= OnMomentShown;
             EditorApplication.update -= Tick;
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
             Undo.undoRedoEvent -= OnUndoRedo;
@@ -283,7 +287,20 @@ namespace EyeMaze
         /// </summary>
         private void OnLineShown(string line)
         {
+            if (FxMomentPanel.NotifyShown(line)) ShowNotification(new GUIContent("이 줄에서 멈췄다"));
             FollowLine(line);
+            Repaint();
+        }
+
+        /// <summary>
+        /// 게임 순간이나 대화창 밖 글이 일어나면 멈추기로 정한 것인지 보고, 따라가기가 켜져 있으면 그것을 고른다.
+        /// key(순간 열쇠나 글)를 사용하며, _lastMoment, 게임 시간, 고른 줄을 바꾼다.
+        /// </summary>
+        private void OnMomentShown(string key)
+        {
+            if (FxMoments.IsMomentKey(key)) _lastMoment = key;
+            if (FxMomentPanel.NotifyShown(key)) ShowNotification(new GUIContent("이 순간에서 멈췄다"));
+            FollowLine(key);
             Repaint();
         }
 
@@ -354,6 +371,18 @@ namespace EyeMaze
                     }
                 }
                 EditorGUILayout.EndHorizontal();
+                // 대화창 없이 일어난 마지막 게임 순간을 보여 따라가기를 끈 채로도 바로 고르게 한다.
+                if (_lastMoment.Length > 0)
+                {
+                    EditorGUILayout.BeginHorizontal();
+                    EditorGUILayout.LabelField("마지막 게임 순간: " + FxMoments.DisplayName(_lastMoment), EditorStyles.miniLabel);
+                    if (GUILayout.Button("이 순간 고르기", GUILayout.Width(90f)))
+                    {
+                        Select(_lastMoment, true);
+                        ExitIfDialogShown();
+                    }
+                    EditorGUILayout.EndHorizontal();
+                }
                 EditorGUILayout.Space(4f);
             }
             EditorGUILayout.BeginHorizontal();
@@ -380,7 +409,7 @@ namespace EyeMaze
                     string groupKey = "g:" + file.Name + "/" + group.Id;
                     bool groupOpen = query.Length > 0 || _openFolds.Contains(groupKey);
                     // Play할 씬이 대화 칸에 띄우지 않는 장면은 흐리게 그리고 이유를 붙여, 장면 가기가 되지 않는 줄임을 미리 알린다.
-                    bool shown = FxSceneJump.CanShow(playScene, file.Name, group.Id);
+                    bool shown = file.Kind != FxLineKind.Dialogue || FxSceneJump.CanShow(playScene, file.Name, group.Id);
                     Color oldColor = GUI.color;
                     if (!shown) GUI.color = new Color(1f, 1f, 1f, 0.45f);
                     bool groupNowOpen = EditorGUILayout.Foldout(groupOpen, group.Id + CountLabel(GroupCount(group)) + (shown ? "" : "  (" + Path.GetFileNameWithoutExtension(playScene) + "에 안 나옴)"), true);
@@ -389,7 +418,7 @@ namespace EyeMaze
                     if (!groupNowOpen) continue;
                     foreach (string line in group.Lines)
                     {
-                        if (query.Length > 0 && line.IndexOf(query, System.StringComparison.OrdinalIgnoreCase) < 0) continue;
+                        if (query.Length > 0 && LineLabel(line).IndexOf(query, System.StringComparison.OrdinalIgnoreCase) < 0) continue;
                         // 같은 답이 여러 선택지에 있으면 선택지마다 한 칸씩 보여, 장면 가기가 고른 선택지로 가게 한다.
                         List<string> choices = group.ChoicesFor(line);
                         if (choices.Count <= 1) DrawLineButton(file.Name, group, line, choices.Count == 1 ? choices[0] : null, false, shown);
@@ -613,7 +642,7 @@ namespace EyeMaze
         private void DrawLineButton(string fileName, FxLineSource.LineGroup group, string line, string choice, bool showChoice, bool shown)
         {
             int count = _table != null ? _table.CountFor(line) : 0;
-            string label = (count > 0 ? "● " + count + "  " : "") + line + (showChoice ? "   ← 선택지 \"" + choice + "\"" : "");
+            string label = (count > 0 ? "● " + count + "  " : "") + LineLabel(line) + (showChoice ? "   ← 선택지 \"" + choice + "\"" : "");
             bool selected = line == _selectedLine && group.Id == _selectedNode && fileName == _selectedFile && (!showChoice || choice == _selectedChoice);
             EditorGUILayout.BeginHorizontal();
             GUILayout.Space(EditorGUI.indentLevel * 15f);
@@ -645,15 +674,20 @@ namespace EyeMaze
                 EditorGUILayout.HelpBox("왼쪽에서 연출을 붙일 대사 줄을 고른다.", MessageType.Info);
                 return;
             }
-            EditorGUILayout.LabelField(_selectedLine, _selectedText);
+            EditorGUILayout.LabelField(LineLabel(_selectedLine), _selectedText);
+            FxMoments.Moment moment = FxMoments.IsMomentKey(_selectedLine) ? FxMoments.Find(_selectedLine) : null;
+            if (moment != null) EditorGUILayout.LabelField(moment.Description, EditorStyles.wordWrappedMiniLabel);
             if (!string.IsNullOrEmpty(_selectedFile)) EditorGUILayout.LabelField(_selectedFile + " / " + _selectedNode, EditorStyles.miniLabel);
             // 대사 파일에서 찾지 못한 줄은 적용해도 게임에서 재생되지 않을 수 있음을 알림
             else EditorGUILayout.HelpBox("대사 파일에서 이 줄을 찾지 못했다. 대사 글이 바뀌었으면 여기에 적용해도 게임에서 재생되지 않으니 왼쪽 목록에서 바뀐 줄을 고른다. 대사 파일 밖에서 나오는 줄이면 그대로 써도 된다.", MessageType.Warning);
             string shared = SharedPlaces(_selectedLine);
             if (shared.Length > 0) EditorGUILayout.HelpBox("같은 글이 " + shared + "에도 있다. 연출은 글로 저장되므로 적용하면 그곳에도 같이 걸린다.", MessageType.Warning);
-            DrawGoRow();
+            // 게임 순간과 대화창 밖 글은 대사 장면으로 갈 수 없어, 그 순간에서 멈추는 줄을 대신 그린다.
+            if (KindOf(_selectedFile) == FxLineKind.Dialogue) DrawGoRow();
+            else FxMomentPanel.DrawGoRow(_selectedLine, FxMomentPanel.SceneOf(_selectedLine, _selectedNode));
             EditorGUILayout.Space(6f);
             _boxScroll = EditorGUILayout.BeginScrollView(_boxScroll);
+            FxMomentPanel.DrawParts(_selectedLine);
             DrawPicker();
             DrawEffectBoxes();
             EditorGUILayout.Space(8f);
@@ -898,6 +932,13 @@ namespace EyeMaze
                 float x0 = bars.x + bars.width * barStart / span;
                 float x1 = open ? bars.xMax : Mathf.Min(bars.x + bars.width * barStop / span, bars.xMax);
                 Color color = FxScreenPicker.ColorOf(i);
+                // 게임 이어가기는 게임이 기다리는 구간을 순간부터 그 시각까지 노란 막대로 보인다.
+                if (effect is FxHold)
+                {
+                    x0 = bars.x;
+                    x1 = Mathf.Min(bars.x + bars.width * effect.Start / span, bars.xMax);
+                    color = new Color(1f, 0.82f, 0.2f);
+                }
                 if (!effect.Enabled) color.a = 0.3f;
                 EditorGUI.DrawRect(new Rect(x0, y, Mathf.Max(x1 - x0, 2f), rowHeight), color);
                 if (!linked && effect.EaseIn > 0f && !open && effect.Duration > 0f)
@@ -1445,6 +1486,7 @@ namespace EyeMaze
                 EditorGUI.indentLevel++;
                 foreach (FxEffect sample in FxCatalog.Samples(category))
                 {
+                    if (!CanAdd(sample)) continue;
                     if (IndentedButton(new GUIContent(sample.DisplayName, FxCatalog.DescriptionOf(sample.GetType()))))
                     {
                         RecordDraft("효과 추가");
@@ -1502,6 +1544,7 @@ namespace EyeMaze
                 string categoryName = FxCatalog.CategoryName(category);
                 foreach (FxEffect sample in FxCatalog.Samples(category))
                 {
+                    if (!CanAdd(sample)) continue;
                     string description = FxCatalog.DescriptionOf(sample.GetType());
                     bool hit = sample.DisplayName.IndexOf(query, System.StringComparison.OrdinalIgnoreCase) >= 0
                         || description.Contains(query) || categoryName.Contains(query);
@@ -2016,6 +2059,39 @@ namespace EyeMaze
                 if (!paths.Contains(path)) paths.Add(path);
             }
             return paths.ToArray();
+        }
+
+        /// <summary>
+        /// 줄 목록 파일의 종류를 구한다.
+        /// fileName과 _files를 사용하며, 파일 종류를 반환한다. 찾지 못하면 대사로 본다.
+        /// </summary>
+        private FxLineKind KindOf(string fileName)
+        {
+            foreach (FxLineSource.LineFile file in _files)
+            {
+                if (file.Name == fileName) return file.Kind;
+            }
+            return FxLineKind.Dialogue;
+        }
+
+        /// <summary>
+        /// 줄 목록과 고른 줄 머리에 보일 글을 만든다. 게임 순간은 열쇠 대신 순간 이름을 보인다.
+        /// line(줄 글이나 순간 열쇠)을 사용하며, 보일 글을 반환한다.
+        /// </summary>
+        private static string LineLabel(string line)
+        {
+            return FxMoments.IsMomentKey(line) ? "◆ " + FxMoments.DisplayName(line) : line;
+        }
+
+        /// <summary>
+        /// 고른 줄에 그 효과를 더할 수 있는지 본다. 게임 이어가기는 기다릴 수 있는 게임 순간에서만 더한다.
+        /// sample과 고른 줄을 사용하며, 더할 수 있으면 true를 반환한다.
+        /// </summary>
+        private bool CanAdd(FxEffect sample)
+        {
+            if (!(sample is FxHold)) return true;
+            FxMoments.Moment moment = FxMoments.IsMomentKey(_selectedLine) ? FxMoments.Find(_selectedLine) : null;
+            return moment != null && moment.CanHold;
         }
 
         /// <summary>

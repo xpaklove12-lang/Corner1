@@ -73,4 +73,34 @@ namespace EyeMaze
             return true;
         }
     }
+
+    /// <summary>
+    /// 게임 이어가기. 게임 순간에 넣으면 게임이 그 순간부터 이 상자의 시작 시각까지 다음 단계를 기다린다. 화면과 소리에는 아무것도 하지 않는다.
+    /// </summary>
+    [Serializable]
+    public class FxHold : FxEffect
+    {
+        public override string DisplayName => "게임 이어가기";
+        public override FxCategory Category => FxCategory.Game;
+        public override bool HasReturnOption => false;
+        public override bool SupportsElement => false;
+
+        /// <summary>
+        /// 시작 시각 1초로 만든다. 그 밖의 시간 값은 쓰지 않으므로 가장 짧게 둔다.
+        /// 입력값은 없으며, 공통 시간 값을 정한다.
+        /// </summary>
+        public FxHold()
+        {
+            SetTiming(0.01f, 0f, 0f, 1f);
+            Start = 1f;
+        }
+
+        /// <summary>
+        /// 약·중·강이 없는 상자라 아무것도 바꾸지 않는다.
+        /// level을 사용하지 않는다.
+        /// </summary>
+        public override void ApplyLevel(FxLevel level)
+        {
+        }
+    }
 }

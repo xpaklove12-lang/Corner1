@@ -246,6 +246,8 @@ namespace EyeMaze
             // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다.
             _startSize = _seal.TakeOrb();
             _phase = Phase.Emerging;
+            // 목소리 시작 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_VOICE_START);
             Advance(0f);
         }
 
@@ -814,6 +816,8 @@ namespace EyeMaze
             if (!pop) return;
             // 빛이 칸에 닿아 조각이 튀어나올 때만 소리를 낸다.
             GameSound.Play(SoundCue.FragmentPick);
+            // 조각 얻기 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            GameFx.NoteMoment(FxMoments.RING_FRAGMENT_GET);
             _popSlot = slot;
             _popT = 0f;
         }

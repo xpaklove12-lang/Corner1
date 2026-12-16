@@ -167,10 +167,12 @@ namespace EyeMaze
             {
                 _rippleSoundPending = false;
                 GameSound.Play(SoundCue.MazeRipple);
+                GameFx.NoteMoment(FxMoments.RING_MAZE_RIPPLE);
             }
             float before = _t;
             _t += dt;
-            if ((HoldBeforeAppear || HoldForCore) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
+            // 파동 순간에 게임 이어가기를 두면 그 시각까지 새 미로가 나타나기 직전에서 기다린다.
+            if ((HoldBeforeAppear || HoldForCore || GameFx.Holding(FxMoments.RING_MAZE_RIPPLE)) && _showNext) _t = Mathf.Min(_t, AppearStartSeconds);
             if (_showNext) PlayAppearSounds(before);
 
             float q = Mathf.Clamp01(_t / _rippleSeconds);
@@ -240,10 +242,23 @@ namespace EyeMaze
         private void PlayAppearSounds(float before)
         {
             // 기다리는 동안은 _t가 AppearStartSeconds에 멈춰 있으므로 그 시각을 지나야 경계가 뛰기 시작한 것이다.
-            if (Passed(before, AppearStartSeconds)) GameSound.Play(SoundCue.PupilBeat);
+            // 소리마다 같은 때의 게임 순간을 알려 연출 편집기에서 붙인 연출과 소리가 나오게 한다.
+            if (Passed(before, AppearStartSeconds))
+            {
+                GameSound.Play(SoundCue.PupilBeat);
+                GameFx.NoteMoment(FxMoments.RING_MAZE_BEAT);
+            }
             for (int step = 1; step < _maze.AppearSteps; step++)
-                if (Passed(before, StepStartSeconds(step))) GameSound.Play(SoundCue.LayerForm);
-            if (Passed(before, BuiltSeconds)) GameSound.Play(SoundCue.SoulAppear);
+            {
+                if (!Passed(before, StepStartSeconds(step))) continue;
+                GameSound.Play(SoundCue.LayerForm);
+                GameFx.NoteMoment(FxMoments.RING_MAZE_LAYER);
+            }
+            if (Passed(before, BuiltSeconds))
+            {
+                GameSound.Play(SoundCue.SoulAppear);
+                GameFx.NoteMoment(FxMoments.RING_SOUL_APPEAR);
+            }
         }
 
         /// <summary>
@@ -275,6 +290,7 @@ namespace EyeMaze
             _leftDust = null;
             if (!IsPlaying) return;
             GameSound.Stop(SoundCue.MazeRipple);
+            GameFx.StopMoment(FxMoments.RING_MAZE_RIPPLE);
             End(false);
         }
 

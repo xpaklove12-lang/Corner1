@@ -305,6 +305,34 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 줄이나 순간 하나가 건 재생 항목을 모두 지운다. 중간에 끊긴 게임 순간의 연출을 멈출 때 쓴다.
+        /// line(줄 글이나 순간 열쇠)을 사용하며, 미리보기가 아닌 그 줄의 항목을 지운다.
+        /// </summary>
+        public void StopLine(string line)
+        {
+            for (int i = _plays.Count - 1; i >= 0; i--)
+            {
+                if (!_plays[i].Preview && _plays[i].Line == line) RemoveAt(i);
+            }
+        }
+
+        /// <summary>
+        /// 줄이나 순간에 붙인 켜진 게임 이어가기 상자의 시각을 찾는다. 상자가 여럿이면 가장 늦은 시각을 쓴다.
+        /// line(줄 글이나 순간 열쇠)과 연출 표를 사용하며, 기다릴 초를 반환한다. 상자가 없으면 0이다.
+        /// </summary>
+        public float HoldSecondsFor(string line)
+        {
+            FxCue cue = Table() != null ? Table().Find(line) : null;
+            if (cue == null) return 0f;
+            float hold = 0f;
+            foreach (FxEffect effect in cue.Effects)
+            {
+                if (effect is FxHold box && box.Enabled) hold = Mathf.Max(hold, box.Start);
+            }
+            return hold;
+        }
+
+        /// <summary>
         /// 다음 줄이 뜬 것을 재생 중인 줄 효과에 알린다. "다음 줄까지" 효과는 지금부터 나가고, 끝난 모습을 남기던 효과는 지운다.
         /// keepLine(화면에 남은 줄, 없으면 null)을 사용하며, 그 줄이 건 효과는 두고 나머지의 내보낸 시각을 정하거나 항목을 지운다.
         /// </summary>
@@ -785,6 +813,8 @@ namespace EyeMaze
             RestoreElements();
             _previewHold = false;
             for (int i = _plays.Count - 1; i >= 0; i--) RemoveAt(i);
+            // 앞 씬의 연출을 다 지운 뒤 새 씬의 시작 순간을 알려, 시작 순간의 연출이 함께 지워지지 않게 한다.
+            GameFx.NoteSceneStart(scene.name);
         }
 
         /// <summary>

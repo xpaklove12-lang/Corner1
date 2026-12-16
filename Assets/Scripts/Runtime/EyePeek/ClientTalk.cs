@@ -261,6 +261,8 @@ namespace EyeMaze
             {
                 _voice.ShatterChorus();
                 _panic.Begin();
+                // 실패 선택 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                GameFx.NoteMoment(FxMoments.RING_TALK_FAIL);
             }
             _lines = string.IsNullOrEmpty(_choice.Response) ? new string[0] : _choice.Response.Split('\n');
             _line = -1;

@@ -8,7 +8,7 @@ namespace EyeMaze
     /// </summary>
     public static class FxCatalog
     {
-        private static readonly FxCategory[] CATEGORIES = { FxCategory.Camera, FxCategory.Fade, FxCategory.Blur, FxCategory.Color, FxCategory.Lens, FxCategory.Distort, FxCategory.Comic, FxCategory.Sound, FxCategory.Control };
+        private static readonly FxCategory[] CATEGORIES = { FxCategory.Camera, FxCategory.Fade, FxCategory.Blur, FxCategory.Color, FxCategory.Lens, FxCategory.Distort, FxCategory.Comic, FxCategory.Sound, FxCategory.Control, FxCategory.Game };
 
         private static readonly Type[] TYPES =
         {
@@ -21,6 +21,7 @@ namespace EyeMaze
             typeof(FxSpeedLines), typeof(FxImpactFrame),
             typeof(FxSfx), typeof(FxMusic), typeof(FxAmbience),
             typeof(FxReset),
+            typeof(FxHold),
         };
 
         private static readonly Dictionary<Type, string> DESCRIPTIONS = new Dictionary<Type, string>
@@ -67,6 +68,7 @@ namespace EyeMaze
             { typeof(FxMusic), "이 줄부터 음악을 바꾸거나 끈다. 대사 동안 음악을 줄일 수도 있다. 바꾼 음악은 다음 줄에도 이어진다" },
             { typeof(FxAmbience), "빗소리 같은 깔리는 소리를 이 줄부터 깔거나 끈다" },
             { typeof(FxReset), "지속 중인 효과를 원래대로 되돌린다" },
+            { typeof(FxHold), "게임 순간에서 다음 단계를 시작 시각까지 기다리게 한다. 연출을 다 보여 준 뒤 다음으로 넘어가게 할 때" },
         };
 
         private static List<FxEffect> _samples;
@@ -98,6 +100,7 @@ namespace EyeMaze
                 case FxCategory.Comic: return "만화";
                 case FxCategory.Sound: return "소리";
                 case FxCategory.Control: return "이전/현재 적용 효과 없애기";
+                case FxCategory.Game: return "게임 흐름";
                 default: return "블러·초점";
             }
         }

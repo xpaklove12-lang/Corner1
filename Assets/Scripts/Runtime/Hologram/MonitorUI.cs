@@ -502,6 +502,8 @@ namespace EyeMaze
                         GameSound.Cut(SoundCue.RecordType);
                         GameSound.Cut(SoundCue.RecordReturn);
                         GameSound.Play(SoundCue.RecordSave);
+                        // 기록 저장 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                        GameFx.NoteMoment(FxMoments.END_RECORD_SAVE);
                         BeginSave();
                     }
                     return;

@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 namespace EyeMaze
 {
     /// <summary>연출 편집기의 효과 추가 칸에서 효과를 묶는 갈래</summary>
-    public enum FxCategory { Camera, Fade, Blur, Color, Lens, Distort, Comic, Control, Sound }
+    public enum FxCategory { Camera, Fade, Blur, Color, Lens, Distort, Comic, Control, Sound, Game }
 
     /// <summary>효과 상자의 약·중·강 버튼</summary>
     public enum FxLevel { Low, Mid, High }

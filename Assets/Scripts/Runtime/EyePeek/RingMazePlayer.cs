@@ -609,6 +609,8 @@ namespace EyeMaze
                 if (_arrivedTime <= 0f)
                 {
                     GameSound.Play(SoundCue.PupilCrack);
+                    // 도착 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                    GameFx.NoteMoment(FxMoments.RING_ARRIVE);
                     if (_seal != null) _seal.Twitch();
                 }
                 _arrivedTime += dt;
@@ -621,7 +623,8 @@ namespace EyeMaze
             {
                 _arrivedTime += dt;
                 SetCrack(_nextStageDelay + _arrivedTime);
-                if (_arrivedTime < _pullSeconds) return;
+                // 도착 순간에 게임 이어가기를 두면 그 시각까지 동공이 깨지지 않고 기다린다.
+                if (_arrivedTime < _pullSeconds || GameFx.Holding(FxMoments.RING_ARRIVE)) return;
                 // 영혼이 빨려 든 동공이 깨지는 순간 미로도 함께 흩어진다.
                 if (_seal != null) _seal.Break();
                 BeginStageChange();
