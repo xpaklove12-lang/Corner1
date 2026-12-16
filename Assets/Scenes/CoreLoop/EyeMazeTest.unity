@@ -7478,6 +7478,8 @@ MonoBehaviour:
   _sortingOrder: 12
   _pathColor: {r: 0.5, g: 0.75, b: 1, a: 0.35}
   _pathWidth: 0.02
+  _pathEndColor: {r: 1, g: 0.95, b: 0.85, a: 0.55}
+  _pathFadeLength: 0.12
   _trailColor: {r: 0.7, g: 0.85, b: 1, a: 0.9}
   _trailWidth: 0.05
   _trailLength: 0.18
