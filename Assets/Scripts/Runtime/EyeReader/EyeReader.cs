@@ -56,6 +56,8 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _lampSelected = 1f;
         [Tooltip("보고 온 눈의 등 밝기")]
         [SerializeField, Range(0f, 1f)] private float _lampDone = 0.45f;
+        [Tooltip("이름을 맞힌 눈의 등 밝기. 보이지 않을 때의 것이고, 보이는 동안에는 보이는 눈의 밝기를 쓴다. 색은 이름 판정의 승인 색이다")]
+        [SerializeField, Range(0f, 1f)] private float _lampApproved = 0.6f;
         [Tooltip("아직 보지 않은 눈의 등 밝기")]
         [SerializeField, Range(0f, 1f)] private float _lampIdle = 0.12f;
 
@@ -149,6 +151,8 @@ namespace EyeMaze
         private int _turnTarget;
         private float _turn;
         private float _turnVelocity;
+        // 이름을 맞히기 전 작은 등의 색. 씬에 저장된 색이다
+        private Color[] _lampColors;
         // 물러나기 입력을 다른 곳에서 이미 쓴 프레임
         private int _skipBackFrame = -1;
         // 명단에서 고른 이름이 입력을 기다리는지와, 그때부터 흐른 시간
@@ -217,6 +221,7 @@ namespace EyeMaze
         {
             _signalAlpha = _signal.color.a;
             _glassAlpha = _glass.color.a;
+            _lampColors = System.Array.ConvertAll(_lamps, lamp => lamp.color);
             PickBatch();
             // 이미 받은 눈이 있으면 미로에 다녀온 것이므로 들어오는 장면을 되풀이하지 않는다.
             if (EyeReaderProgress.TakeReturned(out int returned))
@@ -559,8 +564,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 안의 기계눈을 보일 눈 쪽으로 돌리고 작은 등을 칠한다.
-        /// dt, _turnTarget, _turnSeconds, _spacing을 사용하며, _turn과 눈마다의 가로 자리, 등 밝기를 바꾼다.
+        /// 안의 기계눈을 보일 눈 쪽으로 돌리고 작은 등을 칠한다. 이름을 맞힌 눈의 등은 초록으로 켠다.
+        /// dt, _turnTarget, _turnSeconds, _spacing, 적은 이름을 사용하며, _turn과 눈마다의 가로 자리, 등의 색과 밝기를 바꾼다.
         /// </summary>
         private void TickTurn(float dt)
         {
@@ -573,8 +578,11 @@ namespace EyeMaze
             {
                 // 넘길 눈이 없으면 몇 번째인지 알릴 것도 없으므로 등을 모두 끈다.
                 bool lit = HasNeighbors && i >= _first && i < _loaded;
-                float lamp = !lit ? 0f : i == _selected ? _lampSelected : EyeReaderProgress.IsDone(i) ? _lampDone : _lampIdle;
-                PaintAlpha(_lamps[i], lamp);
+                bool approved = IsApproved(i);
+                float lamp = !lit ? 0f : i == _selected ? _lampSelected : approved ? _lampApproved : EyeReaderProgress.IsDone(i) ? _lampDone : _lampIdle;
+                Color color = approved ? _approvedColor : _lampColors[i];
+                color.a = lamp;
+                _lamps[i].color = color;
             }
         }
 
