@@ -223,7 +223,7 @@ namespace EyeMaze
 
         void Update()
         {
-            bool usable = _reader.CanOperate;
+            bool usable = _reader.CanBrowse;
             bool roster = _rosterPanel.IsOpen;
             _rosterPanel.SetAvailable(usable);
             _reader.SetRosterView(roster);

@@ -4,7 +4,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 기계눈이 도착하기 전 동료가 찾아오는 장면의 순서를 맡는다. 처음이면 동료를 들여보내고, 연습하고 돌아왔으면 앉아 있는 동료와 남은 대화부터 잇는다.
-    /// 동료가 들고 온 판독기를 책상에 내려놓는 모습과 그 안의 교보재도 대화 줄에 맞춰 보인다. 동료가 나가면 판독기에 기계눈이 들어올 수 있다고 알린다. 대화와 문, 씬 넘기기는 게임 흐름이 한다.
+    /// 동료가 들고 온 판독기를 책상에 내려놓는 모습과 그 안의 교보재도 대화 줄에 맞춰 보인다. 연습을 고르면 판독기를 플레이어가 직접 쓰게 내준다. 동료가 나가면 판독기에 기계눈이 들어올 수 있다고 알린다. 대화와 문, 씬 넘기기는 게임 흐름이 한다.
     /// 손님이 자기 등장 상태를 정하고 판독기가 자기 그림을 칠한 뒤에 이어받도록 가장 늦게 돈다.
     /// </summary>
     [DefaultExecutionOrder(110)]
@@ -17,7 +17,7 @@ namespace EyeMaze
         [SerializeField] private Client _visitor;
         [Tooltip("동료와의 대화")]
         [SerializeField] private ClientCase _case;
-        [Tooltip("연습할 때 교보재 속으로 들어갈 판독기")]
+        [Tooltip("연습할 때 플레이어가 직접 쓸 판독기")]
         [SerializeField] private EyeReader _reader;
 
         [Header("연습한 뒤")]
@@ -179,8 +179,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대화에서 연습을 고르면 연습하러 갔다고 기억하고, 판독기의 교보재 속으로 들어가게 한다.
-        /// 디렉터의 다음 씬 요청을 사용하며, 장면이 어디까지 왔는지의 기억과 판독기의 상태를 바꾼다.
+        /// 대화에서 연습을 고르고 설명까지 다 들으면 연습 중이라고 기억하고, 플레이어가 판독기의 교보재를 들여다볼 수 있게 한다.
+        /// 디렉터의 다음 씬 요청을 사용하며, 장면이 어디까지 왔는지의 기억과 동료의 상태, 판독기의 상태를 바꾼다.
         /// </summary>
         private void WatchPractice()
         {
@@ -189,7 +189,9 @@ namespace EyeMaze
             // 줄 번호가 대화와 맞지 않았어도 들여다볼 것이 있게 한다.
             PlaceMachine();
             _sampleShown = true;
-            _reader.EnterSample();
+            // 판독기를 고르는 동안 동료를 눌러 대화를 다시 시작하지 못하게 끝난 손님으로 둔다.
+            _visitor.Resolved = true;
+            _reader.OfferSample();
         }
 
         /// <summary>

@@ -28,7 +28,7 @@ namespace EyeMaze
         private Vector3 _restPosition;
         private float _press;
 
-        public override bool Available => _reader.CanOperate;
+        public override bool Available => _reader.CanBrowse;
         public override string Verb => Strings.Get(_step < 0 ? "verb.previous" : "verb.next");
         public override bool PointOnly => true;
 

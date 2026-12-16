@@ -1810,7 +1810,7 @@ PrefabInstance:
       objectReference: {fileID: 353560229}
     - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: _hotspots.Array.size
-      value: 7
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: _hotspots.Array.data[0]._area
@@ -1880,6 +1880,14 @@ PrefabInstance:
       propertyPath: _hotspots.Array.data[6]._target
       value: 
       objectReference: {fileID: 2118138529}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _hotspots.Array.data[7]._area
+      value: 
+      objectReference: {fileID: 1820450003}
+    - target: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: _hotspots.Array.data[7]._target
+      value: 
+      objectReference: {fileID: 1820450006}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

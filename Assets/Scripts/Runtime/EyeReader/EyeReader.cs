@@ -23,7 +23,7 @@ namespace EyeMaze
         [SerializeField] private string _mazeScene;
         [Tooltip("기계눈이 들어오기 전에 동료가 찾아오는 장면. 끝나야 기계눈이 들어온다. 비우면 바로 들어온다")]
         [SerializeField] private ReaderBriefing _briefing;
-        [Tooltip("연습할 때 창으로 다가가 들여다보는 교보재. 눈 번호에 들지 않고 고를 수도 없다. 교보재가 없는 씬은 비워 둔다")]
+        [Tooltip("연습할 때 들여다보는 교보재. 눈 번호에 들지 않고, 연습하는 동안에만 창에서 고를 수 있다. 교보재가 없는 씬은 비워 둔다")]
         [SerializeField] private EyeSocket _sample;
 
         [Tooltip("눈을 넘기는 단추들")]
@@ -126,7 +126,7 @@ namespace EyeMaze
         private float _enter;
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
-        // 창의 눈이 아니라 교보재 속으로 들어가거나 거기서 물러나는 중인지
+        // 창에서 기계눈 대신 교보재를 보는 중인지. 연습하라고 내준 때부터 미로에서 돌아와 물러날 때까지다
         private bool _atSample;
         private float _signalAlpha;
         // 씬에 정해 둔 유리 반사의 불투명도
@@ -153,6 +153,8 @@ namespace EyeMaze
 
         /// <summary>눈을 고르거나 판독기 화면을 만질 수 있는 때인지. 판독기나 창으로 다가가거나 물러나는 중이면 거짓이다</summary>
         public bool CanOperate => _phase == Phase.Open && _focus >= 1f;
+        /// <summary>눈을 넘기거나 명단을 꺼낼 수 있는 때인지. 교보재로 연습할 때는 거짓이다</summary>
+        public bool CanBrowse => CanOperate && !_atSample;
         /// <summary>창의 눈 속으로 들어가는 중인지</summary>
         public bool IsEntering => _phase == Phase.Entering;
         /// <summary>눈의 창으로 다가간 정도. 판독기 앞이면 0, 미로로 이어지는 자리면 1이다</summary>
@@ -239,7 +241,7 @@ namespace EyeMaze
                 TintLight(i);
                 socket.Tick(IsPointed(socket), LightOf(i), dt);
             }
-            if (_sample != null) _sample.Tick(false, SampleLight(), dt);
+            if (_sample != null) _sample.Tick(IsPointed(_sample), SampleLight(), dt);
         }
 
         void LateUpdate()
@@ -264,11 +266,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있다.
-        /// socket과 CanOperate, 보이는 눈을 사용하며, 누를 수 있으면 true를 반환한다.
+        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있다. 연습할 때는 교보재만 누를 수 있다.
+        /// socket과 CanOperate, 보이는 눈, _atSample을 사용하며, 누를 수 있으면 true를 반환한다.
         /// </summary>
         public bool CanPick(EyeSocket socket) =>
-            CanOperate && IsSettled && socket == _sockets[_selected] && !EyeReaderProgress.IsDone(_selected);
+            CanOperate && socket == Facing && (_atSample || (IsSettled && !EyeReaderProgress.IsDone(_selected)));
 
         /// <summary>
         /// 판독기 앞에서 그 대상을 가리키고 있는지 알려 준다.
@@ -319,24 +321,24 @@ namespace EyeMaze
         public void SkipBack() => _skipBackFrame = Time.frameCount;
 
         /// <summary>
-        /// 창에 보이는 눈 속으로 들어가기 시작한다.
-        /// socket과 _mazeScene을 사용하며, _phase와 들어간 눈 기억, 씬 전환 상태를 바꾼다.
+        /// 창에 보이는 눈 속으로 들어가기 시작한다. 교보재는 눈 번호가 없으므로 들어간 눈으로 기억하지 않는다.
+        /// socket과 _mazeScene, _atSample을 사용하며, _phase와 들어간 눈 기억, 씬 전환 상태를 바꾼다.
         /// </summary>
         public void Choose(EyeSocket socket)
         {
             _phase = Phase.Entering;
-            EyeReaderProgress.Enter(System.Array.IndexOf(_sockets, socket));
+            if (!_atSample) EyeReaderProgress.Enter(System.Array.IndexOf(_sockets, socket));
             _flow.PrepareCutScene(_mazeScene);
         }
 
         /// <summary>
-        /// 교보재 속으로 들어가기 시작한다. 책상에서 부르며, 시선이 판독기 앞에 온 뒤 창으로 다가간다. 부를 씬은 게임 흐름이 미리 부르고 있어야 한다.
+        /// 교보재로 연습할 수 있게 내준다. 그 뒤로 책상에서 판독기를 고르고, 다가가 창의 교보재를 들여다볼 수 있다.
         /// 입력값은 없으며, _atSample과 _phase를 바꾼다.
         /// </summary>
-        public void EnterSample()
+        public void OfferSample()
         {
             _atSample = true;
-            _phase = Phase.Entering;
+            _phase = Phase.Idle;
         }
 
         /// <summary>
@@ -472,10 +474,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 교보재의 렌즈 불빛이 향할 세기를 정한다. 들어가거나 물러나는 동안만 켜고, 창에 가까워지면 끈다.
+        /// 교보재의 렌즈 불빛이 향할 세기를 정한다. 연습하라고 내준 때부터 켜서 책상에서도 눈에 띄게 하고, 가리키면 조금 더 밝게 한다. 들어가느라 창에 가까워지면 끈다.
         /// _atSample, _phase, _enter, _enterLightOff를 사용하며, 세기(0~1)를 반환한다.
         /// </summary>
-        private float SampleLight() => !_atSample || (_phase == Phase.Entering && _enter > _enterLightOff) ? 0f : _selectedLight;
+        private float SampleLight()
+        {
+            if (!_atSample || (_phase == Phase.Entering && _enter > _enterLightOff)) return 0f;
+            return _selectedLight + (IsPointed(_sample) ? _hoverLight : 0f);
+        }
 
         /// <summary>
         /// 그 눈의 주인을 맞혔는지 알려 준다. 맞힌 이름만 적히므로 적은 이름이 있는지로 안다.
@@ -505,12 +511,12 @@ namespace EyeMaze
         private bool IsShown(int index) => !_atSample && index == _selected && IsSettled && (_phase == Phase.Open || _phase == Phase.Entering || _phase == Phase.Leaving);
 
         /// <summary>
-        /// 왼쪽과 오른쪽 키(A, D, 화살표, 패드 십자 키)로 눈을 넘긴다. 다른 창이 열려 있으면 받지 않는다.
+        /// 왼쪽과 오른쪽 키(A, D, 화살표, 패드 십자 키)로 눈을 넘긴다. 교보재로 연습할 때나 다른 창이 열려 있으면 받지 않는다.
         /// 키보드와 패드 입력을 사용하며, 보이는 눈을 바꾼다.
         /// </summary>
         private void ReadSelectKeys()
         {
-            if (ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
+            if (!CanBrowse || ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
             int step = 0;
