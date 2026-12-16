@@ -717,6 +717,8 @@ MonoBehaviour:
   _narrowedLabel: scene.eyereader.narrowed.0
   _searchLabel: scene.eyereader.search.0
   _searchingText: scene.eyereader.searching.0
+  _approvedText: scene.eyereader.approved.0
+  _deniedText: scene.eyereader.denied.0
   _glowSeconds: 0.2
   _flashAlpha: 0.35
   _flashSeconds: 0.3
@@ -739,6 +741,8 @@ MonoBehaviour:
   _enterIdleAlpha: 0.3
   _previewAlpha: 0.45
   _hintInk: {r: 0.86, g: 0.89, b: 0.9, a: 0.45}
+  _approvedInk: {r: 0.3, g: 1, b: 0.55, a: 1}
+  _deniedInk: {r: 1, g: 0.3, b: 0.25, a: 1}
 --- !u!223 &94468869
 Canvas:
   m_ObjectHideFlags: 0
@@ -7089,6 +7093,7 @@ MonoBehaviour:
   - "\uC18C\uD53C\uC544"
   - "\uC0AC\uBB34\uC5D8"
   - "\uB2C8\uCF5C\uB77C"
+  _owner: "\uB2E4\uB2C8\uC5D8"
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -8022,6 +8027,7 @@ MonoBehaviour:
   - "\uC5D8\uB808\uB098"
   - "\uD074\uB85C\uC774"
   - "\uCE74\uBC00\uB77C"
+  _owner: "\uC5D8\uB808\uB098"
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -10621,6 +10627,7 @@ MonoBehaviour:
   - "\uD14C\uC624"
   - "\uBE45\uD1A0\uB974"
   - "\uC774\uACE0\uB974"
+  _owner: "\uB8E8\uCE74\uC2A4"
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -13275,6 +13282,13 @@ MonoBehaviour:
   _lampIdle: 0.12
   _selectedLight: 0.8
   _hoverLight: 0.15
+  _approvedColor: {r: 0.3, g: 1, b: 0.55, a: 1}
+  _deniedColor: {r: 1, g: 0.16, b: 0.12, a: 1}
+  _approvedLight: 1
+  _choosingRate: 1.4
+  _choosingLow: 0.15
+  _deniedRate: 4
+  _verdictSeconds: 1.6
   _viewPoint: {fileID: 1772225499}
   _focusPoint: {fileID: 1000723445}
   _focusFov: 31.8

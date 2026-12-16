@@ -30,4 +30,6 @@ scene.eyereader.count.0,기계눈 판독기 (EyeDelivery)/명단의 남은 사�
 scene.eyereader.narrowed.0,기계눈 판독기 (EyeDelivery)/검색에 쓴 단서 옆 · 그 단서로 줄어든 사람 수,,{from} → {to}명,,,,,,
 scene.eyereader.search.0,기계눈 판독기 (EyeDelivery)/명단 · 검색 버튼,,검색,,,,,,
 scene.eyereader.searching.0,기계눈 판독기 (EyeDelivery)/명단 · 검색하는 동안 방금 들어간 단서 위,,찾는 중,,,,,,
+scene.eyereader.approved.0,기계눈 판독기 (EyeDelivery)/이름 판정 · 맞은 이름을 입력함,,접근 승인,,,,,,
+scene.eyereader.denied.0,기계눈 판독기 (EyeDelivery)/이름 판정 · 틀린 이름을 입력함,,접근 거부,,,,,,
 scene.eyereader.voice_silent.0,기계눈 판독기 (EyeDelivery)/마음의 소리가 없는 눈,,…,,,,,,

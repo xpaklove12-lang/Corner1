@@ -27,6 +27,8 @@ namespace EyeMaze
         [SerializeField] private string[] _fragments = new string[0];
         [Tooltip("단서를 모두 넣으면 명단에 남는 사람들. 탑승 명단의 이름과 똑같이 적는다. 나오는 순서는 탑승 명단의 순서이고, 명단의 줄 수까지만 보인다")]
         [SerializeField] private string[] _candidates = new string[0];
+        [Tooltip("이 눈의 진짜 주인. 후보 가운데 한 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
+        [SerializeField] private string _owner;
         [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
         [SerializeField, SceneText] private string _voice;
         [Tooltip("들여다보고 온 뒤의 마음의 소리. 비우면 침묵으로 나온다")]
@@ -50,6 +52,10 @@ namespace EyeMaze
         private Vector3 _restScale;
         private float _hover;
         private float _lightNow;
+        // 씬에 정해 둔 불빛 색과, 지금 입힌 색과 깜빡임 세기
+        private Color _restColor;
+        private Color _tint;
+        private float _pulse = 1f;
         private float _slide;
         private float _loaded = 1f;
 
@@ -64,6 +70,8 @@ namespace EyeMaze
         public string[] Fragments => _fragments;
         /// <summary>단서를 모두 넣으면 명단에 남는 사람들의 이름</summary>
         public string[] Candidates => _candidates;
+        /// <summary>이 눈의 진짜 주인 이름</summary>
+        public string Owner => _owner;
         /// <summary>들여다보기 전에 나오는 마음의 소리</summary>
         public string Voice => _voice;
         /// <summary>들여다보고 온 뒤에 나오는 마음의 소리</summary>
@@ -76,6 +84,8 @@ namespace EyeMaze
             Transform eye = _eye.transform;
             _restPosition = eye.localPosition;
             _restScale = eye.localScale;
+            _restColor = _light.color;
+            _tint = _restColor;
             PaintLight();
         }
 
@@ -106,6 +116,22 @@ namespace EyeMaze
             _lightNow = light;
             PaintLight();
         }
+
+        /// <summary>
+        /// 불빛에 색을 입히고 깜빡임 세기를 정한다. 다음 Tick에서 칠한다.
+        /// color와 pulse(0이면 꺼짐, 1이면 그대로)를 사용하며, _tint와 _pulse를 바꾼다.
+        /// </summary>
+        public void SetTint(Color color, float pulse)
+        {
+            _tint = color;
+            _pulse = pulse;
+        }
+
+        /// <summary>
+        /// 불빛을 씬에 정해 둔 색으로 되돌리고 깜빡임을 멈춘다.
+        /// _restColor를 사용하며, _tint와 _pulse를 바꾼다.
+        /// </summary>
+        public void ClearTint() => SetTint(_restColor, 1f);
 
         /// <summary>
         /// 창 가운데에서 옆으로 벗어난 거리를 정한다.
@@ -139,13 +165,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 불빛 그림을 지금 세기로 칠한다.
-        /// _lightNow를 사용하며, 불빛 그림의 투명도를 바꾼다.
+        /// 불빛 그림을 지금 색과 세기로 칠한다.
+        /// _tint, _lightNow, _pulse를 사용하며, 불빛 그림의 색과 투명도를 바꾼다.
         /// </summary>
         private void PaintLight()
         {
-            Color color = _light.color;
-            color.a = _lightNow;
+            Color color = _tint;
+            color.a = _lightNow * _pulse;
             _light.color = color;
         }
     }

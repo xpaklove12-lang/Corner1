@@ -57,6 +57,22 @@ namespace EyeMaze
         [Tooltip("보이는 눈을 가리켰을 때 불빛이 더 밝아지는 정도")]
         [SerializeField, Range(0f, 1f)] private float _hoverLight = 0.15f;
 
+        [Header("이름 판정")]
+        [Tooltip("명단에서 고른 이름이 입력을 기다리는 동안 깜빡이고, 승인되면 계속 켜져 있는 렌즈 불빛 색")]
+        [SerializeField] private Color _approvedColor = new Color(0.3f, 1f, 0.55f);
+        [Tooltip("거부됐을 때 깜빡이는 렌즈 불빛 색")]
+        [SerializeField] private Color _deniedColor = new Color(1f, 0.16f, 0.12f);
+        [Tooltip("승인된 눈의 렌즈 불빛 세기")]
+        [SerializeField, Range(0f, 1f)] private float _approvedLight = 1f;
+        [Tooltip("이름을 골라 둔 동안 초록 불빛이 초당 깜빡이는 횟수")]
+        [SerializeField, Min(0f)] private float _choosingRate = 1.4f;
+        [Tooltip("이름을 골라 둔 동안 초록 불빛이 가장 약할 때의 비율")]
+        [SerializeField, Range(0f, 1f)] private float _choosingLow = 0.15f;
+        [Tooltip("거부됐을 때 빨간 불빛이 초당 깜빡이는 횟수")]
+        [SerializeField, Min(0f)] private float _deniedRate = 4f;
+        [Tooltip("승인이나 거부를 알리는 시간(초). 그동안에는 다시 입력할 수 없다")]
+        [SerializeField, Min(0.1f)] private float _verdictSeconds = 1.6f;
+
         [Header("시선")]
         [Tooltip("판독기로 다가갔을 때 카메라가 옮겨 갈 자리")]
         [SerializeField] private Transform _viewPoint;
@@ -120,6 +136,11 @@ namespace EyeMaze
         private float _turnVelocity;
         // 물러나기 입력을 다른 곳에서 이미 쓴 프레임
         private int _skipBackFrame = -1;
+        // 명단에서 고른 이름이 입력을 기다리는지와, 그때부터 흐른 시간
+        private bool _choosing;
+        private float _choosingTime;
+        // 승인이나 거부를 알리는 남은 시간
+        private float _verdictLeft;
 
         public override bool Available => _phase == Phase.Idle && _focus <= 0f;
         public override string Verb => Strings.Get("verb.use");
@@ -148,6 +169,10 @@ namespace EyeMaze
         public string[] SelectedCandidates => _sockets[_selected].Candidates;
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
+        /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>
+        public bool SelectedApproved => IsApproved(_selected);
+        /// <summary>방금 입력한 이름의 승인이나 거부를 알리는 중인지. 승인인지는 SelectedApproved로 안다</summary>
+        public bool ShowsVerdict => _verdictLeft > 0f;
         /// <summary>눈 오른쪽 창에 마음의 소리 대신 얻은 조각의 목록을 보일지. 조각이 있는 눈을 보고 왔을 때다</summary>
         public bool ShowsFragments => HasEye && SelectedSeen && SelectedFragments.Length > 0;
 
@@ -193,10 +218,13 @@ namespace EyeMaze
             _focus = Mathf.MoveTowards(_focus, near ? 1f : 0f, dt / _focusSeconds);
             _roster = Mathf.MoveTowards(_roster, _rosterView && _phase == Phase.Open ? 1f : 0f, dt / _rosterSeconds);
             TickTurn(dt);
+            _verdictLeft = Mathf.Max(0f, _verdictLeft - dt);
+            _choosingTime = _choosing ? _choosingTime + dt : 0f;
 
             for (int i = 0; i < _sockets.Length; i++)
             {
                 EyeSocket socket = _sockets[i];
+                TintLight(i);
                 socket.Tick(IsPointed(socket), LightOf(i), dt);
             }
         }
@@ -247,13 +275,22 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 눈의 주인 이름을 적는다.
-        /// owner(명단의 원래 이름)를 사용하며, 적은 이름을 바꾼다.
+        /// 보이는 눈의 주인 이름을 입력해 판정받는다. 진짜 주인일 때만 이름이 적히고, 어느 쪽이든 잠깐 불빛으로 알린다.
+        /// owner(명단의 원래 이름)를 사용하며, _verdictLeft와 적은 이름을 바꾸고 승인됐으면 true를 반환한다.
         /// </summary>
-        public void WriteOwner(string owner)
+        public bool SubmitOwner(string owner)
         {
-            EyeReaderProgress.SetOwner(_selected, owner);
+            bool approved = owner == _sockets[_selected].Owner;
+            if (approved) EyeReaderProgress.SetOwner(_selected, owner);
+            _verdictLeft = _verdictSeconds;
+            return approved;
         }
+
+        /// <summary>
+        /// 명단에서 고른 이름이 입력을 기다리는지 정한다. 기다리는 동안 보이는 눈이 초록으로 깜빡인다.
+        /// on을 사용하며, _choosing을 바꾼다.
+        /// </summary>
+        public void SetChoosing(bool on) => _choosing = on;
 
         /// <summary>
         /// 시선을 명단 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
@@ -357,12 +394,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 보일 눈을 정하고 그쪽으로 돌기 시작한다.
-        /// target(넘긴 칸을 모두 더한 값)을 사용하며, _turnTarget과 _selected를 바꾼다.
+        /// target(넘긴 칸을 모두 더한 값)을 사용하며, _turnTarget과 _selected를 바꾸고 알리던 판정을 끝낸다.
         /// </summary>
         private void TurnTo(int target)
         {
             _turnTarget = target;
             _selected = (int)Mathf.Repeat(target, _sockets.Length);
+            _verdictLeft = 0f;
         }
 
         /// <summary>
@@ -383,13 +421,35 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더 밝게 한다. 눈 속으로 들어가는 중에는 끈다.
+        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더 밝게 한다. 주인을 맞힌 눈은 승인된 세기로 켠다. 눈 속으로 들어가는 중에는 끈다.
         /// index와 _phase, 보이는 눈, _enter를 사용하며, 세기(0~1)를 반환한다.
         /// </summary>
         private float LightOf(int index)
         {
             if (_phase == Phase.Entering && _enter > _enterLightOff) return 0f;
-            return IsShown(index) ? _selectedLight + (IsPointed(_sockets[index]) ? _hoverLight : 0f) : 0f;
+            if (!IsShown(index)) return 0f;
+            return IsApproved(index) ? _approvedLight : _selectedLight + (IsPointed(_sockets[index]) ? _hoverLight : 0f);
+        }
+
+        /// <summary>
+        /// 그 눈의 주인을 맞혔는지 알려 준다. 맞힌 이름만 적히므로 적은 이름이 있는지로 안다.
+        /// index와 적은 이름을 사용하며, 맞혔으면 true를 반환한다.
+        /// </summary>
+        private static bool IsApproved(int index) => EyeReaderProgress.OwnerOf(index).Length > 0;
+
+        /// <summary>
+        /// 그 눈의 렌즈 불빛 색을 정한다. 승인된 눈은 초록으로 켜 두고, 거부된 동안은 빨강으로, 이름을 골라 둔 동안은 초록으로 깜빡인다.
+        /// index와 적은 이름, _verdictLeft, _choosingTime, 색과 깜빡임 설정을 사용하며, 그 눈의 불빛 색과 깜빡임을 바꾼다.
+        /// </summary>
+        private void TintLight(int index)
+        {
+            EyeSocket socket = _sockets[index];
+            if (IsApproved(index)) socket.SetTint(_approvedColor, 1f);
+            else if (index == _selected && ShowsVerdict)
+                socket.SetTint(_deniedColor, Mathf.Repeat((_verdictSeconds - _verdictLeft) * _deniedRate, 1f) < 0.5f ? 1f : 0f);
+            else if (index == _selected && _choosing)
+                socket.SetTint(_approvedColor, Mathf.Lerp(_choosingLow, 1f, 0.5f + 0.5f * Mathf.Cos(_choosingTime * _choosingRate * 2f * Mathf.PI)));
+            else socket.ClearTint();
         }
 
         /// <summary>
