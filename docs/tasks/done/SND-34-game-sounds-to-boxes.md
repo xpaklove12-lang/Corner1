@@ -1,6 +1,6 @@
-# [개발중] 게임 소리를 연출 편집기 상자로 옮기기
+# [완료] 게임 소리를 연출 편집기 상자로 옮기기
 
-대상: SND-34 · 영역: [소리](../specs/sound.md)
+대상: SND-34 · 영역: [소리](../../specs/sound.md)
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
@@ -83,8 +83,8 @@
 - [x] 순간 자리의 코드 소리 호출 지우기(도입부, 링 미로, 끝 씬, 흐름의 방 소리 끄기). 알림 줄은 그대로 둠
 - [x] 소리 설정의 씬 시작 칸(끝 씬, 미로) 빼기, 대사 장면 special·rule·@idle과 독백 줄 3칸의 "상자가 소리 냄" 켜기, 안 쓰게 된 "눈 속으로" 넘김 시간 칸 지우기
 - [x] 컴파일 확인(게임 어셈블리 dotnet build 오류 0, 편집기 컴파일 통과), 상태 조합 표로 직접 대조
-- [ ] Play 확인(역할 A가 커밋 뒤 함)
-- [ ] 영역 스펙 반영, 결과 쓰기, 완료 처리
+- [x] Play 확인(역할 A가 커밋 뒤 함)
+- [x] 영역 스펙 반영, 결과 쓰기, 완료 처리
 
 상태 조합 대조:
 
@@ -102,4 +102,25 @@
 
 ## 결과
 
-완료할 때 쓴다.
+충족 코드(SND-34):
+
+- 규칙 따르는 상자 효과음과 줄 소리 자리: `SoundPlayer.PlayBoxSound`, `SoundPlayer.OpenLineSlot`, `SoundPlayer.StartLineSound`, `SoundPlayer.PassCueRules`, 소리 설정 줄 칸 `_soundFromBox`
+- 씬 기본 소리: `SoundPlayer.StartBaseLoop`, `SoundPlayer.StopBaseLoop`, `SoundSettings.FindLoopByEvent`
+- 상자 칸: `FxSfx`의 `_useCueRule`·`_ruleCue`, `FxMusic`·`FxAmbience`의 `_sceneBase`
+- 순간 멈춤: `FxPlayer.StopLine`이 `SoundPlayer.StopBoxSoundsOf`를 부른다
+- 데이터: 연출 표 `Assets/Resources/Fx/FxCues.asset` 25칸, 소리 설정 `Assets/Resources/Sound/SoundSettings.asset`
+- 커밋: `8260e76`(재생 입구), `d8cfc31`(상자 칸, 데이터, 코드 소리 호출 지움)
+
+확인한 것:
+
+- 게임 어셈블리 dotnet build 오류 0, 편집기 컴파일 통과, `Tools/check-specs.ps1` 통과
+- 연출 표에 넣은 칸 수와 칸 값(효과음 21, 환경음 9, 음악 1, 규칙 따르기 21, 씬 기본 10)을 저장된 파일에서 셌다
+- 역할 A의 Play 확인(eval로 재생 목록과 FMOD 상태를 읽음): 도입부 캡슐·CryoBed, 독백 3줄 소리, 독백 끝 방 소리 바뀜, 독백 뒤 장면 가기에서 CryoBed가 되살아나지 않음, special 줄 FingerTap, 문·앉음·파고듦, 링 미로 씬 시작 음악·심장 소리와 순간 소리 전부, 소용돌이 중 멈추면 OrbSpiral이 0.1초 남짓에 잦아듦, 끝 씬 시작 RoomEngine·rule 줄 Sigh·@idle FingerTap·기록 저장 소리, 떠날 때 RoomEngine이 약 1.5초에 잦아듦, Play 중 새 콘솔 오류 없음
+- 역할 A가 Play 확인 중 찾아 고친 것: 끝 글자 뒤 누름으로 저장하는 경로가 코드로 저장 소리를 내던 것을 지우고 기록 저장 순간을 알리게 했다(`HologramTyping`, `MonitorUI`, FX-20 커밋에 들어감)
+
+확인하지 못한 것:
+
+- 사람이 직접 듣고 옮기기 전과 같은 크기·느낌인지 비교하지 않았다(Play 확인은 상태를 읽는 방식)
+- 연출 편집기에서 옮긴 상자를 골라 미리보기로 듣기
+- 대화 줄 소리가 정한 시간에 끊기는 것과 그동안 글자 소리가 막히는 것, 독백 줄 그림이 소리와 함께 뜨는 것과 넘김 막힘
+- 미로 씬의 "효과 없애기"(소리만) 뒤 미로 음악·심장 소리가 돌아오는 것
