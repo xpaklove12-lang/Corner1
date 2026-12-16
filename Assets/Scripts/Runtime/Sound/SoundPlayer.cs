@@ -29,6 +29,25 @@ namespace EyeMaze
             public float Speed;
             /// <summary>잦아드는 중이면 음량이 0이 될 때 멈추고 목록에서 뺀다.</summary>
             public bool Stopping;
+            /// <summary>연출 소리 상자가 건 소리인지</summary>
+            public bool Box;
+            /// <summary>편집기 미리보기 소리인지. 미리보기 소리는 편집기 멈춤에도 멈추지 않는다</summary>
+            public bool Preview;
+            /// <summary>계속 깔리는 소리인지(코드가 깐 소리, 상자가 건 음악과 환경음)</summary>
+            public bool Looping;
+            /// <summary>음악(BGM)인지. 대사 동안 줄이기와 나중에 건 음악이 이기는 데 쓴다</summary>
+            public bool Music;
+            public FMOD.GUID Event;
+            /// <summary>상자가 정한 음량 배율</summary>
+            public float Base = 1f;
+            /// <summary>씬이 바뀌거나 Reset이 자기 시간으로 끌 때 잦아드는 시간</summary>
+            public float StopFade;
+            /// <summary>마지막으로 FMOD에 넣은 음량. 바뀔 때만 다시 넣는다</summary>
+            public float Applied = -1f;
+            /// <summary>상자 음악이 이기는 동안 코드가 깐 음악을 가리는 배율과 그 목표, 초당 변화. 상자 음악이 꺼지면 다시 1로 돌아온다</summary>
+            public float Hide = 1f;
+            public float HideTarget = 1f;
+            public float HideSpeed;
         }
 
         /// <summary>기다렸다가 낼 한 번 나는 소리</summary>
@@ -46,6 +65,20 @@ namespace EyeMaze
         private int _sceneHandle;
         private readonly List<Voice> _cueVoices = new List<Voice>();
         private readonly List<Voice> _loopVoices = new List<Voice>();
+        // 연출 소리 상자가 건 소리와 미리보기 소리. 미리보기 때 이어 들려주는 깔리는 소리의 복사본도 여기 둔다.
+        private readonly List<Voice> _boxVoices = new List<Voice>();
+        private readonly List<Voice> _side = new List<Voice>();
+        private const float PREVIEW_STOP_FADE_SECONDS = 0.1f;
+        private const float BOX_SFX_STOP_FADE_SECONDS = 0.1f;
+        private const float MUTE_SECONDS = 0.15f;
+        // 대사 동안 음악 줄이기의 음악 음량 배율. 게임 쪽과 미리보기 쪽을 따로 둔다.
+        private float _duckGame = 1f;
+        private float _duckPreview = 1f;
+        // 미리보기가 깔리는 소리를 이어 들려주는 동안 게임 쪽 깔리는 소리를 가리는 배율과 그 목표
+        private float _mute = 1f;
+        private float _muteTarget = 1f;
+        // 이벤트가 음악인지 경로로 판정한 기록
+        private readonly Dictionary<string, bool> _musicEvents = new Dictionary<string, bool>();
         // 한 누름에 함께 난 것으로 보는 시간 추가
         private const float SAME_MOMENT_SECONDS = 0.1f;
 
@@ -74,13 +107,22 @@ namespace EyeMaze
         // FMOD를 시작하지 못했으면 더는 부르지 않는다.
         private bool _disabled;
 
-        void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+        void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            PauseClock.Changed += OnPauseChanged;
+        }
 
-        void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+        void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            PauseClock.Changed -= OnPauseChanged;
+        }
 
         void Update()
         {
-            float now = Time.unscaledTime;
+            // 기다림과 끊을 시각은 편집기 멈춤 동안 서는 시계로 센다.
+            float now = PauseClock.Now;
             for (int i = _pending.Count - 1; i >= 0; i--)
             {
                 PendingCue p = _pending[i];
@@ -90,9 +132,11 @@ namespace EyeMaze
             }
             // 소리 먼저나 글 중간 멈춤인 대화 줄은 글이 뜨는 순간 남은 줄 소리를 줄여 끊도록 추가
             if (_lineCutAt > 0f && now >= _lineCutAt) CutSceneLineSound(false);
-            float dt = Time.unscaledDeltaTime;
-            TickVoices(_cueVoices, dt);
-            TickVoices(_loopVoices, dt);
+            float realDt = Time.unscaledDeltaTime;
+            _mute = Mathf.MoveTowards(_mute, _muteTarget, realDt / MUTE_SECONDS);
+            TickVoices(_cueVoices, PauseClock.DeltaTime, realDt);
+            TickVoices(_loopVoices, PauseClock.DeltaTime, realDt);
+            TickVoices(_boxVoices, PauseClock.DeltaTime, realDt);
         }
 
         /// <summary>
@@ -122,7 +166,7 @@ namespace EyeMaze
             if (_disabled || entry == null || entry.Event.IsNull) return;
             // 글자 소리 전체 크기 적용
             if (cue == SoundCue.TextBlip) volume *= _settings.TextBlipBaseVolume;
-            float now = Time.unscaledTime;
+            float now = PauseClock.Now;
             // 독백을 한 번에 넘길 때의 글자 소리가 직전 글자 소리 간격에 막히지 않게 간격 무시 옵션 추가
             if (!ignoreMinInterval && entry.MinIntervalSeconds > 0f && _lastPlayAt.TryGetValue(cue, out float last) && now - last < entry.MinIntervalSeconds) return;
             // 같은 순간에 이 소리를 끊는 소리가 이미 났으면 내지 않도록 추가
@@ -134,6 +178,8 @@ namespace EyeMaze
             CueRequested?.Invoke(cue);
             // 이 소리 뒤에 찍히는 글이 소리와 겹치지 않게 기다리도록 추가
             if (entry.TextHoldSeconds > 0f) Typewriter.HoldAll(entry.TextHoldSeconds);
+            // 편집기 멈춤 동안에는 한 번 나는 소리를 내지 않는다. 멈춘 채 만들어 두면 풀 때 한꺼번에 난다.
+            if (PauseClock.Paused) return;
             if (entry.DelaySeconds > 0f) _pending.Add(new PendingCue { Cue = cue, Event = entry.Event, PlayAt = now + entry.DelaySeconds, Volume = volume });
             else PlayNow(cue, entry.Event, volume);
         }
@@ -146,7 +192,7 @@ namespace EyeMaze
         public bool TryPlayTextBlip(int level)
         {
             // 대화 줄 소리가 나는 동안에는 그 소리가 묻히지 않게 글자 소리를 내지 않는다.
-            float now = Time.unscaledTime;
+            float now = PauseClock.Now;
             if (_lineSounding || now < _lineFadingUntil) return true;
             if (now < _nextTextBlipAt) return false;
             float interval = _settings.TextBlipInterval(level);
@@ -210,11 +256,22 @@ namespace EyeMaze
                 Volume = fade ? 0f : 1f,
                 Target = 1f,
                 Speed = fade ? 1f / entry.FadeInSeconds : 0f,
+                Looping = true,
+                Music = IsMusic(entry.Event),
+                Event = entry.Event.Guid,
+                StopFade = entry.FadeOutSeconds,
             };
             instance.setVolume(voice.Volume);
             instance.start();
             instance.release();
+            if (PauseClock.Paused) instance.setPaused(true);
             _loopVoices.Add(voice);
+            // 코드가 음악을 깔면 나중에 건 쪽이 이기도록 상자가 건 음악을 자기 시간으로 줄여 끄고, 가려 둔 코드 음악도 다시 들리게 한다.
+            if (!voice.Music) return;
+            foreach (Voice v in _boxVoices)
+                if (!v.Preview && v.Music) FadeOut(v, v.StopFade);
+            foreach (Voice v in _loopVoices)
+                if (v.Music) ReleaseCodeVoice(v, entry.FadeInSeconds);
         }
 
         /// <summary>
@@ -280,7 +337,7 @@ namespace EyeMaze
             if (!_lineSounding) return;
             _lineSounding = false;
             // 잦아드는 동안에도 글자 소리가 겹치지 않게 한다.
-            _lineFadingUntil = Time.unscaledTime + _settings.StopFadeSeconds;
+            _lineFadingUntil = PauseClock.Now + _settings.StopFadeSeconds;
             Stop(_lineCue);
             if (releaseHold) Typewriter.ReleaseHold();
         }
@@ -308,7 +365,7 @@ namespace EyeMaze
         }
 
         // 독백 줄 소리가 나는 동안 넘김을 막도록 묻는 프로퍼티 추가
-        public bool MonologueLineSoundPlaying => Time.unscaledTime < _monologueSoundUntil;
+        public bool MonologueLineSoundPlaying => PauseClock.Now < _monologueSoundUntil;
 
         // 장면 소리를 글 순서에 맞춰 내는 메서드 추가
         /// <summary>
@@ -344,7 +401,7 @@ namespace EyeMaze
             Play(cue);
             if (monologue)
             {
-                _monologueSoundUntil = Mathf.Max(_monologueSoundUntil, Time.unscaledTime + CueSeconds(cue));
+                _monologueSoundUntil = Mathf.Max(_monologueSoundUntil, PauseClock.Now + CueSeconds(cue));
                 return;
             }
             // 대화 줄 소리를 다음 줄로 넘어갈 때와 글이 뜰 때 끊을 수 있게 적도록 추가
@@ -352,7 +409,7 @@ namespace EyeMaze
             // 낼 소리가 없으면 글자 소리를 막지 않음
             SoundSettings.CueEntry entry = _settings.FindCue(cue);
             _lineSounding = !_disabled && entry != null && !entry.Event.IsNull;
-            _lineCutAt = cutAfter > 0f ? Time.unscaledTime + cutAfter : 0f;
+            _lineCutAt = cutAfter > 0f ? PauseClock.Now + cutAfter : 0f;
         }
 
         // 소리 길이를 FMOD 이벤트에서 읽는 메서드 추가
@@ -394,6 +451,11 @@ namespace EyeMaze
                 SoundSettings.LoopEntry entry = _settings.FindLoop(v.Loop);
                 FadeOut(v, entry != null ? entry.FadeOutSeconds : 0f);
             }
+            // 상자가 건 소리도 앞 씬의 소리라 각자의 시간으로 잦아들게 하고, 미리보기 소리는 바로 줄여 끈다.
+            foreach (Voice v in _boxVoices) FadeOut(v, v.Preview ? PREVIEW_STOP_FADE_SECONDS : v.StopFade);
+            _muteTarget = 1f;
+            _duckGame = 1f;
+            _duckPreview = 1f;
             StartSceneLoops(scene.name);
         }
 
@@ -460,10 +522,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 소리들의 음량을 목표 쪽으로 한 프레임 옮긴다. 끝난 소리와 다 잦아든 소리는 멈추고 목록에서 뺀다.
-        /// voices와 dt(실제 시간)를 사용하며, 각 소리의 음량과 목록을 바꾼다.
+        /// 소리들의 음량을 목표 쪽으로 한 프레임 옮기고, 상자 음량·음악 줄이기·미리보기 가림을 곱해 FMOD에 넣는다. 끝난 소리와 다 잦아든 소리는 멈추고 목록에서 뺀다.
+        /// voices, gameDt(편집기 멈춤 동안 0인 시간), realDt(실제 시간)를 사용하며, 미리보기 소리는 실제 시간으로 옮긴다. 각 소리의 음량과 목록을 바꾼다.
         /// </summary>
-        private static void TickVoices(List<Voice> voices, float dt)
+        private void TickVoices(List<Voice> voices, float gameDt, float realDt)
         {
             for (int i = voices.Count - 1; i >= 0; i--)
             {
@@ -473,15 +535,335 @@ namespace EyeMaze
                     voices.RemoveAt(i);
                     continue;
                 }
-                if (v.Speed > 0f && v.Volume != v.Target)
+                float dt = v.Preview ? realDt : gameDt;
+                if (v.Speed > 0f && v.Volume != v.Target) v.Volume = Mathf.MoveTowards(v.Volume, v.Target, v.Speed * dt);
+                if (v.HideSpeed > 0f && v.Hide != v.HideTarget) v.Hide = Mathf.MoveTowards(v.Hide, v.HideTarget, v.HideSpeed * dt);
+                float gain = v.Volume * v.Base * GainFactor(v);
+                if (gain != v.Applied)
                 {
-                    v.Volume = Mathf.MoveTowards(v.Volume, v.Target, v.Speed * dt);
-                    v.Instance.setVolume(v.Volume);
+                    v.Instance.setVolume(gain);
+                    v.Applied = gain;
                 }
                 if (!v.Stopping || v.Volume > 0f) continue;
                 v.Instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
                 voices.RemoveAt(i);
             }
+        }
+
+        /// <summary>
+        /// 소리 하나에 곱할 배율을 구한다. 음악은 대사 동안 줄이기 배율을, 게임 쪽 깔리는 소리와 상자 소리는 미리보기 가림 배율을 곱한다.
+        /// v, _duckGame, _duckPreview, _mute를 사용하며, 배율을 반환한다.
+        /// </summary>
+        private float GainFactor(Voice v)
+        {
+            float factor = v.Hide;
+            if (v.Music) factor *= v.Preview ? _duckPreview : _duckGame;
+            if (!v.Preview && (v.Looping || v.Box)) factor *= _mute;
+            return factor;
+        }
+
+        /// <summary>
+        /// 편집기 멈춤이 켜지거나 풀리면 게임 쪽 소리를 그 자리에서 멈추거나 잇는다. 미리보기 소리는 그대로 둔다.
+        /// paused와 재생 중인 소리 목록을 사용하며, FMOD 재생 인스턴스의 멈춤을 바꾼다.
+        /// </summary>
+        private void OnPauseChanged(bool paused)
+        {
+            SetPaused(_cueVoices, paused);
+            SetPaused(_loopVoices, paused);
+            SetPaused(_boxVoices, paused);
+        }
+
+        /// <summary>
+        /// voices 중 미리보기가 아닌 소리를 paused대로 멈추거나 잇는다.
+        /// voices와 paused를 사용하며, FMOD 재생 인스턴스의 멈춤을 바꾼다.
+        /// </summary>
+        private static void SetPaused(List<Voice> voices, bool paused)
+        {
+            foreach (Voice v in voices)
+                if (!v.Preview && v.Instance.isValid()) v.Instance.setPaused(paused);
+        }
+
+        /// <summary>
+        /// 연출 효과음 상자의 소리를 한 번 낸다. 게임 쪽 소리는 편집기 멈춤 동안 내지 않는다.
+        /// eventRef, volume(음량 배율), pitch(높낮이 배율), preview를 사용하며, 상자 소리 목록에 더한다.
+        /// </summary>
+        public void PlayBoxSound(EventReference eventRef, float volume, float pitch, bool preview)
+        {
+            if (eventRef.IsNull || (!preview && PauseClock.Paused) || !TryCreate(eventRef, out EventInstance instance)) return;
+            Voice voice = new Voice { Instance = instance, Box = true, Preview = preview, Event = eventRef.Guid, Base = volume, StopFade = BOX_SFX_STOP_FADE_SECONDS };
+            StartVoice(voice, pitch);
+        }
+
+        /// <summary>
+        /// 음악을 eventRef로 fadeSeconds에 걸쳐 바꾼다. 같은 음악이 이미 깔려 있으면 처음부터 다시 틀지 않고 음량만 맞춘다.
+        /// 앞서 상자가 건 음악은 줄여 끄고, 코드가 깐 음악은 끄지 않고 가린다(나중에 건 쪽이 이김). 상자 음악이 꺼지면 코드 음악이 다시 들린다.
+        /// 미리보기 쪽이면 미리보기 소리만 바꾼다. eventRef, fadeSeconds, volume, preview를 사용하며, 상자 소리 목록과 소리의 음량 목표를 바꾼다.
+        /// </summary>
+        public void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        {
+            if (eventRef.IsNull) return;
+            bool kept = false;
+            CollectSide(preview);
+            foreach (Voice v in _side)
+            {
+                if (!v.Music || v.Stopping) continue;
+                if (!kept && SameEvent(v.Event, eventRef.Guid))
+                {
+                    kept = true;
+                    KeepVoice(v, fadeSeconds, volume);
+                    SetHidden(v, false, fadeSeconds);
+                    continue;
+                }
+                if (v.Box) FadeOut(v, fadeSeconds);
+                else SetHidden(v, true, fadeSeconds);
+            }
+            if (kept || !TryCreate(eventRef, out EventInstance instance)) return;
+            StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, volume, preview, true), 1f);
+        }
+
+        /// <summary>
+        /// 음악을 fadeSeconds 동안 줄여 끈다. boxOnly가 참이면 상자가 건 음악만 끄고, 가려 둔 코드 음악을 그 시간 동안 다시 키우며 상자가 바꾼 음량을 되돌린다.
+        /// fadeSeconds, preview, boxOnly를 사용하며, 음악 소리의 잦아듦과 가림을 바꾼다.
+        /// </summary>
+        public void StopMusic(float fadeSeconds, bool preview, bool boxOnly)
+        {
+            CollectSide(preview);
+            foreach (Voice v in _side)
+            {
+                if (!v.Music) continue;
+                if (v.Box || !boxOnly) FadeOut(v, fadeSeconds);
+                else ReleaseCodeVoice(v, fadeSeconds);
+            }
+        }
+
+        /// <summary>
+        /// 환경음을 fadeSeconds 동안 키우며 깐다. 같은 소리가 이미 깔려 있으면 음량만 맞춘다.
+        /// eventRef, fadeSeconds, volume, preview를 사용하며, 상자 소리 목록을 바꾼다.
+        /// </summary>
+        public void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        {
+            if (eventRef.IsNull) return;
+            CollectSide(preview);
+            foreach (Voice v in _side)
+            {
+                if (!v.Looping || v.Music || v.Stopping || !SameEvent(v.Event, eventRef.Guid)) continue;
+                KeepVoice(v, fadeSeconds, volume);
+                return;
+            }
+            if (!TryCreate(eventRef, out EventInstance instance)) return;
+            StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, volume, preview, false), 1f);
+        }
+
+        /// <summary>
+        /// 환경음을 fadeSeconds 동안 줄여 끈다. eventRef가 비어 있으면 상자가 깐 환경음을 모두 끄고, 있으면 그 소리를 코드가 깐 것까지 끈다.
+        /// eventRef, fadeSeconds, preview를 사용하며, 환경음 소리의 잦아듦을 바꾼다.
+        /// </summary>
+        public void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview)
+        {
+            CollectSide(preview);
+            foreach (Voice v in _side)
+            {
+                if (!v.Looping || v.Music) continue;
+                if (eventRef.IsNull ? v.Box : SameEvent(v.Event, eventRef.Guid)) FadeOut(v, fadeSeconds);
+            }
+        }
+
+        /// <summary>
+        /// 상자가 깐 게임 쪽 환경음 중 keep에 없는 소리를 바로 끈다. "그 장면으로"가 그 줄에 맞는 환경음만 남길 때 쓴다.
+        /// keep(남길 이벤트들)을 사용하며, 상자 환경음의 잦아듦을 바꾼다.
+        /// </summary>
+        public void StopBoxAmbienceExcept(List<FMOD.GUID> keep)
+        {
+            foreach (Voice v in _boxVoices)
+            {
+                if (v.Preview || !v.Box || !v.Looping || v.Music) continue;
+                bool kept = false;
+                foreach (FMOD.GUID guid in keep) kept |= SameEvent(v.Event, guid);
+                if (!kept) FadeOut(v, 0f);
+            }
+        }
+
+        /// <summary>
+        /// 상자가 낸 소리(효과음, 음악, 환경음)를 끈다. Reset이 쓴다. fadeSeconds가 음수면 소리마다 정한 시간으로 줄인다.
+        /// 상자 음악에 가려 있던 코드 음악은 상자 음악이 잦아드는 시간 동안 다시 키우고, 상자가 음량을 바꾼 코드 소리는 원래 음량으로 돌린다.
+        /// fadeSeconds와 preview를 사용하며, 상자 소리의 잦아듦과 코드 음악의 가림을 바꾼다.
+        /// </summary>
+        public void StopBoxSounds(float fadeSeconds, bool preview)
+        {
+            float back = Mathf.Max(fadeSeconds, 0f);
+            CollectSide(preview);
+            foreach (Voice v in _side)
+            {
+                if (!v.Box) continue;
+                float seconds = fadeSeconds < 0f ? v.StopFade : fadeSeconds;
+                if (v.Music && !v.Stopping) back = Mathf.Max(back, seconds);
+                FadeOut(v, seconds);
+            }
+            foreach (Voice v in _side)
+                if (!v.Box && v.Looping) ReleaseCodeVoice(v, back);
+        }
+
+        /// <summary>
+        /// 대사 동안 음악 줄이기 배율을 정한다. 연출 재생기가 매 프레임 넣는다.
+        /// game(게임 쪽 배율)과 preview(미리보기 쪽 배율)를 사용하며, _duckGame과 _duckPreview를 바꾼다.
+        /// </summary>
+        public void SetMusicDuck(float game, float preview)
+        {
+            _duckGame = Mathf.Clamp01(game);
+            _duckPreview = Mathf.Clamp01(preview);
+        }
+
+        /// <summary>
+        /// 편집기 미리보기를 시작한다. 앞 미리보기 소리를 끄고, copyLoops가 참이면 지금 깔린 게임 쪽 음악과 환경음을 같은 자리부터 미리보기 소리로 이어 틀고
+        /// 게임 쪽은 가린다. 미리보기 상자가 그 복사본을 바꾸므로 지금 음악에서 어떻게 바뀌는지 들린다.
+        /// copyLoops를 사용하며, 상자 소리 목록과 가림 목표를 바꾼다.
+        /// </summary>
+        public void BeginPreviewSounds(bool copyLoops)
+        {
+            EndPreviewSounds();
+            if (!copyLoops) return;
+            _muteTarget = 0f;
+            CollectSide(false);
+            foreach (Voice v in _side)
+            {
+                if (!v.Looping || v.Stopping || !v.Instance.isValid()) continue;
+                if (!TryCreate(new EventReference { Guid = v.Event }, out EventInstance copy)) continue;
+                v.Instance.getTimelinePosition(out int position);
+                copy.setTimelinePosition(position);
+                Voice voice = new Voice
+                {
+                    Instance = copy, Box = v.Box, Preview = true, Looping = true, Music = v.Music, Event = v.Event,
+                    Base = v.Base, Volume = v.Volume, Target = v.Target, Speed = v.Speed, StopFade = v.StopFade,
+                    Hide = v.Hide, HideTarget = v.HideTarget, HideSpeed = v.HideSpeed,
+                };
+                StartVoice(voice, 1f);
+            }
+        }
+
+        /// <summary>
+        /// 편집기 미리보기 소리를 모두 짧게 줄여 끄고 게임 쪽 가림과 미리보기 음악 줄이기를 푼다.
+        /// 입력값은 없으며, 미리보기 소리의 잦아듦, _muteTarget, _duckPreview를 바꾼다.
+        /// </summary>
+        public void EndPreviewSounds()
+        {
+            _muteTarget = 1f;
+            _duckPreview = 1f;
+            foreach (Voice v in _boxVoices)
+                if (v.Preview) FadeOut(v, PREVIEW_STOP_FADE_SECONDS);
+        }
+
+        /// <summary>
+        /// 상자가 차지했던 코드 소리를 놓아준다. 가려 둔 음악은 seconds 동안 다시 키우고, 상자가 바꾼 음량은 원래대로 돌린다.
+        /// v와 seconds를 사용하며, 소리의 가림과 음량 배율을 바꾼다.
+        /// </summary>
+        private static void ReleaseCodeVoice(Voice v, float seconds)
+        {
+            v.Base = 1f;
+            if (v.Music) SetHidden(v, false, seconds);
+        }
+
+        /// <summary>
+        /// 코드가 깐 음악을 seconds 동안 가리거나 다시 들리게 한다. seconds가 0이면 바로 바꾼다.
+        /// v, hidden, seconds를 사용하며, 소리의 가림 배율과 목표를 바꾼다.
+        /// </summary>
+        private static void SetHidden(Voice v, bool hidden, float seconds)
+        {
+            v.HideTarget = hidden ? 0f : 1f;
+            if (seconds > 0f)
+            {
+                v.HideSpeed = 1f / seconds;
+                return;
+            }
+            v.Hide = v.HideTarget;
+            v.HideSpeed = 0f;
+        }
+
+        /// <summary>
+        /// 이미 깔린 같은 소리를 다시 걸 때 처음부터 틀지 않고 음량과 잦아드는 시간만 맞춘다. 코드가 깐 소리도 상자 음량을 따르고, 상자 소리가 꺼지면 원래 음량으로 돌아간다.
+        /// fadeSeconds가 0이면 키우던 중이어도 바로 다 키운다. v, fadeSeconds, volume을 사용하며, 소리의 음량 값을 바꾼다.
+        /// </summary>
+        private static void KeepVoice(Voice v, float fadeSeconds, float volume)
+        {
+            v.Base = volume;
+            if (v.Box) v.StopFade = fadeSeconds;
+            if (fadeSeconds > 0f) return;
+            v.Volume = 1f;
+            v.Target = 1f;
+            v.Speed = 0f;
+        }
+
+        /// <summary>
+        /// 상자가 거는 깔리는 소리를 만든다. fadeSeconds가 있으면 음량 0에서 올라온다.
+        /// instance, eventRef, fadeSeconds, volume, preview, music을 사용하며, 만든 소리를 반환한다.
+        /// </summary>
+        private static Voice NewLoopVoice(EventInstance instance, EventReference eventRef, float fadeSeconds, float volume, bool preview, bool music)
+        {
+            bool fade = fadeSeconds > 0f;
+            return new Voice
+            {
+                Instance = instance, Box = true, Preview = preview, Looping = true, Music = music, Event = eventRef.Guid, Base = volume,
+                Volume = fade ? 0f : 1f, Target = 1f, Speed = fade ? 1f / fadeSeconds : 0f, StopFade = fadeSeconds,
+            };
+        }
+
+        /// <summary>
+        /// 소리를 첫 음량과 높낮이로 시작하고 놓아준 뒤 상자 소리 목록에 넣는다. 게임 쪽 소리를 편집기 멈춤 동안 만들면 멈춘 채로 둔다.
+        /// voice와 pitch를 사용하며, 상자 소리 목록을 바꾼다.
+        /// </summary>
+        private void StartVoice(Voice voice, float pitch)
+        {
+            voice.Applied = voice.Volume * voice.Base * GainFactor(voice);
+            voice.Instance.setVolume(voice.Applied);
+            voice.Instance.setPitch(pitch);
+            voice.Instance.start();
+            voice.Instance.release();
+            if (!voice.Preview && PauseClock.Paused) voice.Instance.setPaused(true);
+            _boxVoices.Add(voice);
+        }
+
+        /// <summary>
+        /// 게임 쪽(코드가 깐 소리와 게임 쪽 상자 소리) 또는 미리보기 쪽 소리를 _side에 모은다.
+        /// preview를 사용하며, _side를 바꾼다.
+        /// </summary>
+        private void CollectSide(bool preview)
+        {
+            _side.Clear();
+            if (!preview) _side.AddRange(_loopVoices);
+            foreach (Voice v in _boxVoices)
+                if (v.Preview == preview) _side.Add(v);
+        }
+
+        /// <summary>
+        /// 이벤트가 음악(경로가 event:/BGM/으로 시작)인지 본다. 경로를 읽지 못하면 음악이 아닌 것으로 본다.
+        /// eventRef와 판정 기록을 사용하며, 음악이면 true를 반환하고 판정 기록을 바꾼다.
+        /// </summary>
+        private bool IsMusic(EventReference eventRef)
+        {
+            string key = eventRef.Guid.ToString();
+            if (_musicEvents.TryGetValue(key, out bool music)) return music;
+            music = false;
+            try
+            {
+                if (RuntimeManager.GetEventDescription(eventRef).getPath(out string path) == FMOD.RESULT.OK)
+                    music = path.StartsWith("event:/BGM/", StringComparison.Ordinal);
+            }
+            catch (EventNotFoundException)
+            {
+            }
+            catch (SystemNotInitializedException)
+            {
+            }
+            _musicEvents[key] = music;
+            return music;
+        }
+
+        /// <summary>
+        /// 두 FMOD 이벤트 GUID가 같은지 본다.
+        /// a와 b를 사용하며, 같으면 true를 반환한다.
+        /// </summary>
+        private static bool SameEvent(FMOD.GUID a, FMOD.GUID b)
+        {
+            return a.Data1 == b.Data1 && a.Data2 == b.Data2 && a.Data3 == b.Data3 && a.Data4 == b.Data4;
         }
     }
 }

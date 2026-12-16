@@ -109,7 +109,8 @@ namespace EyeMaze
             // 상담 기록 홀로그램 큰 창이 열린 동안 글자 찍기를 멈추도록 조건 추가
             if (ModalInput.IsOpen(Modal.Hologram)) return;
             // 소리를 먼저 내는 동안과 글 중간에서 소리를 기다리는 동안 찍기를 멈추도록 추가
-            float now = Time.unscaledTime;
+            // 글 기다림은 편집기 멈춤 동안 서는 시계로 세어, 멈춘 동안 소리는 멈췄는데 기다림만 지나가 버리지 않게 한다.
+            float now = PauseClock.Now;
             if (now < _heldUntil || now < _pausedUntil) return;
             // 글자 찍기가 꺼진 칸은 기다림이 끝나면 멈출 자리나 끝까지 한 번에 보이도록 추가
             if (_instant)
@@ -243,14 +244,14 @@ namespace EyeMaze
             if (_pause != null && !_instant && !_useSpeedSetting && _pauseIndex > _shown)
             {
                 _shown = _pauseIndex;
-                ReachPause(Time.unscaledTime);
+                ReachPause(PauseClock.Now);
                 Apply();
                 return;
             }
             _shown = _target.Length;
             // 멈출 자리 전에 한 번에 보이면 그 자리의 소리를 바로 내도록 추가
             _pausedUntil = 0f;
-            if (_pause != null) ReachPause(Time.unscaledTime);
+            if (_pause != null) ReachPause(PauseClock.Now);
             Apply();
         }
 
@@ -262,7 +263,7 @@ namespace EyeMaze
         public static void HoldAll(float seconds)
         {
             if (seconds <= 0f) return;
-            _heldUntil = Mathf.Max(_heldUntil, Time.unscaledTime + seconds);
+            _heldUntil = Mathf.Max(_heldUntil, PauseClock.Now + seconds);
         }
 
         // 대화가 다음 줄로 넘어가면 앞 줄 소리에 건 글 기다림을 푸는 메서드 추가
@@ -283,7 +284,7 @@ namespace EyeMaze
         /// </summary>
         public static void PauseAfter(string after, float seconds, Action onReach)
         {
-            PauseRequest req = new PauseRequest { After = after, WaitSeconds = seconds, OnReach = onReach, ExpireAt = Time.unscaledTime + 1f };
+            PauseRequest req = new PauseRequest { After = after, WaitSeconds = seconds, OnReach = onReach, ExpireAt = PauseClock.Now + 1f };
             foreach (Typewriter t in _active)
                 if (t != null && t.TryAttach(req)) return;
             FirePendingPause();
@@ -300,7 +301,7 @@ namespace EyeMaze
             if (!IsTyping || string.IsNullOrEmpty(req.After)) return false;
             int at = _target.IndexOf(req.After, StringComparison.Ordinal);
             if (at < 0 || at + req.After.Length <= _shown) return false;
-            if (_pause != null) ReachPause(Time.unscaledTime);
+            if (_pause != null) ReachPause(PauseClock.Now);
             _pause = req;
             _pauseIndex = at + req.After.Length;
             return true;
@@ -329,7 +330,7 @@ namespace EyeMaze
         private bool ShouldWaitFor(string s)
         {
             if (!Application.isPlaying || !gameObject.activeInHierarchy || s.Length == 0) return false;
-            if (Time.unscaledTime < _heldUntil) return true;
+            if (PauseClock.Now < _heldUntil) return true;
             return _pendingPause != null && !string.IsNullOrEmpty(_pendingPause.After) && s.Contains(_pendingPause.After);
         }
 
@@ -375,7 +376,7 @@ namespace EyeMaze
         /// </summary>
         private static void ExpirePendingPause()
         {
-            if (_pendingPause != null && Time.unscaledTime >= _pendingPause.ExpireAt) FirePendingPause();
+            if (_pendingPause != null && PauseClock.Now >= _pendingPause.ExpireAt) FirePendingPause();
         }
 
         // 한 번에 넘길 때 남은 글자 수를 볼 수 있게 추가

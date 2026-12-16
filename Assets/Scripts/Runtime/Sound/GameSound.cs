@@ -1,5 +1,9 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
+
+using FMODUnity;
 
 namespace EyeMaze
 {
@@ -155,6 +159,104 @@ namespace EyeMaze
         public static void StopLoop(SoundLoop loop, float fadeSeconds)
         {
             if (CanPlay && _player != null) _player.StopLoop(loop, fadeSeconds);
+        }
+
+        /// <summary>
+        /// 연출 효과음 상자의 소리를 신호 없이 FMOD 이벤트로 바로 한 번 낸다.
+        /// eventRef, volume, pitch, preview(편집기 미리보기인지)를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// </summary>
+        public static void PlayBoxSound(EventReference eventRef, float volume, float pitch, bool preview)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.PlayBoxSound(eventRef, volume, pitch, preview);
+        }
+
+        /// <summary>
+        /// 음악을 FMOD 이벤트로 fadeSeconds에 걸쳐 바꾼다. 게임 쪽이면 코드가 깐 음악보다 나중에 건 이 음악이 이긴다.
+        /// eventRef, fadeSeconds, volume, preview를 사용하며, 재생 오브젝트의 음악을 바꾼다.
+        /// </summary>
+        public static void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.SetBoxMusic(eventRef, fadeSeconds, volume, preview);
+        }
+
+        /// <summary>
+        /// 깔린 음악을 fadeSeconds 동안 줄여 끈다. boxOnly가 참이면 상자가 건 음악만 끈다.
+        /// fadeSeconds, preview, boxOnly를 사용하며, 재생 오브젝트의 음악을 바꾼다.
+        /// </summary>
+        public static void StopMusic(float fadeSeconds, bool preview, bool boxOnly)
+        {
+            if (CanPlay && _player != null) _player.StopMusic(fadeSeconds, preview, boxOnly);
+        }
+
+        /// <summary>
+        /// 환경음을 FMOD 이벤트로 fadeSeconds 동안 키우며 깐다.
+        /// eventRef, fadeSeconds, volume, preview를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
+        /// </summary>
+        public static void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.StartBoxAmbience(eventRef, fadeSeconds, volume, preview);
+        }
+
+        /// <summary>
+        /// 환경음을 fadeSeconds 동안 줄여 끈다. eventRef가 비어 있으면 상자가 깐 환경음을 모두 끈다.
+        /// eventRef, fadeSeconds, preview를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
+        /// </summary>
+        public static void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview)
+        {
+            if (CanPlay && _player != null) _player.StopAmbience(eventRef, fadeSeconds, preview);
+        }
+
+        /// <summary>
+        /// 상자가 깐 게임 쪽 환경음 중 keep에 없는 것을 바로 끈다.
+        /// keep을 사용하며, 재생 오브젝트의 환경음을 바꾼다.
+        /// </summary>
+        public static void StopBoxAmbienceExcept(List<FMOD.GUID> keep)
+        {
+            if (CanPlay && _player != null) _player.StopBoxAmbienceExcept(keep);
+        }
+
+        /// <summary>
+        /// 상자가 낸 소리를 모두 끈다. fadeSeconds가 음수면 소리마다 정한 시간으로 줄인다.
+        /// fadeSeconds와 preview를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// </summary>
+        public static void StopBoxSounds(float fadeSeconds, bool preview)
+        {
+            if (CanPlay && _player != null) _player.StopBoxSounds(fadeSeconds, preview);
+        }
+
+        /// <summary>
+        /// 대사 동안 음악 줄이기 배율을 넣는다. 재생 오브젝트가 아직 없으면 줄일 음악도 없으므로 만들지 않는다.
+        /// game과 preview(0~1 배율)를 사용하며, 재생 오브젝트의 음악 음량을 바꾼다.
+        /// </summary>
+        public static void SetMusicDuck(float game, float preview)
+        {
+            if (CanPlay && _player != null) _player.SetMusicDuck(game, preview);
+        }
+
+        /// <summary>
+        /// 편집기 미리보기 소리를 시작한다. copyLoops가 참이면 지금 깔린 음악과 환경음을 미리보기 쪽으로 이어 튼다.
+        /// copyLoops를 사용하며, 재생 오브젝트의 미리보기 소리를 바꾼다.
+        /// </summary>
+        public static void BeginPreviewSounds(bool copyLoops)
+        {
+            if (!CanPlay) return;
+            SoundPlayer player = Player;
+            if (player != null) player.BeginPreviewSounds(copyLoops);
+        }
+
+        /// <summary>
+        /// 편집기 미리보기 소리를 끄고 게임 쪽 소리를 다시 들리게 한다.
+        /// 입력값은 없으며, 재생 오브젝트의 미리보기 소리를 바꾼다.
+        /// </summary>
+        public static void EndPreviewSounds()
+        {
+            if (CanPlay && _player != null) _player.EndPreviewSounds();
         }
 
         /// <summary>
