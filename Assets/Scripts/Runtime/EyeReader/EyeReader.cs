@@ -12,7 +12,7 @@ namespace EyeMaze
     public class EyeReader : FieldInteractable
     {
         /// <summary>판독기가 지금 하는 일</summary>
-        private enum Phase { Empty, Loading, Idle, Open, Entering, Leaving, Unloading, Removed }
+        private enum Phase { Empty, Loading, Idle, Open, Entering, Leaving, Unloading, Removed, Locked }
 
         [Header("연결")]
         [Tooltip("책상 화면의 게임 흐름. 카메라와 씬 넘기기를 쓴다")]
@@ -180,6 +180,8 @@ namespace EyeMaze
         public bool HasNeighbors => _batch > 1;
         /// <summary>동료가 와 있어 판독기를 쓸 수 없는지</summary>
         public bool IsHeld => _held;
+        /// <summary>판독기를 들여다보는 모습 그대로 멈춰 물러날 수도, 눈을 고를 수도 없는지</summary>
+        public bool IsLocked => _phase == Phase.Locked;
         /// <summary>새 눈을 받을 때가 됐는지. 처음 온 눈들의 주인을 모두 맞혔고, 승인 알림이 끝났고, 새 눈을 아직 받지 않았을 때다</summary>
         public bool NeedsNewEye => _laterEyes > 0 && !EyeReaderProgress.ReceivedNewEye && !ShowsVerdict && AllApproved();
         /// <summary>눈들을 내보내거나 새 눈이 들어오는 움직임이 끝났는지</summary>
@@ -248,9 +250,9 @@ namespace EyeMaze
                 case Phase.Leaving: TickLeaving(dt); break;
             }
 
-            bool near = _phase == Phase.Open || _phase == Phase.Entering || _phase == Phase.Leaving;
+            bool near = _phase == Phase.Open || _phase == Phase.Locked || _phase == Phase.Entering || _phase == Phase.Leaving;
             _focus = Mathf.MoveTowards(_focus, near ? 1f : 0f, dt / _focusSeconds);
-            _roster = Mathf.MoveTowards(_roster, _rosterView && _phase == Phase.Open ? 1f : 0f, dt / _rosterSeconds);
+            _roster = Mathf.MoveTowards(_roster, _rosterView && (_phase == Phase.Open || _phase == Phase.Locked) ? 1f : 0f, dt / _rosterSeconds);
             TickTurn(dt);
             _verdictLeft = Mathf.Max(0f, _verdictLeft - dt);
             _choosingTime = _choosing ? _choosingTime + dt : 0f;
@@ -370,6 +372,12 @@ namespace EyeMaze
             _held = held;
             if (held && _phase == Phase.Open) _phase = Phase.Idle;
         }
+
+        /// <summary>
+        /// 판독기를 들여다보는 모습 그대로 멈추고 더는 입력을 받지 않는다. 풀리지 않는다.
+        /// 입력값은 없으며, _phase를 바꾼다.
+        /// </summary>
+        public void Lock() => _phase = Phase.Locked;
 
         /// <summary>
         /// 주인을 찾은 눈들을 내보내기 시작한다. 다 나가면 새 눈을 받을 때까지 기계가 비어 있다. 이미 내보냈으면 그대로 둔다.
@@ -616,7 +624,7 @@ namespace EyeMaze
         /// 판독기 앞에서 그 눈이 창 가운데에 멈춰 보이는지 알려 준다.
         /// index, _phase, 보이는 눈, _atSample을 사용하며, 보이면 true를 반환한다.
         /// </summary>
-        private bool IsShown(int index) => !_atSample && index == _selected && IsSettled && (_phase == Phase.Open || _phase == Phase.Entering || _phase == Phase.Leaving);
+        private bool IsShown(int index) => !_atSample && index == _selected && IsSettled && (_phase == Phase.Open || _phase == Phase.Locked || _phase == Phase.Entering || _phase == Phase.Leaving);
 
         /// <summary>
         /// 왼쪽과 오른쪽 키(A, D, 화살표, 패드 십자 키)로 눈을 넘긴다. 교보재로 연습할 때나 다른 창이 열려 있으면 받지 않는다.

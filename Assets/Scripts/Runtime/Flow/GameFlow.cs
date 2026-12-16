@@ -171,6 +171,9 @@ namespace EyeMaze
         /// <summary>화면을 어둡게 하지 않고 다른 씬으로 이어 넘어가는 중인지. 두 화면이 같아 보이도록 이때는 안내 글을 숨긴다</summary>
         public bool IsCutting { get; private set; }
 
+        /// <summary>안내 글과 대화 칸을 모두 숨길지. 화면을 암전으로 끝내는 장면에서 켠다</summary>
+        public bool GuidesHidden { get; set; }
+
         /// <summary>모니터 상담 호출로 다른 씬에 넘어갈 수 있는지. 필드 상태이고 기록이 끝나 떠나는 중이 아닐 때다</summary>
         public bool CanLeaveByCall => _state == State.Field && !_recordEnded && !_leavingAfterEnding;
 

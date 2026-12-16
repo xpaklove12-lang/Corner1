@@ -15,6 +15,7 @@ namespace EyeMaze
     /// 명단을 꺼내면 시선이 그쪽으로 옮겨 간다. 검색 버튼을 누르면 모은 단서가 하나씩 빛 가루가 되어 명단으로 날아가고, 닿을 때마다 명단이 빠르게 바뀌며 줄다가 추려진 사람만 남는다.
     /// 보고 온 눈은 오른쪽 창에 얻은 조각의 이름이 나오고, 누르면 단서 화면이 그 조각의 조사 글로 바뀐다. 다시 누르면 단서 목록으로 돌아온다.
     /// 추려진 사람을 고르면 주인 칸에 그 이름이 옅게 보이고, 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
+    /// 후보가 없는 눈은 검색이 끝나면 명단이 비고, 해당하는 사람이 없다는 글만 깜빡이며 남은 채 화면이 암전된다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -71,6 +72,8 @@ namespace EyeMaze
         [SerializeField] private Image _flash;
         [Tooltip("명단의 줄. 추려진 사람이 줄보다 많으면 줄 수까지만 보인다")]
         [SerializeField] private EyeReaderRow[] _rows = new EyeReaderRow[0];
+        [Tooltip("검색이 끝났는데 남은 사람이 없을 때 빈 명단에 나오는 글")]
+        [SerializeField] private TMP_Text _noResult;
         [Tooltip("고른 사람의 자세한 정보. 고른 사람이 없으면 비운다")]
         [SerializeField] private TMP_Text _detail;
 
@@ -112,6 +115,8 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _searchLabel;
         [Tooltip("검색하는 동안 들어가는 단서 위에 보이는 글")]
         [SerializeField, SceneText] private string _searchingText;
+        [Tooltip("검색이 끝났는데 명단에 남은 사람이 없을 때의 글")]
+        [SerializeField, SceneText] private string _noResultText;
         [Tooltip("입력한 이름이 맞았을 때 이름 줄과 주인 칸에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _approvedText;
         [Tooltip("입력한 이름이 틀렸을 때 이름 줄과 주인 칸에 잠깐 나오는 글")]
@@ -136,6 +141,18 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _shuffleInterval = 0.05f;
         [Tooltip("마지막 단서가 들어간 뒤 명단이 멈추기 직전의 간격(초). 클수록 끝에서 느려진다")]
         [SerializeField, Min(0.01f)] private float _shuffleEndInterval = 0.3f;
+
+        [Header("해당 없음")]
+        [Tooltip("글 뒤의 화면을 모두 가리는 검은 그림. 판독기의 어떤 그림보다 앞, 해당 없음 글보다 뒤에 그려야 한다")]
+        [SerializeField] private SpriteRenderer _blackout;
+        [Tooltip("글이 켜졌다 꺼지기를 한 번 하는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _blinkSeconds = 1f;
+        [Tooltip("깜빡이는 한 번 가운데 글이 켜져 있는 비율")]
+        [SerializeField, Range(0f, 1f)] private float _blinkOn = 0.6f;
+        [Tooltip("글이 나온 뒤 화면이 어두워지기 시작할 때까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _blackoutDelay = 3f;
+        [Tooltip("화면과 글이 함께 다 어두워지는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _blackoutSeconds = 2.5f;
 
         [Header("색")]
         [SerializeField] private Color _ink = new Color(0.86f, 0.89f, 0.9f);
@@ -196,6 +213,9 @@ namespace EyeMaze
         // 이름 줄에 승인이나 거부 글이 나와 있는지와 그 글
         private bool _verdictShown;
         private string _verdict = "";
+        // 해당 없음 글이 나온 뒤의 시간과 화면이 어두워지기 시작했는지
+        private float _noResultTime;
+        private bool _darkening;
 
         /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 보이는 눈의 미로를 끝까지 보고 왔고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
         private bool CanWrite => _reader.SelectedSeen && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
@@ -225,7 +245,7 @@ namespace EyeMaze
         {
             bool usable = _reader.CanBrowse;
             bool roster = _rosterPanel.IsOpen;
-            _rosterPanel.SetAvailable(usable);
+            _rosterPanel.SetAvailable(usable || _reader.IsLocked);
             // 동료가 와 있는 동안 명단을 넣어, 새 눈을 볼 때 저절로 튀어나오지 않게 한다.
             if (_reader.IsHeld) _rosterPanel.SetOpen(false);
             _reader.SetRosterView(roster);
@@ -260,6 +280,7 @@ namespace EyeMaze
             }
             // 눈이 바뀌었으면 위에서 검색을 끝낸 뒤라, 다른 눈의 단서로 이어지지 않는다.
             TickSearch(Time.deltaTime);
+            if (_reader.IsLocked && IsNarrowed) TickNoResult(Time.deltaTime);
             if (_verdictShown != _reader.ShowsVerdict) WriteNameLine();
             PaintOwner();
             Color searchBack = _searchHovered ? _enterHoverBack : _enterReadyBack;
@@ -347,7 +368,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 눈의 검색을 시작한다. 도중에 눈을 넘기거나 물러나도 결과가 남도록 검색했다고 먼저 기억한다.
+        /// 보이는 눈의 검색을 시작한다. 도중에 눈을 넘기거나 물러나도 결과가 남도록 검색했다고 먼저 기억한다. 후보가 없는 눈이면 암전될 때까지 입력을 막고 안내 글을 숨긴다.
         /// 보이는 눈을 사용하며, 검색한 눈 기억을 바꾸고 조사 글을 접은 뒤 첫 단서를 넣는다.
         /// </summary>
         private void BeginSearch()
@@ -355,6 +376,11 @@ namespace EyeMaze
             EyeReaderProgress.MarkSearched(_reader.Selected);
             _shuffleTimer = 0f;
             _openFragment = NONE;
+            if (_reader.SelectedCandidates.Length == 0)
+            {
+                _reader.Lock();
+                _flow.GuidesHidden = true;
+            }
             Insert(0);
         }
 
@@ -492,7 +518,7 @@ namespace EyeMaze
                 }
                 EndSteps();
                 Refresh();
-                GameSound.Play(SoundCue.RecordReturn);
+                GameSound.Play(_found.Count > 0 ? SoundCue.RecordReturn : SoundCue.OrbWrong);
                 return;
             }
             ShuffleRows(dt);
@@ -502,6 +528,28 @@ namespace EyeMaze
             // 끝에 가까울수록 덜 튀게 해 한 값으로 모이는 것처럼 보이게 한다.
             float jitter = 1f + UnityEngine.Random.Range(-_countJitter, _countJitter) * (1f - _countTime);
             WriteCount(Mathf.Clamp(CountNow() * jitter, _countTo, _countFrom));
+        }
+
+        /// <summary>
+        /// 해당 없음 글을 깜빡이고, 정한 시간이 지나면 화면과 글을 함께 어둡게 하며 방의 소리를 줄인다.
+        /// dt와 깜빡임, 암전 설정을 사용하며, _noResultTime, _darkening, 글이 보이는지, 글과 _blackout의 투명도를 바꾼다.
+        /// </summary>
+        private void TickNoResult(float dt)
+        {
+            _noResultTime += dt;
+            _noResult.enabled = Mathf.Repeat(_noResultTime, _blinkSeconds) < _blinkSeconds * _blinkOn;
+            if (_noResultTime < _blackoutDelay) return;
+            if (!_darkening)
+            {
+                _darkening = true;
+                GameSound.StopLoop(SoundLoop.RoomEngine, _blackoutSeconds);
+                GameSound.StopLoop(SoundLoop.RoomAir, _blackoutSeconds);
+            }
+            Color color = _blackout.color;
+            color.a = Mathf.SmoothStep(0f, 1f, (_noResultTime - _blackoutDelay) / _blackoutSeconds);
+            _blackout.color = color;
+            // 글은 검은 그림보다 앞에 그려지므로 따로 옅게 한다.
+            _noResult.alpha = 1f - color.a;
         }
 
         /// <summary>
@@ -537,17 +585,17 @@ namespace EyeMaze
         /// _countFrom, _countTo, _countTime을 사용하며, 검색하는 중이 아니면 전체 인원이나 후보 수를 반환한다.
         /// </summary>
         private float CountNow() =>
-            _step == NONE ? RemainingCount(IsNarrowed ? _reader.SelectedClues.Length : 0) : _countFrom * Mathf.Pow(_countTo / _countFrom, _countTime);
+            _step == NONE ? RemainingCount(IsNarrowed ? _reader.SelectedClues.Length : 0) : _countFrom * Mathf.Pow(Mathf.Max(1f, _countTo) / _countFrom, _countTime);
 
         /// <summary>
-        /// 단서를 그만큼 넣었을 때 남는 사람 수를 구한다. 전체 인원에서 시작해 단서를 모두 넣으면 후보 수가 된다.
+        /// 단서를 그만큼 넣었을 때 남는 사람 수를 구한다. 전체 인원에서 시작해 단서를 모두 넣으면 후보 수가 된다. 후보가 없는 눈은 마지막 단서에서 0명이 된다.
         /// inserted(넣은 단서 수)와 명단의 전체 인원, 눈의 후보 수를 사용하며, 사람 수를 반환한다.
         /// </summary>
         private float RemainingCount(int inserted)
         {
             if (inserted == 0) return _manifest.TotalCount;
+            if (inserted >= _reader.SelectedClues.Length) return _reader.SelectedCandidates.Length;
             int last = Mathf.Max(1, _reader.SelectedCandidates.Length);
-            if (inserted >= _reader.SelectedClues.Length) return last;
             // 눈마다 중간 수가 똑같이 나오지 않게 조금씩 어긋나게 한다. 같은 눈에서는 늘 같은 수다.
             float offset = Mathf.Repeat((_reader.Selected * 7 + inserted * 3 + 1) * 0.618f, 1f) - 0.5f;
             float progress = (inserted + offset * 0.5f) / _reader.SelectedClues.Length;
@@ -665,8 +713,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 남은 사람 수를 쓰고, 검색 상태에 맞춰 열 제목과 검색 버튼, 들어가는 단서를 보인다. 아직 보고 오지 않은 눈이면 목록 자리를 비운다.
-        /// searched(추려졌는지)와 _step을 사용하며, 열 제목과 _count, _searchText의 글, 검색 버튼의 표시 여부를 바꾼다.
+        /// 남은 사람 수를 쓰고, 검색 상태에 맞춰 열 제목과 검색 버튼, 들어가는 단서를 보인다. 추렸는데 남은 사람이 없으면 없다고 알린다. 아직 보고 오지 않은 눈이면 목록 자리를 비운다.
+        /// searched(추려졌는지)와 _step을 사용하며, 열 제목과 _count, _searchText, _noResult의 글, 검색 버튼의 표시 여부를 바꾼다.
         /// </summary>
         private void WriteSearch(bool searched)
         {
@@ -676,6 +724,7 @@ namespace EyeMaze
             _jobColumn.text = listed ? Strings.Scene(_jobLabel) : "";
             _cabinColumn.text = listed ? Strings.Scene(_cabinLabel) : "";
             WriteCount(CountNow());
+            _noResult.text = searched && _found.Count == 0 ? Strings.Scene(_noResultText) : "";
             _searchButtonText.text = Strings.Scene(_searchLabel);
             if (_searchBack.gameObject.activeSelf != CanSearch) _searchBack.gameObject.SetActive(CanSearch);
             WriteSearchText();
