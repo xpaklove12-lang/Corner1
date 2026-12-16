@@ -7743,7 +7743,7 @@ Transform:
   m_GameObject: {fileID: 1000723444}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.07999802, z: 0}
+  m_LocalPosition: {x: 0, y: -0.013, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -13337,7 +13337,7 @@ MonoBehaviour:
   _verdictSeconds: 1.6
   _viewPoint: {fileID: 1772225499}
   _focusPoint: {fileID: 1000723445}
-  _focusFov: 31.8
+  _focusFov: 23.2
   _focusSeconds: 0.8
   _rosterShift: 1.6
   _rosterSeconds: 0.5
