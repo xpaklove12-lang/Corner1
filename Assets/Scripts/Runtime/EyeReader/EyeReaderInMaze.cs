@@ -7,7 +7,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 미로 수를 그 눈의 것으로 바꾼다.
+    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 미로를 그 눈의 것으로 바꾼다.
     /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
     /// </summary>
     public class EyeReaderInMaze : MonoBehaviour
@@ -58,15 +58,17 @@ namespace EyeMaze
         /// <summary>판독기에서 고른 눈으로 들어왔는지. 연습으로 바로 들어왔으면 거짓이다</summary>
         private static bool FromReader => EyeReaderProgress.Entered >= 0;
 
+        void Awake()
+        {
+            // 플레이어가 Start에서 첫 미로에 자리를 잡으므로 그 전에 그 눈의 미로로 바꾼다. 연습이면 씬에 정해 둔 미로를 그대로 쓴다.
+            if (FromReader) _maze.UseStages(EyeReaderProgress.CarriedMazes);
+        }
+
         void Start()
         {
             Loc.LanguageChanged += Refresh;
             // 판독기를 거쳐 들어온 눈에서는 연습용 조각이 나오지 않게 그 눈의 조각으로 바꾼다.
-            if (FromReader)
-            {
-                _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
-                _maze.LimitStages(EyeReaderProgress.CarriedMazeCount);
-            }
+            if (FromReader) _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
             Refresh();
             PaintBar();
         }

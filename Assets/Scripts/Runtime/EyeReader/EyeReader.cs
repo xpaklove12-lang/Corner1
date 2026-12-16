@@ -167,8 +167,8 @@ namespace EyeMaze
         public bool HasEye => _selected < _loaded;
         /// <summary>판독기의 눈 자리 수</summary>
         public int SocketCount => _sockets.Length;
-        /// <summary>지금 보이는 눈에서 푸는 미로 수</summary>
-        public int SelectedMazeCount => _sockets[_selected].MazeCount;
+        /// <summary>지금 보이는 눈에서 차례로 푸는 미로들</summary>
+        public RingMazeStage[] SelectedMazes => _sockets[_selected].Mazes;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => _sockets[_selected].Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>

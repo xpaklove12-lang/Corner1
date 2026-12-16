@@ -7114,7 +7114,9 @@ MonoBehaviour:
   _reader: {fileID: 1920456842}
   _eye: {fileID: 1319450716}
   _light: {fileID: 1502695160}
-  _mazeCount: 2
+  _mazes:
+  - {fileID: 11400000, guid: fa9b704496d544e1b7c4963dc41a8f69, type: 2}
+  - {fileID: 11400000, guid: eba4840208e24c34971cdab64b241db2, type: 2}
   _clues:
   - "\uD770 \uAC00\uC6B4\uC744 \uC785\uC5C8\uB2E4"
   - "\uC544\uC774\uAC00 \uC190\uC744 \uD754\uB4E0\uB2E4"
@@ -8049,7 +8051,9 @@ MonoBehaviour:
   _reader: {fileID: 1920456842}
   _eye: {fileID: 186564557}
   _light: {fileID: 63723186}
-  _mazeCount: 2
+  _mazes:
+  - {fileID: 11400000, guid: ce980414004046e8b7f1989d4fc4674e, type: 2}
+  - {fileID: 11400000, guid: 12079dcd8b494f9cb30047ed7a9a6e03, type: 2}
   _clues:
   - "\uCE7C\uB85C \uCC44\uC18C\uB97C \uC36C\uB2E4"
   - "\uACE0\uC591\uC774\uAC00 \uBC1C\uCE58\uC5D0 \uC788\uB2E4"
@@ -10649,7 +10653,10 @@ MonoBehaviour:
   _reader: {fileID: 1920456842}
   _eye: {fileID: 306634925}
   _light: {fileID: 1578207364}
-  _mazeCount: 3
+  _mazes:
+  - {fileID: 11400000, guid: a3f5700fbfd94c9791f0f321eddbb3c4, type: 2}
+  - {fileID: 11400000, guid: 8177414608294900a2d510d7dea7b0cd, type: 2}
+  - {fileID: 11400000, guid: 3f226229221143b28b78cfcc112623d2, type: 2}
   _clues:
   - "\uC5D4\uC9C4 \uC18C\uB9AC\uAC00 \uB4E4\uB9B0\uB2E4"
   - "\uC190\uB4F1\uC5D0 \uB370\uC778 \uC790\uAD6D\uC774 \uC788\uB2E4"
@@ -14040,7 +14047,7 @@ MonoBehaviour:
   _reader: {fileID: 1920456842}
   _eye: {fileID: 1820450003}
   _light: {fileID: 1820450009}
-  _mazeCount: 3
+  _mazes: []
   _clues: []
   _fragments: []
   _candidates: []

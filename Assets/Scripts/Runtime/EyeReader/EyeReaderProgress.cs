@@ -29,8 +29,8 @@ namespace EyeMaze
         public static string[] CarriedClues { get; private set; } = new string[0];
         /// <summary>들어간 눈에서 판마다 얻는 조각 플래그. 조각이 정해지지 않은 눈이면 비어 있다</summary>
         public static string[] CarriedFragments { get; private set; } = new string[0];
-        /// <summary>들어간 눈에서 푸는 미로 수. 판독기를 거치지 않았으면 0이다</summary>
-        public static int CarriedMazeCount { get; private set; }
+        /// <summary>들어간 눈에서 차례로 푸는 미로들. 판독기에서 고른 눈이 아니면 비어 있다</summary>
+        public static RingMazeStage[] CarriedMazes { get; private set; } = new RingMazeStage[0];
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
@@ -44,7 +44,7 @@ namespace EyeMaze
             _searched.Clear();
             Briefing = BriefingStage.NotStarted;
             _entered = NONE;
-            CarryToMaze(new string[0], new string[0], 0);
+            CarryToMaze(new string[0], new string[0], new RingMazeStage[0]);
         }
 
         /// <summary>
@@ -90,14 +90,14 @@ namespace EyeMaze
         public static void Enter(int index) => _entered = index;
 
         /// <summary>
-        /// 미로 씬에 미로를 풀며 얻을 조각과 단서, 풀 미로 수를 넘긴다.
-        /// clues(씬 문구 key), fragments(판마다의 조각 플래그), mazeCount(풀 미로 수)를 사용하며, 넘긴 내용을 바꾼다.
+        /// 미로 씬에 미로를 풀며 얻을 조각과 단서, 풀 미로들을 넘긴다.
+        /// clues(씬 문구 key), fragments(판마다의 조각 플래그), mazes(차례로 풀 미로들)를 사용하며, 넘긴 내용을 바꾼다.
         /// </summary>
-        public static void CarryToMaze(string[] clues, string[] fragments, int mazeCount)
+        public static void CarryToMaze(string[] clues, string[] fragments, RingMazeStage[] mazes)
         {
             CarriedClues = clues;
             CarriedFragments = fragments;
-            CarriedMazeCount = mazeCount;
+            CarriedMazes = mazes;
         }
 
         /// <summary>

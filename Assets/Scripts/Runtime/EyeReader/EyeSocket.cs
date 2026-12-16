@@ -17,8 +17,8 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _light;
 
         [Header("미로")]
-        [Tooltip("이 눈에서 푸는 미로 수. 미로 씬의 스테이지 목록 앞에서부터 이만큼 쓴다")]
-        [SerializeField, Range(2, 3)] private int _mazeCount = 2;
+        [Tooltip("이 눈에서 푸는 미로들. 위에서부터 차례로 나온다")]
+        [SerializeField] private RingMazeStage[] _mazes = new RingMazeStage[0];
 
         [Header("단서")]
         [Tooltip("이 눈을 들여다본 뒤 판독기 화면에 나오는 단서. 한 칸이 한 줄이다")]
@@ -62,8 +62,8 @@ namespace EyeMaze
         public override bool Available => _reader.CanPick(this);
         public override string Verb => Strings.Get("verb.look_into");
 
-        /// <summary>이 눈에서 푸는 미로 수</summary>
-        public int MazeCount => _mazeCount;
+        /// <summary>이 눈에서 차례로 푸는 미로들</summary>
+        public RingMazeStage[] Mazes => _mazes;
         /// <summary>이 눈에서 모은 단서 문구</summary>
         public string[] Clues => _clues;
         /// <summary>미로를 한 판 풀 때마다 얻는 조각 플래그</summary>

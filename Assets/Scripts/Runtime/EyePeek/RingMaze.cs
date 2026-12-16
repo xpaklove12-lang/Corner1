@@ -143,8 +143,6 @@ namespace EyeMaze
         // 노드마다의 선과 색, 사라진 노드 비트, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
         private RingNodeView[] _nodeViews = new RingNodeView[0];
         private int _gone;
-        // 이번에 쓸 스테이지 수. 0이면 목록을 모두 쓴다.
-        private int _stageLimit;
         private float[] _vanishT = new float[0];
         // 미로 영역에 까는 원판. 그림 묶음 밖에 두어 스테이지가 바뀌어도 남는다.
         private SpriteRenderer _backdrop;
@@ -167,8 +165,7 @@ namespace EyeMaze
         public int GoneNodes => _gone;
         public bool IsTurning { get; private set; }
         public int Stage => _stage;
-        /// <summary>이번에 푸는 스테이지 수. 수를 줄이지 않았으면 목록 전체다</summary>
-        public int StageCount => _stageLimit > 0 ? Mathf.Min(_stageLimit, _stages.Length) : _stages.Length;
+        public int StageCount => _stages.Length;
         /// <summary>새 미로가 안쪽부터 나타나는 단계 수. 동공 경계(0), 안쪽 층부터 바깥 층, 바깥 테두리(마지막) 순이다.</summary>
         public int AppearSteps => Layout.RingCount + 2;
         /// <summary>지금 스테이지에서 노드와 플레이어 크기에 곱하는 배율. 층 수에 맞춘 크기 조절을 끄면 1이다.</summary>
@@ -236,10 +233,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스테이지 목록의 앞에서부터 몇 개만 쓸지 정한다. 첫 스테이지를 풀기 전에 부른다.
-        /// count(쓸 스테이지 수. 0이면 모두)를 사용하며, _stageLimit을 바꾼다.
+        /// 씬에 정해 둔 스테이지 목록 대신 쓸 목록을 받아 처음부터 시작한다. 플레이어가 움직이기 전인 Awake에서 부른다.
+        /// stages(순서대로 풀 스테이지들)와 _startStage를 사용하며, _stages와 지금 스테이지, 그림을 바꾼다.
         /// </summary>
-        public void LimitStages(int count) => _stageLimit = count;
+        public void UseStages(RingMazeStage[] stages)
+        {
+            _stages = stages;
+            LoadStage(Mathf.Clamp(_startStage, 0, _stages.Length - 1));
+        }
 
         /// <summary>
         /// 스테이지를 바꾸고 그 배치로 그림을 다시 만든다.
