@@ -534,7 +534,11 @@ namespace EyeMaze
             // 저장 중에는 누름을 받지 않고, 끝 글자 뒤의 누름은 저장을 시작한다.
             if (Writable && !_saving && !HologramRecordText.Complete(_selected)
                 && _typing.Read(_selected) == RecordPress.Save)
+            {
+                // 끝 글자 뒤 누름으로 저장할 때도 기록 저장 순간을 알려 저장 소리와 연출이 나오게 한다.
+                GameFx.NoteMoment(FxMoments.END_RECORD_SAVE);
                 BeginSave();
+            }
         }
 
         /// <summary>
