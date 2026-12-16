@@ -1,4 +1,4 @@
-# [개발중] 게임 순간 연출과 지금 연출 옮기기
+# [완료] 게임 순간 연출과 지금 연출 옮기기
 
 대상: FX-20, FX-21, FX-22, FX-23 · 영역: [연출 효과](../specs/fx.md)
 
@@ -94,8 +94,25 @@
 - [x] 게임 장면 보이기와 값 칸
 - [x] 기억 조각 설명, 조합 의문·결론, 시작 독백 줄
 - [x] 컴파일 확인
-- [ ] Play 확인
+- [x] Play 확인
 
 ## 결과
 
-완료할 때 쓴다.
+- 바꾼 문서: 영역 스펙 `docs/specs/fx.md`(소개, FX-20~FX-23 기능, 주의, 코드 단서), 이 작업 문서.
+- FX-20: `FxMoments`(순간 25개, 열쇠, 이름, 설명), `GameFx.NoteMoment`·`MomentShown`·`StopMoment`·`NoteSceneStart`, `FxPlayer.StopLine`, `FxMomentPanel.DrawGoRow`·`NotifyShown`, `FxEditorWindow`(게임 순간 묶음, 마지막 순간, 따라가기), 순간 알림 줄(`GameFlow`, `DeskView`, `OpeningMonologue`, `RingMazeStageChange`, `RingMazePlayer`, `PupilSeal`, `PupilVoice`, `FragmentFusion`, `ClientTalk`, `PeekSceneFlow`, `MonitorUI`).
+- FX-21: `FxHold`(갈래 `FxCategory.Game`), `GameFx.Holding`, `FxPlayer.HoldSecondsFor`, 기다리는 곳 네 군데(`RingMazePlayer` 도착, `RingMazeStageChange` 파동, `FragmentFusion` 합쳐짐, `GameFlow` 파고듦).
+- FX-22: `FxMomentPanel.DrawParts`, `FxMoments.Part`.
+- FX-23: `FxLineSource.Load`(시작 독백, 조각 설명, 조합 의문·결론), `GameFx.NoteText`, `OpeningMonologue.ShowLine`의 줄 알림.
+- 확인한 것: 컴파일(오류 0), 스펙 검사. eval로 줄 목록에 순간 25개(7/16/2)와 대화창 밖 글 묶음, 게임 장면 값 칸 필드가 모두 실제 직렬화 필드인지. Play(EyeMazeTest, FacilityCall, FacilityEnd, 순간 알림 기록과 FMOD 재생 목록을 읽어 확인):
+  - 링 미로 순간 16개 중 15개(씬 시작, 박동, 층, 영혼, 도착, 깨짐, 파동, 목소리 시작, 조각 얻기, 조합 시작, 소용돌이, 합쳐짐, 결론 새김, 다시 봉인, 결론 글 줄)가 차례대로 알려졌다. 도착 뒤 1.34초에 깨짐.
+  - 도착에 이어가기 4초 상자를 넣으면 깨짐이 정확히 4초 뒤로 밀렸다(시험 뒤 뺐고 연출 표 파일은 바뀌지 않음).
+  - "이 순간에서 멈추기"를 깨짐에 켜면 그 순간에 게임 시간이 멈추고 멈추기가 꺼졌다.
+  - 소용돌이 알림 1초 뒤 멈추면 소용돌이 소리가 0.1초 남짓에 끊겼다.
+  - 도입부 순간 6개(독백 시작·끝, 문, 앉음, 거짓말, 파고듦)가 알려졌고 파고듦 약 1초 뒤 미로 씬으로 넘어갔다. 독백 줄과 special 줄의 상자 소리가 그 줄에서 났다.
+  - 끝 씬 시작 순간과 RoomEngine, 기록 저장 순간의 저장 소리, 떠남 순간의 RoomEngine 1.5초 잦아듦.
+  - 편집기 창 캡처로 게임 순간 묶음, 순간 이름·설명, 멈추기 줄, 게임 장면 값 칸을 봤다. Play 중 콘솔에 새 오류 없음.
+- Play 확인 중 고친 것: 기록 저장은 Esc로 닫으며 저장할 때만 순간을 알렸고, 끝 글자 뒤 누름으로 저장할 때는 코드가 저장 소리를 직접 냈다. `MonitorUI`의 그 경로에도 순간 알림을 넣고 `HologramTyping`의 저장 소리 호출을 지웠다.
+- 확인하지 못한 것:
+  - 실패 선택 순간(ring.talk_fail)과 끝 씬으로 넘어감(ring.scene_finish), 씬을 떠남(flow.leave)의 실제 게임 경로. 떠남은 순간을 직접 알려 상자 동작만 봤다.
+  - 끝 글자 뒤 누름 저장 경로의 실제 입력. 상담 기록을 끝까지 쳐야 해서 순간 알림 상자 소리만 따로 봤다.
+  - 미로 입력이 필요한 곳은 포커스 없이 Space가 들어가지 않아, 조합 대기와 결론 넘김은 그 단계의 코드를 리플렉션으로 불러 넘겼다.
