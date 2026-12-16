@@ -205,6 +205,9 @@ namespace EyeMaze
         /// <summary>지금 조각에서 나온 빛 가루가 막대에 닿은 정도 (0~1). 다 닿아 모은 조각에 들어가면 0으로 돌아간다</summary>
         public float Delivering => _phase == Phase.Leaving && _dust != null && !_arrived ? _dust.Arrived : 0f;
 
+        /// <summary>빛 가루를 막대로 모으지 않고 그 자리에서 흩어져 사라지게 할지. 진행도를 보이지 않는 연습에서 켠다</summary>
+        public bool ScatterDust { get; set; }
+
         /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
         public float ChorusPull { get; set; }
 
@@ -812,15 +815,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 흰 빛이 가루로 흩날려 막대가 찬 끝으로 모여들게 한다. 가루가 떨어져 나간 만큼 빛은 작고 옅어진다.
-        /// _leaveT, _leaveFrom, _leaveSize, _dustTarget을 사용하며, 빛 가루와 구슬 그림의 자리, 크기, 색, 보이는지를 바꾼다.
+        /// 흰 빛이 가루로 흩날려 막대가 찬 끝으로 모여들게 한다. ScatterDust가 켜져 있으면 모이지 않고 흩어져 사라진다. 가루가 떨어져 나간 만큼 빛은 작고 옅어진다.
+        /// _leaveT, _leaveFrom, _leaveSize, _dustTarget, ScatterDust를 사용하며, 빛 가루와 구슬 그림의 자리, 크기, 색, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceDust()
         {
-            // 막대가 차는 동안에도 가루가 찬 끝을 따라가도록 자리를 매 프레임 다시 잰다.
-            Rect bar = _dustTarget.rect;
-            Vector3 tip = _dustTarget.TransformPoint(new Vector3(bar.xMax, bar.center.y, 0f));
-            _dust.Place(_leaveT - _compressSeconds, (Vector2)_root.InverseTransformPoint(tip) - _root.rect.center);
+            float t = _leaveT - _compressSeconds;
+            if (ScatterDust) _dust.Scatter(t);
+            else
+            {
+                // 막대가 차는 동안에도 가루가 찬 끝을 따라가도록 자리를 매 프레임 다시 잰다.
+                Rect bar = _dustTarget.rect;
+                Vector3 tip = _dustTarget.TransformPoint(new Vector3(bar.xMax, bar.center.y, 0f));
+                _dust.Place(t, (Vector2)_root.InverseTransformPoint(tip) - _root.rect.center);
+            }
 
             float left = 1f - _dust.Released;
             _fragment.enabled = left > 0f;

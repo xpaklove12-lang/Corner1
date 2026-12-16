@@ -42,6 +42,8 @@ namespace EyeMaze
 
         private Grain[] _grains = new Grain[0];
         private Vector2 _target;
+        // 한 곳으로 모이는지. 거짓이면 흩어진 채 옅어져 사라진다.
+        private bool _gathers;
         private float _t;
         private float _diameter;
 
@@ -112,12 +114,32 @@ namespace EyeMaze
 
         /// <summary>
         /// 가루를 그 순간의 모습으로 옮긴다.
-        /// t(가루가 떨어져 나오기 시작한 뒤의 시간)와 target(모일 자리)을 사용하며, _t, _target, Arrived를 바꾸고 다시 그리게 한다.
+        /// t(가루가 떨어져 나오기 시작한 뒤의 시간)와 target(모일 자리)을 사용하며, _t, _target, _gathers, Arrived를 바꾸고 다시 그리게 한다.
         /// </summary>
         public void Place(float t, Vector2 target)
         {
-            _t = t;
             _target = target;
+            _gathers = true;
+            Advance(t);
+        }
+
+        /// <summary>
+        /// 가루를 그 순간의 모습으로 옮기되, 한 곳으로 모으지 않고 흩어진 채 옅어지며 사라지게 한다.
+        /// t(가루가 떨어져 나오기 시작한 뒤의 시간)를 사용하며, _t, _gathers, Arrived를 바꾸고 다시 그리게 한다.
+        /// </summary>
+        public void Scatter(float t)
+        {
+            _gathers = false;
+            Advance(t);
+        }
+
+        /// <summary>
+        /// 가루의 시간을 옮기고 움직임이 끝난 알갱이의 비율을 센다.
+        /// t와 알갱이들을 사용하며, _t, Arrived를 바꾸고 다시 그리게 한다.
+        /// </summary>
+        private void Advance(float t)
+        {
+            _t = t;
             int arrived = 0;
             foreach (Grain grain in _grains)
                 if (t >= grain.Release + grain.Fly) arrived++;
@@ -127,7 +149,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 날아가는 중인 알갱이를 가운데가 밝고 가장자리가 옅은 작은 빛으로 그린다.
-        /// vh, 알갱이들, _t, _target, 색을 사용하며, vh에 꼭짓점과 삼각형을 채운다.
+        /// vh, 알갱이들, _t, _target, _gathers, 색을 사용하며, vh에 꼭짓점과 삼각형을 채운다.
         /// </summary>
         protected override void OnPopulateMesh(VertexHelper vh)
         {
@@ -140,8 +162,9 @@ namespace EyeMaze
                 Vector2 floating = grain.Start + grain.Drift * (1f - (1f - u) * (1f - u))
                                    + side * (Mathf.Sin(u * 7f + grain.Phase) * Mathf.Sin(u * Mathf.PI) * _sway * _diameter);
                 // 처음에는 흩날리다가 끝으로 갈수록 빠르게 빨려 간다.
-                Vector2 position = Vector2.Lerp(floating, _target, u * u * u);
+                Vector2 position = _gathers ? Vector2.Lerp(floating, _target, u * u * u) : floating;
                 float alpha = Mathf.Clamp01(u * 8f) * (0.75f + 0.25f * Mathf.Sin(_t * 18f + grain.Phase));
+                if (!_gathers) alpha *= 1f - u;
                 AddGrain(vh, position, grain.Size * Mathf.Lerp(1f, 0.6f, u), alpha);
             }
         }

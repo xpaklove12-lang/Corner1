@@ -9,6 +9,7 @@ namespace EyeMaze
     /// <summary>
     /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 미로를 그 눈의 것으로 바꾼다.
     /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
+    /// 연습에서는 오른쪽 창과 진행도를 보이지 않고, 빛 가루는 그 자리에서 흩어져 사라진다.
     /// </summary>
     public class EyeReaderInMaze : MonoBehaviour
     {
@@ -69,6 +70,7 @@ namespace EyeMaze
             Loc.LanguageChanged += Refresh;
             // 판독기를 거쳐 들어온 눈에서는 연습용 조각이 나오지 않게 그 눈의 조각으로 바꾼다.
             if (FromReader) _pupilVoice.UseFragments(EyeReaderProgress.CarriedFragments);
+            _pupilVoice.ScatterDust = !FromReader;
             Refresh();
             PaintBar();
         }
@@ -79,10 +81,11 @@ namespace EyeMaze
         {
             _solved = Mathf.Max(_solved, _player.SolvedStages);
             TickClues(Time.deltaTime);
-            // 판독기를 거치지 않은 연습에는 단서가 없어 푼 판을 바로 센다.
-            if (!FromReader) _counted = _solved;
-            _amount = Mathf.MoveTowards(_amount, Goal(), Time.deltaTime / _fillSeconds);
-            PaintBar();
+            if (FromReader)
+            {
+                _amount = Mathf.MoveTowards(_amount, Goal(), Time.deltaTime / _fillSeconds);
+                PaintBar();
+            }
             TickWindows();
         }
 
@@ -93,7 +96,7 @@ namespace EyeMaze
         private float Goal()
         {
             int fragments = EyeReaderProgress.CarriedFragments.Length;
-            if (!FromReader || fragments == 0) return (float)_counted / _maze.StageCount;
+            if (fragments == 0) return (float)_counted / _maze.StageCount;
             return (_pupilVoice.Collected.Count + _pupilVoice.Delivering) / fragments;
         }
 
@@ -130,7 +133,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다.
+        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 연습에서는 오른쪽 창을 꺼내지 않는다.
         /// 조사 글이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
         /// </summary>
         private void TickWindows()
@@ -138,7 +141,7 @@ namespace EyeMaze
             if (_note.IsOpen) _inspecting = true;
             else if (!_pupilVoice.IsPlaying) _inspecting = false;
             _noteWindow.SetShown(_note.IsOpen);
-            _window.SetShown((_inspecting && !_note.IsOpen) || _player.HoldAfterClear);
+            _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _player.HoldAfterClear));
         }
 
         /// <summary>
