@@ -98,6 +98,9 @@ namespace EyeMaze
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
 
+        /// <summary>한 줄씩 넘기는 글에서 지금 보이는 줄의 번호(첫 줄이 0). IsReadingResponse일 때만 뜻이 있다.</summary>
+        public int ResponseLine => _response.Index;
+
         /// <summary>미로 스테이지로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 미로가 시작된다.</summary>
         public bool AtMazeEntry => IsReadingResponse && (_response.PendingGoto == DialogueScript.MazeGoto || _response.PendingGoto == DialogueScript.NextSceneGoto) && _response.AtLastLine;
 
