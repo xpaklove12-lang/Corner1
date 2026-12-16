@@ -116,12 +116,19 @@ namespace EyeMaze
         [FxLabel("효과에 맞추기")]
         [SerializeField] private bool _matchEffect;
         [SerializeField, HideInInspector] private string _matchKey = "";
+        [FxLabel("소리 설정 규칙 따르기")]
+        [Tooltip("켜면 게임에서 낼 때 고른 신호의 소리 설정 규칙(같은 소리 최소 간격, 함께 나면 끊는 소리, 뒤 글 기다림)을 따르고, 대사 장면·시작 독백 줄의 줄 소리가 된다. 미리보기는 규칙 없이 바로 낸다")]
+        [SerializeField] private bool _useCueRule;
+        [FxLabel("따를 신호")]
+        [SerializeField] private SoundCue _ruleCue;
 
         public override string DisplayName => "효과음";
         public override bool IsOneShot => true;
         public EventReference Event => _event;
         public float Volume => _volume;
         public bool MatchEffect => _matchEffect;
+        public bool UseCueRule => _useCueRule;
+        public SoundCue RuleCue => _ruleCue;
         /// <summary>맞출 효과의 이름표</summary>
         public string MatchKey { get => _matchKey; set => _matchKey = value ?? ""; }
 
@@ -205,13 +212,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 소리를 한 번 낸다. 높낮이 흔들기만큼 위아래로 무작위로 바꾼다.
-        /// preview, volumeScale, 음량, 높낮이 흔들기를 사용하며, 소리 재생기에 소리를 더한다. 늦은 초는 쓰지 않는다.
+        /// 소리를 한 번 낸다. 높낮이 흔들기만큼 위아래로 무작위로 바꾼다. 규칙 따르기를 켰으면 게임에서는 고른 신호의 소리 설정 규칙을 따른다.
+        /// preview, volumeScale, 음량, 높낮이 흔들기, 규칙 따르기와 따를 신호를 사용하며, 소리 재생기에 이 상자의 소리를 더한다. 늦은 초는 쓰지 않는다.
         /// </summary>
         public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
             float semitones = _pitchJitter > 0f ? UnityEngine.Random.Range(-_pitchJitter, _pitchJitter) : 0f;
-            GameSound.PlayBoxSound(_event, _volume * volumeScale, Mathf.Pow(2f, semitones / SEMITONES_PER_OCTAVE), preview);
+            // 중간에 멈춘 게임 순간이 이 상자 소리만 끌 수 있게 상자를 넘긴다.
+            GameSound.PlayBoxSound(_event, _volume * volumeScale, Mathf.Pow(2f, semitones / SEMITONES_PER_OCTAVE), preview, this, _useCueRule, _ruleCue);
         }
 
         /// <summary>
@@ -227,7 +235,10 @@ namespace EyeMaze
                 case "_volume":
                 case "_pitchJitter":
                 case "_matchEffect":
+                case "_useCueRule":
                     return false;
+                case "_ruleCue":
+                    return !_useCueRule;
                 default:
                     return true;
             }
@@ -253,6 +264,9 @@ namespace EyeMaze
         [SerializeField] private float _fadeSeconds = 2f;
         [FxLabel("줄인 음량", 0f, 1f)]
         [SerializeField] private float _duckLevel = 0.4f;
+        [FxLabel("씬 기본 소리로 깔기")]
+        [Tooltip("켜면 게임에서 이 음악을 코드가 깐 음악처럼 그 씬의 기본 소리로 깐다. 효과 없애기와 장면 가기가 되살리고, 씬이 바뀔 때 줄어든다. 미리보기는 보통 상자처럼 낸다")]
+        [SerializeField] private bool _sceneBase;
 
         public override string DisplayName => "음악";
         /// <summary>줄이기는 다음 줄에서 되돌아가므로 Return을 고를 수 있다. 끄면 Reset이 풀 때까지 줄인 채로 둔다</summary>
@@ -299,11 +313,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 바꾸기면 음악을 바뀌는 시간에 걸쳐 바꾸고, 끄기면 그 시간 동안 줄여 끈다. 줄이기는 세기 곡선으로 하므로 여기서는 하지 않는다.
-        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, lateSeconds를 사용하며, 소리 재생기의 음악을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다.
+        /// 씬 기본 소리로 깔기를 켠 바꾸기는 게임에서 그 음악을 씬 기본 소리로 깐다.
+        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, 씬 기본 소리 칸, lateSeconds를 사용하며, 소리 재생기의 음악을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다(씬 기본 소리는 처음부터 키운다).
         /// </summary>
         public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
-            if (_mode == FxMusicMode.Change) GameSound.SetBoxMusic(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
+            // 씬 기본 소리로 까는 음악은 코드가 깐 음악과 같은 쪽에 깐다.
+            if (_mode == FxMusicMode.Change && _sceneBase && !preview) GameSound.StartBaseLoop(_event, _fadeSeconds, _volume * volumeScale, true);
+            else if (_mode == FxMusicMode.Change) GameSound.SetBoxMusic(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
             else if (_mode == FxMusicMode.Stop) GameSound.StopMusic(_fadeSeconds, preview, false, lateSeconds);
         }
 
@@ -320,6 +337,7 @@ namespace EyeMaze
                     return false;
                 case "_event":
                 case "_volume":
+                case "_sceneBase":
                     return _mode != FxMusicMode.Change;
                 case "_fadeSeconds":
                     return _mode == FxMusicMode.Duck;
@@ -361,6 +379,9 @@ namespace EyeMaze
         [SerializeField] private float _volume = 1f;
         [FxLabel("바뀌는 시간(초)", 0f, 10f)]
         [SerializeField] private float _fadeSeconds = 1.5f;
+        [FxLabel("씬 기본 소리로 깔기")]
+        [Tooltip("깔기에서 켜면 게임에서 이 소리를 코드가 깐 소리처럼 그 씬의 기본 소리로 깐다. 효과 없애기와 장면 가기가 되살리고, 씬이 바뀔 때 줄어든다. 끄기에서 켜면 그렇게 깐 소리를 되살리지 않게 아주 끈다. 미리보기는 보통 상자처럼 낸다")]
+        [SerializeField] private bool _sceneBase;
 
         public override string DisplayName => "환경음";
         public FxAmbienceMode Mode => _mode;
@@ -393,11 +414,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 깔기면 소리를 바뀌는 시간 동안 키우며 깔고, 끄기면 그 시간 동안 줄여 끈다.
-        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, lateSeconds를 사용하며, 소리 재생기의 환경음을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다.
+        /// 씬 기본 소리 칸을 켰으면 게임에서 깔기는 씬 기본 소리로 깔고, 끄기는 그 소리를 되살리지 않게 아주 끈다(소리를 비운 끄기는 보통 끄기와 같다).
+        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, 씬 기본 소리 칸, lateSeconds를 사용하며, 소리 재생기의 환경음을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다(씬 기본 소리는 처음부터 바꾼다).
         /// </summary>
         public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
-            if (_mode == FxAmbienceMode.Start) GameSound.StartBoxAmbience(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
+            // 씬 기본 소리는 코드가 깐 소리와 같은 쪽에서 깔고 끈다.
+            bool sceneBase = _sceneBase && !preview && !_event.IsNull;
+            if (_mode == FxAmbienceMode.Start && sceneBase) GameSound.StartBaseLoop(_event, _fadeSeconds, _volume * volumeScale, false);
+            else if (_mode == FxAmbienceMode.Start) GameSound.StartBoxAmbience(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
+            else if (sceneBase) GameSound.StopBaseLoop(_event, _fadeSeconds);
             else GameSound.StopAmbience(_event, _fadeSeconds, preview, lateSeconds);
         }
 
@@ -413,6 +439,7 @@ namespace EyeMaze
                 case "_mode":
                 case "_event":
                 case "_fadeSeconds":
+                case "_sceneBase":
                     return false;
                 case "_volume":
                     return _mode != FxAmbienceMode.Start;

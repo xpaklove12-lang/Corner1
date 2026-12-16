@@ -306,13 +306,17 @@ namespace EyeMaze
 
         /// <summary>
         /// 줄이나 순간 하나가 건 재생 항목을 모두 지운다. 중간에 끊긴 게임 순간의 연출을 멈출 때 쓴다.
-        /// line(줄 글이나 순간 열쇠)을 사용하며, 미리보기가 아닌 그 줄의 항목을 지운다.
+        /// 그 줄의 소리 상자가 이미 낸 소리도 상자마다 정한 잦아드는 시간으로 끈다.
+        /// line(줄 글이나 순간 열쇠)을 사용하며, 미리보기가 아닌 그 줄의 항목을 지우고 그 상자들의 게임 쪽 소리를 끈다.
         /// </summary>
         public void StopLine(string line)
         {
             for (int i = _plays.Count - 1; i >= 0; i--)
             {
-                if (!_plays[i].Preview && _plays[i].Line == line) RemoveAt(i);
+                if (_plays[i].Preview || _plays[i].Line != line) continue;
+                // 상자가 낸 소리는 재생 목록에 남지 않으므로 지우기 전에 소리 재생기에서 그 상자 소리를 끈다.
+                if (_plays[i].Effect is FxSoundEffect) GameSound.StopBoxSoundsOf(_plays[i].Effect, false);
+                RemoveAt(i);
             }
         }
 

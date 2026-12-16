@@ -38,9 +38,6 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>눈 속으로 들어갈 때 엔진과 공기 소리를 줄여 끄는 시간(초). 설정 애셋이 없으면 0이다.</summary>
-        public static float DiveRoomHandoffSeconds => Settings != null ? Settings.DiveRoomHandoffSeconds : 0f;
-
         /// <summary>재생 오브젝트. 없으면 지금 씬 기준으로 만들고, 설정 애셋이 없으면 null이다.</summary>
         private static SoundPlayer Player
         {
@@ -204,6 +201,16 @@ namespace EyeMaze
             if (!CanPlay) return;
             SoundPlayer player = Player;
             if (player != null) player.StartBaseLoop(eventRef, fadeSeconds, volume, music);
+        }
+
+        // 씬 기본 소리를 아주 끄는 입구 추가
+        /// <summary>
+        /// 코드 쪽에 깔린 같은 이벤트의 소리를 fadeSeconds 동안 줄여 아주 끈다. 장면 가기와 효과 없애기가 되살리지 않는다.
+        /// eventRef와 fadeSeconds를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void StopBaseLoop(EventReference eventRef, float fadeSeconds)
+        {
+            if (CanPlay && _player != null) _player.StopBaseLoop(eventRef, fadeSeconds);
         }
 
         /// <summary>

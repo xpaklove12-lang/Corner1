@@ -696,14 +696,8 @@ MonoBehaviour:
     _fadeInSeconds: 0.3
     _fadeOutSeconds: 1
   _sceneLoops:
-  - _sceneName: FacilityEnd
-    _loop: 1
   - _sceneName: CounselorRoom
     _loop: 1
-  - _sceneName: EyeMazeTest
-    _loop: 3
-  - _sceneName: EyeMazeTest
-    _loop: 4
   _sceneLines:
   - _sceneId: special
     _sceneName: 
@@ -713,6 +707,7 @@ MonoBehaviour:
       _pauseAfter: "\uB0B4 \uC5BC\uAD74\uC744 \uC0B4\uD540\uB2E4."
       _textWaitSeconds: 0.7
       _soundCutSeconds: 2.3
+      _soundFromBox: 1
   - _sceneId: wake
     _sceneName: 
     _cue: 4
@@ -721,6 +716,7 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 0.5
       _soundCutSeconds: 2.6
+      _soundFromBox: 0
   - _sceneId: rule
     _sceneName: 
     _cue: 4
@@ -729,6 +725,7 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 0.5
       _soundCutSeconds: 2.6
+      _soundFromBox: 1
   - _sceneId: '@idle'
     _sceneName: FacilityEnd
     _cue: 3
@@ -737,6 +734,7 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 0.7
       _soundCutSeconds: 2.3
+      _soundFromBox: 1
   - _sceneId: others
     _sceneName: FacilityCall
     _cue: 31
@@ -745,6 +743,7 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 0.5
       _soundCutSeconds: 0.77
+      _soundFromBox: 0
   _monologueLines:
   - _sceneName: FacilityCall
     _lineIndex: 10
@@ -754,6 +753,7 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 1.6
       _soundCutSeconds: 0
+      _soundFromBox: 1
   - _sceneName: FacilityCall
     _lineIndex: 13
     _cue: 28
@@ -762,6 +762,7 @@ MonoBehaviour:
       _pauseAfter:
       _textWaitSeconds: 0.9
       _soundCutSeconds: 0
+      _soundFromBox: 1
   - _sceneName: FacilityCall
     _lineIndex: 17
     _cue: 29
@@ -770,5 +771,5 @@ MonoBehaviour:
       _pauseAfter: 
       _textWaitSeconds: 1.75
       _soundCutSeconds: 0
+      _soundFromBox: 1
   _stopFadeSeconds: 0.15
-  _diveRoomHandoffSeconds: 0.1

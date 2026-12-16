@@ -154,7 +154,7 @@ namespace EyeMaze
         /// 장면을 한 프레임 진행한다. 파동이 퍼지며 닿은 옛 선을 먼지로 흩뜨리고, 파동이 끝나면 새 미로를 나타낸다. 장면 시간이 다 지나면 끝낸다.
         /// HoldAtStart가 참이면 시작 자리에서 시간을 멈추고 파동 선을 숨기며, 풀리는 프레임에 맵 바뀌는 소리를 낸다.
         /// HoldBeforeAppear가 참이면 새 미로가 나타나기 직전에서 시간을 멈춘다. 이미 날린 먼지는 멈추지 않고 흩어진다.
-        /// 새 미로가 나타나는 동안 차례마다 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
+        /// 새 미로가 나타나는 동안 차례마다 경계 박동, 층 맺힘, 영혼 나타남 순간을 알려 그 순간에 붙인 소리를 낸다.
         /// dt와 파동, 먼지, 나타남 시간 설정을 사용하며, 파동 선, 옛 선의 색과 보이는지, 먼지, Appear, 미로의 나타남, _t, _rippleSoundPending을 바꾼다.
         /// </summary>
         public void Tick(float dt)
@@ -166,7 +166,6 @@ namespace EyeMaze
             else if (_rippleSoundPending)
             {
                 _rippleSoundPending = false;
-                GameSound.Play(SoundCue.MazeRipple);
                 GameFx.NoteMoment(FxMoments.RING_MAZE_RIPPLE);
             }
             float before = _t;
@@ -236,27 +235,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 새 스테이지 장면 차례를 지나는 프레임에 경계 박동, 층 맺힘, 영혼 나타남 소리를 낸다.
+        /// 새 스테이지 장면 차례를 지나는 프레임에 경계 박동, 층 맺힘, 영혼 나타남 순간을 알려 그 순간에 붙인 소리를 낸다.
         /// before(지난 프레임의 장면 시각)와 차례별 시작 시각을 사용하며, 바꾸는 상태는 없다.
         /// </summary>
         private void PlayAppearSounds(float before)
         {
             // 기다리는 동안은 _t가 AppearStartSeconds에 멈춰 있으므로 그 시각을 지나야 경계가 뛰기 시작한 것이다.
-            // 소리마다 같은 때의 게임 순간을 알려 연출 편집기에서 붙인 연출과 소리가 나오게 한다.
+            // 차례마다 게임 순간을 알려 연출 편집기에서 붙인 소리와 연출이 나오게 한다.
             if (Passed(before, AppearStartSeconds))
             {
-                GameSound.Play(SoundCue.PupilBeat);
                 GameFx.NoteMoment(FxMoments.RING_MAZE_BEAT);
             }
             for (int step = 1; step < _maze.AppearSteps; step++)
             {
                 if (!Passed(before, StepStartSeconds(step))) continue;
-                GameSound.Play(SoundCue.LayerForm);
                 GameFx.NoteMoment(FxMoments.RING_MAZE_LAYER);
             }
             if (Passed(before, BuiltSeconds))
             {
-                GameSound.Play(SoundCue.SoulAppear);
                 GameFx.NoteMoment(FxMoments.RING_SOUL_APPEAR);
             }
         }
@@ -289,7 +285,7 @@ namespace EyeMaze
             if (_leftDust != null) Destroy(_leftDust.gameObject);
             _leftDust = null;
             if (!IsPlaying) return;
-            GameSound.Stop(SoundCue.MazeRipple);
+            // 파동 도중에 멈추면 그 순간에 붙인 파동 소리와 연출을 함께 지운다.
             GameFx.StopMoment(FxMoments.RING_MAZE_RIPPLE);
             End(false);
         }

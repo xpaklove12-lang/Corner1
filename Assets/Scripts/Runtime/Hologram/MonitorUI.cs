@@ -501,8 +501,7 @@ namespace EyeMaze
                         // 마지막 타자 소리가 저장 소리와 겹치지 않게 끊음
                         GameSound.Cut(SoundCue.RecordType);
                         GameSound.Cut(SoundCue.RecordReturn);
-                        GameSound.Play(SoundCue.RecordSave);
-                        // 기록 저장 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                        // 기록 저장 순간을 알려 연출 편집기에서 붙인 저장 소리와 연출이 나오게 한다.
                         GameFx.NoteMoment(FxMoments.END_RECORD_SAVE);
                         BeginSave();
                     }

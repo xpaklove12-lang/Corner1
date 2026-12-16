@@ -209,14 +209,8 @@ namespace EyeMaze
         [Tooltip("한 번 나는 소리를 중간에 끊을 때 잦아드는 시간(초). 0이면 바로 끊는다")]
         [SerializeField, Min(0f)] private float _stopFadeSeconds = 0.15f;
 
-        [Header("눈 속으로")]
-        [Tooltip("눈 속으로 들어갈 때 깔린 엔진과 공기 소리를 줄여 끄는 시간(초). 눈 속으로 들어가는 소리가 같은 방 소리를 담고 있어 짧게 넘겨준다")]
-        [SerializeField, Min(0f)] private float _diveRoomHandoffSeconds = 0.1f;
-
         /// <summary>한 번 나는 소리를 중간에 끊을 때 잦아드는 시간(초)</summary>
         public float StopFadeSeconds => _stopFadeSeconds;
-        /// <summary>눈 속으로 들어갈 때 엔진과 공기 소리를 줄여 끄는 시간(초)</summary>
-        public float DiveRoomHandoffSeconds => _diveRoomHandoffSeconds;
 
         /// <summary>
         /// 신호의 설정 칸을 찾는다.

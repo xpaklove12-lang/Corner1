@@ -918,6 +918,18 @@ namespace EyeMaze
                 if (v.Music && v != voice) ReleaseCodeVoice(v, fadeSeconds);
         }
 
+        // 씬 기본 소리를 아주 끄는 입구 추가
+        /// <summary>
+        /// 코드 쪽에 깔린 같은 이벤트의 소리를 fadeSeconds 동안 줄여 아주 끈다. 상자의 보통 끄기와 달리 장면 가기와 효과 없애기가 되살리지 않는다.
+        /// eventRef와 fadeSeconds를 사용하며, 코드 쪽 깔리는 소리의 잦아듦을 바꾼다.
+        /// </summary>
+        public void StopBaseLoop(EventReference eventRef, float fadeSeconds)
+        {
+            if (eventRef.IsNull) return;
+            foreach (Voice v in _loopVoices)
+                if (!v.Stopping && SameEvent(v.Event, eventRef.Guid)) FadeOut(v, fadeSeconds);
+        }
+
         /// <summary>
         /// 음악을 eventRef로 fadeSeconds에 걸쳐 바꾼다. 같은 음악이 이미 깔려 있으면 처음부터 다시 틀지 않고 음량만 맞춘다.
         /// 앞서 상자가 건 음악은 줄여 끄고, 코드가 깐 음악은 끄지 않고 가린다(나중에 건 쪽이 이김). 상자 음악이 꺼지면 코드 음악이 다시 들린다.

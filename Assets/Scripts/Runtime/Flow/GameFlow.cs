@@ -520,8 +520,7 @@ namespace EyeMaze
         public void BeginCallScene(string sceneName)
         {
             if (!CanLeaveByCall) return;
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
-            // 씬 떠남 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
             GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             _state = State.SceneOut;
             _transition.BeginLoad(sceneName, _fade, false);
@@ -549,9 +548,7 @@ namespace EyeMaze
         /// </summary>
         private void ContinueAfterRecord()
         {
-            // 화면이 어두워지는 시간 동안 엔진 소리를 잦아들게 한다.
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
-            // 씬 떠남 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
             GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
             bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
@@ -608,8 +605,7 @@ namespace EyeMaze
         /// </summary>
         private void RetryCounsel()
         {
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
-            // 씬 떠남 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
             GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             string scene = CounselRetry.Restore(out bool enterMaze);
             _state = State.SceneOut;
@@ -659,8 +655,7 @@ namespace EyeMaze
             if (_arrivalDoor == null && !_doorSounded && _arriveTimer >= _arriveDelaySeconds - _doorSoundLeadSeconds)
             {
                 _doorSounded = true;
-                GameSound.Play(SoundCue.DoorOpen);
-                // 문 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                // 문 순간을 알려 연출 편집기에서 붙인 문 소리와 연출이 나오게 한다.
                 GameFx.NoteMoment(FxMoments.CALL_DOOR);
             }
             if (_arriveTimer < _arriveDelaySeconds) return;
@@ -683,8 +678,7 @@ namespace EyeMaze
         {
             _doorSeenPlaying = false;
             _arrivalDoor.SetBool(_doorOpenBool, true);
-            GameSound.Play(SoundCue.DoorOpen);
-            // 문 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            // 문 순간을 알려 연출 편집기에서 붙인 문 소리와 연출이 나오게 한다.
             GameFx.NoteMoment(FxMoments.CALL_DOOR);
         }
 
@@ -794,12 +788,8 @@ namespace EyeMaze
             _diveProgress = 0f;
             FlowCam.BeginZoom(_fieldCamSize);
             if (_director != null) _director.SetInputEnabled(false);
-            // 방 소리를 담은 눈 속으로 들어가는 소리를 내고, 깔린 엔진과 공기 소리는 짧게 줄여 그 소리에 넘겨준다.
-            GameSound.Play(SoundCue.Dive);
-            // 파고듦 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+            // 파고듦 순간을 알려, 방 소리를 담은 눈 속으로 들어가는 소리와 깔린 엔진·공기 소리를 짧게 줄여 넘기는 상자, 붙인 연출이 나오게 한다.
             GameFx.NoteMoment(FxMoments.CALL_DIVE);
-            GameSound.StopLoop(SoundLoop.RoomEngine, GameSound.DiveRoomHandoffSeconds);
-            GameSound.StopLoop(SoundLoop.RoomAir, GameSound.DiveRoomHandoffSeconds);
         }
 
         /// <summary>

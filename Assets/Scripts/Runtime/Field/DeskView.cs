@@ -334,9 +334,7 @@ namespace EyeMaze
             {
                 _guestT = 0f;
                 _guestLeaving = false;
-                // 손님이 들어오기 시작하면 옷 스치고 의자에 앉는 소리를 낸다.
-                GameSound.Play(SoundCue.ChairSit);
-                // 앉음 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                // 손님이 들어오기 시작하면 앉음 순간을 알려, 옷 스치고 의자에 앉는 소리와 붙인 연출이 나오게 한다.
                 GameFx.NoteMoment(FxMoments.CALL_SIT);
             }
             // 손님이 방을 떠나면 나가는 연출을 시작하도록 추가

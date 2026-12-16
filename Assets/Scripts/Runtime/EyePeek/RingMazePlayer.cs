@@ -608,8 +608,7 @@ namespace EyeMaze
                 if (dt <= 0f) return;
                 if (_arrivedTime <= 0f)
                 {
-                    GameSound.Play(SoundCue.PupilCrack);
-                    // 도착 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                    // 도착 순간을 알려 연출 편집기에서 붙인 금 소리와 연출이 나오게 한다.
                     GameFx.NoteMoment(FxMoments.RING_ARRIVE);
                     if (_seal != null) _seal.Twitch();
                 }
