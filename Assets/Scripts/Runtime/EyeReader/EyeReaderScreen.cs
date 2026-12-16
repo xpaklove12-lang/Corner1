@@ -226,6 +226,8 @@ namespace EyeMaze
             bool usable = _reader.CanBrowse;
             bool roster = _rosterPanel.IsOpen;
             _rosterPanel.SetAvailable(usable);
+            // 동료가 와 있는 동안 명단을 넣어, 새 눈을 볼 때 저절로 튀어나오지 않게 한다.
+            if (_reader.IsHeld) _rosterPanel.SetOpen(false);
             _reader.SetRosterView(roster);
 
             _enterHovered = false;

@@ -5,20 +5,22 @@ using UnityEngine.Rendering;
 namespace EyeMaze
 {
     /// <summary>
-    /// 책상 위의 기계눈 판독기. 기계눈이 하나씩 들어와 안에 차고, 창에는 한 번에 하나만 보인다. 단추로 눈 넘기기, 창에 다가가 미로로 잇기, 미로에서 돌아와 물러나기를 맡는다.
+    /// 책상 위의 기계눈 판독기. 기계눈이 하나씩 들어와 안에 차고, 창에는 한 번에 하나만 보인다. 단추로 눈 넘기기, 창에 다가가 미로로 잇기, 미로에서 돌아와 물러나기, 주인을 찾은 눈들을 내보내고 새 눈을 받기를 맡는다.
     /// 고르기 입력은 책상 화면이 고른 대상으로 받고, 책상 카메라가 자리를 잡은 뒤에 시선을 판독기 쪽으로 돌린다.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public class EyeReader : FieldInteractable
     {
         /// <summary>판독기가 지금 하는 일</summary>
-        private enum Phase { Empty, Loading, Idle, Open, Entering, Leaving }
+        private enum Phase { Empty, Loading, Idle, Open, Entering, Leaving, Unloading, Removed }
 
         [Header("연결")]
         [Tooltip("책상 화면의 게임 흐름. 카메라와 씬 넘기기를 쓴다")]
         [SerializeField] private GameFlow _flow;
-        [Tooltip("판독기 안의 기계눈. 순서가 눈 번호다")]
+        [Tooltip("판독기 안의 기계눈. 순서가 눈 번호다. 나중에 받는 새 눈은 맨 뒤에 둔다")]
         [SerializeField] private EyeSocket[] _sockets = new EyeSocket[0];
+        [Tooltip("위의 기계눈 가운데 뒤에서 몇 개를 나중에 따로 받을지. 앞의 눈들이 나간 뒤에 들어온다. 0이면 모두 처음에 들어온다")]
+        [SerializeField, Min(0)] private int _laterEyes;
         [Tooltip("기계눈을 고르면 부를 미로 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _mazeScene;
         [Tooltip("기계눈이 들어오기 전에 동료가 찾아오는 장면. 끝나야 기계눈이 들어온다. 비우면 바로 들어온다")]
@@ -28,7 +30,7 @@ namespace EyeMaze
 
         [Tooltip("눈을 넘기는 단추들")]
         [SerializeField] private EyeReaderButton[] _buttons = new EyeReaderButton[0];
-        [Tooltip("몇 번째 눈이 보이는지 알리는 작은 등. 순서가 눈 번호다")]
+        [Tooltip("몇 번째 눈이 보이는지 알리는 작은 등. 순서가 눈 번호다. 나중에 받는 눈은 등이 없어도 된다")]
         [SerializeField] private SpriteRenderer[] _lamps = new SpriteRenderer[0];
 
         [Header("기계눈 들어오기")]
@@ -38,6 +40,8 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _loadGapSeconds = 0.15f;
         [Tooltip("눈 하나가 자리로 내려오는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _loadSeconds = 0.4f;
+        [Tooltip("주인을 찾은 눈들이 위로 나가는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.05f)] private float _unloadSeconds = 0.8f;
         [Tooltip("기계눈이 들어오는 동안 깜빡이는 기계 표시등")]
         [SerializeField] private SpriteRenderer _signal;
         [Tooltip("표시등이 초당 깜빡이는 횟수")]
@@ -132,8 +136,13 @@ namespace EyeMaze
         // 씬에 정해 둔 유리 반사의 불투명도
         private float _glassAlpha;
         private float _signalTimer;
-        // 자리를 잡은 눈의 수
+        // 지금 기계에 드는 눈들의 첫 번호와 수. 처음 온 눈들이거나 나중에 받은 눈들이다.
+        private int _first;
+        private int _batch;
+        // 이 번호보다 앞의 눈까지 기계에 들어왔다
         private int _loaded;
+        // 동료가 와 있어 판독기를 쓸 수 없는지
+        private bool _held;
         // 창에 보이는 눈 번호
         private int _selected;
         // 넘긴 칸을 모두 더한 값. 마지막 눈에서 첫 눈으로도 같은 방향으로 이어 돌기 위해 번호로 줄이지 않고 둔다.
@@ -148,7 +157,7 @@ namespace EyeMaze
         // 승인이나 거부를 알리는 남은 시간
         private float _verdictLeft;
 
-        public override bool Available => _phase == Phase.Idle && _focus <= 0f;
+        public override bool Available => _phase == Phase.Idle && _focus <= 0f && !_held;
         public override string Verb => Strings.Get("verb.use");
 
         /// <summary>눈을 고르거나 판독기 화면을 만질 수 있는 때인지. 판독기나 창으로 다가가거나 물러나는 중이면 거짓이다</summary>
@@ -167,6 +176,14 @@ namespace EyeMaze
         public int Selected => _selected;
         /// <summary>창에 보일 눈이 기계에 들어와 있는지</summary>
         public bool HasEye => _selected < _loaded;
+        /// <summary>창에서 옆으로 넘겨 볼 다른 눈이 있는지</summary>
+        public bool HasNeighbors => _batch > 1;
+        /// <summary>동료가 와 있어 판독기를 쓸 수 없는지</summary>
+        public bool IsHeld => _held;
+        /// <summary>새 눈을 받을 때가 됐는지. 처음 온 눈들의 주인을 모두 맞혔고, 승인 알림이 끝났고, 새 눈을 아직 받지 않았을 때다</summary>
+        public bool NeedsNewEye => _laterEyes > 0 && !EyeReaderProgress.ReceivedNewEye && !ShowsVerdict && AllApproved();
+        /// <summary>눈들을 내보내거나 새 눈이 들어오는 움직임이 끝났는지</summary>
+        public bool IsSwapDone => EyeReaderProgress.ReceivedNewEye && _phase != Phase.Unloading && _phase != Phase.Loading;
         /// <summary>판독기의 눈 자리 수</summary>
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈에서 차례로 푸는 미로들</summary>
@@ -198,12 +215,14 @@ namespace EyeMaze
         {
             _signalAlpha = _signal.color.a;
             _glassAlpha = _glass.color.a;
+            PickBatch();
             // 이미 받은 눈이 있으면 미로에 다녀온 것이므로 들어오는 장면을 되풀이하지 않는다.
             if (EyeReaderProgress.TakeReturned(out int returned))
             {
-                _selected = _turnTarget = returned;
-                _turn = returned;
-                _loaded = _sockets.Length;
+                _selected = returned;
+                _turnTarget = returned - _first;
+                _turn = _turnTarget;
+                _loaded = _first + _batch;
                 BeginLeaving();
             }
             // 연습하고 돌아왔으면 교보재에서 물러난다. 기계눈은 아직 들어오지 않았다.
@@ -212,7 +231,7 @@ namespace EyeMaze
                 _atSample = true;
                 BeginLeaving();
             }
-            for (int i = 0; i < _sockets.Length; i++) _sockets[i].SetLoaded(i < _loaded ? 1f : 0f);
+            for (int i = 0; i < _sockets.Length; i++) _sockets[i].SetLoaded(i >= _first && i < _loaded ? 1f : 0f);
             PaintAlpha(_signal, 0f);
         }
 
@@ -223,6 +242,7 @@ namespace EyeMaze
             {
                 case Phase.Empty: TickEmpty(dt); break;
                 case Phase.Loading: TickLoading(dt); break;
+                case Phase.Unloading: TickUnloading(dt); break;
                 case Phase.Open: TickOpen(); break;
                 case Phase.Entering: TickEntering(dt); break;
                 case Phase.Leaving: TickLeaving(dt); break;
@@ -342,6 +362,91 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 동료가 와 있는 동안 판독기를 쓰지 못하게 하거나 다시 쓰게 한다. 다가가 있었으면 책상으로 물러난다.
+        /// held를 사용하며, _held와 _phase를 바꾼다.
+        /// </summary>
+        public void SetHeld(bool held)
+        {
+            _held = held;
+            if (held && _phase == Phase.Open) _phase = Phase.Idle;
+        }
+
+        /// <summary>
+        /// 주인을 찾은 눈들을 내보내기 시작한다. 다 나가면 새 눈을 받을 때까지 기계가 비어 있다. 이미 내보냈으면 그대로 둔다.
+        /// 새 눈을 받았다는 기억과 _phase를 사용하며, _phase와 _timer를 바꾼다.
+        /// </summary>
+        public void RemoveEyes()
+        {
+            if (EyeReaderProgress.ReceivedNewEye || _phase == Phase.Unloading || _phase == Phase.Removed) return;
+            _phase = Phase.Unloading;
+            _timer = 0f;
+        }
+
+        /// <summary>
+        /// 새 눈을 받는다. 기계가 비어 있으면 바로 들어오고, 앞의 눈들이 남아 있으면 다 내보낸 뒤에 들어온다. 이미 받았으면 그대로 둔다.
+        /// _phase를 사용하며, 새 눈을 받았다는 기억과 드는 눈들, _phase, _timer를 바꾼다.
+        /// </summary>
+        public void ReceiveNewEye()
+        {
+            if (EyeReaderProgress.ReceivedNewEye) return;
+            RemoveEyes();
+            EyeReaderProgress.ReceivedNewEye = true;
+            if (_phase == Phase.Removed) LoadNewEye();
+        }
+
+        /// <summary>
+        /// 빈 기계에 새 눈이 들어오기 시작하게 한다.
+        /// 새 눈을 받았다는 기억을 사용하며, 드는 눈들과 _phase, _timer를 바꾼다.
+        /// </summary>
+        private void LoadNewEye()
+        {
+            PickBatch();
+            _phase = Phase.Loading;
+            _timer = 0f;
+        }
+
+        /// <summary>
+        /// 새 눈을 받았는지에 맞춰 기계에 드는 눈들을 정한다.
+        /// 새 눈을 받았다는 기억과 _laterEyes를 사용하며, _first, _batch와 아직 들어오지 않은 상태의 _loaded, 보이는 눈을 바꾼다.
+        /// </summary>
+        private void PickBatch()
+        {
+            int early = _sockets.Length - _laterEyes;
+            _first = EyeReaderProgress.ReceivedNewEye ? early : 0;
+            _batch = EyeReaderProgress.ReceivedNewEye ? _laterEyes : early;
+            _loaded = _first;
+            _turn = 0f;
+            _turnVelocity = 0f;
+            TurnTo(0);
+        }
+
+        /// <summary>
+        /// 지금 기계에 든 눈들의 주인을 모두 맞혔는지 본다.
+        /// _first, _batch와 적은 이름을 사용하며, 모두 맞혔으면 true를 반환한다.
+        /// </summary>
+        private bool AllApproved()
+        {
+            for (int i = _first; i < _first + _batch; i++)
+                if (!IsApproved(i)) return false;
+            return true;
+        }
+
+        /// <summary>
+        /// 든 눈들을 위로 내보내고, 다 나가면 기계를 비워 둔다. 그사이에 새 눈을 받았으면 이어서 들어오게 한다.
+        /// dt와 _unloadSeconds, 새 눈을 받았다는 기억을 사용하며, 눈이 들어온 정도와 _timer, 다 나가면 _loaded와 _phase를 바꾼다.
+        /// </summary>
+        private void TickUnloading(float dt)
+        {
+            _timer += dt;
+            float left = 1f - Mathf.Clamp01(_timer / _unloadSeconds);
+            for (int i = _first; i < _first + _batch; i++) _sockets[i].SetLoaded(left);
+            if (left > 0f) return;
+            _loaded = _first;
+            _phase = Phase.Removed;
+            if (EyeReaderProgress.ReceivedNewEye) LoadNewEye();
+        }
+
+        /// <summary>
         /// 눈의 창에 다 다가간 모습에서 물러나기 시작한다.
         /// 보고 있는 눈과 _returnLight를 사용하며, _phase와 _focus, _enter, 방의 색감, 그 눈의 불빛을 바꾼다.
         /// </summary>
@@ -413,7 +518,7 @@ namespace EyeMaze
             _signalTimer += dt;
             PaintAlpha(_signal, _signalAlpha * (0.5f - 0.5f * Mathf.Cos(_signalTimer * _signalRate * 2f * Mathf.PI)));
             if (!IsSettled) return;
-            if (_loaded == _sockets.Length && _selected == 0)
+            if (_loaded == _first + _batch && _selected == _first)
             {
                 _phase = Phase.Idle;
                 PaintAlpha(_signal, 0f);
@@ -441,7 +546,7 @@ namespace EyeMaze
         private void TurnTo(int target)
         {
             _turnTarget = target;
-            _selected = (int)Mathf.Repeat(target, _sockets.Length);
+            _selected = _first + (int)Mathf.Repeat(target, _batch);
             _verdictLeft = 0f;
         }
 
@@ -453,11 +558,14 @@ namespace EyeMaze
         {
             _turn = Mathf.SmoothDamp(_turn, _turnTarget, ref _turnVelocity, _turnSeconds, Mathf.Infinity, dt);
             if (Mathf.Abs(_turn - _turnTarget) < 0.005f) _turn = _turnTarget;
-            float half = _sockets.Length * 0.5f;
-            for (int i = 0; i < _sockets.Length; i++)
+            float half = _batch * 0.5f;
+            for (int i = _first; i < _first + _batch; i++)
+                _sockets[i].SetSlide((Mathf.Repeat(i - _first - _turn + half, _batch) - half) * _spacing);
+            for (int i = 0; i < _lamps.Length; i++)
             {
-                _sockets[i].SetSlide((Mathf.Repeat(i - _turn + half, _sockets.Length) - half) * _spacing);
-                float lamp = i >= _loaded ? 0f : i == _selected ? _lampSelected : EyeReaderProgress.IsDone(i) ? _lampDone : _lampIdle;
+                // 넘길 눈이 없으면 몇 번째인지 알릴 것도 없으므로 등을 모두 끈다.
+                bool lit = HasNeighbors && i >= _first && i < _loaded;
+                float lamp = !lit ? 0f : i == _selected ? _lampSelected : EyeReaderProgress.IsDone(i) ? _lampDone : _lampIdle;
                 PaintAlpha(_lamps[i], lamp);
             }
         }
@@ -516,7 +624,7 @@ namespace EyeMaze
         /// </summary>
         private void ReadSelectKeys()
         {
-            if (!CanBrowse || ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
+            if (!CanBrowse || !HasNeighbors || ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
             Keyboard keyboard = Keyboard.current;
             Gamepad pad = Gamepad.current;
             int step = 0;

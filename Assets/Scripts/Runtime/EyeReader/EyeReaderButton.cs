@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기의 눈 위에 있는 넘김 단추 하나. 누르면 안에 든 기계눈이 한 칸 돌아 다음 눈이 창에 나온다. 눈 속으로 들어갈 때는 사라지고 나오면 돌아온다.
+    /// 판독기의 눈 위에 있는 넘김 단추 하나. 누르면 안에 든 기계눈이 한 칸 돌아 다음 눈이 창에 나온다. 눈 속으로 들어갈 때는 사라지고 나오면 돌아온다. 넘길 눈이 없으면 보이지 않는다.
     /// </summary>
     public class EyeReaderButton : FieldInteractable
     {
@@ -28,7 +28,7 @@ namespace EyeMaze
         private Vector3 _restPosition;
         private float _press;
 
-        public override bool Available => _reader.CanBrowse;
+        public override bool Available => _reader.CanBrowse && _reader.HasNeighbors;
         public override string Verb => Strings.Get(_step < 0 ? "verb.previous" : "verb.next");
         public override bool PointOnly => true;
 
@@ -43,7 +43,7 @@ namespace EyeMaze
             _art.transform.localPosition = _restPosition + _pressOffset * Mathf.SmoothStep(0f, 1f, _press);
             Color color = _reader.IsPointed(this) ? _hoverColor : _idleColor;
             // 미로에서는 눈을 바꿀 수 없으므로 눈으로 다가가는 동안 사라진다.
-            color.a *= 1f - _reader.EnterAmount;
+            color.a *= _reader.HasNeighbors ? 1f - _reader.EnterAmount : 0f;
             if (_art.color != color) _art.color = color;
         }
 

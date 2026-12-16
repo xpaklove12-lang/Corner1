@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 어떤 눈의 주인을 검색했고 누구의 눈이라고 적었는지, 눈이 도착하기 전 동료와의 장면이 어디까지 왔는지를 씬이 바뀌어도 기억한다.
+    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 어떤 눈의 주인을 검색했고 누구의 눈이라고 적었는지, 눈이 도착하기 전 동료와의 장면이 어디까지 왔는지, 나중에 오는 새 눈을 받았는지를 씬이 바뀌어도 기억한다.
     /// </summary>
     public static class EyeReaderProgress
     {
@@ -21,6 +21,8 @@ namespace EyeMaze
 
         /// <summary>눈이 도착하기 전 동료가 찾아오는 장면이 어디까지 왔는지. 연습하러 씬을 떠났다 와도 이어 간다</summary>
         public static BriefingStage Briefing { get; set; }
+        /// <summary>처음 온 눈들의 주인을 모두 찾은 뒤 동료가 가져오는 새 눈을 받았는지</summary>
+        public static bool ReceivedNewEye { get; set; }
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
@@ -34,7 +36,7 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 들어간 눈과 미로에 넘긴 내용을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 새 눈을 받았는지, 들어간 눈과 미로에 넘긴 내용을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -43,13 +45,14 @@ namespace EyeMaze
             _owners.Clear();
             _searched.Clear();
             Briefing = BriefingStage.NotStarted;
+            ReceivedNewEye = false;
             _entered = NONE;
             CarryToMaze(new string[0], new string[0], new RingMazeStage[0]);
         }
 
         /// <summary>
         /// 새 게임을 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 들어간 눈을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 새 눈을 받았는지, 들어간 눈을 비운다.
         /// </summary>
         public static void ResetForNewGame() => ResetStatics();
 
