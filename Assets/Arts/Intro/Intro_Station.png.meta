@@ -232,8 +232,8 @@ TextureImporter:
       name: Intro_Station_06
       rect:
         serializedVersion: 2
-        x: 0
-        y: 704
+        x: 1344
+        y: 880
         width: 224
         height: 176
       alignment: 0
@@ -254,8 +254,8 @@ TextureImporter:
       name: Intro_Station_07
       rect:
         serializedVersion: 2
-        x: 224
-        y: 704
+        x: 1568
+        y: 880
         width: 224
         height: 176
       alignment: 0
@@ -276,7 +276,7 @@ TextureImporter:
       name: Intro_Station_08
       rect:
         serializedVersion: 2
-        x: 448
+        x: 0
         y: 704
         width: 224
         height: 176
@@ -298,7 +298,7 @@ TextureImporter:
       name: Intro_Station_09
       rect:
         serializedVersion: 2
-        x: 672
+        x: 224
         y: 704
         width: 224
         height: 176
@@ -320,7 +320,7 @@ TextureImporter:
       name: Intro_Station_10
       rect:
         serializedVersion: 2
-        x: 896
+        x: 448
         y: 704
         width: 224
         height: 176
@@ -342,7 +342,7 @@ TextureImporter:
       name: Intro_Station_11
       rect:
         serializedVersion: 2
-        x: 1120
+        x: 672
         y: 704
         width: 224
         height: 176
@@ -364,8 +364,8 @@ TextureImporter:
       name: Intro_Station_12
       rect:
         serializedVersion: 2
-        x: 0
-        y: 528
+        x: 896
+        y: 704
         width: 224
         height: 176
       alignment: 0
@@ -386,8 +386,8 @@ TextureImporter:
       name: Intro_Station_13
       rect:
         serializedVersion: 2
-        x: 224
-        y: 528
+        x: 1120
+        y: 704
         width: 224
         height: 176
       alignment: 0
@@ -408,8 +408,8 @@ TextureImporter:
       name: Intro_Station_14
       rect:
         serializedVersion: 2
-        x: 448
-        y: 528
+        x: 1344
+        y: 704
         width: 224
         height: 176
       alignment: 0
@@ -430,8 +430,8 @@ TextureImporter:
       name: Intro_Station_15
       rect:
         serializedVersion: 2
-        x: 672
-        y: 528
+        x: 1568
+        y: 704
         width: 224
         height: 176
       alignment: 0
@@ -452,7 +452,7 @@ TextureImporter:
       name: Intro_Station_16
       rect:
         serializedVersion: 2
-        x: 896
+        x: 0
         y: 528
         width: 224
         height: 176
@@ -474,7 +474,7 @@ TextureImporter:
       name: Intro_Station_17
       rect:
         serializedVersion: 2
-        x: 1120
+        x: 224
         y: 528
         width: 224
         height: 176
@@ -496,8 +496,8 @@ TextureImporter:
       name: Intro_Station_18
       rect:
         serializedVersion: 2
-        x: 0
-        y: 352
+        x: 448
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -518,8 +518,8 @@ TextureImporter:
       name: Intro_Station_19
       rect:
         serializedVersion: 2
-        x: 224
-        y: 352
+        x: 672
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -540,8 +540,8 @@ TextureImporter:
       name: Intro_Station_20
       rect:
         serializedVersion: 2
-        x: 448
-        y: 352
+        x: 896
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -562,8 +562,8 @@ TextureImporter:
       name: Intro_Station_21
       rect:
         serializedVersion: 2
-        x: 672
-        y: 352
+        x: 1120
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -584,8 +584,8 @@ TextureImporter:
       name: Intro_Station_22
       rect:
         serializedVersion: 2
-        x: 896
-        y: 352
+        x: 1344
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -606,8 +606,8 @@ TextureImporter:
       name: Intro_Station_23
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 352
+        x: 1568
+        y: 528
         width: 224
         height: 176
       alignment: 0
@@ -629,7 +629,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -651,7 +651,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 224
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -673,7 +673,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 448
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -695,7 +695,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 672
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -717,7 +717,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 896
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -739,7 +739,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1120
-        y: 176
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -760,8 +760,8 @@ TextureImporter:
       name: Intro_Station_30
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 1344
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -782,8 +782,8 @@ TextureImporter:
       name: Intro_Station_31
       rect:
         serializedVersion: 2
-        x: 224
-        y: 0
+        x: 1568
+        y: 352
         width: 224
         height: 176
       alignment: 0
@@ -804,8 +804,8 @@ TextureImporter:
       name: Intro_Station_32
       rect:
         serializedVersion: 2
-        x: 448
-        y: 0
+        x: 0
+        y: 176
         width: 224
         height: 176
       alignment: 0
@@ -826,8 +826,8 @@ TextureImporter:
       name: Intro_Station_33
       rect:
         serializedVersion: 2
-        x: 672
-        y: 0
+        x: 224
+        y: 176
         width: 224
         height: 176
       alignment: 0
@@ -848,8 +848,8 @@ TextureImporter:
       name: Intro_Station_34
       rect:
         serializedVersion: 2
-        x: 896
-        y: 0
+        x: 448
+        y: 176
         width: 224
         height: 176
       alignment: 0
@@ -870,8 +870,8 @@ TextureImporter:
       name: Intro_Station_35
       rect:
         serializedVersion: 2
-        x: 1120
-        y: 0
+        x: 672
+        y: 176
         width: 224
         height: 176
       alignment: 0
@@ -884,6 +884,182 @@ TextureImporter:
       bones: []
       spriteID: 6753f6aca521df44e904a83f1bcfb133
       internalID: -418589178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_36
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 176
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 334fab03951dce24a99b6837a3271b72
+      internalID: -2073033658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_37
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 176
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9bf521d3fe3e14187b9b9b39b8f9cf
+      internalID: 2121127611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_38
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 176
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c552af34e9f36f4cb57b3a066bef74c
+      internalID: -891572986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_39
+      rect:
+        serializedVersion: 2
+        x: 1568
+        y: 176
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 938fcd9e5ae8904498fc6fc46f9bc4be
+      internalID: -816445245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd6f28ffd45525a45a860f279069f9bb
+      internalID: -1655938486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_41
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a0e2b3c3bbe75747b5a0719e6d46f35
+      internalID: -1358179148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_42
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da6fe1ed59b22f7428b241d7e6f7e511
+      internalID: -434643528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Intro_Station_43
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 224
+        height: 176
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5cc11a64afd5254a831161bde945000
+      internalID: -414944198
       vertices: []
       indices: 
       edges: []
@@ -938,6 +1114,14 @@ TextureImporter:
       Intro_Station_33: -1746603537
       Intro_Station_34: 533703954
       Intro_Station_35: -418589178
+      Intro_Station_36: -2073033658
+      Intro_Station_37: 2121127611
+      Intro_Station_38: -891572986
+      Intro_Station_39: -816445245
+      Intro_Station_40: -1655938486
+      Intro_Station_41: -1358179148
+      Intro_Station_42: -434643528
+      Intro_Station_43: -414944198
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
