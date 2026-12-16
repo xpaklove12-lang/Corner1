@@ -89,7 +89,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 단계 시간을 한 프레임 진행하고 단계가 끝나면 다음 단계로 넘긴 뒤 구슬 그림을 둔다.
-        /// dt와 깨짐, 다시 봉인 시간을 사용하며, _phase, _t, _coreSize, 구슬 그림을 바꾼다.
+        /// dt와 깨짐, 다시 봉인 시간을 사용하며, _phase, _t, Crack, _coreSize, 구슬 그림을 바꾼다.
         /// </summary>
         private void Advance(float dt)
         {
@@ -104,6 +104,8 @@ namespace EyeMaze
                 // 이미 다 나타난 봉인 상태로 이어지도록 나타나는 시간을 건너뛴다.
                 _phase = Phase.Sealed;
                 _t = _fadeSeconds;
+                // 닫힌 금이 봉인 상태에서 다시 그려지지 않게 한다.
+                Crack = 0f;
                 _coreSize = 1f;
             }
             Place();

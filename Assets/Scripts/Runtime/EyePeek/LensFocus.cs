@@ -27,6 +27,8 @@ namespace EyeMaze
 
         /// <summary>렌즈 안이 다 흐려졌는지</summary>
         public bool IsBlurred => _t <= 0f;
+        /// <summary>초점이 다 맞아 렌즈 안이 또렷한지</summary>
+        public bool IsFocused => _t >= 1f;
 
         void Awake() => Paint();
 

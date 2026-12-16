@@ -35,8 +35,8 @@ namespace EyeMaze
 
         /// <summary>다음 씬으로 넘어가는 중인지</summary>
         public bool IsLeaving => _leaving;
-        /// <summary>앞 씬에서 어두운 화면으로 넘어와 아직 밝아지는 중인지. 다 밝아지면 거짓이다.</summary>
-        public bool IsArriving => _arrivalFade > 0f;
+        /// <summary>앞 씬에서 넘어와 아직 밝아지는 중이거나 렌즈 초점이 맞는 중인지. 다 밝아지고 초점까지 맞으면 거짓이다.</summary>
+        public bool IsArriving => !_leaving && (_arrivalFade > 0f || (_focus != null && !_focus.IsFocused));
 
         void Awake()
         {
