@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using UnityEditor;
 using UnityEngine;
 
 using FMODUnity;
@@ -335,6 +336,8 @@ namespace EyeMaze
             }
             backup.Discard();
             EventManager.RefreshBanks();
+            // 같은 이름으로 덮어쓴 소리는 길이가 바뀌었을 수 있어, 연출 표의 소리 상자 길이를 지금 소리 길이에 다시 맞춘다.
+            if (todo.Any(i => i.Overwrites)) RefitBoxes(log);
             List<SoundImportItem> unlisted = todo.Where(i => EventManager.EventFromPath(i.EventPath) == null).ToList();
             if (unlisted.Count > 0)
             {
@@ -343,6 +346,19 @@ namespace EyeMaze
             }
             log.AppendLine($"{todo.Count}개를 가져왔습니다. 출처 목록에 줄을 붙이고 FMOD 이벤트 목록에 보이는 것까지 확인했습니다.");
             return true;
+        }
+
+        /// <summary>
+        /// 연출 표의 소리 상자 중 길이가 소리 길이와 어긋난 상자를 다시 맞추고 저장한다.
+        /// 연출 표 애셋을 사용하며, 상자의 길이 값을 바꾸고 맞춘 수를 log에 적는다.
+        /// </summary>
+        private static void RefitBoxes(StringBuilder log)
+        {
+            FxCueTable table = FxSetup.LoadTable();
+            int count = FxSoundBoxDrawer.RefitTable(table);
+            if (count == 0) return;
+            AssetDatabase.SaveAssetIfDirty(table);
+            log.AppendLine($"덮어쓴 소리 길이에 맞춰 연출 표의 소리 상자 {count}개의 시간 줄 길이를 다시 맞췄습니다.");
         }
 
         /// <summary>

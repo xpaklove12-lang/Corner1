@@ -34,12 +34,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면 가기가 고른 줄에 닿으면 그 줄 앞에 정한 음악과 환경음을 깐다.
-        /// line(닿은 줄의 글)을 사용하며, Play 중일 때 소리 재생기의 음악과 환경음을 바꾼다.
+        /// 장면 가기가 고른 줄에 닿으면 그 줄 앞에 정한 음악과 환경음을 깐다. 지금 화면의 줄에 제자리로 닿았으면 소리가 이미 그 줄의 상태라 그대로 둔다.
+        /// line(닿은 줄의 글)과 제자리 도착 여부를 사용하며, Play 중일 때 소리 재생기의 음악과 환경음을 바꾼다.
         /// </summary>
         private static void OnJumpArrived(string line)
         {
-            if (EditorApplication.isPlaying) FxSoundHistory.Restore(line);
+            // 제자리에서 다시 깔면 진행 중인 음악·환경음 전환이 끝 음량으로 튄다.
+            if (EditorApplication.isPlaying && !FxSceneJump.ArrivedInPlace) FxSoundHistory.Restore(line);
         }
 
         /// <summary>

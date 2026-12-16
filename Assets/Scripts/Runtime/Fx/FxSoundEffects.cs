@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -28,6 +29,10 @@ namespace EyeMaze
     [Serializable]
     public abstract class FxSoundEffect : FxEffect
     {
+        // 공통 길이 값이 받는 가장 짧은 길이와, 길이가 맞다고 볼 차이.
+        private const float MIN_LENGTH_SECONDS = 0.01f;
+        private const float LENGTH_TOLERANCE_SECONDS = 0.001f;
+
         private static readonly string[] _baseFields = { "_start" };
 
         public override FxCategory Category => FxCategory.Sound;
@@ -51,9 +56,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 소리 재생기에 이 상자의 일을 시킨다.
-        /// preview(편집기 미리보기인지)와 volumeScale(음량 배율)을 사용하며, 소리 재생기의 소리를 바꾼다.
+        /// preview(편집기 미리보기인지), volumeScale(음량 배율), lateSeconds(예정 시각보다 늦은 초)를 사용하며, 소리 재생기의 소리를 바꾼다.
         /// </summary>
-        public abstract void Fire(bool preview, float volumeScale);
+        public abstract void Fire(bool preview, float volumeScale, float lateSeconds);
 
         /// <summary>
         /// 편집기 상자에서 지금 하는 일에 쓰지 않는 값 칸인지 본다. 공통 칸은 시작만 보이고, 상속한 클래스가 자기 칸을 고른다.
@@ -72,6 +77,15 @@ namespace EyeMaze
         {
             if (UsesEnvelope) return;
             SetDuration(LengthFor(eventSeconds));
+        }
+
+        /// <summary>
+        /// 시간 줄 길이가 고른 소리의 길이에 맞는지 본다. 같은 이름으로 덮어써 소리 길이만 바뀐 상자를 찾을 때 쓴다.
+        /// eventSeconds(고른 소리의 길이)를 사용하며, 맞거나 세기 곡선을 쓰는 상자면 true를 반환한다.
+        /// </summary>
+        public bool FitsLength(float eventSeconds)
+        {
+            return UsesEnvelope || Mathf.Abs(Duration - Mathf.Max(MIN_LENGTH_SECONDS, LengthFor(eventSeconds))) < LENGTH_TOLERANCE_SECONDS;
         }
 
         /// <summary>
@@ -106,6 +120,7 @@ namespace EyeMaze
         public override string DisplayName => "효과음";
         public override bool IsOneShot => true;
         public EventReference Event => _event;
+        public float Volume => _volume;
         public bool MatchEffect => _matchEffect;
         /// <summary>맞출 효과의 이름표</summary>
         public string MatchKey { get => _matchKey; set => _matchKey = value ?? ""; }
@@ -157,10 +172,43 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 소리를 한 번 낸다. 높낮이 흔들기만큼 위아래로 무작위로 바꾼다.
-        /// preview, volumeScale, 음량, 높낮이 흔들기를 사용하며, 소리 재생기에 소리를 더한다.
+        /// 같은 줄의 효과 중 맞출 효과를 찾는다. 연출 재생기와 편집기 시간 줄이 같은 규칙으로 찾는다.
+        /// effects(같은 줄의 효과 목록)를 사용하며, 맞추기가 켜져 있고 이름표가 같은 효과가 있으면 그 효과를, 아니면 null을 반환한다.
         /// </summary>
-        public override void Fire(bool preview, float volumeScale)
+        public FxEffect FindMatched(IReadOnlyList<FxEffect> effects)
+        {
+            if (!_matchEffect || string.IsNullOrEmpty(_matchKey) || effects == null) return null;
+            foreach (FxEffect other in effects)
+            {
+                if (other != null && other != this && other.Key == _matchKey) return other;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 시간 줄에 보일 시작 시각을 구한다. 맞출 효과가 있으면 소리가 나는 그 효과의 시작이고, 아니면 이 상자의 시작이다.
+        /// matched(FindMatched로 찾은 효과, 없으면 null)를 사용하며, 줄 기준 초를 반환한다.
+        /// </summary>
+        public float ShownStart(FxEffect matched)
+        {
+            return _matchEffect && matched != null ? matched.Start : Start;
+        }
+
+        /// <summary>
+        /// 시간 줄에 보일 길이를 구한다. 맞출 효과가 있으면 그 효과의 마지막 되풀이에서 낸 소리가 끝날 때까지이고, 아니면 이 상자의 길이다.
+        /// matched(FindMatched로 찾은 효과, 없으면 null)를 사용하며, 초를 반환한다.
+        /// </summary>
+        public float ShownLength(FxEffect matched)
+        {
+            if (!_matchEffect || matched == null) return Duration;
+            return Mathf.Max(matched.RepeatCount - 1, 0) * matched.RepeatInterval + Duration;
+        }
+
+        /// <summary>
+        /// 소리를 한 번 낸다. 높낮이 흔들기만큼 위아래로 무작위로 바꾼다.
+        /// preview, volumeScale, 음량, 높낮이 흔들기를 사용하며, 소리 재생기에 소리를 더한다. 늦은 초는 쓰지 않는다.
+        /// </summary>
+        public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
             float semitones = _pitchJitter > 0f ? UnityEngine.Random.Range(-_pitchJitter, _pitchJitter) : 0f;
             GameSound.PlayBoxSound(_event, _volume * volumeScale, Mathf.Pow(2f, semitones / SEMITONES_PER_OCTAVE), preview);
@@ -251,12 +299,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 바꾸기면 음악을 바뀌는 시간에 걸쳐 바꾸고, 끄기면 그 시간 동안 줄여 끈다. 줄이기는 세기 곡선으로 하므로 여기서는 하지 않는다.
-        /// preview와 하는 일, 소리, 음량, 바뀌는 시간을 사용하며, 소리 재생기의 음악을 바꾼다.
+        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, lateSeconds를 사용하며, 소리 재생기의 음악을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다.
         /// </summary>
-        public override void Fire(bool preview, float volumeScale)
+        public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
-            if (_mode == FxMusicMode.Change) GameSound.SetBoxMusic(_event, _fadeSeconds, _volume * volumeScale, preview);
-            else if (_mode == FxMusicMode.Stop) GameSound.StopMusic(_fadeSeconds, preview, false);
+            if (_mode == FxMusicMode.Change) GameSound.SetBoxMusic(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
+            else if (_mode == FxMusicMode.Stop) GameSound.StopMusic(_fadeSeconds, preview, false, lateSeconds);
         }
 
         /// <summary>
@@ -345,12 +393,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 깔기면 소리를 바뀌는 시간 동안 키우며 깔고, 끄기면 그 시간 동안 줄여 끈다.
-        /// preview와 하는 일, 소리, 음량, 바뀌는 시간을 사용하며, 소리 재생기의 환경음을 바꾼다.
+        /// preview와 하는 일, 소리, 음량, 바뀌는 시간, lateSeconds를 사용하며, 소리 재생기의 환경음을 바꾼다. 늦은 만큼 바뀐 자리부터 잇는다.
         /// </summary>
-        public override void Fire(bool preview, float volumeScale)
+        public override void Fire(bool preview, float volumeScale, float lateSeconds)
         {
-            if (_mode == FxAmbienceMode.Start) GameSound.StartBoxAmbience(_event, _fadeSeconds, _volume * volumeScale, preview);
-            else GameSound.StopAmbience(_event, _fadeSeconds, preview);
+            if (_mode == FxAmbienceMode.Start) GameSound.StartBoxAmbience(_event, _fadeSeconds, _volume * volumeScale, this, preview, lateSeconds);
+            else GameSound.StopAmbience(_event, _fadeSeconds, preview, lateSeconds);
         }
 
         /// <summary>

@@ -174,42 +174,42 @@ namespace EyeMaze
 
         /// <summary>
         /// 음악을 FMOD 이벤트로 fadeSeconds에 걸쳐 바꾼다. 게임 쪽이면 코드가 깐 음악보다 나중에 건 이 음악이 이긴다.
-        /// eventRef, fadeSeconds, volume, preview를 사용하며, 재생 오브젝트의 음악을 바꾼다.
+        /// eventRef, fadeSeconds, volume, owner(건 상자, 없으면 null), preview, elapsedSeconds(바뀌기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 음악을 바꾼다.
         /// </summary>
-        public static void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        public static void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, object owner, bool preview, float elapsedSeconds)
         {
             if (!CanPlay) return;
             SoundPlayer player = Player;
-            if (player != null) player.SetBoxMusic(eventRef, fadeSeconds, volume, preview);
+            if (player != null) player.SetBoxMusic(eventRef, fadeSeconds, volume, owner, preview, elapsedSeconds);
         }
 
         /// <summary>
         /// 깔린 음악을 fadeSeconds 동안 줄여 끈다. boxOnly가 참이면 상자가 건 음악만 끈다.
-        /// fadeSeconds, preview, boxOnly를 사용하며, 재생 오브젝트의 음악을 바꾼다.
+        /// fadeSeconds, preview, boxOnly, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 음악을 바꾼다.
         /// </summary>
-        public static void StopMusic(float fadeSeconds, bool preview, bool boxOnly)
+        public static void StopMusic(float fadeSeconds, bool preview, bool boxOnly, float elapsedSeconds)
         {
-            if (CanPlay && _player != null) _player.StopMusic(fadeSeconds, preview, boxOnly);
+            if (CanPlay && _player != null) _player.StopMusic(fadeSeconds, preview, boxOnly, elapsedSeconds);
         }
 
         /// <summary>
         /// 환경음을 FMOD 이벤트로 fadeSeconds 동안 키우며 깐다.
-        /// eventRef, fadeSeconds, volume, preview를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
+        /// eventRef, fadeSeconds, volume, owner(건 상자, 없으면 null), preview, elapsedSeconds(키우기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
         /// </summary>
-        public static void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        public static void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, object owner, bool preview, float elapsedSeconds)
         {
             if (!CanPlay) return;
             SoundPlayer player = Player;
-            if (player != null) player.StartBoxAmbience(eventRef, fadeSeconds, volume, preview);
+            if (player != null) player.StartBoxAmbience(eventRef, fadeSeconds, volume, owner, preview, elapsedSeconds);
         }
 
         /// <summary>
         /// 환경음을 fadeSeconds 동안 줄여 끈다. eventRef가 비어 있으면 상자가 깐 환경음을 모두 끈다.
-        /// eventRef, fadeSeconds, preview를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
+        /// eventRef, fadeSeconds, preview, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 환경음을 바꾼다.
         /// </summary>
-        public static void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview)
+        public static void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview, float elapsedSeconds)
         {
-            if (CanPlay && _player != null) _player.StopAmbience(eventRef, fadeSeconds, preview);
+            if (CanPlay && _player != null) _player.StopAmbience(eventRef, fadeSeconds, preview, elapsedSeconds);
         }
 
         /// <summary>
@@ -222,12 +222,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상자가 낸 소리를 모두 끈다. fadeSeconds가 음수면 소리마다 정한 시간으로 줄인다.
-        /// fadeSeconds와 preview를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// 깔린 음악·환경음 중 owner 상자가 지금 음량을 정한 소리의 음량을 바로 바꾼다.
+        /// owner, volume, preview를 사용하며, 재생 오브젝트의 그 소리 음량을 바꾼다.
         /// </summary>
-        public static void StopBoxSounds(float fadeSeconds, bool preview)
+        public static void SetBoxVolume(object owner, float volume, bool preview)
         {
-            if (CanPlay && _player != null) _player.StopBoxSounds(fadeSeconds, preview);
+            if (CanPlay && _player != null) _player.SetBoxVolume(owner, volume, preview);
+        }
+
+        /// <summary>
+        /// 상자가 낸 소리를 모두 끈다. fadeSeconds가 음수면 소리마다 정한 시간으로 줄인다.
+        /// fadeSeconds, preview, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
+        /// </summary>
+        public static void StopBoxSounds(float fadeSeconds, bool preview, float elapsedSeconds)
+        {
+            if (CanPlay && _player != null) _player.StopBoxSounds(fadeSeconds, preview, elapsedSeconds);
         }
 
         /// <summary>
@@ -241,13 +250,25 @@ namespace EyeMaze
 
         /// <summary>
         /// 편집기 미리보기 소리를 시작한다. copyLoops가 참이면 지금 깔린 음악과 환경음을 미리보기 쪽으로 이어 튼다.
-        /// copyLoops를 사용하며, 재생 오브젝트의 미리보기 소리를 바꾼다.
+        /// copyLoops와 skipSeconds(뒤 시점부터 미리 볼 때 건너뛴 초)를 사용하며, 재생 오브젝트의 미리보기 소리를 바꾼다.
         /// </summary>
-        public static void BeginPreviewSounds(bool copyLoops)
+        public static void BeginPreviewSounds(bool copyLoops, float skipSeconds)
         {
             if (!CanPlay) return;
             SoundPlayer player = Player;
-            if (player != null) player.BeginPreviewSounds(copyLoops);
+            if (player != null) player.BeginPreviewSounds(copyLoops, skipSeconds);
+        }
+
+        /// <summary>미리보기가 깔리는 소리를 이어 틀어 게임 쪽 소리를 가리는 중인지. 소리가 없는 미리보기는 게임 소리를 가리지 않는다</summary>
+        public static bool GameSoundsHidden => CanPlay && _player != null && _player.GameSoundsHidden;
+
+        /// <summary>
+        /// 상자의 끄기로 소리만 꺼 둔 게임 쪽 코드 소리를 바로 다시 들리게 한다. 장면 가기가 닿은 줄의 소리를 되살리기 전에 쓴다.
+        /// 입력값은 없으며, 재생 오브젝트의 코드 소리 가림을 바꾼다.
+        /// </summary>
+        public static void ReviveCodeLoops()
+        {
+            if (CanPlay && _player != null) _player.ReviveCodeLoops();
         }
 
         /// <summary>

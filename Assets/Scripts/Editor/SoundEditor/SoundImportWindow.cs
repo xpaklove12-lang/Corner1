@@ -97,7 +97,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// "가져오기" 버튼을 그린다. 가져올 파일이 없거나 출처를 고르지 않은 파일이 있으면 누를 수 없다.
+        /// "가져오기" 버튼을 그린다. 가져올 파일이 없거나 출처를 고르지 않은 파일이 있거나 Play 중이면 누를 수 없다.
         /// 누르면 덮어쓸 이벤트가 있을 때 먼저 묻고, 가져오기를 돌린 뒤 결과를 기록 칸에 남기고 목록을 다시 읽는다.
         /// </summary>
         private void DrawImportButton()
@@ -105,10 +105,13 @@ namespace EyeMaze
             List<SoundImportItem> todo = _items.Where(i => i.IsValid).ToList();
             bool missingSource = todo.Any(i => i.SourceIndex <= 0);
             bool missingCredit = todo.Any(SoundImporter.MissesCredit);
+            // 게임은 Play를 켤 때 읽은 소리 묶음(뱅크)을 쓰므로, Play 중에 가져온 소리는 같은 Play에서 나지 않고 쓰는 중인 뱅크 파일을 덮어쓰게 된다.
+            bool playing = EditorApplication.isPlayingOrWillChangePlaymode;
             if (missingSource) EditorGUILayout.HelpBox("출처를 고르지 않은 파일이 있습니다.", MessageType.Warning);
             if (missingCredit) EditorGUILayout.HelpBox("크레딧 표기가 필요한 파일에 원작자와 표기 문구를 적어 주세요.", MessageType.Warning);
+            if (playing) EditorGUILayout.HelpBox("Play 중에는 가져올 수 없습니다. Play를 끈 뒤 가져와 주세요. 게임은 Play를 켤 때 읽은 소리만 냅니다.", MessageType.Info);
 
-            using (new EditorGUI.DisabledScope(todo.Count == 0 || missingSource || missingCredit))
+            using (new EditorGUI.DisabledScope(todo.Count == 0 || missingSource || missingCredit || playing))
             {
                 if (!GUILayout.Button($"가져오기 ({todo.Count}개)", GUILayout.Height(28f))) return;
             }

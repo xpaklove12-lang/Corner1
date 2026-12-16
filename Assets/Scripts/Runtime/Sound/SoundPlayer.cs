@@ -48,6 +48,14 @@ namespace EyeMaze
             public float Hide = 1f;
             public float HideTarget = 1f;
             public float HideSpeed;
+            /// <summary>마지막으로 이 소리를 바꾼 상자 일이 이미 지난 초. 다음 프레임에 그만큼 음량 변화를 앞당기고, 같은 틀의 뒤 일은 그 시각까지만 따라잡는다</summary>
+            public float CatchUp;
+            /// <summary>다음 한 번의 진행에서 CatchUp을 앞당기지 않고 남겨 둘지. 미리보기를 뒤 시점부터 시작할 때 다음 틀에 칠 상자 일이 그 시각의 상태부터 시작하게 한다</summary>
+            public bool HoldCatchUp;
+            /// <summary>지금 음량을 정한 상자. 미리보기 중 음량 칸을 바꾸면 그 상자가 건 소리만 바꾼다</summary>
+            public object Owner;
+            /// <summary>상자의 끄기로 소리만 꺼 둔 코드 소리인지. 효과 없애기로는 돌아오지 않고, 그 상자보다 앞 줄로 장면 가기를 하거나 코드가 다시 켜면 돌아온다</summary>
+            public bool Silenced;
         }
 
         /// <summary>기다렸다가 낼 한 번 나는 소리</summary>
@@ -245,7 +253,12 @@ namespace EyeMaze
         public void StartLoop(SoundLoop loop)
         {
             foreach (Voice v in _loopVoices)
-                if (v.Loop == loop && !v.Stopping && v.Instance.isValid()) return;
+            {
+                if (v.Loop != loop || v.Stopping || !v.Instance.isValid()) continue;
+                if (!v.Silenced) return;
+                // 상자가 소리만 꺼 둔 소리를 코드가 다시 켜면, 꺼 두기 전처럼 새로 깔아 처음부터 들리게 한다.
+                FadeOut(v, 0f);
+            }
             SoundSettings.LoopEntry entry = _settings.FindLoop(loop);
             if (entry == null || entry.Event.IsNull || !TryCreate(entry.Event, out EventInstance instance)) return;
             bool fade = entry.FadeInSeconds > 0f;
@@ -510,15 +523,39 @@ namespace EyeMaze
 
         /// <summary>
         /// 소리를 seconds 동안 음량 0까지 줄이도록 정한다. 0초면 다음 프레임에 바로 멈춘다. 이미 잦아드는 중이면 그대로 둔다.
-        /// v와 seconds를 사용하며, v의 잦아듦 표시, 목표 음량, 음량 변화 빠르기를 바꾼다.
+        /// elapsed(줄이기 시작한 뒤 이미 지난 초)가 있으면 그 시각의 음량에서 줄이기 시작한 것으로 센다.
+        /// v, seconds, elapsed를 사용하며, v의 잦아듦 표시, 목표 음량, 음량 변화 빠르기를 바꾼다.
         /// </summary>
-        private static void FadeOut(Voice v, float seconds)
+        private static void FadeOut(Voice v, float seconds, float elapsed = 0f)
         {
             if (v.Stopping) return;
+            CatchUpTo(v, elapsed);
             v.Stopping = true;
             v.Target = 0f;
             if (seconds > 0f) v.Speed = Mathf.Max(v.Volume, 0.001f) / seconds;
             else v.Volume = 0f;
+        }
+
+        /// <summary>
+        /// 소리의 음량과 가림을 각자의 목표 쪽으로 seconds만큼 옮긴다.
+        /// v와 seconds를 사용하며, 소리의 음량과 가림 배율을 바꾼다.
+        /// </summary>
+        private static void Advance(Voice v, float seconds)
+        {
+            if (seconds <= 0f) return;
+            if (v.Speed > 0f && v.Volume != v.Target) v.Volume = Mathf.MoveTowards(v.Volume, v.Target, v.Speed * seconds);
+            if (v.HideSpeed > 0f && v.Hide != v.HideTarget) v.Hide = Mathf.MoveTowards(v.Hide, v.HideTarget, v.HideSpeed * seconds);
+        }
+
+        /// <summary>
+        /// 상자 일 하나가 소리를 바꾸기 전에, 같은 틀에서 앞서 친 일이 남긴 변화를 이 일의 시각까지 진행시킨다. 이 일이 지난 초는 다음 프레임에 앞당긴다.
+        /// 한 틀에 몰아 친 일들이 각자 예정 시각의 상태에서 시작하게 한다. v와 elapsed(이 일이 예정 시각보다 늦은 초)를 사용하며, 소리의 음량·가림과 따라잡을 초를 바꾼다.
+        /// </summary>
+        private static void CatchUpTo(Voice v, float elapsed)
+        {
+            elapsed = Mathf.Max(elapsed, 0f);
+            if (v.CatchUp > elapsed) Advance(v, v.CatchUp - elapsed);
+            v.CatchUp = elapsed;
         }
 
         /// <summary>
@@ -536,8 +573,14 @@ namespace EyeMaze
                     continue;
                 }
                 float dt = v.Preview ? realDt : gameDt;
-                if (v.Speed > 0f && v.Volume != v.Target) v.Volume = Mathf.MoveTowards(v.Volume, v.Target, v.Speed * dt);
-                if (v.HideSpeed > 0f && v.Hide != v.HideTarget) v.Hide = Mathf.MoveTowards(v.Hide, v.HideTarget, v.HideSpeed * dt);
+                // 상자 일은 소리 진행 뒤에 치므로, 미리보기 시작 직후 한 번은 건너뛴 시간을 남겨 그 일이 따라잡게 둔다.
+                if (v.HoldCatchUp) v.HoldCatchUp = false;
+                else
+                {
+                    dt += v.CatchUp;
+                    v.CatchUp = 0f;
+                }
+                Advance(v, dt);
                 float gain = v.Volume * v.Base * GainFactor(v);
                 if (gain != v.Applied)
                 {
@@ -597,80 +640,105 @@ namespace EyeMaze
         /// <summary>
         /// 음악을 eventRef로 fadeSeconds에 걸쳐 바꾼다. 같은 음악이 이미 깔려 있으면 처음부터 다시 틀지 않고 음량만 맞춘다.
         /// 앞서 상자가 건 음악은 줄여 끄고, 코드가 깐 음악은 끄지 않고 가린다(나중에 건 쪽이 이김). 상자 음악이 꺼지면 코드 음악이 다시 들린다.
-        /// 미리보기 쪽이면 미리보기 소리만 바꾼다. eventRef, fadeSeconds, volume, preview를 사용하며, 상자 소리 목록과 소리의 음량 목표를 바꾼다.
+        /// 미리보기 쪽이면 미리보기 소리만 바꾼다. elapsedSeconds(바뀌기 시작한 뒤 이미 지난 초)만큼 바뀐 자리부터 잇는다.
+        /// 새 곡을 만들지 못하면(게임이 읽은 소리 묶음에 그 이벤트가 없을 때 등) 지금 음악을 줄이지 않고 그대로 둔다.
+        /// eventRef, fadeSeconds, volume, owner(건 상자), preview, elapsedSeconds를 사용하며, 상자 소리 목록과 소리의 음량 목표를 바꾼다.
         /// </summary>
-        public void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        public void SetBoxMusic(EventReference eventRef, float fadeSeconds, float volume, object owner, bool preview, float elapsedSeconds)
         {
             if (eventRef.IsNull) return;
-            bool kept = false;
             CollectSide(preview);
+            Voice kept = null;
+            foreach (Voice v in _side)
+            {
+                if (!v.Music || v.Stopping || !SameEvent(v.Event, eventRef.Guid)) continue;
+                kept = v;
+                break;
+            }
+            EventInstance instance = default;
+            // 지금 음악을 줄인 뒤에 새 곡을 만들지 못하면 무음이 되므로, 새 곡부터 만들어 본다.
+            if (kept == null && !TryCreate(eventRef, out instance)) return;
             foreach (Voice v in _side)
             {
                 if (!v.Music || v.Stopping) continue;
-                if (!kept && SameEvent(v.Event, eventRef.Guid))
+                if (v == kept)
                 {
-                    kept = true;
-                    KeepVoice(v, fadeSeconds, volume);
-                    SetHidden(v, false, fadeSeconds);
+                    KeepVoice(v, fadeSeconds, volume, owner, elapsedSeconds);
+                    // 상자가 끈 코드 음악도 같은 곡을 다시 걸면 다시 들린다.
+                    v.Silenced = false;
+                    SetHidden(v, false, fadeSeconds, elapsedSeconds);
                     continue;
                 }
-                if (v.Box) FadeOut(v, fadeSeconds);
-                else SetHidden(v, true, fadeSeconds);
+                if (v.Box) FadeOut(v, fadeSeconds, elapsedSeconds);
+                else SetHidden(v, true, fadeSeconds, elapsedSeconds);
             }
-            if (kept || !TryCreate(eventRef, out EventInstance instance)) return;
-            StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, volume, preview, true), 1f);
+            if (kept == null) StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, elapsedSeconds, volume, owner, preview, true), 1f);
         }
 
         /// <summary>
         /// 음악을 fadeSeconds 동안 줄여 끈다. boxOnly가 참이면 상자가 건 음악만 끄고, 가려 둔 코드 음악을 그 시간 동안 다시 키우며 상자가 바꾼 음량을 되돌린다.
-        /// fadeSeconds, preview, boxOnly를 사용하며, 음악 소리의 잦아듦과 가림을 바꾼다.
+        /// boxOnly가 거짓이면 코드 음악은 소리만 꺼 두어, 그 상자보다 앞 줄로 장면 가기를 하면 되살린다.
+        /// fadeSeconds, preview, boxOnly, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 음악 소리의 잦아듦과 가림을 바꾼다.
         /// </summary>
-        public void StopMusic(float fadeSeconds, bool preview, bool boxOnly)
+        public void StopMusic(float fadeSeconds, bool preview, bool boxOnly, float elapsedSeconds)
         {
             CollectSide(preview);
             foreach (Voice v in _side)
             {
                 if (!v.Music) continue;
-                if (v.Box || !boxOnly) FadeOut(v, fadeSeconds);
-                else ReleaseCodeVoice(v, fadeSeconds);
+                if (v.Box) FadeOut(v, fadeSeconds, elapsedSeconds);
+                else if (!boxOnly) Silence(v, fadeSeconds, elapsedSeconds);
+                else ReleaseCodeVoice(v, fadeSeconds, elapsedSeconds);
             }
         }
 
         /// <summary>
         /// 환경음을 fadeSeconds 동안 키우며 깐다. 같은 소리가 이미 깔려 있으면 음량만 맞춘다.
-        /// eventRef, fadeSeconds, volume, preview를 사용하며, 상자 소리 목록을 바꾼다.
+        /// eventRef, fadeSeconds, volume, owner(건 상자), preview, elapsedSeconds(키우기 시작한 뒤 이미 지난 초)를 사용하며, 상자 소리 목록을 바꾼다.
         /// </summary>
-        public void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, bool preview)
+        public void StartBoxAmbience(EventReference eventRef, float fadeSeconds, float volume, object owner, bool preview, float elapsedSeconds)
         {
             if (eventRef.IsNull) return;
             CollectSide(preview);
             foreach (Voice v in _side)
             {
                 if (!v.Looping || v.Music || v.Stopping || !SameEvent(v.Event, eventRef.Guid)) continue;
-                KeepVoice(v, fadeSeconds, volume);
+                KeepVoice(v, fadeSeconds, volume, owner, elapsedSeconds);
+                // 상자가 끈 코드 환경음을 다시 걸면 바뀌는 시간 동안 다시 들리게 한다.
+                if (v.Silenced)
+                {
+                    v.Silenced = false;
+                    SetHidden(v, false, fadeSeconds, elapsedSeconds);
+                }
                 return;
             }
             if (!TryCreate(eventRef, out EventInstance instance)) return;
-            StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, volume, preview, false), 1f);
+            StartVoice(NewLoopVoice(instance, eventRef, fadeSeconds, elapsedSeconds, volume, owner, preview, false), 1f);
         }
 
         /// <summary>
-        /// 환경음을 fadeSeconds 동안 줄여 끈다. eventRef가 비어 있으면 상자가 깐 환경음을 모두 끄고, 있으면 그 소리를 코드가 깐 것까지 끈다.
-        /// eventRef, fadeSeconds, preview를 사용하며, 환경음 소리의 잦아듦을 바꾼다.
+        /// 환경음을 fadeSeconds 동안 줄여 끈다. eventRef가 비어 있으면 상자가 깐 환경음을 모두 끄고 상자가 바꾼 코드 환경음 음량을 되돌리며, 있으면 그 소리를 코드가 깐 것까지 끈다.
+        /// 코드가 깐 환경음은 소리만 꺼 두어, 그 상자보다 앞 줄로 장면 가기를 하면 되살린다.
+        /// eventRef, fadeSeconds, preview, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 환경음 소리의 잦아듦과 음량 배율을 바꾼다.
         /// </summary>
-        public void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview)
+        public void StopAmbience(EventReference eventRef, float fadeSeconds, bool preview, float elapsedSeconds)
         {
             CollectSide(preview);
             foreach (Voice v in _side)
             {
                 if (!v.Looping || v.Music) continue;
-                if (eventRef.IsNull ? v.Box : SameEvent(v.Event, eventRef.Guid)) FadeOut(v, fadeSeconds);
+                if (eventRef.IsNull ? v.Box : SameEvent(v.Event, eventRef.Guid))
+                {
+                    if (v.Box) FadeOut(v, fadeSeconds, elapsedSeconds);
+                    else Silence(v, fadeSeconds, elapsedSeconds);
+                }
+                else if (eventRef.IsNull) ReleaseCodeVoice(v, fadeSeconds, elapsedSeconds);
             }
         }
 
         /// <summary>
-        /// 상자가 깐 게임 쪽 환경음 중 keep에 없는 소리를 바로 끈다. "그 장면으로"가 그 줄에 맞는 환경음만 남길 때 쓴다.
-        /// keep(남길 이벤트들)을 사용하며, 상자 환경음의 잦아듦을 바꾼다.
+        /// 상자가 깐 게임 쪽 환경음 중 keep에 없는 소리를 바로 끈다. 코드가 깐 환경음은 끄지 않고, keep에 없으면 상자가 바꾼 음량을 원래대로 돌린다.
+        /// "그 장면으로"가 그 줄에 맞는 환경음만 남길 때 쓴다. keep(남길 이벤트들)을 사용하며, 상자 환경음의 잦아듦과 코드 환경음의 음량 배율을 바꾼다.
         /// </summary>
         public void StopBoxAmbienceExcept(List<FMOD.GUID> keep)
         {
@@ -681,14 +749,21 @@ namespace EyeMaze
                 foreach (FMOD.GUID guid in keep) kept |= SameEvent(v.Event, guid);
                 if (!kept) FadeOut(v, 0f);
             }
+            foreach (Voice v in _loopVoices)
+            {
+                if (v.Music) continue;
+                bool kept = false;
+                foreach (FMOD.GUID guid in keep) kept |= SameEvent(v.Event, guid);
+                if (!kept) ReleaseCodeVoice(v, 0f);
+            }
         }
 
         /// <summary>
         /// 상자가 낸 소리(효과음, 음악, 환경음)를 끈다. Reset이 쓴다. fadeSeconds가 음수면 소리마다 정한 시간으로 줄인다.
         /// 상자 음악에 가려 있던 코드 음악은 상자 음악이 잦아드는 시간 동안 다시 키우고, 상자가 음량을 바꾼 코드 소리는 원래 음량으로 돌린다.
-        /// fadeSeconds와 preview를 사용하며, 상자 소리의 잦아듦과 코드 음악의 가림을 바꾼다.
+        /// fadeSeconds, preview, elapsedSeconds(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 상자 소리의 잦아듦과 코드 음악의 가림을 바꾼다.
         /// </summary>
-        public void StopBoxSounds(float fadeSeconds, bool preview)
+        public void StopBoxSounds(float fadeSeconds, bool preview, float elapsedSeconds)
         {
             float back = Mathf.Max(fadeSeconds, 0f);
             CollectSide(preview);
@@ -697,10 +772,22 @@ namespace EyeMaze
                 if (!v.Box) continue;
                 float seconds = fadeSeconds < 0f ? v.StopFade : fadeSeconds;
                 if (v.Music && !v.Stopping) back = Mathf.Max(back, seconds);
-                FadeOut(v, seconds);
+                FadeOut(v, seconds, elapsedSeconds);
             }
             foreach (Voice v in _side)
-                if (!v.Box && v.Looping) ReleaseCodeVoice(v, back);
+                if (!v.Box && v.Looping) ReleaseCodeVoice(v, back, elapsedSeconds);
+        }
+
+        /// <summary>
+        /// 깔린 음악·환경음 중 owner 상자가 지금 음량을 정한 소리의 음량을 바로 바꾼다. 편집기 미리보기 중 음량 칸을 움직일 때 처음부터 다시 틀지 않고 들리게 한다.
+        /// 같은 소리를 뒤 상자가 다시 걸었으면 그 소리는 뒤 상자 것이라 바꾸지 않는다. owner, volume, preview를 사용하며, 그 소리의 음량 배율을 바꾼다.
+        /// </summary>
+        public void SetBoxVolume(object owner, float volume, bool preview)
+        {
+            if (owner == null) return;
+            CollectSide(preview);
+            foreach (Voice v in _side)
+                if (v.Looping && !v.Stopping && v.Owner == owner) v.Base = volume;
         }
 
         /// <summary>
@@ -716,9 +803,10 @@ namespace EyeMaze
         /// <summary>
         /// 편집기 미리보기를 시작한다. 앞 미리보기 소리를 끄고, copyLoops가 참이면 지금 깔린 게임 쪽 음악과 환경음을 같은 자리부터 미리보기 소리로 이어 틀고
         /// 게임 쪽은 가린다. 미리보기 상자가 그 복사본을 바꾸므로 지금 음악에서 어떻게 바뀌는지 들린다.
-        /// copyLoops를 사용하며, 상자 소리 목록과 가림 목표를 바꾼다.
+        /// 복사본은 줄이 뜬 때의 상태로 보고, skipSeconds(뒤 시점부터 미리 볼 때 건너뛴 초)만큼 바뀌던 음량을 앞당겨 그 사이 상자 일이 각자 시각의 상태부터 시작하게 한다.
+        /// copyLoops와 skipSeconds를 사용하며, 상자 소리 목록과 가림 목표를 바꾼다.
         /// </summary>
-        public void BeginPreviewSounds(bool copyLoops)
+        public void BeginPreviewSounds(bool copyLoops, float skipSeconds)
         {
             EndPreviewSounds();
             if (!copyLoops) return;
@@ -734,9 +822,27 @@ namespace EyeMaze
                 {
                     Instance = copy, Box = v.Box, Preview = true, Looping = true, Music = v.Music, Event = v.Event,
                     Base = v.Base, Volume = v.Volume, Target = v.Target, Speed = v.Speed, StopFade = v.StopFade,
-                    Hide = v.Hide, HideTarget = v.HideTarget, HideSpeed = v.HideSpeed,
+                    Hide = v.Hide, HideTarget = v.HideTarget, HideSpeed = v.HideSpeed, Silenced = v.Silenced,
+                    CatchUp = Mathf.Max(skipSeconds, 0f) + v.CatchUp, HoldCatchUp = true,
                 };
                 StartVoice(voice, 1f);
+            }
+        }
+
+        /// <summary>미리보기가 깔리는 소리를 이어 틀어 게임 쪽 소리를 가리는 중인지. 소리 상자나 소리를 끄는 Reset이 있는 미리보기만 가린다</summary>
+        public bool GameSoundsHidden => _muteTarget < 1f;
+
+        /// <summary>
+        /// 상자의 끄기로 소리만 꺼 둔 게임 쪽 코드 소리를 바로 다시 들리게 한다. 장면 가기가 닿은 줄의 소리를 되살리기 전에 써서, 그 줄에서도 꺼져 있을 소리만 다시 꺼지게 한다.
+        /// 입력값은 없으며, 코드 소리의 꺼 둔 표시와 가림을 바꾼다.
+        /// </summary>
+        public void ReviveCodeLoops()
+        {
+            foreach (Voice v in _loopVoices)
+            {
+                if (!v.Silenced || v.Stopping) continue;
+                v.Silenced = false;
+                SetHidden(v, false, 0f);
             }
         }
 
@@ -754,20 +860,32 @@ namespace EyeMaze
 
         /// <summary>
         /// 상자가 차지했던 코드 소리를 놓아준다. 가려 둔 음악은 seconds 동안 다시 키우고, 상자가 바꾼 음량은 원래대로 돌린다.
-        /// v와 seconds를 사용하며, 소리의 가림과 음량 배율을 바꾼다.
+        /// 상자의 끄기로 소리만 꺼 둔 코드 소리는 가린 채로 둔다. v, seconds, elapsed(다시 키우기 시작한 뒤 이미 지난 초)를 사용하며, 소리의 가림과 음량 배율을 바꾼다.
         /// </summary>
-        private static void ReleaseCodeVoice(Voice v, float seconds)
+        private static void ReleaseCodeVoice(Voice v, float seconds, float elapsed = 0f)
         {
             v.Base = 1f;
-            if (v.Music) SetHidden(v, false, seconds);
+            v.Owner = null;
+            if (!v.Silenced) SetHidden(v, false, seconds, elapsed);
+        }
+
+        /// <summary>
+        /// 상자의 끄기로 코드가 깐 소리를 seconds 동안 줄여 소리만 꺼 둔다. 소리는 남겨 두어 앞 줄로 장면 가기를 하면 되살릴 수 있다.
+        /// v, seconds, elapsed(줄이기 시작한 뒤 이미 지난 초)를 사용하며, 소리의 가림과 꺼 둔 표시를 바꾼다.
+        /// </summary>
+        private static void Silence(Voice v, float seconds, float elapsed)
+        {
+            v.Silenced = true;
+            SetHidden(v, true, seconds, elapsed);
         }
 
         /// <summary>
         /// 코드가 깐 음악을 seconds 동안 가리거나 다시 들리게 한다. seconds가 0이면 바로 바꾼다.
-        /// v, hidden, seconds를 사용하며, 소리의 가림 배율과 목표를 바꾼다.
+        /// v, hidden, seconds, elapsed(바꾸기 시작한 뒤 이미 지난 초)를 사용하며, 소리의 가림 배율과 목표를 바꾼다.
         /// </summary>
-        private static void SetHidden(Voice v, bool hidden, float seconds)
+        private static void SetHidden(Voice v, bool hidden, float seconds, float elapsed = 0f)
         {
+            CatchUpTo(v, elapsed);
             v.HideTarget = hidden ? 0f : 1f;
             if (seconds > 0f)
             {
@@ -780,11 +898,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 이미 깔린 같은 소리를 다시 걸 때 처음부터 틀지 않고 음량과 잦아드는 시간만 맞춘다. 코드가 깐 소리도 상자 음량을 따르고, 상자 소리가 꺼지면 원래 음량으로 돌아간다.
-        /// fadeSeconds가 0이면 키우던 중이어도 바로 다 키운다. v, fadeSeconds, volume을 사용하며, 소리의 음량 값을 바꾼다.
+        /// fadeSeconds가 0이면 키우던 중이어도 바로 다 키운다. elapsed(바뀌기 시작한 뒤 이미 지난 초)는 다음 프레임에 앞당긴다.
+        /// v, fadeSeconds, volume, owner(음량을 정한 상자), elapsed를 사용하며, 소리의 음량 값과 그 상자를 바꾼다.
         /// </summary>
-        private static void KeepVoice(Voice v, float fadeSeconds, float volume)
+        private static void KeepVoice(Voice v, float fadeSeconds, float volume, object owner, float elapsed)
         {
+            CatchUpTo(v, elapsed);
             v.Base = volume;
+            v.Owner = owner;
             if (v.Box) v.StopFade = fadeSeconds;
             if (fadeSeconds > 0f) return;
             v.Volume = 1f;
@@ -793,16 +914,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 상자가 거는 깔리는 소리를 만든다. fadeSeconds가 있으면 음량 0에서 올라온다.
-        /// instance, eventRef, fadeSeconds, volume, preview, music을 사용하며, 만든 소리를 반환한다.
+        /// 상자가 거는 깔리는 소리를 만든다. fadeSeconds가 있으면 음량 0에서 올라오고, elapsed(키우기 시작한 뒤 이미 지난 초)는 다음 프레임에 앞당긴다.
+        /// 끌 때 쓰는 잦아드는 시간은 원래 fadeSeconds로 둔다. instance, eventRef, fadeSeconds, elapsed, volume, owner(건 상자), preview, music을 사용하며, 만든 소리를 반환한다.
         /// </summary>
-        private static Voice NewLoopVoice(EventInstance instance, EventReference eventRef, float fadeSeconds, float volume, bool preview, bool music)
+        private static Voice NewLoopVoice(EventInstance instance, EventReference eventRef, float fadeSeconds, float elapsed, float volume, object owner, bool preview, bool music)
         {
             bool fade = fadeSeconds > 0f;
             return new Voice
             {
-                Instance = instance, Box = true, Preview = preview, Looping = true, Music = music, Event = eventRef.Guid, Base = volume,
-                Volume = fade ? 0f : 1f, Target = 1f, Speed = fade ? 1f / fadeSeconds : 0f, StopFade = fadeSeconds,
+                Instance = instance, Box = true, Preview = preview, Looping = true, Music = music, Event = eventRef.Guid, Base = volume, Owner = owner,
+                Volume = fade ? 0f : 1f, Target = 1f, Speed = fade ? 1f / fadeSeconds : 0f, StopFade = fadeSeconds, CatchUp = Mathf.Max(elapsed, 0f),
             };
         }
 

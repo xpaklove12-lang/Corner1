@@ -46,7 +46,7 @@ namespace EyeMaze
             FxCueTable table = Resources.Load<FxCueTable>(FxCueTable.RESOURCE_PATH);
             if (table == null) return;
             string key = line.Trim();
-            List<string> before = LinesBefore(FxLineSource.Load(), fileName, nodeId, key);
+            List<string> before = FxLineSource.LinesBefore(FxLineSource.Load(), fileName, nodeId, key);
             if (before == null) return;
             // 빨리 넘긴 앞 줄의 상자는 아래에서 한 번에 깔므로, 연출 재생기가 도착 뒤에 다시 치지 않게 한다.
             if (FxPlayer.HasInstance) FxPlayer.Instance.FinishPendingSounds(key);
@@ -84,28 +84,42 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 파일에서 line보다 위에 적힌 줄들을 적힌 순서대로 모은다. 대화가 알려 준 장면(nodeId)에서 line을 먼저 찾고,
-        /// 그 장면에 없으면(선택지가 바로 여는 엔딩처럼 장면 id가 앞 장면에 머무는 때) 파일에서 처음 나오는 line을 쓴다.
-        /// files, fileName, nodeId, line을 사용하며, 위 줄 목록을, 그 파일이나 줄을 찾지 못하면 null을 반환한다.
+        /// 고른 줄보다 위에 적힌 줄들의 상자로 정해진, 그 줄이 뜰 때 깔려 있을 음악과 환경음을 한 줄 글로 만든다. 장면 가기가 되살리는 것과 같다.
+        /// files, table, fileName, nodeId, line을 사용하며, 안내 글을, 그 파일이나 줄을 찾지 못하면 null을 반환한다.
         /// </summary>
-        private static List<string> LinesBefore(List<FxLineSource.LineFile> files, string fileName, string nodeId, string line)
+        public static string BeforeLineNote(List<FxLineSource.LineFile> files, FxCueTable table, string fileName, string nodeId, string line)
         {
-            FxLineSource.LineFile file = files.FirstOrDefault(f => f.Name == fileName);
-            if (file == null) return null;
-            FxLineSource.LineGroup home = file.Groups.FirstOrDefault(g => g.Id == nodeId && g.Lines.Contains(line))
-                ?? file.Groups.FirstOrDefault(g => g.Lines.Contains(line));
-            if (home == null) return null;
-            List<string> before = new List<string>();
-            foreach (FxLineSource.LineGroup group in file.Groups)
+            if (files == null || table == null || string.IsNullOrWhiteSpace(line)) return null;
+            List<string> before = FxLineSource.LinesBefore(files, fileName, nodeId, line.Trim());
+            if (before == null) return null;
+            State state = new State();
+            foreach (string earlier in before) Fold(state, table.Find(earlier)?.Effects, false);
+
+            string music;
+            switch (state.Music)
             {
-                if (group == home)
-                {
-                    before.AddRange(group.Lines.Take(group.Lines.IndexOf(line)));
-                    return before;
-                }
-                before.AddRange(group.Lines);
+                case MusicState.Playing:
+                    music = "음악 " + ShortName(state.MusicEvent) + (state.MusicVolume < 1f ? $"(음량 {state.MusicVolume:0.##})" : "");
+                    break;
+                case MusicState.StoppedAll: music = "음악 꺼짐"; break;
+                default: music = "음악은 씬 기본"; break;
             }
-            return null;
+            string ambience = state.Ambience.Count > 0
+                ? "환경음 " + string.Join(", ", state.Ambience.Select(a => ShortName(a.Event)))
+                : "상자 환경음 없음";
+            if (state.Stopped.Count > 0) ambience += " · 끈 환경음 " + string.Join(", ", state.Stopped.Select(ShortName));
+            return "이 줄 앞까지: " + music + " · " + ambience;
+        }
+
+        /// <summary>
+        /// FMOD 이벤트 경로의 마지막 이름을 구한다. 이벤트 목록에 없으면 상자에 저장된 경로를 쓴다.
+        /// eventRef를 사용하며, 짧은 이름을 반환한다.
+        /// </summary>
+        private static string ShortName(EventReference eventRef)
+        {
+            string path = EventManager.EventFromGUID(eventRef.Guid)?.Path ?? eventRef.Path;
+            if (string.IsNullOrEmpty(path)) return "(이름 모름)";
+            return path.Substring(path.LastIndexOf('/') + 1);
         }
 
         /// <summary>
@@ -158,17 +172,19 @@ namespace EyeMaze
 
         /// <summary>
         /// 모은 상태대로 게임 쪽 음악과 환경음을 바로(잦아드는 시간 없이) 맞춘다. 편집기 멈춤 중이면 새로 깐 소리는 멈춘 채로 있다가 풀면 난다.
+        /// 상자의 끄기로 소리만 꺼 둔 코드 소리는 먼저 되살린 뒤, 그 줄에서도 꺼져 있을 것만 다시 끈다.
         /// state를 사용하며, 소리 재생기의 음악과 환경음을 바꾼다.
         /// </summary>
         private static void Apply(State state)
         {
-            if (state.Music == MusicState.Playing) GameSound.SetBoxMusic(state.MusicEvent, 0f, state.MusicVolume, false);
-            else GameSound.StopMusic(0f, false, state.Music != MusicState.StoppedAll);
-            foreach (EventReference stopped in state.Stopped) GameSound.StopAmbience(stopped, 0f, false);
+            GameSound.ReviveCodeLoops();
+            if (state.Music == MusicState.Playing) GameSound.SetBoxMusic(state.MusicEvent, 0f, state.MusicVolume, null, false, 0f);
+            else GameSound.StopMusic(0f, false, state.Music != MusicState.StoppedAll, 0f);
+            foreach (EventReference stopped in state.Stopped) GameSound.StopAmbience(stopped, 0f, false, 0f);
             List<FMOD.GUID> keep = new List<FMOD.GUID>();
             foreach (FxAmbience ambience in state.Ambience)
             {
-                GameSound.StartBoxAmbience(ambience.Event, 0f, ambience.Volume, false);
+                GameSound.StartBoxAmbience(ambience.Event, 0f, ambience.Volume, ambience, false, 0f);
                 keep.Add(ambience.Event.Guid);
             }
             GameSound.StopBoxAmbienceExcept(keep);
