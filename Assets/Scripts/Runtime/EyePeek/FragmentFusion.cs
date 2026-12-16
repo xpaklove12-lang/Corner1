@@ -193,6 +193,9 @@ namespace EyeMaze
         public bool IsPlaying => _phase != Phase.Idle && _phase != Phase.Done && _phase != Phase.Releasing;
         /// <summary>지금 조합 차례 번호</summary>
         public int Step => _step;
+        // 연출 편집기의 장면 바로 가기가 대화가 있는 차례를 찾도록 차례 수 프로퍼티 추가
+        /// <summary>조합 차례 수</summary>
+        public int StepCount => _steps.Length;
 
         /// <summary>결론 문장을 넘겨 얻은 결론 구슬 플래그들 (얻은 순서)</summary>
         public IReadOnlyList<string> Made => _made;
