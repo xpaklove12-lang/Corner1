@@ -7,7 +7,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 미로를 그 눈의 것으로 바꾼다.
+    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 퍼즐을 그 눈의 것으로 바꾼다. 그 눈에 한붓그리기가 정해져 있으면 링 미로 대신 한붓그리기를 켠다.
     /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
     /// 연습에서는 오른쪽 창과 진행도를 보이지 않고, 빛 가루는 그 자리에서 흩어져 사라진다.
     /// </summary>
@@ -16,6 +16,8 @@ namespace EyeMaze
         [Header("연결")]
         [SerializeField] private RingMaze _maze;
         [SerializeField] private RingMazePlayer _player;
+        [Tooltip("링 미로 대신 푸는 한붓그리기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
+        [SerializeField] private EyeReaderStroke _stroke;
         [Tooltip("동공에서 나오는 목소리와 조각")]
         [SerializeField] private PupilVoice _pupilVoice;
         [Tooltip("조각 조사 글이 적히는 칸")]
@@ -24,6 +26,10 @@ namespace EyeMaze
         [SerializeField] private SideWindow _noteWindow;
         [Tooltip("빛 가루가 막대로 모이고 단서를 얻을 때만 나오는 오른쪽 창")]
         [SerializeField] private SideWindow _window;
+
+        [Header("연습")]
+        [Tooltip("연습에서 차례로 푸는 한붓그리기들. 비우면 링 미로에 정해 둔 스테이지로 연습한다")]
+        [SerializeField] private IrisStrokeStage[] _practiceStrokes = new IrisStrokeStage[0];
 
         [Header("진행도")]
         [Tooltip("진행도만큼 차는 막대. 부모의 너비 안에서 늘어난다")]
@@ -43,6 +49,8 @@ namespace EyeMaze
         [Tooltip("단서가 다 나온 뒤 다음 미로로 넘어가기까지 읽을 시간(초)")]
         [SerializeField, Min(0f)] private float _clueReadSeconds = 1.5f;
 
+        // 이 눈에서 푸는 퍼즐. 링 미로이거나 한붓그리기다.
+        private IPeekPuzzle _puzzle;
         private float _amount;
         // 푼 판을 다시 시작해도 줄지 않는, 가장 많이 푼 판 수
         private int _solved;
@@ -61,6 +69,16 @@ namespace EyeMaze
 
         void Awake()
         {
+            _puzzle = _player;
+            IrisStrokeStage[] strokes = FromReader ? EyeReaderProgress.CarriedStrokes : _practiceStrokes;
+            if (strokes.Length > 0)
+            {
+                // 링 미로가 Start에서 첫 장면을 시작하기 전에 끈다.
+                _maze.gameObject.SetActive(false);
+                _stroke.Open(strokes);
+                _puzzle = _stroke;
+                return;
+            }
             // 플레이어가 Start에서 첫 미로에 자리를 잡으므로 그 전에 그 눈의 미로로 바꾼다. 연습이면 씬에 정해 둔 미로를 그대로 쓴다.
             if (FromReader) _maze.UseStages(EyeReaderProgress.CarriedMazes);
         }
@@ -79,7 +97,7 @@ namespace EyeMaze
 
         void Update()
         {
-            _solved = Mathf.Max(_solved, _player.SolvedStages);
+            _solved = Mathf.Max(_solved, _puzzle.SolvedStages);
             TickClues(Time.deltaTime);
             if (FromReader)
             {
@@ -96,14 +114,14 @@ namespace EyeMaze
         private float Goal()
         {
             int fragments = EyeReaderProgress.CarriedFragments.Length;
-            if (fragments == 0) return (float)_counted / _maze.StageCount;
+            if (fragments == 0) return (float)_counted / _puzzle.StageCount;
             return (_pupilVoice.Collected.Count + _pupilVoice.Delivering) / fragments;
         }
 
         /// <summary>
         /// 새로 얻은 단서가 있으면 한 글자씩 쓰고, 다 쓰고 읽을 시간이 지날 때까지 다음 미로를 멈춰 둔다.
         /// 단서를 다 쓰면 그 판을 진행도에 넣는다.
-        /// dt, 얻은 단서 수, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, _counted, 플레이어의 멈춤을 바꾼다.
+        /// dt, 얻은 단서 수, 넘겨받은 단서를 사용하며, 단서 글과 _clueCount, _clueLetters, _clueTimer, _counted, 퍼즐의 멈춤을 바꾼다.
         /// </summary>
         private void TickClues(float dt)
         {
@@ -114,11 +132,11 @@ namespace EyeMaze
                 _clueLetters = _clues.text.Length;
                 _clueCount = count;
                 _clueTimer = 0f;
-                _player.HoldAfterClear = true;
+                _puzzle.HoldAfterClear = true;
                 WriteClues();
             }
 
-            if (_player.HoldAfterClear)
+            if (_puzzle.HoldAfterClear)
             {
                 _clueTimer += dt;
                 if (_clueTimer >= _clueDelay && _clueLetters < _clues.text.Length)
@@ -127,7 +145,7 @@ namespace EyeMaze
                     _clueTimer = _clueDelay;
                 }
                 if (_clueLetters >= _clues.text.Length) _counted = _solved;
-                if (_clueTimer >= _clueDelay + _clueReadSeconds) _player.HoldAfterClear = false;
+                if (_clueTimer >= _clueDelay + _clueReadSeconds) _puzzle.HoldAfterClear = false;
                 _clues.maxVisibleCharacters = Mathf.FloorToInt(_clueLetters);
             }
         }
@@ -141,7 +159,7 @@ namespace EyeMaze
             if (_note.IsOpen) _inspecting = true;
             else if (!_pupilVoice.IsPlaying) _inspecting = false;
             _noteWindow.SetShown(_note.IsOpen);
-            _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _player.HoldAfterClear));
+            _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _puzzle.HoldAfterClear));
         }
 
         /// <summary>
@@ -150,7 +168,7 @@ namespace EyeMaze
         /// </summary>
         private int EarnedClues() => EyeReaderProgress.CarriedFragments.Length > 0
             ? CluesFor(_pupilVoice.Collected.Count, EyeReaderProgress.CarriedFragments.Length)
-            : CluesFor(_solved, _maze.StageCount);
+            : CluesFor(_solved, _puzzle.StageCount);
 
         /// <summary>
         /// 전체 가운데 그만큼 했을 때 얻은 단서 수를 구한다. 단서를 고르게 나누되 처음에 첫 단서를 준다.

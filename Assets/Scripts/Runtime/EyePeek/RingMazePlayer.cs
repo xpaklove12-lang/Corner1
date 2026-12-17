@@ -11,7 +11,7 @@ namespace EyeMaze
     /// 날아가다 노드에 닿으면 붙고, 벽에 막히면 원래 노드로 돌아오며, 동공에 닿으면 스테이지가 끝난다.
     /// 끝나면 영혼이 동공으로 빨려 들며 봉인된 동공에 금이 가고, 동공이 깨지는 순간 옛 미로도 함께 먼지로 흩어지고, 빈 눈에서 마음의 목소리와 파편이 나온 뒤 다음 스테이지가 나타난다. 마지막 스테이지 뒤에는 미로가 흩어진 채 모은 조각을 합치는 장면으로 넘어간다. R로 지금 스테이지를 처음부터 다시 한다. 워프홀을 지날 때는 짝 구멍으로 건너뛴다.
     /// </summary>
-    public class RingMazePlayer : MonoBehaviour
+    public class RingMazePlayer : MonoBehaviour, IPeekPuzzle
     {
         private enum State { OnNode, Flying, Returning, Arrived, Pulling, Changing, Cleared }
 
@@ -219,6 +219,8 @@ namespace EyeMaze
         /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
         public bool IsFlying => _state == State.Flying || _state == State.Returning;
 
+        /// <summary>차례로 푸는 스테이지 수</summary>
+        public int StageCount => _maze.StageCount;
         /// <summary>지금까지 동공에 닿아 푼 스테이지 수</summary>
         public int SolvedStages => _maze.Stage + (_state == State.Arrived || _state == State.Pulling || _state == State.Cleared ? 1 : 0);
         /// <summary>판을 푼 뒤 목소리와 다음 미로를 멈춰 둘지. 푼 판의 단서를 보이는 쪽이 켜고 끈다</summary>

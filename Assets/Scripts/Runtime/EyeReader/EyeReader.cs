@@ -194,6 +194,8 @@ namespace EyeMaze
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈에서 차례로 푸는 미로들</summary>
         public RingMazeStage[] SelectedMazes => _sockets[_selected].Mazes;
+        /// <summary>지금 보이는 눈에서 미로 대신 차례로 푸는 한붓그리기들. 미로를 푸는 눈은 비어 있다</summary>
+        public IrisStrokeStage[] SelectedStrokes => _sockets[_selected].Strokes;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => _sockets[_selected].Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
