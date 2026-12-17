@@ -12,7 +12,7 @@ namespace EyeMaze
     /// <summary>
     /// 판독기의 눈 아래에 늘 보이는 단서 화면과, 손잡이를 누르면 기계 뒤에서 미끄러져 나오는 명단 창.
     /// 명단을 꺼내면 시선이 그쪽으로 옮겨 간다. 맨 위의 카테고리 칸에서 알아낸 값을 골라 검색 버튼을 누르면 고른 값이 하나씩 빛 가루가 되어 명단으로 날아가고, 닿을 때마다 명단이 빠르게 바뀌며 줄다가 맞는 사람만 남는다. 고른 값이 적으면 사람이 너무 많아 명단이 나오지 않는다.
-    /// 보고 온 눈은 오른쪽 창에 얻은 조각의 이름이 나오고, 누르면 단서 화면이 그 조각의 조사 글로 바뀐다. 다시 누르면 단서 목록으로 돌아온다.
+    /// 보고 온 눈은 오른쪽 창에 얻은 조각의 이름이 나오고, 누르면 단서 화면이 그 조각의 조사 글로 바뀌고 눈 안에 그 조각의 목소리가 떠오른다. 다시 누르면 단서 목록으로 돌아온다.
     /// 추려진 사람을 고르면 주인 칸에 그 이름이 옅게 보이고, 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
     /// 주인이 명단에 없는 눈은 알아낼 값을 모두 맞게 골라 처음 검색하면 해당하는 사람이 없다는 글이 잠시 깜빡이고, 그 뒤 동료가 찾아온다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
@@ -41,6 +41,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _clues;
         [Tooltip("눈 오른쪽 창에 얻은 조각의 이름을 보이는 글")]
         [SerializeField] private TMP_Text _fragmentList;
+        [Tooltip("펼친 조각의 마음의 목소리를 눈 안에 띄우는 것")]
+        [SerializeField] private EyeReaderVoice _voice;
         [Tooltip("가리킨 조각 뒤에 까는 밝은 바탕. 글보다 뒤에 그려야 한다")]
         [SerializeField] private Image _hoverMark;
         [Tooltip("조사 글을 펼친 조각 뒤에 까는 바탕")]
@@ -299,6 +301,7 @@ namespace EyeMaze
             else _noResult.enabled = !_picker.IsOpen;
             _picker.Paint(_picks, _pickRay, _step != NONE && !_burst ? _used[_step] : NONE);
             if (_verdictShown != _reader.ShowsVerdict) WriteNameLine();
+            _voice.Show(_openFragment != NONE ? _reader.SelectedFragments[_openFragment] : "");
             PaintOwner();
             Color searchBack = !CanSearch ? _enterIdleBack : _searchHovered ? _enterHoverBack : _enterReadyBack;
             if (_searchBack.color != searchBack) _searchBack.color = searchBack;

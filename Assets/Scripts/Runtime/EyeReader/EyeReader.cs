@@ -66,6 +66,8 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _selectedLight = 0.8f;
         [Tooltip("보이는 눈을 가리켰을 때 불빛이 더 밝아지는 정도")]
         [SerializeField, Range(0f, 1f)] private float _hoverLight = 0.15f;
+        [Tooltip("눈 안에 마음의 목소리가 떠 있는 동안의 불빛 세기 (원래 세기에 대한 비율)")]
+        [SerializeField, Range(0f, 1f)] private float _speakingLight = 0.3f;
 
         [Header("이름 판정")]
         [Tooltip("명단에서 고른 이름이 입력을 기다리는 동안 깜빡이고, 승인되면 계속 켜져 있는 렌즈 불빛 색")]
@@ -84,9 +86,9 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _verdictSeconds = 1.6f;
 
         [Header("시선")]
-        [Tooltip("판독기로 다가갔을 때 카메라가 옮겨 갈 자리")]
+        [Tooltip("판독기로 다가갔을 때 카메라가 옮겨 갈 자리. 책상보다 위에 둔다. 높이가 달라도 기계는 정면으로 보인다")]
         [SerializeField] private Transform _viewPoint;
-        [Tooltip("판독기로 다가갔을 때 바라볼 자리")]
+        [Tooltip("판독기로 다가갔을 때 화면 가운데에 올 자리")]
         [SerializeField] private Transform _focusPoint;
         [Tooltip("판독기로 다가갔을 때의 시야각")]
         [SerializeField, Range(1f, 90f)] private float _focusFov = 33f;
@@ -153,11 +155,15 @@ namespace EyeMaze
         private float _turnVelocity;
         // 이름을 맞히기 전 작은 등의 색. 씬에 저장된 색이다
         private Color[] _lampColors;
+        // 카메라가 담는 범위를 위아래로 옮겨 두었는지
+        private bool _viewShifted;
         // 물러나기 입력을 다른 곳에서 이미 쓴 프레임
         private int _skipBackFrame = -1;
         // 명단에서 고른 이름이 입력을 기다리는지와, 그때부터 흐른 시간
         private bool _choosing;
         private float _choosingTime;
+        // 보이는 눈 안에 마음의 목소리가 떠 있는지
+        private bool _speaking;
         // 승인이나 거부를 알리는 남은 시간
         private float _verdictLeft;
 
@@ -279,6 +285,11 @@ namespace EyeMaze
         {
             Camera cam = _flow.Cam;
             if (_focus > 0f) AimCamera(cam);
+            else if (_viewShifted)
+            {
+                cam.ResetProjectionMatrix();
+                _viewShifted = false;
+            }
             float enter = Mathf.SmoothStep(0f, 1f, _enter);
             for (int i = 0; i < _sockets.Length; i++) _sockets[i].Place(i == _selected && !_atSample ? enter : 0f, _enterScale);
             if (_sample != null) _sample.Place(_atSample ? enter : 0f, _enterScale);
@@ -338,6 +349,12 @@ namespace EyeMaze
         /// on을 사용하며, _choosing을 바꾼다.
         /// </summary>
         public void SetChoosing(bool on) => _choosing = on;
+
+        /// <summary>
+        /// 보이는 눈 안에 마음의 목소리가 떠 있는지 정한다. 떠 있는 동안 글이 보이도록 불빛을 낮춘다.
+        /// on을 사용하며, _speaking을 바꾼다.
+        /// </summary>
+        public void SetSpeaking(bool on) => _speaking = on;
 
         /// <summary>
         /// 시선을 명단 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
@@ -591,14 +608,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더 밝게 한다. 주인을 맞힌 눈은 승인된 세기로 켠다. 눈 속으로 들어가는 중에는 끈다.
-        /// index와 _phase, 보이는 눈, _enter를 사용하며, 세기(0~1)를 반환한다.
+        /// 그 눈의 렌즈 불빛이 향할 세기를 정한다. 다가가서 보는 눈만 켜고, 가리키면 조금 더 밝게 한다. 주인을 맞힌 눈은 승인된 세기로 켠다. 목소리가 떠 있는 동안에는 낮춘다. 눈 속으로 들어가는 중에는 끈다.
+        /// index와 _phase, 보이는 눈, _enter, _speaking을 사용하며, 세기(0~1)를 반환한다.
         /// </summary>
         private float LightOf(int index)
         {
             if (_phase == Phase.Entering && _enter > _enterLightOff) return 0f;
             if (!IsShown(index)) return 0f;
-            return IsApproved(index) ? _approvedLight : _selectedLight + (IsPointed(_sockets[index]) ? _hoverLight : 0f);
+            float light = IsApproved(index) ? _approvedLight : _selectedLight + (IsPointed(_sockets[index]) ? _hoverLight : 0f);
+            return _speaking ? light * _speakingLight : light;
         }
 
         /// <summary>
@@ -682,8 +700,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 책상 카메라를 판독기 앞으로 옮기며 시야를 좁힌다. 명단을 보는 동안에는 옆으로 더 옮기고, 눈 속으로 들어갈 때는 눈의 창 바로 앞까지 간다.
-        /// cam, _viewPoint, _focusPoint, _enterPoint, _focus, _roster, _enter를 사용하며, 카메라의 자리와 회전, 시야각을 바꾼다.
+        /// 책상 카메라를 판독기 앞으로 옮기며 시야를 좁힌다. 카메라가 책상을 지나지 않게 위에 둔 채, 고개를 숙이지 않고 담는 범위만 아래로 옮겨 기계를 정면으로 보인다. 명단을 보는 동안에는 옆으로 더 옮기고, 눈 속으로 들어갈 때는 눈의 창 바로 앞까지 간다.
+        /// cam, _viewPoint, _focusPoint, _enterPoint, _focus, _roster, _enter를 사용하며, 카메라의 자리와 회전, 시야각, 담는 범위와 _viewShifted를 바꾼다.
         /// </summary>
         private void AimCamera(Camera cam)
         {
@@ -691,13 +709,20 @@ namespace EyeMaze
             Transform t = cam.transform;
             // 둘러보느라 옮겨 간 거리는 다가간 뒤에도 그대로 남긴다.
             t.position += (_viewPoint.position - _flow.DeskCameraPosition) * focus;
-            t.rotation = Quaternion.Slerp(t.rotation, Quaternion.LookRotation(_focusPoint.position - _viewPoint.position, Vector3.up), focus);
+            t.rotation = Quaternion.Slerp(t.rotation, transform.rotation, focus);
             t.position += t.right * (_rosterShift * Mathf.SmoothStep(0f, 1f, _roster) * focus);
             float size = Mathf.Lerp(HalfTan(cam.fieldOfView), HalfTan(_focusFov), focus);
             float enter = Mathf.SmoothStep(0f, 1f, _enter);
             t.SetPositionAndRotation(Vector3.Lerp(t.position, _enterPoint.position, enter), Quaternion.Slerp(t.rotation, _enterPoint.rotation, enter));
             size = Mathf.Lerp(size, HalfTan(_enterFov), enter);
             cam.fieldOfView = 2f * Mathf.Atan(size) * Mathf.Rad2Deg;
+
+            Vector3 aim = Quaternion.Inverse(transform.rotation) * (_focusPoint.position - _viewPoint.position);
+            cam.ResetProjectionMatrix();
+            Matrix4x4 projection = cam.projectionMatrix;
+            projection.m12 = aim.y / (aim.z * size) * focus * (1f - enter);
+            cam.projectionMatrix = projection;
+            _viewShifted = true;
         }
 
         /// <summary>
