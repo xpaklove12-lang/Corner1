@@ -26,6 +26,8 @@ namespace EyeMaze
         public static bool ReceivedNewEye { get; set; }
         /// <summary>주인이 명단에 없는 눈을 검색해 해당 없음을 끝까지 봤는지</summary>
         public static bool FoundUnlisted { get; set; }
+        /// <summary>판독기에 음성추출 모듈이 끼워져 있는지</summary>
+        public static bool HasVoiceModule { get; set; }
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
@@ -41,7 +43,7 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 새 눈을 받았는지, 들어간 눈과 미로에 넘긴 내용을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 새 눈과 음성추출 모듈을 받았는지, 들어간 눈과 미로에 넘긴 내용을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -53,13 +55,14 @@ namespace EyeMaze
             Briefing = BriefingStage.NotStarted;
             ReceivedNewEye = false;
             FoundUnlisted = false;
+            HasVoiceModule = false;
             _entered = NONE;
             CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0]);
         }
 
         /// <summary>
         /// 새 게임을 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 검색한 눈, 동료와의 장면, 새 눈을 받았는지, 들어간 눈을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 새 눈과 음성추출 모듈을 받았는지, 들어간 눈을 비운다.
         /// </summary>
         public static void ResetForNewGame() => ResetStatics();
 

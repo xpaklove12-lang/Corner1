@@ -196,6 +196,8 @@ namespace EyeMaze
         public bool NeedsNewEye => _laterEyes > 0 && !EyeReaderProgress.ReceivedNewEye && !ShowsVerdict && AllApproved();
         /// <summary>눈들을 내보내거나 새 눈이 들어오는 움직임이 끝났는지</summary>
         public bool IsSwapDone => EyeReaderProgress.ReceivedNewEye && _phase != Phase.Unloading && _phase != Phase.Loading;
+        /// <summary>동료가 음성추출 모듈을 가져올 때가 됐는지. 명단에 없는 눈의 해당 없음을 봤고 모듈이 아직 없을 때다</summary>
+        public bool NeedsVoiceModule => EyeReaderProgress.FoundUnlisted && !EyeReaderProgress.HasVoiceModule;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
         public bool IsBackUsed => _skipBackFrame == Time.frameCount;
         /// <summary>판독기의 눈 자리 수</summary>
@@ -390,17 +392,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 동료가 와 있는 동안 판독기를 쓰지 못하게 하거나 다시 쓰게 한다. 다가가 있었으면 책상으로 물러난다.
+        /// 동료가 와 있는 동안 판독기를 쓰지 못하게 하거나 다시 쓰게 한다. 다가가 있었으면 멈춰 둔 것까지 풀고 책상으로 물러난다.
         /// held를 사용하며, _held와 _phase를 바꾼다.
         /// </summary>
         public void SetHeld(bool held)
         {
             _held = held;
-            if (held && _phase == Phase.Open) _phase = Phase.Idle;
+            if (held && (_phase == Phase.Open || _phase == Phase.Locked)) _phase = Phase.Idle;
         }
 
         /// <summary>
-        /// 판독기를 들여다보는 모습 그대로 멈추고 더는 입력을 받지 않는다. 풀리지 않는다.
+        /// 판독기를 들여다보는 모습 그대로 멈추고 입력을 받지 않는다. 동료가 찾아와 SetHeld를 부를 때까지 풀리지 않는다.
         /// 입력값은 없으며, _phase를 바꾼다.
         /// </summary>
         public void Lock() => _phase = Phase.Locked;
