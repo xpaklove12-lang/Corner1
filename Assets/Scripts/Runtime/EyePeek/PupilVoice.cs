@@ -21,6 +21,10 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
+        [Tooltip("링 미로가 없는 씬에서 동공 자리로 쓰는 눈의 가운데. 비워 두면 링 미로를 쓴다")]
+        [SerializeField] private Transform _eyeCenter;
+        [Tooltip("링 미로가 없는 씬에서 미로 바깥 반지름 대신 쓰는 값. 눈의 가운데를 정했을 때만 쓴다")]
+        [SerializeField, Min(0.1f)] private float _eyeRadius = 3.25f;
         [Tooltip("눈을 비추는 카메라")]
         [SerializeField] private Camera _worldCamera;
         [Tooltip("눈을 떠다니는 글 칸들. 조합 화면에서는 합칠 조각들의 목소리 줄을 모두 보이므로 그 합보다 많아야 한다")]
@@ -211,6 +215,9 @@ namespace EyeMaze
         /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
         public float ChorusPull { get; set; }
 
+        // 동공 자리와 크기의 기준. 눈의 가운데를 정하지 않았으면 링 미로다.
+        private Transform EyeCenter => _eyeCenter != null ? _eyeCenter : _maze.transform;
+        private float EyeRadius => _eyeCenter != null ? _eyeRadius : _maze.MazeOuterRadius;
         // 목소리 줄 수와 대화창이 올라오는 시각
         private int LineCount => _stages[_stage].Lines.Count;
         private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
@@ -422,9 +429,9 @@ namespace EyeMaze
                     oldCount = 0;
                 }
             }
-            Transform maze = _maze.transform;
+            Transform maze = EyeCenter;
             Vector2 pupil = ToCanvas(maze.position);
-            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
+            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * EyeRadius)));
             int count = Mathf.Max(newCount, oldCount);
             float pull = Mathf.Clamp01(ChorusPull);
             float floor = DialogueFloor(unit);
@@ -686,9 +693,9 @@ namespace EyeMaze
         private void Advance(float dt)
         {
             _t += dt;
-            Transform maze = _maze.transform;
+            Transform maze = EyeCenter;
             Vector2 pupil = ToCanvas(maze.position);
-            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * _maze.MazeOuterRadius)));
+            float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * EyeRadius)));
 
             if (_phase == Phase.Emerging && _t >= ReadAt)
             {
