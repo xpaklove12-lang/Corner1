@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 어떤 눈의 주인을 검색했고 누구의 눈이라고 적었는지, 눈이 도착하기 전 동료와의 장면이 어디까지 왔는지, 나중에 오는 새 눈을 받았는지를 씬이 바뀌어도 기억한다.
+    /// 판독기에 놓인 기계눈 가운데 어떤 눈에 들어갔고 어떤 눈을 마쳤는지, 눈마다 어떤 카테고리 값을 골라 검색했고 누구의 눈이라고 적었는지, 눈이 도착하기 전 동료와의 장면이 어디까지 왔는지, 나중에 오는 새 눈을 받았는지를 씬이 바뀌어도 기억한다.
     /// </summary>
     public static class EyeReaderProgress
     {
@@ -17,12 +17,15 @@ namespace EyeMaze
         private static readonly HashSet<int> _done = new HashSet<int>();
         private static readonly Dictionary<int, string> _owners = new Dictionary<int, string>();
         private static readonly HashSet<int> _searched = new HashSet<int>();
+        private static readonly Dictionary<int, int[]> _picks = new Dictionary<int, int[]>();
         private static int _entered = NONE;
 
         /// <summary>눈이 도착하기 전 동료가 찾아오는 장면이 어디까지 왔는지. 연습하러 씬을 떠났다 와도 이어 간다</summary>
         public static BriefingStage Briefing { get; set; }
         /// <summary>처음 온 눈들의 주인을 모두 찾은 뒤 동료가 가져오는 새 눈을 받았는지</summary>
         public static bool ReceivedNewEye { get; set; }
+        /// <summary>주인이 명단에 없는 눈을 검색해 해당 없음을 끝까지 봤는지</summary>
+        public static bool FoundUnlisted { get; set; }
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
@@ -46,8 +49,10 @@ namespace EyeMaze
             _done.Clear();
             _owners.Clear();
             _searched.Clear();
+            _picks.Clear();
             Briefing = BriefingStage.NotStarted;
             ReceivedNewEye = false;
+            FoundUnlisted = false;
             _entered = NONE;
             CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0]);
         }
@@ -77,13 +82,32 @@ namespace EyeMaze
         public static void SetOwner(int index, string owner) => _owners[index] = owner;
 
         /// <summary>
-        /// 그 눈의 단서로 명단을 검색했는지 알려 준다.
+        /// 그 눈에서 카테고리마다 고른 값을 알려 준다. 처음이면 모두 비어 있다.
+        /// index와 count(카테고리 수)를 사용하며, 값 번호들(비웠으면 -1)을 반환한다.
+        /// </summary>
+        public static int[] PicksOf(int index, int count)
+        {
+            if (_picks.TryGetValue(index, out int[] picks)) return picks;
+            picks = new int[count];
+            for (int i = 0; i < count; i++) picks[i] = NONE;
+            _picks[index] = picks;
+            return picks;
+        }
+
+        /// <summary>
+        /// 그 눈에서 고른 값이 바뀌어 다시 검색해야 한다고 기억한다.
+        /// index를 사용하며, 검색한 눈을 바꾼다.
+        /// </summary>
+        public static void ClearSearched(int index) => _searched.Remove(index);
+
+        /// <summary>
+        /// 그 눈에서 고른 값으로 명단을 검색했는지 알려 준다.
         /// index를 사용하며, 검색했으면 true를 반환한다.
         /// </summary>
         public static bool IsSearched(int index) => _searched.Contains(index);
 
         /// <summary>
-        /// 그 눈의 단서로 명단을 검색했다고 기억한다.
+        /// 그 눈에서 고른 값으로 명단을 검색했다고 기억한다.
         /// index를 사용하며, 검색한 눈을 바꾼다.
         /// </summary>
         public static void MarkSearched(int index) => _searched.Add(index);

@@ -190,6 +190,8 @@ namespace EyeMaze
         public bool NeedsNewEye => _laterEyes > 0 && !EyeReaderProgress.ReceivedNewEye && !ShowsVerdict && AllApproved();
         /// <summary>눈들을 내보내거나 새 눈이 들어오는 움직임이 끝났는지</summary>
         public bool IsSwapDone => EyeReaderProgress.ReceivedNewEye && _phase != Phase.Unloading && _phase != Phase.Loading;
+        /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
+        public bool IsBackUsed => _skipBackFrame == Time.frameCount;
         /// <summary>판독기의 눈 자리 수</summary>
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈에서 차례로 푸는 미로들</summary>
@@ -200,8 +202,8 @@ namespace EyeMaze
         public string[] SelectedClues => _sockets[_selected].Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
         public string[] SelectedFragments => _sockets[_selected].Fragments;
-        /// <summary>지금 보이는 눈의 단서를 모두 넣으면 명단에 남는 사람들의 이름</summary>
-        public string[] SelectedCandidates => _sockets[_selected].Candidates;
+        /// <summary>지금 보이는 눈의 주인이 명단에 없을 때, 모두 골라 검색하면 명단에 없다는 것이 드러나는 값들</summary>
+        public PassengerManifest.Pick[] SelectedUnlistedPicks => _sockets[_selected].UnlistedPicks;
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
         /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>
@@ -661,7 +663,7 @@ namespace EyeMaze
         {
             if (!CanOperate) return;
             ReadSelectKeys();
-            if (_skipBackFrame != Time.frameCount && BackPressed()) _phase = Phase.Idle;
+            if (!IsBackUsed && BackPressed()) _phase = Phase.Idle;
         }
 
         /// <summary>

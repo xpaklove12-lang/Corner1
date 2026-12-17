@@ -27,10 +27,10 @@ namespace EyeMaze
         [SerializeField, SceneText] private string[] _clues = new string[0];
         [Tooltip("미로를 한 판 풀 때마다 얻는 조각의 플래그. 미로 수만큼 적는다. 단서를 조각에 고르게 나눠, 조각을 조사하고 나면 그 몫의 단서가 순서대로 적힌다. 비우면 조각 없이 단서만 나온다")]
         [SerializeField] private string[] _fragments = new string[0];
-        [Tooltip("단서를 모두 넣으면 명단에 남는 사람들. 탑승 명단의 이름과 똑같이 적는다. 나오는 순서는 탑승 명단의 순서이고, 명단의 줄 수까지만 보인다")]
-        [SerializeField] private string[] _candidates = new string[0];
-        [Tooltip("이 눈의 진짜 주인. 후보 가운데 한 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
+        [Tooltip("이 눈의 진짜 주인. 탑승 명단에 있는 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
         [SerializeField] private string _owner;
+        [Tooltip("주인이 명단에 없는 눈에서만 적는다. 이 값들을 모두 골라 검색했는데 아무도 나오지 않으면 동료가 찾아온다")]
+        [SerializeField] private PassengerManifest.Pick[] _unlistedPicks = new PassengerManifest.Pick[0];
         [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
         [SerializeField, SceneText] private string _voice;
         [Tooltip("들여다보고 온 뒤의 마음의 소리. 비우면 침묵으로 나온다")]
@@ -72,10 +72,10 @@ namespace EyeMaze
         public string[] Clues => _clues;
         /// <summary>미로를 한 판 풀 때마다 얻는 조각 플래그</summary>
         public string[] Fragments => _fragments;
-        /// <summary>단서를 모두 넣으면 명단에 남는 사람들의 이름</summary>
-        public string[] Candidates => _candidates;
         /// <summary>이 눈의 진짜 주인 이름</summary>
         public string Owner => _owner;
+        /// <summary>주인이 명단에 없는 눈에서, 모두 골라 검색하면 명단에 없다는 것이 드러나는 값들. 다른 눈은 비어 있다</summary>
+        public PassengerManifest.Pick[] UnlistedPicks => _unlistedPicks;
         /// <summary>들여다보기 전에 나오는 마음의 소리</summary>
         public string Voice => _voice;
         /// <summary>들여다보고 온 뒤에 나오는 마음의 소리</summary>
