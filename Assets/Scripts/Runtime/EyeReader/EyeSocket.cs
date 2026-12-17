@@ -138,6 +138,12 @@ namespace EyeMaze
         public void ClearTint() => SetTint(_restColor, 1f);
 
         /// <summary>
+        /// 불빛을 씬에 정해 둔 색으로 두고 깜빡임 세기만 정한다.
+        /// pulse(0이면 꺼짐, 1이면 그대로)와 _restColor를 사용하며, _tint와 _pulse를 바꾼다.
+        /// </summary>
+        public void SetPulse(float pulse) => SetTint(_restColor, pulse);
+
+        /// <summary>
         /// 창 가운데에서 옆으로 벗어난 거리를 정한다.
         /// slide를 사용하며, _slide를 바꾼다.
         /// </summary>

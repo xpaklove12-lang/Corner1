@@ -17,6 +17,9 @@ namespace EyeMaze
         [Tooltip("손잡이 그림. 가리키면 밝아진다")]
         [SerializeField] private Image _handleArt;
 
+        [Tooltip("같은 자리에 나오는 다른 창. 그 창을 꺼내 둔 동안 이 창은 손잡이까지 들어가 있다. 없으면 비운다")]
+        [SerializeField] private EyeReaderPanel _other;
+
         [Header("자리")]
         [Tooltip("꺼냈을 때의 가로 자리")]
         [SerializeField] private float _openX;
@@ -41,6 +44,8 @@ namespace EyeMaze
         /// <summary>창을 꺼내 두었는지. 잠시 기계 뒤에 들어가 있어도 유지된다</summary>
         public bool IsOpen { get; private set; }
         public RectTransform Handle => _handle;
+        /// <summary>손잡이를 누를 수 있는지. 창을 쓸 수 있고 다른 창이 나와 있지 않을 때다</summary>
+        public bool CanPress => _available && (_other == null || !_other.IsOpen);
 
         void Awake()
         {
@@ -50,7 +55,7 @@ namespace EyeMaze
 
         void Update()
         {
-            float target = !_available ? _awayX : IsOpen ? _openX : _closedX;
+            float target = !_available || (_other != null && _other.IsOpen) ? _awayX : IsOpen ? _openX : _closedX;
             if (!Mathf.Approximately(target, _to))
             {
                 _from = _body.anchoredPosition.x;

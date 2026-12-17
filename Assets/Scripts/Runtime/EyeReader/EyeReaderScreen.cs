@@ -15,6 +15,7 @@ namespace EyeMaze
     /// 보고 온 눈은 오른쪽 창에 얻은 조각의 이름이 나오고, 누르면 단서 화면이 그 조각의 조사 글로 바뀌고 눈 안에 그 조각의 목소리가 떠오른다. 다시 누르면 단서 목록으로 돌아온다.
     /// 추려진 사람을 고르면 주인 칸에 그 이름이 옅게 보이고, 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
     /// 주인이 명단에 없는 눈은 알아낼 값을 모두 맞게 골라 처음 검색하면 해당하는 사람이 없다는 글이 잠시 깜빡이고, 그 뒤 동료가 찾아온다.
+    /// 음성추출 모듈이 끼워진 뒤에는 이름 줄을 음성 기록 창이 쓴다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -338,7 +339,7 @@ namespace EyeMaze
             HoverFragment(FragmentAt(frame));
             bool onOpenText = _openFragment != NONE && (Hits(_clues.rectTransform, ray) || Hits(_cluesTitle.rectTransform, ray));
 
-            bool onRosterHandle = Hits(_rosterPanel.Handle, ray);
+            bool onRosterHandle = _rosterPanel.CanPress && Hits(_rosterPanel.Handle, ray);
             _rosterPanel.PaintHandle(onRosterHandle);
             _enterHovered = rosterShown && CanWrite && Hits(_enterBack.rectTransform, ray);
             _searchHovered = rosterShown && CanSearch && Hits(_searchBack.rectTransform, ray);
@@ -704,6 +705,8 @@ namespace EyeMaze
             _verdict = _verdictShown
                 ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{Strings.Scene(approved ? _approvedText : _deniedText)}</color>"
                 : "";
+            // 모듈이 있으면 음성 기록 창이 이름 줄을 쓴다.
+            if (EyeReaderProgress.HasVoiceModule) return;
             string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected)) : Strings.Scene(_unknownName);
             _nameLine.text = _verdictShown ? _verdict
                 : _reader.HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";

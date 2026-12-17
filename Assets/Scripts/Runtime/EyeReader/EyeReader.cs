@@ -131,6 +131,7 @@ namespace EyeMaze
         // 명단 쪽으로 옮겨 간 정도 (0~1)
         private float _roster;
         private bool _rosterView;
+        private bool _voiceView;
         private float _enter;
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
@@ -164,6 +165,8 @@ namespace EyeMaze
         private float _choosingTime;
         // 보이는 눈 안에 마음의 목소리가 떠 있는지
         private bool _speaking;
+        // 목소리에 맞춰 떨리는 불빛의 세기. 1이면 떨리지 않는다
+        private float _speakingPulse = 1f;
         // 승인이나 거부를 알리는 남은 시간
         private float _verdictLeft;
 
@@ -198,6 +201,8 @@ namespace EyeMaze
         public bool IsSwapDone => EyeReaderProgress.ReceivedNewEye && _phase != Phase.Unloading && _phase != Phase.Loading;
         /// <summary>동료가 음성추출 모듈을 가져올 때가 됐는지. 명단에 없는 눈의 해당 없음을 봤고 모듈이 아직 없을 때다</summary>
         public bool NeedsVoiceModule => EyeReaderProgress.FoundUnlisted && !EyeReaderProgress.HasVoiceModule;
+        /// <summary>지금 기계에 든 눈들의 첫 번호</summary>
+        public int FirstEye => _first;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
         public bool IsBackUsed => _skipBackFrame == Time.frameCount;
         /// <summary>판독기의 눈 자리 수</summary>
@@ -269,7 +274,7 @@ namespace EyeMaze
 
             bool near = _phase == Phase.Open || _phase == Phase.Locked || _phase == Phase.Entering || _phase == Phase.Leaving;
             _focus = Mathf.MoveTowards(_focus, near ? 1f : 0f, dt / _focusSeconds);
-            _roster = Mathf.MoveTowards(_roster, _rosterView && (_phase == Phase.Open || _phase == Phase.Locked) ? 1f : 0f, dt / _rosterSeconds);
+            _roster = Mathf.MoveTowards(_roster, (_rosterView || _voiceView) && (_phase == Phase.Open || _phase == Phase.Locked) ? 1f : 0f, dt / _rosterSeconds);
             TickTurn(dt);
             _verdictLeft = Mathf.Max(0f, _verdictLeft - dt);
             _choosingTime = _choosing ? _choosingTime + dt : 0f;
@@ -359,10 +364,22 @@ namespace EyeMaze
         public void SetSpeaking(bool on) => _speaking = on;
 
         /// <summary>
+        /// 목소리가 떠 있는 눈의 불빛이 목소리에 맞춰 떨리게 한다.
+        /// pulse(0이면 꺼짐, 1이면 그대로)를 사용하며, _speakingPulse를 바꾼다.
+        /// </summary>
+        public void SetSpeakingPulse(float pulse) => _speakingPulse = pulse;
+
+        /// <summary>
         /// 시선을 명단 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
         /// on을 사용하며, _rosterView를 바꾼다.
         /// </summary>
         public void SetRosterView(bool on) => _rosterView = on;
+
+        /// <summary>
+        /// 시선을 음성 기록 쪽으로 옮길지 정한다. 명단과 같은 자리를 보고, 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
+        /// on을 사용하며, _voiceView를 바꾼다.
+        /// </summary>
+        public void SetVoiceView(bool on) => _voiceView = on;
 
         /// <summary>
         /// 이번 프레임의 물러나기 입력을 다른 곳에서 썼다고 알려, 판독기에서 물러나지 않게 한다.
@@ -649,6 +666,7 @@ namespace EyeMaze
                 socket.SetTint(_deniedColor, Mathf.Repeat((_verdictSeconds - _verdictLeft) * _deniedRate, 1f) < 0.5f ? 1f : 0f);
             else if (index == _selected && _choosing)
                 socket.SetTint(_approvedColor, Mathf.Lerp(_choosingLow, 1f, 0.5f + 0.5f * Mathf.Cos(_choosingTime * _choosingRate * 2f * Mathf.PI)));
+            else if (index == _selected && _speaking) socket.SetPulse(_speakingPulse);
             else socket.ClearTint();
         }
 
