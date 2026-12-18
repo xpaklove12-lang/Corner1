@@ -81,8 +81,6 @@ trigger: gate:fac_gate_1
 memo: 1층 문을 구슬로 열 때. 거짓말을 잇지 못하고 둘러댄다
 ```
 
-내 이름 하나 떠오르지 않는데, 이 사람이 갇혔던 곳은 눈에 선하다.
-
 나디아가 웃는 얼굴로 그을린 팔을 감싼다.
 
 ### choice
@@ -93,7 +91,7 @@ need: fac_key_elsewhere
 set: fac_gate_1
 ```
 
-그 팔은 배전실에서 사고가 났을 때 다치신 건가요?
+그 팔, 배전실이 터질 때 다치신 거라고 하셨죠?
 
 #### reply
 
@@ -119,7 +117,6 @@ memo: 1층 후속 1. 진실을 한 조각만 흘린다
 
 ```dialogue
 goto: gate1_press
-set: fac_heard_regret
 dilation: 0.03
 ```
 
@@ -362,10 +359,6 @@ trigger: gate:fac_gate_2
 memo: 2층 문을 구슬로 열 때. 아무렇지 않게 한 말에 진실이 비친다
 ```
 
-‘너무 자책하지는 마, 나디아.’
-
-저 목소리를 안다. 언제 들었지?
-
 나디아가 의자에 고쳐 앉는다.
 
 ### choice
@@ -460,8 +453,8 @@ dilation: 0.03
 
 ```dialogue
 dilation: 0
-goto: gate2_repair
-memo: 섣불리 단정한 뒤 스스로 물러날 기회가 있다
+ending: fail
+memo: (임시 글) 실패 선택지. 그녀가 스스로 깨닫기 전에 너무 빨리 찔러 경계하게 만든다
 ```
 
 일이 줄었다는 게… 사람이 줄었다는 말처럼 들리네요.
@@ -474,34 +467,6 @@ memo: 섣불리 단정한 뒤 스스로 물러날 기회가 있다
 
 나디아의 얼굴에서 웃음이 사라진다. 어깨를 으쓱하던 손이 무릎 위로 내려간다.
 
-## scene gate2_repair
-
-잠깐. 내가 먼저 그 말을 꺼내 버렸다.
-
-### choice
-
-```dialogue
-goto: gate2_press
-```
-
-제가 섣불리 말했어요. 죄송합니다.
-
-#### reply
-
-"……그렇게 간단한 일이 아니었어요."
-
-### choice
-
-```dialogue
-ending: fail
-```
-
-그래도 대답해 주세요. 몇 명이었습니까?
-
-#### reply
-
-나디아가 열었던 입을 다문다. 시선이 내 어깨 너머 문으로 향한다.
-
 ## scene gate2_press
 
 ```dialogue
@@ -509,23 +474,6 @@ memo: 2층 후속 2. 잠든 사람들이 죽었고 그녀가 직접 꺼냈다고
 ```
 
 나디아가 무릎 위에서 두 손을 맞잡는다.
-
-### choice
-
-```dialogue
-need: fac_heard_regret
-goto: gate2_regret
-```
-
-아까 그 앞에 ‘있었어야 했다’고 하셨죠.
-
-#### reply
-
-"…그 말까지 들으셨구나."
-
-#### reply
-
-"제가 거기 있었다면 깨울 수 있었을지도 몰라요. 다들 잠들어 있었으니까."
 
 ### choice
 
@@ -605,30 +553,6 @@ dilation: 0.03
 
 "꺼낼 때마다 장치 번호로 이름을 찾아서, 명단에 줄을 그었어요."
 
-## scene gate2_regret
-
-나디아가 꼭 쥐었던 손을 편다.
-
-### choice
-
-```dialogue
-goto: gate2_count
-```
-
-누구를 깨우고 싶으셨어요?
-
-#### reply
-
-"휴면 구역에 계시던 분들이요. 불이 거기까지 번졌어요."
-
-#### reply
-
-"아까 다친 사람은 없다고 했는데… 전부 거짓말이에요. 아무도 깨어나지 못했어요."
-
-#### reply
-
-"한 분씩 꺼내서 장치 번호를 확인하고, 이름 옆에 줄을 그었어요."
-
 ## scene gate2_count
 
 ```dialogue
@@ -672,92 +596,6 @@ dilation: 0.03
 #### reply
 
 나디아가 소매를 끌어내려 그을린 팔을 덮는다.
-
-#### reply
-
-소매를 잡은 손에 시선이 멎는다. 그 너머로 내가 팔걸이에 두드렸던 박자가 들린다.
-
-#### reply
-
-손을 보려 하면 통신음이 멀어진다. 소리를 좇으면 손이 흐려진다. 하나만 붙잡을 수 있다.
-
-## scene workbench_listen
-
-문을 보던 나디아의 눈이 떠오른다. 그때 누구라도 그녀를 불렀다면.
-
-### choice
-
-```dialogue
-need: fac_key_self_wound
-set: fac_hand_ask
-```
-
-일이 다 끝나고 나면, 누가 나디아 씨를 불러 주나요?
-
-#### reply
-
-"고장 난 곳이 없으면 아무도 안 불러요."
-
-#### reply
-
-"……가끔은 아무 데도 고장 안 났는데, 그냥 제 이름을 불러 줬으면 좋겠어요."
-
-### choice
-
-```dialogue
-set: fac_hand_wait
-```
-
-소매를 다 내릴 때까지 기다린다.
-
-#### reply
-
-나디아가 마지막 단추를 두 번이나 헛짚는다. 손을 내밀려다 멈췄다.
-
-#### reply
-
-"……재촉하지 않으시네요. 다들 빨리 고치고 오라고만 하는데."
-
-## scene radio_listen
-
-탁. 내 손가락이 책상에 부딪힌다. 나디아가 그 소리를 듣고 고개를 든다.
-
-### choice
-
-```dialogue
-need: fac_key_recognition
-set: fac_radio_ask
-```
-
-두 번 두드리고 기다리면, 한 번 답하는 건가요?
-
-#### reply
-
-"네. 목소리를 낼 수 없을 때, 듣고 있다는 뜻으로요."
-
-#### reply
-
-"그런데… 그 신호를 어떻게 아세요? 방금 깨어나셨잖아요."
-
-#### reply
-
-나도 대답할 수 없었다.
-
-### choice
-
-```dialogue
-set: fac_radio_wait
-```
-
-손을 거두고 나디아가 말할 때까지 기다린다.
-
-#### reply
-
-어디서 배웠는지 묻고 싶었다. 손가락을 접어 손바닥에 숨겼다.
-
-#### reply
-
-"……저, 조금만 더 얘기해도 될까요?"
 
 ## scene gate2_question
 
@@ -966,13 +804,6 @@ conclusion: 그녀는 화재로 숨진 사람들의 시신을 직접 수습했�
 ```dialogue
 question: 그녀가 숨기고 있는 것은 무엇일까?
 conclusion: 팔의 상처는 폭발이 아니라, 그녀가 스스로 낸 것이다.
-```
-
-## fusion fac_key_recognition
-
-```dialogue
-question: 소매 옆에서 울린 세 번째 소리, 왜 익숙할까?
-conclusion: 나디아의 기억 속 신호에, 내 손이 먼저 답했다.
 ```
 
 ## line @panic
