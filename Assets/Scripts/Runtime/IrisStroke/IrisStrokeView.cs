@@ -32,23 +32,14 @@ namespace EyeMaze
         [SerializeField] private Color _trackColor = new Color(0.36f, 0.42f, 0.5f, 1f);
         [SerializeField, Min(0.01f)] private float _trackWidth = 0.1f;
 
-        [Header("점")]
-        [Tooltip("아직 지나지 않은 점의 색")]
-        [SerializeField] private Color _pointColor = new Color(1f, 0.78f, 0.35f, 1f);
-        [SerializeField, Min(0.01f)] private float _pointSize = 0.3f;
-        [Tooltip("아직 지나지 않은 점이 커졌다 작아지는 폭 (크기에 대한 비율)")]
-        [SerializeField, Range(0f, 0.5f)] private float _pointPulse = 0.15f;
-        [Tooltip("점을 얻을 때 튀는 반짝임 수")]
-        [SerializeField, Min(0)] private int _pointBurst = 6;
-        [Tooltip("점을 덜 모으고 동공에 들어가려 할 때 남은 점이 커지는 폭 (크기에 대한 비율)")]
-        [SerializeField, Min(0f)] private float _missingSwell = 0.9f;
-        [Tooltip("점이 한 번 커졌다 작아지는 시간(초)")]
-        [SerializeField, Min(0.1f)] private float _pulseSeconds = 1.6f;
+        [SerializeField] private IrisStrokePoints _points = new IrisStrokePoints();
 
         [Header("동공")]
-        [Tooltip("닫힌 동공 테두리와 입구의 색")]
-        [SerializeField] private Color _closedColor = new Color(0.3f, 0.32f, 0.36f, 1f);
+        [Tooltip("동공 테두리의 색")]
+        [SerializeField] private Color _closedColor = new Color(0.78f, 0.84f, 0.92f, 1f);
         [SerializeField, Min(0.01f)] private float _pupilLineWidth = 0.07f;
+
+        [SerializeField] private IrisStrokeEntrance _entrance = new IrisStrokeEntrance();
 
         [Header("선")]
         [SerializeField] private Color _strokeColor = new Color(0.75f, 0.93f, 1f, 1f);
@@ -59,7 +50,7 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _startSize = 0.42f;
         [Tooltip("막혔을 때 선 끝이 끊긴 자리 너머로 더 나갔다 튕겨 오는 거리 (입구 길의 길이에 대한 비율)")]
         [SerializeField, Range(0f, 1f)] private float _bounceReach = 0.2f;
-        [Tooltip("막혔을 때 선 끝이 튕기고 남은 점이 깜빡이는 시간(초)")]
+        [Tooltip("막혔을 때 선 끝이 튕기고 남은 점의 고리가 조여드는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _bounceSeconds = 0.5f;
         [Tooltip("선 끝의 크기")]
         [SerializeField, Min(0.01f)] private float _tipSize = 0.24f;
@@ -87,12 +78,9 @@ namespace EyeMaze
         private IrisStrokeBoard _board;
         // 지금 스테이지의 그림을 모두 담는 오브젝트
         private GameObject _drawing;
-        private readonly Dictionary<int, LineRenderer> _points = new Dictionary<int, LineRenderer>();
         // 길마다 잇는 두 갈림길과 그 선, 마지막으로 그린 정도
         private readonly List<(LineRenderer Line, int A, int B)> _tracks = new List<(LineRenderer Line, int A, int B)>();
         private readonly List<float> _drawnAmounts = new List<float>();
-        // 동공 입구 길의 안쪽 토막과 바깥쪽 토막, 그 길이 닿는 갈림길
-        private readonly List<(LineRenderer Inner, LineRenderer Outer, int Spot)> _entrances = new List<(LineRenderer Inner, LineRenderer Outer, int Spot)>();
         private LineRenderer _pupilRing;
         private Stroke _own;
         // 반대편 선. 반대편 선이 없는 스테이지에서는 비어 있다.
@@ -102,8 +90,6 @@ namespace EyeMaze
         private float _bounce;
         // 이번 프레임에 막혔는지. 막힌 프레임에는 시간을 줄이지 않아 동공이 한 번 움찔한다.
         private bool _isBounceNew;
-        // 지난 프레임까지 얻은 점
-        private readonly HashSet<int> _earned = new HashSet<int>();
 
         /// <summary>선이 동공에 닿고 동공에 금이 다 퍼져 동공을 깨뜨릴 때가 됐는지</summary>
         public bool IsFinished => _light.IsCracked;
@@ -120,7 +106,9 @@ namespace EyeMaze
 
         void OnDestroy()
         {
-            if (_board != null) _light.Release();
+            if (_board == null) return;
+            _light.Release();
+            _points.Release();
         }
 
         /// <summary>
@@ -131,11 +119,9 @@ namespace EyeMaze
         {
             _drawing = new GameObject("그림");
             _drawing.transform.SetParent(transform, false);
-            _points.Clear();
             _tracks.Clear();
             _drawnAmounts.Clear();
-            _entrances.Clear();
-            _earned.Clear();
+            _entrance.Clear(_trackColor);
             _solvedTime = 0f;
             _bounce = 0f;
             _board = board;
@@ -149,7 +135,9 @@ namespace EyeMaze
                     LineRenderer track = NewLine(entrance ? "동공 입구" : "길", 0, _trackWidth, _trackColor);
                     if (entrance)
                     {
-                        _entrances.Add((track, NewLine("동공 입구", 0, _trackWidth, _trackColor), index));
+                        LineRenderer outer = NewLine("동공 입구", 0, _trackWidth, _trackColor);
+                        LineRenderer flow = NewLine("흘러 들어가는 빛", 1, _trackWidth, Color.white);
+                        _entrance.Add(index, LinkPosition(other, index, 0f), SpotPosition(index), track, outer, flow);
                         continue;
                     }
                     _tracks.Add((track, index, other));
@@ -159,10 +147,11 @@ namespace EyeMaze
 
             _pupilRing = NewLine("동공 테두리", 1, _pupilLineWidth, _closedColor);
             Shapes.SetCircle(_pupilRing, _pupilRadius, CIRCLE_SEGMENTS);
-            foreach (int point in board.Points) _points.Add(point, NewBlob("점", 2, SpotPosition(point), _pointSize, _pointColor));
             _own = NewStroke(false, _strokeColor);
             _opposite = board.IsMirrored ? NewStroke(true, _oppositeColor) : null;
             _sparkle.Prepare(transform, _sortingOrder + 15);
+            _points.Prepare(transform, _material, _sortingOrder + 1, _sparkle);
+            _points.Build(_drawing.transform, board, this);
             _light.Prepare(transform, _material, _sortingOrder, _sparkle);
             _light.Build(_drawing.transform, board, this);
             _appear.Begin(board, this);
@@ -171,7 +160,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 동공의 빛과 금을 비우고 지금 그림을 통째로 떼어 준다. 다시 Build를 부를 때까지 Paint를 부르지 않는다.
+        /// 점과 동공의 빛, 금을 비우고 지금 그림을 통째로 떼어 준다. 다시 Build를 부를 때까지 Paint를 부르지 않는다.
         /// 입력값은 없으며, 그림 묶음을 반환하고 _drawing을 비운다.
         /// </summary>
         public GameObject TakeDrawing()
@@ -179,11 +168,12 @@ namespace EyeMaze
             GameObject drawing = _drawing;
             _drawing = null;
             _light.Clear();
+            _points.Clear();
             return drawing;
         }
 
         /// <summary>
-        /// 점을 덜 모은 채 동공에 들어가려는 선을 막는다. 선 끝이 튕기고 남은 점이 깜빡인다. 이미 튕기는 중이면 그대로 둔다.
+        /// 점을 덜 모은 채 동공에 들어가려는 선을 막는다. 선 끝이 튕기고 남은 점의 고리가 조여든다. 이미 튕기는 중이면 그대로 둔다.
         /// 입력값은 없으며, _bounce를 바꾸고 막히는 소리를 낸다.
         /// </summary>
         public void Block()
@@ -243,13 +233,13 @@ namespace EyeMaze
             if (_bounce > 0f && progress <= 0f && _board.CanReachPupil)
             {
                 target = _board.Pupil;
-                // 앞의 절반 동안 나갔다 돌아오고, 나머지는 점만 깜빡인다.
+                // 앞의 절반 동안 나갔다 돌아오고, 나머지는 점만 움직인다.
                 progress = Mathf.Min(0.95f, 1f - _light.GapTo + _bounceReach) * Mathf.Sin(Mathf.PI * Mathf.Clamp01((1f - _bounce) * 2f));
             }
             _trace.Follow(_board.Path, target, progress, LinkLength, Time.deltaTime);
             PaintStroke(_own);
             if (_opposite != null) PaintStroke(_opposite);
-            PaintPoints();
+            _points.Paint(Time.deltaTime, _bounce, PassedColor, _appear.SpotAmount);
             _light.Tick(Time.deltaTime, _appear.CoreAmount);
             PaintPupil();
         }
@@ -432,26 +422,18 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 점을 그린다. 지나지 않은 점은 커졌다 작아지고, 지난 점은 지나간 선과 같은 색이 되며 반짝임이 튄다. 선이 막히면 남은 점이 두 번 크게 깜빡인다.
-        /// 보이는 선과 점 설정, _bounce를 사용하며, _points의 크기와 색, _earned를 바꾼다.
+        /// 점을 지난 보이는 선의 지금 색을 구한다.
+        /// point와 보이는 선을 사용하며, 색을 반환한다. 아직 지나지 않았으면 null을 반환한다.
         /// </summary>
-        private void PaintPoints()
+        private Color? PassedColor(int point)
         {
-            float pulse = 1f + _pointPulse * Mathf.Sin(Time.time / _pulseSeconds * 2f * Mathf.PI);
-            float missing = _missingSwell * Mathf.Abs(Mathf.Sin(2f * Mathf.PI * _bounce));
-            foreach (KeyValuePair<int, LineRenderer> point in _points)
-            {
-                bool drawn = IsTraced(point.Key);
-                if (!drawn) _earned.Remove(point.Key);
-                else if (_earned.Add(point.Key)) _sparkle.Burst(point.Value.transform.position, _pointBurst, _pointColor);
-                Shapes.SetColor(point.Value, drawn ? CurrentColor(IsOnTrace(point.Key) ? _own : _opposite) : _pointColor);
-                point.Value.widthMultiplier = (drawn ? _pointSize : _pointSize * (pulse + missing)) * _appear.SpotAmount(point.Key);
-            }
+            if (!IsTraced(point)) return null;
+            return CurrentColor(IsOnTrace(point) ? _own : _opposite);
         }
 
         /// <summary>
-        /// 동공 테두리와 입구 길을 그린다. 입구 길은 가운데가 끊겨 있다가 점을 얻은 만큼 이어진다.
-        /// 나타나는 장면과 _light를 사용하며, _pupilRing의 색과 굵기, _entrances의 모양과 보이는지를 바꾼다.
+        /// 동공 테두리와 입구 길을 그린다. 점을 모두 얻어 길이 이어지면 선이 동공에 닿을 때까지 입구에서 빛이 흘러 들어간다.
+        /// 나타나는 장면과 _light를 사용하며, _pupilRing의 색과 굵기, _entrance의 그림을 바꾼다.
         /// </summary>
         private void PaintPupil()
         {
@@ -459,15 +441,14 @@ namespace EyeMaze
             ring.a *= _appear.CoreAmount;
             Shapes.SetColor(_pupilRing, ring);
             _pupilRing.widthMultiplier = _pupilLineWidth * _appear.CoreWidth;
-            foreach ((LineRenderer inner, LineRenderer outer, int spot) in _entrances)
-            {
-                float amount = _appear.LinkAmount(spot, _board.Pupil, out int _, out int _);
-                inner.enabled = amount > 0f;
-                SetStraight(inner, LinkPosition(_board.Pupil, spot, 0f), LinkPosition(_board.Pupil, spot, Mathf.Min(amount, _light.GapFrom)));
-                outer.enabled = amount > _light.GapTo;
-                SetStraight(outer, LinkPosition(_board.Pupil, spot, _light.GapTo), LinkPosition(_board.Pupil, spot, amount));
-            }
+            _entrance.Paint(Time.deltaTime, _light.GapFrom, _light.GapTo, _light.IsCharged && !HasArrived, EntranceAmount);
         }
+
+        /// <summary>
+        /// 입구 길이 나타나는 장면에서 동공부터 그어진 정도를 구한다.
+        /// 길이 닿는 갈림길 spot과 _appear를 사용하며, 그어진 정도(0~1)를 반환한다.
+        /// </summary>
+        private float EntranceAmount(int spot) => _appear.LinkAmount(spot, _board.Pupil, out int _, out int _);
 
         /// <summary>
         /// 길 하나를 간 만큼의 모양을 선에 넣는다.

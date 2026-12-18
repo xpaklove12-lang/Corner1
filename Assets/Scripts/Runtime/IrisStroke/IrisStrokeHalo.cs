@@ -16,9 +16,9 @@ namespace EyeMaze
 
         [SerializeField] private Color _color = new Color(0.86f, 0.93f, 1f, 1f);
         [Tooltip("점을 하나도 얻지 않았을 때와 모두 얻었을 때 동공 가장자리에서의 세기")]
-        [SerializeField] private Vector2 _strength = new Vector2(0.05f, 0.15f);
+        [SerializeField] private Vector2 _strength = new Vector2(0.25f, 0.6f);
         [Tooltip("점을 하나도 얻지 않았을 때와 모두 얻었을 때 빛이 닿는 반지름 (동공 반지름에 대한 배율)")]
-        [SerializeField] private Vector2 _reach = new Vector2(1.35f, 2f);
+        [SerializeField] private Vector2 _reach = new Vector2(1.5f, 2f);
 
         private readonly List<Vector3> _vertices = new List<Vector3>();
         private readonly List<Color> _colors = new List<Color>();

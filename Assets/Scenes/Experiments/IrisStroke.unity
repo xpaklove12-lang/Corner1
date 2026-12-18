@@ -638,6 +638,133 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 393455576}
   m_CullTransparentMesh: 1
+--- !u!1001 &532548917
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1407824472}
+    m_Modifications:
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _camera
+      value: 
+      objectReference: {fileID: 1594758947}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _reward
+      value: 
+      objectReference: {fileID: 555597256}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _firstStage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _pickRadius
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _stages.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: '_stages.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 242365f71a64b634ea5c38b590a887ac, type: 2}
+    - target: {fileID: 4042793934350130142, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: '_stages.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 65da5441164f6dc44a6a3b21a6d9e94f, type: 2}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _tipSize
+      value: 0.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _rimRadius
+      value: 3.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _startSize
+      value: 0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _trackWidth
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _innerRadius
+      value: 1.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _outerRadius
+      value: 3.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _pupilRadius
+      value: 1.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _strokeWidth
+      value: 0.16
+      objectReference: {fileID: 0}
+    - target: {fileID: 4674859382768874349, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: _pupilLineWidth
+      value: 0.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750091795009879953, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      propertyPath: m_Name
+      value: "\uD55C\uBD93\uADF8\uB9AC\uAE30 (IrisStroke)"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 616058294}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8750091795009879953, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 555597256}
+  m_SourcePrefab: {fileID: 100100000, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
 --- !u!1 &534169203
 GameObject:
   m_ObjectHideFlags: 0
@@ -671,111 +798,16 @@ Transform:
   - {fileID: 60261767}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &555597252
+--- !u!1 &555597252 stripped
 GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8750091795009879953, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+  m_PrefabInstance: {fileID: 532548917}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 555597253}
-  - component: {fileID: 555597255}
-  - component: {fileID: 555597254}
-  - component: {fileID: 555597257}
-  - component: {fileID: 555597256}
-  m_Layer: 0
-  m_Name: "\uD55C\uBD93\uADF8\uB9AC\uAE30 (IrisStroke)"
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &555597253
+--- !u!4 &555597253 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 6538905523391175639, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+  m_PrefabInstance: {fileID: 532548917}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555597252}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 616058294}
-  m_Father: {fileID: 1407824472}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &555597254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555597252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 446ee2708db13d64bbad9fb3f1bdf70d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IrisStrokePuzzle
-  _stages:
-  - {fileID: 11400000, guid: 242365f71a64b634ea5c38b590a887ac, type: 2}
-  - {fileID: 11400000, guid: 65da5441164f6dc44a6a3b21a6d9e94f, type: 2}
-  _firstStage: 1
-  _view: {fileID: 555597255}
-  _reward: {fileID: 555597256}
-  _camera: {fileID: 1594758947}
-  _pickRadius: 0.5
-  _drawSpeed: 14
---- !u!114 &555597255
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555597252}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8054cfc874ddc94298baaaff5385401, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IrisStrokeView
-  _material: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
-  _rimRadius: 3.7
-  _outerRadius: 3.25
-  _innerRadius: 1.75
-  _pupilRadius: 1.05
-  _trackColor: {r: 0.36, g: 0.42, b: 0.5, a: 1}
-  _trackWidth: 0.1
-  _pointColor: {r: 1, g: 0.78, b: 0.35, a: 1}
-  _pointSize: 0.3
-  _pointPulse: 0.15
-  _pulseSeconds: 1.6
-  _closedColor: {r: 0.3, g: 0.32, b: 0.36, a: 1}
-  _openColor: {r: 1, g: 0.78, b: 0.35, a: 1}
-  _pupilLineWidth: 0.07
-  _strokeColor: {r: 0.75, g: 0.93, b: 1, a: 1}
-  _oppositeColor: {r: 1, g: 0.45, b: 0.5, a: 1}
-  _strokeWidth: 0.16
-  _startSize: 0.42
-  _tipSize: 0.24
-  _reachColor: {r: 1, g: 1, b: 1, a: 1}
-  _reachSize: 0.24
-  _reachGlowColor: {r: 1, g: 1, b: 1, a: 0.35}
-  _reachGlowSize: 0.6
-  _reachSeconds: 0.5
-  _solvedColor: {r: 1, g: 0.93, b: 0.75, a: 1}
-  _sparkle:
-    _material: {fileID: 2100000, guid: 1b1c587398c803f4296d2abadc9e9822, type: 2}
-    _perLength: 10
-    _seconds: {x: 0.4, y: 1}
-    _size: {x: 0.06, y: 0.16}
-    _spread: 0.35
-    _backward: 0.25
-    _drift: 0.25
-    _color: {r: 0.75, g: 0.93, b: 1, a: 1}
-    _whiteness: 0.7
-  _sortingOrder: 0
 --- !u!114 &555597256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,11 +837,10 @@ MonoBehaviour:
   _clueDelay: 0.5
   _lettersPerSecond: 14
   _readSeconds: 1.5
---- !u!114 &555597257
+--- !u!114 &555597257 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 2798510526013328787, guid: 58122f3416f9a904ebe1cc88eccdadfc, type: 3}
+  m_PrefabInstance: {fileID: 532548917}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 555597252}
   m_Enabled: 1
@@ -817,17 +848,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffacda8c8a9d46d8987093f3905e79ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IrisStrokeShatter
-  _material: {fileID: 2100000, guid: 149f1079840626443b8eb4c369e46f8f, type: 2}
-  _rippleSeconds: 0.6
-  _rippleWidth: 0.12
-  _rippleColor: {r: 0.7, g: 0.73, b: 0.75, a: 1}
-  _dustPerLength: 30
-  _lineFadeSeconds: 0.12
-  _dustSeconds: 1.4
-  _dustSpeed: 0.25
-  _dustFall: 0.03
-  _dustSize: 0.07
-  _sortingOrder: 7
 --- !u!1 &616058293
 GameObject:
   m_ObjectHideFlags: 0

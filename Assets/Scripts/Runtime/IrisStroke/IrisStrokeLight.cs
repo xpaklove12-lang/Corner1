@@ -33,7 +33,7 @@ namespace EyeMaze
         [Tooltip("첫 빛부터 마지막 빛까지 출발하는 데 걸리는 가장 긴 시간(초). 점이 많으면 사이가 이만큼으로 줄어든다")]
         [SerializeField, Min(0f)] private float _maxLaunchSeconds = 0.4f;
         [SerializeField, Min(0.01f)] private float _boltSize = 0.2f;
-        [SerializeField] private Color _boltColor = new Color(1f, 0.78f, 0.35f, 1f);
+        [SerializeField] private Color _boltColor = new Color(1f, 0.9f, 0.68f, 1f);
         [Tooltip("빛이 박히는 자리 (동공 반지름에 대한 비율)")]
         [SerializeField, Range(0f, 0.9f)] private float _impactPlace = 0.6f;
         [Tooltip("점이 하나뿐일 때 빛이 박히는 자리. 가운데에 가까워야 금이 동공 전체로 고르게 퍼진다")]
@@ -73,6 +73,8 @@ namespace EyeMaze
         public float GapFrom => _stub;
         /// <summary>끊긴 입구 길의 바깥쪽 끝. 점을 얻을수록 안쪽 끝에 가까워지고, 모두 얻으면 만난다</summary>
         public float GapTo => Mathf.Lerp(1f - _stub, _stub, _charge);
+        /// <summary>점을 모두 얻어 입구 길이 다 이어졌는지</summary>
+        public bool IsCharged => _charge >= 1f;
         /// <summary>이번 프레임에 빛이 동공에 박혀 동공이 움찔해야 하는지</summary>
         public bool WasHit { get; private set; }
         /// <summary>빛이 모두 박히고 금이 다 퍼져 깨질 때가 됐는지</summary>
