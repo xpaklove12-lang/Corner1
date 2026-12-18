@@ -13,9 +13,9 @@ namespace EyeMaze
     /// 판독기의 눈 아래에 늘 보이는 단서 화면과, 손잡이를 누르면 기계 뒤에서 미끄러져 나오는 명단 창.
     /// 명단을 꺼내면 시선이 그쪽으로 옮겨 간다. 맨 위의 카테고리 칸에서 알아낸 값을 골라 검색 버튼을 누르면 고른 값이 하나씩 빛 가루가 되어 명단으로 날아가고, 닿을 때마다 명단이 빠르게 바뀌며 줄다가 맞는 사람만 남는다. 고른 값이 적으면 사람이 너무 많아 명단이 나오지 않는다.
     /// 보고 온 눈은 오른쪽 창에 얻은 조각의 이름이 나오고, 누르면 단서 화면이 그 조각의 조사 글로 바뀌고 눈 안에 그 조각의 목소리가 떠오른다. 다시 누르면 단서 목록으로 돌아온다.
-    /// 추려진 사람을 고르면 주인 칸에 그 이름이 옅게 보이고, 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
+    /// 추려진 사람을 누르면 판독기 맨 위 이름 라벨에 그 이름이 적히고, 다시 누르면 지워진다. 라벨 옆 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
     /// 주인이 명단에 없는 눈은 알아낼 값을 모두 맞게 골라 처음 검색하면 해당하는 사람이 없다는 글이 잠시 깜빡이고, 그 뒤 동료가 찾아온다.
-    /// 음성추출 모듈이 끼워진 뒤에는 이름 줄을 음성 기록 창이 쓴다.
+    /// 음성추출 모듈이 끼워진 뒤에는 이름 라벨과 입력 버튼을 음성 기록 창이 쓴다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -36,8 +36,10 @@ namespace EyeMaze
         [SerializeField] private EyeReaderPanel _rosterPanel;
 
         [Header("보이는 눈")]
-        [Tooltip("단서 화면 맨 위의 이름 줄")]
+        [Tooltip("판독기 맨 위 이름 라벨의 글")]
         [SerializeField] private TMP_Text _nameLine;
+        [Tooltip("이름 라벨 옆의 입력 버튼")]
+        [SerializeField] private EyeReaderSubmit _submit;
         [Tooltip("모은 단서 목록")]
         [SerializeField] private TMP_Text _clues;
         [Tooltip("눈 오른쪽 창에 얻은 조각의 이름을 보이는 글")]
@@ -50,12 +52,6 @@ namespace EyeMaze
         [SerializeField] private Image _openMark;
         [Tooltip("밝은 바탕이 글자보다 바깥으로 나오는 여백 (가로, 세로)")]
         [SerializeField] private Vector2 _markPadding = new Vector2(8f, 3f);
-        [Tooltip("주인 칸의 글")]
-        [SerializeField] private TMP_Text _ownerText;
-        [Tooltip("고른 사람을 주인으로 적는 입력 버튼의 바탕")]
-        [SerializeField] private Image _enterBack;
-        [Tooltip("입력 버튼의 글")]
-        [SerializeField] private TMP_Text _enterText;
 
         [Header("탑승 명단")]
         [Tooltip("명단 맨 위의 카테고리 칸들")]
@@ -81,7 +77,6 @@ namespace EyeMaze
 
         [Header("제목 글")]
         [SerializeField] private TMP_Text _cluesTitle;
-        [SerializeField] private TMP_Text _ownerTitle;
         [SerializeField] private TMP_Text _rosterTitle;
         [SerializeField] private TMP_Text _nameColumn;
         [SerializeField] private TMP_Text _ageColumn;
@@ -100,8 +95,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _readHint;
         [Tooltip("조각 이름 옆에 붙여, 누르면 단서 목록으로 돌아간다고 알리는 글")]
         [SerializeField, SceneText] private string _returnHint;
-        [SerializeField, SceneText] private string _ownerLabel;
-        [SerializeField, SceneText] private string _enterLabel;
         [SerializeField, SceneText] private string _rosterLabel;
         [SerializeField, SceneText] private string _rosterHandleLabel;
         [SerializeField, SceneText] private string _nameLabel;
@@ -121,9 +114,9 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _noResultText;
         [Tooltip("검색이 끝났는데 남은 사람이 너무 많을 때의 글")]
         [SerializeField, SceneText] private string _tooManyText;
-        [Tooltip("입력한 이름이 맞았을 때 이름 줄과 주인 칸에 잠깐 나오는 글")]
+        [Tooltip("입력한 이름이 맞았을 때 이름 라벨에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _approvedText;
-        [Tooltip("입력한 이름이 틀렸을 때 이름 줄과 주인 칸에 잠깐 나오는 글")]
+        [Tooltip("입력한 이름이 틀렸을 때 이름 라벨에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _deniedText;
 
         [Header("검색")]
@@ -164,16 +157,14 @@ namespace EyeMaze
         [SerializeField] private Color _selectedBack = new Color(1f, 1f, 1f, 0.2f);
         [Tooltip("밝은 바탕을 깔아 흑백을 뒤집은 줄의 글자색")]
         [SerializeField] private Color _invertedInk = new Color(0.04f, 0.04f, 0.04f);
-        [Tooltip("누를 수 있을 때의 입력 버튼과 검색 버튼 바탕")]
+        [Tooltip("누를 수 있을 때의 검색 버튼 바탕")]
         [SerializeField] private Color _enterReadyBack = new Color(1f, 1f, 1f, 0.22f);
-        [Tooltip("누를 수 있는 입력 버튼과 검색 버튼을 가리켰을 때의 바탕")]
+        [Tooltip("누를 수 있는 검색 버튼을 가리켰을 때의 바탕")]
         [SerializeField] private Color _enterHoverBack = new Color(1f, 1f, 1f, 0.42f);
-        [Tooltip("누를 수 없을 때의 입력 버튼과 검색 버튼 바탕")]
+        [Tooltip("누를 수 없을 때의 검색 버튼 바탕")]
         [SerializeField] private Color _enterIdleBack = new Color(1f, 1f, 1f, 0.05f);
-        [Tooltip("누를 수 없을 때 입력 버튼과 검색 버튼 글의 진하기")]
+        [Tooltip("누를 수 없을 때 검색 버튼 글의 진하기")]
         [SerializeField, Range(0f, 1f)] private float _enterIdleAlpha = 0.3f;
-        [Tooltip("아직 적지 않고 고르기만 한 이름의 진하기")]
-        [SerializeField, Range(0f, 1f)] private float _previewAlpha = 0.45f;
 
         [Tooltip("조각 목록 위와 조각 이름 옆 안내 글, 들어가는 값 옆 사람 수의 색")]
         [SerializeField] private Color _hintInk = new Color(0.86f, 0.89f, 0.9f, 0.45f);
@@ -213,8 +204,6 @@ namespace EyeMaze
         private float _countDuration = 1f;
         private int _person = NONE;
         private int _shownEye = NONE;
-        // 마우스로 누를 수 있는 입력 버튼을 가리키고 있는지
-        private bool _enterHovered;
         // 마우스로 검색 버튼을 가리키고 있는지
         private bool _searchHovered;
         // 이름 줄에 승인이나 거부 글이 나와 있는지와 그 글
@@ -225,6 +214,9 @@ namespace EyeMaze
 
         /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 보이는 눈의 미로를 끝까지 보고 왔고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
         private bool CanWrite => _reader.SelectedSeen && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+
+        /// <summary>명단의 사람을 이름 라벨에 적을 수 있는지. 보이는 눈의 미로를 끝까지 보고 왔고, 아직 주인을 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
+        private bool CanChoose => _reader.SelectedSeen && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         /// <summary>카테고리 값을 고를 수 있는지. 미로를 보고 왔고 아직 주인을 맞히지 않은 눈에서, 검색하거나 판정을 알리는 중이 아닐 때다</summary>
         private bool CanPick => _reader.SelectedSeen && _step == NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict && !_reader.IsLocked;
@@ -265,7 +257,6 @@ namespace EyeMaze
             if (_reader.IsHeld) _rosterPanel.SetOpen(false);
             _reader.SetRosterView(roster);
 
-            _enterHovered = false;
             _searchHovered = false;
             _pickRay = null;
             if (usable && !ModalInput.Blocks(Modal.Encounter | Modal.Call))
@@ -279,6 +270,10 @@ namespace EyeMaze
                 PaintRows(NONE);
             }
             _reader.SetChoosing(_rosterPanel.IsOpen && CanWrite);
+            // 모듈이 있으면 음성 기록 창이 입력 버튼을 쓴다.
+            if (EyeReaderProgress.HasVoiceModule) return;
+            _submit.SetReady(CanWrite);
+            if (_submit.WasPressed && CanWrite) SubmitOwner();
         }
 
         void LateUpdate()
@@ -303,15 +298,14 @@ namespace EyeMaze
             _picker.Paint(_picks, _pickRay, _step != NONE && !_burst ? _used[_step] : NONE);
             if (_verdictShown != _reader.ShowsVerdict) WriteNameLine();
             _voice.Show(_openFragment != NONE ? _reader.SelectedFragments[_openFragment] : "");
-            PaintOwner();
             Color searchBack = !CanSearch ? _enterIdleBack : _searchHovered ? _enterHoverBack : _enterReadyBack;
             if (_searchBack.color != searchBack) _searchBack.color = searchBack;
             _searchButtonText.alpha = CanSearch ? 1f : _enterIdleAlpha;
         }
 
         /// <summary>
-        /// 조각 목록과 조사 글, 명단 손잡이, 카테고리 칸, 명단의 줄, 검색 버튼, 입력 버튼을 마우스로 가리키고 누르는 것을 읽는다.
-        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 펼친 조사 글, 고른 카테고리 값, 검색 시작, 고른 사람과 이름 판정, 줄과 손잡이 색을 바꾼다.
+        /// 조각 목록과 조사 글, 명단 손잡이, 카테고리 칸, 명단의 줄, 검색 버튼을 마우스로 가리키고 누르는 것을 읽는다.
+        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 펼친 조사 글, 고른 카테고리 값, 검색 시작, 고른 사람, 줄과 손잡이 색을 바꾼다.
         /// </summary>
         private void ReadMouse()
         {
@@ -341,14 +335,12 @@ namespace EyeMaze
 
             bool onRosterHandle = _rosterPanel.CanPress && Hits(_rosterPanel.Handle, ray);
             _rosterPanel.PaintHandle(onRosterHandle);
-            _enterHovered = rosterShown && CanWrite && Hits(_enterBack.rectTransform, ray);
             _searchHovered = rosterShown && CanSearch && Hits(_searchBack.rectTransform, ray);
 
             if (pressed)
             {
                 if (onRosterHandle) _rosterPanel.SetOpen(!rosterShown);
-                else if (hovered != NONE && hovered != _person) SelectPerson(hovered);
-                else if (_enterHovered) SubmitOwner();
+                else if (hovered != NONE && CanChoose) SelectPerson(hovered == _person ? NONE : hovered);
                 else if (_searchHovered) BeginSearch();
                 else if (onOpenText) OpenFragment(NONE);
                 else if (_hoveredFragment != NONE) OpenFragment(_hoveredFragment == _openFragment ? NONE : _hoveredFragment);
@@ -371,8 +363,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 명단에서 사람을 고른다.
-        /// person(명단 번호)을 사용하며, _person과 화면 글을 바꾼다.
+        /// 명단에서 고른 사람을 이름 라벨에 적거나 지운다.
+        /// person(명단 번호, 지우려면 -1)을 사용하며, _person과 화면 글을 바꾼다.
         /// </summary>
         private void SelectPerson(int person)
         {
@@ -695,8 +687,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서 화면 맨 위의 이름 줄을 쓴다. 판정을 알리는 동안에는 이름 대신 승인이나 거부 글을 쓴다.
-        /// 보이는 눈과 적은 이름, 판정을 사용하며, _nameLine의 글과 _verdictShown, _verdict를 바꾼다.
+        /// 판독기 맨 위 이름 라벨의 글을 쓴다. 맞힌 눈은 주인 이름을, 아니면 명단에서 고른 사람의 이름을 쓰고, 판정을 알리는 동안에는 승인이나 거부 글을 쓴다.
+        /// 보이는 눈과 적은 이름, 고른 사람, 판정을 사용하며, _nameLine의 글과 _verdictShown, _verdict를 바꾼다.
         /// </summary>
         private void WriteNameLine()
         {
@@ -707,7 +699,8 @@ namespace EyeMaze
                 : "";
             // 모듈이 있으면 음성 기록 창이 이름 줄을 쓴다.
             if (EyeReaderProgress.HasVoiceModule) return;
-            string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected)) : Strings.Scene(_unknownName);
+            string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected))
+                : _person != NONE ? Strings.Name(_manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
             _nameLine.text = _verdictShown ? _verdict
                 : _reader.HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";
         }
@@ -718,15 +711,12 @@ namespace EyeMaze
         /// </summary>
         private void Refresh()
         {
-            int eye = _reader.Selected;
             _shownEye = ShownKey();
             ReadPicks();
             _picker.Show(_reader.SelectedSeen, _picks);
             WriteNameLine();
             WriteClues();
             WriteFragments();
-            _ownerTitle.text = $"{NumberOf(eye)}  {Strings.Scene(_ownerLabel)}";
-            _enterText.text = Strings.Scene(_enterLabel);
             _rosterHandleText.text = Strings.Scene(_rosterHandleLabel);
             _rosterTitle.text = Strings.Scene(_rosterLabel);
             PassengerManifest.Passenger[] passengers = _manifest.Passengers;
@@ -937,24 +927,6 @@ namespace EyeMaze
                 bool selected = person != NONE && person == _person;
                 _rows[i].Paint(selected ? _selectedBack : person != NONE && person == hovered ? _hoverBack : _idleBack, selected ? _selectedInk : _ink);
             }
-        }
-
-        /// <summary>
-        /// 주인 칸에 적은 이름을 보인다. 판정을 알리는 동안에는 승인이나 거부 글을, 명단에서 사람을 골라 두었으면 그 이름을 옅게 보이고, 누를 수 있는지에 맞춰 입력 버튼을 칠한다.
-        /// 보이는 눈, 고른 사람, _verdict, _enterHovered를 사용하며, 주인 칸의 글과 진하기, 입력 버튼의 바탕색과 글의 진하기를 바꾼다.
-        /// </summary>
-        private void PaintOwner()
-        {
-            bool preview = CanWrite;
-            Color back = !preview ? _enterIdleBack : _enterHovered ? _enterHoverBack : _enterReadyBack;
-            if (_enterBack.color != back) _enterBack.color = back;
-            float ink = preview ? 1f : _enterIdleAlpha;
-            if (_enterText.alpha != ink) _enterText.alpha = ink;
-            string text = _verdictShown ? _verdict
-                : Strings.Name(preview ? _manifest.Passengers[_person].Name : EyeReaderProgress.OwnerOf(_reader.Selected));
-            if (_ownerText.text != text) _ownerText.text = text;
-            float alpha = preview ? _previewAlpha : 1f;
-            if (_ownerText.alpha != alpha) _ownerText.alpha = alpha;
         }
     }
 }

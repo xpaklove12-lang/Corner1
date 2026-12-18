@@ -12,7 +12,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 판독기 옆에서 꺼내 보는 출입기록 창. 위의 구역 탭을 누르면 그 구역 문의 기록이 시각 순서로 나온다.
-    /// 기록 속 이름을 누르면 보이는 눈의 주인으로 적히고, 모든 눈에 이름이 적히면 한꺼번에 맞는지 판정한다. 틀리면 어느 눈이 틀렸는지는 알리지 않는다.
+    /// 기록 속 이름을 누르면 보이는 눈의 주인으로 적히고, 모든 눈에 이름이 적힌 뒤 입력 버튼을 누르면 한꺼번에 맞는지 판정한다. 틀리면 어느 눈이 틀렸는지는 알리지 않는다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -72,6 +72,8 @@ namespace EyeMaze
         [Header("기계 화면")]
         [Tooltip("보이는 눈의 이름을 적는 글")]
         [SerializeField] private TMP_Text _nameLine;
+        [Tooltip("이름 라벨 옆의 입력 버튼")]
+        [SerializeField] private EyeReaderSubmit _submit;
 
         [Header("출입기록 창")]
         [SerializeField] private EyeReaderPanel _panel;
@@ -126,8 +128,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _refusedLabel;
 
         [Header("판정")]
-        [Tooltip("모든 눈에 이름이 적힌 뒤 판정이 나오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _judgeSeconds = 0.8f;
         [Tooltip("맞았을 때 승인 글이 이름 줄에 나와 있는 시간(초). 틀렸을 때의 시간은 판독기를 따른다")]
         [SerializeField, Min(0f)] private float _approvedSeconds = 2f;
 
@@ -160,9 +160,6 @@ namespace EyeMaze
         // 가리킨 이름이 있는 줄 번호와 그 이름 번호. 없으면 -1이다.
         private int _hoveredRow = NONE;
         private int _hoveredName = NONE;
-        // 판정까지 남은 시간과, 지금 적은 이름들을 이미 판정했는지
-        private float _judgeLeft;
-        private bool _judged = true;
         private float _approvedLeft;
 
         /// <summary>보이는 눈이 이름을 맞히는 눈들 가운데 몇 번째인지</summary>
@@ -171,8 +168,8 @@ namespace EyeMaze
         /// <summary>이름을 누를 수 있는지. 창이 나와 있고, 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
         private bool CanPickName => _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !_approved && !_reader.ShowsVerdict;
 
-        /// <summary>판정할 때가 됐는지. 모든 눈에 이름이 적혔고 그 이름들을 아직 판정하지 않았을 때다</summary>
-        private bool NeedsVerdict => !_judged && Array.IndexOf(_picks, NONE) < 0;
+        /// <summary>입력 버튼으로 판정할 수 있는지. 모든 눈에 이름이 적혔고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
+        private bool CanSubmit => Array.IndexOf(_picks, NONE) < 0 && !_approved && !_reader.ShowsVerdict && _approvedLeft <= 0f;
 
         void Start()
         {
@@ -201,7 +198,9 @@ namespace EyeMaze
                 _hoveredRow = _hoveredName = NONE;
                 _fragments.ClearHover();
             }
-            TickVerdict(Time.deltaTime);
+            _approvedLeft = Mathf.Max(0f, _approvedLeft - Time.deltaTime);
+            _submit.SetReady(CanSubmit);
+            if (_submit.WasPressed && CanSubmit) Judge();
         }
 
         void LateUpdate()
@@ -286,22 +285,15 @@ namespace EyeMaze
             int other = Array.IndexOf(_picks, name);
             if (other >= 0) _picks[other] = NONE;
             _picks[Eye] = same ? NONE : name;
-            _judged = false;
-            _judgeLeft = _judgeSeconds;
             GameSound.Play(SoundCue.Select);
         }
 
         /// <summary>
-        /// 모든 눈에 이름이 적히면 잠시 뒤 한꺼번에 판정한다. 모두 맞으면 모든 눈을 승인하고, 아니면 보이는 눈의 불빛으로 거부를 알린다.
-        /// dt와 적은 이름, 눈마다의 진짜 주인을 사용하며, _judged, _approved와 판독기에 적힌 주인을 바꾼다.
+        /// 적은 이름들을 한꺼번에 판정한다. 모두 맞으면 모든 눈을 승인하고, 아니면 보이는 눈의 불빛으로 거부를 알린다.
+        /// 적은 이름과 눈마다의 진짜 주인을 사용하며, _approved와 판독기에 적힌 주인을 바꾼다.
         /// </summary>
-        private void TickVerdict(float dt)
+        private void Judge()
         {
-            _approvedLeft = Mathf.Max(0f, _approvedLeft - dt);
-            if (!NeedsVerdict) return;
-            _judgeLeft -= dt;
-            if (_judgeLeft > 0f) return;
-            _judged = true;
             _approved = true;
             for (int i = 0; i < _owners.Length; i++) _approved &= _names[_picks[i]] == _owners[i];
             if (_approved)

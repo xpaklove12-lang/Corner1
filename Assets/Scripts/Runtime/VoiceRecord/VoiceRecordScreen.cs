@@ -12,7 +12,7 @@ namespace EyeMaze
     /// <summary>
     /// 다 들여다본 눈에서 추출한 말이 쌓이는 음성 기록 창. 창 위의 버튼으로 보이는 눈의 음성 기억을 추출한다.
     /// 버튼을 누르면 그 눈의 말들이 대화 순서와 상관없이 앞서 추출한 말 아래에 깨진 글자로 나타났다가 한 글자씩 제 글자로 바뀐다. 그동안 버튼이 추출한 만큼 차오르고, 눈 옆에 파형이 뛰고 눈의 빛이 떨린다.
-    /// 말 속의 이름을 누르면 보이는 눈의 주인으로 적히고, 모든 눈에 이름이 적히면 한꺼번에 맞는지 판정한다. 틀리면 어느 눈이 틀렸는지는 알리지 않는다.
+    /// 말 속의 이름을 누르면 보이는 눈의 주인으로 적히고, 모든 눈에 이름이 적힌 뒤 입력 버튼을 누르면 한꺼번에 맞는지 판정한다. 틀리면 어느 눈이 틀렸는지는 알리지 않는다.
     /// 채워진 줄은 끌어서 자유롭게 순서를 바꿀 수 있고, 순서는 판정하지 않는다.
     /// 판독기에 음성추출 모듈이 있을 때만 쓸 수 있고, 추출한 말과 적은 이름은 다른 씬에 다녀와도 남는다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
@@ -50,6 +50,8 @@ namespace EyeMaze
         [Header("기계 화면")]
         [Tooltip("보이는 눈의 이름을 적는 글")]
         [SerializeField] private TMP_Text _nameLine;
+        [Tooltip("이름 라벨 옆의 입력 버튼")]
+        [SerializeField] private EyeReaderSubmit _submit;
         [Tooltip("보이는 눈의 조각 목록과 단서 화면. 다른 컴포넌트가 맡는 판독기에서는 비워 둔다")]
         [SerializeField] private VoiceRecordFragments _fragments;
         [Tooltip("추출하는 동안 눈 옆에 보이는 파형")]
@@ -126,8 +128,6 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _slideSpeed = 600f;
 
         [Header("판정")]
-        [Tooltip("모든 눈에 이름이 적힌 뒤 판정이 나오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _judgeSeconds = 0.8f;
         [Tooltip("맞았을 때 승인 글이 이름 줄에 나와 있는 시간(초). 틀렸을 때의 시간은 판독기를 따른다")]
         [SerializeField, Min(0f)] private float _approvedSeconds = 2f;
 
@@ -190,9 +190,6 @@ namespace EyeMaze
         private bool _dragging;
         // 제자리로 가는 중인 줄이 있는지
         private bool _sliding;
-        // 판정까지 남은 시간과, 지금 적은 이름들을 이미 판정했는지
-        private float _judgeLeft;
-        private bool _judged;
         private float _approvedLeft;
 
         /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있을 때다</summary>
@@ -210,8 +207,9 @@ namespace EyeMaze
         /// <summary>이름을 누를 수 있는지. 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
         private bool CanPickName => _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !VoiceRecordProgress.Approved && !_reader.ShowsVerdict;
 
-        /// <summary>판정할 때가 됐는지. 모든 눈을 추출했고, 모든 눈에 이름이 적혔고, 그 이름들을 아직 판정하지 않았을 때다</summary>
-        private bool NeedsVerdict => !_judged && _eye == NONE && FilledRows() == _rows.Length && Array.IndexOf(VoiceRecordProgress.Picks, NONE) < 0;
+        /// <summary>입력 버튼으로 판정할 수 있는지. 모든 눈을 추출했고, 모든 눈에 이름이 적혔고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
+        private bool CanSubmit => _eye == NONE && FilledRows() == _rows.Length && Array.IndexOf(VoiceRecordProgress.Picks, NONE) < 0
+            && !VoiceRecordProgress.Approved && !_reader.ShowsVerdict && _approvedLeft <= 0f;
 
         void Start()
         {
@@ -227,8 +225,6 @@ namespace EyeMaze
                 Fill(_filled, content);
                 _rows[_filled++].Resolve();
             }
-            // 이름 판정을 하고 떠났으면 돌아와서 같은 이름들을 되풀이해 판정하지 않는다.
-            _judged = true;
         }
 
         void Update()
@@ -257,7 +253,9 @@ namespace EyeMaze
                 Drop();
             }
             SlideRows(Time.deltaTime);
-            TickVerdict(Time.deltaTime);
+            _approvedLeft = Mathf.Max(0f, _approvedLeft - Time.deltaTime);
+            _submit.SetReady(CanSubmit);
+            if (_submit.WasPressed && CanSubmit) Judge();
             if (_eye != NONE) TickExtract(Time.deltaTime);
             TickWave(Time.deltaTime);
         }
@@ -435,22 +433,15 @@ namespace EyeMaze
             int other = Array.IndexOf(picks, name);
             if (other >= 0) picks[other] = NONE;
             picks[Eye] = same ? NONE : name;
-            _judged = false;
-            _judgeLeft = _judgeSeconds;
             GameSound.Play(SoundCue.Select);
         }
 
         /// <summary>
-        /// 모든 눈에 이름이 적히면 잠시 뒤 한꺼번에 판정한다. 모두 맞으면 모든 눈을 승인하고, 아니면 보이는 눈의 불빛으로 거부를 알린다.
-        /// dt와 적은 이름, 눈마다의 진짜 주인을 사용하며, _judged, 승인됐다는 기억과 판독기에 적힌 주인을 바꾼다.
+        /// 적은 이름들을 한꺼번에 판정한다. 모두 맞으면 모든 눈을 승인하고, 아니면 보이는 눈의 불빛으로 거부를 알린다.
+        /// 적은 이름과 눈마다의 진짜 주인을 사용하며, 승인됐다는 기억과 판독기에 적힌 주인을 바꾼다.
         /// </summary>
-        private void TickVerdict(float dt)
+        private void Judge()
         {
-            _approvedLeft = Mathf.Max(0f, _approvedLeft - dt);
-            if (!NeedsVerdict) return;
-            _judgeLeft -= dt;
-            if (_judgeLeft > 0f) return;
-            _judged = true;
             int[] picks = VoiceRecordProgress.Picks;
             bool approved = true;
             for (int i = 0; i < _voices.Length; i++) approved &= _names[picks[i]] == _voices[i].Owner;
