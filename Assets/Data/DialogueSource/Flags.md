@@ -424,3 +424,76 @@ memo: 명단에 없는 눈의 조각. 실험 씬(VoiceExtract)도 쓴다. 단서
 ```
 
 조종석에 출발 신호가 켜져 있다. 손이 손잡이를 잡았다가 놓는다. 열린 문으로 연기가 밀려들지만, 문을 닫지 않는다.
+
+## flag entry01_diner
+
+```dialogue
+description: 출입기록 실험 눈 1 · 잠긴 식당
+source: 파편
+title: 잠긴 식당
+voice: 배고픈데… 아직 안 여나.
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '식당 문에서 거부됐다'를 얻는다
+```
+
+식당 정문 앞이다. 눈을 대자 문이 붉게 깜빡인다.
+
+## flag entry01_noon
+
+```dialogue
+description: 출입기록 실험 눈 1 · 점심 방송
+source: 파편
+title: 점심 방송
+voice: 됐다, 빨리 먹고 가야지.
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '배식 방송 직후 들어갔다'를 얻는다
+```
+
+"점심 배식을 시작합니다" 방송이 나온다. 방송이 끝나자마자 눈을 대고 들어간다.
+
+## flag entry02_clock
+
+```dialogue
+description: 출입기록 실험 눈 2 · 두 시 반
+source: 파편
+title: 두 시 반
+voice: 늦었다, 늦었어.
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '두 시 반을 막 넘겨 창고를 나왔다'를 얻는다
+```
+
+화물창고를 나서는 길이다. 벽시계가 두 시 반을 막 넘겼다.
+
+## flag entry02_crate
+
+```dialogue
+description: 출입기록 실험 눈 2 · 무거운 상자
+source: 파편
+title: 무거운 상자
+voice: 이걸 혼자 다 옮기라고?
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '창고 안에서 상자를 옮겼다'를 얻는다. 후보를 줄이지 않는 조각이다
+```
+
+창고 안에서 상자를 끌어 옮긴다.
+
+## flag entry03_lunch
+
+```dialogue
+description: 출입기록 실험 눈 3 · 식당을 나서며
+source: 파편
+title: 식당을 나서며
+voice: 잘 먹었다.
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '식당에서 나왔다'를 얻는다
+```
+
+식당 정문을 나선다. 뒤에서 배식대를 치우는 소리가 난다.
+
+## flag entry03_cargo
+
+```dialogue
+description: 출입기록 실험 눈 3 · 오후의 창고
+source: 파편
+title: 오후의 창고
+voice: 오후도 창고네.
+memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '화물창고에 들어갔다'를 얻는다
+```
+
+화물 출입구에 눈을 대고 들어간다.
+
