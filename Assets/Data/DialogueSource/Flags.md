@@ -497,3 +497,74 @@ memo: 출입기록 실험 씬(EntryLog)의 조각. 단서 '화물창고에 들�
 
 화물 출입구에 눈을 대고 들어간다.
 
+## flag msg01_shift
+
+```dialogue
+description: 마지막 메시지 실험 눈 1 · 교대 끝
+source: 파편
+title: 교대 끝
+voice: 드디어 끝.
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '일이 끝났다'를 얻는다
+```
+
+근무복을 벗고 교대 명단에 서명한다.
+
+## flag msg01_unsent
+
+```dialogue
+description: 마지막 메시지 실험 눈 1 · 못 보낸 말
+source: 파편
+title: 못 보낸 말
+voice: 어, 어…?
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '메시지를 보내다 끊겼다'를 얻는다
+```
+
+메시지를 쓰다 보내기를 누르는 순간 바닥이 크게 흔들린다. 글은 보이지 않는다.
+
+## flag msg02_calm
+
+```dialogue
+description: 마지막 메시지 실험 눈 2 · 괜찮은 척
+source: 파편
+title: 괜찮은 척
+voice: 괜히 걱정시키지 말자.
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '걱정시키지 않으려 했다'를 얻는다
+```
+
+메시지를 보내고 바로 화면을 끈다.
+
+## flag msg02_crate
+
+```dialogue
+description: 마지막 메시지 실험 눈 2 · 함께 든 상자
+source: 파편
+title: 함께 든 상자
+voice: 이것만 옮기고 가자.
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '화물칸에서 상자를 함께 들었다'를 얻는다
+```
+
+화물칸에서 다른 사람과 상자를 함께 든다.
+
+## flag msg03_boxes
+
+```dialogue
+description: 마지막 메시지 실험 눈 3 · 쌓인 상자
+source: 파편
+title: 쌓인 상자
+voice: 언제 다 하냐, 이거.
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '화물칸에서 상자를 정리했다'를 얻는다
+```
+
+화물칸에 쌓인 상자를 혼자 정리한다.
+
+## flag msg03_youngest
+
+```dialogue
+description: 마지막 메시지 실험 눈 3 · 막내
+source: 파편
+title: 막내
+voice: 다들 나만 애 취급이야.
+memo: 마지막 메시지 실험 씬(LastMessage)의 조각. 단서 '집안의 막내다'를 얻는다
+```
+
+가족사진 맨 앞에 선 가장 어린 아이를 바라본다.
