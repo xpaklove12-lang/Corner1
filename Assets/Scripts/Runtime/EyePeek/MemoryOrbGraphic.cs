@@ -109,6 +109,7 @@ namespace EyeMaze
         public float Lock { get; set; }
         /// <summary>봉인된 정도 (0 드러남 ~ 1 흰 껍질 안에 희미하게 비침)</summary>
         public float Seal { get; set; }
+        public float Reflection { get; set; }
         /// <summary>껍질에 금이 간 정도 (0~1)</summary>
         public float Crack { get; set; }
         /// <summary>껍질 조각이 흩어진 정도 (0~1). 0보다 크면 껍질 진하기는 Seal 대신 이 값으로 옅어진다</summary>
@@ -184,6 +185,11 @@ namespace EyeMaze
             }
 
             AddFan(vh, center, r * _coreScale * flicker, Fade(Color.white, tint.a * inner), Fade(white, 0f));
+            if (Reflection > 0f)
+            {
+                AddFan(vh, center, r * 2f, Fade(tint, Reflection), Fade(tint, 0f));
+                AddFan(vh, center, r * 0.48f, Fade(Color.white, Reflection * tint.a), Fade(tint, 0f));
+            }
             if (crack > 0f && shatter < 1f) AddCracks(vh, center, shellR, crack, Fade(Color.white, tint.a * (1f - shatter)));
 
             if (Gather > 0f && Gather < 1f) AddGather(vh, center, shellR, Gather, tint);

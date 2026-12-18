@@ -67,6 +67,7 @@ namespace EyeMaze
         /// <summary>감정 표현의 시선 피함. 동공 위치에만 더하고 크기는 바꾸지 않는다.</summary>
         public Vector2 EmotionShift { get => _emotionShift; set => _emotionShift = value; }
         public float TargetRadius => _fitMaze != null ? FitRadius() : Mathf.Lerp(_minRadius, _maxRadius, _person != null ? _person.Dilation : 0.5f);
+        public float SealRimWidth { get; set; }
 
         void OnEnable() { _drawnKey = int.MinValue; }
         void OnValidate() { _drawnKey = int.MinValue; EyeHooks.Repaint(); }
@@ -80,14 +81,22 @@ namespace EyeMaze
             else _shown = Mathf.MoveTowards(_shown, target, Time.deltaTime * 0.6f);
             if (Application.isPlaying && _pulse > 0f) _pulse = Mathf.MoveTowards(_pulse, 0f, Time.deltaTime * 1.6f);
 
-            int key = HashCode.Combine(_shown, _color, _pulse);
+            int key = HashCode.Combine(_shown, _color, _pulse, SealRimWidth);
             if (key == _drawnKey) return;
             _drawnKey = key;
             float r = _shown * (1f - 0.35f * Mathf.Sin(_pulse * Mathf.PI));
 
             if (_line != null)
             {
-                Shapes.SetBlob(_line, r * 2f);
+                if (SealRimWidth > 0f && SealRimWidth < r)
+                {
+                    Shapes.SetCircle(_line, r - SealRimWidth * 0.5f, 96);
+                    _line.widthMultiplier = SealRimWidth;
+                }
+                else
+                {
+                    Shapes.SetBlob(_line, r * 2f);
+                }
                 Shapes.SetColor(_line, _color);
                 _line.sortingOrder = 8;
             }

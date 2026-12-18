@@ -20,6 +20,10 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _overlay;
         [Tooltip("웃는 표정의 스프라이트")]
         [SerializeField] private Sprite _smileSprite;
+        [Tooltip("평상시 그림에만 사용할 재질. 비워 두면 각 그림의 기존 재질을 유지한다.")]
+        [SerializeField] private Material _calmMaterial;
+        private Material _faceMaterial;
+        private Material _overlayMaterial;
 
         [Header("글")]
         [Tooltip("서술이나 말에 이 중 하나가 있으면 웃는 표정이 된다")]
@@ -41,6 +45,12 @@ namespace EyeMaze
         void Awake()
         {
             _calmSprite = _face.sprite;
+            if (_calmMaterial != null)
+            {
+                _faceMaterial = _face.sharedMaterial;
+                _overlayMaterial = _overlay.sharedMaterial;
+                _face.sharedMaterial = _calmMaterial;
+            }
             Apply();
         }
 
@@ -73,13 +83,19 @@ namespace EyeMaze
 
         /// <summary>
         /// 웃는 표정이 나타난 정도를 두 그림에 칠한다. 바뀌는 중이 아니면 덧그림은 그리지 않는다.
-        /// _shown, 두 표정의 스프라이트, 내담자 그림의 색을 사용하며, 내담자 그림의 스프라이트와 덧그림의 스프라이트, 색, 보이는지를 바꾼다.
+        /// _shown, 두 표정과 내담자 그림의 색을 사용하며, 두 그림의 스프라이트, 평상시 재질, 색과 보이는지를 바꾼다.
         /// </summary>
         private void Apply()
         {
+            Sprite previous = _face.sprite;
             if (_shown <= 0f) _face.sprite = _calmSprite;
             else if (_shown >= 1f) _face.sprite = _smileSprite;
             bool toSmile = _face.sprite == _calmSprite;
+            if (_calmMaterial != null && previous != _face.sprite)
+            {
+                _face.sharedMaterial = toSmile ? _calmMaterial : _faceMaterial;
+                _overlay.sharedMaterial = toSmile ? _overlayMaterial : _calmMaterial;
+            }
             bool changing = _shown > 0f && _shown < 1f;
             _overlay.enabled = changing && _face.enabled;
             if (!changing) return;

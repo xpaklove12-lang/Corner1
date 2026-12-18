@@ -174,6 +174,7 @@ namespace EyeMaze
         private bool _metricPending;
         // 다음 스테이지에서 봉인된 동공이 다 닫힌 뒤 지난 시간
         private float _soulAppearT;
+        private bool _portraitIntro;
         private List<RingFlightStep> _path = new List<RingFlightStep>();
         private RingFlight _flight;
         private LineRenderer _orb;
@@ -216,6 +217,10 @@ namespace EyeMaze
         public int CurrentNode => _node;
         /// <summary>영혼이 노드에 붙어 있어 층을 돌리고 날릴 수 있는 상태인지</summary>
         public bool IsOnNode => _state == State.OnNode;
+        public NadiaMazeIdle EntryPortrait { private get; set; }
+        public float IntroBuildSecondsRemaining => _portraitIntro && _stageChange != null ? _stageChange.BuildSecondsRemaining : 0f;
+
+        private bool Arriving => _sceneFlow != null && _sceneFlow.IsArriving;
         /// <summary>영혼이 날아가거나 막혀 돌아오는 중인지</summary>
         public bool IsFlying => _state == State.Flying || _state == State.Returning;
 
@@ -224,13 +229,23 @@ namespace EyeMaze
         // 스테이지가 바뀔 때 영혼이 나타난 정도 (0~1). 봉인된 동공이 없으면 미로와 함께 나타난다.
         private float SoulAppear => _seal == null ? 1f : Mathf.Clamp01(_soulAppearT / _soulAppearSeconds);
 
+        /// <summary>초상화의 반사광 밝기 strength를 연결된 미로 동공에 전달한다.</summary>
+        public void SetPupilReflection(float strength)
+        {
+            if (_seal != null) _seal.Reflection = strength;
+        }
+
         void Start()
         {
             CreateOrb();
             // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
             if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
             Restart();
-            if (_introOnStart) BeginIntro();
+            if (_introOnStart)
+            {
+                if (EntryPortrait != null && EntryPortrait.isActiveAndEnabled) EntryPortrait.BeginEntry();
+                BeginIntro();
+            }
             else if (_seal != null) _seal.Show();
         }
 
@@ -349,6 +364,7 @@ namespace EyeMaze
         private void Restart()
         {
             EndMetric(false);
+            _portraitIntro = false;
             _metricPending = true;
             _maze.ResetTurns();
             _maze.ResetNodes();
@@ -368,6 +384,7 @@ namespace EyeMaze
         /// </summary>
         private void ReadInput()
         {
+            if (EntryPortrait != null && EntryPortrait.Entering) return;
             Keyboard kb = Keyboard.current;
             // 모은 단서를 읽는 동안에는 미로를 움직이지 않는다.
             if (kb == null || ModalInput.Blocks(Modal.Clues)) return;
@@ -578,10 +595,15 @@ namespace EyeMaze
             }
             else if (_state == State.Changing)
             {
-                // 새 미로는 동공이 다시 봉인되어 코어가 다 맺힌 뒤에 그 둘레부터 생긴다.
-                _stageChange.HoldForCore = _seal != null && !_seal.IsSealed;
-                // 앞 씬에서 넘어와 화면이 밝아지는 동안에는 장면을 시작 자리에서 기다리게 한다.
-                _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
+                if (_portraitIntro && _stageChange.HoldAtStart)
+                {
+                    if (EntryPortrait != null && EntryPortrait.WaitingForRipple) return;
+                    _stageChange.HoldAtStart = false;
+                    if (_seal != null) _seal.Reform();
+                }
+                else if (_stageChange.HoldAtStart) _stageChange.HoldAtStart = Arriving;
+                // 초상화 진입 때는 껍질이 닫히면 코어가 자라는 동안 둘레도 함께 박동한다.
+                _stageChange.HoldForCore = _seal != null && !(_portraitIntro ? _seal.IsClosed : _seal.IsSealed);
                 _stageChange.Tick(dt);
                 // 목소리는 동공이 다 깨져 구슬이 드러난 뒤에 시작한다.
                 AdvanceVoice(_stageChange.WaitingToAppear && !SealBreaking);
@@ -591,6 +613,9 @@ namespace EyeMaze
                 // 영혼은 동공이 다 닫힌 뒤에야 나타난다.
                 if (_seal != null && _seal.IsClosed) _soulAppearT += dt;
                 if (_stageChange.IsPlaying || SoulAppear < 1f) return;
+                if (_portraitIntro && (Arriving || (EntryPortrait != null && EntryPortrait.Entering)
+                    || (_seal != null && !_seal.IsSealed))) return;
+                _portraitIntro = false;
                 _state = State.OnNode;
             }
             else if (_state == State.Returning)
@@ -605,7 +630,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 씬을 시작할 때 첫 미로가 나타나는 장면을 시작한다. 옛 미로가 없는 것만 빼고 스테이지가 바뀔 때와 같이, 파동 뒤에 미로가 맺히고 빈 동공이 다시 봉인된 뒤 영혼이 나타난다.
-        /// 앞 씬에서 넘어와 화면이 밝아지는 중이면 미로를 숨긴 채 기다리고, 다 밝아진 뒤에 파동과 소리가 시작한다.
+        /// 첫 진입 초상화가 있으면 눈을 뜨는 도중 파동과 봉인을 함께 시작하고, 없으면 화면이 다 밝아지기를 기다린다.
         /// 씬 전환의 밝아지는 중인지를 사용하며, 스테이지 바뀜 장면, 봉인된 동공, _voiceStage, _soulAppearT, _state, _lastOrbPosition을 바꾼다.
         /// </summary>
         private void BeginIntro()
@@ -613,7 +638,8 @@ namespace EyeMaze
             _voiceStage = -1;
             _voiceStarted = false;
             _soulAppearT = 0f;
-            _stageChange.HoldAtStart = _sceneFlow != null && _sceneFlow.IsArriving;
+            _portraitIntro = EntryPortrait != null && EntryPortrait.Entering;
+            _stageChange.HoldAtStart = Arriving || _portraitIntro;
             _stageChange.HoldBeforeAppear = false;
             _stageChange.BeginAppear();
             if (_seal != null) _seal.Empty();

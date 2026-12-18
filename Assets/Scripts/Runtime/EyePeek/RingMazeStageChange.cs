@@ -99,6 +99,8 @@ namespace EyeMaze
 
         /// <summary>스테이지가 바뀌는 장면이 재생 중인지</summary>
         public bool IsPlaying => _t >= 0f;
+        /// <summary>영혼이 나타나는 시간을 제외하고 마지막 테두리가 다 맺힐 때까지 남은 초.</summary>
+        public float BuildSecondsRemaining => IsPlaying && _showNext ? Mathf.Max(0f, BuiltSeconds - _t) : 0f;
         /// <summary>새 미로가 다 맺힌 뒤 영혼이 나타난 정도(0~1). 장면 밖에서는 1이다.</summary>
         public float Appear { get; private set; } = 1f;
         /// <summary>참이면 옛 미로가 다 흩어진 뒤 새 미로가 나타나기 직전에서 멈춰 기다린다. 거짓이 되면 이어서 나타난다.</summary>

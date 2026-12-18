@@ -26,6 +26,8 @@ namespace EyeMaze
         [SerializeField] private Transform _core;
 
         [Header("봉인")]
+        [Tooltip("중앙 파편을 감싸는 동공 선의 굵기. 0이면 동공을 채운다")]
+        [SerializeField, Min(0f)] private float _rimWidth = 0.055f;
         [Tooltip("껍질과 구슬 지름 (원래 동공 지름에 대한 비율). 1이면 원래 동공과 같다")]
         [SerializeField, Min(0.01f)] private float _sizeScale = 1f;
         [Tooltip("다음 스테이지에서 금과 빛이 사라진 봉인 상태로 돌아오는 시간(초)")]
@@ -59,6 +61,7 @@ namespace EyeMaze
 
         /// <summary>껍질에 금이 간 정도 (0~1). 영혼이 동공에 닿은 뒤 플레이어가 올린다</summary>
         public float Crack { get; set; }
+        public float Reflection { set => _orb.Reflection = value; }
         /// <summary>껍질이 깨지는 중인지</summary>
         public bool IsBreaking => _phase == Phase.Breaking;
         /// <summary>동공이 깨진 채 비어 있어 다시 봉인해야 하는지</summary>
@@ -79,6 +82,16 @@ namespace EyeMaze
             _orb.enabled = false;
             _coreScale = _core.localScale;
             _coreLines = _core.GetComponentsInChildren<LineRenderer>(true);
+        }
+
+        void OnEnable()
+        {
+            _pupil.SealRimWidth = _rimWidth;
+        }
+
+        void OnDisable()
+        {
+            if (_pupil != null) _pupil.SealRimWidth = 0f;
         }
 
         void LateUpdate()

@@ -47,6 +47,7 @@ namespace EyeMaze
         private Color[] _baseColors;
         private float _alpha = 1f;
         private float _grow = 1f;
+        private Color _selectionTint = Color.white;
         private Color _restBaseColor;
         // 칸 모양 판의 테두리 점과 점마다의 누적 거리, 테두리를 따라 도는 빛. 칸 모양 판이 아니면 비어 있다.
         private List<Vector3> _runOutline;
@@ -255,6 +256,16 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// tint의 RGB로 회전 노드의 선택 색을 갱신하고 기존 진하기를 유지한다.
+        /// </summary>
+        public void SetSelectionTint(Color tint)
+        {
+            tint.a = 1f;
+            _selectionTint = tint;
+            Apply();
+        }
+
+        /// <summary>
         /// 지금 진하기와 커지는 정도를 그림에 적용한다. 처음 부를 때 스프라이트들의 원래 색을 기억한다.
         /// _alpha와 _grow를 사용하며, 스프라이트 색과 _body 크기를 바꾼다.
         /// </summary>
@@ -269,7 +280,7 @@ namespace EyeMaze
             }
             for (int i = 0; i < _sprites.Length; i++)
             {
-                Color color = _baseColors[i];
+                Color color = _baseColors[i] * _selectionTint;
                 color.a *= _alpha;
                 _sprites[i].color = color;
             }

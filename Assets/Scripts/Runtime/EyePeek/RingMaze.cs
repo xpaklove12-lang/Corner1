@@ -61,6 +61,8 @@ namespace EyeMaze
         [SerializeField] private Material _lineMaterial;
         [Tooltip("층 경계, 벽, 바깥 테두리 막대의 두께")]
         [SerializeField, Min(0.005f)] private float _wallWidth = 0.06f;
+        [SerializeField, Range(0f, 0.35f)] private float _penPressure = 0.16f;
+        [SerializeField, Range(1f, 1.8f)] private float _selectedWidthScale = 1.32f;
         [SerializeField] private Color _wallColor = Color.white;
         [Tooltip("고정 노드가 있는 층의 경계와 벽 색. 그 층은 벽과 뚫린 칸만 노드 밑에서 돈다")]
         [SerializeField] private Color _fixedRingWallColor = new Color(0.7f, 1f, 0.75f, 1f);
@@ -421,6 +423,18 @@ namespace EyeMaze
             _turns[ring] += delta;
             IsTurning = true;
         }
+
+        /// <summary>
+        /// 층이 지금 화면에 보이는 회전을 칸 단위로 읽는다. 도는 동안에는 실제 회전 쪽으로 따라가는 중간 값이다.
+        /// ring을 사용하며, 보이는 회전을 반환한다.
+        /// </summary>
+        public float ShownTurn(int ring) => _shownTurns[ring];
+
+        /// <summary>
+        /// 층 가운데 반지름을 미로 기준 로컬 거리로 읽는다.
+        /// ring을 사용하며, 반지름을 반환한다.
+        /// </summary>
+        public float RingMidRadius(int ring) => MidRadius(ring);
 
         /// <summary>
         /// 노드가 지금 보이는 위치를 계산한다. 회전 노드는 보이는 층 회전을 따른다.
@@ -894,13 +908,25 @@ namespace EyeMaze
                 Vector3 from = Shapes.Polar(radius, Mathf.Lerp(a0, a1, k / (float)segments));
                 Vector3 to = Shapes.Polar(radius, Mathf.Lerp(a0, a1, (k + 1) / (float)segments));
                 SpriteRenderer bar = PlaceBar($"{arcName} 조각 {k}", parent, from, to, color);
+                ApplyPenWidth(bar, false);
                 into?.Add(bar);
             }
         }
 
         /// <summary>
-        /// 층마다 경계와 벽 색을 칠한다. 고른 층은 고른 층 색, 고정 노드가 있는 층은 고정 층 색으로 칠한다.
-        /// 고른 층에는 띠를 깐다. 노드 그림은 고른 층이어도 바뀌지 않는다.
+        /// 막대의 로컬 위치와 selected를 사용해 필압과 선택 굵기를 세로 크기에 반영한다.
+        /// </summary>
+        private void ApplyPenWidth(SpriteRenderer bar, bool selected)
+        {
+            Vector3 p = bar.transform.localPosition;
+            float pressure = 0.68f * Mathf.Sin(p.x * 8f + p.y * 5f) + 0.32f * Mathf.Sin(p.y * 21f - p.x * 13f);
+            Vector3 scale = bar.transform.localScale;
+            scale.y = scale.x * (1f + pressure * _penPressure) * (selected ? _selectedWidthScale : 1f);
+            bar.transform.localScale = scale;
+        }
+
+        /// <summary>
+        /// 고른 층의 회전 벽과 회전 노드를 강조하고 고정 노드는 유지한다.
         /// _selectedRing과 Layout을 사용하며, _ringWalls와 _selectedBand를 바꾼다.
         /// </summary>
         private void PaintRings()
@@ -909,7 +935,18 @@ namespace EyeMaze
             {
                 bool selected = r == _selectedRing;
                 Color color = selected ? _selectedWallColor : RingMazeRules.HasFixedNodes(Layout, r) ? _fixedRingWallColor : _wallColor;
-                foreach (SpriteRenderer bar in _ringWalls[r]) bar.color = color;
+                foreach (SpriteRenderer bar in _ringWalls[r])
+                {
+                    bar.color = color;
+                    ApplyPenWidth(bar, selected);
+                }
+            }
+
+            for (int i = 0; i < _nodeViews.Length; i++)
+            {
+                var node = Layout.Node(i);
+                if (node.Kind == RingNodeKind.Rotating)
+                    _nodeViews[i].SetSelectionTint(node.Ring == _selectedRing ? _selectedWallColor : Color.white);
             }
 
             _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
