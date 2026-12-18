@@ -201,6 +201,11 @@ namespace EyeMaze
 
         // 목소리 줄 수와 대화창이 올라오는 시각
         private int LineCount => _stages[_stage].Lines.Count;
+
+        /// <summary>
+        /// 풀어낸 stage의 조각을 fragment로 정하고 조합에서 교체할 이전 조각 이름을 반환한다.
+        /// </summary>
+        public string SelectFragment(int stage, string fragment) => _stages[stage].SelectFragment(fragment);
         private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
 
         void Awake()

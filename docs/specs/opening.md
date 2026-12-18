@@ -11,8 +11,8 @@ flowchart TD
     T[제목 화면 OPEN-11] -->|게임 시작 버튼| A
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
-    A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[장소 선택 OPEN-10]
-    C --> D[고른 장소를 넣어 독백 계속 OPEN-10]
+    A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[이름을 묻는 기계에 응답 OPEN-10]
+    C --> D[세 독백이 합류하고 손가락이 박자를 두드림 OPEN-14]
     D --> B[첫 상담 시작]
     B -.->|마지막 씬 FacilityEnd의 기록을 다 씀| E[검은 화면과 타이틀로 돌아가기 OPEN-12]
     E -->|버튼| T
@@ -62,13 +62,13 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 - 찍히는 중에 아무 키를 누르면 그 줄이 바로 다 나오고, ▼가 보일 때 누르면 다음 줄로 넘어간다. 마우스 왼쪽 클릭과 패드 A 버튼도 같다.
 - Ctrl·Alt·Shift·Windows 키로는 넘어가지 않는다. Ctrl은 누르고 있으면 빨리감기다.
 
-### 기상 독백의 장소 선택 (OPEN-10)
+### 이름을 묻는 기계에 응답하기 (OPEN-10)
 
-기상 독백에서 어디인지 떠올리는 질문 뒤에 동면 챔버, 수영장, 냉동 창고를 고른다. 어느 답이든 진행하며 다음 독백에 고른 장소가 들어간다.
+FacilityCall에서 해동 직후 기계가 이름을 묻는다. 다시 떠올리거나, 기계에 되묻거나, 아무 말 없이 기다릴 수 있다. 어느 쪽이든 이름을 알 수 없고 기계는 주인공을 상담가라고 부른다.
 
 - 질문을 다 읽고 넘기면 같은 검은 화면에 세 선택지가 보인다. 숫자 1~3, 위아래 키 또는 W/S와 Space/Enter, 패드 십자키와 아래 버튼, 선택지 클릭으로 고른다.
 - 선택 중에는 일반 넘김과 빨리감기가 다음 줄로 넘어가지 않는다. 새로 시작하면 선택 결과가 초기화된다.
-- 고른 장소의 받침에 맞게 문장 끝이 이어진다. 선택에 따른 정오답과 이야기 분기는 없다.
+- 세 갈래가 합류한 뒤 주인공의 손가락이 팔걸이를 두 번, 한 박자 쉬고 한 번 두드린다. 나디아가 팔에 관해 답할 때 같은 박자가 눈 안에서 들린다. [눈 속의 두 기억](eye-peek.md)에서 한 번의 응답이 무엇인지 확인할 수 있다.
 
 ### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-14)
 
@@ -146,7 +146,7 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 | OPEN-12 | `ReturnToTitle`, `MonitorUI.UpdateCloseAfterSave`, `MonitorUI.CloseNow`, `GameFlow.RecordEnded` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
-| OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |
+| OPEN-10 | `OpeningMonologue.Advance`, `DialogueSource/Facility_Call.md` |
 | OPEN-14 | `OpeningChoices.AdvanceLine`, `OpeningMonologue.Advance`, `EndingScript.IsWakeId` |
 
 ### 메모

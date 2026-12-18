@@ -15,6 +15,7 @@ namespace EyeMaze
         // 저장 누름으로 확정한 글자 수를 쓴 글자 수와 따로 둔다.
         private static readonly Dictionary<HologramProfile, int> _saved = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
+        private static readonly Dictionary<(HologramProfile, int), string> _variants = new Dictionary<(HologramProfile, int), string>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
         private static readonly List<string> _clueOrder = new List<string>();
         // 사람마다 실패로 끝난 상담 칸 번호
@@ -30,6 +31,7 @@ namespace EyeMaze
             public HashSet<HologramProfile> NameKnown { get; } = new HashSet<HologramProfile>(_nameKnown);
             public List<string> ClueOrder { get; } = new List<string>(_clueOrder);
             public Dictionary<HologramProfile, HashSet<int>> FailedSlots { get; } = CopyFailed(_failedSlots);
+            public Dictionary<(HologramProfile, int), string> Variants { get; } = new Dictionary<(HologramProfile, int), string>(_variants);
         }
 
         /// <summary>만난 순서대로 놓인 사람들</summary>
@@ -49,6 +51,7 @@ namespace EyeMaze
             _written.Clear();
             _saved.Clear();
             _consulted.Clear();
+            _variants.Clear();
             _nameKnown.Clear();
             _clueOrder.Clear();
             _failedSlots.Clear();
@@ -77,6 +80,8 @@ namespace EyeMaze
             Refill(_written, saved.Written);
             Refill(_saved, saved.Saved);
             Refill(_consulted, saved.Consulted);
+            _variants.Clear();
+            foreach (var pair in saved.Variants) _variants.Add(pair.Key, pair.Value);
             _nameKnown.Clear();
             _nameKnown.UnionWith(saved.NameKnown);
             _clueOrder.Clear();
@@ -240,13 +245,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 사람과의 상담을 한 번 마친 것으로 센다.
-        /// profile을 사용하며, _consulted를 바꾼다.
+        /// 사람 profile의 slot번째 상담을 마칠 때 정한 문구 키를 반환한다. 기본 기록은 null이다.
+        /// </summary>
+        public static string VariantOf(HologramProfile profile, int slot) =>
+            _variants.TryGetValue((profile, slot), out string key) ? key : null;
+
+        /// <summary>
+        /// profile의 상담 수를 늘리고 완료 순간의 문구 키를 고정해 이후 선택이 이전 기록을 바꾸지 않게 한다.
         /// </summary>
         public static void AddConsultation(HologramProfile profile)
         {
             if (profile == null) return;
-            _consulted[profile] = Consulted(profile) + 1;
+            int slot = Consulted(profile);
+            if (!SlotFailed(profile, slot))
+            {
+                string key = profile.SelectVariant(slot);
+                if (key != null) _variants[(profile, slot)] = key;
+            }
+            _consulted[profile] = slot + 1;
         }
     }
 }

@@ -428,9 +428,9 @@ note: 설비관리자 첫 상담 요약. 혼자 남은 시간에 모니터에 �
 note: 설비관리자 첫 상담이 실패로 끝났을 때 모니터에 써 넣는 글. 한 줄에 하나
 ```
 
-그녀는 사고 당일날 있었던 일을 숨긴 채로 마음의 문을 닫아 버렸다.
+사고 당시 승강기에 갇혀 배전실에 늦게 도착했다고 했다.
 
-이야기를 더는 들을 수 없을 것 같다.
+휴면 구역에 대해 내가 답을 재촉한 뒤 상담이 중단됐다.
 
 ## ui holo.record_title
 
@@ -715,3 +715,111 @@ note: 온전한 구슬을 고른 파편 보기 조작 안내
 ```
 
 A D  고르기   ·   Tab  닫기
+
+## ui hint.ring_select_outer
+
+```dialogue
+note: 링 미로 힌트. 화살표가 있는 층이 고른 층보다 바깥일 때
+```
+
+W 키로 이 층 고르기
+
+## ui hint.ring_select_inner
+
+```dialogue
+note: 링 미로 힌트. 화살표가 있는 층이 고른 층보다 안쪽일 때
+```
+
+S 키로 이 층 고르기
+
+## ui hint.ring_turn_cw
+
+```dialogue
+note: 링 미로 힌트. 고른 층을 시계 방향으로 돌릴 횟수. {count}=남은 횟수
+```
+
+D 키 {count}번
+
+## ui hint.ring_turn_ccw
+
+```dialogue
+note: 링 미로 힌트. 고른 층을 반시계 방향으로 돌릴 횟수. {count}=남은 횟수
+```
+
+A 키 {count}번
+
+## ui hint.ring_launch
+
+```dialogue
+note: 링 미로 힌트. 층이 다 맞았을 때
+```
+
+Space 키로 날리기
+
+## ui hint.ring_stuck
+
+```dialogue
+note: 링 미로 힌트. 더 갈 길이 없을 때
+```
+
+갇혔다. R 키로 다시 시작
+
+## ui focus.fork
+
+왼쪽 위 나디아의 손   ·   오른쪽 아래 통신음   ·   H 길 찾기
+
+## ui focus.hand.guide
+
+나디아의 손으로   ·   H 통신음 길 보기
+
+## ui focus.radio.guide
+
+통신음으로   ·   H 길 안내 끄기
+
+## ui focus.hand.ready
+
+Space로 나디아의 손을 따라간다   ·   통신음은 사라진다
+
+## ui focus.radio.ready
+
+Space로 통신음을 따라간다   ·   손의 기억은 사라진다
+
+## ui focus.hand.alternate
+
+통신음으로 안내 중   ·   지금 쏘면 나디아의 손만 기억한다
+
+## ui focus.radio.alternate
+
+나디아의 손으로 안내 중   ·   지금 쏘면 통신음만 기억한다
+
+## ui holo.record.hand_ask
+
+배전실 사고로 스무 명을 잃은 뒤 자신을 탓하고 있다.
+
+고장 난 곳이 없을 때도 누군가 이름을 불러 줬으면 한다고 했다.
+
+개인 메모   다음에는 내가 먼저 안부를 물어보자.
+
+## ui holo.record.hand_wait
+
+사고 뒤 혼자 스무 명을 수습했다. 지금도 자신을 탓한다.
+
+다들 빨리 고치고 오라고만 했다고 말했다.
+
+개인 메모   단추를 잠글 동안 기다려 준 건 오늘이 처음일까.
+
+## ui holo.record.radio_ask
+
+사고 뒤 혼자 스무 명을 수습했다. 지금도 자신을 탓한다.
+
+말을 못 할 때 한 번 두드려 응답하는 신호를 확인해 주었다.
+
+개인 메모   내가 그 신호를 안다는 데 나디아도 놀랐다.
+
+## ui holo.record.radio_wait
+
+사고 뒤 혼자 스무 명을 수습했다. 지금도 자신을 탓한다.
+
+조금 더 이야기해도 되겠느냐고 먼저 물었다.
+
+개인 메모   깨어나자마자 나는 누구에게 답했던 걸까.

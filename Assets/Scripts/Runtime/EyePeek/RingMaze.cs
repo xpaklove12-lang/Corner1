@@ -155,6 +155,7 @@ namespace EyeMaze
         private bool _previewDirty = true;
 
         public RingMazeLayout Layout => _stages[_stage].Layout;
+        public RingMemoryFork MemoryFork => _stages[_stage].MemoryFork;
         public Material LineMaterial => _lineMaterial;
         public float WallWidth => _wallWidth;
         public Color WallColor => _wallColor;

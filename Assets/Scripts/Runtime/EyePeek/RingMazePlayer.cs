@@ -391,16 +391,8 @@ namespace EyeMaze
             // 다음 씬으로 넘어가는 동안에는 다시 하지 않는다.
             if (_sceneFlow != null && _sceneFlow.IsLeaving) return;
 
-            if (kb.rKey.wasPressedThisFrame)
+            if (kb.rKey.wasPressedThisFrame && (IsOnNode || IsFlying))
             {
-                SkipVoice();
-                if (_fusion != null) _fusion.Stop();
-                if (_talk != null) _talk.Stop();
-                _setStep = -1;
-                _talking = false;
-                _stageChange.Stop();
-                // 마지막 스테이지가 흩어져 미로가 비었으면 그 스테이지를 다시 그린다.
-                if (_state == State.Cleared) _maze.LoadStage(_maze.Stage);
                 Restart();
                 if (_seal != null) _seal.Show();
                 return;
@@ -543,6 +535,8 @@ namespace EyeMaze
                         GameSound.Play(SoundCue.SoulLand);
                         break;
                     case RingFlightEnd.Pupil:
+                        RingMemoryExit exit = _maze.MemoryFork.Reached(_maze.Layout, _flight);
+                        if (exit != null && _fusion != null) _fusion.SelectExit(_maze.Stage, exit);
                         EndMetric(true);
                         _state = State.Arrived;
                         _arrivedTime = 0f;
@@ -1049,10 +1043,12 @@ namespace EyeMaze
             bool hitShown = false;
             // 미리보기는 다 돈 뒤의 회전으로 계산되므로, 층이 도는 동안 그리면 공보다 먼저 칸 단위로 튄다.
             bool settled = _state == State.OnNode && !_maze.IsTurning;
+            RingMemoryExit ready = null;
             _previewAlpha = settled ? Mathf.MoveTowards(_previewAlpha, 1f, Time.deltaTime / _previewFadeSeconds) : 0f;
             if (_previewAlpha > 0f)
             {
                 RingFlight flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
+                ready = _maze.MemoryFork.Reached(_maze.Layout, flight);
                 List<RingFlightStep> path = flight.Path;
                 bool wall = EndsAtWall(flight);
                 Color color = wall ? _previewBlockedColor : _previewColor;
@@ -1094,6 +1090,8 @@ namespace EyeMaze
             else HideGlow(_standGlowCasing, _standGlow);
             for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;
             if (!hitShown) HideGlow(_wallHitCasing, _wallHit);
+            if (_fusion != null)
+                _fusion.RoutePromptKey = IsOnNode || IsFlying ? _maze.MemoryFork.PromptKey(ready, _hint?.TargetExit) : "";
         }
 
         /// <summary>

@@ -133,8 +133,17 @@ namespace EyeMaze
             _shownTexts.Clear();
             foreach (DialogueScript.Choice choice in node.Choices)
             {
+                if (!Flags.AllSet(choice.Need)) continue;
                 _shown.Add(choice);
                 _shownTexts.Add(choice.Text);
+            }
+            if (_shown.Count == 0)
+            {
+                Debug.LogError($"[ClientTalk] {node.Id}에서 고를 수 있는 질문이 없습니다.", this);
+                _phase = Phase.Idle;
+                _dialogue.Close();
+                _voice.EndChorus(false);
+                return;
             }
             if (node.SituationLines.Count > 1)
             {
@@ -196,6 +205,7 @@ namespace EyeMaze
         /// </summary>
         private void FinishChoice()
         {
+            foreach (string flag in _choice.Set) Flags.Set(flag);
             if (!string.IsNullOrEmpty(_choice.Ending))
             {
                 BeginEnding(_choice.Ending);

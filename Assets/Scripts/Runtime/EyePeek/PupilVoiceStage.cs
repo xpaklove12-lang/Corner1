@@ -14,10 +14,21 @@ namespace EyeMaze
     {
         [Tooltip("얻는 조각의 플래그. Flags.csv의 voice를 눈에 띄우고, text를 이름 칸 없이 대화창 본문에 보인다")]
         [SerializeField] private string _flag;
+        private string _selectedFlag;
 
         /// <summary>떠다니는 속마음 글. Flags.csv의 voice 칸을 "/"로 나눈 줄들</summary>
-        public IReadOnlyList<string> Lines => Flags.VoiceOf(_flag);
+        public IReadOnlyList<string> Lines => Flags.VoiceOf(Flag);
         /// <summary>얻는 조각의 플래그 이름</summary>
-        public string Flag => _flag;
+        public string Flag => _selectedFlag ?? _flag;
+
+        /// <summary>
+        /// 실제 통과한 입구의 fragment를 이번 조각으로 사용하고, 이전 조각의 식별자를 반환한다.
+        /// </summary>
+        public string SelectFragment(string fragment)
+        {
+            string previous = Flag;
+            _selectedFlag = fragment;
+            return previous;
+        }
     }
 }

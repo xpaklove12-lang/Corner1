@@ -29,6 +29,11 @@ namespace EyeMaze
         public List<RingFlightStep> Path { get; } = new List<RingFlightStep>();
         public RingFlightEnd End { get; set; }
         public int Node { get; set; } = -1;
+
+        /// <summary>
+        /// 배치 layout을 기준으로 워프까지 마친 최종 동공 진입 칸을 반환한다. 미도착은 -1이다.
+        /// </summary>
+        public int PupilSector(RingMazeLayout layout) => End == RingFlightEnd.Pupil ? layout.Wrap(Path[Path.Count - 1].Sector) : -1;
     }
 
     /// <summary>스테이지 검사 결과. 검사했는지, 최소 수(풀 수 없으면 -1), 갇히는 상태 수, 갈 수 있는 상태 수를 담는다.</summary>

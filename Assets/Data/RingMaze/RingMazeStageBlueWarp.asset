@@ -21,10 +21,10 @@ MonoBehaviour:
     - _gaps: 04000000
       _walls: 0100000006000000
       _startTurn: 5
-    - _gaps: 0100000007000000
+    - _gaps: 010000000700000004000000
       _walls: 020000000500000006000000
       _startTurn: 3
-    - _gaps: 06000000
+    - _gaps: 0600000003000000
       _walls: 06000000
       _startTurn: 7
     _nodes:
@@ -59,3 +59,20 @@ MonoBehaviour:
       _ringB: 0
       _sectorB: 6
     _startNode: 0
+  _memoryFork:
+    _promptKey: focus.fork
+    _exits:
+    - _sector: 6
+      _guideKey: focus.hand.guide
+      _readyKey: focus.hand.ready
+      _alternateKey: focus.hand.alternate
+      _fragment: fac_night_torch
+      _result: fac_key_self_wound
+      _talkScene: workbench_listen
+    - _sector: 3
+      _guideKey: focus.radio.guide
+      _readyKey: focus.radio.ready
+      _alternateKey: focus.radio.alternate
+      _fragment: fac_return_call
+      _result: fac_key_recognition
+      _talkScene: radio_listen

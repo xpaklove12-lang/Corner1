@@ -20,6 +20,23 @@ namespace EyeMaze
         [SerializeField] private string[] _recordKeys = { "holo.record.facility" };
         [Tooltip("상담이 실패로 끝났을 때 그 칸에 쓰는 글 key. 칸 순서는 상담 기록 글 key와 같다. 비우면 실패해도 상담 기록 글을 쓴다")]
         [SerializeField] private string[] _failRecordKeys = new string[0];
+        [Tooltip("상담을 마칠 때 위에서부터 처음 맞는 문구를 고른다. 실패한 칸은 실패용 문구를 우선한다.")]
+        [SerializeField] private RecordVariant[] _variants = System.Array.Empty<RecordVariant>();
+
+        [System.Serializable]
+        private sealed class RecordVariant
+        {
+            [Header("상담이 끝난 시점의 조건")]
+            [SerializeField, Min(0)] private int _slot;
+            [SerializeField] private string _requiredFlag;
+            [SerializeField] private string _key;
+
+            /// <summary>
+            /// 상담 번호 slot과 선택한 대답의 플래그가 맞으면 문구 키를, 아니면 null을 반환한다.
+            /// </summary>
+            public string Match(int slot) => slot == _slot && !string.IsNullOrEmpty(_requiredFlag)
+                && Flags.IsOn(_requiredFlag) ? _key : null;
+        }
 
         [Header("단서")]
         [Tooltip("상담 칸마다 그 상담에서 생기는 구슬 플래그 id를 쉼표로 잇는다. 칸 순서는 상담 기록 글 key와 같다. 구슬이 생기면 그 칸에 제목이 한 줄씩 보인다")]
@@ -71,13 +88,26 @@ namespace EyeMaze
         public int SlotCount => _recordKeys.Length;
 
         /// <summary>
+        /// 완료할 상담 번호 slot에서 현재 대화 조건에 맞는 첫 문구 키를 반환한다. 기본 기록은 null이다.
+        /// </summary>
+        public string SelectVariant(int slot)
+        {
+            foreach (RecordVariant candidate in _variants)
+            {
+                string key = candidate.Match(slot);
+                if (!string.IsNullOrEmpty(key)) return key;
+            }
+            return null;
+        }
+
+        /// <summary>
         /// 상담 한 칸의 글을 줄바꿈으로 이어 가져온다. 실패로 끝난 칸이고 실패용 글 key가 있으면 그 글을 가져온다.
         /// slot, _recordKeys, _failRecordKeys, 그 칸의 실패 여부를 사용하며, 현재 언어 글(표에 없거나 칸 밖이면 빈 글)을 반환한다.
         /// </summary>
         public string SlotText(int slot)
         {
             if (slot < 0 || slot >= _recordKeys.Length) return "";
-            string key = _recordKeys[slot];
+            string key = HologramRecords.VariantOf(this, slot) ?? _recordKeys[slot];
             if (HologramRecords.SlotFailed(this, slot) && slot < _failRecordKeys.Length && !string.IsNullOrEmpty(_failRecordKeys[slot])) key = _failRecordKeys[slot];
             List<string> lines = Strings.Lines(key);
             return lines != null ? string.Join("\n", lines) : "";

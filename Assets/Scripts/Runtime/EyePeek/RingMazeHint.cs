@@ -131,9 +131,9 @@ namespace EyeMaze
         [SerializeField] private string _stuckKey = "hint.ring_stuck";
 
         private bool _on;
-        private RingMazeGuide _guide;
-        // 상태가 너무 많아 길잡이를 만들지 못한 배치. 같은 배치에서 다시 만들지 않는다.
-        private RingMazeLayout _failedLayout;
+        private int _exitIndex = -1;
+        private RingMazeLayout _guideLayout;
+        private readonly Dictionary<int, RingMazeGuide> _guides = new Dictionary<int, RingMazeGuide>();
         // 지금 보여 주는 길과 새로 찾은 길. 발사마다 층 회전, 노드, 사라진 노드를 담는다.
         private List<RingRouteStep> _route = new List<RingRouteStep>();
         private List<RingRouteStep> _found = new List<RingRouteStep>();
@@ -159,6 +159,8 @@ namespace EyeMaze
         private readonly List<Vector3> _points = new List<Vector3>();
         private readonly Vector4[] _pointData = new Vector4[MAX_POINTS];
         private readonly Vector4[] _runData = new Vector4[MAX_POINTS];
+
+        public RingMemoryExit TargetExit => _maze.MemoryFork.At(_exitIndex);
 
         void Update()
         {
@@ -200,6 +202,7 @@ namespace EyeMaze
         /// </summary>
         public void Hide()
         {
+            _exitIndex = -1;
             _on = false;
             _hasRoute = false;
             _stuck = false;
@@ -207,7 +210,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 켜고 끄는 키를 읽는다. 모은 단서를 읽는 동안이나 영혼이 미로에 없을 때는 켜지 않는다.
+        /// 안내 키 입력으로 입구별 길을 차례로 보여 주고 마지막 입구 다음에 끈다. 일반 판은 바로 끈다.
         /// Keyboard.current, _toggleKey, 플레이어 상태를 사용하며, _on과 마지막으로 길을 찾은 상태를 바꾼다.
         /// </summary>
         private void ReadInput()
@@ -215,12 +218,13 @@ namespace EyeMaze
             Keyboard kb = Keyboard.current;
             if (kb == null || _toggleKey == Key.None || ModalInput.Blocks(Modal.Clues)) return;
             if (!kb[_toggleKey].wasPressedThisFrame) return;
-            if (_on)
+            if (_on && _exitIndex + 1 >= _maze.MemoryFork.Count)
             {
                 Hide();
                 return;
             }
             if (!_player.IsOnNode && !_player.IsFlying) return;
+            if (_maze.MemoryFork.Count > 0) _exitIndex++;
             _on = true;
             _checkedNode = -1;
         }
@@ -274,17 +278,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 스테이지의 길잡이를 찾는다. 스테이지가 바뀌었으면 새로 만든다.
-        /// _maze.Layout과 _maxStates를 사용하며, 길잡이를 반환하고 _guide, _failedLayout을 바꾼다. 상태가 너무 많으면 null을 반환한다.
+        /// 현재 배치와 선택한 입구의 길잡이를 반환한다. 같은 판에서 힌트를 바꿀 때 이전 탐색 결과를 다시 쓴다.
+        /// 배치가 바뀌면 캐시를 비우며 탐색이 _maxStates를 넘으면 null을 저장한다.
         /// </summary>
         private RingMazeGuide Guide()
         {
             RingMazeLayout layout = _maze.Layout;
-            if (_guide != null && _guide.Layout == layout) return _guide;
-            if (_failedLayout == layout) return null;
-            _guide = RingMazeGuide.Build(layout, _maxStates);
-            if (_guide == null) _failedLayout = layout;
-            return _guide;
+            int sector = TargetExit?.Sector ?? -1;
+            if (_guideLayout != layout)
+            {
+                _guideLayout = layout;
+                _guides.Clear();
+            }
+            if (!_guides.TryGetValue(sector, out RingMazeGuide guide))
+            {
+                guide = RingMazeGuide.Build(layout, _maxStates, sector);
+                _guides.Add(sector, guide);
+            }
+            return guide;
         }
 
         /// <summary>

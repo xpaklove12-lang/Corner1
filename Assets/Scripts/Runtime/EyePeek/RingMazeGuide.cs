@@ -60,9 +60,9 @@ namespace EyeMaze
 
         /// <summary>
         /// 시작 상태에서 갈 수 있는 모든 상태를 살피고, 동공에서 거슬러 올라가며 상태마다 동공까지 남은 최소 수를 센다.
-        /// layout과 살필 최대 상태 수 maxStates를 사용하며, 만든 길잡이를 반환한다. 상태가 너무 많거나 노드가 없으면 null을 반환한다.
+        /// layout과 최대 상태 수 maxStates, 목표 칸 targetSector를 받아 길잡이를 반환한다. 음수는 모든 입구다. 상태가 너무 많거나 노드가 없으면 null이다.
         /// </summary>
-        public static RingMazeGuide Build(RingMazeLayout layout, int maxStates)
+        public static RingMazeGuide Build(RingMazeLayout layout, int maxStates, int targetSector = -1)
         {
             int sectors = layout.Sectors;
             int ringCount = layout.RingCount;
@@ -99,7 +99,8 @@ namespace EyeMaze
                 }
 
                 RingFlight flight = RingMazeRules.Fly(layout, turns, node, gone);
-                if (flight.End == RingFlightEnd.Pupil) next.Add(GOAL);
+                if (flight.End == RingFlightEnd.Pupil)
+                    next.Add(targetSector < 0 || flight.PupilSector(layout) == targetSector ? GOAL : NONE);
                 else if (flight.End == RingFlightEnd.Node) next.Add(Visit(code.Encode(turns, flight.Node, RingMazeRules.GoneAfter(layout, node, flight, gone)), orderOf, states));
                 else next.Add(NONE);
             }

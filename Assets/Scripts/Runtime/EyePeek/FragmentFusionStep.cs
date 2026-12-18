@@ -44,16 +44,32 @@ namespace EyeMaze
         [Tooltip("대화 장면마다 따로 띄우는 심정. 여기 없는 장면에서는 위의 대화 동안의 심정이 떠다닌다")]
         [SerializeField] private SceneThoughts[] _sceneThoughts;
 
+        private string[] _selectedInputs;
+        private RingMemoryExit _exit;
+
         /// <summary>합칠 조각들의 플래그</summary>
-        public IReadOnlyList<string> Inputs => _inputs;
+        public IReadOnlyList<string> Inputs => _selectedInputs ?? _inputs;
         /// <summary>합치는 동안 띄우는 의문 (씬 문구 key 또는 원문). 비어 있을 수 있다</summary>
         public string Question => _question ?? "";
         /// <summary>결론 구슬의 플래그</summary>
-        public string Result => _result;
+        public string Result => _exit?.Result ?? _result;
         /// <summary>결론 문장 (씬 문구 key 또는 원문)</summary>
         public string Conclusion => _conclusion;
         /// <summary>결론 뒤 내담자와 나누는 대화의 첫 장면 id. 비어 있으면 대화가 없다</summary>
-        public string TalkScene => _talkScene;
+        public string TalkScene => _exit?.TalkScene ?? _talkScene;
+
+        /// <summary>
+        /// 이번 조합의 기존 조각 previous만 exit의 조각으로 교체하고 그에 맞는 결론과 다음 대화를 선택한다.
+        /// 원본 조합 배열은 유지한다.
+        /// </summary>
+        public void SelectExit(string previous, RingMemoryExit exit)
+        {
+            _selectedInputs ??= (string[])_inputs.Clone();
+            int index = Array.IndexOf(_selectedInputs, previous);
+            if (index < 0) return;
+            _selectedInputs[index] = exit.Fragment;
+            _exit = exit;
+        }
         /// <summary>대화 동안 떠다니는 지금 내담자의 심정 (씬 문구 key 또는 원문). 비어 있을 수 있다</summary>
         public IReadOnlyList<string> TalkThoughts => _talkThoughts ?? Array.Empty<string>();
 
