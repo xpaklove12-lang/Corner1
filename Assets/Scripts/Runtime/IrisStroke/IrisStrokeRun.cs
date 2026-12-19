@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 완성된 선을 따라 시작점에서 동공까지 달려가는 빛의 진행. 처음에는 느리고 갈수록 빨라지며, 선의 길이와 상관없이 정해진 시간에 닿는다.
-    /// 지나온 길은 완성 색으로 남는다. 그림은 IrisStrokeView가 그린다.
+    /// 막 지나간 길은 하얗게 뜨겁고, 시간이 지나며 완성 색으로 식는다. 그림은 IrisStrokeView가 그린다.
     /// </summary>
     [Serializable]
     public class IrisStrokeRun
@@ -18,8 +18,16 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _seconds = 0.8f;
         [Tooltip("갈수록 빨라지는 정도. 1이면 같은 빠르기로 간다")]
         [SerializeField, Range(1f, 4f)] private float _speedUp = 1.6f;
-        [Tooltip("빛이 지나간 선의 색")]
-        [SerializeField] private Color _color = new Color(1f, 0.78f, 0.36f, 1f);
+        [Tooltip("빛이 지나가고 다 식은 선의 색")]
+        [SerializeField] private Color _color = new Color(1f, 0.88f, 0.62f, 1f);
+        [Tooltip("빛이 막 지나간 선의 색")]
+        [SerializeField] private Color _hotColor = new Color(1f, 0.99f, 0.95f, 1f);
+        [Tooltip("빛이 지나간 선의 두께. 둘레의 빛은 Glow가 그린다")]
+        [SerializeField, Min(0.01f)] private float _width = 0.07f;
+        [Tooltip("막 지나간 자리가 다 식는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _coolSeconds = 0.7f;
+        [Tooltip("빛이 동공에 닿을 때 선 전체가 밝아졌다 가라앉는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _flareSeconds = 0.4f;
         [Tooltip("맨 앞에서 달리는 빛의 색")]
         [SerializeField] private Color _headColor = new Color(1f, 0.95f, 0.8f, 1f);
         [Tooltip("맨 앞에서 달리는 빛의 크기")]
@@ -28,8 +36,14 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _headGrowth = 0.035f;
 
         private float _time;
+        // 달리기 시작한 뒤의 시간. 동공에 닿은 뒤에도 흐른다.
+        private float _clock;
+        // 갈림길마다 빛이 지난 때
+        private readonly List<float> _passedAt = new List<float>();
 
-        /// <summary>빛이 지나간 선의 색</summary>
+        /// <summary>빛이 지나간 선의 두께</summary>
+        public float Width => _width;
+        /// <summary>빛이 지나가고 다 식은 선의 색</summary>
         public Color Color => _color;
         /// <summary>맨 앞에서 달리는 빛의 색</summary>
         public Color HeadColor => _headColor;
@@ -44,22 +58,53 @@ namespace EyeMaze
 
         /// <summary>
         /// 아직 달리지 않은 상태로 되돌린다.
-        /// 입력값은 없으며, _time, Passed, Along을 바꾼다.
+        /// 입력값은 없으며, _time, _clock, _passedAt, Passed, Along을 바꾼다.
         /// </summary>
         public void Reset()
         {
             _time = 0f;
+            _clock = 0f;
+            _passedAt.Clear();
             Passed = NOT_STARTED;
             Along = 0f;
         }
 
         /// <summary>
-        /// 빛을 선을 따라 나아가게 한다. 처음 부르면 시작점에서 출발하며 소리를 낸다.
-        /// 동공에서 끝나는 선 path, 두 갈림길 사이의 길이를 재는 length, 지난 시간 seconds를 사용하며, _time, Passed, Along을 바꾼다.
+        /// 빛을 선을 따라 나아가게 하고, 지난 자리를 식힌다. 처음 부르면 시작점에서 출발하며 소리를 낸다.
+        /// 동공에서 끝나는 선 path, 두 갈림길 사이의 길이를 재는 length, 지난 시간 seconds를 사용하며, _time, _clock, _passedAt, Passed, Along을 바꾼다.
         /// </summary>
         public void Tick(IReadOnlyList<int> path, Func<int, int, float> length, float seconds)
         {
+            _clock += seconds;
             if (HasArrived) return;
+            Advance(path, length, seconds);
+            while (_passedAt.Count <= Passed) _passedAt.Add(_clock);
+        }
+
+        /// <summary>
+        /// 그 순서의 갈림길이 아직 얼마나 뜨거운지 구한다. 막 지났으면 1이고 식으면 0이며, 빛이 동공에 닿으면 모두 한 번 달아올랐다 가라앉는다.
+        /// 갈림길의 순서 order와 _clock, _passedAt을 사용하며, 뜨거운 정도(0~1)를 반환한다.
+        /// </summary>
+        public float HeatAt(int order)
+        {
+            float heat = 1f - Mathf.Clamp01((_clock - _passedAt[order]) / _coolSeconds);
+            if (!HasArrived) return heat;
+            float flare = 1f - Mathf.Clamp01((_clock - _passedAt[_passedAt.Count - 1]) / _flareSeconds);
+            return Mathf.Max(heat, flare);
+        }
+
+        /// <summary>
+        /// 뜨거운 정도에 맞는 선의 색을 구한다.
+        /// heat(0~1)를 사용하며, 색을 반환한다.
+        /// </summary>
+        public Color ColorOf(float heat) => Color.Lerp(_color, _hotColor, heat);
+
+        /// <summary>
+        /// 빛이 지금 있는 자리를 구한다.
+        /// path, length, seconds를 사용하며, _time, Passed, Along을 바꾼다.
+        /// </summary>
+        private void Advance(IReadOnlyList<int> path, Func<int, int, float> length, float seconds)
+        {
             if (Passed == NOT_STARTED) GameSound.Play(SoundCue.SoulLaunch);
             _time += seconds;
             int last = path.Count - 1;

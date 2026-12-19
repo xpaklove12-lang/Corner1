@@ -64,6 +64,7 @@ MonoBehaviour:
     _glowColor: {r: 1, g: 0.9, b: 0.68, a: 1}
     _glowSize: 1.1
     _glowStrength: 0.3
+    _litStrength: 0.5
     _breath: 0.35
     _breathSeconds: 3
     _earnSeconds: 0.5
@@ -90,10 +91,19 @@ MonoBehaviour:
   _run:
     _seconds: 0.8
     _speedUp: 1.6
-    _color: {r: 1, g: 0.78, b: 0.36, a: 1}
+    _color: {r: 1, g: 0.88, b: 0.62, a: 1}
+    _hotColor: {r: 1, g: 0.99, b: 0.95, a: 1}
+    _width: 0.07
+    _coolSeconds: 0.7
+    _flareSeconds: 0.4
     _headColor: {r: 1, g: 0.95, b: 0.8, a: 1}
     _headSize: 0.24
     _headGrowth: 0.035
+  _glow:
+    _material: {fileID: 2100000, guid: a50b08df7885430a8e9705d2aa0758ec, type: 2}
+    _color: {r: 1, g: 0.85, b: 0.58, a: 1}
+    _reach: 0.36
+    _strength: {x: 0.35, y: 0.75}
   _light:
     _halo:
       _color: {r: 0.86, g: 0.93, b: 1, a: 1}

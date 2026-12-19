@@ -58,6 +58,8 @@ namespace EyeMaze
         [Header("완성")]
         [SerializeField] private IrisStrokeRun _run = new IrisStrokeRun();
 
+        [SerializeField] private IrisStrokeGlow _glow = new IrisStrokeGlow();
+
         [SerializeField] private IrisStrokeLight _light = new IrisStrokeLight();
 
         [Header("선이 쫓아가는 빠르기")]
@@ -112,6 +114,7 @@ namespace EyeMaze
             if (_board == null) return;
             _light.Release();
             _points.Release();
+            _glow.Release();
         }
 
         /// <summary>
@@ -156,6 +159,7 @@ namespace EyeMaze
             _sparkle.Prepare(transform, _sortingOrder + 15);
             _points.Prepare(transform, _material, _sortingOrder + 1, _sparkle);
             _points.Build(_drawing.transform, board, this);
+            _glow.Prepare(transform, _sortingOrder + 2);
             _light.Prepare(transform, _material, _sortingOrder, _sparkle);
             _light.Build(board, this);
             _appear.Begin(board, this);
@@ -164,7 +168,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 점과 동공의 빛, 금을 비우고 지금 그림을 통째로 떼어 준다. 다시 Build를 부를 때까지 Paint를 부르지 않는다.
+        /// 점과 선, 동공의 빛, 금을 비우고 지금 그림을 통째로 떼어 준다. 다시 Build를 부를 때까지 Paint를 부르지 않는다.
         /// 입력값은 없으며, 그림 묶음을 반환하고 _drawing을 비운다.
         /// </summary>
         public GameObject TakeDrawing()
@@ -173,6 +177,7 @@ namespace EyeMaze
             _drawing = null;
             _light.Clear();
             _points.Clear();
+            _glow.Clear();
             return drawing;
         }
 
@@ -227,8 +232,10 @@ namespace EyeMaze
             }
             _trace.Follow(_board.Path, target, progress, LinkLength, Time.deltaTime);
             if (HasArrived) RunLight();
+            _glow.Begin();
             PaintStroke(_own);
             if (_opposite != null) PaintStroke(_opposite);
+            _glow.End();
             _points.Paint(Time.deltaTime, _bounce, PassedColor, _appear.SpotAmount);
             _light.Tick(Time.deltaTime, _appear.CoreAmount);
             PaintPupil();
@@ -331,8 +338,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 홍채 가장자리에서 선 끝까지 선 하나를 그린다. 반대편 선은 모든 자리를 정반대로 옮겨 그린다. 선이 끝나면 달리는 빛이 지나간 곳부터 완성 색으로 바뀐다.
-        /// stroke와 _trace의 선, _run을 사용하며, stroke의 조각, 시작점, 선 끝, 달리는 빛을 바꾼다.
+        /// 홍채 가장자리에서 선 끝까지 선 하나를 그린다. 반대편 선은 모든 자리를 정반대로 옮겨 그린다. 선이 끝나면 달리는 빛이 지나간 곳부터 가늘고 뜨거운 빛줄기로 바뀐다.
+        /// stroke와 _trace의 선, _run을 사용하며, stroke의 조각, 시작점, 선 끝, 달리는 빛과 번지는 빛을 바꾼다.
         /// </summary>
         private void PaintStroke(Stroke stroke)
         {
@@ -353,15 +360,51 @@ namespace EyeMaze
             for (int i = 0; i < stroke.Parts.Count; i++)
             {
                 stroke.Parts[i].enabled = i < used && entered > 0f;
-                // 조각 0은 가장자리에서 시작점까지이고, 조각 i는 i번째 갈림길에서 끝난다.
-                Shapes.SetColor(stroke.Parts[i], i == 0 ? RimColor(stroke) : ColorAt(stroke, i));
+                PaintPart(stroke, i);
             }
             Shapes.SetColor(stroke.StartMark, ColorAt(stroke, 0));
-            Shapes.SetColor(stroke.Tip, _run.HasArrived ? _run.Color : stroke.Color);
+            Shapes.SetColor(stroke.Tip, ColorAt(stroke, path.Count - 1));
             stroke.Tip.transform.localPosition = tip;
-            stroke.StartMark.widthMultiplier = _startSize * entered;
+            stroke.StartMark.widthMultiplier = Mathf.Lerp(_startSize, _points.EarnedSize, RimAmount) * entered;
             stroke.Tip.widthMultiplier = _tipSize * entered;
             PaintRun(stroke);
+        }
+
+        /// <summary>
+        /// 선의 조각 하나를 칠한다. 달리는 빛이 다 지난 조각은 가늘고 뜨거운 빛줄기로, 지나는 중인 조각은 아직 지나지 않은 쪽만 원래 색으로 그린다.
+        /// stroke와 조각 번호 index, _run을 사용하며, 조각의 색과 두께, 모양, 번지는 빛을 바꾼다.
+        /// </summary>
+        private void PaintPart(Stroke stroke, int index)
+        {
+            LineRenderer part = stroke.Parts[index];
+            // 조각 0은 가장자리에서 시작점까지이고, 조각 i는 i번째 갈림길에서 끝난다.
+            if (index == 0)
+            {
+                part.widthMultiplier = Mathf.Lerp(_strokeWidth, _run.Width, RimAmount);
+                if (_run.Passed < 0)
+                {
+                    Shapes.SetColor(part, stroke.Color);
+                    return;
+                }
+                Shapes.SetColor(part, Color.Lerp(stroke.Color, ColorAt(stroke, 0), RimAmount));
+                _glow.Add(part, _run.HeatAt(0) * RimAmount, _run.HeatAt(0));
+                return;
+            }
+            if (index <= _run.Passed)
+            {
+                float from = _run.HeatAt(index - 1);
+                float to = _run.HeatAt(index);
+                part.widthMultiplier = _run.Width;
+                part.startColor = _run.ColorOf(from);
+                part.endColor = _run.ColorOf(to);
+                _glow.Add(part, from, to);
+                return;
+            }
+            part.widthMultiplier = _strokeWidth;
+            Shapes.SetColor(part, stroke.Color);
+            if (!_run.IsRunning || index != _run.Passed + 1) return;
+            IReadOnlyList<int> path = _trace.Path;
+            SetLink(part, Side(stroke, path[index]), Side(stroke, path[index - 1]), 1f - _run.Along);
         }
 
         /// <summary>
@@ -397,8 +440,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 달리는 빛과, 빛이 지나고 있는 길에서 이미 완성 색으로 바뀐 부분을 그린다. 달리는 중이 아니면 숨긴다.
-        /// stroke와 _run, _runPoints, _trace의 선을 사용하며, stroke의 RunTrail과 RunHead를 바꾼다.
+        /// 달리는 빛과, 빛이 지나고 있는 길에서 이미 빛줄기로 바뀐 부분을 그린다. 달리는 중이 아니면 숨긴다.
+        /// stroke와 _run, _runPoints, _trace의 선을 사용하며, stroke의 RunTrail과 RunHead, 번지는 빛을 바꾼다.
         /// </summary>
         private void PaintRun(Stroke stroke)
         {
@@ -406,7 +449,14 @@ namespace EyeMaze
             stroke.RunHead.enabled = _run.IsRunning;
             if (!_run.IsRunning) return;
             IReadOnlyList<int> path = _trace.Path;
-            if (stroke.RunTrail.enabled) SetLink(stroke.RunTrail, Side(stroke, path[_run.Passed]), Side(stroke, path[_run.Passed + 1]), _run.Along);
+            if (stroke.RunTrail.enabled)
+            {
+                float heat = _run.HeatAt(_run.Passed);
+                SetLink(stroke.RunTrail, Side(stroke, path[_run.Passed]), Side(stroke, path[_run.Passed + 1]), _run.Along);
+                stroke.RunTrail.startColor = _run.ColorOf(heat);
+                stroke.RunTrail.endColor = _run.ColorOf(1f);
+                _glow.Add(stroke.RunTrail, heat, 1f);
+            }
             stroke.RunHead.transform.localPosition = RunPosition(stroke, _run.Passed, _run.Along);
             stroke.RunHead.widthMultiplier = _run.HeadSize(_runPoints);
         }
@@ -444,16 +494,13 @@ namespace EyeMaze
         private int Side(Stroke stroke, int index) => stroke.IsOpposite ? _board.Opposite(index) : index;
 
         /// <summary>
-        /// 선에서 그 순서의 갈림길까지 오는 곳의 지금 색을 구한다. 달리는 빛이 지났으면 완성 색이다.
+        /// 선에서 그 순서의 갈림길까지 오는 곳의 지금 색을 구한다. 달리는 빛이 지났으면 식어 가는 완성 색이다.
         /// stroke와 갈림길의 순서 order, _run을 사용하며, 색을 반환한다.
         /// </summary>
-        private Color ColorAt(Stroke stroke, int order) => order <= _run.Passed ? _run.Color : stroke.Color;
+        private Color ColorAt(Stroke stroke, int order) => order <= _run.Passed ? _run.ColorOf(_run.HeatAt(order)) : stroke.Color;
 
-        /// <summary>
-        /// 홍채 가장자리에서 시작점까지의 색을 구한다. 빛이 첫 길을 가는 동안 완성 색으로 물든다.
-        /// stroke와 _run을 사용하며, 색을 반환한다.
-        /// </summary>
-        private Color RimColor(Stroke stroke) => _run.Passed == 0 ? Color.Lerp(stroke.Color, _run.Color, _run.Along) : ColorAt(stroke, 1);
+        /// <summary>홍채 가장자리에서 시작점까지가 빛줄기로 바뀐 정도 (0~1). 빛이 첫 길을 가는 동안 바뀐다</summary>
+        private float RimAmount => _run.Passed < 0 ? 0f : _run.Passed == 0 ? _run.Along : 1f;
 
         /// <summary>
         /// 선의 조각을 번호로 찾고, 없으면 새로 만든다.
@@ -475,7 +522,7 @@ namespace EyeMaze
             Vector2 start = SpotPosition(Side(stroke, _board.Start));
             stroke.StartMark = NewBlob("시작점", 3, start, _startSize, color);
             stroke.Tip = NewBlob("선 끝", 4, start, _tipSize, color);
-            stroke.RunTrail = NewLine("빛이 지난 선", 4, _strokeWidth, _run.Color);
+            stroke.RunTrail = NewLine("빛이 지난 선", 4, _run.Width, _run.Color);
             stroke.RunHead = NewBlob("달리는 빛", 5, start, _run.HeadSize(0), _run.HeadColor);
             return stroke;
         }

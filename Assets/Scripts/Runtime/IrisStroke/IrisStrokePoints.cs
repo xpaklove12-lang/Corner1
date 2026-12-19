@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 선이 지나야 하는 점들의 그림. 밝은 심, 가는 고리, 둘레로 옅어지는 빛이 겹친 갇힌 빛이다.
-    /// 선이 지나면 고리가 퍼지며 사라지고, 심이 하얗게 번쩍인 뒤 선의 색으로 식는다. 선이 되돌아가면 거꾸로 다시 갇힌다.
+    /// 선이 지나면 고리가 퍼지며 사라지고, 심이 하얗게 번쩍인 뒤 선의 색으로 식는다. 달리는 빛이 지나면 다시 빛이 번진다. 선이 되돌아가면 거꾸로 다시 갇힌다.
     /// </summary>
     [Serializable]
     public class IrisStrokePoints
@@ -38,6 +38,8 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _glowSize = 1.1f;
         [Tooltip("가운데의 세기")]
         [SerializeField, Range(0f, 1f)] private float _glowStrength = 0.3f;
+        [Tooltip("완성된 선을 달리는 빛이 지난 뒤 남는 세기")]
+        [SerializeField, Range(0f, 1f)] private float _litStrength = 0.5f;
         [Tooltip("숨 쉬듯 세기가 오르내리는 폭 (세기에 대한 비율)")]
         [SerializeField, Range(0f, 1f)] private float _breath = 0.35f;
         [Tooltip("한 번 밝아졌다 어두워지는 시간(초)")]
@@ -67,6 +69,9 @@ namespace EyeMaze
         private Material _material;
         private IrisStrokeSparkle _sparkle;
         private int _order;
+
+        /// <summary>선이 지나간 점의 크기</summary>
+        public float EarnedSize => _earnedSize;
 
         /// <summary>
         /// 번지는 빛을 그릴 오브젝트를 만든다. 이미 만들었으면 그대로 쓴다.
@@ -118,13 +123,14 @@ namespace EyeMaze
         public void Release() => UnityEngine.Object.Destroy(_glowMesh);
 
         /// <summary>
-        /// 달리는 빛이 지난 점을 한 번 더 번쩍이게 하고 반짝임을 튀긴다.
-        /// 점의 갈림길 번호 index를 사용하며, 그 점의 Flare와 반짝임을 바꾼다.
+        /// 달리는 빛이 지난 점을 한 번 더 번쩍이게 하고 반짝임을 튀긴다. 그 뒤로 점에서 빛이 번진다.
+        /// 점의 갈림길 번호 index를 사용하며, 그 점의 Flare, IsLit와 반짝임을 바꾼다.
         /// </summary>
         public void Flash(int index)
         {
             Spot spot = _spots.Find(other => other.Index == index);
             spot.Flare = 1f;
+            spot.IsLit = true;
             _sparkle.Burst(spot.Core.transform.position, _burst, _glowColor);
         }
 
@@ -181,7 +187,7 @@ namespace EyeMaze
                 spot.ResizeRing(_ringSize * 0.5f * (1f + _ringSpread * (1f - left * left)) * (1f - _blockedSqueeze * squeeze) * shown);
             }
 
-            float strength = _glowStrength * breath * left + _flashGlow * Mathf.Max(flash, squeeze);
+            float strength = _glowStrength * breath * left + (spot.IsLit ? _litStrength : 0f) + _flashGlow * Mathf.Max(flash, squeeze);
             if (strength * shown > 0f) AddGlow(spot.Position, _glowSize * 0.5f * (1f + 0.4f * flash), Mathf.Min(1f, strength) * shown);
         }
 
@@ -243,6 +249,8 @@ namespace EyeMaze
             public float Amount { get; set; }
             /// <summary>달리는 빛이 지나며 번쩍인 뒤 남은 정도 (1~0)</summary>
             public float Flare { get; set; }
+            /// <summary>완성된 선을 달리는 빛이 지났는지</summary>
+            public bool IsLit { get; set; }
             /// <summary>마지막으로 이 점을 지난 선의 색</summary>
             public Color StrokeColor { get; set; } = Color.white;
 
