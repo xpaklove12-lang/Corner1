@@ -1046,7 +1046,6 @@ MonoBehaviour:
   _searchingText: scene.eyereader.searching.0
   _noResultText: scene.eyereader.no_result.0
   _tooManyText: scene.eyereader.too_many.0
-  _approvedText: scene.eyereader.approved.0
   _deniedText: scene.eyereader.denied.0
   _minPicks: 3
   _glowSeconds: 0.2
@@ -12023,7 +12022,6 @@ MonoBehaviour:
   _markPadding: {x: 4, y: 2}
   _nameLineLabel: scene.eyereader.name_line.0
   _unknownName: scene.eyereader.unknown.0
-  _approvedText: scene.eyereader.approved.0
   _deniedText: scene.voicerecord.denied.0
   _extractLabel: scene.voicerecord.extract.0
   _extractingLabel: scene.voicerecord.extracting.0
@@ -12045,7 +12043,6 @@ MonoBehaviour:
   _trembleRate: 14
   _dragDistance: 8
   _slideSpeed: 600
-  _approvedSeconds: 2
   _readyBack: {r: 1, g: 1, b: 1, a: 0.06}
   _hoverBack: {r: 1, g: 1, b: 1, a: 0.2}
   _idleBack: {r: 1, g: 1, b: 1, a: 0.015}
@@ -27239,7 +27236,6 @@ MonoBehaviour:
   _thoughtLine: {fileID: 1832000012}
   _nameLine: {fileID: 1833000008}
   _pupilMaterial: {fileID: 2100000, guid: 756335ff0091466db6be04a4d05deb04, type: 2}
-  _confirmedText: scene.namefound.confirmed.0
   _hushSeconds: 0.7
   _hearSeconds: 0.45
   _lastSeconds: 4.8
@@ -31533,7 +31529,6 @@ MonoBehaviour:
   _nameFlight: {fileID: 1046356623}
   _nameLineLabel: scene.eyereader.name_line.0
   _unknownName: scene.eyereader.unknown.0
-  _approvedText: scene.eyereader.approved.0
   _deniedText: scene.voicerecord.denied.0
   _invertedInk: {r: 0.04, g: 0.04, b: 0.04, a: 1}
   _approvedInk: {r: 0.02, g: 0.36, b: 0.14, a: 1}

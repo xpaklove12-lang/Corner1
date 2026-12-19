@@ -84,8 +84,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _nameLineLabel;
         [Tooltip("이름을 아직 적지 않은 눈의 이름 자리에 쓰는 글")]
         [SerializeField, SceneText] private string _unknownName;
-        [Tooltip("모든 눈의 이름이 맞았을 때 이름 줄에 잠깐 나오는 글")]
-        [SerializeField, SceneText] private string _approvedText;
         [Tooltip("하나라도 틀렸을 때 이름 줄에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _deniedText;
         [SerializeField, SceneText] private string _extractLabel;
@@ -129,10 +127,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _dragDistance = 8f;
         [Tooltip("자리를 비켜 주거나 놓은 줄이 제자리로 가는 빠르기(1초에 가는 거리)")]
         [SerializeField, Min(1f)] private float _slideSpeed = 600f;
-
-        [Header("판정")]
-        [Tooltip("맞았을 때 승인 글이 이름 줄에 나와 있는 시간(초). 틀렸을 때의 시간은 판독기를 따른다")]
-        [SerializeField, Min(0f)] private float _approvedSeconds = 2f;
 
         [Header("색")]
         [Tooltip("누를 수 있을 때의 추출 버튼 바탕")]
@@ -196,7 +190,6 @@ namespace EyeMaze
         private bool _dragging;
         // 제자리로 가는 중인 줄이 있는지
         private bool _sliding;
-        private float _approvedLeft;
 
         /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있을 때다</summary>
         private static bool IsReady => EyeReaderProgress.HasVoiceModule;
@@ -215,7 +208,7 @@ namespace EyeMaze
 
         /// <summary>입력 버튼으로 판정할 수 있는지. 추출하는 중이 아니고, 보이는 눈을 추출했고, 그 눈에 이름이 적혔고, 그 눈의 주인을 아직 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
         private bool CanSubmit => _eye == NONE && _reader.HasEye && VoiceRecordProgress.IsExtracted(Eye) && VoiceRecordProgress.Picks[Eye] != NONE
-            && !_reader.SelectedApproved && !_reader.ShowsVerdict && _approvedLeft <= 0f;
+            && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         void Start()
         {
@@ -253,7 +246,6 @@ namespace EyeMaze
                 Drop();
             }
             SlideRows(Time.deltaTime);
-            _approvedLeft = Mathf.Max(0f, _approvedLeft - Time.deltaTime);
             // 이름을 명단에서 찾는 때에는 이 창의 이름 칸을 쓰지 않는다.
             _nameFlight.gameObject.SetActive(EyeReaderProgress.NamesByVoice);
             if (EyeReaderProgress.NamesByVoice)
@@ -446,15 +438,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 눈에 적은 이름을 판정한다. 맞으면 그 눈을 승인하고, 틀리면 그 눈의 불빛으로 거부를 알린다. 틀려도 적은 이름은 남는다.
-        /// 보이는 눈의 적은 이름과 진짜 주인을 사용하며, 판독기에 적힌 주인과 _approvedLeft를 바꾼다.
+        /// 보이는 눈의 적은 이름과 진짜 주인을 사용하며, 판독기에 적힌 주인을 바꾼다.
         /// </summary>
         private void Judge()
         {
             bool approved = _names[VoiceRecordProgress.Picks[Eye]] == _voices[Eye].Owner;
             _reader.ShowVerdict(approved, _voices[Eye].Owner);
-            // 이름을 찾은 순간의 장면이 나오면 맞았다는 글과 소리는 그 장면이 낸다.
+            // 이름을 찾은 순간의 장면이 나오면 맞았다는 소리는 그 장면이 낸다.
             if (_reader.IsRevealing) return;
-            if (approved) _approvedLeft = _approvedSeconds;
             GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
         }
 
@@ -481,13 +472,12 @@ namespace EyeMaze
 #endif
 
         /// <summary>
-        /// 이름 줄에 쓸 글을 정한다. 판정을 알리는 동안에는 판정 글이고, 보이는 눈의 주인을 맞힌 뒤에는 이름이 승인 색이다.
+        /// 이름 줄에 쓸 글을 정한다. 틀렸다고 알리는 동안에는 거부 글이고, 보이는 눈의 주인을 맞힌 뒤에는 이름이 승인 색이다.
         /// 보이는 눈과 적은 이름, 판정 상태를 사용하며, 이름 줄의 글을 반환한다.
         /// </summary>
         private string NameLine()
         {
-            if (_approvedLeft > 0f) return Colored(Strings.Scene(_approvedText), _approvedInk);
-            if (_reader.ShowsVerdict) return Colored(Strings.Scene(_deniedText), _deniedInk);
+            if (_reader.ShowsVerdict && !_reader.SelectedApproved) return Colored(Strings.Scene(_deniedText), _deniedInk);
             int pick = VoiceRecordProgress.Picks[Eye];
             string line = Strings.Fill(Strings.Scene(_nameLineLabel), "name", pick == NONE ? Strings.Scene(_unknownName) : _names[pick]);
             return _reader.SelectedApproved ? Colored(line, _approvedInk) : line;

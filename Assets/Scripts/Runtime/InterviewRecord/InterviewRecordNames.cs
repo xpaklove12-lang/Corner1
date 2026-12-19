@@ -42,7 +42,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _nameLineLabel;
         [Tooltip("이름을 아직 적지 않은 눈의 이름 자리에 쓰는 글")]
         [SerializeField, SceneText] private string _unknownName;
-        [SerializeField, SceneText] private string _approvedText;
         [SerializeField, SceneText] private string _deniedText;
 
         [Header("색")]
@@ -184,14 +183,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이름 칸에 쓸 글을 정한다. 판정을 알리는 동안에는 판정 글이고, 주인을 맞힌 눈이면 그 이름이 승인 색이다.
+        /// 이름 칸에 쓸 글을 정한다. 틀렸다고 알리는 동안에는 거부 글이고, 주인을 맞힌 눈이면 그 이름이 승인 색이다.
         /// 보이는 눈과 적은 이름, 판정 상태를 사용하며, 이름 칸의 글을 반환한다.
         /// </summary>
         private string NameLine()
         {
             if (!_reader.HasEye) return "";
             bool approved = _reader.SelectedApproved;
-            if (_reader.ShowsVerdict) return Colored(Strings.Scene(approved ? _approvedText : _deniedText), approved ? _approvedInk : _deniedInk);
+            if (_reader.ShowsVerdict && !approved) return Colored(Strings.Scene(_deniedText), _deniedInk);
             string name = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected))
                 : _pick != NONE ? Strings.Name(_names[_pick]) : Strings.Scene(_unknownName);
             string line = Strings.Fill(Strings.Scene(_nameLineLabel), "name", name);

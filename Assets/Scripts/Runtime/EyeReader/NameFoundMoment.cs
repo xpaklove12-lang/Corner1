@@ -52,14 +52,10 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _sceneLine;
         [Tooltip("눈 안에서 떠오르는 마음의 소리. 부모의 가운데가 눈의 가운데다")]
         [SerializeField] private TMP_Text _thoughtLine;
-        [Tooltip("눈 아래에 적혔다가 동공으로 들어가는 주인 이름. 마지막에는 이름이 맞았다는 글을 쓴다")]
+        [Tooltip("눈 아래에 적혔다가 동공으로 들어가는 주인 이름.")]
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("동공이 움직이는 기계눈 재질 (EyePupil)")]
         [SerializeField] private Material _pupilMaterial;
-
-        [Header("문구")]
-        [Tooltip("이름이 맞았다는 글")]
-        [SerializeField, SceneText] private string _confirmedText;
 
         [Header("시간 (초)")]
         [Tooltip("주변이 어두워지며 눈으로 다가가는 시간")]
@@ -338,21 +334,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 초록 불을 켜고 이름이 맞았다는 글을 눈 아래에 쓴다.
-        /// _confirmedText를 사용하며, 이름 글과 장면의 단계를 바꾼다.
+        /// 초록 불을 켜 이름이 맞았다고 알린다.
+        /// _confirmSound를 사용하며, 장면의 단계를 바꾼다.
         /// </summary>
         private void BeginConfirm()
         {
             GameSound.Play(_confirmSound);
-            _nameLine.text = Strings.Scene(_confirmedText);
-            _nameLine.maxVisibleCharacters = int.MaxValue;
-            _nameLine.alpha = 1f;
-            PlaceName(0f);
             Enter(Step.Confirm);
         }
 
         /// <summary>
-        /// 이름이 맞았다는 글을 보이고, 끝나면 눈에서 물러나기 시작한다.
+        /// 초록 불을 잠시 보이고, 끝나면 눈에서 물러나기 시작한다.
         /// _time과 _confirmSeconds를 사용하며, 장면의 단계를 바꾼다.
         /// </summary>
         private void TickConfirm()
@@ -361,16 +353,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 글을 지우고 주변을 밝히며 눈에서 물러난다.
-        /// _time과 _leaveSeconds를 사용하며, 어두운 정도와 다가간 정도, 이름 글의 진하기를 바꾸고 끝나면 판독기를 다시 쓸 수 있게 한다.
+        /// 주변을 밝히며 눈에서 물러난다.
+        /// _time과 _leaveSeconds를 사용하며, 어두운 정도와 다가간 정도를 바꾸고 끝나면 판독기를 다시 쓸 수 있게 한다.
         /// </summary>
         private void TickLeave()
         {
             float part = Mathf.Clamp01(_time / _leaveSeconds);
             _dark = Mathf.Lerp(_darkFrom, 0f, part);
             _near = Mathf.Lerp(_nearFrom, 0f, part);
-            // 글이 밝아지는 기계 위에 겹쳐 보이지 않게 먼저 사라진다.
-            _nameLine.alpha = 1f - Mathf.Clamp01(part * 2f);
             if (part < 1f) return;
             _step = Step.None;
             Settle(_eye);

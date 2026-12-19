@@ -66,8 +66,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _waitingText;
         [Tooltip("판독기에 놓였지만 주인을 맞히지 않은 눈의 상태")]
         [SerializeField, SceneText] private string _readingText;
-        [Tooltip("주인을 맞힌 눈의 상태")]
-        [SerializeField, SceneText] private string _approvedText;
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
         [Tooltip("눈에 다녀온 뒤 알아낸 것을 정리한 글의 제목")]
@@ -272,17 +270,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 눈의 칸을 쓴다. 번호와 상태, 이름과 기본 정보, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
+        /// 고른 눈의 칸을 쓴다. 번호와 상태(주인을 맞힌 눈은 쓰지 않음), 이름과 기본 정보, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
         /// index(눈 번호)와 기록부, 실종자 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
         /// </summary>
         private string DetailOf(int index)
         {
             EyeLedger.Entry entry = _ledger.Entries[index];
             bool approved = IsApproved(entry);
-            string state = approved ? _approvedText : IsReading(entry) ? _readingText : _waitingText;
             _builder.Clear();
-            _builder.Append("<size=120%>").Append(Strings.Scene(_eyeLabel).Replace("{number}", Number(index))).Append("</size>  ")
-                .Append(Hint(Strings.Scene(state))).Append("\n\n");
+            _builder.Append("<size=120%>").Append(Strings.Scene(_eyeLabel).Replace("{number}", Number(index))).Append("</size>");
+            if (!approved) _builder.Append("  ").Append(Hint(Strings.Scene(IsReading(entry) ? _readingText : _waitingText)));
+            _builder.Append("\n\n");
             AppendRow(Strings.Scene(_nameLabel), approved ? Strings.Name(entry.Owner) : Strings.Scene(_unknownText));
             PassengerManifest.Passenger passenger = _ledger.PassengerOf(entry);
             for (int f = 0; f <= (int)EyeLedger.Field.Reporter; f++)

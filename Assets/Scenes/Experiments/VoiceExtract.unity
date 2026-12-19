@@ -4451,7 +4451,6 @@ MonoBehaviour:
   _markPadding: {x: 4, y: 2}
   _nameLineLabel: scene.eyereader.name_line.0
   _unknownName: scene.eyereader.unknown.0
-  _approvedText: scene.eyereader.approved.0
   _deniedText: scene.voicerecord.denied.0
   _extractLabel: scene.voicerecord.extract.0
   _extractingLabel: scene.voicerecord.extracting.0
@@ -4473,7 +4472,6 @@ MonoBehaviour:
   _trembleRate: 14
   _dragDistance: 8
   _slideSpeed: 600
-  _approvedSeconds: 2
   _readyBack: {r: 1, g: 1, b: 1, a: 0.06}
   _hoverBack: {r: 1, g: 1, b: 1, a: 0.2}
   _idleBack: {r: 1, g: 1, b: 1, a: 0.015}

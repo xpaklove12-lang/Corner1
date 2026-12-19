@@ -117,8 +117,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _noResultText;
         [Tooltip("검색이 끝났는데 남은 사람이 너무 많을 때 명단 자리에 나오는 글")]
         [SerializeField, SceneText] private string _tooManyText;
-        [Tooltip("입력한 이름이 맞았을 때 이름 라벨에 잠깐 나오는 글")]
-        [SerializeField, SceneText] private string _approvedText;
         [Tooltip("입력한 이름이 틀렸을 때 이름 라벨에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _deniedText;
 
@@ -194,7 +192,6 @@ namespace EyeMaze
         private bool _searchHovered;
         // 이름 줄에 승인이나 거부 글이 나와 있는지와 그 글
         private bool _verdictShown;
-        private string _verdict = "";
         // 해당 없음 글이 나온 뒤의 시간
         private float _noResultTime;
 
@@ -613,22 +610,20 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 판독기 맨 위 이름 라벨의 글을 쓴다. 맞힌 눈은 주인 이름을, 아니면 명단에서 고른 사람의 이름을 쓰고, 판정을 알리는 동안에는 승인이나 거부 글을 쓴다.
-        /// 보이는 눈과 적은 이름, 고른 사람, 판정을 사용하며, _nameLine의 글과 _verdictShown, _verdict를 바꾼다.
+        /// 판독기 맨 위 이름 라벨의 글을 쓴다. 맞힌 눈은 주인 이름을, 아니면 명단에서 고른 사람의 이름을 쓴다. 판정을 알리는 동안 맞았으면 이름이 승인 색이고, 틀렸으면 거부 글을 쓴다.
+        /// 보이는 눈과 적은 이름, 고른 사람, 판정을 사용하며, _nameLine의 글과 _verdictShown을 바꾼다.
         /// </summary>
         private void WriteNameLine()
         {
             _verdictShown = _reader.ShowsVerdict;
             bool approved = _reader.SelectedApproved;
-            _verdict = _verdictShown
-                ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{Strings.Scene(approved ? _approvedText : _deniedText)}</color>"
-                : "";
             // 이름을 음성 기록에서 고르는 동안에는 음성 기록 창이 이름 줄을 쓴다.
             if (EyeReaderProgress.NamesByVoice) return;
             string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected))
                 : _person != NONE ? Strings.Name(_manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
-            _nameLine.text = _verdictShown ? _verdict
+            string line = _verdictShown && !approved ? Strings.Scene(_deniedText)
                 : _reader.HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";
+            _nameLine.text = _verdictShown ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{line}</color>" : line;
         }
 
         /// <summary>
