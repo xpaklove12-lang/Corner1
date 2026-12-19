@@ -446,6 +446,8 @@ namespace EyeMaze
         {
             bool approved = _names[VoiceRecordProgress.Picks[Eye]] == _voices[Eye].Owner;
             _reader.ShowVerdict(approved, _voices[Eye].Owner);
+            // 이름을 찾은 순간의 장면이 나오면 맞았다는 글과 소리는 그 장면이 낸다.
+            if (_reader.IsRevealing) return;
             if (approved) _approvedLeft = _approvedSeconds;
             GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
         }

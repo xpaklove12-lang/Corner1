@@ -8,6 +8,10 @@ namespace EyeMaze
     /// </summary>
     public class EyeSocket : FieldInteractable
     {
+        private static readonly int PUPIL_SIZE = Shader.PropertyToID("_PupilSize");
+        private static readonly int LOOK = Shader.PropertyToID("_Look");
+        private static readonly int GLOW = Shader.PropertyToID("_Glow");
+
         [Header("연결")]
         [Tooltip("이 칸이 들어 있는 판독기")]
         [SerializeField] private EyeReader _reader;
@@ -38,6 +42,16 @@ namespace EyeMaze
         [Tooltip("들여다보고 온 뒤의 마음의 소리. 비우면 침묵으로 나온다")]
         [SerializeField, SceneText] private string _seenVoice;
 
+        [Header("마지막 순간")]
+        [Tooltip("이름을 찾은 순간 눈 아래에 나오는 상황 글")]
+        [SerializeField, SceneText] private string _lastScene;
+        [Tooltip("그때 눈 안에서 들리는 마음의 소리")]
+        [SerializeField, SceneText] private string _lastThought;
+        [Tooltip("그때 동공에 드러나는 감정")]
+        [SerializeField] private EyeFeeling _feeling;
+        [Tooltip("동공의 떨림과 시선이 움직이는 폭. 1이면 그 감정에 정해 둔 만큼이다")]
+        [SerializeField, Range(0f, 2f)] private float _feelingStrength = 1f;
+
         [Header("움직임")]
         [Tooltip("가리켰을 때 떠오르는 거리")]
         [SerializeField] private float _hoverLift = 0.12f;
@@ -62,6 +76,9 @@ namespace EyeMaze
         private float _pulse = 1f;
         private float _slide;
         private float _loaded = 1f;
+        // 동공을 바꿔 그리는 눈에서만 만들어지는 값 묶음과, 그때 홍채에 비치는 빛
+        private MaterialPropertyBlock _pupil;
+        private Color _pupilGlow;
 
         public override bool Available => _reader.CanPick(this);
         public override string Verb => Strings.Get("verb.look_into");
@@ -84,6 +101,14 @@ namespace EyeMaze
         public string Voice => _voice;
         /// <summary>들여다보고 온 뒤에 나오는 마음의 소리</summary>
         public string SeenVoice => _seenVoice;
+        /// <summary>이름을 찾은 순간 나오는 상황 글</summary>
+        public string LastScene => _lastScene;
+        /// <summary>이름을 찾은 순간 눈 안에서 들리는 마음의 소리</summary>
+        public string LastThought => _lastThought;
+        /// <summary>이름을 찾은 순간 동공에 드러나는 감정</summary>
+        public EyeFeeling Feeling => _feeling;
+        /// <summary>동공의 떨림과 시선이 움직이는 폭의 배율</summary>
+        public float FeelingStrength => _feelingStrength;
         /// <summary>렌즈 안의 불빛이 다 꺼졌는지</summary>
         public bool IsLightOff => _lightNow <= 0f;
 
@@ -179,13 +204,35 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 불빛 그림을 지금 색과 세기로 칠한다.
-        /// _tint, _lightNow, _pulse를 사용하며, 불빛 그림의 색과 투명도를 바꾼다.
+        /// 동공의 크기와 시선, 홍채에 비치는 빛을 바꿔 그린다. 한 번 부른 눈은 그 뒤로 불빛 그림 대신 홍채의 결에 불이 들어온다.
+        /// material(동공이 움직이는 재질), size(원래 동공이 1), look(홍채 반지름이 1인 자리), glow(불이 꺼져 있을 때 비치는 빛의 색과 세기)를 사용하며, 기계눈 그림의 재질과 그리는 값을 바꾼다.
+        /// </summary>
+        public void ShowPupil(Material material, float size, Vector2 look, Color glow)
+        {
+            if (_eye.sharedMaterial != material) _eye.sharedMaterial = material;
+            if (_pupil == null) _pupil = new MaterialPropertyBlock();
+            // 그림 자체의 값이 지워지지 않도록 지금 값에 덧쓴다.
+            _eye.GetPropertyBlock(_pupil);
+            _pupil.SetFloat(PUPIL_SIZE, size);
+            _pupil.SetVector(LOOK, look);
+            _pupilGlow = glow;
+            PaintLight();
+        }
+
+        /// <summary>
+        /// 불빛을 지금 색과 세기로 칠한다. 동공을 바꿔 그리는 눈은 불빛 그림이 동공을 덮지 않도록 홍채의 결만 빛나게 한다.
+        /// _tint, _lightNow, _pulse, _pupilGlow를 사용하며, 불빛 그림의 색과 투명도, 홍채의 빛을 바꾼다.
         /// </summary>
         private void PaintLight()
         {
             Color color = _tint;
             color.a = _lightNow * _pulse;
+            if (_pupil != null)
+            {
+                _pupil.SetColor(GLOW, _lightNow > 0f ? color : _pupilGlow);
+                _eye.SetPropertyBlock(_pupil);
+                color.a = 0f;
+            }
             _light.color = color;
         }
     }

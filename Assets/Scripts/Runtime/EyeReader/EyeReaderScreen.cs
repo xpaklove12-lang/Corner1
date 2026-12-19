@@ -686,7 +686,8 @@ namespace EyeMaze
         {
             bool approved = _reader.SubmitOwner(_manifest.Passengers[_person].Name);
             if (!approved) _person = NONE;
-            GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
+            // 이름을 찾은 순간의 장면이 나오면 맞은 소리는 그 장면이 낸다.
+            if (!_reader.IsRevealing) GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
             Refresh();
         }
 
