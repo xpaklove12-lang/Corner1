@@ -32,6 +32,8 @@ namespace EyeMaze
         [SerializeField] private EyeReaderButton[] _buttons = new EyeReaderButton[0];
         [Tooltip("몇 번째 눈이 보이는지 알리는 작은 등. 순서가 눈 번호다. 나중에 받는 눈은 등이 없어도 된다")]
         [SerializeField] private SpriteRenderer[] _lamps = new SpriteRenderer[0];
+        [Tooltip("작은 등마다 놓인 등 자리 그림. 작은 등과 같은 순서로 넣고, 지금 기계에 든 눈들의 자리만 보인다")]
+        [SerializeField] private SpriteRenderer[] _lampSockets = new SpriteRenderer[0];
 
         [Header("기계눈 들어오기")]
         [Tooltip("화면이 밝아지고 나서 첫 눈이 들어오기까지 쉬는 시간(초)")]
@@ -604,8 +606,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 안의 기계눈을 보일 눈 쪽으로 돌리고 작은 등을 칠한다. 이름을 맞힌 눈의 등은 초록으로 켠다.
-        /// dt, _turnTarget, _turnSeconds, _spacing, 적은 이름을 사용하며, _turn과 눈마다의 가로 자리, 등의 색과 밝기를 바꾼다.
+        /// 안의 기계눈을 보일 눈 쪽으로 돌리고 작은 등을 칠한다. 이름을 맞힌 눈의 등은 초록으로 켠다. 등 자리는 지금 기계에 든 눈들의 것만 보인다.
+        /// dt, _turnTarget, _turnSeconds, _spacing, _first, _batch, 적은 이름을 사용하며, _turn과 눈마다의 가로 자리, 등의 색과 밝기, 등 자리가 보이는지를 바꾼다.
         /// </summary>
         private void TickTurn(float dt)
         {
@@ -624,6 +626,7 @@ namespace EyeMaze
                 color.a = lamp;
                 _lamps[i].color = color;
             }
+            for (int i = 0; i < _lampSockets.Length; i++) _lampSockets[i].enabled = i >= _first && i < _first + _batch;
         }
 
         /// <summary>
