@@ -87,8 +87,13 @@ MonoBehaviour:
   _bounceReach: 0.2
   _bounceSeconds: 0.5
   _tipSize: 0.2
-  _reachSeconds: 0.5
-  _solvedColor: {r: 1, g: 0.93, b: 0.75, a: 1}
+  _run:
+    _seconds: 0.8
+    _speedUp: 1.6
+    _color: {r: 1, g: 0.78, b: 0.36, a: 1}
+    _headColor: {r: 1, g: 0.95, b: 0.8, a: 1}
+    _headSize: 0.24
+    _headGrowth: 0.035
   _light:
     _halo:
       _color: {r: 0.86, g: 0.93, b: 1, a: 1}
@@ -97,11 +102,9 @@ MonoBehaviour:
     _chargeSeconds: 0.35
     _beatSeconds: 0.5
     _stub: 0.15
-    _flySeconds: 0.45
-    _launchGap: 0.1
-    _maxLaunchSeconds: 0.4
-    _boltSize: 0.2
-    _boltColor: {r: 1, g: 0.9, b: 0.68, a: 1}
+    _strikeGap: 0.08
+    _maxStrikeSeconds: 0.25
+    _strikeColor: {r: 1, g: 0.9, b: 0.68, a: 1}
     _impactPlace: 0.6
     _singleImpactPlace: 0.35
     _burst: 8

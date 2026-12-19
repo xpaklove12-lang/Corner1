@@ -118,6 +118,17 @@ namespace EyeMaze
         public void Release() => UnityEngine.Object.Destroy(_glowMesh);
 
         /// <summary>
+        /// 달리는 빛이 지난 점을 한 번 더 번쩍이게 하고 반짝임을 튀긴다.
+        /// 점의 갈림길 번호 index를 사용하며, 그 점의 Flare와 반짝임을 바꾼다.
+        /// </summary>
+        public void Flash(int index)
+        {
+            Spot spot = _spots.Find(other => other.Index == index);
+            spot.Flare = 1f;
+            _sparkle.Burst(spot.Core.transform.position, _burst, _glowColor);
+        }
+
+        /// <summary>
         /// 모든 점을 그린다. 선이 지난 점은 번쩍인 뒤 선의 색으로 식고, 선이 막히면 남은 점의 고리가 두 번 조여들며 밝아진다.
         /// 지난 시간 seconds, 막힌 뒤 남은 정도 bounce(1~0), 점을 지난 선의 색을 알려 주는 strokeColor(지나지 않았으면 null), 나타난 정도를 알려 주는 appeared를 사용하며, 점의 그림과 반짝임을 바꾼다.
         /// </summary>
@@ -135,6 +146,7 @@ namespace EyeMaze
                 spot.IsEarned = passed.HasValue;
                 if (passed.HasValue) spot.StrokeColor = passed.Value;
                 spot.Amount = Mathf.MoveTowards(spot.Amount, spot.IsEarned ? 1f : 0f, seconds / (spot.IsEarned ? _earnSeconds : _returnSeconds));
+                spot.Flare = Mathf.MoveTowards(spot.Flare, 0f, seconds / _earnSeconds);
                 float breath = 1f + _breath * Mathf.Sin(Time.time / _breathSeconds * 2f * Mathf.PI + i * BREATH_OFFSET);
                 PaintSpot(spot, breath, spot.IsEarned ? 0f : squeeze, appeared(spot.Index));
             }
@@ -152,7 +164,7 @@ namespace EyeMaze
         {
             float amount = spot.Amount;
             // 얻을 때만 번쩍인다. 처음에 빠르게 밝아지고 천천히 식는다.
-            float flash = spot.IsEarned ? Mathf.Sin(Mathf.PI * Mathf.Sqrt(amount)) : 0f;
+            float flash = spot.IsEarned ? Mathf.Max(Mathf.Sin(Mathf.PI * Mathf.Sqrt(amount)), Mathf.Sin(Mathf.PI * Mathf.Sqrt(1f - spot.Flare))) : 0f;
 
             Color core = Color.Lerp(_coreColor, spot.StrokeColor, amount);
             Shapes.SetColor(spot.Core, Color.Lerp(core, Color.white, flash));
@@ -229,6 +241,8 @@ namespace EyeMaze
             public bool IsEarned { get; set; }
             /// <summary>갇힌 빛에서 선의 색으로 바뀐 정도 (0~1)</summary>
             public float Amount { get; set; }
+            /// <summary>달리는 빛이 지나며 번쩍인 뒤 남은 정도 (1~0)</summary>
+            public float Flare { get; set; }
             /// <summary>마지막으로 이 점을 지난 선의 색</summary>
             public Color StrokeColor { get; set; } = Color.white;
 
