@@ -109,7 +109,9 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 - 판독기의 "면담" 손잡이를 누르면 기록 일곱 건을 한 건씩 넘겨 본다. 기록 속 이름은 일부 글자가 유실됐고, 누를 수 없다.
 - 눈이 본 장면과 맞는 면담을 찾고, 거기서 알아낸 값으로 명단을 검색해 이름을 고른다. 주인은 그레타, 파벨, 미레아다.
 - 알 수 있는 값을 맞게 고르면 두세 명이 남는다. 이름의 남은 글자와 비고로 한 사람을 가린다.
-- 이 눈들을 받은 뒤에는 음성 손잡이가 나오지 않는다.
+- 이 눈들에서도 음성을 추출할 수 있다. 기록에 없는 날의 면담에서 주인이 한 말이 눈마다 세 줄씩 나온다. 어느 포로인지 확인하는 데만 쓰고, 듣지 않아도 이름을 찾을 수 있다. 음성 창 아래의 이름 칸은 보이지 않는다.
+- 이 눈들이 들어오면 앞의 네 눈에서 추출한 말은 음성 기록에서 사라진다.
+- 판독기 오른쪽 손잡이는 위에서부터 면담, 명단, 음성이다. 한 창을 꺼내 둔 동안 나머지 손잡이는 들어간다.
 
 ---
 
@@ -138,6 +140,7 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 - `HOLO-28` 씬의 5, 6번 눈에는 검색하면 "해당 없음"이 나오는 값(국적, 신체 특징)이 번호로 적혀 있다. 명단의 항목이나 값 순서를 바꾸면 함께 고친다.
 - `HOLO-28` 명단의 사람을 고치면 세 눈에서 네 명씩 남는지, 국적을 비웠을 때 다섯 명을 넘는지 다시 센다. 원고는 `docs/story/missing-persons.md`다.
 - `HOLO-31` 명단에 사람을 더하거나 고치면 면담 기록의 남은 글자에 맞는 이름이 늘지 않는지 함께 본다. 원고는 `docs/story/eyes-08-10.md`다.
+- `HOLO-31` 음성 창의 말은 씬에 적은 첫 눈(`VoiceRecordScreen._firstEye`)부터 순서대로다. 판독기의 눈 순서나 수를 바꾸면 함께 고친다.
 - `HOLO-29` 나라 이름은 명단의 국적 값과 같은 문구 줄을 쓴다. 나라를 더하면 명단의 국적 종류와 자료 창의 나라 목록을 같은 순서로 맞춘다.
 
 ### 하지 않는 것
@@ -168,7 +171,7 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 | HOLO-28 | `PassengerManifest.Matches`, `EyeReaderScreen.FindPeople` |
 | HOLO-29 | `AlliedArchiveWindow.PageOf`, `EyeReader.SetArchiveView` |
 | HOLO-30 | `VoiceRecordScreen.Judge`, `EyeReaderScreen.FindsUnlisted` |
-| HOLO-31 | `InterviewRecordScreen`, `EyeReader.ReceiveRecordEyes`, `EyeReaderProgress.NamesByVoice` |
+| HOLO-31 | `InterviewRecordScreen`, `VoiceRecordScreen.Refill`, `EyeReader.ReceiveRecordEyes`, `EyeReaderProgress.NamesByVoice` |
 
 ### 메모
 

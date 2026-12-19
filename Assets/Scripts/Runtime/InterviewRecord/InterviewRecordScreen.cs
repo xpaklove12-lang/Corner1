@@ -123,8 +123,7 @@ namespace EyeMaze
                 ReadBack();
             }
             else Hover(NONE);
-            // 음성 기록 창은 이때 쓰지 않으므로 같은 자리를 보는 시선을 이어 쓴다.
-            _reader.SetVoiceView(_panel.IsOpen);
+            _reader.SetInterviewView(_panel.IsOpen);
         }
 
         void LateUpdate()

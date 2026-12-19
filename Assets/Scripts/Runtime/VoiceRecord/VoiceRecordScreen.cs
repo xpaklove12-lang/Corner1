@@ -14,7 +14,8 @@ namespace EyeMaze
     /// 버튼을 누르면 그 눈의 말들이 대화 순서와 상관없이 앞서 추출한 말 아래에 깨진 글자로 나타났다가 한 글자씩 제 글자로 바뀐다. 그동안 버튼이 추출한 만큼 차오르고, 눈 옆에 파형이 뛰고 눈의 빛이 떨린다.
     /// 말 속의 이름을 누르면 보이는 눈의 주인으로 적히고, 입력 버튼을 누르면 보이는 눈의 이름만 맞는지 판정한다. 맞힌 눈은 승인되어 이름을 바꿀 수 없다.
     /// 채워진 줄은 끌어서 자유롭게 순서를 바꿀 수 있고, 순서는 판정하지 않는다.
-    /// 판독기에 음성추출 모듈이 있을 때만 쓸 수 있고, 추출한 말과 적은 이름은 다른 씬에 다녀와도 남는다.
+    /// 이름을 명단에서 찾는 눈에서는 말을 추출해 읽기만 하고, 창 아래의 이름 칸과 입력 버튼을 감춘다.
+    /// 판독기에 음성추출 모듈이 있을 때만 쓸 수 있고, 추출한 말과 적은 이름은 다른 씬에 다녀와도 남는다. 판독기의 눈들이 바뀌면 앞선 눈들의 말은 지워진다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -28,7 +29,7 @@ namespace EyeMaze
         {
             [Tooltip("음성 기록에 위에서부터 이 순서로 쌓인다. 대화 순서가 드러나지 않게 섞어 적는다")]
             [SerializeField, SceneText] private string[] _lines = new string[0];
-            [Tooltip("이 눈의 진짜 주인. 아래 이름 목록에 있는 이름과 똑같이 적는다")]
+            [Tooltip("이 눈의 진짜 주인. 아래 이름 목록에 있는 이름과 똑같이 적는다. 이름을 명단에서 찾는 눈은 비운다")]
             [SerializeField] private string _owner;
 
             public string[] Lines => _lines;
@@ -42,8 +43,10 @@ namespace EyeMaze
         [SerializeField] private GameFlow _flow;
 
         [Header("추출한 말")]
-        [Tooltip("눈마다의 말. 지금 판독기에 든 첫 눈부터 순서대로다")]
+        [Tooltip("눈마다의 말. 아래에 적은 눈부터 순서대로다")]
         [SerializeField] private Voice[] _voices = new Voice[0];
+        [Tooltip("첫 말이 판독기의 몇 번째 눈의 것인지. 첫 눈이 0이다")]
+        [SerializeField, Min(0)] private int _firstEye;
         [Tooltip("말 속에서 누를 수 있는 이름. 가짜 후보도 모두 적는다")]
         [SerializeField] private string[] _names = new string[0];
 
@@ -52,7 +55,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("이름 라벨 옆의 입력 버튼")]
         [SerializeField] private EyeReaderSubmit _submit;
-        [Tooltip("누른 이름이 이름 라벨로 날아가는 연출")]
+        [Tooltip("누른 이름이 이름 라벨로 날아가는 연출. 이름을 음성 기록에서 고르지 않는 때에는 이 오브젝트를 통째로 감추므로, 이름 라벨과 입력 버튼의 부모에 둔다")]
         [SerializeField] private EyeReaderNameFlight _nameFlight;
         [Tooltip("보이는 눈의 조각 목록과 단서 화면. 다른 컴포넌트가 맡는 판독기에서는 비워 둔다")]
         [SerializeField] private VoiceRecordFragments _fragments;
@@ -91,7 +94,7 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _extractedLabel;
         [SerializeField, SceneText] private string _handleLabel;
         [SerializeField, SceneText] private string _titleLabel;
-        [Tooltip("{count}가 채운 말의 수, {total}이 줄 수로 바뀐다")]
+        [Tooltip("{count}가 채운 말의 수, {total}이 지금 판독기에 드는 눈들의 말의 수로 바뀐다")]
         [SerializeField, SceneText] private string _countLabel;
 
         [Header("추출")]
@@ -169,8 +172,11 @@ namespace EyeMaze
         // 파형이 나타내는 눈 번호와 파형의 크기
         private int _waveEye = NONE;
         private float _waveLevel;
-        // 다 채운 말의 수
+        // 다 채운 말의 수와, 지금 판독기에 드는 눈들의 말의 수
         private int _filled;
+        private int _lineTotal;
+        // 줄에 말이 쌓인 눈들의 첫 번호. 판독기의 눈들이 바뀐 것을 알아차리는 데 쓴다.
+        private int _shownFirst;
         private bool _extractHovered;
         // 가리킨 이름이 있는 줄 번호와 그 줄의 몇 번째 이름인지. 없으면 -1이다.
         private int _hoveredRow = NONE;
@@ -192,11 +198,11 @@ namespace EyeMaze
         private bool _sliding;
         private float _approvedLeft;
 
-        /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있고, 면담 기록의 눈들을 아직 받지 않았을 때다</summary>
-        private static bool IsReady => EyeReaderProgress.NamesByVoice;
+        /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있을 때다</summary>
+        private static bool IsReady => EyeReaderProgress.HasVoiceModule;
 
         /// <summary>보이는 눈이 음성을 추출하는 눈들 가운데 몇 번째인지</summary>
-        private int Eye => _reader.Selected - _reader.FirstEye;
+        private int Eye => _reader.Selected - _firstEye;
 
         /// <summary>조사 글을 펼쳐 두었는지. 조각 목록을 다른 컴포넌트가 맡으면 거짓이다</summary>
         private bool IsFragmentOpen => _fragments != null && _fragments.IsOpen;
@@ -204,8 +210,8 @@ namespace EyeMaze
         /// <summary>보이는 눈에서 음성을 추출할 수 있는지. 다 들여다본 눈이고, 아직 추출하지 않았고, 다른 눈을 추출하는 중이 아닐 때다</summary>
         private bool CanExtract => _reader.HasEye && _reader.SelectedSeen && _eye == NONE && !VoiceRecordProgress.IsExtracted(Eye);
 
-        /// <summary>이름을 누를 수 있는지. 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 보이는 눈의 주인을 아직 맞히지 않았을 때다</summary>
-        private bool CanPickName => _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        /// <summary>이름을 누를 수 있는지. 이름을 음성 기록에서 고르는 때이고, 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 보이는 눈의 주인을 아직 맞히지 않았을 때다</summary>
+        private bool CanPickName => EyeReaderProgress.NamesByVoice && _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         /// <summary>입력 버튼으로 판정할 수 있는지. 추출하는 중이 아니고, 보이는 눈을 추출했고, 그 눈에 이름이 적혔고, 그 눈의 주인을 아직 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
         private bool CanSubmit => _eye == NONE && _reader.HasEye && VoiceRecordProgress.IsExtracted(Eye) && VoiceRecordProgress.Picks[Eye] != NONE
@@ -218,13 +224,7 @@ namespace EyeMaze
             _slots = Array.ConvertAll(_rows, row => row.Y);
             for (int i = 0; i < _rows.Length; i++) _order.Add(i);
             _contents = new Vector2Int[_rows.Length];
-            foreach (VoiceRecordRow row in _rows) row.Clear();
-            // 추출하던 도중에 씬을 떠났어도 그 눈의 말은 다 채워진 것으로 본다.
-            foreach (Vector2Int content in VoiceRecordProgress.Lines)
-            {
-                Fill(_filled, content);
-                _rows[_filled++].Resolve();
-            }
+            Refill();
         }
 
         void Update()
@@ -235,6 +235,7 @@ namespace EyeMaze
                 _wave.enabled = false;
                 return;
             }
+            if (_shownFirst != _reader.FirstEye) Refill();
             // 동료가 와 있는 동안 창을 넣어, 다시 다가갔을 때 저절로 튀어나오지 않게 한다.
             if (_reader.IsHeld) _panel.SetOpen(false);
             _reader.SetVoiceView(_panel.IsOpen);
@@ -253,8 +254,13 @@ namespace EyeMaze
             }
             SlideRows(Time.deltaTime);
             _approvedLeft = Mathf.Max(0f, _approvedLeft - Time.deltaTime);
-            _submit.SetReady(CanSubmit);
-            if (_submit.WasPressed && CanSubmit) Judge();
+            // 이름을 명단에서 찾는 때에는 이 창의 이름 칸을 쓰지 않는다.
+            _nameFlight.gameObject.SetActive(EyeReaderProgress.NamesByVoice);
+            if (EyeReaderProgress.NamesByVoice)
+            {
+                _submit.SetReady(CanSubmit);
+                if (_submit.WasPressed && CanSubmit) Judge();
+            }
             if (_eye != NONE) TickExtract(Time.deltaTime);
             TickWave(Time.deltaTime);
         }
@@ -431,7 +437,7 @@ namespace EyeMaze
             bool same = picks[Eye] == name;
             int other = Array.IndexOf(picks, name);
             // 주인을 맞힌 눈의 이름은 그 눈에 남긴다.
-            if (other >= 0 && EyeReaderProgress.OwnerOf(_reader.FirstEye + other).Length == 0) picks[other] = NONE;
+            if (other >= 0 && EyeReaderProgress.OwnerOf(_firstEye + other).Length == 0) picks[other] = NONE;
             picks[Eye] = same ? NONE : name;
             if (same) _nameFlight.Vanish(_names[name]);
             else _nameFlight.Fly(_names[name], _hoverMark.rectTransform);
@@ -591,13 +597,44 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 지금 판독기에 드는 눈들에서 추출한 말만 남기고 줄을 다시 채운다. 추출하던 도중에 씬을 떠났어도 그 눈의 말은 다 채워진 것으로 본다.
+        /// 판독기에 드는 눈들과 추출한 말의 기억을 사용하며, 줄의 말과 _filled, _lineTotal, _shownFirst, 추출한 말의 기억을 바꾼다.
+        /// </summary>
+        private void Refill()
+        {
+            _shownFirst = _reader.FirstEye;
+            _filled = 0;
+            _lineTotal = 0;
+            for (int i = 0; i < _voices.Length; i++)
+                if (IsInReader(i)) _lineTotal += _voices[i].Lines.Length;
+            foreach (VoiceRecordRow row in _rows) row.Clear();
+            VoiceRecordProgress.Lines.RemoveAll(line => !IsInReader(line.x));
+            foreach (Vector2Int content in VoiceRecordProgress.Lines)
+            {
+                int row = _order[_filled++];
+                Fill(row, content);
+                _rows[row].Resolve();
+            }
+        }
+
+        /// <summary>
+        /// 그 눈이 지금 판독기에 드는 눈인지 알려 준다.
+        /// eye(음성을 추출하는 눈들 가운데의 순서)와 _firstEye를 사용하며, 드는 눈이면 true를 반환한다.
+        /// </summary>
+        private bool IsInReader(int eye)
+        {
+            int index = _firstEye + eye - _reader.FirstEye;
+            return index >= 0 && index < _reader.EyeCount;
+        }
+
+        /// <summary>
         /// 줄 하나에 말을 맡긴다.
-        /// row(줄 번호)와 content(눈 번호와 그 눈의 몇 번째 말인지), 지금 든 눈들의 첫 번호를 사용하며, 줄의 말과 _contents를 바꾼다.
+        /// row(줄 번호)와 content(눈 번호와 그 눈의 몇 번째 말인지), _firstEye를 사용하며, 줄의 말과 _contents를 바꾼다.
         /// </summary>
         private void Fill(int row, Vector2Int content)
         {
             _contents[row] = content;
-            _rows[row].Write(EyeReaderScreen.NumberOf(_reader.FirstEye + content.x), Strings.Scene(_voices[content.x].Lines[content.y]), _names);
+            _rows[row].Write(EyeReaderScreen.NumberOf(_firstEye + content.x), Strings.Scene(_voices[content.x].Lines[content.y]), _names);
         }
 
         /// <summary>
@@ -654,11 +691,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 눈과 추출한 정도에 맞춰 기계 화면과 창의 글을 현재 언어로 쓴다.
-        /// 보이는 눈, _eye, 추출한 말, _filled를 사용하며, 줄을 뺀 모든 글을 바꾼다.
+        /// 보이는 눈, _eye, 추출한 말, _filled, _lineTotal을 사용하며, 줄을 뺀 모든 글을 바꾼다. 이름을 명단에서 찾는 때에는 이름 줄을 쓰지 않는다.
         /// </summary>
         private void WriteTexts()
         {
-            _nameLine.text = _reader.HasEye ? NameLine() : "";
+            if (EyeReaderProgress.NamesByVoice) _nameLine.text = _reader.HasEye ? NameLine() : "";
             bool extracted = VoiceRecordProgress.IsExtracted(Eye);
             // 다른 눈으로 넘겨도 추출이 이어지므로, 추출하는 동안에는 어느 눈에서든 진행도를 보인다.
             bool running = _eye != NONE;
@@ -670,7 +707,7 @@ namespace EyeMaze
                 : Strings.Scene(extracted ? _extractedLabel : _extractLabel);
             _handleText.text = Strings.Scene(_handleLabel);
             _title.text = Strings.Scene(_titleLabel);
-            _count.text = Strings.Fill(Strings.Fill(Strings.Scene(_countLabel), "count", _filled.ToString()), "total", _rows.Length.ToString());
+            _count.text = Strings.Fill(Strings.Fill(Strings.Scene(_countLabel), "count", _filled.ToString()), "total", _lineTotal.ToString());
         }
     }
 }

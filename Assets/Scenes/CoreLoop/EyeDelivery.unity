@@ -11933,6 +11933,22 @@ MonoBehaviour:
     - scene.voicerecord.eye4.2
     - scene.voicerecord.eye4.0
     _owner: "\uB098\uC5D8"
+  - _lines:
+    - scene.voicerecord.eye8.0
+    - scene.voicerecord.eye8.1
+    - scene.voicerecord.eye8.2
+    _owner: 
+  - _lines:
+    - scene.voicerecord.eye9.0
+    - scene.voicerecord.eye9.1
+    - scene.voicerecord.eye9.2
+    _owner: 
+  - _lines:
+    - scene.voicerecord.eye10.0
+    - scene.voicerecord.eye10.1
+    - scene.voicerecord.eye10.2
+    _owner: 
+  _firstEye: 3
   _names:
   - "\uC774\uACE0\uB974"
   - "\uC2A4\uBCA4"
@@ -15681,6 +15697,7 @@ MonoBehaviour:
   _handleArt: {fileID: 1843246364}
   _others:
   - {fileID: 1476797049}
+  - {fileID: 817636191}
   _openX: 356
   _closedX: -323
   _awayX: -413
@@ -28949,6 +28966,7 @@ MonoBehaviour:
   _handleArt: {fileID: 283418248}
   _others:
   - {fileID: 1476797049}
+  - {fileID: 1543462049}
   _openX: 356
   _closedX: -323
   _awayX: -413
@@ -29004,7 +29022,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: -6, y: -230}
+  m_AnchoredPosition: {x: -6, y: 230}
   m_SizeDelta: {x: 64, y: 220}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!1 &1279303323
@@ -29154,7 +29172,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
-  m_AnchoredPosition: {x: 25, y: -230}
+  m_AnchoredPosition: {x: 25, y: 230}
   m_SizeDelta: {x: 34, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &875539022

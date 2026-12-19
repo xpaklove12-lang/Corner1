@@ -64,10 +64,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 줄을 비운다.
-        /// 입력값은 없으며, 줄의 글을 지운다.
+        /// 입력값은 없으며, 줄의 글과 _plain을 지운다.
         /// </summary>
         public void Clear()
         {
+            _plain = "";
             _eye.text = "";
             _line.text = "";
         }

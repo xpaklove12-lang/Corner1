@@ -138,6 +138,7 @@ namespace EyeMaze
         private float _roster;
         private bool _rosterView;
         private bool _voiceView;
+        private bool _interviewView;
         private bool _ledgerView;
         private bool _archiveView;
         private float _enter;
@@ -225,6 +226,8 @@ namespace EyeMaze
         public bool NeedsVisitAfterRecords => EyeReaderProgress.ReceivedRecords && IsSwapDone && !EyeReaderProgress.VisitedAfterRecords && !ShowsVerdict && AllApproved();
         /// <summary>지금 기계에 든 눈들의 첫 번호</summary>
         public int FirstEye => _first;
+        /// <summary>지금 기계에 드는 눈의 수</summary>
+        public int EyeCount => _batch;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
         public bool IsBackUsed => _skipBackFrame == Time.frameCount;
         /// <summary>처음 온 눈들 다음에 받는 새 눈의 수</summary>
@@ -452,6 +455,12 @@ namespace EyeMaze
         /// on을 사용하며, _voiceView를 바꾼다.
         /// </summary>
         public void SetVoiceView(bool on) => _voiceView = on;
+
+        /// <summary>
+        /// 시선을 면담 기록 쪽으로 옮길지 정한다. 명단과 같은 자리를 보고, 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
+        /// on을 사용하며, _interviewView를 바꾼다.
+        /// </summary>
+        public void SetInterviewView(bool on) => _interviewView = on;
 
         /// <summary>
         /// 시선을 왼쪽의 발견한 눈 기록부 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
@@ -877,10 +886,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록을 보면 오른쪽, 기록부나 연합국 자료를 보면 왼쪽이다.
-        /// _rosterView, _voiceView, _ledgerView, _archiveView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
+        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록을 보면 오른쪽, 기록부나 연합국 자료를 보면 왼쪽이다.
+        /// _rosterView, _voiceView, _interviewView, _ledgerView, _archiveView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
         /// </summary>
-        private float SideTarget() => _rosterView || _voiceView ? 1f : _ledgerView || _archiveView ? -1f : 0f;
+        private float SideTarget() => _rosterView || _voiceView || _interviewView ? 1f : _ledgerView || _archiveView ? -1f : 0f;
 
         /// <summary>
         /// 시야각 절반의 탄젠트를 구한다. 화면에 담기는 크기에 비례한다.
