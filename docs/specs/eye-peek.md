@@ -112,6 +112,14 @@ flowchart TD
 - FacilityFail은 어둠에서 밝아지지 않는다. 하얀색이 빠르게 걷히는 동안 첫 화면이 조금 당겨진 채 흔들리다가 원래 구도로 물러나며 자리 잡는다.
 - 밀려나는 양과 시간, 흔들림, 번쩍임의 색과 시간은 EyeMazeTest의 대화와 FacilityFail의 게임 흐름 Inspector에서 조절한다.
 
+### 모든 눈의 한붓그리기 (PEEK-39)
+
+판독기에서 어느 기계눈에 들어가도 링 미로 대신 한붓그리기를 푼다. 홍채 바깥의 시작점에서 선 하나를 그어 점을 모두 지나고 동공에 닿으면 한 판이 끝난다.
+
+- 1번 눈은 세 판, 2~10번 눈은 두 판이다. 한 판이 그 눈의 조각 하나와 짝이고, 다 풀고 돌아오면 조각과 단서가 판독기에 남는다.
+- 8~10번 눈은 두 판 모두 거울 선 판이다. 선을 그으면 중심을 사이에 둔 반대편에도 선이 똑같이 생긴다. 두 선은 서로 닿을 수 없고, 점은 어느 선이 지나도 된다.
+- 눈마다 첫 판보다 둘째 판이 어렵고, 같은 방식의 판끼리는 뒤의 눈일수록 대체로 어렵다. 같은 판을 두 눈에 쓰지 않는다.
+
 ## 레거시
 
 없앤 기능이다. 이 ID는 다시 쓰지 않는다. 지금 게임에는 없고, 다시 만들 때 참고하도록 남긴다.
@@ -155,6 +163,9 @@ OPEN-16에서 EyeMazeTest 씬과 `PanicFace`를 지우며 없앴다.
 - `PEEK-18` 링 미로 그림은 화면에서 크게 줄여 그리므로 그림 파일과 코드로 만드는 판 텍스처에 밉맵(Trilinear)을 둔다. 선으로 그리는 영혼, 점선, 테두리 빛은 렌더링 설정의 MSAA(4x)로 부드러워진다. 고른 층 띠 안쪽 가장자리는 마스크로 잘라 계단이 조금 남는다.
 - `PEEK-18` 노드 그림자는 Sorting Order가 벽보다 낮아야 한다. 같거나 높으면 그림자가 둘레 벽을 덮어 옆 칸이 흐려 보인다.
 
+- `PEEK-39` 판을 고치면 답이 있는지, 하나인지 다시 센다. 거울 선 판은 두 선을 함께 봐야 해서, 거치는 갈림 수가 같아도 보통 판보다 어렵게 느껴진다.
+- `PEEK-39` 거울 선 판의 끊긴 길은 반대편과 짝이 맞게 두고, 동공 입구도 서로 반대편에 짝으로 둔다.
+
 ### 구성
 
 - 프리팹은 `Assets/Prefabs/EyePeek/`에 있다. `RingMaze`(링 미로, 플레이어와 스테이지 바뀜 포함), `RingNodeRotating`, `RingNodeFixed`(노드, `모양` 아래 그림자, 속, 테두리, 끊긴 테두리, 방향/꺾쇠, 서 있음 표시), `RingWarpHole`, `RingMazeBar`, `RingMazeDisc`, `RingMazeBand`(원 + 안쪽 `SpriteMask`).
@@ -181,6 +192,7 @@ OPEN-16에서 EyeMazeTest 씬과 `PanicFace`를 지우며 없앴다.
 | PEEK-29 | `PeekSceneFlow.PaintFade`, `GameFlow.FadeSpeed` |
 | PEEK-30 | `TalkKnockback.Tick`, `SceneTransition.ActivatePreload`, `ArrivalKnockback.Apply` |
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
+| PEEK-39 | `IrisStrokePuzzle.UseStages`, `IrisStrokeBoard.CanEnter`, `IrisStrokeStage.Mirrored`, `EyeReaderProgress.CarriedStrokes` |
 
 ### 메모
 
