@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -80,6 +82,21 @@ namespace EyeMaze
             Prepare(area.height);
             for (int i = 0; i < _count; i++)
             {
+                Vector2 start = new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax));
+                _grains[i] = MakeGrain(start, Random.insideUnitCircle * 1.5f);
+            }
+        }
+
+        /// <summary>
+        /// 네모난 자리 여러 곳에서 한꺼번에 가루를 새로 만든다. 알갱이를 자리마다 고르게 나누고, 첫 자리의 높이를 빛 지름으로 삼는다.
+        /// areas(가루가 나올 네모들, 하나 이상)와 가루와 시간 설정을 사용하며, 알갱이들과 _t, Arrived를 바꾸고 그림을 켠다.
+        /// </summary>
+        public void Begin(IReadOnlyList<Rect> areas)
+        {
+            Prepare(areas[0].height);
+            for (int i = 0; i < _count; i++)
+            {
+                Rect area = areas[i % areas.Count];
                 Vector2 start = new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax));
                 _grains[i] = MakeGrain(start, Random.insideUnitCircle * 1.5f);
             }

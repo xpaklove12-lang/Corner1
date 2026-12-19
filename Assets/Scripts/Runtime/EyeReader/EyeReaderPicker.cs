@@ -129,18 +129,19 @@ namespace EyeMaze
 
         /// <summary>
         /// 칸과 목록의 색을 칠한다. 값을 고를 수 없으면 칸을 흐리게 한다.
-        /// picks, locked(고를 수 없는지), ray(가리킬 수 없을 때는 null), glow(검색에 들어가며 빛나는 카테고리, 없으면 -1)를 사용하며, 칸과 줄의 바탕색과 글자색을 바꾼다.
+        /// picks, locked(고를 수 없는지), ray(가리킬 수 없을 때는 null), glow(값을 고른 칸이 검색에 들어가며 빛나는지)를 사용하며, 칸과 줄의 바탕색과 글자색을 바꾼다.
         /// </summary>
-        public void Paint(int[] picks, bool locked, Ray? ray, int glow)
+        public void Paint(int[] picks, bool locked, Ray? ray, bool glow)
         {
             int line = ray.HasValue ? OptionAt(ray.Value) : NONE;
             int cell = ray.HasValue && line == NONE ? CellAt(ray.Value) : NONE;
             Color dim = new Color(1f, 1f, 1f, locked ? _lockedAlpha : 1f);
             for (int i = 0; i < _cells.Length; i++)
             {
-                _cells[i].Back.color = dim * (i == glow ? _glowBack : i == _open ? _openBack : i == cell ? _hoverBack : _idleBack);
-                _cells[i].Label.color = dim * (i == glow ? _glowInk : _unpickedInk);
-                _cells[i].Value.color = dim * (i == glow ? _glowInk : picks[i] == NONE ? _unpickedInk : _ink);
+                bool glows = glow && picks[i] != NONE;
+                _cells[i].Back.color = dim * (glows ? _glowBack : i == _open ? _openBack : i == cell ? _hoverBack : _idleBack);
+                _cells[i].Label.color = dim * (glows ? _glowInk : _unpickedInk);
+                _cells[i].Value.color = dim * (glows ? _glowInk : picks[i] == NONE ? _unpickedInk : _ink);
             }
             if (!IsOpen) return;
             for (int i = 0; i < _options.Length; i++)
