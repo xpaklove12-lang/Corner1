@@ -11613,7 +11613,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 999c6be6dc0a4bd7ad96b9da19d69693, type: 2}
   - {fileID: 11400000, guid: 1877c723babd40278a162239d3fa7791, type: 2}
   _clues:
-  - "\uC624\uB978\uC190 \uC0C8\uB07C\uC190\uAC00\uB77D\uC5D0 \uB290\uB08C\uC774 \uC5C6\uB2E4"
+  - "\uC624\uB978\uC190 \uC0C8\uB07C\uC190\uAC00\uB77D\uC774 \uC5C6\uB2E4"
   - "\uBC30\uC5D0\uC11C \uB3D9\uC0DD\uC774 \uB178\uB798\uD55C\uB2E4"
   _fragments:
   - eye03_board
