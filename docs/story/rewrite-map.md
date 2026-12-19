@@ -41,13 +41,13 @@
 조각 이름은 한두 단어로 짧게 쓴다.
 
 ### 눈의 주인과 명단
-- `Assets/Data/PassengerManifest.asset`: 실종자 명단 28명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신고인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
+- `Assets/Data/PassengerManifest.asset`: 미귀환자 명단 28명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신청인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
 - 씬의 정답 이름(`_owner`): EyeDelivery, VoiceExtract에 따로 들어 있다.
 - `Assets/Data/EyeLedger.asset`: 기록부 20칸(id, 주인, 사연, 조각→항목 연결). 사연은 아직 비어 있다.
 - 명단에 없는 10명(이고르, 스벤, 비앙카, 나엘과 옛 이야기의 리아~카이)은 명단 정보가 없다.
 
 ### 씬 문구 (`Assets/Data/Loc/Scene.csv`)
-- `scene.eyereader.*`: 판독기 화면, 명단 항목 이름과 값(국적, 주 사용 손, 신체 특징, 신고인). 값 목록은 명단을 바꾸면 같이 본다.
+- `scene.eyereader.*`: 판독기 화면, 명단 항목 이름과 값(국적, 주 사용 손, 신체 특징, 신청인). 값 목록은 명단을 바꾸면 같이 본다.
 - `scene.voicerecord.eye1~4.*`, `clue1~4`: 눈 4~7의 말과 단서. 원고는 `eyes-04-07.md`
 - `scene.entrylog.*`: 구역, 문, 출입기록 단서 (임시)
 - `scene.lastmessage.rec01~10`, `relation_*`, `clue*`: 마지막 메시지 (임시)
