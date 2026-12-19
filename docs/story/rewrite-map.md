@@ -4,11 +4,11 @@
 
 ## 1. 지금 게임 흐름
 
-빌드 순서: Title → Intro → PracticeEye → EyeDelivery → CounselorRoom
+빌드 순서: Title → PracticeEye → EyeDelivery → CounselorRoom
 
 | 씬 | 이야기 |
 |---|---|
-| Intro | 정거장 폭발, 떠도는 기계눈 하나 |
+| Intro | 정거장 폭발, 떠도는 기계눈 하나. 빌드 목록에서 빼서 나오지 않는다. 제목에서 바로 EyeDelivery로 간다 |
 | PracticeEye | 교보재 연습 (`practice_sample`) |
 | EyeDelivery | 나디아 장면 1~3, 새 이야기의 눈 1~3(루치아 로렌테, 요른 하켄, 일란 로에). 그 뒤 나디아의 방문은 꺼 두어 명단 없는 눈 4~7(세라, 노아, 마테오, 유나)은 나오지 않는다 |
 | CounselorRoom | 빈 상담실(오브젝트 몇 개뿐) |
