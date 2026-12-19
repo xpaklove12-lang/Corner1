@@ -107,7 +107,8 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 
 나디아가 마지막으로 가져오는 눈 세 개의 주인은 마네스 박사의 면담 기록과 실종자 명단을 견주어 찾는다.
 
-- 판독기의 "면담" 손잡이를 누르면 기록 일곱 건을 한 건씩 넘겨 본다. 기록 속 이름은 일부 글자가 유실됐고, 누를 수 없다.
+- 판독기의 "면담" 손잡이를 누르면 기록 일곱 건을 한 건씩 넘겨 본다. 기록 속 이름은 대부분 일부 글자가 유실됐고, 유실된 이름은 누를 수 없다.
+- 대화에 온전히 적힌 이름은 누르면 창 아래의 이름 칸에 적히고, 입력해 판정받을 수 있다. 같은 이름을 다시 누르거나 눈을 넘기면 지워진다. 지금은 이고르의 면담에 나오는 나엘뿐이고, 세 눈의 주인이 아니어서 거부된다.
 - 눈이 본 장면과 맞는 면담을 찾고, 거기서 알아낸 값으로 명단을 검색해 이름을 고른다. 주인은 그레타, 파벨, 미레아다.
 - 알 수 있는 값을 맞게 고르면 두세 명이 남는다. 이름의 남은 글자와 비고로 한 사람을 가린다.
 - 이 눈들에서도 음성을 추출할 수 있다. 기록에 없는 날의 면담에서 주인이 한 말이 눈마다 세 줄씩 나온다. 어느 포로인지 확인하는 데만 쓰고, 듣지 않아도 이름을 찾을 수 있다. 음성 창 아래의 이름 칸은 보이지 않는다.
@@ -172,7 +173,7 @@ FacilityEnd의 모니터에서는 상담 기록 말고 다른 기능을 쓸 수 
 | HOLO-28 | `PassengerManifest.Matches`, `EyeReaderScreen.FindPeople` |
 | HOLO-29 | `AlliedArchiveWindow.PageOf`, `EyeReader.SetArchiveView` |
 | HOLO-30 | `VoiceRecordScreen.Judge`, `EyeReaderScreen.FindsUnlisted` |
-| HOLO-31 | `InterviewRecordScreen`, `VoiceRecordScreen.Refill`, `EyeReader.ReceiveRecordEyes`, `EyeReaderProgress.NamesByVoice` |
+| HOLO-31 | `InterviewRecordScreen`, `InterviewRecordNames`, `VoiceRecordScreen.Refill`, `EyeReader.ReceiveRecordEyes`, `EyeReaderProgress.NamesByVoice` |
 
 ### 메모
 

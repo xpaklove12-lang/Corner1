@@ -10,7 +10,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 오른쪽에서 손잡이를 누르면 미끄러져 나오는 면담 기록 창. 번호 칸을 눌러 기록을 한 건씩 넘겨 본다. 읽기만 하고, 이름은 명단에서 고른다.
+    /// 판독기 오른쪽에서 손잡이를 누르면 미끄러져 나오는 면담 기록 창. 번호 칸을 눌러 기록을 한 건씩 넘겨 본다. 대화 속 이름은 눌러서 적을 수 있다.
     /// 면담 기록의 눈들을 받은 뒤에만 쓸 수 있다.
     /// 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
     /// </summary>
@@ -57,6 +57,8 @@ namespace EyeMaze
         [SerializeField] private GameFlow _flow;
         [Tooltip("이 창을 꺼내고 넣는 판독기 창")]
         [SerializeField] private EyeReaderPanel _panel;
+        [Tooltip("대화 속 이름을 눌러 적는 것을 맡는다")]
+        [SerializeField] private InterviewRecordNames _names;
 
         [Header("면담 기록")]
         [Tooltip("번호 칸 순서대로의 기록")]
@@ -122,7 +124,11 @@ namespace EyeMaze
                 ReadMouse();
                 ReadBack();
             }
-            else Hover(NONE);
+            else
+            {
+                Hover(NONE);
+                _dirty |= _names.ClearHover();
+            }
             _reader.SetInterviewView(_panel.IsOpen);
         }
 
@@ -132,8 +138,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 손잡이와 번호 칸을 마우스로 가리키고 누르는 것을 읽는다.
-        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 칸, 고른 기록, 손잡이 색을 바꾼다.
+        /// 손잡이와 번호 칸, 대화 속 이름을 마우스로 가리키고 누르는 것을 읽는다.
+        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 칸과 이름, 고른 기록, 적은 이름, 손잡이 색을 바꾼다.
         /// </summary>
         private void ReadMouse()
         {
@@ -145,7 +151,9 @@ namespace EyeMaze
             _panel.PaintHandle(onHandle);
             // 넣어 둔 창은 기계 뒤에 있으므로 누를 수 없다.
             Hover(_panel.IsOpen ? Array.FindIndex(_tabCells, cell => EyeReaderScreen.Hits(cell.rectTransform, ray)) : NONE);
-            if (!mouse.leftButton.wasPressedThisFrame) return;
+            bool pressed = mouse.leftButton.wasPressedThisFrame;
+            _dirty |= _panel.IsOpen ? _names.ReadMouse(_flow.Cam.ViewportToScreenPoint(frame), _flow.Cam, pressed) : _names.ClearHover();
+            if (!pressed) return;
             if (onHandle) _panel.SetOpen(!_panel.IsOpen);
             else if (_hovered != NONE && _hovered != _record)
             {
@@ -202,16 +210,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 한 건의 글을 만든다. 남은 이름과 날짜 아래에 오간 말이 차례로 나온다.
+        /// 기록 한 건의 글을 만든다. 남은 이름과 날짜 아래에 오간 말이 차례로 나오고, 말 속의 이름은 누를 수 있게 묶는다.
         /// record와 _lineIndent, 문구를 사용하며, 기록의 글을 반환한다.
         /// </summary>
         private string PageOf(Record record)
         {
             _builder.Clear();
+            _names.BeginPage();
             AppendRow(_nameLabel, Strings.Scene(record.Name));
             AppendRow(_dateLabel, Strings.Fill(Strings.Scene(_dateText), "days", record.DaysBefore.ToString()));
             _builder.Append('\n');
-            foreach (Line line in record.Lines) AppendRow(line.FromPrisoner ? _prisonerLabel : _interviewerLabel, Strings.Scene(line.Text));
+            foreach (Line line in record.Lines) AppendRow(line.FromPrisoner ? _prisonerLabel : _interviewerLabel, _names.Link(Strings.Scene(line.Text)));
             if (record.Cut) _builder.Append('\n').Append(Hint(Strings.Scene(_cutText)));
             return _builder.ToString();
         }
