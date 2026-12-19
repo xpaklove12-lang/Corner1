@@ -15,48 +15,52 @@ MonoBehaviour:
   _rings: 4
   _sectors: 8
   _mirrored: 0
-  _startSector: 7
-  _pupilEntrances: 03000000
+  _startSector: 2
+  _pupilEntrances: 07000000
   _points:
   - _ring: 0
     _sector: 1
-  - _ring: 0
-    _sector: 5
   - _ring: 1
-    _sector: 6
-  - _ring: 2
+    _sector: 0
+  - _ring: 1
+    _sector: 2
+  - _ring: 1
     _sector: 3
-  - _ring: 3
-    _sector: 1
-  - _ring: 3
+  - _ring: 2
     _sector: 4
+  - _ring: 3
+    _sector: 2
   - _ring: 3
     _sector: 5
   _brokenArcs:
   - _ring: 0
     _sector: 3
   - _ring: 0
-    _sector: 7
+    _sector: 5
   - _ring: 1
-    _sector: 0
+    _sector: 2
+  - _ring: 1
+    _sector: 3
+  - _ring: 1
+    _sector: 5
   - _ring: 1
     _sector: 6
   - _ring: 2
-    _sector: 2
-  - _ring: 2
-    _sector: 3
+    _sector: 1
   - _ring: 3
     _sector: 0
-  - _ring: 3
-    _sector: 7
   _brokenSpokes:
-  - _ring: 0
-    _sector: 2
-  - _ring: 0
-    _sector: 3
-  - _ring: 0
+  - _ring: 1
+    _sector: 0
+  - _ring: 1
     _sector: 4
+  - _ring: 1
+    _sector: 5
+  - _ring: 1
+    _sector: 7
+  - _ring: 2
+    _sector: 3
+  - _ring: 2
+    _sector: 5
   - _ring: 2
     _sector: 6
-  - _ring: 2
-    _sector: 7
