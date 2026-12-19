@@ -12,7 +12,7 @@ namespace EyeMaze
     public class EyeLedger : ScriptableObject
     {
         /// <summary>기록 칸에 적는 주인의 기본 정보 항목. 기록 칸에도 이 순서로 보인다</summary>
-        public enum Field { Age, Job, Cabin, Origin, Hand, Body, Companion, Purpose }
+        public enum Field { Age, Job, Nation, Hand, Body, Reporter }
 
         /// <summary>조각 하나가 드러내는 기본 정보 항목</summary>
         [Serializable]
@@ -33,7 +33,7 @@ namespace EyeMaze
         {
             [Tooltip("씬과 상관없는 눈의 ID. 기계눈 칸의 기록부 ID와 똑같이 적는다. 아직 판독기에 놓이지 않는 눈은 비워 둔다")]
             [SerializeField] private string _id;
-            [Tooltip("주인 이름. 탑승 명단의 원래 이름과 같으면 명단의 기본 정보를 쓴다")]
+            [Tooltip("주인 이름. 실종자 명단의 원래 이름과 같으면 명단의 기본 정보를 쓴다")]
             [SerializeField] private string _owner;
             [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
             [SerializeField, SceneText(3)] private string _story;
@@ -47,7 +47,7 @@ namespace EyeMaze
         }
 
         [Header("연결")]
-        [Tooltip("주인의 기본 정보를 찾는 탑승 명단")]
+        [Tooltip("주인의 기본 정보를 찾는 실종자 명단")]
         [SerializeField] private PassengerManifest _manifest;
 
         [Header("눈")]
@@ -58,7 +58,7 @@ namespace EyeMaze
         public Entry[] Entries => _entries;
 
         /// <summary>
-        /// 주인 이름으로 탑승 명단의 사람을 찾는다.
+        /// 주인 이름으로 실종자 명단의 사람을 찾는다.
         /// entry를 사용하며, 명단의 사람(없으면 null)을 반환한다.
         /// </summary>
         public PassengerManifest.Passenger PassengerOf(Entry entry)

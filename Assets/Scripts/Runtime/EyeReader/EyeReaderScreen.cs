@@ -28,11 +28,11 @@ namespace EyeMaze
         [SerializeField] private EyeReader _reader;
         [Tooltip("책상 화면의 게임 흐름. 카메라를 쓴다")]
         [SerializeField] private GameFlow _flow;
-        [Tooltip("조회할 탑승 명단")]
+        [Tooltip("조회할 실종자 명단")]
         [SerializeField] private PassengerManifest _manifest;
 
         [Header("창")]
-        [Tooltip("탑승 명단과 주인 칸을 보이는 창")]
+        [Tooltip("실종자 명단과 주인 칸을 보이는 창")]
         [SerializeField] private EyeReaderPanel _rosterPanel;
 
         [Header("보이는 눈")]
@@ -57,7 +57,7 @@ namespace EyeMaze
         [Tooltip("밝은 바탕이 글자보다 바깥으로 나오는 여백 (가로, 세로)")]
         [SerializeField] private Vector2 _markPadding = new Vector2(8f, 3f);
 
-        [Header("탑승 명단")]
+        [Header("실종자 명단")]
         [Tooltip("명단 맨 위의 카테고리 칸들")]
         [SerializeField] private EyeReaderPicker _picker;
         [Tooltip("남은 사람 수. 전체 인원에서 시작해 검색에 고른 값이 들어갈 때마다 줄어든다")]
@@ -85,7 +85,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _nameColumn;
         [SerializeField] private TMP_Text _ageColumn;
         [SerializeField] private TMP_Text _jobColumn;
-        [SerializeField] private TMP_Text _cabinColumn;
         [Tooltip("명단 창 손잡이의 글")]
         [SerializeField] private TMP_Text _rosterHandleText;
 
@@ -103,7 +102,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
         [SerializeField, SceneText] private string _jobLabel;
-        [SerializeField, SceneText] private string _cabinLabel;
         [SerializeField, SceneText] private string _noteLabel;
         [Tooltip("남은 사람 수. {count}가 수로 바뀐다")]
         [SerializeField, SceneText] private string _countLabel;
@@ -782,7 +780,6 @@ namespace EyeMaze
             _nameColumn.text = listed ? Strings.Scene(_nameLabel) : "";
             _ageColumn.text = listed ? Strings.Scene(_ageLabel) : "";
             _jobColumn.text = listed ? Strings.Scene(_jobLabel) : "";
-            _cabinColumn.text = listed ? Strings.Scene(_cabinLabel) : "";
             WriteCount(CountNow());
             _noResult.text = !searched || _found.Count > 0 ? ""
                 : IsTooMany ? $"<size=65%>{Strings.Scene(_tooManyText)}</size>" : Strings.Scene(_noResultText);

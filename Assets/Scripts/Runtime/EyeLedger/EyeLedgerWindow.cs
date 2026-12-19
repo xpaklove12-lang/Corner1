@@ -66,7 +66,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _approvedText;
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
-        [SerializeField, SceneText] private string _cabinLabel;
         [Tooltip("눈 속에서 얻은 조각 목록의 제목")]
         [SerializeField, SceneText] private string _foundLabel;
 
@@ -270,7 +269,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 눈의 칸을 쓴다. 번호와 상태, 이름과 기본 정보, 얻은 조각, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓴다.
-        /// index(눈 번호)와 기록부, 탑승 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
+        /// index(눈 번호)와 기록부, 실종자 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
         /// </summary>
         private string DetailOf(int index)
         {
@@ -282,7 +281,7 @@ namespace EyeMaze
                 .Append(Hint(Strings.Scene(state))).Append("\n\n");
             AppendRow(Strings.Scene(_nameLabel), approved ? Strings.Name(entry.Owner) : Strings.Scene(_unknownText));
             PassengerManifest.Passenger passenger = _ledger.PassengerOf(entry);
-            for (int f = 0; f <= (int)EyeLedger.Field.Purpose; f++)
+            for (int f = 0; f <= (int)EyeLedger.Field.Reporter; f++)
             {
                 EyeLedger.Field field = (EyeLedger.Field)f;
                 string value = passenger != null && IsRevealed(entry, field) ? ValueOf(passenger, field) : Strings.Scene(_unknownText);
@@ -312,22 +311,21 @@ namespace EyeMaze
         private string Hint(string text) => $"<color=#{ColorUtility.ToHtmlStringRGBA(_hintInk)}>{text}</color>";
 
         /// <summary>
-        /// 기본 정보 항목의 이름을 구한다. 나이와 객실은 이 창의 문구를, 나머지는 탑승 명단의 카테고리 이름을 쓴다.
-        /// field와 탑승 명단을 사용하며, 항목 이름을 반환한다.
+        /// 기본 정보 항목의 이름을 구한다. 나이는 이 창의 문구를, 나머지는 실종자 명단의 카테고리 이름을 쓴다.
+        /// field와 실종자 명단을 사용하며, 항목 이름을 반환한다.
         /// </summary>
         private string LabelOf(EyeLedger.Field field)
         {
             switch (field)
             {
                 case EyeLedger.Field.Age: return Strings.Scene(_ageLabel);
-                case EyeLedger.Field.Cabin: return Strings.Scene(_cabinLabel);
                 default: return Strings.Scene(_ledger.Manifest.Categories[(int)CategoryOf(field)].Label);
             }
         }
 
         /// <summary>
         /// 사람의 기본 정보 한 항목을 글로 구한다.
-        /// passenger, field와 탑승 명단의 카테고리 값을 사용하며, 항목 값을 반환한다.
+        /// passenger, field와 실종자 명단의 카테고리 값을 사용하며, 항목 값을 반환한다.
         /// </summary>
         private string ValueOf(PassengerManifest.Passenger passenger, EyeLedger.Field field)
         {
@@ -335,24 +333,22 @@ namespace EyeMaze
             {
                 case EyeLedger.Field.Age: return passenger.Age.ToString();
                 case EyeLedger.Field.Job: return Strings.Scene(passenger.Job);
-                case EyeLedger.Field.Cabin: return passenger.Cabin;
-                case EyeLedger.Field.Origin: return Option(field, (int)passenger.Origin);
+                case EyeLedger.Field.Nation: return Option(field, (int)passenger.Nation);
                 case EyeLedger.Field.Hand: return Option(field, (int)passenger.Hand);
                 case EyeLedger.Field.Body: return Option(field, (int)passenger.Body);
-                case EyeLedger.Field.Companion: return Option(field, (int)passenger.Companion);
-                default: return Option(field, (int)passenger.Purpose);
+                default: return Option(field, (int)passenger.Reporter);
             }
         }
 
         /// <summary>
-        /// 탑승 명단 카테고리의 값 이름을 구한다.
+        /// 실종자 명단 카테고리의 값 이름을 구한다.
         /// field와 option(값 번호)을 사용하며, 값 이름을 반환한다.
         /// </summary>
         private string Option(EyeLedger.Field field, int option) =>
             Strings.Scene(_ledger.Manifest.Categories[(int)CategoryOf(field)].Options[option]);
 
         /// <summary>
-        /// 기본 정보 항목에 맞는 탑승 명단의 카테고리를 구한다. 나이와 객실에는 쓰지 않는다.
+        /// 기본 정보 항목에 맞는 실종자 명단의 카테고리를 구한다. 나이에는 쓰지 않는다.
         /// field를 사용하며, 카테고리를 반환한다.
         /// </summary>
         private static PassengerManifest.CategoryKind CategoryOf(EyeLedger.Field field)
@@ -360,11 +356,10 @@ namespace EyeMaze
             switch (field)
             {
                 case EyeLedger.Field.Job: return PassengerManifest.CategoryKind.Job;
-                case EyeLedger.Field.Origin: return PassengerManifest.CategoryKind.Origin;
+                case EyeLedger.Field.Nation: return PassengerManifest.CategoryKind.Nation;
                 case EyeLedger.Field.Hand: return PassengerManifest.CategoryKind.Hand;
                 case EyeLedger.Field.Body: return PassengerManifest.CategoryKind.Body;
-                case EyeLedger.Field.Companion: return PassengerManifest.CategoryKind.Companion;
-                default: return PassengerManifest.CategoryKind.Purpose;
+                default: return PassengerManifest.CategoryKind.Reporter;
             }
         }
 

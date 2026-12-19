@@ -5,23 +5,19 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 조회하는 탑승 명단. 사고가 난 곳에 있던 사람들의 이름과 기본 정보를 담는다.
+    /// 판독기에서 조회하는 실종자 명단. 가족들이 찾는 사람들의 이름과 기본 정보를 담는다.
     /// </summary>
-    [CreateAssetMenu(menuName = "EyeMaze/탑승 명단", fileName = "PassengerManifest")]
+    [CreateAssetMenu(menuName = "EyeMaze/실종자 명단", fileName = "PassengerManifest")]
     public class PassengerManifest : ScriptableObject
     {
-        // 기계눈으로 바꾸는 나이. 나이대는 이 나이부터 열 살씩 나눈다.
-        private const int FIRST_AGE = 20;
-        private const int AGE_BAND = 10;
         private const int NONE = -1;
 
         /// <summary>명단을 검색하는 카테고리. 명단의 카테고리 칸도 이 순서다</summary>
-        public enum CategoryKind { Job, AgeBand, Origin, Hand, Body, Companion, Purpose }
-        public enum OriginKind { Earth, Moon, Mars, Station }
+        public enum CategoryKind { Job, Nation, Hand, Body, Reporter }
+        public enum NationKind { Harben, Osvan, Silone, Libesa }
         public enum HandKind { Left, Right }
-        public enum BodyKind { Scar, Tattoo, Prosthetic, None }
-        public enum CompanionKind { None, Spouse, Child, Parent }
-        public enum PurposeKind { Work, Migration, Travel, Return }
+        public enum BodyKind { BurnScar, MissingFinger, Tattoo, None }
+        public enum ReporterKind { Parent, Spouse, Child, Sibling }
 
         /// <summary>검색 카테고리 하나의 이름과 고를 수 있는 값</summary>
         [Serializable]
@@ -29,7 +25,7 @@ namespace EyeMaze
         {
             [Tooltip("카테고리 이름")]
             [SerializeField, SceneText] private string _label;
-            [Tooltip("고를 수 있는 값. 직업은 사람마다 적은 직업과 똑같이 적고, 나이대는 20대부터 열 살씩, 나머지는 사람의 항목에 나오는 순서대로 적는다")]
+            [Tooltip("고를 수 있는 값. 직업은 사람마다 적은 직업과 똑같이 적고, 나머지는 사람의 항목에 나오는 순서대로 적는다")]
             [SerializeField, SceneText] private string[] _options = new string[0];
 
             public string Label => _label;
@@ -48,7 +44,7 @@ namespace EyeMaze
             public int Option => _option;
         }
 
-        /// <summary>탑승자 한 사람의 정보</summary>
+        /// <summary>실종자 한 사람의 정보</summary>
         [Serializable]
         public class Passenger
         {
@@ -58,38 +54,32 @@ namespace EyeMaze
             [SerializeField, Min(0)] private int _age;
             [Tooltip("직업")]
             [SerializeField, SceneText] private string _job;
-            [Tooltip("객실")]
-            [SerializeField] private string _cabin;
-            [Tooltip("출신지")]
-            [SerializeField] private OriginKind _origin;
-            [Tooltip("주로 쓰는 손")]
+            [Tooltip("국적")]
+            [SerializeField] private NationKind _nation;
+            [Tooltip("주 사용 손")]
             [SerializeField] private HandKind _hand;
-            [Tooltip("몸의 특징")]
+            [Tooltip("신체 특징")]
             [SerializeField] private BodyKind _body;
-            [Tooltip("함께 탄 사람")]
-            [SerializeField] private CompanionKind _companion;
-            [Tooltip("탑승 목적")]
-            [SerializeField] private PurposeKind _purpose;
+            [Tooltip("신고인. 신고한 사람이 실종자와 어떤 관계인지다")]
+            [SerializeField] private ReporterKind _reporter;
             [Tooltip("비고. 검색 조건이 아니며, 명단에서 사람을 눌러야 보인다")]
             [SerializeField, SceneText] private string _note;
 
             public string Name => _name;
             public int Age => _age;
             public string Job => _job;
-            public string Cabin => _cabin;
-            public OriginKind Origin => _origin;
+            public NationKind Nation => _nation;
             public HandKind Hand => _hand;
             public BodyKind Body => _body;
-            public CompanionKind Companion => _companion;
-            public PurposeKind Purpose => _purpose;
+            public ReporterKind Reporter => _reporter;
             public string Note => _note;
         }
 
         [Header("검색 카테고리")]
-        [Tooltip("직업, 나이대, 출신지, 주로 쓰는 손, 몸의 특징, 동승자, 탑승 목적 순서로 둔다")]
+        [Tooltip("직업, 국적, 주 사용 손, 신체 특징, 신고인 순서로 둔다")]
         [SerializeField] private Category[] _categories = new Category[0];
 
-        [Header("탑승자")]
+        [Header("실종자")]
         [Tooltip("명단에 오른 전체 인원. 단서를 넣기 전의 사람 수로 보이며, 아래에 적은 사람보다 많아도 된다")]
         [SerializeField, Min(1)] private int _totalCount = 2432;
         [Tooltip("위에서부터 명단에 나오는 순서다")]
@@ -122,12 +112,10 @@ namespace EyeMaze
             switch (category)
             {
                 case CategoryKind.Job: return Array.IndexOf(options, passenger.Job);
-                case CategoryKind.AgeBand: return passenger.Age < FIRST_AGE ? NONE : Mathf.Min((passenger.Age - FIRST_AGE) / AGE_BAND, options.Length - 1);
-                case CategoryKind.Origin: return (int)passenger.Origin;
+                case CategoryKind.Nation: return (int)passenger.Nation;
                 case CategoryKind.Hand: return (int)passenger.Hand;
                 case CategoryKind.Body: return (int)passenger.Body;
-                case CategoryKind.Companion: return (int)passenger.Companion;
-                default: return (int)passenger.Purpose;
+                default: return (int)passenger.Reporter;
             }
         }
     }

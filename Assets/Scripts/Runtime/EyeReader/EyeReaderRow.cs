@@ -7,7 +7,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>판독기 탑승 명단의 한 줄. 이름, 나이, 직업, 객실과 그 사람의 눈이라고 적은 기계눈 번호를 보인다.</summary>
+    /// <summary>판독기 실종자 명단의 한 줄. 이름, 나이, 직업과 그 사람의 눈이라고 적은 기계눈 번호를 보인다.</summary>
     [Serializable]
     public class EyeReaderRow
     {
@@ -18,7 +18,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _age;
         [SerializeField] private TMP_Text _job;
-        [SerializeField] private TMP_Text _cabin;
         [Tooltip("이 사람의 눈이라고 적은 기계눈 번호")]
         [SerializeField] private TMP_Text _eyes;
 
@@ -38,7 +37,6 @@ namespace EyeMaze
             _name.text = Strings.Name(passenger.Name);
             _age.text = passenger.Age.ToString();
             _job.text = Strings.Scene(passenger.Job);
-            _cabin.text = passenger.Cabin;
             _eyes.text = eyes;
         }
 
@@ -53,7 +51,6 @@ namespace EyeMaze
             _name.color = ink;
             _age.color = ink;
             _job.color = ink;
-            _cabin.color = ink;
             _eyes.color = ink;
         }
     }

@@ -10,7 +10,7 @@
 |---|---|
 | Intro | 정거장 폭발, 떠도는 기계눈 하나 |
 | PracticeEye | 교보재 연습 (`practice_sample`) |
-| EyeDelivery | 나디아 장면 1~3, 눈 1~3(루카스, 다니엘, 엘레나), 명단 없는 눈 4~7(세라, 노아, 마테오, 유나) |
+| EyeDelivery | 나디아 장면 1~3, 새 이야기의 눈 1~3(루치아 로렌테, 요른 하켄, 일란 로에). 그 뒤 나디아의 방문은 꺼 두어 명단 없는 눈 4~7(세라, 노아, 마테오, 유나)은 나오지 않는다 |
 | CounselorRoom | 빈 상담실(오브젝트 몇 개뿐) |
 | 실험 씬 VoiceExtract, EntryLog, LastMessage | 눈 4~7 음성, 눈 8~10 출입기록, 눈 11~13 마지막 메시지. 글은 임시 |
 
@@ -41,13 +41,13 @@
 조각 이름은 한두 단어로 짧게 쓴다.
 
 ### 눈의 주인과 명단
-- `Assets/Data/PassengerManifest.asset`: 탑승 명단 24명(이름, 직업, 객실, 나이 등). 판독기 명단 검색과 기록부가 읽는다.
+- `Assets/Data/PassengerManifest.asset`: 실종자 명단 22명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신고인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
 - 씬의 정답 이름(`_owner`): EyeDelivery, VoiceExtract에 따로 들어 있다.
 - `Assets/Data/EyeLedger.asset`: 기록부 20칸(id, 주인, 사연, 조각→항목 연결). 사연은 아직 비어 있다.
 - 명단에 없는 10명(세라~카이)은 명단 정보가 없다.
 
 ### 씬 문구 (`Assets/Data/Loc/Scene.csv`)
-- `scene.eyereader.*`: 판독기 화면, 명단 항목 이름과 값(나이대, 출신, 목적, 체형, 동행, 손). 값 목록은 명단을 바꾸면 같이 본다.
+- `scene.eyereader.*`: 판독기 화면, 명단 항목 이름과 값(국적, 주 사용 손, 신체 특징, 신고인). 값 목록은 명단을 바꾸면 같이 본다.
 - `scene.voicerecord.eye1~4.*`, `clue1~4`: 눈 4~7의 말 (임시)
 - `scene.entrylog.*`: 구역, 문, 출입기록 단서 (임시)
 - `scene.lastmessage.rec01~10`, `relation_*`, `clue*`: 마지막 메시지 (임시)
@@ -65,7 +65,8 @@
 - **주인 이름:** 명단(`PassengerManifest`), 씬의 정답 `_owner`, 기록부 `_owner`, 그 눈의 대사와 단서 문구.
 - **조각:** `Flags.md`(→ `Flags.csv`), 기록부 `_reveals`, 그 조각을 쓰는 대사의 `need`·`set`. 플래그 id를 바꾸면 씬 쪽도 바꿔야 한다. 이름과 글만 바꾸면 `Flags.md`만 고치면 된다.
 - **나디아 장면:** `docs/story/scene-0N-*.md`와 `Eye_Delivery.md`를 같이 고친다.
-- **명단 항목 값**(나이대, 출신 등): `Scene.csv`의 `scene.eyereader.*` 값 목록과 명단 데이터.
+- **연합국 자료:** 원고 `allied-nations.md`와 `Scene.csv`의 `scene.alliedarchive.*`.
+- **명단 항목 값**(국적, 신체 특징 등): `Scene.csv`의 `scene.eyereader.*` 값 목록과 명단 데이터.
 - **눈 개수와 순서:** 기록부 20칸, 씬 소켓의 `_ledgerId`, 판독기에 넣는 순서.
 
 ## 4. 새로 쓸 때 정할 것

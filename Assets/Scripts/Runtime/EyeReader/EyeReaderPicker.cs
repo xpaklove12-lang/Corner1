@@ -42,9 +42,9 @@ namespace EyeMaze
         }
 
         [Header("연결")]
-        [Tooltip("카테고리와 고를 수 있는 값을 읽는 탑승 명단")]
+        [Tooltip("카테고리와 고를 수 있는 값을 읽는 실종자 명단")]
         [SerializeField] private PassengerManifest _manifest;
-        [Tooltip("카테고리 칸. 탑승 명단의 카테고리 순서대로 둔다")]
+        [Tooltip("카테고리 칸. 실종자 명단의 카테고리 순서대로 둔다")]
         [SerializeField] private Cell[] _cells = new Cell[0];
         [Tooltip("누른 칸 아래에 펼쳐지는 목록의 바탕. 다른 글보다 앞에 그려야 한다")]
         [SerializeField] private RectTransform _list;

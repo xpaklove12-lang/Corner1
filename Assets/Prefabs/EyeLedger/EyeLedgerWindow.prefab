@@ -187,7 +187,6 @@ MonoBehaviour:
   _approvedText: scene.eyeledger.approved.0
   _nameLabel: scene.eyereader.name.0
   _ageLabel: scene.eyereader.age.0
-  _cabinLabel: scene.eyereader.cabin.0
   _foundLabel: scene.eyeledger.found.0
   _freshSeconds: 1.6
   _freshRate: 2.5

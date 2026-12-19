@@ -15,15 +15,15 @@ MonoBehaviour:
   _manifest: {fileID: 11400000, guid: 07a1cb418b263684fa3c17d2a254aa45, type: 2}
   _entries:
   - _id: eye01
-    _owner: "\uB8E8\uCE74\uC2A4"
+    _owner: "\uB8E8\uCE58\uC544 \uB85C\uB80C\uD14C"
     _story: 
     _reveals: []
   - _id: eye02
-    _owner: "\uB2E4\uB2C8\uC5D8"
+    _owner: "\uC694\uB978 \uD558\uCF04"
     _story: 
     _reveals: []
   - _id: eye03
-    _owner: "\uC5D8\uB808\uB098"
+    _owner: "\uC77C\uB780 \uB85C\uC5D0"
     _story: 
     _reveals: []
   - _id: eye04

@@ -27,7 +27,7 @@ namespace EyeMaze
         [SerializeField, SceneText] private string[] _clues = new string[0];
         [Tooltip("미로를 한 판 풀 때마다 얻는 조각의 플래그. 미로 수만큼 적는다. 단서를 조각에 고르게 나눠, 조각을 조사하고 나면 그 몫의 단서가 순서대로 적힌다. 비우면 조각 없이 단서만 나온다")]
         [SerializeField] private string[] _fragments = new string[0];
-        [Tooltip("이 눈의 진짜 주인. 탑승 명단에 있는 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
+        [Tooltip("이 눈의 진짜 주인. 실종자 명단에 있는 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
         [SerializeField] private string _owner;
         [Tooltip("발견한 눈 기록부에서 이 눈을 가리키는 ID. 기록부의 눈 ID와 똑같이 적는다. 비우면 기록부에 적지 않는다")]
         [SerializeField] private string _ledgerId;
