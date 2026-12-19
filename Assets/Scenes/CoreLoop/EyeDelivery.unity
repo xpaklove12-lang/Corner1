@@ -7211,11 +7211,6 @@ MonoBehaviour:
   - voice03_alarm
   _owner: 
   _ledgerId: eye06
-  _unlistedPicks:
-  - _category: 1
-    _option: 3
-  - _category: 3
-    _option: 2
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye6.0
@@ -10530,7 +10525,6 @@ MonoBehaviour:
   - eye02_name
   _owner: "\uC694\uB978"
   _ledgerId: eye02
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye2.0
@@ -11620,7 +11614,6 @@ MonoBehaviour:
   - eye03_regular
   _owner: "\uC77C\uB780"
   _ledgerId: eye03
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye3.0
@@ -15159,7 +15152,6 @@ MonoBehaviour:
   - eye01_tool
   _owner: "\uB8E8\uCE58\uC544"
   _ledgerId: eye01
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye1.0
@@ -16693,7 +16685,6 @@ MonoBehaviour:
   - voice01_back
   _owner: 
   _ledgerId: eye04
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye4.0
@@ -22768,7 +22759,6 @@ MonoBehaviour:
   _clues: []
   _fragments: []
   _owner: 
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -23280,7 +23270,6 @@ MonoBehaviour:
   - voice04_door
   _owner: 
   _ledgerId: eye07
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye7.0
@@ -23356,11 +23345,6 @@ MonoBehaviour:
   - voice02_lock
   _owner: 
   _ledgerId: eye05
-  _unlistedPicks:
-  - _category: 1
-    _option: 0
-  - _category: 3
-    _option: 3
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye5.0
@@ -27549,7 +27533,6 @@ MonoBehaviour:
   - record08_room
   _owner: "\uADF8\uB808\uD0C0"
   _ledgerId: interview01
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye8.0
@@ -27990,7 +27973,6 @@ MonoBehaviour:
   - record09_song
   _owner: "\uD30C\uBCA8"
   _ledgerId: interview02
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye9.0
@@ -28431,7 +28413,6 @@ MonoBehaviour:
   - record10_chart
   _owner: "\uBBF8\uB808\uC544"
   _ledgerId: interview03
-  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _lastScene: scene.namefound.eye10.0

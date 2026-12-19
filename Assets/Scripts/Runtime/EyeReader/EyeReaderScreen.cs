@@ -221,11 +221,8 @@ namespace EyeMaze
         /// <summary>검색 버튼을 누를 수 있는지. 지금 고른 값으로 아직 검색하지 않았을 때다. 값을 하나도 고르지 않아도 누를 수 있다. 미로를 보기 전에 검색한 눈은 보고 온 뒤 같은 값으로 다시 검색할 수 있어야 동료가 찾아온다</summary>
         private bool CanSearch => CanPick && (!EyeReaderProgress.IsSearched(_reader.Selected) || FindsUnlisted());
 
-        /// <summary>명단을 추리는 데 필요한 값의 수. 주인이 명단에 없는 눈은 알아낼 값이 더 적으면 그 수만큼만 고르면 된다</summary>
-        private int NeededPicks => _reader.SelectedUnlistedPicks.Length > 0 ? Mathf.Min(_minPicks, _reader.SelectedUnlistedPicks.Length) : _minPicks;
-
         /// <summary>고른 값이 적거나 맞는 사람이 줄보다 많아 명단에서 고를 수 없는지</summary>
-        private bool IsTooMany => _used.Count < NeededPicks || _matches > _rows.Length;
+        private bool IsTooMany => _used.Count < _minPicks || _matches > _rows.Length;
 
         /// <summary>보이는 눈의 검색이 끝나 사람이 추려졌는지</summary>
         private bool IsNarrowed => _reader.HasEye && _step == NONE && EyeReaderProgress.IsSearched(_reader.Selected);

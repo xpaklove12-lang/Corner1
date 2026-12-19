@@ -237,8 +237,6 @@ namespace EyeMaze
         public string[] SelectedClues => _sockets[_selected].Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
         public string[] SelectedFragments => _sockets[_selected].Fragments;
-        /// <summary>지금 보이는 눈의 주인이 명단에 없을 때, 모두 골라 검색하면 명단에 없다는 것이 드러나는 값들</summary>
-        public PassengerManifest.Pick[] SelectedUnlistedPicks => _sockets[_selected].UnlistedPicks;
         /// <summary>지금 보이는 눈의 주인이 명단에 없는지</summary>
         public bool SelectedUnlisted => string.IsNullOrEmpty(_sockets[_selected].Owner);
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
