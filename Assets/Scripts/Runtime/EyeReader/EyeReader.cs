@@ -195,6 +195,8 @@ namespace EyeMaze
         public int Selected => _selected;
         /// <summary>창에 보일 눈이 기계에 들어와 있는지</summary>
         public bool HasEye => _selected < _loaded;
+        /// <summary>지금 받은 눈들이 모두 기계에 들어와 자리를 잡았는지. 들어오거나 나가는 중이면 거짓이다</summary>
+        public bool IsFilled => _loaded == _first + _batch && _phase != Phase.Loading && _phase != Phase.Unloading;
         /// <summary>창에서 옆으로 넘겨 볼 다른 눈이 있는지</summary>
         public bool HasNeighbors => _batch > 1;
         /// <summary>동료가 와 있어 판독기를 쓸 수 없는지</summary>
@@ -248,12 +250,17 @@ namespace EyeMaze
         /// <summary>창으로 다가가거나 물러날 때 보고 있는 눈. 연습이면 교보재다</summary>
         private EyeSocket Facing => _atSample ? _sample : _sockets[_selected];
 
+        void Awake()
+        {
+            // 다른 컴포넌트가 Start에서 지금 든 눈들의 번호를 쓰므로 먼저 정한다.
+            PickBatch();
+        }
+
         void Start()
         {
             _signalAlpha = _signal.color.a;
             _glassAlpha = _glass.color.a;
             _lampColors = System.Array.ConvertAll(_lamps, lamp => lamp.color);
-            PickBatch();
             // 이미 받은 눈이 있으면 미로에 다녀온 것이므로 들어오는 장면을 되풀이하지 않는다.
             if (EyeReaderProgress.TakeReturned(out int returned))
             {

@@ -58,8 +58,6 @@ namespace EyeMaze
         [SerializeField] private VoiceRecordFragments _fragments;
         [Tooltip("추출하는 동안 눈 옆에 보이는 파형")]
         [SerializeField] private VoiceWave _wave;
-        [Tooltip("작은 등 위의 눈 번호. 음성 기록의 줄 앞 번호와 같다. 음성을 추출할 수 있을 때만 보인다. 비우면 다루지 않는다")]
-        [SerializeField] private Canvas _eyeNumbers;
 
         [Header("음성 기록 창")]
         [SerializeField] private EyeReaderPanel _panel;
@@ -232,7 +230,6 @@ namespace EyeMaze
         void Update()
         {
             _panel.SetAvailable(IsReady && _reader.CanBrowse);
-            if (_eyeNumbers != null) _eyeNumbers.enabled = IsReady;
             if (!IsReady)
             {
                 _wave.enabled = false;
@@ -571,12 +568,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 줄 하나에 말을 맡긴다.
-        /// row(줄 번호)와 content(눈 번호와 그 눈의 몇 번째 말인지)를 사용하며, 줄의 말과 _contents를 바꾼다.
+        /// row(줄 번호)와 content(눈 번호와 그 눈의 몇 번째 말인지), 지금 든 눈들의 첫 번호를 사용하며, 줄의 말과 _contents를 바꾼다.
         /// </summary>
         private void Fill(int row, Vector2Int content)
         {
             _contents[row] = content;
-            _rows[row].Write((content.x + 1).ToString(), Strings.Scene(_voices[content.x].Lines[content.y]), _names);
+            _rows[row].Write(EyeReaderScreen.NumberOf(_reader.FirstEye + content.x), Strings.Scene(_voices[content.x].Lines[content.y]), _names);
         }
 
         /// <summary>

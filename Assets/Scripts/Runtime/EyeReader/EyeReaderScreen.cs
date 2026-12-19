@@ -36,6 +36,10 @@ namespace EyeMaze
         [SerializeField] private EyeReaderPanel _rosterPanel;
 
         [Header("보이는 눈")]
+        [Tooltip("눈 창 모서리의 번호판에 나오는 글. 명단과 음성 기록의 눈 번호와 같고, 눈들이 다 들어와 있을 때만 켜진다")]
+        [SerializeField] private TMP_Text _numberText;
+        [Tooltip("번호판의 글이 서서히 켜지거나 꺼지는 데 걸리는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float _numberSeconds = 0.5f;
         [Tooltip("명단 창 아래 이름 라벨의 글")]
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("이름 라벨 옆의 입력 버튼")]
@@ -243,6 +247,7 @@ namespace EyeMaze
             _deck = new int[_manifest.Passengers.Length];
             for (int i = 0; i < _deck.Length; i++) _deck[i] = i;
             _dust.enabled = false;
+            _numberText.alpha = 0f;
             PaintFlash(0f);
             Refresh();
         }
@@ -292,6 +297,7 @@ namespace EyeMaze
                 EndSteps();
                 Refresh();
             }
+            _numberText.alpha = Mathf.MoveTowards(_numberText.alpha, _reader.IsFilled ? 1f : 0f, Time.deltaTime / _numberSeconds);
             // 눈이 바뀌었으면 위에서 검색을 끝낸 뒤라, 다른 눈의 값으로 이어지지 않는다.
             TickSearch(Time.deltaTime);
             if (_reader.IsLocked && IsNarrowed) TickNoResult(Time.deltaTime);
@@ -709,6 +715,8 @@ namespace EyeMaze
         /// </summary>
         private void Refresh()
         {
+            // 눈이 나간 뒤에도 앞의 번호를 남겨, 꺼지는 동안 글이 바뀌지 않게 한다.
+            if (_reader.HasEye) _numberText.text = NumberOf(_reader.Selected);
             _shownEye = ShownKey();
             ReadPicks();
             _picker.Show(_reader.SelectedSeen, _picks);
@@ -894,7 +902,7 @@ namespace EyeMaze
         /// 눈 번호를 두 자리 글로 바꾼다.
         /// index(0부터)를 사용하며, 번호 글을 반환한다.
         /// </summary>
-        private static string NumberOf(int index) => (index + 1).ToString("00");
+        public static string NumberOf(int index) => (index + 1).ToString("00");
 
         /// <summary>
         /// 명단의 줄 색을 가리킨 줄과 고른 줄에 맞춰 칠한다.
