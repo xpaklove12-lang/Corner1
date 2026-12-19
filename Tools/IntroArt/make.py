@@ -18,13 +18,15 @@ from PIL import Image
 
 import broadcast
 import camp
+import corridor
+import office
 
 # 그림 이름: (장면 함수, 쓸 칸의 처음, 끝) 목록. 적은 순서대로 이어 붙인다.
 SHEETS = {
     "TV": [("shotTV", 0, 168)],
     "Room": [("shotRoom", 0, 48)],
     "Building": [("shotA", 30, 54), ("shotWindow", 0, 36)],
-    "Corridor": [("shotDoor", 0, 24), ("shotB2", 0, 24), ("shotB3", 0, 60)],
+    "Corridor": [("shotDoor", 0, 24), ("shotBody", 0, 24), ("shotCrowd", 0, 60)],
     "Chair": [("shotC", 0, 72), ("shotD", 0, 84)],
 }
 COLUMNS = 10
@@ -32,7 +34,8 @@ COLUMNS = 10
 
 def render(shot):
     """장면 하나의 모든 칸을 그려 돌려준다."""
-    return np.array(getattr(broadcast, shot)() if hasattr(broadcast, shot) else getattr(camp, shot)())
+    module = next(m for m in (broadcast, corridor, office, camp) if hasattr(m, shot))
+    return np.array(getattr(module, shot)())
 
 
 def save(name, frames, out):

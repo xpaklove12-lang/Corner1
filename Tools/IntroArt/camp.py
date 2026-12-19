@@ -1,5 +1,6 @@
 """수용소 장면(불타는 건물, 복도, 의자에 앉은 사람)을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
 import numpy as np
+from people import ALBEDO,SKIN,HAIR,SHOE,PANTS,crease
 W,H,FPS=320,180,12
 B=np.array([[0]])
 for _ in range(3): B=np.block([[4*B,4*B+2],[4*B+3,4*B+1]])
@@ -24,7 +25,9 @@ def nrm(v): return v/np.linalg.norm(v)
 
 # ---------- 3D primitives ----------
 class Scene:
-    def __init__(s): s.p=[]
+    def __init__(s): s.p=[]; s.b=[]; s.sh=[]
+    def body(s,b):
+        s.b.append(b); s.sh+=[('c',q[1],q[2],(q[3]+q[4])/2*(.88 if q[6]>1.15 else 1),b.id,0) for q in b.parts if q[7]]
     def cap(s,a,b,r,i,al): s.p.append(('c',V(*a),V(*b),r,i,al))
     def ell(s,c,r,i,al): s.p.append(('e',V(*c),V(*r),0,i,al))
     def box(s,c,h,ax,i,al): s.p.append(('b',V(*c),V(*h),np.array(ax,float),i,al))
@@ -98,21 +101,25 @@ def camera(pos,tgt,vfov):
     f=nrm(V(*tgt)-V(*pos)); r=nrm(np.cross(f,V(0,1,0))); u=np.cross(r,f); s=np.tan(np.radians(vfov)/2)
     py,px=np.mgrid[0:H,0:W]; a=((px+.5)/W*2-1)*s*W/H; b=(1-(py+.5)/H*2)*s
     rd=f+a.ravel()[:,None]*r+b.ravel()[:,None]*u; rd/=np.linalg.norm(rd,axis=1,keepdims=True)
-    return np.tile(V(*pos),(W*H,1)),rd
-def gbuf(sc,cam):
-    ro,rd=cam; t,x,n,al,ident=room(ro,rd)
+    return dict(ro=np.tile(V(*pos),(W*H,1)),rd=rd,pos=V(*pos),f=f,r=r,u=u,s=s)
+def gbuf(sc,cam,inside=None):
+    ro,rd=cam['ro'],cam['rd']; t,x,n,al,ident=(inside or room)(ro,rd)
     for p in sc.p:
         tt=isect(p,ro,rd); m=tt<t
         if m.any():
             t[m]=tt[m]; x[m]=ro[m]+rd[m]*tt[m,None]; n[m]=normal(p,x[m]); al[m]=p[5]; ident[m]=p[4]
+    for b in sc.b:
+        tt,nn,mat=b.trace(ro,rd,t); m=tt<t
+        if m.any():
+            t[m]=tt[m]; x[m]=ro[m]+rd[m]*tt[m,None]; n[m]=nn[m]; al[m]=np.array([b.cloth,ALBEDO[SKIN],ALBEDO[HAIR],ALBEDO[SHOE],b.cloth*ALBEDO[PANTS]/ALBEDO[0]])[mat[m]]*np.where((mat[m]==0)|(mat[m]==PANTS),crease(x[m]),1); ident[m]=b.id*10+mat[m]
     return dict(t=t,x=x,n=n,al=al,id=ident,ro=ro,rd=rd)
 def lit(sc,g,L,power,reach,wrap=.15):
     """static part of a point light: lambert * falloff * shadow"""
     d=L-g['x']; r=np.linalg.norm(d,axis=1); l=d/r[:,None]
     lam=np.clip(((g['n']*l).sum(1)+wrap)/(1+wrap),0,1)
-    o=g['x']+g['n']*.006; sh=np.ones(len(r)); idx=np.where(lam>0)[0]
+    o=g['x']+g['n']*np.where(g['id']>=200,.035,.006)[:,None]; sh=np.ones(len(r)); idx=np.where(lam>0)[0]
     blocked=np.zeros(len(idx),bool)
-    for p in sc.p:
+    for p in sc.p+sc.sh:
         if p[4]==90: continue
         blocked|=isect(p,o[idx],l[idx])<r[idx]
     sh[idx[blocked]]=0
@@ -122,6 +129,14 @@ def edges(g):
     for ax in (0,1):
         a=np.roll(i,1,ax)!=i; obj=(i>=10)|(np.roll(i,1,ax)>=10); e|=a&obj&(t>np.roll(t,1,ax))
     e[0]=0;e[:,0]=0
+    return e
+def contour(g):
+    """물건과 사람의 뒤쪽 칸에만 긋는 윤곽선. 네 방향을 모두 본다."""
+    i=g['id'].reshape(H,W); t=g['t'].reshape(H,W); e=np.zeros((H,W),bool)
+    for ax in (0,1):
+        for q in (1,-1):
+            j=np.roll(i,q,ax); e|=(j!=i)&((i>=10)|(j>=10))&(t>np.roll(t,q,ax)+.004)
+    e[0]=e[-1]=False; e[:,0]=e[:,-1]=False
     return e
 def beamprep(g,L,n=28):
     """air samples so the beam is visible in the smoke"""
@@ -140,34 +155,6 @@ class Sparks:
         im[y[on].astype(int),x[on].astype(int)]=255
 def flick(f,seed=0): return .55+.75*float(fbm(np.array([f*.31+seed]),np.array([seed+.5]),3)[0])
 
-# ---------- people ----------
-def limb(sc,a,b,c,r1,r2,i,al): sc.cap(a,b,r1,i,al); sc.cap(b,c,r2,i,al)
-def lying(sc,x,z,head,i,al,arms,legs,s=1,mir=1):
-    c,sn=np.cos(head),np.sin(head)
-    def P(u,v,h): v=v*mir; return (x+s*(u*sn+v*c),h*s,z+s*(u*c-v*sn))
-    sc.cap(P(0,-.05,.11),P(.42,-.07,.12),.105,i,al); sc.cap(P(0,.05,.11),P(.42,.07,.12),.105,i,al)
-    sc.cap(P(.46,-.15,.11),P(.46,.15,.11),.075,i,al)
-    sc.cap(P(.5,0,.1),P(.64,.02,.1),.05,i,.7); sc.ell(P(.76,.03,.105),(.1*s,.1*s,.1*s),i,.75); sc.ell(P(.80,.035,.125),(.1*s,.095*s,.1*s),i,.1)
-    for sg,(e,h) in zip((-1,1),arms):
-        sc.cap(P(.46,.17*sg,.1),P(*e),.05,i,al); sc.cap(P(*e),P(*h),.038,i,al); sc.ell(P(*h),(.05*s,.035*s,.05*s),i,.85)
-    for sg,(k,ft) in zip((-1,1),legs):
-        sc.cap(P(-.02,.09*sg,.1),P(*k),.075,i,al); sc.cap(P(*k),P(*ft),.052,i,al)
-        sc.cap(P(*ft),P(ft[0]-.1,ft[1]+.05*sg,.05),.045,i,.12)
-REACH=[((.72,-.33,.06),(.98,-.28,.05)),((.2,.38,.06),(-.05,.30,.05))]
-OPEN_=[((.42,-.46,.05),(.60,-.68,.05)),((.60,.42,.05),(.86,.50,.05))]
-CURL=[((.28,-.28,.08),(.50,-.40,.06)),((.25,.12,.24),(.48,-.22,.10))]
-L1=[((-.44,-.13,.08),(-.86,-.12,.06)),((-.36,.28,.10),(-.74,.20,.06))]
-L2=[((-.30,-.32,.12),(-.62,-.10,.06)),((-.45,.12,.08),(-.88,.18,.06))]
-L3=[((-.12,-.45,.10),(-.48,-.50,.06)),((-.10,-.40,.22),(-.45,-.36,.16))]
-def slump(sc,z,sgn,i,al,lean=.0,s=1):
-    X=lambda d:sgn*(RX-d)
-    sc.cap((X(.22),.12,z),(X(.16),.52,z+lean*.6),.125,i,al); sc.cap((X(.2),.56,z-.15+lean*.7),(X(.2),.56,z+.15+lean*.7),.075,i,al)
-    sc.ell((X(.32),.71,z+lean*1.1),(.1,.11,.1),i,.75); sc.ell((X(.29),.76,z+lean*1.1),(.105,.1,.105),i,.1)
-    limb(sc,(X(.22),.14,z-.09),(X(.62),.2,z-.16),(X(.98),.06,z-.12),.075,.052,i,al)
-    limb(sc,(X(.22),.14,z+.09),(X(.56),.42,z+.14),(X(.72),.06,z+.16),.075,.052,i,al)
-    sc.cap((X(.98),.06,z-.12),(X(1.03),.15,z-.13),.045,i,.12); sc.cap((X(.72),.05,z+.16),(X(.84),.05,z+.17),.045,i,.12)
-    limb(sc,(X(.2),.55,z-.18+lean*.7),(X(.24),.3,z-.3),(X(.42),.06,z-.34),.05,.038,i,al)
-    limb(sc,(X(.2),.55,z+.18+lean*.7),(X(.28),.3,z+.3),(X(.44),.1,z+.25),.05,.038,i,al)
 def rubble(sc,n,seed,z0,z1):
     r=np.random.default_rng(seed)
     for k in range(n):
@@ -178,98 +165,7 @@ def fixtures(sc,L):
     I=np.eye(3)
     sc.cap((-1.1,2.5,0),(-1.1,2.5,16),.05,11,.35); sc.cap((-.93,2.56,0),(-.93,2.56,16),.03,11,.3)
     sc.cap((L[0],2.7,L[2]),(L[0],L[1]+.02,L[2]),.085,90,.2)
-def crowd(sc):
-    lying(sc,.55,11.5,1.2,33,.78,CURL,L1,mir=-1); lying(sc,-.75,11.7,-.35,34,.85,OPEN_,L3); lying(sc,-.2,12.5,1.75,35,.7,REACH,L2)
-    slump(sc,10.6,1,36,.72,.12); lying(sc,.1,9.3,-1.0,37,.8,REACH,L3)
-    lying(sc,-.35,10.4,2.6,20,.80,REACH,L1); lying(sc,.62,9.5,.5,21,.62,OPEN_,L2); slump(sc,8.6,-1,22,.75,.12)
-    lying(sc,.15,8.0,1.9,23,.85,CURL,L3,mir=-1); slump(sc,7.3,1,24,.8,-.15); lying(sc,-.55,6.9,-.4,25,.6,REACH,L2,mir=-1)
-    lying(sc,.45,6.1,2.9,26,.8,OPEN_,L1); slump(sc,5.5,-1,27,.65,-.1); lying(sc,-.1,5.1,1.3,28,.82,CURL,L2)
-    lying(sc,.75,4.2,.1,29,.7,REACH,L3); lying(sc,-.75,3.9,3.3,30,.85,OPEN_,L1,mir=-1); slump(sc,3.1,1,31,.78,.1)
-    lying(sc,-.62,2.55,-1.25,32,.7,CURL,L1)
-def ik(a,b,l1,l2,pole):
-    d=b-a; D=min(np.linalg.norm(d),l1+l2-1e-3); u=nrm(d); x=(l1*l1-l2*l2+D*D)/(2*D); h=np.sqrt(max(l1*l1-x*x,0))
-    q=nrm(pole-(pole@u)*u); return a+u*x+q*h
-def bez(P,t):
-    P=[V(*p) for p in P]
-    while len(P)>1: P=[a*(1-t)+b*t for a,b in zip(P,P[1:])]
-    return P[0]
-def seated(sc,k,tremble=0.):
-    n=len(sc.p); seated0(sc,k,tremble); a=YAW; M=np.array([[np.cos(a),0,np.sin(a)],[0,1,0],[-np.sin(a),0,np.cos(a)]]); c=V(0,0,1.25)
-    for j in range(n,len(sc.p)):
-        q=list(sc.p[j]); q[1]=M@(q[1]-c)+c
-        if q[0]=='c': q[2]=M@(q[2]-c)+c
-        if q[0]=='b': q[3]=q[3]@M.T
-        sc.p[j]=tuple(q)
-YAW=np.radians(36)
-def seated0(sc,k,tremble=0.):
-    """k 0: gun hangs by the chair, 1: gun at the temple"""
-    i,al=50,.16; I=np.eye(3); ch=51
-    for x in (-.21,.21):
-        sc.cap((x,0,1.02),(x,.98 if 1 else 0,.95),.017,ch,.07); sc.cap((x,0,1.45),(x,.46,1.45),.017,ch,.07)
-    sc.box((0,.46,1.23),(.23,.018,.23),I,ch,.07); sc.box((0,.86,.96),(.21,.075,.014),I,ch,.07)
-    for x in (-.06,.06): sc.cap((x,.60,1.2),(x*1.25,1.0,1.36),.125,i,al)
-    sc.cap((-.1,.56,1.2),(.1,.56,1.2),.11,i,al); sc.cap((-.16,1.07,1.38),(.16,1.07,1.38),.08,i,al)
-    hd=V(0,1.19,1.60); sc.cap((0,1.09,1.4),hd,.056,i,al); sc.ell(hd,(.092,.112,.118),i,al); sc.ell(hd+V(0,.04,-.01),(.104,.1,.115),i,al)
-    for s in (-1,1):
-        limb(sc,(s*.1,.55,1.22),(s*.19,.53,1.66),(s*.2,.08,1.6),.085,.06,i,al); sc.cap((s*.2,.045,1.58),(s*.23,.045,1.78),.045,i,al)
-    sh=V(.2,1.06,1.4); hn=V(.17,.64,1.66); el=ik(sh,hn,.29,.27,V(1,-.2,-.3)); limb(sc,sh,el,hn,.056,.044,i,al); sc.ell(hn,(.05,.04,.06),i,al)
-    sh=V(-.2,1.06,1.4); hn=bez([(-.37,.53,1.46),(-.52,.66,1.74),(-.52,1.08,1.70),(-.385,1.2,1.60)],k)+V(0,tremble,0)
-    el=ik(sh,hn,.29,.27,V(-1,-1.5,-.1)); sc.cap(sh,el,.056,i,al); sc.cap(el,hn,.044,53,al); sc.ell(hn,(.047,.05,.05),53,al)
-    a=np.radians(-90+90*ss(.35,1,k)); d=V(np.cos(a),np.sin(a),0); dn=V(d[1],-d[0],0); f=V(0,0,1); ax=[d,dn,f]
-    g=hn-dn*.045
-    sc.box(g+d*.085,(.135,.029,.02),ax,52,.05); sc.box(g+dn*.06-d*.005,(.026,.066,.017),ax,52,.05)
-    sc.cap(g+d*.035+dn*.045,g+d*.075+dn*.03,.006,52,.05)
-
-# ---------- shots ----------
 TURN=24
-def lightshot(sc,cam,L,nframes,start,width=.5,power=2.6,reach=2.6,glow=None,gp=.35,haze=.55,seed=1,spark=14,gains=None,silhouette=False):
-    L=V(*L); g=gbuf(sc,cam); s0=lit(sc,g,L,power,reach); az=np.arctan2(*(g['x']-L)[:,[0,2]].T); bz,bd=beamprep(g,L)
-    gl=lit(sc,g,V(*glow),gp,1.8) if glow else np.zeros(W*H)
-    e=edges(g); fog=np.exp(-g['t']*.035); sp=Sparks(spark,seed); out=[]
-    for f in range(nframes):
-        a=start+2*np.pi*f/TURN
-        I=(s0*(beam(az,a,width)+.015))*fog+gl*flick(f,seed)
-        I=I+haze*(bd*beam(bz,a,width*.55)).sum(1)*.55
-        im=I.reshape(H,W)
-        im=np.where(e,im*(.15 if not silhouette else 1),im)
-        o=dither(tone(im)-.012); sp.draw(o,f); out.append(o)
-    return out
-def shotB1():
-    sc=Scene(); L=(0,2.6,8.2); fixtures(sc,L); rubble(sc,16,3,6,11)
-    return lightshot(sc,camera((1.0,1.4,11.3),(-1.2,1.0,8.1),56),L,24,np.pi*.95,width=.7,glow=(1.2,.8,5.2),seed=1)
-def shotB2():
-    sc=Scene(); L=(.45,2.6,10.3); fixtures(sc,L); rubble(sc,18,4,6,10.6)
-    lying(sc,-.45,8.75,.95,20,.95,REACH,L1)
-    return lightshot(sc,camera((.55,.95,11.1),(-.12,.16,9.0),38),L,24,np.pi*.1,width=.7,glow=(-1.2,.8,6.2),seed=2,power=3.2)
-def shotB3():
-    sc=Scene(); L=(0,2.62,9.6); fixtures(sc,L); rubble(sc,50,5,2,12); crowd(sc)
-    return lightshot(sc,camera((.1,2.3,14.2),(-.02,.2,8.1),40),L,60,np.pi*.1,width=.8,glow=(1.2,.9,4.6),gp=.5,seed=3,power=4.2,reach=4.2,haze=.4)
-def shotC():
-    sc=Scene(); L=(.0,2.6,.75); fixtures(sc,L); rubble(sc,40,6,.3,6)
-    lying(sc,-.62,3.3,2.2,30,.8,OPEN_,L1); lying(sc,.72,3.9,-.5,29,.75,REACH,L2); slump(sc,2.5,1,31,.8,.1); slump(sc,4.4,-1,27,.75,-.1); lying(sc,.05,5.1,1.45,28,.8,CURL,L3)
-    seated(sc,0)
-    return lightshot(sc,camera((.1,1.5,7.2),(0,.86,1.2),24),L,72,np.pi*.55,width=.9,glow=(-.25,1.5,.4),gp=.42,seed=4,power=3.4,reach=3.2,haze=.22)
-def shotD():
-    L=V(.0,2.6,.6); cam=camera((.1,1.12,4.4),(0.02,.93,1.3),26); out=[]; cache={}; sp=Sparks(10,9)
-    for f in range(84):
-        k=float(ss(16,56,f)); q=round(k*26)/26; tr=0 if f<60 else [0,.004][(f//3)%2]; key=(q,tr)
-        if key not in cache:
-            sc=Scene(); fixtures(sc,L); seated(sc,q,tr); g=gbuf(sc,cam)
-            cache={key:(g,lit(sc,g,L,3.2,2.8),lit(sc,g,V(-.55,1.3,.75),1.15,2.2),np.arctan2(*(g['x']-L)[:,[0,2]].T),beamprep(g,L))}
-        g,s0,gl,az,(bz,bd)=cache[key]
-        a=np.pi*1.55+2*np.pi*(f+60)/TURN
-        dim=1-ss(72,82,f)
-        I=s0*(beam(az,a,.8)+.02)+gl*flick(f+60,4)*dim+.14*(bd*beam(bz,a,.45)).sum(1)
-        o=dither(tone(I.reshape(H,W))-.012)
-        ids=g['id'].reshape(H,W); gun=np.zeros((H,W),bool); arm=gun.copy()
-        for ax in (0,1):
-            for d in (1,-1):
-                q=np.roll(ids,d,ax); gun|=(ids!=52)&(q==52)
-        yy,xx=np.mgrid[0:H,0:W]; on=f<80
-        o[gun&on]=255
-        sp.draw(o,f+60)
-        out.append(o)
-    return out
 
 # ---------- outside ----------
 def shotA():

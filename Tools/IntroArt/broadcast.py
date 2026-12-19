@@ -1,4 +1,4 @@
-"""TV 연설, 빈 방, 창을 두드리는 손, 밖에서 잠긴 문을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
+"""TV 연설, 빈 방, 창을 두드리는 손을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
 import camp as d
 from camp import *
 yy,xx=np.mgrid[0:H,0:W].astype(float)
@@ -106,10 +106,3 @@ def shotWindow():
         sill=(yy>cy+hy+4)&(yy<cy+hy+11)&(np.abs(xx-cx)<hx+12); W_=np.where(sill,.75*fl,W_)
         im=np.where(fr>0,W_,np.where(bars,.0,I)); out.append(dither(np.clip(im*1.08-.04,0,1)-.012))
     return out
-def shotDoor():
-    sc=Scene(); L=(.1,2.6,8.7); fixtures(sc,L); rubble(sc,14,3,6,10); I3=np.eye(3); z=7.3
-    sc.box((-1.275,1.12,z),(.028,.055,.66),I3,80,.85)
-    for s in (-1,1): sc.box((-1.30,1.10,z+s*.55),(.05,.10,.035),I3,81,.45)
-    sc.cap((-1.225,1.07,z-.045),(-1.225,1.0,z-.045),.011,82,.9); sc.cap((-1.225,1.07,z+.045),(-1.225,1.0,z+.045),.011,82,.9); sc.cap((-1.225,1.07,z-.045),(-1.225,1.07,z+.045),.011,82,.9)
-    sc.box((-1.225,.93,z),(.025,.075,.075),I3,83,1.); sc.cap((-1.199,.935,z),(-1.197,.905,z),.011,84,.0)
-    return lightshot(sc,camera((.75,1.38,8.35),(-1.35,1.08,7.22),44),L,24,np.pi*.33,width=.7,glow=(1.2,.8,5.2),seed=1,power=3.2,haze=.3)
