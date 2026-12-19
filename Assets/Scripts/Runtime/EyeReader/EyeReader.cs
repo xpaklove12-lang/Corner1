@@ -96,7 +96,7 @@ namespace EyeMaze
         [SerializeField, Range(1f, 90f)] private float _focusFov = 33f;
         [Tooltip("시선이 다가가거나 물러나는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _focusSeconds = 0.8f;
-        [Tooltip("명단을 볼 때 시선이 오른쪽으로 옮겨 가는 거리")]
+        [Tooltip("명단을 볼 때 시선이 오른쪽으로 옮겨 가는 거리. 기록부를 볼 때는 같은 거리만큼 왼쪽으로 옮겨 간다")]
         [SerializeField] private float _rosterShift = 3.3f;
         [Tooltip("명단 쪽으로 옮겨 가거나 돌아오는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _rosterSeconds = 0.5f;
@@ -130,10 +130,11 @@ namespace EyeMaze
         private Phase _phase = Phase.Empty;
         private float _timer;
         private float _focus;
-        // 명단 쪽으로 옮겨 간 정도 (0~1)
+        // 옆 창 쪽으로 옮겨 간 정도. 명단 쪽이 1, 기록부 쪽이 -1이다
         private float _roster;
         private bool _rosterView;
         private bool _voiceView;
+        private bool _ledgerView;
         private float _enter;
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
@@ -276,7 +277,7 @@ namespace EyeMaze
 
             bool near = _phase == Phase.Open || _phase == Phase.Locked || _phase == Phase.Entering || _phase == Phase.Leaving;
             _focus = Mathf.MoveTowards(_focus, near ? 1f : 0f, dt / _focusSeconds);
-            _roster = Mathf.MoveTowards(_roster, (_rosterView || _voiceView) && (_phase == Phase.Open || _phase == Phase.Locked) ? 1f : 0f, dt / _rosterSeconds);
+            _roster = Mathf.MoveTowards(_roster, (_phase == Phase.Open || _phase == Phase.Locked) ? SideTarget() : 0f, dt / _rosterSeconds);
             TickTurn(dt);
             _verdictLeft = Mathf.Max(0f, _verdictLeft - dt);
             _choosingTime = _choosing ? _choosingTime + dt : 0f;
@@ -392,6 +393,24 @@ namespace EyeMaze
         /// on을 사용하며, _voiceView를 바꾼다.
         /// </summary>
         public void SetVoiceView(bool on) => _voiceView = on;
+
+        /// <summary>
+        /// 시선을 왼쪽의 발견한 눈 기록부 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
+        /// on을 사용하며, _ledgerView를 바꾼다.
+        /// </summary>
+        public void SetLedgerView(bool on) => _ledgerView = on;
+
+        /// <summary>
+        /// 그 눈 자리의 기계눈 칸을 알려 준다.
+        /// index(판독기 안의 눈 번호)를 사용하며, 기계눈 칸을 반환한다.
+        /// </summary>
+        public EyeSocket SocketAt(int index) => _sockets[index];
+
+        /// <summary>
+        /// 그 눈이 지금 기계에 들어와 있는지 알려 준다.
+        /// index와 _first, _loaded를 사용하며, 들어와 있으면 true를 반환한다.
+        /// </summary>
+        public bool IsLoadedEye(int index) => index >= _first && index < _loaded;
 
         /// <summary>
         /// 이번 프레임의 물러나기 입력을 다른 곳에서 썼다고 알려, 판독기에서 물러나지 않게 한다.
@@ -743,7 +762,7 @@ namespace EyeMaze
             // 둘러보느라 옮겨 간 거리는 다가간 뒤에도 그대로 남긴다.
             t.position += (_viewPoint.position - _flow.DeskCameraPosition) * focus;
             t.rotation = Quaternion.Slerp(t.rotation, transform.rotation, focus);
-            t.position += t.right * (_rosterShift * Mathf.SmoothStep(0f, 1f, _roster) * focus);
+            t.position += t.right * (_rosterShift * Mathf.Sign(_roster) * Mathf.SmoothStep(0f, 1f, Mathf.Abs(_roster)) * focus);
             float size = Mathf.Lerp(HalfTan(cam.fieldOfView), HalfTan(_focusFov), focus);
             float enter = Mathf.SmoothStep(0f, 1f, _enter);
             t.SetPositionAndRotation(Vector3.Lerp(t.position, _enterPoint.position, enter), Quaternion.Slerp(t.rotation, _enterPoint.rotation, enter));
@@ -757,6 +776,12 @@ namespace EyeMaze
             cam.projectionMatrix = projection;
             _viewShifted = true;
         }
+
+        /// <summary>
+        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록을 보면 오른쪽, 기록부를 보면 왼쪽이다.
+        /// _rosterView, _voiceView, _ledgerView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
+        /// </summary>
+        private float SideTarget() => _rosterView || _voiceView ? 1f : _ledgerView ? -1f : 0f;
 
         /// <summary>
         /// 시야각 절반의 탄젠트를 구한다. 화면에 담기는 크기에 비례한다.

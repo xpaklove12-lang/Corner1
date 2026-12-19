@@ -1,0 +1,72 @@
+using System;
+
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>
+    /// 사고에서 발견한 기계눈 전체의 기록부. 눈마다 고정 ID, 주인, 사연 요약 글, 어떤 조각이 주인의 어떤 정보를 드러내는지를 담는다.
+    /// 기록부의 칸 번호는 이 목록의 순서다.
+    /// </summary>
+    [CreateAssetMenu(menuName = "EyeMaze/발견한 눈 기록부", fileName = "EyeLedger")]
+    public class EyeLedger : ScriptableObject
+    {
+        /// <summary>기록 칸에 적는 주인의 기본 정보 항목. 기록 칸에도 이 순서로 보인다</summary>
+        public enum Field { Age, Job, Cabin, Origin, Hand, Body, Companion, Purpose }
+
+        /// <summary>조각 하나가 드러내는 기본 정보 항목</summary>
+        [Serializable]
+        public class Reveal
+        {
+            [Tooltip("이 조각을 얻으면 항목이 드러난다. 기계눈 칸의 조각 플래그와 똑같이 적는다")]
+            [SerializeField] private string _fragment;
+            [Tooltip("드러나는 기본 정보 항목")]
+            [SerializeField] private Field _field;
+
+            public string Fragment => _fragment;
+            public Field Field => _field;
+        }
+
+        /// <summary>발견한 눈 하나의 기록</summary>
+        [Serializable]
+        public class Entry
+        {
+            [Tooltip("씬과 상관없는 눈의 ID. 기계눈 칸의 기록부 ID와 똑같이 적는다. 아직 판독기에 놓이지 않는 눈은 비워 둔다")]
+            [SerializeField] private string _id;
+            [Tooltip("주인 이름. 탑승 명단의 원래 이름과 같으면 명단의 기본 정보를 쓴다")]
+            [SerializeField] private string _owner;
+            [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
+            [SerializeField, SceneText(3)] private string _story;
+            [Tooltip("조각을 얻을 때 먼저 드러나는 기본 정보. 적지 않은 항목은 이름을 맞힐 때 채워진다")]
+            [SerializeField] private Reveal[] _reveals = new Reveal[0];
+
+            public string Id => _id;
+            public string Owner => _owner;
+            public string Story => _story;
+            public Reveal[] Reveals => _reveals;
+        }
+
+        [Header("연결")]
+        [Tooltip("주인의 기본 정보를 찾는 탑승 명단")]
+        [SerializeField] private PassengerManifest _manifest;
+
+        [Header("눈")]
+        [Tooltip("발견한 눈 전체. 위에서부터 1번이다")]
+        [SerializeField] private Entry[] _entries = new Entry[0];
+
+        public PassengerManifest Manifest => _manifest;
+        public Entry[] Entries => _entries;
+
+        /// <summary>
+        /// 주인 이름으로 탑승 명단의 사람을 찾는다.
+        /// entry를 사용하며, 명단의 사람(없으면 null)을 반환한다.
+        /// </summary>
+        public PassengerManifest.Passenger PassengerOf(Entry entry)
+        {
+            if (string.IsNullOrEmpty(entry.Owner)) return null;
+            foreach (PassengerManifest.Passenger passenger in _manifest.Passengers)
+                if (passenger.Name == entry.Owner) return passenger;
+            return null;
+        }
+    }
+}

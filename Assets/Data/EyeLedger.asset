@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 790e540ca9cb42b29edc7efe44395e5e, type: 3}
+  m_Name: EyeLedger
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeLedger
+  _manifest: {fileID: 11400000, guid: 07a1cb418b263684fa3c17d2a254aa45, type: 2}
+  _entries:
+  - _id: eye01
+    _owner: "\uB8E8\uCE74\uC2A4"
+    _story: 
+    _reveals: []
+  - _id: eye02
+    _owner: "\uB2E4\uB2C8\uC5D8"
+    _story: 
+    _reveals: []
+  - _id: eye03
+    _owner: "\uC5D8\uB808\uB098"
+    _story: 
+    _reveals: []
+  - _id: eye04
+    _owner: "\uC138\uB77C"
+    _story: 
+    _reveals: []
+  - _id: eye05
+    _owner: "\uB178\uC544"
+    _story: 
+    _reveals: []
+  - _id: eye06
+    _owner: "\uB9C8\uD14C\uC624"
+    _story: 
+    _reveals: []
+  - _id: eye07
+    _owner: "\uC720\uB098"
+    _story: 
+    _reveals: []
+  - _id: eye08
+    _owner: "\uB9AC\uC544"
+    _story: 
+    _reveals: []
+  - _id: eye09
+    _owner: "\uC624\uC6EC"
+    _story: 
+    _reveals: []
+  - _id: eye10
+    _owner: "\uD558\uB098"
+    _story: 
+    _reveals: []
+  - _id: eye11
+    _owner: "\uC720\uB9AC"
+    _story: 
+    _reveals: []
+  - _id: eye12
+    _owner: "\uBCA4"
+    _story: 
+    _reveals: []
+  - _id: eye13
+    _owner: "\uCE74\uC774"
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []
+  - _id: 
+    _owner: 
+    _story: 
+    _reveals: []

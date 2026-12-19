@@ -29,6 +29,8 @@ namespace EyeMaze
         [SerializeField] private string[] _fragments = new string[0];
         [Tooltip("이 눈의 진짜 주인. 탑승 명단에 있는 사람의 이름과 똑같이 적는다. 이 이름을 입력해야 승인된다")]
         [SerializeField] private string _owner;
+        [Tooltip("발견한 눈 기록부에서 이 눈을 가리키는 ID. 기록부의 눈 ID와 똑같이 적는다. 비우면 기록부에 적지 않는다")]
+        [SerializeField] private string _ledgerId;
         [Tooltip("주인이 명단에 없는 눈에서만 적는다. 이 값들을 모두 골라 검색했는데 아무도 나오지 않으면 동료가 찾아온다")]
         [SerializeField] private PassengerManifest.Pick[] _unlistedPicks = new PassengerManifest.Pick[0];
         [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
@@ -74,6 +76,8 @@ namespace EyeMaze
         public string[] Fragments => _fragments;
         /// <summary>이 눈의 진짜 주인 이름</summary>
         public string Owner => _owner;
+        /// <summary>발견한 눈 기록부에서 이 눈을 가리키는 ID. 없으면 빈 글이다</summary>
+        public string LedgerId => _ledgerId;
         /// <summary>주인이 명단에 없는 눈에서, 모두 골라 검색하면 명단에 없다는 것이 드러나는 값들. 다른 눈은 비어 있다</summary>
         public PassengerManifest.Pick[] UnlistedPicks => _unlistedPicks;
         /// <summary>들여다보기 전에 나오는 마음의 소리</summary>

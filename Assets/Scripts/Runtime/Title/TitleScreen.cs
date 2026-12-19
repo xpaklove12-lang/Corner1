@@ -126,6 +126,7 @@ namespace EyeMaze
             CounselRetry.ResetForNewGame();
             EyeReaderProgress.ResetForNewGame();
             VoiceRecordProgress.ResetForNewGame();
+            EyeLedgerProgress.ResetForNewGame();
         }
     }
 }
