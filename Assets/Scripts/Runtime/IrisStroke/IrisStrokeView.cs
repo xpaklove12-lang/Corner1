@@ -87,6 +87,8 @@ namespace EyeMaze
         private Stroke _opposite;
         // 완성된 선을 달리는 빛이 지나온 점의 수
         private int _runPoints;
+        // 달리는 빛이 잠깐 멈출 갈림길의 순서. 작은 것부터 담는다.
+        private readonly List<int> _runStops = new List<int>();
         // 막힌 뒤 선 끝이 튕기는 동안 남은 정도 (1~0)
         private float _bounce;
         // 이번 프레임에 막혔는지. 막힌 프레임에는 시간을 줄이지 않아 동공이 한 번 움찔한다.
@@ -161,7 +163,7 @@ namespace EyeMaze
             _points.Build(_drawing.transform, board, this);
             _glow.Prepare(transform, _sortingOrder + 2);
             _light.Prepare(transform, _material, _sortingOrder, _sparkle);
-            _light.Build(board, this);
+            _light.Build(_drawing.transform, board, this);
             _appear.Begin(board, this);
             // 만든 프레임에 다 자란 그림이 한 번 비치지 않게 바로 그린다.
             Paint(board.Head, 0f);
@@ -408,24 +410,41 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 완성된 선을 따라 빛을 나아가게 하고, 빛이 이번 프레임에 지난 점을 번쩍이게 한다.
-        /// _run과 _trace의 선, 판의 점을 사용하며, _run의 진행과 _runPoints, 점의 번쩍임, 반짝임을 바꾼다.
+        /// 완성된 선을 따라 빛을 나아가게 하고, 빛이 이번 프레임에 지난 점을 번쩍이게 하고 동공으로 빛줄기를 쏜다.
+        /// _run과 _trace의 선, 판의 점을 사용하며, _run의 진행과 _runPoints, 점의 번쩍임, _light의 빛줄기, 반짝임을 바꾼다.
         /// </summary>
         private void RunLight()
         {
             int before = _run.Passed;
             float along = _run.Along;
-            _run.Tick(_trace.Path, LinkLength, Time.deltaTime);
+            if (before < 0) FindRunStops();
+            _run.Tick(_trace.Path, LinkLength, _runStops, Time.deltaTime);
             foreach (int point in _board.Points)
             {
                 int order = StrokeOrder(point);
                 if (order <= before || order > _run.Passed) continue;
                 _points.Flash(point);
+                _light.Shoot(point);
                 _runPoints++;
             }
             if (before < 0 || before >= _trace.Path.Count - 1) return;
             EmitRun(_own, before, along);
             if (_opposite != null) EmitRun(_opposite, before, along);
+        }
+
+        /// <summary>
+        /// 달리는 빛이 멈출 곳을 모은다. 두 선이 같은 때에 지나는 점들은 한 번만 멈춘다.
+        /// 판의 점과 그은 선을 사용하며, _runStops를 새로 채운다.
+        /// </summary>
+        private void FindRunStops()
+        {
+            _runStops.Clear();
+            foreach (int point in _board.Points)
+            {
+                int order = StrokeOrder(point);
+                if (!_runStops.Contains(order)) _runStops.Add(order);
+            }
+            _runStops.Sort();
         }
 
         /// <summary>
@@ -459,6 +478,7 @@ namespace EyeMaze
             }
             stroke.RunHead.transform.localPosition = RunPosition(stroke, _run.Passed, _run.Along);
             stroke.RunHead.widthMultiplier = _run.HeadSize(_runPoints);
+            Shapes.SetColor(stroke.RunHead, Color.Lerp(_run.HeadColor, Color.white, _run.RestAmount));
         }
 
         /// <summary>

@@ -89,13 +89,15 @@ MonoBehaviour:
   _bounceSeconds: 0.5
   _tipSize: 0.2
   _run:
-    _seconds: 0.8
-    _speedUp: 1.6
+    _seconds: 1.2
+    _restSeconds: 0.08
+    _maxRestSeconds: 0.4
+    _restSwell: 0.1
     _color: {r: 1, g: 0.88, b: 0.62, a: 1}
     _hotColor: {r: 1, g: 0.99, b: 0.95, a: 1}
     _width: 0.07
     _coolSeconds: 0.7
-    _flareSeconds: 0.4
+    _flareSeconds: 0.8
     _headColor: {r: 1, g: 0.95, b: 0.8, a: 1}
     _headSize: 0.24
     _headGrowth: 0.035
@@ -112,18 +114,32 @@ MonoBehaviour:
     _chargeSeconds: 0.35
     _beatSeconds: 0.5
     _stub: 0.15
-    _strikeGap: 0.08
-    _maxStrikeSeconds: 0.25
+    _beams:
+      _flightSeconds: 0.12
+      _settleSeconds: 0.35
+      _hotColor: {r: 1, g: 0.97, b: 0.88, a: 1}
+      _settledColor: {r: 1, g: 0.88, b: 0.62, a: 0.45}
+      _width: 0.04
+      _glow:
+        _material: {fileID: 2100000, guid: a50b08df7885430a8e9705d2aa0758ec, type: 2}
+        _color: {r: 1, g: 0.85, b: 0.58, a: 1}
+        _reach: 0.2
+        _strength: {x: 0.12, y: 0.75}
+      _flightOffset: 6
+      _settledOffset: 1
     _strikeColor: {r: 1, g: 0.9, b: 0.68, a: 1}
-    _impactPlace: 0.6
+    _impactPlace: 0.75
+    _minSpread: 40
     _singleImpactPlace: 0.35
     _burst: 8
     _cracks:
       _color: {r: 0.04, g: 0.045, b: 0.055, a: 1}
       _width: 0.026
       _rings: 0.35
+    _firstCrack: 0.55
     _crackSeconds: 0.25
-    _holdSeconds: 0.12
+    _breakSeconds: 0.5
+    _holdSeconds: 0.3
     _haloOffset: -1
     _crackOffset: 13
   _trace:
