@@ -24932,7 +24932,7 @@ MonoBehaviour:
   - {fileID: 507723669}
   - {fileID: 1476390424}
   - {fileID: 868842675}
-  _placeLine: 2
+  _placeLine: 1
   _placeHeight: 0.6
   _placeSeconds: 0.4
   _placeFade: 0.5

@@ -1,6 +1,6 @@
 # 실종자 명단
 
-가족들이 낸 실종자 명단에 들어갈 22명이다. 항목의 뜻은 [`world.md`](world.md), 나라는 [`allied-nations.md`](allied-nations.md), 눈의 단서는 [`eyes-01-03.md`](eyes-01-03.md)를 따른다. 게임(`Assets/Data/PassengerManifest.asset`)에는 아직 옛 탑승 명단이 들어 있다.
+가족들이 낸 실종자 명단에 들어갈 22명이다. 항목의 뜻은 [`world.md`](world.md), 나라는 [`allied-nations.md`](allied-nations.md), 눈의 단서는 [`eyes-01-03.md`](eyes-01-03.md)를 따른다. 게임에는 `Assets/Data/PassengerManifest.asset`으로 들어 있다. 고칠 때는 둘을 같이 고친다.
 
 - 눈에서 알 수 있는 값을 모두 맞게 고르면 정답과 후보 세 명, 모두 네 명이 남는다. 마지막 한 사람은 비고로 가린다.
 - 직업이 같고 나라만 다른 사람을 넣어, 국적을 잘못 고르면 엉뚱한 사람들이 나온다.
