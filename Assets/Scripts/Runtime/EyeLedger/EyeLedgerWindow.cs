@@ -60,6 +60,8 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _unknownText;
         [Tooltip("신고서에 신체 특징이 적히지 않은 사람의 신체 특징 자리에 쓰는 글")]
         [SerializeField, SceneText] private string _blankText;
+        [Tooltip("주인을 맞혔지만 실종자 명단에 없어 알 수 없는 기본 정보 자리에 쓰는 글")]
+        [SerializeField, SceneText] private string _noRecordText;
         [Tooltip("아직 판독기에 놓이지 않은 눈의 상태")]
         [SerializeField, SceneText] private string _waitingText;
         [Tooltip("판독기에 놓였지만 주인을 맞히지 않은 눈의 상태")]
@@ -286,7 +288,8 @@ namespace EyeMaze
             for (int f = 0; f <= (int)EyeLedger.Field.Reporter; f++)
             {
                 EyeLedger.Field field = (EyeLedger.Field)f;
-                string value = passenger != null && IsRevealed(entry, field) ? ValueOf(passenger, field) : Strings.Scene(_unknownText);
+                string value = !IsRevealed(entry, field) ? Strings.Scene(_unknownText)
+                    : passenger != null ? ValueOf(passenger, field) : KnownValueOf(entry, field);
                 AppendRow(LabelOf(field), value);
             }
 
@@ -337,10 +340,20 @@ namespace EyeMaze
                 case EyeLedger.Field.Age: return passenger.Age.ToString();
                 case EyeLedger.Field.Job: return Strings.Scene(passenger.Job);
                 case EyeLedger.Field.Nation: return Option(field, (int)passenger.Nation);
-                case EyeLedger.Field.Hand: return Option(field, (int)passenger.Hand);
                 case EyeLedger.Field.Body: return passenger.Body == PassengerManifest.BodyKind.None ? Strings.Scene(_blankText) : Option(field, (int)passenger.Body);
                 default: return Option(field, (int)passenger.Reporter);
             }
+        }
+
+        /// <summary>
+        /// 실종자 명단에 없는 주인의 기본 정보 한 항목을 글로 구한다.
+        /// entry에 적힌 알아낸 값과 field를 사용하며, 항목 값(알아내지 못했으면 기록이 없다는 글)을 반환한다.
+        /// </summary>
+        private string KnownValueOf(EyeLedger.Entry entry, EyeLedger.Field field)
+        {
+            foreach (PassengerManifest.Pick pick in entry.Known)
+                if (field != EyeLedger.Field.Age && pick.Category == (int)CategoryOf(field)) return Option(field, pick.Option);
+            return Strings.Scene(_noRecordText);
         }
 
         /// <summary>
@@ -360,7 +373,6 @@ namespace EyeMaze
             {
                 case EyeLedger.Field.Job: return PassengerManifest.CategoryKind.Job;
                 case EyeLedger.Field.Nation: return PassengerManifest.CategoryKind.Nation;
-                case EyeLedger.Field.Hand: return PassengerManifest.CategoryKind.Hand;
                 case EyeLedger.Field.Body: return PassengerManifest.CategoryKind.Body;
                 default: return PassengerManifest.CategoryKind.Reporter;
             }

@@ -12,7 +12,7 @@ namespace EyeMaze
     public class EyeLedger : ScriptableObject
     {
         /// <summary>기록 칸에 적는 주인의 기본 정보 항목. 기록 칸에도 이 순서로 보인다</summary>
-        public enum Field { Age, Job, Nation, Hand, Body, Reporter }
+        public enum Field { Age, Job, Nation, Body, Reporter }
 
         /// <summary>조각 하나가 드러내는 기본 정보 항목</summary>
         [Serializable]
@@ -39,6 +39,8 @@ namespace EyeMaze
             [SerializeField, SceneText(3)] private string _findings;
             [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
             [SerializeField, SceneText(3)] private string _story;
+            [Tooltip("주인이 실종자 명단에 없을 때, 눈에서 알아내 이름을 맞힌 뒤 채우는 기본 정보. 적지 않은 항목은 기록이 없다고 나온다")]
+            [SerializeField] private PassengerManifest.Pick[] _known = new PassengerManifest.Pick[0];
             [Tooltip("조각을 얻을 때 먼저 드러나는 기본 정보. 적지 않은 항목은 이름을 맞힐 때 채워진다")]
             [SerializeField] private Reveal[] _reveals = new Reveal[0];
 
@@ -46,6 +48,7 @@ namespace EyeMaze
             public string Owner => _owner;
             public string Findings => _findings;
             public string Story => _story;
+            public PassengerManifest.Pick[] Known => _known;
             public Reveal[] Reveals => _reveals;
         }
 

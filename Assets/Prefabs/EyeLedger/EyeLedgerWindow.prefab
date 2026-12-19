@@ -183,6 +183,7 @@ MonoBehaviour:
   _eyeLabel: scene.eyeledger.eye.0
   _unknownText: scene.eyereader.unknown.0
   _blankText: scene.eyereader.unpicked.0
+  _noRecordText: scene.eyeledger.no_record.0
   _waitingText: scene.eyeledger.waiting.0
   _readingText: scene.eyeledger.reading.0
   _approvedText: scene.eyeledger.approved.0

@@ -18,99 +18,141 @@ MonoBehaviour:
     _owner: "\uB8E8\uCE58\uC544"
     _findings: scene.eyeledger.finding1.0
     _story: 
+    _known: []
     _reveals: []
   - _id: eye02
     _owner: "\uC694\uB978"
     _findings: scene.eyeledger.finding2.0
     _story: 
+    _known: []
     _reveals: []
   - _id: eye03
     _owner: "\uC77C\uB780"
     _findings: scene.eyeledger.finding3.0
     _story: 
+    _known: []
     _reveals: []
   - _id: eye04
     _owner: "\uC774\uACE0\uB974"
     _findings: scene.eyeledger.finding4.0
     _story: 
+    _known:
+    - _category: 0
+      _option: 3
+    - _category: 1
+      _option: 1
     _reveals: []
   - _id: eye05
     _owner: "\uC2A4\uBCA4"
     _findings: scene.eyeledger.finding5.0
     _story: 
+    _known:
+    - _category: 0
+      _option: 5
+    - _category: 1
+      _option: 0
+    - _category: 3
+      _option: 3
     _reveals: []
   - _id: eye06
     _owner: "\uBE44\uC559\uCE74"
     _findings: scene.eyeledger.finding6.0
     _story: 
+    _known:
+    - _category: 0
+      _option: 4
+    - _category: 1
+      _option: 3
+    - _category: 3
+      _option: 2
     _reveals: []
   - _id: eye07
     _owner: "\uB098\uC5D8"
     _findings: scene.eyeledger.finding7.0
     _story: 
+    _known:
+    - _category: 0
+      _option: 2
+    - _category: 1
+      _option: 2
+    - _category: 3
+      _option: 0
     _reveals: []
   - _id: interview01
     _owner: "\uADF8\uB808\uD0C0"
     _findings: scene.eyeledger.finding8.0
     _story: 
+    _known: []
     _reveals: []
   - _id: interview02
     _owner: "\uD30C\uBCA8"
     _findings: scene.eyeledger.finding9.0
     _story: 
+    _known: []
     _reveals: []
   - _id: interview03
     _owner: "\uBBF8\uB808\uC544"
     _findings: scene.eyeledger.finding10.0
     _story: 
+    _known: []
     _reveals: []
   - _id: eye08
     _owner: "\uB9AC\uC544"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: eye09
     _owner: "\uC624\uC6EC"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: eye10
     _owner: "\uD558\uB098"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: eye11
     _owner: "\uC720\uB9AC"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: eye12
     _owner: "\uBCA4"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: eye13
     _owner: "\uCE74\uC774"
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: 
     _owner: 
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: 
     _owner: 
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: 
     _owner: 
     _findings: 
     _story: 
+    _known: []
     _reveals: []
   - _id: 
     _owner: 
     _findings: 
     _story: 
+    _known: []
     _reveals: []
