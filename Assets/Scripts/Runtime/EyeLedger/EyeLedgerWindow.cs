@@ -68,7 +68,7 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _approvedText;
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
-        [Tooltip("눈 속에서 얻은 조각 목록의 제목")]
+        [Tooltip("눈에 다녀온 뒤 알아낸 것을 정리한 글의 제목")]
         [SerializeField, SceneText] private string _foundLabel;
 
         [Header("반짝임")]
@@ -270,7 +270,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 눈의 칸을 쓴다. 번호와 상태, 이름과 기본 정보, 얻은 조각, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓴다.
+        /// 고른 눈의 칸을 쓴다. 번호와 상태, 이름과 기본 정보, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
         /// index(눈 번호)와 기록부, 실종자 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
         /// </summary>
         private string DetailOf(int index)
@@ -294,7 +294,8 @@ namespace EyeMaze
             if (found.Count > 0)
             {
                 _builder.Append('\n').Append(Hint(Strings.Scene(_foundLabel))).Append('\n');
-                foreach (string fragment in found) _builder.Append("· ").Append(Flags.TitleOf(fragment) ?? fragment).Append('\n');
+                if (!string.IsNullOrEmpty(entry.Findings)) _builder.Append(Strings.Scene(entry.Findings)).Append('\n');
+                else foreach (string fragment in found) _builder.Append("· ").Append(Flags.TitleOf(fragment) ?? fragment).Append('\n');
             }
             if (approved && !string.IsNullOrEmpty(entry.Story)) _builder.Append('\n').Append(Strings.Scene(entry.Story));
             return _builder.ToString();

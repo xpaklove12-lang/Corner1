@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 사고에서 발견한 기계눈 전체의 기록부. 눈마다 고정 ID, 주인, 사연 요약 글, 어떤 조각이 주인의 어떤 정보를 드러내는지를 담는다.
+    /// 사고에서 발견한 기계눈 전체의 기록부. 눈마다 고정 ID, 주인, 알아낸 것을 정리한 글, 사연 요약 글, 어떤 조각이 주인의 어떤 정보를 드러내는지를 담는다.
     /// 기록부의 칸 번호는 이 목록의 순서다.
     /// </summary>
     [CreateAssetMenu(menuName = "EyeMaze/발견한 눈 기록부", fileName = "EyeLedger")]
@@ -35,6 +35,8 @@ namespace EyeMaze
             [SerializeField] private string _id;
             [Tooltip("주인 이름. 실종자 명단의 원래 이름과 같으면 명단의 기본 정보를 쓴다")]
             [SerializeField] private string _owner;
+            [Tooltip("눈에 다녀온 뒤 보이는, 알아낸 것을 정리한 글. 위의 기본 정보 칸에 있는 직업이나 신체 특징은 되풀이하지 않는다. 비우면 얻은 조각의 이름을 보인다")]
+            [SerializeField, SceneText(3)] private string _findings;
             [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
             [SerializeField, SceneText(3)] private string _story;
             [Tooltip("조각을 얻을 때 먼저 드러나는 기본 정보. 적지 않은 항목은 이름을 맞힐 때 채워진다")]
@@ -42,6 +44,7 @@ namespace EyeMaze
 
             public string Id => _id;
             public string Owner => _owner;
+            public string Findings => _findings;
             public string Story => _story;
             public Reveal[] Reveals => _reveals;
         }

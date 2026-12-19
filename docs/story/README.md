@@ -12,6 +12,7 @@
 - 네 번째부터 일곱 번째 눈의 주인, 조각, 음성 기록은 [`eyes-04-07.md`](eyes-04-07.md)에 있다. 게임에도 들어 있다.
 - 여덟 번째부터 열 번째 눈의 주인, 조각, 마네스의 면담 기록은 [`eyes-08-10.md`](eyes-08-10.md)에 있다.
 - 이름을 찾은 순간 나오는 열 사람의 마지막 순간은 [`last-moments.md`](last-moments.md)에 있다. 게임에도 들어 있다.
+- 기록부의 "알아낸 것"에 나오는 열 사람의 정리 글은 [`ledger-findings.md`](ledger-findings.md)에 있다. 게임에도 들어 있다.
 - 나디아가 새 눈 네 개를 가져오는 장면의 대사는 [`scene-02-new-eye.md`](scene-02-new-eye.md)에 있다. 게임(`Eye_Delivery.md`의 `new_eye`)에도 같은 대사가 들어 있다.
 - 나디아가 음성 장치를 붙이는 장면의 대사는 [`scene-03-voice-module.md`](scene-03-voice-module.md)에 있다. 게임(`Eye_Delivery.md`의 `voice_module`)에도 같은 대사가 들어 있다.
 - 나디아가 면담 기록과 새 눈 세 개를 가져오는 장면의 대사는 [`scene-04-interview-records.md`](scene-04-interview-records.md)에 있다.
