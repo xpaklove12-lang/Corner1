@@ -23,6 +23,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _eyes;
 
         public RectTransform Area => _area;
+        /// <summary>이름 글의 칸. 고른 이름이 가루로 부서지는 자리다</summary>
+        public RectTransform NameArea => _name.rectTransform;
 
         /// <summary>
         /// 줄에 한 사람의 내용을 쓴다. 사람이 없으면 줄을 숨긴다.

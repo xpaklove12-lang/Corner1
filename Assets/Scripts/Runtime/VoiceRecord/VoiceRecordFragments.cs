@@ -8,7 +8,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 보이는 눈에서 얻은 조각의 목록을 눈 오른쪽 칸에 쓰고, 누른 조각의 조사 글을 단서 화면에 펼친다. 펼치지 않았으면 단서 화면에 모은 단서를 쓴다.
+    /// 보이는 눈에서 얻은 조각의 목록과 조각마다의 단서를 눈 오른쪽 칸에 쓰고, 누른 조각의 조사 글을 단서 화면에 펼친다. 펼치지 않았으면 단서 화면은 비운다.
     /// 조각을 펼치면 그 조각의 마음의 목소리가 눈 안에 뜬다.
     /// </summary>
     public class VoiceRecordFragments : MonoBehaviour
@@ -33,7 +33,6 @@ namespace EyeMaze
         [SerializeField] private Vector2 _markPadding = new Vector2(8f, 3f);
 
         [Header("문구")]
-        [SerializeField, SceneText] private string _cluesLabel;
         [Tooltip("조각 목록 위의 안내")]
         [SerializeField, SceneText] private string _readHint;
 
@@ -129,7 +128,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서 화면에 모은 단서를 쓴다. 조각을 펼쳤으면 대신 그 조각의 이름과 조사 글을 쓴다.
+        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다.
         /// 보이는 눈과 _open, Flags의 이름과 글을 사용하며, _cluesTitle과 _clues의 글을 바꾼다.
         /// </summary>
         private void WriteClues()
@@ -141,17 +140,13 @@ namespace EyeMaze
                 _clues.text = Flags.TextOf(fragment);
                 return;
             }
-            _cluesTitle.text = _reader.HasEye ? Strings.Scene(_cluesLabel) : "";
-            _builder.Clear();
-            if (_reader.HasEye && _reader.SelectedSeen)
-                foreach (string clue in _reader.SelectedClues)
-                    _builder.Append(_builder.Length > 0 ? "\n" : "").Append("· ").Append(Strings.Scene(clue));
-            _clues.text = _builder.ToString();
+            _cluesTitle.text = "";
+            _clues.text = "";
         }
 
         /// <summary>
         /// 안내와 얻은 조각의 이름을 한 줄씩 쓴다. 마우스로 찾을 수 있게 조각마다 링크로 묶고, 가리키거나 펼친 조각은 밝은 바탕에 검은 글자로 뒤집는다.
-        /// 보이는 눈의 조각과 _hovered, _open을 사용하며, _list의 글과 바탕들을 바꾼다.
+        /// 보이는 눈의 조각, _hovered, _open을 사용하며, _list의 글과 바탕들을 바꾼다.
         /// </summary>
         private void WriteList()
         {

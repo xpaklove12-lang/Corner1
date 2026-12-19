@@ -36,10 +36,14 @@ namespace EyeMaze
         [SerializeField] private EyeReaderPanel _rosterPanel;
 
         [Header("보이는 눈")]
-        [Tooltip("판독기 맨 위 이름 라벨의 글")]
+        [Tooltip("명단 창 아래 이름 라벨의 글")]
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("이름 라벨 옆의 입력 버튼")]
         [SerializeField] private EyeReaderSubmit _submit;
+        [Tooltip("명단 창의 이름 라벨과 입력 버튼 묶음. 음성추출 모듈이 생기면 음성 기록 창의 것을 쓰므로 숨긴다")]
+        [SerializeField] private GameObject _nameInput;
+        [Tooltip("누른 이름이 이름 라벨로 날아가는 연출")]
+        [SerializeField] private EyeReaderNameFlight _nameFlight;
         [Tooltip("모은 단서 목록")]
         [SerializeField] private TMP_Text _clues;
         [Tooltip("눈 오른쪽 창에 얻은 조각의 이름을 보이는 글")]
@@ -90,7 +94,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _nameLineLabel;
         [Tooltip("주인 이름을 아직 적지 않은 눈의 이름 자리에 쓰는 글")]
         [SerializeField, SceneText] private string _unknownName;
-        [SerializeField, SceneText] private string _cluesLabel;
         [Tooltip("조각 목록 위에 두어, 조각을 누르면 조사 글을 볼 수 있다고 알리는 글")]
         [SerializeField, SceneText] private string _readHint;
         [Tooltip("조각 이름 옆에 붙여, 누르면 단서 목록으로 돌아간다고 알리는 글")]
@@ -270,7 +273,8 @@ namespace EyeMaze
                 PaintRows(NONE);
             }
             _reader.SetChoosing(_rosterPanel.IsOpen && CanWrite);
-            // 모듈이 있으면 음성 기록 창이 입력 버튼을 쓴다.
+            // 모듈이 있으면 음성 기록 창의 이름 라벨과 입력 버튼을 쓴다.
+            _nameInput.SetActive(!EyeReaderProgress.HasVoiceModule);
             if (EyeReaderProgress.HasVoiceModule) return;
             _submit.SetReady(CanWrite);
             if (_submit.WasPressed && CanWrite) SubmitOwner();
@@ -363,11 +367,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 명단에서 고른 사람을 이름 라벨에 적거나 지운다.
-        /// person(명단 번호, 지우려면 -1)을 사용하며, _person과 화면 글을 바꾼다.
+        /// 명단에서 고른 사람을 이름 라벨에 적거나 지운다. 고른 사람의 이름은 그 줄에서 가루가 되어 라벨로 날아가고, 지운 이름은 라벨에서 가루로 흩어진다.
+        /// person(명단 번호, 지우려면 -1)과 그 사람이 보이는 줄을 사용하며, _person과 화면 글을 바꾼다.
         /// </summary>
         private void SelectPerson(int person)
         {
+            if (person != NONE) _nameFlight.Fly(Strings.Name(_manifest.Passengers[person].Name), _rows[_found.IndexOf(person)].NameArea);
+            else if (_person != NONE) _nameFlight.Vanish(Strings.Name(_manifest.Passengers[_person].Name));
             _person = person;
             GameSound.Play(SoundCue.Select);
             Refresh();
@@ -808,7 +814,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서 화면에 모은 단서를 쓴다. 조각을 펼쳤으면 대신 그 조각의 이름과 조사 글을 쓴다.
+        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다. 단서는 조각 목록에 조각마다 쓴다.
         /// 보이는 눈과 _openFragment, Flags의 이름과 글을 사용하며, _cluesTitle과 _clues의 글을 바꾼다.
         /// </summary>
         private void WriteClues()
@@ -820,8 +826,8 @@ namespace EyeMaze
                 _clues.text = Flags.TextOf(fragment) ?? "";
                 return;
             }
-            _cluesTitle.text = _reader.HasEye ? Strings.Scene(_cluesLabel) : "";
-            _clues.text = _reader.HasEye && _reader.SelectedSeen ? ClueList() : "";
+            _cluesTitle.text = "";
+            _clues.text = "";
         }
 
         /// <summary>
@@ -854,22 +860,6 @@ namespace EyeMaze
         /// </summary>
         private string Hint(string hint) =>
             $"<size=75%><color=#{ColorUtility.ToHtmlStringRGBA(_hintInk)}>{Strings.Scene(hint)}</color></size>";
-
-        /// <summary>
-        /// 보이는 눈의 단서를 한 줄씩 이어 쓴다.
-        /// 판독기의 단서 문구를 사용하며, 이어 쓴 글을 반환한다.
-        /// </summary>
-        private string ClueList()
-        {
-            _builder.Clear();
-            string[] clues = _reader.SelectedClues;
-            for (int i = 0; i < clues.Length; i++)
-            {
-                if (i > 0) _builder.Append('\n');
-                AppendLine(Strings.Scene(clues[i]), false);
-            }
-            return _builder.ToString();
-        }
 
         /// <summary>
         /// 고른 값 하나로 줄어드는 사람 수를 옅은 글로 만든다.

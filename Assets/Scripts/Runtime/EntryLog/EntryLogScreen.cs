@@ -12,7 +12,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 판독기 옆에서 꺼내 보는 출입기록 창. 위의 구역 탭을 누르면 그 구역 문의 기록이 시각 순서로 나온다.
-    /// 기록 속 이름을 누르면 보이는 눈의 주인으로 적히고, 모든 눈에 이름이 적힌 뒤 입력 버튼을 누르면 한꺼번에 맞는지 판정한다. 틀리면 어느 눈이 틀렸는지는 알리지 않는다.
+    /// 기록 속 이름을 누르면 보이는 눈의 주인으로 적히고, 입력 버튼을 누르면 보이는 눈의 이름만 맞는지 판정한다. 맞힌 눈은 승인되어 이름을 바꿀 수 없다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -74,6 +74,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("이름 라벨 옆의 입력 버튼")]
         [SerializeField] private EyeReaderSubmit _submit;
+        [Tooltip("누른 이름이 이름 라벨로 날아가는 연출")]
+        [SerializeField] private EyeReaderNameFlight _nameFlight;
 
         [Header("출입기록 창")]
         [SerializeField] private EyeReaderPanel _panel;
@@ -154,7 +156,6 @@ namespace EyeMaze
         private readonly List<string> _names = new List<string>();
         // 눈마다 주인으로 적은 이름 번호. 적지 않았으면 -1이다.
         private int[] _picks = new int[0];
-        private bool _approved;
         private int _zone;
         private int _hoveredTab = NONE;
         // 가리킨 이름이 있는 줄 번호와 그 이름 번호. 없으면 -1이다.
@@ -165,11 +166,12 @@ namespace EyeMaze
         /// <summary>보이는 눈이 이름을 맞히는 눈들 가운데 몇 번째인지</summary>
         private int Eye => _reader.Selected - _reader.FirstEye;
 
-        /// <summary>이름을 누를 수 있는지. 창이 나와 있고, 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
-        private bool CanPickName => _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !_approved && !_reader.ShowsVerdict;
+        /// <summary>이름을 누를 수 있는지. 창이 나와 있고, 다 들여다본 눈이 보이고, 판정을 알리는 중이 아니고, 보이는 눈의 주인을 아직 맞히지 않았을 때다</summary>
+        private bool CanPickName => _panel.IsOpen && _reader.HasEye && _reader.SelectedSeen && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
-        /// <summary>입력 버튼으로 판정할 수 있는지. 모든 눈에 이름이 적혔고, 판정을 알리는 중이 아니고, 아직 모두 맞히지 않았을 때다</summary>
-        private bool CanSubmit => Array.IndexOf(_picks, NONE) < 0 && !_approved && !_reader.ShowsVerdict && _approvedLeft <= 0f;
+        /// <summary>입력 버튼으로 판정할 수 있는지. 보이는 눈에 이름이 적혔고, 그 눈의 주인을 아직 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
+        private bool CanSubmit => _reader.HasEye && Eye >= 0 && Eye < _picks.Length && _picks[Eye] != NONE
+            && !_reader.SelectedApproved && !_reader.ShowsVerdict && _approvedLeft <= 0f;
 
         void Start()
         {
@@ -277,33 +279,30 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 눈의 주인으로 이름을 적는다. 다른 눈에 적혀 있던 이름이면 그 눈에서 옮겨 오고, 이미 이 눈에 적은 이름이면 지운다.
-        /// name(이름 번호)과 보이는 눈을 사용하며, 적은 이름과 판정까지 남은 시간을 바꾼다.
+        /// name(이름 번호), 보이는 눈, 가리킨 이름 바탕의 자리를 사용하며, 적은 이름을 바꾸고 이름이 가루가 되어 라벨로 날아가거나 흩어지게 한다.
         /// </summary>
         private void PickName(int name)
         {
             bool same = _picks[Eye] == name;
             int other = Array.IndexOf(_picks, name);
-            if (other >= 0) _picks[other] = NONE;
+            // 주인을 맞힌 눈의 이름은 그 눈에 남긴다.
+            if (other >= 0 && EyeReaderProgress.OwnerOf(_reader.FirstEye + other).Length == 0) _picks[other] = NONE;
             _picks[Eye] = same ? NONE : name;
+            if (same) _nameFlight.Vanish(_names[name]);
+            else _nameFlight.Fly(_names[name], _hoverMark.rectTransform);
             GameSound.Play(SoundCue.Select);
         }
 
         /// <summary>
-        /// 적은 이름들을 한꺼번에 판정한다. 모두 맞으면 모든 눈을 승인하고, 아니면 보이는 눈의 불빛으로 거부를 알린다.
-        /// 적은 이름과 눈마다의 진짜 주인을 사용하며, _approved와 판독기에 적힌 주인을 바꾼다.
+        /// 보이는 눈에 적은 이름을 판정한다. 맞으면 그 눈을 승인하고, 틀리면 그 눈의 불빛으로 거부를 알린다. 틀려도 적은 이름은 남는다.
+        /// 보이는 눈의 적은 이름과 진짜 주인을 사용하며, 판독기에 적힌 주인과 _approvedLeft를 바꾼다.
         /// </summary>
         private void Judge()
         {
-            _approved = true;
-            for (int i = 0; i < _owners.Length; i++) _approved &= _names[_picks[i]] == _owners[i];
-            if (_approved)
-            {
-                for (int i = 0; i < _owners.Length; i++) EyeReaderProgress.SetOwner(_reader.FirstEye + i, _owners[i]);
-                _approvedLeft = _approvedSeconds;
-            }
-            // 이 눈들에는 주인을 적어 두지 않아, 판독기는 어떤 이름이든 거부로 알린다.
-            else _reader.SubmitOwner(_names[_picks[Eye]]);
-            GameSound.Play(_approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
+            bool approved = _names[_picks[Eye]] == _owners[Eye];
+            _reader.ShowVerdict(approved, _owners[Eye]);
+            if (approved) _approvedLeft = _approvedSeconds;
+            GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
         }
 
         /// <summary>
@@ -319,7 +318,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이름 줄에 쓸 글을 정한다. 판정을 알리는 동안에는 판정 글이고, 모두 맞힌 뒤에는 이름이 승인 색이다.
+        /// 이름 줄에 쓸 글을 정한다. 판정을 알리는 동안에는 판정 글이고, 보이는 눈의 주인을 맞힌 뒤에는 이름이 승인 색이다.
         /// 보이는 눈과 적은 이름, 판정 상태를 사용하며, 이름 줄의 글을 반환한다.
         /// </summary>
         private string NameLine()
@@ -328,7 +327,7 @@ namespace EyeMaze
             if (_reader.ShowsVerdict) return Colored(Strings.Scene(_deniedText), _deniedInk);
             int pick = Eye >= 0 && Eye < _picks.Length ? _picks[Eye] : NONE;
             string line = Strings.Fill(Strings.Scene(_nameLineLabel), "name", pick == NONE ? Strings.Scene(_unknownName) : _names[pick]);
-            return _approved ? Colored(line, _approvedInk) : line;
+            return _reader.SelectedApproved ? Colored(line, _approvedInk) : line;
         }
 
         /// <summary>

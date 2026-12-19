@@ -14,24 +14,21 @@ namespace EyeMaze
         public static List<Vector2Int> Lines { get; } = new List<Vector2Int>();
         /// <summary>눈마다 주인으로 적은 이름 번호. 적지 않았으면 -1이다</summary>
         public static int[] Picks { get; private set; } = new int[0];
-        /// <summary>적은 이름이 모두 맞아 승인됐는지</summary>
-        public static bool Approved { get; set; }
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 추출한 말과 적은 이름, 승인을 비운다.
+        /// 입력값은 없으며, 추출한 말과 적은 이름을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
         {
             Lines.Clear();
             Picks = new int[0];
-            Approved = false;
         }
 
         /// <summary>
         /// 새 게임을 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 추출한 말과 적은 이름, 승인을 비운다.
+        /// 입력값은 없으며, 추출한 말과 적은 이름을 비운다.
         /// </summary>
         public static void ResetForNewGame() => ResetStatics();
 

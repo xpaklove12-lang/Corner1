@@ -354,6 +354,16 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 이름을 적는 창이 직접 판정한 결과를 보이는 눈의 불빛으로 알린다. 맞았으면 그 눈에 주인을 적는다.
+        /// approved와 owner(적을 주인 이름)를 사용하며, _verdictLeft와 적은 이름을 바꾼다.
+        /// </summary>
+        public void ShowVerdict(bool approved, string owner)
+        {
+            if (approved) EyeReaderProgress.SetOwner(_selected, owner);
+            _verdictLeft = _verdictSeconds;
+        }
+
+        /// <summary>
         /// 명단에서 고른 이름이 입력을 기다리는지 정한다. 기다리는 동안 보이는 눈이 초록으로 깜빡인다.
         /// on을 사용하며, _choosing을 바꾼다.
         /// </summary>
