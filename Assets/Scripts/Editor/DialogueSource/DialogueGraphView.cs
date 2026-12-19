@@ -30,6 +30,9 @@ namespace EyeMaze
         private const float MIN_NODE_WIDTH = 160f;
         private const float MIN_NODE_HEIGHT = 40f;
         private const float RESIZE_HANDLE = 12f;
+        // 줄 끌기로 볼 최소 거리와, 노드 밖으로 벗어나도 놓을 수 있는 여유
+        private const float LINE_DRAG_START = 6f;
+        private const float LINE_DROP_MARGIN = 24f;
         private const float ROW_GAP = 36f;
         private const float MIN_ZOOM = 0.25f;
         private const float MAX_ZOOM = 2f;
@@ -62,6 +65,8 @@ namespace EyeMaze
         private static readonly Color GUIDE_EDGE = new Color(1f, 0.85f, 0.45f, 0.8f);
         private static readonly Color SELECTED = new Color(1f, 0.8f, 0.25f);
         private static readonly Color DROP_TARGET = new Color(0.35f, 0.92f, 0.58f);
+        private static readonly Color LINE_DRAGGED = new Color(0f, 0f, 0f, 0.45f);
+        private static readonly Color LINE_GHOST = new Color(0.1f, 0.1f, 0.12f, 0.92f);
         private static readonly Color EDGE_HOVER = new Color(1f, 0.92f, 0.45f);
         private static readonly Color MULTI_SELECTED = new Color(0.45f, 0.8f, 1f);
         private static readonly Color MARQUEE_FILL = new Color(0.45f, 0.8f, 1f, 0.12f);
@@ -156,6 +161,12 @@ namespace EyeMaze
         private bool _dragging;
         private Vector2 _dragFrom;
         private readonly Dictionary<string, Vector2> _dragStarts = new Dictionary<string, Vector2>();
+        // 순서를 바꾸려고 끄는 대사 줄의 노드 키와 노드 안에서의 순서. 끄는 중이 아니면 키가 빈 값이다.
+        private string _lineKey = "";
+        private int _lineFrom;
+        private bool _lineMoved;
+        private Vector2 _lineStartMouse;
+        private Vector2 _lineMouse;
         private Node _resizeNode;
         private Vector2 _resizeFrom;
         private Vector2 _resizeStartSize;
@@ -219,12 +230,14 @@ namespace EyeMaze
 
             EditorGUI.DrawRect(rect, BACKGROUND);
             GUI.BeginClip(rect);
-            if (_spaceHeld || _panning) EditorGUIUtility.AddCursorRect(new Rect(Vector2.zero, rect.size), MouseCursor.Pan);
+            if (_lineKey.Length > 0 && _lineMoved) EditorGUIUtility.AddCursorRect(new Rect(Vector2.zero, rect.size), MouseCursor.ResizeVertical);
+            else if (_spaceHeld || _panning) EditorGUIUtility.AddCursorRect(new Rect(Vector2.zero, rect.size), MouseCursor.Pan);
             else if (_hoveredEdge >= 0 || _linkPort != PortKind.None) EditorGUIUtility.AddCursorRect(new Rect(Vector2.zero, rect.size), MouseCursor.Link);
             DrawGrid(rect.size);
             DrawEdges();
             foreach (Node n in _nodes) DrawNode(n);
             if (_linkPort != PortKind.None) DrawLinkDrag();
+            if (_lineKey.Length > 0 && _lineMoved) DrawLineDrag();
             if (_marquee) DrawMarquee();
             if (_inlineEntry >= 0) DrawInline();
             GUI.Label(new Rect(rect.width - 64f, rect.height - 20f, 60f, 18f), $"{Mathf.RoundToInt(_state.Zoom * 100f)}%", EditorStyles.miniLabel);
@@ -1346,7 +1359,7 @@ namespace EyeMaze
         // ---------------------------------------------------------------- 입력
 
         /// <summary>
-        /// 마우스와 키 입력을 처리한다. 확대, 화면 이동, 노드 옮기기, 선택, 연결 끌기, 우클릭 메뉴, Delete다.
+        /// 마우스와 키 입력을 처리한다. 확대, 화면 이동, 노드 옮기기, 대사 줄 순서 바꾸기, 선택, 연결 끌기, 우클릭 메뉴, Delete다.
         /// e, rect, editable을 사용하며, 개인 화면 상태와 선택을 바꾸고 고칠 때는 Edit를 부른다.
         /// </summary>
         private void HandleInput(Event e, Rect rect, bool editable)
@@ -1390,6 +1403,11 @@ namespace EyeMaze
                     break;
                 case EventType.MouseDrag when GUIUtility.hotControl == _control:
                     if (_resizeNode != null) ResizeNode(_resizeNode, _resizeStartSize + (ToGraph(e.mousePosition) - _resizeFrom));
+                    else if (_lineKey.Length > 0)
+                    {
+                        _lineMouse = e.mousePosition;
+                        _lineMoved |= Vector2.Distance(_lineMouse, _lineStartMouse) >= LINE_DRAG_START;
+                    }
                     else if (_dragging) MoveSelected(ToGraph(e.mousePosition) - _dragFrom);
                     else if (_marquee) _marqueeTo = e.mousePosition;
                     else if (_panning) _state.Pan += e.delta;
@@ -1398,9 +1416,11 @@ namespace EyeMaze
                     break;
                 case EventType.MouseUp when GUIUtility.hotControl == _control:
                     if (_linkPort != PortKind.None && editable) DropLink(e.mousePosition);
+                    if (_lineKey.Length > 0 && _lineMoved && editable) DropLine(e.mousePosition);
                     if (_marquee) FinishMarquee();
                     if (_dragging || _panning || _resizeNode != null) DialogueEditorPrefs.Instance.Save();
                     _dragging = false;
+                    _lineKey = "";
                     _resizeNode = null;
                     _marquee = false;
                     _panning = false;
@@ -1415,6 +1435,7 @@ namespace EyeMaze
                         e.Use();
                     }
                     else if (e.keyCode == KeyCode.F) { FrameAll(); e.Use(); }
+                    else if (e.keyCode == KeyCode.Escape && _lineKey.Length > 0) { _lineKey = ""; e.Use(); }
                     else if (e.keyCode == KeyCode.Escape) { SelectedNodes.Clear(); Selected = -1; e.Use(); }
                     break;
             }
@@ -1520,7 +1541,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 왼쪽 단추를 누른 곳에 따라 연결 끌기, 화살표 직접 잡기, 크기 조절, 접기, 노드 옮기기, 범위 선택을 시작한다.
+        /// 왼쪽 단추를 누른 곳에 따라 연결 끌기, 화살표 직접 잡기, 크기 조절, 접기, 대사 줄 끌기, 노드 옮기기, 범위 선택을 시작한다.
+        /// 대사가 두 줄 이상인 노드 하나만 골랐을 때 대사 줄을 끌면 순서를 바꾸고, 머리를 끌면 노드를 옮긴다.
         /// 고른 노드 묶음 안의 노드를 끌면 묶음 전체가 옮겨지고, Shift를 누르고 누르면 묶음에 더하거나 뺀다.
         /// e와 editable을 사용하며, 끌기 상태와 선택을 바꾼다.
         /// </summary>
@@ -1590,7 +1612,7 @@ namespace EyeMaze
                     SelectedNodes.Clear();
                     SelectedNodes.Add(n.Key);
                 }
-                StartDrag(p);
+                if (!editable || e.shift || SelectedNodes.Count > 1 || !StartLineDrag(n, hit, p)) StartDrag(p);
                 e.Use();
                 return;
             }
@@ -1765,6 +1787,88 @@ namespace EyeMaze
             for (int k = _nodes.Count - 1; k >= 0; k--)
                 if (ToView(_nodes[k].Rect).Contains(p)) return _nodes[k];
             return null;
+        }
+
+        /// <summary>
+        /// 노드에서 글을 고칠 수 있는 대사 줄만 모은다.
+        /// n을 사용하며, 위에서부터 차례로 담은 목록을 반환한다.
+        /// </summary>
+        private static List<Item> LinesOf(Node n) => n.Items.FindAll(item => item.TextIndex >= 0);
+
+        /// <summary>
+        /// 대사 줄의 순서를 바꾸는 끌기를 시작한다.
+        /// n, hit(마우스 아래의 줄), p(화면 위치)를 사용하며, 줄 끌기 상태를 바꾸고 시작했으면 true를 반환한다. 대사가 한 줄뿐이면 시작하지 않는다.
+        /// </summary>
+        private bool StartLineDrag(Node n, Item hit, Vector2 p)
+        {
+            List<Item> lines = LinesOf(n);
+            int from = lines.IndexOf(hit);
+            if (from < 0 || lines.Count < 2) return false;
+            _lineKey = n.Key;
+            _lineFrom = from;
+            _lineMoved = false;
+            _lineStartMouse = _lineMouse = p;
+            GUIUtility.hotControl = _control;
+            return true;
+        }
+
+        /// <summary>
+        /// 끄는 줄을 놓으면 들어갈 틈을 찾는다.
+        /// p(화면 위치)와 줄 끌기 상태를 사용하며, 틈이 있으면 true를 반환하고 노드의 줄 목록을 lines에, 틈 위에 있는 줄 수를 slot에 담는다. 노드에서 벗어났으면 false를 반환한다.
+        /// </summary>
+        private bool FindLineSlot(Vector2 p, out List<Item> lines, out int slot)
+        {
+            lines = null;
+            slot = 0;
+            Node n = NodeOfKey(_lineKey);
+            if (n == null) return false;
+            lines = LinesOf(n);
+            Rect r = ToView(n.Rect);
+            var area = new Rect(r.x - LINE_DROP_MARGIN, r.y - LINE_DROP_MARGIN, r.width + LINE_DROP_MARGIN * 2f, r.height + LINE_DROP_MARGIN * 2f);
+            if (_lineFrom >= lines.Count || !area.Contains(p)) return false;
+            float y = ToGraph(p).y - n.Rect.y;
+            foreach (Item line in lines) if (line.Local.center.y < y) slot++;
+            return true;
+        }
+
+        /// <summary>
+        /// 끌던 대사 줄을 놓은 틈으로 옮긴다. 제자리거나 노드 밖이면 그대로 둔다.
+        /// p(화면 위치)를 사용하며, 순서가 바뀌면 Edit를 부르고 옮긴 줄을 고른다.
+        /// </summary>
+        private void DropLine(Vector2 p)
+        {
+            if (!FindLineSlot(p, out List<Item> lines, out int slot)) return;
+            int from = _lineFrom;
+            int to = slot > from ? slot - 1 : slot;
+            if (to == from) return;
+            Item line = lines[from], target = lines[to];
+            if (line.Kind == ItemKind.Reply)
+            {
+                Edit?.Invoke("반응 순서", d => DialogueSourceEdits.MoveItem(d.Entries, line.Entry, target.Entry));
+                Selected = target.Entry;
+            }
+            else Edit?.Invoke("대사 순서", d => DialogueSourceEdits.MoveItem(d.Entries[line.Entry].Texts, line.TextIndex, target.TextIndex));
+        }
+
+        /// <summary>
+        /// 끄는 대사 줄을 어둡게 덮고, 들어갈 틈에 선을 긋고, 마우스 옆에 그 줄의 글을 띄운다.
+        /// 입력값은 없으며, 줄 끌기 상태를 사용한다.
+        /// </summary>
+        private void DrawLineDrag()
+        {
+            if (!FindLineSlot(_lineMouse, out List<Item> lines, out int slot)) return;
+            Node n = NodeOfKey(_lineKey);
+            Rect body = BodyRect(n);
+            Item line = lines[_lineFrom];
+            Rect row = ToView(new Rect(n.Rect.position + line.Local.position, line.Local.size));
+            EditorGUI.DrawRect(Intersect(row, body), LINE_DRAGGED);
+            float y = slot < lines.Count ? lines[slot].Local.yMin : lines[lines.Count - 1].Local.yMax;
+            float gap = Mathf.Min(ToView(n.Rect.position + new Vector2(0f, y)).y, body.yMax);
+            EditorGUI.DrawRect(new Rect(body.x, gap - 1.5f, body.width, 3f), DROP_TARGET);
+
+            var ghost = new Rect(_lineMouse.x + 12f, _lineMouse.y + 4f, row.width * 0.8f, _small.fontSize + 10f);
+            EditorGUI.DrawRect(ghost, LINE_GHOST);
+            GUI.Label(new Rect(ghost.x + 5f, ghost.y + 2f, ghost.width - 10f, ghost.height - 4f), line.Text, _small);
         }
 
         /// <summary>

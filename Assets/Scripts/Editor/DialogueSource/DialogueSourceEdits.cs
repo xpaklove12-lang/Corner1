@@ -210,6 +210,17 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 목록의 항목 하나를 다른 자리로 옮긴다. 그 사이의 항목은 한 칸씩 밀린다.
+        /// list, from(지금 자리), to(옮긴 뒤의 자리)를 사용하며, list의 순서를 바꾼다.
+        /// </summary>
+        public static void MoveItem<T>(List<T> list, int from, int to)
+        {
+            T item = list[from];
+            list.RemoveAt(from);
+            list.Insert(to, item);
+        }
+
+        /// <summary>
         /// 반응 줄을 같은 선택지 안에서 한 칸 옮긴다.
         /// doc, index, direction을 사용하며, 옮긴 뒤의 위치(못 옮기면 index)를 반환한다.
         /// </summary>
