@@ -12,6 +12,86 @@ columns:
   - ko_synced
 ---
 
+## ui intro.speech.1
+
+```dialogue
+note: 인트로 연설 자막 1. 화면은 TV 속 연설자. 비워 두면 자막이 나오지 않는다
+```
+
+연합국의 시민 여러분.
+
+## ui intro.speech.2
+
+```dialogue
+note: 인트로 연설 자막 2. 화면은 TV 속 연설자. 비워 두면 자막이 나오지 않는다
+```
+
+오늘, 전쟁이 끝났습니다.
+
+## ui intro.speech.3
+
+```dialogue
+note: 인트로 연설 자막 3. 화면은 TV 속 연설자. 비워 두면 자막이 나오지 않는다
+```
+
+우리가 이겼습니다.
+
+## ui intro.speech.4
+
+```dialogue
+note: 인트로 연설 자막 4. 화면은 아무도 없는 방의 TV. 비워 두면 자막이 나오지 않는다
+```
+
+오늘 밤은 마음껏 기뻐하십시오.
+
+## ui intro.speech.5
+
+```dialogue
+note: 인트로 연설 자막 5. 화면은 불타는 건물, 창을 두드리는 손. 비워 두면 자막이 나오지 않는다
+```
+
+끝까지 견뎌 주신 모든 분께 감사드립니다.
+
+## ui intro.speech.6
+
+```dialogue
+note: 인트로 연설 자막 6. 화면은 밖에서 잠긴 문, 쓰러진 한 사람. 비워 두면 자막이 나오지 않는다
+```
+
+이제 모두 집으로 돌아갈 것입니다.
+
+## ui intro.speech.7
+
+```dialogue
+note: 인트로 연설 자막 7. 화면은 복도 가득한 시신. 비워 두면 자막이 나오지 않는다
+```
+
+우리는 한 사람도 잊지 않을 것입니다.
+
+## ui intro.speech.8
+
+```dialogue
+note: 인트로 연설 자막 8. 화면은 의자에 앉은 사람. 비워 두면 자막이 나오지 않는다
+```
+
+다시는 이런 일이 없도록, 함께 평화를 만들어 갑시다.
+
+## ui intro.speech.9
+
+```dialogue
+note: 인트로 연설 자막 9. 화면은 권총을 머리에 겨눈다. 비워 두면 자막이 나오지 않는다
+```
+
+평화를 위하여.
+
+## ui intro.skip
+
+```dialogue
+note: 인트로에서 키를 누르면 오른쪽 위에 나오는 건너뛰기 안내
+```
+
+Esc를 누르고 있으면 건너뜁니다
+
 ## ui layer.0
 
 ```dialogue
@@ -111,6 +191,38 @@ note: 필드에서 대상 위에 뜨는 행동 이름
 ## ui verb.gaze
 
 눈을 마주하기
+
+## ui verb.use
+
+```dialogue
+note: 기계눈 판독기 위에 뜨는 행동 이름
+```
+
+사용하기
+
+## ui verb.previous
+
+```dialogue
+note: 판독기 왼쪽 단추 위에 뜨는 행동 이름
+```
+
+이전
+
+## ui verb.next
+
+```dialogue
+note: 판독기 오른쪽 단추 위에 뜨는 행동 이름
+```
+
+다음
+
+## ui verb.look_into
+
+```dialogue
+note: 판독기 창의 기계눈 위에 뜨는 행동 이름
+```
+
+들여다보기
 
 ## ui ui.choice
 

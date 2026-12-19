@@ -4,13 +4,15 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 게임을 시작하면 나오는 인트로 장면의 흐름. 장면이 끝나면 첫 상담 씬을 불러온다.
+    /// 게임을 시작하면 나오는 인트로 장면의 흐름. 장면이 끝나거나 플레이어가 건너뛰면 첫 상담 씬을 불러온다.
     /// </summary>
     public class IntroCutscene : MonoBehaviour
     {
         [Header("연결")]
         [Tooltip("인트로 장면을 재생하는 타임라인")]
         [SerializeField] private SteppedTimeline _timeline;
+        [Tooltip("누르고 있으면 장면을 건너뛰는 입력")]
+        [SerializeField] private IntroSkip _skip;
         [Tooltip("다음 씬을 불러오는 씬 전환")]
         [SerializeField] private SceneTransition _transition;
         [Tooltip("씬 전환의 어두운 정도를 칠할 화면 전환 그림")]
@@ -33,6 +35,7 @@ namespace EyeMaze
             if (_transition.IsLoading) return;
             // 장면이 검은 화면으로 끝나므로 더 어둡게 하지 않고 바로 넘어간다.
             if (_timeline.Finished) LoadNext(1f);
+            else if (_skip.Skipped) LoadNext(0f);
         }
 
         /// <summary>

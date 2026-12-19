@@ -4,11 +4,11 @@
 
 ## 1. 지금 게임 흐름
 
-빌드 순서: Title → PracticeEye → EyeDelivery → CounselorRoom
+빌드 순서: Title → Intro → PracticeEye → EyeDelivery → CounselorRoom
 
 | 씬 | 이야기 |
 |---|---|
-| Intro | 정거장 폭발, 떠도는 기계눈 하나. 빌드 목록에서 빼서 나오지 않는다. 제목에서 바로 EyeDelivery로 간다 |
+| Intro | 낡은 TV의 연합국 승리 연설(자막 `intro.speech.1`~`9`)이 이어지는 동안 불타는 건물, 시신이 가득한 복도, 의자에 앉은 사람이 권총을 머리에 겨누고 당긴다. 누구인지는 드러나지 않는다. 끝나면 EyeDelivery로 간다 |
 | PracticeEye | 나디아가 임시로 만든 눈으로 하는 연습 (`practice_sample`) |
 | EyeDelivery | 나디아 장면 1~3, 새 이야기의 눈 1~3(루치아, 요른, 일란)와 눈 4~7(이고르, 스벤, 비앙카, 나엘), 네 이름을 찾은 뒤의 나디아 |
 | CounselorRoom | 빈 상담실(오브젝트 몇 개뿐) |

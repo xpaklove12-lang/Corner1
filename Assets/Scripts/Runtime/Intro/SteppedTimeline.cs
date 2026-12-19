@@ -24,6 +24,8 @@ namespace EyeMaze
 
         /// <summary>타임라인을 끝까지 재생했는지</summary>
         public bool Finished => _time >= _director.duration;
+        /// <summary>지금까지 재생한 시간(초)</summary>
+        public float CurrentTime => _time;
 
         void Awake()
         {
