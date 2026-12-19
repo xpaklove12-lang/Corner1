@@ -205,6 +205,8 @@ namespace EyeMaze
         public bool IsSwapDone => EyeReaderProgress.ReceivedNewEye && _phase != Phase.Unloading && _phase != Phase.Loading;
         /// <summary>동료가 음성추출 모듈을 가져올 때가 됐는지. 명단에 없는 눈의 해당 없음을 봤고 모듈이 아직 없을 때다</summary>
         public bool NeedsVoiceModule => EyeReaderProgress.FoundUnlisted && !EyeReaderProgress.HasVoiceModule;
+        /// <summary>새 눈들의 주인을 모두 찾아 동료가 다시 찾아올 때가 됐는지. 새 눈이 다 들어와 있고, 승인 알림이 끝났고, 아직 찾아오지 않았을 때다</summary>
+        public bool NeedsVisitAfterVoices => IsSwapDone && !EyeReaderProgress.VisitedAfterVoices && !ShowsVerdict && AllApproved();
         /// <summary>지금 기계에 든 눈들의 첫 번호</summary>
         public int FirstEye => _first;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
@@ -221,6 +223,8 @@ namespace EyeMaze
         public string[] SelectedFragments => _sockets[_selected].Fragments;
         /// <summary>지금 보이는 눈의 주인이 명단에 없을 때, 모두 골라 검색하면 명단에 없다는 것이 드러나는 값들</summary>
         public PassengerManifest.Pick[] SelectedUnlistedPicks => _sockets[_selected].UnlistedPicks;
+        /// <summary>지금 보이는 눈의 주인이 명단에 없는지</summary>
+        public bool SelectedUnlisted => string.IsNullOrEmpty(_sockets[_selected].Owner);
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
         /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>

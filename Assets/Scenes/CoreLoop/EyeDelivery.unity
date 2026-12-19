@@ -7346,12 +7346,10 @@ MonoBehaviour:
   _owner: 
   _ledgerId: eye06
   _unlistedPicks:
-  - _category: 2
-    _option: 0
+  - _category: 1
+    _option: 3
   - _category: 3
-    _option: 1
-  - _category: 4
-    _option: 0
+    _option: 2
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -12124,34 +12122,34 @@ MonoBehaviour:
     - scene.voicerecord.eye1.3
     - scene.voicerecord.eye1.0
     - scene.voicerecord.eye1.2
-    _owner: "\uC138\uB77C"
+    _owner: "\uC774\uACE0\uB974"
   - _lines:
     - scene.voicerecord.eye2.2
     - scene.voicerecord.eye2.0
     - scene.voicerecord.eye2.1
     - scene.voicerecord.eye2.3
-    _owner: "\uB178\uC544"
+    _owner: "\uC2A4\uBCA4"
   - _lines:
     - scene.voicerecord.eye3.2
     - scene.voicerecord.eye3.0
     - scene.voicerecord.eye3.3
     - scene.voicerecord.eye3.1
-    _owner: "\uB9C8\uD14C\uC624"
+    _owner: "\uBE44\uC559\uCE74"
   - _lines:
     - scene.voicerecord.eye4.3
     - scene.voicerecord.eye4.1
     - scene.voicerecord.eye4.2
     - scene.voicerecord.eye4.0
-    _owner: "\uC720\uB098"
+    _owner: "\uB098\uC5D8"
   _names:
-  - "\uC138\uB77C"
-  - "\uB178\uC544"
-  - "\uB9C8\uD14C\uC624"
-  - "\uC720\uB098"
-  - "\uCF5C\uB9B0"
-  - "\uC774\uC548"
-  - "\uD074\uB808\uC5B4"
-  - "\uBBF8\uB098"
+  - "\uC774\uACE0\uB974"
+  - "\uC2A4\uBCA4"
+  - "\uBE44\uC559\uCE74"
+  - "\uB098\uC5D8"
+  - "\uB9C8\uB124\uC2A4"
+  - "\uC624\uD1A0"
+  - "\uADF8\uB808\uD0C0"
+  - "\uD30C\uBCA8"
   _nameLine: {fileID: 752661101}
   _submit: {fileID: 818561825}
   _nameFlight: {fileID: 1025395231}
@@ -16937,13 +16935,7 @@ MonoBehaviour:
   - voice01_back
   _owner: 
   _ledgerId: eye04
-  _unlistedPicks:
-  - _category: 2
-    _option: 2
-  - _category: 3
-    _option: 0
-  - _category: 4
-    _option: 1
+  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -22467,7 +22459,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2118138526}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ba6bfd5033124e57bc7d6197df55b8fb, type: 3}
   m_Name: 
@@ -22478,7 +22470,24 @@ MonoBehaviour:
   _reader: {fileID: 1920456842}
   _ending: new_eye
   _removeLine: 2
-  _insertLine: 10
+  _insertLine: 4
+--- !u!114 &1781573617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c1f0b7e93d24a6e8f42d6a1c07be935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.VoicesFoundVisit
+  _flow: {fileID: 437357333}
+  _visitor: {fileID: 2118138529}
+  _case: {fileID: 999279898}
+  _reader: {fileID: 1920456842}
+  _ending: voices_found
 --- !u!1 &1785242793
 GameObject:
   m_ObjectHideFlags: 0
@@ -23649,13 +23658,7 @@ MonoBehaviour:
   - voice04_door
   _owner: 
   _ledgerId: eye07
-  _unlistedPicks:
-  - _category: 2
-    _option: 3
-  - _category: 3
-    _option: 0
-  - _category: 4
-    _option: 0
+  _unlistedPicks: []
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -23728,12 +23731,10 @@ MonoBehaviour:
   _owner: 
   _ledgerId: eye05
   _unlistedPicks:
-  - _category: 2
-    _option: 1
-  - _category: 3
-    _option: 1
-  - _category: 4
+  - _category: 1
     _option: 0
+  - _category: 3
+    _option: 3
   _voice: 
   _seenVoice: 
   _hoverLift: 0
@@ -24850,6 +24851,7 @@ GameObject:
   - component: {fileID: 2118138531}
   - component: {fileID: 1781573605}
   - component: {fileID: 2118138532}
+  - component: {fileID: 1781573617}
   m_Layer: 0
   m_Name: "\uB098\uB514\uC544 (NPC)"
   m_TagString: Untagged
@@ -24957,9 +24959,9 @@ MonoBehaviour:
   _case: {fileID: 999279898}
   _reader: {fileID: 1920456842}
   _ending: voice_module
-  _leaveLine: 6
-  _returnLine: 7
-  _insertLine: 9
+  _leaveLine: 5
+  _returnLine: 6
+  _insertLine: 8
   _dark: {fileID: 799878127}
   _darkSeconds: 0.9
   _module: {fileID: 1241621475}

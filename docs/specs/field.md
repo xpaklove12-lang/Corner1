@@ -1,6 +1,6 @@
 # 필드 인물 표시
 
-접두어 `FIELD` · 다음 번호 `FIELD-22`
+접두어 `FIELD` · 다음 번호 `FIELD-23`
 
 상담실 필드의 인물이 흑백 전신 모습으로 보이고, 걷고 앉고 나가는 모습이 자연스럽게 이어진다. 말을 걸 수 있는 손님은 테두리로 알아본다.
 
@@ -50,6 +50,18 @@ flowchart TD
 - 엔딩 뒤 상대가 나가는지는 씬마다 정한다. 정하지 않은 씬은 앉아 있는 화면으로 돌아온다.
 - 상담을 마치고 나간 사람은 다시 들어오지 않는다.
 
+### 네 이름을 찾은 뒤의 나디아 (FIELD-22)
+
+음성 기록으로 네 눈의 이름을 모두 찾으면 나디아가 한 번 더 들어와 말하고 나간다.
+
+- 눈 속에 다녀와도 다시 오지 않는다. 나간 뒤에도 판독기를 쓸 수 있고, 이야기는 여기서 멈춘다.
+
+## 레거시
+
+### 나디아가 출입기록과 새 눈을 가져옴 (FIELD-21)
+
+만들지 않고 접었다. 네 눈의 이름을 모두 찾으면 나디아가 새 눈 세 개와 정거장 출입기록을 가져오게 하려 했다. 이야기를 새로 쓰면서 맞지 않게 됐다.
+
 ---
 
 ## 자세히
@@ -88,5 +100,6 @@ flowchart TD
 | FIELD-12 | `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기 |
 | FIELD-13 | `DeskView` 프리팹의 `창밖 우주/별`, `Assets/Arts/Stars/` |
 | FIELD-17 | `DeskView`, `Client` |
+| FIELD-22 | `VoicesFoundVisit`, `EyeReader.NeedsVisitAfterVoices` |
 
 </details>

@@ -8,7 +8,7 @@ namespace EyeMaze
         [Tooltip("그 말의 몇 번째 줄이 뜰 때 판독기의 눈들을 꺼낼지. 첫 줄이 0이다")]
         [SerializeField, Min(0)] private int _removeLine = 2;
         [Tooltip("그 말의 몇 번째 줄이 뜰 때 판독기에 새 눈을 넣을지. 첫 줄이 0이다")]
-        [SerializeField, Min(0)] private int _insertLine = 10;
+        [SerializeField, Min(0)] private int _insertLine = 4;
 
         protected override bool IsDue => Reader.NeedsNewEye;
         protected override bool IsFinished => Reader.IsSwapDone;

@@ -4358,34 +4358,34 @@ MonoBehaviour:
     - scene.voicerecord.eye1.3
     - scene.voicerecord.eye1.0
     - scene.voicerecord.eye1.2
-    _owner: "\uC138\uB77C"
+    _owner: "\uC774\uACE0\uB974"
   - _lines:
     - scene.voicerecord.eye2.2
     - scene.voicerecord.eye2.0
     - scene.voicerecord.eye2.1
     - scene.voicerecord.eye2.3
-    _owner: "\uB178\uC544"
+    _owner: "\uC2A4\uBCA4"
   - _lines:
     - scene.voicerecord.eye3.2
     - scene.voicerecord.eye3.0
     - scene.voicerecord.eye3.3
     - scene.voicerecord.eye3.1
-    _owner: "\uB9C8\uD14C\uC624"
+    _owner: "\uBE44\uC559\uCE74"
   - _lines:
     - scene.voicerecord.eye4.3
     - scene.voicerecord.eye4.1
     - scene.voicerecord.eye4.2
     - scene.voicerecord.eye4.0
-    _owner: "\uC720\uB098"
+    _owner: "\uB098\uC5D8"
   _names:
-  - "\uC138\uB77C"
-  - "\uB178\uC544"
-  - "\uB9C8\uD14C\uC624"
-  - "\uC720\uB098"
-  - "\uCF5C\uB9B0"
-  - "\uC774\uC548"
-  - "\uD074\uB808\uC5B4"
-  - "\uBBF8\uB098"
+  - "\uC774\uACE0\uB974"
+  - "\uC2A4\uBCA4"
+  - "\uBE44\uC559\uCE74"
+  - "\uB098\uC5D8"
+  - "\uB9C8\uB124\uC2A4"
+  - "\uC624\uD1A0"
+  - "\uADF8\uB808\uD0C0"
+  - "\uD30C\uBCA8"
   _nameLine: {fileID: 981926170}
   _submit: {fileID: 225793091}
   _nameFlight: {fileID: 465697272}

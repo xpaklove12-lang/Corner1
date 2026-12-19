@@ -432,7 +432,7 @@ namespace EyeMaze
         /// 보이는 눈이 명단에 없는 눈인지와 고른 값의 수, _matches를 사용하며, 추릴 만큼 골랐는데 맞는 사람이 없으면 true를 반환한다. 고른 값이 눈의 주인과 맞는지는 보지 않는다.
         /// </summary>
         private bool FindsUnlisted() =>
-            !EyeReaderProgress.FoundUnlisted && _reader.SelectedUnlistedPicks.Length > 0 && !IsTooMany && _matches == 0;
+            !EyeReaderProgress.FoundUnlisted && _reader.SelectedUnlisted && !IsTooMany && _matches == 0;
 
         /// <summary>
         /// 고른 값 하나를 명단으로 보내기 시작한다. 사람 수는 가루가 닿은 뒤에 줄어든다.

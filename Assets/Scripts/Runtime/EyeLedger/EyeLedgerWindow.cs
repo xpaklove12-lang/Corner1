@@ -58,6 +58,8 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _eyeLabel;
         [Tooltip("아직 모르는 자리에 쓰는 글")]
         [SerializeField, SceneText] private string _unknownText;
+        [Tooltip("신고서에 신체 특징이 적히지 않은 사람의 신체 특징 자리에 쓰는 글")]
+        [SerializeField, SceneText] private string _blankText;
         [Tooltip("아직 판독기에 놓이지 않은 눈의 상태")]
         [SerializeField, SceneText] private string _waitingText;
         [Tooltip("판독기에 놓였지만 주인을 맞히지 않은 눈의 상태")]
@@ -325,7 +327,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 사람의 기본 정보 한 항목을 글로 구한다.
-        /// passenger, field와 실종자 명단의 카테고리 값을 사용하며, 항목 값을 반환한다.
+        /// passenger, field와 실종자 명단의 카테고리 값을 사용하며, 항목 값(신체 특징이 적히지 않았으면 빈 자리 글)을 반환한다.
         /// </summary>
         private string ValueOf(PassengerManifest.Passenger passenger, EyeLedger.Field field)
         {
@@ -335,7 +337,7 @@ namespace EyeMaze
                 case EyeLedger.Field.Job: return Strings.Scene(passenger.Job);
                 case EyeLedger.Field.Nation: return Option(field, (int)passenger.Nation);
                 case EyeLedger.Field.Hand: return Option(field, (int)passenger.Hand);
-                case EyeLedger.Field.Body: return Option(field, (int)passenger.Body);
+                case EyeLedger.Field.Body: return passenger.Body == PassengerManifest.BodyKind.None ? Strings.Scene(_blankText) : Option(field, (int)passenger.Body);
                 default: return Option(field, (int)passenger.Reporter);
             }
         }

@@ -10,7 +10,7 @@
 |---|---|
 | Intro | 정거장 폭발, 떠도는 기계눈 하나. 빌드 목록에서 빼서 나오지 않는다. 제목에서 바로 EyeDelivery로 간다 |
 | PracticeEye | 나디아가 임시로 만든 눈으로 하는 연습 (`practice_sample`) |
-| EyeDelivery | 나디아 장면 1~3, 새 이야기의 눈 1~3(루치아 로렌테, 요른 하켄, 일란 로에). 그 뒤 나디아의 방문은 꺼 두어 명단 없는 눈 4~7(세라, 노아, 마테오, 유나)은 나오지 않는다 |
+| EyeDelivery | 나디아 장면 1~3, 새 이야기의 눈 1~3(루치아 로렌테, 요른 하켄, 일란 로에)와 눈 4~7(이고르, 스벤, 비앙카, 나엘), 네 이름을 찾은 뒤의 나디아 |
 | CounselorRoom | 빈 상담실(오브젝트 몇 개뿐) |
 | 실험 씬 VoiceExtract, EntryLog, LastMessage | 눈 4~7 음성, 눈 8~10 출입기록, 눈 11~13 마지막 메시지. 글은 임시 |
 
@@ -23,7 +23,7 @@
 - `scene-01-nadia.md`, `scene-02-new-eye.md`, `scene-03-voice-module.md`: 나디아 장면 대사 원고
 
 ### 대사 (`Assets/Data/DialogueSource/*.md` → 대사 편집기 "게임에 반영" → `Assets/Data/Dialogue/*.csv`)
-- `Eye_Delivery.md`: `@greet`, `practice`, 엔딩 `practiced` `arrived` `new_eye` `voice_module`. 장면 1~3 원고와 같은 내용
+- `Eye_Delivery.md`: `@greet`, `practice`, 엔딩 `practiced` `arrived` `new_eye` `voice_module` `voices_found`. 장면 1~3 원고, `eyes-04-07.md`와 같은 내용
 - `Flags.md`: `Flags.csv`의 원본(조각 이름과 힌트 글)
 - `UI.md`: 화면 문구와 시스템 메시지. 이야기와 거의 무관(깊이 미로의 문 문구는 OPEN-16에서 지움)
 - CSV를 직접 고치면 다음 반영 때 덮어써진다. Markdown을 고친다.
@@ -44,11 +44,11 @@
 - `Assets/Data/PassengerManifest.asset`: 실종자 명단 22명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신고인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
 - 씬의 정답 이름(`_owner`): EyeDelivery, VoiceExtract에 따로 들어 있다.
 - `Assets/Data/EyeLedger.asset`: 기록부 20칸(id, 주인, 사연, 조각→항목 연결). 사연은 아직 비어 있다.
-- 명단에 없는 10명(세라~카이)은 명단 정보가 없다.
+- 명단에 없는 10명(이고르, 스벤, 비앙카, 나엘과 옛 이야기의 리아~카이)은 명단 정보가 없다.
 
 ### 씬 문구 (`Assets/Data/Loc/Scene.csv`)
 - `scene.eyereader.*`: 판독기 화면, 명단 항목 이름과 값(국적, 주 사용 손, 신체 특징, 신고인). 값 목록은 명단을 바꾸면 같이 본다.
-- `scene.voicerecord.eye1~4.*`, `clue1~4`: 눈 4~7의 말 (임시)
+- `scene.voicerecord.eye1~4.*`, `clue1~4`: 눈 4~7의 말과 단서. 원고는 `eyes-04-07.md`
 - `scene.entrylog.*`: 구역, 문, 출입기록 단서 (임시)
 - `scene.lastmessage.rec01~10`, `relation_*`, `clue*`: 마지막 메시지 (임시)
 - `scene.eyeledger.*`, `scene.titlescreen.*`, `scene.returntotitle.*`: 화면 문구. 이야기와 무관

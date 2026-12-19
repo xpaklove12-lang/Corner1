@@ -28,6 +28,8 @@ namespace EyeMaze
         public static bool FoundUnlisted { get; set; }
         /// <summary>판독기에 음성추출 모듈이 끼워져 있는지</summary>
         public static bool HasVoiceModule { get; set; }
+        /// <summary>새 눈들의 주인을 모두 찾은 뒤 동료가 찾아와 말했는지</summary>
+        public static bool VisitedAfterVoices { get; set; }
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
@@ -56,6 +58,7 @@ namespace EyeMaze
             ReceivedNewEye = false;
             FoundUnlisted = false;
             HasVoiceModule = false;
+            VisitedAfterVoices = false;
             _entered = NONE;
             CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0]);
         }

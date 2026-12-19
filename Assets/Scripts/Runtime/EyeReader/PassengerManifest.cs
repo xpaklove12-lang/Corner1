@@ -16,7 +16,7 @@ namespace EyeMaze
         public enum CategoryKind { Job, Nation, Hand, Body, Reporter }
         public enum NationKind { Harben, Osvan, Silone, Libesa }
         public enum HandKind { Left, Right }
-        public enum BodyKind { BurnScar, MissingFinger, Tattoo, None }
+        public enum BodyKind { Scar, MissingFinger, ProstheticLeg, HearingLoss, None }
         public enum ReporterKind { Parent, Spouse, Child, Sibling }
 
         /// <summary>검색 카테고리 하나의 이름과 고를 수 있는 값</summary>
@@ -58,7 +58,7 @@ namespace EyeMaze
             [SerializeField] private NationKind _nation;
             [Tooltip("주 사용 손")]
             [SerializeField] private HandKind _hand;
-            [Tooltip("신체 특징")]
+            [Tooltip("신체 특징. None은 신고서에 적히지 않은 사람이고, 고를 수 있는 값에는 없다")]
             [SerializeField] private BodyKind _body;
             [Tooltip("신고인. 신고한 사람이 실종자와 어떤 관계인지다")]
             [SerializeField] private ReporterKind _reporter;

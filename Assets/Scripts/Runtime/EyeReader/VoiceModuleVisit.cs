@@ -9,11 +9,11 @@ namespace EyeMaze
     public class VoiceModuleVisit : ReaderVisit
     {
         [Tooltip("그 말의 몇 번째 줄이 뜰 때 동료가 나가 화면이 어두워질지. 첫 줄이 0이다")]
-        [SerializeField, Min(0)] private int _leaveLine = 6;
+        [SerializeField, Min(0)] private int _leaveLine = 5;
         [Tooltip("그 말의 몇 번째 줄이 뜰 때 동료가 돌아와 화면이 밝아질지. 첫 줄이 0이다")]
-        [SerializeField, Min(0)] private int _returnLine = 7;
+        [SerializeField, Min(0)] private int _returnLine = 6;
         [Tooltip("그 말의 몇 번째 줄이 뜰 때 판독기에 모듈을 끼울지. 첫 줄이 0이다")]
-        [SerializeField, Min(0)] private int _insertLine = 9;
+        [SerializeField, Min(0)] private int _insertLine = 8;
 
         [Header("나갔다 오기")]
         [Tooltip("방을 모두 가리는 검은 그림. 방과 판독기의 어떤 그림보다 앞에 그려야 한다")]
