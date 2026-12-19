@@ -413,7 +413,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 값으로 검색을 시작한다. 도중에 눈을 넘기거나 물러나도 결과가 남도록 검색했다고 먼저 기억한다. 주인이 명단에 없는 눈에서 알아낼 값을 모두 맞게 골랐으면 암전될 때까지 입력을 막고 안내 글을 숨긴다.
+        /// 고른 값으로 검색을 시작한다. 도중에 눈을 넘기거나 물러나도 결과가 남도록 검색했다고 먼저 기억한다. 주인이 명단에 없는 눈에서 해당 없음이 처음 나올 검색이면 동료가 찾아올 때까지 입력을 막고 안내 글을 숨긴다.
         /// 보이는 눈과 고른 값을 사용하며, 검색한 눈 기억을 바꾸고 조사 글을 접은 뒤 첫 값을 넣는다.
         /// </summary>
         private void BeginSearch()
@@ -431,16 +431,10 @@ namespace EyeMaze
 
         /// <summary>
         /// 이번 검색으로 눈의 주인이 명단에 없다는 것이 처음 드러나는지 본다.
-        /// 보이는 눈에서 알아낼 값들과 _picks, _matches를 사용하며, 값을 모두 맞게 골랐는데 맞는 사람이 없으면 true를 반환한다.
+        /// 보이는 눈이 명단에 없는 눈인지와 고른 값의 수, _matches를 사용하며, 추릴 만큼 골랐는데 맞는 사람이 없으면 true를 반환한다. 고른 값이 눈의 주인과 맞는지는 보지 않는다.
         /// </summary>
-        private bool FindsUnlisted()
-        {
-            PassengerManifest.Pick[] needed = _reader.SelectedUnlistedPicks;
-            if (EyeReaderProgress.FoundUnlisted || needed.Length == 0 || IsTooMany || _matches > 0) return false;
-            foreach (PassengerManifest.Pick pick in needed)
-                if (_picks[pick.Category] != pick.Option) return false;
-            return true;
-        }
+        private bool FindsUnlisted() =>
+            !EyeReaderProgress.FoundUnlisted && _reader.SelectedUnlistedPicks.Length > 0 && !IsTooMany && _matches == 0;
 
         /// <summary>
         /// 고른 값 하나를 명단으로 보내기 시작한다. 사람 수는 가루가 닿은 뒤에 줄어든다.
