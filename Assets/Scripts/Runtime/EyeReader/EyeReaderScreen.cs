@@ -271,9 +271,9 @@ namespace EyeMaze
                 PaintRows(NONE);
             }
             _reader.SetChoosing(_rosterPanel.IsOpen && CanWrite);
-            // 모듈이 있으면 음성 기록 창의 이름 라벨과 입력 버튼을 쓴다.
-            _nameInput.SetActive(!EyeReaderProgress.HasVoiceModule);
-            if (EyeReaderProgress.HasVoiceModule) return;
+            // 이름을 음성 기록에서 고르는 동안에는 음성 기록 창의 이름 라벨과 입력 버튼을 쓴다.
+            _nameInput.SetActive(!EyeReaderProgress.NamesByVoice);
+            if (EyeReaderProgress.NamesByVoice) return;
             _submit.SetReady(CanWrite);
             if (_submit.WasPressed && CanWrite) SubmitOwner();
         }
@@ -695,8 +695,8 @@ namespace EyeMaze
             _verdict = _verdictShown
                 ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{Strings.Scene(approved ? _approvedText : _deniedText)}</color>"
                 : "";
-            // 모듈이 있으면 음성 기록 창이 이름 줄을 쓴다.
-            if (EyeReaderProgress.HasVoiceModule) return;
+            // 이름을 음성 기록에서 고르는 동안에는 음성 기록 창이 이름 줄을 쓴다.
+            if (EyeReaderProgress.NamesByVoice) return;
             string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected))
                 : _person != NONE ? Strings.Name(_manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
             _nameLine.text = _verdictShown ? _verdict

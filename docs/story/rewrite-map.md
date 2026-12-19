@@ -41,7 +41,7 @@
 조각 이름은 한두 단어로 짧게 쓴다.
 
 ### 눈의 주인과 명단
-- `Assets/Data/PassengerManifest.asset`: 실종자 명단 22명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신고인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
+- `Assets/Data/PassengerManifest.asset`: 실종자 명단 28명(이름, 나이, 직업, 국적, 주 사용 손, 신체 특징, 신고인, 비고). 원고는 `missing-persons.md`다. 판독기 명단 검색과 기록부가 읽는다.
 - 씬의 정답 이름(`_owner`): EyeDelivery, VoiceExtract에 따로 들어 있다.
 - `Assets/Data/EyeLedger.asset`: 기록부 20칸(id, 주인, 사연, 조각→항목 연결). 사연은 아직 비어 있다.
 - 명단에 없는 10명(이고르, 스벤, 비앙카, 나엘과 옛 이야기의 리아~카이)은 명단 정보가 없다.

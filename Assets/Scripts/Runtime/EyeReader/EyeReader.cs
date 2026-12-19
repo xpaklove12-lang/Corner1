@@ -21,6 +21,8 @@ namespace EyeMaze
         [SerializeField] private EyeSocket[] _sockets = new EyeSocket[0];
         [Tooltip("위의 기계눈 가운데 뒤에서 몇 개를 나중에 따로 받을지. 앞의 눈들이 나간 뒤에 들어온다. 0이면 모두 처음에 들어온다")]
         [SerializeField, Min(0)] private int _laterEyes;
+        [Tooltip("그 뒤 동료가 면담 기록과 함께 가져오는 눈의 수. 눈 목록의 맨 끝에서 이만큼이다. 0이면 가져오지 않는다")]
+        [SerializeField, Min(0)] private int _recordEyes;
         [Tooltip("기계눈을 고르면 부를 미로 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _mazeScene;
         [Tooltip("기계눈이 들어오기 전에 동료가 찾아오는 장면. 끝나야 기계눈이 들어온다. 비우면 바로 들어온다")]
@@ -207,6 +209,10 @@ namespace EyeMaze
         public bool NeedsVoiceModule => EyeReaderProgress.FoundUnlisted && !EyeReaderProgress.HasVoiceModule;
         /// <summary>새 눈들의 주인을 모두 찾아 동료가 다시 찾아올 때가 됐는지. 새 눈이 다 들어와 있고, 승인 알림이 끝났고, 아직 찾아오지 않았을 때다</summary>
         public bool NeedsVisitAfterVoices => IsSwapDone && !EyeReaderProgress.VisitedAfterVoices && !ShowsVerdict && AllApproved();
+        /// <summary>동료가 면담 기록과 눈들을 가져올 때가 됐는지. 앞의 눈들을 찾은 뒤 찾아왔던 동료가 나갔고, 아직 받지 않았을 때다</summary>
+        public bool NeedsRecords => _recordEyes > 0 && EyeReaderProgress.VisitedAfterVoices && !EyeReaderProgress.ReceivedRecords && !_held;
+        /// <summary>면담 기록의 눈들의 주인을 모두 찾아 동료가 다시 찾아올 때가 됐는지. 눈들이 다 들어와 있고, 승인 알림이 끝났고, 아직 찾아오지 않았을 때다</summary>
+        public bool NeedsVisitAfterRecords => EyeReaderProgress.ReceivedRecords && IsSwapDone && !EyeReaderProgress.VisitedAfterRecords && !ShowsVerdict && AllApproved();
         /// <summary>지금 기계에 든 눈들의 첫 번호</summary>
         public int FirstEye => _first;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
@@ -472,7 +478,16 @@ namespace EyeMaze
         /// </summary>
         public void RemoveEyes()
         {
-            if (EyeReaderProgress.ReceivedNewEye || _phase == Phase.Unloading || _phase == Phase.Removed) return;
+            if (!EyeReaderProgress.ReceivedNewEye) BeginUnloading();
+        }
+
+        /// <summary>
+        /// 기계에 든 눈들을 내보내기 시작한다. 이미 내보내는 중이거나 비어 있으면 그대로 둔다.
+        /// 입력값은 없으며, _phase와 _timer를 바꾼다.
+        /// </summary>
+        private void BeginUnloading()
+        {
+            if (_phase == Phase.Unloading || _phase == Phase.Removed) return;
             _phase = Phase.Unloading;
             _timer = 0f;
         }
@@ -490,6 +505,17 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 면담 기록과 함께 온 눈들을 받는다. 앞의 눈들을 다 내보낸 뒤에 들어온다. 이미 받았으면 그대로 둔다.
+        /// 입력값은 없으며, 면담 기록의 눈들을 받았다는 기억과 _phase, _timer를 바꾼다.
+        /// </summary>
+        public void ReceiveRecordEyes()
+        {
+            if (EyeReaderProgress.ReceivedRecords) return;
+            EyeReaderProgress.ReceivedRecords = true;
+            BeginUnloading();
+        }
+
+        /// <summary>
         /// 빈 기계에 새 눈이 들어오기 시작하게 한다.
         /// 새 눈을 받았다는 기억을 사용하며, 드는 눈들과 _phase, _timer를 바꾼다.
         /// </summary>
@@ -501,14 +527,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 새 눈을 받았는지에 맞춰 기계에 드는 눈들을 정한다.
-        /// 새 눈을 받았다는 기억과 _laterEyes를 사용하며, _first, _batch와 아직 들어오지 않은 상태의 _loaded, 보이는 눈을 바꾼다.
+        /// 새 눈과 면담 기록의 눈을 받았는지에 맞춰 기계에 드는 눈들을 정한다.
+        /// 받았다는 기억들과 _laterEyes, _recordEyes를 사용하며, _first, _batch와 아직 들어오지 않은 상태의 _loaded, 보이는 눈을 바꾼다.
         /// </summary>
         private void PickBatch()
         {
-            int early = _sockets.Length - _laterEyes;
-            _first = EyeReaderProgress.ReceivedNewEye ? early : 0;
-            _batch = EyeReaderProgress.ReceivedNewEye ? _laterEyes : early;
+            int records = _sockets.Length - _recordEyes;
+            int early = records - _laterEyes;
+            _first = EyeReaderProgress.ReceivedRecords ? records : EyeReaderProgress.ReceivedNewEye ? early : 0;
+            _batch = EyeReaderProgress.ReceivedRecords ? _recordEyes : EyeReaderProgress.ReceivedNewEye ? _laterEyes : early;
             _loaded = _first;
             _turn = 0f;
             _turnVelocity = 0f;

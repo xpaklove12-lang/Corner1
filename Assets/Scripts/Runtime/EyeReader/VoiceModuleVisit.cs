@@ -34,6 +34,8 @@ namespace EyeMaze
 
         private Vector3 _moduleRest;
         private bool _absent;
+        // 이 장면이 가린 어둠이 아직 남아 있는지. 다른 장면도 같은 어둠을 쓴다
+        private bool _darkened;
         private bool _inserting;
         // 모듈이 들어간 정도 (0~1)
         private float _inserted;
@@ -64,6 +66,7 @@ namespace EyeMaze
             if (absent != _absent)
             {
                 _absent = absent;
+                _darkened = true;
                 GameSound.Play(SoundCue.DoorOpen);
             }
             if (line < _insertLine || _inserting || EyeReaderProgress.HasVoiceModule) return;
@@ -75,13 +78,18 @@ namespace EyeMaze
 
         /// <summary>
         /// 동료가 나가 있는 동안 화면을 어둡게 하고 돌아오면 걷는다.
-        /// dt와 _absent, _darkSeconds를 사용하며, _dark의 투명도를 바꾼다.
+        /// dt와 _absent, _darkened, _darkSeconds를 사용하며, _dark의 투명도와 다 걷혔을 때의 _darkened를 바꾼다.
         /// </summary>
         private void TickDark(float dt)
         {
+            if (!_darkened) return;
             Color color = _dark.color;
             float goal = _absent ? 1f : 0f;
-            if (Mathf.Approximately(color.a, goal)) return;
+            if (Mathf.Approximately(color.a, goal))
+            {
+                _darkened = _absent;
+                return;
+            }
             color.a = Mathf.MoveTowards(color.a, goal, dt / _darkSeconds);
             _dark.color = color;
         }

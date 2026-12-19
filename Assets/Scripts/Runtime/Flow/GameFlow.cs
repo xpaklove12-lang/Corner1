@@ -616,7 +616,7 @@ namespace EyeMaze
         // 시작 독백 뒤 상대가 들어오는 메서드 추가
         /// <summary>
         /// 그 사람이 쉬는 시간 뒤에 문을 열고 들어와 앉게 한다.
-        /// visitor를 사용하며, 들어올 사람과 기다린 시간, 들어왔는지를 바꾼다.
+        /// visitor를 사용하며, 들어올 사람과 기다린 시간, 들어왔는지를 바꾸고 앞의 손님이 나갔다는 표시를 지운다.
         /// </summary>
         public void BeginArrival(Client visitor)
         {
@@ -624,6 +624,7 @@ namespace EyeMaze
             _arriveTimer = 0f;
             _arrived = false;
             _doorSounded = false;
+            GuestGone = false;
         }
 
         /// <summary>

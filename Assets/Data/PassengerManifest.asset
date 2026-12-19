@@ -69,6 +69,14 @@ MonoBehaviour:
     _body: 2
     _reporter: 0
     _note: "\uC190\uBAA9\uC5D0 \uC791\uC740 \uBC30 \uBB38\uC2E0\uC774 \uC788\uB2E4."
+  - _name: "\uD30C\uC5D8 \uB3C4\uBC18"
+    _age: 24
+    _job: "\uBAA9\uC218"
+    _nation: 1
+    _hand: 0
+    _body: 4
+    _reporter: 0
+    _note: "\uC544\uBC84\uC9C0\uAC00 \uC2E0\uACE0\uD568. \uC5B4\uBA38\uB2C8\uB294 \uC77C\uCC0D \uC138\uC0C1\uC744 \uB5A0\uB0AC\uB2E4."
   - _name: "\uB2C8\uCE74 \uC62C\uB80C"
     _age: 26
     _job: "\uC6B0\uD3B8\uBC30\uB2EC\uBD80"
@@ -93,6 +101,14 @@ MonoBehaviour:
     _body: 4
     _reporter: 0
     _note: "\uC370\uB9E4\uB97C \uB044\uB294 \uAC1C\uB97C \uC790\uC2DD\uCC98\uB7FC \uC544\uAF08\uB2E4."
+  - _name: "\uADF8\uB9AC\uD0C0 \uD640\uB780\uB4DC"
+    _age: 31
+    _job: "\uAC04\uD638\uC0AC"
+    _nation: 0
+    _hand: 1
+    _body: 4
+    _reporter: 3
+    _note: "\uB0A8\uB3D9\uC0DD\uC774 \uC2E0\uACE0\uD568."
   - _name: "\uBE44\uD1A0 \uB9C8\uB810"
     _age: 61
     _job: "\uBAA9\uC218"
@@ -125,6 +141,14 @@ MonoBehaviour:
     _body: 2
     _reporter: 1
     _note: "\uD3B8\uC9C0\uB97C \uC4F0\uBA74 \uAF2D \uB0A0\uC528\uBD80\uD130 \uC801\uC5C8\uB2E4."
+  - _name: "\uBBF8\uB808\uC544 \uC194\uB77C"
+    _age: 27
+    _job: "\uAC04\uD638\uC0AC"
+    _nation: 2
+    _hand: 0
+    _body: 4
+    _reporter: 0
+    _note: "\uC544\uBC84\uC9C0\uAC00 \uC2E0\uACE0\uD568. \uC791\uC740 \uAE00\uC528\uB97C \uC77D\uC744 \uB54C\uB294 \uC548\uACBD\uC744 \uC37C\uB2E4."
   - _name: "\uB2E4\uB9AC\uC544 \uCF54\uC13C"
     _age: 39
     _job: "\uC81C\uBE75\uC0AC"
@@ -149,6 +173,14 @@ MonoBehaviour:
     _body: 1
     _reporter: 3
     _note: "\uC624\uB978\uC190 \uC0C8\uB07C\uC190\uAC00\uB77D\uC774 \uC5C6\uB2E4. \uB3D9\uC0DD\uACFC \uAC19\uC740 \uBC30\uB97C \uD0D4\uB2E4."
+  - _name: "\uD30C\uBCA8 \uB3C4\uB9B0"
+    _age: 21
+    _job: "\uBAA9\uC218"
+    _nation: 1
+    _hand: 1
+    _body: 4
+    _reporter: 0
+    _note: "\uC5B4\uBA38\uB2C8\uAC00 \uC2E0\uACE0\uD568. \uC8FC\uBA38\uB2C8\uC5D0 \uB298 \uC0AC\uD0D5\uC744 \uB123\uACE0 \uB2E4\uB154\uB2E4."
   - _name: "\uB8E8\uCE58\uC544 \uB85C\uB80C\uD14C"
     _age: 38
     _job: "\uC81C\uBE75\uC0AC"
@@ -181,6 +213,14 @@ MonoBehaviour:
     _body: 0
     _reporter: 2
     _note: "\uB538\uC774 \uC2E0\uACE0\uD568. \uC9D1\uC5D0\uB294 \uBE75\uC744 \uAC00\uC838\uC624\uC9C0 \uC54A\uACE0 \uC0AC\uD0D5\uC744 \uC0AC \uC654\uB2E4."
+  - _name: "\uBBF8\uB9AC\uC544 \uC194\uB85C"
+    _age: 25
+    _job: "\uAD50\uC0AC"
+    _nation: 2
+    _hand: 0
+    _body: 4
+    _reporter: 0
+    _note: "\uC5B4\uBA38\uB2C8\uAC00 \uC2E0\uACE0\uD568. \uC544\uBC84\uC9C0\uB294 \uC5BC\uAD74\uB3C4 \uBAA8\uB978\uB2E4."
   - _name: "\uC548\uB098 \uD53C\uC5D0\uB9AC"
     _age: 41
     _job: "\uC81C\uBE75\uC0AC"
@@ -205,6 +245,14 @@ MonoBehaviour:
     _body: 0
     _reporter: 2
     _note: "\uB538\uC774 \uC2E0\uACE0\uD568. \uBE75 \uB05D\uBD80\uBD84\uC740 \uC190\uB2D8\uC5D0\uAC8C \uBA3C\uC800 \uB0B4\uC8FC\uC5C8\uB2E4."
+  - _name: "\uADF8\uB808\uD0C0 \uB178\uB974\uB4DC"
+    _age: 29
+    _job: "\uAD50\uC0AC"
+    _nation: 0
+    _hand: 1
+    _body: 4
+    _reporter: 3
+    _note: "\uC5B8\uB2C8\uAC00 \uC2E0\uACE0\uD568. \uD3B8\uC9C0\uC5D0 \uB298 \uC5B8\uB2C8 \uC548\uBD80\uB97C \uBA3C\uC800 \uBB3C\uC5C8\uB2E4."
   - _name: "\uC694\uB978 \uD558\uCF04"
     _age: 27
     _job: "\uC6B0\uD3B8\uBC30\uB2EC\uBD80"

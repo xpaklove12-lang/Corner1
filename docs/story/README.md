@@ -7,9 +7,12 @@
 - 새 세계관과 이번 사건의 설정은 [`world.md`](world.md)에 있다.
 - 새 이야기의 첫 장면은 [`scene-01-nadia.md`](scene-01-nadia.md)에 있다. 게임에는 `Eye_Delivery.md`로 들어 있다. 고칠 때는 둘을 같이 고친다.
 - 포로들의 나라 설정은 [`allied-nations.md`](allied-nations.md)에 있다.
-- 가족들이 낸 실종자 명단 22명은 [`missing-persons.md`](missing-persons.md)에 있다.
+- 가족들이 낸 실종자 명단 28명은 [`missing-persons.md`](missing-persons.md)에 있다.
 - 처음 세 눈의 주인과 조각은 [`eyes-01-03.md`](eyes-01-03.md)에 있다. 게임에는 `Flags.md`로 들어 있다. 고칠 때는 둘을 같이 고친다.
 - 네 번째부터 일곱 번째 눈의 주인, 조각, 음성 기록은 [`eyes-04-07.md`](eyes-04-07.md)에 있다. 게임에도 들어 있다.
+- 여덟 번째부터 열 번째 눈의 주인, 조각, 마네스의 면담 기록은 [`eyes-08-10.md`](eyes-08-10.md)에 있다.
 - 나디아가 새 눈 네 개를 가져오는 장면의 대사는 [`scene-02-new-eye.md`](scene-02-new-eye.md)에 있다. 게임(`Eye_Delivery.md`의 `new_eye`)에도 같은 대사가 들어 있다.
 - 나디아가 음성 장치를 붙이는 장면의 대사는 [`scene-03-voice-module.md`](scene-03-voice-module.md)에 있다. 게임(`Eye_Delivery.md`의 `voice_module`)에도 같은 대사가 들어 있다.
+- 나디아가 면담 기록과 새 눈 세 개를 가져오는 장면의 대사는 [`scene-04-interview-records.md`](scene-04-interview-records.md)에 있다.
+- 세 이름을 찾은 뒤 나디아가 면담 기록을 읽는 장면의 대사는 [`scene-05-after-interviews.md`](scene-05-after-interviews.md)에 있다.
 - 이야기를 새로 쓸 때 고쳐야 할 파일과 서로 묶인 것은 [`rewrite-map.md`](rewrite-map.md)에 모았다.

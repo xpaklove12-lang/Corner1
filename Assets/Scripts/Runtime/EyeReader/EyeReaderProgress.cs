@@ -30,6 +30,12 @@ namespace EyeMaze
         public static bool HasVoiceModule { get; set; }
         /// <summary>새 눈들의 주인을 모두 찾은 뒤 동료가 찾아와 말했는지</summary>
         public static bool VisitedAfterVoices { get; set; }
+        /// <summary>동료가 면담 기록과 함께 가져온 눈들을 받았는지</summary>
+        public static bool ReceivedRecords { get; set; }
+        /// <summary>면담 기록의 눈들의 주인을 모두 찾은 뒤 동료가 찾아와 말했는지</summary>
+        public static bool VisitedAfterRecords { get; set; }
+        /// <summary>이름을 음성 기록에서 고르는 때인지. 음성추출 모듈을 받은 뒤부터 면담 기록의 눈들을 받기 전까지다. 그 밖에는 명단에서 고른다</summary>
+        public static bool NamesByVoice => HasVoiceModule && !ReceivedRecords;
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>
@@ -59,6 +65,8 @@ namespace EyeMaze
             FoundUnlisted = false;
             HasVoiceModule = false;
             VisitedAfterVoices = false;
+            ReceivedRecords = false;
+            VisitedAfterRecords = false;
             _entered = NONE;
             CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0]);
         }

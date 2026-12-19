@@ -250,6 +250,78 @@ memo: 명단에 없는 눈의 조각. 실험 씬(VoiceExtract)도 쓴다. 단서
 
 목 안이 따끔거린다. 그래도 소리를 낮춰 계속 부른다.
 
+## flag record08_cup
+
+```dialogue
+description: 면담 기록의 기계눈 8 · 옮긴 컵
+source: 파편
+title: 옮긴 컵
+voice: 말 안 했는데. / 보고 있었구나.
+memo: 면담 기록의 눈의 조각. 단서 '컵을 왼손 앞으로 옮겨 주었다'를 얻는다
+```
+
+맞은편 사람이 책상 위의 컵을 들어 왼손 앞으로 옮겨 놓는다.
+
+## flag record08_room
+
+```dialogue
+description: 면담 기록의 기계눈 8 · 조용한 방
+source: 파편
+title: 조용한 방
+voice: 전에는 시끄러워서 못 잤는데.
+memo: 면담 기록의 눈의 조각. 단서 '방을 혼자 쓴다'를 얻는다
+```
+
+침대가 하나뿐인 방이다. 벽에 귀를 대 보지만 아무 소리도 없다.
+
+## flag record09_candy
+
+```dialogue
+description: 면담 기록의 기계눈 9 · 사탕 하나
+source: 파편
+title: 사탕 하나
+voice: 이거 받아도 되나. / 얼른 넣자.
+memo: 면담 기록의 눈의 조각. 단서 '사탕을 받았다'를 얻는다
+```
+
+맞은편 사람이 서류 밑으로 사탕 하나를 밀어 준다.
+
+## flag record09_song
+
+```dialogue
+description: 면담 기록의 기계눈 9 · 복도의 노래
+source: 파편
+title: 복도의 노래
+voice: 오늘도 부르네.
+memo: 면담 기록의 눈의 조각. 단서 '옆방에서 노래가 들린다'를 얻는다
+```
+
+복도를 걷는다. 옆방 문 앞을 지날 때 작은 노랫소리가 들린다.
+
+## flag record10_folder
+
+```dialogue
+description: 면담 기록의 기계눈 10 · 덮은 서류
+source: 파편
+title: 덮은 서류
+voice: 왜 안 적지?
+memo: 면담 기록의 눈의 조각. 단서 '박사가 적기를 멈추었다'를 얻는다
+```
+
+맞은편 사람이 펜을 내려놓고 서류를 덮는다. 문 쪽을 한 번 본다.
+
+## flag record10_chart
+
+```dialogue
+description: 면담 기록의 기계눈 10 · 아랫줄
+source: 파편
+title: 아랫줄
+voice: 저 줄은 원래 안 보였는데.
+memo: 면담 기록의 눈의 조각. 단서 '가장 작은 글자까지 보인다'를 얻는다
+```
+
+벽에 글자판이 걸려 있다. 가장 작은 아랫줄까지 또렷하다.
+
 ## flag entry01_diner
 
 ```dialogue

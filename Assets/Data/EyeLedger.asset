@@ -42,6 +42,18 @@ MonoBehaviour:
     _owner: "\uB098\uC5D8"
     _story: 
     _reveals: []
+  - _id: interview01
+    _owner: "\uADF8\uB808\uD0C0 \uB178\uB974\uB4DC"
+    _story: 
+    _reveals: []
+  - _id: interview02
+    _owner: "\uD30C\uBCA8 \uB3C4\uB9B0"
+    _story: 
+    _reveals: []
+  - _id: interview03
+    _owner: "\uBBF8\uB808\uC544 \uC194\uB77C"
+    _story: 
+    _reveals: []
   - _id: eye08
     _owner: "\uB9AC\uC544"
     _story: 
@@ -64,18 +76,6 @@ MonoBehaviour:
     _reveals: []
   - _id: eye13
     _owner: "\uCE74\uC774"
-    _story: 
-    _reveals: []
-  - _id: 
-    _owner: 
-    _story: 
-    _reveals: []
-  - _id: 
-    _owner: 
-    _story: 
-    _reveals: []
-  - _id: 
-    _owner: 
     _story: 
     _reveals: []
   - _id: 

@@ -194,8 +194,8 @@ namespace EyeMaze
         private bool _sliding;
         private float _approvedLeft;
 
-        /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있을 때다</summary>
-        private static bool IsReady => EyeReaderProgress.HasVoiceModule;
+        /// <summary>음성 기록을 쓸 수 있는지. 판독기에 음성추출 모듈이 있고, 면담 기록의 눈들을 아직 받지 않았을 때다</summary>
+        private static bool IsReady => EyeReaderProgress.NamesByVoice;
 
         /// <summary>보이는 눈이 음성을 추출하는 눈들 가운데 몇 번째인지</summary>
         private int Eye => _reader.Selected - _reader.FirstEye;
