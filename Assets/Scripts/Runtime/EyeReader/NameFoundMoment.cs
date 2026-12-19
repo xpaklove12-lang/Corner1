@@ -8,14 +8,14 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 맞은 이름을 입력했을 때의 짧은 장면. 주변이 어두워지고, 멈춰 있던 눈이 이름을 들은 듯 움직이며 주인의 마지막 순간이 눈 아래의 글과 눈 안의 목소리로 나온다.
-    /// 동공이 크게 열린 채 멎으면 초록 불이 들어오고, 눈 아래에 이름이 적힌 뒤 주변이 다시 밝아진다. 누르면 남은 장면을 건너뛴다.
+    /// 맞은 이름을 입력했을 때의 짧은 장면. 주변이 어두워지고 눈 아래에 적힌 이름이 동공 속으로 들어가면, 이름을 들은 눈이 열리며 주인의 마지막 순간이 눈 안의 목소리와 눈 아래의 글로 나온다.
+    /// 동공이 크게 열린 채 멎으면 초록 불이 들어와 이름이 맞았다고 알리고, 주변이 다시 밝아진다. 누르면 남은 장면을 건너뛴다.
     /// 어두운 정도와 다가가는 정도, 눈의 불빛은 판독기에 알려 주고, 동공과 글은 직접 움직인다.
     /// </summary>
     public class NameFoundMoment : MonoBehaviour
     {
         /// <summary>장면이 어디까지 왔는지</summary>
-        private enum Step { None, Hush, Hear, Last, Still, Confirm, Name, Leave }
+        private enum Step { None, Hush, Name, Sink, Hear, Last, Still, Confirm, Leave }
 
         /// <summary>감정 하나의 동공 움직임. 크기는 원래 동공이 1이고, 시선은 홍채 반지름이 1이다</summary>
         [Serializable]
@@ -52,7 +52,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _sceneLine;
         [Tooltip("눈 안에서 떠오르는 마음의 소리. 부모의 가운데가 눈의 가운데다")]
         [SerializeField] private TMP_Text _thoughtLine;
-        [Tooltip("눈 아래에 나오는, 이름이 맞았다는 글과 주인 이름")]
+        [Tooltip("눈 아래에 적혔다가 동공으로 들어가는 주인 이름. 마지막에는 이름이 맞았다는 글을 쓴다")]
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("동공이 움직이는 기계눈 재질 (EyePupil)")]
         [SerializeField] private Material _pupilMaterial;
@@ -64,23 +64,29 @@ namespace EyeMaze
         [Header("시간 (초)")]
         [Tooltip("주변이 어두워지며 눈으로 다가가는 시간")]
         [SerializeField, Min(0.05f)] private float _hushSeconds = 0.7f;
+        [Tooltip("이름이 한 글자 적히는 간격")]
+        [SerializeField, Min(0.01f)] private float _letterSeconds = 0.16f;
+        [Tooltip("이름이 다 적히고 눈으로 들어가기까지의 시간")]
+        [SerializeField, Min(0f)] private float _nameRestSeconds = 0.4f;
+        [Tooltip("이름이 동공 속으로 들어가는 시간")]
+        [SerializeField, Min(0.05f)] private float _sinkSeconds = 0.8f;
         [Tooltip("이름을 들은 듯 동공이 오므라들고 머무는 시간")]
         [SerializeField, Min(0.05f)] private float _hearSeconds = 0.45f;
+        [Tooltip("오므라든 동공이 열리는 시간. 마음의 소리도 이때부터 떠오른다")]
+        [SerializeField, Min(0.05f)] private float _openSeconds = 0.7f;
+        [Tooltip("열린 동공이 감정대로 움직이기까지의 시간")]
+        [SerializeField, Min(0.05f)] private float _calmSeconds = 0.8f;
         [Tooltip("상황 글과 마음의 소리가 나와 있는 시간")]
         [SerializeField, Min(0.1f)] private float _lastSeconds = 4.8f;
-        [Tooltip("상황 글이 나오고 마음의 소리가 나오기까지의 시간")]
-        [SerializeField, Min(0f)] private float _thoughtDelay = 1.5f;
+        [Tooltip("마음의 소리가 나오고 상황 글이 나오기까지의 시간")]
+        [SerializeField, Min(0f)] private float _sceneDelay = 1.5f;
         [Tooltip("상황 글이 나타나는 시간")]
         [SerializeField, Min(0.05f)] private float _textSeconds = 0.5f;
         [Tooltip("동공이 열리며 불빛과 글이 꺼지는 시간")]
         [SerializeField, Min(0.05f)] private float _stillSeconds = 1.3f;
         [Tooltip("초록 불이 들어오고 이름이 맞았다는 글이 나와 있는 시간")]
         [SerializeField, Min(0.05f)] private float _confirmSeconds = 1.1f;
-        [Tooltip("이름이 한 글자 적히는 간격")]
-        [SerializeField, Min(0.01f)] private float _letterSeconds = 0.16f;
-        [Tooltip("이름이 다 적히고 그대로 머무는 시간")]
-        [SerializeField, Min(0f)] private float _restSeconds = 1f;
-        [Tooltip("이름이 사라지며 주변이 밝아지고 눈에서 물러나는 시간")]
+        [Tooltip("글이 사라지며 주변이 밝아지고 눈에서 물러나는 시간")]
         [SerializeField, Min(0.05f)] private float _leaveSeconds = 0.7f;
 
         [Header("마음의 소리")]
@@ -108,6 +114,10 @@ namespace EyeMaze
         [Header("동공")]
         [Tooltip("이름을 들었을 때 오므라든 크기")]
         [SerializeField, Range(0.3f, 1f)] private float _hearSize = 0.45f;
+        [Tooltip("마음의 소리가 나오며 열릴 때의 크기")]
+        [SerializeField, Range(0.5f, 2.2f)] private float _openSize = 1.6f;
+        [Tooltip("다 들어갔을 때 이름의 크기 (처음 크기에 대한 비율)")]
+        [SerializeField, Range(0f, 1f)] private float _sunkScale = 0.2f;
         [Tooltip("멎은 뒤의 크기. 이름을 찾은 눈은 그 뒤로도 이 크기다")]
         [SerializeField, Range(1f, 2.5f)] private float _stillSize = 2.1f;
         [Tooltip("시선이 옮겨 가는 데 걸리는 시간(초)")]
@@ -144,9 +154,12 @@ namespace EyeMaze
         private float _sizeFrom = 1f;
         private float _darkFrom;
         private float _nearFrom;
+        // 이름이 적히는 자리. 눈의 가운데가 원점이다.
+        private Vector2 _nameHome;
 
         void Start()
         {
+            _nameHome = _nameLine.rectTransform.anchoredPosition;
             HideLines();
             // 미로에 다녀온 뒤에도 이름을 찾은 눈은 멎은 모습 그대로 둔다.
             for (int i = 0; i < _reader.SocketCount; i++)
@@ -161,11 +174,12 @@ namespace EyeMaze
             switch (_step)
             {
                 case Step.Hush: TickHush(); break;
+                case Step.Name: TickName(); break;
+                case Step.Sink: TickSink(); break;
                 case Step.Hear: TickHear(); break;
                 case Step.Last: TickLast(); break;
                 case Step.Still: TickStill(); break;
                 case Step.Confirm: TickConfirm(); break;
-                case Step.Name: TickName(); break;
                 case Step.Leave: TickLeave(); break;
             }
             if (_step == Step.None) return;
@@ -213,7 +227,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 주변을 어둡게 하며 눈으로 다가간다.
-        /// _time과 _hushSeconds를 사용하며, 어두운 정도와 다가간 정도를 바꾸고 끝나면 다음 단계로 넘어간다.
+        /// _time과 _hushSeconds를 사용하며, 어두운 정도와 다가간 정도를 바꾸고 끝나면 이름을 적기 시작한다.
         /// </summary>
         private void TickHush()
         {
@@ -221,8 +235,46 @@ namespace EyeMaze
             _dark = _shade * part;
             _near = _zoom * part;
             if (part < 1f) return;
+            _nameLine.text = Strings.Name(_owner);
+            _nameLine.maxVisibleCharacters = 0;
+            _nameLine.alpha = 1f;
+            PlaceName(0f);
+            Enter(Step.Name);
+        }
+
+        /// <summary>
+        /// 눈 아래에 주인의 이름을 한 글자씩 적고, 다 적으면 잠시 머문 뒤 눈으로 들여보낸다.
+        /// _time과 _letterSeconds, _nameRestSeconds를 사용하며, 이름 글에 보이는 글자 수와 장면의 단계를 바꾼다.
+        /// </summary>
+        private void TickName()
+        {
+            int length = Strings.Name(_owner).Length;
+            _nameLine.maxVisibleCharacters = Mathf.Min(length, Mathf.FloorToInt(_time / _letterSeconds));
+            if (_time >= length * _letterSeconds + _nameRestSeconds) Enter(Step.Sink);
+        }
+
+        /// <summary>
+        /// 이름을 동공 속으로 빨려 들게 한다. 갈수록 빨라지고 작아지며, 동공에 닿을 즈음 사라진다.
+        /// _time과 _sinkSeconds를 사용하며, 이름 글의 자리와 크기, 진하기를 바꾸고 끝나면 눈이 이름을 듣는다.
+        /// </summary>
+        private void TickSink()
+        {
+            float part = Mathf.Clamp01(_time / _sinkSeconds);
+            PlaceName(part * part);
+            _nameLine.alpha = 1f - Mathf.InverseLerp(0.75f, 1f, part);
+            if (part < 1f) return;
             GameSound.Play(_hearSound);
             Enter(Step.Hear);
+        }
+
+        /// <summary>
+        /// 이름 글을 적히는 자리와 눈 가운데 사이에 둔다.
+        /// 들어간 정도 sunk(0~1)와 _nameHome, _sunkScale을 사용하며, 이름 글의 자리와 크기를 바꾼다.
+        /// </summary>
+        private void PlaceName(float sunk)
+        {
+            _nameLine.rectTransform.anchoredPosition = Vector2.Lerp(_nameHome, Vector2.zero, sunk);
+            _nameLine.rectTransform.localScale = Vector3.one * Mathf.Lerp(1f, _sunkScale, sunk);
         }
 
         /// <summary>
@@ -238,7 +290,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 홍채에 불빛이 일렁이는 동안 눈 아래에 상황 글을 보인 뒤 눈 안에서 마음의 소리를 띄우고, 동공을 감정대로 움직인다.
+        /// 오므라든 동공을 열며 눈 안에서 마음의 소리를 띄우고, 이어 눈 아래에 상황 글을 보인다. 홍채에는 불빛이 일렁이고, 다 열린 동공은 감정대로 움직인다.
         /// _time과 글이 나오는 시간들, 눈의 감정을 사용하며, 불빛과 글의 진하기, 목소리의 자리, 동공 크기를 바꾸고 끝나면 다음 단계로 넘어간다.
         /// </summary>
         private void TickLast()
@@ -246,13 +298,15 @@ namespace EyeMaze
             Motion motion = MotionOf(_eye.Feeling);
             float part = Mathf.Clamp01(_time / _lastSeconds);
             float flicker = Mathf.Lerp(_fireLow, 1f, Mathf.PerlinNoise(_time * _fireRate, 0.37f));
-            float emerge = Mathf.SmoothStep(0f, 1f, (_time - _thoughtDelay) / _emergeSeconds);
+            float emerge = Mathf.SmoothStep(0f, 1f, _time / _emergeSeconds);
             _fire = flicker * Mathf.Clamp01(_time / _textSeconds) * Mathf.Lerp(1f, _voiceFire, emerge);
-            _sceneLine.alpha = Mathf.Clamp01(_time / _textSeconds);
+            _sceneLine.alpha = Mathf.Clamp01((_time - _sceneDelay) / _textSeconds);
             PlaceVoice(emerge);
             float target = Mathf.Lerp(motion.FromSize, motion.ToSize, Mathf.SmoothStep(0f, 1f, part));
             float tremble = motion.Tremble * _eye.FeelingStrength * (Mathf.PerlinNoise(_time * motion.TrembleRate, 7.1f) * 2f - 1f);
-            _size = Mathf.Lerp(_sizeFrom, target, Mathf.SmoothStep(0f, 1f, _time / _textSeconds)) + tremble;
+            float opened = Mathf.Lerp(_sizeFrom, _openSize, Mathf.SmoothStep(0f, 1f, _time / _openSeconds));
+            float calm = Mathf.SmoothStep(0f, 1f, (_time - _openSeconds) / _calmSeconds);
+            _size = Mathf.Lerp(opened, target + tremble, calm);
             if (part >= 1f) Enter(Step.Still);
         }
 
@@ -293,34 +347,21 @@ namespace EyeMaze
             _nameLine.text = Strings.Scene(_confirmedText);
             _nameLine.maxVisibleCharacters = int.MaxValue;
             _nameLine.alpha = 1f;
+            PlaceName(0f);
             Enter(Step.Confirm);
         }
 
         /// <summary>
-        /// 이름이 맞았다는 글을 보이고, 끝나면 그 자리에 이름을 적기 시작한다.
-        /// _time과 _confirmSeconds, _owner를 사용하며, 이름 글과 장면의 단계를 바꾼다.
+        /// 이름이 맞았다는 글을 보이고, 끝나면 눈에서 물러나기 시작한다.
+        /// _time과 _confirmSeconds를 사용하며, 장면의 단계를 바꾼다.
         /// </summary>
         private void TickConfirm()
         {
-            if (_time < _confirmSeconds) return;
-            _nameLine.text = Strings.Name(_owner);
-            _nameLine.maxVisibleCharacters = 0;
-            Enter(Step.Name);
+            if (_time >= _confirmSeconds) Enter(Step.Leave);
         }
 
         /// <summary>
-        /// 주인의 이름을 한 글자씩 적고, 다 적으면 잠시 머문 뒤 물러나기 시작한다.
-        /// _time과 _letterSeconds, _restSeconds를 사용하며, 이름 글에 보이는 글자 수와 장면의 단계를 바꾼다.
-        /// </summary>
-        private void TickName()
-        {
-            int length = Strings.Name(_owner).Length;
-            _nameLine.maxVisibleCharacters = Mathf.Min(length, Mathf.FloorToInt(_time / _letterSeconds));
-            if (_time >= length * _letterSeconds + _restSeconds) Enter(Step.Leave);
-        }
-
-        /// <summary>
-        /// 이름을 지우고 주변을 밝히며 눈에서 물러난다.
+        /// 글을 지우고 주변을 밝히며 눈에서 물러난다.
         /// _time과 _leaveSeconds를 사용하며, 어두운 정도와 다가간 정도, 이름 글의 진하기를 바꾸고 끝나면 판독기를 다시 쓸 수 있게 한다.
         /// </summary>
         private void TickLeave()
@@ -355,12 +396,12 @@ namespace EyeMaze
         private void Settle(EyeSocket eye) => eye.ShowPupil(_pupilMaterial, _stillSize, Vector2.zero, Color.clear);
 
         /// <summary>
-        /// 지금 시선이 향할 자리를 구한다. 마지막 순간이 아니면 가운데다.
+        /// 지금 시선이 향할 자리를 구한다. 마지막 순간이 아니거나 동공이 열리는 중이면 가운데다.
         /// _time과 눈의 감정을 사용하며, 홍채 반지름이 1인 자리를 반환한다.
         /// </summary>
         private Vector2 LookTarget()
         {
-            if (_step != Step.Last) return Vector2.zero;
+            if (_step != Step.Last || _time < _openSeconds) return Vector2.zero;
             Motion motion = MotionOf(_eye.Feeling);
             float distance = motion.Look * _eye.FeelingStrength;
             if (motion.LookRate <= 0f) return _waitDirection.normalized * distance;
