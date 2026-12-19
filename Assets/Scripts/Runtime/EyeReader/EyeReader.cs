@@ -227,6 +227,10 @@ namespace EyeMaze
         public int FirstEye => _first;
         /// <summary>이번 프레임의 물러나기 입력을 다른 곳에서 이미 썼는지</summary>
         public bool IsBackUsed => _skipBackFrame == Time.frameCount;
+        /// <summary>처음 온 눈들 다음에 받는 새 눈의 수</summary>
+        public int LaterEyeCount => _laterEyes;
+        /// <summary>면담 기록과 함께 받는 눈의 수</summary>
+        public int RecordEyeCount => _recordEyes;
         /// <summary>판독기의 눈 자리 수</summary>
         public int SocketCount => _sockets.Length;
         /// <summary>지금 보이는 눈에서 차례로 푸는 미로들</summary>
@@ -489,6 +493,18 @@ namespace EyeMaze
             if (!_atSample) EyeReaderProgress.Enter(System.Array.IndexOf(_sockets, socket));
             _flow.PrepareCutScene(_mazeScene);
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// 개발용. 지금 받은 눈들이 이미 다 들어와 있는 책상 화면으로 시작한다. 씬이 열린 뒤 Start가 돌기 전에 부른다.
+        /// _first와 _batch를 사용하며, _loaded와 _phase를 바꾼다.
+        /// </summary>
+        public void StartLoaded()
+        {
+            _loaded = _first + _batch;
+            _phase = Phase.Idle;
+        }
+#endif
 
         /// <summary>
         /// 교보재로 연습할 수 있게 내준다. 그 뒤로 책상에서 판독기를 고르고, 다가가 창의 교보재를 들여다볼 수 있다.

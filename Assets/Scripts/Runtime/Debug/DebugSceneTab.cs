@@ -120,7 +120,7 @@ namespace EyeMaze
         /// 시간 배속을 1로 복원하고 게임 모달을 정리한 뒤 지정 씬을 로드한다.
         /// sceneName과 buildIndex를 사용하며, Time.timeScale, ModalInput, 활성 씬을 바꾼다.
         /// </summary>
-        private static void LoadSceneClean(string sceneName, int buildIndex)
+        public static void LoadSceneClean(string sceneName, int buildIndex)
         {
             Time.timeScale = 1f;
             bool debugOpen = ModalInput.IsOpen(Modal.Debug);

@@ -20,7 +20,7 @@ namespace EyeMaze
         private const float DEFAULT_HEIGHT = 680f;
         private const float MARGIN = 20f;
 
-        private static readonly string[] TAB_NAMES = { "씬 & 흐름", "플래그 & 단서", "미로 & 눈", "대화 & 엔딩" };
+        private static readonly string[] TAB_NAMES = { "씬 & 흐름", "플래그 & 단서", "미로 & 눈", "대화 & 엔딩", "기계눈" };
 
         private static DebugWindow _instance;
 
@@ -28,6 +28,7 @@ namespace EyeMaze
         private readonly DebugFlagsTab _flagsTab = new DebugFlagsTab();
         private readonly DebugMazeTab _mazeTab = new DebugMazeTab();
         private readonly DebugDialogueTab _dialogueTab = new DebugDialogueTab();
+        private readonly DebugEyeTab _eyeTab = new DebugEyeTab();
 
         private bool _visible;
         private bool _blockInput = true;
@@ -133,6 +134,7 @@ namespace EyeMaze
         {
             RefreshSceneRefs();
             _flagsTab.ResetCache();
+            _eyeTab.FinishStart(scene.name);
         }
 
         /// <summary>
@@ -199,6 +201,10 @@ namespace EyeMaze
                     break;
                 case 3:
                     _dialogueTab.Draw(_director, _sectionStyle);
+                    break;
+                case 4:
+                    // 시작 지점으로 옮기거나 연출을 시작하면 창을 닫아 바로 보고 조작하게 한다.
+                    if (_eyeTab.Draw(_sectionStyle)) SetVisible(false);
                     break;
             }
             GUILayout.EndScrollView();

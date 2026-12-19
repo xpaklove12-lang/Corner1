@@ -452,6 +452,28 @@ namespace EyeMaze
             GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>
+        /// 개발용. 그 눈의 주인 이름을 맞게 적어 둔다.
+        /// eye(음성을 추출하는 눈들 가운데의 순서)를 사용하며, 적은 이름을 바꾸고 주인 이름을 반환한다.
+        /// </summary>
+        public string PickOwner(int eye)
+        {
+            VoiceRecordProgress.Prepare(_voices.Length);
+            VoiceRecordProgress.Picks[eye] = Array.IndexOf(_names, _voices[eye].Owner);
+            return _voices[eye].Owner;
+        }
+
+        /// <summary>
+        /// 개발용. 그 눈의 말을 모두 추출한 것으로 기억한다. 씬이 열린 뒤 Start가 돌기 전에 부른다.
+        /// eye(음성을 추출하는 눈들 가운데의 순서)를 사용하며, 추출한 말의 기억을 바꾼다.
+        /// </summary>
+        public void RememberLines(int eye)
+        {
+            for (int i = 0; i < _voices[eye].Lines.Length; i++) VoiceRecordProgress.Lines.Add(new Vector2Int(eye, i));
+        }
+#endif
+
         /// <summary>
         /// 이름 줄에 쓸 글을 정한다. 판정을 알리는 동안에는 판정 글이고, 보이는 눈의 주인을 맞힌 뒤에는 이름이 승인 색이다.
         /// 보이는 눈과 적은 이름, 판정 상태를 사용하며, 이름 줄의 글을 반환한다.
