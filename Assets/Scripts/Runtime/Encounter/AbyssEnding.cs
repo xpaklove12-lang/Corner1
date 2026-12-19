@@ -5,7 +5,7 @@ using Mode = EyeMaze.EyeMazeDirector.Mode;
 namespace EyeMaze
 {
     /// <summary>
-    /// 만남의 끝을 맡는다. 미로를 지나 심연에 들어서기, 가장 반짝이는 파편에 닿기, 엔딩 대사 줄 만들기와 넘기기다.
+    /// 만남의 끝을 맡는다. 엔딩 대사 줄 만들기와 넘기기다.
     /// </summary>
     public class AbyssEnding
     {
@@ -41,39 +41,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로의 가장 안쪽을 지나 동공(심연)으로 들어선다. 여기서부턴 벽이 없다.
-        /// 입력값은 없으며, 심연 여부와 문구를 바꾼다.
-        /// </summary>
-        public void EnterAbyss()
-        {
-            S.InAbyss = true;
-            S.Message = _ctx.Client.AbyssText;
-        }
-
-        /// <summary>
-        /// 가장 반짝이는 파편에 닿아 마음이 들린다. 열쇠 파편을 주웠는지에 따라 truth / half 엔딩이 된다.
-        /// 열쇠 파편을 사용하며, 엔딩을 시작한다.
-        /// </summary>
-        public void TouchCore()
-        {
-            CoreFragment core = _ctx.Setup.Core;
-            if (core != null) core.Touch();
-            StartEnding(_ctx.Client.KeyFragmentCollected() ? "truth" : "half", null);
-        }
-
-        /// <summary>
-        /// 엔딩을 시작한다. 이동, 계기, 남은 글, 결과 넘기기를 멈추고 시선을 감춘다.
+        /// 엔딩을 시작한다. 결과 넘기기를 멈춘다.
         /// id와 prefix(엔딩 대사 앞에 먼저 보여줄 한 줄)를 사용하며, 모드를 Ending으로 바꾸고 첫 줄을 띄운다.
         /// </summary>
         public void StartEnding(string id, string prefix)
         {
             S.Mode = Mode.Ending;
-            S.InAbyss = false;
-            _ctx.Halt();
-            _ctx.Triggers.ClearPending();
-            _ctx.Messages.ClearLines();
-            _ctx.StopBump();
-            if (_ctx.Cursor != null) _ctx.Cursor.Visible = false;
             _ctx.Setup.CurrentEnding = id;
             _ctx.Dialogue.StopResponse();
             _ending.Begin(BuildEndingLines(_ctx.Client.FindEnding(id), prefix));

@@ -17,8 +17,6 @@ namespace EyeMaze
         private const string CLIENT_PRONOUN_VAR = "client_pron";
 
         private readonly EncounterContext _ctx;
-        // 케이스의 회차 CSV에서 읽은 열쇠 파편 Flag ID (비면 파편 조건 없음)
-        private string _keyFlag = "";
         // 손님이 자기 이름을 말하기 전이라 이름을 ???로 보이는 중인지
         private bool _nameHidden;
 
@@ -30,7 +28,7 @@ namespace EyeMaze
 
         private IEncounterSetup Setup => _ctx.Setup;
 
-        /// <summary>지금 눈 속에 불러온 손님</summary>
+        /// <summary>지금 불러온 손님</summary>
         public ClientCase ActiveCase => Setup.ActiveCase;
 
         /// <summary>지금 손님의 대화 (CSV를 읽은 것)</summary>
@@ -39,12 +37,8 @@ namespace EyeMaze
         /// <summary>지금 손님의 결말 목록 (엔딩 CSV가 바뀌면 바로 반영된다)</summary>
         public List<EndingDef> Endings => ActiveCase != null ? ActiveCase.Endings : Setup.Endings;
 
-        /// <summary>손님의 의심이 풀려 숨은 벽을 보여 줄 때인지. 의심 플래그가 없는 손님은 처음부터 풀린 것으로 본다.</summary>
-        public bool DoubtCleared => ActiveCase == null || string.IsNullOrEmpty(ActiveCase.DoubtFlag) || Flags.IsOn(ActiveCase.DoubtFlag);
-
         public string IdleSituation => ActiveCase != null && !string.IsNullOrEmpty(ActiveCase.IdleSituation) ? ActiveCase.IdleSituation : Setup.IdleSituation;
         public string IntroText => ActiveCase != null && !string.IsNullOrEmpty(ActiveCase.IntroMessage) ? ActiveCase.IntroMessage : Setup.IntroMessage;
-        public string AbyssText => ActiveCase != null && !string.IsNullOrEmpty(ActiveCase.AbyssMessage) ? ActiveCase.AbyssMessage : Setup.AbyssMessage;
 
         /// <summary>문구에 쓰는 손님 이름</summary>
         public string Name => _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "그 사람";
@@ -62,8 +56,8 @@ namespace EyeMaze
         public void ResetNameHidden() => _nameHidden = ActiveCase != null && ActiveCase.HideNameUntilIntro;
 
         /// <summary>
-        /// 손님 한 명의 데이터(이름, 결말, 열쇠 파편, 손님별 문구)를 읽고 그 손님의 파편 묶음만 켠다. 미로와 만남 되돌리기는 디렉터가 한다.
-        /// c를 사용하며, 지금 손님, 이름 표시, 결말과 열쇠 파편, 손님별 문구, 파편 묶음의 활성 상태를 바꾼다.
+        /// 손님 한 명의 데이터(이름, 결말, 손님별 문구)를 읽는다. 만남 되돌리기는 디렉터가 한다.
+        /// c를 사용하며, 지금 손님, 이름 표시, 결말, 손님별 문구를 바꾼다.
         /// </summary>
         public void Load(ClientCase c)
         {
@@ -71,28 +65,8 @@ namespace EyeMaze
             if (_ctx.Person != null) _ctx.Person.DisplayName = c.PersonName;
             _nameHidden = c.HideNameUntilIntro;
             Setup.Endings = c.Endings;
-            // 엔딩 판정 기준은 열쇠 파편만 읽는다. 열쇠 파편을 못 찾으면 알리고, 파편 조건은 충족되지 않은 것으로 본다.
-            _keyFlag = c.KeyFlag;
-            Setup.KeyFragment = c.FindKeyFragment(out string keyError);
-            if (keyError.Length > 0) Debug.LogError($"[엔딩 판정] {keyError} truth 엔딩은 나오지 않는다.", c);
             if (!string.IsNullOrEmpty(c.IntroMessage)) Setup.IntroMessage = c.IntroMessage;
             if (!string.IsNullOrEmpty(c.IdleSituation)) Setup.IdleSituation = c.IdleSituation;
-            if (!string.IsNullOrEmpty(c.AbyssMessage)) Setup.AbyssMessage = c.AbyssMessage;
-
-            ClientCase[] all = UnityEngine.Object.FindObjectsByType<ClientCase>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            foreach (ClientCase other in all)
-                foreach (GameObject g in other.FragmentGroups)
-                    if (g != null && g.activeSelf != (other == c)) g.SetActive(other == c);
-        }
-
-        /// <summary>
-        /// 진짜 결말에 필요한 열쇠 파편을 주웠는지 판단한다. key_flag가 정해져 있으면 그 파편을 주웠을 때만 충족되고, 파편을 못 찾았으면 충족되지 않는다.
-        /// _keyFlag와 열쇠 파편을 사용하며, 충족되면 true를 반환한다.
-        /// </summary>
-        public bool KeyFragmentCollected()
-        {
-            MemoryFragment key = Setup.KeyFragment;
-            return string.IsNullOrEmpty(_keyFlag) ? key == null || key.Collected : key != null && key.Collected;
         }
 
         /// <summary>

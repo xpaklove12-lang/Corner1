@@ -195,7 +195,7 @@ namespace EyeMaze
                     _flagsTab.Draw(_director, _sectionStyle, _badgeOnStyle, _badgeOffStyle);
                     break;
                 case 2:
-                    _mazeTab.Draw(_director, _ringMaze, _ringPlayer, _sectionStyle);
+                    _mazeTab.Draw(_ringMaze, _ringPlayer, _sectionStyle);
                     break;
                 case 3:
                     _dialogueTab.Draw(_director, _sectionStyle);

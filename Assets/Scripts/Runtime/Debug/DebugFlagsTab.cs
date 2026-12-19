@@ -27,13 +27,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 플래그 제어와 기억 파편 제어 UI를 그린다.
+        /// 플래그 제어 UI를 그린다.
         /// director(현재 씬의 EyeMazeDirector, 없으면 null), sectionStyle, badgeOnStyle, badgeOffStyle을 사용한다.
         /// </summary>
         public void Draw(EyeMazeDirector director, GUIStyle sectionStyle, GUIStyle badgeOnStyle, GUIStyle badgeOffStyle)
         {
             DrawCustomAndBulk(sectionStyle);
-            DrawFragments(director, sectionStyle);
             DrawFlagList(director, sectionStyle, badgeOnStyle, badgeOffStyle);
         }
 
@@ -62,46 +61,6 @@ namespace EyeMaze
             if (GUILayout.Button("Flags.csv 다시 읽기")) Flags.ReloadDefinitions();
             if (GUILayout.Button("전체 플래그 초기화")) Flags.ResetAll();
             GUILayout.EndHorizontal();
-            GUILayout.EndVertical();
-        }
-
-        /// <summary>
-        /// 만남 씬에 있는 기억 파편 목록과 개별/일괄 획득·해제 버튼을 그린다.
-        /// director와 sectionStyle을 사용하며, 버튼 클릭 시 파편의 Collected 상태와 해당 플래그를 바꾼다.
-        /// </summary>
-        private void DrawFragments(EyeMazeDirector director, GUIStyle sectionStyle)
-        {
-            if (director == null) return;
-            MemoryFragment[] fragments = director.Fragments.All;
-            if (fragments == null || fragments.Length == 0) return;
-
-            GUILayout.BeginVertical(sectionStyle);
-            GUILayout.Label($"<b>기억 파편</b> ({fragments.Length}개)");
-
-            GUILayout.BeginHorizontal();
-            if (GUILayout.Button("모든 파편 획득"))
-            {
-                foreach (MemoryFragment f in fragments) SetFragmentCollected(director, f, true);
-            }
-            if (GUILayout.Button("모든 파편 해제"))
-            {
-                foreach (MemoryFragment f in fragments) SetFragmentCollected(director, f, false);
-            }
-            GUILayout.EndHorizontal();
-
-            foreach (MemoryFragment f in fragments)
-            {
-                if (f == null) continue;
-                GUILayout.BeginHorizontal();
-                string flagText = string.IsNullOrEmpty(f.Flag) ? "(플래그 없음)" : f.Flag;
-                GUILayout.Label($"{f.Title} [{flagText}]");
-                string btnLabel = f.Collected ? "획득됨" : "미획득";
-                if (GUILayout.Button(btnLabel, GUILayout.Width(64f)))
-                {
-                    SetFragmentCollected(director, f, !f.Collected);
-                }
-                GUILayout.EndHorizontal();
-            }
             GUILayout.EndVertical();
         }
 
@@ -154,7 +113,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Flags, 현재 대화 스크립트, 현재 미로 파편에서 알고 있는 플래그 id를 모두 모아 정렬한다.
+        /// Flags와 현재 대화 스크립트에서 알고 있는 플래그 id를 모두 모아 정렬한다.
         /// director를 사용하며, _mergedIds를 다시 채운다.
         /// </summary>
         private void CollectFlagIds(EyeMazeDirector director)
@@ -170,29 +129,10 @@ namespace EyeMaze
                         if (!string.IsNullOrEmpty(id)) set.Add(id);
                     }
                 }
-                foreach (MemoryFragment f in director.Fragments.All)
-                {
-                    if (f != null && !string.IsNullOrEmpty(f.Flag)) set.Add(f.Flag);
-                }
             }
             _mergedIds.Clear();
             _mergedIds.AddRange(set);
             _mergedIds.Sort(StringComparer.OrdinalIgnoreCase);
-        }
-
-        /// <summary>
-        /// 기억 파편 하나의 수집 상태와 연결된 플래그, 단서 칸 알림을 함께 맞춘다.
-        /// director, fragment, collected를 사용하며, 파편 상태와 Flags, Inventory를 바꾼다.
-        /// </summary>
-        private static void SetFragmentCollected(EyeMazeDirector director, MemoryFragment fragment, bool collected)
-        {
-            if (fragment == null) return;
-            fragment.Collected = collected;
-            if (!string.IsNullOrEmpty(fragment.Flag))
-            {
-                Flags.Set(fragment.Flag, collected);
-                if (collected) director.Inventory.NotifyAdded(fragment.Flag);
-            }
         }
     }
 }

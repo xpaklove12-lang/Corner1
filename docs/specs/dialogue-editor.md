@@ -30,7 +30,7 @@ flowchart TD
 
 게임은 대사 파일에 적힌 조건으로 결말을 정한다.
 
-- truth: 심연 핵심에 닿으면 언제나 이 결말이다.
+- 심연 핵심에 닿아 truth 결말로 가던 길은 깊이 미로와 함께 없앴다. 결말은 선택지나 판독기 같은 장면이 id로 부른다.
 - 선택지로 바로 가는 결말은 그 선택지를 고를 수 있는 조건과, 고른 뒤 결말로 갈 조건을 따로 둔다.
 
 ### 여러 줄 결과 (EDITOR-11)
@@ -149,7 +149,6 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 
 ### 주의
 
-- `EDITOR-10` `truth`는 게임이 직접 부르는 결말이라 회차 파일에 꼭 둔다.
 - `EDITOR-10` 조건 수치에 쓰는 계산 플래그는 `dilation_0_5`, `dilation_le_0_2` 같은 ID로 `Flags.csv`에 둔다.
 - `EDITOR-10` `ending`이 없는 선택지에 `ending_need`를 쓰지 않는다. 판정은 그 선택지의 수치와 `set`을 반영한 뒤 한다.
 - `EDITOR-11` 빈 `reply` 줄을 두지 않는다.
@@ -190,7 +189,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | 기능 | 찾을 곳 |
 |---|---|
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
-| EDITOR-10 | `AbyssEnding.TouchCore`, `EndingScript` |
+| EDITOR-10 | `AbyssEnding.StartEnding`, `EndingScript` |
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |
 | EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
 | EDITOR-17 | `OpeningMonologue.UseDialogueLines` |

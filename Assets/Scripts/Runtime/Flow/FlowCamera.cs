@@ -14,8 +14,6 @@ namespace EyeMaze
         // 다가가기를 시작한 자리와 크기
         private Vector3 _zoomFrom;
         private float _zoomFromSize;
-        // 문이 열리는 연출로 카메라를 눈 화면 자리에서 옮겼는지
-        private bool _gateCamMoved;
         // 책상 화면 원근 카메라를 쓰는 중인지와, 쓰기 전 원래 카메라 설정
         private bool _deskView;
         private bool _savedOrthographic;
@@ -52,20 +50,6 @@ namespace EyeMaze
         public void SetBackground(Color color)
         {
             if (_cam != null) _cam.backgroundColor = color;
-        }
-
-        /// <summary>
-        /// 책상 화면 원근 카메라로 손님 눈 속에 빨려 들어가는 연출을 한다. SetDeskView 뒤에 부른다.
-        /// target(눈 위치), sizeRatio(원래 카메라 기준 끝 크기 ÷ 처음 크기), e(0~1 진행도)를 사용하며, 카메라 회전과 시야각을 바꾼다.
-        /// </summary>
-        public void DiveDeskView(Vector3 target, float sizeRatio, float e)
-        {
-            if (_cam == null || !_deskView) return;
-            // 눈 쪽으로 고개를 돌리며, 원래 카메라가 크기를 줄이던 비율만큼 시야를 좁힌다.
-            Quaternion look = Quaternion.LookRotation(target - _cam.transform.position, Vector3.up);
-            _cam.transform.rotation = Quaternion.Slerp(_cam.transform.rotation, look, e);
-            float tanHalf = Mathf.Tan(_cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * Mathf.Lerp(1f, sizeRatio, e);
-            _cam.fieldOfView = 2f * Mathf.Atan(tanHalf) * Mathf.Rad2Deg;
         }
 
         /// <summary>
@@ -181,18 +165,6 @@ namespace EyeMaze
             Vector3 p = _cam.transform.position;
             _cam.transform.position = Vector3.Lerp(p, new Vector3(target.x, target.y, p.z), k);
             _cam.orthographicSize = Mathf.Lerp(_cam.orthographicSize, size, k);
-        }
-
-        /// <summary>
-        /// 문이 열리는 연출 동안 카메라를 눈 화면 자리에서 열릴 문 쪽으로 옮기고 확대한다. 연출이 끝나면 눈 화면 자리로 돌려놓는다.
-        /// eyePos, eyeSize(눈 화면 자리와 크기), closeUpSize, zoom(다가간 정도), target(문 자리)을 사용하며, 카메라 위치와 크기, 옮겼는지를 바꾼다.
-        /// </summary>
-        public void FollowGateReveal(Vector3 eyePos, float eyeSize, float closeUpSize, float zoom, Vector3 target)
-        {
-            if (_cam == null) return;
-            if (zoom <= 0f && !_gateCamMoved) return;
-            Place(Vector3.Lerp(eyePos, new Vector3(target.x, target.y, 0f), zoom), Mathf.Lerp(eyeSize, closeUpSize, zoom));
-            _gateCamMoved = zoom > 0f;
         }
     }
 }

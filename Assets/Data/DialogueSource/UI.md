@@ -28,46 +28,6 @@ note: 미로 층 이름 (바깥부터 0)
 
 층 3 · 아무도 모르는 곳
 
-## ui gate.first
-
-```dialogue
-note: 첫 층 문에 막혔을 때. {client}=지금 손님 이름, {client|이/가}=이름 뒤 조사
-```
-
-단단히 닫힌 문이다. {client|이/가} 조금 더 마음을 열어야 한다.
-
-## ui gate.deep
-
-```dialogue
-note: 그 안쪽 문에 막혔을 때
-```
-
-더 깊은 곳은 아직 잠겨 있다.
-
-## ui gate.pupil
-
-```dialogue
-note: 빨간 문(동공 입구)에 막혔을 때. {client}=지금 상대 이름
-```
-
-{client}의 마음 깊은 곳에 닿았다. 이 문 너머는 심연이다.
-
-## ui msg.gaze_on
-
-```dialogue
-note: {name} = 손님 이름
-```
-
-{name}의 눈을 들여다본다.
-
-## ui msg.gaze_off
-
-관찰을 잠시 멈추고 생각에 잠긴다.
-
-## ui msg.no_talk_in_gaze
-
-미로를 걷는 중에는 말할 수 없다.
-
 ## ui msg.locked_choice
 
 ```dialogue
@@ -79,14 +39,6 @@ note: ??? 선택지를 골랐을 때
 ## ui msg.already
 
 이미 한 이야기다. {name|은/는} 다음 말을 기다리고 있다.
-
-## ui msg.gate_open
-
-```dialogue
-note: 선택지로 문이 실제로 열렸을 때 선택지 반응 뒤에 붙는 안내
-```
-
-(눈 속 어딘가의 문이 열렸다.)
 
 ## ui msg.dilation_up
 
@@ -112,18 +64,6 @@ note: 엔딩 situation이 비었을 때
 
 {name}의 마음이 들린다.
 
-## ui ui.abyss
-
-{client_pron}의 마음 속 심연
-
-## ui ui.reading
-
-시선이 파편에 머문다.
-
-## ui ui.gaze_situation
-
-{name}의 눈 속 — {layer}
-
 ## ui ui.locked_choice
 
 ```dialogue
@@ -132,10 +72,6 @@ note: 조건이 안 맞는 선택지
 
 ???
 
-## ui ui.fragments_none
-
-· 비어 있음
-
 ## ui ui.door_keys
 
 ```dialogue
@@ -143,62 +79,6 @@ note: 문 화면 조작 안내
 ```
 
 A D  고르기   ·   Space  끼우기   ·   E  합치기   ·   Esc  물러나기
-
-## ui ui.door_keys_browse
-
-```dialogue
-note: 문 화면 조작 안내
-```
-
-A D  고르기   ·   E  합치기   ·   Tab  닫기
-
-## ui ui.door_keys_pick
-
-```dialogue
-note: 문 화면 조작 안내
-```
-
-A D  고르기   ·   Space  이것과 합치기   ·   Esc  취소
-
-## ui ui.door_keys_empty
-
-```dialogue
-note: 문 화면 조작 안내
-```
-
-Esc  물러나기
-
-## ui ui.door_inspect
-
-```dialogue
-note: 잠긴 문 옆 안내
-```
-
-Space  살펴보기
-
-## ui dialogue.resume_maze
-
-```dialogue
-note: 미로 스테이지의 대화를 끝내고 미로로 돌아가는 공통 선택지
-```
-
-(말없이 다시 눈을 들여다본다.)
-
-## ui msg.gate_talk_ready
-
-```dialogue
-note: 파편을 읽고 문 앞 대화의 선택지를 고를 수 있게 됐을 때 한마디 아래 안내
-```
-
-(이 구슬들이면 닫혀 있던 문을 열 수 있을 것 같다.)
-
-## ui msg.combine_hint
-
-```dialogue
-note: 조합할 수 있는 두 단서를 처음 모았을 때 파편 글 뒤에 한 번 붙는 안내
-```
-
-(Tab으로 단서 칸을 열면 지금 모은 두 단서를 조합할 수 있을 것 같다.)
 
 ## ui hint.field
 
@@ -264,22 +144,6 @@ note: 처음 이야기로 돌아갔을 때
 
 화제를 돌렸다.
 
-## ui msg.first_guide
-
-```dialogue
-note: 처음 마주 앉았을 때
-```
-
-당신은 {client}의 눈을 들여다본다.
-
-## ui msg.again_guide
-
-```dialogue
-note: 다시 마주 앉았을 때
-```
-
-당신은 다시 {client}의 눈을 들여다본다.
-
 ## ui label.log_title
 
 ```dialogue
@@ -320,14 +184,6 @@ note: 게임오버 창 버튼. 이 상담을 처음부터 다시 한다 (임시 
 
 다시 하기
 
-## ui msg.key_no_lock
-
-```dialogue
-note: 잠긴 문 옆이 아닌 곳에서 구슬을 사용했을 때
-```
-
-여기서는 쓸 곳이 없다.
-
 ## ui label.combine_pick
 
 ```dialogue
@@ -335,102 +191,6 @@ note: 조합 화면에서 두 번째 단서를 고르라는 안내
 ```
 
 조합할 단서를 고르세요   (Esc 취소)
-
-## ui msg.combine_no_match
-
-```dialogue
-note: 조합 장면이 없는 두 단서를 골랐을 때
-```
-
-이 두 단서는 이어지지 않는 것 같다.
-
-## ui msg.combine_not_now
-
-```dialogue
-note: 미로를 움직이는 중이 아닐 때 조합하기를 눌렀을 때
-```
-
-지금은 조합할 수 없다.
-
-## ui msg.key_not_now
-
-```dialogue
-note: 눈을 깜빡이거나 미로가 바뀌는 중에 사용하기를 눌렀을 때
-```
-
-지금은 쓸 수 없다.
-
-## ui dialogue.cancel_combine
-
-```dialogue
-note: 조합 대화의 마지막 공통 선택지
-```
-
-(조합을 그만둔다.)
-
-## ui holo.name.facility
-
-```dialogue
-note: 상담 기록 모니터 화면의 큰 이름과 사람 고르는 칸의 이름
-```
-
-나디아
-
-## ui holo.info.facility
-
-```dialogue
-note: 모니터 화면 이름 아래 기본 정보. 한 줄에 하나, 화면에서는 가운데점으로 한 줄에 잇는다. 정해진 사실만 넣는다
-```
-
-직책 설비관리자
-
-여
-
-158cm
-
-## ui holo.info.navigator
-
-```dialogue
-note: 모니터에서 넘겨 보는 항로관리자의 기본 정보. 만나기 전에는 이름과 사진 없이 이것만 보인다
-```
-
-직책 항로관리자
-
-## ui holo.info.sleep
-
-```dialogue
-note: 모니터에서 넘겨 보는 수면장치관리자의 기본 정보
-```
-
-직책 수면장치관리자
-
-## ui holo.info.resource
-
-```dialogue
-note: 모니터에서 넘겨 보는 자원관리자의 기본 정보
-```
-
-직책 자원관리자
-
-## ui holo.record.facility
-
-```dialogue
-note: 설비관리자 첫 상담 요약. 혼자 남은 시간에 모니터에 써 넣는 글. 한 줄에 하나
-```
-
-배전실 폭발 현장에 없었던 그녀는, 상황을 막지 못한 자신을 자책하고 있다.
-
-그녀는 죄책감을 이기지 못하고 자신의 팔에 상처를 만들었다.
-
-## ui holo.record_fail.facility
-
-```dialogue
-note: 설비관리자 첫 상담이 실패로 끝났을 때 모니터에 써 넣는 글. 한 줄에 하나
-```
-
-그녀는 사고 당일날 있었던 일을 숨긴 채로 마음의 문을 닫아 버렸다.
-
-이야기를 더는 들을 수 없을 것 같다.
 
 ## ui holo.record_title
 
@@ -652,66 +412,3 @@ note: 상담 호출 버튼을 누르고 호출 중이 지난 뒤. 곧 그 관리
 
 호출함
 
-## ui ui.hud_goal
-
-```dialogue
-note: 걷기 화면 목표 제목
-```
-
-지금 알아낼 것
-
-## ui ui.hud_bag
-
-```dialogue
-note: 걷기 화면 구슬 줄 제목
-```
-
-모은 기억 {count}
-
-## ui ui.hud_bag_key
-
-```dialogue
-note: 걷기 화면 조작 안내
-```
-
-Tab  펼치기
-
-## ui ui.door_broken
-
-```dialogue
-note: 문 화면 안내
-```
-
-조각이 모자라다. 다른 조각과 합쳐야 한다.
-
-## ui ui.door_wrong
-
-```dialogue
-note: 문 화면 안내
-```
-
-이 기억은 질문과 이어지지 않는다.
-
-## ui ui.door_keys_whole
-
-```dialogue
-note: 온전한 구슬을 고른 문 화면 조작 안내
-```
-
-A D  고르기   ·   Space  끼우기   ·   Esc  물러나기
-
-## ui ui.door_keys_broken
-
-```dialogue
-note: 반쪽 구슬을 고른 문 화면 조작 안내
-```
-
-A D  고르기   ·   E  합치기   ·   Esc  물러나기
-
-## ui ui.door_keys_browse_whole
-
-```dialogue
-note: 온전한 구슬을 고른 파편 보기 조작 안내
-```
-
-A D  고르기   ·   Tab  닫기

@@ -22,16 +22,8 @@ namespace EyeMaze
             Messages = new EncounterMessages(this);
             Dialogue = new DialogueRunner(this);
             Guide = new EncounterGuide(this);
-            Explorer = new MazeExplorer(this);
-            Fragments = new FragmentPickup(this);
-            Triggers = new MazeTriggers(this);
-            Inquiry = new GateInquiry(this);
-            Gates = new GateOpening(this);
-            Combine = new CombineTalk(this);
-            Keys = new KeyGate(this);
             Ending = new AbyssEnding(this);
             Input = new EncounterInput(this);
-            Inventory = new ClueInventory(() => Fragments.All, () => Client.Script);
         }
 
         public IEncounterSetup Setup { get; }
@@ -45,41 +37,9 @@ namespace EyeMaze
         public EncounterMessages Messages { get; }
         public DialogueRunner Dialogue { get; }
         public EncounterGuide Guide { get; }
-        public MazeExplorer Explorer { get; }
-        public FragmentPickup Fragments { get; }
-        public MazeTriggers Triggers { get; }
-        public GateInquiry Inquiry { get; }
-        public GateOpening Gates { get; }
-        public CombineTalk Combine { get; }
-        public KeyGate Keys { get; }
         public AbyssEnding Ending { get; }
         public EncounterInput Input { get; }
-        public ClueInventory Inventory { get; }
 
-        public IrisMaze Maze => Setup.Maze;
-        public GazeCursor Cursor => Setup.Cursor;
         public Person Person => Setup.Person;
-        public EyeMazeMovement Movement => Setup.Movement;
-        public EyeMazeBlink Blink => Setup.Blink;
-        public EyeMazeDoorFx DoorFx => Setup.DoorFx;
-        public EyeMazeDive Dive => Setup.Dive;
-
-        /// <summary>
-        /// 시선의 이동을 멈춘다. 이동 컴포넌트가 없는 씬에서는 아무것도 하지 않는다.
-        /// 입력값은 없으며, 이동 컴포넌트의 속도를 바꾼다.
-        /// </summary>
-        public void Halt()
-        {
-            if (Movement != null) Movement.Halt();
-        }
-
-        /// <summary>
-        /// 벽에 부딪힌 뒤의 밀려남과 초점 요동을 멈춘다. 이동 컴포넌트가 없는 씬에서는 아무것도 하지 않는다.
-        /// 입력값은 없으며, 이동 컴포넌트의 밀려남 상태를 바꾼다.
-        /// </summary>
-        public void StopBump()
-        {
-            if (Movement != null) Movement.StopBump();
-        }
     }
 }

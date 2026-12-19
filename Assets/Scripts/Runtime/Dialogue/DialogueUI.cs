@@ -11,7 +11,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>대화 칸, 이름 칸, 선택지와 상황 창을 IDialogueHost(상담은 디렉터)가 주는 내용에 맞춘다. 미로 화면 UI는 MazeUI가 맡는다. 에디트 모드에서는 미리보기를 켰을 때만 갱신된다.</summary>
+    /// <summary>대화 칸, 이름 칸, 선택지와 상황 창을 IDialogueHost(상담은 디렉터)가 주는 내용에 맞춘다. 에디트 모드에서는 미리보기를 켰을 때만 갱신된다.</summary>
     [ExecuteAlways]
     public class DialogueUI : MonoBehaviour
     {

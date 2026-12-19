@@ -24,6 +24,12 @@ flowchart TD
 - 오래 들여다봐도, 잠긴 문에 여러 번 막혀도 상담이 끝나지 않는다.
 - 휴식 신호와 쉬어 주기가 없다. Q는 리액션 없이 자리를 뜬다.
 
+## 레거시
+
+없앤 기능이다. 이 ID는 다시 쓰지 않는다. 지금 게임에는 없고, 다시 만들 때 참고하도록 남긴다.
+
+깊이 미로의 이동 코드는 OPEN-16에서 지웠다.
+
 ### 벽에 부딪혀 밀려남 (BURDEN-06)
 
 벽이나 잠긴 문에 세게 부딪히면 반대쪽으로 튕겨 나가고 화면이 지지직 흔들린다. 지금은 꺼 두었다.
@@ -60,7 +66,6 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| BURDEN-06 | `EyeMazeMovement.TryStartBump`, `EyeMazeMovement.TickKnockback` |
 | BURDEN-11 | `DialogueRunner.ChooseOption`, `GameFlow.LeaveTalk` |
 
 ### 메모

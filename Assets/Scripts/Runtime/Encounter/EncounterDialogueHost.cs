@@ -62,49 +62,28 @@ namespace EyeMaze
 
             DialogueScript.Node node = d.Dialogue.CurrentNode;
             string sit;
-            // 미로를 움직이는 동안에는 창을 띄우지 않는다.
-            bool gazing = false;
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
             {
                 EndingDef e = d.Ending.CurrentEnding;
                 sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
             }
-            else if (d.Judge.InAbyss) sit = Strings.Get("ui.abyss");
-            else if (d.CurrentMode == EyeMazeDirector.Mode.Gaze)
-            {
-                MazeLayer layer = d.Explorer.CursorLayer;
-                string name = Strings.Name(personName);
-                sit = Strings.Get("ui.gaze_situation", ("name", name), ("layer", layer != null ? layer.DisplayName : ""));
-                if (d.Judge.IsReading) sit = Strings.Get("ui.reading");
-                gazing = true;
-            }
             else sit = node != null ? node.Situation : d.Client.IdleSituation;
             view.Situation = sit;
             view.IdleSituation = node == null && sit == d.Client.IdleSituation;
-            // 열쇠로 연 문 앞 대화는 장면 설명을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            // 조합 대화는 질문을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
-            // 미로를 걷다 시작한 대화는 장면 글을 대화 칸에만 보이도록 가운데 창을 띄우지 않는다.
-            bool mazeTalk = d.MazeStage && d.CurrentMode == EyeMazeDirector.Mode.Talk;
             // 책상 화면의 시작 대화와 엔딩은 장면 글을 대화 칸에 보이므로 가운데 창을 띄우지 않는다.
             bool deskTalk = d.SituationInDialogue && (d.CurrentMode == EyeMazeDirector.Mode.Talk || d.CurrentMode == EyeMazeDirector.Mode.Ending);
-            view.PopupSituation = !(gazing || mazeTalk || deskTalk || d.Keys.View.AutoTalk || d.Combine.IsCombining);
+            view.PopupSituation = !deskTalk;
 
             // 선택지 결과를 한 줄씩 넘기는 동안에는 선택지를 숨긴다.
             if (d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.IsReadingResponse) view.Choices = d.Dialogue.CurrentChoices();
-            view.ShowCommonChoice = d.Dialogue.CanReturnToStart || d.Judge.CanResumeMaze;
-            if (view.ShowCommonChoice) view.CommonChoiceText = d.Judge.CanResumeMaze ? d.Dialogue.ResumeText : d.Dialogue.ReturnText;
-
-            string raw = d.Messages.Text;
-            // 미로 안 대화에서 대화 칸 글이 비어 있으면 장면 글을 선택지 위에 보인다.
-            // 결론 구슬 연출 중에는 질문 글을 보이지 않아 대화 칸이 내려가게 한다.
-            if (mazeTalk && string.IsNullOrEmpty(raw) && !d.Dialogue.IsReadingResponse && !d.Inquiry.Conclusion.Active && node != null) raw = node.Situation;
-            view.Message = raw;
+            view.ShowCommonChoice = d.Dialogue.CanReturnToStart;
+            if (view.ShowCommonChoice) view.CommonChoiceText = d.Dialogue.ReturnText;
+            view.Message = d.Messages.Text;
             view.ReadingResponse = d.Dialogue.IsReadingResponse;
-            view.InvestigationLine = d.Messages.IsInvestigationLine;
             view.DeskScreen = d.SituationInDialogue;
             view.DeskTalk = deskTalk;
             view.SpeakerName = d.Client.SpeakerName;
-            view.ChoiceKey = (node != null ? node.Id : "") + ":" + d.MazeStage;
+            view.ChoiceKey = node != null ? node.Id : "";
             view.SpaceChooses = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.TalkKeysBlocked;
         }
 
@@ -115,22 +94,14 @@ namespace EyeMaze
         public string Personalize(string text) => _director.Client.Personalize(text);
 
         /// <summary>
-        /// 빨간 문 질문의 답 끝에 보일 구슬 아이콘을 단서 칸의 그 단서 모양으로 칠한다.
-        /// orb, flag와 단서 칸을 사용하며, orb의 무늬, 깨짐, 몫, 색을 바꾼다.
+        /// 선택지 끝의 구슬 아이콘 무늬를 단서 플래그로 정한다. 지금은 구슬을 붙이는 선택지가 없다.
+        /// orb와 flag를 사용하며, orb의 무늬를 바꾼다.
         /// </summary>
-        public void PaintOrb(KeyGraphic orb, string flag)
-        {
-            ClueInventory inventory = _director.Inventory;
-            orb.Seed = KeyGraphic.SeedOf(flag);
-            orb.Broken = inventory.NeedsCombining(flag);
-            orb.Portion = inventory.CluePortion(flag);
-            Color color = inventory.ClueColor(flag);
-            if (orb.color != color) orb.color = color;
-        }
+        public void PaintOrb(KeyGraphic orb, string flag) => orb.Seed = KeyGraphic.SeedOf(flag);
 
         /// <summary>
         /// 대화 칸이 다 올라왔는지와 선택지가 다 나타났는지를 대화 칸 글과 대화 진행에 알린다.
-        /// boxRaised, choicesReady를 사용하며, 한마디 시간을 줄일지와 숫자키를 받을지를 바꾼다.
+        /// boxRaised, choicesReady를 사용하며, 대화 칸 상태와 숫자키를 받을지를 바꾼다.
         /// </summary>
         public void ReportView(bool boxRaised, bool choicesReady)
         {

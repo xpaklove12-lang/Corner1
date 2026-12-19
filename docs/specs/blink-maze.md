@@ -2,7 +2,7 @@
 
 접두어 `BLINK` · 다음 번호 `BLINK-15`
 
-들여다보는 동안 눈이 주기적으로 깜빡이고 그때마다 미로가 바뀌어, 같은 길을 외워 가지 못하게 한다. 플레이어는 눈을 뜨는 동안 미로가 바뀌는 모습을 직접 본다.
+들여다보는 동안 눈이 주기적으로 깜빡이고 그때마다 미로가 바뀌어, 같은 길을 외워 가지 못하게 한다. 플레이어는 눈을 뜨는 동안 미로가 바뀌는 모습을 직접 본다. 지금 게임에는 이 미로가 없고, 아래 흐름은 없앤 기능의 기록이다.
 
 ## 흐름
 
@@ -25,6 +25,14 @@ flowchart TD
 길이 실제로 바뀌는 것은 눈이 완전히 감긴 한 순간뿐이다. 눈을 뜨는 동안 보이는 회전과 파문은 그 변화를 보여 주는 연출이라, 보이는 길과 실제 길이 어긋나지 않는다. 깊이 옵션을 켠 미로(FacilityEyeMaze)는 깊이 세 장으로 되어 있어, 한 깊이를 풀면 그 동공 안의 다음 깊이로 파고든다.
 
 ## 기능
+
+지금 쓰는 기능이 없다. 모두 레거시로 옮겼다.
+
+## 레거시
+
+없앤 기능이다. 이 ID는 다시 쓰지 않는다. 지금 게임에는 없고, 다시 만들 때 참고하도록 남긴다.
+
+깊이 미로(눈 속 미로, 깜빡임, 벽 변화)는 OPEN-16에서 코드와 함께 지웠다. 눈꺼풀을 그리는 `EyeVisual.Closed`는 남아 있고, 링 미로 실험의 `EyePeekDirector`가 인스펙터 값으로 쓴다.
 
 ### 깜빡임 주기 (BLINK-01)
 
@@ -97,11 +105,11 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 - 파편은 깊이마다 따로 있고 처음부터 모두 보인다. 지금 깊이의 파편만 줍는다. 셋째 깊이의 동공은 지금처럼 심연이다.
 - R(처음부터 다시)은 첫째 깊이로 돌아간다. 깊이 옵션이 꺼진 미로는 예전과 같다.
 
----
-
 ### 대화 중 벽 진하기 (BLINK-14)
 
 대화하는 동안에도 미로 벽은 걷을 때와 같은 진하기로 보인다.
+
+---
 
 ## 자세히
 
@@ -141,7 +149,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 - `눈 (Eye)` 아래 `미로 (Iris Maze)`가 층과 `시선 (Gaze)`을 자식으로 가진다. `동공 (Pupil)`은 미로의 형제라 함께 돌지 않는다.
 - 잔상과 파문은 판정 없는 표시 전용 `LineRenderer`이고 Play 중 만들고 지운다. 눈꺼풀 덮개도 Play 중 코드로 만든다.
 - 연출 후보는 디렉터의 `_blinkPresets`에 F5, F6 순서로 둘이 있다.
-- `BLINK-12` FacilityEyeMaze와 실험 씬 `Assets/Scenes/Experiments/MazeDive.unity`는 내용이 같다(MazeDive를 덮어쓰고 FacilityEyeMaze의 GUID를 유지). 미로는 고리 18개, 층 9개(깊이당 3개), 둘레 24칸이고 깊이 옵션이 켜져 있다. 층 4~9는 씬에서 더한 오브젝트이고, 층마다 `파편 · 나디아` 묶음이 있어 상담 케이스의 Fragment Groups 9칸에 들어 있다. 파편은 이 묶음 아래에 둬야 상담 파편으로 잡힌다.
+- `BLINK-12` 이 미로를 놓았던 FacilityEyeMaze와 실험 씬 MazeDive는 OPEN-16에서 지웠다. 지금 이 미로를 쓰는 씬은 없다.
 - `BLINK-12` 파고드는 장면은 디렉터 오브젝트의 `EyeMazeDive`가 맡고 디렉터의 `_dive`에 연결한다. 없으면 장면 없이 바로 다음 깊이로 간다. 잔상은 Play 중 만들고 지우는 표시 전용 `LineRenderer`다.
 
 ### 코드 단서
@@ -150,19 +158,7 @@ R로 리셋하면 진행 중인 깜빡임과 연출을 바로 멈추고 미로�
 
 | 기능 | 찾을 곳 |
 |---|---|
-| BLINK-01 | `EyeMazeBlink.TickInterval`, `EyeMazeBlink.Advance` |
-| BLINK-02 | `MazeExplorer.RespawnMaze` |
-| BLINK-03 | `EyeMazeBlink.CommitRotation` |
-| BLINK-04 | `EyeMazeDirector.ResetAll` |
-| BLINK-05 | `EyeVisual.Closed` |
-| BLINK-06 | `EyeMazeBlink.ApplyVisual`, `BlinkTurnPreset` |
-| BLINK-07 | `MazeWallChangeEffect`, `EyeMazeBlink.CommitWallChange` |
-| BLINK-08 | `EyeMazeBlink.TickRespawnEffect` |
-| BLINK-11 | `MazeWall`, `IrisMaze.WallDimColor` |
-| BLINK-12 | `IrisMaze.GenerateByDepth`, `EyeMazeDive` |
-| BLINK-14 | `MazeExplorer`, `EyeMazeDirector` |
 
 ### 메모
-
 
 </details>

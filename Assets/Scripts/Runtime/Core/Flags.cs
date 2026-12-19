@@ -208,16 +208,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 처음 한 번, 씬에 저장된 파편(collected) 상태를 플래그로 옮긴다.
-        /// 에디트 모드에서 스크립트가 다시 컴파일돼도 상태가 맞게 유지된다.
+        /// 처음 한 번 플래그 목록을 쓸 준비가 됐다고 표시한다.
+        /// 입력값은 없으며, _built를 켠다.
         /// </summary>
-        private static void Build()
-        {
-            if (_built) return;
-            _built = true;
-            foreach (MemoryFragment f in UnityEngine.Object.FindObjectsByType<MemoryFragment>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-                if (f.Collected && !string.IsNullOrEmpty(f.Flag)) On.Add(f.Flag);
-        }
+        private static void Build() => _built = true;
 
         /// <summary>
         /// 계산 플래그의 조건. &amp;로 이어진 항이 모두 참이면 참이다.

@@ -13,10 +13,6 @@ Data/
   DialogueSource/      ← 대사 원본 Markdown. Dialogue/의 CSV와 이름이 같다. Obsidian 볼트로 열 수 있다
   Dialogue/            ← 게임이 읽는 대사 CSV. 대사 편집기의 "게임에 반영"이 DialogueSource/에서 만든다. 한 파일에 필드 대사(talk), 정해진 순간의 글(line), 상담 장면·선택지·반응(scene, choice, reply), 결말(ending)을 게임 순서대로 둔다
     Eye_Delivery.csv   ← EyeDelivery: 기계눈이 도착하기 전 나디아와의 대화, 연습할지 고르기
-    Facility_Call.csv  ← FacilityCall: 기상 독백, 호출, 나디아 첫 만남
-    Facility_Maze.csv  ← FacilityEyeMaze: 나디아 미로 속 질문과 문 대화
-    Facility_End.csv   ← FacilityEnd: 미로 뒤 나디아와의 대화
-    Facility_Fail.csv  ← FacilityFail: 상담 실패 뒤 나디아와의 짧은 대화와 혼자 남은 독백 (임시 글)
 ```
 
 대사는 `DialogueSource/`의 Markdown을 고칩니다(2-0). 대사 CSV를 직접 고치면 다음 반영 때 덮어써지고, Markdown으로 자동으로 들어오지 않습니다. `Flags.csv`와 번역 파일은 텍스트 편집기나 스프레드시트로 직접 고칩니다. 잘못된 줄은 게임을 실행할 때 Console에 나옵니다.
@@ -361,7 +357,7 @@ talk,FacilityManager,after,나디아가 벌써 의자에서 반쯤 일어나 있
 
 - `{name}`, `{n}`, `{layer}` 같은 칸은 게임이 채웁니다. key마다 쓸 수 있는 칸은 note를 참고하세요. 번역에도 같은 칸을 그대로 둡니다.
 - 같은 key를 여러 줄 쓰면 여러 줄짜리 글이 됩니다. 번역도 줄마다 적고, 번역이 빈 줄은 원문이 나옵니다.
-- 코드나 인스펙터에 기본 글이 있는 key(`layer.0`, `gate.first` 등)는 표에서 줄을 지우면 그 기본 글이 나옵니다.
+- 코드나 인스펙터에 기본 글이 있는 key는 표에서 줄을 지우면 그 기본 글이 나옵니다.
 - 지원 언어와 시작 언어 규칙은 `Loc/LocConfig.asset`에 있습니다.
 - 공용 문구에서 지금 손님을 가리킬 때는 `{client}`(이름), `{client_pron}`(그녀/그)을 씁니다. 이름은 `name.<이름>`, 대명사는 `pron.<이름>` 줄의 글로 바뀝니다.
 - 이름 뒤 조사는 `{client|이/가}`, `{name|은/는}`, `{client|을/를}`처럼 적으면 받침에 맞춰 붙습니다(앞쪽 = 받침 있을 때).

@@ -2,13 +2,13 @@
 
 접두어 `PEEK` · 다음 번호 `PEEK-39`
 
-`EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
+미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 실험하던 `EyeMazeTest` 씬은 OPEN-16에서 지웠고, 기믹은 EyeDelivery와 실험 씬에서 쓴다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
 ## 흐름
 
 ```mermaid
 flowchart TD
-    A[EyeMazeTest Play] --> B[눈 그림만 보임 PEEK-01]
+    A[Play] --> B[눈 그림만 보임 PEEK-01]
     B --> C[새 기믹 정해지면 이어 붙임]
 ```
 
@@ -112,6 +112,10 @@ flowchart TD
 - FacilityFail은 어둠에서 밝아지지 않는다. 하얀색이 빠르게 걷히는 동안 첫 화면이 조금 당겨진 채 흔들리다가 원래 구도로 물러나며 자리 잡는다.
 - 밀려나는 양과 시간, 흔들림, 번쩍임의 색과 시간은 EyeMazeTest의 대화와 FacilityFail의 게임 흐름 Inspector에서 조절한다.
 
+## 레거시
+
+없앤 기능이다. 이 ID는 다시 쓰지 않는다. 지금 게임에는 없고, 다시 만들 때 참고하도록 남긴다.
+
 ### 패닉 동안 바뀌는 나디아의 얼굴 (PEEK-32)
 
 나디아와의 대화에서 실패 선택지를 고르면 나디아의 표정이 두 번 서서히 바뀐다.
@@ -120,6 +124,8 @@ flowchart TD
 - 들킨 얼굴은 상담실로 튕겨 나갈 때까지 남는다.
 - 나디아 둘레에 붉은 글자가 뜨지 않는다.
 - 기다리는 시간과 바뀌는 시간은 EyeMazeTest의 대화 초상화 Inspector에서 조절한다.
+
+OPEN-16에서 EyeMazeTest 씬과 `PanicFace`를 지우며 없앴다.
 
 ---
 
@@ -145,7 +151,6 @@ flowchart TD
 - `PEEK-29` 어두운 화면에서 넘어온 뒤 천천히 밝아지는 표시는 다 밝아지거나, 다시 어두워지기 시작하거나, 필드와 만남이 아닌 연출로 넘어가거나, 시작 독백이 재생되면 꺼진다. 밝아지는 시간은 그 씬의 씬 전환이 가진 어두워지는 시간을 함께 쓴다.
 - `PEEK-30` 번쩍임의 색은 EyeMazeTest의 대화 쪽과 FacilityFail의 게임 흐름 쪽을 같은 색으로 둬야 이음매가 보이지 않는다. 눈 들여다보기 씬 흐름도 같은 화면 전환 그림을 Update에서 칠하므로 대화는 번쩍임을 LateUpdate에서 칠한다.
 - `PEEK-30` 나디아가 작아지지 않게 밀려나는 배율은 1, 옮겨 갈 거리는 0으로 둔다. 눈 들여다보기 씬 흐름이 화면 전환 그림을 매 프레임 다시 칠하므로, 씬 활성화를 요청한 뒤에도 씬이 바뀔 때까지 번쩍임을 계속 칠해야 검은 화면이 끼지 않는다.
-- `PEEK-32` 놀란 그림과 들킨 그림은 평소 그림의 자식이고, 나중에 겹치는 그림의 윤곽이 아래 그림을 다 덮어야 한다. 그림을 바꾸면 윤곽이 삐져나오지 않는지 본다. 들킨 얼굴로 바뀌는 때는 문구가 아니라 실패 엔딩의 첫 큰따옴표 줄로 정한다.
 - `PEEK-31` 길 찾기는 스테이지마다 처음 켤 때 시작 상태에서 갈 수 있는 모든 상태를 한 번 센다. 상태가 최대 상태 수보다 많으면 빛의 길이 나오지 않는다. 보여 주던 발사가 여전히 가장 빠르면 그대로 두어야 길이 흔들리지 않는다.
 - `PEEK-18` 링 미로 그림은 화면에서 크게 줄여 그리므로 그림 파일과 코드로 만드는 판 텍스처에 밉맵(Trilinear)을 둔다. 선으로 그리는 영혼, 점선, 테두리 빛은 렌더링 설정의 MSAA(4x)로 부드러워진다. 고른 층 띠 안쪽 가장자리는 마스크로 잘라 계단이 조금 남는다.
 - `PEEK-18` 노드 그림자는 Sorting Order가 벽보다 낮아야 한다. 같거나 높으면 그림자가 둘레 벽을 덮어 옆 칸이 흐려 보인다.
@@ -175,7 +180,6 @@ flowchart TD
 | PEEK-28 | `SceneTransition.Update`, `PeekSceneFlow.PaintFade` |
 | PEEK-29 | `PeekSceneFlow.PaintFade`, `GameFlow.FadeSpeed` |
 | PEEK-30 | `TalkKnockback.Tick`, `SceneTransition.ActivatePreload`, `ArrivalKnockback.Apply` |
-| PEEK-32 | `PanicFace.Paint`, `ClientTalk.HasSpokenInEnding`, `EyePanic` |
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 
 ### 메모

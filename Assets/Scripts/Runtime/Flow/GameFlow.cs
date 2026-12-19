@@ -18,7 +18,7 @@ namespace EyeMaze
     /// </summary>
     public class GameFlow : MonoBehaviour
     {
-        public enum State { Field, ZoomIn, Encounter, ZoomOut, Dive, SceneOut, GameOver }
+        public enum State { Field = 0, ZoomIn = 1, Encounter = 2, ZoomOut = 3, SceneOut = 5, GameOver = 6 }
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("cam")] private Camera _cam;
@@ -55,8 +55,6 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _leaveDoorExitAt = 0.4f;
 
         [Header("다음 씬")]
-        [Tooltip("앞 씬에서 눈으로 파고들어 이 씬으로 넘어오면, 시작 대화 없이 이 사람의 미로에서 바로 시작한다. 비우면 넘어와도 평소처럼 시작한다")]
-        [SerializeField] private Client _mazeHandoffNpc;
         [Tooltip("이 id의 엔딩을 다 넘기면 돌아가지 않고 화면이 어두워지며 다음 씬을 불러온다. 비우면 엔딩 뒤 지금처럼 돌아간다")]
         [SerializeField] private string _nextSceneEnding;
         [Tooltip("앞 씬에서 어두운 화면 없이 밀려나듯 넘어왔을 때 첫 화면이 당겨진 채 흔들리다 자리 잡는 반동")]
@@ -76,12 +74,12 @@ namespace EyeMaze
         [SerializeField] private bool _guestLeavesAfterEnding;
         [Tooltip("켜면 손님이 나간 뒤 상담 기록이나 다음 씬 없이 이 방에 그대로 남는다")]
         [SerializeField] private bool _staysAfterGuestLeaves;
-        [Tooltip("켜면 대화가 다음 씬(@next)을 부를 때 눈으로 파고들거나 어두워지지 않고 대화만 끝내고 이 방에 남는다. 다음 씬은 플레이어가 고른 대상이 이어서 부른다")]
+        [Tooltip("켜면 대화가 다음 씬(@next)을 부를 때 어두워지지 않고 대화만 끝내고 이 방에 남는다. 다음 씬은 플레이어가 고른 대상이 이어서 부른다")]
         [SerializeField] private bool _cutsToNextScene;
         [Tooltip("혼자 남은 시간에 상담 기록을 쓰는 홀로그램. 다 쓰면 다음 씬을 부르고, 다음 씬이 없으면 화면이 어두워지며 끝난다")]
         // 상담 기록 모니터 화면 클래스 이름을 MonitorUI로 바꿈
         [SerializeField] private MonitorUI _hologram;
-        [Tooltip("기록을 다 써 저장하면 모니터를 닫지 않고 확대 화면을 그대로 둔 채 기록이 끝났다고 본다. 그 위로 어두워지는 일은 ReturnToTitle이 맡는다")]
+        [Tooltip("기록을 다 써 저장하면 모니터를 닫지 않고 확대 화면을 그대로 둔 채 기록이 끝났다고 본다.")]
         [SerializeField] private bool _keepMonitorWhenRecorded;
         [Tooltip("이 씬에서 쓰는 상담 기록은 언제나 실패 기록이다. 실패 뒤에만 오는 씬에서 켠다. 앞 씬을 거치지 않고 이 씬에서 바로 시작해도 실패 기록을 쓴다")]
         [SerializeField] private bool _recordAsFailed;
@@ -95,8 +93,6 @@ namespace EyeMaze
         [Tooltip("눈 화면 카메라 크기 (눈이 대화 칸 위 빈자리에 들어가는 크기)")]
         [SerializeField, FormerlySerializedAs("eyeCamSize")] private float _eyeCamSize = 6.6f;
         [SerializeField, FormerlySerializedAs("eyeCamOffset")] private Vector2 _eyeCamOffset = new Vector2(0f, -2.1f);
-        [Tooltip("문이 열리는 연출에서 문을 크게 비출 때의 카메라 크기 (orthographicSize)")]
-        [SerializeField] private float _gateCloseUpSize = 2.4f;
         [SerializeField, FormerlySerializedAs("fieldBackground")] private Color _fieldBackground = Color.black;
         [SerializeField, FormerlySerializedAs("encounterBackground")] private Color _encounterBackground = Color.black;
         [SerializeField, FormerlySerializedAs("zoomInSize")] private float _zoomInSize = 1.1f;
@@ -117,8 +113,6 @@ namespace EyeMaze
         // 엔딩 뒤 돌아오자마자 이어서 시작할 상담과, 그 상담을 처음 만남으로 열지
         [NonSerialized] private ClientCase _continueCase;
         [NonSerialized] private bool _continuing;
-        // 첫 프레임에 이어받은 미로로 들어가야 하는지. 디렉터의 Start가 시선을 시작 칸에 놓은 뒤에 들어가려고 미룬다.
-        [NonSerialized] private bool _mazeHandoffPending;
         // 엔딩 뒤에 다음 씬으로 넘어가는 중인지. 이때는 불러온 씬에서 미로를 이어받지 않는다.
         [NonSerialized] private bool _leavingAfterEnding;
         // 혼자 남은 시간의 기록을 다 써서 다음 씬 없이 화면이 어두워지며 끝났는지 표시 추가
@@ -134,8 +128,6 @@ namespace EyeMaze
         [NonSerialized] private Client _leavingThroughDoor;
         // 지금 문 애니메이션이 한 번이라도 재생 상태에 들어갔는지
         [NonSerialized] private bool _doorSeenPlaying;
-        // 눈 속으로 빨려 들어가는 연출의 진행도 (0~1)
-        [NonSerialized] private float _diveProgress;
         // 지난 프레임에 책상 화면을 보였는지. 다음 씬으로 어두워지는 동안 이 값을 그대로 둔다.
         [NonSerialized] private bool _deskShownBeforeLeave;
         // 이 씬에 들어올 때의 플래그와 상담 기록. 다시 하기를 고르면 이 상태로 되돌린다.
@@ -166,7 +158,7 @@ namespace EyeMaze
 
         // 상담 기록 홀로그램이 보일 때와 큰 창을 열 수 있는 때 추가
         /// <summary>책상 방이 화면에 보여 홀로그램을 보일 때인지 (눈 속 미로 화면에서는 false)</summary>
-        public bool HologramShown => _deskView != null && (_state == State.Field || DeskTalk || _state == State.Dive || _state == State.SceneOut);
+        public bool HologramShown => _deskView != null && (_state == State.Field || DeskTalk || _state == State.SceneOut);
 
         /// <summary>화면을 어둡게 하지 않고 다른 씬으로 이어 넘어가는 중인지. 두 화면이 같아 보이도록 이때는 안내 글을 숨긴다</summary>
         public bool IsCutting { get; private set; }
@@ -180,14 +172,14 @@ namespace EyeMaze
         /// <summary>홀로그램 큰 창을 열 수 있는 때인지. 거짓말 순간, 눈으로 들어가는 중, 화면 전환, 시작 독백, 손님이 나가는 중에는 false</summary>
         public bool HologramCanOpen => _deskView != null && !_recordEnded && !OpeningMonologue.IsPlaying && _fade < 0.5f
                                        && _leavingThroughDoor == null && !_deskView.GuestLeaving
-                                       && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtMazeEntry));
+                                       && (_state == State.Field || (DeskTalk && !_director.Dialogue.AtSceneExit));
 
         // 홀로그램이 대화 칸이 떠 있는 동안 반투명해지도록 대화 칸 표시 여부 추가
         /// <summary>책상 방에서 대화 칸(상담 대화나 필드 글 상자)이 떠 있는지</summary>
         public bool DialogueBoxShown => DeskTalk || (_deskView != null && _conversation.Showing);
 
-        /// <summary>책상 화면에서 미로에 들어가기 전의 시작 대화 중인지</summary>
-        private bool DeskTalk => _deskView != null && _director != null && !_director.MazeStage && _state == State.Encounter;
+        /// <summary>책상 화면에서 상담 대화 중인지</summary>
+        private bool DeskTalk => _deskView != null && _director != null && _state == State.Encounter;
 
         /// <summary>책상 화면의 필드에서 글 상자 줄이 떠 있어 그 줄을 상담 대화 칸에 보이는 중인지</summary>
         public bool DeskFieldTalk => _deskView != null && _director != null && _state == State.Field && _conversation.Showing;
@@ -209,16 +201,9 @@ namespace EyeMaze
             if (_director != null) _director.SetInputEnabled(_state == State.Encounter);
             if (_director != null) _director.UseDeskView(_deskView != null);
             if (_state == State.Field) FlowCam.Place(FieldCamTarget, _fieldCamSize);
-            // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
-            bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
+            bool arrived = SceneTransition.ConsumeArrival(out _);
             // 앞 씬에서 밀려나듯 넘어왔으면 어둠 없이 첫 화면이 반동하며 시작한다.
             if (SceneTransition.ArrivedKnockedBack) _arrivalKnockback.Begin();
-            if (handoff && _mazeHandoffNpc != null)
-            {
-                _mazeHandoffPending = true;
-                _fade = 1f;
-                return;
-            }
             // 앞 씬에서 어두운 화면으로 넘어왔으면 어둠에서 밝아지며 시작한다.
             if (arrived)
             {
@@ -238,13 +223,7 @@ namespace EyeMaze
             if (!Application.isPlaying) return;
             float dt = Time.deltaTime;
             // 책상 화면의 시작 대화에서는 상황 글을 대화 칸에 띄우고, 주인공의 생각이 떠 있는 동안 손님 그림을 어둡게 한다.
-            if (_mazeHandoffPending)
-            {
-                _mazeHandoffPending = false;
-                EnterHandoffMaze();
-            }
-            // 눈으로 파고드는 동안에도 책상 화면이 보이므로 대화 칸을 책상 대화 모양으로 둠
-            if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive || DeskFieldTalk);
+            if (_director != null) _director.SetDeskTalk(DeskTalk || DeskFieldTalk);
             // 책상 화면의 필드 글 상자 줄은 상담 대화와 같은 대화 칸에 보인다.
             if (_director != null) _director.SetDeskFieldLine(DeskFieldTalk ? _conversation.Line : "", _conversation.Speaker);
             if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
@@ -279,14 +258,12 @@ namespace EyeMaze
             {
                 // 상호작용과 대사 넘기기는 Space로 한다. 만남 화면의 Space는 엔딩 대사, 선택지 결과 줄 넘기기, 파편 읽기에서만 넘기기로 쓴다.
                 bool endingLines = !justChose && _state == State.Encounter && _director != null && (_director.CurrentMode == EyeMazeDirector.Mode.Ending || _director.Dialogue.IsReadingResponse);
-                bool readingLines = _state == State.Encounter && _director != null && _director.Judge.IsReading;
                 bool spaceAdvance = kb.spaceKey.wasPressedThisFrame && (_state == State.Field || endingLines);
                 // 상담실 대화 칸이 떠 있으면 Enter는 내리기에만 씀
                 bool enter = kb.enterKey.wasPressedThisFrame && !justChose && !DialogueHide.OwnsEnter;
                 interact = enter || spaceAdvance;
                 leave = kb.qKey.wasPressedThisFrame;
-                bool skip = kb.xKey.wasPressedThisFrame || enter || spaceAdvance
-                            || (readingLines && kb.spaceKey.wasPressedThisFrame);
+                bool skip = kb.xKey.wasPressedThisFrame || enter || spaceAdvance;
                 if (skip && Typewriter.AnyTyping) { Typewriter.SkipAll(); interact = false; }
             }
             if (pad != null)
@@ -369,19 +346,8 @@ namespace EyeMaze
                         else BeginNextScene();
                         break;
                     }
-                    if (_director != null) FlowCam.FollowGateReveal(EyeCamPos, _eyeCamSize, _gateCloseUpSize, _director.Gates.RevealZoom, _director.Gates.RevealTarget);
-                    if (DeskTalk)
-                    {
-                        // 책상 화면의 시작 대화. 거짓말 순간에는 주변이 어두워지며 얼굴로 천천히 다가가고, Space를 기다린다.
-                        bool lie = !_cutsToNextScene && _director.Dialogue.AtMazeEntry && !Typewriter.AnyTyping;
-                        _deskView.UpdateLieMoment(lie, dt);
-                        FlowCam.FollowDeskTalk(_deskView, dt);
-                        if (lie && interact)
-                        {
-                            BeginDive();
-                            break;
-                        }
-                    }
+                    // 책상 화면의 상담 대화 중에는 카메라가 손님을 따라간다.
+                    if (DeskTalk) FlowCam.FollowDeskTalk(_deskView, dt);
                     if (_director != null)
                     {
                         // 엔딩 줄이나 대답 줄을 넘기는 순간 넘김 소리를 낸다.
@@ -392,23 +358,14 @@ namespace EyeMaze
                             else _director.Ending.NextHeartLine();
                         }
                         else if (_director.Dialogue.IsReadingResponse && interact) _director.Dialogue.NextResponseLine();
-                        // 시작 대화 중 Q는 바로 나간다. 미로 스테이지에서는 자리를 뜰 수 없다.
-                        else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && !_director.MazeStage && leave) LeaveTalk();
+                        // 대화 중 Q는 바로 나간다.
+                        else if (_director.CurrentMode == EyeMazeDirector.Mode.Talk && leave) LeaveTalk();
                     }
                     break;
 
                 case State.ZoomOut:
                     _fade = Mathf.MoveTowards(_fade, 1f, _fadeSpeed * dt);
                     if (_fade >= 1f) ReturnToFieldNow();
-                    break;
-
-                case State.Dive:
-                    _timer += dt / Mathf.Max(0.05f, _zoomDuration);
-                    float d = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_timer));
-                    FlowCam.ZoomToward(_deskView.GuestEyePosition, _deskView.DiveSize, d);
-                    _diveProgress = d;
-                    _fade = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.45f, 1f, _timer));
-                    if (_timer >= 1f) FinishDive();
                     break;
 
                 case State.SceneOut:
@@ -446,37 +403,15 @@ namespace EyeMaze
             if (!Application.isPlaying || _deskView == null) return;
             // 책상 화면이 보이는 동안만 원근 카메라를 쓰고, 독백, 눈 화면, 미로, 줌 연출에서는 원래 카메라로 돌린다.
             // 독백의 검은 화면이 걷히기 시작하면 책상 화면이 비쳐 보이므로 그때부터 원근 카메라를 쓴다.
-            // 눈 속으로 빨려 들어가는 동안에도 원근 카메라로 다가가고, 화면이 다 어두워져 미로로 넘어갈 때 원래 카메라로 돌린다.
-            // 미로 전 대화에서 실패해 게임오버 창이 뜬 동안에도 책상 화면을 그대로 보인다.
-            bool deskGameOver = _state == State.GameOver && _director != null && !_director.MazeStage;
-            bool deskShown = (_state == State.Field || DeskTalk || _state == State.Dive || deskGameOver) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
+            // 대화에서 실패해 게임오버 창이 뜬 동안에도 책상 화면을 그대로 보인다.
+            bool deskGameOver = _state == State.GameOver && _director != null;
+            bool deskShown = (_state == State.Field || DeskTalk || deskGameOver) && (!OpeningMonologue.IsPlaying || OpeningMonologue.IsFinishing);
             // 다음 씬으로 어두워지는 동안에는 떠나기 직전의 화면을 그대로 두어, 카메라가 원래 시점으로 튀지 않게 한다.
             if (_state == State.SceneOut) deskShown = _deskShownBeforeLeave;
             _deskShownBeforeLeave = deskShown;
             FlowCam.SetDeskView(deskShown ? _deskView.ViewCamera : null, _deskView.ViewRendererIndex, _deskView.ViewCameraOffset);
-            if (deskShown && _state == State.Dive)
-                FlowCam.DiveDeskView(_deskView.GuestEyePosition, _deskView.DiveSize / Mathf.Max(0.01f, _fieldCamSize), _diveProgress);
             // 책상 화면 카메라는 매 프레임 템플릿으로 다시 맞춰지므로 반동을 그 위에 얹는다.
             _arrivalKnockback.Apply(deskShown ? _cam : null, Time.deltaTime);
-        }
-
-        /// <summary>
-        /// 앞 씬에서 이어받은 사람의 상담을 불러와 시작 대화 없이 미로 스테이지로 바로 들어간다.
-        /// _mazeHandoffNpc와 눈 화면 카메라 설정을 사용하며, 흐름 상태, 지금 상대, 디렉터 상담과 모드, 카메라, 암전 목표를 바꾼다.
-        /// </summary>
-        private void EnterHandoffMaze()
-        {
-            _currentNpc = _mazeHandoffNpc;
-            _currentNpc.Present = true;
-            _currentNpc.Met = true;
-            _state = State.Encounter;
-            _director.SetInputEnabled(true);
-            _director.LoadCase(FindCase(_currentNpc));
-            _director.Explorer.StartMazeNow();
-            FlowCam.Place(EyeCamPos, _eyeCamSize);
-            FlowCam.SetBackground(_encounterBackground);
-            _fade = 1f;
-            _fadeTarget = 0f;
         }
 
         /// <summary>
@@ -804,7 +739,6 @@ namespace EyeMaze
                 // Update 맨 앞에서 알린 값은 만남 전 상태라, 같은 프레임의 대화 화면이 책상 대화로 보도록 바로 다시 알린다.
                 _director.SetDeskTalk(DeskTalk);
                 _director.SetInputEnabled(true);
-                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }
             // 이 사람의 상담 케이스를 불러온다. 이미 이 사람의 상담(이어지는 상담 포함)을 불러왔으면 진행 상황을 유지한다.
             if (_director != null && _currentNpc != null)
@@ -829,49 +763,6 @@ namespace EyeMaze
             _continuing = false;
             if (_currentNpc != null && Application.isPlaying) _currentNpc.Met = true;
             if (_director != null && Application.isPlaying) _director.Guide.ShowEncounterGuide(first);
-            _fadeTarget = 0f;
-        }
-
-        /// <summary>
-        /// 거짓말 순간에 Space를 눌러 손님 그림의 눈으로 줌인하기 시작한다.
-        /// 지금 카메라 위치와 크기를 사용하며, 흐름 상태를 Dive로 바꾸고 디렉터 입력을 막는다.
-        /// </summary>
-        private void BeginDive()
-        {
-            _state = State.Dive;
-            _timer = 0f;
-            _diveProgress = 0f;
-            FlowCam.BeginZoom(_fieldCamSize);
-            if (_director != null) _director.SetInputEnabled(false);
-            // 방 소리를 담은 눈 속으로 들어가는 소리를 내고, 깔린 엔진과 공기 소리는 짧게 줄여 그 소리에 넘겨준다.
-            GameSound.Play(SoundCue.Dive);
-            GameSound.StopLoop(SoundLoop.RoomEngine, GameSound.DiveRoomHandoffSeconds);
-            GameSound.StopLoop(SoundLoop.RoomAir, GameSound.DiveRoomHandoffSeconds);
-        }
-
-        /// <summary>
-        /// 눈으로의 줌인이 끝나면 거짓말 반응을 넘겨 미로 스테이지를 시작하고 눈 화면으로 바꾼다.
-        /// 디렉터와 눈 화면 카메라 설정을 사용하며, 흐름 상태, 카메라, 어둠 연출, 암전 목표를 바꾼다.
-        /// </summary>
-        private void FinishDive()
-        {
-            _state = State.Encounter;
-            _deskView.UpdateLieMoment(false, 0f);
-            if (_director != null)
-            {
-                _director.SetInputEnabled(true);
-                _director.Dialogue.NextResponseLine();
-                // 다음 씬으로 넘어가는 거짓말이면 어두운 화면 그대로 다음 씬을 불러온다.
-                if (_director.NextSceneRequested)
-                {
-                    _fade = 1f;
-                    BeginNextScene();
-                    return;
-                }
-            }
-            FlowCam.Place(EyeCamPos, _eyeCamSize);
-            FlowCam.SetBackground(_encounterBackground);
-            _fade = 1f;
             _fadeTarget = 0f;
         }
 
@@ -913,7 +804,6 @@ namespace EyeMaze
             if (_director != null)
             {
                 _director.SetInputEnabled(false);
-                if (_director.CurrentMode == EyeMazeDirector.Mode.Gaze) _director.Explorer.ExitGaze("");
             }
             FlowCam.Place(FieldCamTarget, _fieldCamSize);
             FlowCam.SetBackground(_fieldBackground);

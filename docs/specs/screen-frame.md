@@ -70,6 +70,6 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | FRAME-01 | `CameraAspectFit.Fit`, `CameraAspectFit.ScreenToFrame01` |
-| FRAME-02 | `ScreenFrameCanvas.Attach`, `DoorScreen.HoverSelect`, `HologramProfileView.TabUnderMouse`, `DeskView.UpdateParallax`, `CameraAspectFit.InFrame` |
+| FRAME-02 | `ScreenFrameCanvas.Attach`, `HologramProfileView.TabUnderMouse`, `DeskView.UpdateParallax`, `CameraAspectFit.InFrame` |
 
 </details>

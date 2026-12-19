@@ -6879,14 +6879,8 @@ MonoBehaviour:
   _power: {fileID: 2493439736996298038}
   _desktop: {fileID: 4573260396008108824}
   _callButton: {fileID: 423694906985014201}
-  _guests:
-  - _guest: {fileID: 0}
-    _profile: {fileID: 11400000, guid: b32d72a04e1a1a049a58627a62a78318, type: 2}
-  _managers:
-  - {fileID: 11400000, guid: 14fc9e8773c740bead98dc6cc6decb9a, type: 2}
-  - {fileID: 11400000, guid: b32d72a04e1a1a049a58627a62a78318, type: 2}
-  - {fileID: 11400000, guid: fb1471c3d5404039963825327e909e4d, type: 2}
-  - {fileID: 11400000, guid: 63b69a5c31f445d59abb0ba1b891d6de, type: 2}
+  _guests: []
+  _managers: []
   _monitorBody: {fileID: 2055932609044847587}
   _roomScreen: {fileID: 4241381023207870520}
   _screenCamera: {fileID: 2704869509929615361}

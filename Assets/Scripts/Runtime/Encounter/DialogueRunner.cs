@@ -10,7 +10,6 @@ namespace EyeMaze
 {
     /// <summary>
     /// 만남의 대화를 맡는다. 지금 장면, 보일 선택지, 고르기, 대답 줄 넘기기, 장면 이동과 뒤로가기, 공통 선택지, 시작 대화의 상황 글이다.
-    /// 조합 대화, 문 질문, 열쇠로 연 문 앞 대화는 고른 뒤 처리를 각 클래스에 넘긴다.
     /// </summary>
     public class DialogueRunner
     {
@@ -65,13 +64,13 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>지금 장면에서 뒤로가기('다른 질문을 해볼까요?')를 보여줄지. 미로 스테이지의 대화에는 대신 미로로 돌아가는 공통 선택지가 붙는다.</summary>
+        /// <summary>지금 장면에서 뒤로가기('다른 질문을 해볼까요?')를 보여줄지</summary>
         public bool CanGoBack
         {
             get
             {
                 DialogueScript.Node n = CurrentNode;
-                return !S.MazeStage && n != null && n != Script.Root && n.BackLabel != DialogueScript.NoBack && n.BackLabel != DialogueScript.NoExit;
+                return n != null && n != Script.Root && n.BackLabel != DialogueScript.NoBack && n.BackLabel != DialogueScript.NoExit;
             }
         }
 
@@ -83,17 +82,12 @@ namespace EyeMaze
                 // 뒤로가기가 있는 장면과 빠져나가는 선택지를 막은 장면에는 공통 선택지를 만들지 않는다.
                 DialogueScript.Node node = CurrentNode;
                 ClientCase c = _ctx.Client.ActiveCase;
-                return !S.MazeStage && S.Mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack && node.BackLabel != DialogueScript.NoExit
+                return S.Mode == Mode.Talk && node != null && node != Script.Root && !CanGoBack && node.BackLabel != DialogueScript.NoExit
                        && (c == null || c.ReturnToStartChoice);
             }
         }
 
         public string ReturnText => Strings.Get("ui.return_choice", _ctx.Setup.ReturnText);
-
-        /// <summary>다시 미로로 돌아가는 공통 선택지의 글</summary>
-        public string ResumeText => _ctx.Combine.Active
-            ? Strings.Get("dialogue.cancel_combine", "(조합을 그만둔다.)")
-            : Strings.Get("dialogue.resume_maze", "(말없이 다시 눈을 들여다본다.)");
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
@@ -101,10 +95,10 @@ namespace EyeMaze
         /// <summary>한 줄씩 넘기는 글에서 지금 보이는 줄의 번호(첫 줄이 0). IsReadingResponse일 때만 뜻이 있다.</summary>
         public int ResponseLine => _response.Index;
 
-        /// <summary>미로 스테이지로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 미로가 시작된다.</summary>
-        public bool AtMazeEntry => IsReadingResponse && (_response.PendingGoto == DialogueScript.MazeGoto || _response.PendingGoto == DialogueScript.NextSceneGoto) && _response.AtLastLine;
+        /// <summary>다음 씬으로 이어지는 반응의 마지막 줄이 떠 있는지. 이 줄을 넘기면 다음 씬으로 간다.</summary>
+        public bool AtSceneExit => IsReadingResponse && _response.PendingGoto == DialogueScript.NextSceneGoto && _response.AtLastLine;
 
-        /// <summary>대답 줄을 넘기는 중이거나 마지막 줄을 막 넘긴 프레임이라 선택지를 고를 수 없는지. 마지막 줄을 넘긴 그 프레임의 Space가 들여다보기를 켜지 않게 한다</summary>
+        /// <summary>대답 줄을 넘기는 중이거나 마지막 줄을 막 넘긴 프레임이라 선택지를 고를 수 없는지</summary>
         public bool TalkKeysBlocked => IsReadingResponse || _response.JustFinished;
 
         /// <summary>
@@ -134,7 +128,7 @@ namespace EyeMaze
         {
             _choices.Clear();
             DialogueScript.Node node = CurrentNode;
-            if (node == null || _ctx.Inquiry.Conclusion.Active) return _choices;
+            if (node == null) return _choices;
             // 이미 고른 안 좋은 말을 목록에서 제외
             foreach (int i in _choiceFilter.Visible(node))
             {
@@ -145,8 +139,6 @@ namespace EyeMaze
                     Text = c.Text,
                     Available = ok,
                     Missing = ok ? "" : string.Join(", ", c.Need.Where(f => !Flags.IsOn(f))),
-                    // 빨간 문 질문의 고를 수 있는 답에는 그 답이 쓰는 구슬을 붙임
-                    OrbFlag = ok && _ctx.Inquiry.IsAbyssQuestion(node) ? _ctx.Inquiry.AnswerOrb(c) : null,
                 });
             }
             if (CanGoBack)
@@ -174,13 +166,13 @@ namespace EyeMaze
         {
             // 대화 UI가 아직 알리지 않았거나 알린 뒤 장면이 바뀌었으면 받지 않는다.
             if (!_choicesReady || _choicesReadyNode != CurrentNode) return;
-            if ((CanReturnToStart || _ctx.Judge.CanResumeMaze) && index == CurrentChoices().Count) ChooseCommonChoice();
+            if (CanReturnToStart && index == CurrentChoices().Count) ChooseCommonChoice();
             else ChooseOption(index);
         }
 
         /// <summary>
-        /// 공통 선택지를 고른다. 조합 대화면 조합을 그만두고, 미로 스테이지의 대화면 미로로 돌아가고, 시작 대화면 처음 이야기로 돌아간다. UI 버튼에서 쓴다.
-        /// 입력값은 없으며, 조합 대화, 모드 또는 지금 장면을 바꾼다.
+        /// 공통 선택지를 골라 처음 이야기로 돌아간다. UI 버튼에서 쓴다.
+        /// 입력값은 없으며, 지금 장면을 바꾼다.
         /// </summary>
         public void ChooseCommonChoice()
         {
@@ -189,21 +181,17 @@ namespace EyeMaze
             // 공통 선택지를 고른 순간 고르는 소리를 낸다.
             GameSound.Play(SoundCue.Select);
             PlayMetrics.ChoiceMade("dialogue", -1, CurrentChoices().Count);
-            if (_ctx.Combine.Active && _ctx.Judge.CanResumeMaze) _ctx.Combine.Cancel();
-            else if (_ctx.Judge.CanResumeMaze) _ctx.Explorer.ResumeMaze();
-            else ReturnToStart();
+            ReturnToStart();
         }
 
         /// <summary>
         /// 대화 선택지를 고른다. 동공을 키우는 좋은 말은 한 번만 통한다. 마지막 번호가 뒤로가기면 이전 장면으로 돌아간다.
-        /// 문 질문의 답은 GateInquiry가 먼저 보고, 열쇠로 연 문 앞 대화는 플래그를 대화 끝까지 미룬다.
         /// index를 사용하며, 상대의 동공, 플래그, 문구, 대화 장면 또는 엔딩을 바꾼다.
         /// </summary>
         public void ChooseOption(int index)
         {
             // 대답 마지막 줄을 넘긴 그 누름(Enter, 패드 A)으로 다음 선택지가 골라지지 않게 한다.
-            if (S.Mode == Mode.Ending || TalkKeysBlocked || _ctx.Inquiry.Conclusion.Active) return;
-            if (S.Mode == Mode.Gaze) { Messages.Show(Strings.Get("msg.no_talk_in_gaze")); return; }
+            if (S.Mode == Mode.Ending || TalkKeysBlocked) return;
             DialogueScript.Node node = CurrentNode;
             if (node == null || index < 0) return;
             // 화면 번호를 CSV 순번으로 변환
@@ -223,7 +211,6 @@ namespace EyeMaze
             if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
             // 고를 수 있는 선택지를 고른 순간 고르는 소리를 낸다.
             GameSound.Play(SoundCue.Select);
-            bool opensAskedGate = _ctx.Inquiry.CountAnswer(node, o);
 
             // 같은 말을 반복해서 동공을 키울 수 없게 좋은 말은 한 번만 통한다.
             // 다른 장면으로 넘어가는 말이면 수치는 다시 주지 않고 그 장면으로만 간다 (뒤로 갔다가 다시 들어올 때).
@@ -241,32 +228,15 @@ namespace EyeMaze
                 return;
             }
             _choiceFilter.MarkUsed(key);
-            // 고른 말을 대화 기록에 남긴다. 문 앞 대화의 내 말은 대화 칸에 보일 때 남긴다.
-            if (!_ctx.Keys.AutoTalk) DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
-            // 빨간 문 질문에서 문을 여는 답은 반응 없이 결론 구슬이나 구슬 넣는 장면으로 넘어간다.
-            if (opensAskedGate && _ctx.Inquiry.TakeOpeningAnswer(node, o)) return;
-
-            int openBefore = _ctx.Gates.OpenGateCount();
+            // 고른 말을 대화 기록에 남긴다.
+            DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
             if (_ctx.Person != null) _ctx.Person.Dilation = Mathf.Clamp01(_ctx.Person.Dilation + o.Dilation);
-            // 열쇠로 연 문 앞 대화는 대화가 끝날 때 선택지의 플래그를 켠다. 문 플래그는 열쇠가 자물쇠에 닿는 순간 이미 켜졌다.
-            bool autoTalk = _ctx.Keys.AutoTalk;
-            foreach (string f in o.Set)
-            {
-                if (autoTalk) _ctx.Keys.DeferFlag(f);
-                else Flags.Set(f);
-            }
+            foreach (string f in o.Set) Flags.Set(f);
             // 결과 분기 조건이 모두 맞을 때만 엔딩으로 가고, 아니면 일반 선택지처럼 진행한다.
             if (!string.IsNullOrEmpty(o.Ending) && Flags.AllSet(o.EndingNeed)) { _ctx.Ending.StartEnding(o.Ending, o.Response); return; }
             var sb = new StringBuilder();
-            // 문은 선택지가 켠 플래그로 열린다.
-            if (_ctx.Gates.OpenGateCount() > openBefore) sb.Append("\n" + Strings.Get("msg.gate_open"));
             if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
             if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
-            if (autoTalk)
-            {
-                _ctx.Keys.ShowAutoTalkResponse(node, o, sb.ToString());
-                return;
-            }
             ShowResponse(o.Response, sb.ToString(), o.Goto);
         }
 
@@ -351,53 +321,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 선택지 반응을 다 보인 뒤 다음으로 넘어간다. 조합 대화와 열쇠로 연 문 앞 대화는 그 클래스가 끝낸다.
-        /// @maze면 미로 스테이지를 시작하고, @next면 다음 씬 요청을 켜고, 장면 id면 그 장면으로 간다.
-        /// 갈 곳이 없으면 시작 대화에서는 그 장면에 머물고, 미로 스테이지의 대화에서는 미로로 돌아간다.
-        /// gotoId를 사용하며, 지금 장면, 모드 또는 다음 씬 요청을 바꾼다.
+        /// 선택지 반응을 다 보인 뒤 다음으로 넘어간다. @next면 다음 씬 요청을 켜고, 장면 id면 그 장면으로 간다. 갈 곳이 없으면 그 장면에 머문다.
+        /// gotoId를 사용하며, 지금 장면 또는 다음 씬 요청을 바꾼다.
         /// </summary>
         private void AfterResponse(string gotoId)
         {
-            if (_ctx.Combine.Active)
-            {
-                _ctx.Combine.Finish();
-                return;
-            }
-            if (_ctx.Keys.AutoTalk)
-            {
-                // 문 앞 대화가 다른 장면으로 이어지면 그 장면의 대화가 끝난 뒤에 문 앞 대화를 마친다.
-                bool follow = !string.IsNullOrEmpty(gotoId) && gotoId != DialogueScript.MazeGoto && gotoId != DialogueScript.NextSceneGoto && Script?.Find(gotoId) != null;
-                if (follow) _ctx.Keys.StartFollowTalk(gotoId);
-                else _ctx.Keys.FinishAutoTalk();
-                return;
-            }
-            if (_ctx.Keys.FollowTalk && string.IsNullOrEmpty(gotoId))
-            {
-                _ctx.Keys.FinishAutoTalk();
-                return;
-            }
-            if (gotoId == DialogueScript.MazeGoto)
-            {
-                _ctx.Explorer.StartMazeStage();
-                // 책상 화면의 시작 대화 끝에서 미로로 들어갈 때도 안내와 상대의 첫마디를 띄움
-                _ctx.Guide.ShowGazeStart(Strings.Get("msg.first_guide", _ctx.Setup.FirstGuide), true);
-            }
-            else if (gotoId == DialogueScript.NextSceneGoto) S.NextSceneRequested = true;
+            if (gotoId == DialogueScript.NextSceneGoto) S.NextSceneRequested = true;
             else if (!string.IsNullOrEmpty(gotoId)) GoTo(gotoId);
-            else if (S.MazeStage && S.Mode == Mode.Talk) _ctx.Explorer.ResumeMaze();
-        }
-
-        /// <summary>
-        /// 미로 스테이지에서 계기 장면의 대화를 시작한다. 미로는 멈추고 시선은 그 자리에 남는다.
-        /// node를 사용하며, 모드, 지금 장면, 지나온 장면 목록, 속도, 밀려남을 바꾼다.
-        /// </summary>
-        public void StartMazeTalk(DialogueScript.Node node)
-        {
-            S.Mode = Mode.Talk;
-            _ctx.Halt();
-            _ctx.StopBump();
-            S.CurrentNodeId = node.Id;
-            S.NodeHistory.Clear();
         }
 
         /// <summary>
@@ -410,8 +340,6 @@ namespace EyeMaze
             if (s == null || s.Find(nodeId) == null) return;
             StopResponse();
             S.Mode = Mode.Talk;
-            S.InAbyss = false;
-            S.Reading = false;
             S.CurrentNodeId = nodeId;
             S.NodeHistory.Clear();
             _situationShownNode = null;
@@ -478,7 +406,7 @@ namespace EyeMaze
         /// </summary>
         public void ShowSituationInDialogue()
         {
-            if (!S.SituationInDialogue || S.MazeStage || S.Mode != Mode.Talk || IsReadingResponse) return;
+            if (!S.SituationInDialogue || S.Mode != Mode.Talk || IsReadingResponse) return;
             DialogueScript.Node node = CurrentNode;
             if (node == null || node.Id == _situationShownNode) return;
             _situationShownNode = node.Id;

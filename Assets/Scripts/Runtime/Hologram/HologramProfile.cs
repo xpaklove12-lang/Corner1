@@ -13,11 +13,11 @@ namespace EyeMaze
     {
         [Header("글")]
         [Tooltip("이름 글 key. 기록 화면과 사람 칸에 보인다")]
-        [SerializeField] private string _nameKey = "holo.name.facility";
+        [SerializeField] private string _nameKey = "";
         [Tooltip("기본 정보 글 key. 같은 key의 줄마다 한 줄씩 보인다")]
-        [SerializeField] private string _infoKey = "holo.info.facility";
+        [SerializeField] private string _infoKey = "";
         [Tooltip("상담 기록 글 key. 상담 한 번이 기록 판의 한 칸이고, 상담을 마칠 때마다 앞에서부터 한 칸씩 열린다. 같은 key의 줄은 그 칸 안의 줄이다")]
-        [SerializeField] private string[] _recordKeys = { "holo.record.facility" };
+        [SerializeField] private string[] _recordKeys = new string[0];
         [Tooltip("상담이 실패로 끝났을 때 그 칸에 쓰는 글 key. 칸 순서는 상담 기록 글 key와 같다. 비우면 실패해도 상담 기록 글을 쓴다")]
         [SerializeField] private string[] _failRecordKeys = new string[0];
 

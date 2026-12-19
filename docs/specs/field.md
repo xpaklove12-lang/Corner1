@@ -85,7 +85,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | FIELD-08 | `GameFlow.FinishEnding`, `DeskView.TakeLeftGuest` |
-| FIELD-12 | `FacilityCall`의 `머리 전면 렌더`, `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `FacilityManager` 사진·아바타, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기, `MazeUICanvas`의 `FemaleWorkSuit_NadiaWaist_2048`, 상담·미로·종료 씬 |
+| FIELD-12 | `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기 |
 | FIELD-13 | `DeskView` 프리팹의 `창밖 우주/별`, `Assets/Arts/Stars/` |
 | FIELD-17 | `DeskView`, `Client` |
 

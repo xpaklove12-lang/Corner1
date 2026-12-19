@@ -61,7 +61,6 @@ MonoBehaviour:
   _arrivalDoorEnterAt: 1
   _doorClosesOnLeave: 0
   _doorOpenHoldAt: 0.6
-  _mazeHandoffNpc: {fileID: 0}
   _nextSceneEnding: truth
   _guestLeavesAfterEnding: 0
   _hologram: {fileID: 0}
@@ -70,7 +69,6 @@ MonoBehaviour:
   _fieldCamSize: 4.5
   _eyeCamSize: 4.11
   _eyeCamOffset: {x: 0, y: 0.39}
-  _gateCloseUpSize: 2.4
   _fieldBackground: {r: 0, g: 0, b: 0, a: 1}
   _encounterBackground: {r: 0, g: 0, b: 0, a: 1}
   _zoomInSize: 1.1
@@ -107,7 +105,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfb177352cd4d1346be3cff3b76a8d2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SceneTransition
-  _nextScene: FacilityEnd
+  _nextScene: 
   _fadeSeconds: 1.5
 --- !u!114 &8542700568465064325
 MonoBehaviour:
@@ -122,4 +120,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DevSceneSkip
   _key: 95
-  _sceneName: FacilityEnd
+  _sceneName: 
