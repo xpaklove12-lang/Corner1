@@ -10796,7 +10796,7 @@ MonoBehaviour:
   _fragments:
   - eye02_glass
   - eye02_name
-  _owner: "\uC694\uB978 \uD558\uCF04"
+  _owner: "\uC694\uB978"
   _ledgerId: eye02
   _unlistedPicks: []
   _voice: 
@@ -11881,7 +11881,7 @@ MonoBehaviour:
   _fragments:
   - eye03_board
   - eye03_regular
-  _owner: "\uC77C\uB780 \uB85C\uC5D0"
+  _owner: "\uC77C\uB780"
   _ledgerId: eye03
   _unlistedPicks: []
   _voice: 
@@ -15416,7 +15416,7 @@ MonoBehaviour:
   - eye01_engine
   - eye01_pipe
   - eye01_tool
-  _owner: "\uB8E8\uCE58\uC544 \uB85C\uB80C\uD14C"
+  _owner: "\uB8E8\uCE58\uC544"
   _ledgerId: eye01
   _unlistedPicks: []
   _voice: 
@@ -27287,7 +27287,7 @@ MonoBehaviour:
   _fragments:
   - record08_cup
   - record08_room
-  _owner: "\uADF8\uB808\uD0C0 \uB178\uB974\uB4DC"
+  _owner: "\uADF8\uB808\uD0C0"
   _ledgerId: interview01
   _unlistedPicks: []
   _voice: 
@@ -27724,7 +27724,7 @@ MonoBehaviour:
   _fragments:
   - record09_candy
   - record09_song
-  _owner: "\uD30C\uBCA8 \uB3C4\uB9B0"
+  _owner: "\uD30C\uBCA8"
   _ledgerId: interview02
   _unlistedPicks: []
   _voice: 
@@ -28161,7 +28161,7 @@ MonoBehaviour:
   _fragments:
   - record10_folder
   - record10_chart
-  _owner: "\uBBF8\uB808\uC544 \uC194\uB77C"
+  _owner: "\uBBF8\uB808\uC544"
   _ledgerId: interview03
   _unlistedPicks: []
   _voice: 
