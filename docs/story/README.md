@@ -6,7 +6,7 @@
 - 게임이 읽는 대사 원본은 `Assets/Data/DialogueSource/`의 Markdown이다. 대사 편집기(`EDITOR-01`)로 고친다.
 - 새 세계관과 이번 사건의 설정은 [`world.md`](world.md)에 있다.
 - 새 이야기의 첫 장면은 [`scene-01-nadia.md`](scene-01-nadia.md)에 있다. 게임에는 `Eye_Delivery.md`로 들어 있다. 고칠 때는 둘을 같이 고친다.
-- 포로들의 나라 설정은 [`allied-nations.md`](allied-nations.md)에 있다.
+- 포로들의 나라와 적국 카르덴의 설정은 [`allied-nations.md`](allied-nations.md)에 있다.
 - 가족들이 낸 실종자 명단 28명은 [`missing-persons.md`](missing-persons.md)에 있다.
 - 처음 세 눈의 주인과 조각은 [`eyes-01-03.md`](eyes-01-03.md)에 있다. 게임에는 `Flags.md`로 들어 있다. 고칠 때는 둘을 같이 고친다.
 - 네 번째부터 일곱 번째 눈의 주인, 조각, 음성 기록은 [`eyes-04-07.md`](eyes-04-07.md)에 있다. 게임에도 들어 있다.

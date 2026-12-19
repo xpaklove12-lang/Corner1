@@ -205,6 +205,12 @@ MonoBehaviour:
     - scene.alliedarchive.work.4
     - scene.alliedarchive.food.4
     - scene.alliedarchive.custom.4
+  - _name: scene.alliedarchive.enemy.0
+    _texts:
+    - scene.alliedarchive.climate.5
+    - scene.alliedarchive.work.5
+    - scene.alliedarchive.food.5
+    - scene.alliedarchive.custom.5
   _ink: {r: 0.86, g: 0.89, b: 0.9, a: 1}
   _hintInk: {r: 0.86, g: 0.89, b: 0.9, a: 0.45}
   _invertedInk: {r: 0.04, g: 0.04, b: 0.04, a: 1}
