@@ -13,17 +13,36 @@ namespace EyeMaze
     public class DialogueEntryInspector
     {
         private const string NONE = "(없음)";
+        private const string ID_KEY = "ID";
+        private const string TEXT_CONTROL = "DialogueInspectorText";
+        private const string FIELD_CONTROL = "DialogueInspectorField/";
+        private const float LABEL_WIDTH = 96f;
+        private const float FLAG_TEXT_HEIGHT = 120f;
+
+        // 글이 길어 이름표 아래에 여러 줄로 보이는 설정
+        private static readonly string[] LONG_KEYS = { "voice", "description", "memo", "note", "context", "en", "ja" };
 
         private Vector2 _scroll;
         private GUIStyle _wrap;
         // 설정 추가에서 고른 이름. 값을 쓰기 전까지 빈 칸으로 보인다.
         private string _pendingKey;
         private int _pendingEntry = -1;
+        // 쓰는 중이라 아직 문서에 넣지 않은 설정 값과, 그 값을 쓰기 시작한 항목. 다른 항목을 골라도 원래 항목에 넣는다.
+        private int _draftEntry = -1;
+        private string _draftKey;
+        private string _draftText;
+        private string _draftOld;
+        private bool _draftDone;
+        // 줄을 나눠 새로 생긴 빈 줄. 다음에 그릴 때 그 칸에 입력을 준다.
+        private int _focusText = -1;
 
         public Action<string, Action<DialogueSourceDocument>> Edit { get; set; }
         public Action<int> DeleteRequested { get; set; }
         public Action<int> SelectRequested { get; set; }
         public Action<string> Notify { get; set; }
+
+        /// <summary>쓰는 중이라 아직 문서에 넣지 않은 설정 값이 있는지</summary>
+        public bool HasDraft => _draftEntry >= 0 && _draftText != _draftOld;
 
         /// <summary>
         /// 고른 항목의 속성을 그린다.
@@ -32,6 +51,9 @@ namespace EyeMaze
         public void Draw(Rect rect, DialogueSourceDocument doc, int selected, bool editable)
         {
             if (_wrap == null) _wrap = new GUIStyle(EditorStyles.textArea) { wordWrap = true };
+            // 이름표 너비의 기본값은 창 전체 너비를 따라 커져 글 칸을 밀어내므로, 이 칸에 맞게 정한다.
+            float labelWidth = EditorGUIUtility.labelWidth;
+            EditorGUIUtility.labelWidth = LABEL_WIDTH;
             GUILayout.BeginArea(rect);
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
             if (doc == null || selected < 0 || selected >= doc.Entries.Count) DrawHelp();
@@ -42,6 +64,97 @@ namespace EyeMaze
             }
             EditorGUILayout.EndScrollView();
             GUILayout.EndArea();
+            EditorGUIUtility.labelWidth = labelWidth;
+            // 그리는 도중에 칸의 수가 바뀌지 않게 다 그린 뒤에 넣는다.
+            if (_draftDone) CommitDraft();
+        }
+
+        /// <summary>
+        /// 쓰던 설정 값을 그 값을 쓰기 시작한 항목에 넣는다. 고른 항목이나 문서의 구조가 바뀌기 전에 부른다.
+        /// 쓰던 값과 항목을 사용하며, 값이 바뀌었으면 Edit를 부르고 쓰던 값을 비운다.
+        /// </summary>
+        public void CommitDraft()
+        {
+            int index = _draftEntry;
+            string key = _draftKey, text = _draftText;
+            bool changed = HasDraft;
+            DropDraft();
+            if (!changed) return;
+            if (key == ID_KEY)
+            {
+                Rename(index, text);
+                return;
+            }
+            if (_pendingEntry == index && _pendingKey == key && text.Trim().Length > 0) _pendingKey = null;
+            Edit?.Invoke("설정 수정", d => SetSetting(d, index, key, text));
+        }
+
+        /// <summary>
+        /// 쓰던 설정 값을 문서에 넣지 않고 버린다. 문서를 새로 읽을 때 부른다.
+        /// 입력값은 없으며, 쓰던 값을 비운다.
+        /// </summary>
+        public void DropDraft()
+        {
+            _draftEntry = -1;
+            _draftDone = false;
+        }
+
+        /// <summary>
+        /// 글 칸의 입력을 끝낸다. 글 칸은 화면에서의 순서로 쓰던 글을 기억하므로, 보이는 내용이 바뀌기 전에 끝내야 앞의 글이 다른 줄에 들어가지 않는다.
+        /// 입력값은 없으며, 키보드 입력을 받는 칸을 비운다.
+        /// </summary>
+        public static void StopTyping()
+        {
+            GUIUtility.keyboardControl = 0;
+            EditorGUIUtility.editingTextField = false;
+        }
+
+        /// <summary>
+        /// 항목의 구조나 순서를 바꾼다. 쓰던 글이 바뀐 자리의 다른 줄에 들어가지 않게 먼저 입력을 끝낸다.
+        /// label과 action을 사용하며, 쓰던 값을 넣고 Edit를 부른다.
+        /// </summary>
+        private void Change(string label, Action<DialogueSourceDocument> action)
+        {
+            CommitDraft();
+            StopTyping();
+            Edit?.Invoke(label, action);
+        }
+
+        /// <summary>
+        /// 설정 값이나 ID를 쓰는 칸을 그린다. Enter를 누르거나 칸을 벗어나면 쓰기 시작한 항목에 확정된다. 긴 글 설정은 여러 줄로 보인다.
+        /// index(항목), key(설정 이름), value(지금 값)를 사용하며, 쓰던 값을 바꾼다.
+        /// </summary>
+        private void DrawField(int index, string key, string value)
+        {
+            bool drafting = _draftEntry == index && _draftKey == key;
+            string shown = drafting ? _draftText : value;
+            string control = FIELD_CONTROL + key;
+            string text;
+            if (IsLong(key))
+            {
+                Rect rect = GUILayoutUtility.GetRect(new GUIContent(shown + "\n "), _wrap, GUILayout.ExpandWidth(true));
+                GUI.SetNextControlName(control);
+                text = EditorGUI.TextField(rect, shown, _wrap);
+            }
+            else
+            {
+                GUI.SetNextControlName(control);
+                text = EditorGUILayout.TextField(key, shown);
+            }
+            if (text != shown)
+            {
+                if (!drafting)
+                {
+                    CommitDraft();
+                    _draftEntry = index;
+                    _draftKey = key;
+                    _draftOld = value;
+                }
+                _draftText = text;
+                return;
+            }
+            if (drafting && Event.current.type != EventType.Layout)
+                _draftDone = !EditorGUIUtility.editingTextField || GUI.GetNameOfFocusedControl() != control;
         }
 
         /// <summary>
@@ -51,7 +164,7 @@ namespace EyeMaze
         private static void DrawHelp()
         {
             EditorGUILayout.HelpBox(
-                "노드나 줄을 클릭하면 여기서 고친다.\n\n" +
+                "노드나 줄을 클릭하면 여기서 고친다. 이 칸의 왼쪽 경계를 끌면 너비가 바뀐다.\n\n" +
                 "· 휠: 확대·축소, Space+끌기, 가운데 단추, Alt+끌기: 화면 이동, F: 모두 보기\n" +
                 "· 빈 곳 끌기: 범위 선택, Shift+클릭: 노드 더하기·빼기. 고른 노드를 끌면 함께 옮겨진다.\n" +
                 "· 노드 오른쪽 아래 모서리를 끌면 크기가 바뀐다. 우클릭 '크기 자동으로'로 되돌린다. 빈 곳 우클릭으로 모든 노드의 위치와 크기를 한꺼번에 되돌린다.\n" +
@@ -131,7 +244,7 @@ namespace EyeMaze
         {
             DialogueSourceEntry e = doc.Entries[index];
             EditorGUILayout.BeginHorizontal();
-            string id = EditorGUILayout.DelayedTextField("ID", e.Id);
+            DrawField(index, ID_KEY, e.Id);
             if (e.Section == DialogueSourceDocument.SECTION_LINE && GUILayout.Button("▼", EditorStyles.miniButton, GUILayout.Width(22f)))
             {
                 var menu = new GenericMenu();
@@ -143,7 +256,6 @@ namespace EyeMaze
                 menu.ShowAsContext();
             }
             EditorGUILayout.EndHorizontal();
-            if (id != e.Id) Rename(index, id);
         }
 
         /// <summary>
@@ -153,7 +265,7 @@ namespace EyeMaze
         private void Rename(int index, string id)
         {
             string error = null;
-            Edit?.Invoke("ID 변경", d => error = DialogueSourceEdits.Rename(d, index, id));
+            Change("ID 변경", d => error = DialogueSourceEdits.Rename(d, index, id));
             if (error != null) Notify?.Invoke(error);
         }
 
@@ -172,7 +284,7 @@ namespace EyeMaze
                     : e.Section == DialogueSourceDocument.SECTION_FLAG ? "파편 조사·설명 글"
                     : "반응 글";
                 EditorGUILayout.LabelField(label);
-                string text = EditorGUILayout.TextArea(e.Text, _wrap, GUILayout.MinHeight(48f));
+                string text = EditorGUILayout.TextArea(e.Text, _wrap, GUILayout.MinHeight(e.Section == DialogueSourceDocument.SECTION_FLAG ? FLAG_TEXT_HEIGHT : 48f));
                 if (text != e.Text) Edit?.Invoke("대사 수정", d => d.Entries[index].SetText(Flatten(text)));
                 return;
             }
@@ -187,12 +299,15 @@ namespace EyeMaze
             {
                 int k = t;
                 EditorGUILayout.BeginHorizontal();
-                string text = EditorGUILayout.TextArea(e.Texts[k], _wrap, GUILayout.MinHeight(34f));
+                // 아래 단추가 줄을 옮기거나 지운 뒤의 글과 견주면 앞의 글을 다시 써넣게 되므로, 그리기 전의 글과 견준다.
+                string before = e.Texts[k];
+                GUI.SetNextControlName(TEXT_CONTROL + k);
+                string text = EditorGUILayout.TextArea(before, _wrap, GUILayout.MinHeight(34f));
                 EditorGUILayout.BeginVertical(GUILayout.Width(22f));
                 if (GUILayout.Button("↑", EditorStyles.miniButton) && k > 0)
-                    Edit?.Invoke("대사 순서", d => Swap(d.Entries[index].Texts, k, k - 1));
+                    Change("대사 순서", d => Swap(d.Entries[index].Texts, k, k - 1));
                 if (GUILayout.Button("↓", EditorStyles.miniButton) && k < e.Texts.Count - 1)
-                    Edit?.Invoke("대사 순서", d => Swap(d.Entries[index].Texts, k, k + 1));
+                    Change("대사 순서", d => Swap(d.Entries[index].Texts, k, k + 1));
                 if (e.Section == DialogueSourceDocument.SECTION_LINE)
                 {
                     string currentSound = k == 0 ? e.Get("sound") : "";
@@ -201,12 +316,25 @@ namespace EyeMaze
                         ShowSoundMenu(index, k, currentSound);
                 }
                 if (GUILayout.Button("✕", EditorStyles.miniButton))
-                    Edit?.Invoke("대사 삭제", d => d.Entries[index].Texts.RemoveAt(k));
+                    Change("대사 삭제", d => d.Entries[index].Texts.RemoveAt(k));
                 EditorGUILayout.EndVertical();
                 EditorGUILayout.EndHorizontal();
-                if (text != e.Texts[k]) Edit?.Invoke("대사 수정", d => SetParagraph(d.Entries[index], k, text));
+                if (text == before) continue;
+                Edit?.Invoke("대사 수정", d => SetParagraph(d.Entries[index], k, text));
+                if (!text.Contains("\n")) continue;
+                // 글 칸에는 나누기 전의 글이 남아 있어, 그대로 이어 쓰면 나눈 글이 한 번 더 들어간다.
+                StopTyping();
+                // 입력을 주면 글이 모두 선택되므로, 지워질 글이 없는 빈 줄에만 준다.
+                if (doc.Entries[index].Texts[k + 1].Length == 0) _focusText = k + 1;
+                break;
             }
-            if (GUILayout.Button("+ 줄 추가")) Edit?.Invoke("대사 추가", d => d.Entries[index].Texts.Add("새 대사"));
+            if (_focusText >= 0 && Event.current.type == EventType.Repaint)
+            {
+                EditorGUI.FocusTextInControl(TEXT_CONTROL + _focusText);
+                _focusText = -1;
+                HandleUtility.Repaint();
+            }
+            if (GUILayout.Button("+ 줄 추가")) Change("대사 추가", d => d.Entries[index].Texts.Add("새 대사"));
             if (e.Settings.Count > 0 && e.Texts.Count > 1)
                 EditorGUILayout.HelpBox("설정은 첫 줄에만 붙는다.", MessageType.None);
         }
@@ -222,24 +350,20 @@ namespace EyeMaze
             foreach (DialogueSourceSetting s in e.Settings.ToArray())
             {
                 string key = s.Key;
+                if (IsLong(key)) EditorGUILayout.LabelField(key);
                 EditorGUILayout.BeginHorizontal();
-                string value = EditorGUILayout.DelayedTextField(key, s.Value);
+                DrawField(index, key, s.Value);
                 List<string> options = OptionsOf(doc, key, e);
                 if (options != null && GUILayout.Button("▼", EditorStyles.miniButton, GUILayout.Width(22f))) ShowOptions(doc, index, key, options);
-                if (GUILayout.Button("✕", EditorStyles.miniButton, GUILayout.Width(22f))) Edit?.Invoke("설정 삭제", d => d.Entries[index].Set(key, ""));
+                if (GUILayout.Button("✕", EditorStyles.miniButton, GUILayout.Width(22f))) Change("설정 삭제", d => d.Entries[index].Set(key, ""));
                 EditorGUILayout.EndHorizontal();
-                if (value != s.Value) Edit?.Invoke("설정 수정", d => SetSetting(d, index, key, value));
             }
 
             if (_pendingEntry == index && _pendingKey != null && !e.Settings.Exists(s => s.Key == _pendingKey))
             {
                 string key = _pendingKey;
-                string value = EditorGUILayout.DelayedTextField(key, "");
-                if (value.Trim().Length > 0)
-                {
-                    _pendingKey = null;
-                    Edit?.Invoke("설정 추가", d => SetSetting(d, index, key, value));
-                }
+                if (IsLong(key)) EditorGUILayout.LabelField(key);
+                DrawField(index, key, "");
             }
 
             if (EditorGUILayout.DropdownButton(new GUIContent("+ 설정 추가"), FocusType.Passive))
@@ -251,12 +375,18 @@ namespace EyeMaze
                     string k = key;
                     List<string> options = OptionsOf(doc, k, e);
                     if (options != null && options.Count > 0)
-                        foreach (string option in options) { string v = option; menu.AddItem(new GUIContent($"{k}/{v}"), false, () => Edit?.Invoke("설정 추가", d => SetSetting(d, index, k, v))); }
+                        foreach (string option in options) { string v = option; menu.AddItem(new GUIContent($"{k}/{v}"), false, () => Change("설정 추가", d => SetSetting(d, index, k, v))); }
                     else menu.AddItem(new GUIContent(k), false, () => { _pendingKey = k; _pendingEntry = index; });
                 }
                 menu.ShowAsContext();
             }
         }
+
+        /// <summary>
+        /// 긴 글을 쓰는 설정인지 본다.
+        /// key를 사용하며, 여러 줄로 보일 설정이면 true를 반환한다.
+        /// </summary>
+        private static bool IsLong(string key) => Array.IndexOf(LONG_KEYS, key) >= 0;
 
         /// <summary>
         /// 설정 값을 바꾼다. goto나 ending은 결과 분기 조건이 없을 때 서로를 비우는 연결 규칙을 따른다.
@@ -311,7 +441,7 @@ namespace EyeMaze
             menu.AddItem(new GUIContent(NONE), current.Length == 0, () =>
             {
                 int selected = index;
-                Edit?.Invoke("효과음 해제", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, ""));
+                Change("효과음 해제", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, ""));
                 SelectRequested?.Invoke(selected);
             });
             menu.AddSeparator("");
@@ -321,7 +451,7 @@ namespace EyeMaze
                 menu.AddItem(new GUIContent(cue), cue == current, () =>
                 {
                     int selected = index;
-                    Edit?.Invoke("효과음 지정", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, cue));
+                    Change("효과음 지정", d => selected = DialogueSourceEdits.SetLineSound(d, index, textIndex, cue));
                     SelectRequested?.Invoke(selected);
                 });
             }
@@ -339,7 +469,7 @@ namespace EyeMaze
             foreach (string option in options)
             {
                 string v = option;
-                menu.AddItem(new GUIContent(v), v == current, () => Edit?.Invoke("설정 수정", d => SetSetting(d, index, key, v)));
+                menu.AddItem(new GUIContent(v), v == current, () => Change("설정 수정", d => SetSetting(d, index, key, v)));
             }
             menu.ShowAsContext();
         }
@@ -360,20 +490,20 @@ namespace EyeMaze
                 EditorGUILayout.BeginVertical(GUILayout.Width(44f));
                 bool thought = GUILayout.Toggle(e.Get("speaker") == DialogueScript.PlayerSpeaker, "생각", EditorStyles.miniButton);
                 EditorGUILayout.BeginHorizontal();
-                if (GUILayout.Button("↑", EditorStyles.miniButtonLeft)) Edit?.Invoke("반응 순서", d => DialogueSourceEdits.MoveReply(d, reply, -1));
-                if (GUILayout.Button("↓", EditorStyles.miniButtonRight)) Edit?.Invoke("반응 순서", d => DialogueSourceEdits.MoveReply(d, reply, 1));
+                if (GUILayout.Button("↑", EditorStyles.miniButtonLeft)) Change("반응 순서", d => DialogueSourceEdits.MoveReply(d, reply, -1));
+                if (GUILayout.Button("↓", EditorStyles.miniButtonRight)) Change("반응 순서", d => DialogueSourceEdits.MoveReply(d, reply, 1));
                 EditorGUILayout.EndHorizontal();
                 EditorGUILayout.BeginHorizontal();
                 if (GUILayout.Button("…", EditorStyles.miniButtonLeft)) SelectRequested?.Invoke(reply);
-                if (GUILayout.Button("✕", EditorStyles.miniButtonRight)) Edit?.Invoke("반응 삭제", d => DialogueSourceEdits.Remove(d, reply));
+                if (GUILayout.Button("✕", EditorStyles.miniButtonRight)) Change("반응 삭제", d => DialogueSourceEdits.Remove(d, reply));
                 EditorGUILayout.EndHorizontal();
                 EditorGUILayout.EndVertical();
                 EditorGUILayout.EndHorizontal();
                 if (text != e.Text) Edit?.Invoke("반응 수정", d => d.Entries[reply].SetText(Flatten(text)));
                 if (thought != (e.Get("speaker") == DialogueScript.PlayerSpeaker))
-                    Edit?.Invoke("반응 화자", d => d.Entries[reply].Set("speaker", thought ? DialogueScript.PlayerSpeaker : ""));
+                    Change("반응 화자", d => d.Entries[reply].Set("speaker", thought ? DialogueScript.PlayerSpeaker : ""));
             }
-            if (GUILayout.Button("+ 반응 추가")) Edit?.Invoke("반응 추가", d => DialogueSourceEdits.AddReply(d, index, -1));
+            if (GUILayout.Button("+ 반응 추가")) Change("반응 추가", d => DialogueSourceEdits.AddReply(d, index, -1));
         }
 
         /// <summary>
@@ -390,7 +520,7 @@ namespace EyeMaze
             if (GUILayout.Button("+ 선택지 추가"))
             {
                 int added = -1;
-                Edit?.Invoke("선택지 추가", d => added = DialogueSourceEdits.AddChoice(d, index));
+                Change("선택지 추가", d => added = DialogueSourceEdits.AddChoice(d, index));
                 if (added >= 0) SelectRequested?.Invoke(added);
             }
         }
@@ -432,7 +562,7 @@ namespace EyeMaze
         private void Move(DialogueSourceDocument doc, int index, int direction)
         {
             int moved = index;
-            Edit?.Invoke("순서 변경", d => moved = DialogueGraphView.MoveEntry(d, index, direction));
+            Change("순서 변경", d => moved = DialogueGraphView.MoveEntry(d, index, direction));
             SelectRequested?.Invoke(moved);
         }
 

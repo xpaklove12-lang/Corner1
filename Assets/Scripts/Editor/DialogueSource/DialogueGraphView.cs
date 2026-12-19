@@ -224,8 +224,15 @@ namespace EyeMaze
             Event e = Event.current;
             Vector2 windowMouse = e.mousePosition;
             e.mousePosition = windowMouse - rect.position;
+            int entries = doc.Entries.Count;
             HandleInput(e, rect, editable);
             e.mousePosition = windowMouse;
+            if (doc.Entries.Count != entries)
+            {
+                // 방금 지우거나 더한 항목을 앞의 노드로 그리지 않게 다시 만든다.
+                Build();
+                CollectEdges();
+            }
             if (_styleZoom != _state.Zoom) EnsureStyles();
 
             EditorGUI.DrawRect(rect, BACKGROUND);
@@ -243,6 +250,9 @@ namespace EyeMaze
             GUI.Label(new Rect(rect.width - 64f, rect.height - 20f, 60f, 18f), $"{Mathf.RoundToInt(_state.Zoom * 100f)}%", EditorStyles.miniLabel);
             GUI.EndClip();
         }
+
+        /// <summary>노드 화면이 키보드 입력을 받는지. 이때는 입력 중인 글 칸이 없다</summary>
+        public bool HasFocus => GUIUtility.keyboardControl == _control;
 
         /// <summary>
         /// 누르고 있던 키 상태를 푼다. 창이 포커스를 잃으면 키를 뗀 신호가 오지 않으므로 창이 부른다.
@@ -1452,6 +1462,8 @@ namespace EyeMaze
             _inlineIndex = item.TextIndex;
             _inlineValue = item.TextIndex < e.Texts.Count ? e.Texts[item.TextIndex] : "";
             _inlineFocus = true;
+            // 앞에서 고치던 줄의 글이 이 줄의 글 칸에 남지 않게 한다.
+            DialogueEntryInspector.StopTyping();
         }
 
         /// <summary>
@@ -1534,10 +1546,12 @@ namespace EyeMaze
             float h = Mathf.Max(r.height, _inlineStyle.CalcHeight(new GUIContent(_inlineValue), r.width) + 4f);
             GUI.SetNextControlName(INLINE_CONTROL);
             _inlineValue = EditorGUI.TextArea(new Rect(r.x, r.y, r.width, h), _inlineValue, _inlineStyle);
-            if (!_inlineFocus) return;
+            // 입력이 없는 채로 한 번 그려 앞의 글을 비운 뒤에 입력을 준다.
+            if (!_inlineFocus || Event.current.type != EventType.Repaint) return;
             GUI.FocusControl(INLINE_CONTROL);
             EditorGUI.FocusTextInControl(INLINE_CONTROL);
             _inlineFocus = false;
+            HandleUtility.Repaint();
         }
 
         /// <summary>

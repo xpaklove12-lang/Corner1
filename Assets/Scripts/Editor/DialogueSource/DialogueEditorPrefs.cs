@@ -9,7 +9,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 마지막으로 쓴 CSV 해시를 UserSettings/DialogueEditor.json에 둔다.
+    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 속성 칸의 너비, 마지막으로 쓴 CSV 해시를 UserSettings/DialogueEditor.json에 둔다.
     /// UserSettings는 Git에 올라가지 않으므로 Markdown 원본과 팀 설정에 섞이지 않는다.
     /// </summary>
     [Serializable]
@@ -55,10 +55,13 @@ namespace EyeMaze
         [SerializeField] private List<CsvRecord> _csvs = new List<CsvRecord>();
         [SerializeField] private List<ScenarioLink> _scenarios = new List<ScenarioLink>();
         [SerializeField] private string _lastDoc = "";
+        [SerializeField] private float _inspectorWidth = 420f;
 
         private static DialogueEditorPrefs _instance;
 
         public string LastDoc { get => _lastDoc; set { _lastDoc = value ?? ""; Save(); } }
+        /// <summary>오른쪽 속성 칸의 너비. 끄는 동안 계속 바뀌므로 파일에는 Save를 불러야 쓴다</summary>
+        public float InspectorWidth { get => _inspectorWidth; set => _inspectorWidth = value; }
 
         /// <summary>
         /// 설정 파일을 한 번 읽어 둔다.

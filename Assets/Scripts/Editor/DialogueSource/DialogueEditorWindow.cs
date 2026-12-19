@@ -16,7 +16,10 @@ namespace EyeMaze
     public class DialogueEditorWindow : EditorWindow
     {
         private const float LIST_WIDTH = 190f;
-        private const float INSPECTOR_WIDTH = 340f;
+        private const float MIN_INSPECTOR_WIDTH = 280f;
+        private const float MIN_GRAPH_WIDTH = 200f;
+        // 속성 칸의 왼쪽 경계를 잡을 수 있는 너비
+        private const float SPLITTER_WIDTH = 8f;
         private const float ISSUES_HEIGHT = 120f;
         private const double POLL_INTERVAL = 0.5;
         private const double UNDO_MERGE_SECONDS = 1.5;
@@ -58,7 +61,7 @@ namespace EyeMaze
         {
             wantsMouseMove = true;
             saveChangesMessage = "대사 Markdown에 저장하지 않은 수정이 있다. 저장할까?";
-            _graph = new DialogueGraphView { Edit = Edit, DeleteRequested = Delete };
+            _graph = new DialogueGraphView { Edit = EditFromGraph, DeleteRequested = Delete };
             _inspector = new DialogueEntryInspector { Edit = Edit, DeleteRequested = Delete, SelectRequested = Select, Notify = Notify };
             AssemblyReloadEvents.beforeAssemblyReload += Stash;
             if (_doc != null) return;
@@ -92,9 +95,12 @@ namespace EyeMaze
             DrawToolbar();
             float top = EditorStyles.toolbar.fixedHeight;
             float issues = _issues.Count + _warnings.Count > 0 ? ISSUES_HEIGHT : 0f;
+            float side = InspectorWidth();
+            // 노드 화면이 누른 것을 먼저 가져가지 않게 경계부터 처리한다.
+            HandleSplitter(new Rect(position.width - side - SPLITTER_WIDTH * 0.5f, top, SPLITTER_WIDTH, position.height - top));
             var list = new Rect(0f, top, LIST_WIDTH, position.height - top);
-            var graph = new Rect(LIST_WIDTH, top, position.width - LIST_WIDTH - INSPECTOR_WIDTH, position.height - top - issues);
-            var inspector = new Rect(position.width - INSPECTOR_WIDTH + 4f, top + 4f, INSPECTOR_WIDTH - 8f, position.height - top - 8f);
+            var graph = new Rect(LIST_WIDTH, top, position.width - LIST_WIDTH - side, position.height - top - issues);
+            var inspector = new Rect(position.width - side + 4f, top + 4f, side - 8f, position.height - top - 8f);
 
             DrawList(list);
             if (_doc != null)
@@ -105,13 +111,15 @@ namespace EyeMaze
                 if (!_editable) DrawBanner(graph, "Markdown 문법 오류로 읽기 전용이다. Obsidian에서 고쳐 저장하면 다시 읽는다.");
                 if (issues > 0) DrawIssues(new Rect(graph.x, graph.yMax, graph.width, issues));
                 _inspector.Draw(inspector, _doc, _selected, _editable);
+                bool unsaved = _dirty || _inspector.HasDraft;
+                if (hasUnsavedChanges != unsaved) hasUnsavedChanges = unsaved;
             }
             else
             {
                 EditorGUI.DrawRect(graph, new Color(0.15f, 0.15f, 0.16f));
                 GUI.Label(new Rect(graph.x + 12f, graph.y + 12f, graph.width - 24f, 40f), $"{DialogueSourcePublisher.SOURCE_FOLDER}에 Markdown 대사 문서가 없다. 왼쪽에서 CSV로 만든다.", EditorStyles.whiteLabel);
             }
-            EditorGUI.DrawRect(new Rect(position.width - INSPECTOR_WIDTH, top, 1f, position.height - top), new Color(0f, 0f, 0f, 0.4f));
+            EditorGUI.DrawRect(new Rect(position.width - side, top, 1f, position.height - top), new Color(0f, 0f, 0f, 0.4f));
         }
 
         public override void SaveChanges()
@@ -125,6 +133,7 @@ namespace EyeMaze
         /// </summary>
         private void Stash()
         {
+            _inspector?.CommitDraft();
             if (_doc == null || !_dirty) return;
             SessionState.SetString(STASH_PATH, _path);
             SessionState.SetString(STASH_TEXT, DialogueMarkdown.Write(_doc, null));
@@ -153,6 +162,46 @@ namespace EyeMaze
         // ---------------------------------------------------------------- 그리기
 
         /// <summary>
+        /// 속성 칸의 너비를 구한다. 창이 좁으면 노드 화면이 남을 만큼 줄인다.
+        /// 저장한 너비와 창 너비를 사용하며, 너비를 반환한다.
+        /// </summary>
+        private float InspectorWidth() =>
+            Mathf.Clamp(DialogueEditorPrefs.Instance.InspectorWidth, MIN_INSPECTOR_WIDTH, Mathf.Max(MIN_INSPECTOR_WIDTH, position.width - LIST_WIDTH - MIN_GRAPH_WIDTH));
+
+        /// <summary>
+        /// 노드 화면과 속성 칸 사이의 경계를 좌우로 끌어 속성 칸의 너비를 바꾼다. 놓으면 개인 설정에 저장한다.
+        /// rect(경계를 잡는 자리)와 마우스 입력을 사용하며, 저장한 너비를 바꾼다.
+        /// </summary>
+        private void HandleSplitter(Rect rect)
+        {
+            EditorGUIUtility.AddCursorRect(rect, MouseCursor.ResizeHorizontal);
+            int id = GUIUtility.GetControlID(FocusType.Passive);
+            Event e = Event.current;
+            switch (e.GetTypeForControl(id))
+            {
+                case EventType.MouseDown:
+                    if (e.button != 0 || !rect.Contains(e.mousePosition)) return;
+                    GUIUtility.hotControl = id;
+                    e.Use();
+                    break;
+                case EventType.MouseDrag:
+                    if (GUIUtility.hotControl != id) return;
+                    DialogueEditorPrefs.Instance.InspectorWidth = position.width - e.mousePosition.x;
+                    // 창 밖까지 끌어도 보이는 너비만 기억한다.
+                    DialogueEditorPrefs.Instance.InspectorWidth = InspectorWidth();
+                    e.Use();
+                    Repaint();
+                    break;
+                case EventType.MouseUp:
+                    if (GUIUtility.hotControl != id) return;
+                    GUIUtility.hotControl = 0;
+                    DialogueEditorPrefs.Instance.Save();
+                    e.Use();
+                    break;
+            }
+        }
+
+        /// <summary>
         /// 위쪽 도구 막대를 그린다. 저장, 게임에 반영, 다시 읽기, 모두 보기, 폴더 열기와 상태 글이 있다.
         /// 입력값은 없다.
         /// </summary>
@@ -163,7 +212,7 @@ namespace EyeMaze
             GUILayout.Label(_doc != null ? Path.GetFileName(_path) + (_dirty ? " *" : "") : "문서 없음", EditorStyles.boldLabel, GUILayout.Width(LIST_WIDTH - 8f));
             using (new EditorGUI.DisabledScope(_doc == null))
             {
-                using (new EditorGUI.DisabledScope(!_editable || !_dirty))
+                using (new EditorGUI.DisabledScope(!_editable || !(_dirty || _inspector.HasDraft)))
                     if (GUILayout.Button("저장 (Ctrl+S)", EditorStyles.toolbarButton)) deferred = () => Save();
                 using (new EditorGUI.DisabledScope(!_editable))
                     if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) deferred = Publish;
@@ -188,6 +237,7 @@ namespace EyeMaze
             // 모달 대화상자를 띄울 수 있는 동작은 레이아웃 그룹을 닫은 뒤 실행해 IMGUI 스택 깨짐을 막는다.
             if (deferred != null)
             {
+                _inspector.CommitDraft();
                 deferred();
                 GUIUtility.ExitGUI();
             }
@@ -305,6 +355,8 @@ namespace EyeMaze
         /// </summary>
         private void Load(string path, bool keepSelection = false)
         {
+            _inspector.DropDraft();
+            StopTyping();
             _path = path;
             _diskText = File.ReadAllText(path, Utf8);
             _diskTime = File.GetLastWriteTimeUtc(path);
@@ -371,7 +423,8 @@ namespace EyeMaze
         {
             if (_doc == null || !_editable) return false;
             _graph.CommitInlineEdit();
-            GUI.FocusControl(null);
+            _inspector.CommitDraft();
+            StopTyping();
             DialogueSourceEntry selectedEntry = _selected >= 0 && _selected < _doc.Entries.Count ? _doc.Entries[_selected] : null;
             DialogueSourceEdits.OrderByFlow(_doc);
             if (selectedEntry != null) _selected = _doc.Entries.IndexOf(selectedEntry);
@@ -576,6 +629,7 @@ namespace EyeMaze
             _diskTime = time;
             string text = File.ReadAllText(_path, Utf8);
             if (text == _diskText || text == _keptOver) return;
+            _inspector.CommitDraft();
             if (!_dirty)
             {
                 Load(_path, true);
@@ -599,6 +653,7 @@ namespace EyeMaze
         /// </summary>
         private bool ConfirmLeave()
         {
+            _inspector.CommitDraft();
             if (!_dirty) return true;
             int answer = EditorUtility.DisplayDialogComplex("저장하지 않은 수정", $"{Path.GetFileName(_path)}에 저장하지 않은 수정이 있다.", "저장", "취소", "버리기");
             if (answer == 0) return Save();
@@ -606,6 +661,26 @@ namespace EyeMaze
         }
 
         // ---------------------------------------------------------------- 수정
+
+        /// <summary>
+        /// 속성 칸과 노드의 글 칸 입력을 끝낸다. 노드 화면이 입력을 받고 있으면 단축키를 이어 쓰게 그대로 둔다.
+        /// 입력값은 없으며, 키보드 입력을 받는 칸을 비운다.
+        /// </summary>
+        private void StopTyping()
+        {
+            if (!_graph.HasFocus) DialogueEntryInspector.StopTyping();
+        }
+
+        /// <summary>
+        /// 노드 화면에서 문서를 고친다. 속성 칸에 쓰던 글이 자리가 바뀐 다른 줄에 들어가지 않게 먼저 넣고 입력을 끝낸다.
+        /// label과 action을 사용하며, 쓰던 값을 넣고 Edit를 부른다.
+        /// </summary>
+        private void EditFromGraph(string label, Action<DialogueSourceDocument> action)
+        {
+            _inspector.CommitDraft();
+            StopTyping();
+            Edit(label, action);
+        }
 
         /// <summary>
         /// 문서를 고친다. 고치기 전 글을 되돌리기 기록에 남기고, 같은 항목을 잇달아 같은 방식으로 고치면 한 번으로 묶는다.
@@ -658,6 +733,8 @@ namespace EyeMaze
             to.Add(DialogueMarkdown.Write(_doc, null));
             string text = from[from.Count - 1];
             from.RemoveAt(from.Count - 1);
+            _inspector.DropDraft();
+            StopTyping();
             _doc = DialogueMarkdown.Parse(text, null);
             _undoLabel = "";
             MarkEdited();
@@ -673,6 +750,8 @@ namespace EyeMaze
         private void Delete(int index)
         {
             if (_doc == null || !_editable || index < 0 || index >= _doc.Entries.Count) return;
+            _inspector.CommitDraft();
+            StopTyping();
             DialogueSourceEntry e = _doc.Entries[index];
             List<int> refs = DialogueSourceEdits.ReferencesTo(_doc, index);
             if (refs.Count > 0)
@@ -700,7 +779,12 @@ namespace EyeMaze
         /// </summary>
         private void Select(int index)
         {
-            if (index != _selected) GUI.FocusControl(null);
+            if (index != _selected)
+            {
+                // 쓰던 값을 앞 항목에 넣고 입력을 끝낸 뒤에 옮긴다.
+                _inspector.CommitDraft();
+                StopTyping();
+            }
             _selected = index;
             Repaint();
         }
