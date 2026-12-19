@@ -67,6 +67,8 @@ namespace EyeMaze
         [SerializeField] private Color _openBack = new Color(1f, 1f, 1f, 0.32f);
         [Tooltip("검색에 들어가며 빛나는 칸의 바탕")]
         [SerializeField] private Color _glowBack = new Color(0.9f, 0.93f, 0.94f);
+        [Tooltip("기계에 눈이 없어 값을 고를 수 없을 때 칸 전체를 흐리게 하는 비율. 1이면 흐려지지 않는다")]
+        [SerializeField, Range(0f, 1f)] private float _lockedAlpha = 0.45f;
 
         // 목록을 펼친 카테고리 번호. 닫혀 있으면 -1이다.
         private int _open = NONE;
@@ -75,13 +77,11 @@ namespace EyeMaze
         public bool IsOpen => _open != NONE;
 
         /// <summary>
-        /// 칸의 이름과 고른 값을 현재 언어로 쓴다. 보이지 않게 할 때는 목록도 닫는다.
-        /// visible과 picks(카테고리마다 고른 값 번호, 비웠으면 -1)를 사용하며, 칸의 글과 표시 여부를 바꾼다.
+        /// 칸의 이름과 고른 값을 현재 언어로 쓴다.
+        /// picks(카테고리마다 고른 값 번호, 비웠으면 -1)를 사용하며, 칸과 펼친 목록의 글을 바꾼다.
         /// </summary>
-        public void Show(bool visible, int[] picks)
+        public void Show(int[] picks)
         {
-            if (gameObject.activeSelf != visible) gameObject.SetActive(visible);
-            if (!visible) _open = NONE;
             for (int i = 0; i < _cells.Length; i++)
             {
                 PassengerManifest.Category category = _manifest.Categories[i];
@@ -128,18 +128,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 칸과 목록의 색을 칠한다.
-        /// picks, ray(가리킬 수 없을 때는 null), glow(검색에 들어가며 빛나는 카테고리, 없으면 -1)를 사용하며, 칸과 줄의 바탕색과 글자색을 바꾼다.
+        /// 칸과 목록의 색을 칠한다. 값을 고를 수 없으면 칸을 흐리게 한다.
+        /// picks, locked(고를 수 없는지), ray(가리킬 수 없을 때는 null), glow(검색에 들어가며 빛나는 카테고리, 없으면 -1)를 사용하며, 칸과 줄의 바탕색과 글자색을 바꾼다.
         /// </summary>
-        public void Paint(int[] picks, Ray? ray, int glow)
+        public void Paint(int[] picks, bool locked, Ray? ray, int glow)
         {
             int line = ray.HasValue ? OptionAt(ray.Value) : NONE;
             int cell = ray.HasValue && line == NONE ? CellAt(ray.Value) : NONE;
+            Color dim = new Color(1f, 1f, 1f, locked ? _lockedAlpha : 1f);
             for (int i = 0; i < _cells.Length; i++)
             {
-                _cells[i].Back.color = i == glow ? _glowBack : i == _open ? _openBack : i == cell ? _hoverBack : _idleBack;
-                _cells[i].Label.color = i == glow ? _glowInk : _unpickedInk;
-                _cells[i].Value.color = i == glow ? _glowInk : picks[i] == NONE ? _unpickedInk : _ink;
+                _cells[i].Back.color = dim * (i == glow ? _glowBack : i == _open ? _openBack : i == cell ? _hoverBack : _idleBack);
+                _cells[i].Label.color = dim * (i == glow ? _glowInk : _unpickedInk);
+                _cells[i].Value.color = dim * (i == glow ? _glowInk : picks[i] == NONE ? _unpickedInk : _ink);
             }
             if (!IsOpen) return;
             for (int i = 0; i < _options.Length; i++)

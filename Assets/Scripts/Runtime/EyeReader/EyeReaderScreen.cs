@@ -68,7 +68,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _count;
         [Tooltip("검색하는 동안 방금 들어간 값과 줄어드는 사람 수를 보이는 글")]
         [SerializeField] private TMP_Text _searchText;
-        [Tooltip("검색 버튼의 바탕. 미로를 보고 온 눈에서만 보이고, 고른 값이 없거나 이미 검색했으면 흐리다")]
+        [Tooltip("검색 버튼의 바탕. 기계에 눈이 없거나 지금 고른 값으로 이미 검색했으면 흐리다")]
         [SerializeField] private Image _searchBack;
         [Tooltip("검색 버튼의 글")]
         [SerializeField] private TMP_Text _searchButtonText;
@@ -76,7 +76,7 @@ namespace EyeMaze
         [SerializeField] private LightDustGraphic _dust;
         [Tooltip("빛 가루가 닿을 때 번쩍이는 명단 바탕. 가루는 이 그림의 가운데로 모인다")]
         [SerializeField] private Image _flash;
-        [Tooltip("명단의 줄. 맞는 사람이 줄보다 많으면 명단을 보이지 않고 값을 더 고르게 한다")]
+        [Tooltip("명단의 줄. 맞는 사람이 줄보다 많으면 줄 수만큼만 흐리게 보이고 값을 더 고르게 한다")]
         [SerializeField] private EyeReaderRow[] _rows = new EyeReaderRow[0];
         [Tooltip("검색이 끝났는데 남은 사람이 없거나 너무 많을 때 빈 명단에 나오는 글")]
         [SerializeField] private TMP_Text _noResult;
@@ -117,7 +117,7 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _searchingText;
         [Tooltip("검색이 끝났는데 명단에 남은 사람이 없을 때의 글")]
         [SerializeField, SceneText] private string _noResultText;
-        [Tooltip("검색이 끝났는데 남은 사람이 너무 많을 때의 글")]
+        [Tooltip("검색이 끝났는데 남은 사람이 너무 많을 때의 글. 흐려진 명단 아래에 나오고, 보일 사람이 없으면 명단 자리에 나온다")]
         [SerializeField, SceneText] private string _tooManyText;
         [Tooltip("입력한 이름이 맞았을 때 이름 라벨에 잠깐 나오는 글")]
         [SerializeField, SceneText] private string _approvedText;
@@ -133,18 +133,10 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _flashAlpha = 0.35f;
         [Tooltip("번쩍임이 가라앉는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _flashSeconds = 0.3f;
-        [Tooltip("값 하나가 들어가며 사람 수가 줄어드는 데 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _narrowSeconds = 0.4f;
-        [Tooltip("마지막 값이 들어가고 사람 수가 확정되어 후보가 나오기까지 걸리는 시간(초)")]
-        [SerializeField, Min(0.01f)] private float _searchSeconds = 1.4f;
         [Tooltip("줄어드는 동안 숫자가 바뀌는 간격(초)")]
         [SerializeField, Min(0.01f)] private float _countInterval = 0.04f;
-        [Tooltip("줄어드는 동안 숫자가 위아래로 튀는 정도. 0이면 튀지 않고 줄어들기만 한다")]
-        [SerializeField, Range(0f, 1f)] private float _countJitter = 0.35f;
-        [Tooltip("검색하는 동안 명단의 사람들이 바뀌는 간격(초)")]
-        [SerializeField, Min(0.01f)] private float _shuffleInterval = 0.05f;
-        [Tooltip("마지막 값이 들어간 뒤 명단이 멈추기 직전의 간격(초). 클수록 끝에서 느려진다")]
-        [SerializeField, Min(0.01f)] private float _shuffleEndInterval = 0.3f;
+        [Tooltip("값이 들어갈 때마다 안 맞는 사람을 줄에서 걸러 내는 연출")]
+        [SerializeField] private EyeReaderSieve _sieve = new EyeReaderSieve();
 
         [Header("해당 없음")]
         [Tooltip("글이 켜졌다 꺼지기를 한 번 하는 시간(초)")]
@@ -157,6 +149,8 @@ namespace EyeMaze
         [Header("색")]
         [SerializeField] private Color _ink = new Color(0.86f, 0.89f, 0.9f);
         [SerializeField] private Color _selectedInk = Color.white;
+        [Tooltip("맞는 사람이 아직 너무 많아 고를 수 없을 때, 남은 줄의 글자색")]
+        [SerializeField] private Color _unsettledInk = new Color(0.86f, 0.89f, 0.9f, 0.4f);
         [SerializeField] private Color _idleBack = new Color(1f, 1f, 1f, 0f);
         [SerializeField] private Color _hoverBack = new Color(1f, 1f, 1f, 0.07f);
         [SerializeField] private Color _selectedBack = new Color(1f, 1f, 1f, 0.2f);
@@ -181,6 +175,8 @@ namespace EyeMaze
         private readonly StringBuilder _builder = new StringBuilder();
         // 검색이 끝나 추려진 사람들의 명단 번호. 끝나기 전에는 비어 있다.
         private readonly List<int> _found = new List<int>();
+        // 맞는 사람이 아직 너무 많을 때 고를 수 없이 흐리게 보이는 사람들의 명단 번호
+        private readonly List<int> _unsettled = new List<int>();
         // 마우스로 가리킨 조각 번호와, 조사 글을 펼친 조각 번호. 없으면 -1이다.
         private int _hoveredFragment = NONE;
         private int _openFragment = NONE;
@@ -193,9 +189,6 @@ namespace EyeMaze
         private Ray? _pickRay;
         // 검색에 들어가는 중인 값의 순서(_used의 자리). 검색하는 중이 아니면 -1이다.
         private int _step = NONE;
-        // 검색하는 동안 줄마다 보일 사람을 뽑는 명단 번호들
-        private int[] _deck = new int[0];
-        private float _shuffleTimer;
         // 들어가는 중인 값이 빛나기 시작한 뒤의 시간, 가루로 부서졌는지, 가루가 명단에 다 닿았는지
         private float _travelTime;
         private bool _burst;
@@ -206,7 +199,6 @@ namespace EyeMaze
         // 줄어들기가 진행된 정도. 1이면 멈춰 있다.
         private float _countTime = 1f;
         private float _countTimer;
-        private float _countDuration = 1f;
         private int _person = NONE;
         private int _shownEye = NONE;
         // 마우스로 검색 버튼을 가리키고 있는지
@@ -217,35 +209,33 @@ namespace EyeMaze
         // 해당 없음 글이 나온 뒤의 시간
         private float _noResultTime;
 
-        /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 보이는 눈의 미로를 끝까지 보고 왔고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
-        private bool CanWrite => _reader.SelectedSeen && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
+        private bool CanWrite => _reader.HasEye && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
-        /// <summary>명단의 사람을 이름 라벨에 적을 수 있는지. 보이는 눈의 미로를 끝까지 보고 왔고, 아직 주인을 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
-        private bool CanChoose => _reader.SelectedSeen && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        /// <summary>명단의 사람을 이름 라벨에 적을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
+        private bool CanChoose => _reader.HasEye && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
-        /// <summary>카테고리 값을 고를 수 있는지. 미로를 보고 왔고 아직 주인을 맞히지 않은 눈에서, 검색하거나 판정을 알리는 중이 아닐 때다</summary>
-        private bool CanPick => _reader.SelectedSeen && _step == NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict && !_reader.IsLocked;
+        /// <summary>카테고리 값을 고를 수 있는지. 기계에 들었고 아직 주인을 맞히지 않은 눈에서, 검색하거나 판정을 알리는 중이 아닐 때다</summary>
+        private bool CanPick => _reader.HasEye && _step == NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict && !_reader.IsLocked;
 
-        /// <summary>검색 버튼을 누를 수 있는지. 값을 하나라도 골랐고, 고른 뒤 아직 검색하지 않았을 때다</summary>
-        private bool CanSearch => CanPick && _used.Count > 0 && !EyeReaderProgress.IsSearched(_reader.Selected);
+        /// <summary>검색 버튼을 누를 수 있는지. 지금 고른 값으로 아직 검색하지 않았을 때다. 값을 하나도 고르지 않아도 누를 수 있다. 미로를 보기 전에 검색한 눈은 보고 온 뒤 같은 값으로 다시 검색할 수 있어야 동료가 찾아온다</summary>
+        private bool CanSearch => CanPick && (!EyeReaderProgress.IsSearched(_reader.Selected) || FindsUnlisted());
 
         /// <summary>명단을 추리는 데 필요한 값의 수. 주인이 명단에 없는 눈은 알아낼 값이 더 적으면 그 수만큼만 고르면 된다</summary>
         private int NeededPicks => _reader.SelectedUnlistedPicks.Length > 0 ? Mathf.Min(_minPicks, _reader.SelectedUnlistedPicks.Length) : _minPicks;
 
-        /// <summary>고른 값이 적거나 맞는 사람이 줄보다 많아 명단을 보일 수 없는지</summary>
+        /// <summary>고른 값이 적거나 맞는 사람이 줄보다 많아 명단에서 고를 수 없는지</summary>
         private bool IsTooMany => _used.Count < NeededPicks || _matches > _rows.Length;
 
         /// <summary>보이는 눈의 검색이 끝나 사람이 추려졌는지</summary>
-        private bool IsNarrowed => _reader.SelectedSeen && _step == NONE && EyeReaderProgress.IsSearched(_reader.Selected);
+        private bool IsNarrowed => _reader.HasEye && _step == NONE && EyeReaderProgress.IsSearched(_reader.Selected);
 
-        /// <summary>마지막 값이 들어가는 중인지</summary>
-        private bool IsLastStep => _step == _used.Count - 1;
+        /// <summary>마지막 값이 들어가는 중인지. 남은 사람이 없어지면 뒤의 값은 넣지 않는다</summary>
+        private bool IsLastStep => _step == _used.Count - 1 || (!IsTooMany && MatchesAfter(_step + 1) == 0);
 
         void Start()
         {
             Loc.LanguageChanged += Refresh;
-            _deck = new int[_manifest.Passengers.Length];
-            for (int i = 0; i < _deck.Length; i++) _deck[i] = i;
             _dust.enabled = false;
             _numberText.alpha = 0f;
             PaintFlash(0f);
@@ -303,7 +293,7 @@ namespace EyeMaze
             if (_reader.IsLocked && IsNarrowed) TickNoResult(Time.deltaTime);
             // 펼친 목록과 글이 겹쳐 보이지 않게 잠시 숨긴다.
             else _noResult.enabled = !_picker.IsOpen;
-            _picker.Paint(_picks, _pickRay, _step != NONE && !_burst ? _used[_step] : NONE);
+            _picker.Paint(_picks, !_reader.HasEye, _pickRay, _step != NONE && !_burst ? _used[_step] : NONE);
             if (_verdictShown != _reader.ShowsVerdict) WriteNameLine();
             _voice.Show(_openFragment != NONE ? _reader.SelectedFragments[_openFragment] : "");
             Color searchBack = !CanSearch ? _enterIdleBack : _searchHovered ? _enterHoverBack : _enterReadyBack;
@@ -418,30 +408,37 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 값으로 검색을 시작한다. 도중에 눈을 넘기거나 물러나도 결과가 남도록 검색했다고 먼저 기억한다. 주인이 명단에 없는 눈에서 해당 없음이 처음 나올 검색이면 동료가 찾아올 때까지 입력을 막고 안내 글을 숨긴다.
-        /// 보이는 눈과 고른 값을 사용하며, 검색한 눈 기억을 바꾸고 조사 글을 접은 뒤 첫 값을 넣는다.
+        /// 보이는 눈과 고른 값을 사용하며, 검색한 눈 기억을 바꾸고 조사 글을 접은 뒤 첫 값을 넣는다. 고른 값이 없으면 바로 결과를 보인다.
         /// </summary>
         private void BeginSearch()
         {
             EyeReaderProgress.MarkSearched(_reader.Selected);
-            _shuffleTimer = 0f;
             _openFragment = NONE;
             if (FindsUnlisted())
             {
                 _reader.Lock();
                 _flow.GuidesHidden = true;
             }
+            if (_used.Count == 0)
+            {
+                // 명단으로 보낼 값이 없으니 연출 없이 값을 더 고르라고 알린다.
+                Refresh();
+                GameSound.Play(SoundCue.OrbWrong);
+                return;
+            }
+            _sieve.Begin(_manifest, _rows);
             Insert(0);
         }
 
         /// <summary>
         /// 이번 검색으로 눈의 주인이 명단에 없다는 것이 처음 드러나는지 본다.
-        /// 보이는 눈이 명단에 없는 눈인지와 고른 값의 수, _matches를 사용하며, 추릴 만큼 골랐는데 맞는 사람이 없으면 true를 반환한다. 고른 값이 눈의 주인과 맞는지는 보지 않는다.
+        /// 보이는 눈이 명단에 없는 눈인지와 미로를 보고 왔는지, 고른 값의 수, _matches를 사용하며, 보고 온 눈에서 추릴 만큼 골랐는데 맞는 사람이 없으면 true를 반환한다. 고른 값이 눈의 주인과 맞는지는 보지 않는다.
         /// </summary>
         private bool FindsUnlisted() =>
-            !EyeReaderProgress.FoundUnlisted && _reader.SelectedUnlisted && !IsTooMany && _matches == 0;
+            !EyeReaderProgress.FoundUnlisted && _reader.SelectedSeen && _reader.SelectedUnlisted && !IsTooMany && _matches == 0;
 
         /// <summary>
-        /// 고른 값 하나를 명단으로 보내기 시작한다. 사람 수는 가루가 닿은 뒤에 줄어든다.
+        /// 고른 값 하나를 명단으로 보내기 시작한다. 사람 수와 명단은 가루가 닿은 뒤에 줄어든다.
         /// step(몇 번째로 들어가는 값인지)을 사용하며, _step, 가루가 날아가는 상태, 사람 수가 줄어드는 상태, 화면 글을 바꾼다.
         /// </summary>
         private void Insert(int step)
@@ -454,28 +451,30 @@ namespace EyeMaze
             _countTo = RemainingCount(step + 1);
             _countTime = 0f;
             _countTimer = 0f;
-            _countDuration = IsLastStep ? _searchSeconds : _narrowSeconds;
             Refresh();
+            _sieve.Load(_used[step], _picks[_used[step]], IsLastStep);
         }
 
         /// <summary>
         /// 검색 연출을 끝낸 상태로 둔다.
-        /// 입력값은 없으며, _step과 _countTime, 빛 가루의 보이는지를 바꾼다.
+        /// 입력값은 없으며, _step과 _countTime, 빛 가루의 보이는지, 줄의 자리를 바꾼다.
         /// </summary>
         private void EndSteps()
         {
             _step = NONE;
             _countTime = 1f;
             _dust.enabled = false;
+            _sieve.End();
         }
 
         /// <summary>
-        /// 고른 값의 칸을 빛나게 했다가 빛 가루를 내어 명단으로 날리고, 다 닿으면 명단을 번쩍이며 줄이기 시작한다.
+        /// 고른 값의 칸을 빛나게 했다가 빛 가루를 내어 명단으로 날린다. 그동안 명단을 훑고, 다 닿으면 명단을 번쩍이며 거르기 시작한다.
         /// dt와 _glowSeconds, 카테고리 칸의 자리, 명단 바탕의 자리를 사용하며, _travelTime, _burst, _landed, 빛 가루, 번쩍임, 검색 글을 바꾼다.
         /// </summary>
         private void TickTravel(float dt)
         {
             _travelTime += dt;
+            _sieve.Scan(dt, _glowSeconds + _dust.Duration - _travelTime);
             if (_travelTime < _glowSeconds) return;
             if (!_burst)
             {
@@ -488,7 +487,6 @@ namespace EyeMaze
             if (t < _dust.Duration) return;
             _landed = true;
             _dust.enabled = false;
-            _shuffleTimer = 0f;
             PaintFlash(_flashAlpha);
             WriteSearchText();
             GameSound.Play(SoundCue.Select);
@@ -545,8 +543,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 검색을 한 프레임 진행한다. 고른 값의 가루가 명단에 닿은 뒤에만 사람 수와 명단을 빠르게 바꾸며 줄이고, 다 줄면 다음 값을 보내거나 맞는 사람을 보인다. 명단을 닫으면 바로 결과로 넘어간다.
-        /// dt와 _countDuration, 검색 설정을 사용하며, _countTime, _step, 사람 수와 검색 글, 명단의 줄과 번쩍임을 바꾼다.
+        /// 검색을 한 프레임 진행한다. 고른 값의 가루가 명단에 닿은 뒤에 안 맞는 사람을 걸러 내며 사람 수를 줄이고, 다 거르면 다음 값을 보내거나 맞는 사람을 보인다. 명단을 닫으면 바로 결과로 넘어간다.
+        /// dt와 _sieve, 검색 설정을 사용하며, _countTime, _step, 사람 수와 검색 글, 명단의 줄과 번쩍임을 바꾼다.
         /// </summary>
         private void TickSearch(float dt)
         {
@@ -563,9 +561,12 @@ namespace EyeMaze
                 TickTravel(dt);
                 return;
             }
-            _countTime = Mathf.MoveTowards(_countTime, 1f, dt / _countDuration);
-            if (_countTime >= 1f)
+            bool sieved = _sieve.Judge(dt);
+            _countTime = _sieve.Progress;
+            if (sieved)
             {
+                // 빠진 줄의 옅은 색이 다음에 나올 사람에게 남지 않게 한다.
+                PaintRows(NONE);
                 if (!IsLastStep)
                 {
                     Insert(_step + 1);
@@ -576,13 +577,10 @@ namespace EyeMaze
                 GameSound.Play(_found.Count > 0 ? SoundCue.RecordReturn : SoundCue.OrbWrong);
                 return;
             }
-            ShuffleRows(dt);
             _countTimer += dt;
             if (_countTimer < _countInterval) return;
             _countTimer = 0f;
-            // 끝에 가까울수록 덜 튀게 해 한 값으로 모이는 것처럼 보이게 한다.
-            float jitter = 1f + UnityEngine.Random.Range(-_countJitter, _countJitter) * (1f - _countTime);
-            WriteCount(Mathf.Clamp(CountNow() * jitter, _countTo, _countFrom));
+            WriteCount(CountNow());
         }
 
         /// <summary>
@@ -599,34 +597,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 명단의 줄을 아무 사람으로나 빠르게 바꾼다. 마지막 값이 들어가면 점점 느려지며 줄이 명단에 남을 사람 수까지 줄어든다.
-        /// dt와 _countTime, 줄이 바뀌는 간격, _deck을 사용하며, _shuffleTimer와 _deck의 순서, 줄의 내용을 바꾼다.
-        /// </summary>
-        private void ShuffleRows(float dt)
-        {
-            float last = IsLastStep ? _countTime : 0f;
-            _shuffleTimer -= dt;
-            if (_shuffleTimer > 0f) return;
-            _shuffleTimer = Mathf.Lerp(_shuffleInterval, _shuffleEndInterval, last * last);
-
-            int full = Mathf.Min(_rows.Length, _deck.Length);
-            int shown = Mathf.RoundToInt(Mathf.Lerp(full, IsTooMany ? 0 : _matches, last));
-            PassengerManifest.Passenger[] passengers = _manifest.Passengers;
-            for (int i = 0; i < _rows.Length; i++)
-            {
-                if (i >= shown)
-                {
-                    _rows[i].Show(null, "");
-                    continue;
-                }
-                // 아직 뽑지 않은 사람 가운데서 골라 한 화면에 같은 사람이 두 번 나오지 않게 한다.
-                int pick = UnityEngine.Random.Range(i, _deck.Length);
-                (_deck[i], _deck[pick]) = (_deck[pick], _deck[i]);
-                _rows[i].Show(passengers[_deck[i]], "");
-            }
-        }
-
-        /// <summary>
         /// 지금 순간의 사람 수를 구한다. 큰 수도 작은 수도 고르게 줄어 보이도록 비율로 줄인다.
         /// _countFrom, _countTo, _countTime을 사용하며, 검색하는 중이 아니면 전체 인원이나 검색 결과의 사람 수를 반환한다.
         /// </summary>
@@ -634,18 +604,34 @@ namespace EyeMaze
             _step == NONE ? RemainingCount(IsNarrowed ? _used.Count : 0) : _countFrom * Mathf.Pow(Mathf.Max(1f, _countTo) / _countFrom, _countTime);
 
         /// <summary>
-        /// 고른 값을 그만큼 넣었을 때 남는 사람 수를 구한다. 명단에 적지 않은 사람까지 세는 동안에는 값마다 고르게 퍼져 있다고 보고 줄인다.
+        /// 고른 값을 그만큼 넣었을 때 남는 사람 수를 구한다. 남은 사람이 줄에 다 들어가면 줄과 같은 수를, 아니면 명단에 적지 않은 사람까지 값마다 고르게 퍼져 있다고 보고 줄인 수를 쓴다.
         /// inserted(넣은 값의 수)와 명단의 전체 인원, 카테고리의 값 수, 맞는 사람 수를 사용하며, 사람 수를 반환한다.
         /// </summary>
         private float RemainingCount(int inserted)
         {
             if (inserted == 0) return _manifest.TotalCount;
-            if (inserted >= _used.Count && !IsTooMany) return _matches;
+            int known = MatchesAfter(inserted);
+            if (!IsTooMany && known <= _rows.Length) return known;
             float count = _manifest.TotalCount;
             for (int i = 0; i < inserted; i++) count /= _manifest.Categories[_used[i]].Options.Length;
-            // 명단이 나오지 않는 동안에는 줄에 다 담기는 수로 보이지 않게 한다.
-            int least = IsTooMany ? Mathf.Max(_rows.Length + 1, _matches) : Mathf.Max(1, _matches);
-            return Mathf.Max(least, Mathf.Round(count));
+            // 너무 많다고 알릴 때는 줄에 다 담기는 수로 보이지 않게 한다.
+            return Mathf.Max(Mathf.Max(_rows.Length + 1, known), Mathf.Round(count));
+        }
+
+        /// <summary>
+        /// 고른 값을 앞에서부터 그만큼 넣었을 때 명단에서 맞는 사람을 센다.
+        /// inserted(넣은 값의 수)와 _used, _picks를 사용하며, 사람 수를 반환한다.
+        /// </summary>
+        private int MatchesAfter(int inserted)
+        {
+            int count = 0;
+            foreach (PassengerManifest.Passenger passenger in _manifest.Passengers)
+            {
+                int fits = 0;
+                while (fits < inserted && _manifest.Matches(passenger, _used[fits], _picks[_used[fits]])) fits++;
+                if (fits == inserted) count++;
+            }
+            return count;
         }
 
         /// <summary>
@@ -720,7 +706,7 @@ namespace EyeMaze
             if (_reader.HasEye) _numberText.text = NumberOf(_reader.Selected);
             _shownEye = ShownKey();
             ReadPicks();
-            _picker.Show(_reader.SelectedSeen, _picks);
+            _picker.Show(_picks);
             WriteNameLine();
             WriteClues();
             WriteFragments();
@@ -729,10 +715,11 @@ namespace EyeMaze
             PassengerManifest.Passenger[] passengers = _manifest.Passengers;
             bool searched = FindPeople();
             WriteSearch(searched);
-            // 검색하는 동안의 줄은 ShuffleRows가 바꾼다.
+            // 검색하는 동안의 줄은 _sieve가 바꾼다.
             for (int i = 0; _step == NONE && i < _rows.Length; i++)
             {
-                PassengerManifest.Passenger passenger = i < _found.Count ? passengers[_found[i]] : null;
+                List<int> people = _unsettled.Count > 0 ? _unsettled : _found;
+                PassengerManifest.Passenger passenger = i < people.Count ? passengers[people[i]] : null;
                 _rows[i].Show(passenger, passenger != null ? EyesOf(passenger.Name) : "");
             }
             if (_person == NONE)
@@ -766,46 +753,51 @@ namespace EyeMaze
         private int ShownKey() => !_reader.HasEye ? NONE - 1 : _reader.Selected * 2 + (_reader.SelectedSeen ? 1 : 0);
 
         /// <summary>
-        /// 보이는 눈의 검색이 끝났으면 명단에서 고른 값에 맞는 사람만 추린다. 너무 많으면 아무도 넣지 않는다.
-        /// 검색 상태와 _picks, _manifest를 사용하며, _found를 바꾸고 추렸으면 true를 반환한다.
+        /// 보이는 눈의 검색이 끝났으면 명단에서 고른 값에 맞는 사람만 이름순으로 추린다. 너무 많으면 고를 수 없는 사람으로 줄 수만큼만 넣는다.
+        /// 검색 상태와 _picks, _manifest를 사용하며, _found와 _unsettled를 바꾸고 추렸으면 true를 반환한다.
         /// </summary>
         private bool FindPeople()
         {
             _found.Clear();
+            _unsettled.Clear();
             if (!IsNarrowed) return false;
             PassengerManifest.Passenger[] passengers = _manifest.Passengers;
+            // 값을 하나도 고르지 않았으면 걸러진 사람이 없으므로 줄을 비워 둔다.
+            if (_used.Count == 0) return true;
+            List<int> people = IsTooMany ? _unsettled : _found;
             for (int i = 0; i < passengers.Length; i++)
-                if (!IsTooMany && _manifest.Matches(passengers[i], _picks)) _found.Add(i);
+                if (_manifest.Matches(passengers[i], _picks)) people.Add(i);
+            people.Sort((a, b) => EyeReaderSieve.ByName(passengers[a], passengers[b]));
+            if (people.Count > _rows.Length) people.RemoveRange(_rows.Length, people.Count - _rows.Length);
             return true;
         }
 
         /// <summary>
-        /// 남은 사람 수를 쓰고, 검색 상태에 맞춰 열 제목과 검색 버튼, 들어가는 값을 보인다. 남은 사람이 없거나 너무 많으면 명단 자리에 알린다. 아직 보고 오지 않은 눈이면 목록 자리를 비운다.
-        /// searched(추려졌는지)와 _step을 사용하며, 열 제목과 _count, _searchText, _noResult의 글, 검색 버튼의 표시 여부를 바꾼다.
+        /// 남은 사람 수를 쓰고, 검색 상태에 맞춰 열 제목과 들어가는 값을 보인다. 보일 사람이 없으면 명단 자리에 알린다.
+        /// searched(추려졌는지)와 _step을 사용하며, 열 제목과 _count, _searchText, _noResult, 검색 버튼의 글을 바꾼다.
         /// </summary>
         private void WriteSearch(bool searched)
         {
-            bool listed = _found.Count > 0 || _step != NONE;
+            bool listed = _found.Count > 0 || _unsettled.Count > 0 || _step != NONE;
             _nameColumn.text = listed ? Strings.Scene(_nameLabel) : "";
             _ageColumn.text = listed ? Strings.Scene(_ageLabel) : "";
             _jobColumn.text = listed ? Strings.Scene(_jobLabel) : "";
             WriteCount(CountNow());
-            _noResult.text = !searched || _found.Count > 0 ? ""
+            _noResult.text = !searched || listed ? ""
                 : IsTooMany ? $"<size=65%>{Strings.Scene(_tooManyText)}</size>" : Strings.Scene(_noResultText);
             _searchButtonText.text = Strings.Scene(_searchLabel);
-            if (_searchBack.gameObject.activeSelf != _reader.SelectedSeen) _searchBack.gameObject.SetActive(_reader.SelectedSeen);
             WriteSearchText();
         }
 
         /// <summary>
-        /// 검색하는 동안 몇 번째 값인지와, 명단에 닿은 값과 그 값으로 줄어드는 사람 수를 쓴다. 검색하는 중이 아니면 비운다.
-        /// _step, _landed, _used, _picks를 사용하며, _searchText의 글을 바꾼다.
+        /// 검색하는 동안 몇 번째 값인지와, 명단에 닿은 값과 그 값으로 줄어드는 사람 수를 쓴다. 검색이 끝났는데 남은 사람이 너무 많으면 값을 더 고르라고 쓰고, 아니면 비운다.
+        /// _step, _landed, _used, _picks, _unsettled를 사용하며, _searchText의 글을 바꾼다.
         /// </summary>
         private void WriteSearchText()
         {
             if (_step == NONE)
             {
-                _searchText.text = "";
+                _searchText.text = _unsettled.Count > 0 ? Strings.Scene(_tooManyText) : "";
                 return;
             }
             int category = _used[_step];
@@ -906,8 +898,8 @@ namespace EyeMaze
         public static string NumberOf(int index) => (index + 1).ToString("00");
 
         /// <summary>
-        /// 명단의 줄 색을 가리킨 줄과 고른 줄에 맞춰 칠한다.
-        /// hovered(가리킨 사람의 명단 번호, 없으면 -1)와 _person, _found를 사용하며, 줄 색을 바꾼다.
+        /// 명단의 줄 색을 가리킨 줄과 고른 줄에 맞춰 칠한다. 남은 사람이 너무 많아 고를 수 없으면 흐리게 칠한다.
+        /// hovered(가리킨 사람의 명단 번호, 없으면 -1)와 _person, _found, _unsettled를 사용하며, 줄 색을 바꾼다.
         /// </summary>
         private void PaintRows(int hovered)
         {
@@ -915,7 +907,7 @@ namespace EyeMaze
             {
                 int person = i < _found.Count ? _found[i] : NONE;
                 bool selected = person != NONE && person == _person;
-                _rows[i].Paint(selected ? _selectedBack : person != NONE && person == hovered ? _hoverBack : _idleBack, selected ? _selectedInk : _ink);
+                _rows[i].Paint(selected ? _selectedBack : person != NONE && person == hovered ? _hoverBack : _idleBack, selected ? _selectedInk : _unsettled.Count > 0 ? _unsettledInk : _ink);
             }
         }
     }

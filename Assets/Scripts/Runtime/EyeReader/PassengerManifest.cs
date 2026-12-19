@@ -103,6 +103,12 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 그 사람이 카테고리 하나의 값에 맞는지 본다.
+        /// passenger와 category(카테고리 번호), option(값 번호)을 사용하며, 맞으면 true를 반환한다.
+        /// </summary>
+        public bool Matches(Passenger passenger, int category, int option) => OptionOf(passenger, (CategoryKind)category) == option;
+
+        /// <summary>
         /// 그 사람이 카테고리의 어느 값에 속하는지 구한다.
         /// passenger와 category를 사용하며, 값 번호(어디에도 속하지 않으면 -1)를 반환한다.
         /// </summary>
