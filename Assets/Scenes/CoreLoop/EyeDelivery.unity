@@ -31953,13 +31953,13 @@ MonoBehaviour:
   - {fileID: 1476390424}
   - {fileID: 868842675}
   - {fileID: 1833000003}
-  _placeLine: 2
+  _placeLine: 3
   _placeHeight: 0.6
   _placeSeconds: 0.4
   _placeFade: 0.5
   _placeSound: 16
   _sample: {fileID: 1820450003}
-  _sampleLine: 20
+  _sampleLine: 30
   _sampleSeconds: 0.5
 --- !u!114 &2118138532
 MonoBehaviour:
