@@ -39,6 +39,7 @@ namespace EyeMaze
         [SerializeField] private TextAsset _dialogueCsv;
 
         [Header("연결")]
+        [SerializeField] private OpeningDream _dream;
         [SerializeField, FormerlySerializedAs("group")] private CanvasGroup _group;
         [SerializeField, FormerlySerializedAs("text")] private Text _text;
         [Tooltip("다 찍히면 깜빡이는 ▼")]
@@ -66,18 +67,21 @@ namespace EyeMaze
 
         [NonSerialized] private bool _playing;
         [NonSerialized] private bool _finishing;
+        [NonSerialized] private bool _waitingForSound;
         [NonSerialized] private int _index;
         [NonSerialized] private float _gap;
         [NonSerialized] private float _blinkT;
         private readonly OpeningChoices _choices = new OpeningChoices();
 
         public static bool IsPlaying => _current != null && _current._playing;
+        public static bool WaitingForDreamAnswer => IsPlaying && _current.Dreaming && _current._dream.WaitingForAnswer;
 
         /// <summary>마지막 줄을 넘겨 검은 화면이 걷히는 중인지.</summary>
         public static bool IsFinishing => IsPlaying && _current._finishing;
 
         /// <summary>줄 사이 공백이나 암전 해제 중이 아니라 넘기기 입력을 받을 수 있는 상태인지.</summary>
-        public bool CanAdvance => _playing && !_finishing && _gap <= 0f && !_choices.IsOpen;
+        public bool CanAdvance => _playing && !_finishing && !_waitingForSound && !Dreaming && _gap <= 0f && !_choices.IsOpen;
+        private bool Dreaming => _dream != null && _dream.gameObject.activeSelf;
 
         /// <summary>
         /// 재생 중인 시작 독백을 즉시 끝내고 검은 화면을 걷어낸다.
@@ -103,6 +107,11 @@ namespace EyeMaze
         public static bool SkipToLine(string text)
         {
             if (_current == null || !_current._playing || _current._finishing || !_current.UseBlockFlow) return false;
+            if (_current.Dreaming)
+            {
+                _current._dream.gameObject.SetActive(false);
+                _current.StartWake();
+            }
             OpeningChoices choices = _current._choices;
             for (int guard = 0; guard < MAX_SKIP_STEPS; guard++)
             {
@@ -147,6 +156,13 @@ namespace EyeMaze
                 return;
             }
             if (!_playing) return;
+            if (Dreaming)
+            {
+                _dream.Tick(Time.deltaTime);
+                if (_dream.Waking) StartWake();
+                if (!Dreaming && _gap <= 0f) ShowLine();
+                return;
+            }
             if (_choices.IsOpen)
             {
                 if (_nextMark != null) _nextMark.enabled = false;
@@ -168,6 +184,12 @@ namespace EyeMaze
                 _gap -= dt;
                 if (_gap <= 0f) ShowLine();
                 if (_nextMark != null) _nextMark.enabled = false;
+                return;
+            }
+
+            if (_waitingForSound)
+            {
+                if (!GameSound.MonologueLineSoundPlaying) ShowLine();
                 return;
             }
 
@@ -276,17 +298,33 @@ namespace EyeMaze
         {
             _playing = true;
             _finishing = false;
+            _waitingForSound = false;
             PlayMetrics.PrologueBegin();
             _index = 0;
             _choices.Reset();
             SetGroup(1f, true);
+            Typewriter.SetText(_text, "");
+            if (_nextMark != null) _nextMark.enabled = false;
+            if (_dream != null && _dream.enabled)
+            {
+                _dream.Begin();
+                return;
+            }
+            StartWake();
+            if (_gap <= 0f) ShowLine();
+        }
+
+        /// <summary>
+        /// 캡슐 소리와 수면실 기계음을 시작하고 첫 독백까지의 대기를 설정한다.
+        /// 첫 줄 지연 시간을 사용해 남은 시간을 기록한다.
+        /// </summary>
+        private void StartWake()
+        {
             // 독백이 나오는 동안 수면실 기계음을 깐다.
             GameSound.StartLoop(SoundLoop.CryoBed);
             // 캡슐 소리를 먼저 내고 그 소리가 끝난 뒤 첫 줄을 띄우도록 바꿈
             GameSound.Play(SoundCue.CapsuleOpen);
-            Typewriter.SetText(_text, "");
             _gap = _firstLineDelay;
-            if (_gap <= 0f) ShowLine();
         }
 
         /// <summary>
@@ -318,12 +356,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지금 줄을 글자 연출로 띄운다.
-        /// _index 또는 _choices의 현재 줄을 사용하며, 독백 Text의 목표 글을 바꾼다.
+        /// 현재 독백 줄의 글과 소리를 재생한다. 글이 없는 효과음은 입력 없이 다음 줄로 넘긴다.
+        /// _index 또는 _choices의 현재 줄을 사용해 글과 대기 상태를 바꾸고, 마지막 효과음과 함께 암전을 걷는다.
         /// </summary>
         private void ShowLine()
         {
-            // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
+            _waitingForSound = false;
             string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
             Typewriter.SetText(_text, line);
             // 대사 CSV에 sound 열이 지정된 파일이면 줄 번호 대신 그 줄의 sound 신호로 재생한다.
@@ -331,6 +369,12 @@ namespace EyeMaze
             {
                 SoundCue? cue = _choices.CurrentSoundCue;
                 if (cue.HasValue) GameSound.NoteMonologueCue(cue.Value);
+                if (cue.HasValue && line.Length == 0)
+                {
+                    if (_nextMark != null) _nextMark.enabled = false;
+                    _waitingForSound = _choices.AdvanceLine();
+                    if (!_waitingForSound) FinishMonologue();
+                }
                 return;
             }
             int soundIndex = UseBlockFlow ? _choices.SoundLineIndex : _index;
@@ -387,6 +431,7 @@ namespace EyeMaze
         /// </summary>
         private void Hide()
         {
+            if (Dreaming) _dream.gameObject.SetActive(false);
             _playing = false;
             SetGroup(0f, false);
         }

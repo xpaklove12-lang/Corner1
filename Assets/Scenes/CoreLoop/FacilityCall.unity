@@ -1220,6 +1220,14 @@ PrefabInstance:
       propertyPath: _director
       value: 
       objectReference: {fileID: 534245099}
+    - target: {fileID: 7512026987808472435, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 59.30005
+      objectReference: {fileID: 0}
+    - target: {fileID: 7512026987808472435, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 46.399994
+      objectReference: {fileID: 0}
     - target: {fileID: 7809610117351556054, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1267,6 +1275,14 @@ PrefabInstance:
     - target: {fileID: 8894669590385325993, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911168800621867282, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 36.80005
+      objectReference: {fileID: 0}
+    - target: {fileID: 8911168800621867282, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 8.899994
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1435,6 +1451,17 @@ LineRenderer:
   m_UseWorldSpace: 0
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!114 &1530680416 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
+  m_PrefabInstance: {fileID: 1305005538}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!95 &1579608071 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 7735724283632380384, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
@@ -1749,14 +1776,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 305943707}
     m_Modifications:
-    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
-      propertyPath: _failScene
-      value: FacilityFail
-      objectReference: {fileID: 0}
-    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
-      propertyPath: _gameOver
-      value: 
-      objectReference: {fileID: 1530680416}
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
       value: EyeMazeTest
@@ -1774,9 +1793,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 534245099}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _gameOver
+      value: 
+      objectReference: {fileID: 1530680416}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _hologram
       value: 
       objectReference: {fileID: 1837908548}
+    - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
+      propertyPath: _failScene
+      value: FacilityFail
+      objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _currentNpc
       value: 
@@ -3827,17 +3854,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8547927592279233330, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
   m_PrefabInstance: {fileID: 1305005538}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1530680416 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7802410472250816730, guid: 86e755d46bf10174ebc0e7cd2a6eded9, type: 3}
-  m_PrefabInstance: {fileID: 1305005538}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a47583a7576444d28c4435e46cfae86c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.GameOverWindow
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

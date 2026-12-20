@@ -94,7 +94,16 @@ namespace EyeMaze
                 return;
             }
             // 미로처럼 모니터가 보이지 않는 곳의 같은 엔딩 줄은 수리로 치지 않는다.
-            if (!deskShown || director == null || director.CurrentMode != EyeMazeDirector.Mode.Ending) return;
+            if (!deskShown || director == null) return;
+            if (Flags.IsOn("fac_terminal_signal"))
+            {
+                if (_phase == Phase.Off) BeginSignal();
+                if (_phase == Phase.Signal && director.Dialogue.CurrentNode?.Id != "terminal" &&
+                    director.Dialogue.CurrentNode?.Id != "repair" &&
+                    _time >= _signalTextDelaySeconds + _minNoSignalSeconds) BeginBoot();
+                return;
+            }
+            if (director.CurrentMode != EyeMazeDirector.Mode.Ending) return;
             EndingDef ending = director.Ending.CurrentEnding;
             if (ending == null || ending.Id != _repairEnding) return;
             int line = director.Ending.LineIndex + 1;

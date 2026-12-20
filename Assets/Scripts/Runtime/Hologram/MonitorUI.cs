@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -26,6 +26,7 @@ namespace EyeMaze
         [SerializeField] private MonitorDesktop _desktop;
         [Tooltip("관리자 화면의 상담 호출 버튼. 관리자를 볼 때, 기록을 쓰지 않는 동안 보인다")]
         [SerializeField] private MonitorCallButton _callButton;
+        [SerializeField] private FirstConsultation _firstConsultation;
         [Tooltip("이 씬의 책상 손님과 그 사람의 기록 정보. 손님이 방에 들어오면 만난 사람이 된다")]
         [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
         [Tooltip("확대 화면에서 ← →로 넘겨 보는 관리자들. 이 순서로 보이고, 만나지 않은 관리자는 이름과 사진 없이 기본 정보만 보인다")]
@@ -223,11 +224,23 @@ namespace EyeMaze
         /// <summary>모니터가 확대돼 있거나 다가가고 돌아오는 중인지. 이 동안 게임이 멈추고 카메라는 모니터가 맡는다</summary>
         public static bool IsOpen => ModalInput.IsOpen(Modal.Hologram);
 
+        /// <summary>left의 첫 번째 상담 기록을 작성한 뒤 호출 절차를 진행하는지 반환한다.</summary>
+        public bool HasFollowUp(Client left) =>
+            _desktop.RecordOnly && _firstConsultation != null && _firstConsultation.Accepts(ProfileOf(left));
+
+        /// <summary>첫 상담 저장 후 입력을 풀고 작성자 정보부터 담당자 호출까지 연결한다.</summary>
+        public void ShowAuthor()
+        {
+            _finishedOnScreen = false;
+            _firstConsultation.ShowAuthor();
+        }
+
         /// <summary>혼자 남은 시간에 지금 고른 사람의 기록을 쓸 수 있는지</summary>
         private bool Writable => _visitors.CanWrite(_selected);
 
         /// <summary>Esc로 모니터를 떠날 수 없는지. 상담 기록 창을 잠근 모니터에서 혼자 남아 기록을 다 쓰기 전이다</summary>
-        private bool EscLocked => _desktop.RecordLocked && _visitors.WaitingForRecord;
+        private bool EscLocked => (_desktop.RecordLocked && _visitors.WaitingForRecord)
+            || (_firstConsultation != null && (_firstConsultation.Active || (_stayWhenRecorded && Writable)));
 
         /// <summary>지금 쓰는 칸을 보이는지. 혼자 남아 모니터를 열어 쓰기 시작했고 아직 다 쓰지 않았을 때다</summary>
         private bool WritingNow => Writable && _writingStarted && !HologramRecordText.Complete(_selected);
@@ -332,6 +345,13 @@ namespace EyeMaze
             _power.Follow(_flow.Director, _visitors.WaitingForRecord, shown);
 
             bool clickedMonitor = false;
+            if (shown && !IsOpen && _firstConsultation != null && Flags.IsOn("fac_lookup")
+                && !ModalInput.Blocks(Modal.DialogueLog | Modal.Situation))
+            {
+                Flags.Set("fac_lookup", false);
+                _firstConsultation.BeginLookup();
+                BeginZoom();
+            }
             if (shown && !IsOpen && _power.IsOn) clickedMonitor = ReadMonitorClick();
             if (clickedMonitor) TryOpen();
             UpdateNeedHint(dt, clickedMonitor);
@@ -352,7 +372,9 @@ namespace EyeMaze
         /// </summary>
         public void BeginAloneTime(Client leftGuest, Action done, bool closeWhenRecorded = false, bool stayWhenRecorded = false)
         {
+            bool first = HasFollowUp(leftGuest);
             if (!_visitors.BeginAlone(leftGuest, done, this)) return;
+            if (first) _firstConsultation.Begin();
             _closeWhenRecorded = closeWhenRecorded;
             _stayWhenRecorded = stayWhenRecorded;
             _writingStarted = false;
@@ -396,6 +418,15 @@ namespace EyeMaze
             // 여는 동안 시간이 멈춰 페이드가 굳으므로 화면이 다 밝아진 뒤에만 열게 함
             if (IsOpen || _selected == null || !_flow.HologramCanOpen || _flow.Fade > 0f || _flow.DialogueBoxShown) return;
             if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation)) return;
+            BeginZoom();
+        }
+
+        /// <summary>
+        /// 현재 모니터와 시간 배율을 사용해 확대를 시작하고 조작을 컴퓨터로 넘긴다.
+        /// 대화 중 개인 조회와 일반 모니터 열기가 같은 종료 절차를 사용한다.
+        /// </summary>
+        private void BeginZoom()
+        {
             ModalInput.Open(Modal.Hologram);
             _savedTimeScale = Time.timeScale;
             Time.timeScale = 0f;
@@ -433,6 +464,7 @@ namespace EyeMaze
             _zoom.Restore();
             ModalInput.Close(Modal.Hologram);
             Time.timeScale = _savedTimeScale;
+            if (_firstConsultation != null && _firstConsultation.ConsumeArrival()) _flow.AnnounceVisitor();
             if (_visitors.TryFinishRecord())
             {
                 _writingStarted = false;
@@ -487,6 +519,11 @@ namespace EyeMaze
         {
             // 기록이 끝나 화면을 그대로 둔 동안에는 닫기와 쓰기를 받지 않는다.
             if (_finishedOnScreen) return;
+            if (_firstConsultation != null && _firstConsultation.Active && (_firstConsultation.LookingUp || _desktop.ProgramOpen))
+            {
+                if (_firstConsultation.Read()) _zoom.BeginClose();
+                return;
+            }
             Keyboard kb = Keyboard.current;
             // 닫기는 Esc로만 한다. 잠근 모니터는 써야 할 기록이 남은 동안 떠날 수 없다.
             if (kb != null && kb.escapeKey.wasPressedThisFrame && !EscLocked)
@@ -512,7 +549,7 @@ namespace EyeMaze
                 return;
             }
             // 저장 중에는 창을 닫지 못하게 한다.
-            DesktopClick click = _desktop.ReadClick(!_saving);
+            DesktopClick click = _desktop.ReadClick(!_saving && !(_stayWhenRecorded && _writingStarted));
             // 혼자 남아 프로그램 창을 열면 이번 상담 기록 쓰기가 시작된다.
             if (click == DesktopClick.Opened && _desktop.ProgramOpen && Writable) _writingStarted = true;
             if (!_desktop.ProgramOpen || click == DesktopClick.Opened) return;
@@ -626,6 +663,8 @@ namespace EyeMaze
         private string EditStatusKey()
         {
             if (_saving) return "holo.saving";
+            if (_stayWhenRecorded && _firstConsultation != null && _writingStarted)
+                return HologramRecordText.TypedAll(_selected) ? "notes.save" : "notes.type";
             return HologramRecordText.TypedAll(_selected) ? "holo.typed_done" : "holo.writing";
         }
 

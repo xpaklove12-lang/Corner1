@@ -5897,6 +5897,9 @@ MonoBehaviour:
   _guest: {fileID: 0}
   _guestSprite: {fileID: 154727355112762970}
   _guestEye: {fileID: 817368169005114826}
+  _neutralFace: {fileID: 21300000, guid: ce8cc7441c634c746b04057cca846e0f, type: 3}
+  _relievedFace: {fileID: 21300000, guid: 4cb7ef315395c358a28a618ae4a18e78, type: 3}
+  _sadFace: {fileID: 21300000, guid: 97e0193847c7f524405ca5959a3d75c5, type: 3}
   _enterOffset: {x: 0, y: 0, z: 0}
   _enterDuration: 1.5
   _thoughtBrightness: 0.45

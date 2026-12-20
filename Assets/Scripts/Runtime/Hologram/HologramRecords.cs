@@ -16,6 +16,7 @@ namespace EyeMaze
         private static readonly Dictionary<HologramProfile, int> _saved = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<HologramProfile, int> _consulted = new Dictionary<HologramProfile, int>();
         private static readonly Dictionary<(HologramProfile, int), string> _variants = new Dictionary<(HologramProfile, int), string>();
+        private static readonly Dictionary<(HologramProfile, int), string> _notes = new Dictionary<(HologramProfile, int), string>();
         private static readonly HashSet<HologramProfile> _nameKnown = new HashSet<HologramProfile>();
         private static readonly List<string> _clueOrder = new List<string>();
         // 사람마다 실패로 끝난 상담 칸 번호
@@ -32,6 +33,7 @@ namespace EyeMaze
             public List<string> ClueOrder { get; } = new List<string>(_clueOrder);
             public Dictionary<HologramProfile, HashSet<int>> FailedSlots { get; } = CopyFailed(_failedSlots);
             public Dictionary<(HologramProfile, int), string> Variants { get; } = new Dictionary<(HologramProfile, int), string>(_variants);
+            public Dictionary<(HologramProfile, int), string> Notes { get; } = new Dictionary<(HologramProfile, int), string>(_notes);
         }
 
         /// <summary>만난 순서대로 놓인 사람들</summary>
@@ -52,6 +54,7 @@ namespace EyeMaze
             _saved.Clear();
             _consulted.Clear();
             _variants.Clear();
+            _notes.Clear();
             _nameKnown.Clear();
             _clueOrder.Clear();
             _failedSlots.Clear();
@@ -82,6 +85,8 @@ namespace EyeMaze
             Refill(_consulted, saved.Consulted);
             _variants.Clear();
             foreach (var pair in saved.Variants) _variants.Add(pair.Key, pair.Value);
+            _notes.Clear();
+            foreach (var pair in saved.Notes) _notes.Add(pair.Key, pair.Value);
             _nameKnown.Clear();
             _nameKnown.UnionWith(saved.NameKnown);
             _clueOrder.Clear();
@@ -249,6 +254,14 @@ namespace EyeMaze
         /// </summary>
         public static string VariantOf(HologramProfile profile, int slot) =>
             _variants.TryGetValue((profile, slot), out string key) ? key : null;
+
+        /// <summary>현재 상담의 profile과 선택한 문구 key로 이번 기록에 덧붙일 소견을 보관한다.</summary>
+        public static void ChooseNote(HologramProfile profile, string key) =>
+            _notes[(profile, Consulted(profile) - 1)] = key;
+
+        /// <summary>profile의 slot에 남긴 소견을 현재 언어로 반환한다. 소견이 없으면 빈 문자열이다.</summary>
+        public static string NoteOf(HologramProfile profile, int slot) =>
+            _notes.TryGetValue((profile, slot), out string key) ? Strings.Get(key) : "";
 
         /// <summary>
         /// profile의 상담 수를 늘리고 완료 순간의 문구 키를 고정해 이후 선택이 이전 기록을 바꾸지 않게 한다.

@@ -140,6 +140,7 @@ namespace EyeMaze
         private float[] _glideTime = new float[0];
         private int _selectedRing = -1;
         private int _stage;
+        private RingMazeLayout _activeLayout;
         // 새 미로가 나타나는 동안 원래 크기와 색을 기억해 둔 조각들. 다 나타나면 비운다.
         private readonly List<AppearPiece> _appearPieces = new List<AppearPiece>();
         // 노드마다의 선과 색, 사라진 노드 비트, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
@@ -154,7 +155,7 @@ namespace EyeMaze
         // 에디트 모드 미리보기를 다시 그려야 하는지. Inspector 값이 바뀌면 켠다.
         private bool _previewDirty = true;
 
-        public RingMazeLayout Layout => _stages[_stage].Layout;
+        public RingMazeLayout Layout => _activeLayout ?? _stages[_stage].Layout;
         public RingMemoryFork MemoryFork => _stages[_stage].MemoryFork;
         public Material LineMaterial => _lineMaterial;
         public float WallWidth => _wallWidth;
@@ -242,11 +243,36 @@ namespace EyeMaze
         public void LoadStage(int stage)
         {
             _stage = stage;
+            _activeLayout = _stages[stage].ResolveLayout();
             if (_drawing != null) Destroy(_drawing);
             _appearPieces.Clear();
             BuildLines();
             ResetTurns();
             _gone = 0;
+        }
+
+        /// <summary>
+        /// 상담이 끝난 뒤 현재 판의 조건을 다시 읽어 대기 중인 길이 달라졌을 때만 그림을 다시 만들고 true를 반환한다.
+        /// </summary>
+        public bool RefreshWaitingLayout()
+        {
+            if (_activeLayout == _stages[_stage].ResolveLayout()) return false;
+            LoadStage(_stage);
+            return true;
+        }
+
+        /// <summary>
+        /// stage 번호의 입구 중 저장된 조합 결과와 일치하는 기억을 반환한다. 선택된 입구가 없으면 null이다.
+        /// </summary>
+        public RingMemoryExit RememberedExit(int stage)
+        {
+            RingMemoryFork fork = _stages[stage].MemoryFork;
+            for (int i = 0; i < fork.Count; i++)
+            {
+                RingMemoryExit exit = fork.At(i);
+                if (!string.IsNullOrEmpty(exit.Result) && Flags.IsOn(exit.Result)) return exit;
+            }
+            return null;
         }
 
         /// <summary>

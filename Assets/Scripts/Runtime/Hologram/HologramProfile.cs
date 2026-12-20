@@ -110,7 +110,9 @@ namespace EyeMaze
             string key = HologramRecords.VariantOf(this, slot) ?? _recordKeys[slot];
             if (HologramRecords.SlotFailed(this, slot) && slot < _failRecordKeys.Length && !string.IsNullOrEmpty(_failRecordKeys[slot])) key = _failRecordKeys[slot];
             List<string> lines = Strings.Lines(key);
-            return lines != null ? string.Join("\n", lines) : "";
+            string body = lines != null ? string.Join("\n", lines) : "";
+            string note = HologramRecords.NoteOf(this, slot);
+            return note.Length == 0 ? body : body + "\n" + note;
         }
 
         /// <summary>

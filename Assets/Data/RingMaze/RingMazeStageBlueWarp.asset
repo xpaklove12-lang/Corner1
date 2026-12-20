@@ -59,3 +59,5 @@ MonoBehaviour:
       _ringB: 0
       _sectorB: 6
     _startNode: 0
+  _openWhen: fac_rescue_receipt
+  _openPath: {fileID: 11400000, guid: e9bbe98ba66d4c688ff37a05ad753ce1, type: 2}

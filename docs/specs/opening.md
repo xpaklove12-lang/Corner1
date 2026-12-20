@@ -1,20 +1,23 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-15`
+접두어 `OPEN` · 다음 번호 `OPEN-16`
 
-주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
+꿈에서 들은 아내의 부탁과 깨어난 주인공의 독백으로 이야기를 시작한다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
 ## 흐름
 
 ```mermaid
 flowchart TD
-    T[제목 화면 OPEN-11] -->|게임 시작 버튼| A
+    T[제목 화면 OPEN-11] -->|게임 시작 버튼| W[아내의 꿈 OPEN-15]
+    W --> Q[나 알아보겠어요?]
+    Q -->|세 답 중 하나 선택| R[대답에 따른 반응과 마지막 부탁]
+    R -->|암전 후 캡슐 소리가 들림| A
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
-    A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[장소 선택 OPEN-10]
-    C --> D[장소별 독백을 거쳐 합류 OPEN-14]
+    A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[행동 선택 OPEN-10]
+    C --> D[행동별 독백을 거쳐 합류 OPEN-14]
     D --> B[첫 상담 시작]
-    B -.->|마지막 씬 FacilityEnd의 기록을 다 씀| E[검은 화면과 타이틀로 돌아가기 OPEN-12]
+    B -.->|나디아의 첫 기록 저장| E[작성자 확인과 수면장치관리자 호출 HOLO-21]
     E -->|버튼| T
 ```
 
@@ -40,15 +43,26 @@ flowchart TD
 
 ### 기록 뒤 제목으로 돌아가기 (OPEN-12)
 
-FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화면이 떠 있는 그대로 그 위로 천천히(1.5초) 검어진다. 다 검어지면 가운데에 "준비된 게임은 여기까지입니다." / "플레이해 주셔서 감사합니다."와 그 아래 "타이틀로 돌아가기" 버튼이 나오고, 누르면 제목 화면으로 돌아간다.
+나디아의 첫 상담을 마친 뒤에는 두 결말 모두 [기록과 다음 호출](consult-record.md)로 이어진다. 이때 타이틀 복귀를 실행하지 않는다.
+
+종료용으로 설정한 다른 기록에서 `RecordEnded`가 켜지면, 모니터 화면이 떠 있는 그대로 그 위로 천천히(1.5초) 검어진다. 다 검어지면 가운데에 "준비된 게임은 여기까지입니다." / "플레이해 주셔서 감사합니다."와 그 아래 "타이틀로 돌아가기" 버튼이 나오고, 누르면 제목 화면으로 돌아간다.
 
 - 모니터가 닫히며 방으로 돌아오는 장면은 없다. 검어지는 동안에는 버튼이 없고, Esc와 쓰기 입력을 받지 않는다.
 - 버튼은 처음부터 골라져 있어 마우스 클릭, Enter, Space, 패드 아래 버튼으로 누른다. 한 번 누르면 다시 눌리지 않는다.
-- FacilityEnd 뒤 CounselorRoom으로 가던 길 대신이다. 인사 글과 버튼 글은 씬 문구 파일에 있다.
+- 인사 글과 버튼 글은 씬 문구 파일에 있다.
+
+### 아내의 꿈 (OPEN-15)
+
+기상 독백이 시작되기 전, 누워 있는 주인공을 아내가 내려다본다.
+
+- 암전과 바람, 나뭇잎, 새소리에서 밝은 침실로 이어진다. “여보.”와 “이제 일어나야죠.” 뒤 플레이어가 눈을 깜빡이고 “……”에 이어 “나 알아보겠어요?”가 나온다.
+- “당연하지.”, “…누구세요?”, “(아무 말 없이 바라본다.)” 중 하나를 고를 때까지 기다린다. 첫 답은 아내가 잠시 눈을 감으며 “다행이다….”, “그럼 부탁 하나만 들어줘요.”로 이어진다. 다른 답에는 각기 다른 반응을 보여 준다.
+- 입술 선은 원화 그대로 유지하며 음성 없이 자막으로 대화한다. 아내가 가까워지며 새소리가 사라지고 “눈을 뜨면, 나를 모른다고 해줘요.” 뒤 암전에서 캡슐 소리가 난다.
+- 꿈에서 고른 답은 기상 독백의 행동 선택에 영향을 주지 않는다. 첫 상담을 이어 가면 두 번째 문에서 나디아가 잠결에 들은 대답이나 말없이 흘린 눈물을 이야기한다. 독백을 재생하지 않는 씬에서는 꿈도 재생하지 않는다.
 
 ### 시작 독백 (OPEN-01)
 
-새 게임을 시작하면 검은 화면에 주인공의 독백이 한 줄씩 나온다. 그동안 다른 입력은 받지 않는다.
+꿈이 끝나면 검은 화면에 주인공의 독백이 한 줄씩 나온다. 그동안 다른 입력은 받지 않는다.
 
 ### 대사 넘김 표시 (OPEN-05)
 
@@ -62,13 +76,14 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 - 찍히는 중에 아무 키를 누르면 그 줄이 바로 다 나오고, ▼가 보일 때 누르면 다음 줄로 넘어간다. 마우스 왼쪽 클릭과 패드 A 버튼도 같다.
 - Ctrl·Alt·Shift·Windows 키로는 넘어가지 않는다. Ctrl은 누르고 있으면 빨리감기다.
 
-### 기상 독백의 장소 선택 (OPEN-10)
+### 기상 독백의 행동 선택 (OPEN-10)
 
-FacilityCall에서 깨어난 직후 여기가 어디인지 떠올린다. 동면 챔버, 욕조, 관 중 하나를 고른다.
+FacilityCall에서 주인공은 긴 꿈을 떠올린다. 진동과 기계 소리가 잦아들고 덮개가 열리자 때가 되어 동면이 끝났다고 여긴다. 얼마나 잠들었는지 생각하고 손가락 움직이기, 눈뜨기, 소리 내기 중 하나를 시도한다.
 
 - 질문을 다 읽고 넘기면 같은 검은 화면에 세 선택지가 보인다. 숫자 1~3, 위아래 키 또는 W/S와 Space/Enter, 패드 십자키와 아래 버튼, 선택지 클릭으로 고른다.
 - 선택 중에는 일반 넘김과 빨리감기가 다음 줄로 넘어가지 않는다. 새로 시작하면 선택 결과가 초기화된다.
-- 고른 장소에 따라 잠시 독백이 달라진 뒤 다시 합류한다. 이후 상담의 진행 조건은 같다.
+- 세 행동은 손끝이 저려 오는 장면에서 합류한다. 머리를 조금 들다 어지러워 쓰러지고 토한다. 챔버에 누운 채로 문밖의 발소리를 듣는다.
+- 발소리가 끝나는 대로 전등 소리와 함께 검은 화면이 걷힌다. 두 소리 사이에는 대사와 넘김 표시가 없고 별도 입력도 받지 않는다.
 
 ### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-14)
 
@@ -77,6 +92,7 @@ FacilityCall에서 깨어난 직후 여기가 어디인지 떠올린다. 동면 
 - 선택지에 분기 대사창이 연결되어 있으면 그 분기 대사를 먼저 출력하고, 연결이 없으면 기존처럼 바로 다음 메인 독백으로 이어지며 `[choice]` 치환도 그대로 동작한다.
 - 분기 대사창 끝에 메인 독백이나 다른 분기 대사창이 연결되어 있으면 그 자리로 합류해 계속 재생하고, 연결이 없으면 그 분기 대사를 끝으로 기상 독백을 마친다.
 - 대사 CSV에 `sound` 열로 효과음이 직접 지정된 문서는 줄 번호 대신 해당 대사 줄의 `sound` 신호로 효과음을 재생한다.
+- 글 없이 효과음만 지정하면 소리가 끝날 때 다음 줄을 자동으로 시작한다. 독백이 효과음만 있는 줄로 끝나면 그 소리가 시작될 때 암전을 걷는다.
 
 ## 레거시
 
@@ -118,7 +134,7 @@ FacilityCall에서 깨어난 직후 여기가 어디인지 떠올린다. 동면 
 ### 주의
 
 - `OPEN-08` 줄과 줄 사이 짧은 빈 화면에서는 키를 무시해 두 줄이 연달아 넘어가지 않는다. 따옴표로 끝나는 줄도 ▼ 높이가 같도록 마지막 글자가 아니라 그 줄의 아래쪽을 기준으로 놓는다. 다른 키(Ctrl 빨리감기 등)를 누르고 있어도 새로 누른 키로 넘어간다.
-- `OPEN-10` 선택지는 별도의 UI를 만들지 않고 기존 독백 글 칸에 표시한다. 독백의 줄 수가 바뀌면 스위치·발소리·전등 효과음의 연결 줄도 함께 맞춘다.
+- `OPEN-10` 선택지는 기존 독백 글 칸에 표시한다. 기상 끝의 발소리와 전등은 각각 글 없이 효과음만 둔다.
 
 ### 하지 않는 것
 
@@ -129,10 +145,11 @@ FacilityCall에서 깨어난 직후 여기가 어디인지 떠올린다. 동면 
 
 - 제목 화면은 빌드 0번 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`FacilityCall`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
-- 기록 뒤 제목으로 돌아가기(`FacilityEnd`): 게임 흐름의 다음 씬을 비우고 "기록 뒤 모니터 그대로 두기"(`_keepMonitorWhenRecorded`)를 켠다. UI 묶음 아래 씬 전용 캔버스 `타이틀로 돌아가기 UI`(Sort Order 95, 홀로그램 큰 창 90 위)에 검은 그림, 처음에 꺼 둔 창, 인사 글과 버튼(TMP)이 있고 `ReturnToTitle`로 잇는다. 검어지는 시간(`_fadeSeconds`)과 제목 씬 이름은 그 인스펙터에 있다.
+- 기록 뒤 제목으로 돌아가기 설정(`FacilityEnd`에는 기존 UI가 남아 있으나 첫 상담은 호출을 우선한다) · 게임 흐름의 다음 씬을 비우고 "기록 뒤 모니터 그대로 두기"(`_keepMonitorWhenRecorded`)를 켠다. UI 묶음 아래 씬 전용 캔버스 `타이틀로 돌아가기 UI`(Sort Order 95, 홀로그램 큰 창 90 위)에 검은 그림, 처음에 꺼 둔 창, 인사 글과 버튼(TMP)이 있고 `ReturnToTitle`로 잇는다. 검어지는 시간(`_fadeSeconds`)과 제목 씬 이름은 그 인스펙터에 있다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
 - 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
 - 대사 원문은 `Data/Loc/UI.csv`의 `opening`이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
+- `OpeningMonologue.prefab`의 `Dream`은 처음에는 꺼져 있다. 이 자식에서 시야, 눈 깜빡임, 자막 구간, 접근 시간과 트랙 크기를 정한다. 그림과 소리는 `Assets/Arts/Opening/Dream/`에 있다. 눈과 풍경의 위치는 1672×941 원화에 맞춰져 있다.
 
 ### 코드 단서
 
@@ -141,13 +158,14 @@ FacilityCall에서 깨어난 직후 여기가 어디인지 떠올린다. 동면 
 | 기능 | 찾을 곳 |
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
+| OPEN-15 | `OpeningDream.Tick`, `OpeningDream.Intro`, `Facility_Maze.md`의 `gate2_echo`, `DreamAnswers.Show`, `OpeningMonologue.StartWake` |
 | OPEN-11 | `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-13 | `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
 | OPEN-12 | `ReturnToTitle`, `MonitorUI.UpdateCloseAfterSave`, `MonitorUI.CloseNow`, `GameFlow.RecordEnded` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `DialogueSource/Facility_Call.md` |
-| OPEN-14 | `OpeningChoices.AdvanceLine`, `OpeningMonologue.Advance`, `EndingScript.IsWakeId` |
+| OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 
 ### 메모
 

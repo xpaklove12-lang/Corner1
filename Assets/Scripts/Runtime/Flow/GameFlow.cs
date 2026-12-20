@@ -233,7 +233,11 @@ namespace EyeMaze
             if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive || DeskFieldTalk);
             // 책상 화면의 필드 글 상자 줄은 상담 대화와 같은 대화 칸에 보인다.
             if (_director != null) _director.SetDeskFieldLine(DeskFieldTalk ? _conversation.Line : "", _conversation.Speaker);
-            if (_deskView != null) _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
+            if (_deskView != null)
+            {
+                _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
+                if (DeskTalk) _deskView.ShowExpression(_director.Dialogue.Expression);
+            }
             if (OpeningMonologue.IsPlaying)
             {
                 // 시작 독백 중에는 다른 입력을 받지 않는다. 독백이 어둠을 맡았으므로 독백 뒤에는 원래 속도로 밝아진다.
@@ -494,7 +498,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 혼자 남아 상담 기록을 기다리기 시작한다. 홀로그램이 그 손님의 상담 기록을 다 쓰면 FinishAloneTime을 부른다.
+        /// 혼자 남아 상담 기록을 기다리기 시작한다. 기록을 다 쓰면 첫 상담의 작성자를 열거나 FinishAloneTime을 부른다.
         /// left(방금 나간 손님), _hologram, _recordAsFailed를 사용하며, 홀로그램의 혼자 남은 시간 상태와 이번 상담 칸의 실패 표시를 바꾼다. 홀로그램이 없으면 바로 끝낸다.
         /// </summary>
         private void WaitForRecord(Client left)
@@ -505,11 +509,31 @@ namespace EyeMaze
                 HologramProfile profile = _hologram.ProfileOf(left);
                 HologramRecords.MarkFailed(profile, HologramRecords.Consulted(profile));
             }
+            if (_hologram != null && _hologram.HasFollowUp(left))
+            {
+                CounselRetry.Forget();
+                _hologram.BeginAloneTime(left, _hologram.ShowAuthor, stayWhenRecorded: true);
+                return;
+            }
             // 실패한 씬에서 넘어온 실패 씬이면 기록을 다 쓰는 대로 모니터를 닫아 게임오버 창으로 잇는다.
             // 기록 뒤 모니터를 그대로 두는 씬이면 다 쓰는 대로 닫지 않고 기록 끝을 알린다.
             bool failRetry = _gameOver != null && CounselRetry.HasScene;
             if (_hologram != null) _hologram.BeginAloneTime(left, FinishAloneTime, failRetry, _keepMonitorWhenRecorded);
             else FinishAloneTime();
+        }
+
+        /// <summary>호출한 담당자가 도착하면 복도 발소리를 내고 빈 상담실에서 입실 안내 대사를 연다.</summary>
+        public void AnnounceVisitor()
+        {
+            GameSound.Play(SoundCue.FootstepsOutside);
+            _conversation.Show(null, null, new List<string> { Strings.Get("notes.outside") }, InviteVisitor);
+        }
+
+        /// <summary>발소리 안내를 넘기면 금속 문을 두드리는 소리를 내고 입실 대사를 필드에 표시한다.</summary>
+        private void InviteVisitor()
+        {
+            GameSound.Play(SoundCue.MetalTap);
+            _conversation.Show(null, null, new List<string> { Strings.Get("notes.arrived"), Strings.Get("notes.allow") }, null);
         }
 
         /// <summary>

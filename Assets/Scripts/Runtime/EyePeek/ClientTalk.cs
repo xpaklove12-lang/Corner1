@@ -63,6 +63,8 @@ namespace EyeMaze
         private Func<string, IReadOnlyList<string>> _thoughtsOf;
         private IReadOnlyList<string> _thoughts;
 
+        /// <summary>이번 대화에서 마지막으로 선택한 답의 표정. 지정 전에는 기본 그림을 유지한다.</summary>
+        public ClientEmotion? Expression { get; private set; }
         /// <summary>대화가 진행 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
 
@@ -96,6 +98,7 @@ namespace EyeMaze
         {
             DialogueScript.Node node = _script.Find(sceneId);
             if (node == null) return;
+            Expression = null;
             _entryFlags = Flags.Snapshot();
             _entryRecords = HologramRecords.Snapshot();
             _retryStep = retryStep;
@@ -166,6 +169,7 @@ namespace EyeMaze
         {
             if (_phase != Phase.Choosing || index < 0 || index >= _shown.Count) return;
             _choice = _shown[index];
+            if (_choice.Emotion.HasValue) Expression = _choice.Emotion;
             // 실패 선택지는 고른 순간 들킨 것이라 속마음이 깨지고 눈이 동요한다.
             if (!string.IsNullOrEmpty(_choice.Ending))
             {

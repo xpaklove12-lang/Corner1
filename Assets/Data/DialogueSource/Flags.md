@@ -10,177 +10,288 @@ columns:
   - memo
 ---
 
-## flag fac_bulged_bulkhead
-
-```dialogue
-description: 설비관리자 · 처참한 사고 현장
-source: 파편
-title: 처참한 사고 현장
-voice: 점검 땐 멀쩡했는데. / 내가 여기 있었어야 했는데. / …뭐부터 해야 하지.
-memo: 1층 파편. 그녀가 배전실에 닿았을 때 본 장면
-```
-
-긴 복도의 벽 전체가 그을려 있다. 경보등은 이미 꺼졌고, 틈새로 연기만 가늘게 오른다. 그녀의 발밑에는 소화분말이 흩뿌려져 있다.
-
 ## flag fac_location_log
 
 ```dialogue
-description: 설비관리자 · 멈춰 선 승강기
+description: 설비관리자 · 유리 너머의 나
 source: 파편
-title: 멈춰 선 승강기
-voice: 잠깐 자리 비운 것뿐인데. / 하필 지금. / …조금만 더 빨리.
-memo: 1층 파편. 경보가 울릴 때 그녀가 갇혀 있던 승강기. 그을린 배전실을 먹으면 나타난다
+title: 유리 너머의 나
+voice: 얼굴이 안 보여. / 김이 서렸어.
 ```
 
-경보음과 함께 불이 꺼지고, 승강기가 덜컹 멈춘다. 붉은 비상등 아래서 그녀는 꿈쩍도 않는 문을 두드린다.
+뿌연 유리 한가운데만 둥글게 닦여 있다. 닫힌 덮개 너머로 잠든 내 얼굴이 보인다.
+
+## flag fac_bulged_bulkhead
+
+```dialogue
+description: 설비관리자 · 검게 번진 자국
+source: 파편
+title: 검게 번진 자국
+voice: 그을음이…. / 자국이 남았어.
+```
+
+나디아가 그을린 왼손으로 유리에 서린 김을 둥글게 닦는다. 내 얼굴 바로 위에 검은 자국이 남는다.
+
+## flag fac_service_call
+
+```dialogue
+description: 설비관리자 · 이어폰 속 목소리
+source: 파편
+title: 이어폰 속 목소리
+voice: 아직 듣고 있어. / 어디까지 들었지?
+```
+
+이어폰에서 목소리가 들린다. ‘나디아, 안이 보여?’ 나디아가 유리에 이마를 댄다. ‘네. 방금 닦았어요. 아직 주무세요.’
 
 ## flag fac_accident_record
 
 ```dialogue
-description: 설비관리자 · 누군가와의 대화
+description: 설비관리자 · 덮개에 비친 얼굴
 source: 파편
-title: 누군가와의 대화
-voice: 목소리, 떨리면 안 돼. / 누군가는 해야 하잖아. / …괜찮다는 말은 듣기 싫어.
-memo: 2층 파편. 사고 뒤 수면장치에서 꺼낸 사람들을 넘기는 대화. 목소리의 주인은 밝히지 않는다
+title: 덮개에 비친 얼굴
+voice: 기다리라고? / 이번에도?
 ```
 
-통신기 너머로 잡음이 섞인다. 한참을 망설이던 그녀가 입을 연다. "……처리는 어떻게 하죠?" 낮은 목소리가 돌아온다. "우선 부패되기 전에 이쪽으로 넘겨, 내가 어떻게든 해보지." "……" "너무 자책하지는 마, 나디아."
+닫힌 덮개에 나디아의 얼굴이 비친다. 나디아가 챔버 바깥의 ‘열림’ 버튼을 누른다.
 
 ## flag fac_burnt_capsules
 
 ```dialogue
-description: 설비관리자 · 그을린 수면장치들
+description: 설비관리자 · 열림 버튼
 source: 파편
-title: 그을린 수면장치들
-voice: 꿈이라도 꾸고 있었으면. / 깨지도 못했을 거야. / …차라리 다행인 걸까.
-memo: 2층 파편
+title: 열림 버튼
+voice: 이걸 누르면. / 돌이킬 수 없어.
 ```
 
-줄지어 선 수면장치들이 검게 그을려 있다. 안쪽에는 불길이 휩쓴 흔적이 선명한데, 잠들어 있어야 할 사람들은 보이지 않는다.
+챔버 바깥의 ‘열림’ 버튼이 눌린다. 버튼에 불이 들어오고 기계 소리가 잦아든다.
 
 ## flag fac_struck_list
 
 ```dialogue
-description: 설비관리자 · 줄 그은 명단
+description: 설비관리자 · 열린 덮개
 source: 파편
-title: 줄 그은 명단
-voice: 다 모르는 이름이네. / 한 분도 빠뜨리지 말자.
-memo: 2층 파편
+title: 열린 덮개
+voice: 열렸다. / 숨을 쉬어. / 다행이다.
 ```
 
-그녀가 휴면 구역 명단의 이름 위에 하나씩 줄을 긋는다. 이름마다 수면장치의 번호가 붙어 있다.
+기계 소리가 멎자 덮개가 밀려 열린다. 찬 공기에 내 눈꺼풀이 가늘게 떨린다.
 
 ## flag fac_spec_sheet
 
 ```dialogue
-description: 설비관리자 · 수습을 마친 뒤
+description: 설비관리자 · 동료의 질문
 source: 파편
-title: 수습을 마친 뒤
-voice: 다 끝났대. / 그런데 왜 아무렇지도 않지. / …이러면 안 되는데.
-memo: 3층 파편. 3층 순서 첫째. 사고 당일 팔이 멀쩡했다는 증거
+title: 동료의 질문
+voice: 통화가…. / 안 끊겼어.
 ```
 
-사고의 뒷수습을 끝낸 후, 그녀는 세면대 앞에 서서 그을음을 씻어 낸다. 물 아래 드러난 팔에는 긁힌 자국 하나 없다.
-
-## flag fac_night_torch
-
-```dialogue
-description: 설비관리자 · 고칠 것 없는 작업대
-source: 파편
-title: 고칠 것 없는 작업대
-voice: 아무도 안 보니까. / 더는 못 버티겠어. / …금방 끝나.
-memo: 3층 파편. 3층 순서 셋째. 둘째 조합 재료
-```
-
-근무를 마친 뒤의 고요한 정비실. 부품 하나 없는 작업대 위에 용접 토치만 놓여 있다. 그녀는 아무렇지도 않게 토치에 불을 붙인다.
+덮개가 미끄러져 열리고 찬 공기가 챔버 안으로 들어간다. 이어폰에서 다급한 목소리가 들린다. ‘나디아, 지금 챔버 열었어?’
 
 ## flag fac_soot
 
 ```dialogue
-description: 설비관리자 · 넓어지는 자국
+description: 설비관리자 · 나디아의 대답
 source: 파편
-title: 넓어지는 상처
-voice: 고치면 안 돼. / 아직 모자라. / …아프기라도 하면 좋을 텐데.
-memo: 3층 파편. 3층 순서 둘째. 상처가 지금도 새로 생긴다는 증거
+title: 나디아의 대답
+voice: 들켰어. / 목소리가 떨려.
 ```
 
-점검을 나서기 전, 그녀가 왼쪽 소매를 걷어 상처를 들여다본다. 상처가 지난번보다 넓어져 있다.
+‘지금 챔버 열었어?’ 나디아가 열린 챔버에서 한 발 물러선다. ‘아뇨. 아직 닫혀 있어요.’
+
+## flag fac_night_torch
+
+```dialogue
+description: 설비관리자 · 네 얼굴을 보여 줘
+source: 파편
+title: 네 얼굴을 보여 줘
+voice: 알아보면? / 왜 하필 나를. / 또 그 말을 믿어?
+```
+
+아직 나디아가 챔버를 열기 전이다. 이어폰에서 목소리가 들린다. ‘깨우지 말고 기다려. 혹시 눈을 뜨면 네 얼굴을 보여 줘. 널 알아보면 다시 재워.’ 나디아의 손이 이어폰을 빼다 멎는다.
+
+## flag fac_key_elsewhere
+
+```dialogue
+description: 설비관리자 · 유리에 남은 흔적
+source: 조합
+title: 유리에 남은 흔적
+```
+
+내가 잠든 동안 나디아가 챔버의 유리를 닦았다.
+
+## flag fac_key_answered
+
+```dialogue
+description: 설비관리자 · 챔버 앞의 통화
+source: 조합
+title: 챔버 앞의 통화
+```
+
+덮개가 닫혀 있을 때 나디아는 유리 너머로 나를 보며 통화했다.
+
+## flag fac_key_sleepers
+
+```dialogue
+description: 설비관리자 · 덮개가 열린 순서
+source: 조합
+title: 덮개가 열린 순서
+```
+
+누군가 밖에서 버튼을 누르자 기계가 멎고 덮개가 열렸다.
+
+## flag fac_key_lost_people
+
+```dialogue
+description: 설비관리자 · 나를 깨운 사람
+source: 조합
+title: 나를 깨운 사람
+```
+
+나디아가 밖에서 ‘열림’을 눌렀다. 그때 기계가 멎고 내 챔버가 열렸다.
+
+## flag fac_key_new_wound
+
+```dialogue
+description: 설비관리자 · 숨긴 사실
+source: 조합
+title: 숨긴 사실
+```
+
+나디아는 자기가 연 챔버가 아직 닫혀 있다고 동료에게 말했다.
+
+## flag fac_key_self_wound
+
+```dialogue
+description: 설비관리자 · 다시 잠들 조건
+source: 조합
+title: 다시 잠들 조건
+```
+
+동료는 내가 나디아를 알아보면 다시 재우라고 했다. 나는 모른다고 고개를 저었다.
+
+## flag fac_rescue_sent
+
+```dialogue
+description: 설비관리자 · 끊기지 않은 통화
+source: 선택지
+title: 끊기지 않은 통화
+```
+
+내 곁에 있던 나디아가 누군가와 통화 중이었다고 말했다.
+
+## flag fac_rescue_receipt
+
+```dialogue
+description: 설비관리자 · 같은 목소리
+source: 선택지
+title: 같은 목소리
+```
+
+인간은 자고 있을 때가 낫다고 했던 그 동료와 통화했다고 나디아가 확인해 줬다.
+
+## flag fac_listened
+
+```dialogue
+description: 나디아가 곁에 있던 일을 직접 말할 때까지 기다렸다
+source: 선택지
+```
+
+## flag fac_exposed
+
+```dialogue
+description: 나디아가 말하지 않은 기억을 먼저 꺼냈다
+source: 선택지
+```
+
+## flag fac_unaware
+
+```dialogue
+description: 기억을 본 사실이 드러나지 않았다
+source: 계산
+condition: !fac_exposed
+```
+
+## flag fac_names_respected
+
+```dialogue
+description: 나디아가 깨울 당시의 감정을 털어놓았다
+source: 선택지
+```
 
 ## flag fac_gate_1
 
 ```dialogue
-description: 설비관리자 · 1층으로 가는 문 열림
+description: 유리 덮개에 관한 이야기로 첫 문을 열었다
 source: 선택지
-memo: 문 플래그
 ```
 
 ## flag fac_gate_2
 
 ```dialogue
-description: 설비관리자 · 2층으로 가는 문 열림
+description: 누가 깨웠는지 확인했다
 source: 선택지
-memo: 문 플래그
 ```
 
 ## flag fac_gate_3
 
 ```dialogue
-description: 설비관리자 · 심연으로 가는 빨간 문 열림
+description: 다시 재우라는 말을 들었다
 source: 선택지
-memo: 빨간 문(동공 입구) 플래그. 스스로 낸 상처 구슬을 빨간 문에 끼우면 켜진다
 ```
 
-## flag fac_key_elsewhere
+## flag fac_terminal_signal
 
 ```dialogue
-description: 설비관리자 · 갈 수 없었던 그녀 구슬
-source: 조합
-title: 그녀는 갇혀 있었다
-memo: 1층 조합 결과, 1층 문을 연다
+description: 주인공이 책상 위 컴퓨터를 켰다
+source: 선택지
 ```
 
-배전실이 터지며 전기가 끊겼을 때 그녀는 멈춘 승강기에 갇혀 있었다. 다시 불이 들어와 그녀가 도착했을 땐 모든 게 끝난 뒤였다.
-
-## flag fac_key_sleepers
+## flag fac_lookup
 
 ```dialogue
-description: 설비관리자 · 깨어나지 못한 사람들 구슬
-source: 조합
-title: 깨어나지 못한 사람들
-memo: 2층 첫 조합 결과, 다음 조합 재료
+description: 내 기록을 찾아봤다
+source: 선택지
 ```
 
-불길은 배전실에서 멈추지 않고 휴면 구역까지 번졌다. 잠든 사람들은 닫힌 수면장치 안에서 끝내 깨어나지 못한 채 숨졌다. 명단에 남은 그들의 이름 위로, 그녀가 하나씩 줄을 그었다.
-
-## flag fac_key_lost_people
+## flag fac_asked_fault
 
 ```dialogue
-description: 설비관리자 · 수습한 사람들 구슬
-source: 조합
-title: 사람들의 시체를 수습했다
-memo: 2층 둘째 조합 결과, 2층 문을 연다
+description: 나디아에게 챔버를 열었는지 직접 물었다
+source: 선택지
 ```
 
-그녀는 자기가 지키지 못한 사람들을 제 손으로 수면장치에서 꺼내, 통신 너머의 누군가에게 넘겼다. 자책하지 말라는 말을 들었지만, 그녀는 그 무게를 내려놓지 못했다.
-
-## flag fac_key_new_wound
+## flag fac_invited_back
 
 ```dialogue
-description: 설비관리자 · 사고 뒤에 생긴 상처 구슬
-source: 조합
-title: 사고 뒤에 생긴 상처
-memo: 3층 첫 조합 결과, 다음 조합 재료
+description: 다시 상담실을 찾아오라고 권했다
+source: 선택지
 ```
 
-배전실이 터진 그날, 수습을 다 마치고도 그녀의 팔은 말끔했다. 팔의 상처는 폭발 때가 아니라 그 뒤에 생겼고, 지금도 넓어지고 있다.
-
-## flag fac_key_self_wound
+## flag fac_dream_yes
 
 ```dialogue
-description: 설비관리자 · 스스로 낸 상처 구슬
-source: 조합
-title: 스스로 낸 상처
-memo: 3층 둘째 조합 결과, 빨간 문을 연다
+description: 꿈에서 당연하다고 대답했다
+source: 선택지
 ```
 
-팔의 상처는 폭발이 아니라, 그녀가 스스로 낸 것이다. 고칠 부품 하나 없는 작업대 앞에서, 그녀는 왼쪽 소매를 걷고 토치에 불을 붙였다.
+## flag fac_dream_who
+
+```dialogue
+description: 꿈에서 누구인지 물었다
+source: 선택지
+```
+
+## flag fac_dream_silent
+
+```dialogue
+description: 꿈에서 말없이 바라봤다
+source: 선택지
+```
+
+## flag fac_dream_quiet
+
+```dialogue
+description: 꿈에서 말없이 바라봤거나 꿈을 건너뛰었다
+source: 계산
+condition: !fac_dream_yes & !fac_dream_who
+```

@@ -267,7 +267,12 @@ namespace EyeMaze
             if (step < 0 || _voice == null || _fusion == null || _talk == null) return false;
             int last = _fusion.LastStageOf(step);
             if (last < 0 || last + 1 >= _maze.StageCount || _fusion.TalkSceneOf(step).Length == 0) return false;
-            for (int stage = 0; stage <= last; stage++) _voice.Skip(stage);
+            for (int stage = 0; stage <= last; stage++)
+            {
+                RingMemoryExit exit = _maze.RememberedExit(stage);
+                if (exit != null) _fusion.SelectExit(stage, exit);
+                _voice.Skip(stage);
+            }
             for (int done = 0; done <= step; done++) _fusion.MarkMade(done);
             _maze.LoadStage(last + 1);
             Restart();
@@ -665,6 +670,14 @@ namespace EyeMaze
                 return;
             }
             _maze.LoadStage(_maze.Stage + 1);
+            PrepareWaitingStage();
+        }
+
+        /// <summary>
+        /// 방금 불러온 미로의 시작 노드와 연출 시각으로 구슬과 안내를 초기화하고 등장 전 상태로 맞춘다.
+        /// </summary>
+        private void PrepareWaitingStage()
+        {
             Restart();
             _state = State.Changing;
             // 동공에서 시작 노드로 옮긴 거리를 움직임으로 보지 않아 불꽃이 끌리지 않게 한다.
@@ -722,6 +735,7 @@ namespace EyeMaze
                 }
             }
             else if (_talk.IsPlaying) return;
+            if (_talking && _state == State.Changing && _maze.RefreshWaitingLayout()) PrepareWaitingStage();
             _talking = false;
             _setStep = -1;
             _stageChange.HoldBeforeAppear = false;
@@ -1043,12 +1057,10 @@ namespace EyeMaze
             bool hitShown = false;
             // 미리보기는 다 돈 뒤의 회전으로 계산되므로, 층이 도는 동안 그리면 공보다 먼저 칸 단위로 튄다.
             bool settled = _state == State.OnNode && !_maze.IsTurning;
-            RingMemoryExit ready = null;
             _previewAlpha = settled ? Mathf.MoveTowards(_previewAlpha, 1f, Time.deltaTime / _previewFadeSeconds) : 0f;
             if (_previewAlpha > 0f)
             {
                 RingFlight flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
-                ready = _maze.MemoryFork.Reached(_maze.Layout, flight);
                 List<RingFlightStep> path = flight.Path;
                 bool wall = EndsAtWall(flight);
                 Color color = wall ? _previewBlockedColor : _previewColor;
@@ -1090,8 +1102,6 @@ namespace EyeMaze
             else HideGlow(_standGlowCasing, _standGlow);
             for (int k = _previewDashUsed; k < _previewDashes.Count; k++) _previewDashes[k].enabled = false;
             if (!hitShown) HideGlow(_wallHitCasing, _wallHit);
-            if (_fusion != null)
-                _fusion.RoutePromptKey = IsOnNode || IsFlying ? _maze.MemoryFork.PromptKey(ready, _hint?.TargetExit) : "";
         }
 
         /// <summary>

@@ -66,3 +66,5 @@ MonoBehaviour:
       _ringB: 3
       _sectorB: 6
     _startNode: 0
+  _openWhen: fac_listened
+  _openPath: {fileID: 11400000, guid: d4146e9246aa4612bd96f60ffaeff53e, type: 2}

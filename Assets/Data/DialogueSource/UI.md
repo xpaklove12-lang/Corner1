@@ -384,9 +384,7 @@ note: 모니터 화면 이름 아래 기본 정보. 한 줄에 하나, 화면에
 
 직책 설비관리자
 
-여
-
-158cm
+휴머노이드
 
 ## ui holo.info.navigator
 
@@ -396,6 +394,8 @@ note: 모니터에서 넘겨 보는 항로관리자의 기본 정보. 만나기 
 
 직책 항로관리자
 
+휴머노이드
+
 ## ui holo.info.sleep
 
 ```dialogue
@@ -403,6 +403,8 @@ note: 모니터에서 넘겨 보는 수면장치관리자의 기본 정보
 ```
 
 직책 수면장치관리자
+
+휴머노이드
 
 ## ui holo.info.resource
 
@@ -412,15 +414,17 @@ note: 모니터에서 넘겨 보는 자원관리자의 기본 정보
 
 직책 자원관리자
 
+휴머노이드
+
 ## ui holo.record.facility
 
 ```dialogue
 note: 설비관리자 첫 상담 요약. 혼자 남은 시간에 모니터에 써 넣는 글. 한 줄에 하나
 ```
 
-배전실 폭발 현장에 없었던 그녀는, 상황을 막지 못한 자신을 자책하고 있다.
+나디아는 7열에서 스무 명을 구하지 못한 일을 자책하고 있다.
 
-그녀는 죄책감을 이기지 못하고 자신의 팔에 상처를 만들었다.
+내 챔버를 열고 내가 살아 있는 걸 확인했을 때 기뻤다고 했다.
 
 ## ui holo.record_fail.facility
 
@@ -428,9 +432,9 @@ note: 설비관리자 첫 상담 요약. 혼자 남은 시간에 모니터에 �
 note: 설비관리자 첫 상담이 실패로 끝났을 때 모니터에 써 넣는 글. 한 줄에 하나
 ```
 
-그녀는 사고 당일날 있었던 일을 숨긴 채로 마음의 문을 닫아 버렸다.
+나디아는 내가 깨어나기 전에 이 방에 와 있었다.
 
-이야기를 더는 들을 수 없을 것 같다.
+내가 질문을 거듭하자 상담을 중단했다.
 
 ## ui holo.record_title
 
@@ -486,7 +490,7 @@ note: 모니터 화면 아래 Esc 키 옆 안내
 note: 모니터 화면 아래 ← → 키 옆 안내 (기록을 쓰지 않을 때)
 ```
 
-사람 고르기
+상담 대상 선택
 
 ## ui holo.summary
 
@@ -716,50 +720,664 @@ note: 온전한 구슬을 고른 파편 보기 조작 안내
 
 A D  고르기   ·   Tab  닫기
 
-## ui hint.ring_select_outer
+## ui holo.record.facility_rescue
 
-```dialogue
-note: 링 미로 힌트. 화살표가 있는 층이 고른 층보다 바깥일 때
-```
+나디아는 7열에서 스무 명을 잃은 뒤로 그날 일을 자책하고 있다.
 
-W 키로 이 층 고르기
+인간이 자는 편이 낫다고 말한 동료와 오늘 통화했다고 했다.
 
-## ui hint.ring_select_inner
+## ui dream.greeting
 
-```dialogue
-note: 링 미로 힌트. 화살표가 있는 층이 고른 층보다 안쪽일 때
-```
+여보.
 
-S 키로 이 층 고르기
+## ui dream.wake
 
-## ui hint.ring_turn_cw
+이제 일어나야죠.
 
-```dialogue
-note: 링 미로 힌트. 고른 층을 시계 방향으로 돌릴 횟수. {count}=남은 횟수
-```
+## ui dream.pause
 
-D 키 {count}번
+……
 
-## ui hint.ring_turn_ccw
+## ui dream.recognize
 
-```dialogue
-note: 링 미로 힌트. 고른 층을 반시계 방향으로 돌릴 횟수. {count}=남은 횟수
-```
+나 알아보겠어요?
 
-A 키 {count}번
+## ui dream.yes
 
-## ui hint.ring_launch
+당연하지.
 
-```dialogue
-note: 링 미로 힌트. 층이 다 맞았을 때
-```
+## ui dream.who
 
-Space 키로 날리기
+…누구세요?
 
-## ui hint.ring_stuck
+## ui dream.silent
 
-```dialogue
-note: 링 미로 힌트. 더 갈 길이 없을 때
-```
+(아무 말 없이 바라본다.)
 
-갇혔다. R 키로 다시 시작
+## ui dream.relief
+
+다행이다….
+
+## ui dream.request
+
+그럼 부탁 하나만 들어줘요.
+
+## ui dream.likeThat
+
+그래요. 방금처럼요.
+
+## ui dream.noAnswer
+
+대답하지 않아도 돼요.
+
+## ui dream.promise
+
+눈을 뜨면, 나를 모른다고 해줘요.
+
+## ui compare.keys
+
+A D  좌우     W S  이동     Space  선택·해제     H  실마리
+
+## ui compare.pair
+
+양쪽에서 장면을 하나씩 고르세요.
+
+## ui compare.evidence
+
+내가 본 두 장면
+
+## ui compare.inference
+
+어디까지 알 수 있을까?
+
+## ui compare.judgeKeys
+
+W S  이동     Space  판단     V  장면 다시 보기     H  실마리
+
+## ui compare.caution
+
+두 장면을 이어 보니…
+
+## ui compare.reviewKeys
+
+V  판단으로 돌아가기
+
+## ui compare.fault
+
+“아뇨. 제가 깨운 거 아니에요.”
+
+## ui compare.alone
+
+“제가 처음 이 방에 왔을 땐 이미 챔버가 열려 있었어요.”
+
+## ui lookup.title
+
+바람호   /   내 기록
+
+## ui lookup.prompt
+
+내 이름이라도 남아 있을까?
+
+## ui lookup.profile
+
+내 정보
+
+## ui lookup.wake
+
+누구와 함께 탔는지 본다
+
+## ui lookup.details
+
+이름     —\n직책     상담가\n담당     휴머노이드 승무원 상담 및 기록\n\n승선 당시 동행인     1명
+
+## ui lookup.source
+
+동행인     1명\n이름     —\n\n두 사람은 함께 상담실까지 안내받았습니다.
+
+## ui lookup.back
+
+나디아에게 돌아간다
+
+## ui notes.pick
+
+기록에 남길 한 줄을 선택하세요.
+
+## ui notes.head
+
+상담가 소견
+
+## ui notes.keys
+
+↑ ↓  선택     Enter  결정     마우스 클릭
+
+## ui notes.scar
+
+내가 깨어난 걸 기뻐한 일마저 그분들께 미안해했다.
+
+## ui notes.again
+
+다음에는 그분들의 생전 이야기를 들려주기로 했다.
+
+## ui notes.lighter
+
+구하지 못한 사람들 몫까지 혼자 짊어지려 한다.
+
+## ui notes.unconfirmed
+
+왜 처음 온 것처럼 말했는지는 끝내 듣지 못했다.
+
+## ui notes.leave
+
+내가 대답을 재촉했다. 다음엔 기다려 보자.
+
+## ui notes.author
+
+내 승선 기록 다시 보기
+
+## ui notes.saved
+
+나와 함께 이 배에 오른 사람. 그 얼굴을 기억하는 사람이 있을까?
+
+## ui notes.identity
+
+내가 배에 오른 날
+
+## ui notes.unknown
+
+상담가     1명\n동행인     1명\n\n두 사람의 마지막 행선지     상담실
+
+## ui notes.manual
+
+우리를 안내한 승무원 확인
+
+## ui notes.reason
+
+두 분을 상담실까지 안내한 승무원은 수면장치관리자입니다.
+
+## ui notes.type
+
+키를 눌러 작성
+
+## ui notes.save
+
+Enter 저장
+
+## ui notes.thought
+
+그렇다면 나랑 같이 온 사람의 얼굴도 봤겠지.
+
+## ui notes.lookup
+
+그 승무원 찾기
+
+## ui notes.roster
+
+승선 당일 근무한 승무원
+
+## ui notes.sleep
+
+수면장치관리자
+
+## ui notes.job
+
+우리가 마지막으로 함께 있던 곳까지 안내한 승무원이다.\n내 옆에 누가 있었는지 직접 물어보자.
+
+## ui notes.confirm
+
+Enter  확인     마우스 클릭
+
+## ui notes.outside
+
+문밖에서 발소리가 멎었다.
+
+## ui notes.allow
+
+들어오세요.
+
+## ui notes.arrived
+
+수면장치관리자가 문 앞에 도착했다.
+
+## ui notes.list
+
+설비관리자     나디아\n수면장치관리자     상담가 일행 안내
+
+## ui compare.smoke.prompt
+
+유리가 닦인 자리와 거기에 남은 자국을 잇자.
+
+## ui compare.smoke.left
+
+유리 너머의 나
+
+## ui compare.smoke.right
+
+유리를 닦은 사람
+
+## ui compare.smoke.hintL
+
+덮개가 닫혀 있을 때 나는 어디 있었지?
+
+## ui compare.smoke.hintR
+
+유리에 그을음이 묻은 이유는?
+
+## ui compare.smoke.ask
+
+나디아는 언제부터 내 곁에 있었지?
+
+## ui compare.smoke.guide
+
+나디아가 말한 덮개 상태와 기억을 비교해 보자.
+
+## ui compare.smoke.a
+
+몸을 일으키려다 토한다
+
+## ui compare.smoke.why.a
+
+토한 건 덮개가 열린 뒤다.
+
+## ui compare.smoke.b
+
+닫힌 챔버 안에 잠들어 있다
+
+## ui compare.smoke.c
+
+책상 앞에 앉아 있다
+
+## ui compare.smoke.why.c
+
+의자에 앉은 건 챔버에서 나온 뒤다.
+
+## ui compare.smoke.d
+
+내가 안에서 유리를 닦는다
+
+## ui compare.smoke.why.d
+
+나는 잠들어 있었다.
+
+## ui compare.smoke.e
+
+나디아가 수건을 받쳐 준다
+
+## ui compare.smoke.why.e
+
+수건은 이미 덮개가 열린 뒤에 받쳐 줬다.
+
+## ui compare.smoke.f
+
+나디아가 그을린 손으로 닦는다
+
+## ui compare.smoke.answer.0
+
+덮개가 열린 뒤에야 처음 들어왔다
+
+## ui compare.smoke.rebut.0
+
+나디아가 유리를 닦을 때 나는 잠들어 있었다.
+
+## ui compare.smoke.answer.1
+
+나디아가 나를 깨운 게 확실하다
+
+## ui compare.smoke.rebut.1
+
+유리를 닦은 것만으로 누가 열었는지는 모른다.
+
+## ui compare.smoke.answer.2
+
+내가 잠들어 있을 때 이미 곁에 있었다
+
+## ui compare.call.prompt
+
+유리 너머의 모습과 통화 중 한 말을 잇자.
+
+## ui compare.call.left
+
+덮개 안쪽에 보인 것
+
+## ui compare.call.right
+
+통화 중 나디아의 대답
+
+## ui compare.call.hintL
+
+유리 너머로 나는 뭘 하고 있었지?
+
+## ui compare.call.hintR
+
+이어폰에서 질문이 들린 직후의 대답은?
+
+## ui compare.call.ask
+
+그 통화를 떠올리면 어느 말이 맞지?
+
+## ui compare.call.guide
+
+덮개 안의 나를 보며 한 대답이다.
+
+## ui compare.call.a
+
+책상에 앉은 나
+
+## ui compare.call.why.a
+
+책상에 간 건 덮개가 열린 뒤다.
+
+## ui compare.call.b
+
+잠든 내 얼굴
+
+## ui compare.call.c
+
+헛구역질하는 나
+
+## ui compare.call.why.c
+
+헛구역질할 때는 이미 덮개가 열려 있었다.
+
+## ui compare.call.d
+
+“방금 닦았어요. 아직 주무세요.”
+
+## ui compare.call.e
+
+“저를 아세요?”
+
+## ui compare.call.why.e
+
+그건 나디아가 내게 한 질문이다.
+
+## ui compare.call.f
+
+“…오경보가 아니었군요.”
+
+## ui compare.call.why.f
+
+불이 켜진 뒤에 처음 들은 말이다.
+
+## ui compare.call.answer.0
+
+덮개가 닫혀 있을 때 곁에서 통화했다
+
+## ui compare.call.answer.1
+
+나디아는 문밖에서 내게 전화를 걸었다
+
+## ui compare.call.rebut.1
+
+저 목소리는 나디아의 이어폰에서 들렸다.
+
+## ui compare.call.answer.2
+
+내가 의자에 앉은 뒤에야 통화가 시작됐다
+
+## ui compare.call.rebut.2
+
+닫힌 덮개 안의 나를 보며 통화했다.
+
+## ui compare.names.prompt
+
+기계가 멎기 전과 후를 연결해 보자.
+
+## ui compare.names.left
+
+기계가 멎기 직전
+
+## ui compare.names.right
+
+기계가 멎은 직후
+
+## ui compare.names.hintL
+
+덮개에 비친 나디아가 무얼 눌렀지?
+
+## ui compare.names.hintR
+
+찬 공기가 들어온 이유가 뭘까?
+
+## ui compare.names.ask
+
+챔버는 어떻게 열렸지?
+
+## ui compare.names.guide
+
+유리에 비친 얼굴과 버튼의 글자를 떠올려 보자.
+
+## ui compare.names.a
+
+맞은편에 앉는다
+
+## ui compare.names.why.a
+
+서로 마주 앉은 건 그 뒤다.
+
+## ui compare.names.b
+
+나디아가 전등을 켠다
+
+## ui compare.names.why.b
+
+불이 켜졌을 때는 이미 덮개가 열려 있었다.
+
+## ui compare.names.c
+
+나디아가 ‘열림’을 누른다
+
+## ui compare.names.d
+
+고개를 젓는다
+
+## ui compare.names.why.d
+
+아느냐는 질문에 한 대답이다.
+
+## ui compare.names.e
+
+덮개가 밀려 열린다
+
+## ui compare.names.f
+
+의자에 옮겨 앉는다
+
+## ui compare.names.why.f
+
+의자에 옮겨 앉은 건 한참 뒤다.
+
+## ui compare.names.answer.0
+
+정해진 시간이 돼 저절로 열렸다
+
+## ui compare.names.rebut.0
+
+기계가 멎기 직전 나디아가 ‘열림’을 눌렀다.
+
+## ui compare.names.answer.1
+
+나디아가 밖에서 내 챔버를 열었다
+
+## ui compare.names.answer.2
+
+내가 안에서 직접 열었다
+
+## ui compare.names.rebut.2
+
+버튼은 챔버 밖에 있었고 나는 잠들어 있었다.
+
+## ui compare.arm.prompt
+
+동료가 물었을 때 실제 상황과 답을 잇자.
+
+## ui compare.arm.left
+
+챔버의 상태
+
+## ui compare.arm.right
+
+“지금 챔버 열었어?”
+
+## ui compare.arm.hintL
+
+찬 공기가 어디로 들어왔지?
+
+## ui compare.arm.hintR
+
+나디아가 한 대답을 떠올려 보자.
+
+## ui compare.arm.ask
+
+나디아는 동료에게 무슨 말을 했지?
+
+## ui compare.arm.guide
+
+열린 덮개를 앞에 두고 한 말이다.
+
+## ui compare.arm.a
+
+덮개가 열려 있다
+
+## ui compare.arm.b
+
+덮개가 닫혀 있다
+
+## ui compare.arm.why.b
+
+찬 공기가 챔버 안으로 들어왔다.
+
+## ui compare.arm.c
+
+덮개가 닫히고 있다
+
+## ui compare.arm.why.c
+
+나디아가 물러설 때까지 열려 있었다.
+
+## ui compare.arm.d
+
+“아직 주무세요.”
+
+## ui compare.arm.why.d
+
+유리를 닦았을 때 한 말이다.
+
+## ui compare.arm.e
+
+“네. 제가 열었어요.”
+
+## ui compare.arm.why.e
+
+그렇게 대답한 건 내게 말할 때다.
+
+## ui compare.arm.f
+
+“아뇨. 아직 닫혀 있어요.”
+
+## ui compare.arm.answer.0
+
+동료와 내가 직접 통화하게 했다
+
+## ui compare.arm.rebut.0
+
+나디아가 직접 대답했다.
+
+## ui compare.arm.answer.1
+
+동료에게 열었다고 알렸다
+
+## ui compare.arm.rebut.1
+
+아직 닫혀 있다고 대답했다.
+
+## ui compare.arm.answer.2
+
+동료에게 챔버를 연 사실을 숨겼다
+
+## ui compare.bench.prompt
+
+동료가 건 조건과 나디아의 첫 질문을 잇자.
+
+## ui compare.bench.left
+
+다시 재우라는 조건
+
+## ui compare.bench.right
+
+내 얼굴을 보자마자
+
+## ui compare.bench.hintL
+
+동료가 누구의 얼굴을 보여 주라고 했지?
+
+## ui compare.bench.hintR
+
+나는 모른다는 뜻으로 고개를 저었다.
+
+## ui compare.bench.ask
+
+어떤 대답을 했다면 다시 재우려 했을까?
+
+## ui compare.bench.guide
+
+꿈속에서 부탁받은 말을 떠올려 보자.
+
+## ui compare.bench.a
+
+“네 이름을 알면”
+
+## ui compare.bench.why.a
+
+동료는 이름을 물어보라고 하지 않았다.
+
+## ui compare.bench.b
+
+“잠에서 깨면”
+
+## ui compare.bench.why.b
+
+깨면 먼저 얼굴을 보여 주라고 했다.
+
+## ui compare.bench.c
+
+“널 알아보면”
+
+## ui compare.bench.d
+
+“안이 보여?”
+
+## ui compare.bench.why.d
+
+나디아에게 동료가 한 질문이다.
+
+## ui compare.bench.e
+
+“저를 아세요?”
+
+## ui compare.bench.f
+
+“제 말 들리세요?”
+
+## ui compare.bench.why.f
+
+내가 고개를 저은 다음에 한 질문이다.
+
+## ui compare.bench.answer.0
+
+내 이름이 기억난다고 했다면
+
+## ui compare.bench.rebut.0
+
+나디아가 먼저 물었던 건 내 이름이 아니다.
+
+## ui compare.bench.answer.1
+
+나디아를 알아본다고 했다면
+
+## ui compare.bench.answer.2
+
+나디아가 날 깨웠다고 말했다면
+
+## ui compare.bench.rebut.2
+
+누가 깨웠는지는 내가 나디아에게 물었다.

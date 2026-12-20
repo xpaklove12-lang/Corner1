@@ -18,7 +18,11 @@ MonoBehaviour:
   - holo.record.facility
   _failRecordKeys:
   - holo.record_fail.facility
+  _variants:
+  - _slot: 0
+    _requiredFlag: fac_rescue_receipt
+    _key: holo.record.facility_rescue
   _slotClues:
-  - fac_key_elsewhere,fac_key_sleepers,fac_key_lost_people
+  - fac_key_elsewhere,fac_key_answered,fac_key_sleepers,fac_key_lost_people,fac_key_self_wound
   _photo: {fileID: 21300000, guid: b83ac24470a5a1543be9cc3c422ebe1d, type: 3}
   _avatar: {fileID: 21300000, guid: b83ac24470a5a1543be9cc3c422ebe1d, type: 3}

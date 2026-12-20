@@ -5,7 +5,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 대화 칸에 웃는다는 줄이 나오면 내담자 그림을 웃는 그림으로 디졸브하고, 웃음을 거두는 줄이 나오면 원래 그림으로 되돌린다.
+    /// 대화에서 고른 답의 감정을 우선하고 지정하기 전에는 서술을 따라 내담자의 표정을 바꾼다.
     /// 두 그림은 크기와 윤곽이 같아야 한다. 덧그림이 원래 그림 위에서 짙어지고, 다 짙어지면 원래 그림을 바꾼 뒤 덧그림을 끈다.
     /// </summary>
     [DefaultExecutionOrder(-1)]
@@ -25,6 +25,13 @@ namespace EyeMaze
         private Material _faceMaterial;
         private Material _overlayMaterial;
 
+        [Header("미로 문답 표정")]
+        [SerializeField] private ClientTalk _talk;
+        [SerializeField] private Sprite _caughtSprite;
+        [SerializeField] private Sprite _shockSprite;
+        [SerializeField] private Sprite _tiredSprite;
+        private Sprite _target;
+
         [Header("글")]
         [Tooltip("서술이나 말에 이 중 하나가 있으면 웃는 표정이 된다")]
         [SerializeField] private string[] _smileWords = { "웃는다", "바로 그 앞에", "웃으며" };
@@ -39,12 +46,12 @@ namespace EyeMaze
         private Sprite _calmSprite;
         private string _line = "";
         private bool _smiling;
-        // 웃는 표정이 나타난 정도 (0~1)
+        // 다음 표정이 나타난 정도
         private float _shown;
 
         void Awake()
         {
-            _calmSprite = _face.sprite;
+            _target = _calmSprite = _face.sprite;
             if (_calmMaterial != null)
             {
                 _faceMaterial = _face.sharedMaterial;
@@ -60,9 +67,27 @@ namespace EyeMaze
             bool visible = _face.enabled && _face.color.a > 0f;
             // 대화가 끝나 그림이 사라지면 다음 대화는 평상시 표정에서 시작한다.
             if (!visible && _line.Length == 0) _smiling = false;
-            float target = _smiling ? 1f : 0f;
-            // 보이지 않는 동안에는 바로 바꿔, 웃는 줄로 시작하는 대화는 처음부터 웃는 얼굴로 나타난다.
-            _shown = visible ? Mathf.MoveTowards(_shown, target, Time.deltaTime / _dissolveSeconds) : target;
+            Sprite next = _smiling ? _smileSprite : _calmSprite;
+            if (_talk != null && _talk.Expression.HasValue && (_talk.IsPlaying || visible))
+            {
+                next = _talk.Expression.Value switch
+                {
+                    ClientEmotion.Guarded => _caughtSprite,
+                    ClientEmotion.Anxious => _shockSprite,
+                    ClientEmotion.Sad => _tiredSprite,
+                    ClientEmotion.Relieved => _smileSprite,
+                    _ => _calmSprite
+                };
+            }
+            if (next == null) next = _calmSprite;
+            if (next != _target)
+            {
+                if (_shown > 0.5f) _face.sprite = _target;
+                _target = next;
+                _shown = 0f;
+            }
+            if (_face.sprite != _target)
+                _shown = visible ? Mathf.MoveTowards(_shown, 1f, Time.deltaTime / _dissolveSeconds) : 1f;
             Apply();
         }
 
@@ -82,33 +107,30 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 웃는 표정이 나타난 정도를 두 그림에 칠한다. 바뀌는 중이 아니면 덧그림은 그리지 않는다.
-        /// _shown, 두 표정과 내담자 그림의 색을 사용하며, 두 그림의 스프라이트, 평상시 재질, 색과 보이는지를 바꾼다.
+        /// 현재 그림과 목표 그림, 진행률을 사용해 덧그림을 서서히 나타낸다.
+        /// 전환을 마치면 본 그림의 스프라이트와 재질을 확정하고 덧그림을 끈다.
         /// </summary>
         private void Apply()
         {
-            Sprite previous = _face.sprite;
-            if (_shown <= 0f) _face.sprite = _calmSprite;
-            else if (_shown >= 1f) _face.sprite = _smileSprite;
-            bool toSmile = _face.sprite == _calmSprite;
-            if (_calmMaterial != null && previous != _face.sprite)
+            if (_shown >= 1f)
             {
-                _face.sharedMaterial = toSmile ? _calmMaterial : _faceMaterial;
-                _overlay.sharedMaterial = toSmile ? _overlayMaterial : _calmMaterial;
+                _face.sprite = _target;
+                _shown = 0f;
             }
-            bool changing = _shown > 0f && _shown < 1f;
-            _overlay.enabled = changing && _face.enabled;
-            if (!changing) return;
-            _overlay.sprite = toSmile ? _smileSprite : _calmSprite;
+            if (_calmMaterial != null)
+            {
+                _face.sharedMaterial = _face.sprite == _calmSprite ? _calmMaterial : _faceMaterial;
+                _overlay.sharedMaterial = _target == _calmSprite ? _calmMaterial : _overlayMaterial;
+            }
+            _overlay.enabled = _face.enabled && _shown > 0f;
+            if (!_overlay.enabled) return;
+            _overlay.sprite = _target;
             Color color = _face.color;
-            color.a *= Mathf.SmoothStep(0f, 1f, toSmile ? _shown : 1f - _shown);
+            color.a *= Mathf.SmoothStep(0f, 1f, _shown);
             _overlay.color = color;
         }
 
-        /// <summary>
-        /// 글에 낱말 중 하나라도 들어 있는지 본다.
-        /// line과 words를 사용하며, 있으면 true를 반환한다.
-        /// </summary>
+        /// <summary>대사 line에 표정 단서 words 중 하나라도 포함됐으면 true를 반환한다.</summary>
         private static bool ContainsAny(string line, string[] words) =>
             Array.Exists(words, word => line.Contains(word));
     }

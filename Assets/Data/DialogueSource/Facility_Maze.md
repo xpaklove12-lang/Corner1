@@ -6,6 +6,7 @@ columns:
   - goto
   - need
   - set
+  - emotion
   - dilation
   - trigger
   - situation
@@ -18,13 +19,13 @@ columns:
 
 ## line @idle
 
-나디아는 여전히 미소를 띤 채 한 손으로 그을린 팔을 습관처럼 감싸고 있다.
+나디아가 그을린 왼손을 감싸 쥔다.
 
 ## line @intro
 
-일렁이는 눈동자 너머로 시야가 깊게 가라앉는다.
+눈앞에 뿌옇게 김이 서린 유리가 있다.
 
-그녀가 숨겨 둔 기억의 틈으로 발을 디딘다.
+둥글게 닦인 자리 너머로, 잠든 내 얼굴이 보인다.
 
 ## scene combine_elsewhere
 
@@ -32,229 +33,203 @@ columns:
 trigger: combine:fac_bulged_bulkhead+fac_location_log
 ```
 
-멈춰 선 승강기와 불길이 지나간 자리의 그을린 복도. 이 기억들이 뜻하는 것은?
+나디아는 처음 왔을 때 챔버가 이미 열려 있었다고 했다. 유리를 닦을 땐 어땠지?
 
 ### choice
 
 ```dialogue
 set: fac_key_elsewhere
 dilation: 0
-memo: 맞는 답 (조합한 구슬을 만든다)
 ```
 
-그녀는 사고가 났을 때 현장에 없었다.
+덮개가 닫힌 채로 나는 잠들어 있었다.
 
 #### reply
 
-배전실 폭발로 전기가 끊겨 그녀는 승강기에 갇혔다. 도착했을 땐 이미 끝난 뒤였다.
+그을린 자국 너머로 잠든 내 얼굴이 보였다.
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답 (그녀가 미로 전에 한 말)
 ```
 
-그녀는 배전실에서 설비를 수리하다 폭발에 휘말렸다.
+덮개가 열린 뒤였다.
 
 #### reply
 
-아니다. 폭발 순간 그녀는 승강기에 갇혀 있었다. 현장에 있었다면 늦게 도착할 수 없다.
+그때는 덮개가 닫혀 있었다.
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답
 ```
 
-그녀는 불길을 막기 위해 사고 현장에 뛰어들었다.
+내가 안에서 유리를 닦았다.
 
 #### reply
 
-아니다. 도착했을 땐 이미 경보등이 꺼지고 연기만 남았을 뿐, 막을 수 있는 게 없었다.
+유리 바깥에 그을린 왼손이 닿았다.
+
+## scene gate1_call
+
+이어폰에서 들린 말이 떠오른다. ‘나디아, 안이 보여?’
+
+### choice
+
+```dialogue
+emotion: calm
+need: fac_key_answered
+set: fac_gate_1|fac_listened
+```
+
+챔버가 열리기 전부터 옆에 계셨죠?
+
+#### reply
+
+"……네. 유리에 김이 서려서, 얼굴이 잘 안 보였어요."
+
+#### reply
+
+"처음부터 말씀드렸어야 했는데."
+
+#### reply
+
+나디아는 뭔가 더 말하려다 입을 다문다.
+
+### choice
+
+```dialogue
+emotion: anxious
+need: fac_key_answered
+set: fac_gate_1|fac_exposed|fac_rescue_sent
+```
+
+이어폰에서 누가 물었죠? 안이 보이냐고.
+
+#### reply
+
+"네. 그래서 제가 유리를 닦고…."
+
+#### reply
+
+"…잠깐만요. 제 이어폰에서만 들린 목소린데, 그걸 어떻게…?"
+
+#### reply
+
+나디아가 귀를 감싸 쥔다.
 
 ## scene gate1_talk
 
 ```dialogue
 trigger: gate:fac_gate_1
-memo: 1층 문을 구슬로 열 때. 거짓말을 잇지 못하고 둘러댄다
 ```
 
-나디아가 웃는 얼굴로 그을린 팔을 감싼다.
+나디아가 멋쩍게 웃는다. 그을린 왼손으로 소매 끝을 만지작거린다.
 
 ### choice
 
 ```dialogue
+emotion: calm
 goto: gate1_follow
 need: fac_key_elsewhere
-set: fac_gate_1
+set: fac_gate_1|fac_listened
 ```
 
-그 팔, 배전실이 터질 때 다치신 거라고 하셨죠?
+저 유리, 나디아 씨가 닦으셨어요?
 
 #### reply
 
-"네. 그때 제가 바로 그 앞에…"
+"…네. 얼굴이 잘 안 보여서요."
 
 #### reply
 
-말끝이 흐려진다. 웃음은 그대로인데, 그을린 팔을 감싸 쥔 손이 굳는다.
+나디아가 주먹을 쥐었다 편다.
+
+### choice
+
+```dialogue
+emotion: anxious
+need: fac_key_elsewhere
+set: fac_gate_1|fac_exposed|fac_rescue_sent
+```
+
+제가 잠들어 있을 때 왼손으로 유리를 닦으셨죠?
 
 #### reply
 
-"…오래전 일이라 그런가, 잘 안 떠오르네요."
+"네. 통화하던 동료가 안을 확인해 달라고 해서…."
+
+#### reply
+
+"근데 어떻게 보셨어요? 그때 분명 눈을 감고 계셨는데."
 
 ## scene gate1_follow
 
-```dialogue
-memo: 1층 후속 1. 진실을 한 조각만 흘린다
-```
-
-나디아가 다시 그을린 팔을 감싼다. 아까보다 손에 힘이 들어간다.
+나디아가 챔버 쪽을 돌아본다. 한동안 그쪽을 본 채로 말이 없다.
 
 ### choice
 
 ```dialogue
+emotion: guarded
 goto: gate1_press
-dilation: 0.03
 ```
 
-그 얘기를 꺼내기가 많이 힘드신가 봐요.
+아직 덮개가 닫혀 있을 때였죠?
 
 #### reply
 
-"힘들긴요. 그냥 사고였어요."
-
-#### reply
-
-"기계가 터졌고, 저는 그 앞에…."
-
-#### reply
-
-또 말이 끊긴다. 나디아가 입술을 깨문다.
-
-#### reply
-
-"…있었어야 했는데."
+"네. 유리 너머로 겨우 얼굴만 보였어요."
 
 ### choice
 
 ```dialogue
+emotion: guarded
 goto: gate1_press
-dilation: 0.03
 ```
 
-잘 안 떠오르시면, 떠오르는 것만 말씀해 주셔도 돼요.
+천천히 말씀하셔도 돼요.
 
 #### reply
 
-"떠오르는 거요?"
-
-#### reply
-
-"…연기요. 문을 열었을 때 연기만 가득했어요."
-
-#### reply
-
-"이상하죠. 폭발이 아니라 그게 제일 먼저 떠올라요."
+"아까 처음 들어왔다고 한 거… 거짓말이에요. 그전에도 옆에 있었어요."
 
 ## scene gate1_press
 
-```dialogue
-memo: 1층 후속 2. 거짓말을 인정하고 사고 때 현장에 없었다고 털어놓는다
-```
-
-나디아가 입을 다문다. 그을린 팔을 감싸던 손이 무릎 위로 내려와 멈춰 있다.
+나디아가 작게 숨을 들이켠다.
 
 ### choice
 
 ```dialogue
-dilation: 0.03
+emotion: sad
 ```
 
-방금 하신 말, 조금만 더 얘기해 주실 수 있어요?
+오경보인 줄 알았다던 것도 거짓말이에요?
 
 #### reply
 
-"……"
-
-#### reply
-
-"…죄송해요."
-
-#### reply
-
-"저, 아까부터 계속 거짓말하고 있었어요."
-
-#### reply
-
-"그날 배전실을 점검하던 중이었는데, 다른 구역에서 호출이 왔거든요."
-
-#### reply
-
-"잠깐이면 될 줄 알고 승강기를 탔죠."
-
-#### reply
-
-"내려가는 중에 바닥이 크게 흔들리더니, 불이 전부 꺼지고…."
-
-#### reply
-
-"캄캄한 데서 문을 손으로 억지로 벌리고, 배전실까지 달려갔는데…."
-
-#### reply
-
-"…이미 다 끝나 있었어요."
-
-#### reply
-
-나디아가 소매 끝을 살짝 잡아당긴다.
+"…네. 제가 먼저 와 있었다고 하면, 뭘 했는지도 물어보실 테니까요."
 
 ### choice
 
 ```dialogue
-dilation: 0.03
+emotion: sad
 ```
 
-말하기 어려우면, 안 하셔도 괜찮아요.
+왜 다시 돌아오셨어요?
 
 #### reply
 
-"……아니요."
-
-#### reply
-
-"말할게요. 그 앞에 있었다는 거, 사실이 아니에요."
-
-#### reply
-
-"호출을 받고 잠깐 자리를 비운 사이에, 배전실이 터졌거든요."
-
-#### reply
-
-"전기가 나가는 바람에 캄캄한 승강기에 갇혀서…."
-
-#### reply
-
-"겨우 문을 벌리고 배전실로 달려갔는데."
-
-#### reply
-
-"불은 이미 꺼져 있고, 연기만 자욱했어요."
-
-#### reply
-
-나디아의 시선이 잠깐 바닥으로 떨어진다.
+"눈을 뜨신 다음에도 괜찮으신지 보고 싶었어요."
 
 ## scene gate1_question
 
 ```dialogue
 trigger: gate_question:fac_gate_1
-memo: 1층 문이 막혔을 때
 ```
 
-그 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
+내가 잠들어 있을 때 누가 유리를 닦았지?
 
 ## scene combine_sleepers
 
@@ -262,47 +237,44 @@ memo: 1층 문이 막혔을 때
 trigger: combine:fac_burnt_capsules+fac_struck_list
 ```
 
-그을린 채 비어 있는 수면장치들, 명단 속의 줄 그어진 이름들. 이 기억들이 뜻하는 것은?
+기계 소리가 멎기 직전에 무슨 일이 있었지?
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답 (그녀가 미로 전에 한 말)
 ```
 
-다친 사람은 없었다.
+문밖에서 발소리가 들렸다.
 
 #### reply
 
-아니다. 다친 사람이 없었다면 굳이 명단에서 이름을 지울 이유가 없다.
+발소리는 내가 깨어나 한참 뒤에 들렸다.
 
 ### choice
 
 ```dialogue
 set: fac_key_sleepers
 dilation: 0
-memo: 맞는 답 (조합한 구슬을 만든다)
 ```
 
-불길이 휴면 구역까지 번져, 잠든 사람들이 깨어나지 못한 채 숨졌다.
+챔버 밖에서 ‘열림’ 버튼을 눌렀다.
 
 #### reply
 
-불길이 휴면 구역까지 번져, 잠든 사람들은 수면장치 안에서 끝내 깨어나지 못했다.
+버튼에 불이 들어오고 기계 소리가 잦아들었다.
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답
 ```
 
-잠든 사람들은 수면장치를 열고 빠져나갔다.
+몸을 일으키려다 토했다.
 
 #### reply
 
-아니다. 빠져나갔다면 그녀가 그 이름들에 줄을 그을 리 없다.
+속이 뒤집힌 건 덮개가 열린 뒤였다.
 
 ## scene combine_lost_people
 
@@ -310,524 +282,544 @@ memo: 틀린 답
 trigger: combine:fac_key_sleepers+fac_accident_record
 ```
 
-깨어나지 못한 사람들, 통신 너머의 목소리. 이 기억들이 뜻하는 것은?
+덮개에 비친 나디아는 뭘 하고 있었지?
 
 ### choice
 
 ```dialogue
 set: fac_key_lost_people
 dilation: 0
-memo: 맞는 답 (조합한 구슬을 만든다)
 ```
 
-그녀는 화재로 숨진 사람들의 시신을 직접 수습했다.
+밖에서 ‘열림’ 버튼을 눌렀다.
 
 #### reply
 
-그녀가 통신으로 처리 방법을 물은 것은 수면장치에서 꺼낸 사람들의 시신이었다.
+그 직후 기계가 멎고 덮개가 열렸다.
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답
 ```
 
-그녀는 사람들의 시신을 방치하고 있었다.
+방을 나갔다.
 
 #### reply
 
-아니다. 방치했다면 통신으로 시신 처리를 의논했을 리 없다.
+버튼을 누를 때까지 얼굴이 유리에 비쳤다.
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답
 ```
 
-누군가가 그녀에게 사고의 책임을 물었다.
+챔버 옆에 수건을 가져왔다.
 
 #### reply
 
-아니다. 통신 너머의 목소리는 오히려 그녀를 위로하고 있었다.
+수건을 받쳐 줄 때는 이미 덮개가 열려 있었다.
 
 ## scene gate2_talk
 
 ```dialogue
 trigger: gate:fac_gate_2
-memo: 2층 문을 구슬로 열 때. 아무렇지 않게 한 말에 진실이 비친다
 ```
 
-나디아가 의자에 고쳐 앉는다.
+깨어날 시간이 돼서 저절로 열린 줄 알았다. 나디아가 밖에서 열어 준 거였구나.
 
 ### choice
 
 ```dialogue
+emotion: guarded
 goto: gate2_follow
-need: fac_key_lost_people
-set: fac_gate_2
+need: fac_key_lost_people|fac_unaware
+set: fac_gate_2|fac_names_respected
 ```
 
-사고 뒤로, 요즘 일은 좀 어떠세요?
+덮개가 열렸을 때, 전 어땠어요?
 
 #### reply
 
-"그럭저럭요. 고장 난 데 고치고, 구역마다 점검 돌고요."
+"한참을 가만히 계시다가 눈꺼풀이 조금 떨렸어요."
 
 #### reply
 
-"오히려 그 뒤로는 휴면 구역 점검이 금방 끝나요. 일이 줄었죠."
+"그제야 안심이 됐어요."
+
+### choice
+
+```dialogue
+emotion: anxious
+goto: gate2_echo
+need: fac_key_lost_people|fac_unaware
+set: fac_gate_2|fac_exposed|fac_rescue_sent
+```
+
+‘열림’을 누를 때 유리에 얼굴이 비쳤어요. 나디아 씨가 연 거죠?
 
 #### reply
 
-나디아가 가볍게 웃는다.
+"…네. 제가 열었어요. 눈도 못 뜨셨는데 어떻게…."
+
+#### reply
+
+"통화도 끊은 줄 알았는데, 그쪽에서 갑자기 챔버를 열었냐고 물었어요."
+
+#### reply
+
+"어디까지 들었을지 무서웠어요."
+
+### choice
+
+```dialogue
+emotion: guarded
+goto: gate2_guard
+need: fac_key_lost_people|fac_exposed
+```
+
+제가 먼저 아는 척해서 놀라셨죠.
+
+#### reply
+
+"……저한테만 보였던 걸 어떻게 알고 계세요?"
+
+## scene gate2_guard
+
+나디아가 의자를 뒤로 민다.
+
+### choice
+
+```dialogue
+emotion: calm
+goto: gate2_follow
+need: fac_key_lost_people|fac_exposed
+set: fac_gate_2|fac_names_respected
+```
+
+전 기계가 저절로 멈춘 줄 알았어요. 그때 얘기를 듣고 싶어요.
+
+#### reply
+
+"덮개가 열리고 눈꺼풀이 움직이셨어요. 그제야 안심했어요."
+
+### choice
+
+```dialogue
+need: fac_key_lost_people|fac_exposed
+ending: fail
+```
+
+직접 버튼을 눌러 놓고 언제까지 숨길 겁니까?
+
+#### reply
+
+"처음부터 제 대답은 필요 없으셨네요."
 
 ## scene gate2_follow
 
-```dialogue
-memo: 2층 후속 1. 방금 한 말의 무게를 그녀가 뒤늦게 깨닫는다
-```
-
-나디아는 대수롭지 않다는 듯 어깨를 으쓱한다.
+나디아가 열린 챔버를 바라본다.
 
 ### choice
 
 ```dialogue
+emotion: sad
 goto: gate2_press
-dilation: 0.03
 ```
 
-휴면 구역 점검이 왜 금방 끝나요?
+왜 그렇게 안도하셨어요?
 
 #### reply
 
-"왜냐면…."
-
-#### reply
-
-"…불 났던 쪽은, 이제 안 들어가거든요."
-
-#### reply
-
-나디아의 입가에서 웃음이 천천히 가라앉는다.
-
-#### reply
-
-"아니, 그게…."
-
-#### reply
-
-그녀는 말을 잇지 못하고 입술을 깨문다.
+"전에도 누군가 저 안에서 눈을 떠 주길 기다린 적이 있어요."
 
 ### choice
 
 ```dialogue
+emotion: sad
 goto: gate2_press
-dilation: 0.03
 ```
 
-…일이 줄었다고요?
+제가 눈을 뜨기 전에 왜 나가셨어요?
 
 #### reply
 
-"네, 줄었…."
-
-#### reply
-
-나디아가 말을 멈춘다. 자기가 한 말을 그제야 들은 얼굴이다.
-
-#### reply
-
-웃음이 천천히 가라앉는다.
-
-#### reply
-
-"…제가 지금, 무슨 소리를."
-
-#### reply
-
-그녀는 말을 잇지 못하고 입술을 깨문다.
+"복도에서 발소리가 들렸어요. 저랑 같이 있는 걸 누가 볼까 봐…."
 
 ### choice
 
 ```dialogue
-dilation: 0
 ending: fail
-memo: (임시 글) 실패 선택지. 그녀가 스스로 깨닫기 전에 너무 빨리 찔러 경계하게 만든다
 ```
 
-일이 줄었다는 게… 사람이 줄었다는 말처럼 들리네요.
+나한테 무슨 짓을 했는지부터 말해요.
 
 #### reply
 
-"……네?"
-
-#### reply
-
-나디아의 얼굴에서 웃음이 사라진다. 어깨를 으쓱하던 손이 무릎 위로 내려간다.
+"……살아 계신 것만 확인하고 갈걸 그랬어요."
 
 ## scene gate2_press
 
-```dialogue
-memo: 2층 후속 2. 잠든 사람들이 죽었고 그녀가 직접 꺼냈다고 털어놓는다. 고르면 gate2_count로
-```
-
-나디아가 무릎 위에서 두 손을 맞잡는다.
+처음으로 나디아가 내 눈을 똑바로 바라본다.
 
 ### choice
 
 ```dialogue
-goto: gate2_count
-dilation: 0.03
+emotion: sad
+goto: gate2_echo
 ```
 
-천천히 말씀하셔도 돼요.
+나디아 씨가 저를 깨운 거죠?
 
 #### reply
 
-"……"
+"네. 제가 직접 열었어요."
 
 #### reply
 
-"아까 저 말고는 다친 사람이 없었다고 했죠. 그거, 사실이 아니에요."
-
-#### reply
-
-"그날 불이 휴면 구역까지 번졌어요."
-
-#### reply
-
-"거기 잠들어 계시던 분들이, 수면장치 안에서 다시는 깨어나지 못했어요."
-
-#### reply
-
-맞잡은 손에 힘이 들어간다.
-
-#### reply
-
-"불이 꺼진 뒤에 수면장치를 하나씩 열어서, 안에 계신 분들을 꺼냈어요."
-
-#### reply
-
-"꺼낼 때마다 장치 번호로 이름을 찾아서, 명단에 줄을 그었어요."
+"눈을 뜨기 직전에… 꿈을 꾸시는 것 같았어요."
 
 ### choice
 
 ```dialogue
-goto: gate2_count
-dilation: 0.03
+emotion: sad
+goto: gate2_echo
 ```
 
-다친 사람이 없었다는 말, 사실이 아니라면 말씀해 주셔도 괜찮아요.
+아까 왜 그렇게 제 얼굴을 살폈어요?
 
 #### reply
 
-"……"
+"제가 챔버를 열었을 때도 아직 꿈을 꾸고 계신 것 같았어요."
 
 #### reply
 
-"…네. 사실이 아니에요."
+"누구를 보고 계셨을까요, 그때."
+
+## scene gate2_echo
+
+꿈속에서 아내가 물었다. ‘나 알아보겠어요?’
+
+그때 내 얼굴을, 나디아가 보고 있었다.
+
+### choice
+
+```dialogue
+emotion: sad
+need: fac_dream_yes
+goto: gate2_count
+```
+
+제가… 뭐라고 대답했어요?
 
 #### reply
 
-"그날 불이 휴면 구역까지 번졌어요."
+"‘당연하지.’ 작은 소리로 딱 한마디요."
 
 #### reply
 
-"거기 잠들어 계시던 분들이, 그대로 수면장치 안에 갇혀서 수면장치 안에서……"
+"그런데 막상 저를 보셨을 땐 모른다고 고개를 저으시더라고요."
+
+### choice
+
+```dialogue
+emotion: sad
+need: fac_dream_who
+goto: gate2_count
+```
+
+잠결에 뭐라고 말했나요, 제가?
 
 #### reply
 
-"다시는 깨어나지 못했어요."
+"‘누구세요?’ 하셨어요."
 
 #### reply
 
-맞잡은 손에 힘이 들어간다.
+"그래서 제 소개를 하려는데, 아직 눈을 감고 계시더라고요."
+
+### choice
+
+```dialogue
+emotion: sad
+need: fac_dream_quiet
+goto: gate2_count
+```
+
+그때 제가 무슨 말이라도 했어요?
 
 #### reply
 
-"불이 꺼진 뒤에 수면장치를 하나씩 열어서, 안에 계신 분들을 꺼냈어요."
+"아뇨. 입술만 달싹이시다가…."
 
 #### reply
 
-"꺼낼 때마다 장치 번호로 이름을 찾아서, 명단에 줄을 그었어요."
+"눈을 감고 계신데 눈물이 한 줄 흘렀어요. 닦아 드릴까 하다가 말았어요."
 
 ## scene gate2_count
 
-```dialogue
-memo: 2층 후속 3. 혼자 다 했는지 묻고 스무 명과 보고를 털어놓는다
-```
+나는 꿈 얘기를 꺼내는 대신, 왜 하필 오늘 나를 깨웠느냐고 물었다.
 
-나디아가 맞잡은 손을 내려다본다.
+"한 번은 그냥 기다리라는 말을 들었어요. 그래서 기다렸고요."
+
+"제가 도착했을 땐 한 분씩 숨이 멎고 있었어요. 휴면실 7열에 계시던 스무 분을 다 잃었죠."
+
+"그분들 깨어나시면 제가 먼저 아침 인사를 해 드릴 거라고 했더니, 동료 하나가 그러더라고요."
+
+"‘인간들은 저렇게 자고 있을 때가 제일 나아.’"
+
+나는 꿈에서 깬 뒤 처음으로, 문이 잠겨 있는지 확인했다.
 
 ### choice
 
 ```dialogue
-dilation: 0.03
+emotion: sad
 ```
 
-그걸… 혼자 다 하셨어요?
+오늘은 제가 그분들처럼 될까 봐 절 깨우셨어요?
 
 #### reply
 
-"네. 제가 맡은 설비에서 난 사고였으니까요."
+"네. 오늘도 깨우지 말고 기다리라고 하더라고요."
 
 #### reply
 
-"스무 분 모두, 제 손으로 거둬 드렸어요."
+"이번엔 그 말을 듣자마자 뛰었어요. 여기까지."
+
+### choice
+
+```dialogue
+emotion: guarded
+need: fac_rescue_sent
+set: fac_rescue_receipt
+```
+
+아까 통화하던 상대가 그 말을 한 동료였어요?
 
 #### reply
 
-"명단을 다 정리하고, 다른 관리자한테 통신으로 보고했어요."
+"네. 그 목소리를 제가 어떻게 잊겠어요."
 
 #### reply
 
-"그 이름들을 전부 소리 내어 읽으면서요."
-
-#### reply
-
-"한참 아무 말이 없더니, 너무 자책하지 말라고 하더라고요."
-
-#### reply
-
-"그런데 그게 안 돼요. 제가 그날 배전실을 비우지만 않았어도…."
-
-#### reply
-
-나디아가 소매를 끌어내려 그을린 팔을 덮는다.
+"오늘은 저한테 먼저 깨우지 말라고 했어요. 그날처럼요."
 
 ## scene gate2_question
 
 ```dialogue
 trigger: gate_question:fac_gate_2
-memo: 2층 문이 막혔을 때
 ```
 
-사고 후에 그녀는 무엇을 했을까?
+내 챔버를 연 건 누구였지?
 
 ## scene combine_new_wound
 
 ```dialogue
 trigger: combine:fac_spec_sheet+fac_soot
-memo: 3층 첫 조합. 미로 전 거짓말(저만 좀 그을렸죠)을 깬다. 두 단서는 팔로 이어진다
 ```
 
-그날 말끔하던 팔, 점점 넓어지는 자국. 이 기억들이 뜻하는 것은?
+동료가 챔버를 열었냐고 묻자 나디아는 뭐라고 했지?
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답 (그녀가 미로 전에 한 말)
 ```
 
-폭발 때 입은 상처가 아직 아물지 않았다.
+나를 바꿔 주겠다고 했다.
 
 #### reply
 
-아니다. 배전실이 터진 그날, 수습을 다 마치고도 그녀의 팔엔 긁힌 자국 하나 없었다.
+나디아는 혼자 동료에게 대답했다.
+
+### choice
+
+```dialogue
+dilation: 0
+```
+
+자기가 열었다고 했다.
+
+#### reply
+
+열린 덮개를 보면서도 닫혀 있다고 말했다.
 
 ### choice
 
 ```dialogue
 set: fac_key_new_wound
 dilation: 0
-memo: 맞는 답 (조합한 구슬을 만든다)
 ```
 
-팔의 상처는 폭발 때가 아니라 사고 뒤에 생겼고, 지금도 넓어지고 있다.
-
-#### reply
-
-배전실이 터진 그날, 수습을 다 마치고도 그녀의 팔은 말끔했다. 상처는 그 뒤에 생겼고, 지금도 넓어지고 있다.
-
-### choice
-
-```dialogue
-dilation: 0
-memo: 틀린 답
-```
-
-수면장치를 열다 덴 상처가 번졌다.
-
-#### reply
-
-아니다. 수면장치를 다 열고 난 뒤에도 그녀의 팔은 말끔했다.
+아직 닫혀 있다고 했다.
 
 ## scene combine_self_wound
 
 ```dialogue
 trigger: combine:fac_key_new_wound+fac_night_torch
-memo: 3층 둘째 조합. 두 단서는 걷어 올린 왼쪽 소매로 이어진다. 맞는 답 문장이 결론이고 그 구슬로 빨간 문을 연다
 ```
 
-점점 넓어지는 자국, 고칠 것 없는 작업대. 이 기억들이 뜻하는 것은?
+그 동료가 나에 대해 확인하라고 한 건 뭐였지?
 
 ### choice
 
 ```dialogue
 dilation: 0
-memo: 틀린 답
 ```
 
-상처가 낫지 않아, 남몰래 혼자 고치고 있다.
+내가 몇 년도인지 아는지.
 
 #### reply
 
-아니다. 고치고 있다면 자국이 점점 넓어질 리 없다.
-
-### choice
-
-```dialogue
-dilation: 0
-memo: 틀린 답
-```
-
-근무가 끝난 뒤에도 정비 일을 하다 다치고 있다.
-
-#### reply
-
-아니다. 작업대 위에는 고칠 부품이 하나도 없었다.
+동료는 날짜를 묻지 않았다.
 
 ### choice
 
 ```dialogue
 set: fac_key_self_wound
 dilation: 0
-memo: 맞는 답 (조합한 구슬을 만든다). 반응 줄을 두지 않는다. 합쳐진 구슬 아래 이 문장이 큰 글씨로 새겨진다
 ```
 
-팔의 상처는 폭발이 아니라, 그녀가 스스로 낸 것이다.
+내가 나디아를 알아보는지.
+
+### choice
+
+```dialogue
+dilation: 0
+```
+
+내가 내 이름을 아는지.
+
+#### reply
+
+나디아는 내게 자기 얼굴이 낯익은지 물었다.
 
 ## scene gate3_open
 
 ```dialogue
 trigger: gate:fac_gate_3
-memo: 빨간 문을 구슬로 열 때. 빨간 문은 문 앞 대화 없이 심연으로 가므로 이 장면 글은 보이지 않는다
 ```
 
-나디아가 소매 끝을 쥔다.
+‘저를 아세요?’
 
 ### choice
 
 ```dialogue
 need: fac_key_self_wound
 set: fac_gate_3
-memo: 결론 구슬을 빨간 문에 끼우면 문이 열린다
 ```
 
-스스로 낸 상처
+나디아를 알아보면 다시 잠들게 하라는 말
 
 ## scene gate3_question
 
 ```dialogue
 trigger: gate_question:fac_gate_3
-memo: 빨간 문이 막혔을 때
 ```
 
-그녀가 숨기고 있는 것은 무엇일까?
+내가 어떤 대답을 했다면 다시 잠들었을까?
 
 ## line @abyss
 
-차갑게 닫혀 있던 마지막 문 너머로 타는 듯한 열기가 밀려온다.
+문 안쪽에서 누군가 힘겹게 헛구역질을 한다. 내가 낸 소리다.
 
-가장 깊은 어둠 속에서 푸른 불꽃이 일렁이고 있다.
+닫힌 문 앞에서 나디아가 이어폰을 뺀다.
 
 ## ending truth
 
 ```dialogue
-situation: 나디아의 마음이 들린다.
+situation: 나디아가 문 앞에서 한 말을 듣는다.
 ```
 
-그 불꽃 안에 아무도 몰랐던 그녀의 마음이 들어있다.
+"…저를 아세요?"
 
-용접 토치의 불꽃이 푸르게 타오른다. 매서운 불꽃 끝이 그녀의 단단한 팔로 향한다.
+한 번. 또 한 번. 나디아가 같은 말을 연습한다.
 
-아무리 불꽃에 팔을 갖다 대도 그 몸은 아무것도 느끼지 못한다.
+"제발, 모른다고 해 주세요."
 
-그래도 그녀는 멈추지 않는다.
+나디아가 문을 열고 불을 켠다.
 
-그날 자신이 입었어야 할 상처를, 그녀는 스스로 새기고 있었다.
+"…오경보가 아니었군요."
+
+꿈에서 마지막으로 들은 말이 겹친다.
+
+‘눈을 뜨면, 나를 모른다고 해줘요.’
 
 ## ending fail
 
 ```dialogue
-situation: 나디아가 굳은 얼굴로 나를 본다.
-memo: (임시 글) 상담 실패 엔딩. 다 넘기면 화면이 어두워지며 FacilityFail로 간다
+situation: 나디아가 시선을 돌린다.
 ```
 
-"…지금 무슨 말씀을 하시는 거예요?"
+"그만할게요."
 
-나디아의 눈 속이 차갑게 닫힌다. 길이 무너지며 바깥으로 밀려난다.
+푸른빛이 꺼진다. 눈앞에 있던 챔버가 사라진다.
 
 ## fusion fac_key_elsewhere
 
 ```dialogue
-question: 그 사고가 났을 때, 그녀는 무엇을 하고 있었을까?
-conclusion: 그녀는 사고가 났을 때 현장에 없었다.
+question: 나디아가 처음 왔을 때 챔버는 이미 열려 있었을까?
+conclusion: 내가 잠든 동안 나디아가 챔버의 유리를 닦았다.
 ```
 
-언제까지 숨길 수 있을까
+김이 서렸어
 
-말하면 편해지지 않을까
+얼굴이 보여
 
-거짓말하기 싫어
+그을음이 묻었네
 
-그날 거기 없었다고만 하면 돼
+닦아야 하는데
 
-아무도 모를 거야
+## fusion fac_key_answered
 
-눈을 피하면 안 돼
+```dialogue
+question: 나디아는 어디에서 통화하고 있었지?
+conclusion: 덮개가 닫혀 있을 때 나디아는 유리 너머로 나를 보며 통화했다.
+```
+
+안 끊겼어
+
+어디까지 들었지
+
+제발 조용히
 
 ## fusion fac_key_lost_people
 
 ```dialogue
-question: 사고 후에 그녀는 무엇을 했을까?
-conclusion: 그녀는 화재로 숨진 사람들의 시신을 직접 수습했다.
+question: 나를 잠에서 깨운 건 누구였을까?
+conclusion: 나디아가 밖에서 ‘열림’을 눌렀다. 그때 기계가 멎고 내 챔버가 열렸다.
 ```
 
-언제까지 숨길 수 있을까
+아직 숨을 쉬어
 
-말하면 편해지지 않을까
+열렸다
 
-거짓말하기 싫어
+눈꺼풀이 움직여
 
-그 얼굴들이 잊히지 않아
-
-내가 덮은 거야
-
-누군가는 알아야 하는데
+이번엔 늦지 않았어
 
 ## fusion fac_key_self_wound
 
 ```dialogue
-question: 그녀가 숨기고 있는 것은 무엇일까?
-conclusion: 팔의 상처는 폭발이 아니라, 그녀가 스스로 낸 것이다.
+question: 왜 처음 보자마자 나한테 자기를 아느냐고 물었을까?
+conclusion: 내가 나디아를 알아보면 다시 재우라는 말이 있었다.
 ```
 
 ## line @panic
 
-들켰어
+어디까지 보셨지
 
-어쩌지?
+그 말은 안 돼
 
-다 끝이야
+다 들렸을까
 
-안 돼
+아직 안 돼
 
-왜 알았지?
+눈을 마주치면
 
-숨겨야 해
+문밖에 누가 있어
 
-들키면 안 됐는데
+제발
 
-아니야
-
-다 망쳤어
-
-그만해
-
-도망쳐
-
-어떡해
+모른다고 해 줘요

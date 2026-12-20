@@ -400,7 +400,7 @@ namespace EyeMaze
                     wakeIds.Add(id);
                     if (!wakeEntryById.ContainsKey(id)) wakeEntryById[id] = r;
                     if (!wakeLineCountById.ContainsKey(id)) wakeLineCountById[id] = 0;
-                    if (r["text"].Length > 0) wakeLineCountById[id]++;
+                    if (r["text"].Length > 0 || r["sound"].Length > 0) wakeLineCountById[id]++;
                     if (!wakeEdges.ContainsKey(id)) wakeEdges[id] = new List<(string, DialogueSourceCsv.Row)>();
                     string go = r["goto"];
                     if (go.Length > 0 && go != EndingScript.EndGoto) wakeEdges[id].Add((go, r));
@@ -420,7 +420,7 @@ namespace EyeMaze
             foreach (KeyValuePair<string, int> kv in wakeLineCountById)
             {
                 if (kv.Value == 0)
-                    check.Errors.Add(Issue(wakeEntryById[kv.Key], $"[오프닝] '{kv.Key}' 대사창에 대사가 없어 진행할 수 없다."));
+                    check.Errors.Add(Issue(wakeEntryById[kv.Key], $"[오프닝] '{kv.Key}' 대사창에 대사와 효과음이 모두 없어 진행할 수 없다."));
             }
 
             int wakeLines = 0;

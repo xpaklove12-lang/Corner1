@@ -115,7 +115,7 @@ namespace EyeMaze
                         if (!_byId.ContainsKey(id)) _byId[id] = _blocks.Count;
                         _blocks.Add(current);
                     }
-                    if (text.Length > 0)
+                    if (text.Length > 0 || lineCue.HasValue)
                     {
                         string[] parts = text.Split('\n');
                         for (int p = 0; p < parts.Length; p++)

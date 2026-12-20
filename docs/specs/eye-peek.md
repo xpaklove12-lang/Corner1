@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-40`
+접두어 `PEEK` · 다음 번호 `PEEK-44`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -9,14 +9,15 @@
 ```mermaid
 flowchart TD
     A[FacilityCall 첫 대화] --> B[EyeMazeTest 진입]
-    B --> C[1~2판 조합과 대화]
-    C --> D[3~4판 조합과 대화]
+    B --> C[1판 유리 너머의 나와 2판 그을음 또는 통화]
+    C --> J[기억 추론과 첫 질문]
+    J -->|질문에 따라 3판 변경| D[3~4판 조합과 대화]
     D -->|실패 선택지| F[FacilityFail]
-    F -->|재시도| G[두 번째 조합 직후 대화]
-    G -->|실패 선택지| F
+    F --> K[상담 중단 기록]
     D -->|상담 계속| H[5~6판 조합과 결론]
-    G -->|상담 계속| H
     H --> I[FacilityEnd에서 상담과 기록]
+    I --> L[수면장치관리자 호출]
+    K --> L
 ```
 
 미로 만남의 디렉터와 게임 흐름은 이 씬에 두지 않는다.
@@ -166,11 +167,40 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 입구별 기억과 길 안내 설정 (PEEK-39)
 
-나디아의 첫 상담은 여섯 판 모두 동공으로 가는 목표가 하나다. H로 길 안내를 켜고 끈다. 마지막 두 조각을 합쳐 결론을 확인하면 상담실로 돌아간다.
+나디아의 첫 상담은 두 번째 판에서 동공 입구에 따라 기억이 갈린다. 여섯 판 모두 H로 길 안내를 켜고 끈다. 마지막 두 조각을 합쳐 결론을 확인하면 상담실로 돌아간다.
 
-- 여러 입구를 지정한 판에서는 H로 입구별 길을 차례로 보다가 끌 수 있다. 미리보기는 지금 발사할 때의 목적지와 안내 중인 목표를 구분한다.
+- 돌려야 할 층은 보라색 띠와 남은 칸 수만큼의 방향 꺾쇠로 나타낸다. 층을 맞추면 다음 노드 또는 동공까지 가는 길과 둥근 도착점이 빛난다. 조작 키와 입구 설명은 띄우지 않는다.
 - 실제로 동공에 닿은 입구가 파편과 조합, 연결된 대화를 정한다. 힌트나 회전만으로 기억을 확정하지 않는다.
 - R은 노드 위 또는 비행 중에만 판을 초기화한다. 조합과 대화를 건너뛰지 않는다.
+
+### 선택한 기억과 질문으로 바뀌는 다음 길 (PEEK-40)
+
+첫 판에서 닫힌 덮개 안에 잠든 나를 본다. 오른쪽 위 입구에서는 유리를 닦은 그을린 왼손을, 왼쪽 아래에서는 유리 너머를 보며 나눈 통화를 따라간다. 첫 판단으로는 내가 일어나기 전 나디아가 곁에 있었다는 사실까지 확인한다.
+
+- 나디아에게 먼저 말할 기회를 주면 세 번째 판 안쪽으로 지름길이 열린다. 보지 못했을 손동작이나 이어폰 속 말을 짚으면 나디아가 경계한다.
+- 경계하는 나디아에게 깨운 일을 추궁하거나 위해를 가했다고 몰아붙이면 상담을 중단하고 FacilityFail에서 퇴장과 기록으로 이어진다. 물러서면 대화를 이어 간다.
+- 나디아가 덮개를 열고 안도한 심정을 스스로 말하게 하면 다섯 번째 판에 입구가 하나 더 열린다. 두 번째 문을 통과할 때 꿈속 대답에 따라 나디아가 다른 말을 한다. 이어서 7열에서 잃은 사람들과 인간들이 자는 편이 낫다고 말한 동료 이야기를 듣는다.
+
+### 직접 질문으로 확인하는 통화 상대 (PEEK-41)
+
+첫 질문에서 구체적인 기억을 짚거나 경청한 뒤 두 번째 질문에서 나디아가 버튼을 누른 순간을 꺼내면 통화가 끊기지 않았다는 증언을 얻는다.
+
+- 이 증언이 있어야 그 상대가 인간을 꺼렸던 동료인지 확인할 수 있다. 직접 확인하면 마지막 판에서 워프 뒤에 바로 안으로 들어갈 수 있고 정상 기록에 그 증언이 남는다. 동료의 이름은 나오지 않는다.
+
+### 두 기억에서 근거를 찾아 조합하기 (PEEK-42)
+
+두 판마다 구슬이 모이면 양쪽에서 하나씩 근거를 고른다. A/D와 W/S 또는 방향키로 움직이고 Space나 Enter로 고르거나 해제한다. 마우스로 직접 눌러도 된다. 구슬은 각 열의 근거를 따라간다.
+
+- 근거가 모두 맞으면 고른 두 장면만 잠깐 표시한다. 이후 두 열과 세로선을 감추고 가운데에 세 가지 해석만 보여 준다. 확인 중에는 Space, Enter, 클릭으로 판단 화면을 바로 볼 수 있다. 넘긴 입력으로 답까지 고르지는 않는다.
+- 판단 중 V를 누르거나 조작 안내를 클릭하면 두 장면을 다시 볼 수 있다. 시간 제한 없이 살펴본 뒤 V, Space, Enter 또는 클릭으로 원래 가리키던 답으로 돌아온다. H는 근거를 고르거나 판단할 때 실마리를 보여 준다.
+- 2판 뒤에는 닫힌 덮개 안의 나와 그을린 손, 또는 유리 너머의 나와 통화 중 한 대답을 연결한다. 분 단위 시각은 묻지 않는다.
+- 4판 뒤에는 덮개에 비친 나디아가 바깥에서 열림 버튼을 누르는 모습과 기계가 멎고 덮개가 열리는 순간을 잇는다. 여기서 누가 열었는지 확인한다.
+- 6판 뒤에는 열린 덮개와 동료에게 답한 ‘아직 닫혀 있어요’를 대조한 뒤 다시 재우라는 조건과 나디아의 첫 질문을 잇는다.
+- 근거는 틀린 쪽만 해제한다. 잘못된 해석에는 반례를 보여 준다. 마지막 판단까지 맞아야 조각이 합쳐진다. 오답으로 상담이 끝나지 않는다. 대조 화면이 없는 기존 조합은 Space 입력을 유지한다.
+
+### 첫 상담의 두 층 미로 (PEEK-43)
+
+나디아 첫 상담 여섯 판과 대체 판 세 개는 모두 8칸씩 두 층이다. 첫 판은 한 칸 회전 후 한 번 날린다. 순서대로 입구 선택, 고정 출발과 안쪽 노드, 둘레 이동, 일회용 노드, 워프를 익힌다. 매 판 한두 번 발사로 통과할 수 있다. 층 수는 각 판 에셋에 정하며 다른 상담의 크기에 제한을 두지 않는다.
 
 ## 자세히
 
@@ -179,7 +209,9 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 주의
 
-- `PEEK-39` 동공 입구는 화면 기준 칸이다. 판을 만들 때 마지막 조각이 조합 재료에 있는지, 열린 칸마다 기억과 안내가 있는지, 각 입구까지 길이 있는지 확인한다. 새 판에 입구 설정이 없으면 기존 단일 조합과 H 켜기·끄기를 쓴다.
+- `PEEK-40` 세 번째와 다섯 번째 판의 원본 에셋에서 조건과 대체 판을 정한다. 대체 판은 배치만 제공한다. 대화가 끝나고 등장 대기 중일 때 한 번 더 판을 결정한다. 재시도에 쓰는 조합 결과는 입구마다 달라야 한다.
+
+- `PEEK-39` 동공 입구는 화면 기준 칸이다. 판을 만들 때 마지막 조각이 조합 재료에 있는지, 열린 칸마다 기억이 있는지, 각 입구까지 길이 있는지 확인한다. 새 판에 입구 설정이 없으면 기존 단일 조합을 쓴다.
 
 - `PEEK-28` 씬 로드를 요청한 뒤에도 이전 씬이 마지막 프레임을 그릴 수 있다. 실제 씬 교체까지 전환 중 상태와 완전한 어둠을 유지하고, 중복 요청은 별도로 막는다.
 - `PEEK-18` 고정 노드의 판 그림(속, 그림자, 서 있음 표시)은 칸 크기에 맞춰 그 자리에서 텍스처로 만들고 노드가 없어질 때 지운다. 판 테두리는 막대 조각이다.
@@ -231,7 +263,11 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-37 | `NadiaMazeIdle.DrawOnCover`, `NadiaMazeIdle.AdvanceEntry`, `RingMazePlayer.Start`, `RingMazePlayer.BeginIntro`, `RingMazePlayer.Advance`, `NadiaMazeIdle.Advance`, `EyePeekDirector.ApplyLid`, `EyeVisual.DrawCover`, `SmileDissolve.Apply`, `RingMazeStageChange.BuildSecondsRemaining`, `RingMazePlayer.IntroBuildSecondsRemaining`, `EyePeekDirector.LateUpdate`, `NadiaMazeIdle.ApplyReflection`, `NadiaMazeIdle.AdvanceReflection`, `RingMazePlayer.SetPupilReflection`, `PupilSeal.Reflection`, `MemoryOrbGraphic.OnPopulateMesh`, `NadiaMazeIdle.shader`의 `SmoothUpperLid`, `NadiaLiftBase.png`, `NadiaLiftBlink.png`, `NadiaLiftLocks.png` |
 | PEEK-35 | `EyeMazeTest`의 대화 먹빛과 홍채 그림, `TalkInkTrace.LateUpdate`, `TalkInkTrace.MoveTrace`, `TalkInkTrace.shader`, `EyeMaze_IrisRing.png` |
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
-| PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit` |
+| PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit`, `RingMazeHint.ReadInput`, `RingMazeHint.Paint`, `Assets/Prefabs/EyePeek/RingMaze.prefab` |
+| PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
+| PEEK-42 | `MemoryComparison.ShowView`, `ShowMatched`, `ShowJudgment`, `Read`, `FragmentFusion.Advance`, `EyeMazeTest`의 기억 대조와 판단 보기, `Flags.md`, `Facility_Maze.md`, `UI.md`의 `compare.*` |
+| PEEK-41 | `ClientTalk.Enter`, `RingMazeStage.ResolveLayout`, `Facility_Maze.md`의 `gate2_count`, `Nadia06Rescue` |
+| PEEK-40 | `RingMazeStage.ResolveLayout`, `RingMaze.RefreshWaitingLayout`, `RingMaze.RememberedExit`, `RingMazePlayer.AdvanceSet`, `RingMazePlayer.ResumeAfterSet`, `Nadia02`, `Nadia03Open`, `Nadia05Open`, `Facility_Maze.md`, `Flags.md`, `UI.md`, `ClientTalk.Expression`, `SmileDissolve` |
 | PEEK-38 | [Cubism 편집 원본](../../Live2D/Nadia/)의 NadiaLift.psd, NadiaLift.cmo3, NadiaLift.can3, NadiaLift.motion3.json, [눈 편집용 PSD](../../Live2D/Nadia/NadiaEyes_iPad.psd), `NadiaLiftMotion.png`, `NadiaMazeIdle.mat`, `NadiaMazeIdle.shader`의 `HairOffset`, `HeadOffset` |
 
 ### 메모

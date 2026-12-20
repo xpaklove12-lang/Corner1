@@ -10,7 +10,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 모은 조각을 합쳐 결론을 만드는 장면. 합칠 조각들이 파편 칸(앞 결론은 동공)에서 나와 눈 테두리에 같은 간격으로 놓이고,
-    /// 조각마다 가운데까지 날아갈 소용돌이 궤적이 그려진다. 스페이스를 누르면 조각들이 궤적을 따라 같은 방향으로 돌며 가운데로 모여 합쳐진다.
+    /// 조각마다 소용돌이 궤적이 그려진다. 대조할 근거를 맞추면 조각들이 그 궤적을 따라 가운데로 모여 합쳐진다.
     /// 조각과 결론 구슬은 MemoryOrbGraphic(작은 홍채)으로 그리며, 모여들수록 고리의 틈이 맞물리고 합쳐진 뒤 다시 풀려 돈다.
     /// 합쳐지면 결론 구슬이 번쩍이며 부풀고 충격파가 퍼진 뒤, 원 중앙의 어두운 배경 위에 결론 문장이 한 줄로 한 글자씩 새겨진다.
     /// 조합 화면에서는 합칠 조각들의 마음의 목소리가 모두 눈 둘레를 떠다니다 조각과 함께 가운데로 빨려 든다.
@@ -25,6 +25,7 @@ namespace EyeMaze
         private const int RING_POINTS = 64;
 
         [Header("연결")]
+        [SerializeField] private MemoryComparison _comparison;
         [Tooltip("조합 의문·결론·대화 심정 문구를 읽는 대사 CSV. 비우면 각 단계 인스펙터의 글을 쓴다")]
         [SerializeField] private TextAsset _dialogueCsv;
         [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
@@ -199,7 +200,6 @@ namespace EyeMaze
 
         // 이번 조합의 조각 수
         private int PieceCount => Mathf.Min(_steps[_step].Inputs.Count, _pieces.Length);
-        public string RoutePromptKey { private get; set; }
 
         /// <summary>
         /// 동공에 닿은 stage와 exit를 받아 조각 설명, 단서 목록, 해당 조합과 대화가 같은 기억을 쓰도록 연결한다.
@@ -239,9 +239,9 @@ namespace EyeMaze
         private void ShowQuestion()
         {
             if (_question == null) return;
-            bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
-            string text = gathering ? Strings.Scene(QuestionOf(_step))
-                : string.IsNullOrEmpty(RoutePromptKey) ? "" : Strings.Get(RoutePromptKey);
+            bool gathering = _phase == Phase.Gathering || _phase == Phase.Spiraling ||
+                (_phase == Phase.Waiting && _comparison == null);
+            string text = gathering ? Strings.Scene(QuestionOf(_step)) : "";
             bool show = text.Length > 0;
             _question.SetShown(show, show ? text : null);
             float time = Time.time * _questionDriftSpeed;
@@ -270,6 +270,7 @@ namespace EyeMaze
         /// </summary>
         public void Stop()
         {
+            if (_comparison != null) _comparison.Close();
             if (_phase == Phase.Idle) return;
             // 합치기 전에 멈추면 꺼내 간 조각을 칸에 돌려놓는다. 이미 합친 뒤면 칸은 빈 채로 둔다.
             if (IsPlaying) foreach (string input in _steps[_step].Inputs) _voice.SetSlotFilled(input, true);
@@ -535,10 +536,20 @@ namespace EyeMaze
             switch (_phase)
             {
                 case Phase.Gathering:
-                    if (_t >= _gatherSeconds) SetPhase(Phase.Waiting);
+                    if (_t >= _gatherSeconds)
+                    {
+                        SetPhase(Phase.Waiting);
+                        if (_comparison != null)
+                        {
+                            _comparison.Begin(_steps[_step].Result);
+                            _voice.EndChorus(true);
+                        }
+                    }
                     break;
                 case Phase.Waiting:
-                    if (!space) break;
+                    if (ModalInput.Blocks(Modal.Clues)) break;
+                    if (_comparison != null ? !_comparison.Read(space) : !space) break;
+                    if (_comparison != null) _voice.BeginChorus(_steps[_step].Inputs);
                     SetPhase(Phase.Spiraling);
                     // 조각이 도는 동안 합쳐지는 순간까지 커지는 모여들기 소리를 낸다.
                     GameSound.Play(SoundCue.OrbSpiral);
@@ -706,6 +717,8 @@ namespace EyeMaze
                 if (_phase != Phase.Spiraling) piece.Lock = 0f;
                 piece.enabled = true;
                 RectTransform rect = piece.rectTransform;
+                if (_comparison != null && (_phase == Phase.Waiting || _phase == Phase.Spiraling))
+                    position = _comparison.FollowMoment(i, rect.anchoredPosition, position, _t);
                 rect.anchoredPosition = position;
                 rect.sizeDelta = new Vector2(size, size);
                 rect.localRotation = Quaternion.Euler(0f, 0f, 45f + tilt);

@@ -378,7 +378,7 @@ MonoBehaviour:
         Data3: 1277712025
         Data4: 1034497071
       Path: event:/SFX/LightOn
-    _delaySeconds: 0.3
+    _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 

@@ -80,3 +80,5 @@ MonoBehaviour:
       _oneShot: 0
     _warps: []
     _startNode: 0
+  _openWhen: fac_names_respected
+  _openPath: {fileID: 11400000, guid: e93779cc6c534c298b94e8f9891e81e3, type: 2}

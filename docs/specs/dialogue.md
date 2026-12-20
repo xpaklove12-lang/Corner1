@@ -1,6 +1,6 @@
 # 대화
 
-접두어 `DLG` · 다음 번호 `DLG-84`
+접두어 `DLG` · 다음 번호 `DLG-85`
 
 손님과 마주 앉아 선택지로 이야기하고, 눈을 들여다보고, 처음 이야기로 돌아가고, 지난 대화를 다시 읽는다. 단서를 모아 고른 선택지로 눈 속 층 문을 연다.
 
@@ -153,8 +153,9 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 ### 컷신 빨리감기 (DLG-09)
 
-시작 독백과 필드 컷신에서 Ctrl을 누르고 있으면 빨리 감긴다.
+아내의 꿈과 시작 독백, 필드 컷신에서 Ctrl을 누르고 있으면 빨리 감긴다.
 
+- 꿈에서는 화면과 자막이 빨리 진행되고 자연음은 원래 속도로 이어진다. 질문의 답을 기다릴 때는 빨리감기가 멈춘다.
 - 글자는 바로 다 보이고, 줄은 자동으로 넘어간다.
 - 컷신 중에는 화면 안내에 빨리감기 키가 함께 보인다.
 
@@ -172,8 +173,9 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 | 인물 | 문 | 필요한 단서 | 여는 선택지 |
 |---|---|---|---|
-| 나디아 | 1층 문 | `fac_key_elsewhere` | `gate1_talk` "그 팔, 배전실이 터질 때 다치신 거라고 하셨죠?" |
-| 나디아 | 2층 문 | `fac_key_lost_people` | `gate2_talk` "그 사고 뒤처리는… 누가 하셨어요?" |
+| 나디아 | 1층 문 | `fac_key_elsewhere` | `gate1_talk` "그날 처음 이상하다고 느낀 게 뭐였어요?" |
+| 나디아 | 1층 문 | `fac_key_answered` | `gate1_call` "그날도 지금처럼 혼자 점검을 도셨나요?" |
+| 나디아 | 2층 문 | `fac_key_lost_people` | `gate2_talk` "돌아가서 처음 본 게 뭐였어요?" |
 
 ### 빠져나가는 선택지 없는 장면 (DLG-33)
 
@@ -217,6 +219,8 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 ### 책상 화면의 엔딩 뒤 대사 (DLG-37)
 
+나디아는 첫 대화에서 사용자 정보를 확인하는 도중 회선을 복구한다. 정상 상담은 마지막 답변을 들은 후, 중단된 상담은 사과하거나 비켜서는 선택 뒤에 퇴장한다. 두 경우 모두 혼자 남아 독백을 넘기고 [상담 기록](consult-record.md)을 작성한다.
+
 책상 화면을 쓰는 씬에서는 엔딩 뒤 대사를 엔딩의 마지막 줄로 같은 대화 칸에 보이고, 엔딩이 끝난 뒤 필드 글 상자를 띄우지 않는다.
 
 - 엔딩 뒤 이어지는 상담이 있는 엔딩은 엔딩 뒤 대사 없이 다음 상담으로 넘어간다.
@@ -227,7 +231,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 책상 화면이면 주변이 어두워지며 얼굴로 다가가고 Space를 기다린다. 눈으로 파고든 뒤 어두운 화면 그대로 다음 씬을 부른다. 책상 화면에서는 손님이 걸어 들어올 때부터 눈으로 파고들 때까지 왼쪽 아래 손님 얼굴 칸을 숨기고, 미로에 들어가면 보인다.
 - 불러온 씬에 이어받을 사람이 정해져 있으면 시작 대화 없이 그 사람 미로의 시작 칸에서 시작한다. 그 씬을 혼자 Play하면 평소처럼 시작한다.
-- 도입부 `FacilityCall`: 검은 화면 기상 독백 → 이민선 관리자가 들어옴 → 장면마다 선택지 둘인 한 줄짜리 대화 네 장면 → 관리자의 거짓말을 눈으로 알아챈 뒤 눈을 들여다보면 `FacilityEyeMaze`로 넘어간다. 화면에서는 관리자의 이름을 쓰지 않는다.
+- `FacilityCall`에서 꿈을 꾼 뒤 설비관리자 나디아를 만난다. 책상에서 내 정보를 확인하고 나디아의 눈에 잠든 내가 비친 이유를 찾으러 `EyeMazeTest`로 넘어간다.
 
 ### 선택지 창과 위아래로 고르기 (DLG-39)
 
@@ -262,6 +266,16 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - 넘기는 방법(Space, 클릭)과 마지막 줄 뒤에 이어지는 일(상담 기록 모니터 등)은 필드 글 상자 때와 같다.
 - 책상 화면이 없는 씬의 필드 글 상자는 그대로다.
 
+### 나디아가 나를 깨우고 숨긴 일 (DLG-84)
+
+기상 독백(OPEN-10)이 끝나면 나디아가 오경보가 아니었다며 누운 주인공을 살핀다. “꿈속에서 본 그녀다.”에서 한 줄을 마친다. 나디아가 자기를 아느냐고 묻고 주인공은 말없이 고개를 젓는다. 나디아는 지구를 떠난 날부터 주인공이 300년 동안 잠들어 있었다고 말한다.
+
+- 출항 때 나 외에 승객 3,050명이 탔고 나는 상담가라고 듣는다. 나디아가 금속 손목을 본 내 의문을 짚어 내고, 휴머노이드 승무원도 인간의 감정을 배웠다고 말한다.
+- 감각이 돌아온 뒤 나디아가 의자를 밀어 책상까지 데려다준다. 컴퓨터에서 내 이름이 비어 있고 동행인이 한 명이었다는 걸 확인한다. 책상과 챔버 유리에 비슷한 그을음이 남았다. 나디아는 처음 왔을 때 이미 챔버가 열려 있었다고 한다.
+- [눈 미로](eye-peek.md)에서 유리를 닦은 순간 또는 통화, 바깥에서 열림 버튼을 누른 나디아, 동료에게 개방 사실을 숨긴 대답과 다시 재우라는 조건을 확인한다. 문 앞에서 나디아가 연습한 첫 질문과 불을 켠 뒤의 오경보 대사가 이어진다.
+- 정상 상담에서는 나디아가 내게도 숨긴 이유를 듣고 꿈 이야기를 할지 정한다. 7열에서 승객을 잃은 뒤 내가 깨어난 걸 기뻐한 일마저 자책하는 나디아에게 비밀을 지키겠다고 하거나 다음 상담을 제안한다. 반복해서 몰아붙이면 중간에 상담이 끝난다.
+- 두 결말 모두 반지 안의 ‘우리, 같은 날에 눈뜨자.’를 읽는다. [기록](consult-record.md)을 마친 뒤 동행인을 본 수면장치관리자를 부른다. 아내의 정체와 [7열의 진상](../story/NadiaRowSeven.md)은 단정하지 않는다.
+
 ## 레거시
 
 ### 미로 자막판 불길 등장 (DLG-79)
@@ -293,7 +307,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-38` 이어받기는 씬을 부르기 직전에 켜는 정적 표시로 알린다. 불러온 씬의 `GameFlow.Start`가 읽자마자 끄므로 다음 Play에 남지 않는다. 디렉터의 `Start`가 시선을 시작 칸에 놓은 뒤에 들어가려고 첫 `Update`로 미룬다.
 - `DLG-38` `FacilityCall`의 눈과 미로는 디렉터가 시작할 때 참조해서 빈 채로 남겨 두었다. 지우면 디렉터 `Start`가 멈춘다.
 - `DLG-38` 얼굴 칸은 `SituationInDialogue`가 아니라 `ClientFaceHidden`으로 숨긴다. `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이라, 손님이 앉는 프레임과 `Dive` 동안 얼굴 칸이 새어 보였다. `ClientFaceHidden`은 책상 화면이 있고 미로 스테이지가 아니면 흐름 상태와 상관없이 켜 둔다.
-- `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
+- `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`FacilityCall`, `EyeMazeTest`, `FacilityEnd`, `FacilityFail`).
 - `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `DialogueUI`가 고른 버튼의 클릭을 대신 부른다.
 - `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`DialogueUI`의 선택지 버튼 클릭, `DialogueRunner.ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
@@ -320,7 +334,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `DialogueUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
-- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `FacilityEyeMaze`다. `FacilityEyeMaze`의 미로 뒤에는 `FacilityEnd`로 이어진다.
+- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `EyeMazeTest`다. 상담 결과에 따라 `FacilityEnd` 또는 `FacilityFail`로 이어진다.
 - 미로 화면 창 프리팹은 `Assets/Prefabs/UI/Maze/`에 있다(`CombineScreen`, `GateOpeningScene`, `DoorView`, `WalkHud`). `CombineScreen`, `GateOpeningScene`, `DoorView`는 `MazeUICanvas` 안에 꺼진 채 끼워져 있고, `DoorView` 안에 `GateQuestion`(문 질문)이 있다. `DoorScreen` 컴포넌트와 `WalkHud`는 아직 `FacilityEyeMaze`에만 덧붙어 있다.
 - 상황 창 프리팹(`SituationWindow`)은 켜진 채 저장하고, `UICanvas` 안의 인스턴스에서 끈다. `SituationPopupUI.Open`이 켠다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
@@ -350,7 +364,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-34 | `AbyssEnding.BuildEndingLines` |
 | DLG-35 | `ClientCase.StartInGaze`, `EncounterGuide.ShowEncounterGuide` |
 | DLG-36 | `DialogueUI`, `EncounterState.SituationInDialogue` |
-| DLG-37 | `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow`, `DeskView.CanPick` |
+| DLG-37 | `Facility_Call.md`, `Facility_End.md`, `Facility_Fail.md`, `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow`, `DeskView.CanPick` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
 | DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
@@ -359,6 +373,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-81 | `GameFlow.EnterEncounterNow` |
 
 | DLG-82 | `GameFlow.DeskFieldTalk`, `EncounterDialogueHost.SetFieldLine`, `GameFlowUI` |
+| DLG-84 | `Assets/Data/DialogueSource/Facility_*.md`, `Flags.md`, `UI.md`, `DialogueRunner.Expression`, `GameFlow`, `DeskView.ShowExpression`, `DeskView.prefab`, `EyeMazeTest`의 `FragmentFusion`, `SmileDissolve` |
 | DLG-56 | `DoorScreen.ShowHint`, `DoorScreen.Settled`, `MazeUI` |
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |
 | DLG-58 | `MazeHud`, `GateInquiry.NextGate` |

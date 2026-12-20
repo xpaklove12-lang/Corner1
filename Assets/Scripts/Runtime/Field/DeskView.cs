@@ -93,6 +93,14 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _guestSprite;
         [Tooltip("손님 그림의 눈 자리. 미로로 들어갈 때 이곳으로 줌인한다")]
         [SerializeField] private Transform _guestEye;
+
+        [Header("손님 표정")]
+        [SerializeField] private Sprite _neutralFace;
+        [SerializeField] private Sprite _relievedFace;
+        [SerializeField] private Sprite _sadFace;
+        private bool _hasExpressions;
+
+        [Header("입장과 퇴장")]
         [Tooltip("들어올 때 출발하는 자리 (앉은 자리 기준, 문 쪽)")]
         [SerializeField] private Vector3 _enterOffset = new Vector3(2.5f, 0f, 0f);
         [Tooltip("들어와 앉기까지 걸리는 시간 (초)")]
@@ -167,6 +175,7 @@ namespace EyeMaze
         void Start()
         {
             if (_spaceDrift != null) _driftBase = _spaceDrift.localPosition;
+            _hasExpressions = _neutralFace != null && _guestSprite.sprite == _neutralFace;
             _guestBase = _guestSprite.transform.localPosition;
             _guestColor = _guestSprite.color;
             if (_vignette != null)
@@ -243,6 +252,22 @@ namespace EyeMaze
             _lieT = on ? _lieT + dt : 0f;
             float dark = on ? Mathf.Clamp01(_lieT / Mathf.Max(0.01f, _slowDarkenSeconds)) * _slowDarkness : 0f;
             SetVignette(dark);
+        }
+
+        /// <summary>
+        /// 대사에서 변경한 emotion과 현재 손님의 기본 그림이 일치하는 표정 세트를 사용한다.
+        /// 해당 손님의 그림만 교체하며 별도 퇴장 그림이나 다른 손님은 그대로 둔다.
+        /// </summary>
+        public void ShowExpression(ClientEmotion? emotion)
+        {
+            if (!_hasExpressions || !emotion.HasValue) return;
+            Sprite face = emotion.Value switch
+            {
+                ClientEmotion.Relieved => _relievedFace,
+                ClientEmotion.Sad or ClientEmotion.Anxious => _sadFace,
+                _ => _neutralFace
+            };
+            if (face != null && _guestSprite.sprite != face) _guestSprite.sprite = face;
         }
 
         /// <summary>

@@ -95,6 +95,9 @@ namespace EyeMaze
             ? Strings.Get("dialogue.cancel_combine", "(조합을 그만둔다.)")
             : Strings.Get("dialogue.resume_maze", "(말없이 다시 눈을 들여다본다.)");
 
+        /// <summary>이번 대화에서 마지막으로 선택한 답의 표정. 지정 전에는 기본 그림을 유지한다.</summary>
+        public ClientEmotion? Expression { get; private set; }
+
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
 
@@ -238,6 +241,7 @@ namespace EyeMaze
                 return;
             }
             _choiceFilter.MarkUsed(key);
+            if (o.Emotion.HasValue) Expression = o.Emotion;
             // 고른 말을 대화 기록에 남긴다. 문 앞 대화의 내 말은 대화 칸에 보일 때 남긴다.
             if (!_ctx.Keys.AutoTalk) DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
             // 빨간 문 질문에서 문을 여는 답은 반응 없이 결론 구슬이나 구슬 넣는 장면으로 넘어간다.
@@ -540,6 +544,7 @@ namespace EyeMaze
         {
             _response.Clear(true);
             _choiceFilter.Clear();
+            Expression = null;
             DialogueScript script = Script;
             S.CurrentNodeId = script != null && script.Root != null ? script.Root.Id : "";
             S.NodeHistory.Clear();
