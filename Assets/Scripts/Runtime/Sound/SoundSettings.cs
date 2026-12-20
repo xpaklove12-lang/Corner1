@@ -189,6 +189,9 @@ namespace EyeMaze
         [SerializeField] private List<LoopEntry> _loops = DefaultLoops();
 
         [Header("씬 시작")]
+        [Tooltip("이 목록에 있는 씬에서는 이전 소리를 바로 끄고 음악과 효과음을 재생하지 않는다")]
+        [SerializeField] private List<string> _silentScenes = new List<string>();
+
         [Tooltip("씬이 불러와질 때 바로 깔 소리. 앞 씬에서 깔던 소리는 각자의 잦아드는 시간으로 줄어든다")]
         [SerializeField] private List<SceneLoopEntry> _sceneLoops = new List<SceneLoopEntry>();
 
@@ -235,6 +238,11 @@ namespace EyeMaze
                 if (e.Loop == loop) return e;
             return null;
         }
+
+        /// <summary>
+        /// sceneName을 무음 목록에서 찾아 이 씬의 소리를 끄면 true를 반환한다.
+        /// </summary>
+        public bool IsSilentScene(string sceneName) => _silentScenes.Contains(sceneName);
 
         /// <summary>
         /// 씬이 시작될 때 깔 소리가 하나라도 있는지 확인한다.

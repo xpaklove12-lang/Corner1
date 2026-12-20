@@ -1381,3 +1381,27 @@ Enter  확인     마우스 클릭
 ## ui compare.bench.rebut.2
 
 누가 깨웠는지는 내가 나디아에게 물었다.
+
+## ui iris.beam
+
+빛 연결    {current} / {total}
+
+## ui iris.beamAim
+
+가림막을 피해 모든 표적에 빛을 맞추세요.
+
+## ui iris.beamBend
+
+화살표에 빛을 쏴서 표적 쪽으로 꺾으세요.
+
+## ui iris.beamKeys
+
+W S  고리 선택     A D  회전     R  초기화
+
+## ui iris.opened
+
+모든 빛이 연결됐습니다.
+
+## ui iris.again
+
+R  처음부터

@@ -44,6 +44,7 @@ namespace EyeMaze
         private SoundSettings _settings;
         // 시작 소리를 깐 씬. 같은 씬의 불러오기 알림은 다시 처리하지 않는다.
         private int _sceneHandle;
+        private bool _sceneMuted;
         private readonly List<Voice> _cueVoices = new List<Voice>();
         private readonly List<Voice> _loopVoices = new List<Voice>();
         // 한 누름에 함께 난 것으로 보는 시간 추가
@@ -380,7 +381,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 새 씬이 불러와지면 기다리던 한 번 나는 소리를 지우고, 앞 씬에서 깔던 소리를 각자의 잦아드는 시간으로 줄인 뒤 새 씬의 시작 소리를 깐다. 덧붙여 불러온 씬은 무시한다.
+        /// 새 씬이 불러와지면 기다리던 소리를 지우고 새 씬의 소리 설정을 적용한다. 덧붙여 불러온 씬은 무시한다.
         /// scene과 mode, 깔리는 소리 설정을 사용하며, _sceneHandle, 기다리는 소리 목록, 재생 중인 깔리는 소리를 바꾼다.
         /// </summary>
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -389,21 +390,38 @@ namespace EyeMaze
             _sceneHandle = scene.handle;
             // 앞 씬에서 기다리던 한 번 나는 소리는 새 씬에서 나지 않게 지운다.
             _pending.Clear();
+            StartSceneLoops(scene.name);
+        }
+
+        /// <summary>
+        /// sceneName으로 무음 여부를 갱신한다. 무음이면 이전 소리를 모두 끄고, 그 외에는 이전 배경음을 줄이며 새 소리를 깐다.
+        /// </summary>
+        private void StartSceneLoops(string sceneName)
+        {
+            _sceneMuted = _settings.IsSilentScene(sceneName);
+            if (_sceneMuted)
+            {
+                StopImmediately(_cueVoices);
+                StopImmediately(_loopVoices);
+                return;
+            }
+
             foreach (Voice v in _loopVoices)
             {
                 SoundSettings.LoopEntry entry = _settings.FindLoop(v.Loop);
                 FadeOut(v, entry != null ? entry.FadeOutSeconds : 0f);
             }
-            StartSceneLoops(scene.name);
+            foreach (SoundLoop loop in _settings.SceneLoopsOf(sceneName)) StartLoop(loop);
         }
 
         /// <summary>
-        /// 씬에 정한 시작 소리를 모두 깐다.
-        /// sceneName과 씬 시작 설정을 사용하며, 재생 중인 깔리는 소리 목록을 바꾼다.
+        /// voices에 남은 재생 인스턴스를 즉시 멈추고 목록을 비운다.
         /// </summary>
-        private void StartSceneLoops(string sceneName)
+        private static void StopImmediately(List<Voice> voices)
         {
-            foreach (SoundLoop loop in _settings.SceneLoopsOf(sceneName)) StartLoop(loop);
+            foreach (Voice voice in voices)
+                if (voice.Instance.isValid()) voice.Instance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+            voices.Clear();
         }
 
         /// <summary>
@@ -427,7 +445,7 @@ namespace EyeMaze
         private bool TryCreate(EventReference eventRef, out EventInstance instance)
         {
             instance = default;
-            if (_disabled) return false;
+            if (_disabled || _sceneMuted) return false;
             try
             {
                 instance = RuntimeManager.CreateInstance(eventRef);

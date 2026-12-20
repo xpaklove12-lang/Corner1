@@ -1,0 +1,214 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace EyeMaze
+{
+    /// <summary>진입 연출이 끝난 뒤 선택한 고리만 돌리고 모든 빛이 연결되면 봉인을 연다.</summary>
+    public sealed class IrisBeams : MonoBehaviour
+    {
+        [Header("연결")]
+        [SerializeField] private IrisView _view;
+        [SerializeField] private IrisLabels _labels;
+
+        [Header("광선 문제")]
+        [SerializeField] private IrisBeamStage[] _stages;
+        [SerializeField, Min(1)] private int _firstStage = 1;
+        [SerializeField, Range(0.1f, 0.49f)] private float _blockHalfWidth = 0.28f;
+        [SerializeField, Min(0.05f)] private float _holdInterval = 0.24f;
+        [SerializeField, Min(0.1f)] private float _finishDelay = 1.4f;
+
+        private RingMazePlayer _player;
+        private int _stage;
+        private bool _solved;
+        private float _finishedFor;
+        private int _held;
+        private float _repeat;
+        private bool _dragging;
+        private Vector2 _origin;
+        private float _dragSteps;
+        private bool[] _lit;
+        private bool[] _previousLit;
+        private int _bentRing;
+        private int _previousBentRing;
+        private bool _firstFrame;
+
+        private IrisBeamStage Current => _stages[_stage];
+        private RingMaze Maze => _view.Maze;
+        private bool Last => _stage + 1 == _stages.Length;
+        private int First => Mathf.Clamp(_firstStage - 1, 0, _stages.Length - 1);
+
+        /// <summary>원래 진입 연출을 맡는 player를 저장하고 지정된 첫 문제를 준비해 조작을 활성화한다.</summary>
+        internal void Prepare(RingMazePlayer player)
+        {
+            _player = player;
+            Begin(First);
+            enabled = true;
+        }
+
+#if UNITY_EDITOR
+        /// <summary>편집 중인 첫 판의 고리와 빛을 실제 경로로 그리며 성공 판정과 입력은 시작하지 않는다.</summary>
+        internal void DrawPreview()
+        {
+            if (_stages.Length == 0) return;
+            IrisBeamStage stage = _stages[First];
+            if (stage.Layout.RingCount < 2 || stage.Layout.NodeCount != stage.Layout.RingCount ||
+                stage.Goals.Length == 0 || (stage.HasDeflector && stage.DeflectorRing >= stage.Layout.RingCount)) return;
+            Begin(First);
+            DrawPaths();
+            _labels.Preview(_stage, _stages.Length, Current.HasDeflector);
+        }
+#endif
+
+        /// <summary>stage 배치와 표적을 불러오고 이전 문제의 입력과 성공 상태를 초기화한다.</summary>
+        private void Begin(int stage)
+        {
+            _stage = stage;
+            _solved = false;
+            _dragging = false;
+            _held = 0;
+            _lit = new bool[Current.Goals.Length];
+            _previousLit = new bool[_lit.Length];
+            _firstFrame = true;
+            _view.Prepare(Current, _blockHalfWidth);
+        }
+
+        void Update()
+        {
+            if (!_player.IsOnNode) return;
+            Keyboard kb = Keyboard.current;
+            if (_solved)
+            {
+                _finishedFor += Time.deltaTime;
+                if (_finishedFor < _finishDelay) return;
+                if (!Last) Begin(_stage + 1);
+                else if (kb != null && kb.rKey.wasPressedThisFrame) Begin(0);
+                return;
+            }
+
+            if (kb != null && kb.rKey.wasPressedThisFrame)
+            {
+                Begin(_stage);
+                return;
+            }
+
+            Mouse mouse = Mouse.current;
+            if (mouse != null && (mouse.leftButton.wasPressedThisFrame || _dragging))
+            {
+                Drag(mouse);
+                return;
+            }
+            if (kb == null) return;
+            int step = (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame ? 1 : 0)
+                - (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame ? 1 : 0);
+            if (step != 0)
+            {
+                int count = Current.Layout.RingCount;
+                SelectRing((Maze.SelectedRing + step + count) % count);
+            }
+
+            bool left = kb.aKey.isPressed || kb.leftArrowKey.isPressed || kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame;
+            bool right = kb.dKey.isPressed || kb.rightArrowKey.isPressed || kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame;
+            int direction = left == right ? 0 : right ? 1 : -1;
+            _repeat -= Time.deltaTime;
+            if (direction != 0 && (_held != direction || _repeat <= 0f))
+            {
+                Turn(direction);
+                _repeat = _holdInterval;
+            }
+            _held = direction;
+        }
+
+        /// <summary>조작할 고리 ring이 바뀌면 선택 표시를 옮기고 연속 회전을 풀며 선택음을 낸다.</summary>
+        private void SelectRing(int ring)
+        {
+            if (Maze.SelectedRing == ring) return;
+            Maze.SelectedRing = ring;
+            _held = 0;
+            GameSound.Play(SoundCue.RingSelect);
+        }
+
+        /// <summary>현재 고리를 입력한 steps만큼 돌리고 회전음을 한 번 낸다.</summary>
+        private void Turn(int steps)
+        {
+            Maze.Turn(Maze.SelectedRing, steps);
+            GameSound.Play(SoundCue.RingLayerTurn);
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused) return;
+            _dragging = false;
+            _held = 0;
+        }
+
+        /// <summary>mouse가 누른 고리를 선택하고 누적한 드래그 각도를 회전 칸으로 변환한다.</summary>
+        private void Drag(Mouse mouse)
+        {
+            Vector2 point = _view.BoardPoint(mouse.position.ReadValue());
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                if (!_view.TryRing(point.magnitude, out int ring)) return;
+                SelectRing(ring);
+                _dragSteps = 0f;
+            }
+            else if (point.sqrMagnitude > 0.001f && _origin.sqrMagnitude > 0.001f)
+            {
+                _dragSteps -= Vector2.SignedAngle(_origin, point) * Current.Layout.Sectors / 360f;
+                int delta = Mathf.RoundToInt(_dragSteps);
+                if (delta != 0) Turn(delta);
+                _dragSteps -= delta;
+            }
+            _origin = point;
+            _dragging = mouse.leftButton.isPressed;
+        }
+
+        void LateUpdate()
+        {
+            if (!_player.IsOnNode) return;
+            if (!_solved) Connect();
+            _labels.Show(_stage, _stages.Length, _solved, Current.HasDeflector);
+        }
+
+        /// <summary>현재 발사점에서 표적까지 경로를 다시 그린다. 회전과 드래그가 끝났을 때 모든 표적이 켜졌으면 봉인을 연다.</summary>
+        private void Connect()
+        {
+            DrawPaths();
+            if (Maze.IsTurning || _dragging) return;
+            bool complete = System.Array.IndexOf(_lit, false) < 0;
+            if (!_firstFrame && !complete)
+            {
+                if (_bentRing >= 0 && _bentRing != _previousBentRing)
+                    GameSound.Play(SoundCue.SoulWarp, 0.45f);
+                else
+                    for (int i = 0; i < _lit.Length; i++)
+                    {
+                        if (!_lit[i] || _previousLit[i]) continue;
+                        GameSound.Play(SoundCue.SoulLand, 0.6f);
+                        break;
+                    }
+            }
+            _firstFrame = false;
+            _previousBentRing = _bentRing;
+            (_previousLit, _lit) = (_lit, _previousLit);
+            if (!complete) return;
+            _solved = true;
+            _finishedFor = 0f;
+            _view.OpenPupil();
+        }
+
+        /// <summary>현재 배치의 고리마다 빛을 추적해 선과 연결된 표적 목록을 갱신한다.</summary>
+        private void DrawPaths()
+        {
+            System.Array.Clear(_lit, 0, _lit.Length);
+            _bentRing = -1;
+            for (int ring = 0; ring < Current.Layout.RingCount; ring++)
+            {
+                IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius);
+                if (path.Bend.HasValue) _bentRing = ring;
+                if (path.Target >= 0) _lit[path.Target] = true;
+                _view.DrawRay(ring, path);
+            }
+            _view.LightTargets(_lit);
+        }
+    }
+}

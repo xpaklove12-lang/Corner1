@@ -84,6 +84,24 @@ namespace EyeMaze
             _coreLines = _core.GetComponentsInChildren<LineRenderer>(true);
         }
 
+#if UNITY_EDITOR
+        /// <summary>편집용 preview 아래에 동공과 같은 반지름의 봉인 고리를 그린다. 원래 동공의 선은 건드리지 않는다.</summary>
+        internal void PreviewRim(Transform preview)
+        {
+            if (_pupil == null || _pupilDrawing.enabled || _rimWidth <= 0f) return;
+            Transform pupil = _pupil.transform;
+            var rim = new GameObject("봉인 미리보기");
+            rim.transform.SetParent(preview, false);
+            rim.transform.position = pupil.position;
+            float scale = Mathf.Abs(pupil.lossyScale.x / preview.lossyScale.x);
+            var line = Shapes.Ensure(rim, _pupilDrawing.sharedMaterial, 6);
+            line.sortingOrder = _pupilDrawing.sortingOrder;
+            Shapes.SetCircle(line, (_pupil.TargetRadius - _rimWidth * 0.5f) * scale, 96);
+            line.widthMultiplier = _rimWidth * scale;
+            Shapes.SetColor(line, Color.white);
+        }
+#endif
+
         void OnEnable()
         {
             _pupil.SealRimWidth = _rimWidth;

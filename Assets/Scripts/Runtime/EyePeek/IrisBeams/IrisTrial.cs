@@ -1,0 +1,65 @@
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>실험 씬에 놓인 눈과 미로를 광선 퍼즐에 연결한다.</summary>
+    [ExecuteAlways]
+    [DefaultExecutionOrder(-40)]
+    public sealed class IrisTrial : MonoBehaviour
+    {
+        [Header("실험 연결")]
+        [SerializeField] private RingMaze _maze;
+        [SerializeField] private IrisView _view;
+        [SerializeField] private IrisBeams _beams;
+
+        [Header("메카닉 검증")]
+        [Tooltip("재생을 시작할 때 나디아와 미로 눈을 뜬 채로 유지한다. 끄고 다시 재생하면 원래대로 깜박인다.")]
+        [SerializeField] private bool _keepEyesOpen = true;
+
+        void Start()
+        {
+            if (!Application.IsPlaying(gameObject)) return;
+            RingMazePlayer player = _maze.GetComponent<RingMazePlayer>();
+            player.PresentationOnly = true;
+            player.KeepEyesOpen = _keepEyesOpen;
+            _view.Bind(_maze, player.Seal);
+            _beams.Prepare(player);
+        }
+
+#if UNITY_EDITOR
+        private int _viewRevision;
+        private int _beamRevision;
+
+        void OnEnable()
+        {
+            if (Application.IsPlaying(gameObject) || _maze == null) return;
+            _maze.PreviewDrawing = DrawPreview;
+        }
+
+        void OnDisable()
+        {
+            if (_maze != null) _maze.PreviewDrawing = null;
+        }
+
+        void Update()
+        {
+            if (Application.IsPlaying(gameObject) || _maze == null || _beams == null || _view == null) return;
+            int view = UnityEditor.EditorUtility.GetDirtyCount(_view);
+            int beams = UnityEditor.EditorUtility.GetDirtyCount(_beams);
+            if (_maze.PreviewDrawing != null && _viewRevision == view && _beamRevision == beams) return;
+            _viewRevision = view;
+            _beamRevision = beams;
+            _maze.PreviewDrawing = DrawPreview;
+            _maze.RequestPreviewRefresh();
+        }
+
+        /// <summary>실험 씬의 미로와 시작 판을 읽어 동공 연출과 입력을 실행하지 않고 편집용 경로를 그린다.</summary>
+        private void DrawPreview()
+        {
+            if (TryGetComponent(out PupilSeal seal)) seal.PreviewRim(_maze.transform);
+            _view.Bind(_maze, null);
+            _beams.DrawPreview();
+        }
+#endif
+    }
+}

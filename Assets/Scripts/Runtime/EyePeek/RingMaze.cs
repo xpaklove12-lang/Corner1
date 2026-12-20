@@ -141,6 +141,7 @@ namespace EyeMaze
         private int _selectedRing = -1;
         private int _stage;
         private RingMazeLayout _activeLayout;
+        private float[] _trackRadii;
         // 새 미로가 나타나는 동안 원래 크기와 색을 기억해 둔 조각들. 다 나타나면 비운다.
         private readonly List<AppearPiece> _appearPieces = new List<AppearPiece>();
         // 노드마다의 선과 색, 사라진 노드 비트, 사라지기 시작한 뒤 지난 시간(음수면 사라지는 중 아님)
@@ -154,6 +155,9 @@ namespace EyeMaze
         private float _backdropT;
         // 에디트 모드 미리보기를 다시 그려야 하는지. Inspector 값이 바뀌면 켠다.
         private bool _previewDirty = true;
+#if UNITY_EDITOR
+        internal System.Action PreviewDrawing { get; set; }
+#endif
 
         public RingMazeLayout Layout => _activeLayout ?? _stages[_stage].Layout;
         public RingMemoryFork MemoryFork => _stages[_stage].MemoryFork;
@@ -188,7 +192,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            if (!Application.isPlaying) return;
+            if (!Application.isPlaying || _stages.Length == 0) return;
             LoadStage(Mathf.Clamp(_startStage, 0, _stages.Length - 1));
         }
 
@@ -243,13 +247,23 @@ namespace EyeMaze
         public void LoadStage(int stage)
         {
             _stage = stage;
-            _activeLayout = _stages[stage].ResolveLayout();
+            DrawLayout(_stages[stage].ResolveLayout());
+        }
+
+        /// <summary>layout에 맞게 고리를 초기화한다. trackRadii가 있으면 각 반지름에 노드와 회전선을 함께 놓는다.</summary>
+        internal void DrawLayout(RingMazeLayout layout, float[] trackRadii = null)
+        {
+            _trackRadii = trackRadii;
+            _activeLayout = layout;
             if (_drawing != null) Destroy(_drawing);
             _appearPieces.Clear();
             BuildLines();
             ResetTurns();
             _gone = 0;
         }
+
+        /// <summary>현재 배치의 index에 해당하는 노드 그림을 반환한다.</summary>
+        internal RingNodeView NodeView(int index) => _nodeViews[index];
 
         /// <summary>
         /// 상담이 끝난 뒤 현재 판의 조건을 다시 읽어 대기 중인 길이 달라졌을 때만 그림을 다시 만들고 true를 반환한다.
@@ -558,6 +572,11 @@ namespace EyeMaze
                 _ringRoots[r] = root.transform;
                 _ringWalls[r] = new List<SpriteRenderer>();
                 RingLayer ring = layout.Ring(r);
+                if (_trackRadii != null)
+                {
+                    PlaceArc("회전선", root.transform, MidRadius(r), 0f, 360f, RIM_SEGMENTS, _wallColor, _ringWalls[r]);
+                    continue;
+                }
 
                 // 동공을 감싸는 경계는 층과 함께 돌지 않게 미로 그림 바로 아래에 그린다.
                 bool core = r == ringCount - 1;
@@ -849,8 +868,9 @@ namespace EyeMaze
         /// </summary>
         private void RefreshEditPreview()
         {
+#if UNITY_EDITOR
             int stage = Mathf.Clamp(_startStage, 0, _stages.Length - 1);
-            if (!_editPreview || _stages.Length == 0 || _stages[stage] == null)
+            if (!_editPreview || (PreviewDrawing == null && (_stages.Length == 0 || _stages[stage] == null)))
             {
                 if (_drawing != null || _backdrop != null) ClearEditPreview();
                 return;
@@ -858,7 +878,8 @@ namespace EyeMaze
             if (_drawing != null && !_previewDirty) return;
 
             ClearEditPreview();
-            LoadStage(stage);
+            if (PreviewDrawing != null) PreviewDrawing();
+            else LoadStage(stage);
             _backdropShown = true;
             _backdropT = 1f;
             AnimateBackdrop();
@@ -867,6 +888,7 @@ namespace EyeMaze
                 if (child != transform) child.gameObject.hideFlags = HideFlags.DontSave;
             }
             _previewDirty = false;
+#endif
         }
 
         /// <summary>
@@ -976,7 +998,7 @@ namespace EyeMaze
                     _nodeViews[i].SetSelectionTint(node.Ring == _selectedRing ? _selectedWallColor : Color.white);
             }
 
-            _selectedBand.enabled = _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
+            _selectedBand.enabled = _trackRadii == null && _selectedRing >= 0 && _selectedRing < _ringWalls.Length;
             if (!_selectedBand.enabled) return;
             // 원판을 고른 층 바깥 반지름에 맞추고, 안쪽 반지름만큼을 마스크로 가려 띠로 만든다.
             _selectedBand.transform.localScale = Vector3.one * (OuterRadius(_selectedRing) * 2f);
@@ -1076,7 +1098,11 @@ namespace EyeMaze
         /// 층 가운데 반지름을 계산한다. 층 수와 같은 번호는 동공이라 0을 돌려준다.
         /// ring을 사용하며, 반지름을 반환한다.
         /// </summary>
-        private float MidRadius(int ring) => ring >= Layout.RingCount ? 0f : (OuterRadius(ring) + InnerRadius(ring)) * 0.5f;
+        private float MidRadius(int ring)
+        {
+            if (ring >= Layout.RingCount) return 0f;
+            return _trackRadii != null ? _trackRadii[ring] : (OuterRadius(ring) + InnerRadius(ring)) * 0.5f;
+        }
 
         /// <summary>
         /// 스테이지의 노드와 플레이어 크기 배율을 계산한다. 층 폭이 기준 층 수일 때보다 좁아진 만큼 줄인다.

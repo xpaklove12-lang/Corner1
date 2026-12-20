@@ -240,7 +240,7 @@ namespace EyeMaze
         /// </summary>
         private float AdvanceBlink(float deltaTime)
         {
-            if (!_player.IsOnNode && !_player.IsFlying)
+            if (_player.KeepEyesOpen || (!_player.IsOnNode && !_player.IsFlying))
             {
                 _elapsed = 0f;
                 return 0f;

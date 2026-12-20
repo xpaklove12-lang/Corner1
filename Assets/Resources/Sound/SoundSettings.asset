@@ -695,6 +695,8 @@ MonoBehaviour:
       Path: event:/AMB/MazeHeartbeatClear
     _fadeInSeconds: 0.3
     _fadeOutSeconds: 1
+  _silentScenes:
+  - EyeMazeTest
   _sceneLoops:
   - _sceneName: FacilityEnd
     _loop: 1

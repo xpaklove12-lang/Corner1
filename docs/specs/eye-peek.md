@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-44`
+접두어 `PEEK` · 다음 번호 `PEEK-46`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -202,12 +202,24 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 나디아 첫 상담 여섯 판과 대체 판 세 개는 모두 8칸씩 두 층이다. 첫 판은 한 칸 회전 후 한 번 날린다. 순서대로 입구 선택, 고정 출발과 안쪽 노드, 둘레 이동, 일회용 노드, 워프를 익힌다. 매 판 한두 번 발사로 통과할 수 있다. 층 수는 각 판 에셋에 정하며 다른 상담의 크기에 제한을 두지 않는다.
 
+### 회전 고리의 빛 연결 실험 (PEEK-45)
+
+네 판의 고리를 돌려 모든 표적을 동시에 켠다. 처음 두 판은 두 고리, 뒤 두 판은 세 고리다. W/S 또는 위아래 키로 고리를 고르고 A/D 또는 좌우 키로 돌린다. 누르고 있으면 연속으로 돌아가며 마우스로 고리를 끌어도 된다.
+
+- 발사점과 흰 가림막은 소속 고리와 함께 돈다. 빛은 동공을 통과해 맞은편으로 나아간다. 도중에 만난 가림막이나 다른 발사점에 멈추고, 빛끼리는 서로 통과한다.
+- 네 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
+- 막히거나 빗나간 빛은 붉고, 표적에 닿은 빛과 해당 표적은 청록색이다. 광선 주변은 옅게 번지며 회전 중에도 광선은 표적 원에서 끝난다.
+- 회전과 드래그가 끝난 뒤 모든 표적이 동시에 켜져야 봉인이 풀린다. 다음 문제가 있으면 자동으로 넘어간다. R은 현재 문제를 다시 시작하고 마지막 문제를 푼 뒤에는 처음으로 돌아간다.
+
 ## 자세히
 
 <details>
 <summary>개발자용: 고칠 때 볼 것 (주의, 구성, 코드 단서, 메모)</summary>
 
 ### 주의
+
+- `PEEK-45`는 `Assets/Scenes/Experiments/IrisBeams.unity` 안의 카메라, 눈, 나디아와 고리로 독립 실행한다. 링 미로의 Edit Preview를 켜 두면 편집 중에도 Scene과 Game 뷰에 시작 판이 보인다. `월드 > 빛 연결`에서 First Stage로 시작 판을 고른다. Keep Eyes Open을 켜면 호흡과 머리카락은 움직이고 나디아와 미로의 깜박임은 멈춘다.
+- Stages에서 고리는 바깥부터 센다. 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 두고, Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. 한 바퀴는 12칸이다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
 
 - `PEEK-40` 세 번째와 다섯 번째 판의 원본 에셋에서 조건과 대체 판을 정한다. 대체 판은 배치만 제공한다. 대화가 끝나고 등장 대기 중일 때 한 번 더 판을 결정한다. 재시도에 쓰는 조합 결과는 입구마다 달라야 한다.
 
@@ -265,6 +277,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 | PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit`, `RingMazeHint.ReadInput`, `RingMazeHint.Paint`, `Assets/Prefabs/EyePeek/RingMaze.prefab` |
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
+| PEEK-45 | `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |
 | PEEK-42 | `MemoryComparison.ShowView`, `ShowMatched`, `ShowJudgment`, `Read`, `FragmentFusion.Advance`, `EyeMazeTest`의 기억 대조와 판단 보기, `Flags.md`, `Facility_Maze.md`, `UI.md`의 `compare.*` |
 | PEEK-41 | `ClientTalk.Enter`, `RingMazeStage.ResolveLayout`, `Facility_Maze.md`의 `gate2_count`, `Nadia06Rescue` |
 | PEEK-40 | `RingMazeStage.ResolveLayout`, `RingMaze.RefreshWaitingLayout`, `RingMaze.RememberedExit`, `RingMazePlayer.AdvanceSet`, `RingMazePlayer.ResumeAfterSet`, `Nadia02`, `Nadia03Open`, `Nadia05Open`, `Facility_Maze.md`, `Flags.md`, `UI.md`, `ClientTalk.Expression`, `SmileDissolve` |

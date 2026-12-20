@@ -217,6 +217,9 @@ namespace EyeMaze
         public int CurrentNode => _node;
         /// <summary>영혼이 노드에 붙어 있어 층을 돌리고 날릴 수 있는 상태인지</summary>
         public bool IsOnNode => _state == State.OnNode;
+        internal bool PresentationOnly { get; set; }
+        internal bool KeepEyesOpen { get; set; }
+        internal PupilSeal Seal => _seal;
         public NadiaMazeIdle EntryPortrait { private get; set; }
         public float IntroBuildSecondsRemaining => _portraitIntro && _stageChange != null ? _stageChange.BuildSecondsRemaining : 0f;
 
@@ -237,13 +240,21 @@ namespace EyeMaze
 
         void Start()
         {
-            CreateOrb();
-            // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
-            if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
-            Restart();
+            if (PresentationOnly)
+            {
+                _node = _maze.Layout.StartNode;
+                _state = State.OnNode;
+            }
+            else
+            {
+                CreateOrb();
+                // 실패한 대화를 다시 하면 그 세트의 결론 뒤 대화부터 잇는다.
+                if (ResumeAfterSet(CounselRetry.TakeResumePoint())) return;
+                Restart();
+            }
             if (_introOnStart)
             {
-                if (EntryPortrait != null && EntryPortrait.isActiveAndEnabled) EntryPortrait.BeginEntry();
+                if (!KeepEyesOpen && EntryPortrait != null && EntryPortrait.isActiveAndEnabled) EntryPortrait.BeginEntry();
                 BeginIntro();
             }
             else if (_seal != null) _seal.Show();
@@ -251,6 +262,11 @@ namespace EyeMaze
 
         void Update()
         {
+            if (PresentationOnly)
+            {
+                if (_state == State.Changing) Advance(Time.deltaTime);
+                return;
+            }
             BeginMetricWhenPlayable();
             ReadInput();
             Advance(Time.deltaTime);
