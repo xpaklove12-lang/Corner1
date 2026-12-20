@@ -99,8 +99,8 @@ namespace EyeMaze
                 WatchPractice();
                 return;
             }
-            // 연습하고 돌아왔으면 교보재에서 책상까지 다 물러난 뒤에 말을 잇는다.
-            if (_flow.Fade > 0f || !_reader.IsAtDesk) return;
+            // 연습하고 돌아왔으면 교보재의 이름을 맞히고 책상까지 다 물러난 뒤에 말을 잇는다.
+            if (_flow.Fade > 0f || _reader.IsNaming || !_reader.IsAtDesk) return;
             _started = true;
             if (EyeReaderProgress.Briefing == EyeReaderProgress.BriefingStage.Practicing) ResumeAfterPractice();
             else _flow.BeginArrival(_visitor);

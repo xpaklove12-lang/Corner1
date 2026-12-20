@@ -71,8 +71,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _extractText;
         [Tooltip("추출하는 동안 버튼 안에서 추출한 만큼 차는 막대. 버튼의 너비 안에서 늘어나고, 버튼 글보다 뒤에 그려야 한다")]
         [SerializeField] private Image _progressBar;
-        [Tooltip("채운 말의 수")]
-        [SerializeField] private TMP_Text _count;
         [SerializeField] private VoiceRecordRow[] _rows = new VoiceRecordRow[0];
         [Tooltip("가리킨 이름 뒤에 까는 밝은 바탕. 줄보다 뒤에 그려야 한다")]
         [SerializeField] private Image _hoverMark;
@@ -92,8 +90,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _extractedLabel;
         [SerializeField, SceneText] private string _handleLabel;
         [SerializeField, SceneText] private string _titleLabel;
-        [Tooltip("{count}가 채운 말의 수, {total}이 지금 판독기에 드는 눈들의 말의 수로 바뀐다")]
-        [SerializeField, SceneText] private string _countLabel;
 
         [Header("추출")]
         [Tooltip("버튼을 누르고 깨진 글자가 나오기까지의 시간(초)")]
@@ -166,9 +162,6 @@ namespace EyeMaze
         // 파형이 나타내는 눈 번호와 파형의 크기
         private int _waveEye = NONE;
         private float _waveLevel;
-        // 다 채운 말의 수와, 지금 판독기에 드는 눈들의 말의 수
-        private int _filled;
-        private int _lineTotal;
         // 줄에 말이 쌓인 눈들의 첫 번호. 판독기의 눈들이 바뀐 것을 알아차리는 데 쓴다.
         private int _shownFirst;
         private bool _extractHovered;
@@ -521,7 +514,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 추출하는 눈의 말들을 깨진 글자로 한꺼번에 띄우고, 잠시 뒤 위에서부터 한 글자씩 제 글자로 바꾼다. 눈을 넘기거나 창을 넣어도 이어진다.
-        /// dt와 _voices, 추출 설정을 사용하며, 줄의 글과 _line, _letters, _solved, _filled를 바꾸고 다 바꾸면 _eye를 비운다.
+        /// dt와 _voices, 추출 설정을 사용하며, 줄의 글과 _line, _letters, _solved를 바꾸고 다 바꾸면 _eye를 비운다.
         /// </summary>
         private void TickExtract(float dt)
         {
@@ -542,7 +535,6 @@ namespace EyeMaze
                 if (_letters >= row.Length)
                 {
                     row.Resolve();
-                    _filled++;
                     _line++;
                     _letters = 0f;
                     _wait = _gapSeconds;
@@ -588,20 +580,17 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 판독기에 드는 눈들에서 추출한 말만 남기고 줄을 다시 채운다. 추출하던 도중에 씬을 떠났어도 그 눈의 말은 다 채워진 것으로 본다.
-        /// 판독기에 드는 눈들과 추출한 말의 기억을 사용하며, 줄의 말과 _filled, _lineTotal, _shownFirst, 추출한 말의 기억을 바꾼다.
+        /// 판독기에 드는 눈들과 추출한 말의 기억을 사용하며, 줄의 말과 _shownFirst, 추출한 말의 기억을 바꾼다.
         /// </summary>
         private void Refill()
         {
             _shownFirst = _reader.FirstEye;
-            _filled = 0;
-            _lineTotal = 0;
-            for (int i = 0; i < _voices.Length; i++)
-                if (IsInReader(i)) _lineTotal += _voices[i].Lines.Length;
+            int filled = 0;
             foreach (VoiceRecordRow row in _rows) row.Clear();
             VoiceRecordProgress.Lines.RemoveAll(line => !IsInReader(line.x));
             foreach (Vector2Int content in VoiceRecordProgress.Lines)
             {
-                int row = _order[_filled++];
+                int row = _order[filled++];
                 Fill(row, content);
                 _rows[row].Resolve();
             }
@@ -681,7 +670,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 눈과 추출한 정도에 맞춰 기계 화면과 창의 글을 현재 언어로 쓴다.
-        /// 보이는 눈, _eye, 추출한 말, _filled, _lineTotal을 사용하며, 줄을 뺀 모든 글을 바꾼다. 이름을 명단에서 찾는 때에는 이름 줄을 쓰지 않는다.
+        /// 보이는 눈, _eye, 추출한 말을 사용하며, 줄을 뺀 모든 글을 바꾼다. 이름을 명단에서 찾는 때에는 이름 줄을 쓰지 않는다.
         /// </summary>
         private void WriteTexts()
         {
@@ -697,7 +686,6 @@ namespace EyeMaze
                 : Strings.Scene(extracted ? _extractedLabel : _extractLabel);
             _handleText.text = Strings.Scene(_handleLabel);
             _title.text = Strings.Scene(_titleLabel);
-            _count.text = Strings.Fill(Strings.Fill(Strings.Scene(_countLabel), "count", _filled.ToString()), "total", _lineTotal.ToString());
         }
     }
 }

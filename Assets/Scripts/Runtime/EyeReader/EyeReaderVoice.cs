@@ -52,7 +52,7 @@ namespace EyeMaze
         void LateUpdate()
         {
             // 눈 속으로 들어가거나 물러나면 조각이 펼쳐져 있어도 글을 감춘다.
-            bool shown = _flag.Length > 0 && _count > 0 && _reader.CanBrowse;
+            bool shown = _flag.Length > 0 && _count > 0 && _reader.CanUseScreen;
             _reader.SetSpeaking(shown);
             _alpha = Mathf.MoveTowards(_alpha, shown ? 1f : 0f, Time.deltaTime / _fadeSeconds);
             _time += Time.deltaTime;

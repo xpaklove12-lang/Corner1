@@ -16,6 +16,7 @@ namespace EyeMaze
     /// 추려진 사람을 누르면 판독기 맨 위 이름 라벨에 그 이름이 적히고, 다시 누르면 지워진다. 라벨 옆 입력 버튼을 누르면 맞는지 판정해 승인이나 거부를 알린다. 맞은 이름만 주인으로 적힌다.
     /// 주인이 명단에 없는 눈은 알아낼 값을 모두 맞게 골라 처음 검색하면 해당하는 사람이 없다는 글이 잠시 깜빡이고, 그 뒤 동료가 찾아온다.
     /// 음성추출 모듈이 끼워진 뒤에는 이름 라벨과 입력 버튼을 음성 기록 창이 쓴다.
+    /// 연습용 눈을 보고 왔으면 검색 칸 없이 시험용 명단의 사람을 모두 보이고, 명단을 저절로 꺼낸다. 이름을 고르고 입력하는 방법은 같다.
     /// 이번 프레임에 화면에 보이던 카메라 자리로 마우스를 재도록 게임 흐름보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -30,6 +31,16 @@ namespace EyeMaze
         [SerializeField] private GameFlow _flow;
         [Tooltip("조회할 실종자 명단")]
         [SerializeField] private PassengerManifest _manifest;
+
+        [Header("연습")]
+        [Tooltip("연습용 눈의 이름을 고르는 명단. 명단의 줄 수보다 많이 적으면 남는 사람은 나오지 않는다. 연습용 눈이 없는 씬은 비워 둔다")]
+        [SerializeField] private PassengerManifest _practiceManifest;
+        [Tooltip("연습용 눈의 이름을 고르는 동안 숨기는 것들. 카테고리 칸과 검색 버튼을 넣는다")]
+        [SerializeField] private GameObject[] _searchParts = new GameObject[0];
+        [Tooltip("연습할 때의 명단 제목")]
+        [SerializeField, SceneText] private string _practiceRosterLabel;
+        [Tooltip("연습할 때 단서 화면의 제목")]
+        [SerializeField, SceneText] private string _practiceCluesLabel;
 
         [Header("창")]
         [Tooltip("실종자 명단과 주인 칸을 보이는 창")]
@@ -194,12 +205,20 @@ namespace EyeMaze
         private bool _verdictShown;
         // 해당 없음 글이 나온 뒤의 시간
         private float _noResultTime;
+        // 연습용 눈의 명단을 저절로 꺼냈는지
+        private bool _practiceOpened;
+
+        /// <summary>이름을 적을 눈이 있는지. 기계에 든 눈이거나 보고 온 연습용 눈이다</summary>
+        private bool HasEye => _reader.HasEye || _reader.IsNaming;
+
+        /// <summary>지금 이름을 고르는 명단. 연습용 눈이면 시험용 명단이다</summary>
+        private PassengerManifest Manifest => _reader.IsNaming ? _practiceManifest : _manifest;
 
         /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
-        private bool CanWrite => _reader.HasEye && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        private bool CanWrite => HasEye && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         /// <summary>명단의 사람을 이름 라벨에 적을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
-        private bool CanChoose => _reader.HasEye && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        private bool CanChoose => HasEye && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         /// <summary>카테고리 값을 고를 수 있는지. 기계에 들었고 아직 주인을 맞히지 않은 눈에서, 검색하거나 판정을 알리는 중이 아닐 때다</summary>
         private bool CanPick => _reader.HasEye && !_searching && !_reader.SelectedApproved && !_reader.ShowsVerdict && !_reader.IsLocked;
@@ -207,11 +226,11 @@ namespace EyeMaze
         /// <summary>검색 버튼을 누를 수 있는지. 지금 고른 값으로 아직 검색하지 않았을 때다. 값을 하나도 고르지 않아도 누를 수 있다. 미로를 보기 전에 검색한 눈은 보고 온 뒤 같은 값으로 다시 검색할 수 있어야 동료가 찾아온다</summary>
         private bool CanSearch => CanPick && (!EyeReaderProgress.IsSearched(_reader.Selected) || FindsUnlisted());
 
-        /// <summary>고른 값이 적거나 맞는 사람이 줄보다 많아 명단에서 고를 수 없는지</summary>
-        private bool IsTooMany => _used.Count < _minPicks || _matches > _rows.Length;
+        /// <summary>고른 값이 적거나 맞는 사람이 줄보다 많아 명단에서 고를 수 없는지. 연습용 눈의 명단은 늘 다 보인다</summary>
+        private bool IsTooMany => !_reader.IsNaming && (_used.Count < _minPicks || _matches > _rows.Length);
 
-        /// <summary>보이는 눈의 검색이 끝나 사람이 추려졌는지</summary>
-        private bool IsNarrowed => _reader.HasEye && !_searching && EyeReaderProgress.IsSearched(_reader.Selected);
+        /// <summary>보이는 눈의 검색이 끝나 사람이 추려졌는지. 연습용 눈은 검색 없이 추려진 것으로 본다</summary>
+        private bool IsNarrowed => _reader.IsNaming || (_reader.HasEye && !_searching && EyeReaderProgress.IsSearched(_reader.Selected));
 
         void Start()
         {
@@ -226,7 +245,8 @@ namespace EyeMaze
 
         void Update()
         {
-            bool usable = _reader.CanBrowse;
+            bool usable = _reader.CanUseScreen;
+            OfferPracticeRoster(usable);
             bool roster = _rosterPanel.IsOpen;
             _rosterPanel.SetAvailable(usable || _reader.IsLocked);
             // 동료가 와 있는 동안 명단을 넣어, 새 눈을 볼 때 저절로 튀어나오지 않게 한다.
@@ -273,12 +293,23 @@ namespace EyeMaze
             if (_reader.IsLocked && IsNarrowed) TickNoResult(Time.deltaTime);
             // 펼친 목록과 글이 겹쳐 보이지 않게 잠시 숨긴다.
             else _noResult.enabled = !_picker.IsOpen;
-            _picker.Paint(_picks, !_reader.HasEye, _pickRay, _searching && !_burst);
+            if (!_reader.IsNaming) _picker.Paint(_picks, !_reader.HasEye, _pickRay, _searching && !_burst);
             if (_verdictShown != _reader.ShowsVerdict) WriteNameLine();
             _voice.Show(_openFragment != NONE ? _reader.SelectedFragments[_openFragment] : "");
             Color searchBack = !CanSearch ? _enterIdleBack : _searchHovered ? _enterHoverBack : _enterReadyBack;
             if (_searchBack.color != searchBack) _searchBack.color = searchBack;
             _searchButtonText.alpha = CanSearch ? 1f : _enterIdleAlpha;
+        }
+
+        /// <summary>
+        /// 연습용 눈을 보고 판독기 앞에 돌아오면 명단을 한 번 꺼내고, 이름 적기가 끝나면 도로 넣어 다음 눈을 볼 때 저절로 나오지 않게 한다.
+        /// usable(화면을 쓸 수 있는지)과 이름을 적는 중인지를 사용하며, 명단의 열림과 _practiceOpened를 바꾼다.
+        /// </summary>
+        private void OfferPracticeRoster(bool usable)
+        {
+            if (_reader.IsNaming ? _practiceOpened || !usable : !_practiceOpened) return;
+            _practiceOpened = _reader.IsNaming;
+            _rosterPanel.SetOpen(_practiceOpened);
         }
 
         /// <summary>
@@ -346,8 +377,8 @@ namespace EyeMaze
         /// </summary>
         private void SelectPerson(int person)
         {
-            if (person != NONE) _nameFlight.Fly(Strings.Name(_manifest.Passengers[person].Name), _rows[_found.IndexOf(person)].NameArea);
-            else if (_person != NONE) _nameFlight.Vanish(Strings.Name(_manifest.Passengers[_person].Name));
+            if (person != NONE) _nameFlight.Fly(Strings.Name(Manifest.Passengers[person].Name), _rows[_found.IndexOf(person)].NameArea);
+            else if (_person != NONE) _nameFlight.Vanish(Strings.Name(Manifest.Passengers[_person].Name));
             _person = person;
             GameSound.Play(SoundCue.Select);
             Refresh();
@@ -598,11 +629,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 고른 사람을 보이는 눈의 주인으로 입력해 판정받는다. 틀리면 고른 사람을 풀어 다시 고르게 한다.
-        /// _person과 _manifest를 사용하며, 적은 주인 이름, _person, 화면 글을 바꾼다.
+        /// _person과 지금 명단을 사용하며, 적은 주인 이름, _person, 화면 글을 바꾼다.
         /// </summary>
         private void SubmitOwner()
         {
-            bool approved = _reader.SubmitOwner(_manifest.Passengers[_person].Name);
+            bool approved = _reader.SubmitOwner(Manifest.Passengers[_person].Name);
             if (!approved) _person = NONE;
             // 이름을 찾은 순간의 장면이 나오면 맞은 소리는 그 장면이 낸다.
             if (!_reader.IsRevealing) GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
@@ -619,10 +650,10 @@ namespace EyeMaze
             bool approved = _reader.SelectedApproved;
             // 이름을 음성 기록에서 고르는 동안에는 음성 기록 창이 이름 줄을 쓴다.
             if (EyeReaderProgress.NamesByVoice) return;
-            string shownName = approved ? Strings.Name(EyeReaderProgress.OwnerOf(_reader.Selected))
-                : _person != NONE ? Strings.Name(_manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
+            string shownName = approved ? Strings.Name(_reader.SelectedOwner)
+                : _person != NONE ? Strings.Name(Manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
             string line = _verdictShown && !approved ? Strings.Scene(_deniedText)
-                : _reader.HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";
+                : HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";
             _nameLine.text = _verdictShown ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{line}</color>" : line;
         }
 
@@ -636,13 +667,14 @@ namespace EyeMaze
             if (_reader.HasEye) _numberText.text = NumberOf(_reader.Selected);
             _shownEye = ShownKey();
             ReadPicks();
-            _picker.Show(_picks);
+            foreach (GameObject part in _searchParts) part.SetActive(!_reader.IsNaming);
+            if (!_reader.IsNaming) _picker.Show(_picks);
             WriteNameLine();
             WriteClues();
             WriteFragments();
             _rosterHandleText.text = Strings.Scene(_rosterHandleLabel);
-            _rosterTitle.text = Strings.Scene(_rosterLabel);
-            PassengerManifest.Passenger[] passengers = _manifest.Passengers;
+            _rosterTitle.text = Strings.Scene(_reader.IsNaming ? _practiceRosterLabel : _rosterLabel);
+            PassengerManifest.Passenger[] passengers = Manifest.Passengers;
             bool searched = FindPeople();
             WriteSearch(searched);
             // 검색하는 동안의 줄은 _slots가 바꾼다.
@@ -661,25 +693,25 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 보이는 눈에서 고른 값과 그 값에 맞는 사람 수를 읽는다.
-        /// 보이는 눈과 _manifest를 사용하며, _picks, _used, _matches를 바꾼다.
+        /// 보이는 눈에서 고른 값과 그 값에 맞는 사람 수를 읽는다. 연습용 눈은 고른 값이 없고 명단의 모두가 맞는다.
+        /// 보이는 눈과 지금 명단을 사용하며, _picks, _used, _matches를 바꾼다.
         /// </summary>
         private void ReadPicks()
         {
-            _picks = EyeReaderProgress.PicksOf(_reader.Selected, _manifest.Categories.Length);
+            _picks = _reader.IsNaming ? new int[0] : EyeReaderProgress.PicksOf(_reader.Selected, _manifest.Categories.Length);
             _used.Clear();
             for (int i = 0; i < _picks.Length; i++)
                 if (_picks[i] != NONE) _used.Add(i);
             _matches = 0;
-            foreach (PassengerManifest.Passenger passenger in _manifest.Passengers)
-                if (_manifest.Matches(passenger, _picks)) _matches++;
+            foreach (PassengerManifest.Passenger passenger in Manifest.Passengers)
+                if (Manifest.Matches(passenger, _picks)) _matches++;
         }
 
         /// <summary>
         /// 단서 화면의 내용이 바뀌었는지 견줄 값을 만든다.
         /// 보이는 눈과 그 눈을 보고 왔는지, 눈이 들어와 있는지를 사용하며, 값을 반환한다.
         /// </summary>
-        private int ShownKey() => !_reader.HasEye ? NONE - 1 : _reader.Selected * 2 + (_reader.SelectedSeen ? 1 : 0);
+        private int ShownKey() => _reader.IsNaming ? NONE - 2 : !_reader.HasEye ? NONE - 1 : _reader.Selected * 2 + (_reader.SelectedSeen ? 1 : 0);
 
         /// <summary>
         /// 보이는 눈의 검색이 끝났으면 명단에서 고른 값에 맞는 사람만 추린다.
@@ -694,17 +726,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 값에 맞는 사람을 이름순으로 찾는다.
-        /// _picks와 _manifest를 사용하며, 명단 번호의 목록을 반환한다. 맞는 사람이 너무 많으면 빈 목록이다.
+        /// 고른 값에 맞는 사람을 이름순으로 찾는다. 연습용 눈은 시험용 명단에 적은 순서 그대로다.
+        /// _picks와 지금 명단을 사용하며, 명단 번호의 목록을 반환한다. 맞는 사람이 너무 많으면 빈 목록이다.
         /// </summary>
         private List<int> MatchingPeople()
         {
             List<int> people = new List<int>();
             if (IsTooMany) return people;
-            PassengerManifest.Passenger[] passengers = _manifest.Passengers;
+            PassengerManifest.Passenger[] passengers = Manifest.Passengers;
             for (int i = 0; i < passengers.Length; i++)
-                if (_manifest.Matches(passengers[i], _picks)) people.Add(i);
-            people.Sort((a, b) => string.Compare(Strings.Name(passengers[a].Name), Strings.Name(passengers[b].Name), System.StringComparison.CurrentCulture));
+                if (Manifest.Matches(passengers[i], _picks)) people.Add(i);
+            if (!_reader.IsNaming) people.Sort((a, b) => string.Compare(Strings.Name(passengers[a].Name), Strings.Name(passengers[b].Name), System.StringComparison.CurrentCulture));
             return people;
         }
 
@@ -716,9 +748,9 @@ namespace EyeMaze
         {
             bool listed = _found.Count > 0 || _searching;
             _nameColumn.text = listed ? Strings.Scene(_nameLabel) : "";
-            _ageColumn.text = listed ? Strings.Scene(_ageLabel) : "";
+            _ageColumn.text = listed && !_reader.IsNaming ? Strings.Scene(_ageLabel) : "";
             _jobColumn.text = listed ? Strings.Scene(_jobLabel) : "";
-            WriteCount(searched ? ResultCount() : _manifest.TotalCount);
+            WriteCount(searched ? ResultCount() : Manifest.TotalCount);
             _noResult.text = !searched || listed ? ""
                 : IsTooMany ? $"<size=65%>{Strings.Scene(_tooManyText)}</size>" : Strings.Scene(_noResultText);
             _searchButtonText.text = Strings.Scene(_searchLabel);
@@ -726,7 +758,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다. 단서는 조각 목록에 조각마다 쓴다.
+        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다. 연습용 눈은 조각을 펼치지 않은 동안 단서를 쓴다.
         /// 보이는 눈과 _openFragment, Flags의 이름과 글을 사용하며, _cluesTitle과 _clues의 글을 바꾼다.
         /// </summary>
         private void WriteClues()
@@ -738,8 +770,11 @@ namespace EyeMaze
                 _clues.text = Flags.TextOf(fragment) ?? "";
                 return;
             }
-            _cluesTitle.text = "";
-            _clues.text = "";
+            _builder.Clear();
+            if (_reader.IsNaming)
+                foreach (string clue in _reader.SelectedClues) AppendLine(Strings.Scene(clue) + "\n", false);
+            _cluesTitle.text = _reader.IsNaming ? Strings.Scene(_practiceCluesLabel) : "";
+            _clues.text = _builder.ToString();
         }
 
         /// <summary>

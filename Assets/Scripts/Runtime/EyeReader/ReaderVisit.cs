@@ -3,7 +3,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기를 쓰는 도중에 동료가 다시 찾아오는 장면의 순서를 맡는다. 판독기에서 물러나게 하고, 동료를 들여보내고, 정한 엔딩을 말하게 하고, 동료가 나가면 판독기를 다시 쓰게 한다.
+    /// 판독기를 쓰는 도중에 동료가 다시 찾아오는 장면의 순서를 맡는다. 판독기에서 물러나게 하고, 동료를 들여보내고, 정한 엔딩을 말하게 하고, 동료가 나가면 판독기를 다시 쓰게 하거나 이어받은 장면이 정한 일을 한다.
     /// 언제 찾아오고 어느 줄에서 무엇을 할지는 이어받은 장면이 정한다. 대화와 문은 게임 흐름이 한다.
     /// 게임 흐름이 만남을 연 프레임에 바로 말을 시작하도록 그보다 늦게 돈다.
     /// </summary>
@@ -29,6 +29,7 @@ namespace EyeMaze
 
         private Step _step = Step.Waiting;
 
+        protected GameFlow Flow => _flow;
         protected EyeReader Reader => _reader;
         /// <summary>동료가 찾아올 때가 됐는지</summary>
         protected abstract bool IsDue { get; }
@@ -60,7 +61,7 @@ namespace EyeMaze
                     // 줄 번호가 대화보다 커도 동료가 나간 뒤에는 할 일을 모두 마치게 한다.
                     FollowLine(_flow.GuestGone ? int.MaxValue : _flow.Director.Ending.LineIndex);
                     if (!_flow.GuestGone || !IsFinished) return;
-                    _reader.SetHeld(false);
+                    AfterLeave();
                     _step = Step.Done;
                     break;
             }
@@ -71,5 +72,11 @@ namespace EyeMaze
         /// line(지금 줄 번호, 동료가 나갔으면 가장 큰 수)을 사용하며, 장면마다의 상태를 바꾼다.
         /// </summary>
         protected abstract void FollowLine(int line);
+
+        /// <summary>
+        /// 동료가 나가고 할 일을 모두 마친 뒤 한 번 부른다. 따로 정하지 않으면 판독기를 다시 쓰게 한다.
+        /// _reader를 사용하며, 판독기를 잡아 둔 상태를 바꾼다.
+        /// </summary>
+        protected virtual void AfterLeave() => _reader.SetHeld(false);
     }
 }

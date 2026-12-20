@@ -146,6 +146,9 @@ namespace EyeMaze
         private bool _cut;
         // 창에서 기계눈 대신 교보재를 보는 중인지. 연습하라고 내준 때부터 미로에서 돌아와 물러날 때까지다
         private bool _atSample;
+        // 교보재를 보고 와서 그 이름을 적는 중인지와, 맞는 이름을 입력했는지
+        private bool _naming;
+        private bool _sampleApproved;
         private float _signalAlpha;
         // 씬에 정해 둔 유리 반사의 불투명도
         private float _glassAlpha;
@@ -190,6 +193,10 @@ namespace EyeMaze
         public bool CanOperate => _phase == Phase.Open && _focus >= 1f;
         /// <summary>눈을 넘기거나 명단을 꺼낼 수 있는 때인지. 교보재로 연습할 때는 거짓이다</summary>
         public bool CanBrowse => CanOperate && !_atSample;
+        /// <summary>단서 화면과 명단을 쓸 수 있는 때인지. 교보재로 연습할 때는 보고 와서 이름을 적는 동안에만 참이다</summary>
+        public bool CanUseScreen => CanOperate && (!_atSample || _naming);
+        /// <summary>보고 온 교보재의 이름을 적는 때인지. 맞는 이름을 입력해 승인 알림이 끝날 때까지다</summary>
+        public bool IsNaming => _naming;
         /// <summary>창의 눈 속으로 들어가는 중인지</summary>
         public bool IsEntering => _phase == Phase.Entering;
         /// <summary>눈의 창으로 다가간 정도. 판독기 앞이면 0, 미로로 이어지는 자리면 1이다</summary>
@@ -241,19 +248,21 @@ namespace EyeMaze
         /// <summary>지금 보이는 눈에서 미로 대신 차례로 푸는 한붓그리기들. 미로를 푸는 눈은 비어 있다</summary>
         public IrisStrokeStage[] SelectedStrokes => _sockets[_selected].Strokes;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
-        public string[] SelectedClues => _sockets[_selected].Clues;
+        public string[] SelectedClues => Facing.Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
-        public string[] SelectedFragments => _sockets[_selected].Fragments;
+        public string[] SelectedFragments => Facing.Fragments;
         /// <summary>지금 보이는 눈의 주인이 명단에 없는지</summary>
         public bool SelectedUnlisted => string.IsNullOrEmpty(_sockets[_selected].Owner);
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
         /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>
-        public bool SelectedApproved => IsApproved(_selected);
+        public bool SelectedApproved => _naming ? _sampleApproved : IsApproved(_selected);
+        /// <summary>지금 보이는 눈의 주인으로 적은 이름. 아직 맞히지 않았으면 빈 글이다</summary>
+        public string SelectedOwner => !_naming ? EyeReaderProgress.OwnerOf(_selected) : _sampleApproved ? _sample.Owner : "";
         /// <summary>방금 입력한 이름의 승인이나 거부를 알리는 중인지. 이름을 찾은 순간의 장면이 나오는 동안에도 참이다. 승인인지는 SelectedApproved로 안다</summary>
         public bool ShowsVerdict => _verdictLeft > 0f || IsRevealing;
         /// <summary>눈 오른쪽 창에 마음의 소리 대신 얻은 조각의 목록을 보일지. 조각이 있는 눈을 보고 왔을 때다</summary>
-        public bool ShowsFragments => HasEye && SelectedSeen && SelectedFragments.Length > 0;
+        public bool ShowsFragments => (_naming || (HasEye && SelectedSeen)) && SelectedFragments.Length > 0;
 
         /// <summary>지금 보이는 눈의 마음의 소리. 들여다보기 전과 뒤가 다르고, 미로에서 돌아와 다 물러날 때까지는 들여다보기 전의 것이다</summary>
         public string SelectedVoice => SelectedSeen && !IsLeaving ? _sockets[_selected].SeenVoice : _sockets[_selected].Voice;
@@ -287,6 +296,8 @@ namespace EyeMaze
             else if (_sample != null && EyeReaderProgress.Briefing == EyeReaderProgress.BriefingStage.Practicing)
             {
                 _atSample = true;
+                // 주인이 정해진 교보재는 이름까지 맞혀야 연습이 끝난다.
+                _naming = _sample.Owner.Length > 0;
                 BeginLeaving();
             }
             for (int i = 0; i < _sockets.Length; i++) _sockets[i].SetLoaded(i >= _first && i < _loaded ? 1f : 0f);
@@ -311,15 +322,21 @@ namespace EyeMaze
             _roster = Mathf.MoveTowards(_roster, (_phase == Phase.Open || _phase == Phase.Locked) ? SideTarget() : 0f, dt / _rosterSeconds);
             TickTurn(dt);
             _verdictLeft = Mathf.Max(0f, _verdictLeft - dt);
+            if (_sampleApproved && _verdictLeft <= 0f) EndNaming();
             _choosingTime = _choosing ? _choosingTime + dt : 0f;
 
             for (int i = 0; i < _sockets.Length; i++)
             {
                 EyeSocket socket = _sockets[i];
-                TintLight(i);
+                TintLight(socket, IsApproved(i), i == _selected && !_atSample);
                 socket.Tick(IsPointed(socket), LightOf(i), dt);
             }
-            if (_sample != null) _sample.Tick(IsPointed(_sample), SampleLight(), dt);
+            if (_sample != null)
+            {
+                if (_naming) TintLight(_sample, _sampleApproved, true);
+                else _sample.ClearTint();
+                _sample.Tick(IsPointed(_sample), SampleLight(), dt);
+            }
         }
 
         void LateUpdate()
@@ -349,11 +366,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있다. 연습할 때는 교보재만 누를 수 있다.
-        /// socket과 CanOperate, 보이는 눈, _atSample을 사용하며, 누를 수 있으면 true를 반환한다.
+        /// 그 눈을 지금 누를 수 있는지 알려 준다. 창 가운데에 멈춘, 아직 보지 않은 눈만 누를 수 있다. 연습할 때는 교보재만 누를 수 있고, 보고 온 교보재는 누를 수 없다.
+        /// socket과 CanOperate, 보이는 눈, _atSample, _naming을 사용하며, 누를 수 있으면 true를 반환한다.
         /// </summary>
         public bool CanPick(EyeSocket socket) =>
-            CanOperate && socket == Facing && (_atSample || (IsSettled && !EyeReaderProgress.IsDone(_selected)));
+            CanOperate && socket == Facing && (_atSample ? !_naming : IsSettled && !EyeReaderProgress.IsDone(_selected));
 
         /// <summary>
         /// 판독기 앞에서 그 대상을 가리키고 있는지 알려 준다.
@@ -375,12 +392,18 @@ namespace EyeMaze
 
         /// <summary>
         /// 보이는 눈의 주인 이름을 입력해 판정받는다. 진짜 주인일 때만 이름이 적힌다.
-        /// owner(명단의 원래 이름)를 사용하며, 적은 이름과 판정을 알리는 상태를 바꾸고 승인됐으면 true를 반환한다.
+        /// owner(명단의 원래 이름)와 _naming을 사용하며, 적은 이름과 판정을 알리는 상태를 바꾸고 승인됐으면 true를 반환한다.
         /// </summary>
         public bool SubmitOwner(string owner)
         {
-            bool approved = owner == _sockets[_selected].Owner;
-            ShowVerdict(approved, owner);
+            bool approved = owner == Facing.Owner;
+            if (_naming)
+            {
+                // 교보재는 눈 번호도 마지막 순간도 없으므로 승인만 알린다.
+                _sampleApproved = approved;
+                _verdictLeft = _verdictSeconds;
+            }
+            else ShowVerdict(approved, owner);
             return approved;
         }
 
@@ -393,6 +416,18 @@ namespace EyeMaze
             if (approved) EyeReaderProgress.SetOwner(_selected, owner);
             if (approved && _nameFound != null) BeginReveal(owner);
             else _verdictLeft = _verdictSeconds;
+        }
+
+        /// <summary>
+        /// 교보재의 이름 적기를 끝내고 책상까지 물러나, 동료와의 장면이 이어지게 한다.
+        /// 입력값은 없으며, _naming, _sampleApproved, _atSample, _phase를 바꾼다.
+        /// </summary>
+        private void EndNaming()
+        {
+            _naming = false;
+            _sampleApproved = false;
+            _atSample = false;
+            _phase = Phase.Empty;
         }
 
         /// <summary>
@@ -665,16 +700,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로에서 돌아와 눈의 창에서 판독기 앞으로 물러나며 방의 색감을 되돌린다. 교보재에서 물러났으면 책상까지 물러난다.
-        /// dt, _enterSeconds, _atSample을 사용하며, _enter와 색감의 세기, 다 물러나면 _phase와 _atSample을 바꾼다.
+        /// 미로에서 돌아와 눈의 창에서 판독기 앞으로 물러나며 방의 색감을 되돌린다. 교보재에서 물러났으면 판독기 앞에서 이름을 적고, 적을 이름이 없는 교보재면 책상까지 물러난다.
+        /// dt, _enterSeconds, _atSample, _naming을 사용하며, _enter와 색감의 세기, 다 물러나면 _phase와 _atSample을 바꾼다.
         /// </summary>
         private void TickLeaving(float dt)
         {
             _enter = Mathf.MoveTowards(_enter, 0f, dt / _enterSeconds);
             PaintRoomLooks();
             if (_enter > 0f) return;
-            _phase = _atSample ? Phase.Empty : Phase.Open;
-            _atSample = false;
+            _phase = _atSample && !_naming ? Phase.Empty : Phase.Open;
+            if (!_naming) _atSample = false;
         }
 
         /// <summary>
@@ -779,13 +814,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 교보재의 렌즈 불빛이 향할 세기를 정한다. 연습하라고 내준 때부터 켜서 책상에서도 눈에 띄게 하고, 가리키면 조금 더 밝게 한다. 들어가느라 창에 가까워지면 끈다.
-        /// _atSample, _phase, _enter, _enterLightOff를 사용하며, 세기(0~1)를 반환한다.
+        /// 교보재의 렌즈 불빛이 향할 세기를 정한다. 연습하라고 내준 때부터 켜서 책상에서도 눈에 띄게 하고, 가리키면 조금 더 밝게 한다. 들어가느라 창에 가까워지면 끈다. 이름을 맞히면 승인된 세기로 켜고, 목소리가 떠 있는 동안에는 낮춘다.
+        /// _atSample, _phase, _enter, _enterLightOff, _sampleApproved, _speaking을 사용하며, 세기(0~1)를 반환한다.
         /// </summary>
         private float SampleLight()
         {
             if (!_atSample || (_phase == Phase.Entering && _enter > _enterLightOff)) return 0f;
-            return _selectedLight + (IsPointed(_sample) ? _hoverLight : 0f);
+            float light = _sampleApproved ? _approvedLight : _selectedLight + (IsPointed(_sample) ? _hoverLight : 0f);
+            return _speaking ? light * _speakingLight : light;
         }
 
         /// <summary>
@@ -796,17 +832,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 그 눈의 렌즈 불빛 색을 정한다. 승인된 눈은 초록으로 켜 두고, 거부된 동안은 빨강으로, 이름을 골라 둔 동안은 초록으로 깜빡인다.
-        /// index와 적은 이름, _verdictLeft, _choosingTime, 색과 깜빡임 설정을 사용하며, 그 눈의 불빛 색과 깜빡임을 바꾼다.
+        /// socket과 approved(주인을 맞혔는지), shown(창에 보이는 눈인지), _verdictLeft, _choosingTime, 색과 깜빡임 설정을 사용하며, 그 눈의 불빛 색과 깜빡임을 바꾼다.
         /// </summary>
-        private void TintLight(int index)
+        private void TintLight(EyeSocket socket, bool approved, bool shown)
         {
-            EyeSocket socket = _sockets[index];
-            if (IsApproved(index)) socket.SetTint(_approvedColor, 1f);
-            else if (index == _selected && ShowsVerdict)
+            if (approved) socket.SetTint(_approvedColor, 1f);
+            else if (shown && ShowsVerdict)
                 socket.SetTint(_deniedColor, Mathf.Repeat((_verdictSeconds - _verdictLeft) * _deniedRate, 1f) < 0.5f ? 1f : 0f);
-            else if (index == _selected && _choosing)
+            else if (shown && _choosing)
                 socket.SetTint(_approvedColor, Mathf.Lerp(_choosingLow, 1f, 0.5f + 0.5f * Mathf.Cos(_choosingTime * _choosingRate * 2f * Mathf.PI)));
-            else if (index == _selected && _speaking) socket.SetPulse(_speakingPulse);
+            else if (shown && _speaking) socket.SetPulse(_speakingPulse);
             else socket.ClearTint();
         }
 

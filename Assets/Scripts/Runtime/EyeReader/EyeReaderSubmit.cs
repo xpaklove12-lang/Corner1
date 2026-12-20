@@ -48,7 +48,7 @@ namespace EyeMaze
         void Update()
         {
             _hovered = false;
-            if (!_ready || !_reader.CanBrowse || ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
+            if (!_ready || !_reader.CanUseScreen || ModalInput.Blocks(Modal.Encounter | Modal.Call)) return;
             Mouse mouse = Mouse.current;
             if (mouse == null) return;
             Vector2 frame = CameraAspectFit.ScreenToFrame01(mouse.position.ReadValue());

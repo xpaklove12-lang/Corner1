@@ -8,7 +8,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 면담 기록의 대화에 나오는 이름을 눌러 보이는 눈의 주인으로 적고 판정받는다. 누른 이름은 창 아래 이름 라벨로 날아간다.
+    /// 면담 기록의 말하는 사람과 대화에 나오는 이름을 눌러 보이는 눈의 주인으로 적고 판정받는다. 누른 이름은 창 아래 이름 라벨로 날아간다.
     /// 어떤 이름을 가리키고 누르는지는 면담 기록 창이 마우스를 읽어 알려 준다. 글자가 번진 이름은 누를 수 없다.
     /// </summary>
     public class InterviewRecordNames : MonoBehaviour
@@ -22,7 +22,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _body;
 
         [Header("이름")]
-        [Tooltip("대화 속에서 누를 수 있는 이름. 실종자 명단이나 눈 자리에 적은 이름과 똑같이 적는다")]
+        [Tooltip("말하는 사람과 대화 속에서 누를 수 있는 이름. 기록에 나오는 이름과 똑같이 적고, 눈의 주인이면 실종자 명단이나 눈 자리에 적은 이름과도 같아야 한다")]
         [SerializeField] private string[] _names = new string[0];
         [Tooltip("가리킨 이름 뒤에 까는 밝은 바탕. 기록의 글보다 뒤에 그려야 한다")]
         [SerializeField] private Image _hoverMark;

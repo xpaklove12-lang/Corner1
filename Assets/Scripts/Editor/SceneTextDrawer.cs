@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 namespace EyeMaze
@@ -15,6 +16,31 @@ namespace EyeMaze
         private const float GAP = 2f;
         /// <summary>고치는 중인 원문. key마다 하나이며, 저장하면 지운다.</summary>
         private static readonly Dictionary<string, string> Drafts = new Dictionary<string, string>();
+
+        /// <summary>
+        /// 씬을 저장하거나 Play를 시작할 때 쓰던 원문도 저장하게 한다.
+        /// 입력값은 없으며, 에디터의 씬 저장과 Play 상태 알림에 SaveDrafts를 잇는다.
+        /// </summary>
+        [InitializeOnLoadMethod]
+        private static void WatchSaves()
+        {
+            EditorSceneManager.sceneSaving += (scene, path) => SaveDrafts();
+            EditorApplication.playModeStateChanged += change =>
+            {
+                if (change == PlayModeStateChange.ExitingEditMode) SaveDrafts();
+            };
+        }
+
+        /// <summary>
+        /// 고치는 중인 원문을 모두 저장한다.
+        /// Drafts를 사용하며, 씬 문구 파일을 바꾸고 Drafts를 비운다.
+        /// </summary>
+        private static void SaveDrafts()
+        {
+            foreach (KeyValuePair<string, string> draft in Drafts)
+                if (draft.Value != (Strings.Source(draft.Key) ?? "")) SceneTexts.SetSource(draft.Key, draft.Value);
+            Drafts.Clear();
+        }
 
         /// <summary>
         /// 칸의 높이를 정한다. key면 key 줄, 원문 칸, 안내 줄을, 아니면 글 칸과 안내 줄을 더한다.
@@ -68,7 +94,12 @@ namespace EyeMaze
             var body = new Rect(keyRect.x + labelWidth, keyRect.yMax + GAP, keyRect.width - labelWidth, area);
             EditorGUI.BeginChangeCheck();
             string edited = EditorGUI.TextArea(body, draft, EditorStyles.textArea);
-            if (EditorGUI.EndChangeCheck()) Drafts[value] = edited;
+            if (EditorGUI.EndChangeCheck())
+            {
+                // 저장된 글과 같아지면 고치는 중이 아니다.
+                if (edited == (saved ?? "")) Drafts.Remove(value);
+                else Drafts[value] = edited;
+            }
 
             var row = new Rect(body.x, body.yMax + GAP, body.width, line);
             if (saved == null)

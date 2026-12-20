@@ -469,7 +469,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 모니터 상담 호출로 다른 씬에 넘어가기 시작한다. 엔진 소리를 잦아들게 하고 화면을 어둡게 하며 sceneName 씬을 부른다.
+        /// 모니터 상담 호출이나 게임의 끝으로 다른 씬에 넘어가기 시작한다. 엔진 소리를 잦아들게 하고 화면을 어둡게 하며 sceneName 씬을 부른다.
         /// sceneName과 _fade를 사용하며, 흐름 상태와 고를 대상, 씬 전환 상태를 바꾼다. 필드 상태가 아니면 아무것도 하지 않는다.
         /// </summary>
         public void BeginCallScene(string sceneName)

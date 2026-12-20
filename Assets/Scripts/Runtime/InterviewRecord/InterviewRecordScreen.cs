@@ -210,27 +210,32 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 한 건의 글을 만든다. 남은 이름과 날짜 아래에 오간 말이 차례로 나오고, 말 속의 이름은 누를 수 있게 묶는다.
+        /// 기록 한 건의 글을 만든다. 남은 이름과 날짜 아래에 오간 말이 차례로 나오고, 말하는 사람과 말 속의 이름은 누를 수 있게 묶는다.
         /// record와 _lineIndent, 문구를 사용하며, 기록의 글을 반환한다.
         /// </summary>
         private string PageOf(Record record)
         {
             _builder.Clear();
             _names.BeginPage();
-            AppendRow(_nameLabel, Strings.Scene(record.Name));
-            AppendRow(_dateLabel, Strings.Fill(Strings.Scene(_dateText), "days", record.DaysBefore.ToString()));
+            AppendRow(Strings.Scene(_nameLabel), Strings.Scene(record.Name));
+            AppendRow(Strings.Scene(_dateLabel), Strings.Fill(Strings.Scene(_dateText), "days", record.DaysBefore.ToString()));
             _builder.Append('\n');
-            foreach (Line line in record.Lines) AppendRow(line.FromPrisoner ? _prisonerLabel : _interviewerLabel, _names.Link(Strings.Scene(line.Text)));
+            foreach (Line line in record.Lines)
+            {
+                // 이름은 글에 나오는 순서대로 묶어야 가리킨 이름을 바르게 찾는다.
+                string speaker = _names.Link(Strings.Scene(line.FromPrisoner ? _prisonerLabel : _interviewerLabel));
+                AppendRow(speaker, _names.Link(Strings.Scene(line.Text)));
+            }
             if (record.Cut) _builder.Append('\n').Append(Hint(Strings.Scene(_cutText)));
             return _builder.ToString();
         }
 
         /// <summary>
         /// 흐린 머리말 옆에 글이 이어지는 한 줄을 붙인다. 글이 길면 글이 시작한 자리에 맞춰 다음 줄로 넘어간다.
-        /// label(머리말 문구)과 text, _lineIndent를 사용하며, _builder에 글을 더한다.
+        /// label(머리말 글)과 text, _lineIndent를 사용하며, _builder에 글을 더한다.
         /// </summary>
         private void AppendRow(string label, string text) =>
-            _builder.Append(Hint(Strings.Scene(label))).Append("<indent=").Append(_lineIndent).Append("%>").Append(text).Append("</indent>\n");
+            _builder.Append(Hint(label)).Append("<indent=").Append(_lineIndent).Append("%>").Append(text).Append("</indent>\n");
 
         /// <summary>
         /// 글을 흐린 색으로 감싼다.

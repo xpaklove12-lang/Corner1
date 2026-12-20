@@ -50,7 +50,7 @@ namespace EyeMaze
         {
             [Tooltip("이름. 기계눈의 주인으로 적을 때도 이 이름을 쓴다")]
             [SerializeField] private string _name;
-            [Tooltip("나이")]
+            [Tooltip("나이. 0이면 명단에 나오지 않는다")]
             [SerializeField, Min(0)] private int _age;
             [Tooltip("직업")]
             [SerializeField, SceneText] private string _job;

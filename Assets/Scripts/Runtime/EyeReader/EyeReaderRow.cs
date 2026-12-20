@@ -26,7 +26,7 @@ namespace EyeMaze
         public RectTransform NameArea => _name.rectTransform;
 
         /// <summary>
-        /// 줄에 한 사람의 내용을 쓴다. 사람이 없으면 줄을 숨긴다.
+        /// 줄에 한 사람의 내용을 쓴다. 사람이 없으면 줄을 숨기고, 나이가 0이면 나이를 비운다.
         /// passenger(없으면 null)와 eyes(적은 기계눈 번호 글)를 사용하며, 줄의 글과 표시 여부를 바꾼다.
         /// </summary>
         public void Show(PassengerManifest.Passenger passenger, string eyes)
@@ -35,7 +35,7 @@ namespace EyeMaze
             if (_area.gameObject.activeSelf != on) _area.gameObject.SetActive(on);
             if (!on) return;
             _name.text = Strings.Name(passenger.Name);
-            _age.text = passenger.Age.ToString();
+            _age.text = passenger.Age > 0 ? passenger.Age.ToString() : "";
             _job.text = Strings.Scene(passenger.Job);
             _eyes.text = eyes;
         }

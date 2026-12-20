@@ -43,8 +43,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 씬 문구 파일을 UTF-8(BOM 포함)로 쓰고 다시 임포트한다. 내용이 같으면 쓰지 않는다.
-        /// columns와 rows를 사용하며, Strings.SCENE_PATH의 파일을 바꾼다.
+        /// 씬 문구 파일을 UTF-8(BOM 포함)로 쓰고 다시 임포트한 뒤 문구 표를 다시 읽는다. 내용이 같으면 쓰지 않는다.
+        /// columns와 rows를 사용하며, Strings.SCENE_PATH의 파일과 읽어 둔 문구 표를 바꾼다.
         /// </summary>
         public static void Write(List<string> columns, List<Dictionary<string, string>> rows)
         {
@@ -61,6 +61,8 @@ namespace EyeMaze
             if (File.Exists(full) && Csv.TryDecodeUtf8(File.ReadAllBytes(full), out string old) && old == csv) return;
             File.WriteAllText(full, csv, new UTF8Encoding(true));
             AssetDatabase.ImportAsset(Strings.SCENE_PATH);
+            // 다시 읽지 않으면 인스펙터가 저장하기 전의 글을 계속 보인다.
+            Strings.Reload();
         }
 
         /// <summary>
