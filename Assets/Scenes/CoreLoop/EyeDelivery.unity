@@ -11067,14 +11067,6 @@ MonoBehaviour:
       _text: scene.interviewrecord.rec1.0
     - _fromPrisoner: 1
       _text: scene.interviewrecord.rec1.1
-    - _fromPrisoner: 1
-      _text: scene.interviewrecord.rec1.2
-    - _fromPrisoner: 0
-      _text: scene.interviewrecord.rec1.3
-    - _fromPrisoner: 0
-      _text: scene.interviewrecord.rec1.4
-    - _fromPrisoner: 1
-      _text: scene.interviewrecord.rec1.5
     _cut: 0
   - _name: scene.interviewrecord.rec2.name
     _daysBefore: 26
