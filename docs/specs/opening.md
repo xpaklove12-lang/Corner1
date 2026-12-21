@@ -160,14 +160,14 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
-| OPEN-15 | `OpeningDream.Tick`, `OpeningDream.Intro`, `Facility_Maze.md`의 `gate2_echo`, `DreamAnswers.Show`, `OpeningMonologue.StartWake` |
+| OPEN-15 | `OpeningDream.Tick`, `OpeningDream.Intro`, `DreamAnswers.Show`, `OpeningMonologue.StartWake` |
 | OPEN-11 | `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-13 | `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
 | OPEN-12 | `ReturnToTitle`, `MonitorUI.UpdateCloseAfterSave`, `MonitorUI.CloseNow`, `GameFlow.RecordEnded` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
-| OPEN-16 | `DialogueSource/Facility_Call.md`, `GameFlow.TickArrival`, `DaltonPortrait`, `DaltonInk.shader`, `IrisTrial.Start` |
+| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start` |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 
 ### 메모
