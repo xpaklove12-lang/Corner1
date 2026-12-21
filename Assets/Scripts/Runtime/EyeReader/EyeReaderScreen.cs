@@ -110,8 +110,6 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _unknownName;
         [Tooltip("조각 목록 위에 두어, 조각을 누르면 조사 글을 볼 수 있다고 알리는 글")]
         [SerializeField, SceneText] private string _readHint;
-        [Tooltip("조각 이름 옆에 붙여, 누르면 단서 목록으로 돌아간다고 알리는 글")]
-        [SerializeField, SceneText] private string _returnHint;
         [SerializeField, SceneText] private string _rosterLabel;
         [SerializeField, SceneText] private string _rosterHandleLabel;
         [SerializeField, SceneText] private string _nameLabel;
@@ -813,7 +811,7 @@ namespace EyeMaze
             if (_openFragment != NONE)
             {
                 string fragment = _reader.SelectedFragments[_openFragment];
-                _cluesTitle.text = $"{Flags.TitleOf(fragment) ?? fragment}  {Hint(_returnHint)}";
+                _cluesTitle.text = Flags.TitleOf(fragment) ?? fragment;
                 _clues.text = Flags.TextOf(fragment) ?? "";
                 return;
             }

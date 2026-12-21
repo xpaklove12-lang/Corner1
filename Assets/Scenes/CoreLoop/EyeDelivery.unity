@@ -1039,7 +1039,6 @@ MonoBehaviour:
   _nameLineLabel: scene.eyereader.name_line.0
   _unknownName: scene.eyereader.unknown.0
   _readHint: scene.eyereader.read_hint.0
-  _returnHint: scene.eyereader.return_hint.0
   _rosterLabel: scene.eyereader.roster.0
   _rosterHandleLabel: scene.eyereader.tab_roster.0
   _nameLabel: scene.eyereader.name.0
