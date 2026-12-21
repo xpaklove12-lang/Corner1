@@ -124,13 +124,10 @@ namespace EyeMaze
                 return;
             }
             if (kb == null) return;
-            int step = (kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame ? 1 : 0)
-                - (kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame ? 1 : 0);
-            if (step != 0)
-            {
-                int count = Current.Layout.RingCount;
-                SelectRing((Maze.SelectedRing + step + count) % count);
-            }
+            bool inward = kb.wKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame;
+            bool outward = kb.sKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame;
+            if (inward != outward)
+                SelectRing(Mathf.Clamp(Maze.SelectedRing + (inward ? 1 : -1), 0, Current.Layout.RingCount - 1));
 
             bool left = kb.aKey.isPressed || kb.leftArrowKey.isPressed || kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame;
             bool right = kb.dKey.isPressed || kb.rightArrowKey.isPressed || kb.dKey.wasPressedThisFrame || kb.rightArrowKey.wasPressedThisFrame;

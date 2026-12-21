@@ -1432,13 +1432,21 @@ Enter  확인     마우스 클릭
 
 가림막을 피해 모든 표적에 빛을 맞추세요.
 
+## ui iris.prismAim
+
+바깥 고리의 빛을 눈물에 맞추세요.
+
+## ui iris.prismSplit
+
+세 갈래 빛을 같은 색 표적에 맞추세요.
+
 ## ui iris.beamBend
 
 화살표에 빛을 쏴서 표적 쪽으로 꺾으세요.
 
 ## ui iris.beamKeys
 
-W S  고리 선택     A D  회전     R  초기화
+W  안쪽     S  바깥쪽     A D  회전     R  초기화
 
 ## ui iris.opened
 
