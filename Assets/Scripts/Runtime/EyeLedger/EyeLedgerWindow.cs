@@ -11,7 +11,8 @@ namespace EyeMaze
 {
     /// <summary>
     /// 판독기 오른쪽에서 손잡이를 누르면 미끄러져 나오는 발견한 눈 기록부 창.
-    /// 왼쪽 목록에 발견한 눈 전부가 번호 순서로 있고, 누른 눈의 칸이 오른쪽에 펼쳐진다. 칸은 처음엔 번호만 있고, 판독기에 놓이고, 눈 속에서 조각을 얻고, 주인을 맞힐 때마다 채워진다.
+    /// 왼쪽 목록에 전임 수사관이 끝낸 사건과 판독기에 들어온 눈이 번호 순서로 있고, 누른 눈의 칸이 오른쪽에 펼쳐진다. 칸은 판독기에 놓이고, 눈 속에서 조각을 얻고, 주인을 맞힐 때마다 채워진다.
+    /// 칸의 이름(눈 주인, 담당 수사관)을 누르면 판독기 이름 라벨에 적힌다.
     /// 창을 꺼내면 시선이 오른쪽으로 옮겨 간다. 명단, 음성 기록, 면담 기록과 같은 자리에 나와서, 하나를 꺼내 둔 동안 나머지는 손잡이까지 들어간다.
     /// 창을 열면 마지막으로 연 뒤 새로 채워진 눈의 줄이 잠시 반짝인다.
     /// 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
@@ -20,6 +21,9 @@ namespace EyeMaze
     public class EyeLedgerWindow : MonoBehaviour
     {
         private const int NONE = -1;
+        // 칸에서 누를 수 있는 이름 링크의 ID
+        private const string OWNER_LINK = "owner";
+        private const string INVESTIGATOR_LINK = "investigator";
 
         [Header("연결")]
         [Tooltip("창이 달린 판독기")]
@@ -111,8 +115,8 @@ namespace EyeMaze
         // 마지막으로 글을 쓴 때의 기록부 기억 판
         private int _writtenVersion = NONE;
         private bool _dirty = true;
-        // 칸의 담당 수사관 이름을 가리키고 있는지
-        private bool _investigatorHovered;
+        // 칸에서 가리키고 있는 이름 링크의 ID. 가리키지 않으면 빈 글이다
+        private string _hoveredName = "";
 
         void Start()
         {
@@ -185,8 +189,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 손잡이, 목록의 줄, 칸의 담당 수사관 이름을 마우스로 가리키고 누르는 것을 읽는다. 담당 수사관 이름을 누르면 판독기 이름 라벨에 적는다.
-        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 줄, 고른 눈, 손잡이 색, _investigatorHovered, 판독기 이름 라벨을 바꾼다.
+        /// 손잡이, 목록의 줄, 칸의 이름(눈 주인과 담당 수사관)을 마우스로 가리키고 누르는 것을 읽는다. 칸의 이름을 누르면 판독기 이름 라벨에 적는다.
+        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 줄, 고른 눈, 손잡이 색, _hoveredName, 판독기 이름 라벨을 바꾼다.
         /// </summary>
         private void ReadMouse()
         {
@@ -198,16 +202,17 @@ namespace EyeMaze
             _panel.PaintHandle(onHandle);
             // 넣어 둔 창은 기계 뒤에 있으므로 누를 수 없다.
             Vector3 point = _flow.Cam.ViewportToScreenPoint(frame);
-            Hover(_panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_list, point, _flow.Cam) : NONE);
-            bool onInvestigator = _panel.IsOpen && TMP_TextUtilities.FindIntersectingLink(_detail, point, _flow.Cam) != NONE;
-            if (onInvestigator != _investigatorHovered)
+            Hover(_panel.IsOpen ? EntryOfLink(TMP_TextUtilities.FindIntersectingLink(_list, point, _flow.Cam)) : NONE);
+            int nameLink = _panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_detail, point, _flow.Cam) : NONE;
+            string hoveredName = nameLink != NONE ? _detail.textInfo.linkInfo[nameLink].GetLinkID() : "";
+            if (hoveredName != _hoveredName)
             {
-                _investigatorHovered = onInvestigator;
+                _hoveredName = hoveredName;
                 _dirty = true;
             }
             if (!mouse.leftButton.wasPressedThisFrame) return;
             if (onHandle) _panel.SetOpen(!_panel.IsOpen);
-            else if (onInvestigator) _screen.WriteName(_ledger.Investigator, _detail.rectTransform);
+            else if (_hoveredName.Length > 0) _screen.WriteName(NameOfLink(_hoveredName), _detail.rectTransform);
             else if (_hovered != NONE && _hovered != _selected)
             {
                 _selected = _hovered;
@@ -245,7 +250,7 @@ namespace EyeMaze
         private void MarkDirty() => _dirty = true;
 
         /// <summary>
-        /// 손잡이, 제목, 맞힌 수, 목록, 고른 눈의 칸을 지금 기억과 언어로 쓰고 줄 바탕을 놓는다.
+        /// 손잡이, 제목, 맞힌 수, 목록, 고른 눈의 칸을 지금 기억과 언어로 쓰고 줄 바탕을 놓는다. 목록과 전체 수에는 판독기에 들어온 적 있는 눈과 전임 수사관이 끝낸 사건만 넣는다.
         /// 기록부와 그 기억, _hovered, _selected, 반짝임을 사용하며, 창의 글과 줄 바탕, _dirty, _writtenVersion을 바꾼다.
         /// </summary>
         private void Write()
@@ -256,14 +261,20 @@ namespace EyeMaze
             _handleText.text = Strings.Scene(_handleLabel);
             _title.text = Strings.Scene(_titleLabel);
             int approved = 0;
+            int listed = 0;
             foreach (EyeLedger.Entry entry in entries)
+            {
+                if (!IsListed(entry)) continue;
+                listed++;
                 if (IsApproved(entry)) approved++;
-            _count.text = Strings.Scene(_countLabel).Replace("{count}", approved.ToString()).Replace("{total}", entries.Length.ToString());
+            }
+            _count.text = Strings.Scene(_countLabel).Replace("{count}", approved.ToString()).Replace("{total}", listed.ToString());
 
             _builder.Clear();
             for (int i = 0; i < entries.Length; i++)
             {
-                if (i > 0) _builder.Append('\n');
+                if (!IsListed(entries[i])) continue;
+                if (_builder.Length > 0) _builder.Append('\n');
                 Color ink = i == _selected ? _invertedInk : InkOf(entries[i]);
                 _builder.Append("<link=").Append(i).Append("><color=#").Append(ColorUtility.ToHtmlStringRGBA(ink)).Append('>')
                     .Append(Number(i)).Append("  ").Append(IsApproved(entries[i]) ? Strings.Name(entries[i].Owner) : Strings.Scene(_unknownText))
@@ -288,7 +299,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 눈의 칸을 쓴다. 번호와 상태(전임 수사관이 끝낸 사건은 그 표시, 주인을 맞힌 눈은 쓰지 않음), 이름과 기본 정보, 발견 장소, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
+        /// 고른 눈의 칸을 쓴다. 번호와 상태(전임 수사관이 끝낸 사건은 그 표시, 주인을 맞힌 눈은 쓰지 않음), 이름과 기본 정보, 발견 장소, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓴다. 알아낸 것은 주인을 맞힌 뒤에는 정리한 글을, 그 전이나 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
         /// index(눈 번호)와 기록부, 실종자 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
         /// </summary>
         private string DetailOf(int index)
@@ -300,7 +311,7 @@ namespace EyeMaze
             if (entry.Closed) _builder.Append("  ").Append(Hint(Strings.Scene(_closedText)));
             else if (!approved) _builder.Append("  ").Append(Hint(Strings.Scene(IsReading(entry) ? _readingText : _waitingText)));
             _builder.Append("\n\n");
-            AppendRow(Strings.Scene(_nameLabel), approved ? Strings.Name(entry.Owner) : Strings.Scene(_unknownText));
+            AppendRow(Strings.Scene(_nameLabel), approved ? NameLink(OWNER_LINK, entry.Owner) : Strings.Scene(_unknownText));
             PassengerManifest.Passenger passenger = _ledger.PassengerOf(entry);
             for (int f = 0; f <= (int)EyeLedger.Field.Reporter; f++)
             {
@@ -310,13 +321,14 @@ namespace EyeMaze
                 AppendRow(LabelOf(field), value);
             }
             if (approved && !string.IsNullOrEmpty(entry.Place)) AppendRow(Strings.Scene(_placeLabel), Strings.Scene(entry.Place));
-            if (entry.Closed && !string.IsNullOrEmpty(_ledger.Investigator)) AppendRow(Strings.Scene(_investigatorLabel), InvestigatorLink());
+            if (entry.Closed && !string.IsNullOrEmpty(_ledger.Investigator)) AppendRow(Strings.Scene(_investigatorLabel), NameLink(INVESTIGATOR_LINK, _ledger.Investigator));
 
             IReadOnlyList<string> found = string.IsNullOrEmpty(entry.Id) ? System.Array.Empty<string>() : EyeLedgerProgress.FragmentsOf(entry.Id);
             if (found.Count > 0)
             {
                 _builder.Append('\n').Append(Hint(Strings.Scene(_foundLabel))).Append('\n');
-                if (!string.IsNullOrEmpty(entry.Findings)) _builder.Append(Strings.Scene(entry.Findings)).Append('\n');
+                // 정리 글에는 이름을 맞힌 순간에 본 죽기 전 기억이 들어 있어, 맞히기 전에는 얻은 조각의 이름만 쓴다.
+                if (approved && !string.IsNullOrEmpty(entry.Findings)) _builder.Append(Strings.Scene(entry.Findings)).Append('\n');
                 else foreach (string fragment in found) _builder.Append("· ").Append(Flags.TitleOf(fragment) ?? fragment).Append('\n');
             }
             if (approved && !string.IsNullOrEmpty(entry.Story)) _builder.Append('\n').Append(Strings.Scene(entry.Story));
@@ -324,15 +336,21 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 담당 수사관 이름을 누를 수 있게 링크로 묶는다. 밑줄을 긋고, 가리키면 반짝임 색으로 쓴다.
-        /// 기록부의 담당 수사관 이름, _investigatorHovered, _freshInk를 사용하며, 꾸민 이름을 반환한다.
+        /// 칸의 이름을 누를 수 있게 링크로 묶는다. 밑줄을 긋고, 가리키면 반짝임 색으로 쓴다.
+        /// id(링크 ID), owner(이름), _hoveredName, _freshInk를 사용하며, 꾸민 이름을 반환한다.
         /// </summary>
-        private string InvestigatorLink()
+        private string NameLink(string id, string owner)
         {
-            string name = $"<u>{Strings.Name(_ledger.Investigator)}</u>";
-            if (_investigatorHovered) name = $"<color=#{ColorUtility.ToHtmlStringRGBA(_freshInk)}>{name}</color>";
-            return $"<link=\"investigator\">{name}</link>";
+            string name = $"<u>{Strings.Name(owner)}</u>";
+            if (_hoveredName == id) name = $"<color=#{ColorUtility.ToHtmlStringRGBA(_freshInk)}>{name}</color>";
+            return $"<link=\"{id}\">{name}</link>";
         }
+
+        /// <summary>
+        /// 칸의 이름 링크가 가리키는 이름을 구한다.
+        /// id(링크 ID), 고른 눈의 주인, 기록부의 담당 수사관 이름을 사용하며, 이름을 반환한다.
+        /// </summary>
+        private string NameOfLink(string id) => id == INVESTIGATOR_LINK ? _ledger.Investigator : _ledger.Entries[_selected].Owner;
 
         /// <summary>
         /// 칸에 항목 한 줄을 덧붙인다.
@@ -432,6 +450,22 @@ namespace EyeMaze
         private static bool IsReading(EyeLedger.Entry entry) => !string.IsNullOrEmpty(entry.Id) && EyeLedgerProgress.IsReading(entry.Id);
 
         /// <summary>
+        /// 그 눈을 목록에 보일지 본다. 전임 수사관이 끝낸 사건과, 판독기에 들어온 적 있거나 주인을 맞힌 눈만 보인다. 아직 받지 않은 눈은 숨긴다.
+        /// entry와 그 기억을 사용하며, 보이면 true를 반환한다.
+        /// </summary>
+        private static bool IsListed(EyeLedger.Entry entry) => entry.Closed || IsReading(entry) || IsApproved(entry);
+
+        /// <summary>
+        /// 목록 글의 링크 순서를 눈 번호로 바꾼다. 숨긴 눈이 있으면 링크 순서와 눈 번호가 다르다.
+        /// link(링크 순서, 없으면 -1)와 목록 글의 링크 ID를 사용하며, 눈 번호(없으면 -1)를 반환한다.
+        /// </summary>
+        private int EntryOfLink(int link)
+        {
+            if (link == NONE || link >= _list.textInfo.linkCount) return NONE;
+            return int.TryParse(_list.textInfo.linkInfo[link].GetLinkID(), out int entry) ? entry : NONE;
+        }
+
+        /// <summary>
         /// 기록부 ID로 눈 번호를 찾는다.
         /// id와 기록부를 사용하며, 눈 번호(없으면 -1)를 반환한다.
         /// </summary>
@@ -459,8 +493,12 @@ namespace EyeMaze
             if (line == NONE) return;
             _list.ForceMeshUpdate();
             TMP_TextInfo info = _list.textInfo;
-            if (line >= info.linkCount) return;
-            Extents extents = info.lineInfo[info.characterInfo[info.linkInfo[line].linkTextfirstCharacterIndex].lineNumber].lineExtents;
+            int link = NONE;
+            for (int i = 0; i < info.linkCount; i++)
+                if (EntryOfLink(i) == line) link = i;
+            mark.enabled = link != NONE;
+            if (link == NONE) return;
+            Extents extents = info.lineInfo[info.characterInfo[info.linkInfo[link].linkTextfirstCharacterIndex].lineNumber].lineExtents;
             RectTransform rect = mark.rectTransform;
             Vector2 min = rect.parent.InverseTransformPoint(_list.transform.TransformPoint(extents.min));
             Vector2 max = rect.parent.InverseTransformPoint(_list.transform.TransformPoint(extents.max));
