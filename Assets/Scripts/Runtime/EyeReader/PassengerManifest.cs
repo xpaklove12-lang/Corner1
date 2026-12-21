@@ -13,8 +13,7 @@ namespace EyeMaze
         private const int NONE = -1;
 
         /// <summary>명단을 검색하는 카테고리. 명단의 카테고리 칸도 이 순서다</summary>
-        public enum CategoryKind { Job, Nation, Hand, Body, Reporter }
-        public enum NationKind { Harben, Osvan, Silone, Libesa }
+        public enum CategoryKind { Job, Hand, Body, Reporter }
         public enum HandKind { Left, Right }
         public enum BodyKind { Scar, MissingFinger, ProstheticLeg, HearingLoss, None }
         public enum ReporterKind { Parent, Spouse, Child, Sibling }
@@ -54,8 +53,6 @@ namespace EyeMaze
             [SerializeField, Min(0)] private int _age;
             [Tooltip("직업")]
             [SerializeField, SceneText] private string _job;
-            [Tooltip("국적")]
-            [SerializeField] private NationKind _nation;
             [Tooltip("주 사용 손")]
             [SerializeField] private HandKind _hand;
             [Tooltip("신체 특징. None은 신고서에 적히지 않은 사람이고, 고를 수 있는 값에는 없다")]
@@ -68,7 +65,6 @@ namespace EyeMaze
             public string Name => _name;
             public int Age => _age;
             public string Job => _job;
-            public NationKind Nation => _nation;
             public HandKind Hand => _hand;
             public BodyKind Body => _body;
             public ReporterKind Reporter => _reporter;
@@ -76,7 +72,7 @@ namespace EyeMaze
         }
 
         [Header("검색 카테고리")]
-        [Tooltip("직업, 국적, 주 사용 손, 신체 특징, 신고인 순서로 둔다")]
+        [Tooltip("직업, 주 사용 손, 신체 특징, 신고인 순서로 둔다")]
         [SerializeField] private Category[] _categories = new Category[0];
 
         [Header("실종자")]
@@ -118,7 +114,6 @@ namespace EyeMaze
             switch (category)
             {
                 case CategoryKind.Job: return Array.IndexOf(options, passenger.Job);
-                case CategoryKind.Nation: return (int)passenger.Nation;
                 case CategoryKind.Hand: return (int)passenger.Hand;
                 case CategoryKind.Body: return (int)passenger.Body;
                 default: return (int)passenger.Reporter;

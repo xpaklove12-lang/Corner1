@@ -337,7 +337,6 @@ namespace EyeMaze
             {
                 case EyeLedger.Field.Age: return passenger.Age.ToString();
                 case EyeLedger.Field.Job: return Strings.Scene(passenger.Job);
-                case EyeLedger.Field.Nation: return Option(field, (int)passenger.Nation);
                 case EyeLedger.Field.Body: return passenger.Body == PassengerManifest.BodyKind.None ? Strings.Scene(_blankText) : Option(field, (int)passenger.Body);
                 default: return Option(field, (int)passenger.Reporter);
             }
@@ -370,7 +369,6 @@ namespace EyeMaze
             switch (field)
             {
                 case EyeLedger.Field.Job: return PassengerManifest.CategoryKind.Job;
-                case EyeLedger.Field.Nation: return PassengerManifest.CategoryKind.Nation;
                 case EyeLedger.Field.Body: return PassengerManifest.CategoryKind.Body;
                 default: return PassengerManifest.CategoryKind.Reporter;
             }

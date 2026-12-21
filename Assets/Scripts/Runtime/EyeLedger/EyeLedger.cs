@@ -12,7 +12,7 @@ namespace EyeMaze
     public class EyeLedger : ScriptableObject
     {
         /// <summary>기록 칸에 적는 주인의 기본 정보 항목. 기록 칸에도 이 순서로 보인다</summary>
-        public enum Field { Age, Job, Nation, Body, Reporter }
+        public enum Field { Age, Job, Body, Reporter }
 
         /// <summary>조각 하나가 드러내는 기본 정보 항목</summary>
         [Serializable]
