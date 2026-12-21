@@ -45,6 +45,9 @@ namespace EyeMaze
         [SerializeField] private SpriteRenderer _body;
         [SerializeField] private SpriteRenderer _head;
         [SerializeField] private Pose[] _poses;
+        [Header("공허한 표정")]
+        [Tooltip("정면 원화에서 힘이 빠진 눈꺼풀이 내려오는 비율. 평소 깜빡임은 이 위치에서 이어진다.")]
+        [SerializeField, Range(0f, 0.6f)] private float _hollowLid = 0.39f;
 
         private MaterialPropertyBlock _ink;
         private string _lastLine;
@@ -52,22 +55,33 @@ namespace EyeMaze
         void Awake()
         {
             _ink = new MaterialPropertyBlock();
+            if (SceneTransition.ReturningToDesk) ShowPose("Hollow");
         }
 
         void LateUpdate()
         {
-            string line = _director.Messages.Text;
+            string line = string.IsNullOrEmpty(_director.DeskFieldLine) ? _director.Messages.Text : _director.DeskFieldLine;
             if (line == _lastLine) return;
             _lastLine = line;
             string key = _director.Client.Script?.PoseFor(line);
+            ShowPose(key);
+        }
+
+        /// <summary>대사나 상담실 복귀로 받은 key에 맞춰 달튼의 원화와 양쪽 눈꺼풀 정보를 함께 바꾼다.</summary>
+        private void ShowPose(string key)
+        {
             if (string.IsNullOrEmpty(key)) return;
+            bool hollow = key == "Hollow";
+            if (hollow) key = "Default";
             foreach (Pose pose in _poses)
             {
                 if (pose.Key != key) continue;
                 _body.sprite = pose.Sprite;
                 _head.GetPropertyBlock(_ink);
                 _ink.SetVector(EYES, pose.Eyes);
-                _ink.SetVector(RADIUS, pose.Radius);
+                Vector4 radius = pose.Radius;
+                if (hollow) radius.w = _hollowLid;
+                _ink.SetVector(RADIUS, radius);
                 _ink.SetVector(LEFT_LID, pose.LeftLid);
                 _ink.SetVector(RIGHT_LID, pose.RightLid);
                 _ink.SetVector(LID_ARCS, pose.LidArcs);

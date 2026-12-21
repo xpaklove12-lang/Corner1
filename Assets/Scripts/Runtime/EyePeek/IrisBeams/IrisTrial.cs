@@ -15,6 +15,7 @@ namespace EyeMaze
         [Header("첫 상담에서 이어질 때")]
         [SerializeField] private GameObject _previewGuest;
         [SerializeField] private GameObject _dalton;
+        [SerializeField] private IrisConsultation _consultation;
 
         [Header("메카닉 검증")]
         [Tooltip("재생을 시작할 때 나디아와 미로 눈을 뜬 채로 유지한다. 끄고 다시 재생하면 원래대로 깜박인다.")]
@@ -23,7 +24,9 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.IsPlaying(gameObject)) return;
-            if (SceneTransition.ConsumeArrival(out bool enterMaze) && enterMaze && _dalton != null)
+            // PeekSceneFlow가 Awake에서 읽어 둔 진입 경로를 사용한다.
+            bool fromDesk = SceneTransition.ArrivedIntoMaze && _dalton != null;
+            if (fromDesk)
             {
                 if (_previewGuest != null) _previewGuest.SetActive(false);
                 _dalton.SetActive(true);
@@ -32,7 +35,7 @@ namespace EyeMaze
             player.PresentationOnly = true;
             player.KeepEyesOpen = _keepEyesOpen;
             _view.Bind(_maze, player.Seal);
-            _beams.Prepare(player);
+            _beams.Prepare(player, fromDesk ? _consultation : null);
         }
 
 #if UNITY_EDITOR

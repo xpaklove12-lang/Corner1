@@ -119,6 +119,7 @@ namespace EyeMaze
         // 대화 화면에 만남 상태를 넘기는 클래스. 에디트 모드 미리보기에서도 쓰므로 처음 쓸 때 만든다.
         private EncounterDialogueHost _dialogueHost;
         private EncounterDialogueHost DialogueHost => _dialogueHost ??= new EncounterDialogueHost(this);
+        internal string DeskFieldLine => DialogueHost.FieldLine;
 
         // 일을 나눠 맡은 클래스
         /// <summary>상황 판단(움직여도 되는지, 단서 칸을 열어도 되는지 등)</summary>

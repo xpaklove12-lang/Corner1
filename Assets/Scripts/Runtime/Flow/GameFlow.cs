@@ -122,6 +122,7 @@ namespace EyeMaze
         // 시작 독백이 끝난 뒤 들어올 사람을 기다린 시간과 들어왔는지 표시 추가
         [NonSerialized] private float _arriveTimer;
         [NonSerialized] private bool _arrived;
+        [NonSerialized] private bool _resumeDeskTalk;
         // 문 열리는 소리를 냈는지 표시 추가
         [NonSerialized] private bool _doorSounded;
         // 들어오기 전 문 애니메이션이 재생 중인지
@@ -196,6 +197,7 @@ namespace EyeMaze
             if (_director != null) _director.UseDeskView(_deskView != null);
             if (_state == State.Field) FlowCam.Place(FieldCamTarget, _fieldCamSize);
             // 앞 씬에서 눈으로 파고들어 넘어왔으면 어두운 화면에서 첫 프레임을 기다렸다가 미로로 들어간다.
+            bool resumeDesk = SceneTransition.ReturningToDesk;
             bool arrived = SceneTransition.ConsumeArrival(out bool handoff);
             // 앞 씬에서 밀려나듯 넘어왔으면 어둠 없이 첫 화면이 반동하며 시작한다.
             if (SceneTransition.ArrivedKnockedBack) _arrivalKnockback.Begin();
@@ -210,6 +212,15 @@ namespace EyeMaze
             {
                 _fade = 1f;
                 _arrivalFading = true;
+            }
+            if (resumeDesk && _arrivesAfterMonologue != null)
+            {
+                _arrived = true;
+                _resumeDeskTalk = true;
+                _arrivesAfterMonologue.Present = true;
+                _arrivesAfterMonologue.Met = true;
+                _arrivesAfterMonologue.Resolved = true;
+                return;
             }
             // 시험용으로 지정한 사람이 있으면 필드 없이 그 사람의 만남 화면에서 시작한다.
             if (_startEncounterNpc != null)
@@ -305,7 +316,12 @@ namespace EyeMaze
             {
                 case State.Field:
                     if (_director != null && _director.AcceptInput) _director.SetInputEnabled(false);
-                    if (_conversation.Showing)
+                    if (_resumeDeskTalk)
+                    {
+                        Nearest = null;
+                        if (_fade <= 0f) ResumeDeskTalk();
+                    }
+                    else if (_conversation.Showing)
                     {
                         Nearest = null;
                         if (interact)
@@ -407,6 +423,19 @@ namespace EyeMaze
             }
 
             if (_state == State.Field) _fade = Mathf.MoveTowards(_fade, _fadeTarget, FadeSpeed() * dt);
+        }
+
+        /// <summary>상담실이 밝아지면 돌아온 손님의 대본에서 후속 장면을 찾아 화자별 대화를 한 번 연다.</summary>
+        private void ResumeDeskTalk()
+        {
+            _resumeDeskTalk = false;
+            DialogueScript script = FindCase(_arrivesAfterMonologue)?.Script;
+            DialogueScript.Node scene = script?.FindTrigger("iris:desk");
+            if (scene == null) return;
+
+            List<string> speakers = scene.SituationLines.ConvertAll(line =>
+                script.IsThought(line) ? DialogueScript.PlayerSpeaker : scene.Speaker);
+            _conversation.ShowLines(speakers, null, scene.SituationLines, null);
         }
 
         /// <summary>

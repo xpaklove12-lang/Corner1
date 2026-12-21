@@ -93,13 +93,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 대화 칸에 한 줄을 보이고 넘기기를 기다린다. 큰따옴표로 시작하는 줄은 대화 화면이 speaker의 말로 보인다. 넘겨도 대화 칸은 내리지 않고 IsOpen만 끄므로, 다음 줄을 이어 쓰거나 Close로 내린다.
-        /// speaker(말하는 사람의 이름), text를 사용하며, IsOpen, 보일 글, 말하는 사람, 선택지, 대화 기록을 바꾼다.
+        /// speaker, text와 주인공의 발화 여부 player로 대화창과 대화 기록을 바꾼다.
         /// </summary>
-        public void Say(string speaker, string text)
+        public void Say(string speaker, string text, bool player = false)
         {
             Begin(speaker, false, true, true);
             _pages.Add(text ?? "");
-            WritePage(0);
+            WritePage(0, player);
         }
 
         /// <summary>
@@ -223,15 +223,16 @@ namespace EyeMaze
 
         /// <summary>
         /// 보일 글의 한 장을 고르고 대화 기록에 남긴다. 파편 조사 글이 아니고 큰따옴표로 시작하면 말하는 사람의 말로 남긴다.
-        /// page, _pages, _speaker를 사용하며, _page, _writtenFrame, 대화 기록을 바꾼다.
+        /// page, player와 현재 말하는 사람을 사용해 현재 장과 작성 프레임, 대화 기록을 바꾼다.
         /// </summary>
-        private void WritePage(int page)
+        private void WritePage(int page, bool player = false)
         {
             _page = page;
             _writtenFrame = Time.frameCount;
             string text = _pages[page];
             if (text.Trim().Length == 0) return;
-            if (!_investigation && ClientSession.IsSpokenLine(text)) DialogueLog.Add(_speaker, text, false, Client.PortraitOf(_speaker));
+            if (player) DialogueLog.Add("", text, true);
+            else if (!_investigation && ClientSession.IsSpokenLine(text)) DialogueLog.Add(_speaker, text, false, Client.PortraitOf(_speaker));
             else DialogueLog.Add("", text);
         }
 

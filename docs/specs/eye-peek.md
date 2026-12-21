@@ -1,15 +1,21 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-48`
+접두어 `PEEK` · 다음 번호 `PEEK-50`
 
-`EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
+달튼의 눈에서는 `IrisBeams`의 빛 퍼즐과 속마음 대화를 진행한다. `EyeMazeTest`에서는 나디아의 기억을 추론하는 별도 실험을 진행한다.
 
 ## 흐름
 
 ```mermaid
 flowchart TD
-    A[FacilityCall 첫 대화] --> B[EyeMazeTest 진입]
-    B --> C[1판 유리 너머의 나와 2판 그을음 또는 통화]
+    A[FacilityCall 달튼과 첫 대화] --> P[빛 연결 PEEK-45]
+    P --> M[기억 조각과 생각 세 줄 PEEK-47]
+    M -->|첫 두 판| Q[달튼에게 질문 PEEK-48]
+    M -->|세 번째 판| S[달튼의 상황 정리 PEEK-49]
+    S --> Q
+    Q -->|첫 두 판| P
+    Q -->|세 번째 판| R[상담실 복귀와 코나 이야기 OPEN-16]
+    B[EyeMazeTest 진입] --> C[1판 유리 너머의 나와 2판 그을음 또는 통화]
     C --> J[기억 추론과 첫 질문]
     J -->|질문에 따라 3판 변경| D[3~4판 조합과 대화]
     D -->|실패 선택지| F[FacilityFail]
@@ -206,21 +212,37 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 `FacilityCall`에서 달튼의 눈으로 들어오면 왼쪽의 달튼은 검은 눈을 깜빡이며 [첫 상담](opening.md)과 같은 박자로 숨을 쉰다. 달튼은 퍼즐 눈의 깜빡임 설정과 독립적으로 움직인다. `IrisBeams`만 열어 재생하면 기존 나디아 구도를 유지한다.
 
-네 판의 고리를 돌려 모든 표적을 동시에 켠다. 처음 두 판은 두 고리, 뒤 두 판은 세 고리다. W/S 또는 위아래 키로 고리를 고르고 A/D 또는 좌우 키로 돌린다. 누르고 있으면 연속으로 돌아가며 마우스로 고리를 끌어도 된다.
+세 판의 고리를 돌려 모든 표적을 동시에 켠다. 첫 판은 두 고리의 가림막을 피한다. 두 번째부터는 세 고리를 맞춘다. W/S 또는 위아래 키로 고리를 고르고 A/D 또는 좌우 키로 돌린다. 누르고 있으면 연속으로 돌아가며 마우스로 고리를 끌어도 된다.
 
 - 발사점과 흰 가림막은 소속 고리와 함께 돈다. 빛은 동공을 통과해 맞은편으로 나아간다. 도중에 만난 가림막이나 다른 발사점에 멈추고, 빛끼리는 서로 통과한다.
-- 네 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
+- 세 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
 - 막히거나 빗나간 빛은 붉고, 표적에 닿은 빛과 해당 표적은 청록색이다. 광선 주변은 옅게 번지며 회전 중에도 광선은 표적 원에서 끝난다.
 - 회전과 드래그가 끝난 뒤 모든 표적이 동시에 켜지면 고리와 노드, 가림막, 광선과 안내가 사라진다. 켜진 표적의 원호는 차례로 가는 곡선이 되어 동공까지 그어지고 꼬리가 뒤따라 들어간다.
 - 선이 빨려 들어가는 동안 흰자와 홍채 고리만 안쪽으로 휘며 짧은 잔상이 남는다. 배경, 나디아, 표적의 선과 글자에는 변형이 없다. 조각이 나타날 때 눈은 원래 모습으로 돌아온다.
-- 기억의 조각이 맺힌 뒤 동공이 홍채 크기까지 열리면서 안쪽 고리부터 다음 판이 나타난다. 전환 중에는 조작을 받지 않는다. R은 현재 문제를 다시 시작하고 마지막 판의 결과 화면에서는 처음으로 돌아간다.
+- 기억의 조각과 대화를 마치면 동공이 홍채 크기까지 열리면서 안쪽 고리부터 다음 판이 나타난다. 전환과 대화 중에는 고리 조작을 받지 않는다. R은 현재 문제를 다시 시작하고 단독 실행의 결과 화면에서는 처음으로 돌아간다.
 
 ### 빛 연결 실험의 기억 조각 (PEEK-47)
 
-한 판을 풀면 동공 경계가 흐려지고 빛이 겹쳐 기억 조각 하나가 맺힌다. 가장자리는 주변으로 번지고 빛의 결이 천천히 흐른다. 첫 판부터 차례로 붉은 마름모의 루비, 세로로 긴 녹색 에메랄드, 푸른 타원의 사파이어, 물방울 형태의 금빛 토파즈를 얻는다. 조각에는 이야기나 대사를 붙이지 않는다.
+한 판을 풀면 동공 경계가 흐려지고 빛이 겹쳐 기억 조각 하나가 맺힌다. 가장자리는 주변으로 번지고 빛의 결이 천천히 흐른다. 첫 판부터 차례로 붉은 마름모의 루비, 세로로 긴 녹색 에메랄드, 푸른 타원의 사파이어를 얻는다. 달튼의 속마음과 질문을 읽는 동안 조각은 선택지 위에 떠 있다.
 
-- 푼 판의 조각은 이번 플레이 동안 보관한다. 진행 중인 판을 다시 시작해도 앞에서 얻은 조각은 유지된다.
-- 마지막 판을 마치면 기억 구슬 주위에 이번에 얻은 조각들이 남는다. 여기서 R로 첫 판으로 돌아가면 수집 목록이 비워진다.
+- 달튼의 눈에서 조각을 얻으면 그 안에 담긴 생각 세 줄을 홍채 위에 표시한다. 대화창과 대화 기록에는 생각을 넣지 않는다. 진행 중인 판을 다시 시작해도 앞에서 얻은 조각은 유지된다. 열람 중 A/D 또는 휠로 보유 조각을 바꾼다. Space 또는 클릭으로 표시를 마치고, 다 읽은 뒤 한 번 더 누르면 다음으로 넘어간다.
+- 마지막 판을 마치면 기억 구슬 주위에 이번에 얻은 조각들이 같은 간격으로 펼쳐진다. 단독 실행에서 R로 첫 판으로 돌아가면 수집 목록이 비워진다.
+
+### 달튼의 세 감정과 질문 (PEEK-48)
+
+`FacilityCall`에서 들어오면 각 판의 조각을 읽은 뒤 두 질문 중 하나를 고른다. 달튼의 말, 상담사의 발화, 이름표 없는 독백을 구분한다.
+
+- 첫 판에서 달튼의 분노를 읽는다. 패고 싶은 거냐고 묻는 경우와 사과하는 경우 달튼이 다르게 답한다.
+- 두 번째 판에서 코나를 향한 죄책감을 읽는다. 어느 질문이든 코나와 아이 이야기로 이어진다. 달튼이 흥분하고 세 번째 판에 굴절 벽이 보이면 상담사가 빛이 꺾이는 것을 알아차린다.
+- 세 번째 판에서 달튼의 무력함과 불안을 읽는다. 공감하거나 로인 거리를 직접 묻는다. 각기 다른 답 뒤 달튼이 혼자 있기 무섭다고 털어놓는다. 대화를 마치면 [상담실로 복귀한다](opening.md).
+
+### 달튼의 상황 정리 (PEEK-49)
+
+세 번째 조각을 받은 뒤 “달튼의 진심은 무엇일까?”에 대해 세 가지 해석 중 하나를 고른다. W/S와 Space, 숫자 1~3 또는 클릭으로 고른다. A/D 또는 휠로 이미 얻은 세 조각을 다시 읽을 수 있다. Space 또는 클릭으로 해석 화면에 돌아온다.
+
+- 모든 책임을 휴머노이드에게 돌린다고 해석하면 코나에게 사과하는 두 번째 조각을 다시 본다.
+- 조카를 위해 혼자 버틸 수 있다고 해석하면 게이트가 열리는 시각까지 떠올리는 세 번째 조각을 다시 본다.
+- 모순되는 해석은 빛 퍼즐을 유지한 채 다시 고른다. 살고 싶지만 혼자 버티기 두렵다는 해석을 찾으면 실제로 달튼에게 건넬 말 두 개가 나온다.
 
 ## 자세히
 
@@ -233,7 +255,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 - Stages에서 고리는 바깥부터 센다. 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 두고, Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. 한 바퀴는 12칸이다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
 - 같은 오브젝트의 Iris Beams에서 Finish Delay는 해결부터 흡수까지, Gem Seconds는 보석을 보여 주는 시간, Open Seconds는 동공이 열리는 시간이다. Iris View의 Curl과 Thread Width는 곡선의 휘어짐과 두께다. 확대는 판의 그림 묶음에만 적용한다.
 - Iris View의 Eye Pull에서 Warp와 Motion Blur를 조절한다. 흰자와 홍채는 각각 가운데 피벗인 원화 전체를 쓴다. 전환이 끝나거나 비활성화되면 두 그림의 원래 재질을 복원한다.
-- `PEEK-47`은 Iris View의 Gem Radius로 크기를, Collection Radius로 마지막 배치 반경을 조절한다. IrisMemoryLight 재질의 Glow는 번짐의 세기, Flow는 빛의 흐름 속도다. First Stage를 바꾸면 건너뛴 판의 조각은 비어 있다.
+- `PEEK-47`은 Iris View의 Gem Radius로 크기를, Talk Gem Lift로 대화 중 높이를, Collection Radius로 마지막 배치 반경을 조절한다. IrisMemoryLight 재질의 Glow는 번짐의 세기, Flow는 빛의 흐름 속도다. First Stage는 단독 실행에만 적용한다.
 
 - `PEEK-40` 세 번째와 다섯 번째 판의 원본 에셋에서 조건과 대체 판을 정한다. 대체 판은 배치만 제공한다. 대화가 끝나고 등장 대기 중일 때 한 번 더 판을 결정한다. 재시도에 쓰는 조합 결과는 입구마다 달라야 한다.
 
@@ -291,7 +313,9 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 | PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit`, `RingMazeHint.ReadInput`, `RingMazeHint.Paint`, `Assets/Prefabs/EyePeek/RingMaze.prefab` |
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
-| PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
+| PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisMemoryReader.Collect`, `IrisView.ShowCollected`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
+| PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.PassStage`, `PeekSceneFlow.Finish` |
+| PEEK-49 | `IrisMemoryReader.Collect`, `IrisMemoryReader.SortEvidence`, `IrisMemoryReader.Review`, `IrisDeduction.Fits`, `IrisView.ShowCollected` |
 | PEEK-45 | `IrisTrial.Start`, `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `IrisBeams.PassStage`, `IrisTargetStroke.Draw`, `IrisPassage.Pull`, `IrisPassage.Expand`, `IrisEyePull.Draw`, `IrisEyePull.shader`, `IrisLabels.SetVisibility`, `PupilSeal.WorldRadius`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |
 | PEEK-42 | `MemoryComparison.ShowView`, `ShowMatched`, `ShowJudgment`, `Read`, `FragmentFusion.Advance`, `EyeMazeTest`의 기억 대조와 판단 보기, `Flags.md`, `Facility_Maze.md`, `UI.md`의 `compare.*` |
 | PEEK-41 | `ClientTalk.Enter`, `RingMazeStage.ResolveLayout`, `Facility_Maze.md`의 `gate2_count`, `Nadia06Rescue` |

@@ -8,7 +8,7 @@ Shader "EmotionTree/Dalton Ink"
         _Color("Tint", Color) = (1,1,1,1)
         _Cutoff("Vertical Cutoff", Range(0,1)) = 0
         _Eyes("Eye centers (pixels from top left)", Vector) = (477,215,561.5,215)
-        _Radius("Iris radius (pixels), use closed art", Vector) = (11.4,10,1,0)
+        _Radius("Iris radius (pixels), use closed art, lid rest", Vector) = (11.4,10,1,0)
         _LeftLid("Left eye corners", Vector) = (447,212,499,221)
         _RightLid("Right eye corners", Vector) = (545,221,592,212)
         _LidArcs("Upper and lower lid heights", Vector) = (9.5,11.5,9.5,11.5)
@@ -105,6 +105,17 @@ Shader "EmotionTree/Dalton Ink"
                 float chord = lerp(ends.y, ends.w, u);
                 float upper = chord - heights.x * arch;
                 float lower = chord + heights.y * arch;
+                // 공허한 표정에서만 흰자 안의 동공을 살짝 아래로 내려 시선을 비킨다.
+                if (_Radius.w > 0.0)
+                {
+                    float2 center = left ? _Eyes.xy : _Eyes.zw;
+                    float2 gaze = center + float2(-9.0, 12.0) * _Radius.w;
+                    float2 iris = (pixel - gaze) / _Radius.xy;
+                    float interior = smoothstep(0.5, 2.0, min(pixel.y - upper, lower - pixel.y));
+                    interior *= smoothstep(0.0, 3.0, min(pixel.x - ends.x, ends.z - pixel.x));
+                    ink = lerp(ink, smoothstep(0.68, 1.05, dot(iris, iris)).xxx, interior);
+                }
+                float blink = lerp(_Radius.w, 1.0, _Idle.x);
                 float shut = smoothstep(0.74, 1.0, _Idle.x);
                 float target = lower - 0.6;
                 if (_Radius.z > 0.5)
@@ -113,7 +124,7 @@ Shader "EmotionTree/Dalton Ink"
                     float outer = left ? 1.0 - u : u;
                     target = chord + lerp(3.0, 8.0, outer) + 6.5 * arch;
                 }
-                float lash = lerp(upper, target, _Idle.x);
+                float lash = lerp(upper, target, blink);
                 float inset = min(pixel.x - ends.x, ends.z - pixel.x);
                 float span = smoothstep(-2.0 - aa, aa, inset);
                 float cover = smoothstep(upper - 7.0, upper - 3.0, pixel.y);
@@ -130,7 +141,7 @@ Shader "EmotionTree/Dalton Ink"
                     span = lerp(span, smoothstep(-3.8, -1.5, inset), shut);
                     lid = lerp(lid, closed, shut * patch);
                 }
-                return lerp(ink, lid, span * smoothstep(0.0, 0.14, _Idle.x));
+                return lerp(ink, lid, span * smoothstep(0.0, 0.14, blink));
             }
 
             half4 Frag(Varyings input) : SV_Target
@@ -146,7 +157,7 @@ Shader "EmotionTree/Dalton Ink"
                     float2 right = (pixel - _Eyes.zw) / _Radius.xy;
                     float distanceSq = min(dot(left, left), dot(right, right));
                     color.rgb *= smoothstep(0.78, 1.04, distanceSq);
-                    if (_Idle.x > 0.0)
+                    if (_Idle.x > 0.0 || _Radius.w > 0.0)
                         color.rgb = Blink(color.rgb, pixel, uv, clamp(fwidth(pixel.y) * 0.6, 0.6, 1.8));
                 }
                 return color * input.color;

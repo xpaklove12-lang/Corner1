@@ -9,6 +9,7 @@ namespace EyeMaze
     public class EncounterDialogueHost
     {
         private readonly EyeMazeDirector _director;
+        internal string FieldLine => _fieldLine;
         // 책상 화면의 필드 글 상자에서 넘어온 지금 줄과 말하는 사람. 줄이 비어 있으면 만남 내용을 보인다.
         private string _fieldLine = "";
         private string _fieldSpeaker = "";

@@ -37,6 +37,8 @@ namespace EyeMaze
         [SerializeField] private IrisEyePull _eyePull = new IrisEyePull();
         [SerializeField] private Material _memoryLight;
         [SerializeField, Min(0.05f)] private float _gemRadius = 0.65f;
+        [Tooltip("대화 중 선택지 위로 띄울 조각 높이. 홍채 반경의 비율이다.")]
+        [SerializeField, Range(0f, 0.6f)] private float _talkGemLift = 0.32f;
         [Tooltip("마지막에 조각을 배치할 반경을 홍채 반경의 비율로 정한다.")]
         [SerializeField, Range(0.35f, 0.8f)] private float _collectionRadius = 0.56f;
 
@@ -233,13 +235,22 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>획득 진행률 t로 중앙 결정의 크기와 회전, 주위를 감싸는 빛을 갱신한다.</summary>
-        internal void ShowGem(float t)
+        /// <summary>진행률 t에 맞춰 결정이 맺혔다 사라지며, talking이면 선택지 위로 서서히 띄운다.</summary>
+        internal void ShowGem(float t, bool talking)
         {
             _passage.Charge(t);
             float rise = Mathf.SmoothStep(0f, 1f, t / 0.32f);
             float sink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.74f, 1f, t));
-            _reward.Place(Vector3.zero, _gemRadius * rise * (1f - sink), t);
+            float lift = talking ? Mathf.SmoothStep(0f, _talkGemLift, 1f - Mathf.Abs(t * 2f - 1f)) : 0f;
+            _reward.Place(Vector3.up * (lift * Maze.MazeOuterRadius), _gemRadius * rise * (1f - sink), t);
+        }
+
+        /// <summary>모아 둔 보석 중 index에 해당하는 한 개만 조각을 읽는 위치에 표시한다.</summary>
+        internal void ShowCollected(int index)
+        {
+            Vector3 point = Vector3.up * (_talkGemLift * Maze.MazeOuterRadius);
+            foreach (var pair in _gems)
+                pair.Value.Place(point, pair.Key == index ? _gemRadius : 0f, 0.5f);
         }
 
         /// <summary>마지막 판 final이면 기억 구슬을 열고, 나머지는 새 판의 그림을 작게 감춰 동공에서 출발하게 한다.</summary>
@@ -262,7 +273,7 @@ namespace EyeMaze
                 float spread = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.08f, 0.94f, t));
                 foreach (var pair in _gems)
                 {
-                    float angle = 90f - pair.Key * 90f - 28f * (1f - spread);
+                    float angle = 90f - pair.Key * (360f / _gems.Count) - 28f * (1f - spread);
                     Vector3 point = Shapes.Polar(Maze.MazeOuterRadius * _collectionRadius * spread, angle);
                     pair.Value.Place(point, _gemRadius * 0.79f * spread, spread * 0.5f);
                 }

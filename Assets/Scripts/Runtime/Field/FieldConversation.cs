@@ -109,12 +109,14 @@ namespace EyeMaze
             int i = Mathf.Clamp(_index, 0, _lines.Count - 1);
             string line = _lines[i];
             if (_speakers != null && i < _speakers.Count) _speaker = _speakers[i];
+            bool player = _speaker == DialogueScript.PlayerSpeaker;
+            if (player) _speaker = "상담사";
             if (_portraits != null && i < _portraits.Count) Portrait = _portraits[i];
             Line = line;
             // 말하는 사람이 없는 주인공 줄에만 줄 앞 표시를 붙임
             // 말하는 사람이 있는 줄은 대화 칸과 같게 큰따옴표 없이 보인다.
             Text = string.IsNullOrEmpty(_speaker) ? NARRATION_PREFIX + line : $"{Strings.Name(_speaker)}\n{DialogueUI.Unquote(line)}";
-            DialogueLog.Add(_speaker, line, false, string.IsNullOrEmpty(_speaker) ? null : Portrait);
+            DialogueLog.Add(_speaker, line, player, string.IsNullOrEmpty(_speaker) ? null : Portrait);
         }
     }
 }

@@ -66,6 +66,7 @@ namespace EyeMaze
         [SerializeField] private Vector2 _markOffset = new Vector2(45f, -20f);
 
         [NonSerialized] private bool _playing;
+        [NonSerialized] private bool _resumeDesk;
         [NonSerialized] private bool _finishing;
         [NonSerialized] private bool _waitingForSound;
         [NonSerialized] private int _index;
@@ -134,6 +135,12 @@ namespace EyeMaze
 
         void OnValidate() => EyeHooks.Repaint();
 
+        void Awake()
+        {
+            // GameFlow가 Start에서 전환 정보를 소비하기 전에 복귀 여부를 읽는다.
+            _resumeDesk = Application.isPlaying && SceneTransition.ReturningToDesk;
+        }
+
         void Start()
         {
             if (!Application.isPlaying) return;
@@ -142,7 +149,7 @@ namespace EyeMaze
             _current = this;
             SyncLines();
             UseDialogueLines();
-            if (_playOnStart && _lines != null && _lines.Count > 0) Begin();
+            if (!_resumeDesk && _playOnStart && _lines != null && _lines.Count > 0) Begin();
             else Hide();
         }
 

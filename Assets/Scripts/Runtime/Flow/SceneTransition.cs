@@ -23,6 +23,8 @@ namespace EyeMaze
         [Header("다음 씬")]
         [Tooltip("대화에서 goto가 @next인 선택지의 반응을 다 넘기면 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _nextScene;
+        [Tooltip("눈 상담을 마친 뒤 손님이 앉은 책상으로 복귀한다. 첫 만남과 시작 독백은 건너뛴다.")]
+        [SerializeField] private bool _returnToDesk;
         [Tooltip("다음 씬으로 넘어가기 전에 화면이 완전히 어두워지는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.05f)] private float _fadeSeconds = 1.5f;
 
@@ -37,6 +39,8 @@ namespace EyeMaze
 
         /// <summary>지금 씬이 앞 씬에서 눈으로 파고들며 넘어왔는지</summary>
         public static bool ArrivedIntoMaze => _arrivedIntoMaze;
+        /// <summary>로드된 씬이 진입 정보를 읽기 전까지 이번 전환이 상담실 복귀인지 알려 준다.</summary>
+        public static bool ReturningToDesk { get; private set; }
         /// <summary>지금 씬이 앞 씬에서 어두운 화면 없이 밀려나듯 넘어왔는지</summary>
         public static bool ArrivedKnockedBack => _arrivedKnockedBack;
 
@@ -60,6 +64,7 @@ namespace EyeMaze
             enterMaze = _enterMazeOnLoad;
             _arrivedIntoMaze = enterMaze;
             _enterMazeOnLoad = false;
+            ReturningToDesk = false;
             _arrivedKnockedBack = _knockbackOnLoad;
             _knockbackOnLoad = false;
             bool arrived = _fadeInOnLoad;
@@ -126,6 +131,7 @@ namespace EyeMaze
             // 씬이 실제로 바뀔 때까지 전환 중 상태를 유지해 마지막 프레임의 어둠을 지키고, 로드는 한 번만 요청한다.
             _loadRequested = true;
             _enterMazeOnLoad = _enterMaze;
+            ReturningToDesk = _returnToDesk && !_enterMaze && _sceneToLoad == _nextScene;
             _fadeInOnLoad = true;
             SceneManager.LoadScene(_sceneToLoad);
         }

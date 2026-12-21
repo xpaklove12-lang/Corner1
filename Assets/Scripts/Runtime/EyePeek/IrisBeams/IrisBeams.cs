@@ -25,6 +25,7 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _openSeconds = 0.85f;
 
         private RingMazePlayer _player;
+        private IrisConsultation _consultation;
         private int _stage;
         private bool _solved;
         private bool _inPassage;
@@ -44,11 +45,12 @@ namespace EyeMaze
         private bool Last => _stage + 1 == _stages.Length;
         private int First => Mathf.Clamp(_firstStage - 1, 0, _stages.Length - 1);
 
-        /// <summary>원래 진입 연출을 맡는 player를 저장하고 지정된 첫 문제를 준비해 조작을 활성화한다.</summary>
-        internal void Prepare(RingMazePlayer player)
+        /// <summary>player와 선택적인 consultation을 연결하고 상담은 첫 판부터, 단독 실행은 지정한 판부터 조작을 시작한다.</summary>
+        internal void Prepare(RingMazePlayer player, IrisConsultation consultation)
         {
             _player = player;
-            Begin(First);
+            _consultation = consultation;
+            Begin(_consultation != null ? 0 : First);
             enabled = true;
         }
 
@@ -203,7 +205,7 @@ namespace EyeMaze
             StartCoroutine(PassStage());
         }
 
-        /// <summary>푼 판의 표적을 흡수하고 해당 기억 조각을 보여 준다. 동공이 다 열린 뒤 다음 판이나 최종 결과에서 입력을 다시 받는다.</summary>
+        /// <summary>현재 판의 기억 조각이 맺히면 연결된 상담을 마친 뒤 다음 판을 열거나 상담실로 돌아간다.</summary>
         private IEnumerator PassStage()
         {
             _inPassage = true;
@@ -219,29 +221,49 @@ namespace EyeMaze
             _labels.SetVisibility(0f);
             _view.Pull(1f);
             _view.Collect(_stage, final);
-            for (float elapsed = 0f; elapsed < _gemSeconds; elapsed += Time.deltaTime)
+            yield return AnimateGem(0f, 0.5f);
+            if (_consultation != null)
             {
-                _view.ShowGem(elapsed / _gemSeconds);
-                yield return null;
+                yield return _consultation.Read(_stage, _stages.Length, _view);
             }
-            _view.ShowGem(1f);
+            yield return AnimateGem(0.5f, 1f);
             if (!final)
             {
                 Begin(_stage + 1);
                 DrawPaths();
             }
             _view.StartOpening(final);
-            _labels.Show(_stage, _stages.Length, final, Current.HasDeflector);
+            bool returning = final && _consultation != null;
+            bool noticeBend = !final && _consultation != null && Current.HasDeflector;
+            if (!returning) _labels.Show(_stage, _stages.Length, final, Current.HasDeflector);
             for (float elapsed = 0f; elapsed < _openSeconds; elapsed += Time.deltaTime)
             {
                 float t = elapsed / _openSeconds;
                 _view.Expand(t, final);
-                _labels.SetVisibility(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 0.96f, t)));
+                if (!returning && !noticeBend)
+                    _labels.SetVisibility(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 0.96f, t)));
                 yield return null;
             }
             _view.Expand(1f, final);
+            if (returning)
+            {
+                _consultation.Finish();
+                yield break;
+            }
+            if (noticeBend) yield return _consultation.NoticeBend();
             _labels.SetVisibility(1f);
             _inPassage = false;
+        }
+
+        /// <summary>기억 조각의 진행률을 from에서 to까지 지정된 연출 속도로 바꾸고 마지막 모습으로 유지한다.</summary>
+        private IEnumerator AnimateGem(float from, float to)
+        {
+            for (float t = from; t < to; t += Time.deltaTime / _gemSeconds)
+            {
+                _view.ShowGem(t, _consultation != null);
+                yield return null;
+            }
+            _view.ShowGem(to, _consultation != null);
         }
 
         /// <summary>현재 배치의 고리마다 빛을 추적해 선과 연결된 표적 목록을 갱신한다.</summary>

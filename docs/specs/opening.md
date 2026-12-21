@@ -16,6 +16,7 @@ flowchart TD
     O -->|닫기| T
     A[두 번 부르는 소리와 독백 OPEN-01] -->|키로 넘김 OPEN-08| B[달튼과 첫 상담 OPEN-16]
     B -->|눈에 보이는 어긋남| P[빛 연결 PEEK-45]
+    P -->|세 감정과 질문 PEEK-48| Q[상담실에서 코나 이야기와 주사 부탁 OPEN-16]
 ```
 
 ## 기능
@@ -67,6 +68,8 @@ flowchart TD
 - 달튼은 마지막 상담사를 깨운 이유와 칩 업데이트 뒤의 집단 성교를 거침없는 반말로 털어놓는다. 근래 태어난 아이 수와 어제 뛰어내린 사람 수를 ‘그리고’로 이어 말한다. 신인류 개발은 전해 들은 추측으로 말한다. 플레이어가 직무와 능력을 물으면 달튼이 자신부터 진단해 보라고 한다.
 - 인물은 허리까지 보인다. 평소에는 눈동자가 검다. 주인공이 능력을 쓰는 법을 되묻자 달튼이 버럭하며 두 눈이 하얗게 변한다. 눈 속의 어긋남을 발견하는 서술과 마지막 속말까지 이 분노 표정을 유지한다.
 - 마지막 속말을 넘기면 달튼의 눈으로 들어가 [빛 연결](eye-peek.md) 첫 판이 열린다.
+- 세 번째 기억의 대화가 끝나면 달튼이 자리에 있는 상담실로 돌아온다. 꿈과 첫 만남은 다시 재생하지 않는다. 화면이 밝아지면 달튼이 코나와 이민선에 타게 된 이유와 후회를 털어놓고 주사를 부탁한다. 상담사가 어떻게 하는지 묻고 달튼이 “자, 여기 봐봐.”라고 답하면 대화가 끝난다.
+- 복귀 첫 화면과 이민선에 탄 것을 후회하는 대사에서는 정면 원화의 입을 다문 채 눈꺼풀과 시선을 낮춘다. 깜빡인 뒤에도 이 표정을 유지한다. Dalton Portrait의 Hollow Lid로 내려온 정도를 조절한다.
 
 ### 달튼의 깜빡임과 호흡 (OPEN-17)
 
@@ -173,7 +176,7 @@ flowchart TD
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
-| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start` |
+| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start`, `SceneTransition.ReturningToDesk`, `OpeningMonologue.Awake`, `GameFlow.ResumeDeskTalk`, `FieldConversation.ShowLine` |
 | OPEN-17 | `DaltonIdle.AdvanceBlink`, `DaltonIdle.Breath`, `DaltonPortrait`, [눈꺼풀과 상체 움직임](../../Assets/Arts/Shaders/DaltonInk.shader) |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 
