@@ -5,13 +5,13 @@ using UnityEngine;
 
 namespace EyeMaze
 {
-    /// <summary>눈물의 실제 위치를 따라 월드 카메라만 당겼다가 독백 직전의 구도로 복귀한다.</summary>
+    /// <summary>눈물이나 굴절 노드의 실제 위치를 따라 월드 카메라만 당겼다가 독백 직전의 구도로 복귀한다.</summary>
     [Serializable]
     internal sealed class IrisPrismFocus
     {
-        [Header("눈물 확대")]
+        [Header("노드 관찰")]
         [SerializeField, Min(1f)] private float _zoom = 4.2f;
-        [Tooltip("화면 아래에서 위로 잰 구슬의 높이. 0.5면 정중앙이다.")]
+        [Tooltip("화면 아래에서 위로 잰 노드의 높이. 0.5면 정중앙이다.")]
         [SerializeField, Range(0f, 1f)] private float _height = 0.61f;
         [SerializeField, Min(0.05f)] private float _inSeconds = 0.7f;
         [SerializeField, Min(0.05f)] private float _outSeconds = 0.55f;
@@ -21,7 +21,7 @@ namespace EyeMaze
         private Vector3 _offset;
         private float _size;
 
-        /// <summary>camera의 구도를 저장하고 월드 좌표 point의 눈물까지 다가가서 확대 상태를 유지한다.</summary>
+        /// <summary>camera의 구도를 저장하고 월드 좌표 point의 노드까지 다가가서 확대 상태를 유지한다.</summary>
         internal IEnumerator Approach(Camera camera, Vector3 point)
         {
             if (camera == null) yield break;
@@ -40,7 +40,7 @@ namespace EyeMaze
             Restore();
         }
 
-        /// <summary>seconds 동안 from에서 to까지 배율과 화면 속 구슬의 위치를 함께 보간해 월드 카메라에 반영한다.</summary>
+        /// <summary>seconds 동안 from에서 to까지 배율과 화면 속 노드의 위치를 함께 보간해 월드 카메라에 반영한다.</summary>
         private IEnumerator Move(float from, float to, float seconds)
         {
             for (float elapsed = 0f; _camera != null; elapsed += Time.deltaTime)

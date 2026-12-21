@@ -8604,6 +8604,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97881263c19e36148ad4453d86ea34c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IrisConsultation
+  _portrait:
+    _body: {fileID: 2105014611}
+    _expressions: {fileID: 2105014613}
+    _eye: {fileID: 1265701163}
+    _position: {x: 100, y: -0.25, z: 0}
+    _scale: 0.57
+    _color: {r: 0.8, g: 0.8, b: 0.8, a: 1}
+    _choiceBrightness: 0.62
   _dialogueCsv: {fileID: 4900000, guid: fbbc168ec5818ce4892f53f80d070a13, type: 3}
   _dialogue: {fileID: 1568472102}
   _sceneFlow: {fileID: 1568472104}
@@ -10414,6 +10422,7 @@ GameObject:
   - component: {fileID: 2105014610}
   - component: {fileID: 2105014611}
   - component: {fileID: 2105014612}
+  - component: {fileID: 2105014613}
   m_Layer: 0
   m_Name: "\uB2EC\uD2BC \xB7 \uCCAB \uC9C4\uB2E8"
   m_TagString: Untagged
@@ -10516,6 +10525,71 @@ MonoBehaviour:
   _breathSeconds: 4.4
   _breathStrength: 1
   _inhaleRatio: 0.42
+--- !u!114 &2105014613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105014609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da2ddff00500a0498bc2f691babea20, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DaltonPortrait
+  _director: {fileID: 0}
+  _body: {fileID: 2105014611}
+  _head: {fileID: 2105014611}
+  _poses:
+  - _key: Default
+    _sprite: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
+    _eyes: {x: 477, y: 215, z: 561.5, w: 215}
+    _radius: {x: 11.4, y: 10}
+    _leftLid: {x: 447, y: 212, z: 499, w: 221}
+    _rightLid: {x: 545, y: 221, z: 592, w: 212}
+    _lidArcs: {x: 9.5, y: 11.5, z: 9.5, w: 11.5}
+    _useClosedEyes: 1
+  - _key: Shock
+    _sprite: {fileID: 21300000, guid: 832ed1e69f8875f47a05f8de924eeca0, type: 3}
+    _eyes: {x: 478, y: 217, z: 563, w: 218}
+    _radius: {x: 8.9, y: 8.6}
+    _leftLid: {x: 448, y: 214, z: 498, w: 221}
+    _rightLid: {x: 545, y: 222, z: 591, w: 213}
+    _lidArcs: {x: 17, y: 14, z: 16, w: 14}
+    _useClosedEyes: 0
+  - _key: Tired
+    _sprite: {fileID: 21300000, guid: cf7b7f42c2d033c4e814eb52e4d0a7f5, type: 3}
+    _eyes: {x: 477, y: 222, z: 562, w: 222}
+    _radius: {x: 9.5, y: 4.5}
+    _leftLid: {x: 447, y: 219, z: 499, w: 218}
+    _rightLid: {x: 545, y: 218, z: 593, w: 219}
+    _lidArcs: {x: 1.6, y: 9, z: 1.6, w: 9}
+    _useClosedEyes: 0
+  - _key: Scowl
+    _sprite: {fileID: 21300000, guid: d3fbc2073bb4dbd41a71d82c5ca9bec3, type: 3}
+    _eyes: {x: 540, y: 177, z: 604, w: 201}
+    _radius: {x: 10, y: 8.4}
+    _leftLid: {x: 519, y: 162, z: 567, w: 181}
+    _rightLid: {x: 591, y: 195, z: 625, w: 204}
+    _lidArcs: {x: 4, y: 9, z: 6, w: 9}
+    _useClosedEyes: 0
+  - _key: Hesitant
+    _sprite: {fileID: 21300000, guid: 9b1e79be2436964458768a4c725202e4, type: 3}
+    _eyes: {x: 548, y: 179, z: 612, w: 199}
+    _radius: {x: 8, y: 7}
+    _leftLid: {x: 527, y: 166, z: 569, w: 178}
+    _rightLid: {x: 600, y: 191, z: 624, w: 201}
+    _lidArcs: {x: 1, y: 12.5, z: 3, w: 10}
+    _useClosedEyes: 0
+  - _key: Rage
+    _sprite: {fileID: 21300000, guid: e4c60a73fadfb1742b92923a68801317, type: 3}
+    _eyes: {x: 0, y: 0, z: 0, w: 0}
+    _radius: {x: 0, y: 0}
+    _leftLid: {x: 0, y: 0, z: 0, w: 0}
+    _rightLid: {x: 0, y: 0, z: 0, w: 0}
+    _lidArcs: {x: 0, y: 0, z: 0, w: 0}
+    _useClosedEyes: 0
+  _hollowLid: 0.39
 --- !u!114 &1565811201915807057 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1565811201086442702, guid: fac88250840727e48b8f405a68cea8a6, type: 3}

@@ -290,12 +290,18 @@ namespace EyeMaze
         /// <summary>현재 눈물을 첫 독백과 함께 확대한다. 마지막 문장을 넘기고 구도가 돌아와야 조작과 안내를 되살린다.</summary>
         private IEnumerator NoticePrism()
         {
-            Coroutine approach = StartCoroutine(_view.FocusPrism(Current.PrismPoint(Maze)));
-            yield return _consultation.NoticePrism();
-            yield return approach;
-            yield return _view.LeavePrism();
+            yield return InspectNode(Current.PrismPoint(Maze), _consultation.NoticePrism());
             _noticingPrism = false;
             _labels.SetVisibility(1f);
+        }
+
+        /// <summary>노드의 실제 위치 point를 확대하며 독백 notice를 시작한다. 두 동작이 끝나면 원래 구도로 되돌린다.</summary>
+        private IEnumerator InspectNode(Vector2 point, IEnumerator notice)
+        {
+            Coroutine approach = StartCoroutine(_view.FocusNode(point));
+            yield return notice;
+            yield return approach;
+            yield return _view.LeaveNode();
         }
 
         /// <summary>기본 배치가 드러난 뒤 파동이 모인 곳에 굴절 벽을 만들고 빛을 다시 그린다. 독백이 끝나야 조작을 허용한다.</summary>
@@ -308,7 +314,11 @@ namespace EyeMaze
             DrawPaths();
             GameSound.Play(SoundCue.SoulWarp, 0.45f);
             yield return _view.Dissipate();
-            if (_consultation != null) yield return _consultation.NoticeBend();
+            if (_consultation != null)
+            {
+                var (wall, _) = Current.Deflector(Maze, Maze.ShownTurn(Current.DeflectorRing), _view.GoalRadius);
+                yield return InspectNode(wall, _consultation.NoticeBend());
+            }
             _labels.Show(_stage, _stages.Length, false, Prompt);
             _labels.SetVisibility(1f);
             _inPassage = false;

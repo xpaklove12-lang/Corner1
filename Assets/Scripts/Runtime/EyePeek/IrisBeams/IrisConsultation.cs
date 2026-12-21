@@ -15,6 +15,9 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _playerName = "상담사";
         [SerializeField, SceneText] private string _question = "달튼에게 뭐라고 할까?";
         [SerializeField] private IrisMemoryReader _reader = new IrisMemoryReader();
+        [SerializeField] private IrisTalkPortrait _portrait = new IrisTalkPortrait();
+
+        void OnDisable() => _portrait.Restore();
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>바로 가기로 건너뛴 count개 기억을 대본과 view에서 읽어 실제 상담의 조각으로 복원한다.</summary>
@@ -30,10 +33,12 @@ namespace EyeMaze
             if (stage == 0) ConsultationMemories.Clear();
             yield return _reader.Collect(memory.SituationLines, total, view);
 
+            _portrait.Show(view.Maze, script, memory.SituationLines[0]);
             DialogueScript.Choice answer = null;
             _dialogue.Ask("", Strings.Scene(_question), memory.Choices.ConvertAll(c => c.Text),
                 index => answer = memory.Choices[index]);
             while (answer == null) yield return null;
+            _portrait.EndChoice();
 
             if (!string.IsNullOrEmpty(answer.Response))
             {
@@ -46,6 +51,7 @@ namespace EyeMaze
 
             DialogueScript.Node followUp = script.Find(answer.Goto);
             yield return ReadLines(followUp, view);
+            _portrait.Restore();
         }
 
         /// <summary>눈물이 맺힐 때 달튼의 대본에서 구슬을 발견하는 장면을 찾아 상담사가 두 줄을 읽는 동안 기다린다.</summary>
@@ -62,6 +68,7 @@ namespace EyeMaze
                 for (int i = 0; i < node.SituationLines.Count; i++)
                 {
                     bool surge = node.Trigger == "iris:confession" && i == node.SituationLines.Count - 1;
+                    if (surge) _portrait.Restore();
                     yield return Say(node.Speaker, node.SituationLines[i], surge: surge ? view : null);
                 }
             }
@@ -71,6 +78,7 @@ namespace EyeMaze
         /// <summary>화자와 글을 대화창에 넘긴다. 지정한 눈의 파동과 해당 줄의 읽기가 모두 끝날 때까지 기다린다.</summary>
         private IEnumerator Say(string speaker, string text, bool player = false, IrisView surge = null)
         {
+            _portrait.FollowLine(text);
             _dialogue.Say(speaker, text, player);
             if (surge != null) yield return surge.Pulse();
             while (_dialogue.IsOpen) yield return null;

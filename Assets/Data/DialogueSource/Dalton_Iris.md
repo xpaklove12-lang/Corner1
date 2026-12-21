@@ -6,12 +6,14 @@ columns:
   - trigger
   - speaker
   - goto
+  - pose
 ---
 
 ## scene anger
 
 ```dialogue
 trigger: iris:1
+pose: Rage
 ```
 
 이 바보 새끼...
@@ -74,6 +76,7 @@ trigger: iris:prism
 
 ```dialogue
 trigger: iris:2
+pose: Hesitant
 ```
 
 코나... 오빠가 미안해.\n네가 뛰어내리는 걸 막지 못했어.
@@ -103,9 +106,16 @@ goto: confession
 ```dialogue
 trigger: iris:confession
 speaker: 달튼
+pose: Shock
 ```
 
 "뭐...? 네가 어떻게 그걸..."
+
+## scene confession
+
+```dialogue
+pose: Tired
+```
 
 "...아, 내 동생은 얼마 전에 우주선에서 투신했어."
 
@@ -118,6 +128,12 @@ speaker: 달튼
 "내가 좀만 더 버텨 보랬어. 네가 마지막 상담사니까."
 
 "진작에 널 깨웠으면 살았을지도 몰라. 다 나 때문이야..."
+
+## scene confession
+
+```dialogue
+pose: Scowl
+```
 
 "아니! 그 휴머노이드 녀석들이 우리 칩을 업데이트만 안 했어도! 젠장!"
 
@@ -143,6 +159,7 @@ trigger: iris:bend
 
 ```dialogue
 trigger: iris:3
+pose: Tired
 ```
 
 저항하고 싶어도... 저항할 힘도 없어.\n매일같이 일만 하다 보니 나도 지칠 대로 지쳤다고...
@@ -196,6 +213,7 @@ goto: stay
 ```dialogue
 trigger: iris:stay
 speaker: 달튼
+pose: Hollow
 ```
 
 "...있잖아. 어제 그 애가 내 새끼손가락을 꽉 잡더라."

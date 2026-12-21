@@ -60,6 +60,8 @@ namespace EyeMaze
 
         void LateUpdate()
         {
+            // 눈 속 문답은 상담실 디렉터 없이 대본에서 직접 표정을 받는다.
+            if (_director == null) return;
             string line = string.IsNullOrEmpty(_director.DeskFieldLine) ? _director.Messages.Text : _director.DeskFieldLine;
             if (line == _lastLine) return;
             _lastLine = line;
@@ -68,7 +70,7 @@ namespace EyeMaze
         }
 
         /// <summary>대사나 상담실 복귀로 받은 key에 맞춰 달튼의 원화와 양쪽 눈꺼풀 정보를 함께 바꾼다.</summary>
-        private void ShowPose(string key)
+        internal void ShowPose(string key)
         {
             if (string.IsNullOrEmpty(key)) return;
             bool hollow = key == "Hollow";

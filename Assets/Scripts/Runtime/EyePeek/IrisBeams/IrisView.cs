@@ -8,6 +8,8 @@ namespace EyeMaze
     /// <summary>원래 미로의 회전선과 노드에 광선, 고정 표적, 고리별 가림막을 배치한다.</summary>
     public sealed class IrisView : MonoBehaviour
     {
+        private const int DEFLECTOR_CAP_VERTICES = 32;
+
         [Header("미로 반지름에 대한 비율")]
         [SerializeField, Range(0.25f, 0.65f)] private float _inner = 0.43f;
         [SerializeField, Range(0.55f, 0.8f)] private float _outer = 0.68f;
@@ -37,7 +39,7 @@ namespace EyeMaze
         [SerializeField, Range(0f, 0.28f)] private float _waveHeight = 0.16f;
         [SerializeField] private Color _water = new Color(0.32f, 0.72f, 1f, 1f);
         [SerializeField] private Color _violet = new Color(0.75f, 0.57f, 1f, 1f);
-        [SerializeField] private IrisPrismFocus _prismFocus = new IrisPrismFocus();
+        [SerializeField, InspectorName("눈물과 굴절 노드 확대")] private IrisPrismFocus _prismFocus = new IrisPrismFocus();
 
         [Header("기억 조각과 동공 전환")]
         [Tooltip("표적 끝에서 동공으로 감겨 들어가는 정도")]
@@ -156,12 +158,14 @@ namespace EyeMaze
             Vector2 forward = (exit - wall).normalized * _deflectorRadius;
             Vector2 side = Vector2.Perpendicular(forward);
             LineRenderer rim = CreateLine("굴절 벽 테두리", _deflectorRadius * 2f, _order + 2);
+            rim.numCapVertices = DEFLECTOR_CAP_VERTICES;
             Shapes.SetBlob(rim, rim.widthMultiplier);
             rim.transform.localPosition = wall;
             Shapes.SetColor(rim, _idle);
             AttachBlock(rim, stage.DeflectorRing);
 
             LineRenderer face = CreateLine("굴절 벽 바탕", _deflectorRadius * 1.78f, _order + 3);
+            face.numCapVertices = DEFLECTOR_CAP_VERTICES;
             Shapes.SetBlob(face, face.widthMultiplier);
             face.transform.localPosition = wall;
             Shapes.SetColor(face, Color.black);
@@ -186,11 +190,11 @@ namespace EyeMaze
             AttachBlock(head, stage.DeflectorRing);
         }
 
-        /// <summary>현재 판의 눈물 위치 point를 월드 좌표로 옮겨 대화창 위에 확대해 보여 준다.</summary>
-        internal IEnumerator FocusPrism(Vector2 point) => _prismFocus.Approach(_camera, _drawing.TransformPoint(point));
+        /// <summary>현재 판의 노드 위치 point를 월드 좌표로 옮겨 대화창 위에 확대해 보여 준다.</summary>
+        internal IEnumerator FocusNode(Vector2 point) => _prismFocus.Approach(_camera, _drawing.TransformPoint(point));
 
         /// <summary>마지막 독백을 넘긴 뒤 확대 전의 카메라 위치와 크기로 돌아간다.</summary>
-        internal IEnumerator LeavePrism() => _prismFocus.Return();
+        internal IEnumerator LeaveNode() => _prismFocus.Return();
 
         /// <summary>현재 판의 선과 번짐 재질, 색을 사용해 홍채 안에서만 움직이는 파동을 만든다.</summary>
         private IrisSurge CreateSurge()

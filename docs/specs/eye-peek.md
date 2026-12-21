@@ -234,11 +234,11 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 달튼의 세 감정과 질문 (PEEK-48)
 
-`FacilityCall`에서 들어오면 각 판의 진심을 각인한 뒤 두 질문 중 하나를 고른다. 달튼의 말, 상담사의 발화, 이름표 없는 독백을 구분한다.
+`FacilityCall`에서 들어오면 각 판의 진심을 각인한 뒤 두 질문 중 하나를 고른다. 선택지가 뜨면 눈과 빛 퍼즐을 감추고 화면 가운데에 달튼을 보여 준다. 질문을 고르면 달튼이 밝아지고, 답변에 맞춰 표정이 바뀐다. 달튼의 말, 상담사의 발화, 이름표 없는 독백을 구분한다.
 
 - 첫 판에서 달튼의 분노를 읽는다. 패고 싶은 거냐고 묻는 경우와 사과하는 경우 달튼이 다르게 답한다.
-- 두 번째 판에서 코나를 향한 죄책감을 읽는다. 어느 질문이든 코나와 아이 이야기로 이어진다. 달튼이 흥분한다는 독백과 함께 눈 안에서 파동이 두 번 번진다.
-- 세 번째 판의 고리들이 다 펼쳐지면 빛이 잠시 곧게 나간다. 파동이 한 점에 모이면 화살표가 생기고 동공이 잠시 떨리며 그 순간부터 빛이 꺾인다. 상담사가 이를 알아차리는 독백을 넘겨야 고리를 움직일 수 있다. R로 재시작할 때는 등장 연출을 반복하지 않는다.
+- 두 번째 판에서 코나를 향한 죄책감을 읽는다. 어느 질문이든 코나와 아이 이야기로 이어진다. 달튼이 흥분한다는 독백에서 다시 눈으로 돌아가 파동이 두 번 번진다.
+- 세 번째 판의 고리들이 다 펼쳐지면 빛이 잠시 곧게 나간다. 파동이 모이면 화살표가 생기고 동공이 잠시 떨리며 빛이 꺾인다. 둘째 판의 눈물처럼 굴절 노드를 확대해 보여 준다. 독백을 넘기고 원래 구도로 돌아오면 고리를 돌릴 수 있다. R로 재시작할 때는 등장 연출을 반복하지 않는다.
 - 세 번째 판에서 달튼의 무력함과 불안을 읽는다. 공감하거나 로인 거리를 직접 묻는다. 각기 다른 답 뒤 달튼이 혼자 있기 무섭다고 털어놓는다. 대화를 마치면 [상담실로 복귀한다](opening.md).
 
 ### 달튼의 상황 정리 (PEEK-49)
@@ -273,7 +273,8 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 - `PEEK-45`는 `Assets/Scenes/Experiments/IrisBeams.unity` 안의 카메라, 눈, 나디아와 고리로 독립 실행한다. 링 미로의 Edit Preview를 켜 두면 편집 중에도 Scene과 Game 뷰에 시작 판이 보인다. `월드 > 빛 연결`에서 First Stage로 시작 판을 고른다. Keep Eyes Open을 켜면 호흡과 머리카락은 움직이고 나디아와 미로의 깜박임은 멈춘다.
 - Stages에서 고리는 바깥부터 센다. 첫째와 셋째 판은 한 바퀴가 12칸이고 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 둔다. Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
 - 둘째 판은 24칸이며 바깥 고리에만 발사점을 둔다. Prism Sector는 가장 안쪽 눈물의 칸, Prism Spread는 맞은편에서 양쪽으로 벌어지는 칸 수다. Goals를 반시계 방향, 직진, 시계 방향 순서로 세 개 둔다. Iris Beams의 Prism Reveal Seconds로 등장 시간을, Iris View의 Prism Radius, Wave Period, Wave Height로 크기와 물결을 조절한다.
-- Iris View의 Prism Focus에서 Zoom과 Height로 독백 중 확대 배율과 구슬 높이를 정한다. In Seconds와 Out Seconds는 다가가고 돌아오는 시간이다. 두 번째 문장을 읽는 동안에는 시간 제한이 없다.
+- Iris View의 눈물과 굴절 노드 확대에서 Zoom과 Height로 독백 중 확대 배율과 노드 높이를 정한다. In Seconds와 Out Seconds는 다가가고 돌아오는 시간이다. 독백을 읽는 동안에는 시간 제한이 없다.
+- Iris Consultation의 Portrait에서 달튼의 위치, 배율, 밝기와 선택지 아래 밝기를 조절한다. 달튼 눈 대본의 각 판 첫 기억에 지정한 pose는 질문할 때 쓰며, 이후 대사에 지정한 pose는 그 줄부터 적용한다.
 - Iris View에서 감정 파동과 굴절 벽의 등장 시간을 정한다.
 - 같은 오브젝트의 Iris Beams에서 Finish Delay는 해결부터 흡수까지, Gem Seconds는 보석을 보여 주는 시간, Open Seconds는 동공이 열리는 시간이다. Iris View의 Curl과 Thread Width는 곡선의 휘어짐과 두께다. 확대는 판의 그림 묶음에만 적용한다.
 - Iris View의 Eye Pull에서 Warp와 Motion Blur를 조절한다. 흰자와 홍채는 각각 가운데 피벗인 원화 전체를 쓴다. 전환이 끝나거나 비활성화되면 두 그림의 원래 재질을 복원한다.
@@ -336,7 +337,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit`, `RingMazeHint.ReadInput`, `RingMazeHint.Paint`, `Assets/Prefabs/EyePeek/RingMaze.prefab` |
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
 | PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisMemoryReader.Collect`, `IrisView.ShowCollected`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
-| PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisConsultation.NoticePrism`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.RevealBend`, `IrisSurge.Focus`, `PeekSceneFlow.Finish` |
+| PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisTalkPortrait.Show`, `IrisTalkPortrait.Restore`, `DaltonPortrait.ShowPose`, `IrisConsultation.NoticePrism`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.InspectNode`, `IrisBeams.RevealBend`, `IrisSurge.Focus`, `PeekSceneFlow.Finish` |
 | PEEK-51 | [두 번째 판의 배치](../../Assets/Scenes/Experiments/IrisBeams.unity), `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `IrisBeams.NoticePrism`, `IrisPrismFocus.Approach`, `IrisPrismFocus.Return`, `IrisBeams.DrawPrism`, `IrisView.DrawBranch`, `IrisPrism.Draw`, `RingMaze.RingRoot`, `IrisLabels.Show` |
 | PEEK-49 | `IrisMemoryReader.Collect`, `IrisMemoryReader.SortEvidence`, `IrisMemoryReader.Review`, `IrisDeduction.Fits`, `IrisView.ShowCollected` |
 | PEEK-50 | `IrisMemoryShelf.Inscribe`, `IrisMemoryShelf.MoveGem`, `IrisView.TransferGem`, `ConsultationMemories.Store` |
