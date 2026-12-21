@@ -274,34 +274,7 @@ MonoBehaviour:
   _timeline: {fileID: 78194004}
   _plate: {fileID: 1181751563}
   _label: {fileID: 1513720432}
-  _lines:
-  - Key: intro.speech.1
-    Start: 3.4
-    End: 6.2
-  - Key: intro.speech.2
-    Start: 6.6
-    End: 9.8
-  - Key: intro.speech.3
-    Start: 10.2
-    End: 13.4
-  - Key: intro.speech.4
-    Start: 14.3
-    End: 17.7
-  - Key: intro.speech.5
-    Start: 18.4
-    End: 22.7
-  - Key: intro.speech.6
-    Start: 23.4
-    End: 26.8
-  - Key: intro.speech.7
-    Start: 27.4
-    End: 31.6
-  - Key: intro.speech.8
-    Start: 32.5
-    End: 37.6
-  - Key: intro.speech.9
-    Start: 39.5
-    End: 43
+  _lines: []
 --- !u!1001 &109444756
 PrefabInstance:
   m_ObjectHideFlags: 0
