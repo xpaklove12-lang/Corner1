@@ -127,6 +127,7 @@ namespace EyeMaze
             EyeReaderProgress.ResetForNewGame();
             VoiceRecordProgress.ResetForNewGame();
             EyeLedgerProgress.ResetForNewGame();
+            CrowCaseProgress.ResetForNewGame();
         }
     }
 }

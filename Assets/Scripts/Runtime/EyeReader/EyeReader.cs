@@ -141,6 +141,7 @@ namespace EyeMaze
         private bool _interviewView;
         private bool _ledgerView;
         private bool _archiveView;
+        private bool _mapView;
         private float _enter;
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
@@ -510,6 +511,12 @@ namespace EyeMaze
         /// on을 사용하며, _archiveView를 바꾼다.
         /// </summary>
         public void SetArchiveView(bool on) => _archiveView = on;
+
+        /// <summary>
+        /// 지도 창이 나와 있는지 알린다. 나와 있으면 시선이 왼쪽으로 옮겨 간다.
+        /// on을 사용하며, _mapView를 바꾼다.
+        /// </summary>
+        public void SetMapView(bool on) => _mapView = on;
 
         /// <summary>
         /// 그 눈 자리의 기계눈 칸을 알려 준다.
@@ -923,10 +930,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록을 보면 오른쪽, 기록부나 연합국 자료를 보면 왼쪽이다.
-        /// _rosterView, _voiceView, _interviewView, _ledgerView, _archiveView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
+        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록을 보면 오른쪽, 기록부나 연합국 자료, 지도를 보면 왼쪽이다.
+        /// _rosterView, _voiceView, _interviewView, _ledgerView, _archiveView, _mapView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
         /// </summary>
-        private float SideTarget() => _rosterView || _voiceView || _interviewView ? 1f : _ledgerView || _archiveView ? -1f : 0f;
+        private float SideTarget() => _rosterView || _voiceView || _interviewView ? 1f : _ledgerView || _archiveView || _mapView ? -1f : 0f;
 
         /// <summary>
         /// 시야각 절반의 탄젠트를 구한다. 화면에 담기는 크기에 비례한다.
