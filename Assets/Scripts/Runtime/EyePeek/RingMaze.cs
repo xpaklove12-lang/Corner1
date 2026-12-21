@@ -266,6 +266,9 @@ namespace EyeMaze
         /// <summary>현재 배치의 index에 해당하는 노드 그림을 반환한다.</summary>
         internal RingNodeView NodeView(int index) => _nodeViews[index];
 
+        /// <summary>고리 번호 ring으로 발사점이 없는 층에도 가림막을 붙일 수 있는 회전 기준을 반환한다.</summary>
+        internal Transform RingRoot(int ring) => _ringRoots[ring];
+
         /// <summary>
         /// 상담이 끝난 뒤 현재 판의 조건을 다시 읽어 대기 중인 길이 달라졌을 때만 그림을 다시 만들고 true를 반환한다.
         /// </summary>

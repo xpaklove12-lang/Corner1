@@ -18,6 +18,10 @@ namespace EyeMaze
         [SerializeField, Range(0.1f, 0.49f)] private float _blockHalfWidth = 0.28f;
         [SerializeField, Min(0.05f)] private float _holdInterval = 0.24f;
 
+        [Header("눈물 프리즘 (초)")]
+        [Tooltip("고리가 다 펼쳐진 뒤 눈물이 맺혀 빛을 가르기까지 걸리는 시간")]
+        [SerializeField, Min(0.1f)] private float _prismRevealSeconds = 0.68f;
+
         [Header("동공 안으로 넘어가는 시간 (초)")]
         [Tooltip("표적을 남기고 선이 풀려 동공으로 흡수될 때까지")]
         [SerializeField, Min(0.1f)] private float _finishDelay = 1.4f;
@@ -36,13 +40,17 @@ namespace EyeMaze
         private float _dragSteps;
         private bool[] _lit;
         private bool[] _previousLit;
+        private float _prismReveal;
+        private bool _split;
         private int _bentRing;
         private int _previousBentRing;
         private bool _firstFrame;
 
         private IrisBeamStage Current => _stages[_stage];
         private RingMaze Maze => _view.Maze;
-        private string Prompt => Current.HasDeflector ? "iris.beamBend" : "iris.beamAim";
+        private string Prompt => Current.HasPrism
+            ? (_split ? "iris.prismSplit" : "iris.prismAim")
+            : (Current.HasDeflector ? "iris.beamBend" : "iris.beamAim");
         private bool Last => _stage + 1 == _stages.Length;
         private int First => Mathf.Clamp(_firstStage - 1, 0, _stages.Length - 1);
 
@@ -61,7 +69,7 @@ namespace EyeMaze
         {
             if (_stages.Length == 0) return;
             IrisBeamStage stage = _stages[First];
-            if (stage.Layout.RingCount < 2 || stage.Layout.NodeCount != stage.Layout.RingCount ||
+            if (stage.Layout.RingCount < 2 || stage.Layout.NodeCount != (stage.HasPrism ? 1 : stage.Layout.RingCount) ||
                 stage.Goals.Length == 0 || (stage.HasDeflector && stage.DeflectorRing >= stage.Layout.RingCount)) return;
             Begin(First);
             DrawPaths();
@@ -69,8 +77,8 @@ namespace EyeMaze
         }
 #endif
 
-        /// <summary>stage의 배치와 판정을 초기화한다. 새 판으로 진입할 때만 deferBend로 굴절 벽을 뒤에 그린다.</summary>
-        private void Begin(int stage, bool deferBend = false)
+        /// <summary>stage의 배치와 판정을 초기화한다. entering이 켜진 새 판에서만 눈물과 굴절 벽이 뒤늦게 나타난다.</summary>
+        private void Begin(int stage, bool entering = false)
         {
             _stage = stage;
             _solved = false;
@@ -78,14 +86,16 @@ namespace EyeMaze
             _held = 0;
             _lit = new bool[Current.Goals.Length];
             _previousLit = new bool[_lit.Length];
+            _prismReveal = entering && Current.HasPrism ? 0f : 1f;
+            _split = false;
             _firstFrame = true;
             _view.Prepare(Current, _blockHalfWidth);
-            if (Current.HasDeflector && !deferBend) _view.CreateDeflector(Current);
+            if (Current.HasDeflector && !entering) _view.CreateDeflector(Current);
         }
 
         void Update()
         {
-            if (!_player.IsOnNode || _inPassage || (Current.HasDeflector && !_view.DeflectorVisible)) return;
+            if (!_player.IsOnNode || _inPassage || _prismReveal < 1f || (Current.HasDeflector && !_view.DeflectorVisible)) return;
             Keyboard kb = Keyboard.current;
             if (_solved)
             {
@@ -190,6 +200,8 @@ namespace EyeMaze
         /// <summary>현재 발사점에서 표적까지 경로를 다시 그린다. 회전과 드래그가 끝났을 때 모든 표적이 켜졌으면 봉인을 연다.</summary>
         private void Connect()
         {
+            if (_prismReveal < 1f)
+                _prismReveal = Mathf.MoveTowards(_prismReveal, 1f, Time.deltaTime / _prismRevealSeconds);
             DrawPaths();
             if (Maze.IsTurning || _dragging) return;
             bool complete = System.Array.IndexOf(_lit, false) < 0;
@@ -295,20 +307,36 @@ namespace EyeMaze
             _view.ShowGem(to, _consultation != null);
         }
 
-        /// <summary>고리별 광선 경로를 계산하고 켜진 표적을 갱신한다.</summary>
+        /// <summary>현재 판의 발사점별 광선을 추적해 실제로 연결된 표적과 굴절 상태를 갱신한다.</summary>
         private void DrawPaths()
         {
             System.Array.Clear(_lit, 0, _lit.Length);
             _bentRing = -1;
-            bool visible = _view.DeflectorVisible;
-            for (int ring = 0; ring < Current.Layout.RingCount; ring++)
+            bool visible = Current.HasPrism ? _prismReveal >= 1f : _view.DeflectorVisible;
+            for (int ring = 0; ring < Current.Layout.NodeCount; ring++)
             {
                 IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius, visible);
                 if (path.Bend.HasValue) _bentRing = ring;
                 if (path.Target >= 0) _lit[path.Target] = true;
                 _view.DrawRay(ring, path);
+                if (Current.HasPrism) DrawPrism(path);
             }
             _view.LightTargets(_lit);
+        }
+
+        /// <summary>입사광 source가 눈물에 닿으면 세 갈래를 각각 추적해 같은 색의 표적만 켠다. 이탈하면 세 갈래를 함께 감춘다.</summary>
+        private void DrawPrism(IrisBeamPath source)
+        {
+            if (source.Split && !_split && !_firstFrame) GameSound.Play(SoundCue.SoulWarp, 0.35f);
+            _split = source.Split;
+            _view.DrawPrism(Current.PrismPoint(Maze), _prismReveal, _split);
+            if (!_split) return;
+            for (int branch = 0; branch < IrisPrism.BRANCHES; branch++)
+            {
+                IrisBeamPath path = Current.TraceBranch(Maze, source, branch, _blockHalfWidth, _view.GoalRadius);
+                if (path.Target >= 0) _lit[path.Target] = true;
+                _view.DrawBranch(branch, path);
+            }
         }
     }
 }

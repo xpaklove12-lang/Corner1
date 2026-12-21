@@ -8349,6 +8349,11 @@ MonoBehaviour:
   _glowMaterial: {fileID: 2100000, guid: 074f109080b54eb5aa3b3618ce1a9a6f, type: 2}
   _glowWidth: 3.6
   _glowOpacity: 0.32
+  _prismRadius: 0.205
+  _wavePeriod: 2.2
+  _waveHeight: 0.16
+  _water: {r: 0.32, g: 0.72, b: 1, a: 1}
+  _violet: {r: 0.75, g: 0.57, b: 1, a: 1}
   _curl: 0.54
   _threadWidth: 0.043
   _eyePull:
@@ -8361,6 +8366,10 @@ MonoBehaviour:
   _gemRadius: 0.65
   _talkGemLift: 0.47
   _collectionRadius: 0.56
+  _pulseSeconds: 0.92
+  _stillSeconds: 0.32
+  _focusSeconds: 0.86
+  _echoSeconds: 0.4
 --- !u!114 &1568472098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8433,40 +8442,34 @@ MonoBehaviour:
       _warps: []
       _startNode: 0
     _goals: 0900000004000000
+    _prismSector: 0
+    _prismSpread: 0
     _deflectorRing: 0
     _deflectorSector: 0
     _exitOffset: 0
   - _layout:
-      _sectors: 12
+      _sectors: 24
       _rings:
       - _gaps: 
-        _walls: 010000000800000009000000
+        _walls: 060000000f0000001500000001000000
         _startTurn: 0
       - _gaps: 
-        _walls: 0200000004000000080000000b000000
+        _walls: 02000000060000000a0000001000000014000000
         _startTurn: 0
       - _gaps: 
-        _walls: 05000000060000000b00000000000000
+        _walls: 070000001400000002000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 5
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 1
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 2
-        _sector: 4
+        _sector: 11
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 010000000500000008000000
+    _goals: 150000000100000005000000
+    _prismSector: 11
+    _prismSpread: 4
     _deflectorRing: 0
     _deflectorSector: 0
     _exitOffset: 0
@@ -8501,12 +8504,15 @@ MonoBehaviour:
       _warps: []
       _startNode: 0
     _goals: 020000000800000005000000
+    _prismSector: 0
+    _prismSpread: 0
     _deflectorRing: 2
     _deflectorSector: 10
     _exitOffset: 2
   _firstStage: 1
   _blockHalfWidth: 0.25
   _holdInterval: 0.24
+  _prismRevealSeconds: 0.68
   _finishDelay: 1.4
   _gemSeconds: 0.92
   _openSeconds: 0.85

@@ -14,7 +14,7 @@ flowchart TD
     S -->|생각과 모순| M
     S -->|일치| V[각인과 오른쪽 수집창 PEEK-50]
     V --> Q[달튼에게 질문 PEEK-48]
-    Q -->|첫 질문| N[세 표적에 빛을 맞추는 둘째 판 PEEK-51]
+    Q -->|첫 질문| N[눈물로 빛을 세 갈래로 가르는 둘째 판 PEEK-51]
     N --> M
     Q -->|두 번째 질문| U[감정 파동과 굴절 벽 등장 PEEK-48]
     U --> P
@@ -219,8 +219,8 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 세 판의 고리를 돌려 모든 표적을 동시에 켠다. 첫 판은 두 고리의 가림막을 피한다. 두 번째부터는 세 고리를 맞춘다. W/S 또는 위아래 키로 고리를 고르고 A/D 또는 좌우 키로 돌린다. 누르고 있으면 연속으로 돌아가며 마우스로 고리를 끌어도 된다.
 
 - 발사점과 흰 가림막은 소속 고리와 함께 돈다. 빛은 동공을 통과해 맞은편으로 나아간다. 도중에 만난 가림막이나 다른 발사점에 멈추고, 빛끼리는 서로 통과한다.
-- 두 번째 판은 세 고리의 빛을 표적에 맞춘다. 세 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
-- 막히거나 빗나간 빛은 붉고, 표적에 닿은 빛과 해당 표적은 청록색이다. 광선 주변은 옅게 번지며 회전 중에도 광선은 표적 원에서 끝난다.
+- 두 번째 판은 눈물로 나뉜 세 빛을 각 표적에 맞춘다. 세 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
+- 첫째와 셋째 판에서 막히거나 빗나간 빛은 붉고, 표적에 닿은 빛과 해당 표적은 청록색이다. 광선 주변은 옅게 번지며 회전 중에도 광선은 표적 원에서 끝난다.
 - 회전과 드래그가 끝난 뒤 모든 표적이 동시에 켜지면 고리와 노드, 가림막, 광선과 안내가 사라진다. 켜진 표적의 원호는 차례로 가는 곡선이 되어 동공까지 그어지고 꼬리가 뒤따라 들어간다.
 - 선이 빨려 들어가는 동안 흰자와 홍채 고리만 안쪽으로 휘며 짧은 잔상이 남는다. 배경, 나디아, 표적의 선과 글자에는 변형이 없다. 조각이 나타날 때 눈은 원래 모습으로 돌아온다.
 - 기억의 조각과 대화를 마치면 동공이 홍채 크기까지 열리면서 안쪽 고리부터 다음 판이 나타난다. 전환과 대화 중에는 고리 조작을 받지 않는다. R은 현재 문제를 다시 시작하고 단독 실행의 결과 화면에서는 처음으로 돌아간다.
@@ -254,9 +254,13 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 첫 조각부터 새 상담의 문장을 순서대로 보관한다. 상담실 복귀 후 [제조판](medicine.md)에서 세 문장을 다시 읽는다.
 
-### 두 번째 기억의 세 표적 (PEEK-51)
+### 두 번째 기억의 눈물 프리즘 (PEEK-51)
 
-둘째 판은 세 고리와 세 표적으로 구성한다. 등장 직후 별도 설명 없이 조작한다. 가림막을 피해서 세 빛이 모두 표적에 닿고 고리 회전이 끝나면 코나에 관한 기억을 얻는다.
+둘째 판이 펼쳐지면 안쪽 고리에 둥근 눈물이 맺힌다. 처음에는 바깥 고리의 흰 빛이 눈물을 통과해 파랑, 민트, 보라로 갈라지는 모습을 보여 준다.
+
+- 눈물이 움직여도 원 안의 물결은 수평으로 일렁인다. 바깥에서 들어오는 빛이 막히거나 눈물에서 빗나가면 세 갈래가 사라지고 “바깥 고리의 빛을 눈물에 맞추세요.”가 나온다.
+- 빛이 갈라지면 “세 갈래 빛을 같은 색 표적에 맞추세요.”가 나온다. 각 갈래는 처음 만난 벽에 멈춘다. 벽 사이로 통과해 같은 색 표적에 닿은 갈래만 밝아진다.
+- 세 표적을 동시에 밝히고 회전을 멈추면 코나에 관한 기억을 얻는다. R로 다시 시작하면 눈물이 맺혀 있는 처음 배치로 돌아간다.
 
 ## 자세히
 
@@ -266,7 +270,8 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 ### 주의
 
 - `PEEK-45`는 `Assets/Scenes/Experiments/IrisBeams.unity` 안의 카메라, 눈, 나디아와 고리로 독립 실행한다. 링 미로의 Edit Preview를 켜 두면 편집 중에도 Scene과 Game 뷰에 시작 판이 보인다. `월드 > 빛 연결`에서 First Stage로 시작 판을 고른다. Keep Eyes Open을 켜면 호흡과 머리카락은 움직이고 나디아와 미로의 깜박임은 멈춘다.
-- Stages에서 고리는 바깥부터 센다. 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 두고, Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. 한 바퀴는 12칸이다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
+- Stages에서 고리는 바깥부터 센다. 첫째와 셋째 판은 한 바퀴가 12칸이고 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 둔다. Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
+- 둘째 판은 24칸이며 바깥 고리에만 발사점을 둔다. Prism Sector는 가장 안쪽 눈물의 칸, Prism Spread는 맞은편에서 양쪽으로 벌어지는 칸 수다. Goals를 반시계 방향, 직진, 시계 방향 순서로 세 개 둔다. Iris Beams의 Prism Reveal Seconds로 등장 시간을, Iris View의 Prism Radius, Wave Period, Wave Height로 크기와 물결을 조절한다.
 - Iris View에서 감정 파동과 굴절 벽의 등장 시간을 정한다.
 - 같은 오브젝트의 Iris Beams에서 Finish Delay는 해결부터 흡수까지, Gem Seconds는 보석을 보여 주는 시간, Open Seconds는 동공이 열리는 시간이다. Iris View의 Curl과 Thread Width는 곡선의 휘어짐과 두께다. 확대는 판의 그림 묶음에만 적용한다.
 - Iris View의 Eye Pull에서 Warp와 Motion Blur를 조절한다. 흰자와 홍채는 각각 가운데 피벗인 원화 전체를 쓴다. 전환이 끝나거나 비활성화되면 두 그림의 원래 재질을 복원한다.
@@ -330,7 +335,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
 | PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisMemoryReader.Collect`, `IrisView.ShowCollected`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
 | PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.RevealBend`, `IrisSurge.Focus`, `PeekSceneFlow.Finish` |
-| PEEK-51 | [두 번째 판의 배치](../../Assets/Scenes/Experiments/IrisBeams.unity), `IrisBeamStage.Trace`, `IrisBeams.Connect`, `IrisLabels.Show` |
+| PEEK-51 | [두 번째 판의 배치](../../Assets/Scenes/Experiments/IrisBeams.unity), `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `IrisBeams.DrawPrism`, `IrisView.DrawBranch`, `IrisPrism.Draw`, `RingMaze.RingRoot`, `IrisLabels.Show` |
 | PEEK-49 | `IrisMemoryReader.Collect`, `IrisMemoryReader.SortEvidence`, `IrisMemoryReader.Review`, `IrisDeduction.Fits`, `IrisView.ShowCollected` |
 | PEEK-50 | `IrisMemoryShelf.Inscribe`, `IrisMemoryShelf.MoveGem`, `IrisView.TransferGem`, `ConsultationMemories.Store` |
 | PEEK-45 | `IrisTrial.Start`, `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `IrisBeams.PassStage`, `IrisTargetStroke.Draw`, `IrisPassage.Pull`, `IrisPassage.Expand`, `IrisEyePull.Draw`, `IrisEyePull.shader`, `IrisLabels.SetVisibility`, `PupilSeal.WorldRadius`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |

@@ -31,6 +31,13 @@ namespace EyeMaze
         [SerializeField, Range(1f, 6f)] private float _glowWidth = 3.6f;
         [SerializeField, Range(0f, 1f)] private float _glowOpacity = 0.32f;
 
+        [Header("눈물과 갈라진 빛")]
+        [SerializeField, Min(0.05f)] private float _prismRadius = 0.205f;
+        [SerializeField, Min(0.1f)] private float _wavePeriod = 2.2f;
+        [SerializeField, Range(0f, 0.28f)] private float _waveHeight = 0.16f;
+        [SerializeField] private Color _water = new Color(0.32f, 0.72f, 1f, 1f);
+        [SerializeField] private Color _violet = new Color(0.75f, 0.57f, 1f, 1f);
+
         [Header("기억 조각과 동공 전환")]
         [Tooltip("표적 끝에서 동공으로 감겨 들어가는 정도")]
         [SerializeField, Range(0.15f, 0.72f)] private float _curl = 0.54f;
@@ -54,6 +61,7 @@ namespace EyeMaze
         private Transform _drawing;
         private IrisPassage _passage;
         private IrisSurge _surge;
+        private IrisPrism _prism;
         private IrisMemoryGem _reward;
         private LineRenderer[] _rays;
         private LineRenderer[] _glows;
@@ -89,20 +97,26 @@ namespace EyeMaze
             _paths.gameObject.SetActive(false);
             Maze.SelectedRing = 0;
             if (_seal != null) _seal.Show();
-            _rays = new LineRenderer[count];
-            _glows = new LineRenderer[count];
+            int sources = stage.Layout.NodeCount;
+            int lines = sources + (stage.HasPrism ? IrisPrism.BRANCHES : 0);
+            _rays = new LineRenderer[lines];
+            _glows = new LineRenderer[lines];
             _blocks.Clear();
             _targets = new LineRenderer[stage.Goals.Length];
-            for (int i = 0; i < count; i++)
-            {
+            for (int i = 0; i < sources; i++)
                 Maze.NodeView(i).transform.localScale = Vector3.one * _emitterScale;
-                _rays[i] = CreateLine("빛", _width, _order);
+            for (int i = 0; i < lines; i++)
+            {
+                _rays[i] = CreateLine(i < sources ? "빛" : "갈라진 빛", _width, _order);
                 if (_glowMaterial != null && _glowOpacity > 0f)
                 {
                     _glows[i] = CreateLine("빛 번짐", _width * _glowWidth, _order);
                     _glows[i].sharedMaterial = _glowMaterial;
                     _glows[i].numCapVertices = 0;
                 }
+            }
+            for (int i = 0; i < count; i++)
+            {
                 foreach (int wall in stage.Layout.Ring(i).Walls)
                 {
                     LineRenderer block = CreateArc("가림막", radii[i], wall, halfWidth, _blockWidth);
@@ -113,12 +127,21 @@ namespace EyeMaze
             DeflectorVisible = false;
             for (int i = 0; i < _targets.Length; i++)
                 _targets[i] = CreateArc("표적", GoalRadius, stage.Goals[i], _goalHalfWidth, _goalWidth);
+            _prism = stage.HasPrism ? new IrisPrism(this, _prismRadius, _water) : null;
+        }
+
+        /// <summary>눈물에 쓸 이름 name, 굵기 width, 상대 순서 layer를 받아 기존 선이나 번짐 재질로 그릴 획을 반환한다.</summary>
+        internal LineRenderer PrismStroke(string name, float width, int layer, bool glow = false)
+        {
+            LineRenderer line = CreateLine(name, width, _order + layer);
+            if (glow && _glowMaterial != null) line.sharedMaterial = _glowMaterial;
+            return line;
         }
 
         /// <summary>벽의 선 block을 ring에 붙여 함께 회전시키고 빛이 나타날 때까지 감춘다.</summary>
         private void AttachBlock(LineRenderer block, int ring)
         {
-            block.transform.SetParent(Maze.NodeView(ring).transform.parent, false);
+            block.transform.SetParent(Maze.RingRoot(ring), false);
             block.enabled = _paths.gameObject.activeSelf;
             _blocks.Add(block);
         }
@@ -235,12 +258,40 @@ namespace EyeMaze
         /// <summary>ring의 경로 path를 그리고 표적 연결 여부에 따라 색을 바꾼다.</summary>
         internal void DrawRay(int ring, IrisBeamPath path)
         {
-            Color color = path.Target >= 0 ? _connected : _miss;
+            Color color = path.Split ? Color.white : path.Target >= 0 ? _connected : _miss;
             Vector2 start = path.Origin - path.Origin.normalized * (_emitterRadius * _emitterScale);
-            SetPath(_rays[ring], start, path, color);
-            if (_glows[ring] == null) return;
+            DrawLine(ring, start, path, color);
+        }
+
+        /// <summary>출현률 reveal에 따라 point의 수면을 움직이고 입사 여부 split에 맞춰 갈래와 번짐을 함께 켜거나 끈다.</summary>
+        internal void DrawPrism(Vector2 point, float reveal, bool split)
+        {
+            _prism.Draw(point, reveal, split, Time.time * 2f * Mathf.PI / _wavePeriod, _waveHeight);
+            for (int i = 1; i < _rays.Length; i++)
+            {
+                _rays[i].enabled = split;
+                if (_glows[i] != null) _glows[i].enabled = split;
+            }
+        }
+
+        /// <summary>반시계 쪽부터 센 branch에 대응하는 표적과 빛의 짝 색을 반환한다.</summary>
+        private Color Spectrum(int branch) => branch == 0 ? _water : branch == 1 ? _connected : _violet;
+
+        /// <summary>눈물에서 시작하는 갈래 branch를 실제 경로 path의 끝까지 그리고 맞는 표적에 닿으면 밝힌다.</summary>
+        internal void DrawBranch(int branch, IrisBeamPath path)
+        {
+            Color color = Spectrum(branch);
+            if (path.Target < 0) color.a *= 0.68f;
+            DrawLine(branch + 1, path.Origin, path, color);
+        }
+
+        /// <summary>index의 광선과 번짐에 시작점 start, 경로 path와 색 color를 반영한다.</summary>
+        private void DrawLine(int index, Vector2 start, IrisBeamPath path, Color color)
+        {
+            SetPath(_rays[index], start, path, color);
+            if (_glows[index] == null) return;
             color.a *= _glowOpacity;
-            SetPath(_glows[ring], start, path, color);
+            SetPath(_glows[index], start, path, color);
         }
 
         /// <summary>ray의 선을 start부터 path의 꺾인 지점과 끝점까지 연결하고 color를 입힌다.</summary>
@@ -253,7 +304,7 @@ namespace EyeMaze
             Shapes.SetColor(ray, color);
         }
 
-        /// <summary>진입 후 처음에는 경로와 막힘을 함께 보이고 lit의 각 표적에 실제 연결 색을 입힌다.</summary>
+        /// <summary>가림막을 켜고 lit에 따라 표적을 밝힌다. 눈물 판에서는 갈래마다 짝이 되는 색을 유지한다.</summary>
         internal void LightTargets(bool[] lit)
         {
             if (!_paths.gameObject.activeSelf)
@@ -264,7 +315,16 @@ namespace EyeMaze
             Color off = _miss;
             off.a = _idle.a;
             for (int i = 0; i < _targets.Length; i++)
-                Shapes.SetColor(_targets[i], lit[i] ? _connected : off);
+            {
+                Color color = lit[i] ? _connected : off;
+                if (_prism != null)
+                {
+                    color = Spectrum(i);
+                    if (lit[i]) color = Color.Lerp(color, Color.white, 0.36f);
+                    else color.a *= 0.65f;
+                }
+                Shapes.SetColor(_targets[i], color);
+            }
         }
 
         /// <summary>현재 판의 점등된 표적과 동공 반경을 읽어 전환을 준비하고 고리 선택을 해제한다.</summary>
