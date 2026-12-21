@@ -4,7 +4,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 명단에 없는 눈을 검색한 뒤 동료가 찾아와 판독기에 음성추출 모듈을 끼우는 장면.
-    /// 동료가 장치를 가지러 나갔다 오는 동안 화면을 검게 가리고, 끼우는 줄에서 모듈을 옆에서 밀어 넣어 불을 켠다.
+    /// 동료가 장치를 가지러 나갔다 오는 동안 화면을 검게 가리고, 끼우는 줄에서 모듈을 정해 둔 쪽에서 밀어 넣어 불을 켠다.
     /// </summary>
     public class VoiceModuleVisit : ReaderVisit
     {
@@ -22,7 +22,7 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _darkSeconds = 0.9f;
 
         [Header("모듈 끼우기")]
-        [Tooltip("판독기 옆면에 붙는 모듈. 씬에 놓인 자리가 다 끼운 자리다")]
+        [Tooltip("판독기에 붙는 모듈. 씬에 놓인 자리가 다 끼운 자리다. 옆으로 나오는 창들과 겹치지 않게 위쪽 모서리에 둔다")]
         [SerializeField] private Transform _module;
         [Tooltip("모듈의 작은 불. 다 끼우면 켜진다")]
         [SerializeField] private SpriteRenderer _moduleLight;
@@ -95,7 +95,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 모듈을 옆에서 밀어 넣고, 다 들어가면 소리를 내며 불을 켜고 모듈이 있다고 기억한다.
+        /// 모듈을 밀어 넣고, 다 들어가면 소리를 내며 불을 켜고 모듈이 있다고 기억한다.
         /// dt와 _insertSeconds를 사용하며, _inserted와 모듈의 자리, 불, 모듈이 있다는 기억을 바꾼다.
         /// </summary>
         private void TickInsert(float dt)
