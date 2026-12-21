@@ -8,7 +8,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 퍼즐을 그 눈의 것으로 바꾼다. 그 눈에 감각 조각이 정해져 있으면 감각 모으기를, 한붓그리기가 정해져 있으면 한붓그리기를 링 미로 대신 켠다.
+    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 퍼즐을 그 눈의 것으로 바꾼다. 그 눈에 한붓그리기가 정해져 있으면 한붓그리기를, 감각 조각이 정해져 있으면 감각 모으기를 링 미로 대신 켠다. 둘 다 있으면 한붓그리기를 다 풀어 동공을 연 뒤 감각 모으기로 넘어간다.
     /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
     /// 연습에서는 오른쪽 창과 진행도를 보이지 않고, 빛 가루는 그 자리에서 흩어져 사라진다.
     /// </summary>
@@ -19,7 +19,7 @@ namespace EyeMaze
         [SerializeField] private RingMazePlayer _player;
         [Tooltip("링 미로 대신 푸는 한붓그리기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
         [SerializeField] private EyeReaderStroke _stroke;
-        [Tooltip("링 미로와 한붓그리기 대신 푸는 감각 모으기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
+        [Tooltip("링 미로 대신, 또는 한붓그리기 뒤에 푸는 감각 모으기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
         [SerializeField] private EyeReaderSense _sense;
         [Tooltip("동공에서 나오는 목소리와 조각")]
         [SerializeField] private PupilVoice _pupilVoice;
@@ -52,7 +52,7 @@ namespace EyeMaze
         [Tooltip("단서가 다 나온 뒤 다음 미로로 넘어가기까지 읽을 시간(초)")]
         [SerializeField, Min(0f)] private float _clueReadSeconds = 1.5f;
 
-        // 이 눈에서 푸는 퍼즐. 링 미로이거나 한붓그리기다.
+        // 지금 푸는 퍼즐. 링 미로, 한붓그리기, 감각 모으기 가운데 하나다.
         private IPeekPuzzle _puzzle;
         private float _amount;
         // 푼 판을 다시 시작해도 줄지 않는, 가장 많이 푼 판 수
@@ -73,21 +73,21 @@ namespace EyeMaze
         void Awake()
         {
             _puzzle = _player;
-            if (FromReader && EyeReaderProgress.CarriedSenses != null)
-            {
-                // 링 미로가 Start에서 첫 장면을 시작하기 전에 끈다.
-                _maze.gameObject.SetActive(false);
-                _sense.Open(EyeReaderProgress.CarriedSenses);
-                _puzzle = _sense;
-                return;
-            }
             IrisStrokeStage[] strokes = FromReader ? EyeReaderProgress.CarriedStrokes : _practiceStrokes;
+            bool hasSenses = FromReader && EyeReaderProgress.CarriedSenses != null;
             if (strokes.Length > 0)
             {
                 // 링 미로가 Start에서 첫 장면을 시작하기 전에 끈다.
                 _maze.gameObject.SetActive(false);
-                _stroke.Open(strokes);
+                _stroke.Open(strokes, hasSenses);
                 _puzzle = _stroke;
+                return;
+            }
+            if (hasSenses)
+            {
+                _maze.gameObject.SetActive(false);
+                _sense.Open(EyeReaderProgress.CarriedSenses);
+                _puzzle = _sense;
                 return;
             }
             // 플레이어가 Start에서 첫 미로에 자리를 잡으므로 그 전에 그 눈의 미로로 바꾼다. 연습이면 씬에 정해 둔 미로를 그대로 쓴다.
@@ -108,6 +108,7 @@ namespace EyeMaze
 
         void Update()
         {
+            OpenSensesAfterStroke();
             _solved = Mathf.Max(_solved, _puzzle.SolvedStages);
             TickClues(Time.deltaTime);
             if (FromReader)
@@ -116,6 +117,19 @@ namespace EyeMaze
                 PaintBar();
             }
             TickWindows();
+        }
+
+        /// <summary>
+        /// 감각 모으기 앞의 한붓그리기를 다 풀어 동공이 열렸으면 감각 모으기를 켜고, 풀 퍼즐을 그쪽으로 바꾼다.
+        /// _puzzle, 한붓그리기의 HasOpened, 넘겨받은 감각 조각을 사용하며, _puzzle과 감각 모으기가 켜져 있는지를 바꾼다.
+        /// </summary>
+        private void OpenSensesAfterStroke()
+        {
+            if (!ReferenceEquals(_puzzle, _stroke) || !_stroke.HasOpened) return;
+            _sense.Open(EyeReaderProgress.CarriedSenses);
+            _puzzle = _sense;
+            // 한붓그리기에서 센 판 수는 감각 상황 수와 다르므로 새로 센다.
+            _solved = 0;
         }
 
         /// <summary>
@@ -162,12 +176,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 조사 글을 대화창에 띄우지 않는 퍼즐은 넘긴 순간부터 오른쪽 창을 꺼낸다. 연습에서는 오른쪽 창을 꺼내지 않는다.
+        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 연습에서는 오른쪽 창을 꺼내지 않는다.
         /// 조사 글이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
         /// </summary>
         private void TickWindows()
         {
-            if (_note.IsOpen || (_pupilVoice.QuietText && _pupilVoice.IsLeaving)) _inspecting = true;
+            if (_note.IsOpen) _inspecting = true;
             else if (!_pupilVoice.IsPlaying) _inspecting = false;
             _noteWindow.SetShown(_note.IsOpen);
             _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _puzzle.HoldAfterClear));

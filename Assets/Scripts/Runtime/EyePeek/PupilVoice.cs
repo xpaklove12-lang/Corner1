@@ -199,14 +199,9 @@ namespace EyeMaze
         // 속마음이 바뀌기 전의 문구들과 바뀌기 시작한 뒤 지난 시간(음수면 바뀌는 중 아님)
         private readonly List<string> _morphFrom = new List<string>();
         private float _morphT = -1f;
-        // 조사 글을 띄우지 않는 때에 넘겼는지
-        private bool _released;
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
-
-        /// <summary>넘긴 뒤 조각이 빛이 되어 파편 칸이나 막대로 가는 중인지</summary>
-        public bool IsLeaving => _phase == Phase.Leaving;
 
         /// <summary>얻은 순서대로 모은 조각 플래그들. 조합에 쓴 조각도 남는다</summary>
         public IReadOnlyList<string> Collected => _collected;
@@ -214,14 +209,17 @@ namespace EyeMaze
         /// <summary>지금 조각에서 나온 빛 가루가 막대에 닿은 정도 (0~1). 다 닿아 모은 조각에 들어가면 0으로 돌아간다</summary>
         public float Delivering => _phase == Phase.Leaving && _dust != null && !_arrived ? _dust.Arrived : 0f;
 
-        /// <summary>조사 글을 대화창에 띄우지 않고 구슬도 넘긴 뒤 압축할 때만 그릴지. 켜면 Release를 부를 때 넘긴 것으로 본다. 감각 모으기처럼 조사 글을 다른 곳에 보이는 퍼즐에서 켠다</summary>
-        public bool QuietText { get; set; }
+        /// <summary>동공에서 깨진 구슬을 넘겨받지 않고, 조각이 그 자리에서 작게 맺혀 커지게 할지. 감각 모으기처럼 동공을 깨지 않는 퍼즐에서 켠다</summary>
+        public bool GrowsFragment { get; set; }
 
         /// <summary>빛 가루를 막대로 모으지 않고 그 자리에서 흩어져 사라지게 할지. 진행도를 보이지 않는 연습에서 켠다</summary>
         public bool ScatterDust { get; set; }
 
         /// <summary>조합 화면의 목소리가 가운데로 빨려 든 정도 (0 제자리 ~ 1 가운데). 조합이 조각을 발사한 뒤 정한다</summary>
         public float ChorusPull { get; set; }
+
+        /// <summary>목소리가 맴돌고 조각 빛이 떠나는 자리(월드 좌표). 비우면 동공 자리다. 감각 모으기처럼 기억이 동공 밖에서 맺히는 퍼즐이 정한다</summary>
+        public Vector3? Anchor { get; set; }
 
         // 동공 자리와 크기의 기준. 눈의 가운데를 정하지 않았으면 링 미로다.
         private Transform EyeCenter => _eyeCenter != null ? _eyeCenter : _maze.transform;
@@ -285,18 +283,11 @@ namespace EyeMaze
             Finish();
             _stage = stage;
             _t = 0f;
-            _released = false;
-            // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다. 조사 글을 띄우지 않는 때에는 깨진 구슬이 없다.
-            _startSize = QuietText ? 0f : _seal.TakeOrb();
+            // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다. 동공을 깨지 않는 퍼즐에서는 작게 맺혀 커진다.
+            _startSize = GrowsFragment ? 0f : _seal.TakeOrb();
             _phase = Phase.Emerging;
             Advance(0f);
         }
-
-        /// <summary>
-        /// 조사 글을 띄우지 않는 때에 장면을 넘긴다. 목소리가 옅어지고 조각이 빛이 되어 파편 칸으로 날아간다. 목소리가 다 나오기 전에 부르면 다 나온 뒤에 넘긴다.
-        /// 입력값은 없으며, _released를 바꾼다.
-        /// </summary>
-        public void Release() => _released = true;
 
         /// <summary>
         /// 스테이지를 풀면 얻는 조각이 정해져 있는지 본다.
@@ -703,21 +694,21 @@ namespace EyeMaze
 
         /// <summary>
         /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 빛으로 압축해 파편 칸으로 보내고 그 칸에 조각을 나타낸다.
-        /// dt, 미로의 자리와 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, 글과 조각, 대화창, 칸을 바꾼다.
+        /// dt, Anchor(없으면 미로의 자리)와 미로의 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, 글과 조각, 대화창, 칸을 바꾼다.
         /// </summary>
         private void Advance(float dt)
         {
             _t += dt;
             Transform maze = EyeCenter;
-            Vector2 pupil = ToCanvas(maze.position);
+            Vector2 pupil = ToCanvas(Anchor ?? maze.position);
             float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * EyeRadius)));
 
             if (_phase == Phase.Emerging && _t >= ReadAt)
             {
-                if (!QuietText) OpenText(_stages[_stage].Flag);
+                OpenText(_stages[_stage].Flag);
                 _phase = Phase.Reading;
             }
-            else if (_phase == Phase.Reading && (QuietText ? _released : !IsTextOpen)) BeginLeaving(pupil, unit);
+            else if (_phase == Phase.Reading && !IsTextOpen) BeginLeaving(pupil, unit);
 
             float voiceAlpha = 1f;
             if (_phase == Phase.Leaving)
@@ -806,12 +797,6 @@ namespace EyeMaze
             {
                 if (_dust != null) PlaceDust();
                 else PlaceLight(unit);
-                return;
-            }
-            // 조사 글을 다른 곳에 보이는 때에는 넘기기 전까지 구슬을 그리지 않는다.
-            if (QuietText && _phase != Phase.Leaving)
-            {
-                _fragment.enabled = false;
                 return;
             }
             float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));

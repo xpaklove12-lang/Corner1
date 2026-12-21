@@ -5,11 +5,12 @@ namespace EyeMaze
     /// <summary>
     /// 판독기에서 고른 눈의 한붓그리기를 눈 속 장면에 잇는다. 화면이 밝아지고 초점이 맞은 뒤에 빈 동공이 봉인되며 첫 판이 나타나게 하고,
     /// 한 판을 풀면 동공과 그림을 깨뜨려 그 판의 조각을 보인 뒤 다음 판으로 넘긴다. 마지막 판 뒤에는 판독기로 돌아간다.
+    /// 감각 모으기 앞에서 열면 판을 풀어도 동공과 그림만 깨지고, 마지막 판이 깨지면 HasOpened가 참이 되어 감각 모으기로 넘긴다.
     /// 단서와 진행도, 두 창은 EyeReaderInMaze가 링 미로와 똑같이 맡는다.
     /// </summary>
     public class EyeReaderStroke : IrisStrokeEnding, IPeekPuzzle
     {
-        private enum Step { Arriving, Idle, Breaking, Voice, Reading, Sealing }
+        private enum Step { Arriving, Idle, Breaking, Voice, Reading, Sealing, Opened }
 
         [Header("연결")]
         [SerializeField] private IrisStrokePuzzle _puzzle;
@@ -24,11 +25,15 @@ namespace EyeMaze
 
         private Step _step = Step.Arriving;
         private int _stage;
+        // 감각 모으기 앞에서 동공을 여는 판들인지
+        private bool _beforeSenses;
 
         public override bool IsPlaying => _step != Step.Idle;
         public int StageCount => _puzzle.StageCount;
         public int SolvedStages { get; private set; }
         public bool HoldAfterClear { get; set; }
+        /// <summary>감각 모으기 앞에서 마지막 판까지 풀어 동공이 다 깨졌는지</summary>
+        public bool HasOpened => _step == Step.Opened;
 
         void Start()
         {
@@ -43,10 +48,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 씬에 꺼 둔 한붓그리기를 켜고 그 눈의 판들로 시작한다. 다른 컴포넌트의 Start보다 먼저, Awake에서 부른다.
-        /// stages를 사용하며, 퍼즐의 판 목록과 이 오브젝트가 켜져 있는지를 바꾼다.
+        /// stages와 beforeSenses(감각 모으기 앞에서 동공만 여는지)를 사용하며, 퍼즐의 판 목록, _beforeSenses, 이 오브젝트가 켜져 있는지를 바꾼다.
         /// </summary>
-        public void Open(IrisStrokeStage[] stages)
+        public void Open(IrisStrokeStage[] stages, bool beforeSenses)
         {
+            _beforeSenses = beforeSenses;
             _puzzle.UseStages(stages);
             _puzzle.Locked = true;
             gameObject.SetActive(true);
@@ -83,6 +89,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 단계가 끝났으면 다음 단계로 넘긴다. 처음에는 화면이 밝아지기를 기다리고, 판을 푼 뒤에는 깨짐, 목소리와 조각, 단서 읽기 순서이고, 마지막 판이었으면 판독기로 돌아간다.
+        /// 감각 모으기 앞에서는 깨짐 뒤 바로 다음 판으로 넘기고, 마지막 판이었으면 동공이 열린 채 멈춘다.
         /// 동공, 그림, 목소리의 상태와 HoldAfterClear, 판 수를 사용하며, _step과 씬 전환 상태를 바꾼다.
         /// </summary>
         private void Advance()
@@ -95,6 +102,11 @@ namespace EyeMaze
                     break;
                 case Step.Breaking:
                     if (_seal.IsBreaking || _shatter.IsPlaying) return;
+                    if (_beforeSenses)
+                    {
+                        _step = _stage + 1 >= StageCount ? Step.Opened : Step.Idle;
+                        return;
+                    }
                     _voice.Play(_stage);
                     _step = Step.Voice;
                     break;

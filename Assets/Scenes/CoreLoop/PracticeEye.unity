@@ -4687,6 +4687,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SenseGather
   _camera: {fileID: 999399851}
+  _orbMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   _innerRadius: 1.1
   _outerRadius: 2.5
   _spacing: 0.75
@@ -4700,7 +4701,6 @@ MonoBehaviour:
   _appearSeconds: 1.4
   _flashSeconds: 0.5
   _absorbDelay: 0.6
-  _absorbSeconds: 0.8
   _font: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   _fontSize: 1.6
   _textColor: {r: 0.95, g: 0.93, b: 0.88, a: 1}

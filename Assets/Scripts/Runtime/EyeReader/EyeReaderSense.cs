@@ -1,20 +1,19 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 고른 눈의 감각 모으기를 눈 속 장면에 잇는다. 화면이 밝아지고 초점이 맞으면 감각 조각들이 동공에서 퍼져 나온다. 동공은 봉인하지 않고 원래 모습으로 둔다.
-    /// 상황 하나를 다 모으면 조각들이 기억 문장 하나로 합쳐지고, 마음의 목소리가 둘레에 떠다닌다. 넘기면 문장이 접히며 조각이 파편 칸으로 날아가고 단서를 읽는다.
-    /// 모든 상황을 찾으면 모은 기억 문장들을 한 번 띄운 뒤 판독기로 돌아간다. 단서와 진행도, 두 창은 EyeReaderInMaze가 다른 퍼즐과 똑같이 맡는다.
+    /// 판독기에서 고른 눈의 감각 모으기를 눈 속 장면에 잇는다. 화면이 밝아지고 초점이 맞으면 감각 조각들이 동공 자리에서 퍼져 나온다. 동공은 그리지 않아 가운데가 비어 있다.
+    /// 상황 하나를 다 모으면 조각들이 붙인 자리에서 빛으로 풀리고, 그 자리에 조각이 맺히며 마음의 목소리가 둘레에 떠다닌다. 아래 창이 올라와 기억 문장(조사 글)이 적히고, 넘기면 조각이 파편 칸으로 날아가고 단서를 읽는다.
+    /// 모든 상황을 찾으면 판독기로 돌아간다. 조사 글, 단서와 진행도, 두 창은 EyeReaderInMaze와 PupilVoice가 미로와 똑같이 맡는다.
     /// </summary>
     public class EyeReaderSense : MonoBehaviour, IPeekPuzzle
     {
-        private enum Step { Arriving, Idle, Sentence, Folding, Reading, Recap, Done }
+        private enum Step { Arriving, Idle, Inspecting, Reading, Done }
 
         [Header("연결")]
         [SerializeField] private SenseGather _gather;
-        [Tooltip("눈의 동공. 감각 모으기 동안 봉인 없이 원래 동공만 보이고, 기억 문장이 있는 동안에는 감춘다")]
+        [Tooltip("눈의 동공. 감각 모으기 동안 봉인과 원래 동공을 모두 감춘다")]
         [SerializeField] private PupilSeal _seal;
         [Tooltip("동공에서 나오는 목소리와 조각")]
         [SerializeField] private PupilVoice _voice;
@@ -23,7 +22,6 @@ namespace EyeMaze
 
         private Step _step = Step.Arriving;
         private SenseSet _set;
-        private int _situation;
 
         public int StageCount => _set.Situations.Length;
         public int SolvedStages { get; private set; }
@@ -31,18 +29,13 @@ namespace EyeMaze
 
         void Start()
         {
-            _seal.Bare();
-            _voice.QuietText = true;
-            _gather.Rejected += _seal.Twitch;
+            _seal.Empty();
+            _voice.GrowsFragment = true;
         }
-
-        void OnDestroy() => _gather.Rejected -= _seal.Twitch;
 
         void Update()
         {
             _gather.Locked = _step != Step.Idle || _sceneFlow.IsLeaving || ModalInput.Blocks(Modal.Clues);
-            // 흰 동공 위에서는 문장이 보이지 않아 문장이 있는 동안 동공을 감춘다.
-            _seal.ShowPupil(!_gather.CoversPupil);
             Advance();
         }
 
@@ -58,8 +51,8 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 단계가 끝났으면 다음 단계로 넘긴다. 처음에는 화면이 밝아지기를 기다려 조각을 띄운다.
-        /// 상황을 찾으면 기억 문장과 목소리, 넘기면 문장 접기와 조각 날리기, 단서 읽기 순서이고, 남은 상황이 없으면 모은 문장을 띄운 뒤 판독기로 돌아간다.
-        /// 감각 모으기, 목소리의 상태, 넘기기 입력, HoldAfterClear를 사용하며, _step, SolvedStages, 씬 전환 상태를 바꾼다.
+        /// 상황이 풀리면 그 자리에서 조각과 목소리, 아래 창의 조사 글, 조각 날리기, 단서 읽기 순서이고, 남은 상황이 없으면 판독기로 돌아간다.
+        /// 감각 모으기, 목소리의 상태, HoldAfterClear를 사용하며, _step, SolvedStages, 다른 조각의 투명함, 목소리 자리, 씬 전환 상태를 바꾼다.
         /// </summary>
         private void Advance()
         {
@@ -67,24 +60,23 @@ namespace EyeMaze
             {
                 case Step.Arriving:
                     if (_sceneFlow.IsArriving) return;
-                    _gather.Show(_set, EyeReaderProgress.CarriedFragments);
+                    _gather.Show(_set);
                     _step = Step.Idle;
                     break;
                 case Step.Idle:
-                    if (!_gather.TakeSolved(out _situation)) return;
+                    if (!_gather.TakeSolved(out int situation, out Vector3 at)) return;
                     SolvedStages++;
-                    _voice.Play(_situation);
-                    _step = Step.Sentence;
+                    // 조각과 목소리가 묶음이 풀린 자리에서 나오고, 글을 읽는 동안 다른 조각은 비켜 둔다.
+                    _gather.Dimmed = true;
+                    _voice.Anchor = at;
+                    _voice.Play(situation);
+                    _step = Step.Inspecting;
                     break;
-                case Step.Sentence:
-                    if (!_gather.IsSentenceShown || !AdvancePressed()) return;
-                    _gather.FoldSentence();
-                    _voice.Release();
-                    _step = Step.Folding;
-                    break;
-                case Step.Folding:
+                case Step.Inspecting:
+                    if (_voice.IsPlaying) return;
+                    _gather.Dimmed = false;
                     // 단서를 보이는 쪽이 HoldAfterClear를 켤 틈을 주려고 한 프레임 뒤부터 확인한다.
-                    if (!_voice.IsPlaying && !_gather.IsFolding) _step = Step.Reading;
+                    _step = Step.Reading;
                     break;
                 case Step.Reading:
                     if (HoldAfterClear) return;
@@ -93,29 +85,10 @@ namespace EyeMaze
                         _step = Step.Idle;
                         return;
                     }
-                    _gather.ShowRecap();
-                    _step = Step.Recap;
-                    break;
-                case Step.Recap:
-                    if (_gather.IsRecapping) return;
                     _step = Step.Done;
                     _sceneFlow.Finish();
                     break;
             }
-        }
-
-        /// <summary>
-        /// 이번 프레임에 기억 문장을 넘기는 입력이 들어왔는지 구한다. 단서 창이 입력을 막는 동안은 무시한다.
-        /// 키보드, 게임패드, 클릭 입력을 사용하며, 눌렸으면 true를 반환한다.
-        /// </summary>
-        private static bool AdvancePressed()
-        {
-            if (ModalInput.Blocks(Modal.Clues)) return false;
-            Keyboard keyboard = Keyboard.current;
-            Gamepad pad = Gamepad.current;
-            return (keyboard != null && keyboard.spaceKey.wasPressedThisFrame)
-                   || (pad != null && pad.buttonSouth.wasPressedThisFrame)
-                   || AdvanceClick.PressedThisFrame();
         }
     }
 }
