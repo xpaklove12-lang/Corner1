@@ -79,6 +79,7 @@ namespace EyeMaze
         private AudioSource _memoryMusic;
         private float _memoryStartedAt;
         private float _musicStartedAt;
+        private float _greetingFadeAt = float.PositiveInfinity;
 
         void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
 
@@ -98,8 +99,9 @@ namespace EyeMaze
                 if (_greetingMusic != null && _greetingMusic.isPlaying)
                 {
                     float fade = Mathf.SmoothStep(0f, 1f, (now - _musicStartedAt) / _settings.MusicFadeSeconds);
+                    fade *= 1f - Mathf.SmoothStep(0f, 1f, (now - _greetingFadeAt) / _settings.GreetingFadeOutSeconds);
                     _greetingMusic.volume = fade * gain * _settings.MusicLevel * Mathf.Max(0f, Mathf.Cos(angle));
-                    if (mix >= 1f) _greetingMusic.Stop();
+                    if (mix >= 1f || now >= _greetingFadeAt + _settings.GreetingFadeOutSeconds) _greetingMusic.Stop();
                 }
             }
             for (int i = _pending.Count - 1; i >= 0; i--)
@@ -266,7 +268,12 @@ namespace EyeMaze
         public void NoteSceneLine(string sceneId)
         {
             string scene = SceneManager.GetActiveScene().name;
-            if (sceneId == EndingScript.Greet && scene == _settings.GreetingScene) StartGreetingMusic();
+            if (scene == _settings.GreetingScene)
+            {
+                if (sceneId == EndingScript.Greet) StartGreetingMusic();
+                if (sceneId == "music:fade") _greetingFadeAt = Time.unscaledTime;
+                if (sceneId == "music:stop" && _greetingMusic != null) _greetingMusic.Stop();
+            }
             if (!_settings.TryGetSceneLineCue(sceneId, scene, out SoundCue cue, out SoundSettings.LineTextTiming timing)) return;
             // 새 줄 소리를 내기 전에 앞 줄 소리와 그 줄의 글 기다림을 풀고, 이 줄이 뜬 프레임을 적도록 추가
             CutSceneLineSound(true);
@@ -282,7 +289,6 @@ namespace EyeMaze
             if (_memoryMusic != null) _memoryMusic.Stop();
             if (_greetingMusic != null) _greetingMusic.Stop();
             if (memory) EnterDaltonMemory();
-            else StartGreetingMusic();
         }
 #endif
 
@@ -294,6 +300,7 @@ namespace EyeMaze
             if (_greetingMusic.isPlaying) return;
             _greetingMusic.volume = 0f;
             _musicStartedAt = Time.unscaledTime;
+            _greetingFadeAt = float.PositiveInfinity;
             _greetingMusic.Play();
         }
 

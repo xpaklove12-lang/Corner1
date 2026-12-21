@@ -1436,18 +1436,6 @@ Enter  확인     마우스 클릭
 
 화살표에 빛을 쏴서 표적 쪽으로 꺾으세요.
 
-## ui iris.tearFill
-
-바깥 고리의 빛으로 물결이 일렁이는 원을 채우세요.
-
-## ui iris.tearBend
-
-반대편에서 온 빛을 눈물로 꺾어 표적에 맞추세요.
-
-## ui iris.tearAim
-
-눈물을 채운 채 두 표적에 빛을 맞추세요.
-
 ## ui iris.beamKeys
 
 W S  고리 선택     A D  회전     R  초기화

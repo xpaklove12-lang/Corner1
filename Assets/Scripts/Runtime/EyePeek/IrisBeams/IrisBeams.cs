@@ -17,8 +17,6 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _firstStage = 1;
         [SerializeField, Range(0.1f, 0.49f)] private float _blockHalfWidth = 0.28f;
         [SerializeField, Min(0.05f)] private float _holdInterval = 0.24f;
-        [SerializeField, Min(0.05f)] private float _tearFillSeconds = 0.42f;
-        [SerializeField, Min(0.05f)] private float _tearDrainSeconds = 0.26f;
 
         [Header("동공 안으로 넘어가는 시간 (초)")]
         [Tooltip("표적을 남기고 선이 풀려 동공으로 흡수될 때까지")]
@@ -41,15 +39,11 @@ namespace EyeMaze
         private int _bentRing;
         private int _previousBentRing;
         private bool _firstFrame;
-        private float _tearLevel;
 
         private IrisBeamStage Current => _stages[_stage];
         private RingMaze Maze => _view.Maze;
-        private string Prompt => Current.HasTear
-            ? (_tearLevel < 1f ? "iris.tearFill" : _bentRing < 0 ? "iris.tearBend" : "iris.tearAim")
-            : Current.HasDeflector ? "iris.beamBend" : "iris.beamAim";
+        private string Prompt => Current.HasDeflector ? "iris.beamBend" : "iris.beamAim";
         private bool Last => _stage + 1 == _stages.Length;
-        private bool HasGimmick => Current.HasDeflector || Current.HasTear;
         private int First => Mathf.Clamp(_firstStage - 1, 0, _stages.Length - 1);
 
         /// <summary>player와 선택적인 consultation을 연결하고 상담은 stage부터, 단독 실행은 지정한 판부터 조작을 시작한다.</summary>
@@ -68,7 +62,7 @@ namespace EyeMaze
             if (_stages.Length == 0) return;
             IrisBeamStage stage = _stages[First];
             if (stage.Layout.RingCount < 2 || stage.Layout.NodeCount != stage.Layout.RingCount ||
-                stage.Goals.Length == 0 || ((stage.HasDeflector || stage.HasTear) && stage.DeflectorRing >= stage.Layout.RingCount)) return;
+                stage.Goals.Length == 0 || (stage.HasDeflector && stage.DeflectorRing >= stage.Layout.RingCount)) return;
             Begin(First);
             DrawPaths();
             _labels.Preview(_stage, _stages.Length, Prompt);
@@ -85,14 +79,13 @@ namespace EyeMaze
             _lit = new bool[Current.Goals.Length];
             _previousLit = new bool[_lit.Length];
             _firstFrame = true;
-            _tearLevel = 0f;
             _view.Prepare(Current, _blockHalfWidth);
-            if (HasGimmick && !deferBend) _view.CreateDeflector(Current);
+            if (Current.HasDeflector && !deferBend) _view.CreateDeflector(Current);
         }
 
         void Update()
         {
-            if (!_player.IsOnNode || _inPassage || (HasGimmick && !_view.DeflectorVisible)) return;
+            if (!_player.IsOnNode || _inPassage || (Current.HasDeflector && !_view.DeflectorVisible)) return;
             Keyboard kb = Keyboard.current;
             if (_solved)
             {
@@ -184,7 +177,7 @@ namespace EyeMaze
         void LateUpdate()
         {
             if (!_player.IsOnNode || _inPassage) return;
-            if (HasGimmick && !_view.DeflectorVisible)
+            if (Current.HasDeflector && !_view.DeflectorVisible)
             {
                 DrawPaths();
                 StartCoroutine(RevealBend());
@@ -199,7 +192,7 @@ namespace EyeMaze
         {
             DrawPaths();
             if (Maze.IsTurning || _dragging) return;
-            bool complete = System.Array.IndexOf(_lit, false) < 0 && (!Current.HasTear || _bentRing >= 0);
+            bool complete = System.Array.IndexOf(_lit, false) < 0;
             if (!_firstFrame && !complete)
             {
                 if (_bentRing >= 0 && _bentRing != _previousBentRing)
@@ -240,7 +233,7 @@ namespace EyeMaze
             if (_consultation != null)
             {
                 yield return _consultation.Read(_stage, _stages.Length, _view);
-                if (!final && _stages[_stage + 1].HasTear) GameSound.EnterDaltonMemory();
+                if (!final && _stage == 0) GameSound.EnterDaltonMemory();
             }
             yield return AnimateGem(0.5f, 1f);
             if (!final)
@@ -250,7 +243,7 @@ namespace EyeMaze
             }
             _view.StartOpening(final);
             bool returning = final && _consultation != null;
-            bool noticeBend = !final && HasGimmick;
+            bool noticeBend = !final && Current.HasDeflector;
             if (!returning) _labels.Show(_stage, _stages.Length, final, Prompt);
             for (float elapsed = 0f; elapsed < _openSeconds; elapsed += Time.deltaTime)
             {
@@ -280,23 +273,12 @@ namespace EyeMaze
         {
             _inPassage = true;
             _labels.SetVisibility(0f);
-            if (Current.HasTear)
-            {
-                yield return new WaitForSeconds(_view.TearDelay);
-                Coroutine notice = _consultation != null ? StartCoroutine(_consultation.NoticeTear()) : null;
-                yield return _view.FormTear(Current);
-                DrawPaths();
-                if (notice != null) yield return notice;
-            }
-            else
-            {
-                yield return _view.FocusSurge(Current);
-                _view.CreateDeflector(Current);
-                DrawPaths();
-                GameSound.Play(SoundCue.SoulWarp, 0.45f);
-                yield return _view.Dissipate();
-                if (_consultation != null) yield return _consultation.NoticeBend();
-            }
+            yield return _view.FocusSurge(Current);
+            _view.CreateDeflector(Current);
+            DrawPaths();
+            GameSound.Play(SoundCue.SoulWarp, 0.45f);
+            yield return _view.Dissipate();
+            if (_consultation != null) yield return _consultation.NoticeBend();
             _labels.Show(_stage, _stages.Length, false, Prompt);
             _labels.SetVisibility(1f);
             _inPassage = false;
@@ -313,29 +295,18 @@ namespace EyeMaze
             _view.ShowGem(to, _consultation != null);
         }
 
-        /// <summary>빛이 닿는 동안 눈물을 채우고 끊기면 비운다. 공급이 있고 가득 찼을 때만 굴절을 허용한다.</summary>
-        private bool FillTear(bool fed)
-        {
-            float seconds = fed ? _tearFillSeconds : _tearDrainSeconds;
-            _tearLevel = Mathf.MoveTowards(_tearLevel, fed ? 1f : 0f, Time.deltaTime / seconds);
-            _view.DrawTear(_tearLevel);
-            return fed && _tearLevel >= 1f;
-        }
-
-        /// <summary>눈물에 닿는 빛을 먼저 정하고 각 고리의 실제 경로와 켜진 표적 목록을 갱신한다.</summary>
+        /// <summary>고리별 광선 경로를 계산하고 켜진 표적을 갱신한다.</summary>
         private void DrawPaths()
         {
             System.Array.Clear(_lit, 0, _lit.Length);
             _bentRing = -1;
             bool visible = _view.DeflectorVisible;
-            int source = visible ? Current.TearSource(Maze, _blockHalfWidth) : -1;
-            bool bend = visible && (!Current.HasTear || FillTear(source >= 0));
             for (int ring = 0; ring < Current.Layout.RingCount; ring++)
             {
-                IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius, visible, bend);
+                IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius, visible);
                 if (path.Bend.HasValue) _bentRing = ring;
                 if (path.Target >= 0) _lit[path.Target] = true;
-                _view.DrawRay(ring, path, ring == source);
+                _view.DrawRay(ring, path);
             }
             _view.LightTargets(_lit);
         }

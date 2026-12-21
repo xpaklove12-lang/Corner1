@@ -199,11 +199,16 @@ speaker: player
 
 ```dialogue
 pose: Default
+trigger: music:fade
 ```
 
 "지금 배에 큰 문제가 생겼어. 휴머노이드들이 우리 머릿속에 심은 칩을 강제로 업데이트했거든."
 
 #### reply
+
+```dialogue
+trigger: music:stop
+```
 
 "그 뒤로 매일같이 사람들이 이상한 짓을 해."
 
@@ -213,7 +218,11 @@ pose: Default
 pose: Hesitant
 ```
 
-"집단 성교를 한다니까. 그러고는 애들이 계속 태어나고 있어."
+"집단 투신, 그리고 집단 성교 같은 비정상적인 행동들을 하고 있어."
+
+#### reply
+
+"그러고는 애들이 계속 태어나고 있어."
 
 #### reply
 

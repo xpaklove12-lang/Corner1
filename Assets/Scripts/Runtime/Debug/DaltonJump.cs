@@ -6,7 +6,7 @@ namespace EyeMaze
 {
     internal enum DaltonStep
     {
-        None, Opening, Greeting, Anger, Tears, Refraction, AfterIris, Mix, Injection, AfterInjection, Record
+        None, Opening, Greeting, Anger, SecondMemory, Refraction, AfterIris, Mix, Injection, AfterInjection, Record
     }
 
     /// <summary>F1에서 고른 구간까지 건너뛸 때 필요한 상담 상태를 다음 씬에 한 번 전달한다.</summary>

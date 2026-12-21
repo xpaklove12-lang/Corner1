@@ -15,7 +15,7 @@ namespace EyeMaze
         private static readonly float[] TIME_SCALES = { 0f, 0.5f, 1f, 2f, 4f };
         private static readonly string[] DALTON_STEPS =
         {
-            "기상 · 어이!", "달튼 등장", "01   첫 번째 기억", "02   눈물", "03   분노와 굴절",
+            "기상 · 어이!", "달튼 등장", "01   첫 번째 기억", "02   두 번째 기억", "03   분노와 굴절",
             "눈에서 나온 뒤", "약품 제조", "목 뒤 주입", "주입 후 대화", "컴퓨터와 상담 기록"
         };
         private bool _showAllScenes;

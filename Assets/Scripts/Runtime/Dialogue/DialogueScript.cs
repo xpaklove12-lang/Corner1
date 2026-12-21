@@ -75,6 +75,7 @@ namespace EyeMaze
         // speaker 칸에 player를 적은 상황 글과 반응 줄. 책상 화면에서 손님 그림을 어둡게 할 줄이다.
         private readonly HashSet<string> _thoughtLines = new HashSet<string>();
         private readonly Dictionary<string, string> _poses = new Dictionary<string, string>();
+        private readonly Dictionary<string, string> _replyTriggers = new Dictionary<string, string>();
 
         public string Name { get; private set; }
         public IReadOnlyList<Node> Nodes => _nodes;
@@ -102,6 +103,10 @@ namespace EyeMaze
 
         /// <summary>대화 칸의 line에 지정된 인물 표정 키를 반환한다. 지정이 없으면 빈 문자열을 반환한다.</summary>
         internal string PoseFor(string line) => !string.IsNullOrEmpty(line) && _poses.TryGetValue(line, out string pose) ? pose : "";
+
+        /// <summary>반응 줄 line을 표시하기 전에 보낼 소리 신호를 반환한다. 지정하지 않은 줄은 빈 문자열을 반환한다.</summary>
+        internal string ReplyTriggerFor(string line) =>
+            !string.IsNullOrEmpty(line) && _replyTriggers.TryGetValue(line, out string trigger) ? trigger : "";
 
         /// <summary>
         /// 이 대화에서 선택지가 켜는 플래그를 모두 모은다.
@@ -282,6 +287,7 @@ namespace EyeMaze
             string speaker = r["speaker"];
             if (speaker.Length > 0 && speaker != PlayerSpeaker) s.Errors.Add($"{r.Line}행 reply 줄의 speaker는 비우거나 {PlayerSpeaker}(주인공의 생각)만 쓴다: {speaker}");
             if (speaker == PlayerSpeaker) s._thoughtLines.Add(line);
+            if (r["trigger"].Length > 0) s._replyTriggers[line] = r["trigger"];
             choice.Response = choice.Response.Length == 0 ? line : choice.Response + "\n" + line;
         }
 

@@ -48,9 +48,6 @@ namespace EyeMaze
             yield return ReadLines(followUp, view);
         }
 
-        /// <summary>눈물이 맺히기 시작할 때 대사 원본의 첫 독백과 빛을 채우는 방법을 순서대로 보여 준다.</summary>
-        internal IEnumerator NoticeTear() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:tear"));
-
         /// <summary>굴절 벽이 보이는 순간 대사 원본에서 해당 장면을 찾아 주인공의 독백을 보여 준다.</summary>
         internal IEnumerator NoticeBend() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:bend"));
 

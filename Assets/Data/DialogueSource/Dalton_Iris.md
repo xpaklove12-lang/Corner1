@@ -60,16 +60,6 @@ trigger: iris:hurry
 
 아…! 안 돼! 빨리 다음, 다음 내면을 봐야 돼! 또 뭐가 있지?
 
-## scene tear
-
-```dialogue
-trigger: iris:tear
-```
-
-달튼의 눈에 무언가 맺혔는데 저건 뭐지 눈물인가..?
-
-바깥 고리의 빛으로 저 원을 채워 보자. 그러면 반대편에서 오는 빛이 여기서 꺾일 것 같다.
-
 ## scene kona
 
 ```dialogue

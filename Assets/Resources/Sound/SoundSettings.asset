@@ -714,6 +714,7 @@ MonoBehaviour:
   _memoryLevel: 0.13
   _crossfadeSeconds: 6
   _musicFadeSeconds: 4
+  _greetingFadeOutSeconds: 2.4
   _sceneLines:
   - _sceneId: special
     _sceneName: 

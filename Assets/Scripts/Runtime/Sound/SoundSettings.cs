@@ -204,6 +204,7 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _crossfadeSeconds = 6f;
         [SerializeField, Range(0f, 1f)] private float _musicLevel = 0.18f;
         [SerializeField, Min(0.1f)] private float _musicFadeSeconds = 4f;
+        [SerializeField, Min(0.1f)] private float _greetingFadeOutSeconds = 2.4f;
 
         internal string GreetingScene => _greetingScene;
         internal string ConsultationEyeScene => _consultationEyeScene;
@@ -213,6 +214,7 @@ namespace EyeMaze
         internal float CrossfadeSeconds => _crossfadeSeconds;
         internal float MusicLevel => _musicLevel;
         internal float MusicFadeSeconds => _musicFadeSeconds;
+        internal float GreetingFadeOutSeconds => _greetingFadeOutSeconds;
 
         [Header("대사 장면")]
         [Tooltip("대사 장면 글이 화면에 뜰 때 낼 소리")]

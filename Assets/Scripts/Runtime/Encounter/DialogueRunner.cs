@@ -286,7 +286,7 @@ namespace EyeMaze
             // 문 앞 대화의 내 말 한 줄은 바로 다음 장면 글에 덮이지 않도록 넘기기로 보여, 화면에 나온 뒤 기록되게 한다.
             if (lines.Length <= 1 && playerLineFrom < 0)
             {
-                S.Message = (response ?? "") + notes;
+                SetReplyLine((response ?? "") + notes);
                 Messages.Unread = true;
                 _ctx.Client.RevealNameIfSaid(S.Message);
                 LogShownLine(S.Message);
@@ -294,9 +294,17 @@ namespace EyeMaze
                 return;
             }
             lines[lines.Length - 1] += notes;
-            S.Message = _response.Begin(lines, gotoId, logLines);
+            SetReplyLine(_response.Begin(lines, gotoId, logLines));
             _ctx.Client.RevealNameIfSaid(S.Message);
             LogShownLine(S.Message);
+        }
+
+        /// <summary>반응 줄 line의 신호를 먼저 보내고 화면에 표시할 대사를 갱신한다.</summary>
+        private void SetReplyLine(string line)
+        {
+            string trigger = Script?.ReplyTriggerFor(line);
+            if (!string.IsNullOrEmpty(trigger)) GameSound.NoteSceneLine(trigger);
+            S.Message = line;
         }
 
         /// <summary>
@@ -342,7 +350,7 @@ namespace EyeMaze
             if (!IsReadingResponse) return;
             if (_response.TryNext(out string next))
             {
-                S.Message = next;
+                SetReplyLine(next);
                 _ctx.Client.RevealNameIfSaid(S.Message);
                 LogShownLine(S.Message);
                 return;
