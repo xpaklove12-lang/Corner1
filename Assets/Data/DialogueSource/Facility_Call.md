@@ -105,7 +105,7 @@ speaker: player
 pose: Default
 ```
 
-갑자기 눈앞이 아득해지고 가슴이 답답하다.
+갑자기 깨질 듯한 두통이 밀려온다.
 
 ## scene introduce
 
