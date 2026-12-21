@@ -199,15 +199,23 @@ namespace EyeMaze
         // 속마음이 바뀌기 전의 문구들과 바뀌기 시작한 뒤 지난 시간(음수면 바뀌는 중 아님)
         private readonly List<string> _morphFrom = new List<string>();
         private float _morphT = -1f;
+        // 조사 글을 띄우지 않는 때에 넘겼는지
+        private bool _released;
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
+
+        /// <summary>넘긴 뒤 조각이 빛이 되어 파편 칸이나 막대로 가는 중인지</summary>
+        public bool IsLeaving => _phase == Phase.Leaving;
 
         /// <summary>얻은 순서대로 모은 조각 플래그들. 조합에 쓴 조각도 남는다</summary>
         public IReadOnlyList<string> Collected => _collected;
 
         /// <summary>지금 조각에서 나온 빛 가루가 막대에 닿은 정도 (0~1). 다 닿아 모은 조각에 들어가면 0으로 돌아간다</summary>
         public float Delivering => _phase == Phase.Leaving && _dust != null && !_arrived ? _dust.Arrived : 0f;
+
+        /// <summary>조사 글을 대화창에 띄우지 않고 구슬도 넘긴 뒤 압축할 때만 그릴지. 켜면 Release를 부를 때 넘긴 것으로 본다. 감각 모으기처럼 조사 글을 다른 곳에 보이는 퍼즐에서 켠다</summary>
+        public bool QuietText { get; set; }
 
         /// <summary>빛 가루를 막대로 모으지 않고 그 자리에서 흩어져 사라지게 할지. 진행도를 보이지 않는 연습에서 켠다</summary>
         public bool ScatterDust { get; set; }
@@ -277,11 +285,18 @@ namespace EyeMaze
             Finish();
             _stage = stage;
             _t = 0f;
-            // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다.
-            _startSize = _seal.TakeOrb();
+            _released = false;
+            // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다. 조사 글을 띄우지 않는 때에는 깨진 구슬이 없다.
+            _startSize = QuietText ? 0f : _seal.TakeOrb();
             _phase = Phase.Emerging;
             Advance(0f);
         }
+
+        /// <summary>
+        /// 조사 글을 띄우지 않는 때에 장면을 넘긴다. 목소리가 옅어지고 조각이 빛이 되어 파편 칸으로 날아간다. 목소리가 다 나오기 전에 부르면 다 나온 뒤에 넘긴다.
+        /// 입력값은 없으며, _released를 바꾼다.
+        /// </summary>
+        public void Release() => _released = true;
 
         /// <summary>
         /// 스테이지를 풀면 얻는 조각이 정해져 있는지 본다.
@@ -699,10 +714,10 @@ namespace EyeMaze
 
             if (_phase == Phase.Emerging && _t >= ReadAt)
             {
-                OpenText(_stages[_stage].Flag);
+                if (!QuietText) OpenText(_stages[_stage].Flag);
                 _phase = Phase.Reading;
             }
-            else if (_phase == Phase.Reading && !IsTextOpen) BeginLeaving(pupil, unit);
+            else if (_phase == Phase.Reading && (QuietText ? _released : !IsTextOpen)) BeginLeaving(pupil, unit);
 
             float voiceAlpha = 1f;
             if (_phase == Phase.Leaving)
@@ -791,6 +806,12 @@ namespace EyeMaze
             {
                 if (_dust != null) PlaceDust();
                 else PlaceLight(unit);
+                return;
+            }
+            // 조사 글을 다른 곳에 보이는 때에는 넘기기 전까지 구슬을 그리지 않는다.
+            if (QuietText && _phase != Phase.Leaving)
+            {
+                _fragment.enabled = false;
                 return;
             }
             float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));

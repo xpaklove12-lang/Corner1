@@ -16,23 +16,23 @@ MonoBehaviour:
   - _pieces:
     - _sense: 0
       _text: scene.sense.eye01_bread.0
-    - _sense: 1
+    - _sense: 3
       _text: scene.sense.eye01_bread.1
-    - _sense: 2
+    - _sense: 1
       _text: scene.sense.eye01_bread.2
   - _pieces:
     - _sense: 0
       _text: scene.sense.eye01_burn.0
     - _sense: 1
       _text: scene.sense.eye01_burn.1
-    - _sense: 2
+    - _sense: 3
       _text: scene.sense.eye01_burn.2
   - _pieces:
     - _sense: 0
       _text: scene.sense.eye01_cell.0
-    - _sense: 3
+    - _sense: 2
       _text: scene.sense.eye01_cell.1
-    - _sense: 4
+    - _sense: 3
       _text: scene.sense.eye01_cell.2
     - _sense: 1
       _text: scene.sense.eye01_cell.3

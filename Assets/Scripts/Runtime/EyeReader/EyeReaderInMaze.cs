@@ -162,12 +162,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 연습에서는 오른쪽 창을 꺼내지 않는다.
+        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 조사 글을 대화창에 띄우지 않는 퍼즐은 넘긴 순간부터 오른쪽 창을 꺼낸다. 연습에서는 오른쪽 창을 꺼내지 않는다.
         /// 조사 글이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
         /// </summary>
         private void TickWindows()
         {
-            if (_note.IsOpen) _inspecting = true;
+            if (_note.IsOpen || (_pupilVoice.QuietText && _pupilVoice.IsLeaving)) _inspecting = true;
             else if (!_pupilVoice.IsPlaying) _inspecting = false;
             _noteWindow.SetShown(_note.IsOpen);
             _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _puzzle.HoldAfterClear));

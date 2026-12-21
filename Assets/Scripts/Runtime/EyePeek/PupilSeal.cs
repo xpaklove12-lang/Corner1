@@ -163,6 +163,26 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 봉인 없이 원래 동공만 보인다. 구슬과 Core를 숨기고 원래 동공 그림을 켠다. 동공을 깨지 않는 퍼즐에서 쓴다.
+        /// 입력값은 없으며, _phase, 원래 동공 그림의 켜짐, _coreSize, 구슬 그림의 보이는지를 바꾼다.
+        /// </summary>
+        public void Bare()
+        {
+            Hide();
+            _pupilDrawing.enabled = true;
+            _coreSize = 0f;
+        }
+
+        /// <summary>
+        /// 원래 동공 그림을 보이거나 감춘다. 동공 위에 글을 띄우는 동안 감춘다.
+        /// shown을 사용하며, 원래 동공 그림의 켜짐을 바꾼다.
+        /// </summary>
+        public void ShowPupil(bool shown)
+        {
+            if (_pupilDrawing.enabled != shown) _pupilDrawing.enabled = shown;
+        }
+
+        /// <summary>
         /// 깨져 비어 있는 동공을 다시 봉인하기 시작하고, 파편이 다 맺힐 때까지 이어지는 다시 봉인 소리를 낸다. 껍질 조각이 돌아와 맞물리고, 금이 닫히고, 빛 알갱이가 모여들며 반짝이는 파편이 맺힌다.
         /// 입력값은 없으며, _phase, _t, Crack, 원래 동공 그림의 켜짐, Core 크기를 바꾼다.
         /// </summary>

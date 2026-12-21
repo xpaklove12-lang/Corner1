@@ -4703,17 +4703,9 @@ MonoBehaviour:
   _absorbSeconds: 0.8
   _font: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   _fontSize: 1.6
-  _senseSize: 70
   _textColor: {r: 0.95, g: 0.93, b: 0.88, a: 1}
-  _senseNames:
-  - scene.sense.name.0
-  - scene.sense.name.1
-  - scene.sense.name.2
-  - scene.sense.name.3
-  - scene.sense.name.4
   _senseColors:
   - {r: 0.95, g: 0.78, b: 0.45, a: 1}
-  - {r: 1, g: 0.55, b: 0.4, a: 1}
   - {r: 0.6, g: 0.8, b: 1, a: 1}
   - {r: 0.6, g: 0.9, b: 0.65, a: 1}
   - {r: 0.8, g: 0.65, b: 1, a: 1}

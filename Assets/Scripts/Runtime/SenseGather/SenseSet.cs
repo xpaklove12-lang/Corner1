@@ -7,7 +7,7 @@ namespace EyeMaze
     /// <summary>
     /// 감각 조각이 담은 감각의 종류. 판독기 단계가 오를수록 쓸 수 있는 감각이 늘어난다.
     /// </summary>
-    public enum Sense { Smell, Warmth, Touch, Sound, Sight }
+    public enum Sense { Smell, Touch, Sound, Sight }
 
     /// <summary>
     /// 감각 조각 하나. 무슨 감각인지와 그 감각을 적은 글이다.
