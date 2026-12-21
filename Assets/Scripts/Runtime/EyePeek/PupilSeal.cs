@@ -62,6 +62,7 @@ namespace EyeMaze
         /// <summary>껍질에 금이 간 정도 (0~1). 영혼이 동공에 닿은 뒤 플레이어가 올린다</summary>
         public float Crack { get; set; }
         public float Reflection { set => _orb.Reflection = value; }
+        internal float WorldRadius => _pupil.TargetRadius * Mathf.Abs(_pupil.transform.lossyScale.x);
         /// <summary>껍질이 깨지는 중인지</summary>
         public bool IsBreaking => _phase == Phase.Breaking;
         /// <summary>동공이 깨진 채 비어 있어 다시 봉인해야 하는지</summary>

@@ -6016,6 +6016,11 @@ PrefabInstance:
       addedObject: {fileID: 940563456}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
+--- !u!212 &927484054 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5931048664991733616, guid: fac88250840727e48b8f405a68cea8a6, type: 3}
+  m_PrefabInstance: {fileID: 831596959}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &940563455
 GameObject:
   m_ObjectHideFlags: 0
@@ -6446,6 +6451,17 @@ MonoBehaviour:
   _glowMaterial: {fileID: 2100000, guid: 074f109080b54eb5aa3b3618ce1a9a6f, type: 2}
   _glowWidth: 3.6
   _glowOpacity: 0.32
+  _curl: 0.54
+  _threadWidth: 0.043
+  _eyePull:
+    _sclera: {fileID: 927484054}
+    _iris: {fileID: 1976487409}
+    _effect: {fileID: 2100000, guid: 257a49280f637b44e97d5c25b0d8be1c, type: 2}
+    _warp: 1
+    _motionBlur: 0.8
+  _memoryLight: {fileID: 2100000, guid: 092420d6457a62747b3128f22e53d97b, type: 2}
+  _gemRadius: 0.65
+  _collectionRadius: 0.56
 --- !u!114 &1568472098
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6616,6 +6632,8 @@ MonoBehaviour:
   _blockHalfWidth: 0.25
   _holdInterval: 0.24
   _finishDelay: 1.4
+  _gemSeconds: 0.92
+  _openSeconds: 0.85
 --- !u!114 &1568472101
 MonoBehaviour:
   m_ObjectHideFlags: 0

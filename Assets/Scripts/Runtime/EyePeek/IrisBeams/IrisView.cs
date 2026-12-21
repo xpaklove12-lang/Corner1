@@ -30,7 +30,21 @@ namespace EyeMaze
         [SerializeField, Range(1f, 6f)] private float _glowWidth = 3.6f;
         [SerializeField, Range(0f, 1f)] private float _glowOpacity = 0.32f;
 
+        [Header("기억 조각과 동공 전환")]
+        [Tooltip("표적 끝에서 동공으로 감겨 들어가는 정도")]
+        [SerializeField, Range(0.15f, 0.72f)] private float _curl = 0.54f;
+        [SerializeField, Min(0.01f)] private float _threadWidth = 0.043f;
+        [SerializeField] private IrisEyePull _eyePull = new IrisEyePull();
+        [SerializeField] private Material _memoryLight;
+        [SerializeField, Min(0.05f)] private float _gemRadius = 0.65f;
+        [Tooltip("마지막에 조각을 배치할 반경을 홍채 반경의 비율로 정한다.")]
+        [SerializeField, Range(0.35f, 0.8f)] private float _collectionRadius = 0.56f;
+
         private readonly List<LineRenderer> _blocks = new List<LineRenderer>();
+        private readonly Dictionary<int, IrisMemoryGem> _gems = new Dictionary<int, IrisMemoryGem>();
+        private Transform _drawing;
+        private IrisPassage _passage;
+        private IrisMemoryGem _reward;
         private LineRenderer[] _rays;
         private LineRenderer[] _glows;
         private LineRenderer[] _targets;
@@ -53,16 +67,15 @@ namespace EyeMaze
         /// <summary>stage의 시작 배치와 가림막 반폭 halfWidth를 읽어 원래 미로의 노드와 선을 배치한다.</summary>
         internal void Prepare(IrisBeamStage stage, float halfWidth)
         {
-            if (_paths != null) Destroy(_paths.gameObject);
-            _paths = new GameObject("광선과 표적").transform;
-            _paths.SetParent(Maze.transform, false);
-            _paths.gameObject.SetActive(false);
             int count = stage.Layout.RingCount;
             var radii = new float[count];
             for (int ring = 0; ring < count; ring++)
                 radii[ring] = Maze.MazeOuterRadius * Mathf.Lerp(_outer, _inner, ring / (float)(count - 1));
 
-            Maze.DrawLayout(stage.Layout, radii);
+            _drawing = Maze.DrawLayout(stage.Layout, radii);
+            _paths = new GameObject("광선과 표적").transform;
+            _paths.SetParent(_drawing, false);
+            _paths.gameObject.SetActive(false);
             Maze.SelectedRing = 0;
             if (_seal != null) _seal.Show();
             _rays = new LineRenderer[count];
@@ -193,12 +206,81 @@ namespace EyeMaze
                 Shapes.SetColor(_targets[i], lit[i] ? _connected : off);
         }
 
-        /// <summary>연결이 완료되면 고리 선택을 풀고 기존 동공의 봉인 해제 연출을 시작한다.</summary>
-        internal void OpenPupil()
+        /// <summary>현재 판의 점등된 표적과 동공 반경을 읽어 전환을 준비하고 고리 선택을 해제한다.</summary>
+        internal void StartPassage()
         {
             Maze.SelectedRing = -1;
-            if (_seal != null) _seal.Break();
+            float radius = _seal != null ? _seal.WorldRadius / Mathf.Abs(Maze.transform.lossyScale.x) : Maze.PupilRadius;
+            _passage = new IrisPassage(Maze, _drawing, _targets, radius, _connected, _glowMaterial, _order, _curl, _threadWidth);
         }
+
+        /// <summary>전환 진행률 t에 맞춰 표적이 풀리는 구간과 눈이 휘었다 돌아오는 모습을 그린다.</summary>
+        internal void Pull(float t)
+        {
+            _passage.Pull(t);
+            _eyePull.Draw(t);
+        }
+
+        /// <summary>푼 판 stage에 해당하는 결정 모형을 한 번만 저장한다. 마지막 판 final은 수집 결과가 열릴 때 봉인을 깬다.</summary>
+        internal void Collect(int stage, bool final)
+        {
+            if (_seal != null) _seal.Empty();
+            if (!final) GameSound.Play(SoundCue.PupilBreak);
+            if (!_gems.TryGetValue(stage, out _reward))
+            {
+                _reward = new IrisMemoryGem(stage, Maze.transform, _memoryLight, _order + 8);
+                _gems.Add(stage, _reward);
+            }
+        }
+
+        /// <summary>획득 진행률 t로 중앙 결정의 크기와 회전, 주위를 감싸는 빛을 갱신한다.</summary>
+        internal void ShowGem(float t)
+        {
+            _passage.Charge(t);
+            float rise = Mathf.SmoothStep(0f, 1f, t / 0.32f);
+            float sink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.74f, 1f, t));
+            _reward.Place(Vector3.zero, _gemRadius * rise * (1f - sink), t);
+        }
+
+        /// <summary>마지막 판 final이면 기억 구슬을 열고, 나머지는 새 판의 그림을 작게 감춰 동공에서 출발하게 한다.</summary>
+        internal void StartOpening(bool final)
+        {
+            if (!final) _passage.PrepareNext(_drawing);
+            else if (_seal != null)
+            {
+                _seal.Show();
+                _seal.Break();
+            }
+        }
+
+        /// <summary>확장 진행률 t로 동공을 열고 새 고리 또는 마지막 판 final의 보유 조각을 배치한다.</summary>
+        internal void Expand(float t, bool final)
+        {
+            _passage.Expand(t);
+            if (final)
+            {
+                float spread = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.08f, 0.94f, t));
+                foreach (var pair in _gems)
+                {
+                    float angle = 90f - pair.Key * 90f - 28f * (1f - spread);
+                    Vector3 point = Shapes.Polar(Maze.MazeOuterRadius * _collectionRadius * spread, angle);
+                    pair.Value.Place(point, _gemRadius * 0.79f * spread, spread * 0.5f);
+                }
+            }
+            if (t >= 1f) _passage = null;
+        }
+
+        /// <summary>처음부터 다시 시작할 때 수집한 조각의 그림을 해제하고 보유 목록을 비운다.</summary>
+        internal void ClearGems()
+        {
+            foreach (IrisMemoryGem gem in _gems.Values) gem.Release();
+            _gems.Clear();
+            _reward = null;
+        }
+
+        void OnDisable() => _eyePull.Restore();
+
+        void OnDestroy() => ClearGems();
 
         /// <summary>화면의 pointer를 미로 중심 기준 로컬 위치로 변환해 반환한다.</summary>
         internal Vector2 BoardPoint(Vector2 pointer)

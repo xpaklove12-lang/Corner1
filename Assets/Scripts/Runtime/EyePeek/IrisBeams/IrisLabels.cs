@@ -47,6 +47,14 @@ namespace EyeMaze
         }
 #endif
 
+        /// <summary>판 전환의 표시 비율 alpha로 번호와 안내, 조작키를 함께 숨기거나 다시 드러낸다.</summary>
+        internal void SetVisibility(float alpha)
+        {
+            _stage.canvasRenderer.SetAlpha(alpha);
+            _prompt.canvasRenderer.SetAlpha(alpha);
+            _keys.canvasRenderer.SetAlpha(alpha);
+        }
+
         /// <summary>문제 번호 stage, 총 개수 total, 성공 여부 solved와 굴절 벽 유무 hasDeflector로 현재 언어의 안내를 갱신한다.</summary>
         internal void Show(int stage, int total, bool solved, bool hasDeflector)
         {

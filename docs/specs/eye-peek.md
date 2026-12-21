@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-46`
+접두어 `PEEK` · 다음 번호 `PEEK-48`
 
 `EyeMazeTest` 씬에서 미로 만남과 따로, 손님의 눈을 들여다보는 새 기믹을 실험한다. 눈 그림만 함께 쓰고 흐름은 이 영역의 매니저가 맡는다.
 
@@ -209,7 +209,16 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 - 발사점과 흰 가림막은 소속 고리와 함께 돈다. 빛은 동공을 통과해 맞은편으로 나아간다. 도중에 만난 가림막이나 다른 발사점에 멈추고, 빛끼리는 서로 통과한다.
 - 네 번째 판에서는 빛을 화살표 꼬리 쪽으로 보내 표적 쪽으로 꺾어야 한다. 반대로 들어오면 막힌다. 꺾인 빛도 앞에 있는 장애물에 멈춘다.
 - 막히거나 빗나간 빛은 붉고, 표적에 닿은 빛과 해당 표적은 청록색이다. 광선 주변은 옅게 번지며 회전 중에도 광선은 표적 원에서 끝난다.
-- 회전과 드래그가 끝난 뒤 모든 표적이 동시에 켜져야 봉인이 풀린다. 다음 문제가 있으면 자동으로 넘어간다. R은 현재 문제를 다시 시작하고 마지막 문제를 푼 뒤에는 처음으로 돌아간다.
+- 회전과 드래그가 끝난 뒤 모든 표적이 동시에 켜지면 고리와 노드, 가림막, 광선과 안내가 사라진다. 켜진 표적의 원호는 차례로 가는 곡선이 되어 동공까지 그어지고 꼬리가 뒤따라 들어간다.
+- 선이 빨려 들어가는 동안 흰자와 홍채 고리만 안쪽으로 휘며 짧은 잔상이 남는다. 배경, 나디아, 표적의 선과 글자에는 변형이 없다. 조각이 나타날 때 눈은 원래 모습으로 돌아온다.
+- 기억의 조각이 맺힌 뒤 동공이 홍채 크기까지 열리면서 안쪽 고리부터 다음 판이 나타난다. 전환 중에는 조작을 받지 않는다. R은 현재 문제를 다시 시작하고 마지막 판의 결과 화면에서는 처음으로 돌아간다.
+
+### 빛 연결 실험의 기억 조각 (PEEK-47)
+
+한 판을 풀면 동공 경계가 흐려지고 빛이 겹쳐 기억 조각 하나가 맺힌다. 가장자리는 주변으로 번지고 빛의 결이 천천히 흐른다. 첫 판부터 차례로 붉은 마름모의 루비, 세로로 긴 녹색 에메랄드, 푸른 타원의 사파이어, 물방울 형태의 금빛 토파즈를 얻는다. 조각에는 이야기나 대사를 붙이지 않는다.
+
+- 푼 판의 조각은 이번 플레이 동안 보관한다. 진행 중인 판을 다시 시작해도 앞에서 얻은 조각은 유지된다.
+- 마지막 판을 마치면 기억 구슬 주위에 이번에 얻은 조각들이 남는다. 여기서 R로 첫 판으로 돌아가면 수집 목록이 비워진다.
 
 ## 자세히
 
@@ -220,6 +229,9 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 - `PEEK-45`는 `Assets/Scenes/Experiments/IrisBeams.unity` 안의 카메라, 눈, 나디아와 고리로 독립 실행한다. 링 미로의 Edit Preview를 켜 두면 편집 중에도 Scene과 Game 뷰에 시작 판이 보인다. `월드 > 빛 연결`에서 First Stage로 시작 판을 고른다. Keep Eyes Open을 켜면 호흡과 머리카락은 움직이고 나디아와 미로의 깜박임은 멈춘다.
 - Stages에서 고리는 바깥부터 센다. 고리마다 같은 번호의 회전 노드를 안쪽 방향으로 하나씩 두고, Walls에는 가림막 칸, Goals에는 고정 표적 칸을 넣는다. 한 바퀴는 12칸이다. Deflector Ring과 Deflector Sector로 화살표를 배치하며 Exit Offset이 0이면 굴절 벽이 없다. Iris View에서 광선 굵기와 번짐 폭, 불투명도를 정한다.
+- 같은 오브젝트의 Iris Beams에서 Finish Delay는 해결부터 흡수까지, Gem Seconds는 보석을 보여 주는 시간, Open Seconds는 동공이 열리는 시간이다. Iris View의 Curl과 Thread Width는 곡선의 휘어짐과 두께다. 확대는 판의 그림 묶음에만 적용한다.
+- Iris View의 Eye Pull에서 Warp와 Motion Blur를 조절한다. 흰자와 홍채는 각각 가운데 피벗인 원화 전체를 쓴다. 전환이 끝나거나 비활성화되면 두 그림의 원래 재질을 복원한다.
+- `PEEK-47`은 Iris View의 Gem Radius로 크기를, Collection Radius로 마지막 배치 반경을 조절한다. IrisMemoryLight 재질의 Glow는 번짐의 세기, Flow는 빛의 흐름 속도다. First Stage를 바꾸면 건너뛴 판의 조각은 비어 있다.
 
 - `PEEK-40` 세 번째와 다섯 번째 판의 원본 에셋에서 조건과 대체 판을 정한다. 대체 판은 배치만 제공한다. 대화가 끝나고 등장 대기 중일 때 한 번 더 판을 결정한다. 재시도에 쓰는 조합 결과는 입구마다 달라야 한다.
 
@@ -277,7 +289,8 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-31 | `RingMazeGuide.TryRoute`, `RingMazeHint.Refresh`, `RingMazeHint.Paint` |
 | PEEK-39 | `RingMemoryFork.Reached`, `FragmentFusion.SelectExit`, `RingMazeHint.ReadInput`, `RingMazeHint.Paint`, `Assets/Prefabs/EyePeek/RingMaze.prefab` |
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
-| PEEK-45 | `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |
+| PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
+| PEEK-45 | `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `IrisBeams.PassStage`, `IrisTargetStroke.Draw`, `IrisPassage.Pull`, `IrisPassage.Expand`, `IrisEyePull.Draw`, `IrisEyePull.shader`, `IrisLabels.SetVisibility`, `PupilSeal.WorldRadius`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |
 | PEEK-42 | `MemoryComparison.ShowView`, `ShowMatched`, `ShowJudgment`, `Read`, `FragmentFusion.Advance`, `EyeMazeTest`의 기억 대조와 판단 보기, `Flags.md`, `Facility_Maze.md`, `UI.md`의 `compare.*` |
 | PEEK-41 | `ClientTalk.Enter`, `RingMazeStage.ResolveLayout`, `Facility_Maze.md`의 `gate2_count`, `Nadia06Rescue` |
 | PEEK-40 | `RingMazeStage.ResolveLayout`, `RingMaze.RefreshWaitingLayout`, `RingMaze.RememberedExit`, `RingMazePlayer.AdvanceSet`, `RingMazePlayer.ResumeAfterSet`, `Nadia02`, `Nadia03Open`, `Nadia05Open`, `Facility_Maze.md`, `Flags.md`, `UI.md`, `ClientTalk.Expression`, `SmileDissolve` |

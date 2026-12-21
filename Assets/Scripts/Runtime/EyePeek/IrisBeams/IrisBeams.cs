@@ -1,3 +1,5 @@
+using System.Collections;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -15,12 +17,17 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _firstStage = 1;
         [SerializeField, Range(0.1f, 0.49f)] private float _blockHalfWidth = 0.28f;
         [SerializeField, Min(0.05f)] private float _holdInterval = 0.24f;
+
+        [Header("동공 안으로 넘어가는 시간 (초)")]
+        [Tooltip("표적을 남기고 선이 풀려 동공으로 흡수될 때까지")]
         [SerializeField, Min(0.1f)] private float _finishDelay = 1.4f;
+        [SerializeField, Min(0.1f)] private float _gemSeconds = 0.92f;
+        [SerializeField, Min(0.1f)] private float _openSeconds = 0.85f;
 
         private RingMazePlayer _player;
         private int _stage;
         private bool _solved;
-        private float _finishedFor;
+        private bool _inPassage;
         private int _held;
         private float _repeat;
         private bool _dragging;
@@ -74,14 +81,15 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!_player.IsOnNode) return;
+            if (!_player.IsOnNode || _inPassage) return;
             Keyboard kb = Keyboard.current;
             if (_solved)
             {
-                _finishedFor += Time.deltaTime;
-                if (_finishedFor < _finishDelay) return;
-                if (!Last) Begin(_stage + 1);
-                else if (kb != null && kb.rKey.wasPressedThisFrame) Begin(0);
+                if (kb != null && kb.rKey.wasPressedThisFrame)
+                {
+                    _view.ClearGems();
+                    Begin(0);
+                }
                 return;
             }
 
@@ -164,9 +172,9 @@ namespace EyeMaze
 
         void LateUpdate()
         {
-            if (!_player.IsOnNode) return;
+            if (!_player.IsOnNode || _inPassage) return;
             if (!_solved) Connect();
-            _labels.Show(_stage, _stages.Length, _solved, Current.HasDeflector);
+            if (!_inPassage) _labels.Show(_stage, _stages.Length, _solved, Current.HasDeflector);
         }
 
         /// <summary>현재 발사점에서 표적까지 경로를 다시 그린다. 회전과 드래그가 끝났을 때 모든 표적이 켜졌으면 봉인을 연다.</summary>
@@ -192,8 +200,48 @@ namespace EyeMaze
             (_previousLit, _lit) = (_lit, _previousLit);
             if (!complete) return;
             _solved = true;
-            _finishedFor = 0f;
-            _view.OpenPupil();
+            StartCoroutine(PassStage());
+        }
+
+        /// <summary>푼 판의 표적을 흡수하고 해당 기억 조각을 보여 준다. 동공이 다 열린 뒤 다음 판이나 최종 결과에서 입력을 다시 받는다.</summary>
+        private IEnumerator PassStage()
+        {
+            _inPassage = true;
+            bool final = Last;
+            _view.StartPassage();
+            for (float elapsed = 0f; elapsed < _finishDelay; elapsed += Time.deltaTime)
+            {
+                float t = elapsed / _finishDelay;
+                _view.Pull(t);
+                _labels.SetVisibility(1f - Mathf.SmoothStep(0f, 1f, t * 5f));
+                yield return null;
+            }
+            _labels.SetVisibility(0f);
+            _view.Pull(1f);
+            _view.Collect(_stage, final);
+            for (float elapsed = 0f; elapsed < _gemSeconds; elapsed += Time.deltaTime)
+            {
+                _view.ShowGem(elapsed / _gemSeconds);
+                yield return null;
+            }
+            _view.ShowGem(1f);
+            if (!final)
+            {
+                Begin(_stage + 1);
+                DrawPaths();
+            }
+            _view.StartOpening(final);
+            _labels.Show(_stage, _stages.Length, final, Current.HasDeflector);
+            for (float elapsed = 0f; elapsed < _openSeconds; elapsed += Time.deltaTime)
+            {
+                float t = elapsed / _openSeconds;
+                _view.Expand(t, final);
+                _labels.SetVisibility(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 0.96f, t)));
+                yield return null;
+            }
+            _view.Expand(1f, final);
+            _labels.SetVisibility(1f);
+            _inPassage = false;
         }
 
         /// <summary>현재 배치의 고리마다 빛을 추적해 선과 연결된 표적 목록을 갱신한다.</summary>

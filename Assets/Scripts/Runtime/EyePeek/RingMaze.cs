@@ -250,8 +250,8 @@ namespace EyeMaze
             DrawLayout(_stages[stage].ResolveLayout());
         }
 
-        /// <summary>layout에 맞게 고리를 초기화한다. trackRadii가 있으면 각 반지름에 노드와 회전선을 함께 놓는다.</summary>
-        internal void DrawLayout(RingMazeLayout layout, float[] trackRadii = null)
+        /// <summary>layout과 선택적인 고리 반지름 trackRadii로 고리를 초기화하고 판 전환에 쓸 그림 묶음을 반환한다.</summary>
+        internal Transform DrawLayout(RingMazeLayout layout, float[] trackRadii = null)
         {
             _trackRadii = trackRadii;
             _activeLayout = layout;
@@ -260,6 +260,7 @@ namespace EyeMaze
             BuildLines();
             ResetTurns();
             _gone = 0;
+            return _drawing.transform;
         }
 
         /// <summary>현재 배치의 index에 해당하는 노드 그림을 반환한다.</summary>
