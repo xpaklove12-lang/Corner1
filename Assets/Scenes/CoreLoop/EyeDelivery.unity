@@ -28757,8 +28757,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrowMessage
   _reader: {fileID: 1920456842}
-  _case: {fileID: 11400000, guid: 76a07f52a0154d9a96713646f7c0771e, type: 2}
+  _cases:
+  - {fileID: 11400000, guid: 76a07f52a0154d9a96713646f7c0771e, type: 2}
+  - {fileID: 11400000, guid: afb180e933884da0abc012f5c82d3322, type: 2}
   _text: {fileID: 1834000008}
+  _flow: {fileID: 437357333}
+  _endScene: Title
   _notice: 
   _darkenSeconds: 0.8
   _letterSeconds: 0.07

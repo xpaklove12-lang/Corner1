@@ -99,6 +99,8 @@ namespace EyeMaze
         [Header("메시지")]
         [Tooltip("이 눈 주인의 이름을 맞히면 판독기 화면에 나오는 까마귀의 말. 한 칸이 한 번에 나오는 글이다")]
         [SerializeField, SceneText(2)] private string[] _message = new string[0];
+        [Tooltip("메시지를 다 보면 게임이 끝나는 마지막 사건인지. 마지막 사건은 지도 장소와 단서를 비워 둔다")]
+        [SerializeField] private bool _endsGame;
 
         [Header("지도")]
         [Tooltip("지도에 찍을 수 있는 장소들. 목록에 나오는 순서다")]
@@ -116,6 +118,7 @@ namespace EyeMaze
 
         public int Eye => _eye;
         public string[] Message => _message;
+        public bool EndsGame => _endsGame;
         public MapPlace[] Places => _places;
         public int Answer => _answer;
         public MapClue[] Clues => _clues;

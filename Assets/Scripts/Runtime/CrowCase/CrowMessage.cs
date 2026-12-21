@@ -8,7 +8,7 @@ namespace EyeMaze
     /// <summary>
     /// 까마귀가 눈 주인의 이름으로 잠가 둔 메시지를 판독기 화면에 글자로 띄운다. 이름을 찾은 순간의 장면이 끝나면 판독기가 부른다.
     /// 주변이 다시 어두워지고, 메시지가 한 칸씩 지직거리며 적힌다. 누르면 다음 칸으로 넘어가고, 알림 문구가 있으면 마지막에 그것을 적는다.
-    /// 다 보면 사건에 본 것으로 적고 판독기를 돌려준다.
+    /// 다 보면 사건에 본 것으로 적고 판독기를 돌려준다. 마지막 사건이면 판독기를 돌려주지 않고 어두운 채 끝 씬으로 넘어간다.
     /// </summary>
     public class CrowMessage : MonoBehaviour
     {
@@ -17,10 +17,16 @@ namespace EyeMaze
         [Header("연결")]
         [Tooltip("메시지가 나오는 판독기")]
         [SerializeField] private EyeReader _reader;
-        [Tooltip("메시지가 담긴 까마귀 사건. 사건의 눈 주인 이름을 맞혔을 때만 나온다")]
-        [SerializeField] private CrowCase _case;
+        [Tooltip("메시지가 담긴 까마귀 사건들. 사건마다 그 눈 주인의 이름을 맞혔을 때 나온다")]
+        [SerializeField] private CrowCase[] _cases = new CrowCase[0];
         [Tooltip("메시지를 적는 글")]
         [SerializeField] private TMP_Text _text;
+        [Tooltip("마지막 사건의 메시지 뒤 끝 씬으로 넘기는 게임 흐름")]
+        [SerializeField] private GameFlow _flow;
+
+        [Header("끝")]
+        [Tooltip("마지막 사건의 메시지를 다 보면 부를 씬 이름. 빌드 설정에 들어 있어야 한다. 비우면 어두운 화면에 머문다")]
+        [SerializeField] private string _endScene = "Title";
 
         [Header("문구")]
         [Tooltip("메시지 뒤에 마지막으로 나오는 알림. 비우면 메시지만 나온다")]
@@ -65,6 +71,8 @@ namespace EyeMaze
         // 메시지를 연 클릭으로 바로 넘기지 않도록 기억하는 시작 프레임
         private int _startFrame;
         private Vector2 _home;
+        // 지금 메시지를 보이는 사건
+        private CrowCase _case;
 
         /// <summary>메시지가 나오는 중인지</summary>
         public bool IsPlaying => _step != Step.None;
@@ -100,11 +108,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 이름을 맞힌 눈에 아직 보지 않은 까마귀의 메시지가 있으면 보이기 시작한다.
-        /// eye(이름을 맞힌 눈의 판독기 자리 번호)와 사건의 눈 번호, 본 여부를 사용하며, 시작했으면 true를 반환하고 장면의 상태를 바꾼다.
+        /// eye(이름을 맞힌 눈의 판독기 자리 번호)와 사건들의 눈 번호, 본 여부를 사용하며, 시작했으면 true를 반환하고 _case와 장면의 상태를 바꾼다.
         /// </summary>
         public bool Begin(int eye)
         {
-            if (_step != Step.None || eye != _case.Eye || CrowCaseProgress.IsMessageSeen(_case)) return false;
+            if (_step != Step.None) return false;
+            _case = FindCase(eye);
+            if (_case == null) return false;
             _line = 0;
             _startFrame = Time.frameCount;
             _text.text = "";
@@ -112,6 +122,17 @@ namespace EyeMaze
             GameSound.Play(_openSound);
             Enter(Step.Darken);
             return true;
+        }
+
+        /// <summary>
+        /// 판독기 자리의 눈에 걸린 사건 가운데 메시지를 아직 보지 않은 것을 찾는다.
+        /// eye와 _cases, 사건마다의 본 여부를 사용하며, 찾은 사건이나 없으면 null을 반환한다.
+        /// </summary>
+        private CrowCase FindCase(int eye)
+        {
+            foreach (CrowCase crowCase in _cases)
+                if (crowCase.Eye == eye && !CrowCaseProgress.IsMessageSeen(crowCase)) return crowCase;
+            return null;
         }
 
         /// <summary>
@@ -167,18 +188,24 @@ namespace EyeMaze
 
         /// <summary>
         /// 글을 흐리게 지우며 주변을 밝히고, 다 지우면 메시지를 본 것으로 적고 판독기를 돌려준다.
-        /// _time과 _fadeSeconds를 사용하며, 글의 진하기, 판독기 화면 값, 사건의 본 여부, 장면의 단계를 바꾼다.
+        /// 마지막 사건이면 주변을 어두운 채 두고, 판독기를 돌려주지 않은 채 끝 씬으로 넘어간다.
+        /// _time, _fadeSeconds, 사건의 끝 여부, _endScene을 사용하며, 글의 진하기, 판독기 화면 값, 사건의 본 여부, 장면의 단계를 바꾼다.
         /// </summary>
         private void TickFade()
         {
             float part = Mathf.Clamp01(_time / _fadeSeconds);
             _text.alpha = 1f - part;
-            _reader.SetRevealLook(_zoom * (1f - part), _shade * (1f - part), true);
+            if (!_case.EndsGame) _reader.SetRevealLook(_zoom * (1f - part), _shade * (1f - part), true);
             if (part < 1f) return;
             _text.text = "";
             _step = Step.None;
             CrowCaseProgress.MarkMessageSeen(_case);
-            _reader.EndReveal();
+            if (!_case.EndsGame)
+            {
+                _reader.EndReveal();
+                return;
+            }
+            if (!string.IsNullOrEmpty(_endScene)) _flow.BeginCallScene(_endScene);
         }
 
         /// <summary>
