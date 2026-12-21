@@ -10,7 +10,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈 주인의 이름을 맞혀 죽기 전 기억이 열리면 다음 장소의 단서가 목록에 나오고,
+    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈 주인의 이름을 맞혀 죽기 전 기억이 열리면 다음 장소의 단서가 지도 아래 목록에 나오고,
     /// 단서를 고르면 지도에 범위가 그려진다. 범위가 겹치는 장소를 찍고 수사관을 보낼 수 있고, 잠시 뒤 보고가 온다.
     /// 틀린 곳을 정해 둔 횟수만큼 찍으면 징계 통지 뒤 게임오버 창이 뜬다. 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
     /// </summary>
@@ -19,6 +19,13 @@ namespace EyeMaze
     {
         private const int NONE = -1;
         private const string DISPATCH_LINK = "go";
+
+        // 지도에 장소 번호를 찍는 3x5 숫자. 숫자마다 다섯 줄을 위에서부터 세 비트(왼쪽이 높은 비트)로 적는다.
+        private static readonly int[][] DigitRows =
+        {
+            new[] { 7, 5, 5, 5, 7 }, new[] { 2, 6, 2, 2, 7 }, new[] { 7, 1, 7, 4, 7 }, new[] { 7, 1, 7, 1, 7 }, new[] { 5, 5, 7, 1, 1 },
+            new[] { 7, 4, 7, 1, 7 }, new[] { 7, 4, 7, 5, 7 }, new[] { 7, 1, 2, 2, 2 }, new[] { 7, 5, 7, 5, 7 }, new[] { 7, 5, 7, 1, 7 },
+        };
 
         private enum Step { Idle, Travelling, Solved, Dismissed, Over }
 
@@ -37,8 +44,10 @@ namespace EyeMaze
         [Header("글")]
         [SerializeField] private TMP_Text _handleText;
         [SerializeField] private TMP_Text _title;
-        [Tooltip("단서, 장소, 파견을 적는 목록. 줄마다 링크를 단다")]
+        [Tooltip("장소와 파견을 적는 목록. 줄마다 링크를 단다")]
         [SerializeField] private TMP_Text _list;
+        [Tooltip("지도 아래에 다음 장소의 단서를 적는 목록. 줄마다 링크를 단다")]
+        [SerializeField] private TMP_Text _clueList;
         [Tooltip("수사관의 보고와 남은 기회를 적는 칸")]
         [SerializeField] private TMP_Text _status;
         [Tooltip("가리킨 줄 뒤에 까는 바탕. 목록 글보다 뒤에 그려야 한다")]
@@ -117,8 +126,9 @@ namespace EyeMaze
         private Color32[] _pixels;
         private bool[] _shownClues = new bool[0];
         private bool[] _checked = new bool[0];
-        // 가리킨 링크의 번호. 목록에 나온 순서다
+        // 가리킨 링크의 번호(그 목록에 나온 순서)와 그 링크가 있는 목록
         private int _hovered = NONE;
+        private TMP_Text _hoveredText;
         private int _selectedPlace = NONE;
         private string _report;
         private Step _step;
@@ -173,7 +183,7 @@ namespace EyeMaze
                 ReadMouse();
                 ReadBack();
             }
-            else Hover(NONE);
+            else Hover(null, NONE);
 
             if (_panel.IsOpen && !_wasOpen) CloseSidePanels();
             _wasOpen = _panel.IsOpen;
@@ -291,10 +301,14 @@ namespace EyeMaze
             bool onHandle = _panel.CanPress && EyeReaderScreen.Hits(_panel.Handle, ray);
             _panel.PaintHandle(onHandle);
             // 넣어 둔 창은 기계 뒤에 있으므로 누를 수 없다.
-            Hover(_panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_list, _flow.Cam.ViewportToScreenPoint(frame), _flow.Cam) : NONE);
+            Vector3 screen = _flow.Cam.ViewportToScreenPoint(frame);
+            int place = _panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_list, screen, _flow.Cam) : NONE;
+            int clue = _panel.IsOpen && place == NONE ? TMP_TextUtilities.FindIntersectingLink(_clueList, screen, _flow.Cam) : NONE;
+            if (place != NONE) Hover(_list, place);
+            else Hover(_clueList, clue);
             if (!mouse.leftButton.wasPressedThisFrame) return;
             if (onHandle) _panel.SetOpen(!_panel.IsOpen);
-            else if (_hovered != NONE) Press(_list.textInfo.linkInfo[_hovered].GetLinkID());
+            else if (_hovered != NONE) Press(_hoveredText.textInfo.linkInfo[_hovered].GetLinkID());
         }
 
         /// <summary>
@@ -331,12 +345,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 가리킨 링크가 바뀌면 다시 쓰게 한다.
-        /// link(링크 번호, 없으면 -1)를 사용하며, _hovered와 _dirty를 바꾼다.
+        /// text(링크가 있는 목록), link(링크 번호, 없으면 -1)를 사용하며, _hovered, _hoveredText, _dirty를 바꾼다.
         /// </summary>
-        private void Hover(int link)
+        private void Hover(TMP_Text text, int link)
         {
-            if (link == _hovered) return;
+            if (link == NONE) text = null;
+            if (link == _hovered && text == _hoveredText) return;
             _hovered = link;
+            _hoveredText = text;
             _dirty = true;
         }
 
@@ -356,29 +372,41 @@ namespace EyeMaze
             _handleText.text = Strings.Scene(_handleLabel);
             _title.text = Strings.Scene(_titleLabel);
             _list.text = HasClues ? ListText() : "";
+            _clueList.text = HasClues ? ClueText() : "";
             _status.text = StatusText();
             int selectedLink = NONE;
-            if (HasClues && _selectedPlace != NONE) selectedLink = _case.Clues.Length + _selectedPlace;
-            PlaceMark(_hoverMark, _hovered == selectedLink || _step != Step.Idle ? NONE : _hovered);
-            PlaceMark(_selectedMark, selectedLink);
+            if (HasClues && _selectedPlace != NONE) selectedLink = _selectedPlace;
+            bool hoverSelected = _hoveredText == _list && _hovered == selectedLink;
+            PlaceMark(_hoverMark, _hoveredText, hoverSelected || _step != Step.Idle ? NONE : _hovered);
+            PlaceMark(_selectedMark, _list, selectedLink);
             PaintMap();
         }
 
         /// <summary>
-        /// 단서, 장소, 파견 줄의 목록 글을 만든다. 켠 단서는 채운 네모, 다녀와 아무것도 없던 장소는 줄을 긋는다. 이름을 맞히기 전에는 파견 줄 대신 안내 글을 쓴다.
-        /// 사건, _shownClues, _checked, _selectedPlace, _step, 이름을 맞혔는지를 사용하며, 목록 글을 반환한다.
+        /// 지도 아래 단서 줄의 목록 글을 만든다. 켠 단서는 채운 네모로 쓴다.
+        /// 사건과 _shownClues를 사용하며, 목록 글을 반환한다.
+        /// </summary>
+        private string ClueText()
+        {
+            string ink = ColorUtility.ToHtmlStringRGBA(_ink);
+            _builder.Clear();
+            _builder.Append("<color=#").Append(ColorUtility.ToHtmlStringRGBA(_hintInk)).Append('>').Append(Strings.Scene(_cluesLabel)).Append("</color>");
+            for (int i = 0; i < _case.Clues.Length; i++)
+                _builder.Append("\n<link=c").Append(i).Append("><color=#").Append(ink).Append('>').Append(_shownClues[i] ? "■ " : "□ ")
+                    .Append(Strings.Scene(_case.Clues[i].Text)).Append("</color></link>");
+            return _builder.ToString();
+        }
+
+        /// <summary>
+        /// 장소와 파견 줄의 목록 글을 만든다. 다녀와 아무것도 없던 장소는 줄을 긋는다. 이름을 맞히기 전에는 파견 줄 대신 안내 글을 쓴다.
+        /// 사건, _checked, _selectedPlace, _step, 이름을 맞혔는지를 사용하며, 목록 글을 반환한다.
         /// </summary>
         private string ListText()
         {
             string ink = ColorUtility.ToHtmlStringRGBA(_ink);
             string hint = ColorUtility.ToHtmlStringRGBA(_hintInk);
             _builder.Clear();
-            _builder.Append("<color=#").Append(hint).Append('>').Append(Strings.Scene(_cluesLabel)).Append("</color>");
-            for (int i = 0; i < _case.Clues.Length; i++)
-                _builder.Append("\n<link=c").Append(i).Append("><color=#").Append(ink).Append('>').Append(_shownClues[i] ? "■ " : "□ ")
-                    .Append(Strings.Scene(_case.Clues[i].Text)).Append("</color></link>");
-
-            _builder.Append("\n\n<color=#").Append(hint).Append('>').Append(Strings.Scene(_placesLabel)).Append("</color>");
+            _builder.Append("<color=#").Append(hint).Append('>').Append(Strings.Scene(_placesLabel)).Append("</color>");
             for (int i = 0; i < _case.Places.Length; i++)
             {
                 Color color = i == _selectedPlace ? _invertedInk : _checked[i] ? _hintInk : _ink;
@@ -435,8 +463,11 @@ namespace EyeMaze
                 for (int i = 0; i < _case.Places.Length; i++)
                 {
                     Vector2Int at = ToPixel(_case.Places[i].Position);
-                    if (_checked[i]) DrawCross(at, 2, _checkedColor, true);
-                    else DrawBox(at, 1, _placeColor);
+                    Color color = _checked[i] ? _checkedColor : _placeColor;
+                    if (_checked[i]) DrawCross(at, 2, color, true);
+                    else DrawBox(at, 1, color);
+                    // 목록의 번호와 맞춰 볼 수 있게 표시 오른쪽 위에 번호를 찍는다.
+                    DrawNumber(new Vector2Int(at.x + 3, at.y + 1), i + 1, color);
                 }
             if (HasClues && _selectedPlace != NONE) DrawCross(ToPixel(_case.Places[_selectedPlace].Position), 4, _pinColor, false);
             _texture.SetPixels32(_pixels);
@@ -535,6 +566,23 @@ namespace EyeMaze
             Mathf.Clamp(Mathf.RoundToInt(position.y * (_mapPixels - 1)), 0, _mapPixels - 1));
 
         /// <summary>
+        /// 3x5 숫자로 수를 찍는다. 숫자 사이는 한 화소 띄운다.
+        /// at(첫 숫자의 왼쪽 아래 화소), number, color, DigitRows를 사용하며, _pixels를 바꾼다.
+        /// </summary>
+        private void DrawNumber(Vector2Int at, int number, Color color)
+        {
+            string digits = number.ToString();
+            for (int d = 0; d < digits.Length; d++)
+            {
+                int[] rows = DigitRows[digits[d] - '0'];
+                for (int row = 0; row < rows.Length; row++)
+                    for (int bit = 0; bit < 3; bit++)
+                        // 그림의 y는 아래에서 위로 늘므로 위 줄을 가장 높은 화소에 둔다.
+                        if ((rows[row] & (4 >> bit)) != 0) SetPixel(at.x + d * 4 + bit, at.y + 4 - row, color);
+            }
+        }
+
+        /// <summary>
         /// 가운데에서 반지름만큼의 네모를 칠한다.
         /// at, half(반지름 화소 수), color를 사용하며, _pixels를 바꾼다.
         /// </summary>
@@ -581,14 +629,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 목록의 한 링크 줄 뒤에 바탕을 깐다. 링크가 없으면 바탕을 숨긴다.
-        /// mark(바탕 그림), link(링크 번호, 없으면 -1), 목록 글과 _markPadding을 사용하며, 바탕의 자리, 크기, 보이는지를 바꾼다.
+        /// mark(바탕 그림), text(링크가 있는 목록), link(링크 번호, 없으면 -1), _markPadding을 사용하며, 바탕의 자리, 크기, 보이는지를 바꾼다.
         /// </summary>
-        private void PlaceMark(Image mark, int link)
+        private void PlaceMark(Image mark, TMP_Text text, int link)
         {
             mark.enabled = link != NONE;
             if (link == NONE) return;
-            _list.ForceMeshUpdate();
-            TMP_TextInfo info = _list.textInfo;
+            text.ForceMeshUpdate();
+            TMP_TextInfo info = text.textInfo;
             if (link >= info.linkCount)
             {
                 mark.enabled = false;
@@ -596,8 +644,8 @@ namespace EyeMaze
             }
             Extents extents = info.lineInfo[info.characterInfo[info.linkInfo[link].linkTextfirstCharacterIndex].lineNumber].lineExtents;
             RectTransform rect = mark.rectTransform;
-            Vector2 min = rect.parent.InverseTransformPoint(_list.transform.TransformPoint(extents.min));
-            Vector2 max = rect.parent.InverseTransformPoint(_list.transform.TransformPoint(extents.max));
+            Vector2 min = rect.parent.InverseTransformPoint(text.transform.TransformPoint(extents.min));
+            Vector2 max = rect.parent.InverseTransformPoint(text.transform.TransformPoint(extents.max));
             Rect area = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
             rect.localPosition = area.center;
             rect.sizeDelta = area.size + _markPadding * 2f;

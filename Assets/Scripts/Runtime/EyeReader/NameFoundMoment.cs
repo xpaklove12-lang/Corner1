@@ -78,7 +78,7 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _sceneDelay = 1.5f;
         [Tooltip("상황 글이 나타나는 시간")]
         [SerializeField, Min(0.05f)] private float _textSeconds = 0.5f;
-        [Tooltip("상황 글이 여러 줄인 마지막 순간(죽기 전 기억)에서 한 줄이 나오고 다음 줄이 나오기까지의 시간. 여러 줄이면 줄이 다 나온 뒤에 마음의 소리가 나온다")]
+        [Tooltip("상황 글이 여러 줄인 마지막 순간(죽기 전 기억)에서 한 줄이 머무는 시간. 줄은 같은 자리에서 하나씩 바뀌어 나오고, 줄이 다 나온 뒤에 마음의 소리가 나온다")]
         [SerializeField, Min(0.05f)] private float _sceneLineSeconds = 1.6f;
         [Tooltip("동공이 열리며 불빛과 글이 꺼지는 시간")]
         [SerializeField, Min(0.05f)] private float _stillSeconds = 1.3f;
@@ -138,8 +138,10 @@ namespace EyeMaze
         private Step _step = Step.None;
         // 지금 단계가 시작된 뒤의 시간
         private float _time;
-        // 마지막 순간 상황 글의 줄 수
+        // 마지막 순간 상황 글의 줄들과 그 수, 지금 보이는 줄
+        private string[] _sceneLines = new string[0];
         private int _sceneLineCount = 1;
+        private int _shownSceneLine = -1;
         private EyeSocket _eye;
         private string _owner = "";
         // 이름을 입력한 클릭으로 바로 건너뛰지 않도록 기억하는 시작 프레임
@@ -206,7 +208,9 @@ namespace EyeMaze
             _near = 0f;
             _fire = 0f;
             _sceneLine.text = Strings.Scene(eye.LastScene);
-            _sceneLineCount = Mathf.Max(1, _sceneLine.text.Split('\n').Length);
+            _sceneLines = _sceneLine.text.Split('\n');
+            _sceneLineCount = Mathf.Max(1, _sceneLines.Length);
+            _shownSceneLine = -1;
             _thoughtLine.text = Strings.Scene(eye.LastThought);
             HideLines();
             GameSound.Play(_hushSound);
@@ -319,30 +323,21 @@ namespace EyeMaze
         private float LastDuration => _sceneLineCount > 1 ? VoiceStart + Mathf.Max(_textSeconds, _lastSeconds - _sceneDelay) : _lastSeconds;
 
         /// <summary>
-        /// 여러 줄인 상황 글을 위에서부터 한 줄씩 나타나게 한다. 글 전체는 보이게 두고 아직 나올 차례가 아닌 줄의 글자를 투명하게 한다.
-        /// _time, _sceneLineSeconds, _textSeconds를 사용하며, 상황 글의 진하기와 글자 색을 바꾼다.
+        /// 여러 줄인 상황 글을 같은 자리에서 한 줄씩 바꿔 보인다. 줄마다 나타났다가 다음 줄이 나오기 전에 사라지고, 마지막 줄은 남는다. 글 칸의 높이가 한 줄이라 화면 밖으로 나가지 않는다.
+        /// _time, _sceneLines, _sceneLineSeconds, _textSeconds를 사용하며, 상황 글의 내용과 진하기, _shownSceneLine을 바꾼다.
         /// </summary>
         private void RevealSceneLines()
         {
-            _sceneLine.alpha = 1f;
-            _sceneLine.ForceMeshUpdate();
-            TMP_TextInfo info = _sceneLine.textInfo;
-            int line = 0;
-            for (int c = 0; c < info.characterCount; c++)
+            int line = Mathf.Clamp(Mathf.FloorToInt(_time / _sceneLineSeconds), 0, _sceneLineCount - 1);
+            if (line != _shownSceneLine)
             {
-                TMP_CharacterInfo ch = info.characterInfo[c];
-                if (ch.character == '\n') line++;
-                if (!ch.isVisible) continue;
-                float shown = Mathf.Clamp01((_time - line * _sceneLineSeconds) / _textSeconds);
-                TMP_MeshInfo mesh = info.meshInfo[ch.materialReferenceIndex];
-                for (int v = 0; v < 4; v++)
-                {
-                    Color32 color = mesh.colors32[ch.vertexIndex + v];
-                    color.a = (byte)(color.a * shown);
-                    mesh.colors32[ch.vertexIndex + v] = color;
-                }
+                _shownSceneLine = line;
+                _sceneLine.text = _sceneLines[line];
             }
-            _sceneLine.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
+            float start = line * _sceneLineSeconds;
+            float alpha = Mathf.Clamp01((_time - start) / _textSeconds);
+            if (line < _sceneLineCount - 1) alpha = Mathf.Min(alpha, Mathf.Clamp01((start + _sceneLineSeconds - _time) / _textSeconds));
+            _sceneLine.alpha = alpha;
         }
 
         /// <summary>
