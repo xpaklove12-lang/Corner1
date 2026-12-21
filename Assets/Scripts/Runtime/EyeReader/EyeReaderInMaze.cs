@@ -7,7 +7,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 퍼즐을 그 눈의 것으로 바꾼다. 그 눈에 한붓그리기가 정해져 있으면 링 미로 대신 한붓그리기를 켠다.
+    /// 판독기에서 고른 눈의 내용을 미로 씬에 이어 준다. 동공에서 나오는 조각과 풀 퍼즐을 그 눈의 것으로 바꾼다. 그 눈에 감각 조각이 정해져 있으면 감각 모으기를, 한붓그리기가 정해져 있으면 한붓그리기를 링 미로 대신 켠다.
     /// 미로를 푸는 동안에는 미로만 보이고, 조각을 조사할 때는 아래 창에 조사 글을, 조사가 끝나면 오른쪽 창에 단서와 진행도 막대를 보인다. 조각의 빛 가루가 막대에 닿는 만큼 진행도가 찬다.
     /// 연습에서는 오른쪽 창과 진행도를 보이지 않고, 빛 가루는 그 자리에서 흩어져 사라진다.
     /// </summary>
@@ -18,6 +18,8 @@ namespace EyeMaze
         [SerializeField] private RingMazePlayer _player;
         [Tooltip("링 미로 대신 푸는 한붓그리기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
         [SerializeField] private EyeReaderStroke _stroke;
+        [Tooltip("링 미로와 한붓그리기 대신 푸는 감각 모으기. 씬에는 꺼 두고, 그런 눈에 들어왔을 때만 켠다")]
+        [SerializeField] private EyeReaderSense _sense;
         [Tooltip("동공에서 나오는 목소리와 조각")]
         [SerializeField] private PupilVoice _pupilVoice;
         [Tooltip("조각 조사 글이 적히는 칸")]
@@ -70,6 +72,14 @@ namespace EyeMaze
         void Awake()
         {
             _puzzle = _player;
+            if (FromReader && EyeReaderProgress.CarriedSenses != null)
+            {
+                // 링 미로가 Start에서 첫 장면을 시작하기 전에 끈다.
+                _maze.gameObject.SetActive(false);
+                _sense.Open(EyeReaderProgress.CarriedSenses);
+                _puzzle = _sense;
+                return;
+            }
             IrisStrokeStage[] strokes = FromReader ? EyeReaderProgress.CarriedStrokes : _practiceStrokes;
             if (strokes.Length > 0)
             {

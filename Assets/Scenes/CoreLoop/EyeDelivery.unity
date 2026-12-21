@@ -20113,6 +20113,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 242365f71a64b634ea5c38b590a887ac, type: 2}
   - {fileID: 11400000, guid: 3c04ce464fe1481f9c07f673145372e4, type: 2}
   - {fileID: 11400000, guid: 8f71986c042c4901b6427ca740e182c4, type: 2}
+  _senses: {fileID: 11400000, guid: feedf28251334989985c3fe3b201c868, type: 2}
   _clues:
   - "\uC0C8\uBCBD\uC5D0 \uBE75\uC744 \uAD7D\uB294\uB2E4"
   - "\uC67C\uC190\uC744 \uC790\uC8FC \uB374\uB2E4"

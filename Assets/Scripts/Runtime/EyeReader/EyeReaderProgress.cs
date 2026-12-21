@@ -48,6 +48,8 @@ namespace EyeMaze
         public static RingMazeStage[] CarriedMazes { get; private set; } = new RingMazeStage[0];
         /// <summary>들어간 눈에서 미로 대신 차례로 푸는 한붓그리기들. 미로를 푸는 눈이면 비어 있다</summary>
         public static IrisStrokeStage[] CarriedStrokes { get; private set; } = new IrisStrokeStage[0];
+        /// <summary>들어간 눈에서 미로와 한붓그리기 대신 모으는 감각 조각들. 정해지지 않은 눈이면 null이다</summary>
+        public static SenseSet CarriedSenses { get; private set; }
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
@@ -68,7 +70,7 @@ namespace EyeMaze
             ReceivedRecords = false;
             VisitedAfterRecords = false;
             _entered = NONE;
-            CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0]);
+            CarryToMaze(new string[0], new string[0], new RingMazeStage[0], new IrisStrokeStage[0], null);
         }
 
         /// <summary>
@@ -134,10 +136,11 @@ namespace EyeMaze
 
         /// <summary>
         /// 미로 씬에 미로를 풀며 얻을 조각과 단서, 풀 미로들을 넘긴다.
-        /// clues(씬 문구 key), fragments(판마다의 조각 플래그), mazes(차례로 풀 미로들), strokes(미로 대신 풀 한붓그리기들. 없으면 빈 목록)를 사용하며, 넘긴 내용을 바꾼다.
+        /// clues(씬 문구 key), fragments(판마다의 조각 플래그), mazes(차례로 풀 미로들), strokes(미로 대신 풀 한붓그리기들. 없으면 빈 목록), senses(둘 대신 모을 감각 조각. 없으면 null)를 사용하며, 넘긴 내용을 바꾼다.
         /// </summary>
-        public static void CarryToMaze(string[] clues, string[] fragments, RingMazeStage[] mazes, IrisStrokeStage[] strokes)
+        public static void CarryToMaze(string[] clues, string[] fragments, RingMazeStage[] mazes, IrisStrokeStage[] strokes, SenseSet senses)
         {
+            CarriedSenses = senses;
             CarriedClues = clues;
             CarriedFragments = fragments;
             CarriedMazes = mazes;

@@ -2205,6 +2205,7 @@ MonoBehaviour:
   _maze: {fileID: 727090944}
   _player: {fileID: 727090945}
   _stroke: {fileID: 306750665}
+  _sense: {fileID: 1700000004}
   _pupilVoice: {fileID: 1197550677}
   _note: {fileID: 609051608}
   _noteWindow: {fileID: 1197550734}
@@ -2927,6 +2928,7 @@ Transform:
   - {fileID: 2138734935}
   - {fileID: 160269468}
   - {fileID: 1385640459}
+  - {fileID: 1700000002}
   - {fileID: 1128342123}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4639,3 +4641,101 @@ SceneRoots:
   - {fileID: 100371203}
   - {fileID: 1270234505}
   - {fileID: 34872911}
+--- !u!1 &1700000001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1700000002}
+  - component: {fileID: 1700000003}
+  - component: {fileID: 1700000004}
+  m_Layer: 0
+  m_Name: "\uAC10\uAC01 \uBAA8\uC73C\uAE30 (Sense Gather)"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1700000002
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700000001}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 100, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1270234505}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1700000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 327e6540e3074ee8a00910da079d4631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SenseGather
+  _camera: {fileID: 999399851}
+  _innerRadius: 1.1
+  _outerRadius: 2.5
+  _spacing: 0.75
+  _lineHeight: 0.5
+  _driftSpeed: 0.07
+  _wander: 0.8
+  _mergeDistance: 0.6
+  _pickMargin: 0.06
+  _bounceSpeed: 1.6
+  _damping: 3
+  _appearSeconds: 1.4
+  _flashSeconds: 0.5
+  _absorbDelay: 0.6
+  _absorbSeconds: 0.8
+  _font: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
+  _fontSize: 1.6
+  _senseSize: 70
+  _textColor: {r: 0.95, g: 0.93, b: 0.88, a: 1}
+  _senseNames:
+  - scene.sense.name.0
+  - scene.sense.name.1
+  - scene.sense.name.2
+  - scene.sense.name.3
+  - scene.sense.name.4
+  _senseColors:
+  - {r: 0.95, g: 0.78, b: 0.45, a: 1}
+  - {r: 1, g: 0.55, b: 0.4, a: 1}
+  - {r: 0.6, g: 0.8, b: 1, a: 1}
+  - {r: 0.6, g: 0.9, b: 0.65, a: 1}
+  - {r: 0.8, g: 0.65, b: 1, a: 1}
+  _mergeColor: {r: 1, g: 0.85, b: 0.5, a: 1}
+  _rejectColor: {r: 1, g: 0.4, b: 0.35, a: 1}
+  _shadowColor: {r: 0, g: 0, b: 0, a: 0.85}
+  _shadowSoftness: 0.6
+  _shadowDilate: 0.5
+  _sortingOrder: 30
+--- !u!114 &1700000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1700000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e932c0cf351346dbb5235ae850651a16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeReaderSense
+  _gather: {fileID: 1700000003}
+  _seal: {fileID: 1197550675}
+  _voice: {fileID: 1197550677}
+  _sceneFlow: {fileID: 2088589430}

@@ -247,6 +247,8 @@ namespace EyeMaze
         public RingMazeStage[] SelectedMazes => _sockets[_selected].Mazes;
         /// <summary>지금 보이는 눈에서 미로 대신 차례로 푸는 한붓그리기들. 미로를 푸는 눈은 비어 있다</summary>
         public IrisStrokeStage[] SelectedStrokes => _sockets[_selected].Strokes;
+        /// <summary>지금 보이는 눈에서 미로와 한붓그리기 대신 모으는 감각 조각들. 정해지지 않은 눈은 null이다</summary>
+        public SenseSet SelectedSenses => _sockets[_selected].Senses;
         /// <summary>지금 보이는 눈의 단서 문구</summary>
         public string[] SelectedClues => Facing.Clues;
         /// <summary>지금 보이는 눈에서 판마다 얻는 조각 플래그</summary>
