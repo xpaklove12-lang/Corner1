@@ -13355,12 +13355,13 @@ MonoBehaviour:
   _strokes:
   - {fileID: 11400000, guid: 599a8f7ebf1141cc95b291997a3f67e3, type: 2}
   - {fileID: 11400000, guid: 374c9c9312294a55b7dd84264aff7142, type: 2}
+  _senses: {fileID: 11400000, guid: 7c43c5da49e641ea9eb46e6ad075849d, type: 2}
   _clues:
-  - "\uD3B8\uC9C0\uB97C \uBA54\uACE0 \uB208\uAE38\uC744 \uAC77\uB294\uB2E4"
-  - "\uC7A5\uAC11\uC758 \uC5C4\uC9C0\uB9CC \uC2E4\uC774 \uB2E4\uB974\uB2E4"
+  - "\uD749\uD130 \uB09C \uC190\uC73C\uB85C \uC0AC\uAC74 \uAE30\uB85D\uC744 \uC801\uB294\uB2E4"
+  - "\uC11C\uB958 \uAC00\uBC29\uC744 \uC624\uB978\uC190\uC5D0 \uB4E0\uB2E4"
   _fragments:
-  - eye02_glass
-  - eye02_name
+  - eye02_desk
+  - eye02_alley
   _owner: "\uC5D0\uB978\uC2A4\uD2B8"
   _ledgerId: eye02
   _voice: 
@@ -15380,45 +15381,15 @@ MonoBehaviour:
   _flow: {fileID: 437357333}
   _voices:
   - _lines:
-    - scene.voicerecord.eye1.1
-    - scene.voicerecord.eye1.3
-    - scene.voicerecord.eye1.0
-    - scene.voicerecord.eye1.2
-    _owner: "\uC774\uACE0\uB974"
-  - _lines:
-    - scene.voicerecord.eye2.2
-    - scene.voicerecord.eye2.0
-    - scene.voicerecord.eye2.1
-    - scene.voicerecord.eye2.3
-    _owner: "\uC2A4\uBCA4"
-  - _lines:
-    - scene.voicerecord.eye3.2
-    - scene.voicerecord.eye3.0
-    - scene.voicerecord.eye3.3
-    - scene.voicerecord.eye3.1
-    _owner: "\uBE44\uC559\uCE74"
-  - _lines:
-    - scene.voicerecord.eye4.3
-    - scene.voicerecord.eye4.1
-    - scene.voicerecord.eye4.2
-    - scene.voicerecord.eye4.0
-    _owner: "\uB098\uC5D8"
-  - _lines:
-    - scene.voicerecord.eye8.0
+    - scene.voicerecord.eye8.3
     - scene.voicerecord.eye8.1
+    - scene.voicerecord.eye8.5
+    - scene.voicerecord.eye8.0
+    - scene.voicerecord.eye8.4
     - scene.voicerecord.eye8.2
+    - scene.voicerecord.eye8.6
     _owner: 
-  - _lines:
-    - scene.voicerecord.eye9.0
-    - scene.voicerecord.eye9.1
-    - scene.voicerecord.eye9.2
-    _owner: 
-  - _lines:
-    - scene.voicerecord.eye10.0
-    - scene.voicerecord.eye10.1
-    - scene.voicerecord.eye10.2
-    _owner: 
-  _firstEye: 3
+  _firstEye: 1
   _names:
   - "\uC774\uACE0\uB974"
   - "\uC2A4\uBCA4"
@@ -15428,6 +15399,7 @@ MonoBehaviour:
   - "\uC624\uD1A0"
   - "\uADF8\uB808\uD0C0"
   - "\uD30C\uBCA8"
+  _pickNames: 0
   _nameLine: {fileID: 752661101}
   _submit: {fileID: 818561825}
   _nameFlight: {fileID: 1025395231}

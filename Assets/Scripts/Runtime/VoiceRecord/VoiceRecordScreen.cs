@@ -49,6 +49,8 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _firstEye;
         [Tooltip("말 속에서 누를 수 있는 이름. 가짜 후보도 모두 적는다")]
         [SerializeField] private string[] _names = new string[0];
+        [Tooltip("음성추출 모듈을 받은 뒤 이름을 이 창의 말 속에서 고르는지. 끄면 말은 추출해 읽기만 하고, 이름은 명단과 기록부에서 판독기 이름 칸에 적는다")]
+        [SerializeField] private bool _pickNames = true;
 
         [Header("기계 화면")]
         [Tooltip("보이는 눈의 이름을 적는 글")]
@@ -202,6 +204,11 @@ namespace EyeMaze
         /// <summary>입력 버튼으로 판정할 수 있는지. 추출하는 중이 아니고, 보이는 눈을 추출했고, 그 눈에 이름이 적혔고, 그 눈의 주인을 아직 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
         private bool CanSubmit => _eye == NONE && _reader.HasEye && VoiceRecordProgress.IsExtracted(Eye) && VoiceRecordProgress.Picks[Eye] != NONE
             && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+
+        void Awake()
+        {
+            EyeReaderProgress.PicksNamesByVoice = _pickNames;
+        }
 
         void Start()
         {

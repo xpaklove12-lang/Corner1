@@ -34,8 +34,10 @@ namespace EyeMaze
         public static bool ReceivedRecords { get; set; }
         /// <summary>면담 기록의 눈들의 주인을 모두 찾은 뒤 동료가 찾아와 말했는지</summary>
         public static bool VisitedAfterRecords { get; set; }
-        /// <summary>이름을 음성 기록에서 고르는 때인지. 음성추출 모듈을 받은 뒤부터 면담 기록의 눈들을 받기 전까지다. 그 밖에는 명단에서 고른다</summary>
-        public static bool NamesByVoice => HasVoiceModule && !ReceivedRecords;
+        /// <summary>음성추출 모듈을 받은 뒤 이름을 음성 기록에서 고르는지. 씬의 음성 기록 창이 정한다</summary>
+        public static bool PicksNamesByVoice { get; set; } = true;
+        /// <summary>이름을 음성 기록에서 고르는 때인지. 음성추출 모듈을 받은 뒤부터 면담 기록의 눈들을 받기 전까지이고, 음성 기록 창이 이름 고르기를 끈 씬에서는 아니다. 그 밖에는 명단과 기록부에서 고른다</summary>
+        public static bool NamesByVoice => HasVoiceModule && !ReceivedRecords && PicksNamesByVoice;
         /// <summary>들어간 눈 번호. 들어간 눈이 없으면 -1이다</summary>
         public static int Entered => _entered;
         /// <summary>판독기의 창을 거쳐 미로에 들어와 있는지. 고른 기계눈이든 교보재든 참이고, 미로 씬을 바로 시작했으면 거짓이다</summary>

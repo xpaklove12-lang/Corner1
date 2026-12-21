@@ -481,7 +481,20 @@ namespace EyeMaze
         /// 보이는 눈이 명단에 없는 눈인지와 미로를 보고 왔는지, 고른 값의 수, _matches를 사용하며, 보고 온 눈에서 추릴 만큼 골랐는데 맞는 사람이 없으면 true를 반환한다. 고른 값이 눈의 주인과 맞는지는 보지 않는다.
         /// </summary>
         private bool FindsUnlisted() =>
-            !EyeReaderProgress.FoundUnlisted && _reader.SelectedSeen && _reader.SelectedUnlisted && !IsTooMany && _matches == 0;
+            !EyeReaderProgress.FoundUnlisted && _reader.SelectedSeen && IsOwnerUnlisted() && !IsTooMany && _matches == 0;
+
+        /// <summary>
+        /// 보이는 눈의 진짜 주인이 명단에 없는지 본다. 주인을 비운 눈과, 명단 밖의 이름을 주인으로 적은 눈이 해당한다.
+        /// 보이는 눈의 주인 이름과 _manifest의 사람들을 사용하며, 명단에 없으면 true를 반환한다.
+        /// </summary>
+        private bool IsOwnerUnlisted()
+        {
+            string owner = _reader.SelectedTrueOwner;
+            if (string.IsNullOrEmpty(owner)) return true;
+            foreach (PassengerManifest.Passenger person in _manifest.Passengers)
+                if (person.Name == owner) return false;
+            return true;
+        }
 
         /// <summary>
         /// 검색 연출을 끝낸 상태로 둔다.

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de4fbd90669548c0ad0d995d6a120b52, type: 3}
+  m_Name: Eye02Senses
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.SenseSet
+  _situations:
+  - _pieces:
+    - _sense: 2
+      _text: scene.sense.eye02_desk.0
+    - _sense: 1
+      _text: scene.sense.eye02_desk.1
+    - _sense: 3
+      _text: scene.sense.eye02_desk.2
+    - _sense: 0
+      _text: scene.sense.eye02_desk.3
+  - _pieces:
+    - _sense: 2
+      _text: scene.sense.eye02_alley.0
+    - _sense: 3
+      _text: scene.sense.eye02_alley.1
+    - _sense: 1
+      _text: scene.sense.eye02_alley.2

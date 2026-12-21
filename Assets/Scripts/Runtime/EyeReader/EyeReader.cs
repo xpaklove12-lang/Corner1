@@ -257,6 +257,8 @@ namespace EyeMaze
         public string[] SelectedFragments => Facing.Fragments;
         /// <summary>지금 보이는 눈의 주인이 명단에 없는지</summary>
         public bool SelectedUnlisted => string.IsNullOrEmpty(_sockets[_selected].Owner);
+        /// <summary>지금 보이는 눈에 정해 둔 진짜 주인 이름. 명단에 없는 사람일 수도 있고, 정하지 않았으면 빈 글이다</summary>
+        public string SelectedTrueOwner => _sockets[_selected].Owner;
         /// <summary>지금 보이는 눈을 보고 돌아왔는지. 돌아온 첫 화면부터 참이다</summary>
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
         /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>
