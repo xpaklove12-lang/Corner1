@@ -31830,7 +31830,7 @@ MonoBehaviour:
   _placeFade: 0.5
   _placeSound: 16
   _sample: {fileID: 1820450003}
-  _sampleLine: 30
+  _sampleLine: 999
   _sampleSeconds: 0.5
 --- !u!114 &2118138532
 MonoBehaviour:
