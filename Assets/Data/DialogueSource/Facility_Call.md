@@ -469,7 +469,7 @@ pose: Rage
 #### reply
 
 ```dialogue
-pose: Default
+pose: Rage
 ```
 
 그때, 달튼의 눈 속에서 무언가 어긋나 있는 게 보였다.
