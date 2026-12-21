@@ -10,8 +10,8 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈의 기억을 다 보면 다음 장소의 단서가 목록에 나오고,
-    /// 단서를 고르면 지도에 범위가 그려진다. 눈 주인의 이름을 맞힌 뒤에는 범위가 겹치는 장소를 찍고 수사관을 보낼 수 있고, 잠시 뒤 보고가 온다.
+    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈 주인의 이름을 맞혀 죽기 전 기억이 열리면 다음 장소의 단서가 목록에 나오고,
+    /// 단서를 고르면 지도에 범위가 그려진다. 범위가 겹치는 장소를 찍고 수사관을 보낼 수 있고, 잠시 뒤 보고가 온다.
     /// 틀린 곳을 정해 둔 횟수만큼 찍으면 징계 통지 뒤 게임오버 창이 뜬다. 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -128,8 +128,8 @@ namespace EyeMaze
         private bool _hadClues;
         private bool _couldDispatch;
 
-        /// <summary>다음 장소의 단서가 나왔는지. 단서가 담긴 눈의 기억을 다 봤을 때다</summary>
-        private bool HasClues => EyeReaderProgress.IsDone(_case.Eye);
+        /// <summary>다음 장소의 단서가 나왔는지. 단서가 담긴 눈의 주인 이름을 맞혀 죽기 전 기억이 열렸을 때다</summary>
+        private bool HasClues => EyeReaderProgress.OwnerOf(_case.Eye).Length > 0;
 
         /// <summary>수사관을 보낼 수 있는지. 단서가 담긴 눈의 주인 이름을 맞혔을 때다(맞힌 이름만 적힌다)</summary>
         private bool CanDispatch => EyeReaderProgress.OwnerOf(_case.Eye).Length > 0;

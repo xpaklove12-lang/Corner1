@@ -78,6 +78,8 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _sceneDelay = 1.5f;
         [Tooltip("상황 글이 나타나는 시간")]
         [SerializeField, Min(0.05f)] private float _textSeconds = 0.5f;
+        [Tooltip("상황 글이 여러 줄인 마지막 순간(죽기 전 기억)에서 한 줄이 나오고 다음 줄이 나오기까지의 시간. 여러 줄이면 줄이 다 나온 뒤에 마음의 소리가 나온다")]
+        [SerializeField, Min(0.05f)] private float _sceneLineSeconds = 1.6f;
         [Tooltip("동공이 열리며 불빛과 글이 꺼지는 시간")]
         [SerializeField, Min(0.05f)] private float _stillSeconds = 1.3f;
         [Tooltip("초록 불이 들어오고 이름이 맞았다는 글이 나와 있는 시간")]
@@ -136,6 +138,8 @@ namespace EyeMaze
         private Step _step = Step.None;
         // 지금 단계가 시작된 뒤의 시간
         private float _time;
+        // 마지막 순간 상황 글의 줄 수
+        private int _sceneLineCount = 1;
         private EyeSocket _eye;
         private string _owner = "";
         // 이름을 입력한 클릭으로 바로 건너뛰지 않도록 기억하는 시작 프레임
@@ -202,6 +206,7 @@ namespace EyeMaze
             _near = 0f;
             _fire = 0f;
             _sceneLine.text = Strings.Scene(eye.LastScene);
+            _sceneLineCount = Mathf.Max(1, _sceneLine.text.Split('\n').Length);
             _thoughtLine.text = Strings.Scene(eye.LastThought);
             HideLines();
             GameSound.Play(_hushSound);
@@ -292,11 +297,12 @@ namespace EyeMaze
         private void TickLast()
         {
             Motion motion = MotionOf(_eye.Feeling);
-            float part = Mathf.Clamp01(_time / _lastSeconds);
+            float part = Mathf.Clamp01(_time / LastDuration);
             float flicker = Mathf.Lerp(_fireLow, 1f, Mathf.PerlinNoise(_time * _fireRate, 0.37f));
-            float emerge = Mathf.SmoothStep(0f, 1f, _time / _emergeSeconds);
+            float emerge = Mathf.SmoothStep(0f, 1f, (_time - VoiceStart) / _emergeSeconds);
             _fire = flicker * Mathf.Clamp01(_time / _textSeconds) * Mathf.Lerp(1f, _voiceFire, emerge);
-            _sceneLine.alpha = Mathf.Clamp01((_time - _sceneDelay) / _textSeconds);
+            if (_sceneLineCount > 1) RevealSceneLines();
+            else _sceneLine.alpha = Mathf.Clamp01((_time - _sceneDelay) / _textSeconds);
             PlaceVoice(emerge);
             float target = Mathf.Lerp(motion.FromSize, motion.ToSize, Mathf.SmoothStep(0f, 1f, part));
             float tremble = motion.Tremble * _eye.FeelingStrength * (Mathf.PerlinNoise(_time * motion.TrembleRate, 7.1f) * 2f - 1f);
@@ -304,6 +310,39 @@ namespace EyeMaze
             float calm = Mathf.SmoothStep(0f, 1f, (_time - _openSeconds) / _calmSeconds);
             _size = Mathf.Lerp(opened, target + tremble, calm);
             if (part >= 1f) Enter(Step.Still);
+        }
+
+        /// <summary>마음의 소리가 떠오르기 시작하는 때. 상황 글이 여러 줄이면 줄이 다 나온 뒤다</summary>
+        private float VoiceStart => _sceneLineCount > 1 ? _sceneLineCount * _sceneLineSeconds : 0f;
+
+        /// <summary>상황 글과 마음의 소리가 나와 있는 시간. 상황 글이 여러 줄이면 줄이 나오는 만큼 길어진다</summary>
+        private float LastDuration => _sceneLineCount > 1 ? VoiceStart + Mathf.Max(_textSeconds, _lastSeconds - _sceneDelay) : _lastSeconds;
+
+        /// <summary>
+        /// 여러 줄인 상황 글을 위에서부터 한 줄씩 나타나게 한다. 글 전체는 보이게 두고 아직 나올 차례가 아닌 줄의 글자를 투명하게 한다.
+        /// _time, _sceneLineSeconds, _textSeconds를 사용하며, 상황 글의 진하기와 글자 색을 바꾼다.
+        /// </summary>
+        private void RevealSceneLines()
+        {
+            _sceneLine.alpha = 1f;
+            _sceneLine.ForceMeshUpdate();
+            TMP_TextInfo info = _sceneLine.textInfo;
+            int line = 0;
+            for (int c = 0; c < info.characterCount; c++)
+            {
+                TMP_CharacterInfo ch = info.characterInfo[c];
+                if (ch.character == '\n') line++;
+                if (!ch.isVisible) continue;
+                float shown = Mathf.Clamp01((_time - line * _sceneLineSeconds) / _textSeconds);
+                TMP_MeshInfo mesh = info.meshInfo[ch.materialReferenceIndex];
+                for (int v = 0; v < 4; v++)
+                {
+                    Color32 color = mesh.colors32[ch.vertexIndex + v];
+                    color.a = (byte)(color.a * shown);
+                    mesh.colors32[ch.vertexIndex + v] = color;
+                }
+            }
+            _sceneLine.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
         }
 
         /// <summary>

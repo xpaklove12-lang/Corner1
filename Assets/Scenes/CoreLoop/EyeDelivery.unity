@@ -20121,11 +20121,9 @@ MonoBehaviour:
   _clues:
   - "\uC0C8\uBCBD\uC5D0 \uBE75\uC744 \uAD7D\uB294\uB2E4"
   - "\uC67C\uC190\uC744 \uC790\uC8FC \uB374\uB2E4"
-  - "\uC885\uC18C\uB9AC\uC640 \uAE30\uCC28\uAC00 \uC9C0\uB098\uB294 \uACF3\uC5D0 \uAC07\uD600 \uC788\uC5C8\uB2E4"
   _fragments:
   - eye01_engine
   - eye01_pipe
-  - eye01_tool
   _owner: "\uB8E8\uCE58\uC544"
   _ledgerId: eye01
   _voice: 
@@ -29116,9 +29114,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -186}
+  m_AnchoredPosition: {x: 0, y: -166}
   m_SizeDelta: {x: 900, y: 40}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1832000007
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -29182,7 +29180,7 @@ MonoBehaviour:
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 2
-  m_VerticalAlignment: 512
+  m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
   m_characterHorizontalScale: 1
