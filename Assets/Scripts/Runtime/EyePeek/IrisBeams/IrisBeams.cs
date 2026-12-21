@@ -41,6 +41,7 @@ namespace EyeMaze
         private bool[] _lit;
         private bool[] _previousLit;
         private float _prismReveal;
+        private bool _noticingPrism;
         private bool _split;
         private int _bentRing;
         private int _previousBentRing;
@@ -87,6 +88,8 @@ namespace EyeMaze
             _lit = new bool[Current.Goals.Length];
             _previousLit = new bool[_lit.Length];
             _prismReveal = entering && Current.HasPrism ? 0f : 1f;
+            _noticingPrism = _prismReveal < 1f && _consultation != null;
+            if (_noticingPrism) _labels.SetVisibility(0f);
             _split = false;
             _firstFrame = true;
             _view.Prepare(Current, _blockHalfWidth);
@@ -95,7 +98,8 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!_player.IsOnNode || _inPassage || _prismReveal < 1f || (Current.HasDeflector && !_view.DeflectorVisible)) return;
+            if (!_player.IsOnNode || _inPassage || _noticingPrism || _prismReveal < 1f ||
+                (Current.HasDeflector && !_view.DeflectorVisible)) return;
             Keyboard kb = Keyboard.current;
             if (_solved)
             {
@@ -194,16 +198,19 @@ namespace EyeMaze
                 return;
             }
             if (!_solved) Connect();
-            if (!_inPassage) _labels.Show(_stage, _stages.Length, _solved, Prompt);
+            if (!_inPassage && !_noticingPrism) _labels.Show(_stage, _stages.Length, _solved, Prompt);
         }
 
         /// <summary>현재 발사점에서 표적까지 경로를 다시 그린다. 회전과 드래그가 끝났을 때 모든 표적이 켜졌으면 봉인을 연다.</summary>
         private void Connect()
         {
             if (_prismReveal < 1f)
+            {
                 _prismReveal = Mathf.MoveTowards(_prismReveal, 1f, Time.deltaTime / _prismRevealSeconds);
+                if (_prismReveal >= 1f && _noticingPrism) StartCoroutine(NoticePrism());
+            }
             DrawPaths();
-            if (Maze.IsTurning || _dragging) return;
+            if (_noticingPrism || Maze.IsTurning || _dragging) return;
             bool complete = System.Array.IndexOf(_lit, false) < 0;
             if (!_firstFrame && !complete)
             {
@@ -261,7 +268,7 @@ namespace EyeMaze
             {
                 float t = elapsed / _openSeconds;
                 _view.Expand(t, final);
-                if (!returning && !noticeBend)
+                if (!returning && !noticeBend && !_noticingPrism)
                     _labels.SetVisibility(Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.48f, 0.96f, t)));
                 yield return null;
             }
@@ -276,8 +283,19 @@ namespace EyeMaze
                 yield return RevealBend();
                 yield break;
             }
-            _labels.SetVisibility(1f);
+            if (!_noticingPrism) _labels.SetVisibility(1f);
             _inPassage = false;
+        }
+
+        /// <summary>현재 눈물을 첫 독백과 함께 확대한다. 마지막 문장을 넘기고 구도가 돌아와야 조작과 안내를 되살린다.</summary>
+        private IEnumerator NoticePrism()
+        {
+            Coroutine approach = StartCoroutine(_view.FocusPrism(Current.PrismPoint(Maze)));
+            yield return _consultation.NoticePrism();
+            yield return approach;
+            yield return _view.LeavePrism();
+            _noticingPrism = false;
+            _labels.SetVisibility(1f);
         }
 
         /// <summary>기본 배치가 드러난 뒤 파동이 모인 곳에 굴절 벽을 만들고 빛을 다시 그린다. 독백이 끝나야 조작을 허용한다.</summary>

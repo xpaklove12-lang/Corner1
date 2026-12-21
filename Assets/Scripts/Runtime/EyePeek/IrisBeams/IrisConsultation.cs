@@ -48,6 +48,9 @@ namespace EyeMaze
             yield return ReadLines(followUp, view);
         }
 
+        /// <summary>눈물이 맺힐 때 달튼의 대본에서 구슬을 발견하는 장면을 찾아 상담사가 두 줄을 읽는 동안 기다린다.</summary>
+        internal IEnumerator NoticePrism() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:prism"));
+
         /// <summary>굴절 벽이 보이는 순간 대사 원본에서 해당 장면을 찾아 주인공의 독백을 보여 준다.</summary>
         internal IEnumerator NoticeBend() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:bend"));
 

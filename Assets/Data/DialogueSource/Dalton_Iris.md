@@ -60,6 +60,16 @@ trigger: iris:hurry
 
 아…! 안 돼! 빨리 다음, 다음 내면을 봐야 돼! 또 뭐가 있지?
 
+## scene prism
+
+```dialogue
+trigger: iris:prism
+```
+
+어? 저 일렁이는 거는 대체 뭐지..?
+
+구슬 안에 물살이 잔잔하게 움직인다.
+
 ## scene kona
 
 ```dialogue

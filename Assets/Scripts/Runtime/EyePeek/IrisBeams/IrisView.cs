@@ -37,6 +37,7 @@ namespace EyeMaze
         [SerializeField, Range(0f, 0.28f)] private float _waveHeight = 0.16f;
         [SerializeField] private Color _water = new Color(0.32f, 0.72f, 1f, 1f);
         [SerializeField] private Color _violet = new Color(0.75f, 0.57f, 1f, 1f);
+        [SerializeField] private IrisPrismFocus _prismFocus = new IrisPrismFocus();
 
         [Header("기억 조각과 동공 전환")]
         [Tooltip("표적 끝에서 동공으로 감겨 들어가는 정도")]
@@ -184,6 +185,12 @@ namespace EyeMaze
             Shapes.SetColor(head, Color.white);
             AttachBlock(head, stage.DeflectorRing);
         }
+
+        /// <summary>현재 판의 눈물 위치 point를 월드 좌표로 옮겨 대화창 위에 확대해 보여 준다.</summary>
+        internal IEnumerator FocusPrism(Vector2 point) => _prismFocus.Approach(_camera, _drawing.TransformPoint(point));
+
+        /// <summary>마지막 독백을 넘긴 뒤 확대 전의 카메라 위치와 크기로 돌아간다.</summary>
+        internal IEnumerator LeavePrism() => _prismFocus.Return();
 
         /// <summary>현재 판의 선과 번짐 재질, 색을 사용해 홍채 안에서만 움직이는 파동을 만든다.</summary>
         private IrisSurge CreateSurge()
@@ -427,7 +434,11 @@ namespace EyeMaze
             _reward = null;
         }
 
-        void OnDisable() => _eyePull.Restore();
+        void OnDisable()
+        {
+            _prismFocus.Restore();
+            _eyePull.Restore();
+        }
 
         void OnDestroy() => ClearGems();
 

@@ -8354,6 +8354,11 @@ MonoBehaviour:
   _waveHeight: 0.16
   _water: {r: 0.32, g: 0.72, b: 1, a: 1}
   _violet: {r: 0.75, g: 0.57, b: 1, a: 1}
+  _prismFocus:
+    _zoom: 4.2
+    _height: 0.61
+    _inSeconds: 0.7
+    _outSeconds: 0.55
   _curl: 0.54
   _threadWidth: 0.043
   _eyePull:
