@@ -13356,12 +13356,15 @@ MonoBehaviour:
   _strokes:
   - {fileID: 11400000, guid: 599a8f7ebf1141cc95b291997a3f67e3, type: 2}
   - {fileID: 11400000, guid: 374c9c9312294a55b7dd84264aff7142, type: 2}
-  _senses: {fileID: 11400000, guid: 7c43c5da49e641ea9eb46e6ad075849d, type: 2}
+  - {fileID: 11400000, guid: 999c6be6dc0a4bd7ad96b9da19d69693, type: 2}
+  _senses: {fileID: 0}
   _clues:
-  - "\uD749\uD130 \uB09C \uC190\uC73C\uB85C \uC0AC\uAC74 \uAE30\uB85D\uC744 \uC801\uB294\uB2E4"
-  - "\uC11C\uB958 \uAC00\uBC29\uC744 \uC624\uB978\uC190\uC5D0 \uB4E0\uB2E4"
+  - "\uD749\uD130 \uB09C \uC624\uB978\uC190\uC73C\uB85C \uC0AC\uAC74 \uAE30\uB85D\uBD80\uB97C \uC801\uB294\uB2E4"
+  - "\uC77C\uACF1 \uBC88\uC9F8 \uAE30\uACC4\uB208\uC744 \uBA3C\uC800 \uB4E4\uC5EC\uB2E4\uBD24\uB2E4"
+  - "\uC0AC\uAC74 \uAE30\uB85D\uC744 \uB298 \uAC00\uBC29\uC5D0 \uB123\uC5B4 \uB2E4\uB154\uB2E4"
   _fragments:
   - eye02_desk
+  - eye02_reader
   - eye02_alley
   _owner: "\uC5D0\uB978\uC2A4\uD2B8"
   _ledgerId: eye02
@@ -20090,13 +20093,15 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 242365f71a64b634ea5c38b590a887ac, type: 2}
   - {fileID: 11400000, guid: 3c04ce464fe1481f9c07f673145372e4, type: 2}
   - {fileID: 11400000, guid: 8f71986c042c4901b6427ca740e182c4, type: 2}
-  _senses: {fileID: 11400000, guid: feedf28251334989985c3fe3b201c868, type: 2}
+  _senses: {fileID: 0}
   _clues:
   - "\uC0C8\uBCBD\uC5D0 \uBE75\uC744 \uAD7D\uB294\uB2E4"
   - "\uC67C\uC190\uC744 \uC790\uC8FC \uB374\uB2E4"
+  - "\uB538\uC5D0\uAC8C \uC904 \uBE75\uC744 \uB530\uB85C \uCC59\uAE34\uB2E4"
   _fragments:
   - eye01_engine
   - eye01_pipe
+  - eye01_bread_wrap
   _owner: "\uB8E8\uCE58\uC544"
   _ledgerId: eye01
   _voice: 
