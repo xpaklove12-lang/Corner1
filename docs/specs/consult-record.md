@@ -79,7 +79,8 @@ FacilityEnd와 FacilityFail에서 기록 프로그램을 열어 둔다. 나디�
 
 ### 첫 상담의 소견과 다음 사람 호출 (HOLO-21)
 
-- 첫 대화에서 고장 난 모니터를 확인하고 나디아가 회선을 고친다. 상담이 중단되어도 모니터가 켜져 있다.
+- [달튼의 첫 상담](opening.md)에서는 주입 후 달튼이 컴퓨터를 켜 주겠다고 말하기까지 화면이 꺼져 있다. 다음 서술에 맞춰 화면이 구획별로 켜진다. 기록 부탁과 작별 뒤에도 그대로 켜져 있다.
+- 나디아의 상담에서는 첫 대화에서 고장 난 모니터를 확인하고 나디아가 회선을 고친다. 상담이 중단되어도 모니터가 켜져 있다. 아래는 이때의 기록과 호출 흐름이다.
 - 퇴장 뒤 독백을 넘기고 모니터를 누르면 두 소견 중 하나를 고른다. 방향키와 Enter 또는 마우스를 쓴다. 정상 경로에서는 나디아의 자책이나 다음 약속을 적는다. 중단 경로에서는 듣지 못한 이야기나 질문을 재촉한 일을 적는다.
 - 키를 반복해 누르면 요약과 소견이 입력된다. 끝에서 한 번 더 누르면 저장한다. 소견은 사람별 회차에 보관하며 불러온 기록에도 이어 붙인다. 작성과 호출 도중 Esc로 단계를 생략할 수 없다.
 - 저장 후 내 승선 기록을 다시 보고 나와 동행인을 상담실까지 안내한 승무원을 찾는다. 두 결말 모두 수면장치관리자를 호출하면 모니터가 닫히고 발소리와 입실 대사가 이어진다. 이후 상담 본편은 포함하지 않는다.
@@ -145,7 +146,7 @@ FacilityEnd와 FacilityFail에서 기록 프로그램을 열어 둔다. 나디�
 | HOLO-06 | `HologramRecordBoard.CollectClues`, `HologramRecords.NoteClue` |
 | HOLO-07 | `HologramTone.Apply`, `HologramProfileView.DrawPerson`(프리팹 "쓰기 덮개"와 쓰기 색 목록) |
 | HOLO-19 | `MonitorDesktop.RecordOnly`, `MonitorUI.CallButtonShown`, FacilityEnd 모니터 인스턴스의 `_recordOnly` |
-| HOLO-21 | `FirstConsultation`, `MonitorUI`, `MonitorPower.Follow`, `GameFlow.WaitForRecord`, `GameFlow.AnnounceVisitor`, `HologramRecords.ChooseNote`, `ConsultMonitor` |
+| HOLO-21 | `FirstConsultation`, `MonitorUI`, `MonitorPower.Follow`, `MonitorPower.PowerOn`, `DaltonTreatment.PowerOn`, `GameFlow.WaitForRecord`, `GameFlow.AnnounceVisitor`, `HologramRecords.ChooseNote`, `ConsultMonitor` |
 | HOLO-22 | `FirstConsultation.BeginLookup`, `FirstConsultation.ReadLookup`, `MonitorUI`, `Facility_Call.md`의 `profile`, `UI.md`의 `lookup.*` |
 | HOLO-20 | `HologramProfile.SelectVariant`, `HologramRecords.AddConsultation` |
 | HOLO-11 | `CameraAspectFit.Fit`(메인 카메라 프리팹), 상담 기록 모니터 프리팹 "확대 화면"의 Canvas Scaler와 `ScreenFrameCanvas` |

@@ -16,8 +16,11 @@ flowchart TD
     O -->|닫기| T
     A[두 번 부르는 소리와 독백 OPEN-01] -->|키로 넘김 OPEN-08| B[달튼과 첫 상담 OPEN-16]
     B -->|눈에 보이는 어긋남| P[빛 연결 PEEK-45]
-    P -->|세 감정과 질문 PEEK-48| Q[상담실에서 코나 이야기와 주사 부탁 OPEN-16]
-    Q -->|칩을 발견하고 기억을 물음| T[Tab으로 주사 약품 제조 BREW-01]
+    P -->|세 감정과 질문 PEEK-48| C[상담실에서 코나 이야기와 주사 부탁 OPEN-16]
+    C -->|칩을 발견하고 기억을 물음| M[Tab으로 주사 약품 제조 BREW-01]
+    M -->|주사 위치를 물음| J[목 뒤 포트에 주입 BREW-02]
+    J -->|전량 주입| D[이름과 가족, 동면 중 위협 OPEN-16]
+    D --> E[컴퓨터를 켜고 기록 부탁과 작별 HOLO-21]
 ```
 
 ## 기능
@@ -71,6 +74,9 @@ flowchart TD
 - 마지막 속말을 넘기면 달튼의 눈으로 들어가 [빛 연결](eye-peek.md) 첫 판이 열린다.
 - 세 번째 기억의 대화가 끝나면 달튼이 자리에 있는 상담실로 돌아온다. 꿈과 첫 만남은 다시 재생하지 않는다. 화면이 밝아지면 달튼이 코나와 이민선에 타게 된 이유와 후회를 털어놓고 주사를 부탁한다.
 - 상담사가 방법을 묻자 달튼은 설명하려다 상담사 머리 옆에서 다른 모양의 칩을 발견한다. 상담 내용을 다시 떠올릴 수 있느냐는 마지막 질문부터 Tab으로 [제조판](medicine.md)을 열 수 있다. 마지막 줄을 넘겨도 안내가 남는다.
+- 제조를 확정하면 상담사가 주사 위치를 묻고 금속으로 된 팔을 살핀다. 달튼이 목 뒤 포트를 알려 준다. 약품을 모두 넣으면 달튼이 안도하고, 탑승자와 신인류, 상담사의 기억과 가족, 코드네임에 대해 대화한다.
+- 달튼은 부하가 광장에서 본 일과 자신이 의심하는 일을 구분한다. 산소 공급을 끊으려던 시도에 상담사가 불안해하자, 깨어난 사실이 알려져 당장은 해치기 어려울 거라고 말한다.
+- 달튼의 “내가 켜 줄게.”를 넘기면 [모니터](consult-record.md)가 켜진다. 기록에서 방금 한 말을 빼 달라고 부탁하고 “다음에 또 보자!”로 끝난다.
 - 복귀 첫 화면과 이민선에 탄 것을 후회하는 대사에서는 정면 원화의 입을 다문 채 눈꺼풀과 시선을 낮춘다. 깜빡인 뒤에도 이 표정을 유지한다. Dalton Portrait의 Hollow Lid로 내려온 정도를 조절한다.
 
 ### 달튼의 깜빡임과 호흡 (OPEN-17)
@@ -178,7 +184,7 @@ flowchart TD
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
-| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start`, `SceneTransition.ReturningToDesk`, `OpeningMonologue.Awake`, `GameFlow.ResumeDeskTalk`, `FieldConversation.ShowLine` |
+| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start`, `SceneTransition.ReturningToDesk`, `OpeningMonologue.Awake`, `GameFlow.ResumeDeskTalk`, `FieldConversation.ShowLine`, `DaltonTreatment.Speak` |
 | OPEN-17 | `DaltonIdle.AdvanceBlink`, `DaltonIdle.Breath`, `DaltonPortrait`, [눈꺼풀과 상체 움직임](../../Assets/Arts/Shaders/DaltonInk.shader) |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 

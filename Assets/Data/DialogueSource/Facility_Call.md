@@ -582,3 +582,369 @@ pose: Default
 "엥, 이거 칩이네. 당신도 칩 이식을 했구만? 근데 우리 거랑은 좀 다르잖아."
 
 "혹시 우리가 상담했을 때의 기억을 그대로 떠올릴 수 있나?"
+
+## scene before_injection
+
+```dialogue
+trigger: medicine:port
+speaker: player
+pose: Default
+```
+
+"물약 제조가 완료됐어요. 어디다 주사를 해 드리죠?"
+
+## scene before_injection
+
+```dialogue
+pose: Hesitant
+```
+
+팔뚝부터 여기저기 살펴봤지만, 죄다 금속 덩어리처럼 보인다.
+
+## scene before_injection
+
+```dialogue
+speaker: 달튼
+pose: Sheepish
+```
+
+"야, 기계에다가 무슨 주사를 하냐. 여기, 목 뒤에다가 꽂아 줘."
+
+## scene after_injection
+
+```dialogue
+trigger: medicine:relief
+speaker: 달튼
+pose: Closed
+```
+
+"하아~ 50년 만인가…… 편안하네……."
+
+## scene after_injection
+
+```dialogue
+pose: Grin
+```
+
+"상담사 양반, 꽤나 잘하네. 아예 초짜는 아니었어?"
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"아, 네…… 그, 머슬 메모리라고 할까요……? 그냥 본능적으로 이렇게 움직여지네요."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"그런데 달튼, 저…… 이 이민선에 사람은 몇 명이나 탑승해 있나요?"
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"음…… 지금 그래도 한 3천 명쯤 있지?"
+
+## scene after_injection
+
+"근데 고결한 사람은…… 이제 태어나는 신인류 말고는 없다고 봐야지."
+
+## scene after_injection
+
+```dialogue
+pose: Tired
+```
+
+"동면에 들어갔던 순수 인간들도 중간에 다 불려 나가서 이민선 위에서 수명을 다하고 죽었고."
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"당신도 이마에 칩이 심겨 있으니까 완전히 고결하다고는 볼 수 없겠지?"
+
+## scene after_injection
+
+```dialogue
+pose: Hesitant
+```
+
+"그래서 당신 같은 사람이 제일 애매해. 사이보그로 분류가 되는 건지, 아닌지……."
+
+## scene after_injection
+
+"아마 운이 좋다면 신인류 프로젝트에 합류할 수 있을 거야."
+
+## scene after_injection
+
+```dialogue
+pose: Grin
+```
+
+"넌 완벽한 인간은 아니지만, 조금 특별해 보이니까. 사이보그들한테 찍히지만 않는다면 말이야."
+
+## scene after_injection
+
+```dialogue
+pose: Smile
+```
+
+"근데 너, 어리버리해도 좀 마음에 든다."
+
+## scene after_injection
+
+"일은 어찌어찌 잘하는데, 이름은 아직도 기억이 안 나는 건가?"
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"네…… 제 이름이 뭔지 저 아직도 모르겠어요. 언젠가 떠올릴 수 있겠죠?"
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"아니."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"네?"
+
+## scene after_injection
+
+"내가 동면에서 깨어나는 사람들을 꽤 많이 지켜봤거든. 깨어나고 15분 정도?"
+
+"그 안에 정신을 차리고 자기 이름을 기억해 내지 못하면 거의 기억 저~편으로 날아갔다고 봐도 무방해."
+
+## scene after_injection
+
+```dialogue
+pose: Tired
+```
+
+"유감이다."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"그럼 제 가족은요? 분명 제 가족이 있을 거예요."
+
+## scene after_injection
+
+```dialogue
+pose: Shock
+```
+
+"가족이 있었어?"
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"근데 네가 마지막으로 동면에서 깨어난 사람이야."
+
+## scene after_injection
+
+```dialogue
+pose: Hesitant
+```
+
+"같이 배에 탔다고 해도 지금쯤 고결하게 죽었는지, 아니면 나 같은 사이보그로 변해서 악착같이 살아남았는지 아무도 알 수 없어."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"아, 네…… 그럼 이 이민선 내에 선원 데이터베이스를 보면 되지 않을까요?"
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"응."
+
+## scene after_injection
+
+…….
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"그래도 돼요……?"
+
+## scene after_injection
+
+"응."
+
+## scene after_injection
+
+```dialogue
+pose: Sheepish
+```
+
+"근데 그렇게 할 수 있겠어? 분명 코드네임이 따로 있을 건데, 너는 지금 모르지?"
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"네……."
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"그걸 알려 줄 사람이 곧 올 거야."
+
+## scene after_injection
+
+```dialogue
+pose: Scowl
+```
+
+"근데 그 여자는 조심해야 해."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"왜죠?"
+
+## scene after_injection
+
+"내 부하가 얼마 전에 광장에서 걔가 함장이랑 같이 있는 걸 우연히 봤대."
+
+"내가 볼 땐 아무래도 휴머노이드랑 접선한 것 같아. 우리 계획을 그쪽에 다 밀고하려는 거지……."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"계획이요? 무슨 계획이요?"
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"이 계획에 대해선 지금 말 못 해. 어쩌면 남은 인류의 마지막 희망일지도 모르니까."
+
+## scene after_injection
+
+```dialogue
+pose: Hesitant
+```
+
+"참고로 내가 널 깨운 건, 정말 우리한테 네가 필요해서도 있지만……."
+
+## scene after_injection
+
+```dialogue
+pose: Scowl
+```
+
+"누가 네 동면 챔버에 산소 공급을 끊으려는 걸 봤다는 얘기도 있었어."
+
+## scene after_injection
+
+"네 목숨을 노리는 누군가가 이 이민선 안에 있다는 거야. 그러니까 항상 조심해."
+
+## scene after_injection
+
+```dialogue
+speaker: player
+```
+
+"제 목숨을 누군가 노린다고요……? 그게 누군지도 모르는데, 그럼 어디도 안전하지 않잖아요!"
+
+## scene after_injection
+
+```dialogue
+pose: Grin
+```
+
+"하하! 걱정 마. 너 그래도 상담사면 이 배에선 꽤 직급이 높아."
+
+## scene after_injection
+
+```dialogue
+pose: Default
+```
+
+"동면 챔버에 있을 때야 뭐, 널 죽여도 기계 오작동으로 대충 둘러대면 그만이지만……."
+
+## scene after_injection
+
+"네가 깨어난 걸 다들 아는데, 당장 널 죽이긴 쉽지 않을 거야."
+
+## scene after_injection
+
+```dialogue
+pose: Sheepish
+```
+
+"아, 그리고 컴퓨터! 아직 안 켜졌지? 내가 켜 줄게."
+
+## scene power_on
+
+```dialogue
+trigger: medicine:power
+```
+
+컴퓨터가 켜진다.
+
+## scene power_on
+
+```dialogue
+speaker: 달튼
+pose: Default
+```
+
+"그리고 나에 대한 기록 남길 때는 이 얘기들은 빼고 적어 줘. 그 정도 눈치는 있겠지?"
+
+## scene power_on
+
+```dialogue
+pose: Grin
+```
+
+"다음에 또 보자!"

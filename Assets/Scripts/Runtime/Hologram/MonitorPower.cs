@@ -56,6 +56,12 @@ namespace EyeMaze
         /// <summary>화면이 다 켜져 모니터를 쓸 수 있는지</summary>
         public bool IsOn => _phase == Phase.On;
 
+        /// <summary>꺼진 모니터의 전원을 직접 켜면 신호 오류 없이 설정된 구획 순서대로 바탕 화면을 드러낸다.</summary>
+        internal void PowerOn()
+        {
+            if (_phase == Phase.Off) BeginBoot();
+        }
+
         void Awake()
         {
             _powerDot.SetActive(false);

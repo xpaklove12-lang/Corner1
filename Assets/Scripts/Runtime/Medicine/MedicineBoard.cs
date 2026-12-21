@@ -1,3 +1,6 @@
+using System;
+using System.Collections;
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -30,6 +33,8 @@ namespace EyeMaze
         [SerializeField] private TextMeshProUGUI _undo;
         [SerializeField] private TextMeshProUGUI _reset;
         [SerializeField] private TextMeshProUGUI _finish;
+        [SerializeField] private TextMeshProUGUI _previewHint;
+        [SerializeField, Min(0f)] private float _confirmationSeconds = 0.75f;
         [SerializeField] private Color _paper = new Color(0.97f, 0.93f, 0.84f);
         [SerializeField] private Color _dark = new Color(0.08f, 0.07f, 0.06f);
         [SerializeField] private Color _ready = new Color(0.48f, 0.93f, 0.75f);
@@ -37,6 +42,8 @@ namespace EyeMaze
         private Camera _camera;
         private int _selected;
         private bool _completed;
+
+        internal event Action Manufactured;
 
         void Start()
         {
@@ -67,7 +74,7 @@ namespace EyeMaze
 
         void Update()
         {
-            if (ModalInput.Blocks(Modal.DialogueLog | Modal.Situation | Modal.Call)) return;
+            if (_completed || ModalInput.Blocks(Modal.DialogueLog | Modal.Situation | Modal.Call)) return;
             Keyboard keys = Keyboard.current;
             Mouse mouse = Mouse.current;
             bool tab = keys?.tabKey.wasPressedThisFrame == true;
@@ -82,7 +89,6 @@ namespace EyeMaze
                 Open(false);
                 return;
             }
-            if (_completed) return;
             if (keys?.backspaceKey.wasPressedThisFrame == true || (click && PointsAt(_undo.rectTransform)))
                 _mix.Undo(false);
             else if (keys?.rKey.wasPressedThisFrame == true || (click && PointsAt(_reset.rectTransform)))
@@ -94,6 +100,22 @@ namespace EyeMaze
             }
             else if (!ChooseIngredient(keys, mouse, click)) return;
             Refresh();
+            if (_completed) StartCoroutine(Finish());
+        }
+
+        /// <summary>완료 표시 시간 동안 제조판 입력을 잠그고, 창과 안내를 닫은 뒤 제조 완료를 한 번 알린다.</summary>
+        private IEnumerator Finish()
+        {
+            float elapsed = 0f;
+            do
+            {
+                yield return null;
+                if (!ModalInput.Blocks(Modal.DialogueLog | Modal.Situation | Modal.Call))
+                    elapsed += Time.unscaledDeltaTime;
+            } while (elapsed < _confirmationSeconds);
+            _panel.gameObject.SetActive(false);
+            ModalInput.Close(Modal.Hologram);
+            Manufactured?.Invoke();
         }
 
         /// <summary>visible이 참이면 제조판을 열어 상담 입력을 막고 거짓이면 배합을 유지한 채 안내로 돌아간다.</summary>
@@ -144,6 +166,8 @@ namespace EyeMaze
         {
             _mix.Preview(_selected);
             bool preview = !_mix.Full && !_completed;
+            _previewHint.gameObject.SetActive(preview);
+            _close.gameObject.SetActive(!_completed);
             _chart.Draw(_mix, preview);
             for (int i = 0; i < _axes.Length; i++)
             {
