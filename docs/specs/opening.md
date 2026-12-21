@@ -115,7 +115,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 
 "게임 시작"을 누르면 우주정거장이 폭발하고 기계눈 하나가 우주에 떠다니는 약 28초짜리 흑백 도트 장면이 나왔다.
 
-이야기를 새로 쓰며 맞지 않게 되어 게임 흐름과 빌드 목록에서 뺐다. 그림과 애니메이션 클립은 남아 있다. `Intro` 씬과 타임라인, `IntroCutscene`, `SteppedTimeline`은 불타는 건물 인트로(OPEN-17)가 쓴다.
+이야기를 새로 쓰며 맞지 않게 되어 게임 흐름과 빌드 목록에서 뺐다. 그림, 애니메이션 클립, 흑백 뒤집기 셰이더(`ScreenInvert`)는 지웠다. `Intro` 씬과 타임라인, `IntroCutscene`, `SteppedTimeline`은 지금 인트로가 쓴다.
 
 ### 바로 만남으로 시작 (OPEN-06)
 
