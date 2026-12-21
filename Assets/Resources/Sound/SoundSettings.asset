@@ -708,7 +708,7 @@ MonoBehaviour:
     _loop: 4
   _greetingScene: FacilityCall
   _consultationEyeScene: IrisBeams
-  _greetingMusic: {fileID: 8300000, guid: 4a919aca0e66a2146ae495ff1018bbab, type: 3}
+  _greetingMusic: {fileID: 0}
   _musicLevel: 0.18
   _musicFadeSeconds: 4
   _sceneLines:
