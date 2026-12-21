@@ -18,6 +18,11 @@ MonoBehaviour:
   - scene.crowcase.case01_message.1
   - scene.crowcase.case01_message.2
   - scene.crowcase.case01_message.3
+  - scene.crowcase.case01_message.4
+  - scene.crowcase.case01_message.5
+  - scene.crowcase.case01_message.6
+  - scene.crowcase.case01_message.7
+  _endsGame: 0
   _places:
   - _name: scene.crowcase.case01_place.0
     _position: {x: 0.2, y: 0.45}
