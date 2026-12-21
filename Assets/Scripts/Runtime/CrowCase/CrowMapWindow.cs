@@ -40,6 +40,10 @@ namespace EyeMaze
         [SerializeField] private EyeReaderPanel[] _sidePanels = new EyeReaderPanel[0];
         [Tooltip("징계 뒤 뜨는 게임오버 창")]
         [SerializeField] private GameOverWindow _gameOver;
+        [Tooltip("장소를 맞혔을 때 화면을 덮고 재생하는 시신을 찾은 장면")]
+        [SerializeField] private FoundCutscene _foundCutscene;
+        [Tooltip("틀린 장소에 수사관을 보냈을 때 화면을 덮고 재생하는 헛걸음 장면. 어느 장소에나 같다")]
+        [SerializeField] private FoundCutscene _emptyCutscene;
 
         [Header("글")]
         [SerializeField] private TMP_Text _handleText;
@@ -178,12 +182,18 @@ namespace EyeMaze
             if (_reader.IsHeld) _panel.SetOpen(false);
             KeepOneSide();
 
-            if (usable && !ModalInput.Blocks(Modal.Encounter | Modal.Call))
+            bool watching = _foundCutscene.IsPlaying || _emptyCutscene.IsPlaying;
+            if (usable && !watching && !ModalInput.Blocks(Modal.Encounter | Modal.Call))
             {
                 ReadMouse();
                 ReadBack();
             }
-            else Hover(null, NONE);
+            else
+            {
+                Hover(null, NONE);
+                // 장면을 건너뛰는 Esc에 판독기가 물러나지 않게 한다.
+                if (watching && EyeReader.BackPressed()) _reader.SkipBack();
+            }
 
             if (_panel.IsOpen && !_wasOpen) CloseSidePanels();
             _wasOpen = _panel.IsOpen;
@@ -208,12 +218,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 수사관이 가는 동안과 징계 통지 동안의 시간을 잰다. 다 가면 보고를 받고, 통지를 다 읽으면 게임오버 창을 띄운다.
+        /// 수사관이 가는 동안과 징계 통지 동안의 시간을 잰다. 다 가면 보고를 받고, 통지를 다 읽으면 게임오버 창을 띄운다. 통지 시간은 헛걸음 장면이 끝난 뒤부터 잰다.
         /// dt와 _step을 사용하며, _timer와 _step을 바꾼다.
         /// </summary>
         private void Tick(float dt)
         {
             if (_step != Step.Travelling && _step != Step.Dismissed) return;
+            // 징계 통지는 헛걸음 장면이 끝난 뒤부터 잰다.
+            if (_step == Step.Dismissed && _emptyCutscene.IsPlaying) return;
             _timer += dt;
             if (_step == Step.Travelling && _timer >= _travelSeconds) Arrive();
             else if (_step == Step.Dismissed && _timer >= _noticeSeconds)
@@ -225,8 +237,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 수사관이 고른 장소에 닿아 보고를 보낸다. 답이면 사건을 끝내고, 아니면 틀린 횟수를 늘리고 정해 둔 횟수에 닿으면 징계를 시작한다.
-        /// _selectedPlace, _case, _maxMistakes를 사용하며, 사건 진행, _checked, _report, _step, _timer를 바꾼다.
+        /// 수사관이 고른 장소에 닿아 보고를 보낸다. 답이면 사건을 끝내고 시신을 찾은 장면을 재생하며, 아니면 헛걸음 장면을 재생하고 틀린 횟수를 늘려 정해 둔 횟수에 닿으면 징계를 시작한다.
+        /// _selectedPlace, _case, _maxMistakes, 두 장면을 사용하며, 사건 진행, _checked, _report, _step, _timer를 바꾼다.
         /// </summary>
         private void Arrive()
         {
@@ -237,11 +249,13 @@ namespace EyeMaze
                 _report = _case.FoundReport;
                 _step = Step.Solved;
                 GameSound.Play(SoundCue.Select);
+                _foundCutscene.Play();
                 return;
             }
             _checked[_selectedPlace] = true;
             _selectedPlace = NONE;
             _report = _case.EmptyReport;
+            _emptyCutscene.Play();
             if (CrowCaseProgress.AddMistake(_case) >= _maxMistakes)
             {
                 _step = Step.Dismissed;
