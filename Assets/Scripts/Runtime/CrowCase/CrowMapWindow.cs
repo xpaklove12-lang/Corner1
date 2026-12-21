@@ -10,8 +10,8 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈 주인의 이름을 맞히면 다음 장소의 단서가 목록에 나오고,
-    /// 단서를 고르면 지도에 범위가 그려진다. 범위가 겹치는 장소를 찍고 수사관을 보내면 잠시 뒤 보고가 온다.
+    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 지도 프로그램 창. 눈의 기억을 다 보면 다음 장소의 단서가 목록에 나오고,
+    /// 단서를 고르면 지도에 범위가 그려진다. 눈 주인의 이름을 맞힌 뒤에는 범위가 겹치는 장소를 찍고 수사관을 보낼 수 있고, 잠시 뒤 보고가 온다.
     /// 틀린 곳을 정해 둔 횟수만큼 찍으면 징계 통지 뒤 게임오버 창이 뜬다. 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -57,6 +57,8 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _travelSeconds = 2.5f;
         [Tooltip("징계 통지를 읽은 뒤 게임오버 창이 뜰 때까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _noticeSeconds = 3f;
+        [Tooltip("단서가 새로 나왔을 때 나는 소리")]
+        [SerializeField] private SoundCue _cluesSound = SoundCue.PanelOpen;
 
         [Header("문구")]
         [SerializeField, SceneText] private string _handleLabel;
@@ -67,6 +69,8 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _placesLabel;
         [Tooltip("장소를 고른 뒤 누르는 파견 줄")]
         [SerializeField, SceneText] private string _dispatchLabel;
+        [Tooltip("눈 주인의 이름을 맞히기 전에 파견 줄 자리에 나오는 글")]
+        [SerializeField, SceneText] private string _needNameLabel;
         [Tooltip("아직 단서가 없을 때 나오는 글")]
         [SerializeField, SceneText] private string _waitingLabel;
         [Tooltip("장소를 고르라는 글")]
@@ -95,6 +99,8 @@ namespace EyeMaze
         [SerializeField] private Color _pinColor = new Color(0.9f, 0.25f, 0.2f);
         [Tooltip("수사관이 다녀와 아무것도 없던 장소의 표시")]
         [SerializeField] private Color _checkedColor = new Color(0.4f, 0.4f, 0.4f);
+        [Tooltip("단서 범위의 출처(종탑, 철길, 공장) 표시")]
+        [SerializeField] private Color _landmarkColor = new Color(0.55f, 0.58f, 0.6f);
 
         [Header("색")]
         [SerializeField] private Color _ink = new Color(0.86f, 0.89f, 0.9f);
@@ -118,11 +124,15 @@ namespace EyeMaze
         private Step _step;
         private float _timer;
         private bool _dirty = true;
-        // 지난 프레임에 단서가 나와 있었는지. 판독기 앞에서 이름을 맞히면 바로 다시 쓰려고 기억한다.
+        // 지난 프레임에 단서가 나와 있었는지와 수사관을 보낼 수 있었는지. 바뀌면 바로 다시 쓰려고 기억한다.
         private bool _hadClues;
+        private bool _couldDispatch;
 
-        /// <summary>다음 장소의 단서가 담긴 눈의 주인 이름을 맞혀 단서가 나왔는지. 맞힌 이름만 적히므로 적은 이름이 있는지로 안다</summary>
-        private bool HasClues => EyeReaderProgress.OwnerOf(_case.Eye).Length > 0;
+        /// <summary>다음 장소의 단서가 나왔는지. 단서가 담긴 눈의 기억을 다 봤을 때다</summary>
+        private bool HasClues => EyeReaderProgress.IsDone(_case.Eye);
+
+        /// <summary>수사관을 보낼 수 있는지. 단서가 담긴 눈의 주인 이름을 맞혔을 때다(맞힌 이름만 적힌다)</summary>
+        private bool CanDispatch => EyeReaderProgress.OwnerOf(_case.Eye).Length > 0;
 
         void Start()
         {
@@ -133,6 +143,9 @@ namespace EyeMaze
             _texture = new Texture2D(_mapPixels, _mapPixels, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
             _pixels = new Color32[_mapPixels * _mapPixels];
             _map.texture = _texture;
+            // 미로에 다녀오기 전부터 나와 있던 단서는 새로 나온 것으로 치지 않는다.
+            _hadClues = HasClues;
+            _couldDispatch = CanDispatch;
             if (CrowCaseProgress.IsSolved(_case))
             {
                 _step = Step.Solved;
@@ -168,6 +181,12 @@ namespace EyeMaze
             if (HasClues != _hadClues)
             {
                 _hadClues = HasClues;
+                _dirty = true;
+                if (HasClues) GameSound.Play(_cluesSound);
+            }
+            if (CanDispatch != _couldDispatch)
+            {
+                _couldDispatch = CanDispatch;
                 _dirty = true;
             }
             Tick(Time.deltaTime);
@@ -287,6 +306,7 @@ namespace EyeMaze
             if (_step != Step.Idle || string.IsNullOrEmpty(link)) return;
             if (link == DISPATCH_LINK)
             {
+                if (!CanDispatch) return;
                 _step = Step.Travelling;
                 _timer = 0f;
                 _report = null;
@@ -345,8 +365,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 단서, 장소, 파견 줄의 목록 글을 만든다. 켠 단서는 채운 네모, 다녀와 아무것도 없던 장소는 줄을 긋는다.
-        /// 사건, _shownClues, _checked, _selectedPlace, _step을 사용하며, 목록 글을 반환한다.
+        /// 단서, 장소, 파견 줄의 목록 글을 만든다. 켠 단서는 채운 네모, 다녀와 아무것도 없던 장소는 줄을 긋는다. 이름을 맞히기 전에는 파견 줄 대신 안내 글을 쓴다.
+        /// 사건, _shownClues, _checked, _selectedPlace, _step, 이름을 맞혔는지를 사용하며, 목록 글을 반환한다.
         /// </summary>
         private string ListText()
         {
@@ -368,7 +388,10 @@ namespace EyeMaze
             }
 
             if (_step == Step.Idle && _selectedPlace != NONE)
-                _builder.Append("\n\n<link=").Append(DISPATCH_LINK).Append("><color=#").Append(ink).Append(">[ ").Append(Strings.Scene(_dispatchLabel)).Append(" ]</color></link>");
+            {
+                if (CanDispatch) _builder.Append("\n\n<link=").Append(DISPATCH_LINK).Append("><color=#").Append(ink).Append(">[ ").Append(Strings.Scene(_dispatchLabel)).Append(" ]</color></link>");
+                else _builder.Append("\n\n<color=#").Append(hint).Append('>').Append(Strings.Scene(_needNameLabel)).Append("</color>");
+            }
             return _builder.ToString();
         }
 
@@ -392,7 +415,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지도를 그린다. 땅, 길, 강 위에 켠 단서의 범위를 겹친 만큼 밝게 깔고, 장소 점과 고른 장소의 표시를 얹는다.
+        /// 지도를 그린다. 땅, 길, 강 위에 켠 단서의 범위를 겹친 만큼 밝게 깔고, 단서 범위의 출처와 장소 점, 고른 장소의 표시를 얹는다.
         /// 사건, _shownClues, _checked, _selectedPlace와 지도 색을 사용하며, _pixels와 지도 그림을 바꾼다.
         /// </summary>
         private void PaintMap()
@@ -407,6 +430,7 @@ namespace EyeMaze
                     _pixels[y * size + x] = GroundAt(x, y, uv, shown);
                 }
 
+            foreach (MapClue clue in _case.Clues) DrawLandmark(clue);
             if (HasClues)
                 for (int i = 0; i < _case.Places.Length; i++)
                 {
@@ -420,7 +444,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 지도 한 화소의 바탕색을 구한다. 강과 길을 깔고, 켠 단서의 범위 안이면 겹친 수만큼 밝히며 모두 겹친 곳은 가장 밝게 한다.
+        /// 지도 한 화소의 바탕색을 구한다. 강과 길을 깔고, 켠 단서의 범위 안이면 겹친 수만큼 밝히며 모두 겹친 곳은 가장 밝게 한다. 범위의 테두리는 선으로 긋는다.
         /// x, y(화소 자리), uv(0~1 자리), shown(켠 단서 수)과 사건의 단서를 사용하며, 화소 색을 반환한다.
         /// </summary>
         private Color32 GroundAt(int x, int y, Vector2 uv, int shown)
@@ -436,10 +460,13 @@ namespace EyeMaze
             for (int i = 0; i < _shownClues.Length; i++)
             {
                 if (!_shownClues[i]) continue;
-                float distance = Vector2.Distance(uv, _case.Clues[i].Center) * _mapPixels;
-                float radius = _case.Clues[i].Radius * _mapPixels;
-                if (distance <= radius) inside++;
-                if (Mathf.Abs(distance - radius) < 0.6f) edge = true;
+                MapClue clue = _case.Clues[i];
+                if (!clue.Contains(uv)) continue;
+                inside++;
+                // 이웃 화소 하나라도 범위 밖이면 테두리다.
+                float step = 1f / _mapPixels;
+                if (!clue.Contains(uv + new Vector2(step, 0f)) || !clue.Contains(uv - new Vector2(step, 0f))
+                    || !clue.Contains(uv + new Vector2(0f, step)) || !clue.Contains(uv - new Vector2(0f, step))) edge = true;
             }
             // 범위 안은 체크무늬로 깔아 도트 화면처럼 보이게 한다.
             bool dot = ((x + y) & 1) == 0;
@@ -447,6 +474,56 @@ namespace EyeMaze
             else if (inside > 0 && dot) color = Color.Lerp(color, _rangeColor, (float)inside / shown * 0.6f);
             if (edge) color = _rangeColor;
             return color;
+        }
+
+        /// <summary>
+        /// 단서 범위의 출처를 지도에 그린다. 원은 가운데에 종탑 같은 빈 네모, 띠는 길을 따라 침목이 박힌 철길, 부채꼴은 시작점에 굴뚝 달린 공장이다.
+        /// clue(단서)와 _landmarkColor를 사용하며, _pixels를 바꾼다.
+        /// </summary>
+        private void DrawLandmark(MapClue clue)
+        {
+            Vector2Int at = ToPixel(clue.Center);
+            switch (clue.Shape)
+            {
+                case ClueShape.Band:
+                    for (int i = 1; i < clue.Path.Length; i++) DrawRail(clue.Path[i - 1], clue.Path[i]);
+                    break;
+                case ClueShape.Fan:
+                    DrawBox(at, 1, _landmarkColor);
+                    SetPixel(at.x + 1, at.y + 2, _landmarkColor);
+                    SetPixel(at.x + 1, at.y + 3, _landmarkColor);
+                    break;
+                default:
+                    for (int d = -2; d <= 2; d++)
+                    {
+                        SetPixel(at.x + d, at.y + 2, _landmarkColor);
+                        SetPixel(at.x + d, at.y - 2, _landmarkColor);
+                        SetPixel(at.x + 2, at.y + d, _landmarkColor);
+                        SetPixel(at.x - 2, at.y + d, _landmarkColor);
+                    }
+                    SetPixel(at.x, at.y + 3, _landmarkColor);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// 두 점 사이에 철길을 긋는다. 선을 따라 일정한 간격마다 침목을 가로로 박는다.
+        /// from, to(지도 위 자리, 0~1)와 _mapPixels, _landmarkColor를 사용하며, _pixels를 바꾼다.
+        /// </summary>
+        private void DrawRail(Vector2 from, Vector2 to)
+        {
+            Vector2 a = from * (_mapPixels - 1);
+            Vector2 b = to * (_mapPixels - 1);
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector2.Distance(a, b)));
+            Vector2 side = Vector2.Perpendicular((b - a).normalized);
+            for (int i = 0; i <= steps; i++)
+            {
+                Vector2 point = Vector2.Lerp(a, b, (float)i / steps);
+                SetPixel(Mathf.RoundToInt(point.x), Mathf.RoundToInt(point.y), _landmarkColor);
+                if (i % 3 != 0) continue;
+                SetPixel(Mathf.RoundToInt(point.x + side.x), Mathf.RoundToInt(point.y + side.y), _landmarkColor);
+                SetPixel(Mathf.RoundToInt(point.x - side.x), Mathf.RoundToInt(point.y - side.y), _landmarkColor);
+            }
         }
 
         /// <summary>

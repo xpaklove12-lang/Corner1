@@ -31,6 +31,8 @@ namespace EyeMaze
         [SerializeField] private EyeSocket _sample;
         [Tooltip("맞은 이름을 입력했을 때의 장면. 비우면 장면 없이 승인만 잠깐 알린다")]
         [SerializeField] private NameFoundMoment _nameFound;
+        [Tooltip("이름을 찾은 순간의 장면 뒤에 이어지는 까마귀의 메시지. 비우면 장면이 끝나고 바로 판독기를 쓴다")]
+        [SerializeField] private CrowMessage _crowMessage;
 
         [Tooltip("눈을 넘기는 단추들")]
         [SerializeField] private EyeReaderButton[] _buttons = new EyeReaderButton[0];
@@ -454,11 +456,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이름을 찾은 순간의 장면을 끝내고 판독기를 다시 쓸 수 있게 한다.
-        /// 입력값은 없으며, _phase와 장면이 정한 화면 값을 바꾼다.
+        /// 이름을 찾은 순간의 장면을 끝내고 판독기를 다시 쓸 수 있게 한다. 그 눈에 까마귀의 메시지가 남아 있으면 메시지를 먼저 보이고, 메시지가 끝나면 다시 불린다.
+        /// 보이는 눈 번호와 _crowMessage를 사용하며, _phase와 장면이 정한 화면 값을 바꾼다.
         /// </summary>
         public void EndReveal()
         {
+            if (_crowMessage != null && _crowMessage.Begin(_selected)) return;
             _phase = Phase.Open;
             SetRevealLook(0f, 0f, false);
         }

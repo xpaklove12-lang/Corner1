@@ -184,6 +184,7 @@ MonoBehaviour:
   _cluesLabel: scene.crowmap.clues.0
   _placesLabel: scene.crowmap.places.0
   _dispatchLabel: scene.crowmap.dispatch.0
+  _needNameLabel: scene.crowmap.needname.0
   _waitingLabel: scene.crowmap.waiting.0
   _pickLabel: scene.crowmap.pick.0
   _travelLabel: scene.crowmap.travel.0

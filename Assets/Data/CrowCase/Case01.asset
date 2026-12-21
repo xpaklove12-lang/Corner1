@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: Case01
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrowCase
   _eye: 0
+  _message:
+  - scene.crowcase.case01_message.0
+  - scene.crowcase.case01_message.1
+  - scene.crowcase.case01_message.2
+  - scene.crowcase.case01_message.3
   _places:
   - _name: scene.crowcase.case01_place.0
     _position: {x: 0.2, y: 0.45}
@@ -27,13 +32,29 @@ MonoBehaviour:
   _answer: 2
   _clues:
   - _text: scene.crowcase.case01_clue.0
-    _center: {x: 0.4, y: 0.38}
-    _radius: 0.27
+    _shape: 0
+    _center: {x: 0.52, y: 0.66}
+    _radius: 0.24
+    _path: []
+    _direction: 0
+    _spread: 60
   - _text: scene.crowcase.case01_clue.1
-    _center: {x: 0.55, y: 0.75}
-    _radius: 0.32
+    _shape: 1
+    _center: {x: 0, y: 0}
+    _radius: 0.09
+    _path:
+    - {x: 0, y: 0.56}
+    - {x: 0.45, y: 0.5}
+    - {x: 0.75, y: 0.46}
+    - {x: 1, y: 0.6}
+    _direction: 0
+    _spread: 60
   - _text: scene.crowcase.case01_clue.2
-    _center: {x: 0.78, y: 0.3}
-    _radius: 0.3
+    _shape: 2
+    _center: {x: 0.82, y: 0.18}
+    _radius: 0.66
+    _path: []
+    _direction: 126
+    _spread: 50
   _foundReport: scene.crowcase.case01_found.0
   _emptyReport: scene.crowcase.case01_empty.0
