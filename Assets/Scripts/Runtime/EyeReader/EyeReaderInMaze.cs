@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 
 using UnityEngine;
@@ -196,10 +197,22 @@ namespace EyeMaze
             for (int i = 0; i < _clueCount; i++)
             {
                 if (i > 0) _builder.Append('\n');
-                _builder.Append("· ").Append(Strings.Scene(EyeReaderProgress.CarriedClues[i]));
+                _builder.Append("· ").Append(Strings.Scene(EyeReaderProgress.CarriedClues[ClueIndex(i)]));
             }
             _clues.text = _builder.ToString();
             _cluesTitle.text = _clueCount > 0 ? Strings.Scene(_cluesLabel) : "";
+        }
+
+        /// <summary>
+        /// 몇 번째로 얻은 단서가 단서 목록의 몇 번인지 구한다. 단서와 조각의 수가 같은 눈은 단서가 조각과 짝이므로, 그 차례에 모은 조각의 짝을 쓴다. 아니면 목록의 순서 그대로다.
+        /// order(얻은 차례, 0부터), 넘겨받은 단서와 조각, 모은 조각을 사용하며, 단서 번호를 반환한다.
+        /// </summary>
+        private int ClueIndex(int order)
+        {
+            string[] fragments = EyeReaderProgress.CarriedFragments;
+            if (fragments.Length != EyeReaderProgress.CarriedClues.Length || order >= _pupilVoice.Collected.Count) return order;
+            int index = Array.IndexOf(fragments, _pupilVoice.Collected[order]);
+            return index >= 0 ? index : order;
         }
 
         /// <summary>
