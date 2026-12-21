@@ -187,6 +187,9 @@ namespace EyeMaze
         private float _revealNear;
         private float _revealShade;
         private bool _revealLit;
+        // 까마귀의 메시지가 보이는 눈에 입히는 불빛 색과 그 세기(0이면 입히지 않는다)
+        private Color _revealTint;
+        private float _revealTintAmount;
 
         public override bool Available => _phase == Phase.Idle && _focus <= 0f && !_held;
         public override string Verb => Strings.Get("verb.use");
@@ -455,6 +458,16 @@ namespace EyeMaze
             _revealNear = near;
             _revealShade = shade;
             _revealLit = lit;
+        }
+
+        /// <summary>
+        /// 장면이 보이는 눈의 불빛을 다른 색으로 물들인다. 까마귀의 메시지가 홍채를 붉게 할 때 쓴다.
+        /// color와 amount(0이면 원래 불빛, 1이면 그 색)를 사용하며, _revealTint와 _revealTintAmount를 바꾼다.
+        /// </summary>
+        public void SetRevealTint(Color color, float amount)
+        {
+            _revealTint = color;
+            _revealTintAmount = amount;
         }
 
         /// <summary>
@@ -839,12 +852,14 @@ namespace EyeMaze
         private static bool IsApproved(int index) => EyeReaderProgress.OwnerOf(index).Length > 0;
 
         /// <summary>
-        /// 그 눈의 렌즈 불빛 색을 정한다. 승인된 눈은 초록으로 켜 두고, 거부된 동안은 빨강으로, 이름을 골라 둔 동안은 초록으로 깜빡인다.
-        /// socket과 approved(주인을 맞혔는지), shown(창에 보이는 눈인지), _verdictLeft, _choosingTime, 색과 깜빡임 설정을 사용하며, 그 눈의 불빛 색과 깜빡임을 바꾼다.
+        /// 그 눈의 렌즈 불빛 색을 정한다. 장면이 물들인 눈은 그 색으로, 승인된 눈은 초록으로 켜 두고, 거부된 동안은 빨강으로, 이름을 골라 둔 동안은 초록으로 깜빡인다.
+        /// socket과 approved(주인을 맞혔는지), shown(창에 보이는 눈인지), 장면이 물들인 색, _verdictLeft, _choosingTime, 색과 깜빡임 설정을 사용하며, 그 눈의 불빛 색과 깜빡임을 바꾼다.
         /// </summary>
         private void TintLight(EyeSocket socket, bool approved, bool shown)
         {
-            if (approved) socket.SetTint(_approvedColor, 1f);
+            if (shown && IsRevealing && _revealTintAmount > 0f)
+                socket.SetTint(Color.Lerp(_approvedColor, _revealTint, _revealTintAmount), 1f);
+            else if (approved) socket.SetTint(_approvedColor, 1f);
             else if (shown && ShowsVerdict)
                 socket.SetTint(_deniedColor, Mathf.Repeat((_verdictSeconds - _verdictLeft) * _deniedRate, 1f) < 0.5f ? 1f : 0f);
             else if (shown && _choosing)

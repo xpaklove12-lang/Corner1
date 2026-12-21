@@ -20,6 +20,10 @@ namespace EyeMaze
         public const string FLAGS_CSV_PATH = "Assets/Data/Flags.csv";
         public const string UI_CSV_PATH = "Assets/Data/Loc/UI.csv";
         private const string WAKE_CHOICE_TOKEN = "[choice]";
+        private const string SCENE_CSV_NAME = "Scene";
+
+        /// <summary>씬 문구 파일의 일부 줄만 맡는 UI 형식 문서 이름. 반영하면 문서에 있는 key의 줄만 바꾼다.</summary>
+        private static readonly string[] SCENE_TEXT_DOCUMENTS = { "EyeEvidence" };
 
         private static readonly Regex RowNumber = new Regex(@"(\d+)행");
 
@@ -33,15 +37,26 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Markdown 문서와 짝인 CSV 경로를 구한다. Flags는 Assets/Data/Flags.csv, UI는 Assets/Data/Loc/UI.csv, 나머지는 Assets/Data/Dialogue 아래다.
+        /// Markdown 문서와 짝인 CSV 경로를 구한다. Flags는 Assets/Data/Flags.csv, UI는 Assets/Data/Loc/UI.csv, 씬 문구 문서는 Assets/Data/Loc/Scene.csv, 나머지는 Assets/Data/Dialogue 아래다.
         /// mdPath를 사용하며, 짝인 CSV 경로를 반환한다.
         /// </summary>
         public static string CsvPathOf(string mdPath)
         {
             string name = Path.GetFileNameWithoutExtension(mdPath);
+            if (IsSceneTextDocument(mdPath)) return Strings.SCENE_PATH;
             if (string.Equals(name, "Flags", System.StringComparison.OrdinalIgnoreCase)) return FLAGS_CSV_PATH;
             if (string.Equals(name, "UI", System.StringComparison.OrdinalIgnoreCase)) return UI_CSV_PATH;
             return CSV_FOLDER + "/" + name + ".csv";
+        }
+
+        /// <summary>
+        /// 씬 문구 파일의 일부 줄만 맡는 문서인지 본다.
+        /// mdPath의 파일 이름과 SCENE_TEXT_DOCUMENTS를 사용하며, 씬 문구 문서면 true를 반환한다.
+        /// </summary>
+        public static bool IsSceneTextDocument(string mdPath)
+        {
+            string name = Path.GetFileNameWithoutExtension(mdPath);
+            return Array.Exists(SCENE_TEXT_DOCUMENTS, d => string.Equals(d, name, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>
@@ -56,7 +71,12 @@ namespace EyeMaze
             check.CsvText = DialogueSourceCsv.Write(DialogueSourceCsv.ColumnsOf(doc), check.Rows);
 
             if (doc.IsFlagDocument) { ValidateFlags(check, doc); return check; }
-            if (doc.IsUiDocument) { ValidateUi(check, doc); return check; }
+            if (doc.IsUiDocument)
+            {
+                ValidateUi(check, doc);
+                if (name == SCENE_CSV_NAME) ValidateSceneTexts(check);
+                return check;
+            }
 
             var asset = new TextAsset(check.CsvText.TrimStart('﻿')) { name = name };
             try
@@ -90,6 +110,13 @@ namespace EyeMaze
             if (check.Errors.Count > 0)
             {
                 message = $"오류 {check.Errors.Count}건으로 반영하지 않았다. CSV는 그대로다.";
+                return check;
+            }
+
+            if (IsSceneTextDocument(mdPath))
+            {
+                MergeSceneTexts(check.Rows);
+                message = $"{csvPath}에서 문서에 있는 {check.Rows.Count}줄을 반영했다.";
                 return check;
             }
 
@@ -173,6 +200,43 @@ namespace EyeMaze
             var csvErrors = new List<string>();
             Csv.Parse(check.CsvText.TrimStart('﻿'), csvErrors);
             AddRuntime(check, "UI", csvErrors);
+        }
+
+        /// <summary>
+        /// 씬 문구 문서는 key 하나가 줄 하나이므로, 한 항목에 문단이 둘 이상이라 같은 key가 여러 줄이 되면 오류로 남긴다.
+        /// check의 줄 목록을 사용하며, 문제를 check.Errors에 남긴다.
+        /// </summary>
+        private static void ValidateSceneTexts(Check check)
+        {
+            var seen = new HashSet<string>();
+            foreach (DialogueSourceCsv.Row row in check.Rows)
+                if (!seen.Add(row["key"]))
+                    check.Errors.Add(new DialogueSourceIssue { Line = row.SourceLine, Entry = row.Entry, Message = $"[씬 문구] 한 key에는 문단 하나만 쓴다. 줄을 나누려면 \\n을 쓴다: {row["key"]}" });
+        }
+
+        /// <summary>
+        /// 문서의 줄을 씬 문구 파일에 합친다. 파일에 있는 key는 문서가 적은 칸만 바꾸고, 없는 key는 맨 뒤에 더한다. 문서에 없는 줄은 그대로 둔다.
+        /// rows(문서로 만든 줄)와 씬 문구 파일을 사용하며, 씬 문구 파일과 읽어 둔 문구 표를 바꾼다.
+        /// </summary>
+        private static void MergeSceneTexts(List<DialogueSourceCsv.Row> rows)
+        {
+            List<Dictionary<string, string>> table = SceneTexts.Read(out List<string> columns);
+            foreach (DialogueSourceCsv.Row row in rows)
+            {
+                string key = row["key"];
+                Dictionary<string, string> target = table.Find(r => r.TryGetValue("key", out string k) && k == key);
+                if (target == null)
+                {
+                    target = new Dictionary<string, string> { ["key"] = key };
+                    table.Add(target);
+                }
+                foreach (KeyValuePair<string, string> cell in row.Cells)
+                {
+                    if (!columns.Contains(cell.Key)) columns.Add(cell.Key);
+                    target[cell.Key] = cell.Value;
+                }
+            }
+            SceneTexts.Write(columns, table);
         }
 
         /// <summary>

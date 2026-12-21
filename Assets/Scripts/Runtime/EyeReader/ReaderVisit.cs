@@ -47,6 +47,7 @@ namespace EyeMaze
                     break;
                 case Step.SteppingBack:
                     if (!_reader.IsAtDesk) return;
+                    BeforeArrival();
                     // 첫 만남의 인사와 연습 이야기를 되풀이하지 않게 한다.
                     _case.SkipGreet();
                     _flow.BeginArrival(_visitor);
@@ -72,6 +73,12 @@ namespace EyeMaze
         /// line(지금 줄 번호, 동료가 나갔으면 가장 큰 수)을 사용하며, 장면마다의 상태를 바꾼다.
         /// </summary>
         protected abstract void FollowLine(int line);
+
+        /// <summary>
+        /// 판독기에서 물러나 동료가 들어오기 직전에 한 번 부른다. 따로 정하지 않으면 아무것도 하지 않는다.
+        /// 입력값은 없으며, 장면마다의 상태를 바꾼다.
+        /// </summary>
+        protected virtual void BeforeArrival() { }
 
         /// <summary>
         /// 동료가 나가고 할 일을 모두 마친 뒤 한 번 부른다. 따로 정하지 않으면 판독기를 다시 쓰게 한다.

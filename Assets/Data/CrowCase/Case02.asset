@@ -17,6 +17,10 @@ MonoBehaviour:
   - scene.crowcase.case02_message.0
   - scene.crowcase.case02_message.1
   - scene.crowcase.case02_message.2
+  - scene.crowcase.case02_message.3
+  - scene.crowcase.case02_message.4
+  - scene.crowcase.case02_message.5
+  - scene.crowcase.case02_message.6
   _endsGame: 1
   _places: []
   _answer: 0

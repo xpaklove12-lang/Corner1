@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 까마귀가 눈 주인의 이름으로 잠가 둔 메시지를 판독기 화면에 글자로 띄운다. 이름을 찾은 순간의 장면이 끝나면 판독기가 부른다.
-    /// 주변이 다시 어두워지고, 메시지가 한 칸씩 지직거리며 적힌다. 누르면 다음 칸으로 넘어가고, 알림 문구가 있으면 마지막에 그것을 적는다.
+    /// 주변이 다시 어두워지며 홍채가 붉게 물들고, 메시지가 한 칸씩 지직거리며 적힌다. 누르면 다음 칸으로 넘어가고, 알림 문구가 있으면 마지막에 그것을 적는다.
     /// 다 보면 사건에 본 것으로 적고 판독기를 돌려준다. 마지막 사건이면 판독기를 돌려주지 않고 어두운 채 끝 씬으로 넘어간다.
     /// </summary>
     public class CrowMessage : MonoBehaviour
@@ -51,8 +51,10 @@ namespace EyeMaze
         [SerializeField] private string _noise = "#%&@*/<>";
         [Tooltip("글이 적히는 동안 떨리는 폭")]
         [SerializeField, Min(0f)] private float _jitter = 2f;
-        [Tooltip("메시지 글의 색")]
-        [SerializeField] private Color _messageInk = new Color(0.86f, 0.2f, 0.18f);
+        [Tooltip("메시지 글의 색. 홍채가 붉으므로 밝은 색으로 둔다")]
+        [SerializeField] private Color _messageInk = new Color(0.96f, 0.9f, 0.88f);
+        [Tooltip("메시지가 나오는 동안 홍채를 물들이는 색")]
+        [SerializeField] private Color _eyeColor = new Color(0.9f, 0.12f, 0.1f);
         [Tooltip("마지막 알림 글의 색")]
         [SerializeField] private Color _noticeInk = new Color(0.72f, 0.74f, 0.75f);
 
@@ -136,13 +138,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 주변을 어둡게 하며 눈으로 다가가고, 다 어두워지면 첫 칸을 적기 시작한다.
-        /// _time과 _darkenSeconds를 사용하며, 판독기 화면 값과 장면의 단계를 바꾼다.
+        /// 주변을 어둡게 하며 눈으로 다가가고 홍채를 붉게 물들인다. 다 어두워지면 첫 칸을 적기 시작한다.
+        /// _time, _darkenSeconds, _eyeColor를 사용하며, 판독기 화면 값과 눈의 불빛, 장면의 단계를 바꾼다.
         /// </summary>
         private void TickDarken()
         {
             float part = Mathf.Clamp01(_time / _darkenSeconds);
             _reader.SetRevealLook(_zoom * part, _shade * part, true);
+            _reader.SetRevealTint(_eyeColor, part);
             if (part >= 1f) StartLine();
         }
 
@@ -187,15 +190,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 글을 흐리게 지우며 주변을 밝히고, 다 지우면 메시지를 본 것으로 적고 판독기를 돌려준다.
-        /// 마지막 사건이면 주변을 어두운 채 두고, 판독기를 돌려주지 않은 채 끝 씬으로 넘어간다.
-        /// _time, _fadeSeconds, 사건의 끝 여부, _endScene을 사용하며, 글의 진하기, 판독기 화면 값, 사건의 본 여부, 장면의 단계를 바꾼다.
+        /// 글을 흐리게 지우며 주변을 밝히고 홍채의 붉은빛을 거두고, 다 지우면 메시지를 본 것으로 적고 판독기를 돌려준다.
+        /// 마지막 사건이면 주변을 어둡고 홍채를 붉은 채 두고, 판독기를 돌려주지 않은 채 끝 씬으로 넘어간다.
+        /// _time, _fadeSeconds, 사건의 끝 여부, _endScene, _eyeColor를 사용하며, 글의 진하기, 판독기 화면 값, 눈의 불빛, 사건의 본 여부, 장면의 단계를 바꾼다.
         /// </summary>
         private void TickFade()
         {
             float part = Mathf.Clamp01(_time / _fadeSeconds);
             _text.alpha = 1f - part;
-            if (!_case.EndsGame) _reader.SetRevealLook(_zoom * (1f - part), _shade * (1f - part), true);
+            if (!_case.EndsGame)
+            {
+                _reader.SetRevealLook(_zoom * (1f - part), _shade * (1f - part), true);
+                _reader.SetRevealTint(_eyeColor, 1f - part);
+            }
             if (part < 1f) return;
             _text.text = "";
             _step = Step.None;
