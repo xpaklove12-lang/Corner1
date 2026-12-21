@@ -10,12 +10,12 @@ reply,,"""쓰고 있다고? 그럼 내가 지금 뭘 참고 있는지도 보이�
 scene,hurry,"아…! 안 돼! 빨리 다음, 다음 내면을 봐야 돼! 또 뭐가 있지?",iris:hurry,,,
 scene,prism,어? 저 일렁이는 거는 대체 뭐지..?,iris:prism,,,
 scene,prism,구슬 안에 물살이 잔잔하게 움직인다.,,,,
-scene,kona,코나... 오빠가 미안해.\n네가 뛰어내리는 걸 막지 못했어.,iris:2,,,Hesitant
+scene,kona,코나... 오빠가 미안해.\n네가 뛰어내리는 걸 막지 못했어.,iris:2,,,Rage
 scene,kona,이 무력감에서 벗어날 수가 없구나.,,,,
 scene,kona,그래도 네 아이는 신인류로\n새로운 삶을 시작할 수 있을 거야.,,,,
 choice,kona,"저, 달튼! 혹시 동생분이 있나요?",,,confession,
 choice,kona,동생분은 어떻게 되신 거예요?,,,confession,
-scene,confession,"""뭐...? 네가 어떻게 그걸...""",iris:confession,달튼,,Shock
+scene,confession,"""뭐...? 네가 어떻게 그걸...""",iris:confession,달튼,,
 scene,confession,"""...아, 내 동생은 얼마 전에 우주선에서 투신했어.""",,,,Tired
 scene,confession,"""누군지도 모르는 사이보그 놈이랑 낳은 딸 하나만 우리한테 남겨 두고.""",,,,
 scene,confession,"""작고... 하얗고, 진짜 여리더라. 그 쪼그만 게.""",,,,

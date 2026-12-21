@@ -76,7 +76,7 @@ trigger: iris:prism
 
 ```dialogue
 trigger: iris:2
-pose: Hesitant
+pose: Rage
 ```
 
 코나... 오빠가 미안해.\n네가 뛰어내리는 걸 막지 못했어.
@@ -106,7 +106,6 @@ goto: confession
 ```dialogue
 trigger: iris:confession
 speaker: 달튼
-pose: Shock
 ```
 
 "뭐...? 네가 어떻게 그걸..."
