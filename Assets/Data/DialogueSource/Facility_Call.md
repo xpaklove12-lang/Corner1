@@ -10,96 +10,21 @@ columns:
   - back
   - speaker
   - sound
+  - pose
   - memo
 ---
 
 ## line @wake
 
-……긴 꿈을 꾼 것 같다.
+???　“어이……”
 
-등에 닿던 진동이 서서히 잦아든다. 귓가에 차 있던 물이 빠져나간다.
+???　“어이!!!”
 
-기계 소리가 멎고 머리 위로 덮개가 밀려 열린다.
+누구지? 나를 부르는 건가?
 
-뺨에 찬 공기가 닿는다. 이상하다. 목 아래로는 아무 감각이 없다.
-
-동면 챔버… 이제 깨어날 시간이 된 건가?
-
-대체 얼마나 잠들어 있었던 거지?
-
-### wake_choice @wake
-
-```dialogue
-goto: @wake.branch_2
-```
-
-손가락을 움직여 본다.
-
-### wake_choice @wake
-
-```dialogue
-goto: @wake.branch_1
-```
-
-눈을 떠 본다.
-
-### wake_choice @wake
-
-```dialogue
-goto: @wake.branch_3
-```
-
-소리를 내 본다.
-
-## line @wake.branch_2
-
-```dialogue
-goto: @wake.part_1
-```
-
-주먹을 쥐어 본다. 손톱이 손바닥에 닿는 느낌이 없다. 쥐어지긴 한 걸까.
-
-## line @wake.branch_1
-
-```dialogue
-goto: @wake.part_1
-```
-
-겨우 눈꺼풀을 들어 올린다. 몇 번을 깜빡여도 눈앞은 캄캄하다.
-
-## line @wake.branch_3
-
-```dialogue
-goto: @wake.part_1
-```
-
-입을 벌려 봐도 목에서 바람 새는 소리만 난다.
+눈을 천천히 떠 본다. 눈부신 조명에 순간 앞이 아득해진다.
 
 ## line @wake.part_1
-
-```dialogue
-goto: @wake.part_2
-```
-
-한참 만에 손끝이 저려 온다. 조금씩 팔꿈치에 힘을 줘 본다.
-
-뒤통수가 바닥에서 겨우 떨어졌을 때, 세상이 빙빙 돈다. 그대로 다시 쓰러진다.
-
-입 안에 침이 고인다. 겨우 고개를 옆으로 돌려 물을 토해 낸다.
-
-## line @wake.part_2
-
-더 나올 것도 없는데 헛구역질이 멎질 않는다.
-
-얼마나 이러고 있었을까. 뺨 밑이 차갑게 젖어 있다.
-
-## line @wake.part_3
-
-```dialogue
-sound: FootstepsOutside
-```
-
-## line @wake.part_4
 
 ```dialogue
 sound: LightOn
@@ -107,41 +32,35 @@ sound: LightOn
 
 ## line @greet
 
-"…오경보가 아니었군요."
+```dialogue
+pose: Grin
+```
 
-"일어나지 마세요. 잠깐만요."
+"이봐, 뭘 그렇게 헤죽헤죽 웃고 있어? 정신이 좀 들어?"
 
-누군가 내 뺨 밑에 마른 수건을 받쳐 준다.
+## line @greet
 
-눈을 가늘게 뜬다. 흘러내린 검은 머리카락 사이로 여자의 얼굴이 보인다.
+```dialogue
+pose: Scowl
+```
 
-꿈속에서 본 그녀다.
+"300년을 날로 드시고 깨어나니, 지금 기분이 좀 어때?"
 
-"…저, 혹시 저를 아세요?"
+## scene years
 
-아주 조금 고개를 젓는다. 여자가 길게 숨을 내쉰다.
+```dialogue
+speaker: player
+```
 
-"전 이 배의 설비를 맡고 있는 나디아예요."
-
-나디아. 얼굴은 이렇게 선명한데 이름은 낯설다.
-
-## scene greet_check
-
-"제 말 들리세요?"
+300년…? 이게 지금 무슨 소리지…?
 
 ### choice
 
 ```dialogue
-goto: passengers
-dilation: 0
-emotion: calm
+goto: introduce
 ```
 
-"제가… 얼마나 잤어요?"
-
-#### reply
-
-"…300년이요."
+"300년이라뇨? 제가 그동안 여기서 잠들어 있었단 겁니까?"
 
 #### reply
 
@@ -149,11 +68,27 @@ emotion: calm
 speaker: player
 ```
 
-잘못 들은 줄 알았다. 다시 물으려는데 속이 울렁거려 입을 틀어막는다.
+"당신은 누구시죠?"
 
 #### reply
 
-"천천히 숨 쉬세요. 말씀은 나중에 하셔도 돼요."
+```dialogue
+pose: Grin
+```
+
+"나는 플로라 달튼. A구역 보안담당관이시다."
+
+#### reply
+
+"네가 300년을 처자면서 날로 먹는 동안, 좆빠지게 뺑이치면서 이 우주선을 지켰지."
+
+#### reply
+
+```dialogue
+pose: Smile
+```
+
+"아, 반말해도 되지? 난 동면으로 꽉꽉 채운 햇수는 나이로 안 치거든."
 
 #### reply
 
@@ -161,241 +96,319 @@ speaker: player
 speaker: player
 ```
 
-몇 번이나 정신을 잃었다 깬 것 같다. 눈을 뜰 때마다 나디아가 그 자리에 있다.
+우주선…? 그럼 지금 여기가 지구가 아니란 말인가?
 
 #### reply
+
+```dialogue
+pose: Default
+```
+
+갑자기 눈앞이 아득해지고 가슴이 답답하다.
+
+## scene introduce
 
 ```dialogue
 speaker: player
 ```
 
-"아까… 300년이라고 했어요?"
-
-#### reply
-
-"네. 지구를 떠난 날 잠드셨어요. 그게 300년 전이에요."
-
-#### reply
-
-"여긴 바람호예요. 우리가 살 만한 행성을 찾으러 떠난 우주선이에요."
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-300년. 그럼 내가 알던 사람들은 다…….
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-"왜… 저만 여기 있는 거죠?"
-
-#### reply
-
-"다른 분들은 휴면실에 계세요. 이 방은 상담가님 혼자 쓰세요."
-
-## scene passengers
-
-```dialogue
-back: -
-```
-
-그 여자도 이 배에 탔을까?
+내가 잠든 동안 대체 무슨 일이 있었던 거지?
 
 ### choice
 
 ```dialogue
-goto: special
-dilation: 0
+goto: why
 ```
 
-"저 말고도 이 배에 다른 사람들이 있다는 거예요?"
+"아… 달튼 씨, 안녕하세요. 저는……."
 
 #### reply
 
-"네. 출발할 때 상담가님을 제외하고 승객 3,050명이 탑승하셨어요."
-
-## scene special
-
 ```dialogue
-back: -
+speaker: player
 ```
 
-나디아가 수건을 갈아 준다. 걷어 올린 왼쪽 소매부터 손등까지 검게 그을려 있다.
+어라? 내 이름이…… 내 이름이 뭐였더라?
 
-잠깐. 방금 나를 뭐라고 불렀지?
+#### reply
+
+```dialogue
+pose: Default
+```
+
+"이름이 기억 안 나지? 정상이야. 300년을 자다 이제 막 깼잖아."
+
+#### reply
+
+"기억이 돌아오려면 시간이 좀 걸려. 기다려 봐."
+
+#### reply
+
+```dialogue
+pose: Grin
+```
+
+"기다려도 똑같으면? 뭐, 아예 잃어버린 거지."
+
+#### reply
+
+```dialogue
+pose: Smile
+```
+
+"제2의 인생을 시작한다 생각하고, 가슴 펴고 그냥 받아들여!"
+
+#### reply
+
+```dialogue
+pose: Hesitant
+```
+
+"……아무튼 깨워서 미안하다."
+
+#### reply
+
+"나도 너만큼은 푹 자게 두고 싶었는데, 이젠 도저히 안 되겠더라."
+
+#### reply
+
+```dialogue
+pose: Default
+```
+
+"비상시엔 상담사를 한 명 더 깨울 수 있어. 매뉴얼에 그렇게 돼 있거든."
+
+#### reply
+
+```dialogue
+pose: Tired
+```
+
+"근데 네가 우리한테 남은 마지막 상담사야. 그래서 우리도 50년 넘게 참고 견디다 깨운 거야."
+
+#### reply
+
+```dialogue
+speaker: player
+```
+
+상담사? 내가 상담사라고?
+
+#### reply
+
+```dialogue
+pose: Default
+```
+
+"지금 배에 큰 문제가 생겼어. 휴머노이드들이 우리 머릿속에 심은 칩을 강제로 업데이트했거든."
+
+#### reply
+
+"그 뒤로 매일같이 사람들이 이상한 짓을 해."
+
+#### reply
+
+```dialogue
+pose: Hesitant
+```
+
+"여럿이 한데 모여서 집단으로 성관계를 가져. 그러고는 애들이 계속 태어나고 있어."
+
+#### reply
+
+"근데 이상한 건, 애들이 태어나는 만큼 우주선 밖으로 뛰어내리는 사람도 늘고 있다는 거야."
+
+#### reply
+
+```dialogue
+pose: Default
+```
+
+"요 근래 태어난 애가 백 명이야."
+
+#### reply
+
+```dialogue
+pose: Tired
+```
+
+"어제 하루에만 백스무 명이 한꺼번에 뛰어내렸어."
+
+#### reply
+
+"다들 불안해서 일이 손에 안 잡힌대. 암흑에너지 정제소는 늘 일손이 모자라고."
+
+#### reply
+
+```dialogue
+pose: Scowl
+```
+
+"거기가 멈추면 이 배도 멈춰. 그렇다고 교대하고 나면 좀 잘 수 있느냐?"
+
+#### reply
+
+```dialogue
+pose: Closed
+```
+
+"눈을 감아도 잠이 안 와. 이 빌어먹을 칩이 잠까지 통제하는 건지……."
+
+#### reply
+
+```dialogue
+pose: Scowl
+```
+
+"휴머노이드들은 칩이랑 아무 상관 없다는 말만 해. 전부 업데이트하고 나서 생긴 일인데도!"
+
+## scene why
+
+"제길! 망할 휴머노이드들. 편하자고 만들었는데 이젠 우리가 저것들까지 견제해야 하잖아."
 
 ### choice
 
 ```dialogue
-goto: terminal
-dilation: 0
-emotion: calm
+goto: job
 ```
 
-"네? 상담가요? 제가요?"
+"휴머노이드들이 왜 그런 짓을 저지를까요?"
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Hesitant
 ```
 
-나디아는 고개를 끄덕인다.
-
-#### reply
-
-"네. 저희 승무원들 상담을 맡으셨어요."
+"왜일까? ……나도 전해 들은 얘긴데."
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Default
 ```
 
-소매 사이로 금속 관절이 보인다. 내 시선을 따라 나디아가 제 손목을 내려다본다.
+"아무래도 휴머노이드들이 ‘신인류 개발 프로젝트’를 시작한 것 같아."
 
 #### reply
 
-"아, 이 배의 승무원은 전부 저 같은 휴머노이드예요."
+"우린 여기서 다 죽고, 새로 태어난 애들만 새로운 행성에 발을 딛는 거지."
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Hesitant
 ```
 
-로봇한테도 감정이 있나?
-
-#### reply
-
-"…로봇이 무슨 상담을 받나 싶으시죠?"
-
-#### reply
-
-"저희도 인간의 감정을 배웠어요. 저도 아까 저 문을 열 때… 좀 무서웠거든요."
-
-#### reply
-
-"혼자 감당하기 힘든 일이 생기면 상담가님을 깨워도 된대요."
+"가장 순수하고, 가장 고결한 모습으로 말이야. 지구에서 그랬듯이 거기서 새 문명을 일구고."
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Grin
 ```
 
-나를 깨워서라도 하고 싶은 얘기가 있었던 걸까?
+"생각해 봐. 내가 어떻게 300년 넘게 이렇게 살아남았겠어?"
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Hesitant
 ```
 
-아무것도 기억나지 않는다. 내 이름조차.
+"나는 고결하지 못해."
 
-## scene terminal
+#### reply
+
+"이 자리를 지켜야 하니까 몸이 낡을 때마다 기계로 갈아 끼웠어."
+
+#### reply
 
 ```dialogue
-back: -
+pose: Sheepish
 ```
 
-얼마쯤 지났을까. 발가락 끝까지 저릿한 감각이 돌아올 때쯤에야 몸을 세우고 앉을 수 있었다.
+"생식 기관은 남겨 뒀는데, 이젠 몸의 80퍼센트가 기계 부품이야. 끔찍하지?"
 
-챔버 옆에 책상이 보인다. 저 컴퓨터라면 내 이름 정도는 남아 있지 않을까.
+#### reply
 
-내 시선을 따라가던 나디아가 바퀴 달린 의자를 챔버 옆에 붙여 준다. 옮겨 앉는 것만으로도 식은땀이 난다.
+"……그래도 여기서 참 좋았던 순간들이 있었어."
 
-나디아가 의자를 천천히 밀어 준다. 책상에 팔꿈치를 괴고 어지럼이 가라앉기를 기다린다.
+#### reply
+
+```dialogue
+pose: Default
+```
+
+"창밖은 저렇게 텅 비었어도, 우린 이 안에 터전을 잡고 살았거든."
+
+#### reply
+
+```dialogue
+pose: Sheepish
+```
+
+"여기서 보내는 별것 아닌 하루하루가 지구에서랑은 또 다르게 아름다웠어."
+
+## scene job
+
+```dialogue
+pose: Tired
+```
+
+"마지막 업데이트 전까진 말이야."
 
 ### choice
 
 ```dialogue
-goto: profile
-dilation: 0
-emotion: calm
-set: fac_terminal_signal
+goto: ability
 ```
 
-(컴퓨터를 켠다)
+"그렇군요. 그럼 제가 상담사로서 해야 할 일은 뭔가요?"
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Default
 ```
 
-화면에 ‘신호 없음’이라는 글자만 떠오른다.
-
-#### reply
-
-"…상담가님, 잠시 컴퓨터 좀 봐도 될까요?"
+"우리 증상을 보고 약을 처방해 줘야 돼."
 
 #### reply
 
 ```dialogue
-speaker: player
+pose: Grin
 ```
 
-나디아가 키보드를 몇 번 두드리더니 화면 뒤로 손을 뻗는다.
+"근데 넌 사이보그로 개조하지도 않았는데 초능력이 있다며? 맞아?"
 
 #### reply
 
-"아, 여기 선이 빠져 있네요."
-
-## scene profile
-
 ```dialogue
-back: -
+pose: Default
 ```
 
-화면이 밝아진다.
+"상담사마다 유형이 다르다는데…… 음, 여기 네 기록엔 그렇게 적혀 있네."
 
-"이제 돼요. 여기, 직접 보세요."
+## scene ability
 
-나디아가 내 쪽으로 키보드를 밀어 준다.
+"그럼 일단 그 초능력으로 나부터 한번 진단해 봐."
 
 ### choice
 
 ```dialogue
-goto: identify
-dilation: 0
-set: fac_lookup
+goto: how
 ```
 
-(컴퓨터에서 내 기록을 찾아본다)
-
-## scene identify
-
-```dialogue
-back: -
-```
-
-이름은 없고, 직책은 상담가. 그리고… 동행인 한 명.
-
-꿈속에서 본 그 여자와 함께 탄 걸까?
-
-키 하나를 누르는데 옆의 키까지 눌린다. 손가락을 내려다보다 약지에 낀 은반지를 발견한다.
-
-### choice
-
-```dialogue
-goto: arm
-dilation: 0
-emotion: calm
-```
-
-"혹시 제 이름을 아세요?"
+"네…? 초능력이요? 저한테 그런 능력이 있다고요?"
 
 #### reply
 
-"근무표에도 늘 상담가라고만 적혀 있었어요."
+```dialogue
+pose: Shock
+```
+
+"뭐야? 그 능력 쓰는 법까지 까먹은 거야?"
 
 #### reply
 
@@ -403,25 +416,7 @@ emotion: calm
 speaker: player
 ```
 
-내 이름이 기억 안 나는 것보다, 저 여자가 모른다는 게 더 서운하다.
-
-### choice
-
-```dialogue
-goto: arm
-dilation: 0
-emotion: relieved
-```
-
-"우리, 정말 처음 만나는 거예요?"
-
-#### reply
-
-"이렇게 마주 앉은 건 처음이에요."
-
-#### reply
-
-"…누구랑 닮았나 봐요, 제가."
+"까먹었다는 건 원래 알고 있었다는 거잖아요. 전 지금 아무런 감각도 안 느껴지는데요."
 
 #### reply
 
@@ -429,128 +424,23 @@ emotion: relieved
 speaker: player
 ```
 
-나는 대답 대신 반지를 매만진다.
+"……어떻게 쓰는 거죠?"
 
-## scene arm
-
-```dialogue
-back: -
-```
-
-나디아가 책상에서 손을 떼자 검은 자국이 남는다.
-
-시선이 그 너머로 간다. 챔버 덮개에도 검은 자국이 있다. 꼭 내 얼굴이 있던 자리다.
-
-### choice
+## scene how
 
 ```dialogue
-goto: lie
-dilation: 0
-emotion: guarded
+pose: Scowl
 ```
 
-"혹시 제가 자는 동안에도 이 방에 오신 적 있어요?"
-
-#### reply
-
-"…왜요?"
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-"챔버에도 그을음이 묻어 있길래요. 전 시간이 돼서 저절로 열린 줄 알았거든요."
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-“혹시 나디아 씨가 저를 깨우셨어요?”
-
-### choice
-
-```dialogue
-goto: lie
-dilation: 0
-emotion: anxious
-set: fac_asked_fault
-```
-
-"저기 덮개에 묻은 거, 나디아 씨 손자국이에요?"
-
-#### reply
-
-나디아가 챔버를 돌아본다. 그을린 왼손을 소매 안으로 감춘다.
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-"저 챔버, 나디아 씨가 열어 주신 거예요?"
-
-## scene lie
-
-```dialogue
-back: -
-```
-
-"아뇨. 제가 깨운 거 아니에요."
-
-"제가 처음 이 방에 왔을 땐 이미 챔버가 열려 있었어요."
-
-나디아와 눈이 마주친다. 그 눈동자에 내 얼굴이 비친다.
-
-…눈을 감고 있다. 나는 지금 분명히 눈을 뜨고 있는데.
-
-### choice
-
-```dialogue
-goto: @next
-dilation: 0
-emotion: guarded
-```
-
-"그럼 저 챔버는 원래 저절로 열리나요?"
-
-#### reply
-
-"…네. 정해진 시간이 되면요."
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-그런데 왜 저 눈에 챔버 안에 누운 내가 보이지?
-
-#### reply
-
-```dialogue
-speaker: player
-```
-
-(나디아의 눈에 비친 나를 자세히 들여다본다.)
+"야…… 적당히 해……."
 
 ### choice
 
 ```dialogue
 goto: @next
-dilation: 0
-emotion: anxious
 ```
 
-"처음 들어오셨을 때 왜 저한테 아는 사이냐고 물었어요?"
-
-#### reply
-
-"제 얼굴을 보시더니 한참을 아무 말씀도 안 하셔서요."
+"아니, 그러니까 쓰는 법만 좀 알려 주시면……."
 
 #### reply
 
@@ -558,7 +448,31 @@ emotion: anxious
 speaker: player
 ```
 
-그런데 왜 내가 모른다고 하자 안도한 걸까.
+"제가 어떻게든 힘내 볼게요."
+
+#### reply
+
+```dialogue
+pose: Rage
+```
+
+"아니, 이 바보 새끼가! 그건 네가 알지, 내가 어떻게 알아!!!"
+
+#### reply
+
+"네 능력이잖아! 내 능력이냐!?"
+
+#### reply
+
+달튼이 버럭 화를 냈다.
+
+#### reply
+
+```dialogue
+pose: Default
+```
+
+그때, 달튼의 눈 속에서 무언가 어긋나 있는 게 보였다.
 
 #### reply
 
@@ -566,4 +480,4 @@ speaker: player
 speaker: player
 ```
 
-(나디아의 눈에 비친 나를 자세히 들여다본다.)
+……저걸 맞춰 보면 될 것 같다.

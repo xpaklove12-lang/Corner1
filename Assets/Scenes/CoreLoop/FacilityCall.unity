@@ -718,9 +718,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClientCase
   _order: 0
-  _personName: "\uB098\uB514\uC544"
+  _personName: "\uB2EC\uD2BC"
   _hideNameUntilIntro: 1
-  _pronoun: "\uADF8\uB140"
+  _pronoun: "\uADF8"
   _npc: {fileID: 2118138529}
   _dialogueCsv: {fileID: 4900000, guid: 4b1b26b964c34b64a2de065ffb362f90, type: 3}
   _returnToStartChoice: 0
@@ -1478,7 +1478,7 @@ PrefabInstance:
     - target: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: ce8cc7441c634c746b04057cca846e0f, type: 3}
+      objectReference: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
     - target: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: m_SortingOrder
       value: 0
@@ -1651,6 +1651,18 @@ PrefabInstance:
       propertyPath: m_StaticEditorFlags
       value: 2147483647
       objectReference: {fileID: 0}
+    - target: {fileID: 6156857280260484595, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156857280260484595, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 6156857280260484595, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.92
+      objectReference: {fileID: 0}
     - target: {fileID: 6308373971252202969, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1695,6 +1707,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8321d44a1bf4d5f4f80805b3aa6e3dab, type: 2}
+    - target: {fileID: 8429588375916367918, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
+    - target: {fileID: 8429588375916367918, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 4b9ea81faf835ba459785ec920ac6786, type: 2}
     - target: {fileID: 8875467918311653591, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1724,6 +1744,16 @@ Transform:
 --- !u!4 &1694314239 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9029896015461166104, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 1694314237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1694314240 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8429588375916367918, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+  m_PrefabInstance: {fileID: 1694314237}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &1694314241 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
   m_PrefabInstance: {fileID: 1694314237}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1700777001
@@ -1778,7 +1808,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 437160471038859455, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _nextScene
-      value: EyeMazeTest
+      value: IrisBeams
       objectReference: {fileID: 0}
     - target: {fileID: 1652038862619061135, guid: 912e47a95ec7bfd4096f82387fe49f6e, type: 3}
       propertyPath: _cam
@@ -2015,7 +2045,7 @@ Transform:
   m_GameObject: {fileID: 1860485776}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.919, y: 6.304, z: 0}
+  m_LocalPosition: {x: 0.495, y: 5.53, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2159,6 +2189,7 @@ GameObject:
   - component: {fileID: 2118138527}
   - component: {fileID: 2118138529}
   - component: {fileID: 2118138528}
+  - component: {fileID: 2118138530}
   m_Layer: 0
   m_Name: "\uAD00\uB9AC\uC790 (NPC)"
   m_TagString: Untagged
@@ -2314,7 +2345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 312895117fcef984e8733069c83ca936, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FieldNPC
-  _displayName: "\uB098\uB514\uC544"
+  _displayName: "\uB2EC\uD2BC"
   _interactRange: 0.6
   _radius: 0.24
   _blocks: 0
@@ -2324,18 +2355,74 @@ MonoBehaviour:
   _resolved: 0
   _talkCsv: {fileID: 0}
   _dialogueActorId: 
-  _portrait: {fileID: 21300000, guid: 6f2c45f9d018a194a8eb6a9802dbec9f, type: 3}
+  _portrait: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
   _talkOnly: 0
   _talkLines: []
   _lineAfterTalk: 
   _leavesAfterTalk: 0
   _revealAfterTalk: {fileID: 0}
   _revealLine: 
-  _appearsLater: 1
+  _appearsLater: 0
   _seatPoint: {fileID: 0}
   _body: {fileID: 0}
   _inner: {fileID: 0}
   _marker: {fileID: 0}
+--- !u!114 &2118138530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da2ddff00500a0498bc2f691babea20, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DaltonPortrait
+  _director: {fileID: 534245099}
+  _body: {fileID: 1694314241}
+  _head: {fileID: 1694314240}
+  _poses:
+  - _key: Default
+    _sprite: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
+    _eyes: {x: 477, y: 215, z: 561.5, w: 215}
+    _radius: {x: 11.4, y: 10}
+  - _key: Closed
+    _sprite: {fileID: 21300000, guid: b0e48b1c5fe89d74bab00db47875a629, type: 3}
+    _eyes: {x: 0, y: 0, z: 0, w: 0}
+    _radius: {x: 0, y: 0}
+  - _key: Smile
+    _sprite: {fileID: 21300000, guid: 63d4c67cd79ee5d40b0454b8d4154e20, type: 3}
+    _eyes: {x: 0, y: 0, z: 0, w: 0}
+    _radius: {x: 0, y: 0}
+  - _key: Shock
+    _sprite: {fileID: 21300000, guid: 832ed1e69f8875f47a05f8de924eeca0, type: 3}
+    _eyes: {x: 478, y: 217, z: 563, w: 218}
+    _radius: {x: 8.9, y: 8.6}
+  - _key: Tired
+    _sprite: {fileID: 21300000, guid: cf7b7f42c2d033c4e814eb52e4d0a7f5, type: 3}
+    _eyes: {x: 477, y: 222, z: 562, w: 222}
+    _radius: {x: 9.5, y: 4.5}
+  - _key: Grin
+    _sprite: {fileID: 21300000, guid: 8aae43c6762b71c4eae87f4a46bf70fe, type: 3}
+    _eyes: {x: 546, y: 169.5, z: 609, w: 199}
+    _radius: {x: 10, y: 9}
+  - _key: Scowl
+    _sprite: {fileID: 21300000, guid: d3fbc2073bb4dbd41a71d82c5ca9bec3, type: 3}
+    _eyes: {x: 540, y: 177, z: 604, w: 201}
+    _radius: {x: 10, y: 8.4}
+  - _key: Hesitant
+    _sprite: {fileID: 21300000, guid: 9b1e79be2436964458768a4c725202e4, type: 3}
+    _eyes: {x: 548, y: 179, z: 612, w: 199}
+    _radius: {x: 8, y: 7}
+  - _key: Sheepish
+    _sprite: {fileID: 21300000, guid: b44a4f62a03f3754aa0c0c9b0f1535b4, type: 3}
+    _eyes: {x: 538, y: 173, z: 604, w: 199}
+    _radius: {x: 8, y: 6}
+  - _key: Rage
+    _sprite: {fileID: 21300000, guid: e4c60a73fadfb1742b92923a68801317, type: 3}
+    _eyes: {x: 0, y: 0, z: 0, w: 0}
+    _radius: {x: 0, y: 0}
 --- !u!114 &7700000102 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}

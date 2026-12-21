@@ -151,13 +151,13 @@ namespace EyeMaze
         /// </summary>
         private bool SaysName(string line)
         {
-            if (ActiveCase == null || string.IsNullOrEmpty(line) || !IsSpokenLine(line)) return false;
+            if (ActiveCase == null || string.IsNullOrEmpty(line) || !IsSpokenLine(line) || IsPlayerSpeech(line)) return false;
             string name = ActiveCase.PersonName;
             return line.Contains(name) || line.Contains(Strings.Name(name));
         }
 
         /// <summary>
-        /// 대화 칸의 줄이 손님이 소리 내어 한 말인지 판단한다. 첫 줄이 큰따옴표로 시작하면 말이다.
+        /// 대화 칸의 줄이 소리 내어 한 말인지 판단한다. 첫 줄이 큰따옴표로 시작하면 말이다.
         /// text를 사용하며, 말이면 true를 반환한다.
         /// </summary>
         public static bool IsSpokenLine(string text)
@@ -167,10 +167,19 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// text의 첫 줄이 지금 손님 대사 파일에서 주인공의 생각으로 표시한 줄인지 본다. 첫 줄 뒤에 붙는 안내 문구는 보지 않는다.
-        /// text와 지금 케이스의 대화, 엔딩 문구를 사용하며, 생각 줄이면 true를 반환한다.
+        /// text의 첫 줄이 주인공의 말이고 따옴표로 시작하면 true를 반환한다.
         /// </summary>
-        public bool IsPlayerThought(string text)
+        internal bool IsPlayerSpeech(string text) => IsPlayerLine(text) && IsSpokenLine(text);
+
+        /// <summary>
+        /// text의 첫 줄이 따옴표 없는 주인공의 속말이면 true를 반환한다.
+        /// </summary>
+        public bool IsPlayerThought(string text) => IsPlayerLine(text) && !IsSpokenLine(text);
+
+        /// <summary>
+        /// text의 첫 줄이 현재 대화나 엔딩의 주인공 문장인지 반환한다. 뒤에 붙은 안내는 제외한다.
+        /// </summary>
+        private bool IsPlayerLine(string text)
         {
             DialogueScript script = Script;
             if (script == null || string.IsNullOrEmpty(text)) return false;

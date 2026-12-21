@@ -26,5 +26,8 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/CoreLoop/FacilityEyeMaze.unity
     guid: e1f3eaad57a6c804e958d7a79ae260e9
+  - enabled: 1
+    path: Assets/Scenes/Experiments/IrisBeams.unity
+    guid: f31db524855d0054ca96c10375bde3b2
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

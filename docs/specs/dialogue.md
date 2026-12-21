@@ -149,6 +149,7 @@ flowchart TD
 L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 내 말은 오른쪽, 상대 말은 왼쪽에 얼굴·이름과 함께, 서술은 가운데에 보인다.
+- 대답 중간에도 `speaker: player`에 큰따옴표가 있으면 내 말로 기록한다. 따옴표 없는 속말은 이름 없이 가운데에 남긴다.
 - 창이 열린 동안 게임이 멈춘다. L이나 Esc로 닫는다.
 
 ### 컷신 빨리감기 (DLG-09)
@@ -200,7 +201,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 처음 만난 손님이 자기 이름을 말하기 전에는 대화창 이름 칸과 대화 기록에 이름 대신 "???"를 보인다.
 
-- 손님이 자기 이름이 들어간 말을 하는 줄부터 이름을 보인다.
+- 손님이 자기 이름이 들어간 말을 하는 줄부터 이름을 보인다. 주인공이 직접 하는 말에는 ‘나’를 표시하며 그 말로 손님의 이름이 드러나지 않는다.
 - 상담마다 켜고 끈다. 기본은 꺼져 있다.
 
 ### 손님마다 만남 시작 방식 (DLG-35)
@@ -231,7 +232,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - 책상 화면이면 주변이 어두워지며 얼굴로 다가가고 Space를 기다린다. 눈으로 파고든 뒤 어두운 화면 그대로 다음 씬을 부른다. 책상 화면에서는 손님이 걸어 들어올 때부터 눈으로 파고들 때까지 왼쪽 아래 손님 얼굴 칸을 숨기고, 미로에 들어가면 보인다.
 - 불러온 씬에 이어받을 사람이 정해져 있으면 시작 대화 없이 그 사람 미로의 시작 칸에서 시작한다. 그 씬을 혼자 Play하면 평소처럼 시작한다.
-- `FacilityCall`에서 꿈을 꾼 뒤 설비관리자 나디아를 만난다. 책상에서 내 정보를 확인하고 나디아의 눈에 잠든 내가 비친 이유를 찾으러 `EyeMazeTest`로 넘어간다.
+- `FacilityCall`에서는 달튼의 눈 속에 어긋난 형상을 발견하고 마지막 속말을 넘겨 `IrisBeams`로 들어간다.
 
 ### 선택지 창과 위아래로 고르기 (DLG-39)
 
@@ -307,7 +308,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `DLG-38` 이어받기는 씬을 부르기 직전에 켜는 정적 표시로 알린다. 불러온 씬의 `GameFlow.Start`가 읽자마자 끄므로 다음 Play에 남지 않는다. 디렉터의 `Start`가 시선을 시작 칸에 놓은 뒤에 들어가려고 첫 `Update`로 미룬다.
 - `DLG-38` `FacilityCall`의 눈과 미로는 디렉터가 시작할 때 참조해서 빈 채로 남겨 두었다. 지우면 디렉터 `Start`가 멈춘다.
 - `DLG-38` 얼굴 칸은 `SituationInDialogue`가 아니라 `ClientFaceHidden`으로 숨긴다. `DeskTalk`은 흐름 상태가 `Encounter`일 때만 참이라, 손님이 앉는 프레임과 `Dive` 동안 얼굴 칸이 새어 보였다. `ClientFaceHidden`은 책상 화면이 있고 미로 스테이지가 아니면 흐름 상태와 상관없이 켜 둔다.
-- `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다(`FacilityCall`, `EyeMazeTest`, `FacilityEnd`, `FacilityFail`).
+- `DLG-38` 다음 씬은 빌드 설정에 들어 있어야 Play 중에 불러온다. 달튼의 첫 상담은 `FacilityCall`과 `IrisBeams`를 사용한다.
 - `DLG-39` 옮기기와 Enter, 패드 A는 EventSystem의 `InputSystemUIInputModule`이 패키지 기본 UI 액션(Navigate, Submit)으로 처리한다. Space는 Submit에 없어 `DialogueUI`가 고른 버튼의 클릭을 대신 부른다.
 - `DLG-39` 디렉터가 입력을 받지 않는 동안(`AcceptInput` 꺼짐)에도 대화 장면은 살아 있어 선택지 목록이 계산된다. 이때 EventSystem 선택을 비우고 UI 버튼 진입점(`DialogueUI`의 선택지 버튼 클릭, `DialogueRunner.ChooseCommonChoice`)도 무시해야, 책상 화면에서 단말을 부르던 Space가 숨은 첫 선택지를 고르고 손님의 먼저 하는 말을 건너뛰지 않는다.
 - `DLG-39` 대화 기록, 파편 요약, 상황 창이 입력을 막는 동안에는 EventSystem 선택을 비워 Enter가 선택지를 고르지 않는다. 선택이 선택지 밖으로 나가면(배경 클릭) 첫 줄로 되돌린다.
@@ -334,7 +335,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 - "다른 이야기를 해볼까요?"는 `선택지 3`을 복제한 `선택지 4` 버튼이다.
 - `FacilityCall`: `만남 UI/선택지 창`(Vertical Layout Group, Content Size Fitter) 아래 `속지`에 `선택지 1~4`가 있다. 버튼마다 Layout Element, Vertical Layout Group, `ChoiceHoverSelect`가 붙어 있다. `DialogueUI`의 선택지 창이 연결되어 있고 번호 붙이기는 꺼져 있다. 상담 케이스의 "처음 이야기로 돌아가기"도 꺼져 있다.
-- `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `EyeMazeTest`다. 상담 결과에 따라 `FacilityEnd` 또는 `FacilityFail`로 이어진다.
+- `FacilityCall`에서는 시작할 때 `Facility_Call.csv`의 기상 대사를 한 글자씩 찍는다(OPEN-08). 달튼의 진단은 `IrisBeams`로 이어진다.
 - 미로 화면 창 프리팹은 `Assets/Prefabs/UI/Maze/`에 있다(`CombineScreen`, `GateOpeningScene`, `DoorView`, `WalkHud`). `CombineScreen`, `GateOpeningScene`, `DoorView`는 `MazeUICanvas` 안에 꺼진 채 끼워져 있고, `DoorView` 안에 `GateQuestion`(문 질문)이 있다. `DoorScreen` 컴포넌트와 `WalkHud`는 아직 `FacilityEyeMaze`에만 덧붙어 있다.
 - 상황 창 프리팹(`SituationWindow`)은 켜진 채 저장하고, `UICanvas` 안의 인스턴스에서 끈다. `SituationPopupUI.Open`이 켠다.
 - 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
@@ -353,7 +354,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-04 | `DialogueRunner.ReturnToStart`, `DialogueRunner.CanReturnToStart` |
 | DLG-05 | `DialogueRunner.CurrentChoices`, `ChoiceFilter.IsHidden` |
 | DLG-07 | `DialogueLog.Add` |
-| DLG-08 | `DialogueLogUI` |
+| DLG-08 | `DialogueLogUI`, `DialogueRunner.LogDialogueLine` |
 | DLG-09 | `CutsceneFastForward` |
 | DLG-10 | `FastForwardOverlay` |
 | DLG-11 | `IrisMaze.SetGateFlags`, `MazeGate.CanPass` |
@@ -366,7 +367,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-36 | `DialogueUI`, `EncounterState.SituationInDialogue` |
 | DLG-37 | `Facility_Call.md`, `Facility_End.md`, `Facility_Fail.md`, `EncounterJudge.AfterLineInEnding`, `GameFlow.ReturnToFieldNow`, `DeskView.CanPick` |
 | DLG-43 | `EndingDef`, `EndingScript.Parse`, `EyeMazeDirectorEditor.OnInspectorGUI` |
-| DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.RevealNameIfSaid` |
+| DLG-44 | `ClientCase.HideNameUntilIntro`, `ClientSession.SpeakerName`, `ClientSession.IsPlayerSpeech`, `EncounterDialogueHost`, `ClientSession.RevealNameIfSaid` |
 | DLG-38 | `GameFlow.BeginNextScene`, `GameFlow.EnterHandoffMaze` |
 | DLG-39 | `DialogueUI.UpdateChoiceCursor`, `ChoiceHoverSelect` |
 | DLG-78 | `DialoguePlatePlacement`, `DialogueUI.SetChoiceGlow` |

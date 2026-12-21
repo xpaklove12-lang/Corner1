@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-16`
+접두어 `OPEN` · 다음 번호 `OPEN-17`
 
 꿈에서 들은 아내의 부탁과 깨어난 주인공의 독백으로 이야기를 시작한다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -11,14 +11,11 @@ flowchart TD
     T[제목 화면 OPEN-11] -->|게임 시작 버튼| W[아내의 꿈 OPEN-15]
     W --> Q[나 알아보겠어요?]
     Q -->|세 답 중 하나 선택| R[대답에 따른 반응과 마지막 부탁]
-    R -->|암전 후 캡슐 소리가 들림| A
+    R -->|암전| A
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
-    A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[행동 선택 OPEN-10]
-    C --> D[행동별 독백을 거쳐 합류 OPEN-14]
-    D --> B[첫 상담 시작]
-    B -.->|나디아의 첫 기록 저장| E[작성자 확인과 수면장치관리자 호출 HOLO-21]
-    E -->|버튼| T
+    A[두 번 부르는 소리와 독백 OPEN-01] -->|키로 넘김 OPEN-08| B[달튼과 첫 상담 OPEN-16]
+    B -->|눈에 보이는 어긋남| P[빛 연결 PEEK-45]
 ```
 
 ## 기능
@@ -57,12 +54,19 @@ flowchart TD
 
 - 암전과 바람, 나뭇잎, 새소리에서 밝은 침실로 이어진다. “여보.”와 “이제 일어나야죠.” 뒤 플레이어가 눈을 깜빡이고 “……”에 이어 “나 알아보겠어요?”가 나온다.
 - “당연하지.”, “…누구세요?”, “(아무 말 없이 바라본다.)” 중 하나를 고를 때까지 기다린다. 첫 답은 아내가 잠시 눈을 감으며 “다행이다….”, “그럼 부탁 하나만 들어줘요.”로 이어진다. 다른 답에는 각기 다른 반응을 보여 준다.
-- 입술 선은 원화 그대로 유지하며 음성 없이 자막으로 대화한다. 아내가 가까워지며 새소리가 사라지고 “눈을 뜨면, 나를 모른다고 해줘요.” 뒤 암전에서 캡슐 소리가 난다.
-- 꿈에서 고른 답은 기상 독백의 행동 선택에 영향을 주지 않는다. 첫 상담을 이어 가면 두 번째 문에서 나디아가 잠결에 들은 대답이나 말없이 흘린 눈물을 이야기한다. 독백을 재생하지 않는 씬에서는 꿈도 재생하지 않는다.
+- 입술 선은 원화 그대로 유지하며 음성 없이 자막으로 대화한다. 아내가 가까워지며 새소리가 사라지고 “눈을 뜨면, 나를 모른다고 해줘요.” 뒤 암전한다.
+- 세 답 모두 달튼이 부르는 장면으로 이어진다. 독백을 재생하지 않는 씬에서는 꿈도 재생하지 않는다.
 
 ### 시작 독백 (OPEN-01)
 
-꿈이 끝나면 검은 화면에 주인공의 독백이 한 줄씩 나온다. 그동안 다른 입력은 받지 않는다.
+꿈이 끝나면 검은 화면에 누군가 두 번 부르는 말과 주인공의 속말이 차례로 나온다. 눈부신 빛을 느끼면 전등 소리와 함께 암전이 걷힌다.
+
+### 달튼과 첫 상담 (OPEN-16)
+
+- 눈을 뜨면 A구역 보안담당관이 이미 앞에 있다. 300년이 지났다고 말하는 상대의 이름은 자기소개할 때 처음 드러난다. 주인공은 우주선에 있다는 사실과 자기 이름을 기억하지 못한다는 사실을 차례로 깨닫는다.
+- 달튼은 마지막 상담사를 깨운 이유와 칩 업데이트 뒤의 사건을 들려준다. 신인류 개발은 전해 들은 추측으로 말한다. 플레이어가 직무와 능력을 물으면 달튼이 자신부터 진단해 보라고 한다.
+- 인물은 허리까지 보인다. 평소에는 눈동자가 검고 능력을 쓰는 법을 되묻자 버럭하는 두 마디와 직후 서술에서만 두 눈이 하얗게 변한다. 달튼의 눈 안에 어긋난 형상이 보일 때 평소 눈으로 돌아온다.
+- 마지막 속말을 넘기면 달튼의 눈으로 들어가 [빛 연결](eye-peek.md) 첫 판이 열린다.
 
 ### 대사 넘김 표시 (OPEN-05)
 
@@ -78,12 +82,10 @@ flowchart TD
 
 ### 기상 독백의 행동 선택 (OPEN-10)
 
-FacilityCall에서 주인공은 긴 꿈을 떠올린다. 진동과 기계 소리가 잦아들고 덮개가 열리자 때가 되어 동면이 끝났다고 여긴다. 얼마나 잠들었는지 생각하고 손가락 움직이기, 눈뜨기, 소리 내기 중 하나를 시도한다.
+`wake_choice`가 있는 독백에서만 행동을 고른다. 달튼을 만나는 `FacilityCall`에는 꿈에서 깬 뒤의 행동 선택이 없다.
 
 - 질문을 다 읽고 넘기면 같은 검은 화면에 세 선택지가 보인다. 숫자 1~3, 위아래 키 또는 W/S와 Space/Enter, 패드 십자키와 아래 버튼, 선택지 클릭으로 고른다.
 - 선택 중에는 일반 넘김과 빨리감기가 다음 줄로 넘어가지 않는다. 새로 시작하면 선택 결과가 초기화된다.
-- 세 행동은 손끝이 저려 오는 장면에서 합류한다. 머리를 조금 들다 어지러워 쓰러지고 토한다. 챔버에 누운 채로 문밖의 발소리를 듣는다.
-- 발소리가 끝나는 대로 전등 소리와 함께 검은 화면이 걷힌다. 두 소리 사이에는 대사와 넘김 표시가 없고 별도 입력도 받지 않는다.
 
 ### 기상 독백 선택지 분기와 메인 독백 합류 (OPEN-14)
 
@@ -134,7 +136,7 @@ FacilityCall에서 주인공은 긴 꿈을 떠올린다. 진동과 기계 소리
 ### 주의
 
 - `OPEN-08` 줄과 줄 사이 짧은 빈 화면에서는 키를 무시해 두 줄이 연달아 넘어가지 않는다. 따옴표로 끝나는 줄도 ▼ 높이가 같도록 마지막 글자가 아니라 그 줄의 아래쪽을 기준으로 놓는다. 다른 키(Ctrl 빨리감기 등)를 누르고 있어도 새로 누른 키로 넘어간다.
-- `OPEN-10` 선택지는 기존 독백 글 칸에 표시한다. 기상 끝의 발소리와 전등은 각각 글 없이 효과음만 둔다.
+- `OPEN-10` 선택지는 기존 독백 글 칸에 표시한다.
 
 ### 하지 않는 것
 
@@ -147,7 +149,7 @@ FacilityCall에서 주인공은 긴 꿈을 떠올린다. 진동과 기계 소리
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
 - 기록 뒤 제목으로 돌아가기 설정(`FacilityEnd`에는 기존 UI가 남아 있으나 첫 상담은 호출을 우선한다) · 게임 흐름의 다음 씬을 비우고 "기록 뒤 모니터 그대로 두기"(`_keepMonitorWhenRecorded`)를 켠다. UI 묶음 아래 씬 전용 캔버스 `타이틀로 돌아가기 UI`(Sort Order 95, 홀로그램 큰 창 90 위)에 검은 그림, 처음에 꺼 둔 창, 인사 글과 버튼(TMP)이 있고 `ReturnToTitle`로 잇는다. 검어지는 시간(`_fadeSeconds`)과 제목 씬 이름은 그 인스펙터에 있다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
-- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
+- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 기상 문구는 `Facility_Call.csv`의 `@wake`에서 읽는다. 달튼은 처음부터 자리에 있고, `GameFlow`는 기상 독백이 끝나면 입장 대기 없이 대화를 연다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
 - 대사 원문은 `Data/Loc/UI.csv`의 `opening`이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
 - `OpeningMonologue.prefab`의 `Dream`은 처음에는 꺼져 있다. 이 자식에서 시야, 눈 깜빡임, 자막 구간, 접근 시간과 트랙 크기를 정한다. 그림과 소리는 `Assets/Arts/Opening/Dream/`에 있다. 눈과 풍경의 위치는 1672×941 원화에 맞춰져 있다.
 
@@ -164,7 +166,8 @@ FacilityCall에서 주인공은 긴 꿈을 떠올린다. 진동과 기계 소리
 | OPEN-12 | `ReturnToTitle`, `MonitorUI.UpdateCloseAfterSave`, `MonitorUI.CloseNow`, `GameFlow.RecordEnded` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
-| OPEN-10 | `OpeningMonologue.Advance`, `DialogueSource/Facility_Call.md` |
+| OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
+| OPEN-16 | `DialogueSource/Facility_Call.md`, `GameFlow.TickArrival`, `DaltonPortrait`, `DaltonInk.shader`, `IrisTrial.Start` |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 
 ### 메모

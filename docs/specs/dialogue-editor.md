@@ -50,12 +50,13 @@ flowchart TD
 
 기상 독백은 씬에 대사 파일이 연결돼 있으면 그 파일의 `@wake` 줄을 쓴다. 호출 단말은 FIELD-09로 지워져 `@call` 줄은 지금 쓰는 곳이 없다. FacilityCall은 `Facility_Call.csv`에서 읽는다. 홀로그램의 관리자 이름 같은 화면 글은 씬에 둔다.
 
-기상 독백의 장소 선택은 같은 파일의 `wake_choice` 줄을 쓴다. 선택과 독백 치환은 OPEN-10을 따른다.
+기상 중 선택이 있으면 같은 파일의 `wake_choice` 줄을 쓴다. 달튼의 첫 상담은 행동 선택 없이 `@wake`에서 `@greet`로 이어진다.
 
 ### Markdown 대사 원본 (EDITOR-18)
 
 대사 원본은 `Assets/Data/DialogueSource/`의 Markdown이고, 이름은 대사 CSV와 같다. 이 폴더는 Obsidian 볼트로 열 수 있다.
 
+- 달튼의 대사와 서술에 `pose`를 지정하면 그 문장부터 해당 표정을 쓴다. 비워 두면 직전 표정을 유지한다. 표정 이름과 스프라이트는 씬의 `DaltonPortrait`에서 연결한다.
 - 제목이 줄의 종류와 ID다. `line`, `scene`, `talk`, `ending`은 `##`, `choice`와 `wake_choice`는 `###`, `reply`는 `####`로 쓰고, 적은 순서가 CSV 줄 순서다.
 - 조건, 감정, 화자, 다음 장면, 메모는 제목 바로 아래 `dialogue` 설정 블록에 `이름: 값`으로 쓴다. 대사는 본문 문단이고, `line`·`ending`·`talk`·`wake_choice`는 문단 하나가 한 줄이다.
 - 모르는 설정이나 문법 오류는 Markdown 줄과 함께 알린다. 기존 대사 CSV를 옮긴 문서는 다시 CSV로 만들어도 모든 줄과 칸 값이 같다.
@@ -194,7 +195,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |
 | EDITOR-16 | `DialogueScript.Parse`, `DialogueScript.ReadScene`, `DialogueScript.AddReply`, `EndingScript.Parse` |
 | EDITOR-17 | `OpeningMonologue.UseDialogueLines` |
-| EDITOR-18 | `DialogueMarkdown.Parse`, `DialogueSourceCsv.ToRows` |
+| EDITOR-18 | `DialogueMarkdown.Parse`, `DialogueSourceCsv.ToRows`, `DialogueScript.PoseFor` |
 | EDITOR-19 | `DialogueEditorWindow`, `DialogueGraphView` |
 | EDITOR-20 | `DialogueSourcePublisher.Publish` |
 | EDITOR-21 | `ScenarioFormat.Parse`, `ScenarioSync.Import` |

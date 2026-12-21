@@ -320,7 +320,16 @@ namespace EyeMaze
                     return;
                 }
             }
-            if (ClientSession.IsSpokenLine(text)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => text), false, Client.PortraitOf(_ctx.Client.Name));
+            LogDialogueLine(text);
+        }
+
+        /// <summary>
+        /// text의 화자와 따옴표를 확인해 내 말, 상대의 말, 서술을 구분하여 기록에 추가한다.
+        /// </summary>
+        private void LogDialogueLine(string text)
+        {
+            if (_ctx.Client.IsPlayerSpeech(text)) DialogueLog.Add("", _ctx.Client.LogText(() => text), true);
+            else if (ClientSession.IsSpokenLine(text)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => text), false, Client.PortraitOf(_ctx.Client.Name));
             else DialogueLog.Add("", _ctx.Client.LogText(() => text));
         }
 
@@ -526,8 +535,7 @@ namespace EyeMaze
             if (node == null || node == _loggedNode) return;
             _loggedNode = node;
             // 상대가 묻는 말로 여는 장면은 대답 줄과 같게 상대의 말풍선으로 남긴다.
-            if (ClientSession.IsSpokenLine(node.Situation)) DialogueLog.Add(_ctx.Client.SpeakerName, _ctx.Client.LogText(() => node.Situation), false, Client.PortraitOf(_ctx.Client.Name));
-            else DialogueLog.Add("", _ctx.Client.LogText(() => node.Situation));
+            LogDialogueLine(node.Situation);
         }
 
         /// <summary>

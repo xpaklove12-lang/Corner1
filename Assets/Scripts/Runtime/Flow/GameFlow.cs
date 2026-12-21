@@ -658,11 +658,17 @@ namespace EyeMaze
         /// <summary>
         /// 시작 독백이 끝나고 쉬는 시간이 지나면 정해 둔 사람을 방에 들어오게 한다.
         /// 문이 없으면 들어오기 _doorSoundLeadSeconds 전에 문 열리는 소리를 한 번 낸다. 문이 있으면 문 Animator의 Bool을 켜 문 애니메이션을 재생하고 소리를 낸 뒤, _arrivalDoorEnterAt만큼 진행되면 들어오게 한다.
-        /// dt, _arrivesAfterMonologue, _arriveDelaySeconds, _doorSoundLeadSeconds, _arrivalDoor를 사용하며, 들어오면 그 사람의 Present를 켜고 _arrived를 켠다.
+        /// dt와 입장 설정으로 도착을 처리한다. 이미 자리에 있는 손님은 독백이 끝나자마자 대화를 시작한다.
         /// </summary>
         private void TickArrival(float dt)
         {
             if (_arrived || _arrivesAfterMonologue == null) return;
+            if (_arrivesAfterMonologue.Present && _deskView != null)
+            {
+                _arrived = true;
+                BeginEncounter(_arrivesAfterMonologue);
+                return;
+            }
             if (_doorOpening)
             {
                 if (DoorProgress() < _arrivalDoorEnterAt) return;

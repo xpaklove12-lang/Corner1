@@ -26,7 +26,7 @@ namespace EyeMaze
         /// <summary>설정 블록에 쓸 수 있는 이름. 게임의 대화, 결말, 필드 대사, 플래그, UI 문구 파서가 읽는 열과 메모, 번역 번호다.</summary>
         public static readonly string[] KNOWN_KEYS =
         {
-            "goto", "need", "set", "dilation", "ending", "ending_need", "emotion", "back", "trigger", "speaker",
+            "goto", "need", "set", "dilation", "ending", "ending_need", "emotion", "back", "trigger", "speaker", "pose",
             "situation", "after", "actor", "question", "conclusion", "truth_trust", "key_flag", "leave_trust", "burden_limit", "sound", "tid", "memo",
             "description", "source", "condition", "title", "voice",
             "context", "maxlen", "en", "ja", "note", "en_ok", "ja_ok", "ko_synced",

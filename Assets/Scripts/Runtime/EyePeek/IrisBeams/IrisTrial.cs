@@ -12,6 +12,10 @@ namespace EyeMaze
         [SerializeField] private IrisView _view;
         [SerializeField] private IrisBeams _beams;
 
+        [Header("첫 상담에서 이어질 때")]
+        [SerializeField] private GameObject _previewGuest;
+        [SerializeField] private GameObject _dalton;
+
         [Header("메카닉 검증")]
         [Tooltip("재생을 시작할 때 나디아와 미로 눈을 뜬 채로 유지한다. 끄고 다시 재생하면 원래대로 깜박인다.")]
         [SerializeField] private bool _keepEyesOpen = true;
@@ -19,6 +23,11 @@ namespace EyeMaze
         void Start()
         {
             if (!Application.IsPlaying(gameObject)) return;
+            if (SceneTransition.ConsumeArrival(out bool enterMaze) && enterMaze && _dalton != null)
+            {
+                if (_previewGuest != null) _previewGuest.SetActive(false);
+                _dalton.SetActive(true);
+            }
             RingMazePlayer player = _maze.GetComponent<RingMazePlayer>();
             player.PresentationOnly = true;
             player.KeepEyesOpen = _keepEyesOpen;

@@ -74,6 +74,7 @@ namespace EyeMaze
         private readonly Dictionary<string, Node> _byId = new Dictionary<string, Node>();
         // speaker 칸에 player를 적은 상황 글과 반응 줄. 책상 화면에서 손님 그림을 어둡게 할 줄이다.
         private readonly HashSet<string> _thoughtLines = new HashSet<string>();
+        private readonly Dictionary<string, string> _poses = new Dictionary<string, string>();
 
         public string Name { get; private set; }
         public IReadOnlyList<Node> Nodes => _nodes;
@@ -98,6 +99,9 @@ namespace EyeMaze
         /// line(대화 칸에 뜬 한 줄)을 사용하며, 생각 줄이면 true를 반환한다.
         /// </summary>
         public bool IsThought(string line) => _thoughtLines.Contains(line);
+
+        /// <summary>대화 칸의 line에 지정된 인물 표정 키를 반환한다. 지정이 없으면 빈 문자열을 반환한다.</summary>
+        internal string PoseFor(string line) => !string.IsNullOrEmpty(line) && _poses.TryGetValue(line, out string pose) ? pose : "";
 
         /// <summary>
         /// 이 대화에서 선택지가 켜는 플래그를 모두 모은다.
@@ -150,6 +154,7 @@ namespace EyeMaze
             foreach (Csv.Row r in all)
             {
                 string section = r[Csv.SECTION].ToLowerInvariant();
+                if (r["pose"].Length > 0 && r["text"].Length > 0) s._poses[Text(r["text"])] = r["pose"];
                 if (section == Csv.SECTION_SCENE)
                 {
                     if (node != null && node.Choices.Count == 0 && r["id"] == node.Id)

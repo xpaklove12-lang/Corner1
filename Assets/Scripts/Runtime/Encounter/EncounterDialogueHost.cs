@@ -103,7 +103,7 @@ namespace EyeMaze
             view.InvestigationLine = d.Messages.IsInvestigationLine;
             view.DeskScreen = d.SituationInDialogue;
             view.DeskTalk = deskTalk;
-            view.SpeakerName = d.Client.SpeakerName;
+            view.SpeakerName = d.Client.IsPlayerSpeech(raw) ? "나" : d.Client.SpeakerName;
             view.ChoiceKey = (node != null ? node.Id : "") + ":" + d.MazeStage;
             view.SpaceChooses = d.CurrentMode == EyeMazeDirector.Mode.Talk && !d.Dialogue.TalkKeysBlocked;
         }
