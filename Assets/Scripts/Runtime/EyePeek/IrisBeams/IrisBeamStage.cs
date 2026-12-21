@@ -31,7 +31,9 @@ namespace EyeMaze
         [Tooltip("바깥 테두리 안쪽에 고정되는 표적 칸. 발사점마다 표적 하나를 둔다.")]
         [SerializeField] private int[] _goals;
 
-        [Header("굴절 벽")]
+        [Header("굴절 벽 또는 눈물")]
+        [Tooltip("켜면 바깥쪽에서 들어온 빛을 머금을 때만 반대편 빛이 꺾인다.")]
+        [SerializeField] private bool _tear;
         [Tooltip("빛을 꺾는 고리. 바깥부터 0으로 센다.")]
         [SerializeField, Min(0)] private int _deflectorRing;
         [Tooltip("고리와 함께 도는 화살표 칸. 일반 가림막과 겹치지 않게 둔다.")]
@@ -42,7 +44,8 @@ namespace EyeMaze
         internal RingMazeLayout Layout => _layout;
         internal int[] Goals => _goals;
         internal int DeflectorRing => _deflectorRing;
-        internal bool HasDeflector => _exitOffset != 0;
+        internal bool HasDeflector => !_tear && _exitOffset != 0;
+        internal bool HasTear => _tear && _exitOffset != 0;
 
         /// <summary>칸 sector의 중심 방향을 미로 평면의 단위 벡터로 반환한다.</summary>
         private Vector2 Direction(float sector) => Shapes.Polar(1f, 90f - (sector + 0.5f) * 360f / _layout.Sectors);
@@ -54,16 +57,34 @@ namespace EyeMaze
             return (Direction(sector) * maze.RingMidRadius(_deflectorRing), Direction(sector + _exitOffset) * goalRadius);
         }
 
-        /// <summary>maze의 sourceRing에서 발사해 반폭 halfWidth인 장애물을 순서대로 검사하고 goalRadius 안에서 끝나는 경로를 반환한다.</summary>
-        internal IrisBeamPath Trace(RingMaze maze, int sourceRing, float halfWidth, float goalRadius)
+        /// <summary>maze에서 눈물의 뾰족한 쪽에 가림막 없이 닿는 발사 고리 번호를 반환한다. halfWidth 밖이거나 막히면 -1이다.</summary>
+        internal int TearSource(RingMaze maze, float halfWidth)
+        {
+            if (!HasTear) return -1;
+            for (int source = _deflectorRing - 1; source >= 0; source--)
+            {
+                float sector = _layout.Node(source).Sector + maze.ShownTurn(source);
+                if (!AtDeflector(maze, _deflectorRing, sector, halfWidth)) continue;
+                for (int ring = source + 1; ring < _deflectorRing; ring++)
+                    if (Blocked(maze, ring, sector, halfWidth)) return -1;
+                return source;
+            }
+            return -1;
+        }
+
+        /// <summary>maze의 발사 고리에서 goalRadius까지 경로를 반환한다. 반폭 halfWidth로 충돌을 검사하고 활성화된 벽이나 차오른 눈물만 빛을 꺾는다.</summary>
+        internal IrisBeamPath Trace(RingMaze maze, int sourceRing, float halfWidth, float goalRadius, bool canBend)
         {
             float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
             for (int ring = sourceRing + 1; ring < _layout.RingCount; ring++)
             {
-                if (AtDeflector(maze, ring, sector, halfWidth))
+                if ((HasTear || canBend) && AtDeflector(maze, ring, sector, halfWidth))
+                {
+                    if (HasTear) return new IrisBeamPath(origin, Deflector(maze, maze.ShownTurn(ring), goalRadius).wall);
                     return TraceBend(maze, origin, halfWidth, goalRadius);
+                }
                 if (Blocked(maze, ring, sector, halfWidth))
                     return new IrisBeamPath(origin, direction * maze.RingMidRadius(ring));
             }
@@ -71,7 +92,12 @@ namespace EyeMaze
             float opposite = sector + _layout.Sectors * 0.5f;
             for (int ring = _layout.RingCount - 1; ring >= 0; ring--)
             {
-                if (Blocked(maze, ring, opposite, halfWidth) || AtDeflector(maze, ring, opposite, halfWidth))
+                if (canBend && AtDeflector(maze, ring, opposite, halfWidth))
+                {
+                    if (HasTear) return TraceBend(maze, origin, halfWidth, goalRadius);
+                    return new IrisBeamPath(origin, -direction * maze.RingMidRadius(ring));
+                }
+                if (Blocked(maze, ring, opposite, halfWidth))
                     return new IrisBeamPath(origin, -direction * maze.RingMidRadius(ring));
             }
             return new IrisBeamPath(origin, -direction * goalRadius, TargetAt(opposite));
@@ -108,7 +134,7 @@ namespace EyeMaze
 
         /// <summary>maze에서 ring의 sector가 굴절 벽의 반폭 halfWidth 안에 들어오는지 반환한다.</summary>
         private bool AtDeflector(RingMaze maze, int ring, float sector, float halfWidth) =>
-            HasDeflector && ring == _deflectorRing && Distance(sector, _deflectorSector + maze.ShownTurn(ring)) <= halfWidth;
+            ring == _deflectorRing && Distance(sector, _deflectorSector + maze.ShownTurn(ring)) <= halfWidth;
 
         /// <summary>표적 원에 도달한 칸 sector와 일치하는 표적 번호를 반환한다. 빗나가면 -1이다.</summary>
         private int TargetAt(float sector)

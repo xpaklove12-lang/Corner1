@@ -12,7 +12,7 @@ namespace EyeMaze
         [SerializeField] private TextMeshProUGUI _prompt;
         [SerializeField] private TextMeshProUGUI _keys;
 
-        private (int, bool, string) _last;
+        private (int, bool, string, string) _last;
 
 #if UNITY_EDITOR
         private sealed class PreviewText : ITextPreprocessor
@@ -31,11 +31,11 @@ namespace EyeMaze
             public string PreprocessText(string text) => _value;
         }
 
-        /// <summary>시작 판 stage와 총 판 수 total, 굴절 여부 hasDeflector에 맞는 편집용 문구를 표시한다.</summary>
-        internal void Preview(int stage, int total, bool hasDeflector)
+        /// <summary>시작 판 stage와 총 판 수 total, 안내 키 prompt에 맞는 편집용 문구를 표시한다.</summary>
+        internal void Preview(int stage, int total, string prompt)
         {
             new PreviewText(_stage, Strings.Get("iris.beam", ("current", stage + 1), ("total", total)));
-            new PreviewText(_prompt, Strings.Get(hasDeflector ? "iris.beamBend" : "iris.beamAim"));
+            new PreviewText(_prompt, Strings.Get(prompt));
             new PreviewText(_keys, Strings.Get("iris.beamKeys"));
         }
 
@@ -55,14 +55,14 @@ namespace EyeMaze
             _keys.canvasRenderer.SetAlpha(alpha);
         }
 
-        /// <summary>문제 번호 stage, 총 개수 total, 성공 여부 solved와 굴절 벽 유무 hasDeflector로 현재 언어의 안내를 갱신한다.</summary>
-        internal void Show(int stage, int total, bool solved, bool hasDeflector)
+        /// <summary>문제 번호 stage, 총 개수 total, 성공 여부 solved와 안내 키 prompt로 현재 언어의 안내를 갱신한다.</summary>
+        internal void Show(int stage, int total, bool solved, string prompt)
         {
-            var state = (stage, solved, Loc.Current);
+            var state = (stage, solved, Loc.Current, prompt);
             if (state == _last) return;
             _last = state;
             _stage.text = Strings.Get("iris.beam", ("current", stage + 1), ("total", total));
-            _prompt.text = Strings.Get(solved ? "iris.opened" : hasDeflector ? "iris.beamBend" : "iris.beamAim");
+            _prompt.text = Strings.Get(solved ? "iris.opened" : prompt);
             _keys.text = solved ? (stage + 1 == total ? Strings.Get("iris.again") : "") : Strings.Get("iris.beamKeys");
         }
     }

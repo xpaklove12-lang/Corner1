@@ -1211,7 +1211,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 667, y: 457}
+  m_AnchoredPosition: {x: 667, y: 480}
   m_SizeDelta: {x: 470, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &431603987
@@ -1406,7 +1406,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 555, y: -405}
+  m_AnchoredPosition: {x: 555, y: -468}
   m_SizeDelta: {x: 694, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &504578501
@@ -8443,7 +8443,7 @@ MonoBehaviour:
         _walls: 010000000800000009000000
         _startTurn: 0
       - _gaps: 
-        _walls: 0200000004000000080000000b000000
+        _walls: 02000000040000000b000000
         _startTurn: 0
       - _gaps: 
         _walls: 05000000060000000b00000000000000
@@ -8456,7 +8456,7 @@ MonoBehaviour:
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 1
+        _sector: 3
         _direction: 0
         _oneShot: 0
       - _kind: 0
@@ -8466,10 +8466,11 @@ MonoBehaviour:
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 010000000500000008000000
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
+    _goals: 0500000008000000
+    _tear: 1
+    _deflectorRing: 2
+    _deflectorSector: 9
+    _exitOffset: -2
   - _layout:
       _sectors: 12
       _rings:
@@ -10091,7 +10092,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 558, y: 397}
+  m_AnchoredPosition: {x: 558, y: -408}
   m_SizeDelta: {x: 688, y: 65}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2084797966

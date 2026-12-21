@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _blockWidth = 2.2f;
         [SerializeField, Min(0.1f)] private float _goalWidth = 3.4f;
         [SerializeField, Min(0.05f)] private float _deflectorRadius = 0.24f;
+        [SerializeField, Min(0.05f)] private float _tearRadius = 0.29f;
+        [SerializeField] private Color _water = new Color(0.37f, 0.78f, 1f);
 
         [Header("기존 미로의 경로와 선택 색")]
         [SerializeField] private Color _connected;
@@ -42,10 +45,18 @@ namespace EyeMaze
         [Tooltip("마지막에 조각을 배치할 반경을 홍채 반경의 비율로 정한다.")]
         [SerializeField, Range(0.35f, 0.8f)] private float _collectionRadius = 0.56f;
 
+        [Header("감정 파동과 굴절 벽 등장 (초)")]
+        [SerializeField, Min(0.1f)] private float _pulseSeconds = 0.92f;
+        [SerializeField, Min(0f)] private float _stillSeconds = 0.32f;
+        [SerializeField, Min(0.1f)] private float _focusSeconds = 0.86f;
+        [SerializeField, Min(0.1f)] private float _echoSeconds = 0.4f;
+
         private readonly List<LineRenderer> _blocks = new List<LineRenderer>();
         private readonly Dictionary<int, IrisMemoryGem> _gems = new Dictionary<int, IrisMemoryGem>();
         private Transform _drawing;
         private IrisPassage _passage;
+        private IrisSurge _surge;
+        private IrisTear _tear;
         private IrisMemoryGem _reward;
         private LineRenderer[] _rays;
         private LineRenderer[] _glows;
@@ -55,6 +66,7 @@ namespace EyeMaze
         private Camera _camera;
 
         internal RingMaze Maze { get; private set; }
+        internal bool DeflectorVisible { get; private set; }
         internal float GoalRadius => Maze.MazeOuterRadius * _goal;
         private float Degrees => 360f / Maze.Layout.Sectors;
 
@@ -101,7 +113,8 @@ namespace EyeMaze
                     AttachBlock(block, i);
                 }
             }
-            if (stage.HasDeflector) CreateDeflector(stage);
+            DeflectorVisible = false;
+            _tear = stage.HasTear ? new IrisTear(this, stage, _tearRadius, _water) : null;
             for (int i = 0; i < _targets.Length; i++)
                 _targets[i] = CreateArc("표적", GoalRadius, stage.Goals[i], _goalHalfWidth, _goalWidth);
         }
@@ -110,13 +123,26 @@ namespace EyeMaze
         private void AttachBlock(LineRenderer block, int ring)
         {
             block.transform.SetParent(Maze.NodeView(ring).transform.parent, false);
-            block.enabled = false;
+            block.enabled = _paths.gameObject.activeSelf;
             _blocks.Add(block);
         }
 
-        /// <summary>stage의 실제 입사 방향과 출구 방향으로 꺾인 화살표를 그려 굴절 벽 고리에 붙인다.</summary>
-        private void CreateDeflector(IrisBeamStage stage)
+        /// <summary>눈물의 획을 폭 width, 순서 layer로 만들어 ring에 붙이고 glow가 필요하면 번짐 재질을 적용해 반환한다.</summary>
+        internal LineRenderer TearStroke(int ring, float width, int layer, bool glow = false)
         {
+            LineRenderer stroke = CreateLine("눈물", width, _order + layer);
+            if (glow && _glowMaterial != null) stroke.sharedMaterial = _glowMaterial;
+            AttachBlock(stroke, ring);
+            return stroke;
+        }
+
+        /// <summary>현재 눈물에 채워진 비율 level을 그림에 반영한다.</summary>
+        internal void DrawTear(float level) => _tear.Draw(level);
+
+        /// <summary>stage의 실제 입사 방향과 출구 방향으로 꺾인 화살표를 그려 굴절 벽 고리에 붙인다.</summary>
+        internal void CreateDeflector(IrisBeamStage stage)
+        {
+            DeflectorVisible = true;
             var (wall, exit) = stage.Deflector(Maze, 0f, GoalRadius);
             Vector2 outward = wall.normalized * _deflectorRadius;
             Vector2 forward = (exit - wall).normalized * _deflectorRadius;
@@ -152,6 +178,54 @@ namespace EyeMaze
             AttachBlock(head, stage.DeflectorRing);
         }
 
+        /// <summary>현재 판의 선과 번짐 재질, 색을 사용해 홍채 안에서만 움직이는 파동을 만든다.</summary>
+        private IrisSurge CreateSurge()
+        {
+            LineRenderer main = CreateLine("감정 파동", _width * 0.58f, _order + 5);
+            LineRenderer echo = CreateLine("파동의 여운", _width * 0.25f, _order + 5);
+            LineRenderer glow = CreateLine("파동 번짐", _width * _glowWidth, _order + 4);
+            if (_glowMaterial != null) glow.sharedMaterial = _glowMaterial;
+            return new IrisSurge(main, echo, glow, _miss, _idle, _glowOpacity);
+        }
+
+        /// <summary>달튼의 고백에서 설정 시간 동안 동공으로부터 두 번 파동을 내보낸 뒤 정리한다.</summary>
+        internal IEnumerator Pulse()
+        {
+            IrisSurge pulse = CreateSurge();
+            for (float t = 0f; t < 1f; t += Time.deltaTime / _pulseSeconds)
+            {
+                pulse.Pulse(t, GoalRadius);
+                yield return null;
+            }
+            pulse.Clear();
+        }
+
+        /// <summary>stage의 기본 배치를 잠시 보여 준 뒤 실제 굴절 벽 위치로 파동을 모아 출현 직전 상태를 남긴다.</summary>
+        internal IEnumerator FocusSurge(IrisBeamStage stage)
+        {
+            yield return new WaitForSeconds(_stillSeconds);
+            var (point, _) = stage.Deflector(Maze, Maze.ShownTurn(stage.DeflectorRing), GoalRadius);
+            _surge = CreateSurge();
+            for (float t = 0f; t < 1f; t += Time.deltaTime / _focusSeconds)
+            {
+                _surge.Focus(t, GoalRadius, point, _deflectorRadius);
+                yield return null;
+            }
+            _surge.Focus(1f, GoalRadius, point, _deflectorRadius);
+        }
+
+        /// <summary>굴절이 시작되면 남은 파동을 벽의 반경에서 바깥으로 퍼뜨린 뒤 정리한다.</summary>
+        internal IEnumerator Dissipate()
+        {
+            for (float t = 0f; t < 1f; t += Time.deltaTime / _echoSeconds)
+            {
+                _surge.Dissipate(t, _deflectorRadius);
+                yield return null;
+            }
+            _surge.Clear();
+            _surge = null;
+        }
+
         /// <summary>title과 폭 width, 순서 order를 사용해 원래 경로 재질로 그린 월드 선을 반환한다.</summary>
         private LineRenderer CreateLine(string title, float width, int order)
         {
@@ -173,10 +247,10 @@ namespace EyeMaze
             return arc;
         }
 
-        /// <summary>ring의 빛을 path에 기록된 굴절점과 종점까지 그린 뒤 연결 여부에 따라 색을 바꾼다.</summary>
-        internal void DrawRay(int ring, IrisBeamPath path)
+        /// <summary>ring의 경로 path를 그리고 눈물을 채우는 빛은 물의 색, 나머지는 표적 연결 여부에 따른 색으로 표시한다.</summary>
+        internal void DrawRay(int ring, IrisBeamPath path, bool feeding)
         {
-            Color color = path.Target >= 0 ? _connected : _miss;
+            Color color = feeding ? _water : path.Target >= 0 ? _connected : _miss;
             Vector2 start = path.Origin - path.Origin.normalized * (_emitterRadius * _emitterScale);
             SetPath(_rays[ring], start, path, color);
             if (_glows[ring] == null) return;

@@ -39,25 +39,31 @@ namespace EyeMaze
             }
 
             DialogueScript.Node followUp = script.Find(answer.Goto);
-            yield return ReadLines(followUp);
+            yield return ReadLines(followUp, view);
         }
 
         /// <summary>굴절 벽이 보이는 순간 대사 원본에서 해당 장면을 찾아 주인공의 독백을 보여 준다.</summary>
         internal IEnumerator NoticeBend() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:bend"));
 
-        /// <summary>node의 줄을 순서대로 읽고 마지막 줄을 넘겼을 때 대화창을 닫는다.</summary>
-        private IEnumerator ReadLines(DialogueScript.Node node)
+        /// <summary>node의 대사를 순서대로 표시한다. 마지막 고백 뒤 독백에서는 view에 파동을 일으키고 읽기가 끝나면 창을 닫는다.</summary>
+        private IEnumerator ReadLines(DialogueScript.Node node, IrisView view = null)
         {
             if (node != null)
-                foreach (string line in node.SituationLines)
-                    yield return Say(node.Speaker, line);
+            {
+                for (int i = 0; i < node.SituationLines.Count; i++)
+                {
+                    bool surge = node.Trigger == "iris:confession" && i == node.SituationLines.Count - 1;
+                    yield return Say(node.Speaker, node.SituationLines[i], surge: surge ? view : null);
+                }
+            }
             _dialogue.Close();
         }
 
-        /// <summary>speaker와 text, 주인공 발화 여부를 대화창에 넘기고 해당 줄을 다 읽을 때까지 기다린다.</summary>
-        private IEnumerator Say(string speaker, string text, bool player = false)
+        /// <summary>화자와 글을 대화창에 넘긴다. 지정한 눈의 파동과 해당 줄의 읽기가 모두 끝날 때까지 기다린다.</summary>
+        private IEnumerator Say(string speaker, string text, bool player = false, IrisView surge = null)
         {
             _dialogue.Say(speaker, text, player);
+            if (surge != null) yield return surge.Pulse();
             while (_dialogue.IsOpen) yield return null;
         }
 
