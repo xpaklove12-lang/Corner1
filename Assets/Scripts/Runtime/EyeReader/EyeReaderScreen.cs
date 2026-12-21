@@ -51,7 +51,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _numberText;
         [Tooltip("번호판의 글이 서서히 켜지거나 꺼지는 데 걸리는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _numberSeconds = 0.5f;
-        [Tooltip("명단 창 아래 이름 라벨의 글")]
+        [Tooltip("기계 아래 화면 맨 위에 고정된 이름 라벨의 글")]
         [SerializeField] private TMP_Text _nameLine;
         [Tooltip("이름 라벨 옆의 입력 버튼")]
         [SerializeField] private EyeReaderSubmit _submit;
@@ -198,6 +198,8 @@ namespace EyeMaze
         private bool _landed;
         private float _countTimer;
         private int _person = NONE;
+        // 명단 밖(기록부 등)에서 적은 이름. 없으면 null이다.
+        private string _writtenName;
         private int _shownEye = NONE;
         // 마우스로 검색 버튼을 가리키고 있는지
         private bool _searchHovered;
@@ -214,8 +216,11 @@ namespace EyeMaze
         /// <summary>지금 이름을 고르는 명단. 연습용 눈이면 시험용 명단이다</summary>
         private PassengerManifest Manifest => _reader.IsNaming ? _practiceManifest : _manifest;
 
-        /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 명단에서 사람을 골랐을 때다. 판정을 알리는 동안에는 거짓이다</summary>
-        private bool CanWrite => HasEye && _person != NONE && !_reader.SelectedApproved && !_reader.ShowsVerdict;
+        /// <summary>이름 라벨에 적은 이름. 명단에서 고른 사람이거나 명단 밖에서 적은 이름이고, 없으면 null이다</summary>
+        private string ChosenName => _person != NONE ? Manifest.Passengers[_person].Name : _writtenName;
+
+        /// <summary>입력 버튼을 눌러 이름을 판정받을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 이름을 적었을 때다. 판정을 알리는 동안에는 거짓이다</summary>
+        private bool CanWrite => HasEye && ChosenName != null && !_reader.SelectedApproved && !_reader.ShowsVerdict;
 
         /// <summary>명단의 사람을 이름 라벨에 적을 수 있는지. 기계에 든 눈이고, 아직 주인을 맞히지 않았고, 판정을 알리는 중이 아닐 때다</summary>
         private bool CanChoose => HasEye && !_reader.SelectedApproved && !_reader.ShowsVerdict;
@@ -280,6 +285,7 @@ namespace EyeMaze
             {
                 // 다른 눈에서 고른 사람이 이 눈의 주인 칸에 보이지 않게 한다.
                 _person = NONE;
+                _writtenName = null;
                 _hoveredFragment = NONE;
                 _openFragment = NONE;
                 _picker.Close();
@@ -380,8 +386,32 @@ namespace EyeMaze
             if (person != NONE) _nameFlight.Fly(Strings.Name(Manifest.Passengers[person].Name), _rows[_found.IndexOf(person)].NameArea);
             else if (_person != NONE) _nameFlight.Vanish(Strings.Name(Manifest.Passengers[_person].Name));
             _person = person;
+            if (person != NONE) _writtenName = null;
             GameSound.Play(SoundCue.Select);
             Refresh();
+        }
+
+        /// <summary>
+        /// 명단 밖에서 누른 이름을 이름 라벨에 적는다. 이미 적은 이름을 다시 누르면 지운다. 이름을 적을 수 없을 때는 무시한다.
+        /// name(눈 자리에 적은 주인 이름과 같은 원래 이름)과 source(이름이 날아오기 시작할 자리)를 사용하며, _writtenName, _person, 화면 글을 바꾸고 적거나 지웠으면 true를 반환한다.
+        /// </summary>
+        public bool WriteName(string name, RectTransform source)
+        {
+            if (!CanChoose || string.IsNullOrEmpty(name)) return false;
+            if (name == _writtenName)
+            {
+                _nameFlight.Vanish(Strings.Name(name));
+                _writtenName = null;
+            }
+            else
+            {
+                _nameFlight.Fly(Strings.Name(name), source);
+                _person = NONE;
+                _writtenName = name;
+            }
+            GameSound.Play(SoundCue.Select);
+            Refresh();
+            return true;
         }
 
         /// <summary>
@@ -628,20 +658,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 사람을 보이는 눈의 주인으로 입력해 판정받는다. 틀리면 고른 사람을 풀어 다시 고르게 한다.
-        /// _person과 지금 명단을 사용하며, 적은 주인 이름, _person, 화면 글을 바꾼다.
+        /// 적은 이름을 보이는 눈의 주인으로 입력해 판정받는다. 틀리면 적은 이름을 풀어 다시 고르게 한다.
+        /// _person, _writtenName과 지금 명단을 사용하며, 적은 주인 이름, _person, _writtenName, 화면 글을 바꾼다.
         /// </summary>
         private void SubmitOwner()
         {
-            bool approved = _reader.SubmitOwner(Manifest.Passengers[_person].Name);
-            if (!approved) _person = NONE;
+            bool approved = _reader.SubmitOwner(ChosenName);
+            if (!approved)
+            {
+                _person = NONE;
+                _writtenName = null;
+            }
             // 이름을 찾은 순간의 장면이 나오면 맞은 소리는 그 장면이 낸다.
             if (!_reader.IsRevealing) GameSound.Play(approved ? SoundCue.RecordSave : SoundCue.OrbWrong);
             Refresh();
         }
 
         /// <summary>
-        /// 판독기 맨 위 이름 라벨의 글을 쓴다. 맞힌 눈은 주인 이름을, 아니면 명단에서 고른 사람의 이름을 쓴다. 판정을 알리는 동안 맞았으면 이름이 승인 색이고, 틀렸으면 거부 글을 쓴다.
+        /// 기계 아래 화면의 이름 라벨 글을 쓴다. 맞힌 눈은 주인 이름을, 아니면 명단에서 고른 사람이나 명단 밖에서 적은 이름을 쓴다. 판정을 알리는 동안 맞았으면 이름이 승인 색이고, 틀렸으면 거부 글을 쓴다.
         /// 보이는 눈과 적은 이름, 고른 사람, 판정을 사용하며, _nameLine의 글과 _verdictShown을 바꾼다.
         /// </summary>
         private void WriteNameLine()
@@ -651,7 +685,7 @@ namespace EyeMaze
             // 이름을 음성 기록에서 고르는 동안에는 음성 기록 창이 이름 줄을 쓴다.
             if (EyeReaderProgress.NamesByVoice) return;
             string shownName = approved ? Strings.Name(_reader.SelectedOwner)
-                : _person != NONE ? Strings.Name(Manifest.Passengers[_person].Name) : Strings.Scene(_unknownName);
+                : ChosenName != null ? Strings.Name(ChosenName) : Strings.Scene(_unknownName);
             string line = _verdictShown && !approved ? Strings.Scene(_deniedText)
                 : HasEye ? Strings.Fill(Strings.Scene(_nameLineLabel), "name", shownName) : "";
             _nameLine.text = _verdictShown ? $"<color=#{ColorUtility.ToHtmlStringRGBA(approved ? _approvedInk : _deniedInk)}>{line}</color>" : line;

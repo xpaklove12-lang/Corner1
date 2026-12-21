@@ -10,9 +10,9 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 판독기 왼쪽에서 손잡이를 누르면 미끄러져 나오는 발견한 눈 기록부 창.
+    /// 판독기 오른쪽에서 손잡이를 누르면 미끄러져 나오는 발견한 눈 기록부 창.
     /// 왼쪽 목록에 발견한 눈 전부가 번호 순서로 있고, 누른 눈의 칸이 오른쪽에 펼쳐진다. 칸은 처음엔 번호만 있고, 판독기에 놓이고, 눈 속에서 조각을 얻고, 주인을 맞힐 때마다 채워진다.
-    /// 창을 꺼내면 시선이 왼쪽으로 옮겨 가고, 오른쪽 창(명단, 음성 기록 등)은 들어간다. 오른쪽 창을 꺼내면 이 창이 들어간다.
+    /// 창을 꺼내면 시선이 오른쪽으로 옮겨 간다. 명단, 음성 기록, 면담 기록과 같은 자리에 나와서, 하나를 꺼내 둔 동안 나머지는 손잡이까지 들어간다.
     /// 창을 열면 마지막으로 연 뒤 새로 채워진 눈의 줄이 잠시 반짝인다.
     /// 물러나기 입력을 판독기보다 먼저 읽도록 판독기보다 먼저 돈다.
     /// </summary>
@@ -28,6 +28,8 @@ namespace EyeMaze
         [SerializeField] private GameFlow _flow;
         [Tooltip("보일 발견한 눈 기록부")]
         [SerializeField] private EyeLedger _ledger;
+        [Tooltip("담당 수사관 이름을 누르면 그 이름을 적는 판독기 화면")]
+        [SerializeField] private EyeReaderScreen _screen;
         [Tooltip("이 창을 꺼내고 넣는 판독기 창")]
         [SerializeField] private EyeReaderPanel _panel;
         [Tooltip("판독기 오른쪽에 나오는 창들. 이 창을 꺼내면 들어가고, 그중 하나를 꺼내면 이 창이 들어간다")]
@@ -70,6 +72,8 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _closedText;
         [Tooltip("시신이 발견된 곳 항목의 이름")]
         [SerializeField, SceneText] private string _placeLabel;
+        [Tooltip("전임 수사관이 끝낸 사건의 담당 수사관 항목 이름")]
+        [SerializeField, SceneText] private string _investigatorLabel;
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
         [Tooltip("눈에 다녀온 뒤 알아낸 것을 정리한 글의 제목")]
@@ -107,6 +111,8 @@ namespace EyeMaze
         // 마지막으로 글을 쓴 때의 기록부 기억 판
         private int _writtenVersion = NONE;
         private bool _dirty = true;
+        // 칸의 담당 수사관 이름을 가리키고 있는지
+        private bool _investigatorHovered;
 
         void Start()
         {
@@ -179,8 +185,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 손잡이와 목록의 줄을 마우스로 가리키고 누르는 것을 읽는다.
-        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 줄, 고른 눈, 손잡이 색을 바꾼다.
+        /// 손잡이, 목록의 줄, 칸의 담당 수사관 이름을 마우스로 가리키고 누르는 것을 읽는다. 담당 수사관 이름을 누르면 판독기 이름 라벨에 적는다.
+        /// 마우스 입력과 카메라를 사용하며, 창의 열림, 가리킨 줄, 고른 눈, 손잡이 색, _investigatorHovered, 판독기 이름 라벨을 바꾼다.
         /// </summary>
         private void ReadMouse()
         {
@@ -191,9 +197,17 @@ namespace EyeMaze
             bool onHandle = _panel.CanPress && EyeReaderScreen.Hits(_panel.Handle, ray);
             _panel.PaintHandle(onHandle);
             // 넣어 둔 창은 기계 뒤에 있으므로 누를 수 없다.
-            Hover(_panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_list, _flow.Cam.ViewportToScreenPoint(frame), _flow.Cam) : NONE);
+            Vector3 point = _flow.Cam.ViewportToScreenPoint(frame);
+            Hover(_panel.IsOpen ? TMP_TextUtilities.FindIntersectingLink(_list, point, _flow.Cam) : NONE);
+            bool onInvestigator = _panel.IsOpen && TMP_TextUtilities.FindIntersectingLink(_detail, point, _flow.Cam) != NONE;
+            if (onInvestigator != _investigatorHovered)
+            {
+                _investigatorHovered = onInvestigator;
+                _dirty = true;
+            }
             if (!mouse.leftButton.wasPressedThisFrame) return;
             if (onHandle) _panel.SetOpen(!_panel.IsOpen);
+            else if (onInvestigator) _screen.WriteName(_ledger.Investigator, _detail.rectTransform);
             else if (_hovered != NONE && _hovered != _selected)
             {
                 _selected = _hovered;
@@ -296,6 +310,7 @@ namespace EyeMaze
                 AppendRow(LabelOf(field), value);
             }
             if (approved && !string.IsNullOrEmpty(entry.Place)) AppendRow(Strings.Scene(_placeLabel), Strings.Scene(entry.Place));
+            if (entry.Closed && !string.IsNullOrEmpty(_ledger.Investigator)) AppendRow(Strings.Scene(_investigatorLabel), InvestigatorLink());
 
             IReadOnlyList<string> found = string.IsNullOrEmpty(entry.Id) ? System.Array.Empty<string>() : EyeLedgerProgress.FragmentsOf(entry.Id);
             if (found.Count > 0)
@@ -306,6 +321,17 @@ namespace EyeMaze
             }
             if (approved && !string.IsNullOrEmpty(entry.Story)) _builder.Append('\n').Append(Strings.Scene(entry.Story));
             return _builder.ToString();
+        }
+
+        /// <summary>
+        /// 담당 수사관 이름을 누를 수 있게 링크로 묶는다. 밑줄을 긋고, 가리키면 반짝임 색으로 쓴다.
+        /// 기록부의 담당 수사관 이름, _investigatorHovered, _freshInk를 사용하며, 꾸민 이름을 반환한다.
+        /// </summary>
+        private string InvestigatorLink()
+        {
+            string name = $"<u>{Strings.Name(_ledger.Investigator)}</u>";
+            if (_investigatorHovered) name = $"<color=#{ColorUtility.ToHtmlStringRGBA(_freshInk)}>{name}</color>";
+            return $"<link=\"investigator\">{name}</link>";
         }
 
         /// <summary>

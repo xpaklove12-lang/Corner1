@@ -65,11 +65,16 @@ namespace EyeMaze
         [Tooltip("주인의 기본 정보를 찾는 실종자 명단")]
         [SerializeField] private PassengerManifest _manifest;
 
+        [Header("담당")]
+        [Tooltip("전임 수사관의 이름. 전임 수사관이 끝낸 사건의 담당으로 나오고, 누르면 판독기 이름 라벨에 적힌다. 눈의 주인이면 눈 자리에 적은 이름과 같아야 한다")]
+        [SerializeField] private string _investigator;
+
         [Header("눈")]
         [Tooltip("발견한 눈 전체. 위에서부터 1번이다")]
         [SerializeField] private Entry[] _entries = new Entry[0];
 
         public PassengerManifest Manifest => _manifest;
+        public string Investigator => _investigator;
         public Entry[] Entries => _entries;
 
         /// <summary>

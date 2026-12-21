@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: EyeLedger
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeLedger
   _manifest: {fileID: 11400000, guid: 07a1cb418b263684fa3c17d2a254aa45, type: 2}
+  _investigator: "\uC5D0\uB978\uC2A4\uD2B8"
   _entries:
   - _id:
     _owner: "\uB2E4\uB2C8\uC5D8"
@@ -120,7 +121,7 @@ MonoBehaviour:
     _known: []
     _reveals: []
   - _id: eye02
-    _owner: "\uC694\uB978"
+    _owner: "\uC5D0\uB978\uC2A4\uD2B8"
     _closed: 0
     _age: 0
     _place: 

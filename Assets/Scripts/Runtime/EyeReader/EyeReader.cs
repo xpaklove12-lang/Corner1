@@ -500,7 +500,7 @@ namespace EyeMaze
         public void SetInterviewView(bool on) => _interviewView = on;
 
         /// <summary>
-        /// 시선을 왼쪽의 발견한 눈 기록부 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
+        /// 시선을 오른쪽의 발견한 눈 기록부 쪽으로 옮길지 정한다. 눈 속으로 들어가거나 물러나면 저절로 돌아온다.
         /// on을 사용하며, _ledgerView를 바꾼다.
         /// </summary>
         public void SetLedgerView(bool on) => _ledgerView = on;
@@ -924,10 +924,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록을 보면 오른쪽, 기록부나 지도를 보면 왼쪽이다.
+        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록, 기록부를 보면 오른쪽, 지도를 보면 왼쪽이다.
         /// _rosterView, _voiceView, _interviewView, _ledgerView, _mapView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
         /// </summary>
-        private float SideTarget() => _rosterView || _voiceView || _interviewView ? 1f : _ledgerView || _mapView ? -1f : 0f;
+        private float SideTarget() => _rosterView || _voiceView || _interviewView || _ledgerView ? 1f : _mapView ? -1f : 0f;
 
         /// <summary>
         /// 시야각 절반의 탄젠트를 구한다. 화면에 담기는 크기에 비례한다.
