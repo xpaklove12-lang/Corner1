@@ -35,6 +35,12 @@ namespace EyeMaze
             [SerializeField] private string _id;
             [Tooltip("주인 이름. 실종자 명단의 원래 이름과 같으면 명단의 기본 정보를 쓴다")]
             [SerializeField] private string _owner;
+            [Tooltip("전임 수사관이 이미 끝낸 사건인지. 켜면 처음부터 이름, 기본 정보, 시신이 발견된 곳, 사연이 모두 보인다")]
+            [SerializeField] private bool _closed;
+            [Tooltip("주인이 실종자 명단에 없을 때의 나이. 0이면 기록이 없다고 나온다")]
+            [SerializeField, Min(0)] private int _age;
+            [Tooltip("시신이 발견된 곳. 이름을 맞힌 뒤 보이고, 비우면 칸에 나오지 않는다")]
+            [SerializeField, SceneText] private string _place;
             [Tooltip("눈에 다녀온 뒤 보이는, 알아낸 것을 정리한 글. 위의 기본 정보 칸에 있는 직업이나 신체 특징은 되풀이하지 않는다. 비우면 얻은 조각의 이름을 보인다")]
             [SerializeField, SceneText(3)] private string _findings;
             [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
@@ -46,6 +52,9 @@ namespace EyeMaze
 
             public string Id => _id;
             public string Owner => _owner;
+            public bool Closed => _closed;
+            public int Age => _age;
+            public string Place => _place;
             public string Findings => _findings;
             public string Story => _story;
             public PassengerManifest.Pick[] Known => _known;

@@ -186,6 +186,8 @@ MonoBehaviour:
   _noRecordText: scene.eyeledger.no_record.0
   _waitingText: scene.eyeledger.waiting.0
   _readingText: scene.eyeledger.reading.0
+  _closedText: scene.eyeledger.closed.0
+  _placeLabel: scene.eyeledger.place.0
   _nameLabel: scene.eyereader.name.0
   _ageLabel: scene.eyereader.age.0
   _foundLabel: scene.eyeledger.found.0

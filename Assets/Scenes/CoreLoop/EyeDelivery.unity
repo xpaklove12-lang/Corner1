@@ -1735,7 +1735,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &131537146
 GameObject:
   m_ObjectHideFlags: 0
@@ -8892,7 +8892,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &565223287
 Transform:
   m_ObjectHideFlags: 0
@@ -14871,7 +14871,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1037393601
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18823,7 +18823,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1319450714
 GameObject:
   m_ObjectHideFlags: 0
@@ -19551,7 +19551,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1452174182
 GameObject:
   m_ObjectHideFlags: 0
@@ -27384,6 +27384,7 @@ MonoBehaviour:
   _ending: new_eye
   _removeLine: 2
   _insertLine: 4
+  _crowCase: {fileID: 11400000, guid: 76a07f52a0154d9a96713646f7c0771e, type: 2}
 --- !u!114 &1781573617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27597,7 +27598,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1792491758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29595,7 +29596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1876360515
 Transform:
   m_ObjectHideFlags: 0
@@ -29688,7 +29689,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1877989959
 Transform:
   m_ObjectHideFlags: 0
@@ -30373,16 +30374,8 @@ MonoBehaviour:
   _sockets:
   - {fileID: 1476528457}
   - {fileID: 933195908}
-  - {fileID: 1037393601}
-  - {fileID: 1651768471}
-  - {fileID: 1877989960}
-  - {fileID: 565223288}
-  - {fileID: 1876360516}
-  - {fileID: 1241966113}
-  - {fileID: 1737767379}
-  - {fileID: 1967063567}
-  _laterEyes: 4
-  _recordEyes: 3
+  _laterEyes: 1
+  _recordEyes: 0
   _mazeScene: PracticeEye
   _briefing: {fileID: 2118138531}
   _sample: {fileID: 1820450006}

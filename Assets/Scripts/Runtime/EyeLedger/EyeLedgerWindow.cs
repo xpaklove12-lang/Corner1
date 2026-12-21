@@ -66,6 +66,10 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _waitingText;
         [Tooltip("판독기에 놓였지만 주인을 맞히지 않은 눈의 상태")]
         [SerializeField, SceneText] private string _readingText;
+        [Tooltip("칸 상태. 전임 수사관이 끝낸 사건")]
+        [SerializeField, SceneText] private string _closedText;
+        [Tooltip("시신이 발견된 곳 항목의 이름")]
+        [SerializeField, SceneText] private string _placeLabel;
         [SerializeField, SceneText] private string _nameLabel;
         [SerializeField, SceneText] private string _ageLabel;
         [Tooltip("눈에 다녀온 뒤 알아낸 것을 정리한 글의 제목")]
@@ -270,7 +274,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 고른 눈의 칸을 쓴다. 번호와 상태(주인을 맞힌 눈은 쓰지 않음), 이름과 기본 정보, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
+        /// 고른 눈의 칸을 쓴다. 번호와 상태(전임 수사관이 끝낸 사건은 그 표시, 주인을 맞힌 눈은 쓰지 않음), 이름과 기본 정보, 발견 장소, 알아낸 것, 사연 요약 순이다. 모르는 자리는 모르는 글로 쓰고, 알아낸 것을 정리한 글이 없는 눈은 얻은 조각의 이름을 쓴다.
         /// index(눈 번호)와 기록부, 실종자 명단, 그 눈의 기억을 사용하며, 칸의 글을 반환한다.
         /// </summary>
         private string DetailOf(int index)
@@ -279,7 +283,8 @@ namespace EyeMaze
             bool approved = IsApproved(entry);
             _builder.Clear();
             _builder.Append("<size=120%>").Append(Strings.Scene(_eyeLabel).Replace("{number}", Number(index))).Append("</size>");
-            if (!approved) _builder.Append("  ").Append(Hint(Strings.Scene(IsReading(entry) ? _readingText : _waitingText)));
+            if (entry.Closed) _builder.Append("  ").Append(Hint(Strings.Scene(_closedText)));
+            else if (!approved) _builder.Append("  ").Append(Hint(Strings.Scene(IsReading(entry) ? _readingText : _waitingText)));
             _builder.Append("\n\n");
             AppendRow(Strings.Scene(_nameLabel), approved ? Strings.Name(entry.Owner) : Strings.Scene(_unknownText));
             PassengerManifest.Passenger passenger = _ledger.PassengerOf(entry);
@@ -290,6 +295,7 @@ namespace EyeMaze
                     : passenger != null ? ValueOf(passenger, field) : KnownValueOf(entry, field);
                 AppendRow(LabelOf(field), value);
             }
+            if (approved && !string.IsNullOrEmpty(entry.Place)) AppendRow(Strings.Scene(_placeLabel), Strings.Scene(entry.Place));
 
             IReadOnlyList<string> found = string.IsNullOrEmpty(entry.Id) ? System.Array.Empty<string>() : EyeLedgerProgress.FragmentsOf(entry.Id);
             if (found.Count > 0)
@@ -343,14 +349,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 실종자 명단에 없는 주인의 기본 정보 한 항목을 글로 구한다.
-        /// entry에 적힌 알아낸 값과 field를 사용하며, 항목 값(알아내지 못했으면 기록이 없다는 글)을 반환한다.
+        /// 실종자 명단에 없는 주인의 기본 정보 한 항목을 글로 구한다. 전임 수사관이 끝낸 사건에서 적지 않은 항목은 빈 자리 글로 쓴다.
+        /// entry에 적힌 나이와 알아낸 값, field를 사용하며, 항목 값(알아내지 못했으면 기록이 없다는 글)을 반환한다.
         /// </summary>
         private string KnownValueOf(EyeLedger.Entry entry, EyeLedger.Field field)
         {
+            if (field == EyeLedger.Field.Age && entry.Age > 0) return entry.Age.ToString();
             foreach (PassengerManifest.Pick pick in entry.Known)
                 if (field != EyeLedger.Field.Age && pick.Category == (int)CategoryOf(field)) return Option(field, pick.Option);
-            return Strings.Scene(_noRecordText);
+            return Strings.Scene(entry.Closed ? _blankText : _noRecordText);
         }
 
         /// <summary>
@@ -387,10 +394,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 그 눈의 주인을 맞혔는지 본다. 기록부 ID가 없는 눈은 아직 판독기에 오지 않는다.
+        /// 그 눈의 주인을 맞혔는지 본다. 전임 수사관이 끝낸 사건은 처음부터 맞힌 것으로 본다. 기록부 ID가 없는 눈은 아직 판독기에 오지 않는다.
         /// entry를 사용하며, 맞혔으면 true를 반환한다.
         /// </summary>
-        private static bool IsApproved(EyeLedger.Entry entry) => !string.IsNullOrEmpty(entry.Id) && EyeLedgerProgress.IsApproved(entry.Id);
+        private static bool IsApproved(EyeLedger.Entry entry) => entry.Closed || (!string.IsNullOrEmpty(entry.Id) && EyeLedgerProgress.IsApproved(entry.Id));
 
         /// <summary>
         /// 그 눈이 판독기에 놓인 적이 있는지 본다.
