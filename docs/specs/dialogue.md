@@ -260,6 +260,8 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 
 ### 책상 화면의 필드 글을 대화 칸으로 (DLG-82)
 
+달튼이 떠난 후 마지막 독백을 읽으면 대화 선택지로 기록 범위를 결정한다. 결정 전까지 모니터 조작을 기다리고 선택은 한 번만 받는다.
+
 책상 화면을 쓰는 씬에서 필드 글(혼자 남은 독백, 책상 대상을 눌렀을 때의 글 등)은 필드 글 상자 대신 상담 대화와 같은 대화 칸에 나온다. 그래서 씬마다 글자 크기와 자리가 달라 보이지 않는다.
 
 - 글자 크기, 글 자리, 넘김 표시, "Enter 대화창 숨기기"가 상담 대화와 같다. 주인공 줄은 `* `를 붙인 회색 기울임이다.
@@ -373,7 +375,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 | DLG-78 | `DialoguePlatePlacement`, `DialogueUI.SetChoiceGlow` |
 | DLG-81 | `GameFlow.EnterEncounterNow` |
 
-| DLG-82 | `GameFlow.DeskFieldTalk`, `EncounterDialogueHost.SetFieldLine`, `GameFlowUI` |
+| DLG-82 | `GameFlow.DeskFieldTalk`, `EncounterDialogueHost.SetFieldLine`, `FieldConversation.Ask`, `FieldConversation.Choose`, `GameFlowUI` |
 | DLG-84 | `Assets/Data/DialogueSource/Facility_*.md`, `Flags.md`, `UI.md`, `DialogueRunner.Expression`, `GameFlow`, `DeskView.ShowExpression`, `DeskView.prefab`, `EyeMazeTest`의 `FragmentFusion`, `SmileDissolve` |
 | DLG-56 | `DoorScreen.ShowHint`, `DoorScreen.Settled`, `MazeUI` |
 | DLG-57 | `EyeMazeDoorFx.ApplyZoom`, `EyeMazeDoorFx.TickConvulse` |

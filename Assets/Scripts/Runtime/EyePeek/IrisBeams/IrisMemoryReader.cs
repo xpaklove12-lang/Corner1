@@ -25,6 +25,21 @@ namespace EyeMaze
 
         private IrisDeduction Current => _deductions[_collected.Count - 1];
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>script에서 이전 count판의 단서와 정답을 찾아 수집창과 이후 약품 제조에 쓰는 기억을 복원한다.</summary>
+        internal void Restore(int count, DialogueScript script, IrisView view)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                var memory = script.FindTrigger($"iris:{i + 1}");
+                _collected.Add(memory.SituationLines.ConvertAll(DialogueUI.Unquote).ToArray());
+                string answer = Current.Answer.Replace('\n', ' ');
+                ConsultationMemories.Store(i, answer);
+                if (count < _deductions.Length) _shelf.Restore(i, answer, view);
+            }
+        }
+#endif
+
         /// <summary>이번 판의 lines를 열람 목록에 저장하고 total과 view로 단서를 표시한다. 맞힌 해석을 조각에 새겨 수집창으로 보낸다.</summary>
         internal IEnumerator Collect(List<string> lines, int total, IrisView view)
         {

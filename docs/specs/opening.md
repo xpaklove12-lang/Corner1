@@ -21,6 +21,7 @@ flowchart TD
     M -->|주사 위치를 물음| J[목 뒤 포트에 주입 BREW-02]
     J -->|전량 주입| D[이름과 가족, 동면 중 위협 OPEN-16]
     D --> E[컴퓨터를 켜고 기록 부탁과 작별 HOLO-21]
+    E --> F[달튼 퇴장 후 경고를 남길지 선택 HOLO-23]
 ```
 
 ## 기능
@@ -57,16 +58,18 @@ flowchart TD
 
 기상 독백이 시작되기 전, 누워 있는 주인공을 아내가 내려다본다.
 
-- 암전과 바람, 나뭇잎, 새소리에서 밝은 침실로 이어진다. “여보.”와 “이제 일어나야죠.” 뒤 플레이어가 눈을 깜빡이고 “……”에 이어 “나 알아보겠어요?”가 나온다.
-- “당연하지.”, “…누구세요?”, “(아무 말 없이 바라본다.)” 중 하나를 고를 때까지 기다린다. 첫 답은 아내가 잠시 눈을 감으며 “다행이다….”, “그럼 부탁 하나만 들어줘요.”로 이어진다. 다른 답에는 각기 다른 반응을 보여 준다.
+- 암전과 바람, 나뭇잎, 새소리에서 밝은 침실로 이어진다. “여보.”와 “이제 일어나야죠.” 뒤 플레이어가 눈을 깜빡이고 “...”에 이어 “나 알아보겠어요?”가 나온다.
+- “당연하지.”, “…누구세요?”, “(아무 말 없이 바라본다.)” 중 하나를 고를 때까지 기다린다. 첫 답은 아내가 잠시 눈을 감으며 “다행이다...”, “그럼 부탁 하나만 들어줘요.”로 이어진다. 다른 답에는 각기 다른 반응을 보여 준다.
 - 입술 선은 원화 그대로 유지하며 음성 없이 자막으로 대화한다. 아내가 가까워지며 새소리가 사라지고 “눈을 뜨면, 나를 모른다고 해줘요.” 뒤 암전한다.
 - 세 답 모두 달튼이 부르는 장면으로 이어진다. 독백을 재생하지 않는 씬에서는 꿈도 재생하지 않는다.
 
 ### 시작 독백 (OPEN-01)
 
-꿈이 끝나면 검은 화면에 누군가 두 번 부르는 말과 주인공의 속말이 차례로 나온다. 눈부신 빛을 느끼면 전등 소리와 함께 암전이 걷힌다.
+꿈이 끝나면 검은 화면에 누군가 두 번 부르는 말과 주인공의 속말이 차례로 나온다. 두 번째 외침만 굵고 큰 글자로 한꺼번에 나타나 짧게 떨리고 원래 크기로 돌아온다. 눈부신 빛을 느끼면 전등 소리와 함께 암전이 걷힌다.
 
 ### 달튼과 첫 상담 (OPEN-16)
+
+꿈부터 달튼의 상담을 마칠 때까지 말줄임표는 연속 세 점까지만 표시한다.
 
 - 눈을 뜨면 A구역 보안담당관이 이미 앞에 있다. 300년이 지났다고 말하는 상대의 이름은 자기소개할 때 처음 드러난다. 주인공은 우주선에 있다는 사실과 자기 이름을 기억하지 못한다는 사실을 차례로 깨닫는다.
 - 달튼은 마지막 상담사를 깨운 이유와 칩 업데이트 뒤의 집단 성교를 거침없는 반말로 털어놓는다. 근래 태어난 아이 수와 어제 뛰어내린 사람 수를 ‘그리고’로 이어 말한다. 신인류 개발은 전해 들은 추측으로 말한다. 플레이어가 직무와 능력을 물으면 달튼이 자신부터 진단해 보라고 한다.
@@ -76,7 +79,7 @@ flowchart TD
 - 상담사가 방법을 묻자 달튼은 설명하려다 상담사 머리 옆에서 다른 모양의 칩을 발견한다. 상담 내용을 다시 떠올릴 수 있느냐는 마지막 질문부터 Tab으로 [제조판](medicine.md)을 열 수 있다. 마지막 줄을 넘겨도 안내가 남는다.
 - 제조를 확정하면 상담사가 주사 위치를 묻고 금속으로 된 팔을 살핀다. 달튼이 목 뒤 포트를 알려 준다. 약품을 모두 넣으면 달튼이 안도하고, 탑승자와 신인류, 상담사의 기억과 가족, 코드네임에 대해 대화한다.
 - 달튼은 부하가 광장에서 본 일과 자신이 의심하는 일을 구분한다. 산소 공급을 끊으려던 시도에 상담사가 불안해하자, 깨어난 사실이 알려져 당장은 해치기 어려울 거라고 말한다.
-- 달튼의 “내가 켜 줄게.”를 넘기면 [모니터](consult-record.md)가 켜진다. 기록에서 방금 한 말을 빼 달라고 부탁하고 “다음에 또 보자!”로 끝난다.
+- 달튼의 “내가 켜 줄게.”를 넘기면 [모니터](consult-record.md)가 켜진다. 방금 한 말을 빼 달라는 부탁과 “다음에 또 보자!”를 넘기면 달튼이 퇴장한다. 주인공의 독백과 함께 평소 대화창에서 경고를 적을지 선택한 뒤 컴퓨터로 기록한다.
 - 복귀 첫 화면과 이민선에 탄 것을 후회하는 대사에서는 정면 원화의 입을 다문 채 눈꺼풀과 시선을 낮춘다. 깜빡인 뒤에도 이 표정을 유지한다. Dalton Portrait의 Hollow Lid로 내려온 정도를 조절한다.
 
 ### 달튼의 깜빡임과 호흡 (OPEN-17)
@@ -176,7 +179,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| OPEN-01 | `OpeningMonologue` |
+| OPEN-01 | `OpeningMonologue`, `OpeningMonologue.AnimateShout` |
 | OPEN-15 | `OpeningDream.Tick`, `OpeningDream.Intro`, `DreamAnswers.Show`, `OpeningMonologue.StartWake` |
 | OPEN-11 | `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-13 | `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
@@ -184,7 +187,7 @@ flowchart TD
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
-| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start`, `SceneTransition.ReturningToDesk`, `OpeningMonologue.Awake`, `GameFlow.ResumeDeskTalk`, `FieldConversation.ShowLine`, `DaltonTreatment.Speak` |
+| OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start`, `SceneTransition.ReturningToDesk`, `OpeningMonologue.Awake`, `GameFlow.ResumeDeskTalk`, `FieldConversation.ShowLine`, `DaltonTreatment.Speak`, `GameFlow.EndDaltonTreatment`, `GameFlow.BeginAloneTime` |
 | OPEN-17 | `DaltonIdle.AdvanceBlink`, `DaltonIdle.Breath`, `DaltonPortrait`, [눈꺼풀과 상체 움직임](../../Assets/Arts/Shaders/DaltonInk.shader) |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 

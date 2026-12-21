@@ -50,9 +50,32 @@ namespace EyeMaze
         [Tooltip("사람 고르는 줄에 보이는 작은 얼굴")]
         [SerializeField] private Sprite _avatar;
 
-        public Sprite Photo => _photo;
-        public Sprite Avatar => _avatar;
+        [Tooltip("사진에서 얼굴을 보여 줄 범위. 왼쪽 아래 기준 0~1이며 크기가 0이면 원본 전체를 쓴다.")]
+        [SerializeField] private Rect _portraitRegion;
+        private Sprite _portrait;
+
+        public Sprite Photo => _portrait != null ? _portrait : _photo;
+        public Sprite Avatar => _avatar == _photo ? Photo : _avatar;
         public string DisplayName => Strings.Get(_nameKey);
+
+        void OnEnable()
+        {
+            if (_photo == null || _portraitRegion.width <= 0f || _portraitRegion.height <= 0f) return;
+            Rect source = _photo.rect;
+            Vector2 min = Rect.NormalizedToPoint(source, _portraitRegion.min);
+            Vector2 max = Rect.NormalizedToPoint(source, _portraitRegion.max);
+            _portrait = Sprite.Create(_photo.texture, Rect.MinMaxRect(min.x, min.y, max.x, max.y),
+                Vector2.one * 0.5f, _photo.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+            _portrait.hideFlags = HideFlags.HideAndDontSave;
+        }
+
+        void OnDisable()
+        {
+            if (_portrait == null) return;
+            if (Application.isPlaying) Destroy(_portrait);
+            else DestroyImmediate(_portrait);
+            _portrait = null;
+        }
 
         /// <summary>
         /// 상담 칸 하나에서 생기는 구슬 플래그 id들을 가져온다. 처음 부를 때 쉼표로 이은 글을 나눠 둔다.

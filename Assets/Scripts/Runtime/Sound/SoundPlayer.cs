@@ -76,6 +76,8 @@ namespace EyeMaze
         private bool _disabled;
 
         private AudioSource _greetingMusic;
+        private AudioSource _memoryMusic;
+        private float _memoryStartedAt;
         private float _musicStartedAt;
 
         void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
@@ -85,11 +87,20 @@ namespace EyeMaze
         void Update()
         {
             float now = Time.unscaledTime;
-            if (_greetingMusic != null && _greetingMusic.isPlaying)
+            bool memory = _memoryMusic != null && _memoryMusic.isPlaying;
+            if (memory || (_greetingMusic != null && _greetingMusic.isPlaying))
             {
-                float fade = Mathf.SmoothStep(0f, 1f, (now - _musicStartedAt) / _settings.MusicFadeSeconds);
-                _greetingMusic.volume = fade * _settings.MusicLevel
-                    * SoundVolume.Get(SoundChannel.Master) * SoundVolume.Get(SoundChannel.Music);
+                float gain = SoundVolume.Get(SoundChannel.Master) * SoundVolume.Get(SoundChannel.Music);
+                float mix = memory ? Mathf.SmoothStep(0f, 1f, (now - _memoryStartedAt) / _settings.CrossfadeSeconds) : 0f;
+                // 두 곡의 전력이 중간에서 꺼지지 않도록 같은 각도의 사인과 코사인으로 겹친다.
+                float angle = mix * (Mathf.PI * 0.5f);
+                if (memory) _memoryMusic.volume = gain * Mathf.Sin(angle) * _settings.MemoryLevel;
+                if (_greetingMusic != null && _greetingMusic.isPlaying)
+                {
+                    float fade = Mathf.SmoothStep(0f, 1f, (now - _musicStartedAt) / _settings.MusicFadeSeconds);
+                    _greetingMusic.volume = fade * gain * _settings.MusicLevel * Mathf.Max(0f, Mathf.Cos(angle));
+                    if (mix >= 1f) _greetingMusic.Stop();
+                }
             }
             for (int i = _pending.Count - 1; i >= 0; i--)
             {
@@ -264,22 +275,48 @@ namespace EyeMaze
             PlayWithText(cue, timing, false);
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>이전 상담의 곡을 멈추고 바로 가기의 memory 여부에 맞는 곡을 처음부터 시작한다.</summary>
+        internal void JumpToDaltonTrack(bool memory)
+        {
+            if (_memoryMusic != null) _memoryMusic.Stop();
+            if (_greetingMusic != null) _greetingMusic.Stop();
+            if (memory) EnterDaltonMemory();
+            else StartGreetingMusic();
+        }
+#endif
+
         /// <summary>설정한 첫 인사 곡을 재생기에 한 번만 연결하고 무음에서 반복 재생을 시작해 페이드 시작 시각을 기록한다.</summary>
         private void StartGreetingMusic()
         {
-            if (_sceneMuted || _settings.GreetingMusic == null) return;
-            if (_greetingMusic == null)
-            {
-                _greetingMusic = gameObject.AddComponent<AudioSource>();
-                _greetingMusic.playOnAwake = false;
-                _greetingMusic.loop = true;
-                _greetingMusic.spatialBlend = 0f;
-                _greetingMusic.clip = _settings.GreetingMusic;
-            }
+            if (_sceneMuted || _settings.GreetingMusic == null || (_memoryMusic != null && _memoryMusic.isPlaying)) return;
+            if (_greetingMusic == null) _greetingMusic = MusicSource(_settings.GreetingMusic);
             if (_greetingMusic.isPlaying) return;
             _greetingMusic.volume = 0f;
             _musicStartedAt = Time.unscaledTime;
             _greetingMusic.Play();
+        }
+
+        /// <summary>두 번째 판이 열리기 직전 설정된 기억 곡을 한 번만 시작해 교차 재생 시각을 기록한다.</summary>
+        internal void EnterDaltonMemory()
+        {
+            if (_sceneMuted || _settings.MemoryMusic == null) return;
+            if (_memoryMusic == null) _memoryMusic = MusicSource(_settings.MemoryMusic);
+            if (_memoryMusic.isPlaying) return;
+            _memoryMusic.volume = 0f;
+            _memoryStartedAt = Time.unscaledTime;
+            _memoryMusic.Play();
+        }
+
+        /// <summary>clip을 공간 효과 없이 반복할 상담 음악 재생기를 만들어 반환한다.</summary>
+        private AudioSource MusicSource(AudioClip clip)
+        {
+            AudioSource source = gameObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.loop = true;
+            source.spatialBlend = 0f;
+            source.clip = clip;
+            return source;
         }
 
         // 대화 칸 글이 바뀌면 앞 줄 소리를 끊는 메서드 추가
@@ -431,6 +468,7 @@ namespace EyeMaze
             bool sameConsultation = (sceneName == _settings.ConsultationEyeScene && SceneTransition.ArrivedIntoMaze)
                 || (sceneName == _settings.GreetingScene && SceneTransition.ReturningToDesk);
             if (_greetingMusic != null && (_sceneMuted || !sameConsultation)) _greetingMusic.Stop();
+            if (_memoryMusic != null && (_sceneMuted || !sameConsultation)) _memoryMusic.Stop();
             if (_sceneMuted)
             {
                 StopImmediately(_cueVoices);

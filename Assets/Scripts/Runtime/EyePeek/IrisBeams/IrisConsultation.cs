@@ -16,6 +16,12 @@ namespace EyeMaze
         [SerializeField, SceneText] private string _question = "달튼에게 뭐라고 할까?";
         [SerializeField] private IrisMemoryReader _reader = new IrisMemoryReader();
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>바로 가기로 건너뛴 count개 기억을 대본과 view에서 읽어 실제 상담의 조각으로 복원한다.</summary>
+        internal void RestoreMemories(int count, IrisView view) =>
+            _reader.Restore(count, DialogueScript.Get(_dialogueCsv), view);
+#endif
+
         /// <summary>stage의 조각을 total과 view에 맞게 보여 주고, 열람을 마치면 질문과 답변 및 합류 장면을 진행한다.</summary>
         internal IEnumerator Read(int stage, int total, IrisView view)
         {
@@ -41,6 +47,9 @@ namespace EyeMaze
             DialogueScript.Node followUp = script.Find(answer.Goto);
             yield return ReadLines(followUp, view);
         }
+
+        /// <summary>눈물이 맺히기 시작할 때 대사 원본의 첫 독백과 빛을 채우는 방법을 순서대로 보여 준다.</summary>
+        internal IEnumerator NoticeTear() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:tear"));
 
         /// <summary>굴절 벽이 보이는 순간 대사 원본에서 해당 장면을 찾아 주인공의 독백을 보여 준다.</summary>
         internal IEnumerator NoticeBend() => ReadLines(DialogueScript.Get(_dialogueCsv).FindTrigger("iris:bend"));

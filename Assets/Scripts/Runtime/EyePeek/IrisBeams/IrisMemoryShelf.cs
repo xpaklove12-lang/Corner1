@@ -33,6 +33,19 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _inscribeSeconds = 1.35f;
         [SerializeField, Min(0.1f)] private float _travelSeconds = 0.65f;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>바로 가기로 얻은 index번째 조각과 answer를 view의 같은 재질로 이동 연출 없이 표시한다.</summary>
+        internal void Restore(int index, string answer, IrisView view)
+        {
+            Slot slot = _slots[index];
+            _window.gameObject.SetActive(true);
+            slot.Row.gameObject.SetActive(true);
+            slot.Note.text = answer;
+            slot.Gem.material = view.RestoreGem(index);
+            _heading.text = $"{Strings.Scene("기억 조각")}    {index + 1:00} / {_slots.Length:00}";
+        }
+#endif
+
         /// <summary>맞힌 문장 answer를 중앙에 새긴다. view에 보이는 조각을 index 칸으로 옮기고 같은 문장과 수집 수를 표시한다.</summary>
         internal IEnumerator Inscribe(int index, string answer, IrisView view)
         {

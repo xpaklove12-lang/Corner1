@@ -1,6 +1,6 @@
 # 상담 기록 모니터
 
-접두어 `HOLO` · 다음 번호 `HOLO-23`
+접두어 `HOLO` · 다음 번호 `HOLO-24`
 
 책상 오른쪽 모니터에서 상담한 사람의 얼굴, 이름, 기본 정보, 상담 기록을 본다. 모니터를 누르면 화면이 확대되고, 상담이 끝나고 상대가 나가 혼자 남으면 이번 상담 기록을 직접 써 넣는다.
 
@@ -15,6 +15,8 @@ flowchart TD
     D -->|일반 기록 뒤 Esc| E[다음으로 넘어감]
     C -->|나디아 첫 상담| G[소견 선택 후 입력과 저장 HOLO-21]
     G --> H[작성자와 매뉴얼 확인 후 수면장치관리자 호출]
+    C -->|달튼 퇴장| I[대화창에서 경고를 남길지 선택 HOLO-23]
+    I --> J[컴퓨터에서 기록을 쓰고 저장한 뒤 다시 열람]
     F[새 단서가 생김 HOLO-06] -->|모니터 화면이 바뀜| A
 ```
 
@@ -72,7 +74,7 @@ FacilityEnd와 FacilityFail에서 기록 프로그램을 열어 둔다. 나디�
 
 ### 상담별 기록 문구 설정 (HOLO-20)
 
-기본 기록은 나디아가 승객을 구하지 못한 자책과 내가 깨어났을 때 느낀 기쁨을 적는다. 통화 상대를 직접 확인했다면 그 동료에 대한 증언을 적는다. 중단 기록은 내가 깨기 전 나디아가 이 방에 와 있었고 상담을 중단한 일까지만 적는다.
+달튼의 기록에는 코나를 잃은 자책과 무력감, 조카를 위해 버틴 일, 주입 뒤의 안도감을 적는다. 기존 나디아 상담의 기록은 승객을 구하지 못한 자책과 내가 깨어났을 때 느낀 기쁨을 적는다. 통화 상대를 직접 확인했다면 그 동료에 대한 증언을 적는다. 중단 기록은 내가 깨기 전 나디아가 이 방에 와 있었고 상담을 중단한 일까지만 적는다.
 
 - 별도 조건을 설정한 기록 칸은 상담에서 선택한 답에 맞춰 문구를 바꿀 수 있다.
 - 기록 작성을 시작할 때 문구를 정한다. 이후 다른 대화가 진행돼도 작성 중인 글과 저장한 글이 바뀌지 않는다. 다른 인물과 다른 기록 칸은 각자 지정된 글을 사용한다.
@@ -89,6 +91,14 @@ FacilityEnd와 FacilityFail에서 기록 프로그램을 열어 둔다. 나디�
 
 - 나디아가 선을 연결하면 플레이어가 책상 컴퓨터에서 내 정보나 동행인 정보를 연다. 내 정보에는 빈 이름 칸, 상담가의 업무와 동행인 한 명이 보인다. 동행인 이름도 비어 있다.
 - 어느 쪽을 먼저 고르든 내 정보를 한 번 읽은 뒤 나디아에게 돌아갈 수 있다. 조회 중에는 대화를 진행하지 않는다. 조회를 끝내도 상담 횟수나 소견은 바뀌지 않는다.
+
+### 달튼의 기록에서 경고를 남길지 선택 (HOLO-23)
+
+달튼이 나가고 컴퓨터의 상담 기록을 열면 플로라 달튼의 이름, 얼굴과 A구역 보안담당관, 사이보그 정보로 상담 한 건을 작성한다. 이 상담의 목록에서는 나디아를 달튼으로 교체한다.
+
+- 퇴장 직후 평소 대화창에서 달튼의 마지막 부탁을 떠올리고, 선택지로 어디까지 적을지 한 번 정한다. 이후 컴퓨터를 열면 결정한 내용으로 입력한다.
+- 부탁을 지키면 상담 내용과 추후 확인할 점만 남긴다. 경고도 적으면 산소 차단 시도에 대한 전언, 광장에서 부하가 본 일, 밀고에 대한 달튼의 추측을 구별한다.
+- 저장 뒤 닫았다 다시 열면 선택한 문구가 그대로 보인다. 나디아의 후속 호출로 넘어가지 않는다.
 
 ### 창 비율에 맞춰 줄고 커지는 책상과 확대 화면 (HOLO-11)
 
@@ -148,7 +158,8 @@ FacilityEnd와 FacilityFail에서 기록 프로그램을 열어 둔다. 나디�
 | HOLO-19 | `MonitorDesktop.RecordOnly`, `MonitorUI.CallButtonShown`, FacilityEnd 모니터 인스턴스의 `_recordOnly` |
 | HOLO-21 | `FirstConsultation`, `MonitorUI`, `MonitorPower.Follow`, `MonitorPower.PowerOn`, `DaltonTreatment.PowerOn`, `GameFlow.WaitForRecord`, `GameFlow.AnnounceVisitor`, `HologramRecords.ChooseNote`, `ConsultMonitor` |
 | HOLO-22 | `FirstConsultation.BeginLookup`, `FirstConsultation.ReadLookup`, `MonitorUI`, `Facility_Call.md`의 `profile`, `UI.md`의 `lookup.*` |
-| HOLO-20 | `HologramProfile.SelectVariant`, `HologramRecords.AddConsultation` |
+| HOLO-20 | `HologramProfile.SelectVariant`, `HologramProfile.SlotText`, `HologramRecords.AddConsultation`, `Dalton.asset` |
+| HOLO-23 | `MonitorUI.TryBeginDaltonRecord`, `FieldConversation.Ask`, `HologramRecords.ChooseNote`, `ConsultMonitor`, `UI.md`의 `notes.dalton.*`과 `holo.record.dalton*` |
 | HOLO-11 | `CameraAspectFit.Fit`(메인 카메라 프리팹), 상담 기록 모니터 프리팹 "확대 화면"의 Canvas Scaler와 `ScreenFrameCanvas` |
 
 ### 메모

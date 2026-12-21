@@ -244,12 +244,20 @@ namespace EyeMaze
             // 눈으로 파고드는 동안에도 책상 화면이 보이므로 대화 칸을 책상 대화 모양으로 둠
             if (_director != null) _director.SetDeskTalk(DeskTalk || _state == State.Dive || DeskFieldTalk);
             // 책상 화면의 필드 글 상자 줄은 상담 대화와 같은 대화 칸에 보인다.
-            if (_director != null) _director.SetDeskFieldLine(DeskFieldTalk ? _conversation.Line : "", _conversation.Speaker);
+            if (_director != null) _director.SetDeskFieldLine(DeskFieldTalk ? _conversation.Line : "", _conversation.Speaker,
+                DeskFieldTalk && _conversation.Choosing ? _conversation : null);
             if (_deskView != null)
             {
                 _deskView.UpdateThought(DeskTalk && _director.Judge.ShowingPlayerThought, dt);
                 if (DeskTalk) _deskView.ShowExpression(_director.Dialogue.Expression);
             }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (DaltonJump.Target == DaltonStep.Greeting && _arrivesAfterMonologue != null)
+            {
+                DaltonJump.Clear();
+                OpeningMonologue.SkipImmediate();
+            }
+#endif
             if (OpeningMonologue.IsPlaying)
             {
                 // 시작 독백 중에는 다른 입력을 받지 않는다. 독백이 어둠을 맡았으므로 독백 뒤에는 원래 속도로 밝아진다.
@@ -330,7 +338,15 @@ namespace EyeMaze
                     else if (_conversation.Showing)
                     {
                         Nearest = null;
-                        if (interact)
+                        if (_conversation.Choosing)
+                        {
+                            if (kb != null && !DialogueHide.IsHidden)
+                            {
+                                if (kb.digit1Key.wasPressedThisFrame) _conversation.Choose(0);
+                                else if (kb.digit2Key.wasPressedThisFrame) _conversation.Choose(1);
+                            }
+                        }
+                        else if (interact)
                         {
                             // 필드 글 상자의 줄을 넘기는 순간 넘김 소리를 낸다.
                             GameSound.Play(SoundCue.Advance);
@@ -435,6 +451,13 @@ namespace EyeMaze
         private void ResumeDeskTalk()
         {
             _resumeDeskTalk = false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (DaltonJump.Target >= DaltonStep.Mix)
+            {
+                SceneManager.LoadSceneAsync("DaltonMedicine", LoadSceneMode.Additive);
+                return;
+            }
+#endif
             DialogueScript script = FindCase(_arrivesAfterMonologue)?.Script;
             DialogueScript.Node scene = script?.FindTrigger("iris:desk");
             if (scene == null) return;
@@ -444,6 +467,9 @@ namespace EyeMaze
             _conversation.ShowLines(speakers, null, scene.SituationLines, null);
             _waitingForChip = true;
         }
+
+        /// <summary>주입 뒤 작별 인사를 마친 달튼을 퇴장시켜 책상 화면이 퇴장 완료를 알리게 한다.</summary>
+        internal void EndDaltonTreatment() => _arrivesAfterMonologue.Present = false;
 
         /// <summary>
         /// 필드와 만남 화면에서 어두운 정도가 목표로 움직이는 속도(초당)를 정한다. 앞 씬에서 넘어와 밝아지는 동안은 씬 전환의 시간에 맞춰 천천히 밝아진다.
@@ -522,6 +548,7 @@ namespace EyeMaze
         /// </summary>
         private void BeginAloneTime(Client left)
         {
+            if (_hologram != null && _hologram.TryBeginDaltonRecord(left)) return;
             ClientCase leftCase = FindCase(left);
             string alone = leftCase != null ? leftCase.AloneLines : null;
             if (string.IsNullOrEmpty(alone))

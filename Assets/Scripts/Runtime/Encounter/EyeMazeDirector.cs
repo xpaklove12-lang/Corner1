@@ -183,7 +183,7 @@ namespace EyeMaze
         bool IGazeContext.IsReading => Judge.IsReading;
 
         // 대화 화면이 보는 상태와 고르기
-        bool IDialogueHost.AcceptInput => _acceptInput;
+        bool IDialogueHost.AcceptInput => _acceptInput || DialogueHost.Question != null;
 
         /// <summary>
         /// 대화 화면에 보일 내용을 채운다. EncounterDialogueHost에 넘긴다.
@@ -207,7 +207,11 @@ namespace EyeMaze
         /// 대화 화면에서 고른 선택지를 대화 진행에 넘긴다.
         /// index를 사용하며, DialogueRunner.ChooseOption이 바꾸는 상태를 바꾼다.
         /// </summary>
-        void IDialogueHost.ChooseOption(int index) => Dialogue.ChooseOption(index);
+        void IDialogueHost.ChooseOption(int index)
+        {
+            if (DialogueHost.Question != null) DialogueHost.Question.Choose(index);
+            else Dialogue.ChooseOption(index);
+        }
 
         /// <summary>
         /// 대화 화면에서 고른 공통 선택지를 대화 진행에 넘긴다.
@@ -447,7 +451,8 @@ namespace EyeMaze
         /// 책상 화면의 필드 글 상자에 떠 있는 줄을 대화 칸에 보이도록 넘긴다. 줄이 비어 있으면 대화 칸은 만남 내용을 그대로 보인다.
         /// line(원래 글)과 speaker(말하는 사람의 원래 이름, 주인공 줄이면 빈 글)를 사용하며, 대화 화면에 넘길 필드 줄을 바꾼다.
         /// </summary>
-        public void SetDeskFieldLine(string line, string speaker) => DialogueHost.SetFieldLine(line, speaker);
+        public void SetDeskFieldLine(string line, string speaker, FieldConversation question = null) =>
+            DialogueHost.SetFieldLine(line, speaker, question);
 
         /// <summary>
         /// 눈을 들여다보기 시작하거나 시선을 거둔다. 들여다보기 버튼이 부른다.

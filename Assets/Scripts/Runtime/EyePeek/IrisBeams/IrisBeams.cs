@@ -49,14 +49,15 @@ namespace EyeMaze
             ? (_tearLevel < 1f ? "iris.tearFill" : _bentRing < 0 ? "iris.tearBend" : "iris.tearAim")
             : Current.HasDeflector ? "iris.beamBend" : "iris.beamAim";
         private bool Last => _stage + 1 == _stages.Length;
+        private bool HasGimmick => Current.HasDeflector || Current.HasTear;
         private int First => Mathf.Clamp(_firstStage - 1, 0, _stages.Length - 1);
 
-        /// <summary>player와 선택적인 consultation을 연결하고 상담은 첫 판부터, 단독 실행은 지정한 판부터 조작을 시작한다.</summary>
-        internal void Prepare(RingMazePlayer player, IrisConsultation consultation)
+        /// <summary>player와 선택적인 consultation을 연결하고 상담은 stage부터, 단독 실행은 지정한 판부터 조작을 시작한다.</summary>
+        internal void Prepare(RingMazePlayer player, IrisConsultation consultation, int stage = 0)
         {
             _player = player;
             _consultation = consultation;
-            Begin(_consultation != null ? 0 : First, true);
+            Begin(_consultation != null ? stage : First, true);
             enabled = true;
         }
 
@@ -86,12 +87,12 @@ namespace EyeMaze
             _firstFrame = true;
             _tearLevel = 0f;
             _view.Prepare(Current, _blockHalfWidth);
-            if (Current.HasDeflector && !deferBend) _view.CreateDeflector(Current);
+            if (HasGimmick && !deferBend) _view.CreateDeflector(Current);
         }
 
         void Update()
         {
-            if (!_player.IsOnNode || _inPassage || (Current.HasDeflector && !_view.DeflectorVisible)) return;
+            if (!_player.IsOnNode || _inPassage || (HasGimmick && !_view.DeflectorVisible)) return;
             Keyboard kb = Keyboard.current;
             if (_solved)
             {
@@ -183,7 +184,7 @@ namespace EyeMaze
         void LateUpdate()
         {
             if (!_player.IsOnNode || _inPassage) return;
-            if (Current.HasDeflector && !_view.DeflectorVisible)
+            if (HasGimmick && !_view.DeflectorVisible)
             {
                 DrawPaths();
                 StartCoroutine(RevealBend());
@@ -239,6 +240,7 @@ namespace EyeMaze
             if (_consultation != null)
             {
                 yield return _consultation.Read(_stage, _stages.Length, _view);
+                if (!final && _stages[_stage + 1].HasTear) GameSound.EnterDaltonMemory();
             }
             yield return AnimateGem(0.5f, 1f);
             if (!final)
@@ -248,7 +250,7 @@ namespace EyeMaze
             }
             _view.StartOpening(final);
             bool returning = final && _consultation != null;
-            bool noticeBend = !final && Current.HasDeflector;
+            bool noticeBend = !final && HasGimmick;
             if (!returning) _labels.Show(_stage, _stages.Length, final, Prompt);
             for (float elapsed = 0f; elapsed < _openSeconds; elapsed += Time.deltaTime)
             {
@@ -278,12 +280,23 @@ namespace EyeMaze
         {
             _inPassage = true;
             _labels.SetVisibility(0f);
-            yield return _view.FocusSurge(Current);
-            _view.CreateDeflector(Current);
-            DrawPaths();
-            GameSound.Play(SoundCue.SoulWarp, 0.45f);
-            yield return _view.Dissipate();
-            if (_consultation != null) yield return _consultation.NoticeBend();
+            if (Current.HasTear)
+            {
+                yield return new WaitForSeconds(_view.TearDelay);
+                Coroutine notice = _consultation != null ? StartCoroutine(_consultation.NoticeTear()) : null;
+                yield return _view.FormTear(Current);
+                DrawPaths();
+                if (notice != null) yield return notice;
+            }
+            else
+            {
+                yield return _view.FocusSurge(Current);
+                _view.CreateDeflector(Current);
+                DrawPaths();
+                GameSound.Play(SoundCue.SoulWarp, 0.45f);
+                yield return _view.Dissipate();
+                if (_consultation != null) yield return _consultation.NoticeBend();
+            }
             _labels.Show(_stage, _stages.Length, false, Prompt);
             _labels.SetVisibility(1f);
             _inPassage = false;
@@ -314,11 +327,12 @@ namespace EyeMaze
         {
             System.Array.Clear(_lit, 0, _lit.Length);
             _bentRing = -1;
-            int source = Current.TearSource(Maze, _blockHalfWidth);
-            bool bend = Current.HasTear ? FillTear(source >= 0) : _view.DeflectorVisible;
+            bool visible = _view.DeflectorVisible;
+            int source = visible ? Current.TearSource(Maze, _blockHalfWidth) : -1;
+            bool bend = visible && (!Current.HasTear || FillTear(source >= 0));
             for (int ring = 0; ring < Current.Layout.RingCount; ring++)
             {
-                IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius, bend);
+                IrisBeamPath path = Current.Trace(Maze, ring, _blockHalfWidth, _view.GoalRadius, visible, bend);
                 if (path.Bend.HasValue) _bentRing = ring;
                 if (path.Target >= 0) _lit[path.Target] = true;
                 _view.DrawRay(ring, path, ring == source);

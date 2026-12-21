@@ -27,6 +27,7 @@ namespace EyeMaze
         [Tooltip("관리자 화면의 상담 호출 버튼. 관리자를 볼 때, 기록을 쓰지 않는 동안 보인다")]
         [SerializeField] private MonitorCallButton _callButton;
         [SerializeField] private FirstConsultation _firstConsultation;
+        [SerializeField] private HologramProfile _dalton;
         [Tooltip("이 씬의 책상 손님과 그 사람의 기록 정보. 손님이 방에 들어오면 만난 사람이 된다")]
         [SerializeField] private HologramGuest[] _guests = new HologramGuest[0];
         [Tooltip("확대 화면에서 ← →로 넘겨 보는 관리자들. 이 순서로 보이고, 만나지 않은 관리자는 이름과 사진 없이 기본 정보만 보인다")]
@@ -247,6 +248,13 @@ namespace EyeMaze
 
         void Awake()
         {
+            foreach (HologramGuest guest in _guests)
+            {
+                if (_dalton == null || guest.Guest == null || !guest.Guest.TryGetComponent<DaltonPortrait>(out _)) continue;
+                int index = Array.IndexOf(_managers, guest.Profile);
+                if (index >= 0) _managers[index] = _dalton;
+                guest.Profile = _dalton;
+            }
             // 상담 기록만 쓰는 모니터는 관리자를 넘겨 보지 않는다.
             _visitors = new HologramVisitors(_guests, _desktop.RecordOnly ? new HologramProfile[0] : _managers, _flow);
             // 확대에 검은 막과 암전 시간표 값을 넘김
@@ -386,6 +394,23 @@ namespace EyeMaze
         /// guest와 손님·기록 정보 짝을 사용하며, 찾은 정보(없으면 null)를 반환한다.
         /// </summary>
         public HologramProfile ProfileOf(Client guest) => _visitors.ProfileOf(guest);
+
+        /// <summary>퇴장한 손님이 달튼이면 그의 이름을 공개하고 일반 상담의 후속 호출 없이 기록 대기를 시작해 true를 반환한다.</summary>
+        internal bool TryBeginDaltonRecord(Client guest)
+        {
+            if (_dalton == null || ProfileOf(guest) != _dalton) return false;
+            HologramRecords.KnowName(_dalton);
+            if (HologramRecords.Consulted(_dalton) == 0)
+            {
+                _flow.Conversation.Ask(Strings.Lines("notes.dalton.prompt"),
+                    Strings.Get("notes.dalton.keep"), Strings.Get("notes.dalton.report"), choice =>
+                    {
+                        BeginAloneTime(guest, null);
+                        HologramRecords.ChooseNote(_dalton, choice == 0 ? "holo.record.dalton.keep" : "holo.record.dalton.report");
+                    });
+            }
+            return true;
+        }
 
         /// <summary>
         /// 이번 프레임에 모니터 그림을 눌렀는지 확인한다.
@@ -629,7 +654,7 @@ namespace EyeMaze
         /// </summary>
         private bool CallButtonShown()
         {
-            return !_desktop.RecordOnly && _selected != null && Array.IndexOf(_managers, _selected) >= 0 && !WritingNow
+            return !_desktop.RecordOnly && _selected != null && _selected != _dalton && Array.IndexOf(_managers, _selected) >= 0 && !WritingNow
                    && !_visitors.WaitingForRecord && _flow.CanLeaveByCall;
         }
 

@@ -12,16 +12,24 @@ namespace EyeMaze
         [SerializeField] private MedicineBoard _board;
         [SerializeField] private PortInjection _injection;
         [SerializeField] private TextAsset _dialogueCsv;
-        private FieldConversation _conversation;
+        private GameFlow _flow;
         private DialogueScript _script;
 
         void Start()
         {
-            GameFlow flow = FindFirstObjectByType<GameFlow>();
-            if (flow == null) return;
-            _conversation = flow.Conversation;
+            _flow = FindFirstObjectByType<GameFlow>();
+            if (_flow == null) return;
             _script = DialogueScript.Get(_dialogueCsv);
             _board.Manufactured += AskWhere;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            DaltonStep step = DaltonJump.Target;
+            if (step < DaltonStep.Mix) return;
+            DaltonJump.Clear();
+            _board.JumpToTreatment(step == DaltonStep.Mix);
+            if (step == DaltonStep.Injection) BeginInjection();
+            if (step == DaltonStep.AfterInjection) AfterInjection();
+            if (step == DaltonStep.Record) PowerOn();
+#endif
         }
 
         void OnDestroy()
@@ -43,7 +51,7 @@ namespace EyeMaze
         {
             MonitorPower monitor = FindFirstObjectByType<MonitorPower>();
             if (monitor != null) monitor.PowerOn();
-            Speak("medicine:power", null);
+            Speak("medicine:power", _flow.EndDaltonTreatment);
         }
 
         /// <summary>trigger 장면에서 서술과 두 화자를 구별해 순서대로 표시하고 마지막 줄을 닫을 때 done을 호출한다.</summary>
@@ -56,7 +64,7 @@ namespace EyeMaze
                 if (!ClientSession.IsSpokenLine(line)) speakers.Add("");
                 else speakers.Add(_script.IsThought(line) ? DialogueScript.PlayerSpeaker : "달튼");
             }
-            _conversation.ShowLines(speakers, null, scene.SituationLines, done);
+            _flow.Conversation.ShowLines(speakers, null, scene.SituationLines, done);
         }
     }
 }

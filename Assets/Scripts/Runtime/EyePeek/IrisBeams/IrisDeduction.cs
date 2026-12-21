@@ -23,6 +23,9 @@ namespace EyeMaze
         [SerializeField] private Interpretation[] _options;
 
         internal string Question => Strings.Scene(_question);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        internal string Answer => Array.Find(_options, option => option.Counterexample == Vector2Int.zero).Text;
+#endif
 
         /// <summary>선택지 index를 받아 그 자리에 표시할 해석을 반환한다.</summary>
         internal string Text(int index) => _options[index].Text;

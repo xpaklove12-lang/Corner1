@@ -1,6 +1,6 @@
 # 디버그 창
 
-접두어 `DBG` · 다음 번호 `DBG-14`
+접두어 `DBG` · 다음 번호 `DBG-15`
 
 개발자와 테스터가 플레이 도중 씬·흐름·플래그·미로·대화를 바로 확인하고 제어할 수 있는 인게임 개발자용 오버레이 창을 제공한다. 에디터와 개발 빌드에서만 동작하며 릴리즈 빌드에는 포함되지 않는다.
 
@@ -30,11 +30,15 @@ flowchart TD
 - 창 제목 줄을 마우스로 끌어 위치를 옮길 수 있고, 화면 해상도가 바뀌면 비율에 맞춰 창 크기와 글자가 함께 조절되며 화면 밖으로 벗어나지 않는다.
 - 창이 열려 있는 동안 기본으로 게임 입력을 막으며, 창 위쪽의 "입력 차단"을 끄면 창을 띄운 채 게임을 조작할 수 있다.
 
+### 달튼 상담 구간 이동 (DBG-14)
+
+F1을 열면 첫 탭 맨 위에 기상, 달튼 등장, 세 번의 빛 퍼즐, 상담실 복귀, 제조, 주입, 주입 후 대화, 컴퓨터와 기록이 순서대로 나온다. 선택하면 창을 닫고 현재 플레이의 임시 기록을 비워 해당 구간을 새로 시작한다. 이전 판들의 단서와 각인 문구는 실제 대본과 해석에서 읽어 복원한다. 음악도 구간에 맞춰 재생한다.
+
 ### 씬 이동과 흐름 제어 (DBG-02)
 
 빌드 설정에 등록된 씬으로 바로 이동하고 시간 배속과 연출을 제어한다.
 
-- 현재 씬 재시작과 빌드 설정에 등록된 모든 씬 이동 버튼을 제공하며, 이동 시 시간 배속을 1배로 돌리고 열린 게임 모달을 정리한다.
+- 전체 씬 목록을 펼치면 현재 씬 재시작과 빌드 설정에 등록된 모든 씬 이동 버튼이 나온다. 이동 시 시간 배속을 1배로 돌리고 열린 게임 모달을 정리한다.
 - 시간 배속(일시정지, 0.5배, 1배, 2배, 4배)을 즉시 바꿀 수 있다.
 - 시작 독백이 재생 중이면 "독백 즉시 스킵"으로 바로 걷어내고, "타이핑 즉시 완료"로 글자 찍기를 한 번에 끝낸다.
 - 현재 게임 흐름 상태와 열린 모달 상태를 확인하고 "열린 모달 강제 초기화"로 입력 막힘을 풀 수 있다.
@@ -154,6 +158,7 @@ flowchart TD
 |---|---|
 | DBG-01 | `DebugWindow.Bootstrap`, `DebugWindow.SetVisible` |
 | DBG-02 | `DebugSceneTab.Draw`, `OpeningMonologue.SkipImmediate` |
+| DBG-14 | `DebugSceneTab.Draw`, `DaltonJump.Go`, `SceneTransition.PrepareJump`, `IrisTrial.Start`, `IrisMemoryReader.Restore`, `GameFlow.ResumeDeskTalk`, `DaltonTreatment.Start` |
 | DBG-03 | `DebugFlagsTab.Draw`, `Flags.AllKnownIds` |
 | DBG-04 | `DebugMazeTab.Draw`, `RingMazePlayer.JumpToStage` |
 | DBG-05 | `DebugDialogueTab.Draw`, `DialogueRunner.JumpToNode` |

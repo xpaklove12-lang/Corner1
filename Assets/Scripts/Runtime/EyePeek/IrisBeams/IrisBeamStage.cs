@@ -57,7 +57,7 @@ namespace EyeMaze
             return (Direction(sector) * maze.RingMidRadius(_deflectorRing), Direction(sector + _exitOffset) * goalRadius);
         }
 
-        /// <summary>maze에서 눈물의 뾰족한 쪽에 가림막 없이 닿는 발사 고리 번호를 반환한다. halfWidth 밖이거나 막히면 -1이다.</summary>
+        /// <summary>maze에서 눈물에 바깥쪽부터 가림막 없이 닿는 발사 고리 번호를 반환한다. halfWidth 밖이거나 막히면 -1이다.</summary>
         internal int TearSource(RingMaze maze, float halfWidth)
         {
             if (!HasTear) return -1;
@@ -73,14 +73,14 @@ namespace EyeMaze
         }
 
         /// <summary>maze의 발사 고리에서 goalRadius까지 경로를 반환한다. 반폭 halfWidth로 충돌을 검사하고 활성화된 벽이나 차오른 눈물만 빛을 꺾는다.</summary>
-        internal IrisBeamPath Trace(RingMaze maze, int sourceRing, float halfWidth, float goalRadius, bool canBend)
+        internal IrisBeamPath Trace(RingMaze maze, int sourceRing, float halfWidth, float goalRadius, bool visible, bool canBend)
         {
             float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
             for (int ring = sourceRing + 1; ring < _layout.RingCount; ring++)
             {
-                if ((HasTear || canBend) && AtDeflector(maze, ring, sector, halfWidth))
+                if (visible && AtDeflector(maze, ring, sector, halfWidth))
                 {
                     if (HasTear) return new IrisBeamPath(origin, Deflector(maze, maze.ShownTurn(ring), goalRadius).wall);
                     return TraceBend(maze, origin, halfWidth, goalRadius);

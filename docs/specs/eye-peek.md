@@ -238,7 +238,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 - 첫 판에서 달튼의 분노를 읽는다. 패고 싶은 거냐고 묻는 경우와 사과하는 경우 달튼이 다르게 답한다.
 - 두 번째 판에서 코나를 향한 죄책감을 읽는다. 어느 질문이든 코나와 아이 이야기로 이어진다. 달튼이 흥분한다는 독백과 함께 눈 안에서 파동이 두 번 번진다.
-- 세 번째 판의 고리들이 다 펼쳐지면 빛이 잠시 곧게 나간다. 파동이 한 점에 모이면 화살표가 생기고 그 순간부터 빛이 꺾인다. 상담사가 이를 알아차리는 독백을 넘겨야 고리를 움직일 수 있다. R로 재시작할 때는 등장 연출을 반복하지 않는다.
+- 세 번째 판의 고리들이 다 펼쳐지면 빛이 잠시 곧게 나간다. 파동이 한 점에 모이면 화살표가 생기고 동공이 잠시 떨리며 그 순간부터 빛이 꺾인다. 상담사가 이를 알아차리는 독백을 넘겨야 고리를 움직일 수 있다. R로 재시작할 때는 등장 연출을 반복하지 않는다.
 - 세 번째 판에서 달튼의 무력함과 불안을 읽는다. 공감하거나 로인 거리를 직접 묻는다. 각기 다른 답 뒤 달튼이 혼자 있기 무섭다고 털어놓는다. 대화를 마치면 [상담실로 복귀한다](opening.md).
 
 ### 달튼의 상황 정리 (PEEK-49)
@@ -256,9 +256,9 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 두 번째 기억의 눈물 (PEEK-51)
 
-세 고리의 빛 중 하나로 안쪽 고리의 물방울을 채우고 나머지 둘로 표적을 켠다.
+두 번째 판이 열린 뒤 눈물인지 묻는 독백과 동시에 둥근 원이 맺히고 그 가운데 수면이 일렁인다. 원이 생기기 전에는 광선을 가로막지 않는다. 원을 채우는 독백을 넘기면 조작을 시작한다. R로 다시 시작하면 완성된 원부터 보인다.
 
-- 뾰족한 끝에 빛이 닿으면 그 빛이 파랗게 바뀌고 눈물이 차오른다. 가득 차면 빛이 나갈 방향을 짧은 선으로 표시한다.
+- 바깥 고리에서 빛이 닿으면 그 빛이 파랗게 바뀌고 원 안의 수면이 올라간다. 고리가 돌아도 물결은 수평을 지킨다. 가득 차면 빛이 나갈 방향을 짧은 선으로 표시한다.
 - 동공을 지나 반대쪽에서 들어온 빛은 빈 눈물을 직진하고 가득 찬 눈물에서 꺾인다. 채우던 빛을 빼면 눈물이 빠지며 굴절이 풀린다.
 - 눈물에서 꺾인 빛을 포함해 두 표적을 동시에 켜야 두 번째 기억이 열린다. 고리를 돌리는 동안에는 완료로 판정하지 않는다.
 
@@ -334,7 +334,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-43 | `EyeMazeTest`의 `RingMaze._stages`, `Assets/Data/RingMaze/Nadia01~06`, `Nadia03Open`, `Nadia05Open`, `Nadia06Rescue` |
 | PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisMemoryReader.Collect`, `IrisView.ShowCollected`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
 | PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.RevealBend`, `IrisSurge.Focus`, `PeekSceneFlow.Finish` |
-| PEEK-51 | `IrisBeamStage.TearSource`, `IrisBeams.FillTear`, `IrisTear.Draw`, `IrisLabels.Show` |
+| PEEK-51 | `IrisView.FormTear`, `IrisConsultation.NoticeTear`, `IrisBeamStage.TearSource`, `IrisBeams.FillTear`, `IrisTear.Draw`, `IrisTear.Ripple`, `IrisLabels.Show` |
 | PEEK-49 | `IrisMemoryReader.Collect`, `IrisMemoryReader.SortEvidence`, `IrisMemoryReader.Review`, `IrisDeduction.Fits`, `IrisView.ShowCollected` |
 | PEEK-50 | `IrisMemoryShelf.Inscribe`, `IrisMemoryShelf.MoveGem`, `IrisView.TransferGem`, `ConsultationMemories.Store` |
 | PEEK-45 | `IrisTrial.Start`, `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `IrisBeams.PassStage`, `IrisTargetStroke.Draw`, `IrisPassage.Pull`, `IrisPassage.Expand`, `IrisEyePull.Draw`, `IrisEyePull.shader`, `IrisLabels.SetVisibility`, `PupilSeal.WorldRadius`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |

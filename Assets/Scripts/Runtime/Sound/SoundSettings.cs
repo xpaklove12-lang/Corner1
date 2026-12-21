@@ -199,12 +199,18 @@ namespace EyeMaze
         [SerializeField] private string _greetingScene;
         [SerializeField] private string _consultationEyeScene;
         [SerializeField] private AudioClip _greetingMusic;
+        [SerializeField] private AudioClip _memoryMusic;
+        [SerializeField, Range(0f, 1f)] private float _memoryLevel = 0.13f;
+        [SerializeField, Min(0.1f)] private float _crossfadeSeconds = 6f;
         [SerializeField, Range(0f, 1f)] private float _musicLevel = 0.18f;
         [SerializeField, Min(0.1f)] private float _musicFadeSeconds = 4f;
 
         internal string GreetingScene => _greetingScene;
         internal string ConsultationEyeScene => _consultationEyeScene;
         internal AudioClip GreetingMusic => _greetingMusic;
+        internal AudioClip MemoryMusic => _memoryMusic;
+        internal float MemoryLevel => _memoryLevel;
+        internal float CrossfadeSeconds => _crossfadeSeconds;
         internal float MusicLevel => _musicLevel;
         internal float MusicFadeSeconds => _musicFadeSeconds;
 

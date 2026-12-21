@@ -13,7 +13,7 @@ namespace EyeMaze
         [SerializeField] private HologramProfile _profile;
 
         public Client Guest => _guest;
-        public HologramProfile Profile => _profile;
+        public HologramProfile Profile { get => _profile; internal set => _profile = value; }
     }
 
     /// <summary>사람 고르는 줄의 칸 하나. 만난 사람이 둘 이상일 때 만난 사람 수만큼 켠다.</summary>

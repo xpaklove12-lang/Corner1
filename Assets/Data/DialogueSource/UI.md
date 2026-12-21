@@ -368,6 +368,48 @@ note: 조합 대화의 마지막 공통 선택지
 
 (조합을 그만둔다.)
 
+## ui holo.name.dalton
+
+플로라 달튼
+
+## ui holo.info.dalton
+
+A구역 보안담당관
+
+사이보그
+
+## ui holo.record.dalton
+
+동생 코나의 죽음을 자책하며 무력감을 호소했다.
+
+조카를 위해 버텨 왔다. 주입 후 한결 편해졌다고 했다.
+
+## ui notes.dalton.prompt
+
+달튼의 부탁대로라면, 누가 내 산소 공급을 끊으려 했다는 얘기도 빼야 한다.
+
+하지만 기록을 남기면 달튼이 내게 경고했다는 게 드러난다. 어디까지 적어야 할까?
+
+## ui notes.dalton.keep
+
+달튼의 부탁대로 상담 내용만 남긴다.
+
+## ui notes.dalton.report
+
+산소 공급을 끊으려 했다는 경고와 달튼의 의심도 적는다.
+
+## ui holo.record.dalton.keep
+
+다음 상담에서 수면과 피로 상태를 다시 확인할 필요가 있다.
+
+## ui holo.record.dalton.report
+
+달튼은 누군가 내 챔버의 산소 공급을 끊으려 했다고 전했다.
+
+부하가 광장에서 함장과 한 여성을 봤다고 한다.
+
+그 여성이 휴머노이드에게 계획을 밀고할 거라는 건 달튼의 추측이다.
+
 ## ui holo.name.facility
 
 ```dialogue
@@ -736,7 +778,7 @@ A D  고르기   ·   Tab  닫기
 
 ## ui dream.pause
 
-……
+...
 
 ## ui dream.recognize
 
@@ -756,7 +798,7 @@ A D  고르기   ·   Tab  닫기
 
 ## ui dream.relief
 
-다행이다….
+다행이다...
 
 ## ui dream.request
 
@@ -1396,7 +1438,7 @@ Enter  확인     마우스 클릭
 
 ## ui iris.tearFill
 
-눈물의 뾰족한 끝에 빛을 비춰 채우세요.
+바깥 고리의 빛으로 물결이 일렁이는 원을 채우세요.
 
 ## ui iris.tearBend
 

@@ -41,6 +41,16 @@ namespace EyeMaze
         public static bool ArrivedIntoMaze => _arrivedIntoMaze;
         /// <summary>로드된 씬이 진입 정보를 읽기 전까지 이번 전환이 상담실 복귀인지 알려 준다.</summary>
         public static bool ReturningToDesk { get; private set; }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>개발용 이동 직전에 maze에 맞게 눈 진입 플래그만 남기고 이전 전환 상태를 지운다.</summary>
+        internal static void PrepareJump(bool maze)
+        {
+            _enterMazeOnLoad = maze;
+            _fadeInOnLoad = false;
+            _knockbackOnLoad = false;
+            ReturningToDesk = false;
+        }
+#endif
         /// <summary>지금 씬이 앞 씬에서 어두운 화면 없이 밀려나듯 넘어왔는지</summary>
         public static bool ArrivedKnockedBack => _arrivedKnockedBack;
 

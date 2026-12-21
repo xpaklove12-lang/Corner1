@@ -61,6 +61,16 @@ namespace EyeMaze
             Refresh();
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>바로 가기의 mixing 여부에 따라 배합판을 열거나 이미 제조된 상태로 안내와 입력을 끈다.</summary>
+        internal void JumpToTreatment(bool mixing)
+        {
+            _completed = !mixing;
+            if (mixing) Open(true);
+            else _prompt.gameObject.SetActive(false);
+        }
+#endif
+
         void OnDisable()
         {
             if (_panel.gameObject.activeSelf) ModalInput.Clear(Modal.Hologram);

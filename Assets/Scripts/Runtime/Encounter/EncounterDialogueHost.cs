@@ -13,6 +13,7 @@ namespace EyeMaze
         // 책상 화면의 필드 글 상자에서 넘어온 지금 줄과 말하는 사람. 줄이 비어 있으면 만남 내용을 보인다.
         private string _fieldLine = "";
         private string _fieldSpeaker = "";
+        internal FieldConversation Question { get; private set; }
 
         /// <summary>
         /// 상태를 읽을 디렉터를 받아 만든다.
@@ -24,8 +25,9 @@ namespace EyeMaze
         /// 대화 칸에 보일 책상 화면의 필드 줄을 정한다.
         /// line과 speaker를 사용하며, _fieldLine과 _fieldSpeaker를 바꾼다.
         /// </summary>
-        public void SetFieldLine(string line, string speaker)
+        public void SetFieldLine(string line, string speaker, FieldConversation question = null)
         {
+            Question = question;
             _fieldLine = line ?? "";
             _fieldSpeaker = speaker ?? "";
         }
@@ -40,7 +42,13 @@ namespace EyeMaze
             // 말하는 사람이 있는 줄은 대화 칸이 말로 알아보도록 큰따옴표로 감싼다.
             view.Message = spoken && !ClientSession.IsSpokenLine(_fieldLine) ? $"\"{_fieldLine}\"" : _fieldLine;
             view.SpeakerName = _fieldSpeaker;
-            view.ReadingResponse = true;
+            view.ReadingResponse = Question == null;
+            if (Question != null)
+            {
+                view.Choices = Question.Choices;
+                view.ChoiceKey = _fieldLine;
+                view.SpaceChooses = true;
+            }
             view.DeskScreen = true;
             view.DeskTalk = true;
         }
@@ -136,6 +144,11 @@ namespace EyeMaze
         public void ReportView(bool boxRaised, bool choicesReady)
         {
             _director.Messages.BoxRaised = boxRaised;
+            if (Question != null)
+            {
+                Question.ChoicesReady = choicesReady;
+                return;
+            }
             _director.Dialogue.SetChoicesReady(choicesReady);
         }
     }

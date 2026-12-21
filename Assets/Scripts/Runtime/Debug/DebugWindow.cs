@@ -50,6 +50,9 @@ namespace EyeMaze
         /// <summary>디버그 창이 현재 열려 있는지</summary>
         public static bool IsVisible => _instance != null && _instance._visible;
 
+        /// <summary>바로 가기를 누르면 현재 창을 숨기고 게임 입력을 돌려준다.</summary>
+        internal static void CloseForJump() => _instance.SetVisible(false);
+
         /// <summary>
         /// 첫 씬이 로드된 뒤 디버그 창 오브젝트를 자동으로 만들어 씬 전환에도 유지한다.
         /// 입력값은 없으며, _instance를 생성한다.
@@ -116,6 +119,8 @@ namespace EyeMaze
             _visible = visible;
             if (_visible)
             {
+                _tabIndex = 0;
+                _scroll = Vector2.zero;
                 RefreshSceneRefs();
                 if (_blockInput) ModalInput.Open(Modal.Debug);
             }

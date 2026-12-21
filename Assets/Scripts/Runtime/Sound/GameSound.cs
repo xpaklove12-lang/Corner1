@@ -168,6 +168,20 @@ namespace EyeMaze
             if (player != null) player.NoteSceneLine(sceneId);
         }
 
+        /// <summary>달튼의 두 번째 퍼즐 진입 신호를 받아 기존 인사 곡에서 기억 곡으로 넘어간다.</summary>
+        internal static void EnterDaltonMemory()
+        {
+            if (CanPlay && Player != null) Player.EnterDaltonMemory();
+        }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>바로 가기로 시작한 구간이 memory인지에 따라 첫 만남 또는 기억의 음악을 재생한다.</summary>
+        internal static void JumpToDaltonTrack(bool memory)
+        {
+            if (CanPlay && Player != null) Player.JumpToDaltonTrack(memory);
+        }
+#endif
+
         // 시작 독백 줄이 뜬 것을 알리는 입구 추가
         /// <summary>
         /// 시작 독백의 한 줄이 화면에 뜬 것을 알린다. 그 줄에 정한 소리가 있으면 낸다.

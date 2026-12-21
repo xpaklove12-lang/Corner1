@@ -2,7 +2,7 @@
 
 접두어 `SND` · 다음 번호 `SND-34`
 
-호출과 대화 끝에서는 장면에 맞춰 배경음과 효과음, 화면 조작 소리를 낸다. EyeMazeTest에서는 소리를 끈다. FMOD Studio 뱅크를 사용하며 아내의 꿈 두 트랙은 Unity에서 직접 재생한다. 달튼 상담에는 배경 음악을 지정하지 않는다.
+호출과 대화 끝에서는 장면에 맞춰 배경음과 효과음, 화면 조작 소리를 낸다. EyeMazeTest에서는 소리를 끈다. FMOD Studio 뱅크를 사용하며 아내의 꿈 두 트랙과 달튼의 상담 음악은 Unity에서 직접 재생한다.
 
 ## 흐름
 
@@ -14,7 +14,8 @@ flowchart TD
     B -->|한 번 나는 소리| C[효과음 재생]
     B -->|깔리는 소리 시작| D[환경음과 음악 반복]
     D -->|끝내기 신호나 씬 전환| E[정한 시간 동안 잦아듦]
-    B -->|달튼 첫 인사| G[배경 음악 없이 상담 진행 SND-33]
+    B -->|달튼 첫 인사| G[DriveNight SND-33]
+    G -->|첫 기억의 대화가 끝나면| H[Prisoner of Darkness로 교차 전환]
 ```
 
 게임 코드는 FMOD를 모르고 소리 신호만 보낸다. 어느 신호에 어느 이벤트를 쓸지, 깔리는 소리가 몇 초에 걸쳐 잦아드는지는 소리 설정 애셋에서 정한다. 설정에 이벤트가 비어 있으면 그 신호는 아무 소리도 내지 않는다.
@@ -41,9 +42,9 @@ flowchart TD
 
 ### 달튼 상담 음악 (SND-33)
 
-달튼의 첫 인사에 곡을 지정하지 않아 상담, 눈 퍼즐, 상담실 복귀와 약품 제조 중에 상담 음악이 흐르지 않는다. 꿈의 환경음과 조작 효과음은 유지한다.
+첫 인사에 DriveNight가 4초 동안 서서히 커진다. 첫 기억의 질문과 대화까지 이 곡이 이어진다. 두 번째 판을 열기 직전부터 6초 동안 첫 곡이 작아지며 Prisoner of Darkness가 커진다. 두 곡이 겹칠 때 음량이 갑자기 줄지 않게 사인과 코사인 곡선을 사용한다.
 
-소리 설정에서 첫 인사에 곡을 지정하면 해당 곡을 서서히 키우고 상담을 마칠 때까지 반복한다.
+두 곡은 반복 재생한다. 상담실 복귀와 추가 씬으로 여는 약품 제조에서도 두 번째 곡이 이어진다. 곡과 크기, 시간은 소리 설정에서 조정하고 전체와 음악 음량을 함께 적용한다.
 
 ---
 
@@ -69,7 +70,7 @@ flowchart TD
 |---|---|
 | SND-31 | `SoundVolume.Set`, `SoundVolume.ApplyAll`, `DreamSound.Mix` |
 | SND-32 | `SoundSettings.IsSilentScene`, `SoundPlayer.StartSceneLoops`, `IrisBeams.Connect` |
-| SND-33 | `EncounterGuide.ShowTalkStartGuide`, `SoundPlayer.NoteSceneLine`, `SoundPlayer.StartGreetingMusic`, `SoundPlayer.Update`, `SoundPlayer.StartSceneLoops`, `SoundSettings` |
+| SND-33 | `EncounterGuide.ShowTalkStartGuide`, `SoundPlayer.NoteSceneLine`, `SoundPlayer.StartGreetingMusic`, `IrisBeams.PassStage`, `GameSound.EnterDaltonMemory`, `SoundPlayer.Update`, `SoundPlayer.StartSceneLoops`, `SoundSettings` |
 
 ### 메모
 

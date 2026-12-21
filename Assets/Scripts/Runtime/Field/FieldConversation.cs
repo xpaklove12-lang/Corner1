@@ -20,6 +20,12 @@ namespace EyeMaze
         private List<Sprite> _portraits;
         private int _index;
         private Action _done;
+        private Action<int> _onChoose;
+        private readonly List<DialogueRunner.ChoiceView> _choices = new List<DialogueRunner.ChoiceView>();
+
+        internal bool Choosing => AtLastLine && _onChoose != null;
+        internal IReadOnlyList<DialogueRunner.ChoiceView> Choices => _choices;
+        internal bool ChoicesReady { get; set; }
 
         /// <summary>글 상자가 떠 있는지</summary>
         public bool Showing { get; private set; }
@@ -50,6 +56,9 @@ namespace EyeMaze
             _portraits = null;
             _index = 0;
             _done = done;
+            _onChoose = null;
+            _choices.Clear();
+            ChoicesReady = false;
             Portrait = portrait;
             Showing = true;
             ShowLine();
@@ -74,6 +83,7 @@ namespace EyeMaze
         /// </summary>
         public void Advance()
         {
+            if (Choosing) return;
             if (_lines != null && _index < _lines.Count - 1)
             {
                 _index++;
@@ -100,6 +110,29 @@ namespace EyeMaze
             _speakers = null;
             _portraits = null;
             _done = null;
+            _onChoose = null;
+            _choices.Clear();
+            ChoicesReady = false;
+        }
+
+        /// <summary>lines의 마지막 독백에 두 선택지 first와 second를 붙이고 결정 시 호출할 onChoose를 저장한다.</summary>
+        internal void Ask(List<string> lines, string first, string second, Action<int> onChoose)
+        {
+            Show(null, null, lines, null);
+            _choices.Add(new DialogueRunner.ChoiceView { Text = first, Available = true });
+            _choices.Add(new DialogueRunner.ChoiceView { Text = second, Available = true });
+            _onChoose = onChoose;
+        }
+
+        /// <summary>화면에 나타난 선택지의 index를 받아 선택을 기록하고 대화를 닫은 뒤 후속 동작을 실행한다.</summary>
+        internal void Choose(int index)
+        {
+            if (!Choosing || !ChoicesReady || index < 0 || index >= _choices.Count) return;
+            Action<int> chosen = _onChoose;
+            DialogueLog.Add("", _choices[index].Text, true);
+            GameSound.Play(SoundCue.Select);
+            Close();
+            chosen(index);
         }
 
         /// <summary>

@@ -59,6 +59,15 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _skipSoundMinRemaining = 3;
 
         // 넘김 표시를 글 끝에 붙이는 옵션과 간격 추가
+        [Header("두 번째 외침")]
+        [SerializeField, Min(0.05f)] private float _shoutSeconds = 0.42f;
+        [SerializeField, Min(1f)] private float _shoutScale = 2.25f;
+        [SerializeField, Min(0f)] private float _shoutShake = 13f;
+        private float _shoutLeft;
+        private Vector3 _restScale;
+        private Vector2 _restPosition;
+        private FontStyle _restStyle;
+
         [Header("넘김 표시 위치")]
         [Tooltip("켜면 줄이 다 찍힌 뒤 ▼를 마지막 줄 끝의 오른쪽 아래로 옮긴다. 끄면 씬에 놓인 자리 그대로 둔다")]
         [SerializeField] private bool _markFollowsText;
@@ -179,6 +188,7 @@ namespace EyeMaze
 
             // 빨리감기 배속이 줄 간격과 암전 해제에도 적용되도록 timeScale을 따른다.
             float dt = Time.deltaTime;
+            if (_shoutLeft > 0f) AnimateShout(dt);
             if (_finishing)
             {
                 if (_group != null) _group.alpha = Mathf.MoveTowards(_group.alpha, 0f, dt / Mathf.Max(0.05f, _fadeOutSeconds));
@@ -208,7 +218,7 @@ namespace EyeMaze
             if (_nextMark != null)
             {
                 _blinkT += dt;
-                bool show = !typing && !soundPlaying && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
+                bool show = _shoutLeft <= 0f && !typing && !soundPlaying && Mathf.Repeat(_blinkT, _nextMarkBlinkSeconds) < _nextMarkBlinkSeconds * NEXT_MARK_ON_RATIO;
                 // 넘김 표시를 보일 때 지금 줄의 끝 자리로 옮긴다.
                 if (show && _markFollowsText) PlaceMarkAtTextEnd();
                 if (_nextMark.enabled != show) _nextMark.enabled = show;
@@ -236,6 +246,7 @@ namespace EyeMaze
             if (!CanAdvance) return;
             Typewriter tw = _text != null ? _text.GetComponent<Typewriter>() : null;
             if (tw != null && tw.IsTyping) { tw.Complete(); return; }
+            if (_shoutLeft > 0f) AnimateShout(_shoutLeft);
             if (UseBlockFlow)
             {
                 if (_choices.OpenCurrent(_text))
@@ -371,6 +382,15 @@ namespace EyeMaze
             _waitingForSound = false;
             string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
             Typewriter.SetText(_text, line);
+            if (line.Contains("!!!") && (UseBlockFlow ? _choices.PlayedLineIndex : _index) == 1)
+            {
+                if (_text.TryGetComponent(out Typewriter writer)) writer.Complete();
+                _restScale = _text.rectTransform.localScale;
+                _restPosition = _text.rectTransform.anchoredPosition;
+                _restStyle = _text.fontStyle;
+                _shoutLeft = _shoutSeconds;
+                AnimateShout(0f);
+            }
             // 대사 CSV에 sound 열이 지정된 파일이면 줄 번호 대신 그 줄의 sound 신호로 재생한다.
             if (UseBlockFlow && _choices.HasExplicitSounds)
             {
@@ -438,9 +458,22 @@ namespace EyeMaze
         /// </summary>
         private void Hide()
         {
+            if (_shoutLeft > 0f) AnimateShout(_shoutLeft);
             if (Dreaming) _dream.gameObject.SetActive(false);
             _playing = false;
             SetGroup(0f, false);
+        }
+
+        /// <summary>dt만큼 외침을 진행해 글을 굵고 크게 튀긴 뒤 진동을 줄이고 원래 위치와 크기, 굵기로 돌린다.</summary>
+        private void AnimateShout(float dt)
+        {
+            _shoutLeft = Mathf.Max(0f, _shoutLeft - dt);
+            float t = 1f - _shoutLeft / _shoutSeconds;
+            float weight = 1f - Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.15f, 1f, t));
+            _text.fontStyle = _shoutLeft > 0f ? FontStyle.Bold : _restStyle;
+            _text.rectTransform.localScale = _restScale * Mathf.Lerp(1f, _shoutScale, weight);
+            _text.rectTransform.anchoredPosition = _restPosition +
+                new Vector2(Mathf.Sin(t * 36f), Mathf.Cos(t * 51f) * 0.65f) * (_shoutShake * weight * weight);
         }
 
         /// <summary>

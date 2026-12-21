@@ -13,6 +13,12 @@ namespace EyeMaze
     public class DebugSceneTab
     {
         private static readonly float[] TIME_SCALES = { 0f, 0.5f, 1f, 2f, 4f };
+        private static readonly string[] DALTON_STEPS =
+        {
+            "기상 · 어이!", "달튼 등장", "01   첫 번째 기억", "02   눈물", "03   분노와 굴절",
+            "눈에서 나온 뒤", "약품 제조", "목 뒤 주입", "주입 후 대화", "컴퓨터와 상담 기록"
+        };
+        private bool _showAllScenes;
 
         /// <summary>
         /// 씬과 흐름 제어 UI를 그린다.
@@ -20,9 +26,19 @@ namespace EyeMaze
         /// </summary>
         public void Draw(GameFlow flow, bool blockInput, GUIStyle sectionStyle)
         {
+            GUILayout.BeginVertical(sectionStyle);
+            GUILayout.Label("<b>현재 게임   /   달튼 상담</b>      선택한 구간부터 새로 시작");
+            int selected = GUILayout.SelectionGrid(-1, DALTON_STEPS, 2, GUILayout.Height(154f));
+            GUILayout.EndVertical();
+            if (selected >= 0)
+            {
+                DebugWindow.CloseForJump();
+                DaltonJump.Go((DaltonStep)(selected + 1));
+            }
             DrawFlowStatus(flow, blockInput, sectionStyle);
             DrawTimeAndSkip(sectionStyle);
-            DrawSceneList(sectionStyle);
+            _showAllScenes = GUILayout.Toggle(_showAllScenes, "전체 씬 목록");
+            if (_showAllScenes) DrawSceneList(sectionStyle);
         }
 
         /// <summary>
@@ -122,6 +138,8 @@ namespace EyeMaze
         /// </summary>
         private static void LoadSceneClean(string sceneName, int buildIndex)
         {
+            DaltonJump.Clear();
+            SceneTransition.PrepareJump(false);
             Time.timeScale = 1f;
             bool debugOpen = ModalInput.IsOpen(Modal.Debug);
             ModalInput.ClearAll();

@@ -19,6 +19,10 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _goalWidth = 3.4f;
         [SerializeField, Min(0.05f)] private float _deflectorRadius = 0.24f;
         [SerializeField, Min(0.05f)] private float _tearRadius = 0.29f;
+        [SerializeField, Min(0f)] private float _tearDelay = 0.55f;
+        [SerializeField, Min(0.05f)] private float _tearSeconds = 0.5f;
+        [SerializeField, Range(0f, 0.25f)] private float _waveHeight = 0.15f;
+        [SerializeField, Min(0.1f)] private float _wavePeriod = 2.3f;
         [SerializeField] private Color _water = new Color(0.37f, 0.78f, 1f);
 
         [Header("기존 미로의 경로와 선택 색")]
@@ -114,7 +118,7 @@ namespace EyeMaze
                 }
             }
             DeflectorVisible = false;
-            _tear = stage.HasTear ? new IrisTear(this, stage, _tearRadius, _water) : null;
+            _tear = null;
             for (int i = 0; i < _targets.Length; i++)
                 _targets[i] = CreateArc("표적", GoalRadius, stage.Goals[i], _goalHalfWidth, _goalWidth);
         }
@@ -139,10 +143,35 @@ namespace EyeMaze
         /// <summary>현재 눈물에 채워진 비율 level을 그림에 반영한다.</summary>
         internal void DrawTear(float level) => _tear.Draw(level);
 
-        /// <summary>stage의 실제 입사 방향과 출구 방향으로 꺾인 화살표를 그려 굴절 벽 고리에 붙인다.</summary>
+        void LateUpdate()
+        {
+            if (_tear != null) _tear.Ripple(Time.time * (2f * Mathf.PI / _wavePeriod), _waveHeight);
+        }
+
+        internal float TearDelay => _tearDelay;
+
+        /// <summary>stage에서 빛을 받을 위치에 눈물을 맺고 완성된 순간부터 판정을 켠다.</summary>
+        internal IEnumerator FormTear(IrisBeamStage stage)
+        {
+            _tear = new IrisTear(this, stage, _tearRadius, _water);
+            for (float t = 0f; t < 1f; t += Time.deltaTime / _tearSeconds)
+            {
+                _tear.Appear(t);
+                yield return null;
+            }
+            _tear.Appear(1f);
+            DeflectorVisible = true;
+        }
+
+        /// <summary>stage의 고리에 완성된 눈물 또는 굴절 벽을 붙이고 광선 판정을 켠다.</summary>
         internal void CreateDeflector(IrisBeamStage stage)
         {
             DeflectorVisible = true;
+            if (stage.HasTear)
+            {
+                _tear = new IrisTear(this, stage, _tearRadius, _water);
+                return;
+            }
             var (wall, exit) = stage.Deflector(Maze, 0f, GoalRadius);
             Vector2 outward = wall.normalized * _deflectorRadius;
             Vector2 forward = (exit - wall).normalized * _deflectorRadius;
@@ -217,6 +246,7 @@ namespace EyeMaze
         /// <summary>굴절이 시작되면 남은 파동을 벽의 반경에서 바깥으로 퍼뜨린 뒤 정리한다.</summary>
         internal IEnumerator Dissipate()
         {
+            if (_seal != null) _seal.Twitch();
             for (float t = 0f; t < 1f; t += Time.deltaTime / _echoSeconds)
             {
                 _surge.Dissipate(t, _deflectorRadius);
@@ -285,6 +315,7 @@ namespace EyeMaze
         /// <summary>현재 판의 점등된 표적과 동공 반경을 읽어 전환을 준비하고 고리 선택을 해제한다.</summary>
         internal void StartPassage()
         {
+            _tear = null;
             Maze.SelectedRing = -1;
             float radius = _seal != null ? _seal.WorldRadius / Mathf.Abs(Maze.transform.lossyScale.x) : Maze.PupilRadius;
             _passage = new IrisPassage(Maze, _drawing, _targets, radius, _connected, _glowMaterial, _order, _curl, _threadWidth);
@@ -327,6 +358,16 @@ namespace EyeMaze
             _reward = null;
             return light;
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        /// <summary>건너뛴 index판의 조각을 열람용 목록에 등록하고 수집창에서 쓸 재질을 반환한다.</summary>
+        internal Material RestoreGem(int index)
+        {
+            var gem = new IrisMemoryGem(index, Maze.transform, _memoryLight, _order + 8);
+            _gems.Add(index, gem);
+            return gem.Transfer(_camera, out _, out _);
+        }
+#endif
 
         /// <summary>모아 둔 보석 중 index에 해당하는 한 개만 조각을 읽는 위치에 표시한다.</summary>
         internal void ShowCollected(int index)

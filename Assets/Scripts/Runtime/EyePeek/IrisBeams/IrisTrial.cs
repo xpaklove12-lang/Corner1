@@ -35,7 +35,25 @@ namespace EyeMaze
             player.PresentationOnly = true;
             player.KeepEyesOpen = _keepEyesOpen;
             _view.Bind(_maze, player.Seal);
-            _beams.Prepare(player, fromDesk ? _consultation : null);
+            int stage = 0;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if (fromDesk && DaltonJump.Target >= DaltonStep.Anger)
+            {
+                DaltonStep step = DaltonJump.Target;
+                if (step <= DaltonStep.AfterIris) DaltonJump.Clear();
+                stage = Mathf.Min((int)step - (int)DaltonStep.Anger, 3);
+                GameSound.JumpToDaltonTrack(stage > 0);
+                _consultation.RestoreMemories(stage, _view);
+                if (step >= DaltonStep.AfterIris)
+                {
+                    _beams.Prepare(player, _consultation, stage - 1);
+                    _beams.enabled = false;
+                    _consultation.Finish();
+                    return;
+                }
+            }
+#endif
+            _beams.Prepare(player, fromDesk ? _consultation : null, stage);
         }
 
 #if UNITY_EDITOR
