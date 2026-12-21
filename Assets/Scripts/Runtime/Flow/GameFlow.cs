@@ -123,6 +123,7 @@ namespace EyeMaze
         [NonSerialized] private float _arriveTimer;
         [NonSerialized] private bool _arrived;
         [NonSerialized] private bool _resumeDeskTalk;
+        [NonSerialized] private bool _waitingForChip;
         // 문 열리는 소리를 냈는지 표시 추가
         [NonSerialized] private bool _doorSounded;
         // 들어오기 전 문 애니메이션이 재생 중인지
@@ -257,6 +258,11 @@ namespace EyeMaze
             }
             // 시작 독백이 끝나면 정해 둔 사람을 들어오게 하는 처리 추가
             TickArrival(dt);
+            if (_waitingForChip && _conversation.AtLastLine)
+            {
+                _waitingForChip = false;
+                SceneManager.LoadSceneAsync("DaltonMedicine", LoadSceneMode.Additive);
+            }
             TickLeaveDoor();
             // 기록을 다 써서 끝났으면 입력을 받지 않고 화면을 어둡게 하는 처리 추가
             if (_recordEnded)
@@ -436,6 +442,7 @@ namespace EyeMaze
             List<string> speakers = scene.SituationLines.ConvertAll(line =>
                 script.IsThought(line) ? DialogueScript.PlayerSpeaker : scene.Speaker);
             _conversation.ShowLines(speakers, null, scene.SituationLines, null);
+            _waitingForChip = true;
         }
 
         /// <summary>

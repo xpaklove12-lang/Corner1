@@ -239,10 +239,19 @@ namespace EyeMaze
         internal void ShowGem(float t, bool talking)
         {
             _passage.Charge(t);
+            if (_reward == null) return;
             float rise = Mathf.SmoothStep(0f, 1f, t / 0.32f);
             float sink = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.74f, 1f, t));
             float lift = talking ? Mathf.SmoothStep(0f, _talkGemLift, 1f - Mathf.Abs(t * 2f - 1f)) : 0f;
             _reward.Place(Vector3.up * (lift * Maze.MazeOuterRadius), _gemRadius * rise * (1f - sink), t);
+        }
+
+        /// <summary>각인한 조각의 화면 중심 center와 크기 pixels를 구해 재질을 반환하고 다음 판을 열 때 중앙에 다시 나타나지 않게 한다.</summary>
+        internal Material TransferGem(out Vector2 center, out float pixels)
+        {
+            Material light = _reward.Transfer(_camera, out center, out pixels);
+            _reward = null;
+            return light;
         }
 
         /// <summary>모아 둔 보석 중 index에 해당하는 한 개만 조각을 읽는 위치에 표시한다.</summary>

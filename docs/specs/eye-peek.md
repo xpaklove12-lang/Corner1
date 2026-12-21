@@ -1,6 +1,6 @@
 # 눈 들여다보기 실험
 
-접두어 `PEEK` · 다음 번호 `PEEK-50`
+접두어 `PEEK` · 다음 번호 `PEEK-51`
 
 달튼의 눈에서는 `IrisBeams`의 빛 퍼즐과 속마음 대화를 진행한다. `EyeMazeTest`에서는 나디아의 기억을 추론하는 별도 실험을 진행한다.
 
@@ -10,9 +10,10 @@
 flowchart TD
     A[FacilityCall 달튼과 첫 대화] --> P[빛 연결 PEEK-45]
     P --> M[기억 조각과 생각 세 줄 PEEK-47]
-    M -->|첫 두 판| Q[달튼에게 질문 PEEK-48]
-    M -->|세 번째 판| S[달튼의 상황 정리 PEEK-49]
-    S --> Q
+    M --> S[달튼의 진심 추리 PEEK-49]
+    S -->|생각과 모순| M
+    S -->|일치| V[각인과 오른쪽 수집창 PEEK-50]
+    V --> Q[달튼에게 질문 PEEK-48]
     Q -->|첫 두 판| P
     Q -->|세 번째 판| R[상담실 복귀와 코나 이야기 OPEN-16]
     B[EyeMazeTest 진입] --> C[1판 유리 너머의 나와 2판 그을음 또는 통화]
@@ -223,14 +224,14 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 빛 연결 실험의 기억 조각 (PEEK-47)
 
-한 판을 풀면 동공 경계가 흐려지고 빛이 겹쳐 기억 조각 하나가 맺힌다. 가장자리는 주변으로 번지고 빛의 결이 천천히 흐른다. 첫 판부터 차례로 붉은 마름모의 루비, 세로로 긴 녹색 에메랄드, 푸른 타원의 사파이어를 얻는다. 달튼의 속마음과 질문을 읽는 동안 조각은 선택지 위에 떠 있다.
+한 판을 풀면 동공 경계가 흐려지고 빛이 겹쳐 기억 조각 하나가 맺힌다. 가장자리는 주변으로 번지고 빛의 결이 천천히 흐른다. 첫 판부터 차례로 붉은 마름모의 루비, 세로로 긴 녹색 에메랄드, 푸른 타원의 사파이어를 얻는다. 달튼의 속마음과 해석을 읽는 동안 조각은 선택지 위에 떠 있다.
 
 - 달튼의 눈에서 조각을 얻으면 그 안에 담긴 생각 세 줄을 홍채 위에 표시한다. 대화창과 대화 기록에는 생각을 넣지 않는다. 진행 중인 판을 다시 시작해도 앞에서 얻은 조각은 유지된다. 열람 중 A/D 또는 휠로 보유 조각을 바꾼다. Space 또는 클릭으로 표시를 마치고, 다 읽은 뒤 한 번 더 누르면 다음으로 넘어간다.
-- 마지막 판을 마치면 기억 구슬 주위에 이번에 얻은 조각들이 같은 간격으로 펼쳐진다. 단독 실행에서 R로 첫 판으로 돌아가면 수집 목록이 비워진다.
+- 단독 실행에서는 마지막 판을 마치면 기억 구슬 주위에 조각들이 같은 간격으로 펼쳐진다. R로 첫 판으로 돌아가면 수집 목록이 비워진다.
 
 ### 달튼의 세 감정과 질문 (PEEK-48)
 
-`FacilityCall`에서 들어오면 각 판의 조각을 읽은 뒤 두 질문 중 하나를 고른다. 달튼의 말, 상담사의 발화, 이름표 없는 독백을 구분한다.
+`FacilityCall`에서 들어오면 각 판의 진심을 각인한 뒤 두 질문 중 하나를 고른다. 달튼의 말, 상담사의 발화, 이름표 없는 독백을 구분한다.
 
 - 첫 판에서 달튼의 분노를 읽는다. 패고 싶은 거냐고 묻는 경우와 사과하는 경우 달튼이 다르게 답한다.
 - 두 번째 판에서 코나를 향한 죄책감을 읽는다. 어느 질문이든 코나와 아이 이야기로 이어진다. 달튼이 흥분하고 세 번째 판에 굴절 벽이 보이면 상담사가 빛이 꺾이는 것을 알아차린다.
@@ -238,11 +239,16 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 
 ### 달튼의 상황 정리 (PEEK-49)
 
-세 번째 조각을 받은 뒤 “달튼의 진심은 무엇일까?”에 대해 세 가지 해석 중 하나를 고른다. W/S와 Space, 숫자 1~3 또는 클릭으로 고른다. A/D 또는 휠로 이미 얻은 세 조각을 다시 읽을 수 있다. Space 또는 클릭으로 해석 화면에 돌아온다.
+판마다 생각 세 줄을 읽고 “달튼의 진심은 무엇일까?”에 대해 세 해석 중 하나를 고른다. W/S와 Space, 숫자 1~3 또는 클릭으로 고른다. A/D 또는 휠로 그때까지 드러난 조각을 다시 읽을 수 있다. Space 또는 클릭으로 해석 화면에 돌아온다.
 
-- 모든 책임을 휴머노이드에게 돌린다고 해석하면 코나에게 사과하는 두 번째 조각을 다시 본다.
-- 조카를 위해 혼자 버틸 수 있다고 해석하면 게이트가 열리는 시각까지 떠올리는 세 번째 조각을 다시 본다.
-- 모순되는 해석은 빛 퍼즐을 유지한 채 다시 고른다. 살고 싶지만 혼자 버티기 두렵다는 해석을 찾으면 실제로 달튼에게 건넬 말 두 개가 나온다.
+- 첫 판은 어벙한 상담사를 향해 터진 분노, 둘째 판은 코나를 지키지 못한 자책감과 무력감, 셋째 판은 탈진했어도 조카를 책임지려고 간신히 버티는 마음이다.
+- 해석이 맞지 않으면 그 해석과 모순되는 생각을 강조한다. 빛 퍼즐은 풀린 채로 해석만 다시 고른다.
+
+### 감정 각인과 수집창 (PEEK-50)
+
+맞힌 한 문장이 중앙에 나타난 뒤 빛나는 조각이 오른쪽 수집창의 해당 칸으로 옮겨간다. 각 칸에 조각과 각인한 문장이 함께 남는다. 상담 대화와 다음 판에서 읽을 수 있고 재시작해도 앞선 칸이 늘어나거나 사라지지 않는다.
+
+첫 조각부터 새 상담의 문장을 순서대로 보관한다. 상담실 복귀 후 [제조판](medicine.md)에서 세 문장을 다시 읽는다.
 
 ## 자세히
 
@@ -316,6 +322,7 @@ Cubism의 `NadiaLift` 복사본에서 고개를 드는 동작과 대기 동작�
 | PEEK-47 | `IrisView.Collect`, `IrisView.ShowGem`, `IrisMemoryReader.Collect`, `IrisView.ShowCollected`, `IrisView.ClearGems`, `IrisView.Expand`, `IrisPassage.Charge`, `IrisMemoryGem.Place`, `IrisMemoryLight.shader` |
 | PEEK-48 | [달튼 눈 대화 원본](../../Assets/Data/DialogueSource/Dalton_Iris.md), `IrisConsultation.Read`, `IrisConsultation.NoticeBend`, `FragmentDialogue.Say`, `IrisBeams.PassStage`, `PeekSceneFlow.Finish` |
 | PEEK-49 | `IrisMemoryReader.Collect`, `IrisMemoryReader.SortEvidence`, `IrisMemoryReader.Review`, `IrisDeduction.Fits`, `IrisView.ShowCollected` |
+| PEEK-50 | `IrisMemoryShelf.Inscribe`, `IrisMemoryShelf.MoveGem`, `IrisView.TransferGem`, `ConsultationMemories.Store` |
 | PEEK-45 | `IrisTrial.Start`, `IrisTrial.DrawPreview`, `IrisBeams.Connect`, `IrisBeamStage.TraceBend`, `IrisView.DrawRay`, `IrisBeams.PassStage`, `IrisTargetStroke.Draw`, `IrisPassage.Pull`, `IrisPassage.Expand`, `IrisEyePull.Draw`, `IrisEyePull.shader`, `IrisLabels.SetVisibility`, `PupilSeal.WorldRadius`, `RingMaze.DrawLayout`, `RingMazePlayer.PresentationOnly`, `NadiaMazeIdle.AdvanceBlink` |
 | PEEK-42 | `MemoryComparison.ShowView`, `ShowMatched`, `ShowJudgment`, `Read`, `FragmentFusion.Advance`, `EyeMazeTest`의 기억 대조와 판단 보기, `Flags.md`, `Facility_Maze.md`, `UI.md`의 `compare.*` |
 | PEEK-41 | `ClientTalk.Enter`, `RingMazeStage.ResolveLayout`, `Facility_Maze.md`의 `gate2_count`, `Nadia06Rescue` |

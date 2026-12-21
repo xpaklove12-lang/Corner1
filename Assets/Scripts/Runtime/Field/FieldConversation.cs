@@ -24,6 +24,8 @@ namespace EyeMaze
         /// <summary>글 상자가 떠 있는지</summary>
         public bool Showing { get; private set; }
 
+        internal bool AtLastLine => Showing && _index == _lines.Count - 1;
+
         /// <summary>글 상자에 보일 글. 말하는 사람이 있으면 첫 줄이 이름이다</summary>
         public string Text { get; private set; } = "";
 

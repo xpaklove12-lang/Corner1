@@ -17,22 +17,10 @@ namespace EyeMaze
 
             internal string Text => Strings.Scene(_text);
             internal Vector2Int Counterexample => _counterexample;
-
-            /// <summary>해석 text와 이 해석에서 놓친 조각 fragment 및 생각 line의 번호를 저장한다.</summary>
-            internal Interpretation(string text, int fragment, int line)
-            {
-                _text = text;
-                _counterexample = new Vector2Int(fragment, line);
-            }
         }
 
         [SerializeField, SceneText] private string _question = "달튼의 진심은 무엇일까?";
-        [SerializeField] private Interpretation[] _options =
-        {
-            new Interpretation("코나의 죽음은 전부\n휴머노이드 탓이라고 확신한다.", 2, 1),
-            new Interpretation("살고 싶다. 혼자서는 무너질까 봐\n누군가 곁에 있어 주길 바란다.", 0, 0),
-            new Interpretation("조카를 위해 살기로 결심했으니\n이제 혼자서도 버틸 수 있다.", 3, 3)
-        };
+        [SerializeField] private Interpretation[] _options;
 
         internal string Question => Strings.Scene(_question);
 

@@ -195,6 +195,19 @@ namespace EyeMaze
         [Tooltip("씬이 불러와질 때 바로 깔 소리. 앞 씬에서 깔던 소리는 각자의 잦아드는 시간으로 줄어든다")]
         [SerializeField] private List<SceneLoopEntry> _sceneLoops = new List<SceneLoopEntry>();
 
+        [Header("첫 인사에서 시작하는 상담 음악")]
+        [SerializeField] private string _greetingScene;
+        [SerializeField] private string _consultationEyeScene;
+        [SerializeField] private AudioClip _greetingMusic;
+        [SerializeField, Range(0f, 1f)] private float _musicLevel = 0.18f;
+        [SerializeField, Min(0.1f)] private float _musicFadeSeconds = 4f;
+
+        internal string GreetingScene => _greetingScene;
+        internal string ConsultationEyeScene => _consultationEyeScene;
+        internal AudioClip GreetingMusic => _greetingMusic;
+        internal float MusicLevel => _musicLevel;
+        internal float MusicFadeSeconds => _musicFadeSeconds;
+
         [Header("대사 장면")]
         [Tooltip("대사 장면 글이 화면에 뜰 때 낼 소리")]
         [SerializeField] private List<SceneLineEntry> _sceneLines = new List<SceneLineEntry>();

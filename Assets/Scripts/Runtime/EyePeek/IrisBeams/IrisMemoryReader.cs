@@ -13,20 +13,19 @@ namespace EyeMaze
     [Serializable]
     internal sealed class IrisMemoryReader
     {
-        private static readonly List<string[]> _collected = new List<string[]>();
-
         [Header("기억 조각 열람")]
         [SerializeField] private TextMeshProUGUI _title;
         [SerializeField] private TextMeshProUGUI[] _thoughts;
         [SerializeField] private TextMeshProUGUI _guide;
         [SerializeField, Min(0.01f)] private float _fadeSeconds = 0.32f;
         [SerializeField, Min(0f)] private float _lineInterval = 0.24f;
-        [SerializeField] private IrisDeduction _deduction = new IrisDeduction();
+        [SerializeField] private IrisDeduction[] _deductions;
+        [SerializeField] private IrisMemoryShelf _shelf;
+        private readonly List<string[]> _collected = new List<string[]>();
 
-        /// <summary>새 상담을 시작할 때 지난 상담에서 얻었던 조각과 생각을 비운다.</summary>
-        internal static void Reset() => _collected.Clear();
+        private IrisDeduction Current => _deductions[_collected.Count - 1];
 
-        /// <summary>이번 판의 lines를 한 조각으로 저장한다. total과 view를 사용해 모은 조각을 둘러보고 확인하면 이번 조각으로 돌아온다.</summary>
+        /// <summary>이번 판의 lines를 열람 목록에 저장하고 total과 view로 단서를 표시한다. 맞힌 해석을 조각에 새겨 수집창으로 보낸다.</summary>
         internal IEnumerator Collect(List<string> lines, int total, IrisView view)
         {
             _collected.Add(lines.ConvertAll(DialogueUI.Unquote).ToArray());
@@ -57,8 +56,7 @@ namespace EyeMaze
                 }
             }
 
-            if (_collected.Count == total) yield return SortEvidence(view, index);
-            view.ShowCollected(latest);
+            yield return SortEvidence(view, index);
             _title.gameObject.SetActive(false);
             foreach (TextMeshProUGUI text in _thoughts) text.gameObject.SetActive(false);
             _guide.gameObject.SetActive(false);
@@ -68,7 +66,7 @@ namespace EyeMaze
         /// <summary>index에 해당하는 조각의 생각을 꺼내고 total을 기준으로 조각 번호와 열람 안내를 갱신한다.</summary>
         private void Display(int index, int total)
         {
-            string label = index == _collected.Count - 1 ? "기억 조각 획득" : "모은 기억 조각";
+            string label = index == _collected.Count - 1 ? "달튼의 속마음" : "모은 기억 조각";
             _title.text = $"{Strings.Scene(label)}     {index + 1:00} / {total:00}";
             _title.gameObject.SetActive(true);
             for (int i = 0; i < _thoughts.Length; i++)
@@ -77,7 +75,7 @@ namespace EyeMaze
                 _thoughts[i].gameObject.SetActive(true);
             }
             _guide.text = (_collected.Count > 1 ? Strings.Scene("A D   조각 이동") + "       " : "")
-                + Strings.Scene(_collected.Count == total ? "Space   추리하기" : "Space   질문하기");
+                + Strings.Scene("Space   추리하기");
             _guide.gameObject.SetActive(true);
         }
 
@@ -109,7 +107,14 @@ namespace EyeMaze
                 int choice = Pick(selected);
                 if (choice < 0) continue;
                 selected = choice;
-                if (_deduction.Fits(selected, out int fragment, out int line)) yield break;
+                if (Current.Fits(selected, out int fragment, out int line))
+                {
+                    foreach (TextMeshProUGUI text in _thoughts) text.gameObject.SetActive(false);
+                    _guide.gameObject.SetActive(false);
+                    _title.text = Strings.Scene("기억 조각 각인");
+                    yield return _shelf.Inscribe(_collected.Count - 1, Current.Text(selected), view);
+                    yield break;
+                }
                 GameSound.Play(SoundCue.OrbWrong);
                 index = fragment;
                 yield return Review(view, index, line);
@@ -118,7 +123,7 @@ namespace EyeMaze
         }
 
         /// <summary>현재 조각 수를 기준으로 index가 처음과 끝을 순환하도록 보정해 반환한다.</summary>
-        private static int Wrap(int index) => (index + _collected.Count) % _collected.Count;
+        private int Wrap(int index) => (index + _collected.Count) % _collected.Count;
 
         /// <summary>숫자 키와 클릭한 줄로 고른 해석의 위치를 반환한다. 일반 확인은 selected를 쓰고 선택하지 않았으면 -1을 반환한다.</summary>
         private int Pick(int selected)
@@ -141,10 +146,10 @@ namespace EyeMaze
         private void ShowOptions(IrisView view, int selected)
         {
             view.ShowCollected(_collected.Count - 1);
-            _title.text = _deduction.Question;
+            _title.text = Current.Question;
             for (int i = 0; i < _thoughts.Length; i++)
             {
-                string text = $"{i + 1}.  {_deduction.Text(i)}";
+                string text = $"{i + 1}.  {Current.Text(i)}";
                 _thoughts[i].text = selected == i ? $"<u>{text}</u>" : text;
                 _thoughts[i].canvasRenderer.SetAlpha(selected == i ? 1f : 0.68f);
             }

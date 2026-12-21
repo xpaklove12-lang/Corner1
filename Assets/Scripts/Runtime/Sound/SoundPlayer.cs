@@ -75,6 +75,9 @@ namespace EyeMaze
         // FMOD를 시작하지 못했으면 더는 부르지 않는다.
         private bool _disabled;
 
+        private AudioSource _greetingMusic;
+        private float _musicStartedAt;
+
         void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
 
         void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
@@ -82,6 +85,12 @@ namespace EyeMaze
         void Update()
         {
             float now = Time.unscaledTime;
+            if (_greetingMusic != null && _greetingMusic.isPlaying)
+            {
+                float fade = Mathf.SmoothStep(0f, 1f, (now - _musicStartedAt) / _settings.MusicFadeSeconds);
+                _greetingMusic.volume = fade * _settings.MusicLevel
+                    * SoundVolume.Get(SoundChannel.Master) * SoundVolume.Get(SoundChannel.Music);
+            }
             for (int i = _pending.Count - 1; i >= 0; i--)
             {
                 PendingCue p = _pending[i];
@@ -245,12 +254,32 @@ namespace EyeMaze
         /// </summary>
         public void NoteSceneLine(string sceneId)
         {
-            if (!_settings.TryGetSceneLineCue(sceneId, SceneManager.GetActiveScene().name, out SoundCue cue, out SoundSettings.LineTextTiming timing)) return;
+            string scene = SceneManager.GetActiveScene().name;
+            if (sceneId == EndingScript.Greet && scene == _settings.GreetingScene) StartGreetingMusic();
+            if (!_settings.TryGetSceneLineCue(sceneId, scene, out SoundCue cue, out SoundSettings.LineTextTiming timing)) return;
             // 새 줄 소리를 내기 전에 앞 줄 소리와 그 줄의 글 기다림을 풀고, 이 줄이 뜬 프레임을 적도록 추가
             CutSceneLineSound(true);
             _lineFrame = Time.frameCount;
             _lineShownSeen = false;
             PlayWithText(cue, timing, false);
+        }
+
+        /// <summary>설정한 첫 인사 곡을 재생기에 한 번만 연결하고 무음에서 반복 재생을 시작해 페이드 시작 시각을 기록한다.</summary>
+        private void StartGreetingMusic()
+        {
+            if (_sceneMuted || _settings.GreetingMusic == null) return;
+            if (_greetingMusic == null)
+            {
+                _greetingMusic = gameObject.AddComponent<AudioSource>();
+                _greetingMusic.playOnAwake = false;
+                _greetingMusic.loop = true;
+                _greetingMusic.spatialBlend = 0f;
+                _greetingMusic.clip = _settings.GreetingMusic;
+            }
+            if (_greetingMusic.isPlaying) return;
+            _greetingMusic.volume = 0f;
+            _musicStartedAt = Time.unscaledTime;
+            _greetingMusic.Play();
         }
 
         // 대화 칸 글이 바뀌면 앞 줄 소리를 끊는 메서드 추가
@@ -399,6 +428,9 @@ namespace EyeMaze
         private void StartSceneLoops(string sceneName)
         {
             _sceneMuted = _settings.IsSilentScene(sceneName);
+            bool sameConsultation = (sceneName == _settings.ConsultationEyeScene && SceneTransition.ArrivedIntoMaze)
+                || (sceneName == _settings.GreetingScene && SceneTransition.ReturningToDesk);
+            if (_greetingMusic != null && (_sceneMuted || !sameConsultation)) _greetingMusic.Stop();
             if (_sceneMuted)
             {
                 StopImmediately(_cueVoices);

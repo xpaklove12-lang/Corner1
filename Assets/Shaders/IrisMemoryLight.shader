@@ -2,6 +2,7 @@ Shader "EyeMaze/IrisMemoryLight"
 {
     Properties
     {
+        [PerRendererData] _MainTex ("UI Texture", 2D) = "white" {}
         _Glow ("Glow", Range(0, 2)) = 0.85
         _Flow ("Flow", Range(0, 3)) = 1.0
         [PerRendererData] _LightTint ("Light Tint", Vector) = (1, 1, 1, 1)

@@ -62,6 +62,7 @@ namespace EyeMaze
             {
                 // 케이스를 불러오며 이미 먼저 하는 말을 시작했으면 다시 시작하지 않는다. 줄은 대화 칸에 보일 때마다 대화 기록에 남는다.
                 if (_ctx.Dialogue.IsReadingResponse) return;
+                GameSound.NoteSceneLine(EndingScript.Greet);
                 _ctx.Dialogue.ShowResponse(greet, "", null);
                 return;
             }

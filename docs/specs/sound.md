@@ -1,8 +1,8 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-33`
+접두어 `SND` · 다음 번호 `SND-34`
 
-호출과 대화 끝에서는 장면에 맞춰 배경음과 효과음, 화면 조작 소리를 낸다. 눈 미로에서는 소리를 끈다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다. 아내의 꿈 두 트랙은 시작 독백 프리팹에서 직접 재생한다.
+호출과 대화 끝에서는 장면에 맞춰 배경음과 효과음, 화면 조작 소리를 낸다. EyeMazeTest에서는 소리를 끈다. FMOD Studio 뱅크를 사용하며 아내의 꿈 두 트랙과 달튼의 상담 음악은 Unity에서 직접 재생한다.
 
 ## 흐름
 
@@ -14,6 +14,8 @@ flowchart TD
     B -->|한 번 나는 소리| C[효과음 재생]
     B -->|깔리는 소리 시작| D[환경음과 음악 반복]
     D -->|끝내기 신호나 씬 전환| E[정한 시간 동안 잦아듦]
+    B -->|달튼 첫 인사| G[상담 음악 페이드인 SND-33]
+    G --> H[눈 퍼즐과 상담실 복귀, 제조 중 같은 곡 반복]
 ```
 
 게임 코드는 FMOD를 모르고 소리 신호만 보낸다. 어느 신호에 어느 이벤트를 쓸지, 깔리는 소리가 몇 초에 걸쳐 잦아드는지는 소리 설정 애셋에서 정한다. 설정에 이벤트가 비어 있으면 그 신호는 아무 소리도 내지 않는다.
@@ -37,6 +39,12 @@ flowchart TD
 - 미로 안에서는 음악, 환경음, 조작음과 대화 효과음을 재생하지 않는다.
 - 미로를 나가면 다음 장면의 소리가 저장된 음량으로 재생된다.
 - 독립 빛 연결 실험에서는 배경음 없이 고리 선택과 회전, 굴절, 표적 연결, 동공 개방에 효과음이 난다. 같은 연결을 유지하면 반복하지 않는다.
+
+### 달튼 상담 음악 (SND-33)
+
+꿈과 기상 독백이 끝나고 달튼의 첫 인사에서 City Pop을 무음으로 시작한다. 4초에 걸쳐 0.18까지 커지며 전체 음량과 음악 음량을 곱한다. 곡과 크기, 커지는 시간은 소리 설정에서 조절한다.
+
+상담 중 IrisBeams에 들어가고 상담실에 돌아온 뒤 제조판을 여는 동안에도 같은 곡이 이어진다. 끝에 닿으면 처음부터 반복한다. 상담을 벗어나 다른 씬으로 바뀌면 멈춘다.
 
 ---
 
@@ -62,6 +70,7 @@ flowchart TD
 |---|---|
 | SND-31 | `SoundVolume.Set`, `SoundVolume.ApplyAll`, `DreamSound.Mix` |
 | SND-32 | `SoundSettings.IsSilentScene`, `SoundPlayer.StartSceneLoops`, `IrisBeams.Connect` |
+| SND-33 | `EncounterGuide.ShowTalkStartGuide`, `SoundPlayer.NoteSceneLine`, `SoundPlayer.StartGreetingMusic`, `SoundPlayer.Update`, `SoundPlayer.StartSceneLoops`, `SoundSettings` |
 
 ### 메모
 

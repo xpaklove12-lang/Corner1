@@ -21,7 +21,7 @@ namespace EyeMaze
         {
             DialogueScript script = DialogueScript.Get(_dialogueCsv);
             DialogueScript.Node memory = script.FindTrigger($"iris:{stage + 1}");
-            if (stage == 0) IrisMemoryReader.Reset();
+            if (stage == 0) ConsultationMemories.Clear();
             yield return _reader.Collect(memory.SituationLines, total, view);
 
             DialogueScript.Choice answer = null;

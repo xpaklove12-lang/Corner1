@@ -564,3 +564,21 @@ pose: Sheepish
 ```
 
 "이거 진짜 바보가 돼서 일어났네. 자, 여기 봐봐."
+
+## scene after_iris
+
+```dialogue
+pose: Shock
+```
+
+"잠깐만, 상담사 양반. 머리 옆에 그거 뭐야……?"
+
+## scene after_iris
+
+```dialogue
+pose: Default
+```
+
+"엥, 이거 칩이네. 당신도 칩 이식을 했구만? 근데 우리 거랑은 좀 다르잖아."
+
+"혹시 우리가 상담했을 때의 기억을 그대로 떠올릴 수 있나?"
