@@ -23,6 +23,10 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _ClosedEyes:
+        m_Texture: {fileID: 2800000, guid: b0e48b1c5fe89d74bab00db47875a629, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -30,9 +34,14 @@ Material:
     m_Ints: []
     m_Floats:
     - _Cutoff: 0.585
+    - _ZTest: 8
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _Eyes: {r: 477, g: 215, b: 561.5, a: 215}
-    - _Radius: {r: 11.4, g: 10, b: 0, a: 0}
+    - _Idle: {r: 0, g: 0, b: 0, a: 0}
+    - _LeftLid: {r: 447, g: 212, b: 499, a: 221}
+    - _LidArcs: {r: 9.5, g: 11.5, b: 9.5, a: 11.5}
+    - _Radius: {r: 11.4, g: 10, b: 1, a: 0}
+    - _RightLid: {r: 545, g: 221, b: 592, a: 212}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

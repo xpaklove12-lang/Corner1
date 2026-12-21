@@ -1483,6 +1483,10 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 154727355112762970, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: af6ef3c6bba695d4b9c0c28698a70ce4, type: 2}
     - target: {fileID: 527963129740578749, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -2190,6 +2194,7 @@ GameObject:
   - component: {fileID: 2118138529}
   - component: {fileID: 2118138528}
   - component: {fileID: 2118138530}
+  - component: {fileID: 2118138531}
   m_Layer: 0
   m_Name: "\uAD00\uB9AC\uC790 (NPC)"
   m_TagString: Untagged
@@ -2387,42 +2392,103 @@ MonoBehaviour:
     _sprite: {fileID: 21300000, guid: 9077269127f188843983783030f945d5, type: 3}
     _eyes: {x: 477, y: 215, z: 561.5, w: 215}
     _radius: {x: 11.4, y: 10}
+    _leftLid: {x: 447, y: 212, z: 499, w: 221}
+    _rightLid: {x: 545, y: 221, z: 592, w: 212}
+    _lidArcs: {x: 9.5, y: 11.5, z: 9.5, w: 11.5}
+    _useClosedEyes: 1
   - _key: Closed
     _sprite: {fileID: 21300000, guid: b0e48b1c5fe89d74bab00db47875a629, type: 3}
     _eyes: {x: 0, y: 0, z: 0, w: 0}
     _radius: {x: 0, y: 0}
+    _leftLid: {x: 0, y: 0, z: 0, w: 0}
+    _rightLid: {x: 0, y: 0, z: 0, w: 0}
+    _lidArcs: {x: 0, y: 0, z: 0, w: 0}
+    _useClosedEyes: 0
   - _key: Smile
     _sprite: {fileID: 21300000, guid: 63d4c67cd79ee5d40b0454b8d4154e20, type: 3}
     _eyes: {x: 0, y: 0, z: 0, w: 0}
     _radius: {x: 0, y: 0}
+    _leftLid: {x: 0, y: 0, z: 0, w: 0}
+    _rightLid: {x: 0, y: 0, z: 0, w: 0}
+    _lidArcs: {x: 0, y: 0, z: 0, w: 0}
+    _useClosedEyes: 0
   - _key: Shock
     _sprite: {fileID: 21300000, guid: 832ed1e69f8875f47a05f8de924eeca0, type: 3}
     _eyes: {x: 478, y: 217, z: 563, w: 218}
     _radius: {x: 8.9, y: 8.6}
+    _leftLid: {x: 448, y: 214, z: 498, w: 221}
+    _rightLid: {x: 545, y: 222, z: 591, w: 213}
+    _lidArcs: {x: 17, y: 14, z: 16, w: 14}
+    _useClosedEyes: 0
   - _key: Tired
     _sprite: {fileID: 21300000, guid: cf7b7f42c2d033c4e814eb52e4d0a7f5, type: 3}
     _eyes: {x: 477, y: 222, z: 562, w: 222}
     _radius: {x: 9.5, y: 4.5}
+    _leftLid: {x: 447, y: 219, z: 499, w: 218}
+    _rightLid: {x: 545, y: 218, z: 593, w: 219}
+    _lidArcs: {x: 1.6, y: 9, z: 1.6, w: 9}
+    _useClosedEyes: 0
   - _key: Grin
     _sprite: {fileID: 21300000, guid: 8aae43c6762b71c4eae87f4a46bf70fe, type: 3}
     _eyes: {x: 546, y: 169.5, z: 609, w: 199}
     _radius: {x: 10, y: 9}
+    _leftLid: {x: 527, y: 162, z: 572, w: 176}
+    _rightLid: {x: 599, y: 193, z: 624, w: 204}
+    _lidArcs: {x: 8, y: 9.5, z: 7, w: 8}
+    _useClosedEyes: 0
   - _key: Scowl
     _sprite: {fileID: 21300000, guid: d3fbc2073bb4dbd41a71d82c5ca9bec3, type: 3}
     _eyes: {x: 540, y: 177, z: 604, w: 201}
     _radius: {x: 10, y: 8.4}
+    _leftLid: {x: 519, y: 162, z: 567, w: 181}
+    _rightLid: {x: 591, y: 195, z: 625, w: 204}
+    _lidArcs: {x: 4, y: 9, z: 6, w: 9}
+    _useClosedEyes: 0
   - _key: Hesitant
     _sprite: {fileID: 21300000, guid: 9b1e79be2436964458768a4c725202e4, type: 3}
     _eyes: {x: 548, y: 179, z: 612, w: 199}
     _radius: {x: 8, y: 7}
+    _leftLid: {x: 527, y: 166, z: 569, w: 178}
+    _rightLid: {x: 600, y: 191, z: 624, w: 201}
+    _lidArcs: {x: 1, y: 12.5, z: 3, w: 10}
+    _useClosedEyes: 0
   - _key: Sheepish
     _sprite: {fileID: 21300000, guid: b44a4f62a03f3754aa0c0c9b0f1535b4, type: 3}
     _eyes: {x: 538, y: 173, z: 604, w: 199}
     _radius: {x: 8, y: 6}
+    _leftLid: {x: 523, y: 162, z: 566, w: 180}
+    _rightLid: {x: 597, y: 194, z: 624, w: 204}
+    _lidArcs: {x: 4.5, y: 10.5, z: 4, w: 7.5}
+    _useClosedEyes: 0
   - _key: Rage
     _sprite: {fileID: 21300000, guid: e4c60a73fadfb1742b92923a68801317, type: 3}
     _eyes: {x: 0, y: 0, z: 0, w: 0}
     _radius: {x: 0, y: 0}
+    _leftLid: {x: 0, y: 0, z: 0, w: 0}
+    _rightLid: {x: 0, y: 0, z: 0, w: 0}
+    _lidArcs: {x: 0, y: 0, z: 0, w: 0}
+    _useClosedEyes: 0
+--- !u!114 &2118138531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2118138526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71b184d365e00b489fef80dc6b731d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DaltonIdle
+  _portrait: {fileID: 1694314240}
+  _suit: {fileID: 1694314241}
+  _interval: 15
+  _closeSeconds: 0.38
+  _holdSeconds: 0.12
+  _openSeconds: 0.5
+  _breathSeconds: 4.4
+  _breathStrength: 1
+  _inhaleRatio: 0.42
 --- !u!114 &7700000102 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2358949293354805619, guid: 66676c4b96ec80e45ba0466f02e16462, type: 3}

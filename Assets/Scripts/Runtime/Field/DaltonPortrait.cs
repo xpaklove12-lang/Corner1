@@ -16,15 +16,29 @@ namespace EyeMaze
             [SerializeField] private Vector4 _eyes;
             [Tooltip("눈동자 반경을 픽셀로 지정한다. 감은 눈과 흰 눈은 0으로 둔다.")]
             [SerializeField] private Vector2 _radius;
+            [Tooltip("화면 왼쪽 눈의 양 끝점. 원화 왼쪽 위에서 잰 X, Y 두 쌍이다.")]
+            [SerializeField] private Vector4 _leftLid;
+            [Tooltip("화면 오른쪽 눈의 양 끝점. 기울어진 얼굴도 화면 왼쪽 점부터 지정한다.")]
+            [SerializeField] private Vector4 _rightLid;
+            [Tooltip("양 끝점을 이은 선에서 위아래 눈꺼풀까지의 거리. 왼쪽 위, 아래, 오른쪽 위, 아래 순서다.")]
+            [SerializeField] private Vector4 _lidArcs;
+            [Tooltip("정면 기본 표정에서 눈을 다 감았을 때 감은 눈 원화를 쓴다.")]
+            [SerializeField] private bool _useClosedEyes;
 
             public string Key => _key;
             public Sprite Sprite => _sprite;
             public Vector4 Eyes => _eyes;
-            public Vector2 Radius => _radius;
+            public Vector4 Radius => new Vector4(_radius.x, _radius.y, _useClosedEyes ? 1f : 0f, 0f);
+            public Vector4 LeftLid => _leftLid;
+            public Vector4 RightLid => _rightLid;
+            public Vector4 LidArcs => _lidArcs;
         }
 
         private static readonly int EYES = Shader.PropertyToID("_Eyes");
         private static readonly int RADIUS = Shader.PropertyToID("_Radius");
+        private static readonly int LEFT_LID = Shader.PropertyToID("_LeftLid");
+        private static readonly int RIGHT_LID = Shader.PropertyToID("_RightLid");
+        private static readonly int LID_ARCS = Shader.PropertyToID("_LidArcs");
 
         [Header("달튼의 첫 상담")]
         [SerializeField] private EyeMazeDirector _director;
@@ -54,6 +68,9 @@ namespace EyeMaze
                 _head.GetPropertyBlock(_ink);
                 _ink.SetVector(EYES, pose.Eyes);
                 _ink.SetVector(RADIUS, pose.Radius);
+                _ink.SetVector(LEFT_LID, pose.LeftLid);
+                _ink.SetVector(RIGHT_LID, pose.RightLid);
+                _ink.SetVector(LID_ARCS, pose.LidArcs);
                 _head.SetPropertyBlock(_ink);
                 return;
             }

@@ -7669,6 +7669,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2105014610}
   - component: {fileID: 2105014611}
+  - component: {fileID: 2105014612}
   m_Layer: 0
   m_Name: "\uB2EC\uD2BC \xB7 \uCCAB \uC9C4\uB2E8"
   m_TagString: Untagged
@@ -7750,6 +7751,27 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2105014612
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2105014609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a71b184d365e00b489fef80dc6b731d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DaltonIdle
+  _portrait: {fileID: 2105014611}
+  _suit: {fileID: 0}
+  _interval: 15
+  _closeSeconds: 0.38
+  _holdSeconds: 0.12
+  _openSeconds: 0.5
+  _breathSeconds: 4.4
+  _breathStrength: 1
+  _inhaleRatio: 0.42
 --- !u!114 &1565811201915807057 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1565811201086442702, guid: fac88250840727e48b8f405a68cea8a6, type: 3}

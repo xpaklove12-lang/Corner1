@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-17`
+접두어 `OPEN` · 다음 번호 `OPEN-18`
 
 꿈에서 들은 아내의 부탁과 깨어난 주인공의 독백으로 이야기를 시작한다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -67,6 +67,12 @@ flowchart TD
 - 달튼은 마지막 상담사를 깨운 이유와 칩 업데이트 뒤의 집단 성교를 거침없는 반말로 털어놓는다. 근래 태어난 아이 수와 어제 뛰어내린 사람 수를 ‘그리고’로 이어 말한다. 신인류 개발은 전해 들은 추측으로 말한다. 플레이어가 직무와 능력을 물으면 달튼이 자신부터 진단해 보라고 한다.
 - 인물은 허리까지 보인다. 평소에는 눈동자가 검다. 주인공이 능력을 쓰는 법을 되묻자 달튼이 버럭하며 두 눈이 하얗게 변한다. 눈 속의 어긋남을 발견하는 서술과 마지막 속말까지 이 분노 표정을 유지한다.
 - 마지막 속말을 넘기면 달튼의 눈으로 들어가 [빛 연결](eye-peek.md) 첫 판이 열린다.
+
+### 달튼의 깜빡임과 호흡 (OPEN-17)
+
+- 첫 상담에서 달튼이 약 15초마다 눈을 감았다 뜬다. 감는 데 0.38초, 감은 채 0.12초, 뜨는 데 0.5초가 걸린다. 정면 기본 표정은 감은 눈 원화를 사용한다. 고개를 돌린 표정에서는 각 눈의 기울기에 맞춰 눈꺼풀이 움직인다.
+- 눈을 감고 있거나 버럭해서 눈이 하얗게 된 표정에서는 깜빡임을 생략한다. 표정이 바뀌어도 4.4초 주기의 호흡은 이어진다. 가슴이 먼저 올라오고 어깨와 소매가 따라 움직인다. 얼굴과 허리 위치는 고정한다.
+- 각 씬의 달튼에 붙은 Dalton Idle에서 깜빡임 간격과 단계별 시간, 호흡 주기와 세기, 들숨 비율을 조절한다. 표정별 눈꼬리 좌표와 위아래 눈꺼풀 높이는 상담실의 Dalton Portrait에서 조절한다.
 
 ### 대사 넘김 표시 (OPEN-05)
 
@@ -168,6 +174,7 @@ flowchart TD
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningMonologue.Advance`, `OpeningChoices` |
 | OPEN-16 | [달튼 대사 원본](../../Assets/Data/DialogueSource/Facility_Call.md), `GameFlow.TickArrival`, `DaltonPortrait`, [눈동자 셰이더](../../Assets/Arts/Shaders/DaltonInk.shader), `IrisTrial.Start` |
+| OPEN-17 | `DaltonIdle.AdvanceBlink`, `DaltonIdle.Breath`, `DaltonPortrait`, [눈꺼풀과 상체 움직임](../../Assets/Arts/Shaders/DaltonInk.shader) |
 | OPEN-14 | `OpeningChoices.Read`, `OpeningChoices.AdvanceLine`, `OpeningMonologue.ShowLine`, `EndingScript.IsWakeId` |
 
 ### 메모
