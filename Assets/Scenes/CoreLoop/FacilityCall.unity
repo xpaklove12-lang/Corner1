@@ -2468,6 +2468,7 @@ MonoBehaviour:
     _rightLid: {x: 0, y: 0, z: 0, w: 0}
     _lidArcs: {x: 0, y: 0, z: 0, w: 0}
     _useClosedEyes: 0
+  _hollowLid: 0.39
 --- !u!114 &2118138531
 MonoBehaviour:
   m_ObjectHideFlags: 0
