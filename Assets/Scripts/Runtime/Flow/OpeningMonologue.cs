@@ -92,9 +92,9 @@ namespace EyeMaze
             _current._choices.Reset();
             Typewriter.SetText(_current._text, "");
             if (_current._nextMark != null) _current._nextMark.enabled = false;
-            GameSound.StopLoop(SoundLoop.CryoBed, 0.1f);
-            GameSound.StartLoop(SoundLoop.RoomEngine);
-            GameSound.StartLoop(SoundLoop.RoomAir);
+            // 독백 끝 순간을 알려 수면실 기계음을 끄고 엔진과 상담실 공기 소리를 까는 상자가 나오게 하고, 떠 있던 독백 줄을 닫아 연출 편집기의 연출이 함께 끝나게 한다.
+            GameFx.NoteLine("", "");
+            GameFx.NoteMoment(FxMoments.CALL_MONOLOGUE_END);
             _current.Hide();
         }
 
@@ -255,9 +255,9 @@ namespace EyeMaze
             PlayMetrics.PrologueEnd();
             Typewriter.SetText(_text, "");
             if (_nextMark != null) _nextMark.enabled = false;
-            // 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 깐다. 걷힘은 게임 시간을 따르므로 빨리감기 배속만큼 짧게 줄인다.
-            GameSound.StopLoop(SoundLoop.CryoBed, _fadeOutSeconds / Mathf.Max(1f, Time.timeScale));
-            StartRoomSound();
+            // 독백 끝 순간을 알려 독백이 걷히는 동안 수면실 기계음을 줄이고 엔진과 상담실 공기 소리를 까는 상자가 나오게 하고, 떠 있던 독백 줄을 닫아 연출 편집기의 연출이 함께 끝나게 한다.
+            GameFx.NoteLine("", "");
+            GameFx.NoteMoment(FxMoments.CALL_MONOLOGUE_END);
         }
 
         /// <summary>
@@ -296,10 +296,8 @@ namespace EyeMaze
             _index = 0;
             _choices.Reset();
             SetGroup(1f, true);
-            // 독백이 나오는 동안 수면실 기계음을 깐다.
-            GameSound.StartLoop(SoundLoop.CryoBed);
-            // 캡슐 소리를 먼저 내고 그 소리가 끝난 뒤 첫 줄을 띄우도록 바꿈
-            GameSound.Play(SoundCue.CapsuleOpen);
+            // 독백 시작 순간을 알려, 캡슐 소리와 독백이 나오는 동안 깔리는 수면실 기계음, 붙인 연출이 나오게 한다. 첫 줄은 첫 줄 기다림 뒤에 띄운다.
+            GameFx.NoteMoment(FxMoments.CALL_MONOLOGUE_START);
             Typewriter.SetText(_text, "");
             _gap = _firstLineDelay;
             if (_gap <= 0f) ShowLine();
@@ -342,6 +340,8 @@ namespace EyeMaze
             // 캡슐 소리는 Begin으로 옮기고, 캡슐 김 소리였던 둘째 줄 숨소리는 뺌
             string line = UseBlockFlow ? _choices.Resolve(_choices.CurrentLine) : _choices.Resolve(_lines[_index]);
             Typewriter.SetText(_text, line);
+            // 독백 줄도 대사 줄처럼 알려 연출 편집기에서 그 줄에 붙인 연출이 나오게 한다.
+            GameFx.NoteLine(line, "");
             // 대사 CSV에 sound 열이 지정된 파일이면 줄 번호 대신 그 줄의 sound 신호로 재생한다.
             if (UseBlockFlow && _choices.HasExplicitSounds)
             {

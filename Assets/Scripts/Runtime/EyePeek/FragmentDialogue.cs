@@ -45,6 +45,16 @@ namespace EyeMaze
 
         /// <summary>대화 칸에 글이 떠 있어 넘기기나 고르기를 기다리는지</summary>
         public bool IsOpen { get; private set; }
+        // 연출 편집기의 장면 바로 가기가 선택지를 고를 수 있는지 보도록 공개 프로퍼티 추가
+        /// <summary>선택지가 다 나타나 고를 수 있는지</summary>
+        public bool ChoicesReady => _choicesReady;
+        // 장면 바로 가기가 판이 다 올라온 뒤에만 줄을 넘기도록 넘길 수 있는지 프로퍼티 추가
+        // 장면 바로 가기가 읽는 창 뒤에서 선택지를 고르지 않도록 고를 수 있는지 프로퍼티 추가
+        /// <summary>선택지가 다 나타났고 다른 창이 입력을 막지 않아 지금 고를 수 있는지</summary>
+        public bool CanChoose => _choicesReady && !ModalInput.Blocks(Modal.Encounter | Modal.Clues);
+        /// <summary>대화 판이 다 올라와 지금 줄을 넘길 수 있는지. 직접 넘기기와 같은 조건이다</summary>
+        public bool CanAdvance => IsOpen && _choices.Count == 0 && _awaitSubmit && _panel.IsRaised && Time.frameCount != _writtenFrame
+                                  && !ModalInput.Blocks(Modal.Encounter | Modal.Clues);
 
         void Awake()
         {
@@ -130,6 +140,19 @@ namespace EyeMaze
         /// 입력값은 없으며, IsOpen, 보일 글, 선택지를 바꾼다.
         /// </summary>
         public void Close() => Clear();
+
+        // 연출 편집기의 장면 바로 가기가 앞 줄을 넘기도록 넘기기 동작 추가
+        /// <summary>
+        /// 넘기기를 누른 것처럼 지금 줄을 넘긴다. 남은 장이 있으면 다음 장을 쓰고, 없으면 대화 칸을 남긴 채 다음 줄을 기다리거나 내린다. 선택지를 기다리는 중이면 아무것도 하지 않는다.
+        /// 보일 글의 장들과 넘기기 방식을 사용하며, 보일 글의 장과 IsOpen을 바꾼다.
+        /// </summary>
+        public void Advance()
+        {
+            if (!CanAdvance) return;
+            if (_page + 1 < _pages.Count) WritePage(_page + 1);
+            else if (_holdPanel) IsOpen = false;
+            else Close();
+        }
 
         /// <summary>
         /// 장면을 건너뛸 때 대화를 바로 멈춘다. 보일 글과 선택지를 비워 대화 화면이 판을 내리게 한다.

@@ -66,6 +66,39 @@ namespace EyeMaze
         /// <summary>대화가 진행 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
 
+        // 연출 편집기의 장면 바로 가기가 줄을 넘기고 선택지를 고르도록 진행 상태 프로퍼티 추가
+        /// <summary>상황 글 앞 줄, 반응 줄, 엔딩 줄이 떠서 넘기기를 기다리는지</summary>
+        public bool IsShowingLine => (_phase == Phase.Situation || _phase == Phase.Reply || _phase == Phase.Ending) && _dialogue.IsOpen;
+        /// <summary>선택지를 기다리는지</summary>
+        public bool IsChoosing => _phase == Phase.Choosing;
+        /// <summary>선택지가 다 나타나 고를 수 있는지</summary>
+        public bool ChoicesReady => _phase == Phase.Choosing && _dialogue.CanChoose;
+        /// <summary>지금 보이는 선택지 글들</summary>
+        public IReadOnlyList<string> ChoiceTexts => _shownTexts;
+        // 장면 바로 가기가 씬 전환을 끊지 않도록 떠나는 중인지 프로퍼티 추가
+        /// <summary>실패 엔딩 뒤 화면 전환으로 씬을 떠나는 중인지</summary>
+        public bool IsLeaving => _phase == Phase.Leaving;
+        /// <summary>지금 대화 중인 장면 id. 대화 중이 아니면 빈 글이다</summary>
+        public string SceneId => _phase != Phase.Idle && _node != null ? _node.Id : "";
+        /// <summary>이 대화가 읽는 대사 파일 이름</summary>
+        // 연출 편집기가 같은 장면 id의 다른 대사 파일과 구별하도록 대사 파일 이름을 알린다.
+        public string ScriptName => _script != null ? _script.Name : "";
+        /// <summary>지금 읽는 답이 나온 선택지 글. 고른 적이 없으면 빈 글이다</summary>
+        // 연출 편집기가 같은 답이 여러 선택지에 있을 때 어느 선택지인지 알도록 고른 선택지 글을 알린다.
+        public string ChoiceText => _choice != null ? _choice.Text : "";
+
+        /// <summary>
+        /// 이 대화의 대사에 그 장면이 있는지 본다.
+        /// sceneId를 사용하며, 있으면 true를 반환한다.
+        /// </summary>
+        public bool HasScene(string sceneId)
+        {
+            // 연출 편집기가 엔딩 id와 대화 장면을 구별하도록 장면이 있는지 알린다.
+            return _script != null && !string.IsNullOrEmpty(sceneId) && _script.Find(sceneId) != null;
+        }
+        /// <summary>지금 줄이 떠 있고 대화 판이 다 올라와 넘길 수 있는지</summary>
+        public bool CanSkipLine => IsShowingLine && _dialogue.CanAdvance;
+
         /// <summary>실패 엔딩에서 내담자가 말을 꺼냈는지. 그 뒤의 줄과 실패 씬으로 넘어가는 동안에도 그대로 true다</summary>
         public bool HasSpokenInEnding => _phase == Phase.Leaving || (_phase == Phase.Ending && _speechLine >= 0 && _line >= _speechLine);
 
@@ -107,6 +140,72 @@ namespace EyeMaze
                 else _voice.BeginChorus(voiceFlags);
             }
             Enter(node);
+        }
+
+        // 연출 편집기의 장면 바로 가기가 쓰는 줄 넘기기, 선택지 고르기, 장면 찾기 추가
+        /// <summary>
+        /// 넘기기를 누른 것처럼 지금 줄을 넘긴다. 줄이 떠 있지 않으면 아무것도 하지 않는다.
+        /// 지금 진행 상태를 사용하며, 대화 화면을 넘겨 다음 Update에서 다음 줄로 가게 한다.
+        /// </summary>
+        public void SkipLine()
+        {
+            if (CanSkipLine) _dialogue.Advance();
+        }
+
+        // 장면 바로 가기가 엔딩 줄로 가도록 엔딩 선택지 찾기 추가
+        /// <summary>
+        /// 엔딩 endingId로 이어지는 선택지를 찾는다. 장면 바로 가기가 엔딩 줄로 갈 때 그 선택지를 고르게 한다.
+        /// endingId와 대화 CSV를 사용하며, 찾았으면 그 장면 id와 선택지 글을 넘기고 true를 반환한다.
+        /// </summary>
+        public bool FindEndingChoice(string endingId, out string sceneId, out string choiceText)
+        {
+            sceneId = null;
+            choiceText = null;
+            if (_script == null || string.IsNullOrEmpty(endingId)) return false;
+            foreach (DialogueScript.Node node in _script.Nodes)
+            {
+                foreach (DialogueScript.Choice choice in node.Choices)
+                {
+                    if (choice.Ending != endingId) continue;
+                    sceneId = node.Id;
+                    choiceText = choice.Text;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 화면 번호 index의 선택지를 대화 화면의 버튼을 누른 것처럼 고른다. 선택지가 다 나타나지 않았으면 아무것도 하지 않는다.
+        /// index를 사용하며, 대화 화면과 고른 선택지, 진행 상태를 바꾼다.
+        /// </summary>
+        public void PickChoice(int index)
+        {
+            if (ChoicesReady) ((IDialogueHost)_dialogue).ChooseOption(index);
+        }
+
+        /// <summary>
+        /// from 장면에서 선택지의 다음 장면을 따라가 target 장면에 닿는지 본다. 한 번 본 장면은 다시 보지 않는다.
+        /// from, target과 대화 CSV를 사용하며, 닿으면 true를 반환한다.
+        /// </summary>
+        public bool Reaches(string from, string target)
+        {
+            DialogueScript.Node start = _script?.Find(from);
+            if (start == null || string.IsNullOrEmpty(target)) return false;
+            HashSet<string> seen = new HashSet<string> { start.Id };
+            Queue<DialogueScript.Node> open = new Queue<DialogueScript.Node>();
+            open.Enqueue(start);
+            while (open.Count > 0)
+            {
+                DialogueScript.Node node = open.Dequeue();
+                if (node.Id == target) return true;
+                foreach (DialogueScript.Choice choice in node.Choices)
+                {
+                    DialogueScript.Node next = _script.Find(choice.Goto);
+                    if (next != null && seen.Add(next.Id)) open.Enqueue(next);
+                }
+            }
+            return false;
         }
 
         /// <summary>
@@ -162,6 +261,8 @@ namespace EyeMaze
             {
                 _voice.ShatterChorus();
                 _panic.Begin();
+                // 실패 선택 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                GameFx.NoteMoment(FxMoments.RING_TALK_FAIL);
             }
             _lines = string.IsNullOrEmpty(_choice.Response) ? new string[0] : _choice.Response.Split('\n');
             _line = -1;

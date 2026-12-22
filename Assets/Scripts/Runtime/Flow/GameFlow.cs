@@ -475,7 +475,8 @@ namespace EyeMaze
         public void BeginCallScene(string sceneName)
         {
             if (!CanLeaveByCall) return;
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             _state = State.SceneOut;
             // 떠나는 동안 고를 대상 안내를 지운다.
             Nearest = null;
@@ -529,8 +530,8 @@ namespace EyeMaze
         /// </summary>
         private void ContinueAfterRecord()
         {
-            // 화면이 어두워지는 시간 동안 엔진 소리를 잦아들게 한다.
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             EndingDef ending = _director != null ? _director.Ending.CurrentEnding : null;
             bool endingMatches = string.IsNullOrEmpty(_nextSceneEnding) || (ending != null && ending.Id == _nextSceneEnding);
             if (_transition.HasNextScene && endingMatches)
@@ -586,7 +587,8 @@ namespace EyeMaze
         /// </summary>
         private void RetryCounsel()
         {
-            GameSound.StopLoop(SoundLoop.RoomEngine, _transition.FadeSeconds);
+            // 씬 떠남 순간을 알려, 화면이 어두워지는 동안 엔진 소리를 잦아들게 하는 상자와 붙인 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.FLOW_LEAVE);
             string scene = CounselRetry.Restore(out bool enterMaze);
             _state = State.SceneOut;
             _transition.BeginLoad(scene, _fade, enterMaze);
@@ -648,7 +650,8 @@ namespace EyeMaze
             if (_arrivalDoor == null && !_doorSounded && _arriveTimer >= _arriveDelaySeconds - _doorSoundLeadSeconds)
             {
                 _doorSounded = true;
-                GameSound.Play(SoundCue.DoorOpen);
+                // 문 순간을 알려 연출 편집기에서 붙인 문 소리와 연출이 나오게 한다.
+                GameFx.NoteMoment(FxMoments.CALL_DOOR);
             }
             if (_arriveTimer < _arriveDelaySeconds) return;
             if (_arrivalDoor != null)
@@ -670,7 +673,8 @@ namespace EyeMaze
         {
             _doorSeenPlaying = false;
             _arrivalDoor.SetBool(_doorOpenBool, true);
-            GameSound.Play(SoundCue.DoorOpen);
+            // 문 순간을 알려 연출 편집기에서 붙인 문 소리와 연출이 나오게 한다.
+            GameFx.NoteMoment(FxMoments.CALL_DOOR);
         }
 
         /// <summary>

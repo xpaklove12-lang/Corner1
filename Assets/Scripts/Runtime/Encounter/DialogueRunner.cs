@@ -91,6 +91,9 @@ namespace EyeMaze
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
+        /// <summary>마지막으로 고른 선택지 글</summary>
+        // 연출 편집기가 지금 읽는 답의 선택지를 알도록 마지막으로 고른 선택지 글을 알린다.
+        public string LastChoiceText { get; private set; } = "";
 
         /// <summary>한 줄씩 넘기는 글에서 지금 보이는 줄의 번호(첫 줄이 0). IsReadingResponse일 때만 뜻이 있다.</summary>
         public int ResponseLine => _response.Index;
@@ -209,6 +212,8 @@ namespace EyeMaze
             int choiceIndex = visible[index];
             DialogueScript.Choice o = node.Choices[choiceIndex];
             if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
+            // 연출 편집기가 같은 답이 여러 선택지에 있을 때 어느 선택지인지 알도록 고른 선택지 글을 기억한다.
+            LastChoiceText = o.Text;
             // 고를 수 있는 선택지를 고른 순간 고르는 소리를 낸다.
             GameSound.Play(SoundCue.Select);
 
