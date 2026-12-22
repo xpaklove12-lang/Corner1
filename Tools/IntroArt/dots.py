@@ -62,10 +62,12 @@ def fade(f, n, a=0, b=4):
 
 # 어두운 바탕이 고른 흰 점 격자로 깔려 화면이 뭉개지지 않게, 이 밝기 아래는 검정으로 누르고 그 위를 다시 0..1로 편다.
 SHADOW = .08
+# 종이처럼 거의 흰 곳에 검은 점이 깔려 글씨를 덮지 않게, 이 밝기 위는 흰색으로 올린다.
+HIGHLIGHT = .9
 # 1보다 크면 중간 밝기의 점이 조금 성겨진다.
 GAMMA = 1.15
 
 
 def out(I):
-    v = np.clip((np.clip(I, 0, 1) - SHADOW) / (1 - SHADOW), 0, 1) ** GAMMA
+    v = np.clip((np.clip(I, 0, 1) - SHADOW) / (HIGHLIGHT - SHADOW), 0, 1) ** GAMMA
     return dither(v)

@@ -15,7 +15,7 @@ HEADLINES = [
     "시신에서 두 눈 사라져",
     "두 번째 시신 발견… 같은 수법",
     "경찰, 연쇄 범행 가능성 수사",
-    "눈 없는 시신 잇따라… 일명 '까마귀'",
+    "눈을 먹는\n연쇄살인마.\n일명 '까마귀'",
     "'까마귀' 세 번째 피해자",
     "'까마귀' 네 번째 피해자… 수사 난항",
     "실종 신고 잇따라… 시민 불안",
@@ -27,16 +27,18 @@ PHOTOS = ("tape", "sheet", "river", "car")
 
 
 def text_mask(text, width, scale=1):
-    """제목 글을 width 안에서 줄을 바꿔 점으로 찍은 덮개를 만든다."""
+    """제목 글을 width 안에서 줄을 바꿔 점으로 찍은 덮개를 만든다. 글 안의 \n에서는 반드시 줄을 바꾼다."""
     font = ImageFont.truetype(FONT, 12)
-    lines = []; line = ""
-    for word in text.split(" "):
-        test = (line + " " + word).strip()
-        if font.getlength(test) * scale > width and line:
-            lines.append(line); line = word
-        else:
-            line = test
-    lines.append(line)
+    lines = []
+    for part in text.split("\n"):
+        line = ""
+        for word in part.split(" "):
+            test = (line + " " + word).strip()
+            if font.getlength(test) * scale > width and line:
+                lines.append(line); line = word
+            else:
+                line = test
+        lines.append(line)
     img = Image.new("L", (int(width / scale) + 2, 14 * len(lines)), 0); d = ImageDraw.Draw(img); d.fontmode = "1"
     for i, l in enumerate(lines):
         d.text((0, i * 14), l, font=font, fill=255)
@@ -147,24 +149,25 @@ def schedule():
     """기사가 나오는 칸, 위치, 기울기, 크기를 정한다. 앞쪽은 천천히, 뒤로 갈수록 빠르게 쏟아진다."""
     r = np.random.default_rng(77); ev = []
     ev.append((6, ("a", 0), 160, 90, 0., 1.))
-    slots = [(44, 1, 108, 60, 0.), (70, 2, 214, 116, 0.), (92, 3, 120, 126, 0.), (110, ("m", 0), 236, 52, -.1),
-             (124, 4, 168, 82, 0.), (138, 5, 80, 60, 0.), (148, ("m", 1), 270, 128, .12), (158, 6, 220, 70, 0.)]
+    # 별명이 붙는 기사는 크게 똑바로 놓고, 쏟아지기 전까지 아무것도 덮지 않게 오래 둔다.
+    slots = [(44, 1, 108, 60, 0.), (64, 2, 214, 116, 0.), (82, 3, 120, 126, 0.), (98, ("m", 0), 236, 52, -.1),
+             (112, 4, 160, 90, 0.)]
     for f, k, x, y, rot in slots:
         ev.append((f, ("a", k) if isinstance(k, int) else k, x, y, rot, 1.))
-    f = 166.; gap = 5.
+    # 쏟아지는 구간은 한 번에 한 장씩, 화면 가장자리 쪽으로 성기게 놓는다.
+    f = 166.; gap = 9.
     while f < 236:
-        for _ in range(1 + int((f - 166) / 22)):
-            k = ("m", int(r.integers(9))) if r.random() < .22 else ("a", int(r.integers(len(HEADLINES))) + 100 * int(r.integers(1, 9)))
-            spread = 1 + (f - 166) / 70 * 1.4
-            ev.append((int(f), k, 160 + (r.random() - .5) * 360 * spread, 90 + (r.random() - .5) * 200 * spread, (r.random() - .5) * .7, .9 + r.random() * .3))
-        f += gap; gap = max(1., gap * .86)
+        k = ("m", int(r.integers(9))) if r.random() < .22 else ("a", int(r.integers(len(HEADLINES))) + 100 * int(r.integers(1, 9)))
+        spread = 1 + (f - 166) / 70 * .6
+        ev.append((int(f), k, 160 + (r.random() - .5) * 320 * spread, 90 + (r.random() - .5) * 180 * spread, (r.random() - .5) * .5, .9 + r.random() * .3))
+        f += gap; gap = max(4.5, gap * .9)
     ev.append((240, ("last", 0), 160, 90, 0., 1.))
     return ev
 
 
 def zoom(f):
     """칸 f의 카메라 배율. 기사가 쏟아지는 동안 멀어지고, 마지막 기사에서 처음 배율로 돌아온다."""
-    return 1 - .58 * float(ss(164, 236, f))
+    return 1 - .3 * float(ss(164, 236, f))
 
 
 def shotHeadlines():
@@ -177,7 +180,7 @@ def shotHeadlines():
         elif k[0] == "last":
             cards[k] = article(LAST, 7, True)
         else:
-            cards[k] = article(HEADLINES[k[1] % 100], k[1] + 3, k == ("a", 0))
+            cards[k] = article(HEADLINES[k[1] % 100], k[1] + 3, k in (("a", 0), ("a", 4)))
     res = []
     for f in range(n):
         Z = zoom(f); cam = (160 + 6 * np.sin(f * .02), 90 + 4 * np.sin(f * .03))
