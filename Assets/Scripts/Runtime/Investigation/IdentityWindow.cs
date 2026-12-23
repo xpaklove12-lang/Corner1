@@ -32,10 +32,29 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>받은 사진 한 장의 축소판과 선택 테두리</summary>
+        [Serializable]
+        private sealed class Thumbnail
+        {
+            [SerializeField] private GameObject _slot;
+            [SerializeField] private RawImage _photo;
+            [SerializeField] private Image _border;
+
+            internal RawImage Photo => _photo;
+
+            /// <summary>받은 사진인지 received에 따라 칸을 보이거나 숨기고 테두리를 color로 칠한다.</summary>
+            internal void Show(bool received, Color color)
+            {
+                _slot.SetActive(received);
+                _border.color = color;
+            }
+        }
+
         [Header("사건")]
         [SerializeField] private IdentityCase _case;
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private PhotoInvestigation _photos;
+        [SerializeField] private CaseDesktop _desktop;
 
         [Header("검색")]
         [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징의 값 순서대로 이어서 둔다")]
@@ -48,6 +67,11 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _note;
 
         [Header("알아낸 것과 제출")]
+        [Tooltip("받은 순서대로 놓은 사진 축소판")]
+        [SerializeField] private Thumbnail[] _thumbnails;
+        [SerializeField] private Color _pickedBorder = new Color32(0, 44, 149, 255);
+        [SerializeField] private Color _plainBorder = new Color32(165, 170, 177, 255);
+        [Tooltip("고른 사진의 조사 글")]
         [SerializeField] private TMP_Text _eyeFacts;
         [SerializeField] private TMP_Text _bodyFacts;
         [SerializeField] private Button _submit;
@@ -61,6 +85,8 @@ namespace EyeMaze
         private readonly int[] _picks = new int[IdentityCase.CATEGORY_COUNT];
         private readonly List<int> _found = new List<int>();
         private int _person = NONE;
+        private int _photo;
+        private bool _autopsyShown;
         private string _listMessage = "case.identity.start";
         private string _message = "case.identity.guide";
         private bool _searching;
@@ -88,7 +114,11 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!_searching) return;
+            if (!_searching)
+            {
+                if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
+                return;
+            }
             _elapsed += Time.unscaledDeltaTime;
             int stopped = _elapsed < _spinSeconds ? 0 : 1 + (int)((_elapsed - _spinSeconds) / _stopSeconds);
             if (stopped > 0 && stopped >= _found.Count)
@@ -140,6 +170,19 @@ namespace EyeMaze
             Refresh();
         }
 
+        /// <summary>받은 순서 index의 사진을 골라 조사 글을 보여 준다. 이미 고른 사진이면 사진 창에서 크게 연다.</summary>
+        public void SelectPhoto(int index)
+        {
+            if (_photo == index)
+            {
+                _desktop.OpenPhotos();
+                _photos.SelectSite(index);
+                return;
+            }
+            _photo = index;
+            Refresh();
+        }
+
         /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 결과를 지워 다시 검색하게 한다.</summary>
         public void Submit()
         {
@@ -147,6 +190,14 @@ namespace EyeMaze
             _message = Confirmed ? "case.identity.done" : "case.identity.wrong";
             GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
             if (!Confirmed) ClearResult("case.identity.start");
+            else _desktop.UpdateDocument();
+            Refresh();
+        }
+
+        /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
+        private void ShowAutopsy()
+        {
+            if (_person != NONE && !Confirmed) _message = "case.identity.pick";
             Refresh();
         }
 
@@ -179,8 +230,13 @@ namespace EyeMaze
                 _rows[i].Show(i < _found.Count ? _case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
             _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_listMessage);
             _note.text = _person == NONE ? "" : _case.NoteOf(_person);
-            string surveys = _photos.Surveys();
-            _eyeFacts.text = surveys.Length > 0 ? surveys : Strings.Get("case.identity.noPhoto");
+            for (int i = 0; i < _thumbnails.Length; i++)
+            {
+                _photos.Project(_thumbnails[i].Photo, i);
+                _thumbnails[i].Show(i < _photos.Received, i == _photo ? _pickedBorder : _plainBorder);
+            }
+            _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(_photo) : Strings.Get("case.identity.noPhoto");
+            _autopsyShown = _messenger.AutopsyReceived;
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(_case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
             _search.interactable = usable;

@@ -34,6 +34,11 @@ namespace EyeMaze
         private int _step;
         private int _changedFrame;
         private int _misses;
+        // 사진 창을 떠날 때 보던 자리. 기록 수가 0이면 되살릴 자리가 없다.
+        private int _keptCount;
+        private int _keptFile;
+        private int _keptSlot;
+        private bool _keptMap;
 
         internal int PhotoCount { get; private set; }
         internal bool SiteFound => _fusion.Made.Count > 0;
@@ -72,11 +77,17 @@ namespace EyeMaze
         /// <summary>책상이나 판독기에서 현재 수신 자료를 바탕 화면의 사진 창으로 연다.</summary>
         internal void OpenResult() => _desktop.OpenPhotos();
 
-        /// <summary>수신 상태와 보관한 단서를 읽어 사진 창의 파일 탭, 상태 표시줄과 진행 단추를 복원한다.</summary>
+        /// <summary>수신 상태와 보관한 단서를 읽어 사진 창의 파일 탭, 상태 표시줄과 진행 단추를 복원한다. 떠난 뒤 새 기록이 없으면 보던 자리로 되돌린다.</summary>
         internal void ShowFiles()
         {
+            bool restore = !_browser.IsOpen && _keptCount > 0 && _keptCount == FileCount;
             _browser.SetOpen(true);
             if (_view == View.Fragment) _browser.SelectFile(0);
+            if (restore)
+            {
+                _browser.SelectFile(_keptFile);
+                _search.Restore(_keptSlot, _keptMap);
+            }
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
@@ -98,8 +109,16 @@ namespace EyeMaze
         /// <summary>후보 검색의 진행률 progress를 사진 창의 진행 단추에 백분율로 표시한다.</summary>
         internal void ShowSearch(float progress) => _action.text = string.Format(Strings.Get("case.searchProgress"), Mathf.FloorToInt(progress * 100f));
 
-        /// <summary>사진 창이 닫히면 단서 선택을 해제하고 다음 판 대기 상태는 보존한다.</summary>
-        internal void HideFiles() => _browser.SetOpen(false);
+        /// <summary>사진 창을 닫거나 책상으로 나가면 보던 자리를 기억하고 단서 선택을 해제한다. 다음 판 대기 상태는 보존한다.</summary>
+        internal void HideFiles()
+        {
+            if (!_browser.IsOpen) return;
+            _keptCount = FileCount;
+            _keptFile = _browser.Index;
+            _keptSlot = _search.Slot;
+            _keptMap = _search.Mapping;
+            _browser.SetOpen(false);
+        }
 
         /// <summary>수집 순서 index로 조각이나 결론 파일의 식별자를 반환한다.</summary>
         internal string FileAt(int index) => index < _voice.Collected.Count
@@ -122,6 +141,7 @@ namespace EyeMaze
         {
             _step = _fusion.StepEndingAt(0);
             _view = View.Fragment;
+            _keptCount = 0;
             _status.text = Strings.Get("case.recover");
             OpenResult();
         }
@@ -139,6 +159,8 @@ namespace EyeMaze
                 _misses++;
                 _search.MarkSearched();
             }
+            _browser.Reload();
+            _search.Reload();
             return found;
         }
 
@@ -161,16 +183,22 @@ namespace EyeMaze
             if (!_search.Mapping) _search.ToggleMap();
         }
 
-        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 고른 후보를 수사팀에 전달한다.</summary>
+        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 고른 후보를 수사팀에 전달하고, 판독 중이 아니면 사진 창만 닫는다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
             if (!_search.CanContinue()) return;
             bool dispatch = Reading && _step >= 0 && !SiteFound && _search.AllReceived;
+            bool reading = Reading;
             _view = View.Closed;
-            if (dispatch) _desktop.Dispatch(_search.District);
-            else _desktop.Close();
+            if (dispatch)
+            {
+                ShowFiles();
+                _desktop.Dispatch(_search.District);
+            }
+            else if (reading) _desktop.Close();
+            else _desktop.CloseWindow();
         }
     }
 }

@@ -1,0 +1,63 @@
+using System;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>바탕 화면의 창 하나와 작업 표시줄에 놓인 그 창의 단추</summary>
+    public sealed class DesktopWindow : MonoBehaviour
+    {
+        [Header("제목 줄")]
+        [SerializeField] private Image _titleBar;
+        [SerializeField] private Sprite _frontTitle;
+        [SerializeField] private Sprite _backTitle;
+
+        [Header("작업 표시줄")]
+        [SerializeField] private GameObject _task;
+        [SerializeField] private Image _taskFrame;
+        [SerializeField] private TMP_Text _taskName;
+        [SerializeField] private Sprite _pressedFrame;
+        [SerializeField] private Sprite _raisedFrame;
+
+        internal bool IsOpen => _task.activeSelf;
+        internal bool IsShown => gameObject.activeSelf;
+
+        /// <summary>작업 표시줄에서 이 창의 단추를 눌렀을 때 알린다.</summary>
+        internal event Action<DesktopWindow> TaskPressed;
+
+        /// <summary>작업 표시줄의 단추를 누르면 바탕 화면에 이 창을 알린다.</summary>
+        public void PressTask() => TaskPressed?.Invoke(this);
+
+        /// <summary>작업 단추에 title을 적고 창을 보인다. 새로 연 창의 단추는 맨 오른쪽에 놓는다.</summary>
+        internal void Open(string title)
+        {
+            _taskName.text = title;
+            if (!IsOpen) _task.transform.SetAsLastSibling();
+            _task.SetActive(true);
+            gameObject.SetActive(true);
+        }
+
+        /// <summary>최소화한 창을 다시 보인다.</summary>
+        internal void Restore() => gameObject.SetActive(true);
+
+        /// <summary>창을 숨기고 작업 단추는 남긴다.</summary>
+        internal void Minimize() => gameObject.SetActive(false);
+
+        /// <summary>창과 작업 단추를 모두 없앤다.</summary>
+        internal void Close()
+        {
+            gameObject.SetActive(false);
+            _task.SetActive(false);
+        }
+
+        /// <summary>맨 앞 창인지 front에 따라 제목 줄의 색과 작업 단추의 눌린 모양을 바꾼다.</summary>
+        internal void SetFront(bool front)
+        {
+            _titleBar.sprite = front ? _frontTitle : _backTitle;
+            _taskFrame.sprite = front ? _pressedFrame : _raisedFrame;
+        }
+    }
+}

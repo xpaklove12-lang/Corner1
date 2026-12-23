@@ -44,7 +44,8 @@ namespace EyeMaze
             }
             if (_handledFrame == Time.frameCount) return;
             Keyboard keys = Keyboard.current;
-            bool enter = keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
+            // 대화 중에도 다른 창을 볼 수 있으므로 내부망 창이 맨 앞일 때만 Enter를 받는다.
+            bool enter = keys != null && _messenger.InFront && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
             if (enter && _messenger.RevealIncoming())
             {
                 _handledFrame = Time.frameCount;
@@ -139,11 +140,12 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>고른 후보의 수색 결과를 정하고 결과에 맞는 현장 장면을 재생한다.</summary>
+        /// <summary>고른 후보의 수색 결과를 정하고, 결과 보고가 보이게 내부망 창을 앞에 둔 뒤 결과에 맞는 현장 장면을 재생한다.</summary>
         private void Search()
         {
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
+            _messenger.BringToFront();
             (_found ? _foundScene : _emptyScene).Play();
             _step = Step.Search;
         }

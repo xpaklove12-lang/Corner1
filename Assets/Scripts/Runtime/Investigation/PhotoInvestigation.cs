@@ -43,8 +43,10 @@ namespace EyeMaze
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
+        internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
         internal bool Mapping => _workspace.activeSelf;
+        internal int Slot => _route.CurrentSlot;
 
         void Awake()
         {
@@ -72,6 +74,16 @@ namespace EyeMaze
             _toggle.interactable = _shown != null;
             SetMap(_shown != null && (_index < 0 || Mapping));
         }
+
+        /// <summary>사진 창을 다시 열 때 보던 사진 번호 slot과 지도를 보고 있었는지 mapping을 되살린다.</summary>
+        internal void Restore(int slot, bool mapping)
+        {
+            _route.Restore(slot);
+            if (mapping != Mapping) SetMap(mapping);
+        }
+
+        /// <summary>수색 결과가 나왔을 때 열려 있는 사진 창의 지도와 사진 도구를 결과에 맞춘다.</summary>
+        internal void Reload() => SetMap(Mapping);
 
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PHOTOS_PER_STAGE, 0, PHOTOS_PER_STAGE);
@@ -120,11 +132,14 @@ namespace EyeMaze
         /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
         internal string SurveyOf(int index) => Strings.Get(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".survey" + index % PHOTOS_PER_STAGE);
 
+        /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
+        internal void Project(RawImage target, int index) => _route.Project(target, index);
+
         /// <summary>지금까지 받은 사진의 조사 글을 순서대로 이어 반환한다. 받은 사진이 없으면 빈 글이다.</summary>
         internal string Surveys()
         {
             string surveys = "";
-            for (int i = 0; i < Mathf.Min(_reader.PhotoCount, PhotoCount); i++)
+            for (int i = 0; i < Received; i++)
             {
                 if (i > 0) surveys += "\n";
                 surveys += SurveyOf(i);

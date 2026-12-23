@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 using TMPro;
 
@@ -14,13 +15,6 @@ namespace EyeMaze
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
         [SerializeField] private GameObject _menu;
-        [SerializeField] private GameObject _task;
-        [SerializeField] private TMP_Text _taskName;
-        [SerializeField] private Image _taskIcon;
-        [SerializeField] private Sprite _photoIcon;
-        [SerializeField] private Sprite _messageIcon;
-        [SerializeField] private Sprite _documentIcon;
-        [SerializeField] private Sprite _identityIcon;
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
 
@@ -28,23 +22,37 @@ namespace EyeMaze
         [SerializeField] private CaseHandover _handover;
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
-        [SerializeField] private GameObject _photos;
         [SerializeField] private IdentityWindow _identity;
-        [SerializeField] private GameObject _document;
+        [SerializeField] private DesktopWindow _handoverWindow;
+        [SerializeField] private DesktopWindow _messengerWindow;
+        [SerializeField] private DesktopWindow _photoWindow;
+        [SerializeField] private DesktopWindow _identityWindow;
+        [SerializeField] private DesktopWindow _documentWindow;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
         [SerializeField] private GameObject _openEvidence;
         [SerializeField] private TMP_Text _openLabel;
         [SerializeField] private OptographerStation _station;
         [SerializeField] private string[] _keys;
-        private GameObject _current;
+        // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
+        private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
+        private readonly List<RaycastResult> _hits = new List<RaycastResult>();
+        private int _documentIndex;
         private int _minute = -1;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
         internal bool AtDesk => !_terminal.activeSelf && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
-        internal bool ViewingPhotos => _photos.activeInHierarchy && !_menu.activeSelf;
+        internal bool ViewingPhotos => IsFront(_photoWindow);
+        internal bool ViewingMessenger => IsFront(_messengerWindow);
+        private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
+        private DesktopWindow[] Windows => new[] { _handoverWindow, _messengerWindow, _photoWindow, _identityWindow, _documentWindow };
+
+        void Awake()
+        {
+            foreach (DesktopWindow window in Windows) window.TaskPressed += SelectTask;
+        }
 
         void Start()
         {
@@ -63,25 +71,27 @@ namespace EyeMaze
                 _monitorClock.text = _clock.text;
                 _minute = time.Minute;
             }
-            if (!_terminal.activeSelf || _messenger.InBriefing) return;
+            if (!_terminal.activeSelf) return;
+            RaisePressed();
+            if (_messenger.InBriefing) return;
             Keyboard kb = Keyboard.current;
             if (kb == null || _openedFrame == Time.frameCount) return;
-            if (kb.escapeKey.wasPressedThisFrame || (_current == _photos && kb.tabKey.wasPressedThisFrame))
+            if (kb.escapeKey.wasPressedThisFrame || (Front == _photoWindow && kb.tabKey.wasPressedThisFrame))
             {
                 if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
-                else if (_messenger.gameObject.activeSelf && _messenger.Dismiss()) return;
+                else if (Front == _messengerWindow && _messenger.Dismiss()) return;
                 else Close();
                 return;
             }
             if (_menu.activeSelf) return;
-            if (_handover.isActiveAndEnabled) _handover.HandleInput(kb);
-            else if (_messenger.isActiveAndEnabled)
+            if (Front == _handoverWindow) _handover.HandleInput(kb);
+            else if (Front == _messengerWindow)
             {
                 if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
                     _messenger.RevealIncoming();
             }
-            else if (kb.enterKey.wasPressedThisFrame && _current != _photos && _current != _identity.gameObject) Open(-1);
+            else if (kb.enterKey.wasPressedThisFrame && (Front == null || Front == _documentWindow)) Open(-1);
         }
 
         /// <summary>모니터를 누르면 전체 화면 바탕을 열고 진행 중인 인계 또는 판독이 있으면 해당 창을 표시한다.</summary>
@@ -91,7 +101,68 @@ namespace EyeMaze
             _openedFrame = Time.frameCount;
             if (_handover.Pending) OpenMessenger();
             else if (_reader.Reading) OpenPhotos();
-            else _station.UseComputer();
+            else EnterComputer();
+        }
+
+        /// <summary>책상에서 컴퓨터로 들어온다. 열어 둔 창을 그대로 보여 주고 사진 창은 보던 기록으로 되돌린다.</summary>
+        private void EnterComputer()
+        {
+            if (_terminal.activeSelf) return;
+            _station.UseComputer();
+            if (_photoWindow.IsShown) _reader.ShowFiles();
+        }
+
+        /// <summary>창 window가 메뉴에 가리지 않고 화면의 맨 앞에 있으면 참을 반환한다.</summary>
+        private bool IsFront(DesktopWindow window) => _terminal.activeInHierarchy && Front == window && !_menu.activeSelf;
+
+        /// <summary>마우스로 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
+        private void RaisePressed()
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
+            RaiseAt(mouse.position.ReadValue());
+        }
+
+        /// <summary>화면 좌표 point에 보이는 창이 있으면 시작 메뉴를 닫고 그 창을 앞으로 가져온다.</summary>
+        private void RaiseAt(Vector2 point)
+        {
+            _hits.Clear();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, _hits);
+            DesktopWindow window = _hits.Count > 0 ? _hits[0].gameObject.GetComponentInParent<DesktopWindow>() : null;
+            if (window == null) return;
+            HideMenu();
+            if (window != Front) Raise(window);
+        }
+
+        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴는 언제나 창보다 위에 둔다.</summary>
+        private void Raise(DesktopWindow window)
+        {
+            _shown.Remove(window);
+            _shown.Add(window);
+            window.transform.SetAsLastSibling();
+            _menu.transform.SetAsLastSibling();
+            MarkFront();
+        }
+
+        /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
+        private void MarkFront()
+        {
+            foreach (DesktopWindow window in Windows) window.SetFront(window == Front);
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+
+        /// <summary>작업 표시줄에서 누른 창 window를 앞으로 가져온다. 이미 맨 앞이면 최소화한다.</summary>
+        private void SelectTask(DesktopWindow window)
+        {
+            HideMenu();
+            if (window == Front)
+            {
+                MinimizeWindow();
+                return;
+            }
+            window.Restore();
+            Raise(window);
+            if (window == _photoWindow) _reader.ShowFiles();
         }
 
         /// <summary>시작 단추를 누르면 현재 메뉴의 표시 상태를 뒤집는다.</summary>
@@ -100,12 +171,11 @@ namespace EyeMaze
         /// <summary>바탕 화면을 누르면 시작 메뉴를 감춘다.</summary>
         public void HideMenu() => _menu.SetActive(false);
 
-        /// <summary>내부망 아이콘을 누르면 기존 창을 닫고 마지막 대화와 작업 표시줄을 복원한다.</summary>
+        /// <summary>내부망 아이콘을 누르면 마지막 대화를 맨 앞에 보여 준다.</summary>
         public void OpenMessenger()
         {
-            GameObject chat = _handover.Pending ? _handover.gameObject : _messenger.gameObject;
             if (_handover.Pending) _handover.Connect();
-            ShowWindow(chat, Strings.Get("case.net"), _messageIcon);
+            ShowWindow(_handover.Pending ? _handoverWindow : _messengerWindow, Strings.Get("case.net"));
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
@@ -123,7 +193,7 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
-            ShowWindow(_photos, Strings.Get("case.photos"), _photoIcon);
+            ShowWindow(_photoWindow, Strings.Get("case.photos"));
             _reader.ShowFiles();
         }
 
@@ -135,19 +205,16 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
-            ShowWindow(_identity.gameObject, Strings.Get("case.identity"), _identityIcon);
+            ShowWindow(_identityWindow, Strings.Get("case.identity"));
         }
 
-        /// <summary>컴퓨터에서 window를 활성화하고 title과 icon을 공통 작업 표시줄에 표시한다.</summary>
-        private void ShowWindow(GameObject window, string title, Sprite icon)
+        /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>
+        private void ShowWindow(DesktopWindow window, string title)
         {
-            _station.UseComputer();
-            HideWindows();
-            _current = window;
-            _taskName.text = title;
-            _taskIcon.sprite = icon;
-            _task.SetActive(true);
-            _current.SetActive(true);
+            EnterComputer();
+            HideMenu();
+            window.Open(title);
+            Raise(window);
         }
 
         /// <summary>번호 index의 문서를 표시하며 음수이면 증거 분석 창을 열고 작업 표시줄을 갱신한다.</summary>
@@ -159,16 +226,30 @@ namespace EyeMaze
                 else if (_reader.Reading) OpenPhotos();
                 else
                 {
-                    HideWindows();
+                    // 수정체를 열면 인계가 끝난 것이라 인계 창은 다시 쓰지 않는다.
+                    if (_handoverWindow.IsOpen) Hide(_handoverWindow, true);
+                    LeaveFiles();
                     _station.Resume(openScope: true);
                 }
                 return;
             }
+            _documentIndex = index;
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
-            ShowWindow(_document, Strings.Get(key), _documentIcon);
-            _title.text = _taskName.text;
-            if (key == "case.profile") _taskName.text = Strings.Get("case.files");
+            ShowWindow(_documentWindow, Strings.Get(key == "case.profile" ? "case.files" : key));
+            WriteDocument(key);
+        }
+
+        /// <summary>신원을 확정했을 때 이미 열려 있는 문서에 그 결과를 바로 적는다.</summary>
+        internal void UpdateDocument()
+        {
+            if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.profile");
+        }
+
+        /// <summary>문서 key의 제목과 본문을 기록 열람 창에 적는다. 피해자 기록에는 확정한 신원을 덧붙인다.</summary>
+        private void WriteDocument(string key)
+        {
+            _title.text = Strings.Get(key);
             _body.text = Strings.Get(key + ".body");
             if (key == "case.profile" && _identity.Confirmed)
                 _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
@@ -176,33 +257,36 @@ namespace EyeMaze
             _openEvidence.SetActive(key == "case.mail" || key == "case.profile" || key == "case.computer");
         }
 
-        /// <summary>작업 단추나 최소화 단추로 현재 창을 숨기거나 진행 상태 그대로 복원한다.</summary>
-        public void ToggleWindow()
+        /// <summary>맨 앞 창을 진행 상태 그대로 작업 표시줄로 내린다.</summary>
+        public void MinimizeWindow() => Hide(Front, false);
+
+        /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
+        public void CloseWindow() => Hide(Front, true);
+
+        /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
+        private void Hide(DesktopWindow window, bool close)
         {
             HideMenu();
-            _current.SetActive(!_current.activeSelf);
+            if (close && window == _photoWindow) _reader.HideFiles();
+            if (close) window.Close();
+            else window.Minimize();
+            _shown.Remove(window);
+            MarkFront();
         }
 
-        /// <summary>현재 창과 작업 단추만 닫고 컴퓨터 바탕 화면은 유지한다.</summary>
-        public void CloseWindow() => HideWindows();
-
-        /// <summary>통신을 마치면 단말 창을 닫고 옵토그래퍼로 복귀한다.</summary>
+        /// <summary>열어 둔 창을 그대로 둔 채 책상으로 돌아간다.</summary>
         public void Close()
         {
-            HideWindows();
+            LeaveFiles();
             _closedFrame = Time.frameCount;
             _station.Resume();
         }
 
-        /// <summary>현재 단말 창과 작업 단추를 숨기고 열려 있던 창 참조를 비운다.</summary>
-        private void HideWindows()
+        /// <summary>책상의 조작이 막히지 않게 메뉴를 닫고 사진 창의 열람을 멈춘다. 보던 자리는 사진 창이 기억한다.</summary>
+        private void LeaveFiles()
         {
             HideMenu();
-            _task.SetActive(false);
-            if (_current == null) return;
-            if (_current == _photos) _reader.HideFiles();
-            _current.SetActive(false);
-            _current = null;
+            _reader.HideFiles();
         }
     }
 }

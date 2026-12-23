@@ -29,6 +29,7 @@ namespace EyeMaze
 
         /// <summary>단서 보기 화면이 열려 있는지</summary>
         internal bool IsOpen => _open;
+        internal int Index => _index;
         internal string SelectedFlag => _open && _clues.Count > 0 ? _clues[_index] : null;
 
         /// <summary>다이얼 방향 direction에 따라 단서 목록을 순환하고 본문을 갱신한다.</summary>
@@ -72,6 +73,14 @@ namespace EyeMaze
                 Refresh();
             }
             else ModalInput.Close(Modal.Clues);
+        }
+
+        /// <summary>열어 둔 동안 기록이 늘었을 때 보던 파일은 그대로 두고 파일 탭을 다시 채운다.</summary>
+        internal void Reload()
+        {
+            if (!_open) return;
+            Collect();
+            Refresh();
         }
 
         /// <summary>
