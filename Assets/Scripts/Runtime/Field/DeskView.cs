@@ -89,7 +89,7 @@ namespace EyeMaze
         [Header("손님")]
         [Tooltip("호출하면 들어와 맞은편에 앉는 사람. 이 오브젝트 위치를 얼굴 자리로 쓴다")]
         [SerializeField] private Client _guest;
-        [Tooltip("맞은편에 앉은 손님 그림")]
+        [Tooltip("맞은편에 앉은 손님 그림. 손님이 오지 않는 씬은 비워 둔다")]
         [SerializeField] private SpriteRenderer _guestSprite;
         [Tooltip("손님 그림의 눈 자리. 미로로 들어갈 때 이곳으로 줌인한다")]
         [SerializeField] private Transform _guestEye;
@@ -145,6 +145,8 @@ namespace EyeMaze
         private float _lieT;
         private float _guestBrightness = 1f;
 
+        /// <summary>마우스로 직접 가리킨 대상. 가리킨 것이 없으면 null이다</summary>
+        public FieldInteractable Pointed { get; private set; }
         public Camera ViewCamera => _viewCamera;
         public int ViewRendererIndex => _viewRendererIndex;
         /// <summary>원근 카메라가 마우스 시선을 따라 템플릿 자리에서 옮겨 갈 거리 (카메라 기준 가로, 세로)</summary>
@@ -167,8 +169,11 @@ namespace EyeMaze
         void Start()
         {
             if (_spaceDrift != null) _driftBase = _spaceDrift.localPosition;
-            _guestBase = _guestSprite.transform.localPosition;
-            _guestColor = _guestSprite.color;
+            if (_guestSprite != null)
+            {
+                _guestBase = _guestSprite.transform.localPosition;
+                _guestColor = _guestSprite.color;
+            }
             if (_vignette != null)
             {
                 _vignetteColor = _vignette.color;
@@ -190,11 +195,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 지금 고를 대상을 정한다. 마우스로 가리킨 대상이 있으면 그것을, 없으면 쓸 수 있는 첫 대상을 고른다.
-        /// 마우스 위치와 _hotspots를 사용하며, 고른 대상(없으면 null)을 반환하고 가리킨 대상을 이번 프레임에 눌렀는지 clicked로 알린다.
+        /// 마우스 위치와 _hotspots를 사용하며, 고른 대상(없으면 null)을 반환하고 Pointed를 바꾸며, 가리킨 대상을 이번 프레임에 눌렀는지 clicked로 알린다.
         /// </summary>
         public FieldInteractable Pick(out bool clicked)
         {
             clicked = false;
+            Pointed = null;
             Mouse mouse = Mouse.current;
             if (mouse != null && _camera != null)
             {
@@ -203,6 +209,7 @@ namespace EyeMaze
                 {
                     if (!CanPick(h.Target) || !h.Contains(ray)) continue;
                     clicked = mouse.leftButton.wasPressedThisFrame;
+                    Pointed = h.Target;
                     return h.Target;
                 }
             }
@@ -324,7 +331,7 @@ namespace EyeMaze
             // 손님 없이 혼자 있는 방에서는 손님 그림을 끄고 더 다루지 않는다.
             if (_guest == null)
             {
-                if (_guestSprite.enabled) _guestSprite.enabled = false;
+                if (_guestSprite != null && _guestSprite.enabled) _guestSprite.enabled = false;
                 return;
             }
             bool present = _guest.Present;

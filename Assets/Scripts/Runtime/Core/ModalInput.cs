@@ -14,6 +14,7 @@ namespace EyeMaze
         Clues = 1 << 1,
         Situation = 1 << 2,
         Hologram = 1 << 3,
+        /// <summary>책상 앞에서 쓰는 통화 창. 터미널 대화가 쓴다</summary>
         Call = 1 << 4,
         /// <summary>개발용 디버그 오버레이 창</summary>
         Debug = 1 << 5,

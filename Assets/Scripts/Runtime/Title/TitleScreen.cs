@@ -116,7 +116,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 제목으로 돌아와 다시 시작할 때 앞 게임의 진행이 섞이지 않게 진행 상태를 처음으로 되돌린다.
-        /// 입력값은 없으며, 플래그, 상담 기록, 대화 기록, 다시 하기 기억, 본 기계눈, 추출한 음성을 비운다.
+        /// 입력값은 없으며, 플래그, 상담 기록, 대화 기록, 다시 하기 기억, 본 기계눈, 추출한 음성, 투입구로 받은 눈과 신문을 비운다.
         /// </summary>
         public static void ResetProgress()
         {
@@ -128,6 +128,7 @@ namespace EyeMaze
             VoiceRecordProgress.ResetForNewGame();
             EyeLedgerProgress.ResetForNewGame();
             CrowCaseProgress.ResetForNewGame();
+            ParcelProgress.ResetForNewGame();
         }
     }
 }
