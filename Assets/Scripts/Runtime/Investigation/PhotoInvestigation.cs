@@ -46,6 +46,7 @@ namespace EyeMaze
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
         internal bool Mapping => _workspace.activeSelf;
+        internal int Slot => _route.CurrentSlot;
 
         void Awake()
         {
@@ -73,6 +74,16 @@ namespace EyeMaze
             _toggle.interactable = _shown != null;
             SetMap(_shown != null && (_index < 0 || Mapping));
         }
+
+        /// <summary>사진 창을 다시 열 때 보던 사진 번호 slot과 지도를 보고 있었는지 mapping을 되살린다.</summary>
+        internal void Restore(int slot, bool mapping)
+        {
+            _route.Restore(slot);
+            if (mapping != Mapping) SetMap(mapping);
+        }
+
+        /// <summary>수색 결과가 나왔을 때 열려 있는 사진 창의 지도와 사진 도구를 결과에 맞춘다.</summary>
+        internal void Reload() => SetMap(Mapping);
 
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PHOTOS_PER_STAGE, 0, PHOTOS_PER_STAGE);

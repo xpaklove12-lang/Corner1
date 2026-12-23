@@ -86,6 +86,7 @@ namespace EyeMaze
         private readonly List<int> _found = new List<int>();
         private int _person = NONE;
         private int _photo;
+        private bool _autopsyShown;
         private string _listMessage = "case.identity.start";
         private string _message = "case.identity.guide";
         private bool _searching;
@@ -113,7 +114,11 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!_searching) return;
+            if (!_searching)
+            {
+                if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
+                return;
+            }
             _elapsed += Time.unscaledDeltaTime;
             int stopped = _elapsed < _spinSeconds ? 0 : 1 + (int)((_elapsed - _spinSeconds) / _stopSeconds);
             if (stopped > 0 && stopped >= _found.Count)
@@ -185,6 +190,14 @@ namespace EyeMaze
             _message = Confirmed ? "case.identity.done" : "case.identity.wrong";
             GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
             if (!Confirmed) ClearResult("case.identity.start");
+            else _desktop.UpdateDocument();
+            Refresh();
+        }
+
+        /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
+        private void ShowAutopsy()
+        {
+            if (_person != NONE && !Confirmed) _message = "case.identity.pick";
             Refresh();
         }
 
@@ -223,6 +236,7 @@ namespace EyeMaze
                 _thumbnails[i].Show(i < _photos.Received, i == _photo ? _pickedBorder : _plainBorder);
             }
             _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(_photo) : Strings.Get("case.identity.noPhoto");
+            _autopsyShown = _messenger.AutopsyReceived;
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(_case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
             _search.interactable = usable;

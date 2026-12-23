@@ -72,6 +72,7 @@ namespace EyeMaze
         private float _elapsed;
 
         internal bool AutopsyReceived => _received.Contains(AUTOPSY);
+        internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
         private string Contact => _contacts[_contact];
@@ -176,6 +177,9 @@ namespace EyeMaze
             _input.DeactivateInputField();
             _report.Begin(district);
         }
+
+        /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
+        internal void BringToFront() => _desktop.OpenMessenger();
 
         /// <summary>수사관이 확정한 district와 현장팀의 출동 확인을 해당 대화에 기록한다.</summary>
         internal void Dispatch(string district)

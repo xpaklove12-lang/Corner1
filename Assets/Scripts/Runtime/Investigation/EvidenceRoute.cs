@@ -66,6 +66,7 @@ namespace EyeMaze
         private int _requested;
         private float _elapsed;
         private bool _zoomed;
+        private bool _restored;
 
         internal int CurrentSlot => _slot;
         internal RectTransform PhotoArea => _lens.rectTransform;
@@ -114,7 +115,7 @@ namespace EyeMaze
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>
         private void Display(string flag)
         {
-            bool incoming = _shown == null && _reader.Reading;
+            bool incoming = _shown == null && _reader.Reading && !_restored;
             _shown = flag;
             _zoomed = false;
             _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
@@ -134,7 +135,15 @@ namespace EyeMaze
             }
             ShowPhoto(incoming ? received - 1 : _requested);
             _requested = 0;
+            _restored = false;
             _search.ShowGroup(flag);
+        }
+
+        /// <summary>다시 여는 기록을 받은 연출 없이 보던 사진 번호 slot으로 열게 예약한다.</summary>
+        internal void Restore(int slot)
+        {
+            _requested = slot;
+            _restored = true;
         }
 
         /// <summary>지도에서 고른 판 stage와 사진 번호 slot을 연결하고 해당 사진을 큰 창에 연다.</summary>

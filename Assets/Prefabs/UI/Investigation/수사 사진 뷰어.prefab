@@ -9025,6 +9025,7 @@ GameObject:
   - component: {fileID: 6092341544457237701}
   - component: {fileID: 6298261310506624613}
   - component: {fileID: 7290679995683696360}
+  - component: {fileID: 579055465478955822}
   m_Layer: 5
   m_Name: "\uC218\uC0AC \uC0AC\uC9C4 \uBDF0\uC5B4"
   m_TagString: Untagged
@@ -9099,6 +9100,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &579055465478955822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322467742102958434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b9b3cd43d30cc4438e8db7f4210eeb1, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWindow
+  _titleBar: {fileID: 6369144441665962292}
+  _frontTitle: {fileID: 21300000, guid: 48a4ae7dd1a658848978108c52b9b9b7, type: 3}
+  _backTitle: {fileID: 21300000, guid: 4888412546864db18d70079d04dd2c34, type: 3}
+  _task: {fileID: 0}
+  _taskFrame: {fileID: 0}
+  _taskName: {fileID: 0}
+  _pressedFrame: {fileID: 21300000, guid: 01ba62560494c934fbbb7761d20b1f0e, type: 3}
+  _raisedFrame: {fileID: 21300000, guid: 958a9936419d9814bbd44e47b95c7248, type: 3}
 --- !u!1 &3325701649654499220
 GameObject:
   m_ObjectHideFlags: 0
@@ -14345,7 +14366,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: EyeMaze.CaseDesktop, Assembly-CSharp
-        m_MethodName: ToggleWindow
+        m_MethodName: MinimizeWindow
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
