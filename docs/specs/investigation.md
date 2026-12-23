@@ -37,7 +37,7 @@ flowchart TD
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
-- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
+- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 작업 표시줄은 CRT 안쪽 가장자리까지 채우고, 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
 - 수정체를 열거나 사진 확인 후 다음 판을 받으면 카메라가 실제 렌즈까지 한 번에 다가간다. 진행 중인 판으로 돌아올 때도 도착 즉시 고리를 조작한다. 이때 A는 첫 입력부터 고리를 돌린다.
 - Esc로 직접 축소하면 장비 구도를 유지한다. 렌즈 클릭이나 A, Enter로 다시 확대해도 고리 각도가 유지된다. 수동 확대에 쓴 키는 놓은 뒤부터 회전에 쓴다.
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 수정체 파일을 연다.
@@ -205,7 +205,7 @@ flowchart TD
 
 - 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
-- 착석 카메라 한 대에서 책상과 장비, CRT를 직접 렌더링한다. 모니터의 바탕색과 작업 표시줄은 `CrtSurface`의 곡률과 가장자리 밝기를 사용한다. 장비와 CRT의 입력은 각 월드 캔버스에서 카메라 위치에 따라 전환한다.
+- 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터 모델을 교체하면 유리의 아틀라스 영역과 UV 방향을 맞춘다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(검안서 포함), `파일 보내기`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
@@ -236,7 +236,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-01 | `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.BindGlass`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |

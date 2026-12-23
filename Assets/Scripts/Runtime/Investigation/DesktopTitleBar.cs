@@ -26,7 +26,7 @@ namespace EyeMaze
         public void OnBeginDrag(PointerEventData data)
         {
             if (data.button != PointerEventData.InputButton.Left) return;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, data.pressPosition,
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, data.pointerPressRaycast.screenPosition,
                 data.pressEventCamera, out Vector2 start);
             _offset = (Vector2)_window.localPosition - start;
         }
@@ -35,7 +35,8 @@ namespace EyeMaze
         public void OnDrag(PointerEventData data)
         {
             if (data.button != PointerEventData.InputButton.Left) return;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, data.position,
+            if (!CrtRaycaster.DragPoint(data, out Vector2 pixel)) return;
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, pixel,
                     data.pressEventCamera, out Vector2 point)) return;
             KeepVisible(point + _offset);
         }

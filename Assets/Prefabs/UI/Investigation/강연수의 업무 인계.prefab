@@ -2341,9 +2341,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 3875496851964607288}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
+  m_Script: {fileID: 11500000, guid: dc4ce313a93b48979261ac7e165ed719, type: 3}
   m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Scrollbar
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtScrollbar
   m_Navigation:
     m_Mode: 0
     m_WrapAround: 0
@@ -3915,9 +3915,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6486988812832741496}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
+  m_Script: {fileID: 11500000, guid: 1c240273e5d54e22b6ca66d09736b549, type: 3}
   m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtScrollRect
   m_Content: {fileID: 2196234163927189178}
   m_Horizontal: 0
   m_Vertical: 1

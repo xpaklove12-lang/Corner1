@@ -7521,8 +7521,7 @@ Transform:
   m_LocalPosition: {x: -3.3869774, y: -2.8490803, z: -1.7962316}
   m_LocalScale: {x: 6.750232, y: 6.41757, z: 5.560563}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 971266560}
+  m_Children: []
   m_Father: {fileID: 1057849317}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &350021840
@@ -20660,6 +20659,7 @@ Transform:
   - {fileID: 874121447}
   - {fileID: 2138170363}
   - {fileID: 132895178}
+  - {fileID: 2100987802}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &897914991
@@ -21563,6 +21563,114 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 965707182}
   m_Mesh: {fileID: 4300000, guid: 0d371300ffa12c947a445fff03793b66, type: 2}
+--- !u!1 &2100987801
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2100987802}
+  - component: {fileID: 2100987803}
+  m_Layer: 0
+  m_Name: CRT Camera
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2100987802
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100987801}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -200}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 971266560}
+  m_Father: {fileID: 888039685}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!20 &2100987803
+Camera:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2100987801}
+  m_Enabled: 0
+  serializedVersion: 2
+  m_ClearFlags: 2
+  m_BackGroundColor: {r: 0.019607844, g: 0.043137256, b: 0.08235294, a: 1}
+  m_projectionMatrixMode: 1
+  m_GateFitMode: 2
+  m_FOVAxisMode: 0
+  m_Iso: 200
+  m_ShutterSpeed: 0.005
+  m_Aperture: 16
+  m_FocusDistance: 10
+  m_FocalLength: 50
+  m_BladeCount: 5
+  m_Curvature: {x: 2, y: 11}
+  m_BarrelClipping: 0.25
+  m_Anamorphism: 0
+  m_SensorSize: {x: 36, y: 24}
+  m_LensShift: {x: 0, y: 0}
+  m_NormalizedViewPortRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  near clip plane: 0.2
+  far clip plane: 2
+  field of view: 49
+  orthographic: 1
+  orthographic size: 1.28
+  m_Depth: -10
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 37
+  m_RenderingPath: -1
+  m_TargetTexture: {fileID: 0}
+  m_TargetDisplay: 0
+  m_TargetEye: 3
+  m_HDR: 0
+  m_AllowMSAA: 0
+  m_AllowDynamicResolution: 0
+  m_ForceIntoRT: 0
+  m_OcclusionCulling: 0
+  m_StereoConvergence: 10
+  m_StereoSeparation: 0.022
+--- !u!114 &971266566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971266559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 658acf0fcbdf4bda905b5100095740c0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtDisplay
+  _monitor: {fileID: 350021841}
+  _housing: {fileID: 350021840}
+  _displayShader: {fileID: 4800000, guid: 29481ac2b6204469b425bba51d5d8374, type: 3}
+  _glassAtlas:
+    serializedVersion: 2
+    x: 0.6733
+    y: 0.2148
+    width: 0.1671
+    height: 0.234
+  _viewer: {fileID: 523923671}
+  _capture: {fileID: 2100987803}
+  _pixelsPerUnit: 5
 --- !u!1 &971266559
 GameObject:
   m_ObjectHideFlags: 0
@@ -21577,7 +21685,8 @@ GameObject:
   - component: {fileID: 971266563}
   - component: {fileID: 971266564}
   - component: {fileID: 971266565}
-  m_Layer: 2
+  - component: {fileID: 971266566}
+  m_Layer: 5
   m_Name: "\uBAA8\uB2C8\uD130 \uD654\uBA74"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21592,17 +21701,17 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 971266559}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.5917}
-  m_LocalScale: {x: 0.0023296704, y: 0.0023203124, z: 0.00235}
+  m_LocalPosition: {x: 0, y: 0, z: 1}
+  m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1872406885}
   - {fileID: 973348346}
-  m_Father: {fileID: 350021839}
+  m_Father: {fileID: 2100987802}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.0015, y: 0.6564}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 364, y: 256}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &971266561
@@ -21653,7 +21762,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
-  m_Camera: {fileID: 523923671}
+  m_Camera: {fileID: 2100987803}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -21679,8 +21788,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtSurface
   _glass: {fileID: 971266560}
-  _depth: {x: 7.6, y: 4.2}
-  _inset: {x: 2.5, y: 2.2}
+  _depth: {x: 0, y: 0}
+  _inset: {x: 0, y: 0}
   _edgeShade: 0.4
 --- !u!114 &971266565
 MonoBehaviour:
@@ -21691,9 +21800,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 971266559}
   m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Script: {fileID: 11500000, guid: 75ccd06c7fcd4f3c866401709905c60d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GraphicRaycaster
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtRaycaster
   m_IgnoreReversedGraphics: 1
   m_BlockingObjects: 0
   m_BlockingMask:
@@ -24634,8 +24743,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtSurface
   _glass: {fileID: 971266560}
-  _depth: {x: 7.6, y: 4.2}
-  _inset: {x: 2.5, y: 2.2}
+  _depth: {x: 0, y: 0}
+  _inset: {x: 0, y: 0}
   _edgeShade: 0.19
 --- !u!1 &1137741634
 GameObject:
@@ -47557,8 +47666,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtSurface
   _glass: {fileID: 971266560}
-  _depth: {x: 7.6, y: 4.2}
-  _inset: {x: 2.5, y: 2.2}
+  _depth: {x: 0, y: 0}
+  _inset: {x: 0, y: 0}
   _edgeShade: 0.19
 --- !u!1 &1873487298
 GameObject:
