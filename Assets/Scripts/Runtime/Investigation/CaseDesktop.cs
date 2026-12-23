@@ -30,13 +30,19 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
-        [SerializeField] private CaseNotepad[] _notepads;
+
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
         [SerializeField] private GameObject _openEvidence;
         [SerializeField] private TMP_Text _openLabel;
         [SerializeField] private OptographerStation _station;
         [SerializeField] private string[] _keys;
+        [Header("수신 문서")]
+        [SerializeField] private CaseNotepad[] _notepads;
+        [SerializeField, Min(0f)] private float _compareGap = 12f;
+        [SerializeField] private Button[] _receivedButtons;
+        [SerializeField] private TMP_Text[] _receivedLabels;
+        private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
         // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
@@ -51,7 +57,6 @@ namespace EyeMaze
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
-        private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
 
         void Awake()
         {
@@ -60,6 +65,11 @@ namespace EyeMaze
             {
                 pad.Bind(this);
                 _windows.Add(pad.Window);
+            }
+            for (int i = 0; i < _receivedButtons.Length; i++)
+            {
+                int slot = i;
+                _receivedButtons[i].onClick.AddListener(() => OpenNotepad(_messenger.ReceivedDocuments[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
@@ -171,6 +181,8 @@ namespace EyeMaze
         /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
         private void MarkFront()
         {
+            bool canCompare = _notepads.Count(pad => pad.Window.IsShown) >= 2;
+            foreach (CaseNotepad pad in _notepads) pad.SetCompareEnabled(canCompare);
             foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
             EventSystem.current.SetSelectedGameObject(null);
         }
@@ -238,6 +250,31 @@ namespace EyeMaze
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
         }
 
+        /// <summary>현재 문서 current와 직전에 본 문서를 창 너비와 설정한 간격에 맞춰 좌우에 놓는다.</summary>
+        internal void CompareDocuments(DesktopWindow current)
+        {
+            DesktopWindow other = _shown.Last(window => window != current && _notepads.Any(pad => pad.Window == window));
+            RectTransform left = (RectTransform)other.transform;
+            RectTransform right = (RectTransform)current.transform;
+            float gap = Mathf.Clamp(_compareGap, 0f, ((RectTransform)left.parent).rect.width - left.rect.width - right.rect.width);
+            left.anchoredPosition = new Vector2(-(left.rect.width + gap) / 2f, left.anchoredPosition.y);
+            right.anchoredPosition = new Vector2((right.rect.width + gap) / 2f, left.anchoredPosition.y);
+            Raise(other);
+            Raise(current);
+        }
+
+        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
+        internal void RefreshReceived()
+        {
+            bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
+            for (int i = 0; i < _receivedButtons.Length; i++)
+            {
+                bool show = visible && i < _messenger.ReceivedDocuments.Count;
+                _receivedButtons[i].gameObject.SetActive(show);
+                if (show) _receivedLabels[i].text = Day.Text(_messenger.ReceivedDocuments[i] + ".file");
+            }
+        }
+
         /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
         internal void OpenNotepad(string id)
         {
@@ -294,6 +331,7 @@ namespace EyeMaze
         /// <summary>문서 key의 제목과 본문을 기록 열람 창에 적는다. 피해자 기록에는 확정한 신원을 덧붙인다.</summary>
         private void WriteDocument(string key)
         {
+            RefreshReceived();
             _title.text = Day.Text(key);
             _body.text = Day.Text(key + ".body");
             if (key == "case.profile" && _identity.Confirmed)

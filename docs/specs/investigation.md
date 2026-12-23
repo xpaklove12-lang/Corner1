@@ -52,6 +52,7 @@ flowchart TD
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 휠, 드래그, 세로 스크롤바로 대화 기록을 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다. “최신 대화”나 “새 메시지”를 누르면 끝으로 이동한다.
 - 거절한 파일은 다시 요청할 수 있다. 파일 보내기에서 받은 문서와 확보한 단서 또는 결론을 고른다. 수신인과 본문을 확인하고 보내면 전송 상태와 동료의 수신 확인이 표시된다.
 - 사진, 인계, 내부망 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
+- 내 문서 아래에는 이번 플레이에서 수신을 마친 조사기록과 소견서, 검안서가 수신 순서대로 나타난다. 파일 이름을 누르면 메모장으로 다시 열린다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
 ### 판독 결과와 단서 조합 (CASE-03)
@@ -151,6 +152,7 @@ flowchart TD
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
 - 작업 표시줄에는 연 순서대로 일반 창은 폭 144, 메모장은 폭 102의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
 - 소포 조사기록, 감식 소견서, 검안서는 각각 독립된 메모장으로 열린다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 쪽이 앞으로 오고, 메모장에서 Esc를 누르면 해당 창만 닫힌다.
+- 메모장이 두 개 이상 보일 때 ‘나란히 보기’를 누르면 직전에 본 문서가 왼쪽, 현재 문서가 오른쪽에 놓인다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
 - 새 사진을 받으면 사진 창이 맨 앞에 온다. 판독 중이 아닐 때 사진 창의 닫기는 그 창만 닫는다.
 - 신원 확인 창을 연 채 검안서를 받으면 특징이 바로 적힌다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
@@ -186,7 +188,7 @@ flowchart TD
 
 ### 문서 쪽 넘김 (CASE-14)
 
-여러 쪽인 문서는 아래에 이전과 다음 단추가 나온다. 메모장은 제목 줄에, 전송 미리보기는 아래에 쪽 번호를 표시한다. 닫은 문서를 새로 열면 첫 쪽부터 보인다.
+메모장과 사건 기록 본문은 크기 20에 획을 굵게 표시한다. 여러 쪽인 문서는 아래에 이전과 다음 단추가 나온다. 메모장은 제목 줄에, 전송 미리보기는 아래에 쪽 번호를 표시한다. 닫은 문서를 새로 열면 첫 쪽부터 보인다.
 
 ### 마지막 판의 분광과 굴절 (CASE-08)
 
@@ -240,7 +242,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
+| CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
@@ -256,5 +258,5 @@ flowchart TD
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-22 | `CaseDesktop.CompareDocuments`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |

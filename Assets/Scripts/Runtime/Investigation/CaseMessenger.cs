@@ -71,6 +71,9 @@ namespace EyeMaze
         private string _pending;
         private float _elapsed;
 
+        private readonly List<string> _documents = new List<string>();
+
+        internal IReadOnlyList<string> ReceivedDocuments => _documents;
         internal bool AutopsyReceived => _received.Contains(AUTOPSY);
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
@@ -123,6 +126,8 @@ namespace EyeMaze
             {
                 Current.Receipt = Receipt.Saved;
                 _received.Add(Current.File);
+                _documents.Add(Current.File);
+                _desktop.RefreshReceived();
                 Append(Strings.Get("case.saved") + "   " + _pending);
             }
             else
