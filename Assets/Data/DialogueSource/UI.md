@@ -1172,6 +1172,10 @@ T3 차고
 
 오른 손목 시계 자국
 
+## ui case.identity.handover
+
+메신저에서 업무 인계를 마치면 검색할 수 있습니다.
+
 ## ui case.identity.start
 
 검색 조건을 고르고 검색을 누르세요.

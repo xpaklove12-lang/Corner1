@@ -93,7 +93,11 @@ namespace EyeMaze
             _changedFrame = Time.frameCount;
             _title.text = Strings.Get("case.photos") + "  -  " + Day.Number;
             _caption.text = Strings.Get(Reading ? "case.recover" : "case.archive");
-            if (FileCount == 0) _body.text = "";
+            if (FileCount == 0)
+            {
+                _body.text = "";
+                RestoreAction();
+            }
             _search.Refresh();
         }
 

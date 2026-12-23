@@ -90,6 +90,7 @@ namespace EyeMaze
         private int _person = NONE;
         private int _photo;
         private bool _autopsyShown;
+        private bool _awaitingHandover;
         private string _listMessage = "case.identity.start";
         private string _message = "case.identity.guide";
         private bool _searching;
@@ -118,6 +119,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (_awaitingHandover && !_desktop.AwaitingHandover) Refresh();
             if (!_searching)
             {
                 if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
@@ -226,7 +228,8 @@ namespace EyeMaze
         /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
         private void Refresh()
         {
-            bool usable = !Confirmed && !_searching;
+            _awaitingHandover = _desktop.AwaitingHandover;
+            bool usable = !_awaitingHandover && !Confirmed && !_searching;
             int slot = 0;
             for (int category = 0; category < _picks.Length; category++)
             {
@@ -235,7 +238,7 @@ namespace EyeMaze
             }
             for (int i = 0; i < _rows.Length; i++)
                 _rows[i].Show(i < _found.Count ? Case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
-            _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_listMessage);
+            _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_awaitingHandover ? "case.identity.handover" : _listMessage);
             _note.text = _person == NONE ? "" : Case.NoteOf(_person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
@@ -251,7 +254,7 @@ namespace EyeMaze
             _submit.gameObject.SetActive(!dayOver);
             _finishDay.SetActive(dayOver);
             _submit.interactable = usable && _person != NONE && _messenger.AutopsyReceived;
-            _status.text = Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);
+            _status.text = _awaitingHandover ? "" : Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);
         }
     }
 }

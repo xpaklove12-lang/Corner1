@@ -5075,6 +5075,14 @@ PrefabInstance:
       propertyPath: _taskbar
       value:
       objectReference: {fileID: 2244617318049594431}
+    - target: {fileID: 1454449027317667286, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2644208027345140398, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 594
+      objectReference: {fileID: 0}
     - target: {fileID: 7020559407441706628, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -5423,7 +5431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2540895663556464988, guid: 38b01a515336bee448746566cb593323, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 274.5
+      value: 144
       objectReference: {fileID: 0}
     - target: {fileID: 2540895663556464988, guid: 38b01a515336bee448746566cb593323, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5459,7 +5467,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2540895663556464988, guid: 38b01a515336bee448746566cb593323, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 169.5
+      value: 104.25
       objectReference: {fileID: 0}
     - target: {fileID: 2540895663556464988, guid: 38b01a515336bee448746566cb593323, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

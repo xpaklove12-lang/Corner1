@@ -226,25 +226,15 @@ namespace EyeMaze
         /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다.</summary>
         public void OpenPhotos()
         {
-            if (_handover.Pending)
-            {
-                OpenMessenger();
-                return;
-            }
             // 수사 사진 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photoWindow, Strings.Get("case.photos"));
             _reader.ShowFiles();
         }
 
-        /// <summary>신원 확인 아이콘을 누르면 실종자 명단과 단서를 대조하는 창을 연다. 인계 중이면 메신저를 연다.</summary>
+        /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
         public void OpenIdentity()
         {
-            if (_handover.Pending)
-            {
-                OpenMessenger();
-                return;
-            }
             // 신원 확인 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, Strings.Get("case.identity"));

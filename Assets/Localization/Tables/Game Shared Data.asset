@@ -1001,6 +1001,10 @@ MonoBehaviour:
     m_Key: case.identity.body2
     m_Metadata:
       m_Items: []
+  - m_Id: 4095058190
+    m_Key: case.identity.handover
+    m_Metadata:
+      m_Items: []
   - m_Id: 4095049906
     m_Key: case.identity.start
     m_Metadata:
