@@ -6,7 +6,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 상담 기록 화면에 보이는 사람 한 명의 정보.
-    /// 이름, 기본 정보, 상담 기록 글은 UI 글 표(Loc/UI.csv)의 key로 두고, 얼굴 사진은 그림으로 둔다.
+    /// 이름, 기본 정보, 상담 기록 글은 UI 글 표(Game 표)의 key로 두고, 얼굴 사진은 그림으로 둔다.
     /// </summary>
     [CreateAssetMenu(menuName = "EyeMaze/Hologram Profile", fileName = "HologramProfile")]
     public class HologramProfile : ScriptableObject

@@ -26,7 +26,7 @@ namespace EyeMaze
 
         [Header("연결")]
         [Tooltip("조합 의문·결론·대화 심정 문구를 읽는 대사 CSV. 비우면 각 단계 인스펙터의 글을 쓴다")]
-        [SerializeField] private TextAsset _dialogueCsv;
+        [SerializeField] private GameDataTable _dialogueCsv;
         [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
         [Tooltip("눈을 비추는 카메라")]

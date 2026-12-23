@@ -38,7 +38,7 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("useScriptLines")] private bool _useScriptLines = true;
         [SerializeField, FormerlySerializedAs("lines"), TextArea(1, 3)] private List<string> _lines = DefaultLines();
         [Tooltip("지정하면 Play 때 이 대사 파일의 @wake 줄을 독백으로 쓰고, lines와 useScriptLines는 무시한다")]
-        [SerializeField] private TextAsset _dialogueCsv;
+        [SerializeField] private GameDataTable _dialogueCsv;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("group")] private CanvasGroup _group;
@@ -310,7 +310,7 @@ namespace EyeMaze
         private void SyncLines()
         {
             if (!_useScriptLines) return;
-            // Loc/UI.csv에 opening 줄들이 있으면 그걸 쓴다 (Play 중에만, 씬은 바꾸지 않음).
+            // Game 표에 opening 줄들이 있으면 그걸 쓴다 (Play 중에만, 씬은 바꾸지 않음).
             List<string> csv = Application.isPlaying ? Strings.Lines("opening") : null;
             if (csv != null) { _lines = csv; return; }
             List<string> d = DefaultLines();

@@ -74,7 +74,8 @@ namespace EyeMaze
                 get
                 {
                     if (!_columns.TryGetValue(column, out int i) || i >= _cells.Count) return "";
-                    return _cells[i].Trim();
+                    string value = _cells[i].Trim();
+                    return value.StartsWith("loc:", StringComparison.Ordinal) ? Strings.Localized(value.Substring(4)) : value;
                 }
             }
 
@@ -135,36 +136,23 @@ namespace EyeMaze
             }
         }
 
-        private static readonly UTF8Encoding StrictUtf8 = new UTF8Encoding(false, true);
-
         /// <summary>
-        /// 바이트를 UTF-8로 읽는다. UTF-8이 아니면(엑셀 기본 저장 CP949 등) 실패한다.
-        /// bytes를 사용하며, 성공하면 BOM을 뺀 글을 text에 쓰고 true를 반환한다.
+        /// Unity 자산에 저장된 표의 행을 이름 있는 CSV 행으로 바꾼다.
+        /// asset의 Columns와 Rows를 사용하며, 행 목록을 반환한다.
         /// </summary>
-        public static bool TryDecodeUtf8(byte[] bytes, out string text)
+        public static List<Row> Read(GameDataTable asset, List<string> errors)
         {
-            text = "";
-            if (bytes == null) return false;
-            int start = bytes.Length >= 3 && bytes[0] == 0xEF && bytes[1] == 0xBB && bytes[2] == 0xBF ? 3 : 0;
-            try { text = StrictUtf8.GetString(bytes, start, bytes.Length - start); return true; }
-            catch (DecoderFallbackException) { return false; }
+            var rows = new List<Row>();
+            if (asset == null || asset.Columns.Count == 0) return rows;
+            var columns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < asset.Columns.Count; i++)
+                if (!string.IsNullOrWhiteSpace(asset.Columns[i]) && !columns.ContainsKey(asset.Columns[i])) columns.Add(asset.Columns[i], i);
+            for (int i = 0; i < asset.Rows.Count; i++)
+                rows.Add(new Row(columns, new List<string>(asset.Rows[i].Cells), i + 2));
+            return rows;
         }
 
-        /// <summary>
-        /// TextAsset을 UTF-8 CSV로 읽는다.
-        /// asset을 사용하며, 줄 목록을 반환하고 문제가 있으면 errors에 남긴다.
-        /// </summary>
-        public static List<Row> Read(TextAsset asset, List<string> errors)
-        {
-            if (asset == null) return new List<Row>();
-            if (!TryDecodeUtf8(asset.bytes, out string text))
-            {
-                errors.Add($"{asset.name}.csv 가 UTF-8이 아니다. 엑셀이면 '다른 이름으로 저장 → CSV UTF-8(쉼표로 분리)'로 저장해 주세요.");
-                return new List<Row>();
-            }
-            return Parse(text, errors);
-        }
-
+#if UNITY_EDITOR
         /// <summary>
         /// CSV 글을 줄 목록으로 나눈다.
         /// text를 사용하며, 머리글을 뺀 줄 목록을 반환한다.
@@ -241,5 +229,6 @@ namespace EyeMaze
                 yield return (cells, rowLine);
             }
         }
+#endif
     }
 }

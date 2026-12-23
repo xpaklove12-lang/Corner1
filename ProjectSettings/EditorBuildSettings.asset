@@ -14,5 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/CoreLoop/Investigation.unity
     guid: a2c6d93db2ebc294db005d69dcc91026
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 542237a732236e0498e4e493711949b4, type: 2}
+    com.unity.localization.settings: {fileID: 11400000, guid: 49647c24542fc264dac1027e2ff1038d, type: 2}
   m_UseUCBPForAssetBundles: 0

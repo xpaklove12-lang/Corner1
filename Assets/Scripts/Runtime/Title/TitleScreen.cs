@@ -48,6 +48,7 @@ namespace EyeMaze
             RefreshTexts();
             _startButton.onClick.AddListener(StartGame);
             _optionsButton.onClick.AddListener(OpenOptions);
+            _options.OpenRequested += OpenOptions;
         }
 
         void Start()
@@ -60,6 +61,7 @@ namespace EyeMaze
             Loc.LanguageChanged -= RefreshTexts;
             _startButton.onClick.RemoveListener(StartGame);
             _optionsButton.onClick.RemoveListener(OpenOptions);
+            _options.OpenRequested -= OpenOptions;
         }
 
         void Update()

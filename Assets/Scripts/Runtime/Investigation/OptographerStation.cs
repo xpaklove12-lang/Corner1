@@ -54,6 +54,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             if (_terminal.activeSelf) return;
             if (_moving)
             {
@@ -67,7 +68,11 @@ namespace EyeMaze
                 _desktop.OpenMonitor();
                 return;
             }
-            if (_focused ? kb.escapeKey.wasPressedThisFrame : kb.enterKey.wasPressedThisFrame) ChangeView();
+            if (_focused ? kb.escapeKey.wasPressedThisFrame : kb.enterKey.wasPressedThisFrame)
+            {
+                if (_focused) OptionsWindow.ConsumeEscape();
+                ChangeView();
+            }
         }
 
         /// <summary>시점 view의 화각과 장비까지의 거리로 렌즈가 차지하는 화면 배율을 반환한다.</summary>

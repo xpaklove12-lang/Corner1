@@ -1,32 +1,32 @@
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
     /// <summary>
-    /// 코드가 글을 넣지 않는 고정 라벨에 붙여 Loc/UI.csv key의 현재 언어 글을 넣는다.
-    /// 켜질 때와 현재 언어가 바뀔 때 글을 다시 넣는다. 씬에 적힌 글은 편집용 미리보기로만 남는다.
+    /// Unity Localization String Table 항목을 고정 라벨에 표시한다.
+    /// _localizedString을 사용하며, Locale이 바뀌면 _label의 글을 바꾼다.
     /// </summary>
     public class LocalizedLabel : MonoBehaviour
     {
         [Header("글")]
         [Tooltip("글을 넣을 uGUI Text")]
         [SerializeField] private Text _label;
-        [Tooltip("Loc/UI.csv의 key")]
-        [SerializeField] private string _key = "";
+        [Tooltip("Game String Table의 문구")]
+        [SerializeField] private LocalizedString _localizedString = new LocalizedString();
 
         void OnEnable()
         {
-            Loc.LanguageChanged += Refresh;
-            Refresh();
+            _localizedString.StringChanged += SetText;
         }
 
-        void OnDisable() => Loc.LanguageChanged -= Refresh;
+        void OnDisable() => _localizedString.StringChanged -= SetText;
 
         /// <summary>
-        /// key의 현재 언어 글을 라벨에 넣는다.
-        /// _key를 사용하며, _label의 글을 바꾼다.
+        /// Unity Localization에서 받아온 글을 라벨에 넣는다.
+        /// value를 사용하며, _label의 글을 바꾼다.
         /// </summary>
-        public void Refresh() => _label.text = Strings.Get(_key);
+        private void SetText(string value) => _label.text = value;
     }
 }

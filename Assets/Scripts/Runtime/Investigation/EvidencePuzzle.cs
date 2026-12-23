@@ -98,9 +98,11 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             Keyboard keys = Keyboard.current;
             if (InScope && keys != null && (keys.escapeKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame))
             {
+                if (keys.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
                 LeaveScope();
                 return;
             }

@@ -11,7 +11,7 @@ namespace EyeMaze
         private enum View { Closed, Fragment }
 
         [Header("기억 조각")]
-        [SerializeField] private TextAsset _definitions;
+        [SerializeField] private FlagDefinitions _definitions;
         [SerializeField] private PupilVoice _voice;
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
@@ -51,6 +51,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             Keyboard keys = Keyboard.current;
             if (keys == null) return;
             if (_desktop.AtDesk)

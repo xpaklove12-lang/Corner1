@@ -54,7 +54,9 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             if (!_playing) return;
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
             float dt = Time.unscaledDeltaTime;
             _time += dt;
             ShowFrame(Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), _frameCount - 1));

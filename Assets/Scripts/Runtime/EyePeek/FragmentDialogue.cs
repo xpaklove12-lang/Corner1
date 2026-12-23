@@ -10,14 +10,14 @@ namespace EyeMaze
 {
     /// <summary>
     /// 눈 실험의 대화를 공통 대화 화면(DialogueUI)에 넘기는 IDialogueHost. 지금 보일 글, 말하는 사람, 선택지를 대화 화면에 주고, 글 넘기기와 숫자 키를 받는다.
-    /// 조각 설명은 플래그를 받아 Flags.csv의 글을 문장마다 한 장씩 파편 조사 글로 보이고, 마지막 장을 넘기면 대화 칸을 내린다.
+    /// 조각 설명은 플래그를 받아 플래그 정의의 글을 문장마다 한 장씩 파편 조사 글로 보이고, 마지막 장을 넘기면 대화 칸을 내린다.
     /// 내담자와의 대화는 Say로 한 줄씩, Ask로 글과 선택지를 함께 보이며, 넘겨도 대화 칸을 올린 채 다음 줄을 기다린다. 보인 줄과 고른 말은 대화 기록에 남긴다.
     /// </summary>
     public class FragmentDialogue : MonoBehaviour, IDialogueHost
     {
         [Header("연결")]
         [Tooltip("조각의 설명을 읽는 플래그 표")]
-        [SerializeField] private TextAsset _flagsCsv;
+        [SerializeField] private FlagDefinitions _flagsCsv;
         [Tooltip("공통 UI의 대화 판. 다 올라오기 전의 누름은 넘기기로 치지 않고, 다른 화면 글이 비켜 설 자리를 잴 때 쓴다")]
         [SerializeField] private RisingPanel _panel;
         [Tooltip("공통 UI의 대화 판 글. 한 글자씩 찍히는 중인지 볼 때 쓴다")]

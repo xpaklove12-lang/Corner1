@@ -148,7 +148,7 @@ namespace EyeMaze
             }
             WriteBaseline(snapshot, text);
             Declined.Remove(snapshot);
-            return $"시나리오 {Path.GetFileName(snapshot)}를 가져왔다 ({string.Join(", ", parsed.FileOrder)}). 게임 CSV는 \"게임에 반영\"을 눌러야 바뀐다.";
+            return $"시나리오 {Path.GetFileName(snapshot)}를 가져왔다 ({string.Join(", ", parsed.FileOrder)}). 게임 자산은 \"게임에 반영\"을 눌러야 바뀐다.";
         }
 
         /// <summary>
