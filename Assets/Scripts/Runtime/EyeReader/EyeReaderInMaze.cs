@@ -63,7 +63,7 @@ namespace EyeMaze
         private int _clueCount;
         private float _clueLetters;
         private float _clueTimer;
-        // 조사 글이 뜬 때부터 빛 가루가 막대에 다 모일 때까지인지
+        // 조사 글이나 기억 그림이 뜬 때부터 빛 가루가 막대에 다 모일 때까지인지
         private bool _inspecting;
         private readonly StringBuilder _builder = new StringBuilder();
 
@@ -176,15 +176,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 연습에서는 오른쪽 창을 꺼내지 않는다.
-        /// 조사 글이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
+        /// 조사 글이 떠 있는 동안에는 아래 창을, 조사 글이나 기억 그림을 넘겨 조사가 끝나 빛 가루가 막대로 모이고 단서를 읽는 동안에는 오른쪽 창을 꺼내 둔다. 연습에서는 오른쪽 창을 꺼내지 않는다.
+        /// 조사 글이나 기억 그림이 떠 있는지, 조각 장면과 단서 읽기가 이어지는지를 사용하며, _inspecting과 두 창이 나와 있는지를 바꾼다.
         /// </summary>
         private void TickWindows()
         {
-            if (_note.IsOpen) _inspecting = true;
+            bool reading = _note.IsOpen || _pupilVoice.IsPictureOpen;
+            if (reading) _inspecting = true;
             else if (!_pupilVoice.IsPlaying) _inspecting = false;
             _noteWindow.SetShown(_note.IsOpen);
-            _window.SetShown(FromReader && ((_inspecting && !_note.IsOpen) || _puzzle.HoldAfterClear));
+            _window.SetShown(FromReader && ((_inspecting && !reading) || _puzzle.HoldAfterClear));
         }
 
         /// <summary>

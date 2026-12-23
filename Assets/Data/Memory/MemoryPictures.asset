@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8243702b1ceb469895be5cca4310607d, type: 3}
+  m_Name: MemoryPictures
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryPictureSet
+  _entries:
+  - _flag: eye01_engine
+    _frames: {fileID: 2800000, guid: b740aa2e267c4290b1e3955b699b28ae, type: 3}
+    _small: {fileID: 2800000, guid: 958cd64e35a64c228ce926e5460b2e7c, type: 3}
+  - _flag: eye01_pipe
+    _frames: {fileID: 2800000, guid: 53568bf1262d47bfadba7f9508afe54c, type: 3}
+    _small: {fileID: 2800000, guid: f5280692b298458b978c5dafa86112fc, type: 3}
+  - _flag: eye01_bread_wrap
+    _frames: {fileID: 2800000, guid: 0cb5a19b4bbd483ab54d87d3e617dd49, type: 3}
+    _small: {fileID: 2800000, guid: 8aec9730137f4f0d8cd527d1af894b1c, type: 3}
+  - _flag: eye01_floor
+    _frames: {fileID: 2800000, guid: d34b3f95e549416a862e6a4a6e59fa52, type: 3}
+    _small: {fileID: 2800000, guid: ae5b91ea14a74a07a6d788b7b7edc7b2, type: 3}
+  - _flag: eye01_bell
+    _frames: {fileID: 2800000, guid: ca952aca419944cfb985c503302b2075, type: 3}
+    _small: {fileID: 2800000, guid: 33555a05da154d60bbbfda788ab5a3be, type: 3}
+  - _flag: eye01_train
+    _frames: {fileID: 2800000, guid: db15e7029f054b828ca3c849e7e01692, type: 3}
+    _small: {fileID: 2800000, guid: f38dcd4c0b784f849d15fab544d83f23, type: 3}
+  - _flag: eye02_desk
+    _frames: {fileID: 2800000, guid: 474fb6c7ffe44426bfdce0999441b525, type: 3}
+    _small: {fileID: 2800000, guid: 56cbec04a6834594acef7f476ede3965, type: 3}
+  - _flag: eye02_reader
+    _frames: {fileID: 2800000, guid: 5cc726c4ff78449d86ea2606a7ea0e0b, type: 3}
+    _small: {fileID: 2800000, guid: f855298684d949c792f6976d24759646, type: 3}
+  - _flag: eye02_alley
+    _frames: {fileID: 2800000, guid: e6395b0e37e14d4e827aa783918230e0, type: 3}
+    _small: {fileID: 2800000, guid: 83fa46615694409985c91fbc8f87dd55, type: 3}

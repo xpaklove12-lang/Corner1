@@ -10,6 +10,7 @@ namespace EyeMaze
     /// <summary>
     /// 링 미로가 부서진 빈 눈에서 마음의 목소리와 조각을 보여 준다. 동공에서 속마음 글이 한 줄씩 나와 눈 둘레를 떠다니고,
     /// 동공이 깨지며 드러난 구슬(PupilSeal에서 넘겨받음)이 조각 크기로 줄어 일렁이는 동안 공통 대화 칸(FragmentDialogue를 거쳐)에 Flags.csv에 적힌 그 조각의 설명이 이름 칸 없이 나온다.
+    /// 기억 그림이 있는 조각은 그림이 먼저 눈 안에 펼쳐지고(MemoryPicture), 그 둘레에 목소리가 나온 뒤 설명이 나온다.
     /// 대화창을 넘기면 목소리가 옅어지고 조각이 파편 칸으로 날아가 칸이 채워진다. 빛 가루가 이어져 있으면 칸 대신 조각이 가루로 흩날려 막대로 모인다.
     /// 내담자에게 들켰을 때는 떠다니던 목소리가 붉게 변해 떨다가 글자마다 흩어지며 깨진다(ShatterChorus).
     /// 플레이어가 Play로 시작하고 IsPlaying으로 끝났는지 본다. 글과 칸, 대화창은 씬에 둔 UI를 참조만 한다.
@@ -48,6 +49,8 @@ namespace EyeMaze
         [SerializeField] private FragmentDialogue _dialogue;
         [Tooltip("조각의 설명을 대화창 대신 적는 칸. 비워 두면 대화창을 쓴다")]
         [SerializeField] private FragmentNote _note;
+        [Tooltip("기억 그림이 있는 조각에서 목소리와 설명보다 먼저 펼치는 그림. 비워 두면 그림 없이 진행한다")]
+        [SerializeField] private MemoryPicture _picture;
 
         [Header("문구")]
         [Tooltip("스테이지 순서대로의 마음의 목소리와 조각 플래그")]
@@ -70,6 +73,10 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _lineShimmer = 0.25f;
         [Tooltip("글 아래 끝이 다 올라온 대화창(이름 칸 포함) 위쪽 끝에서 떨어지는 거리 (미로 바깥 반지름에 대한 비율). 대화창이 없을 때도 글은 처음부터 그 위에만 놓인다")]
         [SerializeField, Min(0f)] private float _dialogueGap = 0.03f;
+        [Tooltip("기억 그림 둘레에 나오는 글이 그림 가장자리에서 떨어지는 거리 (미로 바깥 반지름에 대한 비율)")]
+        [SerializeField, Min(0f)] private float _pictureGap = 0.03f;
+        [Tooltip("기억 그림 둘레에 글이 서는 방향(도). 0이 오른쪽, 90이 위쪽이다. 순서가 줄 순서이고, 아래쪽은 조사 글 창과 겹치므로 비워 둔다")]
+        [SerializeField] private float[] _pictureAngles = { 90f, 20f, 160f };
 
         [Header("조각")]
         [Tooltip("마지막 줄이 나오기 시작한 뒤 대화창이 올라오기까지의 시간(초)")]
@@ -184,6 +191,10 @@ namespace EyeMaze
         private readonly List<float> _trailTimes = new List<float>();
         private readonly List<float> _trailFades = new List<float>();
         private bool _arrived;
+        // 이번 장면의 목소리 시작 순간을 알렸는지
+        private bool _voiceNoted;
+        // 이번 장면에서 조각의 설명을 띄웠는지
+        private bool _textOpened;
         // 칸이 커지는 장면 경과 시간(음수면 재생 중 아님)
         private float _popT = -1f;
         private int _popSlot;
@@ -202,6 +213,9 @@ namespace EyeMaze
 
         /// <summary>목소리와 조각 장면이 아직 나오는 중인지</summary>
         public bool IsPlaying => _phase != Phase.Idle;
+
+        /// <summary>조각의 기억 그림이 눈 안에 떠 있는지</summary>
+        public bool IsPictureOpen => _picture != null && _picture.IsOpen;
 
         /// <summary>얻은 순서대로 모은 조각 플래그들. 조합에 쓴 조각도 남는다</summary>
         public IReadOnlyList<string> Collected => _collected;
@@ -226,7 +240,12 @@ namespace EyeMaze
         private float EyeRadius => _eyeCenter != null ? _eyeRadius : _maze.MazeOuterRadius;
         // 목소리 줄 수와 대화창이 올라오는 시각
         private int LineCount => _stages[_stage].Lines.Count;
-        private float ReadAt => Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
+        private float ReadAt => HasPicture ? _shrinkSeconds : Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
+        // 이번 스테이지의 조각에 기억 그림이 있는지. 있으면 그림이 먼저 펼쳐지고 목소리가 그 뒤에 나온다.
+        private bool HasPicture => _picture != null && _picture.Has(_stages[_stage].Flag);
+        // 첫 목소리가 나오는 시각과, 기억 그림이 있을 때 조각의 설명이 나오는 시각
+        private float VoiceAt => HasPicture ? ReadAt + _picture.OpenSeconds : 0f;
+        private float PictureTextAt => VoiceAt + Mathf.Max(0, LineCount - 1) * _lineInterval + _readDelay;
         // 압축이 끝난 뒤 빛이 칸이나 막대에 닿기까지의 시간
         private float DeliverSeconds => _dust != null ? _dust.Duration : _flySeconds;
         // 조각의 설명이 떠 있는지
@@ -286,8 +305,8 @@ namespace EyeMaze
             // 동공이 깨지며 드러난 구슬을 같은 자리와 크기에서 이어 받는다. 동공을 깨지 않는 퍼즐에서는 작게 맺혀 커진다.
             _startSize = GrowsFragment ? 0f : _seal.TakeOrb();
             _phase = Phase.Emerging;
-            // 목소리 시작 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
-            GameFx.NoteMoment(FxMoments.RING_VOICE_START);
+            _voiceNoted = false;
+            _textOpened = false;
             Advance(0f);
         }
 
@@ -664,20 +683,22 @@ namespace EyeMaze
 
         /// <summary>
         /// 조각의 설명을 띄운다. 적는 칸이 있으면 그 칸에, 없으면 대화창에 띄운다.
-        /// flag를 사용하며, 칸이나 대화창의 글을 바꾼다.
+        /// flag를 사용하며, 칸이나 대화창의 글과 _textOpened를 바꾼다.
         /// </summary>
         private void OpenText(string flag)
         {
+            _textOpened = true;
             if (_note != null) _note.Open(flag);
             else _dialogue.Open(flag);
         }
 
         /// <summary>
-        /// 떠 있는 조각의 설명을 바로 지운다.
-        /// 입력값은 없으며, 칸이나 대화창의 글을 바꾼다.
+        /// 떠 있는 조각의 기억 그림과 설명을 바로 지운다.
+        /// 입력값은 없으며, 기억 그림과 칸이나 대화창의 글을 바꾼다.
         /// </summary>
         private void CloseText()
         {
+            if (IsPictureOpen) _picture.Hide();
             if (_note != null) _note.Close();
             else _dialogue.HideNow();
         }
@@ -695,22 +716,38 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 빛으로 압축해 파편 칸으로 보내고 그 칸에 조각을 나타낸다.
-        /// dt, Anchor(없으면 미로의 자리)와 미로의 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, 글과 조각, 대화창, 칸을 바꾼다.
+        /// 장면을 한 프레임 진행한다. 목소리가 나와 떠다니고, 조각이 맺히면 대화창을 올리며, 기억 그림이 있는 조각은 그림을 먼저 펼친 뒤 목소리와 대화창을 차례로 꺼내고, 읽는 동안 넘기기 입력을 받고, 넘긴 뒤에는 빛으로 압축해 파편 칸으로 보내고 그 칸에 조각을 나타낸다.
+        /// dt, Anchor(없으면 미로의 자리)와 미로의 바깥 반지름, 장면 설정을 사용하며, _t, _leaveT, _phase, _voiceNoted, 글과 조각, 기억 그림, 대화창, 칸을 바꾼다.
         /// </summary>
         private void Advance(float dt)
         {
             _t += dt;
+            if (!_voiceNoted && _t >= VoiceAt)
+            {
+                // 목소리 시작 순간을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
+                _voiceNoted = true;
+                GameFx.NoteMoment(FxMoments.RING_VOICE_START);
+            }
             Transform maze = EyeCenter;
             Vector2 pupil = ToCanvas(Anchor ?? maze.position);
             float unit = Vector2.Distance(pupil, ToCanvas(maze.position + maze.TransformVector(Vector3.right * EyeRadius)));
 
             if (_phase == Phase.Emerging && _t >= ReadAt)
             {
-                OpenText(_stages[_stage].Flag);
+                if (HasPicture) _picture.Open(_stages[_stage].Flag);
+                else OpenText(_stages[_stage].Flag);
                 _phase = Phase.Reading;
             }
-            else if (_phase == Phase.Reading && !IsTextOpen) BeginLeaving(pupil, unit);
+            else if (_phase == Phase.Reading && !_textOpened)
+            {
+                if (_t >= PictureTextAt) OpenText(_stages[_stage].Flag);
+            }
+            else if (_phase == Phase.Reading && !IsTextOpen)
+            {
+                // 설명을 넘기면 그림이 조각으로 줄어든 뒤에 조각이 떠난다.
+                if (IsPictureOpen) _picture.Close();
+                else BeginLeaving(pupil, unit);
+            }
 
             float voiceAlpha = 1f;
             if (_phase == Phase.Leaving)
@@ -719,6 +756,7 @@ namespace EyeMaze
                 voiceAlpha = 1f - Mathf.Clamp01(_leaveT / _voiceFadeSeconds);
             }
             PlaceLines(pupil, unit, voiceAlpha);
+            if (IsPictureOpen) _picture.Place(pupil, _fragmentSize * unit, ToCanvas(maze.position));
             PlaceFragment(pupil, unit);
 
             // 빛이 칸에 닿으면 그 칸에 조각이 나타나고, 남은 꼬리가 다 사라지면 장면이 끝난다.
@@ -748,7 +786,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 나온 목소리 줄마다 글 칸 하나를 맡겨, 동공에서 나와 눈 둘레의 제자리로 퍼진 뒤 천천히 돌며 떠다니게 한다. 줄끼리는 원을 같은 각도로 나눠 갖는다.
+        /// 나온 목소리 줄마다 글 칸 하나를 맡겨, 동공에서 나와 눈 둘레의 제자리로 퍼진 뒤 천천히 돌며 떠다니게 한다. 줄끼리는 원을 같은 각도로 나눠 갖는다. 기억 그림이 있는 조각은 그림이 다 펼쳐진 뒤 그림 가장자리에서 나와 _pictureAngles의 방향에 떠 있고, 돌지 않는다.
         /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, 넘긴 뒤 옅어지는 정도 voiceAlpha, _t와 목소리 설정을 사용하며, 글 칸의 글, 자리, 크기, 진하기, 보이는지를 바꾼다.
         /// </summary>
         private void PlaceLines(Vector2 pupil, float unit, float voiceAlpha)
@@ -756,10 +794,12 @@ namespace EyeMaze
             IReadOnlyList<string> texts = _stages[_stage].Lines;
             int count = Mathf.Min(texts.Count, _lines.Length);
             float floor = DialogueFloor(unit);
+            bool pictured = HasPicture;
+            float voiceAt = VoiceAt;
             for (int i = 0; i < _lines.Length; i++)
             {
                 TMP_Text label = _lines[i];
-                float age = _t - i * _lineInterval;
+                float age = _t - voiceAt - i * _lineInterval;
                 if (i >= count || age < 0f || voiceAlpha <= 0f)
                 {
                     label.enabled = false;
@@ -773,7 +813,7 @@ namespace EyeMaze
                 }
                 float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));
                 // 첫 줄은 동공 위쪽에서 시작하고, 다음 줄들은 원을 같은 각도로 나눠 그 뒤에 선다.
-                float angle = 90f + i * 360f / count + _t * _orbitSpeed;
+                float angle = pictured ? _pictureAngles[i % _pictureAngles.Length] : 90f + i * 360f / count + _t * _orbitSpeed;
                 float wave = Mathf.Sin(_t * 1.3f + i * 2.1f);
                 float radius = (_orbitRadius + _bob * wave) * unit * emerge;
                 label.enabled = true;
@@ -781,6 +821,7 @@ namespace EyeMaze
                 float scale = Mathf.Lerp(0.6f, 1f, emerge);
                 Vector2 position = pupil + (Vector2)Shapes.Polar(radius, angle);
                 position = AboveFloor(label, SquashAboveFloor(pupil, position, (_orbitRadius + _bob) * unit + label.fontSize, floor), scale, floor);
+                if (pictured) position = OutsidePicture(label, angle, ((_pictureGap + _bob * (1f + wave)) * emerge - _lineSize * (1f - emerge)) * unit);
                 label.rectTransform.anchoredPosition = position;
                 label.rectTransform.localScale = Vector3.one * scale;
                 Color color = _labelColors[i];
@@ -790,7 +831,29 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 동공에서 넘겨받은 구슬을 조각 크기로 줄이며 그 자리에서 일렁이게 한다. 넘긴 뒤에는 흰 빛을 내며 작은 빛으로 압축되고, 그 빛이 꼬리를 남기며 파편 칸으로 날아간다.
+        /// 글의 네모가 다 펼친 기억 그림에 닿지 않는 가장 가까운 자리를 눈 가운데에서 angle 쪽으로 찾는다.
+        /// 글 칸 label의 크기, 방향 angle(도), 그림 가장자리에서 떨어질 거리 gap, 그림의 반지름을 사용하며, 캔버스 자리를 반환한다.
+        /// </summary>
+        private Vector2 OutsidePicture(TMP_Text label, float angle, float gap)
+        {
+            Vector2 half = new Vector2(label.preferredWidth, label.preferredHeight) * 0.5f;
+            Vector2 direction = Shapes.Polar(1f, angle);
+            Vector2 ray = new Vector2(Mathf.Abs(direction.x), Mathf.Abs(direction.y));
+            float reach = _picture.Radius + gap;
+            // 글이 그림의 위아래나 옆에 바로 서지 못하면 글의 모서리가 원에 닿는 거리를 쓴다.
+            float distance;
+            if (ray.x * (half.y + reach) <= half.x * ray.y) distance = (half.y + reach) / ray.y;
+            else if (ray.y * (half.x + reach) <= half.y * ray.x) distance = (half.x + reach) / ray.x;
+            else
+            {
+                float along = Vector2.Dot(ray, half);
+                distance = along + Mathf.Sqrt(along * along - half.sqrMagnitude + reach * reach);
+            }
+            return ToCanvas(EyeCenter.position) + direction * distance;
+        }
+
+        /// <summary>
+        /// 동공에서 넘겨받은 구슬을 조각 크기로 줄이며 그 자리에서 일렁이게 한다. 넘긴 뒤에는 흰 빛을 내며 작은 빛으로 압축되고, 그 빛이 꼬리를 남기며 파편 칸으로 날아간다. 기억 그림이 떠 있는 동안에는 숨긴다.
         /// 동공의 캔버스 자리 pupil, 바깥 반지름의 캔버스 길이 unit, _t, _phase, _startSize, 조각 설정, 이번 스테이지 칸을 사용하며, 구슬 그림의 자리, 크기, 기울기, 색, 보이는지와 꼬리를 바꾼다.
         /// </summary>
         private void PlaceFragment(Vector2 pupil, float unit)
@@ -799,6 +862,11 @@ namespace EyeMaze
             {
                 if (_dust != null) PlaceDust();
                 else PlaceLight(unit);
+                return;
+            }
+            if (IsPictureOpen)
+            {
+                _fragment.enabled = false;
                 return;
             }
             float shrink = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_t / _shrinkSeconds));
