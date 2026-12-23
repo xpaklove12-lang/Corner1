@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 지도에서 수사관을 보낸 뒤 보고가 올 때 화면을 덮고 재생하는 짧은 도트 장면. 시신을 찾은 장면과 헛걸음 장면이 같이 쓴다.
+    /// 화면을 덮고 재생하는 짧은 도트 장면. 시신을 찾은 장면과 헛걸음 장면, 다음 날로 넘어가는 장면이 같이 쓴다.
     /// 한 칸씩 가로로 늘어놓은 그림 한 장을 정해 둔 빠르기로 넘겨 보이고, 끝나거나 Esc(패드 B)를 누르고 있으면 닫힌다.
     /// 정해 두면 재생하는 동안 판독기를 잡아 둔다.
     /// </summary>
@@ -33,6 +33,12 @@ namespace EyeMaze
         [Tooltip("1초에 넘기는 칸 수")]
         [SerializeField, Min(1f)] private float _framesPerSecond = 12f;
 
+        [Header("소리")]
+        [Tooltip("소리를 낼 칸 번호. 처음 칸이 0이고, -1이면 소리를 내지 않는다")]
+        [SerializeField, Min(-1)] private int _soundFrame = -1;
+        [Tooltip("그 칸에서 낼 소리")]
+        [SerializeField] private SoundCue _sound = SoundCue.OrbSeat;
+
         [Header("시간 (초)")]
         [Tooltip("장면이 나타나고 사라지는 시간")]
         [SerializeField, Min(0.01f)] private float _fadeSeconds = 0.4f;
@@ -45,9 +51,12 @@ namespace EyeMaze
         private float _time;
         private float _closeTime;
         private float _held;
+        private bool _sounded;
 
         /// <summary>장면을 재생하거나 닫는 중인지</summary>
         public bool IsPlaying => _playing;
+        /// <summary>장면이 화면을 다 덮어 뒤가 보이지 않는지</summary>
+        public bool IsCovering => _playing && _group.alpha >= 1f;
 
         void Awake()
         {
@@ -63,6 +72,11 @@ namespace EyeMaze
             float dt = Time.unscaledDeltaTime;
             _time += dt;
             ShowFrame(Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), _frameCount - 1));
+            if (!_sounded && _soundFrame >= 0 && _time * _framesPerSecond >= _soundFrame)
+            {
+                _sounded = true;
+                GameSound.Play(_sound);
+            }
             if (!_closing && (_time * _framesPerSecond >= _frameCount || ReadSkip(dt))) _closing = true;
             if (_closing)
             {
@@ -85,6 +99,7 @@ namespace EyeMaze
             _time = 0f;
             _closeTime = 0f;
             _held = 0f;
+            _sounded = false;
             _group.alpha = 0f;
             _group.blocksRaycasts = true;
             _screen.enabled = true;

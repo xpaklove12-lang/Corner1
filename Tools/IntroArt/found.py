@@ -1,8 +1,6 @@
-"""시신을 찾았을 때의 보상 장면(철길 아래 창고, 손전등, 증거 봉투, 다음 날 기사, 8번 쟁반)을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
+"""시신을 찾았을 때의 보상 장면(철길 아래 창고, 손전등, 시신의 왼손)을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
 import numpy as np
 
-import articles
-import crow
 from dots import H, W, capd, ell, fade, fbm, out, rbox, ss
 
 yy, xx = np.mgrid[0:H, 0:W].astype(float)
@@ -100,7 +98,7 @@ def shotInside():
     return res
 
 
-# ---- 증거 봉투에 담기는 기계눈 ----
+# ---- 시신의 왼손 ----
 def glove(X, Y, cx, cy):
     """장갑 낀 손의 거리. 엄지와 검지가 cx,cy에서 무언가를 집는다."""
     d = ell(X, Y, cx + 34, cy - 26, 24, 15)
@@ -112,84 +110,60 @@ def glove(X, Y, cx, cy):
     return d
 
 
-def shotBag():
-    """장갑 낀 손이 기계눈을 집어 "8"이 적힌 증거 봉투에 넣는다."""
+def dead_hand(X, Y, cx, cy):
+    """천 밖으로 나온 왼손의 거리. 손바닥이 보이고 손가락은 오른쪽, 엄지는 위쪽이다. cx,cy는 손바닥 가운데다."""
+    d = ell(X, Y, cx, cy, 25, 20)
+    d = np.minimum(d, capd(X, Y, (cx - 14, cy + 1), (cx - 110, cy - 4)) - 14)
+    for k, (dy, reach, drop) in enumerate(((-14, 44, 5), (-5, 52, 9), (4, 49, 12), (12, 40, 14))):
+        knuckle = (cx + 15, cy + dy); mid = (cx + 15 + reach * .5, cy + dy + drop * .2)
+        d = np.minimum(d, np.minimum(capd(X, Y, knuckle, mid) - 5.2, capd(X, Y, mid, (cx + 12 + reach, cy + dy + drop)) - 4.6))
+    thumb = np.minimum(capd(X, Y, (cx - 12, cy - 11), (cx + 4, cy - 25)) - 7, capd(X, Y, (cx + 4, cy - 25), (cx + 20, cy - 31)) - 5)
+    return np.minimum(d, thumb)
+
+
+def shotHand():
+    """장갑 낀 손이 천 밖으로 나온 시신의 왼손을 살짝 든다. 손바닥에 덴 자국이 겹겹이 보인다."""
     n = 36; res = []
     for f in range(n):
-        X = xx; Y = yy
-        I = .06 + .04 * fbm(X * .03, Y * .03, 3)
-        # 증거 봉투: 투명한 비닐과 흰 표
-        bag = rbox(X, Y, 150, 128, 56, 46, 4)
-        inbag = bag < 0
-        I = np.where(inbag, I + .1 + .06 * (np.sin(X * .2 + Y * .1) > .8), I)
-        I = np.where(np.abs(bag) < .8, .7, I)
-        I = np.where(inbag & (np.abs(Y - 92) < 2.5), .35, I)
-        label = rbox(X, Y, 172, 150, 24, 14, 1)
-        I = np.where(label < 0, .92, I)
+        X, Y = xx, yy
+        lift = 14 * float(ss(8, 22, f)); s = 1.25 + .2 * float(ss(14, 35, f))
+        X = (X - 170) / s + 170; Y = (Y - 92) / s + 92
+        I = .07 + .07 * fbm(X * .12, Y * .25, 3)
+        cx, cy = 168, 100 - lift
+        d = dead_hand(X, Y, cx, cy)
+        shadow = dead_hand(X - 4, Y - 7 - lift, cx, cy)
+        I = np.where(shadow < 0, .02, I)
+        skin = .74 + .1 * fbm(X * .1, Y * .1, 2) - .25 * ss(-6, 0, d) * (Y > cy)
+        # 손가락 사이와 마디의 골
+        for dy, reach in ((-9.5, 30), (-.5, 34), (8, 30)):
+            skin = np.where((np.abs(Y - (cy + dy + (X - cx - 20) * .13)) < .8) & (X > cx + 20) & (X < cx + 22 + reach), .1, skin)
+        # 손금
+        crease = np.abs(np.hypot(X - cx + 16, Y - cy + 22) - 24)
+        skin = np.where((crease < .7) & (X < cx + 6) & (Y > cy - 12), .25, skin)
+        # 덴 자국: 뜨거운 판에 닿은 길쭉한 흉터가 손바닥에 겹겹이 나 있다. 오래된 것은 옅고 새것은 짙다.
+        for bx, by, tilt, long, tone in ((-6, 9, .15, 15, .56), (7, 5, -.2, 17, .48), (0, -3, .1, 16, .4), (11, -8, -.12, 13, .3)):
+            u = (X - cx - bx) * np.cos(tilt) + (Y - cy - by) * np.sin(tilt); v = -(X - cx - bx) * np.sin(tilt) + (Y - cy - by) * np.cos(tilt)
+            scar = rbox(u, v, 0, 0, long, 3.6, 3.4) + 1.2 * (fbm(X * .25 + bx, Y * .25, 2) - .5)
+            skin = np.where(scar < 0, tone, skin)
+            skin = np.where(np.abs(scar) < .55, .08, skin)
+        I = np.where(d < 0, skin, I)
+        I = np.where(np.abs(d) < .8, .05, I)
+        # 손목을 덮은 천
+        fold = 104 + 4 * np.sin(Y * .13) + 2 * np.sin(Y * .4)
+        cloth = X < fold
+        I = np.where(cloth, .62 + .25 * np.sin(X * .16 + fbm(X * .05, Y * .05, 2) * 6 + Y * .05), I)
+        I = np.where(np.abs(X - fold) < 1.2, .08, I)
+        # 아래에서 손끝을 받치는 장갑
+        gx, gy = cx + 38, cy + 24 + 26 * (1 - float(ss(0, 8, f)))
+        g = np.minimum(capd(X, Y, (gx, gy), (gx + 70, gy + 44)) - 15, ell(X, Y, gx + 4, gy + 2, 22, 12))
         for k in range(3):
-            I = np.where((np.abs(Y - (142 + k * 5)) < .5) & (X > 152) & (X < 178), .35, I)
-        I = np.where(crow.digit(X, Y, 184, 138, 8), .02, I)
-        I = np.where(crow.digit(X + 1, Y, 184, 138, 8), .02, I)
-        # 눈이 손에서 봉투 안으로 내려간다.
-        drop = float(ss(10, 26, f))
-        ex, ey = 132, 52 + 70 * drop
-        e, inside = crow.mech_eye(X, Y, ex, ey, 16, f)
-        I = np.where(inside, e * (1 - .25 * (ey > 92) * inbag), I)
-        hy = 52 + 30 * drop - 10 * float(ss(26, 34, f))
-        hx = ex - 8 * float(ss(26, 34, f))
-        hand = glove(X, Y, hx, hy)
-        I = np.where(hand < 0, .5 + .18 * fbm(X * .15, Y * .15, 2) - .2 * (hand > -1.5), I)
-        light = .35 + .8 * np.exp(-((X - 150) ** 2 + (Y - 100) ** 2) / 110 ** 2)
-        res.append(out(I * light * fade(f, n, 3, 3)))
-    return res
-
-
-# ---- 다음 날 기사 ----
-def shotNews():
-    """다음 날의 기사 한 장이 어두운 바닥에 탁 놓인다."""
-    n = 24; res = []
-    card = articles.article(HEADLINE, 11, True)
-    for f in range(n):
-        I = .05 + .04 * fbm(xx * .02, yy * .02, 3)
-        slam = 1 + .45 * (1 - float(ss(0, 3, f)))
-        cam = (160 + (1 if f % 2 else -1) * 2 * (f < 2), 90)
-        articles.place(I, card, 160, 90, 0., slam, 1., cam)
-        res.append(out(I * fade(f, n, 0, 3)))
-    return res
-
-
-# ---- 감식반 책상의 8번 쟁반 ----
-def shotTray():
-    """인트로의 7번 쟁반 옆 빈 8번 쟁반에 기계눈이 놓이고, 화면이 어두워진다."""
-    n = 24; res = []; gap = 96
-    for f in range(n):
-        camx = 160 + 6.5 * gap + 30 * float(ss(0, 18, f)); s = 1.35
-        X = (xx - 160) / s + camx; Y = (yy - 92) / s + 92
-        I = .1 + .06 * fbm(X * .03, Y * .03, 4)
-        lamp = .35 + .9 * np.exp(-((X - camx) ** 2 + ((Y - 92) * 1.6) ** 2) / 120 ** 2)
-        for k in range(5, 8):
-            tx = 160 + k * gap
-            tray = rbox(X, Y, tx, 92, 38, 30, 6)
-            I = np.where(tray < 0, .46 + .1 * ss(-6, 0, tray), I)
-            I = np.where((tray < -3) & (tray > -4.2), .22, I)
-            I = np.where(np.abs(tray) < .8, .82, I)
-            I = np.where((tray > .8) & (tray < 3.5) & (Y > 92), .03, I)
-            tag = rbox(X, Y, tx + 26, 62, 7, 8, 1)
-            I = np.where(tag < 0, .9, I)
-            I = np.where(crow.digit(X, Y, tx + 23, 55, k + 1), .02, I)
-            if k < 7:
-                e, inside = crow.mech_eye(X, Y, tx - 2, 96, 15, f)
-            else:
-                # 8번 쟁반의 눈은 위에서 내려와 놓인다.
-                land = float(ss(4, 12, f))
-                R = 15 * (1.5 - .5 * land)
-                e, inside = crow.mech_eye(X, Y, tx - 2, 96 - 14 * (1 - land), R, f)
-                if land > .99:
-                    I = np.where((np.hypot(X - tx + 2 - 4, Y - 96 - 5) < 17) & ~inside & (tray < -4), I * .55, I)
-            I = np.where(inside, e, I)
-            if k < 7:
-                I = np.where((np.hypot(X - tx + 2 - 4, Y - 96 - 5) < 17) & ~inside & (tray < -4), I * .55, I)
-        res.append(out(I * lamp * fade(f, n, 3, 8)))
+            g = np.minimum(g, capd(X, Y, (gx - 4 + k * 9, gy - 2), (gx - 20 + k * 9, gy - 7)) - 5)
+        thumb = capd(X, Y, (gx + 16, gy - 2), (gx + 10, gy - 22)) - 5
+        g = np.where(d < -1, 1, g); g = np.minimum(g, thumb)
+        I = np.where(g < 0, .42 + .14 * fbm(X * .15, Y * .15, 2), I)
+        I = np.where(np.abs(g) < .8, .03, I)
+        light = .25 + .95 * np.exp(-((X - 172) ** 2 + ((Y - 92) * 1.3) ** 2) / 88 ** 2)
+        res.append(out(I * light * fade(f, n, 3, 6)))
     return res
 
 

@@ -1,12 +1,8 @@
-"""까마귀 인트로의 뒷부분(전깃줄에서 날아오르는 까마귀, 시신 옆으로 떨어지는 깃털, 감식반 책상의 쟁반)를 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
-import os
-
+"""까마귀 인트로의 뒷부분(전깃줄에서 날아오르는 까마귀, 시신 옆으로 떨어지는 깃털)을 320x180 흑백 점 무늬 칸으로 그린다. 실행은 make.py로 한다."""
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 
 from dots import H, W, capd, ell, fade, fbm, out, rbox, ss
 
-FONT = os.path.join(os.path.dirname(__file__), "..", "..", "Assets", "Fonts", "Galmuri11.ttf")
 yy, xx = np.mgrid[0:H, 0:W].astype(float)
 
 
@@ -149,63 +145,4 @@ def shotFeatherFall():
         I = np.where(fm, .02, I)
         I = np.where(fm & (feather(X + 1, Y + 1, fx, fy, (.5 * np.sin(f * .1 + .6) + .25) * sway + .1 * (1 - sway), 1.2) == 0) & (Y > GROUND), .4, I)
         res.append(out(I * fade(f, n, 0, 5)))
-    return res
-
-
-# ---- 감식반 책상의 쟁반 ----
-def mech_eye(X, Y, cx, cy, R, f):
-    """위에서 본 기계눈의 밝기와 안쪽 덮개를 돌려준다."""
-    dx, dy = X - cx, Y - cy; rr = np.hypot(dx, dy)
-    z = np.sqrt(np.clip(R * R - rr ** 2, 0, None)) / R
-    lx, ly, lz = -.45 + .1 * np.sin(f * .05), -.55, .7
-    lam = np.clip((dx / R * lx + dy / R * ly + z * lz) / np.sqrt(lx * lx + ly * ly + lz * lz), 0, 1)
-    I = .16 + .66 * lam
-    I = np.where(np.abs(rr - R * .8) < .6, I * .35, I)
-    iris = rr < R * .53
-    blades = ((np.arctan2(dy, dx) * 8 / (2 * np.pi) + rr * .12) % 1) < .5
-    I = np.where(iris, np.where(blades, .32, .5) * (.5 + .6 * lam), I)
-    I = np.where(np.abs(rr - R * .53) < .7, .85 * lam + .1, I)
-    I = np.where(rr < R * .2, 0., I)
-    I = np.where(ell(X, Y, cx - R * .33, cy - R * .38, R * .13 + .8, R * .07 + .6) < 0, 1., I)
-    return I, rr < R
-
-
-DIGITS = None
-
-
-def digit(X, Y, x0, y0, k):
-    """쟁반 번호표의 숫자 k를 점으로 찍은 덮개."""
-    global DIGITS
-    if DIGITS is None:
-        DIGITS = []
-        for d in range(10):
-            img = Image.new("L", (8, 13), 0); dr = ImageDraw.Draw(img); dr.fontmode = "1"
-            dr.text((1, 0), str(d), font=ImageFont.truetype(FONT, 12), fill=255)
-            DIGITS.append(np.array(img) > 127)
-    g = DIGITS[k]; ix = (X - x0).astype(int); iy = (Y - y0).astype(int)
-    m = (ix >= 0) & (ix < 8) & (iy >= 0) & (iy < 13)
-    return m & g[np.clip(iy, 0, 12), np.clip(ix, 0, 7)]
-
-
-def shotTrays():
-    n = 108; res = []; gap = 96
-    for f in range(n):
-        pan = float(ss(0, 84, f)); camx = 160 + pan * gap * 6; s = 1. + .35 * float(ss(70, 104, f))
-        X = (xx - 160) / s + camx; Y = (yy - 92) / s + 92
-        I = .1 + .06 * fbm(X * .03, Y * .03, 4)
-        lamp = .35 + .9 * np.exp(-((X - camx) ** 2 + ((Y - 92) * 1.6) ** 2) / 120 ** 2)
-        for k in range(7):
-            tx = 160 + k * gap
-            tray = rbox(X, Y, tx, 92, 38, 30, 6)
-            I = np.where(tray < 0, .46 + .1 * ss(-6, 0, tray), I)
-            I = np.where((tray < -3) & (tray > -4.2), .22, I)
-            I = np.where(np.abs(tray) < .8, .82, I)
-            I = np.where((tray > .8) & (tray < 3.5) & (Y > 92), .03, I)
-            tag = rbox(X, Y, tx + 26, 62, 7, 8, 1)
-            I = np.where(tag < 0, .9, I)
-            I = np.where(digit(X, Y, tx + 23, 55, k + 1), .02, I)
-            e, inside = mech_eye(X, Y, tx - 2, 96, 15, f)
-            I = np.where(inside, e, I)
-            I = np.where((np.hypot(X - tx + 2 - 4, Y - 96 - 5) < 17) & ~inside & (tray < -4), I * .55, I)
-        res.append(out(I * lamp * fade(f, n, 4, 8)))
     return res
