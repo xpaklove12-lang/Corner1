@@ -1,6 +1,14 @@
 # Steam 업적 연결과 테스트
 
-STEAM-01의 Windows x64 설정 및 수동 확인 절차다. Inside the Eyes의 App ID는 5894260이다.
+STEAM-01과 STEAM-02의 Windows x64 설정 및 수동 확인 절차다. Inside the Eyes의 App ID는 5894260이다.
+
+## 본편 게임 시작 업적 확인
+
+Steamworks에서 `gamestart` 설정을 게시한 뒤 아직 달성하지 않은 계정으로 아래 최초 설정의 2~3단계를 진행한다. 이 업적은 버튼에서 직접 요청하므로 Bindings는 비워 둔다.
+
+1. Title 씬에서 Play를 시작하고 Console의 `[Steam] 연결됨 5894260`을 확인한다. 옵션을 열고 닫아도 업적이 지급되지 않아야 한다.
+2. “게임 시작”을 누르고 인트로 진입과 `[Steam] 저장 완료 gamestart` 로그를 확인한다. Steam 계정에도 실제로 기록되므로 주의한다.
+3. 다시 시작했을 때 이미 달성한 업적에 대해 추가 저장 로그가 없어야 한다.
 
 ## 최초 설정
 

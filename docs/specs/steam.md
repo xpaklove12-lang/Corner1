@@ -1,6 +1,6 @@
 # Steam 업적
 
-접두어 `STEAM` · 다음 번호 `STEAM-02`
+접두어 `STEAM` · 다음 번호 `STEAM-03`
 
 게임에서 달성한 업적을 Steam에 기록한다.
 
@@ -11,6 +11,7 @@ flowchart TD
     A[게임 시작] --> B{Steam 연결 및 앱 번호 일치}
     B -->|아니오| C[업적 없이 계속 플레이]
     B -->|예| D[플래그 변경 또는 직접 요청]
+    T[타이틀에서 게임 시작 STEAM-02] -->|연결된 경우| D
     D --> E{미달성 업적}
     E -->|예| F[업적 해제 및 저장 STEAM-01]
     E -->|아니오| D
@@ -27,6 +28,13 @@ Windows 64비트에서 게임에 연결한 Steam 업적을 달성할 수 있다.
 - 이미 달성했거나 처리 중인 업적은 중복 요청하지 않는다.
 - Steam에 연결되지 않아도 게임을 진행할 수 있다.
 
+### 게임 시작 업적 (STEAM-02)
+
+본편 타이틀(OPEN-11)에서 “게임 시작”을 누르면 인트로로 넘어가기 직전에 업적을 요청한다.
+
+- 타이틀 진입, 옵션 열기, 진행 상태 초기화만으로는 요청하지 않는다.
+- 업적 저장을 기다리지 않고 인트로를 시작한다. 이미 달성한 업적은 다시 지급하지 않는다.
+
 ## 자세히
 
 ### 주의
@@ -37,9 +45,11 @@ Windows 64비트에서 게임에 연결한 Steam 업적을 달성할 수 있다.
 ### 구성
 
 - [설정 및 확인 방법](../tech/steam-achievements.md)을 따른다. 씬 배치 없이 실행 시 한 번 연결한다.
+- STEAM-02는 본편 앱 `5894260`의 클라이언트 업적 `gamestart`를 직접 요청한다. 별도 플래그 연결은 필요 없다.
 
 ### 코드 단서
 
 | 기능 | 찾을 곳 |
 |---|---|
 | STEAM-01 | `SteamAchievementManager.Unlock`, `SteamAchievementSettings.ApplyFlags` |
+| STEAM-02 | `TitleScreen.StartGame`, `SteamAchievementManager.Unlock` |
