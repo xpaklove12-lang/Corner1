@@ -36,7 +36,10 @@ namespace EyeMaze
         [SerializeField] private Vector2Int _resolution = new Vector2Int(216, 162);
         [SerializeField] private Region[] _regions;
         [SerializeField] private Region[] _alternatives;
+        [Tooltip("사진 순서별 색. 범위의 선과 안쪽에 쓴다")]
         [SerializeField] private Color32[] _colors;
+        [Tooltip("범위 안쪽을 칠하는 진하기")]
+        [SerializeField, Range(0f, 1f)] private float _fillOpacity = 0.3f;
         [SerializeField] private Color32 _intersection;
         private Texture2D _texture;
         private Color32[] _pixels;
@@ -46,15 +49,12 @@ namespace EyeMaze
         [SerializeField] private Vector2Int _blocks = new Vector2Int(12, 9);
         [SerializeField] private RawImage _preview;
         private int[] _totals;
-        private int _peak;
-        private int _ties;
         private int _active = -1;
         private int _variants;
+        private bool _peaksHidden;
 
         internal int Registered { get; private set; }
         internal int Maximum { get; private set; }
-        internal bool Unique => Maximum > 1 && _ties == 1;
-        internal string Block => $"{(char)('A' + _peak % _blocks.x)}{_peak / _blocks.x + 1}";
 
         /// <summary>검토 창의 해상도와 구역 수에 맞는 공용 지도 텍스처와 계산 버퍼를 준비한다.</summary>
         private void Initialize()
@@ -98,22 +98,19 @@ namespace EyeMaze
                     if (region.Contains(center)) _totals[b]++;
                 }
             }
-            Maximum = _ties = 0;
-            for (int b = 0; b < _totals.Length; b++)
-            {
-                if (_totals[b] < Maximum) continue;
-                if (_totals[b] > Maximum)
-                {
-                    Maximum = _totals[b];
-                    _peak = b;
-                    _ties = 0;
-                }
-                _ties++;
-            }
+            Maximum = Mathf.Max(_totals);
             Paint(size);
         }
 
-        /// <summary>지도 크기 size를 기준으로 각 사진의 경계와 겹침 농도, 최다 중첩 구역과 촬영점을 그린다.</summary>
+        /// <summary>최다 중첩 구역의 빨간 표시를 숨길지 hidden으로 정하고 두 지도를 다시 그린다.</summary>
+        internal void HidePeaks(bool hidden)
+        {
+            if (_peaksHidden == hidden) return;
+            _peaksHidden = hidden;
+            if (_texture != null) Paint(_overlay.rectTransform.rect.size);
+        }
+
+        /// <summary>지도 크기 size를 기준으로 각 사진의 경계와 안쪽 색, 최다 중첩 구역을 그린다.</summary>
         private void Paint(Vector2 size)
         {
             int width = _resolution.x;
@@ -135,29 +132,41 @@ namespace EyeMaze
                 int bx = x * _blocks.x / width;
                 int by = y * _blocks.y / height;
                 int count = _totals[by * _blocks.x + bx];
-                bool leading = Maximum > 1 && count == Maximum;
+                bool leading = !_peaksHidden && Maximum > 1 && count == Maximum;
                 bool edge = x > 0 && bits != _coverage[i - 1] || y > 0 && bits != _coverage[i - width];
                 int stepX = width / _blocks.x;
                 int stepY = height / _blocks.y;
                 bool border = x % stepX == 0 || y % stepY == 0 || x % stepX == stepX - 1 || y % stepY == stepY - 1;
-                Color32 color = leading ? _intersection : _colors[0];
+                Color32 color = leading ? _intersection : FillOf(bits);
                 if (leading) color.a = (byte)(border ? 255 : (x + y) % 3 == 0 ? 230 : 92);
-                else if (bits == 0) color = default;
-                else
+                else if (bits != 0 && edge)
                 {
-                    if (edge)
-                    {
-                        int diff = bits ^ _coverage[i - (x > 0 && bits != _coverage[i - 1] ? 1 : width)];
-                        int source = 0;
-                        while ((diff & 1) == 0) { source++; diff >>= 1; }
-                        color = _colors[source % _colors.Length];
-                    }
-                    color.a = (byte)(edge ? 189 : ((x + y) & 1) == 0 ? 30 + count * 16 : 9);
+                    int diff = bits ^ _coverage[i - (x > 0 && bits != _coverage[i - 1] ? 1 : width)];
+                    int source = 0;
+                    while ((diff & 1) == 0) { source++; diff >>= 1; }
+                    color = _colors[source % _colors.Length];
+                    color.a = 189;
                 }
                 _pixels[(height - 1 - y) * width + x] = color;
             }
             _texture.SetPixels32(_pixels);
             _texture.Apply(false);
+        }
+
+        /// <summary>한 점을 덮은 사진들 bits의 색을 옅게 겹쳐 칠한 색을 반환한다. 덮은 사진이 없으면 투명하다.</summary>
+        private Color FillOf(int bits)
+        {
+            Color fill = Color.clear;
+            for (int i = 0; bits != 0; i++, bits >>= 1)
+            {
+                if ((bits & 1) == 0) continue;
+                float opacity = _fillOpacity + fill.a * (1f - _fillOpacity);
+                if (opacity <= 0f) continue;
+                Color mixed = Color.Lerp(fill, _colors[i % _colors.Length], _fillOpacity / opacity);
+                mixed.a = opacity;
+                fill = mixed;
+            }
+            return fill;
         }
     }
 }

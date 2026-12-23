@@ -10,6 +10,9 @@ namespace EyeMaze
     /// <summary>게임 안의 연락처마다 독립된 대화와 사건 첨부 파일을 관리한다.</summary>
     public sealed class CaseMessenger : MonoBehaviour
     {
+        private const string AUTOPSY = "case.autopsy";
+        private const string LAB = "case.lab";
+
         private enum Receipt { Offered, Rejected, Saved }
         private enum Transfer { Idle, Receiving, Sending }
 
@@ -20,6 +23,7 @@ namespace EyeMaze
             internal string Draft { get; set; } = "";
             internal int Unread { get; set; }
             internal int Pending { get; set; }
+            internal string File { get; set; }
         }
 
         [Header("내부망 대화")]
@@ -46,6 +50,11 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _fileTitle;
         [SerializeField] private TMP_Text _fileBody;
         [SerializeField] private GameObject _confirm;
+        [Tooltip("여러 쪽인 문서에서만 보이는 쪽 넘김 단추 묶음")]
+        [SerializeField] private GameObject _pager;
+        [SerializeField] private Button _previousPage;
+        [SerializeField] private Button _nextPage;
+        [SerializeField] private TMP_Text _pageNumber;
         private string _preview;
 
         [Header("사건 자료 전송")]
@@ -62,6 +71,7 @@ namespace EyeMaze
         private string _pending;
         private float _elapsed;
 
+        internal bool AutopsyReceived => _received.Contains(AUTOPSY);
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
         private string Contact => _contacts[_contact];
@@ -72,7 +82,7 @@ namespace EyeMaze
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
-                _threads[i] = new Conversation();
+                _threads[i] = new Conversation { File = _contacts[i] };
                 if (_contacts[i] == CaseHandover.CONTACT)
                 {
                     _threads[i].Messages.AddRange(CaseHandover.CompletedMessages());
@@ -111,7 +121,7 @@ namespace EyeMaze
             if (_transfer == Transfer.Receiving)
             {
                 Current.Receipt = Receipt.Saved;
-                _received.Add(Contact);
+                _received.Add(Current.File);
                 Append(Strings.Get("case.saved") + "   " + _pending);
             }
             else
@@ -158,7 +168,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>최다 중첩 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
+        /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
         internal void BeginReport(string district)
         {
             if (_transfer != Transfer.Idle) CompleteTransfer();
@@ -176,14 +186,24 @@ namespace EyeMaze
             thread.Messages.Add(CaseChatLog.Incoming(Strings.Get("case.field"), string.Format(Strings.Get("case.acknowledge"), district)));
             thread.Unread++;
             RefreshContacts();
-            _reader.LogDispatch();
+        }
+
+        /// <summary>감식반 대화로 전환해 검안서의 도착을 알리고 받을 수 있는 파일로 제안한다.</summary>
+        internal void OfferAutopsy()
+        {
+            SelectContact(System.Array.IndexOf(_contacts, LAB));
+            Current.File = AUTOPSY;
+            Current.Receipt = Receipt.Offered;
+            ShowOffer();
+            ReceiveLines(Strings.Get(AUTOPSY + ".hello"));
         }
 
         /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
         private void ShowOffer()
         {
-            _attachment.text = Strings.Get(Contact + ".file");
-            _decline.SetActive(Current.Receipt == Receipt.Offered);
+            _attachment.text = Strings.Get(Current.File + ".file");
+            // 검안서는 신원 확정에 꼭 필요하므로 거절할 수 없다.
+            _decline.SetActive(Current.Receipt == Receipt.Offered && Current.File != AUTOPSY);
             _action.text = Strings.Get(Current.Receipt == Receipt.Saved ? "case.view" :
                 Current.Receipt == Receipt.Rejected ? "case.retry" : "case.accept");
         }
@@ -212,7 +232,7 @@ namespace EyeMaze
                     break;
                 case Receipt.Saved:
                     if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
-                    else Preview(Contact, false);
+                    else Preview(Current.File, false);
                     break;
             }
         }
@@ -266,6 +286,22 @@ namespace EyeMaze
             _fileBody.text = report ? Strings.Get(id + ".body") : Flags.TextOf(id);
             _confirm.SetActive(outgoing);
             _viewer.SetActive(true);
+            _fileBody.ForceMeshUpdate();
+            _pager.SetActive(_fileBody.textInfo.pageCount > 1);
+            ShowPage(1);
+        }
+
+        /// <summary>열어 둔 문서에서 direction만큼 떨어진 쪽으로 넘긴다.</summary>
+        public void TurnPage(int direction) => ShowPage(_fileBody.pageToDisplay + direction);
+
+        /// <summary>문서의 page쪽을 표시하고 쪽 번호와 앞뒤 단추를 갱신한다.</summary>
+        private void ShowPage(int page)
+        {
+            int count = _fileBody.textInfo.pageCount;
+            _fileBody.pageToDisplay = page;
+            _pageNumber.text = $"{page} / {count}";
+            _previousPage.interactable = page > 1;
+            _nextPage.interactable = page < count;
         }
 
         /// <summary>내용과 수신인을 확인한 파일로 현재 동료에게 전송을 시작한다.</summary>

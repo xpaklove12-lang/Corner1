@@ -16,6 +16,9 @@ namespace EyeMaze
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
 
+        [Header("사건")]
+        [SerializeField] private IdentityCase _case;
+
         [Header("판독 결과 창")]
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private PhotoInvestigation _search;
@@ -27,11 +30,15 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         private View _view;
-        private int _stage;
         private int _step;
         private int _changedFrame;
+        private int _misses;
 
-        internal bool Dispatched => _fusion.Made.Count > 0;
+        internal int PhotoCount { get; private set; }
+        internal bool SiteFound => _fusion.Made.Count > 0;
+        internal string Site => _case.Site;
+        internal int AttemptsLeft => _case.Attempts - _misses;
+        internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool Reading => _view != View.Closed;
         internal string DisplayFlag => _browser.SelectedFlag;
@@ -65,7 +72,7 @@ namespace EyeMaze
         internal void ShowFiles()
         {
             _browser.SetOpen(true);
-            if (_view == View.Fragment) _browser.SelectFile(_stage);
+            if (_view == View.Fragment) _browser.SelectFile(0);
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
@@ -91,14 +98,19 @@ namespace EyeMaze
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
 
-        /// <summary>퍼즐이 풀린 순간 판 번호 stage에 해당하는 자료를 컴퓨터 기록과 전송 목록에 등록한다.</summary>
-        internal void Receive(int stage) => _voice.CollectStage(stage);
-
-        /// <summary>수신한 판 번호 stage의 자료를 찾아 컴퓨터에 판독 결과를 표시한다.</summary>
-        internal void Begin(int stage)
+        /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
+        internal bool Receive(int plate)
         {
-            _stage = stage;
-            _step = _fusion.StepEndingAt(stage);
+            if (plate <= PhotoCount) return false;
+            PhotoCount = plate;
+            _voice.CollectStage(0);
+            return true;
+        }
+
+        /// <summary>방금 받은 사진을 컴퓨터의 사진 창에 표시하고 판독 대기 상태로 바꾼다.</summary>
+        internal void Begin()
+        {
+            _step = _fusion.StepEndingAt(0);
             _view = View.Fragment;
             _status.text = Strings.Get("case.recover");
             OpenResult();
@@ -107,16 +119,31 @@ namespace EyeMaze
         /// <summary>지도에서 누른 촬영점의 판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
-        /// <summary>강연수와 대화를 마치고 파견 버튼을 누르면 조합 결과를 출동 기록으로 추가한다.</summary>
-        internal void LogDispatch() => _fusion.MarkMade(_step);
+        /// <summary>지도에 놓은 수색 범위에 시신이 있는 구역이 드는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
+        internal bool Search()
+        {
+            bool found = _search.Covers(Site);
+            if (found) _fusion.MarkMade(_step);
+            else _misses++;
+            return found;
+        }
 
-        /// <summary>사진 세 장의 판독이 끝나면 다음 판을 연다. 마지막에는 중첩 구역을 확정하고 수사팀에 전달한다.</summary>
+        /// <summary>헛걸음 뒤 사진의 특징을 다시 고를 수 있게 놓아 둔 수색 범위를 지우고 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
+        internal void Reopen()
+        {
+            if (AttemptsLeft <= 0) _misses = 0;
+            _view = View.Fragment;
+            _search.CancelSearch();
+            OpenResult();
+        }
+
+        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 지도에 놓은 수색 범위를 수사팀에 전달한다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
             if (!_search.CanContinue()) return;
-            bool dispatch = Reading && _step >= 0 && !Dispatched;
+            bool dispatch = Reading && _step >= 0 && !SiteFound && _search.AllReceived;
             _view = View.Closed;
             if (dispatch) _desktop.Dispatch(_search.District);
             else _desktop.Close();

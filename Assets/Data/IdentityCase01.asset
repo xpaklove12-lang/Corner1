@@ -1,0 +1,166 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e10a3ce6244df4eab4925f5d9d60ee, type: 3}
+  m_Name: IdentityCase01
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IdentityCase
+  _site: H6
+  _attempts: 3
+  _jobs:
+  - case.roster.job0
+  - case.roster.job1
+  - case.roster.job2
+  - case.roster.job3
+  - case.roster.job4
+  - case.roster.job5
+  _ages:
+  - case.roster.age0
+  - case.roster.age1
+  - case.roster.age2
+  - case.roster.age3
+  _youngest: 20
+  _hands:
+  - case.roster.hand0
+  - case.roster.hand1
+  _features:
+  - case.roster.feature0
+  - case.roster.feature1
+  - case.roster.feature2
+  - case.roster.feature3
+  _minimumPicks: 3
+  _people:
+  - _key: case.person0
+    _age: 30
+    _job: 0
+    _hand: 0
+    _feature: -1
+  - _key: case.person1
+    _age: 36
+    _job: 4
+    _hand: 1
+    _feature: 3
+  - _key: case.person2
+    _age: 33
+    _job: 0
+    _hand: 0
+    _feature: 0
+  - _key: case.person3
+    _age: 33
+    _job: 2
+    _hand: 0
+    _feature: 0
+  - _key: case.person4
+    _age: 35
+    _job: 5
+    _hand: 0
+    _feature: 3
+  - _key: case.person5
+    _age: 55
+    _job: 0
+    _hand: 1
+    _feature: 2
+  - _key: case.person6
+    _age: 31
+    _job: 1
+    _hand: 0
+    _feature: 0
+  - _key: case.person7
+    _age: 41
+    _job: 0
+    _hand: 0
+    _feature: 0
+  - _key: case.person8
+    _age: 29
+    _job: 3
+    _hand: 0
+    _feature: 3
+  - _key: case.person9
+    _age: 52
+    _job: 4
+    _hand: 1
+    _feature: 2
+  - _key: case.person10
+    _age: 51
+    _job: 3
+    _hand: 0
+    _feature: 0
+  - _key: case.person11
+    _age: 44
+    _job: 1
+    _hand: 1
+    _feature: 1
+  - _key: case.person12
+    _age: 47
+    _job: 2
+    _hand: 1
+    _feature: 0
+  - _key: case.person13
+    _age: 28
+    _job: 0
+    _hand: 0
+    _feature: 1
+  - _key: case.person14
+    _age: 34
+    _job: 0
+    _hand: 0
+    _feature: 0
+  - _key: case.person15
+    _age: 32
+    _job: 5
+    _hand: 1
+    _feature: 0
+  - _key: case.person16
+    _age: 38
+    _job: 0
+    _hand: 1
+    _feature: 1
+  - _key: case.person17
+    _age: 32
+    _job: 0
+    _hand: 0
+    _feature: 0
+  - _key: case.person18
+    _age: 49
+    _job: 2
+    _hand: 1
+    _feature: 1
+  - _key: case.person19
+    _age: 35
+    _job: 0
+    _hand: 0
+    _feature: 0
+  - _key: case.person20
+    _age: 36
+    _job: 0
+    _hand: 1
+    _feature: 0
+  - _key: case.person21
+    _age: 45
+    _job: 4
+    _hand: 0
+    _feature: -1
+  - _key: case.person22
+    _age: 27
+    _job: 2
+    _hand: 0
+    _feature: 2
+  - _key: case.person23
+    _age: 39
+    _job: 3
+    _hand: 1
+    _feature: 0
+  _owner: 14
+  _bodyFacts:
+  - case.identity.body0
+  - case.identity.body1
+  - case.identity.body2
+  - case.identity.body3
+  - case.identity.body4

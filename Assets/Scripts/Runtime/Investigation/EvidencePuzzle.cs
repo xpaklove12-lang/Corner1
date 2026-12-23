@@ -8,10 +8,10 @@ namespace EyeMaze
 {
     public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler
     {
-        private const int PLATES_PER_VICTIM = 2;
-
         [Header("빛 연결")]
         [SerializeField] private IrisBeamStage[] _stages;
+        [Tooltip("이번 사건에서 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
+        [SerializeField, Min(1)] private int _plates = 3;
         [SerializeField] private IrisOverlay _overlay;
         [SerializeField] private IrisScope _scope;
         [SerializeField] private EvidenceReader _reader;
@@ -30,13 +30,13 @@ namespace EyeMaze
         private bool _dragging;
         private bool _solved;
         private bool _recovering;
+        private bool _received;
         private string _guide;
 
         internal float DialAngle => _dial.ShownTurn(_dial.Selected) * _dial.Step;
         internal int Ring => _dial.Selected + 1;
-        internal int StageNumber => Mathf.Min(_index + 1, _stages.Length);
-        internal int Victim => (StageNumber - 1) / PLATES_PER_VICTIM + 1;
-        internal int Plate => (StageNumber - 1) % PLATES_PER_VICTIM + 1;
+        internal int PlateCount => Mathf.Min(_stages.Length, _plates);
+        internal int Plate => Mathf.Min(_index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
         internal bool InScope => _scope.gameObject.activeSelf;
         internal string Hint => _status.text;
@@ -117,23 +117,18 @@ namespace EyeMaze
             if (_solved)
             {
                 if (Finished || Time.unscaledTime < _nextAt) return;
-                if (Plate < PLATES_PER_VICTIM)
-                {
-                    _index++;
-                    Begin();
-                    return;
-                }
-                if (!_recovering)
+                if (_received && !_recovering)
                 {
                     LeaveScope();
                     _recovering = true;
-                    _reader.Begin(Victim - 1);
+                    _reader.Begin();
                 }
                 if (_reader.Reading) return;
                 _recovering = false;
-                if (++_index < _stages.Length) Begin();
+                if (++_index < PlateCount) Begin();
                 else
                 {
+                    LeaveScope();
                     Finished = true;
                     _status.text = Strings.Get("case.end");
                 }
@@ -159,10 +154,10 @@ namespace EyeMaze
             if (_dial.Complete)
             {
                 _solved = true;
-                bool complete = Plate == PLATES_PER_VICTIM;
-                if (complete) _reader.Receive(Victim - 1);
+                // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
+                _received = _reader.Receive(Plate);
                 _nextAt = Time.unscaledTime + _passDelay;
-                _status.text = Strings.Get(complete ? "case.link" : "case.continuePlate");
+                _status.text = Strings.Get(_received ? "case.link" : "case.continuePlate");
                 return;
             }
             if (_index == 0) GuideFirstPlate();

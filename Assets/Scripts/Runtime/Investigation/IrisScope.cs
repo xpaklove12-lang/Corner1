@@ -37,7 +37,7 @@ namespace EyeMaze
             _overlay.Show(dial);
             if (_shownRing == _puzzle.Ring) return;
             _shownRing = _puzzle.Ring;
-            _stage.text = string.Format(Strings.Get("case.victim"), _puzzle.Victim, _puzzle.Plate);
+            _stage.text = string.Format(Strings.Get("case.victim"), _puzzle.Plate, _puzzle.PlateCount);
             _ring.text = $"RING  {_shownRing:00}";
         }
 

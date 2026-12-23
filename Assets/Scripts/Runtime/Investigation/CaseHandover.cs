@@ -12,7 +12,7 @@ namespace EyeMaze
     public sealed class CaseHandover : MonoBehaviour
     {
         internal const string CONTACT = "case.brief";
-        private const int ATTACHMENT = 11;
+        private const int ATTACHMENT = 5;
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
