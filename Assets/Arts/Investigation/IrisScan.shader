@@ -93,8 +93,7 @@ Shader "Investigation/IrisScan"
 
             fixed4 frag(Varyings i) : SV_Target
             {
-                float2 aspect = _FullScreen > .5 ? _ScreenParams.xy / min(_ScreenParams.x,_ScreenParams.y) : 1;
-                float2 p = floor(((i.uv-.5)*aspect + 1.5) * _Resolution);
+                float2 p = floor((i.uv + 1.0) * _Resolution);
                 float2 xy = (p + 0.5) * (2.0 / _Resolution) - 3.0;
                 float r = length(xy);
                 if (r > 1.0)

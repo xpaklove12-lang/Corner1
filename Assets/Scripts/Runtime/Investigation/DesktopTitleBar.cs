@@ -12,6 +12,16 @@ namespace EyeMaze
         [SerializeField] private RectTransform _window;
         private Vector2 _offset;
 
+        void OnEnable()
+        {
+            KeepVisible(_window.localPosition);
+        }
+
+        void OnRectTransformDimensionsChange()
+        {
+            if (isActiveAndEnabled && Application.isPlaying) KeepVisible(_window.localPosition);
+        }
+
         /// <summary>누른 위치 data를 바탕 화면 좌표로 바꾸고 창 기준점과의 거리를 저장한다.</summary>
         public void OnBeginDrag(PointerEventData data)
         {
@@ -27,13 +37,21 @@ namespace EyeMaze
             if (data.button != PointerEventData.InputButton.Left) return;
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, data.position,
                     data.pressEventCamera, out Vector2 point)) return;
+            KeepVisible(point + _offset);
+        }
+
+        /// <summary>바탕 화면 좌표 pos를 창과 작업 표시줄의 크기로 제한하고 벗어난 창의 위치를 바로잡는다.</summary>
+        private void KeepVisible(Vector2 pos)
+        {
             Rect area = _desktop.rect;
             Rect frame = _window.rect;
-            Vector2 pos = point + _offset;
-            _window.localPosition = new Vector3(
+            float bottom = area.yMin + _taskbar.rect.height;
+            if (area.width < frame.width || area.yMax - bottom < frame.height) return;
+            Vector3 position = new Vector3(
                 Mathf.Clamp(pos.x, area.xMin - frame.xMin, area.xMax - frame.xMax),
-                Mathf.Clamp(pos.y, area.yMin + _taskbar.rect.height - frame.yMin, area.yMax - frame.yMax),
+                Mathf.Clamp(pos.y, bottom - frame.yMin, area.yMax - frame.yMax),
                 _window.localPosition.z);
+            if (position != _window.localPosition) _window.localPosition = position;
         }
     }
 }

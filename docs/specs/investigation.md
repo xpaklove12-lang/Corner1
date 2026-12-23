@@ -39,7 +39,7 @@ flowchart TD
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
 - 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 윈도우 바탕 화면이 게임 화면을 채운다. Esc로 창을 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다.
-- 수정체를 열거나 다음 판이 시작되면 홍채가 화면의 짧은 변을 가득 채운다. Esc로 책상을 보고 렌즈 클릭이나 Enter로 같은 고리와 각도에서 이어간다.
+- 수정체를 열거나 다음 판이 시작되면 화면 중앙에 원형 홍채가 열린다. 가로가 좁으면 양쪽에 안내를 읽을 공간을 남긴다. Esc로 책상을 보고 렌즈 클릭이나 Enter로 같은 고리와 각도에서 이어간다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
 - 피해자 번호와 판독 단계를 표시한다. 지금 사건은 세 판이다. 두 광선, 세 광선을 차례로 연결한 뒤 눈물 프리즘에서 갈라진 빛의 색을 맞춘다. 남겨 둔 세 판은 갈라지는 각도가 다른 프리즘 판, 굴절 벽 판, 프리즘에서 나온 빛을 굴절시키는 판이다.
 
@@ -50,7 +50,7 @@ flowchart TD
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글과 이름은 오른쪽에 표시한다. 입력 중에는 점이 움직이고 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 휠, 드래그, 세로 스크롤바로 대화 기록을 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다. “최신 대화”나 “새 메시지”를 누르면 끝으로 이동한다.
 - 거절한 파일은 다시 요청할 수 있다. 파일 보내기에서 받은 문서와 확보한 단서 또는 결론을 고른다. 수신인과 본문을 확인하고 보내면 전송 상태와 동료의 수신 확인이 표시된다.
-- 사진, 인계, 내부망 메신저와 문서 창은 제목 표시줄을 끌어 이동한다. 최소화한 창을 작업 표시줄에서 복원할 수 있고 닫기 단추는 바탕 화면을 남긴다.
+- 사진, 인계, 내부망 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다. 닫기 단추는 바탕 화면을 남긴다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
 ### 판독 결과와 단서 조합 (CASE-03)
@@ -153,6 +153,12 @@ flowchart TD
 
 ### 구성
 
+- `수사관 컴퓨터` 캔버스는 960×540 기준 Expand를 쓴다. `바탕 화면`의 DesktopWorkspace에서 화면 맞춤을 켜면 작업 영역을 최소 1160×720으로 유지하고, 창과 아이콘을 같은 비율로 확대한다. 가로세로 최소값은 가장 큰 창과 작업 표시줄이 함께 들어가도록 정한다.
+- `전체 화면 관측부` 아래 `광선과 고리`의 최대 가로 비율은 0.625다. 홍채와 고리를 그릴 때와 드래그를 판정할 때 같은 반지름을 사용한다.
+- 책상은 `Station.renderTexture` 1728×1024를 `옵토그래퍼 영상` 1296×768에 표시한다. 5:4에서 2.4:1까지 화면 가운데를 기준으로 필요한 부분을 보여 준다. 영상의 세로 크기를 바꿀 때는 착석과 근접 카메라의 수직 화각도 맞춰 렌즈, 모니터와 클릭 영역이 어긋나지 않게 한다.
+- 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 장비와 바탕 화면, 관측부, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다.
+- 사진과 질문은 `수사 사진 뷰어`, 큰 지도와 수색 원은 `수사 지도`, 지정 안내는 `수색 범위 지정`에서 편집한다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(검안서 포함), `파일 보내기`도 따로 연다.
+- `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/Optographer.fbx`에 장비와 수사실, 개별 조작 부품이 있다. 착석 시점과 장비 근접 기준은 카메라 그룹에 둔다.
 - 조작부 아래에는 모니터 미리보기와 전원 표시부, 스위치가 있다. 착석과 근접 시점의 모니터 클릭 영역은 따로 둔다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Assets/Data/Loc/UI.csv`에 있다.
 - 시스템의 CaseMessageFeed에서 첫 수신 대기, 문장 사이 간격, 글자당 표시 시간과 입력 표시의 점 간격을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계 창과 내부망 창의 대화 스크롤은 각각 세로 ScrollRect와 CaseChatLog를 사용한다. 씬 기준 본문 높이는 인계 창 344, 내부망과 출동 협의 창 329다. 출동 보고의 입력 가림막은 대화 본문과 기록 이동 단추를 제외한다.
@@ -176,8 +182,8 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `EvidencePuzzle.EnterScope`, `IrisScope.Open` |
-| CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopTitleBar.OnDrag`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
+| CASE-01 | `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.ModifyMesh`, `IrisOverlay.Radius` |
+| CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |

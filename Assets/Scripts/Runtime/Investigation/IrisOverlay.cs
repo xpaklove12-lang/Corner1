@@ -11,9 +11,22 @@ namespace EyeMaze
         private static readonly Color32 Gold = new Color32(255, 212, 86, 255);
         private static readonly Color32 Violet = new Color32(230, 145, 255, 255);
 
+        [Header("관측 영역")]
+        [Tooltip("홍채가 차지할 수 있는 최대 가로 비율. 좁은 화면에서 양옆 안내와 겹치지 않게 한다.")]
+        [SerializeField, Range(.1f, 1f)] private float _maxWidthFraction = 1f;
         private IrisDial _dial;
         private VertexHelper _mesh;
         private float _scale;
+
+        /// <summary>현재 표시 영역과 최대 가로 비율에서 홍채, 광선, 드래그에 함께 쓸 반지름을 구한다.</summary>
+        internal float Radius
+        {
+            get
+            {
+                Rect bounds = graphic.rectTransform.rect;
+                return Mathf.Min(bounds.width * _maxWidthFraction, bounds.height) * .5f;
+            }
+        }
 
         /// <summary>dial의 최신 선택, 경로, 표적 상태로 그림을 다시 요청한다.</summary>
         internal void Show(IrisDial dial)
@@ -29,8 +42,7 @@ namespace EyeMaze
             mesh.Clear();
             if (_dial == null) return;
             _mesh = mesh;
-            Rect bounds = graphic.rectTransform.rect;
-            _scale = Mathf.Min(bounds.width, bounds.height) * 0.5f;
+            _scale = Radius;
             IrisBeamStage stage = _dial.Stage;
             RingMazeLayout layout = stage.Layout;
             Arc(IrisDial.GOAL, 0, 360, 0.006f, new Color32(171, 222, 235, 154));
