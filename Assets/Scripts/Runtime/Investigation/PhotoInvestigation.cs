@@ -17,16 +17,14 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private GameObject _workspace;
         [SerializeField] private PhotoRanges _ranges;
-        [SerializeField] private GameObject _filters;
+        [SerializeField] private GameObject _preview;
+        [SerializeField] private TMP_Text _mapHint;
         [SerializeField] private SearchCircle _circle;
-        [Tooltip("수색 범위를 정하는 동안 특징 선택지 자리에 나오는 칸")]
+        [Tooltip("수색 범위를 정하는 동안 판독 목록 자리에 나오는 칸")]
         [SerializeField] private GameObject _aimPanel;
         [SerializeField] private Button _aimCancel;
         [Tooltip("최다 중첩 구역의 범례")]
         [SerializeField] private GameObject _peakLegend;
-        [SerializeField] private TMP_Text[] _clues;
-        [SerializeField] private Button[] _options;
-        [SerializeField] private GameObject[] _checks;
         [SerializeField] private Button[] _sites;
         [SerializeField] private int[] _observations;
         [SerializeField] private GameObject[] _pins;
@@ -37,6 +35,17 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _notes;
         [SerializeField] private TMP_Text _area;
+
+        [Header("사진별 판독")]
+        [SerializeField] private TMP_Text _question;
+        [SerializeField] private TMP_Text _guide;
+        [SerializeField] private Button[] _options;
+        [SerializeField] private TMP_Text[] _clues;
+        [SerializeField] private GameObject[] _checks;
+        [SerializeField] private TMP_Text[] _numbers;
+        [SerializeField] private Button[] _rows;
+        [SerializeField] private TMP_Text[] _rowNumbers;
+        [SerializeField] private TMP_Text[] _answers;
 
         private int[] _layers;
         private string _shown;
@@ -64,14 +73,13 @@ namespace EyeMaze
             _circle.Changed -= Refresh;
         }
 
-        void LateUpdate()
+        /// <summary>기록 flag와 처음 표시한 사진을 기준으로 판독 문항과 지도 보기 상태를 맞춘다.</summary>
+        internal void ShowGroup(string flag)
         {
-            if (_shown == _reader.DisplayFlag) return;
-            _shown = _reader.DisplayFlag;
+            _shown = flag;
             _index = _route.PhotoIndex(_shown);
-            bool conclusion = _index < 0 && _shown != null;
             _toggle.interactable = _shown != null;
-            SetMap(conclusion || (_index >= 0 && Mapping));
+            SetMap(_shown != null && (_index < 0 || Mapping));
         }
 
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
@@ -91,6 +99,7 @@ namespace EyeMaze
         private void SetMap(bool open)
         {
             _workspace.SetActive(open);
+            _preview.SetActive(!open);
             _mode.text = Strings.Get(open ? "case.backPhotos" : "case.mapCompare");
             _route.SetPhotoTools(!open && !string.IsNullOrEmpty(_shown));
             RefreshRanges();
@@ -100,7 +109,7 @@ namespace EyeMaze
         /// <summary>선택지 option으로 사진별 특징을 바꾸고 같은 항목을 다시 누르면 해당 단서를 지운다.</summary>
         public void ToggleClue(int option)
         {
-            if (Locked || _aiming) return;
+            if (Locked || _aiming || Mapping || _index < 0 || option / 2 != _route.CurrentSlot) return;
             int bit = 1 << (option / 2);
             int choice = (option % 2) * bit;
             if ((_layers[_index] & bit) != 0 && (_choices[_index] & bit) == choice)
@@ -114,7 +123,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>현재 사진 세 장의 선택 비트를 단서 목록과 지도 색상에 반영한다.</summary>
+        /// <summary>모든 사진의 선택을 두 지도의 촬영점과 중첩 범위에 반영한다.</summary>
         private void RefreshRanges()
         {
             int mask = 0;
@@ -131,16 +140,53 @@ namespace EyeMaze
                 _pins[i].SetActive(visible);
             }
             _ranges.Draw(mask, alternatives);
-            if (_index < 0) return;
-            for (int i = 0; i < _clues.Length; i++)
+        }
+
+        /// <summary>현재 묶음과 사진 번호에 맞춰 질문, 답 두 개와 확대 지도의 판독 목록을 갱신한다.</summary>
+        private void ShowChoices()
+        {
+            bool editable = _index >= 0 && !Locked;
+            int received = _index >= 0 ? ReceivedIn(_index) : 0;
+            int slot = _route.CurrentSlot;
+            bool choosing = editable && !Mapping;
+            _guide.gameObject.SetActive(!choosing);
+            bool aiming = Mapping && _aiming && !_reader.SiteFound;
+            _mapHint.text = Strings.Get(aiming ? "case.checkArea" : Mapping ? "case.reviewList" : "case.expandHint");
+            _question.text = choosing
+                ? string.Format(Strings.Get("case.photoQuestion"), _index * PHOTOS_PER_STAGE + slot + 1,
+                    Strings.Get(_shown + ".question" + slot))
+                : Strings.Get(Mapping ? "case.mapTitle" : "case.photos");
+            if (aiming)
+                _guide.text = _circle.Placed ? string.Format(Strings.Get("case.searchBlock"), District) : Strings.Get("case.pickArea");
+            else if (!choosing)
+                _guide.text = Strings.Get(Mapping ? "case.openPoint" : "case.readOnly");
+
+            for (int i = 0; i < PHOTOS_PER_STAGE; i++)
             {
-                bool received = i / 2 < ReceivedIn(_index);
-                _options[i].interactable = received;
-                _clues[i].text = Strings.Get(received ? _shown + ".clue" + i : "case.notReceived");
-                int bit = 1 << (i / 2);
-                bool chosen = (_layers[_index] & bit) != 0 && (_choices[_index] & bit) == (i % 2) * bit;
-                _checks[i].SetActive(chosen);
-                _clues[i].color = chosen ? Color.white : Color.black;
+                _rows[i].gameObject.SetActive(editable && Mapping && !_aiming);
+                _rows[i].interactable = i < received;
+                bool visible = choosing && i == slot;
+                int first = 2 * i;
+                _options[first].gameObject.SetActive(visible);
+                _options[first + 1].gameObject.SetActive(visible);
+                if (_index < 0) continue;
+                int bit = 1 << i;
+                bool marked = (_layers[_index] & bit) != 0;
+                int answer = marked ? first + ((_choices[_index] & bit) == 0 ? 0 : 1) : -1;
+                string number = (_index * PHOTOS_PER_STAGE + i + 1).ToString("00");
+                _rowNumbers[i].text = number;
+                _numbers[i].text = marked ? string.Format(Strings.Get("case.marked"), number) : number;
+                _answers[i].text = i >= received ? Strings.Get("case.notReceived") :
+                    marked ? Strings.Get(_shown + ".clue" + answer) : Strings.Get("case.unread");
+                if (!visible) continue;
+                for (int option = first; option <= first + 1; option++)
+                {
+                    _options[option].interactable = !_aiming;
+                    bool chosen = answer == option;
+                    _clues[option].text = Strings.Get(_shown + ".clue" + option);
+                    _checks[option].SetActive(chosen);
+                    _clues[option].color = chosen ? Color.white : Color.black;
+                }
             }
         }
 
@@ -175,24 +221,23 @@ namespace EyeMaze
             return -1;
         }
 
-        /// <summary>다음 판이나 파견으로 진행해도 되는지 반환한다. 사진을 다 받은 뒤에는 특징을 빠뜨린 묶음으로 돌아가거나 수색 범위 지정을 시작하고, 범위를 놓아야 참이다.</summary>
+        /// <summary>세 장을 받기 전에는 다음 판으로 진행한다. 이후에는 누락 사진으로 이동하거나 지도를 열고 원을 놓은 뒤에만 파견을 허용한다.</summary>
         internal bool CanContinue()
         {
             if (_index < 0 || _reader.SiteFound || !_reader.Reading || !AllReceived) return true;
-            if (!Mapping)
-            {
-                SetMap(true);
-                return false;
-            }
+            if (!_confirm.interactable) return false;
             int missing = IncompleteGroup();
             if (missing >= 0)
             {
-                if (missing != _index) _reader.SelectGroup(missing);
+                if (!Chosen(_index)) missing = _index;
+                int slot = 0;
+                while ((_layers[missing] & (1 << slot)) != 0) slot++;
+                SelectSite(missing * PHOTOS_PER_STAGE + slot);
                 return false;
             }
-            if (_aiming) return _circle.Placed;
+            if (_aiming && Mapping) return _circle.Placed;
             _aiming = true;
-            Refresh();
+            SetMap(true);
             return false;
         }
 
@@ -205,14 +250,13 @@ namespace EyeMaze
             if (Locked) return;
             _aiming = false;
             _circle.Clear();
-            Refresh();
+            SetMap(false);
         }
 
         /// <summary>등록한 촬영점과 최다 중첩 수, 수색 범위 지정 상태로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
             bool editing = Mapping && _index >= 0 && !_reader.SiteFound;
-            _filters.SetActive(editing && !_aiming);
             _aimPanel.SetActive(editing && _aiming);
             _aimCancel.interactable = !Locked;
             // 겹친 곳은 플레이어가 선을 보고 찾는다. 답은 시신을 찾은 뒤에만 표시한다.
@@ -221,6 +265,7 @@ namespace EyeMaze
             _circle.SetAiming(editing && _aiming && !Locked);
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown)) return;
+            ShowChoices();
             string zone = _circle.Placed ? District : Strings.Get("case.undecided");
             string status = _reader.SiteFound ? "case.teamCounts" : "case.counts";
             _summary.text = string.Format(Strings.Get(status), _ranges.Registered, PhotoCount, _ranges.Maximum, zone, _reader.AttemptsLeft);
@@ -234,8 +279,8 @@ namespace EyeMaze
             }
             else if (!_reader.Reading) _reader.RestoreAction();
             else if (!AllReceived) _reader.ShowAction("case.nextGroup");
-            else if (!Mapping) _reader.ShowAction("case.mapCompare");
-            else if (!Chosen(_index))
+            else if (!Mapping && _aiming) _reader.ShowAction("case.mapCompare");
+            else if (!Mapping && (_layers[_index] & (1 << _route.CurrentSlot)) == 0)
             {
                 _confirm.interactable = false;
                 _reader.ShowAction("case.chooseTraits");

@@ -7,18 +7,19 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>강연수와의 구역 확인과 출동 지시, 시신 발견이나 헛걸음 보고를 내부망에서 진행한다.</summary>
-    public sealed class DispatchReport : MonoBehaviour
+    public sealed class DispatchReport : MonoBehaviour, ICanvasRaycastFilter
     {
         private enum Step { Check, Deploy, Search, Found, Empty }
 
         [Header("대화와 출동")]
         [SerializeField] private CaseMessenger _messenger;
+        [SerializeField] private CaseChatLog _log;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private TMP_Text _reply;
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _button;
-        [SerializeField, Min(.1f)] private float _inputDelay = .55f;
+        [SerializeField, Min(.1f)] private float _inputDelay = .15f;
 
         [Header("출동 결과")]
         [SerializeField] private FoundCutscene _foundScene;
@@ -28,6 +29,7 @@ namespace EyeMaze
         private Step _step;
         private bool _found;
         private float _next;
+        private int _handledFrame = -1;
 
         void Update()
         {
@@ -36,12 +38,21 @@ namespace EyeMaze
                 if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();
                 return;
             }
+            if (_handledFrame == Time.frameCount) return;
+            Keyboard keys = Keyboard.current;
+            bool enter = keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
+            if (enter && _messenger.RevealIncoming())
+            {
+                _handledFrame = Time.frameCount;
+                return;
+            }
             if (Time.unscaledTime < _next) return;
             _button.interactable = true;
-            Keyboard keys = Keyboard.current;
-            if (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame))
-                Advance();
+            if (enter) Advance();
         }
+
+        /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
 
         /// <summary>지도에서 확정한 district를 보고하고 강연수의 출동 전 확인 메시지를 표시한다.</summary>
         internal void Begin(string district)
@@ -49,7 +60,7 @@ namespace EyeMaze
             _district = district;
             _step = Step.Check;
             gameObject.SetActive(true);
-            _messenger.Append(Strings.Get("case.me") + " " + Line("report"));
+            _messenger.Append(CaseChatLog.Outgoing(Line("report")));
             Analyst("check", () => Prompt(Step.Check, "agree", "send"));
         }
 
@@ -62,8 +73,8 @@ namespace EyeMaze
             _button.interactable = false;
             _next = float.PositiveInfinity;
             _reply.text = "";
-            _action.text = Line("send");
-            _status.text = Strings.Get("case.typing");
+            _action.text = Strings.Get("case.chatReceiving");
+            _status.text = Strings.Get("case.chatWaiting");
             _messenger.ReceiveLines(Line(key), complete);
         }
 
@@ -81,8 +92,10 @@ namespace EyeMaze
         /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안서 수신이나 사진 재검토로 진행한다.</summary>
         public void Advance()
         {
-            if (_step == Step.Search || Time.unscaledTime < _next) return;
-            _messenger.Append(Strings.Get("case.me") + " " + _reply.text);
+            if (_handledFrame == Time.frameCount || _step == Step.Search || Time.unscaledTime < _next) return;
+            _handledFrame = Time.frameCount;
+            _log.Latest();
+            _messenger.Append(CaseChatLog.Outgoing(_reply.text));
             switch (_step)
             {
                 case Step.Check:

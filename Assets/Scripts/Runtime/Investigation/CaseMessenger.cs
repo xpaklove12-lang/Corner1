@@ -21,6 +21,8 @@ namespace EyeMaze
             internal readonly List<string> Messages = new List<string>();
             internal Receipt Receipt { get; set; }
             internal string Draft { get; set; } = "";
+            internal int Unread { get; set; }
+            internal int Pending { get; set; }
             internal string File { get; set; }
         }
 
@@ -31,14 +33,13 @@ namespace EyeMaze
         [SerializeField] private string[] _contacts;
         [SerializeField] private Image[] _selection;
         [SerializeField] private TMP_Text _heading;
-        [SerializeField] private TMP_Text _log;
+        [SerializeField] private TMP_Text[] _names;
+        [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
-        [SerializeField] private Button _older;
-        [SerializeField] private Button _newer;
-        [SerializeField, Min(1)] private int _visibleLines = 5;
         private Conversation[] _threads;
         private int _contact;
-        private int _offset;
+        private bool _opened;
+        private int _revealFrame = -1;
 
         [Header("받은 파일")]
         [SerializeField] private TMP_Text _attachment;
@@ -89,19 +90,23 @@ namespace EyeMaze
                     _received.Add(_contacts[i]);
                     continue;
                 }
-                _threads[i].Messages.Add(Strings.Get(_contacts[i]) + " > " + Strings.Get(_contacts[i] + ".hello"));
+                _threads[i].Messages.Add(CaseChatLog.Incoming(Strings.Get(_contacts[i]), Strings.Get(_contacts[i] + ".hello")));
             }
-            _input.onSubmit.AddListener(_ => SendMessageText());
+            _input.onSubmit.AddListener(_ =>
+            {
+                if (!RevealIncoming()) SendMessageText();
+            });
         }
 
         void OnEnable()
         {
-            if (_transfer == Transfer.Idle) SelectContact(_contact);
+            if (!_opened) SelectContact(_contact);
         }
 
-        /// <summary>창을 최소화해도 전송 시간을 누적하고 완료된 파일과 답장을 대화에 기록한다.</summary>
+        /// <summary>열린 대화의 입력 표시를 움직이고 최소화 중에도 완료된 파일과 답장을 기록한다.</summary>
         internal void TickTransfer()
         {
+            if (_opened && isActiveAndEnabled && Current.Pending > 0) _feed.AnimateDots(_heading);
             if (_transfer == Transfer.Idle) return;
             _elapsed += Time.unscaledDeltaTime;
             _progress.fillAmount = _elapsed / _duration;
@@ -136,16 +141,31 @@ namespace EyeMaze
             if (_transfer != Transfer.Idle) return;
             Current.Draft = _input.text;
             _contact = index;
+            _opened = true;
+            Current.Unread = 0;
             _input.SetTextWithoutNotify(Current.Draft);
-            _heading.text = Name + " " + Strings.Get("case.online");
+            RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
             _viewer.SetActive(false);
             _picker.SetActive(false);
             _status.text = Strings.Get("case.ready");
             _progress.fillAmount = 0f;
-            _offset = 0;
-            Scroll(0);
+            _log.Show(Current.Messages, true);
             ShowOffer();
+        }
+
+        /// <summary>현재 상대의 입력 상태와 다른 연락처의 읽지 않은 메시지 수를 이름 옆에 표시한다.</summary>
+        private void RefreshContacts()
+        {
+            _heading.maxVisibleCharacters = int.MaxValue;
+            _heading.text = Current.Pending > 0 ? string.Format(Strings.Get("case.chatTyping"), Name) :
+                Name + Strings.Get("case.online");
+            for (int i = 0; i < _contacts.Length; i++)
+            {
+                string sender = Strings.Get(_contacts[i]);
+                _names[i].text = _threads[i].Unread == 0 ? sender :
+                    string.Format(Strings.Get("case.chatCount"), sender, _threads[i].Unread);
+            }
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
@@ -161,9 +181,11 @@ namespace EyeMaze
         internal void Dispatch(string district)
         {
             int field = System.Array.IndexOf(_contacts, "case.field");
-            List<string> messages = _threads[field].Messages;
-            messages.Add(Strings.Get("case.me") + " " + string.Format(Strings.Get("case.order"), district));
-            messages.Add(Strings.Get("case.field") + " > " + string.Format(Strings.Get("case.acknowledge"), district));
+            Conversation thread = _threads[field];
+            thread.Messages.Add(CaseChatLog.Outgoing(string.Format(Strings.Get("case.order"), district)));
+            thread.Messages.Add(CaseChatLog.Incoming(Strings.Get("case.field"), string.Format(Strings.Get("case.acknowledge"), district)));
+            thread.Unread++;
+            RefreshContacts();
         }
 
         /// <summary>감식반 대화로 전환해 검안서의 도착을 알리고 받을 수 있는 파일로 제안한다.</summary>
@@ -299,12 +321,24 @@ namespace EyeMaze
             _status.text = Strings.Get(direction == Transfer.Receiving ? "case.receiving" : "case.sending") + "   " + file;
         }
 
+        /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
+        internal bool RevealIncoming()
+        {
+            if (_revealFrame == Time.frameCount) return true;
+            if (Current.Pending == 0 || _viewer.activeSelf || _picker.activeSelf) return false;
+            _revealFrame = Time.frameCount;
+            _feed.Reveal(Contact, _log);
+            return true;
+        }
+
         /// <summary>입력란의 글을 현재 동료의 대화에 남기고 작성 칸을 비운다.</summary>
         public void SendMessageText()
         {
+            if (_revealFrame == Time.frameCount) return;
             string message = _input.text.Trim();
             if (message.Length == 0) return;
-            Append(Strings.Get("case.me") + " " + message);
+            Append(CaseChatLog.Outgoing(message));
+            _log.Latest();
             _input.text = "";
         }
 
@@ -312,32 +346,35 @@ namespace EyeMaze
         internal void ReceiveLines(string text, System.Action complete = null)
         {
             Conversation thread = Current;
-            string prefix = Name + " > ";
-            _feed.Enqueue(text, line =>
+            string sender = Name;
+            thread.Pending++;
+            RefreshContacts();
+            _feed.Enqueue(Contact, text, (line, duration) =>
             {
-                if (Current == thread) Append(prefix + line);
-                else thread.Messages.Add(prefix + line);
-            }, complete);
+                string message = CaseChatLog.Incoming(sender, line);
+                thread.Messages.Add(message);
+                if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
+                else
+                {
+                    thread.Unread++;
+                    RefreshContacts();
+                }
+            }, () =>
+            {
+                thread.Pending--;
+                RefreshContacts();
+                complete?.Invoke();
+            });
         }
 
-        /// <summary>현재 동료의 대화에 message를 추가하고 가장 최근 메시지로 이동한다.</summary>
+        /// <summary>현재 동료의 대화에 message를 추가하고 읽던 위치에 맞춰 기록을 갱신한다.</summary>
         internal void Append(string message)
         {
             Current.Messages.Add(message);
-            _offset = 0;
-            Scroll(0);
+            _log.Show(Current.Messages);
         }
 
-        /// <summary>최근 대화에서 delta줄만큼 과거 또는 현재로 이동하고 표시할 글과 이동 버튼을 갱신한다.</summary>
-        public void Scroll(int delta)
-        {
-            List<string> history = Current.Messages;
-            int max = Mathf.Max(0, history.Count - _visibleLines);
-            _offset = Mathf.Clamp(_offset + delta, 0, max);
-            int start = max - _offset;
-            _log.text = string.Join("\n", history.GetRange(start, Mathf.Min(_visibleLines, history.Count)));
-            _older.interactable = _offset < max;
-            _newer.interactable = _offset > 0;
-        }
+        /// <summary>현재 연락처의 대화에서 한 화면 앞의 글을 표시한다.</summary>
+        public void Previous() => _log.Previous();
     }
 }
