@@ -35,10 +35,10 @@ namespace EyeMaze
         /// <summary>제목에 ID를 쓰는 2단계 종류</summary>
         public static readonly string[] TOP_SECTIONS = { SECTION_LINE, SECTION_SCENE, SECTION_TALK, SECTION_ENDING, SECTION_WAKE_CHOICE, SECTION_FUSION, SECTION_FLAG, SECTION_UI };
 
-        /// <summary>Flags.csv에 대응하는 플래그·파편 문서인지</summary>
+        /// <summary>Flags.asset에 대응하는 플래그·파편 문서인지</summary>
         public bool IsFlagDocument => Entries.Count > 0 ? Entries[0].Section == SECTION_FLAG : Columns.Contains("description") || Columns.Contains("condition");
 
-        /// <summary>Loc/UI.csv에 대응하는 공용 UI 문구 문서인지</summary>
+        /// <summary>Game 표에 대응하는 공용 UI 문구 문서인지</summary>
         public bool IsUiDocument => Entries.Count > 0 ? Entries[0].Section == SECTION_UI : Columns.Contains("key") && Columns.Contains("ko");
 
         // CSV 머리글 순서. 머리말의 columns 속성에서 읽는다.

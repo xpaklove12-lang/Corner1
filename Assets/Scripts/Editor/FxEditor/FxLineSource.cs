@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
 using System.Text.RegularExpressions;
+
+using UnityEditor;
 
 namespace EyeMaze
 {
@@ -11,13 +12,13 @@ namespace EyeMaze
     public enum FxLineKind { Dialogue, Moment, Text }
 
     /// <summary>
-    /// 연출 편집기의 대사 줄 목록을 대사 CSV(Assets/Data/Dialogue)에서 읽는다. 파일, 장면 id, 줄 순서로 묶고, 선택지 글은 뺀다.
+    /// 연출 편집기의 대사 줄 목록을 대사 자산에서 읽는다. 파일, 장면 id, 줄 순서로 묶고, 선택지 글은 뺀다.
     /// 줄은 화면 글의 첫 줄(GameFx.LineKey)로 적어 게임이 넘기는 열쇠와 맞춘다. 답 줄은 줄바꿈마다 나눈다.
     /// 맨 위에 게임 순간을, 맨 아래에 대화창 밖 글(시작 독백, 조각 설명, 조합 의문과 결론)을 따로 묶는다.
     /// </summary>
     public static class FxLineSource
     {
-        public const string FOLDER = "Assets/Data/Dialogue";
+        public const string FOLDER = DialogueSourcePublisher.DATA_FOLDER;
         public const string MOMENT_FILE = "게임 순간";
         public const string TEXT_FILE = "대화창 밖 글";
         // 대화창 밖 글의 묶음 이름 앞머리. 편집기가 이 앞머리로 그 글이 뜨는 씬을 정한다.
@@ -28,12 +29,12 @@ namespace EyeMaze
 
         private const string WAKE_ID = "@wake";
         private const string PANIC_ID = "@panic";
-        private const string FLAGS_PATH = "Assets/Data/Flags.csv";
+        private const string FLAGS_PATH = DialogueSourcePublisher.FLAGS_PATH;
         // 조각 설명을 대화 칸 한 장씩으로 나누는 규칙. 게임의 조각 설명 대화와 같아야 열쇠가 맞는다.
         private const string FRAGMENT_PAGE_SPLIT = @"(?<=[.!?…][""”]?)\s+|\n+";
 
         /// <summary>
-        /// 대사 CSV가 바뀔 때마다 1씩 늘어나는 번호다. 편집기 창은 자기가 읽은 번호와 다르면 줄 목록을 다시 읽는다.
+        /// 대사 자산이 바뀔 때마다 1씩 늘어나는 번호다. 편집기 창은 자기가 읽은 번호와 다르면 줄 목록을 다시 읽는다.
         /// </summary>
         public static int Version { get; private set; }
 
@@ -116,7 +117,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 CSV가 바뀌었다고 표시한다.
+        /// 대사 자산이 바뀌었다고 표시한다.
         /// Version을 1 늘린다.
         /// </summary>
         public static void MarkChanged()
@@ -149,8 +150,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 CSV를 모두 읽어 줄 목록을 만든다.
-        /// 대사 폴더의 CSV를 사용하며, 파일 순서대로 묶은 목록을 반환한다.
+        /// 대사 자산을 모두 읽어 줄 목록을 만든다.
+        /// 대사 폴더의 자산을 사용하며, 파일 순서대로 묶은 목록을 반환한다.
         /// </summary>
         public static List<LineFile> Load()
         {
@@ -174,42 +175,42 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Flags.csv의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
-        /// Flags.csv와 texts를 사용하며, texts의 묶음을 바꾼다.
+        /// Flags.asset의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
+        /// Flags.asset와 texts를 사용하며, texts의 묶음을 바꾼다.
         /// </summary>
         private static void AddFragmentTexts(LineFile texts)
         {
-            if (!File.Exists(FLAGS_PATH)) return;
-            List<string> errors = new List<string>();
-            foreach (Csv.Row row in Csv.Parse(File.ReadAllText(FLAGS_PATH, Encoding.UTF8), errors))
+            var flags = AssetDatabase.LoadAssetAtPath<FlagDefinitions>(FLAGS_PATH);
+            var table = DialogueSourcePublisher.SourceTable;
+            if (flags == null || table == null) return;
+            foreach (var row in flags.Definitions)
             {
-                string text = (row["text"] ?? "").Replace("\\n", "\n");
+                string text = table.GetEntry(row.TextKey)?.Value ?? "";
                 if (text.Trim().Length == 0) continue;
-                string title = (row["title"] ?? "").Trim();
-                string group = TEXT_FRAGMENT + (title.Length > 0 ? title : row["id"] ?? "");
+                string title = (table.GetEntry(row.TitleKey)?.Value ?? "").Trim();
+                string group = TEXT_FRAGMENT + (title.Length > 0 ? title : row.Id);
                 foreach (string page in Regex.Split(text.Trim(), FRAGMENT_PAGE_SPLIT)) texts.Add(group, page);
             }
         }
 
         /// <summary>
-        /// 대사 CSV를 모두 읽어 대사 줄 목록을 만든다. 대화 칸이 아닌 곳에 뜨는 시작 독백과 조합 의문·결론은 texts에 따로 넣는다.
-        /// 대사 폴더의 CSV와 texts를 사용하며, 파일 순서대로 묶은 대사 목록을 반환하고 texts의 묶음을 바꾼다.
+        /// 대사 자산을 모두 읽어 대사 줄 목록을 만든다. 대화 칸이 아닌 곳에 뜨는 시작 독백과 조합 의문·결론은 texts에 따로 넣는다.
+        /// 대사 폴더의 자산과 texts를 사용하며, 파일 순서대로 묶은 대사 목록을 반환하고 texts의 묶음을 바꾼다.
         /// </summary>
         private static List<LineFile> LoadDialogue(LineFile texts)
         {
             List<LineFile> files = new List<LineFile>();
             if (!Directory.Exists(FOLDER)) return files;
-            string[] paths = Directory.GetFiles(FOLDER, "*.csv");
+            string[] paths = Directory.GetFiles(FOLDER, "Dialogue_*.asset");
             System.Array.Sort(paths);
             foreach (string path in paths)
             {
-                List<string> errors = new List<string>();
-                List<Csv.Row> rows = Csv.Parse(File.ReadAllText(path, Encoding.UTF8), errors);
-                LineFile file = new LineFile(Path.GetFileNameWithoutExtension(path));
+                var rows = DialogueSourcePublisher.ReadDialogue(path, out _);
+                LineFile file = new LineFile(DialogueSourcePublisher.DialogueName(path));
                 Dictionary<string, LineGroup> groups = new Dictionary<string, LineGroup>();
                 string sceneId = "";
                 string choiceText = "";
-                foreach (Csv.Row row in rows)
+                foreach (var row in rows)
                 {
                     string section = row[Csv.SECTION] ?? "";
                     string rowId = row["id"] ?? "";

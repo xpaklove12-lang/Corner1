@@ -36,6 +36,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             if (_step == Step.Search)
             {
                 if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();

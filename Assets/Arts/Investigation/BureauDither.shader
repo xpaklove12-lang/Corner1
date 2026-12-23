@@ -39,7 +39,7 @@ Shader "Investigation/BureauDither"
             }
             float4 frag(Varyings i):SV_Target
             {
-                float2 size=_Width*0.5625*float2(_MainTex_TexelSize.z/_MainTex_TexelSize.w,1);
+                float2 size=_Width*float2(1,_MainTex_TexelSize.w/_MainTex_TexelSize.z);
                 float2 p=floor(i.uv*size);
                 float3 rgb=tex2D(_MainTex,(p+0.5)/size).rgb;
                 #if !defined(UNITY_COLORSPACE_GAMMA)

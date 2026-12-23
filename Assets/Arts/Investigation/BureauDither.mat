@@ -33,7 +33,7 @@ Material:
     - _Levels: 6
     - _Strength: 0.8
     - _Vignette: 1.02
-    - _Width: 640
+    - _Width: 864
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

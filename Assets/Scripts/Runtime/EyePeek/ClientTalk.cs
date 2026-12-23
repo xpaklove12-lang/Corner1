@@ -18,7 +18,7 @@ namespace EyeMaze
 
         [Header("연결")]
         [Tooltip("장면, 선택지, 반응 줄을 읽는 대화 CSV")]
-        [SerializeField] private TextAsset _dialogueCsv;
+        [SerializeField] private GameDataTable _dialogueCsv;
         [Tooltip("상황 글, 선택지, 반응 줄을 공통 대화 화면에 넘기는 대화")]
         [SerializeField] private FragmentDialogue _dialogue;
         [Tooltip("대화하는 동안 속마음을 띄우는 마음의 목소리")]

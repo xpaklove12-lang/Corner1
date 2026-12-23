@@ -72,7 +72,7 @@ namespace EyeMaze
         /// CSV의 오프닝 독백(@wake 및 @wake.이름) 블록과 바로 뒤따르는 wake_choice 줄을 읽는다.
         /// asset을 사용하며, 전체 독백 줄 목록을 반환하고 블록 흐름과 응답 상태를 초기화한다.
         /// </summary>
-        public List<string> Read(TextAsset asset)
+        public List<string> Read(GameDataTable asset)
         {
             _blocks.Clear();
             _byId.Clear();

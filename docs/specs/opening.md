@@ -123,7 +123,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 
 ### 띵-동 글자 없음 (OPEN-07)
 
-끝내지 못하고 접었다. 초인종을 "띵-동" 글자로 보이지 않게 하려 했다. 독백에서 그 줄은 빠졌고, 문 위 글씨를 띄우던 필드 컷신은 필드와 함께 없앴다. `label.bell` 문구도 `Loc/UI.csv`에서 지웠다.
+끝내지 못하고 접었다. 초인종을 "띵-동" 글자로 보이지 않게 하려 했다. 독백에서 그 줄은 빠졌고, 문 위 글씨를 띄우던 필드 컷신은 필드와 함께 없앴다. `label.bell` 문구도 `Game 표`에서 지웠다.
 
 ---
 
@@ -149,8 +149,8 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 - 인트로는 빌드 1번 `Intro` 씬이다. `도트 무대` 아래 TV, 방, 건물, 복도, 의자, 번쩍임, 덮개를 `Assets/Arts/Intro/Intro.playable`이 차례로 켜고, 도트 카메라가 320×180 텍스처에 그려 UI가 키워 보여 준다. 그림은 `Intro_TV`, `Intro_Room`, `Intro_Building`, `Intro_Corridor`, `Intro_Chair`이고 `Tools/IntroArt/make.py`로 다시 만든다. 자막 글은 `UI.md`의 `intro.speech.1`~`9`이고 나오는 시각은 `IntroSubtitles`의 인스펙터에 있다. 건너뛰어도 빌드 2번 Investigation으로 간다. 다음 씬 이름은 `IntroCutscene`의 인스펙터에 있다.
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
-- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
-- 대사 원문은 `Data/Loc/UI.csv`의 `opening`이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
+- 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Game 표`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
+- 대사 원문은 `Data/Game 표`의 `opening`이고, 통화 씬은 대사 파일의 `@wake` 줄을 쓴다.
 
 ### 코드 단서
 

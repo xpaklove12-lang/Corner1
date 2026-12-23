@@ -37,7 +37,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 임의 플래그 입력과 Flags.csv 리로드·전체 초기화 버튼을 그린다.
+        /// 임의 플래그 입력과 플래그 정의 리로드·전체 초기화 버튼을 그린다.
         /// sectionStyle을 사용하며, 사용자 입력에 따라 Flags 상태를 바꾼다.
         /// </summary>
         private void DrawCustomAndBulk(GUIStyle sectionStyle)
@@ -58,7 +58,7 @@ namespace EyeMaze
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
-            if (GUILayout.Button("Flags.csv 다시 읽기")) Flags.ReloadDefinitions();
+            if (GUILayout.Button("플래그 정의 다시 읽기")) Flags.ReloadDefinitions();
             if (GUILayout.Button("전체 플래그 초기화")) Flags.ResetAll();
             GUILayout.EndHorizontal();
             GUILayout.EndVertical();

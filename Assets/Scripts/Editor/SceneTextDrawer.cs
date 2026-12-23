@@ -118,7 +118,7 @@ namespace EyeMaze
             }
             else if (saved != null)
             {
-                EditorGUI.LabelField(row, "원문(ko). 번역은 Loc/Scene.csv에서 고친다.", EditorStyles.miniLabel);
+                EditorGUI.LabelField(row, "원문(ko). 번역은 Game 표에서 고친다.", EditorStyles.miniLabel);
             }
             EditorGUI.EndProperty();
         }

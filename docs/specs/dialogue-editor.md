@@ -123,10 +123,10 @@ Obsidian Script Writer 노트에서 "Unity에 적용"을 누르면 노트가 프
 
 ### 파편·플래그 글과 UI 문구를 대사 편집기에서 보고 반영하기 (EDITOR-25)
 
-파편 조사 글·파편별 마음의 목소리·결론 구슬 설명(`Flags.csv`)과 공용 UI·홀로그램·안내 문구(`Loc/UI.csv`)를 별도 Markdown 원본(`Flags.md`, `UI.md`)으로 두고 대사 편집기에서 보고 수정해 게임 CSV에 반영한다.
+파편 조사 글·파편별 마음의 목소리·결론 구슬 설명(`Flags.asset`)과 공용 UI·홀로그램·안내 문구(`Game 표`)를 별도 Markdown 원본(`Flags.md`, `UI.md`)으로 두고 대사 편집기에서 보고 수정해 게임 CSV에 반영한다.
 
-- `Flags.md`는 `## flag ID` 형식으로 파편·결론·플래그 항목을 담으며, "게임에 반영" 시 `Assets/Data/Flags.csv`를 갱신하고 플래그 정의를 다시 읽는다.
-- `UI.md`는 `## ui 키` 형식으로 공용 UI·홀로그램 문구를 담으며, "게임에 반영" 시 `Assets/Data/Loc/UI.csv`를 갱신하고 공용 문구를 다시 읽는다.
+- `Flags.md`는 `## flag ID` 형식으로 파편·결론·플래그 항목을 담으며, "게임에 반영" 시 `Assets/Localization/Data/Flags.asset`를 갱신하고 플래그 정의를 다시 읽는다.
+- `UI.md`는 `## ui 키` 형식으로 공용 UI·홀로그램 문구를 담으며, "게임에 반영" 시 `Game 표`를 갱신하고 공용 문구를 다시 읽는다.
 
 ### 여러 줄 상황글 (EDITOR-26)
 
@@ -152,7 +152,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 ### 주의
 
 - `EDITOR-19` Unity의 글 칸은 화면에서의 순서로 쓰던 글을 기억한다. 고른 항목이나 줄의 순서, 수를 바꾸는 코드는 먼저 쓰던 값을 넣고 입력을 끝내야(`DialogueEntryInspector.CommitDraft`, `StopTyping`) 앞의 글이 다른 줄에 들어가지 않는다. 같은 까닭으로 `DelayedTextField`는 쓰지 않는다.
-- `EDITOR-10` 조건 수치에 쓰는 계산 플래그는 `dilation_0_5`, `dilation_le_0_2` 같은 ID로 `Flags.csv`에 둔다.
+- `EDITOR-10` 조건 수치에 쓰는 계산 플래그는 `dilation_0_5`, `dilation_le_0_2` 같은 ID로 `Flags.asset`에 둔다.
 - `EDITOR-10` `ending`이 없는 선택지에 `ending_need`를 쓰지 않는다. 판정은 그 선택지의 수치와 `set`을 반영한 뒤 한다.
 - `EDITOR-11` 빈 `reply` 줄을 두지 않는다.
 - `EDITOR-16` `reply`는 바로 위 `choice`에, `choice`는 바로 위 `scene`에 붙는다. 사이에 다른 종류의 줄이 끼면 끊긴다.
@@ -203,7 +203,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-22 | `ScenarioFormat.Render`, `ScenarioSync.ApplyToScenario` |
 | EDITOR-24 | `DialogueGraphView.HitEdge`, `DialogueGraphView.DropLink`, `DialogueSourceEdits.LinkWakeChoice`, `DialogueSourceEdits.LinkLine` |
 | EDITOR-23 | `EndingScript.Parse`, `FragmentFusion.FusionDataOf`, `EyePanic.LoadWords` |
-| EDITOR-25 | `DialogueSourcePublisher.CsvPathOf`, `DialogueSourceCsv.ToRows`, `DialogueSourceDocument.IsFlagDocument` |
+| EDITOR-25 | `DialogueSourcePublisher.SaveDocument`, `DialogueSourceCsv.ToRows`, `DialogueSourceDocument.IsFlagDocument` |
 | EDITOR-26 | `DialogueScript.AddSceneLine`, `DialogueRunner.ShowSituationInDialogue`, `ClientTalk.Enter` |
 
 ### 메모

@@ -171,7 +171,7 @@ namespace EyeMaze
             if (string.IsNullOrEmpty(dialogueFile)) return new List<string>();
             if (SCENES.TryGetValue(dialogueFile, out List<string> cached)) return cached;
             List<string> found = new List<string>();
-            string guid = AssetDatabase.AssetPathToGUID(FxLineSource.FOLDER + "/" + dialogueFile + ".csv");
+            string guid = AssetDatabase.AssetPathToGUID(DialogueSourcePublisher.DialoguePath(dialogueFile));
             if (!string.IsNullOrEmpty(guid))
             {
                 List<string> scenes = new List<string>();
@@ -237,11 +237,11 @@ namespace EyeMaze
             HashSet<string> result = null;
             string text = File.Exists(scenePath) ? File.ReadAllText(scenePath) : "";
             MatchCollection talks = TALK_SCENE.Matches(text);
-            string csvPath = FxLineSource.FOLDER + "/" + fileName + ".csv";
+            string csvPath = DialogueSourcePublisher.DialoguePath(fileName);
             string guid = AssetDatabase.AssetPathToGUID(csvPath);
             bool talkFile = false;
             foreach (Match match in DIALOGUE_CSV.Matches(text)) talkFile |= match.Groups[1].Value == guid;
-            TextAsset csv = talkFile ? AssetDatabase.LoadAssetAtPath<TextAsset>(csvPath) : null;
+            GameDataTable csv = talkFile ? AssetDatabase.LoadAssetAtPath<GameDataTable>(csvPath) : null;
             // 링 미로의 대화가 이 대사 파일을 읽을 때만 장면을 가린다. 다른 대사 파일은 이 판정으로 알 수 없어 막지 않는다.
             if (talks.Count > 0 && csv != null)
             {
