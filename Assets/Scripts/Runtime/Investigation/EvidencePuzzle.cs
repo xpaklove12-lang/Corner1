@@ -15,6 +15,9 @@ namespace EyeMaze
         [SerializeField] private IrisOverlay _overlay;
         [SerializeField] private IrisScope _scope;
         [SerializeField] private EvidenceReader _reader;
+        [SerializeField] private EvidenceRoute _route;
+        [SerializeField] private PhotoInvestigation _photos;
+        [SerializeField] private MemoryGlimpse _glimpse;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private string[] _instructions;
 
@@ -31,6 +34,7 @@ namespace EyeMaze
         private bool _solved;
         private bool _recovering;
         private bool _received;
+        private bool _glimpsed;
         private string _guide;
 
         internal float DialAngle => _dial.ShownTurn(_dial.Selected) * _dial.Step;
@@ -50,6 +54,8 @@ namespace EyeMaze
         void OnDisable()
         {
             LeaveScope();
+            // 광경을 보다가 컴퓨터를 열면 광경이 화면을 가린 채 남지 않게 지운다.
+            if (_glimpse.Holding) _glimpse.Stop();
         }
 
         /// <summary>첫 판에서 시작하도록 수사 진행 상태와 그림을 초기화한다.</summary>
@@ -66,7 +72,7 @@ namespace EyeMaze
             _dial = new IrisDial(_stages[_index]);
             _remaining = 0f;
             _heldUntil = 0f;
-            _dragging = _solved = false;
+            _dragging = _solved = _glimpsed = false;
             _guide = _instructions[_index];
             _status.text = Strings.Get(_guide);
             _overlay.Show(_dial);
@@ -96,12 +102,22 @@ namespace EyeMaze
             _scope.gameObject.SetActive(false);
         }
 
+        /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
+        private void Glimpse()
+        {
+            _glimpsed = true;
+            if (!InScope) return;
+            _route.Project(_glimpse.Photo, Plate - 1);
+            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1));
+        }
+
         void Update()
         {
             Keyboard keys = Keyboard.current;
             if (InScope && keys != null && (keys.escapeKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame))
             {
-                LeaveScope();
+                if (_glimpse.Holding) _glimpse.Release();
+                else LeaveScope();
                 return;
             }
             if (Browsing || (keys != null && keys.tabKey.wasPressedThisFrame))
@@ -119,9 +135,12 @@ namespace EyeMaze
                 if (Finished || Time.unscaledTime < _nextAt) return;
                 if (_received && !_recovering)
                 {
+                    if (!_glimpsed) Glimpse();
+                    if (_glimpse.Holding) return;
                     LeaveScope();
                     _recovering = true;
                     _reader.Begin();
+                    if (_glimpse.IsPlaying) _glimpse.Land(_route.PhotoArea);
                 }
                 if (_reader.Reading) return;
                 _recovering = false;

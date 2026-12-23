@@ -15,6 +15,7 @@ namespace EyeMaze
         [SerializeField] private PupilVoice _voice;
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
+        [SerializeField] private MemoryGlimpse _glimpse;
 
         [Header("사건")]
         [SerializeField] private IdentityCase _case;
@@ -55,6 +56,8 @@ namespace EyeMaze
             if (keys == null) return;
             if (_desktop.AtDesk)
             {
+                // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
+                if (_glimpse.IsPlaying) return;
                 if (keys.tabKey.wasPressedThisFrame || (Reading && (keys.enterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame)))
                     OpenResult();
                 return;
@@ -98,6 +101,9 @@ namespace EyeMaze
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
 
+        /// <summary>파일 식별자 id의 본문을 반환한다. 본문을 따로 적지 않은 사진 기록이면 지금까지 받은 사진의 조사 글을 반환한다.</summary>
+        internal string TextOf(string id) => Flags.TextOf(id) ?? _search.Surveys();
+
         /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
         internal bool Receive(int plate)
         {
@@ -116,7 +122,7 @@ namespace EyeMaze
             OpenResult();
         }
 
-        /// <summary>지도에서 누른 촬영점의 판 번호 stage에 해당하는 기록을 표시한다.</summary>
+        /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
         /// <summary>지도에 놓은 수색 범위에 시신이 있는 구역이 드는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
@@ -128,7 +134,7 @@ namespace EyeMaze
             return found;
         }
 
-        /// <summary>헛걸음 뒤 사진의 특징을 다시 고를 수 있게 놓아 둔 수색 범위를 지우고 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
+        /// <summary>헛걸음 뒤 지도 조건을 다시 고를 수 있게 놓아 둔 수색 범위를 지우고 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
         internal void Reopen()
         {
             if (AttemptsLeft <= 0) _misses = 0;
@@ -137,7 +143,7 @@ namespace EyeMaze
             OpenResult();
         }
 
-        /// <summary>출동 전에 번복하면 놓아 둔 수색 범위와 고른 특징을 그대로 두고 지도를 다시 연다.</summary>
+        /// <summary>출동 전에 번복하면 놓아 둔 수색 범위와 고른 조건을 그대로 두고 지도를 다시 연다.</summary>
         internal void Resume()
         {
             _view = View.Fragment;

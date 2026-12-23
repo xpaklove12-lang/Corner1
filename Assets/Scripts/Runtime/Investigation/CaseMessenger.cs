@@ -283,7 +283,7 @@ namespace EyeMaze
             bool report = _received.Contains(id);
             _caption.text = outgoing ? Strings.Get("case.to") + "   " + Name : Strings.Get("case.notepad");
             _fileTitle.text = report ? Strings.Get(id + ".file") : Flags.TitleOf(id) + ".txt";
-            _fileBody.text = report ? Strings.Get(id + ".body") : Flags.TextOf(id);
+            _fileBody.text = report ? Strings.Get(id + ".body") : _reader.TextOf(id);
             _confirm.SetActive(outgoing);
             _viewer.SetActive(true);
             _fileBody.ForceMeshUpdate();

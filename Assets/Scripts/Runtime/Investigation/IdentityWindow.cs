@@ -140,7 +140,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>고른 사람이 눈 주인이면 신원을 확정한다. 아니면 결과를 지워 다시 검색하게 한다.</summary>
+        /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 결과를 지워 다시 검색하게 한다.</summary>
         public void Submit()
         {
             Confirmed = _case.IsOwner(_person);
@@ -179,8 +179,8 @@ namespace EyeMaze
                 _rows[i].Show(i < _found.Count ? _case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
             _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_listMessage);
             _note.text = _person == NONE ? "" : _case.NoteOf(_person);
-            string traits = _photos.ChosenTraits();
-            _eyeFacts.text = traits.Length > 0 ? traits : Strings.Get("case.identity.noPhoto");
+            string surveys = _photos.Surveys();
+            _eyeFacts.text = surveys.Length > 0 ? surveys : Strings.Get("case.identity.noPhoto");
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(_case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
             _search.interactable = usable;

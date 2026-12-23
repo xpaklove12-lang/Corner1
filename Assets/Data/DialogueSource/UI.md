@@ -836,10 +836,6 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 지점을 선택하세요
 
-## ui case.mapGuide
-
-번호는 촬영점입니다. 특징을 고르면\n그 사진의 범위가 그려집니다.
-
 ## ui case.retrySite
 
 사진 판독과 지점이 맞지 않습니다.\n선택한 특징과 위치를 확인하세요.
@@ -867,42 +863,6 @@ T3 출입구
 ## ui case_lock.found
 
 배를 들어 올리는 설비와 가스통.\n선박 정비동의 탈의실이다.
-
-## ui case_ticket.clue0
-
-V자 교각
-
-## ui case_ticket.clue1
-
-아치 교각
-
-## ui case_ticket.clue2
-
-항구 진입로
-
-## ui case_gate.clue0
-
-T8 출입구
-
-## ui case_gate.clue1
-
-T3 출입구
-
-## ui case_gate.clue2
-
-송전선
-
-## ui case_lock.clue0
-
-개별 의자
-
-## ui case_lock.clue1
-
-긴 나무 의자
-
-## ui case_lock.clue2
-
-선박 인양기
 
 ## ui case.point0
 
@@ -976,61 +936,13 @@ T3 차고
 
 선박을 인양해 용접하는 작업장.\n긴 의자가 있는 탈의실이 붙어 있다.
 
-## ui case.chooseTraits
-
-사진 특징 선택 필요
-
-## ui case.notReceived
-
-판독 전
-
-## ui case_ticket.clue3
-
-철도 건널목
-
-## ui case_ticket.clue4
-
-굴뚝 한 기
-
-## ui case_ticket.clue5
-
-굴뚝 두 기
-
-## ui case_gate.clue3
-
-통신 안테나
-
-## ui case_gate.clue4
-
-위험물 화차
-
-## ui case_gate.clue5
-
-일반 화물차
-
-## ui case_lock.clue3
-
-차량 리프트
-
-## ui case_lock.clue4
-
-소화전
-
-## ui case_lock.clue5
-
-용접용 가스통
-
 ## ui case.counts
 
-촬영점 {0}/{1}  |  중첩 {2}장  |  후보 {3}  |  남은 출동 {4}회
+받은 사진 {0}/{1}  |  조건 {2}/{3}  |  지점 {4}  |  남은 출동 {5}회
 
 ## ui case.teamCounts
 
-촬영점 {0}/{1}    |    최대 중첩 {2}장    |    출동 {3}
-
-## ui case.peaks
-
-최대 {0}장 중첩
+받은 사진 {0}/{1}    |    조건 {2}/{3}    |    출동 {4}
 
 ## ui case.undecided
 
@@ -1043,14 +955,6 @@ T3 차고
 ## ui case.nextGroup
 
 다음 판독  [ Space ]
-
-## ui case.reviewMissing
-
-미판독 사진 보기
-
-## ui case.findOverlap
-
-세 장의 범위가 겹치는 곳을 찾아\n수색할 구역을 지정하세요.
 
 ## ui case.confirmDispatch
 
@@ -1098,7 +1002,7 @@ T3 차고
 
 ## ui case.operation.agree
 
-촬영 범위가 가장 많이 겹친 구역입니다.
+사진에서 알아낸 조건에 모두 맞는 구역입니다.
 
 ## ui case.operation.standby
 
@@ -1242,7 +1146,7 @@ T3 차고
 
 ## ui case.autopsy.body
 
-시 체 검 안 서<pos=440>제 03-1111 호\n\n성명<pos=110>미상<pos=300>성별<pos=390>남\n발견 일시<pos=110>2004. 1. 11.\n발견 장소<pos=110>화봉동 H6 구역\n신장<pos=110>172cm<pos=300>체중<pos=390>68kg\n혈액형<pos=110>O형\n유전자<pos=110>본부에 도착한 눈과 일치\n작성<pos=110>현장 감식반 한서진<page>외표 소견\n머리<pos=110>두 눈 적출됨. 절단면이 고르고 매끈함.\n치아<pos=110>마모 정도로 본 나이 28~36세.\n쇄골<pos=110>안쪽 끝이 완전히 붙음. 서른 무렵에 끝나는 변화임.\n왼손<pos=110>엄지와 검지 안쪽에 두꺼운 굳은살.\n오른손<pos=110>굳은살 거의 없음. 손목에 시계를 찬 자국.\n손톱<pos=110>양손 모두 밑에 검은 쇳가루가 끼어 있음.\n오른 무릎<pos=110>세로 8cm 흔적. 바늘땀 간격이 일정함. 색이 옅음.\n왼 무릎<pos=110>쓸린 상처. 아물지 않음.<page>사인과 의견\n\n사망 추정<pos=110>2004. 1. 9. 밤 ~ 1. 10. 새벽\n사인<pos=110>끈에 의한 목 졸림\n손목<pos=110>양쪽에 묶였던 자국\n의견<pos=110>타살. 신원을 알 만한 소지품 없음.\n<pos=110>실종자 명단과 대조 바람.
+시 체 검 안 서<pos=440>제 03-1111 호\n\n성명<pos=110>미상<pos=300>성별<pos=390>남\n발견 일시<pos=110>2004. 1. 11.\n발견 장소<pos=110>화봉동 B7 구역\n신장<pos=110>172cm<pos=300>체중<pos=390>68kg\n혈액형<pos=110>O형\n유전자<pos=110>본부에 도착한 눈과 일치\n작성<pos=110>현장 감식반 한서진<page>외표 소견\n머리<pos=110>두 눈 적출됨. 절단면이 고르고 매끈함.\n치아<pos=110>마모 정도로 본 나이 28~36세.\n쇄골<pos=110>안쪽 끝이 완전히 붙음. 서른 무렵에 끝나는 변화임.\n왼손<pos=110>엄지와 검지 안쪽에 두꺼운 굳은살.\n오른손<pos=110>굳은살 거의 없음. 손목에 시계를 찬 자국.\n손톱<pos=110>양손 모두 밑에 검은 쇳가루가 끼어 있음.\n오른 무릎<pos=110>세로 8cm 흔적. 바늘땀 간격이 일정함. 색이 옅음.\n왼 무릎<pos=110>쓸린 상처. 아물지 않음.<page>사인과 의견\n\n사망 추정<pos=110>2004. 1. 9. 밤 ~ 1. 10. 새벽\n사인<pos=110>끈에 의한 목 졸림\n손목<pos=110>양쪽에 묶였던 자국\n의견<pos=110>타살. 신원을 알 만한 소지품 없음.\n<pos=110>실종자 명단과 대조 바람.
 
 ## ui case.identity
 
@@ -1290,7 +1194,7 @@ T3 차고
 
 ## ui case.identity.noPhoto
 
-사진에서 고른 특징 없음
+받은 사진 없음
 
 ## ui case.identity.noAutopsy
 
@@ -1576,69 +1480,13 @@ T3 차고
 
 화봉동 관할도    /    지도를 눌러 확대
 
-## ui case.reviewList
-
-판독 기록    /    항목을 눌러 사진 보기
-
 ## ui case.mapTitle
 
-화봉동 관할도    /    촬영 범위 대조
-
-## ui case.openPoint
-
-지도에서 촬영점 번호를 누르면 사진이 열립니다.
+화봉동 관할도    /    수색 조건 대조
 
 ## ui case.readOnly
 
 출동이 끝난 사건입니다. 판독 기록을 열람할 수 있습니다.
-
-## ui case.photoQuestion
-
-사진 {0:00}    /    {1}
-
-## ui case.unread
-
-미판독
-
-## ui case_ticket.question0
-
-교각의 모양은?
-
-## ui case_ticket.question1
-
-도로 표지가 가리키는 곳은?
-
-## ui case_ticket.question2
-
-굴뚝은 몇 기인가?
-
-## ui case_gate.question0
-
-출입구에 적힌 번호는?
-
-## ui case_gate.question1
-
-철탑에 연결된 설비는?
-
-## ui case_gate.question2
-
-마름모 표식이 붙은 화차의 종류는?
-
-## ui case_lock.question0
-
-탈의실 가운데 놓인 의자는?
-
-## ui case_lock.question1
-
-작업장의 인양 장비는?
-
-## ui case_lock.question2
-
-압력계가 달린 장비는?
-
-## ui case.marked
-
-{0} 완료
 
 ## ui case.unreadChat
 
@@ -1667,3 +1515,99 @@ Enter   전체 보기
 ## ui case.chatCount
 
 {0}   ({1})
+
+## ui case.conditions
+
+지도 조건    /    항목마다 하나씩 고르세요
+
+## ui case.chooseConditions
+
+조건 선택 필요
+
+## ui case.readyToAim
+
+밝게 남은 구역 가운데\n수색할 곳을 지정하세요.
+
+## ui case.remaining
+
+남은 구역 {0}곳
+
+## ui case.survey
+
+사진 {0:00}    /    조사 기록
+
+## ui case.openPhoto
+
+오른쪽 사진을 누르면 크게 보입니다.
+
+## ui case.place0
+
+강
+
+## ui case.place1
+
+큰길
+
+## ui case.place2
+
+철길
+
+## ui case.place3
+
+주택가
+
+## ui case.work0
+
+불을 다룬다
+
+## ui case.work1
+
+물건을 쌓는다
+
+## ui case.work2
+
+차를 세워 둔다
+
+## ui case.scale0
+
+많다
+
+## ui case.scale1
+
+몇 명뿐이다
+
+## ui case.scale2
+
+아무도 없다
+
+## ui case_lock.survey0
+
+긴 의자가 줄지어 있다.\n교대 종이 울리자 발소리가 한꺼번에 몰려온다.
+
+## ui case_lock.survey1
+
+굵은 줄이 팽팽하게 당겨진다.\n바닥이 젖어 있고 비린내가 난다.
+
+## ui case_lock.survey2
+
+압력계 바늘이 떨린다.\n옆에 그을린 장갑이 놓여 있다.
+
+## ui case_lock.voice0
+
+오늘만 하면 쉰다.\n조금만 더 앉아 있자.
+
+## ui case_lock.voice1
+
+다들 갔나. 왜 이렇게 조용하지.\n방금 발소리였는데.
+
+## ui case_lock.voice2
+
+누구세요?\n왜 내 눈만 보는 거지.
+
+## ui case.glimpse.skip
+
+Enter   모두 보기
+
+## ui case.glimpse.open
+
+Enter   사진 열기

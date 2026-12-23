@@ -10,6 +10,7 @@ namespace EyeMaze
         private static readonly Color32 Border = new Color32(117, 159, 182, 255);
         private static readonly Color32 Water = new Color32(147, 205, 232, 255);
         private static readonly Color32 Street = new Color32(255, 255, 249, 255);
+        private static readonly Color32 Rail = new Color32(92, 92, 100, 255);
         private static readonly Color32 Track = new Color32(14, 62, 168, 255);
 
         [Header("위치 신호")]
@@ -59,7 +60,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>지도 기준 좌표로 블록과 간선도로, 강과 교량을 그린다.</summary>
+        /// <summary>지도 기준 좌표로 블록과 간선도로, 강과 교량, 철길을 그린다.</summary>
         private void DrawDistrict()
         {
             for (int x = 7; x < 280; x += 18) Line(new Vector2(x, 0), new Vector2(x, 90), 2.2f, Street);
@@ -80,6 +81,11 @@ namespace EyeMaze
                 Line(new Vector2(x, 0), new Vector2(x, 90), 5, Street);
                 Line(new Vector2(x, 0), new Vector2(x, 90), 3, Road);
             }
+            Vector2 start = new Vector2(240, 0);
+            Vector2 end = new Vector2(262, 90);
+            Line(start, end, 4, Rail);
+            // 철길은 회색 선 위에 흰 토막을 띄엄띄엄 얹어 도로와 구별한다.
+            for (int i = 0; i < 12; i++) Line(Vector2.Lerp(start, end, (i + .25f) / 12), Vector2.Lerp(start, end, (i + .75f) / 12), 2, Color.white);
         }
 
         /// <summary>지점 point에 주기 설정에 따라 퍼지는 위치 신호를 그린다.</summary>

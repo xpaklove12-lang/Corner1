@@ -68,6 +68,7 @@ namespace EyeMaze
         private bool _zoomed;
 
         internal int CurrentSlot => _slot;
+        internal RectTransform PhotoArea => _lens.rectTransform;
 
         void Awake()
         {
@@ -79,6 +80,13 @@ namespace EyeMaze
                 _points[i] = _frames[i].Point;
                 foreach (Shot shot in _frames[i].Photos) FillThumbnail(_prints[index++], shot);
             }
+        }
+
+        /// <summary>받은 순서 index의 사진을 중심과 배율까지 맞춰 다른 화면의 사진 칸 target에 넣는다.</summary>
+        internal void Project(RawImage target, int index)
+        {
+            int count = _frames[0].Photos.Length;
+            FillThumbnail(target, _frames[index / count].Photos[index % count]);
         }
 
         /// <summary>판독한 shot의 사진과 중심 및 배율을 축소 사진 target에 적용한다.</summary>
