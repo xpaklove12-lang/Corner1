@@ -204,7 +204,9 @@ namespace EyeMaze
             objects.Append(Obj("MixerBusFader", mgFader));
             if (item.Loop)
             {
-                objects.Append(Obj("LoopRegion", loopRegion, Prop("position", "0") + Prop("length", length)
+                // 반복 구간은 정한 시작 지점부터 소리 끝까지다.
+                double loopStart = Math.Min(Math.Max(item.LoopStartSeconds, 0.0), item.Seconds);
+                objects.Append(Obj("LoopRegion", loopRegion, Prop("position", FormatSeconds(loopStart)) + Prop("length", FormatSeconds(item.Seconds - loopStart))
                     + Rel("timeline", timeline) + Rel("markerTrack", markerTrack)));
             }
 

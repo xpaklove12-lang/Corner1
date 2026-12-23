@@ -25,15 +25,28 @@ MonoBehaviour:
   - _cue: 0
     _event:
       Guid:
-        Data1: 96411534
-        Data2: 1285061307
-        Data3: -669607276
-        Data4: 1770802984
-      Path: event:/SFX/CapsuleOpen
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 1
     _event:
       Guid:
@@ -41,95 +54,199 @@ MonoBehaviour:
         Data2: 0
         Data3: 0
         Data4: 0
-      Path:
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 2
     _event:
       Guid:
-        Data1: 1023317826
-        Data2: 1215411566
-        Data3: 827073714
-        Data4: 139688269
-      Path: event:/SFX/ChairSit
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 3
     _event:
       Guid:
-        Data1: -1725095312
-        Data2: 1241873494
-        Data3: 876706177
-        Data4: -1315691127
-      Path: event:/SFX/FingerTap
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 4
     _event:
       Guid:
-        Data1: -1134683364
-        Data2: 1229550037
-        Data3: -1472877418
-        Data4: 1391173648
-      Path: event:/SFX/Sigh
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0.15
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 5
     _event:
       Guid:
-        Data1: 1941350958
-        Data2: 1281938961
-        Data3: -310898775
-        Data4: -2020548721
-      Path: event:/SFX/Dive
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 6
     _event:
       Guid:
-        Data1: -1704855121
-        Data2: 1315268141
-        Data3: 1281463940
-        Data4: 1107499229
-      Path: event:/SFX/GateTouch
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 7
     _event:
       Guid:
-        Data1: 380169889
-        Data2: 1196207343
-        Data3: 1671426704
-        Data4: -1551649074
-      Path: event:/SFX/RedGateTouch
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 8
     _event:
       Guid:
-        Data1: 877382300
-        Data2: 1252699709
-        Data3: -1807300972
-        Data4: 580818185
-      Path: event:/SFX/GateDust
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 9
     _event:
       Guid:
@@ -138,166 +255,348 @@ MonoBehaviour:
         Data3: -1121985394
         Data4: 1136017661
       Path: event:/SFX/FragmentPick
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 10
     _event:
       Guid:
-        Data1: 1250556136
-        Data2: 1176866632
-        Data3: -1547384676
-        Data4: 272100705
-      Path: event:/SFX/RingTurn
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 11
     _event:
       Guid:
-        Data1: -30565771
-        Data2: 1139704561
-        Data3: -1992621421
-        Data4: -2041293966
-      Path: event:/SFX/OrbWrong
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 12
     _event:
       Guid:
-        Data1: -1281024335
-        Data2: 1091504976
-        Data3: 493819780
-        Data4: 1002592092
-      Path: event:/SFX/OrbBounce
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 13
     _event:
       Guid:
-        Data1: 142385851
-        Data2: 1269835729
-        Data3: 1734140818
-        Data4: 1035847386
-      Path: event:/SFX/OrbRiseShort
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 14
     _event:
       Guid:
-        Data1: 826264673
-        Data2: 1322902425
-        Data3: -1624045127
-        Data4: -1015790954
-      Path: event:/SFX/OrbRiseLong
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 15
     _event:
       Guid:
-        Data1: -1359832501
-        Data2: 1116299986
-        Data3: -1153321297
-        Data4: 367727385
-      Path: event:/SFX/OrbMerge
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 16
     _event:
       Guid:
-        Data1: -324473360
-        Data2: 1329712118
-        Data3: -1615267691
-        Data4: -1895786379
-      Path: event:/SFX/OrbSeat
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 17
     _event:
       Guid:
-        Data1: -1768692065
-        Data2: 1322260680
-        Data3: 991951501
-        Data4: -2105241947
-      Path: event:/SFX/LightBeam
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 18
     _event:
       Guid:
-        Data1: 1429800000
-        Data2: 1298668266
-        Data3: 1824309128
-        Data4: 1706390775
-      Path: event:/SFX/AbyssPull
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 19
     _event:
       Guid:
-        Data1: 1507329884
-        Data2: 1109608194
-        Data3: -2050667871
-        Data4: -1087202562
-      Path: event:/UI/TextBlip
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0.05
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 20
     _event:
       Guid:
-        Data1: 1440832162
-        Data2: 1114011121
-        Data3: -2022433348
-        Data4: -1854847606
-      Path: event:/UI/Advance
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 21
     _event:
       Guid:
-        Data1: 879104237
-        Data2: 1267334585
-        Data3: 394971582
-        Data4: 853243569
-      Path: event:/UI/CursorMove
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 22
     _event:
       Guid:
-        Data1: 1753223129
-        Data2: 1084231698
-        Data3: -1012353867
-        Data4: -22297654
-      Path: event:/UI/Select
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0.15
     _cuts: 14000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 23
     _event:
       Guid:
@@ -306,10 +605,23 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 24
     _event:
       Guid:
@@ -318,10 +630,23 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 25
     _event:
       Guid:
@@ -330,371 +655,1380 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 26
     _event:
       Guid:
-        Data1: 2012021237
-        Data2: 1183828151
-        Data3: -749297755
-        Data4: 33410829
-      Path: event:/UI/RecordType
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 27
     _event:
       Guid:
-        Data1: -1657693952
-        Data2: 1172630497
-        Data3: 607601567
-        Data4: -1807273994
-      Path: event:/SFX/DeadSwitch
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0.3
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 28
     _event:
       Guid:
-        Data1: 1308466157
-        Data2: 1239237952
-        Data3: -999166301
-        Data4: -1534813177
-      Path: event:/SFX/FootstepsOutside
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 29
     _event:
       Guid:
-        Data1: -1068281341
-        Data2: 1273814036
-        Data3: 1277712025
-        Data4: 1034497071
-      Path: event:/SFX/LightOn
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0.3
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 30
     _event:
       Guid:
-        Data1: 595673285
-        Data2: 1080021523
-        Data3: 1407225222
-        Data4: -1779440776
-      Path: event:/SFX/DoorOpen
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 31
     _event:
       Guid:
-        Data1: 143773503
-        Data2: 1230950910
-        Data3: 1798625447
-        Data4: -1998687649
-      Path: event:/SFX/MetalTap
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0.15
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 32
     _event:
       Guid:
-        Data1: 2012021237
-        Data2: 1183828151
-        Data3: -749297755
-        Data4: 33410829
-      Path: event:/UI/RecordType
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 33
     _event:
       Guid:
-        Data1: 2012021237
-        Data2: 1183828151
-        Data3: -749297755
-        Data4: 33410829
-      Path: event:/UI/RecordType
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 34
     _event:
       Guid:
-        Data1: -1422303449
-        Data2: 1253593666
-        Data3: -1449470579
-        Data4: 1923256697
-      Path: event:/SFX/EyeTwitch
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 35
     _event:
       Guid:
-        Data1: -1870068997
-        Data2: 1277994332
-        Data3: -772925530
-        Data4: -366563340
-      Path: event:/SFX/EyeSqueeze
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 36
     _event:
       Guid:
-        Data1: -87679462
-        Data2: 1337658389
-        Data3: 589034645
-        Data4: 1506391341
-      Path: event:/SFX/EyeBlink
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 37
     _event:
       Guid:
-        Data1: 2077845614
-        Data2: 1198136436
-        Data3: 702013853
-        Data4: 1514995790
-      Path: event:/SFX/MazeRipple
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 38
     _event:
       Guid:
-        Data1: -1650390087
-        Data2: 1339742960
-        Data3: 602295172
-        Data4: 233846552
-      Path: event:/SFX/RingLayerTurn
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0.03
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 39
     _event:
       Guid:
-        Data1: 2138466954
-        Data2: 1095860883
-        Data3: -1617697915
-        Data4: 1476818786
-      Path: event:/SFX/SoulLaunch
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 40
     _event:
       Guid:
-        Data1: -404793823
-        Data2: 1210927628
-        Data3: -1398409567
-        Data4: -75708697
-      Path: event:/SFX/SoulLand
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 41
     _event:
       Guid:
-        Data1: -1197602293
-        Data2: 1292681463
-        Data3: 1804892824
-        Data4: -109071933
-      Path: event:/SFX/SoulBlocked
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 42
     _event:
       Guid:
-        Data1: 2033012750
-        Data2: 1200962439
-        Data3: 132532652
-        Data4: 368668527
-      Path: event:/SFX/SoulWarp
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 44
     _event:
       Guid:
-        Data1: -2050246559
-        Data2: 1321387883
-        Data3: -1847440476
-        Data4: -226982210
-      Path: event:/SFX/PupilCrack
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 45
     _event:
       Guid:
-        Data1: -611264381
-        Data2: 1200794764
-        Data3: 1760289700
-        Data4: 802687340
-      Path: event:/SFX/PupilBreak
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 46
     _event:
       Guid:
-        Data1: -925061796
-        Data2: 1189994608
-        Data3: -1175581302
-        Data4: -1714062008
-      Path: event:/SFX/PupilReseal
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 47
     _event:
       Guid:
-        Data1: -1401773713
-        Data2: 1208384001
-        Data3: -552366158
-        Data4: 1929663845
-      Path: event:/SFX/PupilBeat
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0.08
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 48
     _event:
       Guid:
-        Data1: 890081070
-        Data2: 1336224476
-        Data3: 1038875312
-        Data4: 971822374
-      Path: event:/SFX/LayerForm
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 49
     _event:
       Guid:
-        Data1: 2097761105
-        Data2: 1236179532
-        Data3: 1699438779
-        Data4: 1745833628
-      Path: event:/SFX/SoulAppear
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 50
     _event:
       Guid:
-        Data1: 1341785506
-        Data2: 1080182358
-        Data3: 1147609495
-        Data4: 690270043
-      Path: event:/SFX/OrbSpiral
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   - _cue: 51
     _event:
       Guid:
-        Data1: -1909797535
-        Data2: 1103920638
-        Data3: 272551345
-        Data4: 1909689829
-      Path: event:/SFX/RingSelect
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 52
+    _event:
+      Guid:
+        Data1: 928441220
+        Data2: 1123505200
+        Data3: -604281183
+        Data4: 655559259
+      Path: event:/SFX/ScopeOpen
+    _volume: 0.65
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 53
+    _event:
+      Guid:
+        Data1: 827469089
+        Data2: 1334223896
+        Data3: -1312521285
+        Data4: -1450434825
+      Path: event:/SFX/ScopeRingPick
+    _volume: 1.4
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 54
+    _event:
+      Guid:
+        Data1: 1995944331
+        Data2: 1200605022
+        Data3: 884640136
+        Data4: 1632152262
+      Path: event:/SFX/ScopeRingStep
+    _volume: 0.8
+    _delaySeconds: 0
+    _minIntervalSeconds: 0.05
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0.4
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0.03
+  - _cue: 55
+    _event:
+      Guid:
+        Data1: -1630855162
+        Data2: 1327422070
+        Data3: 1524106676
+        Data4: -172743424
+      Path: event:/SFX/ScopeTargetLit
+    _volume: 0.21
+    _delaySeconds: 0
+    _minIntervalSeconds: 3
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 56
+    _event:
+      Guid:
+        Data1: 1946054229
+        Data2: 1228488884
+        Data3: -265693296
+        Data4: -2114535809
+      Path: event:/SFX/ScopePrismSplit
+    _volume: 0.58
+    _delaySeconds: 0
+    _minIntervalSeconds: 3
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 57
+    _event:
+      Guid:
+        Data1: 674485055
+        Data2: 1089814216
+        Data3: -1140000577
+        Data4: 1968598082
+      Path: event:/SFX/ScopeDeflect
+    _volume: 0.7
+    _delaySeconds: 0
+    _minIntervalSeconds: 2
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 58
+    _event:
+      Guid:
+        Data1: -355740148
+        Data2: 1315388311
+        Data3: 1721745329
+        Data4: -904814041
+      Path: event:/SFX/ScopeSolved
+    _volume: 1.2
+    _delaySeconds: 0.15
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 59
+    _event:
+      Guid:
+        Data1: 1305490456
+        Data2: 1076088414
+        Data3: 215833258
+        Data4: 734005000
+      Path: event:/SFX/ScopeReset
+    _volume: 0.5
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 60
+    _event:
+      Guid:
+        Data1: 553025917
+        Data2: 1221821752
+        Data3: 1929847459
+        Data4: 526681776
+      Path: event:/SFX/EvidenceArrive
+    _volume: 1.4
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 61
+    _event:
+      Guid:
+        Data1: -1111286179
+        Data2: 1203976003
+        Data3: -2069066838
+        Data4: 359054839
+      Path: event:/UI/DeskClick
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 62
+    _event:
+      Guid:
+        Data1: 807976592
+        Data2: 1318496731
+        Data3: -1126746720
+        Data4: 1337152492
+      Path: event:/UI/DeskWindowOpen
+    _volume: 1.26
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 63
+    _event:
+      Guid:
+        Data1: -874617916
+        Data2: 1297659322
+        Data3: 1572902571
+        Data4: 308909196
+      Path: event:/UI/DeskWindowClose
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 64
+    _event:
+      Guid:
+        Data1: -1200125736
+        Data2: 1325105746
+        Data3: -636693064
+        Data4: -516693349
+      Path: event:/UI/DeskDocOpen
+    _volume: 0.65
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 65
+    _event:
+      Guid:
+        Data1: 1000023788
+        Data2: 1192060032
+        Data3: 1693447605
+        Data4: -1149442277
+      Path: event:/UI/DeskBinOpen
+    _volume: 1.31
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 66
+    _event:
+      Guid:
+        Data1: -1200125736
+        Data2: 1325105746
+        Data3: -636693064
+        Data4: -516693349
+      Path: event:/UI/DeskDocOpen
+    _volume: 0.65
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 67
+    _event:
+      Guid:
+        Data1: 807976592
+        Data2: 1318496731
+        Data3: -1126746720
+        Data4: 1337152492
+      Path: event:/UI/DeskWindowOpen
+    _volume: 1.26
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 68
+    _event:
+      Guid:
+        Data1: -36536655
+        Data2: 1319743124
+        Data3: -446376039
+        Data4: 888998486
+      Path: event:/UI/ChatSend
+    _volume: 0.58
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 69
+    _event:
+      Guid:
+        Data1: 791942557
+        Data2: 1324245410
+        Data3: -869529682
+        Data4: -35179161
+      Path: event:/UI/DeskMouse
+    _volume: 0.7
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 70
+    _event:
+      Guid:
+        Data1: 1995944331
+        Data2: 1200605022
+        Data3: 884640136
+        Data4: 1632152262
+      Path: event:/SFX/ScopeRingStep
+    _volume: 0.8
+    _delaySeconds: 0
+    _minIntervalSeconds: 0.05
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0.4
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0.11
+    _softEvent:
+      Guid:
+        Data1: -348847833
+        Data2: 1308049652
+        Data3: 1408923543
+        Data4: 1599871605
+      Path: event:/SFX/ScopeRingStepSoft
+    _pitchSpread: 0.03
   _loops:
   - _loop: 0
     _event:
       Guid:
-        Data1: -1104900318
-        Data2: 1304794611
-        Data3: 1952090545
-        Data4: 1622118948
-      Path: event:/AMB/CryoBed
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 1
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   - _loop: 1
     _event:
       Guid:
-        Data1: 15064248
-        Data2: 1215436014
-        Data3: 881601164
-        Data4: -1264550958
-      Path: event:/AMB/RoomEngine
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 1.4
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   - _loop: 2
     _event:
       Guid:
-        Data1: 481526874
-        Data2: 1129201666
-        Data3: -79473000
-        Data4: -151615758
-      Path: event:/AMB/RoomAir
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 1.4
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   - _loop: 3
     _event:
       Guid:
-        Data1: 505559845
-        Data2: 1282292469
-        Data3: -602359134
-        Data4: -945209331
-      Path: event:/BGM/Maze
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 0.5
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   - _loop: 4
     _event:
       Guid:
-        Data1: -882916348
-        Data2: 1110272227
-        Data3: -2035826769
-        Data4: -1821033819
-      Path: event:/AMB/MazeHeartbeat
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 0.5
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   - _loop: 5
     _event:
       Guid:
-        Data1: -1560287931
-        Data2: 1075745382
-        Data3: -1930976128
-        Data4: 1221405568
-      Path: event:/AMB/MazeHeartbeatClear
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _volume: 1
     _fadeInSeconds: 0.3
     _fadeOutSeconds: 1
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 6
+    _event:
+      Guid:
+        Data1: -1399672583
+        Data2: 1183572312
+        Data3: 1592103581
+        Data4: -1855230151
+      Path: event:/AMB/OfficeWindA
+    _volume: 0.2
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 7
+    _event:
+      Guid:
+        Data1: -364738357
+        Data2: 1259476617
+        Data3: 988769726
+        Data4: 2055405336
+      Path: event:/AMB/OfficeWindB
+    _volume: 0.2
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 8
+    _event:
+      Guid:
+        Data1: 1068131214
+        Data2: 1113395126
+        Data3: -1809584237
+        Data4: -545658616
+      Path: event:/AMB/OfficeGust
+    _volume: 0.2
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 9
+    _event:
+      Guid:
+        Data1: -484091102
+        Data2: 1096702316
+        Data3: 1807690369
+        Data4: 1401413317
+      Path: event:/AMB/OfficeComputer
+    _volume: 0.4
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 0.6
+    _dimLevel: 0.15
+    _screenLevel: 0.75
+    _scopeLevel: 0.1
+  - _loop: 10
+    _event:
+      Guid:
+        Data1: 107539328
+        Data2: 1135232533
+        Data3: 222870692
+        Data4: 1402055081
+      Path: event:/AMB/OfficeLight
+    _volume: 0.25
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 11
+    _event:
+      Guid:
+        Data1: -798596360
+        Data2: 1095445972
+        Data3: -458715004
+        Data4: 1282314994
+      Path: event:/AMB/ScopeMachineLow
+    _volume: 0.15
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 12
+    _event:
+      Guid:
+        Data1: -1431563619
+        Data2: 1167728317
+        Data3: -1609433700
+        Data4: -1624503308
+      Path: event:/AMB/ScopeMachineHigh
+    _volume: 0.15
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 13
+    _event:
+      Guid:
+        Data1: 1177318476
+        Data2: 1128776403
+        Data3: 1121884325
+        Data4: -754492719
+      Path: event:/AMB/ScopeGlass
+    _volume: 0.15
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 14
+    _event:
+      Guid:
+        Data1: 142755872
+        Data2: 1176158790
+        Data3: -648740721
+        Data4: -1301917845
+      Path: event:/BGM/Investigation
+    _volume: 0.08
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 4
+    _idleLevel: 0
+    _dimLevel: 0
+    _screenLevel: 0
+    _scopeLevel: 1
+  - _loop: 15
+    _event:
+      Guid:
+        Data1: 408049122
+        Data2: 1114575159
+        Data3: -1104439361
+        Data4: -1510949755
+      Path: event:/AMB/ScopeData
+    _volume: 0.125
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 16
+    _event:
+      Guid:
+        Data1: 992598575
+        Data2: 1168325107
+        Data3: -561420887
+        Data4: -1717328564
+      Path: event:/BGM/Office
+    _volume: 0.125
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 4
+    _idleLevel: 1
+    _dimLevel: 0.19
+    _screenLevel: 0.13
+    _scopeLevel: 0
+  _dimFadeSeconds: 1.5
   _sceneLoops:
   - _sceneName: CounselorRoom
     _loop: 1
@@ -704,6 +2038,18 @@ MonoBehaviour:
     _loop: 3
   - _sceneName: PracticeEye
     _loop: 4
+  - _sceneName: Investigation
+    _loop: 6
+  - _sceneName: Investigation
+    _loop: 7
+  - _sceneName: Investigation
+    _loop: 8
+  - _sceneName: Investigation
+    _loop: 9
+  - _sceneName: Investigation
+    _loop: 10
+  - _sceneName: Investigation
+    _loop: 16
   _sceneLines: []
   _monologueLines: []
   _stopFadeSeconds: 0.15
