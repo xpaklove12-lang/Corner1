@@ -9,7 +9,7 @@
 ```mermaid
 flowchart TD
     T[제목 화면 OPEN-11] -->|게임 시작 버튼| I[불타는 건물 인트로 OPEN-17]
-    I --> N[나디아가 찾아오는 첫 장면]
+    I --> N[사진 수사 Investigation]
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
     A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[장소 선택 OPEN-10]
@@ -30,9 +30,9 @@ flowchart TD
 
 ### 불타는 건물 인트로 (OPEN-17)
 
-"게임 시작"을 누르면 나디아 장면 앞에 48초짜리 흑백 도트 장면이 나온다. 낡은 TV에서 연합국의 승리 연설이 나오고, 연설 자막이 이어지는 동안 화면은 불타는 수용소로 바뀐다.
+"게임 시작"을 누르면 사진 수사 전에 48초짜리 흑백 도트 장면이 나온다. 낡은 TV에서 연합국의 승리 연설이 나오고, 연설 자막이 이어지는 동안 화면은 불타는 수용소로 바뀐다.
 
-- TV 속 연설자, 아무도 없는 방의 TV, 불타는 건물, 창을 두드리다 멈추는 손, 밖에서 잠긴 문, 쓰러진 한 사람, 시신이 가득한 불타는 복도, 큰 집무실이 차례로 나온다. 집무실에서는 한 사람이 큰 나무 책상 앞에 고개를 숙이고 앉아 있다. 책상 위의 권총을 들어 머리에 겨누고 당기면 나디아가 찾아오는 첫 장면으로 넘어간다.
+- TV 속 연설자, 아무도 없는 방의 TV, 불타는 건물, 창을 두드리다 멈추는 손, 밖에서 잠긴 문, 쓰러진 한 사람, 시신이 가득한 불타는 복도, 큰 집무실이 차례로 나온다. 집무실에서는 한 사람이 큰 나무 책상 앞에 고개를 숙이고 앉아 있다. 책상 위의 권총을 들어 머리에 겨누고 당기면 사진 수사로 넘어간다.
 - 자막은 대사 편집기의 `UI` 문서에서 고친다. 글을 비우면 그 자막은 나오지 않는다. 음성은 없다.
 - 아무 키나 누르면 오른쪽 위에 건너뛰기 안내가 나오고, Esc나 패드 B를 1초 누르고 있으면 건너뛴다.
 - 도트 화면은 검정과 흰색만 쓰고 회색은 점 무늬로 나타낸다. 움직임은 초당 12번으로 끊긴다. 비상등은 2초에 한 바퀴 돈다.
@@ -146,7 +146,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 ### 구성
 
 - 제목 화면은 빌드 0번 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Intro`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
-- 인트로는 빌드 1번 `Intro` 씬이다. `도트 무대` 아래 TV, 방, 건물, 복도, 의자, 번쩍임, 덮개를 `Assets/Arts/Intro/Intro.playable`이 차례로 켜고, 도트 카메라가 320×180 텍스처에 그려 UI가 키워 보여 준다. 그림은 `Intro_TV`, `Intro_Room`, `Intro_Building`, `Intro_Corridor`, `Intro_Chair`이고 `Tools/IntroArt/make.py`로 다시 만든다. 자막 글은 `UI.md`의 `intro.speech.1`~`9`이고 나오는 시각은 `IntroSubtitles`의 인스펙터에 있다. 다음 씬 이름은 `IntroCutscene`의 인스펙터에 있다.
+- 인트로는 빌드 1번 `Intro` 씬이다. `도트 무대` 아래 TV, 방, 건물, 복도, 의자, 번쩍임, 덮개를 `Assets/Arts/Intro/Intro.playable`이 차례로 켜고, 도트 카메라가 320×180 텍스처에 그려 UI가 키워 보여 준다. 그림은 `Intro_TV`, `Intro_Room`, `Intro_Building`, `Intro_Corridor`, `Intro_Chair`이고 `Tools/IntroArt/make.py`로 다시 만든다. 자막 글은 `UI.md`의 `intro.speech.1`~`9`이고 나오는 시각은 `IntroSubtitles`의 인스펙터에 있다. 건너뛰어도 빌드 2번 Investigation으로 간다. 다음 씬 이름은 `IntroCutscene`의 인스펙터에 있다.
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
 - 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Loc/UI.csv`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
