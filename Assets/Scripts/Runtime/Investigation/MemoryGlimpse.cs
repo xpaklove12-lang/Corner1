@@ -77,7 +77,7 @@ namespace EyeMaze
         private float _columns;
         private float _elapsed;
         private float _landed;
-        private Camera _targetCamera;
+        private CrtDisplay _display;
 
         private float VoiceAt => _darkSeconds + _voiceDelay;
         private float ReadyAt => _surveyAt + _survey.text.Length * _surveyLetterSeconds;
@@ -159,7 +159,7 @@ namespace EyeMaze
         internal void Land(RectTransform target)
         {
             _target = target;
-            _targetCamera = target.GetComponentInParent<Canvas>().worldCamera;
+            _display = target.GetComponentInParent<CrtDisplay>();
             _landed = 0f;
         }
 
@@ -253,7 +253,10 @@ namespace EyeMaze
         /// <summary>사진 창의 모서리 corner를 CRT 카메라로 투영해 광경 캔버스의 로컬 좌표로 반환한다.</summary>
         private Vector2 PhotoPoint(Vector2 corner)
         {
-            Vector2 screen = RectTransformUtility.WorldToScreenPoint(_targetCamera, _target.TransformPoint(corner));
+            Vector3 world = _target.TransformPoint(corner);
+            Vector2 screen = _display
+                ? _display.ScreenPoint(world)
+                : RectTransformUtility.WorldToScreenPoint(_target.GetComponentInParent<Canvas>().worldCamera, world);
             RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screen, null, out Vector2 point);
             return point;
         }

@@ -60,7 +60,7 @@ namespace EyeMaze
             if (data.button != PointerEventData.InputButton.Left) return;
             data.eligibleForClick = false;
             _dragging = true;
-            _offset = _rect.anchoredPosition - PointOf(data.pressPosition, data);
+            _offset = _rect.anchoredPosition - PointOf(data.pointerPressRaycast.screenPosition, data);
             foreach (DesktopIcon icon in _desktop.GetComponentsInChildren<DesktopIcon>())
                 if (icon.transform.GetSiblingIndex() > transform.GetSiblingIndex())
                     transform.SetSiblingIndex(icon.transform.GetSiblingIndex());
@@ -71,7 +71,8 @@ namespace EyeMaze
         public void OnDrag(PointerEventData data)
         {
             if (!_dragging) return;
-            Vector2 point = PointOf(data.position, data) + _offset;
+            if (!CrtRaycaster.DragPoint(data, out Vector2 pixel)) return;
+            Vector2 point = PointOf(pixel, data) + _offset;
             Vector2 half = _rect.rect.size * 0.5f;
             _rect.anchoredPosition = new Vector2(
                 Mathf.Clamp(point.x, half.x, _desktop.rect.width - half.x),

@@ -98,7 +98,10 @@ namespace EyeMaze
             if (mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
                 Vector2 point = mouse.position.ReadValue();
-                if (RectTransformUtility.RectangleContainsScreenPoint(_screen, point, _lensCamera))
+                bool onMonitor = _screen.TryGetComponent(out CrtDisplay display)
+                    ? display.TryPixel(point, out _)
+                    : RectTransformUtility.RectangleContainsScreenPoint(_screen, point, _lensCamera);
+                if (onMonitor)
                 {
                     Communicate();
                     return;
