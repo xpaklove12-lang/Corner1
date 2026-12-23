@@ -6,39 +6,86 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>강연수와의 범행지 확인, 출동 지시와 보도 직후의 대화를 내부망에서 진행한다.</summary>
-    public sealed class DispatchReport : MonoBehaviour
+    /// <summary>강연수와의 구역 확인과 출동 지시, 시신 발견이나 헛걸음 보고를 내부망에서 진행한다.</summary>
+    public sealed class DispatchReport : MonoBehaviour, ICanvasRaycastFilter
     {
-        private enum Step { Check, Deploy, OnAir, FollowUp, Finish }
+        private enum Step { Check, Deploy, Search, Found, Empty }
 
         [Header("대화와 출동")]
         [SerializeField] private CaseMessenger _messenger;
-        [SerializeField] private CaseBulletins _news;
+        [SerializeField] private CaseChatLog _log;
+        [SerializeField] private EvidenceReader _reader;
         [SerializeField] private TMP_Text _reply;
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _button;
-        [SerializeField, Min(.1f)] private float _inputDelay = .55f;
+        [Tooltip("출동을 지시하기 전에 지도로 돌아가는 단추")]
+        [SerializeField] private Button _reconsider;
+        [SerializeField, Min(.1f)] private float _inputDelay = .15f;
+
+        [Header("출동 결과")]
+        [SerializeField] private FoundCutscene _foundScene;
+        [SerializeField] private FoundCutscene _emptyScene;
+        [SerializeField] private GameOverWindow _gameOver;
         private string _district;
         private Step _step;
+        private bool _found;
+        private bool _reconsidered;
         private float _next;
+        private int _handledFrame = -1;
 
         void Update()
         {
-            if (_step == Step.OnAir || Time.unscaledTime < _next) return;
-            _button.interactable = true;
+            if (OptionsWindow.BlocksInput) return;
+            if (_step == Step.Search)
+            {
+                if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();
+                return;
+            }
+            if (_handledFrame == Time.frameCount) return;
             Keyboard keys = Keyboard.current;
-            if (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame))
-                Advance();
+            // 대화 중에도 다른 창을 볼 수 있으므로 내부망 창이 맨 앞일 때만 Enter를 받는다.
+            bool enter = keys != null && _messenger.InFront && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
+            if (enter && _messenger.RevealIncoming())
+            {
+                _handledFrame = Time.frameCount;
+                return;
+            }
+            if (Time.unscaledTime < _next) return;
+            _button.interactable = true;
+            _reconsider.interactable = true;
+            if (enter) Advance();
         }
 
-        /// <summary>지도에서 확정한 district를 보고하고 강연수의 출동 전 확인 메시지를 표시한다.</summary>
+        /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
+
+        /// <summary>지도에서 확정한 district를 보고하고 강연수의 확인 메시지를 표시한다. 위치를 다시 정하고 온 보고면 근거를 묻지 않고 출동 여부부터 묻는다.</summary>
         internal void Begin(string district)
         {
             _district = district;
+            _step = Step.Check;
             gameObject.SetActive(true);
-            _messenger.Append(Strings.Get("case.me") + " " + Line("report"));
-            Analyst("check", () => Prompt(Step.Check, "agree", "send"));
+            _messenger.Append(CaseChatLog.Outgoing(Line("report")));
+            if (_reconsidered) AskDeploy();
+            else Analyst("check", () => Prompt(Step.Check, "agree", "send"));
+            _reconsidered = false;
+        }
+
+        /// <summary>강연수가 현재 구역으로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
+        private void AskDeploy() => Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
+
+        /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 고른 후보가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
+        public void Reconsider()
+        {
+            if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
+            _handledFrame = Time.frameCount;
+            _reconsidered = true;
+            _messenger.Append(CaseChatLog.Outgoing(Line("reconsider")));
+            // 답장을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
+            gameObject.SetActive(false);
+            _reader.Resume();
         }
 
         /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
@@ -48,10 +95,11 @@ namespace EyeMaze
         private void Analyst(string key, System.Action complete)
         {
             _button.interactable = false;
+            _reconsider.gameObject.SetActive(false);
             _next = float.PositiveInfinity;
             _reply.text = "";
-            _action.text = Line("send");
-            _status.text = Strings.Get("case.typing");
+            _action.text = Strings.Get("case.chatReceiving");
+            _status.text = Strings.Get("case.chatWaiting");
             _messenger.ReceiveLines(Line(key), complete);
         }
 
@@ -61,44 +109,65 @@ namespace EyeMaze
             _step = step;
             _reply.text = Line(reply);
             _action.text = Line(action);
-            _status.text = Line(step == Step.FollowUp || step == Step.Finish ? "after" : "before");
+            _status.text = Line("before");
             _next = Time.unscaledTime + _inputDelay;
             _button.interactable = false;
+            _reconsider.interactable = false;
+            _reconsider.gameObject.SetActive(step == Step.Check || step == Step.Deploy);
         }
 
-        /// <summary>현재 답장을 보내고 다음 대화나 출동 보도로 진행한다. 파견은 한 번만 실행한다.</summary>
+        /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안서 수신이나 사진 재검토로 진행한다.</summary>
         public void Advance()
         {
-            if (_step == Step.OnAir || Time.unscaledTime < _next) return;
-            _messenger.Append(Strings.Get("case.me") + " " + _reply.text);
+            if (_handledFrame == Time.frameCount || _step == Step.Search || Time.unscaledTime < _next) return;
+            _handledFrame = Time.frameCount;
+            _log.Latest();
+            _messenger.Append(CaseChatLog.Outgoing(_reply.text));
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             switch (_step)
             {
                 case Step.Check:
-                    Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
+                    AskDeploy();
                     break;
                 case Step.Deploy:
                     _messenger.Dispatch(_district);
-                    Analyst("sent", () =>
-                    {
-                        Prompt(Step.OnAir, "waiting", "sentLabel");
-                        _news.Play();
-                    });
+                    Analyst("sent", Search);
                     break;
-                case Step.FollowUp:
-                    Analyst("link", () => Prompt(Step.Finish, "request", "send"));
+                case Step.Found:
+                    gameObject.SetActive(false);
+                    _messenger.OfferAutopsy();
                     break;
-                case Step.Finish:
-                    Analyst("answer", () => gameObject.SetActive(false));
+                case Step.Empty:
+                    ReturnToPhotos();
                     break;
             }
         }
 
-        /// <summary>마지막 기사가 끝난 뒤 강연수의 새 연락과 실종 사건에 대한 답장을 같은 대화창에 표시한다.</summary>
-        internal void ReturnToChat()
+        /// <summary>고른 후보의 수색 결과를 정하고, 결과 보고가 보이게 내부망 창을 앞에 둔 뒤 결과에 맞는 현장 장면을 재생한다.</summary>
+        private void Search()
         {
-            Analyst("missed", () => Analyst("missing", () => Prompt(Step.FollowUp, "relation", "send")));
+            _found = _reader.Search();
+            if (_found) _district = _reader.Site;
+            _messenger.BringToFront();
+            (_found ? _foundScene : _emptyScene).Play();
+            _step = Step.Search;
+        }
+
+        /// <summary>현장 장면이 끝나면 수색 결과를 보고받는다. 남은 기회가 없으면 게임오버 창을 연다.</summary>
+        private void Conclude()
+        {
+            _step = _found ? Step.Found : Step.Empty;
+            if (_found) Analyst("found", () => Prompt(Step.Found, "autopsy", "send"));
+            else if (_reader.AttemptsLeft > 0) Analyst("empty", () => Prompt(Step.Empty, "retry", "photos"));
+            else Analyst("removed", () => _gameOver.Open(ReturnToPhotos));
+        }
+
+        /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다.</summary>
+        private void ReturnToPhotos()
+        {
+            gameObject.SetActive(false);
+            _reader.Reopen();
         }
     }
 }

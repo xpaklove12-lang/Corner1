@@ -1,6 +1,6 @@
 # 현지화
 
-접두어 `LOC` · 다음 번호 `LOC-13`
+접두어 `LOC` · 다음 번호 `LOC-14`
 
 플레이어가 자기 언어로 게임을 하고, 제작자는 원문을 고치듯 번역을 관리한다.
 
@@ -12,7 +12,7 @@ flowchart TD
     B -->|있음| E[현재 언어]
     C -->|있음| E
     D --> E
-    E --> F["UI 문구: Loc/UI.csv의 언어 칸 LOC-03"]
+    E --> F["UI 문구: Game 표의 언어 칸 LOC-03"]
     E --> G["대사: Loc/Dialogue의 tid key LOC-08"]
     E --> H[언어별 폰트 LOC-06]
     I[원문 수정] --> K[구글 시트 번역 후 파일 바꿔 넣기]
@@ -22,12 +22,20 @@ flowchart TD
 
 ## 기능
 
+### Unity Localization과 설정창 (LOC-13)
+
+제목 화면과 수사실에서 Esc로 공통 설정창을 열고 닫는다. 장비와 컴퓨터에서는 뒤로 가기가 우선이다. 인트로의 길게 눌러 건너뛰기는 유지한다.
+
+- 언어 목록은 등록된 Locale을 따른다. 선택한 언어는 다음 실행에도 유지한다.
+- Game String Table에서 문구를 편집한다. 번역이 없으면 한국어를 사용한다.
+- 플래그 판정과 대사 분기는 별도 자산에 저장하고 표시할 글만 키로 연결한다.
+
 ### 언어 목록과 시작 언어 (LOC-01)
 
 한국어(원문), 영어, 일본어를 지원하고, 처음에는 알맞은 언어로 시작한다.
 
 - 직접 고른 언어가 있으면 그 언어, 없으면 운영체제 언어, 그것도 없으면 대체 언어로 시작한다.
-- 언어를 더할 때는 언어 목록과 번역 파일 칸만 더하면 된다.
+- 언어를 더할 때는 Locale과 Game 언어 표만 더하면 된다.
 
 ### 언어 바꾸기 (LOC-02)
 
@@ -56,19 +64,19 @@ flowchart TD
 
 ### 언어별 폰트 (LOC-06)
 
-언어에 폰트가 정해져 있으면 화면 글이 모두 그 폰트로 그려지고, 없으면 기본 폰트(KoPub바탕, LOC-12)를 쓴다.
+씬과 프리팹에 지정된 글꼴을 사용한다(LOC-12).
 
 ### 씬 문구 번역 (LOC-07)
 
 씬 인스펙터에 적힌 화면 문구(회상 방 물건 글, NPC 재대화, 앉은 뒤 첫마디, 파편 예비 글)도 언어에 맞게 보여 준다.
 
-- 씬 문구는 씬 문구 파일(`Loc/Scene.csv`)에 두고, 인스펙터 칸에는 그 글의 key만 남긴다. 같은 글은 key 하나를 같이 쓴다.
+- 씬 문구는 씬 문구 파일(`Game 표`)에 두고, 인스펙터 칸에는 그 글의 key만 남긴다. 같은 글은 key 하나를 같이 쓴다.
 - 인스펙터에서는 key 아래에 한국어 원문이 보이고, 거기서 원문을 고치면 씬 문구 파일에 저장된다.
 - 아직 key가 아닌 칸은 적힌 글이 그대로 나온다. 씬 문구를 한 번에 key로 옮기는 메뉴는 없다(EDITOR-15).
 
 ### 번역 검사 없음 (LOC-09)
 
-번역은 공용 문구 파일과 씬 문구 파일을 통째로 바꿔 넣는다. 바꿔 넣은 번역을 검사하는 에디터 도구는 없다(EDITOR-15).
+번역은 Unity Localization Tables 창에서 Game 표의 CSV를 내보내고 가져온다. 바꿔 넣은 번역을 검사하는 에디터 도구는 없다(EDITOR-15).
 
 - `{…}` 칸이 원문과 다르거나 글자 수가 넘치는지는 바꿔 넣을 때 직접 확인한다.
 
@@ -99,27 +107,24 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| LOC-01 | `LocConfig`, `Loc.StartLanguage` |
+| LOC-13 | `LanguageOption`, `OptionsWindow` |
+| LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
-| LOC-03 | `Strings.Get`, `Loc/UI.csv` |
+| LOC-03 | `Strings.Get`, `Game 표` |
 | LOC-04 | `LocalizedLabel` |
 | LOC-05 | `Strings.Fill`, `Strings.Name` |
-| LOC-06 | `GameSettings.ApplyFonts` |
+| LOC-06 | 씬과 프리팹의 TMP 글꼴 |
 | LOC-07 | `Strings.Scene`, `SceneTextAttribute`, `SceneTexts`, `SceneTextDrawer` |
-| LOC-09 | `Loc/UI.csv`, `Loc/Scene.csv` |
-| LOC-10 | `Loc/Glossary.csv` |
+| LOC-09 | `Game 표`, `Game 표` |
+| LOC-10 | Game 표의 glossary.* 키 |
 | LOC-12 | 빌드 씬과 DialogueLogCanvas 프리팹에 저장된 글꼴 값. 코드는 없다 |
 
 ### 메모
 
-- 번역 작업 방법: `Loc/UI.csv`와 `Loc/Scene.csv`를 구글 시트 등에서 번역한 뒤 파일을 통째로 바꿔 넣는다. 번역을 검사하는 에디터 도구는 없다(LOC-09, EDITOR-15).
-- 새 씬 문구 칸에 글을 적으면 key로 옮기는 도구 없이 그 글이 그대로 나온다. key로 바꾸려면 `Loc/Scene.csv`에 줄을 더하고 칸에 key를 적는다.
-- 미결: 처음 내보낼 언어, 중국어(간체·번체) 여부, Steam 언어 설정 반영, 플레이어용 언어 설정 화면 시기.
-- 실행 중 프리팹으로 글 상자를 만들면 그 자리에서 `LOC-06` 폰트를 입혀야 한다.
+- 새 씬 문구 칸에 글을 적으면 key로 옮기는 도구 없이 그 글이 그대로 나온다. key로 바꾸려면 `Game 표`에 줄을 더하고 칸에 key를 적는다.
 - 대화 기록의 필드 대화 줄과 엔딩 줄은 `LOC-08` 전까지 글자열로 남는다. 지금은 대사에 번역이 없어 화면 차이는 없다.
 - 새 uGUI `Text`는 KoPub바탕으로 만든다. 28px 이상은 `KoPub Batang Medium`, 26px 이하는 `KoPub Batang Bold`, 줄 간격은 도트 글꼴 때 값의 1.212배(1.15 → 1.39)다. TMP 글은 `KoPub Batang Medium SDF`를 쓴다.
 - 예외로 만남 대화 칸의 `반응` 글(`만남 UI/대화 칸/속지/반응`)은 위아래 여백에 맞춰 줄 간격이 1.25다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
-- 언어별 글꼴(`LocConfig`)은 모두 비어 있어 `GameSettings.ApplyFonts`가 씬에 저장된 KoPub바탕을 그대로 둔다.
 - KoPub 글꼴 약관은 배포할 때 약관 안내를 요구한다. 출시 전에 크레딧이나 동봉 문서에 넣는다.
 
 </details>

@@ -2,72 +2,86 @@ Shader "Investigation/BureauSurface"
 {
     Properties
     {
-        _Ambient ("Fill", Range(0,1)) = 0.22
-        _Desk ("Desk lamp", Range(0,2)) = 1.05
-        _Neon ("Neon", Range(0,2)) = 0.92
+        [Toggle(_PROP_TEXTURE)] _Textured ("Textured prop", Float) = 0
+        [HideInInspector][Toggle(_DEVICE_PIGMENT)] _DevicePigment ("Use stored instrument color", Float) = 0
+        [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull mode", Float) = 0
+        _MainTex ("Albedo", 2D) = "white" {}
+        [HDR] _Tint ("Albedo multiplier", Color) = (1,1,1,1)
+        [Normal] _BumpMap ("Normal", 2D) = "bump" {}
+        [Toggle] _UseNormals ("Use normals", Float) = 1
+        _MaskMap ("AO (R) Roughness (G) Metallic (B)", 2D) = "white" {}
+        _Roughness ("Roughness amount", Range(0,2)) = 1
+        [Toggle] _UseMetal ("Use packed metal", Float) = 1
+        _Metal ("Metallic fallback", Range(0,1)) = 0
+        _GlowMap ("Emissive", 2D) = "black" {}
+        [HDR] _EmissionTint ("Emissive tint", Color) = (1,1,1,1)
+        [Toggle] _Glow ("Use emission", Float) = 0
+        [HideInInspector] _BaseMap ("Shadow map input", 2D) = "white" {}
+        [HideInInspector] _BaseColor ("Shadow color", Color) = (1,1,1,1)
     }
     SubShader
     {
-        Tags { "RenderType"="Opaque" }
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
         Pass
         {
-            Cull Off
+            Name "RoomForward"
+            Tags { "LightMode"="UniversalForwardOnly" }
+            Cull [_Cull]
             ZWrite On
-            CGPROGRAM
-            #pragma vertex vert
-            #pragma fragment frag
-            #pragma target 3.0
-            #include "UnityCG.cginc"
-            struct Vertex { float4 vertex: POSITION; float2 tint: TEXCOORD0; float2 glow:TEXCOORD1; };
-            struct Varyings { float4 pos:SV_POSITION; float3 world:TEXCOORD0; float4 pigment:TEXCOORD1; };
-            float _Ambient, _Desk, _Neon;
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex RoomVert
+            #pragma fragment RoomFrag
+            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+            #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
+            #pragma shader_feature_local _PROP_TEXTURE
+            #pragma shader_feature_local _DEVICE_PIGMENT
+            #include "Apartment/RoomLighting.hlsl"
+            TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
+            TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
+            TEXTURE2D(_MaskMap); SAMPLER(sampler_MaskMap);
+            TEXTURE2D(_GlowMap); SAMPLER(sampler_GlowMap);
+            CBUFFER_START(UnityPerMaterial)
+                float4 _Tint, _EmissionTint;
+                float _UseNormals, _UseMetal, _Metal, _Roughness, _Glow, _Cull, _Textured, _DevicePigment;
+            CBUFFER_END
 
-            Varyings vert(Vertex v)
+            half4 RoomFrag(RoomVaryings i) : SV_Target
             {
-                Varyings o;
-                o.pos = UnityObjectToClipPos(v.vertex);
-                o.world = mul(unity_ObjectToWorld,v.vertex).xyz;
-                o.pigment = float4(v.tint,v.glow);
-                return o;
-            }
-
-            float3 lamp(float3 p, float3 n, float3 view, float3 from, float3 tint, float falloff)
-            {
-                float3 delta = from - p;
-                float3 lightDir = normalize(delta);
-                float shine = pow(saturate(dot(n,normalize(lightDir+view))), 26);
-                float diffuse = saturate(dot(n,lightDir));
-                return tint * (0.11 + 0.86*diffuse + shine) / (1+dot(delta,delta)*falloff);
-            }
-
-            float4 frag(Varyings i):SV_Target
-            {
-                float3 p = i.world;
-                float3 view = normalize(_WorldSpaceCameraPos.xyz-p);
-                float3 n = normalize(cross(ddy(p),ddx(p)));
-                n *= dot(n,view)<0 ? -1:1;
-                float3 base = i.pigment.rgb;
-                float3 c = _Ambient * float3(0.57,0.76,0.91);
-                c += lamp(p,n,view,float3(8,3.3,1.0),float3(1.85,1.03,0.41),0.028) * _Desk;
-                c += lamp(p,n,view,float3(-8,6,-3),float3(0.28,1.1,1.26),0.018) * _Neon;
-                c += lamp(p,n,view,float3(-3,8,3),float3(0.44,0.41,0.28),0.024);
-                c += lamp(p,n,view,float3(2,1,-6),float3(0.26,0.23,0.18),0.018);
-                float slats = smoothstep(.19,.25,abs(frac((p.y-p.x*.12+p.z*.42)*1.69)-.5));
-                c += slats * lamp(p,n,view,float3(-9,5,14),float3(.16,.68,.78),.016);
-                c += lamp(p,n,view,float3(7,6,13),float3(.61,.34,.15),.064);
-                float3 lit = base * c;
-                float rim = pow(saturate(1-dot(n,view)),3);
-                lit += rim * float3(.06,.12,.14) * saturate(length(base));
-                float occlusion = smoothstep(-.55,.15,p.z) * smoothstep(-7,-5,p.x) * (1-smoothstep(5,7,p.x)) * (1-smoothstep(-3.65,-3.24,p.y));
-                lit *= 1-0.7*occlusion;
-                lit = lerp(lit,base*1.2,i.pigment.a);
-                float3 color = lerp(lit,float3(.015,.047,.078),smoothstep(13,45,length(p-_WorldSpaceCameraPos.xyz))*.38);
-                #if !defined(UNITY_COLORSPACE_GAMMA)
-                    color=GammaToLinearSpace(color);
+                SurfaceData s = (SurfaceData)0;
+                s.alpha = 1;
+                half3 n;
+                #if defined(_PROP_TEXTURE)
+                    half3 mask = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, i.uv.xy).rgb;
+                    half3 bump = UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv.xy));
+                    s.normalTS = lerp(half3(0,0,1), bump, _UseNormals);
+                    n = RoomNormal(i, s.normalTS);
+                    s.albedo = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv.xy).rgb * _Tint.rgb;
+                    s.occlusion = mask.r;
+                    s.smoothness = 1 - saturate(mask.g * _Roughness);
+                    s.metallic = lerp(_Metal, mask.b, _UseMetal);
+                    s.emission = SAMPLE_TEXTURE2D(_GlowMap, sampler_GlowMap, i.uv.xy).rgb * _EmissionTint.rgb * _Glow;
+                #else
+                    n = normalize(cross(ddy(i.positionWS), ddx(i.positionWS)));
+                    n *= dot(n, GetWorldSpaceViewDir(i.positionWS)) < 0 ? -1 : 1;
+                    half3 pigment = SRGBToLinear(i.uv.rgb);
+                    s.albedo = pigment * (1 - saturate(i.uv.w));
+                    s.occlusion = 1;
+                    s.smoothness = .32;
+                    s.emission = pigment * saturate(i.uv.w) * 1.4;
                 #endif
-                return float4(color,1);
+                return RoomLight(i, n, s);
             }
-            ENDCG
+            ENDHLSL
         }
+        UsePass "Universal Render Pipeline/Lit/ShadowCaster"
+        UsePass "Universal Render Pipeline/Lit/DepthOnly"
+        UsePass "Universal Render Pipeline/Lit/DepthNormals"
     }
 }

@@ -11,10 +11,14 @@ namespace EyeMaze
         private enum View { Closed, Fragment }
 
         [Header("기억 조각")]
-        [SerializeField] private TextAsset _definitions;
+        [SerializeField] private FlagDefinitions _definitions;
         [SerializeField] private PupilVoice _voice;
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
+        [SerializeField] private MemoryGlimpse _glimpse;
+
+        [Header("사건")]
+        [SerializeField] private IdentityCase _case;
 
         [Header("판독 결과 창")]
         [SerializeField] private CaseDesktop _desktop;
@@ -27,11 +31,20 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         private View _view;
-        private int _stage;
         private int _step;
         private int _changedFrame;
+        private int _misses;
+        // 사진 창을 떠날 때 보던 자리. 기록 수가 0이면 되살릴 자리가 없다.
+        private int _keptCount;
+        private int _keptFile;
+        private int _keptSlot;
+        private bool _keptMap;
 
-        internal bool Dispatched => _fusion.Made.Count > 0;
+        internal int PhotoCount { get; private set; }
+        internal bool SiteFound => _fusion.Made.Count > 0;
+        internal string Site => _case.Site;
+        internal int AttemptsLeft => _case.Attempts - _misses;
+        internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool Reading => _view != View.Closed;
         internal string DisplayFlag => _browser.SelectedFlag;
@@ -44,10 +57,13 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             Keyboard keys = Keyboard.current;
             if (keys == null) return;
             if (_desktop.AtDesk)
             {
+                // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
+                if (_glimpse.IsPlaying) return;
                 if (keys.tabKey.wasPressedThisFrame || (Reading && (keys.enterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame)))
                     OpenResult();
                 return;
@@ -61,11 +77,17 @@ namespace EyeMaze
         /// <summary>책상이나 판독기에서 현재 수신 자료를 바탕 화면의 사진 창으로 연다.</summary>
         internal void OpenResult() => _desktop.OpenPhotos();
 
-        /// <summary>수신 상태와 보관한 단서를 읽어 사진 창의 파일 탭, 상태 표시줄과 진행 단추를 복원한다.</summary>
+        /// <summary>수신 상태와 보관한 단서를 읽어 사진 창의 파일 탭, 상태 표시줄과 진행 단추를 복원한다. 떠난 뒤 새 기록이 없으면 보던 자리로 되돌린다.</summary>
         internal void ShowFiles()
         {
+            bool restore = !_browser.IsOpen && _keptCount > 0 && _keptCount == FileCount;
             _browser.SetOpen(true);
-            if (_view == View.Fragment) _browser.SelectFile(_stage);
+            if (_view == View.Fragment) _browser.SelectFile(0);
+            if (restore)
+            {
+                _browser.SelectFile(_keptFile);
+                _search.Restore(_keptSlot, _keptMap);
+            }
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
@@ -84,46 +106,103 @@ namespace EyeMaze
         /// <summary>key에 해당하는 문구를 사진 창의 진행 단추에 표시한다.</summary>
         internal void ShowAction(string key) => _action.text = Strings.Get(key);
 
-        /// <summary>사진 창이 닫히면 단서 선택을 해제하고 다음 판 대기 상태는 보존한다.</summary>
-        internal void HideFiles() => _browser.SetOpen(false);
+        /// <summary>후보 검색의 진행률 progress를 사진 창의 진행 단추에 백분율로 표시한다.</summary>
+        internal void ShowSearch(float progress) => _action.text = string.Format(Strings.Get("case.searchProgress"), Mathf.FloorToInt(progress * 100f));
+
+        /// <summary>사진 창을 닫거나 책상으로 나가면 보던 자리를 기억하고 단서 선택을 해제한다. 다음 판 대기 상태는 보존한다.</summary>
+        internal void HideFiles()
+        {
+            if (!_browser.IsOpen) return;
+            _keptCount = FileCount;
+            _keptFile = _browser.Index;
+            _keptSlot = _search.Slot;
+            _keptMap = _search.Mapping;
+            _browser.SetOpen(false);
+        }
 
         /// <summary>수집 순서 index로 조각이나 결론 파일의 식별자를 반환한다.</summary>
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
 
-        /// <summary>퍼즐이 풀린 순간 판 번호 stage에 해당하는 자료를 컴퓨터 기록과 전송 목록에 등록한다.</summary>
-        internal void Receive(int stage) => _voice.CollectStage(stage);
+        /// <summary>파일 식별자 id의 본문을 반환한다. 본문을 따로 적지 않은 사진 기록이면 지금까지 받은 사진의 조사 글을 반환한다.</summary>
+        internal string TextOf(string id) => Flags.TextOf(id) ?? _search.Surveys();
 
-        /// <summary>수신한 판 번호 stage의 자료를 찾아 컴퓨터에 판독 결과를 표시한다.</summary>
-        internal void Begin(int stage)
+        /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
+        internal bool Receive(int plate)
         {
-            _stage = stage;
-            _step = _fusion.StepEndingAt(stage);
+            if (plate <= PhotoCount) return false;
+            PhotoCount = plate;
+            _voice.CollectStage(0);
+            return true;
+        }
+
+        /// <summary>방금 받은 사진을 컴퓨터의 사진 창에 표시하고 판독 대기 상태로 바꾼다.</summary>
+        internal void Begin()
+        {
+            _step = _fusion.StepEndingAt(0);
             _view = View.Fragment;
+            _keptCount = 0;
             _status.text = Strings.Get("case.recover");
             // 판독 결과가 컴퓨터에 도착하는 순간의 소리를 낸다.
             GameSound.Play(SoundCue.EvidenceArrive);
             OpenResult();
         }
 
-        /// <summary>지도에서 누른 촬영점의 판 번호 stage에 해당하는 기록을 표시한다.</summary>
+        /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
-        /// <summary>강연수와 대화를 마치고 파견 버튼을 누르면 조합 결과를 출동 기록으로 추가한다.</summary>
-        internal void LogDispatch() => _fusion.MarkMade(_step);
+        /// <summary>고른 후보에 시신이 있는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
+        internal bool Search()
+        {
+            bool found = _search.Covers(Site);
+            if (found) _fusion.MarkMade(_step);
+            else
+            {
+                _misses++;
+                _search.MarkSearched();
+            }
+            _browser.Reload();
+            _search.Reload();
+            return found;
+        }
 
-        /// <summary>사진 세 장의 판독이 끝나면 다음 판을 연다. 마지막에는 중첩 구역을 확정하고 수사팀에 전달한다.</summary>
+        /// <summary>헛걸음 뒤 다른 후보를 고를 수 있게 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
+        internal void Reopen()
+        {
+            bool restart = AttemptsLeft <= 0;
+            if (restart) _misses = 0;
+            _view = View.Fragment;
+            _search.ClearPick(restart);
+            OpenResult();
+        }
+
+        /// <summary>출동 전에 번복하면 고른 후보를 그대로 두고 지도를 다시 연다.</summary>
+        internal void Resume()
+        {
+            _view = View.Fragment;
+            OpenResult();
+            // 사진 창은 사진 보기로 열리므로 지도로 바꾼다.
+            if (!_search.Mapping) _search.ToggleMap();
+        }
+
+        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 고른 후보를 수사팀에 전달하고, 판독 중이 아니면 사진 창만 닫는다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
             if (!_search.CanContinue()) return;
-            bool dispatch = Reading && _step >= 0 && !Dispatched;
+            bool dispatch = Reading && _step >= 0 && !SiteFound && _search.AllReceived;
+            bool reading = Reading;
             _view = View.Closed;
-            // 범행지를 넘기면 판독과 대조 동안 깔리던 음악을 줄여 끈다.
-            if (dispatch) InvestigationAmbience.EndMusic();
-            if (dispatch) _desktop.Dispatch(_search.District);
-            else _desktop.Close();
+            if (dispatch)
+            {
+                // 범행지를 넘기면 판독과 대조 동안 깔리던 음악을 줄여 끈다.
+                InvestigationAmbience.EndMusic();
+                ShowFiles();
+                _desktop.Dispatch(_search.District);
+            }
+            else if (reading) _desktop.Close();
+            else _desktop.CloseWindow();
         }
     }
 }

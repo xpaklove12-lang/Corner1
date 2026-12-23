@@ -20,7 +20,7 @@ namespace EyeMaze
 
         [Header("씬")]
         [Tooltip("인트로 뒤에 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
-        [SerializeField] private string _nextScene = "EyeDelivery";
+        [SerializeField] private string _nextScene = "Investigation";
 
         void Start()
         {

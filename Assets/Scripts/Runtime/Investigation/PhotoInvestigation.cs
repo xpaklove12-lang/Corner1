@@ -5,23 +5,22 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>수사관이 사진별 범위를 겹쳐 보고 직접 선택한 장소를 판독 자료와 대조한다.</summary>
+    /// <summary>수사관이 사진과 조사 글을 읽고 컴퓨터가 뽑은 후보 가운데 수사팀이 수색할 곳을 정한다.</summary>
     public sealed class PhotoInvestigation : MonoBehaviour
     {
         private const int PHOTOS_PER_STAGE = 3;
-        private const int COMPLETE_GROUP = (1 << PHOTOS_PER_STAGE) - 1;
 
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private EvidenceRoute _route;
+        [Tooltip("이번 사건에서 대조하는 사진 묶음 수")]
+        [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private GameObject _workspace;
-        [SerializeField] private PhotoRanges _ranges;
-        [SerializeField] private GameObject _filters;
-        [SerializeField] private TMP_Text[] _clues;
-        [SerializeField] private GameObject[] _checks;
-        [SerializeField] private Button[] _sites;
-        [SerializeField] private int[] _observations;
-        [SerializeField] private GameObject[] _pins;
+        [SerializeField] private MapCandidates _candidates;
+        [SerializeField] private GameObject _preview;
+        [SerializeField] private TMP_Text _mapHint;
+        [Tooltip("시신을 찾은 구역의 범례")]
+        [SerializeField] private GameObject _siteLegend;
         [SerializeField] private TMP_Text _summary;
         [SerializeField] private Button _toggle;
         [SerializeField] private TMP_Text _mode;
@@ -30,161 +29,194 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _notes;
         [SerializeField] private TMP_Text _area;
 
-        private int[] _layers;
+        [Header("조사 글")]
+        [SerializeField] private TMP_Text _heading;
+        [SerializeField] private TMP_Text _survey;
+        [Tooltip("그 사진을 볼 때의 마음의 소리")]
+        [SerializeField] private TMP_Text _voice;
+        [SerializeField] private TMP_Text[] _numbers;
+
         private string _shown;
         private int _index;
-        private int[] _choices;
 
-        internal string District => _ranges.Block;
+        private int PhotoCount => _groups * PHOTOS_PER_STAGE;
+        // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
+        private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
+        internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
+        internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
+        internal string District => _candidates.Block;
         internal bool Mapping => _workspace.activeSelf;
+        internal int Slot => _route.CurrentSlot;
 
         void Awake()
         {
-            _layers = new int[_observations.Length];
-            _choices = new int[_observations.Length];
             _toggle.interactable = false;
+            _candidates.Changed += Refresh;
         }
 
-        void LateUpdate()
+        void Update()
         {
-            if (_shown == _reader.DisplayFlag) return;
-            _shown = _reader.DisplayFlag;
-            _index = _route.PhotoIndex(_shown);
-            bool conclusion = _index < 0 && _shown != null;
-            _toggle.interactable = _shown != null;
-            SetMap(conclusion || (_index >= 0 && Mapping));
+            if (!_candidates.Searching) return;
+            if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.RecordReturn);
+            Refresh();
         }
 
-        /// <summary>사진과 지도 대조 화면을 전환하고 사진별 범위 선택을 유지한다.</summary>
+        void OnDestroy()
+        {
+            _candidates.Changed -= Refresh;
+        }
+
+        /// <summary>기록 flag와 처음 표시한 사진을 기준으로 조사 글과 지도 보기 상태를 맞춘다.</summary>
+        internal void ShowGroup(string flag)
+        {
+            _shown = flag;
+            _index = _route.PhotoIndex(_shown);
+            _toggle.interactable = _shown != null;
+            SetMap(_shown != null && (_index < 0 || Mapping));
+        }
+
+        /// <summary>사진 창을 다시 열 때 보던 사진 번호 slot과 지도를 보고 있었는지 mapping을 되살린다.</summary>
+        internal void Restore(int slot, bool mapping)
+        {
+            _route.Restore(slot);
+            if (mapping != Mapping) SetMap(mapping);
+        }
+
+        /// <summary>수색 결과가 나왔을 때 열려 있는 사진 창의 지도와 사진 도구를 결과에 맞춘다.</summary>
+        internal void Reload() => SetMap(Mapping);
+
+        /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
+        internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PHOTOS_PER_STAGE, 0, PHOTOS_PER_STAGE);
+
+        /// <summary>사진과 지도 대조 화면을 전환한다. 고른 후보는 유지된다.</summary>
         public void ToggleMap()
         {
             if (Mapping && _index < 0) SelectSite(0);
             else SetMap(!Mapping);
         }
 
-        /// <summary>open이 참이면 큰 지도와 단서 목록을 열고 현재 자료의 선택 범위를 복원한다.</summary>
+        /// <summary>open이 참이면 큰 지도와 후보의 시설 기록을, 거짓이면 사진을 연다.</summary>
         private void SetMap(bool open)
         {
             _workspace.SetActive(open);
-            _filters.SetActive(open && _index >= 0 && !_reader.Dispatched);
+            _preview.SetActive(!open);
             _mode.text = Strings.Get(open ? "case.backPhotos" : "case.mapCompare");
             _route.SetPhotoTools(!open && !string.IsNullOrEmpty(_shown));
-            RefreshRanges();
             Refresh();
         }
 
-        /// <summary>선택지 option으로 사진별 특징을 바꾸고 같은 항목을 다시 누르면 해당 단서를 지운다.</summary>
-        public void ToggleClue(int option)
+        /// <summary>지금 보는 사진의 번호와 조사 글, 마음의 소리를 사진 아래에 표시한다. 사진이 없는 기록에서는 안내를 표시한다.</summary>
+        private void ShowSurvey()
         {
-            if (_reader.Dispatched) return;
-            int bit = 1 << (option / 2);
-            int choice = (option % 2) * bit;
-            if ((_layers[_index] & bit) != 0 && (_choices[_index] & bit) == choice)
-                _layers[_index] &= ~bit;
+            for (int i = 0; i < _numbers.Length; i++)
+                _numbers[i].text = (Mathf.Max(0, _index) * PHOTOS_PER_STAGE + i + 1).ToString("00");
+            _voice.text = _index < 0 ? "" : VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "   ");
+            _mapHint.text = Strings.Get(_candidates.Searching ? "case.matchRunning" : _candidates.Searched < _reader.PhotoCount ? "case.matchReady" :
+                !Mapping ? "case.expandHint" : _reader.SiteFound ? "case.mapTitle" : _candidates.Final ? "case.candidates" : "case.matching");
+            if (_index < 0)
+            {
+                _heading.text = Strings.Get("case.mapTitle");
+                _survey.text = Strings.Get("case.openPhoto");
+            }
             else
             {
-                _layers[_index] |= bit;
-                _choices[_index] = (_choices[_index] & ~bit) | choice;
+                int slot = _route.CurrentSlot;
+                _heading.text = string.Format(Strings.Get("case.survey"), _index * PHOTOS_PER_STAGE + slot + 1);
+                _survey.text = SurveyOf(_index * PHOTOS_PER_STAGE + slot);
             }
-            RefreshRanges();
-            Refresh();
         }
 
-        /// <summary>현재 사진 세 장의 선택 비트를 단서 목록과 지도 색상에 반영한다.</summary>
-        private void RefreshRanges()
+        /// <summary>받은 순서 index의 사진을 본 순간의 마음의 소리를 한 줄에 하나씩 반환한다.</summary>
+        internal string VoiceOf(int index) => Strings.Get(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".voice" + index % PHOTOS_PER_STAGE);
+
+        /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
+        internal string SurveyOf(int index) => Strings.Get(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".survey" + index % PHOTOS_PER_STAGE);
+
+        /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
+        internal void Project(RawImage target, int index) => _route.Project(target, index);
+
+        /// <summary>지금까지 받은 사진의 조사 글을 순서대로 이어 반환한다. 받은 사진이 없으면 빈 글이다.</summary>
+        internal string Surveys()
         {
-            int mask = 0;
-            int alternatives = 0;
-            for (int i = 0; i < _layers.Length; i++)
+            string surveys = "";
+            for (int i = 0; i < Received; i++)
             {
-                mask |= _layers[i] << (i * PHOTOS_PER_STAGE);
-                alternatives |= (_choices[i] ^ _observations[i]) << (i * PHOTOS_PER_STAGE);
+                if (i > 0) surveys += "\n";
+                surveys += SurveyOf(i);
             }
-            for (int i = 0; i < _sites.Length; i++)
-            {
-                bool visible = (mask & (1 << i)) != 0;
-                _sites[i].gameObject.SetActive(visible);
-                _pins[i].SetActive(visible);
-            }
-            _ranges.Draw(mask, alternatives);
-            if (_index < 0) return;
-            for (int i = 0; i < _clues.Length; i++)
-            {
-                _clues[i].text = Strings.Get(_shown + ".clue" + i);
-                int bit = 1 << (i / 2);
-                bool chosen = (_layers[_index] & bit) != 0 && (_choices[_index] & bit) == (i % 2) * bit;
-                _checks[i].SetActive(chosen);
-                _clues[i].color = chosen ? Color.white : Color.black;
-            }
+            return surveys;
         }
 
-        /// <summary>지도에서 누른 촬영점 번호 index에 해당하는 사진을 원래 판독 묶음에서 연다.</summary>
+        /// <summary>번호 index에 해당하는 사진을 원래 묶음에서 연다.</summary>
         public void SelectSite(int index)
         {
             SetMap(false);
             _route.OpenPhoto(index / PHOTOS_PER_STAGE, index % PHOTOS_PER_STAGE);
         }
 
-        /// <summary>수신한 사진 묶음 중 선택이 빠진 첫 판을 찾는다. 모두 판독했으면 음수를 반환한다.</summary>
-        private int IncompleteGroup()
-        {
-            for (int i = 0; i < _layers.Length && i < _reader.FileCount; i++)
-                if (_layers[i] != COMPLETE_GROUP) return i;
-            return -1;
-        }
-
-        /// <summary>등록을 빠뜨린 묶음이 있으면 그 판으로 돌아가고 다음 판이나 파견으로 진행해도 되는지 반환한다.</summary>
+        /// <summary>새로 받은 사진이 있으면 후보 검색을 시작하고, 검색을 마칠 때까지 기다린다. 세 장을 받기 전에는 다음 판으로 진행한다. 이후에는 지도를 열고, 후보를 고른 뒤에만 파견을 허용한다.</summary>
         internal bool CanContinue()
         {
-            if (_index < 0 || _reader.Dispatched || !_reader.Reading) return true;
+            if (_index < 0 || _reader.SiteFound || !_reader.Reading) return true;
+            if (_candidates.Searching) return false;
+            if (_candidates.Searched < _reader.PhotoCount)
+            {
+                _candidates.Search(_reader.PhotoCount, AllReceived);
+                GameSound.Play(SoundCue.Select);
+                Refresh();
+                return false;
+            }
+            if (!AllReceived) return true;
             if (!Mapping)
             {
                 SetMap(true);
                 return false;
             }
-            int missing = IncompleteGroup();
-            if (missing < 0) return _ranges.Registered < _sites.Length || _ranges.Unique;
-            if (missing != _index) _reader.SelectGroup(missing);
-            return false;
+            return _candidates.Picked;
         }
 
-        /// <summary>지금까지 등록한 전체 촬영점과 최다 중첩 수로 판독 안내와 파견 가능 여부를 갱신한다.</summary>
+        /// <summary>고른 후보의 구역이 block이면 참을 반환한다.</summary>
+        internal bool Covers(string block) => District == block;
+
+        /// <summary>헛걸음한 후보를 다시 고르지 못하게 한다.</summary>
+        internal void MarkSearched() => _candidates.MarkSearched();
+
+        /// <summary>고른 후보를 해제한다. restart가 참이면 수색한 기록도 지운다.</summary>
+        internal void ClearPick(bool restart) => _candidates.Clear(restart);
+
+        /// <summary>받은 사진과 고른 후보로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
+            bool listed = Mapping && _index >= 0 && _candidates.Final && !_reader.SiteFound;
+            _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null);
+            _siteLegend.SetActive(_reader.SiteFound);
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown)) return;
-            bool final = _ranges.Registered == _sites.Length;
-            string zone = _ranges.Unique ? District : Strings.Get("case.undecided");
-            string status = _reader.Dispatched ? "case.teamCounts" : "case.counts";
-            _summary.text = string.Format(Strings.Get(status), _ranges.Registered, _sites.Length, _ranges.Maximum, zone);
+            ShowSurvey();
+            string status = _reader.SiteFound ? "case.teamCounts" : "case.counts";
+            _summary.text = string.Format(Strings.Get(status), Mathf.Min(_reader.PhotoCount, PhotoCount), PhotoCount,
+                _candidates.Remaining, District ?? Strings.Get("case.undecided"), _reader.AttemptsLeft);
             _title.text = Flags.TitleOf(_shown);
-            _notes.text = Mapping ? Strings.Get("case.mapGuide") : Flags.TextOf(_shown);
-            _area.text = string.Format(Strings.Get("case.peaks"), _ranges.Maximum);
-            if (_reader.Dispatched)
+            _notes.text = Mapping ? "" : Flags.TextOf(_shown);
+            _area.text = string.Format(Strings.Get("case.remaining"), _candidates.Remaining);
+            if (_reader.SiteFound)
             {
-                _notes.text = string.Format(Strings.Get("case.dispatched"), District, _ranges.Maximum);
+                _notes.text = string.Format(Strings.Get("case.dispatched"), _reader.Site);
                 _reader.RestoreAction();
             }
             else if (!_reader.Reading) _reader.RestoreAction();
+            else if (_candidates.Searching)
+            {
+                _confirm.interactable = false;
+                _reader.ShowSearch(_candidates.Progress);
+            }
+            else if (_candidates.Searched < _reader.PhotoCount) _reader.ShowAction("case.search");
+            else if (!AllReceived) _reader.ShowAction("case.nextGroup");
             else if (!Mapping) _reader.ShowAction("case.mapCompare");
-            else if (_layers[_index] != COMPLETE_GROUP)
-            {
-                _confirm.interactable = false;
-                _reader.ShowAction("case.chooseTraits");
-            }
-            else if (IncompleteGroup() >= 0) _reader.ShowAction("case.reviewMissing");
-            else if (!final) _reader.ShowAction("case.nextGroup");
-            else if (!_ranges.Unique)
-            {
-                _confirm.interactable = false;
-                _notes.text = Strings.Get("case.tied");
-                _reader.ShowAction("case.recheck");
-            }
             else
             {
-                _title.text = string.Format(Strings.Get("case.suspectBlock"), District);
-                _notes.text = string.Format(Strings.Get("case.matchArea"), _ranges.Maximum, District);
-                _reader.ShowAction("case.checkArea");
+                _confirm.interactable = _candidates.Picked;
+                _reader.ShowAction(_candidates.Picked ? "case.sendTeam" : "case.chooseCandidate");
             }
         }
     }

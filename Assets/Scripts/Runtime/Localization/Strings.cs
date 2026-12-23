@@ -1,11 +1,18 @@
 ﻿using System.Collections.Generic;
 
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
+
+#if UNITY_EDITOR
+using UnityEditor.Localization;
+#endif
 
 namespace EyeMaze
 {
     /// <summary>
-    /// 공용 문구 표 (Data/Loc/UI.csv). 열: key, context, maxlen, ko, en, ja, note, 언어_ok, ko_synced.
+    /// Unity Localization의 Game String Table에서 문구를 읽는다.
     /// 조작 안내, 시스템 메시지, 오프닝 독백, 잠긴 문, 층 이름처럼 특정 사람에 속하지 않는 글을 둔다.
     /// 같은 key를 여러 줄에 쓰면 여러 줄짜리 글(예: 오프닝 독백)이 된다.
     /// 글 안의 {name} 같은 칸은 게임이 채운다 (key마다 쓸 수 있는 칸은 note에 적어 둔다).
@@ -13,14 +20,13 @@ namespace EyeMaze
     /// </summary>
     public static class Strings
     {
-        public const string DefaultPath = "Assets/Data/Loc/UI.csv";
-        /// <summary>씬 인스펙터 문구 표의 기본 경로. LocConfig의 씬 문구 파일로 연결해 읽는다.</summary>
-        public const string SCENE_PATH = "Assets/Data/Loc/Scene.csv";
+        public const string DefaultPath = "Game";
+        /// <summary>씬 인스펙터 문구 표의 기본 경로. 공용 String Table을 사용한다.</summary>
+        public const string SCENE_PATH = "Game";
         /// <summary>씬 문구 key 앞부분. 인스펙터 칸 값이 이것으로 시작하면 key로 본다.</summary>
         public const string SCENE_KEY_PREFIX = "scene.";
-        /// <summary>원문 칸. 옛 형식(key, text, memo) 파일이면 text 칸을 원문으로 읽는다.</summary>
+        /// <summary>원문 칸. </summary>
         public const string SOURCE_COLUMN = Loc.SOURCE_LANGUAGE;
-        private const string OLD_SOURCE_COLUMN = "text";
         /// <summary>화자·대상 이름 번역 key 앞부분. name.원래이름</summary>
         public const string NAME_PREFIX = "name.";
         /// <summary>손님 3인칭 번역 key 앞부분. pron.원래이름</summary>
@@ -38,115 +44,18 @@ namespace EyeMaze
         /// <summary>없다고 이미 경고한 key</summary>
         private static readonly HashSet<string> MissingWarned = new HashSet<string>();
 
-        private static readonly Dictionary<string, List<Csv.Row>> Table = new Dictionary<string, List<Csv.Row>>();
-        /// <summary>현재 언어로 고른 줄 목록. 언어나 파일이 바뀔 때만 다시 만든다.</summary>
-        private static readonly Dictionary<string, List<string>> ResolvedLines = new Dictionary<string, List<string>>();
-        /// <summary>현재 언어로 고른 줄을 줄바꿈으로 이은 글</summary>
-        private static readonly Dictionary<string, string> ResolvedText = new Dictionary<string, string>();
-        private static TextAsset _asset;
-        private static bool _loaded;
-        /// <summary>ResolvedLines·ResolvedText를 만든 언어. null이면 아직 만들지 않았다.</summary>
-        private static string _resolvedLanguage;
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics()
+        private static void ResetStatics() => MissingWarned.Clear();
+
+        /// <summary>게임 실행 중 Unity Locale을 준비하며 force가 켜지면 누락 경고 기록을 지운다.</summary>
+        public static void Load(bool force = false)
         {
-            _loaded = false;
-            _asset = null;
-            Table.Clear();
-            MissingWarned.Clear();
-            ClearResolved();
+            if (force) MissingWarned.Clear();
+            if (Application.isPlaying) Loc.Init();
         }
 
-        /// <summary>
-        /// 현재 언어로 골라 둔 글을 비운다. 다음 조회 때 다시 만든다.
-        /// 입력값은 없으며, ResolvedLines, ResolvedText, _resolvedLanguage를 바꾼다.
-        /// </summary>
-        private static void ClearResolved()
-        {
-            ResolvedLines.Clear();
-            ResolvedText.Clear();
-            _resolvedLanguage = null;
-        }
-
-        /// <summary>
-        /// 골라 둔 글이 현재 언어의 것이 아니면 모든 key의 글을 현재 언어로 다시 고른다.
-        /// 표가 바뀌거나 언어가 바뀐 뒤 처음 조회할 때 한 번만 일어난다.
-        /// Table과 Loc.Current를 사용하며, ResolvedLines, ResolvedText, _resolvedLanguage를 바꾼다.
-        /// </summary>
-        private static void EnsureResolved()
-        {
-            string lang = Loc.Current;
-            if (_resolvedLanguage == lang) return;
-            ResolvedLines.Clear();
-            ResolvedText.Clear();
-            foreach (KeyValuePair<string, List<Csv.Row>> pair in Table)
-            {
-                var lines = new List<string>(pair.Value.Count);
-                foreach (Csv.Row r in pair.Value) lines.Add(Pick(r, lang));
-                ResolvedLines[pair.Key] = lines;
-                ResolvedText[pair.Key] = string.Join("\n", lines);
-            }
-            _resolvedLanguage = lang;
-        }
-
-        /// <summary>
-        /// 문구 표를 읽는다. 공용 문구 표에 이어 LocConfig에 연결한 씬 문구 표도 함께 읽는다. 같은 파일이면 다시 읽지 않는다.
-        /// asset, force와 Loc.Config의 씬 문구 파일을 사용하며, 문구 표를 바꾼다.
-        /// </summary>
-        public static void Load(TextAsset asset, bool force = false)
-        {
-            if (asset == null || (asset == _asset && _loaded && !force)) return;
-            _asset = asset;
-            _loaded = true;
-            Table.Clear();
-            ClearResolved();
-            AddRows(asset);
-            LocConfig config = Loc.Config;
-            if (config != null && config.SceneTexts != null) AddRows(config.SceneTexts);
-        }
-
-        /// <summary>
-        /// 한 파일의 줄을 key별로 문구 표에 더한다.
-        /// asset을 사용하며, Table을 바꾸고 읽기 오류를 로그로 남긴다.
-        /// </summary>
-        private static void AddRows(TextAsset asset)
-        {
-            var errors = new List<string>();
-            foreach (Csv.Row r in Csv.Read(asset, errors))
-            {
-                string key = r["key"];
-                if (key.Length == 0) continue;
-                if (!Table.TryGetValue(key, out List<Csv.Row> list)) Table[key] = list = new List<Csv.Row>();
-                list.Add(r);
-            }
-            foreach (string e in errors) Debug.LogError($"[{asset.name}.csv] {e}", asset);
-        }
-
-        /// <summary>
-        /// 한 줄에서 lang 언어의 글을 고른다. 그 언어 칸이 비어 있으면 원문 칸을 쓴다.
-        /// r과 lang을 사용하며, 줄바꿈 표기 \n을 실제 줄바꿈으로 바꾼 글을 반환한다.
-        /// </summary>
-        private static string Pick(Csv.Row r, string lang)
-        {
-            string s = lang != Loc.SOURCE_LANGUAGE && r.Has(lang) ? r[lang] : "";
-            if (s.Length == 0) s = r.Has(SOURCE_COLUMN) ? r[SOURCE_COLUMN] : r[OLD_SOURCE_COLUMN];
-            return s.Replace("\\n", "\n");
-        }
-
-        /// <summary>마지막으로 읽은 파일을 다시 읽는다 (에디터에서 파일이 바뀌었을 때).</summary>
-        public static void Reload() => Load(_asset, true);
-
-        /// <summary>
-        /// 아직 아무도 표를 넘겨주지 않았으면, 에디터에서는 기본 경로의 파일을 직접 읽는다.
-        /// </summary>
-        private static void Ensure()
-        {
-            if (_loaded) return;
-#if UNITY_EDITOR
-            Load(UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(DefaultPath));
-#endif
-        }
+        /// <summary>편집된 String Table을 다시 조회할 수 있게 누락 경고 기록을 초기화한다.</summary>
+        public static void Reload() => Load(true);
 
         /// <summary>
         /// key의 현재 언어 글을 가져온다. 여러 줄이면 줄바꿈으로 잇는다. {이름} 칸은 vars로 채운다.
@@ -154,9 +63,8 @@ namespace EyeMaze
         /// </summary>
         public static string Get(string key, string fallback, params (string name, object value)[] vars)
         {
-            Ensure();
-            EnsureResolved();
-            string s = ResolvedText.TryGetValue(key, out string text) ? text : fallback;
+            string s = Localized(key);
+            if (string.IsNullOrEmpty(s)) s = fallback;
             if (s == null) return "";
             foreach ((string name, object value) in vars) s = Fill(s, name, value?.ToString() ?? "");
             return s;
@@ -169,11 +77,12 @@ namespace EyeMaze
         /// </summary>
         public static string Get(string key, params (string name, object value)[] vars)
         {
-            Ensure();
-            EnsureResolved();
-            if (!ResolvedText.ContainsKey(key) && _loaded && MissingWarned.Add(key))
-                Debug.LogWarning($"[UI.csv] key '{key}'가 없다. 화면에는 key 이름이 보인다.", _asset);
-            return Get(key, key, vars);
+            string value = Localized(key);
+            if (string.IsNullOrEmpty(value) && MissingWarned.Add(key))
+                Debug.LogWarning($"[Localization] key '{key}'가 없다. 화면에는 key 이름이 보인다.");
+            if (string.IsNullOrEmpty(value)) value = key ?? "";
+            foreach ((string name, object item) in vars) value = Fill(value, name, item?.ToString() ?? "");
+            return value;
         }
 
         /// <summary>
@@ -244,9 +153,8 @@ namespace EyeMaze
         /// </summary>
         public static List<string> Lines(string key)
         {
-            Ensure();
-            EnsureResolved();
-            return ResolvedLines.TryGetValue(key, out List<string> lines) && lines.Count > 0 ? new List<string>(lines) : null;
+            string value = Localized(key);
+            return string.IsNullOrEmpty(value) ? null : new List<string>(value.Split('\n'));
         }
 
         /// <summary>
@@ -255,11 +163,40 @@ namespace EyeMaze
         /// </summary>
         public static string Source(string key)
         {
-            Ensure();
-            if (!Table.TryGetValue(key, out List<Csv.Row> rows)) return null;
-            var lines = new List<string>(rows.Count);
-            foreach (Csv.Row r in rows) lines.Add(Pick(r, Loc.SOURCE_LANGUAGE));
-            return string.Join("\n", lines);
+            string value = Localized(key, Loc.SOURCE_LANGUAGE);
+            return string.IsNullOrEmpty(value) ? null : value;
+        }
+
+        /// <summary>
+        /// String Table에서 언어별 문구를 가져온다. 번역이 없으면 한국어 값을 쓴다.
+        /// key와 language를 사용하며, 문구 또는 빈 문자열을 반환한다.
+        /// </summary>
+        public static string Localized(string key, string language = null)
+        {
+            if (string.IsNullOrEmpty(key)) return "";
+            string code = language ?? (Application.isPlaying ? Loc.Current : Loc.SOURCE_LANGUAGE);
+            string value = EntryValue(key, code);
+            if (string.IsNullOrEmpty(value) && code != Loc.SOURCE_LANGUAGE)
+                value = EntryValue(key, Loc.SOURCE_LANGUAGE);
+            return value ?? "";
+        }
+
+        /// <summary>key와 언어 코드로 Unity 표에서 항목을 찾아 문구를 반환하고, 없는 항목은 null로 남긴다.</summary>
+        private static string EntryValue(string key, string code)
+        {
+#if UNITY_EDITOR
+            if (!Application.isPlaying)
+            {
+                var collection = LocalizationEditorSettings.GetStringTableCollection(DefaultPath);
+                var editorTable = collection?.GetTable(code) as StringTable;
+                return editorTable?.GetEntry(key)?.Value;
+            }
+#endif
+            Loc.Init();
+            Locale locale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(code));
+            if (locale == null) return null;
+            var table = LocalizationSettings.StringDatabase.GetTable(DefaultPath, locale);
+            return table?.GetEntry(key)?.GetLocalizedString();
         }
     }
 }

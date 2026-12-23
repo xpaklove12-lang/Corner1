@@ -73,7 +73,7 @@ namespace EyeMaze
         }
 
         // 같은 파일이라도 actor마다 다른 대사이므로 (파일, actor)로 기억한다.
-        private static readonly Dictionary<(TextAsset, string), TalkScript> Cache = new Dictionary<(TextAsset, string), TalkScript>();
+        private static readonly Dictionary<(GameDataTable, string), TalkScript> Cache = new Dictionary<(GameDataTable, string), TalkScript>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Cache.Clear();
@@ -85,7 +85,7 @@ namespace EyeMaze
         /// CSV에서 한 actor의 대사를 가져온다. 처음 한 번만 읽는다.
         /// asset과 actor를 사용하며, 대사 또는 null을 반환한다. 오류는 Console에 한 번 보여준다.
         /// </summary>
-        public static TalkScript Get(TextAsset asset, string actor)
+        public static TalkScript Get(GameDataTable asset, string actor)
         {
             if (asset == null) return null;
             actor = actor ?? "";
@@ -100,7 +100,7 @@ namespace EyeMaze
         /// CSV에서 한 actor의 talk 행을 읽어 대화 묶음을 만든다. 통합 회차 CSV에서 actor가 비면 talk 행이 없는 것으로 본다.
         /// asset과 actor를 사용하며, 새 대사를 반환한다.
         /// </summary>
-        public static TalkScript Parse(TextAsset asset, string actor)
+        public static TalkScript Parse(GameDataTable asset, string actor)
         {
             var s = new TalkScript { Name = asset != null ? asset.name : "" };
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
@@ -127,6 +127,7 @@ namespace EyeMaze
                 if (g.Lines.Count == 0) s.Errors.Add($"{g.Row}행 '{g.Id}' 대화에 대사(text)가 없다.");
             return s;
         }
+
 
         private static string[] Merge(string[] a, string[] b)
         {

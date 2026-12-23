@@ -48,6 +48,7 @@ namespace EyeMaze
             RefreshTexts();
             _startButton.onClick.AddListener(StartGame);
             _optionsButton.onClick.AddListener(OpenOptions);
+            _options.OpenRequested += OpenOptions;
         }
 
         void Start()
@@ -60,6 +61,7 @@ namespace EyeMaze
             Loc.LanguageChanged -= RefreshTexts;
             _startButton.onClick.RemoveListener(StartGame);
             _optionsButton.onClick.RemoveListener(OpenOptions);
+            _options.OpenRequested -= OpenOptions;
         }
 
         void Update()
@@ -102,8 +104,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시작 버튼을 막고, 앞서 한 게임의 진행 상태를 지운 뒤 화면을 어둡게 하며 첫 씬을 불러오기 시작한다.
-        /// _firstScene을 사용하며, 시작 버튼의 누를 수 있음, 진행 상태, 씬 전환의 불러오기 상태를 바꾼다.
+        /// 시작 입력을 받으면 두 버튼을 잠그고 진행 상태를 초기화한 뒤 게임 시작 업적을 요청한다.
+        /// _firstScene에 지정된 첫 씬으로 전환을 시작한다.
         /// </summary>
         private void StartGame()
         {
@@ -111,12 +113,13 @@ namespace EyeMaze
             _startButton.interactable = false;
             _optionsButton.interactable = false;
             ResetProgress();
+            SteamAchievementManager.Unlock("gamestart");
             _transition.BeginLoad(_firstScene, 0f, false);
         }
 
         /// <summary>
         /// 제목으로 돌아와 다시 시작할 때 앞 게임의 진행이 섞이지 않게 진행 상태를 처음으로 되돌린다.
-        /// 입력값은 없으며, 플래그, 상담 기록, 대화 기록, 다시 하기 기억, 본 기계눈, 추출한 음성을 비운다.
+        /// 입력값은 없으며, 플래그, 상담 기록, 대화 기록, 다시 하기 기억을 비운다.
         /// </summary>
         public static void ResetProgress()
         {
@@ -124,10 +127,6 @@ namespace EyeMaze
             HologramRecords.ResetForNewGame();
             DialogueLog.ResetForNewGame();
             CounselRetry.ResetForNewGame();
-            EyeReaderProgress.ResetForNewGame();
-            VoiceRecordProgress.ResetForNewGame();
-            EyeLedgerProgress.ResetForNewGame();
-            CrowCaseProgress.ResetForNewGame();
         }
     }
 }

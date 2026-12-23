@@ -66,6 +66,10 @@ namespace EyeMaze
         private int _requested;
         private float _elapsed;
         private bool _zoomed;
+        private bool _restored;
+
+        internal int CurrentSlot => _slot;
+        internal RectTransform PhotoArea => _lens.rectTransform;
 
         void Awake()
         {
@@ -77,6 +81,13 @@ namespace EyeMaze
                 _points[i] = _frames[i].Point;
                 foreach (Shot shot in _frames[i].Photos) FillThumbnail(_prints[index++], shot);
             }
+        }
+
+        /// <summary>받은 순서 index의 사진을 중심과 배율까지 맞춰 다른 화면의 사진 칸 target에 넣는다.</summary>
+        internal void Project(RawImage target, int index)
+        {
+            int count = _frames[0].Photos.Length;
+            FillThumbnail(target, _frames[index / count].Photos[index % count]);
         }
 
         /// <summary>판독한 shot의 사진과 중심 및 배율을 축소 사진 target에 적용한다.</summary>
@@ -104,18 +115,35 @@ namespace EyeMaze
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>
         private void Display(string flag)
         {
-            bool incoming = _shown == null && _reader.Reading;
+            bool incoming = _shown == null && _reader.Reading && !_restored;
             _shown = flag;
             _zoomed = false;
-            _index = flag == _destination ? _frames.Length - 1 : PhotoIndex(flag);
+            _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
             _lens.gameObject.SetActive(_index >= 0);
-            SetPhotoTools(_index >= 0 && flag != _destination && !_search.Mapping);
             _map.gameObject.SetActive(_index >= 0);
-            if (_index < 0) return;
+            if (_index < 0)
+            {
+                _search.ShowGroup(flag);
+                return;
+            }
             _elapsed = incoming ? 0f : _scanSeconds + _traceSeconds;
-            for (int i = 0; i < _thumbs.Length; i++) FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
-            ShowPhoto(_requested);
+            int received = _search.ReceivedIn(_index);
+            for (int i = 0; i < _thumbs.Length; i++)
+            {
+                FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
+                _thumbs[i].transform.parent.gameObject.SetActive(i < received);
+            }
+            ShowPhoto(incoming ? received - 1 : _requested);
             _requested = 0;
+            _restored = false;
+            _search.ShowGroup(flag);
+        }
+
+        /// <summary>다시 여는 기록을 받은 연출 없이 보던 사진 번호 slot으로 열게 예약한다.</summary>
+        internal void Restore(int slot)
+        {
+            _requested = slot;
+            _restored = true;
         }
 
         /// <summary>지도에서 고른 판 stage와 사진 번호 slot을 연결하고 해당 사진을 큰 창에 연다.</summary>
@@ -137,6 +165,7 @@ namespace EyeMaze
         {
             if (_search.Mapping) _search.ToggleMap();
             ShowPhoto(slot);
+            _search.Refresh();
         }
 
         /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진, 출처와 선택 테두리를 갱신한다.</summary>
@@ -156,7 +185,7 @@ namespace EyeMaze
         /// <summary>사진을 보는 중인지 enabled로 받아 출처와 확대 조작을 허용하거나 잠근다.</summary>
         internal void SetPhotoTools(bool enabled)
         {
-            _sheet.SetActive(_search.Mapping && _reader.Dispatched);
+            _sheet.SetActive(_search.Mapping && _reader.SiteFound);
             _info.interactable = enabled;
             _switch.SetActive(enabled);
             _creditPanel.SetActive(false);

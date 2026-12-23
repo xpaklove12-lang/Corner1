@@ -50,12 +50,6 @@ flowchart TD
 - 엔딩 뒤 상대가 나가는지는 씬마다 정한다. 정하지 않은 씬은 앉아 있는 화면으로 돌아온다.
 - 상담을 마치고 나간 사람은 다시 들어오지 않는다.
 
-### 네 이름을 찾은 뒤의 나디아 (FIELD-22)
-
-음성 기록으로 네 눈의 이름을 모두 찾으면 나디아가 한 번 더 들어와 말하고 나간다.
-
-- 눈 속에 다녀와도 다시 오지 않는다. 나간 뒤에는 면담 기록을 가지고 다시 들어온다(FIELD-23).
-
 ### 면담 기록을 사이에 둔 나디아의 두 방문 (FIELD-23)
 
 나디아가 마네스 박사의 면담 기록과 새 눈 세 개를 가져오고, 세 이름을 모두 찾으면 들어와 기록을 읽는다.
@@ -64,6 +58,10 @@ flowchart TD
 - 두 방문 모두 한 번뿐이다. 마지막 방문 뒤에도 판독기를 쓸 수 있고, 이야기는 여기서 멈춘다.
 
 ## 레거시
+
+### 네 이름을 찾은 뒤의 나디아 (FIELD-22)
+
+사진 수사로 전환하면서 이전 씬과 함께 제거했다.
 
 ### 나디아가 출입기록과 새 눈을 가져옴 (FIELD-21)
 
@@ -108,7 +106,6 @@ flowchart TD
 | FIELD-12 | `Assets/Arts/Shaders/SpriteHeadOverlay.shader`, `GuestHeadOverlaySync`, `ConsultMonitor`, `DeskView`의 손님 모습 스프라이트와 크기 |
 | FIELD-13 | `DeskView` 프리팹의 `창밖 우주/별`, `Assets/Arts/Stars/` |
 | FIELD-17 | `DeskView`, `Client` |
-| FIELD-22 | `VoicesFoundVisit`, `EyeReader.NeedsVisitAfterVoices` |
 | FIELD-23 | `RecordsVisit`, `RecordsFoundVisit`, `GameFlow.BeginArrival` |
 
 </details>

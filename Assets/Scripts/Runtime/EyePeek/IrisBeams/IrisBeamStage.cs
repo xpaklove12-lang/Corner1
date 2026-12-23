@@ -13,7 +13,7 @@ namespace EyeMaze
         internal int Target { get; }
         internal bool Split { get; }
 
-        /// <summary>시작과 끝, 표적 번호, 굴절점 bend와 눈물 도달 여부 split을 담은 경로를 만든다.</summary>
+        /// <summary>시작과 끝, 표적 번호, 굴절점 bend와 프리즘 도달 여부 split을 담은 경로를 만든다.</summary>
         internal IrisBeamPath(Vector2 origin, Vector2 end, int target = -1, Vector2? bend = null, bool split = false)
         {
             Origin = origin;
@@ -28,15 +28,15 @@ namespace EyeMaze
     [Serializable]
     internal sealed class IrisBeamStage
     {
-        [Tooltip("바깥 고리부터 차례로 발사점을 둔다. 눈물 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
+        [Tooltip("바깥 고리부터 차례로 발사점을 둔다. 프리즘 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
         [SerializeField] private RingMazeLayout _layout;
-        [Tooltip("테두리 표적 칸. 눈물 판에서는 굴절 후에도 하늘색, 노란색, 보라색 순서로 둔다.")]
+        [Tooltip("테두리 표적 칸. 프리즘 판에서는 굴절 후에도 하늘색, 민트색, 보라색 순서로 둔다.")]
         [SerializeField] private int[] _goals;
 
-        [Header("눈물 프리즘")]
-        [Tooltip("안쪽 고리에서 눈물이 맺힐 칸")]
+        [Header("삼각 프리즘")]
+        [Tooltip("안쪽 고리에서 프리즘이 놓일 칸")]
         [SerializeField, Min(0)] private int _prismSector;
-        [Tooltip("가운데 빛에서 양쪽으로 벌어지는 표적 칸 수. 0이면 눈물이 없다.")]
+        [Tooltip("가운데 빛에서 양쪽으로 벌어지는 표적 칸 수. 0이면 프리즘이 없다.")]
         [SerializeField, Min(0)] private int _prismSpread;
 
         [Header("굴절 벽")]
@@ -64,7 +64,7 @@ namespace EyeMaze
             return (Direction(sector) * maze.RingMidRadius(_deflectorRing), Direction(sector + _exitOffset) * goalRadius);
         }
 
-        /// <summary>maze의 안쪽 고리 회전량을 반영한 눈물의 중심 좌표를 반환한다.</summary>
+        /// <summary>maze의 안쪽 고리 회전량을 반영한 프리즘의 중심 좌표를 반환한다.</summary>
         internal Vector2 PrismPoint(IrisDial maze) =>
             Direction(_prismSector + maze.ShownTurn(PrismRing)) * maze.RingMidRadius(PrismRing);
 

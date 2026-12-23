@@ -10,7 +10,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// EyeMaze/대사 편집기 창. 왼쪽은 Markdown 대사 문서 목록, 가운데는 노드 화면, 오른쪽은 속성 칸이다.
-    /// 저장은 Markdown만 쓰고, "게임에 반영"을 눌러야 검사 뒤 대사 CSV가 바뀐다.
+    /// 저장은 Markdown만 쓰고, "게임에 반영"을 눌러야 검사 뒤 대사 자산이 바뀐다.
     /// Obsidian 등 다른 곳에서 Markdown이 바뀌면, 저장하지 않은 수정이 없을 때 다시 읽고 있으면 어느 쪽을 쓸지 묻는다.
     /// </summary>
     public class DialogueEditorWindow : EditorWindow
@@ -117,7 +117,7 @@ namespace EyeMaze
             else
             {
                 EditorGUI.DrawRect(graph, new Color(0.15f, 0.15f, 0.16f));
-                GUI.Label(new Rect(graph.x + 12f, graph.y + 12f, graph.width - 24f, 40f), $"{DialogueSourcePublisher.SOURCE_FOLDER}에 Markdown 대사 문서가 없다. 왼쪽에서 CSV로 만든다.", EditorStyles.whiteLabel);
+                GUI.Label(new Rect(graph.x + 12f, graph.y + 12f, graph.width - 24f, 40f), $"{DialogueSourcePublisher.SOURCE_FOLDER}에 Markdown 대사 문서가 없다. 왼쪽에서 자산으로 만든다.", EditorStyles.whiteLabel);
             }
             EditorGUI.DrawRect(new Rect(position.width - side, top, 1f, position.height - top), new Color(0f, 0f, 0f, 0.4f));
         }
@@ -244,7 +244,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 왼쪽 문서 목록을 그린다. Markdown이 없는 대사 CSV는 아래에 두고, 누르면 그 CSV로 Markdown을 만든다.
+        /// 왼쪽 문서 목록을 그린다. Markdown이 없는 대사 자산은 아래에 두고, 누르면 그 자산으로 Markdown을 만든다.
         /// rect를 사용한다.
         /// </summary>
         private void DrawList(Rect rect)
@@ -265,9 +265,9 @@ namespace EyeMaze
             if (missing.Count > 0)
             {
                 EditorGUILayout.Space(8f);
-                EditorGUILayout.LabelField("Markdown 없는 CSV", EditorStyles.boldLabel);
+                EditorGUILayout.LabelField("Markdown 없는 자산", EditorStyles.boldLabel);
                 foreach (string csv in missing)
-                    if (GUILayout.Button("만들기: " + Path.GetFileNameWithoutExtension(csv), EditorStyles.miniButton)) createCsv = csv;
+                    if (GUILayout.Button("만들기: " + DialogueSourcePublisher.DialogueName(csv), EditorStyles.miniButton)) createCsv = csv;
             }
             EditorGUILayout.EndScrollView();
             GUILayout.EndArea();
@@ -334,16 +334,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 같은 이름의 Markdown이 없는 대사 CSV를 모은다.
-        /// 입력값은 없으며, CSV 애셋 경로 목록을 반환한다.
+        /// 같은 이름의 Markdown이 없는 대사 자산을 모은다.
+        /// 입력값은 없으며, 자산 애셋 경로 목록을 반환한다.
         /// </summary>
         private static List<string> CsvWithoutSource()
         {
             var list = new List<string>();
-            if (!Directory.Exists(DialogueSourcePublisher.CSV_FOLDER)) return list;
-            foreach (string f in Directory.GetFiles(DialogueSourcePublisher.CSV_FOLDER, "*.csv"))
+            if (!Directory.Exists(DialogueSourcePublisher.DATA_FOLDER)) return list;
+            foreach (string f in Directory.GetFiles(DialogueSourcePublisher.DATA_FOLDER, "Dialogue_*.asset"))
             {
-                string name = Path.GetFileNameWithoutExtension(f);
+                string name = DialogueSourcePublisher.DialogueName(f);
                 if (!File.Exists($"{DialogueSourcePublisher.SOURCE_FOLDER}/{name}.md")) list.Add(f.Replace('\\', '/'));
             }
             return list;
@@ -389,17 +389,18 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 CSV로 같은 이름의 Markdown 문서를 만들고 연다. CSV는 바꾸지 않는다.
+        /// 대사 자산으로 같은 이름의 Markdown 문서를 만들고 연다. 자산은 바꾸지 않는다.
         /// csvPath를 사용하며, Markdown 파일을 만든다. 옮길 수 없는 줄이 있으면 만들지 않고 오류를 보여 준다.
         /// </summary>
         private void CreateFromCsv(string csvPath)
         {
             var errors = new List<string>();
-            List<Csv.Row> rows = DialogueSourceCsv.Read(File.ReadAllText(csvPath, Utf8), errors, out List<string> columns);
+            var source = DialogueSourcePublisher.ReadDialogue(csvPath, out var columns);
+            List<Csv.Row> rows = DialogueSourceCsv.Read(DialogueSourceCsv.Write(columns, source), errors, out _);
             var issues = new List<DialogueSourceIssue>();
             DialogueSourceDocument doc = DialogueSourceCsv.FromCsv(rows, columns, issues);
             string text = DialogueMarkdown.Write(doc, issues);
-            foreach (string e in errors) issues.Add(new DialogueSourceIssue { Message = "CSV " + e });
+            foreach (string e in errors) issues.Add(new DialogueSourceIssue { Message = "자산 " + e });
             if (issues.Count > 0)
             {
                 _issues.Clear();
@@ -408,7 +409,7 @@ namespace EyeMaze
                 return;
             }
             Directory.CreateDirectory(DialogueSourcePublisher.SOURCE_FOLDER);
-            string path = $"{DialogueSourcePublisher.SOURCE_FOLDER}/{Path.GetFileNameWithoutExtension(csvPath)}.md";
+            string path = $"{DialogueSourcePublisher.SOURCE_FOLDER}/{DialogueSourcePublisher.DialogueName(csvPath)}.md";
             File.WriteAllText(path, text, Utf8);
             AssetDatabase.ImportAsset(path);
             Load(path);
@@ -416,7 +417,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 문서를 Markdown 파일에 저장한다. 파일이 다른 곳에서 바뀌었으면 덮어쓸지 묻는다. CSV는 바꾸지 않는다.
+        /// 문서를 Markdown 파일에 저장한다. 파일이 다른 곳에서 바뀌었으면 덮어쓸지 묻는다. 자산은 바꾸지 않는다.
         /// 입력값은 없으며, 저장했으면 true를 반환하고 파일 상태와 항목의 줄 번호를 바꾼다.
         /// </summary>
         private bool Save()
@@ -454,7 +455,7 @@ namespace EyeMaze
             hasUnsavedChanges = false;
             // 줄 번호를 저장한 파일 기준으로 맞춘다. 구조는 같으므로 고른 항목 위치는 그대로다.
             _doc = DialogueMarkdown.Parse(text, null);
-            _status = "Markdown을 저장했다. 게임 CSV는 그대로다.";
+            _status = "Markdown을 저장했다. 게임 자산은 그대로다.";
             Repaint();
             return true;
         }
@@ -501,8 +502,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Markdown을 저장하고 검사한 뒤 대사 CSV로 반영한다. 오류가 있으면 CSV를 두고 오류 노드를 보여 준다.
-        /// 입력값은 없으며, CSV와 오류 목록, 상태 글을 바꾼다.
+        /// Markdown을 저장하고 검사한 뒤 대사 자산으로 반영한다. 오류가 있으면 자산을 두고 오류 노드를 보여 준다.
+        /// 입력값은 없으며, 자산과 오류 목록, 상태 글을 바꾼다.
         /// </summary>
         private void Publish()
         {
@@ -519,7 +520,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// DialogueSource 폴더의 모든 Markdown 문서를 검사해 각 짝인 CSV로 한꺼번에 반영한다.
+        /// DialogueSource 폴더의 모든 Markdown 문서를 검사해 각 짝인 자산으로 한꺼번에 반영한다.
         /// 현재 열려 있는 문서에 저장하지 않은 수정이 있으면 먼저 저장하고, 오류가 있는 문서는 건너뛰며 결과를 오류 목록과 상태 글에 남긴다.
         /// </summary>
         private void PublishAll()

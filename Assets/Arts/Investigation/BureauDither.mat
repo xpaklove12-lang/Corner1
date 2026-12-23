@@ -31,7 +31,7 @@ Material:
     m_Floats:
     - _Exposure: 1.11
     - _Levels: 6
-    - _Strength: 0.8
+    - _Strength: 0
     - _Vignette: 1.02
     - _Width: 640
     m_Colors: []

@@ -11,7 +11,7 @@ namespace EyeMaze
     /// 기억 파편을 줍거나, 대화 선택지(set 칸)를 고르면 켜지고,
     /// 대화 선택지의 need 칸은 여기서 켜져 있는지를 본다.
     ///
-    /// Flags.csv에서 condition 칸을 채운 플래그는 "계산 플래그"다. 직접 켜지 않고, 볼 때마다 조건으로 계산한다.
+    /// 플래그 정의 자산에서 condition 칸을 채운 플래그는 "계산 플래그"다. 직접 켜지 않고, 볼 때마다 조건으로 계산한다.
     /// 예) dilation_0_5 = dilation>=0.5,  not_asked = !asked_piano,  ready = dilation>=0.5 &amp; clue_sheet_music
     /// </summary>
     public static class Flags
@@ -24,8 +24,8 @@ namespace EyeMaze
         private static readonly Dictionary<string, Condition> Computed = new Dictionary<string, Condition>();
         private static readonly Dictionary<string, string> Titles = new Dictionary<string, string>();
         private static readonly Dictionary<string, string> Texts = new Dictionary<string, string>();
-        private static readonly Dictionary<string, string[]> Voices = new Dictionary<string, string[]>();
-        private static TextAsset _defsAsset;
+        private static readonly Dictionary<string, string> Voices = new Dictionary<string, string>();
+        private static FlagDefinitions _defsAsset;
         private static bool _built;
         private static int _depth;
 
@@ -43,10 +43,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Flags.csv를 읽어 계산 플래그(condition 칸)를 등록한다. 같은 파일이면 다시 읽지 않는다.
+        /// 플래그 정의 자산을 읽어 계산 플래그를 등록한다. 같은 자산이면 다시 읽지 않는다.
         /// asset과 force를 사용하며, 계산 플래그 목록을 바꾼다.
         /// </summary>
-        public static void LoadDefinitions(TextAsset asset, bool force = false)
+        public static void LoadDefinitions(FlagDefinitions asset, bool force = false)
         {
             if (asset == null || (asset == _defsAsset && !force)) return;
             _defsAsset = asset;
@@ -55,43 +55,55 @@ namespace EyeMaze
             Texts.Clear();
             Voices.Clear();
             var errors = new List<string>();
-            foreach (Csv.Row r in Csv.Read(asset, errors))
+            for (int i = 0; i < asset.Definitions.Count; i++)
             {
-                string id = r["id"];
-                if (id.Length > 0 && r["title"].Length > 0) Titles[id] = r["title"].Replace("\\n", "\n");
-                if (id.Length > 0 && r["text"].Length > 0) Texts[id] = r["text"].Replace("\\n", "\n");
-                if (id.Length > 0 && r["voice"].Length > 0) Voices[id] = SplitVoice(r["voice"]);
-                string cond = r["condition"];
+                FlagDefinitions.Definition definition = asset.Definitions[i];
+                string id = definition.Id;
+                if (id.Length > 0 && definition.TitleKey.Length > 0) Titles[id] = definition.TitleKey;
+                if (id.Length > 0 && definition.TextKey.Length > 0) Texts[id] = definition.TextKey;
+                if (id.Length > 0 && definition.VoiceKey.Length > 0) Voices[id] = definition.VoiceKey;
+                string cond = definition.Condition;
                 if (id.Length == 0 || cond.Length == 0) continue;
-                Condition c = Condition.Parse(cond, errors, r.Line);
+                Condition c = Condition.Parse(cond, errors, i + 1);
                 if (c != null) Computed[id] = c;
             }
-            foreach (string e in errors) Debug.LogError($"[Flags.csv] {e}", asset);
+            foreach (string e in errors) Debug.LogError($"[FlagDefinitions] {e}", asset);
             Changed?.Invoke();
         }
 
         /// <summary>
-        /// 마지막으로 읽은 Flags.csv를 다시 읽는다 (에디터에서 파일이 바뀌었을 때).
+        /// 마지막으로 읽은 플래그 정의 자산을 다시 읽어 조건과 문구 키를 갱신한다.
         /// </summary>
         public static void ReloadDefinitions() => LoadDefinitions(_defsAsset, true);
 
         /// <summary>
-        /// 플래그에 붙은 힌트 제목(Flags.csv의 title 칸)을 가져온다. 파편 이름으로 쓴다.
+        /// 플래그에 붙은 힌트 제목(플래그 정의 자산의 title 칸)을 가져온다. 파편 이름으로 쓴다.
         /// id를 사용하며, 제목 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && Titles.TryGetValue(id, out string t) ? t : null;
+        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && Titles.TryGetValue(id, out string key) ? OptionalText(key) : null;
 
         /// <summary>
-        /// 플래그에 붙은 힌트 글(Flags.csv의 text 칸)을 가져온다. 파편을 주울 때 나오는 글이다.
+        /// 플래그에 붙은 힌트 글(플래그 정의 자산의 text 칸)을 가져온다. 파편을 주울 때 나오는 글이다.
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out string t) ? t : null;
+        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out string key) ? OptionalText(key) : null;
+
+        /// <summary>문구 키로 현재 언어의 글을 읽어 반환하고 원문도 비어 있으면 null을 반환한다.</summary>
+        private static string OptionalText(string key)
+        {
+            string value = Strings.Localized(key);
+            return string.IsNullOrEmpty(value) ? null : value;
+        }
 
         /// <summary>
-        /// 플래그에 붙은 마음의 목소리 줄들(Flags.csv의 voice 칸)을 가져온다. 눈 속에서 조각을 얻을 때 떠다니는 글이다.
+        /// 플래그에 붙은 마음의 목소리 줄들(플래그 정의 자산의 voice 칸)을 가져온다. 눈 속에서 조각을 얻을 때 떠다니는 글이다.
         /// id를 사용하며, 줄 목록 또는 (없으면) 빈 목록을 반환한다.
         /// </summary>
-        public static IReadOnlyList<string> VoiceOf(string id) => !string.IsNullOrEmpty(id) && Voices.TryGetValue(id, out string[] v) ? v : Array.Empty<string>();
+        public static IReadOnlyList<string> VoiceOf(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !Voices.TryGetValue(id, out string key)) return Array.Empty<string>();
+            return SplitVoice(Strings.Localized(key));
+        }
 
         /// <summary>
         /// voice 칸 글을 "/"로 나눠 줄 목록으로 만든다. 줄 앞뒤 빈칸과 빈 줄은 뺀다.
@@ -151,7 +163,7 @@ namespace EyeMaze
         public static void Set(string id, bool on = true)
         {
             if (string.IsNullOrEmpty(id)) return;
-            if (IsComputed(id)) { Debug.LogWarning($"[Flags] '{id}'는 계산 플래그라 직접 켜고 끌 수 없다 (Flags.csv의 condition을 따른다)."); return; }
+            if (IsComputed(id)) { Debug.LogWarning($"[Flags] '{id}'는 계산 플래그라 직접 켜고 끌 수 없다 (플래그 정의 자산의 condition을 따른다)."); return; }
             Build();
             bool changed = on ? On.Add(id) : On.Remove(id);
             if (changed) Changed?.Invoke();
@@ -180,7 +192,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 현재 켜진 플래그와 Flags.csv에 등록된 모든 플래그 id를 중복 없이 정렬해 반환한다.
+        /// 현재 켜진 플래그와 플래그 정의 자산에 등록된 모든 플래그 id를 중복 없이 정렬해 반환한다.
         /// On, Titles, Texts, Computed를 사용하며, 정렬된 플래그 id 목록을 반환한다.
         /// </summary>
         public static IReadOnlyList<string> AllKnownIds()

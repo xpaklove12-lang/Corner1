@@ -8,6 +8,7 @@ Shader "Investigation/IrisScan"
         _Steps ("Grays", Range(3,32)) = 9
         _Pupil ("Pupil radius", Range(0.12,0.55)) = 0.31
         _Contrast ("Contrast", Range(0.2,2)) = 1
+        _IrisPeak ("Iris highlight", Range(0,0.5)) = 0.265
         [Toggle] _FullScreen ("Optical view", Float) = 0
     }
     SubShader
@@ -25,7 +26,7 @@ Shader "Investigation/IrisScan"
             #pragma target 3.0
             #include "UnityCG.cginc"
             struct Varyings { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; fixed4 color : COLOR; };
-            float _Resolution, _Strength, _Steps, _Pupil, _Contrast, _FullScreen;
+            float _Resolution, _Strength, _Steps, _Pupil, _Contrast, _FullScreen, _IrisPeak;
 
             Varyings vert(appdata_full v)
             {
@@ -93,8 +94,7 @@ Shader "Investigation/IrisScan"
 
             fixed4 frag(Varyings i) : SV_Target
             {
-                float2 aspect = _FullScreen > .5 ? _ScreenParams.xy / min(_ScreenParams.x,_ScreenParams.y) : 1;
-                float2 p = floor(((i.uv-.5)*aspect + 1.5) * _Resolution);
+                float2 p = floor((i.uv + 1.0) * _Resolution);
                 float2 xy = (p + 0.5) * (2.0 / _Resolution) - 3.0;
                 float r = length(xy);
                 if (r > 1.0)
@@ -121,14 +121,9 @@ Shader "Investigation/IrisScan"
                 scan *= smoothstep(0, 0.09, t) * (1 - smoothstep(0.71, 1, t));
                 float threshold = (4 * bayer(p) + bayer(floor(p * 0.5)) + 0.5) / 16;
                 float level = floor(saturate(scan * _Contrast) * _Steps + lerp(0.5, threshold, _Strength)) / _Steps;
-                float3 ink = lerp(float3(0,0,0), float3(0.65,0.91,1), level);
-                if (_FullScreen > .5)
-                {
-                    float edge = 1-smoothstep(.05,.22,abs(t-.11));
-                    ink = lerp(float3(.012,.036,.063),float3(.48,.89,.93),level);
-                    ink += float3(.42,.18,.015) * edge * level;
-                    ink *= .94+.06*fmod(p.y,2);
-                }
+                float graphite = _IrisPeak * level * (.56 + .44 * level);
+                if (_FullScreen > .5) graphite *= .94 + .06 * fmod(p.y,2);
+                float3 ink = graphite.xxx;
                 #if !defined(UNITY_COLORSPACE_GAMMA)
                     ink = GammaToLinearSpace(ink);
                 #endif
