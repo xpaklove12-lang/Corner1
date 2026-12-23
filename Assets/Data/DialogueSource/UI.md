@@ -938,11 +938,11 @@ T3 차고
 
 ## ui case.counts
 
-받은 사진 {0}/{1}  |  후보 {2}곳  |  지점 {3}  |  남은 출동 {4}회
+받은 사진 {0}/{1}  |  {2}  |  지점 {3}  |  남은 출동 {4}회
 
 ## ui case.teamCounts
 
-받은 사진 {0}/{1}    |    후보 {2}곳    |    출동 {3}
+받은 사진 {0}/{1}    |    {2}    |    출동 {3}
 
 ## ui case.undecided
 
@@ -1574,7 +1574,7 @@ Enter   사진 열기
 
 ## ui case.candidate0.record
 
-강가  /  2교대, 45명  /  하역, 냉동 보관
+2교대, 45명  /  하역, 냉동 보관
 
 ## ui case.candidate1
 
@@ -1582,15 +1582,15 @@ Enter   사진 열기
 
 ## ui case.candidate1.record
 
-강가  /  주간, 2명  /  선체 수리, 가스 절단
+주간, 2명  /  선체 수리, 가스 절단
 
 ## ui case.candidate2
 
-화봉 열차 정비창
+화봉 차량 정비소
 
 ## ui case.candidate2.record
 
-철길 옆  /  3교대, 80명  /  차체 인양, 가스 절단
+3교대, 80명  /  차체 인양, 가스 절단
 
 ## ui case.candidate3
 
@@ -1598,7 +1598,7 @@ Enter   사진 열기
 
 ## ui case.candidate3.record
 
-강가  /  3교대, 60명  /  선체 인양, 가스 절단
+3교대, 60명  /  선체 인양, 가스 절단
 
 ## ui case.candidate4
 
@@ -1606,7 +1606,7 @@ Enter   사진 열기
 
 ## ui case.candidate4.record
 
-강가  /  2교대, 30명  /  승객 수송, 배 보관
+2교대, 30명  /  승객 수송, 배 보관
 
 ## ui case.candidate5
 
@@ -1614,7 +1614,27 @@ Enter   사진 열기
 
 ## ui case.candidate5.record
 
-강가  /  작년 폐업, 0명  /  선체 인양, 가스 절단
+작년 폐업, 0명  /  선체 인양, 가스 절단
+
+## ui case.notSearched
+
+후보 검색 전
+
+## ui case.range0
+
+```dialogue
+note: 후보 검색에서 사진마다 칠하는 범위의 근거
+```
+
+사진 01    /    공장 지대
+
+## ui case.range1
+
+사진 02    /    강가
+
+## ui case.range2
+
+사진 03    /    산업용 가스 배달 구역
 
 ## ui case.search
 
@@ -1626,7 +1646,7 @@ Enter   사진 열기
 
 ## ui case.matchReady
 
-새 사진    /    후보 검색을 누르세요
+사진 세 장    /    후보 검색을 누르세요
 
 ## ui case.matchRunning
 

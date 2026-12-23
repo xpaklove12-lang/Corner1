@@ -5,7 +5,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>수사관이 사진과 조사 글을 읽고 컴퓨터가 뽑은 후보 가운데 수사팀이 수색할 곳을 정한다.</summary>
+    /// <summary>수사관이 사진과 조사 글을 읽고 컴퓨터가 겹쳐 낸 후보 가운데 수사팀이 수색할 곳을 정한다.</summary>
     public sealed class PhotoInvestigation : MonoBehaviour
     {
         private const int PHOTOS_PER_STAGE = 3;
@@ -55,7 +55,9 @@ namespace EyeMaze
         void Update()
         {
             if (!_candidates.Searching) return;
+            int photo = _candidates.Photo;
             if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.RecordReturn);
+            if (_candidates.Photo != photo && _candidates.Photo < PhotoCount) FollowSearch();
             Refresh();
         }
 
@@ -109,8 +111,7 @@ namespace EyeMaze
             for (int i = 0; i < _numbers.Length; i++)
                 _numbers[i].text = (Mathf.Max(0, _index) * PHOTOS_PER_STAGE + i + 1).ToString("00");
             _voice.text = _index < 0 ? "" : VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "   ");
-            _mapHint.text = Strings.Get(_candidates.Searching ? "case.matchRunning" : _candidates.Searched < _reader.PhotoCount ? "case.matchReady" :
-                !Mapping ? "case.expandHint" : _reader.SiteFound ? "case.mapTitle" : _candidates.Final ? "case.candidates" : "case.matching");
+            _mapHint.text = MapHint();
             if (_index < 0)
             {
                 _heading.text = Strings.Get("case.mapTitle");
@@ -122,6 +123,23 @@ namespace EyeMaze
                 _heading.text = string.Format(Strings.Get("case.survey"), _index * PHOTOS_PER_STAGE + slot + 1);
                 _survey.text = SurveyOf(_index * PHOTOS_PER_STAGE + slot);
             }
+        }
+
+        /// <summary>검색 중이면 지금 칠하는 범위의 근거를, 아니면 검색 단계와 지도 보기에 맞는 안내를 반환한다.</summary>
+        private string MapHint()
+        {
+            if (_candidates.Searching)
+                return _candidates.Photo < PhotoCount ? _reader.Day.Text("case.range" + _candidates.Photo) : Strings.Get("case.matchRunning");
+            if (!_candidates.Final && AllReceived) return Strings.Get("case.matchReady");
+            if (!Mapping) return Strings.Get("case.expandHint");
+            return Strings.Get(_reader.SiteFound ? "case.mapTitle" : _candidates.Final ? "case.candidates" : "case.matching");
+        }
+
+        /// <summary>검색이 다음 사진으로 넘어가면 소리를 내고, 지도를 보는 중이면 그 사진의 축소판과 조사 글로 바꾼다.</summary>
+        private void FollowSearch()
+        {
+            GameSound.Play(SoundCue.Select);
+            if (Mapping && _index >= 0) _route.ShowPhoto(_candidates.Photo % PHOTOS_PER_STAGE);
         }
 
         /// <summary>받은 순서 index의 사진을 본 순간의 마음의 소리를 한 줄에 하나씩 반환한다.</summary>
@@ -152,19 +170,19 @@ namespace EyeMaze
             _route.OpenPhoto(index / PHOTOS_PER_STAGE, index % PHOTOS_PER_STAGE);
         }
 
-        /// <summary>새로 받은 사진이 있으면 후보 검색을 시작하고, 검색을 마칠 때까지 기다린다. 세 장을 받기 전에는 다음 판으로 진행한다. 이후에는 지도를 열고, 후보를 고른 뒤에만 파견을 허용한다.</summary>
+        /// <summary>사진을 다 받기 전에는 다음 판으로 진행한다. 다 받으면 큰 지도를 열어 후보 검색을 시작하고, 검색을 마친 뒤 후보를 골라야 파견을 허용한다.</summary>
         internal bool CanContinue()
         {
-            if (_index < 0 || _reader.SiteFound || !_reader.Reading) return true;
+            if (_index < 0 || _reader.SiteFound || !_reader.Reading || !AllReceived) return true;
             if (_candidates.Searching) return false;
-            if (_candidates.Searched < _reader.PhotoCount)
+            if (!_candidates.Final)
             {
-                _candidates.Search(_reader.PhotoCount, AllReceived);
-                GameSound.Play(SoundCue.Select);
+                _candidates.Search();
+                SetMap(true);
+                FollowSearch();
                 Refresh();
                 return false;
             }
-            if (!AllReceived) return true;
             if (!Mapping)
             {
                 SetMap(true);
@@ -191,12 +209,13 @@ namespace EyeMaze
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown)) return;
             ShowSurvey();
+            string remaining = _candidates.Final ? string.Format(Strings.Get("case.remaining"), _candidates.Count) : Strings.Get("case.notSearched");
             string status = _reader.SiteFound ? "case.teamCounts" : "case.counts";
             _summary.text = string.Format(Strings.Get(status), Mathf.Min(_reader.PhotoCount, PhotoCount), PhotoCount,
-                _candidates.Remaining, District ?? Strings.Get("case.undecided"), _reader.AttemptsLeft);
+                remaining, District ?? Strings.Get("case.undecided"), _reader.AttemptsLeft);
             _title.text = Flags.TitleOf(_shown);
             _notes.text = Mapping ? "" : Flags.TextOf(_shown);
-            _area.text = string.Format(Strings.Get("case.remaining"), _candidates.Remaining);
+            _area.text = remaining;
             if (_reader.SiteFound)
             {
                 _notes.text = string.Format(Strings.Get("case.dispatched"), _reader.Site);
@@ -208,8 +227,8 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
-            else if (_candidates.Searched < _reader.PhotoCount) _reader.ShowAction("case.search");
             else if (!AllReceived) _reader.ShowAction("case.nextGroup");
+            else if (!_candidates.Final) _reader.ShowAction("case.search");
             else if (!Mapping) _reader.ShowAction("case.mapCompare");
             else
             {

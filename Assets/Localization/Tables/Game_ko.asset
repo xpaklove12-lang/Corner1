@@ -819,7 +819,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619549
-    m_Localized: "\uC0C8 \uC0AC\uC9C4    /    \uD6C4\uBCF4 \uAC80\uC0C9\uC744 \uB204\uB974\uC138\uC694"
+    m_Localized: "\uC0AC\uC9C4 \uC138 \uC7A5    /    \uD6C4\uBCF4 \uAC80\uC0C9\uC744
+      \uB204\uB974\uC138\uC694"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619548
@@ -831,8 +832,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619546
-    m_Localized: "\uAC15\uAC00  /  \uC791\uB144 \uD3D0\uC5C5, 0\uBA85  /  \uC120\uCCB4
-      \uC778\uC591, \uAC00\uC2A4 \uC808\uB2E8"
+    m_Localized: "\uC791\uB144 \uD3D0\uC5C5, 0\uBA85  /  \uC120\uCCB4 \uC778\uC591,
+      \uAC00\uC2A4 \uC808\uB2E8"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619545
@@ -840,8 +841,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: "\uAC15\uAC00  /  2\uAD50\uB300, 30\uBA85  /  \uC2B9\uAC1D \uC218\uC1A1,
-      \uBC30 \uBCF4\uAD00"
+    m_Localized: "2\uAD50\uB300, 30\uBA85  /  \uC2B9\uAC1D \uC218\uC1A1, \uBC30 \uBCF4\uAD00"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
@@ -849,8 +849,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
-    m_Localized: "\uAC15\uAC00  /  3\uAD50\uB300, 60\uBA85  /  \uC120\uCCB4 \uC778\uC591,
-      \uAC00\uC2A4 \uC808\uB2E8"
+    m_Localized: "3\uAD50\uB300, 60\uBA85  /  \uC120\uCCB4 \uC778\uC591, \uAC00\uC2A4
+      \uC808\uB2E8"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619541
@@ -858,22 +858,22 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619540
-    m_Localized: "\uCCA0\uAE38 \uC606  /  3\uAD50\uB300, 80\uBA85  /  \uCC28\uCCB4
-      \uC778\uC591, \uAC00\uC2A4 \uC808\uB2E8"
+    m_Localized: "3\uAD50\uB300, 80\uBA85  /  \uCC28\uCCB4 \uC778\uC591, \uAC00\uC2A4
+      \uC808\uB2E8"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}  |  \uD6C4\uBCF4 {2}\uACF3  | 
-      \uC9C0\uC810 {3}  |  \uB0A8\uC740 \uCD9C\uB3D9 {4}\uD68C"
+    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}  |  {2}  |  \uC9C0\uC810 {3} 
+      |  \uB0A8\uC740 \uCD9C\uB3D9 {4}\uD68C"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}    |    \uD6C4\uBCF4 {2}\uACF3   
-      |    \uCD9C\uB3D9 {3}"
+    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}    |    {2}    |    \uCD9C\uB3D9
+      {3}"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619539
-    m_Localized: "\uD654\uBD09 \uC5F4\uCC28 \uC815\uBE44\uCC3D"
+    m_Localized: "\uD654\uBD09 \uCC28\uB7C9 \uC815\uBE44\uC18C"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -889,8 +889,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619538
-    m_Localized: "\uAC15\uAC00  /  \uC8FC\uAC04, 2\uBA85  /  \uC120\uCCB4 \uC218\uB9AC,
-      \uAC00\uC2A4 \uC808\uB2E8"
+    m_Localized: "\uC8FC\uAC04, 2\uBA85  /  \uC120\uCCB4 \uC218\uB9AC, \uAC00\uC2A4
+      \uC808\uB2E8"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619537
@@ -907,8 +907,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619536
-    m_Localized: "\uAC15\uAC00  /  2\uAD50\uB300, 45\uBA85  /  \uD558\uC5ED, \uB0C9\uB3D9
-      \uBCF4\uAD00"
+    m_Localized: "2\uAD50\uB300, 45\uBA85  /  \uD558\uC5ED, \uB0C9\uB3D9 \uBCF4\uAD00"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619535
@@ -4116,6 +4115,23 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 56524472692736
     m_Localized: "2002\uB144 1\uC6D4 12\uC77C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256149594112
+    m_Localized: "\uD6C4\uBCF4 \uAC80\uC0C9 \uC804"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091584
+    m_Localized: "\uC0AC\uC9C4 01    /    \uACF5\uC7A5 \uC9C0\uB300"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091585
+    m_Localized: "\uC0AC\uC9C4 02    /    \uAC15\uAC00"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091586
+    m_Localized: "\uC0AC\uC9C4 03    /    \uC0B0\uC5C5\uC6A9 \uAC00\uC2A4 \uBC30\uB2EC
+      \uAD6C\uC5ED"
     m_Metadata:
       m_Items: []
   references:

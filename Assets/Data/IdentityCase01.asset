@@ -18,18 +18,151 @@ MonoBehaviour:
   - _key: case.candidate0
     _block: B2
   - _key: case.candidate1
-    _block: C3
+    _block: B3
   - _key: case.candidate2
-    _block: K5
+    _block: C6
   - _key: case.candidate3
     _block: B7
   - _key: case.candidate4
     _block: C8
   - _key: case.candidate5
     _block: B5
-  _extraBlocks:
-  - K2 E7 H8 F3 I4 G6 J7 E2
-  - K2 E7 H8
+  _ranges:
+  - _areas:
+    - _shape: 0
+      _center: {x: 4.7, y: 1.6}
+      _end: {x: 0, y: 0}
+      _radius: 1.1
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 10.3, y: 1.7}
+      _end: {x: 0, y: 0}
+      _radius: 1.0
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 1.5, y: 2.0}
+      _end: {x: 0, y: 0}
+      _radius: 1.2
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 8.2, y: 6.4}
+      _end: {x: 0, y: 0}
+      _radius: 1.3
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 2.6, y: 5.4}
+      _end: {x: 0, y: 0}
+      _radius: 0.95
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 5.6, y: 4.4}
+      _end: {x: 0, y: 0}
+      _radius: 1.2
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 0.5, y: 3.6}
+      _end: {x: 0, y: 0}
+      _radius: 0.7
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 2.6, y: 7.7}
+      _end: {x: 0, y: 0}
+      _radius: 0.95
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 7.7, y: 2.7}
+      _end: {x: 0, y: 0}
+      _radius: 1.1
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 1.4, y: 4.6}
+      _end: {x: 0, y: 0}
+      _radius: 0.9
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 10.7, y: 7.2}
+      _end: {x: 0, y: 0}
+      _radius: 1.1
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 4.9, y: 7.6}
+      _end: {x: 0, y: 0}
+      _radius: 1.0
+      _angle: 70
+      _direction: 0
+    - _shape: 0
+      _center: {x: 1.4, y: 6.6}
+      _end: {x: 0, y: 0}
+      _radius: 0.9
+      _angle: 70
+      _direction: 0
+  - _areas:
+    - _shape: 2
+      _center: {x: 0.26, y: 0.1}
+      _end: {x: 2.1, y: 8.9}
+      _radius: 1.3
+      _angle: 70
+      _direction: 0
+  - _areas:
+    - _shape: 1
+      _center: {x: 6.0, y: 1.0}
+      _end: {x: 0, y: 0}
+      _radius: 2.2
+      _angle: 70
+      _direction: 120
+    - _shape: 1
+      _center: {x: 3.6, y: 1.6}
+      _end: {x: 0, y: 0}
+      _radius: 2.9
+      _angle: 70
+      _direction: -100
+    - _shape: 1
+      _center: {x: 9.4, y: 7.8}
+      _end: {x: 0, y: 0}
+      _radius: 2.3
+      _angle: 70
+      _direction: -20
+    - _shape: 1
+      _center: {x: 3.9, y: 3.9}
+      _end: {x: 0, y: 0}
+      _radius: 3.1
+      _angle: 80
+      _direction: -121
+    - _shape: 1
+      _center: {x: 11.2, y: 1.6}
+      _end: {x: 0, y: 0}
+      _radius: 2.2
+      _angle: 75
+      _direction: -140
+    - _shape: 1
+      _center: {x: 3.9, y: 8.6}
+      _end: {x: 0, y: 0}
+      _radius: 3.8
+      _angle: 60
+      _direction: -50
+    - _shape: 1
+      _center: {x: 7.0, y: 5.6}
+      _end: {x: 0, y: 0}
+      _radius: 2.3
+      _angle: 80
+      _direction: 40
+    - _shape: 1
+      _center: {x: 5.6, y: 6.4}
+      _end: {x: 0, y: 0}
+      _radius: 2.0
+      _angle: 80
+      _direction: 170
   _jobs:
   - case.roster.job0
   - case.roster.job1

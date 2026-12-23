@@ -141,7 +141,7 @@ namespace EyeMaze
         }
 
         /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진, 출처와 선택 테두리를 갱신한다.</summary>
-        private void ShowPhoto(int slot)
+        internal void ShowPhoto(int slot)
         {
             _slot = slot;
             CaseDay.Shot shot = Frames[_index].Photos[slot];
