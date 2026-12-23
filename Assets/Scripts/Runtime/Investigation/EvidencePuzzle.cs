@@ -62,6 +62,8 @@ namespace EyeMaze
         void OnDisable()
         {
             LeaveScope();
+            // 확대한 채 컴퓨터로 넘어가면 확대 상태가 먼저 풀리므로 판독 바탕 소리를 여기서도 끈다.
+            InvestigationAmbience.CloseScope();
             // 광경을 보다가 컴퓨터를 열면 광경이 화면을 가린 채 남지 않게 지운다.
             if (_glimpse.Holding) _glimpse.Stop();
         }
@@ -93,6 +95,14 @@ namespace EyeMaze
             Keyboard keys = Keyboard.current;
             _waitForTurnRelease = keys != null && (keys.aKey.isPressed || keys.dKey.isPressed);
             _scope.Open();
+            PlayScopeOpen();
+        }
+
+        /// <summary>렌즈가 확대되는 소리를 내고 판독 바탕 소리를 깐다. 시신을 찾았는지를 보고, 찾기 전이면 음악도 깐다.</summary>
+        internal void PlayScopeOpen()
+        {
+            GameSound.Play(SoundCue.ScopeOpen);
+            InvestigationAmbience.OpenScope(!_reader.SiteFound);
         }
 
         /// <summary>포인터 입력 data가 왼쪽 클릭이면 사진을 열거나 렌즈를 확대한다.</summary>
@@ -116,6 +126,8 @@ namespace EyeMaze
             _dragging = false;
             _held = 0;
             _scope.Close();
+            // 렌즈에서 물러나면 판독 바탕 소리를 줄여 끈다.
+            InvestigationAmbience.CloseScope();
         }
 
         /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
@@ -189,6 +201,8 @@ namespace EyeMaze
             if (_dial.Complete)
             {
                 _solved = true;
+                // 판이 완성된 소리를 낸다.
+                GameSound.Play(SoundCue.ScopeSolved);
                 // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
                 _received = _reader.Receive(Plate);
                 _nextAt = Time.unscaledTime + _passDelay;
@@ -259,7 +273,7 @@ namespace EyeMaze
             {
                 _dragSteps -= Vector2.SignedAngle(_dragOrigin, point) / _dial.Step;
                 int delta = Mathf.RoundToInt(_dragSteps);
-                if (delta != 0) Rotate(delta);
+                if (delta != 0) Rotate(delta, SoundCue.ScopeRingDrag);
                 _dragSteps -= delta;
             }
             _dragOrigin = point;
@@ -312,21 +326,23 @@ namespace EyeMaze
         {
             if (_solved || _dragging || _scope.IsZooming || direction == 0) return;
             EnterScope();
-            Rotate(direction);
+            Rotate(direction, SoundCue.ScopeRingStep);
         }
 
-        /// <summary>현재 판을 초기화하거나 분석이 끝났을 때 첫 판으로 돌아간다.</summary>
+        /// <summary>현재 판을 초기화하거나 분석이 끝났을 때 첫 판으로 돌아간다. 되돌렸을 때만 되돌리는 소리를 낸다.</summary>
         internal void ResetPlate()
         {
             if (Finished) Restart();
             else if (!_solved) Begin();
+            else return;
+            GameSound.Play(SoundCue.ScopeReset);
         }
 
-        /// <summary>선택한 고리의 목표 위치에 steps를 더하고 원래 고리 회전음을 재생한다.</summary>
-        private void Rotate(int steps)
+        /// <summary>선택한 고리의 목표 위치에 steps를 더하고 조작 방식에 맞는 고리 회전음 cue를 재생한다.</summary>
+        private void Rotate(int steps, SoundCue cue)
         {
             _dial.Turn(steps);
-            GameSound.Play(SoundCue.RingLayerTurn);
+            GameSound.Play(cue);
         }
 
         /// <summary>ring을 판 범위로 제한하고 선택이 바뀌면 고리 표시와 반복 입력을 초기화한다.</summary>
@@ -336,7 +352,7 @@ namespace EyeMaze
             _dial.Select(ring);
             if (_dial.Selected == previous) return;
             _held = 0;
-            GameSound.Play(SoundCue.RingSelect);
+            GameSound.Play(SoundCue.ScopeRingPick);
             _overlay.Show(_dial);
         }
     }

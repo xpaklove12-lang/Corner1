@@ -159,6 +159,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 깔려 있는 소리를 소리 설정에 정한 단계별 배율로 줄여 두거나 원래 음량으로 되돌린다. 음량은 소리 설정에 정한 시간 동안 바뀐다.
+        /// dim(줄여 두는 단계)을 사용하며, 재생 오브젝트의 깔리는 소리 음량을 바꾼다.
+        /// </summary>
+        public static void SetLoopDim(LoopDim dim)
+        {
+            if (CanPlay && _player != null) _player.SetLoopDim(dim);
+        }
+
+        /// <summary>
         /// 연출 효과음 상자의 소리를 신호 없이 FMOD 이벤트로 바로 한 번 낸다.
         /// eventRef, volume, pitch, preview(편집기 미리보기인지)를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
         /// </summary>

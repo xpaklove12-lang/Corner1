@@ -1,0 +1,2488 @@
+{
+    "_entries": [
+        {
+            "_key": "AMB/OfficeComputer:audiofile",
+            "_guid": "{aaf023f2-7d80-4c98-9583-ce4da79d2754}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:autoprops",
+            "_guid": "{171d73c6-461d-48a6-9f66-9a1baabe0fc2}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:event",
+            "_guid": "{e3255b22-596c-415e-812a-bf6bc5de8753}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:grouptrack",
+            "_guid": "{8d86fd4c-eeab-4048-b1b8-6b715ddb9fec}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:in_chain",
+            "_guid": "{97a0f1c9-a84b-4c71-862d-0d27f2fc9739}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:in_fader",
+            "_guid": "{a70af39e-9bdb-41b6-ad41-48c876e42ad3}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:in_panner",
+            "_guid": "{39f0c2e3-6041-47b7-a536-2b170102892a}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:loopregion",
+            "_guid": "{b4812bf4-9a18-457f-a395-8be2710b301d}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:markertrack",
+            "_guid": "{8dbe20ea-a039-478d-8453-b033903f62ed}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mastertrack",
+            "_guid": "{3d650892-0c53-44ec-8fe0-d7749f247b67}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mg_chain",
+            "_guid": "{6180358a-2ea4-43f8-ad3a-5695d37f9947}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mg_fader",
+            "_guid": "{4adae84c-4c7d-4ed7-aee0-d6b4583badf4}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mg_panner",
+            "_guid": "{6b4d226c-a049-4805-83e5-c598ae76b0a3}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mixer",
+            "_guid": "{6a6c19bd-dceb-4cef-a5d5-1d61817cbc7d}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mixergroup",
+            "_guid": "{2258f6dd-cad7-4c6b-bc05-fc9c3fa5ee92}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mixerinput",
+            "_guid": "{ab188bf9-45ed-4c97-9526-04b390232f4b}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mixermaster",
+            "_guid": "{de9438a3-2cbd-4d74-b020-b9af188fbf49}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mm_chain",
+            "_guid": "{9d5ad265-7371-4a59-bb60-ae4ce1ea681f}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mm_fader",
+            "_guid": "{4694e55e-2f07-48dc-ac5e-4859822aedf0}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:mm_panner",
+            "_guid": "{00b673e3-b952-4f2e-a3e9-3823a98bd01c}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:sound",
+            "_guid": "{803c088b-f80f-46d5-9f3d-d2eddcc298e4}"
+        },
+        {
+            "_key": "AMB/OfficeComputer:timeline",
+            "_guid": "{cdd65dc0-f480-47c7-a7d2-f95f4e599173}"
+        },
+        {
+            "_key": "AMB/OfficeGust:audiofile",
+            "_guid": "{71a76c24-01cf-4d86-8850-a1224402c6de}"
+        },
+        {
+            "_key": "AMB/OfficeGust:autoprops",
+            "_guid": "{c7a46526-022c-4730-8ffc-a7a5a21dafcc}"
+        },
+        {
+            "_key": "AMB/OfficeGust:event",
+            "_guid": "{3faa638e-0fb6-425d-93ef-239408e979df}"
+        },
+        {
+            "_key": "AMB/OfficeGust:grouptrack",
+            "_guid": "{94c39158-ce65-470e-9323-eff7911fd743}"
+        },
+        {
+            "_key": "AMB/OfficeGust:in_chain",
+            "_guid": "{8c946a29-ec91-431e-93d3-98e54b56361a}"
+        },
+        {
+            "_key": "AMB/OfficeGust:in_fader",
+            "_guid": "{a70c63b4-b708-455a-97c1-23e62e31a2b1}"
+        },
+        {
+            "_key": "AMB/OfficeGust:in_panner",
+            "_guid": "{c983bdba-4155-4477-a166-2b6ab1113a55}"
+        },
+        {
+            "_key": "AMB/OfficeGust:loopregion",
+            "_guid": "{dbe35e8c-ceff-4a50-891d-9a18abb9399e}"
+        },
+        {
+            "_key": "AMB/OfficeGust:markertrack",
+            "_guid": "{d6e4a39c-252d-4a7a-93dd-55953b391eb0}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mastertrack",
+            "_guid": "{14c66121-63fb-4e59-8f9d-cb0e1a4bab2a}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mg_chain",
+            "_guid": "{43f2be50-6be6-4c11-bc31-9c5bac4fef05}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mg_fader",
+            "_guid": "{a6d5603d-c976-4a52-9d6b-be0807064eca}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mg_panner",
+            "_guid": "{9131345f-2e40-4094-8e41-94a2569b8a5c}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mixer",
+            "_guid": "{015c0859-0ecf-4807-8fdb-1040b43b6fba}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mixergroup",
+            "_guid": "{c07f691c-a89f-41ff-a0fd-cdd4d8c1b7ff}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mixerinput",
+            "_guid": "{21f763b5-56fb-4104-a8e8-8ea8f04fbcdc}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mixermaster",
+            "_guid": "{f39627c3-c6bf-46cd-892a-ce734244265a}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mm_chain",
+            "_guid": "{c3a7c289-1045-4d9e-bf99-fad3ccce52a8}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mm_fader",
+            "_guid": "{76bb6f0c-c7ec-44b9-a586-d0dfcb8ee64c}"
+        },
+        {
+            "_key": "AMB/OfficeGust:mm_panner",
+            "_guid": "{ed98e6e3-fe91-4811-ba02-8e3ecd8bc728}"
+        },
+        {
+            "_key": "AMB/OfficeGust:sound",
+            "_guid": "{f72fbed4-cc91-49ff-ac3c-29f4d47affef}"
+        },
+        {
+            "_key": "AMB/OfficeGust:timeline",
+            "_guid": "{8e770859-a0f1-4682-a38e-641e398fcf53}"
+        },
+        {
+            "_key": "AMB/OfficeLight:audiofile",
+            "_guid": "{cf0fa107-7457-4582-87db-caaa87e67bc4}"
+        },
+        {
+            "_key": "AMB/OfficeLight:autoprops",
+            "_guid": "{4d143f0c-16b4-4140-9aea-ec65d9db5d9b}"
+        },
+        {
+            "_key": "AMB/OfficeLight:event",
+            "_guid": "{0668eb80-4615-43aa-a4bc-480da9a99153}"
+        },
+        {
+            "_key": "AMB/OfficeLight:grouptrack",
+            "_guid": "{5b6cbb21-4af3-415b-ba82-ac48f8633fa9}"
+        },
+        {
+            "_key": "AMB/OfficeLight:in_chain",
+            "_guid": "{8ae8484e-5d94-472b-af0e-c53fa602a2d8}"
+        },
+        {
+            "_key": "AMB/OfficeLight:in_fader",
+            "_guid": "{dfae61cf-d3ff-43af-96b1-dab128e3853b}"
+        },
+        {
+            "_key": "AMB/OfficeLight:in_panner",
+            "_guid": "{ff4fa0a0-368c-4faf-8cc1-a0859cadbf2c}"
+        },
+        {
+            "_key": "AMB/OfficeLight:loopregion",
+            "_guid": "{6da7703a-b3cc-4797-9898-9daec132d0e5}"
+        },
+        {
+            "_key": "AMB/OfficeLight:markertrack",
+            "_guid": "{9c99027f-b743-4bf5-bbee-0e7c07a8d16c}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mastertrack",
+            "_guid": "{107ca4f4-8b1c-44dd-8b26-dba16f993290}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mg_chain",
+            "_guid": "{f513a4cb-5c7a-42ef-a43a-5dd0eaaecbc8}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mg_fader",
+            "_guid": "{c044e84b-3daa-4823-8f03-76e90a9d1f10}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mg_panner",
+            "_guid": "{f99e7a5d-d980-4761-9d2d-ac41fbe6f628}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mixer",
+            "_guid": "{75143004-2c71-4908-b360-a697be794cb1}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mixergroup",
+            "_guid": "{1b92250d-b5d8-492b-a3bd-05d14d5b2252}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mixerinput",
+            "_guid": "{87ac15d1-6ce1-4d5a-929a-5d549150c3c2}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mixermaster",
+            "_guid": "{4d3bce23-ae84-44e2-a415-eeaeace7e1d8}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mm_chain",
+            "_guid": "{6ba22fa7-c3f1-42c5-b6da-840016532599}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mm_fader",
+            "_guid": "{1a0c374a-4b6c-47c6-a390-1e5307df39a4}"
+        },
+        {
+            "_key": "AMB/OfficeLight:mm_panner",
+            "_guid": "{116c77e5-65f3-43a1-9e0f-ba87d9210358}"
+        },
+        {
+            "_key": "AMB/OfficeLight:sound",
+            "_guid": "{d7ce5dde-785e-4845-ae18-30e235acdb39}"
+        },
+        {
+            "_key": "AMB/OfficeLight:timeline",
+            "_guid": "{37ddb778-1945-4f58-8077-7db320275bad}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:audiofile",
+            "_guid": "{85d3655c-6fbd-4f5b-85ec-8a489b6b1a63}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:autoprops",
+            "_guid": "{d9a46e5a-39f8-4273-9e4e-cd6fef367cc7}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:event",
+            "_guid": "{ac92b0f9-e158-468b-9d92-e55e396f6b91}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:grouptrack",
+            "_guid": "{22f4da3d-1fac-46d5-afb8-cf5706232651}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:in_chain",
+            "_guid": "{95dbad47-1735-4ce8-98cf-9e0cea835865}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:in_fader",
+            "_guid": "{59839336-af12-4621-b8a1-9cee30e3edc1}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:in_panner",
+            "_guid": "{662d6752-e853-4479-b392-83ae4cbaa4f7}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:loopregion",
+            "_guid": "{b50fcd74-b1ad-42d5-9412-92bcbeea9250}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:markertrack",
+            "_guid": "{fdcc042c-4ea1-4893-857e-8e966487a6b0}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mastertrack",
+            "_guid": "{cfe5a000-cdc9-4aea-b7b3-895b7dfd4235}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mg_chain",
+            "_guid": "{8bd83226-5e3f-48ba-9add-669ba8cf3b2a}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mg_fader",
+            "_guid": "{cf44128a-0cba-4420-ac49-6d46bf8eef43}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mg_panner",
+            "_guid": "{3fcf5d39-2d1a-480f-98b9-b8453213da37}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mixer",
+            "_guid": "{d6135101-fca5-4e90-91fa-d9f6333b7e58}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mixergroup",
+            "_guid": "{13a4c6aa-e3ce-4a93-953e-b4e0e348cac7}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mixerinput",
+            "_guid": "{387f723f-d39f-4565-bf45-278ac632a791}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mixermaster",
+            "_guid": "{b7454eac-a989-4421-aa23-32871c4a3d75}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mm_chain",
+            "_guid": "{c37ee0e7-2837-40aa-a27e-78d446dabdee}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mm_fader",
+            "_guid": "{ef2a6d0c-6ebe-4f0d-a9dd-6ffc0d092440}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:mm_panner",
+            "_guid": "{160d1c1f-d089-4723-a232-b950280008e3}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:sound",
+            "_guid": "{754531b3-e222-480d-8297-b23d379d422f}"
+        },
+        {
+            "_key": "AMB/OfficeWindA:timeline",
+            "_guid": "{ffe178c7-d0c0-42f7-82bb-f929128d6b2d}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:audiofile",
+            "_guid": "{ad367485-4e46-41df-a371-1e1fc9a12b1a}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:autoprops",
+            "_guid": "{1d24a25c-e4cc-46da-83cb-9cf967554337}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:event",
+            "_guid": "{ea4288cb-1689-4b12-be6d-ef3a18ff827a}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:grouptrack",
+            "_guid": "{3f7c3497-b857-413e-a6b9-a1dc6f97c312}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:in_chain",
+            "_guid": "{a7523b7b-e72b-45c1-adba-d227ca173a64}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:in_fader",
+            "_guid": "{32671cf6-2f1c-48cc-a974-2def8a7efda3}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:in_panner",
+            "_guid": "{0490799d-2b28-4805-aedd-c8e9b29f53d7}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:loopregion",
+            "_guid": "{1128b635-cf88-4311-a5f1-4d0863cdbdd4}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:markertrack",
+            "_guid": "{8855b70f-2dbd-40f4-bded-dafe96ca81f9}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mastertrack",
+            "_guid": "{821a60ca-2b19-4f09-a9ad-7fb33f395018}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mg_chain",
+            "_guid": "{ead053ce-64e8-4130-859d-88dbd0e6defe}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mg_fader",
+            "_guid": "{f9648990-1764-4318-8656-8848c5a73f96}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mg_panner",
+            "_guid": "{48d80ddc-9a26-4c8b-a0a5-d8fb4e2d8e9c}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mixer",
+            "_guid": "{b23b779b-664c-471c-ba77-d52621d484b7}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mixergroup",
+            "_guid": "{5419ff10-79b0-4b6a-b7dc-211ffbfcc3ec}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mixerinput",
+            "_guid": "{41f56885-a652-4153-889d-e3fe9c1ec052}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mixermaster",
+            "_guid": "{bd96438a-0e1f-434d-a4f6-b37eb21c506e}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mm_chain",
+            "_guid": "{098d805e-996e-4dfc-a5db-36e05352b9e8}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mm_fader",
+            "_guid": "{5a4e761c-9062-4789-a6ba-220decc9221d}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:mm_panner",
+            "_guid": "{1fd03a11-ae55-4fb0-bb9a-1c435985b081}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:sound",
+            "_guid": "{c565b246-5ca2-48cd-8113-9e02c7217bce}"
+        },
+        {
+            "_key": "AMB/OfficeWindB:timeline",
+            "_guid": "{0f907b48-059a-4ead-ac57-0da58738236f}"
+        },
+        {
+            "_key": "AMB/ScopeData:audiofile",
+            "_guid": "{a0614e6f-e183-48e6-bca4-53d690afce60}"
+        },
+        {
+            "_key": "AMB/ScopeData:autoprops",
+            "_guid": "{cc2f0365-6411-4fc7-9d8f-62118224ccfc}"
+        },
+        {
+            "_key": "AMB/ScopeData:event",
+            "_guid": "{185255e2-1137-426f-bf97-2bbe85bcf0a5}"
+        },
+        {
+            "_key": "AMB/ScopeData:grouptrack",
+            "_guid": "{a52076cb-0659-418d-b7de-26d8847be5a8}"
+        },
+        {
+            "_key": "AMB/ScopeData:in_chain",
+            "_guid": "{2a77a5e2-7942-4a0d-9aac-da1d1066f527}"
+        },
+        {
+            "_key": "AMB/ScopeData:in_fader",
+            "_guid": "{bd7167da-f69b-4a5a-bdb8-5cfdc87ff8f6}"
+        },
+        {
+            "_key": "AMB/ScopeData:in_panner",
+            "_guid": "{be84372e-d4c2-4949-8f51-14b7055c7fe6}"
+        },
+        {
+            "_key": "AMB/ScopeData:loopregion",
+            "_guid": "{4cf60ef7-20d3-4533-9628-ba097c89bfa0}"
+        },
+        {
+            "_key": "AMB/ScopeData:markertrack",
+            "_guid": "{4e95a456-b660-4538-8407-158fa207d460}"
+        },
+        {
+            "_key": "AMB/ScopeData:mastertrack",
+            "_guid": "{871e2657-65ed-4dae-a135-4109fa2f4b2e}"
+        },
+        {
+            "_key": "AMB/ScopeData:mg_chain",
+            "_guid": "{506d637b-f28c-4703-b7a0-213ecc518ce6}"
+        },
+        {
+            "_key": "AMB/ScopeData:mg_fader",
+            "_guid": "{240b44a4-f0da-4441-82d2-c946fdfae0c3}"
+        },
+        {
+            "_key": "AMB/ScopeData:mg_panner",
+            "_guid": "{35ebf1fa-dd2f-4a41-8a73-4d3257a4113e}"
+        },
+        {
+            "_key": "AMB/ScopeData:mixer",
+            "_guid": "{97649404-8151-4995-b315-cb439c7418f8}"
+        },
+        {
+            "_key": "AMB/ScopeData:mixergroup",
+            "_guid": "{00b472ce-2551-4eb2-85f7-4153d1aee4e8}"
+        },
+        {
+            "_key": "AMB/ScopeData:mixerinput",
+            "_guid": "{74030100-c85d-4bdd-804b-77dba43a331f}"
+        },
+        {
+            "_key": "AMB/ScopeData:mixermaster",
+            "_guid": "{6a2511e5-4b8d-4d4e-a2d8-810b7165fa4a}"
+        },
+        {
+            "_key": "AMB/ScopeData:mm_chain",
+            "_guid": "{1501afd4-5475-44c0-8859-e861713e4966}"
+        },
+        {
+            "_key": "AMB/ScopeData:mm_fader",
+            "_guid": "{c6a4da08-3b42-4584-a6c0-4353e903af40}"
+        },
+        {
+            "_key": "AMB/ScopeData:mm_panner",
+            "_guid": "{f4bb82ef-cee7-4a6b-949b-a9e52d6dfca8}"
+        },
+        {
+            "_key": "AMB/ScopeData:sound",
+            "_guid": "{4f3c30b3-89eb-47fa-8c35-e9f7154c25de}"
+        },
+        {
+            "_key": "AMB/ScopeData:timeline",
+            "_guid": "{b5ec6d47-d8b1-49db-9af4-e4e8868912e0}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:audiofile",
+            "_guid": "{cc66d5f3-05d7-4343-b5a4-9c5009772b20}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:autoprops",
+            "_guid": "{a9eee2b2-adaa-4ff5-90dc-5c9a8d9ef329}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:event",
+            "_guid": "{462c744c-c2d3-4347-a598-de42d15a07d3}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:grouptrack",
+            "_guid": "{7b0d3a59-f250-457b-925b-888e351eaaae}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:in_chain",
+            "_guid": "{61179a63-eaec-4c70-89fc-b250b04ac3f9}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:in_fader",
+            "_guid": "{8a82b935-e926-4919-9135-ed55eb86ff46}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:in_panner",
+            "_guid": "{cbeda6c8-d2e8-42f5-b2ab-7892cd41291b}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:loopregion",
+            "_guid": "{240a456a-c50c-4003-9b2f-b5bdfec0a8c3}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:markertrack",
+            "_guid": "{e6e179bf-9e62-4bf6-8dcd-eddb4a76504b}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mastertrack",
+            "_guid": "{bf51a846-b632-4f7c-b36e-bddb4cfbc670}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mg_chain",
+            "_guid": "{63dca792-4d94-439c-a689-2d89f94593ee}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mg_fader",
+            "_guid": "{75b4f4b1-4b1a-4432-b47c-4198ca155c22}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mg_panner",
+            "_guid": "{f6a9f30a-6549-455e-b6f5-1fa0415b3475}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mixer",
+            "_guid": "{bc7aa080-49ba-4c0c-812a-4d5526f17ffa}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mixergroup",
+            "_guid": "{f196d3f9-4d29-4f51-9f6b-548198711bca}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mixerinput",
+            "_guid": "{a7df6388-bddd-4b20-8303-cdfae7d3135a}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mixermaster",
+            "_guid": "{c19f7b97-d5ad-4064-a721-bc59d5b75505}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mm_chain",
+            "_guid": "{acb88ea0-b2a6-4f3c-bcdd-a6607ac4ac51}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mm_fader",
+            "_guid": "{969b76ba-bfea-4482-8c63-63d4ee573b87}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:mm_panner",
+            "_guid": "{3d85a60b-cdcb-4cab-8ef6-1293c062f676}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:sound",
+            "_guid": "{3fc36c5e-33f6-421f-9242-7cacc6615357}"
+        },
+        {
+            "_key": "AMB/ScopeGlass:timeline",
+            "_guid": "{2de1f9e7-bcae-4d4d-83b6-b60548115567}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:audiofile",
+            "_guid": "{4d8f2afe-0de9-48bb-9f56-f105cff6ac11}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:autoprops",
+            "_guid": "{59a3e472-c335-4b85-87b8-57fd6e7767f8}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:event",
+            "_guid": "{aaac129d-1ebd-459a-9cfd-11a0f40b2c9f}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:grouptrack",
+            "_guid": "{b1769d1f-c1c3-4ca0-96f8-8464fc31eead}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:in_chain",
+            "_guid": "{54e75ac5-f258-4a84-9673-9901a74de186}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:in_fader",
+            "_guid": "{510e9423-bf49-4706-af63-23cb9b4a1403}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:in_panner",
+            "_guid": "{1287e0e5-ea76-4374-99ab-08b18de2aef7}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:loopregion",
+            "_guid": "{35249a0a-4bd1-4bb0-a5ce-4acdad2f6e59}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:markertrack",
+            "_guid": "{00bd5afa-7637-456d-bf7c-0419867a7768}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mastertrack",
+            "_guid": "{6f02dba9-0d23-49fc-a874-f52226d03e06}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mg_chain",
+            "_guid": "{60726806-559a-4cd2-b791-e80785f7d832}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mg_fader",
+            "_guid": "{bc91c85e-058b-4a55-9bc9-5ba2abf79afe}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mg_panner",
+            "_guid": "{2eb5cb7d-6e7e-4c63-b055-7511ba377f14}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mixer",
+            "_guid": "{b7bacf1d-5516-49e7-97b4-a5ae83e2b2c3}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mixergroup",
+            "_guid": "{a38bed1d-c607-41d2-8c98-ba1ac57e441a}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mixerinput",
+            "_guid": "{9bb9222d-e7cf-4318-954c-b5ed83c0fca6}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mixermaster",
+            "_guid": "{c7fd55a6-58b4-4ca3-89c4-1960c753746f}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mm_chain",
+            "_guid": "{41591732-4b4e-4757-a8fe-6358be094bba}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mm_fader",
+            "_guid": "{ac8a77cc-f474-40f8-804b-c97dd21b1b52}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:mm_panner",
+            "_guid": "{16254ed1-754a-402c-a86c-c7691a1a52e3}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:sound",
+            "_guid": "{eca9c7c3-729f-4e71-9430-d5c470ce5bac}"
+        },
+        {
+            "_key": "AMB/ScopeMachineHigh:timeline",
+            "_guid": "{a905540e-8ab3-4bb8-b947-fe3e750d1540}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:audiofile",
+            "_guid": "{e559181f-d8ff-4c0e-9e3d-6daba866ee01}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:autoprops",
+            "_guid": "{44f76614-0f82-4404-ae8f-2fa0b37328fa}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:event",
+            "_guid": "{d06662f8-2dd4-414b-8490-a8e4f2926e4c}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:grouptrack",
+            "_guid": "{2972bdc8-654f-45ef-8f98-56c355584077}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:in_chain",
+            "_guid": "{1e9d66aa-4c9d-4e72-a894-541c476c511c}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:in_fader",
+            "_guid": "{b57c596d-d4cc-4ca9-82fd-15fbe0b89b32}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:in_panner",
+            "_guid": "{2c049bf9-b461-4631-96c2-b60bbd527b9f}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:loopregion",
+            "_guid": "{13439c8c-fdc3-4e07-8fed-99aeed00c0b0}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:markertrack",
+            "_guid": "{47d091d7-a31c-4a08-8e77-56eca13f72fe}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mastertrack",
+            "_guid": "{1d4ece63-08ad-4dc2-bc46-8e7e005866cc}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mg_chain",
+            "_guid": "{448b5d22-25b2-432f-80dd-838a7f2a46cc}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mg_fader",
+            "_guid": "{d3e27f03-8699-49f5-991e-9007442536b4}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mg_panner",
+            "_guid": "{b496f29f-5da2-4c0e-9625-32e70eef6e28}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mixer",
+            "_guid": "{65fea39a-1c87-4609-9610-8fdbb863e29e}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mixergroup",
+            "_guid": "{c17578ed-e08f-4cf8-8935-f56f273a997b}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mixerinput",
+            "_guid": "{bffd3f87-c9d6-44c0-8f75-dafb703efb5a}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mixermaster",
+            "_guid": "{b55515e2-860b-428e-95da-ce21a79ca926}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mm_chain",
+            "_guid": "{de63bd5b-9f07-408f-b285-25414100d6c3}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mm_fader",
+            "_guid": "{5f1e7571-bc4a-4bce-880c-38d565dba2f8}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:mm_panner",
+            "_guid": "{7ef30189-78d8-49c1-a65a-fd80bce84a6b}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:sound",
+            "_guid": "{8ab4639e-1f13-46ea-9f1f-8764e4913bed}"
+        },
+        {
+            "_key": "AMB/ScopeMachineLow:timeline",
+            "_guid": "{b6008633-4786-45c2-b86b-15c32865a8af}"
+        },
+        {
+            "_key": "BGM/Investigation:audiofile",
+            "_guid": "{7eb67bac-47cb-422b-a140-3821311bea7f}"
+        },
+        {
+            "_key": "BGM/Investigation:autoprops",
+            "_guid": "{3611063e-9b2e-4502-bcc9-4c6be149388e}"
+        },
+        {
+            "_key": "BGM/Investigation:event",
+            "_guid": "{08824820-c246-461a-8f00-55d96b4f66b2}"
+        },
+        {
+            "_key": "BGM/Investigation:grouptrack",
+            "_guid": "{18943540-40ee-4181-9105-dc5da2cad3f4}"
+        },
+        {
+            "_key": "BGM/Investigation:in_chain",
+            "_guid": "{b8bff8b8-5770-4d6c-b8df-5724b742df54}"
+        },
+        {
+            "_key": "BGM/Investigation:in_fader",
+            "_guid": "{241bc017-047b-42b3-933d-9ce449ea5004}"
+        },
+        {
+            "_key": "BGM/Investigation:in_panner",
+            "_guid": "{118a3f00-30fe-40dc-a76d-8485e9867598}"
+        },
+        {
+            "_key": "BGM/Investigation:loopregion",
+            "_guid": "{2608bbb2-a34b-4639-8443-6aff947eae09}"
+        },
+        {
+            "_key": "BGM/Investigation:markertrack",
+            "_guid": "{c5f257bb-cf0c-4130-9906-e8beab10a1c9}"
+        },
+        {
+            "_key": "BGM/Investigation:mastertrack",
+            "_guid": "{84e6c35f-06f2-4bf9-a3a4-a17d2dbbf556}"
+        },
+        {
+            "_key": "BGM/Investigation:mg_chain",
+            "_guid": "{cc53791d-c147-4fe6-982c-814eb62be1e7}"
+        },
+        {
+            "_key": "BGM/Investigation:mg_fader",
+            "_guid": "{c0f01393-87af-48d9-a585-6128e82a8d1e}"
+        },
+        {
+            "_key": "BGM/Investigation:mg_panner",
+            "_guid": "{612dface-2e82-45b6-8a97-56ca5a7df7bf}"
+        },
+        {
+            "_key": "BGM/Investigation:mixer",
+            "_guid": "{93f8299f-906b-4e72-8f76-938a880fb18a}"
+        },
+        {
+            "_key": "BGM/Investigation:mixergroup",
+            "_guid": "{b7db2128-4155-4b4b-90a4-500b2d1fc96a}"
+        },
+        {
+            "_key": "BGM/Investigation:mixerinput",
+            "_guid": "{7cb4b355-444d-4e10-bf1c-20622c0b356a}"
+        },
+        {
+            "_key": "BGM/Investigation:mixermaster",
+            "_guid": "{6e033e83-dc2c-451c-97f1-7c0458317228}"
+        },
+        {
+            "_key": "BGM/Investigation:mm_chain",
+            "_guid": "{15867bb9-ffda-4099-a7e8-b6a14250b61b}"
+        },
+        {
+            "_key": "BGM/Investigation:mm_fader",
+            "_guid": "{9d3d4229-b811-42c0-93db-0c30c1f0ceb6}"
+        },
+        {
+            "_key": "BGM/Investigation:mm_panner",
+            "_guid": "{c4232c7d-2e91-41ec-a327-af88484fb442}"
+        },
+        {
+            "_key": "BGM/Investigation:sound",
+            "_guid": "{daf8bb22-c127-4686-93e0-88bb8f0812ff}"
+        },
+        {
+            "_key": "BGM/Investigation:timeline",
+            "_guid": "{f7f4a521-f1a7-4e99-8533-c89df81cf252}"
+        },
+        {
+            "_key": "BGM/Office:audiofile",
+            "_guid": "{b654d73b-978d-4699-b7b5-577d20d44080}"
+        },
+        {
+            "_key": "BGM/Office:autoprops",
+            "_guid": "{4c918b5e-5d02-4fbe-8b59-b755ff13d70e}"
+        },
+        {
+            "_key": "BGM/Office:event",
+            "_guid": "{3b29da2f-39f3-45a3-a965-89de4ca5a399}"
+        },
+        {
+            "_key": "BGM/Office:grouptrack",
+            "_guid": "{9a00a20f-6570-47ff-96e4-d2acdd052978}"
+        },
+        {
+            "_key": "BGM/Office:in_chain",
+            "_guid": "{80db0053-659c-4edb-a3eb-1a9f232c81eb}"
+        },
+        {
+            "_key": "BGM/Office:in_fader",
+            "_guid": "{af57253d-3e77-4da0-828b-e330fc5c65d1}"
+        },
+        {
+            "_key": "BGM/Office:in_panner",
+            "_guid": "{c12f25fa-e1a0-4b25-b005-209949014456}"
+        },
+        {
+            "_key": "BGM/Office:loopregion",
+            "_guid": "{01867a69-c4d8-4993-be18-b276cf879bab}"
+        },
+        {
+            "_key": "BGM/Office:markertrack",
+            "_guid": "{c1c66b2f-8142-464c-bbac-dc3c476ba792}"
+        },
+        {
+            "_key": "BGM/Office:mastertrack",
+            "_guid": "{2d37df4d-fdfd-4576-bb71-e0e90079a933}"
+        },
+        {
+            "_key": "BGM/Office:mg_chain",
+            "_guid": "{a802eb35-0b59-4987-8ca7-5c86efe38f1c}"
+        },
+        {
+            "_key": "BGM/Office:mg_fader",
+            "_guid": "{8b5fd644-6a53-489c-b2d1-a6e92eaf8231}"
+        },
+        {
+            "_key": "BGM/Office:mg_panner",
+            "_guid": "{1cc2eb24-6500-4ada-9314-e5e7d109970b}"
+        },
+        {
+            "_key": "BGM/Office:mixer",
+            "_guid": "{dd50fd37-79d5-45e4-9508-8e039517b91a}"
+        },
+        {
+            "_key": "BGM/Office:mixergroup",
+            "_guid": "{bf0f64c3-fd05-4075-a20e-4e5eccd0ed8a}"
+        },
+        {
+            "_key": "BGM/Office:mixerinput",
+            "_guid": "{88c5fe6d-56a2-4d42-b499-c3fd62fdc0c7}"
+        },
+        {
+            "_key": "BGM/Office:mixermaster",
+            "_guid": "{cb6a91cb-f689-47f3-8063-47d413089f16}"
+        },
+        {
+            "_key": "BGM/Office:mm_chain",
+            "_guid": "{9a44f196-95ac-4b35-83ea-9e676fa08dfe}"
+        },
+        {
+            "_key": "BGM/Office:mm_fader",
+            "_guid": "{3f4cc3e9-21cb-44c1-8ee7-e9669fae3abb}"
+        },
+        {
+            "_key": "BGM/Office:mm_panner",
+            "_guid": "{71c4f43f-7752-4e39-9e22-58e3cba20a52}"
+        },
+        {
+            "_key": "BGM/Office:sound",
+            "_guid": "{d0c518e0-9e1d-4d9f-881a-68afc9e9f699}"
+        },
+        {
+            "_key": "BGM/Office:timeline",
+            "_guid": "{a0c4b5cc-0c55-44e4-bb3e-66d23b49a6ec}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:audiofile",
+            "_guid": "{9a9a415f-e9a7-4047-babe-c48bd519469d}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:autoprops",
+            "_guid": "{8108f470-8d28-492a-b826-78ff15924689}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:event",
+            "_guid": "{20f6817d-8538-48d3-a322-0773b086641f}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:grouptrack",
+            "_guid": "{e112d037-d2b9-4e26-9cf9-8f1584bfaafb}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:in_chain",
+            "_guid": "{c1f184cb-deff-4ff2-ba78-5214b67373e8}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:in_fader",
+            "_guid": "{e4515e08-2102-41ee-9b6b-748c90656476}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:in_panner",
+            "_guid": "{5de66784-b81b-4840-baa9-b6678f750a05}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:loopregion",
+            "_guid": "{e5f60632-0f90-4d11-8142-fbea388cd1da}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:markertrack",
+            "_guid": "{749e4d62-83b9-4286-a789-7310f13cf826}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mastertrack",
+            "_guid": "{e5f2fc34-0d6b-41ff-bcb2-32f60a7f2718}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mg_chain",
+            "_guid": "{9cfd65a2-59e2-4122-93ce-a93d9286f529}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mg_fader",
+            "_guid": "{f63d4494-8ae3-40a1-a6bb-bba591cf359a}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mg_panner",
+            "_guid": "{1ad99c39-dfe1-4a9f-8854-d13015089af3}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mixer",
+            "_guid": "{fe15e116-bd3e-4a19-b9a5-0f6ebbdff8e7}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mixergroup",
+            "_guid": "{67ed64f6-f2b8-4e02-8280-d7718d80930b}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mixerinput",
+            "_guid": "{c3548839-9bcc-4512-bcb3-13a6514e30d7}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mixermaster",
+            "_guid": "{70e482c9-90c6-4830-a06a-de4b59f26089}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mm_chain",
+            "_guid": "{4584f308-c21d-4272-988d-8403d8a3c344}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mm_fader",
+            "_guid": "{224a790a-ecc9-41d6-b179-95d4225ef8ec}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:mm_panner",
+            "_guid": "{014b473d-215c-47aa-8c59-7a86780d9b0b}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:sound",
+            "_guid": "{6079bf4e-18aa-43b2-b1a0-6c5f589f9707}"
+        },
+        {
+            "_key": "SFX/EvidenceArrive:timeline",
+            "_guid": "{bfa57801-74ec-4be4-ba9a-46ad60f11229}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:audiofile",
+            "_guid": "{44a720ca-4168-4501-a93d-63b0a1ee1a85}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:autoprops",
+            "_guid": "{46cc4db9-fc1d-471c-b213-a1e0b0921d42}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:event",
+            "_guid": "{2833d33f-3ec8-40f5-bff8-0cbc426c5675}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:grouptrack",
+            "_guid": "{545406cf-31d6-4587-bbad-9187a450cc0c}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:in_chain",
+            "_guid": "{f33d0938-4d17-4005-b340-aa334f76b871}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:in_fader",
+            "_guid": "{9caf1cb7-8df9-4174-a755-99db410c6880}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:in_panner",
+            "_guid": "{84aed978-ce8b-4adc-b13e-4d3ac011cb62}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:loopregion",
+            "_guid": "{83238834-d23f-4c7f-9d29-0dc915ba266c}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:markertrack",
+            "_guid": "{5f1d26a9-a672-48dc-a88e-d5e32c0f0acd}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mastertrack",
+            "_guid": "{15fcbea0-1f1d-43f7-b7c5-5f768512ccc0}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mg_chain",
+            "_guid": "{543ff325-a1da-4d5b-82a6-c8474dc58cb8}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mg_fader",
+            "_guid": "{a35aa6cc-be1e-41f1-84d3-b8ef4ee7493b}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mg_panner",
+            "_guid": "{d65dab39-8650-49ba-8142-8df87d154c6c}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mixer",
+            "_guid": "{35a12d18-1864-408f-bfec-8235ea2ef7cf}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mixergroup",
+            "_guid": "{50f4d122-831c-42ed-a4c8-a92c50b11d06}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mixerinput",
+            "_guid": "{5b711a41-21ef-4521-bcff-e66c3a94d1e5}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mixermaster",
+            "_guid": "{4323a39b-c28f-4821-8ade-159bc992fff0}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mm_chain",
+            "_guid": "{605d9261-1b97-45e9-9779-6c71ca4dc663}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mm_fader",
+            "_guid": "{16a1714f-4f88-49d7-96a5-d235dc2d5c74}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:mm_panner",
+            "_guid": "{aff83542-1652-4fc0-98a4-2e00b1909e14}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:sound",
+            "_guid": "{0166d31c-6927-4977-9c94-e50731cfb12b}"
+        },
+        {
+            "_key": "SFX/ScopeDeflect:timeline",
+            "_guid": "{1d840e46-b6f3-4ad4-a716-73aa5a1a6ecb}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:audiofile",
+            "_guid": "{dcecf9db-05df-4c69-965c-2d377afa1fb3}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:autoprops",
+            "_guid": "{d1ab0a0a-ddc1-4f1c-b38b-ebaa895379b9}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:event",
+            "_guid": "{3756e384-5430-42f7-a166-fbdb5b0a1327}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:grouptrack",
+            "_guid": "{16632623-6444-4367-82b5-feb1464ad4c9}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:in_chain",
+            "_guid": "{8ea0f46b-2cca-4e89-af2c-f1bb6b374443}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:in_fader",
+            "_guid": "{d84e4a62-2a76-485a-9e53-37222792a2d3}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:in_panner",
+            "_guid": "{5d54c5b0-8042-4f46-bf0c-2d055c14f5d2}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:loopregion",
+            "_guid": "{f2863b9e-8600-4e4b-9e11-da76bfaa0938}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:markertrack",
+            "_guid": "{e6a31322-6baa-4834-9082-9b1983f70cea}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mastertrack",
+            "_guid": "{06d445ec-bea8-475f-8532-78e1ef2cc8a4}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mg_chain",
+            "_guid": "{93d052fb-c533-403a-ae02-f719b5afbc17}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mg_fader",
+            "_guid": "{514587bd-5678-4a49-910a-671d6c3cb6c0}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mg_panner",
+            "_guid": "{6d1e50ce-4254-4e63-b4bf-939a679a443d}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mixer",
+            "_guid": "{2e9d4586-c822-4442-870a-0ae774b811b6}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mixergroup",
+            "_guid": "{4e157254-d563-4ebf-8989-0c3254328a86}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mixerinput",
+            "_guid": "{d94064ea-be38-48d3-b4f4-46912a538550}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mixermaster",
+            "_guid": "{c50689ad-4ae9-466b-b1ee-c6ecab839248}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mm_chain",
+            "_guid": "{36eb76ba-8033-4110-8c93-3b437fcd0ff7}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mm_fader",
+            "_guid": "{5b7f94f5-5e68-4712-8026-02d17a767ebb}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:mm_panner",
+            "_guid": "{858881c2-6464-4b51-99f8-1aa35ccd50e6}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:sound",
+            "_guid": "{1af2c99b-f387-42f1-99aa-dbb8e158d188}"
+        },
+        {
+            "_key": "SFX/ScopeOpen:timeline",
+            "_guid": "{84ad4343-2b40-4de3-b878-93e026b5e2b1}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:audiofile",
+            "_guid": "{fe1a4676-ed1d-4994-b826-51e5f8b0965a}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:autoprops",
+            "_guid": "{06e24d04-3b16-4efe-bbb9-72666dbe83c3}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:event",
+            "_guid": "{73fe6e55-40b4-4939-90d7-29f07fbef681}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:grouptrack",
+            "_guid": "{d0c5d9bd-0946-4f83-807a-56e8d735b6d1}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:in_chain",
+            "_guid": "{fe6e8b9d-39f8-4652-8e0e-395b9116fc1c}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:in_fader",
+            "_guid": "{5f88633c-5a35-4002-86ac-6d41542b2662}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:in_panner",
+            "_guid": "{742d84d8-a8b5-47a9-ab42-05d16f6d8947}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:loopregion",
+            "_guid": "{4c4ab3cf-6891-4a90-96e2-8514c33efc69}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:markertrack",
+            "_guid": "{3eeb126b-dd59-4367-9163-3604c9ca77f1}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mastertrack",
+            "_guid": "{66a9ad6a-34db-45ea-9428-b8140f7e56a5}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mg_chain",
+            "_guid": "{153e762a-50ae-414c-94dd-d7e9a3babc92}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mg_fader",
+            "_guid": "{c99f26a4-be8e-4fcd-8a43-6ff62a5178e9}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mg_panner",
+            "_guid": "{629dc8d3-a208-4bb8-bb26-1250c5ae0a21}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mixer",
+            "_guid": "{728e8212-8b0c-4e1c-a21b-dbd9161998e8}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mixergroup",
+            "_guid": "{3536ffaa-78a9-4e8c-bd0b-abffa643893e}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mixerinput",
+            "_guid": "{37bd1df4-cab5-4518-9118-b61e6752d978}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mixermaster",
+            "_guid": "{d83baf9c-01bc-43cb-b528-32d0a298009b}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mm_chain",
+            "_guid": "{c8d88ec9-2a6e-415b-9352-affa4b403227}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mm_fader",
+            "_guid": "{7ce10f57-2c56-4aa9-9cfd-0bdbaf9f9831}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:mm_panner",
+            "_guid": "{0048d658-96de-4e63-92fb-373fab368f7e}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:sound",
+            "_guid": "{eeca072d-ece6-4198-a19e-38b971df2023}"
+        },
+        {
+            "_key": "SFX/ScopePrismSplit:timeline",
+            "_guid": "{c46c7fb5-bb36-457d-9e61-982d09dbb081}"
+        },
+        {
+            "_key": "SFX/ScopeReset:audiofile",
+            "_guid": "{ab67e374-32a1-40ff-9a7c-c2edbafdc3c4}"
+        },
+        {
+            "_key": "SFX/ScopeReset:autoprops",
+            "_guid": "{9cb957b9-32dd-47ec-8f22-3b38e4502933}"
+        },
+        {
+            "_key": "SFX/ScopeReset:event",
+            "_guid": "{4dd03418-ce5e-4023-aa5a-dd0c0807c02b}"
+        },
+        {
+            "_key": "SFX/ScopeReset:grouptrack",
+            "_guid": "{97104f51-c2d3-494d-bca1-7a44e43cabde}"
+        },
+        {
+            "_key": "SFX/ScopeReset:in_chain",
+            "_guid": "{ceb9ca8d-5ad4-4d77-9bf5-ab8047926207}"
+        },
+        {
+            "_key": "SFX/ScopeReset:in_fader",
+            "_guid": "{b02c3802-9eb6-4631-87bc-5789b7b630d0}"
+        },
+        {
+            "_key": "SFX/ScopeReset:in_panner",
+            "_guid": "{6be1caa5-0dd0-4385-a9c7-f71105e2b869}"
+        },
+        {
+            "_key": "SFX/ScopeReset:loopregion",
+            "_guid": "{b389eb82-c019-49dc-a344-a83f6a61979c}"
+        },
+        {
+            "_key": "SFX/ScopeReset:markertrack",
+            "_guid": "{6152a372-bb63-4521-94a0-609626922e19}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mastertrack",
+            "_guid": "{6deecdb3-1647-4da8-ba58-1f9f2b1eca6a}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mg_chain",
+            "_guid": "{a9f72d6d-f775-4a43-a8f1-90e2b1b441d9}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mg_fader",
+            "_guid": "{5ad5bcaa-babc-4b3d-a466-978d117b4780}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mg_panner",
+            "_guid": "{cecc1dd0-fc53-425d-a110-fc9e9d3fb792}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mixer",
+            "_guid": "{1bca4bc6-2c90-4d4c-bf3b-34d373ea261a}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mixergroup",
+            "_guid": "{81ab785b-4cb3-4ae9-b831-7d9a4cb70828}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mixerinput",
+            "_guid": "{6a4d6ebc-2bf6-4b8f-8101-1c401cf07cad}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mixermaster",
+            "_guid": "{320a6847-aafa-47d2-a87d-680c3ff60903}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mm_chain",
+            "_guid": "{26d074d0-dd1c-46ab-abe0-be0c16dda04b}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mm_fader",
+            "_guid": "{fa0f6ea5-9cb7-4e3a-9c42-f7db7671d664}"
+        },
+        {
+            "_key": "SFX/ScopeReset:mm_panner",
+            "_guid": "{cd597135-362f-430f-99ab-043bd6fd9992}"
+        },
+        {
+            "_key": "SFX/ScopeReset:sound",
+            "_guid": "{a11332a7-ae9a-4ada-bec1-36f0697435b4}"
+        },
+        {
+            "_key": "SFX/ScopeReset:timeline",
+            "_guid": "{5bb216b4-c6eb-4032-b8fa-549c55fb4e43}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:audiofile",
+            "_guid": "{ad00dac0-da99-4395-a80c-155ac1f166f8}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:autoprops",
+            "_guid": "{3005e4b0-feb8-4c25-af94-70acb6c10363}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:event",
+            "_guid": "{31522d21-a418-4f86-bb83-c4b1f71e8ca9}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:grouptrack",
+            "_guid": "{affb186f-eb04-4f25-b6eb-fec0cd48377d}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:in_chain",
+            "_guid": "{861e4ad8-4aff-4ecd-84ae-ead1cbe3c689}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:in_fader",
+            "_guid": "{e059ca5b-5f77-4c55-b203-d09458baed9b}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:in_panner",
+            "_guid": "{208cbb7b-3517-490a-abc8-ee012c2756c0}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:loopregion",
+            "_guid": "{4201aab9-8808-4d91-9e0b-a0e08985ce20}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:markertrack",
+            "_guid": "{4ae00fbe-0303-4085-93dc-d370b8ef9159}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mastertrack",
+            "_guid": "{4cb7a304-ac50-40f1-b827-9cc82c445377}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mg_chain",
+            "_guid": "{e614bc76-7d5e-43d8-a644-a3729e1c2331}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mg_fader",
+            "_guid": "{189ae05e-51ce-4e76-8f4d-77deecff4da8}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mg_panner",
+            "_guid": "{119423f3-36dc-42c5-a014-e6986697871e}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mixer",
+            "_guid": "{cc7c5b67-3ebe-48b7-aeaa-b195af9d9410}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mixergroup",
+            "_guid": "{128f8988-737e-4569-868c-70cab6618952}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mixerinput",
+            "_guid": "{15a527ff-963c-48e2-a950-cdf0936224c6}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mixermaster",
+            "_guid": "{e723a20a-6b70-4c66-a142-4fcb87c24369}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mm_chain",
+            "_guid": "{61c1139b-425f-49ff-9b9b-c5989d626f29}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mm_fader",
+            "_guid": "{9f209ec8-022d-49f4-9aee-76c1947637c5}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:mm_panner",
+            "_guid": "{b3376d0e-5a39-4e28-abfa-16ce9147aa89}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:sound",
+            "_guid": "{a4e6484c-acb4-4220-b8a5-b434006ffeed}"
+        },
+        {
+            "_key": "SFX/ScopeRingPick:timeline",
+            "_guid": "{61bad6b1-d6e1-42bb-b0f1-c9e019357754}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:audiofile",
+            "_guid": "{534453ed-f156-4db8-b0d1-c83143210048}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:autoprops",
+            "_guid": "{0e03166c-ba97-4aab-ba69-0e2dee90466d}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:event",
+            "_guid": "{76f7b18b-c75e-478f-8889-ba34c6aa4861}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:grouptrack",
+            "_guid": "{537f12b3-9c9c-44a6-adb3-cee6891a2819}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:in_chain",
+            "_guid": "{48348810-14b0-471e-83e6-f69d40f5e602}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:in_fader",
+            "_guid": "{18507cfa-e480-46e4-a568-8d1273953611}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:in_panner",
+            "_guid": "{7d74eaa7-23f9-491e-944c-d25c70004dc8}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:loopregion",
+            "_guid": "{1a15e6ab-98e9-411f-a83d-ddf632bd75db}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:markertrack",
+            "_guid": "{bd709982-4852-4fe6-ad4c-3435aa7cafc5}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mastertrack",
+            "_guid": "{8440deb1-6eb4-4b02-b8a0-dcea109255e9}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mg_chain",
+            "_guid": "{22955d35-08b4-4e6a-b7c4-df9d4714d210}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mg_fader",
+            "_guid": "{a6cb8dbb-89e9-446b-8bb0-ca5140ea2e9b}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mg_panner",
+            "_guid": "{5fd88bf3-3154-4b78-869f-26439c0a053a}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mixer",
+            "_guid": "{1c470b34-11bb-4a87-91b4-ef9765145c04}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mixergroup",
+            "_guid": "{34bbb2f8-f7b1-4280-b744-9bdcf7b4e240}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mixerinput",
+            "_guid": "{81085d9b-0d44-487e-96d0-ca9aece348d3}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mixermaster",
+            "_guid": "{fb9ee6f1-6c40-4218-a064-5c612b026012}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mm_chain",
+            "_guid": "{2412c6d0-1259-4536-9a1d-96aa132b14bf}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mm_fader",
+            "_guid": "{0c1727f6-a79e-4370-9c7a-35b652265c9b}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:mm_panner",
+            "_guid": "{62526ec0-cb44-4ff0-8f7f-60b76110e04b}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:sound",
+            "_guid": "{db50ad9a-516a-4557-bcd0-e3a62b32df9a}"
+        },
+        {
+            "_key": "SFX/ScopeRingStep:timeline",
+            "_guid": "{68def62a-6502-4fcc-b7ae-688be9209511}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:audiofile",
+            "_guid": "{ab94c5f0-f68e-4b1a-a17e-792743c95633}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:autoprops",
+            "_guid": "{379f74dd-d8dc-4081-94af-b2bb788e5def}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:event",
+            "_guid": "{eb350127-40f4-4df7-9777-fa53751a5c5f}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:grouptrack",
+            "_guid": "{97dad3fb-2b8e-4099-8b16-51b8d8af9b75}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:in_chain",
+            "_guid": "{8311187e-91b3-4dd2-9651-7b0760ff292d}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:in_fader",
+            "_guid": "{927f7ea7-d520-47e7-8afa-9a6aa14c6ccd}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:in_panner",
+            "_guid": "{b18a9af5-989f-4ba8-bed7-998d9aa12a08}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:loopregion",
+            "_guid": "{58b36036-8151-4202-80ae-9d1a0fe6d6cc}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:markertrack",
+            "_guid": "{33823371-fe20-44d0-8c53-ec45be31ab66}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mastertrack",
+            "_guid": "{75f2ce01-1e68-4a95-afe4-e8637419ce6a}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mg_chain",
+            "_guid": "{21176968-1fa9-4f62-a2a1-facde290bc11}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mg_fader",
+            "_guid": "{9e5ae042-27f3-4ffd-ad23-5de61bfc5c7d}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mg_panner",
+            "_guid": "{54ee1a2c-f4eb-49f2-97ff-30cab6ea5fac}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mixer",
+            "_guid": "{2e340708-3d0e-45ff-9511-5e2666eace25}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mixergroup",
+            "_guid": "{90a983d9-819b-48ef-a7af-e5fb58fad6be}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mixerinput",
+            "_guid": "{588392bb-2369-4d8a-a25a-448d4e17f45b}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mixermaster",
+            "_guid": "{e67966e4-784b-4e94-b964-a4fc97fb2bec}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mm_chain",
+            "_guid": "{bc33fb8e-3ee1-4c05-babe-3c812d4c2798}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mm_fader",
+            "_guid": "{e719120f-7da4-4cfd-876b-799356b6a313}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:mm_panner",
+            "_guid": "{6a4a6ec0-7f00-485a-a303-ebef1d75c17f}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:sound",
+            "_guid": "{10b0cd63-53f3-4a3b-af7b-59c213aa6491}"
+        },
+        {
+            "_key": "SFX/ScopeRingStepSoft:timeline",
+            "_guid": "{1ce51022-3646-41f7-b8be-d67ced184575}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:audiofile",
+            "_guid": "{19932998-bef6-4497-93d3-0771b58e9f81}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:autoprops",
+            "_guid": "{6b271758-0d8c-4357-84f8-b21dbf161c82}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:event",
+            "_guid": "{eacbd60c-3b97-4e67-b1bf-9f6627a211ca}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:grouptrack",
+            "_guid": "{8057515d-fec9-4975-90ff-6da7fd828092}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:in_chain",
+            "_guid": "{9e97ba37-2231-4b5f-8560-503c19c0e051}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:in_fader",
+            "_guid": "{7daf03ff-85ac-41dd-92b6-b4cbc2ab9e15}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:in_panner",
+            "_guid": "{1e786868-9b3d-4293-8109-a7185d5f5c12}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:loopregion",
+            "_guid": "{57e0a676-2c98-48b8-b5a9-26315fae649e}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:markertrack",
+            "_guid": "{ea75c1a9-f317-4320-b0ea-d1842760ad35}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mastertrack",
+            "_guid": "{d256bd69-7d4c-48be-a8d5-fc90409afca6}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mg_chain",
+            "_guid": "{b3080472-cb81-4495-8520-15e89bb4c0ff}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mg_fader",
+            "_guid": "{41b3a745-0b87-4532-b9a3-f7d2541c1a5c}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mg_panner",
+            "_guid": "{86c0af4d-e6d1-4ce9-b1d1-4b5801f3639d}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mixer",
+            "_guid": "{6bbc104e-ad73-48b3-8880-52e6acd3f284}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mixergroup",
+            "_guid": "{48fa81dc-a259-4d1e-aa3c-b8c6ace724ce}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mixerinput",
+            "_guid": "{1bec2438-c5e3-4077-808d-8e1cd85cd5aa}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mixermaster",
+            "_guid": "{76854c10-dde0-4356-951c-8ffdc6be5a04}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mm_chain",
+            "_guid": "{ea4530b4-57f0-46e6-b30a-942029ed0072}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mm_fader",
+            "_guid": "{d6c8ee6e-444f-440b-be8c-e5626c64ae5f}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:mm_panner",
+            "_guid": "{56e7de5f-fd7d-4177-a799-85191a74d91d}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:sound",
+            "_guid": "{ad789d51-1a55-4444-a42d-b179a482318b}"
+        },
+        {
+            "_key": "SFX/ScopeSolved:timeline",
+            "_guid": "{c785b9c7-4e33-4ee0-9b79-bc6bff3104f6}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:audiofile",
+            "_guid": "{f3965cbf-e308-4409-8cf5-21891373d35c}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:autoprops",
+            "_guid": "{f4a13ac5-65a6-4131-8d90-b71542539545}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:event",
+            "_guid": "{9ecb2006-da76-4f1e-b405-d85a0025b4f5}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:grouptrack",
+            "_guid": "{7d7fc1eb-710d-40ff-a3cc-1f2ae64e1be3}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:in_chain",
+            "_guid": "{5ccf8b48-0ae3-4c9c-bfe4-931a48826698}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:in_fader",
+            "_guid": "{0f43d45c-d5fb-4981-bff1-9b58b810d1e1}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:in_panner",
+            "_guid": "{304523e8-3e74-4499-9ba6-7d18c293a148}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:loopregion",
+            "_guid": "{390c1e3a-2405-4f56-aa20-f1bbd3ace378}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:markertrack",
+            "_guid": "{c946e02b-8e9f-4303-8bdb-1cf20cd35567}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mastertrack",
+            "_guid": "{c6779f0f-e005-47d1-9dd4-8385acf29bd9}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mg_chain",
+            "_guid": "{6f5b95b8-3e82-49f3-a516-57adb50974f4}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mg_fader",
+            "_guid": "{4429557e-7a81-471b-a200-a00d01be08ac}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mg_panner",
+            "_guid": "{0d20fabe-8326-4c9b-bbae-09e3bcaaad31}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mixer",
+            "_guid": "{ae22720c-fb67-4e87-b84e-d7b9006642e5}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mixergroup",
+            "_guid": "{d8461196-0439-40bd-a28b-c10b15ba9a5f}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mixerinput",
+            "_guid": "{ce0c3d56-3869-433e-9e53-b41042c3925f}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mixermaster",
+            "_guid": "{3e8807fc-eb5a-4322-8cc2-256c2e4604e2}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mm_chain",
+            "_guid": "{82ceea58-d4e8-4e7d-ace1-d65af1eb89a0}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mm_fader",
+            "_guid": "{fb45c1fa-e95f-4584-aae4-eab20ffc9faf}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:mm_panner",
+            "_guid": "{9c757291-ae6d-46b5-acd4-b7e668032d41}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:sound",
+            "_guid": "{16bf2c55-a49d-40fd-a1e6-f70599d338e9}"
+        },
+        {
+            "_key": "SFX/ScopeTargetLit:timeline",
+            "_guid": "{524902bd-b4cb-422f-9927-aa92b06db315}"
+        },
+        {
+            "_key": "UI/ChatSend:audiofile",
+            "_guid": "{4c01527f-3554-4942-b52a-eec4c8f1156c}"
+        },
+        {
+            "_key": "UI/ChatSend:autoprops",
+            "_guid": "{d03c48fa-d1a0-4db5-857d-4c3df11e3851}"
+        },
+        {
+            "_key": "UI/ChatSend:event",
+            "_guid": "{fdd27eb1-ae94-4ea9-99d7-64e5560afd34}"
+        },
+        {
+            "_key": "UI/ChatSend:grouptrack",
+            "_guid": "{170703c5-50e6-4285-8b37-adf1a7812433}"
+        },
+        {
+            "_key": "UI/ChatSend:in_chain",
+            "_guid": "{cdc245e0-eaac-46c1-94aa-849657be876d}"
+        },
+        {
+            "_key": "UI/ChatSend:in_fader",
+            "_guid": "{18fb2185-0176-4947-bda8-2c831f66c496}"
+        },
+        {
+            "_key": "UI/ChatSend:in_panner",
+            "_guid": "{fd189e08-1ef9-45bc-b09e-0e8442642be2}"
+        },
+        {
+            "_key": "UI/ChatSend:loopregion",
+            "_guid": "{8ffcc4c1-b9d1-4a3f-bba9-1d4d34e881b8}"
+        },
+        {
+            "_key": "UI/ChatSend:markertrack",
+            "_guid": "{2c1324f0-cf70-49f8-9373-5a96589df932}"
+        },
+        {
+            "_key": "UI/ChatSend:mastertrack",
+            "_guid": "{f465a4d2-6ce3-4306-8165-22022252bfc7}"
+        },
+        {
+            "_key": "UI/ChatSend:mg_chain",
+            "_guid": "{151425c2-6f8f-4efe-9afe-c6943228745d}"
+        },
+        {
+            "_key": "UI/ChatSend:mg_fader",
+            "_guid": "{72fcb55a-a186-4ca8-89fe-5fa46f8d15a6}"
+        },
+        {
+            "_key": "UI/ChatSend:mg_panner",
+            "_guid": "{3815e719-c6b7-477c-9f7b-13e6c15473ec}"
+        },
+        {
+            "_key": "UI/ChatSend:mixer",
+            "_guid": "{3669b206-22cd-4bec-9c32-ab2cebe8b210}"
+        },
+        {
+            "_key": "UI/ChatSend:mixergroup",
+            "_guid": "{81cfb9d4-f869-4805-9fd5-a4ff52978579}"
+        },
+        {
+            "_key": "UI/ChatSend:mixerinput",
+            "_guid": "{3bbdbb97-3f00-47a3-84bf-7542f9bd00af}"
+        },
+        {
+            "_key": "UI/ChatSend:mixermaster",
+            "_guid": "{0a04b446-8bcc-466d-9aa0-1c7a49ac1bd1}"
+        },
+        {
+            "_key": "UI/ChatSend:mm_chain",
+            "_guid": "{76963514-e5eb-4476-b764-dd8e91cc884f}"
+        },
+        {
+            "_key": "UI/ChatSend:mm_fader",
+            "_guid": "{d57629c8-794f-4194-b0d3-1ffd5f0fd042}"
+        },
+        {
+            "_key": "UI/ChatSend:mm_panner",
+            "_guid": "{9870e02f-db96-4fe2-a63e-e7fb3588b383}"
+        },
+        {
+            "_key": "UI/ChatSend:sound",
+            "_guid": "{3567ec74-9f24-41a7-a2ff-3c363d3a7b4c}"
+        },
+        {
+            "_key": "UI/ChatSend:timeline",
+            "_guid": "{f1ad3293-6387-42cc-8994-2a9cc650a3c7}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:audiofile",
+            "_guid": "{a12ab520-a0b8-4c80-bfa2-9189c4624c7a}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:autoprops",
+            "_guid": "{6822e94b-c5dd-4cf7-9d0b-cb5112df1615}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:event",
+            "_guid": "{3b9b26ec-6480-470d-b5f5-ef641be77cbb}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:grouptrack",
+            "_guid": "{e37f9f2a-a0e3-4dd7-86cd-50721fe136e6}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:in_chain",
+            "_guid": "{d3276ee5-f1ba-4d0f-a403-bc6e38fec597}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:in_fader",
+            "_guid": "{813132dc-b4a3-4caf-ae29-96e7ab7e28fe}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:in_panner",
+            "_guid": "{29950818-e34d-4ebf-a7ad-d9a7f068822d}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:loopregion",
+            "_guid": "{1e35a47a-e1f1-40bb-83cc-2cf5bbeae947}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:markertrack",
+            "_guid": "{acb60a1f-b1ca-46bd-a45d-698f05d5ece5}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mastertrack",
+            "_guid": "{fde7ebed-bec3-4baa-88de-8f9dc50d8553}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mg_chain",
+            "_guid": "{beb1ac8a-6a2f-496a-a06c-6682eb23a7fc}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mg_fader",
+            "_guid": "{425105b2-bfc6-414a-b557-8b06f3f4e02a}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mg_panner",
+            "_guid": "{8aab5e15-4adf-44fb-8cce-d2c81a6a4b29}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mixer",
+            "_guid": "{8ce78eb1-46cb-4125-ac32-25f15e31424f}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mixergroup",
+            "_guid": "{1a252889-02f1-40f2-8b28-2203d4feffa0}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mixerinput",
+            "_guid": "{ea224ee2-eda0-438f-8c63-1eeea2cee3ff}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mixermaster",
+            "_guid": "{d6f13cb1-aa3f-459d-ab01-2c5f3e6c3a99}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mm_chain",
+            "_guid": "{c6d48ff7-9704-4684-a00f-fee4341e17e1}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mm_fader",
+            "_guid": "{33068721-1daf-4b35-9be4-cde3339b6610}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:mm_panner",
+            "_guid": "{0c59bd23-7814-4221-89f6-a07be3ce4478}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:sound",
+            "_guid": "{421a1f11-1138-4df6-8f75-9c5879f0234b}"
+        },
+        {
+            "_key": "UI/DeskBinOpen:timeline",
+            "_guid": "{abf93d7e-e393-4366-8d23-b13ebd2b42b0}"
+        },
+        {
+            "_key": "UI/DeskClick:audiofile",
+            "_guid": "{5365f3bc-090a-4921-a555-02456caf2909}"
+        },
+        {
+            "_key": "UI/DeskClick:autoprops",
+            "_guid": "{dd54446a-b369-4dd9-b4f3-9e59b4dd7575}"
+        },
+        {
+            "_key": "UI/DeskClick:event",
+            "_guid": "{bdc31e5d-3743-47c3-aa8b-ac84f7bd6615}"
+        },
+        {
+            "_key": "UI/DeskClick:grouptrack",
+            "_guid": "{eac899a7-c6b9-4d88-8f61-3c27975a0ad0}"
+        },
+        {
+            "_key": "UI/DeskClick:in_chain",
+            "_guid": "{884584e4-7eeb-47c7-a41a-5a7b2fcf43f2}"
+        },
+        {
+            "_key": "UI/DeskClick:in_fader",
+            "_guid": "{d451ac19-3664-4722-8449-1ea99f14e4d7}"
+        },
+        {
+            "_key": "UI/DeskClick:in_panner",
+            "_guid": "{ff6fe126-c4d5-43c8-9ecd-6c21fed667f2}"
+        },
+        {
+            "_key": "UI/DeskClick:loopregion",
+            "_guid": "{a1ac0233-7dd4-4aba-b2ef-ed9bf7171e42}"
+        },
+        {
+            "_key": "UI/DeskClick:markertrack",
+            "_guid": "{f3f241c8-c612-4b28-b710-ed098a06d3a1}"
+        },
+        {
+            "_key": "UI/DeskClick:mastertrack",
+            "_guid": "{17e2a239-dca9-4037-8988-4307ceb88d83}"
+        },
+        {
+            "_key": "UI/DeskClick:mg_chain",
+            "_guid": "{844b588a-9ca8-493a-b0c6-b5f0380c32d0}"
+        },
+        {
+            "_key": "UI/DeskClick:mg_fader",
+            "_guid": "{3e029e55-d4ad-4143-a240-94e5e1955dbb}"
+        },
+        {
+            "_key": "UI/DeskClick:mg_panner",
+            "_guid": "{41a4cdbe-74be-4b7e-abc6-d54a46cbe3e2}"
+        },
+        {
+            "_key": "UI/DeskClick:mixer",
+            "_guid": "{b19dc734-ce36-4c37-a24c-bedf22bf56db}"
+        },
+        {
+            "_key": "UI/DeskClick:mixergroup",
+            "_guid": "{f524f4a8-691d-4a2c-a6ca-d8c0bfea3fbe}"
+        },
+        {
+            "_key": "UI/DeskClick:mixerinput",
+            "_guid": "{78f8bf77-737a-4812-ab31-5dc2a8108891}"
+        },
+        {
+            "_key": "UI/DeskClick:mixermaster",
+            "_guid": "{1c770163-4726-479f-a9b9-bd6aa84a8c9c}"
+        },
+        {
+            "_key": "UI/DeskClick:mm_chain",
+            "_guid": "{440df3e7-1997-400f-b281-72ab864b3866}"
+        },
+        {
+            "_key": "UI/DeskClick:mm_fader",
+            "_guid": "{85ca1939-8396-4188-8b3e-1d62e4b52611}"
+        },
+        {
+            "_key": "UI/DeskClick:mm_panner",
+            "_guid": "{b31a338d-655d-427d-9d23-84de6e01fd50}"
+        },
+        {
+            "_key": "UI/DeskClick:sound",
+            "_guid": "{c9a07f67-8f0f-4f96-9fc6-1876cd96832b}"
+        },
+        {
+            "_key": "UI/DeskClick:timeline",
+            "_guid": "{97cedd21-8f0d-4d69-83f2-5ef05894cd97}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:audiofile",
+            "_guid": "{36de44c5-be26-43c3-b89a-80af806d08cf}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:autoprops",
+            "_guid": "{5960a1d5-d8e3-46ec-805d-9e6ac7e63aea}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:event",
+            "_guid": "{b87788d8-8252-4efb-b8d5-0cda9be233e1}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:grouptrack",
+            "_guid": "{5fb43b28-31c5-42ab-8db0-5ffb9d98fd37}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:in_chain",
+            "_guid": "{4608329d-7c48-4e26-9595-09ef599d2e66}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:in_fader",
+            "_guid": "{3cd9d14f-2ad7-4144-8b38-ab55b73c51b3}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:in_panner",
+            "_guid": "{082dc370-a603-4562-a7d7-201b531d8a26}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:loopregion",
+            "_guid": "{73f58280-1198-4b28-962a-43afa4d99e45}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:markertrack",
+            "_guid": "{dd95b28c-5397-4f3f-bd62-5704f955da8f}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mastertrack",
+            "_guid": "{cbfe4600-1ebd-4ba7-b1ea-a43b4244de08}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mg_chain",
+            "_guid": "{6996ea93-084f-4893-bf56-3ece99e986a2}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mg_fader",
+            "_guid": "{65a92c66-534a-4ff3-ac87-1c046bdf403f}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mg_panner",
+            "_guid": "{4a1fcc3c-de6c-4630-8e85-8c47aba7acb8}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mixer",
+            "_guid": "{fa152f59-4df1-47e3-b86b-ec698c8f1cfa}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mixergroup",
+            "_guid": "{57942ac7-4388-412a-bc59-05da105835ac}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mixerinput",
+            "_guid": "{e47ce1ce-93cf-4822-8c5a-a5554b46eec6}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mixermaster",
+            "_guid": "{72f42e64-0d26-47d4-a480-5b0bd7bd51b3}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mm_chain",
+            "_guid": "{8b65c9a4-f544-4789-bdbd-2464304b3658}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mm_fader",
+            "_guid": "{9945a69b-d0be-4a70-a6a8-03965b6224ad}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:mm_panner",
+            "_guid": "{5466ce7b-7677-4340-ba90-e4486b138ed7}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:sound",
+            "_guid": "{f9e556c4-8b71-40d9-863b-7cc97c2dad83}"
+        },
+        {
+            "_key": "UI/DeskDocOpen:timeline",
+            "_guid": "{a2237309-0eca-42b3-9870-8272da57b630}"
+        },
+        {
+            "_key": "UI/DeskMouse:audiofile",
+            "_guid": "{f3285fa7-52d7-4481-b9e7-ea890e8ba463}"
+        },
+        {
+            "_key": "UI/DeskMouse:autoprops",
+            "_guid": "{f9351a3f-a2c0-4196-a956-5dde973fe8ce}"
+        },
+        {
+            "_key": "UI/DeskMouse:event",
+            "_guid": "{2f34159d-61a2-4eee-ae07-2ccc6735e7fd}"
+        },
+        {
+            "_key": "UI/DeskMouse:grouptrack",
+            "_guid": "{a10ce523-3964-4b2a-af6d-a5abee276e2e}"
+        },
+        {
+            "_key": "UI/DeskMouse:in_chain",
+            "_guid": "{1eb9de4e-4a8e-40a3-9275-05651dbcb62f}"
+        },
+        {
+            "_key": "UI/DeskMouse:in_fader",
+            "_guid": "{f7220ea8-04a1-4cb7-9fe6-fdc6569f298b}"
+        },
+        {
+            "_key": "UI/DeskMouse:in_panner",
+            "_guid": "{c3d3093d-770f-4d01-934d-d889ac93ed9c}"
+        },
+        {
+            "_key": "UI/DeskMouse:loopregion",
+            "_guid": "{c180fb4b-8673-451c-ad08-aae51f0b3c49}"
+        },
+        {
+            "_key": "UI/DeskMouse:markertrack",
+            "_guid": "{0647ac29-d908-4c5c-8a66-b5ef57b26f95}"
+        },
+        {
+            "_key": "UI/DeskMouse:mastertrack",
+            "_guid": "{a56f98d1-0534-4ee0-8604-ca212dd61136}"
+        },
+        {
+            "_key": "UI/DeskMouse:mg_chain",
+            "_guid": "{69da7fe8-280b-44da-b7e3-e5084adf73f5}"
+        },
+        {
+            "_key": "UI/DeskMouse:mg_fader",
+            "_guid": "{eb8f0bef-d60b-4757-8831-888ee8e120dc}"
+        },
+        {
+            "_key": "UI/DeskMouse:mg_panner",
+            "_guid": "{78f21f42-970c-49ce-bb51-8fabf2f3924f}"
+        },
+        {
+            "_key": "UI/DeskMouse:mixer",
+            "_guid": "{99d06e2a-3aaa-4131-a36c-e01982f06dc4}"
+        },
+        {
+            "_key": "UI/DeskMouse:mixergroup",
+            "_guid": "{2666cf6f-746b-4fe3-8db9-70f81a3f5e52}"
+        },
+        {
+            "_key": "UI/DeskMouse:mixerinput",
+            "_guid": "{1e6304d3-a363-4e56-bd3b-6e062ae1da7e}"
+        },
+        {
+            "_key": "UI/DeskMouse:mixermaster",
+            "_guid": "{d7212b62-79ed-4bff-8f09-e1373b945f08}"
+        },
+        {
+            "_key": "UI/DeskMouse:mm_chain",
+            "_guid": "{12727a8f-c033-4d26-89cf-62726004698b}"
+        },
+        {
+            "_key": "UI/DeskMouse:mm_fader",
+            "_guid": "{fd1983da-74e7-496e-90ee-5cca34fff7d4}"
+        },
+        {
+            "_key": "UI/DeskMouse:mm_panner",
+            "_guid": "{0bb6fcfc-5278-4ffa-a20d-69f718590ec0}"
+        },
+        {
+            "_key": "UI/DeskMouse:sound",
+            "_guid": "{63087aa4-28b1-40ec-87af-d9dc6d96873b}"
+        },
+        {
+            "_key": "UI/DeskMouse:timeline",
+            "_guid": "{5a58e63a-1e75-4c71-a91e-a6b38df185d4}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:audiofile",
+            "_guid": "{6f7d042e-c3a0-420e-a258-2cac4d3b3736}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:autoprops",
+            "_guid": "{79451869-1cd2-4584-b5a2-202b1af5cf4e}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:event",
+            "_guid": "{cbde63c4-b5ba-4d58-ab96-c05d8c946912}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:grouptrack",
+            "_guid": "{9c6cf601-7088-42db-986a-a296f94d3532}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:in_chain",
+            "_guid": "{b14c1dbb-df4f-4d25-bae9-acceed0a19f0}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:in_fader",
+            "_guid": "{c3c79daa-9565-4bfd-a063-9975868ad994}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:in_panner",
+            "_guid": "{ef2e58f8-25b2-4f7e-bc57-0656a85ab8b3}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:loopregion",
+            "_guid": "{59dcd01e-830a-441a-a316-5e5f06405e53}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:markertrack",
+            "_guid": "{8ec41ece-503f-421e-bcf2-f1dbf694da99}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mastertrack",
+            "_guid": "{30ffdef5-cdaf-466c-b9d2-2c04b9b232cf}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mg_chain",
+            "_guid": "{0dea9823-8b5d-4a65-bd20-dffe0176cd56}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mg_fader",
+            "_guid": "{4a63fe0c-84ec-4e0b-9fd3-180fddf7ce39}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mg_panner",
+            "_guid": "{d31d1d98-177c-4a65-9515-0b29aae252a6}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mixer",
+            "_guid": "{ee78fa88-0708-4019-9edf-0b3ff386c98d}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mixergroup",
+            "_guid": "{536bf0e7-7c64-4910-9a49-154398403fa8}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mixerinput",
+            "_guid": "{7aa5a195-4fac-4eb2-b218-fdaf7973f2f5}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mixermaster",
+            "_guid": "{d473c19b-6289-4e39-baa8-42639260aec8}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mm_chain",
+            "_guid": "{8785ee29-43fc-4064-abcc-da71f7f1c059}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mm_fader",
+            "_guid": "{1e45a548-7059-4bb7-88e9-142fccc6f46d}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:mm_panner",
+            "_guid": "{827164ce-becd-457e-87cb-70c382839d9c}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:sound",
+            "_guid": "{fd7fd58b-a764-4d3e-ae07-406d366c0bb7}"
+        },
+        {
+            "_key": "UI/DeskWindowClose:timeline",
+            "_guid": "{d4af7ffb-9805-4e2d-9040-dd6e437418aa}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:audiofile",
+            "_guid": "{2a9aadf2-146d-4a8b-8f3b-6a437ad875af}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:autoprops",
+            "_guid": "{7cfb155c-345f-44e6-a729-203727d4fb69}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:event",
+            "_guid": "{3028be90-a9db-4e96-a035-d7bcec53b34f}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:grouptrack",
+            "_guid": "{870a8da1-cae2-444f-9a0f-832d0c5ece4d}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:in_chain",
+            "_guid": "{fb20eb4b-3fbb-41f5-bc8e-a64c1af245dc}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:in_fader",
+            "_guid": "{6156843d-99af-43ba-adcc-422fd828a3dc}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:in_panner",
+            "_guid": "{9c153ba4-2dfb-44d9-92e0-b28705454d45}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:loopregion",
+            "_guid": "{8650e4c5-dc29-47dd-98e1-90bf9c5e9aba}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:markertrack",
+            "_guid": "{3a497575-3ae5-4f31-869d-32caa8cd3915}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mastertrack",
+            "_guid": "{85f03687-4f9a-4e77-9cea-8a4eb3213724}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mg_chain",
+            "_guid": "{b973f70b-8e81-41db-b209-4651a65b7b8d}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mg_fader",
+            "_guid": "{12374f54-fd8b-4c07-bdc2-d1bae8bf0180}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mg_panner",
+            "_guid": "{756dd578-d645-4781-aa57-77154f43ffe2}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mixer",
+            "_guid": "{9eee30c4-4642-488b-918c-e32f5b242d47}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mixergroup",
+            "_guid": "{bc9aaa6a-a251-45b2-b684-8596b8cd3ebb}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mixerinput",
+            "_guid": "{6aff03ed-7694-420c-9418-c0624a3ef507}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mixermaster",
+            "_guid": "{7697207b-1093-45f0-9b3c-9a15a6d43560}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mm_chain",
+            "_guid": "{1228d92e-faf3-4c91-a5a8-bab57124ae50}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mm_fader",
+            "_guid": "{6359afe5-8237-4d86-8109-879babf2e009}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:mm_panner",
+            "_guid": "{a9e73f46-ca58-4ece-9a91-1350626dd46d}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:sound",
+            "_guid": "{8df5b5e9-4add-4da2-9a69-9abaf98a381a}"
+        },
+        {
+            "_key": "UI/DeskWindowOpen:timeline",
+            "_guid": "{34616362-9d46-470e-9b45-f4713c65b255}"
+        },
+        {
+            "_key": "asset:Licensed/Imported/",
+            "_guid": "{7e19ac79-96d6-454e-b4c8-5b39123e4020}"
+        },
+        {
+            "_key": "asset:Licensed/Imported/AMB/",
+            "_guid": "{857631e3-1251-4fc1-8ebb-d80486e1187c}"
+        },
+        {
+            "_key": "asset:Licensed/Imported/BGM/",
+            "_guid": "{12ef709d-f787-4ed9-bb95-04da709d27b0}"
+        },
+        {
+            "_key": "asset:Licensed/Imported/SFX/",
+            "_guid": "{bf555e55-7714-4d87-82e2-a94b009a8c8d}"
+        },
+        {
+            "_key": "asset:Licensed/Imported/UI/",
+            "_guid": "{06d884ec-f98b-43be-a0d5-11ec2be17830}"
+        }
+    ]
+}

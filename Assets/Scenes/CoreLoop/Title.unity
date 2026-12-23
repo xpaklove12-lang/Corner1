@@ -320,7 +320,7 @@ MonoBehaviour:
   _titleLabel: {fileID: 1000000064}
   _startLabel: {fileID: 1000000084}
   _optionsLabel: {fileID: 1000000209}
-  _firstScene: Intro
+  _firstScene: Investigation
   _title: scene.titlescreen.title.0
   _startText: scene.titlescreen.start.0
   _optionsText: scene.titlescreen.options.0

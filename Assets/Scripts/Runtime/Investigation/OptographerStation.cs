@@ -65,6 +65,8 @@ namespace EyeMaze
 
         void Update()
         {
+            // 카메라가 향하는 곳이 컴퓨터 화면, 확대한 렌즈, 장비 앞 가운데 어디인지 알려 방 소리와 음악의 크기를 맞춘다.
+            InvestigationAmbience.Focus(_destination == View.Monitor, _puzzle.InScope, _destination == View.Device || _destination == View.Scope);
             if (OptionsWindow.BlocksInput) return;
             if (_current != _destination)
             {
@@ -196,6 +198,8 @@ namespace EyeMaze
             _destination = destination;
             _elapsed = 0f;
             EnableControls(false);
+            // 렌즈로 바로 다가갈 때도 직접 확대할 때와 같은 소리를 낸다.
+            if (_approachLens) _puzzle.PlayScopeOpen();
             if (_current == destination) EnableControls(destination == View.Device || destination == View.Scope);
         }
 

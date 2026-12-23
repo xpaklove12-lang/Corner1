@@ -312,6 +312,8 @@ namespace EyeMaze
         public void ConfirmSend()
         {
             Back();
+            // 파일을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             StartTransfer(Transfer.Sending, _fileTitle.text);
         }
 
@@ -343,6 +345,8 @@ namespace EyeMaze
             if (message.Length == 0) return;
             Append(CaseChatLog.Outgoing(message));
             _log.Latest();
+            // 글을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             _input.text = "";
         }
 

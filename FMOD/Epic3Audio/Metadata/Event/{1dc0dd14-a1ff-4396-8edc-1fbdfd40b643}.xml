@@ -98,7 +98,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{d76dfc95-55b2-4721-9642-72cbb01c2464}">
 		<property name="volume">
-			<value>-7.5</value>
+			<value>-16</value>
 		</property>
 		<property name="name">
 			<value>FragmentPick</value>

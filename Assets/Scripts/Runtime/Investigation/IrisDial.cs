@@ -19,7 +19,7 @@ namespace EyeMaze
         private readonly float[] _from;
         private readonly float[] _elapsed;
         private readonly bool[] _settled;
-        private bool _bent;
+        private int _bends;
         private bool _split;
 
         internal bool Turning { get; private set; }
@@ -97,23 +97,25 @@ namespace EyeMaze
                 if (_turns[i] != _goals[i]) Turning = true;
             }
             Trace();
-            if (!_split && Rays[0].Split) GameSound.Play(SoundCue.SoulWarp, 0.35f);
+            // 빛이 갈라지기 시작한 순간에만 프리즘 소리를 낸다.
+            if (!_split && Rays[0].Split) GameSound.Play(SoundCue.ScopePrismSplit);
             _split = Rays[0].Split;
         }
 
         /// <summary>정지한 광선의 굴절과 표적을 직전 결과와 비교하고 play가 켜져 있으면 새 연결음을 재생한다.</summary>
         internal void Settle(bool play)
         {
-            bool bent = false;
-            for (int i = 0; i < RayCount; i++) bent |= Rays[i].Bend.HasValue;
+            int bends = 0;
+            for (int i = 0; i < RayCount; i++) if (Rays[i].Bend.HasValue) bends++;
             bool hit = false;
             for (int i = 0; i < Lit.Length; i++) hit |= Lit[i] && !_settled[i];
-            if (play && !Complete)
+            if (play)
             {
-                if (bent && !_bent) GameSound.Play(SoundCue.SoulWarp, 0.45f);
-                else if (hit) GameSound.Play(SoundCue.SoulLand, 0.6f);
+                if (bends > _bends) GameSound.Play(SoundCue.ScopeDeflect);
+                // 마지막 표적도 켜지는 소리를 내고, 판 완성 소리가 그 뒤를 잇는다.
+                if (hit) GameSound.Play(SoundCue.ScopeTargetLit);
             }
-            _bent = bent;
+            _bends = bends;
             Array.Copy(Lit, _settled, Lit.Length);
         }
 

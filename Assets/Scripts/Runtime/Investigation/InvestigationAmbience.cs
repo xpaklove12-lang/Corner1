@@ -1,0 +1,45 @@
+namespace EyeMaze
+{
+    /// <summary>
+    /// 수사실에 깔리는 소리를 판독 화면, 보고 있는 곳, 수사 진행에 맞춰 바꾼다. 방 소리(바람, 컴퓨터, 형광등)와 수사실 음악은 소리 설정의 씬 시작 칸이 깐다.
+    /// </summary>
+    internal static class InvestigationAmbience
+    {
+        /// <summary>
+        /// 판독 화면이 열리면 데이터 흐름 소리 하나를 깐다. 이미 깔려 있는 소리는 처음부터 다시 틀지 않는다.
+        /// withMusic(범행지를 넘기기 전인지)을 사용하며, 참이면 판독 음악도 깐다. 판독 음악은 수사실 음악과 함께 돌고 어느 쪽이 들리는지는 줄임 단계가 정한다.
+        /// </summary>
+        internal static void OpenScope(bool withMusic)
+        {
+            GameSound.StartLoop(SoundLoop.ScopeData);
+            if (withMusic) GameSound.StartLoop(SoundLoop.InvestigationMusic);
+        }
+
+        /// <summary>
+        /// 판독 화면이 닫히면 데이터 흐름 소리를 줄여 끈다. 음악은 그대로 둔다.
+        /// 입력값은 없으며, 깔리는 소리를 바꾼다.
+        /// </summary>
+        internal static void CloseScope()
+        {
+            GameSound.StopLoop(SoundLoop.ScopeData);
+        }
+
+        /// <summary>
+        /// 지금 들여다보는 곳에 맞춰 방 소리와 음악의 크기를 바꾼다. 컴퓨터 화면, 판독 화면, 장비 앞, 자리 순으로 고르며, 판독 화면 안팎에 따라 들리는 음악이 바뀐다.
+        /// onScreen(컴퓨터 화면이 켜졌는지), inScope(판독 화면 안인지), atDevice(장비 앞인지)를 사용하며, 깔리는 소리의 줄임 단계를 바꾼다.
+        /// </summary>
+        internal static void Focus(bool onScreen, bool inScope, bool atDevice)
+        {
+            GameSound.SetLoopDim(onScreen ? LoopDim.Screen : inScope ? LoopDim.Scope : atDevice ? LoopDim.Near : LoopDim.None);
+        }
+
+        /// <summary>
+        /// 깔려 있던 판독 음악을 소리 설정에 정한 시간 동안 줄여 끈다. 수사실 음악은 씬이 끝날 때까지 그대로 둔다.
+        /// 입력값은 없으며, 깔리는 소리를 바꾼다.
+        /// </summary>
+        internal static void EndMusic()
+        {
+            GameSound.StopLoop(SoundLoop.InvestigationMusic);
+        }
+    }
+}

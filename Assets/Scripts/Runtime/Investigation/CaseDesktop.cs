@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 using TMPro;
 
@@ -64,6 +65,8 @@ namespace EyeMaze
         void Start()
         {
             _handover.Prepare();
+            // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
+            foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
             _handoverWindow.Open(Strings.Get("case.net"));
             Raise(_handoverWindow);
         }
@@ -124,11 +127,13 @@ namespace EyeMaze
         /// <summary>창 window가 메뉴에 가리지 않고 화면의 맨 앞에 있으면 참을 반환한다.</summary>
         private bool IsFront(DesktopWindow window) => _station.DesktopReady && Front == window && !_menu.activeSelf;
 
-        /// <summary>마우스로 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
+        /// <summary>마우스 왼쪽 단추를 누르면 클릭 소리를 내고 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
         private void RaisePressed()
         {
             Mouse mouse = Mouse.current;
             if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
+            // 컴퓨터 화면을 보는 동안 마우스 왼쪽 단추를 누를 때마다 실제 마우스 클릭 소리를 낸다.
+            GameSound.Play(SoundCue.DeskMouse);
             RaiseAt(mouse.position.ReadValue());
         }
 
@@ -184,6 +189,8 @@ namespace EyeMaze
         public void OpenMessenger()
         {
             if (_handover.Pending) _handover.Connect();
+            // 메신저 창이 뜨는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_handover.Pending ? _handoverWindow : _messengerWindow, Strings.Get("case.net"));
         }
 
@@ -202,6 +209,8 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
+            // 수사 사진 창이 뜨는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photoWindow, Strings.Get("case.photos"));
             _reader.ShowFiles();
         }
@@ -214,6 +223,8 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
+            // 신원 확인 창이 뜨는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
         }
 
@@ -245,6 +256,8 @@ namespace EyeMaze
             _documentIndex = index;
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
+            // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
+            GameSound.Play(OpenCue(key));
             ShowWindow(_documentWindow, Strings.Get(key == "case.profile" ? "case.files" : key));
             WriteDocument(key);
         }
@@ -270,7 +283,12 @@ namespace EyeMaze
         public void MinimizeWindow() => Hide(Front, false);
 
         /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
-        public void CloseWindow() => Hide(Front, true);
+        public void CloseWindow()
+        {
+            // 창이 닫히는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowClose);
+            Hide(Front, true);
+        }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
         private void Hide(DesktopWindow window, bool close)
@@ -296,6 +314,18 @@ namespace EyeMaze
         {
             HideMenu();
             _reader.HideFiles();
+        }
+
+        /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
+        private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
+
+        /// <summary>바탕 화면에서 여는 항목에 맞는 소리 신호를 고른다. 항목의 글 키 key를 사용하며, 낼 신호를 반환한다.</summary>
+        private static SoundCue OpenCue(string key)
+        {
+            if (key == "case.bin") return SoundCue.DeskBinOpen;
+            if (key == "case.mail") return SoundCue.DeskMailOpen;
+            if (key == "case.files" || key == "case.profile") return SoundCue.DeskDocOpen;
+            return SoundCue.DeskDriveOpen;
         }
     }
 }

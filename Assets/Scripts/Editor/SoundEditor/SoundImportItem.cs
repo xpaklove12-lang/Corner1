@@ -27,6 +27,8 @@ namespace EyeMaze
         public int SampleRate { get; set; }
         public double Seconds { get; set; }
         public bool Loop { get; set; }
+        /// <summary>반복 구간이 시작하는 지점(초). 0이면 처음부터 끝까지 돌고, 0보다 크면 그 앞부분은 처음 한 번만 난다</summary>
+        public double LoopStartSeconds { get; set; }
         public int SourceIndex { get; set; }
         public string Origin { get; set; } = "";
         public string License { get; set; } = "";

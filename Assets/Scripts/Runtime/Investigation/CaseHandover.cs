@@ -164,6 +164,8 @@ namespace EyeMaze
             _history.Add(CaseChatLog.Outgoing(_draft.text));
             _log.Show(_history, true);
             _sent++;
+            // 답장을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             ReceivePage();
         }
     }

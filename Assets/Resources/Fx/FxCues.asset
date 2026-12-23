@@ -174,11 +174,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 96411534
-            Data2: 1285061307
-            Data3: -669607276
-            Data4: 1770802984
-          Path: event:/SFX/CapsuleOpen
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -253,11 +253,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: -1104900318
-            Data2: 1304794611
-            Data3: 1952090545
-            Data4: 1622118948
-          Path: event:/AMB/CryoBed
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1
         _sceneBase: 1
@@ -329,11 +329,11 @@ MonoBehaviour:
         _mode: 1
         _event:
           Guid:
-            Data1: -1104900318
-            Data2: 1304794611
-            Data3: 1952090545
-            Data4: 1622118948
-          Path: event:/AMB/CryoBed
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1.4
         _sceneBase: 1
@@ -405,11 +405,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: 15064248
-            Data2: 1215436014
-            Data3: 881601164
-            Data4: -1264550958
-          Path: event:/AMB/RoomEngine
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1.4
         _sceneBase: 1
@@ -481,11 +481,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: 481526874
-            Data2: 1129201666
-            Data3: -79473000
-            Data4: -151615758
-          Path: event:/AMB/RoomAir
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1.4
         _sceneBase: 1
@@ -556,11 +556,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 595673285
-            Data2: 1080021523
-            Data3: 1407225222
-            Data4: -1779440776
-          Path: event:/SFX/DoorOpen
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -634,11 +634,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 1023317826
-            Data2: 1215411566
-            Data3: 827073714
-            Data4: 139688269
-          Path: event:/SFX/ChairSit
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -712,11 +712,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 1941350958
-            Data2: 1281938961
-            Data3: -310898775
-            Data4: -2020548721
-          Path: event:/SFX/Dive
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -791,11 +791,11 @@ MonoBehaviour:
         _mode: 1
         _event:
           Guid:
-            Data1: 15064248
-            Data2: 1215436014
-            Data3: 881601164
-            Data4: -1264550958
-          Path: event:/AMB/RoomEngine
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 0.1
         _sceneBase: 1
@@ -867,11 +867,11 @@ MonoBehaviour:
         _mode: 1
         _event:
           Guid:
-            Data1: 481526874
-            Data2: 1129201666
-            Data3: -79473000
-            Data4: -151615758
-          Path: event:/AMB/RoomAir
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 0.1
         _sceneBase: 1
@@ -943,11 +943,11 @@ MonoBehaviour:
         _mode: 1
         _event:
           Guid:
-            Data1: 15064248
-            Data2: 1215436014
-            Data3: 881601164
-            Data4: -1264550958
-          Path: event:/AMB/RoomEngine
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1.5
         _sceneBase: 1
@@ -1019,11 +1019,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: 505559845
-            Data2: 1282292469
-            Data3: -602359134
-            Data4: -945209331
-          Path: event:/BGM/Maze
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 0.5
         _duckLevel: 0.4
@@ -1096,11 +1096,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: -882916348
-            Data2: 1110272227
-            Data3: -2035826769
-            Data4: -1821033819
-          Path: event:/AMB/MazeHeartbeat
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 0.5
         _sceneBase: 1
@@ -1171,11 +1171,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1401773713
-            Data2: 1208384001
-            Data3: -552366158
-            Data4: 1929663845
-          Path: event:/SFX/PupilBeat
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1249,11 +1249,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 890081070
-            Data2: 1336224476
-            Data3: 1038875312
-            Data4: 971822374
-          Path: event:/SFX/LayerForm
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1327,11 +1327,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 2097761105
-            Data2: 1236179532
-            Data3: 1699438779
-            Data4: 1745833628
-          Path: event:/SFX/SoulAppear
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1405,11 +1405,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -2050246559
-            Data2: 1321387883
-            Data3: -1847440476
-            Data4: -226982210
-          Path: event:/SFX/PupilCrack
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1483,11 +1483,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -611264381
-            Data2: 1200794764
-            Data3: 1760289700
-            Data4: 802687340
-          Path: event:/SFX/PupilBreak
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1561,11 +1561,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 2077845614
-            Data2: 1198136436
-            Data3: 702013853
-            Data4: 1514995790
-          Path: event:/SFX/MazeRipple
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1639,11 +1639,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -925061796
-            Data2: 1189994608
-            Data3: -1175581302
-            Data4: -1714062008
-          Path: event:/SFX/PupilReseal
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1795,11 +1795,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 1341785506
-            Data2: 1080182358
-            Data3: 1147609495
-            Data4: 690270043
-          Path: event:/SFX/OrbSpiral
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1873,11 +1873,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1359832501
-            Data2: 1116299986
-            Data3: -1153321297
-            Data4: 367727385
-          Path: event:/SFX/OrbMerge
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -1952,11 +1952,11 @@ MonoBehaviour:
         _mode: 0
         _event:
           Guid:
-            Data1: 15064248
-            Data2: 1215436014
-            Data3: 881601164
-            Data4: -1264550958
-          Path: event:/AMB/RoomEngine
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _fadeSeconds: 1.4
         _sceneBase: 1
@@ -2027,11 +2027,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 2012021237
-            Data2: 1183828151
-            Data3: -749297755
-            Data4: 33410829
-          Path: event:/UI/RecordType
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2105,11 +2105,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1725095312
-            Data2: 1241873494
-            Data3: 876706177
-            Data4: -1315691127
-          Path: event:/SFX/FingerTap
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2183,11 +2183,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1134683364
-            Data2: 1229550037
-            Data3: -1472877418
-            Data4: 1391173648
-          Path: event:/SFX/Sigh
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2261,11 +2261,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1725095312
-            Data2: 1241873494
-            Data3: 876706177
-            Data4: -1315691127
-          Path: event:/SFX/FingerTap
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2339,11 +2339,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1657693952
-            Data2: 1172630497
-            Data3: 607601567
-            Data4: -1807273994
-          Path: event:/SFX/DeadSwitch
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2417,11 +2417,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: 1308466157
-            Data2: 1239237952
-            Data3: -999166301
-            Data4: -1534813177
-          Path: event:/SFX/FootstepsOutside
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0
@@ -2495,11 +2495,11 @@ MonoBehaviour:
           m_RotationOrder: 4
         _event:
           Guid:
-            Data1: -1068281341
-            Data2: 1273814036
-            Data3: 1277712025
-            Data4: 1034497071
-          Path: event:/SFX/LightOn
+            Data1: 0
+            Data2: 0
+            Data3: 0
+            Data4: 0
+          Path: 
         _volume: 1
         _pitchJitter: 0
         _matchEffect: 0

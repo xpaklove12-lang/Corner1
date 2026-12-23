@@ -9,8 +9,8 @@ namespace EyeMaze
     public class IntroCutscene : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("인트로 장면을 재생하는 타임라인")]
-        [SerializeField] private SteppedTimeline _timeline;
+        [Tooltip("인트로 장면의 순서와 시간")]
+        [SerializeField] private StreetIntro _timeline;
         [Tooltip("누르고 있으면 장면을 건너뛰는 입력")]
         [SerializeField] private IntroSkip _skip;
         [Tooltip("다음 씬을 불러오는 씬 전환")]
@@ -33,9 +33,8 @@ namespace EyeMaze
         {
             _fadeOverlay.color = new Color(0f, 0f, 0f, _transition.Fade);
             if (_transition.IsLoading) return;
-            // 장면이 검은 화면으로 끝나므로 더 어둡게 하지 않고 바로 넘어간다.
-            if (_timeline.Finished) LoadNext(1f);
-            else if (_skip.Skipped) LoadNext(0f);
+            // 마지막 장면에 제목 글이 떠 있어, 끝까지 봤을 때도 서서히 어두워진 뒤 넘어간다.
+            if (_timeline.Finished || _skip.Skipped) LoadNext(0f);
         }
 
         /// <summary>

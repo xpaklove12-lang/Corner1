@@ -23,6 +23,8 @@ namespace EyeMaze
             [SerializeField] private SoundCue _cue;
             [Tooltip("낼 FMOD 이벤트. 비우면 이 신호는 소리를 내지 않는다")]
             [SerializeField] private EventReference _event;
+            [Tooltip("이 소리의 음량 배율. 1이면 이벤트 그대로다. 소리끼리 크기를 맞출 때 쓴다")]
+            [SerializeField, Range(0f, 2f)] private float _volume = 1f;
             [Tooltip("신호가 온 뒤 소리를 내기까지 기다리는 시간(초). 실제 시간으로 센다")]
             [SerializeField, Min(0f)] private float _delaySeconds;
             [Tooltip("같은 신호가 이 시간(초)보다 가깝게 다시 오면 소리를 내지 않는다. 0이면 거르지 않는다. 글자 소리를 솎을 때 쓴다")]
@@ -33,13 +35,33 @@ namespace EyeMaze
             // 한 누름에 함께 나는 소리를 끊는 칸 추가
             [Tooltip("이 소리와 같은 순간(0.1초 안)에 나는 이 소리들은 내지 않는다. 먼저 났으면 바로 끊는다. 고르는 소리와 넘기기 소리가 한 누름에 겹칠 때 쓴다")]
             [SerializeField] private List<SoundCue> _cuts = new List<SoundCue>();
+            // 같은 신호가 연달아 날 때 점점 작게, 빠르게 이어지면 부드러운 이벤트로 낸다.
+            [Tooltip("같은 신호가 이 시간(초) 안에 다시 오면 연달아 난 것으로 본다. 0이면 아래 네 칸을 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _repeatWindowSeconds;
+            [Tooltip("연달아 나기 시작한 뒤 이 시간(초)에 걸쳐 음량이 아래 배율까지 작아진다. 쉬었다 다시 나면 처음 크기로 돌아온다")]
+            [SerializeField, Min(0f)] private float _repeatFadeSeconds = 1.5f;
+            [Tooltip("연달아 나는 동안 가장 작아졌을 때의 음량 배율. 소리가 아예 사라지지 않게 0보다 크게 둔다")]
+            [SerializeField, Range(0.05f, 1f)] private float _repeatFloor = 0.5f;
+            [Tooltip("앞 소리와 이 시간(초)보다 가깝게 나면 아래 부드러운 이벤트로 낸다. 0이면 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _softGapSeconds;
+            [Tooltip("빠르게 연달아 날 때 대신 낼 이벤트. 비우면 원래 이벤트로 낸다")]
+            [SerializeField] private EventReference _softEvent;
+            [Tooltip("낼 때마다 음높이를 이 비율 안에서 조금씩 바꾼다. 같은 소리가 연달아 날 때 기계음처럼 들리지 않게 한다. 0이면 바꾸지 않는다")]
+            [SerializeField, Range(0f, 0.1f)] private float _pitchSpread;
 
             public SoundCue Cue => _cue;
             public EventReference Event => _event;
+            public float Volume => _volume;
             public float DelaySeconds => _delaySeconds;
             public float MinIntervalSeconds => _minIntervalSeconds;
             public float TextHoldSeconds => _textHoldSeconds;
             public List<SoundCue> Cuts => _cuts;
+            public float RepeatWindowSeconds => _repeatWindowSeconds;
+            public float RepeatFadeSeconds => _repeatFadeSeconds;
+            public float RepeatFloor => _repeatFloor;
+            public float SoftGapSeconds => _softGapSeconds;
+            public EventReference SoftEvent => _softEvent;
+            public float PitchSpread => _pitchSpread;
 
             /// <summary>
             /// 신호만 정하고 이벤트는 비운 칸을 만든다.
@@ -56,15 +78,32 @@ namespace EyeMaze
             [SerializeField] private SoundLoop _loop;
             [Tooltip("낼 FMOD 이벤트. 이벤트 안에서 반복되게 만든다. 비우면 이 소리는 깔리지 않는다")]
             [SerializeField] private EventReference _event;
+            [Tooltip("이 소리의 음량 배율. 1이면 이벤트 그대로다. 소리끼리 크기를 맞출 때 쓴다")]
+            [SerializeField, Range(0f, 2f)] private float _volume = 1f;
             [Tooltip("켤 때 음량이 0에서 다 올라오는 시간(초). 0이면 바로 다 올라온다")]
             [SerializeField, Min(0f)] private float _fadeInSeconds = 1f;
             [Tooltip("끄는 시간을 따로 주지 않았을 때와 씬이 바뀔 때 잦아드는 시간(초). 0이면 바로 끊는다")]
             [SerializeField, Min(0f)] private float _fadeOutSeconds = 1f;
+            [Tooltip("아무것도 들여다보지 않는 동안(수사실의 자리) 이 소리의 음량 배율. 1이면 줄지 않는다")]
+            [SerializeField, Range(0f, 1f)] private float _idleLevel = 1f;
+            [Tooltip("가까이 들여다보는 동안(수사실의 장비 앞) 이 소리의 음량 배율. 1이면 줄지 않는다")]
+            [SerializeField, Range(0f, 1f)] private float _dimLevel = 1f;
+            [Tooltip("화면에 집중하는 동안(수사실의 컴퓨터 화면) 이 소리의 음량 배율. 1이면 줄지 않는다")]
+            [SerializeField, Range(0f, 1f)] private float _screenLevel = 1f;
+            [Tooltip("판독 화면 안에 있는 동안 이 소리의 음량 배율. 1이면 줄지 않는다")]
+            [SerializeField, Range(0f, 1f)] private float _scopeLevel = 1f;
 
             public SoundLoop Loop => _loop;
             public EventReference Event => _event;
             public float FadeInSeconds => _fadeInSeconds;
             public float FadeOutSeconds => _fadeOutSeconds;
+            public float Volume => _volume;
+
+            /// <summary>
+            /// 줄여 두는 단계에 맞는 이 소리의 음량 배율을 고른다.
+            /// dim을 사용하며, 배율(0~1)을 반환한다.
+            /// </summary>
+            public float LevelAt(LoopDim dim) => dim == LoopDim.Near ? _dimLevel : dim == LoopDim.Screen ? _screenLevel : dim == LoopDim.Scope ? _scopeLevel : _idleLevel;
 
             /// <summary>
             /// 깔리는 소리만 정하고 이벤트는 비운 칸을 만든다.
@@ -191,6 +230,8 @@ namespace EyeMaze
         [Header("깔리는 소리")]
         [Tooltip("깔리는 소리마다 낼 FMOD 이벤트와 켜고 끌 때 음량이 바뀌는 시간. 같은 소리가 여럿이면 앞의 칸을 쓴다")]
         [SerializeField] private List<LoopEntry> _loops = DefaultLoops();
+        [Tooltip("깔리는 소리를 줄여 두거나 되돌릴 때 음량이 바뀌는 시간(초). 0이면 바로 바뀐다")]
+        [SerializeField, Min(0f)] private float _dimFadeSeconds = 1.5f;
 
         [Header("씬 시작")]
         [Tooltip("씬이 불러와질 때 바로 깔 소리. 앞 씬에서 깔던 소리는 각자의 잦아드는 시간으로 줄어든다")]
@@ -211,6 +252,9 @@ namespace EyeMaze
 
         /// <summary>한 번 나는 소리를 중간에 끊을 때 잦아드는 시간(초)</summary>
         public float StopFadeSeconds => _stopFadeSeconds;
+
+        /// <summary>깔리는 소리를 줄여 두거나 되돌릴 때 음량이 바뀌는 시간(초)</summary>
+        public float DimFadeSeconds => _dimFadeSeconds;
 
         /// <summary>
         /// 신호의 설정 칸을 찾는다.

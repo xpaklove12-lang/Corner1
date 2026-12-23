@@ -82,6 +82,8 @@ namespace EyeMaze
             _handledFrame = Time.frameCount;
             _reconsidered = true;
             _messenger.Append(CaseChatLog.Outgoing(Line("reconsider")));
+            // 답장을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             gameObject.SetActive(false);
             _reader.Resume();
         }
@@ -121,6 +123,8 @@ namespace EyeMaze
             _handledFrame = Time.frameCount;
             _log.Latest();
             _messenger.Append(CaseChatLog.Outgoing(_reply.text));
+            // 답장을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             switch (_step)
             {
                 case Step.Check:
