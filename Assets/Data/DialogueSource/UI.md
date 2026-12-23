@@ -1108,6 +1108,10 @@ T3 차고
 
 {0} 구역으로 수사팀 출동 요청합니다.
 
+## ui case.operation.reconsider
+
+잠시만요. 위치를 다시 확인하겠습니다.
+
 ## ui case.operation.sent
 
 {0} 구역에 출동 지시했습니다.\n현장 보고가 들어오는 대로 연락하겠습니다.

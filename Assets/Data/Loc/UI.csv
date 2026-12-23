@@ -226,6 +226,7 @@ case.operation.check,,,화봉동 {0} 구역 확인했습니다.\n그곳을 지�
 case.operation.agree,,,촬영 범위가 가장 많이 겹친 구역입니다.,,,,,,
 case.operation.standby,,,현장팀이 대기 중입니다.\n{0} 구역으로 출동시킬까요?,,,,,,
 case.operation.order,,,{0} 구역으로 수사팀 출동 요청합니다.,,,,,,
+case.operation.reconsider,,,잠시만요. 위치를 다시 확인하겠습니다.,,,,,,
 case.operation.sent,,,{0} 구역에 출동 지시했습니다.\n현장 보고가 들어오는 대로 연락하겠습니다.,,,,,,
 case.operation.waiting,,,현장 보고를 기다리는 중입니다.,,,,,,
 case.operation.sentLabel,,,출동 중,,,,,,

@@ -19,6 +19,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _button;
+        [Tooltip("출동을 지시하기 전에 지도로 돌아가는 단추")]
+        [SerializeField] private Button _reconsider;
         [SerializeField, Min(.1f)] private float _inputDelay = .15f;
 
         [Header("출동 결과")]
@@ -28,6 +30,7 @@ namespace EyeMaze
         private string _district;
         private Step _step;
         private bool _found;
+        private bool _reconsidered;
         private float _next;
         private int _handledFrame = -1;
 
@@ -48,20 +51,37 @@ namespace EyeMaze
             }
             if (Time.unscaledTime < _next) return;
             _button.interactable = true;
+            _reconsider.interactable = true;
             if (enter) Advance();
         }
 
         /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
         public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
 
-        /// <summary>지도에서 확정한 district를 보고하고 강연수의 출동 전 확인 메시지를 표시한다.</summary>
+        /// <summary>지도에서 확정한 district를 보고하고 강연수의 확인 메시지를 표시한다. 위치를 다시 정하고 온 보고면 근거를 묻지 않고 출동 여부부터 묻는다.</summary>
         internal void Begin(string district)
         {
             _district = district;
             _step = Step.Check;
             gameObject.SetActive(true);
             _messenger.Append(CaseChatLog.Outgoing(Line("report")));
-            Analyst("check", () => Prompt(Step.Check, "agree", "send"));
+            if (_reconsidered) AskDeploy();
+            else Analyst("check", () => Prompt(Step.Check, "agree", "send"));
+            _reconsidered = false;
+        }
+
+        /// <summary>강연수가 현재 구역으로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
+        private void AskDeploy() => Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
+
+        /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 놓아 둔 수색 범위가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
+        public void Reconsider()
+        {
+            if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
+            _handledFrame = Time.frameCount;
+            _reconsidered = true;
+            _messenger.Append(CaseChatLog.Outgoing(Line("reconsider")));
+            gameObject.SetActive(false);
+            _reader.Resume();
         }
 
         /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
@@ -71,6 +91,7 @@ namespace EyeMaze
         private void Analyst(string key, System.Action complete)
         {
             _button.interactable = false;
+            _reconsider.gameObject.SetActive(false);
             _next = float.PositiveInfinity;
             _reply.text = "";
             _action.text = Strings.Get("case.chatReceiving");
@@ -87,6 +108,8 @@ namespace EyeMaze
             _status.text = Line("before");
             _next = Time.unscaledTime + _inputDelay;
             _button.interactable = false;
+            _reconsider.interactable = false;
+            _reconsider.gameObject.SetActive(step == Step.Check || step == Step.Deploy);
         }
 
         /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안서 수신이나 사진 재검토로 진행한다.</summary>
@@ -99,7 +122,7 @@ namespace EyeMaze
             switch (_step)
             {
                 case Step.Check:
-                    Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
+                    AskDeploy();
                     break;
                 case Step.Deploy:
                     _messenger.Dispatch(_district);

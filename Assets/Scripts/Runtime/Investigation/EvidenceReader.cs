@@ -137,6 +137,15 @@ namespace EyeMaze
             OpenResult();
         }
 
+        /// <summary>출동 전에 번복하면 놓아 둔 수색 범위와 고른 특징을 그대로 두고 지도를 다시 연다.</summary>
+        internal void Resume()
+        {
+            _view = View.Fragment;
+            OpenResult();
+            // 사진 창은 사진 보기로 열리므로 지도로 바꾼다.
+            if (!_search.Mapping) _search.ToggleMap();
+        }
+
         /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 지도에 놓은 수색 범위를 수사팀에 전달한다.</summary>
         public void Confirm()
         {
