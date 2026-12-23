@@ -1343,7 +1343,7 @@ T3 차고
 
 ## ui case.chatWaiting
 
-메시지를 받고 있습니다...
+Enter   전체 보기
 
 ## ui case.chatTyping
 

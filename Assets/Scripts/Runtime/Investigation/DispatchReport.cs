@@ -23,14 +23,21 @@ namespace EyeMaze
         private string _district;
         private Step _step;
         private float _next;
+        private int _handledFrame = -1;
 
         void Update()
         {
+            if (_handledFrame == Time.frameCount) return;
+            Keyboard keys = Keyboard.current;
+            bool enter = keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
+            if (enter && _messenger.RevealIncoming())
+            {
+                _handledFrame = Time.frameCount;
+                return;
+            }
             if (_step == Step.OnAir || Time.unscaledTime < _next) return;
             _button.interactable = true;
-            Keyboard keys = Keyboard.current;
-            if (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame))
-                Advance();
+            if (enter) Advance();
         }
 
         /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
@@ -42,21 +49,21 @@ namespace EyeMaze
             _district = district;
             gameObject.SetActive(true);
             _messenger.Append(CaseChatLog.Outgoing(Line("report")));
-            Analyst("check", () => Prompt(Step.Check, "agree", "send"));
+            Analyst(Line("check"), () => Prompt(Step.Check, "agree", "send"));
         }
 
         /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
         private string Line(string key) => string.Format(Strings.Get("case.operation." + key), _district);
 
-        /// <summary>대사 key를 수신하는 동안 응답을 잠그고 마지막 메시지 뒤에 complete로 다음 지시를 연다.</summary>
-        private void Analyst(string key, System.Action complete)
+        /// <summary>대사 text를 수신하는 동안 응답을 잠그고 마지막 메시지 뒤에 complete로 다음 지시를 연다.</summary>
+        private void Analyst(string text, System.Action complete)
         {
             _button.interactable = false;
             _next = float.PositiveInfinity;
             _reply.text = "";
             _action.text = Strings.Get("case.chatReceiving");
-            _status.text = Strings.Get("case.typing");
-            _messenger.ReceiveLines(Line(key), complete);
+            _status.text = Strings.Get("case.chatWaiting");
+            _messenger.ReceiveLines(text, complete);
         }
 
         /// <summary>단계 step에 맞는 답장 reply와 버튼 action을 설정하고 연속 입력을 잠시 막는다.</summary>
@@ -73,27 +80,28 @@ namespace EyeMaze
         /// <summary>현재 답장을 보내고 다음 대화나 출동 보도로 진행한다. 파견은 한 번만 실행한다.</summary>
         public void Advance()
         {
-            if (_step == Step.OnAir || Time.unscaledTime < _next) return;
+            if (_handledFrame == Time.frameCount || _step == Step.OnAir || Time.unscaledTime < _next) return;
+            _handledFrame = Time.frameCount;
             _log.Latest();
             _messenger.Append(CaseChatLog.Outgoing(_reply.text));
             switch (_step)
             {
                 case Step.Check:
-                    Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
+                    Analyst(Line("standby"), () => Prompt(Step.Deploy, "order", "deploy"));
                     break;
                 case Step.Deploy:
                     _messenger.Dispatch(_district);
-                    Analyst("sent", () =>
+                    Analyst(Line("sent"), () =>
                     {
                         Prompt(Step.OnAir, "waiting", "sentLabel");
                         _news.Play();
                     });
                     break;
                 case Step.FollowUp:
-                    Analyst("link", () => Prompt(Step.Finish, "request", "send"));
+                    Analyst(Line("link"), () => Prompt(Step.Finish, "request", "send"));
                     break;
                 case Step.Finish:
-                    Analyst("answer", () => gameObject.SetActive(false));
+                    Analyst(Line("answer"), () => gameObject.SetActive(false));
                     break;
             }
         }
@@ -101,7 +109,7 @@ namespace EyeMaze
         /// <summary>마지막 기사가 끝난 뒤 강연수의 새 연락과 실종 사건에 대한 답장을 같은 대화창에 표시한다.</summary>
         internal void ReturnToChat()
         {
-            Analyst("missed", () => Analyst("missing", () => Prompt(Step.FollowUp, "relation", "send")));
+            Analyst(Line("missed") + "\n" + Line("missing"), () => Prompt(Step.FollowUp, "relation", "send"));
         }
     }
 }

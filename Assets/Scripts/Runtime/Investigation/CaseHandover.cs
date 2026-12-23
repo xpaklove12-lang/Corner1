@@ -74,7 +74,7 @@ namespace EyeMaze
             _typing = true;
             _arrived = "";
             ShowPage();
-            _feed.Enqueue(Strings.Get(CONTACT + ".line" + _sent), (line, duration) =>
+            _feed.Enqueue(CONTACT, Strings.Get(CONTACT + ".line" + _sent), (line, duration) =>
             {
                 _arrived += (_arrived.Length == 0 ? "" : "\n") + line;
                 _history.Add(CaseChatLog.Incoming(Strings.Get(CONTACT), line));
@@ -141,11 +141,17 @@ namespace EyeMaze
         /// <summary>인계 진행은 유지하고 현재 기록에서 한 화면 앞의 대화로 이동한다.</summary>
         public void Previous() => _log.Previous();
 
-        /// <summary>준비된 답장을 한 번만 기록하고 다음 연락을 받는다. 파일을 열면 렌즈와 장비 조작을 켠다.</summary>
+        /// <summary>수신 중에는 남은 대화만 표시하고 다음 입력에서 준비된 답장을 보내거나 받은 파일을 연다.</summary>
         public void Advance()
         {
-            if (!isActiveAndEnabled || !_advance.interactable || Time.frameCount == _handledFrame) return;
+            if (!isActiveAndEnabled || Time.frameCount == _handledFrame) return;
             _handledFrame = Time.frameCount;
+            if (_typing)
+            {
+                _feed.Reveal(CONTACT, _log);
+                return;
+            }
+            if (!_advance.interactable) return;
             if (_sent == ATTACHMENT)
             {
                 _preview.SetActive(false);

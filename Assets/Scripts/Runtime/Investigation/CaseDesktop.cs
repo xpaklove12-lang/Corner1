@@ -72,7 +72,12 @@ namespace EyeMaze
             }
             if (_menu.activeSelf) return;
             if (_handover.isActiveAndEnabled) _handover.HandleInput(kb);
-            else if (kb.enterKey.wasPressedThisFrame && !_messenger.gameObject.activeSelf && _current != _photos) Open(-1);
+            else if (_messenger.isActiveAndEnabled)
+            {
+                if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+                    _messenger.RevealIncoming();
+            }
+            else if (kb.enterKey.wasPressedThisFrame && _current != _photos) Open(-1);
         }
 
         /// <summary>모니터를 누르면 전체 화면 바탕을 열고 진행 중인 인계 또는 판독이 있으면 해당 창을 표시한다.</summary>

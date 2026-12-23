@@ -39,6 +39,13 @@ namespace EyeMaze
             if (progress >= 1f) _duration = 0f;
         }
 
+        /// <summary>현재 대화의 글자 표시 시간을 종료하고 스크롤 위치를 유지한 채 남은 글자를 모두 보인다.</summary>
+        internal void FinishTyping()
+        {
+            _duration = 0f;
+            _text.maxVisibleCharacters = int.MaxValue;
+        }
+
         /// <summary>상대 이름 sender와 수신한 line을 왼쪽에 배치하고 이름을 파란색으로 표시한 문장을 반환한다.</summary>
         internal static string Incoming(string sender, string line) =>
             $"<align=left><color=#143F9B><mark=#DCEAFF90> {sender} </mark></color>   {line}</align>";
@@ -51,8 +58,7 @@ namespace EyeMaze
         internal void Show(List<string> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)
         {
             bool follow = reset || AtEnd;
-            _duration = 0f;
-            _text.maxVisibleCharacters = int.MaxValue;
+            FinishTyping();
             _text.text = string.Join("\n", lines);
             float height = Mathf.Ceil(_text.preferredHeight) + footer;
             _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);

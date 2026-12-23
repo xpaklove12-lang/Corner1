@@ -35,6 +35,7 @@ namespace EyeMaze
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
+        private int _revealFrame = -1;
 
         [Header("받은 파일")]
         [SerializeField] private TMP_Text _attachment;
@@ -81,7 +82,10 @@ namespace EyeMaze
                 }
                 _threads[i].Messages.Add(CaseChatLog.Incoming(Strings.Get(_contacts[i]), Strings.Get(_contacts[i] + ".hello")));
             }
-            _input.onSubmit.AddListener(_ => SendMessageText());
+            _input.onSubmit.AddListener(_ =>
+            {
+                if (!RevealIncoming()) SendMessageText();
+            });
         }
 
         void OnEnable()
@@ -281,9 +285,20 @@ namespace EyeMaze
             _status.text = Strings.Get(direction == Transfer.Receiving ? "case.receiving" : "case.sending") + "   " + file;
         }
 
+        /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
+        internal bool RevealIncoming()
+        {
+            if (_revealFrame == Time.frameCount) return true;
+            if (Current.Pending == 0 || _viewer.activeSelf || _picker.activeSelf) return false;
+            _revealFrame = Time.frameCount;
+            _feed.Reveal(Contact, _log);
+            return true;
+        }
+
         /// <summary>입력란의 글을 현재 동료의 대화에 남기고 작성 칸을 비운다.</summary>
         public void SendMessageText()
         {
+            if (_revealFrame == Time.frameCount) return;
             string message = _input.text.Trim();
             if (message.Length == 0) return;
             Append(CaseChatLog.Outgoing(message));
@@ -298,7 +313,7 @@ namespace EyeMaze
             string sender = Name;
             thread.Pending++;
             RefreshContacts();
-            _feed.Enqueue(text, (line, duration) =>
+            _feed.Enqueue(Contact, text, (line, duration) =>
             {
                 string message = CaseChatLog.Incoming(sender, line);
                 thread.Messages.Add(message);
