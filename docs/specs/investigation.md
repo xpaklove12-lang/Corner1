@@ -139,7 +139,7 @@ flowchart TD
 - 값을 세 개보다 적게 골랐거나 맞는 사람이 다섯 명보다 많으면 "해당하는 사람이 너무 많습니다", 맞는 사람이 없으면 "해당 없음"이 나온다. 사진이나 검안서 한쪽의 단서만으로는 결과가 나오지 않는다.
 - 검색하는 동안 이름이 빠르게 바뀌다가 결과만 위에서부터 한 줄씩 멈춘다. 값을 바꾸면 지난 결과는 지워진다.
 - 결과에서 사람을 누르면 비고가 보인다. 네 값을 모두 맞히면 네 명이 남고, 근무지는 사진으로, 수술한 무릎은 검안서로 가린다.
-- 창 오른쪽에 받은 사진의 조사 글과 검안서의 특징이 적힌다.
+- 창 오른쪽 위에 받은 사진이 축소판으로 보이고 고른 사진의 조사 글만 나온다. 고른 사진을 다시 누르면 사진 창에서 크게 열린다. 그 아래에는 검안서의 특징이 적힌다.
 
 ### 판마다 받는 사진 (CASE-12)
 
@@ -226,7 +226,7 @@ flowchart TD
 | CASE-10 | `CaseMessenger.OfferAutopsy` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.Search`, `IdentityCase.Matches` |
+| CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches` |
 | CASE-14 | `CaseMessenger.TurnPage` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |

@@ -1359,6 +1359,24 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 4202882188758335271, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1999991611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1449153968}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a512bf215242493e9642551ff071b23b, type: 3}
+--- !u!224 &1999991612 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1000000042, guid: a512bf215242493e9642551ff071b23b, type: 3}
+  m_PrefabInstance: {fileID: 1999991611}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2032316666 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2766899196094142482, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
@@ -1666,6 +1684,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
+    - target: {fileID: 8661573930713277728, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: _desktop
+      value:
+      objectReference: {fileID: 817630170}
     - target: {fileID: 8795423828153067519, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -1683,24 +1705,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
---- !u!1001 &1999991611
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1449153968}
-    m_Modifications: []
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a512bf215242493e9642551ff071b23b, type: 3}
---- !u!224 &1999991612 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 1000000042, guid: a512bf215242493e9642551ff071b23b, type: 3}
-  m_PrefabInstance: {fileID: 1999991611}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
