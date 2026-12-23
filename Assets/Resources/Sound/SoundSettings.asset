@@ -1363,14 +1363,14 @@ MonoBehaviour:
     _repeatWindowSeconds: 0.4
     _repeatFadeSeconds: 1.5
     _repeatFloor: 0.5
-    _softGapSeconds: 0
+    _softGapSeconds: 0.11
     _softEvent:
       Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
+        Data1: -348847833
+        Data2: 1308049652
+        Data3: 1408923543
+        Data4: 1599871605
+      Path: event:/SFX/ScopeRingStepSoft
     _pitchSpread: 0.03
   - _cue: 55
     _event:
