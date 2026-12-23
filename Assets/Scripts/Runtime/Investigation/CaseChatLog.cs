@@ -96,7 +96,7 @@ namespace EyeMaze
         /// <summary>본문 위치에 맞춰 이전과 최신 이동을 표시하고 끝까지 읽으면 새 메시지 수를 지운다.</summary>
         private void RefreshButtons()
         {
-            _older.interactable = _scroll.content.anchoredPosition.y > 1f;
+            _older.gameObject.SetActive(Bottom > 1f && _scroll.content.anchoredPosition.y > 1f);
             if (AtEnd) _unread = 0;
             _latest.gameObject.SetActive(!AtEnd);
             _label.text = _unread > 0 ? string.Format(Strings.Get("case.unreadChat"), _unread) : Strings.Get("case.latest");
@@ -105,7 +105,7 @@ namespace EyeMaze
         /// <summary>화면 좌표 point와 카메라 camera로 출동 보고 중에도 조작할 대화 영역인지 반환한다.</summary>
         internal bool Contains(Vector2 point, Camera camera) =>
             RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_scroll.transform, point, camera) ||
-            RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_older.transform, point, camera) ||
-            RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_latest.transform, point, camera);
+            (_older.isActiveAndEnabled && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_older.transform, point, camera)) ||
+            (_latest.isActiveAndEnabled && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)_latest.transform, point, camera));
     }
 }
