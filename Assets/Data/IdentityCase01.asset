@@ -13,7 +13,23 @@ MonoBehaviour:
   m_Name: IdentityCase01
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IdentityCase
   _site: B7
-  _attempts: 3
+  _attempts: 2
+  _candidates:
+  - _key: case.candidate0
+    _block: B2
+  - _key: case.candidate1
+    _block: C3
+  - _key: case.candidate2
+    _block: K5
+  - _key: case.candidate3
+    _block: B7
+  - _key: case.candidate4
+    _block: C8
+  - _key: case.candidate5
+    _block: B5
+  _extraBlocks:
+  - K2 E7 H8 F3 I4 G6 J7 E2
+  - K2 E7 H8
   _jobs:
   - case.roster.job0
   - case.roster.job1

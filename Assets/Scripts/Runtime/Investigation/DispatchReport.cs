@@ -73,7 +73,7 @@ namespace EyeMaze
         /// <summary>강연수가 현재 구역으로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
         private void AskDeploy() => Analyst("standby", () => Prompt(Step.Deploy, "order", "deploy"));
 
-        /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 놓아 둔 수색 범위가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
+        /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 고른 후보가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
         public void Reconsider()
         {
             if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
@@ -138,7 +138,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>지정한 범위의 수색 결과를 정하고 결과에 맞는 현장 장면을 재생한다.</summary>
+        /// <summary>고른 후보의 수색 결과를 정하고 결과에 맞는 현장 장면을 재생한다.</summary>
         private void Search()
         {
             _found = _reader.Search();

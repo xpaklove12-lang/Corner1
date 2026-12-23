@@ -34,11 +34,28 @@ namespace EyeMaze
             internal int Feature => _feature;
         }
 
+        /// <summary>수색할 수 있는 시설 하나의 문구 key와 구역</summary>
+        [Serializable]
+        private sealed class Candidate
+        {
+            [Tooltip("시설 이름 문구 key. 뒤에 .record를 붙인 key가 시설 기록이다")]
+            [SerializeField] private string _key;
+            [Tooltip("관할도 구역. 예: B7")]
+            [SerializeField] private string _block;
+
+            internal string Key => _key;
+            internal string Block => _block;
+        }
+
         [Header("장소")]
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
-        [SerializeField, Min(1)] private int _attempts = 3;
+        [SerializeField, Min(1)] private int _attempts = 2;
+        [Tooltip("사진을 모두 받으면 남는 시설. 위에서부터 1번이다")]
+        [SerializeField] private Candidate[] _candidates = new Candidate[0];
+        [Tooltip("사진을 한 장, 두 장 받았을 때 마지막 후보 말고도 남는 구역. 빈칸으로 나눠 적는다")]
+        [SerializeField] private string[] _extraBlocks = new string[0];
 
         [Header("검색 항목")]
         [Tooltip("항목마다 고를 수 있는 값의 문구 key")]
@@ -64,6 +81,20 @@ namespace EyeMaze
         internal int PeopleCount => _people.Length;
         internal string[] BodyFacts => _bodyFacts;
         internal string Site => _site;
+
+        /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
+        internal string CandidateKey(int candidate) => _candidates[candidate].Key;
+
+        /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
+        internal string BlockOf(int candidate) => _candidates[candidate].Block;
+
+        /// <summary>구역 block이 받은 사진 photos장과 맞으면 참을 반환한다. 사진을 모두 받았으면(final) 마지막 후보만 맞는다.</summary>
+        internal bool Matches(string block, int photos, bool final)
+        {
+            foreach (Candidate candidate in _candidates)
+                if (candidate.Block == block) return true;
+            return !final && photos <= _extraBlocks.Length && Array.IndexOf(_extraBlocks[photos - 1].Split(' '), block) >= 0;
+        }
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;

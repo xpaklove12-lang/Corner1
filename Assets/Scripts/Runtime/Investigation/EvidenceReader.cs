@@ -94,6 +94,9 @@ namespace EyeMaze
         /// <summary>key에 해당하는 문구를 사진 창의 진행 단추에 표시한다.</summary>
         internal void ShowAction(string key) => _action.text = Strings.Get(key);
 
+        /// <summary>후보 검색의 진행률 progress를 사진 창의 진행 단추에 백분율로 표시한다.</summary>
+        internal void ShowSearch(float progress) => _action.text = string.Format(Strings.Get("case.searchProgress"), Mathf.FloorToInt(progress * 100f));
+
         /// <summary>사진 창이 닫히면 단서 선택을 해제하고 다음 판 대기 상태는 보존한다.</summary>
         internal void HideFiles() => _browser.SetOpen(false);
 
@@ -125,25 +128,30 @@ namespace EyeMaze
         /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
-        /// <summary>지도에 놓은 수색 범위에 시신이 있는 구역이 드는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
+        /// <summary>고른 후보에 시신이 있는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
         internal bool Search()
         {
             bool found = _search.Covers(Site);
             if (found) _fusion.MarkMade(_step);
-            else _misses++;
+            else
+            {
+                _misses++;
+                _search.MarkSearched();
+            }
             return found;
         }
 
-        /// <summary>헛걸음 뒤 지도 조건을 다시 고를 수 있게 놓아 둔 수색 범위를 지우고 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
+        /// <summary>헛걸음 뒤 다른 후보를 고를 수 있게 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
         internal void Reopen()
         {
-            if (AttemptsLeft <= 0) _misses = 0;
+            bool restart = AttemptsLeft <= 0;
+            if (restart) _misses = 0;
             _view = View.Fragment;
-            _search.CancelSearch();
+            _search.ClearPick(restart);
             OpenResult();
         }
 
-        /// <summary>출동 전에 번복하면 놓아 둔 수색 범위와 고른 조건을 그대로 두고 지도를 다시 연다.</summary>
+        /// <summary>출동 전에 번복하면 고른 후보를 그대로 두고 지도를 다시 연다.</summary>
         internal void Resume()
         {
             _view = View.Fragment;
@@ -152,7 +160,7 @@ namespace EyeMaze
             if (!_search.Mapping) _search.ToggleMap();
         }
 
-        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 지도에 놓은 수색 범위를 수사팀에 전달한다.</summary>
+        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 고른 후보를 수사팀에 전달한다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;

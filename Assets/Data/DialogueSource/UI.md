@@ -938,11 +938,11 @@ T3 차고
 
 ## ui case.counts
 
-받은 사진 {0}/{1}  |  조건 {2}/{3}  |  지점 {4}  |  남은 출동 {5}회
+받은 사진 {0}/{1}  |  후보 {2}곳  |  지점 {3}  |  남은 출동 {4}회
 
 ## ui case.teamCounts
 
-받은 사진 {0}/{1}    |    조건 {2}/{3}    |    출동 {4}
+받은 사진 {0}/{1}    |    후보 {2}곳    |    출동 {3}
 
 ## ui case.undecided
 
@@ -950,7 +950,7 @@ T3 차고
 
 ## ui case.dispatched
 
-{0} 구역에서 시신을 찾았습니다.\n지정한 수색 범위 안에 있었습니다.
+{0} 구역에서 시신을 찾았습니다.
 
 ## ui case.nextGroup
 
@@ -964,25 +964,9 @@ T3 차고
 
 수사팀 파견
 
-## ui case.checkArea
-
-구역 지정
-
-## ui case.pickArea
-
-지도에서 위치 선택
-
 ## ui case.sendTeam
 
 수사팀 파견
-
-## ui case.aimGuide
-
-지도를 눌러 수색할 곳을 정하세요.\n원 안을 모두 수색합니다.
-
-## ui case.searchBlock
-
-수색 지점   {0}
 
 ## ui case.order
 
@@ -1134,7 +1118,7 @@ T3 차고
 
 ## ui case.operation.removed
 
-근거 없는 출동이 세 번입니다.\n이 사건에서 손을 떼십시오.
+근거 없는 출동이 두 번입니다.\n이 사건에서 손을 떼십시오.
 
 ## ui case.autopsy.hello
 
@@ -1482,7 +1466,7 @@ T3 차고
 
 ## ui case.mapTitle
 
-화봉동 관할도    /    수색 조건 대조
+화봉동 관할도    /    후보 대조
 
 ## ui case.readOnly
 
@@ -1516,21 +1500,9 @@ Enter   전체 보기
 
 {0}   ({1})
 
-## ui case.conditions
-
-지도 조건    /    항목마다 하나씩 고르세요
-
-## ui case.chooseConditions
-
-조건 선택 필요
-
-## ui case.readyToAim
-
-밝게 남은 구역 가운데\n수색할 곳을 지정하세요.
-
 ## ui case.remaining
 
-남은 구역 {0}곳
+후보 {0}곳
 
 ## ui case.survey
 
@@ -1539,46 +1511,6 @@ Enter   전체 보기
 ## ui case.openPhoto
 
 오른쪽 사진을 누르면 크게 보입니다.
-
-## ui case.place0
-
-강
-
-## ui case.place1
-
-큰길
-
-## ui case.place2
-
-철길
-
-## ui case.place3
-
-주택가
-
-## ui case.work0
-
-불을 다룬다
-
-## ui case.work1
-
-물건을 쌓는다
-
-## ui case.work2
-
-차를 세워 둔다
-
-## ui case.scale0
-
-많다
-
-## ui case.scale1
-
-몇 명뿐이다
-
-## ui case.scale2
-
-아무도 없다
 
 ## ui case_lock.survey0
 
@@ -1611,3 +1543,83 @@ Enter   모두 보기
 ## ui case.glimpse.open
 
 Enter   사진 열기
+
+## ui case.matching
+
+컴퓨터 대조 결과    /    사진이 더 필요합니다
+
+## ui case.candidates
+
+컴퓨터 대조 결과    /    한 곳을 고르세요
+
+## ui case.chooseCandidate
+
+후보 선택 필요
+
+## ui case.searched
+
+수색함
+
+## ui case.candidate0
+
+화봉 수산물 창고
+
+## ui case.candidate0.record
+
+강가  /  2교대, 45명  /  하역, 냉동 보관
+
+## ui case.candidate1
+
+강변 보트 수리점
+
+## ui case.candidate1.record
+
+강가  /  주간, 2명  /  선체 수리, 가스 절단
+
+## ui case.candidate2
+
+화봉 열차 정비창
+
+## ui case.candidate2.record
+
+철길 옆  /  3교대, 80명  /  차체 인양, 가스 절단
+
+## ui case.candidate3
+
+화봉 선박 정비소
+
+## ui case.candidate3.record
+
+강가  /  3교대, 60명  /  선체 인양, 가스 절단
+
+## ui case.candidate4
+
+강변 유람선 선착장
+
+## ui case.candidate4.record
+
+강가  /  2교대, 30명  /  승객 수송, 배 보관
+
+## ui case.candidate5
+
+대성 폐선 해체장
+
+## ui case.candidate5.record
+
+강가  /  작년 폐업, 0명  /  선체 인양, 가스 절단
+
+## ui case.search
+
+후보 검색  [ Space ]
+
+## ui case.searchProgress
+
+검색 중   {0}%
+
+## ui case.matchReady
+
+새 사진    /    후보 검색을 누르세요
+
+## ui case.matchRunning
+
+검색 중    /    사진과 맞는 곳을 찾고 있습니다

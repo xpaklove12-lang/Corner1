@@ -1,0 +1,186 @@
+using System;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>받은 사진과 맞는 구역을 관할도에서 하나씩 검색해 추려내고, 마지막 후보의 시설 기록 가운데 하나를 고르게 한다.</summary>
+    public sealed class MapCandidates : MonoBehaviour
+    {
+        private const int NONE = -1;
+
+        /// <summary>후보 하나를 보여 주는 시설 기록 줄과 지도의 번호</summary>
+        [Serializable]
+        private sealed class Entry
+        {
+            [SerializeField] private Button _row;
+            [SerializeField] private GameObject _rowMark;
+            [SerializeField] private TMP_Text _name;
+            [SerializeField] private TMP_Text _record;
+            [SerializeField] private TMP_Text _state;
+            [SerializeField] private Button _pin;
+            [SerializeField] private GameObject _pinMark;
+            [SerializeField] private TMP_Text _number;
+
+            /// <summary>number번째 후보의 문구 key와 구역 block, 선택 여부 chosen, 수색 여부 searched, 조작 가능 여부 usable을 표시한다.</summary>
+            internal void Show(int number, string key, string block, bool chosen, bool searched, bool usable)
+            {
+                _name.text = number + "   " + Strings.Get(key);
+                _record.text = Strings.Get(key + ".record");
+                _state.text = searched ? Strings.Get("case.searched") : block;
+                _number.text = number.ToString();
+                _name.color = _record.color = _state.color = _number.color = chosen ? Color.white : Color.black;
+                _rowMark.SetActive(chosen);
+                _pinMark.SetActive(chosen);
+                _row.interactable = _pin.interactable = usable && !searched;
+            }
+        }
+
+        [Header("후보")]
+        [SerializeField] private IdentityCase _case;
+        [SerializeField] private GameObject _panel;
+        [Tooltip("지도 위 번호를 모아 둔 칸")]
+        [SerializeField] private GameObject _pins;
+        [Tooltip("사건의 후보와 같은 순서")]
+        [SerializeField] private Entry[] _entries;
+
+        [Header("지도 표시")]
+        [SerializeField] private RawImage _overlay;
+        [SerializeField] private RawImage _preview;
+        [Tooltip("관할도의 열과 행 수")]
+        [SerializeField] private Vector2Int _blocks = new Vector2Int(12, 9);
+        [Tooltip("사진과 맞지 않는 구역을 덮는 색")]
+        [SerializeField] private Color32 _shade = new Color32(18, 26, 44, 170);
+        [Tooltip("시신을 찾은 구역의 색")]
+        [SerializeField] private Color32 _siteColor = new Color32(232, 32, 32, 200);
+
+        [Header("검색 연출")]
+        [Tooltip("남은 구역을 모두 살피는 시간")]
+        [SerializeField, Min(0.1f)] private float _searchSeconds = 2.4f;
+        [Tooltip("지금 살피는 구역의 색")]
+        [SerializeField] private Color32 _checkColor = new Color32(0, 70, 220, 210);
+        private Texture2D _texture;
+        private bool[] _open;
+        private int[] _order;
+        private int _checked;
+        private int _photos;
+        private bool _last;
+        private float _elapsed;
+        private bool[] _searched;
+        private int _pick = NONE;
+
+        internal event Action Changed;
+
+        internal bool Picked => _pick != NONE;
+        internal string Block => Picked ? _case.BlockOf(_pick) : null;
+        internal int Remaining { get; private set; }
+        internal bool Searching { get; private set; }
+        internal int Searched { get; private set; }
+        internal bool Final { get; private set; }
+        internal float Progress => Mathf.Clamp01(_elapsed / _searchSeconds);
+
+        /// <summary>구역 하나가 한 점인 지도 텍스처와 빈 수색 기록을 준비하고 모든 구역을 후보로 둔다. 지도 화면이 꺼져 있어도 처음 쓸 때 한 번 실행된다.</summary>
+        private void Initialize()
+        {
+            _searched = new bool[_entries.Length];
+            _open = new bool[_blocks.x * _blocks.y];
+            Array.Fill(_open, true);
+            Remaining = _open.Length;
+            _texture = new Texture2D(_blocks.x, _blocks.y, TextureFormat.RGBA32, false);
+            _texture.filterMode = FilterMode.Point;
+            _texture.wrapMode = TextureWrapMode.Clamp;
+            _overlay.texture = _preview.texture = _texture;
+        }
+
+        void OnDestroy()
+        {
+            if (_texture != null) Destroy(_texture);
+        }
+
+        /// <summary>index번째 후보를 고른다. 이미 고른 후보이면 해제한다.</summary>
+        public void Choose(int index)
+        {
+            _pick = _pick == index ? NONE : index;
+            Changed?.Invoke();
+        }
+
+        /// <summary>고른 후보를 수색한 곳으로 남겨 다시 고르지 못하게 한다.</summary>
+        internal void MarkSearched() => _searched[_pick] = true;
+
+        /// <summary>고른 후보를 해제한다. restart가 참이면 수색한 기록도 지운다.</summary>
+        internal void Clear(bool restart)
+        {
+            _pick = NONE;
+            if (restart) Array.Clear(_searched, 0, _searched.Length);
+        }
+
+        /// <summary>남은 구역을 섞은 순서로 살피기 시작한다. 받은 사진 수 photos로 견주고, 마지막 사진이면 last가 참이다.</summary>
+        internal void Search(int photos, bool last)
+        {
+            _photos = photos;
+            _last = last;
+            _checked = 0;
+            _elapsed = 0f;
+            _order = new int[Remaining];
+            int count = 0;
+            for (int block = 0; block < _open.Length; block++)
+                if (_open[block]) _order[count++] = block;
+            for (int i = count - 1; i > 0; i--)
+            {
+                int other = UnityEngine.Random.Range(0, i + 1);
+                (_order[i], _order[other]) = (_order[other], _order[i]);
+            }
+            Searching = true;
+        }
+
+        /// <summary>검색 시간을 seconds만큼 진행해 그동안 살핀 구역 가운데 사진과 맞지 않는 곳을 후보에서 뺀다. 검색을 마치면 참을 반환한다.</summary>
+        internal bool Advance(float seconds)
+        {
+            _elapsed += seconds;
+            int reach = Mathf.Min(_order.Length, Mathf.CeilToInt(_order.Length * _elapsed / _searchSeconds));
+            for (; _checked < reach; _checked++)
+            {
+                int block = _order[_checked];
+                if (_case.Matches(NameOf(block), _photos, _last)) continue;
+                _open[block] = false;
+                Remaining--;
+            }
+            if (_elapsed < _searchSeconds) return false;
+            Searching = false;
+            Searched = _photos;
+            Final = _last;
+            return true;
+        }
+
+        /// <summary>지금까지 추린 구역을 칠하고, 마지막 검색을 마쳤으면 후보의 번호를 표시한다. 시설 기록을 보일지는 listed, 고를 수 있는지는 usable로 정한다. site가 있으면 시신을 찾은 곳으로 칠한다.</summary>
+        internal void Show(bool listed, bool usable, string site)
+        {
+            if (_texture == null) Initialize();
+            _panel.SetActive(listed);
+            _pins.SetActive(Final);
+            for (int i = 0; i < _entries.Length; i++)
+                _entries[i].Show(i + 1, _case.CandidateKey(i), _case.BlockOf(i), _pick == i, _searched[i], usable);
+            Paint(site);
+        }
+
+        /// <summary>왼쪽 위에서부터 센 구역 번호 block의 이름을 반환한다.</summary>
+        private string NameOf(int block) => $"{(char)('A' + block % _blocks.x)}{block / _blocks.x + 1}";
+
+        /// <summary>남은 구역은 밝게, 나머지는 어둡게 칠한다. 검색 중이면 지금 살피는 구역을, 구역 이름 site가 있으면 그곳을 따로 칠한다.</summary>
+        private void Paint(string site)
+        {
+            int current = Searching && _checked > 0 ? _order[_checked - 1] : NONE;
+            for (int block = 0; block < _open.Length; block++)
+            {
+                Color32 color = _open[block] ? (Color32)Color.clear : _shade;
+                if (block == current) color = _checkColor;
+                if (NameOf(block) == site) color = _siteColor;
+                _texture.SetPixel(block % _blocks.x, _blocks.y - 1 - block / _blocks.x, color);
+            }
+            _texture.Apply(false);
+        }
+    }
+}
