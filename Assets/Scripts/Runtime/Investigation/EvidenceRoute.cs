@@ -107,14 +107,19 @@ namespace EyeMaze
             bool incoming = _shown == null && _reader.Reading;
             _shown = flag;
             _zoomed = false;
-            _index = flag == _destination ? _frames.Length - 1 : PhotoIndex(flag);
+            _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
             _lens.gameObject.SetActive(_index >= 0);
             SetPhotoTools(_index >= 0 && flag != _destination && !_search.Mapping);
             _map.gameObject.SetActive(_index >= 0);
             if (_index < 0) return;
             _elapsed = incoming ? 0f : _scanSeconds + _traceSeconds;
-            for (int i = 0; i < _thumbs.Length; i++) FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
-            ShowPhoto(_requested);
+            int received = _search.ReceivedIn(_index);
+            for (int i = 0; i < _thumbs.Length; i++)
+            {
+                FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
+                _thumbs[i].transform.parent.gameObject.SetActive(i < received);
+            }
+            ShowPhoto(incoming ? received - 1 : _requested);
             _requested = 0;
         }
 
@@ -156,7 +161,7 @@ namespace EyeMaze
         /// <summary>사진을 보는 중인지 enabled로 받아 출처와 확대 조작을 허용하거나 잠근다.</summary>
         internal void SetPhotoTools(bool enabled)
         {
-            _sheet.SetActive(_search.Mapping && _reader.Dispatched);
+            _sheet.SetActive(_search.Mapping && _reader.SiteFound);
             _info.interactable = enabled;
             _switch.SetActive(enabled);
             _creditPanel.SetActive(false);

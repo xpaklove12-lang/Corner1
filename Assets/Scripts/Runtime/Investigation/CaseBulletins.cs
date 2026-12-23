@@ -49,14 +49,12 @@ namespace EyeMaze
         }
 
         [Header("출동 보도")]
-        [SerializeField] private DispatchReport _report;
         [SerializeField] private CanvasGroup _screen;
         [SerializeField] private Shot[] _shots;
         [SerializeField, Min(.2f)] private float _delay = 1.7f;
         [SerializeField, Min(.2f)] private float _overlap = 1.85f;
         [SerializeField, Min(.1f)] private float _returnTime = .55f;
         private float _start;
-        private bool _returned;
 
         void Awake()
         {
@@ -67,7 +65,6 @@ namespace EyeMaze
         internal void Play()
         {
             gameObject.SetActive(true);
-            _returned = false;
             _start = Time.unscaledTime + _delay;
             _screen.alpha = 1f;
             foreach (Shot shot in _shots) shot.Sample(0, _overlap);
@@ -82,11 +79,6 @@ namespace EyeMaze
                 time -= _overlap + shot.Hold;
             }
             if (time < 0f) return;
-            if (!_returned)
-            {
-                _returned = true;
-                _report.ReturnToChat();
-            }
             _screen.alpha = 1f - Mathf.SmoothStep(0f, 1f, time / _returnTime);
             if (time >= _returnTime) gameObject.SetActive(false);
         }

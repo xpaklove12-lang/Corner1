@@ -20,6 +20,7 @@ namespace EyeMaze
         [SerializeField] private Sprite _photoIcon;
         [SerializeField] private Sprite _messageIcon;
         [SerializeField] private Sprite _documentIcon;
+        [SerializeField] private Sprite _identityIcon;
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
 
@@ -28,6 +29,7 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private GameObject _photos;
+        [SerializeField] private IdentityWindow _identity;
         [SerializeField] private GameObject _document;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -72,7 +74,7 @@ namespace EyeMaze
             }
             if (_menu.activeSelf) return;
             if (_handover.isActiveAndEnabled) _handover.HandleInput(kb);
-            else if (kb.enterKey.wasPressedThisFrame && !_messenger.gameObject.activeSelf && _current != _photos) Open(-1);
+            else if (kb.enterKey.wasPressedThisFrame && !_messenger.gameObject.activeSelf && _current != _photos && _current != _identity.gameObject) Open(-1);
         }
 
         /// <summary>모니터를 누르면 전체 화면 바탕을 열고 진행 중인 인계 또는 판독이 있으면 해당 창을 표시한다.</summary>
@@ -118,6 +120,17 @@ namespace EyeMaze
             _reader.ShowFiles();
         }
 
+        /// <summary>신원 확인 아이콘을 누르면 실종자 명단과 단서를 대조하는 창을 연다. 인계 중이면 메신저를 연다.</summary>
+        public void OpenIdentity()
+        {
+            if (_handover.Pending)
+            {
+                OpenMessenger();
+                return;
+            }
+            ShowWindow(_identity.gameObject, Strings.Get("case.identity"), _identityIcon);
+        }
+
         /// <summary>컴퓨터에서 window를 활성화하고 title과 icon을 공통 작업 표시줄에 표시한다.</summary>
         private void ShowWindow(GameObject window, string title, Sprite icon)
         {
@@ -150,6 +163,8 @@ namespace EyeMaze
             _title.text = _taskName.text;
             if (key == "case.profile") _taskName.text = Strings.Get("case.files");
             _body.text = Strings.Get(key + ".body");
+            if (key == "case.profile" && _identity.Confirmed)
+                _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
             _openLabel.text = Strings.Get(_handover.Pending ? "case.net" : "case.open");
             _openEvidence.SetActive(key == "case.mail" || key == "case.profile" || key == "case.computer");
         }

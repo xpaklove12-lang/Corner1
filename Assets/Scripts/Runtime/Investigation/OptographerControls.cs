@@ -41,11 +41,11 @@ namespace EyeMaze
             }
             if (!_puzzle.isActiveAndEnabled) return;
             _dial.localRotation = _dialHome * Quaternion.Euler(0, 0, _puzzle.DialAngle);
-            if (_lastRing == _puzzle.Ring && _lastStage == _puzzle.StageNumber) return;
+            if (_lastRing == _puzzle.Ring && _lastStage == _puzzle.Plate) return;
             _lastRing = _puzzle.Ring;
-            _lastStage = _puzzle.StageNumber;
+            _lastStage = _puzzle.Plate;
             _ring.text = $"RING   {_lastRing:00}";
-            _progress.text = $"IRIS / {_puzzle.Victim:00}     CH  {_puzzle.Plate:00}   -   02";
+            _progress.text = $"IRIS / 01     CH  {_lastStage:00}   -   {_puzzle.PlateCount:00}";
         }
 
         /// <summary>선택 버튼의 눌림을 재생하고 풀고 있는 퍼즐의 다음 고리를 선택한다.</summary>

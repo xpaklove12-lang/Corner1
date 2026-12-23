@@ -1,0 +1,191 @@
+using System;
+using System.Collections.Generic;
+
+using UnityEngine;
+using UnityEngine.UI;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>눈과 시신에서 알아낸 값으로 실종자 명단을 검색해 눈 주인의 신원을 확인하는 컴퓨터 창.</summary>
+    public sealed class IdentityWindow : MonoBehaviour
+    {
+        private const int NONE = IdentityCase.NONE;
+
+        /// <summary>누르면 골라지는 칸 하나의 글과 선택 표시</summary>
+        [Serializable]
+        private sealed class Option
+        {
+            [SerializeField] private Button _button;
+            [SerializeField] private TMP_Text _text;
+            [SerializeField] private GameObject _mark;
+
+            /// <summary>글 text와 선택 여부 chosen, 조작 가능 여부 usable을 칸에 표시한다. 글이 없으면 칸을 숨긴다.</summary>
+            internal void Show(string text, bool chosen, bool usable)
+            {
+                _button.gameObject.SetActive(text != null);
+                _text.text = text;
+                _text.color = chosen ? Color.white : Color.black;
+                _mark.SetActive(chosen);
+                _button.interactable = usable;
+            }
+        }
+
+        [Header("사건")]
+        [SerializeField] private IdentityCase _case;
+        [SerializeField] private CaseMessenger _messenger;
+        [SerializeField] private PhotoInvestigation _photos;
+
+        [Header("검색")]
+        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징의 값 순서대로 이어서 둔다")]
+        [SerializeField] private Option[] _values;
+        [SerializeField] private Button _search;
+        [Tooltip("결과 줄. 맞는 사람이 이 수보다 많으면 너무 많다고 알린다")]
+        [SerializeField] private Option[] _rows;
+        [Tooltip("명단 자리에 나오는 안내")]
+        [SerializeField] private TMP_Text _notice;
+        [SerializeField] private TMP_Text _note;
+
+        [Header("알아낸 것과 제출")]
+        [SerializeField] private TMP_Text _eyeFacts;
+        [SerializeField] private TMP_Text _bodyFacts;
+        [SerializeField] private Button _submit;
+        [SerializeField] private TMP_Text _status;
+
+        [Header("검색 연출 시간")]
+        [SerializeField, Min(0f)] private float _spinSeconds = 0.8f;
+        [SerializeField, Min(0.01f)] private float _stopSeconds = 0.2f;
+        [SerializeField, Min(0.01f)] private float _swapSeconds = 0.05f;
+
+        private readonly int[] _picks = new int[IdentityCase.CATEGORY_COUNT];
+        private readonly List<int> _found = new List<int>();
+        private int _person = NONE;
+        private string _listMessage = "case.identity.start";
+        private string _message = "case.identity.guide";
+        private bool _searching;
+        private float _elapsed;
+        private float _nextSwap;
+        private int _stopped;
+
+        internal bool Confirmed { get; private set; }
+        internal string OwnerName => _case.NameOf(_person);
+
+        void Awake()
+        {
+            Array.Fill(_picks, NONE);
+        }
+
+        void OnEnable()
+        {
+            Refresh();
+        }
+
+        void OnDisable()
+        {
+            _searching = false;
+        }
+
+        void Update()
+        {
+            if (!_searching) return;
+            _elapsed += Time.unscaledDeltaTime;
+            int stopped = _elapsed < _spinSeconds ? 0 : 1 + (int)((_elapsed - _spinSeconds) / _stopSeconds);
+            if (stopped > 0 && stopped >= _found.Count)
+            {
+                _searching = false;
+                GameSound.Play(_found.Count > 0 ? SoundCue.RecordReturn : SoundCue.OrbWrong);
+                Refresh();
+                return;
+            }
+            if (stopped == _stopped && _elapsed < _nextSwap) return;
+            _stopped = stopped;
+            _nextSwap = _elapsed + _swapSeconds;
+            Spin();
+        }
+
+        /// <summary>검색 값 칸 번호 index를 고르거나 다시 눌러 비운다. 값이 바뀌면 지난 결과를 지운다.</summary>
+        public void SelectValue(int index)
+        {
+            int category = 0;
+            while (index >= _case.Options(category).Length) index -= _case.Options(category++).Length;
+            _picks[category] = _picks[category] == index ? NONE : index;
+            ClearResult("case.identity.start");
+            _message = "case.identity.guide";
+            Refresh();
+        }
+
+        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾼다.</summary>
+        public void Search()
+        {
+            ClearResult("case.identity.none");
+            _message = "case.identity.guide";
+            int picked = 0;
+            foreach (int pick in _picks) if (pick != NONE) picked++;
+            for (int i = 0; i < _case.PeopleCount; i++) if (_case.Matches(i, _picks)) _found.Add(i);
+            if (picked < _case.MinimumPicks || _found.Count > _rows.Length) ClearResult("case.identity.many");
+            _searching = true;
+            _elapsed = _nextSwap = 0f;
+            _stopped = 0;
+            GameSound.Play(SoundCue.Select);
+            Refresh();
+            Spin();
+        }
+
+        /// <summary>결과에서 누른 줄 번호 index의 사람을 고르고 비고와 다음에 할 일을 보여 준다.</summary>
+        public void SelectPerson(int index)
+        {
+            _person = _found[index];
+            _message = _messenger.AutopsyReceived ? "case.identity.pick" : "case.identity.wait";
+            Refresh();
+        }
+
+        /// <summary>고른 사람이 눈 주인이면 신원을 확정한다. 아니면 결과를 지워 다시 검색하게 한다.</summary>
+        public void Submit()
+        {
+            Confirmed = _case.IsOwner(_person);
+            _message = Confirmed ? "case.identity.done" : "case.identity.wrong";
+            GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
+            if (!Confirmed) ClearResult("case.identity.start");
+            Refresh();
+        }
+
+        /// <summary>검색 결과와 고른 사람을 비우고 명단 자리의 안내를 message로 바꾼다.</summary>
+        private void ClearResult(string message)
+        {
+            _found.Clear();
+            _person = NONE;
+            _listMessage = message;
+        }
+
+        /// <summary>멈춘 줄에는 결과를, 나머지 줄에는 명단에서 무작위로 고른 사람을 표시한다.</summary>
+        private void Spin()
+        {
+            for (int i = 0; i < _rows.Length; i++)
+                _rows[i].Show(_case.LineOf(i < _stopped && i < _found.Count ? _found[i] : UnityEngine.Random.Range(0, _case.PeopleCount)), false, false);
+        }
+
+        /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
+        private void Refresh()
+        {
+            bool usable = !Confirmed && !_searching;
+            int slot = 0;
+            for (int category = 0; category < _picks.Length; category++)
+            {
+                string[] options = _case.Options(category);
+                for (int i = 0; i < options.Length; i++) _values[slot++].Show(Strings.Get(options[i]), _picks[category] == i, usable);
+            }
+            for (int i = 0; i < _rows.Length; i++)
+                _rows[i].Show(i < _found.Count ? _case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
+            _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_listMessage);
+            _note.text = _person == NONE ? "" : _case.NoteOf(_person);
+            string traits = _photos.ChosenTraits();
+            _eyeFacts.text = traits.Length > 0 ? traits : Strings.Get("case.identity.noPhoto");
+            _bodyFacts.text = _messenger.AutopsyReceived
+                ? string.Join("\n", Array.ConvertAll(_case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
+            _search.interactable = usable;
+            _submit.interactable = usable && _person != NONE && _messenger.AutopsyReceived;
+            _status.text = Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);
+        }
+    }
+}
