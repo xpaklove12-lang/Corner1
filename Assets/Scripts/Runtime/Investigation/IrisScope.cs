@@ -15,6 +15,15 @@ namespace EyeMaze
 
         internal bool InScope => _open || _zoom > 0f;
         internal bool IsZooming => _open ? _zoom < 1f : _zoom > 0f;
+        internal float LensFill => _lensFill;
+
+        /// <summary>장비로 접근하는 진행률 progress에 초점을 맞추고 도착 즉시 렌즈를 조작할 수 있게 한다.</summary>
+        internal void FollowApproach(float progress)
+        {
+            _open = true;
+            _zoom = Mathf.Clamp01(progress);
+            _lensFocus.weight = _zoom;
+        }
 
         /// <summary>기존 렌즈를 향해 카메라가 접근하도록 확대 목표를 설정한다.</summary>
         internal void Open() => _open = true;
@@ -30,13 +39,13 @@ namespace EyeMaze
             _lensFocus.weight = 0f;
         }
 
-        /// <summary>이동 시간을 반영해 렌즈의 투영 왜곡을 줄이고 화면 점유율과 진행률을 반환한다.</summary>
-        internal (float fill, float progress) Advance()
+        /// <summary>경과 시간에 따라 수동 확대와 축소의 초점 강도를 바꾸고 카메라 보간 비율을 반환한다.</summary>
+        internal float Advance()
         {
             _zoom = Mathf.MoveTowards(_zoom, _open ? 1f : 0f, Time.unscaledDeltaTime / _zoomSeconds);
             float t = Mathf.SmoothStep(0f, 1f, _zoom);
             _lensFocus.weight = t;
-            return (_lensFill, t);
+            return t;
         }
     }
 }

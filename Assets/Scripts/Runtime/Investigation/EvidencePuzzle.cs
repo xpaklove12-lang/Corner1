@@ -47,6 +47,8 @@ namespace EyeMaze
         internal int PlateCount => Mathf.Min(_stages.Length, _plates);
         internal int Plate => Mathf.Min(_index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
+        internal bool CanStartReading => !Browsing && !_reader.Reading && !Finished &&
+            (!_solved || (_recovering && _index + 1 < PlateCount));
         internal IrisScope Scope => _scope;
         internal bool InScope => _scope.InScope;
         public bool Finished { get; private set; }
