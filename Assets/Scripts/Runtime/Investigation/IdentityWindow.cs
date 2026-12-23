@@ -55,6 +55,7 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private CaseDesktop _desktop;
+        [SerializeField] private DayTransition _dayTransition;
 
         [Header("검색")]
         [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징의 값 순서대로 이어서 둔다")]
@@ -75,6 +76,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _eyeFacts;
         [SerializeField] private TMP_Text _bodyFacts;
         [SerializeField] private Button _submit;
+        [Tooltip("신원을 확정하면 신원 확정 단추 대신 나오는, 하루를 마치는 단추. 마지막 날에는 나오지 않는다")]
+        [SerializeField] private GameObject _finishDay;
         [SerializeField] private TMP_Text _status;
 
         [Header("검색 연출 시간")]
@@ -195,6 +198,9 @@ namespace EyeMaze
             Refresh();
         }
 
+        /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
+        public void FinishDay() => _dayTransition.Begin();
+
         /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
         private void ShowAutopsy()
         {
@@ -241,6 +247,9 @@ namespace EyeMaze
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
             _search.interactable = usable;
+            bool dayOver = Confirmed && _calendar.HasNext;
+            _submit.gameObject.SetActive(!dayOver);
+            _finishDay.SetActive(dayOver);
             _submit.interactable = usable && _person != NONE && _messenger.AutopsyReceived;
             _status.text = Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);
         }

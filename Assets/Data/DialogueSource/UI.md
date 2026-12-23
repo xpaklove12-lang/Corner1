@@ -1148,6 +1148,14 @@ T3 차고
 
 신원이 확인되었습니다.   {0}
 
+## ui case.date
+
+2002년 1월 11일
+
+## ui day2.case.date
+
+2002년 1월 12일
+
 ## ui case.identity.record
 
 추가    시신 발견. 신원은 {0}.

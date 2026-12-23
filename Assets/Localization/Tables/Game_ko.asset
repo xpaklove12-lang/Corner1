@@ -4110,6 +4110,14 @@ MonoBehaviour:
     m_Localized: "\uC5B8\uC5B4"
     m_Metadata:
       m_Items: []
+  - m_Id: 56524434944000
+    m_Localized: "2002\uB144 1\uC6D4 11\uC77C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56524472692736
+    m_Localized: "2002\uB144 1\uC6D4 12\uC77C"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

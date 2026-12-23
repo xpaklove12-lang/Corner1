@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseCalendar
   _days:
   - {fileID: 11400000, guid: ffb64f9964c348c28036aad98abcbcd6, type: 2}
+  - {fileID: 11400000, guid: 309f1eda7a7eb52479d402a97b14cbb3, type: 2}
+  _startDay: 1
