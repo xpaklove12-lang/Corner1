@@ -17,8 +17,9 @@ flowchart TD
     C -->|Esc| B
     C -->|두 단계 완료 후 자동 전송| E[컴퓨터 수사 기록 CASE-03]
     E --> P[사진 세 장 열람 CASE-04]
-    P --> G1[특징을 골라 지도 대조 CASE-06]
-    G1 --> D[촬영점과 최다 중첩 구역 확인]
+    P --> G1[사진 아래에서 특징 선택 CASE-06]
+    G1 --> D[옆 지도에서 촬영 범위와 중첩 확인]
+    D -->|다른 사진 또는 확대 지도의 촬영점 선택| P
     D -->|다음 피해자| C
     D -->|아홉 장과 단독 최다 구역| F[범행 추정지 지정]
     PC <-->|수사 사진 아이콘| G[단서와 지도 열람]
@@ -61,9 +62,10 @@ flowchart TD
 
 ### 사진 추출과 관할도 (CASE-04)
 
-피해자마다 서로 다른 사진 세 장을 하나의 기록으로 받는다. 여섯 판을 마치면 총 아홉 장이다.
+피해자마다 사진 세 장을 하나의 기록으로 받는다. 창 왼쪽에는 큰 사진이, 오른쪽에는 축소 사진 세 장과 화봉동 관할도가 보인다.
 
 - 축소 사진을 눌러 큰 사진을 바꾼다. 큰 사진 클릭 또는 도구 모음으로 두 배 확대와 기본 배율을 전환한다. 사진 정보는 출처와 이용 조건을 별도 창으로 보여 준다.
+- 사진 번호는 지도 촬영점과 같은 01~09다. 오른쪽 지도나 “지도 확대”를 누르면 큰 지도와 해당 피해자의 판독 목록을 본다. 촬영점 번호 또는 목록을 누르면 해당 사진이 열리고 “사진 보기”로 기존 사진에 돌아간다.
 - 첫 피해자는 다리, 철도 건널목 표지, 굴뚝을 대조한다. 두 번째는 출입구, 송전탑, 화차를 본다. 세 번째는 탈의실, 선박 인양 설비, 가스통을 확인한다.
 - 지도 위 촬영 지점과 범위는 가상 사건의 설정이다. 실제 사진의 출처는 Assets/StreamingAssets/Evidence-Credits.txt에 있다.
 
@@ -71,8 +73,8 @@ flowchart TD
 
 수사관은 컴퓨터에서 직접 사진의 특징을 읽고 범위를 좁힌다. 메신저 전송은 선택 사항이다.
 
-- 지도 대조를 누르면 같은 창 안에 큰 지도와 세 줄의 판독 선택지가 나온다. 사진마다 특징을 하나씩 고른다. 같은 칸을 다시 누르면 선택이 풀린다.
-- 촬영점 번호를 누르면 해당 판의 사진이 열린다. 사진 보기와 지도를 전환해도 선택은 유지된다. 이전 판의 선택을 해제하고 현재 판을 마치면 미판독 사진 보기로 누락된 묶음에 돌아간다.
+- 큰 사진 아래 질문에서 두 특징 중 하나를 고르면 축소 사진에 “완료”가 붙고 작은 지도에 촬영점과 범위가 바로 표시된다. 다른 답으로 바꾸거나 같은 답을 눌러 해제할 수 있다.
+- 사진 확대와 지도 전환, 피해자 변경 후에도 선택은 유지된다. “미판독 사진 보기”로 현재 묶음의 누락 사진을 먼저 확인하고 이후 다른 묶음의 누락 사진으로 돌아간다. 지도 확대 없이 다음 피해자로 진행할 수 있다.
 - 각 사진의 특징에 따라 원, 띠, 부채꼴을 지도에 겹친다. 관할도 12열 9행의 각 구역 중심을 포함하는 범위 수가 해당 구역의 점수다. 가장 많이 겹치는 모든 구역을 빨갛게 표시한다.
 - 아홉 장을 모두 등록하고 최다 중첩 구역이 하나일 때 범행지 지정 단추가 열린다. 동점이면 이전 판의 선택도 다시 검토할 수 있다. 구역 번호와 중첩 수는 선택에 따라 달라진다.
 
@@ -119,8 +121,8 @@ flowchart TD
 | CASE-01 | `EvidencePuzzle.EnterScope`, `IrisScope.Open` |
 | CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopTitleBar.OnDrag`, `CaseMessageFeed.Enqueue`, `CaseMessenger.ReceiveLines` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
-| CASE-04 | `EvidenceRoute.Display`, `RouteMap.Trace` |
+| CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
-| CASE-06 | `PhotoInvestigation.CanContinue`, `PhotoRanges.Draw` |
+| CASE-06 | `PhotoInvestigation.ToggleClue`, `PhotoInvestigation.CanContinue`, `PhotoRanges.Draw` |
 | CASE-07 | `DispatchReport.Advance`, `CaseBulletins.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |

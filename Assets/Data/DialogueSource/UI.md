@@ -871,7 +871,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.mapCompare
 
-지도 대조
+지도 확대
 
 ## ui case.backPhotos
 
@@ -1039,7 +1039,7 @@ T3 차고
 
 ## ui case.chooseTraits
 
-사진 3장 판독 필요
+사진 특징 선택
 
 ## ui case_ticket.clue3
 
@@ -1256,3 +1256,71 @@ T3 차고
 ## ui case.refract.turn
 
 가운데 고리의 화살표로 노란빛을 꺾으세요.
+
+## ui case.expandHint
+
+화봉동 관할도    /    지도를 눌러 확대
+
+## ui case.reviewList
+
+판독 기록    /    항목을 눌러 사진 보기
+
+## ui case.mapTitle
+
+화봉동 관할도    /    촬영 범위 대조
+
+## ui case.openPoint
+
+지도에서 촬영점 번호를 누르면 사진이 열립니다.
+
+## ui case.readOnly
+
+출동이 끝난 사건입니다. 판독 기록을 열람할 수 있습니다.
+
+## ui case.photoQuestion
+
+사진 {0:00}    /    {1}
+
+## ui case.unread
+
+미판독
+
+## ui case_ticket.question0
+
+교각의 모양은?
+
+## ui case_ticket.question1
+
+도로 표지가 가리키는 곳은?
+
+## ui case_ticket.question2
+
+굴뚝은 몇 기인가?
+
+## ui case_gate.question0
+
+출입구에 적힌 번호는?
+
+## ui case_gate.question1
+
+철탑에 연결된 설비는?
+
+## ui case_gate.question2
+
+마름모 표식이 붙은 화차의 종류는?
+
+## ui case_lock.question0
+
+탈의실 가운데 놓인 의자는?
+
+## ui case_lock.question1
+
+작업장의 인양 장비는?
+
+## ui case_lock.question2
+
+압력계가 달린 장비는?
+
+## ui case.marked
+
+{0} 완료

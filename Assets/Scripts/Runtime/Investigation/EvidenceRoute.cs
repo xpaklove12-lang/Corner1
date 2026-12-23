@@ -67,6 +67,8 @@ namespace EyeMaze
         private float _elapsed;
         private bool _zoomed;
 
+        internal int CurrentSlot => _slot;
+
         void Awake()
         {
             _info.interactable = false;
@@ -109,13 +111,17 @@ namespace EyeMaze
             _zoomed = false;
             _index = flag == _destination ? _frames.Length - 1 : PhotoIndex(flag);
             _lens.gameObject.SetActive(_index >= 0);
-            SetPhotoTools(_index >= 0 && flag != _destination && !_search.Mapping);
             _map.gameObject.SetActive(_index >= 0);
-            if (_index < 0) return;
+            if (_index < 0)
+            {
+                _search.ShowGroup(flag);
+                return;
+            }
             _elapsed = incoming ? 0f : _scanSeconds + _traceSeconds;
             for (int i = 0; i < _thumbs.Length; i++) FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
             ShowPhoto(_requested);
             _requested = 0;
+            _search.ShowGroup(flag);
         }
 
         /// <summary>지도에서 고른 판 stage와 사진 번호 slot을 연결하고 해당 사진을 큰 창에 연다.</summary>
@@ -137,6 +143,7 @@ namespace EyeMaze
         {
             if (_search.Mapping) _search.ToggleMap();
             ShowPhoto(slot);
+            _search.Refresh();
         }
 
         /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진, 출처와 선택 테두리를 갱신한다.</summary>
