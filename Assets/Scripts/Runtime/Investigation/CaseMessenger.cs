@@ -86,12 +86,12 @@ namespace EyeMaze
                 _threads[i] = new Conversation { File = _contacts[i] };
                 if (_contacts[i] == CaseHandover.CONTACT)
                 {
-                    _threads[i].Messages.AddRange(CaseHandover.CompletedMessages());
+                    _threads[i].Messages.AddRange(CaseHandover.CompletedMessages(_reader.Day));
                     _threads[i].Receipt = Receipt.Saved;
                     _received.Add(_contacts[i]);
                     continue;
                 }
-                _threads[i].Messages.Add(CaseChatLog.Incoming(Strings.Get(_contacts[i]), Strings.Get(_contacts[i] + ".hello")));
+                _threads[i].Messages.Add(CaseChatLog.Incoming(Strings.Get(_contacts[i]), _reader.Day.Text(_contacts[i] + ".hello")));
             }
             _input.onSubmit.AddListener(_ =>
             {
@@ -199,13 +199,13 @@ namespace EyeMaze
             Current.File = AUTOPSY;
             Current.Receipt = Receipt.Offered;
             ShowOffer();
-            ReceiveLines(Strings.Get(AUTOPSY + ".hello"));
+            ReceiveLines(_reader.Day.Text(AUTOPSY + ".hello"));
         }
 
         /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
         private void ShowOffer()
         {
-            _attachment.text = Strings.Get(Current.File + ".file");
+            _attachment.text = _reader.Day.Text(Current.File + ".file");
             // 검안서는 신원 확정에 꼭 필요하므로 거절할 수 없다.
             _decline.SetActive(Current.Receipt == Receipt.Offered && Current.File != AUTOPSY);
             _action.text = Strings.Get(Current.Receipt == Receipt.Saved ? "case.view" :
@@ -265,7 +265,7 @@ namespace EyeMaze
             {
                 _files[i].gameObject.SetActive(i < count);
                 if (i >= count) continue;
-                _labels[i].text = i < _received.Count ? Strings.Get(_received[i] + ".file") :
+                _labels[i].text = i < _received.Count ? _reader.Day.Text(_received[i] + ".file") :
                     Flags.TitleOf(_reader.FileAt(i - _received.Count)) + ".txt";
             }
             _empty.gameObject.SetActive(count == 0);
@@ -286,8 +286,8 @@ namespace EyeMaze
             _preview = id;
             bool report = _received.Contains(id);
             _caption.text = outgoing ? Strings.Get("case.to") + "   " + Name : Strings.Get("case.notepad");
-            _fileTitle.text = report ? Strings.Get(id + ".file") : Flags.TitleOf(id) + ".txt";
-            _fileBody.text = report ? Strings.Get(id + ".body") : _reader.TextOf(id);
+            _fileTitle.text = report ? _reader.Day.Text(id + ".file") : Flags.TitleOf(id) + ".txt";
+            _fileBody.text = report ? _reader.Day.Text(id + ".body") : _reader.TextOf(id);
             _confirm.SetActive(outgoing);
             _viewer.SetActive(true);
             _fileBody.ForceMeshUpdate();

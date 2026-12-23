@@ -54,7 +54,7 @@ namespace EyeMaze
         }
 
         [Header("후보")]
-        [SerializeField] private IdentityCase _case;
+        [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private GameObject _panel;
         [Tooltip("사건의 후보와 같은 순서")]
         [SerializeField] private Entry[] _entries;
@@ -86,8 +86,9 @@ namespace EyeMaze
 
         internal event Action Changed;
 
+        private IdentityCase Case => _calendar.Today.Identity;
         internal bool Picked => _pick != NONE;
-        internal string Block => Picked ? _case.BlockOf(_pick) : null;
+        internal string Block => Picked ? Case.BlockOf(_pick) : null;
         internal int Remaining { get; private set; }
         internal bool Searching { get; private set; }
         internal int Searched { get; private set; }
@@ -154,7 +155,7 @@ namespace EyeMaze
             for (; _checked < reach; _checked++)
             {
                 int block = _order[_checked];
-                bool match = _case.Matches(NameOf(block), _photos, _last);
+                bool match = Case.Matches(NameOf(block), _photos, _last);
                 if (match == _open[block]) continue;
                 _open[block] = match;
                 Remaining += match ? 1 : -1;
@@ -172,7 +173,7 @@ namespace EyeMaze
             if (_texture == null) Initialize();
             _panel.SetActive(listed);
             for (int i = 0; i < _entries.Length; i++)
-                _entries[i].Show(i + 1, _case.CandidateKey(i), _case.BlockOf(i), _pick == i, _searched[i], usable);
+                _entries[i].Show(i + 1, Case.CandidateKey(i), Case.BlockOf(i), _pick == i, _searched[i], usable);
             foreach (Pin pin in _pins) ShowPin(pin, usable && Final, site);
             Paint(site);
         }
@@ -181,7 +182,7 @@ namespace EyeMaze
         private void ShowPin(Pin pin, bool usable, string site)
         {
             int candidate = _entries.Length - 1;
-            while (candidate >= 0 && _case.BlockOf(candidate) != pin.Block) candidate--;
+            while (candidate >= 0 && Case.BlockOf(candidate) != pin.Block) candidate--;
             MapPin.State state = MapPin.State.Found;
             if (!_open[(pin.Block[1] - '1') * _blocks.x + pin.Block[0] - 'A']) state = MapPin.State.Hidden;
             else if (site != null) state = pin.Block == site ? MapPin.State.Found : MapPin.State.Faded;

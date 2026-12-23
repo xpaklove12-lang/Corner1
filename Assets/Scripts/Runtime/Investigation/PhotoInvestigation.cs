@@ -13,8 +13,6 @@ namespace EyeMaze
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private EvidenceRoute _route;
-        [Tooltip("이번 사건에서 대조하는 사진 묶음 수")]
-        [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private GameObject _workspace;
         [SerializeField] private MapCandidates _candidates;
         [SerializeField] private GameObject _preview;
@@ -39,7 +37,7 @@ namespace EyeMaze
         private string _shown;
         private int _index;
 
-        private int PhotoCount => _groups * PHOTOS_PER_STAGE;
+        private int PhotoCount => _reader.Day.Groups * PHOTOS_PER_STAGE;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
@@ -127,10 +125,10 @@ namespace EyeMaze
         }
 
         /// <summary>받은 순서 index의 사진을 본 순간의 마음의 소리를 한 줄에 하나씩 반환한다.</summary>
-        internal string VoiceOf(int index) => Strings.Get(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".voice" + index % PHOTOS_PER_STAGE);
+        internal string VoiceOf(int index) => _reader.Day.Text(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".voice" + index % PHOTOS_PER_STAGE);
 
         /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
-        internal string SurveyOf(int index) => Strings.Get(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".survey" + index % PHOTOS_PER_STAGE);
+        internal string SurveyOf(int index) => _reader.Day.Text(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".survey" + index % PHOTOS_PER_STAGE);
 
         /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index) => _route.Project(target, index);

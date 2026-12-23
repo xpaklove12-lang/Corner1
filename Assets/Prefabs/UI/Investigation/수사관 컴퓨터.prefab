@@ -1521,18 +1521,6 @@ PrefabInstance:
       propertyPath: '_borders.Array.data[2]'
       value:
       objectReference: {fileID: 3318556522690082025}
-    - target: {fileID: 7857586762607985348, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
-      propertyPath: _frames.Array.data[0]._label
-      value:
-      objectReference: {fileID: 7240197370916199815}
-    - target: {fileID: 7857586762607985348, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
-      propertyPath: _frames.Array.data[1]._label
-      value:
-      objectReference: {fileID: 433951169428370532}
-    - target: {fileID: 7857586762607985348, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
-      propertyPath: _frames.Array.data[2]._label
-      value:
-      objectReference: {fileID: 2394903689527838693}
     - target: {fileID: 8273674056208303899, guid: ffe0272f38cecbf4fb13070a2ac4e6a7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

@@ -10,34 +10,6 @@ namespace EyeMaze
     /// <summary>컴퓨터에 전송된 기록별로 현장 사진과 추적한 동선을 모니터에 함께 표시한다.</summary>
     public sealed class EvidenceRoute : MonoBehaviour
     {
-        [Serializable]
-        private sealed class Shot
-        {
-            [SerializeField] private Texture2D _photo;
-            [SerializeField] private Vector2 _center;
-            [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
-            [SerializeField] private string _credit;
-
-            internal Texture2D Photo => _photo;
-            internal Vector2 Center => _center;
-            internal float Zoom => _zoom;
-            internal string Credit => _credit;
-        }
-
-        [Serializable]
-        private sealed class Frame
-        {
-            [SerializeField] private string _flag;
-            [SerializeField] private Shot[] _photos;
-            [SerializeField] private Vector2 _point;
-            [SerializeField] private GameObject _label;
-
-            internal string Flag => _flag;
-            internal Shot[] Photos => _photos;
-            internal Vector2 Point => _point;
-            internal GameObject Label => _label;
-        }
-
         [Header("사진 대조")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private RawImage _lens;
@@ -48,7 +20,6 @@ namespace EyeMaze
         [SerializeField] private Image[] _borders;
         [SerializeField] private GameObject _sheet;
         [SerializeField] private RawImage[] _prints;
-        [SerializeField] private Frame[] _frames;
         [SerializeField] private string _destination;
         [SerializeField, Min(.1f)] private float _scanSeconds = .9f;
         [SerializeField, Min(.1f)] private float _traceSeconds = .65f;
@@ -68,30 +39,31 @@ namespace EyeMaze
         private bool _zoomed;
         private bool _restored;
 
+        private CaseDay.Frame[] Frames => _reader.Day.Frames;
         internal int CurrentSlot => _slot;
         internal RectTransform PhotoArea => _lens.rectTransform;
 
         void Awake()
         {
             _info.interactable = false;
-            _points = new Vector2[_frames.Length];
+            _points = new Vector2[Frames.Length];
             int index = 0;
-            for (int i = 0; i < _frames.Length; i++)
+            for (int i = 0; i < Frames.Length; i++)
             {
-                _points[i] = _frames[i].Point;
-                foreach (Shot shot in _frames[i].Photos) FillThumbnail(_prints[index++], shot);
+                _points[i] = Frames[i].Point;
+                foreach (CaseDay.Shot shot in Frames[i].Photos) FillThumbnail(_prints[index++], shot);
             }
         }
 
         /// <summary>받은 순서 index의 사진을 중심과 배율까지 맞춰 다른 화면의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index)
         {
-            int count = _frames[0].Photos.Length;
-            FillThumbnail(target, _frames[index / count].Photos[index % count]);
+            int count = Frames[0].Photos.Length;
+            FillThumbnail(target, Frames[index / count].Photos[index % count]);
         }
 
         /// <summary>판독한 shot의 사진과 중심 및 배율을 축소 사진 target에 적용한다.</summary>
-        private void FillThumbnail(RawImage target, Shot shot)
+        private void FillThumbnail(RawImage target, CaseDay.Shot shot)
         {
             target.texture = shot.Photo;
             target.color = new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
@@ -104,7 +76,7 @@ namespace EyeMaze
             if (_index < 0 || string.IsNullOrEmpty(_shown)) return;
             _elapsed += Time.unscaledDeltaTime;
             float scan = Mathf.Clamp01(_elapsed / _scanSeconds);
-            Shot current = _frames[_index].Photos[_slot];
+            CaseDay.Shot current = Frames[_index].Photos[_slot];
             // 모니터의 사진 셰이더에 중심, 표시할 폭의 비율, 주사 진행률을 전달한다.
             _lens.color = new Color(current.Center.x, current.Center.y, (_zoomed ? .5f : 1f) / current.Zoom, scan);
             float trace = Mathf.Clamp01((_elapsed - _scanSeconds) / _traceSeconds);
@@ -130,7 +102,7 @@ namespace EyeMaze
             int received = _search.ReceivedIn(_index);
             for (int i = 0; i < _thumbs.Length; i++)
             {
-                FillThumbnail(_thumbs[i], _frames[_index].Photos[i]);
+                FillThumbnail(_thumbs[i], Frames[_index].Photos[i]);
                 _thumbs[i].transform.parent.gameObject.SetActive(i < received);
             }
             ShowPhoto(incoming ? received - 1 : _requested);
@@ -158,7 +130,7 @@ namespace EyeMaze
         }
 
         /// <summary>단서 flag가 연결된 사진 묶음의 번호를 반환한다. 결론이나 빈 기록이면 음수다.</summary>
-        internal int PhotoIndex(string flag) => Array.FindIndex(_frames, item => item.Flag == flag);
+        internal int PhotoIndex(string flag) => Array.FindIndex(Frames, item => item.Flag == flag);
 
         /// <summary>번호 slot의 사진과 출처를 큰 창에 표시하고 해당 축소 사진을 강조한다.</summary>
         public void SelectPhoto(int slot)
@@ -172,7 +144,7 @@ namespace EyeMaze
         private void ShowPhoto(int slot)
         {
             _slot = slot;
-            Shot shot = _frames[_index].Photos[slot];
+            CaseDay.Shot shot = Frames[_index].Photos[slot];
             _lens.texture = shot.Photo;
             _credit.text = shot.Credit;
             _zoomed = false;

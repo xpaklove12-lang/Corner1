@@ -51,7 +51,7 @@ namespace EyeMaze
         }
 
         [Header("사건")]
-        [SerializeField] private IdentityCase _case;
+        [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private CaseDesktop _desktop;
@@ -94,8 +94,9 @@ namespace EyeMaze
         private float _nextSwap;
         private int _stopped;
 
+        private IdentityCase Case => _calendar.Today.Identity;
         internal bool Confirmed { get; private set; }
-        internal string OwnerName => _case.NameOf(_person);
+        internal string OwnerName => Case.NameOf(_person);
 
         void Awake()
         {
@@ -138,7 +139,7 @@ namespace EyeMaze
         public void SelectValue(int index)
         {
             int category = 0;
-            while (index >= _case.Options(category).Length) index -= _case.Options(category++).Length;
+            while (index >= Case.Options(category).Length) index -= Case.Options(category++).Length;
             _picks[category] = _picks[category] == index ? NONE : index;
             ClearResult("case.identity.start");
             _message = "case.identity.guide";
@@ -152,8 +153,8 @@ namespace EyeMaze
             _message = "case.identity.guide";
             int picked = 0;
             foreach (int pick in _picks) if (pick != NONE) picked++;
-            for (int i = 0; i < _case.PeopleCount; i++) if (_case.Matches(i, _picks)) _found.Add(i);
-            if (picked < _case.MinimumPicks || _found.Count > _rows.Length) ClearResult("case.identity.many");
+            for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, _picks)) _found.Add(i);
+            if (picked < Case.MinimumPicks || _found.Count > _rows.Length) ClearResult("case.identity.many");
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
@@ -186,7 +187,7 @@ namespace EyeMaze
         /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 결과를 지워 다시 검색하게 한다.</summary>
         public void Submit()
         {
-            Confirmed = _case.IsOwner(_person);
+            Confirmed = Case.IsOwner(_person);
             _message = Confirmed ? "case.identity.done" : "case.identity.wrong";
             GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
             if (!Confirmed) ClearResult("case.identity.start");
@@ -213,7 +214,7 @@ namespace EyeMaze
         private void Spin()
         {
             for (int i = 0; i < _rows.Length; i++)
-                _rows[i].Show(_case.LineOf(i < _stopped && i < _found.Count ? _found[i] : UnityEngine.Random.Range(0, _case.PeopleCount)), false, false);
+                _rows[i].Show(Case.LineOf(i < _stopped && i < _found.Count ? _found[i] : UnityEngine.Random.Range(0, Case.PeopleCount)), false, false);
         }
 
         /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
@@ -223,13 +224,13 @@ namespace EyeMaze
             int slot = 0;
             for (int category = 0; category < _picks.Length; category++)
             {
-                string[] options = _case.Options(category);
+                string[] options = Case.Options(category);
                 for (int i = 0; i < options.Length; i++) _values[slot++].Show(Strings.Get(options[i]), _picks[category] == i, usable);
             }
             for (int i = 0; i < _rows.Length; i++)
-                _rows[i].Show(i < _found.Count ? _case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
+                _rows[i].Show(i < _found.Count ? Case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
             _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_listMessage);
-            _note.text = _person == NONE ? "" : _case.NoteOf(_person);
+            _note.text = _person == NONE ? "" : Case.NoteOf(_person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
                 _photos.Project(_thumbnails[i].Photo, i);
@@ -238,7 +239,7 @@ namespace EyeMaze
             _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(_photo) : Strings.Get("case.identity.noPhoto");
             _autopsyShown = _messenger.AutopsyReceived;
             _bodyFacts.text = _messenger.AutopsyReceived
-                ? string.Join("\n", Array.ConvertAll(_case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
+                ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
             _search.interactable = usable;
             _submit.interactable = usable && _person != NONE && _messenger.AutopsyReceived;
             _status.text = Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);

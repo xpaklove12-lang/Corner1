@@ -43,6 +43,7 @@ namespace EyeMaze
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
+        internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
@@ -271,8 +272,8 @@ namespace EyeMaze
         /// <summary>문서 key의 제목과 본문을 기록 열람 창에 적는다. 피해자 기록에는 확정한 신원을 덧붙인다.</summary>
         private void WriteDocument(string key)
         {
-            _title.text = Strings.Get(key);
-            _body.text = Strings.Get(key + ".body");
+            _title.text = Day.Text(key);
+            _body.text = Day.Text(key + ".body");
             if (key == "case.profile" && _identity.Confirmed)
                 _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
             _openLabel.text = Strings.Get(_handover.Pending ? "case.net" : "case.open");
