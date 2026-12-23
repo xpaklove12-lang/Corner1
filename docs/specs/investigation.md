@@ -46,9 +46,9 @@ flowchart TD
 
 바탕 화면의 메신저 아이콘을 누르면 인계 중에는 강연수와의 대화가 이어지고 인계 후에는 연락처 목록이 열린다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
 
-- 강연수의 인계, 출동 협의와 후속 연락은 한 줄씩 도착한다. 대사 길이에 따라 수신 간격이 달라지며 각 줄에 짧은 알림이 한 번 울린다. 마지막 메시지가 도착하면 답장할 수 있다. 보낸 글과 이전 대화는 알림 없이 표시한다.
-- 동료별로 대화 기록과 입력 중인 글, 첨부 상태를 구분한다. 수신 거절 후 다시 요청할 수 있고 받은 문서를 열거나 다른 동료에게 전달할 수 있다.
-- 파일 보내기에서 받은 문서와 확보한 단서 또는 결론을 고른다. 수신인과 본문을 확인하고 보내면 전송 상태와 동료의 수신 확인이 표시된다.
+- 첫 줄은 바로 표시되고 다음 줄은 짧은 간격으로 도착한다. 한 줄마다 알림이 한 번 울린다. 인계나 출동 협의 중에는 입력 중 표시가 사라지고 마지막 줄이 도착하면 답장을 보낼 수 있다.
+- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 휠, 드래그, 세로 스크롤바로 대화 기록을 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다. “최신 대화”나 “새 메시지”를 누르면 끝으로 이동한다.
+- 거절한 파일은 다시 요청할 수 있다. 파일 보내기에서 받은 문서와 확보한 단서 또는 결론을 고른다. 수신인과 본문을 확인하고 보내면 전송 상태와 동료의 수신 확인이 표시된다.
 - 사진, 인계, 내부망 메신저와 문서 창은 제목 표시줄을 끌어 이동한다. 최소화한 창을 작업 표시줄에서 복원할 수 있고 닫기 단추는 바탕 화면을 남긴다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
@@ -82,13 +82,13 @@ flowchart TD
 
 2004년 1월 11일 강연수가 신원과 보안 지침을 확인하고 주성시 연쇄살인 사건을 인계한다. 마지막 사건은 2003년 11월 11일이다. 유기 현장 세 곳에 남겨진 사진들의 배경이 일치한다. 플레이어는 세 피해자의 수정체에서 복원한 아홉 장으로 주성시 화봉동의 공통 범행 추정지를 좁힌다.
 
-- 보내기 또는 Enter로 준비된 답장을 보낸다. 이전 단추나 왼쪽 방향키로 앞선 대화를 볼 수 있다. 다음으로 돌아와도 답장이 중복되지 않는다. 창을 닫아도 진행과 파일 수신은 유지된다.
+- 보내기 또는 Enter로 준비된 답장을 보낸다. 받은 글과 내 답장이 한 대화에 이어지고 위에 인계 순서가 표시된다. “이전 대화”나 왼쪽 방향키는 한 화면 위로 이동한다. 스크롤과 관계없이 답장은 한 번씩만 전송된다. 창을 닫아도 진행과 파일 수신은 유지된다.
 - 마지막 답장 뒤 프로파일링 기록과 수정체 세 점을 묶은 파일을 순서대로 받는다. 사건 기록은 내 문서에서 다시 읽는다. 수정체를 열면 렌즈와 장비 조작부가 켜진다. 그 전에는 퍼즐을 조작할 수 없다.
 - 첫 판의 왼쪽 아래에 빛의 도달 여부에 따라 회전, 빨간 벽을 피하는 방법과 다음 고리 선택 안내가 나온다.
 
 ### 수사팀 파견과 화봉동 보도 (CASE-07)
 
-- 범행지 지정 직후 강연수에게 지목한 구역을 보고한다. 강연수의 확인에 답장하고 수사팀 파견을 누르면 현장팀 대화와 수사 기록에 출동이 남는다.
+- 범행지 지정 직후 강연수에게 지목한 구역을 보고한다. 협의 중에도 앞선 대화를 스크롤할 수 있다. 강연수의 확인에 답장하고 수사팀 파견을 누르면 현장팀 대화와 수사 기록에 출동이 남는다.
 - 메신저 위로 화봉동 연쇄살인사건 검거 직전 TV 속보가 겹쳐진다. 이어 화봉일보에 실린 체포 실패와 여대생 실종 기사가 차례로 나타난다. TV에는 주사선, 신문에는 망점과 종이 질감을 쓴다.
 - 세 번째 장면에서 바로 내부망 대화로 돌아온다. 강연수가 도주 사실과 실종 사건을 맡게 된 소식을 전한다. 플레이어는 두 사건의 관련성을 묻고 실종자 자료를 요청할 수 있다.
 - 출동 기록에는 당시 지도와 촬영점 번호순의 사진 아홉 장이 남는다. 보관한 사진과 출처는 다시 열 수 있고 파견 위치는 바뀌지 않는다.
@@ -103,7 +103,7 @@ flowchart TD
 
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/Optographer.fbx`에 장비와 수사실, 개별 조작 부품이 있다. 착석 시점과 장비 근접 기준은 카메라 그룹에 둔다.
 - 조작부 아래에는 모니터 미리보기와 전원 표시부, 스위치가 있다. 착석과 근접 시점의 모니터 클릭 영역은 따로 둔다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Assets/Data/Loc/UI.csv`에 있다.
-- 시스템의 CaseMessageFeed에서 첫 수신 지연, 기본 간격과 글자당 시간을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다.
+- 시스템의 CaseMessageFeed에서 첫 수신 지연, 기본 간격과 글자당 시간을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계 창과 내부망 창의 대화 스크롤은 각각 세로 ScrollRect와 CaseChatLog를 사용한다. 출동 보고의 입력 가림막은 대화 본문과 기록 이동 단추를 제외한다.
 - 수사실의 픽셀 수와 명암은 `BureauDither.mat`, 책상 위 렌즈는 `Specimen.mat`, 전체 화면은 `ScopeView.mat`, 사진은 `Optogram.mat`에서 조절한다. 사진은 216칸 격자에서 아홉 단계 명암을 사용한다. 판독문과 지도에는 사진 필터를 적용하지 않는다.
 - `CaseGalmuri.asset`은 표시부와 수사 기록의 한글을 미리 담은 도트 글꼴이다. 메신저에서 자유롭게 입력하는 문자는 `CaseChat.asset`이 보충한다.
 - `Assets/Data/CaseClues.csv`가 단서와 결론 본문을 제공한다. 수집과 조합은 기록 전용 모드로 동작한다. 씬의 사진 대조 항목에서 판별 사진 세 장의 중심, 확대 배율, 지도 좌표와 출처를 설정한다. 큰 지도에서는 사진 순서에 맞춰 두 가지 후보 범위를 정한다.
@@ -119,10 +119,10 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `EvidencePuzzle.EnterScope`, `IrisScope.Open` |
-| CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopTitleBar.OnDrag`, `CaseMessageFeed.Enqueue`, `CaseMessenger.ReceiveLines` |
+| CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopTitleBar.OnDrag`, `CaseMessageFeed.Enqueue`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
-| CASE-05 | `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
+| CASE-05 | `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
 | CASE-06 | `PhotoInvestigation.ToggleClue`, `PhotoInvestigation.CanContinue`, `PhotoRanges.Draw` |
-| CASE-07 | `DispatchReport.Advance`, `CaseBulletins.Play` |
+| CASE-07 | `DispatchReport.IsRaycastLocationValid`, `DispatchReport.Advance`, `CaseBulletins.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |

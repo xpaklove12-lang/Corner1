@@ -10,9 +10,9 @@ namespace EyeMaze
     {
         [Header("메시지 수신")]
         [SerializeField] private AudioSource _chime;
-        [SerializeField, Min(.1f)] private float _firstDelay = .7f;
-        [SerializeField, Min(.1f)] private float _interval = .78f;
-        [SerializeField, Min(0f)] private float _perCharacter = .043f;
+        [SerializeField, Min(0f)] private float _firstDelay;
+        [SerializeField, Min(.1f)] private float _interval = .25f;
+        [SerializeField, Min(0f)] private float _perCharacter = .005f;
         private readonly Queue<(string text, Action<string> receive, Action complete)> _queue = new();
         private float _due;
 

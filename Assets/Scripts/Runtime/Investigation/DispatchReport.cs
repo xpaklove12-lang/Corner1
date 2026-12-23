@@ -7,18 +7,19 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>강연수와의 범행지 확인, 출동 지시와 보도 직후의 대화를 내부망에서 진행한다.</summary>
-    public sealed class DispatchReport : MonoBehaviour
+    public sealed class DispatchReport : MonoBehaviour, ICanvasRaycastFilter
     {
         private enum Step { Check, Deploy, OnAir, FollowUp, Finish }
 
         [Header("대화와 출동")]
         [SerializeField] private CaseMessenger _messenger;
+        [SerializeField] private CaseChatLog _log;
         [SerializeField] private CaseBulletins _news;
         [SerializeField] private TMP_Text _reply;
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _button;
-        [SerializeField, Min(.1f)] private float _inputDelay = .55f;
+        [SerializeField, Min(.1f)] private float _inputDelay = .15f;
         private string _district;
         private Step _step;
         private float _next;
@@ -32,12 +33,15 @@ namespace EyeMaze
                 Advance();
         }
 
+        /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
+        public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
+
         /// <summary>지도에서 확정한 district를 보고하고 강연수의 출동 전 확인 메시지를 표시한다.</summary>
         internal void Begin(string district)
         {
             _district = district;
             gameObject.SetActive(true);
-            _messenger.Append(Strings.Get("case.me") + " " + Line("report"));
+            _messenger.Append(CaseChatLog.Outgoing(Line("report")));
             Analyst("check", () => Prompt(Step.Check, "agree", "send"));
         }
 
@@ -50,7 +54,7 @@ namespace EyeMaze
             _button.interactable = false;
             _next = float.PositiveInfinity;
             _reply.text = "";
-            _action.text = Line("send");
+            _action.text = Strings.Get("case.chatReceiving");
             _status.text = Strings.Get("case.typing");
             _messenger.ReceiveLines(Line(key), complete);
         }
@@ -70,7 +74,8 @@ namespace EyeMaze
         public void Advance()
         {
             if (_step == Step.OnAir || Time.unscaledTime < _next) return;
-            _messenger.Append(Strings.Get("case.me") + " " + _reply.text);
+            _log.Latest();
+            _messenger.Append(CaseChatLog.Outgoing(_reply.text));
             switch (_step)
             {
                 case Step.Check:

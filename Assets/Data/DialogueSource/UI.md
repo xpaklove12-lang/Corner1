@@ -1324,3 +1324,31 @@ T3 차고
 ## ui case.marked
 
 {0} 완료
+
+## ui case.unreadChat
+
+새 메시지 {0}  ▼
+
+## ui case.latest
+
+최신 대화  ▼
+
+## ui case.chatProgress
+
+업무 인계     {0:00} / {1:00}
+
+## ui case.chatReceiving
+
+수신 중
+
+## ui case.chatWaiting
+
+메시지를 받고 있습니다...
+
+## ui case.chatTyping
+
+{0} 님이 입력 중입니다...
+
+## ui case.chatCount
+
+{0}   ({1})
