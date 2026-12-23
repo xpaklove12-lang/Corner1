@@ -25,7 +25,6 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        [SerializeField] private DesktopWindow _handoverWindow;
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
@@ -39,7 +38,6 @@ namespace EyeMaze
         [SerializeField] private string[] _keys;
         [Header("수신 문서")]
         [SerializeField] private CaseNotepad[] _notepads;
-        [SerializeField, Min(0f)] private float _compareGap = 12f;
         [SerializeField] private Button[] _receivedButtons;
         [SerializeField] private TMP_Text[] _receivedLabels;
         private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
@@ -60,7 +58,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _handoverWindow, _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -83,11 +81,11 @@ namespace EyeMaze
 
         void Start()
         {
-            _handover.Prepare();
             // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
-            _handoverWindow.Open(Strings.Get("case.net"));
-            Raise(_handoverWindow);
+            _messengerWindow.Open(Strings.Get("case.net"));
+            _handover.Prepare();
+            Raise(_messengerWindow);
         }
 
         void Update()
@@ -117,7 +115,7 @@ namespace EyeMaze
                 return;
             }
             if (_menu.activeSelf) return;
-            if (Front == _handoverWindow) _handover.HandleInput(kb);
+            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput(kb);
             else if (Front == _messengerWindow)
             {
                 if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
@@ -181,8 +179,6 @@ namespace EyeMaze
         /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
         private void MarkFront()
         {
-            bool canCompare = _notepads.Count(pad => pad.Window.IsShown) >= 2;
-            foreach (CaseNotepad pad in _notepads) pad.SetCompareEnabled(canCompare);
             foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
             EventSystem.current.SetSelectedGameObject(null);
         }
@@ -213,7 +209,7 @@ namespace EyeMaze
             if (_handover.Pending) _handover.Connect();
             // 메신저 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
-            ShowWindow(_handover.Pending ? _handoverWindow : _messengerWindow, Strings.Get("case.net"));
+            ShowWindow(_messengerWindow, Strings.Get("case.net"));
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
@@ -238,19 +234,6 @@ namespace EyeMaze
             // 신원 확인 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
-        }
-
-        /// <summary>현재 문서 current와 직전에 본 문서를 창 너비와 설정한 간격에 맞춰 좌우에 놓는다.</summary>
-        internal void CompareDocuments(DesktopWindow current)
-        {
-            DesktopWindow other = _shown.Last(window => window != current && _notepads.Any(pad => pad.Window == window));
-            RectTransform left = (RectTransform)other.transform;
-            RectTransform right = (RectTransform)current.transform;
-            float gap = Mathf.Clamp(_compareGap, 0f, ((RectTransform)left.parent).rect.width - left.rect.width - right.rect.width);
-            left.anchoredPosition = new Vector2(-(left.rect.width + gap) / 2f, left.anchoredPosition.y);
-            right.anchoredPosition = new Vector2((right.rect.width + gap) / 2f, left.anchoredPosition.y);
-            Raise(other);
-            Raise(current);
         }
 
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
@@ -296,8 +279,6 @@ namespace EyeMaze
                 else if (_reader.Reading) OpenPhotos();
                 else
                 {
-                    // 수정체를 열면 인계가 끝난 것이라 인계 창은 다시 쓰지 않는다.
-                    if (_handoverWindow.IsOpen) Hide(_handoverWindow, true);
                     LeaveFiles();
                     _station.Resume(openScope: true);
                 }
@@ -311,6 +292,9 @@ namespace EyeMaze
             ShowWindow(_documentWindow, Strings.Get(key == "case.profile" ? "case.files" : key));
             WriteDocument(key);
         }
+
+        /// <summary>내 문서의 등록 위치를 찾아 강연수가 보낸 사건 기록을 연다.</summary>
+        internal void OpenProfile() => Open(Array.IndexOf(_keys, "case.files"));
 
         /// <summary>신원을 확정했을 때 이미 열려 있는 문서에 그 결과를 바로 적는다.</summary>
         internal void UpdateDocument()

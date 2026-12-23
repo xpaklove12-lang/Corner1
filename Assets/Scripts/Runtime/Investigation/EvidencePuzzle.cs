@@ -186,6 +186,13 @@ namespace EyeMaze
                     EnterScope();
                 return;
             }
+#if UNITY_EDITOR
+            if (keys != null && keys.f1Key.wasPressedThisFrame)
+            {
+                CompletePlate();
+                return;
+            }
+#endif
             ReadInput(keys);
             if (_dial.Turning)
             {
@@ -196,17 +203,22 @@ namespace EyeMaze
             _dial.Settle(true);
             if (_dial.Complete)
             {
-                _solved = true;
-                // 판이 완성된 소리를 낸다.
-                GameSound.Play(SoundCue.ScopeSolved);
-                // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
-                _received = _reader.Receive(Plate);
-                _nextAt = Time.unscaledTime + _passDelay;
-                _status.text = Strings.Get(_received ? "case.link" : "case.continuePlate");
+                CompletePlate();
                 return;
             }
             if (_index == 0) GuideFirstPlate();
             if (_dial.Stage.HasPrism && _dial.Stage.HasDeflector) GuideRefraction();
+        }
+
+        /// <summary>현재 판을 완료하고 사진 수신 여부와 대기 시간에 따라 안내 문구와 다음 진행 시점을 설정한다.</summary>
+        private void CompletePlate()
+        {
+            _solved = true;
+            GameSound.Play(SoundCue.ScopeSolved);
+            // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
+            _received = _reader.Receive(Plate);
+            _nextAt = Time.unscaledTime + _passDelay;
+            _status.text = Strings.Get(_received ? "case.link" : "case.continuePlate");
         }
 
         void OnApplicationFocus(bool focused)

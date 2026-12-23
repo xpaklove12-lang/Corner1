@@ -18611,7 +18611,6 @@ MonoBehaviour:
   _messenger: {fileID: 2032316666}
   _reader: {fileID: 515693987}
   _identity: {fileID: 994468621}
-  _handoverWindow: {fileID: 6814652162629258365}
   _messengerWindow: {fileID: 6814652162629258363}
   _photoWindow: {fileID: 6814652162629258364}
   _identityWindow: {fileID: 6814652162629258362}
@@ -18633,7 +18632,6 @@ MonoBehaviour:
     _body: {fileID: 1641798571}
     _minimize: {fileID: 1641798574}
     _close: {fileID: 1641798573}
-    _compare: {fileID: 1679159359}
     _previous: {fileID: 1641798570}
     _next: {fileID: 1641798568}
     _previousText: {fileID: 1641798569}
@@ -18643,7 +18641,6 @@ MonoBehaviour:
     _body: {fileID: 1641798562}
     _minimize: {fileID: 1641798565}
     _close: {fileID: 1641798564}
-    _compare: {fileID: 1679159358}
     _previous: {fileID: 1641798561}
     _next: {fileID: 1641798559}
     _previousText: {fileID: 1641798560}
@@ -18653,12 +18650,10 @@ MonoBehaviour:
     _body: {fileID: 1641798553}
     _minimize: {fileID: 1641798556}
     _close: {fileID: 1641798555}
-    _compare: {fileID: 1679159357}
     _previous: {fileID: 1641798552}
     _next: {fileID: 1641798550}
     _previousText: {fileID: 1641798551}
     _nextText: {fileID: 1641798549}
-  _compareGap: 12
   _receivedButtons:
   - {fileID: 1679159361}
   - {fileID: 1679159363}
@@ -24313,7 +24308,7 @@ MonoBehaviour:
   m_ShadowRenderingLayers: 1
 --- !u!114 &1098715629 stripped
 MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1655516935147740820, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 675553135586285655, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -53978,10 +53973,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
-    - target: {fileID: 367257882770099600, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
     - target: {fileID: 619344070438846681, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -54002,11 +53993,7 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
-    - target: {fileID: 1655516935147740820, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: _feed
-      value:
-      objectReference: {fileID: 817630174}
-    - target: {fileID: 1655516935147740820, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+    - target: {fileID: 675553135586285655, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: _desktop
       value:
       objectReference: {fileID: 817630170}
@@ -54038,10 +54025,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
-    - target: {fileID: 2740511204486703527, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
     - target: {fileID: 2763563037777775422, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -54066,10 +54049,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
-    - target: {fileID: 3184275707722289376, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
     - target: {fileID: 3963840223334653337, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -54078,10 +54057,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630173}
-    - target: {fileID: 4503360442189509687, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
     - target: {fileID: 4619816755918872633, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -54091,10 +54066,6 @@ PrefabInstance:
       value:
       objectReference: {fileID: 817630170}
     - target: {fileID: 5145982876044430397, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
-    - target: {fileID: 5348274785700579947, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}
@@ -54122,10 +54093,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: "\uC218\uC0AC\uAD00 \uCEF4\uD4E8\uD130"
       objectReference: {fileID: 0}
-    - target: {fileID: 6814887888379682639, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
     - target: {fileID: 6833201525436539840, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
@@ -54283,17 +54250,6 @@ MonoBehaviour:
 --- !u!114 &6814652162629258364 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1301277897184407, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b9b3cd43d30cc4438e8db7f4210eeb1, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWindow
---- !u!114 &6814652162629258365 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8551815898700968857, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
@@ -54599,39 +54555,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &1679159359 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6378957476934766107, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!114 &1679159358 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3473242056135278560, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!114 &1679159357 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4389329362344975762, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!114 &1679159361 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6602865355486772328, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
