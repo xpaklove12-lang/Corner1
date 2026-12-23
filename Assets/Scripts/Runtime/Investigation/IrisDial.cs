@@ -12,7 +12,17 @@ namespace EyeMaze
         private const float INNER = 0.43f;
         internal const float HALF_WIDTH = 0.25f;
 
+        internal const float EMITTER_RADIUS = 0.18f * 1.22f / 3f;
+
         private readonly float[] _turns;
+        private readonly int[] _goals;
+        private readonly float[] _from;
+        private readonly float[] _elapsed;
+        private readonly bool[] _settled;
+        private bool _bent;
+        private bool _split;
+
+        internal bool Turning { get; private set; }
 
         internal IrisBeamStage Stage { get; }
         internal IrisBeamPath[] Rays { get; }
@@ -29,9 +39,15 @@ namespace EyeMaze
             Lit = new bool[stage.Goals.Length];
             Rays = new IrisBeamPath[stage.Layout.NodeCount * (stage.HasPrism ? 4 : 1)];
             _turns = new float[stage.Layout.RingCount];
+            _goals = new int[_turns.Length];
+            _from = new float[_turns.Length];
+            _elapsed = new float[_turns.Length];
+            _settled = new bool[Lit.Length];
             for (int i = 0; i < _turns.Length; i++)
-                _turns[i] = stage.Layout.Ring(i).StartTurn;
-            Rotate(0);
+                _turns[i] = _goals[i] = stage.Layout.Ring(i).StartTurn;
+            Trace();
+            _split = Rays[0].Split;
+            Settle(false);
         }
 
         /// <summary>바깥부터 센 ring의 현재 칸 회전량을 반환한다.</summary>
@@ -43,19 +59,67 @@ namespace EyeMaze
         /// <summary>ring을 판의 범위 안으로 제한해 현재 고리를 바꾼다.</summary>
         internal void Select(int ring) => Selected = Mathf.Clamp(ring, 0, _turns.Length - 1);
 
-        /// <summary>정규화한 거리 radius가 고리 영역 안이면 가장 가까운 고리를 선택하고 true를 반환한다.</summary>
-        internal bool Pick(float radius)
+        /// <summary>홍채 중심에서 잰 radius에 가장 가까운 고리 번호를 반환한다. 선택 범위 밖에서는 -1이다.</summary>
+        internal int RingAt(float radius)
         {
-            float spacing = (OUTER - INNER) / (_turns.Length - 1);
-            if (radius < INNER - spacing / 2 || radius > OUTER + spacing / 2) return false;
-            Select(Mathf.RoundToInt((OUTER - radius) / spacing));
-            return true;
+            float best = EMITTER_RADIUS * 1.5f;
+            int ring = -1;
+            for (int i = 0; i < _turns.Length; i++)
+            {
+                float distance = Mathf.Abs(radius - RingMidRadius(i));
+                if (distance > best) continue;
+                best = distance;
+                ring = i;
+            }
+            return ring;
         }
 
-        /// <summary>선택 고리를 steps칸 돌린 뒤 직선과 굴절광, 눈물 분광의 표적을 다시 계산한다.</summary>
-        internal void Rotate(float steps)
+        /// <summary>선택한 고리에 steps만큼 목표 칸을 더하고 현재 보이는 위치에서 감속을 다시 시작한다.</summary>
+        internal void Turn(int steps)
         {
-            _turns[Selected] = Mathf.Repeat(_turns[Selected] + steps, Stage.Layout.Sectors);
+            _from[Selected] = _turns[Selected];
+            _goals[Selected] += steps;
+            _elapsed[Selected] = 0f;
+            Turning = true;
+        }
+
+        /// <summary>경과 시간 delta와 회전 시간 seconds, 감속 지수 power로 움직이는 모든 고리를 갱신하고 광선을 다시 계산한다.</summary>
+        internal void Advance(float delta, float seconds, float power)
+        {
+            Turning = false;
+            for (int i = 0; i < _turns.Length; i++)
+            {
+                if (_turns[i] == _goals[i]) continue;
+                _elapsed[i] += delta;
+                float t = Mathf.Clamp01(_elapsed[i] / seconds);
+                float eased = 1f - Mathf.Pow(1f - t, power);
+                _turns[i] = t >= 1f ? _goals[i] : Mathf.LerpUnclamped(_from[i], _goals[i], eased);
+                if (_turns[i] != _goals[i]) Turning = true;
+            }
+            Trace();
+            if (!_split && Rays[0].Split) GameSound.Play(SoundCue.SoulWarp, 0.35f);
+            _split = Rays[0].Split;
+        }
+
+        /// <summary>정지한 광선의 굴절과 표적을 직전 결과와 비교하고 play가 켜져 있으면 새 연결음을 재생한다.</summary>
+        internal void Settle(bool play)
+        {
+            bool bent = false;
+            for (int i = 0; i < RayCount; i++) bent |= Rays[i].Bend.HasValue;
+            bool hit = false;
+            for (int i = 0; i < Lit.Length; i++) hit |= Lit[i] && !_settled[i];
+            if (play && !Complete)
+            {
+                if (bent && !_bent) GameSound.Play(SoundCue.SoulWarp, 0.45f);
+                else if (hit) GameSound.Play(SoundCue.SoulLand, 0.6f);
+            }
+            _bent = bent;
+            Array.Copy(Lit, _settled, Lit.Length);
+        }
+
+        /// <summary>고리별 표시 각도를 사용해 광선 경로와 점등된 표적 목록을 갱신한다.</summary>
+        private void Trace()
+        {
             Array.Clear(Lit, 0, Lit.Length);
             RayCount = 0;
             for (int ring = 0; ring < Stage.Layout.NodeCount; ring++)

@@ -6,7 +6,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler
+    public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler, IScrollHandler
     {
         [Header("빛 연결")]
         [SerializeField] private IrisBeamStage[] _stages;
@@ -23,16 +23,21 @@ namespace EyeMaze
 
         [Header("조작과 연출 시간")]
         [SerializeField, Min(0.05f)] private float _repeat = 0.24f;
-        [SerializeField, Min(0.05f)] private float _turnSeconds = 0.12f;
+        [SerializeField, Min(0.05f)] private float _turnGlideSeconds = 0.28f;
+        [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [SerializeField, Min(0.1f)] private float _passDelay = 1.4f;
         private IrisDial _dial;
         private int _index;
-        private float _remaining;
-        private float _heldUntil;
+        private int _held;
+        private float _untilRepeat;
+        private Vector2 _dragOrigin;
+        private float _dragSteps;
         private float _nextAt;
         private bool _dragging;
         private bool _solved;
         private bool _recovering;
+        private bool _waitForTurnRelease;
+        private int _enabledFrame;
         private bool _received;
         private bool _glimpsed;
         private string _guide;
@@ -42,12 +47,13 @@ namespace EyeMaze
         internal int PlateCount => Mathf.Min(_stages.Length, _plates);
         internal int Plate => Mathf.Min(_index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
-        internal bool InScope => _scope.gameObject.activeSelf;
-        internal string Hint => _status.text;
+        internal IrisScope Scope => _scope;
+        internal bool InScope => _scope.InScope;
         public bool Finished { get; private set; }
 
         void OnEnable()
         {
+            _enabledFrame = Time.frameCount;
             if (_dial == null) Restart();
         }
 
@@ -70,36 +76,44 @@ namespace EyeMaze
         private void Begin()
         {
             _dial = new IrisDial(_stages[_index]);
-            _remaining = 0f;
-            _heldUntil = 0f;
+            _held = 0;
+            _untilRepeat = 0f;
             _dragging = _solved = _glimpsed = false;
             _guide = _instructions[_index];
             _status.text = Strings.Get(_guide);
             _overlay.Show(_dial);
-            if (InScope) _scope.Open(_dial);
-            else EnterScope();
         }
 
-        /// <summary>조작 중인 판의 고리와 광선을 전체 화면 관측부에 연결한다.</summary>
+        /// <summary>현재 판의 고리와 광선을 유지하고 장비의 렌즈로 카메라를 이동한다.</summary>
         internal void EnterScope()
         {
-            if (!isActiveAndEnabled || Browsing || _solved || InScope) return;
-            _scope.Open(_dial);
+            if (!isActiveAndEnabled || Browsing || _solved || InScope || _enabledFrame == Time.frameCount) return;
+            Keyboard keys = Keyboard.current;
+            _waitForTurnRelease = keys != null && (keys.aKey.isPressed || keys.dKey.isPressed);
+            _scope.Open();
         }
 
-        /// <summary>렌즈를 누른 포인터 입력으로 진행 중인 판을 전체 화면에 연다.</summary>
+        /// <summary>포인터 입력 data가 왼쪽 클릭이면 사진을 열거나 렌즈를 확대한다.</summary>
         public void OnPointerClick(PointerEventData data)
         {
+            if (InScope || OptionsWindow.BlocksInput || data.button != PointerEventData.InputButton.Left) return;
             if (_reader.Reading) _reader.OpenResult();
             else EnterScope();
         }
 
-        /// <summary>고리 배치를 유지한 채 전체 화면과 드래그를 종료하고 책상으로 복귀한다.</summary>
+        /// <summary>확대한 렌즈에서 휠 입력 data의 방향에 따라 고리를 한 칸 돌린다.</summary>
+        public void OnScroll(PointerEventData data)
+        {
+            if (!OptionsWindow.BlocksInput && InScope && data.scrollDelta.y != 0f) Turn(data.scrollDelta.y < 0f ? -1 : 1);
+        }
+
+        /// <summary>고리 배치를 유지한 채 드래그를 종료하고 장비 구도로 복귀한다.</summary>
         public void LeaveScope()
         {
+            if (!InScope) return;
             _dragging = false;
-            _heldUntil = 0f;
-            _scope.gameObject.SetActive(false);
+            _held = 0;
+            _scope.Close();
         }
 
         /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
@@ -114,6 +128,7 @@ namespace EyeMaze
         void Update()
         {
             if (OptionsWindow.BlocksInput) return;
+            if (_scope.IsZooming) return;
             Keyboard keys = Keyboard.current;
             if (InScope && keys != null && (keys.escapeKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame))
             {
@@ -155,23 +170,20 @@ namespace EyeMaze
                 }
                 return;
             }
-            if (!InScope && keys != null && (keys.enterKey.wasPressedThisFrame || keys.wKey.wasPressedThisFrame ||
-                keys.sKey.wasPressedThisFrame || keys.aKey.wasPressedThisFrame || keys.dKey.wasPressedThisFrame ||
-                keys.upArrowKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame ||
-                keys.leftArrowKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame))
-                EnterScope();
-            if (_remaining != 0f)
+            if (!InScope)
             {
-                float next = Mathf.MoveTowards(_remaining, 0f, Time.unscaledDeltaTime / _turnSeconds);
-                _dial.Rotate(_remaining - next);
-                _remaining = next;
-                if (_remaining == 0f)
-                    _dial.Rotate(Mathf.Round(_dial.ShownTurn(_dial.Selected)) - _dial.ShownTurn(_dial.Selected));
-                _overlay.Show(_dial);
-                _scope.Refresh(_dial);
+                if (_enabledFrame != Time.frameCount && keys != null && (keys.aKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame))
+                    EnterScope();
                 return;
             }
-            if (_dragging) return;
+            ReadInput(keys);
+            if (_dial.Turning)
+            {
+                _dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
+                _overlay.Show(_dial);
+            }
+            if (_dragging || _dial.Turning) return;
+            _dial.Settle(true);
             if (_dial.Complete)
             {
                 _solved = true;
@@ -183,19 +195,73 @@ namespace EyeMaze
             }
             if (_index == 0) GuideFirstPlate();
             if (_dial.Stage.HasPrism && _dial.Stage.HasDeflector) GuideRefraction();
-            if (keys == null) return;
-            if (keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame) Select(1);
-            if (keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame) Select(-1);
-            bool left = keys.aKey.isPressed || keys.leftArrowKey.isPressed || keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame;
-            bool right = keys.dKey.isPressed || keys.rightArrowKey.isPressed || keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame;
-            if (left == right)
+        }
+
+        void OnApplicationFocus(bool focused)
+        {
+            if (focused) return;
+            _held = 0;
+            _dragging = false;
+        }
+
+        /// <summary>마우스 드래그를 먼저 처리하고 keys로 고리 선택과 방향별 연속 회전을 갱신한다.</summary>
+        private void ReadInput(Keyboard keys)
+        {
+            Mouse mouse = Mouse.current;
+            if (mouse != null && (mouse.leftButton.wasPressedThisFrame || _dragging))
             {
-                _heldUntil = 0f;
+                Drag(mouse);
                 return;
             }
-            if (Time.unscaledTime < _heldUntil) return;
-            _remaining = left ? -1f : 1f;
-            _heldUntil = Time.unscaledTime + _repeat;
+            if (keys == null) return;
+            if (_waitForTurnRelease)
+            {
+                _waitForTurnRelease = keys.aKey.isPressed || keys.dKey.isPressed;
+                if (_waitForTurnRelease) return;
+            }
+            bool inward = keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame;
+            bool outward = keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame;
+            if (inward != outward) Select(_dial.Selected + (inward ? 1 : -1));
+            bool left = keys.aKey.isPressed || keys.leftArrowKey.isPressed || keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame;
+            bool right = keys.dKey.isPressed || keys.rightArrowKey.isPressed || keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame;
+            int direction = left == right ? 0 : right ? 1 : -1;
+            _untilRepeat -= Time.deltaTime;
+            if (direction != 0 && (_held != direction || _untilRepeat <= 0f))
+            {
+                Turn(direction);
+                _untilRepeat = _repeat;
+            }
+            _held = direction;
+        }
+
+        /// <summary>화면 포인터 screen을 표시 중인 고리의 중심과 반지름 기준으로 바꿔 반환한다.</summary>
+        private Vector2 BoardPoint(Vector2 screen)
+        {
+            RectTransform board = (RectTransform)transform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(board, screen, null, out Vector2 local);
+            return (local - board.rect.center) / _overlay.Radius;
+        }
+
+        /// <summary>mouse를 누른 고리를 고정하고 직전 포인터와의 부호 있는 각도를 누적해 반 칸을 넘을 때마다 회전한다.</summary>
+        private void Drag(Mouse mouse)
+        {
+            Vector2 point = BoardPoint(mouse.position.ReadValue());
+            if (mouse.leftButton.wasPressedThisFrame)
+            {
+                int ring = _dial.RingAt(point.magnitude);
+                if (ring < 0) return;
+                Select(ring);
+                _dragSteps = 0f;
+            }
+            else if (point.sqrMagnitude > 0.001f && _dragOrigin.sqrMagnitude > 0.001f)
+            {
+                _dragSteps -= Vector2.SignedAngle(_dragOrigin, point) / _dial.Step;
+                int delta = Mathf.RoundToInt(_dragSteps);
+                if (delta != 0) Rotate(delta);
+                _dragSteps -= delta;
+            }
+            _dragOrigin = point;
+            _dragging = mouse.leftButton.isPressed;
         }
 
         /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
@@ -232,19 +298,19 @@ namespace EyeMaze
         /// <summary>선택 키를 누르면 현재 판의 다음 고리로 이동한다.</summary>
         internal void NextRing()
         {
-            if (!_solved && !_dragging && _remaining == 0f)
+            if (!_solved && !_dragging && !_scope.IsZooming)
             {
                 EnterScope();
-                Select(_dial.Selected + 1 == _dial.Stage.Layout.RingCount ? -_dial.Selected : 1);
+                Select((_dial.Selected + 1) % _dial.Stage.Layout.RingCount);
             }
         }
 
         /// <summary>다이얼 회전 방향 direction으로 현재 고리를 한 칸 움직인다.</summary>
         internal void Turn(int direction)
         {
-            if (_solved || _dragging || _remaining != 0f) return;
+            if (_solved || _dragging || _scope.IsZooming || direction == 0) return;
             EnterScope();
-            _remaining = direction;
+            Rotate(direction);
         }
 
         /// <summary>현재 판을 초기화하거나 분석이 끝났을 때 첫 판으로 돌아간다.</summary>
@@ -254,38 +320,22 @@ namespace EyeMaze
             else if (!_solved) Begin();
         }
 
-        /// <summary>현재 선택에서 direction만큼 이동해 안쪽 또는 바깥쪽 고리를 강조한다.</summary>
-        private void Select(int direction)
+        /// <summary>선택한 고리의 목표 위치에 steps를 더하고 원래 고리 회전음을 재생한다.</summary>
+        private void Rotate(int steps)
         {
-            _dial.Select(_dial.Selected + direction);
-            _heldUntil = 0f;
-            _overlay.Show(_dial);
-            _scope.Refresh(_dial);
+            _dial.Turn(steps);
+            GameSound.Play(SoundCue.RingLayerTurn);
         }
 
-        /// <summary>관측부 중심에서의 상대 거리 radius로 고리를 선택하고 조작 가능 여부를 반환한다.</summary>
-        internal bool Pick(float radius)
+        /// <summary>ring을 판 범위로 제한하고 선택이 바뀌면 고리 표시와 반복 입력을 초기화한다.</summary>
+        private void Select(int ring)
         {
-            if (_solved || _remaining != 0f || !_dial.Pick(radius)) return false;
+            int previous = _dial.Selected;
+            _dial.Select(ring);
+            if (_dial.Selected == previous) return;
+            _held = 0;
+            GameSound.Play(SoundCue.RingSelect);
             _overlay.Show(_dial);
-            _scope.Refresh(_dial);
-            return true;
         }
-
-        /// <summary>드래그한 각도 degrees를 고리의 칸 수로 바꾸어 반영하고 실제로 돌린 각도를 반환한다.</summary>
-        internal float Drag(float degrees)
-        {
-            if (_solved || _remaining != 0f) return 0f;
-            _dragging = true;
-            int steps = Mathf.RoundToInt(degrees / _dial.Step);
-            if (steps == 0) return 0f;
-            _dial.Rotate(steps);
-            _overlay.Show(_dial);
-            _scope.Refresh(_dial);
-            return steps * _dial.Step;
-        }
-
-        /// <summary>드래그 상태를 해제해 다음 프레임에 완성 판정을 허용한다.</summary>
-        internal void EndDrag() => _dragging = false;
     }
 }
