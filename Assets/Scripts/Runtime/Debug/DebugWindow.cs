@@ -1,13 +1,12 @@
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace EyeMaze
 {
     /// <summary>
     /// 에디터와 개발 빌드 전용 인게임 디버그 오버레이 창.
-    /// 씬이나 프리팹을 수정하지 않고 실행 시 자동 생성되며, F1 키로 열고 닫는다.
+    /// 씬이나 프리팹을 수정하지 않고 실행 시 자동 생성된다. 여는 키는 등록되어 있지 않다.
     /// </summary>
     public class DebugWindow : MonoBehaviour
     {
@@ -83,12 +82,6 @@ namespace EyeMaze
             if (_bgTex != null) Destroy(_bgTex);
             if (_sectionTex != null) Destroy(_sectionTex);
             if (_instance == this) _instance = null;
-        }
-
-        void Update()
-        {
-            Keyboard kb = Keyboard.current;
-            if (kb != null && kb.f1Key.wasPressedThisFrame) SetVisible(!_visible);
         }
 
         void OnGUI()
