@@ -3271,6 +3271,7 @@ GameObject:
   - component: {fileID: 6598988361606891765}
   - component: {fileID: 5100156720354471501}
   - component: {fileID: 1650121242586847502}
+  - component: {fileID: 7928443316836726325}
   m_Layer: 5
   m_Name: "\uBC14\uD0D5 \uD654\uBA74"
   m_TagString: Untagged
@@ -3278,6 +3279,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &7928443316836726325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6112541837269895591}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc71688092814706917b2df16dc70baf, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWorkspace
+  _desktop: {fileID: 6598988361606891765}
+  _fitToCanvas: 1
+  _minimumSize: {x: 1160, y: 720}
 --- !u!224 &6598988361606891765
 RectTransform:
   m_ObjectHideFlags: 0

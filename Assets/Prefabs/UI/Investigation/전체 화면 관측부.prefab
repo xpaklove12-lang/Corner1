@@ -602,6 +602,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6a3a303c0f071c47866bc8222e6ba59, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IrisOverlay
+  _maxWidthFraction: 0.625
 --- !u!1 &3224068729797601628
 GameObject:
   m_ObjectHideFlags: 0
