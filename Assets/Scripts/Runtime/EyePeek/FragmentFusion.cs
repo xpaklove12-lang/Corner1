@@ -203,8 +203,12 @@ namespace EyeMaze
         // 이번 조합의 조각 수
         private int PieceCount => Mathf.Min(_steps[_step].Inputs.Count, _pieces.Length);
 
+        /// <summary>조합 차례 step에 해당하는 결론 파일의 식별자를 반환한다.</summary>
+        internal string ResultOf(int step) => _steps[step].Result;
+
         void Awake()
         {
+            if (_voice != null && _voice.RecordsOnly) return;
             if (_questionText != null) _questionHome = _questionText.anchoredPosition;
             _root = (RectTransform)transform;
             _canvas = GetComponent<Canvas>();
