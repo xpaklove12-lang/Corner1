@@ -100,7 +100,7 @@ namespace EyeMaze
                 _numbers[i].text = (Mathf.Max(0, _index) * PHOTOS_PER_STAGE + i + 1).ToString("00");
             _voice.text = _index < 0 ? "" : VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "   ");
             _mapHint.text = Strings.Get(_candidates.Searching ? "case.matchRunning" : _candidates.Searched < _reader.PhotoCount ? "case.matchReady" :
-                !Mapping ? "case.expandHint" : _candidates.Final ? "case.candidates" : "case.matching");
+                !Mapping ? "case.expandHint" : _reader.SiteFound ? "case.mapTitle" : _candidates.Final ? "case.candidates" : "case.matching");
             if (_index < 0)
             {
                 _heading.text = Strings.Get("case.mapTitle");
