@@ -172,7 +172,7 @@ MonoBehaviour:
   _skip: {fileID: 78194007}
   _transition: {fileID: 78194005}
   _fadeOverlay: {fileID: 1167030868}
-  _nextScene: EyeDelivery
+  _nextScene: Investigation
 --- !u!114 &78194004
 MonoBehaviour:
   m_ObjectHideFlags: 0
