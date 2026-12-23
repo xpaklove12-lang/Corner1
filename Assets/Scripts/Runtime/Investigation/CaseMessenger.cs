@@ -22,6 +22,8 @@ namespace EyeMaze
             internal Receipt Receipt { get; set; }
             internal string Draft { get; set; } = "";
             internal int Unread { get; set; }
+            internal bool FirstMessageUnread { get; set; }
+            internal Color NameColor { get; set; }
             internal int Pending { get; set; }
             internal string File { get; set; }
         }
@@ -31,11 +33,29 @@ namespace EyeMaze
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private DispatchReport _report;
         [SerializeField] private string[] _contacts;
+        [SerializeField] private TMP_Text _contactCount;
         [SerializeField] private Image[] _selection;
         [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text[] _names;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
+        private string _contactCountFormat;
+
+        [Header("첫 연락 알림")]
+        [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
+        [SerializeField] private Color _blinkColor = new Color32(196, 55, 14, 255);
+
+        [Header("강연수 인계")]
+        [SerializeField] private CaseHandover _handover;
+        [SerializeField] private Button[] _contactButtons;
+        [SerializeField] private Button _sendFile;
+        [SerializeField] private Button _sendText;
+        [SerializeField] private TMP_Text _sendLabel;
+        [SerializeField] private GameObject _attachmentPanel;
+        [SerializeField] private Button _accept;
+        [SerializeField] private TMP_Text _declineLabel;
+        private string _originalDecline;
+        private string _originalSend;
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
@@ -83,18 +103,12 @@ namespace EyeMaze
 
         void Awake()
         {
+            _contactCountFormat = _contactCount.text;
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
-                _threads[i] = new Conversation { File = _contacts[i] };
-                if (_contacts[i] == CaseHandover.CONTACT)
-                {
-                    _threads[i].Messages.AddRange(CaseHandover.CompletedMessages(_reader.Day));
-                    _threads[i].Receipt = Receipt.Saved;
-                    _received.Add(_contacts[i]);
-                    continue;
-                }
-                _threads[i].Messages.Add(CaseChatLog.Incoming(Strings.Get(_contacts[i]), _reader.Day.Text(_contacts[i] + ".hello")));
+                _threads[i] = new Conversation { File = _contacts[i], NameColor = _names[i].color };
+                if (_contacts[i] == CaseHandover.CONTACT) _contact = i;
             }
             _input.onSubmit.AddListener(_ =>
             {
@@ -107,15 +121,98 @@ namespace EyeMaze
             if (!_opened) SelectContact(_contact);
         }
 
+        /// <summary>첫 접속 안내 invite를 표시하고 강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
+        internal void PrepareHandover(string invite)
+        {
+            _originalDecline = _declineLabel.text;
+            _originalSend = _sendLabel.text;
+            foreach (Button button in _contactButtons) button.interactable = false;
+            _sendFile.interactable = false;
+            _input.interactable = false;
+            _attachmentPanel.SetActive(false);
+            _sendText.interactable = false;
+            _status.text = invite;
+        }
+
+        /// <summary>준비한 답장이나 입력 안내 draft와 현재 진행 안내 status를 대화 아래에 표시한다.</summary>
+        internal void ShowReply(string draft, string status)
+        {
+            _input.SetTextWithoutNotify(draft);
+            _status.text = Strings.Get(status);
+            _sendText.interactable = true;
+            _sendLabel.text = Strings.Get(status == "case.chatWaiting" ? "case.brief.next" : "case.brief.send");
+        }
+
+        /// <summary>마지막 연락에 첨부된 file과 접수 기록을 표시하고 수정체 수신을 시작한다.</summary>
+        internal void ShowLens(string file)
+        {
+            _attachmentPanel.SetActive(true);
+            _attachment.text = file;
+            _decline.SetActive(true);
+            _declineLabel.text = Strings.Get("case.files");
+            _input.SetTextWithoutNotify(_reader.Day.Text("case.brief.target"));
+            UpdateLensTransfer(0f);
+        }
+
+        /// <summary>수정체 수신 비율 progress를 표시하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
+        internal void UpdateLensTransfer(float progress)
+        {
+            _progress.fillAmount = progress;
+            bool ready = progress >= 1f;
+            if (progress > 0f && !ready) return;
+            _accept.interactable = ready;
+            _sendText.interactable = ready;
+            _action.text = _sendLabel.text = Strings.Get(ready ? "case.view" : "case.receiving");
+            _status.text = Strings.Get(ready ? "case.brief.open" : "case.receiving");
+            if (!ready) return;
+            Current.Receipt = Receipt.Saved;
+            _received.Add(Current.File);
+            Append(Strings.Get("case.saved") + "   " + _attachment.text);
+        }
+
+        /// <summary>인계 기록을 유지하고 자유 입력을 복원한 뒤 다른 동료의 첫 연락을 차례로 예약한다.</summary>
+        internal void FinishHandover()
+        {
+            foreach (Button button in _contactButtons) button.interactable = true;
+            _sendFile.interactable = true;
+            _input.SetTextWithoutNotify("");
+            _input.interactable = true;
+            _declineLabel.text = _originalDecline;
+            _sendLabel.text = _originalSend;
+            _status.text = Strings.Get("case.ready");
+            _progress.fillAmount = 0f;
+            ShowOffer();
+            for (int i = 0; i < _contacts.Length; i++)
+            {
+                if (_contacts[i] == CaseHandover.CONTACT) continue;
+                ReceiveLines(i, _reader.Day.Text(_contacts[i] + ".hello"));
+            }
+        }
+
         /// <summary>열린 대화의 입력 표시를 움직이고 최소화 중에도 완료된 파일과 답장을 기록한다.</summary>
         internal void TickTransfer()
         {
-            if (_opened && isActiveAndEnabled && Current.Pending > 0) _feed.AnimateDots(_heading);
+            if (_opened && isActiveAndEnabled)
+            {
+                if (Current.Pending > 0) _feed.AnimateDots(_heading);
+                BlinkFirstContacts();
+            }
             if (_transfer == Transfer.Idle) return;
             _elapsed += Time.unscaledDeltaTime;
             _progress.fillAmount = _elapsed / _duration;
             if (_elapsed < _duration) return;
             CompleteTransfer();
+        }
+
+        /// <summary>첫 연락을 아직 읽지 않은 동료의 이름과 안 읽은 수를 설정한 간격에 따라 강조색과 원래 색으로 번갈아 표시한다.</summary>
+        private void BlinkFirstContacts()
+        {
+            bool highlighted = Mathf.Repeat(Time.unscaledTime, _blinkInterval * 2f) < _blinkInterval;
+            for (int i = 0; i < _threads.Length; i++)
+            {
+                if (!_threads[i].FirstMessageUnread) continue;
+                _names[i].color = highlighted ? _blinkColor : _threads[i].NameColor;
+            }
         }
 
         /// <summary>진행하던 자료 전송을 원래 연락처에서 마치고 첨부 상태와 대화 기록을 갱신한다.</summary>
@@ -141,14 +238,21 @@ namespace EyeMaze
             ShowOffer();
         }
 
+        /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
+        private bool HasContact(int index) =>
+            _contacts[index] == CaseHandover.CONTACT || _threads[index].Messages.Count > 0;
+
         /// <summary>연락처 번호 index를 선택하고 그 동료의 대화, 입력 중인 글과 파일 상태를 복원한다.</summary>
         public void SelectContact(int index)
         {
-            if (_transfer != Transfer.Idle) return;
+            if (_transfer != Transfer.Idle || !HasContact(index)) return;
+            if (_opened && _handover.Pending) return;
             Current.Draft = _input.text;
             _contact = index;
             _opened = true;
             Current.Unread = 0;
+            Current.FirstMessageUnread = false;
+            _names[index].color = Current.NameColor;
             _input.SetTextWithoutNotify(Current.Draft);
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
@@ -160,18 +264,24 @@ namespace EyeMaze
             ShowOffer();
         }
 
-        /// <summary>현재 상대의 입력 상태와 다른 연락처의 읽지 않은 메시지 수를 이름 옆에 표시한다.</summary>
+        /// <summary>연락이 온 동료만 목록에 표시하고 인원수와 입력 상태, 읽지 않은 메시지 수를 갱신한다.</summary>
         private void RefreshContacts()
         {
             _heading.maxVisibleCharacters = int.MaxValue;
             _heading.text = Current.Pending > 0 ? string.Format(Strings.Get("case.chatTyping"), Name) :
                 Name + Strings.Get("case.online");
+            int count = 0;
             for (int i = 0; i < _contacts.Length; i++)
             {
+                bool visible = HasContact(i);
+                _contactButtons[i].gameObject.SetActive(visible);
+                if (!visible) continue;
+                count++;
                 string sender = Strings.Get(_contacts[i]);
                 _names[i].text = _threads[i].Unread == 0 ? sender :
                     string.Format(Strings.Get("case.chatCount"), sender, _threads[i].Unread);
             }
+            _contactCount.text = string.Format(_contactCountFormat, count);
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
@@ -217,9 +327,14 @@ namespace EyeMaze
                 Current.Receipt == Receipt.Rejected ? "case.retry" : "case.accept");
         }
 
-        /// <summary>현재 제안을 거절하고 다시 요청할 수 있도록 첨부 영역을 전환한다.</summary>
+        /// <summary>인계 중에는 접수 기록을 열고 그 외에는 현재 제안을 거절하고 다시 요청할 수 있도록 첨부 영역을 전환한다.</summary>
         public void Reject()
         {
+            if (_handover.Pending)
+            {
+                _desktop.OpenProfile();
+                return;
+            }
             if (_transfer != Transfer.Idle) return;
             Current.Receipt = Receipt.Rejected;
             Append(Strings.Get("case.refused") + "   " + _attachment.text);
@@ -229,6 +344,11 @@ namespace EyeMaze
         /// <summary>현재 제안에 응답해 수신을 시작하거나 거절한 제안을 복원하거나 보관된 본문을 연다.</summary>
         public void Receive()
         {
+            if (_handover.Pending)
+            {
+                _handover.Advance();
+                return;
+            }
             if (_transfer != Transfer.Idle) return;
             switch (Current.Receipt)
             {
@@ -345,6 +465,11 @@ namespace EyeMaze
         /// <summary>입력란의 글을 현재 동료의 대화에 남기고 작성 칸을 비운다.</summary>
         public void SendMessageText()
         {
+            if (_handover.Pending)
+            {
+                _handover.Advance();
+                return;
+            }
             if (_revealFrame == Time.frameCount) return;
             string message = _input.text.Trim();
             if (message.Length == 0) return;
@@ -355,14 +480,19 @@ namespace EyeMaze
             _input.text = "";
         }
 
-        /// <summary>발신자와 대화방을 고정해 text를 순차 수신하고 마지막 줄이 도착하면 complete를 실행한다.</summary>
-        internal void ReceiveLines(string text, System.Action complete = null)
+        /// <summary>현재 상대의 text를 수신 대기열에 넣고 마지막 줄이 도착하면 complete를 실행한다.</summary>
+        internal void ReceiveLines(string text, System.Action complete = null) =>
+            ReceiveLines(_contact, text, complete);
+
+        /// <summary>index의 대화방에 text를 한 줄씩 수신하고 마지막 줄이 도착하면 complete를 실행한다.</summary>
+        private void ReceiveLines(int index, string text, System.Action complete = null)
         {
-            Conversation thread = Current;
-            string sender = Name;
+            Conversation thread = _threads[index];
+            string contact = _contacts[index];
+            string sender = Strings.Get(contact);
             thread.Pending++;
             RefreshContacts();
-            _feed.Enqueue(Contact, text, (line, duration) =>
+            _feed.Enqueue(contact, text, (line, duration) =>
             {
                 string message = CaseChatLog.Incoming(sender, line);
                 thread.Messages.Add(message);
@@ -370,6 +500,7 @@ namespace EyeMaze
                 else
                 {
                     thread.Unread++;
+                    if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                     RefreshContacts();
                 }
             }, () =>

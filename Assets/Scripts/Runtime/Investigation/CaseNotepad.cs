@@ -17,7 +17,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _body;
         [SerializeField] private Button _minimize;
         [SerializeField] private Button _close;
-        [SerializeField] private Button _compare;
 
         [Header("쪽 넘김")]
         [SerializeField] private Button _previous;
@@ -34,13 +33,9 @@ namespace EyeMaze
         {
             _minimize.onClick.AddListener(desktop.MinimizeWindow);
             _close.onClick.AddListener(desktop.CloseWindow);
-            _compare.onClick.AddListener(() => desktop.CompareDocuments(_window));
             _previous.onClick.AddListener(() => ShowPage(_body.pageToDisplay - 1));
             _next.onClick.AddListener(() => ShowPage(_body.pageToDisplay + 1));
         }
-
-        /// <summary>함께 볼 문서가 있는지 available에 따라 나란히 보기 단추를 활성화한다.</summary>
-        internal void SetCompareEnabled(bool available) => _compare.interactable = available;
 
         /// <summary>id의 파일명 fileName과 내용 body를 표시하고 첫 쪽으로 돌린다.</summary>
         internal void Read(string id, string fileName, string body)

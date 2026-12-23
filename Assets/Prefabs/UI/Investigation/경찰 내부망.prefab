@@ -2181,7 +2181,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &853786333966700947
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2203,7 +2203,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 122.5, y: -163.5}
+  m_AnchoredPosition: {x: 122.5, y: -257.5}
   m_SizeDelta: {x: 238, y: 92.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6822621534756292462
@@ -3729,7 +3729,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5303100881803561304
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3751,7 +3751,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 122.5, y: -257.5}
+  m_AnchoredPosition: {x: 122.5, y: -351.5}
   m_SizeDelta: {x: 238, y: 92.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1024005682013183117
@@ -5184,6 +5184,7 @@ GameObject:
   - component: {fileID: 6153137773639017926}
   - component: {fileID: 4781806825580085464}
   - component: {fileID: 8079286198947613869}
+  - component: {fileID: 6852622839094824168}
   - component: {fileID: 4607480318590209623}
   m_Layer: 5
   m_Name: "\uACBD\uCC30 \uB0B4\uBD80\uB9DD"
@@ -5279,6 +5280,20 @@ MonoBehaviour:
   _feed: {fileID: 0}
   _desktop: {fileID: 0}
   _report: {fileID: 9133113274778180990}
+  _handover: {fileID: 6852622839094824168}
+  _contactButtons:
+  - {fileID: 5141750793422912424}
+  - {fileID: 4507992366208248964}
+  - {fileID: 484764753571555449}
+  _sendFile: {fileID: 9065978394488270718}
+  _sendText: {fileID: 1215518518878465596}
+  _sendLabel: {fileID: 3961123372896528956}
+  _attachmentPanel: {fileID: 3748927858425013947}
+  _accept: {fileID: 2905999368953520589}
+  _declineLabel: {fileID: 4861821313007279663}
+  _contactCount: {fileID: 4516973749378565576}
+  _blinkInterval: 0.55
+  _blinkColor: {r: 0.76862746, g: 0.21568628, b: 0.05490196, a: 1}
   _contacts:
   - case.field
   - case.lab
@@ -5463,7 +5478,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 122.5, y: -351.5}
+  m_AnchoredPosition: {x: 122.5, y: -163.5}
   m_SizeDelta: {x: 238, y: 92.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8832702519966590242
@@ -5783,7 +5798,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "-   \uB300\uD654 \uC0C1\uB300  (3)"
+  m_text: "-   \uB300\uD654 \uC0C1\uB300  ({0})"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: eafa319d311321a49943c676379dfd17, type: 2}
@@ -9931,3 +9946,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &6852622839094824168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6526389408237894047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af45b291fec718040a38e887f6eb33db, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseHandover
+  _desktop: {fileID: 0}
+  _controls: {fileID: 0}
+  _display: {fileID: 0}
+  _preview: {fileID: 0}
+  _previewTask: {fileID: 0}
+  _previewMessage: {fileID: 0}
+  _messenger: {fileID: 8079286198947613869}
+  _receiveSeconds: 1.2
