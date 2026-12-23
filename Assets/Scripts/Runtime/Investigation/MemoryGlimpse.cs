@@ -77,6 +77,7 @@ namespace EyeMaze
         private float _columns;
         private float _elapsed;
         private float _landed;
+        private Camera _targetCamera;
 
         private float VoiceAt => _darkSeconds + _voiceDelay;
         private float ReadyAt => _surveyAt + _survey.text.Length * _surveyLetterSeconds;
@@ -158,6 +159,7 @@ namespace EyeMaze
         internal void Land(RectTransform target)
         {
             _target = target;
+            _targetCamera = target.GetComponentInParent<Canvas>().worldCamera;
             _landed = 0f;
         }
 
@@ -230,8 +232,8 @@ namespace EyeMaze
             }
             float open = Mathf.SmoothStep(0f, 1f, _landed / _openPortion);
             float move = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_openPortion * 0.5f, 0.95f, _landed));
-            Vector3 low = transform.InverseTransformPoint(_target.TransformPoint(_target.rect.min));
-            Vector3 high = transform.InverseTransformPoint(_target.TransformPoint(_target.rect.max));
+            Vector2 low = PhotoPoint(_target.rect.min);
+            Vector2 high = PhotoPoint(_target.rect.max);
             RectTransform photo = _photo.rectTransform;
             photo.localPosition = Vector2.Lerp(_homePosition, (low + high) * 0.5f, move);
             photo.sizeDelta = Vector2.Lerp(_homeSize, high - low, move);
@@ -246,6 +248,14 @@ namespace EyeMaze
             _voice.alpha = Mathf.Min(_voice.alpha, text);
             SetAlpha(_shade, Mathf.Min(_shade.color.a, text));
             _survey.alpha = _hint.alpha = text;
+        }
+
+        /// <summary>사진 창의 모서리 corner를 CRT 카메라로 투영해 광경 캔버스의 로컬 좌표로 반환한다.</summary>
+        private Vector2 PhotoPoint(Vector2 corner)
+        {
+            Vector2 screen = RectTransformUtility.WorldToScreenPoint(_targetCamera, _target.TransformPoint(corner));
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screen, null, out Vector2 point);
+            return point;
         }
 
         /// <summary>광경의 점 수를 focus가 0이면 흐릿하게, 1이면 원래대로 바꾼다.</summary>

@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace EyeMaze
 {
     /// <summary>증거 사진 위의 한 이미지에 고리와 빛 경로를 그린다.</summary>
-    public sealed class IrisOverlay : BaseMeshEffect
+    public sealed class IrisOverlay : BaseMeshEffect, IPointerClickHandler, IScrollHandler
     {
         private const float WALL_WIDTH = 0.044f;
         private const float BEND_RADIUS = 0.24f / 3f;
@@ -17,6 +18,7 @@ namespace EyeMaze
         private static readonly Color Violet = new Color(0.75f, 0.57f, 1f);
 
         [Header("관측 영역")]
+        [SerializeField] private EvidencePuzzle _puzzle;
         [SerializeField, Range(.1f, 1f)] private float _maxWidthFraction = 1f;
 
         [Header("삼각 유리 프리즘")]
@@ -48,6 +50,18 @@ namespace EyeMaze
         {
             _dial = dial;
             graphic.SetVerticesDirty();
+        }
+
+        /// <summary>장비에 연결된 렌즈만 클릭 위치 data를 현재 판독에 전달한다.</summary>
+        public void OnPointerClick(PointerEventData data)
+        {
+            if (_puzzle && _puzzle.isActiveAndEnabled) _puzzle.OnPointerClick(data);
+        }
+
+        /// <summary>월드 렌즈에서 받은 휠 방향 data로 현재 고리를 돌린다.</summary>
+        public void OnScroll(PointerEventData data)
+        {
+            if (_puzzle && _puzzle.isActiveAndEnabled) _puzzle.OnScroll(data);
         }
 
         void Update()

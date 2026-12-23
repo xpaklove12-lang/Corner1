@@ -42,7 +42,7 @@ namespace EyeMaze
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
-        internal bool AtDesk => !_terminal.activeSelf && _closedFrame != Time.frameCount;
+        internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
@@ -54,9 +54,18 @@ namespace EyeMaze
             foreach (DesktopWindow window in Windows) window.TaskPressed += SelectTask;
         }
 
+        /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
+        internal void AttachScreen(RectTransform screen)
+        {
+            _terminal.transform.SetParent(screen, false);
+            _terminal.SetActive(true);
+        }
+
         void Start()
         {
             _handover.Prepare();
+            _handoverWindow.Open(Strings.Get("case.net"));
+            Raise(_handoverWindow);
         }
 
         void Update()
@@ -71,7 +80,7 @@ namespace EyeMaze
                 _monitorClock.text = _clock.text;
                 _minute = time.Minute;
             }
-            if (!_terminal.activeSelf) return;
+            if (!_station.DesktopReady) return;
             RaisePressed();
             if (_messenger.InBriefing) return;
             Keyboard kb = Keyboard.current;
@@ -94,7 +103,7 @@ namespace EyeMaze
             else if (kb.enterKey.wasPressedThisFrame && (Front == null || Front == _documentWindow)) Open(-1);
         }
 
-        /// <summary>모니터를 누르면 전체 화면 바탕을 열고 진행 중인 인계 또는 판독이 있으면 해당 창을 표시한다.</summary>
+        /// <summary>CRT 앞에 도착하면 바탕 화면 입력을 열고 진행 중인 인계 또는 판독 창을 표시한다.</summary>
         public void OpenMonitor()
         {
             if (!AtDesk) return;
@@ -107,13 +116,13 @@ namespace EyeMaze
         /// <summary>책상에서 컴퓨터로 들어온다. 열어 둔 창을 그대로 보여 주고 사진 창은 보던 기록으로 되돌린다.</summary>
         private void EnterComputer()
         {
-            if (_terminal.activeSelf) return;
+            if (_station.DesktopReady) return;
             _station.UseComputer();
             if (_photoWindow.IsShown) _reader.ShowFiles();
         }
 
         /// <summary>창 window가 메뉴에 가리지 않고 화면의 맨 앞에 있으면 참을 반환한다.</summary>
-        private bool IsFront(DesktopWindow window) => _terminal.activeInHierarchy && Front == window && !_menu.activeSelf;
+        private bool IsFront(DesktopWindow window) => _station.DesktopReady && Front == window && !_menu.activeSelf;
 
         /// <summary>마우스로 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
         private void RaisePressed()

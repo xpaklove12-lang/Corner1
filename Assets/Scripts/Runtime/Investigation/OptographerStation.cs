@@ -1,183 +1,227 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>앉은 자리와 장비 근접 구도 사이에서 카메라와 판독 화면을 함께 이동한다.</summary>
+    /// <summary>착석 카메라 한 대로 실제 수사실의 장비와 단말을 오가며 팀 수사 화면의 입력을 전환한다.</summary>
     [DefaultExecutionOrder(-80)]
     public sealed class OptographerStation : MonoBehaviour
     {
-        [Header("책상 시점")]
+        private enum View { Seat, Device, Monitor, Scope }
+
+        [Header("수사실 카메라")]
         [SerializeField] private Camera _lensCamera;
-        [SerializeField] private Camera _closeView;
+        [SerializeField] private Transform _devicePoint;
+        [SerializeField, Range(5f, 100f)] private float _deviceFov;
+        [SerializeField] private Transform _monitorPoint;
+        [SerializeField, Range(5f, 100f)] private float _monitorFov;
+        [SerializeField] private Transform _scopePoint;
+        [SerializeField, Range(5f, 100f)] private float _scopeFov;
         [SerializeField, Min(.1f)] private float _moveTime = .85f;
-        [SerializeField] private GameObject _room;
-        [SerializeField] private RectTransform _panel;
-        [SerializeField] private RectTransform _closePanel;
-        [SerializeField] private CanvasGroup _input;
-        [SerializeField] private GameObject _back;
-        [SerializeField] private Transform _panelOrigin;
-        private float _seatFactor;
-        private float _focusFactor;
+        [SerializeField] private AnimationCurve _movement = AnimationCurve.EaseInOut(0, 0, 1, 1);
+        [SerializeField, Min(1f)] private float _monitorMinAspect = 1.46f;
         private Vector3 _seatPosition;
         private Quaternion _seatRotation;
         private float _seatFov;
-        private Vector2 _seatPanelPosition;
-        private Vector3 _seatPanelScale;
-        private float _distance;
-        private bool _focused;
-        private bool _moving;
+        private View _current;
+        private View _destination;
+        private View _returnView;
+        private float _elapsed;
+        private Vector3 _startPosition;
+        private Quaternion _startRotation;
+        private float _startFov;
 
-        [Header("장비와 내부망 단말")]
-        [SerializeField] private GameObject _terminal;
+        [Header("장비와 CRT 표시부")]
+        [SerializeField] private RectTransform _screen;
+        [SerializeField] private RectTransform _lens;
+        [SerializeField] private GraphicRaycaster _lensInput;
+        [SerializeField] private GameObject _zoomHint;
+        [SerializeField] private GraphicRaycaster _screenInput;
+        [SerializeField] private GameObject _screenPreview;
+
+        [Header("수사 단말")]
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private EvidencePuzzle _puzzle;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private ClueBrowser _browser;
 
+        internal bool DesktopReady => _screenInput.enabled;
+
         void Awake()
         {
-            _seatFactor = ProjectionScale(_lensCamera);
-            _focusFactor = ProjectionScale(_closeView);
             _seatPosition = _lensCamera.transform.position;
             _seatRotation = _lensCamera.transform.rotation;
             _seatFov = _lensCamera.fieldOfView;
-            _seatPanelPosition = _panel.anchoredPosition;
-            _seatPanelScale = _panel.localScale;
         }
 
         void Start()
         {
+            _screenPreview.SetActive(false);
+            _desktop.AttachScreen(_screen);
             EnableControls(false);
         }
 
         void Update()
         {
             if (OptionsWindow.BlocksInput) return;
-            if (_terminal.activeSelf) return;
-            if (_moving)
+            if (_current != _destination)
             {
                 MoveView();
                 return;
             }
-            if (_focused && _puzzle.InScope)
+            if (_current == View.Monitor)
+            {
+                float fov = Framing(View.Monitor).fov;
+                if (!Mathf.Approximately(_lensCamera.fieldOfView, fov)) _lensCamera.fieldOfView = fov;
+                return;
+            }
+            if (_puzzle.InScope)
             {
                 ZoomLens();
                 return;
             }
-            Keyboard kb = Keyboard.current;
-            if (kb == null || _puzzle.Browsing) return;
-            if (_focused && _desktop.AwaitingHandover && kb.enterKey.wasPressedThisFrame)
+            if (_puzzle.Browsing) return;
+
+            Keyboard keys = Keyboard.current;
+            if (keys != null && keys.escapeKey.wasPressedThisFrame && _current != View.Seat)
             {
-                _desktop.OpenMonitor();
+                OptionsWindow.ConsumeEscape();
+                MoveTo(_current == View.Scope ? View.Device : View.Seat);
                 return;
             }
-            if (_focused ? kb.escapeKey.wasPressedThisFrame : kb.enterKey.wasPressedThisFrame)
+
+            Mouse mouse = Mouse.current;
+            if (mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
-                if (_focused) OptionsWindow.ConsumeEscape();
-                ChangeView();
+                Vector2 point = mouse.position.ReadValue();
+                if (RectTransformUtility.RectangleContainsScreenPoint(_screen, point, _lensCamera))
+                {
+                    Communicate();
+                    return;
+                }
+                if (_current == View.Seat && RectTransformUtility.RectangleContainsScreenPoint(_lens, point, _lensCamera))
+                {
+                    ChangeView();
+                    return;
+                }
             }
+            if (keys == null || !keys.enterKey.wasPressedThisFrame) return;
+            if (_current == View.Seat) ChangeView();
+            else if (_desktop.AwaitingHandover) Communicate();
         }
 
-        /// <summary>시점 view의 화각과 장비까지의 거리로 렌즈가 차지하는 화면 배율을 반환한다.</summary>
-        private float ProjectionScale(Camera view) => 1f / (Mathf.Tan(view.fieldOfView * Mathf.Deg2Rad * .5f) *
-            Vector3.Distance(view.transform.position, _panelOrigin.position));
+        void LateUpdate()
+        {
+            bool ready = !_desktop.AwaitingHandover;
+            if (_lensInput.gameObject.activeSelf != ready) _lensInput.gameObject.SetActive(ready);
+            bool hint = ready && _current == View.Scope && _destination == View.Scope &&
+                !DesktopReady && !_puzzle.InScope && !_puzzle.Finished;
+            if (_zoomHint.activeSelf != hint) _zoomHint.SetActive(hint);
+        }
 
-        /// <summary>이동 시간과 두 구도 설정에 따라 카메라와 표시부를 보간하고 도착한 시점의 입력을 켠다.</summary>
+        /// <summary>목표 구도 view의 저장된 카메라 위치와 회전, 화면비를 반영한 화각을 반환한다.</summary>
+        private (Vector3 position, Quaternion rotation, float fov) Framing(View view)
+        {
+            if (view == View.Scope) return (_scopePoint.position, _scopePoint.rotation, _scopeFov);
+            if (view == View.Device) return (_devicePoint.position, _devicePoint.rotation, _deviceFov);
+            if (view == View.Monitor)
+            {
+                float height = Mathf.Max(1f, _monitorMinAspect / _lensCamera.aspect);
+                float half = _monitorFov * Mathf.Deg2Rad * .5f;
+                float fov = 2f * Mathf.Atan(Mathf.Tan(half) * height) * Mathf.Rad2Deg;
+                return (_monitorPoint.position, _monitorPoint.rotation, fov);
+            }
+            return (_seatPosition, _seatRotation, _seatFov);
+        }
+
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 목적지에 도착하면 해당 입력을 연다.</summary>
         private void MoveView()
         {
-            float target = _focused ? 1f : 0f;
-            _distance = Mathf.MoveTowards(_distance, target, Time.unscaledDeltaTime / _moveTime);
-            float t = Mathf.SmoothStep(0, 1, _distance);
-            _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_seatPosition, _closeView.transform.position, t),
-                Quaternion.Slerp(_seatRotation, _closeView.transform.rotation, t));
-            _lensCamera.fieldOfView = Mathf.Lerp(_seatFov, _closeView.fieldOfView, t);
-            float blend = Mathf.InverseLerp(_seatFactor, _focusFactor, ProjectionScale(_lensCamera));
-            _panel.anchoredPosition = Vector2.Lerp(_seatPanelPosition, _closePanel.anchoredPosition, blend);
-            _panel.localScale = Vector3.Lerp(_seatPanelScale, _closePanel.localScale, blend);
-            if (_distance != target) return;
-            _moving = false;
-            _room.SetActive(!_focused);
-            EnableControls(_focused);
+            _elapsed += Time.unscaledDeltaTime;
+            bool arrived = _elapsed >= _moveTime;
+            float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
+            var to = Framing(_destination);
+            _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_startPosition, to.position, t),
+                Quaternion.Slerp(_startRotation, to.rotation, t));
+            _lensCamera.fieldOfView = Mathf.Lerp(_startFov, to.fov, t);
+            if (!arrived) return;
+            _current = _destination;
+            if (_current == View.Monitor) _desktop.OpenMonitor();
+            else EnableControls(_current != View.Seat);
         }
 
-        /// <summary>렌즈 중심과 근접 기준의 배율로 카메라 화각과 조작부 위치를 맞추고 이동 중 다른 버튼을 잠근다.</summary>
+        /// <summary>실제 렌즈 반지름과 확대 진행률로 카메라의 거리와 각도를 계산하고 고리 입력을 전환한다.</summary>
         private void ZoomLens()
         {
-            var (scale, t) = _puzzle.Scope.Advance(_panel, _closePanel);
-            RectTransform video = (RectTransform)_panel.parent;
-            RectTransform board = (RectTransform)_puzzle.transform;
-            Vector2 center = _panel.InverseTransformPoint(board.TransformPoint(board.rect.center));
-            Vector2 focus = _closePanel.anchoredPosition + Vector2.Scale(center, _closePanel.localScale);
-            Vector2 offset = focus * (scale * t);
-            _panel.localScale = _closePanel.localScale * scale;
-            _panel.anchoredPosition = _closePanel.anchoredPosition * scale - offset;
-
-            // 같은 투영 중심을 써야 기존 영상의 금속 테두리와 고리가 함께 움직인다.
-            float halfAngle = _closeView.fieldOfView * Mathf.Deg2Rad * .5f;
-            _lensCamera.fieldOfView = 2f * Mathf.Atan(Mathf.Tan(halfAngle) / scale) * Mathf.Rad2Deg;
-            _lensCamera.ResetProjectionMatrix();
-            if (t > 0f)
-            {
-                Matrix4x4 projection = _lensCamera.projectionMatrix;
-                projection.m02 += 2f * offset.x / video.rect.width;
-                projection.m12 += 2f * offset.y / video.rect.height;
-                _lensCamera.projectionMatrix = projection;
-            }
-            _back.SetActive(!_puzzle.InScope);
+            var from = Framing(_current);
+            var (fill, t) = _puzzle.Scope.Advance();
+            Vector3 center = _lens.TransformPoint(_lens.rect.center);
+            float radius = _lens.TransformVector(Vector3.up * _lens.rect.height * .5f).magnitude;
+            float distance = radius / (Mathf.Min(1f, _lensCamera.aspect) * fill * Mathf.Tan(_scopeFov * Mathf.Deg2Rad * .5f));
+            Vector3 end = center - _lens.forward * distance;
+            _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(from.position, end, t),
+                Quaternion.Slerp(from.rotation, _lens.rotation, t));
+            _lensCamera.fieldOfView = Mathf.Lerp(from.fov, _scopeFov, t);
+            _lensInput.enabled = !_puzzle.Scope.IsZooming;
         }
 
-        /// <summary>enabled가 참일 때만 장비의 판독, 단서 열람, 스위치 입력과 자리 복귀를 허용한다.</summary>
+        /// <summary>enabled에 따라 장비의 판독과 기록 열람, 월드 렌즈 입력을 허용하거나 잠근다.</summary>
         private void EnableControls(bool enabled)
         {
-            _input.blocksRaycasts = enabled;
-            _back.SetActive(enabled);
+            _lensInput.enabled = enabled;
             _puzzle.enabled = enabled;
             _reader.enabled = enabled;
             _browser.enabled = enabled;
         }
 
-        /// <summary>현재 위치에서 반대편으로 카메라 이동을 시작하고 이동 중 조작을 잠근다.</summary>
+        /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다.</summary>
+        private void MoveTo(View destination)
+        {
+            _startPosition = _lensCamera.transform.position;
+            _startRotation = _lensCamera.transform.rotation;
+            _startFov = _lensCamera.fieldOfView;
+            _destination = destination;
+            _elapsed = 0f;
+            EnableControls(false);
+            if (_current == destination) EnableControls(destination == View.Device || destination == View.Scope);
+        }
+
+        /// <summary>현재 구도에 따라 착석 위치와 장비 근접 위치 사이의 이동을 시작한다.</summary>
         public void ChangeView()
         {
-            if (_moving || _puzzle.InScope) return;
-            _focused = !_focused;
-            _moving = true;
-            _room.SetActive(false);
-            EnableControls(false);
+            if (_current != _destination || _puzzle.InScope || DesktopReady) return;
+            MoveTo(_current == View.Seat ? View.Device : View.Seat);
         }
 
-        /// <summary>컴퓨터 사용 중에는 고리 입력과 책상의 버튼을 잠그고 자료 수신과 열람은 유지한다.</summary>
+        /// <summary>사진이나 창을 열 때 이전 구도를 보관하고 팀의 단말 화면과 열람 기능을 활성화한다.</summary>
         internal void UseComputer()
         {
-            if (_puzzle.InScope)
+            if (_current != View.Monitor)
             {
-                _puzzle.Scope.ResetZoom();
-                ZoomLens();
-            }
-            _input.blocksRaycasts = false;
-            _puzzle.enabled = false;
-            _reader.enabled = true;
-            _browser.enabled = true;
-            _terminal.SetActive(true);
-        }
-
-        /// <summary>착석 또는 근접 구도에서 모니터를 누르면 컴퓨터 바탕 화면으로 전환한다.</summary>
-        public void Communicate()
-        {
-            if (!_moving && !_puzzle.InScope) _desktop.OpenMonitor();
-        }
-
-        /// <summary>현재 책상 구도를 복원한다. openScope가 참이면 현재 판이 보이는 장비 구도로 이동한다.</summary>
-        internal void Resume(bool openScope = false)
-        {
-            _terminal.SetActive(false);
-            if (openScope && !_focused)
-            {
-                ChangeView();
+                _returnView = _current;
+                if (_puzzle.InScope) _puzzle.Scope.ResetZoom();
+                MoveTo(View.Monitor);
                 return;
             }
-            EnableControls(_focused);
+            _screenInput.enabled = true;
+            _reader.enabled = true;
+            _browser.enabled = true;
+        }
+
+        /// <summary>현재 위치를 기억하고 모니터 앞으로 이동해 인계 또는 열려 있던 창을 복원한다.</summary>
+        public void Communicate()
+        {
+            if (_current != _destination || _puzzle.InScope || DesktopReady) return;
+            _returnView = _current;
+            MoveTo(View.Monitor);
+        }
+
+        /// <summary>openScope가 참이면 렌즈 앞에 현재 판을 표시하고 그 외에는 이전 구도로 돌아간다.</summary>
+        internal void Resume(bool openScope = false)
+        {
+            _screenInput.enabled = false;
+            MoveTo(openScope ? View.Scope : _returnView);
         }
     }
 }
