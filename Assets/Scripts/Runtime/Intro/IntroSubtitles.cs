@@ -7,7 +7,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 인트로 장면의 시간에 맞춰 연설 자막을 보인다. 글은 Loc/UI.csv에서 읽고, 나오는 시각은 인스펙터에서 정한다.
+    /// 인트로 장면의 시간에 맞춰 연설 자막을 보인다. 글은 Game 표에서 읽고, 나오는 시각은 인스펙터에서 정한다.
     /// </summary>
     public class IntroSubtitles : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace EyeMaze
         [Serializable]
         private class Line
         {
-            [Tooltip("Loc/UI.csv의 key. 글은 대사 편집기의 UI 문서에서 고친다")]
+            [Tooltip("Game 표의 key. 글은 대사 편집기의 UI 문서에서 고친다")]
             public string Key = "";
             [Tooltip("자막이 나오는 시각(초)")]
             [Min(0f)] public float Start;

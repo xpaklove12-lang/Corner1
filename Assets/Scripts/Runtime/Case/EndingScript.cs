@@ -91,7 +91,7 @@ namespace EyeMaze
         /// </summary>
         public bool IsThought(string line) => _thoughtLines.Contains(line);
 
-        private static readonly Dictionary<TextAsset, EndingScript> Cache = new Dictionary<TextAsset, EndingScript>();
+        private static readonly Dictionary<GameDataTable, EndingScript> Cache = new Dictionary<GameDataTable, EndingScript>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Cache.Clear();
@@ -103,7 +103,7 @@ namespace EyeMaze
         /// CSV를 읽은 엔딩을 가져온다. 처음 한 번만 읽는다.
         /// asset을 사용하며, 엔딩 또는 null을 반환한다. 오류는 Console에 한 번 보여준다.
         /// </summary>
-        public static EndingScript Get(TextAsset asset)
+        public static EndingScript Get(GameDataTable asset)
         {
             if (asset == null) return null;
             if (Cache.TryGetValue(asset, out EndingScript s)) return s;
@@ -117,7 +117,7 @@ namespace EyeMaze
         /// CSV를 읽어 엔딩 목록과 사람별 문구를 만든다.
         /// asset을 사용하며, 새 엔딩 묶음을 반환한다.
         /// </summary>
-        public static EndingScript Parse(TextAsset asset)
+        public static EndingScript Parse(GameDataTable asset)
         {
             var s = new EndingScript { Name = asset != null ? asset.name : "" };
             var byId = new Dictionary<string, EndingDef>();
@@ -185,6 +185,7 @@ namespace EyeMaze
             }
             return s;
         }
+
 
         /// <summary>
         /// 오프닝 독백 계열 id(@wake 또는 @wake.이름)인지 본다.

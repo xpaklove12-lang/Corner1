@@ -26,7 +26,7 @@ namespace EyeMaze
 
         [Header("대화")]
         [Tooltip("이 사람의 인물·회차 CSV (UTF-8, Data/Dialogue/인물_DayN.csv). 상담 대화와 엔딩·문구를 함께 읽는다")]
-        [SerializeField] private TextAsset _dialogueCsv;
+        [SerializeField] private GameDataTable _dialogueCsv;
         [Tooltip("시작 장면이 아닌 곳에서 '다른 이야기를 해볼까요?'로 처음 이야기로 돌아가는 선택지를 붙일지. 한 줄로 이어지는 대화는 끈다")]
         [SerializeField] private bool _returnToStartChoice = true;
         [Header("문구")]
@@ -52,7 +52,7 @@ namespace EyeMaze
         public bool HideNameUntilIntro => _hideNameUntilIntro;
         public string Pronoun => _pronoun;
         public Client Npc => _npc;
-        public TextAsset DialogueCsv => _dialogueCsv;
+        public GameDataTable DialogueCsv => _dialogueCsv;
         public bool ReturnToStartChoice => _returnToStartChoice;
         public DialogueScript Script => DialogueScript.Get(_dialogueCsv);
 

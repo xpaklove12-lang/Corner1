@@ -53,6 +53,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
             DateTime time = DateTime.Now;
@@ -67,6 +68,7 @@ namespace EyeMaze
             if (kb == null || _openedFrame == Time.frameCount) return;
             if (kb.escapeKey.wasPressedThisFrame || (_current == _photos && kb.tabKey.wasPressedThisFrame))
             {
+                if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
                 else if (_messenger.gameObject.activeSelf && _messenger.Dismiss()) return;
                 else Close();

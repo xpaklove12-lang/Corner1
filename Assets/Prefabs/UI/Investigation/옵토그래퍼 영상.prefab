@@ -6099,7 +6099,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cd130546aee2f14bb2bfbe615a5d2bc, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EvidenceReader
-  _definitions: {fileID: 4900000, guid: 43262aa27bf4c9f4695fa5eca7d7825e, type: 3}
+  _definitions: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
   _voice: {fileID: 7897673240169675703}
   _fusion: {fileID: 2975739274367768276}
   _browser: {fileID: 2605283641306002139}

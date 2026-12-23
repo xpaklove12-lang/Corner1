@@ -110,8 +110,8 @@ namespace EyeMaze
             return set;
         }
 
-        // 읽은 결과를 TextAsset마다 기억한다. 에디터에서 CSV가 다시 임포트되면 Invalidate로 지운다.
-        private static readonly Dictionary<TextAsset, DialogueScript> Cache = new Dictionary<TextAsset, DialogueScript>();
+        // 읽은 결과를 GameDataTable마다 기억한다. 에디터에서 CSV가 다시 임포트되면 Invalidate로 지운다.
+        private static readonly Dictionary<GameDataTable, DialogueScript> Cache = new Dictionary<GameDataTable, DialogueScript>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => Cache.Clear();
@@ -125,7 +125,7 @@ namespace EyeMaze
         /// CSV를 읽은 대화를 가져온다. 처음 한 번만 읽고 그다음부터는 기억해 둔 것을 쓴다.
         /// asset을 사용하며, 대화 또는 null을 반환한다. 오류는 Console에 한 번 보여준다.
         /// </summary>
-        public static DialogueScript Get(TextAsset asset)
+        public static DialogueScript Get(GameDataTable asset)
         {
             if (asset == null) return null;
             if (Cache.TryGetValue(asset, out DialogueScript s)) return s;
@@ -135,11 +135,12 @@ namespace EyeMaze
             return s;
         }
 
+
         /// <summary>
         /// CSV를 읽어 장면과 선택지를 만들고 틀린 곳을 찾는다.
         /// asset을 사용하며, 새 대화를 반환한다.
         /// </summary>
-        public static DialogueScript Parse(TextAsset asset)
+        public static DialogueScript Parse(GameDataTable asset)
         {
             var s = new DialogueScript { Name = asset != null ? asset.name : "" };
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
@@ -195,6 +196,7 @@ namespace EyeMaze
             }
             return s;
         }
+
 
         /// <summary>
         /// scene 줄을 읽어 새 장면을 연다.

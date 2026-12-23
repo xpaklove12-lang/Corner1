@@ -61,7 +61,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 플래그·파편 문서를 Flags.csv 줄 목록으로 바꾼다.
+        /// 플래그·파편 문서를 Flags.asset 줄 목록으로 바꾼다.
         /// doc을 사용하며, 문서 순서의 줄 목록을 반환한다.
         /// </summary>
         private static List<Row> ToFlagRows(DialogueSourceDocument doc)
@@ -80,7 +80,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 공용 UI 문구 문서를 Loc/UI.csv 줄 목록으로 바꾼다. 같은 키에 문단이 여러 개면 줄마다 같은 key를 쓴다.
+        /// 공용 UI 문구 문서를 Game 표 줄 목록으로 바꾼다. 같은 키에 문단이 여러 개면 줄마다 같은 key를 쓴다.
         /// doc을 사용하며, 문서 순서의 줄 목록을 반환한다.
         /// </summary>
         private static List<Row> ToUiRows(DialogueSourceDocument doc)
