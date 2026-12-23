@@ -89,9 +89,10 @@ namespace EyeMaze
             if (!_opened) SelectContact(_contact);
         }
 
-        /// <summary>창을 최소화해도 전송 시간을 누적하고 완료된 파일과 답장을 대화에 기록한다.</summary>
+        /// <summary>열린 대화의 입력 표시를 움직이고 최소화 중에도 완료된 파일과 답장을 기록한다.</summary>
         internal void TickTransfer()
         {
+            if (_opened && isActiveAndEnabled && Current.Pending > 0) _feed.AnimateDots(_heading);
             if (_transfer == Transfer.Idle) return;
             _elapsed += Time.unscaledDeltaTime;
             _progress.fillAmount = _elapsed / _duration;
@@ -142,6 +143,7 @@ namespace EyeMaze
         /// <summary>현재 상대의 입력 상태와 다른 연락처의 읽지 않은 메시지 수를 이름 옆에 표시한다.</summary>
         private void RefreshContacts()
         {
+            _heading.maxVisibleCharacters = int.MaxValue;
             _heading.text = Current.Pending > 0 ? string.Format(Strings.Get("case.chatTyping"), Name) :
                 Name + Strings.Get("case.online");
             for (int i = 0; i < _contacts.Length; i++)
@@ -296,13 +298,13 @@ namespace EyeMaze
             string sender = Name;
             thread.Pending++;
             RefreshContacts();
-            _feed.Enqueue(text, line =>
+            _feed.Enqueue(text, (line, duration) =>
             {
                 string message = CaseChatLog.Incoming(sender, line);
-                if (Current == thread) Append(message);
+                thread.Messages.Add(message);
+                if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else
                 {
-                    thread.Messages.Add(message);
                     thread.Unread++;
                     RefreshContacts();
                 }

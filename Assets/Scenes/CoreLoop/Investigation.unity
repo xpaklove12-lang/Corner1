@@ -30544,9 +30544,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseMessageFeed
   _chime: {fileID: 817630175}
-  _firstDelay: 0
-  _interval: 0.25
-  _perCharacter: 0.005
+  _firstDelay: 0.55
+  _interval: 0.38
+  _perCharacter: 0.026
+  _dotSeconds: 0.18
 --- !u!82 &817630175
 AudioSource:
   m_ObjectHideFlags: 0
@@ -62723,7 +62724,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uc5c5\ubb34 \uc778\uacc4     01 / 12"
+  m_text: "\uc5c5\ubb34 \uc778\uacc4"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: eafa319d311321a49943c676379dfd17, type: 2}

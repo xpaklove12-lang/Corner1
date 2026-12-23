@@ -17,6 +17,10 @@ namespace EyeMaze
         [SerializeField] private Button _latest;
         [SerializeField] private TMP_Text _label;
         private int _unread;
+        private int _characters;
+        private int _incoming;
+        private float _startedAt;
+        private float _duration;
 
         private float Bottom => Mathf.Max(0f, _scroll.content.rect.height - _scroll.viewport.rect.height);
         private bool AtEnd => _scroll.content.anchoredPosition.y >= Bottom - 1f;
@@ -27,20 +31,40 @@ namespace EyeMaze
             _latest.onClick.AddListener(Latest);
         }
 
-        /// <summary>상대 이름 sender와 수신한 line을 받아 파란 발신자가 붙은 대화 한 줄을 반환한다.</summary>
-        internal static string Incoming(string sender, string line) => $"<color=#143F9B>{sender} ></color>  {line}";
+        void Update()
+        {
+            if (_duration <= 0f) return;
+            float progress = Mathf.Clamp01((Time.unscaledTime - _startedAt) / _duration);
+            _text.maxVisibleCharacters = _characters - _incoming + Mathf.CeilToInt(_incoming * progress);
+            if (progress >= 1f) _duration = 0f;
+        }
+
+        /// <summary>상대 이름 sender와 수신한 line을 왼쪽에 배치하고 이름을 파란색으로 표시한 문장을 반환한다.</summary>
+        internal static string Incoming(string sender, string line) =>
+            $"<align=left><color=#143F9B><mark=#DCEAFF90> {sender} </mark></color>   {line}</align>";
 
         /// <summary>답장 line의 입력 문자를 그대로 보존하고 초록색 발신자가 붙은 대화 한 줄을 반환한다.</summary>
         internal static string Outgoing(string line) =>
-            $"<color=#00643F>{Strings.Get("case.me")}</color>  {line.Replace("<", "<\u200B")}";
+            $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}   <mark=#BDEAD59F> {Strings.Get("case.me")} </mark></color></align>";
 
-        /// <summary>대화 lines와 첨부 높이 footer로 본문을 갱신한다. 새 대화 reset 또는 맨 아래에서만 최신 줄로 이동한다.</summary>
-        internal void Show(List<string> lines, bool reset = false, float footer = 0f)
+        /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>
+        internal void Show(List<string> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)
         {
             bool follow = reset || AtEnd;
+            _duration = 0f;
+            _text.maxVisibleCharacters = int.MaxValue;
             _text.text = string.Join("\n", lines);
             float height = Mathf.Ceil(_text.preferredHeight) + footer;
             _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            if (duration > 0f && incoming > 0 && isActiveAndEnabled)
+            {
+                _text.ForceMeshUpdate();
+                _characters = _text.textInfo.characterCount;
+                _incoming = Mathf.Min(incoming, _characters);
+                _text.maxVisibleCharacters = _characters - _incoming;
+                _startedAt = Time.unscaledTime;
+                _duration = duration;
+            }
             if (follow) Latest();
             else
             {

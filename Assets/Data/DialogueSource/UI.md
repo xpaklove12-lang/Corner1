@@ -639,7 +639,7 @@ W/S 선택   A/D 회전   R 초기화   Esc 닫기
 
 ## ui case.me
 
-나 >
+나
 
 ## ui case.to
 
@@ -1335,7 +1335,7 @@ T3 차고
 
 ## ui case.chatProgress
 
-업무 인계     {0:00} / {1:00}
+업무 인계
 
 ## ui case.chatReceiving
 

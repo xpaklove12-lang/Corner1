@@ -74,12 +74,13 @@ namespace EyeMaze
             _typing = true;
             _arrived = "";
             ShowPage();
-            _feed.Enqueue(Strings.Get(CONTACT + ".line" + _sent), line =>
+            _feed.Enqueue(Strings.Get(CONTACT + ".line" + _sent), (line, duration) =>
             {
                 _arrived += (_arrived.Length == 0 ? "" : "\n") + line;
                 _history.Add(CaseChatLog.Incoming(Strings.Get(CONTACT), line));
                 ShowPage();
-                _log.Show(_history, footer: ProfileReceived ? _attachmentHeight : 0f);
+                _log.Show(_history, footer: ProfileReceived ? _attachmentHeight : 0f,
+                    incoming: line.Length, duration: duration);
             }, () =>
             {
                 _typing = false;
@@ -87,9 +88,10 @@ namespace EyeMaze
             });
         }
 
-        /// <summary>전송 중인 수정체의 수신 시간을 누적하고 최소화 상태에서도 완료된 파일을 열 수 있게 한다.</summary>
+        /// <summary>인계 대화의 입력 표시를 움직이고 최소화 중에도 수정체 파일의 수신 시간을 누적한다.</summary>
         internal void TickTransfer()
         {
+            if (_typing && isActiveAndEnabled) _feed.AnimateDots(_draft);
             if (!Receiving) return;
             _elapsed += Time.unscaledDeltaTime;
             _progress.fillAmount = _elapsed / _receiveSeconds;
@@ -122,8 +124,9 @@ namespace EyeMaze
         private void ShowPage()
         {
             bool file = _sent == ATTACHMENT && !_typing;
-            _headline.text = string.Format(Strings.Get("case.chatProgress"), _sent + 1, ATTACHMENT + 1);
+            _headline.text = Strings.Get("case.chatProgress");
             _previewMessage.text = _arrived.Length == 0 ? Strings.Get(_started ? "case.typing" : "case.invite") : _arrived;
+            _draft.maxVisibleCharacters = int.MaxValue;
             _draft.text = Strings.Get(_typing ? "case.typing" : file ? "case.brief.target" : CONTACT + ".reply" + _sent);
             _action.text = Strings.Get(_typing ? "case.chatReceiving" : !file ? "case.brief.send" :
                 Receiving ? "case.receiving" : "case.view");
