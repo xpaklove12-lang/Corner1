@@ -18,5 +18,27 @@ namespace EyeMaze
         // 미로를 깬 뒤 느려진 심장 소리 추가
         /// <summary>심연으로 끌려가기 시작한 뒤 씬이 바뀔 때까지 남는 느린 심장 소리</summary>
         MazeHeartbeatClear,
+        /// <summary>수사실 창틈으로 드는 약한 바람 하나</summary>
+        OfficeWindA,
+        /// <summary>수사실 창틈으로 드는 약한 바람 둘. 하나와 길이가 달라 겹치는 모양이 계속 바뀐다</summary>
+        OfficeWindB,
+        /// <summary>수사실에 가끔 지나가는 센 바람</summary>
+        OfficeGust,
+        /// <summary>수사실 컴퓨터 본체의 웅웅거림</summary>
+        OfficeComputer,
+        /// <summary>수사실 형광등의 떨림</summary>
+        OfficeLight,
+        /// <summary>판독 장비의 낮은 웅웅거림</summary>
+        ScopeMachineLow,
+        /// <summary>판독 장비의 높은 떨림</summary>
+        ScopeMachineHigh,
+        /// <summary>판독 화면의 유리 울림</summary>
+        ScopeGlass,
+        /// <summary>수사실에서 판독 화면 안에 있는 동안의 음악</summary>
+        InvestigationMusic,
+        /// <summary>판독 화면에 깔리는 데이터 흐름 소리</summary>
+        ScopeData,
+        /// <summary>수사실에서 판독 화면 밖에 있는 동안의 음악</summary>
+        OfficeMusic,
     }
 }

@@ -115,5 +115,43 @@ namespace EyeMaze
         OrbSpiral,
         /// <summary>링 미로: W·S로 돌릴 층을 바꿔 고른다</summary>
         RingSelect,
+        /// <summary>수사실 판독: 판독 화면이 열려 홍채가 화면을 채운다</summary>
+        ScopeOpen,
+        /// <summary>수사실 판독: 돌릴 고리를 바꿔 고른다</summary>
+        ScopeRingPick,
+        /// <summary>수사실 판독: 고른 고리가 한 칸 돌기 시작한다</summary>
+        ScopeRingStep,
+        /// <summary>수사실 판독: 꺼져 있던 표적에 빛이 닿아 켜진다</summary>
+        ScopeTargetLit,
+        /// <summary>수사실 판독: 빛이 프리즘에 새로 닿아 세 색으로 갈라진다</summary>
+        ScopePrismSplit,
+        /// <summary>수사실 판독: 빛이 화살표 벽에 새로 닿아 꺾인다</summary>
+        ScopeDeflect,
+        /// <summary>수사실 판독: 모든 표적이 켜져 한 판이 완성된다</summary>
+        ScopeSolved,
+        /// <summary>수사실 판독: R로 판을 처음으로 되돌린다</summary>
+        ScopeReset,
+        /// <summary>수사실 판독: 피해자의 판을 다 풀어 컴퓨터에 판독 결과가 도착한다</summary>
+        EvidenceArrive,
+        /// <summary>수사실 컴퓨터: 바탕 화면과 창의 단추가 눌려 프로그램이 내는 소리</summary>
+        DeskClick,
+        /// <summary>수사실 컴퓨터: 프로그램 창(메신저, 수사 사진)이 열린다</summary>
+        DeskWindowOpen,
+        /// <summary>수사실 컴퓨터: 창을 닫는다</summary>
+        DeskWindowClose,
+        /// <summary>수사실 컴퓨터: 문서(내 문서, 프로파일링 문서)가 열린다</summary>
+        DeskDocOpen,
+        /// <summary>수사실 컴퓨터: 휴지통이 열린다</summary>
+        DeskBinOpen,
+        /// <summary>수사실 컴퓨터: 받은 편지함이 열린다</summary>
+        DeskMailOpen,
+        /// <summary>수사실 컴퓨터: 내 컴퓨터나 네트워크 환경이 열린다</summary>
+        DeskDriveOpen,
+        /// <summary>수사실 메신저: 내 글이나 파일을 보낸다</summary>
+        ChatSend,
+        /// <summary>수사실 컴퓨터: 화면을 보는 동안 마우스 왼쪽 단추를 누른다(실제 마우스 소리)</summary>
+        DeskMouse,
+        /// <summary>수사실 판독: 고른 고리를 마우스로 끌어 한 칸 돌린다(빠르게 끌면 부드러운 소리로 이어진다)</summary>
+        ScopeRingDrag,
     }
 }
