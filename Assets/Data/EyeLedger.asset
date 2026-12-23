@@ -115,7 +115,11 @@ MonoBehaviour:
     _owner: "\uB8E8\uCE58\uC544"
     _closed: 0
     _age: 0
-    _place: 
+    _place: scene.crowcase.case01_place.2
+    _bodyFindings:
+    - scene.eyeledger.case07_body.0
+    - scene.eyeledger.case07_body.1
+    - scene.eyeledger.case07_body.2
     _findings: scene.eyeledger.finding1.0
     _story: 
     _known: []

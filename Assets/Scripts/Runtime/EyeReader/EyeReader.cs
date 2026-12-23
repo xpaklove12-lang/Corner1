@@ -25,8 +25,10 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _recordEyes;
         [Tooltip("기계눈을 고르면 부를 미로 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _mazeScene;
-        [Tooltip("기계눈이 들어오기 전에 동료가 찾아오는 장면. 끝나야 기계눈이 들어온다. 비우면 바로 들어온다")]
-        [SerializeField] private ReaderBriefing _briefing;
+        [Tooltip("처음 온 눈들이 기계에 든 채로 시작할지. 끄면 화면이 밝아진 뒤 하나씩 들어온다")]
+        [SerializeField] private bool _startsLoaded;
+        [Tooltip("투입구로 받은 눈을 플레이어가 직접 넣을지. 켜면 처음 온 눈을 넣을 때까지 기계가 비어 있다")]
+        [SerializeField] private bool _loadsByHand;
         [Tooltip("연습할 때 들여다보는 교보재. 눈 번호에 들지 않고, 연습하는 동안에만 창에서 고를 수 있다. 교보재가 없는 씬은 비워 둔다")]
         [SerializeField] private EyeSocket _sample;
         [Tooltip("맞은 이름을 입력했을 때의 장면. 비우면 장면 없이 승인만 잠깐 알린다")]
@@ -142,7 +144,6 @@ namespace EyeMaze
         private bool _voiceView;
         private bool _interviewView;
         private bool _ledgerView;
-        private bool _mapView;
         private float _enter;
         // 미로 씬으로 바꾸라고 이미 알렸는지
         private bool _cut;
@@ -187,13 +188,17 @@ namespace EyeMaze
         private float _revealNear;
         private float _revealShade;
         private bool _revealLit;
+        // 지금 장면이 이름을 맞히기 전에 보는 죽기 전 기억인지
+        private bool _remembering;
         // 까마귀의 메시지가 보이는 눈에 입히는 불빛 색과 그 세기(0이면 입히지 않는다)
         private Color _revealTint;
         private float _revealTintAmount;
 
-        public override bool Available => _phase == Phase.Idle && _focus <= 0f && !_held;
+        public override bool Available => _focus <= 0f && ((_phase == Phase.Idle && !_held) || CanInsert);
         public override string Verb => Strings.Get("verb.use");
 
+        /// <summary>빈 기계에 책상의 병에 든 눈을 넣을 수 있는 때인지</summary>
+        public bool CanInsert => _phase == Phase.Removed && ParcelProgress.Eye == ParcelProgress.EyeStage.OnDesk;
         /// <summary>눈을 고르거나 판독기 화면을 만질 수 있는 때인지. 판독기나 창으로 다가가거나 물러나는 중이면 거짓이다</summary>
         public bool CanOperate => _phase == Phase.Open && _focus >= 1f;
         /// <summary>눈을 넘기거나 명단을 꺼낼 수 있는 때인지. 교보재로 연습할 때는 거짓이다</summary>
@@ -220,7 +225,11 @@ namespace EyeMaze
         public bool HasNeighbors => _batch > 1;
         /// <summary>동료가 와 있거나 이름을 찾은 순간의 장면이 나와 판독기를 쓸 수 없는지. 그동안 옆 창들이 들어간다</summary>
         public bool IsHeld => _held || IsRevealing;
-        /// <summary>이름을 찾은 순간의 장면이 나오는 중인지</summary>
+        /// <summary>시선이 판독기 앞에 다 다가가 있는지</summary>
+        public bool IsFacing => _focus >= 1f;
+        /// <summary>터미널에서 보내 판정을 기다리거나 알리는 중인 이름. 없으면 null이다</summary>
+        public string PresentedName { get; private set; }
+        /// <summary>이름을 찾은 순간의 장면이나 죽기 전 기억이 나오는 중인지</summary>
         public bool IsRevealing => _phase == Phase.Revealing;
         /// <summary>판독기를 들여다보는 모습 그대로 멈춰 물러날 수도, 눈을 고를 수도 없는지</summary>
         public bool IsLocked => _phase == Phase.Locked;
@@ -266,10 +275,14 @@ namespace EyeMaze
         public bool SelectedSeen => EyeReaderProgress.IsDone(_selected);
         /// <summary>지금 보이는 눈의 주인을 맞혀 승인됐는지</summary>
         public bool SelectedApproved => _naming ? _sampleApproved : IsApproved(_selected);
+        /// <summary>지금 보이는 눈이 이름보다 시신을 먼저 찾아야 하는 눈인지</summary>
+        public bool SelectedBodyFirst => !_naming && _sockets[_selected].BodyCase != null;
+        /// <summary>지금 보이는 눈의 시신을 아직 조사하지 않아 이름을 보낼 수 없는지</summary>
+        public bool SelectedNeedsBody => SelectedBodyFirst && !CrowCaseProgress.IsBodyExamined(_sockets[_selected].BodyCase);
         /// <summary>지금 보이는 눈의 주인으로 적은 이름. 아직 맞히지 않았으면 빈 글이다</summary>
         public string SelectedOwner => !_naming ? EyeReaderProgress.OwnerOf(_selected) : _sampleApproved ? _sample.Owner : "";
-        /// <summary>방금 입력한 이름의 승인이나 거부를 알리는 중인지. 이름을 찾은 순간의 장면이 나오는 동안에도 참이다. 승인인지는 SelectedApproved로 안다</summary>
-        public bool ShowsVerdict => _verdictLeft > 0f || IsRevealing;
+        /// <summary>방금 입력한 이름의 승인이나 거부를 알리는 중인지. 이름을 찾은 순간의 장면이 나오는 동안에도 참이고, 이름을 맞히기 전의 죽기 전 기억에서는 거짓이다. 승인인지는 SelectedApproved로 안다</summary>
+        public bool ShowsVerdict => _verdictLeft > 0f || (IsRevealing && !_remembering);
         /// <summary>눈 오른쪽 창에 마음의 소리 대신 얻은 조각의 목록을 보일지. 조각이 있는 눈을 보고 왔을 때다</summary>
         public bool ShowsFragments => (_naming || (HasEye && SelectedSeen)) && SelectedFragments.Length > 0;
 
@@ -309,6 +322,8 @@ namespace EyeMaze
                 _naming = _sample.Owner.Length > 0;
                 BeginLeaving();
             }
+            else if (_loadsByHand && !EyeReaderProgress.ReceivedFirstEyes) _phase = Phase.Removed;
+            else if (_startsLoaded) StartLoaded();
             for (int i = 0; i < _sockets.Length; i++) _sockets[i].SetLoaded(i >= _first && i < _loaded ? 1f : 0f);
             PaintAlpha(_signal, 0f);
         }
@@ -366,12 +381,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 판독기로 다가가기 시작한다.
-        /// flow는 쓰지 않으며, _phase를 바꾼다.
+        /// 판독기로 다가가기 시작한다. 기계가 비어 있고 책상에 병이 있으면 다가가지 않고 병의 눈을 넣는다.
+        /// flow는 쓰지 않으며, _phase나 기계에 드는 눈을 바꾼다.
         /// </summary>
         public override void Interact(GameFlow flow)
         {
-            _phase = Phase.Open;
+            if (CanInsert) InsertEye();
+            else _phase = Phase.Open;
         }
 
         /// <summary>
@@ -428,6 +444,26 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 터미널에서 보낸 이름을 판정하러 판독기로 다가간다. 판정이 끝날 때까지 판독기를 만질 수 없다.
+        /// owner(명단의 원래 이름)를 사용하며, PresentedName과 _phase를 바꾼다.
+        /// </summary>
+        public void PresentName(string owner)
+        {
+            PresentedName = owner;
+            _phase = Phase.Locked;
+        }
+
+        /// <summary>
+        /// 보낸 이름의 판정을 다 알린 뒤 판독기를 다시 만질 수 있게 한다.
+        /// 입력값은 없으며, PresentedName과 _phase를 바꾼다.
+        /// </summary>
+        public void EndPresenting()
+        {
+            PresentedName = null;
+            if (_phase == Phase.Locked) _phase = Phase.Open;
+        }
+
+        /// <summary>
         /// 교보재의 이름 적기를 끝내고 책상까지 물러나, 동료와의 장면이 이어지게 한다.
         /// 입력값은 없으며, _naming, _sampleApproved, _atSample, _phase를 바꾼다.
         /// </summary>
@@ -440,13 +476,24 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이름을 찾은 순간의 장면을 시작한다. 끝날 때까지 판독기를 쓸 수 없다.
-        /// owner(주인 이름)와 보이는 눈을 사용하며, _phase를 바꾼다.
+        /// 이름을 찾은 순간의 장면을 시작한다. 끝날 때까지 판독기를 쓸 수 없다. 죽기 전 기억을 이미 본 눈이면 기억은 되풀이하지 않는다.
+        /// owner(주인 이름)와 보이는 눈, 기억을 봤는지를 사용하며, _phase를 바꾼다.
         /// </summary>
         private void BeginReveal(string owner)
         {
             _phase = Phase.Revealing;
-            _nameFound.Begin(_sockets[_selected], owner);
+            _nameFound.Begin(_sockets[_selected], owner, !EyeReaderProgress.IsMemorySeen(_selected));
+        }
+
+        /// <summary>
+        /// 이름을 맞히기 전에 죽기 전 기억을 보이기 시작한다. 끝날 때까지 판독기를 쓸 수 없다.
+        /// 보이는 눈을 사용하며, _phase와 _remembering을 바꾼다.
+        /// </summary>
+        private void BeginMemory()
+        {
+            _phase = Phase.Revealing;
+            _remembering = true;
+            _nameFound.BeginMemory(_sockets[_selected]);
         }
 
         /// <summary>
@@ -471,12 +518,17 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 이름을 찾은 순간의 장면을 끝내고 판독기를 다시 쓸 수 있게 한다. 그 눈에 까마귀의 메시지가 남아 있으면 메시지를 먼저 보이고, 메시지가 끝나면 다시 불린다.
-        /// 보이는 눈 번호와 _crowMessage를 사용하며, _phase와 장면이 정한 화면 값을 바꾼다.
+        /// 이름을 찾은 순간의 장면이나 죽기 전 기억을 끝내고 판독기를 다시 쓸 수 있게 한다. 이름을 맞힌 눈에 까마귀의 메시지가 남아 있으면 메시지를 먼저 보이고, 메시지가 끝나면 다시 불린다.
+        /// 보이는 눈 번호와 _remembering, _crowMessage를 사용하며, _phase와 기억을 봤다는 기록, 장면이 정한 화면 값을 바꾼다.
         /// </summary>
         public void EndReveal()
         {
-            if (_crowMessage != null && _crowMessage.Begin(_selected)) return;
+            if (_remembering)
+            {
+                _remembering = false;
+                EyeReaderProgress.MarkMemorySeen(_selected);
+            }
+            else if (_crowMessage != null && _crowMessage.Begin(_selected)) return;
             _phase = Phase.Open;
             SetRevealLook(0f, 0f, false);
         }
@@ -523,13 +575,6 @@ namespace EyeMaze
         /// </summary>
         public void SetLedgerView(bool on) => _ledgerView = on;
 
-
-        /// <summary>
-        /// 지도 창이 나와 있는지 알린다. 나와 있으면 시선이 왼쪽으로 옮겨 간다.
-        /// on을 사용하며, _mapView를 바꾼다.
-        /// </summary>
-        public void SetMapView(bool on) => _mapView = on;
-
         /// <summary>
         /// 그 눈 자리의 기계눈 칸을 알려 준다.
         /// index(판독기 안의 눈 번호)를 사용하며, 기계눈 칸을 반환한다.
@@ -559,9 +604,8 @@ namespace EyeMaze
             _flow.PrepareCutScene(_mazeScene);
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>
-        /// 개발용. 지금 받은 눈들이 이미 다 들어와 있는 책상 화면으로 시작한다. 씬이 열린 뒤 Start가 돌기 전에 부른다.
+        /// 지금 받은 눈들이 이미 다 들어와 있는 책상 화면으로 시작한다. 밖에서는 씬이 열린 뒤 Start가 돌기 전에 부른다.
         /// _first와 _batch를 사용하며, _loaded와 _phase를 바꾼다.
         /// </summary>
         public void StartLoaded()
@@ -569,7 +613,6 @@ namespace EyeMaze
             _loaded = _first + _batch;
             _phase = Phase.Idle;
         }
-#endif
 
         /// <summary>
         /// 교보재로 연습할 수 있게 내준다. 그 뒤로 책상에서 판독기를 고르고, 다가가 창의 교보재를 들여다볼 수 있다.
@@ -618,15 +661,16 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 새 눈을 받는다. 기계가 비어 있으면 바로 들어오고, 앞의 눈들이 남아 있으면 다 내보낸 뒤에 들어온다. 이미 받았으면 그대로 둔다.
-        /// _phase를 사용하며, 새 눈을 받았다는 기억과 드는 눈들, _phase, _timer를 바꾼다.
+        /// 책상의 병에 든 눈을 빈 기계에 넣는다. 처음 온 눈을 넣은 적이 있으면 새 눈이다.
+        /// 처음 온 눈을 넣었다는 기억을 사용하며, 눈을 받았다는 기억들과 드는 눈들, _phase, _timer를 바꾼다.
         /// </summary>
-        public void ReceiveNewEye()
+        private void InsertEye()
         {
-            if (EyeReaderProgress.ReceivedNewEye) return;
-            RemoveEyes();
-            EyeReaderProgress.ReceivedNewEye = true;
-            if (_phase == Phase.Removed) LoadNewEye();
+            ParcelProgress.Eye = ParcelProgress.EyeStage.None;
+            if (EyeReaderProgress.ReceivedFirstEyes) EyeReaderProgress.ReceivedNewEye = true;
+            else EyeReaderProgress.ReceivedFirstEyes = true;
+            GameSound.Play(SoundCue.DoorOpen);
+            LoadNewEye();
         }
 
         /// <summary>
@@ -721,7 +765,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미로에서 돌아와 눈의 창에서 판독기 앞으로 물러나며 방의 색감을 되돌린다. 교보재에서 물러났으면 판독기 앞에서 이름을 적고, 적을 이름이 없는 교보재면 책상까지 물러난다.
+        /// 미로에서 돌아와 눈의 창에서 판독기 앞으로 물러나며 방의 색감을 되돌린다. 교보재에서 물러났으면 판독기 앞에서 이름을 적고, 적을 이름이 없는 교보재면 책상까지 물러난다. 시신을 먼저 찾는 눈이면 다 물러난 뒤 죽기 전 기억을 보인다.
         /// dt, _enterSeconds, _atSample, _naming을 사용하며, _enter와 색감의 세기, 다 물러나면 _phase와 _atSample을 바꾼다.
         /// </summary>
         private void TickLeaving(float dt)
@@ -730,7 +774,9 @@ namespace EyeMaze
             PaintRoomLooks();
             if (_enter > 0f) return;
             _phase = _atSample && !_naming ? Phase.Empty : Phase.Open;
+            bool sample = _atSample;
             if (!_naming) _atSample = false;
+            if (!sample && _nameFound != null && SelectedBodyFirst && !EyeReaderProgress.IsMemorySeen(_selected)) BeginMemory();
         }
 
         /// <summary>
@@ -743,12 +789,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 화면이 밝아지고 동료와의 장면이 끝난 뒤 쉬는 시간이 지나면 기계눈이 들어오게 한다.
-        /// dt, 흐름의 어두운 정도, _briefing, _loadDelaySeconds를 사용하며, _timer와 _phase를 바꾼다.
+        /// 화면이 밝아진 뒤 쉬는 시간이 지나면 기계눈이 들어오게 한다.
+        /// dt, 흐름의 어두운 정도, _loadDelaySeconds를 사용하며, _timer와 _phase를 바꾼다.
         /// </summary>
         private void TickEmpty(float dt)
         {
-            if (_flow.Fade > 0f || (_briefing != null && !_briefing.Finished)) return;
+            if (_flow.Fade > 0f) return;
             _timer += dt;
             if (_timer < _loadDelaySeconds) return;
             _timer = 0f;
@@ -944,10 +990,10 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록, 기록부를 보면 오른쪽, 지도를 보면 왼쪽이다.
-        /// _rosterView, _voiceView, _interviewView, _ledgerView, _mapView를 사용하며, 1(오른쪽), -1(왼쪽), 0(가운데)을 반환한다.
+        /// 시선이 옮겨 갈 옆 창 쪽을 구한다. 명단이나 음성 기록, 면담 기록, 기록부를 보면 오른쪽이다.
+        /// _rosterView, _voiceView, _interviewView, _ledgerView를 사용하며, 1(오른쪽)이나 0(가운데)을 반환한다.
         /// </summary>
-        private float SideTarget() => _rosterView || _voiceView || _interviewView || _ledgerView ? 1f : _mapView ? -1f : 0f;
+        private float SideTarget() => _rosterView || _voiceView || _interviewView || _ledgerView ? 1f : 0f;
 
         /// <summary>
         /// 시야각 절반의 탄젠트를 구한다. 화면에 담기는 크기에 비례한다.

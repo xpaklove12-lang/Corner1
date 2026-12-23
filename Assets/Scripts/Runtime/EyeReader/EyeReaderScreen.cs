@@ -65,6 +65,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _fragmentList;
         [Tooltip("펼친 조각의 마음의 목소리를 눈 안에 띄우는 것")]
         [SerializeField] private EyeReaderVoice _voice;
+        [Tooltip("펼친 조각의 작은 기억 그림")]
+        [SerializeField] private EyeReaderPicture _picture;
         [Tooltip("가리킨 조각 뒤에 까는 밝은 바탕. 글보다 뒤에 그려야 한다")]
         [SerializeField] private Image _hoverMark;
         [Tooltip("조사 글을 펼친 조각 뒤에 까는 바탕")]
@@ -734,7 +736,7 @@ namespace EyeMaze
                 return;
             }
             PassengerManifest.Passenger person = passengers[_person];
-            _detail.text = $"{Strings.Name(person.Name)}\n<size=80%>{Strings.Scene(_noteLabel)}  {Strings.Scene(person.Note)}</size>";
+            _detail.text = $"{Strings.Name(person.Name)}\n<size=67%>{Strings.Scene(_noteLabel)}  {Strings.Scene(person.Note)}</size>";
         }
 
         /// <summary>
@@ -797,17 +799,18 @@ namespace EyeMaze
             _jobColumn.text = listed ? Strings.Scene(_jobLabel) : "";
             WriteCount(searched ? ResultCount() : Manifest.TotalCount);
             _noResult.text = !searched || listed ? ""
-                : IsTooMany ? $"<size=65%>{Strings.Scene(_tooManyText)}</size>" : Strings.Scene(_noResultText);
+                : IsTooMany ? $"<size=67%>{Strings.Scene(_tooManyText)}</size>" : Strings.Scene(_noResultText);
             _searchButtonText.text = Strings.Scene(_searchLabel);
             _searchText.text = _searching ? Strings.Scene(_searchingText) : "";
         }
 
         /// <summary>
-        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다. 연습용 눈은 조각을 펼치지 않은 동안 단서를 쓴다.
-        /// 보이는 눈과 _openFragment, Flags의 이름과 글을 사용하며, _cluesTitle과 _clues의 글을 바꾼다.
+        /// 조각을 펼쳤으면 단서 화면에 그 조각의 이름과 조사 글을 쓰고, 아니면 비운다. 기억 그림이 있는 조각은 작은 그림도 함께 보인다. 연습용 눈은 조각을 펼치지 않은 동안 단서를 쓴다.
+        /// 보이는 눈과 _openFragment, Flags의 이름과 글을 사용하며, _cluesTitle과 _clues의 글, 작은 그림을 바꾼다.
         /// </summary>
         private void WriteClues()
         {
+            _picture.Show(_openFragment != NONE ? _reader.SelectedFragments[_openFragment] : "");
             if (_openFragment != NONE)
             {
                 string fragment = _reader.SelectedFragments[_openFragment];
@@ -851,7 +854,7 @@ namespace EyeMaze
         /// hint(안내 문구 key)와 _hintInk를 사용하며, 꾸민 글을 반환한다.
         /// </summary>
         private string Hint(string hint) =>
-            $"<size=75%><color=#{ColorUtility.ToHtmlStringRGBA(_hintInk)}>{Strings.Scene(hint)}</color></size>";
+            $"<color=#{ColorUtility.ToHtmlStringRGBA(_hintInk)}>{Strings.Scene(hint)}</color>";
 
         /// <summary>
         /// 목록의 한 줄을 이어 쓴다.

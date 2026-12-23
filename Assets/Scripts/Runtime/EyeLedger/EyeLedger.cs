@@ -39,8 +39,10 @@ namespace EyeMaze
             [SerializeField] private bool _closed;
             [Tooltip("주인이 실종자 명단에 없을 때의 나이. 0이면 기록이 없다고 나온다")]
             [SerializeField, Min(0)] private int _age;
-            [Tooltip("시신이 발견된 곳. 이름을 맞힌 뒤 보이고, 비우면 칸에 나오지 않는다")]
+            [Tooltip("시신이 발견된 곳. 시신을 조사했거나 이름을 맞힌 뒤 보이고, 비우면 칸에 나오지 않는다")]
             [SerializeField, SceneText] private string _place;
+            [Tooltip("시신에서 알아낸 것. 한 칸이 한 줄이고, 시신을 조사한 뒤 보인다. 비우면 칸에 나오지 않는다")]
+            [SerializeField, SceneText] private string[] _bodyFindings = new string[0];
             [Tooltip("눈에 다녀온 뒤 보이는, 알아낸 것을 정리한 글. 위의 기본 정보 칸에 있는 직업이나 신체 특징은 되풀이하지 않는다. 비우면 얻은 조각의 이름을 보인다")]
             [SerializeField, SceneText(3)] private string _findings;
             [Tooltip("이름을 맞힌 뒤 보이는 사연 요약 글")]
@@ -55,6 +57,7 @@ namespace EyeMaze
             public bool Closed => _closed;
             public int Age => _age;
             public string Place => _place;
+            public string[] BodyFindings => _bodyFindings;
             public string Findings => _findings;
             public string Story => _story;
             public PassengerManifest.Pick[] Known => _known;
@@ -76,6 +79,12 @@ namespace EyeMaze
         public PassengerManifest Manifest => _manifest;
         public string Investigator => _investigator;
         public Entry[] Entries => _entries;
+
+        /// <summary>
+        /// 기록부 ID로 눈 번호를 찾는다.
+        /// id를 사용하며, 눈 번호(없으면 -1)를 반환한다.
+        /// </summary>
+        public int IndexOf(string id) => string.IsNullOrEmpty(id) ? -1 : System.Array.FindIndex(_entries, entry => entry.Id == id);
 
         /// <summary>
         /// 주인 이름으로 실종자 명단의 사람을 찾는다.

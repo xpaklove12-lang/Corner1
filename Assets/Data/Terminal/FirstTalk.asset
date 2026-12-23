@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba472c54e8aa0fc4085294d3f6cd7b94, type: 3}
+  m_Name: FirstTalk
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.TerminalTalk
+  _lines:
+  - _kind: 0
+    _text: scene.terminal.first.0
+    _waitSeconds: 1.2
+  - _kind: 0
+    _text: scene.terminal.first.1
+    _waitSeconds: 0.9
+  - _kind: 0
+    _text: scene.terminal.first.10
+    _waitSeconds: 1.4
+  - _kind: 0
+    _text: scene.terminal.first.2
+    _waitSeconds: 1.4
+  - _kind: 0
+    _text: scene.terminal.first.3
+    _waitSeconds: 1.6
+  - _kind: 0
+    _text: scene.terminal.first.4
+    _waitSeconds: 1.8
+  - _kind: 0
+    _text: scene.terminal.first.5
+    _waitSeconds: 1
+  - _kind: 0
+    _text: scene.terminal.first.6
+    _waitSeconds: 1.2
+  - _kind: 0
+    _text: scene.terminal.first.7
+    _waitSeconds: 0.9
+  - _kind: 0
+    _text: scene.terminal.first.11
+    _waitSeconds: 1
+  - _kind: 1
+    _text: scene.terminal.first.8
+    _waitSeconds: 0.4
+  - _kind: 0
+    _text: scene.terminal.first.9
+    _waitSeconds: 1

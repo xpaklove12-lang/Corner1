@@ -37,14 +37,18 @@ namespace EyeMaze
         [SerializeField] private string _owner;
         [Tooltip("발견한 눈 기록부에서 이 눈을 가리키는 ID. 기록부의 눈 ID와 똑같이 적는다. 비우면 기록부에 적지 않는다")]
         [SerializeField] private string _ledgerId;
+        [Tooltip("이름보다 시신을 먼저 찾아야 하는 눈의 사건. 이으면 눈에서 나온 뒤 바로 죽기 전 기억이 나오고, 이 사건의 시신을 찾아 조사해야 이름을 보낼 수 있다. 비우면 이름을 맞힌 뒤에 죽기 전 기억이 나온다")]
+        [SerializeField] private CrowCase _bodyCase;
         [Tooltip("들여다보기 전에 이 눈에서 나오는 마음의 소리. 비우면 침묵으로 나온다")]
         [SerializeField, SceneText] private string _voice;
         [Tooltip("들여다보고 온 뒤의 마음의 소리. 비우면 침묵으로 나온다")]
         [SerializeField, SceneText] private string _seenVoice;
 
         [Header("마지막 순간")]
-        [Tooltip("이름을 찾은 순간 눈 아래에 나오는 상황 글")]
+        [Tooltip("죽기 전 기억에서 눈 아래에 나오는 상황 글. 이름을 찾은 순간에 나오고, 시신을 먼저 찾는 눈은 눈에서 나온 직후에 나온다")]
         [SerializeField, SceneText] private string _lastScene;
+        [Tooltip("상황 글의 줄마다 눈 안에 펼쳐지는 죽기 직전의 시야. 위에서부터 줄 순서다. 비우면 글만 나온다")]
+        [SerializeField] private Texture2D[] _lastViews = new Texture2D[0];
         [Tooltip("그때 눈 안에서 들리는 마음의 소리")]
         [SerializeField, SceneText] private string _lastThought;
         [Tooltip("그때 동공에 드러나는 감정")]
@@ -97,12 +101,16 @@ namespace EyeMaze
         public string Owner => _owner;
         /// <summary>발견한 눈 기록부에서 이 눈을 가리키는 ID. 없으면 빈 글이다</summary>
         public string LedgerId => _ledgerId;
+        /// <summary>이름보다 시신을 먼저 찾아야 하는 눈의 사건. 이름부터 맞히는 눈은 null이다</summary>
+        public CrowCase BodyCase => _bodyCase;
         /// <summary>들여다보기 전에 나오는 마음의 소리</summary>
         public string Voice => _voice;
         /// <summary>들여다보고 온 뒤에 나오는 마음의 소리</summary>
         public string SeenVoice => _seenVoice;
         /// <summary>이름을 찾은 순간 나오는 상황 글</summary>
         public string LastScene => _lastScene;
+        /// <summary>상황 글의 줄마다 눈 안에 펼쳐지는 죽기 직전의 시야. 없는 눈은 비어 있다</summary>
+        public Texture2D[] LastViews => _lastViews;
         /// <summary>이름을 찾은 순간 눈 안에서 들리는 마음의 소리</summary>
         public string LastThought => _lastThought;
         /// <summary>이름을 찾은 순간 동공에 드러나는 감정</summary>

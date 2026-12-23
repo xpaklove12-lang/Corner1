@@ -128,6 +128,22 @@ note: 기계눈 판독기 위에 뜨는 행동 이름
 
 사용하기
 
+## ui verb.take
+
+```dialogue
+note: 투입구의 상자나 신문 위에 뜨는 행동 이름
+```
+
+꺼내기
+
+## ui verb.look
+
+```dialogue
+note: 책상의 신문 위에 뜨는 행동 이름
+```
+
+보기
+
 ## ui verb.previous
 
 ```dialogue
@@ -214,7 +230,7 @@ Space ▶ 닫기
 note: 실패 엔딩 뒤 게임오버 창 제목 (임시 문구)
 ```
 
-상담 실패
+협력 종료
 
 ## ui label.gameover_retry
 

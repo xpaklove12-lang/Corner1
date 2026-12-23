@@ -17,12 +17,16 @@ namespace EyeMaze
         private static readonly HashSet<int> _done = new HashSet<int>();
         private static readonly Dictionary<int, string> _owners = new Dictionary<int, string>();
         private static readonly HashSet<int> _searched = new HashSet<int>();
+        private static readonly HashSet<int> _readingsSeen = new HashSet<int>();
+        private static readonly HashSet<int> _memorySeen = new HashSet<int>();
         private static readonly Dictionary<int, int[]> _picks = new Dictionary<int, int[]>();
         private static int _entered = NONE;
 
         /// <summary>눈이 도착하기 전 동료가 찾아오는 장면이 어디까지 왔는지. 연습하러 씬을 떠났다 와도 이어 간다</summary>
         public static BriefingStage Briefing { get; set; }
-        /// <summary>처음 온 눈들의 주인을 모두 찾은 뒤 동료가 가져오는 새 눈을 받았는지</summary>
+        /// <summary>처음 온 눈들을 플레이어가 판독기에 넣었는지. 눈을 직접 넣는 씬에서만 쓴다</summary>
+        public static bool ReceivedFirstEyes { get; set; }
+        /// <summary>처음 온 눈들의 주인을 모두 찾은 뒤 오는 새 눈을 받았는지</summary>
         public static bool ReceivedNewEye { get; set; }
         /// <summary>주인이 명단에 없는 눈을 검색해 해당 없음을 끝까지 봤는지</summary>
         public static bool FoundUnlisted { get; set; }
@@ -55,7 +59,7 @@ namespace EyeMaze
 
         /// <summary>
         /// Play를 새로 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 새 눈과 음성추출 모듈을 받았는지, 들어간 눈과 미로에 넘긴 내용을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 처음 온 눈과 새 눈, 음성추출 모듈을 받았는지, 들어간 눈과 미로에 넘긴 내용을 비운다.
         /// </summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics()
@@ -63,8 +67,11 @@ namespace EyeMaze
             _done.Clear();
             _owners.Clear();
             _searched.Clear();
+            _readingsSeen.Clear();
+            _memorySeen.Clear();
             _picks.Clear();
             Briefing = BriefingStage.NotStarted;
+            ReceivedFirstEyes = false;
             ReceivedNewEye = false;
             FoundUnlisted = false;
             HasVoiceModule = false;
@@ -77,7 +84,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 새 게임을 시작할 때 기억을 지운다.
-        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 새 눈과 음성추출 모듈을 받았는지, 들어간 눈을 비운다.
+        /// 입력값은 없으며, 마친 눈, 적은 이름, 고른 카테고리 값, 검색한 눈, 동료와의 장면, 처음 온 눈과 새 눈, 음성추출 모듈을 받았는지, 들어간 눈을 비운다.
         /// </summary>
         public static void ResetForNewGame() => ResetStatics();
 
@@ -129,6 +136,30 @@ namespace EyeMaze
         /// index를 사용하며, 검색한 눈을 바꾼다.
         /// </summary>
         public static void MarkSearched(int index) => _searched.Add(index);
+
+        /// <summary>
+        /// 그 눈에서 읽어 터미널로 온 단서를 봤는지 알려 준다.
+        /// index를 사용하며, 봤으면 true를 반환한다.
+        /// </summary>
+        public static bool AreReadingsSeen(int index) => _readingsSeen.Contains(index);
+
+        /// <summary>
+        /// 그 눈에서 읽어 터미널로 온 단서를 봤다고 기억한다.
+        /// index를 사용하며, 단서를 본 눈을 바꾼다.
+        /// </summary>
+        public static void MarkReadingsSeen(int index) => _readingsSeen.Add(index);
+
+        /// <summary>
+        /// 이름을 맞히기 전에 그 눈의 죽기 전 기억을 끝까지 봤는지 알려 준다.
+        /// index를 사용하며, 봤으면 true를 반환한다.
+        /// </summary>
+        public static bool IsMemorySeen(int index) => _memorySeen.Contains(index);
+
+        /// <summary>
+        /// 이름을 맞히기 전에 그 눈의 죽기 전 기억을 끝까지 봤다고 기억한다.
+        /// index를 사용하며, 기억을 본 눈을 바꾼다.
+        /// </summary>
+        public static void MarkMemorySeen(int index) => _memorySeen.Add(index);
 
         /// <summary>
         /// 눈 속으로 들어간다고 기억한다.

@@ -25,7 +25,7 @@ namespace EyeMaze
 
     /// <summary>
     /// 다음 장소를 가리키는 단서 하나. 피해자가 갇혀 있던 곳에서 느낀 감각이고, 다음 시신은 그곳에서 나온다.
-    /// 눈의 기억을 다 보면 지도 목록에 나오고, 고르면 모양에 따라 범위가 그려진다. 범위의 출처(종탑, 철길, 공장 등)는 지도에 늘 표시된다.
+    /// 눈의 죽기 전 기억을 보면 지도 목록에 나오고, 고르면 모양에 따라 범위가 그려진다. 범위의 출처(종탑, 철길, 공장 등)는 지도에 늘 표시된다.
     /// </summary>
     [Serializable]
     public class MapClue
@@ -44,12 +44,15 @@ namespace EyeMaze
         [SerializeField, Range(-180f, 180f)] private float _direction;
         [Tooltip("부채꼴이 벌어진 각(도)")]
         [SerializeField, Range(5f, 180f)] private float _spread = 60f;
+        [Tooltip("지도의 종탑이나 공장 그림을 가운데에서 옮기는 도트 수(가로, 세로). 가까운 장소의 번호와 겹치지 않게 비켜 놓는다. 범위는 그대로다")]
+        [SerializeField] private Vector2Int _iconOffset;
 
         public string Text => _text;
         public ClueShape Shape => _shape;
         public Vector2 Center => _center;
         public float Radius => _radius;
         public Vector2[] Path => _path;
+        public Vector2Int IconOffset => _iconOffset;
 
         /// <summary>
         /// 지도 위 한 점이 범위 안에 드는지 구한다.
@@ -87,13 +90,13 @@ namespace EyeMaze
     }
 
     /// <summary>
-    /// 까마귀 사건 하나. 눈 주인의 이름을 맞히면 다음 시신이 있는 장소의 단서가 지도에 나오고, 장소를 맞혀 수사관을 보내야 사건이 끝난다.
+    /// 까마귀 사건 하나. 눈에서 죽기 전 기억을 보면 시신이 있는 장소의 단서가 지도에 나오고, 장소를 맞혀 수사관을 보내면 시신을 찾는다. 까마귀의 메시지는 눈 주인의 이름을 맞힌 뒤에 나온다.
     /// </summary>
     [CreateAssetMenu(menuName = "EyeMaze/까마귀 사건", fileName = "CrowCase")]
     public class CrowCase : ScriptableObject
     {
         [Header("눈")]
-        [Tooltip("다음 장소의 단서가 담긴 기계눈의 판독기 자리 번호(0부터). 이 눈의 기억을 다 보면 단서가 지도에 나오고, 주인의 이름을 맞히면 수사관을 보낼 수 있다")]
+        [Tooltip("다음 장소의 단서가 담긴 기계눈의 판독기 자리 번호(0부터). 이 눈의 죽기 전 기억을 보면 단서가 지도에 나온다")]
         [SerializeField, Min(0)] private int _eye;
 
         [Header("메시지")]

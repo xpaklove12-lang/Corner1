@@ -11,20 +11,19 @@ namespace EyeMaze
     public class DebugEyeTab
     {
         /// <summary>이야기 순서대로의 시작 지점. 뒤의 것은 앞의 일을 모두 마친 상태다</summary>
-        private enum Part { None, Opening, FirstEyes, NewEyes, VoiceModule, VoiceRecord, VoicesFound, RecordsFound }
+        private enum Part { None, Opening, FirstEyes, Dispatch, Identify, NextDay, NewEye }
 
         private const string SCENE_NAME = "EyeDelivery";
 
         private static readonly string[] PART_NAMES =
         {
             "",
-            "1. 처음 (나디아의 첫 장면)",
-            "2. 세 눈 조사",
-            "3. 새 눈 네 개 (나디아가 오기 직전)",
-            "4. 음성 장치 (나디아가 오기 직전)",
-            "5. 음성 기록으로 네 이름 찾기",
-            "6. 네 이름을 찾은 뒤 (나디아의 말, 면담 기록)",
-            "7. 마지막 장면 (면담 기록의 세 이름을 찾은 뒤)"
+            "1. 처음 (나디아의 첫 대화)",
+            "2. 7번 눈 조사",
+            "3. 지도로 시신 찾기 (7번 눈의 죽기 전 기억을 본 뒤)",
+            "4. 7번 눈의 신원 확인 (시신의 보고를 읽은 뒤)",
+            "5. 다음 날로 넘어가기 (루치아의 이름을 맞힌 뒤)",
+            "6. 8번 눈 조사"
         };
 
         // 씬을 다시 여는 동안 기억하는 시작 지점
@@ -38,7 +37,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 시작 지점으로 옮기느라 다시 연 씬에서, 씬에 놓인 눈의 정보로 나머지 진행을 채운다. 씬이 열린 뒤 Start가 돌기 전에 부른다.
-        /// scene(열린 씬 이름)과 _starting을 사용하며, 조사한 눈과 찾은 이름, 기록부의 기억, 판독기의 상태를 바꾼다.
+        /// scene(열린 씬 이름)과 _starting을 사용하며, 조사한 눈과 죽기 전 기억, 찾은 시신과 이름, 기록부의 기억, 판독기의 상태를 바꾼다.
         /// </summary>
         public void FinishStart(string scene)
         {
@@ -46,23 +45,25 @@ namespace EyeMaze
             _starting = Part.None;
             if (part <= Part.Opening || scene != SCENE_NAME) return;
             EyeReader reader = Object.FindFirstObjectByType<EyeReader>();
-            VoiceRecordScreen voices = Object.FindFirstObjectByType<VoiceRecordScreen>();
             int later = reader.SocketCount - reader.RecordEyeCount - reader.LaterEyeCount;
-            int records = reader.SocketCount - reader.RecordEyeCount;
-            for (int i = 0; i < reader.SocketCount; i++)
+            for (int i = 0; i < later && part >= Part.Dispatch; i++)
             {
                 EyeSocket socket = reader.SocketAt(i);
-                bool voiced = i >= later && i < records;
-                bool seen = i < later ? part >= Part.NewEyes : voiced ? part >= Part.VoiceModule : part >= Part.RecordsFound;
-                bool named = i < later ? part >= Part.NewEyes : voiced ? part >= Part.VoicesFound : part >= Part.RecordsFound;
-                if (!seen) continue;
                 EyeReaderProgress.Enter(i);
                 // 돌아온 것까지 마쳐 두어, 눈에서 물러나는 장면으로 시작하지 않게 한다.
                 EyeReaderProgress.TakeReturned(out _);
                 EyeLedgerProgress.MarkReading(socket.LedgerId);
-                if (!named) continue;
-                if (voiced) voices.RememberLines(i - later);
-                EyeReaderProgress.SetOwner(i, voiced ? voices.PickOwner(i - later) : socket.Owner);
+                EyeReaderProgress.MarkMemorySeen(i);
+                if (part >= Part.Identify && socket.BodyCase != null)
+                {
+                    CrowCaseProgress.MarkSolved(socket.BodyCase);
+                    CrowCaseProgress.MarkBodyExamined(socket.BodyCase);
+                }
+                if (part >= Part.NextDay)
+                {
+                    EyeReaderProgress.SetOwner(i, socket.Owner);
+                    if (socket.BodyCase != null) CrowCaseProgress.MarkMessageSeen(socket.BodyCase);
+                }
             }
             reader.StartLoaded();
         }
@@ -96,11 +97,15 @@ namespace EyeMaze
             foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects()) root.SetActive(false);
             TitleScreen.ResetProgress();
             if (part >= Part.FirstEyes) EyeReaderProgress.Briefing = EyeReaderProgress.BriefingStage.Done;
-            EyeReaderProgress.ReceivedNewEye = part >= Part.VoiceModule;
-            EyeReaderProgress.FoundUnlisted = part >= Part.VoiceModule;
-            EyeReaderProgress.HasVoiceModule = part >= Part.VoiceRecord;
-            EyeReaderProgress.VisitedAfterVoices = part >= Part.RecordsFound;
-            EyeReaderProgress.ReceivedRecords = part >= Part.RecordsFound;
+            EyeReaderProgress.ReceivedFirstEyes = part >= Part.FirstEyes;
+            if (part >= Part.NewEye)
+            {
+                EyeReaderProgress.ReceivedNewEye = true;
+                ParcelProgress.OwnerTalkRead = true;
+                ParcelProgress.NextDaySeen = true;
+                ParcelProgress.NewEyeTalkRead = true;
+                ParcelProgress.Paper = ParcelProgress.PaperStage.Taken;
+            }
             _starting = part;
             DebugSceneTab.LoadSceneClean(SCENE_NAME, -1);
         }
@@ -116,20 +121,16 @@ namespace EyeMaze
             EyeReader reader = Object.FindFirstObjectByType<EyeReader>();
             bool usable = reader != null && reader.CanBrowse && reader.HasEye && !reader.ShowsVerdict;
             if (!usable) GUILayout.Label("판독기에 다가가 눈이 보일 때 누를 수 있습니다.");
-            bool byVoice = EyeReaderProgress.NamesByVoice;
 
             GUI.enabled = usable && !reader.SelectedSeen;
             bool skipped = GUILayout.Button("퍼즐 건너뛰기 (조각과 단서를 얻음)");
-            // 음성으로 이름을 찾는 눈은 음성 장치를 받은 뒤에만 맞힐 수 있다.
-            GUI.enabled = usable && !reader.SelectedApproved && (byVoice || !reader.SelectedUnlisted);
+            GUI.enabled = usable && !reader.SelectedApproved && !reader.SelectedUnlisted && !reader.SelectedNeedsBody;
             bool named = GUILayout.Button("이름 맞히기 (이름을 찾은 순간의 연출)");
             GUI.enabled = true;
             GUILayout.EndVertical();
 
             if (skipped) SkipPuzzle(reader);
-            else if (named) reader.ShowVerdict(true, byVoice
-                ? Object.FindFirstObjectByType<VoiceRecordScreen>().PickOwner(reader.Selected - reader.FirstEye)
-                : reader.SocketAt(reader.Selected).Owner);
+            else if (named) reader.ShowVerdict(true, reader.SocketAt(reader.Selected).Owner);
             return skipped || named;
         }
 

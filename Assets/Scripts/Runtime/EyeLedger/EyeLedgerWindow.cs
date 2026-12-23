@@ -307,7 +307,7 @@ namespace EyeMaze
             EyeLedger.Entry entry = _ledger.Entries[index];
             bool approved = IsApproved(entry);
             _builder.Clear();
-            _builder.Append("<size=120%>").Append(Strings.Scene(_eyeLabel).Replace("{number}", Number(index))).Append("</size>");
+            _builder.Append("<size=150%>").Append(Strings.Scene(_eyeLabel).Replace("{number}", Number(index))).Append("</size>");
             if (entry.Closed) _builder.Append("  ").Append(Hint(Strings.Scene(_closedText)));
             else if (!approved) _builder.Append("  ").Append(Hint(Strings.Scene(IsReading(entry) ? _readingText : _waitingText)));
             _builder.Append("\n\n");

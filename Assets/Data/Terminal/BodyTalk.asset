@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba472c54e8aa0fc4085294d3f6cd7b94, type: 3}
+  m_Name: BodyTalk
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.TerminalTalk
+  _lines:
+  - _kind: 0
+    _text: scene.terminal.body.0
+    _waitSeconds: 1.6
+  - _kind: 0
+    _text: scene.terminal.body.1
+    _waitSeconds: 1.4
+  - _kind: 0
+    _text: scene.terminal.body.2
+    _waitSeconds: 1.4
+  - _kind: 0
+    _text: scene.terminal.body.3
+    _waitSeconds: 1.2

@@ -43,6 +43,7 @@ MonoBehaviour:
     _path: []
     _direction: 0
     _spread: 60
+    _iconOffset: {x: 0, y: -4}
   - _text: scene.crowcase.case01_clue.1
     _shape: 1
     _center: {x: 0, y: 0}
@@ -54,6 +55,7 @@ MonoBehaviour:
     - {x: 1, y: 0.6}
     _direction: 0
     _spread: 60
+    _iconOffset: {x: 0, y: 0}
   - _text: scene.crowcase.case01_clue.2
     _shape: 2
     _center: {x: 0.82, y: 0.18}
@@ -61,5 +63,6 @@ MonoBehaviour:
     _path: []
     _direction: 126
     _spread: 50
+    _iconOffset: {x: 13, y: 2}
   _foundReport: scene.crowcase.case01_found.0
   _emptyReport: scene.crowcase.case01_empty.0
