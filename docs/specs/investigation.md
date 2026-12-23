@@ -103,7 +103,7 @@ flowchart TD
 
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/Optographer.fbx`에 장비와 수사실, 개별 조작 부품이 있다. 착석 시점과 장비 근접 기준은 카메라 그룹에 둔다.
 - 조작부 아래에는 모니터 미리보기와 전원 표시부, 스위치가 있다. 착석과 근접 시점의 모니터 클릭 영역은 따로 둔다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Assets/Data/Loc/UI.csv`에 있다.
-- 시스템의 CaseMessageFeed에서 첫 수신 지연, 기본 간격과 글자당 시간을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계 창과 내부망 창의 대화 스크롤은 각각 세로 ScrollRect와 CaseChatLog를 사용한다. 출동 보고의 입력 가림막은 대화 본문과 기록 이동 단추를 제외한다.
+- 시스템의 CaseMessageFeed에서 첫 수신 지연, 기본 간격과 글자당 시간을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계 창과 내부망 창의 대화 스크롤은 각각 세로 ScrollRect와 CaseChatLog를 사용한다. 씬 기준 본문 높이는 인계 창 344, 내부망과 출동 협의 창 329다. 출동 보고의 입력 가림막은 대화 본문과 기록 이동 단추를 제외한다.
 - 수사실의 픽셀 수와 명암은 `BureauDither.mat`, 책상 위 렌즈는 `Specimen.mat`, 전체 화면은 `ScopeView.mat`, 사진은 `Optogram.mat`에서 조절한다. 사진은 216칸 격자에서 아홉 단계 명암을 사용한다. 판독문과 지도에는 사진 필터를 적용하지 않는다.
 - `CaseGalmuri.asset`은 표시부와 수사 기록의 한글을 미리 담은 도트 글꼴이다. 메신저에서 자유롭게 입력하는 문자는 `CaseChat.asset`이 보충한다.
 - `Assets/Data/CaseClues.csv`가 단서와 결론 본문을 제공한다. 수집과 조합은 기록 전용 모드로 동작한다. 씬의 사진 대조 항목에서 판별 사진 세 장의 중심, 확대 배율, 지도 좌표와 출처를 설정한다. 큰 지도에서는 사진 순서에 맞춰 두 가지 후보 범위를 정한다.
