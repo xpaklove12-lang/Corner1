@@ -6,7 +6,7 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 밤길 사건 인트로의 장면 순서와 시간. 지금 장면과 그 장면에서 흐른 시간을 정해 그림에 넘긴다.
+    /// 인트로의 장면 순서와 시간. 지금 장면과 그 장면에서 흐른 시간을 정해 그림에 넘긴다.
     /// </summary>
     public class StreetIntro : MonoBehaviour
     {
@@ -17,18 +17,24 @@ namespace EyeMaze
         [SerializeField] private Image _art;
         [Tooltip("마지막 장면에 나오는 게임 제목 글")]
         [SerializeField] private TMP_Text _titleLabel;
+        [Tooltip("검은 화면 장면에 나오는 한 줄 글")]
+        [SerializeField] private TMP_Text _cardLabel;
 
         [Header("장면")]
         [Tooltip("장면마다 머무는 시간(초). 순서는 스토리보드의 장면 번호와 같다")]
-        [SerializeField] private float[] _cutSeconds = { 6f, 6f, 8f, 8f, 5f, 2f, 2f, 2f, 4f, 4f, 6f, 12f, 4f, 4f };
+        [SerializeField] private float[] _cutSeconds = { 6f, 2f, 2.5f, 3.5f, 5f, 1.5f, 4f, 1f, 7.5f, 4f };
         [Tooltip("장면마다 넣을 그림 파일. 비워 둔 장면은 도형으로 그린다")]
-        [SerializeField] private Sprite[] _cutArt = new Sprite[14];
+        [SerializeField] private Sprite[] _cutArt = new Sprite[10];
         [Tooltip("게임 제목이 나오는 장면의 순서(0부터)")]
-        [SerializeField, Min(0)] private int _titleCut = 13;
+        [SerializeField, Min(0)] private int _titleCut = 9;
+        [Tooltip("한 줄 글이 나오는 검은 화면 장면의 순서(0부터)")]
+        [SerializeField, Min(0)] private int _cardCut = 7;
 
         [Header("글")]
         [Tooltip("게임 제목 글의 키")]
         [SerializeField, SceneText] private string _titleText = "scene.titlescreen.title.0";
+        [Tooltip("검은 화면 장면에 나오는 한 줄 글")]
+        [SerializeField, SceneText] private string _cardText = "죽은 자는 말이 없다.";
 
         [Header("재생")]
         [Tooltip("초당 그림이 바뀌는 횟수")]
@@ -58,6 +64,7 @@ namespace EyeMaze
         void Start()
         {
             _titleLabel.text = Strings.Scene(_titleText);
+            _cardLabel.text = Strings.Scene(_cardText);
             Show(0f);
         }
 
@@ -71,7 +78,7 @@ namespace EyeMaze
 
         /// <summary>
         /// seconds 시각의 화면을 만든다.
-        /// seconds(인트로가 시작된 뒤 흐른 시간), _cutSeconds, _cutArt를 사용하며, 도형 그림과 그림 칸, 제목 글의 투명도를 바꾼다.
+        /// seconds(인트로가 시작된 뒤 흐른 시간), _cutSeconds, _cutArt를 사용하며, 도형 그림과 그림 칸, 제목 글과 한 줄 글의 투명도를 바꾼다.
         /// </summary>
         public void Show(float seconds)
         {
@@ -90,6 +97,9 @@ namespace EyeMaze
             _art.sprite = art;
             _sketch.Show(art != null ? StreetIntroSketch.NO_CUT : cut, local);
             _titleLabel.alpha = cut == _titleCut ? Mathf.Clamp01((local - _titleDelay) / _titleFadeSeconds) : 0f;
+
+            // 한 줄 글은 그 장면의 첫 순간부터 끝까지 또렷하게 보인다.
+            _cardLabel.alpha = cut == _cardCut ? 1f : 0f;
         }
     }
 }

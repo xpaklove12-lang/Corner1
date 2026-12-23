@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace EyeMaze
 {
     /// <summary>
-    /// 밤길 사건 인트로의 장면을 그림 파일 없이 도형으로 그린다. 장면 번호와 그 장면에서 흐른 시간만으로 화면이 정해진다.
+    /// 인트로의 장면을 그림 파일 없이 도형으로 그린다. 장면 번호와 그 장면에서 흐른 시간만으로 화면이 정해진다.
     /// </summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public class StreetIntroSketch : MaskableGraphic
@@ -14,31 +14,34 @@ namespace EyeMaze
 
         private const float WIDTH = 1920f;
         private const float HEIGHT = 1080f;
-        private const float HORIZON = 470f;
-        private const float WALK_SECONDS = 21f;
+        private const float LYING_ANGLE = -90f;
+        private const float FACE_ANGLE = -84f;
+        private const float SHADOW_LEAN = 12f;
+        private const float SHADOW_GROW = 0f;
 
+        private static readonly Vector2 CENTER = new Vector2(WIDTH * 0.5f, HEIGHT * 0.5f);
+        private static readonly Vector2 LYING_SHIFT = new Vector2(-260f, 0f);
+        private static readonly float[] RUN_PIECES = { 1.6f, 1.2f, 0.9f, 0.7f, 0.6f };
+        private static readonly float[] SLAMS = { 0.25f, 0.75f, 1.17f, 1.75f, 2.17f, 2.5f, 3f, 3.33f, 3.67f };
         private static readonly Color32 BLACK = new Color32(0, 0, 0, 255);
-        private static readonly Color32 NIGHT = new Color32(8, 10, 16, 255);
-        private static readonly Color32 GROUND = new Color32(18, 20, 26, 255);
-        private static readonly Color32 ROAD = new Color32(27, 29, 37, 255);
-        private static readonly Color32 WALL = new Color32(24, 27, 37, 255);
-        private static readonly Color32 WALL_DARK = new Color32(15, 17, 24, 255);
-        private static readonly Color32 CAR = new Color32(30, 33, 44, 255);
-        private static readonly Color32 POLE = new Color32(44, 46, 56, 255);
+        private static readonly Color32 DARK = new Color32(9, 10, 14, 255);
+        private static readonly Color32 SHADE = new Color32(17, 19, 25, 255);
+        private static readonly Color32 CONCRETE = new Color32(38, 41, 50, 255);
+        private static readonly Color32 SKY = new Color32(86, 94, 112, 255);
+        private static readonly Color32 SKY_DIM = new Color32(48, 54, 68, 255);
+        private static readonly Color32 WET = new Color32(58, 64, 78, 255);
+        private static readonly Color32 RIM = new Color32(70, 74, 88, 255);
         private static readonly Color32 LAMP = new Color32(255, 186, 92, 255);
-        private static readonly Color32 PASSERBY = new Color32(112, 117, 132, 255);
-        private static readonly Color32 SKIN = new Color32(214, 190, 172, 255);
-        private static readonly Color32 HAIR = new Color32(26, 22, 24, 255);
-        private static readonly Color32 COAT = new Color32(92, 98, 122, 255);
-        private static readonly Color32 LEGS = new Color32(46, 48, 62, 255);
-        private static readonly Color32 BAG = new Color32(96, 58, 44, 255);
-        private static readonly Color32 BLOOD = new Color32(150, 12, 20, 255);
+        private static readonly Color32 TUBE = new Color32(196, 214, 208, 255);
         private static readonly Color32 PALE = new Color32(240, 238, 230, 255);
-        private static readonly Color32[] NEON =
-        {
-            new Color32(232, 92, 80, 255), new Color32(240, 190, 80, 255), new Color32(90, 200, 220, 255),
-            new Color32(226, 110, 190, 255), new Color32(130, 220, 130, 255),
-        };
+        private static readonly Color32 BRASS = new Color32(150, 138, 108, 255);
+        private static readonly Color32 BRASS_DARK = new Color32(62, 56, 46, 255);
+        private static readonly Color32 RED_DARK = new Color32(64, 8, 12, 255);
+        private static readonly Color32 SKIN = new Color32(170, 172, 178, 255);
+        private static readonly Color32 SKIN_SHADE = new Color32(100, 104, 118, 255);
+        private static readonly Color32 HAIR = new Color32(14, 13, 16, 255);
+        private static readonly Color32 LIP = new Color32(118, 98, 106, 255);
+        private static readonly Color32 IRIS = new Color32(58, 44, 36, 255);
 
         private VertexHelper _mesh;
         private int _cut = NO_CUT;
@@ -66,512 +69,603 @@ namespace EyeMaze
             vh.Clear();
             _mesh = vh;
             _inflate = 0f;
-            SetView(Vector2.zero, 0f, 1f, new Vector2(WIDTH * 0.5f, HEIGHT * 0.5f));
+            SetView(Vector2.zero, 0f, 1f, CENTER);
             float t = _seconds;
             switch (_cut)
             {
-                case 0: DrawDowntown(t, 1f); break;
-                case 1: DrawDowntown(t + 6f, 1.7f); break;
-                case 2: DrawWalk(t, 1f, false); break;
-                case 3: DrawWalk(t + 8f, 1f, true); break;
-                case 4: DrawWalk(t + 16f, 1f, true); break;
-                case 5: DrawWalk(WALK_SECONDS, Mathf.Clamp01(1f - t / 0.35f), true); break;
-                case 6: DrawLookBack(t); break;
-                case 7: DrawBlood(t); break;
-                case 8: DrawFallen(FallOffset(t), -1f, -1f, 0f); break;
-                case 9: DrawFallen(0f, t - 0.2f, t - 0.6f, 0f); break;
-                case 10: DrawPickUp(t); break;
-                case 11: DrawAlley(t, true); break;
-                case 12: DrawAlley(t, false); break;
-                case 13: Backdrop(BLACK); break;
+                case 0: DrawLyingView(t); break;
+                case 1: DrawDrain(t); break;
+                case 2: DrawWallLight(t, false); break;
+                case 3: DrawKnob(t); break;
+                case 4: DrawRun(t); break;
+                case 5: Backdrop(BLACK); break;
+                case 6: DrawWallLight(t, true); break;
+                case 7: Backdrop(BLACK); break;
+                case 8: DrawFace(t); break;
+                case 9: Backdrop(BLACK); break;
             }
         }
 
         /// <summary>
-        /// 밤의 번화가 전경을 그린다.
-        /// t(시각)와 zoom(확대 배율)을 사용하며, 건물, 간판, 걷는 사람들을 그림에 더한다.
+        /// 오른뺨을 바닥에 대고 누운 눈높이에서 본 다리 밑의 빈 곳을 그린다. 바닥이 화면 오른쪽 절반 가까이에 세로로 서고, 가로등과 기둥은 왼쪽으로 누워 보이며, 비는 왼쪽에서 오른쪽으로 떨어진다.
+        /// t(시각)를 사용하며, 하늘, 건너편 둑과 가로등, 비, 젖은 바닥과 고인 물, 기둥, 다리 아랫면, 눈에 맺힌 물방울을 그림에 더한다. 화면 자체는 움직이지 않는다.
         /// </summary>
-        private void DrawDowntown(float t, float zoom)
+        private void DrawLyingView(float t)
         {
-            Backdrop(NIGHT);
-            SetView(Vector2.zero, 0f, zoom, new Vector2(960f, 800f));
-            Box(-200f, 720f, WIDTH + 400f, 500f, GROUND);
-            Quad(new Vector2(750f, 720f), new Vector2(1170f, 720f), new Vector2(WIDTH, HEIGHT + 140f), new Vector2(0f, HEIGHT + 140f), ROAD);
-            Box(750f, 470f, 420f, 250f, WALL_DARK);
-            for (int i = 0; i < 6; i++) Box(772f + i * 66f, 500f + Hash(i + 40) * 90f, 30f, 46f, Tint(NEON[i % NEON.Length], 150));
+            const float HORIZON = 900f;
+            const float EDGE = 60f;
+            const float DRIP_LAND = 968f;
+            Backdrop(BLACK);
+            SetView(LYING_SHIFT, LYING_ANGLE, 1f, CENTER);
 
-            for (int i = 0; i < 10; i++)
+            // 다리 밖의 흐린 하늘, 건너편 둑, 둑 위의 가로등 하나.
+            Box(-600f, -700f, 3100f, 1610f, SKY_DIM, SKY);
+            Box(-600f, 806f, 3100f, 100f, SHADE);
+            for (int i = 0; i < 7; i++) Blob(180f + i * 260f + Hash(i + 3) * 120f, 808f, 150f + Hash(i + 5) * 90f, 22f + Hash(i + 7) * 20f, 0f, SHADE, SHADE);
+            Limb(new Vector2(760f, 812f), new Vector2(760f, 606f), 10f, 7f, DARK);
+            Limb(new Vector2(760f, 610f), new Vector2(816f, 598f), 7f, 6f, DARK);
+            Glow(816f, 612f, 300f, 240f, Tint(LAMP, 74));
+            Blob(816f, 606f, 16f, 9f, 0f, PALE, LAMP);
+
+            // 비는 다리 밖에서만 내린다.
+            for (int i = 0; i < 150; i++)
             {
-                bool left = i < 5;
-                int k = left ? i : i - 5;
-                float x = left ? k * 150f : WIDTH - (k + 1) * 150f;
-                float top = 120f + Hash(i + 3) * 200f + k * 46f;
-                Box(x, top, 144f, 720f - top, i % 2 == 0 ? WALL : WALL_DARK);
-                for (int s = 0; s < 4; s++)
-                {
-                    int id = i * 7 + s;
-                    // 간판은 가끔 깜빡인다.
-                    bool lit = Hash(id + Mathf.FloorToInt(t * 2f) * 31) > 0.1f;
-                    float signY = top + 36f + s * 96f;
-                    if (signY > 640f) continue;
-                    Box(x + 16f + (s % 2) * 72f, signY, 36f, 78f, Tint(NEON[id % NEON.Length], lit ? (byte)235 : (byte)70));
-                }
-                for (int w = 0; w < 3; w++) Box(x + 22f + w * 40f, 660f, 26f, 44f, Tint(LAMP, (byte)(60 + Hash(i * 3 + w) * 120f)));
-                Glow(x + 72f, 740f, 150f, 46f, Tint(NEON[i % NEON.Length], 46));
+                float x = 300f + Hash(i) * 1350f;
+                float fall = 1500f + Hash(i + 200) * 700f;
+                float y = -700f + Mathf.Repeat(Hash(i + 400) * 1600f + t * fall, 1600f);
+                float length = 150f + Hash(i + 600) * 190f;
+                Limb(new Vector2(x, y), new Vector2(x - 10f, y + length), 3f, 3f, Tint(PALE, (byte)(50f + Hash(i + 800) * 80f)));
             }
 
-            for (int i = 0; i < 18; i++)
-            {
-                float depth = (i + Hash(i * 5 + 1)) / 18f;
-                float foot = 742f + depth * 300f;
-                float height = 62f + depth * 112f;
-                float direction = Hash(i * 5 + 2) > 0.5f ? 1f : -1f;
-                float speed = (30f + Hash(i * 5 + 3) * 50f) * (0.5f + depth) * direction;
-                float x = Mathf.Repeat(Hash(i * 5 + 4) * 2200f + speed * t, 2200f) - 140f;
-                byte shade = (byte)(70 + depth * 70f);
-                Person(x, foot, height, new Color32(shade, shade, (byte)(shade + 14), 255), t * 7f + i * 1.7f);
-            }
-        }
+            // 젖은 바닥. 먼 쪽은 하늘빛이 비치고, 눈앞으로 올수록 어두워진다.
+            Box(-600f, HORIZON, 3100f, 170f, SKY, WET);
+            Box(-600f, 1070f, 3100f, 470f, WET, CONCRETE);
+            Box(-600f, 1540f, 3100f, 700f, CONCRETE, DARK);
+            Box(-600f, HORIZON, 3100f, 5f, Tint(PALE, 90));
 
-        /// <summary>
-        /// 걷는 사람의 눈으로 본 밤길을 그린다.
-        /// walked(걷기 시작한 뒤 흐른 시간), bob(걸음 흔들림 세기 0~1), quiet(가로등과 차만 있는 길인지)를 사용하며, 길과 벽, 다가오는 사물을 그림에 더한다.
-        /// </summary>
-        private void DrawWalk(float walked, float bob, bool quiet)
-        {
-            Backdrop(NIGHT);
-            float stride = Mathf.Sin(walked * 5.6f);
-            SetView(new Vector2(stride * 5f * bob, -Mathf.Abs(stride) * 14f * bob), Mathf.Sin(walked * 2.8f) * 0.4f * bob, 1.04f, new Vector2(960f, 540f));
-            DrawStreetShell(HORIZON);
-
-            // 가운데 점선이 다가온다.
+            // 가로등 불빛이 젖은 바닥에 길게 비친다.
+            Quad(new Vector2(800f, HORIZON), new Vector2(832f, HORIZON), new Vector2(900f, 1760f), new Vector2(740f, 1760f), Tint(LAMP, 150), Tint(LAMP, 150), Tint(LAMP, 0), Tint(LAMP, 0));
             for (int i = 0; i < 7; i++)
             {
-                float z = Approach(walked, 0.9f, 1.1f, 6 - i, 0.4f);
-                Quad(Ground(-8f, z + 0.3f), Ground(8f, z + 0.3f), Ground(8f, z), Ground(-8f, z), Tint(PASSERBY, 70));
+                float wobble = Mathf.Sin(t * 3f + i * 1.7f) * (6f + i * 3f);
+                Blob(816f + wobble, 930f + i * 30f + i * i * 14f, 34f + i * 16f, 4f + i * 2.5f, 0f, Tint(LAMP, (byte)(150 - i * 16)), Tint(LAMP, 0));
             }
 
-            if (!quiet)
+            // 고인 물. 눈높이가 낮아 가늘고 길게 보인다.
+            Blob(1010f, 990f, 300f, 11f, 0f, Tint(SKY, 150), Tint(SKY, 50));
+            Blob(520f, 1100f, 360f, 24f, 0f, Tint(SKY, 130), Tint(SKY, 40));
+            Blob(1300f, 1290f, 480f, 44f, 0f, Tint(SKY, 100), Tint(SKY, 24));
+            Blob(640f, 1540f, 600f, 84f, 0f, Tint(SKY, 70), Tint(SKY, 10));
+            for (int i = 0; i < 12; i++)
             {
-                float fade = Mathf.Clamp01(1f - walked / 7f);
-                for (int i = 0; i < 6; i++)
-                {
-                    float z = Approach(walked, 0.9f, 1.2f, 5 - i, 0.5f);
-                    float side = i % 2 == 0 ? -1f : 1f;
-                    Vector2 foot = Ground(side * 560f, z);
-                    Color32 sign = Tint(NEON[(i * 3) % NEON.Length], (byte)(220f * fade));
-                    Box(foot.x - 34f / z, HORIZON - 330f / z, 68f / z, 150f / z, sign);
-                    Glow(foot.x, foot.y, 220f / z, 40f / z, Tint(sign, (byte)(50f * fade)));
-                }
-                for (int i = 0; i < 3; i++)
-                {
-                    // 마주 오는 사람들은 걸을수록 드물어진다.
-                    float z = Approach(walked, 1.7f, 3.4f, 2 - i, 0.5f);
-                    if (walked > 5.5f) continue;
-                    Vector2 foot = Ground(i == 1 ? 250f : -270f, z);
-                    Person(foot.x, foot.y, 330f / z, Tint(PASSERBY, 255), walked * 8f + i * 2f);
-                }
-                return;
+                // 빗방울이 젖은 바닥에 떨어져 퍼지는 자국.
+                float phase = Mathf.Repeat(t * (1.1f + Hash(i + 30) * 0.8f) + Hash(i + 60), 1f);
+                Blob(340f + Hash(i + 90) * 1250f, 910f + Hash(i + 120) * 46f, 16f + phase * 60f, 3f + phase * 8f, 0f, Tint(PALE, 0), Tint(PALE, (byte)(120f * (1f - phase))));
             }
 
-            for (int i = 0; i < 3; i++)
+            // 먼 기둥. 바닥에 닿은 자리와 젖은 바닥에 비친 그림자가 보인다.
+            Box(520f, -700f, 100f, 1650f, SHADE);
+            Box(504f, 936f, 132f, 18f, DARK);
+            Box(520f, 954f, 100f, 260f, Tint(DARK, 160), Tint(DARK, 0));
+
+            // 다리 끝에서 떨어진 물줄기가 바닥에 닿아 튄다.
+            for (int i = 0; i < 7; i++)
             {
-                float z = Approach(walked, 0.9f, 2.4f, 2 - i, 0.45f);
-                Vector2 foot = Ground(-390f, z);
-                Box(foot.x - 150f / z, foot.y - 118f / z, 300f / z, 104f / z, CAR);
-                Quad(new Vector2(foot.x - 110f / z, foot.y - 118f / z), new Vector2(foot.x + 110f / z, foot.y - 118f / z),
-                    new Vector2(foot.x + 84f / z, foot.y - 176f / z), new Vector2(foot.x - 84f / z, foot.y - 176f / z), WALL_DARK);
-                Blob(foot.x - 96f / z, foot.y - 12f / z, 30f / z, 30f / z, 0f, BLACK, BLACK);
-                Blob(foot.x + 96f / z, foot.y - 12f / z, 30f / z, 30f / z, 0f, BLACK, BLACK);
+                float x = 380f + i * 170f + Hash(i + 11) * 60f;
+                float fall = Mathf.Repeat(t * 1.1f + Hash(i + 22), 1f);
+                float y = EDGE + fall * (DRIP_LAND - EDGE);
+                Limb(new Vector2(x, y - 70f), new Vector2(x, y), 3f, 5f, Tint(PALE, 150));
+                float splash = fall / 0.2f;
+                if (splash >= 1f) continue;
+                byte fade = (byte)(170f * (1f - splash));
+                Blob(x, DRIP_LAND, 14f + splash * 56f, 3f + splash * 9f, 0f, Tint(PALE, 0), Tint(PALE, fade));
+                Limb(new Vector2(x - 6f, DRIP_LAND), new Vector2(x - 20f, DRIP_LAND - 30f * (1f - splash)), 3f, 2f, Tint(PALE, fade));
+                Limb(new Vector2(x + 6f, DRIP_LAND), new Vector2(x + 20f, DRIP_LAND - 30f * (1f - splash)), 3f, 2f, Tint(PALE, fade));
             }
-            for (int i = 0; i < 3; i++)
+
+            // 머리 위의 다리 아랫면과 들보. 화면에서는 왼쪽 끝에 좁게 걸친다.
+            Box(-600f, -1300f, 3100f, 1360f, BLACK, SHADE);
+            for (int i = 1; i <= 3; i++)
             {
-                float z = Approach(walked, 0.9f, 3f, 2 - i, 0.45f);
-                Vector2 foot = Ground(430f, z);
-                Vector2 head = new Vector2(foot.x - 96f / z, HORIZON - 540f / z);
-                Glow(foot.x - 120f / z, foot.y, 320f / z, 48f / z, Tint(LAMP, 80));
-                Limb(foot, new Vector2(foot.x, HORIZON - 540f / z), 14f / z, 10f / z, POLE);
-                Limb(new Vector2(foot.x, HORIZON - 536f / z), head, 9f / z, 7f / z, POLE);
-                Glow(head.x, head.y, 190f / z, 170f / z, Tint(LAMP, 96));
-                Blob(head.x, head.y, 20f / z, 12f / z, 0f, PALE, LAMP);
+                float y = EDGE - i * 70f - i * i * 8f;
+                Box(-600f, y - 30f - i * 10f, 3100f, 30f + i * 10f, DARK, CONCRETE);
+                Box(-600f, y - 4f, 3100f, 4f, Tint(SKY, 70));
             }
-        }
+            Box(-600f, EDGE - 10f, 3100f, 10f, Tint(SKY, 90));
 
-        /// <summary>
-        /// 뒤를 돌아본 순간을 그린다. 처음 잠깐은 빠르게 돌아가는 화면이고, 그 뒤 가로등을 등진 검은 사람이 칼을 치켜들고 있다.
-        /// t(이 장면에서 흐른 시간)를 사용하며, 길과 가로등 빛, 검은 사람을 그림에 더한다.
-        /// </summary>
-        private void DrawLookBack(float t)
-        {
-            Backdrop(NIGHT);
-            if (t < 0.3f)
-            {
-                for (int i = 0; i < 16; i++)
-                {
-                    float x = Mathf.Repeat(Hash(i + 90) * WIDTH - t * 9000f, 2600f) - 600f;
-                    Box(x, Hash(i + 50) * HEIGHT, 500f + Hash(i + 70) * 900f, 6f + Hash(i) * 20f, Tint(i % 3 == 0 ? LAMP : PASSERBY, 60));
-                }
-                return;
-            }
+            // 가까운 기둥.
+            Box(1120f, -700f, 330f, 1800f, CONCRETE, SHADE);
+            Box(1120f, -700f, 34f, 1800f, Tint(SKY, 60));
+            Box(1094f, 1084f, 382f, 34f, DARK);
+            Box(1120f, 1118f, 330f, 340f, Tint(DARK, 170), Tint(DARK, 0));
 
-            SetView(Vector2.zero, 0f, 1f + (t - 0.3f) * 0.04f, new Vector2(960f, 540f));
-            DrawStreetShell(560f);
-            Glow(960f, 330f, 640f, 500f, Tint(LAMP, 170));
-            Glow(960f, 720f, 720f, 120f, Tint(LAMP, 70));
-            Limb(new Vector2(1010f, 560f), new Vector2(1010f, 70f), 10f, 8f, POLE);
-            Blob(1010f, 64f, 26f, 14f, 0f, PALE, LAMP);
-
-            // 실루엣 둘레에 가는 빛 테를 먼저 깔고 그 위에 검은 몸을 그린다.
-            _inflate = 5f;
-            DrawKnifeMan(Tint(LAMP, 150));
-            _inflate = 0f;
-            DrawKnifeMan(BLACK);
-            Limb(new Vector2(1206f, 100f), new Vector2(1136f, 28f), 4f, 1f, PALE);
-        }
-
-        /// <summary>
-        /// 칼을 치켜든 사람의 윤곽을 한 가지 색으로 그린다.
-        /// color를 사용하며, 머리와 몸통, 치켜든 팔, 칼날을 그림에 더한다.
-        /// </summary>
-        private void DrawKnifeMan(Color32 color)
-        {
-            Blob(960f, 215f, 105f, 125f, 0f, color, color);
-            Box(915f, 300f, 90f, 70f, color);
-            Blob(735f, 392f, 62f, 52f, 0f, color, color);
-            Blob(1185f, 392f, 62f, 52f, 0f, color, color);
-            Quad(new Vector2(700f, 372f), new Vector2(1220f, 372f), new Vector2(1170f, 1120f), new Vector2(750f, 1120f), color);
-            Limb(new Vector2(1185f, 380f), new Vector2(1300f, 236f), 112f, 92f, color);
-            Limb(new Vector2(1300f, 236f), new Vector2(1226f, 142f), 92f, 72f, color);
-            Blob(1222f, 128f, 48f, 44f, 0f, color, color);
-            Quad(new Vector2(1188f, 118f), new Vector2(1232f, 96f), new Vector2(1128f, 18f), new Vector2(1128f, 18f), color);
-        }
-
-        /// <summary>
-        /// 검은 화면 위에 튄 혈흔을 그린다.
-        /// t(이 장면에서 흐른 시간)를 사용하며, 첫 칸은 검은 화면만 두고 그 뒤 핏자국 두 무더기를 그림에 더한다.
-        /// </summary>
-        private void DrawBlood(float t)
-        {
-            Backdrop(BLACK);
-            if (t < 0.08f) return;
-            DrawSplash(new Vector2(560f, 760f), -30f, 64, 1.5f, 0, t - 0.08f);
-            if (t >= 0.45f) DrawSplash(new Vector2(1180f, 420f), -60f, 22, 0.8f, 200, t - 0.45f);
-        }
-
-        /// <summary>
-        /// 한 방향으로 튄 핏자국 한 무더기를 그린다.
-        /// origin(튀기 시작한 자리), angle(튄 방향), count(방울 수), size(크기 배율), seed(모양 번호), age(튄 뒤 흐른 시간)를 사용하며, 방울과 흘러내리는 줄기를 그림에 더한다.
-        /// </summary>
-        private void DrawSplash(Vector2 origin, float angle, int count, float size, int seed, float age)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                float reach = Mathf.Pow(Hash(seed + i * 3), 1.5f) * 620f * size;
-                float direction = angle * Mathf.Deg2Rad + (Hash(seed + i * 3 + 1) - 0.5f) * 0.9f * (0.3f + reach / 600f);
-                Vector2 at = origin + new Vector2(Mathf.Cos(direction), Mathf.Sin(direction)) * reach;
-                float radius = Mathf.Lerp(46f, 6f, reach / (620f * size)) * size * (0.6f + Hash(seed + i * 3 + 2) * 0.8f);
-                Blob(at.x, at.y, radius * (1f + reach / 400f), radius * 0.8f, direction * Mathf.Rad2Deg, BLOOD, BLOOD);
-                // 큰 방울은 아래로 흘러내린다.
-                if (radius > 26f) Box(at.x - radius * 0.22f, at.y, radius * 0.44f, Mathf.Min(150f, age * 110f * Hash(seed + i)), BLOOD);
-            }
-        }
-
-        /// <summary>
-        /// 여자의 윗몸이 화면 안으로 떨어질 때의 높이를 구한다.
-        /// t(이 장면에서 흐른 시간)를 사용하며, 제자리에서 위로 떨어진 거리(픽셀, 음수가 위)를 반환한다.
-        /// </summary>
-        private static float FallOffset(float t)
-        {
-            if (t < 0.35f) return -900f * (1f - (t / 0.35f) * (t / 0.35f));
-            if (t < 0.6f) return -28f * Mathf.Sin((t - 0.35f) / 0.25f * Mathf.PI);
-            return 0f;
-        }
-
-        /// <summary>
-        /// 길바닥 높이에서 본 쓰러진 여자와 가방, 립스틱을 그린다.
-        /// fall(윗몸이 떨어지는 중의 높이), bagSeconds와 lipstickSeconds(가방과 립스틱이 나온 뒤 흐른 시간, 음수면 없음), lift(화면이 들려 올라간 정도 0~1)를 사용하며, 기울어진 바닥 장면을 그림에 더한다.
-        /// </summary>
-        private void DrawFallen(float fall, float bagSeconds, float lipstickSeconds, float lift)
-        {
-            Backdrop(NIGHT);
-            SetView(new Vector2(0f, lift * 1500f), 8f - lift * 14f, 1.1f, new Vector2(960f, 540f));
-            Glow(430f, 400f, 560f, 320f, Tint(LAMP, 70));
-            Box(-400f, 500f, WIDTH + 800f, 1100f, new Color32(20, 22, 28, 255), new Color32(42, 44, 50, 255));
-            for (int i = 0; i < 46; i++)
-            {
-                float depth = Hash(i * 2 + 300);
-                Box(Hash(i * 2 + 301) * 2100f - 90f, 520f + depth * depth * 560f, 20f + depth * 60f, 2f + depth * 3f, new Color32(70, 72, 80, 70));
-            }
-
-            // 윗몸은 화면 왼쪽 안쪽으로 이어진다.
-            Quad(new Vector2(-80f, 470f + fall), new Vector2(770f, 520f + fall), new Vector2(850f, 850f + fall), new Vector2(-120f, 810f + fall),
-                new Color32(40, 44, 58, 255), COAT, COAT, new Color32(40, 44, 58, 255));
-            Blob(770f, 690f + fall, 170f, 190f, 0f, COAT, COAT);
-            Blob(1160f, 640f + fall, 250f, 215f, 0f, HAIR, HAIR);
-            Limb(new Vector2(1190f, 800f + fall), new Vector2(1440f, 860f + fall), 60f, 6f, HAIR);
-            Limb(new Vector2(1170f, 830f + fall), new Vector2(1350f, 915f + fall), 44f, 5f, HAIR);
-            Blob(1040f, 650f + fall, 215f, 190f, 0f, SKIN, SKIN);
-            Glow(1040f, 790f + fall, 210f, 70f, new Color32(0, 0, 0, 110));
-            Blob(1222f, 610f + fall, 120f, 186f, 0f, HAIR, HAIR);
-            Limb(new Vector2(1010f, 650f + fall), new Vector2(1086f, 650f + fall), 15f, 8f, new Color32(184, 156, 140, 255));
-            Blob(930f, 652f + fall, 12f, 34f, 0f, new Color32(74, 30, 36, 255), new Color32(74, 30, 36, 255));
-
-            // 눈은 뜬 채다. 옆으로 누워 있어 두 눈이 위아래로 놓인다.
-            for (int i = 0; i < 2; i++)
-            {
-                float eyeY = (i == 0 ? 585f : 715f) + fall;
-                Limb(new Vector2(1170f, eyeY - 42f), new Vector2(1170f, eyeY + 42f), 10f, 6f, HAIR);
-                Blob(1120f, eyeY, 25f, 45f, 0f, PALE, PALE);
-                Blob(1120f, eyeY, 20f, 22f, 0f, new Color32(52, 34, 28, 255), new Color32(30, 20, 18, 255));
-                Blob(1120f, eyeY, 9f, 10f, 0f, BLACK, BLACK);
-                Blob(1113f, eyeY - 8f, 5f, 5f, 0f, PALE, PALE);
-            }
-
-            if (bagSeconds >= 0f)
-            {
-                float drop = bagSeconds < 0.25f ? -520f * (1f - bagSeconds / 0.25f) : -20f * Mathf.Max(0f, Mathf.Sin((bagSeconds - 0.25f) / 0.2f * Mathf.PI)) * (bagSeconds < 0.45f ? 1f : 0f);
-                Limb(new Vector2(260f, 710f + drop), new Vector2(200f, 610f + drop), 14f, 14f, BAG);
-                Limb(new Vector2(200f, 610f + drop), new Vector2(350f, 550f + drop), 14f, 14f, BAG);
-                Limb(new Vector2(350f, 550f + drop), new Vector2(480f, 700f + drop), 14f, 14f, BAG);
-                Slab(380f, 800f + drop, 300f, 200f, -8f, BAG);
-                Slab(376f, 744f + drop, 300f, 92f, -8f, new Color32(66, 40, 32, 255));
-                Blob(380f, 790f + drop, 14f, 14f, 0f, LAMP, LAMP);
-            }
-            if (lipstickSeconds >= 0f)
-            {
-                float roll = 1f - Mathf.Pow(1f - Mathf.Clamp01(lipstickSeconds / 2.4f), 3f);
-                Vector2 at = Vector2.Lerp(new Vector2(540f, 850f), new Vector2(1130f, 880f), roll);
-                float angle = 12f + Mathf.Sin(lipstickSeconds * 9f) * 9f * (1f - roll);
-                float grow = 1f + roll * 0.3f;
-                Vector2 axis = new Vector2(Mathf.Cos(angle * Mathf.Deg2Rad), Mathf.Sin(angle * Mathf.Deg2Rad));
-                Slab(at.x, at.y, 130f * grow, 40f * grow, angle, new Color32(24, 24, 28, 255));
-                Slab(at.x + axis.x * 30f * grow, at.y + axis.y * 30f * grow, 16f * grow, 42f * grow, angle, LAMP);
-                Slab(at.x + axis.x * 84f * grow, at.y + axis.y * 84f * grow, 40f * grow, 28f * grow, angle, new Color32(196, 30, 52, 255));
-            }
-        }
-
-        /// <summary>
-        /// 검은 사람이 화면을 집어 들어 들여다보고 폴더를 닫는 장면을 그린다.
-        /// t(이 장면에서 흐른 시간)를 사용하며, 손이 덮는 바닥 장면, 웃는 얼굴, 위에서 닫히는 검은 덮개를 차례로 그림에 더한다.
-        /// </summary>
-        private void DrawPickUp(float t)
-        {
-            if (t < 1.9f)
-            {
-                DrawFallen(0f, 10f, 10f, Ease(Mathf.Clamp01((t - 1f) / 0.9f)));
-                SetView(Vector2.zero, 0f, 1f, new Vector2(960f, 540f));
-                Vector2 reach = new Vector2(700f, -700f) * (1f - Ease(Mathf.Clamp01(t / 0.9f)));
-                Blob(1560f + reach.x, 150f + reach.y, 460f, 340f, 0f, BLACK, BLACK);
-                for (int i = 0; i < 4; i++)
-                {
-                    Vector2 knuckle = new Vector2(1280f + i * 110f, 330f + i * 70f) + reach;
-                    Limb(knuckle, knuckle + new Vector2(-360f + i * 30f, 210f), 150f, 104f, BLACK);
-                }
-                Limb(new Vector2(1760f, 420f) + reach, new Vector2(1600f, 860f) + reach, 170f, 120f, BLACK);
-                return;
-            }
-
-            float held = Mathf.Min(t, 5.2f) - 1.9f;
-            Backdrop(NIGHT);
-            SetView(new Vector2(Mathf.Sin(held * 1.7f) * 10f, Mathf.Cos(held * 1.3f) * 8f), Mathf.Sin(held * 0.9f) * 1.2f, 1.05f, new Vector2(960f, 540f));
-            Glow(960f, 380f, 920f, 720f, Tint(LAMP, 120));
-            Blob(960f, 1260f, 920f, 430f, 0f, BLACK, BLACK);
-            Blob(960f, 520f, 440f, 520f, 0f, BLACK, BLACK);
-
-            // 웃는 입이 화면 가운데에서 점점 벌어진다. 눈은 위쪽에 가늘게 걸친다.
-            float grin = Ease(Mathf.Clamp01(held / 1.4f));
-            Crescent(960f, 690f, Mathf.Lerp(300f, 490f, grin), 48f, Mathf.Lerp(38f, 88f, grin), PALE);
-            Slab(792f, 345f, 124f, 22f, 12f, PALE);
-            Slab(1128f, 345f, 124f, 22f, -12f, PALE);
-
-            if (t < 5.2f) return;
-            // 폴더가 위에서 닫히며 화면을 덮는다.
-            float close = Mathf.Clamp01((t - 5.2f) / 0.17f);
-            SetView(Vector2.zero, 0f, 1f, new Vector2(960f, 540f));
-            Box(-100f, -100f, WIDTH + 200f, 100f + (HEIGHT + 100f) * close, BLACK);
-            if (close < 1f) Box(-100f, (HEIGHT + 100f) * close - 10f, WIDTH + 200f, 10f, POLE);
-        }
-
-        /// <summary>
-        /// 멀리서 본 길과 화면 가운데의 골목을 그린다. 사람이 있으면 검은 사람이 여자를 앉혀 골목 안쪽으로 끌고 간다.
-        /// t(이 장면에서 흐른 시간)와 people(사람을 그릴지)을 사용하며, 벽, 골목, 가로등, 차, 두 사람을 그림에 더한다.
-        /// </summary>
-        private void DrawAlley(float t, bool people)
-        {
-            Backdrop(NIGHT);
-            Box(-50f, 230f, WIDTH + 100f, 430f, WALL);
+            // 눈 바로 앞의 바닥은 초점이 나가 흐릿한 얼룩으로 보이고, 뺨이 닿은 쪽으로 갈수록 어둡다.
             for (int i = 0; i < 9; i++)
             {
-                float x = 70f + i * 212f;
-                if (x > 760f && x < 1070f) continue;
-                Box(x, 292f, 92f, 72f, WALL_DARK);
+                float y = 1380f + Hash(i + 150) * 360f;
+                float size = 60f + (y - 1380f) * 0.35f + Hash(i + 160) * 50f;
+                Glow(360f + Hash(i + 140) * 1200f, y, size * 2.2f, size * 0.6f, Tint(BLACK, 70));
             }
-            Box(-50f, 660f, WIDTH + 100f, 440f, new Color32(26, 28, 35, 255), new Color32(15, 16, 21, 255));
-            Box(-50f, 658f, WIDTH + 100f, 6f, new Color32(38, 40, 50, 255));
+            Box(-600f, 1560f, 3100f, 400f, Tint(BLACK, 0), Tint(BLACK, 170));
 
-            // 골목은 화면 가운데에서 안쪽으로 깊어지고 그 안은 빛이 없다.
-            Color32 mouth = new Color32(32, 34, 43, 255);
-            Color32 deep = new Color32(5, 6, 8, 255);
-            Box(860f, 300f, 200f, 362f, deep);
-            Quad(new Vector2(860f, 300f), new Vector2(930f, 344f), new Vector2(930f, 640f), new Vector2(860f, 662f), mouth, deep, deep, mouth);
-            Quad(new Vector2(1060f, 300f), new Vector2(990f, 344f), new Vector2(990f, 640f), new Vector2(1060f, 662f), mouth, deep, deep, mouth);
-            Quad(new Vector2(860f, 662f), new Vector2(1060f, 662f), new Vector2(990f, 640f), new Vector2(930f, 640f), mouth, mouth, deep, deep);
-
-            // 사람이 사라진 뒤에는 가로등이 가끔 떨린다.
-            float flicker = !people && Hash(Mathf.FloorToInt(t * 12f) + 500) > 0.9f ? 0.7f : 1f;
-            Glow(635f, 250f, 340f, 270f, Tint(LAMP, (byte)(84f * flicker)));
-            Quad(new Vector2(615f, 252f), new Vector2(655f, 252f), new Vector2(1040f, 790f), new Vector2(250f, 790f), Tint(LAMP, 16));
-            Glow(640f, 784f, 460f, 108f, Tint(LAMP, (byte)(100f * flicker)));
-            Limb(new Vector2(540f, 664f), new Vector2(540f, 250f), 12f, 8f, POLE);
-            Limb(new Vector2(540f, 254f), new Vector2(630f, 242f), 8f, 6f, POLE);
-            Blob(634f, 246f, 22f, 12f, 0f, PALE, LAMP);
-
-            Quad(new Vector2(1470f, 612f), new Vector2(1700f, 612f), new Vector2(1652f, 548f), new Vector2(1516f, 548f), CAR);
-            Box(1400f, 610f, 380f, 96f, CAR);
-            Box(1528f, 558f, 112f, 46f, WALL_DARK);
-            Blob(1482f, 706f, 34f, 34f, 0f, BLACK, BLACK);
-            Blob(1700f, 706f, 34f, 34f, 0f, BLACK, BLACK);
-
-            if (people && t < 10.6f) DrawDragging(t);
+            // 눈에 맺힌 물방울은 화면에 붙어 있다. 떨어져도 화면은 움직이지 않는다.
+            SetView(Vector2.zero, 0f, 1f, CENTER);
+            DrawEyeDrop(new Vector2(620f, 540f), 44f, t - 2.2f);
         }
 
         /// <summary>
-        /// 검은 사람이 쓰러진 여자에게 가방을 걸고, 앉혀서 골목 안쪽으로 끌고 가는 모습을 그린다.
-        /// t(이 장면에서 흐른 시간)를 사용하며, 두 사람을 그림에 더한다. 골목에 들어갈수록 작아지고 어두워진다.
+        /// 눈에 떨어져 맺힌 물방울 하나를 그린다. 맺힌 뒤에는 바닥이 있는 오른쪽으로 천천히 흘러 자국을 남긴다.
+        /// at(떨어진 자리), radius(크기), age(떨어진 뒤 흐른 시간, 0보다 작으면 그리지 않음)를 사용하며, 물방울과 흐른 자국을 그림에 더한다.
         /// </summary>
-        private void DrawDragging(float t)
+        private void DrawEyeDrop(Vector2 at, float radius, float age)
         {
-            float sit = Ease(Mathf.Clamp01((t - 2.5f) / 1.5f));
-            float drag = Mathf.Clamp01((t - 4f) / 6.5f);
-            // 한 걸음씩 끊어서 끌고 간다.
-            float pulled = (Mathf.Floor(drag * 9f) + Ease(Mathf.Repeat(drag * 9f, 1f))) / 9f;
-            if (drag >= 1f) pulled = 1f;
-            Vector2 hip = Vector2.Lerp(new Vector2(960f, 830f), new Vector2(960f, 648f), pulled);
-            float size = Mathf.Lerp(1f, 0.5f, pulled);
-            float dark = Mathf.Clamp01((pulled - 0.5f) / 0.42f);
-            Color32 shadow = new Color32(3, 4, 6, 255);
+            if (age < 0f) return;
+            float grow = Mathf.Clamp01(age / 0.12f);
+            float slide = Mathf.Pow(Mathf.Max(0f, age - 0.4f), 1.3f) * 34f;
+            Vector2 now = at + Vector2.right * slide;
+            if (slide > 1f) Limb(at, now, radius * 0.5f, radius * 1.1f, Tint(PALE, 20));
+            Blob(now.x, now.y, radius * 1.25f * grow, radius * grow, 0f, Tint(PALE, 14), Tint(PALE, 84));
+            Blob(now.x + radius * 0.35f, now.y - radius * 0.4f, radius * 0.3f, radius * 0.2f, -30f, Tint(PALE, 170), Tint(PALE, 0));
+        }
 
-            // 끌고 가는 동안 검은 사람은 여자의 뒤, 골목 쪽에 있다.
-            float bend = Ease(Mathf.Clamp01((t - 1.2f) / 0.5f));
-            float behind = Ease(Mathf.Clamp01((t - 2.5f) / 1.2f));
-            Vector2 killerFoot = Vector2.Lerp(new Vector2(hip.x + 130f, hip.y + 12f), new Vector2(hip.x - 50f, hip.y + 26f), bend);
-            killerFoot = Vector2.Lerp(killerFoot, new Vector2(hip.x, hip.y - 20f * size), behind);
-            float killerHeight = 262f * size * (1f - 0.14f * bend);
-            Vector2 killerShoulder = new Vector2(killerFoot.x, killerFoot.y - killerHeight * 0.8f);
-            Color32 rim = Tint(LAMP, (byte)(120f * (1f - dark)));
-            if (behind > 0.5f) DrawLitStander(killerFoot, killerHeight, rim);
+        /// <summary>
+        /// 정면을 보고 달리는 눈높이의 밤길을 그린다. 화면이 걸음마다 크게 흔들리고, 줄지어 선 가로등의 불빛 아래를 차례로 가로질러 달린다.
+        /// t(시각)를 사용하며, 밤하늘, 젖은 길바닥, 양쪽 담, 다가오는 가로등과 바닥의 불빛, 가로등 밑을 지날 때 머리 위에서 쏟아지는 빛, 빗줄기를 그림에 더한다.
+        /// </summary>
+        private void DrawRunStreet(float t)
+        {
+            const float LEFT = -420f;
+            const float RIGHT = 2340f;
+            const float TOP = -900f;
+            const float BOTTOM = 1260f;
+            const float STEP = 0.8f;
+            const float SPEED = 3.6f;
+            const float LAMP_GAP = 3f;
+            const float FIRST_LAMP = 1.3f;
+            const int PANELS = 11;
+            const int LAMPS = 4;
+            Backdrop(BLACK);
+            float stride = t * 13f;
+            SetView(new Vector2(Mathf.Sin(stride * 0.5f) * 44f, Mathf.Abs(Mathf.Sin(stride)) * 58f), Mathf.Sin(stride * 0.5f) * 6f, 1.18f, CENTER);
+            Box(-400f, -400f, WIDTH + 800f, 900f, BLACK, DARK);
+            Quad(Depth(LEFT, BOTTOM, 1f), Depth(RIGHT, BOTTOM, 1f), Depth(RIGHT, BOTTOM, 9.8f), Depth(LEFT, BOTTOM, 9.8f), DARK, DARK, SHADE, SHADE);
+            Glow(960f, 500f, 300f, 200f, Tint(LAMP, 40));
 
-            float tilt = (1f - sit) * 90f * Mathf.Deg2Rad;
-            Vector2 up = new Vector2(-Mathf.Sin(tilt), -Mathf.Cos(tilt));
-            Vector2 neck = hip + up * 112f * size;
-            Vector2 head = hip + up * 136f * size + new Vector2(0f, sit * 12f * size);
-            Color32 coat = Color32.Lerp(COAT, shadow, dark);
-            Color32 legs = Color32.Lerp(LEGS, shadow, dark);
-            Color32 hair = Color32.Lerp(HAIR, shadow, dark);
-
-            // 앉으면 다리는 이쪽으로 뻗어 짧게 보이고 신발 바닥이 크게 보인다.
-            Vector2 leftFoot = hip + Vector2.Lerp(new Vector2(150f, -6f), new Vector2(-26f, 38f), sit) * size;
-            Vector2 rightFoot = hip + Vector2.Lerp(new Vector2(150f, 8f), new Vector2(26f, 38f), sit) * size;
-            Limb(hip + new Vector2(-12f, 0f) * size, leftFoot, 30f * size, 26f * size, legs);
-            Limb(hip + new Vector2(12f, 0f) * size, rightFoot, 30f * size, 26f * size, legs);
-            Blob(leftFoot.x, leftFoot.y, 13f * size, (9f + 8f * sit) * size, 0f, hair, hair);
-            Blob(rightFoot.x, rightFoot.y, 13f * size, (9f + 8f * sit) * size, 0f, hair, hair);
-            Limb(neck + new Vector2(-30f, 8f) * size * sit, hip + new Vector2(-44f, 4f) * size * sit, 16f * size, 13f * size, coat);
-            Limb(neck + new Vector2(30f, 8f) * size * sit, hip + new Vector2(44f, 4f) * size * sit, 16f * size, 13f * size, coat);
-            Limb(hip, neck, 62f * size, 56f * size, coat);
-            Blob(head.x, head.y, 24f * size, 25f * size, 0f, Color32.Lerp(SKIN, shadow, dark), Color32.Lerp(SKIN, shadow, dark));
-            // 고개가 앞으로 떨어져 머리카락이 얼굴을 거의 가린다.
-            Blob(head.x, head.y - (7f - 2f * sit) * size, 27f * size, (21f + 2f * sit) * size, 0f, hair, hair);
-
-            if (t >= 1.8f)
+            // 양쪽 담. 달리는 만큼 담의 칸이 눈앞으로 흘러온다.
+            float slide = Mathf.Repeat(t * SPEED, STEP * 2f);
+            for (int i = PANELS; i >= 0; i--)
             {
-                // 가방은 목에 걸려 가슴 앞에 온다.
-                Color32 bag = Color32.Lerp(BAG, shadow, dark);
-                Vector2 chest = hip + up * 60f * size + new Vector2(0f, 8f * size * sit);
-                Limb(neck + new Vector2(-18f, 0f) * size, chest + new Vector2(-14f, -12f) * size, 4f * size, 4f * size, bag);
-                Limb(neck + new Vector2(18f, 0f) * size, chest + new Vector2(14f, -12f) * size, 4f * size, 4f * size, bag);
-                Slab(chest.x, chest.y, 36f * size, 28f * size, 0f, bag);
+                float near = Mathf.Max(1f, 1f + i * STEP - slide);
+                float far = 1f + (i + 1) * STEP - slide;
+                if (far <= 1f) continue;
+                Color32 color = i % 2 == 0 ? SHADE : DARK;
+                Quad(Depth(LEFT, TOP, near), Depth(LEFT, BOTTOM, near), Depth(LEFT, BOTTOM, far), Depth(LEFT, TOP, far), color);
+                Quad(Depth(RIGHT, TOP, near), Depth(RIGHT, BOTTOM, near), Depth(RIGHT, BOTTOM, far), Depth(RIGHT, TOP, far), color);
             }
 
-            if (behind <= 0.5f)
+            // 가로등은 먼 것부터 그린다. 맨 앞의 것은 이미 머리 위를 지나는 중이라 빛만 남는다.
+            float passed = Mathf.Repeat(t * SPEED + FIRST_LAMP, LAMP_GAP);
+            float overhead = 0f;
+            for (int i = LAMPS; i >= 0; i--)
             {
-                DrawLitStander(killerFoot, killerHeight, rim);
+                float depth = 1f + i * LAMP_GAP - passed;
+                overhead = Mathf.Max(overhead, 1f - Mathf.Clamp01(Mathf.Abs(depth - 0.9f) / 0.55f));
+                if (depth < 1.05f) continue;
+                DrawPassingLamp(depth, RIGHT - 300f, TOP + 300f, BOTTOM);
+            }
+
+            // 가로등 바로 밑을 지나는 순간 머리 위에서 불빛이 쏟아진다.
+            Glow(960f, -260f, 1700f, 1150f, Tint(LAMP, (byte)(Ease(overhead) * 84f)));
+            Box(-400f, -400f, WIDTH + 800f, HEIGHT + 800f, Tint(LAMP, (byte)(Ease(overhead) * 10f)));
+
+            // 얼굴로 들이치는 비.
+            for (int i = 0; i < 50; i++)
+            {
+                float x = -140f + Hash(i) * 2200f;
+                float y = -110f + Mathf.Repeat(Hash(i + 90) * 1300f + t * 2400f, 1300f);
+                Limb(new Vector2(x, y), new Vector2(x - 14f, y + 120f), 3f, 3f, Tint(PALE, (byte)(40f + Hash(i + 33) * 50f + Ease(overhead) * 70f)));
+            }
+        }
+
+        /// <summary>
+        /// 달리는 길가에 선 가로등 하나와 그 불빛을 원근에 맞춰 그린다.
+        /// depth(깊이, 1이 가장 가깝다), poleX(기둥의 가로 자리), headY(등의 높이), ground(바닥의 높이)를 사용하며, 바닥에 고인 불빛, 내려오는 빛, 기둥, 팔, 등을 그림에 더한다.
+        /// </summary>
+        private void DrawPassingLamp(float depth, float poleX, float headY, float ground)
+        {
+            const float REACH = 620f;
+            const float POOL_HALF = 900f;
+            const float POOL_LENGTH = 1.1f;
+            float headX = poleX - REACH;
+            float near = Mathf.Max(1f, depth - POOL_LENGTH);
+            float far = depth + POOL_LENGTH;
+            byte glow = (byte)(Mathf.Clamp01(3.2f / depth) * 150f);
+            Color32 none = Tint(LAMP, 0);
+            Color32 pool = Tint(LAMP, glow);
+
+            // 바닥의 불빛은 가운데가 가장 밝고 앞뒤로 사라진다.
+            Quad(Depth(headX - POOL_HALF, ground, near), Depth(headX + POOL_HALF, ground, near), Depth(headX + POOL_HALF, ground, depth), Depth(headX - POOL_HALF, ground, depth), none, none, pool, pool);
+            Quad(Depth(headX - POOL_HALF, ground, depth), Depth(headX + POOL_HALF, ground, depth), Depth(headX + POOL_HALF, ground, far), Depth(headX - POOL_HALF, ground, far), pool, pool, none, none);
+
+            Vector2 head = Depth(headX, headY, depth);
+            Vector2 foot = Depth(poleX, ground, depth);
+            Vector2 top = Depth(poleX, headY - 60f, depth);
+            Color32 beam = Tint(LAMP, (byte)(glow * 0.4f));
+            Quad(head + new Vector2(-30f / depth, 0f), head + new Vector2(30f / depth, 0f), Depth(headX + POOL_HALF * 0.8f, ground, depth), Depth(headX - POOL_HALF * 0.8f, ground, depth), beam, beam, none, none);
+            Limb(foot, top, 46f / depth, 30f / depth, BLACK);
+            Limb(top, head, 22f / depth, 18f / depth, BLACK);
+            Glow(head.x, head.y, 420f / depth, 340f / depth, Tint(LAMP, glow));
+            Blob(head.x, head.y, 70f / depth, 26f / depth, 0f, PALE, LAMP);
+        }
+
+        /// <summary>
+        /// 정면을 보고 달려 들어가는 긴 복도를 그린다. 천장의 불이 먼 쪽부터 하나씩 꺼져 어둠이 다가온다.
+        /// t(시각)를 사용하며, 복도의 천장, 바닥, 벽과 아직 켜진 불, 그 불이 비추는 자리를 그림에 더한다.
+        /// </summary>
+        private void DrawCorridor(float t)
+        {
+            const int LIGHTS = 6;
+            const float LEFT = -140f;
+            const float RIGHT = 2060f;
+            const float TOP = -120f;
+            const float BOTTOM = 1200f;
+            const float END = 8f;
+            Backdrop(BLACK);
+            float stride = t * 13f;
+            SetView(new Vector2(Mathf.Sin(stride * 0.5f) * 34f, Mathf.Abs(Mathf.Sin(stride)) * 46f), Mathf.Sin(stride * 0.5f) * 4.5f, 1.12f + t * 0.05f, CENTER);
+
+            // 불이 다 꺼졌을 때의 복도.
+            Quad(Depth(LEFT, TOP, 1f), Depth(RIGHT, TOP, 1f), Depth(RIGHT, TOP, END), Depth(LEFT, TOP, END), DARK, DARK, BLACK, BLACK);
+            Quad(Depth(LEFT, BOTTOM, 1f), Depth(RIGHT, BOTTOM, 1f), Depth(RIGHT, BOTTOM, END), Depth(LEFT, BOTTOM, END), SHADE, SHADE, BLACK, BLACK);
+            Quad(Depth(LEFT, TOP, 1f), Depth(LEFT, BOTTOM, 1f), Depth(LEFT, BOTTOM, END), Depth(LEFT, TOP, END), SHADE, SHADE, BLACK, BLACK);
+            Quad(Depth(RIGHT, TOP, 1f), Depth(RIGHT, BOTTOM, 1f), Depth(RIGHT, BOTTOM, END), Depth(RIGHT, TOP, END), SHADE, SHADE, BLACK, BLACK);
+
+            for (int i = LIGHTS - 1; i >= 0; i--)
+            {
+                // 먼 불부터 꺼진다. 꺼지기 직전에 한 번 깜빡인다.
+                float off = 0.3f + (LIGHTS - 1 - i) * 0.33f;
+                if (t >= off || (t >= off - 0.17f && t < off - 0.08f)) continue;
+                float z = 1.35f + i * 0.9f;
+                float near = Mathf.Max(1f, z - 0.45f);
+                float far = z + 0.45f;
+                Color32 lit = Tint(TUBE, (byte)(24f + 70f / z));
+                Quad(Depth(LEFT, TOP, near), Depth(LEFT, BOTTOM, near), Depth(LEFT, BOTTOM, far), Depth(LEFT, TOP, far), lit);
+                Quad(Depth(RIGHT, TOP, near), Depth(RIGHT, BOTTOM, near), Depth(RIGHT, BOTTOM, far), Depth(RIGHT, TOP, far), lit);
+                Quad(Depth(LEFT, BOTTOM, near), Depth(RIGHT, BOTTOM, near), Depth(RIGHT, BOTTOM, far), Depth(LEFT, BOTTOM, far), lit);
+                Vector2 lamp = Depth(960f, TOP, z);
+                Glow(lamp.x, lamp.y, 700f / z, 300f / z, Tint(TUBE, 110));
+                Quad(Depth(700f, TOP, z - 0.1f), Depth(1220f, TOP, z - 0.1f), Depth(1220f, TOP, z + 0.1f), Depth(700f, TOP, z + 0.1f), TUBE);
+            }
+        }
+
+        /// <summary>
+        /// 달리는 장면을 밤길과 복도의 조각으로 번갈아 그린다. 조각은 갈수록 짧아지고, 같은 곳의 조각은 앞 조각이 끝난 시각에서 이어진다.
+        /// t(시각)와 RUN_PIECES(조각마다의 길이)를 사용하며, 그 시각의 밤길이나 복도를 그림에 더한다.
+        /// </summary>
+        private void DrawRun(float t)
+        {
+            float street = 0f;
+            float corridor = 0f;
+            int piece = 0;
+            while (piece < RUN_PIECES.Length - 1 && t >= RUN_PIECES[piece])
+            {
+                t -= RUN_PIECES[piece];
+                if (piece % 2 == 0) street += RUN_PIECES[piece];
+                else corridor += RUN_PIECES[piece];
+                piece++;
+            }
+
+            if (piece % 2 == 0) DrawRunStreet(street + t);
+            else DrawCorridor(corridor + t);
+        }
+
+        /// <summary>
+        /// 숨어서 바라보는 어두운 방의 벽을 그린다. 창 모양으로 비스듬히 비친 가로등 빛 위로 빗물의 그림자가 흘러내린다.
+        /// t(시각)와 covered(빛의 한쪽이 가려졌는지)를 사용하며, 창 모양의 빛, 빗물과 창살의 그림자, 빛을 가린 그림자, 빛 둘레의 벽과 바닥, 몸을 숨긴 앞쪽의 어둠을 그림에 더한다.
+        /// </summary>
+        private void DrawWallLight(float t, bool covered)
+        {
+            const float FAR = 1600f;
+            const float REACH = 4f;
+            const int STREAKS = 34;
+            Vector2 topLeft = new Vector2(640f, 215f);
+            Vector2 topRight = new Vector2(1290f, 170f);
+            Vector2 bottomRight = new Vector2(1180f, 735f);
+            Vector2 bottomLeft = new Vector2(540f, 700f);
+            Vector2 Lit(float across, float down) => Vector2.Lerp(Vector2.Lerp(topLeft, topRight, across), Vector2.Lerp(bottomLeft, bottomRight, across), down);
+            Backdrop(BLACK);
+
+            // 숨을 죽이고 있어 화면은 숨에 맞춰 아주 조금만 움직인다. 빛이 가려져 있을 때는 그 숨도 멈춘다.
+            SetView(new Vector2(0f, covered ? 0f : Mathf.Sin(t * 2.4f) * 5f), 0f, 1.03f, CENTER);
+
+            // 창을 지나 벽에 비친 가로등 빛.
+            Quad(topLeft, topRight, bottomRight, bottomLeft, Tint(LAMP, 168), Tint(LAMP, 146), Tint(LAMP, 108), Tint(LAMP, 132));
+
+            // 유리를 타고 내리는 빗물의 그림자.
+            for (int i = 0; i < STREAKS; i++)
+            {
+                float length = 0.1f + Hash(i * 7 + 3) * 0.3f;
+                float across = Hash(i * 7 + 1);
+                float head = Mathf.Repeat(Hash(i * 7 + 4) * (1f + length) + t * (0.12f + Hash(i * 7 + 2) * 0.34f), 1f + length);
+                float width = 3f + Hash(i * 7 + 5) * 5f;
+                Limb(Lit(across, Mathf.Clamp01(head - length)), Lit(across, Mathf.Clamp01(head)), width, width, Tint(BLACK, (byte)(64f + Hash(i * 7 + 6) * 70f)));
+            }
+
+            // 창살의 그림자.
+            Limb(Lit(0.5f, 0f), Lit(0.5f, 1f), 26f, 26f, SHADE);
+            Limb(Lit(0f, 0.44f), Lit(1f, 0.44f), 22f, 22f, SHADE);
+
+            if (covered) DrawCastShadow(t, new Vector2(1268f, 600f));
+
+            // 빛 둘레의 벽. 빛 안에 그린 그림자가 빛 밖으로 삐져나온 것을 덮는다.
+            Vector2 leftUp = topLeft + (topLeft - bottomLeft) * REACH;
+            Vector2 leftDown = bottomLeft + (bottomLeft - topLeft) * REACH;
+            Vector2 rightUp = topRight + (topRight - bottomRight) * REACH;
+            Vector2 rightDown = bottomRight + (bottomRight - topRight) * REACH;
+            Quad(new Vector2(-FAR, leftUp.y), leftUp, leftDown, new Vector2(-FAR, leftDown.y), SHADE);
+            Quad(rightUp, new Vector2(WIDTH + FAR, rightUp.y), new Vector2(WIDTH + FAR, rightDown.y), rightDown, SHADE);
+            Quad(leftUp, rightUp, topRight, topLeft, SHADE);
+            Quad(bottomLeft, bottomRight, rightDown, leftDown, SHADE);
+
+            // 바닥과 방의 어두운 구석.
+            Box(-FAR, 900f, WIDTH + FAR * 2f, FAR, DARK, BLACK);
+            Glow(880f, 950f, 430f, 54f, Tint(LAMP, 5));
+            Box(-FAR, -FAR, FAR + 60f, HEIGHT + FAR * 2f, BLACK);
+            Quad(new Vector2(60f, -FAR), new Vector2(450f, -FAR), new Vector2(450f, HEIGHT + FAR), new Vector2(60f, HEIGHT + FAR), BLACK, Tint(BLACK, 0), Tint(BLACK, 0), BLACK);
+            Quad(new Vector2(1420f, -FAR), new Vector2(1900f, -FAR), new Vector2(1900f, HEIGHT + FAR), new Vector2(1420f, HEIGHT + FAR), Tint(BLACK, 0), BLACK, BLACK, Tint(BLACK, 0));
+            Box(1900f, -FAR, FAR, HEIGHT + FAR * 2f, BLACK);
+
+            // 몸을 숨긴 앞쪽의 어둠.
+            Box(-FAR, 950f, WIDTH + FAR * 2f, 80f, Tint(BLACK, 0), BLACK);
+            Box(-FAR, 1030f, WIDTH + FAR * 2f, FAR, BLACK);
+        }
+
+        /// <summary>
+        /// 벽의 빛을 한쪽에서 가린 그림자를 그린다. 빛의 오른쪽 끝에 걸친 머리와 어깨의 모양이고, 가린 것은 화면 밖에 있다.
+        /// t(시각), neck(목이 놓인 자리), SHADOW_LEAN(머리가 기우는 각도), SHADOW_GROW(그림자가 커지는 정도)를 사용하며, 어깨와 몸, 목, 머리의 그림자를 그림에 더한다.
+        /// </summary>
+        private void DrawCastShadow(float t, Vector2 neck)
+        {
+            const float LEAN_AT = 2.9f;
+            const float LEAN_SECONDS = 0.7f;
+            const float GROW_SECONDS = 3.7f;
+            Vector2 anchor = new Vector2(neck.x + 80f, neck.y + 300f);
+            float scale = 1f + SHADOW_GROW * Ease(Mathf.Clamp01(t / GROW_SECONDS));
+            float lean = SHADOW_LEAN * Ease(Mathf.Clamp01((t - LEAN_AT) / LEAN_SECONDS));
+            Vector2 Cast(float x, float y) => anchor + (new Vector2(neck.x + x, neck.y + y) - anchor) * scale;
+
+            // 어깨에서 아래로 이어지는 몸.
+            Quad(Cast(-330f, 105f), Cast(-60f, -5f), Cast(-60f, 1400f), Cast(-360f, 1400f), SHADE);
+            Quad(Cast(-60f, -5f), Cast(900f, -5f), Cast(900f, 1400f), Cast(-60f, 1400f), SHADE);
+
+            // 목과 머리. 머리는 목을 축으로 빛 쪽으로 기운다.
+            Vector2 head = Cast(0f, 0f) + Turn(new Vector2(0f, -185f * scale), -lean);
+            Limb(Cast(0f, 30f), head, 124f * scale, 108f * scale, SHADE);
+            Blob(head.x, head.y, 118f * scale, 146f * scale, -lean, SHADE, SHADE);
+        }
+
+        /// <summary>
+        /// 앞으로 뻗은 길이나 복도 안의 한 점이 화면에서 보이는 자리를 구한다.
+        /// x와 y(가장 가까운 면에서의 자리), z(깊이, 1이 가장 가깝다)를 사용하며, 화면 좌표를 반환한다.
+        /// </summary>
+        private static Vector2 Depth(float x, float y, float z)
+        {
+            return new Vector2(960f + (x - 960f) / z, 500f + (y - 500f) / z);
+        }
+
+        /// <summary>
+        /// 문고리를 크게 그린다. 밖에서 문을 열려고 처음부터 세게 흔들어, 문고리가 덜컥거리고 문짝이 밀려 들어온다.
+        /// t(시각)를 사용하며, 문짝, 벌어지는 문틈으로 새는 빛, 걸쇠 판, 문고리의 받침과 몸통, 돌아간 정도를 보이는 홈을 그림에 더한다.
+        /// </summary>
+        private void DrawKnob(float t)
+        {
+            // 문을 세게 밀 때마다 문짝이 덜컥 밀려 들어오고 문틈이 벌어진다.
+            float slam = 0f;
+            foreach (float at in SLAMS)
+            {
+                if (t >= at) slam = Mathf.Max(slam, Mathf.Clamp01(1f - (t - at) / 0.22f));
+            }
+
+            float angle = Mathf.Sin(t * 34f) * (30f + 14f * Mathf.Sin(t * 7.3f));
+            float gap = 6f + slam * 34f;
+            Backdrop(BLACK);
+            SetView(new Vector2(Mathf.Sin(t * 83f) * 9f + slam * 34f, Mathf.Sin(t * 67f) * 7f), Mathf.Sin(t * 41f) * 0.8f, 1.04f + slam * 0.035f, CENTER);
+            Box(-200f, -200f, WIDTH + 400f, HEIGHT + 400f, SHADE, DARK);
+            Glow(900f, 520f, 700f, 520f, Tint(RIM, 60));
+            Box(1560f + gap, -200f, 700f, HEIGHT + 400f, DARK);
+            Box(1560f, -200f, gap, HEIGHT + 400f, Tint(TUBE, (byte)(50f + slam * 205f)));
+            Glow(1560f, 540f, 100f + slam * 300f, 900f, Tint(TUBE, (byte)(slam * 80f)));
+            Box(1486f, 470f, 74f, 140f, BRASS_DARK, DARK);
+            Blob(1010f, 640f, 340f, 320f, 0f, Tint(BLACK, 200), Tint(BLACK, 0));
+            Blob(960f, 540f, 290f, 290f, 0f, BRASS_DARK, DARK);
+            Blob(960f, 540f, 222f, 222f, 0f, BRASS, BRASS_DARK);
+            Slab(960f, 540f, 210f, 30f, angle, DARK);
+            Blob(880f, 450f, 60f, 34f, -35f, Tint(PALE, 150), Tint(PALE, 0));
+        }
+
+        /// <summary>
+        /// 젖은 바닥의 배수구를 위에서 내려다본 모습을 그린다. 빗물이 돌면서 검은 구멍으로 빨려 들어간다.
+        /// t(시각)를 사용하며, 바닥, 구멍으로 도는 물줄기, 쇠 테, 검은 구멍을 그림에 더한다.
+        /// </summary>
+        private void DrawDrain(float t)
+        {
+            Vector2 hole = new Vector2(960f, 560f);
+            Backdrop(BLACK);
+
+            Box(-400f, -400f, WIDTH + 800f, HEIGHT + 800f, CONCRETE, SHADE);
+            Blob(hole.x, hole.y, 700f, 520f, 0f, DARK, Tint(DARK, 0));
+            for (int i = 0; i < 48; i++)
+            {
+                // 물줄기 하나는 바깥에서 시작해 돌면서 구멍에 닿으면 사라진다.
+                float life = Mathf.Repeat(Hash(i + 10) + t * (0.35f + Hash(i + 50) * 0.25f), 1f);
+                float radius = 170f + Mathf.Pow(1f - life, 1.5f) * 780f;
+                float turn = Hash(i) * 360f + life * 300f;
+                Arc(hole, radius, radius * 0.76f, turn, turn + 16f + life * 34f, 3f + life * 3f, Tint(PALE, (byte)(26f + life * 120f)));
+            }
+
+            Blob(hole.x, hole.y, 204f, 156f, 0f, RIM, CONCRETE);
+            Blob(hole.x, hole.y, 166f, 126f, 0f, BLACK, BLACK);
+        }
+
+        /// <summary>
+        /// 오른뺨을 바닥에 대고 누운 얼굴을 밖에서 본 모습을 그린다. 뺨 위를 기어다니던 파리는 얼굴이 처음 보일 때만 있다가 날아가고, 그 뒤 화면이 뜬 눈으로 점점 다가가 눈동자의 검은색으로 가득 찬다.
+        /// t(시각)를 사용하며, 바닥, 머리카락, 목과 어깨, 얼굴, 두 눈, 코와 입, 파리를 그림에 더한다.
+        /// </summary>
+        private void DrawFace(float t)
+        {
+            const float HOLD = 2.2f;
+            const float ZOOM = 4.6f;
+            const float BASE = 1.2f;
+            Vector2 eye = new Vector2(1065f, 480f);
+            float zoomed = Mathf.Clamp01((t - HOLD) / ZOOM);
+            Backdrop(BLACK);
+            if (zoomed >= 1f) return;
+
+            // 처음에는 얼굴이 화면 가운데에 있고, 다가갈수록 위쪽 눈이 화면 가운데로 온다.
+            float scale = BASE * Mathf.Pow(72f, zoomed * zoomed) * (1f + t * 0.012f);
+            Vector2 start = CENTER - eye - Turn(CENTER - eye, FACE_ANGLE) * BASE;
+            Vector2 end = CENTER - eye;
+            SetView(start + (end - start) * Ease(zoomed), FACE_ANGLE, scale, eye);
+
+            // 어둠과 뺨이 닿은 바닥.
+            Box(-6000f, -6000f, 12000f, 12000f, DARK);
+            Quad(new Vector2(-6000f, -6000f), new Vector2(716f, -6000f), new Vector2(716f, 6000f), new Vector2(-6000f, 6000f), BLACK, CONCRETE, CONCRETE, BLACK);
+
+            // 머리카락, 목, 어깨.
+            Blob(960f, 430f, 330f, 380f, 0f, HAIR, HAIR);
+            Blob(770f, 370f, 250f, 340f, 20f, HAIR, HAIR);
+            Limb(new Vector2(960f, 800f), new Vector2(930f, 1500f), 210f, 260f, SKIN_SHADE);
+            Blob(900f, 1560f, 700f, 420f, 0f, DARK, DARK);
+
+            // 얼굴. 두 눈은 뜬 채이고 입은 조금 벌어져 있다.
+            Blob(960f, 540f, 250f, 330f, 0f, SKIN, SKIN_SHADE);
+            Slab(855f, 430f, 92f, 9f, -6f, HAIR);
+            Slab(1065f, 430f, 92f, 9f, 6f, HAIR);
+            DrawOpenEye(new Vector2(855f, 480f));
+            DrawOpenEye(eye);
+            Limb(new Vector2(962f, 500f), new Vector2(972f, 630f), 10f, 30f, Tint(SKIN_SHADE, 150));
+            Blob(972f, 640f, 34f, 14f, 0f, Tint(SKIN_SHADE, 200), Tint(SKIN_SHADE, 0));
+            Blob(960f, 735f, 78f, 24f, 0f, LIP, SKIN_SHADE);
+            Slab(960f, 735f, 110f, 7f, 0f, DARK);
+
+            // 얼굴에 붙은 젖은 머리카락.
+            Limb(new Vector2(1150f, 280f), new Vector2(1192f, 470f), 12f, 4f, HAIR);
+
+            // 뺨 위의 파리는 얼굴이 처음 보일 때만 있다. 화면이 눈으로 다가가기 전에 날아간다.
+            DrawCheekFly(t);
+        }
+
+        /// <summary>
+        /// 뺨 위의 파리를 그린다. 얼굴이 처음 보이는 동안 뺨을 두 번 기어다니다가 날아올라 화면 밖으로 나가고, 그 뒤에는 그리지 않는다.
+        /// t(시각)를 사용하며, 기어가거나 날아가는 파리 한 마리를 그림에 더한다.
+        /// </summary>
+        private void DrawCheekFly(float t)
+        {
+            const float TAKE_OFF = 1.4f;
+            const float FLIGHT = 0.8f;
+            Vector2 first = new Vector2(1128f, 700f);
+            Vector2 second = new Vector2(1100f, 636f);
+            Vector2 third = new Vector2(1150f, 596f);
+            float flown = (t - TAKE_OFF) / FLIGHT;
+            if (flown >= 1f) return;
+            if (flown > 0f)
+            {
+                // 날아오른 뒤에는 조금 흔들리며 점점 빨리 화면 밖으로 나간다. 날개는 장면마다 번갈아 든다.
+                Vector2 away = Aim(45f);
+                Vector2 sway = new Vector2(-away.y, away.x) * (Mathf.Sin(flown * 16f) * 40f * flown);
+                bool raised = Mathf.Repeat(t * 12f, 2f) < 1f;
+                DrawFly(third + away * (1100f * Mathf.Pow(flown, 1.6f)) + sway, 45f, raised ? 70f : 36f);
                 return;
             }
-            // 두 손은 여자의 양어깨를 잡는다.
-            Limb(killerShoulder + new Vector2(-34f, 0f) * size, neck + new Vector2(-30f, 6f) * size, 20f * size, 16f * size, BLACK);
-            Limb(killerShoulder + new Vector2(34f, 0f) * size, neck + new Vector2(30f, 6f) * size, 20f * size, 16f * size, BLACK);
+
+            // 짧게 두 번 기어가고, 그 사이에는 멈춰 있다.
+            float crawled = Ease(Mathf.Clamp01((t - 0.3f) / 0.25f));
+            float turned = Ease(Mathf.Clamp01((t - 0.85f) / 0.25f));
+            Vector2 facing = turned > 0f ? third - second : second - first;
+            DrawFly(first + (second - first) * crawled + (third - second) * turned, Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg, 0f);
         }
 
         /// <summary>
-        /// 서 있는 검은 사람을 둘레의 가는 빛 테와 함께 그린다.
-        /// foot(발 자리), height(키), rim(빛 테의 색과 투명도)을 사용하며, 빛 테와 검은 몸을 그림에 더한다.
+        /// 뜬 눈 하나를 그린다. 눈동자는 풀려 있고 움직이지 않는다.
+        /// at(눈의 가운데 자리)을 사용하며, 눈두덩의 그늘, 흰자, 홍채, 눈동자, 눈꺼풀 선을 그림에 더한다. 눈에 비친 빛은 그리지 않는다.
         /// </summary>
-        private void DrawLitStander(Vector2 foot, float height, Color32 rim)
+        private void DrawOpenEye(Vector2 at)
         {
-            _inflate = 2.5f;
-            DrawStander(foot, height, rim);
-            _inflate = 0f;
-            DrawStander(foot, height, BLACK);
+            Blob(at.x, at.y, 78f, 50f, 0f, SKIN_SHADE, Tint(SKIN_SHADE, 0));
+            Blob(at.x, at.y, 54f, 27f, 0f, PALE, SKIN);
+            Blob(at.x, at.y, 24f, 24f, 0f, IRIS, BLACK);
+            Blob(at.x, at.y, 14f, 14f, 0f, BLACK, BLACK);
+            Arc(at + new Vector2(0f, 12f), 60f, 40f, 205f, 335f, 7f, HAIR);
+            Arc(at - new Vector2(0f, 10f), 58f, 38f, 30f, 150f, 3f, SKIN_SHADE);
         }
 
         /// <summary>
-        /// 서 있는 사람을 한 가지 색으로 그린다.
-        /// foot(발 자리), height(키), color를 사용하며, 다리와 몸통, 머리를 그림에 더한다.
+        /// 파리 한 마리를 위에서 본 모습으로 그린다.
+        /// at(몸 가운데 자리), heading(머리가 향한 각도), lift(날개를 든 각도)를 사용하며, 여섯 다리, 두 날개, 배, 가슴, 머리를 그림에 더한다.
         /// </summary>
-        private void DrawStander(Vector2 foot, float height, Color32 color)
+        private void DrawFly(Vector2 at, float heading, float lift)
         {
-            Vector2 hip = new Vector2(foot.x, foot.y - height * 0.47f);
-            Vector2 shoulder = new Vector2(foot.x, foot.y - height * 0.82f);
-            Limb(new Vector2(foot.x - height * 0.07f, foot.y), hip, height * 0.1f, height * 0.12f, color);
-            Limb(new Vector2(foot.x + height * 0.07f, foot.y), hip, height * 0.1f, height * 0.12f, color);
-            Limb(hip, shoulder, height * 0.26f, height * 0.32f, color);
-            Blob(foot.x, foot.y - height * 0.91f, height * 0.085f, height * 0.095f, 0f, color, color);
+            Vector2 forward = Aim(heading);
+            Vector2 side = new Vector2(-forward.y, forward.x);
+            for (int i = 0; i < 6; i++)
+            {
+                float along = (i / 2 - 1) * 14f;
+                float sign = i % 2 == 0 ? 1f : -1f;
+                Limb(at + forward * along, at + forward * (along * 1.7f) + side * (sign * 34f), 3.5f, 2f, BLACK);
+            }
+
+            Vector2 left = at - forward * 17f + side * 11f;
+            Vector2 right = at - forward * 17f - side * 11f;
+            Blob(left.x, left.y, 31f, 11f, heading + 180f - 18f - lift, Tint(PALE, 110), Tint(PALE, 40));
+            Blob(right.x, right.y, 31f, 11f, heading + 180f + 18f + lift, Tint(PALE, 110), Tint(PALE, 40));
+            Vector2 belly = at - forward * 14f;
+            Vector2 chest = at + forward * 8f;
+            Vector2 head = at + forward * 24f;
+            Blob(belly.x, belly.y, 21f, 14f, heading, DARK, BLACK);
+            Blob(chest.x, chest.y, 13f, 13f, 0f, BLACK, BLACK);
+            Blob(head.x, head.y, 10f, 8f, heading, RED_DARK, BLACK);
         }
 
         /// <summary>
-        /// 눈높이에서 본 길의 바닥과 양쪽 벽을 그린다.
-        /// horizon(길이 모이는 높이)을 사용하며, 바닥, 차도, 벽을 그림에 더한다.
+        /// 타원의 둘레 일부를 굵은 선으로 그린다.
+        /// center(가운데 자리), 반지름 radiusX와 radiusY, 시작 각 from과 끝 각 to(도), width(굵기), color를 사용하며, 짧은 선분들을 그림에 더한다.
         /// </summary>
-        private void DrawStreetShell(float horizon)
+        private void Arc(Vector2 center, float radiusX, float radiusY, float from, float to, float width, Color32 color)
         {
-            Box(-200f, horizon, WIDTH + 400f, HEIGHT - horizon + 300f, GROUND);
-            Quad(new Vector2(930f, horizon), new Vector2(990f, horizon), new Vector2(1760f, HEIGHT + 200f), new Vector2(160f, HEIGHT + 200f), ROAD);
-            Quad(new Vector2(-200f, horizon - 420f), new Vector2(880f, horizon - 25f), new Vector2(880f, horizon), new Vector2(-200f, horizon + 430f), WALL_DARK, WALL, WALL, WALL_DARK);
-            Quad(new Vector2(WIDTH + 200f, horizon - 420f), new Vector2(1040f, horizon - 25f), new Vector2(1040f, horizon), new Vector2(WIDTH + 200f, horizon + 430f), WALL_DARK, WALL, WALL, WALL_DARK);
+            const int SEGMENTS = 14;
+            Vector2 previous = center;
+            for (int i = 0; i <= SEGMENTS; i++)
+            {
+                Vector2 direction = Aim(Mathf.Lerp(from, to, i / (float)SEGMENTS));
+                Vector2 point = center + new Vector2(direction.x * radiusX, direction.y * radiusY);
+                if (i > 0)
+                {
+                    // 꺾이는 자리에 틈이 보이지 않게 선분을 조금씩 겹친다.
+                    Vector2 overlap = (point - previous).normalized * (width * 0.5f);
+                    Limb(previous - overlap, point + overlap, width, width, color);
+                }
+                previous = point;
+            }
         }
 
         /// <summary>
-        /// 걷는 사람 하나를 그린다.
-        /// x와 foot(발 자리), height(키), color, phase(걸음 위상)를 사용하며, 두 다리와 몸통, 머리를 그림에 더한다.
+        /// 각도가 가리키는 방향을 구한다.
+        /// angle(도, 0이 오른쪽이고 커질수록 화면 아래쪽으로 돈다)을 사용하며, 길이 1의 방향을 반환한다.
         /// </summary>
-        private void Person(float x, float foot, float height, Color32 color, float phase)
+        private static Vector2 Aim(float angle)
         {
-            float hip = foot - height * 0.48f;
-            float shoulder = foot - height * 0.82f;
-            float swing = Mathf.Sin(phase) * height * 0.12f;
-            Limb(new Vector2(x, hip), new Vector2(x + swing, foot), height * 0.1f, height * 0.07f, color);
-            Limb(new Vector2(x, hip), new Vector2(x - swing, foot), height * 0.1f, height * 0.07f, color);
-            Box(x - height * 0.11f, shoulder, height * 0.22f, hip - shoulder + height * 0.04f, color);
-            Blob(x, shoulder - height * 0.1f, height * 0.085f, height * 0.095f, 0f, color, color);
+            float radians = angle * Mathf.Deg2Rad;
+            return new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
         }
 
         /// <summary>
-        /// 걸어갈수록 다가오는 사물의 거리를 구한다.
-        /// walked(걸은 시간), speed(다가오는 빠르기), spacing(사물 사이 거리), index(멀리서부터의 순서), near(가장 가까운 거리)를 사용하며, 거리(1이 기준)를 반환한다.
+        /// 방향을 각도만큼 돌린다.
+        /// vector와 angle(도)을 사용하며, 돌린 방향을 반환한다.
         /// </summary>
-        private static float Approach(float walked, float speed, float spacing, int index, float near)
+        private static Vector2 Turn(Vector2 vector, float angle)
         {
-            return near + Mathf.Repeat(-walked * speed, spacing) + index * spacing;
-        }
-
-        /// <summary>
-        /// 길 위의 한 점이 화면에서 보이는 자리를 구한다.
-        /// side(길 가운데에서 옆으로 벗어난 거리)와 distance(앞쪽 거리)를 사용하며, 화면 좌표를 반환한다.
-        /// </summary>
-        private static Vector2 Ground(float side, float distance)
-        {
-            return new Vector2(960f + side / distance, HORIZON + 300f / distance);
+            Vector2 axis = Aim(angle);
+            return new Vector2(vector.x * axis.x - vector.y * axis.y, vector.x * axis.y + vector.y * axis.x);
         }
 
         /// <summary>
@@ -740,24 +834,6 @@ namespace EyeMaze
         private void Glow(float centerX, float centerY, float radiusX, float radiusY, Color32 color)
         {
             Blob(centerX, centerY, radiusX, radiusY, 0f, color, Tint(color, 0));
-        }
-
-        /// <summary>
-        /// 양 끝이 올라간 초승달 모양의 웃는 입을 그린다.
-        /// 가운데 자리(centerX, centerY), width(너비), rise(양 끝이 올라간 높이), thickness(가운데 두께), color를 사용하며, 띠 모양 사각형들을 그림에 더한다.
-        /// </summary>
-        private void Crescent(float centerX, float centerY, float width, float rise, float thickness, Color32 color)
-        {
-            const int SEGMENTS = 18;
-            for (int i = 0; i < SEGMENTS; i++)
-            {
-                float left = -1f + i * 2f / SEGMENTS;
-                float right = -1f + (i + 1) * 2f / SEGMENTS;
-                Quad(new Vector2(centerX + left * width * 0.5f, centerY - rise * left * left),
-                    new Vector2(centerX + right * width * 0.5f, centerY - rise * right * right),
-                    new Vector2(centerX + right * width * 0.5f, centerY + thickness - (rise + thickness) * right * right),
-                    new Vector2(centerX + left * width * 0.5f, centerY + thickness - (rise + thickness) * left * left), color);
-            }
         }
     }
 }
