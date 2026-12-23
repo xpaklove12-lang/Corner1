@@ -1,87 +1,27 @@
-using System.Collections.Generic;
-
 using UnityEngine;
 
 namespace EyeMaze
 {
-    /// <summary>모니터 원본 메시의 유리 삼각형에 단말 화면을 출력하고 양쪽 좌표를 변환한다.</summary>
+    /// <summary>모니터의 유리 재질과 같은 삼각형을 사용해 화면과 단말 좌표를 변환한다.</summary>
     public sealed class CrtDisplay : MonoBehaviour
     {
         [Header("모니터 유리")]
         [SerializeField] private MeshFilter _monitor;
-        [SerializeField] private MeshRenderer _housing;
-        [SerializeField] private Shader _displayShader;
-        [SerializeField] private Rect _glassAtlas;
-        private Mesh _original;
-        private Mesh _mesh;
-        private Material _material;
+        [SerializeField, Min(0)] private int _glassSubmesh = 1;
         private Vector3[] _vertices;
         private Vector2[] _uv;
-        private List<int> _glass = new List<int>();
+        private int[] _glass;
 
         [Header("바탕 화면 출력")]
         [SerializeField] private Camera _viewer;
         [SerializeField] private Camera _capture;
-        [SerializeField, Range(1, 8)] private int _pixelsPerUnit = 5;
-        private RenderTexture _texture;
 
         void Awake()
         {
-            Rect rect = ((RectTransform)transform).rect;
-            _texture = new RenderTexture(Mathf.RoundToInt(rect.width * _pixelsPerUnit),
-                Mathf.RoundToInt(rect.height * _pixelsPerUnit), 24)
-            {
-                name = "CRT Desktop",
-                wrapMode = TextureWrapMode.Clamp,
-                useMipMap = true,
-                autoGenerateMips = true,
-                filterMode = FilterMode.Trilinear
-            };
-            _material = new Material(_displayShader) { mainTexture = _texture };
-            BindGlass();
-            _capture.targetTexture = _texture;
-            _capture.enabled = true;
-        }
-
-        /// <summary>모델에서 지정한 아틀라스 안의 유리 면만 분리해 출력 재질을 연결하고 입력용 정점과 UV를 보관한다.</summary>
-        private void BindGlass()
-        {
-            _original = _monitor.sharedMesh;
-            _mesh = Instantiate(_original);
-            _vertices = _mesh.vertices;
-            _uv = _mesh.uv;
-            int[] indices = _mesh.triangles;
-            List<int> body = new List<int>(indices.Length);
-            for (int i = 0; i < indices.Length; i += 3)
-            {
-                bool glass = _glassAtlas.Contains(_uv[indices[i]]) &&
-                    _glassAtlas.Contains(_uv[indices[i + 1]]) && _glassAtlas.Contains(_uv[indices[i + 2]]);
-                List<int> part = glass ? _glass : body;
-                part.Add(indices[i]);
-                part.Add(indices[i + 1]);
-                part.Add(indices[i + 2]);
-            }
-
-            // 원본 아틀라스에서는 유리의 위쪽이 U축의 작은 값에 있다.
-            Vector2 min = _uv[_glass[0]];
-            Vector2 max = min;
-            foreach (int index in _glass)
-            {
-                min = Vector2.Min(min, _uv[index]);
-                max = Vector2.Max(max, _uv[index]);
-            }
-            Rect bounds = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-            foreach (int index in new HashSet<int>(_glass))
-            {
-                Vector2 point = Rect.PointToNormalized(bounds, _uv[index]);
-                _uv[index] = new Vector2(point.y, 1f - point.x);
-            }
-            _mesh.uv = _uv;
-            _mesh.subMeshCount = 2;
-            _mesh.SetTriangles(body, 0);
-            _mesh.SetTriangles(_glass, 1);
-            _monitor.sharedMesh = _mesh;
-            _housing.sharedMaterials = new[] { _housing.sharedMaterial, _material };
+            Mesh mesh = _monitor.sharedMesh;
+            _vertices = mesh.vertices;
+            _uv = mesh.uv;
+            _glass = mesh.GetTriangles(_glassSubmesh);
         }
 
         /// <summary>수사관 화면의 위치 screen에서 유리와 만나는 점을 찾아 단말 픽셀 pixel과 적중 여부를 반환한다.</summary>
@@ -91,7 +31,7 @@ namespace EyeMaze
             Matrix4x4 local = _monitor.transform.worldToLocalMatrix;
             Vector3 origin = local.MultiplyPoint3x4(ray.origin);
             Vector3 direction = local.MultiplyVector(ray.direction);
-            for (int i = 0; i < _glass.Count; i += 3)
+            for (int i = 0; i < _glass.Length; i += 3)
             {
                 int a = _glass[i];
                 int b = _glass[i + 1];
@@ -116,7 +56,7 @@ namespace EyeMaze
         {
             Vector2 uv = _capture.WorldToViewportPoint(point);
             uv = new Vector2(Mathf.Clamp01(uv.x), Mathf.Clamp01(uv.y));
-            for (int i = 0; i < _glass.Count; i += 3)
+            for (int i = 0; i < _glass.Length; i += 3)
             {
                 int a = _glass[i];
                 int b = _glass[i + 1];
@@ -139,20 +79,6 @@ namespace EyeMaze
             float z = (u.x * d.y - u.y * d.x) / det;
             w = new Vector3(1f - y - z, y, z);
             return w.x >= -0.00001f && w.y >= -0.00001f && w.z >= -0.00001f;
-        }
-
-        void OnDestroy()
-        {
-            if (_capture)
-            {
-                _capture.enabled = false;
-                _capture.targetTexture = null;
-            }
-            if (_monitor) _monitor.sharedMesh = _original;
-            if (_housing) _housing.sharedMaterials = new[] { _housing.sharedMaterial };
-            Destroy(_mesh);
-            Destroy(_material);
-            Destroy(_texture);
         }
     }
 }

@@ -34,7 +34,7 @@ flowchart TD
 
 ### 옵토그래퍼와 수사실 (CASE-01)
 
-앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
+앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 수사실을 열면 모니터는 켜져 있고, 착석 위치에서 업무 인계 창과 바탕 화면이 보인다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
 - 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 작업 표시줄은 CRT 안쪽 가장자리까지 채우고, 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
@@ -144,10 +144,10 @@ flowchart TD
 
 ### 여러 창 (CASE-22)
 
-컴퓨터에서 사진, 내부망 메신저, 신원 확인과 문서 창을 함께 띄워 놓고 견줄 수 있다.
+컴퓨터에서 사진, 내부망 메신저, 신원 확인과 문서 창을 함께 띄워 놓고 견줄 수 있다. 모니터 안의 기본 글자 크기는 최소 18이다. 창은 처음에 왼쪽 아이콘 열과 아래 작업 표시줄을 제외한 영역 중앙에 놓인다. 바탕 화면 프리팹도 중앙을 기준으로 1160×814 작업 영역을 표시한다.
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
-- 작업 표시줄에는 연 순서대로 창마다 단추가 있다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
+- 작업 표시줄에는 연 순서대로 창마다 폭 144의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
 - 새 사진을 받으면 사진 창이 맨 앞에 온다. 판독 중이 아닐 때 사진 창의 닫기는 그 창만 닫는다.
 - 신원 확인 창을 연 채 검안서를 받으면 특징이 바로 적힌다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
@@ -155,7 +155,7 @@ flowchart TD
 
 ### 아이콘 옮기기 (CASE-23)
 
-바탕 화면의 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
+바탕 화면에는 메신저, 수사 사진, 신원 확인, 내 문서를 위에서부터 한 열에 둔다. 다른 항목은 시작 메뉴에서 연다. 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
 
 - 다른 아이콘이 있는 칸에 놓으면 원래 자리로 돌아간다. 화면 밖이나 작업 표시줄 밑으로는 나가지 않는다.
 - 끌고 나서는 프로그램이 열리지 않는다. 한 번 클릭하면 열린다.
@@ -205,7 +205,7 @@ flowchart TD
 
 - 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
-- 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터 모델을 교체하면 유리의 아틀라스 영역과 UV 방향을 맞춘다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
+- 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(검안서 포함), `파일 보내기`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
@@ -236,7 +236,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.BindGlass`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-01 | `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
