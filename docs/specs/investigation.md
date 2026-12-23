@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-23`
+접두어 `CASE` · 다음 번호 `CASE-24`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -152,6 +152,14 @@ flowchart TD
 - 신원 확인 창을 연 채 검안서를 받으면 특징이 바로 적힌다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
 - 첫 인계 대화가 끝날 때까지는 사진, 신원 확인과 메신저 아이콘을 눌러도 인계 창이 열린다. 인계가 끝나면 인계 창은 닫힌다.
 
+### 아이콘 옮기기 (CASE-23)
+
+바탕 화면의 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
+
+- 다른 아이콘이 있는 칸에 놓으면 원래 자리로 돌아간다. 화면 밖이나 작업 표시줄 밑으로는 나가지 않는다.
+- 끌고 나서는 프로그램이 열리지 않는다. 한 번 클릭하면 열린다.
+- 옮긴 자리는 이번 플레이 동안 유지된다. 화면 비율이 바뀌어 자리가 화면을 벗어나면 가까운 빈 칸으로 들어온다.
+
 ### 판마다 받는 사진 (CASE-12)
 
 한 판을 풀 때마다 사진이 한 장 온다. 지도 대조는 그때그때 해도 되고 세 장을 모은 뒤 한꺼번에 해도 된다.
@@ -243,3 +251,4 @@ flowchart TD
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.Matches` |
 | CASE-22 | `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
