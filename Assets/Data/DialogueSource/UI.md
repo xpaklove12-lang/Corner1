@@ -838,7 +838,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.mapGuide
 
-번호는 촬영점입니다. 빨간 구역은\n촬영 범위가 가장 많이 겹친 곳입니다.
+번호는 촬영점입니다. 특징을 고르면\n그 사진의 범위가 그려집니다.
 
 ## ui case.retrySite
 
@@ -1038,7 +1038,7 @@ T3 차고
 
 ## ui case.dispatched
 
-{0} 구역에서 시신을 찾았습니다.\n사진 {1}장의 범위가 겹친 곳입니다.
+{0} 구역에서 시신을 찾았습니다.\n지정한 수색 범위 안에 있었습니다.
 
 ## ui case.nextGroup
 
@@ -1048,25 +1048,13 @@ T3 차고
 
 미판독 사진 보기
 
-## ui case.tied
+## ui case.findOverlap
 
-최다 중첩 구역이 여러 곳입니다.\n판독 기록에서 특징을 재검토하세요.
-
-## ui case.recheck
-
-판독 재검토
-
-## ui case.suspectBlock
-
-시신 추정지   {0}
+세 장의 범위가 겹치는 곳을 찾아\n수색할 구역을 지정하세요.
 
 ## ui case.confirmDispatch
 
 {1} 구역에 수사팀을 보낼까요?\n판독 범위 {0}장이 겹친 곳입니다.
-
-## ui case.matchArea
-
-사진 {0}장의 범위가 {1}에서 겹칩니다.\n이곳에 시신이 있을 것으로 보입니다.
 
 ## ui case.dispatch
 
@@ -1075,6 +1063,22 @@ T3 차고
 ## ui case.checkArea
 
 구역 지정
+
+## ui case.pickArea
+
+지도에서 위치 선택
+
+## ui case.sendTeam
+
+수사팀 파견
+
+## ui case.aimGuide
+
+지도를 눌러 수색할 곳을 정하세요.\n원 안을 모두 수색합니다.
+
+## ui case.searchBlock
+
+수색 지점   {0}
 
 ## ui case.order
 

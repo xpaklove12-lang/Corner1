@@ -5,7 +5,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>수사관이 사진별 범위를 겹쳐 보고 직접 선택한 장소를 판독 자료와 대조한다.</summary>
+    /// <summary>수사관이 사진별 범위를 겹쳐 보고 수사팀이 수색할 범위를 지도에 정한다.</summary>
     public sealed class PhotoInvestigation : MonoBehaviour
     {
         private const int PHOTOS_PER_STAGE = 3;
@@ -18,6 +18,12 @@ namespace EyeMaze
         [SerializeField] private GameObject _workspace;
         [SerializeField] private PhotoRanges _ranges;
         [SerializeField] private GameObject _filters;
+        [SerializeField] private SearchCircle _circle;
+        [Tooltip("수색 범위를 정하는 동안 특징 선택지 자리에 나오는 칸")]
+        [SerializeField] private GameObject _aimPanel;
+        [SerializeField] private Button _aimCancel;
+        [Tooltip("최다 중첩 구역의 범례")]
+        [SerializeField] private GameObject _peakLegend;
         [SerializeField] private TMP_Text[] _clues;
         [SerializeField] private Button[] _options;
         [SerializeField] private GameObject[] _checks;
@@ -36,12 +42,13 @@ namespace EyeMaze
         private string _shown;
         private int _index;
         private int[] _choices;
+        private bool _aiming;
 
         private int PhotoCount => _groups * PHOTOS_PER_STAGE;
-        // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 특징을 바꾸지 못한다.
+        // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 특징과 수색 범위를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
-        internal string District => _ranges.Block;
+        internal string District => _circle.Block;
         internal bool Mapping => _workspace.activeSelf;
 
         void Awake()
@@ -49,6 +56,12 @@ namespace EyeMaze
             _layers = new int[_observations.Length];
             _choices = new int[_observations.Length];
             _toggle.interactable = false;
+            _circle.Changed += Refresh;
+        }
+
+        void OnDestroy()
+        {
+            _circle.Changed -= Refresh;
         }
 
         void LateUpdate()
@@ -78,7 +91,6 @@ namespace EyeMaze
         private void SetMap(bool open)
         {
             _workspace.SetActive(open);
-            _filters.SetActive(open && _index >= 0 && !_reader.SiteFound);
             _mode.text = Strings.Get(open ? "case.backPhotos" : "case.mapCompare");
             _route.SetPhotoTools(!open && !string.IsNullOrEmpty(_shown));
             RefreshRanges();
@@ -88,7 +100,7 @@ namespace EyeMaze
         /// <summary>선택지 option으로 사진별 특징을 바꾸고 같은 항목을 다시 누르면 해당 단서를 지운다.</summary>
         public void ToggleClue(int option)
         {
-            if (Locked) return;
+            if (Locked || _aiming) return;
             int bit = 1 << (option / 2);
             int choice = (option % 2) * bit;
             if ((_layers[_index] & bit) != 0 && (_choices[_index] & bit) == choice)
@@ -163,7 +175,7 @@ namespace EyeMaze
             return -1;
         }
 
-        /// <summary>다음 판이나 파견으로 진행해도 되는지 반환한다. 사진을 다 받은 뒤에는 특징을 빠뜨린 묶음으로 돌아가고 구역이 하나로 좁혀져야 참이다.</summary>
+        /// <summary>다음 판이나 파견으로 진행해도 되는지 반환한다. 사진을 다 받은 뒤에는 특징을 빠뜨린 묶음으로 돌아가거나 수색 범위 지정을 시작하고, 범위를 놓아야 참이다.</summary>
         internal bool CanContinue()
         {
             if (_index < 0 || _reader.SiteFound || !_reader.Reading || !AllReceived) return true;
@@ -173,17 +185,43 @@ namespace EyeMaze
                 return false;
             }
             int missing = IncompleteGroup();
-            if (missing < 0) return _ranges.Unique;
-            if (missing != _index) _reader.SelectGroup(missing);
+            if (missing >= 0)
+            {
+                if (missing != _index) _reader.SelectGroup(missing);
+                return false;
+            }
+            if (_aiming) return _circle.Placed;
+            _aiming = true;
+            Refresh();
             return false;
         }
 
-        /// <summary>지금까지 등록한 전체 촬영점과 최다 중첩 수로 판독 안내와 파견 가능 여부를 갱신한다.</summary>
+        /// <summary>구역 이름 block이 지도에 놓은 수색 범위 안에 있으면 참을 반환한다.</summary>
+        internal bool Covers(string block) => _circle.Covers(block);
+
+        /// <summary>놓아 둔 수색 범위를 지우고 특징 고르기로 돌아간다. 출동한 뒤 결과를 기다리는 동안에는 바뀌지 않는다.</summary>
+        public void CancelSearch()
+        {
+            if (Locked) return;
+            _aiming = false;
+            _circle.Clear();
+            Refresh();
+        }
+
+        /// <summary>등록한 촬영점과 최다 중첩 수, 수색 범위 지정 상태로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
+            bool editing = Mapping && _index >= 0 && !_reader.SiteFound;
+            _filters.SetActive(editing && !_aiming);
+            _aimPanel.SetActive(editing && _aiming);
+            _aimCancel.interactable = !Locked;
+            // 겹친 곳은 플레이어가 선을 보고 찾는다. 답은 시신을 찾은 뒤에만 표시한다.
+            _ranges.HidePeaks(!_reader.SiteFound);
+            _peakLegend.SetActive(_reader.SiteFound);
+            _circle.SetAiming(editing && _aiming && !Locked);
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown)) return;
-            string zone = _ranges.Unique ? District : Strings.Get("case.undecided");
+            string zone = _circle.Placed ? District : Strings.Get("case.undecided");
             string status = _reader.SiteFound ? "case.teamCounts" : "case.counts";
             _summary.text = string.Format(Strings.Get(status), _ranges.Registered, PhotoCount, _ranges.Maximum, zone, _reader.AttemptsLeft);
             _title.text = Flags.TitleOf(_shown);
@@ -191,7 +229,7 @@ namespace EyeMaze
             _area.text = string.Format(Strings.Get("case.peaks"), _ranges.Maximum);
             if (_reader.SiteFound)
             {
-                _notes.text = string.Format(Strings.Get("case.dispatched"), District, _ranges.Maximum);
+                _notes.text = string.Format(Strings.Get("case.dispatched"), _reader.Site);
                 _reader.RestoreAction();
             }
             else if (!_reader.Reading) _reader.RestoreAction();
@@ -203,16 +241,16 @@ namespace EyeMaze
                 _reader.ShowAction("case.chooseTraits");
             }
             else if (IncompleteGroup() >= 0) _reader.ShowAction("case.reviewMissing");
-            else if (!_ranges.Unique)
+            else if (_aiming)
             {
-                _confirm.interactable = false;
-                _notes.text = Strings.Get("case.tied");
-                _reader.ShowAction("case.recheck");
+                _confirm.interactable = _circle.Placed;
+                _notes.text = Strings.Get("case.aimGuide");
+                if (_circle.Placed) _title.text = string.Format(Strings.Get("case.searchBlock"), District);
+                _reader.ShowAction(_circle.Placed ? "case.sendTeam" : "case.pickArea");
             }
             else
             {
-                _title.text = string.Format(Strings.Get("case.suspectBlock"), District);
-                _notes.text = string.Format(Strings.Get("case.matchArea"), _ranges.Maximum, District);
+                _notes.text = Strings.Get("case.findOverlap");
                 _reader.ShowAction("case.checkArea");
             }
         }

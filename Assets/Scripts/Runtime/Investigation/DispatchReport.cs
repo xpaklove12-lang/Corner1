@@ -102,10 +102,11 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>파견한 구역의 수색 결과를 정하고 결과에 맞는 현장 장면을 재생한다.</summary>
+        /// <summary>지정한 범위의 수색 결과를 정하고 결과에 맞는 현장 장면을 재생한다.</summary>
         private void Search()
         {
-            _found = _reader.Search(_district);
+            _found = _reader.Search();
+            if (_found) _district = _reader.Site;
             (_found ? _foundScene : _emptyScene).Play();
             _step = Step.Search;
         }

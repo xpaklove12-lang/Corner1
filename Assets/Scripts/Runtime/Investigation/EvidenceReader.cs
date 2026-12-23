@@ -36,6 +36,7 @@ namespace EyeMaze
 
         internal int PhotoCount { get; private set; }
         internal bool SiteFound => _fusion.Made.Count > 0;
+        internal string Site => _case.Site;
         internal int AttemptsLeft => _case.Attempts - _misses;
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
@@ -118,24 +119,25 @@ namespace EyeMaze
         /// <summary>지도에서 누른 촬영점의 판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
-        /// <summary>수사팀이 도착한 구역 district를 정답과 대조한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
-        internal bool Search(string district)
+        /// <summary>지도에 놓은 수색 범위에 시신이 있는 구역이 드는지 확인한다. 맞으면 출동 기록을 추가하고 틀리면 남은 기회를 줄이며, 시신을 찾았는지 반환한다.</summary>
+        internal bool Search()
         {
-            bool found = _case.IsSite(district);
+            bool found = _search.Covers(Site);
             if (found) _fusion.MarkMade(_step);
             else _misses++;
             return found;
         }
 
-        /// <summary>헛걸음 뒤 사진의 특징을 다시 고를 수 있게 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
+        /// <summary>헛걸음 뒤 사진의 특징을 다시 고를 수 있게 놓아 둔 수색 범위를 지우고 사진 창을 연다. 기회를 모두 썼으면 처음 횟수로 되돌린다.</summary>
         internal void Reopen()
         {
             if (AttemptsLeft <= 0) _misses = 0;
             _view = View.Fragment;
+            _search.CancelSearch();
             OpenResult();
         }
 
-        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 중첩 구역을 확정하고 수사팀에 전달한다.</summary>
+        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 지도에 놓은 수색 범위를 수사팀에 전달한다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;

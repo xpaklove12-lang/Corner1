@@ -148,7 +148,7 @@ namespace EyeMaze
             ShowOffer();
         }
 
-        /// <summary>최다 중첩 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
+        /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
         internal void BeginReport(string district)
         {
             if (_transfer != Transfer.Idle) CompleteTransfer();

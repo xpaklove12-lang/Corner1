@@ -37,7 +37,7 @@ namespace EyeMaze
         [Header("장소")]
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
-        [Tooltip("틀린 구역에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
+        [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
         [SerializeField, Min(1)] private int _attempts = 3;
 
         [Header("검색 항목")]
@@ -63,9 +63,7 @@ namespace EyeMaze
         internal int MinimumPicks => _minimumPicks;
         internal int PeopleCount => _people.Length;
         internal string[] BodyFacts => _bodyFacts;
-
-        /// <summary>파견한 구역 district가 시신이 있는 곳이면 참을 반환한다.</summary>
-        internal bool IsSite(string district) => district == _site;
+        internal string Site => _site;
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;
