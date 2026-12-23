@@ -6,7 +6,7 @@ namespace EyeMaze
     /// <summary>
     /// 게임 흐름이 없는 눈 들여다보기 씬의 시작과 끝 화면 전환을 맡는다.
     /// 앞 씬에서 어두운 화면으로 넘어왔으면 어둠에서 밝아지며 시작하고, Finish를 부르면 화면이 어두워지며 다음 씬을 불러온다.
-    /// 렌즈 초점이 있는 씬에서는 밝아지며 초점을 맞추고, 떠날 때 렌즈 안이 다 흐려진 뒤 어두워진다. 다음 씬이 같은 모습에서 시작하면 어두워지지 않고 바로 잇는다.
+    /// 렌즈 초점이 있는 씬에서는 밝아지며 초점을 맞추고, 떠날 때 렌즈 안이 다 흐려진 뒤 어두워진다.
     /// </summary>
     public class PeekSceneFlow : MonoBehaviour
     {
@@ -21,17 +21,12 @@ namespace EyeMaze
         [Header("렌즈 초점")]
         [Tooltip("화면에 남은 어둠이 이만큼 줄면 초점을 맞추기 시작한다")]
         [SerializeField, Range(0f, 1f)] private float _focusAtFade = 0.3f;
-        [Tooltip("켜면 떠날 때 렌즈 안이 다 흐려진 뒤 화면을 어둡게 하지 않고 다음 씬으로 바로 바꾼다. 다음 씬이 같은 모습에서 시작할 때 쓴다. 판독기를 거치지 않고 이 씬을 바로 시작했으면 켜도 어두워지며 넘어간다")]
-        [SerializeField] private bool _cutWhenBlurred;
 
         // 씬을 시작할 때 남은 어둠 (0~1). 앞 씬에서 넘어왔으면 1에서 시작해 0으로 밝아진다.
         private float _arrivalFade;
         private bool _leaving;
         // 떠나려고 렌즈 안이 다 흐려지기를 기다리는 중인지
         private bool _blurring;
-
-        /// <summary>떠날 때 어두워지지 않고 바로 이을지. 판독기를 거치지 않았으면 돌아갈 화면이 눈의 창이 아니므로 잇지 않는다</summary>
-        private bool CutsToNext => _cutWhenBlurred && EyeReaderProgress.CameFromReader;
 
         /// <summary>다음 씬으로 넘어가는 중인지</summary>
         public bool IsLeaving => _leaving;
@@ -55,17 +50,16 @@ namespace EyeMaze
         {
             _arrivalFade = Mathf.MoveTowards(_arrivalFade, 0f, Time.deltaTime / _transition.FadeSeconds);
             if (_focus != null && !_leaving && _arrivalFade <= _focusAtFade) _focus.SetFocused(true);
-            if (_blurring && _focus.IsBlurred && (!CutsToNext || _transition.PreloadReady))
+            if (_blurring && _focus.IsBlurred)
             {
                 _blurring = false;
-                if (CutsToNext) _transition.CutToPreload();
-                else _transition.Begin(_arrivalFade, false);
+                _transition.Begin(_arrivalFade, false);
             }
             PaintFade();
         }
 
         /// <summary>
-        /// 다음 씬이 정해져 있으면 지금 어두운 정도에서 화면을 더 어둡게 하며 다음 씬을 불러오기 시작한다. 렌즈 초점이 있으면 먼저 흐리고, 다 흐려진 뒤 어두워지거나 바로 바꾼다. 이미 넘어가는 중이거나 다음 씬이 없으면 아무것도 하지 않는다.
+        /// 다음 씬이 정해져 있으면 지금 어두운 정도에서 화면을 더 어둡게 하며 다음 씬을 불러오기 시작한다. 렌즈 초점이 있으면 먼저 흐리고, 다 흐려진 뒤 어두워진다. 이미 넘어가는 중이거나 다음 씬이 없으면 아무것도 하지 않는다.
         /// _transition의 다음 씬과 _arrivalFade, _focus를 사용하며, _leaving과 _blurring, 씬 전환 상태를 바꾼다.
         /// </summary>
         public void Finish()
@@ -76,7 +70,6 @@ namespace EyeMaze
             {
                 _blurring = true;
                 _focus.SetFocused(false);
-                if (CutsToNext) _transition.PreloadNext();
                 return;
             }
             _transition.Begin(_arrivalFade, false);
