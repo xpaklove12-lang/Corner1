@@ -31,6 +31,7 @@ namespace EyeMaze
         private Vector3 _startPosition;
         private Quaternion _startRotation;
         private float _startFov;
+        private bool _approachLens;
 
         [Header("장비와 CRT 표시부")]
         [SerializeField] private RectTransform _screen;
@@ -141,7 +142,8 @@ namespace EyeMaze
             _elapsed += Time.unscaledDeltaTime;
             bool arrived = _elapsed >= _moveTime;
             float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
-            var to = Framing(_destination);
+            var to = _approachLens ? LensFraming() : Framing(_destination);
+            if (_approachLens) _puzzle.Scope.FollowApproach(t);
             _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_startPosition, to.position, t),
                 Quaternion.Slerp(_startRotation, to.rotation, t));
             _lensCamera.fieldOfView = Mathf.Lerp(_startFov, to.fov, t);
@@ -151,18 +153,25 @@ namespace EyeMaze
             else EnableControls(_current != View.Seat);
         }
 
-        /// <summary>실제 렌즈 반지름과 확대 진행률로 카메라의 거리와 각도를 계산하고 고리 입력을 전환한다.</summary>
-        private void ZoomLens()
+        /// <summary>실제 렌즈의 크기와 화면 점유율로 판독 위치, 회전과 화각을 계산해 반환한다.</summary>
+        private (Vector3 position, Quaternion rotation, float fov) LensFraming()
         {
-            var from = Framing(_current);
-            var (fill, t) = _puzzle.Scope.Advance();
+            float fill = _puzzle.Scope.LensFill;
             Vector3 center = _lens.TransformPoint(_lens.rect.center);
             float radius = _lens.TransformVector(Vector3.up * _lens.rect.height * .5f).magnitude;
             float distance = radius / (Mathf.Min(1f, _lensCamera.aspect) * fill * Mathf.Tan(_scopeFov * Mathf.Deg2Rad * .5f));
-            Vector3 end = center - _lens.forward * distance;
-            _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(from.position, end, t),
-                Quaternion.Slerp(from.rotation, _lens.rotation, t));
-            _lensCamera.fieldOfView = Mathf.Lerp(from.fov, _scopeFov, t);
+            return (center - _lens.forward * distance, _lens.rotation, _scopeFov);
+        }
+
+        /// <summary>현재 장비 구도와 판독 구도 사이에서 확대 진행률에 맞춰 카메라와 고리 입력을 갱신한다.</summary>
+        private void ZoomLens()
+        {
+            var from = Framing(_current);
+            var to = LensFraming();
+            float t = _puzzle.Scope.Advance();
+            _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(from.position, to.position, t),
+                Quaternion.Slerp(from.rotation, to.rotation, t));
+            _lensCamera.fieldOfView = Mathf.Lerp(from.fov, to.fov, t);
             _lensInput.enabled = !_puzzle.Scope.IsZooming;
         }
 
@@ -178,6 +187,9 @@ namespace EyeMaze
         /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다.</summary>
         private void MoveTo(View destination)
         {
+            _approachLens = (_current == View.Seat || _current == View.Monitor) &&
+                (destination == View.Device || destination == View.Scope) &&
+                !_desktop.AwaitingHandover && _puzzle.CanStartReading;
             _startPosition = _lensCamera.transform.position;
             _startRotation = _lensCamera.transform.rotation;
             _startFov = _lensCamera.fieldOfView;

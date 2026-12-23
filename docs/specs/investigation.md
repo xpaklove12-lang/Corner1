@@ -38,7 +38,8 @@ flowchart TD
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
 - 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
-- 수정체를 열거나 다음 판을 받으면 장비에 검은 홍채와 광선이 보인다. 렌즈를 누르거나 A 또는 Enter를 누르면 실제 장비의 금속 테두리와 고리가 함께 커진다. 별도 도트 화면이나 설명은 띄우지 않는다. 확대를 시작한 키는 놓은 뒤부터 회전에 쓴다. Esc로 장비 구도에 돌아오며 다시 확대해도 각도가 유지된다.
+- 수정체를 열거나 사진 확인 후 다음 판을 받으면 카메라가 실제 렌즈까지 한 번에 다가간다. 진행 중인 판으로 돌아올 때도 도착 즉시 고리를 조작한다. 이때 A는 첫 입력부터 고리를 돌린다.
+- Esc로 직접 축소하면 장비 구도를 유지한다. 렌즈 클릭이나 A, Enter로 다시 확대해도 고리 각도가 유지된다. 수동 확대에 쓴 키는 놓은 뒤부터 회전에 쓴다.
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 수정체 파일을 연다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 색이 바뀌고 끝에서 빛이 일렁인다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
 - 지금 사건은 세 판이다. 두 광선, 세 광선을 차례로 연결한 뒤 삼각 프리즘에서 갈라진 빛의 색을 맞춘다. 남겨 둔 세 판은 갈라지는 각도가 다른 프리즘 판, 굴절 벽 판, 프리즘에서 나온 빛을 굴절시키는 판이다.
@@ -233,7 +234,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `OptographerStation.MoveView`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-01 | `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
