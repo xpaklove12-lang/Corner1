@@ -47,6 +47,8 @@ namespace EyeMaze
         void Start()
         {
             _handover.Prepare();
+            // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
+            foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
         }
 
         void Update()
@@ -60,6 +62,9 @@ namespace EyeMaze
                 _monitorClock.text = _clock.text;
                 _minute = time.Minute;
             }
+            // 컴퓨터 화면을 보는 동안 마우스 왼쪽 단추를 누를 때마다 실제 마우스 클릭 소리를 낸다.
+            Mouse mouse = Mouse.current;
+            if (_terminal.activeSelf && mouse != null && mouse.leftButton.wasPressedThisFrame) GameSound.Play(SoundCue.DeskMouse);
             if (!_terminal.activeSelf || _messenger.InBriefing) return;
             Keyboard kb = Keyboard.current;
             if (kb == null || _openedFrame == Time.frameCount) return;
@@ -96,6 +101,8 @@ namespace EyeMaze
         {
             GameObject chat = _handover.Pending ? _handover.gameObject : _messenger.gameObject;
             if (_handover.Pending) _handover.Connect();
+            // 메신저 창이 뜨는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(chat, Strings.Get("case.net"), _messageIcon);
         }
 
@@ -114,6 +121,8 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
+            // 수사 사진 창이 뜨는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photos, Strings.Get("case.photos"), _photoIcon);
             _reader.ShowFiles();
         }
@@ -146,6 +155,8 @@ namespace EyeMaze
             }
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
+            // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
+            GameSound.Play(OpenCue(key));
             ShowWindow(_document, Strings.Get(key), _documentIcon);
             _title.text = _taskName.text;
             if (key == "case.profile") _taskName.text = Strings.Get("case.files");
@@ -162,7 +173,12 @@ namespace EyeMaze
         }
 
         /// <summary>현재 창과 작업 단추만 닫고 컴퓨터 바탕 화면은 유지한다.</summary>
-        public void CloseWindow() => HideWindows();
+        public void CloseWindow()
+        {
+            // 창이 닫히는 소리를 낸다.
+            GameSound.Play(SoundCue.DeskWindowClose);
+            HideWindows();
+        }
 
         /// <summary>통신을 마치면 단말 창을 닫고 옵토그래퍼로 복귀한다.</summary>
         public void Close()
@@ -181,6 +197,16 @@ namespace EyeMaze
             if (_current == _photos) _reader.HideFiles();
             _current.SetActive(false);
             _current = null;
+        }
+        /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
+        private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
+        /// <summary>바탕 화면에서 여는 항목에 맞는 소리 신호를 고른다. 항목의 글 키 key를 사용하며, 낼 신호를 반환한다.</summary>
+        private static SoundCue OpenCue(string key)
+        {
+            if (key == "case.bin") return SoundCue.DeskBinOpen;
+            if (key == "case.mail") return SoundCue.DeskMailOpen;
+            if (key == "case.files" || key == "case.profile") return SoundCue.DeskDocOpen;
+            return SoundCue.DeskDriveOpen;
         }
     }
 }

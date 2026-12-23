@@ -101,6 +101,8 @@ namespace EyeMaze
             _step = _fusion.StepEndingAt(stage);
             _view = View.Fragment;
             _status.text = Strings.Get("case.recover");
+            // 판독 결과가 컴퓨터에 도착하는 순간의 소리를 낸다.
+            GameSound.Play(SoundCue.EvidenceArrive);
             OpenResult();
         }
 
@@ -118,6 +120,8 @@ namespace EyeMaze
             if (!_search.CanContinue()) return;
             bool dispatch = Reading && _step >= 0 && !Dispatched;
             _view = View.Closed;
+            // 범행지를 넘기면 판독과 대조 동안 깔리던 음악을 줄여 끈다.
+            if (dispatch) InvestigationAmbience.EndMusic();
             if (dispatch) _desktop.Dispatch(_search.District);
             else _desktop.Close();
         }

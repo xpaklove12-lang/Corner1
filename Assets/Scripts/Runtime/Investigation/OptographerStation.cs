@@ -54,6 +54,8 @@ namespace EyeMaze
 
         void Update()
         {
+            // 컴퓨터 화면, 판독 화면, 장비 앞 가운데 어디를 들여다보는지 알려 방 소리와 음악의 크기를 맞춘다.
+            InvestigationAmbience.Focus(_terminal.activeSelf, _puzzle.InScope, _focused);
             if (_terminal.activeSelf) return;
             if (_moving)
             {

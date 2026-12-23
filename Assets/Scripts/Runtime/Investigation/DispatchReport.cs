@@ -71,6 +71,8 @@ namespace EyeMaze
         {
             if (_step == Step.OnAir || Time.unscaledTime < _next) return;
             _messenger.Append(Strings.Get("case.me") + " " + _reply.text);
+            // 답장을 보내는 소리를 낸다.
+            GameSound.Play(SoundCue.ChatSend);
             switch (_step)
             {
                 case Step.Check:

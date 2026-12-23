@@ -165,6 +165,8 @@ namespace EyeMaze
             else
             {
                 _sent = _page;
+                // 답장을 보내는 소리를 낸다.
+                GameSound.Play(SoundCue.ChatSend);
                 ReceivePage();
             }
         }
