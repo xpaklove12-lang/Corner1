@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace EyeMaze
 {
@@ -6,7 +7,7 @@ namespace EyeMaze
     public sealed class IrisScope : MonoBehaviour
     {
         [Header("렌즈 확대")]
-        [SerializeField] private EvidencePuzzle _puzzle;
+        [SerializeField] private Volume _lensFocus;
         [SerializeField, Min(.1f)] private float _zoomSeconds = .74f;
         [SerializeField, Range(.5f, 1f)] private float _lensFill = .8f;
         private float _zoom;
@@ -26,17 +27,16 @@ namespace EyeMaze
         {
             _open = false;
             _zoom = 0f;
+            _lensFocus.weight = 0f;
         }
 
-        /// <summary>고리의 표시 영역과 화면 크기에서 줌 진행률을 갱신하고 영상과 조작부에 적용할 배율과 이동 비율을 반환한다.</summary>
-        internal (float scale, float progress) Advance(RectTransform panel, RectTransform reference)
+        /// <summary>이동 시간을 반영해 렌즈의 투영 왜곡을 줄이고 화면 점유율과 진행률을 반환한다.</summary>
+        internal (float fill, float progress) Advance()
         {
             _zoom = Mathf.MoveTowards(_zoom, _open ? 1f : 0f, Time.unscaledDeltaTime / _zoomSeconds);
             float t = Mathf.SmoothStep(0f, 1f, _zoom);
-            RectTransform board = (RectTransform)_puzzle.transform;
-            float diameter = board.rect.height * board.localScale.y * reference.localScale.y * panel.parent.lossyScale.y;
-            float target = Mathf.Min(Screen.width, Screen.height) * _lensFill;
-            return (Mathf.Lerp(1f, Mathf.Max(1f, target / diameter), t), t);
+            _lensFocus.weight = t;
+            return (_lensFill, t);
         }
     }
 }

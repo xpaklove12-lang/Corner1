@@ -237,8 +237,8 @@ namespace EyeMaze
         /// <summary>화면 포인터 screen을 표시 중인 고리의 중심과 반지름 기준으로 바꿔 반환한다.</summary>
         private Vector2 BoardPoint(Vector2 screen)
         {
-            RectTransform board = (RectTransform)transform;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(board, screen, null, out Vector2 local);
+            RectTransform board = (RectTransform)_overlay.transform;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(board, screen, board.GetComponentInParent<Canvas>().worldCamera, out Vector2 local);
             return (local - board.rect.center) / _overlay.Radius;
         }
 

@@ -37,7 +37,7 @@ flowchart TD
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
-- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 윈도우 바탕 화면이 게임 화면을 채운다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
+- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
 - 수정체를 열거나 다음 판을 받으면 장비에 검은 홍채와 광선이 보인다. 렌즈를 누르거나 A 또는 Enter를 누르면 실제 장비의 금속 테두리와 고리가 함께 커진다. 별도 도트 화면이나 설명은 띄우지 않는다. 확대를 시작한 키는 놓은 뒤부터 회전에 쓴다. Esc로 장비 구도에 돌아오며 다시 확대해도 각도가 유지된다.
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 수정체 파일을 연다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 색이 바뀌고 끝에서 빛이 일렁인다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
@@ -202,14 +202,14 @@ flowchart TD
 
 ### 구성
 
-- `수사관 컴퓨터` 캔버스는 960×540 기준 Expand를 쓴다. `바탕 화면`의 DesktopWorkspace에서 화면 맞춤을 켜면 작업 영역을 최소 1160×720으로 유지하고, 창과 아이콘을 같은 비율로 확대한다. 가로세로 최소값은 가장 큰 창과 작업 표시줄이 함께 들어가도록 정한다.
-- `IrisScope`의 확대 시간과 렌즈 비율로 카메라 화각과 표시부를 한 중심에 맞춘다. 기존 관측부 프리팹은 설정을 제공하며 화면에 켜지지 않는다. 고리 그림과 드래그에서 `IrisOverlay.Radius`를 함께 쓴다.
-- 책상은 `Station.renderTexture` 1728×1024를 `옵토그래퍼 영상` 1296×768에 표시한다. 5:4에서 2.4:1까지 화면 가운데를 기준으로 필요한 부분을 보여 준다. 영상의 세로 크기를 바꿀 때는 착석과 근접 카메라의 수직 화각도 맞춰 렌즈, 모니터와 클릭 영역이 어긋나지 않게 한다.
-- 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 장비와 바탕 화면, 관측부, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
+- 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
+- 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
+- 착석 카메라 한 대에서 책상과 장비, CRT를 직접 렌더링한다. 모니터의 바탕색과 작업 표시줄은 `CrtSurface`의 곡률과 가장자리 밝기를 사용한다. 장비와 CRT의 입력은 각 월드 캔버스에서 카메라 위치에 따라 전환한다.
+- 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(검안서 포함), `파일 보내기`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
-- `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/Optographer.fbx`에 장비와 수사실, 개별 조작 부품이 있다. 착석 시점과 장비 근접 기준은 카메라 그룹에 둔다.
-- 조작부 아래에는 모니터 미리보기와 전원 표시부, 스위치가 있다. 착석과 근접 시점의 모니터 클릭 영역은 따로 둔다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Game 표`에 있다.
+- `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `OptographerPaint`에 장비 표면, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
+- 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Game 표`에 있다.
 - 시스템의 CaseMessageFeed에서 첫 수신 대기, 문장 사이 간격, 글자당 표시 시간과 입력 표시의 점 간격을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계 창과 내부망 창의 대화 스크롤은 각각 세로 ScrollRect와 CaseChatLog를 사용한다. 씬 기준 본문 높이는 인계 창 344, 내부망과 출동 협의 창 329다. 출동 보고의 입력 가림막은 내부망 창의 제목 줄 아래만 덮고, 대화 본문과 기록 이동 단추를 제외한다.
 - 수사실의 픽셀 수와 명암은 `BureauDither.mat`, 장비와 확대 화면의 렌즈는 `Specimen.mat`, 사진은 `Optogram.mat`에서 조절한다. 사진은 216칸 격자에서 아홉 단계 명암을 사용한다. 판독문과 지도에는 사진 필터를 적용하지 않는다.
 - `CaseGalmuri.asset`은 표시부와 수사 기록의 한글을 미리 담은 도트 글꼴이다. 메신저에서 자유롭게 입력하는 문자는 `CaseChat.asset`이 보충한다.
@@ -233,7 +233,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-01 | `OptographerStation.MoveView`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseChatLog.Show` |
 | CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
