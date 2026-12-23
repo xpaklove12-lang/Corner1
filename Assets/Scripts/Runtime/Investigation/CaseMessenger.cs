@@ -180,7 +180,8 @@ namespace EyeMaze
         private void ShowOffer()
         {
             _attachment.text = Strings.Get(Current.File + ".file");
-            _decline.SetActive(Current.Receipt == Receipt.Offered);
+            // 검안서는 신원 확정에 꼭 필요하므로 거절할 수 없다.
+            _decline.SetActive(Current.Receipt == Receipt.Offered && Current.File != AUTOPSY);
             _action.text = Strings.Get(Current.Receipt == Receipt.Saved ? "case.view" :
                 Current.Receipt == Receipt.Rejected ? "case.retry" : "case.accept");
         }
