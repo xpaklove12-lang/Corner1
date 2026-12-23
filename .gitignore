@@ -43,3 +43,6 @@ InsideTheEyes.slnx
 .copilot/
 999 Attachments 📎/
 .typelog/
+
+# Local Steam development only
+steam_appid.txt

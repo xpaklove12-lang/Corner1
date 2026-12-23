@@ -8,6 +8,7 @@
 
 | 접두어 | 파일 | 다루는 것 |
 |--------|------|-----------|
+| `STEAM` | [`steam.md`](steam.md) | Steam 연결과 업적 해제 |
 | `CASE` | [`investigation.md`](investigation.md) | 옵토그래퍼 수사실과 홍채 판독, 사진 지도와 내부망 통신, 시신 수색과 신원 확인 |
 | `OPEN` | [`opening.md`](opening.md) | 시작 독백, 초인종, 문 앞 안내, 첫 손님 입장 |
 | `FIELD` | [`field.md`](field.md) | 필드 인물 전신, 걷기·앉기·퇴장, NPC 테두리 |
