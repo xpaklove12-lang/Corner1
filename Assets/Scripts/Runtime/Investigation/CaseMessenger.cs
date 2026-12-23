@@ -236,12 +236,12 @@ namespace EyeMaze
                     break;
                 case Receipt.Saved:
                     if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
-                    else Preview(Current.File, false);
+                    else _desktop.OpenNotepad(Current.File);
                     break;
             }
         }
 
-        /// <summary>수신 문서와 전송 목록을 닫아 현재 대화로 돌아가며 창을 닫아도 되면 false를 반환한다.</summary>
+        /// <summary>전송 미리보기와 전송 목록을 닫아 현재 대화로 돌아가며 창을 닫아도 되면 false를 반환한다.</summary>
         internal bool Dismiss()
         {
             if (!_viewer.activeSelf && !_picker.activeSelf) return false;
@@ -249,7 +249,7 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>열려 있는 수신 문서나 파일 선택 창을 닫는다.</summary>
+        /// <summary>열려 있는 전송 미리보기나 파일 선택 창을 닫는다.</summary>
         public void Back()
         {
             _viewer.SetActive(false);
@@ -277,18 +277,18 @@ namespace EyeMaze
         {
             if (_transfer != Transfer.Idle) return;
             _picker.SetActive(false);
-            Preview(index < _received.Count ? _received[index] : _reader.FileAt(index - _received.Count), true);
+            Preview(index < _received.Count ? _received[index] : _reader.FileAt(index - _received.Count));
         }
 
-        /// <summary>자료 식별자 id의 본문을 열고 outgoing에 따라 수신인과 보내기 버튼을 표시한다.</summary>
-        private void Preview(string id, bool outgoing)
+        /// <summary>전송할 자료 id의 본문과 현재 수신인을 확인 창에 표시한다.</summary>
+        private void Preview(string id)
         {
             _preview = id;
             bool report = _received.Contains(id);
-            _caption.text = outgoing ? Strings.Get("case.to") + "   " + Name : Strings.Get("case.notepad");
+            _caption.text = Strings.Get("case.to") + "   " + Name;
             _fileTitle.text = report ? _reader.Day.Text(id + ".file") : Flags.TitleOf(id) + ".txt";
             _fileBody.text = report ? _reader.Day.Text(id + ".body") : _reader.TextOf(id);
-            _confirm.SetActive(outgoing);
+            _confirm.SetActive(true);
             _viewer.SetActive(true);
             _fileBody.ForceMeshUpdate();
             _pager.SetActive(_fileBody.textInfo.pageCount > 1);

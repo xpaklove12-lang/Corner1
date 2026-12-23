@@ -149,7 +149,8 @@ flowchart TD
 컴퓨터에서 사진, 내부망 메신저, 신원 확인과 문서 창을 함께 띄워 놓고 견줄 수 있다. 모니터 안의 기본 글자 크기는 최소 18이다. 창은 처음에 왼쪽 아이콘 열과 아래 작업 표시줄을 제외한 영역 중앙에 놓인다. 바탕 화면 프리팹도 중앙을 기준으로 1160×814 작업 영역을 표시한다.
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
-- 작업 표시줄에는 연 순서대로 창마다 폭 144의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
+- 작업 표시줄에는 연 순서대로 일반 창은 폭 144, 메모장은 폭 102의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
+- 소포 조사기록, 감식 소견서, 검안서는 각각 독립된 메모장으로 열린다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 쪽이 앞으로 오고, 메모장에서 Esc를 누르면 해당 창만 닫힌다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
 - 새 사진을 받으면 사진 창이 맨 앞에 온다. 판독 중이 아닐 때 사진 창의 닫기는 그 창만 닫는다.
 - 신원 확인 창을 연 채 검안서를 받으면 특징이 바로 적힌다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
@@ -185,7 +186,7 @@ flowchart TD
 
 ### 문서 쪽 넘김 (CASE-14)
 
-메신저에서 연 문서가 한 쪽을 넘으면 아래에 이전, 다음 단추와 쪽 번호가 나온다. 한 쪽짜리 문서에는 나오지 않고, 문서를 열면 늘 첫 쪽부터 보인다.
+여러 쪽인 문서는 아래에 이전과 다음 단추가 나온다. 메모장은 제목 줄에, 전송 미리보기는 아래에 쪽 번호를 표시한다. 닫은 문서를 새로 열면 첫 쪽부터 보인다.
 
 ### 마지막 판의 분광과 굴절 (CASE-08)
 
@@ -209,7 +210,7 @@ flowchart TD
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 인계, 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
-- 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(검안서 포함), `파일 보내기`도 따로 연다.
+- 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(전송 미리보기), `파일 보내기`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `OptographerPaint`에 장비 표면, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
 - 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 인계 창, 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 인계 창에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Game 표`에 있다.
@@ -251,9 +252,9 @@ flowchart TD
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches` |
-| CASE-14 | `CaseMessenger.TurnPage` |
+| CASE-14 | `CaseMessenger.TurnPage`, `CaseNotepad.ShowPage` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-22 | `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -29,6 +30,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+        [SerializeField] private CaseNotepad[] _notepads;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
         [SerializeField] private GameObject _openEvidence;
@@ -49,11 +51,17 @@ namespace EyeMaze
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
-        private DesktopWindow[] Windows => new[] { _handoverWindow, _messengerWindow, _photoWindow, _identityWindow, _documentWindow };
+        private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
 
         void Awake()
         {
-            foreach (DesktopWindow window in Windows) window.TaskPressed += SelectTask;
+            _windows.AddRange(new[] { _handoverWindow, _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            foreach (CaseNotepad pad in _notepads)
+            {
+                pad.Bind(this);
+                _windows.Add(pad.Window);
+            }
+            foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
 
         /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
@@ -94,6 +102,7 @@ namespace EyeMaze
                 if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
                 else if (Front == _messengerWindow && _messenger.Dismiss()) return;
+                else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
             }
@@ -162,7 +171,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
         private void MarkFront()
         {
-            foreach (DesktopWindow window in Windows) window.SetFront(window == Front);
+            foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
             EventSystem.current.SetSelectedGameObject(null);
         }
 
@@ -227,6 +236,19 @@ namespace EyeMaze
             // 신원 확인 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
+        }
+
+        /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
+        internal void OpenNotepad(string id)
+        {
+            CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
+                ?? _notepads.First(item => !item.Window.IsOpen);
+            string fileName = Day.Text(id + ".file");
+            GameSound.Play(SoundCue.DeskDocOpen);
+            bool reopen = pad.Window.IsOpen;
+            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
+            ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
+            if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
         }
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>
