@@ -27,7 +27,6 @@ namespace EyeMaze
         private float _distance;
         private bool _focused;
         private bool _moving;
-        private bool _openScopeOnArrival;
 
         [Header("장비와 내부망 단말")]
         [SerializeField] private GameObject _terminal;
@@ -61,8 +60,13 @@ namespace EyeMaze
                 MoveView();
                 return;
             }
+            if (_focused && _puzzle.InScope)
+            {
+                ZoomLens();
+                return;
+            }
             Keyboard kb = Keyboard.current;
-            if (kb == null || _puzzle.Browsing || _puzzle.InScope) return;
+            if (kb == null || _puzzle.Browsing) return;
             if (_focused && _desktop.AwaitingHandover && kb.enterKey.wasPressedThisFrame)
             {
                 _desktop.OpenMonitor();
@@ -95,11 +99,32 @@ namespace EyeMaze
             _moving = false;
             _room.SetActive(!_focused);
             EnableControls(_focused);
-            if (_openScopeOnArrival)
+        }
+
+        /// <summary>렌즈 중심과 근접 기준의 배율로 카메라 화각과 조작부 위치를 맞추고 이동 중 다른 버튼을 잠근다.</summary>
+        private void ZoomLens()
+        {
+            var (scale, t) = _puzzle.Scope.Advance(_panel, _closePanel);
+            RectTransform video = (RectTransform)_panel.parent;
+            RectTransform board = (RectTransform)_puzzle.transform;
+            Vector2 center = _panel.InverseTransformPoint(board.TransformPoint(board.rect.center));
+            Vector2 focus = _closePanel.anchoredPosition + Vector2.Scale(center, _closePanel.localScale);
+            Vector2 offset = focus * (scale * t);
+            _panel.localScale = _closePanel.localScale * scale;
+            _panel.anchoredPosition = _closePanel.anchoredPosition * scale - offset;
+
+            // 같은 투영 중심을 써야 기존 영상의 금속 테두리와 고리가 함께 움직인다.
+            float halfAngle = _closeView.fieldOfView * Mathf.Deg2Rad * .5f;
+            _lensCamera.fieldOfView = 2f * Mathf.Atan(Mathf.Tan(halfAngle) / scale) * Mathf.Rad2Deg;
+            _lensCamera.ResetProjectionMatrix();
+            if (t > 0f)
             {
-                _openScopeOnArrival = false;
-                _puzzle.EnterScope();
+                Matrix4x4 projection = _lensCamera.projectionMatrix;
+                projection.m02 += 2f * offset.x / video.rect.width;
+                projection.m12 += 2f * offset.y / video.rect.height;
+                _lensCamera.projectionMatrix = projection;
             }
+            _back.SetActive(!_puzzle.InScope);
         }
 
         /// <summary>enabled가 참일 때만 장비의 판독, 단서 열람, 스위치 입력과 자리 복귀를 허용한다.</summary>
@@ -115,7 +140,7 @@ namespace EyeMaze
         /// <summary>현재 위치에서 반대편으로 카메라 이동을 시작하고 이동 중 조작을 잠근다.</summary>
         public void ChangeView()
         {
-            if (_moving) return;
+            if (_moving || _puzzle.InScope) return;
             _focused = !_focused;
             _moving = true;
             _room.SetActive(false);
@@ -125,6 +150,11 @@ namespace EyeMaze
         /// <summary>컴퓨터 사용 중에는 고리 입력과 책상의 버튼을 잠그고 자료 수신과 열람은 유지한다.</summary>
         internal void UseComputer()
         {
+            if (_puzzle.InScope)
+            {
+                _puzzle.Scope.ResetZoom();
+                ZoomLens();
+            }
             _input.blocksRaycasts = false;
             _puzzle.enabled = false;
             _reader.enabled = true;
@@ -138,18 +168,16 @@ namespace EyeMaze
             if (!_moving && !_puzzle.InScope) _desktop.OpenMonitor();
         }
 
-        /// <summary>현재 책상 구도를 복원한다. openScope가 참이면 근접 구도로 이동한 뒤 눈 퍼즐을 전체 화면에 연다.</summary>
+        /// <summary>현재 책상 구도를 복원한다. openScope가 참이면 현재 판이 보이는 장비 구도로 이동한다.</summary>
         internal void Resume(bool openScope = false)
         {
             _terminal.SetActive(false);
             if (openScope && !_focused)
             {
-                _openScopeOnArrival = true;
                 ChangeView();
                 return;
             }
             EnableControls(_focused);
-            if (openScope) _puzzle.EnterScope();
         }
     }
 }

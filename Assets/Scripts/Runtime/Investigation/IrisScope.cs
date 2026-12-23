@@ -1,104 +1,42 @@
-using System.Text.RegularExpressions;
-
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
-
-using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>전체 화면 렌즈에 현재 퍼즐을 확대해 표시하고 원형 고리의 마우스 입력을 전달한다.</summary>
-    public sealed class IrisScope : BaseMeshEffect, IPointerDownHandler, IDragHandler, IEndDragHandler, IScrollHandler
+    /// <summary>기존 장비의 렌즈에 적용할 확대 상태와 투영 배율을 관리한다.</summary>
+    public sealed class IrisScope : MonoBehaviour
     {
-        [Header("관측 화면")]
+        [Header("렌즈 확대")]
         [SerializeField] private EvidencePuzzle _puzzle;
-        [SerializeField] private IrisOverlay _overlay;
-        [SerializeField] private TMP_Text _stage;
-        [SerializeField] private TMP_Text _ring;
-        [SerializeField] private TMP_Text _hint;
-        private string _lastHint;
-        private int _shownRing;
-        private bool _picked;
-        private float _angle;
+        [SerializeField, Min(.1f)] private float _zoomSeconds = .74f;
+        [SerializeField, Range(.5f, 1f)] private float _lensFill = .8f;
+        private float _zoom;
+        private bool _open;
 
-        /// <summary>관측 화면 mesh의 각 꼭짓점을 고리 반지름에 맞춘 UV로 바꿔 화면 비율과 무관하게 홍채를 원형으로 그린다.</summary>
-        public override void ModifyMesh(VertexHelper mesh)
+        internal bool InScope => _open || _zoom > 0f;
+        internal bool IsZooming => _open ? _zoom < 1f : _zoom > 0f;
+
+        /// <summary>기존 렌즈를 향해 카메라가 접근하도록 확대 목표를 설정한다.</summary>
+        internal void Open() => _open = true;
+
+        /// <summary>현재 고리 위치를 유지하고 카메라의 목표를 원래 책상 구도로 돌린다.</summary>
+        internal void Close() => _open = false;
+
+        /// <summary>장비 시점에서 벗어날 때 진행 중인 확대와 축소 상태를 해제한다.</summary>
+        internal void ResetZoom()
         {
-            if (!IsActive() || !_overlay) return;
-            float diameter = _overlay.Radius * 2f;
-            if (diameter <= 0f) return;
-            Vector2 center = graphic.rectTransform.rect.center;
-            UIVertex vertex = default;
-            for (int i = 0; i < mesh.currentVertCount; i++)
-            {
-                mesh.PopulateUIVertex(ref vertex, i);
-                vertex.uv0 = ((Vector2)vertex.position - center) / diameter + Vector2.one * .5f;
-                mesh.SetUIVertex(vertex, i);
-            }
+            _open = false;
+            _zoom = 0f;
         }
 
-        /// <summary>진행 중인 dial을 전체 화면에 표시하고 단계와 입력 상태를 동기화한다.</summary>
-        internal void Open(IrisDial dial)
+        /// <summary>고리의 표시 영역과 화면 크기에서 줌 진행률을 갱신하고 영상과 조작부에 적용할 배율과 이동 비율을 반환한다.</summary>
+        internal (float scale, float progress) Advance(RectTransform panel, RectTransform reference)
         {
-            _picked = false;
-            _shownRing = 0;
-            gameObject.SetActive(true);
-            Refresh(dial);
+            _zoom = Mathf.MoveTowards(_zoom, _open ? 1f : 0f, Time.unscaledDeltaTime / _zoomSeconds);
+            float t = Mathf.SmoothStep(0f, 1f, _zoom);
+            RectTransform board = (RectTransform)_puzzle.transform;
+            float diameter = board.rect.height * board.localScale.y * reference.localScale.y * panel.parent.lossyScale.y;
+            float target = Mathf.Min(Screen.width, Screen.height) * _lensFill;
+            return (Mathf.Lerp(1f, Mathf.Max(1f, target / diameter), t), t);
         }
-
-        /// <summary>현재 dial의 고리 배치와 선택한 고리 번호를 전체 화면에 반영한다.</summary>
-        internal void Refresh(IrisDial dial)
-        {
-            if (!gameObject.activeSelf) return;
-            _overlay.Show(dial);
-            if (_shownRing == _puzzle.Ring) return;
-            _shownRing = _puzzle.Ring;
-            _stage.text = string.Format(Strings.Get("case.victim"), _puzzle.Plate, _puzzle.PlateCount);
-            _ring.text = $"RING  {_shownRing:00}";
-        }
-
-        void LateUpdate()
-        {
-            if (!Application.IsPlaying(gameObject)) return;
-            if (_lastHint == _puzzle.Hint) return;
-            _lastHint = _puzzle.Hint;
-            _hint.text = Regex.Replace(_lastHint, @"[^\s<>]*[가-힣][^\s<>]*", "<nobr>$0</nobr>");
-        }
-
-        /// <summary>포인터 data를 화면에 그려진 고리와 같은 반지름 단위의 렌즈 좌표로 변환한다.</summary>
-        private Vector2 LocalPoint(PointerEventData data)
-        {
-            RectTransform board = (RectTransform)_overlay.transform;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(board, data.position, data.pressEventCamera, out Vector2 point);
-            return point / _overlay.Radius;
-        }
-
-        /// <summary>누른 지점 data에 해당하는 고리를 선택하고 기준 각도를 기록한다.</summary>
-        public void OnPointerDown(PointerEventData data)
-        {
-            Vector2 p = LocalPoint(data);
-            _picked = _puzzle.Pick(p.magnitude);
-            _angle = Mathf.Atan2(p.x, p.y) * Mathf.Rad2Deg;
-        }
-
-        /// <summary>드래그 좌표 data에서 회전량을 구해 반영한 칸만큼 기준 각도를 갱신한다.</summary>
-        public void OnDrag(PointerEventData data)
-        {
-            if (!_picked) return;
-            Vector2 p = LocalPoint(data);
-            float current = Mathf.Atan2(p.x, p.y) * Mathf.Rad2Deg;
-            _angle += _puzzle.Drag(Mathf.DeltaAngle(_angle, current));
-        }
-
-        /// <summary>포인터 data의 드래그 종료를 전달해 고리 조작을 마친다.</summary>
-        public void OnEndDrag(PointerEventData data)
-        {
-            _picked = false;
-            _puzzle.EndDrag();
-        }
-
-        /// <summary>휠 입력 data의 방향에 따라 선택한 고리를 한 칸 회전한다.</summary>
-        public void OnScroll(PointerEventData data) => _puzzle.Turn(data.scrollDelta.y < 0 ? -1 : 1);
     }
 }
