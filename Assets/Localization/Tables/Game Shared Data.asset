@@ -4019,6 +4019,30 @@ MonoBehaviour:
     m_Key: case.matchRunning
     m_Metadata:
       m_Items: []
+  - m_Id: 56524434944000
+    m_Key: case.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56524472692736
+    m_Key: day2.case.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256149594112
+    m_Key: case.notSearched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091584
+    m_Key: case.range0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091585
+    m_Key: case.range1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091586
+    m_Key: case.range2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

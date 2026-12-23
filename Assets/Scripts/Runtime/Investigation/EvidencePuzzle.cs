@@ -9,9 +9,6 @@ namespace EyeMaze
     public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler, IScrollHandler
     {
         [Header("빛 연결")]
-        [SerializeField] private IrisBeamStage[] _stages;
-        [Tooltip("이번 사건에서 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
-        [SerializeField, Min(1)] private int _plates = 3;
         [SerializeField] private IrisOverlay _overlay;
         [SerializeField] private IrisScope _scope;
         [SerializeField] private EvidenceReader _reader;
@@ -19,7 +16,6 @@ namespace EyeMaze
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private MemoryGlimpse _glimpse;
         [SerializeField] private TMP_Text _status;
-        [SerializeField] private string[] _instructions;
 
         [Header("조작과 연출 시간")]
         [SerializeField, Min(0.05f)] private float _repeat = 0.24f;
@@ -44,7 +40,7 @@ namespace EyeMaze
 
         internal float DialAngle => _dial.ShownTurn(_dial.Selected) * _dial.Step;
         internal int Ring => _dial.Selected + 1;
-        internal int PlateCount => Mathf.Min(_stages.Length, _plates);
+        internal int PlateCount => _reader.Day.Plates;
         internal int Plate => Mathf.Min(_index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
         internal bool CanStartReading => !Browsing && !_reader.Reading && !Finished &&
@@ -79,11 +75,11 @@ namespace EyeMaze
         /// <summary>현재 판의 배치를 읽어 조작 상태와 안내 문구를 되돌린다.</summary>
         private void Begin()
         {
-            _dial = new IrisDial(_stages[_index]);
+            _dial = new IrisDial(_reader.Day.Stages[_index]);
             _held = 0;
             _untilRepeat = 0f;
             _dragging = _solved = _glimpsed = false;
-            _guide = _instructions[_index];
+            _guide = _reader.Day.Instructions[_index];
             _status.text = Strings.Get(_guide);
             _overlay.Show(_dial);
         }
@@ -283,7 +279,7 @@ namespace EyeMaze
         /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
         private void GuideRefraction()
         {
-            string next = _instructions[_index];
+            string next = _reader.Day.Instructions[_index];
             if (_dial.Rays[0].Split)
                 next = _dial.Lit[0] && _dial.Lit[2] ? "case.refract.turn" : "case.refract.sides";
             if (next == _guide) return;
@@ -294,7 +290,7 @@ namespace EyeMaze
         /// <summary>첫 판에서 빛의 도달 거리와 표적 상태를 읽고 고리 전환과 가림막 안내를 갱신한다.</summary>
         private void GuideFirstPlate()
         {
-            string next = _instructions[0];
+            string next = _reader.Day.Instructions[0];
             for (int i = 0; i < _dial.RayCount; i++)
             {
                 IrisBeamPath ray = _dial.Rays[i];

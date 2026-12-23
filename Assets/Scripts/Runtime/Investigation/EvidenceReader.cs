@@ -11,14 +11,13 @@ namespace EyeMaze
         private enum View { Closed, Fragment }
 
         [Header("기억 조각")]
-        [SerializeField] private FlagDefinitions _definitions;
         [SerializeField] private PupilVoice _voice;
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
         [SerializeField] private MemoryGlimpse _glimpse;
 
         [Header("사건")]
-        [SerializeField] private IdentityCase _case;
+        [SerializeField] private CaseCalendar _calendar;
 
         [Header("판독 결과 창")]
         [SerializeField] private CaseDesktop _desktop;
@@ -42,8 +41,9 @@ namespace EyeMaze
 
         internal int PhotoCount { get; private set; }
         internal bool SiteFound => _fusion.Made.Count > 0;
-        internal string Site => _case.Site;
-        internal int AttemptsLeft => _case.Attempts - _misses;
+        internal CaseDay Day => _calendar.Today;
+        internal string Site => Day.Identity.Site;
+        internal int AttemptsLeft => Day.Identity.Attempts - _misses;
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool Reading => _view != View.Closed;
@@ -52,7 +52,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            Flags.LoadDefinitions(_definitions);
+            Flags.LoadDefinitions(Day.Records);
         }
 
         void Update()
@@ -91,7 +91,7 @@ namespace EyeMaze
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
-            _title.text = Strings.Get("case.photos") + "  -  03-1111";
+            _title.text = Strings.Get("case.photos") + "  -  " + Day.Number;
             _caption.text = Strings.Get(Reading ? "case.recover" : "case.archive");
             if (FileCount == 0) _body.text = "";
             _search.Refresh();

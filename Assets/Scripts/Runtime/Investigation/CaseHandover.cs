@@ -12,7 +12,6 @@ namespace EyeMaze
     public sealed class CaseHandover : MonoBehaviour
     {
         internal const string CONTACT = "case.brief";
-        private const int ATTACHMENT = 5;
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
@@ -48,15 +47,16 @@ namespace EyeMaze
         [SerializeField, Min(.1f)] private float _receiveSeconds = 1.2f;
         private float _elapsed;
 
-        private bool Receiving => _sent == ATTACHMENT && !_typing && _elapsed < _receiveSeconds;
-        internal bool ProfileReceived => _sent == ATTACHMENT && _arrived.Length > 0;
+        private CaseDay Day => _desktop.Day;
+        private bool Receiving => _sent == Day.Replies && !_typing && _elapsed < _receiveSeconds;
+        internal bool ProfileReceived => _sent == Day.Replies && _arrived.Length > 0;
         internal bool Pending => !_display.activeSelf;
 
         /// <summary>첫 접속 전 책상 화면과 인계 창에 같은 연락 문구와 수신 파일명을 준비한다.</summary>
         internal void Prepare()
         {
-            _filename.text = Strings.Get(CONTACT + ".file");
-            _profileName.text = Strings.Get("case.profile");
+            _filename.text = Day.Text(CONTACT + ".file");
+            _profileName.text = Day.Text("case.profile");
             ShowPage();
         }
 
@@ -74,7 +74,7 @@ namespace EyeMaze
             _typing = true;
             _arrived = "";
             ShowPage();
-            _feed.Enqueue(CONTACT, Strings.Get(CONTACT + ".line" + _sent), (line, duration) =>
+            _feed.Enqueue(CONTACT, Day.Text(CONTACT + ".line" + _sent), (line, duration) =>
             {
                 _arrived += (_arrived.Length == 0 ? "" : "\n") + line;
                 _history.Add(CaseChatLog.Incoming(Strings.Get(CONTACT), line));
@@ -105,29 +105,29 @@ namespace EyeMaze
             else if (keys.leftArrowKey.wasPressedThisFrame) Previous();
         }
 
-        /// <summary>인계를 끝내고 통신 창을 처음 열 때 강연수의 메시지와 실제로 보낸 고정 답장을 시간순으로 반환한다.</summary>
-        internal static IEnumerable<string> CompletedMessages()
+        /// <summary>인계를 끝내고 통신 창을 처음 열 때 강연수의 메시지와 실제로 보낸 고정 답장을 그날의 사건 day에서 찾아 시간순으로 반환한다.</summary>
+        internal static IEnumerable<string> CompletedMessages(CaseDay day)
         {
             string sender = Strings.Get(CONTACT);
-            for (int page = 0; page <= ATTACHMENT; page++)
+            for (int page = 0; page <= day.Replies; page++)
             {
-                foreach (string line in Strings.Get(CONTACT + ".line" + page).Split('\n'))
+                foreach (string line in day.Text(CONTACT + ".line" + page).Split('\n'))
                     yield return CaseChatLog.Incoming(sender, line);
-                if (page < ATTACHMENT)
-                    yield return CaseChatLog.Outgoing(Strings.Get(CONTACT + ".reply" + page));
+                if (page < day.Replies)
+                    yield return CaseChatLog.Outgoing(day.Text(CONTACT + ".reply" + page));
             }
-            yield return Strings.Get("case.saved") + "   " + Strings.Get("case.profile");
-            yield return Strings.Get("case.saved") + "   " + Strings.Get(CONTACT + ".file");
+            yield return Strings.Get("case.saved") + "   " + day.Text("case.profile");
+            yield return Strings.Get("case.saved") + "   " + day.Text(CONTACT + ".file");
         }
 
         /// <summary>보낸 답장 수와 수신 상태로 인계 진행 안내, 다음 답장과 첨부 파일을 갱신한다.</summary>
         private void ShowPage()
         {
-            bool file = _sent == ATTACHMENT && !_typing;
+            bool file = _sent == Day.Replies && !_typing;
             _headline.text = Strings.Get("case.chatProgress");
             _previewMessage.text = _arrived.Length == 0 ? Strings.Get(_started ? "case.typing" : "case.invite") : _arrived;
             _draft.maxVisibleCharacters = int.MaxValue;
-            _draft.text = Strings.Get(_typing ? "case.typing" : file ? "case.brief.target" : CONTACT + ".reply" + _sent);
+            _draft.text = Day.Text(_typing ? "case.typing" : file ? "case.brief.target" : CONTACT + ".reply" + _sent);
             _action.text = Strings.Get(_typing ? "case.chatReceiving" : !file ? "case.brief.send" :
                 Receiving ? "case.receiving" : "case.view");
             _state.text = Strings.Get(_typing ? "case.chatWaiting" : !file ? "case.brief.enter" :
@@ -152,7 +152,7 @@ namespace EyeMaze
                 return;
             }
             if (!_advance.interactable) return;
-            if (_sent == ATTACHMENT)
+            if (_sent == Day.Replies)
             {
                 _preview.SetActive(false);
                 _previewTask.SetActive(false);

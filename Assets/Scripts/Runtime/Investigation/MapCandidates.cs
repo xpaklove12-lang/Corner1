@@ -7,10 +7,12 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>받은 사진과 맞는 구역을 관할도에서 하나씩 검색해 핀으로 추려내고, 마지막 후보의 시설 기록 가운데 하나를 고르게 한다.</summary>
+    /// <summary>사진마다 있을 만한 범위를 관할도에 흩어 칠한 뒤 앞 사진과 겹치지 않는 곳을 지워 좁히고, 끝까지 남은 곳에 꽂은 후보 가운데 하나를 고르게 한다.</summary>
     public sealed class MapCandidates : MonoBehaviour
     {
         private const int NONE = -1;
+        // 지우는 시간 가운데 조각 하나의 색이 바뀌어 있는 비율
+        private const float ERASE_FLASH = 0.2f;
 
         /// <summary>후보 하나를 보여 주는 시설 기록 줄</summary>
         [Serializable]
@@ -54,11 +56,11 @@ namespace EyeMaze
         }
 
         [Header("후보")]
-        [SerializeField] private IdentityCase _case;
+        [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private GameObject _panel;
         [Tooltip("사건의 후보와 같은 순서")]
         [SerializeField] private Entry[] _entries;
-        [Tooltip("사진과 맞을 수 있는 구역마다 하나씩")]
+        [Tooltip("후보가 있는 구역마다 하나씩")]
         [SerializeField] private Pin[] _pins;
 
         [Header("지도 표시")]
@@ -69,38 +71,85 @@ namespace EyeMaze
         [Tooltip("시신을 찾은 구역의 색")]
         [SerializeField] private Color32 _siteColor = new Color32(232, 32, 32, 200);
 
+        [Tooltip("범위를 그리는 구역 한 칸의 점 수")]
+        [SerializeField, Range(4, 36)] private int _dotsPerBlock = 24;
+        [Tooltip("두 사진의 범위가 겹쳐 남는 곳의 색")]
+        [SerializeField] private Color32 _overlapColor = new Color32(0, 150, 255, 180);
+        [Tooltip("한 사진의 범위에만 든 곳의 색")]
+        [SerializeField] private Color32 _outsideColor = new Color32(0, 150, 255, 75);
+        [Tooltip("겹치지 않아 지워지는 순간의 색")]
+        [SerializeField] private Color32 _eraseColor = new Color32(90, 90, 105, 170);
+        [Tooltip("범위의 테두리 색")]
+        [SerializeField] private Color32 _edgeColor = new Color32(0, 90, 220, 255);
+        [Tooltip("테두리의 두께. 구역 한 칸이 1이다")]
+        [SerializeField, Min(0f)] private float _edgeWidth = 0.08f;
+
         [Header("검색 연출")]
-        [Tooltip("남은 구역을 모두 살피는 시간")]
-        [SerializeField, Min(0.1f)] private float _searchSeconds = 2.4f;
-        [Tooltip("지금 살피는 구역의 색")]
-        [SerializeField] private Color32 _checkColor = new Color32(0, 70, 220, 210);
+        [Tooltip("큰 지도에서 검색하는 동안 보이는 진행 막대")]
+        [SerializeField] private GameObject _progressBar;
+        [SerializeField] private Image _progressFill;
+        [Tooltip("사진 한 장의 범위를 모두 칠하는 시간")]
+        [SerializeField, Min(0.1f)] private float _sweepSeconds = 1.4f;
+        [Tooltip("앞 사진과 겹치지 않는 범위를 모두 지우는 시간. 첫 사진에는 지울 것이 없다")]
+        [SerializeField, Min(0.1f)] private float _eraseSeconds = 1f;
+        [Tooltip("범위를 다 칠한 뒤와 다 지운 뒤에 멈추는 시간")]
+        [SerializeField, Min(0f)] private float _holdSeconds = 0.4f;
+        [Tooltip("핀을 하나 꽂고 다음 핀을 꽂기까지의 시간")]
+        [SerializeField, Min(0.01f)] private float _pinSeconds = 0.25f;
         private Texture2D _texture;
-        private bool[] _open;
-        private int[] _order;
-        private int _checked;
-        private int _photos;
-        private bool _last;
+        private Color32[] _dots;
+        // 사진마다 점 하나가 범위의 테두리에서 들어온 깊이와 칠하는 차례, 지우는 차례.
+        private float[][] _depths;
+        private float[][] _orders;
+        private float[][] _erases;
         private float _elapsed;
         private bool[] _searched;
         private int _pick = NONE;
 
         internal event Action Changed;
 
+        private IdentityCase Case => _calendar.Today.Identity;
         internal bool Picked => _pick != NONE;
-        internal string Block => Picked ? _case.BlockOf(_pick) : null;
-        internal int Remaining { get; private set; }
+        internal string Block => Picked ? Case.BlockOf(_pick) : null;
         internal bool Searching { get; private set; }
-        internal int Searched { get; private set; }
         internal bool Final { get; private set; }
-        internal float Progress => Mathf.Clamp01(_elapsed / _searchSeconds);
+        internal int Count => Case.CandidateCount;
+        internal float Progress => Mathf.Clamp01(_elapsed / (RangesEnd + Count * _pinSeconds));
+        /// <summary>지금 범위를 칠하거나 지우는 사진의 번호. 범위를 모두 좁혀 핀을 꽂는 중이면 사진 수와 같다.</summary>
+        internal int Photo
+        {
+            get
+            {
+                int photo = 0;
+                while (photo < Case.RangeCount && _elapsed >= StartOf(photo + 1)) photo++;
+                return photo;
+            }
+        }
+        private float RangesEnd => StartOf(Case.RangeCount);
 
-        /// <summary>구역 하나가 한 점인 지도 텍스처와 빈 수색 기록을 준비한다. 지도 화면이 꺼져 있어도 처음 쓸 때 한 번 실행된다.</summary>
+        /// <summary>검색을 시작하고 사진 번호 photo의 범위를 칠하기까지의 시간을 반환한다. 첫 사진은 지우는 시간이 없다.</summary>
+        private float StartOf(int photo) => photo == 0 ? 0f
+            : photo * (_sweepSeconds + _holdSeconds) + (photo - 1) * (_eraseSeconds + _holdSeconds);
+
+        /// <summary>관할도의 점마다 사진별 범위의 깊이와 차례를 재어 두고, 지도 텍스처와 빈 수색 기록을 준비한다. 지도 화면이 꺼져 있어도 처음 쓸 때 한 번 실행된다.</summary>
         private void Initialize()
         {
             _searched = new bool[_entries.Length];
-            _open = new bool[_blocks.x * _blocks.y];
-            _texture = new Texture2D(_blocks.x, _blocks.y, TextureFormat.RGBA32, false);
-            _texture.filterMode = FilterMode.Point;
+            Vector2Int size = _blocks * _dotsPerBlock;
+            _dots = new Color32[size.x * size.y];
+            _depths = new float[Case.RangeCount][];
+            _orders = new float[Case.RangeCount][];
+            _erases = new float[Case.RangeCount][];
+            for (int photo = 0; photo < Case.RangeCount; photo++)
+            {
+                _depths[photo] = new float[_dots.Length];
+                _orders[photo] = new float[_dots.Length];
+                _erases[photo] = new float[_dots.Length];
+                for (int dot = 0; dot < _dots.Length; dot++)
+                    _depths[photo][dot] = Case.RangeDepth(photo, PointOf(dot), out _orders[photo][dot], out _erases[photo][dot]);
+            }
+            _texture = new Texture2D(size.x, size.y, TextureFormat.RGBA32, false);
+            _texture.filterMode = FilterMode.Bilinear;
             _texture.wrapMode = TextureWrapMode.Clamp;
             _overlay.texture = _preview.texture = _texture;
         }
@@ -127,83 +176,101 @@ namespace EyeMaze
             if (restart) Array.Clear(_searched, 0, _searched.Length);
         }
 
-        /// <summary>첫 검색에서는 모든 구역을, 그 뒤로는 핀이 꽂힌 구역을 섞은 순서로 살피기 시작한다. 받은 사진 수 photos로 견주고, 마지막 사진이면 last가 참이다.</summary>
-        internal void Search(int photos, bool last)
+        /// <summary>첫 사진의 범위부터 칠하기 시작한다.</summary>
+        internal void Search()
         {
-            _photos = photos;
-            _last = last;
-            _checked = 0;
             _elapsed = 0f;
-            _order = new int[Searched == 0 ? _open.Length : Remaining];
-            int count = 0;
-            for (int block = 0; block < _open.Length; block++)
-                if (Searched == 0 || _open[block]) _order[count++] = block;
-            for (int i = count - 1; i > 0; i--)
-            {
-                int other = UnityEngine.Random.Range(0, i + 1);
-                (_order[i], _order[other]) = (_order[other], _order[i]);
-            }
             Searching = true;
         }
 
-        /// <summary>검색 시간을 seconds만큼 진행해 그동안 살핀 구역 가운데 사진과 맞는 곳만 후보로 남긴다. 검색을 마치면 참을 반환한다.</summary>
+        /// <summary>검색 시간을 seconds만큼 진행한다. 범위를 모두 칠하고 마지막 핀까지 꽂아 검색을 마치면 참을 반환한다.</summary>
         internal bool Advance(float seconds)
         {
             _elapsed += seconds;
-            int reach = Mathf.Min(_order.Length, Mathf.CeilToInt(_order.Length * _elapsed / _searchSeconds));
-            for (; _checked < reach; _checked++)
-            {
-                int block = _order[_checked];
-                bool match = _case.Matches(NameOf(block), _photos, _last);
-                if (match == _open[block]) continue;
-                _open[block] = match;
-                Remaining += match ? 1 : -1;
-            }
-            if (_elapsed < _searchSeconds) return false;
+            if (Progress < 1f) return false;
             Searching = false;
-            Searched = _photos;
-            Final = _last;
+            Final = true;
             return true;
         }
 
-        /// <summary>지금까지 추린 구역에 핀을 꽂고, 마지막 검색을 마쳤으면 핀에 후보의 번호를 적는다. 시설 기록을 보일지는 listed, 고를 수 있는지는 usable로 정한다. site가 있으면 시신을 찾은 곳으로 칠한다.</summary>
+        /// <summary>지금까지 칠한 범위와 꽂은 핀을 두 지도에 그리고 진행 막대를 채운다. 시설 기록을 보일지는 listed, 고를 수 있는지는 usable로 정한다. site가 있으면 시신을 찾은 곳만 칠한다.</summary>
         internal void Show(bool listed, bool usable, string site)
         {
             if (_texture == null) Initialize();
             _panel.SetActive(listed);
+            // 사진 보기에서는 그 자리에 작은 지도가 있으므로 큰 지도가 열려 있을 때만 막대를 보인다.
+            _progressBar.SetActive(Searching && isActiveAndEnabled);
+            _progressFill.fillAmount = Progress;
             for (int i = 0; i < _entries.Length; i++)
-                _entries[i].Show(i + 1, _case.CandidateKey(i), _case.BlockOf(i), _pick == i, _searched[i], usable);
+                _entries[i].Show(i + 1, Case.CandidateKey(i), Case.BlockOf(i), _pick == i, _searched[i], usable);
             foreach (Pin pin in _pins) ShowPin(pin, usable && Final, site);
             Paint(site);
         }
 
-        /// <summary>핀 pin의 구역이 후보인지, 골랐거나 수색했는지에 맞춰 핀을 바꾼다. site가 있으면 그 구역의 핀만 또렷하게 남긴다.</summary>
+        /// <summary>핀 pin의 구역이 이미 꽂은 후보인지, 골랐거나 수색했는지에 맞춰 핀을 바꾼다. site가 있으면 그 구역의 핀만 또렷하게 남긴다.</summary>
         private void ShowPin(Pin pin, bool usable, string site)
         {
             int candidate = _entries.Length - 1;
-            while (candidate >= 0 && _case.BlockOf(candidate) != pin.Block) candidate--;
+            while (candidate >= 0 && Case.BlockOf(candidate) != pin.Block) candidate--;
+            // 핀은 범위를 모두 칠한 순간부터 후보 번호 순서로 하나씩 꽂힌다.
+            bool placed = candidate >= 0 && (Final || (Searching && _elapsed >= RangesEnd + candidate * _pinSeconds));
             MapPin.State state = MapPin.State.Found;
-            if (!_open[(pin.Block[1] - '1') * _blocks.x + pin.Block[0] - 'A']) state = MapPin.State.Hidden;
+            if (!placed) state = MapPin.State.Hidden;
             else if (site != null) state = pin.Block == site ? MapPin.State.Found : MapPin.State.Faded;
-            else if (candidate >= 0 && _pick == candidate) state = MapPin.State.Picked;
-            else if (candidate >= 0 && _searched[candidate]) state = MapPin.State.Searched;
-            pin.Show(state, Final ? (candidate + 1).ToString() : "", usable);
+            else if (_pick == candidate) state = MapPin.State.Picked;
+            else if (_searched[candidate]) state = MapPin.State.Searched;
+            pin.Show(state, placed ? (candidate + 1).ToString() : "", usable);
         }
 
-        /// <summary>왼쪽 위에서부터 센 구역 번호 block의 이름을 반환한다.</summary>
-        private string NameOf(int block) => $"{(char)('A' + block % _blocks.x)}{block / _blocks.x + 1}";
+        /// <summary>텍스처의 점 번호 dot을 관할도의 왼쪽 위가 0이고 구역 한 칸이 1인 자리로 바꿔 반환한다.</summary>
+        private Vector2 PointOf(int dot)
+        {
+            int width = _blocks.x * _dotsPerBlock;
+            // 텍스처는 아래 줄부터 저장하므로 위아래를 뒤집는다.
+            return new Vector2((dot % width + 0.5f) / _dotsPerBlock, _blocks.y - (dot / width + 0.5f) / _dotsPerBlock);
+        }
 
-        /// <summary>검색 중이면 지금 살피는 구역을, 구역 이름 site가 있으면 그곳을 칠하고 나머지는 비운다.</summary>
+        /// <summary>점마다 범위가 겹친 정도에 맞는 색을 두 지도에 칠한다. 구역 이름 site가 있으면 그 구역만 칠하고 나머지는 비운다.</summary>
         private void Paint(string site)
         {
-            int current = Searching && _checked > 0 ? _order[_checked - 1] : NONE;
-            for (int block = 0; block < _open.Length; block++)
+            int count = Final ? Case.RangeCount : Searching ? Photo : 0;
+            float time = _elapsed - StartOf(count);
+            float sweep = time / _sweepSeconds;
+            float erase = count == 0 ? 0f : (time - _sweepSeconds - _holdSeconds) / _eraseSeconds;
+            for (int dot = 0; dot < _dots.Length; dot++)
             {
-                Color32 color = block == current ? _checkColor : (Color32)Color.clear;
-                if (NameOf(block) == site) color = _siteColor;
-                _texture.SetPixel(block % _blocks.x, _blocks.y - 1 - block / _blocks.x, color);
+                if (site == null) _dots[dot] = RangeColor(dot, count, sweep, erase);
+                else
+                {
+                    Vector2 point = PointOf(dot);
+                    bool inside = (int)point.x == site[0] - 'A' && (int)point.y == site[1] - '1';
+                    _dots[dot] = inside ? _siteColor : (Color32)Color.clear;
+                }
             }
+            _texture.SetPixels32(_dots);
             _texture.Apply(false);
+        }
+
+        /// <summary>점 dot의 색을 반환한다. 앞 사진 count장을 거쳐 남은 곳에, sweep만큼 칠하고 erase만큼 지운 다음 사진의 범위를 겹친다. 진행률은 0에서 1까지이고, 양쪽에 다 든 곳만 지워지지 않는다.</summary>
+        private Color32 RangeColor(int dot, int count, float sweep, float erase)
+        {
+            if (!Searching && !Final) return Color.clear;
+            float kept = float.MaxValue;
+            for (int photo = 0; photo < count; photo++) kept = Mathf.Min(kept, _depths[photo][dot]);
+            bool before = count > 0 && kept >= 0f;
+            if (count == Case.RangeCount) return !before ? (Color32)Color.clear : kept < _edgeWidth ? _edgeColor : _overlapColor;
+            float depth = _depths[count][dot];
+            bool now = depth >= 0f && _orders[count][dot] <= sweep;
+            if (!before && !now) return Color.clear;
+            if (before && now) return Mathf.Min(kept, depth) < _edgeWidth ? _edgeColor : _overlapColor;
+            if (erase > 0f)
+            {
+                // 조각마다 차례가 오면 잠깐 색이 바뀌었다가 사라진다.
+                float left = _erases[now ? count : 0][dot] * (1f - ERASE_FLASH) + ERASE_FLASH - erase;
+                if (left <= 0f) return Color.clear;
+                if (left <= ERASE_FLASH) return _eraseColor;
+            }
+            return (now ? depth : kept) < _edgeWidth ? _edgeColor : _outsideColor;
         }
     }
 }
