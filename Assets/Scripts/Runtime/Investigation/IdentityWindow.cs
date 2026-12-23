@@ -58,7 +58,7 @@ namespace EyeMaze
         [SerializeField] private DayTransition _dayTransition;
 
         [Header("검색")]
-        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징의 값 순서대로 이어서 둔다")]
+        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다")]
         [SerializeField] private Option[] _values;
         [SerializeField] private Button _search;
         [Tooltip("결과 줄. 맞는 사람이 이 수보다 많으면 너무 많다고 알린다")]

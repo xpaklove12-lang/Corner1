@@ -9,9 +9,9 @@ namespace EyeMaze
     public sealed class IdentityCase : ScriptableObject
     {
         internal const int NONE = -1;
-        internal const int CATEGORY_COUNT = 4;
+        internal const int CATEGORY_COUNT = 5;
 
-        private enum Category { Job, Age, Hand, Feature }
+        private enum Category { Job, Age, Hand, Feature, Gender }
         private enum Shape { Circle, Sector, Path }
 
         /// <summary>실종자 한 사람의 문구 key와 검색 항목별 값</summary>
@@ -27,12 +27,15 @@ namespace EyeMaze
             [SerializeField, Min(0)] private int _hand;
             [Tooltip("신체 특징 값의 번호. 신고서에 없으면 -1이다")]
             [SerializeField, Min(NONE)] private int _feature = NONE;
+            [Tooltip("성별 값의 번호. 맨 위가 0이다")]
+            [SerializeField, Min(0)] private int _gender;
 
             internal string Key => _key;
             internal int Age => _age;
             internal int Job => _job;
             internal int Hand => _hand;
             internal int Feature => _feature;
+            internal int Gender => _gender;
         }
 
         /// <summary>수색할 수 있는 시설 하나의 문구 key와 구역</summary>
@@ -135,8 +138,9 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _youngest = 20;
         [SerializeField] private string[] _hands = new string[0];
         [SerializeField] private string[] _features = new string[0];
+        [SerializeField] private string[] _genders = new string[0];
         [Tooltip("명단을 추리는 데 필요한 값의 수")]
-        [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 3;
+        [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 4;
 
         [Header("신원")]
         [Tooltip("위에서부터 결과에 나오는 순서다")]
@@ -172,9 +176,9 @@ namespace EyeMaze
         /// <summary>실종자 번호 person의 비고를 반환한다.</summary>
         internal string NoteOf(int person) => Strings.Get(_people[person].Key + ".note");
 
-        /// <summary>실종자 번호 person의 이름, 나이, 직업을 명단 한 줄로 반환한다.</summary>
+        /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>
         internal string LineOf(int person) => string.Format(Strings.Get("case.identity.person"),
-            NameOf(person), _people[person].Age, Strings.Get(_jobs[_people[person].Job]));
+            NameOf(person), Strings.Get(_genders[_people[person].Gender]), _people[person].Age, Strings.Get(_jobs[_people[person].Job]));
 
         /// <summary>검색 항목 번호 category에서 고를 수 있는 값의 문구 key를 반환한다.</summary>
         internal string[] Options(int category)
@@ -184,7 +188,8 @@ namespace EyeMaze
                 case Category.Job: return _jobs;
                 case Category.Age: return _ages;
                 case Category.Hand: return _hands;
-                default: return _features;
+                case Category.Feature: return _features;
+                default: return _genders;
             }
         }
 
@@ -204,7 +209,8 @@ namespace EyeMaze
                 case Category.Job: return person.Job;
                 case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
-                default: return person.Feature;
+                case Category.Feature: return person.Feature;
+                default: return person.Gender;
             }
         }
     }

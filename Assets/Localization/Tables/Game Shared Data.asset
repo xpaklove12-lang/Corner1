@@ -4043,6 +4043,14 @@ MonoBehaviour:
     m_Key: case.range2
     m_Metadata:
       m_Items: []
+  - m_Id: 74725717815296
+    m_Key: case.roster.gender0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74725797507072
+    m_Key: case.roster.gender1
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

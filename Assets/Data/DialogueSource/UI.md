@@ -1162,7 +1162,7 @@ T3 차고
 
 ## ui case.identity.body0
 
-치아 28~36세, 쇄골 붙음
+남성, 치아 28~36세, 쇄골 붙음
 
 ## ui case.identity.body1
 
@@ -1194,7 +1194,7 @@ T3 차고
 
 ## ui case.identity.person
 
-{0}    {1}세 · {2}
+{0}    {1} · {2}세 · {3}
 
 ## ui case.roster.job0
 
@@ -1260,6 +1260,14 @@ T3 차고
 
 문신
 
+## ui case.roster.gender0
+
+남
+
+## ui case.roster.gender1
+
+여
+
 ## ui case.person0
 
 강도현
@@ -1294,7 +1302,7 @@ T3 차고
 
 ## ui case.person4
 
-류지훈
+류지현
 
 ## ui case.person4.note
 
@@ -1342,7 +1350,7 @@ T3 차고
 
 ## ui case.person10
 
-송기영
+송미영
 
 ## ui case.person10.note
 
@@ -1358,15 +1366,15 @@ T3 차고
 
 ## ui case.person12
 
-오병철
+오병희
 
 ## ui case.person12.note
 
-버스 차고지 근무. 오른 무릎을 수술했다. 아내가 신고함.
+버스 차고지 근무. 오른 무릎을 수술했다. 남편이 신고함.
 
 ## ui case.person13
 
-유창민
+유지민
 
 ## ui case.person13.note
 
@@ -1382,7 +1390,7 @@ T3 차고
 
 ## ui case.person15
 
-이준혁
+이주연
 
 ## ui case.person15.note
 
@@ -1406,7 +1414,7 @@ T3 차고
 
 ## ui case.person18
 
-정해성
+정해숙
 
 ## ui case.person18.note
 
@@ -1430,7 +1438,7 @@ T3 차고
 
 ## ui case.person21
 
-한기석
+한기숙
 
 ## ui case.person21.note
 
@@ -1446,11 +1454,11 @@ T3 차고
 
 ## ui case.person23
 
-황인철
+황인경
 
 ## ui case.person23.note
 
-건설 현장 근무. 허리를 수술했다. 아내가 신고함.
+건설 현장 근무. 허리를 수술했다. 남편이 신고함.
 
 ## ui case.identity.pick
 
