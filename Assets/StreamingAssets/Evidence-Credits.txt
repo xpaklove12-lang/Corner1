@@ -1,0 +1,61 @@
+옵토그래퍼 | 사건 03-1111 | 사진 출처
+
+이 게임은 허구입니다. 사진의 촬영 장소와 사진가는 사건과 관련이 없습니다.
+사건의 지명과 이동 경로, 시간 및 시설 배치는 게임을 위해 구성했습니다.
+아래의 실제 사진을 모니터에 맞게 잘라 확대하고, 픽셀화와 윤곽 강조, 제한된 색상, 디더링 및 주사선 효과를 적용합니다.
+The display uses cropping, zoom, pixelation, edge enhancement, a reduced color palette, dithering and scan lines.
+
+01-1  Seoul Bridge (264078075)
+© Seongmin Park (PATHEMATA), CC BY 3.0
+https://commons.wikimedia.org/wiki/File:Seoul_Bridge_(264078075).jpeg
+https://creativecommons.org/licenses/by/3.0/
+
+01-2  Korean Sign - Railway Crossing and Stop
+P.Ctnt, public domain
+https://commons.wikimedia.org/wiki/File:Korean_Sign_-_Railway_Crossing_and_Stop.jpg
+
+01-3  Moss Landing Power Plant - Double Smokestacks
+ANormalWikiEditor, CC0 1.0
+https://commons.wikimedia.org/wiki/File:Moss_Landing_Power_Plant_-_Double_Smokestacks.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+02-1  문화비축기지 T3
+© 베르니사주, CC BY 4.0
+https://commons.wikimedia.org/wiki/File:문화비축기지_T3.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+02-2  High-voltage Transmission Tower 2005
+Thomas Binderhofer, public domain
+https://commons.wikimedia.org/wiki/File:High-voltage_Transmission_Tower_2005.JPG
+
+02-3  Railroad tank car with UN 1987 placard - Conneaut Ohio
+The Navigators, CC0 1.0
+https://commons.wikimedia.org/wiki/File:Railroad_tank_car_with_UN_1987_placard_-_Conneaut_Ohio.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+
+03-1  Locker room - lockers closed
+W.carter, public domain (author's dedication)
+Old mechanical workshop, Gåseberg, Sweden
+https://commons.wikimedia.org/wiki/File:Locker_room_-_lockers_closed.jpg
+
+03-2  Indoor portal crane with small boat 1
+W.carter, public domain
+https://commons.wikimedia.org/wiki/File:Indoor_portal_crane_with_small_boat_1.jpg
+
+03-3  Compressed gas cylinders.mapp and oxygen.triddle
+Triddle, public domain
+https://commons.wikimedia.org/wiki/File:Compressed_gas_cylinders.mapp_and_oxygen.triddle.jpg
+
+[보도 연출]
+보도와 사건은 허구입니다. 실제 사진을 게임 화면에 맞춰 잘라내고 명암과 색조, 망점 효과를 적용했습니다.
+
+TV  Bridge in Seoul - night time
+Piotrus, public domain
+https://commons.wikimedia.org/wiki/File:Bridge_in_Seoul_-_night_time.JPG
+
+신문 1  문화비축기지 T2
+© 베르니사주, CC BY 4.0
+https://commons.wikimedia.org/wiki/File:문화비축기지_T2.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+신문 2  01-2 철도 건널목 사진 재사용 (위 01-2 출처 참조)

@@ -25,6 +25,7 @@ namespace EyeMaze
         [SerializeField] private Transform _eyeCenter;
         [Tooltip("링 미로가 없는 씬에서 미로 바깥 반지름 대신 쓰는 값. 눈의 가운데를 정했을 때만 쓴다")]
         [SerializeField, Min(0.1f)] private float _eyeRadius = 3.25f;
+        [SerializeField] private bool _recordsOnly;
         [Tooltip("눈을 비추는 카메라")]
         [SerializeField] private Camera _worldCamera;
         [Tooltip("눈을 떠다니는 글 칸들. 조합 화면에서는 합칠 조각들의 목소리 줄을 모두 보이므로 그 합보다 많아야 한다")]
@@ -232,8 +233,21 @@ namespace EyeMaze
         // 조각의 설명이 떠 있는지
         private bool IsTextOpen => _note != null ? _note.IsOpen : _dialogue.IsOpen;
 
+        internal bool RecordsOnly => _recordsOnly;
+
+        /// <summary>판 번호 stage로 판독할 기억 조각의 식별자를 돌려준다.</summary>
+        internal string FlagAt(int stage) => _stages[stage].Flag;
+
+        /// <summary>판 번호 stage의 조각을 획득 순서대로 기록하고 중복 등록을 막는다.</summary>
+        internal void CollectStage(int stage)
+        {
+            string flag = FlagAt(stage);
+            if (!_collected.Contains(flag)) _collected.Add(flag);
+        }
+
         void Awake()
         {
+            if (_recordsOnly) return;
             _root = (RectTransform)transform;
             _canvas = GetComponent<Canvas>();
             _labelLine = new int[_lines.Length];
@@ -258,6 +272,7 @@ namespace EyeMaze
 
         void LateUpdate()
         {
+            if (_recordsOnly) return;
             if (IsPlaying) Advance(Time.deltaTime);
             else if (_chorusLines.Count > 0) AdvanceChorus(Time.deltaTime);
             PlacePop();
@@ -905,7 +920,7 @@ namespace EyeMaze
         {
             if (!HasFragment(stage)) return;
             string flag = _stages[stage].Flag;
-            if (!_collected.Contains(flag)) _collected.Add(flag);
+            CollectStage(stage);
             if (_dust != null)
             {
                 if (pop) GameSound.Play(SoundCue.FragmentPick);
