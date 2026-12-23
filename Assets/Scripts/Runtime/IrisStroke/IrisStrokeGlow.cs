@@ -40,6 +40,7 @@ namespace EyeMaze
             if (_mesh != null) return;
             var go = new GameObject("선의 빛");
             go.transform.SetParent(parent, false);
+            go.layer = parent.gameObject.layer;
             _mesh = new Mesh { name = "선의 빛" };
             _mesh.MarkDynamic();
             go.AddComponent<MeshFilter>().sharedMesh = _mesh;

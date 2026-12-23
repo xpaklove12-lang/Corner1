@@ -215,6 +215,7 @@ namespace EyeMaze
         {
             var go = new GameObject(label);
             go.transform.SetParent(parent, false);
+            go.layer = parent.gameObject.layer;
             var mesh = new Mesh { name = label };
             mesh.MarkDynamic();
             go.AddComponent<MeshFilter>().sharedMesh = mesh;

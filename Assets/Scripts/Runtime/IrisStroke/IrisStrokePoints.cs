@@ -85,6 +85,7 @@ namespace EyeMaze
             _order = order;
             var go = new GameObject("점의 빛");
             go.transform.SetParent(parent, false);
+            go.layer = parent.gameObject.layer;
             _glowMesh = new Mesh { name = "점의 빛" };
             _glowMesh.MarkDynamic();
             go.AddComponent<MeshFilter>().sharedMesh = _glowMesh;
@@ -227,6 +228,7 @@ namespace EyeMaze
         {
             var go = new GameObject(label);
             go.transform.SetParent(parent, false);
+            go.layer = parent.gameObject.layer;
             go.transform.localPosition = position;
             LineRenderer line = Shapes.Ensure(go, _material, ROUND_VERTICES);
             line.sortingOrder = _order + 1;

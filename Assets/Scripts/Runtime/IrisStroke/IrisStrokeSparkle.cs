@@ -43,6 +43,7 @@ namespace EyeMaze
             if (_grains != null) return;
             var go = new GameObject("반짝임");
             go.transform.SetParent(parent, false);
+            go.layer = parent.gameObject.layer;
             _grains = go.AddComponent<ParticleSystem>();
             _grains.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             ParticleSystem.MainModule main = _grains.main;

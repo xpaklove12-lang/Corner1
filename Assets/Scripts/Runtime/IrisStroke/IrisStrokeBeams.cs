@@ -76,6 +76,7 @@ namespace EyeMaze
         {
             var go = new GameObject("빛줄기");
             go.transform.SetParent(_drawing, false);
+            go.layer = _drawing.gameObject.layer;
             LineRenderer line = Shapes.Ensure(go, _material, ROUND_VERTICES);
             line.widthMultiplier = _width;
             line.positionCount = 2;

@@ -154,6 +154,7 @@ namespace EyeMaze
         {
             var go = new GameObject("파동");
             go.transform.SetParent(transform, false);
+            go.layer = gameObject.layer;
             LineRenderer ripple = Shapes.Ensure(go, _material, 2);
             ripple.widthMultiplier = _rippleWidth;
             ripple.sortingOrder = _sortingOrder;
@@ -169,6 +170,7 @@ namespace EyeMaze
         {
             var go = new GameObject("먼지");
             go.transform.SetParent(transform, false);
+            go.layer = gameObject.layer;
             ParticleSystem dust = go.AddComponent<ParticleSystem>();
             dust.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             ParticleSystem.MainModule main = dust.main;

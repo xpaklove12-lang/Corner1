@@ -22,9 +22,20 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _DotBlack: 0.1
+    - _DotGain: 4
+    - _DotGlowShade: 0.8
+    - _DotCells: 102
+    - _DotLevels: 4
+    - _DotTop: 0.8
+    - _DotShade: 0.5
     - _GlowGain: 5
     - _IrisRadius: 0.31
     - _PupilRadius: 0.091

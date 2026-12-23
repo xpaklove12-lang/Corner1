@@ -127,6 +127,7 @@ namespace EyeMaze
         {
             _drawing = new GameObject("그림");
             _drawing.transform.SetParent(transform, false);
+            _drawing.layer = gameObject.layer;
             _tracks.Clear();
             _drawnAmounts.Clear();
             _entrance.Clear(_trackColor);
@@ -634,6 +635,7 @@ namespace EyeMaze
         {
             GameObject go = new GameObject(label);
             go.transform.SetParent(_drawing.transform, false);
+            go.layer = _drawing.layer;
             LineRenderer line = Shapes.Ensure(go, _material, ROUND_VERTICES);
             line.sortingOrder = _sortingOrder + order;
             line.widthMultiplier = width;
