@@ -46,6 +46,14 @@ https://commons.wikimedia.org/wiki/File:Indoor_portal_crane_with_small_boat_1.jp
 Triddle, public domain
 https://commons.wikimedia.org/wiki/File:Compressed_gas_cylinders.mapp_and_oxygen.triddle.jpg
 
+[사건 03-1112]
+1  직접 만든 이미지
+이 게임을 위해 Unity로 직접 만든 이미지입니다. 실제 사진이 아닙니다.
+Original image rendered in Unity for this game. Not a photograph.
+
+2  위 01-3 굴뚝 사진 재사용
+3  위 01-2 철도 건널목 사진 재사용
+
 [보도 연출]
 보도와 사건은 허구입니다. 실제 사진을 게임 화면에 맞춰 잘라내고 명암과 색조, 망점 효과를 적용했습니다.
 
