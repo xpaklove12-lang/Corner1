@@ -196,13 +196,14 @@ flowchart TD
 - 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 직접 입력한 글과 출동 당시 구역은 그대로 남는다.
 - 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
 
-### 사건별 고정 일시 (CASE-32)
+### 수사 진행에 따른 사건 시계 (CASE-32)
 
-작업 표시줄과 책상에서 보이는 모니터에는 선택한 사건의 설정 시각이 표시된다. 게임을 오래 켜 두어도 시각은 고정된다.
+선택한 사건의 단계나 대사에 설정된 날짜와 시각에 맞춰 사건 시계가 바뀐다. 작업 표시줄과 책상 모니터에는 해당 시각이 표시되며 다음 변경 지점까지 시간이 흐르지 않는다.
 
-- 사건을 바꾸면 그 사건의 시각이 보인다. 다음 날로 넘어갈 때 보이는 날짜는 새 사건의 날짜다.
-- 접수기록과 소포 조사기록에는 사건 날짜와 시각이 나온다. 배당 메일과 검안서의 발견일에는 날짜가 나온다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
-- 대화에 넣은 사건 일시는 언어를 바꾸면 같은 사건의 일시를 새 언어로 표시한다. 직접 입력한 답장은 그대로 둔다.
+- 첫 사진을 받으면 첫 판독 시각, 출동 명령을 보내면 파견 시각으로 바뀐다. 헛걸음과 재파견에서는 별도 시간 노드가 없으면 현재 시각을 유지한다.
+- 시신을 찾으면 발견 시각으로, 검안서와 외표 소견서의 전송을 마치면 수신 시각으로 바뀐다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
+- 접수기록과 소포 조사기록에는 사건 시작 일시가 나온다. 배당 메일에는 시작일이 나오고 검안서의 발견일은 이튿날 검안서를 받아도 시신을 발견한 날짜로 유지한다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
+- 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시하고 직접 입력한 답장은 그대로 둔다.
 
 ### 새 연락 알림 (CASE-29)
 
@@ -279,7 +280,7 @@ flowchart TD
 
 ### 구성
 
-- 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 달력의 첫 두 사건은 접수일인 2002년 1월 11일과 12일 오전 9시로 설정했다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
+- 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 두 사건은 2002년 1월 11일과 12일에 각각 09:00에 시작한다. 첫 판독 09:15, 파견 10:00, 시신 발견 10:30, 검안서 수신 11:00으로 설정했다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
 
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
 
@@ -345,7 +346,7 @@ flowchart TD
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
-| CASE-32 | `CaseDay.Text`, `CaseTime.Expand`, `CaseDesktop.RefreshClock`, `DayTransition.Leave` |
+| CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `IdentityWindow.IsTaken`, `CaseMessenger.Offer` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press` |

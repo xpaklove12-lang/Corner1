@@ -14,6 +14,7 @@ namespace EyeMaze
         private sealed class Progress
         {
             internal View View { get; set; }
+            internal System.DateTime? Clock { get; set; }
             internal int Photos { get; set; }
             internal bool Found { get; set; }
             internal int Misses { get; set; }
@@ -175,11 +176,35 @@ namespace EyeMaze
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
 
+        /// <summary>사건 day에서 마지막으로 적용한 시각 또는 시작 일시를 반환한다.</summary>
+        internal System.DateTime ClockOf(CaseDay day) => _cases.Of(day).Clock ?? day.StartTime;
+
+        /// <summary>사건 day가 새 단계 stage에 도달하면 진행을 기록하고 현재 보고 있는 사건의 시계만 갱신한다.</summary>
+        internal void AdvanceClock(CaseDay day, CaseStage stage) => AdvanceClock(day, day.StageTime(stage));
+
+        /// <summary>사건 day가 대사 지점 point를 지날 때 연결된 시각을 반영하고 기록할 일시를 반환한다.</summary>
+        internal System.DateTime ApplyCue(CaseDay day, string point)
+        {
+            System.DateTime current = ClockOf(day);
+            System.DateTime next = day.ClockAt(point, current);
+            AdvanceClock(day, next);
+            return next;
+        }
+
+        /// <summary>사건 day의 시각을 value까지 앞으로만 옮기고 선택한 사건이면 단말 시계를 갱신한다.</summary>
+        private void AdvanceClock(CaseDay day, System.DateTime value)
+        {
+            if (value <= ClockOf(day)) return;
+            _cases.Of(day).Clock = value;
+            if (day == Day) _desktop.RefreshClock();
+        }
+
         /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
         internal bool Receive(int plate)
         {
             if (plate <= PhotoCount) return false;
             Now.Photos = plate;
+            AdvanceClock(Day, CaseStage.FirstReading);
             _voice.CollectStage(0);
             PhotoReceived?.Invoke();
             return true;
@@ -206,6 +231,7 @@ namespace EyeMaze
             if (found)
             {
                 Now.Found = true;
+                AdvanceClock(Day, CaseStage.Discovery);
                 _fusion.MarkMade(_fusion.StepEndingAt(0));
             }
             else

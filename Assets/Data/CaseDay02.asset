@@ -20,6 +20,19 @@ MonoBehaviour:
   _day: 12
   _hour: 9
   _minute: 0
+  _schedule:
+    _firstReading:
+      _hour: 9
+      _minute: 15
+    _dispatch:
+      _hour: 10
+      _minute: 0
+    _discovery:
+      _hour: 10
+      _minute: 30
+    _autopsyReceived:
+      _hour: 11
+      _minute: 0
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb

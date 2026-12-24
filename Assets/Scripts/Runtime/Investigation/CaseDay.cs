@@ -95,6 +95,8 @@ namespace EyeMaze
         [SerializeField, Range(1, 31)] private int _day = 11;
         [SerializeField, Range(0, 23)] private int _hour = 9;
         [SerializeField, Range(0, 59)] private int _minute;
+        [SerializeField] private CaseSchedule _schedule;
+        [SerializeField, HideInInspector] private CaseClockNode[] _clockNodes = Array.Empty<CaseClockNode>();
         [Tooltip("언어별 날짜 서식")]
         [SerializeField] private LocalizedString _date = new LocalizedString("Game", "case.date");
         [Tooltip("언어별 시각 서식")]
@@ -126,7 +128,8 @@ namespace EyeMaze
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
         public LocalizedString Date => _date;
         public LocalizedString ClockFormat => _clockFormat;
-        internal CaseTime Time => new CaseTime(StartTime, Loc.Current, Date.GetLocalizedString(), ClockFormat.GetLocalizedString());
+        public CaseSchedule Schedule => _schedule;
+        public System.Collections.Generic.IReadOnlyList<CaseClockNode> ClockNodes => _clockNodes;
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
         internal CaseDay[] Others => _others;
@@ -152,11 +155,46 @@ namespace EyeMaze
             _minute = Mathf.Clamp(_minute, 0, 59);
         }
 
-        /// <summary>현재 언어의 문구 key에 사건 날짜와 시각을 넣고 완성된 대사 또는 문서 본문을 반환한다.</summary>
-        internal string Text(LocalizedString key)
+        /// <summary>단계 stage까지 지난 사건의 일시를 현재 언어로 반환한다. 앞 단계보다 이른 설정은 시계를 되돌리지 않는다.</summary>
+        internal CaseTime TimeAt(CaseStage stage) => TimeAt(StageTime(stage));
+
+        /// <summary>단계 stage까지 적용한 시간표에서 가장 늦은 사건 일시를 반환한다.</summary>
+        internal DateTime StageTime(CaseStage stage)
+        {
+            DateTime value = StartTime;
+            for (CaseStage step = CaseStage.FirstReading; step <= stage; step++)
+            {
+                DateTime next = Schedule.At(StartTime, step);
+                if (next > value) value = next;
+            }
+            return value;
+        }
+
+        /// <summary>기록 당시 일시 value를 현재 언어의 날짜와 시각으로 반환한다.</summary>
+        internal CaseTime TimeAt(DateTime value) =>
+            new CaseTime(value, Loc.Current, Date.GetLocalizedString(), ClockFormat.GetLocalizedString());
+
+        /// <summary>대사 지점 point의 지정 시각이 현재 시각 current보다 늦으면 그 값, 아니면 현재 시각을 반환한다.</summary>
+        internal DateTime ClockAt(string point, DateTime current)
+        {
+            if (point == null) return current;
+            foreach (CaseClockNode node in _clockNodes)
+            {
+                if (node.Point != point) continue;
+                DateTime target = node.At(StartTime);
+                if (target > current) return target;
+            }
+            return current;
+        }
+
+        /// <summary>현재 언어의 문구 key에 단계 stage의 날짜와 시각을 넣고 완성된 대사 또는 문서 본문을 반환한다.</summary>
+        internal string Text(LocalizedString key, CaseStage stage = CaseStage.Start) => Text(key, StageTime(stage));
+
+        /// <summary>문구 key에 대사가 기록된 일시 value를 현재 언어로 넣어 반환한다.</summary>
+        internal string Text(LocalizedString key, DateTime value)
         {
             string text = key.GetLocalizedString();
-            return text.Contains(CaseTime.DATE_TOKEN) || text.Contains(CaseTime.TIME_TOKEN) ? Time.Expand(text) : text;
+            return text.Contains(CaseTime.DATE_TOKEN) || text.Contains(CaseTime.TIME_TOKEN) ? TimeAt(value).Expand(text) : text;
         }
 
         /// <summary>문서 식별자 id에 맞는 오늘의 파일과 연결 문구를 반환한다.</summary>

@@ -33,12 +33,13 @@ Game 전체에서 일차와 용도별로 글을 묶는다. 묶음을 접은 상�
 
 ### 사건 시간과 대사 미리보기 (EDITOR-30)
 
-`Text 편집기 > 사건 시간`에서 사건별 날짜와 고정 시각을 한눈에 보고, 24시간제로 분까지 입력한다.
+`Text 편집기 > 사건 시간`과 도표의 시간 노드에서 연·월·일과 24시간제 시·분을 입력한다. 사건 시작일을 옮기면 각 노드의 날짜도 같은 일수만큼 이동한다.
 
-- 사건을 선택하면 언어별 날짜와 시각 서식 및 표시 결과를 비교할 수 있다. 같은 서식 항목을 참조하는 사건은 서식을 공유한다.
+- 사건을 선택하면 단계마다 언어별 날짜와 시각을 비교한다. 자정을 넘기면 다음 날짜를 입력한다. 같은 일시는 허용하고 앞 단계보다 이른 일시는 저장 전에 알려 준다.
 - 사건 인계, 동료 연락, 출동 분기의 대사와 기록에서 “날짜 추가”와 “시각 추가”로 `[date]`와 `[time]`을 넣는다. 대사 카드와 입력란 아래에서 실제 표시를 확인한다.
-- Game 전체와 수정 내역에서는 한 사건만 쓰는 문구에 그 사건의 일시가 보인다. 공용 문구는 미리보기 기준으로 선택한 사건의 일시가 보인다.
-- 전체 저장 전에는 사건 일시와 문구를 함께 미리 보고 되돌릴 수 있다. 저장 시 외부 변경과 서식을 확인한다.
+- 대사 도표는 각 카드의 진행 일시로 미리 본다. Game 전체와 수정 내역에서는 미리보기 단계를 직접 고른다. 공용 문구는 선택한 사건을 기준으로 표시한다.
+- 도표 상단에서 기본 시간 노드로 이동한다. 사건 인계, 동료 연락, 출동 분기에서 대사 카드를 선택하고 ‘+ 시간 노드 추가’를 누르면 해당 사건의 그 지점에 청록색 노드 하나를 연결한다. 추가한 노드는 ‘사건 시간’ 목록에서도 열 수 있다.
+- 시간 노드에서 변경 전후 일시를 보고 오른쪽에서 수정하거나 되돌린다. 추가한 노드는 대사를 남겨 두고 삭제할 수 있다. 전체 저장(Ctrl+S)은 갈래의 이전 일시와 다음 기본 단계 사이인지, 사건 일시와 문구에 외부 변경이나 서식 오류가 있는지 확인한다.
 
 ### 게임 연결 (EDITOR-08)
 
@@ -101,7 +102,7 @@ Game 전체에서 일차와 용도별로 글을 묶는다. 묶음을 접은 상�
 |---|---|
 | EDITOR-28 | DialogueTextGroups.Of, DialogueFlowWindow.DrawList |
 | EDITOR-29 | `DialogueFlowWindow`, `DialogueCanvas`, `DialogueFlow`, `DialogueChanges` |
-| EDITOR-30 | `DialogueCaseTimes.Draw`, `DialogueCaseTimes.Save`, `DialogueFlowWindow.Preview`, `CaseTime.IsValid` |
+| EDITOR-30 | `DialogueFlowWindow.DrawCueButton`, `DialogueCaseTimes.DrawTimeNode` |
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `AbyssEnding.StartEnding`, `EndingScript` |
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |

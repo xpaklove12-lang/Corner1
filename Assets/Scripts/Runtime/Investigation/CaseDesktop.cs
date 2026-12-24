@@ -161,11 +161,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 선택한 사건의 고정 시각을 현재 언어로 변환해 작업 표시줄과 모니터에 표시한다.
+        /// 선택한 사건의 수사 단계에 맞는 시각을 현재 언어로 변환해 작업 표시줄과 모니터에 표시한다.
         /// </summary>
-        private void RefreshClock()
+        internal void RefreshClock()
         {
-            string clock = Day.Time.Clock;
+            string clock = Day.TimeAt(_reader.ClockOf(Day)).Clock;
             _clock.text = clock;
             _monitorClock.text = clock;
         }

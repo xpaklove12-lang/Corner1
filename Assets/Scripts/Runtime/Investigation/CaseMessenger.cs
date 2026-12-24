@@ -249,7 +249,8 @@ namespace EyeMaze
             if (_newPhotoCount > 2) return;
             string contact = _newPhotoCount == 1 ? FIELD : LAB;
             int index = System.Array.IndexOf(_contacts, contact);
-            ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Today, canStart: CanReceiveFirstContact);
+            ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Day,
+                canStart: CanReceiveFirstContact, cue: ClockCue.Offer(contact));
         }
 
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
@@ -310,6 +311,10 @@ namespace EyeMaze
         {
             _progress.fillAmount = 1f;
             Current.Receipt = Receipt.Saved;
+            if (Current.File.Id == CaseFile.AUTOPSY)
+                _reader.AdvanceClock(Current.File.Case, CaseStage.AutopsyReceived);
+            else if (!Current.File.OwnedByCase)
+                _reader.ApplyCue(_reader.Day, ClockCue.Saved(Current.File.Id));
             SaveDocument(Current.File);
             if (Current.File.Id == CaseFile.AUTOPSY)
                 SaveDocument(FileOf(Current.File.Case, CaseFile.EXTERNAL));
@@ -403,8 +408,10 @@ namespace EyeMaze
             int field = System.Array.IndexOf(_contacts, FIELD);
             Conversation thread = _threads[field];
             CaseDay day = _reader.Day;
-            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(day.Text(_textOrder), district)));
-            thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(day.Text(_textAcknowledge), district)));
+            System.DateTime order = _reader.ApplyCue(day, ClockCue.ORDER);
+            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(day.Text(_textOrder, order), district)));
+            System.DateTime response = _reader.ApplyCue(day, ClockCue.ACKNOWLEDGE);
+            thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(day.Text(_textAcknowledge, response), district)));
             thread.Unread++;
             RefreshContacts();
         }
@@ -414,7 +421,7 @@ namespace EyeMaze
         {
             SelectContact(System.Array.IndexOf(_contacts, LAB));
             Offer(Current, FileOf(_reader.Day, CaseFile.AUTOPSY));
-            ReceiveLines(_reader.Day.DocumentOf(CaseFile.AUTOPSY).Message);
+            ReceiveLines(_reader.Day.DocumentOf(CaseFile.AUTOPSY).Message, cue: ClockCue.Offer(CaseFile.AUTOPSY));
         }
 
         /// <summary>대화 thread에 파일 file을 제안한다. 꼭 받아야 하는 앞 파일을 아직 받지 않았으면 그 뒤로 미룬다.</summary>
@@ -461,7 +468,7 @@ namespace EyeMaze
             Conversation thread = _threads[lab];
             Offer(thread, FileOf(day, CaseFile.BELONGINGS));
             thread.FirstMessageUnread = Current != thread || !InFront;
-            ReceiveLines(lab, day.DocumentOf(CaseFile.BELONGINGS).Message, day);
+            ReceiveLines(lab, day.DocumentOf(CaseFile.BELONGINGS).Message, day, cue: ClockCue.Offer(CaseFile.BELONGINGS));
         }
 
         /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
@@ -485,6 +492,7 @@ namespace EyeMaze
             }
             if (_receiving) return;
             Current.Receipt = Receipt.Rejected;
+            _reader.ApplyCue(_reader.Day, ClockCue.Rejected(Current.File.Id));
             AppendFile(_textRefused, Current.File);
             ShowOffer();
         }
@@ -501,6 +509,7 @@ namespace EyeMaze
             switch (Current.Receipt)
             {
                 case Receipt.Rejected:
+                    _reader.ApplyCue(_reader.Day, ClockCue.Reopen(Current.File.Id));
                     Current.Receipt = Receipt.Offered;
                     ShowOffer();
                     break;
@@ -560,7 +569,12 @@ namespace EyeMaze
         }
 
         /// <summary>상태 key와 파일 file을 기록해 현재 언어로 수신 내역을 표시한다.</summary>
-        private void AppendFile(LocalizedString key, CaseFile file) => Append(() => file.Case.Text(key) + "   " + file.Name);
+        private void AppendFile(LocalizedString key, CaseFile file)
+        {
+            CaseDay day = file.OwnedByCase ? file.Case : _reader.Day;
+            System.DateTime time = _reader.ClockOf(day);
+            Append(() => day.Text(key, time) + "   " + file.Name);
+        }
 
         /// <summary>오늘 맡은 눈마다 상태 key와 file이 고른 파일 이름으로 수신 내역을 한 줄씩 표시한다.</summary>
         internal void AppendCaseFiles(LocalizedString key, System.Func<CaseDay, LocalizedString> file)
@@ -569,29 +583,32 @@ namespace EyeMaze
             {
                 CaseDay day = _reader.CaseAt(i);
                 LocalizedString name = file(day);
-                Append(() => day.Text(key) + "   " + name.GetLocalizedString());
+                System.DateTime time = _reader.ClockOf(day);
+                Append(() => day.Text(key, time) + "   " + name.GetLocalizedString());
             }
         }
 
-        /// <summary>답장 key와 당시 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
-        internal void AppendReply(LocalizedString key, string district = null)
+        /// <summary>발신 지점 cue의 시각과 답장 key, 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
+        internal void AppendReply(LocalizedString key, string district = null, string cue = null)
         {
             CaseDay day = _reader.Day;
-            Append(() => CaseChatLog.Outgoing(district == null ? day.Text(key) : string.Format(day.Text(key), district)));
+            System.DateTime time = _reader.ApplyCue(day, cue);
+            Append(() => CaseChatLog.Outgoing(district == null ? day.Text(key, time) : string.Format(day.Text(key, time), district)));
         }
 
-        /// <summary>현재 상대의 대사 key와 구역 district를 예약하고 수신을 마치면 complete를 실행한다.</summary>
-        internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null) =>
-            ReceiveLines(_contact, key, _reader.Day, complete, district);
+        /// <summary>현재 상대의 대사 key와 구역 district, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
+        internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null, string cue = null) =>
+            ReceiveLines(_contact, key, _reader.Day, complete, district, cue: cue);
 
-        /// <summary>canStart가 허용하면 index의 대화에 사건 day의 글 key와 district를 줄별로 남기고 수신 뒤 complete를 호출한다.</summary>
+        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 district를 기록하고 complete를 호출한다.</summary>
         private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null,
-            System.Func<bool> canStart = null)
+            System.Func<bool> canStart = null, string cue = null)
         {
             Conversation thread = _threads[index];
             string contact = _contacts[index];
             LocalizedString sender = day.DocumentOf(contact).Title;
-            string text = day.Text(key);
+            System.DateTime time = day.ClockAt(cue, _reader.ClockOf(day));
+            string text = day.Text(key, time);
             if (district != null) text = string.Format(text, district);
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
@@ -600,7 +617,8 @@ namespace EyeMaze
             _feed.Enqueue(contact, text, (line, duration) =>
             {
                 int row = delivered++;
-                thread.Messages.Add(() => RenderIncoming(day, sender, key, district, row, row == last));
+                if (row == 0) time = _reader.ApplyCue(day, cue);
+                thread.Messages.Add(() => RenderIncoming(day, time, sender, key, district, row, row == last));
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;
@@ -617,10 +635,10 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>수신 당시 사건 day와 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, string district, int row, bool last)
         {
-            string text = day.Text(key);
+            string text = day.Text(key, time);
             if (district != null) text = string.Format(text, district);
             string[] lines = text.Split('\n');
             if (row >= lines.Length) return "";
