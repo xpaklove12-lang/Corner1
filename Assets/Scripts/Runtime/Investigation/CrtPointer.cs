@@ -51,7 +51,7 @@ namespace EyeMaze
             // 바탕 화면은 시작할 때 모니터 아래로 옮겨진다. 처음 진입할 때 닫힌 메신저까지 찾는다.
             if (_workspace == null) _workspace = GetComponentInChildren<DesktopWorkspace>(true);
             if (_messenger == null) _messenger = GetComponentInChildren<CaseMessenger>(true);
-            Shape shape = ResolveShape(target);
+            Shape shape = ResolveShape(target, point);
             _cursors.Show(FitsGlass(_cursors.ScreenPixels(shape, point)) ? shape : Shape.Default);
         }
 
@@ -99,13 +99,16 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>끌기와 전송 상태, 대상 target의 조작 가능 여부에 맞는 커서 모양을 반환한다.</summary>
-        private Shape ResolveShape(GameObject target)
+        /// <summary>끌기와 전송 상태, 화면 위치 point에 있는 대상 target의 조작 가능 여부에 맞는 커서 모양을 반환한다.</summary>
+        private Shape ResolveShape(GameObject target, Vector2 point)
         {
-            if (_dragSource != null && _dragSource.activeInHierarchy) return Shape.Grip;
+            _display.TryPixel(point, out Vector2 pixel);
+            if (_dragSource != null && _dragSource.activeInHierarchy)
+                return _dragSource.TryGetComponent(out DesktopResizer dragged) ? dragged.CursorAt(pixel, _input.eventCamera) : Shape.Grip;
             if (_messenger != null && _messenger.Transferring) return Shape.Wait;
 
             if (target == null) return Shape.Arrow;
+            if (target.TryGetComponent(out DesktopResizer edge)) return edge.CursorAt(pixel, _input.eventCamera);
             Selectable control = target.GetComponentInParent<Selectable>();
             if (control == null || !control.isActiveAndEnabled || !control.IsInteractable()) return Shape.Arrow;
             if (control is CrtDocumentField) return Shape.Text;

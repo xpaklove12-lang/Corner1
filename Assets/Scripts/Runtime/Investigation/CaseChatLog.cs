@@ -19,6 +19,11 @@ namespace EyeMaze
         private int _incoming;
         private float _startedAt;
         private float _duration;
+        private float _footer;
+        private Vector2 _size;
+        private bool _wasAtEnd;
+        private float _placedAt = float.NegativeInfinity;
+        private int _topCharacter;
 
         private float Bottom => Mathf.Max(0f, _scroll.content.rect.height - _scroll.viewport.rect.height);
         private bool AtEnd => _scroll.content.anchoredPosition.y >= Bottom - 1f;
@@ -30,6 +35,46 @@ namespace EyeMaze
             _text.maxVisibleCharacters = _characters - _incoming + Mathf.CeilToInt(_incoming * progress);
             if (progress >= 1f) _duration = 0f;
         }
+
+        void LateUpdate()
+        {
+            // 창 크기가 바뀌면 줄 수가 달라지므로 대화 높이를 다시 잰다.
+            Vector2 size = ((RectTransform)_scroll.transform).rect.size;
+            if (size != _size) Refit(size);
+            // 창을 키워 끝까지 보이게 된 것은 끝을 읽는 것으로 치지 않는다.
+            else if (Mathf.Abs(_scroll.content.anchoredPosition.y - _placedAt) > 1f) Remember();
+        }
+
+        /// <summary>대화 칸의 새 크기 size에 맞춰 본문 높이를 고치고 읽던 줄 또는 마지막 줄을 그대로 보인다.</summary>
+        private void Refit(Vector2 size)
+        {
+            _size = size;
+            FitHeight();
+            _text.ForceMeshUpdate();
+            if (_wasAtEnd || _text.textInfo.characterCount == 0) Latest();
+            else MoveTo(TopOf(_text.textInfo.characterInfo[Mathf.Min(_topCharacter, _text.textInfo.characterCount - 1)].lineNumber));
+            _placedAt = _scroll.content.anchoredPosition.y;
+        }
+
+        /// <summary>창 크기가 바뀌어도 되찾을 수 있게 지금 맨 위에 보이는 글자와 끝을 읽는 중인지를 기억한다.</summary>
+        private void Remember()
+        {
+            if (_text.havePropertiesChanged) _text.ForceMeshUpdate();
+            _placedAt = _scroll.content.anchoredPosition.y;
+            _wasAtEnd = AtEnd;
+            _topCharacter = CharacterAt(_placedAt);
+        }
+
+        /// <summary>본문 위쪽에서 거리 y에 걸쳐 있는 줄의 첫 글자 번호를 반환한다.</summary>
+        private int CharacterAt(float y)
+        {
+            int line = 0;
+            while (line + 1 < _text.textInfo.lineCount && TopOf(line + 1) <= y + 1f) line++;
+            return _text.textInfo.lineInfo[line].firstCharacterIndex;
+        }
+
+        /// <summary>본문 위쪽에서 번호 line의 줄 윗선까지의 거리를 반환한다.</summary>
+        private float TopOf(int line) => _text.rectTransform.rect.yMax - _text.textInfo.lineInfo[line].ascender;
 
         /// <summary>현재 대화의 글자 표시 시간을 종료하고 스크롤 위치를 유지한 채 남은 글자를 모두 보인다.</summary>
         internal void FinishTyping()
@@ -77,9 +122,15 @@ namespace EyeMaze
         private void Render(List<Func<string>> lines, float footer)
         {
             _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0));
-            float height = Mathf.Ceil(_text.preferredHeight) + footer;
-            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            _footer = footer;
+            FitHeight();
+            // 글이 바뀌면 읽던 글자의 번호도 다시 찾는다.
+            _placedAt = float.NegativeInfinity;
         }
+
+        /// <summary>대화 글이 차지하는 높이와 하단 여백을 더해 스크롤할 본문 높이로 정한다.</summary>
+        private void FitHeight() =>
+            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Ceil(_text.preferredHeight) + _footer);
 
         /// <summary>보이는 대화 높이만큼 위로 이동해 이전 내용을 보여 준다.</summary>
         internal void Previous() => MoveTo(_scroll.content.anchoredPosition.y - _scroll.viewport.rect.height);
