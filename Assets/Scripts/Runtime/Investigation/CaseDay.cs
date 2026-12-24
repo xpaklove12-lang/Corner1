@@ -96,6 +96,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _messages;
         [SerializeField] private LocalizedString[] _answers;
         [SerializeField] private LocalizedString _beforeDispatch;
+        [Tooltip("시신을 찾았을 때 강연수의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
+        [SerializeField] private LocalizedString _foundReport;
         [SerializeField] private Document[] _documents;
 
         [Header("눈 퍼즐")]
@@ -126,6 +128,7 @@ namespace EyeMaze
         internal LocalizedString[] Messages => _messages;
         internal LocalizedString[] Answers => _answers;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
+        internal LocalizedString FoundReport => _foundReport;
         internal int Plates => Mathf.Min(_stages.Length, _plates);
         internal LocalizedString[] Instructions => _instructions;
         internal IrisBeamStage[] Stages => _stages;

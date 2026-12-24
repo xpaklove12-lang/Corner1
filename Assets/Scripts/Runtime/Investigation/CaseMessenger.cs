@@ -528,12 +528,13 @@ namespace EyeMaze
         /// <summary>상태 key와 파일 file을 기록해 현재 언어로 수신 내역을 표시한다.</summary>
         private void AppendFile(LocalizedString key, CaseFile file) => Append(() => key.GetLocalizedString() + "   " + file.Name);
 
-        /// <summary>오늘 맡은 눈마다 상태 key와 file이 고른 파일 이름으로 수신 내역을 한 줄씩 표시한다.</summary>
+        /// <summary>오늘 맡은 눈마다 상태 key와 file이 고른 파일 이름으로 수신 내역을 한 줄씩 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다.</summary>
         internal void AppendCaseFiles(LocalizedString key, System.Func<CaseDay, LocalizedString> file)
         {
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 LocalizedString name = file(_reader.CaseAt(i));
+                if (i > 0 && name.TableEntryReference.Equals(file(_reader.CaseAt(i - 1)).TableEntryReference)) continue;
                 Append(() => key.GetLocalizedString() + "   " + name.GetLocalizedString());
             }
         }

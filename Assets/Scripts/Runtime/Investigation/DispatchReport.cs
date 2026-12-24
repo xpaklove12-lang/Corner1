@@ -195,7 +195,8 @@ namespace EyeMaze
         private void Conclude()
         {
             _step = _found ? Step.Found : Step.Empty;
-            if (_found) Analyst(_textOperationFound, () => Prompt(Step.Found, _textOperationAutopsy, _textOperationSend));
+            LocalizedString found = _reader.MapCase.FoundReport;
+            if (_found) Analyst(found.IsEmpty ? _textOperationFound : found, () => Prompt(Step.Found, _textOperationAutopsy, _textOperationSend));
             else if (_reader.AttemptsLeft > 0) Analyst(_textOperationEmpty, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
             else Analyst(_textOperationRemoved, () => _gameOver.Open(ReturnToPhotos));
         }

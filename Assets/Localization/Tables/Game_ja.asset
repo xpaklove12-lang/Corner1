@@ -1402,6 +1402,478 @@ MonoBehaviour:
     m_Localized: 別の目の写真が必要
     m_Metadata:
       m_Items: []
+  - m_Id: 340410285010944
+    m_Localized: "大工"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010945
+    m_Localized: "美容師"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010946
+    m_Localized: "コ・ソニ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010947
+    m_Localized: "車両整備所勤務。姉が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010948
+    m_Localized: "クァク・ミンチョル"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010949
+    m_Localized: "木曜に地方の現場へ出発。同僚が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010950
+    m_Localized: "ク・ジャヒョン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010951
+    m_Localized: "建具を作る。娘が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010952
+    m_Localized: "キム・デソン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010953
+    m_Localized: "バイク店勤務。兄が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010954
+    m_Localized: "ノ・ヒョンジ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010955
+    m_Localized: "舞台セットを作る。金曜の夜に失踪。友人が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010956
+    m_Localized: "パク・ウンジュ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010957
+    m_Localized: "美容室勤務。土曜の夜に約束があると言って外出。妹が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010958
+    m_Localized: "ペ・ジウン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010959
+    m_Localized: "美容室勤務。手首にやけどの跡。母が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010960
+    m_Localized: "ソ・ギウォン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010961
+    m_Localized: "ボイラーを修理して回る。妻が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010962
+    m_Localized: "シン・ミラン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010963
+    m_Localized: "土曜の夕方に退勤。背中に刺青。同僚が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010964
+    m_Localized: "アン・サンミン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010965
+    m_Localized: "韓屋を直す。額を縫合。妻が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010966
+    m_Localized: "ユ・サンフン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010967
+    m_Localized: "美容室を経営。金曜の昼に店を空けた。姉が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010968
+    m_Localized: "イム・ヘジン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010969
+    m_Localized: "会社のタクシーを運転。父が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010970
+    m_Localized: "チャン・ドクス"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010971
+    m_Localized: "土曜の夕方に家を出た。右親指の先がない。妻が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010972
+    m_Localized: "チョ・ヒョンシク"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010973
+    m_Localized: "家具工房勤務。土曜の夜に約束があると言って外出。母が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010974
+    m_Localized: "チュ・ソヨン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010975
+    m_Localized: "美容室勤務。腕に刺青。兄が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010976
+    m_Localized: "チェ・ユンギョン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010977
+    m_Localized: "美容室を経営。水曜から店を閉めていた。客が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010978
+    m_Localized: "タク・ヨンス"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010979
+    m_Localized: "家具工場勤務。母が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010980
+    m_Localized: "ホン・ミスク"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010981
+    m_Localized: "美容室を経営。夫が届出。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010982
+    m_Localized: "川辺の苗木園"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010983
+    m_Localized: "冬季休業、1人／苗木栽培、ビニールハウス管理"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010984
+    m_Localized: "廃業したガラス工場"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010985
+    m_Localized: "昨年廃業、0人／板ガラス保管、ガラス天井倉庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010986
+    m_Localized: "遊園地の食堂"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010987
+    m_Localized: "週末営業、8人／飲食販売、テント管理"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010988
+    m_Localized: "遊園地の温室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010989
+    m_Localized: "冬季休業、0人／花の栽培、ガラス温室管理"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010990
+    m_Localized: "遊園地の花壇倉庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010991
+    m_Localized: "冬季休業、0人／土の保管、鉢の保管"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010992
+    m_Localized: "遊園地の屋内プール"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010993
+    m_Localized: "冬季休業、0人／水遊び、ガラス天井管理"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010994
+    m_Localized: "写真01／回転木馬が見える場所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010995
+    m_Localized: "写真02／土を積んでおく場所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010996
+    m_Localized: "写真01／橋が見える川辺"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010997
+    m_Localized: "写真02／ガラス屋根のある場所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576024698880
+    m_Localized: "2002年1月13日"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893184
+    m_Localized: "昨日、ヤン・ギフンさんの奥さんに連絡しました。\n今朝また小包が届きました。目が二つです。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893185
+    m_Localized: "今回は両目を送ってきたんですか？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893186
+    m_Localized: "私たちもそう思いました。\n鑑識班によるとDNAが違います。二人です。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893187
+    m_Localized: "一晩で二人ですか？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893188
+    m_Localized: "はい。一つの箱に並んで入っていました。\n二つの目に同じ土ぼこりが付いていました。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893189
+    m_Localized: "では同じ場所にいるんですね。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893190
+    m_Localized: "そう見ています。\n一つの目につき写真は2枚だけです。4枚を一つの地図に重ねてください。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893191
+    m_Localized: "水晶体データを送ってください。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893192
+    m_Localized: "受領記録と水晶体ファイル二つを送ります。\nどちらから開いても構いません。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893193
+    m_Localized: "03-1113_水晶体_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893194
+    m_Localized: "03-1114_水晶体_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893195
+    m_Localized: "03-1113、03-1114／出動協議"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893196
+    m_Localized: "{0}で遺体発見。\n二体です。一つの穴に並んで埋められていました。\n鑑識班が検案書を送ります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893197
+    m_Localized: "送信元　本部指令室\n件名　追加担当通知／2002年1月13日\n\n新しい事件を二件割り当てました。03-1113、03-1114。\nメッセンジャーでカン・ヨンスから引き継いでください。\n資料の持ち出しは禁止です。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893198
+    m_Localized: "03-1113_受領記録.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893199
+    m_Localized: "カラス事件／特別捜査本部　03-1113、03-1114\n\n受領　2002年1月13日午前、本部宛の小包一つ\n内容　人間の目が二つ。別人のもの\n身元　二人とも不明\n遺体　未発見"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893200
+    m_Localized: "三つ目の小包の調査記録を送ります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893201
+    m_Localized: "[強行犯第2班] 小包調査\n\n受領　2002年1月13日午前\n差出人　記載なし\n指紋　検出なし\n\n箱とひもは以前の小包と同じ。\n二つの目が並ぶように綿を詰めてあった。\n発送場所は特定できず。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893202
+    m_Localized: "二つの水晶体のスキャンを終えました。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893203
+    m_Localized: "[現場鑑識班] 事件03-1113、03-1114\n\n小包の人眼二つ。水晶体スキャン完了。\nDNAは別人のもの。以前の被害者とも不一致。\nどちらも摘出から一日以内。\n同じ土ぼこりが付着。\n\n遺体発見後に照合予定。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893204
+    m_Localized: "検案書を二通送ります。\n所持品は調査が終わり次第、別途ご連絡します。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893205
+    m_Localized: "死体検案書<pos=365>第03-1113号\n\n氏名<pos=110>不明<pos=300>性別<pos=390>男\n発見日<pos=110>2002年1月13日\n発見場所<pos=110>ファボンC7区域\n身長<pos=110>174cm<pos=300>体重<pos=390>66kg\n血液型<pos=110>B型\nDNA<pos=110>本部に届いた目の一つと一致\n作成<pos=110>鑑識班 ハン・ソジン<page>外表所見\n頭部<pos=110>両眼摘出。切断面は均一で滑らか。\n歯<pos=110>摩耗から30～36歳と推定。\n右手<pos=110>手のひらに厚いたこ。\n左手<pos=110>小指の先が欠損。古い傷。\n<pos=110>手首に腕時計の跡。\n右膝<pos=110>あざ。最近のもの。\n衣服<pos=110>シャツとズボン。外套なし。<page>死因と意見\n\n死亡推定<pos=110>2002年1月12日夜\n死因<pos=110>ひもによる絞殺\n手首<pos=110>両側に拘束痕\n意見<pos=110>他殺。所持品は調査中。\n<pos=110>行方不明者名簿と照合のこと。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893206
+    m_Localized: "死体検案書<pos=365>第03-1114号\n\n氏名<pos=110>不明<pos=300>性別<pos=390>女\n発見日<pos=110>2002年1月13日\n発見場所<pos=110>ファボンC7区域\n身長<pos=110>161cm<pos=300>体重<pos=390>50kg\n血液型<pos=110>A型\nDNA<pos=110>本部に届いた目の一つと一致\n作成<pos=110>鑑識班 ハン・ソジン<page>外表所見\n頭部<pos=110>両眼摘出。切断面は均一で滑らか。\n歯<pos=110>摩耗から24～29歳と推定。\n左手<pos=110>親指と薬指の内側にたこ。\n右手<pos=110>たこなし。手首に腕時計の跡。\n指先<pos=110>黒く染まっている。洗っても落ちない。\n右足首<pos=110>小さな星の刺青。\n左肘<pos=110>ひっかき傷。未治癒。\n衣服<pos=110>外套が体に対して大きい。袖が指先を覆う。<page>死因と意見\n\n死亡推定<pos=110>2002年1月12日夜\n<pos=110>03-1113より遅い\n死因<pos=110>ひもによる絞殺\n手首<pos=110>両側に拘束痕\n意見<pos=110>他殺。所持品は調査中。\n<pos=110>行方不明者名簿と照合のこと。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893207
+    m_Localized: "ズボンのポケットから物が三つ出てきました。\n写真で送ります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893208
+    m_Localized: "着ていた外套から物が三つ出てきました。\n写真で送ります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893209
+    m_Localized: "輪ゴムの束"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893210
+    m_Localized: "細く黄色い輪ゴムが一握り絡まっている。\n薬品のにおいがする。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893211
+    m_Localized: "髪の毛が一本巻き付いている。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893212
+    m_Localized: "折ったメモ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893213
+    m_Localized: "「黒茶6号 2個、中和剤 1本」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893214
+    m_Localized: "「月曜までに注文」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893215
+    m_Localized: "映画の切符"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893216
+    m_Localized: "「ウナ劇場　1月12日 午後5:40」\n「C列7番」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893217
+    m_Localized: "何も書かれていない。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893218
+    m_Localized: "平たい鉛筆"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893219
+    m_Localized: "芯が太く、軸が平たい。\nナイフで削ってある。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893220
+    m_Localized: "歯でかんだ跡がある。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Localized: "寸法のメモ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893222
+    m_Localized: "「脚420 四本、天板900」\nおがくずが付いている。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893223
+    m_Localized: "「春になるまでに」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893224
+    m_Localized: "映画の切符"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893225
+    m_Localized: "「ウナ劇場　1月12日 午後5:40」\n「C列8番」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893226
+    m_Localized: "ボールペンで笑った顔が描かれている。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893227
+    m_Localized: "男性、歯30～36歳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893228
+    m_Localized: "右の手のひらに厚いたこ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893229
+    m_Localized: "左手首に腕時計の跡"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893230
+    m_Localized: "左小指の先が欠損"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893231
+    m_Localized: "外套なし"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893232
+    m_Localized: "女性、歯24～29歳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893233
+    m_Localized: "左の親指と薬指の内側にたこ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893234
+    m_Localized: "右手首に腕時計の跡"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893235
+    m_Localized: "右足首に星の刺青"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893236
+    m_Localized: "指先に黒い染み、大きすぎる外套"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893237
+    m_Localized: "被害者03"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893238
+    m_Localized: "被害者04"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893239
+    m_Localized: "外套を貸してよかった。\nもう少しだけ座っていたい。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893240
+    m_Localized: "回転木馬が止まっている。\n切符売り場のシャッターはすべて下りている。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893241
+    m_Localized: "電話を一本かけたら戻るつもりだったのに。\n来るな。そこにいろ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893242
+    m_Localized: "濡れた落ち葉のにおいがする。\n足元が沈み込む。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893243
+    m_Localized: "袖が長くて手が出ない。\n寒いはずなのに、平気だとしか言わない。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893244
+    m_Localized: "紙コップから湯気が立つ。\n橋の上をたまに車が通る。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893245
+    m_Localized: "すぐ戻るって言ったのに。\nそこにいるの？"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893246
+    m_Localized: "頭上から風が漏れる。\n破片が落ち、床で砕ける。"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

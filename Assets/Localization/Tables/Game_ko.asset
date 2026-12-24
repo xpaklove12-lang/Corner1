@@ -2032,6 +2032,478 @@ MonoBehaviour:
     m_Localized: 다른 눈 사진 필요
     m_Metadata:
       m_Items: []
+  - m_Id: 340410285010944
+    m_Localized: "목수"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010945
+    m_Localized: "미용사"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010946
+    m_Localized: "고선희"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010947
+    m_Localized: "자동차 정비소 근무. 언니가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010948
+    m_Localized: "곽민철"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010949
+    m_Localized: "목요일에 지방 공사장으로 떠났다. 동료가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010950
+    m_Localized: "구자형"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010951
+    m_Localized: "문짝을 만든다. 딸이 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010952
+    m_Localized: "김대성"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010953
+    m_Localized: "오토바이 가게 근무. 형이 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010954
+    m_Localized: "노현지"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010955
+    m_Localized: "무대 세트를 만든다. 금요일 밤에 사라졌다. 친구가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010956
+    m_Localized: "박은주"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010957
+    m_Localized: "미용실 근무. 토요일 저녁 약속이 있다며 나갔다. 여동생이 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010958
+    m_Localized: "배지은"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010959
+    m_Localized: "미용실 근무. 손목을 덴 적이 있다. 어머니가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010960
+    m_Localized: "서기원"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010961
+    m_Localized: "보일러를 고치러 다닌다. 아내가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010962
+    m_Localized: "신미란"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010963
+    m_Localized: "토요일 저녁에 퇴근했다. 등에 문신이 있다. 동료가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010964
+    m_Localized: "안상민"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010965
+    m_Localized: "한옥을 고친다. 이마를 꿰맸다. 아내가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010966
+    m_Localized: "유상훈"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010967
+    m_Localized: "미용실 운영. 금요일 낮에 가게를 비웠다. 누나가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010968
+    m_Localized: "임혜진"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010969
+    m_Localized: "회사 택시를 몬다. 아버지가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010970
+    m_Localized: "장덕수"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010971
+    m_Localized: "토요일 저녁에 집을 나섰다. 오른 엄지 끝이 없다. 아내가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010972
+    m_Localized: "조현식"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010973
+    m_Localized: "가구 공방 근무. 토요일 저녁 약속이 있다며 나갔다. 어머니가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010974
+    m_Localized: "주소영"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010975
+    m_Localized: "미용실 근무. 팔에 문신이 있다. 오빠가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010976
+    m_Localized: "최윤경"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010977
+    m_Localized: "미용실 운영. 수요일부터 가게 문을 닫았다. 손님이 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010978
+    m_Localized: "탁영수"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010979
+    m_Localized: "가구 공장 근무. 어머니가 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010980
+    m_Localized: "홍미숙"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010981
+    m_Localized: "미용실 운영. 남편이 신고함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010982
+    m_Localized: "강변 묘목장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010983
+    m_Localized: "겨울 휴업, 1명  /  묘목 재배, 비닐하우스 관리"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010984
+    m_Localized: "폐업한 유리 공장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010985
+    m_Localized: "작년 폐업, 0명  /  판유리 보관, 유리 천장 창고"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010986
+    m_Localized: "유원지 식당"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010987
+    m_Localized: "주말 영업, 8명  /  음식 판매, 천막 관리"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010988
+    m_Localized: "유원지 온실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010989
+    m_Localized: "겨울 휴업, 0명  /  꽃 재배, 유리 온실 관리"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010990
+    m_Localized: "유원지 화단 창고"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010991
+    m_Localized: "겨울 휴업, 0명  /  흙 보관, 화분 보관"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010992
+    m_Localized: "유원지 실내 수영장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010993
+    m_Localized: "겨울 휴업, 0명  /  물놀이, 유리 천장 관리"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010994
+    m_Localized: "사진 01    /    회전목마가 보이는 곳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010995
+    m_Localized: "사진 02    /    흙을 쌓아 두는 곳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010996
+    m_Localized: "사진 01    /    다리가 보이는 강가"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010997
+    m_Localized: "사진 02    /    유리 지붕이 있는 곳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576024698880
+    m_Localized: "2002년 1월 13일"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893184
+    m_Localized: "양기훈 씨 아내에게 어제 연락했습니다.\n오늘 아침 소포가 또 왔습니다. 눈이 두 개입니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893185
+    m_Localized: "이번에는 두 눈을 다 보낸 겁니까?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893186
+    m_Localized: "저희도 그렇게 봤습니다.\n감식반 말로는 유전자가 서로 다릅니다. 두 사람입니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893187
+    m_Localized: "하룻밤에 두 명입니까?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893188
+    m_Localized: "네. 상자 하나에 나란히 들어 있었습니다.\n두 눈에 같은 흙먼지가 묻어 있었습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893189
+    m_Localized: "그럼 같은 곳에 있겠군요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893190
+    m_Localized: "그렇게 보고 있습니다.\n눈 하나에 사진은 두 장뿐입니다. 네 장을 한 지도에 겹쳐 보십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893191
+    m_Localized: "수정체 데이터 보내 주십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893192
+    m_Localized: "접수 기록과 수정체 파일 두 개를 보냅니다.\n어느 쪽부터 열어도 됩니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893193
+    m_Localized: "03-1113_수정체_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893194
+    m_Localized: "03-1114_수정체_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893195
+    m_Localized: "사건 03-1113, 03-1114     /     현장 출동 협의"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893196
+    m_Localized: "{0}에서 시신을 찾았습니다.\n두 구입니다. 한 구덩이에 나란히 묻혀 있었습니다.\n감식반이 검안서를 보낼 겁니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893197
+    m_Localized: "보낸 사람    특별수사본부 상황실\n제목           추가 배당 통지    /    2002년 1월 13일\n\n새 사건 두 건을 배당했습니다. 03-1113, 03-1114.\n내부망 메신저에서 강연수 수사관의 인계를 받으십시오.\n접수한 자료는 본부 밖으로 반출할 수 없습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893198
+    m_Localized: "03-1113_접수기록.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893199
+    m_Localized: "까마귀 사건     /     특별수사본부    03-1113, 03-1114\n\n접수    2002. 1. 13. 오전. 본부로 온 소포 하나.\n내용    사람의 눈 두 개. 서로 다른 사람의 것.\n주인    두 사람 모두 신원 미상.\n시신    발견되지 않음."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893200
+    m_Localized: "세 번째 소포 조사 기록을 송부합니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893201
+    m_Localized: "[강력 2팀]   소포 접수 조사\n\n접수      2002. 1. 13. 오전\n발신인    기재 없음\n지문      검출되지 않음\n\n상자와 끈이 앞선 소포와 같음.\n눈 두 개가 나란히 놓이도록 솜을 채워 둠.\n보낸 장소를 특정하지 못함."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893202
+    m_Localized: "수정체 두 개의 스캔을 마쳤습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893203
+    m_Localized: "[현장 감식반]   사건 03-1113, 03-1114\n\n소포에 든 사람의 눈 두 개. 수정체 스캔 완료.\n유전자가 서로 다름. 앞선 피해자와도 일치하지 않음.\n둘 다 적출한 지 하루가 지나지 않음.\n같은 흙먼지가 묻어 있음.\n\n시신이 발견되면 대조할 예정."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893204
+    m_Localized: "검안서 두 편을 보냅니다.\n소지품은 조사가 끝나는 대로 따로 연락드리겠습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893205
+    m_Localized: "시 체 검 안 서<pos=365>제 03-1113 호\n\n성명<pos=110>미상<pos=300>성별<pos=390>남\n발견 일시<pos=110>2002. 1. 13.\n발견 장소<pos=110>화봉동 C7 구역\n신장<pos=110>174cm<pos=300>체중<pos=390>66kg\n혈액형<pos=110>B형\n유전자<pos=110>본부에 도착한 눈 하나와 일치\n작성<pos=110>현장 감식반 한서진<page>외표 소견\n머리<pos=110>두 눈 적출됨. 절단면이 고르고 매끈함.\n치아<pos=110>마모 정도로 본 나이 30~36세.\n오른손<pos=110>손바닥에 두꺼운 굳은살.\n왼손<pos=110>새끼손가락 끝마디 없음. 오래전에 아묾.\n<pos=110>손목에 시계를 찬 자국.\n오른 무릎<pos=110>멍. 최근에 생김.\n옷<pos=110>셔츠와 바지. 외투 없음.<page>사인과 의견\n\n사망 추정<pos=110>2002. 1. 12. 밤\n사인<pos=110>끈에 의한 목 졸림\n손목<pos=110>양쪽에 묶였던 자국\n의견<pos=110>타살. 소지품은 조사 중.\n<pos=110>실종자 명단과 대조 바람."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893206
+    m_Localized: "시 체 검 안 서<pos=365>제 03-1114 호\n\n성명<pos=110>미상<pos=300>성별<pos=390>여\n발견 일시<pos=110>2002. 1. 13.\n발견 장소<pos=110>화봉동 C7 구역\n신장<pos=110>161cm<pos=300>체중<pos=390>50kg\n혈액형<pos=110>A형\n유전자<pos=110>본부에 도착한 눈 하나와 일치\n작성<pos=110>현장 감식반 한서진<page>외표 소견\n머리<pos=110>두 눈 적출됨. 절단면이 고르고 매끈함.\n치아<pos=110>마모 정도로 본 나이 24~29세.\n왼손<pos=110>엄지와 약지 안쪽에 굳은살.\n오른손<pos=110>굳은살 없음. 손목에 시계를 찬 자국.\n손끝<pos=110>검은 물이 들어 있음. 씻어도 지워지지 않음.\n오른 발목<pos=110>작은 별 문신.\n왼 팔꿈치<pos=110>긁힌 상처. 아물지 않음.\n옷<pos=110>외투가 몸에 비해 큼. 소매가 손끝을 덮음.<page>사인과 의견\n\n사망 추정<pos=110>2002. 1. 12. 밤\n<pos=110>03-1113보다 늦음\n사인<pos=110>끈에 의한 목 졸림\n손목<pos=110>양쪽에 묶였던 자국\n의견<pos=110>타살. 소지품은 조사 중.\n<pos=110>실종자 명단과 대조 바람."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893207
+    m_Localized: "바지 주머니에서 물건 세 개가 나왔습니다.\n사진으로 보냅니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893208
+    m_Localized: "입고 있던 외투에서 물건 세 개가 나왔습니다.\n사진으로 보냅니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893209
+    m_Localized: "고무줄 뭉치"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893210
+    m_Localized: "가늘고 노란 고무줄이 한 줌 엉켜 있다.\n약품 냄새가 난다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893211
+    m_Localized: "머리카락 한 올이 감겨 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893212
+    m_Localized: "접은 쪽지"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893213
+    m_Localized: "\"흑갈색 6호 2개, 중화제 1통\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893214
+    m_Localized: "\"월요일까지 주문\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893215
+    m_Localized: "영화표"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893216
+    m_Localized: "\"은하극장  1월 12일 오후 5:40\"\n\"다열 7번\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893217
+    m_Localized: "아무것도 적혀 있지 않다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893218
+    m_Localized: "납작한 연필"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893219
+    m_Localized: "심이 굵고 몸통이 납작하다.\n칼로 깎았다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893220
+    m_Localized: "이로 문 자국이 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Localized: "치수 쪽지"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893222
+    m_Localized: "\"다리 420 네 개, 상판 900\"\n톱밥이 묻어 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893223
+    m_Localized: "\"봄 되기 전까지\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893224
+    m_Localized: "영화표"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893225
+    m_Localized: "\"은하극장  1월 12일 오후 5:40\"\n\"다열 8번\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893226
+    m_Localized: "볼펜으로 웃는 얼굴이 그려져 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893227
+    m_Localized: "남성, 치아 30~36세"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893228
+    m_Localized: "오른 손바닥 두꺼운 굳은살"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893229
+    m_Localized: "왼 손목 시계 자국"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893230
+    m_Localized: "왼 새끼손가락 끝마디 없음"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893231
+    m_Localized: "외투 없음"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893232
+    m_Localized: "여성, 치아 24~29세"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893233
+    m_Localized: "왼손 엄지와 약지 안쪽 굳은살"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893234
+    m_Localized: "오른 손목 시계 자국"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893235
+    m_Localized: "오른 발목 별 문신"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893236
+    m_Localized: "손끝에 검은 물, 몸에 큰 외투"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893237
+    m_Localized: "피해자 03"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893238
+    m_Localized: "피해자 04"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893239
+    m_Localized: "외투 벗어 주길 잘했다.\n조금만 더 앉아 있고 싶다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893240
+    m_Localized: "회전목마가 멈춰 있다.\n매표소 셔터가 모두 내려와 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893241
+    m_Localized: "전화 한 통만 하고 가려고 했는데.\n오지 마. 거기 있어."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893242
+    m_Localized: "젖은 낙엽 냄새가 난다.\n발밑이 푹푹 꺼진다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893243
+    m_Localized: "소매가 길어서 손이 안 나온다.\n추울 텐데 괜찮다고만 한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893244
+    m_Localized: "종이컵에서 김이 오른다.\n다리 위로 차가 드물게 지나간다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893245
+    m_Localized: "금방 온다고 했는데.\n거기 있어?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893246
+    m_Localized: "머리 위에서 바람이 샌다.\n조각이 떨어져 바닥에서 깨진다."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
