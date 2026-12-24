@@ -154,6 +154,12 @@ namespace EyeMaze
             if (mapping != Mapping) SetMap(mapping);
         }
 
+        /// <summary>보던 자리를 되살리지 않고 사진 창을 다시 열 때 남아 있던 큰 지도를 사진으로 되돌린다.</summary>
+        internal void ShowPhotos()
+        {
+            if (Mapping) SetMap(false);
+        }
+
         /// <summary>바꾼 눈의 사진과 지도로 화면을 비워 다시 준비한다.</summary>
         internal void ShowCase()
         {

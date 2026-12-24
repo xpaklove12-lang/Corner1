@@ -23,6 +23,27 @@ namespace EyeMaze
             ForceLabelUpdate();
         }
 
+        protected override void LateUpdate()
+        {
+            base.LateUpdate();
+            KeepInside();
+        }
+
+        /// <summary>창 크기가 바뀌어 본문이 종이의 위나 아래로 빠져나가면 글과 스크롤 막대를 읽을 수 있는 자리로 되돌린다.</summary>
+        private void KeepInside()
+        {
+            TMP_TextInfo info = textComponent.textInfo;
+            if (info == null || info.lineCount == 0) return;
+            float height = info.lineInfo[0].ascender - info.lineInfo[info.lineCount - 1].descender +
+                textComponent.margin.y + textComponent.margin.w;
+            float room = Mathf.Max(0f, height - textViewport.rect.height);
+            Vector2 position = textComponent.rectTransform.anchoredPosition;
+            float inside = Mathf.Clamp(position.y, 0f, room);
+            if (Mathf.Approximately(position.y, inside)) return;
+            textComponent.rectTransform.anchoredPosition = new Vector2(position.x, inside);
+            verticalScrollbar.SetValueWithoutNotify(room > 0f ? inside / room : 0f);
+        }
+
         /// <summary>선택된 문서의 키 이벤트를 읽고 복사는 서식 없이 처리하며 이동과 선택은 입력란의 기본 동작에 맡긴다.</summary>
         public override void OnUpdateSelected(BaseEventData eventData)
         {

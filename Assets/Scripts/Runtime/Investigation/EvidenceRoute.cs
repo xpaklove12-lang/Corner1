@@ -80,7 +80,8 @@ namespace EyeMaze
         void LateUpdate()
         {
             string flag = _reader.DisplayFlag;
-            if (flag != _shown) Display(flag);
+            if (flag == null && _shown != null) LookAway();
+            else if (flag != _shown) Display(flag);
             if (_index < 0 || string.IsNullOrEmpty(_shown)) return;
             _elapsed += Time.unscaledDeltaTime;
             float scan = Mathf.Clamp01(_elapsed / _scanSeconds);
@@ -90,6 +91,16 @@ namespace EyeMaze
             float trace = Mathf.Clamp01((_elapsed - _scanSeconds) / _traceSeconds);
             if (_map.isActiveAndEnabled) _map.Trace(_points, -1, trace);
             if (_largeMap.isActiveAndEnabled) _largeMap.Trace(_points, -1, 1f);
+        }
+
+        /// <summary>사진 창에서 눈을 떼면 보던 사진과 지도는 모니터에 남겨 두고, 다시 볼 때 기록을 새로 고르게 한다. 떠난 동안에도 후보 검색이 이어지므로 보던 사진 묶음은 그대로 둔다.</summary>
+        private void LookAway()
+        {
+            _shown = null;
+            // 판독 연출 중에 떠나도 사진은 다 나온 모습으로 남긴다.
+            Color lens = _lens.color;
+            lens.a = 1f;
+            _lens.color = lens;
         }
 
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>

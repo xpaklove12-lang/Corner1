@@ -43,6 +43,19 @@ namespace EyeMaze
             internal Vector2 Point => _point;
         }
 
+        /// <summary>받은 편지함에 놓이는 편지 하나</summary>
+        [Serializable]
+        internal sealed class Mail
+        {
+            [SerializeField] private LocalizedString _sender;
+            [SerializeField] private LocalizedString _subject;
+            [SerializeField] private LocalizedString _body;
+
+            internal LocalizedString Sender => _sender;
+            internal LocalizedString Subject => _subject;
+            internal LocalizedString Body => _body;
+        }
+
         /// <summary>시신에서 나온 물건 하나의 글과 앞뒷면 그림</summary>
         [Serializable]
         internal sealed class Belonging
@@ -111,6 +124,8 @@ namespace EyeMaze
         [Tooltip("시신을 찾았을 때 강연수의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
         [SerializeField] private LocalizedString _foundReport;
         [SerializeField] private Document[] _documents;
+        [Tooltip("이 날 아침 받은 편지함에 들어와 있는 편지. 먼저 온 것부터 적는다. 눈이 여럿인 날에는 첫 사건의 편지를 쓴다")]
+        [SerializeField] private Mail[] _mails = new Mail[0];
         [Tooltip("켜면 인계를 마칠 때 접수기록을 함께 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private bool _sendsProfile;
         [Tooltip("켜면 첫 사진을 받은 뒤 현장팀이 소포 조사기록을 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
@@ -149,6 +164,7 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
+        internal Mail[] Mails => _mails;
         internal bool SendsProfile => _sendsProfile;
         internal bool SendsFieldReport => _sendsFieldReport;
         internal int Plates => Mathf.Min(_stages.Length, _plates);

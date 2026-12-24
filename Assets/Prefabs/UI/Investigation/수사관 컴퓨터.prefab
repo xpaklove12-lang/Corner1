@@ -304,33 +304,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2205e5a4f2f398f4d8ff4facacaa7d9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryGlimpse
-  _dark: {fileID: 4515825500713192123}
-  _photo: {fileID: 471665401816139496}
-  _rim: {fileID: 857106392949189526}
-  _cover: {fileID: 3114987202252521674}
-  _rimPixels: {x: 248, y: 186}
-  _blurredColumns: 10
-  _swayAmount: 0.03
-  _swaySpeed: 0.55
-  _voice: {fileID: 5438072878441448896}
-  _shade: {fileID: 571330851637836138}
-  _shadeOpacity: 0.7
-  _driftRange: {x: 70, y: 85}
-  _driftSpeed: 0.22
-  _fadedVoice: 0.75
-  _survey: {fileID: 8822999037559089812}
-  _hint: {fileID: 7632465299124978035}
-  _darkSeconds: 0.5
-  _focusSeconds: 2
-  _voiceDelay: 1.6
-  _letterSeconds: 0.09
-  _voiceHoldSeconds: 1.6
-  _voiceGapSeconds: 0.3
-  _surveyDelay: 0.9
-  _surveyLetterSeconds: 0.04
-  _fadeSeconds: 0.4
-  _landSeconds: 1.1
-  _openPortion: 0.45
   _textGlimpseSkip:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
@@ -349,6 +322,40 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _dark: {fileID: 4515825500713192123}
+  _photo: {fileID: 471665401816139496}
+  _rim: {fileID: 857106392949189526}
+  _cover: {fileID: 3114987202252521674}
+  _rimPixels: {x: 248, y: 186}
+  _blurredColumns: 10
+  _swayAmount: 0.03
+  _swaySpeed: 0.55
+  _voice: {fileID: 5438072878441448896}
+  _shade: {fileID: 571330851637836138}
+  _shadeOpacity: 0.7
+  _driftRange: {x: 70, y: 85}
+  _driftSpeed: 0.22
+  _fadedVoice: 1
+  _survey: {fileID: 8822999037559089812}
+  _hint: {fileID: 7632465299124978035}
+  _hintReady: {r: 0.8862745, g: 0.9411765, b: 0.9098039, a: 1}
+  _hintPulse: 2
+  _soundLevel: 0.35
+  _soundReturnSeconds: 1.2
+  _darkSeconds: 0.5
+  _focusSeconds: 2
+  _voiceDelay: 1.6
+  _letterSeconds: 0.09
+  _voiceHoldSeconds: 1.6
+  _voiceGapSeconds: 0.3
+  _surveyDelay: 0.9
+  _surveyLetterSeconds: 0.04
+  _fadeSeconds: 0.4
+  _landSeconds: 1.1
+  _openPortion: 0.45
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &4723748396409868718
 GameObject:
   m_ObjectHideFlags: 0
@@ -417,7 +424,7 @@ MonoBehaviour:
   m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
-  m_sharedMaterial: {fileID: 9106224767929606226, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: e79a1ef1b1136b84890815e7eb14f935, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

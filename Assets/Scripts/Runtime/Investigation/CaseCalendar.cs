@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 
@@ -27,6 +29,8 @@ namespace EyeMaze
         private bool OnTrial => _today == NOT_STARTED && _trialDay != null;
         /// <summary>오늘의 첫 사건. 날짜와 인계처럼 그날의 눈이 함께 쓰는 글은 여기서 읽는다</summary>
         internal CaseDay Today => OnTrial ? _trialDay : _days[Index];
+        /// <summary>첫날부터 오늘까지의 날</summary>
+        internal IEnumerable<CaseDay> DaysSoFar => OnTrial ? new[] { _trialDay } : _days.Take(Index + 1);
         /// <summary>오늘 맡은 사건 가운데 지금 보는 사건</summary>
         internal CaseDay Current => CaseAt(_case);
         internal int CaseIndex => _case;

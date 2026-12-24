@@ -210,8 +210,10 @@ namespace EyeMaze
             LocalizedString action = seat ? _approach : _reader.Reading ? _result : _inspect;
             float phase = Mathf.Repeat(_hintTime + _highlights.Interval * .5f, _highlights.Interval);
             string fallback = seat ? "옵토그래퍼 · 다가가기" : _reader.Reading ? "판독 결과 · 열기" : "렌즈 · 들여다보기";
+            // 수정체 파일을 받기 전이나 다 판독한 뒤에는 옵토그래퍼에 반사광을 주지 않아 모니터로 눈이 가게 한다.
+            bool work = ready && (_reader.Reading || _reader.HasPlates);
             _highlights.ApplyStyle(_lensHint, lensHover);
-            _lensHint.Show(all || lensHover ? action : null, fallback, phase / duration, _projection);
+            _lensHint.Show(all || lensHover ? action : null, fallback, work ? phase / duration : 1f, _projection);
         }
 
         /// <summary>목표 구도 view의 저장된 카메라 위치와 회전, 화면비를 반영한 화각을 반환한다.</summary>

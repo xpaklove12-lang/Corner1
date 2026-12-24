@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine.Localization;
 using UnityEngine;
 
@@ -72,6 +74,7 @@ namespace EyeMaze
         internal CaseDay Day => _calendar.Current;
         /// <summary>오늘의 첫 사건. 인계와 우편처럼 그날의 눈이 함께 쓰는 글을 읽는다</summary>
         internal CaseDay Today => _calendar.Today;
+        internal IEnumerable<CaseDay> DaysSoFar => _calendar.DaysSoFar;
         /// <summary>지금 보는 눈의 후보, 범위, 출동 기회를 맡는 사건</summary>
         internal CaseDay MapCase => _calendar.MapCaseOf(Day);
         internal int MapPhotoCount => _search.MapPhotoCount;
@@ -118,6 +121,7 @@ namespace EyeMaze
         internal void ShowFiles(bool silent = false)
         {
             bool restore = !_browser.IsOpen && Now.KeptCount > 0 && Now.KeptCount == FileCount;
+            if (!_browser.IsOpen && !restore) _search.ShowPhotos();
             _browser.SetOpen(true, silent);
             if (Reading) _browser.SelectFile(0);
             if (restore)
@@ -323,6 +327,13 @@ namespace EyeMaze
             }
             else if (lens) _desktop.OpenScope();
             else _desktop.CloseWindow();
+        }
+
+        /// <summary>번호 index의 눈으로 바꾸고 지금 그 눈을 보고 있는지 반환한다.</summary>
+        internal bool ChooseCase(int index)
+        {
+            _switch.Select(index);
+            return _switch.Index == index;
         }
 
         /// <summary>오늘 맡은 눈 가운데 사진을 다 받지 않은 첫 눈으로 바꾸고 옵토그래퍼로 돌아간다. 눈을 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>

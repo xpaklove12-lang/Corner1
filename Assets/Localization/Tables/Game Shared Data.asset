@@ -2464,6 +2464,58 @@ MonoBehaviour:
     m_Key: case.dispatch.skip
     m_Metadata:
       m_Items: []
+  - m_Id: 70286701916160
+    m_Key: case.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70286739664896
+    m_Key: case.mute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306791968768
+    m_Key: case.mail.sender.hq
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911808
+    m_Key: case.mail.sender.it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911809
+    m_Key: case.mail.subject.assign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911810
+    m_Key: case.mail.subject.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911811
+    m_Key: case.mail.subject.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911812
+    m_Key: case.mail.guide.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911813
+    m_Key: case.mail.column.sender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911814
+    m_Key: case.mail.column.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911815
+    m_Key: case.mail.column.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75135367671808
+    m_Key: case.chat.moreFiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86240878030848
+    m_Key: case.identity.few
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -2537,16 +2589,6 @@ MonoBehaviour:
       data:
         m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
           \xB7 \uD658\uACBD\uC74C\n"
-    - rid: 5720552795593244837
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
-          \xB7 \uB300\uC0AC \uC18D\uB3C4\n"
-    - rid: 5720552795593244838
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
-          \xB7 \uB300\uC0AC \uC18D\uB3C4 \uAC12. {0}\uC5D0 \uBC30\uC18D \uC22B\uC790\n"
     - rid: 5720552795593244847
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:

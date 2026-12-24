@@ -18975,6 +18975,7 @@ MonoBehaviour:
   _clock: {fileID: 2147002377}
   _monitorClock: {fileID: 6149118916}
   _alert: {fileID: 1578048750}
+  _volume: {fileID: 1639013640}
   _handover: {fileID: 1098715629}
   _messenger: {fileID: 2032316666}
   _reader: {fileID: 515693987}
@@ -18983,6 +18984,7 @@ MonoBehaviour:
   _photoWindow: {fileID: 6814652162629258364}
   _identityWindow: {fileID: 6814652162629258362}
   _documentWindow: {fileID: 6814652162629258361}
+  _mail: {fileID: 2011769743}
   _belongings:
   - {fileID: 6814652162629258368}
   - {fileID: 6814652162629258365}
@@ -19175,6 +19177,9 @@ MonoBehaviour:
   _puzzle: {fileID: 1764001983}
   _reader: {fileID: 515693987}
   _browser: {fileID: 515693989}
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &817630174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -55596,6 +55601,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 274331717490607746, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
     - target: {fileID: 619344070438846681, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -55636,6 +55645,10 @@ PrefabInstance:
       propertyPath: m_TextStyleHashCode
       value: -1183493901
       objectReference: {fileID: 0}
+    - target: {fileID: 2180177322245278752, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
     - target: {fileID: 2197663764998753774, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -56655,3 +56668,25 @@ SceneRoots:
   - {fileID: 888039685}
   - {fileID: 971526231}
   - {fileID: 1449153968}
+--- !u!114 &1639013640 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7813182722925456665, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a9750ba177e0bb4286ce9da536e6e6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopVolume
+--- !u!114 &2011769743 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7658457401876012033, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d26c5e1d69a49964296aa3f33b23809e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MailWindow
