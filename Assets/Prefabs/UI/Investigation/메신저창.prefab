@@ -2611,7 +2611,7 @@ GameObject:
   - component: {fileID: 5994344453650825884}
   - component: {fileID: 5331699284586389640}
   m_Layer: 5
-  m_Name: "\uAC70\uC808"
+  m_Name: "\uC0AC\uAC74 \uAE30\uB85D"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2634,7 +2634,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 601, y: -45}
+  m_AnchoredPosition: {x: 489, y: -45}
   m_SizeDelta: {x: 96.5, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &469603475245995506
@@ -6665,7 +6665,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 492.5, y: -45}
+  m_AnchoredPosition: {x: 597.5, y: -45}
   m_SizeDelta: {x: 103.5, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3282281229941510923
