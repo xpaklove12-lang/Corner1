@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay02
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 03-1111
-  _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
-  _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _number: 03-1112
+  _identity: {fileID: 11400000, guid: 4ccf1428ed433df4a8d0b870bb0963e0, type: 2}
+  _records: {fileID: 11400000, guid: 739392583a5e392468bad7599eeaa673, type: 2}
   _textPrefix: day2.
-  _replies: 5
+  _replies: 4
   _plates: 3
   _instructions:
   - case.one
@@ -214,18 +214,19 @@ MonoBehaviour:
       _credit: 'Locker room - lockers closed
 
         W.carter / Public domain'
-    - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
+    - _photo: {fileID: 2800000, guid: 694b8a22ed7f2014e9dc68ce27137598, type: 3}
+      _center: {x: 0.5, y: 0.747}
+      _zoom: 1
+      _credit: 'Moss Landing - Double Smokestacks
+
+        ANormalWikiEditor / CC0
+        1.0'
+    - _photo: {fileID: 2800000, guid: 886f99f1f79c5ee4ca23d949ea3185a1, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-      _credit: 'Indoor portal crane with small boat
+      _credit: 'Korean Sign - Railway Crossing
 
-        W.carter / Public domain'
-    - _photo: {fileID: 2800000, guid: 25fc220c9549b284b82906047bebdefd, type: 3}
-      _center: {x: 0.5, y: 0.64}
-      _zoom: 1
-      _credit: 'Compressed gas cylinders
-
-        Triddle / Public domain'
+        P.Ctnt / Public domain'
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
