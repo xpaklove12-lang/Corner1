@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine.Localization;
 using UnityEngine.UI;
@@ -15,6 +16,8 @@ namespace EyeMaze
         private const int NONE = -1;
         // 지우는 시간 가운데 조각 하나의 색이 바뀌어 있는 비율
         private const float ERASE_FLASH = 0.2f;
+        // 후보에서 빠진 시설 기록 글씨의 진하기
+        private const float DROPPED_ALPHA = 0.35f;
 
         /// <summary>후보 하나를 보여 주는 시설 기록 줄</summary>
         [Serializable]
@@ -26,15 +29,23 @@ namespace EyeMaze
             [SerializeField] private TMP_Text _record;
             [SerializeField] private TMP_Text _state;
 
-            /// <summary>number번째 후보의 문구 key와 구역 block, 선택 여부 chosen, 수색 여부 searched, 조작 가능 여부 usable을 표시한다.</summary>
-            internal void Show(int number, LocalizedString key, LocalizedString record, string block, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
+            internal RectTransform Row => (RectTransform)_row.transform;
+
+            /// <summary>줄을 감춘다.</summary>
+            internal void Hide() => _row.gameObject.SetActive(false);
+
+            /// <summary>number번째 후보의 문구 key와 구역 block, 선택 여부 chosen, 수색 여부 searched, 조작 가능 여부 usable을 표시한다. dropped가 참이면 후보에서 빠진 곳이라 흐리게 하고 고르지 못하게 한다.</summary>
+            internal void Show(int number, LocalizedString key, LocalizedString record, string block, LocalizedString searchedLabel, bool chosen, bool searched, bool dropped, bool usable)
             {
+                _row.gameObject.SetActive(true);
                 _name.text = number + "   " + key.GetLocalizedString();
                 _record.text = record.GetLocalizedString();
                 _state.text = searched ? searchedLabel.GetLocalizedString() : block;
-                _name.color = _record.color = _state.color = chosen ? Color.white : Color.black;
+                Color color = chosen ? Color.white : Color.black;
+                color.a = dropped ? DROPPED_ALPHA : 1f;
+                _name.color = _record.color = _state.color = color;
                 _rowMark.SetActive(chosen);
-                _row.interactable = usable && !searched;
+                _row.interactable = usable && !searched && !dropped;
             }
         }
 
@@ -64,9 +75,16 @@ namespace EyeMaze
             internal float[][] Depths { get; set; }
             internal float[][] Orders { get; set; }
             internal float[][] Erases { get; set; }
+            /// <summary>대조한 사진의 번호를 겹친 순서대로 둔 것. 검색 중이면 지금 겹치는 사진도 든다</summary>
+            internal int[] Photos { get; set; } = new int[0];
+            /// <summary>이번 검색을 시작하기 전에 대조를 마친 사진 수</summary>
+            internal int Done { get; set; }
             internal float Elapsed { get; set; }
             internal bool Searching { get; set; }
-            internal bool Final { get; set; }
+            /// <summary>첫 검색에서 핀을 꽂은 후보. 이 순서가 화면의 번호다</summary>
+            internal int[] Listed { get; set; } = new int[0];
+            /// <summary>대조를 마친 사진의 범위에 모두 드는 후보</summary>
+            internal int[] Remaining { get; set; } = new int[0];
             internal int Pick { get; set; } = NONE;
             internal HashSet<int> Searched { get; } = new HashSet<int>();
         }
@@ -75,8 +93,9 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _searchedLabel;
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private GameObject _panel;
-        [Tooltip("사건의 후보와 같은 순서")]
+        [Tooltip("사건의 후보와 같은 순서. 후보가 가장 많은 날만큼 둔다")]
         [SerializeField] private Entry[] _entries;
+        [SerializeField] private ScrollRect _scroll;
         [Tooltip("후보가 있는 구역마다 하나씩")]
         [SerializeField] private Pin[] _pins;
 
@@ -124,24 +143,34 @@ namespace EyeMaze
         internal bool Picked => Now.Pick != NONE;
         internal string Block => Picked ? Case.BlockOf(Now.Pick) : null;
         internal bool Searching => Now.Searching;
-        internal bool Final => Now.Final;
-        internal int Count => Case.CandidateCount;
-        internal float Progress => Mathf.Clamp01(Now.Elapsed / (RangesEnd + Count * _pinSeconds));
-        /// <summary>지금 범위를 칠하거나 지우는 사진의 번호. 범위를 모두 좁혀 핀을 꽂는 중이면 사진 수와 같다.</summary>
-        internal int Photo
+        /// <summary>검색을 한 번이라도 마쳐 지도에 핀이 있는지</summary>
+        internal bool HasResult => Now.Done > 0;
+        /// <summary>대조했거나 대조하는 중인 사진 수</summary>
+        internal int Compared => Now.Photos.Length;
+        /// <summary>대조를 마친 사진으로 남은 후보 수</summary>
+        internal int Count => Now.Remaining.Length;
+        internal float Progress => Searching ? Mathf.Clamp01(Now.Elapsed / (RangesEnd + (HasResult ? 0f : Now.Listed.Length * _pinSeconds))) : 0f;
+        /// <summary>지금 범위를 칠하거나 지우는 사진의 번호. 검색 중이 아니거나 범위를 모두 좁혔으면 음수다.</summary>
+        internal int Photo => Searching && Step < Compared ? Now.Photos[Step] : NONE;
+        // 지금 겹치는 사진이 겹친 순서로 몇 번째인지. 범위를 모두 좁혀 핀을 꽂는 중이면 대조한 사진 수와 같다.
+        private int Step
         {
             get
             {
-                int photo = 0;
-                while (photo < Case.RangeCount && Now.Elapsed >= StartOf(photo + 1)) photo++;
-                return photo;
+                int step = Now.Done;
+                while (step < Compared && Now.Elapsed >= StartOf(step + 1)) step++;
+                return step;
             }
         }
-        private float RangesEnd => StartOf(Case.RangeCount);
+        private float RangesEnd => StartOf(Compared);
 
-        /// <summary>검색을 시작하고 사진 번호 photo의 범위를 칠하기까지의 시간을 반환한다. 첫 사진은 지우는 시간이 없다.</summary>
-        private float StartOf(int photo) => photo == 0 ? 0f
-            : photo * (_sweepSeconds + _holdSeconds) + (photo - 1) * (_eraseSeconds + _holdSeconds);
+        /// <summary>검색을 시작하고 겹치는 순서 step의 사진을 칠하기까지의 시간을 반환한다. 지도에 처음 칠하는 사진은 지우는 시간이 없다.</summary>
+        private float StartOf(int step)
+        {
+            int added = step - Now.Done;
+            if (added == 0) return 0f;
+            return added * (_sweepSeconds + _holdSeconds) + (HasResult ? added : added - 1) * (_eraseSeconds + _holdSeconds);
+        }
 
         /// <summary>두 지도에 함께 쓰는 텍스처를 준비한다. 지도 화면이 꺼져 있어도 처음 쓸 때 한 번 실행된다.</summary>
         private void Initialize()
@@ -180,6 +209,18 @@ namespace EyeMaze
         {
             Now.Pick = Now.Pick == index ? NONE : index;
             Changed?.Invoke();
+            if (Picked) Reveal(_entries[index].Row);
+        }
+
+        /// <summary>시설 기록 줄 row가 목록에서 가려져 있으면 다 보일 만큼만 목록을 움직인다.</summary>
+        private void Reveal(RectTransform row)
+        {
+            if (!_scroll.isActiveAndEnabled) return;
+            Canvas.ForceUpdateCanvases();
+            Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, row);
+            Rect view = _scroll.viewport.rect;
+            float shift = bounds.max.y > view.yMax ? view.yMax - bounds.max.y : Mathf.Max(0f, view.yMin - bounds.min.y);
+            _scroll.content.anchoredPosition += Vector2.up * shift;
         }
 
         /// <summary>고른 후보를 수색한 곳으로 남겨 다시 고르지 못하게 한다.</summary>
@@ -192,20 +233,29 @@ namespace EyeMaze
             if (restart) Now.Searched.Clear();
         }
 
-        /// <summary>첫 사진의 범위부터 칠하기 시작한다.</summary>
-        internal void Search()
+        /// <summary>사진 번호 received 가운데 아직 대조하지 않은 사진의 범위를 앞의 결과에 이어서 칠하기 시작한다. 첫 검색이면 핀을 꽂을 후보도 정한다.</summary>
+        internal void Search(IEnumerable<int> received)
         {
+            Now.Photos = Now.Photos.Union(received).ToArray();
+            if (!HasResult) Now.Listed = Matches();
             Now.Elapsed = 0f;
             Now.Searching = true;
         }
 
-        /// <summary>검색 시간을 seconds만큼 진행한다. 범위를 모두 칠하고 마지막 핀까지 꽂아 검색을 마치면 참을 반환한다.</summary>
+        /// <summary>대조하는 사진의 범위에 모두 드는 후보의 번호를 반환한다.</summary>
+        private int[] Matches() => Enumerable.Range(0, Case.CandidateCount)
+            .Where(candidate => Now.Photos.All(photo => Case.InRange(photo, candidate))).ToArray();
+
+        /// <summary>검색 시간을 seconds만큼 진행한다. 범위를 모두 칠하고 마지막 핀까지 꽂아 검색을 마치면 범위를 벗어난 후보를 빼고 참을 반환한다. 골라 둔 후보가 빠지면 선택도 푼다.</summary>
         internal bool Advance(float seconds)
         {
             Now.Elapsed += seconds;
             if (Progress < 1f) return false;
             Now.Searching = false;
-            Now.Final = true;
+            Now.Done = Compared;
+            Now.Remaining = Matches();
+            if (!Now.Remaining.Contains(Now.Pick)) Now.Pick = NONE;
+            _scroll.verticalNormalizedPosition = 1f;
             return true;
         }
 
@@ -218,25 +268,43 @@ namespace EyeMaze
             // 사진 보기에서는 그 자리에 작은 지도가 있으므로 큰 지도가 열려 있을 때만 막대를 보인다.
             _progressBar.SetActive(Searching && isActiveAndEnabled);
             _progressFill.fillAmount = Progress;
-            for (int i = 0; i < _entries.Length; i++)
-                _entries[i].Show(i + 1, Case.CandidateKey(i), Case.CandidateRecord(i), Case.BlockOf(i), _searchedLabel, Now.Pick == i, Now.Searched.Contains(i), usable);
-            foreach (Pin pin in _pins) ShowPin(pin, usable && Final, site);
+            ShowEntries(usable);
+            foreach (Pin pin in _pins) ShowPin(pin, usable && HasResult && !Searching, site);
             Paint(site);
         }
 
-        /// <summary>핀 pin의 구역이 이미 꽂은 후보인지, 골랐거나 수색했는지에 맞춰 핀을 바꾼다. site가 있으면 그 구역의 핀만 또렷하게 남긴다.</summary>
+        /// <summary>핀을 꽂은 후보의 시설 기록만 보인다. 남은 후보를 위에, 빠진 후보를 아래에 두고, usable이 참일 때만 고를 수 있다.</summary>
+        private void ShowEntries(bool usable)
+        {
+            foreach (Entry entry in _entries) entry.Hide();
+            foreach (int i in Now.Listed.OrderBy(Dropped))
+            {
+                _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), Case.BlockOf(i), _searchedLabel, Now.Pick == i, Now.Searched.Contains(i), Dropped(i), usable);
+                _entries[i].Row.SetAsLastSibling();
+            }
+        }
+
+        /// <summary>후보 번호 candidate의 화면에 보이는 번호를 반환한다. 핀을 꽂지 않은 후보이면 0이다.</summary>
+        private int NumberOf(int candidate) => Array.IndexOf(Now.Listed, candidate) + 1;
+
+        /// <summary>후보 번호 candidate가 앞선 검색에서 나왔다가 새 사진의 범위를 벗어나 빠졌으면 참을 반환한다.</summary>
+        private bool Dropped(int candidate) => HasResult && !Now.Remaining.Contains(candidate);
+
+        /// <summary>핀 pin의 구역이 이미 꽂은 후보인지, 빠졌거나 골랐거나 수색했는지에 맞춰 핀을 바꾼다. site가 있으면 그 구역의 핀만 또렷하게 남긴다.</summary>
         private void ShowPin(Pin pin, bool usable, string site)
         {
-            int candidate = _entries.Length - 1;
+            int candidate = Case.CandidateCount - 1;
             while (candidate >= 0 && Case.BlockOf(candidate) != pin.Block) candidate--;
             // 핀은 범위를 모두 칠한 순간부터 후보 번호 순서로 하나씩 꽂힌다.
-            bool placed = candidate >= 0 && (Final || (Searching && Now.Elapsed >= RangesEnd + candidate * _pinSeconds));
+            int number = NumberOf(candidate);
+            bool placed = number > 0 && (HasResult || (Searching && Now.Elapsed >= RangesEnd + (number - 1) * _pinSeconds));
             MapPin.State state = MapPin.State.Found;
             if (!placed) state = MapPin.State.Hidden;
             else if (site != null) state = pin.Block == site ? MapPin.State.Found : MapPin.State.Faded;
+            else if (Dropped(candidate)) state = MapPin.State.Faded;
             else if (Now.Pick == candidate) state = MapPin.State.Picked;
             else if (Now.Searched.Contains(candidate)) state = MapPin.State.Searched;
-            pin.Show(state, placed ? (candidate + 1).ToString() : "", usable);
+            pin.Show(state, placed ? number.ToString() : "", usable);
         }
 
         /// <summary>텍스처의 점 번호 dot을 관할도의 왼쪽 위가 0이고 구역 한 칸이 1인 자리로 바꿔 반환한다.</summary>
@@ -250,7 +318,7 @@ namespace EyeMaze
         /// <summary>점마다 범위가 겹친 정도에 맞는 색을 두 지도에 칠한다. 구역 이름 site가 있으면 그 구역만 칠하고 나머지는 비운다.</summary>
         private void Paint(string site)
         {
-            int count = Final ? Case.RangeCount : Searching ? Photo : 0;
+            int count = Searching ? Step : Compared;
             float time = Now.Elapsed - StartOf(count);
             float sweep = time / _sweepSeconds;
             float erase = count == 0 ? 0f : (time - _sweepSeconds - _holdSeconds) / _eraseSeconds;
@@ -269,22 +337,23 @@ namespace EyeMaze
             _texture.Apply(false);
         }
 
-        /// <summary>범위 board에서 점 dot의 색을 반환한다. 앞 사진 count장을 거쳐 남은 곳에, sweep만큼 칠하고 erase만큼 지운 다음 사진의 범위를 겹친다. 진행률은 0에서 1까지이고, 양쪽에 다 든 곳만 지워지지 않는다.</summary>
+        /// <summary>범위 board에서 점 dot의 색을 반환한다. 겹친 순서로 앞 사진 count장을 거쳐 남은 곳에, sweep만큼 칠하고 erase만큼 지운 다음 사진의 범위를 겹친다. 진행률은 0에서 1까지이고, 양쪽에 다 든 곳만 지워지지 않는다.</summary>
         private Color32 RangeColor(Board board, int dot, int count, float sweep, float erase)
         {
-            if (!board.Searching && !board.Final) return Color.clear;
+            if (board.Photos.Length == 0) return Color.clear;
             float kept = float.MaxValue;
-            for (int photo = 0; photo < count; photo++) kept = Mathf.Min(kept, board.Depths[photo][dot]);
+            for (int i = 0; i < count; i++) kept = Mathf.Min(kept, board.Depths[board.Photos[i]][dot]);
             bool before = count > 0 && kept >= 0f;
-            if (count == Case.RangeCount) return !before ? (Color32)Color.clear : kept < _edgeWidth ? _edgeColor : _overlapColor;
-            float depth = board.Depths[count][dot];
-            bool now = depth >= 0f && board.Orders[count][dot] <= sweep;
+            if (count == board.Photos.Length) return !before ? (Color32)Color.clear : kept < _edgeWidth ? _edgeColor : _overlapColor;
+            int next = board.Photos[count];
+            float depth = board.Depths[next][dot];
+            bool now = depth >= 0f && board.Orders[next][dot] <= sweep;
             if (!before && !now) return Color.clear;
             if (before && now) return Mathf.Min(kept, depth) < _edgeWidth ? _edgeColor : _overlapColor;
             if (erase > 0f)
             {
                 // 조각마다 차례가 오면 잠깐 색이 바뀌었다가 사라진다.
-                float left = board.Erases[now ? count : 0][dot] * (1f - ERASE_FLASH) + ERASE_FLASH - erase;
+                float left = board.Erases[now ? next : board.Photos[0]][dot] * (1f - ERASE_FLASH) + ERASE_FLASH - erase;
                 if (left <= 0f) return Color.clear;
                 if (left <= ERASE_FLASH) return _eraseColor;
             }

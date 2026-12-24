@@ -137,9 +137,9 @@ namespace EyeMaze
         [SerializeField] private string _site;
         [Tooltip("시신이 없는 곳에 수사팀을 보낼 수 있는 횟수. 이만큼 틀리면 게임오버다")]
         [SerializeField, Min(1)] private int _attempts = 2;
-        [Tooltip("사진을 모두 받으면 남는 시설. 위에서부터 1번이다")]
+        [Tooltip("후보가 될 수 있는 시설. 대조한 사진의 범위에 모두 드는 곳만 후보로 나온다")]
         [SerializeField] private Candidate[] _candidates = new Candidate[0];
-        [Tooltip("받는 순서대로 사진마다 하나씩 두는 범위. 모두 겹친 곳에 후보가 다 들어가야 한다")]
+        [Tooltip("받는 순서대로 사진마다 하나씩 두는 범위. 구역의 가운데가 범위를 벗어난 시설은 후보에서 빠진다")]
         [SerializeField] private SearchRange[] _ranges = new SearchRange[0];
 
         [Header("검색 항목")]
@@ -187,6 +187,13 @@ namespace EyeMaze
 
         /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>
         internal float RangeDepth(int photo, Vector2 point, out float order, out float erase) => _ranges[photo].Depth(point, out order, out erase);
+
+        /// <summary>후보 번호 candidate의 구역 가운데가 사진 번호 photo의 범위에 들면 참을 반환한다.</summary>
+        internal bool InRange(int photo, int candidate)
+        {
+            string block = BlockOf(candidate);
+            return RangeDepth(photo, new Vector2(block[0] - 'A' + 0.5f, block[1] - '1' + 0.5f), out _, out _) >= 0f;
+        }
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;

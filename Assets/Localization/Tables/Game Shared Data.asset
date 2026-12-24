@@ -2230,6 +2230,110 @@ MonoBehaviour:
     m_Key: day3.case.inbox.hello
     m_Metadata:
       m_Items: []
+  - m_Id: 367256657571840
+    m_Key: day3.case.candidate6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514880
+    m_Key: day3.case.candidate6.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514881
+    m_Key: day3.case.candidate7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514882
+    m_Key: day3.case.candidate7.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514883
+    m_Key: day3.case.candidate8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514884
+    m_Key: day3.case.candidate8.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514885
+    m_Key: day3.case.candidate9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514886
+    m_Key: day3.case.candidate9.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514887
+    m_Key: day3.case.candidate10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514888
+    m_Key: day3.case.candidate10.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514889
+    m_Key: day3.case.candidate11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514890
+    m_Key: day3.case.candidate11.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514891
+    m_Key: day3.case.candidate12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514892
+    m_Key: day3.case.candidate12.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514893
+    m_Key: day3.case.candidate13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514894
+    m_Key: day3.case.candidate13.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514895
+    m_Key: day3.case.candidate14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514896
+    m_Key: day3.case.candidate14.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514897
+    m_Key: day3.case.candidate15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514898
+    m_Key: day3.case.candidate15.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514899
+    m_Key: day3.case.candidate16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514900
+    m_Key: day3.case.candidate16.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514901
+    m_Key: day3.case.candidate17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514902
+    m_Key: day3.case.candidate17.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514903
+    m_Key: day3.case.candidate18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514904
+    m_Key: day3.case.candidate18.record
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
