@@ -2024,6 +2024,22 @@ MonoBehaviour:
     m_Localized: "\uC2E0\uC6D0 \uD655\uC778\uB428"
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000006
+    m_Localized: "\uc635\ud1a0\uadf8\ub798\ud37c \u00b7 \ub2e4\uac00\uac00\uae30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Localized: "\ub80c\uc988 \u00b7 \ub4e4\uc5ec\ub2e4\ubcf4\uae30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Localized: "\ud310\ub3c5 \uacb0\uacfc \u00b7 \uc5f4\uae30"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Localized: "\uc218\uc0ac \ub2e8\ub9d0\uae30 \u00b7 \uc0ac\uc6a9\ud558\uae30"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

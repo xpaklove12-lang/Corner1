@@ -1810,6 +1810,22 @@ MonoBehaviour:
     m_Key: case.identity.taken
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000006
+    m_Key: case.desk.approach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Key: case.desk.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Key: case.desk.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Key: case.desk.connect
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

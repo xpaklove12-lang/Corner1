@@ -16,6 +16,8 @@ namespace EyeMaze
         [SerializeField] private Camera _viewer;
         [SerializeField] private Camera _capture;
 
+        internal MeshFilter Monitor => _monitor;
+
         void Awake()
         {
             Mesh mesh = _monitor.sharedMesh;

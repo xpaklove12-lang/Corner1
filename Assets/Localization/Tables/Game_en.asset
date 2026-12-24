@@ -1394,6 +1394,22 @@ MonoBehaviour:
     m_Localized: "Identified"
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000006
+    m_Localized: "Approach optographer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Localized: "Look into lens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Localized: "Open reading results"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Localized: "Use terminal"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
