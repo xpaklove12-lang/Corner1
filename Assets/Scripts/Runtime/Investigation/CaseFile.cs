@@ -3,12 +3,13 @@ namespace EyeMaze
     /// <summary>메신저로 받는 파일 하나와 그 파일이 속한 사건</summary>
     internal readonly struct CaseFile
     {
+        internal const string PROFILE = "case.profile";
         internal const string AUTOPSY = "case.autopsy";
         internal const string BELONGINGS = "case.belongings";
 
         private readonly bool _numbered;
 
-        private string FileText => Case.DocumentOf(Id).File.GetLocalizedString();
+        private string FileText => (Id == PROFILE ? Case.DocumentOf(Id).Title : Case.DocumentOf(Id).File).GetLocalizedString();
 
         internal CaseDay Case { get; }
         internal string Id { get; }
