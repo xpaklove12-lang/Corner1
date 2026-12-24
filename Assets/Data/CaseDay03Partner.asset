@@ -512,38 +512,38 @@ MonoBehaviour:
       _sectors: 12
       _rings:
       - _gaps: 
-        _walls: 0000000008000000
+        _walls: 0a000000
         _startTurn: 0
       - _gaps: 
-        _walls: 04000000
+        _walls: 05000000
         _startTurn: 0
       - _gaps: 
-        _walls: 070000000a000000
+        _walls: 07000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 4
+        _sector: 6
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 0
+        _sector: 1
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 8
+        _sector: 6
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 090000000400000001000000
+    _goals: 080000000500000002000000
     _prismSector: 0
     _prismSpread: 0
     _deflectorRing: 1
-    _deflectorSector: 9
-    _exitOffset: 2
+    _deflectorSector: 0
+    _exitOffset: -2
   - _layout:
       _sectors: 24
       _rings:
