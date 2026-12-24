@@ -243,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: "\uC811\uC218 \uAE30\uB85D\uACFC \uC218\uC815\uCCB4 \uD30C\uC77C\uC744
+    m_Localized: "\uC218\uC815\uCCB4 \uD30C\uC77C\uC744
       \uBCF4\uB0C5\uB2C8\uB2E4.\n\uD30C\uC77C\uC744 \uC5F4\uBA74 \uD310\uB3C5\uC774
       \uC2DC\uC791\uB429\uB2C8\uB2E4."
     m_Metadata:
@@ -1845,7 +1845,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904135
-    m_Localized: "\uC811\uC218 \uAE30\uB85D\uACFC \uC218\uC815\uCCB4 \uD30C\uC77C\uC744
+    m_Localized: "\uC218\uC815\uCCB4 \uD30C\uC77C\uC744
       \uBCF4\uB0C5\uB2C8\uB2E4.\n\uAE4C\uB9C8\uADC0\uAC00 \uB2E4\uC74C \uC0AC\uB78C\uC744
       \uACE0\uB974\uAE30 \uC804\uC5D0 \uCC3E\uC544\uC57C \uD569\uB2C8\uB2E4."
     m_Metadata:
@@ -2229,7 +2229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893192
-    m_Localized: "접수 기록과 수정체 파일 두 개를 보냅니다.\n어느 쪽부터 열어도 됩니다."
+    m_Localized: "수정체 파일 두 개를 보냅니다.\n어느 쪽부터 열어도 됩니다."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193

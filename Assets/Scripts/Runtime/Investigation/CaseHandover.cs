@@ -94,7 +94,7 @@ namespace EyeMaze
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                if (Day.SendsProfile) _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
                 _reader.ApplyCue(Day, ClockCue.LENS);
                 _messenger.ShowLens();
             }, cue: ClockCue.Message(_sent));

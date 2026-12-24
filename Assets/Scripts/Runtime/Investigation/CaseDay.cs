@@ -111,6 +111,10 @@ namespace EyeMaze
         [Tooltip("시신을 찾았을 때 강연수의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
         [SerializeField] private LocalizedString _foundReport;
         [SerializeField] private Document[] _documents;
+        [Tooltip("켜면 인계를 마칠 때 접수기록을 함께 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private bool _sendsProfile;
+        [Tooltip("켜면 첫 사진을 받은 뒤 현장팀이 소포 조사기록을 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private bool _sendsFieldReport;
 
         [Header("눈 퍼즐")]
         [Tooltip("이 날 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
@@ -145,6 +149,8 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
+        internal bool SendsProfile => _sendsProfile;
+        internal bool SendsFieldReport => _sendsFieldReport;
         internal int Plates => Mathf.Min(_stages.Length, _plates);
         internal LocalizedString[] Instructions => _instructions;
         internal IrisBeamStage[] Stages => _stages;

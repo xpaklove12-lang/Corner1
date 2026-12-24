@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: "\u53d7\u9818\u8a18\u9332\u3068\u6c34\u6676\u4f53\u30d5\u30a1\u30a4\u30eb\u3092\u9001\u308a\u307e\u3059\u3002\n\u958b\u304f\u3068\u5224\u8aad\u304c\u59cb\u307e\u308a\u307e\u3059\u3002"
+    m_Localized: "\u6c34\u6676\u4f53\u30d5\u30a1\u30a4\u30eb\u3092\u9001\u308a\u307e\u3059\u3002\n\u958b\u304f\u3068\u5224\u8aad\u304c\u59cb\u307e\u308a\u307e\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
@@ -1624,7 +1624,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893192
-    m_Localized: "受領記録と水晶体ファイル二つを送ります。\nどちらから開いても構いません。"
+    m_Localized: "水晶体ファイル二つを送ります。\nどちらから開いても構いません。"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193

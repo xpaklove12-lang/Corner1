@@ -215,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: "Sending the intake record and lens file.\nOpen the file to start scanning."
+    m_Localized: "Sending the lens file.\nOpen the file to start scanning."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
@@ -1657,7 +1657,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893192
-    m_Localized: "Sending the intake record and two lens files.\nOpen either one first."
+    m_Localized: "Sending two lens files.\nOpen either one first."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193

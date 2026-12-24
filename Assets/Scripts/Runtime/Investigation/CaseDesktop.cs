@@ -49,6 +49,9 @@ namespace EyeMaze
         [SerializeField] private CaseNotepad[] _notepads;
         [SerializeField] private Button[] _receivedButtons;
         [SerializeField] private TMP_Text[] _receivedLabels;
+        // 내 문서의 파일 단추와 이름을 위에서 아래 순서로 담는다.
+        private Button[] _fileButtons;
+        private TMP_Text[] _fileLabels;
         private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
         // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
@@ -71,16 +74,17 @@ namespace EyeMaze
         {
             _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _profileButton.onClick.AddListener(OpenProfile);
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
                 _windows.Add(pad.Window);
             }
-            for (int i = 0; i < _receivedButtons.Length; i++)
+            _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
+            _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
+            for (int i = 0; i < _fileButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments()[slot]));
+                _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
@@ -277,18 +281,24 @@ namespace EyeMaze
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
+        /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>
+        private List<CaseFile> Files()
+        {
+            List<CaseFile> files = _messenger.ReceivedDocuments();
+            if (_handover.ProfileReceived && _reader.Today.SendsProfile) files.Insert(0, Profile);
+            return files;
+        }
+
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
-            _profileButton.gameObject.SetActive(visible && _handover.ProfileReceived);
-            if (visible && _handover.ProfileReceived) _profileLabel.text = Profile.Name;
-            List<CaseFile> files = _messenger.ReceivedDocuments();
-            for (int i = 0; i < _receivedButtons.Length; i++)
+            List<CaseFile> files = Files();
+            for (int i = 0; i < _fileButtons.Length; i++)
             {
                 bool show = visible && i < files.Count;
-                _receivedButtons[i].gameObject.SetActive(show);
-                if (show) _receivedLabels[i].text = files[i].Name;
+                _fileButtons[i].gameObject.SetActive(show);
+                if (show) _fileLabels[i].text = files[i].Name;
             }
         }
 

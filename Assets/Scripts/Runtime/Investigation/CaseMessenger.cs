@@ -193,11 +193,11 @@ namespace EyeMaze
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
         }
 
-        /// <summary>마지막 연락에 첨부된 수정체 파일과 접수 기록을 표시하고 수정체 수신을 시작한다.</summary>
+        /// <summary>마지막 연락에 첨부된 수정체 파일과 그날 보내는 접수 기록을 표시하고 수정체 수신을 시작한다.</summary>
         internal void ShowLens()
         {
             _attachmentPanel.SetActive(true);
-            _record.SetActive(true);
+            _record.SetActive(_reader.Today.SendsProfile);
             UpdateLensTransfer(0f);
         }
 
@@ -238,12 +238,13 @@ namespace EyeMaze
             _reader.PhotoReceived += ReceiveFirstContact;
         }
 
-        /// <summary>오늘 새로 받은 사진 수를 늘리고 첫 사진이면 현장팀, 두 번째면 감식반의 첫 연락을 예약한다.</summary>
+        /// <summary>오늘 새로 받은 사진 수를 늘리고 첫 사진이면 현장팀, 두 번째면 감식반의 첫 연락을 예약한다. 소포 조사기록을 보내지 않는 날에는 현장팀의 연락을 건너뛴다.</summary>
         private void ReceiveFirstContact()
         {
             _newPhotoCount++;
             if (_newPhotoCount > 2) return;
             string contact = _newPhotoCount == 1 ? FIELD : LAB;
+            if (contact == FIELD && !_reader.Today.SendsFieldReport) return;
             int index = System.Array.IndexOf(_contacts, contact);
             ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Day,
                 canStart: CanReceiveFirstContact, cue: ClockCue.Offer(contact));
@@ -483,9 +484,10 @@ namespace EyeMaze
             ReceiveLines(lab, day.DocumentOf(id).Message, day, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>현재 동료가 제안한 파일을 받았는지에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
+        /// <summary>현재 동료가 제안한 파일을 받았는지에 따라 파일 이름과 선택 가능한 동작을 바꾼다. 보낼 파일이 없는 현장팀 대화에서는 첨부 칸을 감춘다.</summary>
         private void ShowOffer()
         {
+            _attachmentPanel.SetActive(Contact != FIELD || _reader.Today.SendsFieldReport);
             // 강연수의 대화에는 지금 보는 눈의 수정체 파일이 보인다.
             _attachment.text = Contact == CaseHandover.CONTACT ? _reader.Day.DocumentOf(Contact).File.GetLocalizedString() : Current.File.AttachmentName;
             _record.SetActive(false);
