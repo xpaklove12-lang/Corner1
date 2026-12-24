@@ -1554,7 +1554,7 @@ Enter   전체 보기
 
 ## ui case_lock.voice2
 
-누구세요?\n왜 내 눈만 보는 거지.
+누구세요?\n여긴 직원만 들어오는 데인데.
 
 ## ui case.glimpse.skip
 
