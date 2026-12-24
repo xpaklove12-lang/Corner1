@@ -305,14 +305,15 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>진행하던 파일 수신을 원래 연락처에서 마치고 첨부 상태와 대화 기록을 갱신한다.</summary>
+        /// <summary>현재 첨부 수신을 마치고 검안서라면 같은 사건의 외표 소견서도 저장한 뒤 목록과 첨부 상태를 갱신한다.</summary>
         private void CompleteTransfer()
         {
             _progress.fillAmount = 1f;
             Current.Receipt = Receipt.Saved;
-            _documents.Add(Current.File);
+            SaveDocument(Current.File);
+            if (Current.File.Id == CaseFile.AUTOPSY)
+                SaveDocument(FileOf(Current.File.Case, CaseFile.EXTERNAL));
             _desktop.RefreshReceived();
-            AppendFile(_textSaved, Current.File);
             if (Current.Waiting.Count > 0)
             {
                 Current.File = Current.Waiting.Dequeue();
@@ -321,6 +322,13 @@ namespace EyeMaze
             _receiving = false;
             _status.text = _textDone.GetLocalizedString() + "   " + _pending;
             ShowOffer();
+        }
+
+        /// <summary>받은 file을 내 문서에 추가하고 현재 대화에 해당 파일의 저장 내역을 남긴다.</summary>
+        private void SaveDocument(CaseFile file)
+        {
+            _documents.Add(file);
+            AppendFile(_textSaved, file);
         }
 
         /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
@@ -400,7 +408,7 @@ namespace EyeMaze
             RefreshContacts();
         }
 
-        /// <summary>감식반 대화로 전환해 검안서의 도착을 알리고 받을 수 있는 파일로 제안한다.</summary>
+        /// <summary>감식반 대화로 전환해 현재 사건의 검안서와 외표 소견서를 함께 제안한다.</summary>
         internal void OfferAutopsy()
         {
             SelectContact(System.Array.IndexOf(_contacts, LAB));
@@ -459,7 +467,7 @@ namespace EyeMaze
         private void ShowOffer()
         {
             // 강연수의 대화에는 지금 보는 눈의 수정체 파일이 보인다.
-            _attachment.text = Contact == CaseHandover.CONTACT ? _reader.Day.DocumentOf(Contact).File.GetLocalizedString() : Current.File.Name;
+            _attachment.text = Contact == CaseHandover.CONTACT ? _reader.Day.DocumentOf(Contact).File.GetLocalizedString() : Current.File.AttachmentName;
             // 검안서와 소지품은 신원을 찾는 데 꼭 필요하므로 거절할 수 없다.
             _decline.SetActive(Current.Receipt == Receipt.Offered && !Current.File.OwnedByCase);
             _action.text = (Current.Receipt == Receipt.Saved ? _textView :
@@ -500,7 +508,12 @@ namespace EyeMaze
                     break;
                 case Receipt.Saved:
                     if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
-                    else _desktop.OpenReceived(Current.File);
+                    else
+                    {
+                        if (Current.File.Id == CaseFile.AUTOPSY)
+                            _desktop.OpenReceived(FileOf(Current.File.Case, CaseFile.EXTERNAL));
+                        _desktop.OpenReceived(Current.File);
+                    }
                     break;
             }
         }

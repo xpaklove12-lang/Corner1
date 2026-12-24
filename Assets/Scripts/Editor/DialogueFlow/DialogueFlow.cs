@@ -178,8 +178,9 @@ namespace EyeMaze
             Branch("시신 발견");
             Operation("발견 보고", "Conclude", "Found");
             Operation("검안서 요청", "Advance", "Autopsy");
-            Line("감식반  ·  검안서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"));
+            Line("감식반  ·  검안서와 외표 소견서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"));
             Line("검안서 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"));
+            Line("외표 소견서 열기", "CaseDesktop.OpenNotepad", Document("case.external", "_body"));
             if (_day.FindProperty("_belongings").arraySize > 0)
             {
                 Branch("검안서 열람 후 대기 시간 경과  ·  신원 미확정");

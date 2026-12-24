@@ -1826,6 +1826,18 @@ MonoBehaviour:
     m_Key: case.desk.connect
     m_Metadata:
       m_Items: []
+  - m_Id: 384588322275328
+    m_Key: case.external.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715840
+    m_Key: case.external.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715841
+    m_Key: day2.case.external.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

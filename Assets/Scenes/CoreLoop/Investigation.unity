@@ -19013,11 +19013,13 @@ MonoBehaviour:
   - {fileID: 1679159363}
   - {fileID: 1679159365}
   - {fileID: 6814652162629258367}
+  - {fileID: 126895521}
   _receivedLabels:
   - {fileID: 1679159360}
   - {fileID: 1679159362}
   - {fileID: 1679159364}
   - {fileID: 6814652162629258366}
+  - {fileID: 126895520}
   references:
     version: 2
     RefIds: []
@@ -56157,6 +56159,28 @@ MonoBehaviour:
 --- !u!114 &2033623492 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 229671977691602588, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &126895520 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2732461946019790514, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &126895521 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7548361375615364937, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
