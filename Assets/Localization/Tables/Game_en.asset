@@ -1031,7 +1031,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000155
-    m_Localized: "The dead tell no tales."
+    m_Localized: "See the truth held within the eyes"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000012
@@ -1372,6 +1372,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 250510000000005
     m_Localized: "O P T O G R A P H E R"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043612143616
+    m_Localized: "Scanning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280960
+    m_Localized: "Searching"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280961
+    m_Localized: "Identifying"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280962
+    m_Localized: "Done"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280963
+    m_Localized: "Identified"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000006

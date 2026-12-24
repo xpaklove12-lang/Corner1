@@ -9,7 +9,8 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>시신에서 나온 물건을 골라 앞뒷면을 크게 보는 컴퓨터 창.</summary>
+    /// <summary>사건 하나의 시신에서 나온 물건을 골라 앞뒷면을 크게 보는 컴퓨터 창.</summary>
+    [RequireComponent(typeof(DesktopWindow))]
     public sealed class BelongingsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
         /// <summary>물건 하나의 축소 그림과 이름, 선택 테두리</summary>
@@ -42,9 +43,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textFit;
         [SerializeField] private LocalizedString _textZoom;
 
-        [Header("사건")]
-        [SerializeField] private CaseCalendar _calendar;
-
         [Header("물건 고르기")]
         [Tooltip("위에서부터 물건 순서대로 놓은 칸")]
         [SerializeField] private Slot[] _slots;
@@ -61,21 +59,30 @@ namespace EyeMaze
         [SerializeField, Min(1f)] private float _zoom = 2f;
 
         [Header("글과 단추")]
+        [Tooltip("창 제목. 눈이 여럿인 날에는 어느 사건의 소지품인지 번호가 붙는다")]
+        [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _name;
         [SerializeField] private TMP_Text _note;
         [SerializeField] private TMP_Text _flipLabel;
         [SerializeField] private TMP_Text _zoomLabel;
 
+        private CaseFile _file;
         private int _picked;
         private bool _back;
         private bool _zoomed;
         private bool _dragging;
         private Vector2 _grab;
 
+        internal CaseDay Case => _file.Case;
+        internal DesktopWindow Window => GetComponent<DesktopWindow>();
+
         void OnEnable()
         {
+            Loc.LanguageChanged += Refresh;
             Refresh();
         }
+
+        void OnDisable() => Loc.LanguageChanged -= Refresh;
 
         public void OnBeginDrag(PointerEventData data)
         {
@@ -95,6 +102,14 @@ namespace EyeMaze
             Vector2 room = Vector2.Max(Vector2.zero, (_picture.rectTransform.rect.size * _zoom - _frame.rect.size) * .5f);
             Vector2 moved = point + _grab;
             _mover.anchoredPosition = new Vector2(Mathf.Clamp(moved.x, -room.x, room.x), Mathf.Clamp(moved.y, -room.y, room.y));
+        }
+
+        /// <summary>파일 file이 속한 사건의 소지품을 보여 준다. 다른 사건으로 바뀌면 첫 물건의 앞면부터 보여 준다.</summary>
+        internal void Show(CaseFile file)
+        {
+            if (Case == file.Case) return;
+            _file = file;
+            Pick(0);
         }
 
         /// <summary>칸 번호 index의 물건을 골라 앞면을 기본 크기로 보여 준다.</summary>
@@ -124,8 +139,8 @@ namespace EyeMaze
         /// <summary>고른 물건과 보는 면, 확대 여부에 맞춰 칸, 큰 그림, 글과 단추를 갱신한다.</summary>
         private void Refresh()
         {
-            CaseDay day = _calendar.Today;
-            CaseDay.Belonging[] items = day.Belongings;
+            CaseDay.Belonging[] items = Case.Belongings;
+            _title.text = _file.ShortName;
             for (int i = 0; i < _slots.Length; i++)
             {
                 if (i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);

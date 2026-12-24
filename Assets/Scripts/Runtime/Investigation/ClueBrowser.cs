@@ -57,13 +57,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 화면을 열거나 닫는다. 열 때 단서 목록을 다시 모으고 가장 최근 단서를 고른다.
-        /// open을 사용하며, _open, _index, _clues, 화면 표시, 단서 보기 입력 막기를 바꾼다.
+        /// open과 소리를 내지 않을지 정하는 silent를 사용하며, _open, _index, _clues, 화면 표시, 단서 보기 입력 막기를 바꾼다.
         /// </summary>
-        internal void SetOpen(bool open)
+        internal void SetOpen(bool open, bool silent = false)
         {
             if (_open == open) return;
             _open = open;
-            GameSound.Play(open ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            // 사진 창과 함께 열리고 닫히므로 창 소리는 따로 내지 않는다.
             // 창을 열어 둔 채 씬이 닫히면 화면이 이 컴포넌트보다 먼저 없어질 수 있다. 그때도 입력 막기는 풀어야 한다.
             if (_root != null) _root.SetActive(open);
             if (open)

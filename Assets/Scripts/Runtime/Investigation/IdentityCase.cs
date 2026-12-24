@@ -2,6 +2,7 @@ using System.Linq;
 using System;
 
 using UnityEngine.Localization;
+using UnityEngine.Localization.Tables;
 using UnityEngine;
 
 namespace EyeMaze
@@ -189,6 +190,9 @@ namespace EyeMaze
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;
+
+        /// <summary>실종자 번호 person의 이름 문구 key를 반환한다. 다른 사건의 명단에 있는 같은 사람을 알아보는 데 쓴다.</summary>
+        internal TableEntryReference KeyOf(int person) => _people[person].Key.TableEntryReference;
 
         /// <summary>실종자 번호 person의 이름을 반환한다.</summary>
         internal string NameOf(int person) => _people[person].Key.GetLocalizedString();

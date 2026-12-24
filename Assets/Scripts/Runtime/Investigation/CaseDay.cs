@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 using UnityEngine.Localization;
 using UnityEngine;
@@ -84,6 +85,10 @@ namespace EyeMaze
         [Tooltip("사진 기록과 출동 기록의 제목과 본문")]
         [SerializeField] private FlagDefinitions _records;
 
+        [Header("같은 날의 다른 눈")]
+        [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
+        [SerializeField] private CaseDay[] _others = new CaseDay[0];
+
         [Header("날짜와 인계")]
         [SerializeField] private LocalizedString _date;
         [SerializeField] private LocalizedString[] _messages;
@@ -110,6 +115,9 @@ namespace EyeMaze
         internal string Number => _number;
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
+        internal CaseDay[] Others => _others;
+        /// <summary>사진 창의 기록과 눈을 고르는 단추에 나오는 눈 주인의 이름표</summary>
+        internal string Victim => _records.Definitions.First(record => record.Id == _frames[0].Flag).TitleKey.GetLocalizedString();
         internal int Replies => _answers.Length;
         internal LocalizedString Date => _date;
         internal LocalizedString[] Messages => _messages;

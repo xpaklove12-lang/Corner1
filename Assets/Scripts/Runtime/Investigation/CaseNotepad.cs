@@ -27,10 +27,9 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _previousLabel;
         [SerializeField] private LocalizedString _nextLabel;
         [SerializeField] private LocalizedString _notepadLabel;
-        private string _fileName;
 
         internal DesktopWindow Window => _window;
-        internal string FileId { get; private set; }
+        internal CaseFile File { get; private set; }
 
         /// <summary>desktop의 창 조작과 이 문서의 쪽 넘김을 각 단추에 연결한다.</summary>
         internal void Bind(CaseDesktop desktop)
@@ -41,12 +40,11 @@ namespace EyeMaze
             _next.onClick.AddListener(() => ShowPage(_body.pageToDisplay + 1));
         }
 
-        /// <summary>id의 파일명 fileName과 내용 body를 표시하고 첫 쪽으로 돌린다.</summary>
-        internal void Read(string id, string fileName, string body)
+        /// <summary>파일 file의 이름과 내용을 표시하고 첫 쪽으로 돌린다.</summary>
+        internal void Read(CaseFile file)
         {
-            FileId = id;
-            _fileName = fileName;
-            _body.text = body;
+            File = file;
+            _body.text = file.Body;
             _body.pageToDisplay = 1;
             _body.ForceMeshUpdate(true);
             _previousText.text = _previousLabel.GetLocalizedString();
@@ -54,14 +52,12 @@ namespace EyeMaze
             ShowPage(1);
         }
 
-        /// <summary>day에서 열린 파일의 번역을 읽어 쪽 번호를 유지하며 문서와 작업 단추를 갱신한다.</summary>
-        internal void RefreshLanguage(CaseDay day)
+        /// <summary>열린 파일의 번역을 읽어 쪽 번호를 유지하며 문서와 작업 단추를 갱신한다.</summary>
+        internal void RefreshLanguage()
         {
             int page = _body.pageToDisplay;
-            string fileName = day.DocumentOf(FileId).File.GetLocalizedString();
-            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
-            _window.RefreshTitle(label.Substring(label.LastIndexOf('_') + 1));
-            Read(FileId, fileName, day.DocumentOf(FileId).Body.GetLocalizedString());
+            _window.RefreshTitle(File.ShortName);
+            Read(File);
             ShowPage(page);
         }
 
@@ -70,7 +66,7 @@ namespace EyeMaze
         {
             int count = Mathf.Max(1, _body.textInfo.pageCount);
             _body.pageToDisplay = Mathf.Clamp(page, 1, count);
-            _title.text = _fileName + "  -  " + _notepadLabel.GetLocalizedString();
+            _title.text = File.Name + "  -  " + _notepadLabel.GetLocalizedString();
             if (count > 1) _title.text += $"   ({_body.pageToDisplay}/{count})";
             _previous.gameObject.SetActive(count > 1);
             _next.gameObject.SetActive(count > 1);

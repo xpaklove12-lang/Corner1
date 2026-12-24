@@ -36,6 +36,12 @@ namespace EyeMaze
 
         void Awake()
         {
+            LoadCase();
+        }
+
+        /// <summary>지금 보는 사건의 사진 자리와 사진 일람을 채운다.</summary>
+        private void LoadCase()
+        {
             _points = new Vector2[Frames.Length];
             int index = 0;
             for (int i = 0; i < Frames.Length; i++)
@@ -43,6 +49,15 @@ namespace EyeMaze
                 _points[i] = Frames[i].Point;
                 foreach (CaseDay.Shot shot in Frames[i].Photos) FillThumbnail(_prints[index++], shot);
             }
+        }
+
+        /// <summary>바꾼 눈의 사진을 읽고 보던 기록의 표시를 비운다. 기록을 다시 고르면 그 눈의 사진이 나온다.</summary>
+        internal void ShowCase()
+        {
+            LoadCase();
+            _requested = 0;
+            _restored = false;
+            Display(null);
         }
 
         /// <summary>받은 순서 index의 사진을 중심과 배율까지 맞춰 다른 화면의 사진 칸 target에 넣는다.</summary>

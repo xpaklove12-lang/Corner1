@@ -1,6 +1,6 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-46`
+접두어 `SND` · 다음 번호 `SND-53`
 
 세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
 
@@ -57,6 +57,14 @@ flowchart TD
 - 순간이 중간에 멈추면(파동, 조합 소용돌이) 그 순간 상자의 소리만 끊긴다.
 - 플레이어 조작 소리(층 고르기·돌리기, 날아가기, 내려앉기, 벽 막힘, 워프, 노드 사라짐)와 화면 조작 소리(창 열림·닫힘, 커서, 대화 넘김, 선택, 글자 소리)는 소리 설정에 남는다.
 
+### 메신저 도착 알림 (SND-48)
+
+수사실 내부망 메신저에 상대의 글이 한 줄 뜰 때마다 낮고 둥근 전자음이 한 번 난다([수사실](investigation.md)).
+
+- 가장 센 음은 523Hz다. 소리 머리의 딱 하는 소리는 높은 쪽을 덜어 부드럽게 붙는다.
+- 크기는 내가 글을 보낼 때 나는 소리와 같은 줄이다. 여러 줄이 이어서 오면 줄마다 한 번씩 나고 앞 줄의 소리를 끊지 않는다.
+- 소리 설정의 신호로 나서 전체 음량과 효과음 음량을 따른다.
+
 ---
 
 ## 자세히
@@ -98,6 +106,7 @@ flowchart TD
 | SND-32 | `FxSoundEffect`, `FxSoundHistory.Restore` |
 | SND-33 | `SoundImportWindow`, `SoundImporter.Run` |
 | SND-34 | `SoundPlayer.PlayBoxSound`, `SoundPlayer.OpenLineSlot`, `SoundPlayer.StartBaseLoop`, `FxPlayer.StopLine` |
+| SND-48 | `CaseMessageFeed.PlayChime`, 소리 설정의 `ChatArrive` 칸 |
 
 ### 메모
 

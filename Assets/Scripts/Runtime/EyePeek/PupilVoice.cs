@@ -245,6 +245,13 @@ namespace EyeMaze
             if (!_collected.Contains(flag)) _collected.Add(flag);
         }
 
+        /// <summary>모은 조각을 비우고 앞에서부터 stages개 스테이지의 조각만 모은 것으로 바꾼다.</summary>
+        internal void RestoreCollected(int stages)
+        {
+            _collected.Clear();
+            for (int i = 0; i < stages; i++) CollectStage(i);
+        }
+
         void Awake()
         {
             if (_recordsOnly) return;

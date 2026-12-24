@@ -148,9 +148,12 @@ namespace EyeMaze
 
             Texture2D texture = new Texture2D(width, width, TextureFormat.RGBA32, false)
             {
-                filterMode = FilterMode.Point,
-                alphaIsTransparency = true
+                filterMode = FilterMode.Point
             };
+#if UNITY_EDITOR
+            // 편집기에만 있는 속성이라 빌드에서는 뺀다.
+            texture.alphaIsTransparency = true;
+#endif
             texture.SetPixels32(pixels);
             texture.Apply(false, false);
             _images.Add(shape, (texture, new Vector2(x, y) * _scale, dots.ToArray()));

@@ -17,6 +17,7 @@ namespace EyeMaze
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
+        [SerializeField] private EvidenceReader _reader;
         [SerializeField] private CanvasGroup _controls;
         [SerializeField] private GameObject _display;
         [SerializeField] private GameObject _preview;
@@ -32,8 +33,11 @@ namespace EyeMaze
         private bool _typing;
         private float _elapsed;
 
-        private CaseDay Day => _desktop.Day;
+        // 인계 대화는 눈이 여럿이어도 그날의 첫 사건 글을 쓴다.
+        private CaseDay Day => _reader.Today;
         internal bool ProfileReceived { get; private set; }
+        /// <summary>수정체 파일을 모두 받아 눈을 고를 수 있는지</summary>
+        internal bool LensReady => ProfileReceived && !ReceivingLens;
         internal bool ReceivingLens => ProfileReceived && _elapsed < _receiveSeconds;
         internal bool Pending => !_display.activeSelf;
 
@@ -56,7 +60,7 @@ namespace EyeMaze
             if (!ProfileReceived)
                 _messenger.ShowReply(_typing ? _previewMessage.text : Day.Answers[_sent].GetLocalizedString(),
                     _typing);
-            else _messenger.RefreshLens(Day.DocumentOf(CONTACT).File.GetLocalizedString(), !ReceivingLens);
+            else _messenger.RefreshLens(!ReceivingLens);
         }
 
         /// <summary>첫 접속에서만 첫 연락을 예약하고 다시 열면 진행 중인 대화를 유지한다.</summary>
@@ -85,8 +89,8 @@ namespace EyeMaze
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.AppendFile(_textSaved, Day.DocumentOf("case.profile").Title);
-                _messenger.ShowLens(Day.DocumentOf(CONTACT).File.GetLocalizedString());
+                _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                _messenger.ShowLens();
             });
         }
 

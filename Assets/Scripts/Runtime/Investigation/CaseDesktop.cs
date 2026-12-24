@@ -39,7 +39,8 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
-        [SerializeField] private DesktopWindow _belongingsWindow;
+        [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
+        [SerializeField] private BelongingsWindow[] _belongings;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -70,7 +71,8 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _belongingsWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -79,7 +81,7 @@ namespace EyeMaze
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments[slot]));
+                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
@@ -153,11 +155,11 @@ namespace EyeMaze
             if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
-                _documentWindow.RefreshTitle(Day.DocumentOf(key).Title.GetLocalizedString());
+                _documentWindow.RefreshTitle(DocumentFor(key).Title.GetLocalizedString());
                 WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
             }
             foreach (CaseNotepad pad in _notepads)
-                if (pad.Window.IsOpen) pad.RefreshLanguage(Day);
+                if (pad.Window.IsOpen) pad.RefreshLanguage();
         }
 
         /// <summary>
@@ -257,8 +259,6 @@ namespace EyeMaze
         public void OpenMessenger()
         {
             if (_handover.Pending) _handover.Connect();
-            // 메신저 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_messengerWindow, _textNet.GetLocalizedString());
         }
 
@@ -272,8 +272,6 @@ namespace EyeMaze
         /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다.</summary>
         public void OpenPhotos()
         {
-            // 수사 사진 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
             _reader.ShowFiles();
         }
@@ -281,48 +279,54 @@ namespace EyeMaze
         /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
         public void OpenIdentity()
         {
-            // 신원 확인 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
-        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
+        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
+            List<CaseFile> files = _messenger.ReceivedDocuments();
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
-                bool show = visible && i < _messenger.ReceivedDocuments.Count;
+                bool show = visible && i < files.Count;
                 _receivedButtons[i].gameObject.SetActive(show);
-                if (show) _receivedLabels[i].text = Day.DocumentOf(_messenger.ReceivedDocuments[i]).File.GetLocalizedString();
+                if (show) _receivedLabels[i].text = files[i].Name;
             }
         }
 
-        /// <summary>받은 파일 id가 소지품이면 소지품 창을, 문서이면 메모장을 연다.</summary>
-        internal void OpenReceived(string id)
+        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 문서이면 메모장을 연다.</summary>
+        internal void OpenReceived(CaseFile file)
         {
-            if (id != CaseMessenger.BELONGINGS)
+            if (file.Id != CaseFile.BELONGINGS)
             {
-                OpenNotepad(id);
+                OpenNotepad(file);
                 return;
             }
-            GameSound.Play(SoundCue.DeskDocOpen);
-            ShowWindow(_belongingsWindow, Day.DocumentOf(CaseMessenger.BELONGINGS).Title.GetLocalizedString());
+            // 소지품 창도 열 때 따로 소리를 내지 않는다.
+            BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
+                ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
+            belongings.Show(file);
+            ShowWindow(belongings.Window, file.ShortName);
         }
 
-        /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
-        private void OpenNotepad(string id)
+        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
+        private void OpenNotepad(CaseFile file)
         {
-            CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
-                ?? _notepads.First(item => !item.Window.IsOpen);
-            string fileName = Day.DocumentOf(id).File.GetLocalizedString();
-            GameSound.Play(SoundCue.DeskDocOpen);
-            bool reopen = pad.Window.IsOpen;
-            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
-            ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
-            if (!reopen) pad.Read(id, fileName, Day.DocumentOf(id).Body.GetLocalizedString());
-            _messenger.NoteOpened(id);
+            CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
+            bool reopen = pad != null;
+            pad ??= _notepads.OrderBy(item => Depth(item.Window)).First();
+            // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
+            ShowWindow(pad.Window, file.ShortName);
+            if (!reopen) pad.Read(file);
+            _messenger.NoteOpened(file);
         }
+
+        /// <summary>문서 식별자 key의 글을 반환한다. 접수 기록은 지금 보는 눈의 것을, 우편과 컴퓨터 정보는 그날의 눈이 함께 쓰는 것을 고른다.</summary>
+        private CaseDay.Document DocumentFor(string key) => (key == "case.profile" ? Day : _reader.Today).DocumentOf(key);
+
+        /// <summary>창 window가 놓인 순서를 반환한다. 닫힌 창이 가장 작고, 최소화한 창, 뒤에 있는 창, 앞에 있는 창 순서로 커진다.</summary>
+        private int Depth(DesktopWindow window) => window.IsOpen ? _shown.IndexOf(window) : -2;
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>
         private void ShowWindow(DesktopWindow window, string title)
@@ -350,9 +354,7 @@ namespace EyeMaze
             _documentIndex = index;
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
-            // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
-            GameSound.Play(OpenCue(key));
-            ShowWindow(_documentWindow, Day.DocumentOf(_keys[index]).Title.GetLocalizedString());
+            ShowWindow(_documentWindow, DocumentFor(_keys[index]).Title.GetLocalizedString());
             WriteDocument(key);
         }
 
@@ -369,8 +371,9 @@ namespace EyeMaze
         private void WriteDocument(string key)
         {
             RefreshReceived();
-            _title.text = Day.DocumentOf(key).Title.GetLocalizedString();
-            _body.text = Day.DocumentOf(key).Body.GetLocalizedString();
+            CaseDay.Document document = DocumentFor(key);
+            _title.text = document.Title.GetLocalizedString();
+            _body.text = document.Body.GetLocalizedString();
             if (key == "case.profile" && _identity.Confirmed)
                 _body.text += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
             _openLabel.text = (_handover.Pending ? _textNet : _textOpen).GetLocalizedString();
@@ -383,8 +386,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
         public void CloseWindow()
         {
-            // 창이 닫히는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowClose);
+            // 창을 열고 닫을 때는 따로 소리를 내지 않는다. 누르는 소리는 단추마다 붙은 단추 소리가 낸다.
             Hide(Front, true);
         }
 
@@ -416,14 +418,5 @@ namespace EyeMaze
 
         /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
         private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
-
-        /// <summary>바탕 화면에서 여는 항목에 맞는 소리 신호를 고른다. 항목의 글 키 key를 사용하며, 낼 신호를 반환한다.</summary>
-        private static SoundCue OpenCue(string key)
-        {
-            if (key == "case.bin") return SoundCue.DeskBinOpen;
-            if (key == "case.mail") return SoundCue.DeskMailOpen;
-            if (key == "case.files" || key == "case.profile") return SoundCue.DeskDocOpen;
-            return SoundCue.DeskDriveOpen;
-        }
     }
 }

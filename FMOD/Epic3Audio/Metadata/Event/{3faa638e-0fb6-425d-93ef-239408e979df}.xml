@@ -93,7 +93,7 @@
 	<object class="MixerBusPanner" id="{c983bdba-4155-4477-a166-2b6ab1113a55}" />
 	<object class="SingleSound" id="{f72fbed4-cc91-49ff-ac3c-29f4d47affef}">
 		<property name="length">
-			<value>397</value>
+			<value>570.128</value>
 		</property>
 		<property name="looping">
 			<value>true</value>
@@ -116,20 +116,6 @@
 			<destination>{f39627c3-c6bf-46cd-892a-ce734244265a}</destination>
 		</relationship>
 	</object>
-	<object class="LoopRegion" id="{dbe35e8c-ceff-4a50-891d-9a18abb9399e}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="length">
-			<value>397</value>
-		</property>
-		<relationship name="timeline">
-			<destination>{8e770859-a0f1-4682-a38e-641e398fcf53}</destination>
-		</relationship>
-		<relationship name="markerTrack">
-			<destination>{d6e4a39c-252d-4a7a-93dd-55953b391eb0}</destination>
-		</relationship>
-	</object>
 	<object class="MixerBusEffectChain" id="{c3a7c289-1045-4d9e-bf99-fad3ccce52a8}">
 		<relationship name="effects">
 			<destination>{76bb6f0c-c7ec-44b9-a586-d0dfcb8ee64c}</destination>
@@ -145,4 +131,18 @@
 	<object class="MixerBusPanner" id="{9131345f-2e40-4094-8e41-94a2569b8a5c}" />
 	<object class="MixerBusFader" id="{76bb6f0c-c7ec-44b9-a586-d0dfcb8ee64c}" />
 	<object class="MixerBusFader" id="{a6d5603d-c976-4a52-9d6b-be0807064eca}" />
+	<object class="LoopRegion" id="{dbe35e8c-ceff-4a50-891d-9a18abb9399e}">
+		<property name="position">
+			<value>0.0</value>
+		</property>
+		<property name="length">
+			<value>570.128</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{8e770859-a0f1-4682-a38e-641e398fcf53}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{d6e4a39c-252d-4a7a-93dd-55953b391eb0}</destination>
+		</relationship>
+	</object>
 </objects>
