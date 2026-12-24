@@ -247,10 +247,10 @@ flowchart TD
 
 ### 읽기 전용 텍스트 문서 (CASE-14)
 
-메모장 제목줄에 파일 이름이 나오고 흰 본문에 크기 20의 글이 이어진다.
+메모장 제목줄에 파일 이름이 나온다. 흰 문서에는 본문보다 큰 남색 제목이 있고 항목 이름과 값은 열에 맞춰 표시한다.
 
-- 본문을 드래그해 선택하고 Ctrl+C로 복사할 수 있다. 글자를 입력하거나 삭제하거나 붙여넣어도 내용은 바뀌지 않는다.
-- 긴 글은 휠이나 오른쪽 세로 스크롤바로 읽는다. 검안서의 각 부분은 빈 줄로 나눈다. 닫은 파일을 다시 열면 첫 줄부터 보인다.
+- 제목과 본문을 드래그해 선택하고 Ctrl+C를 누르면 서식 없이 글만 복사된다. 글자를 입력하거나 삭제하거나 붙여넣어도 내용은 바뀌지 않는다.
+- 검안서는 한 파일 안에서 “외표 소견”과 “사인과 의견”을 소제목과 여백으로 구분한다. 긴 글은 휠이나 오른쪽 세로 스크롤바로 읽는다. 닫은 파일을 다시 열면 첫 줄부터 보인다.
 - 문서에는 증거 열기나 쪽 넘김 단추가 없다. 문서를 보며 Enter를 눌러도 판독으로 넘어가지 않는다. 수정체 파일을 열거나 책상에서 장비를 눌러 판독한다.
 
 ### 마지막 판의 분광과 굴절 (CASE-08)
@@ -327,7 +327,7 @@ flowchart TD
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
-| CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.OnPointerDown`, `CrtDocumentField.OnDrag`, `CaseDesktop.OpenProfile`, `CaseDesktop.RefreshReceived` |
+| CASE-14 | `CaseNotepad.Read`, `CaseNotepad.FormatSection`, `CrtDocumentField.OnPointerDown`, `CrtDocumentField.OnDrag`, `CrtDocumentField.CopySelection`, `CaseDesktop.OpenProfile`, `CaseDesktop.RefreshReceived` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `PhotoInvestigation.CandidateChanged`, `MapPin.Show`, `IdentityCase.RangeDepth` |
