@@ -1,12 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
-using System;
 
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -16,12 +15,10 @@ namespace EyeMaze
     public sealed class CaseDesktop : MonoBehaviour
     {
         [Header("현지화 문구")]
-        [SerializeField] private LocalizedString _clockFormat;
         [SerializeField] private LocalizedString _textNet;
         [SerializeField] private LocalizedString _textPhotos;
         [SerializeField] private LocalizedString _textIdentity;
         [SerializeField] private LocalizedString _textIdentityRecord;
-        [SerializeField] private LocalizedString _textOpen;
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -44,8 +41,8 @@ namespace EyeMaze
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
-        [SerializeField] private GameObject _openEvidence;
-        [SerializeField] private TMP_Text _openLabel;
+        [SerializeField] private Button _profileButton;
+        [SerializeField] private TMP_Text _profileLabel;
         [SerializeField] private OptographerStation _station;
         [SerializeField] private string[] _keys;
         [Header("수신 문서")]
@@ -57,22 +54,24 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
-        private int _minute = -1;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
+        private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
+        internal bool CanOpenChat => _station.DesktopReady && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
 
         void Awake()
         {
             _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
+            _profileButton.onClick.AddListener(OpenProfile);
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -118,7 +117,6 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
-            if (_minute != DateTime.Now.Minute) RefreshClock();
             if (!_station.DesktopReady) return;
             _alert.Tick();
             RaisePressed();
@@ -139,7 +137,7 @@ namespace EyeMaze
                 if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
-            else if ((Front == null || Front == _documentWindow) && GameInputManager.TryConsumeConfirm()) Open(-1);
+            else if (Front == null && GameInputManager.TryConsumeConfirm()) Open(-1);
         }
 
         /// <summary>
@@ -156,21 +154,18 @@ namespace EyeMaze
             {
                 string key = _keys[_documentIndex];
                 _documentWindow.RefreshTitle(DocumentFor(key).Title.GetLocalizedString());
-                WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
+                WriteDocument(key);
             }
             foreach (CaseNotepad pad in _notepads)
-                if (pad.Window.IsOpen) pad.RefreshLanguage();
+                if (pad.Window.IsOpen) ReadFile(pad, pad.File);
         }
 
         /// <summary>
-        /// 컴퓨터 시계를 현재 Locale의 시간 표기로 갱신한다.
-        /// OS 시간을 사용하며, 바탕 화면과 모니터 안의 시계 글을 바꾼다.
+        /// 선택한 사건의 수사 단계에 맞는 시각을 현재 언어로 변환해 작업 표시줄과 모니터에 표시한다.
         /// </summary>
-        private void RefreshClock()
+        internal void RefreshClock()
         {
-            DateTime time = DateTime.Now;
-            _minute = time.Minute;
-            string clock = time.ToString(_clockFormat.GetLocalizedString(), System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
+            string clock = Day.TimeAt(_reader.ClockOf(Day)).Clock;
             _clock.text = clock;
             _monitorClock.text = clock;
         }
@@ -286,6 +281,8 @@ namespace EyeMaze
         internal void RefreshReceived()
         {
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
+            _profileButton.gameObject.SetActive(visible && _handover.ProfileReceived);
+            if (visible && _handover.ProfileReceived) _profileLabel.text = Profile.Name;
             List<CaseFile> files = _messenger.ReceivedDocuments();
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
@@ -310,7 +307,7 @@ namespace EyeMaze
             ShowWindow(belongings.Window, file.ShortName);
         }
 
-        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
+        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 스크롤 위치를 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
         private void OpenNotepad(CaseFile file)
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
@@ -318,12 +315,21 @@ namespace EyeMaze
             pad ??= _notepads.OrderBy(item => Depth(item.Window)).First();
             // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
             ShowWindow(pad.Window, file.ShortName);
-            if (!reopen) pad.Read(file);
+            if (!reopen) ReadFile(pad, file);
             _messenger.NoteOpened(file);
         }
 
-        /// <summary>문서 식별자 key의 글을 반환한다. 접수 기록은 지금 보는 눈의 것을, 우편과 컴퓨터 정보는 그날의 눈이 함께 쓰는 것을 고른다.</summary>
-        private CaseDay.Document DocumentFor(string key) => (key == "case.profile" ? Day : _reader.Today).DocumentOf(key);
+        /// <summary>메모장 pad에 file을 표시하고 신원이 확인된 접수기록에만 눈 주인의 이름을 덧붙인다.</summary>
+        private void ReadFile(CaseNotepad pad, CaseFile file)
+        {
+            string body = file.Body;
+            if (file.Id == CaseFile.PROFILE && _identity.Confirmed)
+                body += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
+            pad.Read(file, body);
+        }
+
+        /// <summary>문서 식별자 key로 그날의 공용 문서를 찾아 반환한다.</summary>
+        private CaseDay.Document DocumentFor(string key) => _reader.Today.DocumentOf(key);
 
         /// <summary>창 window가 놓인 순서를 반환한다. 닫힌 창이 가장 작고, 최소화한 창, 뒤에 있는 창, 앞에 있는 창 순서로 커진다.</summary>
         private int Depth(DesktopWindow window) => window.IsOpen ? _shown.IndexOf(window) : -2;
@@ -344,40 +350,34 @@ namespace EyeMaze
             {
                 if (_handover.Pending) OpenMessenger();
                 else if (_reader.Reading) OpenPhotos();
-                else
-                {
-                    LeaveFiles();
-                    _station.Resume(openScope: true);
-                }
+                else OpenScope();
                 return;
             }
             _documentIndex = index;
             string key = _keys[index];
-            if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
-            ShowWindow(_documentWindow, DocumentFor(_keys[index]).Title.GetLocalizedString());
+            ShowWindow(_documentWindow, DocumentFor(key).Title.GetLocalizedString());
             WriteDocument(key);
         }
 
-        /// <summary>내 문서의 등록 위치를 찾아 강연수가 보낸 사건 기록을 연다.</summary>
-        internal void OpenProfile() => Open(Array.IndexOf(_keys, "case.files"));
+        /// <summary>강연수가 보낸 현재 사건의 접수기록을 독립된 메모장으로 연다.</summary>
+        internal void OpenProfile() => OpenNotepad(Profile);
 
-        /// <summary>신원을 확정했을 때 이미 열려 있는 문서에 그 결과를 바로 적는다.</summary>
+        /// <summary>인계, 눈 전환, 신원 확정에 맞춰 열린 파일 목록과 접수기록을 갱신한다.</summary>
         internal void UpdateDocument()
         {
-            if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.profile");
+            RefreshClock();
+            if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
+            foreach (CaseNotepad pad in _notepads)
+                if (pad.Window.IsOpen && pad.File.Id == CaseFile.PROFILE) ReadFile(pad, Profile);
         }
 
-        /// <summary>문서 key의 제목과 본문을 기록 열람 창에 적는다. 피해자 기록에는 확정한 신원을 덧붙인다.</summary>
+        /// <summary>문서 key의 제목과 본문을 표시하고 접수기록이 들어온 내 문서에는 파일 목록을 표시한다.</summary>
         private void WriteDocument(string key)
         {
             RefreshReceived();
             CaseDay.Document document = DocumentFor(key);
             _title.text = document.Title.GetLocalizedString();
-            _body.text = document.Body.GetLocalizedString();
-            if (key == "case.profile" && _identity.Confirmed)
-                _body.text += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
-            _openLabel.text = (_handover.Pending ? _textNet : _textOpen).GetLocalizedString();
-            _openEvidence.SetActive(key == "case.mail" || key == "case.profile" || key == "case.computer");
+            _body.text = key == "case.files" && _handover.ProfileReceived ? "" : _reader.Today.Text(document.Body);
         }
 
         /// <summary>맨 앞 창을 진행 상태 그대로 작업 표시줄로 내린다.</summary>
@@ -405,13 +405,20 @@ namespace EyeMaze
         public void Close()
         {
             LeaveFiles();
-            _closedFrame = Time.frameCount;
             _station.Resume();
+        }
+
+        /// <summary>수정체 열기나 다음 판독을 선택하면 단말 열람을 멈추고 판독 렌즈로 이동한다.</summary>
+        internal void OpenScope()
+        {
+            LeaveFiles();
+            _station.Resume(openScope: true);
         }
 
         /// <summary>책상의 조작이 막히지 않게 메뉴를 닫고 사진 창의 열람을 멈춘다. 보던 자리는 사진 창이 기억한다.</summary>
         private void LeaveFiles()
         {
+            _closedFrame = Time.frameCount;
             HideMenu();
             _reader.HideFiles();
         }

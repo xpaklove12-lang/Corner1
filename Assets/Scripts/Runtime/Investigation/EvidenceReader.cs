@@ -14,6 +14,7 @@ namespace EyeMaze
         private sealed class Progress
         {
             internal View View { get; set; }
+            internal System.DateTime? Clock { get; set; }
             internal int Photos { get; set; }
             internal bool Found { get; set; }
             internal int Misses { get; set; }
@@ -55,6 +56,7 @@ namespace EyeMaze
         private int _changedFrame;
 
         private Progress Now => _cases.Of(Day);
+        internal event System.Action PhotoReceived;
         internal int PhotoCount => Now.Photos;
         internal bool SiteFound => Now.Found;
         internal CaseDay Day => _calendar.Current;
@@ -65,6 +67,7 @@ namespace EyeMaze
         internal int AttemptsLeft => Day.Identity.Attempts - Now.Misses;
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
+        internal bool ShowingGlimpse => _glimpse.IsPlaying;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
         internal string DisplayFlag => _browser.SelectedFlag;
@@ -173,12 +176,37 @@ namespace EyeMaze
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
 
+        /// <summary>사건 day에서 마지막으로 적용한 시각 또는 시작 일시를 반환한다.</summary>
+        internal System.DateTime ClockOf(CaseDay day) => _cases.Of(day).Clock ?? day.StartTime;
+
+        /// <summary>사건 day가 새 단계 stage에 도달하면 진행을 기록하고 현재 보고 있는 사건의 시계만 갱신한다.</summary>
+        internal void AdvanceClock(CaseDay day, CaseStage stage) => AdvanceClock(day, day.StageTime(stage));
+
+        /// <summary>사건 day가 대사 지점 point를 지날 때 연결된 시각을 반영하고 기록할 일시를 반환한다.</summary>
+        internal System.DateTime ApplyCue(CaseDay day, string point)
+        {
+            System.DateTime current = ClockOf(day);
+            System.DateTime next = day.ClockAt(point, current);
+            AdvanceClock(day, next);
+            return next;
+        }
+
+        /// <summary>사건 day의 시각을 value까지 앞으로만 옮기고 선택한 사건이면 단말 시계를 갱신한다.</summary>
+        private void AdvanceClock(CaseDay day, System.DateTime value)
+        {
+            if (value <= ClockOf(day)) return;
+            _cases.Of(day).Clock = value;
+            if (day == Day) _desktop.RefreshClock();
+        }
+
         /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
         internal bool Receive(int plate)
         {
             if (plate <= PhotoCount) return false;
             Now.Photos = plate;
+            AdvanceClock(Day, CaseStage.FirstReading);
             _voice.CollectStage(0);
+            PhotoReceived?.Invoke();
             return true;
         }
 
@@ -203,6 +231,7 @@ namespace EyeMaze
             if (found)
             {
                 Now.Found = true;
+                AdvanceClock(Day, CaseStage.Discovery);
                 _fusion.MarkMade(_fusion.StepEndingAt(0));
             }
             else
@@ -215,7 +244,15 @@ namespace EyeMaze
             return found;
         }
 
-        /// <summary>헛걸음 뒤 다른 후보를 고를 수 있게 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
+        /// <summary>헛걸음한 위치의 선택만 풀고 다른 후보를 고를 때 onPick으로 출동 대화를 마치도록 한다.</summary>
+        internal void PrepareRetry(System.Action onPick)
+        {
+            Now.View = View.Fragment;
+            _search.ClearPick(false, onPick);
+            _search.Refresh();
+        }
+
+        /// <summary>메신저 답장이나 게임오버 뒤 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
         internal void Reopen()
         {
             bool restart = AttemptsLeft <= 0;
@@ -250,7 +287,7 @@ namespace EyeMaze
                 ShowFiles();
                 _desktop.Dispatch(_search.District);
             }
-            else if (reading) _desktop.Close();
+            else if (reading) _desktop.OpenScope();
             else _desktop.CloseWindow();
         }
     }

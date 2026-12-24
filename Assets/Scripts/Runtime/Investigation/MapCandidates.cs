@@ -178,12 +178,17 @@ namespace EyeMaze
         /// <summary>index번째 후보를 고른다. 이미 고른 후보이면 해제한다.</summary>
         public void Choose(int index)
         {
+            if (Now.Searched.Contains(index)) return;
             Now.Pick = Now.Pick == index ? NONE : index;
             Changed?.Invoke();
         }
 
-        /// <summary>고른 후보를 수색한 곳으로 남겨 다시 고르지 못하게 한다.</summary>
-        internal void MarkSearched() => Now.Searched.Add(Now.Pick);
+        /// <summary>고른 후보를 수색한 곳으로 남기고 선택을 풀어 해당 핀과 목록에 수색 표시를 남긴다.</summary>
+        internal void MarkSearched()
+        {
+            Now.Searched.Add(Now.Pick);
+            Now.Pick = NONE;
+        }
 
         /// <summary>고른 후보를 해제한다. restart가 참이면 수색한 기록도 지운다.</summary>
         internal void Clear(bool restart)
