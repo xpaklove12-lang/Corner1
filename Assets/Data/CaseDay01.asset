@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay01
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 03-1111
+  _number: 02-0111
   _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
   _year: 2002

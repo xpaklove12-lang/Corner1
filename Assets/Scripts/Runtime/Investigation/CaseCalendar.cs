@@ -22,7 +22,8 @@ namespace EyeMaze
         [Tooltip("수사실 씬만 열어 재생할 때 날짜 순서 대신 열어 볼 날. 마치면 1일차로 이어진다. 평소에는 비워 둔다")]
         [SerializeField] private CaseDay _trialDay;
 
-        private int Index => _today == NOT_STARTED ? Mathf.Clamp(_startDay, 1, _days.Length) - 1 : _today;
+        // 저장할 때보다 날이 적은 판에서도 열리게 있는 날 안으로 맞춘다.
+        private int Index => Mathf.Clamp(_today == NOT_STARTED ? _startDay - 1 : _today, 0, _days.Length - 1);
         private bool OnTrial => _today == NOT_STARTED && _trialDay != null;
         /// <summary>오늘의 첫 사건. 날짜와 인계처럼 그날의 눈이 함께 쓰는 글은 여기서 읽는다</summary>
         internal CaseDay Today => OnTrial ? _trialDay : _days[Index];
@@ -47,11 +48,24 @@ namespace EyeMaze
         /// <summary>새 게임을 시작할 때 오늘을 1일차로 되돌린다.</summary>
         internal static void ResetForNewGame() => _today = _case = 0;
 
-        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다.</summary>
+        /// <summary>
+        /// 저장된 날을 오늘로 삼고 첫 사건부터 보게 한다. 저장이 없으면 아무것도 바꾸지 않는다.
+        /// 저장 파일을 사용하며, _today와 _case를 바꾼다.
+        /// </summary>
+        internal static void ContinueSaved()
+        {
+            if (!CaseSave.TryLoad(out int day)) return;
+            _today = day;
+            _case = 0;
+        }
+
+        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날을 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
         internal void Advance()
         {
-            _today = OnTrial ? 0 : Index + 1;
+            bool trial = OnTrial;
+            _today = trial ? 0 : Index + 1;
             _case = 0;
+            if (!trial) CaseSave.Store(_today);
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

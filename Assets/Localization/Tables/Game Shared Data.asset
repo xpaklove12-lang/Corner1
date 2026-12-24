@@ -795,16 +795,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5720552795593244836
-  - m_Id: 4095050012
-    m_Key: scene.titlescreen.textspeed.0
-    m_Metadata:
-      m_Items:
-      - rid: 5720552795593244837
-  - m_Id: 4095050013
-    m_Key: scene.titlescreen.textspeedvalue.0
-    m_Metadata:
-      m_Items:
-      - rid: 5720552795593244838
   - m_Id: 4095050022
     m_Key: scene.eyereader.job.0
     m_Metadata:
@@ -2364,6 +2354,114 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893221
     m_Key: day3.case.partner.external.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074113
+    m_Key: scene.titlescreen.quit.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074114
+    m_Key: scene.titlescreen.totitle.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268416
+    m_Key: scene.titlescreen.totitleask.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268417
+    m_Key: scene.titlescreen.quitask.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268418
+    m_Key: scene.titlescreen.yes.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268419
+    m_Key: scene.titlescreen.no.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268420
+    m_Key: scene.titlescreen.windowmode.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268421
+    m_Key: scene.titlescreen.fullscreen.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268422
+    m_Key: scene.titlescreen.windowed.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268423
+    m_Key: scene.titlescreen.resolution.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289696014336
+    m_Key: scene.credits.team.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151680
+    m_Key: scene.credits.publisher.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151681
+    m_Key: scene.credits.sound.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812480
+    m_Key: scene.credits.member1.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812481
+    m_Key: scene.credits.member2.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812482
+    m_Key: scene.credits.member3.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812483
+    m_Key: scene.credits.member4.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812484
+    m_Key: scene.credits.member5.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812488
+    m_Key: scene.credits.thanks.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403502126231552
+    m_Key: case.operation.await
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403503439048704
+    m_Key: case.operation.departed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406085066715136
+    m_Key: scene.titlescreen.tabsound.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406086740242432
+    m_Key: scene.titlescreen.tabdisplay.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 410070209163264
+    m_Key: scene.titlescreen.borderless.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420774920220672
+    m_Key: scene.titlescreen.newgame.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420776627302400
+    m_Key: scene.titlescreen.newgameask.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439656657612800
+    m_Key: case.dispatch.skip
     m_Metadata:
       m_Items: []
   m_Metadata:

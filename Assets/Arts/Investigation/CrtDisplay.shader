@@ -1,6 +1,10 @@
 Shader "Investigation/CrtDisplay"
 {
-    Properties { _MainTex ("Desktop", 2D) = "black" {} }
+    Properties
+    {
+        _MainTex ("Desktop", 2D) = "black" {}
+        _Brightness ("Brightness", Range(0,1)) = 1
+    }
     SubShader
     {
         Tags { "RenderType"="Opaque" "Queue"="Geometry" }
@@ -13,6 +17,10 @@ Shader "Investigation/CrtDisplay"
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
+
+            CBUFFER_START(UnityPerMaterial)
+                half _Brightness;
+            CBUFFER_END
 
             struct Output
             {
@@ -30,7 +38,7 @@ Shader "Investigation/CrtDisplay"
 
             half4 Frag(Output i) : SV_Target
             {
-                return half4(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb, 1);
+                return half4(SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv).rgb * _Brightness, 1);
             }
             ENDHLSL
         }

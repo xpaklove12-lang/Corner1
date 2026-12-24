@@ -135,7 +135,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049731
-    m_Localized: "[Forensics] Case 03-1111\n\nHuman eye in parcel. Lens scanned.\nDNA collected. No match.\n\nCompare once the body is found."
+    m_Localized: '[Forensics] Case 02-0111
+
+
+      Human eye in parcel. Lens scanned.
+
+      DNA
+      collected. No match.
+
+
+      Compare once the body is found.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049734
@@ -219,7 +228,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: "03-1111_Lens_01.opt"
+    m_Localized: 02-0111_Lens_01.opt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -339,15 +348,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049876
-    m_Localized: "03-1111 / Dispatch"
+    m_Localized: 02-0111 / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
-    m_Localized: "03-1111_Intake.txt"
+    m_Localized: 02-0111_Intake.txt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049879
-    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, [date] [time]\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
+    m_Localized: "The Crow / Special Unit   02-0111\n\nReceived   Parcel at HQ, [date] [time]\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
@@ -367,7 +376,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Body found at {0}.\nBoth eyes are missing. Forensics will send the report."
+    m_Localized: 'Body found at {0}.
+
+      It was wrapped in plastic and hidden
+      in an unused corner.
+
+      Both eyes are missing. Forensics will send the
+      report.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -375,7 +390,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "Nothing at {0}.\nCheck the photos again."
+    m_Localized: 'Nothing at {0}.
+
+      We searched even the unused corners.
+
+      Check
+      the photos again.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
@@ -402,38 +422,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: 'Medical examination<pos=365>No. 03-1111
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong B7
-
-      Height<pos=110>172 cm<pos=300>Weight<pos=390>68
-      kg
-
-      Blood<pos=110>O
-
-      DNA<pos=110>Matches eye received at HQ
-
-      Examiner<pos=110>Han
-      Seojin, Forensics<page>Cause and opinion
-
-
-      Death<pos=110>Night of Jan
-      9 to dawn Jan 10, 2002
-
-      Cause<pos=110>Ligature strangulation
-
-      Wrists<pos=110>Restraint
-      marks on both
-
-      Opinion<pos=110>Homicide. No personal ID found.
-
-      <pos=110>Check
-      missing persons list.'
+    m_Localized: "Medical examination<pos=365>No. 02-0111\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>[date]\nLocation<pos=110>Hwabong B7\nCondition<pos=110>Wrapped in industrial plastic.\nHeight<pos=110>172 cm<pos=300>Weight<pos=390>68 kg\nBlood<pos=110>O\nDNA<pos=110>Matches eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Night of Jan 9 to dawn Jan 10, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. No personal ID found.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049898
@@ -789,7 +778,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050004
-    m_Localized: "Inside The Eyes"
+    m_Localized: Inside the Eyes
     m_Metadata:
       m_Items: []
   - m_Id: 4095050005
@@ -818,14 +807,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4095050011
     m_Localized: Ambience
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095050012
-    m_Localized: Text speed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095050013
-    m_Localized: '{0:0.#}x'
     m_Metadata:
       m_Items: []
   - m_Id: 4095050022
@@ -953,7 +934,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619528
-    m_Localized: "Who are you?\nWhy are you staring at my eyes?"
+    m_Localized: 'Who are you?
+
+      This area is staff only.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619527
@@ -1113,7 +1096,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000053
-    m_Localized: "Case Photos  -  03-1111"
+    m_Localized: Case Photos  -  02-0111
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000054
@@ -1265,11 +1248,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000128
-    m_Localized: "Hwabong serial killer escapes"
+    m_Localized: Body found at Hwabong Ship Repair
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000129
-    m_Localized: "No. 12865   Local News p.3"
+    m_Localized: No. 12861   Local News p.3
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000130
@@ -1281,19 +1264,30 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000132
-    m_Localized: "Police retract statement"
+    m_Localized: Special Unit takes the case
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000133
-    m_Localized: "Police close in on Hwabong killer!"
+    m_Localized: Man found dead at Hwabong Ship Repair
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000134
-    m_Localized: "Police surrounded the old workshop last night but lost the suspect just an hour after reports of an imminent arrest."
+    m_Localized: 'A shipyard welder surnamed Yun, 34, was
+
+      found dead yesterday
+      at Hwabong Ship
+
+      Repair. Both eyes were missing.
+
+
+      Police suspect
+      a serial killer and are
+
+      searching the area around the yard.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000135
-    m_Localized: "Thu, Jan 17, 2002"
+    m_Localized: Mon, Jan 14, 2002
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000137
@@ -1305,7 +1299,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000139
-    m_Localized: "Midnight raid fails \u2026 Police widen search in Hwabong"
+    m_Localized: "Shipyard welder, 34, found with eyes missing \u2026 Police probe
+      serial killings"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000140
@@ -1321,23 +1316,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000143
-    m_Localized: "The rail crossing where the student was last seen."
+    m_Localized: The Hwabong scrapyard where Yang was found.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000144
-    m_Localized: "Police searched the old workshop overnight."
+    m_Localized: Hwabong Ship Repair, sealed off by police.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000145
-    m_Localized: "A student vanished on her way home in Hwabong. Her family last heard from her when she called to say she was heading home.\n\nPolice are following up on a sighting at the rail crossing."
+    m_Localized: 'A bus driver surnamed Yang, 43, was found
+
+      dead on the 12th
+      at a Hwabong scrapyard,
+
+      a day after Yun was found.
+
+
+      Police suspect
+      the same killer and are
+
+      looking for witnesses near the yard.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000146
-    m_Localized: "Police seal off Hwabong / Stay clear of suspect's hideout"
+    m_Localized: Police seal off the yard / Both eyes missing, link to serial killings
+      probed
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000147
-    m_Localized: "Student vanishes on way home \u2026 Police search area of last sighting"
+    m_Localized: "Bus driver, 43, found with eyes missing \u2026 Police widen investigation"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000148
@@ -1345,7 +1352,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000149
-    m_Localized: "Student missing in Hwabong"
+    m_Localized: Second body found in Hwabong
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000157
@@ -1661,15 +1668,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
-    m_Localized: "03-1113_Lens_01.opt"
+    m_Localized: "02-0113_Lens_01.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893194
-    m_Localized: "03-1114_Lens_01.opt"
+    m_Localized: "02-0114_Lens_01.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
-    m_Localized: "03-1113, 03-1114 / Dispatch"
+    m_Localized: "02-0113, 02-0114 / Dispatch"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
@@ -1677,15 +1684,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
-    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nTwo new cases have been assigned to you: 03-1113, 03-1114.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
+    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nTwo new cases have been assigned to you: 02-0113, 02-0114.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893198
-    m_Localized: "03-1113_Intake.txt"
+    m_Localized: "02-0113_Intake.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893199
-    m_Localized: "The Crow / Special Unit   03-1113, 03-1114\n\nReceived   One parcel at HQ, [date] [time]\nContents   Two human eyes, from different people\nIdentity   Both unknown\nBodies   Not found"
+    m_Localized: "The Crow / Special Unit   02-0113, 02-0114\n\nReceived   One parcel at HQ, [date] [time]\nContents   Two human eyes, from different people\nIdentity   Both unknown\nBodies   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893200
@@ -1701,7 +1708,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893203
-    m_Localized: "[Forensics] Cases 03-1113, 03-1114\n\nTwo human eyes in parcel. Lenses scanned.\nDNA differs. No match with earlier victims.\nBoth removed less than a day ago.\nSame dirt on both.\n\nCompare once the bodies are found."
+    m_Localized: "[Forensics] Cases 02-0113, 02-0114\n\nTwo human eyes in parcel. Lenses scanned.\nDNA differs. No match with earlier victims.\nBoth removed less than a day ago.\nSame dirt on both.\n\nCompare once the bodies are found."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
@@ -1709,11 +1716,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "Medical examination<pos=365>No. 03-1113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Before 10 PM, Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 02-0113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Before 10 PM, Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "Medical examination<pos=365>No. 03-1114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Around 11 PM, Jan 12, 2002\n<pos=110>Later than 03-1113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 02-0114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Around 11 PM, Jan 12, 2002\n<pos=110>Later than 02-0113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
@@ -1969,7 +1976,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 384588439715840
-    m_Localized: "External findings<pos=365>No. 03-1111\nHead<pos=110>Both eyes removed.
+    m_Localized: "External findings<pos=365>No. 02-0111\nHead<pos=110>Both eyes removed.
       Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
       end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
       calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
@@ -1979,11 +1986,129 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893220
-    m_Localized: "External findings<pos=365>No. 03-1113\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat."
+    m_Localized: "External findings<pos=365>No. 02-0113\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893221
-    m_Localized: "External findings<pos=365>No. 03-1114\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips."
+    m_Localized: "External findings<pos=365>No. 02-0114\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074113
+    m_Localized: Quit Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074114
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268416
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Return to the
+      main menu?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268417
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Quit the game?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268418
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268419
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268420
+    m_Localized: Screen mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268421
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268422
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268423
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289696014336
+    m_Localized: <color=#B98F5C>Team</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151680
+    m_Localized: <color=#B98F5C>Published by</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151681
+    m_Localized: 'Made using FMOD Studio by
+
+      Firelight Technologies Pty Ltd.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812480
+    m_Localized: "\uAD8C\uC21C\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812481
+    m_Localized: "\uAE40\uBC94\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812482
+    m_Localized: "\uAE40\uD604\uC11D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812483
+    m_Localized: "\uAE40\uD604\uD45C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812484
+    m_Localized: "\uC774\uC6D0\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812488
+    m_Localized: Thank you for playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403502126231552
+    m_Localized: Waiting for the field report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403503439048704
+    m_Localized: Dispatched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406085066715136
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406086740242432
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 410070209163264
+    m_Localized: Borderless window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420774920220672
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420776627302400
+    m_Localized: 'Your saved progress will be deleted.
+
+      Start again from Day
+      1?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439656657612800
+    m_Localized: Hold Esc to skip
     m_Metadata:
       m_Items: []
   references:

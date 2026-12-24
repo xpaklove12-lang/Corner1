@@ -47,6 +47,13 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _hint;
 
+        // 장면을 보는 동안 바탕 소리를 가라앉히는 값 추가
+        [Header("소리")]
+        [Tooltip("장면을 보는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다. 어두워지는 시간에 맞춰 가라앉는다")]
+        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.35f;
+        [Tooltip("장면을 놓아 준 뒤 깔리는 소리가 되돌아오는 시간(초)")]
+        [SerializeField, Min(0f)] private float _soundReturnSeconds = 1.2f;
+
         [Header("연출 시간")]
         [SerializeField, Min(0.01f)] private float _darkSeconds = 0.5f;
         [SerializeField, Min(0.01f)] private float _focusSeconds = 2f;
@@ -65,11 +72,6 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _landSeconds = 1.1f;
         [Tooltip("그 가운데 둥근 가장자리가 다 벌어지는 때")]
         [SerializeField, Range(0.05f, 1f)] private float _openPortion = 0.45f;
-        // 장면을 보는 동안 바탕 소리를 가라앉히는 값 추가
-        [Tooltip("장면을 보는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다. 어두워지는 시간에 맞춰 가라앉는다")]
-        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.35f;
-        [Tooltip("장면을 놓아 준 뒤 깔리는 소리가 되돌아오는 시간(초)")]
-        [SerializeField, Min(0f)] private float _soundReturnSeconds = 1.2f;
         private Material _material;
         private Texture2D _rimTexture;
         private RectTransform _target;
@@ -130,7 +132,7 @@ namespace EyeMaze
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>한 줄에 하나씩 적힌 마음의 소리 voice와 조사 글 survey로 연출을 처음부터 시작한다. 광경은 미리 Photo에 넣어 둔다.</summary>
+        /// <summary>한 줄에 하나씩 적힌 마음의 소리 voice와 조사 글 survey로 연출을 처음부터 시작한다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
         internal void Play(string voice, string survey)
         {
             _lines = voice.Split('\n');

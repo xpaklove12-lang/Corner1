@@ -866,6 +866,16 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 재생 중인 cue의 소리를 그 자리에서 멈추거나 잇는다. 편집기가 멈춰 둔 동안에는 이어지지 않는다.
+        /// cue, held, 재생 중인 소리 목록을 사용하며, FMOD 재생 인스턴스의 멈춤을 바꾼다.
+        /// </summary>
+        public void Hold(SoundCue cue, bool held)
+        {
+            foreach (Voice v in _cueVoices)
+                if (v.Cue == cue && v.Instance.isValid()) v.Instance.setPaused(held || PauseClock.Paused);
+        }
+
+        /// <summary>
         /// voices 중 미리보기가 아닌 소리를 paused대로 멈추거나 잇는다.
         /// voices와 paused를 사용하며, FMOD 재생 인스턴스의 멈춤을 바꾼다.
         /// </summary>

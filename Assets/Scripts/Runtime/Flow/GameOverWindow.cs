@@ -17,6 +17,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _window;
         [Tooltip("이 상담을 처음부터 다시 하는 버튼")]
         [SerializeField] private Button _retryButton;
+        private Action _onRetry;
 
         // 창이 떠 있는 동안 바탕 소리를 가라앉히는 값 추가
         [Header("소리")]
@@ -24,8 +25,6 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.2f;
         [Tooltip("그 배율까지 가라앉고 되돌아오는 시간(초)")]
         [SerializeField, Min(0f)] private float _soundFadeSeconds = 1.5f;
-
-        private Action _onRetry;
 
         /// <summary>창이 떠 있는지</summary>
         public bool IsOpen => _window.activeSelf;
