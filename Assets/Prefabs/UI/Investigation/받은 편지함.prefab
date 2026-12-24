@@ -2773,7 +2773,7 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 7020559407441706628}
-  _minimumSize: {x: 660, y: 500}
+  _minimumSize: {x: 660, y: 530}
   _content: {fileID: 0}
   _inside: 5
   _corner: 18

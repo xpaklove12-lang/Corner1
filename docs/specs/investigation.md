@@ -39,7 +39,7 @@ flowchart TD
 
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 수사실을 열면 모니터는 켜져 있고, 착석 위치에서 강연수가 선택된 메신저와 바탕 화면이 보인다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
-- 착석 화면에서는 옵토그래퍼 본체와 모니터 외장에 번갈아 반사광이 스친다. 외곽선과 반사광은 3D 모델 표면에서 카메라 후처리를 함께 받는다. 마우스를 올리면 빈티지 오렌지색(`#E89852`) 윤곽과 행동 안내가 나오고 Alt를 누르는 동안 조작 가능한 대상을 함께 표시한다. 장비에 다가가면 렌즈가 안내 대상이 된다. 단말 사용과 카메라 이동, 홍채 확대 중에는 책상 안내를 숨긴다. 시스템의 Transform 바로 아래에 있는 Desk Highlight Settings에서 반사광과 아웃라인을 각각 켜고 끌 수 있다. 두 효과를 꺼도 클릭과 행동 안내는 유지된다. 두 장비의 반사광 색상과 불투명도, 강도, 빛 띠 폭, 반복 주기, 지속 시간, 외곽선 색과 두께, Alt 표시 불투명도 배율을 조절한다.
+- 착석 화면에서는 옵토그래퍼 본체와 모니터 외장에 번갈아 반사광이 스친다. 판독할 수정체가 없으면 모니터에만 스친다. 외곽선과 반사광은 3D 모델 표면에서 카메라 후처리를 함께 받는다. 마우스를 올리면 빈티지 오렌지색(`#E89852`) 윤곽과 행동 안내가 나오고 Alt를 누르는 동안 조작 가능한 대상을 함께 표시한다. 장비에 다가가면 렌즈가 안내 대상이 된다. 단말 사용과 카메라 이동, 홍채 확대 중에는 책상 안내를 숨긴다. 시스템의 Transform 바로 아래에 있는 Desk Highlight Settings에서 반사광과 아웃라인을 각각 켜고 끌 수 있다. 두 효과를 꺼도 클릭과 행동 안내는 유지된다. 두 장비의 반사광 색상과 불투명도, 강도, 빛 띠 폭, 반복 주기, 지속 시간, 외곽선 색과 두께, Alt 표시 불투명도 배율을 조절한다.
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
 - 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 작업 표시줄은 CRT 안쪽 가장자리까지 채우고, 열린 창은 같은 유리면에 계속 표시된다. 컴퓨터에서 Esc로 나가면 모니터와 장비가 함께 보이는 책상 전경으로 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
 - 수정체를 열거나 사진 확인 후 다음 판을 받으면 카메라가 실제 렌즈로 다가간다. 눈금 링이 돌면서 조리개가 중앙부터 열려 홍채와 광선이 드러난다. 조리개가 열리면 별도 확인 없이 고리를 조작한다. 이때 A는 첫 입력부터 고리를 돌린다.
@@ -51,11 +51,11 @@ flowchart TD
 
 ### 경찰 메신저 (CASE-02)
 
-처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 두 번째 퍼즐을 풀면 한서진이 감식 소견서를 보낸다. 이정우는 출동을 확인할 때 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
+처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 두 번째 퍼즐을 풀면 한서진이 감식 소견서를 보낸다. 이정우는 출동을 확인할 때 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
-- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
+- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다. 준비된 답장을 4초 동안 보내지 않으면 보내기 단추의 글이 깜박인다.
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 첨부 칸 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
-- 제안받은 파일은 받기만 할 수 있고 거절 단추는 없다. 앞 파일을 받기 전에 새 파일이 오면 앞 파일 뒤에 차례로 나온다. 받은 문서는 대화와 사건 기록에서 다시 연다. 대화에서는 글만 보낼 수 있다.
+- 제안받은 파일은 받기만 할 수 있고 거절 단추는 없다. 앞 파일을 받기 전에 새 파일이 오면 앞 파일 뒤에 차례로 나오고, 첨부 이름 옆에 "외 1개"처럼 기다리는 수가 보인다. 받은 문서는 대화와 사건 기록에서 다시 연다. 대화의 "파일 받음" 줄에서 밑줄이 있는 파일 이름을 누르면 다른 파일이 온 뒤에도 그 문서나 소지품이 열린다. 수정체 파일 이름을 누르면 그 눈으로 바꾸고 파일을 다시 열 때와 같은 곳으로 간다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
 - 사건 기록에는 수신을 마친 감식 소견서, 검안서, 외표 소견서가 수신 순서대로 맨 위부터 놓인다. 받은 파일이 없으면 비어 있다. 파일 이름을 누르면 메모장으로 열린다.
 - 이정우의 대화에는 받을 파일이 없어 첨부 칸이 나오지 않는다. 소포 조사기록의 글은 남아 있고, 날마다 사건 설정에서 켜면 첫 번째 퍼즐 뒤에 이정우가 보낸다.
@@ -66,6 +66,7 @@ flowchart TD
 판독 결과는 자동으로 같은 컴퓨터에 보관한다. 사진 창이 맨 앞일 때 Enter로 현재 진행 단추를 누른다. 다음 판독, 후보 검색, 지도 확대, 수사팀 파견과 닫기에 같은 키를 쓴다.
 
 - 첫 판을 풀면 사건 기록이 컴퓨터 기록에 추가되고 사진 창이 열린다. 그 뒤 받은 사진은 같은 기록에 더해진다. 시신을 찾으면 출동 기록도 저장된다.
+- 다음 판독을 누르면 보던 사진과 지도가 모니터에 남은 채 렌즈로 이동한다. 돌아와 다시 열면 받은 사진부터 보인다.
 - 판독 직후 자동으로 열린 사진 창에서도 Esc 한 번으로 책상 전경에 돌아간다. 컴퓨터를 다시 열어 "다음 판독"을 선택하면 다음 퍼즐의 렌즈로 이동한다.
 - 바탕 화면의 수사 사진 아이콘이나 책상에서 Tab으로 보관한 파일을 연다. 받은 사진이 없으면 수신 대기 화면과 닫기 단추가 보인다. A/D, 좌우 방향키 또는 마우스로 선택하고 Tab 또는 Esc로 책상에 복귀한다. 다시 열면 보던 사진과 지도가 이어지고, 새 기록이 왔으면 새 기록이 보인다.
 - 열람 중에는 고리 조작을 막는다. 동일한 단서와 결론은 중복 저장되지 않는다.
@@ -153,9 +154,9 @@ flowchart TD
 
 ### 실종자 명단 검색 (CASE-13)
 
-바탕 화면의 신원 확인 아이콘을 누르면 인계 중에도 창이 열린다. 인계 중에는 “메신저에서 업무 인계를 마치면 검색할 수 있습니다.”가 보인다. 인계가 끝나면 창을 다시 열지 않아도 직업(산출한 뒤), 나이대, 주 사용 손, 신체 특징, 성별의 값을 골라 실종자 스물네 명을 검색할 수 있다.
+바탕 화면의 신원 확인 아이콘을 누르면 인계 중에도 창이 열린다. 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 보인다. 인계가 끝나면 창을 다시 열지 않아도 직업(산출한 뒤), 나이대, 주 사용 손, 신체 특징, 성별의 값을 골라 실종자 스물네 명을 검색할 수 있다.
 
-- 값을 네 개보다 적게 골랐거나 맞는 사람이 다섯 명보다 많으면 "해당하는 사람이 너무 많습니다", 맞는 사람이 없으면 "해당 없음"이 나온다. 사진이나 검안서 한쪽의 단서만으로는 결과가 나오지 않는다. 명단에는 여자가 여덟 명 있고 결과 줄에 성별이 나온다.
+- 값을 네 개보다 적게 고르면 4가지 이상 고르라고, 맞는 사람이 다섯 명보다 많으면 조건을 더 고르라고, 맞는 사람이 없으면 조건을 다시 확인하라고 나온다. 사진이나 검안서 한쪽의 단서만으로는 결과가 나오지 않는다. 명단에는 여자가 여덟 명 있고 결과 줄에 성별이 나온다.
 - 검안서를 받기 전에는 직업 줄에 "자료 대기 중"만 보인다. 받으면 그 자리에 "직업 산출" 단추가 나온다. 누르면 "실종자 명단 대조 중"이 나오고, 명단의 이름이 빠르게 바뀌며 직업 버튼이 왼쪽부터 하나씩 나타난다. 다 나오면 "직업 6건 확인"이 나온다. 하루에 한 번만 산출하고, 도중에 창을 닫으면 다음에 열 때 모두 나와 있다.
 - 직업 버튼은 그날 명단에 있는 직업만 하나씩, 이름의 가나다순으로 여섯 개까지 나온다. 단서를 받아도 늘거나 줄지 않는다.
 - 검색하는 동안 이름이 빠르게 바뀌다가 결과만 위에서부터 한 줄씩 멈춘다. 값을 바꾸면 지난 결과는 지워진다.
@@ -168,7 +169,7 @@ flowchart TD
 
 - 바탕 화면의 빈 곳과 창 제목 줄, 비활성 단추에는 화살표가 보인다. 빈 곳을 눌러 시작 메뉴를 닫을 때도 화살표를 유지한다.
 - 아이콘과 시작 단추 등 활성 단추 위에서만 손가락이 보인다. 클릭해도 커서 색이 바뀌거나 파동이 생기지 않는다.
-- 아이콘이나 창을 끌 때는 쥔 손, 편집할 수 있는 입력칸 위에서는 I자가 보인다.
+- 아이콘이나 창을 끌 때는 손등이 보이며 쥔 손, 대화 속 파일 이름 위에서는 손가락, 편집할 수 있는 입력칸 위에서는 I자가 보인다.
 - 수정체 파일을 받거나 메신저로 파일을 주고받는 동안에는 모래시계가 보인다. 이미 끌고 있는 동안에는 쥔 손을 유지한다.
 - 모니터에서 나가기 시작하거나 유리 밖으로 이동하거나 설정 창을 열거나 게임이 포커스를 잃으면 원래 커서로 돌아간다.
 
@@ -240,7 +241,7 @@ flowchart TD
 
 ### 새 연락 알림 (CASE-29)
 
-메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
+메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다. 사진 창의 진행 단추를 가리지 않는 낮은 창이다.
 
 - 알림을 누르면 메신저가 맨 앞에 열리고 그 사람의 대화가 보인다. 파일을 주고받는 중이면 끝난 뒤에 바뀐다. 닫기를 누르면 알림만 사라진다.
 - 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 첫 연락은 그날 새로 받은 사진 순서에 따라 동료마다 한 번씩 온다. 판독 중이거나 파일을 받거나 파견을 협의하는 동안에는 기다렸다가 대화를 열 수 있을 때 도착한다.
@@ -261,6 +262,7 @@ flowchart TD
 
 - 광경은 시야처럼 불규칙하게 조금씩 흔들리고 렌즈의 원은 움직이지 않는다. 마음의 소리는 원 안을 천천히 떠다니며 원 밖으로 나가지 않는다.
 - 마음의 소리는 장면마다 둘 이상이다. 하나가 사라지면 다른 자리에서 다음 글이 떠오르고, 넘어갈 때까지 번갈아 나온다.
+- 글 둘레에 어두운 테두리가 있어 밝은 사진 위에서도 읽힌다. 사진을 열 수 있게 되면 아래의 "Enter 사진 열기"가 밝아졌다 돌아오기를 되풀이한다.
 - 자동으로 넘어가지 않는다. Enter나 클릭 한 번에 남은 조사 글이 모두 보이고, 다시 누르면 넘어간다. Esc와 Tab은 바로 넘어간다.
 - 넘어갈 때 둥근 가장자리가 벌어져 네모난 사진이 되고, 흔들림이 잦아들면서 사진 창의 큰 사진 자리로 옮겨 가며 컴퓨터 화면이 드러난다.
 - 마음의 소리는 사진 창의 조사 글 아래에 붉은 글로 남는다.
@@ -359,16 +361,16 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.T`, `GameInputManager.r`, `GameInputManager.y`, `GameInputManager.E`, `GameInputManager.n`, `GameInputManager.t`, `GameInputManager.e`, `GameInputManager.r`, `GameInputManager.S`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.L`, `GameInputManager.e`, `GameInputManager.f`, `GameInputManager.t`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.R`, `GameInputManager.i`, `GameInputManager.g`, `GameInputManager.h`, `GameInputManager.t`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show` |
-| CASE-03 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.N`, `GameInputManager.e`, `GameInputManager.x`, `GameInputManager.t`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
+| CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply` |
+| CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
-| CASE-05 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.C`, `GameInputManager.h`, `GameInputManager.a`, `GameInputManager.t`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
+| CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-06 | `PhotoInvestigation.CanContinue`, `PhotoInvestigation.Refresh` |
-| CASE-07 | `GameInputManager.S`, `GameInputManager.k`, `GameInputManager.i`, `GameInputManager.p`, `GameInputManager.H`, `GameInputManager.e`, `GameInputManager.l`, `GameInputManager.d`, `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
+| CASE-07 | `GameInputManager.SkipHeld`, `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
-| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.Receive`, `CaseFile.AttachmentName` |
+| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.Receive`, `CaseFile.AttachmentName`, `CaseChatLog.FileLink`, `CaseMessenger.OpenLinked` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
@@ -376,7 +378,7 @@ flowchart TD
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `PhotoInvestigation.CandidateChanged`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `GameInputManager.E`, `GameInputManager.s`, `GameInputManager.c`, `GameInputManager.a`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.o`, `GameInputManager.g`, `GameInputManager.g`, `GameInputManager.l`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.h`, `GameInputManager.o`, `GameInputManager.t`, `GameInputManager.o`, `GameInputManager.s`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-22 | `GameInputManager.EscapePressed`, `GameInputManager.TogglePhotosPressed`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |

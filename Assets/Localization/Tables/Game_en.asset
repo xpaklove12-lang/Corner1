@@ -59,7 +59,10 @@ MonoBehaviour:
     m_Localized: 'No files received.
 
 
-      Check the handover from Kang Yeonsu.'
+      Reply to Kang Yeonsu in Messenger
+
+      to
+      receive the handover.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855481
@@ -97,7 +100,7 @@ MonoBehaviour:
       A
       case has been assigned to you.
 
-      Contact Kang Yeonsu in Messenger.
+      Reply to Kang Yeonsu in Messenger.
 
       All
       materials must stay at HQ.'
@@ -533,7 +536,7 @@ MonoBehaviour:
       Opinion<pos=110>Homicide.
       No personal ID found.
 
-      <pos=110>Check missing persons list.'
+      <pos=110>Check missing persons in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049898
@@ -545,7 +548,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
-    m_Localized: No match. Search again.
+    m_Localized: No match. Check your files, then search again.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049901
@@ -569,7 +572,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
-    m_Localized: Finish the handover in Messenger to search.
+    m_Localized: 'Reply to Kang Yeonsu in Messenger
+
+      and finish the handover
+      to search.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049906
@@ -577,11 +583,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049907
-    m_Localized: Too many matches.
+    m_Localized: 'Too many matches.
+
+      Add more filters.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049908
-    m_Localized: No matches
+    m_Localized: 'No matches.
+
+      Check your filters.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049909
@@ -1229,7 +1239,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: No photos received yet.
+    m_Localized: 'No photos received yet.
+
+      Scan the lens file you get in Messenger.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -1839,7 +1851,7 @@ MonoBehaviour:
       Two
       new cases have been assigned to you: 02-0113, 02-0114.
 
-      Contact Kang
+      Reply to Kang
       Yeonsu in Messenger.
 
       All materials must stay at HQ.'
@@ -1951,7 +1963,7 @@ MonoBehaviour:
       Item found with body under examination.
 
       <pos=110>Check missing persons
-      list.'
+      in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
@@ -1989,7 +2001,7 @@ MonoBehaviour:
       Opinion<pos=110>Homicide. Item found with body under examination.
 
       <pos=110>Check
-      missing persons list.'
+      missing persons in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
@@ -2503,12 +2515,15 @@ MonoBehaviour:
       you receive are saved in Case Files. Scanned photos are saved in Photos.
 
       You
-      can reopen them there at any time.
+      can reopen closed documents there.
 
-      Drag the edge of a window to resize
-      it.
+      You can also click a file name in
+      Messenger to open it.
 
-      Use the speaker on the taskbar to change the volume.'
+      Drag the edge of a window to resize it.
+
+      Use
+      the speaker on the taskbar to change the volume.'
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911813
@@ -2521,6 +2536,39 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 72306833911815
     m_Localized: Received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75135367671808
+    m_Localized: '{0}  +{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433904136
+    m_Localized: 'From   Operations
+
+      Subject   Assignment / [date]
+
+
+      Another
+      case has been assigned to you.
+
+      Reply to Kang Yeonsu in Messenger.
+
+      All
+      materials must stay at HQ.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 247266474307584
+    m_Localized: '{0} sent a message.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193686530797568
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86240878030848
+    m_Localized: 'Too many matches.
+
+      Choose at least {0} filters.'
     m_Metadata:
       m_Items: []
   references:

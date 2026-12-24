@@ -970,6 +970,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textIdentityFew:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 86240878030848
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _textIdentityPick:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
@@ -15806,6 +15815,7 @@ MonoBehaviour:
   _content: {fileID: 593101696995177676}
   _inside: 5
   _corner: 18
+  _grip: 22
 --- !u!1 &8800721814298923731
 GameObject:
   m_ObjectHideFlags: 0
