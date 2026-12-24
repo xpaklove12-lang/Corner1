@@ -168,6 +168,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 화면이 어두워지는 장면에서 깔려 있는 소리 전체를 가라앉히거나 되돌린다. 줄여 두는 단계와 따로 곱해진다. 씬이 바뀌면 저절로 되돌아온다.
+        /// level(전체에 곱할 배율, 1이면 그대로이고 0이면 들리지 않음)과 seconds(바뀌는 시간)를 사용하며, 재생 오브젝트의 깔리는 소리 음량을 바꾼다.
+        /// </summary>
+        public static void HushLoops(float level, float seconds)
+        {
+            if (CanPlay && _player != null) _player.HushLoops(level, seconds);
+        }
+
+        /// <summary>
         /// 연출 효과음 상자의 소리를 신호 없이 FMOD 이벤트로 바로 한 번 낸다.
         /// eventRef, volume, pitch, preview(편집기 미리보기인지)를 사용하며, 재생 오브젝트의 상자 소리를 바꾼다.
         /// </summary>

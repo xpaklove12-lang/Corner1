@@ -64,6 +64,8 @@ namespace EyeMaze
         [SerializeField] private ClueBrowser _browser;
 
         internal bool DesktopReady => _screenInput.enabled;
+        // 자리에 가만히 앉아 책상을 보고 있는지 알려 주는 프로퍼티 추가
+        internal bool AtSeat => _current == View.Seat && _destination == View.Seat;
 
         void Awake()
         {

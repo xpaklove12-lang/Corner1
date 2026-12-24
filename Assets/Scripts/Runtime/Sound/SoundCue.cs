@@ -163,5 +163,9 @@ namespace EyeMaze
         LookupDone,
         /// <summary>수사실 신원 확인: 맞는 사람이 없거나 고른 사람이 틀렸다</summary>
         LookupFail,
+        /// <summary>수사실 판독 화면: 어두워진 렌즈에 죽은 사람이 본 장면이 떠오른다</summary>
+        GlimpseFocus,
+        /// <summary>수사실 자리: 천장 형광등이 꺼질 듯 틱, 틱 튄다. 불빛도 같은 때 함께 깜빡인다</summary>
+        LightFlicker,
     }
 }

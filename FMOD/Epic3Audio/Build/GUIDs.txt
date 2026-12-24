@@ -17,6 +17,7 @@
 {5b01f428-7309-452e-b006-9a227cb6a227} event:/AMB/OfficeHum
 {0668eb80-4615-43aa-a4bc-480da9a99153} event:/AMB/OfficeLight
 {ebfabac5-a3f0-4abb-a09c-9a7fdb8e4e3e} event:/AMB/OfficePasser
+{77dfb9d1-acee-4adb-b1bf-98fedc3f52a8} event:/AMB/OfficePipe
 {bc193ac5-daf8-491d-9bbd-e49419e42ab1} event:/AMB/OfficeRoom
 {3f919096-fe44-4a08-8c23-87c38cb2285c} event:/AMB/OfficeStreet
 {ac92b0f9-e158-468b-9d92-e55e396f6b91} event:/AMB/OfficeWindA
@@ -34,6 +35,8 @@
 {3b29da2f-39f3-45a3-a965-89de4ca5a399} event:/BGM/Office
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
+{ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus
+{8a48e3ff-3913-45dd-94bd-8ee1996d9308} event:/SFX/LightFlicker
 {2833d33f-3ec8-40f5-bff8-0cbc426c5675} event:/SFX/ScopeDeflect
 {3756e384-5430-42f7-a166-fbdb5b0a1327} event:/SFX/ScopeOpen
 {73fe6e55-40b4-4939-90d7-29f07fbef681} event:/SFX/ScopePrismSplit
