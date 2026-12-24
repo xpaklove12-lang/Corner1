@@ -1180,6 +1180,18 @@ T3 차고
 
 검색 조건을 고르고 검색을 누르세요.
 
+## ui case.identity.jobWait
+
+자료 대기 중
+
+## ui case.identity.matching
+
+실종자 명단 대조 중
+
+## ui case.identity.jobs
+
+직업 {0}건 확인
+
 ## ui case.identity.many
 
 해당하는 사람이 너무 많습니다.
