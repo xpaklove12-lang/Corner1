@@ -19,435 +19,548 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 3977609216
-    m_Localized: "Hold Esc to skip"
+    m_Localized: Hold Esc to skip
     m_Metadata:
       m_Items: []
   - m_Id: 4090855438
-    m_Localized: "Prev"
+    m_Localized: Prev
     m_Metadata:
       m_Items: []
   - m_Id: 4090855439
-    m_Localized: "Next"
+    m_Localized: Next
     m_Metadata:
       m_Items: []
   - m_Id: 4090855449
-    m_Localized: "Retry"
+    m_Localized: Retry
     m_Metadata:
       m_Items: []
   - m_Id: 4090855477
-    m_Localized: "My PC"
+    m_Localized: My PC
     m_Metadata:
       m_Items: []
   - m_Id: 4090855478
-    m_Localized: "Special Unit / Investigator terminal\n\nLocal disk (C:)   System\nEvidence (D:)   Read only\n\nConnected: Iris reader 01"
+    m_Localized: 'Special Unit / Investigator terminal
+
+
+      Local disk (C:)  
+      System
+
+      Evidence (D:)   Read only
+
+
+      Connected: Iris reader 01'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855479
-    m_Localized: "Case files"
+    m_Localized: Case files
     m_Metadata:
       m_Items: []
   - m_Id: 4090855480
-    m_Localized: "No files received.\n\nCheck the handover from Kang Yeonsu."
+    m_Localized: 'No files received.
+
+
+      Check the handover from Kang Yeonsu.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855481
-    m_Localized: "Network"
+    m_Localized: Network
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "Special Unit intranet\n\nConnected to evidence storage.\nExternal access restricted."
+    m_Localized: 'Special Unit intranet
+
+
+      Connected to evidence storage.
+
+      External
+      access restricted.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
-    m_Localized: "Trash"
+    m_Localized: Trash
     m_Metadata:
       m_Items: []
   - m_Id: 4090855484
-    m_Localized: "Trash is empty."
+    m_Localized: Trash is empty.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855485
-    m_Localized: "Inbox"
+    m_Localized: Inbox
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
-    m_Localized: "From   Operations\nSubject   Assignment / Jan 11, 2002\n\nA case has been assigned to you.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
+    m_Localized: 'From   Operations
+
+      Subject   Assignment / Jan 11, 2002
+
+
+      A
+      case has been assigned to you.
+
+      Contact Kang Yeonsu in Messenger.
+
+      All
+      materials must stay at HQ.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855488
-    m_Localized: "Targets linked / Uploading to PC"
+    m_Localized: Targets linked / Uploading to PC
     m_Metadata:
       m_Items: []
   - m_Id: 4090855489
-    m_Localized: "Open evidence"
+    m_Localized: Open evidence
     m_Metadata:
       m_Items: []
   - m_Id: 4090855490
-    m_Localized: "Start"
+    m_Localized: Start
     m_Metadata:
       m_Items: []
   - m_Id: 4090855492
-    m_Localized: "0 / 2   A \u00b7 D   Aim at the blue target."
+    m_Localized: "0 / 2   A \xB7 D   Aim at the blue target."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855493
-    m_Localized: "Use the tear prism to match colors."
+    m_Localized: Use the tear prism to match colors.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855495
-    m_Localized: "Scan complete / Photos available"
+    m_Localized: Scan complete / Photos available
     m_Metadata:
       m_Items: []
   - m_Id: 4090855496
-    m_Localized: "Messenger"
+    m_Localized: Messenger
     m_Metadata:
       m_Items: []
   - m_Id: 4090855497
-    m_Localized: "Received / Saved to case files"
+    m_Localized: Received / Saved to case files
     m_Metadata:
       m_Items: []
   - m_Id: 4090855499
-    m_Localized: "Lee Jeongu"
+    m_Localized: Lee Jeongu
     m_Metadata:
       m_Items: []
   - m_Id: 4090855500
-    m_Localized: "Sending the parcel report."
+    m_Localized: Sending the parcel report.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855501
-    m_Localized: "Parcel_Report.txt"
+    m_Localized: Parcel_Report.txt
     m_Metadata:
       m_Items: []
   - m_Id: 4090855502
-    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   Jan 11, 2002 AM\nSender   Not listed\nPrints   None\n\nOrigin unknown."
+    m_Localized: '[Major Crimes 2] Parcel report
+
+
+      Received   Jan 11, 2002
+      AM
+
+      Sender   Not listed
+
+      Prints   None
+
+
+      Origin unknown.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
-    m_Localized: "Han Seojin"
+    m_Localized: Han Seojin
     m_Metadata:
       m_Items: []
   - m_Id: 4095049729
-    m_Localized: "Lens scan complete."
+    m_Localized: Lens scan complete.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049730
-    m_Localized: "Forensic_Findings.txt"
+    m_Localized: Forensic_Findings.txt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049731
-    m_Localized: "[Forensics] Case 03-1111\n\nHuman eye in parcel. Lens scanned.\nDNA collected. No match.\n\nCompare once the body is found."
+    m_Localized: '[Forensics] Case 02-0111
+
+
+      Human eye in parcel. Lens scanned.
+
+      DNA
+      collected. No match.
+
+
+      Compare once the body is found.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049734
-    m_Localized: "Connected to police intranet."
+    m_Localized: Connected to police intranet.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049735
-    m_Localized: "Received"
+    m_Localized: Received
     m_Metadata:
       m_Items: []
   - m_Id: 4095049737
-    m_Localized: "Transfer complete"
+    m_Localized: Transfer complete
     m_Metadata:
       m_Items: []
   - m_Id: 4095049738
-    m_Localized: "Open"
+    m_Localized: Open
     m_Metadata:
       m_Items: []
   - m_Id: 4095049739
-    m_Localized: "Request again"
+    m_Localized: Request again
     m_Metadata:
       m_Items: []
   - m_Id: 4095049740
-    m_Localized: "Accept"
+    m_Localized: Accept
     m_Metadata:
       m_Items: []
   - m_Id: 4095049741
-    m_Localized: "Declined"
+    m_Localized: Declined
     m_Metadata:
       m_Items: []
   - m_Id: 4095049742
-    m_Localized: "Receiving"
+    m_Localized: Receiving
     m_Metadata:
       m_Items: []
   - m_Id: 4095049746
-    m_Localized: "Notepad"
+    m_Localized: Notepad
     m_Metadata:
       m_Items: []
   - m_Id: 4095049749
-    m_Localized: "Photo"
+    m_Localized: Photo
     m_Metadata:
       m_Items: []
   - m_Id: 4095049750
-    m_Localized: "Continue [Enter]"
+    m_Localized: 'Continue [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049758
-    m_Localized: "Kang Yeonsu, Special Investigations.\nAre you the new investigator?"
+    m_Localized: 'Kang Yeonsu, Special Investigations.
+
+      Are you the new investigator?'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049759
-    m_Localized: "Yes. Today is my first day."
+    m_Localized: Yes. Today is my first day.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049760
-    m_Localized: "A parcel came to HQ this morning.\nThere was a human eye inside."
+    m_Localized: 'A parcel came to HQ this morning.
+
+      There was a human eye
+      inside.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049761
-    m_Localized: "Who sent it?"
+    m_Localized: Who sent it?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049762
-    m_Localized: "The Crow.\nA serial killer who gouges out both eyes of each victim."
+    m_Localized: 'The Crow.
+
+      A serial killer who gouges out both eyes of each
+      victim.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049763
-    m_Localized: "Where's the body?"
+    m_Localized: Where's the body?
     m_Metadata:
       m_Items: []
   - m_Id: 4095049764
-    m_Localized: "We haven't found it.\nWe don't even know whose eye this is."
+    m_Localized: 'We haven''t found it.
+
+      We don''t even know whose eye this
+      is.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049765
-    m_Localized: "So all we have is the eye."
+    m_Localized: So all we have is the eye.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049766
-    m_Localized: "Use the Optographer to read what the eye saw.\nYou'll recover three photos.\nFind where the body is."
+    m_Localized: 'Use the Optographer to read what the eye saw.
+
+      You''ll recover
+      three photos.
+
+      Find where the body is.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049767
-    m_Localized: "Send me the lens data."
+    m_Localized: Send me the lens data.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049768
-    m_Localized: "Sending the intake record and lens file.\nOpen the file to start scanning."
+    m_Localized: 'Sending the intake record and lens file.
+
+      Open the file to
+      start scanning.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: "03-1111_Lens_01.opt"
+    m_Localized: 02-0111_Lens_01.opt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
-    m_Localized: "Send"
+    m_Localized: Send
     m_Metadata:
       m_Items: []
   - m_Id: 4095049771
-    m_Localized: "Enter   Reply"
+    m_Localized: Enter   Reply
     m_Metadata:
       m_Items: []
   - m_Id: 4095049772
-    m_Localized: "Next"
+    m_Localized: Next
     m_Metadata:
       m_Items: []
   - m_Id: 4095049774
-    m_Localized: "Enter   Scan lens"
+    m_Localized: Enter   Scan lens
     m_Metadata:
       m_Items: []
   - m_Id: 4095049775
-    m_Localized: "1 / 2   W \u00b7 S   Select another ring."
+    m_Localized: "1 / 2   W \xB7 S   Select another ring."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049776
-    m_Localized: "1 / 2   A \u00b7 D   Aim the other beam."
+    m_Localized: "1 / 2   A \xB7 D   Aim the other beam."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049777
-    m_Localized: "0 / 2   Blocked by red wall. W \u00b7 S to switch rings."
+    m_Localized: "0 / 2   Blocked by red wall. W \xB7 S to switch rings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
-    m_Localized: "Lens 01 / Open in Optographer"
+    m_Localized: Lens 01 / Open in Optographer
     m_Metadata:
       m_Items: []
   - m_Id: 4095049779
-    m_Localized: "Kang Yeonsu"
+    m_Localized: Kang Yeonsu
     m_Metadata:
       m_Items: []
   - m_Id: 4095049783
-    m_Localized: "Close [Enter]"
+    m_Localized: 'Close [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
-    m_Localized: "Photo Viewer"
+    m_Localized: Photo Viewer
     m_Metadata:
       m_Items: []
   - m_Id: 4095049786
-    m_Localized: "Case files / Photos"
+    m_Localized: Case files / Photos
     m_Metadata:
       m_Items: []
   - m_Id: 4095049788
-    m_Localized: "Zoom 2x"
+    m_Localized: Zoom 2x
     m_Metadata:
       m_Items: []
   - m_Id: 4095049789
-    m_Localized: "Actual size"
+    m_Localized: Actual size
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: "Zoom map  [Enter]"
+    m_Localized: 'Zoom map  [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
-    m_Localized: "Unknown"
+    m_Localized: Unknown
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "Photos {0}/{1}  /  {2}  /  Site {3}  /  {4} trips left"
+    m_Localized: Photos {0}/{1}  /  {2}  /  Site {3}  /  {4} trips left
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "Photos {0}/{1}    /    {2}    /    Dispatch {3}"
+    m_Localized: Photos {0}/{1}    /    {2}    /    Dispatch {3}
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
-    m_Localized: "TBD"
+    m_Localized: TBD
     m_Metadata:
       m_Items: []
   - m_Id: 4095049847
-    m_Localized: "Body found in sector {0}."
+    m_Localized: Body found in sector {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049848
-    m_Localized: "Next scan [Enter]"
+    m_Localized: 'Next scan [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
-    m_Localized: "Dispatch  [Enter]"
+    m_Localized: 'Dispatch  [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049858
-    m_Localized: "Proceed to sector {0}."
+    m_Localized: Proceed to sector {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049859
-    m_Localized: "Sector {0} confirmed. Team en route."
+    m_Localized: Sector {0} confirmed. Team en route.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "All three photos match. The body should be at {0} in Hwabong."
+    m_Localized: All three photos match. The body should be at {0} in Hwabong.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049861
-    m_Localized: "Hwabong, sector {0}. Understood.\nWhy that site?"
+    m_Localized: 'Hwabong, sector {0}. Understood.
+
+      Why that site?'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049862
-    m_Localized: "It meets every condition from the photos."
+    m_Localized: It meets every condition from the photos.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "The team is ready.\nSend them to {0}?"
+    m_Localized: 'The team is ready.
+
+      Send them to {0}?'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Requesting dispatch to {0}."
+    m_Localized: Requesting dispatch to {0}.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049865
-    m_Localized: "Team dispatched to {0}.\nI'll call when they report in."
+    m_Localized: 'Team dispatched to {0}.
+
+      I''ll call when they report in.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
-    m_Localized: "Send"
+    m_Localized: Send
     m_Metadata:
       m_Items: []
   - m_Id: 4095049875
-    m_Localized: "Dispatch"
+    m_Localized: Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 4095049876
-    m_Localized: "03-1111 / Dispatch"
+    m_Localized: 02-0111 / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
-    m_Localized: "03-1111_Intake.txt"
+    m_Localized: 02-0111_Intake.txt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049879
-    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, Jan 11, 2002 AM\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
+    m_Localized: 'The Crow / Special Unit   02-0111
+
+
+      Received   Parcel at
+      HQ, Jan 11, 2002 AM
+
+      Contents   Human eye
+
+      Identity   Unknown
+
+      Body  
+      Not found'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
-    m_Localized: "Kang Yeonsu wants to chat."
+    m_Localized: Kang Yeonsu wants to chat.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049881
-    m_Localized: "Kang Yeonsu is typing..."
+    m_Localized: Kang Yeonsu is typing...
     m_Metadata:
       m_Items: []
   - m_Id: 4095049883
-    m_Localized: "Scan complete / Linking next ring"
+    m_Localized: Scan complete / Linking next ring
     m_Metadata:
       m_Items: []
   - m_Id: 4095049884
-    m_Localized: "Avoid red walls and aim all three beams."
+    m_Localized: Avoid red walls and aim all three beams.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049887
-    m_Localized: "Match blue and violet beams to their targets."
+    m_Localized: Match blue and violet beams to their targets.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049888
-    m_Localized: "Bend yellow light with the middle arrow."
+    m_Localized: Bend yellow light with the middle arrow.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Body found at {0}.\nBoth eyes are missing. Forensics will send the report."
+    m_Localized: 'Body found at {0}.
+
+      It was wrapped in plastic and hidden
+      in an unused corner.
+
+      Both eyes are missing. Forensics will send the
+      report.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "I'll wait for the report."
+    m_Localized: I'll wait for the report.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "Nothing at {0}.\nCheck the photos again."
+    m_Localized: 'Nothing at {0}.
+
+      We searched even the unused corners.
+
+      Check
+      the photos again.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "I'll compare the photos again."
+    m_Localized: I'll compare the photos again.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
-    m_Localized: "Open photos"
+    m_Localized: Open photos
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "Two false leads.\nYou're off the case."
+    m_Localized: 'Two false leads.
+
+      You''re off the case.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049895
-    m_Localized: "Sending the exam report.\nCross-check the missing persons list in Identity."
+    m_Localized: 'Sending the exam report.
+
+      Cross-check the missing persons
+      list in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "Exam.txt"
+    m_Localized: Exam.txt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "Medical examination<pos=365>No. 03-1111\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan 11, 2002\nLocation<pos=110>Hwabong B7\nHeight<pos=110>172 cm<pos=300>Weight<pos=390>68 kg\nBlood<pos=110>O\nDNA<pos=110>Matches eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft knee<pos=110>Unhealed abrasion.<page>Cause and opinion\n\nDeath<pos=110>Night of Jan 9 to dawn Jan 10, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. No personal ID found.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 02-0111\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan
+      11, 2002\nLocation<pos=110>Hwabong B7\nCondition<pos=110>Wrapped in industrial
+      plastic.\nHeight<pos=110>172 cm<pos=300>Weight<pos=390>68 kg\nBlood<pos=110>O\nDNA<pos=110>Matches
+      eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both
+      eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
+      end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
+      calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
+      on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight
+      knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft
+      knee<pos=110>Unhealed abrasion.<page>Cause and opinion\n\nDeath<pos=110>Night
+      of Jan 9 to dawn Jan 10, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint
+      marks on both\nOpinion<pos=110>Homicide. No personal ID found.\n<pos=110>Check
+      missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049898
-    m_Localized: "Identity"
+    m_Localized: Identity
     m_Metadata:
       m_Items: []
   - m_Id: 4095049899
-    m_Localized: "Search using the photos and exam report."
+    m_Localized: Search using the photos and exam report.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
-    m_Localized: "No match. Search again."
+    m_Localized: No match. Search again.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049901
-    m_Localized: "Identity confirmed: {0}"
+    m_Localized: 'Identity confirmed: {0}'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049902
-    m_Localized: "Update: Body found. Identified as {0}."
+    m_Localized: 'Update: Body found. Identified as {0}.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049903
@@ -455,335 +568,335 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049904
-    m_Localized: "Left hand calluses"
+    m_Localized: Left hand calluses
     m_Metadata:
       m_Items: []
   - m_Id: 4095049905
-    m_Localized: "Watch mark on right wrist"
+    m_Localized: Watch mark on right wrist
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
-    m_Localized: "Finish the handover in Messenger to search."
+    m_Localized: Finish the handover in Messenger to search.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049906
-    m_Localized: "Select filters and press Search."
+    m_Localized: Select filters and press Search.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049907
-    m_Localized: "Too many matches."
+    m_Localized: Too many matches.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049908
-    m_Localized: "No matches"
+    m_Localized: No matches
     m_Metadata:
       m_Items: []
   - m_Id: 4095049909
-    m_Localized: "No photos"
+    m_Localized: No photos
     m_Metadata:
       m_Items: []
   - m_Id: 4095049910
-    m_Localized: "No report"
+    m_Localized: No report
     m_Metadata:
       m_Items: []
   - m_Id: 4095049911
-    m_Localized: "{0}    {1} \u00b7 {2} \u00b7 {3}"
+    m_Localized: "{0}    {1} \xB7 {2} \xB7 {3}"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049912
-    m_Localized: "Welder"
+    m_Localized: Welder
     m_Metadata:
       m_Items: []
   - m_Id: 4095049913
-    m_Localized: "Painter"
+    m_Localized: Painter
     m_Metadata:
       m_Items: []
   - m_Id: 4095049914
-    m_Localized: "Mechanic"
+    m_Localized: Mechanic
     m_Metadata:
       m_Items: []
   - m_Id: 4095049915
-    m_Localized: "Plumber"
+    m_Localized: Plumber
     m_Metadata:
       m_Items: []
   - m_Id: 4095049916
-    m_Localized: "Driver"
+    m_Localized: Driver
     m_Metadata:
       m_Items: []
   - m_Id: 4095049917
-    m_Localized: "Teacher"
+    m_Localized: Teacher
     m_Metadata:
       m_Items: []
   - m_Id: 4095049918
-    m_Localized: "20s"
+    m_Localized: 20s
     m_Metadata:
       m_Items: []
   - m_Id: 4095049919
-    m_Localized: "30s"
+    m_Localized: 30s
     m_Metadata:
       m_Items: []
   - m_Id: 4095049920
-    m_Localized: "40s"
+    m_Localized: 40s
     m_Metadata:
       m_Items: []
   - m_Id: 4095049921
-    m_Localized: "50+"
+    m_Localized: 50+
     m_Metadata:
       m_Items: []
   - m_Id: 4095049922
-    m_Localized: "Left"
+    m_Localized: Left
     m_Metadata:
       m_Items: []
   - m_Id: 4095049923
-    m_Localized: "Right"
+    m_Localized: Right
     m_Metadata:
       m_Items: []
   - m_Id: 4095049924
-    m_Localized: "Surgery"
+    m_Localized: Surgery
     m_Metadata:
       m_Items: []
   - m_Id: 4095049925
-    m_Localized: "Scar"
+    m_Localized: Scar
     m_Metadata:
       m_Items: []
   - m_Id: 4095049926
-    m_Localized: "Lost finger"
+    m_Localized: Lost finger
     m_Metadata:
       m_Items: []
   - m_Id: 4095049927
-    m_Localized: "Tattoo"
+    m_Localized: Tattoo
     m_Metadata:
       m_Items: []
   - m_Id: 4095049928
-    m_Localized: "Kang Dohyeon"
+    m_Localized: Kang Dohyeon
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "Construction. Lived alone. Landlord reported."
+    m_Localized: Construction. Lived alone. Landlord reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
-    m_Localized: "Kwon Taesik"
+    m_Localized: Kwon Taesik
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: "Truck driver. Arm tattoo. Wife reported."
+    m_Localized: Truck driver. Arm tattoo. Wife reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
-    m_Localized: "Kim Sangu"
+    m_Localized: Kim Sangu
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "Construction. Right knee surgery. Older sister reported."
+    m_Localized: Construction. Right knee surgery. Older sister reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
-    m_Localized: "Noh Jaehun"
+    m_Localized: Noh Jaehun
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "Auto shop. Right knee surgery. Younger sister reported."
+    m_Localized: Auto shop. Right knee surgery. Younger sister reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
-    m_Localized: "Ryu Jihyeon"
+    m_Localized: Ryu Jihyeon
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: "Middle school. Back tattoo. Mother reported."
+    m_Localized: Middle school. Back tattoo. Mother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
-    m_Localized: "Mun Gyeongsu"
+    m_Localized: Mun Gyeongsu
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: "Shipyard. Near retirement. Wife reported."
+    m_Localized: Shipyard. Near retirement. Wife reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
-    m_Localized: "Park Jinsu"
+    m_Localized: Park Jinsu
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "Shipyard. Shoulder surgery. Mother reported."
+    m_Localized: Shipyard. Shoulder surgery. Mother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
-    m_Localized: "Bae Seongcheol"
+    m_Localized: Bae Seongcheol
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "Shipyard. Right knee surgery. Son reported."
+    m_Localized: Shipyard. Right knee surgery. Son reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
-    m_Localized: "Baek Seungu"
+    m_Localized: Baek Seungu
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: "Construction. Shoulder tattoo. Friend reported."
+    m_Localized: Construction. Shoulder tattoo. Friend reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
-    m_Localized: "Seo Dongman"
+    m_Localized: Seo Dongman
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "Shipyard hoist operator. Daughter reported."
+    m_Localized: Shipyard hoist operator. Daughter reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
-    m_Localized: "Song Miyeong"
+    m_Localized: Song Miyeong
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: "Shipyard. Left knee surgery. Daughter reported."
+    m_Localized: Shipyard. Left knee surgery. Daughter reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
-    m_Localized: "Shin Donghyeok"
+    m_Localized: Shin Donghyeok
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "Shipyard. Forehead stitches. Older brother reported."
+    m_Localized: Shipyard. Forehead stitches. Older brother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
-    m_Localized: "Oh Byeonghui"
+    m_Localized: Oh Byeonghui
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: "Bus depot. Right knee surgery. Husband reported."
+    m_Localized: Bus depot. Right knee surgery. Husband reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
-    m_Localized: "Yu Jimin"
+    m_Localized: Yu Jimin
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "Ironworks. Burn on arm. Mother reported."
+    m_Localized: Ironworks. Burn on arm. Mother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
-    m_Localized: "Yun Taeho"
+    m_Localized: Yun Taeho
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "Shipyard. Right knee surgery two years ago. Wife reported."
+    m_Localized: Shipyard. Right knee surgery two years ago. Wife reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
-    m_Localized: "Lee Juyeon"
+    m_Localized: Lee Juyeon
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: "Math tutor. Right knee surgery. Father reported."
+    m_Localized: Math tutor. Right knee surgery. Father reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
-    m_Localized: "Im Jeongho"
+    m_Localized: Im Jeongho
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "Shipyard. Neck burn. Wife reported."
+    m_Localized: Shipyard. Neck burn. Wife reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
-    m_Localized: "Jang Minseok"
+    m_Localized: Jang Minseok
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "Shipyard. Left knee surgery. Mother reported."
+    m_Localized: Shipyard. Left knee surgery. Mother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
-    m_Localized: "Jeong Haesuk"
+    m_Localized: Jeong Haesuk
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "Shipyard engine repair. Son reported."
+    m_Localized: Shipyard engine repair. Son reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
-    m_Localized: "Cho Seonggyun"
+    m_Localized: Cho Seonggyun
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "Construction. Left knee surgery. Wife reported."
+    m_Localized: Construction. Left knee surgery. Wife reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
-    m_Localized: "Choi Yeonggil"
+    m_Localized: Choi Yeonggil
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "Shipyard. Appendix removed. Older brother reported."
+    m_Localized: Shipyard. Appendix removed. Older brother reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
-    m_Localized: "Han Gisuk"
+    m_Localized: Han Gisuk
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: "Taxi driver. Coworker reported."
+    m_Localized: Taxi driver. Coworker reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
-    m_Localized: "Heo Junyeong"
+    m_Localized: Heo Junyeong
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "Auto shop. Father reported."
+    m_Localized: Auto shop. Father reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
-    m_Localized: "Hwang Ingyeong"
+    m_Localized: Hwang Ingyeong
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "Construction. Back surgery. Husband reported."
+    m_Localized: Construction. Back surgery. Husband reported.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049976
-    m_Localized: "Press Confirm ID if this is the person."
+    m_Localized: Press Confirm ID if this is the person.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049977
-    m_Localized: "Receive the exam report first."
+    m_Localized: Receive the exam report first.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049978
-    m_Localized: "Stitch marks on right knee"
+    m_Localized: Stitch marks on right knee
     m_Metadata:
       m_Items: []
   - m_Id: 4095049979
-    m_Localized: "Iron filings under nails"
+    m_Localized: Iron filings under nails
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: "Hwabong / Click map to zoom"
+    m_Localized: Hwabong / Click map to zoom
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982
-    m_Localized: "Hwabong / Compare sites"
+    m_Localized: Hwabong / Compare sites
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
-    m_Localized: "Receiving"
+    m_Localized: Receiving
     m_Metadata:
       m_Items: []
   - m_Id: 4095050001
-    m_Localized: "Enter   Show all"
+    m_Localized: Enter   Show all
     m_Metadata:
       m_Items: []
   - m_Id: 4095050003
-    m_Localized: "{0}   ({1})"
+    m_Localized: '{0}   ({1})'
     m_Metadata:
       m_Items: []
   - m_Id: 4095050004
-    m_Localized: "Inside The Eyes"
+    m_Localized: Inside the Eyes
     m_Metadata:
       m_Items: []
   - m_Id: 4095050005
@@ -814,44 +927,38 @@ MonoBehaviour:
     m_Localized: Ambience
     m_Metadata:
       m_Items: []
-  - m_Id: 4095050012
-    m_Localized: Text speed
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095050013
-    m_Localized: '{0:0.#}x'
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095050022
-    m_Localized: "Job"
+    m_Localized: Job
     m_Metadata:
       m_Items: []
   - m_Id: 4095050026
-    m_Localized: "Search"
+    m_Localized: Search
     m_Metadata:
       m_Items: []
   - m_Id: 4095050029
-    m_Localized: "Identity"
+    m_Localized: Identity
     m_Metadata:
       m_Items: []
   - m_Id: 4095050033
-    m_Localized: "Hand"
+    m_Localized: Hand
     m_Metadata:
       m_Items: []
   - m_Id: 4095050036
-    m_Localized: "Features"
+    m_Localized: Features
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
-    m_Localized: "Victim 01"
+    m_Localized: Victim 01
     m_Metadata:
       m_Items: []
   - m_Id: 4099244152
-    m_Localized: "Dispatch log"
+    m_Localized: Dispatch log
     m_Metadata:
       m_Items: []
   - m_Id: 4099244153
-    m_Localized: "The body was found\nat the selected site."
+    m_Localized: 'The body was found
+
+      at the selected site.'
     m_Metadata:
       m_Items: []
   - m_Id: 286577229824
@@ -859,555 +966,711 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619550
-    m_Localized: "Searching / Matching sites to photos"
+    m_Localized: Searching / Matching sites to photos
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619549
-    m_Localized: "Three photos / Press Find sites"
+    m_Localized: Three photos / Press Find sites
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619548
-    m_Localized: "Searching   {0}%"
+    m_Localized: Searching   {0}%
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619547
-    m_Localized: "Find sites [Enter]"
+    m_Localized: 'Find sites [Enter]'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619546
-    m_Localized: "Closed last year, 0 staff / Ship lifts, gas cutting"
+    m_Localized: Closed last year, 0 staff / Ship lifts, gas cutting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619545
-    m_Localized: "Daeseong Shipbreakers"
+    m_Localized: Daeseong Shipbreakers
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: "2 shifts, 30 staff / Passengers, boat storage"
+    m_Localized: 2 shifts, 30 staff / Passengers, boat storage
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
-    m_Localized: "Riverside Pier"
+    m_Localized: Riverside Pier
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
-    m_Localized: "3 shifts, 60 staff / Ship lifts, gas cutting"
+    m_Localized: 3 shifts, 60 staff / Ship lifts, gas cutting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619541
-    m_Localized: "Hwabong Ship Repair"
+    m_Localized: Hwabong Ship Repair
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619540
-    m_Localized: "3 shifts, 80 staff / Car lifts, gas cutting"
+    m_Localized: 3 shifts, 80 staff / Car lifts, gas cutting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619539
-    m_Localized: "Hwabong Auto Repair"
+    m_Localized: Hwabong Auto Repair
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619538
-    m_Localized: "Day shift, 2 staff / Hull repair, gas cutting"
+    m_Localized: Day shift, 2 staff / Hull repair, gas cutting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619537
-    m_Localized: "Riverside Boat Repair"
+    m_Localized: Riverside Boat Repair
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619536
-    m_Localized: "2 shifts, 45 staff / Unloading, cold storage"
+    m_Localized: 2 shifts, 45 staff / Unloading, cold storage
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619535
-    m_Localized: "Hwabong Fish Depot"
+    m_Localized: Hwabong Fish Depot
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619534
-    m_Localized: "Searched"
+    m_Localized: Searched
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
-    m_Localized: "Select a site"
+    m_Localized: Select a site
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "Matches / Choose one"
+    m_Localized: Matches / Choose one
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619531
-    m_Localized: "Matching / More photos needed"
+    m_Localized: Matching / More photos needed
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530
-    m_Localized: "Enter   Open photo"
+    m_Localized: Enter   Open photo
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619529
-    m_Localized: "Enter   Show all"
+    m_Localized: Enter   Show all
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619528
-    m_Localized: "Who are you?\nWhy are you staring at my eyes?"
+    m_Localized: 'Who are you?
+
+      This area is staff only.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619527
-    m_Localized: "Is everyone gone? It's so quiet.\nI just heard footsteps."
+    m_Localized: 'Is everyone gone? It''s so quiet.
+
+      I just heard footsteps.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619526
-    m_Localized: "After today I get a break.\nI'll sit a little longer."
+    m_Localized: 'After today I get a break.
+
+      I''ll sit a little longer.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619525
-    m_Localized: "The pressure gauge needle trembles.\nA scorched glove lies beside it."
+    m_Localized: 'The pressure gauge needle trembles.
+
+      A scorched glove lies
+      beside it.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: "A thick rope pulls taut.\nThe floor is wet. It smells fishy."
+    m_Localized: 'A thick rope pulls taut.
+
+      The floor is wet. It smells fishy.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: "Rows of benches.\nA shift bell rings, followed by a rush of footsteps."
+    m_Localized: 'Rows of benches.
+
+      A shift bell rings, followed by a rush
+      of footsteps.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619522
-    m_Localized: "Click a photo on the right to enlarge."
+    m_Localized: Click a photo on the right to enlarge.
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619521
-    m_Localized: "Photo {0:00}    /    Notes"
+    m_Localized: Photo {0:00}    /    Notes
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619520
-    m_Localized: "{0} sites"
+    m_Localized: '{0} sites'
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "Wait. Let me check the location again."
+    m_Localized: Wait. Let me check the location again.
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
-    m_Localized: "Jan 11, 2002"
+    m_Localized: Jan 11, 2002
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
-    m_Localized: "Jan 12, 2002"
+    m_Localized: Jan 12, 2002
     m_Metadata:
       m_Items: []
   - m_Id: 65256149594112
-    m_Localized: "Not searched"
+    m_Localized: Not searched
     m_Metadata:
       m_Items: []
   - m_Id: 65256225091584
-    m_Localized: "Photo 01 / Factories"
+    m_Localized: Photo 01 / Factories
     m_Metadata:
       m_Items: []
   - m_Id: 65256225091585
-    m_Localized: "Photo 02 / Riverbank"
+    m_Localized: Photo 02 / Riverbank
     m_Metadata:
       m_Items: []
   - m_Id: 65256225091586
-    m_Localized: "Photo 03 / Industrial gas deliveries"
+    m_Localized: Photo 03 / Industrial gas deliveries
     m_Metadata:
       m_Items: []
   - m_Id: 74725717815296
-    m_Localized: "M"
+    m_Localized: M
     m_Metadata:
       m_Items: []
   - m_Id: 74725797507072
-    m_Localized: "F"
+    m_Localized: F
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000016
-    m_Localized: "Send"
+    m_Localized: Send
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000025
-    m_Localized: "-   Contacts ({0})"
+    m_Localized: '-   Contacts ({0})'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000027
-    m_Localized: "Decline"
+    m_Localized: Decline
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000155
-    m_Localized: "See the truth held within the eyes"
+    m_Localized: See the truth held within the eyes
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000012
-    m_Localized: "You have been taken off the case."
+    m_Localized: You have been taken off the case.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: "Special Unit / Handover"
+    m_Localized: Special Unit / Handover
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
-    m_Localized: "Received files"
+    m_Localized: Received files
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000017
-    m_Localized: "Messenger  -  Special Investigations"
+    m_Localized: Messenger  -  Special Investigations
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000020
-    m_Localized: "Investigator"
+    m_Localized: Investigator
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000021
-    m_Localized: "+   Offline (0)"
+    m_Localized: +   Offline (0)
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
-    m_Localized: "Case   {0}"
+    m_Localized: Case   {0}
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000024
-    m_Localized: "Type a message."
+    m_Localized: Type a message.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000026
-    m_Localized: "Evidence / Internal use only"
+    m_Localized: Evidence / Internal use only
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000029
-    m_Localized: "Major Crimes 2 / Field"
+    m_Localized: Major Crimes 2 / Field
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000031
-    m_Localized: "Forensics"
+    m_Localized: Forensics
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000033
-    m_Localized: "Online (intranet)"
+    m_Localized: Online (intranet)
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000037
-    m_Localized: "Chat"
+    m_Localized: Chat
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000039
-    m_Localized: "Photos"
+    m_Localized: Photos
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000040
-    m_Localized: "  Start"
+    m_Localized: '  Start'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000042
-    m_Localized: "My Files"
+    m_Localized: My Files
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000048
-    m_Localized: "Continue"
+    m_Localized: Continue
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000051
-    m_Localized: "T3 entrance"
+    m_Localized: T3 entrance
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000052
-    m_Localized: "Team dispatched / Click a photo to open"
+    m_Localized: Team dispatched / Click a photo to open
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000053
-    m_Localized: "Case Photos  -  03-1111"
+    m_Localized: Case Photos  -  02-0111
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000054
-    m_Localized: "Match sites"
+    m_Localized: Match sites
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: "No photos received yet."
+    m_Localized: No photos received yet.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
-    m_Localized: "Optographer scans are saved here automatically."
+    m_Localized: Optographer scans are saved here automatically.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000062
-    m_Localized: "Old workshop"
+    m_Localized: Old workshop
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000063
-    m_Localized: "East Bridge"
+    m_Localized: East Bridge
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000073
-    m_Localized: "Hwabong District"
+    m_Localized: Hwabong District
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: "Body found"
+    m_Localized: Body found
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082
-    m_Localized: "Filters"
+    m_Localized: Filters
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000085
-    m_Localized: "Photos (click again to enlarge)"
+    m_Localized: Photos (click again to enlarge)
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000086
-    m_Localized: "Missing persons"
+    m_Localized: Missing persons
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000087
-    m_Localized: "End shift"
+    m_Localized: End shift
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000088
-    m_Localized: "Age"
+    m_Localized: Age
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000090
-    m_Localized: "Confirm ID"
+    m_Localized: Confirm ID
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000092
-    m_Localized: "Sex"
+    m_Localized: Sex
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000093
-    m_Localized: "Exam report"
+    m_Localized: Exam report
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000095
-    m_Localized: "Enter   Resume scan"
+    m_Localized: Enter   Resume scan
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000096
-    m_Localized: "[ Esc ]    View room"
+    m_Localized: '[ Esc ]    View room'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000097
-    m_Localized: "Kang Yeonsu - Messenger"
+    m_Localized: Kang Yeonsu - Messenger
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000098
-    m_Localized: "Select"
+    m_Localized: Select
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000099
-    m_Localized: "[ Enter ]    Approach desk"
+    m_Localized: '[ Enter ]    Approach desk'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000101
-    m_Localized: "Kang Yeonsu says"
+    m_Localized: Kang Yeonsu says
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000103
-    m_Localized: "Kang Yeonsu - Messenger"
+    m_Localized: Kang Yeonsu - Messenger
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000104
-    m_Localized: "Case terminal - {0}"
+    m_Localized: Case terminal - {0}
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000105
-    m_Localized: "Connected"
+    m_Localized: Connected
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000109
-    m_Localized: "Kang Yeonsu   Special Unit"
+    m_Localized: Kang Yeonsu   Special Unit
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000110
-    m_Localized: "Lens data   {0}_01-03.opt"
+    m_Localized: Lens data   {0}_01-03.opt
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000112
-    m_Localized: "Select ring   W / S       Rotate   A / D"
+    m_Localized: Select ring   W / S       Rotate   A / D
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000113
-    m_Localized: "Special Unit Intranet"
+    m_Localized: Special Unit Intranet
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000114
-    m_Localized: "Optographer"
+    m_Localized: Optographer
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000115
-    m_Localized: "Photos   Tab       Reset   R"
+    m_Localized: Photos   Tab       Reset   R
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000116
-    m_Localized: "W  S     Select ring"
+    m_Localized: W  S     Select ring
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000117
-    m_Localized: "R     Reset"
+    m_Localized: R     Reset
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000121
-    m_Localized: "[ Esc ]    Desk"
+    m_Localized: '[ Esc ]    Desk'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000122
-    m_Localized: "A  D     Rotate ring"
+    m_Localized: A  D     Rotate ring
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000123
-    m_Localized: "Reply to Kang Yeonsu (Enter)"
+    m_Localized: Reply to Kang Yeonsu (Enter)
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000126
-    m_Localized: "Change site"
+    m_Localized: Change site
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000127
-    m_Localized: "No. 12860   Front Page"
+    m_Localized: No. 12860   Front Page
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000128
-    m_Localized: "Hwabong serial killer escapes"
+    m_Localized: Body found at Hwabong Ship Repair
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000129
-    m_Localized: "No. 12865   Local News p.3"
+    m_Localized: No. 12861   Local News p.3
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000130
-    m_Localized: "Family appeals for tips"
+    m_Localized: Family appeals for tips
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000131
-    m_Localized: "Sat, Jan 12, 2002"
+    m_Localized: Sat, Jan 12, 2002
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000132
-    m_Localized: "Police retract statement"
+    m_Localized: Special Unit takes the case
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000133
-    m_Localized: "Police close in on Hwabong killer!"
+    m_Localized: Man found dead at Hwabong Ship Repair
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000134
-    m_Localized: "Police surrounded the old workshop last night but lost the suspect just an hour after reports of an imminent arrest."
+    m_Localized: 'A shipyard welder surnamed Yun, 34, was
+
+      found dead yesterday
+      at Hwabong Ship
+
+      Repair. Both eyes were missing.
+
+
+      Police suspect
+      a serial killer and are
+
+      searching the area around the yard.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000135
-    m_Localized: "Thu, Jan 17, 2002"
+    m_Localized: Mon, Jan 14, 2002
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000137
-    m_Localized: "Hwabong Daily"
+    m_Localized: Hwabong Daily
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000138
-    m_Localized: "Crime"
+    m_Localized: Crime
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000139
-    m_Localized: "Midnight raid fails \u2026 Police widen search in Hwabong"
+    m_Localized: "Shipyard welder, 34, found with eyes missing \u2026 Police probe
+      serial killings"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000140
-    m_Localized: "Breaking"
+    m_Localized: Breaking
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000141
-    m_Localized: "Live"
+    m_Localized: Live
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000142
-    m_Localized: "News Flash"
+    m_Localized: News Flash
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000143
-    m_Localized: "The rail crossing where the student was last seen."
+    m_Localized: The Hwabong scrapyard where Yang was found.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000144
-    m_Localized: "Police searched the old workshop overnight."
+    m_Localized: Hwabong Ship Repair, sealed off by police.
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000145
-    m_Localized: "A student vanished on her way home in Hwabong. Her family last heard from her when she called to say she was heading home.\n\nPolice are following up on a sighting at the rail crossing."
+    m_Localized: 'A bus driver surnamed Yang, 43, was found
+
+      dead on the 12th
+      at a Hwabong scrapyard,
+
+      a day after Yun was found.
+
+
+      Police suspect
+      the same killer and are
+
+      looking for witnesses near the yard.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000146
-    m_Localized: "Police seal off Hwabong / Stay clear of suspect's hideout"
+    m_Localized: Police seal off the yard / Both eyes missing, link to serial killings
+      probed
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000147
-    m_Localized: "Student vanishes on way home \u2026 Police search area of last sighting"
+    m_Localized: "Bus driver, 43, found with eyes missing \u2026 Police widen investigation"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000148
-    m_Localized: "Hwabong / Live"
+    m_Localized: Hwabong / Live
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000149
-    m_Localized: "Student missing in Hwabong"
+    m_Localized: Second body found in Hwabong
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000157
-    m_Localized: "<color=#FFCF7D>[ A ]</color> Zoom"
+    m_Localized: <color=#FFCF7D>[ A ]</color> Zoom
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000000
-    m_Localized: "Identify jobs"
+    m_Localized: Identify jobs
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
-    m_Localized: "RING   {0:00}"
+    m_Localized: RING   {0:00}
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000002
-    m_Localized: "IRIS / 01     CH  {0:00}   -   {1:00}"
+    m_Localized: IRIS / 01     CH  {0:00}   -   {1:00}
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000003
-    m_Localized: "h:mm tt"
+    m_Localized: h:mm tt
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000004
-    m_Localized: "HBC"
+    m_Localized: HBC
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000005
-    m_Localized: "O P T O G R A P H E R"
+    m_Localized: O P T O G R A P H E R
     m_Metadata:
       m_Items: []
   - m_Id: 291043612143616
-    m_Localized: "Scanning"
+    m_Localized: Scanning
     m_Metadata:
       m_Items: []
   - m_Id: 291043658280960
-    m_Localized: "Searching"
+    m_Localized: Searching
     m_Metadata:
       m_Items: []
   - m_Id: 291043658280961
-    m_Localized: "Identifying"
+    m_Localized: Identifying
     m_Metadata:
       m_Items: []
   - m_Id: 291043658280962
-    m_Localized: "Done"
+    m_Localized: Done
     m_Metadata:
       m_Items: []
   - m_Id: 291043658280963
-    m_Localized: "Identified"
+    m_Localized: Identified
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000006
-    m_Localized: "Approach optographer"
+    m_Localized: Approach optographer
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000007
-    m_Localized: "Look into lens"
+    m_Localized: Look into lens
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000008
-    m_Localized: "Open reading results"
+    m_Localized: Open reading results
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000009
-    m_Localized: "Use terminal"
+    m_Localized: Use terminal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074113
+    m_Localized: Quit Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074114
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268416
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Return to the
+      main menu?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268417
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Quit the game?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268418
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268419
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268420
+    m_Localized: Screen mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268421
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268422
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268423
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289696014336
+    m_Localized: <color=#B98F5C>Team</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151680
+    m_Localized: <color=#B98F5C>Published by</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151681
+    m_Localized: 'Made using FMOD Studio by
+
+      Firelight Technologies Pty Ltd.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812480
+    m_Localized: "\uAD8C\uC21C\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812481
+    m_Localized: "\uAE40\uBC94\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812482
+    m_Localized: "\uAE40\uD604\uC11D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812483
+    m_Localized: "\uAE40\uD604\uD45C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812484
+    m_Localized: "\uC774\uC6D0\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812488
+    m_Localized: Thank you for playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403502126231552
+    m_Localized: Waiting for the field report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403503439048704
+    m_Localized: Dispatched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406085066715136
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406086740242432
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 410070209163264
+    m_Localized: Borderless window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420774920220672
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420776627302400
+    m_Localized: 'Your saved progress will be deleted.
+
+      Start again from Day
+      1?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439656657612800
+    m_Localized: Hold Esc to skip
     m_Metadata:
       m_Items: []
   references:
