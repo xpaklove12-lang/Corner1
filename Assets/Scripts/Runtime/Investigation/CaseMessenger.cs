@@ -18,7 +18,7 @@ namespace EyeMaze
 
         private sealed class Conversation
         {
-            internal readonly List<string> Messages = new List<string>();
+            internal List<System.Func<string>> Messages { get; } = new();
             internal Receipt Receipt { get; set; }
             internal string Draft { get; set; } = "";
             internal int Unread { get; set; }
@@ -39,7 +39,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _names;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
-        private string _contactCountFormat;
 
         [Header("첫 연락 알림")]
         [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
@@ -54,8 +53,6 @@ namespace EyeMaze
         [SerializeField] private GameObject _attachmentPanel;
         [SerializeField] private Button _accept;
         [SerializeField] private TMP_Text _declineLabel;
-        private string _originalDecline;
-        private string _originalSend;
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
@@ -104,7 +101,6 @@ namespace EyeMaze
 
         void Awake()
         {
-            _contactCountFormat = _contactCount.text;
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
@@ -119,14 +115,35 @@ namespace EyeMaze
 
         void OnEnable()
         {
+            Loc.LanguageChanged += RefreshLanguage;
             if (!_opened) SelectContact(_contact);
+            RefreshLanguage();
+        }
+
+        void OnDisable() => Loc.LanguageChanged -= RefreshLanguage;
+
+        /// <summary>현재 연락처와 인계 상태에 맞춰 연락처, 전송 단추, 첨부 파일을 현재 언어로 표시한다.</summary>
+        private void RefreshLanguage()
+        {
+            _log.RefreshLanguage(Current.Messages);
+            RefreshContacts();
+            if (_handover.Pending)
+            {
+                _handover.RefreshLanguage();
+                return;
+            }
+            _sendLabel.text = Strings.Get("scene.screen.Send");
+            _declineLabel.text = Strings.Get("scene.screen.Decline");
+            if (_transfer != Transfer.Idle) return;
+            _status.text = Strings.Get("case.ready");
+            ShowOffer();
         }
 
         /// <summary>첫 접속 안내 invite를 표시하고 강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
         internal void PrepareHandover(string invite)
         {
-            _originalDecline = _declineLabel.text;
-            _originalSend = _sendLabel.text;
+            _declineLabel.text = Strings.Get("scene.screen.Decline");
+            _sendLabel.text = Strings.Get("scene.screen.Send");
             foreach (Button button in _contactButtons) button.interactable = false;
             _sendFile.interactable = false;
             _input.interactable = false;
@@ -148,11 +165,19 @@ namespace EyeMaze
         internal void ShowLens(string file)
         {
             _attachmentPanel.SetActive(true);
-            _attachment.text = file;
             _decline.SetActive(true);
+            _attachment.text = file;
+            UpdateLensTransfer(0f);
+        }
+
+        /// <summary>파일명 file과 수신 완료 여부 ready에 맞춰 수정체 안내와 단추 문구만 바꾼다.</summary>
+        internal void RefreshLens(string file, bool ready)
+        {
+            _attachment.text = file;
             _declineLabel.text = Strings.Get("case.files");
             _input.SetTextWithoutNotify(_reader.Day.Text("case.brief.target"));
-            UpdateLensTransfer(0f);
+            _action.text = _sendLabel.text = Strings.Get(ready ? "case.view" : "case.receiving");
+            _status.text = Strings.Get(ready ? "case.brief.open" : "case.receiving");
         }
 
         /// <summary>수정체 수신 비율 progress를 표시하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
@@ -163,12 +188,11 @@ namespace EyeMaze
             if (progress > 0f && !ready) return;
             _accept.interactable = ready;
             _sendText.interactable = ready;
-            _action.text = _sendLabel.text = Strings.Get(ready ? "case.view" : "case.receiving");
-            _status.text = Strings.Get(ready ? "case.brief.open" : "case.receiving");
+            RefreshLens(_attachment.text, ready);
             if (!ready) return;
             Current.Receipt = Receipt.Saved;
             _received.Add(Current.File);
-            Append(Strings.Get("case.saved") + "   " + _attachment.text);
+            AppendFile("case.saved", CaseHandover.CONTACT + ".file");
         }
 
         /// <summary>인계 기록을 유지하고 자유 입력을 복원한 뒤 다른 동료의 첫 연락을 차례로 예약한다.</summary>
@@ -178,15 +202,15 @@ namespace EyeMaze
             _sendFile.interactable = true;
             _input.SetTextWithoutNotify("");
             _input.interactable = true;
-            _declineLabel.text = _originalDecline;
-            _sendLabel.text = _originalSend;
+            _declineLabel.text = Strings.Get("scene.screen.Decline");
+            _sendLabel.text = Strings.Get("scene.screen.Send");
             _status.text = Strings.Get("case.ready");
             _progress.fillAmount = 0f;
             ShowOffer();
             for (int i = 0; i < _contacts.Length; i++)
             {
                 if (_contacts[i] == CaseHandover.CONTACT) continue;
-                ReceiveLines(i, _reader.Day.Text(_contacts[i] + ".hello"));
+                ReceiveLines(i, _contacts[i] + ".hello");
             }
         }
 
@@ -226,13 +250,14 @@ namespace EyeMaze
                 _received.Add(Current.File);
                 _documents.Add(Current.File);
                 _desktop.RefreshReceived();
-                Append(Strings.Get("case.saved") + "   " + _pending);
+                AppendFile("case.saved", Current.File + ".file");
             }
             else
             {
-                Append(Strings.Get("case.sent") + "   " + _pending);
+                bool clue = !_received.Contains(_preview);
+                AppendFile("case.sent", clue ? _preview : _preview + ".file", clue);
                 string reply = _preview == "case_site" ? ".site" : ".ok";
-                ReceiveLines(Strings.Get(Contact + reply));
+                ReceiveLines(Contact + reply);
             }
             _transfer = Transfer.Idle;
             _status.text = Strings.Get("case.done") + "   " + _pending;
@@ -282,7 +307,7 @@ namespace EyeMaze
                 _names[i].text = _threads[i].Unread == 0 ? sender :
                     string.Format(Strings.Get("case.chatCount"), sender, _threads[i].Unread);
             }
-            _contactCount.text = string.Format(_contactCountFormat, count);
+            _contactCount.text = string.Format(Strings.Get("scene.screen.Contacts0"), count);
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
@@ -302,8 +327,8 @@ namespace EyeMaze
         {
             int field = System.Array.IndexOf(_contacts, "case.field");
             Conversation thread = _threads[field];
-            thread.Messages.Add(CaseChatLog.Outgoing(string.Format(Strings.Get("case.order"), district)));
-            thread.Messages.Add(CaseChatLog.Incoming(Strings.Get("case.field"), string.Format(Strings.Get("case.acknowledge"), district)));
+            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(Strings.Get("case.order"), district)));
+            thread.Messages.Add(() => CaseChatLog.Incoming(Strings.Get("case.field"), string.Format(Strings.Get("case.acknowledge"), district)));
             thread.Unread++;
             RefreshContacts();
         }
@@ -315,7 +340,7 @@ namespace EyeMaze
             Current.File = AUTOPSY;
             Current.Receipt = Receipt.Offered;
             ShowOffer();
-            ReceiveLines(_reader.Day.Text(AUTOPSY + ".hello"));
+            ReceiveLines(AUTOPSY + ".hello");
         }
 
         /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
@@ -338,7 +363,7 @@ namespace EyeMaze
             }
             if (_transfer != Transfer.Idle) return;
             Current.Receipt = Receipt.Rejected;
-            Append(Strings.Get("case.refused") + "   " + _attachment.text);
+            AppendFile("case.refused", Current.File + ".file");
             ShowOffer();
         }
 
@@ -474,29 +499,46 @@ namespace EyeMaze
             if (_revealFrame == Time.frameCount) return;
             string message = _input.text.Trim();
             if (message.Length == 0) return;
-            Append(CaseChatLog.Outgoing(message));
+            Append(() => CaseChatLog.Outgoing(message));
             _log.Latest();
             // 글을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             _input.text = "";
         }
 
-        /// <summary>현재 상대의 text를 수신 대기열에 넣고 마지막 줄이 도착하면 complete를 실행한다.</summary>
-        internal void ReceiveLines(string text, System.Action complete = null) =>
-            ReceiveLines(_contact, text, complete);
+        /// <summary>상태 key와 파일 식별자 id를 기록해 언어별 문서명이나 단서명으로 전송 내역을 표시한다.</summary>
+        internal void AppendFile(string key, string id, bool clue = false)
+        {
+            CaseDay day = _reader.Day;
+            Append(() => Strings.Get(key) + "   " + (clue ? Flags.TitleOf(id) + ".txt" : day.Text(id)));
+        }
 
-        /// <summary>index의 대화방에 text를 한 줄씩 수신하고 마지막 줄이 도착하면 complete를 실행한다.</summary>
-        private void ReceiveLines(int index, string text, System.Action complete = null)
+        /// <summary>답장 key와 당시 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
+        internal void AppendReply(string key, string district = null)
+        {
+            CaseDay day = _reader.Day;
+            Append(() => CaseChatLog.Outgoing(district == null ? day.Text(key) : string.Format(day.Text(key), district)));
+        }
+
+        /// <summary>현재 상대의 대사 key와 구역 district를 예약하고 수신을 마치면 complete를 실행한다.</summary>
+        internal void ReceiveLines(string key, System.Action complete = null, string district = null) =>
+            ReceiveLines(_contact, key, complete, district);
+
+        /// <summary>index의 대화방에 key와 district로 만든 메시지를 줄별로 남기고 수신 뒤 complete를 호출한다.</summary>
+        private void ReceiveLines(int index, string key, System.Action complete = null, string district = null)
         {
             Conversation thread = _threads[index];
             string contact = _contacts[index];
-            string sender = Strings.Get(contact);
+            CaseDay day = _reader.Day;
+            string text = district == null ? day.Text(key) : string.Format(day.Text(key), district);
+            int last = text.Split('\n').Length - 1;
+            int delivered = 0;
             thread.Pending++;
             RefreshContacts();
             _feed.Enqueue(contact, text, (line, duration) =>
             {
-                string message = CaseChatLog.Incoming(sender, line);
-                thread.Messages.Add(message);
+                int row = delivered++;
+                thread.Messages.Add(() => RenderIncoming(day, contact, key, district, row, row == last));
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else
                 {
@@ -512,8 +554,23 @@ namespace EyeMaze
             });
         }
 
-        /// <summary>현재 동료의 대화에 message를 추가하고 읽던 위치에 맞춰 기록을 갱신한다.</summary>
-        internal void Append(string message)
+        /// <summary>사건 day의 대사 key와 구역 district로 수신한 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, string contact, string key, string district, int row, bool last)
+        {
+            string text = day.Text(key);
+            if (district != null) text = string.Format(text, district);
+            string[] lines = text.Split('\n');
+            if (row >= lines.Length) return "";
+            string sender = Strings.Get(contact);
+            string result = CaseChatLog.Incoming(sender, lines[row]);
+            if (last)
+                for (int i = row + 1; i < lines.Length; i++)
+                    result += "\n" + CaseChatLog.Incoming(sender, lines[i]);
+            return result;
+        }
+
+        /// <summary>현재 동료의 대화에 message 표시 함수를 추가하고 읽던 위치에 맞춰 기록을 갱신한다.</summary>
+        private void Append(System.Func<string> message)
         {
             Current.Messages.Add(message);
             _log.Show(Current.Messages);

@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-27`
+접두어 `CASE` · 다음 번호 `CASE-28`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -178,6 +178,14 @@ flowchart TD
 - 끌고 나서는 프로그램이 열리지 않는다. 한 번 클릭하면 열린다.
 - 옮긴 자리는 이번 플레이 동안 유지된다. 화면 비율이 바뀌어 자리가 화면을 벗어나면 가까운 빈 칸으로 들어온다.
 
+### 수사 단말 언어 전환 (CASE-27)
+
+바탕 화면 아이콘 이름, 시작 메뉴, 작업 표시줄과 시계가 선택 언어를 따른다.
+
+- 메신저, 사진과 지도, 신원 확인, 수신 문서에 현재 언어의 문구를 표시한다.
+- 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 직접 입력한 글과 출동 당시 구역은 그대로 남는다.
+- 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
+
 ### 판마다 받는 사진 (CASE-12)
 
 한 판을 풀 때마다 사진이 한 장 온다. 지도 대조는 세 장을 모은 뒤 한다.
@@ -276,3 +284,4 @@ flowchart TD
 | CASE-22 | `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
+| CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |

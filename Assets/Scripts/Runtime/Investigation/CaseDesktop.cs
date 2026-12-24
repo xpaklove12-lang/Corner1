@@ -72,6 +72,16 @@ namespace EyeMaze
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
 
+        void OnEnable()
+        {
+            Loc.LanguageChanged += RefreshDesktopLabels;
+        }
+
+        void OnDisable()
+        {
+            Loc.LanguageChanged -= RefreshDesktopLabels;
+        }
+
         /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
         internal void AttachScreen(RectTransform screen)
         {
@@ -86,6 +96,7 @@ namespace EyeMaze
             _messengerWindow.Open(Strings.Get("case.net"));
             _handover.Prepare();
             Raise(_messengerWindow);
+            RefreshDesktopLabels();
         }
 
         void Update()
@@ -93,13 +104,7 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
-            DateTime time = DateTime.Now;
-            if (_minute != time.Minute)
-            {
-                _clock.text = time.ToString("tt h:mm", System.Globalization.CultureInfo.GetCultureInfo("ko-KR"));
-                _monitorClock.text = _clock.text;
-                _minute = time.Minute;
-            }
+            if (_minute != DateTime.Now.Minute) RefreshClock();
             if (!_station.DesktopReady) return;
             RaisePressed();
             if (_messenger.InBriefing) return;
@@ -122,6 +127,39 @@ namespace EyeMaze
                     _messenger.RevealIncoming();
             }
             else if (kb.enterKey.wasPressedThisFrame && (Front == null || Front == _documentWindow)) Open(-1);
+        }
+
+        /// <summary>
+        /// 현재 언어와 열린 창 정보를 사용해 시계, 작업 단추와 문서를 갱신한다.
+        /// Loc.Current를 사용하며, 바탕 화면과 모니터 안의 시계를 갱신한다.
+        /// </summary>
+        private void RefreshDesktopLabels()
+        {
+            RefreshClock();
+            _messengerWindow.RefreshTitle(Strings.Get("case.net"));
+            _photoWindow.RefreshTitle(Strings.Get("case.photos"));
+            _identityWindow.RefreshTitle(Strings.Get("case.identity"));
+            if (_documentWindow.IsOpen)
+            {
+                string key = _keys[_documentIndex];
+                _documentWindow.RefreshTitle(Strings.Get(key));
+                WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
+            }
+            foreach (CaseNotepad pad in _notepads)
+                if (pad.Window.IsOpen) pad.RefreshLanguage(Day);
+        }
+
+        /// <summary>
+        /// 컴퓨터 시계를 현재 Locale의 시간 표기로 갱신한다.
+        /// OS 시간을 사용하며, 바탕 화면과 모니터 안의 시계 글을 바꾼다.
+        /// </summary>
+        private void RefreshClock()
+        {
+            DateTime time = DateTime.Now;
+            _minute = time.Minute;
+            string clock = time.ToString("t", System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
+            _clock.text = clock;
+            _monitorClock.text = clock;
         }
 
         /// <summary>CRT 앞에 도착하면 바탕 화면 입력을 열고 진행 중인 인계 또는 판독 창을 표시한다.</summary>

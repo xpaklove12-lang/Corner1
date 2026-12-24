@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3668364250336883226}
   - component: {fileID: 7003512322793828745}
   - component: {fileID: 253262313648485491}
+  - component: {fileID: 6123465900000000050}
   m_Layer: 5
   m_Name: "\uD56D\uBAA9"
   m_TagString: Untagged
@@ -434,6 +435,7 @@ GameObject:
   - component: {fileID: 3498797029079466152}
   - component: {fileID: 1700266958429227617}
   - component: {fileID: 1227123095064212348}
+  - component: {fileID: 6123465900000000051}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -560,3 +562,31 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6123465900000000050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2416773880204075764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 253262313648485491}
+  _key: scene.screen.ClickElsewhereToMoveThe
+--- !u!114 &6123465900000000051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7703067920482028162}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1227123095064212348}
+  _key: scene.screen.ReselectTraits
