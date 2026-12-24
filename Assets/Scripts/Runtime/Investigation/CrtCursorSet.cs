@@ -59,23 +59,25 @@ namespace EyeMaze
                 ".....#########"
             };
             Add(Shape.Point, 5, 0, point);
+            // 가리키는 손과 같은 손등이 보이고, 손가락을 접어 잡은 모양이다.
             Add(Shape.Grip, 7, 7, new[]
             {
                 "",
                 "",
-                "......##",
-                "...###ww###",
-                "..#ww#ww#ww###",
-                "..#ww#ww#ww#ws#",
-                "..#ww#ww#ww#ws#",
-                ".#####ss#ss#ss#",
-                "#wwwww#######s#",
-                "#wwwss#wwwwwss#",
-                ".#wwwwwwwwwwss#",
-                "..#wwwwwwwwss#",
-                "...#ssssssss#",
-                "...#wwwwwaas#",
-                "...##########"
+                "",
+                "",
+                "",
+                "....##.##.##",
+                "...#ww#ww#ww###",
+                "...#ww#ww#ww#ws#",
+                "..##ww#ww#ww#ws#",
+                ".#w#wwwwwwwwwws#",
+                ".#wwwwwwwwwwwws#",
+                "..#wwwwwwwwwwss#",
+                "...#wwwwwwwwss#",
+                "....#ssssssss#",
+                "....#wwwwwaas#",
+                "....##########"
             });
             Add(Shape.Text, 7, 7, new[]
             {
