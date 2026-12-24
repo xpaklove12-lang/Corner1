@@ -15,16 +15,16 @@ namespace EyeMaze
         [SerializeField] private AnimationCurve _brightness = AnimationCurve.Constant(0f, 1f, 1f);
         [Tooltip("소리가 스피커로 나오기까지 걸리는 만큼 불빛을 늦추는 시간(초)")]
         [SerializeField, Min(0f)] private float _lightDelaySeconds = 0.05f;
+        private float[] _baseIntensities;
+        private float _elapsed;
+        private bool _flickering;
 
         [Header("언제")]
         [SerializeField] private OptographerStation _station;
         [Tooltip("다음에 튈 때까지 자리에서 보내는 가장 짧은 시간과 가장 긴 시간(초)")]
         [SerializeField, Min(1f)] private float _minGapSeconds = 60f;
         [SerializeField, Min(1f)] private float _maxGapSeconds = 130f;
-        private float[] _baseIntensities;
         private float _wait;
-        private float _elapsed;
-        private bool _flickering;
 
         void Awake()
         {

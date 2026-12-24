@@ -130,6 +130,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 재생 중인 그 신호의 소리를 그 자리에서 멈추거나 이어서 낸다. 화면과 맞춘 긴 소리가 화면이 멈춘 동안 앞서가지 않게 한다.
+        /// cue와 held(멈출지)를 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// </summary>
+        public static void Hold(SoundCue cue, bool held)
+        {
+            if (CanPlay && _player != null) _player.Hold(cue, held);
+        }
+
+        /// <summary>
         /// 깔리는 소리를 켠다. 이미 깔려 있고 잦아드는 중이 아니면 아무것도 하지 않는다.
         /// loop를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
         /// </summary>
