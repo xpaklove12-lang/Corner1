@@ -22,6 +22,8 @@ namespace EyeMaze
         private CrtCursorSet _cursors;
         private GameObject _dragSource;
 
+        internal bool OverDeskTarget { private get; set; }
+
         void OnEnable()
         {
             _input = GetComponent<CrtRaycaster>();
@@ -34,6 +36,11 @@ namespace EyeMaze
             Mouse mouse = Mouse.current;
             if (mouse == null || !mouse.leftButton.isPressed || mouse.leftButton.wasPressedThisFrame)
                 _dragSource = null;
+            if (!_input.isActiveAndEnabled && OverDeskTarget && Application.isFocused && !OptionsWindow.BlocksInput)
+            {
+                _cursors.Show(Shape.Point);
+                return;
+            }
             if (!_input.isActiveAndEnabled || mouse == null || !Application.isFocused || OptionsWindow.BlocksInput ||
                 !TryTarget(mouse, out Vector2 point, out GameObject target))
             {
