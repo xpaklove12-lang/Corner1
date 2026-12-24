@@ -38,7 +38,7 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("useScriptLines")] private bool _useScriptLines = true;
         [SerializeField, FormerlySerializedAs("lines"), TextArea(1, 3)] private List<string> _lines = DefaultLines();
         [Tooltip("지정하면 Play 때 이 대사 파일의 @wake 줄을 독백으로 쓰고, lines와 useScriptLines는 무시한다")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("group")] private CanvasGroup _group;
@@ -203,7 +203,7 @@ namespace EyeMaze
         }
 
         /// <summary>대사 CSV의 블록 기반 독백·분기 흐름을 쓰는지.</summary>
-        private bool UseBlockFlow => _dialogueCsv != null && _choices.HasBlocks;
+        private bool UseBlockFlow => _dialogueCsv?.IsAssigned == true && _choices.HasBlocks;
 
         /// <summary>
         /// 넘기기 입력 한 번을 처리한다. 찍히는 중이면 줄을 끝까지 보여주고, 다 보였으면 다음 줄로 넘기거나 암전 해제를 시작한다.
@@ -327,7 +327,7 @@ namespace EyeMaze
         /// </summary>
         private void UseDialogueLines()
         {
-            if (_dialogueCsv == null) return;
+            if (_dialogueCsv?.IsAssigned != true) return;
             _lines = _choices.Read(_dialogueCsv);
         }
 

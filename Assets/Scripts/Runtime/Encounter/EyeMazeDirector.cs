@@ -20,8 +20,8 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("person")] private Person _person;
         [Tooltip("키 입력을 받을지. 필드 화면에 있을 땐 GameFlow가 끈다")]
         [SerializeField, FormerlySerializedAs("acceptInput")] private bool _acceptInput = true;
-        [Tooltip("플래그 목록 (Flags.asset). condition이 있는 계산 플래그를 여기서 읽는다")]
-        [SerializeField] private FlagDefinitions _flagsCsv;
+        [Tooltip("Game 공통 표. condition이 있는 계산 플래그를 여기서 읽는다")]
+        [SerializeField, InspectorName("플래그 공통 표")] private UnityEngine.Localization.Tables.SharedTableData _flagsCsv;
 
         [Header("상태")]
         [SerializeField] private EncounterState _state = new EncounterState();
@@ -132,7 +132,7 @@ namespace EyeMaze
         void OnValidate()
         {
             Strings.Load();
-            Flags.LoadDefinitions(_flagsCsv);
+            Flags.LoadSharedDefinitions(_flagsCsv);
         }
 
         void Awake() => Strings.Load();
@@ -150,7 +150,7 @@ namespace EyeMaze
         {
             Strings.Load();
             Flags.Values = Client.FlagValue;
-            Flags.LoadDefinitions(_flagsCsv);
+            Flags.LoadSharedDefinitions(_flagsCsv);
         }
 
         void Update()

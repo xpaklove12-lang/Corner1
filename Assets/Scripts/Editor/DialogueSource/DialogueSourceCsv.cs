@@ -5,15 +5,16 @@ using System.Text;
 namespace EyeMaze
 {
     /// <summary>
-    /// Markdown 대사 모델과 대사 CSV를 서로 바꾼다.
+    /// 편집기 대사 모델과 대사 CSV를 서로 바꾼다.
     /// 2단계 항목의 첫 문단이 설정을 가진 첫 줄이 되고, 다음 문단은 같은 종류와 ID의 줄이 된다. choice 줄의 id는 위 장면 ID, reply 줄의 id는 빈칸이다.
     /// </summary>
     public static class DialogueSourceCsv
     {
-        /// <summary>CSV로 나갈 한 줄과 그 줄이 나온 Markdown 위치</summary>
+        /// <summary>CSV로 나갈 한 줄과 그 줄이 나온 편집기 위치</summary>
         public class Row
         {
             public readonly Dictionary<string, string> Cells = new Dictionary<string, string>();
+            public string Key { get; set; } = "";
             public int Entry;
             public int SourceLine;
 
@@ -25,7 +26,7 @@ namespace EyeMaze
         }
 
         private static readonly string[] FLAG_DEFAULT_COLUMNS = { "id", "description", "source", "condition", "title", "text", "voice", "memo" };
-        private static readonly string[] UI_DEFAULT_COLUMNS = { "key", "context", "maxlen", "ko", "en", "ja", "note", "en_ok", "ja_ok", "ko_synced" };
+        private static readonly string[] UI_DEFAULT_COLUMNS = { "key", "context", "maxlen", "ko", "note" };
 
         /// <summary>
         /// 문서를 CSV 줄 목록으로 바꾼다. Flags·UI 문서는 각 CSV 열 구조에 맞춰 변환한다.
@@ -44,15 +45,18 @@ namespace EyeMaze
                 else if (DialogueSourceDocument.IsTopSection(e.Section)) scene = "";
                 string id = e.Section == DialogueSourceDocument.SECTION_CHOICE ? scene : e.Section == DialogueSourceDocument.SECTION_REPLY ? "" : e.Id;
 
-                // 편집 중 비운 칸은 Markdown에도 쓰지 않으므로 CSV에서도 뺀다.
-                List<string> texts = e.Texts.FindAll(x => x.Trim().Length > 0);
-                int count = Math.Max(1, texts.Count);
+                // 빈 줄을 건너뛸 때 원래 줄에 연결된 번역 키를 유지한다.
+                var indices = new List<int>();
+                for (int j = 0; j < e.Texts.Count; j++) if (!string.IsNullOrWhiteSpace(e.Texts[j])) indices.Add(j);
+                int count = Math.Max(1, indices.Count);
                 for (int t = 0; t < count; t++)
                 {
                     var row = new Row { Entry = i, SourceLine = e.SourceLine };
                     row.Cells["section"] = e.Section;
                     row.Cells["id"] = id;
-                    row.Cells["text"] = t < texts.Count ? texts[t].Trim() : "";
+                    int index = t < indices.Count ? indices[t] : 0;
+                    row.Key = e.KeyAt(index);
+                    row.Cells["text"] = t < indices.Count ? e.Texts[index].Trim() : "";
                     if (t == 0) foreach (DialogueSourceSetting s in e.Settings) row.Cells[s.Key] = s.Value;
                     rows.Add(row);
                 }
@@ -61,7 +65,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 플래그·파편 문서를 Flags.asset 줄 목록으로 바꾼다.
+        /// 플래그·파편 문서를 Game 표 줄 목록으로 바꾼다.
         /// doc을 사용하며, 문서 순서의 줄 목록을 반환한다.
         /// </summary>
         private static List<Row> ToFlagRows(DialogueSourceDocument doc)
@@ -164,68 +168,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 대사 CSV를 문서 모델로 옮긴다. 같은 종류와 ID가 이어지고 설정이 없는 줄은 앞 항목의 문단으로 합친다.
-        /// rows(머리글 순서 포함)를 사용하며, 새 문서를 반환하고 옮길 수 없는 줄은 issues에 CSV 줄 번호와 함께 남긴다.
-        /// </summary>
-        public static DialogueSourceDocument FromCsv(List<Csv.Row> rows, List<string> columns, List<DialogueSourceIssue> issues)
-        {
-            var doc = new DialogueSourceDocument();
-            doc.Columns.AddRange(columns);
-            string scene = "";
-            foreach (Csv.Row r in rows)
-            {
-                string section = r["section"].ToLowerInvariant();
-                string id = r["id"];
-                string text = r["text"];
-                if (!DialogueSourceDocument.IsSection(section)) { Add(issues, r.Line, $"모르는 section '{r["section"]}'"); continue; }
-                if (section == DialogueSourceDocument.SECTION_SCENE) scene = id;
-                else if (DialogueSourceDocument.IsTopSection(section)) scene = "";
-                if (section == DialogueSourceDocument.SECTION_CHOICE && id.Length > 0 && id != scene) Add(issues, r.Line, $"choice 줄의 id '{id}'가 위 장면 '{scene}'와 다르다.");
-                if (section == DialogueSourceDocument.SECTION_REPLY && id.Length > 0) Add(issues, r.Line, $"reply 줄의 id 칸에 '{id}'가 있다.");
-                string problem = text.Length > 0 ? DialogueMarkdown.TextProblem(text) : null;
-                if (problem != null) Add(issues, r.Line, problem);
-
-                var settings = new List<DialogueSourceSetting>();
-                foreach (string c in columns)
-                {
-                    if (Array.IndexOf(DialogueSourceDocument.STRUCTURE_COLUMNS, c) >= 0) continue;
-                    string v = r[c];
-                    if (v.Length == 0) continue;
-                    if (!DialogueSourceDocument.IsKnownKey(c)) { Add(issues, r.Line, $"모르는 열 '{c}'"); continue; }
-                    settings.Add(new DialogueSourceSetting { Key = c, Value = v });
-                }
-
-                DialogueSourceEntry last = doc.Entries.Count > 0 ? doc.Entries[doc.Entries.Count - 1] : null;
-                bool merge = last != null && DialogueSourceDocument.IsMultiRow(section) && last.Section == section && last.Id == id
-                    && settings.Count == 0 && text.Length > 0 && last.Texts.Count > 0;
-                if (merge) { last.Texts.Add(text); continue; }
-
-                var entry = new DialogueSourceEntry { Section = section, Id = DialogueSourceDocument.IsTopSection(section) ? id : "" };
-                entry.Settings.AddRange(settings);
-                if (text.Length > 0) entry.Texts.Add(text);
-                doc.Entries.Add(entry);
-            }
-            return doc;
-        }
-
-        /// <summary>
-        /// 두 CSV의 줄과 칸 값을 비교한다. 게임 파서처럼 칸 앞뒤 공백과 빈 줄은 무시한다.
-        /// a, b와 각 머리글을 사용하며, 다른 곳의 설명 목록(같으면 빈 목록)을 반환한다.
-        /// </summary>
-        public static List<string> Compare(List<Csv.Row> a, List<string> aColumns, List<Csv.Row> b, List<string> bColumns)
-        {
-            var diffs = new List<string>();
-            var columns = new List<string>(aColumns);
-            foreach (string c in bColumns) if (!columns.Contains(c)) columns.Add(c);
-            if (a.Count != b.Count) diffs.Add($"줄 수가 다르다: {a.Count} / {b.Count}");
-            int n = Math.Min(a.Count, b.Count);
-            for (int i = 0; i < n; i++)
-                foreach (string c in columns)
-                    if (a[i][c] != b[i][c]) diffs.Add($"{a[i].Line}행 / {b[i].Line}행 '{c}': [{a[i][c]}] / [{b[i][c]}]");
-            return diffs;
-        }
-
-        /// <summary>
         /// CSV 글을 게임 파서(Csv.Parse)로 읽는다. 맨 앞 BOM은 뺀다.
         /// text를 사용하며, 줄 목록을 반환하고 머리글 열 이름을 columns에, 읽기 오류를 errors에 남긴다.
         /// </summary>
@@ -244,13 +186,5 @@ namespace EyeMaze
             return Csv.Parse(text, errors);
         }
 
-        /// <summary>
-        /// 오류 한 건을 더한다.
-        /// issues, line, message를 사용하며, issues에 더한다.
-        /// </summary>
-        private static void Add(List<DialogueSourceIssue> issues, int line, string message)
-        {
-            issues?.Add(new DialogueSourceIssue { Line = 0, Message = $"CSV {line}행: {message}" });
-        }
     }
 }

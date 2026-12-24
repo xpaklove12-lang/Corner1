@@ -20,7 +20,7 @@ namespace EyeMaze
         private const float FLAG_TEXT_HEIGHT = 120f;
 
         // 글이 길어 이름표 아래에 여러 줄로 보이는 설정
-        private static readonly string[] LONG_KEYS = { "voice", "description", "memo", "note", "context", "en", "ja" };
+        private static readonly string[] LONG_KEYS = { "voice", "description", "memo", "note", "context" };
 
         private Vector2 _scroll;
         private GUIStyle _wrap;
@@ -177,8 +177,8 @@ namespace EyeMaze
                 "· 줄 더블클릭: 그 자리에서 글 고치기 (Enter 확정, Shift+Enter 줄바꿈, Esc 취소)\n" +
                 "· 우클릭: 추가, 순서, 삭제\n" +
                 "· UI와 Flags 문서는 목록으로 나온다. 위 칸에서 검색하고, 방향키 위아래로 앞뒤 글을 고르고, 묶음 제목을 눌러 접는다.\n" +
-                "· Ctrl+S: Markdown 저장, Ctrl+Z / Ctrl+Y: 되돌리기\n\n" +
-                "게임 CSV는 '게임에 반영'을 눌러야 바뀐다.", MessageType.Info);
+                "· Ctrl+S: Game 표 저장, Ctrl+Z / Ctrl+Y: 되돌리기\n\n" +
+                "저장하면 검사 후 Game 표에 바로 반영된다.", MessageType.Info);
         }
 
         /// <summary>
@@ -190,7 +190,7 @@ namespace EyeMaze
             DialogueSourceEntry e = doc.Entries[index];
             bool top = DialogueSourceDocument.IsTopSection(e.Section);
             EditorGUILayout.LabelField($"{e.Section} {e.Id}", EditorStyles.boldLabel);
-            if (e.SourceLine > 0) EditorGUILayout.LabelField($"Markdown {e.SourceLine}줄", EditorStyles.miniLabel);
+            if (e.SourceLine > 0) EditorGUILayout.LabelField($"Game {e.SourceLine}줄", EditorStyles.miniLabel);
             if (!top) DrawOwnerLink(doc, index);
 
             if (top) DrawId(doc, index);
@@ -308,9 +308,9 @@ namespace EyeMaze
                 string text = EditorGUILayout.TextArea(before, _wrap, GUILayout.MinHeight(34f));
                 EditorGUILayout.BeginVertical(GUILayout.Width(22f));
                 if (GUILayout.Button("↑", EditorStyles.miniButton) && k > 0)
-                    Change("대사 순서", d => Swap(d.Entries[index].Texts, k, k - 1));
+                    Change("대사 순서", d => d.Entries[index].MoveLine(k, k - 1));
                 if (GUILayout.Button("↓", EditorStyles.miniButton) && k < e.Texts.Count - 1)
-                    Change("대사 순서", d => Swap(d.Entries[index].Texts, k, k + 1));
+                    Change("대사 순서", d => d.Entries[index].MoveLine(k, k + 1));
                 if (e.Section == DialogueSourceDocument.SECTION_LINE)
                 {
                     string currentSound = k == 0 ? e.Get("sound") : "";
@@ -319,7 +319,7 @@ namespace EyeMaze
                         ShowSoundMenu(index, k, currentSound);
                 }
                 if (GUILayout.Button("✕", EditorStyles.miniButton))
-                    Change("대사 삭제", d => d.Entries[index].Texts.RemoveAt(k));
+                    Change("대사 삭제", d => d.Entries[index].ReplaceLine(k, new List<string>()));
                 EditorGUILayout.EndVertical();
                 EditorGUILayout.EndHorizontal();
                 if (text == before) continue;
@@ -577,8 +577,7 @@ namespace EyeMaze
         private static void SetParagraph(DialogueSourceEntry e, int k, string text)
         {
             string[] parts = text.Replace("\r", "").Split('\n');
-            e.Texts[k] = parts[0].Trim();
-            for (int p = 1; p < parts.Length; p++) e.Texts.Insert(k + p, parts[p].Trim());
+            e.ReplaceLine(k, new List<string>(System.Array.ConvertAll(parts, part => part.Trim())));
         }
 
         /// <summary>
@@ -586,12 +585,6 @@ namespace EyeMaze
         /// text를 사용하며, 한 줄 글을 반환한다.
         /// </summary>
         private static string Flatten(string text) => text.Replace("\r", "").Replace("\n", " ");
-
-        /// <summary>
-        /// 목록의 두 칸을 바꾼다.
-        /// list, a, b를 사용하며, list를 바꾼다.
-        /// </summary>
-        private static void Swap(List<string> list, int a, int b) => (list[a], list[b]) = (list[b], list[a]);
 
         /// <summary>
         /// 단추에 보일 글을 줄인다.

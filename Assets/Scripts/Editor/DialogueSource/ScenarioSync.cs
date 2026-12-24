@@ -132,23 +132,27 @@ namespace EyeMaze
                 }
             }
 
+            var pending = new Dictionary<string, DialogueSourceDocument>();
             foreach (string file in parsed.FileOrder)
             {
-                DialogueSourceDocument current = LoadDoc(file);
-                DialogueSourceDocument doc = ScenarioFormat.BuildDocument(parsed.Files[file], current?.Columns);
-                if (current != null)
-                {
-                    doc.Preamble = current.Preamble;
-                    doc.ExtraFrontmatter.AddRange(current.ExtraFrontmatter);
-                }
-                string path = DocPath(file);
-                Directory.CreateDirectory(DialogueSourcePublisher.SOURCE_FOLDER);
-                File.WriteAllText(path, DialogueMarkdown.Write(doc, null), Utf8);
-                AssetDatabase.ImportAsset(path);
+                var current = LoadDoc(file);
+                if (current != null && (current.IsUiDocument || current.IsFlagDocument))
+                    return $"시나리오에서 {file} 문서를 덮어쓸 수 없다.";
+                var doc = ScenarioFormat.BuildDocument(parsed.Files[file], current?.Columns);
+                if (current != null) MatchKeys(current, doc);
+                issues.AddRange(DialogueSourcePublisher.Validate(doc, file).Errors);
+                pending.Add(file, doc);
+            }
+            if (issues.Count > 0) return "시나리오 검사 오류로 저장하지 않았다.";
+            foreach (var pair in pending)
+            {
+                if (DialogueSourcePublisher.Publish(pair.Key, pair.Value, out var check, out string message)) continue;
+                issues.AddRange(check.Errors);
+                return message;
             }
             WriteBaseline(snapshot, text);
             Declined.Remove(snapshot);
-            return $"시나리오 {Path.GetFileName(snapshot)}를 가져왔다 ({string.Join(", ", parsed.FileOrder)}). 게임 자산은 \"게임에 반영\"을 눌러야 바뀐다.";
+            return $"시나리오 {Path.GetFileName(snapshot)}를 가져왔다 ({string.Join(", ", parsed.FileOrder)}). Game 표에 저장했다.";
         }
 
         /// <summary>
@@ -220,20 +224,34 @@ namespace EyeMaze
             return lines;
         }
 
-        /// <summary>
-        /// 대사 문서 경로를 구한다.
-        /// file(대사 문서 이름)을 사용하며, Assets/Data/DialogueSource의 Markdown 경로를 반환한다.
-        /// </summary>
-        private static string DocPath(string file) => $"{DialogueSourcePublisher.SOURCE_FOLDER}/{file}.md";
+        /// <summary>기존 문서와 가져온 문서를 비교해 같은 항목의 번역 키를 이어 붙인다.</summary>
+        private static void MatchKeys(DialogueSourceDocument current, DialogueSourceDocument next)
+        {
+            var remaining = new List<DialogueSourceEntry>(current.Entries);
+            foreach (var entry in next.Entries)
+            {
+                var old = remaining.Find(item => item.Section == entry.Section && item.Id == entry.Id && item.Text == entry.Text)
+                    ?? remaining.Find(item => item.Section == entry.Section && item.Id == entry.Id);
+                if (old == null) continue;
+                remaining.Remove(old);
+                var keys = new List<string>(old.LineKeys);
+                foreach (string text in entry.Texts)
+                {
+                    int index = old.Texts.FindIndex(value => value == text);
+                    string key = index >= 0 ? old.KeyAt(index) : "";
+                    entry.LineKeys.Add(keys.Remove(key) ? key : "");
+                }
+                if (old.Texts.Count != entry.Texts.Count) continue;
+                for (int i = 0; i < entry.LineKeys.Count; i++)
+                    if (entry.LineKeys[i].Length == 0 && keys.Remove(old.KeyAt(i))) entry.LineKeys[i] = old.KeyAt(i);
+            }
+        }
 
-        /// <summary>
-        /// 대사 문서를 읽는다.
-        /// file을 사용하며, 문서 또는 (없으면) null을 반환한다.
-        /// </summary>
+        /// <summary>공통 표에서 이름에 맞는 문서를 읽어 반환하고 없으면 null을 반환한다.</summary>
         private static DialogueSourceDocument LoadDoc(string file)
         {
-            string path = DocPath(file);
-            return File.Exists(path) ? DialogueMarkdown.Parse(File.ReadAllText(path, Utf8), null) : null;
+            var doc = DialogueSourcePublisher.Load(file);
+            return doc.Entries.Count == 0 ? null : doc;
         }
 
         /// <summary>

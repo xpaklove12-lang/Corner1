@@ -6,12 +6,12 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
+using Newtonsoft.Json;
+
 namespace EyeMaze
 {
     /// <summary>
-    /// EyeMaze/대사 편집기 창. 왼쪽은 Markdown 대사 문서 목록, 가운데는 노드 화면(화면 글과 플래그 문서는 글 목록), 오른쪽은 속성 칸이다.
-    /// 저장은 Markdown만 쓰고, "게임에 반영"을 눌러야 검사 뒤 대사 자산이 바뀐다.
-    /// Obsidian 등 다른 곳에서 Markdown이 바뀌면, 저장하지 않은 수정이 없을 때 다시 읽고 있으면 어느 쪽을 쓸지 묻는다.
+    /// Game 표의 대사 문서를 편집하고 검사 후 저장한다. 가운데는 노드 화면이고, 화면 글과 플래그 문서는 글 목록이다.
     /// </summary>
     public class DialogueEditorWindow : EditorWindow
     {
@@ -29,13 +29,12 @@ namespace EyeMaze
         private const string STASH_PATH = "EyeMaze.DialogueEditor.Path";
         private const string STASH_TEXT = "EyeMaze.DialogueEditor.Unsaved";
 
-        private static readonly UTF8Encoding Utf8 = new UTF8Encoding(false);
-
+        private List<string> _documents;
         private string _path = "";
         private DialogueSourceDocument _doc;
-        // 마지막으로 읽거나 쓴 Markdown 파일 글과 수정 시각
+        // 마지막으로 읽거나 쓴 표의 편집 상태
         private string _diskText = "";
-        private DateTime _diskTime;
+
         // 다른 곳에서 바뀐 글 중 내 수정을 두기로 한 글. 저장할 때 다시 묻지 않는다.
         private string _keptOver;
         private bool _editable;
@@ -62,7 +61,7 @@ namespace EyeMaze
         void OnEnable()
         {
             wantsMouseMove = true;
-            saveChangesMessage = "대사 Markdown에 저장하지 않은 수정이 있다. 저장할까?";
+            saveChangesMessage = "Game 표에 저장하지 않은 수정이 있다. 저장할까?";
             _graph = new DialogueGraphView { Edit = EditFromGraph, DeleteRequested = Delete };
             _list = new DialogueTextList { Edit = EditFromGraph, DeleteRequested = Delete, SelectRequested = Select };
             _inspector = new DialogueEntryInspector { Edit = Edit, DeleteRequested = Delete, SelectRequested = Select, MoveRequested = MoveInList, Notify = Notify };
@@ -88,7 +87,9 @@ namespace EyeMaze
         {
             if (EditorApplication.timeSinceStartup < _nextPoll) return;
             _nextPoll = EditorApplication.timeSinceStartup + POLL_INTERVAL;
-            PollScenario();
+            _documents = null;
+            if (_doc == null && Documents().Count > 0) Load(Documents()[0]);
+            if (!_dirty && !_inspector.HasDraft) PollScenario();
             PollDisk();
         }
 
@@ -115,7 +116,7 @@ namespace EyeMaze
                     _graph.Draw(graph, _doc, DialogueEditorPrefs.Instance.DocOf(_path), _editable);
                     if (_graph.Selected != _selected) Select(_graph.Selected);
                 }
-                if (!_editable) DrawBanner(graph, "Markdown 문법 오류로 읽기 전용이다. Obsidian에서 고쳐 저장하면 다시 읽는다.");
+                if (!_editable) DrawBanner(graph, "공통 표를 읽을 수 없다.");
                 if (issues > 0) DrawIssues(new Rect(graph.x, graph.yMax, graph.width, issues));
                 _inspector.Draw(inspector, _doc, _selected, _editable);
                 bool unsaved = _dirty || _inspector.HasDraft;
@@ -124,7 +125,7 @@ namespace EyeMaze
             else
             {
                 EditorGUI.DrawRect(graph, new Color(0.15f, 0.15f, 0.16f));
-                GUI.Label(new Rect(graph.x + 12f, graph.y + 12f, graph.width - 24f, 40f), $"{DialogueSourcePublisher.SOURCE_FOLDER}에 Markdown 대사 문서가 없다. 왼쪽에서 자산으로 만든다.", EditorStyles.whiteLabel);
+                GUI.Label(new Rect(graph.x + 12f, graph.y + 12f, graph.width - 24f, 40f), "Game 표에 문서가 없다.", EditorStyles.whiteLabel);
             }
             EditorGUI.DrawRect(new Rect(position.width - side, top, 1f, position.height - top), new Color(0f, 0f, 0f, 0.4f));
         }
@@ -136,14 +137,14 @@ namespace EyeMaze
 
         /// <summary>
         /// 스크립트를 다시 컴파일하기 전에 저장하지 않은 수정을 세션에 맡긴다.
-        /// 입력값은 없으며, SessionState에 문서 경로와 Markdown 글을 쓴다.
+        /// 입력값은 없으며, SessionState에 문서 경로와 편집 상태을 쓴다.
         /// </summary>
         private void Stash()
         {
             _inspector?.CommitDraft();
             if (_doc == null || !_dirty) return;
             SessionState.SetString(STASH_PATH, _path);
-            SessionState.SetString(STASH_TEXT, DialogueMarkdown.Write(_doc, null));
+            SessionState.SetString(STASH_TEXT, JsonConvert.SerializeObject(_doc));
         }
 
         /// <summary>
@@ -156,10 +157,10 @@ namespace EyeMaze
             string text = SessionState.GetString(STASH_TEXT, "");
             SessionState.EraseString(STASH_PATH);
             SessionState.EraseString(STASH_TEXT);
-            if (path.Length == 0 || text.Length == 0 || !File.Exists(path)) return false;
+            if (path.Length == 0 || text.Length == 0 || !Documents().Contains(path)) return false;
             Load(path);
             if (!_editable) return true;
-            _doc = DialogueMarkdown.Parse(text, null);
+            _doc = JsonConvert.DeserializeObject<DialogueSourceDocument>(text);
             _dirty = true;
             hasUnsavedChanges = true;
             _status = "다시 컴파일하기 전의 저장하지 않은 수정을 되살렸다.";
@@ -209,7 +210,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 위쪽 도구 막대를 그린다. 저장, 게임에 반영, 다시 읽기, 모두 보기, 폴더 열기와 상태 글이 있다.
+        /// 위쪽 도구 막대를 그린다. 저장, 다시 읽기, 모두 보기, 표 선택와 상태 글이 있다.
         /// 입력값은 없다.
         /// </summary>
         private void DrawToolbar()
@@ -221,13 +222,10 @@ namespace EyeMaze
             {
                 using (new EditorGUI.DisabledScope(!_editable || !(_dirty || _inspector.HasDraft)))
                     if (GUILayout.Button("저장 (Ctrl+S)", EditorStyles.toolbarButton)) deferred = () => Save();
-                using (new EditorGUI.DisabledScope(!_editable))
-                    if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) deferred = Publish;
-                if (GUILayout.Button("모두 게임에 반영", EditorStyles.toolbarButton)) deferred = PublishAll;
                 if (GUILayout.Button("다시 읽기", EditorStyles.toolbarButton)) deferred = Reload;
                 using (new EditorGUI.DisabledScope(DialogueTextList.Handles(_path)))
                     if (GUILayout.Button("모두 보기", EditorStyles.toolbarButton)) _graph.FrameAll();
-                string snapshot = _doc != null ? ScenarioSync.SnapshotOf(Path.GetFileNameWithoutExtension(_path)) : null;
+                string snapshot = _doc != null ? ScenarioSync.SnapshotOf(_path) : null;
                 if (snapshot != null)
                 {
                     GUILayout.Space(8f);
@@ -236,7 +234,7 @@ namespace EyeMaze
                     if (ScenarioSync.HasPendingImport(snapshot) && GUILayout.Button("시나리오 가져오기", EditorStyles.toolbarButton)) deferred = () => ImportScenario(snapshot);
                 }
             }
-            if (GUILayout.Button("폴더 열기", EditorStyles.toolbarButton)) EditorUtility.RevealInFinder(DialogueSourcePublisher.SOURCE_FOLDER);
+            if (GUILayout.Button("Game 표 선택", EditorStyles.toolbarButton)) Selection.activeObject = DialogueSourcePublisher.SourceTable;
             GUILayout.Space(8f);
             GUILayout.Label(_status, EditorStyles.miniLabel);
             GUILayout.FlexibleSpace();
@@ -252,13 +250,13 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 왼쪽 문서 목록을 그린다. Markdown이 없는 대사 자산은 아래에 두고, 누르면 그 자산으로 Markdown을 만든다.
+        /// 공통 표에 등록된 문서 목록을 그린다.
         /// rect를 사용한다.
         /// </summary>
         private void DrawList(Rect rect)
         {
             string openDoc = null;
-            string createCsv = null;
+
             GUILayout.BeginArea(rect);
             _listScroll = EditorGUILayout.BeginScrollView(_listScroll);
             EditorGUILayout.LabelField("대사 문서", EditorStyles.boldLabel);
@@ -266,17 +264,9 @@ namespace EyeMaze
             {
                 bool current = doc == _path;
                 GUIStyle style = current ? EditorStyles.toolbarButton : EditorStyles.label;
-                if (GUILayout.Button(Path.GetFileNameWithoutExtension(doc) + (current && _dirty ? " *" : ""), style) && !current) openDoc = doc;
+                if (GUILayout.Button(doc + (current && _dirty ? " *" : ""), style) && !current) openDoc = doc;
             }
 
-            List<string> missing = CsvWithoutSource();
-            if (missing.Count > 0)
-            {
-                EditorGUILayout.Space(8f);
-                EditorGUILayout.LabelField("Markdown 없는 자산", EditorStyles.boldLabel);
-                foreach (string csv in missing)
-                    if (GUILayout.Button("만들기: " + DialogueSourcePublisher.DialogueName(csv), EditorStyles.miniButton)) createCsv = csv;
-            }
             EditorGUILayout.EndScrollView();
             GUILayout.EndArea();
 
@@ -285,11 +275,6 @@ namespace EyeMaze
                 // 노드에서 고치던 글이 새로 연 문서에 들어가지 않게 먼저 확정한다.
                 _graph.CommitInlineEdit();
                 if (ConfirmLeave()) Load(openDoc);
-                GUIUtility.ExitGUI();
-            }
-            else if (createCsv != null)
-            {
-                if (ConfirmLeave()) CreateFromCsv(createCsv);
                 GUIUtility.ExitGUI();
             }
         }
@@ -342,37 +327,11 @@ namespace EyeMaze
 
         // ---------------------------------------------------------------- 문서
 
-        /// <summary>
-        /// Markdown 대사 문서 경로를 모은다.
-        /// 입력값은 없으며, 이름순 애셋 경로 목록을 반환한다.
-        /// </summary>
-        private static List<string> Documents()
-        {
-            var list = new List<string>();
-            if (!Directory.Exists(DialogueSourcePublisher.SOURCE_FOLDER)) return list;
-            foreach (string f in Directory.GetFiles(DialogueSourcePublisher.SOURCE_FOLDER, "*.md")) list.Add(f.Replace('\\', '/'));
-            list.Sort(StringComparer.Ordinal);
-            return list;
-        }
+        /// <summary>공통 표의 문서 이름을 가져와 목록으로 반환한다.</summary>
+        private List<string> Documents() => _documents ??= DialogueSourcePublisher.Documents();
 
         /// <summary>
-        /// 같은 이름의 Markdown이 없는 대사 자산을 모은다.
-        /// 입력값은 없으며, 자산 애셋 경로 목록을 반환한다.
-        /// </summary>
-        private static List<string> CsvWithoutSource()
-        {
-            var list = new List<string>();
-            if (!Directory.Exists(DialogueSourcePublisher.DATA_FOLDER)) return list;
-            foreach (string f in Directory.GetFiles(DialogueSourcePublisher.DATA_FOLDER, "Dialogue_*.asset"))
-            {
-                string name = DialogueSourcePublisher.DialogueName(f);
-                if (!File.Exists($"{DialogueSourcePublisher.SOURCE_FOLDER}/{name}.md")) list.Add(f.Replace('\\', '/'));
-            }
-            return list;
-        }
-
-        /// <summary>
-        /// Markdown 문서를 읽는다. 문법 오류가 있으면 읽기 전용으로 연다.
+        /// 표에서 문서를 읽고 편집 상태를 초기화한다.
         /// path를 사용하며, 문서, 파일 상태, 오류, 되돌리기 기록을 바꾼다. keepSelection이 true면 고른 항목을 둔다.
         /// </summary>
         private void Load(string path, bool keepSelection = false)
@@ -381,13 +340,12 @@ namespace EyeMaze
             StopTyping();
             if (path != _path) _list.Reset();
             _path = path;
-            _diskText = File.ReadAllText(path, Utf8);
-            _diskTime = File.GetLastWriteTimeUtc(path);
+            _doc = DialogueSourcePublisher.Load(path);
+            _diskText = JsonConvert.SerializeObject(_doc);
             _keptOver = null;
             _issues.Clear();
             _warnings.Clear();
-            _doc = DialogueMarkdown.Parse(_diskText, _issues);
-            _editable = _issues.Count == 0;
+            _editable = _doc.Entries.Count > 0;
             _dirty = false;
             hasUnsavedChanges = false;
             _undo.Clear();
@@ -395,7 +353,7 @@ namespace EyeMaze
             if (!keepSelection || _selected >= _doc.Entries.Count) _selected = -1;
             _graph.ErrorEntries.Clear();
             foreach (DialogueSourceIssue i in _issues) if (i.Entry >= 0) _graph.ErrorEntries.Add(i.Entry);
-            _status = _editable ? "" : $"문법 오류 {_issues.Count}건";
+            _status = _editable ? "" : "표에 문서가 없다.";
             DialogueEditorPrefs.Instance.LastDoc = path;
             Repaint();
         }
@@ -411,38 +369,7 @@ namespace EyeMaze
             _status = "다시 읽었다.";
         }
 
-        /// <summary>
-        /// 대사 자산으로 같은 이름의 Markdown 문서를 만들고 연다. 자산은 바꾸지 않는다.
-        /// csvPath를 사용하며, Markdown 파일을 만든다. 옮길 수 없는 줄이 있으면 만들지 않고 오류를 보여 준다.
-        /// </summary>
-        private void CreateFromCsv(string csvPath)
-        {
-            var errors = new List<string>();
-            var source = DialogueSourcePublisher.ReadDialogue(csvPath, out var columns);
-            List<Csv.Row> rows = DialogueSourceCsv.Read(DialogueSourceCsv.Write(columns, source), errors, out _);
-            var issues = new List<DialogueSourceIssue>();
-            DialogueSourceDocument doc = DialogueSourceCsv.FromCsv(rows, columns, issues);
-            string text = DialogueMarkdown.Write(doc, issues);
-            foreach (string e in errors) issues.Add(new DialogueSourceIssue { Message = "자산 " + e });
-            if (issues.Count > 0)
-            {
-                _issues.Clear();
-                _issues.AddRange(issues);
-                _status = $"{Path.GetFileName(csvPath)}를 옮기지 못했다.";
-                return;
-            }
-            Directory.CreateDirectory(DialogueSourcePublisher.SOURCE_FOLDER);
-            string path = $"{DialogueSourcePublisher.SOURCE_FOLDER}/{DialogueSourcePublisher.DialogueName(csvPath)}.md";
-            File.WriteAllText(path, text, Utf8);
-            AssetDatabase.ImportAsset(path);
-            Load(path);
-            _status = $"{Path.GetFileName(csvPath)}로 Markdown을 만들었다.";
-        }
-
-        /// <summary>
-        /// 문서를 Markdown 파일에 저장한다. 파일이 다른 곳에서 바뀌었으면 덮어쓸지 묻는다. 자산은 바꾸지 않는다.
-        /// 입력값은 없으며, 저장했으면 true를 반환하고 파일 상태와 항목의 줄 번호를 바꾼다.
-        /// </summary>
+        /// <summary>입력 중인 문서를 검사하고 Game 표에 저장하면 true를 반환한다.</summary>
         private bool Save()
         {
             if (_doc == null || !_editable) return false;
@@ -452,33 +379,32 @@ namespace EyeMaze
             DialogueSourceEntry selectedEntry = _selected >= 0 && _selected < _doc.Entries.Count ? _doc.Entries[_selected] : null;
             DialogueSourceEdits.OrderByFlow(_doc);
             if (selectedEntry != null) _selected = _doc.Entries.IndexOf(selectedEntry);
-            var issues = new List<DialogueSourceIssue>();
-            string text = DialogueMarkdown.Write(_doc, issues);
-            if (issues.Count > 0)
-            {
-                ShowIssues(issues, $"Markdown으로 쓸 수 없는 대사 {issues.Count}건으로 저장하지 않았다.");
-                return false;
-            }
-
-            string disk = File.Exists(_path) ? File.ReadAllText(_path, Utf8) : "";
+            string disk = JsonConvert.SerializeObject(DialogueSourcePublisher.Load(_path));
             if (disk != _diskText && disk != _keptOver)
             {
-                int answer = EditorUtility.DisplayDialogComplex("Markdown이 다른 곳에서 바뀌었다",
+                int answer = EditorUtility.DisplayDialogComplex("Game 표가 다른 곳에서 바뀌었다",
                     $"{Path.GetFileName(_path)}이(가) 이 편집기 밖에서 바뀌었다.", "내 수정으로 덮어쓰기", "취소", "버리고 다시 읽기");
                 if (answer == 1) return false;
                 if (answer == 2) { Load(_path, true); return false; }
             }
 
-            File.WriteAllText(_path, text, Utf8);
-            AssetDatabase.ImportAsset(_path);
-            _diskText = text;
-            _diskTime = File.GetLastWriteTimeUtc(_path);
+            bool saved = DialogueSourcePublisher.Publish(_path, _doc, out var check, out string message);
+            ShowIssues(check.Errors, message);
+            _warnings.AddRange(check.Warnings);
+            if (!saved)
+            {
+                if (check.Errors.Count > 0 && check.Errors[0].Entry >= 0)
+                {
+                    Select(check.Errors[0].Entry);
+                    _graph.Reveal(check.Errors[0].Entry);
+                }
+                return false;
+            }
+            _doc = DialogueSourcePublisher.Load(_path);
+            _diskText = JsonConvert.SerializeObject(_doc);
             _keptOver = null;
             _dirty = false;
             hasUnsavedChanges = false;
-            // 줄 번호를 저장한 파일 기준으로 맞춘다. 구조는 같으므로 고른 항목 위치는 그대로다.
-            _doc = DialogueMarkdown.Parse(text, null);
-            _status = "Markdown을 저장했다. 게임 자산은 그대로다.";
             Repaint();
             return true;
         }
@@ -525,107 +451,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Markdown을 저장하고 검사한 뒤 대사 자산으로 반영한다. 오류가 있으면 자산을 두고 오류 노드를 보여 준다.
-        /// 입력값은 없으며, 자산과 오류 목록, 상태 글을 바꾼다.
-        /// </summary>
-        private void Publish()
-        {
-            _graph.CommitInlineEdit();
-            if (_dirty && !Save()) return;
-            DialogueSourcePublisher.Check check = DialogueSourcePublisher.Publish(_path, _doc, out string message);
-            ShowIssues(check.Errors, message);
-            _warnings.AddRange(check.Warnings);
-            if (check.Errors.Count > 0 && check.Errors[0].Entry >= 0)
-            {
-                Select(check.Errors[0].Entry);
-                Reveal(check.Errors[0].Entry);
-            }
-        }
-
-        /// <summary>
-        /// DialogueSource 폴더의 모든 Markdown 문서를 검사해 각 짝인 자산으로 한꺼번에 반영한다.
-        /// 현재 열려 있는 문서에 저장하지 않은 수정이 있으면 먼저 저장하고, 오류가 있는 문서는 건너뛰며 결과를 오류 목록과 상태 글에 남긴다.
-        /// </summary>
-        private void PublishAll()
-        {
-            _graph.CommitInlineEdit();
-            if (_doc != null && _dirty && !Save()) return;
-
-            List<string> files = Documents();
-            if (files.Count == 0)
-            {
-                ShowIssues(new List<DialogueSourceIssue>(), "반영할 Markdown 문서가 없다.");
-                return;
-            }
-
-            var allErrors = new List<DialogueSourceIssue>();
-            var allWarnings = new List<string>();
-            int updated = 0, unchanged = 0, canceled = 0, failed = 0;
-
-            foreach (string path in files)
-            {
-                string fileName = Path.GetFileName(path);
-                DialogueSourceDocument doc;
-                if (path == _path && _doc != null && _editable)
-                {
-                    doc = _doc;
-                }
-                else
-                {
-                    var parseIssues = new List<DialogueSourceIssue>();
-                    string raw = File.ReadAllText(path, Utf8);
-                    doc = DialogueMarkdown.Parse(raw, parseIssues);
-                    if (parseIssues.Count > 0)
-                    {
-                        failed++;
-                        foreach (DialogueSourceIssue issue in parseIssues)
-                        {
-                            allErrors.Add(new DialogueSourceIssue
-                            {
-                                Line = issue.Line,
-                                Entry = path == _path ? issue.Entry : -1,
-                                Message = $"[{fileName}] {issue.Message}",
-                            });
-                        }
-                        continue;
-                    }
-                }
-
-                DialogueSourcePublisher.Check check = DialogueSourcePublisher.Publish(path, doc, out string message);
-                foreach (string w in check.Warnings) allWarnings.Add($"[{fileName}] {w}");
-                if (check.Errors.Count > 0)
-                {
-                    failed++;
-                    foreach (DialogueSourceIssue err in check.Errors)
-                    {
-                        allErrors.Add(new DialogueSourceIssue
-                        {
-                            Line = err.Line,
-                            Entry = path == _path ? err.Entry : -1,
-                            Message = $"[{fileName}] {err.Message}",
-                        });
-                    }
-                }
-                else if (message.Contains("이미 같은 내용")) unchanged++;
-                else if (message.Contains("취소")) canceled++;
-                else updated++;
-            }
-
-            var summary = new List<string>();
-            if (updated > 0) summary.Add($"{updated}개 반영");
-            if (unchanged > 0) summary.Add($"{unchanged}개 변경 없음");
-            if (canceled > 0) summary.Add($"{canceled}개 취소");
-            if (failed > 0) summary.Add($"{failed}개 오류");
-            ShowIssues(allErrors, "모두 게임에 반영: " + string.Join(", ", summary));
-            _warnings.AddRange(allWarnings);
-            if (allErrors.Count > 0 && allErrors[0].Entry >= 0)
-            {
-                Select(allErrors[0].Entry);
-                Reveal(allErrors[0].Entry);
-            }
-        }
-
-        /// <summary>
         /// 오류 목록과 상태 글을 바꾸고 오류 노드를 표시한다.
         /// issues와 status를 사용하며, 오류 목록과 노드 표시를 바꾼다.
         /// </summary>
@@ -641,27 +466,23 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Markdown 파일이 다른 곳에서 바뀌었는지 본다. 저장하지 않은 수정이 없으면 다시 읽고, 있으면 다시 읽을지 내 수정을 둘지 묻는다.
+        /// Game 표가 다른 곳에서 바뀌었는지 본다. 저장하지 않은 수정이 없으면 다시 읽고, 있으면 다시 읽을지 내 수정을 둘지 묻는다.
         /// 입력값은 없으며, 문서와 파일 상태를 바꿀 수 있다.
         /// </summary>
         private void PollDisk()
         {
             if (_doc == null || string.IsNullOrEmpty(_path)) return;
-            if (!File.Exists(_path)) { _status = "Markdown 파일이 없어졌다."; return; }
-            DateTime time = File.GetLastWriteTimeUtc(_path);
-            if (time == _diskTime) return;
-            _diskTime = time;
-            string text = File.ReadAllText(_path, Utf8);
+            string text = JsonConvert.SerializeObject(DialogueSourcePublisher.Load(_path));
             if (text == _diskText || text == _keptOver) return;
             _inspector.CommitDraft();
             if (!_dirty)
             {
                 Load(_path, true);
-                if (_editable) _status = "다른 곳에서 바뀐 Markdown을 다시 읽었다.";
+                if (_editable) _status = "다른 곳에서 바뀐 Game 표를 다시 읽었다.";
                 return;
             }
-            bool reload = EditorUtility.DisplayDialog("Markdown이 다른 곳에서 바뀌었다",
-                $"{Path.GetFileName(_path)}이(가) Obsidian 등 이 편집기 밖에서 바뀌었다. 편집기에는 저장하지 않은 수정이 있다.",
+            bool reload = EditorUtility.DisplayDialog("Game 표가 다른 곳에서 바뀌었다",
+                $"{Path.GetFileName(_path)}이(가) 이 편집기 밖에서 바뀌었다. 편집기에는 저장하지 않은 수정이 있다.",
                 "다시 읽기 (내 수정 버림)", "내 수정 유지");
             if (reload) Load(_path, true);
             else
@@ -717,7 +538,7 @@ namespace EyeMaze
             bool merge = label == _undoLabel && _selected == _undoEntry && now - _undoTime < UNDO_MERGE_SECONDS;
             if (!merge)
             {
-                _undo.Add(DialogueMarkdown.Write(_doc, null));
+                _undo.Add(JsonConvert.SerializeObject(_doc));
                 if (_undo.Count > UNDO_LIMIT) _undo.RemoveAt(0);
                 _redo.Clear();
             }
@@ -755,12 +576,12 @@ namespace EyeMaze
         {
             List<string> from = redo ? _redo : _undo, to = redo ? _undo : _redo;
             if (!_editable || from.Count == 0) return;
-            to.Add(DialogueMarkdown.Write(_doc, null));
+            to.Add(JsonConvert.SerializeObject(_doc));
             string text = from[from.Count - 1];
             from.RemoveAt(from.Count - 1);
             _inspector.DropDraft();
             StopTyping();
-            _doc = DialogueMarkdown.Parse(text, null);
+            _doc = JsonConvert.DeserializeObject<DialogueSourceDocument>(text);
             _undoLabel = "";
             MarkEdited();
             _dirty = text != _diskText;

@@ -1,8 +1,5 @@
 using System.Collections.Generic;
-using System.IO;
 using System.Text.RegularExpressions;
-
-using UnityEditor;
 
 namespace EyeMaze
 {
@@ -18,7 +15,6 @@ namespace EyeMaze
     /// </summary>
     public static class FxLineSource
     {
-        public const string FOLDER = DialogueSourcePublisher.DATA_FOLDER;
         public const string MOMENT_FILE = "게임 순간";
         public const string TEXT_FILE = "대화창 밖 글";
         // 대화창 밖 글의 묶음 이름 앞머리. 편집기가 이 앞머리로 그 글이 뜨는 씬을 정한다.
@@ -29,7 +25,6 @@ namespace EyeMaze
 
         private const string WAKE_ID = "@wake";
         private const string PANIC_ID = "@panic";
-        private const string FLAGS_PATH = DialogueSourcePublisher.FLAGS_PATH;
         // 조각 설명을 대화 칸 한 장씩으로 나누는 규칙. 게임의 조각 설명 대화와 같아야 열쇠가 맞는다.
         private const string FRAGMENT_PAGE_SPLIT = @"(?<=[.!?…][""”]?)\s+|\n+";
 
@@ -175,15 +170,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Flags.asset의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
-        /// Flags.asset와 texts를 사용하며, texts의 묶음을 바꾼다.
+        /// Game 표의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
+        /// Game 표와 texts를 사용하며, texts의 묶음을 바꾼다.
         /// </summary>
         private static void AddFragmentTexts(LineFile texts)
         {
-            var flags = AssetDatabase.LoadAssetAtPath<FlagDefinitions>(FLAGS_PATH);
             var table = DialogueSourcePublisher.SourceTable;
-            if (flags == null || table == null) return;
-            foreach (var row in flags.Definitions)
+            if (table == null) return;
+            foreach (var row in DialogueMetadata.FlagsOf(table.SharedData))
             {
                 string text = table.GetEntry(row.TextKey)?.Value ?? "";
                 if (text.Trim().Length == 0) continue;
@@ -200,13 +194,10 @@ namespace EyeMaze
         private static List<LineFile> LoadDialogue(LineFile texts)
         {
             List<LineFile> files = new List<LineFile>();
-            if (!Directory.Exists(FOLDER)) return files;
-            string[] paths = Directory.GetFiles(FOLDER, "Dialogue_*.asset");
-            System.Array.Sort(paths);
-            foreach (string path in paths)
+            foreach (string name in DialogueSourcePublisher.Documents(true))
             {
-                var rows = DialogueSourcePublisher.ReadDialogue(path, out _);
-                LineFile file = new LineFile(DialogueSourcePublisher.DialogueName(path));
+                var rows = DialogueSourceCsv.ToRows(DialogueSourcePublisher.Load(name));
+                LineFile file = new LineFile(name);
                 Dictionary<string, LineGroup> groups = new Dictionary<string, LineGroup>();
                 string sceneId = "";
                 string choiceText = "";
