@@ -763,8 +763,8 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _photo: {fileID: 2800000, guid: 232b5de197854dd4fbdb005bd139322a, type: 3}
-      _center: {x: 0.32, y: 0.5}
+      _photo: {fileID: 2800000, guid: e1a520e02b1f49eca2b48a4ee2fbd44a, type: 3}
+      _center: {x: 0.5, y: 0.5}
       _zoom: 1
     - _voice:
         m_TableReference:
@@ -793,7 +793,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
+      _photo: {fileID: 2800000, guid: ca303dcf63b9479198875af56e71d605, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
     _point: {x: 237, y: 60}
