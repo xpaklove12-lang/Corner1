@@ -109,6 +109,8 @@ namespace EyeMaze
 
             if (target == null) return Shape.Arrow;
             if (target.TryGetComponent(out DesktopResizer edge)) return edge.CursorAt(pixel, _input.eventCamera);
+            CaseChatLog log = target.GetComponentInParent<CaseChatLog>();
+            if (log != null && log.OnFile(pixel, _input.eventCamera)) return Shape.Point;
             Selectable control = target.GetComponentInParent<Selectable>();
             if (control == null || !control.isActiveAndEnabled || !control.IsInteractable()) return Shape.Arrow;
             if (control is CrtDocumentField) return Shape.Text;

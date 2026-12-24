@@ -383,13 +383,21 @@ namespace EyeMaze
             Raise(window);
         }
 
-        /// <summary>번호 index의 문서를 표시하며 음수이면 증거 분석 창을 열고 작업 표시줄을 갱신한다.</summary>
+        /// <summary>오늘 맡은 눈 가운데 번호 index의 수정체 파일을 연다. 보던 눈과 다르면 그 눈으로 바꾸고, 바꿀 수 없을 때는 열지 않는다. 인계 중이면 인계를 마치고 연다.</summary>
+        internal void OpenLens(int index)
+        {
+            if (!_reader.ChooseCase(index)) return;
+            if (_handover.Pending) OpenScope();
+            else Open(-1);
+        }
+
+        /// <summary>번호 index의 문서를 표시한다. 음수이면 수정체 파일을 여는 것이라 판독할 판이 남았으면 렌즈로, 다 풀었으면 사진 창으로 간다.</summary>
         public void Open(int index)
         {
             if (index < 0)
             {
                 if (_handover.Pending) OpenMessenger();
-                else if (_reader.Reading) OpenPhotos();
+                else if (_reader.Reading || !_reader.HasPlates) OpenPhotos();
                 else OpenScope();
                 return;
             }
@@ -454,9 +462,15 @@ namespace EyeMaze
             _station.Resume();
         }
 
-        /// <summary>수정체 열기나 다음 판독을 선택하면 단말 열람을 멈추고 판독 렌즈로 이동한다.</summary>
+        /// <summary>수정체 파일을 받은 채 인계가 남아 있으면 인계를 마치며 열고, 아니면 열람을 멈추고 판독 렌즈로 간다. 입력값은 없다.</summary>
         internal void OpenScope()
         {
+            if (_handover.Pending)
+            {
+                // 인계를 마치면 이 메서드가 다시 불려 렌즈로 간다.
+                _handover.Advance();
+                return;
+            }
             LeaveFiles();
             _station.Resume(openScope: true);
         }

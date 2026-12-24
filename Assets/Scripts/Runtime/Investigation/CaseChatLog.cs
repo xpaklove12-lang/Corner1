@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 using TMPro;
@@ -10,8 +11,10 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>인계와 내부망 대화의 발신자 표시와 스크롤 위치를 관리한다.</summary>
-    public sealed class CaseChatLog : MonoBehaviour
+    public sealed class CaseChatLog : MonoBehaviour, IPointerClickHandler
     {
+        private const int NO_FILE = -1;
+
         [Header("대화 기록")]
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] private TMP_Text _text;
@@ -27,6 +30,17 @@ namespace EyeMaze
 
         private float Bottom => Mathf.Max(0f, _scroll.content.rect.height - _scroll.viewport.rect.height);
         private bool AtEnd => _scroll.content.anchoredPosition.y >= Bottom - 1f;
+
+        /// <summary>대화에서 누른 파일의 번호를 알린다.</summary>
+        internal event Action<int> FileClicked;
+
+        /// <summary>왼쪽 단추로 끌지 않고 누른 자리에 파일 이름이 있으면 그 번호를 알린다.</summary>
+        public void OnPointerClick(PointerEventData data)
+        {
+            if (data.button != PointerEventData.InputButton.Left || data.dragging || !CrtRaycaster.DragPoint(data, out Vector2 pixel)) return;
+            int file = FileAt(pixel, data.pressEventCamera);
+            if (file != NO_FILE) FileClicked?.Invoke(file);
+        }
 
         void Update()
         {
@@ -90,6 +104,20 @@ namespace EyeMaze
         /// <summary>답장 line의 입력 문자를 보존하고 이름 없이 오른쪽에 표시할 대화 한 줄을 반환한다.</summary>
         internal static string Outgoing(string line) =>
             $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}</color></align>";
+
+        /// <summary>파일 이름 name에 번호 file을 붙여 눌러서 열 수 있게 밑줄을 그은 글로 반환한다.</summary>
+        internal static string FileLink(int file, string name) =>
+            $"<link=\"{file}\"><color=#143F9B><u>{name}</u></color></link>";
+
+        /// <summary>모니터 좌표 pixel에 파일 이름이 있으면 참을 반환한다.</summary>
+        internal bool OnFile(Vector2 pixel, Camera camera) => FileAt(pixel, camera) != NO_FILE;
+
+        /// <summary>모니터 좌표 pixel에 있는 파일 이름의 번호를 반환한다. 없으면 NO_FILE이다.</summary>
+        private int FileAt(Vector2 pixel, Camera camera)
+        {
+            int link = TMP_TextUtilities.FindIntersectingLink(_text, pixel, camera);
+            return link < 0 ? NO_FILE : int.Parse(_text.textInfo.linkInfo[link].GetLinkID());
+        }
 
         /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>
         internal void Show(List<Func<string>> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)

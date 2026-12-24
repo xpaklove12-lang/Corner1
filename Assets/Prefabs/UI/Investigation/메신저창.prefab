@@ -4983,6 +4983,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textMoreFiles:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 75135367671808
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _feed: {fileID: 0}
   _desktop: {fileID: 0}
   _report: {fileID: 9133113274778180990}
@@ -5013,6 +5022,7 @@ MonoBehaviour:
   _attachmentPanel: {fileID: 3748927858425013947}
   _accept: {fileID: 2905999368953520589}
   _recordLabel: {fileID: 4861821313007279663}
+  _replyReminder: 4
   _belongingsDelay: 12
   _attachment: {fileID: 4481048135490764806}
   _action: {fileID: 1042156565856381646}
@@ -8327,8 +8337,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -117.75, y: -54.5}
-  m_SizeDelta: {x: -367, y: 33}
+  m_AnchoredPosition: {x: -30.125, y: -54.5}
+  m_SizeDelta: {x: -191.75, y: 33}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5199584786108162619
 CanvasRenderer:
@@ -8404,7 +8414,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -8865,7 +8875,8 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 5484156797710972917}
-  _minimumSize: {x: 760, y: 590}
+  _minimumSize: {x: 860, y: 590}
   _content: {fileID: 0}
   _inside: 5
   _corner: 18
+  _grip: 22
