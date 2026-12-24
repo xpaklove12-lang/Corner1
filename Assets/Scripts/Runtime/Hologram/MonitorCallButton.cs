@@ -1,8 +1,9 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -24,6 +25,12 @@ namespace EyeMaze
     /// </summary>
     public class MonitorCallButton : MonoBehaviour
     {
+        [Header("번역")]
+        [SerializeField] private LocalizedString _callText = new LocalizedString();
+        [SerializeField] private LocalizedString _callingText = new LocalizedString();
+        [SerializeField] private LocalizedString _calledText = new LocalizedString();
+        [SerializeField] private LocalizedString _noAnswer = new LocalizedString();
+
         [Header("연결")]
         [Tooltip("버튼 뿌리. 누르는 영역이고, 보일 때만 켠다")]
         [SerializeField] private RectTransform _root;
@@ -90,15 +97,15 @@ namespace EyeMaze
         {
             HologramView.SetActive(_root.gameObject, shown);
             if (!shown) return;
-            string key = "holo.call";
+            LocalizedString key = _callText;
             Color color = hover ? _hoverColor : _color;
             if (_calledAt.TryGetValue(profile, out float at))
             {
-                if (Time.unscaledTime - at < _callingSeconds) key = "holo.calling";
-                else key = SceneOf(profile) != null ? "holo.called" : "holo.no_answer";
+                if (Time.unscaledTime - at < _callingSeconds) key = _callingText;
+                else key = SceneOf(profile) != null ? _calledText : _noAnswer;
                 color = _calledColor;
             }
-            _label.text = Strings.Get(key);
+            _label.text = (key.IsEmpty ? "" : key.GetLocalizedString());
             if (_fill.color != color) _fill.color = color;
         }
     }

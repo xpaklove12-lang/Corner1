@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -7,6 +8,9 @@ namespace EyeMaze
     /// <summary>메신저를 보고 있지 않을 때 온 연락을 작업 표시줄 위의 알림과 메신저 아이콘의 수로 알린다.</summary>
     public sealed class MessageAlert : MonoBehaviour
     {
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textAlert;
+
         [Header("알림 창")]
         [SerializeField] private CaseMessenger _messenger;
         [Tooltip("프리팹에 놓인 자리가 다 올라왔을 때의 자리다")]
@@ -34,7 +38,7 @@ namespace EyeMaze
         internal void Show(int contact, string sender)
         {
             _contact = contact;
-            _message.text = string.Format(Strings.Get("case.alert"), sender);
+            _message.text = string.Format(_textAlert.GetLocalizedString(), sender);
             _left = _seconds;
             Place();
             _window.gameObject.SetActive(true);

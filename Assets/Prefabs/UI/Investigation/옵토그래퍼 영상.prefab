@@ -4983,6 +4983,78 @@ MonoBehaviour:
   _repeat: 0.24
   _turnSeconds: 0.12
   _passDelay: 0.72
+  _textEnd:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855495
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textLink:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855488
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textContinuePlate:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049883
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textRefractTurn:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049888
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textRefractSides:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049887
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textBriefSecond:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049775
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textBriefAim:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049776
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textBriefWall:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049777
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &5213910105896580129
 GameObject:
   m_ObjectHideFlags: 0
@@ -5772,7 +5844,15 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNumberLabel
   _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
-  _key: scene.screen.CaseTerminal031111
+  _key:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000104
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &5526748059500853909
 GameObject:
   m_ObjectHideFlags: 0
@@ -5881,6 +5961,60 @@ MonoBehaviour:
   _body: {fileID: 0}
   _action: {fileID: 0}
   _status: {fileID: 1338654690888491927}
+  _textPhotos:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049784
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textRecover:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855497
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textArchive:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049786
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textSave:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049750
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textCloseResult:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049783
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textSearchProgress:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619548
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!114 &7897673240169675703
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6134,6 +6268,177 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  _textMapTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049982
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textOpenPhoto:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619522
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textSurvey:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619521
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textMatchRunning:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619550
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textMatchReady:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619549
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textExpandHint:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049980
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textCandidates:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619532
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textMatching:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619531
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textRemaining:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619520
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textNotSearched:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 65256149594112
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textTeamCounts:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049844
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textCounts:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049843
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textUndecided:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049846
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textDispatched:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049847
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textNextGroup:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049848
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textSearch:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619547
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textMapCompare:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049790
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textSendTeam:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049855
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textChooseCandidate:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619533
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &5556794372651003047
 GameObject:
   m_ObjectHideFlags: 0
@@ -6337,7 +6642,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uC624\uC804 8:40"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
   m_sharedMaterial: {fileID: 9106224767929606226, guid: 2dd613f3566a9134792a9c4d5b8c2721, type: 2}
@@ -8424,7 +8729,15 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNumberLabel
   _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
-  _key: scene.screen.LensData03111101
+  _key:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000110
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &7332751795102741643
 GameObject:
   m_ObjectHideFlags: 0
@@ -10349,6 +10662,24 @@ MonoBehaviour:
   _pressOffset: {x: 0, y: 0, z: -0.12}
   _pressSeconds: 0.18
   _dragStep: 15
+  _textDeviceRing:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 250510000000001
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textDeviceProgress:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 250510000000002
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!114 &6123465900000000068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10358,11 +10689,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 344162901308883869}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 5432033745253184805}
-  _key: scene.screen.EnterResumeScan
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000095
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5432033745253184805}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10372,11 +10725,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 1460781508166375404}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 2137804446684614298}
-  _key: scene.screen.Chat
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000037
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2137804446684614298}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10386,11 +10761,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 1645902865963056223}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 7162200636409729998}
-  _key: scene.screen.EscViewRoom
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000096
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7162200636409729998}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000071
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10400,11 +10797,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 2202513995324840923}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 4376548849197591342}
-  _key: case.net
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855496
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4376548849197591342}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10414,11 +10833,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 2675657378277196136}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 8032243304391746768}
-  _key: scene.screen.KangYeonsuMessenger
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000097
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8032243304391746768}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10428,11 +10869,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 3615973729386694113}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 956521810176589117}
-  _key: scene.screen.Photos
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000039
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 956521810176589117}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10442,11 +10905,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 3829925019124571129}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 7779847583034185422}
-  _key: scene.screen.Select
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000098
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7779847583034185422}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000075
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10456,11 +10941,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 3864733462920706403}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 6761218483842742368}
-  _key: scene.screen.EnterApproachDesk
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000099
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6761218483842742368}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000076
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10470,11 +10977,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 3871903650943102789}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 727880809109570033}
-  _key: case.report
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049749
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 727880809109570033}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10484,11 +11013,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 4314515391552769685}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 8690266819342808258}
-  _key: scene.screen.KangYeonsuSays
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000101
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8690266819342808258}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10498,11 +11049,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 4407584164748942419}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 562175902201189287}
-  _key: case.start
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855490
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 562175902201189287}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000079
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10512,11 +11085,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 5266377702124640993}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 8917002571961922807}
-  _key: case.mail
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855485
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8917002571961922807}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10526,11 +11121,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 5417459634239573474}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 3563897377187247911}
-  _key: scene.screen.KangYeonsuMessenger103
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000103
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3563897377187247911}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10540,11 +11157,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 5556794372651003047}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 7864691791305725684}
-  _key: scene.screen.Connected
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000105
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7864691791305725684}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10554,11 +11193,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 5805713849346426400}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 4436050400331351398}
-  _key: case.network
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855481
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4436050400331351398}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000084
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10568,11 +11229,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 6748083059997216501}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 6134551194782531758}
-  _key: case.bin
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855483
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6134551194782531758}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000085
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10582,11 +11265,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 6854881656416991774}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 4818308410918265645}
-  _key: scene.screen.MyFiles
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000042
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4818308410918265645}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10596,11 +11301,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 6959687422034961476}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 5893388248382283870}
-  _key: case.operation.send
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095049874
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5893388248382283870}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000087
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10610,11 +11337,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 6966373162472910246}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 5332393876255969666}
-  _key: scene.screen.KangYeonsuSpecialUnit
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000109
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5332393876255969666}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000089
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10624,11 +11373,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 7390146651642385172}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 4228658222131761550}
-  _key: case.computer
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4090855477
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4228658222131761550}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000090
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10638,11 +11409,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 7763268055938857220}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 3164417009274520274}
-  _key: scene.screen.SelectRingWSRotate
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000112
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3164417009274520274}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10652,11 +11445,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 8645195793872874312}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 5591790978720974718}
-  _key: scene.screen.SpecialUnitIntranet
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000113
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5591790978720974718}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000092
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10666,11 +11481,33 @@ MonoBehaviour:
   m_GameObject: {fileID: 8982662085266120958}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 132286923768654788}
-  _key: scene.screen.Optographer
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000114
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 132286923768654788}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6123465900000000093
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10680,8 +11517,30 @@ MonoBehaviour:
   m_GameObject: {fileID: 9025653356181243238}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
-  _label: {fileID: 734302483696174987}
-  _key: scene.screen.PhotosTabResetR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000115
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 734302483696174987}
+        m_TargetAssemblyTypeName: TMPro.TextMeshProUGUI, Unity.TextMeshPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2

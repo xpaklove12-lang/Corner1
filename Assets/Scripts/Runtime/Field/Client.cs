@@ -1,8 +1,9 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -10,6 +11,10 @@ namespace EyeMaze
     [ExecuteAlways]
     public class Client : FieldInteractable
     {
+        [Header("번역")]
+        [SerializeField] private LocalizedString _talkVerb = new LocalizedString();
+        [SerializeField] private LocalizedString _gazeVerb = new LocalizedString();
+
         [Header("사람")]
         [Tooltip("키 (0이면 동그라미로 그림, 탑뷰용)")]
         [SerializeField, FormerlySerializedAs("height")] private float _height = 0.95f;
@@ -33,7 +38,7 @@ namespace EyeMaze
         [Tooltip("talkOnly일 때 Space로 한 줄씩 넘기는 대사")]
         [SerializeField, FormerlySerializedAs("talkLines"), TextArea(1, 3)] private List<string> _talkLines = new List<string>();
         [Tooltip("대화를 마친 뒤 다시 말을 걸면 나오는 말")]
-        [SerializeField, FormerlySerializedAs("lineAfterTalk"), SceneText(2)] private string _lineAfterTalk = "…";
+        [SerializeField, FormerlySerializedAs("lineAfterTalk")] private LocalizedString _lineAfterTalk = new LocalizedString();
         [Tooltip("대화를 마치면 방을 나간다")]
         [SerializeField, FormerlySerializedAs("leavesAfterTalk")] private bool _leavesAfterTalk;
         [Tooltip("대화를 마치면 이 사람이 들어온다")]
@@ -83,7 +88,7 @@ namespace EyeMaze
         }
 
         public override bool Available => Present;
-        public override string Verb => _talkOnly || _resolved ? Strings.Get("verb.talk") : Strings.Get("verb.gaze");
+        public override string Verb => _talkOnly || _resolved ? (_talkVerb.IsEmpty ? "" : _talkVerb.GetLocalizedString()) : (_gazeVerb.IsEmpty ? "" : _gazeVerb.GetLocalizedString());
 
         void OnEnable() { _drawnKey = int.MinValue; }
         protected override void OnValidate() { _drawnKey = int.MinValue; base.OnValidate(); }
@@ -150,7 +155,7 @@ namespace EyeMaze
             {
                 bool first = !_talked;
                 if (TryTalk(flow, null, null, first ? () => FinishTalk(flow) : (Action)null)) return;
-                if (_talked) { flow.Conversation.Show(DisplayName, _portrait, new List<string> { Strings.Scene(_lineAfterTalk) }, null); return; }
+                if (_talked) { flow.Conversation.Show(DisplayName, _portrait, new List<string> { (_lineAfterTalk.IsEmpty ? "" : _lineAfterTalk.GetLocalizedString()) }, null); return; }
                 flow.Conversation.Show(DisplayName, _portrait, _talkLines, () => FinishTalk(flow));
                 return;
             }

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 using Mode = EyeMaze.EyeMazeDirector.Mode;
@@ -87,7 +88,7 @@ namespace EyeMaze
             }
         }
 
-        public string ReturnText => Strings.Get("ui.return_choice", _ctx.Setup.ReturnText);
+        public string ReturnText => _ctx.Setup.ReturnText;
 
         /// <summary>선택지 결과를 한 줄씩 넘기는 중인지. 이때는 선택지와 들여다보기 전환을 받지 않는다.</summary>
         public bool IsReadingResponse => S.Mode == Mode.Talk && _response.Active;
@@ -147,7 +148,7 @@ namespace EyeMaze
             if (CanGoBack)
                 _choices.Add(new ChoiceView
                 {
-                    Text = string.IsNullOrEmpty(node.BackLabel) ? Strings.Get("dialogue.back", DialogueScript.DefaultBackLabel) : node.BackLabel,
+                    Text = string.IsNullOrEmpty(node.BackLabel) ? (_ctx.Setup.BackLabel.IsEmpty ? "" : _ctx.Setup.BackLabel.GetLocalizedString()) : node.BackLabel,
                     Available = true,
                     IsBack = true,
                     Missing = "",
@@ -211,7 +212,7 @@ namespace EyeMaze
             PlayMetrics.ChoiceMade("dialogue", index, CurrentChoices().Count);
             int choiceIndex = visible[index];
             DialogueScript.Choice o = node.Choices[choiceIndex];
-            if (!IsAvailable(o)) { Messages.Show(Strings.Get("msg.locked_choice")); return; }
+            if (!IsAvailable(o)) { Messages.Show((_ctx.Setup.LockedChoice.IsEmpty ? "" : _ctx.Setup.LockedChoice.GetLocalizedString())); return; }
             // 연출 편집기가 같은 답이 여러 선택지에 있을 때 어느 선택지인지 알도록 고른 선택지 글을 기억한다.
             LastChoiceText = o.Text;
             // 고를 수 있는 선택지를 고른 순간 고르는 소리를 낸다.
@@ -229,7 +230,7 @@ namespace EyeMaze
                     DialogueLog.Add("", _ctx.Client.LogText(() => o.Text), true);
                     ShowResponse(o.Response, "", o.Goto);
                 }
-                else Messages.Show(Strings.Get("msg.already", ("name", Strings.Name(_ctx.Client.Name))));
+                else Messages.Show((_ctx.Setup.Already.IsEmpty ? "" : _ctx.Setup.Already.GetLocalizedString(_ctx.Client.Name)));
                 return;
             }
             _choiceFilter.MarkUsed(key);
@@ -240,8 +241,8 @@ namespace EyeMaze
             // 결과 분기 조건이 모두 맞을 때만 엔딩으로 가고, 아니면 일반 선택지처럼 진행한다.
             if (!string.IsNullOrEmpty(o.Ending) && Flags.AllSet(o.EndingNeed)) { _ctx.Ending.StartEnding(o.Ending, o.Response); return; }
             var sb = new StringBuilder();
-            if (o.Dilation > 0.05f) sb.Append("\n" + Strings.Get("msg.dilation_up"));
-            if (o.Dilation < -0.05f) sb.Append("\n" + Strings.Get("msg.dilation_down"));
+            if (o.Dilation > 0.05f) sb.Append("\n" + (_ctx.Setup.DilationUp.IsEmpty ? "" : _ctx.Setup.DilationUp.GetLocalizedString()));
+            if (o.Dilation < -0.05f) sb.Append("\n" + (_ctx.Setup.DilationDown.IsEmpty ? "" : _ctx.Setup.DilationDown.GetLocalizedString()));
             ShowResponse(o.Response, sb.ToString(), o.Goto);
         }
 
@@ -380,7 +381,7 @@ namespace EyeMaze
             DialogueScript s = Script;
             DialogueScript.Node node = CurrentNode;
             if (s == null || node == null) return;
-            S.Message = string.IsNullOrEmpty(node.BackLabel) ? Strings.Get("dialogue.back", DialogueScript.DefaultBackLabel) : node.BackLabel;
+            S.Message = string.IsNullOrEmpty(node.BackLabel) ? (_ctx.Setup.BackLabel.IsEmpty ? "" : _ctx.Setup.BackLabel.GetLocalizedString()) : node.BackLabel;
             Messages.Unread = true;
             List<string> history = S.NodeHistory;
             if (history.Count > 0)
@@ -400,7 +401,7 @@ namespace EyeMaze
             if (!CanReturnToStart) return;
             S.CurrentNodeId = Script.Root.Id;
             S.NodeHistory.Clear();
-            S.Message = Strings.Get("msg.return", _ctx.Setup.ReturnMessage);
+            S.Message = _ctx.Setup.ReturnMessage;
             Messages.Unread = true;
         }
 

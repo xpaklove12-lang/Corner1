@@ -1,11 +1,12 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -15,6 +16,10 @@ namespace EyeMaze
     [ExecuteAlways]
     public class DialogueUI : MonoBehaviour
     {
+        [Header("번역")]
+        [SerializeField] private LocalizedString _lockedChoice = new LocalizedString();
+        [SerializeField] private LocalizedString _choiceFormat = new LocalizedString();
+
         [Header("연결")]
         [Tooltip("보일 내용을 주고 고른 선택지를 받는 컴포넌트. IDialogueHost를 구현해야 한다(상담 씬은 디렉터)")]
         [SerializeField, FormerlySerializedAs("_director"), FormerlySerializedAs("director")] private MonoBehaviour _host;
@@ -173,7 +178,7 @@ namespace EyeMaze
                 if (!show || i >= _optionLabels.Length) continue;
                 DialogueRunner.ChoiceView c = choices[i];
                 // 번호와 글을 잇는 순서도 언어별 글(ui.choice)이 정한다.
-                Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : Strings.Get("ui.locked_choice")));
+                Set(_optionLabels[i], ChoiceText(i + 1, c.Available ? c.Text : (_lockedChoice.IsEmpty ? "" : _lockedChoice.GetLocalizedString())));
                 // 빨간 문 질문의 답이면 글 끝에 그 답이 쓰는 구슬을 보임
                 if (i < _optionOrbs.Length && _optionOrbs[i] != null) PlaceOptionOrb(host, _optionOrbs[i], _optionLabels[i], c.OrbFlag);
 
@@ -448,7 +453,7 @@ namespace EyeMaze
         /// </summary>
         private string ChoiceText(int n, string text)
         {
-            return _showChoiceNumbers ? Strings.Get("ui.choice", ("n", n), ("text", text)) : text;
+            return _showChoiceNumbers ? (_choiceFormat.IsEmpty ? "" : _choiceFormat.GetLocalizedString(n, text)) : text;
         }
 
         /// <summary>
@@ -659,7 +664,7 @@ namespace EyeMaze
         {
             if (_nameBox.activeSelf != show) _nameBox.SetActive(show);
             if (!show) return;
-            string name = Strings.Name(speaker);
+            string name = speaker;
             if (_nameLabel.text != name) _nameLabel.text = name;
         }
 

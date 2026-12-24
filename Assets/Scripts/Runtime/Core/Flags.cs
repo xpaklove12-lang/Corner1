@@ -1,9 +1,9 @@
-using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System;
 
+using UnityEngine.Localization;
 using UnityEngine;
-using UnityEngine.Localization.Tables;
 
 namespace EyeMaze
 {
@@ -23,10 +23,10 @@ namespace EyeMaze
 
         private static readonly HashSet<string> On = new HashSet<string>();
         private static readonly Dictionary<string, Condition> Computed = new Dictionary<string, Condition>();
-        private static readonly Dictionary<string, string> Titles = new Dictionary<string, string>();
-        private static readonly Dictionary<string, string> Texts = new Dictionary<string, string>();
-        private static readonly Dictionary<string, string> Voices = new Dictionary<string, string>();
-        private static UnityEngine.Object _defsAsset;
+        private static readonly Dictionary<string, LocalizedString> Titles = new Dictionary<string, LocalizedString>();
+        private static readonly Dictionary<string, LocalizedString> Texts = new Dictionary<string, LocalizedString>();
+        private static readonly Dictionary<string, LocalizedString> Voices = new Dictionary<string, LocalizedString>();
+        private static FlagDefinitions _defsAsset;
         private static bool _built;
         private static int _depth;
 
@@ -53,15 +53,8 @@ namespace EyeMaze
             ApplyDefinitions(asset, asset.Definitions);
         }
 
-        /// <summary>Game 공통 표와 갱신 여부를 받아 파편 판정과 번역 키를 갱신한다.</summary>
-        public static void LoadSharedDefinitions(SharedTableData shared, bool force = false)
-        {
-            if (shared == null || (shared == _defsAsset && !force)) return;
-            ApplyDefinitions(shared, DialogueMetadata.FlagsOf(shared));
-        }
-
         /// <summary>출처 자산과 정의 목록을 받아 현재 조건과 문구 키를 교체한다.</summary>
-        private static void ApplyDefinitions(UnityEngine.Object asset, IReadOnlyList<FlagDefinitions.Definition> definitions)
+        private static void ApplyDefinitions(FlagDefinitions asset, IReadOnlyList<FlagDefinitions.Definition> definitions)
         {
             _defsAsset = asset;
             Computed.Clear();
@@ -73,9 +66,9 @@ namespace EyeMaze
             {
                 FlagDefinitions.Definition definition = definitions[i];
                 string id = definition.Id;
-                if (id.Length > 0 && definition.TitleKey.Length > 0) Titles[id] = definition.TitleKey;
-                if (id.Length > 0 && definition.TextKey.Length > 0) Texts[id] = definition.TextKey;
-                if (id.Length > 0 && definition.VoiceKey.Length > 0) Voices[id] = definition.VoiceKey;
+                if (id.Length > 0 && !definition.TitleKey.IsEmpty) Titles[id] = definition.TitleKey;
+                if (id.Length > 0 && !definition.TextKey.IsEmpty) Texts[id] = definition.TextKey;
+                if (id.Length > 0 && !definition.VoiceKey.IsEmpty) Voices[id] = definition.VoiceKey;
                 string cond = definition.Condition;
                 if (id.Length == 0 || cond.Length == 0) continue;
                 Condition c = Condition.Parse(cond, errors, i + 1);
@@ -90,26 +83,25 @@ namespace EyeMaze
         /// </summary>
         public static void ReloadDefinitions()
         {
-            if (_defsAsset is SharedTableData shared) LoadSharedDefinitions(shared, true);
-            else LoadDefinitions(_defsAsset as FlagDefinitions, true);
+            LoadDefinitions(_defsAsset, true);
         }
 
         /// <summary>
         /// 플래그에 붙은 힌트 제목(플래그 정의 자산의 title 칸)을 가져온다. 파편 이름으로 쓴다.
         /// id를 사용하며, 제목 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && Titles.TryGetValue(id, out string key) ? OptionalText(key) : null;
+        public static string TitleOf(string id) => !string.IsNullOrEmpty(id) && Titles.TryGetValue(id, out LocalizedString key) ? OptionalText(key) : null;
 
         /// <summary>
         /// 플래그에 붙은 힌트 글(플래그 정의 자산의 text 칸)을 가져온다. 파편을 주울 때 나오는 글이다.
         /// id를 사용하며, 글 또는 (없으면) null을 반환한다.
         /// </summary>
-        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out string key) ? OptionalText(key) : null;
+        public static string TextOf(string id) => !string.IsNullOrEmpty(id) && Texts.TryGetValue(id, out LocalizedString key) ? OptionalText(key) : null;
 
         /// <summary>문구 키로 현재 언어의 글을 읽어 반환하고 원문도 비어 있으면 null을 반환한다.</summary>
-        private static string OptionalText(string key)
+        private static string OptionalText(LocalizedString key)
         {
-            string value = Strings.Localized(key);
+            string value = key.GetLocalizedString();
             return string.IsNullOrEmpty(value) ? null : value;
         }
 
@@ -119,8 +111,8 @@ namespace EyeMaze
         /// </summary>
         public static IReadOnlyList<string> VoiceOf(string id)
         {
-            if (string.IsNullOrEmpty(id) || !Voices.TryGetValue(id, out string key)) return Array.Empty<string>();
-            return SplitVoice(Strings.Localized(key));
+            if (string.IsNullOrEmpty(id) || !Voices.TryGetValue(id, out LocalizedString key)) return Array.Empty<string>();
+            return SplitVoice(key.GetLocalizedString());
         }
 
         /// <summary>

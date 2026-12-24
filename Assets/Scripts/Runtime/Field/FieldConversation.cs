@@ -113,7 +113,7 @@ namespace EyeMaze
             Line = line;
             // 말하는 사람이 없는 주인공 줄에만 줄 앞 표시를 붙임
             // 말하는 사람이 있는 줄은 대화 칸과 같게 큰따옴표 없이 보인다.
-            Text = string.IsNullOrEmpty(_speaker) ? NARRATION_PREFIX + line : $"{Strings.Name(_speaker)}\n{DialogueUI.Unquote(line)}";
+            Text = string.IsNullOrEmpty(_speaker) ? NARRATION_PREFIX + line : $"{_speaker}\n{DialogueUI.Unquote(line)}";
             DialogueLog.Add(_speaker, line, false, string.IsNullOrEmpty(_speaker) ? null : Portrait);
         }
     }

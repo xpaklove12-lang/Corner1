@@ -141,7 +141,7 @@ namespace EyeMaze
                     if (go.Length > 0 && go != EndingScript.EndGoto) _branchTargets.Add(go);
                 }
             }
-            foreach (string error in errors) Debug.LogError($"[기상 CSV] {asset.Name}: {error}", asset.Shared);
+            foreach (string error in errors) Debug.LogError($"[기상 CSV] {asset.Name}: {error}", asset);
             Reset();
             return allLines;
         }

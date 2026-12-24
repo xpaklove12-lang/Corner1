@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -8,6 +9,14 @@ namespace EyeMaze
     public sealed class EvidenceReader : MonoBehaviour
     {
         private enum View { Closed, Fragment }
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textPhotos;
+        [SerializeField] private LocalizedString _textRecover;
+        [SerializeField] private LocalizedString _textArchive;
+        [SerializeField] private LocalizedString _textSave;
+        [SerializeField] private LocalizedString _textCloseResult;
+        [SerializeField] private LocalizedString _textSearchProgress;
 
         [Header("기억 조각")]
         [SerializeField] private PupilVoice _voice;
@@ -88,8 +97,8 @@ namespace EyeMaze
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
-            _title.text = Strings.Get("case.photos") + "  -  " + Day.Number;
-            _caption.text = Strings.Get(Reading ? "case.recover" : "case.archive");
+            _title.text = _textPhotos.GetLocalizedString() + "  -  " + Day.Number;
+            _caption.text = (Reading ? _textRecover : _textArchive).GetLocalizedString();
             if (FileCount == 0)
             {
                 _body.text = "";
@@ -101,14 +110,14 @@ namespace EyeMaze
         /// <summary>현재 기록의 확인 단계에 따라 계속, 조합 또는 닫기 단추를 복원한다.</summary>
         internal void RestoreAction()
         {
-            ShowAction(_view == View.Fragment ? "case.save" : "case.closeResult");
+            ShowAction(_view == View.Fragment ? _textSave : _textCloseResult);
         }
 
         /// <summary>key에 해당하는 문구를 사진 창의 진행 단추에 표시한다.</summary>
-        internal void ShowAction(string key) => _action.text = Strings.Get(key);
+        internal void ShowAction(LocalizedString key) => _action.text = key.GetLocalizedString();
 
         /// <summary>후보 검색의 진행률 progress를 사진 창의 진행 단추에 백분율로 표시한다.</summary>
-        internal void ShowSearch(float progress) => _action.text = string.Format(Strings.Get("case.searchProgress"), Mathf.FloorToInt(progress * 100f));
+        internal void ShowSearch(float progress) => _action.text = string.Format(_textSearchProgress.GetLocalizedString(), Mathf.FloorToInt(progress * 100f));
 
         /// <summary>사진 창을 닫거나 책상으로 나가면 보던 자리를 기억하고 단서 선택을 해제한다. 다음 판 대기 상태는 보존한다.</summary>
         internal void HideFiles()
@@ -140,7 +149,7 @@ namespace EyeMaze
             _step = _fusion.StepEndingAt(0);
             _view = View.Fragment;
             _keptCount = 0;
-            _status.text = Strings.Get("case.recover");
+            _status.text = _textRecover.GetLocalizedString();
             // 판독 결과가 컴퓨터에 도착하는 순간의 소리를 낸다.
             GameSound.Play(SoundCue.EvidenceArrive);
             OpenResult();

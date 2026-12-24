@@ -16,8 +16,8 @@ namespace EyeMaze
     public class FragmentDialogue : MonoBehaviour, IDialogueHost
     {
         [Header("연결")]
-        [Tooltip("조각의 설명을 읽는 Game 공통 표")]
-        [SerializeField, InspectorName("플래그 공통 표")] private UnityEngine.Localization.Tables.SharedTableData _flagsCsv;
+        [Tooltip("조각의 설명을 읽는 플래그 정의")]
+        [SerializeField, InspectorName("플래그 정의")] private FlagDefinitions _flagsCsv;
         [Tooltip("공통 UI의 대화 판. 다 올라오기 전의 누름은 넘기기로 치지 않고, 다른 화면 글이 비켜 설 자리를 잴 때 쓴다")]
         [SerializeField] private RisingPanel _panel;
         [Tooltip("공통 UI의 대화 판 글. 한 글자씩 찍히는 중인지 볼 때 쓴다")]
@@ -60,7 +60,7 @@ namespace EyeMaze
         {
             _messageTyper = _message.GetComponent<Typewriter>();
             _canvas = _panel.GetComponentInParent<Canvas>().rootCanvas;
-            Flags.LoadSharedDefinitions(_flagsCsv);
+            Flags.LoadDefinitions(_flagsCsv);
         }
 
         void LateUpdate()

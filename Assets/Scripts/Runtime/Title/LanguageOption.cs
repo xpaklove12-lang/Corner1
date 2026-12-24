@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
-using UnityEngine;
-using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.Localization;
+using UnityEngine;
 
 using TMPro;
 
@@ -14,6 +14,9 @@ namespace EyeMaze
     /// </summary>
     public class LanguageOption : MonoBehaviour
     {
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textTitlescreenLanguage0;
+
         [Header("연결")]
         [SerializeField] private TMP_Dropdown _languageDropdown;
         [SerializeField] private TMP_Text _nameLabel;
@@ -53,7 +56,7 @@ namespace EyeMaze
         /// </summary>
         private void RefreshSelection()
         {
-            _nameLabel.text = Strings.Scene("scene.titlescreen.language.0");
+            _nameLabel.text = _textTitlescreenLanguage0.GetLocalizedString();
             int index = _locales.IndexOf(LocalizationSettings.SelectedLocale);
             if (index >= 0) _languageDropdown.SetValueWithoutNotify(index);
         }

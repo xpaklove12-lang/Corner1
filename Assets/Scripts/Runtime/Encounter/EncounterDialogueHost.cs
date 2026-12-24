@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine;
 
 namespace EyeMaze
@@ -65,7 +66,7 @@ namespace EyeMaze
             if (d.CurrentMode == EyeMazeDirector.Mode.Ending)
             {
                 EndingDef e = d.Ending.CurrentEnding;
-                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : Strings.Get("ui.ending_situation", ("name", Strings.Name(personName)));
+                sit = e != null && !string.IsNullOrEmpty(e.Situation) ? e.Situation : (d.EndingSituation.IsEmpty ? "" : d.EndingSituation.GetLocalizedString(personName));
             }
             else sit = node != null ? node.Situation : d.Client.IdleSituation;
             view.Situation = sit;

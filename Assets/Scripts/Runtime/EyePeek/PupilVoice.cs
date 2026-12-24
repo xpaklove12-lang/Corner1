@@ -340,7 +340,7 @@ namespace EyeMaze
             {
                 int stage = StageOf(flag);
                 if (stage < 0) continue;
-                foreach (string line in _stages[stage].Lines) _chorusLines.Add(Strings.Scene(line));
+                foreach (string line in _stages[stage].Lines) _chorusLines.Add(line);
             }
             _chorusT = 0f;
             ChorusPull = 0f;
@@ -354,7 +354,7 @@ namespace EyeMaze
         {
             EndChorus(true);
             _shatterT = -1f;
-            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
+            foreach (string line in lines) _chorusLines.Add(line);
             _chorusT = 0f;
             ChorusPull = 0f;
         }
@@ -374,7 +374,7 @@ namespace EyeMaze
             _morphFrom.Clear();
             _morphFrom.AddRange(_chorusLines);
             _chorusLines.Clear();
-            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
+            foreach (string line in lines) _chorusLines.Add(line);
             _morphT = 0f;
         }
 
@@ -783,7 +783,7 @@ namespace EyeMaze
                 }
                 if (_labelLine[i] != i)
                 {
-                    label.text = Strings.Scene(texts[i]);
+                    label.text = texts[i];
                     _labelLine[i] = i;
                 }
                 float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));

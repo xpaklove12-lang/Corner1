@@ -1065,7 +1065,15 @@ MonoBehaviour:
   _nameLabel: {fileID: 1000000230}
   _valueLabel: {fileID: 1000000253}
   _channel: 0
-  _nameText: scene.titlescreen.volumemaster.0
+  _nameText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050008
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000254
 GameObject:
   m_ObjectHideFlags: 0
@@ -1782,7 +1790,15 @@ MonoBehaviour:
   _nameLabel: {fileID: 1000000260}
   _valueLabel: {fileID: 1000000283}
   _channel: 1
-  _nameText: scene.titlescreen.volumemusic.0
+  _nameText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050009
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000284
 GameObject:
   m_ObjectHideFlags: 0
@@ -2499,7 +2515,15 @@ MonoBehaviour:
   _nameLabel: {fileID: 1000000290}
   _valueLabel: {fileID: 1000000313}
   _channel: 2
-  _nameText: scene.titlescreen.volumeeffects.0
+  _nameText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050010
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000314
 GameObject:
   m_ObjectHideFlags: 0
@@ -3216,7 +3240,15 @@ MonoBehaviour:
   _nameLabel: {fileID: 1000000320}
   _valueLabel: {fileID: 1000000343}
   _channel: 3
-  _nameText: scene.titlescreen.volumeambience.0
+  _nameText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050011
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000344
 GameObject:
   m_ObjectHideFlags: 0
@@ -4148,8 +4180,24 @@ MonoBehaviour:
   _nextButton: {fileID: 1000000371}
   _nameLabel: {fileID: 1000000353}
   _valueLabel: {fileID: 1000000366}
-  _nameText: scene.titlescreen.textspeed.0
-  _valueFormat: scene.titlescreen.textspeedvalue.0
+  _nameText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050012
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _valueFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050013
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000376
 GameObject:
   m_ObjectHideFlags: 0
@@ -4513,8 +4561,24 @@ MonoBehaviour:
   _closeButton: {fileID: 1000000380}
   _titleLabel: {fileID: 1000000223}
   _closeLabel: {fileID: 1000000384}
-  _titleText: scene.titlescreen.options.0
-  _closeText: scene.titlescreen.close.0
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050006
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _closeText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050007
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &55979226
 GameObject:
   m_ObjectHideFlags: 0
@@ -4589,7 +4653,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uD55C\uAD6D\uC5B4"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
@@ -4757,16 +4821,7 @@ MonoBehaviour:
   m_Value: 0
   m_MultiSelect: 0
   m_Options:
-    m_Options:
-    - m_Text: Option A
-      m_Image: {fileID: 0}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option B
-      m_Image: {fileID: 0}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option C
-      m_Image: {fileID: 0}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
+    m_Options: []
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -5210,6 +5265,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LanguageOption
   _languageDropdown: {fileID: 158090513}
   _nameLabel: {fileID: 1040994636}
+  _textTitlescreenLanguage0:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 286577229824
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!114 &1040994636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5230,7 +5294,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Language
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
@@ -5456,7 +5520,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Option A
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}

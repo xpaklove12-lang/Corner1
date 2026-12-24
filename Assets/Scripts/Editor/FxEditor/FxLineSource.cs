@@ -1,6 +1,11 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
+using UnityEngine.Localization.Tables;
+
+using UnityEditor;
+using UnityEditor.Localization;
+
 namespace EyeMaze
 {
     /// <summary>
@@ -23,8 +28,6 @@ namespace EyeMaze
         public const string TEXT_QUESTION = "조합 의문 · ";
         public const string TEXT_CONCLUSION = "조합 결론 · ";
 
-        private const string WAKE_ID = "@wake";
-        private const string PANIC_ID = "@panic";
         // 조각 설명을 대화 칸 한 장씩으로 나누는 규칙. 게임의 조각 설명 대화와 같아야 열쇠가 맞는다.
         private const string FRAGMENT_PAGE_SPLIT = @"(?<=[.!?…][""”]?)\s+|\n+";
 
@@ -152,7 +155,6 @@ namespace EyeMaze
         {
             List<LineFile> files = new List<LineFile> { MomentFile() };
             LineFile texts = new LineFile(TEXT_FILE, FxLineKind.Text);
-            files.AddRange(LoadDialogue(texts));
             AddFragmentTexts(texts);
             if (texts.Groups.Count > 0) files.Add(texts);
             return files;
@@ -175,98 +177,18 @@ namespace EyeMaze
         /// </summary>
         private static void AddFragmentTexts(LineFile texts)
         {
-            var table = DialogueSourcePublisher.SourceTable;
+            var table = LocalizationEditorSettings.GetStringTableCollection("Game")?.GetTable("ko") as StringTable;
             if (table == null) return;
-            foreach (var row in DialogueMetadata.FlagsOf(table.SharedData))
+            foreach (string guid in AssetDatabase.FindAssets("t:FlagDefinitions", new[] { "Assets/Localization/Data" }))
+            foreach (var row in AssetDatabase.LoadAssetAtPath<FlagDefinitions>(AssetDatabase.GUIDToAssetPath(guid)).Definitions)
             {
-                string text = table.GetEntry(row.TextKey)?.Value ?? "";
+                if (row.TextKey.IsEmpty) continue;
+                string text = table.GetEntryFromReference(row.TextKey.TableEntryReference)?.Value ?? "";
                 if (text.Trim().Length == 0) continue;
-                string title = (table.GetEntry(row.TitleKey)?.Value ?? "").Trim();
+                string title = (row.TitleKey.IsEmpty ? "" : table.GetEntryFromReference(row.TitleKey.TableEntryReference)?.Value ?? "").Trim();
                 string group = TEXT_FRAGMENT + (title.Length > 0 ? title : row.Id);
                 foreach (string page in Regex.Split(text.Trim(), FRAGMENT_PAGE_SPLIT)) texts.Add(group, page);
             }
-        }
-
-        /// <summary>
-        /// 대사 자산을 모두 읽어 대사 줄 목록을 만든다. 대화 칸이 아닌 곳에 뜨는 시작 독백과 조합 의문·결론은 texts에 따로 넣는다.
-        /// 대사 폴더의 자산과 texts를 사용하며, 파일 순서대로 묶은 대사 목록을 반환하고 texts의 묶음을 바꾼다.
-        /// </summary>
-        private static List<LineFile> LoadDialogue(LineFile texts)
-        {
-            List<LineFile> files = new List<LineFile>();
-            foreach (string name in DialogueSourcePublisher.Documents(true))
-            {
-                var rows = DialogueSourceCsv.ToRows(DialogueSourcePublisher.Load(name));
-                LineFile file = new LineFile(name);
-                Dictionary<string, LineGroup> groups = new Dictionary<string, LineGroup>();
-                string sceneId = "";
-                string choiceText = "";
-                foreach (var row in rows)
-                {
-                    string section = row[Csv.SECTION] ?? "";
-                    string rowId = row["id"] ?? "";
-                    // 선택지 글은 대화 칸에 뜨지 않고 버튼으로만 보여 연출을 붙이지 않는다. 뒤따르는 답 줄을 위해 글만 기억한다.
-                    if (section.EndsWith(Csv.SECTION_CHOICE))
-                    {
-                        if (rowId.Length > 0) sceneId = rowId;
-                        choiceText = (row["text"] ?? "").Trim();
-                        continue;
-                    }
-                    // 답 줄은 id 칸이 비어 있어 바로 위 장면의 id를 이어 쓴다.
-                    if (rowId.Length > 0)
-                    {
-                        sceneId = rowId;
-                        choiceText = "";
-                    }
-                    // 조합 속마음(fusion) 줄은 대화 칸이 아니라 마음의 목소리로 뜬다. 조합 화면 가운데에 뜨는 의문과 결론만 대화창 밖 글로 넣는다.
-                    if (section == Csv.SECTION_FUSION)
-                    {
-                        texts.Add(TEXT_QUESTION + file.Name, GameFx.LineKey((row["question"] ?? "").Replace("\\n", "\n")));
-                        texts.Add(TEXT_CONCLUSION + file.Name, GameFx.LineKey((row["conclusion"] ?? "").Replace("\\n", "\n")));
-                        continue;
-                    }
-                    string id = sceneId;
-                    // 시작 독백(@wake)은 공통 대화 화면이 아니라 독백 화면에 떠서 대화창 밖 글로 넣는다.
-                    if (id == WAKE_ID || id.StartsWith(WAKE_ID + "."))
-                    {
-                        if (section == Csv.SECTION_LINE) texts.Add(TEXT_MONOLOGUE + file.Name, GameFx.LineKey((row["text"] ?? "").Replace("\\n", "\n")));
-                        continue;
-                    }
-                    // 동요 문구(@panic)는 대화 칸이 아니라 눈 둘레 글자로 떠서 연출이 재생되지 않는다.
-                    if (id == PANIC_ID) continue;
-                    string text = (row["text"] ?? "").Replace("\\n", "\n");
-                    // 답 줄은 줄바꿈마다 한 화면씩 뜨고, 나머지 줄은 한 행이 한 화면이라 첫 줄이 열쇠다.
-                    string[] pieces = section == Csv.SECTION_REPLY ? text.Split('\n') : new[] { GameFx.LineKey(text) };
-                    // 엔딩의 상황 글은 엔딩 줄 앞에 대화 칸에 먼저 뜨므로 줄 목록에도 넣는다.
-                    string situation = section == Csv.SECTION_ENDING ? GameFx.LineKey(row["situation"] ?? "") : "";
-                    if (situation.Length > 0) pieces = new[] { situation, pieces[0] };
-                    foreach (string piece in pieces)
-                    {
-                        string line = piece.Trim();
-                        if (line.Length == 0) continue;
-                        if (!groups.TryGetValue(id, out LineGroup group))
-                        {
-                            group = new LineGroup(id);
-                            groups[id] = group;
-                            file.Groups.Add(group);
-                        }
-                        if (!group.Lines.Contains(line)) group.Lines.Add(line);
-                        if (section == Csv.SECTION_REPLY && choiceText.Length > 0 && !group.ReplyChoices.ContainsKey(line)) group.ReplyChoices[line] = choiceText;
-                        // 같은 답이 다른 선택지에도 있으면 목록에서 선택지마다 따로 고를 수 있게 모두 기억한다.
-                        if (section == Csv.SECTION_REPLY && choiceText.Length > 0)
-                        {
-                            if (!group.ReplyChoiceLists.TryGetValue(line, out List<string> choices))
-                            {
-                                choices = new List<string>();
-                                group.ReplyChoiceLists[line] = choices;
-                            }
-                            if (!choices.Contains(choiceText)) choices.Add(choiceText);
-                        }
-                    }
-                }
-                if (file.Groups.Count > 0) files.Add(file);
-            }
-            return files;
         }
     }
 }
