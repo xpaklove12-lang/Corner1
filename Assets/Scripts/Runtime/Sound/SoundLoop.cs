@@ -40,5 +40,15 @@ namespace EyeMaze
         ScopeData,
         /// <summary>수사실에서 판독 화면 밖에 있는 동안의 음악</summary>
         OfficeMusic,
+        /// <summary>수사실에 음악 대신 깔리는 낮은 지속음</summary>
+        OfficeDrone,
+        /// <summary>수사실 낮은 지속음 밑에 겹치는 더 낮은 울림</summary>
+        OfficeDroneDeep,
+        /// <summary>수사실 창밖 아래 길에서 가끔 차가 지나가는 소리</summary>
+        OfficeStreet,
+        /// <summary>수사실 창밖 아래 길에서 몇 분에 한 번 울리는 먼 경적</summary>
+        OfficeHorn,
+        /// <summary>수사실 왼쪽 복도에서 몇 분에 한 번 엘리베이터가 올라와 문이 열리고 사람이 지나가는 소리</summary>
+        OfficePasser,
     }
 }

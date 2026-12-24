@@ -9,8 +9,13 @@
 {f143cc51-52d5-4140-9e26-5cfef4aa263d} bus:/SFX
 {3ff1c7dc-eea4-4432-b5b7-03fa195ca701} bus:/UI
 {e3255b22-596c-415e-812a-bf6bc5de8753} event:/AMB/OfficeComputer
+{4c544a9b-f18c-411d-bae3-eb5f5999e5c1} event:/AMB/OfficeDrone
+{d5f154cf-299a-476a-b717-f63f83084aba} event:/AMB/OfficeDroneDeep
 {3faa638e-0fb6-425d-93ef-239408e979df} event:/AMB/OfficeGust
+{c2914aa4-51c7-416b-9d41-a235e9ad35f8} event:/AMB/OfficeHorn
 {0668eb80-4615-43aa-a4bc-480da9a99153} event:/AMB/OfficeLight
+{ebfabac5-a3f0-4abb-a09c-9a7fdb8e4e3e} event:/AMB/OfficePasser
+{3f919096-fe44-4a08-8c23-87c38cb2285c} event:/AMB/OfficeStreet
 {ac92b0f9-e158-468b-9d92-e55e396f6b91} event:/AMB/OfficeWindA
 {ea4288cb-1689-4b12-be6d-ef3a18ff827a} event:/AMB/OfficeWindB
 {185255e2-1137-426f-bf97-2bbe85bcf0a5} event:/AMB/ScopeData
@@ -29,6 +34,7 @@
 {76f7b18b-c75e-478f-8889-ba34c6aa4861} event:/SFX/ScopeRingStep
 {eb350127-40f4-4df7-9777-fa53751a5c5f} event:/SFX/ScopeRingStepSoft
 {eacbd60c-3b97-4e67-b1bf-9f6627a211ca} event:/SFX/ScopeSolved
+{1db92f1a-8727-4d51-80b6-dc1a8338413d} event:/SFX/ScopeTargetChime
 {9ecb2006-da76-4f1e-b405-d85a0025b4f5} event:/SFX/ScopeTargetLit
 {fdd27eb1-ae94-4ea9-99d7-64e5560afd34} event:/UI/ChatSend
 {3b9b26ec-6480-470d-b5f5-ef641be77cbb} event:/UI/DeskBinOpen

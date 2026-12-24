@@ -1535,9 +1535,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
-    _repeatWindowSeconds: 0
+    _repeatWindowSeconds: 0.5
     _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatFloor: 0.65
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1546,23 +1546,23 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
-    _pitchSpread: 0
+    _pitchSpread: 0.03
   - _cue: 62
     _event:
       Guid:
-        Data1: 807976592
-        Data2: 1318496731
-        Data3: -1126746720
-        Data4: 1337152492
-      Path: event:/UI/DeskWindowOpen
-    _volume: 1.26
+        Data1: 1000023788
+        Data2: 1192060032
+        Data3: 1693447605
+        Data4: -1149442277
+      Path: event:/UI/DeskBinOpen
+    _volume: 1.31
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.35
+    _repeatFadeSeconds: 0.1
+    _repeatFloor: 0.2
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1600,19 +1600,19 @@ MonoBehaviour:
   - _cue: 64
     _event:
       Guid:
-        Data1: -1200125736
-        Data2: 1325105746
-        Data3: -636693064
-        Data4: -516693349
-      Path: event:/UI/DeskDocOpen
-    _volume: 0.65
+        Data1: 1000023788
+        Data2: 1192060032
+        Data3: 1693447605
+        Data4: -1149442277
+      Path: event:/UI/DeskBinOpen
+    _volume: 1.31
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.35
+    _repeatFadeSeconds: 0.1
+    _repeatFloor: 0.2
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1635,9 +1635,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.35
+    _repeatFadeSeconds: 0.1
+    _repeatFloor: 0.2
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1650,19 +1650,19 @@ MonoBehaviour:
   - _cue: 66
     _event:
       Guid:
-        Data1: -1200125736
-        Data2: 1325105746
-        Data3: -636693064
-        Data4: -516693349
-      Path: event:/UI/DeskDocOpen
-    _volume: 0.65
+        Data1: 1000023788
+        Data2: 1192060032
+        Data3: 1693447605
+        Data4: -1149442277
+      Path: event:/UI/DeskBinOpen
+    _volume: 1.31
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.35
+    _repeatFadeSeconds: 0.1
+    _repeatFloor: 0.2
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1675,19 +1675,19 @@ MonoBehaviour:
   - _cue: 67
     _event:
       Guid:
-        Data1: 807976592
-        Data2: 1318496731
-        Data3: -1126746720
-        Data4: 1337152492
-      Path: event:/UI/DeskWindowOpen
-    _volume: 1.26
+        Data1: 1000023788
+        Data2: 1192060032
+        Data3: 1693447605
+        Data4: -1149442277
+      Path: event:/UI/DeskBinOpen
+    _volume: 1.31
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.35
+    _repeatFadeSeconds: 0.1
+    _repeatFloor: 0.2
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1735,9 +1735,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
-    _repeatWindowSeconds: 0
+    _repeatWindowSeconds: 0.5
     _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatFloor: 0.65
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1746,7 +1746,7 @@ MonoBehaviour:
         Data3: 0
         Data4: 0
       Path: 
-    _pitchSpread: 0
+    _pitchSpread: 0.03
   - _cue: 70
     _event:
       Guid:
@@ -1772,6 +1772,31 @@ MonoBehaviour:
         Data4: 1599871605
       Path: event:/SFX/ScopeRingStepSoft
     _pitchSpread: 0.03
+  - _cue: 71
+    _event:
+      Guid:
+        Data1: 498675482
+        Data2: 1297188647
+        Data3: 450672256
+        Data4: 1027684483
+      Path: event:/SFX/ScopeTargetChime
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0.5
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:
@@ -1916,13 +1941,13 @@ MonoBehaviour:
         Data3: 1807690369
         Data4: 1401413317
       Path: event:/AMB/OfficeComputer
-    _volume: 0.4
+    _volume: 0.6
     _fadeInSeconds: 2
     _fadeOutSeconds: 2
-    _idleLevel: 0.6
-    _dimLevel: 0.15
+    _idleLevel: 0.4
+    _dimLevel: 0.1
     _screenLevel: 0.75
-    _scopeLevel: 0.1
+    _scopeLevel: 0.067
   - _loop: 10
     _event:
       Guid:
@@ -1991,7 +2016,7 @@ MonoBehaviour:
         Data3: -648740721
         Data4: -1301917845
       Path: event:/BGM/Investigation
-    _volume: 0.08
+    _volume: 0
     _fadeInSeconds: 3
     _fadeOutSeconds: 4
     _idleLevel: 0
@@ -2021,13 +2046,88 @@ MonoBehaviour:
         Data3: -561420887
         Data4: -1717328564
       Path: event:/BGM/Office
-    _volume: 0.125
+    _volume: 0
     _fadeInSeconds: 3
     _fadeOutSeconds: 4
     _idleLevel: 1
     _dimLevel: 0.19
     _screenLevel: 0.13
     _scopeLevel: 0
+  - _loop: 17
+    _event:
+      Guid:
+        Data1: 1280592539
+        Data2: 1092481420
+        Data3: 1609294778
+        Data4: -1041917607
+      Path: event:/AMB/OfficeDrone
+    _volume: 0.25
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 3
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.25
+    _scopeLevel: 1
+  - _loop: 18
+    _event:
+      Guid:
+        Data1: -705604401
+        Data2: 1198139802
+        Data3: 1073092535
+        Data4: -1169553277
+      Path: event:/AMB/OfficeDroneDeep
+    _volume: 0.25
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 3
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.25
+    _scopeLevel: 1
+  - _loop: 19
+    _event:
+      Guid:
+        Data1: 1066504342
+        Data2: 1242103364
+        Data3: -1014553716
+        Data4: 1546171020
+      Path: event:/AMB/OfficeStreet
+    _volume: 0.2
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 3
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 20
+    _event:
+      Guid:
+        Data1: -1030665564
+        Data2: 1097552327
+        Data3: 899826077
+        Data4: -130699799
+      Path: event:/AMB/OfficeHorn
+    _volume: 0.2
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 3
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
+  - _loop: 21
+    _event:
+      Guid:
+        Data1: -335889723
+        Data2: 1253811184
+        Data3: 2140839072
+        Data4: 1045335771
+      Path: event:/AMB/OfficePasser
+    _volume: 0.2
+    _fadeInSeconds: 3
+    _fadeOutSeconds: 3
+    _idleLevel: 1
+    _dimLevel: 0.25
+    _screenLevel: 0.1
+    _scopeLevel: 0.1
   _dimFadeSeconds: 1.5
   _sceneLoops:
   - _sceneName: CounselorRoom
@@ -2050,6 +2150,16 @@ MonoBehaviour:
     _loop: 10
   - _sceneName: Investigation
     _loop: 16
+  - _sceneName: Investigation
+    _loop: 17
+  - _sceneName: Investigation
+    _loop: 18
+  - _sceneName: Investigation
+    _loop: 19
+  - _sceneName: Investigation
+    _loop: 20
+  - _sceneName: Investigation
+    _loop: 21
   _sceneLines: []
   _monologueLines: []
   _stopFadeSeconds: 0.15
