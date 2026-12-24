@@ -55,6 +55,7 @@ namespace EyeMaze
         private int _changedFrame;
 
         private Progress Now => _cases.Of(Day);
+        internal event System.Action PhotoReceived;
         internal int PhotoCount => Now.Photos;
         internal bool SiteFound => Now.Found;
         internal CaseDay Day => _calendar.Current;
@@ -180,6 +181,7 @@ namespace EyeMaze
             if (plate <= PhotoCount) return false;
             Now.Photos = plate;
             _voice.CollectStage(0);
+            PhotoReceived?.Invoke();
             return true;
         }
 

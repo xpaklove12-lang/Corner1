@@ -11,6 +11,7 @@ namespace EyeMaze
     /// <summary>게임 안의 연락처마다 독립된 대화와 사건 첨부 파일을 관리한다.</summary>
     public sealed class CaseMessenger : MonoBehaviour
     {
+        private const string FIELD = "case.field";
         private const string LAB = "case.lab";
 
         private enum Receipt { Offered, Rejected, Saved }
@@ -75,6 +76,7 @@ namespace EyeMaze
         [Header("첫 연락 알림")]
         [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
         [SerializeField] private Color _blinkColor = new Color32(196, 55, 14, 255);
+        private int _newPhotoCount;
 
         [Header("강연수 인계")]
         [SerializeField] private CaseHandover _handover;
@@ -139,6 +141,8 @@ namespace EyeMaze
         }
 
         void OnDisable() => Loc.LanguageChanged -= RefreshLanguage;
+
+        void OnDestroy() => _reader.PhotoReceived -= ReceiveFirstContact;
 
         /// <summary>사건 day의 파일 id를 가리킨다. 눈이 여럿인 날에만 이름에 사건 번호가 붙는다.</summary>
         private CaseFile FileOf(CaseDay day, string id) => new CaseFile(day, id, _reader.CaseCount > 1);
@@ -224,7 +228,7 @@ namespace EyeMaze
             AppendCaseFiles(_textSaved, day => day.DocumentOf(CaseHandover.CONTACT).File);
         }
 
-        /// <summary>인계 기록을 유지하고 자유 입력을 복원한 뒤 다른 동료의 첫 연락을 차례로 예약한다.</summary>
+        /// <summary>인계 기록을 유지하고 자유 입력을 복원한 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
         internal void FinishHandover()
         {
             foreach (Button button in _contactButtons) button.interactable = true;
@@ -235,11 +239,17 @@ namespace EyeMaze
             _status.text = _textReady.GetLocalizedString();
             _progress.fillAmount = 0f;
             ShowOffer();
-            for (int i = 0; i < _contacts.Length; i++)
-            {
-                if (_contacts[i] == CaseHandover.CONTACT) continue;
-                ReceiveLines(i, _reader.Today.DocumentOf(_contacts[i]).Message, _reader.Today, canStart: CanReceiveFirstContact);
-            }
+            _reader.PhotoReceived += ReceiveFirstContact;
+        }
+
+        /// <summary>오늘 새로 받은 사진 수를 늘리고 첫 사진이면 현장팀, 두 번째면 감식반의 첫 연락을 예약한다.</summary>
+        private void ReceiveFirstContact()
+        {
+            _newPhotoCount++;
+            if (_newPhotoCount > 2) return;
+            string contact = _newPhotoCount == 1 ? FIELD : LAB;
+            int index = System.Array.IndexOf(_contacts, contact);
+            ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Today, canStart: CanReceiveFirstContact);
         }
 
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
@@ -382,7 +392,7 @@ namespace EyeMaze
         /// <summary>수사관이 확정한 district와 현장팀의 출동 확인을 해당 대화에 기록한다.</summary>
         internal void Dispatch(string district)
         {
-            int field = System.Array.IndexOf(_contacts, "case.field");
+            int field = System.Array.IndexOf(_contacts, FIELD);
             Conversation thread = _threads[field];
             thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(_textOrder.GetLocalizedString(), district)));
             thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(_textAcknowledge.GetLocalizedString(), district)));
