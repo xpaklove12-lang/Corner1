@@ -114,6 +114,8 @@ namespace EyeMaze
                 if (bends > _bends) GameSound.Play(SoundCue.ScopeDeflect);
                 // 마지막 표적도 켜지는 소리를 내고, 판 완성 소리가 그 뒤를 잇는다.
                 if (hit) GameSound.Play(SoundCue.ScopeTargetLit);
+                // 표적이 켜지는 순간을 놓치지 않게 또렷한 확인음을 낸다. 판이 완성되는 순간에는 완성 소리와 겹치지 않게 내지 않는다.
+                if (hit && !Complete) GameSound.Play(SoundCue.ScopeTargetChime);
             }
             _bends = bends;
             Array.Copy(Lit, _settled, Lit.Length);
