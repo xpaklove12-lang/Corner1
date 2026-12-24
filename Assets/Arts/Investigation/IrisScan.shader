@@ -94,10 +94,15 @@ Shader "Investigation/IrisScan"
 
             fixed4 frag(Varyings i) : SV_Target
             {
-                float2 p = floor((i.uv + 1.0) * _Resolution);
-                float2 xy = (p + 0.5) * (2.0 / _Resolution) - 3.0;
+                // 홍채 조직의 격자와 독립적으로 화면 한 픽셀 너비에서 렌즈 경계를 혼합한다.
+                float2 lens = i.uv * 2.0 - 1.0;
+                float radius = length(lens);
+                float halfPixel = max(fwidth(radius) * .78, .00001);
+                float coverage = 1.0 - smoothstep(1.0 - 2.0 * halfPixel, 1.0, radius);
+                float2 p = _FullScreen > .5 ? floor((i.uv + 1.0) * _Resolution) : floor(i.pos.xy);
+                float2 xy = _FullScreen > .5 ? (p + 0.5) * (2.0 / _Resolution) - 3.0 : lens;
                 float r = length(xy);
-                if (r > 1.0)
+                if (radius >= 1.0)
                 {
                     if (_FullScreen < .5) return 0;
                     float3 metal = housing(xy, p, r);
@@ -106,7 +111,8 @@ Shader "Investigation/IrisScan"
                     #endif
                     return fixed4(metal, 1);
                 }
-                if (r < _Pupil) return fixed4(0,0,0,i.color.a);
+                if (_FullScreen > .5) coverage = 1.0;
+                if (r < _Pupil) return fixed4(0,0,0,i.color.a * coverage);
 
                 float2 dir = xy / r;
                 float t = (r - _Pupil) / (1 - _Pupil);
@@ -127,7 +133,7 @@ Shader "Investigation/IrisScan"
                 #if !defined(UNITY_COLORSPACE_GAMMA)
                     ink = GammaToLinearSpace(ink);
                 #endif
-                return fixed4(ink, 1) * i.color;
+                return fixed4(ink, coverage) * i.color;
             }
             ENDCG
         }

@@ -89,6 +89,26 @@ namespace EyeMaze
             Begin();
         }
 
+        /// <summary>판독을 시작할 때 수신 기록을 확인해 닫힌 조리개 뒤에 첫 판 또는 사진 확인 뒤의 다음 판을 준비한다.</summary>
+        internal void PrepareReading()
+        {
+            if (Now.Dial == null) Restart();
+            else if (Now.Recovering) AdvancePlate();
+        }
+
+        /// <summary>확인한 사진의 판 번호를 넘기고 다음 판을 준비하거나 마지막 판의 종료 상태를 기록한다.</summary>
+        private void AdvancePlate()
+        {
+            Now.Recovering = false;
+            if (++Now.Index < PlateCount) Begin();
+            else
+            {
+                LeaveScope();
+                Now.Finished = true;
+                SetStatus(_textEnd);
+            }
+        }
+
         /// <summary>바꾼 눈의 판을 돌려 둔 그대로 렌즈에 보여 준다. 처음 보는 눈이면 첫 판부터 준비한다.</summary>
         internal void ShowCase()
         {
@@ -201,14 +221,7 @@ namespace EyeMaze
                     if (_glimpse.IsPlaying) _glimpse.Land(_route.PhotoArea);
                 }
                 if (_reader.Reading) return;
-                Now.Recovering = false;
-                if (++Now.Index < PlateCount) Begin();
-                else
-                {
-                    LeaveScope();
-                    Now.Finished = true;
-                    SetStatus(_textEnd);
-                }
+                AdvancePlate();
                 return;
             }
             if (!InScope)
