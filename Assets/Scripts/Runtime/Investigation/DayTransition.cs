@@ -8,12 +8,12 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>하루를 마치면 화면을 어둡게 하고 다음 날짜를 보여 준 뒤 수사실을 다음 날로 다시 연다.</summary>
+    /// <summary>하루를 마치면 화면을 어둡게 하고 다음 날짜를 보여 준 뒤 수사실을 다음 날로 다시 연다. 제목 화면에서 들어올 때도 검은 화면에서 서서히 밝힌다.</summary>
     // 다른 조작보다 먼저 실행해 화면이 바뀌는 동안의 키 입력을 막는다.
     [DefaultExecutionOrder(-100)]
     public sealed class DayTransition : MonoBehaviour
     {
-        // 앞 날에서 넘어왔는지. 씬을 다시 부르기 직전에 켜고, 새로 열린 씬이 읽고 끈다.
+        // 앞 날이나 제목 화면에서 검은 화면으로 넘어왔는지. 새로 열린 씬이 읽고 끈다.
         private static bool _arriving;
 
         [Header("화면")]
@@ -34,6 +34,7 @@ namespace EyeMaze
 
         void Awake()
         {
+            _arriving |= SceneTransition.ConsumeArrival(out _);
             _date.alpha = 0f;
             _cover.alpha = _arriving ? 1f : 0f;
             _cover.blocksRaycasts = _arriving;
@@ -59,7 +60,7 @@ namespace EyeMaze
             StartCoroutine(Leave());
         }
 
-        /// <summary>화면을 어둡게 하고 오늘을 다음 날로 넘긴 뒤, 날짜를 보여 주고 지금 씬을 다시 부른다.</summary>
+        /// <summary>화면을 어둡게 하면서 방 소리를 없애고, 오늘을 다음 날로 넘긴 뒤, 날짜를 보여 주고 지금 씬을 다시 부른다.</summary>
         private IEnumerator Leave()
         {
             // 어두워지는 동안 방 소리를 없앤다. 다음 날 씬이 열리면 새로 깔린 소리가 서서히 올라온다.

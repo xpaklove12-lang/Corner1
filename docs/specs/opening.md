@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-22`
+접두어 `OPEN` · 다음 번호 `OPEN-27`
 
 주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -21,7 +21,7 @@ flowchart TD
 
 ### 제목 화면 (OPEN-11)
 
-게임을 켜면 검은 화면에 게임 이름 "Inside The Eyes"와 "게임 시작" 버튼이 나온다. 버튼을 누르면 화면이 어두워진 뒤 인트로(OPEN-17)로 넘어간다.
+게임을 켜면 검은 화면에 게임 이름 "Inside the Eyes"와 "게임 시작" 버튼이 나온다. 버튼을 누르면 화면이 어두워진 뒤 인트로(OPEN-17)로 넘어간다.
 
 - 처음부터 버튼이 골라져 있어 마우스 클릭, Enter, 숫자패드 Enter, 패드 아래 버튼으로 누른다.
 - 한 번 누르면 넘어가는 동안 다시 눌리지 않는다.
@@ -41,9 +41,9 @@ flowchart TD
 
 ### 제목 화면의 옵션 창 (OPEN-13)
 
-제목 화면의 "게임 시작" 아래 "옵션" 버튼을 누르면 가운데에 옵션 창이 뜬다. 전체, 음악, 효과음, 환경음 소리 크기([소리](sound.md) SND-31)와 대사 속도를 고른다.
+제목 화면의 "게임 시작" 아래 "옵션" 버튼을 누르면 가운데에 옵션 창이 뜬다. 전체, 음악, 효과음, 환경음 소리 크기([소리](sound.md) SND-31)를 고른다.
 
-- 소리 크기는 슬라이더로 0~100을 10 단위로 고른다. 대사 속도는 `< 1배 >`처럼 1배, 1.5배, 2배 중에 고르고, 대화 창의 배속 버튼과 같은 값이다.
+- 소리 크기는 슬라이더로 0~100을 10 단위로 고른다.
 - 마우스로도, 키보드와 패드로도 다룬다. 위아래로 줄을 고르고 좌우로 값을 바꾼다.
 - 닫기 버튼, Esc, 패드 B로 닫으면 옵션 버튼이 다시 골라진다. 창이 열린 동안 시작과 옵션 버튼은 눌리지 않는다.
 - 바꾼 값은 저장되어 게임을 다시 켜도 남는다. 옵션 창은 제목 화면에서만 연다.
@@ -141,14 +141,13 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 
 ### 하지 않는 것
 
-- TextMeshPro를 쓰지 않는다. 처음에는 한글 TMP 글꼴 에셋이 없어 uGUI 레거시 `Text`를 썼고, 지금도 다른 화면 글과 맞춰 `Text`(KoPub바탕)를 쓴다. 한글 TMP 글꼴(`KoPub Batang Medium SDF`)은 만남 대화의 이름 칸과 제목 화면(OPEN-11), 기록 뒤 제목으로 돌아가기 화면(OPEN-12)이 쓴다. `AGENTS.md` TMP 규칙의 예외다.
 - 독백 ▼를 씬의 고정 자리에 두지 않는다(OPEN-08). 대사 길이와 줄 수가 바뀌면 글 끝과의 간격이 달라진다.
 
 ### 구성
 
 - 제목 화면은 빌드 0번 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Intro`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
 - 인트로는 빌드 1번 `Intro` 씬이다. `도트 무대` 아래 TV, 방, 건물, 복도, 의자, 번쩍임, 덮개를 `Assets/Arts/Intro/Intro.playable`이 차례로 켜고, 도트 카메라가 320×180 텍스처에 그려 UI가 키워 보여 준다. 그림은 `Intro_TV`, `Intro_Room`, `Intro_Building`, `Intro_Corridor`, `Intro_Chair`이고 `Tools/IntroArt/make.py`로 다시 만든다. 자막 글은 `UI.md`의 `intro.speech.1`~`9`이고 나오는 시각은 `IntroSubtitles`의 인스펙터에 있다. 건너뛰어도 빌드 2번 Investigation으로 간다. 다음 씬 이름은 `IntroCutscene`의 인스펙터에 있다.
-- 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 줄 다섯, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다. 대사 속도 줄은 줄 오브젝트의 Button(Navigation Vertical)으로 골라지고, < > 버튼은 Navigation None이다.
+- 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 소리 줄 넷, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
 - 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Game 표`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
 - 독백은 인스펙터의 LocalizedString 목록에서 읽는다.
@@ -162,7 +161,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-17 | `IntroSubtitles`, `IntroSkip`, `IntroCutscene`, `SteppedTimeline` |
-| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
+| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |
