@@ -67,6 +67,7 @@ namespace EyeMaze
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
+        internal bool CanOpenChat => _station.DesktopReady && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
 
         void Awake()

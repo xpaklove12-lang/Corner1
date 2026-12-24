@@ -196,8 +196,21 @@ namespace EyeMaze
         {
             _step = _found ? Step.Found : Step.Empty;
             if (_found) Analyst(_textOperationFound, () => Prompt(Step.Found, _textOperationAutopsy, _textOperationSend));
-            else if (_reader.AttemptsLeft > 0) Analyst(_textOperationEmpty, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
+            else if (_reader.AttemptsLeft > 0)
+            {
+                Analyst(_textOperationEmpty, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
+                _reader.PrepareRetry(RetryFromMap);
+            }
             else Analyst(_textOperationRemoved, () => _gameOver.Open(ReturnToPhotos));
+        }
+
+        /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 구역에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
+        private void RetryFromMap()
+        {
+            _messenger.RevealIncoming();
+            _messenger.AppendReply(_textOperationRetry, _district);
+            GameSound.Play(SoundCue.ChatSend);
+            gameObject.SetActive(false);
         }
 
         /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다.</summary>

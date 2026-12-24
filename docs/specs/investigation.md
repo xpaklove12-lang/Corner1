@@ -50,7 +50,7 @@ flowchart TD
 
 ### 경찰 내부망 메신저 (CASE-02)
 
-처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해지고, 이정우와 한서진의 첫 메시지가 차례로 도착한다. 각 메시지가 도착할 때 해당 동료가 목록에 나타나고 대화 상대 수가 늘어난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
+처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 이후 컴퓨터에서 대화를 열 수 있을 때 이정우와 한서진의 첫 메시지가 차례로 도착한다. 각 메시지가 도착할 때 해당 동료가 목록에 나타나고 대화 상대 수가 늘어난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
 
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 첨부 칸 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
@@ -98,7 +98,7 @@ flowchart TD
 - 지도와 사진을 바꾸거나 창을 닫아도 검색은 이어진다. 헛걸음하거나 다시 하기를 눌러도 범위와 핀은 남고 다시 검색하지 않는다.
 - 시설 기록에는 근무와 신고된 작업이 적힌다. 후보가 모두 강가에 있어 위치는 적지 않는다. 시설 기록이나 큰 지도의 핀을 누르면 고르고, 다시 누르면 해제된다. 고른 핀은 파랗게 커진다.
 - 틀린 후보는 사진 한 장과 꼭 어긋난다. 무엇이 어긋나는지는 알려 주지 않고, 맞는지는 수사팀을 보내야 안다.
-- 후보를 골라야 "수사팀 파견" 단추가 열린다. 헛걸음한 곳은 "수색함"과 X가 그어진 핀으로 남아 다시 고를 수 없다. 시신을 찾으면 범위가 사라지고 그 핀만 또렷하게 남는다.
+- 후보를 골라야 "수사팀 파견" 단추가 열린다. 헛걸음한 곳은 선택이 풀리고 "수색함"과 X가 그어진 핀으로 남아 다시 고를 수 없다. 시신을 찾으면 범위가 사라지고 그 핀만 또렷하게 남는다.
 
 ### 강연수의 업무 인계와 첫 배당 사건 (CASE-05)
 
@@ -125,7 +125,8 @@ flowchart TD
 
 고른 곳에 시신이 없으면 아무것도 찾지 못하고 남은 출동 횟수가 하나 줄어든다.
 
-- 헛걸음한 뒤 답장하면 사진 창이 열리고 지도에서 다른 후보를 고를 수 있다.
+- 기회가 남았으면 헛걸음 장면이 끝나는 즉시 시설 기록이나 큰 지도 핀에서 다른 후보를 고를 수 있다. 이때 남은 보고가 모두 표시되고 재수색 답장이 한 번 남는다. 출동은 따로 지시한다.
+- 메신저에서 먼저 답장해도 사진 창이 열리고 다른 후보를 고를 수 있다.
 - 두 번 틀리면 강연수의 통지 뒤 게임오버 창이 나온다. 다시 하기를 누르면 횟수와 수색한 기록이 처음으로 돌아가고 지도 대조부터 다시 한다. 퍼즐은 다시 풀지 않는다.
 
 ### 검안서 (CASE-10)
@@ -198,7 +199,7 @@ flowchart TD
 메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
 
 - 알림을 누르면 메신저가 맨 앞에 열리고 그 사람의 대화가 보인다. 파일을 주고받는 중이면 끝난 뒤에 바뀐다. 닫기를 누르면 알림만 사라진다.
-- 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 책상에 있는 동안에는 기다렸다가 컴퓨터로 돌아오면 올라온다.
+- 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 동료 두 명의 첫 연락은 판독 중이거나 파일을 받거나 파견을 협의하는 동안에는 기다렸다가 대화를 열 수 있을 때 도착한다.
 - 메신저를 맨 앞에서 보고 있으면 나오지 않는다.
 - 읽지 않은 메시지의 수는 메신저 아이콘에 빨간 동그라미로 남는다. 메신저를 맨 앞에 두고 그 대화를 열어야 읽은 것이 된다.
 
@@ -315,7 +316,7 @@ flowchart TD
 | CASE-06 | `PhotoInvestigation.CanContinue`, `PhotoInvestigation.Refresh` |
 | CASE-07 | `GameInputManager.S`, `GameInputManager.k`, `GameInputManager.i`, `GameInputManager.p`, `GameInputManager.H`, `GameInputManager.e`, `GameInputManager.l`, `GameInputManager.d`, `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
-| CASE-09 | `DispatchReport.Conclude`, `EvidenceReader.Reopen` |
+| CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
@@ -323,11 +324,11 @@ flowchart TD
 | CASE-14 | `CaseNotepad.ShowPage` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
-| CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.RangeDepth` |
+| CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `PhotoInvestigation.CandidateChanged`, `MapPin.Show`, `IdentityCase.RangeDepth` |
 | CASE-22 | `GameInputManager.E`, `GameInputManager.s`, `GameInputManager.c`, `GameInputManager.a`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.o`, `GameInputManager.g`, `GameInputManager.g`, `GameInputManager.l`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.h`, `GameInputManager.o`, `GameInputManager.t`, `GameInputManager.o`, `GameInputManager.s`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
-| CASE-29 | `MessageAlert.Show`, `MessageAlert.Tick`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
+| CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `MessageAlert.Show`, `MessageAlert.Tick`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `IdentityWindow.IsTaken`, `CaseMessenger.Offer` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press` |

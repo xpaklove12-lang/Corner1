@@ -65,6 +65,7 @@ namespace EyeMaze
         internal int AttemptsLeft => Day.Identity.Attempts - Now.Misses;
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
+        internal bool ShowingGlimpse => _glimpse.IsPlaying;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
         internal string DisplayFlag => _browser.SelectedFlag;
@@ -215,7 +216,15 @@ namespace EyeMaze
             return found;
         }
 
-        /// <summary>헛걸음 뒤 다른 후보를 고를 수 있게 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
+        /// <summary>헛걸음한 위치의 선택만 풀고 다른 후보를 고를 때 onPick으로 출동 대화를 마치도록 한다.</summary>
+        internal void PrepareRetry(System.Action onPick)
+        {
+            Now.View = View.Fragment;
+            _search.ClearPick(false, onPick);
+            _search.Refresh();
+        }
+
+        /// <summary>메신저 답장이나 게임오버 뒤 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
         internal void Reopen()
         {
             bool restart = AttemptsLeft <= 0;

@@ -56,6 +56,7 @@ namespace EyeMaze
 
         private string _shown;
         private int _index;
+        private System.Action _onRetryPick;
 
         private int PhotoCount => _reader.Day.Groups * PHOTOS_PER_STAGE;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
@@ -69,7 +70,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _candidates.Changed += Refresh;
+            _candidates.Changed += CandidateChanged;
             Loc.LanguageChanged += Refresh;
         }
 
@@ -85,7 +86,7 @@ namespace EyeMaze
 
         void OnDestroy()
         {
-            _candidates.Changed -= Refresh;
+            _candidates.Changed -= CandidateChanged;
             Loc.LanguageChanged -= Refresh;
         }
 
@@ -221,8 +222,21 @@ namespace EyeMaze
         /// <summary>헛걸음한 후보를 다시 고르지 못하게 한다.</summary>
         internal void MarkSearched() => _candidates.MarkSearched();
 
-        /// <summary>고른 후보를 해제한다. restart가 참이면 수색한 기록도 지운다.</summary>
-        internal void ClearPick(bool restart) => _candidates.Clear(restart);
+        /// <summary>선택을 풀고 다음 후보를 고르면 실행할 onPick을 설정한다. restart가 참이면 수색한 기록도 지운다.</summary>
+        internal void ClearPick(bool restart, System.Action onPick = null)
+        {
+            _candidates.Clear(restart);
+            _onRetryPick = onPick;
+        }
+
+        /// <summary>시설 기록이나 핀에서 선택이 바뀌면 대기 중인 재수색 답장을 한 번만 보내고 화면을 갱신한다.</summary>
+        private void CandidateChanged()
+        {
+            System.Action onPick = _onRetryPick;
+            _onRetryPick = null;
+            onPick?.Invoke();
+            Refresh();
+        }
 
         /// <summary>받은 사진과 고른 후보로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()

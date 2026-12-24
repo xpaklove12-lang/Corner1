@@ -238,9 +238,12 @@ namespace EyeMaze
             for (int i = 0; i < _contacts.Length; i++)
             {
                 if (_contacts[i] == CaseHandover.CONTACT) continue;
-                ReceiveLines(i, _reader.Today.DocumentOf(_contacts[i]).Message, _reader.Today);
+                ReceiveLines(i, _reader.Today.DocumentOf(_contacts[i]).Message, _reader.Today, canStart: CanReceiveFirstContact);
             }
         }
+
+        /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
+        private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !_receiving && !InBriefing;
 
         /// <summary>첫 연락을 강조하고 최소화 중에도 파일 수신 시간을 갱신한다.</summary>
         internal void TickTransfer()
@@ -546,8 +549,9 @@ namespace EyeMaze
         internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null) =>
             ReceiveLines(_contact, key, _reader.Day, complete, district);
 
-        /// <summary>index의 대화방에 사건 day의 글 key와 district로 만든 메시지를 줄별로 남기고 수신 뒤 complete를 호출한다.</summary>
-        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null)
+        /// <summary>canStart가 허용하면 index의 대화에 사건 day의 글 key와 district를 줄별로 남기고 수신 뒤 complete를 호출한다.</summary>
+        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null,
+            System.Func<bool> canStart = null)
         {
             Conversation thread = _threads[index];
             string contact = _contacts[index];
@@ -574,7 +578,7 @@ namespace EyeMaze
             {
                 thread.Pending--;
                 complete?.Invoke();
-            });
+            }, canStart);
         }
 
         /// <summary>대사 key와 구역 district로 수신한 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
