@@ -18975,6 +18975,7 @@ MonoBehaviour:
   _clock: {fileID: 2147002377}
   _monitorClock: {fileID: 6149118916}
   _alert: {fileID: 1578048750}
+  _volume: {fileID: 1639013640}
   _handover: {fileID: 1098715629}
   _messenger: {fileID: 2032316666}
   _reader: {fileID: 515693987}
@@ -19175,6 +19176,9 @@ MonoBehaviour:
   _puzzle: {fileID: 1764001983}
   _reader: {fileID: 515693987}
   _browser: {fileID: 515693989}
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &817630174
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -56655,3 +56659,14 @@ SceneRoots:
   - {fileID: 888039685}
   - {fileID: 971526231}
   - {fileID: 1449153968}
+--- !u!114 &1639013640 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7813182722925456665, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a9750ba177e0bb4286ce9da536e6e6d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopVolume

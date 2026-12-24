@@ -194,6 +194,15 @@ flowchart TD
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
 - 바꾼 크기는 최소화하거나 닫았다 열어도 이번 플레이 동안 남는다. 저장해서 이어 하면 처음 크기로 돌아온다.
 
+### 작업 표시줄의 스피커 (CASE-40)
+
+작업 표시줄의 스피커를 누르면 바로 위에 음량 칸이 열리고, 다시 누르면 닫힌다.
+
+- 세로 막대를 끌거나 막대의 한 자리를 누르면 게임 전체의 소리 크기가 바로 바뀐다. 손을 떼면 바뀐 크기로 단추 소리가 한 번 난다.
+- 음소거를 누르면 소리가 꺼지고 스피커 그림에 빨간 가위표가 붙는다. 다시 누르면 끄기 전 크기로 돌아온다.
+- 설정 창의 전체 음량과 같은 값을 쓴다. 한쪽에서 바꾸면 다른 쪽에도 나타나고, 게임을 다시 켜도 남는다.
+- 창이나 바탕 화면을 누르거나, 시작 메뉴를 열거나, Esc를 누르거나, 컴퓨터를 떠나면 음량 칸이 닫힌다.
+
 ### 아이콘 옮기기 (CASE-23)
 
 바탕 화면에는 메신저, 수사 사진, 신원 확인, 사건 기록을 위에서부터 한 열에 둔다. 시작 메뉴에는 사건 기록, 받은 편지함, 메신저만 있다. 아이콘을 끌면 따라오고, 놓으면 가까운 칸에 맞춰진다.
@@ -360,6 +369,7 @@ flowchart TD
 | CASE-22 | `GameInputManager.E`, `GameInputManager.s`, `GameInputManager.c`, `GameInputManager.a`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.o`, `GameInputManager.g`, `GameInputManager.g`, `GameInputManager.l`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.h`, `GameInputManager.o`, `GameInputManager.t`, `GameInputManager.o`, `GameInputManager.s`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
+| CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |

@@ -26,6 +26,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
         [SerializeField] private MessageAlert _alert;
+        [SerializeField] private DesktopVolume _volume;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -87,6 +88,7 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
         void OnEnable()
@@ -129,7 +131,7 @@ namespace EyeMaze
             if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
-                if (_menu.activeSelf) _menu.SetActive(false);
+                if (_menu.activeSelf || _volume.IsOpen) HideMenu();
                 else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
@@ -223,6 +225,7 @@ namespace EyeMaze
             _shown.Add(window);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
+            _volume.BringToFront();
             _alert.transform.SetAsLastSibling();
             MarkFront();
         }
@@ -248,11 +251,26 @@ namespace EyeMaze
             if (window == _photoWindow) _reader.ShowFiles();
         }
 
-        /// <summary>시작 단추를 누르면 현재 메뉴의 표시 상태를 뒤집는다.</summary>
-        public void ToggleMenu() => _menu.SetActive(!_menu.activeSelf);
+        /// <summary>시작 단추를 누르면 소리 조절 칸을 닫고 현재 메뉴의 표시 상태를 뒤집는다.</summary>
+        public void ToggleMenu()
+        {
+            _volume.Close();
+            _menu.SetActive(!_menu.activeSelf);
+        }
 
-        /// <summary>바탕 화면을 누르면 시작 메뉴를 감춘다.</summary>
-        public void HideMenu() => _menu.SetActive(false);
+        /// <summary>작업 표시줄의 스피커를 누르면 시작 메뉴를 닫고 소리 조절 칸을 여닫는다.</summary>
+        private void ToggleVolume()
+        {
+            _menu.SetActive(false);
+            _volume.Toggle();
+        }
+
+        /// <summary>바탕 화면이나 창을 누르면 시작 메뉴와 소리 조절 칸을 감춘다.</summary>
+        public void HideMenu()
+        {
+            _menu.SetActive(false);
+            _volume.Close();
+        }
 
         /// <summary>내부망 아이콘을 누르면 마지막 대화를 맨 앞에 보여 준다.</summary>
         public void OpenMessenger()

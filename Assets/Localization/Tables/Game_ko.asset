@@ -2816,6 +2816,14 @@ MonoBehaviour:
     m_Localized: "Esc\uB97C \uB204\uB974\uACE0 \uC788\uC73C\uBA74 \uAC74\uB108\uB701\uB2C8\uB2E4"
     m_Metadata:
       m_Items: []
+  - m_Id: 70286701916160
+    m_Localized: "\uC74C\uB7C9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70286739664896
+    m_Localized: "\uC74C\uC18C\uAC70"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
