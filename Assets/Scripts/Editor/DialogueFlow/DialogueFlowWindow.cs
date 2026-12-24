@@ -19,19 +19,26 @@ namespace EyeMaze
         private const int UI = 3;
         private const int ALL = 4;
         private const int CHANGES = 5;
-        private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "Game 전체", "수정 내역" };
+        private const int TIMES = 6;
+        private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "Game 전체", "수정 내역", "사건 시간" };
 
         [SerializeField] private DialogueChanges _changes = new DialogueChanges();
+        [SerializeField] private DialogueCaseTimes _times = new DialogueCaseTimes();
         [SerializeField] private int _page;
         [SerializeField] private int _day;
+        [SerializeField] private CaseStage _previewStage;
         [SerializeField] private int _locale;
         [SerializeField] private int _selected;
         private StringTableCollection _game;
         private StringTable[] _tables;
         private string[] _languages;
         private string[] _dayNames;
+        private CaseDay[] _days;
         private IReadOnlyList<DialogueFlow.Row> _rows;
         private DialogueCanvas _canvas;
+        private CaseDay _clockListDay;
+        private IReadOnlyList<CaseClockNode> _clockListNodes;
+        private readonly List<(int page, DialogueFlow.Row row, string title)> _clockList = new();
         private string _error;
         private Vector2 _listScroll;
         private Vector2 _detailsScroll;
@@ -43,6 +50,7 @@ namespace EyeMaze
 
         private DialogueFlow.Row Current => _selected >= 0 && _selected < _rows.Count ? _rows[_selected] : null;
         private StringTable Table => _tables[_locale];
+        private int ChangeCount => _changes.Count + _times.Count;
 
         /// <summary>메뉴에서 Text 편집기를 열고 기존 창이 있으면 앞으로 가져온다.</summary>
         [MenuItem("Text 편집기/편집기 열기")]
@@ -52,16 +60,20 @@ namespace EyeMaze
         [MenuItem("Text 편집기/UI 문구")]
         private static void OpenUi() => GetWindow<DialogueFlowWindow>("Text 편집기").Navigate(UI);
 
+        /// <summary>선택한 사건과 기존 초안을 유지하고 사건 시간 탭을 연다.</summary>
+        [MenuItem("Text 편집기/사건 시간")]
+        private static void OpenTimes() => GetWindow<DialogueFlowWindow>("Text 편집기").Navigate(TIMES);
+
         void OnEnable()
         {
             titleContent = new GUIContent("Text 편집기");
             minSize = new Vector2(880, 500);
-            saveChangesMessage = "수정한 모든 언어의 문구를 Game 표에 저장할까요?";
-            Undo.undoRedoPerformed += Repaint;
+            saveChangesMessage = "수정한 사건 일시와 모든 언어의 문구를 저장할까요?";
+            Undo.undoRedoPerformed += Reload;
             Reload();
         }
 
-        void OnDisable() => Undo.undoRedoPerformed -= Repaint;
+        void OnDisable() => Undo.undoRedoPerformed -= Reload;
 
         void OnFocus() => Repaint();
 
@@ -80,25 +92,34 @@ namespace EyeMaze
         /// <summary>Game 표, 사건 달력과 선택한 탭의 문구 참조를 다시 읽고 초안을 유지한다.</summary>
         private void Reload()
         {
+            _clockListDay = null;
+            Repaint();
             _error = null;
-            hasUnsavedChanges = _changes.Count > 0;
+            hasUnsavedChanges = ChangeCount > 0;
             try
             {
                 _game = LocalizationEditorSettings.GetStringTableCollection("Game");
                 _tables = _game.StringTables.OrderByDescending(t => t.LocaleIdentifier.Code == "ko").ToArray();
                 _languages = _tables.Select(t => t.LocaleIdentifier.Code.ToUpperInvariant()).ToArray();
                 _locale = Mathf.Clamp(_locale, 0, _tables.Length - 1);
+                _days = DialogueFlow.Days();
+                _dayNames = _days.Select((day, i) => $"{i + 1}일차  ·  {day.Number}").ToArray();
+                _day = Mathf.Clamp(_day, 0, _days.Length - 1);
+                if (_page == TIMES)
+                {
+                    _rows = Array.Empty<DialogueFlow.Row>();
+                    _canvas = null;
+                    return;
+                }
                 if (_page < UI)
                 {
-                    var days = DialogueFlow.Days();
-                    _dayNames = days.Select((day, i) => $"{i + 1}일차  ·  {day.name}").ToArray();
-                    _day = Mathf.Clamp(_day, 0, days.Length - 1);
-                    _rows = new DialogueFlow(_game, days[_day], _page).Rows;
+                    _rows = new DialogueFlow(_game, _days[_day], _page, _times.Nodes(_days[_day])).Rows;
                     _canvas = new DialogueCanvas(_rows, _locale != 0);
                 }
                 else
                 {
                     if (_page == UI) ReadScreens();
+                    else _times.ReadOwners(_days);
                     _rows = _game.SharedData.Entries
                         .Where(e => _page != UI || _screens.ContainsKey(e.Id))
                         .Select(e => new DialogueFlow.Row(-1, e.Key, "", e.Id)).ToArray();
@@ -154,12 +175,57 @@ namespace EyeMaze
             Repaint();
         }
 
+        /// <summary>선택한 사건을 유지하고 단계 stage의 시간 노드가 있는 탭으로 이동해 노드와 연결 동작을 보여 준다.</summary>
+        private void FocusTimeNode(CaseStage stage)
+        {
+            int page = stage == CaseStage.Start ? 0 : stage == CaseStage.FirstReading ? 1 : 2;
+            if (_page != page) Navigate(page);
+            if (_error != null) return;
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                if (!_rows[i].IsTime || _rows[i].Cue != null || _rows[i].Stage != stage) continue;
+                _list = false;
+                Select(i);
+                _canvas.Focus(i);
+                return;
+            }
+        }
+
+        /// <summary>현재 사건의 진행 시각과 수정 여부를 표시하고 누른 단계의 시간 노드로 이동한다.</summary>
+        private void DrawTimeLinks()
+        {
+            CaseDay day = _days[_day];
+            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            {
+                for (CaseStage stage = CaseStage.Start; stage <= CaseStage.AutopsyReceived; stage++)
+                {
+                    string name = DialogueCaseTimes.StageNames[(int)stage];
+                    string mark = _times.ClockChanged(day, stage) ? "*" : "";
+                    DateTime value = _times.Value(day, stage);
+                    string label = $"{name}  {value:HH:mm}{mark}";
+                    string tooltip = $"{name}  {value:yyyy-MM-dd HH:mm}  ·  시간 노드로 이동";
+                    bool active = Current != null && Current.IsTime && Current.Cue == null && Current.Stage == stage;
+                    if (GUILayout.Toggle(active, new GUIContent(label, tooltip), EditorStyles.toolbarButton) == active)
+                        continue;
+                    FocusTimeNode(stage);
+                    GUIUtility.ExitGUI();
+                }
+            }
+        }
+
         /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 언어별 Game 표를 일괄 저장한다.</summary>
         public override void SaveChanges()
         {
-            if (_changes.Count == 0) return;
-            int count = _changes.Count;
-            string error = _changes.Validate(_tables[0], out long id);
+            if (ChangeCount == 0) return;
+            int count = ChangeCount;
+            string error = _times.Validate(_game);
+            if (error != null)
+            {
+                Navigate(TIMES);
+                EditorUtility.DisplayDialog("저장할 수 없습니다", error, "확인");
+                return;
+            }
+            error = _changes.Validate(_tables[0], out long id);
             if (error != null)
             {
                 Navigate(CHANGES);
@@ -167,16 +233,18 @@ namespace EyeMaze
                 EditorUtility.DisplayDialog("저장할 수 없습니다", error, "확인");
                 return;
             }
-            _changes.Save();
+            if (_changes.Count > 0) _changes.Save();
+            _times.Save();
             base.SaveChanges();
             if (_page == CHANGES) _selected = -1;
-            ShowNotification(new GUIContent($"Game 표에 {count}개 저장 완료"));
+            ShowNotification(new GUIContent($"{count}개 변경 저장 완료"));
         }
 
         /// <summary>창 닫기에서 버리기를 선택하면 모든 초안을 폐기한다.</summary>
         public override void DiscardChanges()
         {
             _changes.Clear();
+            _times.Clear();
             base.DiscardChanges();
         }
 
@@ -185,7 +253,7 @@ namespace EyeMaze
             if (_game == null && _error == null) Reload();
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
-                int page = GUILayout.Toolbar(_page, Pages, EditorStyles.toolbarButton, GUILayout.Width(488));
+                int page = GUILayout.Toolbar(_page, Pages, EditorStyles.toolbarButton, GUILayout.Width(570));
                 if (page != _page)
                 {
                     GUIUtility.keyboardControl = 0;
@@ -199,9 +267,9 @@ namespace EyeMaze
                     Reload();
                     GUIUtility.ExitGUI();
                 }
-                using (new EditorGUI.DisabledScope(_changes.Count == 0 || _error != null))
+                using (new EditorGUI.DisabledScope(ChangeCount == 0 || _error != null))
                 {
-                    if (GUILayout.Button($"전체 저장  ({_changes.Count})   Ctrl+S", EditorStyles.toolbarButton, GUILayout.Width(165)))
+                    if (GUILayout.Button($"전체 저장  ({ChangeCount})   Ctrl+S", EditorStyles.toolbarButton, GUILayout.Width(165)))
                     {
                         SaveChanges();
                         GUIUtility.ExitGUI();
@@ -219,11 +287,23 @@ namespace EyeMaze
                 Event.current.Use();
                 GUIUtility.ExitGUI();
             }
+            if (_page == TIMES)
+            {
+                _day = _times.Draw(_days, _day, _tables, _changes, DrawAddedClocks);
+                hasUnsavedChanges = ChangeCount > 0;
+                return;
+            }
+            if (_page == CHANGES && _times.Count > 0 && GUILayout.Button($"사건 일시 {_times.Count}건 변경  ·  사건 시간에서 확인"))
+            {
+                Navigate(TIMES);
+                GUIUtility.ExitGUI();
+            }
             using (new EditorGUILayout.HorizontalScope())
             {
                 using (new EditorGUILayout.VerticalScope(GUILayout.Width(position.width - Mathf.Clamp(position.width * 0.31f, 330, 480))))
                 {
                     DrawTools();
+                    if (_canvas != null) DrawTimeLinks();
                     if (_canvas == null || _list) DrawList();
                     else
                     {
@@ -235,7 +315,7 @@ namespace EyeMaze
                             GUIUtility.ExitGUI();
                         }
                         if (Event.current.type == EventType.Used) Repaint();
-                        GUILayout.Label("휠 확대 · 빈 곳 이동 · 카드 드래그 배치 · 두 번 클릭 집중 · 보라색 우회 경로", EditorStyles.centeredGreyMiniLabel);
+                        GUILayout.Label("휠 확대 · 카드 드래그 · 두 번 클릭 집중 · 청록색 시간 수정 · 보라색 우회", EditorStyles.centeredGreyMiniLabel);
                     }
                 }
                 using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
@@ -248,15 +328,21 @@ namespace EyeMaze
         {
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
-                if (_canvas != null)
+                if (_canvas != null || _page == ALL || _page == CHANGES)
                 {
+                    if (_canvas == null) GUILayout.Label("미리보기", EditorStyles.miniLabel);
                     int day = EditorGUILayout.Popup(_day, _dayNames, EditorStyles.toolbarPopup, GUILayout.Width(140));
                     if (day != _day)
                     {
                         _day = day;
-                        Navigate(_page);
+                        if (_canvas != null) Navigate(_page);
                         GUIUtility.ExitGUI();
                     }
+                    if (_canvas == null)
+                        _previewStage = (CaseStage)EditorGUILayout.Popup((int)_previewStage, DialogueCaseTimes.StageNames, EditorStyles.toolbarPopup, GUILayout.Width(108));
+                }
+                if (_canvas != null)
+                {
                     if (GUILayout.Button(_list ? "도표" : "목록", EditorStyles.toolbarButton))
                     {
                         _list = !_list;
@@ -298,12 +384,96 @@ namespace EyeMaze
         /// <summary>주어진 행의 한국어 초안과 선택한 비교 언어의 초안을 카드용으로 반환한다.</summary>
         private string[] CardText(int index)
         {
+            var row = _rows[index];
+            if (row.IsTime)
+            {
+                CaseDay day = _days[_day];
+                string mark = _times.ClockChanged(day, row.Stage, row.Cue) ? " *" : "";
+                string current = $"{_times.Value(day, row.Stage, row.Cue):yyyy-MM-dd HH:mm}{mark}";
+                if (row.Cue == null && row.Stage == CaseStage.Start) return new[] { current };
+                DateTime before = row.Cue != null ? _times.Value(day, row.Stage, _rows[row.Parent].PreviousCue) :
+                    _times.Value(day, row.Stage - 1);
+                return new[] { $"{before:yyyy-MM-dd HH:mm}", "→ " + current };
+            }
             long id = _rows[index].Id;
             if (id == 0) return Array.Empty<string>();
-            string ko = (_changes.Changed(id) ? "* " : "") + "KO    " + _changes.Text(_tables[0], id);
+            string ko = (_changes.Changed(id) ? "* " : "") + "KO    " + Preview(_tables[0], _rows[index], _changes.Text(_tables[0], id));
             if (_locale == 0) return new[] { ko };
             string other = _changes.Text(Table, id);
-            return new[] { ko, _languages[_locale] + "    " + (other == "" ? "미번역" : other) };
+            return new[] { ko, _languages[_locale] + "    " + (other == "" ? "미번역" : Preview(Table, _rows[index], other)) };
+        }
+
+        /// <summary>문구 row에 연결된 사건과 단계, 언어 table에 맞춰 text의 날짜 및 시각 표식을 바꾼 문구를 반환한다.</summary>
+        private string Preview(StringTable table, DialogueFlow.Row row, string text)
+        {
+            if (!text.Contains(CaseTime.DATE_TOKEN) && !text.Contains(CaseTime.TIME_TOKEN)) return text;
+            bool list = _page == ALL || _page == CHANGES;
+            CaseDay day = list ? _times.Owner(row.Id, _days[_day]) : _days[_day];
+            string cue = null;
+            if (!list && row.Cue != null)
+                cue = _times.Nodes(day).Any(node => node.Point == row.Cue) ? row.Cue : row.PreviousCue;
+            return _times.Preview(day, table, _changes, list ? _previewStage : row.Stage, cue).Expand(text);
+        }
+
+        /// <summary>대사 지점 cue로 도표를 열고 selectClock에 따라 시간 노드나 원본 대사를 선택한다.</summary>
+        private void FocusCue(int page, string cue, bool selectClock)
+        {
+            Navigate(page);
+            if (_error != null) return;
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                if (_rows[i].Cue != cue || _rows[i].IsTime != selectClock) continue;
+                Select(i);
+                _canvas.Focus(i);
+                return;
+            }
+        }
+
+        /// <summary>사건 day의 추가 노드를 대사 순서로 표시하고 누른 지점의 도표와 시각 편집창을 연다.</summary>
+        private void DrawAddedClocks(CaseDay day)
+        {
+            var nodes = _times.Nodes(day);
+            if (nodes.Count == 0) return;
+            if (_clockListDay != day || _clockListNodes != nodes)
+            {
+                _clockList.Clear();
+                for (int page = 0; page < UI; page++)
+                {
+                    var rows = new DialogueFlow(_game, day, page, nodes).Rows;
+                    foreach (var row in rows)
+                    {
+                        if (!row.IsTime || row.Cue == null) continue;
+                        string title = rows[row.Parent].Title;
+                        if (page == 1) title = (row.Cue.StartsWith("case.field.") ? "현장팀" : "감식반") + "  ·  " + title;
+                        _clockList.Add((page, row, title));
+                    }
+                }
+                _clockListDay = day;
+                _clockListNodes = nodes;
+            }
+            GUILayout.Space(10);
+            GUILayout.Label("추가한 시간 노드  ·  누르면 해당 대사로 이동", EditorStyles.boldLabel);
+            foreach (var item in _clockList)
+            {
+                var row = item.row;
+                string mark = _times.ClockChanged(day, row.Stage, row.Cue) ? " *" : "";
+                if (!GUILayout.Button($"{_times.Value(day, row.Stage, row.Cue):yyyy-MM-dd HH:mm}{mark}    {Pages[item.page]}   /   {item.title}")) continue;
+                _day = Array.IndexOf(_days, day);
+                FocusCue(item.page, row.Cue, true);
+                GUIUtility.ExitGUI();
+            }
+        }
+
+        /// <summary>선택된 대사 row에서 시각 연결을 열거나 이전 시각을 초기값으로 새 노드를 붙인다.</summary>
+        private void DrawCueButton(DialogueFlow.Row row)
+        {
+            CaseDay day = _days[_day];
+            bool exists = _times.Nodes(day).Any(node => node.Point == row.Cue);
+            string label = exists ? $"연결한 시간 노드 열기   {_times.Value(day, row.Stage, row.Cue):yyyy-MM-dd HH:mm}" : "+ 시간 노드 추가";
+            if (!GUILayout.Button(label, GUILayout.Height(26))) return;
+            if (!exists) _times.SetNode(day, row.Cue, _times.Value(day, row.Stage, row.PreviousCue));
+            FocusCue(_page, row.Cue, true);
+            GUIUtility.ExitGUI();
         }
 
         /// <summary>검색과 화면 필터를 적용해 키와 언어별 문구를 선택할 수 있는 목록을 그린다.</summary>
@@ -382,6 +552,38 @@ namespace EyeMaze
             _detailsScroll = EditorGUILayout.BeginScrollView(_detailsScroll);
             GUILayout.Space(6);
             GUILayout.Label(row.Title, EditorStyles.boldLabel);
+            if (row.IsTime)
+            {
+                _times.DrawTimeNode(_days[_day], _rows[row.Parent], _tables, _changes);
+                hasUnsavedChanges = ChangeCount > 0;
+                if (GUI.changed) Repaint();
+                if (GUILayout.Button("연결된 동작  ·  " + _rows[row.Parent].Title))
+                {
+                    _list = false;
+                    Select(row.Parent);
+                    _canvas.Focus(row.Parent);
+                    GUIUtility.ExitGUI();
+                }
+                if (GUILayout.Button("사건별 시간표 열기"))
+                {
+                    Navigate(TIMES);
+                    GUIUtility.ExitGUI();
+                }
+                if (row.Cue != null && GUILayout.Button("이 시간 노드 삭제"))
+                {
+                    _times.SetNode(_days[_day], row.Cue, null);
+                    FocusCue(_page, row.Cue, false);
+                    GUIUtility.ExitGUI();
+                }
+                EditorGUILayout.EndScrollView();
+                return;
+            }
+            if (row.Cue != null) DrawCueButton(row);
+            if (_page < UI && GUILayout.Button($"기본 시간 수정  ·  {DialogueCaseTimes.StageNames[(int)row.Stage]}   {_times.Value(_days[_day], row.Stage):yyyy-MM-dd HH:mm}"))
+            {
+                FocusTimeNode(row.Stage);
+                GUIUtility.ExitGUI();
+            }
             if (!string.IsNullOrEmpty(row.Method) && GUILayout.Button(row.Method + "()   ↗", GUILayout.Height(24))) OpenMethod(row.Method);
             if (row.Id != 0)
             {
@@ -405,17 +607,27 @@ namespace EyeMaze
                             {
                                 GUIUtility.keyboardControl = 0;
                                 _changes.Revert(table, row.Id);
-                                hasUnsavedChanges = _changes.Count > 0;
+                                hasUnsavedChanges = ChangeCount > 0;
                                 GUIUtility.ExitGUI();
                             }
                         }
                     }
                     string value = EditorGUILayout.TextArea(text, style, GUILayout.MinHeight(86));
+                    if (row.UsesCaseTime)
+                    {
+                        using (new EditorGUILayout.HorizontalScope())
+                        {
+                            if (GUILayout.Button("날짜 추가  [date]", EditorStyles.miniButton)) value += CaseTime.DATE_TOKEN;
+                            if (GUILayout.Button("시각 추가  [time]", EditorStyles.miniButton)) value += CaseTime.TIME_TOKEN;
+                        }
+                    }
                     if (value != text)
                     {
                         _changes.Set(table, row.Id, value);
-                        hasUnsavedChanges = _changes.Count > 0;
+                        hasUnsavedChanges = ChangeCount > 0;
                     }
+                    string preview = Preview(table, row, value);
+                    if (preview != value) EditorGUILayout.HelpBox(preview, MessageType.None);
                 }
                 EditorGUILayout.HelpBox("같은 키를 쓰는 모든 화면에 반영됩니다. 수정 내역에서 검토한 뒤 전체 저장하세요.", MessageType.Info);
             }

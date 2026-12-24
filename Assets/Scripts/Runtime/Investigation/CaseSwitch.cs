@@ -28,6 +28,9 @@ namespace EyeMaze
         // 연출이나 보고가 끝나기 전에 눈이 바뀌면 결과가 다른 눈에 남으므로 그동안은 바꾸지 못하게 한다.
         internal bool Locked => !_handover.LensReady || _messenger.InBriefing || _reader.Searching || _identity.Busy || _puzzle.Busy;
 
+        /// <summary>인계가 끝나 옵토그래퍼로 판독할 수 있는지</summary>
+        internal bool LensReady => _handover.LensReady;
+
         /// <summary>번호 index의 눈으로 바꾸고 모든 화면에 그 눈의 진행 상태를 되살린다. 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>
         internal void Select(int index)
         {

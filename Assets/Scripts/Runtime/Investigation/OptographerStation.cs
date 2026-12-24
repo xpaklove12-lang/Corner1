@@ -27,7 +27,6 @@ namespace EyeMaze
         private float _seatFov;
         private View _current;
         private View _destination;
-        private View _returnView;
         private float _elapsed;
         private Vector3 _startPosition;
         private Quaternion _startRotation;
@@ -41,6 +40,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _zoomHint;
         [SerializeField] private GraphicRaycaster _screenInput;
         [SerializeField] private GameObject _screenPreview;
+        [SerializeField] private OptographerAperture _aperture = new OptographerAperture();
 
         [Header("책상 조작 안내")]
         [SerializeField] private DeskHighlightSettings _highlights;
@@ -72,6 +72,7 @@ namespace EyeMaze
             _seatPosition = _lensCamera.transform.position;
             _seatRotation = _lensCamera.transform.rotation;
             _seatFov = _lensCamera.fieldOfView;
+            _aperture.Bind(_lensInput.transform);
         }
 
         void Start()
@@ -228,14 +229,22 @@ namespace EyeMaze
             return (_seatPosition, _seatRotation, _seatFov);
         }
 
-        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 목적지에 도착하면 해당 입력을 연다.</summary>
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 렌즈 접근 시 조리개까지 열린 뒤 입력을 허용한다.</summary>
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
             bool arrived = _elapsed >= _moveTime;
             float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
             var to = _approachLens ? LensFraming() : Framing(_destination);
-            if (_approachLens) _puzzle.Scope.FollowApproach(t);
+            if (_approachLens)
+            {
+                _puzzle.Scope.FollowApproach(t);
+                arrived &= _aperture.Open(_elapsed, _moveTime);
+            }
+            else if (_destination == View.Monitor || _destination == View.Seat)
+            {
+                _aperture.Close(t);
+            }
             _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_startPosition, to.position, t),
                 Quaternion.Slerp(_startRotation, to.rotation, t));
             _lensCamera.fieldOfView = Mathf.Lerp(_startFov, to.fov, t);
@@ -288,8 +297,12 @@ namespace EyeMaze
             _destination = destination;
             _elapsed = 0f;
             EnableControls(false);
-            // 렌즈로 바로 다가갈 때도 직접 확대할 때와 같은 소리를 낸다.
-            if (_approachLens) _puzzle.PlayScopeOpen();
+            if (_approachLens)
+            {
+                _puzzle.PrepareReading();
+                _aperture.Open(0f, _moveTime);
+                _puzzle.PlayScopeOpen();
+            }
             if (_current == destination) EnableControls(destination == View.Device || destination == View.Scope);
         }
 
@@ -300,12 +313,11 @@ namespace EyeMaze
             MoveTo(_current == View.Seat ? View.Device : View.Seat);
         }
 
-        /// <summary>사진이나 창을 열 때 이전 구도를 보관하고 팀의 단말 화면과 열람 기능을 활성화한다.</summary>
+        /// <summary>사진이나 창을 열 때 모니터로 이동하고 도착하면 단말 입력과 기록 열람을 활성화한다.</summary>
         internal void UseComputer()
         {
             if (_current != View.Monitor)
             {
-                _returnView = _current;
                 if (_puzzle.InScope) _puzzle.Scope.ResetZoom();
                 MoveTo(View.Monitor);
                 return;
@@ -315,19 +327,18 @@ namespace EyeMaze
             _browser.enabled = true;
         }
 
-        /// <summary>현재 위치를 기억하고 모니터 앞으로 이동해 인계 또는 열려 있던 창을 복원한다.</summary>
+        /// <summary>카메라가 멈춰 있고 렌즈와 단말이 닫혀 있으면 모니터 앞으로 이동한다.</summary>
         public void Communicate()
         {
             if (_current != _destination || _puzzle.InScope || DesktopReady) return;
-            _returnView = _current;
             MoveTo(View.Monitor);
         }
 
-        /// <summary>openScope가 참이면 렌즈 앞에 현재 판을 표시하고 그 외에는 이전 구도로 돌아간다.</summary>
+        /// <summary>단말 입력을 끄고 openScope가 참이면 판독 렌즈로, 거짓이면 책상 전경으로 이동한다.</summary>
         internal void Resume(bool openScope = false)
         {
             _screenInput.enabled = false;
-            MoveTo(openScope ? View.Scope : _returnView);
+            MoveTo(openScope ? View.Scope : View.Seat);
         }
     }
 }

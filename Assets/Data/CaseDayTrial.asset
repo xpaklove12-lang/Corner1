@@ -17,11 +17,38 @@ MonoBehaviour:
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
   _others:
   - {fileID: 11400000, guid: 309f1eda7a7eb52479d402a97b14cbb3, type: 2}
+  _year: 2002
+  _month: 1
+  _day: 11
+  _hour: 9
+  _minute: 0
+  _schedule:
+    _firstReading:
+      _hour: 9
+      _minute: 15
+    _dispatch:
+      _hour: 10
+      _minute: 0
+    _discovery:
+      _hour: 10
+      _minute: 30
+    _autopsyReceived:
+      _hour: 11
+      _minute: 0
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
       m_KeyId: 56524434944000
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _clockFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 250510000000003
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -357,6 +384,25 @@ MonoBehaviour:
         m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
       m_TableEntryReference:
         m_KeyId: 4095049896
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.external
+    _file:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 384588322275328
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 384588439715840
         m_Key:
       m_FallbackState: 0
       m_WaitForCompletion: 0

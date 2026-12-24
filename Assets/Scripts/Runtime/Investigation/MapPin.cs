@@ -22,7 +22,7 @@ namespace EyeMaze
         [SerializeField] private Sprite _picked;
         [SerializeField] private Sprite _rejected;
         [SerializeField] private Sprite _searched;
-        [Tooltip("시신을 찾은 뒤 나머지 핀의 진하기")]
+        [Tooltip("후보에서 빠진 핀과 시신을 찾은 뒤 나머지 핀의 진하기")]
         [SerializeField, Range(0f, 1f)] private float _fadedAlpha = 0.35f;
 
         [Header("움직임")]

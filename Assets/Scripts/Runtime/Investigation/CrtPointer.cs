@@ -108,6 +108,7 @@ namespace EyeMaze
             if (target == null) return Shape.Arrow;
             Selectable control = target.GetComponentInParent<Selectable>();
             if (control == null || !control.isActiveAndEnabled || !control.IsInteractable()) return Shape.Arrow;
+            if (control is CrtDocumentField) return Shape.Text;
             if (control is TMP_InputField field) return field.readOnly ? Shape.Arrow : Shape.Text;
             if (!(control is Button button) || _workspace == null || button == _workspace.BackgroundButton)
                 return Shape.Arrow;

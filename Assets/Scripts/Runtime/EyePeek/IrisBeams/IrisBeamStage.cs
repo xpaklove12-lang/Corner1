@@ -92,7 +92,7 @@ namespace EyeMaze
                     Distance(opposite, _prismSector + maze.ShownTurn(ring)) <= halfWidth)
                     return new IrisBeamPath(origin, PrismPoint(maze), split: true);
                 if (visible && HasDeflector && AtDeflector(maze, ring, opposite, halfWidth))
-                    return new IrisBeamPath(origin, -direction * maze.RingMidRadius(ring));
+                    return TraceBend(maze, origin, halfWidth, goalRadius);
                 if (Blocked(maze, ring, opposite, halfWidth))
                     return new IrisBeamPath(origin, -direction * maze.RingMidRadius(ring));
             }

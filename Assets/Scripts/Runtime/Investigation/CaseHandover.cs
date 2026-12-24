@@ -1,5 +1,5 @@
-using UnityEngine.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
 
 using TMPro;
 
@@ -32,6 +32,7 @@ namespace EyeMaze
         private bool _started;
         private bool _typing;
         private float _elapsed;
+        private System.DateTime _messageTime;
 
         // 인계 대화는 눈이 여럿이어도 그날의 첫 사건 글을 쓴다.
         private CaseDay Day => _reader.Today;
@@ -44,7 +45,7 @@ namespace EyeMaze
         /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
         internal void Prepare()
         {
-            _previewMessage.text = _textInvite.GetLocalizedString();
+            _previewMessage.text = Day.Text(_textInvite);
             _messenger.PrepareHandover(_previewMessage.text);
         }
 
@@ -56,9 +57,9 @@ namespace EyeMaze
                 Prepare();
                 return;
             }
-            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Messages[_sent].GetLocalizedString();
+            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Text(Day.Messages[_sent], _messageTime);
             if (!ProfileReceived)
-                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Answers[_sent].GetLocalizedString(),
+                _messenger.ShowReply(_typing ? _previewMessage.text : ReplyText(),
                     _typing);
             else _messenger.RefreshLens(!ReceivingLens);
         }
@@ -71,6 +72,9 @@ namespace EyeMaze
             ReceivePage();
         }
 
+        /// <summary>현재 답장 순번에 연결된 발신 시각을 미리 적용한 문구를 반환한다.</summary>
+        private string ReplyText() => Day.Text(Day.Answers[_sent], Day.ClockAt(ClockCue.Answer(_sent), _reader.ClockOf(Day)));
+
         /// <summary>보낸 답장 수에 맞는 연락을 강연수 대화에 추가하고 수신 뒤 다음 동작을 준비한다.</summary>
         private void ReceivePage()
         {
@@ -81,17 +85,19 @@ namespace EyeMaze
             _messenger.ReceiveLines(message, () =>
             {
                 _typing = false;
-                _previewMessage.text = message.GetLocalizedString();
+                _messageTime = _reader.ClockOf(Day);
+                _previewMessage.text = Day.Text(message, _messageTime);
                 if (_sent < Day.Replies)
                 {
-                    _messenger.ShowReply(Day.Answers[_sent].GetLocalizedString(), false);
+                    _messenger.ShowReply(ReplyText(), false);
                     return;
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                if (Day.SendsProfile) _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                _reader.ApplyCue(Day, ClockCue.LENS);
                 _messenger.ShowLens();
-            });
+            }, cue: ClockCue.Message(_sent));
         }
 
         /// <summary>창 표시와 무관하게 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
@@ -122,6 +128,7 @@ namespace EyeMaze
             if (ProfileReceived)
             {
                 if (_elapsed < _receiveSeconds) return;
+                _reader.ApplyCue(Day, ClockCue.FINISH);
                 _preview.SetActive(false);
                 _previewTask.SetActive(false);
                 _display.SetActive(true);
@@ -131,7 +138,7 @@ namespace EyeMaze
                 _desktop.Open(-1);
                 return;
             }
-            _messenger.AppendReply(Day.Answers[_sent]);
+            _messenger.AppendReply(Day.Answers[_sent], cue: ClockCue.Answer(_sent));
             _sent++;
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();

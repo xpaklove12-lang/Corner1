@@ -131,9 +131,9 @@ namespace EyeMaze
                 Arrow(wall, (exit - wall).normalized, BEND_RADIUS, Color.white);
                 for (int i = 0; i < _dial.RayCount; i++)
                 {
-                    if (!_dial.Rays[i].Bend.HasValue) continue;
-                    Contact(wall - (exit - wall).normalized * BEND_RADIUS, Connected);
-                    break;
+                    IrisBeamPath ray = _dial.Rays[i];
+                    // 빛은 원의 중심에서 꺾이므로 들어온 쪽 테두리에 닿은 자리를 밝힌다.
+                    if (ray.Bend.HasValue) Contact(wall + (ray.Origin - wall).normalized * BEND_RADIUS, Connected);
                 }
             }
             _mesh = null;

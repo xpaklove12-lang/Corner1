@@ -13,9 +13,12 @@ namespace EyeMaze
     {
         private const float WIDTH = 300;
         private const float GAP = 52;
+        private const float TIME_WIDTH = 210;
+        private const float TIME_HEIGHT = 80;
         private static readonly Color Gold = new Color(1f, 0.8f, 0.25f);
         private static readonly Color Blue = new Color(0.55f, 0.75f, 1f);
         private static readonly Color Teal = new Color(0.16f, 0.46f, 0.46f);
+        private static readonly Color ClockLine = new Color(0.31f, 0.85f, 0.78f);
 
         private readonly IReadOnlyList<DialogueFlow.Row> _rows;
         private readonly Rect[] _nodes;
@@ -34,21 +37,48 @@ namespace EyeMaze
             if (rows.Count > 0) Place(0, 0, 0, compare);
         }
 
-        /// <summary>자식 경로를 가로로 나누고 부모를 가운데 배치한 뒤 이 경로의 전체 폭을 반환한다.</summary>
+        /// <summary>행 index부터 대사를 아래로, 시간 노드는 오른쪽으로 배치하고 두 갈래가 차지한 전체 폭을 반환한다.</summary>
         private float Place(int index, float x, float y, bool compare)
         {
             var row = _rows[index];
             float height = row.Branch ? 40 : row.Id == 0 ? 65 : compare ? 152 : 100;
             float width = 0;
+            int clock = -1;
+            int first = -1;
+            int last = -1;
             for (int i = index + 1; i < _rows.Count; i++)
             {
                 if (_rows[i].Parent != index) continue;
+                if (_rows[i].IsTime)
+                {
+                    clock = i;
+                    continue;
+                }
+                if (first < 0) first = i;
+                last = i;
                 if (width > 0) width += GAP;
                 width += Place(i, x + width, y + height + GAP, compare);
             }
-            width = Mathf.Max(width, WIDTH);
-            _nodes[index] = new Rect(x + (width - WIDTH) / 2, y, WIDTH, height);
-            return width;
+            float left = first < 0 ? x : (_nodes[first].x + _nodes[last].x) / 2;
+            _nodes[index] = new Rect(left, y, WIDTH, height);
+            if (clock < 0) return Mathf.Max(width, WIDTH);
+
+            _nodes[clock] = new Rect(left + WIDTH + GAP, y + (height - TIME_HEIGHT) / 2, TIME_WIDTH, TIME_HEIGHT);
+            return Mathf.Max(width, _nodes[clock].xMax - x);
+        }
+
+        /// <summary>행 index와 연결된 시간 노드가 화면에 함께 들어오면 두 노드의 중심을, 아니면 선택한 행의 중심을 반환한다.</summary>
+        private Vector2 FocusPoint(int index)
+        {
+            int other = _rows[index].IsTime ? _rows[index].Parent : index + 1;
+            Rect node = _nodes[index];
+            if (other >= _rows.Count || (!_rows[index].IsTime && (!_rows[other].IsTime || _rows[other].Parent != index)))
+                return node.center;
+            Rect pair = _nodes[other];
+            Vector2 min = Vector2.Min(node.min, pair.min);
+            Vector2 max = Vector2.Max(node.max, pair.max);
+            Vector2 size = (max - min) * _zoom;
+            return size.x + 20 <= _size.x && size.y + 20 <= _size.y ? (min + max) / 2 : node.center;
         }
 
         /// <summary>지정한 행을 읽을 수 있는 배율로 화면 중앙에 표시하도록 예약한다.</summary>
@@ -74,12 +104,12 @@ namespace EyeMaze
             if (area.width > 10 && area.height > 10)
             {
                 _size = area.size;
-                if (_center) _pan = new Vector2(area.width / 2 - _nodes[0].center.x * _zoom, 32);
+                if (_center) _pan = new Vector2(area.width / 2 - FocusPoint(0).x * _zoom, 32);
                 _center = false;
                 if (_focus >= 0 && _focus < _nodes.Length)
                 {
                     _zoom = Mathf.Max(_zoom, 0.86f);
-                    _pan = area.size / 2 - _nodes[_focus].center * _zoom;
+                    _pan = area.size / 2 - FocusPoint(_focus) * _zoom;
                     _focus = -1;
                 }
             }
@@ -153,6 +183,11 @@ namespace EyeMaze
         {
             Rect a = ScreenRect(from);
             Rect b = ScreenRect(to);
+            if (_rows[to].IsTime)
+            {
+                ClockEdge(a, b, selected == from || selected == to);
+                return;
+            }
             bool up = a.y > b.y;
             Vector2 dir = side ? (up ? Vector2.left : Vector2.right) : Vector2.up;
             Vector2 start = side ? a.center + dir * a.width / 2 : new Vector2(a.center.x, a.yMax);
@@ -166,12 +201,29 @@ namespace EyeMaze
                 Handles.DrawAAConvexPolygon(end, end + back + normal, end + back - normal);
         }
 
+        /// <summary>동작 source에서 시간 노드 target의 가까운 옆면까지 연결선을 그리고 selected이면 강조한다.</summary>
+        private void ClockEdge(Rect source, Rect target, bool selected)
+        {
+            Vector2 direction = target.center.x >= source.center.x ? Vector2.right : Vector2.left;
+            Vector2 start = source.center + direction * source.width / 2;
+            Vector2 end = target.center - direction * target.width / 2;
+            Vector2 tangent = direction * Mathf.Max(22 * _zoom, Mathf.Abs(end.x - start.x) * 0.45f);
+            Color color = selected ? Gold : ClockLine;
+            Handles.DrawBezier(start, end, start + tangent, end - tangent, color, null, 2.5f);
+            using (new Handles.DrawingScope(color))
+            {
+                Handles.DrawSolidDisc(start, Vector3.forward, 4 * _zoom);
+                Vector2 back = end - direction * 9 * _zoom;
+                Handles.DrawAAConvexPolygon(end, back + Vector2.up * 5 * _zoom, back - Vector2.up * 5 * _zoom);
+            }
+        }
+
         /// <summary>행과 언어별 문구를 사용해 머리글, 원문, 번역과 연결 이벤트를 그린다.</summary>
         private void Card(int index, string[] lines, bool selected)
         {
             Rect rect = ScreenRect(index);
             var row = _rows[index];
-            Color header = row.Branch ? new Color(0.74f, 0.38f, 0.08f) : row.Id == 0 ? Teal :
+            Color header = row.IsTime ? new Color(0.08f, 0.39f, 0.36f) : row.Branch ? new Color(0.74f, 0.38f, 0.08f) : row.Id == 0 ? Teal :
                 row.Title.Contains("수사관") ? new Color(0.24f, 0.46f, 0.28f) : new Color(0.22f, 0.36f, 0.58f);
             if (selected) EditorGUI.DrawRect(new Rect(rect.x - 2, rect.y - 2, rect.width + 4, rect.height + 4), Gold);
             EditorGUI.DrawRect(rect, new Color(0.22f, 0.22f, 0.24f));
@@ -181,6 +233,22 @@ namespace EyeMaze
             Rect label = new Rect(rect.x + 9 * _zoom, rect.y, rect.width - 18 * _zoom, (row.Branch ? 40 : 27) * _zoom);
             GUI.Label(label, row.Title, style);
             if (row.Branch) return;
+            if (row.IsTime)
+            {
+                label.y += 29 * _zoom;
+                label.height = (lines.Length == 1 ? 48 : 23) * _zoom;
+                style.alignment = TextAnchor.MiddleCenter;
+                if (lines.Length > 1)
+                {
+                    style.fontSize = Mathf.RoundToInt(12 * _zoom);
+                    GUI.Label(label, lines[0], style);
+                    label.y += label.height;
+                }
+                style.fontSize = Mathf.RoundToInt(15 * _zoom);
+                style.normal.textColor = ClockLine;
+                GUI.Label(label, lines[lines.Length - 1], style);
+                return;
+            }
             style.fontStyle = FontStyle.Normal;
             style.wordWrap = true;
             style.alignment = TextAnchor.UpperLeft;
