@@ -136,21 +136,9 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>
-        /// Unity 자산에 저장된 표의 행을 이름 있는 CSV 행으로 바꾼다.
-        /// asset의 Columns와 Rows를 사용하며, 행 목록을 반환한다.
-        /// </summary>
-        public static List<Row> Read(GameDataTable asset, List<string> errors)
-        {
-            var rows = new List<Row>();
-            if (asset == null || asset.Columns.Count == 0) return rows;
-            var columns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < asset.Columns.Count; i++)
-                if (!string.IsNullOrWhiteSpace(asset.Columns[i]) && !columns.ContainsKey(asset.Columns[i])) columns.Add(asset.Columns[i], i);
-            for (int i = 0; i < asset.Rows.Count; i++)
-                rows.Add(new Row(columns, new List<string>(asset.Rows[i].Cells), i + 2));
-            return rows;
-        }
+        /// <summary>대사 표를 읽어 공통 설정과 문구 키를 가진 행 목록을 반환한다.</summary>
+        public static List<Row> Read(GameDataTable asset, List<string> errors) =>
+            asset != null && asset.IsAssigned ? asset.Read() : new List<Row>();
 
 #if UNITY_EDITOR
         /// <summary>

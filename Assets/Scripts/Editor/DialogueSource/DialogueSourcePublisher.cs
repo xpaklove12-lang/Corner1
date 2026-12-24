@@ -1,31 +1,18 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
 
 using UnityEditor;
 using UnityEditor.Localization;
-using UnityEngine;
 using UnityEngine.Localization.Tables;
 
 namespace EyeMaze
 {
-    /// <summary>
-    /// Markdown 대사 문서를 검사하고 게임이 읽는 대사 자산으로 반영한다.
-    /// 생성한 자산을 게임의 대화, 결말, 필드 대사 파서와 오프닝 장소 선택 규칙으로 검사하고, 오류가 없을 때만 기존 자산 파일의 내용을 바꾼다.
-    /// </summary>
+    /// <summary>공통 표에서 그래프를 읽고 게임 규칙을 확인한 뒤 같은 표에 저장한다.</summary>
     public static class DialogueSourcePublisher
     {
-        public const string SOURCE_FOLDER = "Assets/Data/DialogueSource";
-        public const string DATA_FOLDER = "Assets/Localization/Data";
-        public const string FLAGS_PATH = DATA_FOLDER + "/Flags.asset";
         private const string WAKE_CHOICE_TOKEN = "[choice]";
-        private const string SCENE_CSV_NAME = "Scene";
-
-        /// <summary>씬 문구 파일의 일부 줄만 맡는 UI 형식 문서 이름. 반영하면 문서에 있는 key의 줄만 바꾼다.</summary>
-        private static readonly string[] SCENE_TEXT_DOCUMENTS = { "EyeEvidence" };
 
         private static readonly Regex RowNumber = new Regex(@"(\d+)행");
 
@@ -38,174 +25,156 @@ namespace EyeMaze
             public List<DialogueSourceCsv.Row> Rows = new List<DialogueSourceCsv.Row>();
         }
 
-        /// <summary>문서 이름을 받아 대응하는 대사 자산 경로를 반환한다.</summary>
-        public static string DialoguePath(string name) =>
-            DATA_FOLDER + "/Dialogue_" + (name == "Eye_Delivery" ? "EyeDelivery" : name) + ".asset";
-
-        /// <summary>자산 경로를 받아 연출과 문서가 공유하는 대사 이름을 반환한다.</summary>
-        public static string DialogueName(string path)
-        {
-            string name = Path.GetFileNameWithoutExtension(path).Substring("Dialogue_".Length);
-            return name == "EyeDelivery" ? "Eye_Delivery" : name;
-        }
-
         /// <summary>Game 표에서 한국어 원문을 읽어 편집기와 연출의 기준으로 반환한다.</summary>
         public static StringTable SourceTable =>
             LocalizationEditorSettings.GetStringTableCollection("Game")?.GetTable("ko") as StringTable;
 
-        /// <summary>대사 자산 경로로 흐름과 한국어 원문을 조합해 편집용 행을 반환한다.</summary>
-        public static List<DialogueSourceCsv.Row> ReadDialogue(string path, out List<string> columns)
+        /// <summary>공통 표에 등록된 문서 이름을 모아 대사 전용 여부에 따라 반환한다.</summary>
+        public static List<string> Documents(bool dialogueOnly = false)
         {
-            var data = AssetDatabase.LoadAssetAtPath<GameDataTable>(path);
             var table = SourceTable;
-            columns = data.Columns.ToList();
-            var rows = new List<DialogueSourceCsv.Row>();
-            foreach (var source in data.Rows)
-            {
-                var row = new DialogueSourceCsv.Row();
-                for (int i = 0; i < columns.Count; i++)
-                {
-                    string value = source.Cells[i];
-                    row.Cells[columns[i]] = value.StartsWith("loc:", StringComparison.Ordinal)
-                        ? (table?.GetEntry(value.Substring(4))?.Value ?? "").Replace("\n", "\\n")
-                        : value;
-                }
-                rows.Add(row);
-            }
-            return rows;
+            if (table == null) return new List<string>();
+            return table.SharedData.Entries.Select(entry => entry.Metadata.GetMetadata<DialogueMetadata>())
+                .Where(data => data != null && !string.IsNullOrEmpty(data.Document)
+                    && (!dialogueOnly || (data.Section != "ui" && data.Section != "flag")))
+                .Select(data => data.Document).Distinct().OrderBy(name => name).ToList();
         }
 
-        /// <summary>문서 열과 행을 읽어 검사용 또는 배포용 대사 흐름 자산을 채운다. 표가 있으면 원문을 키로 바꾼다.</summary>
-        private static void Populate(GameDataTable asset, List<string> columns, List<DialogueSourceCsv.Row> rows, StringTable table = null, string name = "")
+        /// <summary>문서 이름으로 공통 설정과 한국어 원문을 모아 편집할 그래프를 반환한다.</summary>
+        public static DialogueSourceDocument Load(string name)
         {
-            var values = new List<IList<string>>();
-            string prefix = "dialogue." + name.ToLowerInvariant() + ".";
-            var available = new Dictionary<string, Queue<string>>();
-            if (table != null && asset.Columns.Contains("text"))
+            var table = SourceTable;
+            var doc = new DialogueSourceDocument();
+            if (table == null) return doc;
+            DialogueSourceEntry entry = null;
+            foreach (var row in DialogueMetadata.Rows(table.SharedData, name))
             {
-                int index = asset.Columns.ToList().IndexOf("text");
-                foreach (var old in asset.Rows)
+                DialogueMetadata data = row.Data;
+                if (!data.Continuation || entry == null || entry.Section != data.Section)
                 {
-                    string cell = old.Cells[index];
-                    if (!cell.StartsWith("loc:", StringComparison.Ordinal)) continue;
-                    string key = cell.Substring(4);
-                    string text = table.GetEntry(key)?.Value ?? "";
-                    if (!available.TryGetValue(text, out var keys)) available[text] = keys = new Queue<string>();
-                    keys.Enqueue(key);
+                    entry = new DialogueSourceEntry
+                    {
+                        Section = data.Section,
+                        Id = DialogueSourceDocument.IsTopSection(data.Section) ? data.Id : "",
+                        SourceLine = data.Order + 1
+                    };
+                    if (data.Section == "ui") entry.Id = row.Key;
+                    foreach (string key in data.Keys) entry.Set(key, data.Get(key));
+                    if (data.Section == "flag")
+                    {
+                        string prefix = "flag." + data.Id + ".";
+                        entry.Set("title", Original(table, prefix + "title"));
+                        entry.Set("voice", Original(table, prefix + "voice"));
+                    }
+                    doc.Entries.Add(entry);
                 }
+                entry.LineKeys.Add(row.Key);
+                string text = Original(table, row.Key);
+                if (text.Length > 0 || data.Continuation) entry.Texts.Add(text);
             }
+            doc.Columns.AddRange(DialogueSourceCsv.ColumnsOf(doc));
+            return doc;
+        }
+
+        /// <summary>표와 키에서 한국어 글을 읽어 편집기 줄바꿈 표기로 반환한다.</summary>
+        private static string Original(StringTable table, string key) =>
+            (table.GetEntry(key)?.Value ?? "").Replace("\n", "\\n");
+
+        /// <summary>표와 키, 편집한 글을 받아 한국어 값의 변경 여부를 반환한다.</summary>
+        private static bool WriteText(StringTable table, string key, string text)
+        {
+            string value = text.Replace("\\n", "\n");
+            if (table.GetEntry(key)?.Value == value) return false;
+            table.AddEntry(key, value);
+            return true;
+        }
+
+        /// <summary>검사를 통과한 문서와 행을 받아 원문과 공통 정보를 저장하고 번역을 유지한다.</summary>
+        private static void SaveDocument(string name, DialogueSourceDocument doc, Check check)
+        {
+            var table = SourceTable;
+            var shared = table.SharedData;
+            var previous = DialogueMetadata.Rows(shared, name).ToDictionary(row => row.Key, row => row.Data);
+            var used = new HashSet<string>();
+            bool textChanged = false;
             int next = 0;
-            foreach (var row in rows)
+            int last = -1;
+            int order = 0;
+            Undo.RecordObjects(new UnityEngine.Object[] { table, shared }, "대사 저장");
+            foreach (var row in check.Rows)
             {
-                var cells = columns.ConvertAll(column => row[column]);
-                if (table != null)
+                var entry = doc.Entries[row.Entry];
+                bool continuation = last == row.Entry;
+                last = row.Entry;
+                if (doc.IsUiDocument && continuation) continue;
+                string key = row.Key;
+                string value = row["text"];
+                if (doc.IsUiDocument)
                 {
-                    string text = row["text"].Replace("\\n", "\n");
-                    string key;
-                    if (available.TryGetValue(text, out var keys) && keys.Count > 0) key = keys.Dequeue();
-                    else
+                    key = entry.Id;
+                    value = string.Join("\\n", entry.Texts);
+                }
+                else if (doc.IsFlagDocument)
+                {
+                    string prefix = "flag." + entry.Id + ".";
+                    key = prefix + "text";
+                }
+                else if (string.IsNullOrEmpty(key) || used.Contains(key))
+                {
+                    do key = "dialogue." + name.ToLowerInvariant() + "." + (next++).ToString("D4");
+                    while (shared.GetEntry(key) != null);
+                }
+                string original = entry.KeyAt(0);
+                if ((doc.IsUiDocument || doc.IsFlagDocument) && original.Length > 0 && original != key && previous.ContainsKey(original))
+                {
+                    if (doc.IsFlagDocument)
                     {
-                        do key = prefix + (next++).ToString("D4");
-                        while (table.SharedData.GetEntry(key) != null);
-                        table.AddEntry(key, text);
+                        string oldPrefix = "flag." + previous[original].Id + ".";
+                        string newPrefix = "flag." + entry.Id + ".";
+                        shared.RenameKey(oldPrefix + "title", newPrefix + "title");
+                        shared.RenameKey(oldPrefix + "voice", newPrefix + "voice");
                     }
-                    cells[columns.IndexOf("text")] = "loc:" + key;
+                    shared.RenameKey(original, key);
+                    previous.Remove(original);
                 }
-                values.Add(cells);
-            }
-            asset.SetData(columns, values);
-        }
-
-        /// <summary>한국어 표와 플래그 규칙을 문서 행과 비교해 덮어쓸 값이 있으면 차이 확인 결과를 반환한다.</summary>
-        private static bool ConfirmSourceChanges(DialogueSourceDocument doc, Check check)
-        {
-            var table = SourceTable;
-            var changes = new List<string>();
-            if (doc.IsUiDocument)
-            {
-                foreach (var group in check.Rows.GroupBy(row => row["key"]))
+                if (doc.IsFlagDocument)
                 {
-                    string next = string.Join("\n", group.Select(row => row["ko"].Replace("\\n", "\n")));
-                    string current = table.GetEntry(group.Key)?.Value;
-                    if (current != null && current != next) changes.Add($"{group.Key}\n- {current}\n+ {next}");
+                    string prefix = "flag." + entry.Id + ".";
+                    textChanged |= WriteText(table, prefix + "title", row["title"]);
+                    textChanged |= WriteText(table, prefix + "voice", row["voice"]);
                 }
-            }
-            else
-            {
-                var flags = AssetDatabase.LoadAssetAtPath<FlagDefinitions>(FLAGS_PATH);
-                var next = check.Rows.ToDictionary(row => row["id"]);
-                foreach (var flag in flags.Definitions)
+                used.Add(key);
+                textChanged |= WriteText(table, key, value);
+                var metadata = shared.GetEntry(key).Metadata;
+                var data = metadata.GetMetadata<DialogueMetadata>();
+                if (data == null)
                 {
-                    if (!next.TryGetValue(flag.Id, out var row))
-                    {
-                        changes.Add("- " + flag.Id);
-                        continue;
-                    }
-                    if (row["condition"] != flag.Condition)
-                        changes.Add($"{flag.Id}\n- {flag.Condition}\n+ {row["condition"]}");
-                    foreach (string field in new[] { "title", "text", "voice" })
-                    {
-                        string key = $"flag.{flag.Id}.{field}";
-                        string current = table.GetEntry(key)?.Value ?? "";
-                        string value = row[field].Replace("\\n", "\n");
-                        if (current != value) changes.Add($"{key}\n- {current}\n+ {value}");
-                    }
+                    data = new DialogueMetadata();
+                    metadata.AddMetadata(data);
                 }
+                var settings = new Dictionary<string, string>();
+                if (!continuation)
+                    foreach (var setting in entry.Settings)
+                        if (!doc.IsFlagDocument || (setting.Key != "title" && setting.Key != "voice"))
+                            settings[setting.Key] = setting.Value;
+                data.Set(name, order++, continuation, entry.Section, doc.IsUiDocument ? key : row["id"], settings);
             }
-            return changes.Count == 0 || DialogueCsvDiffWindow.Confirm("Game", "원문과 규칙에 다음 변경을 반영합니다.", changes);
-        }
-
-        /// <summary>문서와 검사된 행을 받아 게임 자산과 한국어 원문을 갱신하고 번역은 보존한다.</summary>
-        private static void SaveDocument(string path, string name, DialogueSourceDocument doc, Check check)
-        {
-            var table = SourceTable;
-            if (doc.IsUiDocument)
+            // 삭제한 줄은 진행에서 제외하고 기존 번역과 외부 참조 키는 보존한다.
+            foreach (var pair in previous)
+                if (!used.Contains(pair.Key)) shared.GetEntry(pair.Key).Metadata.RemoveMetadata(pair.Value);
+            EditorUtility.SetDirty(shared);
+            AssetDatabase.SaveAssetIfDirty(shared);
+            if (textChanged)
             {
-                foreach (var group in check.Rows.GroupBy(row => row["key"]))
-                    table.AddEntry(group.Key, string.Join("\n", group.Select(row => row["ko"].Replace("\\n", "\n"))));
+                EditorUtility.SetDirty(table);
+                AssetDatabase.SaveAssetIfDirty(table);
             }
-            else if (doc.IsFlagDocument)
-            {
-                var flags = AssetDatabase.LoadAssetAtPath<FlagDefinitions>(FLAGS_PATH);
-                var definitions = new List<FlagDefinitions.Definition>();
-                foreach (var row in check.Rows)
-                {
-                    string id = row["id"];
-                    string prefix = "flag." + id + ".";
-                    foreach (string field in new[] { "title", "text", "voice" })
-                        table.AddEntry(prefix + field, row[field].Replace("\\n", "\n"));
-                    var definition = new FlagDefinitions.Definition();
-                    definition.Set(id, row["condition"], prefix + "title", prefix + "text", prefix + "voice");
-                    definitions.Add(definition);
-                }
-                flags.SetDefinitions(definitions);
-                EditorUtility.SetDirty(flags);
-            }
-            else
-            {
-                var asset = AssetDatabase.LoadAssetAtPath<GameDataTable>(path);
-                if (asset == null)
-                {
-                    asset = ScriptableObject.CreateInstance<GameDataTable>();
-                    AssetDatabase.CreateAsset(asset, path);
-                }
-                Populate(asset, DialogueSourceCsv.ColumnsOf(doc), check.Rows, table, name);
-                EditorUtility.SetDirty(asset);
-            }
-            EditorUtility.SetDirty(table);
-            EditorUtility.SetDirty(table.SharedData);
-            AssetDatabase.SaveAssets();
             FxLineSource.MarkChanged();
-        }
-
-        /// <summary>
-        /// 씬 문구 파일의 일부 줄만 맡는 문서인지 본다.
-        /// mdPath의 파일 이름과 SCENE_TEXT_DOCUMENTS를 사용하며, 씬 문구 문서면 true를 반환한다.
-        /// </summary>
-        public static bool IsSceneTextDocument(string mdPath)
-        {
-            string name = Path.GetFileNameWithoutExtension(mdPath);
-            return Array.Exists(SCENE_TEXT_DOCUMENTS, d => string.Equals(d, name, StringComparison.OrdinalIgnoreCase));
+            Strings.Reload();
+            if (doc.IsFlagDocument) Flags.ReloadDefinitions();
+            DialogueScript.Invalidate();
+            EndingScript.Invalidate();
+            TalkScript.Invalidate();
         }
 
         /// <summary>
@@ -215,7 +184,8 @@ namespace EyeMaze
         public static Check Validate(DialogueSourceDocument doc, string name)
         {
             var check = new Check();
-            DialogueMarkdown.Write(doc, check.Errors);
+            if (doc.Entries.Count == 0)
+                check.Errors.Add(new DialogueSourceIssue { Message = "마지막 항목은 지울 수 없다." });
             check.Rows = DialogueSourceCsv.ToRows(doc);
             check.CsvText = DialogueSourceCsv.Write(DialogueSourceCsv.ColumnsOf(doc), check.Rows);
 
@@ -223,102 +193,65 @@ namespace EyeMaze
             if (doc.IsUiDocument)
             {
                 ValidateUi(check, doc);
-                if (name == SCENE_CSV_NAME) ValidateSceneTexts(check);
+                if (name == "EyeEvidence") ValidateSceneTexts(check);
                 return check;
             }
 
-            var asset = ScriptableObject.CreateInstance<GameDataTable>();
-            asset.name = name;
-            Populate(asset, DialogueSourceCsv.ColumnsOf(doc), check.Rows);
-            try
-            {
-                DialogueScript dialogue = DialogueScript.Parse(asset);
-                AddRuntime(check, "대화", dialogue.Errors);
-                EndingScript ending = EndingScript.Parse(asset);
-                AddRuntime(check, "결말", ending.Errors);
-                foreach (string actor in TalkActors(check.Rows))
-                    AddRuntime(check, $"필드 대사 {actor}", TalkScript.Parse(asset, actor).Errors);
-                CheckEndingTargets(check, doc, ending);
-                CheckDialogueFlow(check, doc);
-            }
-            finally
-            {
-                UnityEngine.Object.DestroyImmediate(asset);
-            }
+            var errors = new List<string>();
+            var asset = new GameDataTable(name, Csv.Parse(check.CsvText.TrimStart('\uFEFF'), errors));
+            AddRuntime(check, "대사", errors);
+            DialogueScript dialogue = DialogueScript.Parse(asset);
+            AddRuntime(check, "대화", dialogue.Errors);
+            EndingScript ending = EndingScript.Parse(asset);
+            AddRuntime(check, "결말", ending.Errors);
+            foreach (string actor in TalkActors(check.Rows))
+                AddRuntime(check, $"필드 대사 {actor}", TalkScript.Parse(asset, actor).Errors);
+            CheckEndingTargets(check, doc, ending);
+            CheckDialogueFlow(check, doc);
             CheckOpening(check);
             return check;
         }
 
-        /// <summary>
-        /// 문서를 검사하고, 오류가 없으면 짝인 대사 자산의 내용을 바꾼다. 다른 곳에서 바뀐 자산을 덮어쓸 때와 오프닝 줄이 바뀔 때는 확인을 받는다.
-        /// mdPath와 doc을 사용하며, 자산과 개인 설정의 해시를 바꾸고 결과를 반환한다. message에는 상태 표시줄에 보일 글을 쓴다.
-        /// </summary>
-        public static Check Publish(string mdPath, DialogueSourceDocument doc, out string message)
+        /// <summary>문서 이름과 그래프를 검사하고 저장 성공 여부와 상태 글을 반환한다.</summary>
+        public static bool Publish(string name, DialogueSourceDocument doc, out Check check, out string message)
         {
-            string name = IsSceneTextDocument(mdPath) ? SCENE_CSV_NAME : Path.GetFileNameWithoutExtension(mdPath);
-            string csvPath = doc.IsUiDocument ? "Game" : doc.IsFlagDocument ? FLAGS_PATH : DialoguePath(name);
-            Check check = Validate(doc, name);
-            if (check.Errors.Count > 0)
+            check = Validate(doc, name);
+            var table = SourceTable;
+            if (table == null) check.Errors.Add(new DialogueSourceIssue { Message = "Game 한국어 표가 없다." });
+            if (table != null && (doc.IsUiDocument || doc.IsFlagDocument))
             {
-                message = $"오류 {check.Errors.Count}건으로 반영하지 않았다. 자산은 그대로다.";
-                return check;
-            }
-
-            if (SourceTable == null || (doc.IsFlagDocument && AssetDatabase.LoadAssetAtPath<FlagDefinitions>(FLAGS_PATH) == null))
-            {
-                message = "Game 한국어 표 또는 플래그 자산이 없다.";
-                check.Errors.Add(new DialogueSourceIssue { Message = message });
-                return check;
-            }
-
-            if ((doc.IsUiDocument || doc.IsFlagDocument) && !ConfirmSourceChanges(doc, check))
-            {
-                message = "반영을 취소했다.";
-                return check;
-            }
-            string current = null;
-            if (!doc.IsFlagDocument && !doc.IsUiDocument && File.Exists(csvPath))
-            {
-                var rows = ReadDialogue(csvPath, out var columns);
-                current = DialogueSourceCsv.Write(columns, rows);
-            }
-            if (current == check.CsvText)
-            {
-                DialogueEditorPrefs.Instance.SetCsvHash(csvPath, DialogueEditorPrefs.HashOf(current));
-                message = "자산이 이미 같은 내용이다.";
-                return check;
-            }
-
-            if (current != null && !ConfirmOverwrite(csvPath, current, check.CsvText))
-            {
-                message = "반영을 취소했다. 자산은 그대로다.";
-                return check;
-            }
-
-            List<string> soundLines = !doc.IsFlagDocument && !doc.IsUiDocument ? WakeLinesMoved(current, check.CsvText) : null;
-            if (soundLines != null)
-            {
-                string text = "오프닝 독백(@wake) 줄의 수나 순서가 바뀌었다. 줄 번호로 붙인 효과음을 확인한다.\n\n" + string.Join("\n", soundLines);
-                check.Warnings.Add(text.Replace("\n\n", " ").Replace("\n", " "));
-                if (!EditorUtility.DisplayDialog("오프닝 효과음 확인", text, "반영", "취소"))
+                var seen = new HashSet<string>();
+                foreach (var entry in doc.Entries)
                 {
-                    message = "반영을 취소했다. 자산은 그대로다.";
-                    return check;
+                    string key = doc.IsFlagDocument ? "flag." + entry.Id + ".text" : entry.Id;
+                    var existing = table.SharedData.GetEntry(key);
+                    bool renamed = entry.KeyAt(0) != key;
+                    string prefix = "flag." + entry.Id + ".";
+                    bool reserved = doc.IsFlagDocument && renamed && (table.SharedData.GetEntry(prefix + "title") != null
+                        || table.SharedData.GetEntry(prefix + "voice") != null);
+                    if (!seen.Add(key) || reserved || (existing != null && (renamed || existing.Metadata.GetMetadata<DialogueMetadata>()?.Document != name)))
+                        check.Errors.Add(new DialogueSourceIssue { Line = entry.SourceLine, Message = $"이미 사용 중인 키다. {key}" });
                 }
             }
-
-            SaveDocument(csvPath, name, doc, check);
-            DialogueEditorPrefs.Instance.SetCsvHash(csvPath, DialogueEditorPrefs.HashOf(check.CsvText));
-            if (doc.IsFlagDocument) Flags.ReloadDefinitions();
-            else if (doc.IsUiDocument) Strings.Reload();
-            else
+            if (check.Errors.Count > 0)
             {
-                DialogueScript.Invalidate();
-                EndingScript.Invalidate();
-                TalkScript.Invalidate();
+                message = $"오류 {check.Errors.Count}건으로 저장하지 않았다.";
+                return false;
             }
-            message = $"{csvPath}에 반영했다 ({check.Rows.Count}줄).";
-            return check;
+            if (!doc.IsFlagDocument && !doc.IsUiDocument)
+            {
+                var before = Load(name);
+                string current = DialogueSourceCsv.Write(before.Columns, DialogueSourceCsv.ToRows(before));
+                var moved = WakeLinesMoved(current, check.CsvText);
+                if (moved != null && !EditorUtility.DisplayDialog("오프닝 효과음 확인", string.Join("\n", moved), "저장", "취소"))
+                {
+                    message = "저장을 취소했다.";
+                    return false;
+                }
+            }
+            SaveDocument(name, doc, check);
+            message = $"Game 표에 저장했다 ({check.Rows.Count}줄).";
+            return true;
         }
 
         /// <summary>
@@ -375,69 +308,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 자산이 마지막 반영 뒤 다른 곳에서 바뀌었는지 보고, 바뀌었으면 달라지는 줄을 보여 주고 덮어쓸지 묻는다.
-        /// csvPath, current, next를 사용하며, 덮어써도 되면 true를 반환한다.
-        /// </summary>
-        private static bool ConfirmOverwrite(string csvPath, string current, string next)
-        {
-            string recorded = DialogueEditorPrefs.Instance.CsvHash(csvPath);
-            if (recorded.Length > 0 && recorded == DialogueEditorPrefs.HashOf(current)) return true;
-
-            List<Csv.Row> a = DialogueSourceCsv.Read(current, new List<string>(), out List<string> aColumns);
-            List<Csv.Row> b = DialogueSourceCsv.Read(next, new List<string>(), out List<string> bColumns);
-            if (DialogueSourceCsv.Compare(a, aColumns, b, bColumns).Count == 0) return true;
-
-            string reason = recorded.Length > 0
-                ? "마지막으로 반영한 뒤 이 자산이 다른 곳에서 바뀌었다. 반영하면 아래의 - 줄이 + 줄로 바뀐다. 자산에서 고친 내용은 Markdown에 들어오지 않는다."
-                : "이 컴퓨터에서 이 자산을 반영한 기록이 없다. 반영하면 아래의 - 줄이 + 줄로 바뀐다. 자산에서 고친 내용은 Markdown에 들어오지 않는다.";
-            return DialogueCsvDiffWindow.Confirm(csvPath, reason, DiffLines(a, aColumns, b, bColumns));
-        }
-
-        /// <summary>
-        /// 두 자산의 줄 차이를 구한다. 줄을 칸 값으로 이은 글로 보고 가장 긴 공통 부분을 남긴다.
-        /// a, b와 각 머리글을 사용하며, "  ", "- ", "+ "로 시작하는 줄 목록을 반환한다.
-        /// </summary>
-        public static List<string> DiffLines(List<Csv.Row> a, List<string> aColumns, List<Csv.Row> b, List<string> bColumns)
-        {
-            var columns = new List<string>(aColumns);
-            foreach (string c in bColumns) if (!columns.Contains(c)) columns.Add(c);
-            List<string> x = a.ConvertAll(r => RowText(r, columns));
-            List<string> y = b.ConvertAll(r => RowText(r, columns));
-            var lcs = new int[x.Count + 1, y.Count + 1];
-            for (int i = x.Count - 1; i >= 0; i--)
-                for (int j = y.Count - 1; j >= 0; j--)
-                    lcs[i, j] = x[i] == y[j] ? lcs[i + 1, j + 1] + 1 : Mathf.Max(lcs[i + 1, j], lcs[i, j + 1]);
-
-            var lines = new List<string>();
-            int p = 0, q = 0;
-            while (p < x.Count || q < y.Count)
-            {
-                if (p < x.Count && q < y.Count && x[p] == y[q]) { lines.Add("  " + x[p]); p++; q++; }
-                else if (q < y.Count && (p >= x.Count || lcs[p, q + 1] >= lcs[p + 1, q])) { lines.Add("+ " + y[q]); q++; }
-                else { lines.Add("- " + x[p]); p++; }
-            }
-            return lines;
-        }
-
-        /// <summary>
-        /// 줄 하나를 비교용 글로 만든다. 빈칸은 빼고 열 이름=값으로 잇는다.
-        /// r과 columns를 사용하며, 비교 글을 반환한다.
-        /// </summary>
-        private static string RowText(Csv.Row r, List<string> columns)
-        {
-            var sb = new StringBuilder();
-            foreach (string c in columns)
-            {
-                string v = r[c];
-                if (v.Length == 0) continue;
-                if (sb.Length > 0) sb.Append(" | ");
-                sb.Append(c == "section" || c == "id" || c == "text" ? v : c + "=" + v);
-            }
-            return sb.ToString();
-        }
-
-        /// <summary>
-        /// 런타임 파서의 오류를 Markdown 위치가 붙은 오류로 옮긴다. 오류 글의 자산 줄 번호로 원래 제목을 찾는다.
+        /// 런타임 파서의 오류를 Game 위치가 붙은 오류로 옮긴다. 오류 글의 자산 줄 번호로 원래 제목을 찾는다.
         /// check, label, errors를 사용하며, check.Errors에 더한다.
         /// </summary>
         private static void AddRuntime(Check check, string label, List<string> errors)
@@ -630,7 +501,7 @@ namespace EyeMaze
                 {
                     if (r["id"] == EndingScript.UnlinkedWake)
                     {
-                        check.Warnings.Add($"Markdown {r.SourceLine}줄: 앞 독백에 연결되지 않은 장소 선택지 '{r["text"]}'가 있다.");
+                        check.Warnings.Add($"Game {r.SourceLine}줄: 앞 독백에 연결되지 않은 장소 선택지 '{r["text"]}'가 있다.");
                         continue;
                     }
                     if (!DialogueSourceDocument.IsWakeId(r["id"])) check.Errors.Add(Issue(r, $"[오프닝] wake_choice의 ID는 {EndingScript.Wake} 또는 {EndingScript.Wake}.이름이다."));
@@ -655,7 +526,7 @@ namespace EyeMaze
                     check.Errors.Add(Issue(r, $"[오프닝] '{r["id"]}'의 sound '{soundName}'은(는) 없는 SoundCue다."));
                 if (r["text"].Length > 0) wakeLines++;
                 if (!chosen && r["text"].Contains(WAKE_CHOICE_TOKEN))
-                    check.Warnings.Add($"Markdown {r.SourceLine}줄: {WAKE_CHOICE_TOKEN}가 장소 선택보다 먼저 나와 빈칸으로 보인다.");
+                    check.Warnings.Add($"Game {r.SourceLine}줄: {WAKE_CHOICE_TOKEN}가 장소 선택보다 먼저 나와 빈칸으로 보인다.");
             }
 
             // 오프닝 line과 wake_choice를 거치는 모든 goto 경로에서 순환(무한 루프)을 찾는다.

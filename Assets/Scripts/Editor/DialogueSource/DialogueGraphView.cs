@@ -1510,8 +1510,7 @@ namespace EyeMaze
                 }
                 var parts = new List<string>();
                 foreach (string part in value.Split('\n')) if (part.Trim().Length > 0) parts.Add(part.Trim());
-                if (index < target.Texts.Count) target.Texts.RemoveAt(index);
-                target.Texts.InsertRange(Mathf.Min(index, target.Texts.Count), parts);
+                target.ReplaceLine(Mathf.Min(index, target.Texts.Count), parts);
             });
         }
 
@@ -1861,7 +1860,7 @@ namespace EyeMaze
                 Edit?.Invoke("반응 순서", d => DialogueSourceEdits.MoveItem(d.Entries, line.Entry, target.Entry));
                 Selected = target.Entry;
             }
-            else Edit?.Invoke("대사 순서", d => DialogueSourceEdits.MoveItem(d.Entries[line.Entry].Texts, line.TextIndex, target.TextIndex));
+            else Edit?.Invoke("대사 순서", d => d.Entries[line.Entry].MoveLine(line.TextIndex, target.TextIndex));
         }
 
         /// <summary>

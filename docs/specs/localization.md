@@ -13,7 +13,7 @@ flowchart TD
     C -->|있음| E
     D --> E
     E --> F["UI 문구: Game 표의 언어 칸 LOC-03"]
-    E --> G["대사: Loc/Dialogue의 tid key LOC-08"]
+    E --> G["대사와 공통 설정 LOC-13"]
     E --> H[언어별 폰트 LOC-06]
     I[원문 수정] --> K[구글 시트 번역 후 파일 바꿔 넣기]
 ```
@@ -28,7 +28,7 @@ flowchart TD
 
 - 언어 목록은 등록된 Locale을 따른다. 선택한 언어는 다음 실행에도 유지한다.
 - Game String Table에서 문구를 편집한다. 번역이 없으면 한국어를 사용한다.
-- 플래그 판정과 대사 분기는 별도 자산에 저장하고 표시할 글만 키로 연결한다.
+- 대사 분기와 연출 설정, 파편 판정은 Game 표의 키에 공통 메타데이터로 저장한다. 언어를 바꿔도 같은 규칙을 쓴다(EDITOR-18).
 
 ### 언어 목록과 시작 언어 (LOC-01)
 
@@ -108,7 +108,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| LOC-13 | `LanguageOption`, `OptionsWindow` |
+| LOC-13 | `LanguageOption`, `OptionsWindow`, `DialogueMetadata`, `GameDataTable.Read` |
 | LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
 | LOC-03 | `Strings.Get`, `Game 표` |

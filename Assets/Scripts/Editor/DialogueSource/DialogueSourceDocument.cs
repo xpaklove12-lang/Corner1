@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace EyeMaze
 {
     /// <summary>
-    /// Markdown 대사 원본 하나를 읽은 모델. 제목 하나가 항목 하나이고, 항목 순서가 CSV 줄 순서다.
+    /// Game 표에서 읽은 문서 모델. 항목 순서가 게임 진행 순서다.
     /// 노드 화면, 속성 칸, CSV 생성이 이 모델 하나를 같이 쓴다.
     /// </summary>
     public class DialogueSourceDocument
@@ -29,13 +29,13 @@ namespace EyeMaze
             "goto", "need", "set", "dilation", "ending", "ending_need", "emotion", "back", "trigger", "speaker",
             "situation", "after", "actor", "question", "conclusion", "truth_trust", "key_flag", "leave_trust", "burden_limit", "sound", "tid", "memo",
             "description", "source", "condition", "title", "voice",
-            "context", "maxlen", "en", "ja", "note", "en_ok", "ja_ok", "ko_synced",
+            "context", "maxlen", "note",
         };
 
         /// <summary>제목에 ID를 쓰는 2단계 종류</summary>
         public static readonly string[] TOP_SECTIONS = { SECTION_LINE, SECTION_SCENE, SECTION_TALK, SECTION_ENDING, SECTION_WAKE_CHOICE, SECTION_FUSION, SECTION_FLAG, SECTION_UI };
 
-        /// <summary>Flags.asset에 대응하는 플래그·파편 문서인지</summary>
+        /// <summary>Game 표에 대응하는 플래그·파편 문서인지</summary>
         public bool IsFlagDocument => Entries.Count > 0 ? Entries[0].Section == SECTION_FLAG : Columns.Contains("description") || Columns.Contains("condition");
 
         /// <summary>Game 표에 대응하는 공용 UI 문구 문서인지</summary>
@@ -60,12 +60,6 @@ namespace EyeMaze
         /// section을 사용하며, 알려진 종류면 true를 반환한다.
         /// </summary>
         public static bool IsSection(string section) => IsTopSection(section) || section == SECTION_CHOICE || section == SECTION_REPLY;
-
-        /// <summary>
-        /// 종류의 Markdown 제목 단계를 구한다.
-        /// section을 사용하며, choice와 wake_choice는 3, reply는 4, 나머지는 2를 반환한다.
-        /// </summary>
-        public static int LevelOf(string section) => section == SECTION_CHOICE || section == SECTION_WAKE_CHOICE ? 3 : section == SECTION_REPLY ? 4 : 2;
 
         /// <summary>
         /// 본문 문단을 여러 개 써서 CSV 여러 줄이 되는 종류인지 본다.
@@ -197,7 +191,7 @@ namespace EyeMaze
     }
 
     /// <summary>
-    /// Markdown 제목 하나. 종류, 제목 ID, 설정, 본문 문단을 가진다.
+    /// 대사 항목 하나. 종류, 제목 ID, 설정, 본문 문단을 가진다.
     /// </summary>
     public class DialogueSourceEntry
     {
@@ -206,7 +200,38 @@ namespace EyeMaze
         public string Id = "";
         public readonly List<DialogueSourceSetting> Settings = new List<DialogueSourceSetting>();
         public readonly List<string> Texts = new List<string>();
-        // 읽은 Markdown의 제목 줄 번호(1부터). 편집기에서 만든 항목은 0이다.
+        public readonly List<string> LineKeys = new List<string>();
+
+        /// <summary>줄 위치에 해당하는 번역 키를 반환한다. 새 줄에는 빈 키를 쓴다.</summary>
+        public string KeyAt(int index) => index < LineKeys.Count ? LineKeys[index] : "";
+
+        /// <summary>원본 항목과 줄 위치를 받아 글과 키를 함께 복사한다.</summary>
+        public void CopyLine(DialogueSourceEntry source, int index)
+        {
+            Texts.Add(source.Texts[index]);
+            LineKeys.Add(source.KeyAt(index));
+        }
+
+        /// <summary>두 줄 위치를 받아 글과 번역 키를 함께 이동한다.</summary>
+        public void MoveLine(int from, int to)
+        {
+            while (LineKeys.Count < Texts.Count) LineKeys.Add("");
+            DialogueSourceEdits.MoveItem(Texts, from, to);
+            DialogueSourceEdits.MoveItem(LineKeys, from, to);
+        }
+
+        /// <summary>줄 위치와 새 문장들을 받아 첫 줄의 키를 유지하며 교체한다.</summary>
+        public void ReplaceLine(int index, List<string> parts)
+        {
+            while (LineKeys.Count < Texts.Count) LineKeys.Add("");
+            string key = KeyAt(index);
+            if (index < Texts.Count) Texts.RemoveAt(index);
+            if (index < LineKeys.Count) LineKeys.RemoveAt(index);
+            Texts.InsertRange(index, parts);
+            for (int i = 0; i < parts.Count; i++) LineKeys.Insert(index + i, i == 0 ? key : "");
+        }
+
+        // 원본 줄 번호(1부터). 편집기에서 만든 항목은 0이다.
         public int SourceLine;
 
         /// <summary>
@@ -263,6 +288,7 @@ namespace EyeMaze
             var copy = new DialogueSourceEntry { Section = Section, Id = Id, SourceLine = SourceLine };
             foreach (DialogueSourceSetting s in Settings) copy.Settings.Add(new DialogueSourceSetting { Key = s.Key, Value = s.Value });
             copy.Texts.AddRange(Texts);
+            copy.LineKeys.AddRange(LineKeys);
             return copy;
         }
     }
@@ -277,7 +303,7 @@ namespace EyeMaze
     /// <summary>문서 위치가 붙은 오류 또는 경고 한 건</summary>
     public class DialogueSourceIssue
     {
-        // Markdown 줄 번호(1부터). 위치가 없으면 0이다.
+        // 문서 줄 번호(1부터). 위치가 없으면 0이다.
         public int Line;
         // 관련 항목 위치. 없으면 -1이다.
         public int Entry = -1;
