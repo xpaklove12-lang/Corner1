@@ -128,6 +128,16 @@ Obsidian Script Writer 노트에서 "Unity에 적용"을 누르면 노트가 프
 - `Flags.md`는 `## flag ID` 형식으로 파편·결론·플래그 항목을 담으며, "게임에 반영" 시 `Assets/Localization/Data/Flags.asset`를 갱신하고 플래그 정의를 다시 읽는다.
 - `UI.md`는 `## ui 키` 형식으로 공용 UI·홀로그램 문구를 담으며, "게임에 반영" 시 `Game 표`를 갱신하고 공용 문구를 다시 읽는다.
 
+### 화면 글 목록 (EDITOR-28)
+
+UI와 Flags 문서를 열면 가운데에 노드 대신 한 줄에 글 하나씩 나오는 목록이 나온다. 글이 많아도 검색해서 찾아 고친다.
+
+- 한 줄에 글의 이름과 내용 앞부분이 나온다. 줄을 누르거나 방향키 위아래로 고르고, 오른쪽 칸에서 고친다. 글 안의 줄바꿈은 " / "로 보인다.
+- 위의 검색칸에 쓴 말이 이름, 내용, 메모에 있는 글만 남고, 찾은 수가 나온다. 띄어 쓴 말은 모두 들어 있어야 한다. 검색하는 동안에는 접은 묶음도 펴서 보여 준다.
+- UI 문서는 글의 이름에 따라 "1일차와 공용", 날짜별, "수사실 밖"으로 나뉘고, 그 안에서 조사 글, 검안서, 소지품, 실종자 같은 작은 묶음으로 나뉜다. 제목을 눌러 접고 펴며, 접은 상태는 내 컴퓨터에만 저장한다.
+- 우클릭으로 추가, 위로, 아래로, 삭제를 한다. 새 글은 고른 글 아래에 같은 묶음으로 생기고, 위로와 아래로는 같은 묶음에서 보이는 글을 넘어간다.
+- 오류가 있는 글은 붉게 보이고, 아래의 오류를 누르면 검색을 지우거나 묶음을 펴서 그 글을 보여 준다.
+
 ### 여러 줄 상황글 (EDITOR-26)
 
 장면(`scene`)의 상황글도 여러 줄(문단)로 적을 수 있고, 게임에서는 Space/클릭으로 한 줄씩 넘기며 보여 준 뒤 마지막 줄에서 선택지를 띄운다.
@@ -152,6 +162,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 ### 주의
 
 - `EDITOR-19` Unity의 글 칸은 화면에서의 순서로 쓰던 글을 기억한다. 고른 항목이나 줄의 순서, 수를 바꾸는 코드는 먼저 쓰던 값을 넣고 입력을 끝내야(`DialogueEntryInspector.CommitDraft`, `StopTyping`) 앞의 글이 다른 줄에 들어가지 않는다. 같은 까닭으로 `DelayedTextField`는 쓰지 않는다.
+- `EDITOR-28` 목록으로 볼 문서는 이름(UI, Flags)으로 정한다. EyeEvidence는 형식이 UI 문서와 같지만 노드 화면으로 연다. 어느 묶음에도 맞지 않는 이름은 마지막 묶음에 들어가야 목록에서 빠지지 않는다.
 - `EDITOR-10` 조건 수치에 쓰는 계산 플래그는 `dilation_0_5`, `dilation_le_0_2` 같은 ID로 `Flags.asset`에 둔다.
 - `EDITOR-10` `ending`이 없는 선택지에 `ending_need`를 쓰지 않는다. 판정은 그 선택지의 수치와 `set`을 반영한 뒤 한다.
 - `EDITOR-11` 빈 `reply` 줄을 두지 않는다.
@@ -204,6 +215,7 @@ Unity 에디터 메뉴에 `EyeMaze` 항목이 없다. 대사 편집기, 기획 �
 | EDITOR-24 | `DialogueGraphView.HitEdge`, `DialogueGraphView.DropLink`, `DialogueSourceEdits.LinkWakeChoice`, `DialogueSourceEdits.LinkLine` |
 | EDITOR-23 | `EndingScript.Parse`, `FragmentFusion.FusionDataOf`, `EyePanic.LoadWords` |
 | EDITOR-25 | `DialogueSourcePublisher.SaveDocument`, `DialogueSourceCsv.ToRows`, `DialogueSourceDocument.IsFlagDocument` |
+| EDITOR-28 | `DialogueTextList`, `DialogueTextGroups.Of` |
 | EDITOR-26 | `DialogueScript.AddSceneLine`, `DialogueRunner.ShowSituationInDialogue`, `ClientTalk.Enter` |
 
 ### 메모
