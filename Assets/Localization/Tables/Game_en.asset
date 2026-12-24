@@ -1910,6 +1910,10 @@ MonoBehaviour:
     m_Localized: "Start scan [Enter]"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958976
+    m_Localized: "Too many sites."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

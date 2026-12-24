@@ -2535,6 +2535,10 @@ MonoBehaviour:
     m_Localized: "\ud310\ub3c5 \uc2dc\uc791  [Enter]"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958976
+    m_Localized: "\ud6c4\ubcf4\uac00 \ub108\ubb34 \ub9ce\uc2b5\ub2c8\ub2e4."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

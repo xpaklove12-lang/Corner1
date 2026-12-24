@@ -1910,6 +1910,10 @@ MonoBehaviour:
     m_Localized: "\u5224\u8aad\u958b\u59cb [Enter]"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958976
+    m_Localized: "\u5019\u88dc\u304c\u591a\u3059\u304e\u307e\u3059\u3002"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
