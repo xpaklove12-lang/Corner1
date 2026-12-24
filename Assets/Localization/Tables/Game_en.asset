@@ -132,7 +132,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855497
-    m_Localized: Received / Saved to case files
+    m_Localized: Received / Saved to Photos
     m_Metadata:
       m_Items: []
   - m_Id: 4090855499
@@ -318,11 +318,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
-    m_Localized: Photo Viewer
+    m_Localized: Photos
     m_Metadata:
       m_Items: []
   - m_Id: 4095049786
-    m_Localized: Case files / Photos
+    m_Localized: Viewing Photos
     m_Metadata:
       m_Items: []
   - m_Id: 4095049788
@@ -1221,7 +1221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000053
-    m_Localized: Case Photos  -  02-0111
+    m_Localized: Photos  -  02-0111
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000054
