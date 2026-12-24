@@ -1555,11 +1555,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010990
-    m_Localized: "Park Garden Shed"
+    m_Localized: "Park Mini Golf"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010991
-    m_Localized: "Closed for winter, 0 staff / Soil and pot storage"
+    m_Localized: "Closed for winter, 0 staff / Outdoor golf, turf soil storage"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010992
@@ -1759,7 +1759,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: "It smells of wet leaves.\nThe ground sinks underfoot."
+    m_Localized: "It smells of wet leaves.\nIt is January, yet flowers are in bloom."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893243

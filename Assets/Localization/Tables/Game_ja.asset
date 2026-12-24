@@ -1555,11 +1555,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010990
-    m_Localized: "遊園地の花壇倉庫"
+    m_Localized: "遊園地のミニゴルフ場"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010991
-    m_Localized: "冬季休業、0人／土の保管、鉢の保管"
+    m_Localized: "冬季休業、0人／屋外ゴルフ、芝の土の保管"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010992
@@ -1759,7 +1759,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: "濡れた落ち葉のにおいがする。\n足元が沈み込む。"
+    m_Localized: "濡れた落ち葉のにおいがする。\n1月なのに花が咲いている。"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893243

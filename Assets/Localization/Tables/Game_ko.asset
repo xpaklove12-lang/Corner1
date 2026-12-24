@@ -2180,11 +2180,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010990
-    m_Localized: "유원지 화단 창고"
+    m_Localized: "유원지 미니 골프장"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010991
-    m_Localized: "겨울 휴업, 0명  /  흙 보관, 화분 보관"
+    m_Localized: "겨울 휴업, 0명  /  야외 골프, 잔디 흙 보관"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010992
@@ -2384,7 +2384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: "젖은 낙엽 냄새가 난다.\n발밑이 푹푹 꺼진다."
+    m_Localized: "젖은 낙엽 냄새가 난다.\n1월인데 꽃이 피어 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893243
