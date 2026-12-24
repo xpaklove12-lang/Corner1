@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 
 using UnityEngine;
+using UnityEngine.Localization.Metadata;
 using UnityEngine.Localization.Tables;
 
 using UnityEditor;
@@ -101,6 +102,8 @@ namespace EyeMaze
                     _rows = _game.SharedData.Entries
                         .Where(e => _page != UI || _screens.ContainsKey(e.Id))
                         .Select(e => new DialogueFlow.Row(-1, e.Key, "", e.Id)).ToArray();
+                    if (_page == ALL)
+                        _rows = _rows.OrderBy(row => DialogueTextGroups.Of(row.Title).Order).ToArray();
                     _canvas = null;
                 }
                 _selected = Mathf.Clamp(_selected, 0, _rows.Count - 1);
@@ -313,6 +316,9 @@ namespace EyeMaze
                 _listScroll = Vector2.zero;
             }
             _listScroll = EditorGUILayout.BeginScrollView(_listScroll);
+            string[] words = _filter.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            int groupOrder = -1;
+            bool folded = false;
             int shown = 0;
             for (int i = 0; i < _rows.Count; i++)
             {
@@ -320,9 +326,29 @@ namespace EyeMaze
                 if (_page == CHANGES && !_changes.Changed(row.Id)) continue;
                 if (_page == UI && _group != 0 && !_screens[row.Id].Contains(_groups[_group])) continue;
                 string key = row.Id == 0 ? "" : _game.SharedData.GetEntry(row.Id)?.Key;
-                if (_filter.Length > 0 && (key + row.Title + row.Method + string.Join(" ", _tables.Select(t => _changes.Text(t, row.Id))))
-                    .IndexOf(_filter, StringComparison.OrdinalIgnoreCase) < 0) continue;
+                if (words.Length > 0)
+                {
+                    string note = row.Id == 0 ? "" : _game.SharedData.GetEntry(row.Id)?.Metadata.GetMetadata<Comment>()?.CommentText;
+                    string content = row.Id == 0 ? "" : string.Join(" ", _tables.Select(t => _changes.Text(t, row.Id)));
+                    string searchText = string.Join(" ", key, row.Title, row.Method, note, content);
+                    if (words.Any(word => searchText.IndexOf(word, StringComparison.OrdinalIgnoreCase) < 0)) continue;
+                }
+                if (_page == ALL)
+                {
+                    var group = DialogueTextGroups.Of(row.Title);
+                    if (groupOrder != group.Order)
+                    {
+                        groupOrder = group.Order;
+                        string title = group.Big + "  /  " + group.Small;
+                        string pref = "EyeMaze.TextEditor." + title;
+                        bool open = words.Length > 0 || EditorPrefs.GetBool(pref, true);
+                        bool next = EditorGUILayout.Foldout(open, title, true, EditorStyles.foldoutHeader);
+                        if (open != next && words.Length == 0) EditorPrefs.SetBool(pref, next);
+                        folded = !open;
+                    }
+                }
                 shown++;
+                if (folded) continue;
                 string[] lines = CardText(i);
                 Rect rect = EditorGUILayout.GetControlRect(false, 27 + 21 * lines.Length);
                 if (GUI.Button(rect, GUIContent.none, GUIStyle.none))

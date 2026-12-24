@@ -18,6 +18,10 @@ flowchart TD
 
 ## 기능
 
+### 화면 글 목록 (EDITOR-28)
+
+Game 전체에서 일차와 용도별로 글을 묶는다. 묶음을 접은 상태는 로컬에 저장한다. 검색할 때는 접은 묶음도 열어 제목, 키, 번역과 메모에 검색어가 모두 들어 있는 글을 표시한다. 항목 추가와 삭제는 Unity Localization Tables에서 관리한다.
+
 ### Text 편집기와 분기 도표 (EDITOR-29)
 
 상단 `Text 편집기 > 편집기 열기`에서 사건 인계, 동료 연락, 출동 분기를 일차별로 본다. 카드 선택 시 오른쪽에 처리 메서드와 언어별 문구가 보인다. 메서드 버튼으로 코드를 열 수 있다. 도표의 연결은 게임 코드의 분기를 설명하며, 카드를 옮기면 보기 위치만 바뀐다.
@@ -86,6 +90,7 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
+| EDITOR-28 | DialogueTextGroups.Of, DialogueFlowWindow.DrawList |
 | EDITOR-29 | `DialogueFlowWindow`, `DialogueCanvas`, `DialogueFlow`, `DialogueChanges` |
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `AbyssEnding.StartEnding`, `EndingScript` |

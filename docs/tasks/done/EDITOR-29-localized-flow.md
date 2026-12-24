@@ -1,6 +1,6 @@
 # [완료] Game 표 대사와 이벤트 흐름 편집기
 
-대상: EDITOR-29 · 영역: [대화 재생](../../specs/dialogue-editor.md)
+대상: EDITOR-29, EDITOR-28 · 영역: [대화 재생](../../specs/dialogue-editor.md)
 
 ## 무엇을 만드나
 
@@ -22,6 +22,8 @@ IMGUI 편집기에서 사건 자료와 프리팹의 LocalizedString 참조를 �
 - [x] Unity 확인과 스펙 반영
 
 ## 결과
+
+- EDITOR-28 — dev의 DialogueTextGroups를 Game 전체 목록에 연결했다. 검색어를 띄어 쓰면 키와 언어별 문구, 메모에 모두 포함된 항목을 찾는다. 항목 생성과 삭제는 Unity 기본 표에서 처리한다.
 
 - EDITOR-29 — DialogueFlow가 사건별 문구와 프리팹 참조를 읽고 DialogueCanvas가 진행과 조건을 도표로 표시한다. DialogueFlowWindow는 언어 비교와 UI 문구 목록을 제공한다. DialogueChanges는 변경한 항목을 검사하고 같은 Game 표에 일괄 저장한다.
 - Unity 재컴파일과 편집기 열기를 확인했다. 인계, 동료 연락, 출동 도표의 행 수는 첫날 15·19·23개, 둘째 날 13·19·26개다.
