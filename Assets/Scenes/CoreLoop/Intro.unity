@@ -243,7 +243,7 @@ MonoBehaviour:
   _titleCut: 9
   _cardCut: 7
   _titleText: scene.titlescreen.title.0
-  _cardText: "\uC8FD\uC740 \uC790\uB294 \uB9D0\uC774 \uC5C6\uB2E4."
+  _cardText: scene.screen.TheDeadTellNoTales
   _stepsPerSecond: 12
   _titleDelay: 0.5
   _titleFadeSeconds: 1

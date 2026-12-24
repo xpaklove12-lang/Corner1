@@ -40,6 +40,12 @@ namespace EyeMaze
             gameObject.SetActive(true);
         }
 
+        /// <summary>현재 언어의 title로 열린 창의 작업 단추만 갱신한다.</summary>
+        internal void RefreshTitle(string title)
+        {
+            if (IsOpen) _taskName.text = title;
+        }
+
         /// <summary>최소화한 창을 다시 보인다.</summary>
         internal void Restore() => gameObject.SetActive(true);
 

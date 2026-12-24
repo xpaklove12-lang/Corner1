@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,13 +57,11 @@ namespace EyeMaze
             $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}   <mark=#BDEAD59F> {Strings.Get("case.me")} </mark></color></align>";
 
         /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>
-        internal void Show(List<string> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)
+        internal void Show(List<Func<string>> lines, bool reset = false, float footer = 0f, int incoming = 0, float duration = 0f)
         {
             bool follow = reset || AtEnd;
             FinishTyping();
-            _text.text = string.Join("\n", lines);
-            float height = Mathf.Ceil(_text.preferredHeight) + footer;
-            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
+            Render(lines, footer);
             if (duration > 0f && incoming > 0 && isActiveAndEnabled)
             {
                 _text.ForceMeshUpdate();
@@ -77,6 +77,23 @@ namespace EyeMaze
                 _unread++;
                 RefreshButtons();
             }
+        }
+
+        /// <summary>기록 lines를 현재 언어로 다시 그려 새 수신 없이 읽던 위치를 유지한다.</summary>
+        internal void RefreshLanguage(List<Func<string>> lines)
+        {
+            float position = Bottom <= 0f || AtEnd ? 1f : Mathf.Clamp01(_scroll.content.anchoredPosition.y / Bottom);
+            FinishTyping();
+            Render(lines, 0f);
+            MoveTo(position * Bottom);
+        }
+
+        /// <summary>각 메시지 lines를 현재 언어로 표시하고 하단 여백 footer를 포함해 높이를 맞춘다.</summary>
+        private void Render(List<Func<string>> lines, float footer)
+        {
+            _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0));
+            float height = Mathf.Ceil(_text.preferredHeight) + footer;
+            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, height);
         }
 
         /// <summary>보이는 대화 높이만큼 위로 이동해 이전 내용을 보여 준다.</summary>

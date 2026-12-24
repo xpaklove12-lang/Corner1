@@ -50,6 +50,7 @@ namespace EyeMaze
         {
             _toggle.interactable = false;
             _candidates.Changed += Refresh;
+            Loc.LanguageChanged += Refresh;
         }
 
         void Update()
@@ -64,6 +65,7 @@ namespace EyeMaze
         void OnDestroy()
         {
             _candidates.Changed -= Refresh;
+            Loc.LanguageChanged -= Refresh;
         }
 
         /// <summary>기록 flag와 처음 표시한 사진을 기준으로 조사 글과 지도 보기 상태를 맞춘다.</summary>
@@ -203,6 +205,7 @@ namespace EyeMaze
         /// <summary>받은 사진과 고른 후보로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
+            _mode.text = Strings.Get(Mapping ? "case.backPhotos" : "case.mapCompare");
             bool listed = Mapping && _index >= 0 && _candidates.Final && !_reader.SiteFound;
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null);
             _siteLegend.SetActive(_reader.SiteFound);

@@ -705,6 +705,7 @@ GameObject:
   - component: {fileID: 5557842615680503732}
   - component: {fileID: 7722674991801134498}
   - component: {fileID: 6061011310224866100}
+  - component: {fileID: 6123465900000000019}
   m_Layer: 5
   m_Name: "\uBB38\uC11C \uC774\uB984"
   m_TagString: Untagged
@@ -842,6 +843,7 @@ GameObject:
   - component: {fileID: 313119408949474789}
   - component: {fileID: 5829266304113516146}
   - component: {fileID: 6533546985222393200}
+  - component: {fileID: 6123465900000000020}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2705,3 +2707,31 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6123465900000000019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4605953052107044709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 6061011310224866100}
+  _key: case.mail
+--- !u!114 &6123465900000000020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4878162509503421810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 6533546985222393200}
+  _key: case.open
