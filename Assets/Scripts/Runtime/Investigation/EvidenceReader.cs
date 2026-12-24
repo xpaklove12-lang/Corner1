@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine.Localization;
 using UnityEngine;
 
@@ -72,6 +74,7 @@ namespace EyeMaze
         internal CaseDay Day => _calendar.Current;
         /// <summary>오늘의 첫 사건. 인계와 우편처럼 그날의 눈이 함께 쓰는 글을 읽는다</summary>
         internal CaseDay Today => _calendar.Today;
+        internal IEnumerable<CaseDay> DaysSoFar => _calendar.DaysSoFar;
         /// <summary>지금 보는 눈의 후보, 범위, 출동 기회를 맡는 사건</summary>
         internal CaseDay MapCase => _calendar.MapCaseOf(Day);
         internal int MapPhotoCount => _search.MapPhotoCount;

@@ -2473,6 +2473,56 @@ MonoBehaviour:
     m_Localized: Mute
     m_Metadata:
       m_Items: []
+  - m_Id: 72306791968768
+    m_Localized: Operations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911808
+    m_Localized: IT Office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911809
+    m_Localized: Assignment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911810
+    m_Localized: Assignment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911811
+    m_Localized: Using your computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911812
+    m_Localized: 'From   IT Office
+
+      Subject   Using your computer / [date]
+
+
+      Documents
+      you receive are saved in Case Files. Scanned photos are saved in Photos.
+
+      You
+      can reopen them there at any time.
+
+      Drag the edge of a window to resize
+      it.
+
+      Use the speaker on the taskbar to change the volume.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911813
+    m_Localized: From
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911814
+    m_Localized: Subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911815
+    m_Localized: Received
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -14,6 +14,8 @@ namespace EyeMaze
     [DefaultExecutionOrder(-50)]
     public sealed class CaseDesktop : MonoBehaviour
     {
+        private const string MAIL = "case.mail";
+
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textNet;
         [SerializeField] private LocalizedString _textPhotos;
@@ -37,6 +39,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+        [SerializeField] private MailWindow _mail;
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
 
@@ -73,7 +76,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             foreach (CaseNotepad pad in _notepads)
             {
@@ -114,6 +117,7 @@ namespace EyeMaze
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
             _messengerWindow.Open(_textNet.GetLocalizedString());
             _handover.Prepare();
+            _mail.Receive(_reader.DaysSoFar);
             Raise(_messengerWindow);
             RefreshDesktopLabels();
         }
@@ -126,12 +130,18 @@ namespace EyeMaze
             if (!_station.DesktopReady) return;
             _alert.Tick();
             RaisePressed();
+            if (_volume.IsOpen && GameInputManager.EscapePressed)
+            {
+                OptionsWindow.ConsumeEscape();
+                HideMenu();
+                return;
+            }
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;
             if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
-                if (_menu.activeSelf || _volume.IsOpen) HideMenu();
+                if (_menu.activeSelf) _menu.SetActive(false);
                 else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
@@ -156,6 +166,8 @@ namespace EyeMaze
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
+            _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
+            _mail.Refresh();
             if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
@@ -381,8 +393,14 @@ namespace EyeMaze
                 else OpenScope();
                 return;
             }
-            _documentIndex = index;
             string key = _keys[index];
+            if (key == MAIL)
+            {
+                ShowWindow(_mail.Window, DocumentFor(key).Title.GetLocalizedString());
+                _mail.Read();
+                return;
+            }
+            _documentIndex = index;
             ShowWindow(_documentWindow, DocumentFor(key).Title.GetLocalizedString());
             WriteDocument(key);
         }

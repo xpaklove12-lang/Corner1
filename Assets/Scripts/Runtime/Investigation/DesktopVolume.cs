@@ -14,6 +14,7 @@ namespace EyeMaze
 
         [Header("조절 칸")]
         [SerializeField] private GameObject _panel;
+        [Tooltip("설정 창과 같은 단계로 움직이게 정수만 쓰고, 최댓값을 단계 수로 둔다")]
         [SerializeField] private CrtSlider _slider;
         [Tooltip("소리를 껐을 때만 보이는 체크 표시")]
         [SerializeField] private GameObject _muteCheck;
@@ -58,14 +59,14 @@ namespace EyeMaze
         /// <summary>소리를 끄거나, 꺼져 있으면 끄기 전 크기로 되돌린다.</summary>
         public void ToggleMute() => SoundVolume.ToggleMute();
 
-        /// <summary>막대에서 고른 크기 volume을 전체 음량으로 저장하고 바로 들리게 한다.</summary>
-        private void SetVolume(float volume) => SoundVolume.Set(SoundChannel.Master, volume);
+        /// <summary>막대에서 고른 단계 step을 전체 음량으로 저장하고 바로 들리게 한다.</summary>
+        private void SetVolume(float step) => SoundVolume.Set(SoundChannel.Master, step / _slider.maxValue);
 
         /// <summary>전체 음량 volume에 맞춰 막대와 체크 표시, 스피커 그림을 바꾼다.</summary>
         private void Show(float volume)
         {
             _shown = volume;
-            _slider.SetValueWithoutNotify(volume);
+            _slider.SetValueWithoutNotify(volume * _slider.maxValue);
             _muteCheck.SetActive(volume <= 0f);
             _speaker.sprite = volume <= 0f ? _soundOff : _soundOn;
         }

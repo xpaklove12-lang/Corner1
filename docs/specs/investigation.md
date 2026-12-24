@@ -198,10 +198,20 @@ flowchart TD
 
 작업 표시줄의 스피커를 누르면 바로 위에 음량 칸이 열리고, 다시 누르면 닫힌다.
 
-- 세로 막대를 끌거나 막대의 한 자리를 누르면 게임 전체의 소리 크기가 바로 바뀐다. 손을 떼면 바뀐 크기로 단추 소리가 한 번 난다.
+- 세로 막대를 끌거나 막대의 한 자리를 누르면 게임 전체의 소리 크기가 10단계로 바로 바뀐다. 손을 떼면 바뀐 크기로 단추 소리가 한 번 난다.
 - 음소거를 누르면 소리가 꺼지고 스피커 그림에 빨간 가위표가 붙는다. 다시 누르면 끄기 전 크기로 돌아온다.
 - 설정 창의 전체 음량과 같은 값을 쓴다. 한쪽에서 바꾸면 다른 쪽에도 나타나고, 게임을 다시 켜도 남는다.
 - 창이나 바탕 화면을 누르거나, 시작 메뉴를 열거나, Esc를 누르거나, 컴퓨터를 떠나면 음량 칸이 닫힌다.
+
+### 받은 편지함 (CASE-41)
+
+시작 메뉴의 받은 편지함은 다른 프로그램처럼 창으로 열린다. 위의 목록에서 편지를 고르면 아래에 본문이 나온다.
+
+- 목록에는 보낸 사람, 제목, 받은 날짜가 있고 새로 온 편지가 맨 위에 온다. 창을 열면 맨 위의 편지가 골라져 있다.
+- 읽지 않은 편지는 봉투가 닫혀 있고, 읽으면 봉투가 열린다. 시작 메뉴의 느낌표는 읽지 않은 편지가 있을 때만 뜬다.
+- 편지는 날마다 아침에 들어와 있다. 지난 날의 편지는 읽은 것으로 남아 다음 날에도 다시 읽을 수 있다.
+- 1일차에는 배당 통지와 전산실의 컴퓨터 사용 안내가 있고, 다음 날부터는 배당 통지가 한 통씩 온다.
+- 목록은 다섯 통까지 보인다. 그보다 많으면 오래된 편지부터 보이지 않는다.
 
 ### 아이콘 옮기기 (CASE-23)
 
@@ -370,6 +380,7 @@ flowchart TD
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
+| CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
