@@ -335,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619549
-    m_Localized: "\uC0AC\uC9C4 \uC138 \uC7A5    /    \uD6C4\uBCF4 \uAC80\uC0C9\uC744
+    m_Localized: "\uC0AC\uC9C4 {0}\uC7A5    /    \uD6C4\uBCF4 \uAC80\uC0C9\uC744
       \uB204\uB974\uC138\uC694"
     m_Metadata:
       m_Items: []
@@ -442,7 +442,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "\uC0AC\uC9C4 3\uC7A5 \uB300\uC870 \uC644\uB8CC. \uC2DC\uC2E0\uC774
+    m_Localized: "\uC0AC\uC9C4 {1}\uC7A5 \uB300\uC870 \uC644\uB8CC. \uC2DC\uC2E0\uC774
       \uC788\uC744 \uACF3\uC740 \uD654\uBD09\uB3D9 {0}\uC785\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
@@ -2022,6 +2022,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 291043658280963
     m_Localized: "\uC2E0\uC6D0 \uD655\uC778\uB428"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 335774635372544
+    m_Localized: "\uB2E4\uB978 \uB208\uC758 \uC0AC\uC9C4\uC774 \uB354 \uD544\uC694\uD569\uB2C8\uB2E4"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338789056491520
+    m_Localized: 다른 눈 사진 필요
     m_Metadata:
       m_Items: []
   references:

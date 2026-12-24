@@ -10,13 +10,18 @@ namespace EyeMaze
     {
         private enum View { Closed, Fragment }
 
-        /// <summary>눈 하나의 판독과 출동 진행</summary>
+        /// <summary>지도 하나의 출동 진행. 지도를 함께 쓰는 날에는 모든 눈이 같은 것을 본다.</summary>
+        private sealed class Outing
+        {
+            internal bool Found { get; set; }
+            internal int Misses { get; set; }
+        }
+
+        /// <summary>눈 하나의 판독과 보던 자리</summary>
         private sealed class Progress
         {
             internal View View { get; set; }
             internal int Photos { get; set; }
-            internal bool Found { get; set; }
-            internal int Misses { get; set; }
             // 사진 창을 떠날 때 보던 자리. 기록 수가 0이면 되살릴 자리가 없다.
             internal int KeptCount { get; set; }
             internal int KeptFile { get; set; }
@@ -52,17 +57,25 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _action;
         [SerializeField] private TMP_Text _status;
         private readonly CaseStates<Progress> _cases = new CaseStates<Progress>();
+        private readonly CaseStates<Outing> _outings = new CaseStates<Outing>();
         private int _changedFrame;
+        // 지도를 함께 쓰는 날에 큰 지도를 보다가 눈을 바꿨는지.
+        private bool _mapOpen;
 
         private Progress Now => _cases.Of(Day);
+        private Outing Trip => _outings.Of(MapCase);
         internal int PhotoCount => Now.Photos;
-        internal bool SiteFound => Now.Found;
+        internal bool SiteFound => Trip.Found;
         internal CaseDay Day => _calendar.Current;
         /// <summary>오늘의 첫 사건. 인계와 우편처럼 그날의 눈이 함께 쓰는 글을 읽는다</summary>
         internal CaseDay Today => _calendar.Today;
+        /// <summary>지금 보는 눈의 후보, 범위, 출동 기회를 맡는 사건</summary>
+        internal CaseDay MapCase => _calendar.MapCaseOf(Day);
+        internal int MapPhotoCount => _search.MapPhotoCount;
+        internal bool SharedMap => _calendar.SharedMap;
         internal int CaseCount => _calendar.CaseCount;
-        internal string Site => Day.Identity.Site;
-        internal int AttemptsLeft => Day.Identity.Attempts - Now.Misses;
+        internal string Site => MapCase.Identity.Site;
+        internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool Reading => Now.View != View.Closed;
@@ -109,7 +122,7 @@ namespace EyeMaze
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
-            _title.text = _textPhotos.GetLocalizedString() + "  -  " + Day.Number;
+            RefreshTitle();
             _caption.text = (Reading ? _textRecover : _textArchive).GetLocalizedString();
             if (FileCount == 0)
             {
@@ -118,6 +131,9 @@ namespace EyeMaze
             }
             _search.Refresh();
         }
+
+        /// <summary>지금 보는 사건의 번호를 붙여 사진 창의 제목을 현재 언어로 쓴다.</summary>
+        internal void RefreshTitle() => _title.text = _textPhotos.GetLocalizedString() + "  -  " + Day.Number;
 
         /// <summary>현재 기록의 확인 단계에 따라 계속, 조합 또는 닫기 단추를 복원한다.</summary>
         internal void RestoreAction()
@@ -146,6 +162,7 @@ namespace EyeMaze
         internal bool Leave()
         {
             bool open = _browser.IsOpen;
+            _mapOpen = open && SharedMap && _search.Mapping;
             HideFiles(true);
             return open;
         }
@@ -158,16 +175,21 @@ namespace EyeMaze
             _fusion.RestoreMade(SiteFound ? 1 : 0);
             _search.ShowCase();
             if (open) ShowFiles(true);
+            // 두 눈이 같은 지도를 보므로 눈을 바꿔도 지도를 이어서 보여 준다.
+            if (_mapOpen && PhotoCount > 0 && !_search.Mapping) _search.ToggleMap();
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>
         internal CaseDay CaseAt(int index) => _calendar.CaseAt(index);
 
         /// <summary>사건 day의 시신을 찾았으면 참을 반환한다.</summary>
-        internal bool IsFound(CaseDay day) => _cases.Of(day).Found;
+        internal bool IsFound(CaseDay day) => _outings.Of(_calendar.MapCaseOf(day)).Found;
 
         /// <summary>사건 day의 사진을 모두 받았으면 참을 반환한다.</summary>
         internal bool HasAllPhotos(CaseDay day) => _cases.Of(day).Photos >= day.Plates;
+
+        /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
+        internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;
 
         /// <summary>수집 순서 index로 조각이나 결론 파일의 식별자를 반환한다.</summary>
         internal string FileAt(int index) => index < _voice.Collected.Count
@@ -202,12 +224,15 @@ namespace EyeMaze
             bool found = _search.Covers(Site);
             if (found)
             {
-                Now.Found = true;
+                Trip.Found = true;
+                // 함께 쓰는 지도에서 찾았으면 다른 눈의 사진도 더 대조할 것이 없다.
+                if (SharedMap)
+                    for (int i = 0; i < CaseCount; i++) _cases.Of(CaseAt(i)).View = View.Closed;
                 _fusion.MarkMade(_fusion.StepEndingAt(0));
             }
             else
             {
-                Now.Misses++;
+                Trip.Misses++;
                 _search.MarkSearched();
             }
             _browser.Reload();
@@ -219,7 +244,7 @@ namespace EyeMaze
         internal void Reopen()
         {
             bool restart = AttemptsLeft <= 0;
-            if (restart) Now.Misses = 0;
+            if (restart) Trip.Misses = 0;
             Now.View = View.Fragment;
             _search.ClearPick(restart);
             OpenResult();
@@ -240,7 +265,7 @@ namespace EyeMaze
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
             if (!_search.CanContinue()) return;
-            bool dispatch = Reading && !SiteFound && _search.AllReceived;
+            bool dispatch = Reading && !SiteFound && _search.MapReady;
             bool reading = Reading;
             Now.View = View.Closed;
             if (dispatch)

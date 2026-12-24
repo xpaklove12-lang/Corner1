@@ -88,6 +88,8 @@ namespace EyeMaze
         [Header("같은 날의 다른 눈")]
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
         [SerializeField] private CaseDay[] _others = new CaseDay[0];
+        [Tooltip("켜면 그날의 눈이 모두 이 사건의 후보, 범위, 출동 기회를 함께 쓴다. 범위는 이 사건의 사진부터 눈 순서대로 사진마다 하나씩 둔다")]
+        [SerializeField] private bool _sharedMap;
 
         [Header("날짜와 인계")]
         [SerializeField] private LocalizedString _date;
@@ -104,7 +106,7 @@ namespace EyeMaze
         [SerializeField] private IrisBeamStage[] _stages;
 
         [Header("사진")]
-        [Tooltip("이 날 대조하는 사진 묶음 수. 묶음 하나가 사진 세 장이다")]
+        [Tooltip("이 날 대조하는 사진 묶음 수. 묶음 하나에 든 사진 수만큼 판을 푼다")]
         [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private Frame[] _frames;
 
@@ -116,6 +118,7 @@ namespace EyeMaze
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
         internal CaseDay[] Others => _others;
+        internal bool SharedMap => _sharedMap;
         /// <summary>사진 창의 기록과 눈을 고르는 단추에 나오는 눈 주인의 이름표</summary>
         internal string Victim => _records.Definitions.First(record => record.Id == _frames[0].Flag).TitleKey.GetLocalizedString();
         internal int Replies => _answers.Length;
@@ -127,6 +130,10 @@ namespace EyeMaze
         internal LocalizedString[] Instructions => _instructions;
         internal IrisBeamStage[] Stages => _stages;
         internal int Groups => _groups;
+        /// <summary>사진 묶음 하나에 든 사진 수</summary>
+        internal int PhotosPerGroup => _frames[0].Photos.Length;
+        /// <summary>이 눈에서 받는 사진 수</summary>
+        internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
 

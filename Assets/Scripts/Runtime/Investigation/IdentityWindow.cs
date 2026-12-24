@@ -386,7 +386,7 @@ namespace EyeMaze
             _note.text = Now.Person == NONE ? "" : Case.NoteOf(Now.Person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
-                _photos.Project(_thumbnails[i].Photo, i);
+                if (i < _photos.Received) _photos.Project(_thumbnails[i].Photo, i);
                 _thumbnails[i].Show(i < _photos.Received, i == Now.Photo ? _pickedBorder : _plainBorder);
             }
             _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(Now.Photo) : _textIdentityNoPhoto.GetLocalizedString();

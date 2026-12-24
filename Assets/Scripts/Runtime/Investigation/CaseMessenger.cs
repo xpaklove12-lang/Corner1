@@ -378,12 +378,14 @@ namespace EyeMaze
             RefreshContacts();
         }
 
-        /// <summary>감식반 대화로 전환해 검안서의 도착을 알리고 받을 수 있는 파일로 제안한다.</summary>
+        /// <summary>감식반 대화로 전환해 검안서의 도착을 알리고 받을 수 있는 파일로 제안한다. 지도를 함께 쓰는 날에는 모든 눈의 검안서를 차례로 제안한다.</summary>
         internal void OfferAutopsy()
         {
             SelectContact(System.Array.IndexOf(_contacts, LAB));
-            Offer(Current, FileOf(_reader.Day, CaseFile.AUTOPSY));
-            ReceiveLines(_reader.Day.DocumentOf(CaseFile.AUTOPSY).Message);
+            if (_reader.SharedMap)
+                for (int i = 0; i < _reader.CaseCount; i++) Offer(Current, FileOf(_reader.CaseAt(i), CaseFile.AUTOPSY));
+            else Offer(Current, FileOf(_reader.Day, CaseFile.AUTOPSY));
+            ReceiveLines(_reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message);
         }
 
         /// <summary>대화 thread에 파일 file을 제안한다. 꼭 받아야 하는 앞 파일을 아직 받지 않았으면 그 뒤로 미룬다.</summary>
@@ -536,10 +538,10 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>답장 key와 당시 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
-        internal void AppendReply(LocalizedString key, string district = null)
+        /// <summary>답장 key와 당시 구역 district, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
+        internal void AppendReply(LocalizedString key, string district = null, int photos = 0)
         {
-            Append(() => CaseChatLog.Outgoing(district == null ? key.GetLocalizedString() : string.Format(key.GetLocalizedString(), district)));
+            Append(() => CaseChatLog.Outgoing(district == null ? key.GetLocalizedString() : string.Format(key.GetLocalizedString(), district, photos)));
         }
 
         /// <summary>현재 상대의 대사 key와 구역 district를 예약하고 수신을 마치면 complete를 실행한다.</summary>

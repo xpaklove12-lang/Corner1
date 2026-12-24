@@ -57,7 +57,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>눈 하나의 범위와 검색 진행, 고르거나 수색한 후보</summary>
+        /// <summary>지도 하나의 범위와 검색 진행, 고르거나 수색한 후보</summary>
         private sealed class Board
         {
             // 사진마다 점 하나가 범위의 테두리에서 들어온 깊이와 칠하는 차례, 지우는 차례.
@@ -119,8 +119,8 @@ namespace EyeMaze
 
         internal event Action Changed;
 
-        private IdentityCase Case => _calendar.Current.Identity;
-        private Board Now => _boards.Of(_calendar.Current);
+        private IdentityCase Case => _calendar.MapCaseOf(_calendar.Current).Identity;
+        private Board Now => _boards.Of(_calendar.MapCaseOf(_calendar.Current));
         internal bool Picked => Now.Pick != NONE;
         internal string Block => Picked ? Case.BlockOf(Now.Pick) : null;
         internal bool Searching => Now.Searching;
@@ -154,7 +154,7 @@ namespace EyeMaze
             _overlay.texture = _preview.texture = _texture;
         }
 
-        /// <summary>관할도의 점마다 지금 보는 사건의 사진별 범위의 깊이와 차례를 재어 board에 둔다.</summary>
+        /// <summary>관할도의 점마다 지금 쓰는 지도의 사진별 범위의 깊이와 차례를 재어 board에 둔다.</summary>
         private void Measure(Board board)
         {
             board.Depths = new float[Case.RangeCount][];

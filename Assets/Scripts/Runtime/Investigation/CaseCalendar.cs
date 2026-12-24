@@ -30,6 +30,7 @@ namespace EyeMaze
         internal CaseDay Current => CaseAt(_case);
         internal int CaseIndex => _case;
         internal int CaseCount => Today.Others.Length + 1;
+        internal bool SharedMap => Today.SharedMap;
         internal bool HasNext => OnTrial || Index + 1 < _days.Length;
 
         /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
@@ -55,6 +56,9 @@ namespace EyeMaze
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>
         internal CaseDay CaseAt(int index) => index == 0 ? Today : Today.Others[index - 1];
+
+        /// <summary>사건 day의 지도와 출동을 맡는 사건을 반환한다. 지도를 함께 쓰는 날이면 늘 첫 사건이다.</summary>
+        internal CaseDay MapCaseOf(CaseDay day) => SharedMap ? Today : day;
 
         /// <summary>지금 보는 사건을 순서 index의 사건으로 바꾸고 알린다.</summary>
         internal void SelectCase(int index)

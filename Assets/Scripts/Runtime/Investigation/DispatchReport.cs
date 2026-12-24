@@ -105,8 +105,8 @@ namespace EyeMaze
             _district = district;
             _step = Step.Check;
             gameObject.SetActive(true);
-            _messenger.AppendReply(_textOperationReport, _district);
-            if (_reconsidered.Remove(_reader.Day)) AskDeploy();
+            _messenger.AppendReply(_textOperationReport, _district, _reader.MapPhotoCount);
+            if (_reconsidered.Remove(_reader.MapCase)) AskDeploy();
             else Analyst(_textOperationCheck, () => Prompt(Step.Check, _textOperationAgree, _textOperationSend));
         }
 
@@ -118,7 +118,7 @@ namespace EyeMaze
         {
             if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
-            _reconsidered.Add(_reader.Day);
+            _reconsidered.Add(_reader.MapCase);
             _messenger.AppendReply(_textOperationReconsider, _district);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
