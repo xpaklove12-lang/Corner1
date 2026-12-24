@@ -4243,14 +4243,6 @@ MonoBehaviour:
     m_Key: day2.case.person9.note
     m_Metadata:
       m_Items: []
-  - m_Id: 194586674573327
-    m_Key: day2.case.person10
-    m_Metadata:
-      m_Items: []
-  - m_Id: 194586674573328
-    m_Key: day2.case.person10.note
-    m_Metadata:
-      m_Items: []
   - m_Id: 194586674573329
     m_Key: day2.case.person11
     m_Metadata:

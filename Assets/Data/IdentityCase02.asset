@@ -236,12 +236,6 @@ MonoBehaviour:
     _hand: 0
     _feature: 1
     _gender: 0
-  - _key: day2.case.person10
-    _age: 41
-    _job: day2.case.roster.job0
-    _hand: 1
-    _feature: 1
-    _gender: 0
   - _key: day2.case.person11
     _age: 43
     _job: day2.case.roster.job0
@@ -320,7 +314,7 @@ MonoBehaviour:
     _hand: 1
     _feature: 0
     _gender: 1
-  _owner: 11
+  _owner: 10
   _bodyFacts:
   - day2.case.identity.body0
   - day2.case.identity.body1
