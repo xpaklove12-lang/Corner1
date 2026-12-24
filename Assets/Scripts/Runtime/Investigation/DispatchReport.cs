@@ -28,11 +28,29 @@ namespace EyeMaze
         [SerializeField] private FoundCutscene _emptyScene;
         [SerializeField] private GameOverWindow _gameOver;
         private string _district;
+        private string _replyKey;
+        private string _actionKey;
         private Step _step;
         private bool _found;
         private bool _reconsidered;
         private float _next;
         private int _handledFrame = -1;
+
+        void OnEnable()
+        {
+            Loc.LanguageChanged += RefreshLanguage;
+            RefreshLanguage();
+        }
+
+        void OnDisable() => Loc.LanguageChanged -= RefreshLanguage;
+
+        /// <summary>저장한 답장과 동작 키로 출동 단계의 안내를 다시 표시하고 입력 대기 시간은 유지한다.</summary>
+        private void RefreshLanguage()
+        {
+            _reply.text = _replyKey == null ? "" : Line(_replyKey);
+            _action.text = _replyKey == null ? Strings.Get("case.chatReceiving") : Line(_actionKey);
+            _status.text = _replyKey == null ? Strings.Get("case.chatWaiting") : Line("before");
+        }
 
         void Update()
         {
@@ -66,7 +84,7 @@ namespace EyeMaze
             _district = district;
             _step = Step.Check;
             gameObject.SetActive(true);
-            _messenger.Append(CaseChatLog.Outgoing(Line("report")));
+            _messenger.AppendReply("case.operation.report", _district);
             if (_reconsidered) AskDeploy();
             else Analyst("check", () => Prompt(Step.Check, "agree", "send"));
             _reconsidered = false;
@@ -81,7 +99,7 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _reconsidered = true;
-            _messenger.Append(CaseChatLog.Outgoing(Line("reconsider")));
+            _messenger.AppendReply("case.operation.reconsider", _district);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             gameObject.SetActive(false);
@@ -97,19 +115,18 @@ namespace EyeMaze
             _button.interactable = false;
             _reconsider.gameObject.SetActive(false);
             _next = float.PositiveInfinity;
-            _reply.text = "";
-            _action.text = Strings.Get("case.chatReceiving");
-            _status.text = Strings.Get("case.chatWaiting");
-            _messenger.ReceiveLines(Line(key), complete);
+            _replyKey = null;
+            RefreshLanguage();
+            _messenger.ReceiveLines("case.operation." + key, complete, _district);
         }
 
         /// <summary>단계 step에 맞는 답장 reply와 버튼 action을 설정하고 연속 입력을 잠시 막는다.</summary>
         private void Prompt(Step step, string reply, string action)
         {
             _step = step;
-            _reply.text = Line(reply);
-            _action.text = Line(action);
-            _status.text = Line("before");
+            _replyKey = reply;
+            _actionKey = action;
+            RefreshLanguage();
             _next = Time.unscaledTime + _inputDelay;
             _button.interactable = false;
             _reconsider.interactable = false;
@@ -122,7 +139,7 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || _step == Step.Search || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _log.Latest();
-            _messenger.Append(CaseChatLog.Outgoing(_reply.text));
+            _messenger.AppendReply("case.operation." + _replyKey, _district);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             switch (_step)

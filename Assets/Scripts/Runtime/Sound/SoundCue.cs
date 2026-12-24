@@ -153,5 +153,7 @@ namespace EyeMaze
         DeskMouse,
         /// <summary>수사실 판독: 고른 고리를 마우스로 끌어 한 칸 돌린다(빠르게 끌면 부드러운 소리로 이어진다)</summary>
         ScopeRingDrag,
+        /// <summary>수사실 판독: 꺼져 있던 표적에 빛이 닿아 켜질 때 낮은 울림과 함께 나는 또렷한 확인음</summary>
+        ScopeTargetChime,
     }
 }

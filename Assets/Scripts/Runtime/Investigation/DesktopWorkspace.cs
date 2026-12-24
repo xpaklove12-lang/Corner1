@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EyeMaze
 {
@@ -7,12 +8,16 @@ namespace EyeMaze
     {
         [Header("작업 영역")]
         [SerializeField] private RectTransform _desktop;
+        [Tooltip("빈 곳을 눌러 시작 메뉴를 닫는 투명 단추")]
+        [SerializeField] private Button _backgroundButton;
         [SerializeField] private bool _fitToCanvas;
         [Tooltip("아이콘과 가장 큰 창, 작업 표시줄이 함께 들어가는 최소 가로세로 크기")]
         [SerializeField] private Vector2 _minimumSize = new Vector2(1160f, 720f);
         [Tooltip("CRT 유리 가장자리에서 띄울 가로와 세로 여백")]
         [SerializeField] private Vector2 _edgeMargin;
         private bool _fitting;
+
+        internal Button BackgroundButton => _backgroundButton;
 
         void OnEnable()
         {

@@ -29,6 +29,7 @@ namespace EyeMaze
 
         private CaseDay Day => _desktop.Day;
         internal bool ProfileReceived { get; private set; }
+        internal bool ReceivingLens => ProfileReceived && _elapsed < _receiveSeconds;
         internal bool Pending => !_display.activeSelf;
 
         /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
@@ -36,6 +37,21 @@ namespace EyeMaze
         {
             _previewMessage.text = Strings.Get("case.invite");
             _messenger.PrepareHandover(_previewMessage.text);
+        }
+
+        /// <summary>인계 단계와 보낸 답장 수를 사용해 진행 상태를 유지하며 안내와 답장을 번역한다.</summary>
+        internal void RefreshLanguage()
+        {
+            if (!_started)
+            {
+                Prepare();
+                return;
+            }
+            _previewMessage.text = _typing ? Strings.Get("case.typing") : Day.Text(CONTACT + ".line" + _sent);
+            if (!ProfileReceived)
+                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Text(CONTACT + ".reply" + _sent),
+                    _typing ? "case.chatWaiting" : "case.brief.enter");
+            else _messenger.RefreshLens(Day.Text(CONTACT + ".file"), !ReceivingLens);
         }
 
         /// <summary>첫 접속에서만 첫 연락을 예약하고 다시 열면 진행 중인 대화를 유지한다.</summary>
@@ -52,11 +68,11 @@ namespace EyeMaze
             _typing = true;
             _previewMessage.text = Strings.Get("case.typing");
             _messenger.ShowReply(_previewMessage.text, "case.chatWaiting");
-            string message = Day.Text(CONTACT + ".line" + _sent);
+            string message = CONTACT + ".line" + _sent;
             _messenger.ReceiveLines(message, () =>
             {
                 _typing = false;
-                _previewMessage.text = message;
+                _previewMessage.text = Day.Text(message);
                 if (_sent < Day.Replies)
                 {
                     _messenger.ShowReply(Day.Text(CONTACT + ".reply" + _sent), "case.brief.enter");
@@ -64,7 +80,7 @@ namespace EyeMaze
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.Append(Strings.Get("case.saved") + "   " + Day.Text("case.profile"));
+                _messenger.AppendFile("case.saved", "case.profile");
                 _messenger.ShowLens(Day.Text(CONTACT + ".file"));
             });
         }
@@ -72,7 +88,7 @@ namespace EyeMaze
         /// <summary>창 표시와 무관하게 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
         internal void TickTransfer()
         {
-            if (!ProfileReceived || _elapsed >= _receiveSeconds) return;
+            if (!ReceivingLens) return;
             _elapsed += Time.unscaledDeltaTime;
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));
         }
@@ -106,7 +122,7 @@ namespace EyeMaze
                 _desktop.Open(-1);
                 return;
             }
-            _messenger.Append(CaseChatLog.Outgoing(Day.Text(CONTACT + ".reply" + _sent)));
+            _messenger.AppendReply(CONTACT + ".reply" + _sent);
             _sent++;
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();

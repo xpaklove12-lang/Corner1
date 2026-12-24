@@ -78,7 +78,7 @@ namespace EyeMaze
             [SerializeField] private SoundLoop _loop;
             [Tooltip("낼 FMOD 이벤트. 이벤트 안에서 반복되게 만든다. 비우면 이 소리는 깔리지 않는다")]
             [SerializeField] private EventReference _event;
-            [Tooltip("이 소리의 음량 배율. 1이면 이벤트 그대로다. 소리끼리 크기를 맞출 때 쓴다")]
+            [Tooltip("이 소리의 음량 배율. 1이면 이벤트 그대로다. 소리끼리 크기를 맞출 때 쓴다. 0이면 이 소리를 깔지 않는다")]
             [SerializeField, Range(0f, 2f)] private float _volume = 1f;
             [Tooltip("켤 때 음량이 0에서 다 올라오는 시간(초). 0이면 바로 다 올라온다")]
             [SerializeField, Min(0f)] private float _fadeInSeconds = 1f;

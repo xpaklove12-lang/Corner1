@@ -122,11 +122,13 @@ namespace EyeMaze
 
         void OnEnable()
         {
+            Loc.LanguageChanged += Refresh;
             Refresh();
         }
 
         void OnDisable()
         {
+            Loc.LanguageChanged -= Refresh;
             _searching = false;
             if (_matching) EndMatch();
         }

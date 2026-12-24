@@ -3240,6 +3240,7 @@ GameObject:
   - component: {fileID: 173658258}
   - component: {fileID: 173658260}
   - component: {fileID: 173658259}
+  - component: {fileID: 6123465900000000128}
   m_Layer: 2
   m_Name: "\uC791\uC5C5 \uC774\uB984"
   m_TagString: Untagged
@@ -4623,6 +4624,7 @@ GameObject:
   - component: {fileID: 229913594}
   - component: {fileID: 229913596}
   - component: {fileID: 229913595}
+  - component: {fileID: 6123465900000000129}
   m_Layer: 2
   m_Name: "\uC2DC\uC791 \uBB38\uAD6C"
   m_TagString: Untagged
@@ -6017,6 +6019,7 @@ GameObject:
   - component: {fileID: 281864144}
   - component: {fileID: 281864146}
   - component: {fileID: 281864145}
+  - component: {fileID: 6123465900000000130}
   m_Layer: 2
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -11912,6 +11915,7 @@ GameObject:
   - component: {fileID: 553935651}
   - component: {fileID: 553935653}
   - component: {fileID: 553935652}
+  - component: {fileID: 6123465900000000131}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -13281,6 +13285,7 @@ GameObject:
   - component: {fileID: 598150155}
   - component: {fileID: 598150157}
   - component: {fileID: 598150156}
+  - component: {fileID: 6123465900000000132}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -14238,6 +14243,7 @@ GameObject:
   - component: {fileID: 623512249}
   - component: {fileID: 623512251}
   - component: {fileID: 623512250}
+  - component: {fileID: 6123465900000000133}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -14683,6 +14689,7 @@ GameObject:
   - component: {fileID: 633159703}
   - component: {fileID: 633159705}
   - component: {fileID: 633159704}
+  - component: {fileID: 6123465900000000134}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -16459,6 +16466,7 @@ GameObject:
   - component: {fileID: 744042120}
   - component: {fileID: 744042122}
   - component: {fileID: 744042121}
+  - component: {fileID: 6123465900000000135}
   m_Layer: 2
   m_Name: "\uCC3D \uC774\uB984"
   m_TagString: Untagged
@@ -17514,6 +17522,7 @@ GameObject:
   - component: {fileID: 791935493}
   - component: {fileID: 791935495}
   - component: {fileID: 791935494}
+  - component: {fileID: 6123465900000000136}
   m_Layer: 2
   m_Name: "\uC5F0\uACB0"
   m_TagString: Untagged
@@ -21687,6 +21696,19 @@ MonoBehaviour:
   _glassSubmesh: 1
   _viewer: {fileID: 523923671}
   _capture: {fileID: 2100987803}
+--- !u!114 &971266567
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 971266559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdb138241b1343a8aee3356cedf877fa, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CrtPointer
+  _pixelScale: 2
 --- !u!1 &971266559
 GameObject:
   m_ObjectHideFlags: 0
@@ -21702,6 +21724,7 @@ GameObject:
   - component: {fileID: 971266564}
   - component: {fileID: 971266565}
   - component: {fileID: 971266566}
+  - component: {fileID: 971266567}
   m_Layer: 5
   m_Name: "\uBAA8\uB2C8\uD130 \uD654\uBA74"
   m_TagString: Untagged
@@ -23288,6 +23311,7 @@ GameObject:
   - component: {fileID: 1051384133}
   - component: {fileID: 1051384135}
   - component: {fileID: 1051384134}
+  - component: {fileID: 6123465900000000137}
   m_Layer: 2
   m_Name: "\uC804\uC1A1"
   m_TagString: Untagged
@@ -27732,6 +27756,7 @@ GameObject:
   - component: {fileID: 1261384327}
   - component: {fileID: 1261384329}
   - component: {fileID: 1261384328}
+  - component: {fileID: 6123465900000000138}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -41106,6 +41131,7 @@ GameObject:
   - component: {fileID: 1514119715}
   - component: {fileID: 1514119717}
   - component: {fileID: 1514119716}
+  - component: {fileID: 6123465900000000139}
   m_Layer: 2
   m_Name: "\uB300\uD654"
   m_TagString: Untagged
@@ -41333,6 +41359,7 @@ GameObject:
   - component: {fileID: 1523723039}
   - component: {fileID: 1523723041}
   - component: {fileID: 1523723040}
+  - component: {fileID: 6123465900000000140}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -45160,6 +45187,7 @@ GameObject:
   - component: {fileID: 1734558757}
   - component: {fileID: 1734558759}
   - component: {fileID: 1734558758}
+  - component: {fileID: 6123465900000000141}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -47271,6 +47299,7 @@ GameObject:
   - component: {fileID: 1862378001}
   - component: {fileID: 1862378003}
   - component: {fileID: 1862378002}
+  - component: {fileID: 6123465900000000142}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -50720,6 +50749,7 @@ GameObject:
   - component: {fileID: 2013553383}
   - component: {fileID: 2013553385}
   - component: {fileID: 2013553384}
+  - component: {fileID: 6123465900000000143}
   m_Layer: 2
   m_Name: "\uC774\uB984"
   m_TagString: Untagged
@@ -54614,6 +54644,230 @@ SceneRoots:
   - {fileID: 888039685}
   - {fileID: 971526231}
   - {fileID: 1449153968}
+--- !u!114 &6123465900000000128
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173658257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 173658259}
+  _key: scene.screen.KangYeonsuMessenger103
+--- !u!114 &6123465900000000129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229913593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 229913595}
+  _key: case.start
+--- !u!114 &6123465900000000130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 281864143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 281864145}
+  _key: scene.screen.ColorFfcf7dAColorZoom
+--- !u!114 &6123465900000000131
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 553935650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 553935652}
+  _key: case.network
+--- !u!114 &6123465900000000132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 598150154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 598150156}
+  _key: scene.screen.KangYeonsuSpecialUnit
+--- !u!114 &6123465900000000133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 623512248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 623512250}
+  _key: scene.screen.MyFiles
+--- !u!114 &6123465900000000134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 633159702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 633159704}
+  _key: case.mail
+--- !u!114 &6123465900000000135
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 744042119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 744042121}
+  _key: scene.screen.KangYeonsuMessenger
+--- !u!114 &6123465900000000136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 791935492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 791935494}
+  _key: scene.screen.SpecialUnitIntranet
+--- !u!114 &6123465900000000137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051384132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1051384134}
+  _key: case.operation.send
+--- !u!114 &6123465900000000138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261384326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1261384328}
+  _key: scene.screen.Chat
+--- !u!114 &6123465900000000139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1514119714}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1514119716}
+  _key: scene.screen.KangYeonsuSays
+--- !u!114 &6123465900000000140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1523723038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1523723040}
+  _key: case.bin
+--- !u!114 &6123465900000000141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1734558756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1734558758}
+  _key: scene.eyereader.approved.0
+--- !u!114 &6123465900000000142
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1862378000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 1862378002}
+  _key: scene.screen.Photos
+--- !u!114 &6123465900000000143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2013553382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 2013553384}
+  _key: case.computer
 --- !u!114 &6814652162629258365 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1121444180114486120, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}

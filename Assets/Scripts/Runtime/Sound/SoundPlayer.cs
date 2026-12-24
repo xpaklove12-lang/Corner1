@@ -338,7 +338,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 깔리는 소리를 켠다. 이미 깔려 있고 잦아드는 중이 아니면 아무것도 하지 않는다.
+        /// 깔리는 소리를 켠다. 이미 깔려 있고 잦아드는 중이 아니면 아무것도 하지 않는다. 음량을 0으로 둔 소리는 켜지 않는다.
         /// loop와 그 설정 칸의 이벤트, 켤 때 음량이 올라오는 시간을 사용하며, 재생 중인 깔리는 소리 목록을 바꾼다.
         /// </summary>
         public void StartLoop(SoundLoop loop)
@@ -352,7 +352,8 @@ namespace EyeMaze
                 FadeOut(v, 0f);
             }
             SoundSettings.LoopEntry entry = _settings.FindLoop(loop);
-            if (entry == null || entry.Event.IsNull || !TryCreate(entry.Event, out EventInstance instance)) return;
+            // 음량을 0으로 둔 깔리는 소리는 꺼 둔 것으로 보고 만들지 않는다.
+            if (entry == null || entry.Event.IsNull || entry.Volume <= 0f || !TryCreate(entry.Event, out EventInstance instance)) return;
             bool fade = entry.FadeInSeconds > 0f;
             float dim = entry.LevelAt(_dim);
             Voice voice = new Voice

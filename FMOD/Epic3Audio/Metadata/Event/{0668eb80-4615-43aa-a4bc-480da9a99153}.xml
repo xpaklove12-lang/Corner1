@@ -93,7 +93,7 @@
 	<object class="MixerBusPanner" id="{ff4fa0a0-368c-4faf-8cc1-a0859cadbf2c}" />
 	<object class="SingleSound" id="{d7ce5dde-785e-4845-ae18-30e235acdb39}">
 		<property name="length">
-			<value>43.005417000000001</value>
+			<value>56.734021</value>
 		</property>
 		<property name="looping">
 			<value>true</value>
@@ -103,9 +103,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{1b92250d-b5d8-492b-a3bd-05d14d5b2252}">
-		<property name="volume">
-			<value>4</value>
-		</property>
 		<property name="name">
 			<value>OfficeLight</value>
 		</property>
@@ -117,20 +114,6 @@
 		</relationship>
 		<relationship name="output">
 			<destination>{4d3bce23-ae84-44e2-a415-eeaeace7e1d8}</destination>
-		</relationship>
-	</object>
-	<object class="LoopRegion" id="{6da7703a-b3cc-4797-9898-9daec132d0e5}">
-		<property name="position">
-			<value>0</value>
-		</property>
-		<property name="length">
-			<value>43.005417000000001</value>
-		</property>
-		<relationship name="timeline">
-			<destination>{37ddb778-1945-4f58-8077-7db320275bad}</destination>
-		</relationship>
-		<relationship name="markerTrack">
-			<destination>{9c99027f-b743-4bf5-bbee-0e7c07a8d16c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{6ba22fa7-c3f1-42c5-b6da-840016532599}">
@@ -148,4 +131,18 @@
 	<object class="MixerBusPanner" id="{f99e7a5d-d980-4761-9d2d-ac41fbe6f628}" />
 	<object class="MixerBusFader" id="{1a0c374a-4b6c-47c6-a390-1e5307df39a4}" />
 	<object class="MixerBusFader" id="{c044e84b-3daa-4823-8f03-76e90a9d1f10}" />
+	<object class="LoopRegion" id="{6da7703a-b3cc-4797-9898-9daec132d0e5}">
+		<property name="position">
+			<value>0.0</value>
+		</property>
+		<property name="length">
+			<value>56.734021</value>
+		</property>
+		<relationship name="timeline">
+			<destination>{37ddb778-1945-4f58-8077-7db320275bad}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{9c99027f-b743-4bf5-bbee-0e7c07a8d16c}</destination>
+		</relationship>
+	</object>
 </objects>

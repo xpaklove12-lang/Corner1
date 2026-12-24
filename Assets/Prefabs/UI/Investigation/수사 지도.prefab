@@ -3956,6 +3956,7 @@ GameObject:
   - component: {fileID: 1637887447480406094}
   - component: {fileID: 7962578397359216060}
   - component: {fileID: 2864286891901468441}
+  - component: {fileID: 6123465900000000048}
   m_Layer: 5
   m_Name: "\uAD6C\uC5ED"
   m_TagString: Untagged
@@ -4093,6 +4094,7 @@ GameObject:
   - component: {fileID: 2499070707718931390}
   - component: {fileID: 3231545762707074413}
   - component: {fileID: 4373401772009677734}
+  - component: {fileID: 6123465900000000049}
   m_Layer: 5
   m_Name: "\uACF5\uD1B5"
   m_TagString: Untagged
@@ -6093,6 +6095,34 @@ MonoBehaviour:
   _height: 16
   _dropSeconds: 0.16
   _leaveSeconds: 0.4
+--- !u!114 &6123465900000000048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6089848673813813672}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 2864286891901468441}
+  _key: scene.screen.HwabongDistrict
+--- !u!114 &6123465900000000049
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6116533699348331243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 4373401772009677734}
+  _key: scene.screen.BodyFound
 --- !u!1 &551647009874454814
 GameObject:
   m_ObjectHideFlags: 0
