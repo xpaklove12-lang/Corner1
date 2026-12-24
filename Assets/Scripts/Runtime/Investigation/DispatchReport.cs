@@ -89,7 +89,7 @@ namespace EyeMaze
         }
 
         /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
-        private string Line(string key) => string.Format(Strings.Get("case.operation." + key), _district);
+        private string Line(string key) => string.Format(_reader.Day.Text("case.operation." + key), _district);
 
         /// <summary>대사 key를 수신하는 동안 응답을 잠그고 마지막 메시지 뒤에 complete로 다음 지시를 연다.</summary>
         private void Analyst(string key, System.Action complete)

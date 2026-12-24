@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,6 +8,9 @@ namespace EyeMaze
     /// <summary>바탕 화면의 아이콘을 끌어 빈 칸으로 옮긴다.</summary>
     public sealed class DesktopIcon : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+        // 날이 바뀌어 씬을 다시 불러도 옮겨 둔 자리를 지키도록 아이콘 이름마다 칸을 기억한다.
+        private static readonly Dictionary<string, Vector2> _kept = new Dictionary<string, Vector2>();
+
         [Header("바탕 화면과 칸")]
         [SerializeField] private RectTransform _desktop;
         [SerializeField] private RectTransform _taskbar;
@@ -22,7 +27,8 @@ namespace EyeMaze
         void Awake()
         {
             _rect = (RectTransform)transform;
-            _home = _rect.anchoredPosition;
+            _home = _kept.TryGetValue(name, out Vector2 kept) ? kept : _rect.anchoredPosition;
+            _rect.anchoredPosition = _home;
         }
 
         void LateUpdate()
@@ -39,13 +45,23 @@ namespace EyeMaze
             _rect.anchoredPosition = _home;
         }
 
+        void OnDestroy()
+        {
+            _kept[name] = _home;
+        }
+
+        /// <summary>새 게임을 시작하거나 에디터에서 재생할 때 기억한 아이콘 자리를 지운다.</summary>
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        internal static void ResetForNewGame() => _kept.Clear();
+
         /// <summary>누른 위치 data와 아이콘 사이의 거리를 저장한다. 놓을 때 프로그램이 열리지 않게 클릭을 취소한다.</summary>
         public void OnBeginDrag(PointerEventData data)
         {
             if (data.button != PointerEventData.InputButton.Left) return;
             data.eligibleForClick = false;
+            CrtPointer.BeginDrag(data);
             _dragging = true;
-            _offset = _rect.anchoredPosition - PointOf(data.pressPosition, data);
+            _offset = _rect.anchoredPosition - PointOf(data.pointerPressRaycast.screenPosition, data);
             foreach (DesktopIcon icon in _desktop.GetComponentsInChildren<DesktopIcon>())
                 if (icon.transform.GetSiblingIndex() > transform.GetSiblingIndex())
                     transform.SetSiblingIndex(icon.transform.GetSiblingIndex());
@@ -56,7 +72,8 @@ namespace EyeMaze
         public void OnDrag(PointerEventData data)
         {
             if (!_dragging) return;
-            Vector2 point = PointOf(data.position, data) + _offset;
+            if (!CrtRaycaster.DragPoint(data, out Vector2 pixel)) return;
+            Vector2 point = PointOf(pixel, data) + _offset;
             Vector2 half = _rect.rect.size * 0.5f;
             _rect.anchoredPosition = new Vector2(
                 Mathf.Clamp(point.x, half.x, _desktop.rect.width - half.x),

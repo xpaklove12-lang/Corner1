@@ -9,9 +9,10 @@ namespace EyeMaze
     public sealed class IdentityCase : ScriptableObject
     {
         internal const int NONE = -1;
-        internal const int CATEGORY_COUNT = 4;
+        internal const int CATEGORY_COUNT = 5;
 
-        private enum Category { Job, Age, Hand, Feature }
+        private enum Category { Job, Age, Hand, Feature, Gender }
+        private enum Shape { Circle, Sector, Path }
 
         /// <summary>실종자 한 사람의 문구 key와 검색 항목별 값</summary>
         [Serializable]
@@ -26,12 +27,15 @@ namespace EyeMaze
             [SerializeField, Min(0)] private int _hand;
             [Tooltip("신체 특징 값의 번호. 신고서에 없으면 -1이다")]
             [SerializeField, Min(NONE)] private int _feature = NONE;
+            [Tooltip("성별 값의 번호. 맨 위가 0이다")]
+            [SerializeField, Min(0)] private int _gender;
 
             internal string Key => _key;
             internal int Age => _age;
             internal int Job => _job;
             internal int Hand => _hand;
             internal int Feature => _feature;
+            internal int Gender => _gender;
         }
 
         /// <summary>수색할 수 있는 시설 하나의 문구 key와 구역</summary>
@@ -47,6 +51,75 @@ namespace EyeMaze
             internal string Block => _block;
         }
 
+        /// <summary>사진이 가리키는 범위 한 조각. 원, 부채꼴 또는 강처럼 길게 이어진 띠다. 자리는 관할도의 왼쪽 위가 0이고 구역 한 칸이 1이다.</summary>
+        [Serializable]
+        private sealed class Area
+        {
+            [SerializeField] private Shape _shape;
+            [Tooltip("원의 중심, 부채꼴의 꼭짓점 또는 띠의 시작점. 예: B7의 가운데는 1.5, 6.5")]
+            [SerializeField] private Vector2 _center;
+            [Tooltip("띠의 끝점. 띠에만 쓴다")]
+            [SerializeField] private Vector2 _end;
+            [Tooltip("원과 부채꼴의 반지름 또는 띠 너비의 절반")]
+            [SerializeField, Min(0.1f)] private float _radius = 1f;
+            [Tooltip("부채꼴이 펼쳐진 각도")]
+            [SerializeField, Range(1f, 180f)] private float _angle = 70f;
+            [Tooltip("부채꼴의 가운데가 향하는 방향. 위가 0이고 시계 방향으로 커진다")]
+            [SerializeField, Range(-180f, 180f)] private float _direction;
+
+            /// <summary>점 point가 테두리에서 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 원은 가운데부터, 부채꼴은 한쪽 변부터, 띠는 시작점부터 칠할 때 이 점의 차례를 0에서 1로 order에 담는다.</summary>
+            internal float Depth(Vector2 point, out float order)
+            {
+                Vector2 offset = point - _center;
+                if (_shape == Shape.Path)
+                {
+                    Vector2 path = _end - _center;
+                    order = Mathf.Clamp01(Vector2.Dot(offset, path) / path.sqrMagnitude);
+                    return _radius - (offset - path * order).magnitude;
+                }
+                float distance = offset.magnitude;
+                float depth = _radius - distance;
+                order = distance / _radius;
+                if (_shape == Shape.Circle || depth < 0f) return depth;
+                float turn = Mathf.DeltaAngle(_direction, Mathf.Atan2(offset.x, -offset.y) * Mathf.Rad2Deg);
+                float half = _angle * 0.5f;
+                order = Mathf.Clamp01((turn + half) / _angle);
+                // 변에서 떨어진 거리는 변과 이루는 각이 직각을 넘으면 꼭짓점까지의 거리로 센다.
+                float side = distance * Mathf.Sin(Mathf.Clamp(half - Mathf.Abs(turn), -90f, 90f) * Mathf.Deg2Rad);
+                return Mathf.Min(depth, side);
+            }
+        }
+
+        /// <summary>사진 한 장이 가리키는 범위. 여러 조각으로 흩어져 있을 수 있다.</summary>
+        [Serializable]
+        private sealed class SearchRange
+        {
+            // 조각이 여럿일 때 하나가 다 칠해지는 데 드는 시간의 비율. 앞 조각이 끝나기 전에 다음 조각이 시작된다.
+            private const float AREA_SPAN = 0.3f;
+
+            [Tooltip("위에서부터 차례로 칠하는 조각")]
+            [SerializeField] private Area[] _areas = new Area[0];
+
+            /// <summary>점 point가 조각 가운데 하나에 들어온 깊이를 반환한다. 모두 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 0에서 1로 담는다.</summary>
+            internal float Depth(Vector2 point, out float order, out float erase)
+            {
+                float deepest = float.MinValue;
+                order = erase = 1f;
+                for (int i = 0; i < _areas.Length; i++)
+                {
+                    float depth = _areas[i].Depth(point, out float local);
+                    deepest = Mathf.Max(deepest, depth);
+                    if (depth < 0f) continue;
+                    bool single = _areas.Length == 1;
+                    float turn = single ? 0f : i / (_areas.Length - 1f);
+                    order = Mathf.Min(order, single ? local : turn * (1f - AREA_SPAN) + local * AREA_SPAN);
+                    // 조각이 하나뿐이면 칠한 순서대로, 여럿이면 조각째 지운다.
+                    erase = Mathf.Min(erase, single ? local : turn);
+                }
+                return deepest;
+            }
+        }
+
         [Header("장소")]
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
@@ -54,8 +127,8 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _attempts = 2;
         [Tooltip("사진을 모두 받으면 남는 시설. 위에서부터 1번이다")]
         [SerializeField] private Candidate[] _candidates = new Candidate[0];
-        [Tooltip("사진을 한 장, 두 장 받았을 때 마지막 후보 말고도 남는 구역. 빈칸으로 나눠 적는다")]
-        [SerializeField] private string[] _extraBlocks = new string[0];
+        [Tooltip("받는 순서대로 사진마다 하나씩 두는 범위. 모두 겹친 곳에 후보가 다 들어가야 한다")]
+        [SerializeField] private SearchRange[] _ranges = new SearchRange[0];
 
         [Header("검색 항목")]
         [Tooltip("항목마다 고를 수 있는 값의 문구 key")]
@@ -65,8 +138,9 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _youngest = 20;
         [SerializeField] private string[] _hands = new string[0];
         [SerializeField] private string[] _features = new string[0];
+        [SerializeField] private string[] _genders = new string[0];
         [Tooltip("명단을 추리는 데 필요한 값의 수")]
-        [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 3;
+        [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 4;
 
         [Header("신원")]
         [Tooltip("위에서부터 결과에 나오는 순서다")]
@@ -81,6 +155,8 @@ namespace EyeMaze
         internal int PeopleCount => _people.Length;
         internal string[] BodyFacts => _bodyFacts;
         internal string Site => _site;
+        internal int RangeCount => _ranges.Length;
+        internal int CandidateCount => _candidates.Length;
 
         /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
         internal string CandidateKey(int candidate) => _candidates[candidate].Key;
@@ -88,13 +164,8 @@ namespace EyeMaze
         /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
         internal string BlockOf(int candidate) => _candidates[candidate].Block;
 
-        /// <summary>구역 block이 받은 사진 photos장과 맞으면 참을 반환한다. 사진을 모두 받았으면(final) 마지막 후보만 맞는다.</summary>
-        internal bool Matches(string block, int photos, bool final)
-        {
-            foreach (Candidate candidate in _candidates)
-                if (candidate.Block == block) return true;
-            return !final && photos <= _extraBlocks.Length && Array.IndexOf(_extraBlocks[photos - 1].Split(' '), block) >= 0;
-        }
+        /// <summary>사진 번호 photo의 범위에서 관할도의 점 point가 안쪽으로 들어온 깊이를 반환한다. 밖이면 음수다. 칠하는 차례는 order에, 지우는 차례는 erase에 담는다.</summary>
+        internal float RangeDepth(int photo, Vector2 point, out float order, out float erase) => _ranges[photo].Depth(point, out order, out erase);
 
         /// <summary>실종자 번호 person이 눈 주인이면 참을 반환한다.</summary>
         internal bool IsOwner(int person) => person == _owner;
@@ -105,9 +176,9 @@ namespace EyeMaze
         /// <summary>실종자 번호 person의 비고를 반환한다.</summary>
         internal string NoteOf(int person) => Strings.Get(_people[person].Key + ".note");
 
-        /// <summary>실종자 번호 person의 이름, 나이, 직업을 명단 한 줄로 반환한다.</summary>
+        /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>
         internal string LineOf(int person) => string.Format(Strings.Get("case.identity.person"),
-            NameOf(person), _people[person].Age, Strings.Get(_jobs[_people[person].Job]));
+            NameOf(person), Strings.Get(_genders[_people[person].Gender]), _people[person].Age, Strings.Get(_jobs[_people[person].Job]));
 
         /// <summary>검색 항목 번호 category에서 고를 수 있는 값의 문구 key를 반환한다.</summary>
         internal string[] Options(int category)
@@ -117,7 +188,8 @@ namespace EyeMaze
                 case Category.Job: return _jobs;
                 case Category.Age: return _ages;
                 case Category.Hand: return _hands;
-                default: return _features;
+                case Category.Feature: return _features;
+                default: return _genders;
             }
         }
 
@@ -137,7 +209,8 @@ namespace EyeMaze
                 case Category.Job: return person.Job;
                 case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
-                default: return person.Feature;
+                case Category.Feature: return person.Feature;
+                default: return person.Gender;
             }
         }
     }

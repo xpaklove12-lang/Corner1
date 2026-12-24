@@ -4962,186 +4962,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a823c497cf53e694b8b505730c6ef6db, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EvidencePuzzle
-  _stages:
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps:
-        _walls: 04000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 03000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 0
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 2
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0900000004000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps:
-        _walls: 010000000500000007000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 00000000030000000a000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 000000000300000006000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 0
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 8
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 2
-        _sector: 7
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 080000000b00000004000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps:
-        _walls: 060000000f0000001500000001000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 02000000060000000a0000001000000014000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 070000001400000002000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 11
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 150000000100000005000000
-    _prismSector: 11
-    _prismSpread: 4
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps:
-        _walls: 080000000d0000001300000001000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 02000000070000000c0000001300000016000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 01000000060000000e000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0d0000001300000001000000
-    _prismSector: 23
-    _prismSpread: 6
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps:
-        _walls: 0400000008000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 010000000700000000000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 0100000005000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 5
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 2
-        _sector: 9
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 020000000800000005000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 2
-    _deflectorSector: 10
-    _exitOffset: 2
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps:
-        _walls: 00000000050000000b0000001000000014000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 01000000070000000b0000001300000015000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 010000000b0000000f00000016000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 8
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 130000001600000005000000
-    _prismSector: 8
-    _prismSpread: 5
-    _deflectorRing: 1
-    _deflectorSector: 4
-    _exitOffset: -2
-  _plates: 3
   _overlay: {fileID: 6427784578636668943}
   _scope: {fileID: 0}
   _reader: {fileID: 8486916799689215027}
@@ -5149,13 +4969,6 @@ MonoBehaviour:
   _photos: {fileID: 1958964431345808017}
   _glimpse: {fileID: 0}
   _status: {fileID: 1338654690888491927}
-  _instructions:
-  - case.one
-  - case.cross
-  - case.two
-  - case.spectrum
-  - case.three
-  - case.refract
   _repeat: 0.24
   _turnSeconds: 0.12
   _passDelay: 0.72
@@ -6026,12 +5839,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1cd130546aee2f14bb2bfbe615a5d2bc, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EvidenceReader
-  _definitions: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
   _voice: {fileID: 7897673240169675703}
   _fusion: {fileID: 2975739274367768276}
   _browser: {fileID: 2605283641306002139}
   _glimpse: {fileID: 0}
-  _case: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
   _desktop: {fileID: 0}
   _search: {fileID: 1958964431345808017}
   _empty: {fileID: 0}
@@ -6260,74 +6072,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  _frames:
-  - _flag: case_lock
-    _photos:
-    - _photo: {fileID: 2800000, guid: 232b5de197854dd4fbdb005bd139322a, type: 3}
-      _center: {x: 0.32, y: 0.5}
-      _zoom: 1
-      _credit: 'Locker room - lockers closed
-
-        W.carter / Public domain'
-    - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
-      _center: {x: 0.5, y: 0.5}
-      _zoom: 1
-      _credit: 'Indoor portal crane with small boat
-
-        W.carter / Public domain'
-    - _photo: {fileID: 2800000, guid: 25fc220c9549b284b82906047bebdefd, type: 3}
-      _center: {x: 0.5, y: 0.64}
-      _zoom: 1
-      _credit: 'Compressed gas cylinders
-
-        Triddle / Public domain'
-    _point: {x: 237, y: 60}
-    _label: {fileID: 0}
-  - _flag: case_gate
-    _photos:
-    - _photo: {fileID: 2800000, guid: f007abc6d4e0c394cad662c36440dfe2, type: 3}
-      _center: {x: 0.45, y: 0.405}
-      _zoom: 2.45
-      _credit: "\uBB38\uD654\uBE44\uCD95\uAE30\uC9C0 T3\n\uBCA0\uB974\uB2C8\uC0AC\uC8FC
-        / CC BY 4.0"
-    - _photo: {fileID: 2800000, guid: 99f764208e954ec44aa647a012fea4f8, type: 3}
-      _center: {x: 0.5, y: 0.5}
-      _zoom: 1
-      _credit: 'High-voltage Transmission Tower
-
-        Thomas Binderhofer / Public
-        domain'
-    - _photo: {fileID: 2800000, guid: fdb4315651e89b04bbd5d3b0e9e3e05b, type: 3}
-      _center: {x: 0.52, y: 0.46}
-      _zoom: 1.65
-      _credit: 'Railroad tank car - Conneaut
-
-        The Navigators / CC0 1.0'
-    _point: {x: 134, y: 21}
-    _label: {fileID: 0}
-  - _flag: case_ticket
-    _photos:
-    - _photo: {fileID: 2800000, guid: 70618c819968b924fbb79d599aa4d1dc, type: 3}
-      _center: {x: 0.6666, y: 0.5}
-      _zoom: 1
-      _credit: 'Seoul Bridge (264078075)
-
-        Seongmin Park / CC BY 3.0'
-    - _photo: {fileID: 2800000, guid: 886f99f1f79c5ee4ca23d949ea3185a1, type: 3}
-      _center: {x: 0.5, y: 0.5}
-      _zoom: 1
-      _credit: 'Korean Sign - Railway Crossing
-
-        P.Ctnt / Public domain'
-    - _photo: {fileID: 2800000, guid: 694b8a22ed7f2014e9dc68ce27137598, type: 3}
-      _center: {x: 0.5, y: 0.747}
-      _zoom: 1
-      _credit: 'Moss Landing - Double Smokestacks
-
-        ANormalWikiEditor / CC0
-        1.0'
-    _point: {x: 38, y: 65}
-    _label: {fileID: 0}
   _destination: case_site
   _scanSeconds: 0.9
   _traceSeconds: 0.65
@@ -6350,7 +6094,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.PhotoInvestigation
   _reader: {fileID: 8486916799689215027}
   _route: {fileID: 7857586762607985348}
-  _groups: 1
   _workspace: {fileID: 0}
   _candidates: {fileID: 0}
   _preview: {fileID: 0}

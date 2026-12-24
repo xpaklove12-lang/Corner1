@@ -64,7 +64,8 @@ namespace EyeMaze
             if (_open == open) return;
             _open = open;
             // 사진 창과 함께 열리고 닫히므로 창 소리는 따로 내지 않는다.
-            _root.SetActive(open);
+            // 창을 열어 둔 채 씬이 닫히면 화면이 이 컴포넌트보다 먼저 없어질 수 있다. 그때도 입력 막기는 풀어야 한다.
+            if (_root != null) _root.SetActive(open);
             if (open)
             {
                 ModalInput.Open(Modal.Clues);

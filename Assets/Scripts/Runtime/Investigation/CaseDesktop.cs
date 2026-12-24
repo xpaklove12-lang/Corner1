@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -24,17 +25,22 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        [SerializeField] private DesktopWindow _handoverWindow;
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
         [SerializeField] private GameObject _openEvidence;
         [SerializeField] private TMP_Text _openLabel;
         [SerializeField] private OptographerStation _station;
         [SerializeField] private string[] _keys;
+        [Header("수신 문서")]
+        [SerializeField] private CaseNotepad[] _notepads;
+        [SerializeField] private Button[] _receivedButtons;
+        [SerializeField] private TMP_Text[] _receivedLabels;
+        private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
         // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
@@ -43,16 +49,27 @@ namespace EyeMaze
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
+        internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
-        private DesktopWindow[] Windows => new[] { _handoverWindow, _messengerWindow, _photoWindow, _identityWindow, _documentWindow };
 
         void Awake()
         {
-            foreach (DesktopWindow window in Windows) window.TaskPressed += SelectTask;
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            foreach (CaseNotepad pad in _notepads)
+            {
+                pad.Bind(this);
+                _windows.Add(pad.Window);
+            }
+            for (int i = 0; i < _receivedButtons.Length; i++)
+            {
+                int slot = i;
+                _receivedButtons[i].onClick.AddListener(() => OpenNotepad(_messenger.ReceivedDocuments[slot]));
+            }
+            foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
 
         /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
@@ -64,11 +81,11 @@ namespace EyeMaze
 
         void Start()
         {
-            _handover.Prepare();
             // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
-            _handoverWindow.Open(Strings.Get("case.net"));
-            Raise(_handoverWindow);
+            _messengerWindow.Open(Strings.Get("case.net"));
+            _handover.Prepare();
+            Raise(_messengerWindow);
         }
 
         void Update()
@@ -93,11 +110,12 @@ namespace EyeMaze
                 if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
                 else if (Front == _messengerWindow && _messenger.Dismiss()) return;
+                else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
             }
             if (_menu.activeSelf) return;
-            if (Front == _handoverWindow) _handover.HandleInput(kb);
+            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput(kb);
             else if (Front == _messengerWindow)
             {
                 if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
@@ -161,7 +179,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
         private void MarkFront()
         {
-            foreach (DesktopWindow window in Windows) window.SetFront(window == Front);
+            foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
             EventSystem.current.SetSelectedGameObject(null);
         }
 
@@ -189,7 +207,7 @@ namespace EyeMaze
         public void OpenMessenger()
         {
             if (_handover.Pending) _handover.Connect();
-            ShowWindow(_handover.Pending ? _handoverWindow : _messengerWindow, Strings.Get("case.net"));
+            ShowWindow(_messengerWindow, Strings.Get("case.net"));
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
@@ -202,24 +220,39 @@ namespace EyeMaze
         /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다.</summary>
         public void OpenPhotos()
         {
-            if (_handover.Pending)
-            {
-                OpenMessenger();
-                return;
-            }
             ShowWindow(_photoWindow, Strings.Get("case.photos"));
             _reader.ShowFiles();
         }
 
-        /// <summary>신원 확인 아이콘을 누르면 실종자 명단과 단서를 대조하는 창을 연다. 인계 중이면 메신저를 연다.</summary>
+        /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
         public void OpenIdentity()
         {
-            if (_handover.Pending)
-            {
-                OpenMessenger();
-                return;
-            }
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
+        }
+
+        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
+        internal void RefreshReceived()
+        {
+            bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
+            for (int i = 0; i < _receivedButtons.Length; i++)
+            {
+                bool show = visible && i < _messenger.ReceivedDocuments.Count;
+                _receivedButtons[i].gameObject.SetActive(show);
+                if (show) _receivedLabels[i].text = Day.Text(_messenger.ReceivedDocuments[i] + ".file");
+            }
+        }
+
+        /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
+        internal void OpenNotepad(string id)
+        {
+            CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
+                ?? _notepads.First(item => !item.Window.IsOpen);
+            string fileName = Day.Text(id + ".file");
+            // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
+            bool reopen = pad.Window.IsOpen;
+            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
+            ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
+            if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
         }
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>
@@ -240,8 +273,6 @@ namespace EyeMaze
                 else if (_reader.Reading) OpenPhotos();
                 else
                 {
-                    // 수정체를 열면 인계가 끝난 것이라 인계 창은 다시 쓰지 않는다.
-                    if (_handoverWindow.IsOpen) Hide(_handoverWindow, true);
                     LeaveFiles();
                     _station.Resume(openScope: true);
                 }
@@ -254,6 +285,9 @@ namespace EyeMaze
             WriteDocument(key);
         }
 
+        /// <summary>내 문서의 등록 위치를 찾아 강연수가 보낸 사건 기록을 연다.</summary>
+        internal void OpenProfile() => Open(Array.IndexOf(_keys, "case.files"));
+
         /// <summary>신원을 확정했을 때 이미 열려 있는 문서에 그 결과를 바로 적는다.</summary>
         internal void UpdateDocument()
         {
@@ -263,8 +297,9 @@ namespace EyeMaze
         /// <summary>문서 key의 제목과 본문을 기록 열람 창에 적는다. 피해자 기록에는 확정한 신원을 덧붙인다.</summary>
         private void WriteDocument(string key)
         {
-            _title.text = Strings.Get(key);
-            _body.text = Strings.Get(key + ".body");
+            RefreshReceived();
+            _title.text = Day.Text(key);
+            _body.text = Day.Text(key + ".body");
             if (key == "case.profile" && _identity.Confirmed)
                 _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
             _openLabel.text = Strings.Get(_handover.Pending ? "case.net" : "case.open");
