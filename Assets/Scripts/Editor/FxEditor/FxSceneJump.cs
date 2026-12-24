@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 using UnityEditor;
@@ -34,7 +35,7 @@ namespace EyeMaze
         private static readonly Dictionary<string, HashSet<string>> SHOWABLE = new Dictionary<string, HashSet<string>>();
         // 링 미로 씬의 조합 차례마다 이어지는 대화의 첫 장면. 빈 값(대화 없는 차례)은 잡지 않는다.
         private static readonly Regex TALK_SCENE = new Regex(@"_talkScene:[ \t]*(\S+)");
-        private static readonly Regex DIALOGUE_CSV = new Regex(@"_dialogueCsv:[ \t]*\{[^}]*guid:[ \t]*([0-9a-f]+)");
+        private static readonly Regex DIALOGUE_CSV = new Regex(@"_(?:dialogue|talk)Csv: \{[^}]*guid:[ \t]*([0-9a-f]+)");
 
         private enum Stage { None, Prepare, Choose, Advance }
 
@@ -171,7 +172,7 @@ namespace EyeMaze
             if (string.IsNullOrEmpty(dialogueFile)) return new List<string>();
             if (SCENES.TryGetValue(dialogueFile, out List<string> cached)) return cached;
             List<string> found = new List<string>();
-            string guid = AssetDatabase.AssetPathToGUID(DialogueSourcePublisher.DialoguePath(dialogueFile));
+            string guid = AssetDatabase.FindAssets(dialogueFile + " t:GameDataTable").FirstOrDefault(id => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(id)) == dialogueFile);
             if (!string.IsNullOrEmpty(guid))
             {
                 List<string> scenes = new List<string>();
@@ -186,7 +187,9 @@ namespace EyeMaze
                 }
                 foreach (string path in scenes)
                 {
-                    if (File.Exists(path) && File.ReadAllText(path).Contains(guid)) found.Add(path);
+                    if (!File.Exists(path)) continue;
+                    foreach (Match match in DIALOGUE_CSV.Matches(File.ReadAllText(path)))
+                        if (match.Groups[1].Value == guid) { found.Add(path); break; }
                 }
             }
             SCENES[dialogueFile] = found;
@@ -237,11 +240,12 @@ namespace EyeMaze
             HashSet<string> result = null;
             string text = File.Exists(scenePath) ? File.ReadAllText(scenePath) : "";
             MatchCollection talks = TALK_SCENE.Matches(text);
-            string csvPath = DialogueSourcePublisher.DialoguePath(fileName);
-            string guid = AssetDatabase.AssetPathToGUID(csvPath);
-            bool talkFile = false;
-            foreach (Match match in DIALOGUE_CSV.Matches(text)) talkFile |= match.Groups[1].Value == guid;
-            GameDataTable csv = talkFile ? AssetDatabase.LoadAssetAtPath<GameDataTable>(csvPath) : null;
+            GameDataTable csv = null;
+            foreach (Match match in DIALOGUE_CSV.Matches(text))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(match.Groups[1].Value);
+                if (Path.GetFileNameWithoutExtension(path) == fileName) csv = AssetDatabase.LoadAssetAtPath<GameDataTable>(path);
+            }
             // 링 미로의 대화가 이 대사 파일을 읽을 때만 장면을 가린다. 다른 대사 파일은 이 판정으로 알 수 없어 막지 않는다.
             if (talks.Count > 0 && csv != null)
             {

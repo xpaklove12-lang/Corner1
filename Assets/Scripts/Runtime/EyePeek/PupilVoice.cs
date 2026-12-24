@@ -245,6 +245,13 @@ namespace EyeMaze
             if (!_collected.Contains(flag)) _collected.Add(flag);
         }
 
+        /// <summary>모은 조각을 비우고 앞에서부터 stages개 스테이지의 조각만 모은 것으로 바꾼다.</summary>
+        internal void RestoreCollected(int stages)
+        {
+            _collected.Clear();
+            for (int i = 0; i < stages; i++) CollectStage(i);
+        }
+
         void Awake()
         {
             if (_recordsOnly) return;
@@ -340,7 +347,7 @@ namespace EyeMaze
             {
                 int stage = StageOf(flag);
                 if (stage < 0) continue;
-                foreach (string line in _stages[stage].Lines) _chorusLines.Add(Strings.Scene(line));
+                foreach (string line in _stages[stage].Lines) _chorusLines.Add(line);
             }
             _chorusT = 0f;
             ChorusPull = 0f;
@@ -354,7 +361,7 @@ namespace EyeMaze
         {
             EndChorus(true);
             _shatterT = -1f;
-            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
+            foreach (string line in lines) _chorusLines.Add(line);
             _chorusT = 0f;
             ChorusPull = 0f;
         }
@@ -374,7 +381,7 @@ namespace EyeMaze
             _morphFrom.Clear();
             _morphFrom.AddRange(_chorusLines);
             _chorusLines.Clear();
-            foreach (string line in lines) _chorusLines.Add(Strings.Scene(line));
+            foreach (string line in lines) _chorusLines.Add(line);
             _morphT = 0f;
         }
 
@@ -783,7 +790,7 @@ namespace EyeMaze
                 }
                 if (_labelLine[i] != i)
                 {
-                    label.text = Strings.Scene(texts[i]);
+                    label.text = texts[i];
                     _labelLine[i] = i;
                 }
                 float emerge = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _emergeSeconds));

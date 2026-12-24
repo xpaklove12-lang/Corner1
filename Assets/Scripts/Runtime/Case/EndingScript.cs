@@ -105,11 +105,11 @@ namespace EyeMaze
         /// </summary>
         public static EndingScript Get(GameDataTable asset)
         {
-            if (asset == null) return null;
+            if (asset == null || !asset.IsAssigned) return null;
             if (Cache.TryGetValue(asset, out EndingScript s)) return s;
             s = Parse(asset);
             Cache[asset] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[엔딩 CSV] {asset.name}: {e}", asset);
+            foreach (string e in s.Errors) Debug.LogError($"[엔딩 CSV] {asset.Name}: {e}", asset);
             return s;
         }
 
@@ -119,7 +119,7 @@ namespace EyeMaze
         /// </summary>
         public static EndingScript Parse(GameDataTable asset)
         {
-            var s = new EndingScript { Name = asset != null ? asset.name : "" };
+            var s = new EndingScript { Name = asset != null ? asset.Name : "" };
             var byId = new Dictionary<string, EndingDef>();
             var firstRow = new Dictionary<string, int>();
             var firstFusionRow = new Dictionary<string, int>();

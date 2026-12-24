@@ -1,12 +1,13 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
-using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -14,7 +15,6 @@ namespace EyeMaze
     /// 게임 시작 독백. 검은 화면에서 한 줄씩 한 글자씩 찍히고, 다 찍히면 ▼가 깜빡인다.
     /// 아무 키(보조 키 제외) / 클릭으로 (찍히는 중이면 한 번에 다 보여주고) 다음 줄로 넘긴다.
     /// 마지막 줄 다음엔 검은 화면이 서서히 걷히며 필드가 시작된다.
-    /// 대사는 DefaultLines()에서 고치면 반영된다 (useScriptLines 켜짐). 인스펙터에서 고치려면 useScriptLines를 끈다.
     /// </summary>
     [ExecuteAlways]
     public class OpeningMonologue : MonoBehaviour
@@ -30,15 +30,11 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("playOnStart")] private bool _playOnStart = true;
         [Tooltip("켜면 독백을 재생하지 않는 씬에서도 시작할 때 엔진과 상담실 공기 소리를 켠다. 독백을 재생하면 독백이 끝날 때 켜지므로 쓰지 않는다")]
         [SerializeField] private bool _roomSoundWithoutMonologue;
-        [Tooltip("에디트 모드에서 검은 화면과 첫 줄을 미리 보기")]
-        [SerializeField, FormerlySerializedAs("previewInEditor")] private bool _previewInEditor;
 
         [Header("대사")]
-        [Tooltip("켜면 lines 대신 이 스크립트의 DefaultLines() 대사를 쓴다. 끄면 인스펙터의 lines를 쓴다")]
-        [SerializeField, FormerlySerializedAs("useScriptLines")] private bool _useScriptLines = true;
-        [SerializeField, FormerlySerializedAs("lines"), TextArea(1, 3)] private List<string> _lines = DefaultLines();
-        [Tooltip("지정하면 Play 때 이 대사 파일의 @wake 줄을 독백으로 쓰고, lines와 useScriptLines는 무시한다")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [SerializeField] private LocalizedString[] _opening = Array.Empty<LocalizedString>();
+        private List<string> _lines;
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
 
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("group")] private CanvasGroup _group;
@@ -133,7 +129,7 @@ namespace EyeMaze
             // 편집용으로 프리팹에 둔 글이 첫 줄이 뜨기 전 잠깐 보이지 않게 바로 비운다.
             if (_text != null) _text.text = "";
             _current = this;
-            SyncLines();
+            _lines = _opening.Select(line => (line.IsEmpty ? "" : line.GetLocalizedString())).ToList();
             UseDialogueLines();
             if (_playOnStart && _lines != null && _lines.Count > 0)
             {
@@ -146,13 +142,7 @@ namespace EyeMaze
 
         void Update()
         {
-            if (!Application.isPlaying)
-            {
-                SyncLines();
-                // 에디트 모드에서는 저장된 투명도를 그대로 두고, 미리보기를 켜면 첫 줄을 보여준다.
-                if (_previewInEditor && _text != null && _lines != null && _lines.Count > 0 && _text.text != _lines[0]) _text.text = _lines[0];
-                return;
-            }
+            if (!Application.isPlaying) return;
             if (!_playing) return;
             if (_choices.IsOpen)
             {
@@ -203,7 +193,7 @@ namespace EyeMaze
         }
 
         /// <summary>대사 CSV의 블록 기반 독백·분기 흐름을 쓰는지.</summary>
-        private bool UseBlockFlow => _dialogueCsv != null && _choices.HasBlocks;
+        private bool UseBlockFlow => _dialogueCsv?.IsAssigned == true && _choices.HasBlocks;
 
         /// <summary>
         /// 넘기기 입력 한 번을 처리한다. 찍히는 중이면 줄을 끝까지 보여주고, 다 보였으면 다음 줄로 넘기거나 암전 해제를 시작한다.
@@ -271,20 +261,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 스크립트에 적힌 기본 독백 대사를 만든다.
-        /// 입력값은 없으며, 새 대사 목록을 반환한다.
-        /// </summary>
-        public static List<string> DefaultLines() => new List<string>
-        {
-            "눈은 영혼의 창이라는 말이 있다.",
-            "내겐 이 말이 단순한 비유가 아니다.",
-            "언제부터인가, 사람의 눈을 들여다보면 그 너머 마음의 조각을 읽을 수 있게 되었다.",
-            "상담소를 연 것도 그래서였다. 내가 본 것을 그들도 보았으면 해서.",
-            "그토록 아름다운 마음의 조각들을.",
-            "..?",
-        };
-
-        /// <summary>
         /// 독백을 처음부터 시작한다.
         /// 입력값은 없으며, 재생 상태를 켜고 검은 화면과 첫 줄을 보여준다.
         /// </summary>
@@ -304,30 +280,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// useScriptLines가 켜져 있으면 스크립트의 대사를 lines에 옮긴다.
-        /// DefaultLines()를 사용하며, 다를 때만 _lines를 바꾼다.
-        /// </summary>
-        private void SyncLines()
-        {
-            if (!_useScriptLines) return;
-            // Game 표에 opening 줄들이 있으면 그걸 쓴다 (Play 중에만, 씬은 바꾸지 않음).
-            List<string> csv = Application.isPlaying ? Strings.Lines("opening") : null;
-            if (csv != null) { _lines = csv; return; }
-            List<string> d = DefaultLines();
-            if (_lines != null && _lines.Count == d.Count && _lines.SequenceEqual(d)) return;
-            _lines = d;
-#if UNITY_EDITOR
-            if (!Application.isPlaying) UnityEditor.EditorUtility.SetDirty(this);
-#endif
-        }
-
-        /// <summary>
         /// 대사 파일이 연결돼 있으면 그 파일의 @wake 줄을 독백으로 쓴다. Play 중에만 부르므로 씬에 저장된 lines는 바뀌지 않는다.
         /// _dialogueCsv를 사용하며, @wake 글이 있으면 _lines를 그 줄들로 바꾼다.
         /// </summary>
         private void UseDialogueLines()
         {
-            if (_dialogueCsv == null) return;
+            if (_dialogueCsv?.IsAssigned != true) return;
             _lines = _choices.Read(_dialogueCsv);
         }
 

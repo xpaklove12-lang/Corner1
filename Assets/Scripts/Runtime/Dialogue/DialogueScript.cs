@@ -16,7 +16,6 @@ namespace EyeMaze
     public class DialogueScript
     {
         /// <summary>시작 장면이 아닌 곳에서 자동으로 붙는 뒤로가기 말</summary>
-        public const string DefaultBackLabel = "다른 질문을 해볼까요?";
 
         /// <summary>back 칸에 이 값을 쓰면 그 장면에선 뒤로가기를 붙이지 않는다</summary>
         public const string NoBack = "-";
@@ -127,11 +126,11 @@ namespace EyeMaze
         /// </summary>
         public static DialogueScript Get(GameDataTable asset)
         {
-            if (asset == null) return null;
+            if (asset == null || !asset.IsAssigned) return null;
             if (Cache.TryGetValue(asset, out DialogueScript s)) return s;
             s = Parse(asset);
             Cache[asset] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[대화 CSV] {asset.name}: {e}", asset);
+            foreach (string e in s.Errors) Debug.LogError($"[대화 CSV] {asset.Name}: {e}", asset);
             return s;
         }
 
@@ -142,7 +141,7 @@ namespace EyeMaze
         /// </summary>
         public static DialogueScript Parse(GameDataTable asset)
         {
-            var s = new DialogueScript { Name = asset != null ? asset.name : "" };
+            var s = new DialogueScript { Name = asset != null ? asset.Name : "" };
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
             if (all.Count > 0 && !all[0].Has(Csv.SECTION)) s.Errors.Add($"머리글에 {Csv.SECTION} 열이 없다.");
 

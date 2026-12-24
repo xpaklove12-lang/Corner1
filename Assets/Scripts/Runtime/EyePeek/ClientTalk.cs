@@ -1,9 +1,10 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -17,8 +18,8 @@ namespace EyeMaze
         private enum Phase { Idle, Situation, Choosing, Reply, Ending, Leaving }
 
         [Header("연결")]
-        [Tooltip("장면, 선택지, 반응 줄을 읽는 대화 CSV")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [Tooltip("장면, 선택지, 반응 줄을 읽는 Game 공통 표와 문서 이름")]
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
         [Tooltip("상황 글, 선택지, 반응 줄을 공통 대화 화면에 넘기는 대화")]
         [SerializeField] private FragmentDialogue _dialogue;
         [Tooltip("대화하는 동안 속마음을 띄우는 마음의 목소리")]
@@ -40,7 +41,7 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("큰따옴표로 시작하는 줄(내담자의 말)의 이름 칸과 대화 기록에 쓸 이름")]
-        [SerializeField, SceneText] private string _clientName = "나디아";
+        [SerializeField] private LocalizedString _clientName = new LocalizedString();
         [Tooltip("대화하는 동안 내담자의 심정 글을 화면에 떠다니게 할지. 끄면 내담자 그림과 대화 칸만 보인다")]
         [SerializeField] private bool _showThoughts;
 
@@ -244,7 +245,7 @@ namespace EyeMaze
                 NextLine();
                 return;
             }
-            _dialogue.Ask(Strings.Scene(_clientName), node.Situation, _shownTexts, Choose);
+            _dialogue.Ask((_clientName.IsEmpty ? "" : _clientName.GetLocalizedString()), node.Situation, _shownTexts, Choose);
             _phase = Phase.Choosing;
         }
 
@@ -281,14 +282,14 @@ namespace EyeMaze
             {
                 if (_phase == Phase.Situation)
                 {
-                    _dialogue.Ask(Strings.Scene(_clientName), _node.Situation, _shownTexts, Choose);
+                    _dialogue.Ask((_clientName.IsEmpty ? "" : _clientName.GetLocalizedString()), _node.Situation, _shownTexts, Choose);
                     _phase = Phase.Choosing;
                 }
                 else if (_phase == Phase.Ending) ProceedAfterFail();
                 else FinishChoice();
                 return;
             }
-            _dialogue.Say(Strings.Scene(_clientName), _lines[_line]);
+            _dialogue.Say((_clientName.IsEmpty ? "" : _clientName.GetLocalizedString()), _lines[_line]);
         }
 
         /// <summary>

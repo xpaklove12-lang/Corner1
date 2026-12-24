@@ -1,52 +1,46 @@
-using System;
 using System.Collections.Generic;
+using System;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 namespace EyeMaze
 {
-    /// <summary>
-    /// 기능 데이터의 열과 행을 Unity 자산에 보관한다.
-    /// Columns와 Rows를 사용하며 CSV 파서가 읽을 수 있는 표 데이터를 제공한다.
-    /// </summary>
-    [CreateAssetMenu(menuName = "EyeMaze/게임 데이터 표", fileName = "GameDataTable")]
-    public class GameDataTable : ScriptableObject
+    /// <summary>기존 대화 재생기가 쓰는 분기와 표시할 문구 참조를 보관한다.</summary>
+    public sealed class GameDataTable : ScriptableObject
     {
-        /// <summary>표의 한 행에 저장하는 칸들</summary>
         [Serializable]
-        public class RowData
+        private sealed class Line
         {
-            [SerializeField] private List<string> _cells = new List<string>();
-            public IReadOnlyList<string> Cells => _cells;
+            [SerializeField] private string _section;
+            [SerializeField] private string _id;
+            [SerializeField] private string _actor;
+            [SerializeField] private string _goto;
+            [SerializeField] private LocalizedString _text = new LocalizedString();
 
-            /// <summary>
-            /// 행 칸을 복사해 저장한다.
-            /// cells를 사용하며, _cells를 바꾼다.
-            /// </summary>
-            public void SetCells(IList<string> cells) => _cells = new List<string>(cells);
+            /// <summary>현재 언어의 문구와 분기 값을 기존 재생기의 열 순서로 반환한다.</summary>
+            public List<string> Cells() => new List<string>
+            {
+                _section ?? "", _id ?? "", _actor ?? "", _goto ?? "", _text.IsEmpty ? "" : _text.GetLocalizedString()
+            };
         }
 
-        [Header("표")]
-        [SerializeField] private List<string> _columns = new List<string>();
-        [SerializeField] private List<RowData> _rows = new List<RowData>();
+        [Header("대화")]
+        [SerializeField] private Line[] _lines = Array.Empty<Line>();
 
-        public IReadOnlyList<string> Columns => _columns;
-        public IReadOnlyList<RowData> Rows => _rows;
+        public string Name => name;
+        public bool IsAssigned => _lines.Length > 0;
 
-        /// <summary>
-        /// 열과 행을 표에 복사한다.
-        /// columns와 rows를 사용하며, 현재 표 데이터를 바꾼다.
-        /// </summary>
-        public void SetData(IList<string> columns, IList<IList<string>> rows)
+        /// <summary>저장된 대화 줄을 현재 언어로 읽어 기존 재생기에 전달할 행 목록을 반환한다.</summary>
+        public List<Csv.Row> Read()
         {
-            _columns = new List<string>(columns);
-            _rows = new List<RowData>(rows.Count);
-            foreach (IList<string> cells in rows)
+            var columns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
             {
-                var row = new RowData();
-                row.SetCells(cells);
-                _rows.Add(row);
-            }
+                ["section"] = 0, ["id"] = 1, ["actor"] = 2, ["goto"] = 3, ["text"] = 4
+            };
+            var result = new List<Csv.Row>();
+            foreach (Line line in _lines) result.Add(new Csv.Row(columns, line.Cells(), result.Count + 2));
+            return result;
         }
     }
 }

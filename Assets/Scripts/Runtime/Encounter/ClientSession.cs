@@ -12,6 +12,11 @@ namespace EyeMaze
     public class ClientSession
     {
         /// <summary>공용 문구의 손님 이름 칸</summary>
+        private const char HANGUL_FIRST = '가';
+        private const char HANGUL_LAST = '힣';
+        private const int HANGUL_FINAL_COUNT = 28;
+        private const int HANGUL_FINAL_RIEUL = 8;
+        private static readonly int[] DIGIT_FINALS = { 21, 8, 0, 16, 0, 0, 1, 8, 8, 0 };
         private const string CLIENT_VAR = "client";
         /// <summary>공용 문구의 손님 3인칭 칸</summary>
         private const string CLIENT_PRONOUN_VAR = "client_pron";
@@ -44,7 +49,7 @@ namespace EyeMaze
         public string Name => _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "그 사람";
 
         /// <summary>대화창 이름 칸에 쓸 지금 손님 이름(원래 이름). 자기 이름을 말하기 전이면 ???이다.</summary>
-        public string SpeakerName => _nameHidden ? Strings.UNKNOWN_SPEAKER : _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "";
+        public string SpeakerName => _nameHidden ? "???" : _ctx.Person != null ? _ctx.Person.DisplayName : ActiveCase != null ? ActiveCase.PersonName : "";
 
         /// <summary>지금 손님이 자기 이름을 말하기 전이라 대화창 이름을 숨기는 중인지</summary>
         public bool NameHidden => _nameHidden;
@@ -96,8 +101,8 @@ namespace EyeMaze
         {
             if (string.IsNullOrEmpty(s) || c == null) return s;
             string name = c.PersonName;
-            s = Strings.Fill(s, CLIENT_PRONOUN_VAR, Strings.Get(Strings.PRONOUN_PREFIX + name, c.Pronoun));
-            return Strings.Fill(s, CLIENT_VAR, Strings.Name(name));
+            s = Fill(s, CLIENT_PRONOUN_VAR, c.Pronoun);
+            return Fill(s, CLIENT_VAR, name);
         }
 
         /// <summary>
@@ -127,7 +132,7 @@ namespace EyeMaze
         {
             if (ActiveCase == null || string.IsNullOrEmpty(line) || !IsSpokenLine(line)) return false;
             string name = ActiveCase.PersonName;
-            return line.Contains(name) || line.Contains(Strings.Name(name));
+            return line.Contains(name);
         }
 
         /// <summary>
@@ -163,6 +168,46 @@ namespace EyeMaze
                 case "dilation": return _ctx.Person != null ? _ctx.Person.Dilation : (float?)null;
                 default: return null;
             }
+        }
+
+        /// <summary>
+        /// 글 속 {name} 칸을 value로 채운다. {name|이/가}처럼 조사를 함께 적으면 value의 끝 글자 받침에 맞는 쪽을 붙인다.
+        /// 앞쪽은 받침이 있을 때, 뒤쪽은 없을 때 쓴다. 뒤쪽이 "로"이면 ㄹ 받침에도 뒤쪽을 쓴다.
+        /// s, name, value를 사용하며, 채운 글을 반환한다.
+        /// </summary>
+        private static string Fill(string s, string name, string value)
+        {
+            if (string.IsNullOrEmpty(s)) return s ?? "";
+            s = s.Replace("{" + name + "}", value);
+            string open = "{" + name + "|";
+            int at = s.IndexOf(open, System.StringComparison.Ordinal);
+            while (at >= 0)
+            {
+                int close = s.IndexOf('}', at + open.Length);
+                if (close < 0) break;
+                string[] pair = s.Substring(at + open.Length, close - at - open.Length).Split('/');
+                string particle = pair.Length == 2 ? Particle(value, pair[0], pair[1]) : "";
+                s = s.Substring(0, at) + value + particle + s.Substring(close + 1);
+                at = s.IndexOf(open, at + value.Length + particle.Length, System.StringComparison.Ordinal);
+            }
+            return s;
+        }
+
+        /// <summary>
+        /// 낱말 끝 글자의 받침에 맞는 조사를 고른다. 한글이 아니면 숫자 읽기로 판단하고, 그 밖의 글자는 받침이 없는 것으로 본다.
+        /// word, withFinal(받침 있을 때), withoutFinal(받침 없을 때)을 사용하며, 고른 조사를 반환한다.
+        /// </summary>
+        private static string Particle(string word, string withFinal, string withoutFinal)
+        {
+            if (string.IsNullOrEmpty(word)) return withoutFinal;
+            char last = word[word.Length - 1];
+            int final;
+            if (last >= HANGUL_FIRST && last <= HANGUL_LAST) final = (last - HANGUL_FIRST) % HANGUL_FINAL_COUNT;
+            else if (last >= '0' && last <= '9') final = DIGIT_FINALS[last - '0'];
+            else final = 0;
+            if (final == 0) return withoutFinal;
+            if (final == HANGUL_FINAL_RIEUL && withoutFinal == "로") return withoutFinal;
+            return withFinal;
         }
     }
 }

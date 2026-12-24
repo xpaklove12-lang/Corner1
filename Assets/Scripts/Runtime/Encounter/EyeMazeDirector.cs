@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -16,24 +17,32 @@ namespace EyeMaze
         // 값은 씬과 프리팹에 저장된 모드 번호와 맞춘다.
         public enum Mode { Talk = 0, Ending = 2 }
 
+        [Header("번역")]
+        [SerializeField] private LocalizedString _backLabel = new LocalizedString();
+        [SerializeField] private LocalizedString _lockedChoice = new LocalizedString();
+        [SerializeField] private LocalizedString _already = new LocalizedString();
+        [SerializeField] private LocalizedString _dilationUp = new LocalizedString();
+        [SerializeField] private LocalizedString _dilationDown = new LocalizedString();
+        [SerializeField] private LocalizedString _endingSituation = new LocalizedString();
+
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("person")] private Person _person;
         [Tooltip("키 입력을 받을지. 필드 화면에 있을 땐 GameFlow가 끈다")]
         [SerializeField, FormerlySerializedAs("acceptInput")] private bool _acceptInput = true;
-        [Tooltip("플래그 목록 (Flags.asset). condition이 있는 계산 플래그를 여기서 읽는다")]
-        [SerializeField] private FlagDefinitions _flagsCsv;
+        [Tooltip("조건과 번역 문구가 연결된 플래그 정의")]
+        [SerializeField, InspectorName("플래그 정의")] private FlagDefinitions _flagsCsv;
 
         [Header("상태")]
         [SerializeField] private EncounterState _state = new EncounterState();
 
         [Header("이야기")]
         [Tooltip("첫 노드가 아닐 때 맨 마지막에 보이는 공통 선택지. 고르면 첫 노드로 돌아간다")]
-        [SerializeField, TextArea(1, 2)] private string _returnText = "다른 이야기를 해볼까요?";
+        [SerializeField] private LocalizedString _returnText = new LocalizedString();
         [Tooltip("공통 선택지를 고른 뒤 보이는 문구")]
-        [SerializeField, TextArea(1, 2)] private string _returnMessage = "화제를 돌렸다.";
+        [SerializeField] private LocalizedString _returnMessage = new LocalizedString();
         [SerializeField, FormerlySerializedAs("introMessage"), TextArea(2, 4)] private string _introMessage = "";
-        [SerializeField, FormerlySerializedAs("idleSituation"), TextArea(2, 4)] private string _idleSituation = "상대가 조용히 나를 바라보고 있다.";
-        [SerializeField, FormerlySerializedAs("endingText"), TextArea(3, 6)] private string _endingText;
+        private string _idleSituation = "";
+        [SerializeField] private LocalizedString _endingText = new LocalizedString();
 
         [Header("결말")]
         [Tooltip("이 손님의 결말들. 특정 선택지를 고르면 끝난다")]
@@ -123,19 +132,22 @@ namespace EyeMaze
         ClientCase IEncounterSetup.ActiveCase { get => _activeCase; set => _activeCase = value; }
         List<EndingDef> IEncounterSetup.Endings { get => _endings; set => _endings = value; }
         string IEncounterSetup.CurrentEnding { get => _currentEnding; set => _currentEnding = value; }
-        string IEncounterSetup.ReturnText => _returnText;
-        string IEncounterSetup.ReturnMessage => _returnMessage;
+        LocalizedString IEncounterSetup.BackLabel => _backLabel;
+        LocalizedString IEncounterSetup.LockedChoice => _lockedChoice;
+        LocalizedString IEncounterSetup.Already => _already;
+        LocalizedString IEncounterSetup.DilationUp => _dilationUp;
+        LocalizedString IEncounterSetup.DilationDown => _dilationDown;
+        internal LocalizedString EndingSituation => _endingSituation;
+        string IEncounterSetup.ReturnText => (_returnText.IsEmpty ? "" : _returnText.GetLocalizedString());
+        string IEncounterSetup.ReturnMessage => (_returnMessage.IsEmpty ? "" : _returnMessage.GetLocalizedString());
         string IEncounterSetup.IntroMessage { get => _introMessage; set => _introMessage = value; }
         string IEncounterSetup.IdleSituation { get => _idleSituation; set => _idleSituation = value; }
-        string IEncounterSetup.EndingText => _endingText;
+        string IEncounterSetup.EndingText => (_endingText.IsEmpty ? "" : _endingText.GetLocalizedString());
 
         void OnValidate()
         {
-            Strings.Load();
             Flags.LoadDefinitions(_flagsCsv);
         }
-
-        void Awake() => Strings.Load();
 
         void Start()
         {
@@ -148,7 +160,6 @@ namespace EyeMaze
 
         void OnEnable()
         {
-            Strings.Load();
             Flags.Values = Client.FlagValue;
             Flags.LoadDefinitions(_flagsCsv);
         }

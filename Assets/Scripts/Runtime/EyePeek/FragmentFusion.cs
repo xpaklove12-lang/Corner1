@@ -25,8 +25,8 @@ namespace EyeMaze
         private const int RING_POINTS = 64;
 
         [Header("연결")]
-        [Tooltip("조합 의문·결론·대화 심정 문구를 읽는 대사 CSV. 비우면 각 단계 인스펙터의 글을 쓴다")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [Tooltip("조합 의문·결론·대화 심정 문구를 읽는 Game 공통 표와 문서 이름. 비우면 각 단계 인스펙터의 글을 쓴다")]
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
         [Tooltip("동공 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
         [Tooltip("눈을 비추는 카메라")]
@@ -237,7 +237,7 @@ namespace EyeMaze
             bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
             string text = gathering ? QuestionOf(_step) : "";
             bool show = text.Length > 0;
-            _question.SetShown(show, show ? Strings.Scene(text) : null);
+            _question.SetShown(show, show ? text : null);
             float time = Time.time * _questionDriftSpeed;
             Vector2 drift = new Vector2(Mathf.PerlinNoise(time, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, time) - 0.5f) * 2f;
             _questionText.anchoredPosition = _questionHome + Vector2.Scale(drift, _questionDrift);
@@ -258,7 +258,7 @@ namespace EyeMaze
             _t = -1f;
             // 조합 시작 순간과 의문 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
             GameFx.NoteMoment(FxMoments.RING_FUSION_START);
-            if (_question != null) GameFx.NoteText(Strings.Scene(QuestionOf(step)));
+            if (_question != null) GameFx.NoteText(QuestionOf(step));
         }
 
         /// <summary>
@@ -290,7 +290,7 @@ namespace EyeMaze
             _voice.EndChorus(false);
             _resultShown = true;
             _shockT = -1f;
-            _conclusionText = Strings.Scene(ConclusionOf(step));
+            _conclusionText = ConclusionOf(step);
             _stamped = _conclusionText.Length;
             _glyphTimes.Clear();
             for (int i = 0; i < _stamped; i++) _glyphTimes.Add(float.NegativeInfinity);
@@ -359,6 +359,13 @@ namespace EyeMaze
             if (!_made.Contains(_steps[step].Result)) _made.Add(_steps[step].Result);
         }
 
+        /// <summary>얻은 결론을 비우고 앞에서부터 steps개 차례만 합친 것으로 바꾼다.</summary>
+        internal void RestoreMade(int steps)
+        {
+            _made.Clear();
+            for (int i = 0; i < steps; i++) MarkMade(i);
+        }
+
         /// <summary>
         /// 조합 차례의 재료 조각 플래그들을 돌려준다.
         /// step 번호를 사용하며, 재료 목록을 반환한다.
@@ -415,7 +422,7 @@ namespace EyeMaze
         /// 대사 CSV에서 조합 차례의 결과 플래그에 맞는 fusion 문구를 찾는다.
         /// step 번호와 _dialogueCsv를 사용하며, 찾은 조합 문구 또는 null을 반환한다.
         /// </summary>
-        private EndingScript.FusionDef FusionDataOf(int step) => _dialogueCsv != null ? EndingScript.Get(_dialogueCsv)?.Fusion(_steps[step].Result) : null;
+        private EndingScript.FusionDef FusionDataOf(int step) => _dialogueCsv?.IsAssigned == true ? EndingScript.Get(_dialogueCsv)?.Fusion(_steps[step].Result) : null;
 
         /// <summary>
         /// 단서가 마지막에 합쳐지는 구슬 하나의 몇 분의 몇 조각인지 계산한다. 조합 차례들을 따라 더는 재료가 아닌 구슬까지 올라가, 그 구슬과 이 단서에 든 바닥 조각 수의 비로 정한다.
@@ -551,14 +558,14 @@ namespace EyeMaze
                 case Phase.Merging:
                     // 합쳐짐 순간에 게임 이어가기를 두면 그 시각까지 결론을 새기지 않고 기다린다.
                     if (_t < _mergeSeconds || GameFx.Holding(FxMoments.RING_FUSION_MERGE)) break;
-                    _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
+                    _conclusionText = FitConclusion(ConclusionOf(_step), unit);
                     _stamped = 0;
                     _glyphTimes.Clear();
                     _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
                     // 결론 새김 순간과 결론 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
                     GameFx.NoteMoment(FxMoments.RING_FUSION_STAMP);
-                    GameFx.NoteText(Strings.Scene(ConclusionOf(_step)));
+                    GameFx.NoteText(ConclusionOf(_step));
                     break;
                 case Phase.Stamping:
                     AdvanceStamp(space);

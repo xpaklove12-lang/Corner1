@@ -1,8 +1,9 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -25,15 +26,15 @@ namespace EyeMaze
         [SerializeField, FormerlySerializedAs("npc")] private Client _npc;
 
         [Header("대화")]
-        [Tooltip("이 사람의 인물·회차 CSV (UTF-8, Data/Dialogue/인물_DayN.csv). 상담 대화와 엔딩·문구를 함께 읽는다")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [Tooltip("이 사람의 Game 공통 표와 문서 이름. 상담 대화와 엔딩·문구를 함께 읽는다")]
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
         [Tooltip("시작 장면이 아닌 곳에서 '다른 이야기를 해볼까요?'로 처음 이야기로 돌아가는 선택지를 붙일지. 한 줄로 이어지는 대화는 끈다")]
         [SerializeField] private bool _returnToStartChoice = true;
         [Header("문구")]
         [SerializeField, FormerlySerializedAs("introMessage"), TextArea(2, 4)] private string _introMessage;
         [SerializeField, FormerlySerializedAs("idleSituation"), TextArea(2, 4)] private string _idleSituation;
         [Tooltip("이 사람이 들어와 앉은 뒤 하는 첫마디 (없으면 생략)")]
-        [SerializeField, FormerlySerializedAs("entryLine"), SceneText(3)] private string _entryLine;
+        [SerializeField, FormerlySerializedAs("entryLine")] private LocalizedString _entryLine = new LocalizedString();
 
         [Header("결말")]
         [SerializeField, FormerlySerializedAs("endings")] private List<EndingDef> _endings = new List<EndingDef>();
@@ -64,7 +65,7 @@ namespace EyeMaze
         public string GreetLines => _greetSkipped ? null : EndingData?.Text(EndingScript.Greet);
         /// <summary>손님이 나가 혼자 남았을 때 기록 전에 나오는 독백. 회차 CSV의 @alone이며 없으면 null이다.</summary>
         public string AloneLines => EndingData?.Text(EndingScript.Alone);
-        public string EntryLine => Strings.Scene(_entryLine);
+        public string EntryLine => (_entryLine.IsEmpty ? "" : _entryLine.GetLocalizedString());
         /// <summary>결말 목록. 엔딩 CSV가 있으면 그걸, 없으면 인스펙터의 목록을 쓴다.</summary>
         public List<EndingDef> Endings
         {

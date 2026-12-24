@@ -1,19 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
-
-using UnityEngine;
 
 namespace EyeMaze
 {
-    /// <summary>
-    /// UTF-8 CSV를 읽는다. 따옴표 안의 쉼표/줄바꿈("" 는 따옴표 하나)을 지원한다.
-    /// 첫 칸이 #로 시작하는 줄과 빈 줄은 건너뛰고, 첫 번째 남은 줄을 머리글로 쓴다.
-    /// 머리글 이름으로 열을 찾으므로 기획자가 열 순서를 바꾸거나 메모 열을 더해도 된다.
-    /// </summary>
+    /// <summary>기존 대화 재생기가 분기 값과 번역된 문구를 열 이름으로 읽는 행 형식이다.</summary>
     public static class Csv
     {
-        /// <summary>인물·회차 CSV(Data/Dialogue/인물_DayN.csv)에서 행의 단계를 나누는 열</summary>
+        /// <summary>대화에서 행의 단계를 나누는 열</summary>
         public const string SECTION = "section";
         /// <summary>인물·회차 CSV에서 Talk를 말하는 Client 또는 상담 인물을 나누는 열</summary>
         public const string ACTOR = "actor";
@@ -75,7 +68,7 @@ namespace EyeMaze
                 {
                     if (!_columns.TryGetValue(column, out int i) || i >= _cells.Count) return "";
                     string value = _cells[i].Trim();
-                    return value.StartsWith("loc:", StringComparison.Ordinal) ? Strings.Localized(value.Substring(4)) : value;
+                    return value;
                 }
             }
 
@@ -136,99 +129,8 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>
-        /// Unity 자산에 저장된 표의 행을 이름 있는 CSV 행으로 바꾼다.
-        /// asset의 Columns와 Rows를 사용하며, 행 목록을 반환한다.
-        /// </summary>
-        public static List<Row> Read(GameDataTable asset, List<string> errors)
-        {
-            var rows = new List<Row>();
-            if (asset == null || asset.Columns.Count == 0) return rows;
-            var columns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < asset.Columns.Count; i++)
-                if (!string.IsNullOrWhiteSpace(asset.Columns[i]) && !columns.ContainsKey(asset.Columns[i])) columns.Add(asset.Columns[i], i);
-            for (int i = 0; i < asset.Rows.Count; i++)
-                rows.Add(new Row(columns, new List<string>(asset.Rows[i].Cells), i + 2));
-            return rows;
-        }
-
-#if UNITY_EDITOR
-        /// <summary>
-        /// CSV 글을 줄 목록으로 나눈다.
-        /// text를 사용하며, 머리글을 뺀 줄 목록을 반환한다.
-        /// </summary>
-        public static List<Row> Parse(string text, List<string> errors)
-        {
-            var rows = new List<Row>();
-            Dictionary<string, int> columns = null;
-            foreach ((List<string> cells, int line) in Split(text))
-            {
-                bool empty = true;
-                foreach (string c in cells) if (c.Trim().Length > 0) { empty = false; break; }
-                if (empty) continue;
-                if (cells[0].TrimStart().StartsWith("#")) continue;
-                if (columns == null)
-                {
-                    columns = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-                    for (int i = 0; i < cells.Count; i++)
-                    {
-                        string name = cells[i].Trim();
-                        if (name.Length > 0 && !columns.ContainsKey(name)) columns[name] = i;
-                    }
-                    continue;
-                }
-                rows.Add(new Row(columns, cells, line));
-            }
-            if (columns == null) errors?.Add("머리글 줄이 없다.");
-            return rows;
-        }
-
-        /// <summary>
-        /// RFC 4180 방식으로 칸을 나눈다.
-        /// text를 사용하며, (칸 목록, 시작 줄 번호)를 차례로 돌려준다.
-        /// </summary>
-        private static IEnumerable<(List<string>, int)> Split(string text)
-        {
-            var cells = new List<string>();
-            var sb = new StringBuilder();
-            bool quoted = false;
-            int line = 1, rowLine = 1;
-            for (int i = 0; i < text.Length; i++)
-            {
-                char c = text[i];
-                if (quoted)
-                {
-                    if (c == '"')
-                    {
-                        if (i + 1 < text.Length && text[i + 1] == '"') { sb.Append('"'); i++; }
-                        else quoted = false;
-                    }
-                    else
-                    {
-                        if (c == '\n') line++;
-                        if (c != '\r') sb.Append(c);
-                    }
-                    continue;
-                }
-                if (c == '"') quoted = true;
-                else if (c == ',') { cells.Add(sb.ToString()); sb.Clear(); }
-                else if (c == '\r') { }
-                else if (c == '\n')
-                {
-                    cells.Add(sb.ToString()); sb.Clear();
-                    yield return (cells, rowLine);
-                    cells = new List<string>();
-                    line++;
-                    rowLine = line;
-                }
-                else sb.Append(c);
-            }
-            if (sb.Length > 0 || cells.Count > 0)
-            {
-                cells.Add(sb.ToString());
-                yield return (cells, rowLine);
-            }
-        }
-#endif
+        /// <summary>대사 표를 읽어 분기 값과 현재 언어 문구를 가진 행 목록을 반환한다.</summary>
+        public static List<Row> Read(GameDataTable asset, List<string> errors) =>
+            asset != null && asset.IsAssigned ? asset.Read() : new List<Row>();
     }
 }

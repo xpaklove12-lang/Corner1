@@ -1,9 +1,10 @@
-using System;
 using System.Collections.Generic;
 using System.Text;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -58,6 +59,7 @@ namespace EyeMaze
     /// </summary>
     public class HologramRecordBoard
     {
+        private readonly MonitorUI _monitor;
         // 구슬 제목 앞에 붙이는 글.
         private const string CLUE_MARK = "· ";
 
@@ -120,8 +122,9 @@ namespace EyeMaze
         /// 기록 목록의 UI와 배치 값을 받아 만든다.
         /// layout을 사용하며, 같은 값을 필드에 담는다.
         /// </summary>
-        public HologramRecordBoard(HologramRecordLayout layout)
+        public HologramRecordBoard(MonitorUI monitor, HologramRecordLayout layout)
         {
+            _monitor = monitor;
             _listContent = layout.ListContent;
             _listContentBase = layout.ListContentBase;
             _blocks = layout.Blocks;
@@ -214,7 +217,7 @@ namespace EyeMaze
             for (int i = 0; i < done && used < _blocks.Length; i++)
             {
                 HologramRecordBlock block = _blocks[used++];
-                string status = Strings.Get(HologramRecords.SlotFailed(p, i) ? "holo.slot_failed" : "holo.slot_done");
+                string status = HologramRecords.SlotFailed(p, i) ? (_monitor.SlotFailed.IsEmpty ? "" : _monitor.SlotFailed.GetLocalizedString()) : (_monitor.SlotDone.IsEmpty ? "" : _monitor.SlotDone.GetLocalizedString());
                 lastBottom = PlaceBlock(block, y, i, status, p.SlotText(i), writing);
                 y = lastBottom + _blockGap;
             }
@@ -231,7 +234,7 @@ namespace EyeMaze
             else if (_clues.Count > 0 && used < _blocks.Length)
             {
                 HologramRecordBlock block = _blocks[used++];
-                contentBottom = PlaceBlock(block, y, done, Strings.Get("holo.in_progress"), string.Join("\n", _clues), false);
+                contentBottom = PlaceBlock(block, y, done, (_monitor.InProgress.IsEmpty ? "" : _monitor.InProgress.GetLocalizedString()), string.Join("\n", _clues), false);
             }
             // 구분선은 뒤에 상담 칸이 이어질 때만 보인다. 쓰는 칸 위는 칸 면이 경계가 된다.
             for (int i = 0; i < used; i++) HologramView.SetActive(_blocks[i].Divider.gameObject, i < used - 1);
@@ -267,7 +270,7 @@ namespace EyeMaze
             HologramView.SetActive(block.Root.gameObject, true);
             block.Root.anchoredPosition = new Vector2(block.Root.anchoredPosition.x, -inkTop);
             block.BodyRow.anchoredPosition = new Vector2(block.BodyRow.anchoredPosition.x, -_titleToBody);
-            block.Title.text = Strings.Get("holo.slot_title", ("n", slot + 1));
+            block.Title.text = (_monitor.SlotTitle.IsEmpty ? "" : _monitor.SlotTitle.GetLocalizedString(slot + 1));
             block.Status.text = status;
             // 쓴 뒤의 칸 글도 쓰는 동안과 같은 자리에서 낱말 단위로 줄을 나누도록 추가
             body = WrapLikeWhole(block.Body, body, body.Length);
@@ -292,7 +295,7 @@ namespace EyeMaze
             int written = Mathf.Clamp(HologramRecords.Written(p) - start, 0, Mathf.Max(0, full.Length - start));
             string typed = full.Substring(start, written).TrimEnd(HologramRecordText.SLOT_BREAK);
 
-            _editTitle.text = Strings.Get("holo.slot_title", ("n", slot + 1));
+            _editTitle.text = (_monitor.SlotTitle.IsEmpty ? "" : _monitor.SlotTitle.GetLocalizedString(slot + 1));
             if (_editStatus.text != status) _editStatus.text = status;
             _editMaterial.text = string.Join("\n", _clues);
             HologramView.SetActive(_editMaterialRow.gameObject, _clues.Count > 0);
@@ -314,7 +317,7 @@ namespace EyeMaze
             int typedChars = 0;
             foreach (char c in typed)
                 if (c != '\n' && c != ' ') typedChars++;
-            _charCount.text = Strings.Get("holo.char_count", ("written", typedChars), ("limit", _charLimit));
+            _charCount.text = (_monitor.CharCount.IsEmpty ? "" : _monitor.CharCount.GetLocalizedString(typedChars, _charLimit));
 
             Vector2 caret = CaretOf(_editBody, shown, out int typedLines);
             Vector2 target = new Vector2(_editBodyRow.anchoredPosition.x + caret.x, -(bodyTop + caret.y));

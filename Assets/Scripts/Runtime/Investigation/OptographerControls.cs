@@ -1,5 +1,6 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
+using UnityEngine;
 
 using TMPro;
 
@@ -8,6 +9,10 @@ namespace EyeMaze
     /// <summary>독립형 옵토그래퍼의 선택 키와 회전 다이얼을 눈 퍼즐에 연결한다.</summary>
     public sealed class OptographerControls : MonoBehaviour, IPointerClickHandler, IDragHandler, IScrollHandler, IBeginDragHandler
     {
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textDeviceRing;
+        [SerializeField] private LocalizedString _textDeviceProgress;
+
         [Header("퍼즐 신호")]
         [SerializeField] private EvidencePuzzle _puzzle;
         [SerializeField] private TMP_Text _ring;
@@ -25,6 +30,13 @@ namespace EyeMaze
         private float _drag;
         private int _lastRing = -1;
         private int _lastStage = -1;
+
+        void OnEnable() => Loc.LanguageChanged += RefreshLabels;
+
+        void OnDisable() => Loc.LanguageChanged -= RefreshLabels;
+
+        /// <summary>언어가 바뀌면 표시한 고리 번호를 비워 다음 프레임에 두 문구를 갱신한다.</summary>
+        private void RefreshLabels() => _lastRing = -1;
 
         void Awake()
         {
@@ -44,8 +56,8 @@ namespace EyeMaze
             if (_lastRing == _puzzle.Ring && _lastStage == _puzzle.Plate) return;
             _lastRing = _puzzle.Ring;
             _lastStage = _puzzle.Plate;
-            _ring.text = $"RING   {_lastRing:00}";
-            _progress.text = $"IRIS / 01     CH  {_lastStage:00}   -   {_puzzle.PlateCount:00}";
+            _ring.text = _textDeviceRing.GetLocalizedString(_lastRing);
+            _progress.text = _textDeviceProgress.GetLocalizedString(_lastStage, _puzzle.PlateCount);
         }
 
         /// <summary>선택 버튼의 눌림을 재생하고 풀고 있는 퍼즐의 다음 고리를 선택한다.</summary>

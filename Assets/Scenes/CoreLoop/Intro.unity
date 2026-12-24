@@ -202,6 +202,15 @@ MonoBehaviour:
   _bar: {fileID: 1299850754}
   _holdSeconds: 1
   _hintSeconds: 2
+  _hintText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 3977609216
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!114 &78194008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -242,8 +251,24 @@ MonoBehaviour:
   - {fileID: 0}
   _titleCut: 9
   _cardCut: 7
-  _titleText: scene.titlescreen.title.0
-  _cardText: scene.screen.TheDeadTellNoTales
+  _titleText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050004
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _cardText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 85000000000155
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _stepsPerSecond: 12
   _titleDelay: 0.5
   _titleFadeSeconds: 1
@@ -598,7 +623,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uAC74\uB108\uB6F0\uAE30 \uC548\uB0B4"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
   m_sharedMaterial: {fileID: -3277712794163712276, guid: caf7a40fe0914c04eb0b93d3f8c72ed8, type: 2}
