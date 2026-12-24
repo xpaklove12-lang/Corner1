@@ -14,8 +14,8 @@ namespace EyeMaze
     public class EyePanic : MonoBehaviour
     {
         [Header("연결")]
-        [Tooltip("동요 문구(@panic)를 읽는 대사 CSV. 비우면 아래 인스펙터의 말을 쓴다")]
-        [SerializeField] private GameDataTable _dialogueCsv;
+        [Tooltip("동요 문구(@panic)를 읽는 Game 공통 표와 문서 이름. 비우면 아래 인스펙터의 말을 쓴다")]
+        [SerializeField, InspectorName("대사 문서")] private GameDataTable _dialogueCsv;
         [Tooltip("눈 안의 자리와 크기를 알려 주는 링 미로")]
         [SerializeField] private RingMaze _maze;
         [Tooltip("눈을 비추는 카메라")]
@@ -124,7 +124,7 @@ namespace EyeMaze
         /// </summary>
         private string[] LoadWords()
         {
-            if (_dialogueCsv != null)
+            if (_dialogueCsv?.IsAssigned == true)
             {
                 string raw = EndingScript.Get(_dialogueCsv)?.Text(EndingScript.Panic);
                 if (!string.IsNullOrEmpty(raw))

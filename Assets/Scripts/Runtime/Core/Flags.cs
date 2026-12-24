@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 
 using UnityEngine;
+using UnityEngine.Localization.Tables;
 
 namespace EyeMaze
 {
@@ -25,7 +26,7 @@ namespace EyeMaze
         private static readonly Dictionary<string, string> Titles = new Dictionary<string, string>();
         private static readonly Dictionary<string, string> Texts = new Dictionary<string, string>();
         private static readonly Dictionary<string, string> Voices = new Dictionary<string, string>();
-        private static FlagDefinitions _defsAsset;
+        private static UnityEngine.Object _defsAsset;
         private static bool _built;
         private static int _depth;
 
@@ -49,15 +50,28 @@ namespace EyeMaze
         public static void LoadDefinitions(FlagDefinitions asset, bool force = false)
         {
             if (asset == null || (asset == _defsAsset && !force)) return;
+            ApplyDefinitions(asset, asset.Definitions);
+        }
+
+        /// <summary>Game 공통 표와 갱신 여부를 받아 파편 판정과 번역 키를 갱신한다.</summary>
+        public static void LoadSharedDefinitions(SharedTableData shared, bool force = false)
+        {
+            if (shared == null || (shared == _defsAsset && !force)) return;
+            ApplyDefinitions(shared, DialogueMetadata.FlagsOf(shared));
+        }
+
+        /// <summary>출처 자산과 정의 목록을 받아 현재 조건과 문구 키를 교체한다.</summary>
+        private static void ApplyDefinitions(UnityEngine.Object asset, IReadOnlyList<FlagDefinitions.Definition> definitions)
+        {
             _defsAsset = asset;
             Computed.Clear();
             Titles.Clear();
             Texts.Clear();
             Voices.Clear();
             var errors = new List<string>();
-            for (int i = 0; i < asset.Definitions.Count; i++)
+            for (int i = 0; i < definitions.Count; i++)
             {
-                FlagDefinitions.Definition definition = asset.Definitions[i];
+                FlagDefinitions.Definition definition = definitions[i];
                 string id = definition.Id;
                 if (id.Length > 0 && definition.TitleKey.Length > 0) Titles[id] = definition.TitleKey;
                 if (id.Length > 0 && definition.TextKey.Length > 0) Texts[id] = definition.TextKey;
@@ -74,7 +88,11 @@ namespace EyeMaze
         /// <summary>
         /// 마지막으로 읽은 플래그 정의 자산을 다시 읽어 조건과 문구 키를 갱신한다.
         /// </summary>
-        public static void ReloadDefinitions() => LoadDefinitions(_defsAsset, true);
+        public static void ReloadDefinitions()
+        {
+            if (_defsAsset is SharedTableData shared) LoadSharedDefinitions(shared, true);
+            else LoadDefinitions(_defsAsset as FlagDefinitions, true);
+        }
 
         /// <summary>
         /// 플래그에 붙은 힌트 제목(플래그 정의 자산의 title 칸)을 가져온다. 파편 이름으로 쓴다.

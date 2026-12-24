@@ -87,12 +87,12 @@ namespace EyeMaze
         /// </summary>
         public static TalkScript Get(GameDataTable asset, string actor)
         {
-            if (asset == null) return null;
+            if (asset == null || !asset.IsAssigned) return null;
             actor = actor ?? "";
             if (Cache.TryGetValue((asset, actor), out TalkScript s)) return s;
             s = Parse(asset, actor);
             Cache[(asset, actor)] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[필드 대화 CSV] {asset.name} ({actor}): {e}", asset);
+            foreach (string e in s.Errors) Debug.LogError($"[필드 대화 CSV] {asset.Name} ({actor}): {e}", asset.Shared);
             return s;
         }
 
@@ -102,7 +102,7 @@ namespace EyeMaze
         /// </summary>
         public static TalkScript Parse(GameDataTable asset, string actor)
         {
-            var s = new TalkScript { Name = asset != null ? asset.name : "" };
+            var s = new TalkScript { Name = asset != null ? asset.Name : "" };
             List<Csv.Row> all = Csv.Read(asset, s.Errors);
             string idColumn = Csv.IdColumn(all, "group");
             bool unified = idColumn != "group";

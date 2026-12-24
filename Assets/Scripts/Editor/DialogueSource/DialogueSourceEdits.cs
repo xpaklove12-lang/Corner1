@@ -373,19 +373,19 @@ namespace EyeMaze
             var before = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
             foreach (DialogueSourceSetting s in e.Settings)
                 if (s.Key != "goto") before.Settings.Add(new DialogueSourceSetting { Key = s.Key, Value = s.Value });
-            for (int i = 0; i < textIndex; i++) before.Texts.Add(e.Texts[i]);
+            for (int i = 0; i < textIndex; i++) before.CopyLine(e, i);
             parts.Add(before);
 
             int targetOffset = parts.Count;
             var current = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
             current.Set("sound", cueName);
-            current.Texts.Add(e.Texts[textIndex]);
+            current.CopyLine(e, textIndex);
             parts.Add(current);
 
             if (textIndex + 1 < e.Texts.Count)
             {
                 var after = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
-                for (int i = textIndex + 1; i < e.Texts.Count; i++) after.Texts.Add(e.Texts[i]);
+                for (int i = textIndex + 1; i < e.Texts.Count; i++) after.CopyLine(e, i);
                 parts.Add(after);
             }
 
@@ -611,7 +611,7 @@ namespace EyeMaze
             {
                 var before = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
                 foreach (DialogueSourceSetting s in e.Settings) before.Settings.Add(new DialogueSourceSetting { Key = s.Key, Value = s.Value });
-                for (int i = 0; i < optionIndex; i++) before.Texts.Add(e.Texts[i]);
+                for (int i = 0; i < optionIndex; i++) before.CopyLine(e, i);
                 parts.Add(before);
             }
 
@@ -619,13 +619,13 @@ namespace EyeMaze
             var current = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
             if (optionIndex == 0)
                 foreach (DialogueSourceSetting s in e.Settings) current.Settings.Add(new DialogueSourceSetting { Key = s.Key, Value = s.Value });
-            current.Texts.Add(e.Texts[optionIndex]);
+            current.CopyLine(e, optionIndex);
             parts.Add(current);
 
             if (optionIndex + 1 < e.Texts.Count)
             {
                 var after = new DialogueSourceEntry { Section = e.Section, Id = e.Id, SourceLine = e.SourceLine };
-                for (int i = optionIndex + 1; i < e.Texts.Count; i++) after.Texts.Add(e.Texts[i]);
+                for (int i = optionIndex + 1; i < e.Texts.Count; i++) after.CopyLine(e, i);
                 parts.Add(after);
             }
 

@@ -1,16 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Security.Cryptography;
-using System.Text;
 
 using UnityEngine;
 
 namespace EyeMaze
 {
     /// <summary>
-    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 속성 칸의 너비, 마지막으로 쓴 CSV 해시를 UserSettings/DialogueEditor.json에 둔다.
-    /// UserSettings는 Git에 올라가지 않으므로 Markdown 원본과 팀 설정에 섞이지 않는다.
+    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 속성 칸의 너비를 UserSettings/DialogueEditor.json에 둔다.
+    /// UserSettings는 Git에 올라가지 않으므로 Game 표과 팀 설정에 섞이지 않는다.
     /// </summary>
     [Serializable]
     public class DialogueEditorPrefs
@@ -38,13 +36,6 @@ namespace EyeMaze
         }
 
         [Serializable]
-        public class CsvRecord
-        {
-            public string Path = "";
-            public string Hash = "";
-        }
-
-        [Serializable]
         public class ScenarioLink
         {
             public string Name = "";
@@ -52,7 +43,6 @@ namespace EyeMaze
         }
 
         [SerializeField] private List<DocState> _docs = new List<DocState>();
-        [SerializeField] private List<CsvRecord> _csvs = new List<CsvRecord>();
         [SerializeField] private List<ScenarioLink> _scenarios = new List<ScenarioLink>();
         [SerializeField] private string _lastDoc = "";
         [SerializeField] private float _inspectorWidth = 420f;
@@ -76,6 +66,8 @@ namespace EyeMaze
                 try
                 {
                     if (File.Exists(PATH)) JsonUtility.FromJsonOverwrite(File.ReadAllText(PATH), _instance);
+                    foreach (var state in _instance._docs) state.Doc = Path.GetFileNameWithoutExtension(state.Doc);
+                    _instance._lastDoc = Path.GetFileNameWithoutExtension(_instance._lastDoc);
                 }
                 catch (Exception e)
                 {
@@ -142,28 +134,6 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 편집기가 마지막으로 쓴 CSV의 해시를 꺼낸다.
-        /// path(애셋 경로)를 사용하며, 해시 또는 (기록이 없으면) 빈 문자열을 반환한다.
-        /// </summary>
-        public string CsvHash(string path)
-        {
-            CsvRecord r = _csvs.Find(x => x.Path == path);
-            return r != null ? r.Hash : "";
-        }
-
-        /// <summary>
-        /// 편집기가 쓴 CSV의 해시를 기록한다.
-        /// path와 hash를 사용하며, 기록을 바꾸고 저장한다.
-        /// </summary>
-        public void SetCsvHash(string path, string hash)
-        {
-            CsvRecord r = _csvs.Find(x => x.Path == path);
-            if (r == null) _csvs.Add(r = new CsvRecord { Path = path });
-            r.Hash = hash;
-            Save();
-        }
-
-        /// <summary>
         /// 시나리오 사본과 짝인 Obsidian 노트 경로를 꺼낸다.
         /// name(시나리오 이름)을 사용하며, 경로 또는 (연결 전이면) 빈 문자열을 반환한다.
         /// </summary>
@@ -183,21 +153,6 @@ namespace EyeMaze
             if (link == null) _scenarios.Add(link = new ScenarioLink { Name = name });
             link.NotePath = path ?? "";
             Save();
-        }
-
-        /// <summary>
-        /// 글의 SHA1 해시를 구한다.
-        /// text를 사용하며, 16진수 해시 글을 반환한다.
-        /// </summary>
-        public static string HashOf(string text)
-        {
-            using (SHA1 sha = SHA1.Create())
-            {
-                byte[] hash = sha.ComputeHash(Encoding.UTF8.GetBytes(text ?? ""));
-                var sb = new StringBuilder();
-                foreach (byte b in hash) sb.Append(b.ToString("x2"));
-                return sb.ToString();
-            }
         }
     }
 }
