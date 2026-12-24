@@ -2,7 +2,6 @@ using System;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using TMPro;
@@ -67,14 +66,11 @@ namespace EyeMaze
         void LateUpdate()
         {
             if (_handledFrame == Time.frameCount) return;
-            Keyboard kb = Keyboard.current;
-            Gamepad pad = Gamepad.current;
-            bool back = (kb != null && kb.escapeKey.wasPressedThisFrame) || (pad != null && pad.buttonEast.wasPressedThisFrame);
             bool choosing = _dropdownExpanded || _languageDropdown.IsExpanded;
             _dropdownExpanded = _languageDropdown.IsExpanded;
-            if (!back || choosing) return;
+            if (!GameInputManager.BackPressed || choosing) return;
             if (IsOpen) Close();
-            else if (kb != null && kb.escapeKey.wasPressedThisFrame)
+            else if (GameInputManager.EscapePressed)
             {
                 if (OpenRequested != null) OpenRequested.Invoke();
                 else Open(null);

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 using TMPro;
 
@@ -58,20 +57,18 @@ namespace EyeMaze
         void Update()
         {
             if (OptionsWindow.BlocksInput) return;
-            Keyboard keys = Keyboard.current;
-            if (keys == null) return;
             if (_desktop.AtDesk)
             {
                 // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
                 if (_glimpse.IsPlaying) return;
-                if (keys.tabKey.wasPressedThisFrame || (Reading && (keys.enterKey.wasPressedThisFrame || keys.spaceKey.wasPressedThisFrame)))
+                if (GameInputManager.TogglePhotosPressed || (Reading && GameInputManager.TryConsumeConfirm()))
                     OpenResult();
                 return;
             }
             if (!_desktop.ViewingPhotos) return;
-            if (keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame) _browser.NextFile(-1);
-            if (keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame) _browser.NextFile(1);
-            if (keys.spaceKey.wasPressedThisFrame) Confirm();
+            if (GameInputManager.PreviousRecordPressed) _browser.NextFile(-1);
+            if (GameInputManager.NextRecordPressed) _browser.NextFile(1);
+            if (GameInputManager.TryConsumeConfirm()) Confirm();
         }
 
         /// <summary>책상이나 판독기에서 현재 수신 자료를 바탕 화면의 사진 창으로 연다.</summary>
@@ -127,9 +124,6 @@ namespace EyeMaze
         /// <summary>수집 순서 index로 조각이나 결론 파일의 식별자를 반환한다.</summary>
         internal string FileAt(int index) => index < _voice.Collected.Count
             ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
-
-        /// <summary>파일 식별자 id의 본문을 반환한다. 본문을 따로 적지 않은 사진 기록이면 지금까지 받은 사진의 조사 글을 반환한다.</summary>
-        internal string TextOf(string id) => Flags.TextOf(id) ?? _search.Surveys();
 
         /// <summary>푼 판의 순서 plate만큼 사진 수를 늘리고 사건 기록을 컴퓨터에 등록한다. 새로 받은 사진이 있으면 참을 반환한다.</summary>
         internal bool Receive(int plate)

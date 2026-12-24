@@ -86,8 +86,7 @@ namespace EyeMaze
             }
             if (_puzzle.Browsing) return;
 
-            Keyboard keys = Keyboard.current;
-            if (keys != null && keys.escapeKey.wasPressedThisFrame && _current != View.Seat)
+            if (GameInputManager.EscapePressed && _current != View.Seat)
             {
                 OptionsWindow.ConsumeEscape();
                 MoveTo(_current == View.Scope ? View.Device : View.Seat);
@@ -112,9 +111,10 @@ namespace EyeMaze
                     return;
                 }
             }
-            if (keys == null || !keys.enterKey.wasPressedThisFrame) return;
+            if (_current != View.Seat && !_desktop.AwaitingHandover) return;
+            if (!GameInputManager.TryConsumeConfirm()) return;
             if (_current == View.Seat) ChangeView();
-            else if (_desktop.AwaitingHandover) Communicate();
+            else Communicate();
         }
 
         void LateUpdate()

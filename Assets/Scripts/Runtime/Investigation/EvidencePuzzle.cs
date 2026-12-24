@@ -88,8 +88,7 @@ namespace EyeMaze
         internal void EnterScope()
         {
             if (!isActiveAndEnabled || Browsing || _solved || InScope || _enabledFrame == Time.frameCount) return;
-            Keyboard keys = Keyboard.current;
-            _waitForTurnRelease = keys != null && (keys.aKey.isPressed || keys.dKey.isPressed);
+            _waitForTurnRelease = GameInputManager.TurnKeysHeld;
             _scope.Open();
             PlayScopeOpen();
         }
@@ -139,20 +138,19 @@ namespace EyeMaze
         {
             if (OptionsWindow.BlocksInput) return;
             if (_scope.IsZooming) return;
-            Keyboard keys = Keyboard.current;
-            if (InScope && keys != null && (keys.escapeKey.wasPressedThisFrame || keys.tabKey.wasPressedThisFrame))
+            if (InScope && (GameInputManager.EscapePressed || GameInputManager.TogglePhotosPressed))
             {
-                if (keys.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
+                if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_glimpse.Holding) _glimpse.Release();
                 else LeaveScope();
                 return;
             }
-            if (Browsing || (keys != null && keys.tabKey.wasPressedThisFrame))
+            if (Browsing || GameInputManager.TogglePhotosPressed)
             {
                 _dragging = false;
                 return;
             }
-            if (keys != null && keys.rKey.wasPressedThisFrame && (!_solved || Finished))
+            if (GameInputManager.ResetPlatePressed && (!_solved || Finished))
             {
                 ResetPlate();
                 return;
@@ -182,18 +180,18 @@ namespace EyeMaze
             }
             if (!InScope)
             {
-                if (_enabledFrame != Time.frameCount && keys != null && (keys.aKey.wasPressedThisFrame || keys.enterKey.wasPressedThisFrame))
+                if (_enabledFrame != Time.frameCount && GameInputManager.TryEnterScope())
                     EnterScope();
                 return;
             }
 #if UNITY_EDITOR
-            if (keys != null && keys.f1Key.wasPressedThisFrame)
+            if (GameInputManager.CompletePlatePressed)
             {
                 CompletePlate();
                 return;
             }
 #endif
-            ReadInput(keys);
+            ReadInput();
             if (_dial.Turning)
             {
                 _dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
@@ -228,8 +226,8 @@ namespace EyeMaze
             _dragging = false;
         }
 
-        /// <summary>마우스 드래그를 먼저 처리하고 keys로 고리 선택과 방향별 연속 회전을 갱신한다.</summary>
-        private void ReadInput(Keyboard keys)
+        /// <summary>마우스 드래그를 먼저 처리하고 키보드 입력으로 고리 선택과 방향별 연속 회전을 갱신한다.</summary>
+        private void ReadInput()
         {
             Mouse mouse = Mouse.current;
             if (mouse != null && (mouse.leftButton.wasPressedThisFrame || _dragging))
@@ -237,17 +235,16 @@ namespace EyeMaze
                 Drag(mouse);
                 return;
             }
-            if (keys == null) return;
             if (_waitForTurnRelease)
             {
-                _waitForTurnRelease = keys.aKey.isPressed || keys.dKey.isPressed;
+                _waitForTurnRelease = GameInputManager.TurnKeysHeld;
                 if (_waitForTurnRelease) return;
             }
-            bool inward = keys.wKey.wasPressedThisFrame || keys.upArrowKey.wasPressedThisFrame;
-            bool outward = keys.sKey.wasPressedThisFrame || keys.downArrowKey.wasPressedThisFrame;
+            bool inward = GameInputManager.SelectInnerPressed;
+            bool outward = GameInputManager.SelectOuterPressed;
             if (inward != outward) Select(_dial.Selected + (inward ? 1 : -1));
-            bool left = keys.aKey.isPressed || keys.leftArrowKey.isPressed || keys.aKey.wasPressedThisFrame || keys.leftArrowKey.wasPressedThisFrame;
-            bool right = keys.dKey.isPressed || keys.rightArrowKey.isPressed || keys.dKey.wasPressedThisFrame || keys.rightArrowKey.wasPressedThisFrame;
+            bool left = GameInputManager.TurnLeft;
+            bool right = GameInputManager.TurnRight;
             int direction = left == right ? 0 : right ? 1 : -1;
             _untilRepeat -= Time.deltaTime;
             if (direction != 0 && (_held != direction || _untilRepeat <= 0f))

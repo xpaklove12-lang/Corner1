@@ -8,19 +8,17 @@ namespace EyeMaze
     [CreateAssetMenu(menuName = "EyeMaze/하루 사건", fileName = "CaseDay")]
     public sealed class CaseDay : ScriptableObject
     {
-        /// <summary>판독으로 받는 사진 한 장과 보여 줄 자리, 출처</summary>
+        /// <summary>판독으로 받는 사진 한 장과 보여 줄 자리</summary>
         [Serializable]
         internal sealed class Shot
         {
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
-            [SerializeField] private string _credit;
 
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
-            internal string Credit => _credit;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>

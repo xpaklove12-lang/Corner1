@@ -6089,11 +6089,6 @@ MonoBehaviour:
   _destination: case_site
   _scanSeconds: 0.9
   _traceSeconds: 0.65
-  _info: {fileID: 0}
-  _switch: {fileID: 0}
-  _switchText: {fileID: 0}
-  _creditPanel: {fileID: 0}
-  _credit: {fileID: 0}
 --- !u!114 &1958964431345808017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6114,8 +6109,6 @@ MonoBehaviour:
   _mapHint: {fileID: 0}
   _siteLegend: {fileID: 0}
   _summary: {fileID: 0}
-  _toggle: {fileID: 0}
-  _mode: {fileID: 0}
   _confirm: {fileID: 0}
   _title: {fileID: 0}
   _notes: {fileID: 0}

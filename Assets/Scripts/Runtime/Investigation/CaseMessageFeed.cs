@@ -3,8 +3,6 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
-using TMPro;
-
 namespace EyeMaze
 {
     /// <summary>창을 최소화해도 내부망에서 도착하는 메시지를 한 줄씩 원래 대화에 전달한다.</summary>
@@ -15,7 +13,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _firstDelay = .55f;
         [SerializeField, Min(.1f)] private float _interval = .38f;
         [SerializeField, Min(0f)] private float _perCharacter = .026f;
-        [SerializeField, Min(.05f)] private float _dotSeconds = .18f;
         private readonly List<(string contact, string[] lines, Action<string, float> receive, Action complete)> _queue = new();
         private int _nextLine;
         private float _due;
@@ -51,13 +48,6 @@ namespace EyeMaze
                 _due = Time.unscaledTime + _interval;
             }
             message.complete();
-        }
-
-        /// <summary>입력 안내 label 끝의 점 세 개를 설정한 간격으로 하나씩 표시한다.</summary>
-        internal void AnimateDots(TMP_Text label)
-        {
-            int dots = Mathf.FloorToInt(Time.unscaledTime / _dotSeconds) % 3 + 1;
-            label.maxVisibleCharacters = label.text.Length - 3 + dots;
         }
 
         void LateUpdate()

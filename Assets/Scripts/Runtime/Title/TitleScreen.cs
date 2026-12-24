@@ -66,6 +66,7 @@ namespace EyeMaze
 
         void Update()
         {
+            if (!_transition.IsLoading) GameInputManager.SubmitTitleSelection();
             _fadeOverlay.color = new Color(0f, 0f, 0f, _transition.Fade);
         }
 
