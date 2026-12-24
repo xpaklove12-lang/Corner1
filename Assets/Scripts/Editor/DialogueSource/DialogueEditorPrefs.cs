@@ -9,7 +9,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 속성 칸의 너비, 마지막으로 쓴 CSV 해시를 UserSettings/DialogueEditor.json에 둔다.
+    /// 대사 편집기의 개인 설정. 노드 위치, 확대, 화면 이동, 접기와 속성 칸의 너비, 화면 글 목록에서 접은 묶음, 마지막으로 쓴 CSV 해시를 UserSettings/DialogueEditor.json에 둔다.
     /// UserSettings는 Git에 올라가지 않으므로 Markdown 원본과 팀 설정에 섞이지 않는다.
     /// </summary>
     [Serializable]
@@ -54,6 +54,7 @@ namespace EyeMaze
         [SerializeField] private List<DocState> _docs = new List<DocState>();
         [SerializeField] private List<CsvRecord> _csvs = new List<CsvRecord>();
         [SerializeField] private List<ScenarioLink> _scenarios = new List<ScenarioLink>();
+        [SerializeField] private List<string> _closedGroups = new List<string>();
         [SerializeField] private string _lastDoc = "";
         [SerializeField] private float _inspectorWidth = 420f;
 
@@ -138,6 +139,24 @@ namespace EyeMaze
             if (n == null) return;
             doc.Nodes.RemoveAll(x => x.Key == newKey);
             n.Key = newKey;
+            Save();
+        }
+
+        /// <summary>
+        /// 화면 글 목록의 묶음이 접혀 있는지 본다.
+        /// group(묶음 이름)을 사용하며, 접혀 있으면 true를 반환한다.
+        /// </summary>
+        public bool IsGroupClosed(string group) => _closedGroups.Contains(group);
+
+        /// <summary>
+        /// 화면 글 목록의 묶음을 접거나 편다.
+        /// group과 closed를 사용하며, 상태가 달라지면 바꾸고 저장한다.
+        /// </summary>
+        public void SetGroupClosed(string group, bool closed)
+        {
+            if (closed == IsGroupClosed(group)) return;
+            if (closed) _closedGroups.Add(group);
+            else _closedGroups.Remove(group);
             Save();
         }
 
