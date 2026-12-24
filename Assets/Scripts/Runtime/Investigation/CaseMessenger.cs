@@ -287,7 +287,7 @@ namespace EyeMaze
         /// <summary>첫 연락을 아직 읽지 않은 동료의 이름과 안 읽은 수를 설정한 간격에 따라 강조색과 원래 색으로 번갈아 표시한다.</summary>
         private void BlinkFirstContacts()
         {
-            bool highlighted = Mathf.Repeat(Time.unscaledTime, _blinkInterval * 2f) < _blinkInterval;
+            bool highlighted = !InBriefing && Mathf.Repeat(Time.unscaledTime, _blinkInterval * 2f) < _blinkInterval;
             for (int i = 0; i < _threads.Length; i++)
             {
                 if (!_threads[i].FirstMessageUnread) continue;
@@ -338,21 +338,21 @@ namespace EyeMaze
             ShowOffer();
         }
 
-        /// <summary>연락이 온 동료만 목록에 표시하고 인원수와 읽지 않은 메시지 수를 갱신한다.</summary>
+        /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
         private void RefreshContacts()
         {
             int count = 0;
             int unread = 0;
             for (int i = 0; i < _contacts.Length; i++)
             {
-                unread += _threads[i].Unread;
+                int pending = InBriefing && i != _contact ? 0 : _threads[i].Unread;
+                unread += pending;
                 bool visible = HasContact(i);
                 _contactButtons[i].gameObject.SetActive(visible);
                 if (!visible) continue;
                 count++;
                 string sender = _reader.Day.DocumentOf(_contacts[i]).Title.GetLocalizedString();
-                _names[i].text = _threads[i].Unread == 0 ? sender :
-                    string.Format(_textChatCount.GetLocalizedString(), sender, _threads[i].Unread);
+                _names[i].text = pending == 0 ? sender : string.Format(_textChatCount.GetLocalizedString(), sender, pending);
             }
             _contactCount.text = string.Format(_textContacts0.GetLocalizedString(), count);
             _desktop.Alert.ShowUnread(unread);
@@ -364,7 +364,16 @@ namespace EyeMaze
             if (_receiving) CompleteTransfer();
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _input.DeactivateInputField();
+            _desktop.Alert.Hide();
             _report.Begin(district);
+            RefreshContacts();
+        }
+
+        /// <summary>파견 보고의 입력 가림막을 내리고 각 대화에 쌓인 안 읽은 수를 다시 표시한다.</summary>
+        internal void EndReport()
+        {
+            _report.gameObject.SetActive(false);
+            RefreshContacts();
         }
 
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
@@ -571,7 +580,7 @@ namespace EyeMaze
                 thread.Unread++;
                 RefreshContacts();
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
-                if (InFront || alerted) return;
+                if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;
                 _desktop.Alert.Show(index, sender.GetLocalizedString());
             }, () =>

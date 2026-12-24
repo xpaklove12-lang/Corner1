@@ -122,7 +122,7 @@ namespace EyeMaze
             _messenger.AppendReply(_textOperationReconsider, _district);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
-            gameObject.SetActive(false);
+            _messenger.EndReport();
             _reader.Resume();
         }
 
@@ -172,7 +172,7 @@ namespace EyeMaze
                     Analyst(_textOperationSent, Search);
                     break;
                 case Step.Found:
-                    gameObject.SetActive(false);
+                    _messenger.EndReport();
                     _messenger.OfferAutopsy();
                     break;
                 case Step.Empty:
@@ -210,13 +210,13 @@ namespace EyeMaze
             _messenger.RevealIncoming();
             _messenger.AppendReply(_textOperationRetry, _district);
             GameSound.Play(SoundCue.ChatSend);
-            gameObject.SetActive(false);
+            _messenger.EndReport();
         }
 
         /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다.</summary>
         private void ReturnToPhotos()
         {
-            gameObject.SetActive(false);
+            _messenger.EndReport();
             _reader.Reopen();
         }
     }

@@ -39,4 +39,6 @@
 - CASE-09에서 DispatchReport.Conclude와 EvidenceReader.PrepareRetry가 남은 기회가 있을 때만 후보를 다시 연다. 메신저 답장은 기존 Reopen을 사용한다.
 - CASE-21에서 MapCandidates가 수색한 곳을 제외한다. PhotoInvestigation.CandidateChanged가 새 위치를 유지하며 DispatchReport.RetryFromMap으로 이전 보고를 끝낸다.
 - 최종 Assembly-CSharp 빌드는 오류 0건, 경고 12건이었다. 프리팹의 연락처 버튼 3개와 지도 및 시설 기록 12개의 연결을 확인했다.
-- Unity Play에서 Investigation 씬 시작과 종료를 확인했다. Steam 초기화 경고가 있었다. 별도 Game 창을 조작할 수 없어 알림 클릭, 후보 선택 및 재파견, 게임오버는 실제 플레이로 확인하지 못했다. 보고 수신 도중에도 선택을 허용한 마지막 변경은 C# 빌드와 코드 검토로 확인했다.
+- Unity Pipeline에서 Investigation 씬을 재생하고 판독 중 동료 둘과 알림 창이 숨겨진 것을 확인했다. 사진 1/3에서 한서진의 알림을 누르고 이정우와 한서진 사이를 전환했다.
+- B2 헛걸음 뒤 메신저에 답장하지 않고 사진 창에서 B3을 한 번에 골랐다. B7 핀으로 바꾼 뒤 수색한 B2를 눌러도 B7과 남은 출동 1회가 유지됐다. 재수색 답장이 한 번만 남고 B7 재파견 후 발견 보고와 검안서 제안이 이어졌다.
+- Unity 콘솔에 오류는 없었고 Steam 초기화 경고가 있었다. 퍼즐은 기존 완료 동작으로 진행하고 화면 좌표에서 Unity EventSystem 클릭을 전달했다. 물리 마우스와 키보드, 보고 글이 나오는 도중의 클릭은 확인하지 못했다.
