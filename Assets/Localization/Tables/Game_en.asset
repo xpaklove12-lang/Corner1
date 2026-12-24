@@ -1703,95 +1703,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "Sending two exam reports.\nI'll contact you about their belongings once we finish."
+    m_Localized: "Sending two medical examinations.\nI will contact you about the item found with them once we finish examining it."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "Medical examination<pos=365>No. 03-1113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30–36.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat.<page>Cause and opinion\n\nDeath<pos=110>Night of Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Belongings under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 03-1113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat.<page>Cause and opinion\n\nDeath<pos=110>Before 10 PM, Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "Medical examination<pos=365>No. 03-1114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24–29.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips.<page>Cause and opinion\n\nDeath<pos=110>Night of Jan 12, 2002\n<pos=110>Later than 03-1113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Belongings under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 03-1114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips.<page>Cause and opinion\n\nDeath<pos=110>Around 11 PM, Jan 12, 2002\n<pos=110>Later than 03-1113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
-    m_Localized: "We found three items in his trouser pockets.\nSending photos."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893208
-    m_Localized: "We found three items in the coat she was wearing.\nSending photos."
+    m_Localized: "We found one phone at the bottom of the pit.\nThe SIM is broken, so we have no number or subscriber.\nWe are recovering the messages left on the phone. Here is the sent folder first."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893209
-    m_Localized: "Rubber bands"
+    m_Localized: "Broken phone"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893210
-    m_Localized: "A tangle of thin yellow rubber bands.\nThey smell of chemicals."
+    m_Localized: "Snapped in the middle. The screen stays dark.\nDirt is packed into the gaps."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: "A single hair is wound around them."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893212
-    m_Localized: "Folded note"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893213
-    m_Localized: "\"Dark brown No. 6 x2, neutralizer x1\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893214
-    m_Localized: "\"Order by Monday\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893215
-    m_Localized: "Movie ticket"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893216
-    m_Localized: "\"Eunha Theater  Jan 12, 5:40 PM\"\n\"Row C, Seat 7\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893217
-    m_Localized: "Nothing is written here."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893218
-    m_Localized: "Flat pencil"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893219
-    m_Localized: "Thick lead, flat body.\nSharpened with a knife."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893220
-    m_Localized: "There are bite marks."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Localized: "Note with sizes"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893222
-    m_Localized: "\"Legs 420 x4, top 900\"\nSawdust clings to it."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893223
-    m_Localized: "\"Before spring\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893224
-    m_Localized: "Movie ticket"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893225
-    m_Localized: "\"Eunha Theater  Jan 12, 5:40 PM\"\n\"Row C, Seat 8\""
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893226
-    m_Localized: "A smiling face is drawn in ballpoint pen."
+    m_Localized: "The SIM is in pieces.\nThe serial number sticker is scratched out."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
@@ -1872,6 +1808,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893246
     m_Localized: "Wind leaks in overhead.\nA shard falls and breaks on the floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316559970304
+    m_Localized: "Phone.jpg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553216
+    m_Localized: "Sent.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553217
+    m_Localized: "[Forensics]   Recovered phone messages\n\nSent messages\nTo<pos=110>My other half\n\n1. 11. 19:20<pos=110>Couldn't hear it over the saw\n1. 12. 12:20<pos=110>Got two tickets for 5:40\n1. 12. 15:48<pos=110>One more chair leg to shape then I leave\n1. 12. 22:31<pos=110>Come to the greenhouse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553218
+    m_Localized: "Received.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553219
+    m_Localized: "[Forensics]   Recovered phone messages\n\nReceived messages\nFrom<pos=110>My other half\n\n1. 11. 18:55<pos=110>Why no answer\n1. 12. 12:24<pos=110>Great one more perm customer and I come\n1. 12. 15:51<pos=110>Take your time still scrubbing dye off my hands\n1. 12. 22:12<pos=110>One call you said\n1. 12. 22:25<pos=110>Cold out here where are you\n1. 12. 22:33<pos=110>Why did you go there?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553220
+    m_Localized: "We recovered the received folder too.\nOnly the saved contact name remains."
     m_Metadata:
       m_Items: []
   references:

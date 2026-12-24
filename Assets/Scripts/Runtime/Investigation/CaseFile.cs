@@ -5,6 +5,8 @@ namespace EyeMaze
     {
         internal const string AUTOPSY = "case.autopsy";
         internal const string BELONGINGS = "case.belongings";
+        internal const string SENT = "case.sent";
+        internal const string INBOX = "case.inbox";
 
         private readonly bool _numbered;
 
@@ -12,8 +14,10 @@ namespace EyeMaze
 
         internal CaseDay Case { get; }
         internal string Id { get; }
-        /// <summary>사건마다 따로 오는 검안서나 소지품인지. 거짓이면 그날의 눈이 함께 쓰는 문서다</summary>
-        internal bool OwnedByCase => Id == AUTOPSY || Id == BELONGINGS;
+        /// <summary>사건마다 따로 오는 검안서나 소지품인지. 거짓이면 그날의 눈이 함께 쓰는 문서다. 같은 곳에서 찾은 시신들의 물건은 누구 것인지 모르므로 함께 쓴다</summary>
+        internal bool OwnedByCase => Id == AUTOPSY || (Id == BELONGINGS && !Case.SharedMap);
+        /// <summary>신원을 찾는 데 꼭 필요해서 거절할 수 없는 파일인지</summary>
+        internal bool Required => Id == AUTOPSY || Id == BELONGINGS || Id == SENT || Id == INBOX;
         internal string Name => (_numbered && OwnedByCase ? Case.Number + "_" : "") + FileText;
         /// <summary>작업 표시줄에 적는 짧은 이름. 번호를 붙이는 파일이면 사건 번호의 끝 두 자리로 어느 눈의 것인지 알린다</summary>
         internal string ShortName

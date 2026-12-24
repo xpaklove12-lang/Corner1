@@ -504,7 +504,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
       m_TableEntryReference:
-        m_KeyId: 188871729852416
+        m_KeyId: 350316559970304
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -523,6 +523,80 @@ MonoBehaviour:
         m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
       m_TableEntryReference:
         m_KeyId: 341576028893207
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.sent
+    _title:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 350316572553216
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 350316572553217
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _id: case.inbox
+    _title:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 350316572553218
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 350316572553219
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 350316572553220
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -825,66 +899,8 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 450e091b1ec14c0388489995daaa21ce, type: 3}
-    _back: {fileID: 2800000, guid: da5ab17749b84c71938e3942d545359f, type: 3}
-  - _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893212
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _frontNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893213
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _backNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893214
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _front: {fileID: 2800000, guid: ebfa6b27cfec498a9c7d73bb31e80db6, type: 3}
-    _back: {fileID: 2800000, guid: c833dc5a039240beb1534719caadd10e, type: 3}
-  - _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893215
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _frontNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893216
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _backNote:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-      m_TableEntryReference:
-        m_KeyId: 341576028893217
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _front: {fileID: 2800000, guid: 5c36af5165c844ec89a52c6d20cf64bd, type: 3}
-    _back: {fileID: 2800000, guid: 93966e4cd2af46bc80bc51b22fa3e7d6, type: 3}
+    _front: {fileID: 2800000, guid: 0332ad79139a428e9ff27733d572760b, type: 3}
+    _back: {fileID: 2800000, guid: a21b0dc99fde425ab578deec636237e5, type: 3}
   references:
     version: 2
     RefIds: []

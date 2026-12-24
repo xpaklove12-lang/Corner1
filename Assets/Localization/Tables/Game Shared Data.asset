@@ -2134,10 +2134,6 @@ MonoBehaviour:
     m_Key: day3.case.belongings.hello
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893208
-    m_Key: day3.case.partner.belongings.hello
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893209
     m_Key: day3.case.belonging0
     m_Metadata:
@@ -2148,66 +2144,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893211
     m_Key: day3.case.belonging0.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893212
-    m_Key: day3.case.belonging1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893213
-    m_Key: day3.case.belonging1.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893214
-    m_Key: day3.case.belonging1.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893215
-    m_Key: day3.case.belonging2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893216
-    m_Key: day3.case.belonging2.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893217
-    m_Key: day3.case.belonging2.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893218
-    m_Key: day3.case.partner.belonging0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893219
-    m_Key: day3.case.partner.belonging0.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893220
-    m_Key: day3.case.partner.belonging0.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Key: day3.case.partner.belonging1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893222
-    m_Key: day3.case.partner.belonging1.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893223
-    m_Key: day3.case.partner.belonging1.back
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893224
-    m_Key: day3.case.partner.belonging2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893225
-    m_Key: day3.case.partner.belonging2.front
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893226
-    m_Key: day3.case.partner.belonging2.back
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
@@ -2288,6 +2224,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893246
     m_Key: day3.partner.case_lock.survey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316559970304
+    m_Key: day3.case.belongings.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553216
+    m_Key: day3.case.sent.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553217
+    m_Key: day3.case.sent.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553218
+    m_Key: day3.case.inbox.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553219
+    m_Key: day3.case.inbox.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553220
+    m_Key: day3.case.inbox.hello
     m_Metadata:
       m_Items: []
   m_Metadata:

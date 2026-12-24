@@ -1703,95 +1703,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "検案書を二通送ります。\n所持品は調査が終わり次第、別途ご連絡します。"
+    m_Localized: "\u691c\u6848\u66f8\u3092\u4e8c\u901a\u9001\u308a\u307e\u3059\u3002\n\u4e00\u7dd2\u306b\u898b\u3064\u304b\u3063\u305f\u7269\u306f\u3001\u8abf\u3079\u304c\u7d42\u308f\u308a\u6b21\u7b2c\u3042\u3089\u305f\u3081\u3066\u9023\u7d61\u3057\u307e\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "死体検案書<pos=365>第03-1113号\n\n氏名<pos=110>不明<pos=300>性別<pos=390>男\n発見日<pos=110>2002年1月13日\n発見場所<pos=110>ファボンC7区域\n身長<pos=110>174cm<pos=300>体重<pos=390>66kg\n血液型<pos=110>B型\nDNA<pos=110>本部に届いた目の一つと一致\n作成<pos=110>鑑識班 ハン・ソジン<page>外表所見\n頭部<pos=110>両眼摘出。切断面は均一で滑らか。\n歯<pos=110>摩耗から30～36歳と推定。\n右手<pos=110>手のひらに厚いたこ。\n左手<pos=110>小指の先が欠損。古い傷。\n<pos=110>手首に腕時計の跡。\n右膝<pos=110>あざ。最近のもの。\n衣服<pos=110>シャツとズボン。外套なし。<page>死因と意見\n\n死亡推定<pos=110>2002年1月12日夜\n死因<pos=110>ひもによる絞殺\n手首<pos=110>両側に拘束痕\n意見<pos=110>他殺。所持品は調査中。\n<pos=110>行方不明者名簿と照合のこと。"
+    m_Localized: "\u6b7b\u4f53\u691c\u6848\u66f8<pos=365>\u7b2c03-1113\u53f7\n\n\u6c0f\u540d<pos=110>\u4e0d\u660e<pos=300>\u6027\u5225<pos=390>\u7537\n\u767a\u898b\u65e5<pos=110>2002\u5e741\u670813\u65e5\n\u767a\u898b\u5834\u6240<pos=110>\u30d5\u30a1\u30dc\u30f3C7\u533a\u57df\n\u8eab\u9577<pos=110>174cm<pos=300>\u4f53\u91cd<pos=390>66kg\n\u8840\u6db2\u578b<pos=110>B\u578b\nDNA<pos=110>\u672c\u90e8\u306b\u5c4a\u3044\u305f\u76ee\u306e\u4e00\u3064\u3068\u4e00\u81f4\n\u4f5c\u6210<pos=110>\u9451\u8b58\u73ed \u30cf\u30f3\u30fb\u30bd\u30b8\u30f3<page>\u5916\u8868\u6240\u898b\n\u982d\u90e8<pos=110>\u4e21\u773c\u6458\u51fa\u3002\u5207\u65ad\u9762\u306f\u5747\u4e00\u3067\u6ed1\u3089\u304b\u3002\n\u6b6f<pos=110>\u6469\u8017\u304b\u308930\uff5e36\u6b73\u3068\u63a8\u5b9a\u3002\n\u53f3\u624b<pos=110>\u624b\u306e\u3072\u3089\u306b\u539a\u3044\u305f\u3053\u3002\n\u5de6\u624b<pos=110>\u5c0f\u6307\u306e\u5148\u304c\u6b20\u640d\u3002\u53e4\u3044\u50b7\u3002\n<pos=110>\u624b\u9996\u306b\u8155\u6642\u8a08\u306e\u8de1\u3002\n\u53f3\u819d<pos=110>\u3042\u3056\u3002\u6700\u8fd1\u306e\u3082\u306e\u3002\n\u8863\u670d<pos=110>\u30b7\u30e3\u30c4\u3068\u30ba\u30dc\u30f3\u3002\u5916\u5957\u306a\u3057\u3002<page>\u6b7b\u56e0\u3068\u610f\u898b\n\n\u6b7b\u4ea1\u63a8\u5b9a<pos=110>2002\u5e741\u670812\u65e5\u591c10\u6642\u4ee5\u524d\n\u6b7b\u56e0<pos=110>\u3072\u3082\u306b\u3088\u308b\u7d5e\u6bba\n\u624b\u9996<pos=110>\u4e21\u5074\u306b\u62d8\u675f\u75d5\n\u610f\u898b<pos=110>\u4ed6\u6bba\u3002\u4e00\u7dd2\u306b\u898b\u3064\u304b\u3063\u305f\u7269\u306f\u8abf\u67fb\u4e2d\u3002\n<pos=110>\u884c\u65b9\u4e0d\u660e\u8005\u540d\u7c3f\u3068\u7167\u5408\u306e\u3053\u3068\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "死体検案書<pos=365>第03-1114号\n\n氏名<pos=110>不明<pos=300>性別<pos=390>女\n発見日<pos=110>2002年1月13日\n発見場所<pos=110>ファボンC7区域\n身長<pos=110>161cm<pos=300>体重<pos=390>50kg\n血液型<pos=110>A型\nDNA<pos=110>本部に届いた目の一つと一致\n作成<pos=110>鑑識班 ハン・ソジン<page>外表所見\n頭部<pos=110>両眼摘出。切断面は均一で滑らか。\n歯<pos=110>摩耗から24～29歳と推定。\n左手<pos=110>親指と薬指の内側にたこ。\n右手<pos=110>たこなし。手首に腕時計の跡。\n指先<pos=110>黒く染まっている。洗っても落ちない。\n右足首<pos=110>小さな星の刺青。\n左肘<pos=110>ひっかき傷。未治癒。\n衣服<pos=110>外套が体に対して大きい。袖が指先を覆う。<page>死因と意見\n\n死亡推定<pos=110>2002年1月12日夜\n<pos=110>03-1113より遅い\n死因<pos=110>ひもによる絞殺\n手首<pos=110>両側に拘束痕\n意見<pos=110>他殺。所持品は調査中。\n<pos=110>行方不明者名簿と照合のこと。"
+    m_Localized: "\u6b7b\u4f53\u691c\u6848\u66f8<pos=365>\u7b2c03-1114\u53f7\n\n\u6c0f\u540d<pos=110>\u4e0d\u660e<pos=300>\u6027\u5225<pos=390>\u5973\n\u767a\u898b\u65e5<pos=110>2002\u5e741\u670813\u65e5\n\u767a\u898b\u5834\u6240<pos=110>\u30d5\u30a1\u30dc\u30f3C7\u533a\u57df\n\u8eab\u9577<pos=110>161cm<pos=300>\u4f53\u91cd<pos=390>50kg\n\u8840\u6db2\u578b<pos=110>A\u578b\nDNA<pos=110>\u672c\u90e8\u306b\u5c4a\u3044\u305f\u76ee\u306e\u4e00\u3064\u3068\u4e00\u81f4\n\u4f5c\u6210<pos=110>\u9451\u8b58\u73ed \u30cf\u30f3\u30fb\u30bd\u30b8\u30f3<page>\u5916\u8868\u6240\u898b\n\u982d\u90e8<pos=110>\u4e21\u773c\u6458\u51fa\u3002\u5207\u65ad\u9762\u306f\u5747\u4e00\u3067\u6ed1\u3089\u304b\u3002\n\u6b6f<pos=110>\u6469\u8017\u304b\u308924\uff5e29\u6b73\u3068\u63a8\u5b9a\u3002\n\u5de6\u624b<pos=110>\u89aa\u6307\u3068\u85ac\u6307\u306e\u5185\u5074\u306b\u305f\u3053\u3002\n\u53f3\u624b<pos=110>\u305f\u3053\u306a\u3057\u3002\u624b\u9996\u306b\u8155\u6642\u8a08\u306e\u8de1\u3002\n\u6307\u5148<pos=110>\u9ed2\u304f\u67d3\u307e\u3063\u3066\u3044\u308b\u3002\u6d17\u3063\u3066\u3082\u843d\u3061\u306a\u3044\u3002\n\u53f3\u8db3\u9996<pos=110>\u5c0f\u3055\u306a\u661f\u306e\u523a\u9752\u3002\n\u5de6\u8098<pos=110>\u3072\u3063\u304b\u304d\u50b7\u3002\u672a\u6cbb\u7652\u3002\n\u8863\u670d<pos=110>\u5916\u5957\u304c\u4f53\u306b\u5bfe\u3057\u3066\u5927\u304d\u3044\u3002\u8896\u304c\u6307\u5148\u3092\u8986\u3046\u3002<page>\u6b7b\u56e0\u3068\u610f\u898b\n\n\u6b7b\u4ea1\u63a8\u5b9a<pos=110>2002\u5e741\u670812\u65e5\u591c11\u6642\u9803\n<pos=110>03-1113\u3088\u308a\u9045\u3044\n\u6b7b\u56e0<pos=110>\u3072\u3082\u306b\u3088\u308b\u7d5e\u6bba\n\u624b\u9996<pos=110>\u4e21\u5074\u306b\u62d8\u675f\u75d5\n\u610f\u898b<pos=110>\u4ed6\u6bba\u3002\u4e00\u7dd2\u306b\u898b\u3064\u304b\u3063\u305f\u7269\u306f\u8abf\u67fb\u4e2d\u3002\n<pos=110>\u884c\u65b9\u4e0d\u660e\u8005\u540d\u7c3f\u3068\u7167\u5408\u306e\u3053\u3068\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
-    m_Localized: "ズボンのポケットから物が三つ出てきました。\n写真で送ります。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893208
-    m_Localized: "着ていた外套から物が三つ出てきました。\n写真で送ります。"
+    m_Localized: "\u7a74\u306e\u5e95\u304b\u3089\u643a\u5e2f\u96fb\u8a71\u304c\u4e00\u53f0\u898b\u3064\u304b\u308a\u307e\u3057\u305f\u3002\nSIM\u304c\u58ca\u308c\u3066\u3044\u3066\u3001\u756a\u53f7\u3082\u5951\u7d04\u8005\u3082\u5206\u304b\u308a\u307e\u305b\u3093\u3002\n\u672c\u4f53\u306b\u6b8b\u3063\u305f\u30e1\u30fc\u30eb\u3092\u5fa9\u5143\u3057\u3066\u3044\u307e\u3059\u3002\u5148\u306b\u9001\u4fe1\u7bb1\u3092\u9001\u308a\u307e\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893209
-    m_Localized: "輪ゴムの束"
+    m_Localized: "\u58ca\u308c\u305f\u643a\u5e2f\u96fb\u8a71"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893210
-    m_Localized: "細く黄色い輪ゴムが一握り絡まっている。\n薬品のにおいがする。"
+    m_Localized: "\u771f\u3093\u4e2d\u3067\u6298\u308c\u3001\u753b\u9762\u304c\u3064\u304b\u306a\u3044\u3002\n\u9699\u9593\u306b\u571f\u304c\u8a70\u307e\u3063\u3066\u3044\u308b\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: "髪の毛が一本巻き付いている。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893212
-    m_Localized: "折ったメモ"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893213
-    m_Localized: "「黒茶6号 2個、中和剤 1本」"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893214
-    m_Localized: "「月曜までに注文」"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893215
-    m_Localized: "映画の切符"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893216
-    m_Localized: "「ウナ劇場　1月12日 午後5:40」\n「C列7番」"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893217
-    m_Localized: "何も書かれていない。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893218
-    m_Localized: "平たい鉛筆"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893219
-    m_Localized: "芯が太く、軸が平たい。\nナイフで削ってある。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893220
-    m_Localized: "歯でかんだ跡がある。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Localized: "寸法のメモ"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893222
-    m_Localized: "「脚420 四本、天板900」\nおがくずが付いている。"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893223
-    m_Localized: "「春になるまでに」"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893224
-    m_Localized: "映画の切符"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893225
-    m_Localized: "「ウナ劇場　1月12日 午後5:40」\n「C列8番」"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893226
-    m_Localized: "ボールペンで笑った顔が描かれている。"
+    m_Localized: "SIM\u304c\u5272\u308c\u3066\u3044\u308b\u3002\n\u88fd\u9020\u756a\u53f7\u306e\u30b7\u30fc\u30eb\u304c\u524a\u3089\u308c\u3066\u3044\u308b\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
@@ -1872,6 +1808,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893246
     m_Localized: "頭上から風が漏れる。\n破片が落ち、床で砕ける。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316559970304
+    m_Localized: "\u643a\u5e2f\u96fb\u8a71.jpg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553216
+    m_Localized: "\u9001\u4fe1\u7bb1.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553217
+    m_Localized: "[\u9451\u8b58\u73ed]   \u643a\u5e2f\u96fb\u8a71\u306e\u30e1\u30fc\u30eb\u5fa9\u5143\n\n\u9001\u4fe1\u7bb1\n\u5b9b\u5148<pos=110>\u76f8\u65b9\n\n1. 11. 19:20<pos=110>\u306e\u3053\u304e\u308a\u4f7f\u3063\u3066\u3066\u805e\u3053\u3048\u306a\u304b\u3063\u305f\n1. 12. 12:20<pos=110>\u30c1\u30b1\u30c3\u30c82\u679a\u8cb7\u3063\u305f 5\u664240\u5206\n1. 12. 15:48<pos=110>\u6905\u5b50\u306e\u811a\u3092\u3042\u30681\u672c\u524a\u3063\u305f\u3089\u51fa\u308b\n1. 12. 22:31<pos=110>\u6e29\u5ba4\u306b\u6765\u3066\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553218
+    m_Localized: "\u53d7\u4fe1\u7bb1.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553219
+    m_Localized: "[\u9451\u8b58\u73ed]   \u643a\u5e2f\u96fb\u8a71\u306e\u30e1\u30fc\u30eb\u5fa9\u5143\n\n\u53d7\u4fe1\u7bb1\n\u5dee\u51fa\u4eba<pos=110>\u76f8\u65b9\n\n1. 11. 18:55<pos=110>\u306a\u3093\u3067\u8fd4\u4e8b\u306a\u3044\u306e\n1. 12. 12:24<pos=110>\u3044\u3044\u306d \u30d1\u30fc\u30de\u306e\u304a\u5ba2\u3055\u3093\u3042\u30681\u4eba\u7d42\u308f\u3063\u305f\u3089\u884c\u304f\n1. 12. 15:51<pos=110>\u3086\u3063\u304f\u308a\u6765\u3066 \u624b\u306b\u3064\u3044\u305f\u67d3\u6599\u843d\u3068\u3057\u3066\u308b\n1. 12. 22:12<pos=110>\u96fb\u8a711\u672c\u3063\u3066\u8a00\u3063\u305f\u306e\u306b\n1. 12. 22:25<pos=110>\u5bd2\u3044 \u3069\u3053\n1. 12. 22:33<pos=110>\u306a\u3093\u3067\u305d\u3093\u306a\u3068\u3053\u884c\u3063\u305f\u306e\uff1f"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553220
+    m_Localized: "\u53d7\u4fe1\u7bb1\u3082\u5fa9\u5143\u3057\u307e\u3057\u305f\u3002\n\u76f8\u624b\u306f\u767b\u9332\u540d\u3057\u304b\u6b8b\u3063\u3066\u3044\u307e\u305b\u3093\u3002"
     m_Metadata:
       m_Items: []
   references:

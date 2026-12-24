@@ -19098,11 +19098,15 @@ MonoBehaviour:
   - {fileID: 1679159363}
   - {fileID: 1679159365}
   - {fileID: 6814652162629258367}
+  - {fileID: 1246503676}
+  - {fileID: 1246503674}
   _receivedLabels:
   - {fileID: 1679159360}
   - {fileID: 1679159362}
   - {fileID: 1679159364}
   - {fileID: 6814652162629258366}
+  - {fileID: 1246503675}
+  - {fileID: 1246503673}
   references:
     version: 2
     RefIds: []
@@ -27977,6 +27981,50 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243419511}
   m_Mesh: {fileID: 4300000, guid: 73d33beac10bd414ab5f170b43f2a27c, type: 2}
+--- !u!114 &1246503673 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1581244469258678023, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1246503674 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8973843857619446007, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1246503675 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6660527851029197146, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &1246503676 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3790384244924350564, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1256681556
 GameObject:
   m_ObjectHideFlags: 0
