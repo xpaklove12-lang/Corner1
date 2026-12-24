@@ -61,6 +61,8 @@ namespace EyeMaze
         private int _contact;
         private bool _opened;
         private int _revealFrame = -1;
+        // 파일을 주고받는 동안 알림을 누르면 끝난 뒤에 열 대화를 기억한다.
+        private int _requested = -1;
 
         [Header("소지품 연락")]
         [Tooltip("검안서를 처음 연 뒤 소지품 연락이 오기까지의 시간(초)")]
@@ -201,6 +203,8 @@ namespace EyeMaze
         /// <summary>열린 대화의 입력 표시를 움직이고 최소화 중에도 완료된 파일과 답장을 기록한다.</summary>
         internal void TickTransfer()
         {
+            if (_requested >= 0 && _transfer == Transfer.Idle && !InBriefing) SelectContact(_requested);
+            if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled)
             {
                 if (Current.Pending > 0) _feed.AnimateDots(_heading);
@@ -215,6 +219,25 @@ namespace EyeMaze
             _progress.fillAmount = _elapsed / _duration;
             if (_elapsed < _duration) return;
             CompleteTransfer();
+        }
+
+        /// <summary>메신저를 맨 앞에서 보는 동안 열린 대화를 읽은 것으로 바꾸고 알림을 감춘다.</summary>
+        private void MarkRead()
+        {
+            _desktop.Alert.Hide();
+            if (Current.Unread == 0) return;
+            Current.Unread = 0;
+            RefreshContacts();
+        }
+
+        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다. 파일을 주고받는 중이면 끝난 뒤에 바꾼다.</summary>
+        internal void OpenThread(int index)
+        {
+            _desktop.OpenMessenger();
+            _requested = index == _contact ? -1 : index;
+            if (index != _contact || _transfer != Transfer.Idle) return;
+            Current.FirstMessageUnread = false;
+            _names[index].color = Current.NameColor;
         }
 
         /// <summary>첫 연락을 아직 읽지 않은 동료의 이름과 안 읽은 수를 설정한 간격에 따라 강조색과 원래 색으로 번갈아 표시한다.</summary>
@@ -262,6 +285,7 @@ namespace EyeMaze
             if (_opened && _handover.Pending) return;
             Current.Draft = _input.text;
             _contact = index;
+            _requested = -1;
             _opened = true;
             Current.Unread = 0;
             Current.FirstMessageUnread = false;
@@ -284,8 +308,10 @@ namespace EyeMaze
             _heading.text = Current.Pending > 0 ? string.Format(Strings.Get("case.chatTyping"), Name) :
                 Name + Strings.Get("case.online");
             int count = 0;
+            int unread = 0;
             for (int i = 0; i < _contacts.Length; i++)
             {
+                unread += _threads[i].Unread;
                 bool visible = HasContact(i);
                 _contactButtons[i].gameObject.SetActive(visible);
                 if (!visible) continue;
@@ -295,6 +321,7 @@ namespace EyeMaze
                     string.Format(Strings.Get("case.chatCount"), sender, _threads[i].Unread);
             }
             _contactCount.text = string.Format(_contactCountFormat, count);
+            _desktop.Alert.ShowUnread(unread);
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
@@ -536,6 +563,7 @@ namespace EyeMaze
             Conversation thread = _threads[index];
             string contact = _contacts[index];
             string sender = Strings.Get(contact);
+            bool alerted = false;
             thread.Pending++;
             RefreshContacts();
             _feed.Enqueue(contact, text, (line, duration) =>
@@ -543,12 +571,14 @@ namespace EyeMaze
                 string message = CaseChatLog.Incoming(sender, line);
                 thread.Messages.Add(message);
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
-                else
-                {
-                    thread.Unread++;
-                    if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
-                    RefreshContacts();
-                }
+                else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
+                if (Current == thread && InFront) return;
+                thread.Unread++;
+                RefreshContacts();
+                // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
+                if (InFront || alerted) return;
+                alerted = true;
+                _desktop.Alert.Show(index, sender);
             }, () =>
             {
                 thread.Pending--;

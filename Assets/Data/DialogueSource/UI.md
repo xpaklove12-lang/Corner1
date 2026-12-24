@@ -1528,6 +1528,10 @@ Enter   전체 보기
 
 {0} 님이 입력 중입니다...
 
+## ui case.alert
+
+{0}님이\n메시지를 보냈습니다.
+
 ## ui case.chatCount
 
 {0}   ({1})

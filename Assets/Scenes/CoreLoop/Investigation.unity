@@ -18591,6 +18591,7 @@ MonoBehaviour:
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
   _monitorClock: {fileID: 6149118916}
+  _alert: {fileID: 1578048750}
   _handover: {fileID: 1098715629}
   _messenger: {fileID: 2032316666}
   _reader: {fileID: 515693987}
@@ -54646,3 +54647,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1578048750 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4414067123414972422, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268d2cfe6cf3d394191497cf8ddf0c0e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MessageAlert

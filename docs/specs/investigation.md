@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-27`
+접두어 `CASE` · 다음 번호 `CASE-28`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -170,6 +170,15 @@ flowchart TD
 - 끌고 나서는 프로그램이 열리지 않는다. 한 번 클릭하면 열린다.
 - 옮긴 자리는 이번 플레이 동안 유지된다. 화면 비율이 바뀌어 자리가 화면을 벗어나면 가까운 빈 칸으로 들어온다.
 
+### 새 연락 알림 (CASE-27)
+
+메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
+
+- 알림을 누르면 메신저가 맨 앞에 열리고 그 사람의 대화가 보인다. 파일을 주고받는 중이면 끝난 뒤에 바뀐다. 닫기를 누르면 알림만 사라진다.
+- 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 책상에 있는 동안에는 기다렸다가 컴퓨터로 돌아오면 올라온다.
+- 메신저를 맨 앞에서 보고 있으면 나오지 않는다.
+- 읽지 않은 메시지의 수는 메신저 아이콘에 빨간 동그라미로 남는다. 메신저를 맨 앞에 두고 그 대화를 열어야 읽은 것이 된다.
+
 ### 판마다 받는 사진 (CASE-12)
 
 한 판을 풀 때마다 사진이 한 장 온다. 지도 대조는 세 장을 모은 뒤 한다.
@@ -267,3 +276,4 @@ flowchart TD
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.RangeDepth` |
 | CASE-22 | `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
+| CASE-27 | `MessageAlert.Show`, `MessageAlert.Tick`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |

@@ -1,0 +1,79 @@
+using UnityEngine;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>메신저를 보고 있지 않을 때 온 연락을 작업 표시줄 위의 알림과 메신저 아이콘의 수로 알린다.</summary>
+    public sealed class MessageAlert : MonoBehaviour
+    {
+        [Header("알림 창")]
+        [SerializeField] private CaseMessenger _messenger;
+        [Tooltip("프리팹에 놓인 자리가 다 올라왔을 때의 자리다")]
+        [SerializeField] private RectTransform _window;
+        [SerializeField] private TMP_Text _message;
+        [Tooltip("다 올라온 뒤 저절로 내려가기까지의 시간(초)")]
+        [SerializeField, Min(.5f)] private float _seconds = 6f;
+        [Tooltip("올라오거나 내려가는 데 걸리는 시간(초)")]
+        [SerializeField, Min(.01f)] private float _slideSeconds = .25f;
+        private Vector2 _rest;
+        private int _contact;
+        private float _left;
+        private float _raised;
+
+        [Header("메신저 아이콘")]
+        [SerializeField] private GameObject _badge;
+        [SerializeField] private TMP_Text _count;
+
+        void Awake()
+        {
+            _rest = _window.anchoredPosition;
+        }
+
+        /// <summary>연락처 번호 contact와 이름 sender를 알림에 적고 남은 시간을 처음으로 돌린다. 이미 떠 있으면 내용만 바뀐다.</summary>
+        internal void Show(int contact, string sender)
+        {
+            _contact = contact;
+            _message.text = string.Format(Strings.Get("case.alert"), sender);
+            _left = _seconds;
+            Place();
+            _window.gameObject.SetActive(true);
+        }
+
+        /// <summary>안 읽은 글의 수 count를 메신저 아이콘에 표시하고 없으면 감춘다.</summary>
+        internal void ShowUnread(int count)
+        {
+            _badge.SetActive(count > 0);
+            _count.text = count.ToString();
+        }
+
+        /// <summary>컴퓨터를 보는 동안 알림을 올리고, 정한 시간이 지나면 내려서 감춘다.</summary>
+        internal void Tick()
+        {
+            if (!_window.gameObject.activeSelf) return;
+            if (_raised >= 1f) _left -= Time.unscaledDeltaTime;
+            _raised = Mathf.MoveTowards(_raised, _left > 0f ? 1f : 0f, Time.unscaledDeltaTime / _slideSeconds);
+            Place();
+            if (_left <= 0f && _raised <= 0f) Hide();
+        }
+
+        /// <summary>올라온 비율에 맞춰 알림 창을 작업 표시줄 뒤와 제자리 사이에 놓는다.</summary>
+        private void Place() =>
+            _window.anchoredPosition = _rest + Vector2.down * ((1f - _raised) * (_window.rect.height + _rest.y));
+
+        /// <summary>알림을 누르면 알림을 감추고 보낸 사람의 대화를 연다.</summary>
+        public void Press()
+        {
+            Hide();
+            _messenger.OpenThread(_contact);
+        }
+
+        /// <summary>알림만 바로 감춘다. 아이콘의 수는 그대로 둔다.</summary>
+        public void Hide()
+        {
+            _left = 0f;
+            _raised = 0f;
+            _window.gameObject.SetActive(false);
+        }
+    }
+}

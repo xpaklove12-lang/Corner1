@@ -19,6 +19,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _menu;
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
+        [SerializeField] private MessageAlert _alert;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -50,6 +51,7 @@ namespace EyeMaze
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
+        internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
@@ -102,6 +104,7 @@ namespace EyeMaze
                 _minute = time.Minute;
             }
             if (!_station.DesktopReady) return;
+            _alert.Tick();
             RaisePressed();
             if (_messenger.InBriefing) return;
             Keyboard kb = Keyboard.current;
@@ -167,13 +170,14 @@ namespace EyeMaze
             if (window != Front) Raise(window);
         }
 
-        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴는 언제나 창보다 위에 둔다.</summary>
+        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴와 새 연락 알림은 언제나 창보다 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
             _shown.Remove(window);
             _shown.Add(window);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
+            _alert.transform.SetAsLastSibling();
             MarkFront();
         }
 
