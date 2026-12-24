@@ -40,6 +40,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _zoomHint;
         [SerializeField] private GraphicRaycaster _screenInput;
         [SerializeField] private GameObject _screenPreview;
+        [SerializeField] private OptographerAperture _aperture = new OptographerAperture();
 
         [Header("책상 조작 안내")]
         [SerializeField] private DeskHighlightSettings _highlights;
@@ -71,6 +72,7 @@ namespace EyeMaze
             _seatPosition = _lensCamera.transform.position;
             _seatRotation = _lensCamera.transform.rotation;
             _seatFov = _lensCamera.fieldOfView;
+            _aperture.Bind(_lensInput.transform);
         }
 
         void Start()
@@ -227,14 +229,22 @@ namespace EyeMaze
             return (_seatPosition, _seatRotation, _seatFov);
         }
 
-        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 목적지에 도착하면 해당 입력을 연다.</summary>
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 렌즈 접근 시 조리개까지 열린 뒤 입력을 허용한다.</summary>
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
             bool arrived = _elapsed >= _moveTime;
             float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
             var to = _approachLens ? LensFraming() : Framing(_destination);
-            if (_approachLens) _puzzle.Scope.FollowApproach(t);
+            if (_approachLens)
+            {
+                _puzzle.Scope.FollowApproach(t);
+                arrived &= _aperture.Open(_elapsed, _moveTime);
+            }
+            else if (_destination == View.Monitor || _destination == View.Seat)
+            {
+                _aperture.Close(t);
+            }
             _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_startPosition, to.position, t),
                 Quaternion.Slerp(_startRotation, to.rotation, t));
             _lensCamera.fieldOfView = Mathf.Lerp(_startFov, to.fov, t);
@@ -287,8 +297,12 @@ namespace EyeMaze
             _destination = destination;
             _elapsed = 0f;
             EnableControls(false);
-            // 렌즈로 바로 다가갈 때도 직접 확대할 때와 같은 소리를 낸다.
-            if (_approachLens) _puzzle.PlayScopeOpen();
+            if (_approachLens)
+            {
+                _puzzle.PrepareReading();
+                _aperture.Open(0f, _moveTime);
+                _puzzle.PlayScopeOpen();
+            }
             if (_current == destination) EnableControls(destination == View.Device || destination == View.Scope);
         }
 
