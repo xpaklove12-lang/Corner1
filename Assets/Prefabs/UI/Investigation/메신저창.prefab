@@ -2721,7 +2721,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8079286198947613869}
         m_TargetAssemblyTypeName: EyeMaze.CaseMessenger, Assembly-CSharp
-        m_MethodName: Reject
+        m_MethodName: OpenRecord
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4816,11 +4816,11 @@ MonoBehaviour:
   _sendLabel: {fileID: 3961123372896528956}
   _attachmentPanel: {fileID: 3748927858425013947}
   _accept: {fileID: 2905999368953520589}
-  _declineLabel: {fileID: 4861821313007279663}
+  _recordLabel: {fileID: 4861821313007279663}
   _belongingsDelay: 12
   _attachment: {fileID: 4481048135490764806}
   _action: {fileID: 1042156565856381646}
-  _decline: {fileID: 3200239505114560019}
+  _record: {fileID: 3200239505114560019}
   _reader: {fileID: 0}
   _identity: {fileID: 0}
   _status: {fileID: 3524934386223643992}
@@ -4831,15 +4831,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
       m_KeyId: 85000000000016
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textDecline:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 85000000000027
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -4997,29 +4988,11 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textRetry:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 4095049739
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textAccept:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
       m_KeyId: 4095049740
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textRefused:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 4095049741
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

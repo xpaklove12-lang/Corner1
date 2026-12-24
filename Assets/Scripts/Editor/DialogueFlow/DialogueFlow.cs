@@ -137,14 +137,8 @@ namespace EyeMaze
                 Branch(id == "case.field" ? "현장팀" : "감식반", arrival);
                 Line("첫 연락", CHAT + "FinishHandover", Document(id, "_message"));
                 Line("첨부 파일", CHAT + "ShowOffer", Document(id, "_file"));
-                int offer = _parent;
-                Branch("받기");
                 Line("수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"));
                 Line("문서 열기", "CaseDesktop.OpenNotepad", Document(id, "_body"));
-                Branch("거절", offer);
-                Line("거절 기록", CHAT + "Reject", _chat.FindProperty("_textRefused"));
-                Line("다시 받기 → 첨부 제안으로 복귀", CHAT + "Receive", _chat.FindProperty("_textRetry"));
-                _rows[_parent].Link = offer;
             }
         }
 

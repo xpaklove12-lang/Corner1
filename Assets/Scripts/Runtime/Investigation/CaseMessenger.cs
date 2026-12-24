@@ -13,7 +13,7 @@ namespace EyeMaze
     {
         private const string LAB = "case.lab";
 
-        private enum Receipt { Offered, Rejected, Saved }
+        private enum Receipt { Offered, Saved }
 
         private sealed class Conversation
         {
@@ -39,7 +39,6 @@ namespace EyeMaze
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textSend;
-        [SerializeField] private LocalizedString _textDecline;
         [SerializeField] private LocalizedString _textReady;
         [SerializeField] private LocalizedString _textChatWaiting;
         [SerializeField] private LocalizedString _textBriefEnter;
@@ -57,9 +56,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOrder;
         [SerializeField] private LocalizedString _textField;
         [SerializeField] private LocalizedString _textAcknowledge;
-        [SerializeField] private LocalizedString _textRetry;
         [SerializeField] private LocalizedString _textAccept;
-        [SerializeField] private LocalizedString _textRefused;
 
         [Header("내부망 대화")]
         [SerializeField] private CaseMessageFeed _feed;
@@ -83,7 +80,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _sendLabel;
         [SerializeField] private GameObject _attachmentPanel;
         [SerializeField] private Button _accept;
-        [SerializeField] private TMP_Text _declineLabel;
+        [SerializeField] private TMP_Text _recordLabel;
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
@@ -100,7 +97,8 @@ namespace EyeMaze
         [Header("받은 파일")]
         [SerializeField] private TMP_Text _attachment;
         [SerializeField] private TMP_Text _action;
-        [SerializeField] private GameObject _decline;
+        [Tooltip("인계 중에 접수 기록을 여는 단추")]
+        [SerializeField] private GameObject _record;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
         [SerializeField] private TMP_Text _status;
@@ -166,7 +164,6 @@ namespace EyeMaze
                 return;
             }
             _sendLabel.text = _textSend.GetLocalizedString();
-            _declineLabel.text = _textDecline.GetLocalizedString();
             if (_receiving) return;
             _status.text = _textReady.GetLocalizedString();
             ShowOffer();
@@ -175,7 +172,6 @@ namespace EyeMaze
         /// <summary>첫 접속 안내 invite를 표시하고 강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
         internal void PrepareHandover(string invite)
         {
-            _declineLabel.text = _textDecline.GetLocalizedString();
             _sendLabel.text = _textSend.GetLocalizedString();
             foreach (Button button in _contactButtons) button.interactable = false;
             _input.interactable = false;
@@ -197,7 +193,7 @@ namespace EyeMaze
         internal void ShowLens()
         {
             _attachmentPanel.SetActive(true);
-            _decline.SetActive(true);
+            _record.SetActive(true);
             UpdateLensTransfer(0f);
         }
 
@@ -205,7 +201,7 @@ namespace EyeMaze
         internal void RefreshLens(bool ready)
         {
             _attachment.text = _reader.Day.DocumentOf(CaseHandover.CONTACT).File.GetLocalizedString();
-            _declineLabel.text = _textFiles.GetLocalizedString();
+            _recordLabel.text = _textFiles.GetLocalizedString();
             _input.SetTextWithoutNotify(_textBriefTarget.GetLocalizedString());
             _action.text = _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
             _status.text = (ready ? _textBriefOpen : _textReceiving).GetLocalizedString();
@@ -231,7 +227,6 @@ namespace EyeMaze
             foreach (Button button in _contactButtons) button.interactable = true;
             _input.SetTextWithoutNotify("");
             _input.interactable = true;
-            _declineLabel.text = _textDecline.GetLocalizedString();
             _sendLabel.text = _textSend.GetLocalizedString();
             _status.text = _textReady.GetLocalizedString();
             _progress.fillAmount = 0f;
@@ -389,10 +384,10 @@ namespace EyeMaze
             ReceiveLines(_reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message);
         }
 
-        /// <summary>대화 thread에 파일 file을 제안한다. 꼭 받아야 하는 앞 파일을 아직 받지 않았으면 그 뒤로 미룬다.</summary>
+        /// <summary>대화 thread에 파일 file을 제안한다. 앞 파일을 아직 받지 않았으면 그 뒤로 미룬다.</summary>
         private void Offer(Conversation thread, CaseFile file)
         {
-            if (thread.Receipt == Receipt.Offered && thread.File.Required)
+            if (thread.Receipt == Receipt.Offered)
             {
                 thread.Waiting.Enqueue(file);
                 return;
@@ -450,32 +445,19 @@ namespace EyeMaze
             ReceiveLines(lab, day.DocumentOf(id).Message, day);
         }
 
-        /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
+        /// <summary>현재 동료가 제안한 파일을 받았는지에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
         private void ShowOffer()
         {
             // 강연수의 대화에는 지금 보는 눈의 수정체 파일이 보인다.
             _attachment.text = Contact == CaseHandover.CONTACT ? _reader.Day.DocumentOf(Contact).File.GetLocalizedString() : Current.File.Name;
-            // 검안서, 소지품, 문자함은 신원을 찾는 데 꼭 필요하므로 거절할 수 없다.
-            _decline.SetActive(Current.Receipt == Receipt.Offered && !Current.File.Required);
-            _action.text = (Current.Receipt == Receipt.Saved ? _textView :
-                Current.Receipt == Receipt.Rejected ? _textRetry : _textAccept).GetLocalizedString();
+            _record.SetActive(false);
+            _action.text = (Current.Receipt == Receipt.Saved ? _textView : _textAccept).GetLocalizedString();
         }
 
-        /// <summary>인계 중에는 접수 기록을 열고 그 외에는 현재 제안을 거절하고 다시 요청할 수 있도록 첨부 영역을 전환한다.</summary>
-        public void Reject()
-        {
-            if (_handover.Pending)
-            {
-                _desktop.OpenProfile();
-                return;
-            }
-            if (_receiving) return;
-            Current.Receipt = Receipt.Rejected;
-            AppendFile(_textRefused, Current.File);
-            ShowOffer();
-        }
+        /// <summary>인계 중에 접수 기록 단추를 누르면 접수 기록을 연다.</summary>
+        public void OpenRecord() => _desktop.OpenProfile();
 
-        /// <summary>현재 제안에 응답해 수신을 시작하거나 거절한 제안을 복원하거나 보관된 본문을 연다.</summary>
+        /// <summary>현재 제안에 응답해 수신을 시작하거나 보관된 본문을 연다.</summary>
         public void Receive()
         {
             if (_handover.Pending)
@@ -486,10 +468,6 @@ namespace EyeMaze
             if (_receiving) return;
             switch (Current.Receipt)
             {
-                case Receipt.Rejected:
-                    Current.Receipt = Receipt.Offered;
-                    ShowOffer();
-                    break;
                 case Receipt.Offered:
                     StartTransfer(_attachment.text);
                     break;

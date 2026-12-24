@@ -154,16 +154,8 @@ MonoBehaviour:
     m_Localized: "Open"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049739
-    m_Localized: "Request again"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049740
     m_Localized: "Accept"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049741
-    m_Localized: "Declined"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049742
@@ -1004,10 +996,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 85000000000025
     m_Localized: "-   Contacts ({0})"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 85000000000027
-    m_Localized: "Decline"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000155
