@@ -26,6 +26,7 @@ namespace EyeMaze
         public void OnBeginDrag(PointerEventData data)
         {
             if (data.button != PointerEventData.InputButton.Left) return;
+            CrtPointer.BeginDrag(data);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, data.pointerPressRaycast.screenPosition,
                 data.pressEventCamera, out Vector2 start);
             _offset = (Vector2)_window.localPosition - start;

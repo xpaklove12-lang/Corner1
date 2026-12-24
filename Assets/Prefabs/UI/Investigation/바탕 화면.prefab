@@ -2750,6 +2750,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWorkspace
   _desktop: {fileID: 6598988361606891765}
+  _backgroundButton: {fileID: 6504141177587755017}
   _fitToCanvas: 1
   _minimumSize: {x: 1160, y: 720}
   _edgeMargin: {x: 4, y: 3}

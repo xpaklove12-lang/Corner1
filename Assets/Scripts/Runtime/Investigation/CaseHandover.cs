@@ -29,6 +29,7 @@ namespace EyeMaze
 
         private CaseDay Day => _desktop.Day;
         internal bool ProfileReceived { get; private set; }
+        internal bool ReceivingLens => ProfileReceived && _elapsed < _receiveSeconds;
         internal bool Pending => !_display.activeSelf;
 
         /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
@@ -72,7 +73,7 @@ namespace EyeMaze
         /// <summary>창 표시와 무관하게 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
         internal void TickTransfer()
         {
-            if (!ProfileReceived || _elapsed >= _receiveSeconds) return;
+            if (!ReceivingLens) return;
             _elapsed += Time.unscaledDeltaTime;
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));
         }
