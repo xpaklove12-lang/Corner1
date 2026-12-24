@@ -52,7 +52,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855479
-    m_Localized: Case files
+    m_Localized: Case Files
     m_Metadata:
       m_Items: []
   - m_Id: 4090855480
@@ -1205,7 +1205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000042
-    m_Localized: My Files
+    m_Localized: Case Files
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000048
