@@ -1797,6 +1797,31 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+  - _cue: 72
+    _event:
+      Guid:
+        Data1: -1322961310
+        Data2: 1275165914
+        Data3: 183731894
+        Data4: 711580468
+      Path: event:/UI/ChatArrive
+    _volume: 0.275
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:
@@ -2128,6 +2153,66 @@ MonoBehaviour:
     _dimLevel: 0.25
     _screenLevel: 0.1
     _scopeLevel: 0.1
+  - _loop: 22
+    _event:
+      Guid:
+        Data1: 159829279
+        Data2: 1310204020
+        Data3: -1168792899
+        Data4: -2136560673
+      Path: event:/AMB/ScopeDeep
+    _volume: 0.25
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 23
+    _event:
+      Guid:
+        Data1: -1084847469
+        Data2: 1159887278
+        Data3: -1838007126
+        Data4: -66800014
+      Path: event:/AMB/ScopeSignal
+    _volume: 0.25
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 24
+    _event:
+      Guid:
+        Data1: 353318637
+        Data2: 1081082870
+        Data3: 19872946
+        Data4: 1038959030
+      Path: event:/AMB/ScopeHall
+    _volume: 0.25
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
+  - _loop: 25
+    _event:
+      Guid:
+        Data1: -839635577
+        Data2: 1077547397
+        Data3: 2123888262
+        Data4: 630311506
+      Path: event:/AMB/ScopeAir
+    _volume: 0.25
+    _fadeInSeconds: 1.5
+    _fadeOutSeconds: 1.5
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 1
   _dimFadeSeconds: 1.5
   _sceneLoops:
   - _sceneName: CounselorRoom

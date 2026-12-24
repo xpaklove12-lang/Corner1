@@ -155,5 +155,7 @@ namespace EyeMaze
         ScopeRingDrag,
         /// <summary>수사실 판독: 꺼져 있던 표적에 빛이 닿아 켜질 때 낮은 울림과 함께 나는 또렷한 확인음</summary>
         ScopeTargetChime,
+        /// <summary>수사실 메신저: 상대의 글이 한 줄 도착한다</summary>
+        ChatArrive,
     }
 }

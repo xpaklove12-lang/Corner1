@@ -63,7 +63,7 @@ namespace EyeMaze
         {
             if (_open == open) return;
             _open = open;
-            GameSound.Play(open ? SoundCue.PanelOpen : SoundCue.PanelClose);
+            // 사진 창과 함께 열리고 닫히므로 창 소리는 따로 내지 않는다.
             _root.SetActive(open);
             if (open)
             {

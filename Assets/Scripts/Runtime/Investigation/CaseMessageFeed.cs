@@ -11,7 +11,6 @@ namespace EyeMaze
     public sealed class CaseMessageFeed : MonoBehaviour
     {
         [Header("메시지 수신")]
-        [SerializeField] private AudioSource _chime;
         [SerializeField, Min(0f)] private float _firstDelay = .55f;
         [SerializeField, Min(.1f)] private float _interval = .38f;
         [SerializeField, Min(0f)] private float _perCharacter = .026f;
@@ -76,10 +75,11 @@ namespace EyeMaze
             PlayChime();
         }
 
-        /// <summary>전체 음량과 효과음 설정을 적용해 메시지 수신음을 한 번 재생한다.</summary>
+        /// <summary>메시지 수신음을 한 번 낸다. 크기는 소리 설정의 신호 음량과 전체·효과음 음량을 따른다.</summary>
         private void PlayChime()
         {
-            _chime.PlayOneShot(_chime.clip, SoundVolume.Get(SoundChannel.Master) * SoundVolume.Get(SoundChannel.Effects));
+            // 수신음은 소리 설정의 메신저 도착 신호로 낸다.
+            GameSound.Play(SoundCue.ChatArrive);
         }
     }
 }

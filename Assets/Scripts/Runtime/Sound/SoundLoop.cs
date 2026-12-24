@@ -50,5 +50,13 @@ namespace EyeMaze
         OfficeHorn,
         /// <summary>수사실 왼쪽 복도에서 몇 분에 한 번 엘리베이터가 올라와 문이 열리고 사람이 지나가는 소리</summary>
         OfficePasser,
+        /// <summary>판독 화면에 깔리는 깊은 물속처럼 먹먹하고 느리게 출렁이는 소리</summary>
+        ScopeDeep,
+        /// <summary>판독 화면에 깔리는 기기에서 새는 전기 신호의 낮은 지직거림</summary>
+        ScopeSignal,
+        /// <summary>판독 화면에 깔리는 큰 공간에서 울리는 낮은 음</summary>
+        ScopeHall,
+        /// <summary>판독 화면에 깔리는 텅 빈 계단실의 낮은 바람 소리</summary>
+        ScopeAir,
     }
 }

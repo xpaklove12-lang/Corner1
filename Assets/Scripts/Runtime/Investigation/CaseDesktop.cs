@@ -189,8 +189,6 @@ namespace EyeMaze
         public void OpenMessenger()
         {
             if (_handover.Pending) _handover.Connect();
-            // 메신저 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_handover.Pending ? _handoverWindow : _messengerWindow, Strings.Get("case.net"));
         }
 
@@ -209,8 +207,6 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
-            // 수사 사진 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photoWindow, Strings.Get("case.photos"));
             _reader.ShowFiles();
         }
@@ -223,8 +219,6 @@ namespace EyeMaze
                 OpenMessenger();
                 return;
             }
-            // 신원 확인 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
         }
 
@@ -256,8 +250,6 @@ namespace EyeMaze
             _documentIndex = index;
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
-            // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
-            GameSound.Play(OpenCue(key));
             ShowWindow(_documentWindow, Strings.Get(key == "case.profile" ? "case.files" : key));
             WriteDocument(key);
         }
@@ -285,8 +277,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
         public void CloseWindow()
         {
-            // 창이 닫히는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowClose);
+            // 창을 열고 닫을 때는 따로 소리를 내지 않는다. 누르는 소리는 단추마다 붙은 단추 소리가 낸다.
             Hide(Front, true);
         }
 
@@ -318,14 +309,5 @@ namespace EyeMaze
 
         /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
         private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
-
-        /// <summary>바탕 화면에서 여는 항목에 맞는 소리 신호를 고른다. 항목의 글 키 key를 사용하며, 낼 신호를 반환한다.</summary>
-        private static SoundCue OpenCue(string key)
-        {
-            if (key == "case.bin") return SoundCue.DeskBinOpen;
-            if (key == "case.mail") return SoundCue.DeskMailOpen;
-            if (key == "case.files" || key == "case.profile") return SoundCue.DeskDocOpen;
-            return SoundCue.DeskDriveOpen;
-        }
     }
 }
