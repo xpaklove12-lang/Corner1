@@ -34,6 +34,8 @@ flowchart TD
 
 ### 옵토그래퍼와 수사실 (CASE-01)
 
+수사 장비와 창에서 쓰는 키보드 단축키는 한 곳에서 관리한다. 진행과 확인에는 Enter 또는 숫자패드 Enter를 쓴다. 한 번의 확인 입력은 한 단계에만 적용한다. Space는 진행에 사용하지 않으며 메신저 입력란에서는 공백을 입력한다.
+
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 수사실을 열면 모니터는 켜져 있고, 착석 위치에서 강연수가 선택된 메신저와 바탕 화면이 보인다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
@@ -47,20 +49,20 @@ flowchart TD
 
 ### 경찰 내부망 메신저 (CASE-02)
 
-처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력과 파일 보내기가 가능해지고, 이정우와 한서진의 첫 메시지가 차례로 도착한다. 각 메시지가 도착할 때 해당 동료가 목록에 나타나고 대화 상대 수가 늘어난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
+처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해지고, 이정우와 한서진의 첫 메시지가 차례로 도착한다. 각 메시지가 도착할 때 해당 동료가 목록에 나타나고 대화 상대 수가 늘어난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아간다.
 
-- 상대의 이름과 글은 왼쪽, 내가 보낸 글과 이름은 오른쪽에 표시한다. 입력 중에는 점이 움직이고 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
-- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 휠, 드래그, 세로 스크롤바로 대화 기록을 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다. 이전 단추는 위로 더 이동할 수 있을 때만 보인다. “최신 대화”나 “새 메시지”를 누르면 끝으로 이동한다.
-- 거절한 파일은 다시 요청할 수 있다. 파일 보내기에서 받은 문서와 확보한 단서 또는 결론을 고른다. 수신인과 본문을 확인하고 보내면 전송 상태와 동료의 수신 확인이 표시된다.
+- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
+- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 첨부 칸 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
+- 거절한 파일은 다시 요청할 수 있다. 받은 문서는 대화와 내 문서에서 다시 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 내부망 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
 - 내 문서 아래에는 이번 플레이에서 수신을 마친 조사기록과 소견서, 검안서가 수신 순서대로 나타난다. 파일 이름을 누르면 메모장으로 다시 열린다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
 ### 판독 결과와 단서 조합 (CASE-03)
 
-판독 결과는 자동으로 같은 컴퓨터에 보관한다.
+판독 결과는 자동으로 같은 컴퓨터에 보관한다. 사진 창이 맨 앞일 때 Enter로 현재 진행 단추를 누른다. 다음 판독, 후보 검색, 지도 확대, 수사팀 파견과 닫기에 같은 키를 쓴다.
 
-- 첫 판을 풀면 사건 기록이 컴퓨터 기록과 전송 목록에 추가되고 사진 창이 열린다. 그 뒤 받은 사진은 같은 기록에 더해진다. 시신을 찾으면 출동 기록도 저장된다.
+- 첫 판을 풀면 사건 기록이 컴퓨터 기록에 추가되고 사진 창이 열린다. 그 뒤 받은 사진은 같은 기록에 더해진다. 시신을 찾으면 출동 기록도 저장된다.
 - 바탕 화면의 수사 사진 아이콘이나 책상에서 Tab으로 보관한 파일을 연다. 받은 사진이 없으면 수신 대기 화면과 닫기 단추가 보인다. A/D, 좌우 방향키 또는 마우스로 선택하고 Tab 또는 Esc로 책상에 복귀한다. 다시 열면 보던 사진과 지도가 이어지고, 새 기록이 왔으면 새 기록이 보인다.
 - 열람 중에는 고리 조작을 막는다. 동일한 단서와 결론은 중복 저장되지 않는다.
 
@@ -68,22 +70,24 @@ flowchart TD
 
 눈 하나에서 받은 사진 세 장을 하나의 기록으로 본다. 왼쪽에는 큰 사진과 조사 글을, 오른쪽에는 받은 사진의 축소판과 관할도를 표시한다.
 
-- 제목 표시줄 바로 아래에서 사진과 조사 글을 본다. 본문 아래 왼쪽에 사진 정보, 지도 대조, 확대 단추가 있고 오른쪽에는 메신저 단추가 있다.
-- 축소 사진을 눌러 큰 사진을 바꾼다. 큰 사진 클릭 또는 확대 단추로 두 배 확대와 기본 배율을 전환한다. 사진 정보는 출처와 이용 조건을 별도 창으로 보여 준다.
+- 제목 표시줄 아래에서 사진과 조사 글을 본다. 조사 글과 오른쪽 판독 영역은 하단 기록 탭 바로 위까지 이어진다.
+- 축소 사진을 눌러 큰 사진을 바꾼다. 큰 사진을 눌러 두 배 확대와 기본 배율을 전환한다.
 - 조사 글은 사진에 보이지 않는 소리나 냄새 같은 것을 보탠다. 후보의 시설 기록에 있는 말은 그대로 쓰지 않는다. 큰 지도를 보는 동안에도 마지막에 본 사진의 조사 글이 남는다.
-- 작은 지도나 “지도 확대”를 누르면 큰 지도와 후보의 시설 기록이 열린다. 축소 사진을 누르면 사진으로 돌아온다.
+- 작은 지도를 누르면 큰 지도와 후보의 시설 기록이 열린다. 축소 사진을 누르면 사진으로 돌아온다.
 - 사진은 탈의실, 선박 인양 설비, 가스통이다. 드러난 일터는 신원 확인의 눈 단서로 다시 쓴다.
-- 지도와 구역은 가상 사건의 설정이다. 실제 사진의 출처는 Assets/StreamingAssets/Evidence-Credits.txt에 있다.
+- 지도와 구역은 가상 사건의 설정이다.
 
 ### 수사관의 지도 대조 (CASE-06)
 
-컴퓨터가 사진 세 장의 범위를 겹쳐 후보를 찾고, 수사관이 사진을 읽어 한 곳을 고른다. 메신저 전송은 선택 사항이다.
+컴퓨터가 사진 세 장의 범위를 겹쳐 후보를 찾고, 수사관이 사진을 읽어 한 곳을 고른다.
 
 - 사진과 지도를 전환해도 고른 후보는 유지된다.
 - 아래 상태 줄에 받은 사진 수, 남은 후보 수, 수색 지점, 남은 출동 횟수가 보인다. 검색을 마치기 전에는 후보 수 대신 "후보 검색 전"이 나온다.
 - 시신을 찾은 구역의 빨간 표시는 찾은 뒤에만 보인다.
 
 ### 후보 고르기 (CASE-21)
+
+검색이 끝나면 축소 사진 바로 아래에 결과 안내와 후보 여섯 줄이 나타난다. 후보를 클릭한 뒤 Enter로 파견 보고를 시작한다.
 
 사진 세 장을 다 받고 "후보 검색"을 한 번 누르면 큰 지도에 사진마다 있을 만한 범위가 흩어져 칠해지고, 앞 사진과 겹치지 않는 곳이 지워지며 좁혀진다. 끝까지 남은 곳에 후보 여섯 곳의 핀이 꽂힌다. 수사관이 시설 기록을 사진, 조사 글과 견주어 한 곳을 고른다.
 
@@ -99,7 +103,7 @@ flowchart TD
 
 2002년 1월 11일 강연수가 까마귀가 소포로 보낸 눈 하나를 인계한다. 눈의 주인도 시신이 있는 곳도 모른다.
 
-- 메신저의 강연수 대화에 받은 글과 내 답장이 이어진다. “Enter   전체 보기”가 표시되는 동안에는 Enter로 이번 연락을 끝까지 읽는다. “Enter   답장 보내기”로 바뀐 뒤 다음 Enter나 보내기로 준비된 답장을 보낸다. 위에 더 읽을 내용이 있을 때만 “이전 대화”가 나타난다. 이 단추나 왼쪽 방향키로 한 화면 위로 이동한다. 창을 닫아도 진행과 파일 수신은 유지된다.
+- 메신저의 강연수 대화에 받은 글과 내 답장이 이어진다. “Enter   전체 보기”가 표시되는 동안에는 Enter로 이번 연락을 끝까지 읽는다. “Enter   답장 보내기”로 바뀐 뒤 다음 Enter나 보내기로 준비된 답장을 보낸다. 왼쪽 방향키로 한 화면 위로 이동한다. 창을 닫아도 진행과 파일 수신은 유지된다.
 - 마지막 답장 뒤 접수 기록과 수정체 파일을 받는다. 인계 중에는 첨부 옆의 “사건 기록”으로 접수 기록을 열고 이후에도 내 문서에서 다시 읽는다. 수정체를 열면 렌즈와 장비 조작부가 켜진다. 그 전에는 퍼즐을 조작할 수 없다.
 - 첫 판의 왼쪽 아래에 빛의 도달 여부에 따라 회전, 빨간 벽을 피하는 방법과 다음 고리 선택 안내가 나온다.
 
@@ -219,7 +223,7 @@ flowchart TD
 
 ### 문서 쪽 넘김 (CASE-14)
 
-메모장은 옅은 미색 용지에 넓은 여백을 두고 여러 문단을 한 번에 보여 준다. 메모장과 사건 기록 본문은 크기 20에 획을 굵게 표시한다. 여러 쪽인 문서는 아래에 이전과 다음 단추가 나온다. 메모장은 아래 중앙에서 쪽을 넘기고 제목 줄에서 쪽 번호를 확인한다. 전송 미리보기는 아래에 쪽 번호를 표시한다. 닫은 문서를 새로 열면 첫 쪽부터 보인다.
+메모장은 옅은 미색 용지에 넓은 여백을 두고 여러 문단을 한 번에 보여 준다. 메모장과 사건 기록 본문은 크기 20에 획을 굵게 표시한다. 여러 쪽인 문서는 아래에 이전과 다음 단추가 나온다. 메모장은 아래 중앙에서 쪽을 넘기고 제목 줄에서 쪽 번호를 확인한다. 닫은 문서를 새로 열면 첫 쪽부터 보인다.
 
 ### 마지막 판의 분광과 굴절 (CASE-08)
 
@@ -246,20 +250,20 @@ flowchart TD
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
-- 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `경찰 내부망` 안의 `출동 보고`, `받은 파일`(전송 미리보기), `파일 보내기`도 따로 연다.
+- 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `OptographerPaint`에 장비 표면, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
-- 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 경찰 내부망 프리팹의 CaseHandover에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Game 표`에 있다.
+- 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 메신저창 프리팹의 CaseHandover에서 설정한다. 인계와 파견 대사는 `Assets/Data/DialogueSource/UI.md`와 `Game 표`에 있다.
 - 시스템의 CaseMessageFeed에서 첫 수신 대기, 문장 사이 간격, 글자당 표시 시간과 입력 표시의 점 간격을 설정한다. Message.wav 알림은 전체 음량과 효과음 설정을 따른다. 인계와 출동 협의는 내부망 창의 세로 ScrollRect와 CaseChatLog를 공유한다. 출동 보고의 입력 가림막은 내부망 창의 제목 줄 아래만 덮고, 대화 본문과 기록 이동 단추를 제외한다.
 - 수사실의 픽셀 수와 명암은 `BureauDither.mat`, 장비와 확대 화면의 렌즈는 `Specimen.mat`, 사진은 `Optogram.mat`에서 조절한다. 사진은 216칸 격자에서 아홉 단계 명암을 사용한다. 판독문과 지도에는 사진 필터를 적용하지 않는다.
 - `Assets/Fonts/CaseBody.asset`(조선굵은명조)이 수사실 화면의 모든 글에 쓰는 글꼴이고, 필요한 글자를 그때그때 굽는다. 굵게로 표시한 글(창 제목, 신문 제호와 기사 제목, 방송 제목, 시작 버튼)은 `CaseTitle.asset`(조선일보 로고체)으로 나온다. 조선굵은명조에 없는 문자는 `CaseChat.asset`이 보충한다.
-- `Assets/Localization/Data/CaseClues.asset`가 단서와 결론 본문을 제공한다. 본문을 비운 사진 기록은 사진 창에 안내를 표시하지 않고, 메신저로 보내는 파일에는 받은 사진의 조사 글이 들어간다. 수집과 조합은 기록 전용 모드로 동작한다. 눈 퍼즐과 판 수, 사진의 중심, 확대 배율, 지도 좌표와 출처, 사진 묶음 수, 인계 답장 수는 하루 사건 에셋 `Assets/Data/CaseDay01.asset`에서 정하고, `Assets/Data/CaseCalendar.asset`이 오늘 사건을 고른다. 묶음 하나가 사진 세 장이므로 판 수는 묶음 수의 세 배로 맞춘다.
+- `Assets/Localization/Data/CaseClues.asset`가 단서와 결론 본문을 제공한다. 본문을 비운 사진 기록은 사진 창에 안내를 표시하지 않는다. 수집과 조합은 기록 전용 모드로 동작한다. 눈 퍼즐과 판 수, 사진의 중심, 확대 배율, 지도 좌표, 사진 묶음 수, 인계 답장 수는 하루 사건 에셋 `Assets/Data/CaseDay01.asset`에서 정하고, `Assets/Data/CaseCalendar.asset`이 오늘 사건을 고른다. 묶음 하나가 사진 세 장이므로 판 수는 묶음 수의 세 배로 맞춘다.
 - 정답 구역, 출동 횟수, 실종자와 검색 값, 눈 주인은 `Assets/Data/IdentityCase01.asset`에 있고 글은 문자열 표 Game의 `case.person`, `case.roster`, `case.identity` 줄에 있다. 직업은 실종자마다 문구 key로 적고, 버튼은 명단에서 모은다. 검색 값 칸은 신원 확인 창에 미리 놓여 있다. 앞의 여섯 칸은 늘 직업이 쓰므로 직업은 여섯 가지까지 두고(넘으면 콘솔에 경고가 나온다), 다른 항목은 값을 더하면 칸도 같은 순서로 더한다. 명단을 바꾸면 검안서에서 아는 값(나이대, 주 사용 손, 신체 특징, 성별)만 맞는 사람이 결과 줄 수보다 많은지 확인한다. 적으면 직업을 몰라도 결과가 나온다. 검색 연출 시간과 직업 버튼이 나오는 시간은 신원 확인 창에서 조절한다. 문서 글에 `<page>`를 넣으면 그 자리에서 쪽이 나뉘고, 넘치는 글도 다음 쪽으로 간다. 항목의 값은 `<pos=110>`으로 줄을 맞춘다. 조사 글은 문자열 표 Game의 `case_lock.survey`, 마음의 소리는 `case_lock.voice` 줄이다(한 칸에 줄을 바꿔 여러 개를 쓴다). 마음의 소리가 나오는 화면은 수사관 컴퓨터 아래의 "떠오르는 기억"이고, 어두워지고 또렷해지는 시간과 글자 속도, 흔들리는 폭, 글이 떠다니는 폭, 광경의 어둡기를 조절한다.
 
 ### 주의
 
 - 강연수의 대화 기록은 첫 접속부터 실제 받은 줄과 보낸 답장만 쌓고, 판독을 시작해도 유지한다. 연락처 이름은 각 동료의 TextMeshProUGUI에 연결한다. 스크립트와 씬을 함께 바꿀 때는 컴파일이 끝난 뒤 저장된 씬을 다시 열어 연결을 확인한다.
-- 컴퓨터 사진의 색상 채널에 사진 중심과 확대 비율을, 알파에 주사 진행률을 전달한다. 원본 사진을 교체할 때는 촬영자와 이용 조건을 표시부와 `Assets/StreamingAssets/Evidence-Credits.txt` 양쪽에 반영한다.
+- 컴퓨터 사진의 색상 채널에 사진 중심과 확대 비율을, 알파에 주사 진행률을 전달한다.
 
 - 후보의 구역과 사진마다의 범위 조각(원, 부채꼴, 띠)은 `IdentityCase01.asset`에, 시설 이름과 기록은 문자열 표 Game의 `case.candidate` 줄에, 범위의 근거는 `case.range` 줄에 있다. 후보나 범위를 바꾸면 정답 구역이 후보에 있는지, 후보가 모두 범위 셋이 겹친 곳 안에 있는지, 틀린 후보마다 어긋나는 사진이 있는지, 구역이 지도의 강 그림에 맞는지 확인한다. 큰 지도와 작은 지도에 있는 "핀"도 그 구역으로 옮기고 `MapCandidates`의 핀 목록에 구역을 적는다. 핀이 없는 구역의 후보는 지도에 보이지 않는다. 강가의 띠는 지도 그림의 강과 양 끝을 맞춘다. 칠하는 시간과 지우는 시간, 멈추는 시간, 핀 간격, 범위의 색과 테두리는 "수사 지도"의 `MapCandidates`에서 조절한다. 검안서의 발견 장소도 함께 고친다.
 - 시설 기록에 피해자의 직업을 그대로 쓰지 않는다. 신원 확인의 답이 미리 드러난다.
@@ -276,24 +280,24 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| CASE-01 | `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
+| CASE-01 | `GameInputManager.T`, `GameInputManager.r`, `GameInputManager.y`, `GameInputManager.E`, `GameInputManager.n`, `GameInputManager.t`, `GameInputManager.e`, `GameInputManager.r`, `GameInputManager.S`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.L`, `GameInputManager.e`, `GameInputManager.f`, `GameInputManager.t`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.R`, `GameInputManager.i`, `GameInputManager.g`, `GameInputManager.h`, `GameInputManager.t`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show` |
-| CASE-03 | `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
+| CASE-03 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.N`, `GameInputManager.e`, `GameInputManager.x`, `GameInputManager.t`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
-| CASE-05 | `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
+| CASE-05 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.C`, `GameInputManager.h`, `GameInputManager.a`, `GameInputManager.t`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
 | CASE-06 | `PhotoInvestigation.CanContinue`, `PhotoInvestigation.Refresh` |
-| CASE-07 | `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
+| CASE-07 | `GameInputManager.S`, `GameInputManager.k`, `GameInputManager.i`, `GameInputManager.p`, `GameInputManager.H`, `GameInputManager.e`, `GameInputManager.l`, `GameInputManager.d`, `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
-| CASE-14 | `CaseMessenger.TurnPage`, `CaseNotepad.ShowPage` |
+| CASE-14 | `CaseNotepad.ShowPage` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Choose`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-22 | `GameInputManager.E`, `GameInputManager.s`, `GameInputManager.c`, `GameInputManager.a`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.o`, `GameInputManager.g`, `GameInputManager.g`, `GameInputManager.l`, `GameInputManager.e`, `GameInputManager.P`, `GameInputManager.h`, `GameInputManager.o`, `GameInputManager.t`, `GameInputManager.o`, `GameInputManager.s`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |

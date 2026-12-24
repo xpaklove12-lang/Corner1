@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace EyeMaze
@@ -56,7 +55,7 @@ namespace EyeMaze
         {
             if (OptionsWindow.BlocksInput) return;
             if (!_playing) return;
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
+            if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
             float dt = Time.unscaledDeltaTime;
             _time += dt;
             ShowFrame(Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), _frameCount - 1));
@@ -120,9 +119,7 @@ namespace EyeMaze
         /// </summary>
         private bool ReadSkip(float dt)
         {
-            Keyboard keyboard = Keyboard.current;
-            Gamepad pad = Gamepad.current;
-            bool holding = (keyboard != null && keyboard.escapeKey.isPressed) || (pad != null && pad.buttonEast.isPressed);
+            bool holding = GameInputManager.SkipHeld;
             _held = holding ? _held + dt : 0f;
             return _held >= _skipHoldSeconds;
         }

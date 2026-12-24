@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using TMPro;
@@ -42,11 +41,8 @@ namespace EyeMaze
         void Update()
         {
             if (Skipped) return;
-            Keyboard keyboard = Keyboard.current;
-            Gamepad pad = Gamepad.current;
-            bool holding = (keyboard != null && keyboard.escapeKey.isPressed) || (pad != null && pad.buttonEast.isPressed);
-            bool pressed = holding || (keyboard != null && keyboard.anyKey.wasPressedThisFrame)
-                           || (pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.startButton.wasPressedThisFrame));
+            bool holding = GameInputManager.SkipHeld;
+            bool pressed = holding || GameInputManager.SkipHintPressed;
 
             _held = holding ? _held + Time.unscaledDeltaTime : 0f;
             _hintLeft = pressed ? _hintSeconds : _hintLeft - Time.unscaledDeltaTime;

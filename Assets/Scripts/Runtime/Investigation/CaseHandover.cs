@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 using TMPro;
 
@@ -93,11 +92,11 @@ namespace EyeMaze
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));
         }
 
-        /// <summary>메신저가 맨 앞일 때 keys의 답장과 이전 대화 입력을 처리한다.</summary>
-        internal void HandleInput(Keyboard keys)
+        /// <summary>메신저가 맨 앞일 때 확인 키로 답장을 진행하고 이전 대화 키로 기록을 올린다.</summary>
+        internal void HandleInput()
         {
-            if (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame) Advance();
-            else if (keys.leftArrowKey.wasPressedThisFrame) _messenger.Previous();
+            if (GameInputManager.TryConsumeConfirm()) Advance();
+            else if (GameInputManager.PreviousChatPressed) _messenger.Previous();
         }
 
         /// <summary>현재 수신을 마저 표시하거나 준비된 답장을 보내고 수신한 수정체를 열면 장비를 해제한다.</summary>

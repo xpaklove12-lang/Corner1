@@ -20,8 +20,6 @@ namespace EyeMaze
         [Tooltip("시신을 찾은 구역의 범례")]
         [SerializeField] private GameObject _siteLegend;
         [SerializeField] private TMP_Text _summary;
-        [SerializeField] private Button _toggle;
-        [SerializeField] private TMP_Text _mode;
         [SerializeField] private Button _confirm;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _notes;
@@ -48,7 +46,6 @@ namespace EyeMaze
 
         void Awake()
         {
-            _toggle.interactable = false;
             _candidates.Changed += Refresh;
             Loc.LanguageChanged += Refresh;
         }
@@ -73,7 +70,6 @@ namespace EyeMaze
         {
             _shown = flag;
             _index = _route.PhotoIndex(_shown);
-            _toggle.interactable = _shown != null;
             SetMap(_shown != null && (_index < 0 || Mapping));
         }
 
@@ -102,8 +98,7 @@ namespace EyeMaze
         {
             _workspace.SetActive(open);
             _preview.SetActive(!open);
-            _mode.text = Strings.Get(open ? "case.backPhotos" : "case.mapCompare");
-            _route.SetPhotoTools(!open && !string.IsNullOrEmpty(_shown));
+            _route.SetPhotoTools();
             Refresh();
         }
 
@@ -154,18 +149,6 @@ namespace EyeMaze
         /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index) => _route.Project(target, index);
 
-        /// <summary>지금까지 받은 사진의 조사 글을 순서대로 이어 반환한다. 받은 사진이 없으면 빈 글이다.</summary>
-        internal string Surveys()
-        {
-            string surveys = "";
-            for (int i = 0; i < Received; i++)
-            {
-                if (i > 0) surveys += "\n";
-                surveys += SurveyOf(i);
-            }
-            return surveys;
-        }
-
         /// <summary>번호 index에 해당하는 사진을 원래 묶음에서 연다.</summary>
         public void SelectSite(int index)
         {
@@ -206,7 +189,6 @@ namespace EyeMaze
         /// <summary>받은 사진과 고른 후보로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
-            _mode.text = Strings.Get(Mapping ? "case.backPhotos" : "case.mapCompare");
             bool listed = Mapping && _index >= 0 && _candidates.Final && !_reader.SiteFound;
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null);
             _siteLegend.SetActive(_reader.SiteFound);

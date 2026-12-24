@@ -18761,7 +18761,6 @@ MonoBehaviour:
   _firstDelay: 0.55
   _interval: 0.38
   _perCharacter: 0.026
-  _dotSeconds: 0.18
 --- !u!82 &817630175
 AudioSource:
   m_ObjectHideFlags: 0
@@ -53997,10 +53996,6 @@ PrefabInstance:
       value:
       objectReference: {fileID: 817630170}
     - target: {fileID: 1685754325020286956, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value:
-      objectReference: {fileID: 817630170}
-    - target: {fileID: 2013123943749624230, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value:
       objectReference: {fileID: 817630170}

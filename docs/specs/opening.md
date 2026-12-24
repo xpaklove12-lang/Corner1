@@ -23,7 +23,7 @@ flowchart TD
 
 게임을 켜면 검은 화면에 게임 이름 "Inside The Eyes"와 "게임 시작" 버튼이 나온다. 버튼을 누르면 화면이 어두워진 뒤 인트로(OPEN-17)로 넘어간다.
 
-- 처음부터 버튼이 골라져 있어 마우스 클릭, Enter, Space, 패드 아래 버튼으로 누른다.
+- 처음부터 버튼이 골라져 있어 마우스 클릭, Enter, 숫자패드 Enter, 패드 아래 버튼으로 누른다.
 - 한 번 누르면 넘어가는 동안 다시 눌리지 않는다.
 - “게임 시작”을 누르면 Steam 게임 시작 업적(STEAM-02)을 요청한다.
 - 게임 이름과 버튼 글은 씬 문구 파일에 있어 언어를 바꾸면 따라 바뀐다.
@@ -160,9 +160,9 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 | 기능 | 찾을 곳 |
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
-| OPEN-11 | `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
+| OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-17 | `IntroSubtitles`, `IntroSkip`, `IntroCutscene`, `SteppedTimeline` |
-| OPEN-13 | `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
+| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TextSpeedOption.OnMove`, `TitleScreen.OpenOptions` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |

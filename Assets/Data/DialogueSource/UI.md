@@ -650,7 +650,7 @@ W/S 선택   A/D 회전   R 초기화   Esc 닫기
 
 ## ui case.save
 
-계속    [ SPACE ]
+계속    [Enter]
 
 ## ui case.match
 
@@ -662,7 +662,7 @@ W/S 선택   A/D 회전   R 초기화   Esc 닫기
 
 ## ui case.join
 
-동선 조합    [ SPACE ]
+동선 조합    [Enter]
 
 ## ui case.result
 
@@ -782,7 +782,7 @@ Enter   수정체 판독 시작
 
 ## ui case.closeResult
 
-닫기    [ SPACE ]
+닫기    [Enter]
 
 ## ui case.photos
 
@@ -810,7 +810,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.mapCompare
 
-지도 확대
+지도 확대  [Enter]
 
 ## ui case.backPhotos
 
@@ -830,7 +830,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.confirmSite
 
-위치 확정    [ Space ]
+위치 확정    [Enter]
 
 ## ui case.chooseSite
 
@@ -954,7 +954,7 @@ T3 차고
 
 ## ui case.nextGroup
 
-다음 판독  [ Space ]
+다음 판독  [Enter]
 
 ## ui case.confirmDispatch
 
@@ -966,7 +966,7 @@ T3 차고
 
 ## ui case.sendTeam
 
-수사팀 파견
+수사팀 파견  [Enter]
 
 ## ui case.order
 
@@ -1666,7 +1666,7 @@ note: 후보 검색에서 사진마다 칠하는 범위의 근거
 
 ## ui case.search
 
-후보 검색  [ Space ]
+후보 검색  [Enter]
 
 ## ui case.searchProgress
 

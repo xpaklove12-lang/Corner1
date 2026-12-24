@@ -112,25 +112,23 @@ namespace EyeMaze
             _alert.Tick();
             RaisePressed();
             if (_messenger.InBriefing) return;
-            Keyboard kb = Keyboard.current;
-            if (kb == null || _openedFrame == Time.frameCount) return;
-            if (kb.escapeKey.wasPressedThisFrame || (Front == _photoWindow && kb.tabKey.wasPressedThisFrame))
+            if (_openedFrame == Time.frameCount) return;
+            if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
             {
-                if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
+                if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
-                else if (Front == _messengerWindow && _messenger.Dismiss()) return;
                 else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
             }
             if (_menu.activeSelf) return;
-            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput(kb);
+            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput();
             else if (Front == _messengerWindow)
             {
-                if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+                if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
-            else if (kb.enterKey.wasPressedThisFrame && (Front == null || Front == _documentWindow)) Open(-1);
+            else if ((Front == null || Front == _documentWindow) && GameInputManager.TryConsumeConfirm()) Open(-1);
         }
 
         /// <summary>

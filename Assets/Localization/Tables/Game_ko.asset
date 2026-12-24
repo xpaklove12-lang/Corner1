@@ -488,7 +488,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049750
-    m_Localized: "\uACC4\uC18D    [ SPACE ]"
+    m_Localized: "\uACC4\uC18D    [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049751
@@ -500,7 +500,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049753
-    m_Localized: "\uB3D9\uC120 \uC870\uD569    [ SPACE ]"
+    m_Localized: "\uB3D9\uC120 \uC870\uD569    [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049754
@@ -638,7 +638,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049783
-    m_Localized: "\uB2EB\uAE30    [ SPACE ]"
+    m_Localized: "\uB2EB\uAE30    [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
@@ -667,7 +667,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: "\uC9C0\uB3C4 \uD655\uB300"
+    m_Localized: "\uC9C0\uB3C4 \uD655\uB300  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049791
@@ -687,7 +687,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049795
-    m_Localized: "\uC704\uCE58 \uD655\uC815    [ Space ]"
+    m_Localized: "\uC704\uCE58 \uD655\uC815    [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049796
@@ -828,7 +828,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619547
-    m_Localized: "\uD6C4\uBCF4 \uAC80\uC0C9  [ Space ]"
+    m_Localized: "\uD6C4\uBCF4 \uAC80\uC0C9  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619546
@@ -885,7 +885,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049848
-    m_Localized: "\uB2E4\uC74C \uD310\uB3C5  [ Space ]"
+    m_Localized: "\uB2E4\uC74C \uD310\uB3C5  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619538
@@ -915,7 +915,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
-    m_Localized: "\uC218\uC0AC\uD300 \uD30C\uACAC"
+    m_Localized: "\uC218\uC0AC\uD300 \uD30C\uACAC  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619534

@@ -15,7 +15,6 @@ namespace EyeMaze
         internal const string BELONGINGS = "case.belongings";
 
         private enum Receipt { Offered, Rejected, Saved }
-        private enum Transfer { Idle, Receiving, Sending }
 
         private sealed class Conversation
         {
@@ -36,7 +35,6 @@ namespace EyeMaze
         [SerializeField] private string[] _contacts;
         [SerializeField] private TMP_Text _contactCount;
         [SerializeField] private Image[] _selection;
-        [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text[] _names;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
@@ -48,7 +46,6 @@ namespace EyeMaze
         [Header("강연수 인계")]
         [SerializeField] private CaseHandover _handover;
         [SerializeField] private Button[] _contactButtons;
-        [SerializeField] private Button _sendFile;
         [SerializeField] private Button _sendText;
         [SerializeField] private TMP_Text _sendLabel;
         [SerializeField] private GameObject _attachmentPanel;
@@ -58,7 +55,7 @@ namespace EyeMaze
         private int _contact;
         private bool _opened;
         private int _revealFrame = -1;
-        // 파일을 주고받는 동안 알림을 누르면 끝난 뒤에 열 대화를 기억한다.
+        // 파일을 받는 동안 알림을 누르면 끝난 뒤에 열 대화를 기억한다.
         private int _requested = -1;
 
         [Header("소지품 연락")]
@@ -72,43 +69,23 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _attachment;
         [SerializeField] private TMP_Text _action;
         [SerializeField] private GameObject _decline;
-        [SerializeField] private GameObject _viewer;
-        [SerializeField] private TMP_Text _caption;
-        [SerializeField] private TMP_Text _fileTitle;
-        [SerializeField] private TMP_Text _fileBody;
-        [SerializeField] private GameObject _confirm;
-        [Tooltip("여러 쪽인 문서에서만 보이는 쪽 넘김 단추 묶음")]
-        [SerializeField] private GameObject _pager;
-        [SerializeField] private Button _previousPage;
-        [SerializeField] private Button _nextPage;
-        [SerializeField] private TMP_Text _pageNumber;
-        private string _preview;
-
-        [Header("사건 자료 전송")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        [SerializeField] private GameObject _picker;
-        [SerializeField] private Button[] _files;
-        [SerializeField] private TMP_Text[] _labels;
-        [SerializeField] private TMP_Text _empty;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Image _progress;
         [SerializeField, Min(0.1f)] private float _duration = 1.2f;
-        private readonly List<string> _received = new List<string>();
-        private Transfer _transfer;
+        private bool _receiving;
         private string _pending;
         private float _elapsed;
-
         private readonly List<string> _documents = new List<string>();
 
         internal IReadOnlyList<string> ReceivedDocuments => _documents;
-        internal bool AutopsyReceived => _received.Contains(AUTOPSY);
-        internal bool Transferring => _handover.ReceivingLens || _transfer != Transfer.Idle;
+        internal bool AutopsyReceived => _documents.Contains(AUTOPSY);
+        internal bool Transferring => _handover.ReceivingLens || _receiving;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
         private string Contact => _contacts[_contact];
-        private string Name => Strings.Get(Contact);
 
         void Awake()
         {
@@ -145,7 +122,7 @@ namespace EyeMaze
             }
             _sendLabel.text = Strings.Get("scene.screen.Send");
             _declineLabel.text = Strings.Get("scene.screen.Decline");
-            if (_transfer != Transfer.Idle) return;
+            if (_receiving) return;
             _status.text = Strings.Get("case.ready");
             ShowOffer();
         }
@@ -156,7 +133,6 @@ namespace EyeMaze
             _declineLabel.text = Strings.Get("scene.screen.Decline");
             _sendLabel.text = Strings.Get("scene.screen.Send");
             foreach (Button button in _contactButtons) button.interactable = false;
-            _sendFile.interactable = false;
             _input.interactable = false;
             _attachmentPanel.SetActive(false);
             _sendText.interactable = false;
@@ -202,7 +178,6 @@ namespace EyeMaze
             RefreshLens(_attachment.text, ready);
             if (!ready) return;
             Current.Receipt = Receipt.Saved;
-            _received.Add(Current.File);
             AppendFile("case.saved", CaseHandover.CONTACT + ".file");
         }
 
@@ -210,7 +185,6 @@ namespace EyeMaze
         internal void FinishHandover()
         {
             foreach (Button button in _contactButtons) button.interactable = true;
-            _sendFile.interactable = true;
             _input.SetTextWithoutNotify("");
             _input.interactable = true;
             _declineLabel.text = Strings.Get("scene.screen.Decline");
@@ -225,17 +199,16 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>열린 대화의 입력 표시를 움직이고 최소화 중에도 완료된 파일과 답장을 기록한다.</summary>
+        /// <summary>첫 연락을 강조하고 최소화 중에도 파일 수신 시간을 갱신한다.</summary>
         internal void TickTransfer()
         {
-            if (_requested >= 0 && _transfer == Transfer.Idle && !InBriefing) SelectContact(_requested);
+            if (_requested >= 0 && !_receiving && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled)
             {
-                if (Current.Pending > 0) _feed.AnimateDots(_heading);
                 BlinkFirstContacts();
             }
-            if (_transfer == Transfer.Idle)
+            if (!_receiving)
             {
                 TickBelongings();
                 return;
@@ -255,12 +228,12 @@ namespace EyeMaze
             RefreshContacts();
         }
 
-        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다. 파일을 주고받는 중이면 끝난 뒤에 바꾼다.</summary>
+        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다. 파일을 받는 중이면 끝난 뒤에 바꾼다.</summary>
         internal void OpenThread(int index)
         {
             _desktop.OpenMessenger();
             _requested = index == _contact ? -1 : index;
-            if (index != _contact || _transfer != Transfer.Idle) return;
+            if (index != _contact || _receiving) return;
             Current.FirstMessageUnread = false;
             _names[index].color = Current.NameColor;
         }
@@ -276,26 +249,15 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>진행하던 자료 전송을 원래 연락처에서 마치고 첨부 상태와 대화 기록을 갱신한다.</summary>
+        /// <summary>진행하던 파일 수신을 원래 연락처에서 마치고 첨부 상태와 대화 기록을 갱신한다.</summary>
         private void CompleteTransfer()
         {
             _progress.fillAmount = 1f;
-            if (_transfer == Transfer.Receiving)
-            {
-                Current.Receipt = Receipt.Saved;
-                _received.Add(Current.File);
-                _documents.Add(Current.File);
-                _desktop.RefreshReceived();
-                AppendFile("case.saved", Current.File + ".file");
-            }
-            else
-            {
-                bool clue = !_received.Contains(_preview);
-                AppendFile("case.sent", clue ? _preview : _preview + ".file", clue);
-                string reply = _preview == "case_site" ? ".site" : ".ok";
-                ReceiveLines(Contact + reply);
-            }
-            _transfer = Transfer.Idle;
+            Current.Receipt = Receipt.Saved;
+            _documents.Add(Current.File);
+            _desktop.RefreshReceived();
+            AppendFile("case.saved", Current.File + ".file");
+            _receiving = false;
             _status.text = Strings.Get("case.done") + "   " + _pending;
             ShowOffer();
         }
@@ -307,7 +269,7 @@ namespace EyeMaze
         /// <summary>연락처 번호 index를 선택하고 그 동료의 대화, 입력 중인 글과 파일 상태를 복원한다.</summary>
         public void SelectContact(int index)
         {
-            if (_transfer != Transfer.Idle || !HasContact(index)) return;
+            if (_receiving || !HasContact(index)) return;
             if (_opened && _handover.Pending) return;
             Current.Draft = _input.text;
             _contact = index;
@@ -319,20 +281,15 @@ namespace EyeMaze
             _input.SetTextWithoutNotify(Current.Draft);
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
-            _viewer.SetActive(false);
-            _picker.SetActive(false);
             _status.text = Strings.Get("case.ready");
             _progress.fillAmount = 0f;
             _log.Show(Current.Messages, true);
             ShowOffer();
         }
 
-        /// <summary>연락이 온 동료만 목록에 표시하고 인원수와 입력 상태, 읽지 않은 메시지 수를 갱신한다.</summary>
+        /// <summary>연락이 온 동료만 목록에 표시하고 인원수와 읽지 않은 메시지 수를 갱신한다.</summary>
         private void RefreshContacts()
         {
-            _heading.maxVisibleCharacters = int.MaxValue;
-            _heading.text = Current.Pending > 0 ? string.Format(Strings.Get("case.chatTyping"), Name) :
-                Name + Strings.Get("case.online");
             int count = 0;
             int unread = 0;
             for (int i = 0; i < _contacts.Length; i++)
@@ -353,7 +310,7 @@ namespace EyeMaze
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
         internal void BeginReport(string district)
         {
-            if (_transfer != Transfer.Idle) CompleteTransfer();
+            if (_receiving) CompleteTransfer();
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _input.DeactivateInputField();
             _report.Begin(district);
@@ -431,7 +388,7 @@ namespace EyeMaze
                 _desktop.OpenProfile();
                 return;
             }
-            if (_transfer != Transfer.Idle) return;
+            if (_receiving) return;
             Current.Receipt = Receipt.Rejected;
             AppendFile("case.refused", Current.File + ".file");
             ShowOffer();
@@ -445,7 +402,7 @@ namespace EyeMaze
                 _handover.Advance();
                 return;
             }
-            if (_transfer != Transfer.Idle) return;
+            if (_receiving) return;
             switch (Current.Receipt)
             {
                 case Receipt.Rejected:
@@ -453,7 +410,7 @@ namespace EyeMaze
                     ShowOffer();
                     break;
                 case Receipt.Offered:
-                    StartTransfer(Transfer.Receiving, _attachment.text);
+                    StartTransfer(_attachment.text);
                     break;
                 case Receipt.Saved:
                     if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
@@ -462,100 +419,23 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>전송 미리보기와 전송 목록을 닫아 현재 대화로 돌아가며 창을 닫아도 되면 false를 반환한다.</summary>
-        internal bool Dismiss()
+        /// <summary>수신할 파일명 file을 보관하고 수신 진행 막대를 처음으로 돌린다.</summary>
+        private void StartTransfer(string file)
         {
-            if (!_viewer.activeSelf && !_picker.activeSelf) return false;
-            Back();
-            return true;
-        }
-
-        /// <summary>열려 있는 전송 미리보기나 파일 선택 창을 닫는다.</summary>
-        public void Back()
-        {
-            _viewer.SetActive(false);
-            _picker.SetActive(false);
-        }
-
-        /// <summary>현재 플레이에서 수신한 문서와 획득한 단서로 전송 가능한 파일 목록을 채운다.</summary>
-        public void ChooseFile()
-        {
-            if (_transfer != Transfer.Idle) return;
-            int count = _received.Count + _reader.FileCount;
-            for (int i = 0; i < _files.Length; i++)
-            {
-                _files[i].gameObject.SetActive(i < count);
-                if (i >= count) continue;
-                _labels[i].text = i < _received.Count ? _reader.Day.Text(_received[i] + ".file") :
-                    Flags.TitleOf(_reader.FileAt(i - _received.Count)) + ".txt";
-            }
-            _empty.gameObject.SetActive(count == 0);
-            _picker.SetActive(true);
-        }
-
-        /// <summary>선택 칸 index의 수신 문서 또는 판독 자료를 찾아 전송 전에 내용을 표시한다.</summary>
-        public void SendFile(int index)
-        {
-            if (_transfer != Transfer.Idle) return;
-            _picker.SetActive(false);
-            Preview(index < _received.Count ? _received[index] : _reader.FileAt(index - _received.Count));
-        }
-
-        /// <summary>전송할 자료 id의 본문과 현재 수신인을 확인 창에 표시한다.</summary>
-        private void Preview(string id)
-        {
-            _preview = id;
-            bool report = _received.Contains(id);
-            _caption.text = Strings.Get("case.to") + "   " + Name;
-            _fileTitle.text = report ? _reader.Day.Text(id + ".file") : Flags.TitleOf(id) + ".txt";
-            _fileBody.text = report ? _reader.Day.Text(id + ".body") : _reader.TextOf(id);
-            _confirm.SetActive(true);
-            _viewer.SetActive(true);
-            _fileBody.ForceMeshUpdate();
-            _pager.SetActive(_fileBody.textInfo.pageCount > 1);
-            ShowPage(1);
-        }
-
-        /// <summary>열어 둔 문서에서 direction만큼 떨어진 쪽으로 넘긴다.</summary>
-        public void TurnPage(int direction) => ShowPage(_fileBody.pageToDisplay + direction);
-
-        /// <summary>문서의 page쪽을 표시하고 쪽 번호와 앞뒤 단추를 갱신한다.</summary>
-        private void ShowPage(int page)
-        {
-            int count = _fileBody.textInfo.pageCount;
-            _fileBody.pageToDisplay = page;
-            _pageNumber.text = $"{page} / {count}";
-            _previousPage.interactable = page > 1;
-            _nextPage.interactable = page < count;
-        }
-
-        /// <summary>내용과 수신인을 확인한 파일로 현재 동료에게 전송을 시작한다.</summary>
-        public void ConfirmSend()
-        {
-            Back();
-            // 파일을 보내는 소리를 낸다.
-            GameSound.Play(SoundCue.ChatSend);
-            StartTransfer(Transfer.Sending, _fileTitle.text);
-        }
-
-        /// <summary>전송 방향 direction과 파일명 file을 보관하고 전송 진행 막대를 처음으로 돌린다.</summary>
-        private void StartTransfer(Transfer direction, string file)
-        {
-            _transfer = direction;
-            // 이름을 다시 누르지 않고 바로 파일을 받아도 새 연락 표시를 끝낸다.
+            _receiving = true;
             Current.FirstMessageUnread = false;
             _names[_contact].color = Current.NameColor;
             _pending = file;
             _elapsed = 0f;
             _progress.fillAmount = 0f;
-            _status.text = Strings.Get(direction == Transfer.Receiving ? "case.receiving" : "case.sending") + "   " + file;
+            _status.text = Strings.Get("case.receiving") + "   " + file;
         }
 
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
         internal bool RevealIncoming()
         {
             if (_revealFrame == Time.frameCount) return true;
-            if (Current.Pending == 0 || _viewer.activeSelf || _picker.activeSelf) return false;
+            if (Current.Pending == 0) return false;
             _revealFrame = Time.frameCount;
             _feed.Reveal(Contact, _log);
             return true;
@@ -579,11 +459,11 @@ namespace EyeMaze
             _input.text = "";
         }
 
-        /// <summary>상태 key와 파일 식별자 id를 기록해 언어별 문서명이나 단서명으로 전송 내역을 표시한다.</summary>
-        internal void AppendFile(string key, string id, bool clue = false)
+        /// <summary>상태 key와 파일 식별자 id를 기록해 현재 언어로 수신 내역을 표시한다.</summary>
+        internal void AppendFile(string key, string id)
         {
             CaseDay day = _reader.Day;
-            Append(() => Strings.Get(key) + "   " + (clue ? Flags.TitleOf(id) + ".txt" : day.Text(id)));
+            Append(() => Strings.Get(key) + "   " + day.Text(id));
         }
 
         /// <summary>답장 key와 당시 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
@@ -608,7 +488,6 @@ namespace EyeMaze
             int delivered = 0;
             bool alerted = false;
             thread.Pending++;
-            RefreshContacts();
             _feed.Enqueue(contact, text, (line, duration) =>
             {
                 int row = delivered++;
@@ -625,7 +504,6 @@ namespace EyeMaze
             }, () =>
             {
                 thread.Pending--;
-                RefreshContacts();
                 complete?.Invoke();
             });
         }

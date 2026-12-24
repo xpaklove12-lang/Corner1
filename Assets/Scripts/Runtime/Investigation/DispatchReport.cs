@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using TMPro;
@@ -61,9 +60,8 @@ namespace EyeMaze
                 return;
             }
             if (_handledFrame == Time.frameCount) return;
-            Keyboard keys = Keyboard.current;
             // 대화 중에도 다른 창을 볼 수 있으므로 내부망 창이 맨 앞일 때만 Enter를 받는다.
-            bool enter = keys != null && _messenger.InFront && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame);
+            bool enter = _messenger.InFront && GameInputManager.TryConsumeConfirm();
             if (enter && _messenger.RevealIncoming())
             {
                 _handledFrame = Time.frameCount;

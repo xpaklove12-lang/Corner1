@@ -3,8 +3,6 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-using TMPro;
-
 namespace EyeMaze
 {
     /// <summary>컴퓨터에 전송된 기록별로 현장 사진과 추적한 동선을 모니터에 함께 표시한다.</summary>
@@ -23,13 +21,6 @@ namespace EyeMaze
         [SerializeField] private string _destination;
         [SerializeField, Min(.1f)] private float _scanSeconds = .9f;
         [SerializeField, Min(.1f)] private float _traceSeconds = .65f;
-
-        [Header("기록 및 출처")]
-        [SerializeField] private Button _info;
-        [SerializeField] private GameObject _switch;
-        [SerializeField] private TMP_Text _switchText;
-        [SerializeField] private GameObject _creditPanel;
-        [SerializeField] private TMP_Text _credit;
         private Vector2[] _points;
         private string _shown;
         private int _index = -1;
@@ -45,7 +36,6 @@ namespace EyeMaze
 
         void Awake()
         {
-            _info.interactable = false;
             _points = new Vector2[Frames.Length];
             int index = 0;
             for (int i = 0; i < Frames.Length; i++)
@@ -140,41 +130,27 @@ namespace EyeMaze
             _search.Refresh();
         }
 
-        /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진, 출처와 선택 테두리를 갱신한다.</summary>
+        /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진과 선택 테두리를 갱신한다.</summary>
         internal void ShowPhoto(int slot)
         {
             _slot = slot;
             CaseDay.Shot shot = Frames[_index].Photos[slot];
             _lens.texture = shot.Photo;
-            _credit.text = shot.Credit;
             _zoomed = false;
-            _creditPanel.SetActive(false);
-            _switchText.text = Strings.Get("case.zoom");
             for (int i = 0; i < _borders.Length; i++)
                 _borders[i].color = slot == i ? new Color32(0, 44, 149, 255) : new Color32(165, 170, 177, 255);
         }
 
-        /// <summary>사진을 보는 중인지 enabled로 받아 출처와 확대 조작을 허용하거나 잠근다.</summary>
-        internal void SetPhotoTools(bool enabled)
+        /// <summary>지도와 수색 결과에 맞춰 사진 일람을 표시한다.</summary>
+        internal void SetPhotoTools()
         {
             _sheet.SetActive(_search.Mapping && _reader.SiteFound);
-            _info.interactable = enabled;
-            _switch.SetActive(enabled);
-            _creditPanel.SetActive(false);
         }
 
-        /// <summary>현재 사진의 중심을 유지하며 배율을 두 배와 기본값 사이에서 전환하고 단추 이름을 갱신한다.</summary>
+        /// <summary>현재 사진의 중심을 유지하며 배율을 두 배와 기본값 사이에서 전환한다.</summary>
         public void ToggleZoom()
         {
-            _creditPanel.SetActive(false);
             _zoomed = !_zoomed;
-            _switchText.text = Strings.Get(_zoomed ? "case.fit" : "case.zoom");
-        }
-
-        /// <summary>사진 정보 단추를 누르면 현재 사진의 촬영자와 이용 조건을 표시하거나 숨긴다.</summary>
-        public void ToggleCredit()
-        {
-            _creditPanel.SetActive(!_creditPanel.activeSelf);
         }
     }
 }
