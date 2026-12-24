@@ -86,6 +86,10 @@ namespace EyeMaze
                 string name = entry.Key + "  /  " + edit.Table.LocaleIdentifier.Code + "\n";
                 if (Saved(edit.Table, edit.Id) != edit.Original) return name + "표가 외부에서 변경됐습니다. 초안을 복사한 뒤 이 칸을 되돌려 주세요.";
                 if (string.IsNullOrWhiteSpace(edit.Value)) return name + "빈 문구는 저장할 수 없습니다.";
+                if (entry.Key == "case.desktop.clock" && !CaseTime.IsValid(edit.Value, true))
+                    return name + "시와 분이 나오는 서식을 입력하세요. 예시  HH:mm";
+                if ((entry.Key == "case.date" || entry.Key.EndsWith(".case.date")) && !CaseTime.IsValid(edit.Value, false))
+                    return name + "연월일이 나오는 서식을 입력하세요. 예시  yyyy-MM-dd";
                 string original = Saved(source, edit.Id);
                 if (Arguments(original) != Arguments(edit.Value)) return name + "원문의 {0} 같은 인자 번호를 유지해 주세요.";
                 if (original.Contains("{") || edit.Value.Contains("{") || edit.Value.Contains("}"))

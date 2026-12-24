@@ -66,5 +66,7 @@ namespace EyeMaze
         OfficeHum,
         /// <summary>창밖 멀리서 뭉쳐 들리는 밤 도시의 울림. 자리와 장비 앞에서만 들린다</summary>
         OfficeCity,
+        /// <summary>왼쪽 앞 벽 바깥의 배관으로 물이 흘러내리는 소리. 긴 무음 사이에 가끔 난다</summary>
+        OfficePipe,
     }
 }

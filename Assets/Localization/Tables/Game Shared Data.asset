@@ -2330,17 +2330,53 @@ MonoBehaviour:
     m_Key: case.candidates.crowded
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000006
+    m_Key: case.desk.approach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Key: case.desk.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Key: case.desk.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Key: case.desk.connect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588322275328
+    m_Key: case.external.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715840
+    m_Key: case.external.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715841
+    m_Key: day2.case.external.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893220
+    m_Key: day3.case.external.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Key: day3.case.partner.external.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
-    rid: 5720552795593244774
+    rid: 90704756410417426
   references:
     version: 2
     RefIds:
-    - rid: 5720552795593244774
+    - rid: 90704756410417426
       type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
       data:
-        m_CustomEpoch: 1798029654264
+        m_CustomEpoch: 1798126640519
     - rid: 5720552795593244779
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:

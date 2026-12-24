@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
-    m_Localized: "From   Operations\nSubject   Assignment / Jan 11, 2002\n\nA case has been assigned to you.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
+    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nA case has been assigned to you.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855488
@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855502
-    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   Jan 11, 2002 AM\nSender   Not listed\nPrints   None\n\nOrigin unknown."
+    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   [date] [time]\nSender   Not listed\nPrints   None\n\nOrigin unknown."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
@@ -347,7 +347,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049879
-    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, Jan 11, 2002 AM\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
+    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, [date] [time]\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
@@ -391,7 +391,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049895
-    m_Localized: "Sending the exam report.\nCross-check the missing persons list in Identity."
+    m_Localized: 'Sending the exam report and external findings.
+
+      Cross-check
+      the missing persons list in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
@@ -399,7 +402,38 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "Medical examination<pos=365>No. 03-1111\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan 11, 2002\nLocation<pos=110>Hwabong B7\nHeight<pos=110>172 cm<pos=300>Weight<pos=390>68 kg\nBlood<pos=110>O\nDNA<pos=110>Matches eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft knee<pos=110>Unhealed abrasion.<page>Cause and opinion\n\nDeath<pos=110>Night of Jan 9 to dawn Jan 10, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. No personal ID found.\n<pos=110>Check missing persons list."
+    m_Localized: 'Medical examination<pos=365>No. 03-1111
+
+
+      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
+
+      Found<pos=110>[date]
+
+      Location<pos=110>Hwabong B7
+
+      Height<pos=110>172 cm<pos=300>Weight<pos=390>68
+      kg
+
+      Blood<pos=110>O
+
+      DNA<pos=110>Matches eye received at HQ
+
+      Examiner<pos=110>Han
+      Seojin, Forensics<page>Cause and opinion
+
+
+      Death<pos=110>Night of Jan
+      9 to dawn Jan 10, 2002
+
+      Cause<pos=110>Ligature strangulation
+
+      Wrists<pos=110>Restraint
+      marks on both
+
+      Opinion<pos=110>Homicide. No personal ID found.
+
+      <pos=110>Check
+      missing persons list.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049898
@@ -959,11 +993,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
-    m_Localized: "Jan 11, 2002"
+    m_Localized: "MMM d, yyyy"
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
-    m_Localized: "Jan 12, 2002"
+    m_Localized: "MMM d, yyyy"
     m_Metadata:
       m_Items: []
   - m_Id: 65256149594112
@@ -1587,7 +1621,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576024698880
-    m_Localized: "January 13, 2002"
+    m_Localized: "MMM d, yyyy"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
@@ -1643,7 +1677,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
-    m_Localized: "From   Operations\nSubject   Assignment / Jan 13, 2002\n\nTwo new cases have been assigned to you: 03-1113, 03-1114.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
+    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nTwo new cases have been assigned to you: 03-1113, 03-1114.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893198
@@ -1651,7 +1685,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893199
-    m_Localized: "The Crow / Special Unit   03-1113, 03-1114\n\nReceived   One parcel at HQ, Jan 13, 2002 AM\nContents   Two human eyes, from different people\nIdentity   Both unknown\nBodies   Not found"
+    m_Localized: "The Crow / Special Unit   03-1113, 03-1114\n\nReceived   One parcel at HQ, [date] [time]\nContents   Two human eyes, from different people\nIdentity   Both unknown\nBodies   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893200
@@ -1659,7 +1693,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893201
-    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   Jan 13, 2002 AM\nSender   Not listed\nPrints   None\n\nSame box and string as before.\nPadded with cotton to keep the two eyes side by side.\nOrigin unknown."
+    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   [date] [time]\nSender   Not listed\nPrints   None\n\nSame box and string as before.\nPadded with cotton to keep the two eyes side by side.\nOrigin unknown."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893202
@@ -1671,15 +1705,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "Sending two medical examinations.\nI will contact you about the item found with them once we finish examining it."
+    m_Localized: "Sending two exam reports, each with external findings.\nI will contact you about the item found with them once we finish examining it."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "Medical examination<pos=365>No. 03-1113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat.<page>Cause and opinion\n\nDeath<pos=110>Before 10 PM, Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 03-1113\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>174 cm<pos=300>Weight<pos=390>66 kg\nBlood<pos=110>B\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Before 10 PM, Jan 12, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "Medical examination<pos=365>No. 03-1114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>Jan 13, 2002\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>External findings\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips.<page>Cause and opinion\n\nDeath<pos=110>Around 11 PM, Jan 12, 2002\n<pos=110>Later than 03-1113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
+    m_Localized: "Medical examination<pos=365>No. 03-1114\n\nName<pos=110>Unknown<pos=300>Sex<pos=390>Female\nFound<pos=110>[date]\nLocation<pos=110>Hwabong C7\nHeight<pos=110>161 cm<pos=300>Weight<pos=390>50 kg\nBlood<pos=110>A\nDNA<pos=110>Matches one eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nDeath<pos=110>Around 11 PM, Jan 12, 2002\n<pos=110>Later than 03-1113\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nOpinion<pos=110>Homicide. Item found with body under examination.\n<pos=110>Check missing persons list."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
@@ -1912,6 +1946,44 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776958976
     m_Localized: "Too many sites."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000006
+    m_Localized: "Approach optographer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Localized: "Look into lens"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Localized: "Open reading results"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Localized: "Use terminal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588322275328
+    m_Localized: External findings.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715840
+    m_Localized: "External findings<pos=365>No. 03-1111\nHead<pos=110>Both eyes removed.
+      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
+      end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
+      calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
+      on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight
+      knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft
+      knee<pos=110>Unhealed abrasion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893220
+    m_Localized: "External findings<pos=365>No. 03-1113\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt and trousers. No coat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Localized: "External findings<pos=365>No. 03-1114\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too large. Sleeves cover fingertips."
     m_Metadata:
       m_Items: []
   references:

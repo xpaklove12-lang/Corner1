@@ -12,15 +12,17 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _firstDelay = .55f;
         [SerializeField, Min(.1f)] private float _interval = .38f;
         [SerializeField, Min(0f)] private float _perCharacter = .026f;
-        private readonly List<(string contact, string[] lines, Action<string, float> receive, Action complete)> _queue = new();
+        private readonly List<(string contact, string[] lines, Action<string, float> receive, Action complete, Func<bool> canStart)> _queue = new();
         private int _nextLine;
         private float _due;
 
-        /// <summary>contact가 보낸 text를 한 묶음으로 예약하고 각 줄을 receive로 전달한 뒤 complete를 호출한다.</summary>
-        internal void Enqueue(string contact, string text, Action<string, float> receive, Action complete)
+        /// <summary>contact의 text를 예약하고 canStart가 허용할 때부터 각 줄을 receive로 전달한 뒤 complete를 호출한다.</summary>
+        internal void Enqueue(string contact, string text, Action<string, float> receive, Action complete, Func<bool> canStart)
         {
             if (_queue.Count == 0) _due = Time.unscaledTime + _firstDelay;
-            _queue.Add((contact, text.Split('\n'), receive, complete));
+            // 대기 중인 첫 연락 때문에 출동 보고가 멈추지 않게 한다.
+            int waiting = canStart == null ? _queue.FindIndex(_nextLine > 0 ? 1 : 0, item => item.canStart != null) : -1;
+            _queue.Insert(waiting < 0 ? _queue.Count : waiting, (contact, text.Split('\n'), receive, complete, canStart));
         }
 
         /// <summary>현재 contact의 메시지를 log에 끝까지 표시하고 아직 전달하지 않은 줄만 대기 없이 수신한다.</summary>
@@ -53,6 +55,7 @@ namespace EyeMaze
         {
             if (_queue.Count == 0 || Time.unscaledTime < _due) return;
             var message = _queue[0];
+            if (_nextLine == 0 && message.canStart != null && !message.canStart()) return;
             if (_nextLine == message.lines.Length)
             {
                 Complete(0);

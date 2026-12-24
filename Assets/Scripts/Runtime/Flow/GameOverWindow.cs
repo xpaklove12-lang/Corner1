@@ -18,6 +18,13 @@ namespace EyeMaze
         [Tooltip("이 상담을 처음부터 다시 하는 버튼")]
         [SerializeField] private Button _retryButton;
 
+        // 창이 떠 있는 동안 바탕 소리를 가라앉히는 값 추가
+        [Header("소리")]
+        [Tooltip("창이 떠 있는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다")]
+        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.2f;
+        [Tooltip("그 배율까지 가라앉고 되돌아오는 시간(초)")]
+        [SerializeField, Min(0f)] private float _soundFadeSeconds = 1.5f;
+
         private Action _onRetry;
 
         /// <summary>창이 떠 있는지</summary>
@@ -29,24 +36,26 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 창을 띄우고 "다시 하기" 버튼을 골라 둔다. 키보드로도 고를 수 있다.
-        /// onRetry(버튼을 눌렀을 때 부를 일)를 사용하며, 창 표시와 고른 버튼을 바꾼다.
+        /// 창을 띄우고 바탕 소리를 가라앉힌 뒤 "다시 하기" 버튼을 골라 둔다. 키보드로도 고를 수 있다.
+        /// onRetry(버튼을 눌렀을 때 부를 일)를 사용하며, 창 표시와 고른 버튼, 깔리는 소리의 크기를 바꾼다.
         /// </summary>
         public void Open(Action onRetry)
         {
             _onRetry = onRetry;
             _window.SetActive(true);
+            GameSound.HushLoops(_soundLevel, _soundFadeSeconds);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(_retryButton.gameObject);
         }
 
         /// <summary>
-        /// 창을 닫고 다시 하기 일을 부른다. 한 번 누르면 다시 부르지 않는다.
-        /// _onRetry를 사용하며, 창 표시와 알릴 곳을 비운다.
+        /// 창을 닫고 바탕 소리를 되돌린 뒤 다시 하기 일을 부른다. 한 번 누르면 다시 부르지 않는다.
+        /// _onRetry를 사용하며, 창 표시와 알릴 곳을 비우고 깔리는 소리의 크기를 바꾼다.
         /// </summary>
         private void Retry()
         {
             if (!IsOpen) return;
             _window.SetActive(false);
+            GameSound.HushLoops(1f, _soundFadeSeconds);
             Action retry = _onRetry;
             _onRetry = null;
             retry?.Invoke();

@@ -1897,6 +1897,56 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+  - _cue: 76
+    _event:
+      Guid:
+        Data1: -1371671846
+        Data2: 1116522386
+        Data3: 1069802905
+        Data4: -1633804923
+      Path: event:/SFX/GlimpseFocus
+    _volume: 0.188
+    _delaySeconds: 0.5
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 77
+    _event:
+      Guid:
+        Data1: -1974934529
+        Data2: 1172125971
+        Data3: -510739052
+        Data4: 143879577
+      Path: event:/SFX/LightFlicker
+    _volume: 0.257
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:
@@ -2348,6 +2398,21 @@ MonoBehaviour:
     _dimLevel: 0.8
     _screenLevel: 0
     _scopeLevel: 0
+  - _loop: 30
+    _event:
+      Guid:
+        Data1: 2011150801
+        Data2: 1255910638
+        Data3: -23543887
+        Data4: -1471004708
+      Path: event:/AMB/OfficePipe
+    _volume: 0.4
+    _fadeInSeconds: 2
+    _fadeOutSeconds: 2
+    _idleLevel: 1
+    _dimLevel: 0.8
+    _screenLevel: 0
+    _scopeLevel: 0
   _dimFadeSeconds: 1.5
   _sceneLoops:
   - _sceneName: CounselorRoom
@@ -2386,6 +2451,8 @@ MonoBehaviour:
     _loop: 28
   - _sceneName: Investigation
     _loop: 29
+  - _sceneName: Investigation
+    _loop: 30
   _sceneLines: []
   _monologueLines: []
   _stopFadeSeconds: 0.15

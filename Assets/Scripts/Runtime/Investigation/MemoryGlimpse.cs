@@ -65,6 +65,11 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _landSeconds = 1.1f;
         [Tooltip("그 가운데 둥근 가장자리가 다 벌어지는 때")]
         [SerializeField, Range(0.05f, 1f)] private float _openPortion = 0.45f;
+        // 장면을 보는 동안 바탕 소리를 가라앉히는 값 추가
+        [Tooltip("장면을 보는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다. 어두워지는 시간에 맞춰 가라앉는다")]
+        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.35f;
+        [Tooltip("장면을 놓아 준 뒤 깔리는 소리가 되돌아오는 시간(초)")]
+        [SerializeField, Min(0f)] private float _soundReturnSeconds = 1.2f;
         private Material _material;
         private Texture2D _rimTexture;
         private RectTransform _target;
@@ -106,6 +111,9 @@ namespace EyeMaze
             Destroy(_rimTexture);
         }
 
+        // 어떻게 닫히든 바탕 소리가 작은 채로 남지 않게 한다.
+        void OnDisable() => GameSound.HushLoops(1f, _soundReturnSeconds);
+
         void Update()
         {
             if (_target != null)
@@ -140,6 +148,9 @@ namespace EyeMaze
             _photo.rectTransform.sizeDelta = _homeSize;
             OpenRim(0f);
             Show();
+            // 어두워지는 동안 바탕 소리를 가라앉히고, 장면이 떠오르는 소리를 낸다.
+            GameSound.HushLoops(_soundLevel, _darkSeconds);
+            GameSound.Play(SoundCue.GlimpseFocus);
         }
 
         /// <summary>글이 남아 있으면 모두 보여 주고, 다 나왔으면 광경을 놓아 준다.</summary>
@@ -155,8 +166,12 @@ namespace EyeMaze
             else Release();
         }
 
-        /// <summary>광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 한다.</summary>
-        internal void Release() => Holding = false;
+        /// <summary>광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 하고, 가라앉힌 바탕 소리를 되돌린다.</summary>
+        internal void Release()
+        {
+            Holding = false;
+            GameSound.HushLoops(1f, _soundReturnSeconds);
+        }
 
         /// <summary>열린 사진 창의 큰 사진 자리 target으로 광경을 옮기기 시작한다.</summary>
         internal void Land(RectTransform target)

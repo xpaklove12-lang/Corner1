@@ -62,6 +62,8 @@ namespace EyeMaze
         /// <summary>화면을 어둡게 하고 오늘을 다음 날로 넘긴 뒤, 날짜를 보여 주고 지금 씬을 다시 부른다.</summary>
         private IEnumerator Leave()
         {
+            // 어두워지는 동안 방 소리를 없앤다. 다음 날 씬이 열리면 새로 깔린 소리가 서서히 올라온다.
+            GameSound.HushLoops(0f, _darkSeconds);
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / _darkSeconds)
             {
                 _cover.alpha = t;
@@ -71,7 +73,7 @@ namespace EyeMaze
             _calendar.Advance();
             // 플래그는 씬을 다시 불러도 남으므로 전날 것을 지운다.
             Flags.ResetAll();
-            _date.text = _calendar.Today.Date.GetLocalizedString();
+            _date.text = _calendar.Today.TimeAt(CaseStage.Start).Date;
             yield return FadeDate(0f, 1f);
             yield return new WaitForSecondsRealtime(_dateHoldSeconds);
             yield return FadeDate(1f, 0f);
