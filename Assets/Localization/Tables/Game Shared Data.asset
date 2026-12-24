@@ -2537,16 +2537,6 @@ MonoBehaviour:
       data:
         m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
           \xB7 \uD658\uACBD\uC74C\n"
-    - rid: 5720552795593244837
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
-          \xB7 \uB300\uC0AC \uC18D\uB3C4\n"
-    - rid: 5720552795593244838
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC635\uC158 \uCC3D
-          \xB7 \uB300\uC0AC \uC18D\uB3C4 \uAC12. {0}\uC5D0 \uBC30\uC18D \uC22B\uC790\n"
     - rid: 5720552795593244847
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:
