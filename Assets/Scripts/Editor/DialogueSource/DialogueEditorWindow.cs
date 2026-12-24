@@ -9,7 +9,7 @@ using UnityEngine;
 namespace EyeMaze
 {
     /// <summary>
-    /// EyeMaze/대사 편집기 창. 왼쪽은 Markdown 대사 문서 목록, 가운데는 노드 화면, 오른쪽은 속성 칸이다.
+    /// EyeMaze/대사 편집기 창. 왼쪽은 Markdown 대사 문서 목록, 가운데는 노드 화면(화면 글과 플래그 문서는 글 목록), 오른쪽은 속성 칸이다.
     /// 저장은 Markdown만 쓰고, "게임에 반영"을 눌러야 검사 뒤 대사 자산이 바뀐다.
     /// Obsidian 등 다른 곳에서 Markdown이 바뀌면, 저장하지 않은 수정이 없을 때 다시 읽고 있으면 어느 쪽을 쓸지 묻는다.
     /// </summary>
@@ -21,6 +21,7 @@ namespace EyeMaze
         // 속성 칸의 왼쪽 경계를 잡을 수 있는 너비
         private const float SPLITTER_WIDTH = 8f;
         private const float ISSUES_HEIGHT = 120f;
+        private const float BANNER_SPACE = 32f;
         private const double POLL_INTERVAL = 0.5;
         private const double UNDO_MERGE_SECONDS = 1.5;
         private const int UNDO_LIMIT = 200;
@@ -52,6 +53,7 @@ namespace EyeMaze
         private Vector2 _listScroll;
         private Vector2 _issueScroll;
         private DialogueGraphView _graph;
+        private DialogueTextList _list;
         private DialogueEntryInspector _inspector;
 
         [MenuItem("EyeMaze/대사 편집기")]
@@ -62,7 +64,8 @@ namespace EyeMaze
             wantsMouseMove = true;
             saveChangesMessage = "대사 Markdown에 저장하지 않은 수정이 있다. 저장할까?";
             _graph = new DialogueGraphView { Edit = EditFromGraph, DeleteRequested = Delete };
-            _inspector = new DialogueEntryInspector { Edit = Edit, DeleteRequested = Delete, SelectRequested = Select, Notify = Notify };
+            _list = new DialogueTextList { Edit = EditFromGraph, DeleteRequested = Delete, SelectRequested = Select };
+            _inspector = new DialogueEntryInspector { Edit = Edit, DeleteRequested = Delete, SelectRequested = Select, MoveRequested = MoveInList, Notify = Notify };
             AssemblyReloadEvents.beforeAssemblyReload += Stash;
             if (_doc != null) return;
             if (Restore()) return;
@@ -105,9 +108,13 @@ namespace EyeMaze
             DrawList(list);
             if (_doc != null)
             {
-                _graph.Selected = _selected;
-                _graph.Draw(graph, _doc, DialogueEditorPrefs.Instance.DocOf(_path), _editable);
-                if (_graph.Selected != _selected) Select(_graph.Selected);
+                if (DialogueTextList.Handles(_path)) DrawTextList(graph);
+                else
+                {
+                    _graph.Selected = _selected;
+                    _graph.Draw(graph, _doc, DialogueEditorPrefs.Instance.DocOf(_path), _editable);
+                    if (_graph.Selected != _selected) Select(_graph.Selected);
+                }
                 if (!_editable) DrawBanner(graph, "Markdown 문법 오류로 읽기 전용이다. Obsidian에서 고쳐 저장하면 다시 읽는다.");
                 if (issues > 0) DrawIssues(new Rect(graph.x, graph.yMax, graph.width, issues));
                 _inspector.Draw(inspector, _doc, _selected, _editable);
@@ -218,7 +225,8 @@ namespace EyeMaze
                     if (GUILayout.Button("게임에 반영", EditorStyles.toolbarButton)) deferred = Publish;
                 if (GUILayout.Button("모두 게임에 반영", EditorStyles.toolbarButton)) deferred = PublishAll;
                 if (GUILayout.Button("다시 읽기", EditorStyles.toolbarButton)) deferred = Reload;
-                if (GUILayout.Button("모두 보기", EditorStyles.toolbarButton)) _graph.FrameAll();
+                using (new EditorGUI.DisabledScope(DialogueTextList.Handles(_path)))
+                    if (GUILayout.Button("모두 보기", EditorStyles.toolbarButton)) _graph.FrameAll();
                 string snapshot = _doc != null ? ScenarioSync.SnapshotOf(Path.GetFileNameWithoutExtension(_path)) : null;
                 if (snapshot != null)
                 {
@@ -287,6 +295,18 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 가운데에 화면 글 목록을 그린다. 읽기 전용이면 알림 띠가 검색칸을 가리지 않게 내려 그린다.
+        /// rect를 사용하며, 목록에서 고른 글로 고른 항목을 바꾼다.
+        /// </summary>
+        private void DrawTextList(Rect rect)
+        {
+            if (!_editable) rect.yMin += BANNER_SPACE;
+            _list.Selected = _selected;
+            _list.Draw(rect, _doc, _graph.ErrorEntries, _editable);
+            if (_list.Selected != _selected) Select(_list.Selected);
+        }
+
+        /// <summary>
         /// 노드 화면 위에 알림 띠를 그린다.
         /// rect와 text를 사용한다.
         /// </summary>
@@ -312,7 +332,7 @@ namespace EyeMaze
                 if (GUILayout.Button("오류 · " + issue + where, EditorStyles.wordWrappedMiniLabel) && issue.Entry >= 0 && issue.Entry < _doc.Entries.Count)
                 {
                     Select(issue.Entry);
-                    _graph.Reveal(issue.Entry);
+                    Reveal(issue.Entry);
                 }
             }
             foreach (string w in _warnings) GUILayout.Label("경고 · " + w, EditorStyles.wordWrappedMiniLabel);
@@ -359,6 +379,7 @@ namespace EyeMaze
         {
             _inspector.DropDraft();
             StopTyping();
+            if (path != _path) _list.Reset();
             _path = path;
             _diskText = File.ReadAllText(path, Utf8);
             _diskTime = File.GetLastWriteTimeUtc(path);
@@ -517,7 +538,7 @@ namespace EyeMaze
             if (check.Errors.Count > 0 && check.Errors[0].Entry >= 0)
             {
                 Select(check.Errors[0].Entry);
-                _graph.Reveal(check.Errors[0].Entry);
+                Reveal(check.Errors[0].Entry);
             }
         }
 
@@ -600,7 +621,7 @@ namespace EyeMaze
             if (allErrors.Count > 0 && allErrors[0].Entry >= 0)
             {
                 Select(allErrors[0].Entry);
-                _graph.Reveal(allErrors[0].Entry);
+                Reveal(allErrors[0].Entry);
             }
         }
 
@@ -666,16 +687,16 @@ namespace EyeMaze
         // ---------------------------------------------------------------- 수정
 
         /// <summary>
-        /// 속성 칸과 노드의 글 칸 입력을 끝낸다. 노드 화면이 입력을 받고 있으면 단축키를 이어 쓰게 그대로 둔다.
+        /// 속성 칸과 노드의 글 칸 입력을 끝낸다. 노드 화면이나 글 목록이 입력을 받고 있으면 단축키를 이어 쓰게 그대로 둔다.
         /// 입력값은 없으며, 키보드 입력을 받는 칸을 비운다.
         /// </summary>
         private void StopTyping()
         {
-            if (!_graph.HasFocus) DialogueEntryInspector.StopTyping();
+            if (!_graph.HasFocus && !_list.HasFocus) DialogueEntryInspector.StopTyping();
         }
 
         /// <summary>
-        /// 노드 화면에서 문서를 고친다. 속성 칸에 쓰던 글이 자리가 바뀐 다른 줄에 들어가지 않게 먼저 넣고 입력을 끝낸다.
+        /// 노드 화면이나 글 목록에서 문서를 고친다. 속성 칸에 쓰던 글이 자리가 바뀐 다른 줄에 들어가지 않게 먼저 넣고 입력을 끝낸다.
         /// label과 action을 사용하며, 쓰던 값을 넣고 Edit를 부른다.
         /// </summary>
         private void EditFromGraph(string label, Action<DialogueSourceDocument> action)
@@ -715,6 +736,7 @@ namespace EyeMaze
         {
             _dirty = true;
             hasUnsavedChanges = true;
+            _list.Invalidate();
             if (_selected >= _doc.Entries.Count) _selected = _doc.Entries.Count - 1;
             if (_issues.Count > 0 || _warnings.Count > 0)
             {
@@ -790,6 +812,27 @@ namespace EyeMaze
             }
             _selected = index;
             Repaint();
+        }
+
+        /// <summary>
+        /// 항목이 가운데 화면에 보이게 한다.
+        /// index를 사용하며, 노드 화면이나 글 목록의 보는 자리를 바꾼다.
+        /// </summary>
+        private void Reveal(int index)
+        {
+            if (DialogueTextList.Handles(_path)) _list.Reveal(index);
+            else _graph.Reveal(index);
+        }
+
+        /// <summary>
+        /// 속성 칸에서 순서를 바꿀 때, 글 목록을 보고 있으면 보이는 순서대로 옮긴다.
+        /// index와 direction을 사용하며, 글 목록에서 처리했으면 true를 반환한다.
+        /// </summary>
+        private bool MoveInList(int index, int direction)
+        {
+            if (!DialogueTextList.Handles(_path)) return false;
+            _list.Move(index, direction);
+            return true;
         }
 
         /// <summary>

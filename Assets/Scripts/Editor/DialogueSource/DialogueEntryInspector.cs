@@ -39,6 +39,8 @@ namespace EyeMaze
         public Action<string, Action<DialogueSourceDocument>> Edit { get; set; }
         public Action<int> DeleteRequested { get; set; }
         public Action<int> SelectRequested { get; set; }
+        /// <summary>순서를 다른 화면이 옮겼으면 true를 반환한다. false면 문서 순서로 한 칸 옮긴다</summary>
+        public Func<int, int, bool> MoveRequested { get; set; }
         public Action<string> Notify { get; set; }
 
         /// <summary>쓰는 중이라 아직 문서에 넣지 않은 설정 값이 있는지</summary>
@@ -174,6 +176,7 @@ namespace EyeMaze
                 "· 대사 줄 끌기: 같은 노드 안에서 순서 바꾸기 (Esc 취소). 대사가 여러 줄인 노드는 제목을 끌어 옮긴다.\n" +
                 "· 줄 더블클릭: 그 자리에서 글 고치기 (Enter 확정, Shift+Enter 줄바꿈, Esc 취소)\n" +
                 "· 우클릭: 추가, 순서, 삭제\n" +
+                "· UI와 Flags 문서는 목록으로 나온다. 위 칸에서 검색하고, 방향키 위아래로 앞뒤 글을 고르고, 묶음 제목을 눌러 접는다.\n" +
                 "· Ctrl+S: Markdown 저장, Ctrl+Z / Ctrl+Y: 되돌리기\n\n" +
                 "게임 CSV는 '게임에 반영'을 눌러야 바뀐다.", MessageType.Info);
         }
@@ -561,6 +564,7 @@ namespace EyeMaze
         /// </summary>
         private void Move(DialogueSourceDocument doc, int index, int direction)
         {
+            if (MoveRequested != null && MoveRequested(index, direction)) return;
             int moved = index;
             Change("순서 변경", d => moved = DialogueGraphView.MoveEntry(d, index, direction));
             SelectRequested?.Invoke(moved);
