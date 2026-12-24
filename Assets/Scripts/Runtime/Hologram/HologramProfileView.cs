@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 
-using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -35,6 +36,7 @@ namespace EyeMaze
     /// </summary>
     public class HologramProfileView
     {
+        private readonly MonitorUI _monitor;
         // 기본 정보 줄에서 항목 사이에 넣는 글.
         private const string INFO_JOIN = "    ·    ";
 
@@ -44,8 +46,9 @@ namespace EyeMaze
         /// 사람 정보 UI를 받아 만든다.
         /// ui를 사용하며, _ui에 담는다.
         /// </summary>
-        public HologramProfileView(HologramProfileLayout ui)
+        public HologramProfileView(MonitorUI monitor, HologramProfileLayout ui)
         {
+            _monitor = monitor;
             _ui = ui;
         }
 
@@ -75,7 +78,7 @@ namespace EyeMaze
             _ui.Photo.sprite = p.Photo != null && HologramRecords.HasMet(p) ? p.Photo : _ui.UnknownPhoto;
             _ui.Name.text = HologramRecordText.NameOf(p);
             _ui.Info.text = string.Join(INFO_JOIN, p.InfoText().Split('\n'));
-            _ui.Summary.text = Strings.Get("holo.summary", ("consults", Mathf.Max(consults, done)), ("records", done));
+            _ui.Summary.text = (_monitor.SummaryFormat.IsEmpty ? "" : _monitor.SummaryFormat.GetLocalizedString(Mathf.Max(consults, done), done));
             _ui.RecordCount.text = done.ToString();
             int index = 0;
             for (int i = 0; i < roster.Count; i++)

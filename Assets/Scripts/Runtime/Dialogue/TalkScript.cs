@@ -92,7 +92,7 @@ namespace EyeMaze
             if (Cache.TryGetValue((asset, actor), out TalkScript s)) return s;
             s = Parse(asset, actor);
             Cache[(asset, actor)] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[필드 대화 CSV] {asset.Name} ({actor}): {e}", asset.Shared);
+            foreach (string e in s.Errors) Debug.LogError($"[필드 대화 CSV] {asset.Name} ({actor}): {e}", asset);
             return s;
         }
 

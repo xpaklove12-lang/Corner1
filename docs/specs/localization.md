@@ -13,12 +13,12 @@ flowchart TD
     C -->|있음| E
     D --> E
     E --> F["UI 문구: Game 표의 언어 칸 LOC-03"]
-    E --> G["대사와 공통 설정 LOC-13"]
+    E --> G["사건 자료의 LocalizedString LOC-13"]
     E --> H[언어별 폰트 LOC-06]
-    I[원문 수정] --> K[구글 시트 번역 후 파일 바꿔 넣기]
+    I[원문 수정] --> K[Localization Tables에서 Game 편집]
 ```
 
-원문은 한국어이고, 번역이 비어 있으면 원문을 쓴다. 대사 줄은 바뀌지 않는 번호로 번역과 짝을 맞추고, 원문이 바뀐 줄은 다시 확인할 줄로 표시한다.
+한국어가 원문이다. 영어와 일본어 Locale에는 한국어를 대체 언어로 지정한다.
 
 ## 기능
 
@@ -28,7 +28,7 @@ flowchart TD
 
 - 언어 목록은 등록된 Locale을 따른다. 선택한 언어는 다음 실행에도 유지한다.
 - Game String Table에서 문구를 편집한다. 번역이 없으면 한국어를 사용한다.
-- 대사 분기와 연출 설정, 파편 판정은 Game 표의 키에 공통 메타데이터로 저장한다. 언어를 바꿔도 같은 규칙을 쓴다(EDITOR-18).
+- 표시 문구는 Game 표에 저장한다. 사건 순서, 판정과 연출은 씬, 프리팹, 사건 자료의 설정을 따른다.
 
 ### 언어 목록과 시작 언어 (LOC-01)
 
@@ -55,7 +55,7 @@ flowchart TD
 
 ### 고정 라벨 (LOC-04)
 
-씬과 프리팹의 고정 라벨은 언어 변경 시 또는 다시 열 때 선택한 언어로 표시한다.
+씬과 프리팹의 고정 라벨은 Localize String Event에서 TMP의 text에 연결한다. 언어 변경 시 또는 다시 열 때 선택한 언어로 표시한다.
 
 ### 이름과 조사 (LOC-05)
 
@@ -69,23 +69,16 @@ flowchart TD
 
 ### 씬 문구 번역 (LOC-07)
 
-씬 인스펙터에 적힌 화면 문구(회상 방 물건 글, NPC 재대화, 앉은 뒤 첫마디, 파편 예비 글)도 언어에 맞게 보여 준다.
+씬과 프리팹, 날짜별 사건과 신원 자료에서 LocalizedString으로 Game 표의 항목을 선택한다. 문구는 Window > Asset Management > Localization Tables의 Game 또는 [Text 편집기](dialogue-editor.md)에서 고친다.
 
-- 씬 문구는 씬 문구 파일(`Game 표`)에 두고, 인스펙터 칸에는 그 글의 key만 남긴다. 같은 글은 key 하나를 같이 쓴다.
-- 인스펙터에서는 key 아래에 한국어 원문이 보이고, 거기서 원문을 고치면 씬 문구 파일에 저장된다.
-- 아직 key가 아닌 칸은 적힌 글이 그대로 나온다. 씬 문구를 한 번에 key로 옮기는 메뉴는 없다(EDITOR-15).
+- 타이틀과 인트로, 수사실에서 참조하는 문구를 관리한다. 조건에 따라 열리는 파일과 둘째 날 자료도 포함한다.
+- 현재 시각, 사건 번호, 인원수는 해당 언어의 서식에 넣는다. 지도 좌표와 판정용 식별자는 번역하지 않는다.
 
 ### 번역 검사 없음 (LOC-09)
 
 번역은 Unity Localization Tables 창에서 Game 표의 CSV를 내보내고 가져온다. 바꿔 넣은 번역을 검사하는 에디터 도구는 없다(EDITOR-15).
 
 - `{…}` 칸이 원문과 다르거나 글자 수가 넘치는지는 바꿔 넣을 때 직접 확인한다.
-
-### 번역 용어집 (LOC-10)
-
-인물 이름과 고유 용어(파편, 심연, 동공 등)의 정해진 번역을 용어집 파일에 둔다. 번역할 때 참고하는 파일이고 게임은 읽지 않는다.
-
-- 번역 칸은 번역하는 사람이 처음 정할 때 채운다.
 
 ### 기본 글꼴 KoPub바탕 (LOC-12)
 
@@ -94,6 +87,12 @@ flowchart TD
 - 28px 이상인 글은 Medium, 26px 이하인 작은 글은 Bold다. 바탕체 획이 가늘어 작은 글이 흐려지지 않게 한다.
 - 글자 크기와 여러 줄 글의 높이는 도트 글꼴(갈무리11) 때와 같다. 폭은 대부분 더 좁고, 넓어진 글(만남 대화의 상황 글 등)도 2px 안쪽이라 글 상자 밖으로 넘치지 않는다.
 - 만남 대화 칸은 질문 위·아래에 여백이 있고, 두 줄 질문과 선택지 네 개가 겹치지 않고 함께 들어간다.
+
+## 레거시
+
+### 번역 용어집 (LOC-10)
+
+게임에서 사용하지 않는 용어집 행은 Game 표에서 제외했다.
 
 ---
 
@@ -108,21 +107,19 @@ flowchart TD
 
 | 기능 | 찾을 곳 |
 |---|---|
-| LOC-13 | `LanguageOption`, `OptionsWindow`, `DialogueMetadata`, `GameDataTable.Read` |
+| LOC-13 | LanguageOption, OptionsWindow, Assets/Localization/Settings.asset |
 | LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
-| LOC-03 | `Strings.Get`, `Game 표` |
-| LOC-04 | `LocalizedLabel`, `LocalizedTmpLabel` |
-| LOC-05 | `Strings.Fill`, `Strings.Name` |
+| LOC-03 | Game String Table, CaseMessenger, IntroSubtitles |
+| LOC-04 | LocalizeStringEvent, TMP_Text.text |
+| LOC-05 | ClientSession.Fill, IdentityCase.NameOf |
 | LOC-06 | 씬과 프리팹의 TMP 글꼴 |
-| LOC-07 | `Strings.Scene`, `SceneTextAttribute`, `SceneTexts`, `SceneTextDrawer` |
-| LOC-09 | `Game 표`, `Game 표` |
-| LOC-10 | Game 표의 glossary.* 키 |
+| LOC-07 | CaseDay, IdentityCase, FlagDefinitions, CaseNumberLabel |
+| LOC-09 | Localization Tables |
 | LOC-12 | 빌드 씬과 DialogueLogCanvas 프리팹에 저장된 글꼴 값. 코드는 없다 |
 
 ### 메모
 
-- 새 씬 문구 칸에 글을 적으면 key로 옮기는 도구 없이 그 글이 그대로 나온다. key로 바꾸려면 `Game 표`에 줄을 더하고 칸에 key를 적는다.
 - 대화 기록의 필드 대화 줄과 엔딩 줄은 `LOC-08` 전까지 글자열로 남는다. 지금은 대사에 번역이 없어 화면 차이는 없다.
 - 새 uGUI `Text`는 KoPub바탕으로 만든다. 28px 이상은 `KoPub Batang Medium`, 26px 이하는 `KoPub Batang Bold`, 줄 간격은 도트 글꼴 때 값의 1.212배(1.15 → 1.39)다. TMP 글은 `KoPub Batang Medium SDF`를 쓴다.
 - 예외로 만남 대화 칸의 `반응` 글(`만남 UI/대화 칸/속지/반응`)은 위아래 여백에 맞춰 줄 간격이 1.25다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).

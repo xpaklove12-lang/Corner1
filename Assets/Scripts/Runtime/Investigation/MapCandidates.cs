@@ -1,7 +1,8 @@
 using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -25,11 +26,11 @@ namespace EyeMaze
             [SerializeField] private TMP_Text _state;
 
             /// <summary>number번째 후보의 문구 key와 구역 block, 선택 여부 chosen, 수색 여부 searched, 조작 가능 여부 usable을 표시한다.</summary>
-            internal void Show(int number, string key, string block, bool chosen, bool searched, bool usable)
+            internal void Show(int number, LocalizedString key, LocalizedString record, string block, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
             {
-                _name.text = number + "   " + Strings.Get(key);
-                _record.text = Strings.Get(key + ".record");
-                _state.text = searched ? Strings.Get("case.searched") : block;
+                _name.text = number + "   " + key.GetLocalizedString();
+                _record.text = record.GetLocalizedString();
+                _state.text = searched ? searchedLabel.GetLocalizedString() : block;
                 _name.color = _record.color = _state.color = chosen ? Color.white : Color.black;
                 _rowMark.SetActive(chosen);
                 _row.interactable = usable && !searched;
@@ -56,6 +57,7 @@ namespace EyeMaze
         }
 
         [Header("후보")]
+        [SerializeField] private LocalizedString _searchedLabel;
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private GameObject _panel;
         [Tooltip("사건의 후보와 같은 순서")]
@@ -202,7 +204,7 @@ namespace EyeMaze
             _progressBar.SetActive(Searching && isActiveAndEnabled);
             _progressFill.fillAmount = Progress;
             for (int i = 0; i < _entries.Length; i++)
-                _entries[i].Show(i + 1, Case.CandidateKey(i), Case.BlockOf(i), _pick == i, _searched[i], usable);
+                _entries[i].Show(i + 1, Case.CandidateKey(i), Case.CandidateRecord(i), Case.BlockOf(i), _searchedLabel, _pick == i, _searched[i], usable);
             foreach (Pin pin in _pins) ShowPin(pin, usable && Final, site);
             Paint(site);
         }

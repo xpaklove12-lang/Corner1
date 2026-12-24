@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -8,6 +9,11 @@ namespace EyeMaze
     public sealed class CaseHandover : MonoBehaviour
     {
         internal const string CONTACT = "case.brief";
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textInvite;
+        [SerializeField] private LocalizedString _textTyping;
+        [SerializeField] private LocalizedString _textSaved;
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
@@ -34,7 +40,7 @@ namespace EyeMaze
         /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
         internal void Prepare()
         {
-            _previewMessage.text = Strings.Get("case.invite");
+            _previewMessage.text = _textInvite.GetLocalizedString();
             _messenger.PrepareHandover(_previewMessage.text);
         }
 
@@ -46,11 +52,11 @@ namespace EyeMaze
                 Prepare();
                 return;
             }
-            _previewMessage.text = _typing ? Strings.Get("case.typing") : Day.Text(CONTACT + ".line" + _sent);
+            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Messages[_sent].GetLocalizedString();
             if (!ProfileReceived)
-                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Text(CONTACT + ".reply" + _sent),
-                    _typing ? "case.chatWaiting" : "case.brief.enter");
-            else _messenger.RefreshLens(Day.Text(CONTACT + ".file"), !ReceivingLens);
+                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Answers[_sent].GetLocalizedString(),
+                    _typing);
+            else _messenger.RefreshLens(Day.DocumentOf(CONTACT).File.GetLocalizedString(), !ReceivingLens);
         }
 
         /// <summary>첫 접속에서만 첫 연락을 예약하고 다시 열면 진행 중인 대화를 유지한다.</summary>
@@ -65,22 +71,22 @@ namespace EyeMaze
         private void ReceivePage()
         {
             _typing = true;
-            _previewMessage.text = Strings.Get("case.typing");
-            _messenger.ShowReply(_previewMessage.text, "case.chatWaiting");
-            string message = CONTACT + ".line" + _sent;
+            _previewMessage.text = _textTyping.GetLocalizedString();
+            _messenger.ShowReply(_previewMessage.text, true);
+            LocalizedString message = Day.Messages[_sent];
             _messenger.ReceiveLines(message, () =>
             {
                 _typing = false;
-                _previewMessage.text = Day.Text(message);
+                _previewMessage.text = message.GetLocalizedString();
                 if (_sent < Day.Replies)
                 {
-                    _messenger.ShowReply(Day.Text(CONTACT + ".reply" + _sent), "case.brief.enter");
+                    _messenger.ShowReply(Day.Answers[_sent].GetLocalizedString(), false);
                     return;
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.AppendFile("case.saved", "case.profile");
-                _messenger.ShowLens(Day.Text(CONTACT + ".file"));
+                _messenger.AppendFile(_textSaved, Day.DocumentOf("case.profile").Title);
+                _messenger.ShowLens(Day.DocumentOf(CONTACT).File.GetLocalizedString());
             });
         }
 
@@ -121,7 +127,7 @@ namespace EyeMaze
                 _desktop.Open(-1);
                 return;
             }
-            _messenger.AppendReply(CONTACT + ".reply" + _sent);
+            _messenger.AppendReply(Day.Answers[_sent]);
             _sent++;
             GameSound.Play(SoundCue.ChatSend);
             ReceivePage();

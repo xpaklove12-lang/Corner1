@@ -331,6 +331,24 @@ MonoBehaviour:
   _fadeSeconds: 0.4
   _landSeconds: 1.1
   _openPortion: 0.45
+  _textGlimpseSkip:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619529
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _textGlimpseOpen:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 10220912619530
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &4723748396409868718
 GameObject:
   m_ObjectHideFlags: 0

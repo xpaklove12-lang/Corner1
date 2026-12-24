@@ -237,7 +237,7 @@ namespace EyeMaze
             bool gathering = _phase == Phase.Gathering || _phase == Phase.Waiting || _phase == Phase.Spiraling;
             string text = gathering ? QuestionOf(_step) : "";
             bool show = text.Length > 0;
-            _question.SetShown(show, show ? Strings.Scene(text) : null);
+            _question.SetShown(show, show ? text : null);
             float time = Time.time * _questionDriftSpeed;
             Vector2 drift = new Vector2(Mathf.PerlinNoise(time, 0.3f) - 0.5f, Mathf.PerlinNoise(0.7f, time) - 0.5f) * 2f;
             _questionText.anchoredPosition = _questionHome + Vector2.Scale(drift, _questionDrift);
@@ -258,7 +258,7 @@ namespace EyeMaze
             _t = -1f;
             // 조합 시작 순간과 의문 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
             GameFx.NoteMoment(FxMoments.RING_FUSION_START);
-            if (_question != null) GameFx.NoteText(Strings.Scene(QuestionOf(step)));
+            if (_question != null) GameFx.NoteText(QuestionOf(step));
         }
 
         /// <summary>
@@ -290,7 +290,7 @@ namespace EyeMaze
             _voice.EndChorus(false);
             _resultShown = true;
             _shockT = -1f;
-            _conclusionText = Strings.Scene(ConclusionOf(step));
+            _conclusionText = ConclusionOf(step);
             _stamped = _conclusionText.Length;
             _glyphTimes.Clear();
             for (int i = 0; i < _stamped; i++) _glyphTimes.Add(float.NegativeInfinity);
@@ -551,14 +551,14 @@ namespace EyeMaze
                 case Phase.Merging:
                     // 합쳐짐 순간에 게임 이어가기를 두면 그 시각까지 결론을 새기지 않고 기다린다.
                     if (_t < _mergeSeconds || GameFx.Holding(FxMoments.RING_FUSION_MERGE)) break;
-                    _conclusionText = FitConclusion(Strings.Scene(ConclusionOf(_step)), unit);
+                    _conclusionText = FitConclusion(ConclusionOf(_step), unit);
                     _stamped = 0;
                     _glyphTimes.Clear();
                     _glyphsMoving = false;
                     SetPhase(Phase.Stamping);
                     // 결론 새김 순간과 결론 글을 알려 연출 편집기에서 붙인 연출이 함께 나오게 한다.
                     GameFx.NoteMoment(FxMoments.RING_FUSION_STAMP);
-                    GameFx.NoteText(Strings.Scene(ConclusionOf(_step)));
+                    GameFx.NoteText(ConclusionOf(_step));
                     break;
                 case Phase.Stamping:
                     AdvanceStamp(space);

@@ -1,11 +1,12 @@
-﻿using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -17,6 +18,25 @@ namespace EyeMaze
     // 상담 기록 모니터 화면이라 클래스 이름을 HologramUI에서 MonitorUI로 바꿈
     public class MonitorUI : MonoBehaviour
     {
+        [Header("번역")]
+        [SerializeField] private LocalizedString _summaryFormat = new LocalizedString();
+        [SerializeField] private LocalizedString _needRecord = new LocalizedString();
+        [SerializeField] private LocalizedString _savingText = new LocalizedString();
+        [SerializeField] private LocalizedString _typedDone = new LocalizedString();
+        [SerializeField] private LocalizedString _writingText = new LocalizedString();
+        [SerializeField] private LocalizedString _slotFailed = new LocalizedString();
+        [SerializeField] private LocalizedString _slotDone = new LocalizedString();
+        [SerializeField] private LocalizedString _inProgress = new LocalizedString();
+        [SerializeField] private LocalizedString _slotTitle = new LocalizedString();
+        [SerializeField] private LocalizedString _charCountText = new LocalizedString();
+
+        internal LocalizedString SlotFailed => _slotFailed;
+        internal LocalizedString SlotDone => _slotDone;
+        internal LocalizedString InProgress => _inProgress;
+        internal LocalizedString SlotTitle => _slotTitle;
+        internal LocalizedString CharCount => _charCountText;
+        internal LocalizedString SummaryFormat => _summaryFormat;
+
         [Header("연결")]
         [Tooltip("책상 화면 흐름. 화면을 보일 때와 열 수 있는 때, 화면 어두움, 카메라를 읽는다")]
         [SerializeField] private GameFlow _flow;
@@ -241,7 +261,7 @@ namespace EyeMaze
                 _progressBeforeBlack, _progressAfterBlack, _zoomScreenFill, _bezelSeconds);
             // 누름 사이 최소 간격을 함께 넘기도록 추가
             _typing = new HologramTyping(_charsPerPress, _minPressSeconds, _returnWaitSeconds, _minTypeVolume);
-            _profileView = new HologramProfileView(new HologramProfileLayout
+            _profileView = new HologramProfileView(this, new HologramProfileLayout
             {
                 PersonPanel = _personPanel,
                 RecordPanel = _recordPanel,
@@ -263,7 +283,7 @@ namespace EyeMaze
                 ZoomScreen = _zoomScreen,
                 ScreenCamera = _screenCamera,
             });
-            _board = new HologramRecordBoard(new HologramRecordLayout
+            _board = new HologramRecordBoard(this, new HologramRecordLayout
             {
                 ListContent = _listContent,
                 ListContentBase = _listContentBase,
@@ -473,7 +493,7 @@ namespace EyeMaze
                                && CameraAspectFit.InFrame(mouse.position.ReadValue());
             if (keyAction || clickAction) _hintTimer = _needHintSeconds;
             else _hintTimer = Mathf.Max(0f, _hintTimer - dt);
-            _needHint.text = Strings.Get("holo.need_record");
+            _needHint.text = (_needRecord.IsEmpty ? "" : _needRecord.GetLocalizedString());
             bool on = _hintTimer > 0f;
             if (_needHint.enabled != on) _needHint.enabled = on;
         }
@@ -588,7 +608,7 @@ namespace EyeMaze
             // 줄 끝과 끝 글자 뒤에서 엔터를 기다리는 동안은 쓰는 자리 대신 엔터 표시를 보인다. 저장 중에는 보이지 않는다.
             // 누름을 받을 수 있게 된 뒤에 줄 넘김 표시를 보임
             bool awaitingReturn = writing && !_saving && HologramRecordText.WaitingForReturn(p) && _typing.ReturnReady;
-            _board.Draw(p, done, writing, IsOpen, Strings.Get(EditStatusKey()), awaitingReturn, _saving, dt);
+            _board.Draw(p, done, writing, IsOpen, EditStatus(), awaitingReturn, _saving, dt);
         }
 
         /// <summary>
@@ -628,10 +648,10 @@ namespace EyeMaze
         /// 쓰는 칸 상태 글의 key를 고른다. 저장 중이면 저장 중, 끝 글자까지 썼으면 작성 끝, 아니면 작성 중이다.
         /// _saving과 _selected의 쓴 글자 수를 사용하며, 글 key를 반환한다.
         /// </summary>
-        private string EditStatusKey()
+        private string EditStatus()
         {
-            if (_saving) return "holo.saving";
-            return HologramRecordText.TypedAll(_selected) ? "holo.typed_done" : "holo.writing";
+            if (_saving) return (_savingText.IsEmpty ? "" : _savingText.GetLocalizedString());
+            return HologramRecordText.TypedAll(_selected) ? (_typedDone.IsEmpty ? "" : _typedDone.GetLocalizedString()) : (_writingText.IsEmpty ? "" : _writingText.GetLocalizedString());
         }
 
         /// <summary>

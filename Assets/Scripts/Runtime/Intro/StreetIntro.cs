@@ -1,5 +1,6 @@
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -32,9 +33,9 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("게임 제목 글의 키")]
-        [SerializeField, SceneText] private string _titleText = "scene.titlescreen.title.0";
+        [SerializeField] private LocalizedString _titleText;
         [Tooltip("검은 화면 장면에 나오는 한 줄 글")]
-        [SerializeField, SceneText] private string _cardText = "죽은 자는 말이 없다.";
+        [SerializeField] private LocalizedString _cardText;
 
         [Header("재생")]
         [Tooltip("초당 그림이 바뀌는 횟수")]
@@ -63,8 +64,8 @@ namespace EyeMaze
 
         void Start()
         {
-            _titleLabel.text = Strings.Scene(_titleText);
-            _cardLabel.text = Strings.Scene(_cardText);
+            _titleLabel.text = _titleText.GetLocalizedString();
+            _cardLabel.text = _cardText.GetLocalizedString();
             Show(0f);
         }
 

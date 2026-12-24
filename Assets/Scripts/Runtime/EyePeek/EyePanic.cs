@@ -1,6 +1,7 @@
-using System;
 using System.Collections.Generic;
+using System;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -31,7 +32,7 @@ namespace EyeMaze
         [Tooltip("동요하는 동안 부정적인 말을 띄울지. 끄면 홍채 물듦과 흔들림만 보인다")]
         [SerializeField] private bool _showWords;
         [Tooltip("눈 안에 생겨나는 부정적인 말. 차례로 쓰고, 모자라면 처음부터 다시 쓴다")]
-        [SerializeField, SceneText] private string[] _words = { "들켰어", "어쩌지?", "다 끝이야", "안 돼", "왜 알았지?", "숨겨야 해", "들키면 안 됐는데", "아니야", "다 망쳤어", "그만해", "도망쳐", "어떡해" };
+        [SerializeField] private LocalizedString[] _words = Array.Empty<LocalizedString>();
         [Tooltip("말의 색")]
         [SerializeField] private Color _wordColor = new Color(1f, 0.2f, 0.18f, 0.95f);
         [Tooltip("다음 말이 생겨나기까지의 간격(초)")]
@@ -138,7 +139,7 @@ namespace EyeMaze
                     if (list.Count > 0) return list.ToArray();
                 }
             }
-            return _words != null && _words.Length > 0 ? _words : Array.Empty<string>();
+            return Array.ConvertAll(_words, word => (word.IsEmpty ? "" : word.GetLocalizedString()));
         }
 
         /// <summary>
@@ -161,8 +162,8 @@ namespace EyeMaze
         private void Spawn(int index)
         {
             TMP_Text label = _labels[index];
-            string[] words = _activeWords != null && _activeWords.Length > 0 ? _activeWords : _words;
-            label.text = words != null && words.Length > 0 ? Strings.Scene(words[index % words.Length]) : "";
+            string[] words = _activeWords;
+            label.text = words != null && words.Length > 0 ? words[index % words.Length] : "";
             // 원을 나눠 차례로 돌아가며 놓아, 말이 한쪽에 몰리지 않게 한다.
             float angle = index * 137.5f + UnityEngine.Random.Range(-20f, 20f);
             float radius = Mathf.Lerp(_innerRadius, _outerRadius, Mathf.Sqrt(UnityEngine.Random.value));

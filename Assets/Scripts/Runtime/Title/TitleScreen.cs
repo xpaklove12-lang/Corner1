@@ -1,6 +1,7 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -36,11 +37,11 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("화면에 보일 게임 이름")]
-        [SerializeField, SceneText] private string _title = "scene.titlescreen.title.0";
+        [SerializeField] private LocalizedString _title;
         [Tooltip("시작 버튼 글")]
-        [SerializeField, SceneText] private string _startText = "scene.titlescreen.start.0";
+        [SerializeField] private LocalizedString _startText;
         [Tooltip("옵션 버튼 글")]
-        [SerializeField, SceneText] private string _optionsText = "scene.titlescreen.options.0";
+        [SerializeField] private LocalizedString _optionsText;
 
         void OnEnable()
         {
@@ -76,9 +77,9 @@ namespace EyeMaze
         /// </summary>
         private void RefreshTexts()
         {
-            _titleLabel.text = Strings.Scene(_title);
-            _startLabel.text = Strings.Scene(_startText);
-            _optionsLabel.text = Strings.Scene(_optionsText);
+            _titleLabel.text = _title.GetLocalizedString();
+            _startLabel.text = _startText.GetLocalizedString();
+            _optionsLabel.text = _optionsText.GetLocalizedString();
         }
 
         /// <summary>

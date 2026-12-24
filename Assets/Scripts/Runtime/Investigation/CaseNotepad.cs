@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -23,6 +24,9 @@ namespace EyeMaze
         [SerializeField] private Button _next;
         [SerializeField] private TMP_Text _previousText;
         [SerializeField] private TMP_Text _nextText;
+        [SerializeField] private LocalizedString _previousLabel;
+        [SerializeField] private LocalizedString _nextLabel;
+        [SerializeField] private LocalizedString _notepadLabel;
         private string _fileName;
 
         internal DesktopWindow Window => _window;
@@ -45,8 +49,8 @@ namespace EyeMaze
             _body.text = body;
             _body.pageToDisplay = 1;
             _body.ForceMeshUpdate(true);
-            _previousText.text = Strings.Get("verb.previous");
-            _nextText.text = Strings.Get("verb.next");
+            _previousText.text = _previousLabel.GetLocalizedString();
+            _nextText.text = _nextLabel.GetLocalizedString();
             ShowPage(1);
         }
 
@@ -54,10 +58,10 @@ namespace EyeMaze
         internal void RefreshLanguage(CaseDay day)
         {
             int page = _body.pageToDisplay;
-            string fileName = day.Text(FileId + ".file");
+            string fileName = day.DocumentOf(FileId).File.GetLocalizedString();
             string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
             _window.RefreshTitle(label.Substring(label.LastIndexOf('_') + 1));
-            Read(FileId, fileName, day.Text(FileId + ".body"));
+            Read(FileId, fileName, day.DocumentOf(FileId).Body.GetLocalizedString());
             ShowPage(page);
         }
 
@@ -66,7 +70,7 @@ namespace EyeMaze
         {
             int count = Mathf.Max(1, _body.textInfo.pageCount);
             _body.pageToDisplay = Mathf.Clamp(page, 1, count);
-            _title.text = _fileName + "  -  " + Strings.Get("case.notepad");
+            _title.text = _fileName + "  -  " + _notepadLabel.GetLocalizedString();
             if (count > 1) _title.text += $"   ({_body.pageToDisplay}/{count})";
             _previous.gameObject.SetActive(count > 1);
             _next.gameObject.SetActive(count > 1);

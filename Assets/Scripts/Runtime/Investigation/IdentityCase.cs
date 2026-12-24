@@ -1,6 +1,7 @@
-using System;
 using System.Linq;
+using System;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 namespace EyeMaze
@@ -22,10 +23,11 @@ namespace EyeMaze
         private sealed class Person
         {
             [Tooltip("이름 문구 key. 뒤에 .note를 붙인 key가 비고다")]
-            [SerializeField] private string _key;
+            [SerializeField] private LocalizedString _key;
+            [SerializeField] private LocalizedString _note;
             [SerializeField, Min(1)] private int _age;
             [Tooltip("직업 문구 key. 명단에 적힌 직업이 신원 확인 창의 직업 버튼이 된다")]
-            [SerializeField] private string _job;
+            [SerializeField] private LocalizedString _job;
             [Tooltip("주 사용 손 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _hand;
             [Tooltip("신체 특징 값의 번호. 신고서에 없으면 -1이다")]
@@ -33,9 +35,10 @@ namespace EyeMaze
             [Tooltip("성별 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _gender;
 
-            internal string Key => _key;
+            internal LocalizedString Key => _key;
+            internal LocalizedString Note => _note;
             internal int Age => _age;
-            internal string Job => _job;
+            internal LocalizedString Job => _job;
             internal int Hand => _hand;
             internal int Feature => _feature;
             internal int Gender => _gender;
@@ -46,11 +49,13 @@ namespace EyeMaze
         private sealed class Candidate
         {
             [Tooltip("시설 이름 문구 key. 뒤에 .record를 붙인 key가 시설 기록이다")]
-            [SerializeField] private string _key;
+            [SerializeField] private LocalizedString _key;
+            [SerializeField] private LocalizedString _note;
             [Tooltip("관할도 구역. 예: B7")]
             [SerializeField] private string _block;
 
-            internal string Key => _key;
+            internal LocalizedString Key => _key;
+            internal LocalizedString Note => _note;
             internal string Block => _block;
         }
 
@@ -123,6 +128,9 @@ namespace EyeMaze
             }
         }
 
+        [Header("번역")]
+        [SerializeField] private LocalizedString _personFormat = new LocalizedString();
+
         [Header("장소")]
         [Tooltip("시신이 있는 관할도 구역. 예: H6")]
         [SerializeField] private string _site;
@@ -135,11 +143,11 @@ namespace EyeMaze
 
         [Header("검색 항목")]
         [Tooltip("나이대 값의 문구 key. 첫 값이 아래 나이부터이고 열 살씩 올라가며 마지막 값은 그 위를 모두 포함한다")]
-        [SerializeField] private string[] _ages = new string[0];
+        [SerializeField] private LocalizedString[] _ages = Array.Empty<LocalizedString>();
         [SerializeField, Min(0)] private int _youngest = 20;
-        [SerializeField] private string[] _hands = new string[0];
-        [SerializeField] private string[] _features = new string[0];
-        [SerializeField] private string[] _genders = new string[0];
+        [SerializeField] private LocalizedString[] _hands = Array.Empty<LocalizedString>();
+        [SerializeField] private LocalizedString[] _features = Array.Empty<LocalizedString>();
+        [SerializeField] private LocalizedString[] _genders = Array.Empty<LocalizedString>();
         [Tooltip("명단을 추리는 데 필요한 값의 수")]
         [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 4;
 
@@ -149,26 +157,29 @@ namespace EyeMaze
         [Tooltip("눈 주인의 번호. 명단의 맨 위가 0이다")]
         [SerializeField, Min(0)] private int _owner;
         [Tooltip("검안서를 받으면 적히는 시신의 특징 문구 key")]
-        [SerializeField] private string[] _bodyFacts = new string[0];
+        [SerializeField] private LocalizedString[] _bodyFacts = Array.Empty<LocalizedString>();
 
         internal int Attempts => _attempts;
         internal int MinimumPicks => _minimumPicks;
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
-        internal string[] BodyFacts => _bodyFacts;
+        internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal int RangeCount => _ranges.Length;
         internal int CandidateCount => _candidates.Length;
 
         void OnValidate()
         {
-            int jobs = _people.Select(person => person.Job).Distinct().Count();
+            int jobs = _people.Select(person => person.Job.TableEntryReference).Distinct().Count();
             if (jobs > JOB_SLOTS)
                 Debug.LogWarning($"[신원 확인] {name}의 직업이 {jobs}가지다. 버튼은 {JOB_SLOTS}개라 나머지 직업은 고를 수 없다.", this);
         }
 
         /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
-        internal string CandidateKey(int candidate) => _candidates[candidate].Key;
+        internal LocalizedString CandidateKey(int candidate) => _candidates[candidate].Key;
+
+        /// <summary>후보 번호 candidate에 해당하는 시설 기록을 반환한다.</summary>
+        internal LocalizedString CandidateRecord(int candidate) => _candidates[candidate].Note;
 
         /// <summary>후보 번호 candidate의 구역을 반환한다.</summary>
         internal string BlockOf(int candidate) => _candidates[candidate].Block;
@@ -180,17 +191,17 @@ namespace EyeMaze
         internal bool IsOwner(int person) => person == _owner;
 
         /// <summary>실종자 번호 person의 이름을 반환한다.</summary>
-        internal string NameOf(int person) => Strings.Get(_people[person].Key);
+        internal string NameOf(int person) => _people[person].Key.GetLocalizedString();
 
         /// <summary>실종자 번호 person의 비고를 반환한다.</summary>
-        internal string NoteOf(int person) => Strings.Get(_people[person].Key + ".note");
+        internal string NoteOf(int person) => _people[person].Note.GetLocalizedString();
 
         /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>
-        internal string LineOf(int person) => string.Format(Strings.Get("case.identity.person"),
-            NameOf(person), Strings.Get(_genders[_people[person].Gender]), _people[person].Age, Strings.Get(_people[person].Job));
+        internal string LineOf(int person) => string.Format(_personFormat.GetLocalizedString(),
+            NameOf(person), _genders[_people[person].Gender].GetLocalizedString(), _people[person].Age, _people[person].Job.GetLocalizedString());
 
         /// <summary>검색 항목 번호 category에서 고를 수 있는 값의 문구 key를 반환한다.</summary>
-        internal string[] Options(int category)
+        internal LocalizedString[] Options(int category)
         {
             switch ((Category)category)
             {
@@ -214,15 +225,15 @@ namespace EyeMaze
         }
 
         /// <summary>명단 _people에 있는 직업의 문구 key를 겹치지 않게 모아 화면에 보이는 이름의 가나다순으로 반환한다.</summary>
-        private string[] JobOptions() => _people.Select(person => person.Job).Distinct()
-            .OrderBy(key => Strings.Get(key), StringComparer.Ordinal).ToArray();
+        private LocalizedString[] JobOptions() => _people.Select(person => person.Job).GroupBy(job => job.TableEntryReference).Select(group => group.First())
+            .OrderBy(job => job.GetLocalizedString(), StringComparer.Ordinal).ToArray();
 
         /// <summary>실종자 person이 항목 category에서 어느 값에 속하는지 번호로 반환한다. 적히지 않았으면 음수다.</summary>
         private int ValueOf(Person person, Category category)
         {
             switch (category)
             {
-                case Category.Job: return Array.IndexOf(JobOptions(), person.Job);
+                case Category.Job: return Array.FindIndex(JobOptions(), job => job.TableEntryReference.Equals(person.Job.TableEntryReference));
                 case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
                 case Category.Feature: return person.Feature;

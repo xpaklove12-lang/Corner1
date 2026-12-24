@@ -1,6 +1,7 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine;
 
 using TMPro;
 
@@ -8,6 +9,16 @@ namespace EyeMaze
 {
     public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler, IScrollHandler
     {
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textEnd;
+        [SerializeField] private LocalizedString _textLink;
+        [SerializeField] private LocalizedString _textContinuePlate;
+        [SerializeField] private LocalizedString _textRefractTurn;
+        [SerializeField] private LocalizedString _textRefractSides;
+        [SerializeField] private LocalizedString _textBriefSecond;
+        [SerializeField] private LocalizedString _textBriefAim;
+        [SerializeField] private LocalizedString _textBriefWall;
+
         [Header("빛 연결")]
         [SerializeField] private IrisOverlay _overlay;
         [SerializeField] private IrisScope _scope;
@@ -36,7 +47,7 @@ namespace EyeMaze
         private int _enabledFrame;
         private bool _received;
         private bool _glimpsed;
-        private string _guide;
+        private LocalizedString _guide;
 
         internal float DialAngle => _dial.ShownTurn(_dial.Selected) * _dial.Step;
         internal int Ring => _dial.Selected + 1;
@@ -80,7 +91,7 @@ namespace EyeMaze
             _untilRepeat = 0f;
             _dragging = _solved = _glimpsed = false;
             _guide = _reader.Day.Instructions[_index];
-            _status.text = Strings.Get(_guide);
+            _status.text = _guide.GetLocalizedString();
             _overlay.Show(_dial);
         }
 
@@ -174,7 +185,7 @@ namespace EyeMaze
                 {
                     LeaveScope();
                     Finished = true;
-                    _status.text = Strings.Get("case.end");
+                    _status.text = _textEnd.GetLocalizedString();
                 }
                 return;
             }
@@ -216,7 +227,7 @@ namespace EyeMaze
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
             _received = _reader.Receive(Plate);
             _nextAt = Time.unscaledTime + _passDelay;
-            _status.text = Strings.Get(_received ? "case.link" : "case.continuePlate");
+            _status.text = (_received ? _textLink : _textContinuePlate).GetLocalizedString();
         }
 
         void OnApplicationFocus(bool focused)
@@ -288,32 +299,32 @@ namespace EyeMaze
         /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
         private void GuideRefraction()
         {
-            string next = _reader.Day.Instructions[_index];
+            LocalizedString next = _reader.Day.Instructions[_index];
             if (_dial.Rays[0].Split)
-                next = _dial.Lit[0] && _dial.Lit[2] ? "case.refract.turn" : "case.refract.sides";
+                next = _dial.Lit[0] && _dial.Lit[2] ? _textRefractTurn : _textRefractSides;
             if (next == _guide) return;
             _guide = next;
-            _status.text = Strings.Get(next);
+            _status.text = next.GetLocalizedString();
         }
 
         /// <summary>첫 판에서 빛의 도달 거리와 표적 상태를 읽고 고리 전환과 가림막 안내를 갱신한다.</summary>
         private void GuideFirstPlate()
         {
-            string next = _reader.Day.Instructions[0];
+            LocalizedString next = _reader.Day.Instructions[0];
             for (int i = 0; i < _dial.RayCount; i++)
             {
                 IrisBeamPath ray = _dial.Rays[i];
                 if (ray.Target >= 0)
                 {
-                    next = _dial.Selected == i ? "case.brief.second" : "case.brief.aim";
+                    next = _dial.Selected == i ? _textBriefSecond : _textBriefAim;
                     break;
                 }
                 if (ray.End.sqrMagnitude < (IrisDial.GOAL - .01f) * (IrisDial.GOAL - .01f))
-                    next = "case.brief.wall";
+                    next = _textBriefWall;
             }
             if (next == _guide) return;
             _guide = next;
-            _status.text = Strings.Get(_guide);
+            _status.text = _guide.GetLocalizedString();
         }
 
         /// <summary>선택 키를 누르면 현재 판의 다음 고리로 이동한다.</summary>

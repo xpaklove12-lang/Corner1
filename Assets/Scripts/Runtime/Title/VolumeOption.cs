@@ -1,5 +1,6 @@
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -25,7 +26,7 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("소리 종류 이름")]
-        [SerializeField, SceneText] private string _nameText;
+        [SerializeField] private LocalizedString _nameText;
 
         void OnEnable()
         {
@@ -67,7 +68,7 @@ namespace EyeMaze
         /// </summary>
         private void RefreshName()
         {
-            _nameLabel.text = Strings.Scene(_nameText);
+            _nameLabel.text = _nameText.GetLocalizedString();
         }
     }
 }

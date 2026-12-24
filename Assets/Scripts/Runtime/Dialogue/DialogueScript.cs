@@ -16,7 +16,6 @@ namespace EyeMaze
     public class DialogueScript
     {
         /// <summary>시작 장면이 아닌 곳에서 자동으로 붙는 뒤로가기 말</summary>
-        public const string DefaultBackLabel = "다른 질문을 해볼까요?";
 
         /// <summary>back 칸에 이 값을 쓰면 그 장면에선 뒤로가기를 붙이지 않는다</summary>
         public const string NoBack = "-";
@@ -131,7 +130,7 @@ namespace EyeMaze
             if (Cache.TryGetValue(asset, out DialogueScript s)) return s;
             s = Parse(asset);
             Cache[asset] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[대화 CSV] {asset.Name}: {e}", asset.Shared);
+            foreach (string e in s.Errors) Debug.LogError($"[대화 CSV] {asset.Name}: {e}", asset);
             return s;
         }
 

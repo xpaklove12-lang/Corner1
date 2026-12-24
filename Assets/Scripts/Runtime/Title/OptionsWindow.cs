@@ -1,8 +1,9 @@
 using System;
 
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -32,9 +33,9 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("창 제목")]
-        [SerializeField, SceneText] private string _titleText = "scene.titlescreen.options.0";
+        [SerializeField] private LocalizedString _titleText;
         [Tooltip("닫기 버튼 글")]
-        [SerializeField, SceneText] private string _closeText = "scene.titlescreen.close.0";
+        [SerializeField] private LocalizedString _closeText;
 
         private Action _closed;
         private GameObject _previousSelection;
@@ -115,8 +116,8 @@ namespace EyeMaze
         /// </summary>
         private void RefreshTexts()
         {
-            _titleLabel.text = Strings.Scene(_titleText);
-            _closeLabel.text = Strings.Scene(_closeText);
+            _titleLabel.text = _titleText.GetLocalizedString();
+            _closeLabel.text = _closeText.GetLocalizedString();
         }
     }
 }

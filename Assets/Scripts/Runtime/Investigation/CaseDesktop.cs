@@ -1,11 +1,12 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using System;
 
-using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -14,6 +15,14 @@ namespace EyeMaze
     [DefaultExecutionOrder(-50)]
     public sealed class CaseDesktop : MonoBehaviour
     {
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _clockFormat;
+        [SerializeField] private LocalizedString _textNet;
+        [SerializeField] private LocalizedString _textPhotos;
+        [SerializeField] private LocalizedString _textIdentity;
+        [SerializeField] private LocalizedString _textIdentityRecord;
+        [SerializeField] private LocalizedString _textOpen;
+
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
         [SerializeField] private GameObject _menu;
@@ -96,7 +105,7 @@ namespace EyeMaze
         {
             // 컴퓨터 화면의 모든 단추는 눌릴 때 프로그램의 단추 소리를 낸다. 전용 소리가 있는 단추는 소리 설정에서 단추 소리를 끊는다.
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
-            _messengerWindow.Open(Strings.Get("case.net"));
+            _messengerWindow.Open(_textNet.GetLocalizedString());
             _handover.Prepare();
             Raise(_messengerWindow);
             RefreshDesktopLabels();
@@ -138,13 +147,13 @@ namespace EyeMaze
         private void RefreshDesktopLabels()
         {
             RefreshClock();
-            _messengerWindow.RefreshTitle(Strings.Get("case.net"));
-            _photoWindow.RefreshTitle(Strings.Get("case.photos"));
-            _identityWindow.RefreshTitle(Strings.Get("case.identity"));
+            _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
+            _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
+            _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
-                _documentWindow.RefreshTitle(Strings.Get(key));
+                _documentWindow.RefreshTitle(Day.DocumentOf(key).Title.GetLocalizedString());
                 WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
             }
             foreach (CaseNotepad pad in _notepads)
@@ -159,7 +168,7 @@ namespace EyeMaze
         {
             DateTime time = DateTime.Now;
             _minute = time.Minute;
-            string clock = time.ToString("t", System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
+            string clock = time.ToString(_clockFormat.GetLocalizedString(), System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
             _clock.text = clock;
             _monitorClock.text = clock;
         }
@@ -250,7 +259,7 @@ namespace EyeMaze
             if (_handover.Pending) _handover.Connect();
             // 메신저 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
-            ShowWindow(_messengerWindow, Strings.Get("case.net"));
+            ShowWindow(_messengerWindow, _textNet.GetLocalizedString());
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
@@ -265,7 +274,7 @@ namespace EyeMaze
         {
             // 수사 사진 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
-            ShowWindow(_photoWindow, Strings.Get("case.photos"));
+            ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
             _reader.ShowFiles();
         }
 
@@ -274,7 +283,7 @@ namespace EyeMaze
         {
             // 신원 확인 창이 뜨는 소리를 낸다.
             GameSound.Play(SoundCue.DeskWindowOpen);
-            ShowWindow(_identityWindow, Strings.Get("case.identity"));
+            ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
@@ -285,7 +294,7 @@ namespace EyeMaze
             {
                 bool show = visible && i < _messenger.ReceivedDocuments.Count;
                 _receivedButtons[i].gameObject.SetActive(show);
-                if (show) _receivedLabels[i].text = Day.Text(_messenger.ReceivedDocuments[i] + ".file");
+                if (show) _receivedLabels[i].text = Day.DocumentOf(_messenger.ReceivedDocuments[i]).File.GetLocalizedString();
             }
         }
 
@@ -298,7 +307,7 @@ namespace EyeMaze
                 return;
             }
             GameSound.Play(SoundCue.DeskDocOpen);
-            ShowWindow(_belongingsWindow, Strings.Get(CaseMessenger.BELONGINGS));
+            ShowWindow(_belongingsWindow, Day.DocumentOf(CaseMessenger.BELONGINGS).Title.GetLocalizedString());
         }
 
         /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
@@ -306,12 +315,12 @@ namespace EyeMaze
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
                 ?? _notepads.First(item => !item.Window.IsOpen);
-            string fileName = Day.Text(id + ".file");
+            string fileName = Day.DocumentOf(id).File.GetLocalizedString();
             GameSound.Play(SoundCue.DeskDocOpen);
             bool reopen = pad.Window.IsOpen;
             string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
             ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
-            if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
+            if (!reopen) pad.Read(id, fileName, Day.DocumentOf(id).Body.GetLocalizedString());
             _messenger.NoteOpened(id);
         }
 
@@ -343,7 +352,7 @@ namespace EyeMaze
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
             // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
             GameSound.Play(OpenCue(key));
-            ShowWindow(_documentWindow, Strings.Get(key == "case.profile" ? "case.files" : key));
+            ShowWindow(_documentWindow, Day.DocumentOf(_keys[index]).Title.GetLocalizedString());
             WriteDocument(key);
         }
 
@@ -360,11 +369,11 @@ namespace EyeMaze
         private void WriteDocument(string key)
         {
             RefreshReceived();
-            _title.text = Day.Text(key);
-            _body.text = Day.Text(key + ".body");
+            _title.text = Day.DocumentOf(key).Title.GetLocalizedString();
+            _body.text = Day.DocumentOf(key).Body.GetLocalizedString();
             if (key == "case.profile" && _identity.Confirmed)
-                _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
-            _openLabel.text = Strings.Get(_handover.Pending ? "case.net" : "case.open");
+                _body.text += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
+            _openLabel.text = (_handover.Pending ? _textNet : _textOpen).GetLocalizedString();
             _openEvidence.SetActive(key == "case.mail" || key == "case.profile" || key == "case.computer");
         }
 

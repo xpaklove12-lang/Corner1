@@ -1,5 +1,6 @@
 using System;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -16,7 +17,8 @@ namespace EyeMaze
         private class Line
         {
             [Tooltip("Game 표의 key. 글은 대사 편집기의 UI 문서에서 고친다")]
-            public string Key = "";
+            [SerializeField] private LocalizedString _text;
+            public LocalizedString Text => _text;
             [Tooltip("자막이 나오는 시각(초)")]
             [Min(0f)] public float Start;
             [Tooltip("자막이 사라지는 시각(초)")]
@@ -65,7 +67,7 @@ namespace EyeMaze
         /// </summary>
         private void ShowLine()
         {
-            string text = _shown < 0 ? "" : Strings.Get(_lines[_shown].Key);
+            string text = _shown < 0 ? "" : _lines[_shown].Text.GetLocalizedString();
             _label.text = text;
             _plate.SetActive(text.Length > 0);
         }

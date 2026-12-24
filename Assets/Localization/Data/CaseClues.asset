@@ -13,23 +13,34 @@ MonoBehaviour:
   m_Name: CaseClues
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.FlagDefinitions
   _definitions:
-  - _id: case_ticket
-    _condition: 
-    _titleKey: caseclue.case_ticket.title
-    _textKey: caseclue.case_ticket.text
-    _voiceKey: 
-  - _id: case_gate
-    _condition: 
-    _titleKey: caseclue.case_gate.title
-    _textKey: caseclue.case_gate.text
-    _voiceKey: 
   - _id: case_lock
-    _condition: 
-    _titleKey: caseclue.case_lock.title
-    _textKey: 
-    _voiceKey: 
+    _condition:
+    _titleKey:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 4099244150
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _id: case_site
-    _condition: 
-    _titleKey: caseclue.case_site.title
-    _textKey: caseclue.case_site.text
-    _voiceKey: 
+    _condition:
+    _titleKey:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 4099244152
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _textKey:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 4099244153
+        m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
