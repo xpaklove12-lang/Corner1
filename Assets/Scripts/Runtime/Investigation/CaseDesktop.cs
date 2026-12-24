@@ -30,7 +30,8 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
-        [SerializeField] private DesktopWindow _belongingsWindow;
+        [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
+        [SerializeField] private BelongingsWindow[] _belongings;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -61,7 +62,8 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _belongingsWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -70,7 +72,7 @@ namespace EyeMaze
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments[slot]));
+                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
@@ -148,7 +150,7 @@ namespace EyeMaze
                 WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
             }
             foreach (CaseNotepad pad in _notepads)
-                if (pad.Window.IsOpen) pad.RefreshLanguage(Day);
+                if (pad.Window.IsOpen) pad.RefreshLanguage();
         }
 
         /// <summary>
@@ -277,43 +279,48 @@ namespace EyeMaze
             ShowWindow(_identityWindow, Strings.Get("case.identity"));
         }
 
-        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일만 단추에 표시한다.</summary>
+        /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
+            List<CaseFile> files = _messenger.ReceivedDocuments();
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
-                bool show = visible && i < _messenger.ReceivedDocuments.Count;
+                bool show = visible && i < files.Count;
                 _receivedButtons[i].gameObject.SetActive(show);
-                if (show) _receivedLabels[i].text = Day.Text(_messenger.ReceivedDocuments[i] + ".file");
+                if (show) _receivedLabels[i].text = files[i].Name;
             }
         }
 
-        /// <summary>받은 파일 id가 소지품이면 소지품 창을, 문서이면 메모장을 연다.</summary>
-        internal void OpenReceived(string id)
+        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 문서이면 메모장을 연다.</summary>
+        internal void OpenReceived(CaseFile file)
         {
-            if (id != CaseMessenger.BELONGINGS)
+            if (file.Id != CaseFile.BELONGINGS)
             {
-                OpenNotepad(id);
+                OpenNotepad(file);
                 return;
             }
             GameSound.Play(SoundCue.DeskDocOpen);
-            ShowWindow(_belongingsWindow, Strings.Get(CaseMessenger.BELONGINGS));
+            BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
+                ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
+            belongings.Show(file);
+            ShowWindow(belongings.Window, file.ShortName);
         }
 
-        /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
-        private void OpenNotepad(string id)
+        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
+        private void OpenNotepad(CaseFile file)
         {
-            CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
-                ?? _notepads.First(item => !item.Window.IsOpen);
-            string fileName = Day.Text(id + ".file");
+            CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
+            bool reopen = pad != null;
+            pad ??= _notepads.OrderBy(item => Depth(item.Window)).First();
             GameSound.Play(SoundCue.DeskDocOpen);
-            bool reopen = pad.Window.IsOpen;
-            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
-            ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
-            if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
-            _messenger.NoteOpened(id);
+            ShowWindow(pad.Window, file.ShortName);
+            if (!reopen) pad.Read(file);
+            _messenger.NoteOpened(file);
         }
+
+        /// <summary>창 window가 놓인 순서를 반환한다. 닫힌 창이 가장 작고, 최소화한 창, 뒤에 있는 창, 앞에 있는 창 순서로 커진다.</summary>
+        private int Depth(DesktopWindow window) => window.IsOpen ? _shown.IndexOf(window) : -2;
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>
         private void ShowWindow(DesktopWindow window, string title)
@@ -360,8 +367,10 @@ namespace EyeMaze
         private void WriteDocument(string key)
         {
             RefreshReceived();
-            _title.text = Day.Text(key);
-            _body.text = Day.Text(key + ".body");
+            // 접수 기록은 눈마다 따로 있고 우편과 컴퓨터 정보는 그날의 눈이 함께 쓴다.
+            CaseDay day = key == "case.profile" ? Day : _reader.Today;
+            _title.text = day.Text(key);
+            _body.text = day.Text(key + ".body");
             if (key == "case.profile" && _identity.Confirmed)
                 _body.text += "\n\n" + string.Format(Strings.Get("case.identity.record"), _identity.OwnerName);
             _openLabel.text = Strings.Get(_handover.Pending ? "case.net" : "case.open");

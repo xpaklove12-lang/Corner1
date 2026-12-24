@@ -3707,7 +3707,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9640b54c62738cb4ab57a8331a62d0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingsWindow
-  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
   _slots:
   - _root: {fileID: 4758176907536117454}
     _picture: {fileID: 5608975285973154693}
@@ -3736,6 +3735,7 @@ MonoBehaviour:
   _picture: {fileID: 7183358564497760249}
   _fit: {fileID: 721317961267762353}
   _zoom: 2
+  _title: {fileID: 6061011310224866100}
   _name: {fileID: 7098451719228215860}
   _note: {fileID: 1363357957101686655}
   _flipLabel: {fileID: 6533546985222393200}

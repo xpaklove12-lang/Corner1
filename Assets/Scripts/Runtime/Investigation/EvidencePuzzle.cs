@@ -8,6 +8,21 @@ namespace EyeMaze
 {
     public sealed class EvidencePuzzle : MonoBehaviour, IPointerClickHandler, IScrollHandler
     {
+        /// <summary>눈 하나의 판과 판독 진행</summary>
+        private sealed class Reading
+        {
+            internal IrisDial Dial { get; set; }
+            internal int Index { get; set; }
+            internal bool Solved { get; set; }
+            internal bool Recovering { get; set; }
+            internal bool Received { get; set; }
+            internal bool Glimpsed { get; set; }
+            internal bool Finished { get; set; }
+            internal float NextAt { get; set; }
+            internal string Guide { get; set; }
+            internal string Status { get; set; }
+        }
+
         [Header("빛 연결")]
         [SerializeField] private IrisOverlay _overlay;
         [SerializeField] private IrisScope _scope;
@@ -22,37 +37,33 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _turnGlideSeconds = 0.28f;
         [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [SerializeField, Min(0.1f)] private float _passDelay = 1.4f;
-        private IrisDial _dial;
-        private int _index;
+        private readonly CaseStates<Reading> _readings = new CaseStates<Reading>();
         private int _held;
         private float _untilRepeat;
         private Vector2 _dragOrigin;
         private float _dragSteps;
-        private float _nextAt;
         private bool _dragging;
-        private bool _solved;
-        private bool _recovering;
         private bool _waitForTurnRelease;
         private int _enabledFrame;
-        private bool _received;
-        private bool _glimpsed;
-        private string _guide;
 
-        internal float DialAngle => _dial.ShownTurn(_dial.Selected) * _dial.Step;
-        internal int Ring => _dial.Selected + 1;
+        private Reading Now => _readings.Of(_reader.Day);
+        internal float DialAngle => Now.Dial.ShownTurn(Now.Dial.Selected) * Now.Dial.Step;
+        internal int Ring => Now.Dial.Selected + 1;
         internal int PlateCount => _reader.Day.Plates;
-        internal int Plate => Mathf.Min(_index + 1, PlateCount);
+        internal int Plate => Mathf.Min(Now.Index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
         internal bool CanStartReading => !Browsing && !_reader.Reading && !Finished &&
-            (!_solved || (_recovering && _index + 1 < PlateCount));
+            (!Now.Solved || (Now.Recovering && Now.Index + 1 < PlateCount));
         internal IrisScope Scope => _scope;
         internal bool InScope => _scope.InScope;
-        public bool Finished { get; private set; }
+        /// <summary>렌즈를 확대했거나 기억이 떠오르는 중이라 눈을 바꿀 수 없는지</summary>
+        internal bool Busy => InScope || _scope.IsZooming || _glimpse.IsPlaying;
+        public bool Finished => Now.Finished;
 
         void OnEnable()
         {
             _enabledFrame = Time.frameCount;
-            if (_dial == null) Restart();
+            if (Now.Dial == null) Restart();
         }
 
         void OnDisable()
@@ -67,27 +78,44 @@ namespace EyeMaze
         /// <summary>첫 판에서 시작하도록 수사 진행 상태와 그림을 초기화한다.</summary>
         public void Restart()
         {
-            Finished = false;
-            _index = 0;
+            Now.Finished = false;
+            Now.Index = 0;
             Begin();
+        }
+
+        /// <summary>바꾼 눈의 판을 돌려 둔 그대로 렌즈에 보여 준다. 처음 보는 눈이면 첫 판부터 준비한다.</summary>
+        internal void ShowCase()
+        {
+            _held = 0;
+            _dragging = false;
+            if (Now.Dial == null) Restart();
+            else _overlay.Show(Now.Dial);
+            _status.text = Strings.Get(_reader.Reading ? "case.recover" : Now.Status);
+        }
+
+        /// <summary>안내 문구 key를 지금 보는 눈의 안내로 기억하고 표시한다.</summary>
+        private void SetStatus(string key)
+        {
+            Now.Status = key;
+            _status.text = Strings.Get(key);
         }
 
         /// <summary>현재 판의 배치를 읽어 조작 상태와 안내 문구를 되돌린다.</summary>
         private void Begin()
         {
-            _dial = new IrisDial(_reader.Day.Stages[_index]);
+            Now.Dial = new IrisDial(_reader.Day.Stages[Now.Index]);
             _held = 0;
             _untilRepeat = 0f;
-            _dragging = _solved = _glimpsed = false;
-            _guide = _reader.Day.Instructions[_index];
-            _status.text = Strings.Get(_guide);
-            _overlay.Show(_dial);
+            _dragging = Now.Solved = Now.Glimpsed = false;
+            Now.Guide = _reader.Day.Instructions[Now.Index];
+            SetStatus(Now.Guide);
+            _overlay.Show(Now.Dial);
         }
 
         /// <summary>현재 판의 고리와 광선을 유지하고 장비의 렌즈로 카메라를 이동한다.</summary>
         internal void EnterScope()
         {
-            if (!isActiveAndEnabled || Browsing || _solved || InScope || _enabledFrame == Time.frameCount) return;
+            if (!isActiveAndEnabled || Browsing || Now.Solved || InScope || _enabledFrame == Time.frameCount) return;
             _waitForTurnRelease = GameInputManager.TurnKeysHeld;
             _scope.Open();
             PlayScopeOpen();
@@ -128,7 +156,7 @@ namespace EyeMaze
         /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
         private void Glimpse()
         {
-            _glimpsed = true;
+            Now.Glimpsed = true;
             if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
             _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1));
@@ -150,31 +178,31 @@ namespace EyeMaze
                 _dragging = false;
                 return;
             }
-            if (GameInputManager.ResetPlatePressed && (!_solved || Finished))
+            if (GameInputManager.ResetPlatePressed && (!Now.Solved || Finished))
             {
                 ResetPlate();
                 return;
             }
-            if (_solved)
+            if (Now.Solved)
             {
-                if (Finished || Time.unscaledTime < _nextAt) return;
-                if (_received && !_recovering)
+                if (Finished || Time.unscaledTime < Now.NextAt) return;
+                if (Now.Received && !Now.Recovering)
                 {
-                    if (!_glimpsed) Glimpse();
+                    if (!Now.Glimpsed) Glimpse();
                     if (_glimpse.Holding) return;
                     LeaveScope();
-                    _recovering = true;
+                    Now.Recovering = true;
                     _reader.Begin();
                     if (_glimpse.IsPlaying) _glimpse.Land(_route.PhotoArea);
                 }
                 if (_reader.Reading) return;
-                _recovering = false;
-                if (++_index < PlateCount) Begin();
+                Now.Recovering = false;
+                if (++Now.Index < PlateCount) Begin();
                 else
                 {
                     LeaveScope();
-                    Finished = true;
-                    _status.text = Strings.Get("case.end");
+                    Now.Finished = true;
+                    SetStatus("case.end");
                 }
                 return;
             }
@@ -192,31 +220,31 @@ namespace EyeMaze
             }
 #endif
             ReadInput();
-            if (_dial.Turning)
+            if (Now.Dial.Turning)
             {
-                _dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
-                _overlay.Show(_dial);
+                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
+                _overlay.Show(Now.Dial);
             }
-            if (_dragging || _dial.Turning) return;
-            _dial.Settle(true);
-            if (_dial.Complete)
+            if (_dragging || Now.Dial.Turning) return;
+            Now.Dial.Settle(true);
+            if (Now.Dial.Complete)
             {
                 CompletePlate();
                 return;
             }
-            if (_index == 0) GuideFirstPlate();
-            if (_dial.Stage.HasPrism && _dial.Stage.HasDeflector) GuideRefraction();
+            if (Now.Index == 0) GuideFirstPlate();
+            if (Now.Dial.Stage.HasPrism && Now.Dial.Stage.HasDeflector) GuideRefraction();
         }
 
         /// <summary>현재 판을 완료하고 사진 수신 여부와 대기 시간에 따라 안내 문구와 다음 진행 시점을 설정한다.</summary>
         private void CompletePlate()
         {
-            _solved = true;
+            Now.Solved = true;
             GameSound.Play(SoundCue.ScopeSolved);
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
-            _received = _reader.Receive(Plate);
-            _nextAt = Time.unscaledTime + _passDelay;
-            _status.text = Strings.Get(_received ? "case.link" : "case.continuePlate");
+            Now.Received = _reader.Receive(Plate);
+            Now.NextAt = Time.unscaledTime + _passDelay;
+            SetStatus(Now.Received ? "case.link" : "case.continuePlate");
         }
 
         void OnApplicationFocus(bool focused)
@@ -242,7 +270,7 @@ namespace EyeMaze
             }
             bool inward = GameInputManager.SelectInnerPressed;
             bool outward = GameInputManager.SelectOuterPressed;
-            if (inward != outward) Select(_dial.Selected + (inward ? 1 : -1));
+            if (inward != outward) Select(Now.Dial.Selected + (inward ? 1 : -1));
             bool left = GameInputManager.TurnLeft;
             bool right = GameInputManager.TurnRight;
             int direction = left == right ? 0 : right ? 1 : -1;
@@ -269,14 +297,14 @@ namespace EyeMaze
             Vector2 point = BoardPoint(mouse.position.ReadValue());
             if (mouse.leftButton.wasPressedThisFrame)
             {
-                int ring = _dial.RingAt(point.magnitude);
+                int ring = Now.Dial.RingAt(point.magnitude);
                 if (ring < 0) return;
                 Select(ring);
                 _dragSteps = 0f;
             }
             else if (point.sqrMagnitude > 0.001f && _dragOrigin.sqrMagnitude > 0.001f)
             {
-                _dragSteps -= Vector2.SignedAngle(_dragOrigin, point) / _dial.Step;
+                _dragSteps -= Vector2.SignedAngle(_dragOrigin, point) / Now.Dial.Step;
                 int delta = Mathf.RoundToInt(_dragSteps);
                 if (delta != 0) Rotate(delta, SoundCue.ScopeRingDrag);
                 _dragSteps -= delta;
@@ -288,48 +316,48 @@ namespace EyeMaze
         /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
         private void GuideRefraction()
         {
-            string next = _reader.Day.Instructions[_index];
-            if (_dial.Rays[0].Split)
-                next = _dial.Lit[0] && _dial.Lit[2] ? "case.refract.turn" : "case.refract.sides";
-            if (next == _guide) return;
-            _guide = next;
-            _status.text = Strings.Get(next);
+            string next = _reader.Day.Instructions[Now.Index];
+            if (Now.Dial.Rays[0].Split)
+                next = Now.Dial.Lit[0] && Now.Dial.Lit[2] ? "case.refract.turn" : "case.refract.sides";
+            if (next == Now.Guide) return;
+            Now.Guide = next;
+            SetStatus(next);
         }
 
         /// <summary>첫 판에서 빛의 도달 거리와 표적 상태를 읽고 고리 전환과 가림막 안내를 갱신한다.</summary>
         private void GuideFirstPlate()
         {
             string next = _reader.Day.Instructions[0];
-            for (int i = 0; i < _dial.RayCount; i++)
+            for (int i = 0; i < Now.Dial.RayCount; i++)
             {
-                IrisBeamPath ray = _dial.Rays[i];
+                IrisBeamPath ray = Now.Dial.Rays[i];
                 if (ray.Target >= 0)
                 {
-                    next = _dial.Selected == i ? "case.brief.second" : "case.brief.aim";
+                    next = Now.Dial.Selected == i ? "case.brief.second" : "case.brief.aim";
                     break;
                 }
                 if (ray.End.sqrMagnitude < (IrisDial.GOAL - .01f) * (IrisDial.GOAL - .01f))
                     next = "case.brief.wall";
             }
-            if (next == _guide) return;
-            _guide = next;
-            _status.text = Strings.Get(_guide);
+            if (next == Now.Guide) return;
+            Now.Guide = next;
+            SetStatus(Now.Guide);
         }
 
         /// <summary>선택 키를 누르면 현재 판의 다음 고리로 이동한다.</summary>
         internal void NextRing()
         {
-            if (!_solved && !_dragging && !_scope.IsZooming)
+            if (!Now.Solved && !_dragging && !_scope.IsZooming)
             {
                 EnterScope();
-                Select((_dial.Selected + 1) % _dial.Stage.Layout.RingCount);
+                Select((Now.Dial.Selected + 1) % Now.Dial.Stage.Layout.RingCount);
             }
         }
 
         /// <summary>다이얼 회전 방향 direction으로 현재 고리를 한 칸 움직인다.</summary>
         internal void Turn(int direction)
         {
-            if (_solved || _dragging || _scope.IsZooming || direction == 0) return;
+            if (Now.Solved || _dragging || _scope.IsZooming || direction == 0) return;
             EnterScope();
             Rotate(direction, SoundCue.ScopeRingStep);
         }
@@ -338,7 +366,7 @@ namespace EyeMaze
         internal void ResetPlate()
         {
             if (Finished) Restart();
-            else if (!_solved) Begin();
+            else if (!Now.Solved) Begin();
             else return;
             GameSound.Play(SoundCue.ScopeReset);
         }
@@ -346,19 +374,19 @@ namespace EyeMaze
         /// <summary>선택한 고리의 목표 위치에 steps를 더하고 조작 방식에 맞는 고리 회전음 cue를 재생한다.</summary>
         private void Rotate(int steps, SoundCue cue)
         {
-            _dial.Turn(steps);
+            Now.Dial.Turn(steps);
             GameSound.Play(cue);
         }
 
         /// <summary>ring을 판 범위로 제한하고 선택이 바뀌면 고리 표시와 반복 입력을 초기화한다.</summary>
         private void Select(int ring)
         {
-            int previous = _dial.Selected;
-            _dial.Select(ring);
-            if (_dial.Selected == previous) return;
+            int previous = Now.Dial.Selected;
+            Now.Dial.Select(ring);
+            if (Now.Dial.Selected == previous) return;
             _held = 0;
             GameSound.Play(SoundCue.ScopeRingPick);
-            _overlay.Show(_dial);
+            _overlay.Show(Now.Dial);
         }
     }
 }

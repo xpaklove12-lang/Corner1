@@ -41,6 +41,7 @@ namespace EyeMaze
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
+        internal bool Searching => _candidates.Searching;
         internal bool Mapping => _workspace.activeSelf;
         internal int Slot => _route.CurrentSlot;
 
@@ -78,6 +79,13 @@ namespace EyeMaze
         {
             _route.Restore(slot);
             if (mapping != Mapping) SetMap(mapping);
+        }
+
+        /// <summary>바꾼 눈의 사진과 지도로 화면을 비워 다시 준비한다.</summary>
+        internal void ShowCase()
+        {
+            _summary.text = "";
+            _route.ShowCase();
         }
 
         /// <summary>수색 결과가 나왔을 때 열려 있는 사진 창의 지도와 사진 도구를 결과에 맞춘다.</summary>

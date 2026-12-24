@@ -1,0 +1,247 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
+  m_Name: CaseDayTrial
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
+  _number: 03-1111
+  _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
+  _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _others:
+  - {fileID: 11400000, guid: 309f1eda7a7eb52479d402a97b14cbb3, type: 2}
+  _textPrefix: 
+  _replies: 5
+  _plates: 3
+  _instructions:
+  - case.one
+  - case.cross
+  - case.two
+  - case.spectrum
+  - case.three
+  - case.refract
+  _stages:
+  - _layout:
+      _sectors: 12
+      _rings:
+      - _gaps: 
+        _walls: 04000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 03000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 0
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
+        _sector: 2
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 0900000004000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+  - _layout:
+      _sectors: 12
+      _rings:
+      - _gaps: 
+        _walls: 010000000500000007000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 00000000030000000a000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 000000000300000006000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 0
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
+        _sector: 8
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 2
+        _sector: 7
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 080000000b00000004000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+  - _layout:
+      _sectors: 24
+      _rings:
+      - _gaps: 
+        _walls: 060000000f0000001500000001000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 02000000060000000a0000001000000014000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 070000001400000002000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 11
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 150000000100000005000000
+    _prismSector: 11
+    _prismSpread: 4
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+  - _layout:
+      _sectors: 24
+      _rings:
+      - _gaps: 
+        _walls: 080000000d0000001300000001000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 02000000070000000c0000001300000016000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 01000000060000000e000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 10
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 0d0000001300000001000000
+    _prismSector: 23
+    _prismSpread: 6
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+  - _layout:
+      _sectors: 12
+      _rings:
+      - _gaps: 
+        _walls: 0400000008000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 010000000700000000000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 0100000005000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 10
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
+        _sector: 5
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 2
+        _sector: 9
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 020000000800000005000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 2
+    _deflectorSector: 10
+    _exitOffset: 2
+  - _layout:
+      _sectors: 24
+      _rings:
+      - _gaps: 
+        _walls: 00000000050000000b0000001000000014000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 01000000070000000b0000001300000015000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 010000000b0000000f00000016000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 8
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 130000001600000005000000
+    _prismSector: 8
+    _prismSpread: 5
+    _deflectorRing: 1
+    _deflectorSector: 4
+    _exitOffset: -2
+  _groups: 1
+  _frames:
+  - _flag: case_lock
+    _photos:
+    - _photo: {fileID: 2800000, guid: 232b5de197854dd4fbdb005bd139322a, type: 3}
+      _center: {x: 0.32, y: 0.5}
+      _zoom: 1
+    - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+    - _photo: {fileID: 2800000, guid: 25fc220c9549b284b82906047bebdefd, type: 3}
+      _center: {x: 0.5, y: 0.64}
+      _zoom: 1
+    _point: {x: 237, y: 60}
+  - _flag: case_gate
+    _photos:
+    - _photo: {fileID: 2800000, guid: f007abc6d4e0c394cad662c36440dfe2, type: 3}
+      _center: {x: 0.45, y: 0.405}
+      _zoom: 2.45
+    - _photo: {fileID: 2800000, guid: 99f764208e954ec44aa647a012fea4f8, type: 3}
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+    - _photo: {fileID: 2800000, guid: fdb4315651e89b04bbd5d3b0e9e3e05b, type: 3}
+      _center: {x: 0.52, y: 0.46}
+      _zoom: 1.65
+    _point: {x: 134, y: 21}
+  - _flag: case_ticket
+    _photos:
+    - _photo: {fileID: 2800000, guid: 70618c819968b924fbb79d599aa4d1dc, type: 3}
+      _center: {x: 0.6666, y: 0.5}
+      _zoom: 1
+    - _photo: {fileID: 2800000, guid: 886f99f1f79c5ee4ca23d949ea3185a1, type: 3}
+      _center: {x: 0.5, y: 0.5}
+      _zoom: 1
+    - _photo: {fileID: 2800000, guid: 694b8a22ed7f2014e9dc68ce27137598, type: 3}
+      _center: {x: 0.5, y: 0.747}
+      _zoom: 1
+    _point: {x: 38, y: 65}
+  _belongings: []

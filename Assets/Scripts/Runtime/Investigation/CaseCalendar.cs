@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 namespace EyeMaze
@@ -10,24 +12,55 @@ namespace EyeMaze
 
         // 씬을 다시 불러도 남는 오늘의 번호. 제목 화면을 거치지 않았으면 정해지지 않은 상태다.
         private static int _today = NOT_STARTED;
+        // 오늘 맡은 눈 가운데 지금 보는 눈의 번호.
+        private static int _case;
 
         [Header("날짜 순서")]
         [SerializeField] private CaseDay[] _days = new CaseDay[0];
         [Tooltip("수사실 씬만 열어 재생할 때 시작할 날. 제목 화면에서 시작하면 늘 1일차다")]
         [SerializeField, Min(1)] private int _startDay = 1;
+        [Tooltip("수사실 씬만 열어 재생할 때 날짜 순서 대신 열어 볼 날. 마치면 1일차로 이어진다. 평소에는 비워 둔다")]
+        [SerializeField] private CaseDay _trialDay;
 
         private int Index => _today == NOT_STARTED ? Mathf.Clamp(_startDay, 1, _days.Length) - 1 : _today;
-        internal CaseDay Today => _days[Index];
-        internal bool HasNext => Index + 1 < _days.Length;
+        private bool OnTrial => _today == NOT_STARTED && _trialDay != null;
+        /// <summary>오늘의 첫 사건. 날짜와 인계처럼 그날의 눈이 함께 쓰는 글은 여기서 읽는다</summary>
+        internal CaseDay Today => OnTrial ? _trialDay : _days[Index];
+        /// <summary>오늘 맡은 사건 가운데 지금 보는 사건</summary>
+        internal CaseDay Current => CaseAt(_case);
+        internal int CaseIndex => _case;
+        internal int CaseCount => Today.Others.Length + 1;
+        internal bool HasNext => OnTrial || Index + 1 < _days.Length;
+
+        /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
+        internal event Action CaseChanged;
 
         /// <summary>에디터에서 재생할 때마다 오늘의 번호를 정해지지 않은 상태로 되돌린다.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => _today = NOT_STARTED;
+        private static void ResetStatics()
+        {
+            _today = NOT_STARTED;
+            _case = 0;
+        }
 
         /// <summary>새 게임을 시작할 때 오늘을 1일차로 되돌린다.</summary>
-        internal static void ResetForNewGame() => _today = 0;
+        internal static void ResetForNewGame() => _today = _case = 0;
 
-        /// <summary>오늘을 다음 날로 넘긴다.</summary>
-        internal void Advance() => _today = Index + 1;
+        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다.</summary>
+        internal void Advance()
+        {
+            _today = OnTrial ? 0 : Index + 1;
+            _case = 0;
+        }
+
+        /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>
+        internal CaseDay CaseAt(int index) => index == 0 ? Today : Today.Others[index - 1];
+
+        /// <summary>지금 보는 사건을 순서 index의 사건으로 바꾸고 알린다.</summary>
+        internal void SelectCase(int index)
+        {
+            _case = index;
+            CaseChanged?.Invoke();
+        }
     }
 }

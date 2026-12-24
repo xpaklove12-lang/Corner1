@@ -4030,6 +4030,26 @@ MonoBehaviour:
     m_Localized: "<color=#FFCF7D>[ A ]</color> Zoom"
     m_Metadata:
       m_Items: []
+  - m_Id: 291043612143616
+    m_Localized: "Scanning"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280960
+    m_Localized: "Searching"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280961
+    m_Localized: "Identifying"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280962
+    m_Localized: "Done"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280963
+    m_Localized: "Identified"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

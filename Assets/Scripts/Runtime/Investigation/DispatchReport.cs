@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -31,7 +33,8 @@ namespace EyeMaze
         private string _actionKey;
         private Step _step;
         private bool _found;
-        private bool _reconsidered;
+        // 위치를 다시 정하기로 하고 아직 다시 보고하지 않은 사건들.
+        private readonly HashSet<CaseDay> _reconsidered = new HashSet<CaseDay>();
         private float _next;
         private int _handledFrame = -1;
 
@@ -83,9 +86,8 @@ namespace EyeMaze
             _step = Step.Check;
             gameObject.SetActive(true);
             _messenger.AppendReply("case.operation.report", _district);
-            if (_reconsidered) AskDeploy();
+            if (_reconsidered.Remove(_reader.Day)) AskDeploy();
             else Analyst("check", () => Prompt(Step.Check, "agree", "send"));
-            _reconsidered = false;
         }
 
         /// <summary>강연수가 현재 구역으로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
@@ -96,7 +98,7 @@ namespace EyeMaze
         {
             if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
-            _reconsidered = true;
+            _reconsidered.Add(_reader.Day);
             _messenger.AppendReply("case.operation.reconsider", _district);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);

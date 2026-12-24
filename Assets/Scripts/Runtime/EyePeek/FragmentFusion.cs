@@ -359,6 +359,13 @@ namespace EyeMaze
             if (!_made.Contains(_steps[step].Result)) _made.Add(_steps[step].Result);
         }
 
+        /// <summary>얻은 결론을 비우고 앞에서부터 steps개 차례만 합친 것으로 바꾼다.</summary>
+        internal void RestoreMade(int steps)
+        {
+            _made.Clear();
+            for (int i = 0; i < steps; i++) MarkMade(i);
+        }
+
         /// <summary>
         /// 조합 차례의 재료 조각 플래그들을 돌려준다.
         /// step 번호를 사용하며, 재료 목록을 반환한다.

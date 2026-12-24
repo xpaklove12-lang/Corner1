@@ -1,0 +1,49 @@
+using UnityEngine;
+
+namespace EyeMaze
+{
+    /// <summary>하루에 눈이 여럿이면 지금 수사할 눈을 바꾸고 사진, 지도, 신원 확인, 옵토그래퍼와 메신저를 그 눈에 맞춘다.</summary>
+    public sealed class CaseSwitch : MonoBehaviour
+    {
+        [Header("사건")]
+        [SerializeField] private CaseCalendar _calendar;
+
+        [Header("눈에 맞춰 바뀌는 장비와 창")]
+        [SerializeField] private EvidencePuzzle _puzzle;
+        [SerializeField] private EvidenceReader _reader;
+        [SerializeField] private IdentityWindow _identity;
+        [SerializeField] private CaseMessenger _messenger;
+        [SerializeField] private CaseHandover _handover;
+        [SerializeField] private CaseDesktop _desktop;
+
+        internal int Count => _calendar.CaseCount;
+        internal int Index => _calendar.CaseIndex;
+        // 연출이나 보고가 끝나기 전에 눈이 바뀌면 결과가 다른 눈에 남으므로 그동안은 바꾸지 못하게 한다.
+        internal bool Locked => !_handover.LensReady || _messenger.InBriefing || _reader.Searching || _identity.Busy || _puzzle.Busy;
+
+        /// <summary>번호 index의 눈으로 바꾸고 모든 화면에 그 눈의 진행 상태를 되살린다. 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>
+        internal void Select(int index)
+        {
+            if (index == Index || Locked) return;
+            bool open = _reader.Leave();
+            _calendar.SelectCase(index);
+            _reader.Enter(open);
+            _puzzle.ShowCase();
+            _identity.ShowCase();
+            _messenger.ShowCase();
+            _desktop.UpdateDocument();
+        }
+
+        /// <summary>번호 index의 눈 주인 이름표를 반환한다.</summary>
+        internal string NameOf(int index) => _calendar.CaseAt(index).Victim;
+
+        /// <summary>번호 index의 눈이 어느 단계까지 왔는지 나타내는 문구 key를 반환한다.</summary>
+        internal string StageOf(int index)
+        {
+            CaseDay day = _calendar.CaseAt(index);
+            if (_identity.IsConfirmed(day)) return "case.tab.done";
+            if (_reader.IsFound(day)) return "case.tab.identity";
+            return _reader.HasAllPhotos(day) ? "case.tab.search" : "case.tab.reading";
+        }
+    }
+}

@@ -58,6 +58,10 @@ namespace EyeMaze
         [Tooltip("사진 기록과 출동 기록의 제목과 본문")]
         [SerializeField] private FlagDefinitions _records;
 
+        [Header("같은 날의 다른 눈")]
+        [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
+        [SerializeField] private CaseDay[] _others = new CaseDay[0];
+
         [Header("글")]
         [Tooltip("이 날에만 쓰는 문구 key의 앞부분. 점까지 적는다(예: day2.). 이 말을 붙인 key가 표에 없으면 원래 key의 글을 쓴다. 비우면 늘 원래 key를 쓴다")]
         [SerializeField] private string _textPrefix = "";
@@ -83,6 +87,9 @@ namespace EyeMaze
         internal string Number => _number;
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
+        internal CaseDay[] Others => _others;
+        /// <summary>사진 창의 기록과 눈을 고르는 단추에 나오는 눈 주인의 이름표</summary>
+        internal string Victim => Text("caseclue." + _frames[0].Flag + ".title");
         internal int Replies => _replies;
         internal int Plates => Mathf.Min(_stages.Length, _plates);
         internal string[] Instructions => _instructions;

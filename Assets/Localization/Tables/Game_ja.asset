@@ -4030,6 +4030,26 @@ MonoBehaviour:
     m_Localized: "<color=#FFCF7D>[ A ]</color> \u62e1\u5927"
     m_Metadata:
       m_Items: []
+  - m_Id: 291043612143616
+    m_Localized: "\u5224\u8AAD\u4E2D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280960
+    m_Localized: "\u635C\u7D22\u4E2D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280961
+    m_Localized: "\u8EAB\u5143\u78BA\u8A8D\u4E2D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280962
+    m_Localized: "\u5B8C\u4E86"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280963
+    m_Localized: "\u8EAB\u5143\u78BA\u8A8D\u6E08\u307F"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
