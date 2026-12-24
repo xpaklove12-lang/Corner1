@@ -59,6 +59,7 @@ namespace EyeMaze
         {
             if (data.button != PointerEventData.InputButton.Left) return;
             data.eligibleForClick = false;
+            CrtPointer.BeginDrag(data);
             _dragging = true;
             _offset = _rect.anchoredPosition - PointOf(data.pointerPressRaycast.screenPosition, data);
             foreach (DesktopIcon icon in _desktop.GetComponentsInChildren<DesktopIcon>())

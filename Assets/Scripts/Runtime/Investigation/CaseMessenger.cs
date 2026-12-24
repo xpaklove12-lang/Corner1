@@ -95,6 +95,7 @@ namespace EyeMaze
 
         internal IReadOnlyList<string> ReceivedDocuments => _documents;
         internal bool AutopsyReceived => _received.Contains(AUTOPSY);
+        internal bool Transferring => _handover.ReceivingLens || _transfer != Transfer.Idle;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
