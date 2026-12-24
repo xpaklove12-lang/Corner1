@@ -117,6 +117,10 @@ namespace EyeMaze
         private float _muteTarget = 1f;
         // 게임이 깔리는 소리를 줄여 둔 단계. 그동안 새로 까는 소리도 그 단계의 음량으로 시작한다.
         private LoopDim _dim;
+        // 어두워지는 장면에서 깔리는 소리 전체에 곱하는 배율과 그 목표, 초당 변화
+        private float _hush = 1f;
+        private float _hushTarget = 1f;
+        private float _hushSpeed;
         // 이벤트가 음악인지 경로로 판정한 기록
         private readonly Dictionary<string, bool> _musicEvents = new Dictionary<string, bool>();
         // 한 누름에 함께 난 것으로 보는 시간 추가
@@ -188,6 +192,7 @@ namespace EyeMaze
             if (_lineCutAt > 0f && now >= _lineCutAt) CutSceneLineSound(false);
             float realDt = Time.unscaledDeltaTime;
             _mute = Mathf.MoveTowards(_mute, _muteTarget, realDt / MUTE_SECONDS);
+            _hush = Mathf.MoveTowards(_hush, _hushTarget, _hushSpeed * PauseClock.DeltaTime);
             TickVoices(_cueVoices, PauseClock.DeltaTime, realDt);
             TickVoices(_loopVoices, PauseClock.DeltaTime, realDt);
             TickVoices(_boxVoices, PauseClock.DeltaTime, realDt);
@@ -424,6 +429,19 @@ namespace EyeMaze
                 if (seconds > 0f) v.DimSpeed = Mathf.Abs(v.DimTarget - v.Dim) / seconds;
                 else v.Dim = v.DimTarget;
             }
+        }
+
+        /// <summary>
+        /// 코드가 깐 깔리는 소리 전체를 level 배율까지 seconds초 동안 가라앉히거나 되돌린다. 이미 그 배율로 가는 중이면 아무것도 하지 않는다.
+        /// level과 seconds를 사용하며, _hush와 그 목표, 초당 변화를 바꾼다.
+        /// </summary>
+        public void HushLoops(float level, float seconds)
+        {
+            level = Mathf.Clamp01(level);
+            if (_hushTarget == level) return;
+            _hushTarget = level;
+            if (seconds > 0f) _hushSpeed = Mathf.Abs(level - _hush) / seconds;
+            else _hush = level;
         }
 
         /// <summary>
@@ -683,7 +701,13 @@ namespace EyeMaze
             // 앞 씬 줄의 소리 자리가 새 씬의 상자 소리를 줄 소리로 받지 않게 닫도록 추가
             CloseLineSlot();
             // 상자가 씬 기본 소리로 깐 소리도 각자 정한 잦아드는 시간으로 줄이도록 StopFade를 씀
-            foreach (Voice v in _loopVoices) FadeOut(v, v.StopFade);
+            foreach (Voice v in _loopVoices)
+            {
+                // 가라앉혀 둔 배율을 앞 씬 소리에 넣어 두어, 배율을 되돌려도 그 소리가 다시 커지지 않게 한다.
+                if (v.HasLoop) v.Base *= _hush;
+                FadeOut(v, v.StopFade);
+            }
+            _hush = _hushTarget = 1f;
             // 상자가 건 소리도 앞 씬의 소리라 각자의 시간으로 잦아들게 하고, 미리보기 소리는 바로 줄여 끈다.
             foreach (Voice v in _boxVoices) FadeOut(v, v.Preview ? PREVIEW_STOP_FADE_SECONDS : v.StopFade);
             _muteTarget = 1f;
@@ -818,14 +842,15 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 소리 하나에 곱할 배율을 구한다. 음악은 대사 동안 줄이기 배율을, 게임 쪽 깔리는 소리와 상자 소리는 미리보기 가림 배율을 곱한다.
-        /// v, _duckGame, _duckPreview, _mute를 사용하며, 배율을 반환한다.
+        /// 소리 하나에 곱할 배율을 구한다. 음악은 대사 동안 줄이기 배율을, 게임 쪽 깔리는 소리와 상자 소리는 미리보기 가림 배율을, 코드가 깐 소리는 어두워지는 장면의 배율을 곱한다.
+        /// v, _duckGame, _duckPreview, _mute, _hush를 사용하며, 배율을 반환한다.
         /// </summary>
         private float GainFactor(Voice v)
         {
             float factor = v.Hide * v.Dim;
             if (v.Music) factor *= v.Preview ? _duckPreview : _duckGame;
             if (!v.Preview && (v.Looping || v.Box)) factor *= _mute;
+            if (v.HasLoop) factor *= _hush;
             return factor;
         }
 
