@@ -27,7 +27,6 @@ namespace EyeMaze
         private float _seatFov;
         private View _current;
         private View _destination;
-        private View _returnView;
         private float _elapsed;
         private Vector3 _startPosition;
         private Quaternion _startRotation;
@@ -298,12 +297,11 @@ namespace EyeMaze
             MoveTo(_current == View.Seat ? View.Device : View.Seat);
         }
 
-        /// <summary>사진이나 창을 열 때 이전 구도를 보관하고 팀의 단말 화면과 열람 기능을 활성화한다.</summary>
+        /// <summary>사진이나 창을 열 때 모니터로 이동하고 도착하면 단말 입력과 기록 열람을 활성화한다.</summary>
         internal void UseComputer()
         {
             if (_current != View.Monitor)
             {
-                _returnView = _current;
                 if (_puzzle.InScope) _puzzle.Scope.ResetZoom();
                 MoveTo(View.Monitor);
                 return;
@@ -313,19 +311,18 @@ namespace EyeMaze
             _browser.enabled = true;
         }
 
-        /// <summary>현재 위치를 기억하고 모니터 앞으로 이동해 인계 또는 열려 있던 창을 복원한다.</summary>
+        /// <summary>카메라가 멈춰 있고 렌즈와 단말이 닫혀 있으면 모니터 앞으로 이동한다.</summary>
         public void Communicate()
         {
             if (_current != _destination || _puzzle.InScope || DesktopReady) return;
-            _returnView = _current;
             MoveTo(View.Monitor);
         }
 
-        /// <summary>openScope가 참이면 렌즈 앞에 현재 판을 표시하고 그 외에는 이전 구도로 돌아간다.</summary>
+        /// <summary>단말 입력을 끄고 openScope가 참이면 판독 렌즈로, 거짓이면 책상 전경으로 이동한다.</summary>
         internal void Resume(bool openScope = false)
         {
             _screenInput.enabled = false;
-            MoveTo(openScope ? View.Scope : _returnView);
+            MoveTo(openScope ? View.Scope : View.Seat);
         }
     }
 }

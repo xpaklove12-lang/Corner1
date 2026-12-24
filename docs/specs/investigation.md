@@ -8,14 +8,15 @@
 
 ```mermaid
 flowchart TD
-    A[수사실 착석 CASE-01] <-->|Enter / Esc| B[책상]
+    A[책상 전경 CASE-01] <-->|Enter / Esc| B[옵토그래퍼 앞]
     A <-->|모니터 클릭 / Esc| PC[전체 화면 바탕 화면]
-    B <-->|모니터 클릭 / Esc| PC
+    B -->|모니터 클릭| PC
     PC -->|첫 접속| J[강연수의 인계 CASE-05]
     J -->|수정체 파일 열기| C[눈 판독 한 판]
     C -->|마음의 소리 CASE-19| P[새 사진 열람 CASE-04]
     P <-->|지도 확대| G[후보 고르기 CASE-21]
-    P -->|세 판을 마치기 전| C
+    P -->|다음 판독| C
+    P -->|Esc| A
     G -->|후보를 골라 파견| R[강연수와 출동 협의 CASE-07]
     R -->|위치 다시 정하기 CASE-18| G
     R -->|틀린 구역| X[헛걸음 CASE-09]
@@ -40,7 +41,7 @@ flowchart TD
 
 - 착석 화면에서는 옵토그래퍼 본체와 모니터 외장에 번갈아 반사광이 스친다. 외곽선과 반사광은 3D 모델 표면에서 카메라 후처리를 함께 받는다. 마우스를 올리면 빈티지 오렌지색(`#E89852`) 윤곽과 행동 안내가 나오고 Alt를 누르는 동안 조작 가능한 대상을 함께 표시한다. 장비에 다가가면 렌즈가 안내 대상이 된다. 단말 사용과 카메라 이동, 홍채 확대 중에는 책상 안내를 숨긴다. 시스템의 Transform 바로 아래에 있는 Desk Highlight Settings에서 반사광과 아웃라인을 각각 켜고 끌 수 있다. 두 효과를 꺼도 클릭과 행동 안내는 유지된다. 두 장비의 반사광 색상과 불투명도, 강도, 빛 띠 폭, 반복 주기, 지속 시간, 외곽선 색과 두께, Alt 표시 불투명도 배율을 조절한다.
 - Enter 또는 장비 클릭으로 다가간다. Esc로 같은 자리의 전경으로 복귀한다. 이동 조작은 없다. 대화와 판독 진행 상태는 자리를 옮겨 보아도 유지된다.
-- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 작업 표시줄은 CRT 안쪽 가장자리까지 채우고, 열린 창은 같은 유리면에 계속 표시된다. Esc로 나가면 컴퓨터를 열기 전의 책상 구도에 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
+- 착석한 자리나 가까이에서 오른쪽 모니터를 누르면 카메라가 CRT 유리면으로 다가간다. 바탕 화면과 작업 표시줄은 CRT 안쪽 가장자리까지 채우고, 열린 창은 같은 유리면에 계속 표시된다. 컴퓨터에서 Esc로 나가면 모니터와 장비가 함께 보이는 책상 전경으로 돌아온다. 열어 둔 창은 그대로 남아 다시 들어오면 이어진다.
 - 수정체를 열거나 사진 확인 후 다음 판을 받으면 카메라가 실제 렌즈까지 한 번에 다가간다. 진행 중인 판으로 돌아올 때도 도착 즉시 고리를 조작한다. 이때 A는 첫 입력부터 고리를 돌린다.
 - Esc로 직접 축소하면 장비 구도를 유지한다. 렌즈 클릭이나 A, Enter로 다시 확대해도 고리 각도가 유지된다. 수동 확대에 쓴 키는 놓은 뒤부터 회전에 쓴다.
 - Unity 에디터에서만 렌즈를 확대한 뒤 홍채 퍼즐을 푸는 동안 F1로 현재 판을 완료할 수 있다. 사진은 정답을 맞혔을 때와 똑같이 받는다.
@@ -64,6 +65,7 @@ flowchart TD
 판독 결과는 자동으로 같은 컴퓨터에 보관한다. 사진 창이 맨 앞일 때 Enter로 현재 진행 단추를 누른다. 다음 판독, 후보 검색, 지도 확대, 수사팀 파견과 닫기에 같은 키를 쓴다.
 
 - 첫 판을 풀면 사건 기록이 컴퓨터 기록에 추가되고 사진 창이 열린다. 그 뒤 받은 사진은 같은 기록에 더해진다. 시신을 찾으면 출동 기록도 저장된다.
+- 판독 직후 자동으로 열린 사진 창에서도 Esc 한 번으로 책상 전경에 돌아간다. 컴퓨터를 다시 열어 "다음 판독"을 선택하면 다음 퍼즐의 렌즈로 이동한다.
 - 바탕 화면의 수사 사진 아이콘이나 책상에서 Tab으로 보관한 파일을 연다. 받은 사진이 없으면 수신 대기 화면과 닫기 단추가 보인다. A/D, 좌우 방향키 또는 마우스로 선택하고 Tab 또는 Esc로 책상에 복귀한다. 다시 열면 보던 사진과 지도가 이어지고, 새 기록이 왔으면 새 기록이 보인다.
 - 열람 중에는 고리 조작을 막는다. 동일한 단서와 결론은 중복 저장되지 않는다.
 
@@ -310,7 +312,7 @@ flowchart TD
 |---|---|
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.T`, `GameInputManager.r`, `GameInputManager.y`, `GameInputManager.E`, `GameInputManager.n`, `GameInputManager.t`, `GameInputManager.e`, `GameInputManager.r`, `GameInputManager.S`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.p`, `GameInputManager.e`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.L`, `GameInputManager.e`, `GameInputManager.f`, `GameInputManager.t`, `GameInputManager. `, `GameInputManager.T`, `GameInputManager.u`, `GameInputManager.r`, `GameInputManager.n`, `GameInputManager.R`, `GameInputManager.i`, `GameInputManager.g`, `GameInputManager.h`, `GameInputManager.t`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
 | CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show` |
-| CASE-03 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.N`, `GameInputManager.e`, `GameInputManager.x`, `GameInputManager.t`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `EvidenceReader.Receive`, `EvidenceReader.Confirm` |
+| CASE-03 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `GameInputManager. `, `GameInputManager.N`, `GameInputManager.e`, `GameInputManager.x`, `GameInputManager.t`, `GameInputManager.R`, `GameInputManager.e`, `GameInputManager.c`, `GameInputManager.o`, `GameInputManager.r`, `GameInputManager.d`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.v`, `GameInputManager.i`, `GameInputManager.o`, `GameInputManager.u`, `GameInputManager.s`, `GameInputManager.C`, `GameInputManager.h`, `GameInputManager.a`, `GameInputManager.t`, `GameInputManager.P`, `GameInputManager.r`, `GameInputManager.e`, `GameInputManager.s`, `GameInputManager.s`, `GameInputManager.e`, `GameInputManager.d`, `CaseHandover.ReceivePage`, `CaseHandover.Advance`, `EvidencePuzzle.GuideFirstPlate` |
 | CASE-06 | `PhotoInvestigation.CanContinue`, `PhotoInvestigation.Refresh` |

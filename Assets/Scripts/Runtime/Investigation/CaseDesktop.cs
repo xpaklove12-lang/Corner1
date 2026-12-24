@@ -345,11 +345,7 @@ namespace EyeMaze
             {
                 if (_handover.Pending) OpenMessenger();
                 else if (_reader.Reading) OpenPhotos();
-                else
-                {
-                    LeaveFiles();
-                    _station.Resume(openScope: true);
-                }
+                else OpenScope();
                 return;
             }
             _documentIndex = index;
@@ -406,13 +402,20 @@ namespace EyeMaze
         public void Close()
         {
             LeaveFiles();
-            _closedFrame = Time.frameCount;
             _station.Resume();
+        }
+
+        /// <summary>수정체 열기나 다음 판독을 선택하면 단말 열람을 멈추고 판독 렌즈로 이동한다.</summary>
+        internal void OpenScope()
+        {
+            LeaveFiles();
+            _station.Resume(openScope: true);
         }
 
         /// <summary>책상의 조작이 막히지 않게 메뉴를 닫고 사진 창의 열람을 멈춘다. 보던 자리는 사진 창이 기억한다.</summary>
         private void LeaveFiles()
         {
+            _closedFrame = Time.frameCount;
             HideMenu();
             _reader.HideFiles();
         }

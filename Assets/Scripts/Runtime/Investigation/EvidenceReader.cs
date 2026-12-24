@@ -261,7 +261,7 @@ namespace EyeMaze
                 ShowFiles();
                 _desktop.Dispatch(_search.District);
             }
-            else if (reading) _desktop.Close();
+            else if (reading) _desktop.OpenScope();
             else _desktop.CloseWindow();
         }
     }
