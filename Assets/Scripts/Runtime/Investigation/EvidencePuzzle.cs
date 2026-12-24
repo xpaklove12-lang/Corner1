@@ -20,7 +20,6 @@ namespace EyeMaze
             internal bool Glimpsed { get; set; }
             internal bool Finished { get; set; }
             internal float NextAt { get; set; }
-            internal LocalizedString Guide { get; set; }
             internal LocalizedString Status { get; set; }
         }
 
@@ -29,11 +28,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textRecover;
         [SerializeField] private LocalizedString _textLink;
         [SerializeField] private LocalizedString _textContinuePlate;
-        [SerializeField] private LocalizedString _textRefractTurn;
-        [SerializeField] private LocalizedString _textRefractSides;
-        [SerializeField] private LocalizedString _textBriefSecond;
-        [SerializeField] private LocalizedString _textBriefAim;
-        [SerializeField] private LocalizedString _textBriefWall;
 
         [Header("빛 연결")]
         [SerializeField] private IrisOverlay _overlay;
@@ -119,8 +113,7 @@ namespace EyeMaze
             _held = 0;
             _untilRepeat = 0f;
             _dragging = Now.Solved = Now.Glimpsed = false;
-            Now.Guide = _reader.Day.Instructions[Now.Index];
-            SetStatus(Now.Guide);
+            SetStatus(_reader.Day.Instructions[Now.Index]);
             _overlay.Show(Now.Dial);
         }
 
@@ -244,8 +237,6 @@ namespace EyeMaze
                 CompletePlate();
                 return;
             }
-            if (Now.Index == 0) GuideFirstPlate();
-            if (Now.Dial.Stage.HasPrism && Now.Dial.Stage.HasDeflector) GuideRefraction();
         }
 
         /// <summary>현재 판을 완료하고 사진 수신 여부와 대기 시간에 따라 안내 문구와 다음 진행 시점을 설정한다.</summary>
@@ -323,37 +314,6 @@ namespace EyeMaze
             }
             _dragOrigin = point;
             _dragging = mouse.leftButton.isPressed;
-        }
-
-        /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
-        private void GuideRefraction()
-        {
-            LocalizedString next = _reader.Day.Instructions[Now.Index];
-            if (Now.Dial.Rays[0].Split)
-                next = Now.Dial.Lit[0] && Now.Dial.Lit[2] ? _textRefractTurn : _textRefractSides;
-            if (next == Now.Guide) return;
-            Now.Guide = next;
-            SetStatus(next);
-        }
-
-        /// <summary>첫 판에서 빛의 도달 거리와 표적 상태를 읽고 고리 전환과 가림막 안내를 갱신한다.</summary>
-        private void GuideFirstPlate()
-        {
-            LocalizedString next = _reader.Day.Instructions[0];
-            for (int i = 0; i < Now.Dial.RayCount; i++)
-            {
-                IrisBeamPath ray = Now.Dial.Rays[i];
-                if (ray.Target >= 0)
-                {
-                    next = Now.Dial.Selected == i ? _textBriefSecond : _textBriefAim;
-                    break;
-                }
-                if (ray.End.sqrMagnitude < (IrisDial.GOAL - .01f) * (IrisDial.GOAL - .01f))
-                    next = _textBriefWall;
-            }
-            if (next == Now.Guide) return;
-            Now.Guide = next;
-            SetStatus(Now.Guide);
         }
 
         /// <summary>선택 키를 누르면 현재 판의 다음 고리로 이동한다.</summary>

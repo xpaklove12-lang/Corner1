@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855492
-    m_Localized: "0 / 2   A \u00b7 D   Aim at the blue target."
+    m_Localized: "A \u00b7 D   Aim at the blue target."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855493
@@ -246,18 +246,6 @@ MonoBehaviour:
     m_Localized: "Enter   Scan lens"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049775
-    m_Localized: "1 / 2   W \u00b7 S   Select another ring."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049776
-    m_Localized: "1 / 2   A \u00b7 D   Aim the other beam."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049777
-    m_Localized: "0 / 2   Blocked by red wall. W \u00b7 S to switch rings."
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049778
     m_Localized: "Lens 01 / Open in Optographer"
     m_Metadata:
@@ -384,14 +372,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4095049884
     m_Localized: "Avoid red walls and aim all three beams."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049887
-    m_Localized: "Match blue and violet beams to their targets."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049888
-    m_Localized: "Bend yellow light with the middle arrow."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889

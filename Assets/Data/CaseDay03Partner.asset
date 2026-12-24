@@ -494,14 +494,6 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4090855492
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
       m_KeyId: 4095049884
       m_Key: 
     m_FallbackState: 0
@@ -520,180 +512,64 @@ MonoBehaviour:
       _sectors: 12
       _rings:
       - _gaps: 
-        _walls: 07000000
+        _walls: 0000000008000000
         _startTurn: 0
       - _gaps: 
         _walls: 04000000
         _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 5
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 2
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0a00000006000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 1
-    _deflectorSector: 10
-    _exitOffset: 2
-  - _layout:
-      _sectors: 12
-      _rings:
       - _gaps: 
-        _walls: 0000000001000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 050000000b000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 0500000009000000
+        _walls: 070000000a000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 11
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 6
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 2
         _sector: 4
         _direction: 0
         _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 010000000400000009000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps: 
-        _walls: 00000000080000000b0000000e000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 01000000090000000d00000015000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 020000000800000011000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 6
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0e0000001300000000000000
-    _prismSector: 10
-    _prismSpread: 5
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps: 
-        _walls: 080000000d0000001300000001000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 02000000070000000c0000001300000016000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 01000000060000000e000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0d0000001300000001000000
-    _prismSector: 23
-    _prismSpread: 6
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps: 
-        _walls: 0400000008000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 010000000700000000000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 0100000005000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
-        _direction: 0
-        _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 5
+        _sector: 0
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 9
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 020000000800000005000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 2
-    _deflectorSector: 10
-    _exitOffset: 2
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps: 
-        _walls: 00000000050000000b0000001000000014000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 01000000070000000b0000001300000015000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 010000000b0000000f00000016000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
         _sector: 8
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 130000001600000005000000
-    _prismSector: 8
-    _prismSpread: 5
+    _goals: 090000000400000001000000
+    _prismSector: 0
+    _prismSpread: 0
     _deflectorRing: 1
-    _deflectorSector: 4
-    _exitOffset: -2
+    _deflectorSector: 9
+    _exitOffset: 2
+  - _layout:
+      _sectors: 24
+      _rings:
+      - _gaps: 
+        _walls: 140000000a0000000d0000000f000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 13000000090000000f0000000500000017000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 03000000090000000700000016000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 19
+        _direction: 0
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 03000000090000000f000000
+    _prismSector: 0
+    _prismSpread: 6
+    _deflectorRing: 1
+    _deflectorSector: 0
+    _exitOffset: 0
   _groups: 1
   _frames:
   - _flag: case_lock

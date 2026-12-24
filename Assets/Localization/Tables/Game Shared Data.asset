@@ -247,18 +247,6 @@ MonoBehaviour:
     m_Key: case.brief.open
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049775
-    m_Key: case.brief.second
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049776
-    m_Key: case.brief.aim
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049777
-    m_Key: case.brief.wall
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049778
     m_Key: case.brief.target
     m_Metadata:
@@ -385,14 +373,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4095049884
     m_Key: case.cross
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049887
-    m_Key: case.refract.sides
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049888
-    m_Key: case.refract.turn
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
