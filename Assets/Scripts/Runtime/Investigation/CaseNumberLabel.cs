@@ -1,3 +1,4 @@
+using UnityEngine.Localization;
 using UnityEngine;
 
 using TMPro;
@@ -10,8 +11,8 @@ namespace EyeMaze
     {
         [Header("사건 번호")]
         [SerializeField] private CaseCalendar _calendar;
-        [Tooltip("Game 표의 문구 이름. 문구의 {0}에 사건 번호가 들어간다")]
-        [SerializeField] private string _key;
+        [Tooltip("Game 표의 문구. {0}에 사건 번호가 들어간다")]
+        [SerializeField] private LocalizedString _key;
 
         void OnEnable()
         {
@@ -28,6 +29,6 @@ namespace EyeMaze
 
         /// <summary>_key의 문구를 현재 언어로 읽고 지금 보는 사건의 번호를 넣어 라벨의 글을 바꾼다.</summary>
         private void Refresh() =>
-            GetComponent<TMP_Text>().text = string.Format(Strings.Get(_key), _calendar.Current.Number);
+            GetComponent<TMP_Text>().text = string.Format(_key.GetLocalizedString(), _calendar.Current.Number);
     }
 }

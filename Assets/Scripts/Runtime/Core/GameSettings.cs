@@ -17,7 +17,6 @@ namespace EyeMaze
         void Awake()
         {
             Loc.Init();
-            Strings.Load();
         }
 
         /// <summary>

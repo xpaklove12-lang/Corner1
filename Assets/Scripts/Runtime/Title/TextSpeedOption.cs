@@ -1,6 +1,7 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -24,9 +25,9 @@ namespace EyeMaze
 
         [Header("글")]
         [Tooltip("줄 이름")]
-        [SerializeField, SceneText] private string _nameText = "scene.titlescreen.textspeed.0";
+        [SerializeField] private LocalizedString _nameText;
         [Tooltip("배속 글. 배속 숫자가 들어갈 자리를 {0}으로 적는다")]
-        [SerializeField, SceneText] private string _valueFormat = "scene.titlescreen.textspeedvalue.0";
+        [SerializeField] private LocalizedString _valueFormat;
 
         void OnEnable()
         {
@@ -81,8 +82,8 @@ namespace EyeMaze
         /// </summary>
         private void RefreshTexts()
         {
-            _nameLabel.text = Strings.Scene(_nameText);
-            _valueLabel.text = string.Format(Strings.Scene(_valueFormat), TextSpeed.Multiplier);
+            _nameLabel.text = _nameText.GetLocalizedString();
+            _valueLabel.text = string.Format(_valueFormat.GetLocalizedString(), TextSpeed.Multiplier);
             _prevButton.interactable = TextSpeed.Level > 0;
             _nextButton.interactable = TextSpeed.Level < TextSpeed.LevelCount - 1;
         }

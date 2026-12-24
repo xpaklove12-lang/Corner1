@@ -321,9 +321,33 @@ MonoBehaviour:
   _startLabel: {fileID: 1000000084}
   _optionsLabel: {fileID: 1000000209}
   _firstScene: Investigation
-  _title: scene.titlescreen.title.0
-  _startText: scene.titlescreen.start.0
-  _optionsText: scene.titlescreen.options.0
+  _title:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050004
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _startText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050005
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _optionsText:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 4095050006
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
 --- !u!1 &1000000011
 GameObject:
   m_ObjectHideFlags: 0

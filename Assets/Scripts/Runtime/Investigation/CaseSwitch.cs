@@ -1,10 +1,17 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
     /// <summary>하루에 눈이 여럿이면 지금 수사할 눈을 바꾸고 사진, 지도, 신원 확인, 옵토그래퍼와 메신저를 그 눈에 맞춘다.</summary>
     public sealed class CaseSwitch : MonoBehaviour
     {
+        [Header("단계 문구")]
+        [SerializeField] private LocalizedString _textReading;
+        [SerializeField] private LocalizedString _textSearch;
+        [SerializeField] private LocalizedString _textIdentity;
+        [SerializeField] private LocalizedString _textDone;
+
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
 
@@ -37,13 +44,13 @@ namespace EyeMaze
         /// <summary>번호 index의 눈 주인 이름표를 반환한다.</summary>
         internal string NameOf(int index) => _calendar.CaseAt(index).Victim;
 
-        /// <summary>번호 index의 눈이 어느 단계까지 왔는지 나타내는 문구 key를 반환한다.</summary>
-        internal string StageOf(int index)
+        /// <summary>번호 index의 눈이 어느 단계까지 왔는지 나타내는 문구를 반환한다.</summary>
+        internal LocalizedString StageOf(int index)
         {
             CaseDay day = _calendar.CaseAt(index);
-            if (_identity.IsConfirmed(day)) return "case.tab.done";
-            if (_reader.IsFound(day)) return "case.tab.identity";
-            return _reader.HasAllPhotos(day) ? "case.tab.search" : "case.tab.reading";
+            if (_identity.IsConfirmed(day)) return _textDone;
+            if (_reader.IsFound(day)) return _textIdentity;
+            return _reader.HasAllPhotos(day) ? _textSearch : _textReading;
         }
     }
 }

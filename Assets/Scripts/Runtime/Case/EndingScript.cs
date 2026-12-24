@@ -109,7 +109,7 @@ namespace EyeMaze
             if (Cache.TryGetValue(asset, out EndingScript s)) return s;
             s = Parse(asset);
             Cache[asset] = s;
-            foreach (string e in s.Errors) Debug.LogError($"[엔딩 CSV] {asset.Name}: {e}", asset.Shared);
+            foreach (string e in s.Errors) Debug.LogError($"[엔딩 CSV] {asset.Name}: {e}", asset);
             return s;
         }
 

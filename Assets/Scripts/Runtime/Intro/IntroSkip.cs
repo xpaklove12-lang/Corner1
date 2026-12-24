@@ -1,5 +1,6 @@
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -10,7 +11,7 @@ namespace EyeMaze
     /// </summary>
     public class IntroSkip : MonoBehaviour
     {
-        private const string HINT_KEY = "intro.skip";
+        [SerializeField] private LocalizedString _hintText;
 
         [Header("연결")]
         [Tooltip("건너뛰기 안내 전체. 안내할 때만 켠다")]
@@ -34,7 +35,7 @@ namespace EyeMaze
 
         void Start()
         {
-            _label.text = Strings.Get(HINT_KEY);
+            _label.text = _hintText.GetLocalizedString();
             _hint.SetActive(false);
         }
 

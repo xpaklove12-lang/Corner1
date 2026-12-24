@@ -1,7 +1,8 @@
-﻿using System;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -23,6 +24,9 @@ namespace EyeMaze
         [SerializeField] private Button _next;
         [SerializeField] private TMP_Text _previousText;
         [SerializeField] private TMP_Text _nextText;
+        [SerializeField] private LocalizedString _previousLabel;
+        [SerializeField] private LocalizedString _nextLabel;
+        [SerializeField] private LocalizedString _notepadLabel;
 
         internal DesktopWindow Window => _window;
         internal CaseFile File { get; private set; }
@@ -43,8 +47,8 @@ namespace EyeMaze
             _body.text = file.Body;
             _body.pageToDisplay = 1;
             _body.ForceMeshUpdate(true);
-            _previousText.text = Strings.Get("verb.previous");
-            _nextText.text = Strings.Get("verb.next");
+            _previousText.text = _previousLabel.GetLocalizedString();
+            _nextText.text = _nextLabel.GetLocalizedString();
             ShowPage(1);
         }
 
@@ -62,7 +66,7 @@ namespace EyeMaze
         {
             int count = Mathf.Max(1, _body.textInfo.pageCount);
             _body.pageToDisplay = Mathf.Clamp(page, 1, count);
-            _title.text = File.Name + "  -  " + Strings.Get("case.notepad");
+            _title.text = File.Name + "  -  " + _notepadLabel.GetLocalizedString();
             if (count > 1) _title.text += $"   ({_body.pageToDisplay}/{count})";
             _previous.gameObject.SetActive(count > 1);
             _next.gameObject.SetActive(count > 1);

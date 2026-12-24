@@ -1,6 +1,7 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine;
 
 using TMPro;
 
@@ -19,9 +20,20 @@ namespace EyeMaze
             internal bool Glimpsed { get; set; }
             internal bool Finished { get; set; }
             internal float NextAt { get; set; }
-            internal string Guide { get; set; }
-            internal string Status { get; set; }
+            internal LocalizedString Guide { get; set; }
+            internal LocalizedString Status { get; set; }
         }
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textEnd;
+        [SerializeField] private LocalizedString _textRecover;
+        [SerializeField] private LocalizedString _textLink;
+        [SerializeField] private LocalizedString _textContinuePlate;
+        [SerializeField] private LocalizedString _textRefractTurn;
+        [SerializeField] private LocalizedString _textRefractSides;
+        [SerializeField] private LocalizedString _textBriefSecond;
+        [SerializeField] private LocalizedString _textBriefAim;
+        [SerializeField] private LocalizedString _textBriefWall;
 
         [Header("빛 연결")]
         [SerializeField] private IrisOverlay _overlay;
@@ -90,14 +102,14 @@ namespace EyeMaze
             _dragging = false;
             if (Now.Dial == null) Restart();
             else _overlay.Show(Now.Dial);
-            _status.text = Strings.Get(_reader.Reading ? "case.recover" : Now.Status);
+            _status.text = (_reader.Reading ? _textRecover : Now.Status).GetLocalizedString();
         }
 
         /// <summary>안내 문구 key를 지금 보는 눈의 안내로 기억하고 표시한다.</summary>
-        private void SetStatus(string key)
+        private void SetStatus(LocalizedString key)
         {
             Now.Status = key;
-            _status.text = Strings.Get(key);
+            _status.text = key.GetLocalizedString();
         }
 
         /// <summary>현재 판의 배치를 읽어 조작 상태와 안내 문구를 되돌린다.</summary>
@@ -202,7 +214,7 @@ namespace EyeMaze
                 {
                     LeaveScope();
                     Now.Finished = true;
-                    SetStatus("case.end");
+                    SetStatus(_textEnd);
                 }
                 return;
             }
@@ -244,7 +256,7 @@ namespace EyeMaze
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
             Now.Received = _reader.Receive(Plate);
             Now.NextAt = Time.unscaledTime + _passDelay;
-            SetStatus(Now.Received ? "case.link" : "case.continuePlate");
+            SetStatus(Now.Received ? _textLink : _textContinuePlate);
         }
 
         void OnApplicationFocus(bool focused)
@@ -316,9 +328,9 @@ namespace EyeMaze
         /// <summary>프리즘 입사와 양옆 표적의 점등 상태를 읽어 현재 필요한 조작을 안내한다.</summary>
         private void GuideRefraction()
         {
-            string next = _reader.Day.Instructions[Now.Index];
+            LocalizedString next = _reader.Day.Instructions[Now.Index];
             if (Now.Dial.Rays[0].Split)
-                next = Now.Dial.Lit[0] && Now.Dial.Lit[2] ? "case.refract.turn" : "case.refract.sides";
+                next = Now.Dial.Lit[0] && Now.Dial.Lit[2] ? _textRefractTurn : _textRefractSides;
             if (next == Now.Guide) return;
             Now.Guide = next;
             SetStatus(next);
@@ -327,17 +339,17 @@ namespace EyeMaze
         /// <summary>첫 판에서 빛의 도달 거리와 표적 상태를 읽고 고리 전환과 가림막 안내를 갱신한다.</summary>
         private void GuideFirstPlate()
         {
-            string next = _reader.Day.Instructions[0];
+            LocalizedString next = _reader.Day.Instructions[0];
             for (int i = 0; i < Now.Dial.RayCount; i++)
             {
                 IrisBeamPath ray = Now.Dial.Rays[i];
                 if (ray.Target >= 0)
                 {
-                    next = Now.Dial.Selected == i ? "case.brief.second" : "case.brief.aim";
+                    next = Now.Dial.Selected == i ? _textBriefSecond : _textBriefAim;
                     break;
                 }
                 if (ray.End.sqrMagnitude < (IrisDial.GOAL - .01f) * (IrisDial.GOAL - .01f))
-                    next = "case.brief.wall";
+                    next = _textBriefWall;
             }
             if (next == Now.Guide) return;
             Now.Guide = next;

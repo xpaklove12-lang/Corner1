@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 namespace EyeMaze
@@ -26,6 +27,11 @@ namespace EyeMaze
         /// <summary>지금 진행 중인 엔딩 id</summary>
         string CurrentEnding { get; set; }
 
+        LocalizedString BackLabel { get; }
+        LocalizedString LockedChoice { get; }
+        LocalizedString Already { get; }
+        LocalizedString DilationUp { get; }
+        LocalizedString DilationDown { get; }
         string ReturnText { get; }
         string ReturnMessage { get; }
         string IntroMessage { get; set; }

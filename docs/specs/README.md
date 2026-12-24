@@ -1,6 +1,6 @@
 # 스펙 목록
 
-작업 절차와 쓰는 법은 [`../CONTRIBUTING.md`](../CONTRIBUTING.md), 양식은 [`_TEMPLATE.md`](_TEMPLATE.md)에 있다. 영역 스펙에는 그 영역의 역할과 완료된 기능만 있다. 진행 중인 작업과 승인은 [`../tasks/`](../tasks/README.md)에 있다. 대사 원문과 공통 설정은 Unity Localization의 Game 표에 있다.
+작업 절차와 쓰는 법은 [`../CONTRIBUTING.md`](../CONTRIBUTING.md), 양식은 [`_TEMPLATE.md`](_TEMPLATE.md)에 있다. 영역 스펙에는 그 영역의 역할과 완료된 기능만 있다. 진행 중인 작업과 승인은 [`../tasks/`](../tasks/README.md)에 있다. 대사와 UI 글은 Unity Localization의 Game 표에서 편집하고 씬과 사건 자료에서 LocalizedString으로 연결한다.
 
 ## 영역
 
@@ -17,7 +17,7 @@
 | `BURDEN` | [`burden.md`](burden.md) | 부담감 없는 상담 (부담감 시스템과 벽 부딪힘은 없앴다) |
 | `EMO` | [`emotion-maze.md`](emotion-maze.md) | 그림으로 그린 눈 (손님 감정과 감정별 눈 표현은 없앴다) |
 | `MEM` | [`memory-fragments.md`](memory-fragments.md) | 그림 외곽선 (미로 속 파편, 회상 방, 문 화면은 없앴다) |
-| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | 인물·회차 대사와 공통 설정, 대사 편집기, 엔딩 조건 |
+| `EDITOR` | [`dialogue-editor.md`](dialogue-editor.md) | Text 편집기, 대화 재생과 엔딩 조건 |
 | `LOC` | [`localization.md`](localization.md) | 언어 선택과 폰트, 화면 문구와 대사 번역, 번역 도구 |
 | `PULSE` | [`pulse-maze.md`](pulse-maze.md) | (없앤 영역, 기록용) 동그란 눈 미로의 자유 이동, 박동마다 미는 벽, 날아오는 벽, 단서 퍼즐과 반응, 깜빡임 회전, 인물 고유 패턴(이진 파도타기), 정점 뒤 동공 |
 | `HOLO` | [`consult-record.md`](consult-record.md) | 책상 오른쪽 상담 기록 모니터의 확대 화면, 사람 고르기, 기록 쓰기, 새 단서로 바뀌는 화면 |
@@ -32,7 +32,7 @@
 | 변경 | 함께 고칠 스펙 |
 |---|---|
 | 화면에 새 문구 | 그 문구의 영역 + `localization`(공용 문구 key) |
-| 대사 CSV에 새 열 | `dialogue-editor` + 그 열을 쓰는 영역 + 글 칸이면 `localization`(LOC-08) |
+| 대화에 새 분기 항목 | `dialogue-editor` + 그 열을 쓰는 영역 + 글 칸이면 `localization`(LOC-03) |
 | 새 감정 | `emotion-maze` + 대사 CSV의 `emotion` 열 |
 | 눈 그림 | `emotion-maze`(EMO-16) |
 | 시간을 멈추는 새 창 | 그 영역 + `dialogue`(DLG-08) |

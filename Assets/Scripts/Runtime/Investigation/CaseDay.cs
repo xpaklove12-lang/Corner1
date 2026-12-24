@@ -1,5 +1,7 @@
 using System;
+using System.Linq;
 
+using UnityEngine.Localization;
 using UnityEngine;
 
 namespace EyeMaze
@@ -12,10 +14,16 @@ namespace EyeMaze
         [Serializable]
         internal sealed class Shot
         {
+            [SerializeField] private LocalizedString _voice;
+            [SerializeField] private LocalizedString _survey;
+            [SerializeField] private LocalizedString _range;
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
 
+            internal LocalizedString Voice => _voice;
+            internal LocalizedString Survey => _survey;
+            internal LocalizedString Range => _range;
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
@@ -39,15 +47,34 @@ namespace EyeMaze
         [Serializable]
         internal sealed class Belonging
         {
-            [Tooltip("이름 문구 key. 뒤에 .front와 .back을 붙인 key가 앞면과 뒷면의 설명이다")]
-            [SerializeField] private string _key;
+            [SerializeField] private LocalizedString _name;
+            [SerializeField] private LocalizedString _frontNote;
+            [SerializeField] private LocalizedString _backNote;
             [SerializeField] private Texture2D _front;
             [SerializeField] private Texture2D _back;
 
-            internal string Key => _key;
+            internal LocalizedString Name => _name;
+            internal LocalizedString FrontNote => _frontNote;
+            internal LocalizedString BackNote => _backNote;
 
             /// <summary>뒷면을 보는지 back에 따라 앞면이나 뒷면 그림을 반환한다.</summary>
             internal Texture2D Picture(bool back) => back ? _back : _front;
+        }
+
+        [Serializable]
+        internal sealed class Document
+        {
+            [SerializeField] private string _id;
+            [SerializeField] private LocalizedString _title;
+            [SerializeField] private LocalizedString _file;
+            [SerializeField] private LocalizedString _body;
+            [SerializeField] private LocalizedString _message;
+
+            internal string Id => _id;
+            internal LocalizedString Title => _title;
+            internal LocalizedString File => _file;
+            internal LocalizedString Body => _body;
+            internal LocalizedString Message => _message;
         }
 
         [Header("사건")]
@@ -62,17 +89,18 @@ namespace EyeMaze
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
         [SerializeField] private CaseDay[] _others = new CaseDay[0];
 
-        [Header("글")]
-        [Tooltip("이 날에만 쓰는 문구 key의 앞부분. 점까지 적는다(예: day2.). 이 말을 붙인 key가 표에 없으면 원래 key의 글을 쓴다. 비우면 늘 원래 key를 쓴다")]
-        [SerializeField] private string _textPrefix = "";
-        [Tooltip("인계 대화에서 내가 보내는 답장 수. 마지막 답장 뒤에 수정체 파일을 받는다")]
-        [SerializeField, Min(0)] private int _replies;
+        [Header("날짜와 인계")]
+        [SerializeField] private LocalizedString _date;
+        [SerializeField] private LocalizedString[] _messages;
+        [SerializeField] private LocalizedString[] _answers;
+        [SerializeField] private LocalizedString _beforeDispatch;
+        [SerializeField] private Document[] _documents;
 
         [Header("눈 퍼즐")]
         [Tooltip("이 날 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
         [SerializeField, Min(1)] private int _plates = 3;
-        [Tooltip("판마다 처음 나오는 안내 문구 key")]
-        [SerializeField] private string[] _instructions;
+        [Tooltip("판마다 처음 나오는 안내 문구")]
+        [SerializeField] private LocalizedString[] _instructions;
         [SerializeField] private IrisBeamStage[] _stages;
 
         [Header("사진")]
@@ -89,20 +117,20 @@ namespace EyeMaze
         internal FlagDefinitions Records => _records;
         internal CaseDay[] Others => _others;
         /// <summary>사진 창의 기록과 눈을 고르는 단추에 나오는 눈 주인의 이름표</summary>
-        internal string Victim => Text("caseclue." + _frames[0].Flag + ".title");
-        internal int Replies => _replies;
+        internal string Victim => _records.Definitions.First(record => record.Id == _frames[0].Flag).TitleKey.GetLocalizedString();
+        internal int Replies => _answers.Length;
+        internal LocalizedString Date => _date;
+        internal LocalizedString[] Messages => _messages;
+        internal LocalizedString[] Answers => _answers;
+        internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal int Plates => Mathf.Min(_stages.Length, _plates);
-        internal string[] Instructions => _instructions;
+        internal LocalizedString[] Instructions => _instructions;
         internal IrisBeamStage[] Stages => _stages;
         internal int Groups => _groups;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
 
-        /// <summary>문구 key에 이 날의 글이 따로 있으면 그 글을, 없으면 원래 key의 글을 반환한다.</summary>
-        internal string Text(string key)
-        {
-            string own = _textPrefix.Length == 0 ? "" : Strings.Localized(_textPrefix + key);
-            return own.Length > 0 ? own : Strings.Get(key);
-        }
+        /// <summary>문서 식별자 id에 맞는 오늘의 파일과 연결 문구를 반환한다.</summary>
+        internal Document DocumentOf(string id) => Array.Find(_documents, document => document.Id == id);
     }
 }

@@ -2,6 +2,7 @@ using System;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 using TMPro;
@@ -18,13 +19,13 @@ namespace EyeMaze
             [SerializeField] private Button _button;
             [SerializeField] private TMP_Text _label;
             [SerializeField] private GameObject _mark;
-            private string _stage;
+            private LocalizedString _stage;
 
             /// <summary>눈이 없는 단추를 숨긴다.</summary>
             internal void Hide() => _button.gameObject.SetActive(false);
 
             /// <summary>이름 name과 단계 문구 key stage를 적고, 고른 눈인지 chosen과 누를 수 있는지 usable에 맞춰 모양을 바꾼다. 글은 단계가 바뀔 때만 다시 적는다.</summary>
-            internal void Show(string name, string stage, bool chosen, bool usable, Color plain, Color picked)
+            internal void Show(string name, LocalizedString stage, bool chosen, bool usable, Color plain, Color picked)
             {
                 _button.gameObject.SetActive(true);
                 _button.interactable = usable || chosen;
@@ -34,7 +35,7 @@ namespace EyeMaze
                 _label.color = color;
                 if (_stage == stage) return;
                 _stage = stage;
-                _label.text = name + "  ·  " + Strings.Get(stage);
+                _label.text = name + "  ·  " + stage.GetLocalizedString();
             }
 
             /// <summary>언어가 바뀌면 다음 표시 때 글을 다시 적게 한다.</summary>

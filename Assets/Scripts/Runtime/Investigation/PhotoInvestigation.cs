@@ -1,5 +1,6 @@
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -9,6 +10,27 @@ namespace EyeMaze
     public sealed class PhotoInvestigation : MonoBehaviour
     {
         private const int PHOTOS_PER_STAGE = 3;
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textMapTitle;
+        [SerializeField] private LocalizedString _textOpenPhoto;
+        [SerializeField] private LocalizedString _textSurvey;
+        [SerializeField] private LocalizedString _textMatchRunning;
+        [SerializeField] private LocalizedString _textMatchReady;
+        [SerializeField] private LocalizedString _textExpandHint;
+        [SerializeField] private LocalizedString _textCandidates;
+        [SerializeField] private LocalizedString _textMatching;
+        [SerializeField] private LocalizedString _textRemaining;
+        [SerializeField] private LocalizedString _textNotSearched;
+        [SerializeField] private LocalizedString _textTeamCounts;
+        [SerializeField] private LocalizedString _textCounts;
+        [SerializeField] private LocalizedString _textUndecided;
+        [SerializeField] private LocalizedString _textDispatched;
+        [SerializeField] private LocalizedString _textNextGroup;
+        [SerializeField] private LocalizedString _textSearch;
+        [SerializeField] private LocalizedString _textMapCompare;
+        [SerializeField] private LocalizedString _textSendTeam;
+        [SerializeField] private LocalizedString _textChooseCandidate;
 
         [Header("지도 대조")]
         [SerializeField] private EvidenceReader _reader;
@@ -120,13 +142,13 @@ namespace EyeMaze
             _mapHint.text = MapHint();
             if (_index < 0)
             {
-                _heading.text = Strings.Get("case.mapTitle");
-                _survey.text = Strings.Get("case.openPhoto");
+                _heading.text = _textMapTitle.GetLocalizedString();
+                _survey.text = _textOpenPhoto.GetLocalizedString();
             }
             else
             {
                 int slot = _route.CurrentSlot;
-                _heading.text = string.Format(Strings.Get("case.survey"), _index * PHOTOS_PER_STAGE + slot + 1);
+                _heading.text = string.Format(_textSurvey.GetLocalizedString(), _index * PHOTOS_PER_STAGE + slot + 1);
                 _survey.text = SurveyOf(_index * PHOTOS_PER_STAGE + slot);
             }
         }
@@ -135,10 +157,10 @@ namespace EyeMaze
         private string MapHint()
         {
             if (_candidates.Searching)
-                return _candidates.Photo < PhotoCount ? _reader.Day.Text("case.range" + _candidates.Photo) : Strings.Get("case.matchRunning");
-            if (!_candidates.Final && AllReceived) return Strings.Get("case.matchReady");
-            if (!Mapping) return Strings.Get("case.expandHint");
-            return Strings.Get(_reader.SiteFound ? "case.mapTitle" : _candidates.Final ? "case.candidates" : "case.matching");
+                return _candidates.Photo < PhotoCount ? ShotAt(_candidates.Photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
+            if (!_candidates.Final && AllReceived) return _textMatchReady.GetLocalizedString();
+            if (!Mapping) return _textExpandHint.GetLocalizedString();
+            return (_reader.SiteFound ? _textMapTitle : _candidates.Final ? _textCandidates : _textMatching).GetLocalizedString();
         }
 
         /// <summary>검색이 다음 사진으로 넘어가면 소리를 내고, 지도를 보는 중이면 그 사진의 축소판과 조사 글로 바꾼다.</summary>
@@ -148,11 +170,18 @@ namespace EyeMaze
             if (Mapping && _index >= 0) _route.ShowPhoto(_candidates.Photo % PHOTOS_PER_STAGE);
         }
 
+        /// <summary>수신 순서 index로 오늘의 기록에서 해당 사진을 찾아 반환한다.</summary>
+        private CaseDay.Shot ShotAt(int index)
+        {
+            string flag = _reader.FileAt(index / PHOTOS_PER_STAGE);
+            return System.Array.Find(_reader.Day.Frames, frame => frame.Flag == flag).Photos[index % PHOTOS_PER_STAGE];
+        }
+
         /// <summary>받은 순서 index의 사진을 본 순간의 마음의 소리를 한 줄에 하나씩 반환한다.</summary>
-        internal string VoiceOf(int index) => _reader.Day.Text(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".voice" + index % PHOTOS_PER_STAGE);
+        internal string VoiceOf(int index) => ShotAt(index).Voice.GetLocalizedString();
 
         /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
-        internal string SurveyOf(int index) => _reader.Day.Text(_reader.FileAt(index / PHOTOS_PER_STAGE) + ".survey" + index % PHOTOS_PER_STAGE);
+        internal string SurveyOf(int index) => ShotAt(index).Survey.GetLocalizedString();
 
         /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index) => _route.Project(target, index);
@@ -203,16 +232,16 @@ namespace EyeMaze
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown)) return;
             ShowSurvey();
-            string remaining = _candidates.Final ? string.Format(Strings.Get("case.remaining"), _candidates.Count) : Strings.Get("case.notSearched");
-            string status = _reader.SiteFound ? "case.teamCounts" : "case.counts";
-            _summary.text = string.Format(Strings.Get(status), Mathf.Min(_reader.PhotoCount, PhotoCount), PhotoCount,
-                remaining, District ?? Strings.Get("case.undecided"), _reader.AttemptsLeft);
+            string remaining = _candidates.Final ? string.Format(_textRemaining.GetLocalizedString(), _candidates.Count) : _textNotSearched.GetLocalizedString();
+            LocalizedString status = _reader.SiteFound ? _textTeamCounts : _textCounts;
+            _summary.text = string.Format(status.GetLocalizedString(), Mathf.Min(_reader.PhotoCount, PhotoCount), PhotoCount,
+                remaining, District ?? _textUndecided.GetLocalizedString(), _reader.AttemptsLeft);
             _title.text = Flags.TitleOf(_shown);
             _notes.text = Mapping ? "" : Flags.TextOf(_shown);
             _area.text = remaining;
             if (_reader.SiteFound)
             {
-                _notes.text = string.Format(Strings.Get("case.dispatched"), _reader.Site);
+                _notes.text = string.Format(_textDispatched.GetLocalizedString(), _reader.Site);
                 _reader.RestoreAction();
             }
             else if (!_reader.Reading) _reader.RestoreAction();
@@ -221,13 +250,13 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
-            else if (!AllReceived) _reader.ShowAction("case.nextGroup");
-            else if (!_candidates.Final) _reader.ShowAction("case.search");
-            else if (!Mapping) _reader.ShowAction("case.mapCompare");
+            else if (!AllReceived) _reader.ShowAction(_textNextGroup);
+            else if (!_candidates.Final) _reader.ShowAction(_textSearch);
+            else if (!Mapping) _reader.ShowAction(_textMapCompare);
             else
             {
                 _confirm.interactable = _candidates.Picked;
-                _reader.ShowAction(_candidates.Picked ? "case.sendTeam" : "case.chooseCandidate");
+                _reader.ShowAction(_candidates.Picked ? _textSendTeam : _textChooseCandidate);
             }
         }
     }

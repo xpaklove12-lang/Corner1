@@ -1,8 +1,9 @@
 using System;
 
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -35,6 +36,12 @@ namespace EyeMaze
                 _border.color = border;
             }
         }
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textBelongingsFront;
+        [SerializeField] private LocalizedString _textBelongingsBack;
+        [SerializeField] private LocalizedString _textFit;
+        [SerializeField] private LocalizedString _textZoom;
 
         [Header("물건 고르기")]
         [Tooltip("위에서부터 물건 순서대로 놓은 칸")]
@@ -136,7 +143,7 @@ namespace EyeMaze
             _title.text = _file.ShortName;
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (i < items.Length) _slots[i].Show(items[i].Picture(false), Case.Text(items[i].Key), i == _picked ? _pickedBorder : _plainBorder);
+                if (i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);
                 else _slots[i].Hide();
             }
             CaseDay.Belonging item = items[_picked];
@@ -145,10 +152,10 @@ namespace EyeMaze
             _fit.aspectRatio = (float)picture.width / picture.height;
             _mover.localScale = Vector3.one * (_zoomed ? _zoom : 1f);
             _mover.anchoredPosition = Vector2.zero;
-            _name.text = Case.Text(item.Key);
-            _note.text = Case.Text(item.Key + (_back ? ".back" : ".front"));
-            _flipLabel.text = Strings.Get(_back ? "case.belongings.front" : "case.belongings.back");
-            _zoomLabel.text = Strings.Get(_zoomed ? "case.fit" : "case.zoom");
+            _name.text = item.Name.GetLocalizedString();
+            _note.text = (_back ? item.BackNote : item.FrontNote).GetLocalizedString();
+            _flipLabel.text = (_back ? _textBelongingsFront : _textBelongingsBack).GetLocalizedString();
+            _zoomLabel.text = (_zoomed ? _textFit : _textZoom).GetLocalizedString();
         }
     }
 }

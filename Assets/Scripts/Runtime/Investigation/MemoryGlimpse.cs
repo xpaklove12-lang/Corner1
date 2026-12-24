@@ -1,6 +1,7 @@
-using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -11,6 +12,10 @@ namespace EyeMaze
     {
         private static readonly int Density = Shader.PropertyToID("_Density");
         private static readonly int Aspect = Shader.PropertyToID("_Aspect");
+
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textGlimpseSkip;
+        [SerializeField] private LocalizedString _textGlimpseOpen;
 
         [Header("광경")]
         [SerializeField] private Image _dark;
@@ -183,7 +188,7 @@ namespace EyeMaze
             SetAlpha(_shade, _shadeOpacity * Mathf.Clamp01((_elapsed - VoiceAt) / _fadeSeconds));
             _survey.alpha = _hint.alpha = 1f;
             _survey.maxVisibleCharacters = Letters(_elapsed - _surveyAt, _surveyLetterSeconds);
-            _hint.text = Strings.Get(_elapsed < ReadyAt ? "case.glimpse.skip" : "case.glimpse.open");
+            _hint.text = (_elapsed < ReadyAt ? _textGlimpseSkip : _textGlimpseOpen).GetLocalizedString();
         }
 
         /// <summary>지금의 마음의 소리를 한 글자씩 보여 주고, 머문 뒤 사라지면 다음 글로 바꾼다. 글이 하나뿐이면 계속 둔다.</summary>

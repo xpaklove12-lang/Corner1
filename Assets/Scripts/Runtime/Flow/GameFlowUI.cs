@@ -1,6 +1,7 @@
-using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
+using UnityEngine;
 
 namespace EyeMaze
 {
@@ -8,6 +9,12 @@ namespace EyeMaze
     [ExecuteAlways]
     public class GameFlowUI : MonoBehaviour
     {
+        [Header("번역")]
+        [SerializeField] private LocalizedString _interaction = new LocalizedString();
+        [SerializeField] private LocalizedString _nextHint = new LocalizedString();
+        [SerializeField] private LocalizedString _deskHint = new LocalizedString();
+        [SerializeField] private LocalizedString _fieldHintText = new LocalizedString();
+
         [Header("연결")]
         [SerializeField, FormerlySerializedAs("flow")] private GameFlow _flow;
         [SerializeField, FormerlySerializedAs("encounterGroup")] private CanvasGroup _encounterGroup;
@@ -52,7 +59,7 @@ namespace EyeMaze
             if (!enc)
             {
                 FieldInteractable n = _flow.Nearest;
-                string p = _flow.Conversation.Showing ? "" : n != null ? Strings.Get("hint.interact", ("verb", n.Verb), ("target", Strings.Name(n.DisplayName))) : "";
+                string p = _flow.Conversation.Showing ? "" : n != null ? (_interaction.IsEmpty ? "" : _interaction.GetLocalizedString(n.Verb, n.DisplayName)) : "";
                 if (_prompt != null && _prompt.text != p) _prompt.text = p;
                 if (_textBox != null && _textBox.activeSelf != _flow.Conversation.Showing) _textBox.SetActive(_flow.Conversation.Showing);
                 bool hasPortrait = _flow.Conversation.Showing && _flow.Conversation.Portrait != null;
@@ -71,7 +78,7 @@ namespace EyeMaze
                 if (_advanceMark != null && Application.isPlaying) UpdateAdvanceMark(_flow.Conversation.Showing && !Typewriter.AnyTyping);
                 if (_fieldHint != null)
                 {
-                    string h = _flow.Conversation.Showing ? Strings.Get("hint.text_next") : Strings.Get(_flow.UsesDeskView ? "hint.desk" : "hint.field");
+                    string h = _flow.Conversation.Showing ? (_nextHint.IsEmpty ? "" : _nextHint.GetLocalizedString()) : _flow.UsesDeskView ? (_deskHint.IsEmpty ? "" : _deskHint.GetLocalizedString()) : (_fieldHintText.IsEmpty ? "" : _fieldHintText.GetLocalizedString());
                     if (_fieldHint.text != h) _fieldHint.text = h;
                 }
             }

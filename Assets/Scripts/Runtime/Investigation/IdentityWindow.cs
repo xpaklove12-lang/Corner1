@@ -1,8 +1,10 @@
-using System;
 using System.Collections.Generic;
+using System;
 
-using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Tables;
 using UnityEngine.UI;
+using UnityEngine;
 
 using TMPro;
 
@@ -20,8 +22,8 @@ namespace EyeMaze
             internal List<int> Found { get; } = new List<int>();
             internal int Person { get; set; } = NONE;
             internal int Photo { get; set; }
-            internal string ListMessage { get; set; } = "case.identity.start";
-            internal string Message { get; set; } = "case.identity.guide";
+            internal LocalizedString ListMessage { get; set; }
+            internal LocalizedString Message { get; set; }
             internal bool JobsReady { get; set; }
             internal int JobsShown { get; set; }
             internal bool Confirmed { get; set; }
@@ -70,6 +72,23 @@ namespace EyeMaze
             }
         }
 
+        [Header("현지화 문구")]
+        [SerializeField] private LocalizedString _textIdentityStart;
+        [SerializeField] private LocalizedString _textIdentityTaken;
+        [SerializeField] private LocalizedString _textIdentityGuide;
+        [SerializeField] private LocalizedString _textIdentityNone;
+        [SerializeField] private LocalizedString _textIdentityMany;
+        [SerializeField] private LocalizedString _textIdentityPick;
+        [SerializeField] private LocalizedString _textIdentityWait;
+        [SerializeField] private LocalizedString _textIdentityDone;
+        [SerializeField] private LocalizedString _textIdentityWrong;
+        [SerializeField] private LocalizedString _textIdentityMatching;
+        [SerializeField] private LocalizedString _textIdentityJobs;
+        [SerializeField] private LocalizedString _textIdentityJobWait;
+        [SerializeField] private LocalizedString _textIdentityHandover;
+        [SerializeField] private LocalizedString _textIdentityNoPhoto;
+        [SerializeField] private LocalizedString _textIdentityNoAutopsy;
+
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
@@ -117,7 +136,7 @@ namespace EyeMaze
 
         private readonly CaseStates<Inquiry> _inquiries = new CaseStates<Inquiry>();
         // 오늘 신원을 확정한 사람들의 이름 key. 다른 눈의 주인으로 다시 고르지 못하게 한다.
-        private readonly HashSet<string> _identified = new HashSet<string>();
+        private readonly HashSet<TableEntryReference> _identified = new HashSet<TableEntryReference>();
         private bool _autopsyShown;
         private bool _awaitingHandover;
         private bool _searching;
@@ -202,20 +221,20 @@ namespace EyeMaze
             int category = 0;
             while (index >= Case.SlotCount(category)) index -= Case.SlotCount(category++);
             Now.Picks[category] = Now.Picks[category] == index ? NONE : index;
-            ClearResult("case.identity.start");
-            Now.Message = "case.identity.guide";
+            ClearResult(_textIdentityStart);
+            Now.Message = _textIdentityGuide;
             Refresh();
         }
 
         /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾼다.</summary>
         public void Search()
         {
-            ClearResult("case.identity.none");
-            Now.Message = "case.identity.guide";
+            ClearResult(_textIdentityNone);
+            Now.Message = _textIdentityGuide;
             int picked = 0;
             foreach (int pick in Now.Picks) if (pick != NONE) picked++;
             for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
-            if (picked < Case.MinimumPicks || Now.Found.Count > _rows.Length) ClearResult("case.identity.many");
+            if (picked < Case.MinimumPicks || Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
@@ -228,7 +247,7 @@ namespace EyeMaze
         public void SelectPerson(int index)
         {
             Now.Person = Now.Found[index];
-            Now.Message = _messenger.AutopsyReceived ? "case.identity.pick" : "case.identity.wait";
+            Now.Message = _messenger.AutopsyReceived ? _textIdentityPick : _textIdentityWait;
             Refresh();
         }
 
@@ -250,9 +269,9 @@ namespace EyeMaze
         {
             Now.Confirmed = Case.IsOwner(Now.Person);
             if (Confirmed) _identified.Add(Case.KeyOf(Now.Person));
-            Now.Message = Confirmed ? "case.identity.done" : "case.identity.wrong";
+            Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
             GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
-            if (!Confirmed) ClearResult("case.identity.start");
+            if (!Confirmed) ClearResult(_textIdentityStart);
             else _desktop.UpdateDocument();
             Refresh();
         }
@@ -263,15 +282,15 @@ namespace EyeMaze
         /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
         private void ShowAutopsy()
         {
-            if (Now.Person != NONE && !Confirmed) Now.Message = "case.identity.pick";
+            if (Now.Person != NONE && !Confirmed) Now.Message = _textIdentityPick;
             Refresh();
         }
 
         /// <summary>직업 산출 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
         public void BeginMatch()
         {
-            ClearResult("case.identity.start");
-            Now.Message = "case.identity.matching";
+            ClearResult(_textIdentityStart);
+            Now.Message = _textIdentityMatching;
             _matching = true;
             _elapsed = _nextSwap = 0f;
             Now.JobsShown = 0;
@@ -307,11 +326,11 @@ namespace EyeMaze
         {
             _matching = false;
             Now.JobsReady = true;
-            Now.Message = "case.identity.jobs";
+            Now.Message = _textIdentityJobs;
         }
 
         /// <summary>검색 결과와 고른 사람을 비우고 명단 자리의 안내를 message로 바꾼다.</summary>
-        private void ClearResult(string message)
+        private void ClearResult(LocalizedString message)
         {
             Now.Found.Clear();
             Now.Person = NONE;
@@ -335,7 +354,7 @@ namespace EyeMaze
             }
             int person = Now.Found[row];
             bool taken = IsTaken(person);
-            string line = Case.LineOf(person) + (taken ? "    " + Strings.Get("case.identity.taken") : "");
+            string line = Case.LineOf(person) + (taken ? "    " + _textIdentityTaken.GetLocalizedString() : "");
             _rows[row].Show(line, person == Now.Person, usable && !taken);
         }
 
@@ -347,33 +366,33 @@ namespace EyeMaze
             int slot = 0;
             for (int category = 0; category < Now.Picks.Length; category++)
             {
-                string[] options = Case.Options(category);
+                LocalizedString[] options = Case.Options(category);
                 int shown = category != IdentityCase.JOB || Now.JobsReady ? options.Length : Now.JobsShown;
                 for (int i = 0; i < Case.SlotCount(category); i++)
-                    _values[slot++].Show(i < shown ? Strings.Get(options[i]) : null, Now.Picks[category] == i, usable);
+                    _values[slot++].Show(i < shown ? options[i].GetLocalizedString() : null, Now.Picks[category] == i, usable);
             }
             bool extractable = _messenger.AutopsyReceived && !Now.JobsReady && !_matching;
             _jobExtract.gameObject.SetActive(extractable);
             _jobExtract.interactable = usable;
-            _jobNotice.text = extractable || Now.JobsReady || Now.JobsShown > 0 ? "" : Strings.Get(_matching ? "case.identity.matching" : "case.identity.jobWait");
+            _jobNotice.text = extractable || Now.JobsReady || Now.JobsShown > 0 ? "" : (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
             for (int i = 0; i < _rows.Length; i++) ShowRow(i, usable);
-            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : Strings.Get(_awaitingHandover ? "case.identity.handover" : Now.ListMessage);
+            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : (_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString();
             _note.text = Now.Person == NONE ? "" : Case.NoteOf(Now.Person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
                 _photos.Project(_thumbnails[i].Photo, i);
                 _thumbnails[i].Show(i < _photos.Received, i == Now.Photo ? _pickedBorder : _plainBorder);
             }
-            _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(Now.Photo) : Strings.Get("case.identity.noPhoto");
+            _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(Now.Photo) : _textIdentityNoPhoto.GetLocalizedString();
             _autopsyShown = _messenger.AutopsyReceived;
             _bodyFacts.text = _messenger.AutopsyReceived
-                ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => Strings.Get(key))) : Strings.Get("case.identity.noAutopsy");
+                ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => key.GetLocalizedString())) : _textIdentityNoAutopsy.GetLocalizedString();
             _search.interactable = usable;
             bool dayOver = AllConfirmed() && _calendar.HasNext;
             _submit.gameObject.SetActive(!dayOver);
             _finishDay.SetActive(dayOver);
             _submit.interactable = usable && Now.Person != NONE && !IsTaken(Now.Person) && _messenger.AutopsyReceived;
-            _status.text = _awaitingHandover ? "" : string.Format(Strings.Get(Now.Message), Confirmed ? OwnerName : Case.JobCount.ToString());
+            _status.text = _awaitingHandover ? "" : string.Format((Now.Message ?? _textIdentityGuide).GetLocalizedString(), Confirmed ? OwnerName : Case.JobCount.ToString());
         }
     }
 }
