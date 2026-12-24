@@ -58,7 +58,7 @@ namespace EyeMaze
         [SerializeField] private DayTransition _dayTransition;
 
         [Header("검색")]
-        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다")]
+        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다. 직업은 늘 앞의 여섯 칸을 쓴다")]
         [SerializeField] private Option[] _values;
         [SerializeField] private Button _search;
         [Tooltip("결과 줄. 맞는 사람이 이 수보다 많으면 너무 많다고 알린다")]
@@ -85,6 +85,16 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _stopSeconds = 0.2f;
         [SerializeField, Min(0.01f)] private float _swapSeconds = 0.05f;
 
+        [Header("직업 버튼 연출")]
+        [Tooltip("직업 버튼이 나오기 전에 직업 줄에 보이는 안내")]
+        [SerializeField] private TMP_Text _jobNotice;
+        [Tooltip("검안서를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
+        [SerializeField] private Button _jobExtract;
+        [Tooltip("명단 대조를 시작하고 첫 직업 버튼이 나올 때까지의 시간")]
+        [SerializeField, Min(0f)] private float _matchSeconds = 0.8f;
+        [Tooltip("직업 버튼이 하나씩 나오는 간격")]
+        [SerializeField, Min(0.01f)] private float _jobSeconds = 0.2f;
+
         private readonly int[] _picks = new int[IdentityCase.CATEGORY_COUNT];
         private readonly List<int> _found = new List<int>();
         private int _person = NONE;
@@ -97,6 +107,9 @@ namespace EyeMaze
         private float _elapsed;
         private float _nextSwap;
         private int _stopped;
+        private bool _matching;
+        private bool _jobsReady;
+        private int _jobsShown;
 
         private IdentityCase Case => _calendar.Today.Identity;
         internal bool Confirmed { get; private set; }
@@ -117,11 +130,17 @@ namespace EyeMaze
         {
             Loc.LanguageChanged -= Refresh;
             _searching = false;
+            if (_matching) EndMatch();
         }
 
         void Update()
         {
             if (_awaitingHandover && !_desktop.AwaitingHandover) Refresh();
+            if (_matching)
+            {
+                TickMatch();
+                return;
+            }
             if (!_searching)
             {
                 if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
@@ -146,7 +165,7 @@ namespace EyeMaze
         public void SelectValue(int index)
         {
             int category = 0;
-            while (index >= Case.Options(category).Length) index -= Case.Options(category++).Length;
+            while (index >= Case.SlotCount(category)) index -= Case.SlotCount(category++);
             _picks[category] = _picks[category] == index ? NONE : index;
             ClearResult("case.identity.start");
             _message = "case.identity.guide";
@@ -212,6 +231,49 @@ namespace EyeMaze
             Refresh();
         }
 
+        /// <summary>직업 산출 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
+        public void BeginMatch()
+        {
+            ClearResult("case.identity.start");
+            _message = "case.identity.matching";
+            _matching = true;
+            _elapsed = _nextSwap = 0f;
+            _jobsShown = 0;
+            Refresh();
+            Spin();
+        }
+
+        /// <summary>지난 시간에 맞춰 직업 버튼을 왼쪽부터 하나씩 늘리고 명단의 이름을 바꾼다. 모두 나오면 연출을 마친다.</summary>
+        private void TickMatch()
+        {
+            _elapsed += Time.unscaledDeltaTime;
+            int shown = _elapsed < _matchSeconds ? 0 : 1 + (int)((_elapsed - _matchSeconds) / _jobSeconds);
+            if (shown > Case.JobCount)
+            {
+                EndMatch();
+                GameSound.Play(SoundCue.RecordReturn);
+                Refresh();
+                return;
+            }
+            if (shown == _jobsShown && _elapsed < _nextSwap) return;
+            _nextSwap = _elapsed + _swapSeconds;
+            if (shown != _jobsShown)
+            {
+                _jobsShown = shown;
+                GameSound.Play(SoundCue.DeskClick);
+                Refresh();
+            }
+            Spin();
+        }
+
+        /// <summary>연출을 끝내고 직업 버튼을 모두 고를 수 있는 상태로 바꾼다. 안내에는 찾은 직업의 수가 나온다.</summary>
+        private void EndMatch()
+        {
+            _matching = false;
+            _jobsReady = true;
+            _message = "case.identity.jobs";
+        }
+
         /// <summary>검색 결과와 고른 사람을 비우고 명단 자리의 안내를 message로 바꾼다.</summary>
         private void ClearResult(string message)
         {
@@ -231,16 +293,22 @@ namespace EyeMaze
         private void Refresh()
         {
             _awaitingHandover = _desktop.AwaitingHandover;
-            bool usable = !_awaitingHandover && !Confirmed && !_searching;
+            bool usable = !_awaitingHandover && !Confirmed && !_searching && !_matching;
             int slot = 0;
             for (int category = 0; category < _picks.Length; category++)
             {
                 string[] options = Case.Options(category);
-                for (int i = 0; i < options.Length; i++) _values[slot++].Show(Strings.Get(options[i]), _picks[category] == i, usable);
+                int shown = category != IdentityCase.JOB || _jobsReady ? options.Length : _jobsShown;
+                for (int i = 0; i < Case.SlotCount(category); i++)
+                    _values[slot++].Show(i < shown ? Strings.Get(options[i]) : null, _picks[category] == i, usable);
             }
+            bool extractable = _messenger.AutopsyReceived && !_jobsReady && !_matching;
+            _jobExtract.gameObject.SetActive(extractable);
+            _jobExtract.interactable = usable;
+            _jobNotice.text = extractable || _jobsReady || _jobsShown > 0 ? "" : Strings.Get(_matching ? "case.identity.matching" : "case.identity.jobWait");
             for (int i = 0; i < _rows.Length; i++)
                 _rows[i].Show(i < _found.Count ? Case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
-            _notice.text = _searching || _found.Count > 0 ? "" : Strings.Get(_awaitingHandover ? "case.identity.handover" : _listMessage);
+            _notice.text = _searching || _matching || _found.Count > 0 ? "" : Strings.Get(_awaitingHandover ? "case.identity.handover" : _listMessage);
             _note.text = _person == NONE ? "" : Case.NoteOf(_person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
@@ -256,7 +324,7 @@ namespace EyeMaze
             _submit.gameObject.SetActive(!dayOver);
             _finishDay.SetActive(dayOver);
             _submit.interactable = usable && _person != NONE && _messenger.AutopsyReceived;
-            _status.text = _awaitingHandover ? "" : Confirmed ? string.Format(Strings.Get(_message), OwnerName) : Strings.Get(_message);
+            _status.text = _awaitingHandover ? "" : string.Format(Strings.Get(_message), Confirmed ? OwnerName : Case.JobCount.ToString());
         }
     }
 }

@@ -12,6 +12,7 @@ namespace EyeMaze
     {
         private const string AUTOPSY = "case.autopsy";
         private const string LAB = "case.lab";
+        internal const string BELONGINGS = "case.belongings";
 
         private enum Receipt { Offered, Rejected, Saved }
 
@@ -54,12 +55,22 @@ namespace EyeMaze
         private int _contact;
         private bool _opened;
         private int _revealFrame = -1;
+        // 파일을 받는 동안 알림을 누르면 끝난 뒤에 열 대화를 기억한다.
+        private int _requested = -1;
+
+        [Header("소지품 연락")]
+        [Tooltip("검안서를 처음 연 뒤 소지품 연락이 오기까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _belongingsDelay = 12f;
+        private bool _belongingsExpected;
+        private bool _belongingsSent;
+        private float _belongingsWait;
 
         [Header("받은 파일")]
         [SerializeField] private TMP_Text _attachment;
         [SerializeField] private TMP_Text _action;
         [SerializeField] private GameObject _decline;
         [SerializeField] private EvidenceReader _reader;
+        [SerializeField] private IdentityWindow _identity;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Image _progress;
         [SerializeField, Min(0.1f)] private float _duration = 1.2f;
@@ -191,15 +202,40 @@ namespace EyeMaze
         /// <summary>첫 연락을 강조하고 최소화 중에도 파일 수신 시간을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            if (_requested >= 0 && !_receiving && !InBriefing) SelectContact(_requested);
+            if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled)
             {
                 BlinkFirstContacts();
             }
-            if (!_receiving) return;
+            if (!_receiving)
+            {
+                TickBelongings();
+                return;
+            }
             _elapsed += Time.unscaledDeltaTime;
             _progress.fillAmount = _elapsed / _duration;
             if (_elapsed < _duration) return;
             CompleteTransfer();
+        }
+
+        /// <summary>메신저를 맨 앞에서 보는 동안 열린 대화를 읽은 것으로 바꾸고 알림을 감춘다.</summary>
+        private void MarkRead()
+        {
+            _desktop.Alert.Hide();
+            if (Current.Unread == 0) return;
+            Current.Unread = 0;
+            RefreshContacts();
+        }
+
+        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다. 파일을 받는 중이면 끝난 뒤에 바꾼다.</summary>
+        internal void OpenThread(int index)
+        {
+            _desktop.OpenMessenger();
+            _requested = index == _contact ? -1 : index;
+            if (index != _contact || _receiving) return;
+            Current.FirstMessageUnread = false;
+            _names[index].color = Current.NameColor;
         }
 
         /// <summary>첫 연락을 아직 읽지 않은 동료의 이름과 안 읽은 수를 설정한 간격에 따라 강조색과 원래 색으로 번갈아 표시한다.</summary>
@@ -237,6 +273,7 @@ namespace EyeMaze
             if (_opened && _handover.Pending) return;
             Current.Draft = _input.text;
             _contact = index;
+            _requested = -1;
             _opened = true;
             Current.Unread = 0;
             Current.FirstMessageUnread = false;
@@ -254,8 +291,10 @@ namespace EyeMaze
         private void RefreshContacts()
         {
             int count = 0;
+            int unread = 0;
             for (int i = 0; i < _contacts.Length; i++)
             {
+                unread += _threads[i].Unread;
                 bool visible = HasContact(i);
                 _contactButtons[i].gameObject.SetActive(visible);
                 if (!visible) continue;
@@ -265,6 +304,7 @@ namespace EyeMaze
                     string.Format(Strings.Get("case.chatCount"), sender, _threads[i].Unread);
             }
             _contactCount.text = string.Format(Strings.Get("scene.screen.Contacts0"), count);
+            _desktop.Alert.ShowUnread(unread);
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
@@ -300,12 +340,42 @@ namespace EyeMaze
             ReceiveLines(AUTOPSY + ".hello");
         }
 
+        /// <summary>문서 id를 열었음을 받아, 소지품이 있는 날에 검안서를 처음 열었으면 소지품 연락을 기다리기 시작한다.</summary>
+        internal void NoteOpened(string id)
+        {
+            if (id != AUTOPSY || _belongingsExpected || _reader.Day.Belongings.Length == 0) return;
+            _belongingsExpected = true;
+            _belongingsWait = _belongingsDelay;
+        }
+
+        /// <summary>검안서를 읽은 뒤 정한 시간이 지나면 소지품 연락을 한 번 보낸다. 이미 신원을 확정했으면 보내지 않는다.</summary>
+        private void TickBelongings()
+        {
+            if (!_belongingsExpected || _belongingsSent || _identity.Confirmed) return;
+            _belongingsWait -= Time.unscaledDeltaTime;
+            if (_belongingsWait > 0f) return;
+            _belongingsSent = true;
+            OfferBelongings();
+        }
+
+        /// <summary>보던 대화와 창을 그대로 둔 채 감식반 대화에 소지품 파일을 제안하고 이름을 깜박여 알린다.</summary>
+        private void OfferBelongings()
+        {
+            int lab = System.Array.IndexOf(_contacts, LAB);
+            Conversation thread = _threads[lab];
+            thread.File = BELONGINGS;
+            thread.Receipt = Receipt.Offered;
+            if (Current == thread) ShowOffer();
+            thread.FirstMessageUnread = Current != thread || !InFront;
+            ReceiveLines(lab, BELONGINGS + ".hello");
+        }
+
         /// <summary>현재 동료가 제안한 파일의 수락 여부에 따라 파일 이름과 선택 가능한 동작을 바꾼다.</summary>
         private void ShowOffer()
         {
             _attachment.text = _reader.Day.Text(Current.File + ".file");
-            // 검안서는 신원 확정에 꼭 필요하므로 거절할 수 없다.
-            _decline.SetActive(Current.Receipt == Receipt.Offered && Current.File != AUTOPSY);
+            // 검안서와 소지품은 신원을 찾는 데 꼭 필요하므로 거절할 수 없다.
+            _decline.SetActive(Current.Receipt == Receipt.Offered && Current.File != AUTOPSY && Current.File != BELONGINGS);
             _action.text = Strings.Get(Current.Receipt == Receipt.Saved ? "case.view" :
                 Current.Receipt == Receipt.Rejected ? "case.retry" : "case.accept");
         }
@@ -344,7 +414,7 @@ namespace EyeMaze
                     break;
                 case Receipt.Saved:
                     if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
-                    else _desktop.OpenNotepad(Current.File);
+                    else _desktop.OpenReceived(Current.File);
                     break;
             }
         }
@@ -353,6 +423,8 @@ namespace EyeMaze
         private void StartTransfer(string file)
         {
             _receiving = true;
+            Current.FirstMessageUnread = false;
+            _names[_contact].color = Current.NameColor;
             _pending = file;
             _elapsed = 0f;
             _progress.fillAmount = 0f;
@@ -414,18 +486,21 @@ namespace EyeMaze
             string text = district == null ? day.Text(key) : string.Format(day.Text(key), district);
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
+            bool alerted = false;
             thread.Pending++;
             _feed.Enqueue(contact, text, (line, duration) =>
             {
                 int row = delivered++;
                 thread.Messages.Add(() => RenderIncoming(day, contact, key, district, row, row == last));
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
-                else
-                {
-                    thread.Unread++;
-                    if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
-                    RefreshContacts();
-                }
+                else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
+                if (Current == thread && InFront) return;
+                thread.Unread++;
+                RefreshContacts();
+                // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
+                if (InFront || alerted) return;
+                alerted = true;
+                _desktop.Alert.Show(index, Strings.Get(contact));
             }, () =>
             {
                 thread.Pending--;

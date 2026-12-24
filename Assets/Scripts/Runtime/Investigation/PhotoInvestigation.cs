@@ -107,7 +107,8 @@ namespace EyeMaze
         {
             for (int i = 0; i < _numbers.Length; i++)
                 _numbers[i].text = (Mathf.Max(0, _index) * PHOTOS_PER_STAGE + i + 1).ToString("00");
-            _voice.text = _index < 0 ? "" : VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "   ");
+            // 한 줄에 다 들어가지 않으면 생각과 생각 사이에서만 줄을 바꾼다.
+            _voice.text = _index < 0 ? "" : "<nobr>" + VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "</nobr>   <nobr>") + "</nobr>";
             _mapHint.text = MapHint();
             if (_index < 0)
             {

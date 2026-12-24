@@ -3683,7 +3683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
-    m_Localized: "Case   03-1111"
+    m_Localized: "Case   {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000024
@@ -3775,7 +3775,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000059
-    m_Localized: "D:\\Cases\\03-1111\\Photos"
+    m_Localized: "D:\\Cases\\{0}\\Photos"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -3871,7 +3871,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000104
-    m_Localized: "Case terminal - 03-1111"
+    m_Localized: "Case terminal - {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000105
@@ -3883,7 +3883,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000110
-    m_Localized: "Lens data   03-1111_01-03.opt"
+    m_Localized: "Lens data   {0}_01-03.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000112
@@ -4019,7 +4019,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000151
-    m_Localized: "Select a file.     D:\\Cases\\03-1111"
+    m_Localized: "Select a file.     D:\\Cases\\{0}"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000152

@@ -35,6 +35,21 @@ namespace EyeMaze
             internal Vector2 Point => _point;
         }
 
+        /// <summary>시신에서 나온 물건 하나의 글과 앞뒷면 그림</summary>
+        [Serializable]
+        internal sealed class Belonging
+        {
+            [Tooltip("이름 문구 key. 뒤에 .front와 .back을 붙인 key가 앞면과 뒷면의 설명이다")]
+            [SerializeField] private string _key;
+            [SerializeField] private Texture2D _front;
+            [SerializeField] private Texture2D _back;
+
+            internal string Key => _key;
+
+            /// <summary>뒷면을 보는지 back에 따라 앞면이나 뒷면 그림을 반환한다.</summary>
+            internal Texture2D Picture(bool back) => back ? _back : _front;
+        }
+
         [Header("사건")]
         [Tooltip("사건 번호. 사진 창의 제목에 나온다")]
         [SerializeField] private string _number;
@@ -61,6 +76,10 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private Frame[] _frames;
 
+        [Header("소지품")]
+        [Tooltip("검안서를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
+        [SerializeField] private Belonging[] _belongings = new Belonging[0];
+
         internal string Number => _number;
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
@@ -70,6 +89,7 @@ namespace EyeMaze
         internal IrisBeamStage[] Stages => _stages;
         internal int Groups => _groups;
         internal Frame[] Frames => _frames;
+        internal Belonging[] Belongings => _belongings;
 
         /// <summary>문구 key에 이 날의 글이 따로 있으면 그 글을, 없으면 원래 key의 글을 반환한다.</summary>
         internal string Text(string key)
