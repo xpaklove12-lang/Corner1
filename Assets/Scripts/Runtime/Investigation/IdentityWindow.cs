@@ -151,7 +151,8 @@ namespace EyeMaze
             if (stopped > 0 && stopped >= _found.Count)
             {
                 _searching = false;
-                GameSound.Play(_found.Count > 0 ? SoundCue.RecordReturn : SoundCue.OrbWrong);
+                // 조회가 끝난 소리를 결과가 있을 때와 없을 때로 나눠 낸다.
+                GameSound.Play(_found.Count > 0 ? SoundCue.LookupDone : SoundCue.LookupFail);
                 Refresh();
                 return;
             }
@@ -184,7 +185,8 @@ namespace EyeMaze
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
-            GameSound.Play(SoundCue.Select);
+            // 조회를 시작하는 소리를 낸다.
+            GameSound.Play(SoundCue.LookupStart);
             Refresh();
             Spin();
         }
@@ -215,8 +217,12 @@ namespace EyeMaze
         {
             Confirmed = Case.IsOwner(_person);
             _message = Confirmed ? "case.identity.done" : "case.identity.wrong";
-            GameSound.Play(Confirmed ? SoundCue.Select : SoundCue.OrbWrong);
-            if (!Confirmed) ClearResult("case.identity.start");
+            if (!Confirmed)
+            {
+                // 틀렸을 때만 소리를 내고 맞게 확정하면 내지 않는다.
+                GameSound.Play(SoundCue.LookupFail);
+                ClearResult("case.identity.start");
+            }
             else _desktop.UpdateDocument();
             Refresh();
         }

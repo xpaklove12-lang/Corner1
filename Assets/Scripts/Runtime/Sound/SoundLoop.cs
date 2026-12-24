@@ -58,5 +58,13 @@ namespace EyeMaze
         ScopeHall,
         /// <summary>판독 화면에 깔리는 텅 빈 계단실의 낮은 바람 소리</summary>
         ScopeAir,
+        /// <summary>판독 화면에 길게 이어지는 낮은 한 음</summary>
+        ScopeTone,
+        /// <summary>수사실 방 안에 고여 있는 낮은 공기 소리</summary>
+        OfficeRoom,
+        /// <summary>수사실에 깔리는 낮고 흐린 웅웅거림. 자리와 장비 앞에서만 들린다</summary>
+        OfficeHum,
+        /// <summary>창밖 멀리서 뭉쳐 들리는 밤 도시의 울림. 자리와 장비 앞에서만 들린다</summary>
+        OfficeCity,
     }
 }

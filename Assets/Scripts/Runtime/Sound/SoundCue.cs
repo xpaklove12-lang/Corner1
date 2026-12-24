@@ -157,5 +157,11 @@ namespace EyeMaze
         ScopeTargetChime,
         /// <summary>수사실 메신저: 상대의 글이 한 줄 도착한다</summary>
         ChatArrive,
+        /// <summary>수사실 신원 확인: 조회를 눌러 사진이 돌기 시작한다</summary>
+        LookupStart,
+        /// <summary>수사실 신원 확인과 장소 대조: 조회나 대조가 끝나 결과가 뜬다</summary>
+        LookupDone,
+        /// <summary>수사실 신원 확인: 맞는 사람이 없거나 고른 사람이 틀렸다</summary>
+        LookupFail,
     }
 }
