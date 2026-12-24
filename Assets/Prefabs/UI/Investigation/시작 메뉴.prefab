@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 8096743044268973379}
   - component: {fileID: 7049324909247524579}
   - component: {fileID: 7567087639572005947}
+  - component: {fileID: 6123465900000000052}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -491,6 +492,7 @@ GameObject:
   - component: {fileID: 4157115387207136703}
   - component: {fileID: 5715368068179730253}
   - component: {fileID: 4153777333726020540}
+  - component: {fileID: 6123465900000000053}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -991,6 +993,7 @@ GameObject:
   - component: {fileID: 9011105493557050587}
   - component: {fileID: 7818421332623438888}
   - component: {fileID: 3008822056255530352}
+  - component: {fileID: 6123465900000000054}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1192,3 +1195,45 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6123465900000000052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401111977394343138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 7567087639572005947}
+  _key: case.net
+--- !u!114 &6123465900000000053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5592154614503910955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 4153777333726020540}
+  _key: scene.screen.MyFiles
+--- !u!114 &6123465900000000054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8755437078197999958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4205b4701478883b5f26808ccbae4, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.LocalizedTmpLabel
+  _label: {fileID: 3008822056255530352}
+  _key: case.mail

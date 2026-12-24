@@ -650,7 +650,7 @@ W/S 선택   A/D 회전   R 초기화   Esc 닫기
 
 ## ui case.save
 
-계속    [ SPACE ]
+계속    [Enter]
 
 ## ui case.match
 
@@ -662,7 +662,7 @@ W/S 선택   A/D 회전   R 초기화   Esc 닫기
 
 ## ui case.join
 
-동선 조합    [ SPACE ]
+동선 조합    [Enter]
 
 ## ui case.result
 
@@ -782,7 +782,7 @@ Enter   수정체 판독 시작
 
 ## ui case.closeResult
 
-닫기    [ SPACE ]
+닫기    [Enter]
 
 ## ui case.photos
 
@@ -810,7 +810,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.mapCompare
 
-지도 확대
+지도 확대  [Enter]
 
 ## ui case.backPhotos
 
@@ -830,7 +830,7 @@ A / D   기록 전환     ·     축소 사진 클릭   확대
 
 ## ui case.confirmSite
 
-위치 확정    [ Space ]
+위치 확정    [Enter]
 
 ## ui case.chooseSite
 
@@ -954,7 +954,7 @@ T3 차고
 
 ## ui case.nextGroup
 
-다음 판독  [ Space ]
+다음 판독  [Enter]
 
 ## ui case.confirmDispatch
 
@@ -966,7 +966,7 @@ T3 차고
 
 ## ui case.sendTeam
 
-수사팀 파견
+수사팀 파견  [Enter]
 
 ## ui case.order
 
@@ -1179,6 +1179,18 @@ T3 차고
 ## ui case.identity.start
 
 검색 조건을 고르고 검색을 누르세요.
+
+## ui case.identity.jobWait
+
+자료 대기 중
+
+## ui case.identity.matching
+
+실종자 명단 대조 중
+
+## ui case.identity.jobs
+
+직업 {0}건 확인
 
 ## ui case.identity.many
 
@@ -1516,6 +1528,10 @@ Enter   전체 보기
 
 {0} 님이 입력 중입니다...
 
+## ui case.alert
+
+{0}님이\n메시지를 보냈습니다.
+
 ## ui case.chatCount
 
 {0}   ({1})
@@ -1554,7 +1570,7 @@ Enter   전체 보기
 
 ## ui case_lock.voice2
 
-누구세요?\n왜 내 눈만 보는 거지.
+누구세요?\n여긴 직원만 들어오는 데인데.
 
 ## ui case.glimpse.skip
 
@@ -1650,7 +1666,7 @@ note: 후보 검색에서 사진마다 칠하는 범위의 근거
 
 ## ui case.search
 
-후보 검색  [ Space ]
+후보 검색  [Enter]
 
 ## ui case.searchProgress
 
@@ -1663,3 +1679,395 @@ note: 후보 검색에서 사진마다 칠하는 범위의 근거
 ## ui case.matchRunning
 
 검색 중    /    사진과 맞는 곳을 찾고 있습니다
+
+## ui case.belongings
+
+소지품
+
+## ui case.belongings.file
+
+소지품.txt
+
+## ui case.belongings.front
+
+앞면 보기
+
+## ui case.belongings.back
+
+뒷면 보기
+
+## ui day2.case.belongings.hello
+
+외투를 다시 살폈습니다.\n주머니에 구멍이 나 있습니다.\n안감 속에서 물건 네 개가 나왔습니다.\n사진으로 보냅니다.
+
+## ui day2.case.belongings.body
+
+찢어진 시간표\n연고\n식권\n케이크 교환권
+
+## ui day2.case.belonging0
+
+찢어진 시간표
+
+## ui day2.case.belonging0.front
+
+05:10  07:05  09:00  10:55\n아래는 찢겨 나갔다.
+
+## ui day2.case.belonging0.back
+
+아무것도 적혀 있지 않다.\n네 번 접은 자국이 있다.
+
+## ui day2.case.belonging1
+
+연고
+
+## ui day2.case.belonging1.front
+
+"화상 연고 20g"\n뚜껑에 손때가 묻어 있다.
+
+## ui day2.case.belonging1.back
+
+끝에서부터 돌돌 말아 짰다.\n거의 남지 않았다.
+
+## ui day2.case.belonging2
+
+식권
+
+## ui day2.case.belonging2.front
+
+"식권 1매  동□버스"\n도장이 번져 한 글자를 읽을 수 없다.
+
+## ui day2.case.belonging2.back
+
+아무것도 적혀 있지 않다.\n모서리가 닳았다.
+
+## ui day2.case.belonging3
+
+케이크 교환권
+
+## ui day2.case.belonging3.front
+
+"생일 케이크 1개, 초 9개"\n"찾는 날 1월 13일 오후 6시"\n이름 칸은 젖어서 읽을 수 없다.
+
+## ui day2.case.belonging3.back
+
+볼펜으로 적혀 있다.\n"딸기 많은 걸로"
+
+## ui day2.case_lock.survey0
+
+기름 냄새가 짙다.\n가슴까지 오는 바퀴가 줄지어 서 있다.
+
+## ui day2.case_lock.survey1
+
+무거운 것이 쇠를 천천히 누른다.\n유리가 깨져 쏟아진다.
+
+## ui day2.case_lock.survey2
+
+해가 지자 일하던 소리가 모두 끊긴다.\n건널목 종소리만 남는다.
+
+## ui day2.case_lock.voice0
+
+오늘은 일찍 끝난다.\n이번 약속은 꼭 지켜야지.
+
+## ui day2.case_lock.voice1
+
+여기서 보자고 했는데.\n고마운 사람이니까 조금 더 기다리자.
+
+## ui day2.case_lock.voice2
+
+제 지갑 맞습니다. 고맙습니다.\n그런데 이걸 어디서 주웠다는 거지.\n모레는 꼭 가야 하는데.
+
+## ui day2.case.autopsy.hello
+
+검안서를 보냅니다.\n소지품은 조사가 끝나는 대로 따로 연락드리겠습니다.
+
+## ui day2.case.autopsy.body
+
+시 체 검 안 서<pos=365>제 03-1112 호\n\n성명<pos=110>미상<pos=300>성별<pos=390>남\n발견 일시<pos=110>2002. 1. 12.\n발견 장소<pos=110>화봉동 K6 구역\n신장<pos=110>175cm<pos=300>체중<pos=390>77kg\n혈액형<pos=110>A형\n유전자<pos=110>본부에 도착한 눈과 일치\n작성<pos=110>현장 감식반 한서진<page>외표 소견\n머리<pos=110>두 눈 적출됨. 절단면이 고르고 매끈함.\n치아<pos=110>마모 정도로 본 나이 40~48세.\n목<pos=110>왼쪽이 오른쪽보다 짙게 그을림.\n오른손<pos=110>가운뎃손가락 첫 마디 옆에 굳은살.\n왼손<pos=110>굳은살 없음. 손목에 시계를 찬 자국.\n왼 팔뚝<pos=110>손바닥 크기로 피부가 우둘투둘함.\n<pos=110>바늘땀 없음.\n오른 손등<pos=110>긁힌 상처. 아물지 않음.<page>사인과 의견\n\n사망 추정<pos=110>2002. 1. 11. 밤\n사인<pos=110>끈에 의한 목 졸림\n손목<pos=110>양쪽에 묶였던 자국\n옷<pos=110>외투 주머니가 모두 비어 있음.\n의견<pos=110>타살. 소지품은 조사 중.\n<pos=110>실종자 명단과 대조 바람.
+
+## ui day2.case.identity.body0
+
+남성, 치아 40~48세
+
+## ui day2.case.identity.body1
+
+오른손 가운뎃손가락 굳은살
+
+## ui day2.case.identity.body2
+
+왼 손목 시계 자국
+
+## ui day2.case.identity.body3
+
+왼 팔뚝 우둘투둘한 피부, 바늘땀 없음
+
+## ui day2.case.identity.body4
+
+목 왼쪽이 더 그을림
+
+## ui day2.case.roster.job0
+
+버스기사
+
+## ui day2.case.roster.job1
+
+택시기사
+
+## ui day2.case.roster.job2
+
+화물기사
+
+## ui day2.case.roster.job5
+
+경비원
+
+## ui day2.case.person0
+
+구본호
+
+## ui day2.case.person0.note
+
+냉동 화물차를 몬다. 아들이 신고함.
+
+## ui day2.case.person2
+
+남상철
+
+## ui day2.case.person2.note
+
+동해버스 근무. 혼자 살았다. 동료가 신고함.
+
+## ui day2.case.person4
+
+도영만
+
+## ui day2.case.person4.note
+
+동진버스 근무. 허리를 수술했다. 아내가 신고함.
+
+## ui day2.case.person5
+
+마동식
+
+## ui day2.case.person5.note
+
+회사 택시를 몬다. 아들이 신고함.
+
+## ui day2.case.person6
+
+민병도
+
+## ui day2.case.person6.note
+
+개인택시를 몬다. 형이 신고함.
+
+## ui day2.case.person9
+
+심규철
+
+## ui day2.case.person9.note
+
+동해버스 근무. 누나가 신고함.
+
+## ui day2.case.person11
+
+양기훈
+
+## ui day2.case.person11.note
+
+동진버스 근무. 딸의 아홉 번째 생일을 앞두고 사라졌다. 아내가 신고함.
+
+## ui day2.case.person13
+
+위성국
+
+## ui day2.case.person13.note
+
+아파트 경비로 일한다. 아내가 신고함.
+
+## ui day2.case.person14
+
+전용수
+
+## ui day2.case.person14.note
+
+화봉교통 근무. 아내와 둘이 살았다. 아내가 신고함.
+
+## ui day2.case.person16
+
+차인수
+
+## ui day2.case.person16.note
+
+동진버스 근무. 이마를 꿰맸다. 어머니가 신고함.
+
+## ui day2.case.person17
+
+천기범
+
+## ui day2.case.person17.note
+
+창고 경비로 일한다. 무릎을 수술했다. 딸이 신고함.
+
+## ui day2.case.person18
+
+표정길
+
+## ui day2.case.person18.note
+
+한일버스 근무. 정년을 앞두고 있었다. 딸이 신고함.
+
+## ui day2.case.person19
+
+하순영
+
+## ui day2.case.person19.note
+
+동진버스 근무. 남편이 신고함.
+
+## ui day2.case.person22
+
+홍성태
+
+## ui day2.case.person22.note
+
+이삿짐 화물차를 몬다. 아내가 신고함.
+
+## ui day2.case.candidate0
+
+철길 화물 차고
+
+## ui day2.case.candidate0.record
+
+주간, 12명  /  대형차 보관, 짐 싣기
+
+## ui day2.case.candidate1
+
+화봉 고철 처리장
+
+## ui day2.case.candidate1.record
+
+주간, 8명  /  고철 수거, 철판 압축
+
+## ui day2.case.candidate2
+
+대형차 해체 공장
+
+## ui day2.case.candidate2.record
+
+3교대, 40명  /  대형차 보관, 차체 압축
+
+## ui day2.case.candidate3
+
+철길 승용차 폐차장
+
+## ui day2.case.candidate3.record
+
+주간, 4명  /  승용차 보관, 차체 압축
+
+## ui day2.case.candidate4
+
+화봉 대형 폐차장
+
+## ui day2.case.candidate4.record
+
+주간, 6명  /  대형차 보관, 차체 압축
+
+## ui day2.case.candidate5
+
+중장비 대여소
+
+## ui day2.case.candidate5.record
+
+주간, 5명  /  중장비 보관, 세척
+
+## ui day2.case.range0
+
+사진 01    /    대형차 주차 구역
+
+## ui day2.case.range1
+
+사진 02    /    굴뚝이 보이는 곳
+
+## ui day2.case.range2
+
+사진 03    /    철길 옆
+
+## ui day2.case.brief.line0
+
+윤태호 씨 가족에게 어제 연락했습니다.\n오늘 아침 소포가 또 왔습니다.
+
+## ui day2.case.brief.reply0
+
+이번에도 눈입니까?
+
+## ui day2.case.brief.line1
+
+네. 윤태호 씨의 눈은 아닙니다.\n다른 사람이 또 당했습니다.
+
+## ui day2.case.brief.reply1
+
+시신은 찾았습니까?
+
+## ui day2.case.brief.line2
+
+아직입니다.\n어제처럼 사진 세 장으로 찾아 주십시오.
+
+## ui day2.case.brief.reply2
+
+누군지 짐작 가는 사람은 없습니까?
+
+## ui day2.case.brief.line3
+
+실종자 명단이 바뀌었습니다.\n밤사이 전국에서 들어온 신고를 합쳤습니다.
+
+## ui day2.case.brief.reply3
+
+수정체 데이터 보내 주십시오.
+
+## ui day2.case.brief.line4
+
+접수 기록과 수정체 파일을 보냅니다.\n까마귀가 다음 사람을 고르기 전에 찾아야 합니다.
+
+## ui day2.case.mail.body
+
+보낸 사람    특별수사본부 상황실\n제목           추가 배당 통지    /    2002년 1월 12일\n\n어제에 이어 새 사건을 배당했습니다.\n내부망 메신저에서 강연수 수사관의 인계를 받으십시오.\n접수한 자료는 본부 밖으로 반출할 수 없습니다.
+
+## ui day2.case.brief.file
+
+03-1112_수정체_01.opt
+
+## ui day2.case.brief.body
+
+특별수사본부   /   사건 03-1112\n\n까마귀가 보낸 눈    수정체 01\n세 단계의 판독이 필요합니다.\n한 단계마다 사진 한 장이 자동으로 전송됩니다.
+
+## ui day2.case.profile
+
+03-1112_접수기록.txt
+
+## ui day2.case.profile.body
+
+까마귀 사건     /     특별수사본부    03-1112\n\n접수    2002. 1. 12. 오전. 본부로 온 소포.\n내용    사람의 눈.\n주인    신원 미상. 윤태호 아님.\n시신    발견되지 않음.
+
+## ui day2.case.field.hello
+
+두 번째 소포 조사 기록을 송부합니다.
+
+## ui day2.case.field.body
+
+[강력 2팀]   소포 접수 조사\n\n접수      2002. 1. 12. 오전\n발신인    기재 없음\n지문      검출되지 않음\n\n상자와 끈이 어제 소포와 같음.\n보낸 장소를 특정하지 못함.
+
+## ui day2.case.lab.hello
+
+두 번째 수정체 스캔을 마쳤습니다.
+
+## ui day2.case.lab.body
+
+[현장 감식반]   사건 03-1112\n\n소포에 든 사람의 눈. 수정체 스캔 완료.\n유전자 확보. 윤태호와 일치하지 않음.\n적출한 지 하루가 지나지 않음.\n\n시신이 발견되면 대조할 예정.
+
+## ui day2.case.operation.before
+
+사건 03-1112     /     현장 출동 협의
+
+## ui day2.caseclue.case_lock.title
+
+피해자 02

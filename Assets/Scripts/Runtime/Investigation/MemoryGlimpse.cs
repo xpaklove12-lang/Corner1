@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using TMPro;
@@ -112,8 +111,7 @@ namespace EyeMaze
             if (!Holding) return;
             _elapsed += Time.unscaledDeltaTime;
             _lineElapsed += Time.unscaledDeltaTime;
-            Keyboard keys = Keyboard.current;
-            if (keys != null && (keys.enterKey.wasPressedThisFrame || keys.numpadEnterKey.wasPressedThisFrame)) Continue();
+            if (GameInputManager.TryConsumeConfirm()) Continue();
             Show();
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 using UnityEngine;
 
@@ -10,6 +11,8 @@ namespace EyeMaze
     {
         internal const int NONE = -1;
         internal const int CATEGORY_COUNT = 5;
+        internal const int JOB = (int)Category.Job;
+        private const int JOB_SLOTS = 6;
 
         private enum Category { Job, Age, Hand, Feature, Gender }
         private enum Shape { Circle, Sector, Path }
@@ -21,8 +24,8 @@ namespace EyeMaze
             [Tooltip("이름 문구 key. 뒤에 .note를 붙인 key가 비고다")]
             [SerializeField] private string _key;
             [SerializeField, Min(1)] private int _age;
-            [Tooltip("직업 값의 번호. 맨 위가 0이다")]
-            [SerializeField, Min(0)] private int _job;
+            [Tooltip("직업 문구 key. 명단에 적힌 직업이 신원 확인 창의 직업 버튼이 된다")]
+            [SerializeField] private string _job;
             [Tooltip("주 사용 손 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _hand;
             [Tooltip("신체 특징 값의 번호. 신고서에 없으면 -1이다")]
@@ -32,7 +35,7 @@ namespace EyeMaze
 
             internal string Key => _key;
             internal int Age => _age;
-            internal int Job => _job;
+            internal string Job => _job;
             internal int Hand => _hand;
             internal int Feature => _feature;
             internal int Gender => _gender;
@@ -131,8 +134,6 @@ namespace EyeMaze
         [SerializeField] private SearchRange[] _ranges = new SearchRange[0];
 
         [Header("검색 항목")]
-        [Tooltip("항목마다 고를 수 있는 값의 문구 key")]
-        [SerializeField] private string[] _jobs = new string[0];
         [Tooltip("나이대 값의 문구 key. 첫 값이 아래 나이부터이고 열 살씩 올라가며 마지막 값은 그 위를 모두 포함한다")]
         [SerializeField] private string[] _ages = new string[0];
         [SerializeField, Min(0)] private int _youngest = 20;
@@ -152,11 +153,19 @@ namespace EyeMaze
 
         internal int Attempts => _attempts;
         internal int MinimumPicks => _minimumPicks;
+        internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
         internal string[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal int RangeCount => _ranges.Length;
         internal int CandidateCount => _candidates.Length;
+
+        void OnValidate()
+        {
+            int jobs = _people.Select(person => person.Job).Distinct().Count();
+            if (jobs > JOB_SLOTS)
+                Debug.LogWarning($"[신원 확인] {name}의 직업이 {jobs}가지다. 버튼은 {JOB_SLOTS}개라 나머지 직업은 고를 수 없다.", this);
+        }
 
         /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
         internal string CandidateKey(int candidate) => _candidates[candidate].Key;
@@ -178,20 +187,23 @@ namespace EyeMaze
 
         /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>
         internal string LineOf(int person) => string.Format(Strings.Get("case.identity.person"),
-            NameOf(person), Strings.Get(_genders[_people[person].Gender]), _people[person].Age, Strings.Get(_jobs[_people[person].Job]));
+            NameOf(person), Strings.Get(_genders[_people[person].Gender]), _people[person].Age, Strings.Get(_people[person].Job));
 
         /// <summary>검색 항목 번호 category에서 고를 수 있는 값의 문구 key를 반환한다.</summary>
         internal string[] Options(int category)
         {
             switch ((Category)category)
             {
-                case Category.Job: return _jobs;
+                case Category.Job: return JobOptions();
                 case Category.Age: return _ages;
                 case Category.Hand: return _hands;
                 case Category.Feature: return _features;
                 default: return _genders;
             }
         }
+
+        /// <summary>검색 항목 번호 category가 창에서 차지하는 칸 수를 반환한다. 직업은 값의 수와 상관없이 늘 같은 칸을 쓴다.</summary>
+        internal int SlotCount(int category) => (Category)category == Category.Job ? JOB_SLOTS : Options(category).Length;
 
         /// <summary>실종자 번호 person이 항목별로 고른 값 picks에 모두 맞으면 참을 반환한다. 비운 항목은 보지 않는다.</summary>
         internal bool Matches(int person, int[] picks)
@@ -201,12 +213,16 @@ namespace EyeMaze
             return true;
         }
 
+        /// <summary>명단 _people에 있는 직업의 문구 key를 겹치지 않게 모아 화면에 보이는 이름의 가나다순으로 반환한다.</summary>
+        private string[] JobOptions() => _people.Select(person => person.Job).Distinct()
+            .OrderBy(key => Strings.Get(key), StringComparer.Ordinal).ToArray();
+
         /// <summary>실종자 person이 항목 category에서 어느 값에 속하는지 번호로 반환한다. 적히지 않았으면 음수다.</summary>
         private int ValueOf(Person person, Category category)
         {
             switch (category)
             {
-                case Category.Job: return person.Job;
+                case Category.Job: return Array.IndexOf(JobOptions(), person.Job);
                 case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
                 case Category.Feature: return person.Feature;

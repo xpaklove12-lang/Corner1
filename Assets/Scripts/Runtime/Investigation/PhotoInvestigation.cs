@@ -20,8 +20,6 @@ namespace EyeMaze
         [Tooltip("시신을 찾은 구역의 범례")]
         [SerializeField] private GameObject _siteLegend;
         [SerializeField] private TMP_Text _summary;
-        [SerializeField] private Button _toggle;
-        [SerializeField] private TMP_Text _mode;
         [SerializeField] private Button _confirm;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _notes;
@@ -48,8 +46,8 @@ namespace EyeMaze
 
         void Awake()
         {
-            _toggle.interactable = false;
             _candidates.Changed += Refresh;
+            Loc.LanguageChanged += Refresh;
         }
 
         void Update()
@@ -64,6 +62,7 @@ namespace EyeMaze
         void OnDestroy()
         {
             _candidates.Changed -= Refresh;
+            Loc.LanguageChanged -= Refresh;
         }
 
         /// <summary>기록 flag와 처음 표시한 사진을 기준으로 조사 글과 지도 보기 상태를 맞춘다.</summary>
@@ -71,7 +70,6 @@ namespace EyeMaze
         {
             _shown = flag;
             _index = _route.PhotoIndex(_shown);
-            _toggle.interactable = _shown != null;
             SetMap(_shown != null && (_index < 0 || Mapping));
         }
 
@@ -100,8 +98,7 @@ namespace EyeMaze
         {
             _workspace.SetActive(open);
             _preview.SetActive(!open);
-            _mode.text = Strings.Get(open ? "case.backPhotos" : "case.mapCompare");
-            _route.SetPhotoTools(!open && !string.IsNullOrEmpty(_shown));
+            _route.SetPhotoTools();
             Refresh();
         }
 
@@ -110,7 +107,8 @@ namespace EyeMaze
         {
             for (int i = 0; i < _numbers.Length; i++)
                 _numbers[i].text = (Mathf.Max(0, _index) * PHOTOS_PER_STAGE + i + 1).ToString("00");
-            _voice.text = _index < 0 ? "" : VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "   ");
+            // 한 줄에 다 들어가지 않으면 생각과 생각 사이에서만 줄을 바꾼다.
+            _voice.text = _index < 0 ? "" : "<nobr>" + VoiceOf(_index * PHOTOS_PER_STAGE + _route.CurrentSlot).Replace("\n", "</nobr>   <nobr>") + "</nobr>";
             _mapHint.text = MapHint();
             if (_index < 0)
             {
@@ -150,18 +148,6 @@ namespace EyeMaze
 
         /// <summary>받은 순서 index의 사진을 다른 창의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index) => _route.Project(target, index);
-
-        /// <summary>지금까지 받은 사진의 조사 글을 순서대로 이어 반환한다. 받은 사진이 없으면 빈 글이다.</summary>
-        internal string Surveys()
-        {
-            string surveys = "";
-            for (int i = 0; i < Received; i++)
-            {
-                if (i > 0) surveys += "\n";
-                surveys += SurveyOf(i);
-            }
-            return surveys;
-        }
 
         /// <summary>번호 index에 해당하는 사진을 원래 묶음에서 연다.</summary>
         public void SelectSite(int index)

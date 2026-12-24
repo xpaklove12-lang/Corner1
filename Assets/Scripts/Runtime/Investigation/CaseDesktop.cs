@@ -19,6 +19,7 @@ namespace EyeMaze
         [SerializeField] private GameObject _menu;
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
+        [SerializeField] private MessageAlert _alert;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -29,6 +30,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+        [SerializeField] private DesktopWindow _belongingsWindow;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -49,6 +51,7 @@ namespace EyeMaze
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
+        internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
@@ -58,7 +61,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _belongingsWindow });
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -67,9 +70,19 @@ namespace EyeMaze
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenNotepad(_messenger.ReceivedDocuments[slot]));
+                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+        }
+
+        void OnEnable()
+        {
+            Loc.LanguageChanged += RefreshDesktopLabels;
+        }
+
+        void OnDisable()
+        {
+            Loc.LanguageChanged -= RefreshDesktopLabels;
         }
 
         /// <summary>기존 바탕 화면을 모니터의 월드 캔버스 screen에 연결해 착석 위치에서도 표시한다.</summary>
@@ -86,6 +99,7 @@ namespace EyeMaze
             _messengerWindow.Open(Strings.Get("case.net"));
             _handover.Prepare();
             Raise(_messengerWindow);
+            RefreshDesktopLabels();
         }
 
         void Update()
@@ -93,35 +107,61 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
-            DateTime time = DateTime.Now;
-            if (_minute != time.Minute)
-            {
-                _clock.text = time.ToString("tt h:mm", System.Globalization.CultureInfo.GetCultureInfo("ko-KR"));
-                _monitorClock.text = _clock.text;
-                _minute = time.Minute;
-            }
+            if (_minute != DateTime.Now.Minute) RefreshClock();
             if (!_station.DesktopReady) return;
+            _alert.Tick();
             RaisePressed();
             if (_messenger.InBriefing) return;
-            Keyboard kb = Keyboard.current;
-            if (kb == null || _openedFrame == Time.frameCount) return;
-            if (kb.escapeKey.wasPressedThisFrame || (Front == _photoWindow && kb.tabKey.wasPressedThisFrame))
+            if (_openedFrame == Time.frameCount) return;
+            if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
             {
-                if (kb.escapeKey.wasPressedThisFrame) OptionsWindow.ConsumeEscape();
+                if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
-                else if (Front == _messengerWindow && _messenger.Dismiss()) return;
                 else if (_notepads.Any(pad => pad.Window == Front)) CloseWindow();
                 else Close();
                 return;
             }
             if (_menu.activeSelf) return;
-            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput(kb);
+            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput();
             else if (Front == _messengerWindow)
             {
-                if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+                if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
-            else if (kb.enterKey.wasPressedThisFrame && (Front == null || Front == _documentWindow)) Open(-1);
+            else if ((Front == null || Front == _documentWindow) && GameInputManager.TryConsumeConfirm()) Open(-1);
+        }
+
+        /// <summary>
+        /// 현재 언어와 열린 창 정보를 사용해 시계, 작업 단추와 문서를 갱신한다.
+        /// Loc.Current를 사용하며, 바탕 화면과 모니터 안의 시계를 갱신한다.
+        /// </summary>
+        private void RefreshDesktopLabels()
+        {
+            RefreshClock();
+            _messengerWindow.RefreshTitle(Strings.Get("case.net"));
+            _photoWindow.RefreshTitle(Strings.Get("case.photos"));
+            _identityWindow.RefreshTitle(Strings.Get("case.identity"));
+            if (_documentWindow.IsOpen)
+            {
+                string key = _keys[_documentIndex];
+                _documentWindow.RefreshTitle(Strings.Get(key));
+                WriteDocument(key == "case.files" && _handover.ProfileReceived ? "case.profile" : key);
+            }
+            foreach (CaseNotepad pad in _notepads)
+                if (pad.Window.IsOpen) pad.RefreshLanguage(Day);
+        }
+
+        /// <summary>
+        /// 컴퓨터 시계를 현재 Locale의 시간 표기로 갱신한다.
+        /// OS 시간을 사용하며, 바탕 화면과 모니터 안의 시계 글을 바꾼다.
+        /// </summary>
+        private void RefreshClock()
+        {
+            DateTime time = DateTime.Now;
+            _minute = time.Minute;
+            string clock = time.ToString("t", System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
+            _clock.text = clock;
+            _monitorClock.text = clock;
         }
 
         /// <summary>CRT 앞에 도착하면 바탕 화면 입력을 열고 진행 중인 인계 또는 판독 창을 표시한다.</summary>
@@ -166,13 +206,14 @@ namespace EyeMaze
             if (window != Front) Raise(window);
         }
 
-        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴는 언제나 창보다 위에 둔다.</summary>
+        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴와 새 연락 알림은 언제나 창보다 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
             _shown.Remove(window);
             _shown.Add(window);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
+            _alert.transform.SetAsLastSibling();
             MarkFront();
         }
 
@@ -242,8 +283,20 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>받은 파일 id가 소지품이면 소지품 창을, 문서이면 메모장을 연다.</summary>
+        internal void OpenReceived(string id)
+        {
+            if (id != CaseMessenger.BELONGINGS)
+            {
+                OpenNotepad(id);
+                return;
+            }
+            GameSound.Play(SoundCue.DeskDocOpen);
+            ShowWindow(_belongingsWindow, Strings.Get(CaseMessenger.BELONGINGS));
+        }
+
         /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
-        internal void OpenNotepad(string id)
+        private void OpenNotepad(string id)
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
                 ?? _notepads.First(item => !item.Window.IsOpen);
@@ -253,6 +306,7 @@ namespace EyeMaze
             string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
             ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
             if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
+            _messenger.NoteOpened(id);
         }
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>

@@ -44,10 +44,21 @@ namespace EyeMaze
             _fileName = fileName;
             _body.text = body;
             _body.pageToDisplay = 1;
-            _body.ForceMeshUpdate();
+            _body.ForceMeshUpdate(true);
             _previousText.text = Strings.Get("verb.previous");
             _nextText.text = Strings.Get("verb.next");
             ShowPage(1);
+        }
+
+        /// <summary>day에서 열린 파일의 번역을 읽어 쪽 번호를 유지하며 문서와 작업 단추를 갱신한다.</summary>
+        internal void RefreshLanguage(CaseDay day)
+        {
+            int page = _body.pageToDisplay;
+            string fileName = day.Text(FileId + ".file");
+            string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
+            _window.RefreshTitle(label.Substring(label.LastIndexOf('_') + 1));
+            Read(FileId, fileName, day.Text(FileId + ".body"));
+            ShowPage(page);
         }
 
         /// <summary>page에 해당하는 본문을 표시하고 제목의 쪽 번호와 단추 상태를 갱신한다.</summary>
