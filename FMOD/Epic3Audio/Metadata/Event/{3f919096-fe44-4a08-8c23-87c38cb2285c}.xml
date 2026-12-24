@@ -93,7 +93,7 @@
 	<object class="MixerBusPanner" id="{5618fbbc-221c-4b6e-880a-9efa3690c2f9}" />
 	<object class="SingleSound" id="{070a6d7b-8042-4c01-8a82-16ccdc1a3aee}">
 		<property name="length">
-			<value>94.901333</value>
+			<value>95.021333</value>
 		</property>
 		<property name="looping">
 			<value>true</value>
@@ -136,7 +136,7 @@
 			<value>0.0</value>
 		</property>
 		<property name="length">
-			<value>94.901333</value>
+			<value>95.021333</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{3ca754d3-aa6b-41c8-a02b-0433b22e827f}</destination>

@@ -77,7 +77,8 @@ namespace EyeMaze
         {
             if (!_candidates.Searching) return;
             int photo = _candidates.Photo;
-            if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.RecordReturn);
+            // 장소 대조가 끝나 결과가 뜨는 소리를 낸다.
+            if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.LookupDone);
             if (_candidates.Photo != photo && _candidates.Photo < PhotoCount) FollowSearch();
             Refresh();
         }

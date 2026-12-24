@@ -259,8 +259,6 @@ namespace EyeMaze
         public void OpenMessenger()
         {
             if (_handover.Pending) _handover.Connect();
-            // 메신저 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_messengerWindow, _textNet.GetLocalizedString());
         }
 
@@ -274,8 +272,6 @@ namespace EyeMaze
         /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다.</summary>
         public void OpenPhotos()
         {
-            // 수사 사진 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
             _reader.ShowFiles();
         }
@@ -283,8 +279,6 @@ namespace EyeMaze
         /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
         public void OpenIdentity()
         {
-            // 신원 확인 창이 뜨는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowOpen);
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
@@ -309,7 +303,7 @@ namespace EyeMaze
                 OpenNotepad(file);
                 return;
             }
-            GameSound.Play(SoundCue.DeskDocOpen);
+            // 소지품 창도 열 때 따로 소리를 내지 않는다.
             BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
                 ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
             belongings.Show(file);
@@ -322,7 +316,7 @@ namespace EyeMaze
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
             bool reopen = pad != null;
             pad ??= _notepads.OrderBy(item => Depth(item.Window)).First();
-            GameSound.Play(SoundCue.DeskDocOpen);
+            // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
             ShowWindow(pad.Window, file.ShortName);
             if (!reopen) pad.Read(file);
             _messenger.NoteOpened(file);
@@ -360,8 +354,6 @@ namespace EyeMaze
             _documentIndex = index;
             string key = _keys[index];
             if (key == "case.files" && _handover.ProfileReceived) key = "case.profile";
-            // 여는 것에 맞는 소리를 낸다. 휴지통, 편지함, 문서, 드라이브가 서로 다르다.
-            GameSound.Play(OpenCue(key));
             ShowWindow(_documentWindow, DocumentFor(_keys[index]).Title.GetLocalizedString());
             WriteDocument(key);
         }
@@ -394,8 +386,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
         public void CloseWindow()
         {
-            // 창이 닫히는 소리를 낸다.
-            GameSound.Play(SoundCue.DeskWindowClose);
+            // 창을 열고 닫을 때는 따로 소리를 내지 않는다. 누르는 소리는 단추마다 붙은 단추 소리가 낸다.
             Hide(Front, true);
         }
 
@@ -427,14 +418,5 @@ namespace EyeMaze
 
         /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
         private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
-
-        /// <summary>바탕 화면에서 여는 항목에 맞는 소리 신호를 고른다. 항목의 글 키 key를 사용하며, 낼 신호를 반환한다.</summary>
-        private static SoundCue OpenCue(string key)
-        {
-            if (key == "case.bin") return SoundCue.DeskBinOpen;
-            if (key == "case.mail") return SoundCue.DeskMailOpen;
-            if (key == "case.files" || key == "case.profile") return SoundCue.DeskDocOpen;
-            return SoundCue.DeskDriveOpen;
-        }
     }
 }
