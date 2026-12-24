@@ -45,6 +45,7 @@ namespace EyeMaze
 
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
+        [SerializeField] private CaseSwitch _switch;
 
         [Header("판독 결과 창")]
         [SerializeField] private CaseDesktop _desktop;
@@ -80,6 +81,8 @@ namespace EyeMaze
         internal bool Browsing => _browser.IsOpen;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
+        /// <summary>지금 보는 눈에 옵토그래퍼로 풀 판이 남아 있는지</summary>
+        internal bool HasPlates => _switch.LensReady && !SiteFound && !HasAllPhotos(Day);
         internal string DisplayFlag => _browser.SelectedFlag;
         internal int FileCount => _voice.Collected.Count + _fusion.Made.Count;
 
@@ -259,14 +262,19 @@ namespace EyeMaze
             if (!_search.Mapping) _search.ToggleMap();
         }
 
-        /// <summary>사진을 확인하면 다음 판을 연다. 마지막 사진 뒤에는 고른 후보를 수사팀에 전달하고, 판독 중이 아니면 사진 창만 닫는다.</summary>
+        /// <summary>풀 판이 남은 눈이면 옵토그래퍼로 돌아간다. 사진을 다 받았으면 다른 눈의 판독으로 넘어가거나 고른 후보를 수사팀에 전달하고, 더 할 일이 없으면 사진 창만 닫는다.</summary>
         public void Confirm()
         {
             if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
+            if (_search.NeedsOther)
+            {
+                ReadOther();
+                return;
+            }
             if (!_search.CanContinue()) return;
             bool dispatch = Reading && !SiteFound && _search.MapReady;
-            bool reading = Reading;
+            bool lens = Reading || HasPlates;
             Now.View = View.Closed;
             if (dispatch)
             {
@@ -275,8 +283,20 @@ namespace EyeMaze
                 ShowFiles();
                 _desktop.Dispatch(_search.District);
             }
-            else if (reading) _desktop.Close();
+            else if (lens) _desktop.Close();
             else _desktop.CloseWindow();
+        }
+
+        /// <summary>오늘 맡은 눈 가운데 사진을 다 받지 않은 첫 눈으로 바꾸고 옵토그래퍼로 돌아간다. 눈을 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>
+        private void ReadOther()
+        {
+            if (_switch.Locked) return;
+            int index = 0;
+            while (HasAllPhotos(CaseAt(index))) index++;
+            _switch.Select(index);
+            // 받은 사진을 이미 본 것으로 치고 바로 다음 판을 연다.
+            Now.View = View.Closed;
+            _desktop.Close();
         }
     }
 }

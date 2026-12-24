@@ -26,6 +26,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textCounts;
         [SerializeField] private LocalizedString _textUndecided;
         [SerializeField] private LocalizedString _textDispatched;
+        [Tooltip("받은 사진이 없는 눈에서 옵토그래퍼로 가는 단추")]
+        [SerializeField] private LocalizedString _textStart;
         [SerializeField] private LocalizedString _textNextGroup;
         [SerializeField] private LocalizedString _textSearch;
         [SerializeField] private LocalizedString _textMapCompare;
@@ -33,7 +35,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textChooseCandidate;
         [Tooltip("이 눈의 사진은 다 받았지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요할 때의 안내")]
         [SerializeField] private LocalizedString _textNeedOther;
-        [Tooltip("위와 같은 때에 진행 단추에 나오는 짧은 문구")]
+        [Tooltip("위와 같은 때에 다른 눈의 옵토그래퍼로 가는 단추")]
         [SerializeField] private LocalizedString _textNeedOtherAction;
 
         [Header("지도 대조")]
@@ -77,6 +79,8 @@ namespace EyeMaze
         private bool HasNew => MapSearchable > _candidates.Compared;
         // 진행 단추가 후보 검색인지. 보는 눈의 사진을 다 받기 전이면 큰 지도에서만 다른 눈의 사진을 검색한다.
         private bool CanSearch => HasNew && !_reader.SiteFound && (Mapping || (_reader.Reading && AllReceived));
+        /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
+        internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !HasNew && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
         internal bool Searching => _candidates.Searching;
@@ -261,8 +265,6 @@ namespace EyeMaze
                 return false;
             }
             if (!_reader.Reading || !AllReceived) return true;
-            // 함께 쓰는 지도는 다른 눈의 사진까지 모여야 파견할 수 있다.
-            if (!MapReady) return false;
             if (!Mapping)
             {
                 SetMap(true);
@@ -290,7 +292,8 @@ namespace EyeMaze
             _reader.RefreshTitle();
             if (string.IsNullOrEmpty(_shown))
             {
-                _reader.RestoreAction();
+                if (_reader.HasPlates) _reader.ShowAction(_textStart);
+                else _reader.RestoreAction();
                 return;
             }
             ShowSurvey();
@@ -312,13 +315,9 @@ namespace EyeMaze
                 _reader.ShowSearch(_candidates.Progress);
             }
             else if (CanSearch) _reader.ShowAction(_textSearch);
+            else if (_reader.HasPlates) _reader.ShowAction(_textNextGroup);
             else if (!_reader.Reading) _reader.RestoreAction();
-            else if (!AllReceived) _reader.ShowAction(_textNextGroup);
-            else if (!MapReady)
-            {
-                _confirm.interactable = false;
-                _reader.ShowAction(_textNeedOtherAction);
-            }
+            else if (NeedsOther) _reader.ShowAction(_textNeedOtherAction);
             else if (!Mapping) _reader.ShowAction(_textMapCompare);
             else
             {

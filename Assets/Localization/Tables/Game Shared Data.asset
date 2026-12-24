@@ -2334,6 +2334,10 @@ MonoBehaviour:
     m_Key: day3.case.candidate18.record
     m_Metadata:
       m_Items: []
+  - m_Id: 372681440342016
+    m_Key: case.startReading
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1379,7 +1379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 338789056491520
-    m_Localized: 別の目の写真が必要
+    m_Localized: "\u5225\u306e\u76ee\u3092\u5224\u8aad [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -1916,6 +1916,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699514904
     m_Localized: "2\u4ea4\u4ee3\u30014\u4eba\uff0f\u5207\u7b26\u8ca9\u58f2\u3001\u30ac\u30e9\u30b9\u5c4b\u6839\u7ba1\u7406"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372681440342016
+    m_Localized: "\u5224\u8aad\u958b\u59cb [Enter]"
     m_Metadata:
       m_Items: []
   references:

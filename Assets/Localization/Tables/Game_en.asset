@@ -1379,7 +1379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 338789056491520
-    m_Localized: Other eye needed
+    m_Localized: "Scan other eye [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -1916,6 +1916,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699514904
     m_Localized: "2 shifts, 4 staff / Ticket sales, glass roof"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372681440342016
+    m_Localized: "Start scan [Enter]"
     m_Metadata:
       m_Items: []
   references:

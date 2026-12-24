@@ -55585,6 +55585,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 817630177}
     - target: {fileID: 6249879973103242892, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: _switch
+      value: 
+      objectReference: {fileID: 817630177}
+    - target: {fileID: 6249879973103242892, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: _desktop
       value: 
       objectReference: {fileID: 817630170}
