@@ -2827,10 +2827,10 @@ MonoBehaviour:
   _edgeWidth: 0.08
   _progressBar: {fileID: 0}
   _progressFill: {fileID: 0}
-  _sweepSeconds: 1.4
-  _eraseSeconds: 1
-  _holdSeconds: 0.4
-  _pinSeconds: 0.25
+  _sweepSeconds: 1.12
+  _eraseSeconds: 0.8
+  _holdSeconds: 0.32
+  _pinSeconds: 0.2
 --- !u!1 &4098063273502632317
 GameObject:
   m_ObjectHideFlags: 0
