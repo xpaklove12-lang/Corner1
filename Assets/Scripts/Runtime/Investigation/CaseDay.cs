@@ -1,8 +1,8 @@
 using System;
 using System.Linq;
 
-using UnityEngine.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace EyeMaze
 {
@@ -89,8 +89,18 @@ namespace EyeMaze
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
         [SerializeField] private CaseDay[] _others = new CaseDay[0];
 
-        [Header("날짜와 인계")]
-        [SerializeField] private LocalizedString _date;
+        [Header("사건 일시")]
+        [SerializeField, Min(1)] private int _year = 2002;
+        [SerializeField, Range(1, 12)] private int _month = 1;
+        [SerializeField, Range(1, 31)] private int _day = 11;
+        [SerializeField, Range(0, 23)] private int _hour = 9;
+        [SerializeField, Range(0, 59)] private int _minute;
+        [Tooltip("언어별 날짜 서식")]
+        [SerializeField] private LocalizedString _date = new LocalizedString("Game", "case.date");
+        [Tooltip("언어별 시각 서식")]
+        [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Game", "case.desktop.clock");
+
+        [Header("인계")]
         [SerializeField] private LocalizedString[] _messages;
         [SerializeField] private LocalizedString[] _answers;
         [SerializeField] private LocalizedString _beforeDispatch;
@@ -112,14 +122,17 @@ namespace EyeMaze
         [Tooltip("검안서를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
-        internal string Number => _number;
+        public string Number => _number;
+        public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
+        public LocalizedString Date => _date;
+        public LocalizedString ClockFormat => _clockFormat;
+        internal CaseTime Time => new CaseTime(StartTime, Loc.Current, Date.GetLocalizedString(), ClockFormat.GetLocalizedString());
         internal IdentityCase Identity => _identity;
         internal FlagDefinitions Records => _records;
         internal CaseDay[] Others => _others;
         /// <summary>사진 창의 기록과 눈을 고르는 단추에 나오는 눈 주인의 이름표</summary>
         internal string Victim => _records.Definitions.First(record => record.Id == _frames[0].Flag).TitleKey.GetLocalizedString();
         internal int Replies => _answers.Length;
-        internal LocalizedString Date => _date;
         internal LocalizedString[] Messages => _messages;
         internal LocalizedString[] Answers => _answers;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
@@ -129,6 +142,22 @@ namespace EyeMaze
         internal int Groups => _groups;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+
+        void OnValidate()
+        {
+            _year = Mathf.Clamp(_year, 1, 9999);
+            _month = Mathf.Clamp(_month, 1, 12);
+            _day = Mathf.Clamp(_day, 1, DateTime.DaysInMonth(_year, _month));
+            _hour = Mathf.Clamp(_hour, 0, 23);
+            _minute = Mathf.Clamp(_minute, 0, 59);
+        }
+
+        /// <summary>현재 언어의 문구 key에 사건 날짜와 시각을 넣고 완성된 대사 또는 문서 본문을 반환한다.</summary>
+        internal string Text(LocalizedString key)
+        {
+            string text = key.GetLocalizedString();
+            return text.Contains(CaseTime.DATE_TOKEN) || text.Contains(CaseTime.TIME_TOKEN) ? Time.Expand(text) : text;
+        }
 
         /// <summary>문서 식별자 id에 맞는 오늘의 파일과 연결 문구를 반환한다.</summary>
         internal Document DocumentOf(string id) => Array.Find(_documents, document => document.Id == id);

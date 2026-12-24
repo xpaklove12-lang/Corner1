@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,7 +15,6 @@ namespace EyeMaze
     public sealed class CaseDesktop : MonoBehaviour
     {
         [Header("현지화 문구")]
-        [SerializeField] private LocalizedString _clockFormat;
         [SerializeField] private LocalizedString _textNet;
         [SerializeField] private LocalizedString _textPhotos;
         [SerializeField] private LocalizedString _textIdentity;
@@ -56,7 +54,6 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
-        private int _minute = -1;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
 
@@ -120,7 +117,6 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
-            if (_minute != DateTime.Now.Minute) RefreshClock();
             if (!_station.DesktopReady) return;
             _alert.Tick();
             RaisePressed();
@@ -165,14 +161,11 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 컴퓨터 시계를 현재 Locale의 시간 표기로 갱신한다.
-        /// OS 시간을 사용하며, 바탕 화면과 모니터 안의 시계 글을 바꾼다.
+        /// 선택한 사건의 고정 시각을 현재 언어로 변환해 작업 표시줄과 모니터에 표시한다.
         /// </summary>
         private void RefreshClock()
         {
-            DateTime time = DateTime.Now;
-            _minute = time.Minute;
-            string clock = time.ToString(_clockFormat.GetLocalizedString(), System.Globalization.CultureInfo.GetCultureInfo(Loc.Current));
+            string clock = Day.Time.Clock;
             _clock.text = clock;
             _monitorClock.text = clock;
         }
@@ -372,6 +365,7 @@ namespace EyeMaze
         /// <summary>인계, 눈 전환, 신원 확정에 맞춰 열린 파일 목록과 접수기록을 갱신한다.</summary>
         internal void UpdateDocument()
         {
+            RefreshClock();
             if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.PROFILE) ReadFile(pad, Profile);
@@ -383,7 +377,7 @@ namespace EyeMaze
             RefreshReceived();
             CaseDay.Document document = DocumentFor(key);
             _title.text = document.Title.GetLocalizedString();
-            _body.text = key == "case.files" && _handover.ProfileReceived ? "" : document.Body.GetLocalizedString();
+            _body.text = key == "case.files" && _handover.ProfileReceived ? "" : _reader.Today.Text(document.Body);
         }
 
         /// <summary>맨 앞 창을 진행 상태 그대로 작업 표시줄로 내린다.</summary>

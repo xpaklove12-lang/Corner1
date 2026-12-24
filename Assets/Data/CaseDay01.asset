@@ -15,11 +15,25 @@ MonoBehaviour:
   _number: 03-1111
   _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _year: 2002
+  _month: 1
+  _day: 11
+  _hour: 9
+  _minute: 0
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
       m_KeyId: 56524434944000
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _clockFormat:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+    m_TableEntryReference:
+      m_KeyId: 250510000000003
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0

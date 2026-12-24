@@ -71,7 +71,7 @@ namespace EyeMaze
             _calendar.Advance();
             // 플래그는 씬을 다시 불러도 남으므로 전날 것을 지운다.
             Flags.ResetAll();
-            _date.text = _calendar.Today.Date.GetLocalizedString();
+            _date.text = _calendar.Today.Time.Date;
             yield return FadeDate(0f, 1f);
             yield return new WaitForSecondsRealtime(_dateHoldSeconds);
             yield return FadeDate(1f, 0f);

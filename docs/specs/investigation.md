@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-32`
+접두어 `CASE` · 다음 번호 `CASE-33`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -196,6 +196,14 @@ flowchart TD
 - 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 직접 입력한 글과 출동 당시 구역은 그대로 남는다.
 - 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
 
+### 사건별 고정 일시 (CASE-32)
+
+작업 표시줄과 책상에서 보이는 모니터에는 선택한 사건의 설정 시각이 표시된다. 게임을 오래 켜 두어도 시각은 고정된다.
+
+- 사건을 바꾸면 그 사건의 시각이 보인다. 다음 날로 넘어갈 때 보이는 날짜는 새 사건의 날짜다.
+- 접수기록과 소포 조사기록에는 사건 날짜와 시각이 나온다. 배당 메일과 검안서의 발견일에는 날짜가 나온다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
+- 대화에 넣은 사건 일시는 언어를 바꾸면 같은 사건의 일시를 새 언어로 표시한다. 직접 입력한 답장은 그대로 둔다.
+
 ### 새 연락 알림 (CASE-29)
 
 메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
@@ -271,6 +279,8 @@ flowchart TD
 
 ### 구성
 
+- 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 달력의 첫 두 사건은 접수일인 2002년 1월 11일과 12일 오전 9시로 설정했다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
+
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
 
 - 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
@@ -335,6 +345,7 @@ flowchart TD
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
+| CASE-32 | `CaseDay.Text`, `CaseTime.Expand`, `CaseDesktop.RefreshClock`, `DayTransition.Leave` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `IdentityWindow.IsTaken`, `CaseMessenger.Offer` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press` |

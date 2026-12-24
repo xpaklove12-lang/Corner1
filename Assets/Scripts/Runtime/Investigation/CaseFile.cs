@@ -28,7 +28,7 @@ namespace EyeMaze
                 return _numbered && OwnedByCase ? label + " " + Case.Number[^2..] : label;
             }
         }
-        internal string Body => Case.DocumentOf(Id).Body.GetLocalizedString();
+        internal string Body => Case.Text(Case.DocumentOf(Id).Body);
 
         /// <summary>사건 day의 파일 id를 가리킨다. numbered가 참이면 사건마다 따로 오는 파일의 이름 앞에 사건 번호를 붙인다.</summary>
         internal CaseFile(CaseDay day, string id, bool numbered)

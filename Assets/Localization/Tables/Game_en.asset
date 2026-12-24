@@ -71,7 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
-    m_Localized: "From   Operations\nSubject   Assignment / Jan 11, 2002\n\nA case has been assigned to you.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
+    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nA case has been assigned to you.\nContact Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855488
@@ -119,7 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855502
-    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   Jan 11, 2002 AM\nSender   Not listed\nPrints   None\n\nOrigin unknown."
+    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   [date] [time]\nSender   Not listed\nPrints   None\n\nOrigin unknown."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
@@ -367,7 +367,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049879
-    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, Jan 11, 2002 AM\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
+    m_Localized: "The Crow / Special Unit   03-1111\n\nReceived   Parcel at HQ, [date] [time]\nContents   Human eye\nIdentity   Unknown\nBody   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
@@ -435,8 +435,7 @@ MonoBehaviour:
 
       Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
 
-      Found<pos=110>Jan
-      11, 2002
+      Found<pos=110>[date]
 
       Location<pos=110>Hwabong B7
 
@@ -1022,11 +1021,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
-    m_Localized: "Jan 11, 2002"
+    m_Localized: "MMM d, yyyy"
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
-    m_Localized: "Jan 12, 2002"
+    m_Localized: "MMM d, yyyy"
     m_Metadata:
       m_Items: []
   - m_Id: 65256149594112

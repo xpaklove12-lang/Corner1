@@ -71,7 +71,7 @@ namespace EyeMaze
         {
             _reply.text = _replyKey == null ? "" : Line(_replyKey);
             _action.text = _replyKey == null ? _textChatReceiving.GetLocalizedString() : Line(_actionKey);
-            _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : string.Format(_reader.Day.BeforeDispatch.GetLocalizedString(), _district);
+            _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : Line(_reader.Day.BeforeDispatch);
         }
 
         void Update()
@@ -127,7 +127,7 @@ namespace EyeMaze
         }
 
         /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
-        private string Line(LocalizedString key) => key.GetLocalizedString(_district);
+        private string Line(LocalizedString key) => string.Format(_reader.Day.Text(key), _district);
 
         /// <summary>대사 key를 수신하는 동안 응답을 잠그고 마지막 메시지 뒤에 complete로 다음 지시를 연다.</summary>
         private void Analyst(LocalizedString key, System.Action complete)

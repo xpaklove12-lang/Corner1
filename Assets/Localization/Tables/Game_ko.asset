@@ -79,7 +79,7 @@ MonoBehaviour:
   - m_Id: 4090855486
     m_Localized: "\uBCF4\uB0B8 \uC0AC\uB78C    \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80
       \uC0C1\uD669\uC2E4\n\uC81C\uBAA9           \uC2E0\uADDC \uBC30\uB2F9 \uD1B5\uC9C0   
-      /    2002\uB144 1\uC6D4 11\uC77C\n\n\uB2F4\uB2F9 \uC218\uC0AC\uAD00\uC5D0\uAC8C
+      /    [date]\n\n\uB2F4\uB2F9 \uC218\uC0AC\uAD00\uC5D0\uAC8C
       \uC0AC\uAC74\uC744 \uBC30\uB2F9\uD588\uC2B5\uB2C8\uB2E4.\n\uB0B4\uBD80\uB9DD
       \uBA54\uC2E0\uC800\uC5D0\uC11C \uAC15\uC5F0\uC218 \uC218\uC0AC\uAD00\uC758
       \uC778\uACC4\uB97C \uBC1B\uC73C\uC2ED\uC2DC\uC624.\n\uC811\uC218\uD55C \uC790\uB8CC\uB294
@@ -137,8 +137,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4090855502
     m_Localized: "[\uAC15\uB825 2\uD300]   \uC18C\uD3EC \uC811\uC218 \uC870\uC0AC\n\n\uC811\uC218     
-      2002. 1. 11. \uC624\uC804\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38     
-      \uAC80\uCD9C\uB418\uC9C0 \uC54A\uC74C\n\n\uBCF4\uB0B8 \uC7A5\uC18C\uB97C \uD2B9\uC815\uD558\uC9C0
+      [date] [time]\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38      \uAC80\uCD9C\uB418\uC9C0 \uC54A\uC74C\n\n\uBCF4\uB0B8 \uC7A5\uC18C\uB97C \uD2B9\uC815\uD558\uC9C0
       \uBABB\uD568."
     m_Metadata:
       m_Items: []
@@ -488,7 +487,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4095049879
     m_Localized: "\uAE4C\uB9C8\uADC0 \uC0AC\uAC74     /     \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   
-      03-1111\n\n\uC811\uC218    2002. 1. 11. \uC624\uC804. \uBCF8\uBD80\uB85C \uC628
+      03-1111\n\n\uC811\uC218    [date] [time]. \uBCF8\uBD80\uB85C \uC628
       \uC18C\uD3EC.\n\uB0B4\uC6A9    \uC0AC\uB78C\uC758 \uB208.\n\uC8FC\uC778   
       \uC2E0\uC6D0 \uBBF8\uC0C1.\n\uC2DC\uC2E0    \uBC1C\uACAC\uB418\uC9C0 \uC54A\uC74C."
     m_Metadata:
@@ -561,7 +560,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 4095049897
     m_Localized: "\uC2DC \uCCB4 \uAC80 \uC548 \uC11C<pos=365>\uC81C 03-1111 \uD638\n\n\uC131\uBA85<pos=110>\uBBF8\uC0C1<pos=300>\uC131\uBCC4<pos=390>\uB0A8\n\uBC1C\uACAC
-      \uC77C\uC2DC<pos=110>2002. 1. 11.\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
+      \uC77C\uC2DC<pos=110>[date]\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
       B7 \uAD6C\uC5ED\n\uC2E0\uC7A5<pos=110>172cm<pos=300>\uCCB4\uC911<pos=390>68kg\n\uD608\uC561\uD615<pos=110>O\uD615\n\uC720\uC804\uC790<pos=110>\uBCF8\uBD80\uC5D0
       \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n\uC791\uC131<pos=110>\uD604\uC7A5
       \uAC10\uC2DD\uBC18 \uD55C\uC11C\uC9C4<page>\uC0AC\uC778\uACFC \uC758\uACAC\n\n\uC0AC\uB9DD
@@ -1099,11 +1098,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
-    m_Localized: "2002\uB144 1\uC6D4 11\uC77C"
+    m_Localized: "yyyy\uB144 M\uC6D4 d\uC77C"
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
-    m_Localized: "2002\uB144 1\uC6D4 12\uC77C"
+    m_Localized: "yyyy\uB144 M\uC6D4 d\uC77C"
     m_Metadata:
       m_Items: []
   - m_Id: 65256149594112
@@ -1607,7 +1606,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 193686530797568
     m_Localized: "\uC2DC \uCCB4 \uAC80 \uC548 \uC11C<pos=365>\uC81C 03-1112 \uD638\n\n\uC131\uBA85<pos=110>\uBBF8\uC0C1<pos=300>\uC131\uBCC4<pos=390>\uB0A8\n\uBC1C\uACAC
-      \uC77C\uC2DC<pos=110>2002. 1. 12.\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
+      \uC77C\uC2DC<pos=110>[date]\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
       K6 \uAD6C\uC5ED\n\uC2E0\uC7A5<pos=110>175cm<pos=300>\uCCB4\uC911<pos=390>77kg\n\uD608\uC561\uD615<pos=110>A\uD615\n\uC720\uC804\uC790<pos=110>\uBCF8\uBD80\uC5D0
       \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n\uC791\uC131<pos=110>\uD604\uC7A5
       \uAC10\uC2DD\uBC18 \uD55C\uC11C\uC9C4<page>\uC0AC\uC778\uACFC \uC758\uACAC\n\n\uC0AC\uB9DD
@@ -1891,7 +1890,7 @@ MonoBehaviour:
   - m_Id: 197007433904136
     m_Localized: "\uBCF4\uB0B8 \uC0AC\uB78C    \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80
       \uC0C1\uD669\uC2E4\n\uC81C\uBAA9           \uCD94\uAC00 \uBC30\uB2F9 \uD1B5\uC9C0   
-      /    2002\uB144 1\uC6D4 12\uC77C\n\n\uC5B4\uC81C\uC5D0 \uC774\uC5B4 \uC0C8
+      /    [date]\n\n\uC5B4\uC81C\uC5D0 \uC774\uC5B4 \uC0C8
       \uC0AC\uAC74\uC744 \uBC30\uB2F9\uD588\uC2B5\uB2C8\uB2E4.\n\uB0B4\uBD80\uB9DD
       \uBA54\uC2E0\uC800\uC5D0\uC11C \uAC15\uC5F0\uC218 \uC218\uC0AC\uAD00\uC758
       \uC778\uACC4\uB97C \uBC1B\uC73C\uC2ED\uC2DC\uC624.\n\uC811\uC218\uD55C \uC790\uB8CC\uB294
@@ -1908,7 +1907,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904140
     m_Localized: "\uAE4C\uB9C8\uADC0 \uC0AC\uAC74     /     \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   
-      03-1112\n\n\uC811\uC218    2002. 1. 12. \uC624\uC804. \uBCF8\uBD80\uB85C \uC628
+      03-1112\n\n\uC811\uC218    [date] [time]. \uBCF8\uBD80\uB85C \uC628
       \uC18C\uD3EC.\n\uB0B4\uC6A9    \uC0AC\uB78C\uC758 \uB208.\n\uC8FC\uC778   
       \uC2E0\uC6D0 \uBBF8\uC0C1. \uC724\uD0DC\uD638 \uC544\uB2D8.\n\uC2DC\uC2E0   
       \uBC1C\uACAC\uB418\uC9C0 \uC54A\uC74C."
@@ -1921,8 +1920,7 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904142
     m_Localized: "[\uAC15\uB825 2\uD300]   \uC18C\uD3EC \uC811\uC218 \uC870\uC0AC\n\n\uC811\uC218     
-      2002. 1. 12. \uC624\uC804\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38     
-      \uAC80\uCD9C\uB418\uC9C0 \uC54A\uC74C\n\n\uC0C1\uC790\uC640 \uB048\uC774 \uC5B4\uC81C
+      [date] [time]\n\uBC1C\uC2E0\uC778    \uAE30\uC7AC \uC5C6\uC74C\n\uC9C0\uBB38      \uAC80\uCD9C\uB418\uC9C0 \uC54A\uC74C\n\n\uC0C1\uC790\uC640 \uB048\uC774 \uC5B4\uC81C
       \uC18C\uD3EC\uC640 \uAC19\uC74C.\n\uBCF4\uB0B8 \uC7A5\uC18C\uB97C \uD2B9\uC815\uD558\uC9C0
       \uBABB\uD568."
     m_Metadata:

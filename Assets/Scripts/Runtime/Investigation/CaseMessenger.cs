@@ -402,8 +402,9 @@ namespace EyeMaze
         {
             int field = System.Array.IndexOf(_contacts, FIELD);
             Conversation thread = _threads[field];
-            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(_textOrder.GetLocalizedString(), district)));
-            thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(_textAcknowledge.GetLocalizedString(), district)));
+            CaseDay day = _reader.Day;
+            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(day.Text(_textOrder), district)));
+            thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(day.Text(_textAcknowledge), district)));
             thread.Unread++;
             RefreshContacts();
         }
@@ -559,22 +560,24 @@ namespace EyeMaze
         }
 
         /// <summary>상태 key와 파일 file을 기록해 현재 언어로 수신 내역을 표시한다.</summary>
-        private void AppendFile(LocalizedString key, CaseFile file) => Append(() => key.GetLocalizedString() + "   " + file.Name);
+        private void AppendFile(LocalizedString key, CaseFile file) => Append(() => file.Case.Text(key) + "   " + file.Name);
 
         /// <summary>오늘 맡은 눈마다 상태 key와 file이 고른 파일 이름으로 수신 내역을 한 줄씩 표시한다.</summary>
         internal void AppendCaseFiles(LocalizedString key, System.Func<CaseDay, LocalizedString> file)
         {
             for (int i = 0; i < _reader.CaseCount; i++)
             {
-                LocalizedString name = file(_reader.CaseAt(i));
-                Append(() => key.GetLocalizedString() + "   " + name.GetLocalizedString());
+                CaseDay day = _reader.CaseAt(i);
+                LocalizedString name = file(day);
+                Append(() => day.Text(key) + "   " + name.GetLocalizedString());
             }
         }
 
         /// <summary>답장 key와 당시 구역 district를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
         internal void AppendReply(LocalizedString key, string district = null)
         {
-            Append(() => CaseChatLog.Outgoing(district == null ? key.GetLocalizedString() : string.Format(key.GetLocalizedString(), district)));
+            CaseDay day = _reader.Day;
+            Append(() => CaseChatLog.Outgoing(district == null ? day.Text(key) : string.Format(day.Text(key), district)));
         }
 
         /// <summary>현재 상대의 대사 key와 구역 district를 예약하고 수신을 마치면 complete를 실행한다.</summary>
@@ -588,7 +591,8 @@ namespace EyeMaze
             Conversation thread = _threads[index];
             string contact = _contacts[index];
             LocalizedString sender = day.DocumentOf(contact).Title;
-            string text = district == null ? key.GetLocalizedString() : string.Format(key.GetLocalizedString(), district);
+            string text = day.Text(key);
+            if (district != null) text = string.Format(text, district);
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
             bool alerted = false;
@@ -596,7 +600,7 @@ namespace EyeMaze
             _feed.Enqueue(contact, text, (line, duration) =>
             {
                 int row = delivered++;
-                thread.Messages.Add(() => RenderIncoming(sender, key, district, row, row == last));
+                thread.Messages.Add(() => RenderIncoming(day, sender, key, district, row, row == last));
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;
@@ -613,10 +617,10 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>대사 key와 구역 district로 수신한 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        /// <summary>수신 당시 사건 day와 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, LocalizedString contact, LocalizedString key, string district, int row, bool last)
         {
-            string text = key.GetLocalizedString();
+            string text = day.Text(key);
             if (district != null) text = string.Format(text, district);
             string[] lines = text.Split('\n');
             if (row >= lines.Length) return "";

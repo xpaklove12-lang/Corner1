@@ -1,6 +1,6 @@
 # 대화 재생과 Text 편집기
 
-접두어 `EDITOR` · 다음 번호 `EDITOR-30`
+접두어 `EDITOR` · 다음 번호 `EDITOR-31`
 
 현재 타이틀, 인트로, 수사실의 문구는 [현지화](localization.md)에서 다룬다. 아래 상담용 대화 재생기는 현재 빌드 씬에 대화 문서가 연결돼 있지 않다.
 
@@ -30,6 +30,15 @@ Game 전체에서 일차와 용도별로 글을 묶는다. 묶음을 접은 상�
 - UI 문구는 씬과 UI 프리팹별로 찾고, Game 전체에서는 사건 데이터와 UI를 모두 찾는다. 새로고침으로 저장된 참조를 다시 읽는다.
 - EN, JA를 선택하면 카드에서 한국어와 번역을 비교한다. 오른쪽에서 세 언어를 함께 편집하며 미번역 칸은 비워서 표시한다.
 - 수정 내역에서 여러 항목의 초안을 확인한다. 각 언어별로 되돌릴 수 있다. 전체 저장(Ctrl+S)은 초안 전체를 검사하고 같은 Game 항목을 갱신한다. 외부 변경과 서식 인자 오류가 있으면 저장 전에 해당 항목을 표시한다.
+
+### 사건 시간과 대사 미리보기 (EDITOR-30)
+
+`Text 편집기 > 사건 시간`에서 사건별 날짜와 고정 시각을 한눈에 보고, 24시간제로 분까지 입력한다.
+
+- 사건을 선택하면 언어별 날짜와 시각 서식 및 표시 결과를 비교할 수 있다. 같은 서식 항목을 참조하는 사건은 서식을 공유한다.
+- 사건 인계, 동료 연락, 출동 분기의 대사와 기록에서 “날짜 추가”와 “시각 추가”로 `[date]`와 `[time]`을 넣는다. 대사 카드와 입력란 아래에서 실제 표시를 확인한다.
+- Game 전체와 수정 내역에서는 한 사건만 쓰는 문구에 그 사건의 일시가 보인다. 공용 문구는 미리보기 기준으로 선택한 사건의 일시가 보인다.
+- 전체 저장 전에는 사건 일시와 문구를 함께 미리 보고 되돌릴 수 있다. 저장 시 외부 변경과 서식을 확인한다.
 
 ### 게임 연결 (EDITOR-08)
 
@@ -92,6 +101,7 @@ Game 전체에서 일차와 용도별로 글을 묶는다. 묶음을 접은 상�
 |---|---|
 | EDITOR-28 | DialogueTextGroups.Of, DialogueFlowWindow.DrawList |
 | EDITOR-29 | `DialogueFlowWindow`, `DialogueCanvas`, `DialogueFlow`, `DialogueChanges` |
+| EDITOR-30 | `DialogueCaseTimes.Draw`, `DialogueCaseTimes.Save`, `DialogueFlowWindow.Preview`, `CaseTime.IsValid` |
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `AbyssEnding.StartEnding`, `EndingScript` |
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |

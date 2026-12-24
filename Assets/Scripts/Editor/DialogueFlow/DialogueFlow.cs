@@ -25,15 +25,17 @@ namespace EyeMaze
             internal string Title { get; }
             internal string Method { get; }
             internal long Id { get; }
+            internal bool UsesCaseTime { get; }
             internal bool Branch => Method == null;
 
-            /// <summary>이전 행과 설명, 처리 메서드, Game 항목 번호를 표시할 행에 저장한다.</summary>
-            internal Row(int parent, string title, string method, long id)
+            /// <summary>이전 행과 설명, 처리 메서드, Game 번호와 사건 일시를 넣을 수 있는지 표시할 행에 저장한다.</summary>
+            internal Row(int parent, string title, string method, long id, bool usesCaseTime = false)
             {
                 Parent = parent;
                 Title = title;
                 Method = method;
                 Id = id;
+                UsesCaseTime = usesCaseTime;
             }
         }
 
@@ -77,8 +79,8 @@ namespace EyeMaze
             _parent = _rows.Count - 1;
         }
 
-        /// <summary>문구 참조에서 Game 항목 번호를 찾아 처리 메서드와 함께 표시 목록에 넣는다.</summary>
-        private void Line(string title, string method, SerializedProperty text = null)
+        /// <summary>문구 text에서 Game 번호를 찾아 처리 메서드와 사건 시각 사용 여부를 표시 목록에 넣는다.</summary>
+        private void Line(string title, string method, SerializedProperty text = null, bool usesCaseTime = true)
         {
             long id = 0;
             if (text != null)
@@ -91,7 +93,7 @@ namespace EyeMaze
                 if (id == 0) id = _shared.GetId(entry.FindPropertyRelative("m_Key").stringValue);
                 if (_shared.GetEntry(id) == null) throw new InvalidOperationException(text.propertyPath + " 문구가 없습니다.");
             }
-            _rows.Add(new Row(_parent, title, method, id));
+            _rows.Add(new Row(_parent, title, method, id, usesCaseTime));
             _parent = _rows.Count - 1;
         }
 
@@ -119,8 +121,9 @@ namespace EyeMaze
                 if (i < replies.arraySize)
                     Line("수사관  ·  답장 전송", HANDOVER + "Advance", replies.GetArrayElementAtIndex(i));
             }
-            Line("사건 기록 갱신", HANDOVER + "ReceivePage", Document("case.profile", "_title"));
-            Line("수정체 파일 수신", CHAT + "ShowLens", Document("case.brief", "_file"));
+            Line("사건 기록 갱신", HANDOVER + "ReceivePage", Document("case.profile", "_title"), false);
+            Line("접수기록 본문", "CaseDesktop.OpenProfile", Document("case.profile", "_body"));
+            Line("수정체 파일 수신", CHAT + "ShowLens", Document("case.brief", "_file"), false);
             Line("수신 완료 → 장비 열기 및 동료 연락", HANDOVER + "Advance");
         }
 
@@ -136,14 +139,14 @@ namespace EyeMaze
                 if (id == "case.brief") continue;
                 Branch(id == "case.field" ? "현장팀" : "감식반", arrival);
                 Line("첫 연락", CHAT + "FinishHandover", Document(id, "_message"));
-                Line("첨부 파일", CHAT + "ShowOffer", Document(id, "_file"));
+                Line("첨부 파일", CHAT + "ShowOffer", Document(id, "_file"), false);
                 int offer = _parent;
                 Branch("받기");
                 Line("수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"));
                 Line("문서 열기", "CaseDesktop.OpenNotepad", Document(id, "_body"));
                 Branch("거절", offer);
                 Line("거절 기록", CHAT + "Reject", _chat.FindProperty("_textRefused"));
-                Line("다시 받기 → 첨부 제안으로 복귀", CHAT + "Receive", _chat.FindProperty("_textRetry"));
+                Line("다시 받기 → 첨부 제안으로 복귀", CHAT + "Receive", _chat.FindProperty("_textRetry"), false);
                 _rows[_parent].Link = offer;
             }
         }

@@ -1,5 +1,5 @@
-using UnityEngine.Localization;
 using UnityEngine;
+using UnityEngine.Localization;
 
 using TMPro;
 
@@ -44,7 +44,7 @@ namespace EyeMaze
         /// <summary>첫 접속 전에 강연수의 대화 요청을 책상과 메신저에 표시한다.</summary>
         internal void Prepare()
         {
-            _previewMessage.text = _textInvite.GetLocalizedString();
+            _previewMessage.text = Day.Text(_textInvite);
             _messenger.PrepareHandover(_previewMessage.text);
         }
 
@@ -56,9 +56,9 @@ namespace EyeMaze
                 Prepare();
                 return;
             }
-            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Messages[_sent].GetLocalizedString();
+            _previewMessage.text = _typing ? _textTyping.GetLocalizedString() : Day.Text(Day.Messages[_sent]);
             if (!ProfileReceived)
-                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Answers[_sent].GetLocalizedString(),
+                _messenger.ShowReply(_typing ? _previewMessage.text : Day.Text(Day.Answers[_sent]),
                     _typing);
             else _messenger.RefreshLens(!ReceivingLens);
         }
@@ -81,10 +81,10 @@ namespace EyeMaze
             _messenger.ReceiveLines(message, () =>
             {
                 _typing = false;
-                _previewMessage.text = message.GetLocalizedString();
+                _previewMessage.text = Day.Text(message);
                 if (_sent < Day.Replies)
                 {
-                    _messenger.ShowReply(Day.Answers[_sent].GetLocalizedString(), false);
+                    _messenger.ShowReply(Day.Text(Day.Answers[_sent]), false);
                     return;
                 }
                 ProfileReceived = true;
