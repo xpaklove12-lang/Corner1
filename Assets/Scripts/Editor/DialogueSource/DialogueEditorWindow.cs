@@ -274,6 +274,8 @@ namespace EyeMaze
 
             if (openDoc != null)
             {
+                // 노드에서 고치던 글이 새로 연 문서에 들어가지 않게 먼저 확정한다.
+                _graph.CommitInlineEdit();
                 if (ConfirmLeave()) Load(openDoc);
                 GUIUtility.ExitGUI();
             }
