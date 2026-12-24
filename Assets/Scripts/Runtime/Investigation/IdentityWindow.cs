@@ -88,6 +88,8 @@ namespace EyeMaze
         [Header("직업 버튼 연출")]
         [Tooltip("직업 버튼이 나오기 전에 직업 줄에 보이는 안내")]
         [SerializeField] private TMP_Text _jobNotice;
+        [Tooltip("검안서를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
+        [SerializeField] private Button _jobExtract;
         [Tooltip("명단 대조를 시작하고 첫 직업 버튼이 나올 때까지의 시간")]
         [SerializeField, Min(0f)] private float _matchSeconds = 0.8f;
         [Tooltip("직업 버튼이 하나씩 나오는 간격")]
@@ -140,7 +142,6 @@ namespace EyeMaze
             if (!_searching)
             {
                 if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
-                if (!_jobsReady && _messenger.AutopsyReceived && _desktop.ViewingIdentity) BeginMatch();
                 return;
             }
             _elapsed += Time.unscaledDeltaTime;
@@ -228,8 +229,8 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
-        private void BeginMatch()
+        /// <summary>직업 산출 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
+        public void BeginMatch()
         {
             ClearResult("case.identity.start");
             _message = "case.identity.matching";
@@ -299,7 +300,10 @@ namespace EyeMaze
                 for (int i = 0; i < Case.SlotCount(category); i++)
                     _values[slot++].Show(i < shown ? Strings.Get(options[i]) : null, _picks[category] == i, usable);
             }
-            _jobNotice.text = _jobsReady || _jobsShown > 0 ? "" : Strings.Get(_matching ? "case.identity.matching" : "case.identity.jobWait");
+            bool extractable = _messenger.AutopsyReceived && !_jobsReady && !_matching;
+            _jobExtract.gameObject.SetActive(extractable);
+            _jobExtract.interactable = usable;
+            _jobNotice.text = extractable || _jobsReady || _jobsShown > 0 ? "" : Strings.Get(_matching ? "case.identity.matching" : "case.identity.jobWait");
             for (int i = 0; i < _rows.Length; i++)
                 _rows[i].Show(i < _found.Count ? Case.LineOf(_found[i]) : null, i < _found.Count && _found[i] == _person, usable);
             _notice.text = _searching || _matching || _found.Count > 0 ? "" : Strings.Get(_awaitingHandover ? "case.identity.handover" : _listMessage);

@@ -54,7 +54,6 @@ namespace EyeMaze
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal bool ViewingPhotos => IsFront(_photoWindow);
-        internal bool ViewingIdentity => IsFront(_identityWindow);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
 
