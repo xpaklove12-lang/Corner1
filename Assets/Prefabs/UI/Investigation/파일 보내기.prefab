@@ -1415,6 +1415,7 @@ GameObject:
   - component: {fileID: 8353423096419419309}
   - component: {fileID: 1368473845736870530}
   - component: {fileID: 5362476321281480897}
+  - component: {fileID: 1628171298806593375}
   m_Layer: 5
   m_Name: "\uC704\uCE58"
   m_TagString: Untagged
@@ -1542,6 +1543,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &1628171298806593375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3084701859252002835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98f87041c84ba7e41a9758188622e953, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNumberLabel
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
+  _format: "\uBCF4\uB0BC \uD30C\uC77C\uC744 \uC120\uD0DD\uD558\uC138\uC694.     D:\\\uC0AC\uAC74 \uAE30\uB85D\\{0}"
 --- !u!1 &3125310032084811976
 GameObject:
   m_ObjectHideFlags: 0

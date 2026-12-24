@@ -5619,6 +5619,7 @@ GameObject:
   - component: {fileID: 447915184563869914}
   - component: {fileID: 4594017655241708862}
   - component: {fileID: 2019307956836873905}
+  - component: {fileID: 5850822606625298206}
   m_Layer: 5
   m_Name: "\uC81C\uBAA9"
   m_TagString: Untagged
@@ -5745,6 +5746,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5850822606625298206
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5425074057178554393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98f87041c84ba7e41a9758188622e953, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNumberLabel
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
+  _format: "\uC218\uC0AC \uB2E8\uB9D0\uAE30  -  {0}"
 --- !u!1 &5526748059500853909
 GameObject:
   m_ObjectHideFlags: 0
@@ -8257,6 +8272,7 @@ GameObject:
   - component: {fileID: 8350585957635200107}
   - component: {fileID: 4093475033593794146}
   - component: {fileID: 3507634240448578035}
+  - component: {fileID: 4963981396725460079}
   m_Layer: 5
   m_Name: "\uC0AC\uAC74 \uBC88\uD638"
   m_TagString: Untagged
@@ -8383,6 +8399,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &4963981396725460079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7176351976249802236}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98f87041c84ba7e41a9758188622e953, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNumberLabel
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
+  _format: "\uC218\uC815\uCCB4 \uB370\uC774\uD130   {0}_01-03.opt"
 --- !u!1 &7332751795102741643
 GameObject:
   m_ObjectHideFlags: 0
