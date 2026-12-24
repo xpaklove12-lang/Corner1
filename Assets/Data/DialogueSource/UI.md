@@ -1663,3 +1663,75 @@ note: 후보 검색에서 사진마다 칠하는 범위의 근거
 ## ui case.matchRunning
 
 검색 중    /    사진과 맞는 곳을 찾고 있습니다
+
+## ui case.belongings
+
+소지품
+
+## ui case.belongings.file
+
+소지품.txt
+
+## ui case.belongings.front
+
+앞면 보기
+
+## ui case.belongings.back
+
+뒷면 보기
+
+## ui day2.case.belongings.hello
+
+외투를 다시 살폈습니다.\n주머니에 구멍이 나 있습니다.\n안감 속에서 물건 네 개가 나왔습니다.\n사진으로 보냅니다.
+
+## ui day2.case.belongings.body
+
+찢어진 시간표\n연고\n식권\n케이크 교환권
+
+## ui day2.case.belonging0
+
+찢어진 시간표
+
+## ui day2.case.belonging0.front
+
+05:10  07:05  09:00  10:55\n아래는 찢겨 나갔다.
+
+## ui day2.case.belonging0.back
+
+아무것도 적혀 있지 않다.\n네 번 접은 자국이 있다.
+
+## ui day2.case.belonging1
+
+연고
+
+## ui day2.case.belonging1.front
+
+"화상 연고 20g"\n뚜껑에 손때가 묻어 있다.
+
+## ui day2.case.belonging1.back
+
+끝에서부터 돌돌 말아 짰다.\n거의 남지 않았다.
+
+## ui day2.case.belonging2
+
+식권
+
+## ui day2.case.belonging2.front
+
+"식권 1매  동□운수"\n도장이 번져 한 글자를 읽을 수 없다.
+
+## ui day2.case.belonging2.back
+
+아무것도 적혀 있지 않다.\n모서리가 닳았다.
+
+## ui day2.case.belonging3
+
+케이크 교환권
+
+## ui day2.case.belonging3.front
+
+"생일 케이크 1개, 초 9개"\n"찾는 날 1월 13일 오후 6시"\n이름 칸은 젖어서 읽을 수 없다.
+
+## ui day2.case.belonging3.back
+
+볼펜으로 적혀 있다.\n"딸기 많은 걸로"

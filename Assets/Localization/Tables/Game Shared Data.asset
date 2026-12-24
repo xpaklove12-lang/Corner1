@@ -4055,6 +4055,78 @@ MonoBehaviour:
     m_Key: case.roster.gender1
     m_Metadata:
       m_Items: []
+  - m_Id: 188871687909376
+    m_Key: case.belongings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852416
+    m_Key: case.belongings.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852417
+    m_Key: case.belongings.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852418
+    m_Key: case.belongings.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852419
+    m_Key: day2.case.belongings.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852420
+    m_Key: day2.case.belongings.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852421
+    m_Key: day2.case.belonging0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852422
+    m_Key: day2.case.belonging0.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852423
+    m_Key: day2.case.belonging0.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852424
+    m_Key: day2.case.belonging1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852425
+    m_Key: day2.case.belonging1.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852426
+    m_Key: day2.case.belonging1.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852427
+    m_Key: day2.case.belonging2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852428
+    m_Key: day2.case.belonging2.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852429
+    m_Key: day2.case.belonging2.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852430
+    m_Key: day2.case.belonging3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852431
+    m_Key: day2.case.belonging3.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852432
+    m_Key: day2.case.belonging3.back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

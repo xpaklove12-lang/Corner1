@@ -29,6 +29,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+        [SerializeField] private DesktopWindow _belongingsWindow;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -58,7 +59,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _belongingsWindow });
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
@@ -67,7 +68,7 @@ namespace EyeMaze
             for (int i = 0; i < _receivedButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenNotepad(_messenger.ReceivedDocuments[slot]));
+                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
         }
@@ -248,8 +249,20 @@ namespace EyeMaze
             }
         }
 
+        /// <summary>받은 파일 id가 소지품이면 소지품 창을, 문서이면 메모장을 연다.</summary>
+        internal void OpenReceived(string id)
+        {
+            if (id != CaseMessenger.BELONGINGS)
+            {
+                OpenNotepad(id);
+                return;
+            }
+            GameSound.Play(SoundCue.DeskDocOpen);
+            ShowWindow(_belongingsWindow, Strings.Get(CaseMessenger.BELONGINGS));
+        }
+
         /// <summary>수신 문서 id를 별도 창에 열고 이미 열린 문서는 읽던 쪽을 유지한 채 앞으로 가져온다.</summary>
-        internal void OpenNotepad(string id)
+        private void OpenNotepad(string id)
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.FileId == id)
                 ?? _notepads.First(item => !item.Window.IsOpen);
@@ -259,6 +272,7 @@ namespace EyeMaze
             string label = System.IO.Path.GetFileNameWithoutExtension(fileName);
             ShowWindow(pad.Window, label.Substring(label.LastIndexOf('_') + 1));
             if (!reopen) pad.Read(id, fileName, Day.Text(id + ".body"));
+            _messenger.NoteOpened(id);
         }
 
         /// <summary>컴퓨터에서 window를 맨 앞에 열고 작업 표시줄에 title을 적는다. 먼저 연 창은 뒤에 남긴다.</summary>

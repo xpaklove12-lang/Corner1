@@ -270,3 +270,16 @@ MonoBehaviour:
         ANormalWikiEditor / CC0
         1.0'
     _point: {x: 38, y: 65}
+  _belongings:
+  - _key: case.belonging0
+    _front: {fileID: 2800000, guid: a8847760e72941e4da388063f06bae27, type: 3}
+    _back: {fileID: 2800000, guid: af74d8965e0a5854ab699933706ff4d1, type: 3}
+  - _key: case.belonging1
+    _front: {fileID: 2800000, guid: 2e68b87d2b5037246b75bd27932525f9, type: 3}
+    _back: {fileID: 2800000, guid: 4755f216457d52846aeedbe7ce170079, type: 3}
+  - _key: case.belonging2
+    _front: {fileID: 2800000, guid: f8917083d4717d046aa2baedca1aa0f4, type: 3}
+    _back: {fileID: 2800000, guid: 4c9b2a52c6f6af442b52bab9c46088f4, type: 3}
+  - _key: case.belonging3
+    _front: {fileID: 2800000, guid: 930533594be6c6f4da90dbbdd8bf3e25, type: 3}
+    _back: {fileID: 2800000, guid: a3042eb13deeafc48b6d68463943a14e, type: 3}
