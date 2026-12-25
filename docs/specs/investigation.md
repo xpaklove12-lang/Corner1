@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-47`
+접두어 `CASE` · 다음 번호 `CASE-48`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -21,7 +21,8 @@ flowchart TD
     R -->|위치 다시 정하기 CASE-18| G
     R -->|틀린 구역| X[헛걸음 CASE-09]
     X -->|기회 남음| G
-    X -->|두 번째| O[게임오버 창]
+    X -->|두 번째| T[수사기록철을 빼앗김 CASE-47]
+    T --> O[게임오버 창]
     O -->|다시 하기| G
     R -->|맞는 구역| F[시신 발견 CASE-07]
     F --> M[검안서와 외표 소견서 수신 CASE-10]
@@ -156,7 +157,16 @@ flowchart TD
 - 수색하는 장면은 열거나 들춘 자리에 시신이 없는 것으로 끝난다.
 - 기회가 남았으면 헛걸음 장면이 끝나는 즉시 시설 기록이나 큰 지도 핀에서 다른 후보를 고를 수 있다. 이때 남은 보고가 모두 표시되고 재수색 답장이 한 번 남는다. 출동은 따로 지시한다.
 - 메신저에서 먼저 답장해도 사진 창이 열리고 다른 후보를 고를 수 있다.
-- 두 번 틀리면 강연수의 통지 뒤 게임오버 창이 나온다. 다시 하기를 누르면 횟수와 수색한 기록이 처음으로 돌아가고 지도 대조부터 다시 한다. 퍼즐은 다시 풀지 않는다.
+- 두 번 틀리면 강연수의 통지와 수사기록철을 빼앗기는 장면(CASE-47) 뒤 게임오버 창이 나온다. 다시 하기를 누르면 횟수와 수색한 기록이 처음으로 돌아가고 지도 대조부터 다시 한다. 퍼즐은 다시 풀지 않는다.
+
+### 사건을 빼앗기는 장면 (CASE-47)
+
+두 번째로 헛걸음하면 강연수의 마지막 말 뒤에, 누군가의 손이 책상 위의 수사기록철을 가져가는 장면이 나온다.
+
+- 마지막 말이 다 찍히면 읽을 시간을 두고 어두워진다. 손이 기록철을 가져가고 볼펜만 남은 뒤, 발소리가 멀어지고 문이 닫히며 빛이 사라진다. 검은 화면이 걷히면 게임오버 창이 드러난다.
+- 겉장에는 마지막으로 출동을 지시한 사건의 번호가 나온다. 메신저의 "담당 사건"과 같은 번호다.
+- 처음에는 Esc를 누르고 있어야 건너뛴다. 게임을 켠 뒤 한 번 봤으면 Enter로도 넘긴다.
+- 장면 동안에는 다른 창과 옵션 창이 열리지 않는다.
 
 ### 검안서와 외표 소견서 (CASE-10)
 
@@ -368,6 +378,7 @@ flowchart TD
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글, 작은 지도와 후보의 시설 기록은 `수사 사진 뷰어`, 큰 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 마음의 소리가 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다. 장소 번호마다 쓸 그림과 소리, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 번호에 맞는 그림이 없으면 기본 그림을 쓴다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
+- `수사 제외 장면`은 `수사관 컴퓨터`에서 게임오버 창 바로 위에 놓는다. 그래야 검은 화면이 걷히며 게임오버 창이 드러난다. 읽을 시간과 어두워지는 시간은 `RemovalCutscene`에서 정한다. 그림과 데이터는 `Assets/Arts/Investigation/Removed/`에 있다. `CaseTaken`은 겉장의 번호 칸을 비워 둔 그림판, `CaseDigits`는 번호를 만드는 숫자 그림, `RemovedFileTrack`은 장마다 번호 칸의 네 모서리다. 그림판을 다시 만들면 `RemovedFileTrack`도 같은 장 수로 다시 만든다. 사건 번호에는 숫자와 붙임표만 쓴다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `Opto`에 장비 메시와 재질, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
 - 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 메신저창 프리팹의 CaseHandover에서 설정한다. 인계와 파견 대사는 `Game 표`에 있다.
 - 시스템의 CaseMessageFeed에서 첫 수신 대기, 문장 사이 간격, 글자당 표시 시간과 입력 표시의 점 간격을 설정한다. 도착 알림은 소리 설정의 신호로 나고 전체 음량과 효과음 설정을 따른다([소리](sound.md) SND-48). 인계와 출동 협의는 내부망 창의 세로 ScrollRect와 CaseChatLog를 공유한다. 출동 보고의 입력 가림막은 내부망 창의 제목 줄 아래만 덮고, 대화 본문과 기록 이동 단추를 제외한다.
@@ -432,6 +443,7 @@ flowchart TD
 | CASE-43 | `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
 | CASE-44 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
+| CASE-47 | `DispatchReport.Conclude`, `RemovalCutscene.Play`, `RemovalScreen.Write`, `RemovalTrack.ToCell`, 셰이더 `Investigation/RemovedFile` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
