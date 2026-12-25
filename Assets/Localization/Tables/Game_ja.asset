@@ -135,13 +135,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "\u5199\u771F {0}/{1}  \uFF0F  {2}  \uFF0F  \u5730\u70B9 {3}  \uFF0F 
-      \u6B8B\u308A{4}\u56DE"
+    m_Localized: "\u51FA\u52D5\u6B8B\u308A\n<size=145%><b>{4}\u56DE</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "\u5199\u771F {0}/{1}    \uFF0F    {2}    \uFF0F    \u51FA\u52D5
-      {3}"
+    m_Localized: "\u51FA\u52D5\u6B8B\u308A\n<size=145%><b>{4}\u56DE</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846

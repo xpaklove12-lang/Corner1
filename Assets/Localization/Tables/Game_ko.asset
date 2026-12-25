@@ -140,13 +140,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}  |  {2}  |  \uC9C0\uC810 {3} 
-      |  \uB0A8\uC740 \uCD9C\uB3D9 {4}\uD68C"
+    m_Localized: "\uB0A8\uC740 \uCD9C\uB3D9\n<size=145%><b>{4}\uD68C</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "\uBC1B\uC740 \uC0AC\uC9C4 {0}/{1}    |    {2}    |    \uCD9C\uB3D9
-      {3}"
+    m_Localized: "\uB0A8\uC740 \uCD9C\uB3D9\n<size=145%><b>{4}\uD68C</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846

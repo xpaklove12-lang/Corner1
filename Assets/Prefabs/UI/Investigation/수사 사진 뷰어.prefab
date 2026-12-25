@@ -322,8 +322,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 217.5, y: -21}
-  m_SizeDelta: {x: 425, y: 42}
+  m_AnchoredPosition: {x: 145, y: -37}
+  m_SizeDelta: {x: 276, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1101092439918024154
 CanvasRenderer:
@@ -3164,8 +3164,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 804, y: -18}
-  m_SizeDelta: {x: 426, y: 32}
+  m_AnchoredPosition: {x: 655, y: -40}
+  m_SizeDelta: {x: 129, y: 68}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8140950505708891243
 CanvasRenderer:
@@ -3204,8 +3204,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4287772416
-  m_fontColor: {r: 0, g: 0.21568628, b: 0.57254905, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9421,8 +9421,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 804, y: -18}
-  m_SizeDelta: {x: 435, y: 34}
+  m_AnchoredPosition: {x: 655, y: -40}
+  m_SizeDelta: {x: 137, y: 74}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5466347745403639305
 CanvasRenderer:
@@ -9445,7 +9445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.08, g: 0.18, b: 0.38, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9925,8 +9925,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 804, y: -57}
-  m_SizeDelta: {x: 435, y: 42}
+  m_AnchoredPosition: {x: 876, y: -40}
+  m_SizeDelta: {x: 290, y: 74}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6165961322833661287
 CanvasRenderer:
