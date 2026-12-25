@@ -54,13 +54,19 @@ namespace EyeMaze.EditorTools
             EditorApplication.update += Solve;
             EditorApplication.projectChanged += FindDays;
             FindDays();
+            if (_draft != null && _day != null)
+            {
+                Rebuild();
+                return;
+            }
+            // 편집기를 다시 켜면 창은 되살아나도 저장 전의 판은 남지 않으므로 보던 판을 파일에서 다시 읽는다.
             if (_draft == null)
             {
                 _draft = CreateInstance<IrisPuzzleDraft>();
                 _draft.hideFlags = HideFlags.HideAndDontSave;
             }
             if (_day == null) Load(_days[0], 0);
-            else Rebuild();
+            else Load(_day, Mathf.Min(_plate, _day.Stages.Length));
         }
 
         void OnDisable()
