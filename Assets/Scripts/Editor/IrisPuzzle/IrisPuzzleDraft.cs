@@ -133,9 +133,11 @@ namespace EyeMaze.EditorTools
             Find("_layout._sectors").intValue = sectors;
             for (int i = 0; i < RingCount; i++)
             {
-                Rescale(Ring(i).FindPropertyRelative("_startTurn"), before, sectors);
+                // 시작 회전은 자리가 아니라 돌린 각도라 비율로만 옮긴다.
+                SerializedProperty turn = Ring(i).FindPropertyRelative("_startTurn");
+                turn.intValue = Mathf.RoundToInt(turn.intValue * sectors / (float)before);
                 SerializedProperty walls = Ring(i).FindPropertyRelative("_walls");
-                int[] moved = _stage.Layout.Ring(i).Walls.Select(wall => wall * sectors / before).Distinct().ToArray();
+                int[] moved = _stage.Layout.Ring(i).Walls.Select(wall => Nearest(wall, before, sectors)).Distinct().ToArray();
                 walls.arraySize = moved.Length;
                 for (int k = 0; k < moved.Length; k++) walls.GetArrayElementAtIndex(k).intValue = moved[k];
             }
@@ -226,8 +228,11 @@ namespace EyeMaze.EditorTools
             }
         }
 
-        /// <summary>칸 번호 value를 칸 수 before 기준에서 after 기준으로 옮긴다.</summary>
-        private static void Rescale(SerializedProperty value, int before, int after) => value.intValue = value.intValue * after / before;
+        /// <summary>칸 수 before의 칸 sector와 가운데 각도가 가장 가까운, 칸 수 after의 칸을 반환한다.</summary>
+        private static int Nearest(int sector, int before, int after) => (2 * sector + 1) * after / (2 * before);
+
+        /// <summary>칸 번호 value를 칸 수 before 기준에서 after 기준의 가장 가까운 칸으로 옮긴다.</summary>
+        private static void Rescale(SerializedProperty value, int before, int after) => value.intValue = Nearest(value.intValue, before, after);
 
         /// <summary>바깥부터 센 index번 고리의 저장값을 반환한다.</summary>
         private SerializedProperty Ring(int index) => Find("_layout._rings").GetArrayElementAtIndex(index);

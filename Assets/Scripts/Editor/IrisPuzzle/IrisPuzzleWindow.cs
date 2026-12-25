@@ -11,11 +11,11 @@ namespace EyeMaze.EditorTools
     internal sealed class IrisPuzzleWindow : EditorWindow
     {
         private const float PANEL_WIDTH = 300f;
+        private const float LIST_HEIGHT = 170f;
         private const double SLICE_SECONDS = 0.006;
-        private const int TURN = 5;
-        private static readonly string[] Tools = { "벽", "발사점", "표적", "프리즘", "화살표", "돌리기" };
+        private static readonly string[] Tools = { "벽", "발사점", "표적", "프리즘", "화살표" };
         private static readonly string[] Colors = { "하늘색", "민트색", "보라색" };
-        private static readonly int[] SectorCounts = { 12, 24 };
+        private static readonly int[] SectorCounts = { 8, 12, 24 };
 
         [SerializeField] private IrisPuzzleDraft _draft;
         [SerializeField] private CaseDay _day;
@@ -23,6 +23,7 @@ namespace EyeMaze.EditorTools
         [SerializeField] private string _saved = "";
         [SerializeField] private int[] _turns = new int[0];
         [SerializeField] private int _moves;
+        [SerializeField] private bool _testing;
         [SerializeField] private int _tool;
         [SerializeField] private int _goal;
         private readonly IrisPuzzleCanvas _canvas = new IrisPuzzleCanvas();
@@ -34,6 +35,8 @@ namespace EyeMaze.EditorTools
         private Vector2 _dragOrigin;
         private float _dragSteps;
         private Vector2 _scroll;
+        private IrisPuzzleResult[] _results;
+        private Vector2 _listScroll;
 
         private bool IsNew => _plate >= _day.Stages.Length;
 
@@ -76,6 +79,7 @@ namespace EyeMaze.EditorTools
         void OnGUI()
         {
             DrawToolbar();
+            if (_results != null) DrawResults();
             using (new EditorGUILayout.HorizontalScope())
             {
                 Rect board = GUILayoutUtility.GetRect(200f, 10000f, 200f, 10000f);
@@ -85,9 +89,9 @@ namespace EyeMaze.EditorTools
                 using (new EditorGUILayout.VerticalScope(GUILayout.Width(PANEL_WIDTH)))
                 {
                     _scroll = EditorGUILayout.BeginScrollView(_scroll);
-                    DrawShape();
+                    DrawTest();
                     EditorGUILayout.Space(8f);
-                    DrawTrial();
+                    using (new EditorGUI.DisabledScope(_testing)) DrawShape();
                     EditorGUILayout.Space(8f);
                     DrawCheck();
                     EditorGUILayout.EndScrollView();
@@ -155,15 +159,16 @@ namespace EyeMaze.EditorTools
             EditorUtility.SetDirty(_day);
             AssetDatabase.SaveAssetIfDirty(_day);
             _saved = json;
+            if (_results != null) CheckAll();
             base.SaveChanges();
         }
 
-        /// <summary>편집 중인 판으로 그림과 검사를 새로 만든다. 고리 수가 그대로면 풀어 보던 회전을 남긴다.</summary>
+        /// <summary>편집 중인 판으로 그림과 검사를 새로 만든다. 테스트 모드에서는 고리 수가 그대로면 돌려 둔 회전을 남긴다.</summary>
         private void Rebuild()
         {
             _draft.Refresh();
             _dial = new IrisDial(_draft.Stage);
-            if (_turns.Length != _draft.RingCount) ResetTurns();
+            if (!_testing || _turns.Length != _draft.RingCount) ResetTurns();
             else _dial.Place(_turns);
             _ring = Mathf.Min(_ring, _draft.RingCount - 1);
             _goal = Mathf.Min(_goal, _draft.Stage.Goals.Length - 1);
@@ -181,7 +186,7 @@ namespace EyeMaze.EditorTools
             Repaint();
         }
 
-        /// <summary>풀어 보던 회전을 지우고 판의 시작 모양으로 돌아간다.</summary>
+        /// <summary>돌려 둔 회전을 지우고 판의 시작 모양으로 돌아간다.</summary>
         private void ResetTurns()
         {
             _turns = Enumerable.Range(0, _draft.RingCount).Select(i => _draft.Stage.Layout.Ring(i).StartTurn).ToArray();
@@ -211,10 +216,45 @@ namespace EyeMaze.EditorTools
                 if (GUILayout.Button("새 판", EditorStyles.toolbarButton)) Switch(_day, _day.Stages.Length);
                 if (GUILayout.Button("다른 판 복사해 오기", EditorStyles.toolbarDropDown))
                     ShowMenu(_days.SelectMany(day => Enumerable.Range(0, day.Stages.Length).Select(i => (Label(day) + "/" + PlateName(day, i), day, i))), Copy);
+                if (GUILayout.Button("모든 판 검사", EditorStyles.toolbarButton)) CheckAll();
                 GUILayout.FlexibleSpace();
                 using (new EditorGUI.DisabledScope(!hasUnsavedChanges || EditorApplication.isPlayingOrWillChangePlaymode))
                     if (GUILayout.Button("저장", EditorStyles.toolbarButton, GUILayout.Width(60f))) SaveChanges();
             }
+        }
+
+        /// <summary>파일에 저장된 모든 사건의 판을 검사해 목록을 채운다.</summary>
+        private void CheckAll() => _results = _days.SelectMany(day => IrisPuzzleResult.Check(day, false)).ToArray();
+
+        /// <summary>모든 판의 검사 결과를 목록으로 그리고, 줄을 누르면 그 판을 연다.</summary>
+        private void DrawResults()
+        {
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                int problems = _results.Count(result => result.Problem != null);
+                EditorGUILayout.LabelField("저장된 판 " + _results.Length + "개 · " + (problems == 0 ? "문제 없음" : "문제 " + problems + "개"), EditorStyles.boldLabel);
+                if (GUILayout.Button("닫기", GUILayout.Width(60f)))
+                {
+                    _results = null;
+                    GUIUtility.ExitGUI();
+                }
+            }
+            IrisPuzzleResult picked = null;
+            _listScroll = EditorGUILayout.BeginScrollView(_listScroll, GUILayout.Height(LIST_HEIGHT));
+            foreach (IrisPuzzleResult result in _results)
+            {
+                string icon = result.Problem == null ? "TestPassed" : result.Blocked ? "console.erroricon.sml" : "console.warnicon.sml";
+                string text = Label(result.Day) + "   " + PlateName(result.Day, result.Plate) + "   " +
+                    (result.Problem ?? "최소 조작 " + result.Moves + "칸, 정답 " + result.Solutions + "개");
+                if (GUILayout.Button(new GUIContent(" " + text, EditorGUIUtility.IconContent(icon).image), EditorStyles.label, GUILayout.Height(18f))) picked = result;
+                EditorGUIUtility.AddCursorRect(GUILayoutUtility.GetLastRect(), MouseCursor.Link);
+            }
+            EditorGUILayout.EndScrollView();
+            if (picked == null) return;
+            // 편집 창이 다루지 못하는 판은 Inspector에서 고치게 파일을 고른다.
+            if (picked.Readable) Switch(picked.Day, picked.Plate);
+            else Selection.activeObject = picked.Day;
+            GUIUtility.ExitGUI();
         }
 
         /// <summary>사건 day의 plate번 판 모양을 편집 중인 판에 복사한다.</summary>
@@ -256,12 +296,7 @@ namespace EyeMaze.EditorTools
             if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetRingCount(rings));
             EditorGUI.BeginChangeCheck();
             int sectors = EditorGUILayout.IntPopup("칸 수", _draft.Sectors, SectorCounts.Select(n => n + "칸").ToArray(), SectorCounts);
-            if (EditorGUI.EndChangeCheck())
-            {
-                // 칸의 뜻이 바뀌므로 풀어 보던 회전은 버린다.
-                _turns = new int[0];
-                Edit(() => _draft.SetSectors(sectors));
-            }
+            if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetSectors(sectors));
 
             EditorGUI.BeginChangeCheck();
             bool prism = EditorGUILayout.Toggle("프리즘", _draft.PrismSpread > 0);
@@ -291,7 +326,6 @@ namespace EyeMaze.EditorTools
         {
             (int)IrisPuzzlePiece.Wall => "고리의 칸을 누르면 벽이 놓이고, 다시 누르면 지워집니다.",
             (int)IrisPuzzlePiece.Goal => "가장 바깥의 칸을 누르면 고른 표적이 옮겨집니다.",
-            TURN => "고리를 끌어 돌립니다. 다른 도구에서도 고리 위에서 휠을 굴리면 돌아갑니다.",
             _ => "고리의 칸을 누르면 그 자리로 옮겨집니다."
         };
 
@@ -302,17 +336,21 @@ namespace EyeMaze.EditorTools
             Rebuild();
         }
 
-        /// <summary>고리마다 돌리는 단추와 돌린 칸 수, 처음으로, 여기를 시작으로를 그린다.</summary>
-        private void DrawTrial()
+        /// <summary>테스트 모드를 켜거나 끈다. 어느 쪽이든 판의 시작 모양에서 시작한다.</summary>
+        private void SetTesting(bool testing)
         {
-            EditorGUILayout.LabelField("풀어 보기", EditorStyles.boldLabel);
-            for (int i = 0; i < _draft.RingCount; i++)
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    EditorGUILayout.LabelField(IrisPuzzleDraft.RingName(i, _draft.RingCount) + " 고리", GUILayout.Width(80f));
-                    if (GUILayout.Button("◀ 왼쪽")) Turn(i, -1);
-                    if (GUILayout.Button("오른쪽 ▶")) Turn(i, 1);
-                }
+            _testing = testing;
+            ResetTurns();
+        }
+
+        /// <summary>테스트 모드 스위치와, 켜져 있으면 돌린 칸 수, 처음으로, 여기를 시작으로를 그린다.</summary>
+        private void DrawTest()
+        {
+            EditorGUI.BeginChangeCheck();
+            bool testing = GUILayout.Toggle(_testing, _testing ? "테스트 모드 켜짐" : "테스트 모드 꺼짐", "Button", GUILayout.Height(28f));
+            if (EditorGUI.EndChangeCheck()) SetTesting(testing);
+            EditorGUILayout.LabelField(_testing ? "고리를 끌어 돌립니다. 끄면 시작 모양으로 돌아가 편집합니다." : "켜면 고리를 끌어 돌리며 풀어 볼 수 있습니다.", EditorStyles.wordWrappedMiniLabel);
+            if (!_testing) return;
             EditorGUILayout.LabelField("돌린 칸 수 " + _moves + (_dial.Complete ? "   ·   풀림" : ""), _dial.Complete ? EditorStyles.boldLabel : EditorStyles.label);
             using (new EditorGUILayout.HorizontalScope())
             {
@@ -337,7 +375,7 @@ namespace EyeMaze.EditorTools
                 EditorGUILayout.LabelField("최소 조작 " + _solver.Moves + "칸   ·   정답 " + _solver.Solutions + "개");
                 EditorGUILayout.LabelField(Answer(), EditorStyles.wordWrappedLabel);
                 if (GUILayout.Button("정답 보기")) ShowAnswer();
-                if (_solver.Moves == 0) EditorGUILayout.HelpBox("시작부터 풀려 있습니다. 고리를 돌린 뒤 \"여기를 시작으로\"를 눌러 주세요.", MessageType.Warning);
+                if (_solver.Moves == 0) EditorGUILayout.HelpBox("시작부터 풀려 있습니다. 테스트 모드에서 고리를 돌린 뒤 \"여기를 시작으로\"를 눌러 주세요.", MessageType.Warning);
             }
             foreach (string overlap in _overlaps) EditorGUILayout.HelpBox(overlap, MessageType.Warning);
             if (_plate >= _day.Instructions.Length || _day.Instructions[_plate].IsEmpty)
@@ -352,18 +390,18 @@ namespace EyeMaze.EditorTools
             return parts.Length == 0 ? "돌리지 않아도 풀립니다." : string.Join(", ", parts);
         }
 
-        /// <summary>판은 그대로 두고 고리를 최소 정답의 자리로 돌려 보여 준다.</summary>
+        /// <summary>판은 그대로 두고 테스트 모드에서 고리를 최소 정답의 자리로 돌려 보여 준다.</summary>
         private void ShowAnswer()
         {
-            ResetTurns();
+            SetTesting(true);
             for (int i = 0; i < _solver.Best.Length; i++) Turn(i, _solver.Best[i]);
         }
 
         /// <summary>눈 그림과 마우스가 놓인 칸을 board에 그린다.</summary>
         private void DrawBoard(Rect board)
         {
-            _canvas.Draw(board, _dial, _ring, _tool == (int)IrisPuzzlePiece.Goal ? _goal : -1);
-            if (!board.Contains(Event.current.mousePosition) || _tool == TURN) return;
+            _canvas.Draw(board, _dial, _ring, !_testing && _tool == (int)IrisPuzzlePiece.Goal ? _goal : -1);
+            if (!board.Contains(Event.current.mousePosition) || _testing) return;
             Vector2 point = _canvas.ToBoard(Event.current.mousePosition);
             bool goal = _tool == (int)IrisPuzzlePiece.Goal;
             int ring = _dial.RingAt(point.magnitude);
@@ -374,7 +412,7 @@ namespace EyeMaze.EditorTools
         /// <summary>눈 좌표 point가 표적이 놓이는 테두리 위인지 반환한다.</summary>
         private static bool OnGoals(Vector2 point) => Mathf.Abs(point.magnitude - IrisDial.GOAL) < IrisDial.EMITTER_RADIUS * 1.5f;
 
-        /// <summary>board 위의 클릭, 끌기, 휠을 놓기와 돌리기로 바꾼다.</summary>
+        /// <summary>board 위의 입력을 테스트 모드에서는 끌기와 휠로 돌리기, 아니면 클릭으로 놓기로 바꾼다.</summary>
         private void HandleBoard(Rect board)
         {
             Event now = Event.current;
@@ -391,21 +429,21 @@ namespace EyeMaze.EditorTools
             }
             if (!board.Contains(now.mousePosition)) return;
             if (now.type == EventType.MouseMove) Repaint();
-            else if (now.type == EventType.ScrollWheel && ring >= 0 && now.delta.y != 0f)
+            else if (now.type == EventType.ScrollWheel && _testing && ring >= 0 && now.delta.y != 0f)
             {
                 Turn(ring, now.delta.y > 0f ? -1 : 1);
                 now.Use();
             }
             else if (now.type == EventType.MouseDown && now.button == 0)
             {
-                if (_tool == TURN && ring >= 0)
+                if (_testing && ring >= 0)
                 {
                     GUIUtility.hotControl = id;
                     _ring = ring;
                     _dragOrigin = point;
                     _dragSteps = 0f;
                 }
-                else if (_tool != TURN) Click(point, ring);
+                else if (!_testing) Click(point, ring);
                 now.Use();
             }
         }

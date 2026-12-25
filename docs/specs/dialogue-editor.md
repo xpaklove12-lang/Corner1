@@ -45,9 +45,10 @@ flowchart TD
 
 `EyeMaze > 눈 퍼즐 편집기`에서 수사실의 눈 퍼즐을 그림으로 보며 만들고, 재생하지 않고 풀어 보고 검사한다.
 
-- 사건과 판을 골라 눈의 칸을 누르면 벽, 발사점, 표적, 프리즘, 화살표가 놓인다. 고리 수, 칸 수, 빛이 벌어지는 폭, 꺾는 방향은 옆 칸에서 바꾼다. 빛은 게임과 같은 규칙으로 바로 다시 그려진다.
-- 고리를 휠, 끌기, 단추로 돌려 풀어 본다. "여기를 시작으로"를 누르면 돌린 모양이 판의 시작이 되어, 풀린 모양부터 만들 수 있다.
+- 사건과 판을 골라 눈의 칸을 누르면 벽, 발사점, 표적, 프리즘, 화살표가 놓인다. 고리 수, 칸 수(8, 12, 24), 빛이 벌어지는 폭, 꺾는 방향은 옆 칸에서 바꾼다. 빛은 게임과 같은 규칙으로 바로 다시 그려진다.
+- 테스트 모드를 켜면 고리를 끌거나 휠로 돌려 풀어 보고, 그동안 편집은 막힌다. 끄면 시작 모양으로 돌아가 다시 편집한다. 테스트 모드에서 "여기를 시작으로"를 누르면 돌린 모양이 판의 시작이 되어, 풀린 모양부터 만들 수 있다.
 - 최소 조작 수, 정답 수, 최소로 푸는 방법을 보여 준다. 풀 수 없는 판, 시작부터 풀린 판, 겹쳐 놓은 칸, 안내 글이 없는 판을 경고한다.
+- "모든 판 검사"는 저장된 모든 사건의 판을 목록으로 보여 주고, 줄을 누르면 그 판을 연다. `EyeMaze > 빌드 점검`과 빌드도 게임에 나오는 판을 검사해, 풀 수 없는 판이 있으면 오류로 멈춘다.
 - 저장을 누를 때만 그 판이 바뀐다. 새 판은 맨 뒤에 붙고, 게임에서 푸는 판 수와 사진, 안내 글은 사건 자료의 Inspector에서 맞춘다.
 
 ### 게임 연결 (EDITOR-08)
@@ -114,7 +115,7 @@ flowchart TD
 | EDITOR-28 | DialogueTextGroups.Of, DialogueFlowWindow.DrawList |
 | EDITOR-29 | `DialogueFlowWindow`, `DialogueCanvas`, `DialogueFlow`, `DialogueChanges` |
 | EDITOR-30 | `DialogueFlowWindow.DrawCueButton`, `DialogueCaseTimes.DrawTimeNode` |
-| EDITOR-31 | `IrisPuzzleWindow`, `IrisPuzzleDraft`, `IrisPuzzleSolver`, `IrisDial.Place` |
+| EDITOR-31 | `IrisPuzzleWindow`, `IrisPuzzleDraft`, `IrisPuzzleSolver`, `IrisPuzzleResult`, `BuildChecker.CheckPuzzles`, `IrisDial.Place` |
 | EDITOR-08 | `ClientCase.DialogueCsv`, `Client.Talk` |
 | EDITOR-10 | `AbyssEnding.StartEnding`, `EndingScript` |
 | EDITOR-11 | `DialogueRunner.NextResponseLine` |
