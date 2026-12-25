@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 
 using UnityEngine;
-using UnityEngine.Localization.Tables;
 
 using UnityEditor;
-using UnityEditor.Localization;
 
 namespace EyeMaze
 {
@@ -49,7 +47,7 @@ namespace EyeMaze
         private int _parent = -1;
         private CaseStage _stage;
         private readonly List<Row> _rows = new List<Row>();
-        private readonly SharedTableData _shared;
+        private readonly DialogueTables _shared;
         private readonly SerializedObject _day;
         private readonly SerializedObject _chat;
         private readonly SerializedObject _report;
@@ -59,10 +57,10 @@ namespace EyeMaze
         internal IReadOnlyList<Row> Rows => _rows;
 
         /// <summary>선택한 일차와 화면 번호에 맞춰 실제 프리팹과 사건의 문구를 읽어 흐름을 만든다.</summary>
-        internal DialogueFlow(StringTableCollection game, CaseDay day, int page, IReadOnlyList<CaseClockNode> nodes = null)
+        internal DialogueFlow(DialogueTables game, CaseDay day, int page, IReadOnlyList<CaseClockNode> nodes = null)
         {
             _nodes = nodes ?? day.ClockNodes;
-            _shared = game.SharedData;
+            _shared = game;
             _day = new SerializedObject(day);
             var messenger = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "메신저창.prefab");
             var report = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "출동 보고.prefab");
@@ -106,19 +104,17 @@ namespace EyeMaze
             _rows.Add(new Row(_parent, title, null, 0, stage: _stage, isTime: true, cue: cue));
         }
 
-        /// <summary>문구 text에서 Game 번호를 찾아 처리 메서드와 사건 시각 사용 여부를 표시 목록에 넣는다.</summary>
+        /// <summary>문구 text에서 번역 번호를 찾아 처리 메서드와 사건 시각 사용 여부를 표시 목록에 넣는다.</summary>
         private void Line(string title, string method, SerializedProperty text = null, bool usesCaseTime = true, CaseStage? stage = null, string cue = null)
         {
             long id = 0;
             if (text != null)
             {
                 string table = text.FindPropertyRelative("m_TableReference.m_TableCollectionName").stringValue;
-                if (table != _shared.TableCollectionName && table != "GUID:" + _shared.TableCollectionNameGuid.ToString("N"))
-                    throw new InvalidOperationException(text.propertyPath + " 항목의 Game 표 연결을 확인하세요.");
                 var entry = text.FindPropertyRelative("m_TableEntryReference");
                 id = entry.FindPropertyRelative("m_KeyId").longValue;
                 if (id == 0) id = _shared.GetId(entry.FindPropertyRelative("m_Key").stringValue);
-                if (_shared.GetEntry(id) == null) throw new InvalidOperationException(text.propertyPath + " 문구가 없습니다.");
+                if (!_shared.Matches(table, id)) throw new InvalidOperationException(text.propertyPath + " 문구가 없습니다.");
             }
             _rows.Add(new Row(_parent, title, method, id, usesCaseTime, stage ?? _stage, cue: cue));
             _parent = _rows.Count - 1;

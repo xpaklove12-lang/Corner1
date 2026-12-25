@@ -1,0 +1,560 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Case03 Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Case03
+  m_TableCollectionNameGuidString: b3fed1be48d14018817a858928297c8c
+  m_Entries:
+  - m_Id: 340410285010944
+    m_Key: day3.case.roster.job0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010945
+    m_Key: day3.case.roster.job1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010946
+    m_Key: day3.case.person0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010947
+    m_Key: day3.case.person0.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010948
+    m_Key: day3.case.person1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010949
+    m_Key: day3.case.person1.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010950
+    m_Key: day3.case.person2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010951
+    m_Key: day3.case.person2.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010952
+    m_Key: day3.case.person3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010953
+    m_Key: day3.case.person3.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010954
+    m_Key: day3.case.person4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010955
+    m_Key: day3.case.person4.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010956
+    m_Key: day3.case.person5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010957
+    m_Key: day3.case.person5.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010958
+    m_Key: day3.case.person6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010959
+    m_Key: day3.case.person6.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010960
+    m_Key: day3.case.person7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010961
+    m_Key: day3.case.person7.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010962
+    m_Key: day3.case.person8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010963
+    m_Key: day3.case.person8.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010964
+    m_Key: day3.case.person9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010965
+    m_Key: day3.case.person9.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010966
+    m_Key: day3.case.person10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010967
+    m_Key: day3.case.person10.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010968
+    m_Key: day3.case.person11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010969
+    m_Key: day3.case.person11.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010970
+    m_Key: day3.case.person12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010971
+    m_Key: day3.case.person12.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010972
+    m_Key: day3.case.person13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010973
+    m_Key: day3.case.person13.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010974
+    m_Key: day3.case.person14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010975
+    m_Key: day3.case.person14.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010976
+    m_Key: day3.case.person15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010977
+    m_Key: day3.case.person15.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010978
+    m_Key: day3.case.person16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010979
+    m_Key: day3.case.person16.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010980
+    m_Key: day3.case.person17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010981
+    m_Key: day3.case.person17.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010982
+    m_Key: day3.case.candidate0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010983
+    m_Key: day3.case.candidate0.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010984
+    m_Key: day3.case.candidate1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010985
+    m_Key: day3.case.candidate1.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010986
+    m_Key: day3.case.candidate2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010987
+    m_Key: day3.case.candidate2.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010988
+    m_Key: day3.case.candidate3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010989
+    m_Key: day3.case.candidate3.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010990
+    m_Key: day3.case.candidate4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010991
+    m_Key: day3.case.candidate4.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010992
+    m_Key: day3.case.candidate5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010993
+    m_Key: day3.case.candidate5.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010994
+    m_Key: day3.case.range0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010995
+    m_Key: day3.case.range1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010996
+    m_Key: day3.case.range2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010997
+    m_Key: day3.case.range3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576024698880
+    m_Key: day3.case.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893184
+    m_Key: day3.case.brief.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893185
+    m_Key: day3.case.brief.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893186
+    m_Key: day3.case.brief.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893187
+    m_Key: day3.case.brief.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893188
+    m_Key: day3.case.brief.line2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893189
+    m_Key: day3.case.brief.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893190
+    m_Key: day3.case.brief.line3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893191
+    m_Key: day3.case.brief.reply3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893192
+    m_Key: day3.case.brief.line4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893193
+    m_Key: day3.case.brief.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893194
+    m_Key: day3.case.partner.brief.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893195
+    m_Key: day3.case.operation.before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893196
+    m_Key: day3.case.operation.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893197
+    m_Key: day3.case.mail.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893198
+    m_Key: day3.case.profile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893199
+    m_Key: day3.case.profile.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893200
+    m_Key: day3.case.field.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893201
+    m_Key: day3.case.field.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893202
+    m_Key: day3.case.lab.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893203
+    m_Key: day3.case.lab.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893206
+    m_Key: day3.case.partner.autopsy.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893207
+    m_Key: day3.case.belongings.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893209
+    m_Key: day3.case.belonging0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893210
+    m_Key: day3.case.belonging0.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893211
+    m_Key: day3.case.belonging0.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893227
+    m_Key: day3.case.identity.body0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893228
+    m_Key: day3.case.identity.body1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893229
+    m_Key: day3.case.identity.body2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893230
+    m_Key: day3.case.identity.body3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893231
+    m_Key: day3.case.identity.body4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893232
+    m_Key: day3.case.partner.identity.body0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893233
+    m_Key: day3.case.partner.identity.body1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893234
+    m_Key: day3.case.partner.identity.body2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893235
+    m_Key: day3.case.partner.identity.body3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893236
+    m_Key: day3.case.partner.identity.body4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893237
+    m_Key: day3.caseclue.case_lock.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893238
+    m_Key: day3.caseclue.partner.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893239
+    m_Key: day3.case_lock.voice0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893240
+    m_Key: day3.case_lock.survey0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893241
+    m_Key: day3.case_lock.voice1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893242
+    m_Key: day3.case_lock.survey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893243
+    m_Key: day3.partner.case_lock.voice0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893244
+    m_Key: day3.partner.case_lock.survey0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893245
+    m_Key: day3.partner.case_lock.voice1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893246
+    m_Key: day3.partner.case_lock.survey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316559970304
+    m_Key: day3.case.belongings.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553216
+    m_Key: day3.case.sent.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553217
+    m_Key: day3.case.sent.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553218
+    m_Key: day3.case.inbox.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553219
+    m_Key: day3.case.inbox.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553220
+    m_Key: day3.case.inbox.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256657571840
+    m_Key: day3.case.candidate6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514880
+    m_Key: day3.case.candidate6.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514881
+    m_Key: day3.case.candidate7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514882
+    m_Key: day3.case.candidate7.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514883
+    m_Key: day3.case.candidate8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514884
+    m_Key: day3.case.candidate8.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514885
+    m_Key: day3.case.candidate9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514886
+    m_Key: day3.case.candidate9.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514887
+    m_Key: day3.case.candidate10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514888
+    m_Key: day3.case.candidate10.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514889
+    m_Key: day3.case.candidate11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514890
+    m_Key: day3.case.candidate11.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514891
+    m_Key: day3.case.candidate12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514892
+    m_Key: day3.case.candidate12.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514893
+    m_Key: day3.case.candidate13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514894
+    m_Key: day3.case.candidate13.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514895
+    m_Key: day3.case.candidate14
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514896
+    m_Key: day3.case.candidate14.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514897
+    m_Key: day3.case.candidate15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514898
+    m_Key: day3.case.candidate15.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514899
+    m_Key: day3.case.candidate16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514900
+    m_Key: day3.case.candidate16.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514901
+    m_Key: day3.case.candidate17
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514902
+    m_Key: day3.case.candidate17.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514903
+    m_Key: day3.case.candidate18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514904
+    m_Key: day3.case.candidate18.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Key: day3.case.partner.external.body
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704756410417426
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704756410417426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798126640519

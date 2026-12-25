@@ -199,7 +199,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IntroSkip
   _hintText:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 3977609216
       m_Key: 
@@ -260,7 +260,7 @@ MonoBehaviour:
   _cardCut: 10
   _titleText:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 4095050004
       m_Key: 
@@ -269,7 +269,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _cardText:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000155
       m_Key: 

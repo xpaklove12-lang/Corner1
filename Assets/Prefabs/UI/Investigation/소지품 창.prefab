@@ -3699,7 +3699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingsWindow
   _textBelongingsFront:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 188871729852417
       m_Key: 
@@ -3708,7 +3708,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBelongingsBack:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 188871729852418
       m_Key: 

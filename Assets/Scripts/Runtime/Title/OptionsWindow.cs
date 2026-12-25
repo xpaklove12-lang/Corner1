@@ -1,11 +1,11 @@
 using System;
 using System.Collections;
 
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -79,6 +79,7 @@ namespace EyeMaze
         [Tooltip("저장된 날을 지우기 전에 묻는 글")]
         [SerializeField] private LocalizedString _newGameAsk;
 
+        private Coroutine _localization;
         private Action _closed;
         private GameObject _previousSelection;
         private bool _dropdownExpanded;
@@ -95,10 +96,16 @@ namespace EyeMaze
         /// <summary>창이 열려 있는지</summary>
         public bool IsOpen => _window.activeSelf;
 
-        void OnEnable()
+        /// <summary>초기화된 번역 설정을 사용해 현재 문구를 표시하고 언어 변경을 구독한다.</summary>
+        private void BindLanguage()
         {
             Loc.LanguageChanged += RefreshTexts;
             RefreshTexts();
+        }
+
+        void OnEnable()
+        {
+            _localization = StartCoroutine(Loc.WhenReady(BindLanguage));
             _closeButton.onClick.AddListener(Close);
             _cornerButton.onClick.AddListener(Close);
             _toTitleButton.gameObject.SetActive(_canLeave);
@@ -110,6 +117,7 @@ namespace EyeMaze
 
         void OnDisable()
         {
+            if (_localization != null) StopCoroutine(_localization);
             _visible = false;
             Loc.LanguageChanged -= RefreshTexts;
             _closeButton.onClick.RemoveListener(Close);
