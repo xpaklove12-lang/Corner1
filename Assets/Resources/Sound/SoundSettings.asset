@@ -2247,6 +2247,56 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+  - _cue: 90
+    _event:
+      Guid:
+        Data1: 1863691672
+        Data2: 1108160902
+        Data3: 163398031
+        Data4: 493032108
+      Path: event:/SFX/LensEmpty
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 91
+    _event:
+      Guid:
+        Data1: -1321324506
+        Data2: 1257618744
+        Data3: 745478296
+        Data4: 339445237
+      Path: event:/SFX/ScopeClose
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:

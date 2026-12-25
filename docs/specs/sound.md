@@ -1,6 +1,6 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-61`
+접두어 `SND` · 다음 번호 `SND-63`
 
 세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
 
@@ -65,6 +65,14 @@ flowchart TD
 - 크기는 내가 글을 보낼 때 나는 소리와 같은 줄이다. 여러 줄이 이어서 오면 줄마다 한 번씩 나고 앞 줄의 소리를 끊지 않는다.
 - 소리 설정의 신호로 나서 전체 음량과 효과음 음량을 따른다.
 
+### 조리개가 닫히는 소리 (SND-62)
+
+옵토그래퍼([수사실](investigation.md))에서 물러나면 열려 있던 조리개가 닫히면서 소리가 난다.
+
+- 여는 소리와 같은 모터 소리다. 닫힐수록 빨라지는 움직임을 따라 커지다가, 링이 제자리에 멎을 때 같이 멎는다.
+- 자리로 돌아갈 때와 모니터로 갈 때 모두 난다. 조리개가 이미 닫혀 있으면 나지 않는다.
+- 여는 소리보다 작다. 소리 설정의 신호로 나서 전체 음량과 효과음 음량을 따른다.
+
 ---
 
 ## 자세히
@@ -107,6 +115,7 @@ flowchart TD
 | SND-33 | `SoundImportWindow`, `SoundImporter.Run` |
 | SND-34 | `SoundPlayer.PlayBoxSound`, `SoundPlayer.OpenLineSlot`, `SoundPlayer.StartBaseLoop`, `FxPlayer.StopLine` |
 | SND-48 | `CaseMessageFeed.PlayChime`, 소리 설정의 `ChatArrive` 칸 |
+| SND-62 | `OptographerStation.MoveTo`, 소리 설정의 `ScopeClose` 칸 |
 
 ### 메모
 

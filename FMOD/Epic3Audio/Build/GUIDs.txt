@@ -48,7 +48,9 @@
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
 {ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus
+{6f15ad98-3186-420d-8f41-bd09ac12631d} event:/SFX/LensEmpty
 {8a48e3ff-3913-45dd-94bd-8ee1996d9308} event:/SFX/LightFlicker
+{b13e3026-bd38-4af5-9818-6f2cf5853b14} event:/SFX/ScopeClose
 {2833d33f-3ec8-40f5-bff8-0cbc426c5675} event:/SFX/ScopeDeflect
 {3756e384-5430-42f7-a166-fbdb5b0a1327} event:/SFX/ScopeOpen
 {73fe6e55-40b4-4939-90d7-29f07fbef681} event:/SFX/ScopePrismSplit

@@ -465,6 +465,14 @@ MonoBehaviour:
     m_Localized: Use terminal
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000010
+    m_Localized: Lens link not verified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000011
+    m_Localized: Register a lens with the reader
+    m_Metadata:
+      m_Items: []
   - m_Id: 70286701916160
     m_Localized: Volume
     m_Metadata:

@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-42`
+접두어 `CASE` · 다음 번호 `CASE-43`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -48,6 +48,16 @@ flowchart TD
 - 컴퓨터에는 판독으로 바로 가는 아이콘이 없다. 책상의 장비로 가거나 메신저에서 수정체 파일을 연다.
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 색이 바뀌고 끝에서 빛이 일렁인다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
 - 지금 사건은 세 판이다. 두 광선, 세 광선을 차례로 연결한 뒤 삼각 프리즘에서 갈라진 빛의 색을 맞춘다. 남겨 둔 세 판은 갈라지는 각도가 다른 프리즘 판, 굴절 벽 판, 프리즘에서 나온 빛을 굴절시키는 판이다.
+
+### 수정체를 받기 전의 옵토그래퍼 (CASE-42)
+
+판독할 수정체가 없을 때 옵토그래퍼로 다가가면, 렌즈 안에 이유와 다음에 할 일이 나온다.
+
+- 조리개는 평소에 닫혀 있다. 다가가면 수정체가 있을 때와 똑같이 눈금 링이 돌고 조리개가 가운데부터 열린다.
+- 조리개가 열리면서 "수정체 연결 미확인 / 판독기에 수정체를 등록하십시오"가 드러난다. 다이얼의 빨간불은 링이 돌기 시작할 때 꺼졌다가 조리개와 함께 다시 밝아진다.
+- 조리개가 다 열려 멎는 순간 낮은 안내음이 한 번 난다.
+- 수정체 파일을 받기 전이나, 받고 아직 열지 않았을 때나 같다. 다가갈 때마다 다시 나온다.
+- 자리로 돌아가거나 모니터로 가면 조리개가 닫히면서 글도 사라진다. 수정체를 연 뒤에는 나오지 않는다.
 
 ### 경찰 메신저 (CASE-02)
 
@@ -385,6 +395,7 @@ flowchart TD
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
+| CASE-42 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |

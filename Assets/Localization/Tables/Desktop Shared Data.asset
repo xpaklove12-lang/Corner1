@@ -415,6 +415,14 @@ MonoBehaviour:
     m_Key: case.desk.connect
     m_Metadata:
       m_Items: []
+  - m_Id: 250510000000010
+    m_Key: case.desk.lens.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000011
+    m_Key: case.desk.lens.register
+    m_Metadata:
+      m_Items: []
   - m_Id: 70286701916160
     m_Key: case.volume
     m_Metadata:
