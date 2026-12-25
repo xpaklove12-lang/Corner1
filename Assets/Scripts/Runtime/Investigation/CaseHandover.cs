@@ -13,7 +13,6 @@ namespace EyeMaze
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textInvite;
         [SerializeField] private LocalizedString _textTyping;
-        [SerializeField] private LocalizedString _textSaved;
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
@@ -46,7 +45,7 @@ namespace EyeMaze
         internal void Prepare()
         {
             _previewMessage.text = Day.Text(_textInvite);
-            _messenger.PrepareHandover(_previewMessage.text);
+            _messenger.PrepareHandover();
         }
 
         /// <summary>인계 단계와 보낸 답장 수를 사용해 진행 상태를 유지하며 안내와 답장을 번역한다.</summary>
@@ -94,7 +93,7 @@ namespace EyeMaze
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                if (Day.SendsProfile) _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                if (Day.SendsProfile) _messenger.AppendCaseFiles(day => day.DocumentOf("case.profile").Title);
                 _reader.ApplyCue(Day, ClockCue.LENS);
                 _messenger.ShowLens();
             }, cue: ClockCue.Message(_sent));

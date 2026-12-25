@@ -14,22 +14,17 @@ namespace EyeMaze
         private const string FIELD = "case.field";
         private const string LAB = "case.lab";
         // 대화 속 수정체 파일의 번호. 이 번호부터 눈의 순서대로 매겨 받은 문서의 번호와 구분한다.
+        private const int PROFILE_LINK = 999;
         private const int LENS_LINK = 1000;
-
-        private enum Receipt { Offered, Saved }
 
         private sealed class Conversation
         {
             internal List<System.Func<string>> Messages { get; } = new();
-            internal Receipt Receipt { get; set; }
             internal string Draft { get; set; } = "";
             internal int Unread { get; set; }
             internal bool FirstMessageUnread { get; set; }
             internal Color NameColor { get; set; }
             internal int Pending { get; set; }
-            internal CaseFile File { get; set; }
-            // 앞서 온 검안서나 소지품을 아직 받지 않았을 때 그 뒤에 제안할 파일.
-            internal Queue<CaseFile> Waiting { get; } = new();
         }
 
         /// <summary>눈 하나의 소지품 연락 진행</summary>
@@ -42,27 +37,16 @@ namespace EyeMaze
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textSend;
-        [SerializeField] private LocalizedString _textReady;
-        [SerializeField] private LocalizedString _textChatWaiting;
-        [SerializeField] private LocalizedString _textBriefEnter;
         [SerializeField] private LocalizedString _textBriefNext;
         [SerializeField] private LocalizedString _textBriefSend;
-        [SerializeField] private LocalizedString _textFiles;
         [SerializeField] private LocalizedString _textBriefTarget;
         [SerializeField] private LocalizedString _textView;
         [SerializeField] private LocalizedString _textReceiving;
-        [SerializeField] private LocalizedString _textBriefOpen;
-        [SerializeField] private LocalizedString _textSaved;
-        [SerializeField] private LocalizedString _textDone;
         [SerializeField] private LocalizedString _textChatCount;
         [SerializeField] private LocalizedString _textContacts0;
         [SerializeField] private LocalizedString _textOrder;
         [SerializeField] private LocalizedString _textField;
         [SerializeField] private LocalizedString _textAcknowledge;
-        [SerializeField] private LocalizedString _textAccept;
-        [Tooltip("뒤에 기다리는 파일이 있을 때의 첨부 이름. {0}은 파일 이름, {1}은 기다리는 수")]
-        [SerializeField] private LocalizedString _textMoreFiles;
-
         [Header("내부망 대화")]
         [SerializeField] private CaseMessageFeed _feed;
         [SerializeField] private CaseDesktop _desktop;
@@ -84,9 +68,6 @@ namespace EyeMaze
         [SerializeField] private Button[] _contactButtons;
         [SerializeField] private Button _sendText;
         [SerializeField] private TMP_Text _sendLabel;
-        [SerializeField] private GameObject _attachmentPanel;
-        [SerializeField] private Button _accept;
-        [SerializeField] private TMP_Text _recordLabel;
         [Tooltip("답장을 보내지 않고 있으면 보내기 단추의 글이 깜박이기 시작할 때까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _replyReminder = 4f;
         private float _replyReadyAt = float.PositiveInfinity;
@@ -105,22 +86,12 @@ namespace EyeMaze
         private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
 
         [Header("받은 파일")]
-        [SerializeField] private TMP_Text _attachment;
-        [SerializeField] private TMP_Text _action;
-        [Tooltip("인계 중에 접수 기록을 여는 단추")]
-        [SerializeField] private GameObject _record;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        [SerializeField] private TMP_Text _status;
-        [SerializeField] private Image _progress;
-        [SerializeField, Min(0.1f)] private float _duration = 1.2f;
-        private bool _receiving;
-        private string _pending;
-        private float _elapsed;
         private readonly List<CaseFile> _documents = new List<CaseFile>();
 
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
-        internal bool Transferring => _handover.ReceivingLens || _receiving;
+        internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
@@ -132,7 +103,7 @@ namespace EyeMaze
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
-                _threads[i] = new Conversation { File = FileOf(_reader.Today, _contacts[i]), NameColor = _names[i].color };
+                _threads[i] = new Conversation { NameColor = _names[i].color };
                 if (_contacts[i] == CaseHandover.CONTACT) _contact = i;
             }
             _log.FileClicked += OpenLinked;
@@ -160,14 +131,7 @@ namespace EyeMaze
         internal List<CaseFile> ReceivedDocuments() =>
             _documents.FindAll(file => !file.OwnedByCase || file.Case == _reader.Day);
 
-        /// <summary>강연수의 대화에 보이는 수정체 파일을 바꾼 눈의 것으로 바꾼다.</summary>
-        internal void ShowCase()
-        {
-            if (_handover.Pending) RefreshLens(true);
-            else if (Contact == CaseHandover.CONTACT && !_receiving) ShowOffer();
-        }
-
-        /// <summary>현재 연락처와 인계 상태에 맞춰 연락처, 전송 단추, 첨부 파일을 현재 언어로 표시한다.</summary>
+        /// <summary>현재 연락처와 인계 상태에 맞춰 연락처와 전송 단추을 현재 언어로 표시한다.</summary>
         private void RefreshLanguage()
         {
             _log.RefreshLanguage(Current.Messages);
@@ -178,62 +142,48 @@ namespace EyeMaze
                 return;
             }
             _sendLabel.text = _textSend.GetLocalizedString();
-            if (_receiving) return;
-            _status.text = _textReady.GetLocalizedString();
-            ShowOffer();
         }
 
-        /// <summary>첫 접속 안내 invite를 표시하고 강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
-        internal void PrepareHandover(string invite)
+        /// <summary>강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
+        internal void PrepareHandover()
         {
             _sendLabel.text = _textSend.GetLocalizedString();
             foreach (Button button in _contactButtons) button.interactable = false;
             _input.interactable = false;
-            _attachmentPanel.SetActive(false);
             _sendText.interactable = false;
-            _status.text = invite;
         }
 
-        /// <summary>준비한 답장이나 입력 안내 draft와 현재 진행 안내 status를 대화 아래에 표시한다.</summary>
+        /// <summary>답장 draft와 대기 여부 waiting에 맞춰 입력란과 전송 단추를 갱신한다.</summary>
         internal void ShowReply(string draft, bool waiting)
         {
             _input.SetTextWithoutNotify(draft);
             _replyReadyAt = waiting ? float.PositiveInfinity : Time.unscaledTime;
-            _status.text = (waiting ? _textChatWaiting : _textBriefEnter).GetLocalizedString();
             _sendText.interactable = true;
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
         }
 
-        /// <summary>마지막 연락에 첨부된 수정체 파일과 그날 보내는 접수 기록을 표시하고 수정체 수신을 시작한다.</summary>
+        /// <summary>마지막 연락 뒤 수정체 수신을 시작하고 입력란을 대기 상태로 바꾼다.</summary>
         internal void ShowLens()
         {
-            _attachmentPanel.SetActive(true);
-            _record.SetActive(_reader.Today.SendsProfile);
             UpdateLensTransfer(0f);
         }
 
-        /// <summary>지금 보는 눈의 파일 이름과 수신 완료 여부 ready에 맞춰 수정체 안내와 단추 문구만 바꾼다.</summary>
+        /// <summary>수신 완료 여부 ready에 맞춰 수정체 안내와 단추 문구만 바꾼다.</summary>
         internal void RefreshLens(bool ready)
         {
-            _attachment.text = _reader.Day.DocumentOf(CaseHandover.CONTACT).File.GetLocalizedString();
-            _recordLabel.text = _textFiles.GetLocalizedString();
             _input.SetTextWithoutNotify(_textBriefTarget.GetLocalizedString());
-            _action.text = _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
-            _status.text = (ready ? _textBriefOpen : _textReceiving).GetLocalizedString();
+            _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
         }
 
-        /// <summary>수정체 수신 비율 progress를 표시하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
+        /// <summary>수정체 수신 비율 progress를 확인하고 수신이 끝나면 받은 파일과 열기 동작을 등록한다.</summary>
         internal void UpdateLensTransfer(float progress)
         {
-            _progress.fillAmount = progress;
             bool ready = progress >= 1f;
             if (progress > 0f && !ready) return;
-            _accept.interactable = ready;
             _sendText.interactable = ready;
             RefreshLens(ready);
             if (!ready) return;
-            Current.Receipt = Receipt.Saved;
-            AppendCaseFiles(_textSaved, day => day.DocumentOf(CaseHandover.CONTACT).File, true);
+            AppendCaseFiles(day => day.DocumentOf(CaseHandover.CONTACT).File, true);
         }
 
         /// <summary>인계 기록을 유지하고 자유 입력을 복원한 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
@@ -243,9 +193,6 @@ namespace EyeMaze
             _input.SetTextWithoutNotify("");
             _input.interactable = true;
             _sendLabel.text = _textSend.GetLocalizedString();
-            _status.text = _textReady.GetLocalizedString();
-            _progress.fillAmount = 0f;
-            ShowOffer();
             _reader.PhotoReceived += ReceiveFirstContact;
         }
 
@@ -258,31 +205,24 @@ namespace EyeMaze
             if (contact == FIELD && !_reader.Today.SendsFieldReport) return;
             int index = System.Array.IndexOf(_contacts, contact);
             ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Day,
+                () => CompleteTransfer(_threads[index], FileOf(_reader.Today, contact)),
                 canStart: CanReceiveFirstContact, cue: ClockCue.Offer(contact));
         }
 
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
-        private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !_receiving && !InBriefing;
+        private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !InBriefing;
 
-        /// <summary>첫 연락을 강조하고 최소화 중에도 파일 수신 시간을 갱신한다.</summary>
+        /// <summary>첫 연락과 답장을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
         internal void TickTransfer()
         {
-            if (_requested >= 0 && !_receiving && !InBriefing) SelectContact(_requested);
+            if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled)
             {
                 BlinkFirstContacts();
                 BlinkReply();
             }
-            if (!_receiving)
-            {
-                TickBelongings();
-                return;
-            }
-            _elapsed += Time.unscaledDeltaTime;
-            _progress.fillAmount = _elapsed / _duration;
-            if (_elapsed < _duration) return;
-            CompleteTransfer();
+            TickBelongings();
         }
 
         /// <summary>메신저를 맨 앞에서 보는 동안 열린 대화를 읽은 것으로 바꾸고 알림을 감춘다.</summary>
@@ -294,12 +234,12 @@ namespace EyeMaze
             RefreshContacts();
         }
 
-        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다. 파일을 받는 중이면 끝난 뒤에 바꾼다.</summary>
+        /// <summary>메신저를 맨 앞에 열고 연락처 번호 index의 대화로 바꾼다.</summary>
         internal void OpenThread(int index)
         {
             _desktop.OpenMessenger();
             _requested = index == _contact ? -1 : index;
-            if (index != _contact || _receiving) return;
+            if (index != _contact) return;
             Current.FirstMessageUnread = false;
             _names[index].color = Current.NameColor;
         }
@@ -322,34 +262,27 @@ namespace EyeMaze
             _sendLabel.color = waited >= 0f && Mathf.Repeat(waited, _blinkInterval * 2f) < _blinkInterval ? _blinkColor : _sendColor;
         }
 
-        /// <summary>현재 첨부 수신을 마치고 검안서라면 같은 사건의 외표 소견서도 저장한 뒤 목록과 첨부 상태를 갱신한다.</summary>
-        private void CompleteTransfer()
+        /// <summary>발신자 thread에 도착한 file을 저장하고 관련 사건 시각과 대화 기록를 갱신한다.</summary>
+        private void CompleteTransfer(Conversation thread, CaseFile file)
         {
-            _progress.fillAmount = 1f;
-            Current.Receipt = Receipt.Saved;
-            if (Current.File.Id == CaseFile.AUTOPSY)
-                _reader.AdvanceClock(Current.File.Case, CaseStage.AutopsyReceived);
-            else if (!Current.File.OwnedByCase)
-                _reader.ApplyCue(_reader.Day, ClockCue.Saved(Current.File.Id));
-            SaveDocument(Current.File);
-            if (Current.File.Id == CaseFile.AUTOPSY)
-                SaveDocument(FileOf(Current.File.Case, CaseFile.EXTERNAL));
+            if (_documents.Exists(saved => saved.Same(file))) return;
+            if (file.Id == CaseFile.AUTOPSY)
+                _reader.AdvanceClock(file.Case, CaseStage.AutopsyReceived);
+            else if (!file.OwnedByCase)
+                _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
+            SaveDocument(thread, file);
+            if (file.Id == CaseFile.AUTOPSY)
+                SaveDocument(thread, FileOf(file.Case, CaseFile.EXTERNAL));
             _desktop.RefreshReceived();
-            if (Current.Waiting.Count > 0)
-            {
-                Current.File = Current.Waiting.Dequeue();
-                Current.Receipt = Receipt.Offered;
-            }
-            _receiving = false;
-            _status.text = _textDone.GetLocalizedString() + "   " + _pending;
-            ShowOffer();
+            if (Current == thread) _log.Show(thread.Messages);
         }
 
-        /// <summary>받은 file을 내 문서에 추가하고 현재 대화에 해당 파일의 저장 내역을 남긴다.</summary>
-        private void SaveDocument(CaseFile file)
+        /// <summary>파일 file을 사건 기록에 추가하고 발신자 thread의 대화에 다시 열 수 있는 카드를 남긴다.</summary>
+        private void SaveDocument(Conversation thread, CaseFile file)
         {
+            int number = _documents.Count;
             _documents.Add(file);
-            AppendFile(_textSaved, file, _documents.Count - 1);
+            thread.Messages.Add(() => _log.FileCard(number, file.Name, _textView.GetLocalizedString()));
         }
 
         /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
@@ -359,7 +292,7 @@ namespace EyeMaze
         /// <summary>연락처 번호 index를 선택하고 그 동료의 대화, 입력 중인 글과 파일 상태를 복원한다.</summary>
         public void SelectContact(int index)
         {
-            if (_receiving || !HasContact(index)) return;
+            if (!HasContact(index)) return;
             if (_opened && _handover.Pending) return;
             Current.Draft = _input.text;
             _contact = index;
@@ -371,10 +304,7 @@ namespace EyeMaze
             _input.SetTextWithoutNotify(Current.Draft);
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
-            _status.text = _textReady.GetLocalizedString();
-            _progress.fillAmount = 0f;
             _log.Show(Current.Messages, true);
-            ShowOffer();
         }
 
         /// <summary>연락이 온 동료와 인원수를 표시하고 파견 보고 중에는 열 수 없는 대화의 안 읽은 수만 숨긴다.</summary>
@@ -400,7 +330,6 @@ namespace EyeMaze
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
         internal void BeginReport(string district)
         {
-            if (_receiving) CompleteTransfer();
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _input.DeactivateInputField();
             _desktop.Alert.Hide();
@@ -432,28 +361,21 @@ namespace EyeMaze
             RefreshContacts();
         }
 
-        /// <summary>감식반 대화로 전환해 검안서와 외표 소견서를 함께 제안한다. 지도를 함께 쓰는 날에는 모든 눈의 것을 차례로 제안한다.</summary>
+        /// <summary>감식반의 검안 메시지가 끝나면 해당 사건이나 공유 지도에 속한 모든 사건의 두 소견서를 저장한다.</summary>
         internal void OfferAutopsy()
         {
-            SelectContact(System.Array.IndexOf(_contacts, LAB));
-            if (_reader.SharedMap)
-                for (int i = 0; i < _reader.CaseCount; i++) Offer(Current, FileOf(_reader.CaseAt(i), CaseFile.AUTOPSY));
-            else Offer(Current, FileOf(_reader.Day, CaseFile.AUTOPSY));
-            ReceiveLines(_reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message, cue: ClockCue.Offer(CaseFile.AUTOPSY));
-        }
-
-        /// <summary>대화 thread에 파일 file을 제안한다. 앞 파일을 아직 받지 않았으면 그 뒤로 미룬다.</summary>
-        private void Offer(Conversation thread, CaseFile file)
-        {
-            if (thread.Receipt == Receipt.Offered)
+            int lab = System.Array.IndexOf(_contacts, LAB);
+            SelectContact(lab);
+            CaseDay day = _reader.Day;
+            ReceiveLines(lab, _reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message, day, () =>
             {
-                thread.Waiting.Enqueue(file);
-                if (Current == thread && !_receiving) ShowOffer();
-                return;
-            }
-            thread.File = file;
-            thread.Receipt = Receipt.Offered;
-            if (Current == thread) ShowOffer();
+                if (_reader.SharedMap)
+                {
+                    for (int i = 0; i < _reader.CaseCount; i++)
+                        CompleteTransfer(_threads[lab], FileOf(_reader.CaseAt(i), CaseFile.AUTOPSY));
+                }
+                else CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
+            }, cue: ClockCue.Offer(CaseFile.AUTOPSY));
         }
 
         /// <summary>문서 file을 열었음을 받아, 소지품이 있는 사건의 검안서를 처음 열었으면 소지품 연락을, 보낸 문자함을 처음 열었으면 받은 문자함 연락을 기다리기 시작한다.</summary>
@@ -475,11 +397,7 @@ namespace EyeMaze
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 CaseDay day = _reader.CaseAt(i);
-                if (Due(_notices.Of(day), day))
-                {
-                    OfferFound(day, CaseFile.BELONGINGS);
-                    if (day.DocumentOf(CaseFile.SENT) != null) Offer(_threads[System.Array.IndexOf(_contacts, LAB)], FileOf(day, CaseFile.SENT));
-                }
+                if (Due(_notices.Of(day), day)) OfferFound(day, CaseFile.BELONGINGS);
                 if (Due(_inboxNotices.Of(day), day)) OfferFound(day, CaseFile.INBOX);
             }
         }
@@ -494,67 +412,18 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>보던 대화와 창을 그대로 둔 채 감식반 대화에 사건 day의 파일 id를 제안하고 이름을 깜박여 알린다.</summary>
+        /// <summary>보던 대화와 창을 그대로 둔 채 감식반 대화에 사건 day의 파일 id를 자동 저장할 연락을 넣고 이름을 깜박여 알린다.</summary>
         private void OfferFound(CaseDay day, string id)
         {
             int lab = System.Array.IndexOf(_contacts, LAB);
             Conversation thread = _threads[lab];
-            Offer(thread, FileOf(day, id));
             thread.FirstMessageUnread = Current != thread || !InFront;
-            ReceiveLines(lab, day.DocumentOf(id).Message, day, cue: ClockCue.Offer(id));
-        }
-
-        /// <summary>현재 동료가 제안한 파일을 받았는지에 따라 파일 이름과 선택 가능한 동작을 바꾼다. 보낼 파일이 없는 현장팀 대화에서는 첨부 칸을 감춘다.</summary>
-        private void ShowOffer()
-        {
-            _attachmentPanel.SetActive(Contact != FIELD || _reader.Today.SendsFieldReport);
-            // 강연수의 대화에는 지금 보는 눈의 수정체 파일이 보인다.
-            _attachment.text = Contact == CaseHandover.CONTACT ? _reader.Day.DocumentOf(Contact).File.GetLocalizedString()
-                : Current.Waiting.Count == 0 ? Current.File.AttachmentName
-                : string.Format(_textMoreFiles.GetLocalizedString(), Current.File.AttachmentName, Current.Waiting.Count);
-            _record.SetActive(false);
-            _action.text = (Current.Receipt == Receipt.Saved ? _textView : _textAccept).GetLocalizedString();
-        }
-
-        /// <summary>인계 중에 접수 기록 단추를 누르면 접수 기록을 연다.</summary>
-        public void OpenRecord() => _desktop.OpenProfile();
-
-        /// <summary>현재 제안에 응답해 수신을 시작하거나 보관된 본문을 연다.</summary>
-        public void Receive()
-        {
-            if (_handover.Pending)
+            ReceiveLines(lab, day.DocumentOf(id).Message, day, () =>
             {
-                _handover.Advance();
-                return;
-            }
-            if (_receiving) return;
-            switch (Current.Receipt)
-            {
-                case Receipt.Offered:
-                    StartTransfer(Current.File.AttachmentName);
-                    break;
-                case Receipt.Saved:
-                    if (Contact == CaseHandover.CONTACT) _desktop.Open(-1);
-                    else
-                    {
-                        if (Current.File.Id == CaseFile.AUTOPSY)
-                            _desktop.OpenReceived(FileOf(Current.File.Case, CaseFile.EXTERNAL));
-                        _desktop.OpenReceived(Current.File);
-                    }
-                    break;
-            }
-        }
-
-        /// <summary>수신할 파일명 file을 보관하고 수신 진행 막대를 처음으로 돌린다.</summary>
-        private void StartTransfer(string file)
-        {
-            _receiving = true;
-            Current.FirstMessageUnread = false;
-            _names[_contact].color = Current.NameColor;
-            _pending = file;
-            _elapsed = 0f;
-            _progress.fillAmount = 0f;
-            _status.text = _textReceiving.GetLocalizedString() + "   " + file;
+                CompleteTransfer(thread, FileOf(day, id));
+                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.SENT) != null)
+                    CompleteTransfer(thread, FileOf(day, CaseFile.SENT));
+            }, cue: ClockCue.Offer(id));
         }
 
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
@@ -585,32 +454,30 @@ namespace EyeMaze
             _input.text = "";
         }
 
-        /// <summary>상태 key와 파일 file을 기록해 현재 언어로 수신 내역을 표시한다. 파일 이름을 누르면 받은 순서 number의 파일이 열린다.</summary>
-        private void AppendFile(LocalizedString key, CaseFile file, int number)
-        {
-            CaseDay day = file.OwnedByCase ? file.Case : _reader.Day;
-            System.DateTime time = _reader.ClockOf(day);
-            Append(() => day.Text(key, time) + "   " + CaseChatLog.FileLink(number, file.Name));
-        }
-
         /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 수정체 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
         private void OpenLinked(int file)
         {
-            if (file < LENS_LINK) _desktop.OpenReceived(_documents[file]);
-            else _desktop.OpenLens(file - LENS_LINK);
+            if (file == PROFILE_LINK) _desktop.OpenProfile();
+            else if (file >= LENS_LINK) _desktop.OpenLens(file - LENS_LINK);
+            else
+            {
+                CaseFile document = _documents[file];
+                if (document.Id == CaseFile.AUTOPSY)
+                    _desktop.OpenReceived(FileOf(document.Case, CaseFile.EXTERNAL));
+                _desktop.OpenReceived(document);
+            }
         }
 
-        /// <summary>오늘 맡은 눈마다 상태 key와 file이 고른 파일 이름으로 수신 내역을 한 줄씩 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens가 참이면 이름을 눌러 그 눈의 수정체를 열 수 있다.</summary>
-        internal void AppendCaseFiles(LocalizedString key, System.Func<CaseDay, LocalizedString> file, bool lens = false)
+        /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 수정체 또는 접수 기록 링크를 남긴다.</summary>
+        internal void AppendCaseFiles(System.Func<CaseDay, LocalizedString> file, bool lens = false)
         {
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 CaseDay day = _reader.CaseAt(i);
                 LocalizedString name = file(day);
                 if (i > 0 && name.TableEntryReference.Equals(file(_reader.CaseAt(i - 1)).TableEntryReference)) continue;
-                System.DateTime time = _reader.ClockOf(day);
-                int link = LENS_LINK + i;
-                Append(() => day.Text(key, time) + "   " + (lens ? CaseChatLog.FileLink(link, name.GetLocalizedString()) : name.GetLocalizedString()));
+                int link = lens ? LENS_LINK + i : PROFILE_LINK;
+                Append(() => _log.FileCard(link, name.GetLocalizedString(), _textView.GetLocalizedString()));
             }
         }
 
