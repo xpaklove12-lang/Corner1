@@ -14,6 +14,8 @@ namespace EyeMaze
     [DefaultExecutionOrder(-50)]
     public sealed class CaseDesktop : MonoBehaviour
     {
+        private const string MAIL = "case.mail";
+
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textNet;
         [SerializeField] private LocalizedString _textPhotos;
@@ -26,6 +28,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _clock;
         [SerializeField] private TMP_Text _monitorClock;
         [SerializeField] private MessageAlert _alert;
+        [SerializeField] private DesktopVolume _volume;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -36,6 +39,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
+        [SerializeField] private MailWindow _mail;
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
 
@@ -49,6 +53,9 @@ namespace EyeMaze
         [SerializeField] private CaseNotepad[] _notepads;
         [SerializeField] private Button[] _receivedButtons;
         [SerializeField] private TMP_Text[] _receivedLabels;
+        // 내 문서의 파일 단추와 이름을 위에서 아래 순서로 담는다.
+        private Button[] _fileButtons;
+        private TMP_Text[] _fileLabels;
         private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
         // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
@@ -69,20 +76,22 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _profileButton.onClick.AddListener(OpenProfile);
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
                 _windows.Add(pad.Window);
             }
-            for (int i = 0; i < _receivedButtons.Length; i++)
+            _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
+            _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
+            for (int i = 0; i < _fileButtons.Length; i++)
             {
                 int slot = i;
-                _receivedButtons[i].onClick.AddListener(() => OpenReceived(_messenger.ReceivedDocuments()[slot]));
+                _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
         void OnEnable()
@@ -108,6 +117,7 @@ namespace EyeMaze
             foreach (Button button in _terminal.GetComponentsInChildren<Button>(true)) button.onClick.AddListener(PlayClick);
             _messengerWindow.Open(_textNet.GetLocalizedString());
             _handover.Prepare();
+            _mail.Receive(_reader.DaysSoFar);
             Raise(_messengerWindow);
             RefreshDesktopLabels();
         }
@@ -120,6 +130,12 @@ namespace EyeMaze
             if (!_station.DesktopReady) return;
             _alert.Tick();
             RaisePressed();
+            if (_volume.IsOpen && GameInputManager.EscapePressed)
+            {
+                OptionsWindow.ConsumeEscape();
+                HideMenu();
+                return;
+            }
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;
             if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
@@ -150,6 +166,8 @@ namespace EyeMaze
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
+            _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
+            _mail.Refresh();
             if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
@@ -219,6 +237,7 @@ namespace EyeMaze
             _shown.Add(window);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
+            _volume.BringToFront();
             _alert.transform.SetAsLastSibling();
             MarkFront();
         }
@@ -244,11 +263,26 @@ namespace EyeMaze
             if (window == _photoWindow) _reader.ShowFiles();
         }
 
-        /// <summary>시작 단추를 누르면 현재 메뉴의 표시 상태를 뒤집는다.</summary>
-        public void ToggleMenu() => _menu.SetActive(!_menu.activeSelf);
+        /// <summary>시작 단추를 누르면 소리 조절 칸을 닫고 현재 메뉴의 표시 상태를 뒤집는다.</summary>
+        public void ToggleMenu()
+        {
+            _volume.Close();
+            _menu.SetActive(!_menu.activeSelf);
+        }
 
-        /// <summary>바탕 화면을 누르면 시작 메뉴를 감춘다.</summary>
-        public void HideMenu() => _menu.SetActive(false);
+        /// <summary>작업 표시줄의 스피커를 누르면 시작 메뉴를 닫고 소리 조절 칸을 여닫는다.</summary>
+        private void ToggleVolume()
+        {
+            _menu.SetActive(false);
+            _volume.Toggle();
+        }
+
+        /// <summary>바탕 화면이나 창을 누르면 시작 메뉴와 소리 조절 칸을 감춘다.</summary>
+        public void HideMenu()
+        {
+            _menu.SetActive(false);
+            _volume.Close();
+        }
 
         /// <summary>내부망 아이콘을 누르면 마지막 대화를 맨 앞에 보여 준다.</summary>
         public void OpenMessenger()
@@ -277,18 +311,24 @@ namespace EyeMaze
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
+        /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>
+        private List<CaseFile> Files()
+        {
+            List<CaseFile> files = _messenger.ReceivedDocuments();
+            if (_handover.ProfileReceived && _reader.Today.SendsProfile) files.Insert(0, Profile);
+            return files;
+        }
+
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
-            _profileButton.gameObject.SetActive(visible && _handover.ProfileReceived);
-            if (visible && _handover.ProfileReceived) _profileLabel.text = Profile.Name;
-            List<CaseFile> files = _messenger.ReceivedDocuments();
-            for (int i = 0; i < _receivedButtons.Length; i++)
+            List<CaseFile> files = Files();
+            for (int i = 0; i < _fileButtons.Length; i++)
             {
                 bool show = visible && i < files.Count;
-                _receivedButtons[i].gameObject.SetActive(show);
-                if (show) _receivedLabels[i].text = files[i].Name;
+                _fileButtons[i].gameObject.SetActive(show);
+                if (show) _fileLabels[i].text = files[i].Name;
             }
         }
 
@@ -343,18 +383,32 @@ namespace EyeMaze
             Raise(window);
         }
 
-        /// <summary>번호 index의 문서를 표시하며 음수이면 증거 분석 창을 열고 작업 표시줄을 갱신한다.</summary>
+        /// <summary>오늘 맡은 눈 가운데 번호 index의 수정체 파일을 연다. 보던 눈과 다르면 그 눈으로 바꾸고, 바꿀 수 없을 때는 열지 않는다. 인계 중이면 인계를 마치고 연다.</summary>
+        internal void OpenLens(int index)
+        {
+            if (!_reader.ChooseCase(index)) return;
+            if (_handover.Pending) OpenScope();
+            else Open(-1);
+        }
+
+        /// <summary>번호 index의 문서를 표시한다. 음수이면 수정체 파일을 여는 것이라 판독할 판이 남았으면 렌즈로, 다 풀었으면 사진 창으로 간다.</summary>
         public void Open(int index)
         {
             if (index < 0)
             {
                 if (_handover.Pending) OpenMessenger();
-                else if (_reader.Reading) OpenPhotos();
+                else if (_reader.Reading || !_reader.HasPlates) OpenPhotos();
                 else OpenScope();
                 return;
             }
-            _documentIndex = index;
             string key = _keys[index];
+            if (key == MAIL)
+            {
+                ShowWindow(_mail.Window, DocumentFor(key).Title.GetLocalizedString());
+                _mail.Read();
+                return;
+            }
+            _documentIndex = index;
             ShowWindow(_documentWindow, DocumentFor(key).Title.GetLocalizedString());
             WriteDocument(key);
         }
@@ -408,9 +462,15 @@ namespace EyeMaze
             _station.Resume();
         }
 
-        /// <summary>수정체 열기나 다음 판독을 선택하면 단말 열람을 멈추고 판독 렌즈로 이동한다.</summary>
+        /// <summary>수정체 파일을 받은 채 인계가 남아 있으면 인계를 마치며 열고, 아니면 열람을 멈추고 판독 렌즈로 간다. 입력값은 없다.</summary>
         internal void OpenScope()
         {
+            if (_handover.Pending)
+            {
+                // 인계를 마치면 이 메서드가 다시 불려 렌즈로 간다.
+                _handover.Advance();
+                return;
+            }
             LeaveFiles();
             _station.Resume(openScope: true);
         }

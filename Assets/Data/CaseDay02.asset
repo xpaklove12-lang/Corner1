@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay02
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 03-1112
+  _number: 02-0112
   _identity: {fileID: 11400000, guid: 4ccf1428ed433df4a8d0b870bb0963e0, type: 2}
   _records: {fileID: 11400000, guid: 739392583a5e392468bad7599eeaa673, type: 2}
   _examPaper: {fileID: 21300000, guid: f6cdbe0cdf935d1982a9a17aa397a2a4, type: 3}
@@ -420,6 +420,34 @@ MonoBehaviour:
       m_TableEntryReference:
         m_KeyId: 188871729852416
         m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  _mails:
+  - _sender:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 72306791968768
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _subject:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 72306833911810
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableEntryReference:
+        m_KeyId: 197007433904136
+        m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []

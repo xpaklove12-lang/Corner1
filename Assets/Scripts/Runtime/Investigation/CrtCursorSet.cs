@@ -7,7 +7,7 @@ namespace EyeMaze
     /// <summary>수사 단말에서 사용하는 도트 그림과 각 그림의 클릭 기준점을 보관한다.</summary>
     internal sealed class CrtCursorSet
     {
-        internal enum Shape { Default, Arrow, Point, Grip, Text, Wait }
+        internal enum Shape { Default, Arrow, Point, Grip, Text, Wait, SizeWide, SizeTall, SizeRising, SizeFalling }
 
         private const int SIZE = 16;
         private readonly Dictionary<Shape, (Texture2D texture, Vector2 hotspot, Vector2Int[] dots)> _images = new();
@@ -59,23 +59,25 @@ namespace EyeMaze
                 ".....#########"
             };
             Add(Shape.Point, 5, 0, point);
+            // 가리키는 손과 같은 손등이 보이고, 손가락을 접어 잡은 모양이다.
             Add(Shape.Grip, 7, 7, new[]
             {
                 "",
                 "",
-                "......##",
-                "...###ww###",
-                "..#ww#ww#ww###",
-                "..#ww#ww#ww#ws#",
-                "..#ww#ww#ww#ws#",
-                ".#####ss#ss#ss#",
-                "#wwwww#######s#",
-                "#wwwss#wwwwwss#",
-                ".#wwwwwwwwwwss#",
-                "..#wwwwwwwwss#",
-                "...#ssssssss#",
-                "...#wwwwwaas#",
-                "...##########"
+                "",
+                "",
+                "",
+                "....##.##.##",
+                "...#ww#ww#ww###",
+                "...#ww#ww#ww#ws#",
+                "..##ww#ww#ww#ws#",
+                ".#w#wwwwwwwwwws#",
+                ".#wwwwwwwwwwwws#",
+                "..#wwwwwwwwwwss#",
+                "...#wwwwwwwwss#",
+                "....#ssssssss#",
+                "....#wwwwwaas#",
+                "....##########"
             });
             Add(Shape.Text, 7, 7, new[]
             {
@@ -114,6 +116,72 @@ namespace EyeMaze
                 "..############",
                 "..#wwwwwwwwss#",
                 "..############"
+            });
+            Add(Shape.SizeWide, 7, 7, new[]
+            {
+                "",
+                "",
+                "",
+                "",
+                "...###....###",
+                "..##w#....#w##",
+                ".##ww######ww##",
+                ".#wwwwwwwwwwww#",
+                ".##ww######ww##",
+                "..##w#....#w##",
+                "...###....###"
+            });
+            Add(Shape.SizeTall, 7, 7, new[]
+            {
+                "",
+                "......###",
+                ".....##w##",
+                "....##www##",
+                "....#wwwww#",
+                "....###w###",
+                "......#w#",
+                "......#w#",
+                "......#w#",
+                "......#w#",
+                "....###w###",
+                "....#wwwww#",
+                "....##www##",
+                ".....##w##",
+                "......###"
+            });
+            Add(Shape.SizeRising, 7, 7, new[]
+            {
+                "",
+                "",
+                "........######",
+                "........#wwww#",
+                "........##www#",
+                "........##www#",
+                ".......##w##w#",
+                "......##w#####",
+                "..#####w##",
+                "..#w##w##",
+                "..#www##",
+                "..#www##",
+                "..#wwww#",
+                "..######"
+            });
+            Add(Shape.SizeFalling, 7, 7, new[]
+            {
+                "",
+                "",
+                "..######",
+                "..#wwww#",
+                "..#www##",
+                "..#www##",
+                "..#w##w##",
+                "..#####w##",
+                "......##w#####",
+                ".......##w##w#",
+                "........##www#",
+                "........##www#",
+                "........#wwww#",
+                "........######"
             });
         }
 
@@ -163,12 +231,13 @@ namespace EyeMaze
         internal Vector2[] ScreenPixels(Shape shape, Vector2 point)
         {
             Vector2[] pixels = new Vector2[_images[shape].dots.Length * _scale * _scale];
+            // 클릭점은 그림 왼쪽 위에서 재고 점은 아래에서 재므로 세로 기준을 맞춘다.
+            Vector2 corner = point - new Vector2(_images[shape].hotspot.x, SIZE * _scale - 1f - _images[shape].hotspot.y);
             int index = 0;
             foreach (Vector2Int dot in _images[shape].dots)
                 for (int y = 0; y < _scale; y++)
                     for (int x = 0; x < _scale; x++)
-                        pixels[index++] = point + new Vector2((dot.x - _images[shape].hotspot.x) * _scale + x,
-                            (dot.y - _images[shape].hotspot.y) * _scale + y);
+                        pixels[index++] = corner + new Vector2(dot.x * _scale + x, dot.y * _scale + y);
             return pixels;
         }
 

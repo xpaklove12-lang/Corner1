@@ -65,7 +65,7 @@ flowchart TD
 
 ### 언어별 폰트 (LOC-06)
 
-씬과 프리팹에 지정된 글꼴을 사용한다(LOC-12). 기본 글꼴에 없는 일본어 글자는 BIZ UDMincho로 표시한다.
+씬과 프리팹에 지정된 글꼴을 사용한다. 기본 글꼴에 없는 일본어 글자는 BIZ UDMincho로 표시한다.
 
 ### 씬 문구 번역 (LOC-07)
 
@@ -80,19 +80,15 @@ flowchart TD
 
 - `{…}` 칸이 원문과 다르거나 글자 수가 넘치는지는 바꿔 넣을 때 직접 확인한다.
 
-### 기본 글꼴 KoPub바탕 (LOC-12)
-
-빌드 씬과 대화 기록 창의 화면 글이 모두 KoPub바탕으로 그려진다.
-
-- 28px 이상인 글은 Medium, 26px 이하인 작은 글은 Bold다. 바탕체 획이 가늘어 작은 글이 흐려지지 않게 한다.
-- 글자 크기와 여러 줄 글의 높이는 도트 글꼴(갈무리11) 때와 같다. 폭은 대부분 더 좁고, 넓어진 글(만남 대화의 상황 글 등)도 2px 안쪽이라 글 상자 밖으로 넘치지 않는다.
-- 만남 대화 칸은 질문 위·아래에 여백이 있고, 두 줄 질문과 선택지 네 개가 겹치지 않고 함께 들어간다.
-
 ## 레거시
 
 ### 번역 용어집 (LOC-10)
 
 게임에서 사용하지 않는 용어집 행은 Game 표에서 제외했다.
+
+### 기본 글꼴 KoPub바탕 (LOC-12)
+
+KoPub바탕 글꼴 파일을 게임에서 뺐다. 게임 이름, 첫 화면 버튼, 크레딧 글은 조선굵은명조(`CaseBody`)로 나온다.
 
 ---
 
@@ -116,13 +112,9 @@ flowchart TD
 | LOC-06 | 씬과 프리팹의 TMP 글꼴 |
 | LOC-07 | CaseDay, IdentityCase, FlagDefinitions, CaseNumberLabel |
 | LOC-09 | Localization Tables |
-| LOC-12 | 빌드 씬과 DialogueLogCanvas 프리팹에 저장된 글꼴 값. 코드는 없다 |
 
 ### 메모
 
 - 대화 기록의 필드 대화 줄과 엔딩 줄은 `LOC-08` 전까지 글자열로 남는다. 지금은 대사에 번역이 없어 화면 차이는 없다.
-- 새 uGUI `Text`는 KoPub바탕으로 만든다. 28px 이상은 `KoPub Batang Medium`, 26px 이하는 `KoPub Batang Bold`, 줄 간격은 도트 글꼴 때 값의 1.212배(1.15 → 1.39)다. TMP 글은 `KoPub Batang Medium SDF`를 쓴다.
-- 예외로 만남 대화 칸의 `반응` 글(`만남 UI/대화 칸/속지/반응`)은 위아래 여백에 맞춰 줄 간격이 1.25다(`FacilityCall`, `FacilityEyeMaze`, `FacilityEnd`).
-- KoPub 글꼴 약관은 배포할 때 약관 안내를 요구한다. 출시 전에 크레딧이나 동봉 문서에 넣는다.
 
 </details>

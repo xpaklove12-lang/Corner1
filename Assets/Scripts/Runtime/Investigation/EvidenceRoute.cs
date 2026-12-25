@@ -44,11 +44,14 @@ namespace EyeMaze
         {
             _points = new Vector2[Frames.Length];
             int index = 0;
+            int total = _reader.Day.PhotoTotal;
             for (int i = 0; i < Frames.Length; i++)
             {
                 _points[i] = Frames[i].Point;
                 foreach (CaseDay.Shot shot in Frames[i].Photos) FillThumbnail(_prints[index++], shot);
             }
+            // 사진 수가 눈마다 다르므로 이 눈의 사진이 있는 칸만 보인다.
+            for (int i = 0; i < _prints.Length; i++) _prints[i].transform.parent.gameObject.SetActive(i < total);
         }
 
         /// <summary>바꾼 눈의 사진을 읽고 보던 기록의 표시를 비운다. 기록을 다시 고르면 그 눈의 사진이 나온다.</summary>
@@ -63,7 +66,7 @@ namespace EyeMaze
         /// <summary>받은 순서 index의 사진을 중심과 배율까지 맞춰 다른 화면의 사진 칸 target에 넣는다.</summary>
         internal void Project(RawImage target, int index)
         {
-            int count = Frames[0].Photos.Length;
+            int count = _reader.Day.PhotosPerGroup;
             FillThumbnail(target, Frames[index / count].Photos[index % count]);
         }
 
@@ -77,7 +80,8 @@ namespace EyeMaze
         void LateUpdate()
         {
             string flag = _reader.DisplayFlag;
-            if (flag != _shown) Display(flag);
+            if (flag == null && _shown != null) LookAway();
+            else if (flag != _shown) Display(flag);
             if (_index < 0 || string.IsNullOrEmpty(_shown)) return;
             _elapsed += Time.unscaledDeltaTime;
             float scan = Mathf.Clamp01(_elapsed / _scanSeconds);
@@ -87,6 +91,16 @@ namespace EyeMaze
             float trace = Mathf.Clamp01((_elapsed - _scanSeconds) / _traceSeconds);
             if (_map.isActiveAndEnabled) _map.Trace(_points, -1, trace);
             if (_largeMap.isActiveAndEnabled) _largeMap.Trace(_points, -1, 1f);
+        }
+
+        /// <summary>사진 창에서 눈을 떼면 보던 사진과 지도는 모니터에 남겨 두고, 다시 볼 때 기록을 새로 고르게 한다. 떠난 동안에도 후보 검색이 이어지므로 보던 사진 묶음은 그대로 둔다.</summary>
+        private void LookAway()
+        {
+            _shown = null;
+            // 판독 연출 중에 떠나도 사진은 다 나온 모습으로 남긴다.
+            Color lens = _lens.color;
+            lens.a = 1f;
+            _lens.color = lens;
         }
 
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>
@@ -105,15 +119,36 @@ namespace EyeMaze
             }
             _elapsed = incoming ? 0f : _scanSeconds + _traceSeconds;
             int received = _search.ReceivedIn(_index);
-            for (int i = 0; i < _thumbs.Length; i++)
-            {
-                FillThumbnail(_thumbs[i], Frames[_index].Photos[i]);
-                _thumbs[i].transform.parent.gameObject.SetActive(i < received);
-            }
+            FillThumbnails(Frames[_index], received);
             ShowPhoto(incoming ? received - 1 : _requested);
             _requested = 0;
             _restored = false;
             _search.ShowGroup(flag);
+        }
+
+        /// <summary>기록 frame의 사진을 축소 사진 칸에 넣고 앞에서부터 received장만 보인다.</summary>
+        private void FillThumbnails(CaseDay.Frame frame, int received)
+        {
+            for (int i = 0; i < _thumbs.Length; i++)
+            {
+                if (i < received) FillThumbnail(_thumbs[i], frame.Photos[i]);
+                _thumbs[i].transform.parent.gameObject.SetActive(i < received);
+            }
+        }
+
+        /// <summary>함께 쓰는 지도를 검색하는 동안 사건 day의 사진 번호 index를 축소 사진 칸에 보이고 강조한다.</summary>
+        internal void Follow(CaseDay day, int index)
+        {
+            FillThumbnails(day.Frames[index / day.PhotosPerGroup], day.PhotosPerGroup);
+            MarkThumbnail(index % day.PhotosPerGroup);
+        }
+
+        /// <summary>검색이 끝나면 축소 사진 칸을 지금 보는 눈의 사진과 고른 사진으로 되돌린다.</summary>
+        internal void Unfollow()
+        {
+            if (_index < 0) return;
+            FillThumbnails(Frames[_index], _search.ReceivedIn(_index));
+            MarkThumbnail(_slot);
         }
 
         /// <summary>다시 여는 기록을 받은 연출 없이 보던 사진 번호 slot으로 열게 예약한다.</summary>
@@ -152,6 +187,12 @@ namespace EyeMaze
             CaseDay.Shot shot = Frames[_index].Photos[slot];
             _lens.texture = shot.Photo;
             _zoomed = false;
+            MarkThumbnail(slot);
+        }
+
+        /// <summary>번호 slot의 축소 사진 테두리만 강조한다.</summary>
+        private void MarkThumbnail(int slot)
+        {
             for (int i = 0; i < _borders.Length; i++)
                 _borders[i].color = slot == i ? new Color32(0, 44, 149, 255) : new Color32(165, 170, 177, 255);
         }

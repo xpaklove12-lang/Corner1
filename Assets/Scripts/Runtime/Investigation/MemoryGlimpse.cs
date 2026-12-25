@@ -46,6 +46,18 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _fadedVoice = 0.75f;
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _hint;
+        [Tooltip("사진을 열 수 있게 되면 안내 글이 이 색과 원래 색 사이를 천천히 오간다")]
+        [SerializeField] private Color _hintReady = new Color32(226, 240, 232, 255);
+        [Tooltip("안내 글이 밝아졌다가 돌아오는 데 걸리는 시간(초)")]
+        [SerializeField, Min(.1f)] private float _hintPulse = 2f;
+        private Color _hintWaiting;
+
+        // 장면을 보는 동안 바탕 소리를 가라앉히는 값 추가
+        [Header("소리")]
+        [Tooltip("장면을 보는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다. 어두워지는 시간에 맞춰 가라앉는다")]
+        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.35f;
+        [Tooltip("장면을 놓아 준 뒤 깔리는 소리가 되돌아오는 시간(초)")]
+        [SerializeField, Min(0f)] private float _soundReturnSeconds = 1.2f;
 
         [Header("연출 시간")]
         [SerializeField, Min(0.01f)] private float _darkSeconds = 0.5f;
@@ -65,11 +77,6 @@ namespace EyeMaze
         [SerializeField, Min(0.01f)] private float _landSeconds = 1.1f;
         [Tooltip("그 가운데 둥근 가장자리가 다 벌어지는 때")]
         [SerializeField, Range(0.05f, 1f)] private float _openPortion = 0.45f;
-        // 장면을 보는 동안 바탕 소리를 가라앉히는 값 추가
-        [Tooltip("장면을 보는 동안 깔리는 소리 전체에 곱하는 배율. 1이면 그대로다. 어두워지는 시간에 맞춰 가라앉는다")]
-        [SerializeField, Range(0f, 1f)] private float _soundLevel = 0.35f;
-        [Tooltip("장면을 놓아 준 뒤 깔리는 소리가 되돌아오는 시간(초)")]
-        [SerializeField, Min(0f)] private float _soundReturnSeconds = 1.2f;
         private Material _material;
         private Texture2D _rimTexture;
         private RectTransform _target;
@@ -97,6 +104,7 @@ namespace EyeMaze
 
         void Awake()
         {
+            _hintWaiting = _hint.color;
             _material = new Material(_photo.material);
             _columns = _material.GetFloat(Density);
             _photo.material = _material;
@@ -130,7 +138,7 @@ namespace EyeMaze
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>한 줄에 하나씩 적힌 마음의 소리 voice와 조사 글 survey로 연출을 처음부터 시작한다. 광경은 미리 Photo에 넣어 둔다.</summary>
+        /// <summary>한 줄에 하나씩 적힌 마음의 소리 voice와 조사 글 survey로 연출을 처음부터 시작한다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
         internal void Play(string voice, string survey)
         {
             _lines = voice.Split('\n');
@@ -201,9 +209,12 @@ namespace EyeMaze
             DriftVoice();
             ShowVoice();
             SetAlpha(_shade, _shadeOpacity * Mathf.Clamp01((_elapsed - VoiceAt) / _fadeSeconds));
-            _survey.alpha = _hint.alpha = 1f;
+            _survey.alpha = 1f;
             _survey.maxVisibleCharacters = Letters(_elapsed - _surveyAt, _surveyLetterSeconds);
-            _hint.text = (_elapsed < ReadyAt ? _textGlimpseSkip : _textGlimpseOpen).GetLocalizedString();
+            float ready = _elapsed - ReadyAt;
+            _hint.text = (ready < 0f ? _textGlimpseSkip : _textGlimpseOpen).GetLocalizedString();
+            _hint.color = ready < 0f ? _hintWaiting
+                : Color.Lerp(_hintWaiting, _hintReady, .5f + .5f * Mathf.Cos(ready / _hintPulse * Mathf.PI * 2f));
         }
 
         /// <summary>지금의 마음의 소리를 한 글자씩 보여 주고, 머문 뒤 사라지면 다음 글로 바꾼다. 글이 하나뿐이면 계속 둔다.</summary>

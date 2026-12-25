@@ -15,4 +15,6 @@ MonoBehaviour:
   _days:
   - {fileID: 11400000, guid: ffb64f9964c348c28036aad98abcbcd6, type: 2}
   - {fileID: 11400000, guid: 309f1eda7a7eb52479d402a97b14cbb3, type: 2}
+  - {fileID: 11400000, guid: 7c1c7d1b656041a48befbb5aad15ab36, type: 2}
   _startDay: 1
+  _trialDay: {fileID: 0}

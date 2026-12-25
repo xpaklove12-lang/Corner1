@@ -171,9 +171,6 @@ namespace EyeMaze
         private bool _talking;
         // 연출 편집기의 장면 바로 가기가 고른 장면부터 대화를 시작하도록 시작 장면 필드 추가
         private string _talkStart;
-        // 퍼즐 기록: 지금 기록 중인 스테이지 이름, 조작할 수 있게 되면 기록을 시작해야 하는지
-        private string _metricKey;
-        private bool _metricPending;
         // 다음 스테이지에서 봉인된 동공이 다 닫힌 뒤 지난 시간
         private float _soulAppearT;
         private List<RingFlightStep> _path = new List<RingFlightStep>();
@@ -245,7 +242,6 @@ namespace EyeMaze
 
         void Update()
         {
-            BeginMetricWhenPlayable();
             ReadInput();
             Advance(Time.deltaTime);
             PlaceOrb();
@@ -299,7 +295,6 @@ namespace EyeMaze
         public void ClearCurrentStage()
         {
             if (_state != State.OnNode && _state != State.Flying && _state != State.Returning) return;
-            EndMetric(true);
             _state = State.Arrived;
             _arrivedTime = 0f;
         }
@@ -386,36 +381,11 @@ namespace EyeMaze
 #endif
 
         /// <summary>
-        /// 조작할 수 있는 상태가 되면 그 스테이지의 퍼즐 기록을 시작한다.
-        /// _metricPending, _state, 미로 스테이지를 사용하며, 시작하면 _metricKey를 정하고 _metricPending을 끈다.
-        /// </summary>
-        private void BeginMetricWhenPlayable()
-        {
-            if (!_metricPending || _state != State.OnNode) return;
-            _metricPending = false;
-            _metricKey = "RingMaze-Stage" + _maze.Stage;
-            PlayMetrics.PuzzleBegin(_metricKey);
-        }
-
-        /// <summary>
-        /// 기록 중인 스테이지가 있으면 결과를 남기고 끝낸다.
-        /// cleared(동공에 닿아 풀었는지)를 사용하며, _metricKey를 비운다.
-        /// </summary>
-        private void EndMetric(bool cleared)
-        {
-            if (_metricKey == null) return;
-            PlayMetrics.PuzzleEnd(_metricKey, cleared);
-            _metricKey = null;
-        }
-
-        /// <summary>
         /// 미로 회전, 사라진 노드, 플레이어를 처음 상태로 되돌린다.
         /// 배치의 시작 노드와 미로의 크기 배율을 사용하며, _maze의 회전과 사라진 노드, _node, _state, 고른 층, 궤적 두께를 바꾸고 남은 궤적을 지운다. 빛의 길 힌트가 있으면 끈다.
         /// </summary>
         private void Restart()
         {
-            EndMetric(false);
-            _metricPending = true;
             _maze.ResetTurns();
             _maze.ResetNodes();
             _node = _maze.Layout.StartNode;
@@ -518,7 +488,6 @@ namespace EyeMaze
             if (_selectedRing != before)
             {
                 GameSound.Play(SoundCue.RingSelect);
-                if (_metricKey != null) PlayMetrics.PuzzleMove(_metricKey);
             }
         }
 
@@ -530,7 +499,6 @@ namespace EyeMaze
         {
             _maze.Turn(_selectedRing, delta);
             GameSound.Play(SoundCue.RingLayerTurn);
-            if (_metricKey != null) PlayMetrics.PuzzleMove(_metricKey);
         }
 
         /// <summary>
@@ -540,7 +508,6 @@ namespace EyeMaze
         private void Launch()
         {
             _flight = RingMazeRules.Fly(_maze.Layout, _maze.Turns, _node, _maze.GoneNodes);
-            if (_metricKey != null) PlayMetrics.PuzzleSpace(_metricKey);
             // 한 번 떠나면 사라지는 노드는 다른 노드나 동공으로 날아가는 순간 사라진다.
             GameSound.Play(SoundCue.SoulLaunch);
             if (RingMazeRules.GoneAfter(_maze.Layout, _node, _flight, _maze.GoneNodes) != _maze.GoneNodes)
@@ -592,7 +559,6 @@ namespace EyeMaze
                         GameSound.Play(SoundCue.SoulLand);
                         break;
                     case RingFlightEnd.Pupil:
-                        EndMetric(true);
                         _state = State.Arrived;
                         _arrivedTime = 0f;
                         break;

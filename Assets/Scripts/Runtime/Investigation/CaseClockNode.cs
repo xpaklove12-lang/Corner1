@@ -57,11 +57,5 @@ namespace EyeMaze
 
         /// <summary>문서 id에 대응하는 수신 완료 지점을 반환한다.</summary>
         public static string Saved(string id) => id + ".saved";
-
-        /// <summary>문서 id에 대응하는 거절 지점을 반환한다.</summary>
-        public static string Rejected(string id) => id + ".rejected";
-
-        /// <summary>문서 id에 대응하는 다시 받기 지점을 반환한다.</summary>
-        public static string Reopen(string id) => id + ".reopen";
     }
 }
