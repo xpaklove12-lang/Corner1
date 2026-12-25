@@ -1,12 +1,14 @@
 # [완료] 수정체를 받기 전 옵토그래퍼의 안내
 
-대상: CASE-42, SND-62 · 영역: [수사](../../specs/investigation.md), [소리](../../specs/sound.md)
+대상: CASE-48, SND-62 · 영역: [수사](../../specs/investigation.md), [소리](../../specs/sound.md)
+
+> 번호: CASE-42는 `dev`의 다른 기능이 먼저 써서 CASE-48로 옮겼다. 2026-12-26 이전 커밋의 제목에는 CASE-42로 적혀 있다.
 
 > 작업 문서다. 진행 상태와 승인은 여기서 관리하고, 완료된 기능은 영역 스펙에 옮긴다. 지금 게임이 어떻게 동작하는지는 영역 스펙이 기준이다.
 
 ## 무엇을 만드나
 
-### 판독할 수정체가 없을 때 다가가면 (CASE-42)
+### 판독할 수정체가 없을 때 다가가면 (CASE-48)
 
 수정체를 받기 전에 옵토그래퍼로 다가가면 지금은 아무 일도 일어나지 않아, 무엇을 해야 하는지 알 수 없다. 장비가 켜지면서 렌즈 안에 이유와 다음에 할 일을 알려 준다.
 
@@ -62,7 +64,7 @@
 
 ## 결과
 
-- CASE-42 · `OptographerStation.MoveTo`와 `MoveView`가 다가갈 때 조리개를 열고, `LensNotice`가 조리개 값으로 글과 불을 밝힌다. `OptographerAperture.Bind`가 처음부터 조리개를 닫아 둔다. 안내음은 소리 설정의 `LensEmpty` 칸이다
+- CASE-48 · `OptographerStation.MoveTo`와 `MoveView`가 다가갈 때 조리개를 열고, `LensNotice`가 조리개 값으로 글과 불을 밝힌다. `OptographerAperture.Bind`가 처음부터 조리개를 닫아 둔다. 안내음은 소리 설정의 `LensEmpty` 칸이다
 - SND-62 · `OptographerStation.MoveTo`가 조리개가 열려 있을 때만 소리를 낸다. 소리 설정의 `ScopeClose` 칸이다
 
 확인한 것

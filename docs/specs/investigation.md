@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-48`
+접두어 `CASE` · 다음 번호 `CASE-52`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -11,7 +11,7 @@ flowchart TD
     A[책상 전경 CASE-01] <-->|Enter / Esc| B[옵토그래퍼 앞]
     A <-->|모니터 클릭 / Esc| PC[전체 화면 바탕 화면]
     B -->|모니터 클릭| PC
-    PC -->|화면 보호기를 깨움 CASE-44, 첫 연락| J[강연수의 인계 CASE-05]
+    PC -->|화면 보호기를 깨움 CASE-50, 첫 연락| J[강연수의 인계 CASE-05]
     J -->|수정체 파일 열기| C[눈 판독 한 판]
     C -->|마음의 소리 CASE-19| P[새 사진 열람 CASE-04]
     P <-->|지도 확대| G[후보 고르기 CASE-21]
@@ -50,7 +50,7 @@ flowchart TD
 - 선택 키와 W/S로 고리를 고르고, 다이얼과 A/D로 회전한다. 민트색 고리가 선택 상태를 표시한다. 전자 광선은 표적에 닿으면 색이 바뀌고 끝에서 빛이 일렁인다. 방향키와 렌즈 드래그, 휠도 쓸 수 있다. R로 현재 판을 초기화한다. 마지막 판을 마친 뒤 다시 시작해도 수집 이력이 유지된다.
 - 지금 사건은 세 판이다. 두 광선, 세 광선을 차례로 연결한 뒤 삼각 프리즘에서 갈라진 빛의 색을 맞춘다. 남겨 둔 세 판은 갈라지는 각도가 다른 프리즘 판, 굴절 벽 판, 프리즘에서 나온 빛을 굴절시키는 판이다.
 
-### 수정체를 받기 전의 옵토그래퍼 (CASE-42)
+### 수정체를 받기 전의 옵토그래퍼 (CASE-48)
 
 판독할 수정체가 없을 때 옵토그래퍼로 다가가면, 렌즈 안에 이유와 다음에 할 일이 나온다.
 
@@ -60,7 +60,7 @@ flowchart TD
 - 수정체 파일을 받기 전이나, 받고 아직 열지 않았을 때나 같다. 다가갈 때마다 다시 나온다.
 - 자리로 돌아가거나 모니터로 가면 조리개가 닫히면서 글도 사라진다. 수정체를 연 뒤에는 나오지 않는다.
 
-### 화면 보호기를 깨우고 첫 연락 받기 (CASE-44)
+### 화면 보호기를 깨우고 첫 연락 받기 (CASE-50)
 
 하루를 시작하면 모니터에 어스름이 내린 청록빛 도시를 그린 화면 보호기가 떠 있다. 수사 사진처럼 점무늬로 찍힌 도시는 멈춰 있지 않다. 구름이 천천히 흐르고, 옥상 굴뚝에서 김이 피어올라 바람에 눕는다. 창문 불은 형광등처럼 두어 번 깜빡이다 켜지거나 같은 층을 따라 옆 창으로 차례로 꺼지고, 텔레비전을 켜 둔 방은 빛이 일렁인다. 높은 건물의 안테나 끝에서는 붉은 경고등이 천천히 켜졌다 꺼지고, 가끔 비행기 불빛 한 점이 하늘을 가로지른다. 하늘에는 그날의 날짜와 요일이, 그 아래 건물 위에는 "로그인"이 보인다. 모니터 앞에서 아무 키나 누르거나 클릭하면 바로 창이 하나도 없는 바탕 화면이 나오고, 2초 뒤 강연수의 첫 메시지가 온다.
 
@@ -180,7 +180,7 @@ flowchart TD
 
 검안서를 받은 뒤 검색 결과에서 한 사람을 골라 "신원 확정"을 누른다.
 
-- 틀리면 명단은 그대로 남고 그 사람만 못 고르게 된다. 남은 사람을 눌러 바로 다시 확정할 수 있고 횟수 제한은 없다(CASE-43).
+- 틀리면 명단은 그대로 남고 그 사람만 못 고르게 된다. 남은 사람을 눌러 바로 다시 확정할 수 있고 횟수 제한은 없다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
 
 ### 실종자 명단 검색 (CASE-13)
@@ -194,7 +194,7 @@ flowchart TD
 - 결과에서 사람을 누르면 비고가 보인다. 1일차에는 다섯 값을 모두 맞히면 네 명이 남고, 근무지는 사진으로, 수술한 무릎은 외표 소견서로 가린다.
 - 창 오른쪽 위에 받은 사진이 축소판으로 보이고 고른 사진의 조사 글만 나온다. 고른 사진을 다시 누르면 사진 창에서 크게 열린다. 그 아래에는 검안서의 특징이 적힌다.
 
-### 신원 확인 창의 배치와 틀린 사람 (CASE-43)
+### 신원 확인 창의 배치와 틀린 사람 (CASE-49)
 
 왼쪽은 검색 조건, 검색 단추, 실종자 명단, 신원 확정 단추 순서로 위에서 아래로 내려간다. 오른쪽에는 받은 사진과 검안서만 있다. 구역 제목은 메신저와 같은 푸른 띠에 적힌다.
 
@@ -439,11 +439,11 @@ flowchart TD
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
-| CASE-42 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
-| CASE-43 | `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
-| CASE-44 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
 | CASE-47 | `DispatchReport.Conclude`, `RemovalCutscene.Play`, `RemovalScreen.Write`, `RemovalTrack.ToCell`, 셰이더 `Investigation/RemovedFile` |
+| CASE-48 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
+| CASE-49 | `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
+| CASE-50 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
