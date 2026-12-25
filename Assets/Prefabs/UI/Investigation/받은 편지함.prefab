@@ -2402,7 +2402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: Game
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 0
       m_Key: case.mail.column.date
@@ -2655,7 +2655,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: Game
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 0
       m_Key: case.mail
@@ -4143,7 +4143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: Game
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 0
       m_Key: case.mail.column.sender
@@ -4684,7 +4684,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: Game
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 0
       m_Key: case.mail.column.subject

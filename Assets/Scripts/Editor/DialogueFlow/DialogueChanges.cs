@@ -43,18 +43,25 @@ namespace EyeMaze
         /// <summary>표에서 항목 번호에 해당하는 저장값을 읽고 미번역이면 빈 문자열을 반환한다.</summary>
         private static string Saved(StringTable table, long id) => table.GetEntry(id)?.Value ?? "";
 
+        internal DialogueTables Tables { get; set; }
+
         /// <summary>해당 표와 번호의 편집 중인 변경을 찾고 없으면 null을 반환한다.</summary>
         private Edit Find(StringTable table, long id) => _edits.Find(e => e.Id == id && e.Table == table);
 
         /// <summary>항목 번호와 선택적 언어 표를 기준으로 수정한 값이 있는지 반환한다.</summary>
-        internal bool Changed(long id, StringTable table = null) => _edits.Any(e => e.Id == id && (table == null || e.Table == table));
+        internal bool Changed(long id, StringTable table = null) => _edits.Any(e => e.Id == id && (table == null || e.Table == Tables.Resolve(table, id)));
 
         /// <summary>입력한 언어와 항목의 초안이 있으면 초안, 없으면 표 값을 반환한다.</summary>
-        internal string Text(StringTable table, long id) => Find(table, id)?.Value ?? Saved(table, id);
+        internal string Text(StringTable table, long id)
+        {
+            table = Tables.Resolve(table, id);
+            return Find(table, id)?.Value ?? Saved(table, id);
+        }
 
         /// <summary>항목의 새 번역을 초안에 반영하고 원래 값으로 돌아오면 변경 목록에서 뺀다.</summary>
         internal void Set(StringTable table, long id, string text)
         {
+            table = Tables.Resolve(table, id);
             Edit edit = Find(table, id);
             if (text == Saved(table, id) || text == edit?.Original)
             {
@@ -66,7 +73,7 @@ namespace EyeMaze
         }
 
         /// <summary>취소한 언어와 항목의 변경만 버려 표의 최신 값을 표시한다.</summary>
-        internal void Revert(StringTable table, long id) => _edits.RemoveAll(e => e.Table == table && e.Id == id);
+        internal void Revert(StringTable table, long id) => _edits.RemoveAll(e => e.Table == Tables.Resolve(table, id) && e.Id == id);
 
         /// <summary>열린 창의 모든 초안을 버린다.</summary>
         internal void Clear() => _edits.Clear();
@@ -81,8 +88,8 @@ namespace EyeMaze
             foreach (Edit edit in _edits)
             {
                 id = edit.Id;
-                var entry = source.SharedData.GetEntry(edit.Id);
-                if (entry == null || !edit.Table || edit.Table.SharedData != source.SharedData) return "삭제된 항목이나 표가 있습니다.";
+                var entry = Tables.GetEntry(edit.Id);
+                if (entry == null || !edit.Table || edit.Table.SharedData != Tables.Resolve(source, id).SharedData) return "삭제된 항목이나 표가 있습니다.";
                 string name = entry.Key + "  /  " + edit.Table.LocaleIdentifier.Code + "\n";
                 if (Saved(edit.Table, edit.Id) != edit.Original) return name + "표가 외부에서 변경됐습니다. 초안을 복사한 뒤 이 칸을 되돌려 주세요.";
                 if (string.IsNullOrWhiteSpace(edit.Value)) return name + "빈 문구는 저장할 수 없습니다.";
@@ -90,7 +97,7 @@ namespace EyeMaze
                     return name + "시와 분이 나오는 서식을 입력하세요. 예시  HH:mm";
                 if ((entry.Key == "case.date" || entry.Key.EndsWith(".case.date")) && !CaseTime.IsValid(edit.Value, false))
                     return name + "연월일이 나오는 서식을 입력하세요. 예시  yyyy-MM-dd";
-                string original = Saved(source, edit.Id);
+                string original = Saved(Tables.Resolve(source, id), edit.Id);
                 if (Arguments(original) != Arguments(edit.Value)) return name + "원문의 {0} 같은 인자 번호를 유지해 주세요.";
                 if (original.Contains("{") || edit.Value.Contains("{") || edit.Value.Contains("}"))
                 {

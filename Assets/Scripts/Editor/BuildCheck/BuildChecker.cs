@@ -25,7 +25,6 @@ namespace EyeMaze.EditorTools
     internal sealed class BuildChecker
     {
         private const string PRODUCT_NAME = "Inside_The_Eyes";
-        private const string TABLE_NAME = "Game";
         private const string BASE_LANGUAGE = "ko";
         private const string BANK_FOLDER = "Desktop";
         private const string GUID_FILE = "GUIDs.txt";
@@ -37,7 +36,7 @@ namespace EyeMaze.EditorTools
         private readonly List<BuildIssue> _issues = new List<BuildIssue>();
         private readonly HashSet<string> _buildScenes = new HashSet<string>();
         private readonly HashSet<string> _soundIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        private StringTableCollection _texts;
+        private DialogueTables _texts;
 
         private static string BankRoot => Settings.Instance.SourceBankPath;
 
@@ -113,23 +112,21 @@ namespace EyeMaze.EditorTools
 
         /// <summary>
         /// 한국어 글이 있는데 번역이 없는 줄을 언어마다 센다.
-        /// Game 표를 사용하며, _texts와 _issues를 바꾼다.
+        /// 번역 표를 사용하며, _texts와 _issues를 바꾼다.
         /// </summary>
         private void CheckTexts()
         {
-            _texts = LocalizationEditorSettings.GetStringTableCollection(TABLE_NAME);
-            if (_texts == null)
+            _texts = new DialogueTables();
+            foreach (var collection in LocalizationEditorSettings.GetStringTableCollections())
             {
-                Error("화면 글을 담은 Game 표가 없습니다.");
-                return;
-            }
-            var source = (StringTable)_texts.GetTable(BASE_LANGUAGE);
-            foreach (string language in Languages)
-            {
-                var table = (StringTable)_texts.GetTable(language);
-                List<string> missing = _texts.SharedData.Entries.Where(entry => HasText(source, entry.Id) && !HasText(table, entry.Id)).Select(entry => entry.Key).ToList();
-                if (missing.Count > 0)
-                    Warn(language + " 번역이 없는 글이 " + missing.Count + "개입니다. " + string.Join(", ", missing.Take(SAMPLE_COUNT)) + (missing.Count > SAMPLE_COUNT ? " 등" : ""), AssetDatabase.GetAssetPath(table));
+                var source = (StringTable)collection.GetTable(BASE_LANGUAGE);
+                foreach (string language in Languages)
+                {
+                    var table = (StringTable)collection.GetTable(language);
+                    List<string> missing = collection.SharedData.Entries.Where(entry => HasText(source, entry.Id) && !HasText(table, entry.Id)).Select(entry => entry.Key).ToList();
+                    if (missing.Count > 0)
+                        Warn(language + " 번역이 없는 글이 " + missing.Count + "개입니다. " + string.Join(", ", missing.Take(SAMPLE_COUNT)) + (missing.Count > SAMPLE_COUNT ? " 등" : ""), AssetDatabase.GetAssetPath(table));
+                }
             }
         }
 
@@ -252,8 +249,11 @@ namespace EyeMaze.EditorTools
                 {
                     enter = false;
                     long key = value.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue;
-                    if (key != 0 && _texts != null && _texts.SharedData.GetEntry(key) == null)
-                        Error(place + value.propertyPath + "의 글이 Game 표에 없습니다.", path);
+                    string tableName = value.FindPropertyRelative("m_TableReference.m_TableCollectionName").stringValue;
+                    string textKey = value.FindPropertyRelative("m_TableEntryReference.m_Key").stringValue;
+                    if (_texts != null && (key != 0 || !string.IsNullOrEmpty(textKey))
+                        && !_texts.Matches(tableName, key == 0 ? _texts.GetId(textKey) : key))
+                        Error(place + value.propertyPath + "의 글이 번역 표에 없습니다.", path);
                 }
             }
         }

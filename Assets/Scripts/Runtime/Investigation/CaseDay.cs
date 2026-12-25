@@ -118,9 +118,9 @@ namespace EyeMaze
         [SerializeField] private CaseSchedule _schedule;
         [SerializeField, HideInInspector] private CaseClockNode[] _clockNodes = Array.Empty<CaseClockNode>();
         [Tooltip("언어별 날짜 서식")]
-        [SerializeField] private LocalizedString _date = new LocalizedString("Game", "case.date");
+        [SerializeField] private LocalizedString _date = new LocalizedString("Case01", "case.date");
         [Tooltip("언어별 시각 서식")]
-        [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Game", "case.desktop.clock");
+        [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Desktop", "case.desktop.clock");
 
         [Header("인계")]
         [SerializeField] private LocalizedString[] _messages;

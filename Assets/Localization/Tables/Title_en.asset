@@ -1,0 +1,169 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Title_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 713b092922eb48f0a8c88530ed798726, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 3977609216
+    m_Localized: Hold Esc to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050004
+    m_Localized: Inside the Eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050005
+    m_Localized: Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050006
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050007
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050008
+    m_Localized: Master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050009
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050010
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050011
+    m_Localized: Ambience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 286577229824
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074113
+    m_Localized: Quit Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463594074114
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268416
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Return to the
+      main menu?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268417
+    m_Localized: 'Today''s investigation will not be saved.
+
+      Quit the game?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268418
+    m_Localized: Yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268419
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268420
+    m_Localized: Screen mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268421
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268422
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 356463598268423
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289696014336
+    m_Localized: <color=#B98F5C>Team</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151680
+    m_Localized: <color=#B98F5C>Published by</color>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 369289742151681
+    m_Localized: 'Made using FMOD Studio by
+
+      Firelight Technologies Pty Ltd.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812480
+    m_Localized: "\uAD8C\uC21C\uC6D0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812481
+    m_Localized: "\uAE40\uBC94\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812482
+    m_Localized: "\uAE40\uD604\uC11D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812483
+    m_Localized: "\uAE40\uD604\uD45C"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812484
+    m_Localized: "\uC774\uC6D0\uC900"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 387168801812488
+    m_Localized: Thank you for playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406085066715136
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 406086740242432
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 410070209163264
+    m_Localized: Borderless window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420774920220672
+    m_Localized: New Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420776627302400
+    m_Localized: 'Your saved progress will be deleted.
+
+      Start again from Day
+      1?'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

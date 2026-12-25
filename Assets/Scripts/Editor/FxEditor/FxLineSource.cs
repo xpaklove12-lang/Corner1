@@ -172,20 +172,18 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// Game 표의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
-        /// Game 표와 texts를 사용하며, texts의 묶음을 바꾼다.
+        /// 번역 표의 조각 설명을 게임의 조각 설명 대화처럼 문장마다 나눠 대화창 밖 글 파일에 조각 제목별로 넣는다.
+        /// 번역 표와 texts를 사용하며, texts의 묶음을 바꾼다.
         /// </summary>
         private static void AddFragmentTexts(LineFile texts)
         {
-            var table = LocalizationEditorSettings.GetStringTableCollection("Game")?.GetTable("ko") as StringTable;
-            if (table == null) return;
             foreach (string guid in AssetDatabase.FindAssets("t:FlagDefinitions", new[] { "Assets/Localization/Data" }))
             foreach (var row in AssetDatabase.LoadAssetAtPath<FlagDefinitions>(AssetDatabase.GUIDToAssetPath(guid)).Definitions)
             {
                 if (row.TextKey.IsEmpty) continue;
-                string text = table.GetEntryFromReference(row.TextKey.TableEntryReference)?.Value ?? "";
+                string text = (LocalizationEditorSettings.GetStringTableCollection(row.TextKey.TableReference)?.GetTable("ko") as StringTable)?.GetEntryFromReference(row.TextKey.TableEntryReference)?.Value ?? "";
                 if (text.Trim().Length == 0) continue;
-                string title = (row.TitleKey.IsEmpty ? "" : table.GetEntryFromReference(row.TitleKey.TableEntryReference)?.Value ?? "").Trim();
+                string title = (row.TitleKey.IsEmpty ? "" : (LocalizationEditorSettings.GetStringTableCollection(row.TitleKey.TableReference)?.GetTable("ko") as StringTable)?.GetEntryFromReference(row.TitleKey.TableEntryReference)?.Value ?? "").Trim();
                 string group = TEXT_FRAGMENT + (title.Length > 0 ? title : row.Id);
                 foreach (string page in Regex.Split(text.Trim(), FRAGMENT_PAGE_SPLIT)) texts.Add(group, page);
             }

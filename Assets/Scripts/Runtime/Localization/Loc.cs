@@ -1,8 +1,10 @@
 using System;
+using System.Collections;
 
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace EyeMaze
 {
@@ -47,6 +49,17 @@ namespace EyeMaze
         /// 입력값은 없으며, SelectedLocale과 Locale 변경 알림을 준비한다.
         /// </summary>
         public static void Init() => EnsureInitialized();
+
+        /// <summary>
+        /// 번역 초기화가 성공할 때까지 기다리는 열거자를 반환하고 준비되면 ready를 한 번 호출한다.
+        /// </summary>
+        internal static IEnumerator WhenReady(Action ready)
+        {
+            var operation = LocalizationSettings.InitializationOperation;
+            if (!operation.IsDone) yield return operation;
+            if (operation.Status == AsyncOperationStatus.Succeeded) ready();
+            else Debug.LogError($"번역 초기화 실패 {operation.OperationException}");
+        }
 
         /// <summary>
         /// Unity Localization 초기화를 마치고 Locale 변경을 구독한다.

@@ -13,14 +13,14 @@ using UnityEditor.Localization;
 
 namespace EyeMaze
 {
-    /// <summary>사건 흐름과 화면별 문구를 확인하고 Game 표에 언어별 수정을 모아 저장한다.</summary>
+    /// <summary>사건 흐름과 화면별 문구를 확인하고 번역 표에 언어별 수정을 모아 저장한다.</summary>
     public sealed class DialogueFlowWindow : EditorWindow
     {
         private const int UI = 3;
         private const int ALL = 4;
         private const int CHANGES = 5;
         private const int TIMES = 6;
-        private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "Game 전체", "수정 내역", "사건 시간" };
+        private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "표 전체", "수정 내역", "사건 시간" };
 
         [SerializeField] private DialogueChanges _changes = new DialogueChanges();
         [SerializeField] private DialogueCaseTimes _times = new DialogueCaseTimes();
@@ -29,7 +29,7 @@ namespace EyeMaze
         [SerializeField] private CaseStage _previewStage;
         [SerializeField] private int _locale;
         [SerializeField] private int _selected;
-        private StringTableCollection _game;
+        private DialogueTables _game;
         private StringTable[] _tables;
         private string[] _languages;
         private string[] _dayNames;
@@ -89,7 +89,7 @@ namespace EyeMaze
             Reload();
         }
 
-        /// <summary>Game 표, 사건 달력과 선택한 탭의 문구 참조를 다시 읽고 초안을 유지한다.</summary>
+        /// <summary>번역 표, 사건 달력과 선택한 탭의 문구 참조를 다시 읽고 초안을 유지한다.</summary>
         private void Reload()
         {
             _clockListDay = null;
@@ -98,8 +98,9 @@ namespace EyeMaze
             hasUnsavedChanges = ChangeCount > 0;
             try
             {
-                _game = LocalizationEditorSettings.GetStringTableCollection("Game");
-                _tables = _game.StringTables.OrderByDescending(t => t.LocaleIdentifier.Code == "ko").ToArray();
+                _game = new DialogueTables();
+                _changes.Tables = _game;
+                _tables = LocalizationEditorSettings.GetStringTableCollection("Game").StringTables.OrderByDescending(t => t.LocaleIdentifier.Code == "ko").ToArray();
                 _languages = _tables.Select(t => t.LocaleIdentifier.Code.ToUpperInvariant()).ToArray();
                 _locale = Mathf.Clamp(_locale, 0, _tables.Length - 1);
                 _days = DialogueFlow.Days();
@@ -120,7 +121,7 @@ namespace EyeMaze
                 {
                     if (_page == UI) ReadScreens();
                     else _times.ReadOwners(_days);
-                    _rows = _game.SharedData.Entries
+                    _rows = _game.Entries
                         .Where(e => _page != UI || _screens.ContainsKey(e.Id))
                         .Select(e => new DialogueFlow.Row(-1, e.Key, "", e.Id)).ToArray();
                     if (_page == ALL)
@@ -136,7 +137,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>저장된 씬과 UI 프리팹에서 Game 참조를 찾아 화면별로 묶고 도표의 대사는 제외한다.</summary>
+        /// <summary>저장된 씬과 UI 프리팹에서 번역 참조를 찾아 화면별로 묶고 도표의 대사는 제외한다.</summary>
         private void ReadScreens()
         {
             _screens = new Dictionary<long, List<string>>();
@@ -146,8 +147,7 @@ namespace EyeMaze
                     foreach (var row in new DialogueFlow(_game, day, i).Rows)
                         if (!string.IsNullOrEmpty(row.Method) && row.Method != "CaseMessenger.CompleteTransfer" &&
                             row.Method != "CaseMessenger.Receive" && row.Method != "CaseMessenger.Reject") spoken.Add(row.Id);
-            string guid = _game.SharedData.TableCollectionNameGuid.ToString("N");
-            var reference = new Regex(@"m_TableCollectionName:\s*(?:GUID:" + guid + @"|Game)\s+m_TableEntryReference:\s+m_KeyId:\s*(\d+)\s+m_Key:[ \t]*([^\r\n]*)");
+            var reference = new Regex(@"m_TableCollectionName:\s*(?:GUID:[0-9a-fA-F]{32}|[\w]+)\s+m_TableEntryReference:\s+m_KeyId:\s*(\d+)\s+m_Key:[ \t]*([^\r\n]*)");
             var files = Directory.EnumerateFiles("Assets/Scenes/CoreLoop", "*.unity")
                 .Concat(Directory.EnumerateFiles("Assets/Prefabs/UI", "*.prefab", SearchOption.AllDirectories));
             foreach (string file in files)
@@ -156,7 +156,7 @@ namespace EyeMaze
                 foreach (Match match in reference.Matches(File.ReadAllText(file)))
                 {
                     long id = long.Parse(match.Groups[1].Value);
-                    if (id == 0) id = _game.SharedData.GetId(match.Groups[2].Value.Trim());
+                    if (id == 0) id = _game.GetId(match.Groups[2].Value.Trim());
                     if (id == 0 || spoken.Contains(id)) continue;
                     if (!_screens.TryGetValue(id, out var names)) _screens[id] = names = new List<string>();
                     if (!names.Contains(screen)) names.Add(screen);
@@ -213,7 +213,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 언어별 Game 표를 일괄 저장한다.</summary>
+        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 언어별 번역 표를 일괄 저장한다.</summary>
         public override void SaveChanges()
         {
             if (ChangeCount == 0) return;
@@ -495,10 +495,10 @@ namespace EyeMaze
                 var row = _rows[i];
                 if (_page == CHANGES && !_changes.Changed(row.Id)) continue;
                 if (_page == UI && _group != 0 && !_screens[row.Id].Contains(_groups[_group])) continue;
-                string key = row.Id == 0 ? "" : _game.SharedData.GetEntry(row.Id)?.Key;
+                string key = row.Id == 0 ? "" : _game.GetEntry(row.Id)?.Key;
                 if (words.Length > 0)
                 {
-                    string note = row.Id == 0 ? "" : _game.SharedData.GetEntry(row.Id)?.Metadata.GetMetadata<Comment>()?.CommentText;
+                    string note = row.Id == 0 ? "" : _game.GetEntry(row.Id)?.Metadata.GetMetadata<Comment>()?.CommentText;
                     string content = row.Id == 0 ? "" : string.Join(" ", _tables.Select(t => _changes.Text(t, row.Id)));
                     string searchText = string.Join(" ", key, row.Title, row.Method, note, content);
                     if (words.Any(word => searchText.IndexOf(word, StringComparison.OrdinalIgnoreCase) < 0)) continue;
@@ -587,7 +587,7 @@ namespace EyeMaze
             if (!string.IsNullOrEmpty(row.Method) && GUILayout.Button(row.Method + "()   ↗", GUILayout.Height(24))) OpenMethod(row.Method);
             if (row.Id != 0)
             {
-                if (_page < UI) EditorGUILayout.SelectableLabel(_game.SharedData.GetEntry(row.Id)?.Key, EditorStyles.miniLabel, GUILayout.Height(18));
+                if (_page < UI) EditorGUILayout.SelectableLabel(_game.GetEntry(row.Id)?.Key, EditorStyles.miniLabel, GUILayout.Height(18));
                 if (_page == UI) GUILayout.Label(string.Join("  /  ", _screens[row.Id]), EditorStyles.wordWrappedMiniLabel);
                 var style = new GUIStyle(EditorStyles.textArea) { wordWrap = true, padding = new RectOffset(7, 7, 7, 7) };
                 for (int i = 0; i < _tables.Length; i++)
@@ -600,7 +600,7 @@ namespace EyeMaze
                     {
                         GUILayout.Label(_languages[i] + (i == 0 ? "   원문" : text == "" ? "   미번역 · 한국어 대체" : "   번역") + (changed ? "   *" : ""), EditorStyles.boldLabel);
                         GUILayout.FlexibleSpace();
-                        if (GUILayout.Button("표 위치", EditorStyles.miniButton)) EditorGUIUtility.PingObject(table);
+                        if (GUILayout.Button("표 위치", EditorStyles.miniButton)) EditorGUIUtility.PingObject(_game.Resolve(table, row.Id));
                         using (new EditorGUI.DisabledScope(!changed))
                         {
                             if (GUILayout.Button("되돌리기", EditorStyles.miniButton))

@@ -500,7 +500,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812481
       m_Key: 
@@ -1136,7 +1136,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 4095050004
       m_Key: 
@@ -1463,7 +1463,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 369289742151681
       m_Key: 
@@ -2984,7 +2984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.IntroSkip
   _hintText:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 3977609216
       m_Key: 
@@ -3572,7 +3572,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812483
       m_Key: 
@@ -3781,7 +3781,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 369289742151680
       m_Key: 
@@ -3959,7 +3959,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812482
       m_Key: 
@@ -4137,7 +4137,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 369289696014336
       m_Key: 
@@ -4315,7 +4315,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812488
       m_Key: 
@@ -4568,7 +4568,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812484
       m_Key: 
@@ -5011,7 +5011,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:713b092922eb48f0a8c88530ed798726
     m_TableEntryReference:
       m_KeyId: 387168801812480
       m_Key: 

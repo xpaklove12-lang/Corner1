@@ -1,6 +1,6 @@
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -28,10 +28,18 @@ namespace EyeMaze
         [Tooltip("소리 종류 이름")]
         [SerializeField] private LocalizedString _nameText;
 
-        void OnEnable()
+        private Coroutine _localization;
+
+        /// <summary>초기화된 번역 설정을 사용해 현재 문구를 표시하고 언어 변경을 구독한다.</summary>
+        private void BindLanguage()
         {
             Loc.LanguageChanged += RefreshName;
             RefreshName();
+        }
+
+        void OnEnable()
+        {
+            _localization = StartCoroutine(Loc.WhenReady(BindLanguage));
             _slider.SetValueWithoutNotify(Mathf.Round(SoundVolume.Get(_channel) * _slider.maxValue));
             RefreshValue();
             _slider.onValueChanged.AddListener(ChangeVolume);
@@ -39,6 +47,7 @@ namespace EyeMaze
 
         void OnDisable()
         {
+            if (_localization != null) StopCoroutine(_localization);
             Loc.LanguageChanged -= RefreshName;
             _slider.onValueChanged.RemoveListener(ChangeVolume);
         }
