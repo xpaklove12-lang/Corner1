@@ -555,13 +555,13 @@ MonoBehaviour:
     m_LocalVariables: []
   _stages:
   - _layout:
-      _sectors: 12
+      _sectors: 8
       _rings:
       - _gaps: 
-        _walls: 0a000000
+        _walls: 01000000
         _startTurn: 0
       - _gaps: 
-        _walls: 05000000
+        _walls: 04000000
         _startTurn: 0
       - _gaps: 
         _walls: 07000000
@@ -569,7 +569,45 @@ MonoBehaviour:
       _nodes:
       - _kind: 0
         _ring: 0
+        _sector: 3
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
         _sector: 6
+        _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 2
+        _sector: 4
+        _direction: 1
+        _oneShot: 0
+      _warps: []
+      _startNode: 0
+    _goals: 040000000300000001000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 5
+    _exitOffset: -1
+    _lenses: []
+    _goalColors: 
+  - _layout:
+      _sectors: 8
+      _rings:
+      - _gaps: 
+        _walls: 06000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 00000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 03000000
+        _startTurn: 0
+      _nodes:
+      - _kind: 0
+        _ring: 0
+        _sector: 3
         _direction: 0
         _oneShot: 0
       - _kind: 0
@@ -584,38 +622,20 @@ MonoBehaviour:
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 080000000500000002000000
+    _goals: 030000000700000000000000
     _prismSector: 0
     _prismSpread: 0
-    _deflectorRing: 1
-    _deflectorSector: 0
-    _exitOffset: -2
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps: 
-        _walls: 140000000a0000000d0000000f000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 13000000090000000f0000000500000017000000
-        _startTurn: 0
-      - _gaps: 
-        _walls: 03000000090000000700000016000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 19
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 03000000090000000f000000
-    _prismSector: 0
-    _prismSpread: 6
-    _deflectorRing: 1
-    _deflectorSector: 0
-    _exitOffset: 0
+    _deflectorRing: 0
+    _deflectorSector: 2
+    _exitOffset: 1
+    _lenses:
+    - _ring: 1
+      _sector: 5
+      _color: 1
+    - _ring: 0
+      _sector: 7
+      _color: 2
+    _goalColors: 020000000100000000000000
   _groups: 1
   _frames:
   - _flag: case_lock

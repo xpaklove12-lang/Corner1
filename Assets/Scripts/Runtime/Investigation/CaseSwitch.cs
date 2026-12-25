@@ -40,7 +40,6 @@ namespace EyeMaze
             _reader.Enter(open);
             _puzzle.ShowCase();
             _identity.ShowCase();
-            _messenger.ShowCase();
             _desktop.UpdateDocument();
         }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -7,10 +8,14 @@ namespace EyeMaze
     /// <summary>상담이나 캐릭터 없이 고리 회전과 광선 판정을 관리한다.</summary>
     internal sealed class IrisDial
     {
-        internal const float GOAL = 0.91f;
-        private const float OUTER = 0.68f;
-        private const float INNER = 0.43f;
-        internal const float HALF_WIDTH = 0.25f;
+        internal const float GOAL = 0.93f;
+        // 표적 반지름을 루트 2로 나눈 값. 8칸 판의 바깥 고리에서 옆 칸 표적으로 꺾인 빛이 눈 가운데와 이은 선에 수직이 된다.
+        private const float OUTER = GOAL * 0.70710678f;
+        private const float INNER = 0.36f;
+        // 벽과 표적의 길이는 칸에 비례하되 이 칸 수의 크기를 넘지 않는다.
+        private const float LARGEST_SECTORS = 12f;
+        private const float HALF_WIDTH = 0.25f;
+        private const float GOAL_SPAN = 0.56f;
 
         internal const float EMITTER_RADIUS = 0.18f * 1.22f / 3f;
 
@@ -36,6 +41,8 @@ namespace EyeMaze
 
         internal IrisBeamStage Stage { get; }
         internal IrisBeamPath[] Rays { get; }
+        /// <summary>색을 따지는 판에서 모든 빛을 색이 바뀌는 자리마다 끊은 토막</summary>
+        internal List<IrisBeamPiece> Pieces { get; } = new List<IrisBeamPiece>();
         internal bool[] Lit { get; }
         internal int Selected { get; private set; }
         internal int RayCount { get; private set; }
@@ -46,6 +53,12 @@ namespace EyeMaze
 
         /// <summary>지금 시각을 기록해 맞춘 빛이 동공으로 모이기 시작하게 한다.</summary>
         internal void Gather() => _gatheredAt = Time.unscaledTime;
+
+        private float PieceScale => Mathf.Min(1f, Stage.Layout.Sectors / LARGEST_SECTORS);
+        /// <summary>벽의 그림과 판정에 함께 쓰는, 칸 단위의 절반 길이</summary>
+        internal float HalfWidth => HALF_WIDTH * PieceScale;
+        /// <summary>칸 단위의 표적 그림 길이</summary>
+        internal float GoalSpan => GOAL_SPAN * PieceScale;
 
         /// <summary>stage의 시작 회전값과 표적 수로 판과 광선 버퍼를 초기화한다.</summary>
         internal IrisDial(IrisBeamStage stage)
@@ -99,6 +112,14 @@ namespace EyeMaze
             _goals[Selected] += steps;
             _elapsed[Selected] = 0f;
             Turning = true;
+        }
+
+        /// <summary>고리별 칸 회전량 turns로 모든 고리를 바로 옮기고 소리 없이 광선과 표적을 다시 계산한다.</summary>
+        internal void Place(int[] turns)
+        {
+            for (int i = 0; i < _turns.Length; i++) _turns[i] = _goals[i] = turns[i];
+            Turning = false;
+            Trace();
         }
 
         /// <summary>경과 시간 delta와 회전 시간 seconds, 감속 지수 power로 움직이는 모든 고리를 갱신하고 광선을 다시 계산한다. 고리가 초당 speedLimit 칸 이상으로 도는 동안에는 새 표적을 켜지 않는다.</summary>
@@ -185,25 +206,32 @@ namespace EyeMaze
         {
             Array.Copy(Lit, _before, Lit.Length);
             Array.Clear(Lit, 0, Lit.Length);
+            Pieces.Clear();
             RayCount = 0;
             for (int ring = 0; ring < Stage.Layout.NodeCount; ring++)
             {
-                IrisBeamPath ray = Stage.Trace(this, ring, HALF_WIDTH, GOAL, true);
+                IrisBeamPath ray = Hold(Stage.Trace(this, ring, HalfWidth, GOAL, true));
+                if (Stage.UsesColor) ray = Stage.Dye(this, ray, HalfWidth, Pieces);
                 Record(ray);
                 if (!ray.Split) continue;
                 for (int i = 0; i < 3; i++)
-                    Record(Stage.TraceBranch(this, ray, i, HALF_WIDTH, GOAL));
+                    Record(Hold(Stage.TraceBranch(this, ray, i, HalfWidth, GOAL)));
             }
             // 놓은 뒤 고리가 미끄러지는 동안에도 빛이 떠난 표적과 굴절은 새로 닿을 때 다시 소리 나게 한다.
             for (int i = 0; i < Lit.Length; i++) _rung[i] &= Lit[i];
             if (_chimed) _bends = Mathf.Min(_bends, CountBends());
         }
 
-        /// <summary>ray의 경로를 그릴 목록에 넣고 도달한 표적을 켠다. 고리가 빠르게 도는 동안에는 꺼져 있던 표적에 닿지 않은 것으로 다룬다.</summary>
+        /// <summary>고리가 빠르게 도는 동안 꺼져 있던 표적에 닿은 ray를 표적에 닿지 않은 경로로 바꿔 반환한다.</summary>
+        private IrisBeamPath Hold(IrisBeamPath ray)
+        {
+            bool held = _rushing && ray.Target >= 0 && !_before[ray.Target];
+            return held ? new IrisBeamPath(ray.Origin, ray.End, -1, ray.Bend, ray.Split) : ray;
+        }
+
+        /// <summary>ray의 경로를 그릴 목록에 넣고 도달한 표적을 켠다.</summary>
         private void Record(IrisBeamPath ray)
         {
-            if (_rushing && ray.Target >= 0 && !_before[ray.Target])
-                ray = new IrisBeamPath(ray.Origin, ray.End, -1, ray.Bend, ray.Split);
             Rays[RayCount++] = ray;
             if (ray.Target >= 0) Lit[ray.Target] = true;
         }

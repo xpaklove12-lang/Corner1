@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855493
-    m_Localized: Use the tear prism to match colors.
+    m_Localized: Pass the light through the marbles to match colors.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855495

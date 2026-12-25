@@ -170,8 +170,8 @@ namespace EyeMaze
                 if (id == "case.brief" || (id == "case.field" && !_day.FindProperty("_sendsFieldReport").boolValue)) continue;
                 Branch(id == "case.field" ? "현장팀" : "감식반", arrival);
                 Line(id == "case.field" ? "첫 판독 후 연락" : "두 번째 판독 후 연락", CHAT + "ReceiveFirstContact", Document(id, "_message"), cue: ClockCue.Offer(id));
-                Line("첨부 파일", CHAT + "ShowOffer", Document(id, "_file"), false);
-                Line("수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"), cue: ClockCue.Saved(id));
+                Line("첨부 파일", CHAT + "OpenLinked", Document(id, "_file"), false);
+                Line("수신 완료", CHAT + "CompleteTransfer", cue: ClockCue.Saved(id));
                 Line("문서 열기", "CaseDesktop.OpenNotepad", Document(id, "_body"),
                     stage: id == "case.field" ? CaseStage.Start : CaseStage.FirstReading);
             }
@@ -214,7 +214,7 @@ namespace EyeMaze
             Operation("검안서 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
             Line("감식반  ·  검안서와 외표 소견서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
-            Line("검안서와 외표 소견서 수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"));
+            Line("검안서와 외표 소견서 수신 완료", CHAT + "CompleteTransfer");
             TimeNode();
             Line("검안서 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
             Line("외표 소견서 열기", "CaseDesktop.OpenNotepad", Document("case.external", "_body"));
