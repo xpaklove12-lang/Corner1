@@ -3609,6 +3609,94 @@
             "_guid": "{e9f9848d-c03f-4cfa-9188-435a5f54236c}"
         },
         {
+            "_key": "SFX/PhotoAlign:audiofile",
+            "_guid": "{67658fda-c4c3-4639-b0ff-5d8cf669c249}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:autoprops",
+            "_guid": "{8121cf8e-670e-44d9-9db0-63fe574f5ac6}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:event",
+            "_guid": "{69714c7d-c53e-437c-8963-84e2969e4a86}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:grouptrack",
+            "_guid": "{c6467b79-c764-42a0-a962-05664fd56097}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:in_chain",
+            "_guid": "{bcff950a-5c17-4f64-81f4-50772b329b9d}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:in_fader",
+            "_guid": "{1a9e6398-f979-4109-b850-11f746c086c5}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:in_panner",
+            "_guid": "{6109847b-dfb2-417f-a40e-5ccd5f898c3c}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:loopregion",
+            "_guid": "{8f7a6f11-ce7d-4598-a572-eb18f0e3d8cc}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:markertrack",
+            "_guid": "{61112999-aa19-40b3-adcc-a2d374a01ae9}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mastertrack",
+            "_guid": "{660daab2-64e7-4930-a823-fab7cb9b8d1e}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mg_chain",
+            "_guid": "{329a319a-4585-49dc-9a58-1ffa5838200b}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mg_fader",
+            "_guid": "{1c8d5c0a-95d8-474b-8987-4e45d6d0eaf4}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mg_panner",
+            "_guid": "{41a0177b-f0d2-406b-929f-effcc90c2539}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mixer",
+            "_guid": "{e532e58b-ecbe-411a-b042-d37af9626f12}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mixergroup",
+            "_guid": "{227f31c7-e6d4-4cea-984f-6a6a6a70fb54}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mixerinput",
+            "_guid": "{f6f01eb2-a8c3-4ada-bb45-a1afac7c95e0}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mixermaster",
+            "_guid": "{617f532b-021c-4a86-935a-176fcd9fa529}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mm_chain",
+            "_guid": "{a416327c-bb6c-4f56-9c82-bfc9542f3026}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mm_fader",
+            "_guid": "{3e40e39c-f7b1-4256-9e7a-d43e2fb36811}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:mm_panner",
+            "_guid": "{fa25372b-f72b-4ac4-848d-13673c6fe249}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:sound",
+            "_guid": "{eb7b5849-5c03-4e0f-9e17-be608649dc28}"
+        },
+        {
+            "_key": "SFX/PhotoAlign:timeline",
+            "_guid": "{85d77fdb-f33b-415a-8bff-9344a8ee4e3a}"
+        },
+        {
             "_key": "SFX/ScopeClose:audiofile",
             "_guid": "{c1386ea0-275d-4f3c-a694-e9e1e6345fc8}"
         },

@@ -43,6 +43,10 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _turnGlideSeconds = 0.28f;
         [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [SerializeField, Min(0.1f)] private float _passDelay = 1.4f;
+        // 고리가 이보다 빠르게(초당 칸 수) 도는 동안에는 표적이 새로 켜지지 않는다
+        [SerializeField, Min(0.5f)] private float _litSpeedLimit = 5f;
+        // 고리를 잡고 있는 동안 나는 표적 확인음의 크기 배율
+        [SerializeField, Range(0f, 1f)] private float _heldChimeVolume = 0.6f;
         private readonly CaseStates<Reading> _readings = new CaseStates<Reading>();
         private int _held;
         private float _untilRepeat;
@@ -178,13 +182,13 @@ namespace EyeMaze
             InvestigationAmbience.CloseScope();
         }
 
-        /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
+        /// <summary>방금 받은 사진을 렌즈 안에 떠올려 볼 곳을 차례로 보여 주고 조사 글을 적는다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
         private void Glimpse()
         {
             Now.Glimpsed = true;
             if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
-            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1));
+            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1));
         }
 
         void Update()
@@ -218,7 +222,7 @@ namespace EyeMaze
                     LeaveScope();
                     Now.Recovering = true;
                     _reader.Begin();
-                    if (_glimpse.IsPlaying) _glimpse.Land(_route.PhotoArea);
+                    if (_glimpse.IsPlaying) _glimpse.Leave(_route);
                 }
                 if (_reader.Reading) return;
                 AdvancePlate();
@@ -240,9 +244,11 @@ namespace EyeMaze
             ReadInput();
             if (Now.Dial.Turning)
             {
-                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
+                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower, _litSpeedLimit);
                 _overlay.Show(Now.Dial);
             }
+            // 고리를 잡고 있는 동안에는 빛이 표적에 닿는 순간마다 확인음만 내고 완성은 놓은 뒤에 판정한다.
+            if (_dragging) Now.Dial.Touch(_heldChimeVolume);
             if (_dragging || Now.Dial.Turning) return;
             Now.Dial.Settle(true);
             if (Now.Dial.Complete)

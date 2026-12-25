@@ -195,5 +195,7 @@ namespace EyeMaze
         LensEmpty,
         /// <summary>수사실 자리: 옵토그래퍼에서 물러나며 열려 있던 조리개가 닫힌다</summary>
         ScopeClose,
+        /// <summary>수사 사진 창: 새로 받은 사진의 어긋난 숫자 줄이 미끄러져 와 제자리에 붙는다</summary>
+        PhotoAlign,
     }
 }

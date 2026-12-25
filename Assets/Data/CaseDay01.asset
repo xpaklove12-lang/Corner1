@@ -705,6 +705,43 @@ MonoBehaviour:
         m_LocalVariables: []
       _center: {x: 0.32, y: 0.5}
       _zoom: 1
+      _looks:
+      - _center: {x: 0.4983, y: 0.8461}
+        _size: 0.5239
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.1620, y: 0.5809}
+        _size: 0.6549
+        _pullSeconds: 0
+        _closeSeconds: 0.1
+        _shutSeconds: 0.1
+        _openSeconds: 0.2
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.4942, y: 0.3713}
+        _size: 0.6549
+        _pullSeconds: 0
+        _closeSeconds: 0.23
+        _shutSeconds: 0.23
+        _openSeconds: 0.42
+        _focusSeconds: 0.4
+        _glare: 0.35
+        _holdSeconds: 0.8
+      - _center: {x: 0.4983, y: 0.5003}
+        _size: 1.0000
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
     - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
       _voice:
         m_TableReference:

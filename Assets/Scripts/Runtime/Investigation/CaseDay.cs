@@ -10,6 +10,39 @@ namespace EyeMaze
     [CreateAssetMenu(menuName = "EyeMaze/하루 사건", fileName = "CaseDay")]
     public sealed class CaseDay : ScriptableObject
     {
+        /// <summary>기억을 떠올릴 때 사진에서 차례로 보는 한 곳과 그곳을 보기까지의 눈 움직임</summary>
+        [Serializable]
+        internal sealed class Look
+        {
+            [Tooltip("사진에서 볼 곳의 중심. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
+            [SerializeField] private Vector2 _center = new Vector2(.5f, .5f);
+            [Tooltip("원 안에 담는 범위. 1이면 사진 높이가 모두 보인다")]
+            [SerializeField, Range(.1f, 1f)] private float _size = 1f;
+            [Tooltip("0보다 크면 깜빡이지 않고, 앞서 보던 곳에서 이 시간(초) 동안 옮겨 간다. 아래의 눈 움직임은 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _pullSeconds;
+            [Tooltip("앞서 보던 곳에서 눈을 감는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _closeSeconds = .17f;
+            [Tooltip("감은 채로 있는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _shutSeconds = .13f;
+            [SerializeField, Min(.01f)] private float _openSeconds = .3f;
+            [Tooltip("눈을 다 뜬 뒤 초점이 마저 잡히는 시간(초)")]
+            [SerializeField, Min(0f)] private float _focusSeconds = .35f;
+            [Tooltip("눈을 뜬 순간의 눈부심. 초점이 잡히는 동안 가라앉는다")]
+            [SerializeField, Range(0f, 2f)] private float _glare = .35f;
+            [Tooltip("또렷해진 뒤 머무는 시간(초). 마지막 곳에서는 글이 나오기까지의 시간이다")]
+            [SerializeField, Min(0f)] private float _holdSeconds = .9f;
+
+            internal Vector2 Center => _center;
+            internal float Size => _size;
+            internal float PullSeconds => _pullSeconds;
+            internal float CloseSeconds => _closeSeconds;
+            internal float ShutSeconds => _shutSeconds;
+            internal float OpenSeconds => _openSeconds;
+            internal float FocusSeconds => _focusSeconds;
+            internal float Glare => _glare;
+            internal float HoldSeconds => _holdSeconds;
+        }
+
         /// <summary>판독으로 받는 사진 한 장과 보여 줄 자리</summary>
         [Serializable]
         internal sealed class Shot
@@ -20,6 +53,8 @@ namespace EyeMaze
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
+            [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
+            [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
             internal LocalizedString Voice => _voice;
             internal LocalizedString Survey => _survey;
@@ -27,6 +62,7 @@ namespace EyeMaze
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
+            internal Look[] Looks => _looks;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>

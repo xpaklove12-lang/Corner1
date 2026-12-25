@@ -12,6 +12,9 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _firstDelay = .55f;
         [SerializeField, Min(.1f)] private float _interval = .38f;
         [SerializeField, Min(0f)] private float _perCharacter = .026f;
+        // 첫 연락이 사진 소리와 겹치지 않게 쉬는 시간 추가
+        [Tooltip("기다리던 첫 연락이 도착할 수 있게 된 뒤 첫 줄이 오기까지 쉬는 시간(초). 사진이 나타나는 소리와 알림이 겹치지 않게 한다")]
+        [SerializeField, Min(0f)] private float _calmDelay = 1.2f;
         private readonly List<(string contact, string[] lines, Action<string, float> receive, Action complete, Func<bool> canStart)> _queue = new();
         private int _nextLine;
         private float _due;
@@ -25,9 +28,9 @@ namespace EyeMaze
         /// <summary>contact의 text를 예약하고 canStart가 허용할 때부터 각 줄을 receive로 전달한 뒤 complete를 호출한다.</summary>
         internal void Enqueue(string contact, string text, Action<string, float> receive, Action complete, Func<bool> canStart)
         {
-            if (_queue.Count == 0) _due = Time.unscaledTime + _firstDelay;
             // 대기 중인 첫 연락 때문에 출동 보고가 멈추지 않게 한다.
             int waiting = canStart == null ? _queue.FindIndex(_nextLine > 0 ? 1 : 0, item => item.canStart != null) : -1;
+            if (_queue.Count == 0 || waiting == 0) _due = Time.unscaledTime + _firstDelay;
             _queue.Insert(waiting < 0 ? _queue.Count : waiting, (contact, text.Split('\n'), receive, complete, canStart));
         }
 
@@ -67,9 +70,15 @@ namespace EyeMaze
             // 판독 화면으로 넘어가기 시작하면 울리던 수신음을 줄여 끊는다.
             if (Quiet && !_quiet) GameSound.Stop(SoundCue.ChatArrive);
             _quiet = Quiet;
-            if (_queue.Count == 0 || (!_quiet && Time.unscaledTime < _due)) return;
+            if (_queue.Count == 0) return;
             var message = _queue[0];
-            if (_nextLine == 0 && message.canStart != null && !message.canStart()) return;
+            if (_nextLine == 0 && message.canStart != null && !message.canStart())
+            {
+                // 도착할 수 있게 된 때부터 쉬는 시간을 센다.
+                _due = Mathf.Max(_due, Time.unscaledTime + _calmDelay);
+                return;
+            }
+            if (!_quiet && Time.unscaledTime < _due) return;
             // 판독하는 동안에는 오고 있던 글을 소리 없이 끝까지 받아 둔다.
             if (_quiet)
             {

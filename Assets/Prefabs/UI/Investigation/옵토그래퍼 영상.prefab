@@ -6755,7 +6755,10 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   _destination: case_site
-  _scanSeconds: 0.9
+  _travelAt: 0.08
+  _lockSeconds: {x: 0.5, y: 0.62}
+  _settleSeconds: 0.12
+  _slideStrength: 0.7
   _traceSeconds: 0.65
 --- !u!114 &1958964431345808017
 MonoBehaviour:
