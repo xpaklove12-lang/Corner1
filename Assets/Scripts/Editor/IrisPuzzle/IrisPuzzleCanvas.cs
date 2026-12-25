@@ -1,32 +1,45 @@
+using System.Collections.Generic;
+
 using UnityEngine;
+using UnityEngine.UI;
 
 using UnityEditor;
 
 namespace EyeMaze.EditorTools
 {
-    /// <summary>편집 창 안에 판의 고리와 빛을 그리고 마우스 위치를 고리와 칸으로 바꾼다.</summary>
+    /// <summary>편집 창 안에 게임의 렌즈와 같은 그림을 그리고 마우스 위치를 고리와 칸으로 바꾼다.</summary>
     internal sealed class IrisPuzzleCanvas
     {
-        private const float MARGIN = 1.06f;
-        private static readonly Color Back = new Color(0.09f, 0.085f, 0.08f);
-        private static readonly Color Grid = new Color(1f, 1f, 1f, 0.07f);
-        private static readonly Color RingLine = new Color(0.74f, 0.71f, 0.66f, 0.45f);
-        private static readonly Color Piece = new Color(0.97f, 0.93f, 0.85f);
-        private static readonly Color Lit = new Color(0.45f, 0.94f, 0.89f);
-        private static readonly Color Miss = new Color(1f, 0.28f, 0.26f);
-        private static readonly Color Cyan = new Color(0.32f, 0.72f, 1f);
-        private static readonly Color Violet = new Color(0.75f, 0.57f, 1f);
-        private static readonly Color Hover = new Color(1f, 1f, 1f, 0.16f);
+        private const float MARGIN = 1.04f;
+        private const float ICON_SPAN = 30f;
+        private const float ICON_RADIUS = 0.68f;
+        private const float GLOW = 0.24f;
+        private const int SAMPLES = 8;
+        private const string IRIS_PATH = "Assets/Arts/Investigation/Specimen.mat";
+        private static readonly Color Back = new Color(0.055f, 0.057f, 0.062f);
+        private static readonly Color Lens = new Color(0.012f, 0.014f, 0.016f);
+        private static readonly Color IrisTint = new Color(0.55f, 0.67f, 0.68f);
+        private static readonly Color Grid = new Color(1f, 1f, 1f, 0.03f);
+        private static readonly Color Mark = new Color(1f, 1f, 1f, 0.85f);
+        private static readonly Color Refused = new Color(1f, 0.28f, 0.26f, 0.45f);
 
-        private readonly Vector3[] _quad = new Vector3[4];
+        private readonly IrisPainter _painter = new IrisPainter();
+        private readonly Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture> _icons = new Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture>();
+        private readonly List<Color> _colors = new List<Color>();
+        private RenderTexture _view;
+        private Mesh _mesh;
+        private Material _flat;
+        private Material _light;
+        private Rect _rect;
         private Vector2 _center;
         private float _scale;
 
         /// <summary>눈을 그릴 자리 rect를 정한다. 그리기와 마우스 위치 계산이 이 값을 함께 쓴다.</summary>
         internal void Fit(Rect rect)
         {
+            _rect = rect;
             _center = rect.center;
-            _scale = Mathf.Min(rect.width, rect.height) * 0.5f / MARGIN;
+            _scale = Mathf.Max(1f, Mathf.Min(rect.width, rect.height) * 0.5f / MARGIN);
         }
 
         /// <summary>창 위치 mouse를 눈의 반지름을 1로 본 좌표로 바꿔 반환한다. 위쪽이 양수다.</summary>
@@ -39,143 +52,202 @@ namespace EyeMaze.EditorTools
             return Mathf.FloorToInt(angle * sectors / 360f) % sectors;
         }
 
-        /// <summary>dial의 판을 rect에 그린다. 고른 고리는 selected, 고른 표적은 goal이며 없으면 -1이다.</summary>
-        internal void Draw(Rect rect, IrisDial dial, int selected, int goal)
+        /// <summary>그림에 쓴 텍스처와 재질을 지운다. 창이 꺼질 때 부른다.</summary>
+        internal void Release()
         {
-            EditorGUI.DrawRect(rect, Back);
-            IrisBeamStage stage = dial.Stage;
-            RingMazeLayout layout = stage.Layout;
-            Handles.color = Grid;
-            for (int i = 0; i < layout.Sectors; i++)
-            {
-                Vector2 edge = Shapes.Polar(1f, 90f - i * dial.Step);
-                Handles.DrawLine(ToWindow(edge * 0.33f), ToWindow(edge));
-            }
-            for (int i = 0; i < layout.RingCount; i++)
-            {
-                float radius = dial.RingMidRadius(i);
-                Handles.color = i == selected ? Lit : RingLine;
-                Handles.DrawWireDisc(_center, Vector3.forward, radius * _scale, i == selected ? 2.5f : 1f);
-                foreach (int wall in layout.Ring(i).Walls)
-                    Arc(radius, wall + dial.ShownTurn(i), dial.HalfWidth * 2f, 0.045f, Piece, dial.Step);
-            }
-            for (int i = 0; i < stage.Goals.Length; i++)
-            {
-                Color color = stage.HasPrism ? Spectrum(i) : dial.Lit[i] ? Lit : Miss;
-                bool colored = stage.UsesColor && stage.GoalColor(i) != IrisColor.White;
-                if (colored) color = IrisHue.Of(stage.GoalColor(i));
-                if (!dial.Lit[i]) color.a = colored ? 0.45f : 0.6f;
-                Arc(IrisDial.GOAL, stage.Goals[i], dial.GoalSpan, 0.06f, color, dial.Step);
-                if (i == goal) Arc(IrisDial.GOAL + 0.055f, stage.Goals[i], dial.GoalSpan, 0.012f, Color.white, dial.Step);
-            }
-            DrawRays(dial);
-            for (int i = 0; i < layout.NodeCount; i++) DrawEmitter(dial.Stage.Direction(layout.Node(i).Sector + dial.ShownTurn(i)) * dial.RingMidRadius(i));
-            if (stage.UsesColor)
-                foreach (IrisLens lens in stage.Lenses)
-                {
-                    Color color = IrisHue.Of(lens.Color);
-                    Vector2 center = stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring);
-                    Disc(center, 0.064f, color);
-                    Disc(center, 0.052f, Color.Lerp(color, Back, 0.45f));
-                    Disc(center + new Vector2(-0.02f, 0.026f), 0.011f, Color.white);
-                }
-            if (stage.HasPrism) DrawPrism(stage.PrismPoint(dial));
-            if (stage.HasDeflector) DrawDeflector(dial);
+            foreach (RenderTexture icon in _icons.Values) Object.DestroyImmediate(icon);
+            _icons.Clear();
+            Object.DestroyImmediate(_view);
+            Object.DestroyImmediate(_mesh);
+            Object.DestroyImmediate(_flat);
+            Object.DestroyImmediate(_light);
         }
 
-        /// <summary>마우스가 놓인 칸 sector를 반지름 radius에서 밝힌다.</summary>
-        internal void DrawHover(IrisDial dial, float radius, int sector) => Arc(radius, sector, 1f, 0.11f, Hover, dial.Step);
-
-        /// <summary>dial이 계산한 빛의 길을 표적에 닿은 상태에 맞는 색으로 그린다.</summary>
-        private void DrawRays(IrisDial dial)
+        /// <summary>dial의 판을 정해 둔 자리에 그린다. 빛나는 고리는 ring이고 없으면 -1이며, grid가 참이면 칸을 나누는 선을 그린다. 그 위에 overlay가 더한 그림을 얹는다.</summary>
+        internal void Draw(IrisDial dial, int ring, bool grid, System.Action overlay)
         {
-            if (dial.Stage.UsesColor)
+            Vector2 half = _rect.size * 0.5f / _scale;
+            int width = Mathf.Max(1, Mathf.RoundToInt(_rect.width * EditorGUIUtility.pixelsPerPoint));
+            int height = Mathf.Max(1, Mathf.RoundToInt(_rect.height * EditorGUIUtility.pixelsPerPoint));
+            if (_view == null || _view.width != width || _view.height != height)
             {
-                foreach (IrisBeamPiece piece in dial.Pieces)
-                {
-                    Handles.color = piece.Color != IrisColor.White ? IrisHue.Of(piece.Color) : piece.Connected ? Lit : Miss;
-                    Handles.DrawAAPolyLine(3f, ToWindow(piece.From), ToWindow(piece.To));
-                }
+                Object.DestroyImmediate(_view);
+                _view = NewTexture(width, height);
+            }
+            Render(_view, Vector2.zero, half, Back, true, () =>
+            {
+                if (grid)
+                    for (int i = 0; i < dial.Stage.Layout.Sectors; i++)
+                    {
+                        Vector2 edge = Shapes.Polar(1f, 90f - i * dial.Step);
+                        _painter.Line(edge * 0.33f, edge * 0.985f, 0.0035f, Grid);
+                    }
+                _painter.Draw(dial, ring);
+                overlay();
+            });
+            Glow(_view);
+            GUI.DrawTexture(_rect, _view, ScaleMode.StretchToFill, false);
+        }
+
+        /// <summary>종류 piece와 색 color의 장치를 도구 단추에 쓸 작은 그림으로 반환한다.</summary>
+        internal Texture Icon(IrisPuzzlePiece piece, IrisColor color)
+        {
+            if (_icons.TryGetValue((piece, color), out RenderTexture icon) && icon != null && icon.IsCreated()) return icon;
+            Object.DestroyImmediate(icon);
+            icon = NewTexture(96, 96);
+            bool goal = piece == IrisPuzzlePiece.Goal;
+            Vector2 center = Vector2.up * (goal ? IrisDial.GOAL : ICON_RADIUS);
+            float half = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
+            Render(icon, center, Vector2.one * half, Color.clear, false,
+                () => Piece(piece, color, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), new Color(1f, 0.28f, 0.26f), Vector2.right));
+            _icons[(piece, color)] = icon;
+            return icon;
+        }
+
+        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color는 구슬, hue는 표적, direction은 화살표에만 쓴다.</summary>
+        internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, float radius, float sector, Color hue, Vector2 direction)
+        {
+            float angle = (sector + 0.5f) * dial.Step;
+            float span = dial.Step * (piece == IrisPuzzlePiece.Goal ? dial.GoalSpan : dial.HalfWidth * 2f);
+            _painter.Fade(0.5f, () => Piece(piece, color, Shapes.Polar(radius, 90f - angle), angle, span, hue, direction));
+        }
+
+        /// <summary>놓을 수 없는 화면 칸 sector를 반지름 radius에서 빨갛게 칠한다.</summary>
+        internal void Refuse(IrisDial dial, float radius, float sector) =>
+            _painter.RoundedArc(radius, sector * dial.Step, dial.Step, 0.13f, Refused);
+
+        /// <summary>반지름 radius의 화면 칸 sector에 있는 고른 장치에 흰 테두리를 두른다. 벽과 표적은 위아래 선, 나머지는 원이다.</summary>
+        internal void Select(IrisDial dial, IrisPuzzlePiece piece, float radius, float sector)
+        {
+            const float LINE = 0.008f;
+            float angle = (sector + 0.5f) * dial.Step;
+            if (piece != IrisPuzzlePiece.Wall && piece != IrisPuzzlePiece.Goal)
+            {
+                _painter.Ring(Shapes.Polar(radius, 90f - angle), 0.09f, LINE, 0f, 360f, Mark);
                 return;
             }
-            bool prism = dial.Stage.HasPrism;
-            for (int i = 0; i < dial.RayCount; i++)
+            bool goal = piece == IrisPuzzlePiece.Goal;
+            float reach = goal ? 0.048f : 0.038f;
+            float span = dial.Step * (goal ? dial.GoalSpan : dial.HalfWidth * 2f);
+            _painter.Arc(radius - reach, angle - span / 2f, span, LINE, Mark);
+            _painter.Arc(radius + reach, angle - span / 2f, span, LINE, Mark);
+        }
+
+        /// <summary>종류 piece의 장치 하나를 center에 그린다. angle과 span은 벽과 표적의 각도와 길이다.</summary>
+        private void Piece(IrisPuzzlePiece piece, IrisColor color, Vector2 center, float angle, float span, Color hue, Vector2 direction)
+        {
+            switch (piece)
             {
-                IrisBeamPath ray = dial.Rays[i];
-                // 프리즘 판은 첫 빛 다음에 갈라진 세 색의 빛이 차례로 들어 있다.
-                bool branch = prism && i > 0;
-                Color color = branch ? Spectrum(i - 1) : ray.Split ? Color.white : ray.Target >= 0 ? Lit : Miss;
-                Handles.color = color;
-                Vector3 end = ToWindow(ray.End);
-                if (ray.Bend.HasValue) Handles.DrawAAPolyLine(3f, ToWindow(ray.Origin), ToWindow(ray.Bend.Value), end);
-                else Handles.DrawAAPolyLine(3f, ToWindow(ray.Origin), end);
-                if (!ray.Split) Handles.DrawSolidDisc(end, Vector3.forward, 4f);
+                case IrisPuzzlePiece.Wall: _painter.Wall(center.magnitude, angle, span); break;
+                case IrisPuzzlePiece.Goal: _painter.Goal(angle, span, hue); break;
+                case IrisPuzzlePiece.Emitter: _painter.Emitter(center, false); break;
+                case IrisPuzzlePiece.Deflector: _painter.Deflector(center, direction); break;
+                case IrisPuzzlePiece.Lens: _painter.Marble(center, color); break;
             }
         }
 
-        /// <summary>point에 발사점과 눈의 가운데를 향한 짧은 선을 그린다.</summary>
-        private void DrawEmitter(Vector2 point)
+        /// <summary>눈 좌표 center를 가운데로 절반 크기 half만큼을 target에 그린다. iris가 참이면 홍채를 먼저 깔고 paint가 더한 그림을 얹는다.</summary>
+        private void Render(RenderTexture target, Vector2 center, Vector2 half, Color back, bool iris, System.Action paint)
         {
-            float radius = IrisDial.EMITTER_RADIUS;
-            Disc(point, radius, Back);
-            Disc(point, radius * 0.82f, Piece);
-            Handles.color = Back;
-            Handles.DrawAAPolyLine(4f, ToWindow(point), ToWindow(point - point.normalized * radius * 0.8f));
-        }
-
-        /// <summary>point에 프리즘을 삼각형으로 그린다.</summary>
-        private void DrawPrism(Vector2 point)
-        {
-            Handles.color = new Color(0.45f, 0.8f, 0.95f);
-            Handles.DrawAAConvexPolygon(
-                ToWindow(point + new Vector2(0f, 0.09f)),
-                ToWindow(point + new Vector2(0.08f, -0.055f)),
-                ToWindow(point + new Vector2(-0.08f, -0.055f)));
-        }
-
-        /// <summary>dial의 회전을 반영한 자리에 화살표와 빛이 나가는 방향을 그린다.</summary>
-        private void DrawDeflector(IrisDial dial)
-        {
-            var (wall, exit) = dial.Stage.Deflector(dial, dial.ShownTurn(dial.Stage.DeflectorRing), IrisDial.GOAL);
-            Vector2 direction = (exit - wall).normalized;
-            Vector2 side = Vector2.Perpendicular(direction) * 0.03f;
-            Vector2 tip = wall + direction * 0.055f;
-            Disc(wall, 0.08f, Piece);
-            Disc(wall, 0.071f, Back);
-            Handles.color = Color.white;
-            Handles.DrawAAPolyLine(4f, ToWindow(wall - direction * 0.05f), ToWindow(tip));
-            Handles.DrawAAPolyLine(4f, ToWindow(tip - direction * 0.035f + side), ToWindow(tip), ToWindow(tip - direction * 0.035f - side));
-        }
-
-        /// <summary>눈 좌표 point를 중심으로 반지름 radius의 원을 color로 채운다.</summary>
-        private void Disc(Vector2 point, float radius, Color color)
-        {
-            Handles.color = color;
-            Handles.DrawSolidDisc(ToWindow(point), Vector3.forward, radius * _scale);
-        }
-
-        /// <summary>반지름 radius에서 칸 sector의 가운데를 중심으로 span칸 길이의 굵은 호를 그린다. step은 한 칸의 각도다.</summary>
-        private void Arc(float radius, float sector, float span, float width, Color color, float step)
-        {
-            int segments = Mathf.Max(1, Mathf.CeilToInt(span * step / 3f));
-            float start = 90f - (sector + 0.5f - span * 0.5f) * step;
-            for (int i = 0; i < segments; i++)
+            if (_mesh == null) _mesh = new Mesh { hideFlags = HideFlags.HideAndDontSave };
+            if (_flat == null)
             {
-                float from = start - span * step * i / segments;
-                float to = start - span * step * (i + 1) / segments;
-                _quad[0] = ToWindow(Shapes.Polar(radius - width * 0.5f, from));
-                _quad[1] = ToWindow(Shapes.Polar(radius + width * 0.5f, from));
-                _quad[2] = ToWindow(Shapes.Polar(radius + width * 0.5f, to));
-                _quad[3] = ToWindow(Shapes.Polar(radius - width * 0.5f, to));
-                Handles.color = Color.white;
-                Handles.DrawSolidRectangleWithOutline(_quad, color, Color.clear);
+                _flat = new Material(Shader.Find("Hidden/Internal-Colored")) { hideFlags = HideFlags.HideAndDontSave };
+                _flat.SetInt("_Cull", 0);
+                _flat.SetInt("_ZWrite", 0);
+                _flat.SetInt("_ZTest", (int)UnityEngine.Rendering.CompareFunction.Always);
+                // 투명한 바탕의 아이콘이 가장자리에서 어두워지지 않게 투명도는 따로 쌓는다.
+                _flat.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                _flat.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
             }
+            RenderTexture before = RenderTexture.active;
+            RenderTexture.active = target;
+            GL.PushMatrix();
+            GL.Clear(true, true, back.linear);
+            GL.LoadProjectionMatrix(Matrix4x4.Ortho(center.x - half.x, center.x + half.x, center.y - half.y, center.y + half.y, -1f, 1f));
+            GL.modelview = Matrix4x4.identity;
+            if (iris)
+            {
+                Paint(() => _painter.Disc(Vector2.zero, 1f, Lens));
+                DrawIris();
+            }
+            Paint(paint);
+            GL.PopMatrix();
+            RenderTexture.active = before;
         }
 
-        /// <summary>눈 좌표 point를 창 위치로 바꿔 반환한다.</summary>
-        private Vector3 ToWindow(Vector2 point) => new Vector3(_center.x + point.x * _scale, _center.y - point.y * _scale);
+        /// <summary>paint가 더한 그림을 메시로 만들어 지금 그리는 곳에 올린다.</summary>
+        private void Paint(System.Action paint)
+        {
+            using (var mesh = new VertexHelper())
+            {
+                _painter.Begin(mesh, 1f, 0f);
+                paint();
+                mesh.FillMesh(_mesh);
+            }
+            // 게임의 캔버스처럼 색을 선형으로 바꿔 섞어야 밝기와 번짐이 같다.
+            _mesh.GetColors(_colors);
+            for (int i = 0; i < _colors.Count; i++) _colors[i] = _colors[i].linear;
+            _mesh.SetColors(_colors);
+            _flat.SetPass(0);
+            Graphics.DrawMeshNow(_mesh, Matrix4x4.identity);
+        }
 
-        /// <summary>프리즘에서 갈라진 순서 index의 빛과 표적 색을 반환한다.</summary>
-        private static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Lit : Violet;
+        /// <summary>게임이 쓰는 홍채 재질을 반지름 1의 자리에 그린다.</summary>
+        private static void DrawIris()
+        {
+            var iris = AssetDatabase.LoadAssetAtPath<Material>(IRIS_PATH);
+            if (iris == null || !iris.SetPass(0)) return;
+            Quad(IrisTint.linear, -1f, 1f);
+        }
+
+        /// <summary>target의 밝은 자리를 흐리게 줄여 다시 더해 빛이 은은하게 번지게 한다.</summary>
+        private void Glow(RenderTexture target)
+        {
+            if (_light == null) _light = new Material(Shader.Find("Mobile/Particles/Additive")) { hideFlags = HideFlags.HideAndDontSave };
+            RenderTexture before = RenderTexture.active;
+            RenderTexture source = target;
+            var steps = new RenderTexture[4];
+            for (int i = 0; i < steps.Length; i++)
+            {
+                steps[i] = RenderTexture.GetTemporary(Mathf.Max(1, source.width / 2), Mathf.Max(1, source.height / 2), 0, target.descriptor.graphicsFormat);
+                steps[i].filterMode = FilterMode.Bilinear;
+                Graphics.Blit(source, steps[i]);
+                source = steps[i];
+            }
+            RenderTexture.active = target;
+            GL.PushMatrix();
+            GL.LoadProjectionMatrix(Matrix4x4.Ortho(-1f, 1f, -1f, 1f, -1f, 1f));
+            GL.modelview = Matrix4x4.identity;
+            for (int i = 1; i < steps.Length; i++)
+            {
+                _light.mainTexture = steps[i];
+                _light.SetPass(0);
+                Quad(new Color(1f, 1f, 1f, GLOW / i), -1f, 1f);
+            }
+            GL.PopMatrix();
+            RenderTexture.active = before;
+            foreach (RenderTexture step in steps) RenderTexture.ReleaseTemporary(step);
+        }
+
+        /// <summary>low부터 high까지의 정사각형을 color로 그린다. 텍스처는 전체를 편다.</summary>
+        private static void Quad(Color color, float low, float high)
+        {
+            GL.Begin(GL.QUADS);
+            GL.Color(color);
+            GL.TexCoord2(0f, 0f);
+            GL.Vertex3(low, low, 0f);
+            GL.TexCoord2(0f, 1f);
+            GL.Vertex3(low, high, 0f);
+            GL.TexCoord2(1f, 1f);
+            GL.Vertex3(high, high, 0f);
+            GL.TexCoord2(1f, 0f);
+            GL.Vertex3(high, low, 0f);
+            GL.End();
+        }
+
+        /// <summary>가장자리가 부드러운 width x height 크기의 그림판을 만들어 반환한다.</summary>
+        private static RenderTexture NewTexture(int width, int height) =>
+            new RenderTexture(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB) { antiAliasing = SAMPLES, hideFlags = HideFlags.HideAndDontSave };
     }
 }

@@ -8,16 +8,36 @@ using UnityEditor;
 namespace EyeMaze.EditorTools
 {
     /// <summary>눈의 칸에 놓는 것</summary>
-    internal enum IrisPuzzlePiece { Wall, Emitter, Goal, Prism, Deflector, Lens }
+    internal enum IrisPuzzlePiece { Wall, Emitter, Goal, Deflector, Lens }
+
+    /// <summary>판에 놓인 장치 하나의 종류와 자리. 표적은 고리가 -1이고 칸은 화면 기준, 나머지는 고리 기준이다.</summary>
+    internal readonly struct IrisPuzzleSpot
+    {
+        internal const int GOALS = -1;
+
+        internal IrisPuzzlePiece Piece { get; }
+        internal int Ring { get; }
+        internal int Sector { get; }
+
+        /// <summary>종류 piece와 고리 ring, 칸 sector로 자리를 만든다.</summary>
+        internal IrisPuzzleSpot(IrisPuzzlePiece piece, int ring, int sector)
+        {
+            Piece = piece;
+            Ring = ring;
+            Sector = sector;
+        }
+
+        /// <summary>고리 ring의 칸 sector와 같은 자리인지 반환한다.</summary>
+        internal bool IsAt(int ring, int sector) => Ring == ring && Sector == sector;
+    }
 
     /// <summary>저장하기 전의 판 하나. 게임 규칙에 맞게만 고치고 모든 수정을 Undo에 남긴다.</summary>
     internal sealed class IrisPuzzleDraft : ScriptableObject
     {
         internal const int MIN_RINGS = 2;
         internal const int MAX_RINGS = 3;
-        private const int COLORS = 3;
         private const string EMPTY_PLATE =
-            "{\"_layout\":{\"_sectors\":12,\"_rings\":[{},{}],\"_nodes\":[{\"_ring\":0,\"_sector\":0},{\"_ring\":1,\"_sector\":3}]},\"_goals\":[6,9]}";
+            "{\"_layout\":{\"_sectors\":8,\"_rings\":[{},{}],\"_nodes\":[{\"_ring\":0,\"_sector\":0},{\"_ring\":1,\"_sector\":2}]},\"_goals\":[4,6]}";
 
         [SerializeField] private IrisBeamStage _stage = new IrisBeamStage();
 
@@ -26,8 +46,8 @@ namespace EyeMaze.EditorTools
         internal IrisBeamStage Stage => _stage;
         internal int Sectors => _stage.Layout.Sectors;
         internal int RingCount => _stage.Layout.RingCount;
-        internal int PrismSpread => Find("_prismSpread").intValue;
-        internal int ExitOffset => Find("_exitOffset").intValue;
+        /// <summary>화살표가 빛을 보내는 쪽. 1은 시계 방향, -1은 반시계 방향이고 화살표가 없으면 1이다.</summary>
+        internal int ExitSide => Find("_exitOffset").intValue < 0 ? -1 : 1;
 
         /// <summary>판의 모든 값을 비교와 복사에 쓰는 글로 반환한다.</summary>
         internal string ToJson() => JsonUtility.ToJson(_stage);
@@ -61,66 +81,127 @@ namespace EyeMaze.EditorTools
             End("시작 모양");
         }
 
-        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓는다. 표적은 화면 칸, 나머지는 고리 기준 칸이고 color는 렌즈에만 쓴다. 놓을 수 없으면 이유를, 놓았으면 null을 반환한다.</summary>
-        internal string Place(IrisPuzzlePiece piece, int ring, int sector, int goal, IrisColor color)
+        /// <summary>고리 ring의 칸 sector에 놓인 장치를 반환한다. 표적은 ring을 -1로 찾고, 비었으면 null이다.</summary>
+        internal IrisPuzzleSpot? At(int ring, int sector)
+        {
+            if (ring == IrisPuzzleSpot.GOALS)
+                return _stage.Goals.Contains(sector) ? new IrisPuzzleSpot(IrisPuzzlePiece.Goal, ring, sector) : (IrisPuzzleSpot?)null;
+            Refresh();
+            foreach (IrisPuzzlePiece piece in PiecesAt(ring, sector)) return new IrisPuzzleSpot(piece, ring, sector);
+            return null;
+        }
+
+        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓을 수 없는 이유를 반환한다. 옮기는 중이면 moving이 원래 자리다. 놓을 수 있으면 null이다.</summary>
+        internal string Refusal(IrisPuzzlePiece piece, int ring, int sector, IrisPuzzleSpot? moving)
+        {
+            if (At(ring, sector).HasValue && !(moving.HasValue && moving.Value.IsAt(ring, sector)))
+                return piece == IrisPuzzlePiece.Goal ? "다른 표적이 있는 칸입니다." : "다른 장치가 있는 칸입니다.";
+            if (piece == IrisPuzzlePiece.Emitter && moving.HasValue && moving.Value.Ring != ring) return "발사점은 고리마다 하나씩이라 다른 고리로 옮길 수 없습니다.";
+            // 바깥 고리에서 옆 칸으로 보낼 때만 눈 가운데와 이은 선에 수직으로 보인다.
+            if (piece == IrisPuzzlePiece.Deflector && ring != 0) return "화살표는 가장 바깥 고리에만 놓입니다.";
+            return null;
+        }
+
+        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓는다. 하나뿐인 장치는 그 자리로 옮긴다. goal은 옮길 표적 번호, color는 구슬의 색이다.</summary>
+        internal void Place(IrisPuzzlePiece piece, int ring, int sector, int goal, IrisColor color)
         {
             Refresh();
             switch (piece)
             {
                 case IrisPuzzlePiece.Goal:
-                    int other = System.Array.IndexOf(_stage.Goals, sector);
-                    if (other >= 0 && other != goal) return "다른 표적이 있는 칸입니다.";
                     Find("_goals").GetArrayElementAtIndex(goal).intValue = sector;
                     break;
                 case IrisPuzzlePiece.Wall:
-                    SerializedProperty walls = Ring(ring).FindPropertyRelative("_walls");
-                    int index = System.Array.IndexOf(_stage.Layout.Ring(ring).Walls, sector);
-                    if (index >= 0) walls.DeleteArrayElementAtIndex(index);
-                    else if (PiecesAt(ring, sector).Any()) return "다른 장치가 있는 칸입니다.";
-                    else
-                    {
-                        walls.arraySize++;
-                        walls.GetArrayElementAtIndex(walls.arraySize - 1).intValue = sector;
-                    }
+                    Add(Ring(ring).FindPropertyRelative("_walls")).intValue = sector;
                     break;
                 case IrisPuzzlePiece.Emitter:
-                    if (ring >= _stage.Layout.NodeCount) return "프리즘 판의 발사점은 바깥 고리에만 있습니다.";
-                    if (PiecesAt(ring, sector).Any(p => p != IrisPuzzlePiece.Emitter)) return "다른 장치가 있는 칸입니다.";
                     Find("_layout._nodes").GetArrayElementAtIndex(ring).FindPropertyRelative("_sector").intValue = sector;
                     break;
-                case IrisPuzzlePiece.Prism:
-                    if (!_stage.HasPrism) return "먼저 프리즘을 켜 주세요.";
-                    if (ring != RingCount - 1) return "프리즘은 가장 안쪽 고리에만 놓입니다.";
-                    if (PiecesAt(ring, sector).Any(p => p != IrisPuzzlePiece.Prism)) return "다른 장치가 있는 칸입니다.";
-                    Find("_prismSector").intValue = sector;
-                    break;
                 case IrisPuzzlePiece.Deflector:
-                    if (!_stage.HasDeflector) return "먼저 화살표를 켜 주세요.";
-                    if (PiecesAt(ring, sector).Any(p => p != IrisPuzzlePiece.Deflector)) return "다른 장치가 있는 칸입니다.";
                     Find("_deflectorRing").intValue = ring;
                     Find("_deflectorSector").intValue = sector;
+                    Find("_exitOffset").intValue = ExitSide;
                     break;
                 case IrisPuzzlePiece.Lens:
-                    if (_stage.HasPrism) return "프리즘 판에는 렌즈를 놓을 수 없습니다.";
-                    SerializedProperty lenses = Find("_lenses");
-                    int placed = System.Array.FindIndex(_stage.Lenses, lens => lens.Ring == ring && lens.Sector == sector);
-                    if (placed >= 0 && _stage.Lenses[placed].Color == color) lenses.DeleteArrayElementAtIndex(placed);
-                    else
-                    {
-                        if (placed < 0)
-                        {
-                            if (PiecesAt(ring, sector).Any()) return "다른 장치가 있는 칸입니다.";
-                            placed = lenses.arraySize++;
-                        }
-                        SerializedProperty added = lenses.GetArrayElementAtIndex(placed);
-                        added.FindPropertyRelative("_ring").intValue = ring;
-                        added.FindPropertyRelative("_sector").intValue = sector;
-                        added.FindPropertyRelative("_color").intValue = (int)color;
-                    }
+                    WriteLens(Add(Find("_lenses")), ring, sector, color);
                     break;
             }
-            End("칸 편집");
+            End("놓기");
+        }
+
+        /// <summary>놓인 장치 spot을 고리 ring의 칸 sector로 옮긴다. 되돌리기 한 번으로 돌아간다.</summary>
+        internal void Move(IrisPuzzleSpot spot, int ring, int sector)
+        {
+            Refresh();
+            if (spot.Piece == IrisPuzzlePiece.Wall)
+            {
+                Ring(spot.Ring).FindPropertyRelative("_walls").DeleteArrayElementAtIndex(IndexOf(spot));
+                Add(Ring(ring).FindPropertyRelative("_walls")).intValue = sector;
+            }
+            else if (spot.Piece == IrisPuzzlePiece.Lens)
+                WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), ring, sector, LensColor(spot));
+            else
+            {
+                Place(spot.Piece, ring, sector, IndexOf(spot), IrisColor.White);
+                return;
+            }
+            End("옮기기");
+        }
+
+        /// <summary>놓인 장치 spot을 지운다. 지울 수 없는 장치면 이유를, 지웠으면 null을 반환한다.</summary>
+        internal string Remove(IrisPuzzleSpot spot)
+        {
+            if (spot.Piece == IrisPuzzlePiece.Emitter || spot.Piece == IrisPuzzlePiece.Goal) return "발사점과 표적은 개수가 정해져 있어 지울 수 없습니다.";
+            Refresh();
+            switch (spot.Piece)
+            {
+                case IrisPuzzlePiece.Wall:
+                    Ring(spot.Ring).FindPropertyRelative("_walls").DeleteArrayElementAtIndex(IndexOf(spot));
+                    break;
+                case IrisPuzzlePiece.Lens:
+                    Find("_lenses").DeleteArrayElementAtIndex(IndexOf(spot));
+                    break;
+                case IrisPuzzlePiece.Deflector:
+                    Find("_exitOffset").intValue = 0;
+                    break;
+            }
+            End("지우기");
             return null;
+        }
+
+        /// <summary>벽, 구슬, 표적 spot이 저장된 목록에서 몇 번째인지 반환한다. 목록이 없는 장치는 -1이다.</summary>
+        internal int IndexOf(IrisPuzzleSpot spot) => spot.Piece switch
+        {
+            IrisPuzzlePiece.Wall => System.Array.FindIndex(_stage.Layout.Ring(spot.Ring).Walls.ToArray(), wall => _stage.Layout.Wrap(wall) == spot.Sector),
+            IrisPuzzlePiece.Lens => System.Array.FindIndex(_stage.Lenses, lens => lens.Ring == spot.Ring && _stage.Layout.Wrap(lens.Sector) == spot.Sector),
+            IrisPuzzlePiece.Goal => System.Array.IndexOf(_stage.Goals, spot.Sector),
+            _ => -1
+        };
+
+        /// <summary>구슬 spot의 색을 반환한다.</summary>
+        internal IrisColor LensColor(IrisPuzzleSpot spot) => _stage.Lenses[IndexOf(spot)].Color;
+
+        /// <summary>구슬 spot의 색을 color로 바꾼다.</summary>
+        internal void SetLensColor(IrisPuzzleSpot spot, IrisColor color)
+        {
+            Refresh();
+            WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), spot.Ring, spot.Sector, color);
+            End("구슬 색");
+        }
+
+        /// <summary>목록 list의 끝에 한 칸을 더해 반환한다.</summary>
+        private static SerializedProperty Add(SerializedProperty list)
+        {
+            list.arraySize++;
+            return list.GetArrayElementAtIndex(list.arraySize - 1);
+        }
+
+        /// <summary>구슬 저장값 lens에 고리 ring과 칸 sector, 색 color를 적는다.</summary>
+        private static void WriteLens(SerializedProperty lens, int ring, int sector, IrisColor color)
+        {
+            lens.FindPropertyRelative("_ring").intValue = ring;
+            lens.FindPropertyRelative("_sector").intValue = sector;
+            lens.FindPropertyRelative("_color").intValue = (int)color;
         }
 
         /// <summary>goal번 표적에 필요한 빛의 색을 color로 바꾼다.</summary>
@@ -148,68 +229,19 @@ namespace EyeMaze.EditorTools
                 Ring(i).FindPropertyRelative("_gaps").arraySize = 0;
                 Ring(i).FindPropertyRelative("_startTurn").intValue = 0;
             }
-            SerializedProperty deflector = Find("_deflectorRing");
-            deflector.intValue = Mathf.Min(deflector.intValue, count - 1);
             SerializedProperty lenses = Find("_lenses");
             for (int i = lenses.arraySize - 1; i >= 0; i--)
                 if (lenses.GetArrayElementAtIndex(i).FindPropertyRelative("_ring").intValue >= count) lenses.DeleteArrayElementAtIndex(i);
-            MatchPieces(count, PrismSpread > 0);
+            MatchPieces(count);
             End("고리 수");
         }
 
-        /// <summary>칸 수를 sectors로 바꾸고 놓인 것들을 같은 각도에 가까운 칸으로 옮긴다.</summary>
-        internal void SetSectors(int sectors)
-        {
-            int before = Sectors;
-            if (before == sectors) return;
-            Refresh();
-            Find("_layout._sectors").intValue = sectors;
-            for (int i = 0; i < RingCount; i++)
-            {
-                // 시작 회전은 자리가 아니라 돌린 각도라 비율로만 옮긴다.
-                SerializedProperty turn = Ring(i).FindPropertyRelative("_startTurn");
-                turn.intValue = Mathf.RoundToInt(turn.intValue * sectors / (float)before);
-                SerializedProperty walls = Ring(i).FindPropertyRelative("_walls");
-                int[] moved = _stage.Layout.Ring(i).Walls.Select(wall => Nearest(wall, before, sectors)).Distinct().ToArray();
-                walls.arraySize = moved.Length;
-                for (int k = 0; k < moved.Length; k++) walls.GetArrayElementAtIndex(k).intValue = moved[k];
-            }
-            SerializedProperty nodes = Find("_layout._nodes");
-            for (int i = 0; i < nodes.arraySize; i++) Rescale(nodes.GetArrayElementAtIndex(i).FindPropertyRelative("_sector"), before, sectors);
-            SerializedProperty goals = Find("_goals");
-            for (int i = 0; i < goals.arraySize; i++) Rescale(goals.GetArrayElementAtIndex(i), before, sectors);
-            SerializedProperty lenses = Find("_lenses");
-            for (int i = 0; i < lenses.arraySize; i++) Rescale(lenses.GetArrayElementAtIndex(i).FindPropertyRelative("_sector"), before, sectors);
-            Rescale(Find("_prismSector"), before, sectors);
-            Rescale(Find("_deflectorSector"), before, sectors);
-            // 폭과 방향은 0이 되면 장치가 사라지므로 켜진 장치는 한 칸 이상 남긴다.
-            if (_stage.HasPrism) Find("_prismSpread").intValue = Mathf.Max(1, PrismSpread * sectors / before);
-            if (_stage.HasDeflector) Find("_exitOffset").intValue = System.Math.Sign(ExitOffset) * Mathf.Max(1, Mathf.Abs(ExitOffset) * sectors / before);
-            End("칸 수");
-        }
-
-        /// <summary>프리즘에서 빛이 벌어지는 칸 수를 spread로 바꾼다. 0이면 프리즘을 없앤다. 발사점과 표적 수도 맞춘다.</summary>
-        internal void SetPrismSpread(int spread)
+        /// <summary>놓인 화살표가 빛을 보내는 쪽을 side로 바꾼다. 1은 시계 방향, -1은 반시계 방향의 옆 칸이다.</summary>
+        internal void SetExitSide(int side)
         {
             Refresh();
-            bool added = PrismSpread == 0 && spread > 0;
-            Find("_prismSpread").intValue = spread;
-            if (added) Find("_prismSector").intValue = FreeSector(RingCount - 1);
-            MatchPieces(RingCount, spread > 0);
-            End("프리즘");
-        }
-
-        /// <summary>화살표가 꺾는 칸 수를 offset으로 바꾼다. 양수는 시계 방향이고 0이면 화살표를 없앤다.</summary>
-        internal void SetExitOffset(int offset)
-        {
-            Refresh();
-            if (ExitOffset == 0 && offset != 0)
-            {
-                int ring = Find("_deflectorRing").intValue = Mathf.Clamp(Find("_deflectorRing").intValue, 0, RingCount - 1);
-                Find("_deflectorSector").intValue = FreeSector(ring);
-            }
-            Find("_exitOffset").intValue = offset;
-            End("화살표");
+            Find("_exitOffset").intValue = side;
+            End("꺾는 방향");
         }
 
         /// <summary>같은 칸에 둘 이상 놓인 자리를 사람이 읽는 글로 모아 반환한다.</summary>
@@ -230,7 +262,6 @@ namespace EyeMaze.EditorTools
             foreach (int wall in _stage.Layout.Ring(ring).Walls)
                 if (_stage.Layout.Wrap(wall) == sector) yield return IrisPuzzlePiece.Wall;
             if (ring < _stage.Layout.NodeCount && _stage.Layout.Wrap(_stage.Layout.Node(ring).Sector) == sector) yield return IrisPuzzlePiece.Emitter;
-            if (_stage.HasPrism && ring == RingCount - 1 && _stage.Layout.Wrap(Find("_prismSector").intValue) == sector) yield return IrisPuzzlePiece.Prism;
             if (_stage.HasDeflector && ring == _stage.DeflectorRing && _stage.Layout.Wrap(Find("_deflectorSector").intValue) == sector) yield return IrisPuzzlePiece.Deflector;
             foreach (IrisLens lens in _stage.Lenses)
                 if (lens.Ring == ring && _stage.Layout.Wrap(lens.Sector) == sector) yield return IrisPuzzlePiece.Lens;
@@ -239,12 +270,12 @@ namespace EyeMaze.EditorTools
         /// <summary>고리 ring에서 비어 있는 첫 칸을 반환한다. 모두 찼으면 0이다.</summary>
         private int FreeSector(int ring) => Enumerable.Range(0, Sectors).FirstOrDefault(sector => !PiecesAt(ring, sector).Any());
 
-        /// <summary>고리 수 rings와 프리즘 여부 prism에 맞게 발사점과 표적 수를 맞춘다. 늘어난 것은 빈 칸에 놓는다.</summary>
-        private void MatchPieces(int rings, bool prism)
+        /// <summary>고리 수 rings에 맞게 발사점과 표적 수를 맞춘다. 늘어난 것은 빈 칸에 놓는다.</summary>
+        private void MatchPieces(int rings)
         {
             SerializedProperty nodes = Find("_layout._nodes");
             int before = nodes.arraySize;
-            nodes.arraySize = prism ? 1 : rings;
+            nodes.arraySize = rings;
             for (int i = before; i < nodes.arraySize; i++)
             {
                 SerializedProperty node = nodes.GetArrayElementAtIndex(i);
@@ -255,23 +286,16 @@ namespace EyeMaze.EditorTools
                 node.FindPropertyRelative("_sector").intValue = i < RingCount ? FreeSector(i) : 0;
             }
             SerializedProperty goals = Find("_goals");
-            int count = prism ? COLORS : rings;
-            var used = Enumerable.Range(0, Mathf.Min(goals.arraySize, count)).Select(i => goals.GetArrayElementAtIndex(i).intValue).ToList();
-            goals.arraySize = count;
-            for (int i = used.Count; i < count; i++)
+            var used = Enumerable.Range(0, Mathf.Min(goals.arraySize, rings)).Select(i => goals.GetArrayElementAtIndex(i).intValue).ToList();
+            goals.arraySize = rings;
+            for (int i = used.Count; i < rings; i++)
             {
                 used.Add(Enumerable.Range(0, Sectors).First(sector => !used.Contains(sector)));
                 goals.GetArrayElementAtIndex(i).intValue = used[i];
             }
             SerializedProperty colors = Find("_goalColors");
-            colors.arraySize = Mathf.Min(colors.arraySize, count);
+            colors.arraySize = Mathf.Min(colors.arraySize, rings);
         }
-
-        /// <summary>칸 수 before의 칸 sector와 가운데 각도가 가장 가까운, 칸 수 after의 칸을 반환한다.</summary>
-        private static int Nearest(int sector, int before, int after) => (2 * sector + 1) * after / (2 * before);
-
-        /// <summary>칸 번호 value를 칸 수 before 기준에서 after 기준의 가장 가까운 칸으로 옮긴다.</summary>
-        private static void Rescale(SerializedProperty value, int before, int after) => value.intValue = Nearest(value.intValue, before, after);
 
         /// <summary>바깥부터 센 index번 고리의 저장값을 반환한다.</summary>
         private SerializedProperty Ring(int index) => Find("_layout._rings").GetArrayElementAtIndex(index);
