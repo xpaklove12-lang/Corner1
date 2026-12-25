@@ -555,20 +555,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "\uAC80\uC548\uC11C.txt"
+    m_Localized: "\uAC80\uC548\uC11C"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "\uC2DC \uCCB4 \uAC80 \uC548 \uC11C<pos=365>\uC81C 03-1111 \uD638\n\n\uC131\uBA85<pos=110>\uBBF8\uC0C1<pos=300>\uC131\uBCC4<pos=390>\uB0A8\n\uBC1C\uACAC
-      \uC77C\uC2DC<pos=110>[date]\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
-      B7 \uAD6C\uC5ED\n\uC2E0\uC7A5<pos=110>172cm<pos=300>\uCCB4\uC911<pos=390>68kg\n\uD608\uC561\uD615<pos=110>O\uD615\n\uC720\uC804\uC790<pos=110>\uBCF8\uBD80\uC5D0
-      \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n\uC791\uC131<pos=110>\uD604\uC7A5
-      \uAC10\uC2DD\uBC18 \uD55C\uC11C\uC9C4<page>\uC0AC\uC778\uACFC \uC758\uACAC\n\n\uC0AC\uB9DD
-      \uCD94\uC815<pos=110>2002. 1. 9. \uBC24 ~ 1. 10. \uC0C8\uBCBD\n\uC0AC\uC778<pos=110>\uB048\uC5D0
-      \uC758\uD55C \uBAA9 \uC878\uB9BC\n\uC190\uBAA9<pos=110>\uC591\uCABD\uC5D0 \uBB36\uC600\uB358
-      \uC790\uAD6D\n\uC758\uACAC<pos=110>\uD0C0\uC0B4. \uC2E0\uC6D0\uC744 \uC54C
-      \uB9CC\uD55C \uC18C\uC9C0\uD488 \uC5C6\uC74C.\n<pos=110>\uC2E4\uC885\uC790
-      \uBA85\uB2E8\uACFC \uB300\uC870 \uBC14\uB78C."
+    m_Localized: "<line-height=8><size=20><color=#1B2D3E>\n<line-height=38><line-height=72><pos=20>\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   \uD604\uC7A5\uAC10\uC2DD\uBC18     \uC0AC\uAC74 03-1111 <pos=710><color=#304B60>\uC81C 1374 \uD638</color>\n<line-height=48><line-height=73><pos=335><size=29><color=#172E4D><b>\uC2DC \uCCB4 \uAC80 \uC548 \uC11C</b></color></size>\n<line-height=32><pos=20><color=#224D70><b>\uAE30\uBCF8 \uC0AC\uD56D</b></color>\n<line-height=30><pos=20><color=#304B60>\uC131\uBA85</color> <pos=170>\uBBF8\uC0C1 <pos=445><color=#304B60>\uC131\uBCC4</color> <pos=595>\uB0A8\n<line-height=30><pos=20><color=#304B60>\uBC1C\uACAC \uC77C\uC2DC</color> <pos=170>[date]\n<line-height=30><pos=20><color=#304B60>\uBC1C\uACAC \uC7A5\uC18C</color> <pos=170>\uD654\uBD09\uB3D9 B7 \uAD6C\uC5ED\n<line-height=30><pos=20><color=#304B60>\uC2E0\uC7A5</color> <pos=170>172cm <pos=445><color=#304B60>\uCCB4\uC911</color> <pos=595>68kg\n<line-height=30><pos=20><color=#304B60>\uD608\uC561\uD615</color> <pos=170>O\uD615\n<line-height=32><pos=20><color=#304B60>\uC720\uC804\uC790</color> <pos=170>\uBCF8\uBD80\uC5D0 \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n<line-height=35><pos=20><color=#224D70><b>\uC0AC\uC778\uACFC \uC758\uACAC</b></color>\n<line-height=37><pos=20><color=#304B60>\uC0AC\uB9DD \uCD94\uC815</color> <pos=170>2002. 1. 9. \uBC24 ~ 1. 10. \uC0C8\uBCBD\n<line-height=37><pos=20><color=#304B60>\uC0AC\uC778</color> <pos=170>\uB048\uC5D0 \uC758\uD55C \uBAA9 \uC878\uB9BC\n<line-height=37><pos=20><color=#304B60>\uC190\uBAA9</color> <pos=170>\uC591\uCABD\uC5D0 \uBB36\uC600\uB358 \uC790\uAD6D\n<line-height=37><pos=20><color=#304B60>\uC758\uACAC</color> <pos=170>\uD0C0\uC0B4. \uC2E0\uC6D0\uC744 \uC54C \uB9CC\uD55C \uC18C\uC9C0\uD488 \uC5C6\uC74C.\n<line-height=42><pos=20><color=#304B60>\uBE44\uACE0</color> <pos=170>\uC2E4\uC885\uC790 \uBA85\uB2E8\uACFC \uB300\uC870 \uBC14\uB78C.\n<pos=20>\uC791\uC131 <pos=570>\uD604\uC7A5 \uAC10\uC2DD\uBC18   \uD55C\uC11C\uC9C4</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049898
@@ -1605,17 +1596,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: "\uC2DC \uCCB4 \uAC80 \uC548 \uC11C<pos=365>\uC81C 03-1112 \uD638\n\n\uC131\uBA85<pos=110>\uBBF8\uC0C1<pos=300>\uC131\uBCC4<pos=390>\uB0A8\n\uBC1C\uACAC
-      \uC77C\uC2DC<pos=110>[date]\n\uBC1C\uACAC \uC7A5\uC18C<pos=110>\uD654\uBD09\uB3D9
-      K6 \uAD6C\uC5ED\n\uC2E0\uC7A5<pos=110>175cm<pos=300>\uCCB4\uC911<pos=390>77kg\n\uD608\uC561\uD615<pos=110>A\uD615\n\uC720\uC804\uC790<pos=110>\uBCF8\uBD80\uC5D0
-      \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n\uC791\uC131<pos=110>\uD604\uC7A5
-      \uAC10\uC2DD\uBC18 \uD55C\uC11C\uC9C4<page>\uC0AC\uC778\uACFC \uC758\uACAC\n\n\uC0AC\uB9DD
-      \uCD94\uC815<pos=110>2002. 1. 11. \uBC24\n\uC0AC\uC778<pos=110>\uB048\uC5D0
-      \uC758\uD55C \uBAA9 \uC878\uB9BC\n\uC190\uBAA9<pos=110>\uC591\uCABD\uC5D0 \uBB36\uC600\uB358
-      \uC790\uAD6D\n\uC637<pos=110>\uC678\uD22C \uC8FC\uBA38\uB2C8\uAC00 \uBAA8\uB450
-      \uBE44\uC5B4 \uC788\uC74C.\n\uC758\uACAC<pos=110>\uD0C0\uC0B4. \uC18C\uC9C0\uD488\uC740
-      \uC870\uC0AC \uC911.\n<pos=110>\uC2E4\uC885\uC790 \uBA85\uB2E8\uACFC \uB300\uC870
-      \uBC14\uB78C."
+    m_Localized: "<line-height=8><size=20><color=#1B2D3E>\n<line-height=38><line-height=72><pos=20>\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   \uD604\uC7A5\uAC10\uC2DD\uBC18     \uC0AC\uAC74 03-1112 <pos=710><color=#304B60>\uC81C 1526 \uD638</color>\n<line-height=48><line-height=73><pos=335><size=29><color=#172E4D><b>\uC2DC \uCCB4 \uAC80 \uC548 \uC11C</b></color></size>\n<line-height=32><pos=20><color=#224D70><b>\uAE30\uBCF8 \uC0AC\uD56D</b></color>\n<line-height=30><pos=20><color=#304B60>\uC131\uBA85</color> <pos=170>\uBBF8\uC0C1 <pos=445><color=#304B60>\uC131\uBCC4</color> <pos=595>\uB0A8\n<line-height=30><pos=20><color=#304B60>\uBC1C\uACAC \uC77C\uC2DC</color> <pos=170>[date]\n<line-height=30><pos=20><color=#304B60>\uBC1C\uACAC \uC7A5\uC18C</color> <pos=170>\uD654\uBD09\uB3D9 K6 \uAD6C\uC5ED\n<line-height=30><pos=20><color=#304B60>\uC2E0\uC7A5</color> <pos=170>175cm <pos=445><color=#304B60>\uCCB4\uC911</color> <pos=595>77kg\n<line-height=30><pos=20><color=#304B60>\uD608\uC561\uD615</color> <pos=170>A\uD615\n<line-height=32><pos=20><color=#304B60>\uC720\uC804\uC790</color> <pos=170>\uBCF8\uBD80\uC5D0 \uB3C4\uCC29\uD55C \uB208\uACFC \uC77C\uCE58\n<line-height=35><pos=20><color=#224D70><b>\uC0AC\uC778\uACFC \uC758\uACAC</b></color>\n<line-height=37><pos=20><color=#304B60>\uC0AC\uB9DD \uCD94\uC815</color> <pos=170>2002. 1. 11. \uBC24\n<line-height=37><pos=20><color=#304B60>\uC0AC\uC778</color> <pos=170>\uB048\uC5D0 \uC758\uD55C \uBAA9 \uC878\uB9BC\n<line-height=37><pos=20><color=#304B60>\uC190\uBAA9</color> <pos=170>\uC591\uCABD\uC5D0 \uBB36\uC600\uB358 \uC790\uAD6D\n<line-height=37><pos=20><color=#304B60>\uC637</color> <pos=170>\uC678\uD22C \uC8FC\uBA38\uB2C8\uAC00 \uBAA8\uB450 \uBE44\uC5B4 \uC788\uC74C.\n<line-height=42><pos=20><color=#304B60>\uC758\uACAC</color> <pos=170>\uD0C0\uC0B4. \uC18C\uC9C0\uD488\uC740 \uC870\uC0AC \uC911. \uC2E4\uC885\uC790 \uBA85\uB2E8\uACFC \uB300\uC870 \uBC14\uB78C.\n<pos=20>\uC791\uC131 <pos=570>\uD604\uC7A5 \uAC10\uC2DD\uBC18   \uD55C\uC11C\uC9C4</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797569
@@ -2022,33 +2003,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 384588322275328
-    m_Localized: "\uC678\uD45C \uC18C\uACAC\uC11C.txt"
+    m_Localized: "\uC678\uD45C \uC18C\uACAC\uC11C"
     m_Metadata:
       m_Items: []
   - m_Id: 384588439715840
-    m_Localized: "\uC678\uD45C \uC18C\uACAC\uC11C<pos=365>\uC81C 03-1111 \uD638\n\uBA38\uB9AC<pos=110>\uB450
-      \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n\uCE58\uC544<pos=110>\uB9C8\uBAA8
-      \uC815\uB3C4\uB85C \uBCF8 \uB098\uC774 28~36\uC138.\n\uC1C4\uACE8<pos=110>\uC548\uCABD
-      \uB05D\uC774 \uC644\uC804\uD788 \uBD99\uC74C.\n<pos=110>\uC11C\uB978 \uBB34\uB835\uC5D0
-      \uB05D\uB098\uB294 \uBCC0\uD654\uC784.\n\uC67C\uC190<pos=110>\uC5C4\uC9C0\uC640
-      \uAC80\uC9C0 \uC548\uCABD\uC5D0 \uB450\uAEBC\uC6B4 \uAD73\uC740\uC0B4.\n\uC624\uB978\uC190<pos=110>\uAD73\uC740\uC0B4
-      \uAC70\uC758 \uC5C6\uC74C. \uC190\uBAA9\uC5D0 \uC2DC\uACC4\uB97C \uCC2C \uC790\uAD6D.\n\uC190\uD1B1<pos=110>\uC591\uC190
-      \uBAA8\uB450 \uBC11\uC5D0 \uAC80\uC740 \uC1F3\uAC00\uB8E8\uAC00 \uB07C\uC5B4
-      \uC788\uC74C.\n\uC624\uB978 \uBB34\uB98E<pos=110>\uC138\uB85C 8cm \uD754\uC801.\n<pos=110>\uBC14\uB298\uB540
-      \uAC04\uACA9\uC774 \uC77C\uC815\uD568. \uC0C9\uC774 \uC605\uC74C.\n\uC67C \uBB34\uB98E<pos=110>\uC4F8\uB9B0
-      \uC0C1\uCC98. \uC544\uBB3C\uC9C0 \uC54A\uC74C."
+    m_Localized: "<line-height=8><size=20><color=#1B2D3E>\n<line-height=38><line-height=72><pos=20>\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   \uD604\uC7A5\uAC10\uC2DD\uBC18     \uC0AC\uAC74 03-1111 <pos=710><color=#304B60>\uC81C 2681 \uD638</color>\n<line-height=55><line-height=74><pos=335><size=29><color=#172E4D><b>\uC678 \uD45C \uC18C \uACAC \uC11C</b></color></size>\n<line-height=48><pos=196><color=#304B60>1. \uBA38\uB9AC</color> <pos=340>\uB450 \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n<line-height=48><pos=196><color=#304B60>2. \uCE58\uC544</color> <pos=340>\uB9C8\uBAA8 \uC815\uB3C4\uB85C \uBCF8 \uB098\uC774 28~36\uC138.\n<line-height=48><pos=196><color=#304B60>3. \uC1C4\uACE8</color> <pos=340>\uC548\uCABD \uB05D\uC774 \uC644\uC804\uD788 \uBD99\uC74C. \uC11C\uB978 \uBB34\uB835\uC5D0 \uB05D\uB098\uB294 \uBCC0\uD654\uC784.\n<line-height=48><pos=196><color=#304B60>4. \uC67C\uC190</color> <pos=340>\uC5C4\uC9C0\uC640 \uAC80\uC9C0 \uC548\uCABD\uC5D0 \uB450\uAEBC\uC6B4 \uAD73\uC740\uC0B4.\n<line-height=48><pos=196><color=#304B60>5. \uC624\uB978\uC190</color> <pos=340>\uAD73\uC740\uC0B4 \uAC70\uC758 \uC5C6\uC74C. \uC190\uBAA9\uC5D0 \uC2DC\uACC4\uB97C \uCC2C \uC790\uAD6D.\n<line-height=60><pos=196><color=#304B60>6. \uC190\uD1B1</color> <pos=340>\uC591\uC190 \uBAA8\uB450 \uBC11\uC5D0 \uAC80\uC740 \uC1F3\uAC00\uB8E8\uAC00 \uB07C\uC5B4 \uC788\uC74C.\n<line-height=72><pos=196><color=#304B60>7. \uC624\uB978 \uBB34\uB98E</color> <pos=340>\uC138\uB85C 8cm \uD754\uC801. \uBC14\uB298\uB540 \uAC04\uACA9\uC774 \uC77C\uC815\uD568. \uC0C9\uC774 \uC605\uC74C.\n<line-height=60><pos=196><color=#304B60>8. \uC67C \uBB34\uB98E</color> <pos=340>\uC4F8\uB9B0 \uC0C1\uCC98. \uC544\uBB3C\uC9C0 \uC54A\uC74C.\n<pos=20>\uAD00\uCC30 \uAE30\uB85D <pos=570>\uD604\uC7A5 \uAC10\uC2DD\uBC18   \uD55C\uC11C\uC9C4</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 384588439715841
-    m_Localized: "\uC678\uD45C \uC18C\uACAC\uC11C<pos=365>\uC81C 03-1112 \uD638\n\uBA38\uB9AC<pos=110>\uB450
-      \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n\uCE58\uC544<pos=110>\uB9C8\uBAA8
-      \uC815\uB3C4\uB85C \uBCF8 \uB098\uC774 40~48\uC138.\n\uBAA9<pos=110>\uC67C\uCABD\uC774
-      \uC624\uB978\uCABD\uBCF4\uB2E4 \uC9D9\uAC8C \uADF8\uC744\uB9BC.\n\uC624\uB978\uC190<pos=110>\uAC00\uC6B4\uB383\uC190\uAC00\uB77D
-      \uCCAB \uB9C8\uB514 \uC606\uC5D0 \uAD73\uC740\uC0B4.\n\uC67C\uC190<pos=110>\uAD73\uC740\uC0B4
-      \uC5C6\uC74C. \uC190\uBAA9\uC5D0 \uC2DC\uACC4\uB97C \uCC2C \uC790\uAD6D.\n\uC67C
-      \uD314\uB69D<pos=110>\uC190\uBC14\uB2E5 \uD06C\uAE30\uB85C \uD53C\uBD80\uAC00
-      \uC6B0\uB458\uD22C\uB458\uD568.\n<pos=110>\uBC14\uB298\uB540 \uC5C6\uC74C.\n\uC624\uB978
-      \uC190\uB4F1<pos=110>\uAE01\uD78C \uC0C1\uCC98. \uC544\uBB3C\uC9C0 \uC54A\uC74C."
+    m_Localized: "<line-height=8><size=20><color=#1B2D3E>\n<line-height=38><line-height=72><pos=20>\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   \uD604\uC7A5\uAC10\uC2DD\uBC18     \uC0AC\uAC74 03-1112 <pos=710><color=#304B60>\uC81C 2943 \uD638</color>\n<line-height=55><line-height=74><pos=335><size=29><color=#172E4D><b>\uC678 \uD45C \uC18C \uACAC \uC11C</b></color></size>\n<line-height=48><pos=196><color=#304B60>1. \uBA38\uB9AC</color> <pos=340>\uB450 \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n<line-height=48><pos=196><color=#304B60>2. \uCE58\uC544</color> <pos=340>\uB9C8\uBAA8 \uC815\uB3C4\uB85C \uBCF8 \uB098\uC774 40~48\uC138.\n<line-height=60><pos=196><color=#304B60>3. \uBAA9</color> <pos=340>\uC67C\uCABD\uC774 \uC624\uB978\uCABD\uBCF4\uB2E4 \uC9D9\uAC8C \uADF8\uC744\uB9BC.\n<line-height=72><pos=196><color=#304B60>4. \uC624\uB978\uC190</color> <pos=340>\uAC00\uC6B4\uB383\uC190\uAC00\uB77D \uCCAB \uB9C8\uB514 \uC606\uC5D0 \uAD73\uC740\uC0B4.\n<line-height=72><pos=196><color=#304B60>5. \uC67C\uC190</color> <pos=340>\uAD73\uC740\uC0B4 \uC5C6\uC74C. \uC190\uBAA9\uC5D0 \uC2DC\uACC4\uB97C \uCC2C \uC790\uAD6D.\n<line-height=72><pos=196><color=#304B60>6. \uC67C \uD314\uB69D</color> <pos=340>\uC190\uBC14\uB2E5 \uD06C\uAE30\uB85C \uD53C\uBD80\uAC00 \uC6B0\uB458\uD22C\uB458\uD568. \uBC14\uB298\uB540 \uC5C6\uC74C.\n<line-height=60><pos=196><color=#304B60>7. \uC624\uB978 \uC190\uB4F1</color> <pos=340>\uAE01\uD78C \uC0C1\uCC98. \uC544\uBB3C\uC9C0 \uC54A\uC74C.\n<pos=20>\uAD00\uCC30 \uAE30\uB85D <pos=570>\uD604\uC7A5 \uAC10\uC2DD\uBC18   \uD55C\uC11C\uC9C4</color></size>"
     m_Metadata:
       m_Items: []
   references:
