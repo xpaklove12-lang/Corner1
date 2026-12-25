@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-44`
+접두어 `CASE` · 다음 번호 `CASE-46`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -393,7 +393,7 @@ flowchart TD
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
-| CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisOverlay.Marble` |
+| CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |

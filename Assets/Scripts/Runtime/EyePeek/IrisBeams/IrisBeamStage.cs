@@ -64,6 +64,9 @@ namespace EyeMaze
         /// <summary>빛의 색을 따지는 판인지</summary>
         internal bool UsesColor => !HasPrism && (_lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
 
+        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다.</summary>
+        internal bool ShootsOutward(int ring) => _layout.Node(ring).Direction == RingFlyDirection.Outward;
+
         /// <summary>칸 sector의 중심 방향을 미로 평면의 단위 벡터로 반환한다.</summary>
         internal Vector2 Direction(float sector) => Shapes.Polar(1f, 90f - (sector + 0.5f) * 360f / _layout.Sectors);
 
@@ -84,6 +87,18 @@ namespace EyeMaze
             float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
+            if (ShootsOutward(sourceRing))
+            {
+                // 가운데를 지나지 않고 자기보다 바깥 고리만 차례로 지난다.
+                for (int ring = sourceRing - 1; ring >= 0; ring--)
+                {
+                    if (visible && HasDeflector && AtDeflector(maze, ring, sector, halfWidth))
+                        return TraceBend(maze, origin, halfWidth, goalRadius);
+                    if (Blocked(maze, ring, sector, halfWidth))
+                        return new IrisBeamPath(origin, direction * maze.RingMidRadius(ring));
+                }
+                return new IrisBeamPath(origin, direction * goalRadius, HasPrism ? -1 : TargetAt(sector));
+            }
             for (int ring = sourceRing + 1; ring < _layout.RingCount; ring++)
             {
                 if (visible && HasPrism && ring == PrismRing &&

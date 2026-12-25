@@ -83,14 +83,15 @@ namespace EyeMaze
                 bool branch = stage.HasPrism && i > 0;
                 Color hue = branch ? Spectrum(i - 1) : ray.Split ? Color.white : ray.Target >= 0 ? Connected : Miss;
                 if (branch && ray.Target < 0) hue.a *= 0.68f;
-                Vector2 start = branch ? ray.Origin : ray.Origin - ray.Origin.normalized * IrisDial.EMITTER_RADIUS;
+                Vector2 ahead = ray.Origin.normalized * IrisDial.EMITTER_RADIUS;
+                Vector2 start = branch ? ray.Origin : stage.ShootsOutward(stage.HasPrism ? 0 : i) ? ray.Origin + ahead : ray.Origin - ahead;
                 if (ray.Bend.HasValue) Beam(start, ray.Bend.Value, hue);
                 Beam(ray.Bend ?? start, ray.End, hue);
                 if (!ray.Split && (ray.Target >= 0 || ray.End.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
                     Contact(ray.End, hue);
             }
             for (int i = 0; i < layout.NodeCount; i++)
-                Emitter(dial.Rays[i].Origin, i == selected);
+                Emitter(dial.Rays[i].Origin, i == selected, stage.ShootsOutward(i));
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
                     Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color);
@@ -242,13 +243,13 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>point에 선택 상태 selected에 맞는 원형 발사점과 동공을 향한 꺾쇠를 그린다.</summary>
-        internal void Emitter(Vector2 point, bool selected)
+        /// <summary>point에 선택 상태 selected에 맞는 원형 발사점과 꺾쇠를 그린다. 꺾쇠는 outward가 참이면 바깥, 거짓이면 동공을 향한다.</summary>
+        internal void Emitter(Vector2 point, bool selected, bool outward)
         {
             const float RADIUS = IrisDial.EMITTER_RADIUS;
             Disc(point, RADIUS, Ink);
             Disc(point, RADIUS * 0.82f, selected ? Connected : Idle);
-            Vector2 direction = -point.normalized;
+            Vector2 direction = outward ? point.normalized : -point.normalized;
             Vector2 side = Vector2.Perpendicular(direction) * (RADIUS * 0.4f);
             Vector2 tip = point + direction * (RADIUS * 0.3f);
             Line(point - direction * 0.012f + side, tip, 0.014f, Ink);

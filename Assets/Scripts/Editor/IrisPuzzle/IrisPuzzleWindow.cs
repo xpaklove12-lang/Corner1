@@ -25,6 +25,7 @@ namespace EyeMaze.EditorTools
             (IrisPuzzlePiece.Deflector, IrisColor.White, "화살표")
         };
         private static readonly string[] LensColors = { "노란색", "파란색" };
+        private static readonly string[] EmitterSides = { "안쪽으로", "바깥쪽으로" };
         private static readonly string[] ExitSides = { "반시계 방향", "시계 방향" };
         private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색" };
         private static readonly Color Good = new Color(0.45f, 0.94f, 0.89f);
@@ -376,6 +377,13 @@ namespace EyeMaze.EditorTools
                 int color = GUILayout.Toolbar((int)_draft.Stage.GoalColor(goal), GoalColors);
                 if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetGoalColor(goal, (IrisColor)color));
             }
+            else if (spot.Piece == IrisPuzzlePiece.Emitter && spot.Ring > 0)
+            {
+                // 가장 바깥 고리에서 바깥으로 쏘면 막을 것이 없어 고르지 않는다.
+                EditorGUI.BeginChangeCheck();
+                int side = GUILayout.Toolbar(_draft.Stage.ShootsOutward(spot.Ring) ? 1 : 0, EmitterSides);
+                if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetOutward(spot.Ring, side == 1));
+            }
             else if (spot.Piece == IrisPuzzlePiece.Deflector)
             {
                 EditorGUI.BeginChangeCheck();
@@ -524,6 +532,7 @@ namespace EyeMaze.EditorTools
             }
             Vector2 center = _draft.Stage.Direction(shown) * radius;
             Vector2 exit = _draft.Stage.Direction(shown + _draft.ExitSide) * IrisDial.GOAL;
+            if (piece == IrisPuzzlePiece.Emitter) exit = _draft.Stage.ShootsOutward(ring) ? center * 2f : Vector2.zero;
             _canvas.Ghost(_dial, piece, color, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
             return null;
         }

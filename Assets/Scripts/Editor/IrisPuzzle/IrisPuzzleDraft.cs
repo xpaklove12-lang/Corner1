@@ -236,6 +236,14 @@ namespace EyeMaze.EditorTools
             End("고리 수");
         }
 
+        /// <summary>고리 ring의 발사점이 쏘는 쪽을 바꾼다. outward가 참이면 바깥, 거짓이면 눈 가운데다.</summary>
+        internal void SetOutward(int ring, bool outward)
+        {
+            Refresh();
+            Find("_layout._nodes").GetArrayElementAtIndex(ring).FindPropertyRelative("_direction").intValue = (int)(outward ? RingFlyDirection.Outward : RingFlyDirection.Inward);
+            End("쏘는 방향");
+        }
+
         /// <summary>놓인 화살표가 빛을 보내는 쪽을 side로 바꾼다. 1은 시계 방향, -1은 반시계 방향의 옆 칸이다.</summary>
         internal void SetExitSide(int side)
         {

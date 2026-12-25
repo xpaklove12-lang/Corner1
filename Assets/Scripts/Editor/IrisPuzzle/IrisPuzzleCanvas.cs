@@ -104,7 +104,7 @@ namespace EyeMaze.EditorTools
             return icon;
         }
 
-        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color는 구슬, hue는 표적, direction은 화살표에만 쓴다.</summary>
+        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color는 구슬, hue는 표적, direction은 화살표와 발사점이 빛을 보내는 방향이다.</summary>
         internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, float radius, float sector, Color hue, Vector2 direction)
         {
             float angle = (sector + 0.5f) * dial.Step;
@@ -140,7 +140,7 @@ namespace EyeMaze.EditorTools
             {
                 case IrisPuzzlePiece.Wall: _painter.Wall(center.magnitude, angle, span); break;
                 case IrisPuzzlePiece.Goal: _painter.Goal(angle, span, hue); break;
-                case IrisPuzzlePiece.Emitter: _painter.Emitter(center, false); break;
+                case IrisPuzzlePiece.Emitter: _painter.Emitter(center, false, Vector2.Dot(center, direction) > 0f); break;
                 case IrisPuzzlePiece.Deflector: _painter.Deflector(center, direction); break;
                 case IrisPuzzlePiece.Lens: _painter.Marble(center, color); break;
             }
