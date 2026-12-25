@@ -462,13 +462,14 @@ namespace EyeMaze
             _station.Resume();
         }
 
-        /// <summary>수정체 파일을 받은 채 인계가 남아 있으면 인계를 마치며 열고, 아니면 열람을 멈추고 판독 렌즈로 간다. 입력값은 없다.</summary>
+        /// <summary>인계가 남아 있으면 메신저를 앞으로 가져오고 수정체 파일을 받은 뒤라면 인계를 마치며 연다. 아니면 열람을 멈추고 판독 렌즈로 간다. 입력값은 없다.</summary>
         internal void OpenScope()
         {
             if (_handover.Pending)
             {
-                // 인계를 마치면 이 메서드가 다시 불려 렌즈로 간다.
-                _handover.Advance();
+                // 인계는 메신저 창이 열려 있어야 진행된다. 인계를 마치면 이 메서드가 다시 불려 렌즈로 간다.
+                OpenMessenger();
+                if (_handover.LensReady) _handover.Advance();
                 return;
             }
             LeaveFiles();
