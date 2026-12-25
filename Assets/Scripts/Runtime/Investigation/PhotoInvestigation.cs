@@ -180,7 +180,7 @@ namespace EyeMaze
             else SetMap(!Mapping);
         }
 
-        /// <summary>open이 참이면 큰 지도와 후보의 시설 기록을, 거짓이면 사진을 연다.</summary>
+        /// <summary>open에 따라 사진 옆에 후보 대조 지도 또는 미리보기 지도를 표시한다.</summary>
         private void SetMap(bool open)
         {
             _workspace.SetActive(open);
@@ -198,8 +198,7 @@ namespace EyeMaze
             CaseDay owner = _reader.Day;
             // 검색하는 동안에는 지금 범위를 칠하는 사진의 글을 보여 준다.
             if (Mapping && _candidates.Photo >= 0) owner = MapDayOf(_candidates.Photo, out photo);
-            // 한 줄에 다 들어가지 않으면 생각과 생각 사이에서만 줄을 바꾼다.
-            _voice.text = _index < 0 ? "" : "<nobr>" + ShotAt(owner, photo).Voice.GetLocalizedString().Replace("\n", "</nobr>   <nobr>") + "</nobr>";
+            _voice.text = _index < 0 ? "" : ShotAt(owner, photo).Voice.GetLocalizedString();
             _mapHint.text = MapHint();
             if (_index < 0)
             {
@@ -221,7 +220,8 @@ namespace EyeMaze
             if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapSearchable);
             if (AllReceived && !MapReady) return _textNeedOther.GetLocalizedString();
             if (!Mapping) return _textExpandHint.GetLocalizedString();
-            return (_reader.SiteFound ? _textMapTitle : MapReady ? _textCandidates : _textMatching).GetLocalizedString();
+            if (_candidates.HasResult && MapReady && !_reader.SiteFound) return _textCandidates.GetLocalizedString();
+            return (_reader.SiteFound ? _textMapTitle : _textMatching).GetLocalizedString();
         }
 
         /// <summary>검색이 다음 사진으로 넘어가면 소리를 내고, 지도를 보는 중이면 그 사진의 축소판을 강조한다. 모든 사진을 칠했으면 보던 눈의 축소판으로 되돌린다.</summary>

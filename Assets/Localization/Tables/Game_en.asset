@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: 'Zoom map  [Enter]'
+    m_Localized: "Compare map  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
@@ -183,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: Hwabong / Click map to zoom
+    m_Localized: "Hwabong / Click map to compare"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982
