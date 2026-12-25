@@ -83,6 +83,14 @@ namespace EyeMaze
             Turning = true;
         }
 
+        /// <summary>고리별 칸 회전량 turns로 모든 고리를 바로 옮기고 소리 없이 광선과 표적을 다시 계산한다.</summary>
+        internal void Place(int[] turns)
+        {
+            for (int i = 0; i < _turns.Length; i++) _turns[i] = _goals[i] = turns[i];
+            Turning = false;
+            Trace();
+        }
+
         /// <summary>경과 시간 delta와 회전 시간 seconds, 감속 지수 power로 움직이는 모든 고리를 갱신하고 광선을 다시 계산한다.</summary>
         internal void Advance(float delta, float seconds, float power)
         {
