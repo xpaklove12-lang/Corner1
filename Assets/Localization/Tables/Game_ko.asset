@@ -2648,9 +2648,6 @@ MonoBehaviour:
     m_Localized: "<line-height=8><size=20><color=#1B2D3E>\n<line-height=38><pos=20>\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80   \uD604\uC7A5\uAC10\uC2DD\uBC18     \uC0AC\uAC74 02-0112 <pos=710><color=#304B60>\uC81C 2943 \uD638</color>\n<line-height=55><pos=335><size=29><color=#172E4D><b>\uC678 \uD45C \uC18C \uACAC \uC11C</b></color></size>\n<line-height=48><pos=196><color=#304B60>1. \uBA38\uB9AC</color> <pos=340>\uB450 \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n<line-height=48><pos=196><color=#304B60>2. \uCE58\uC544</color> <pos=340>\uB9C8\uBAA8 \uC815\uB3C4\uB85C \uBCF8 \uB098\uC774 40~48\uC138.\n<line-height=60><pos=196><color=#304B60>3. \uBAA9</color> <pos=340>\uC67C\uCABD\uC774 \uC624\uB978\uCABD\uBCF4\uB2E4 \uC9D9\uAC8C \uADF8\uC744\uB9BC.\n<line-height=72><pos=196><color=#304B60>4. \uC624\uB978\uC190</color> <pos=340>\uAC00\uC6B4\uB383\uC190\uAC00\uB77D \uCCAB \uB9C8\uB514 \uC606\uC5D0 \uAD73\uC740\uC0B4.\n<line-height=72><pos=196><color=#304B60>5. \uC67C\uC190</color> <pos=340>\uAD73\uC740\uC0B4 \uC5C6\uC74C. \uC190\uBAA9\uC5D0 \uC2DC\uACC4\uB97C \uCC2C \uC790\uAD6D.\n<line-height=72><pos=196><color=#304B60>6. \uC67C \uD314\uB69D</color> <pos=340>\uC190\uBC14\uB2E5 \uD06C\uAE30\uB85C \uD53C\uBD80\uAC00 \uC6B0\uB458\uD22C\uB458\uD568. \uBC14\uB298\uB540 \uC5C6\uC74C.\n<line-height=60><pos=196><color=#304B60>7. \uC624\uB978 \uC190\uB4F1</color> <pos=340>\uAE01\uD78C \uC0C1\uCC98. \uC544\uBB3C\uC9C0 \uC54A\uC74C.\n<pos=20>\uAD00\uCC30 \uAE30\uB85D <pos=570>\uD604\uC7A5 \uAC10\uC2DD\uBC18   \uD55C\uC11C\uC9C4</color></size>"
     m_Metadata:
       m_Items: []
-  references:
-    version: 2
-    RefIds: []
   - m_Id: 341576028893220
     m_Localized: "\uC678\uD45C \uC18C\uACAC\uC11C<pos=365>\uC81C 02-0113 \uD638\n\uBA38\uB9AC<pos=110>\uB450
       \uB208 \uC801\uCD9C\uB428. \uC808\uB2E8\uBA74\uC774 \uACE0\uB974\uACE0 \uB9E4\uB048\uD568.\n\uCE58\uC544<pos=110>\uB9C8\uBAA8
