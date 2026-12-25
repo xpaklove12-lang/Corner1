@@ -1,0 +1,745 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Case03_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b3fed1be48d14018817a858928297c8c, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 340410285010944
+    m_Localized: Carpenter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010945
+    m_Localized: Hairdresser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010946
+    m_Localized: Ko Seonhui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010947
+    m_Localized: Auto shop. Older sister reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010948
+    m_Localized: Kwak Mincheol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010949
+    m_Localized: Left Thursday for an out-of-town site. Coworker reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010950
+    m_Localized: Ku Jahyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010951
+    m_Localized: Makes doors. Daughter reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010952
+    m_Localized: Kim Daeseong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010953
+    m_Localized: Motorcycle shop. Older brother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010954
+    m_Localized: Noh Hyeonji
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010955
+    m_Localized: Builds stage sets. Vanished Friday night. Friend reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010956
+    m_Localized: Park Eunju
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010957
+    m_Localized: Hair salon. Went out Saturday, saying she had evening plans. Younger
+      sister reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010958
+    m_Localized: Bae Jieun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010959
+    m_Localized: Hair salon. Burn on wrist. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010960
+    m_Localized: Seo Giwon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010961
+    m_Localized: Repairs boilers. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010962
+    m_Localized: Shin Miran
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010963
+    m_Localized: Left work Saturday evening. Back tattoo. Coworker reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010964
+    m_Localized: Ahn Sangmin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010965
+    m_Localized: Repairs old houses. Forehead stitches. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010966
+    m_Localized: Yu Sanghun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010967
+    m_Localized: Runs a hair salon. Left the shop at midday Friday. Older sister
+      reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010968
+    m_Localized: Im Hyejin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010969
+    m_Localized: Drives a company taxi. Father reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010970
+    m_Localized: Jang Deoksu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010971
+    m_Localized: Left home Saturday evening. Right thumb tip missing. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010972
+    m_Localized: Cho Hyeonsik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010973
+    m_Localized: Furniture workshop. Went out Saturday, saying he had evening plans.
+      Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010974
+    m_Localized: Ju Soyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010975
+    m_Localized: Hair salon. Arm tattoo. Older brother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010976
+    m_Localized: Choi Yungyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010977
+    m_Localized: Runs a hair salon. Closed since Wednesday. Customer reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010978
+    m_Localized: Tak Yeongsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010979
+    m_Localized: Furniture factory. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010980
+    m_Localized: Hong Misuk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010981
+    m_Localized: Runs a hair salon. Husband reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010982
+    m_Localized: Riverside Tree Nursery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010983
+    m_Localized: Closed for winter, 1 staff / Saplings, plastic greenhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010984
+    m_Localized: Closed Glass Factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010985
+    m_Localized: Closed last year, 0 staff / Sheet glass, glass-roofed store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010986
+    m_Localized: Park Flower Market
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010987
+    m_Localized: Weekends, 4 staff / Potted plants, soil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010988
+    m_Localized: Park Greenhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010989
+    m_Localized: Closed for winter, 0 staff / Flowers, glass greenhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010990
+    m_Localized: Park Mini Golf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010991
+    m_Localized: Closed for winter, 0 staff / Outdoor golf, turf soil storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010992
+    m_Localized: Park Indoor Pool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010993
+    m_Localized: Closed for winter, 0 staff / Swimming, glass roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010994
+    m_Localized: Photo 01 / In sight of the carousel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010995
+    m_Localized: Photo 02 / Where soil is kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010996
+    m_Localized: Photo 01 / Riverbank by the bridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340410285010997
+    m_Localized: Photo 02 / Glass roofs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576024698880
+    m_Localized: MMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893184
+    m_Localized: 'I called Yang Gihun''s wife yesterday.
+
+      Another parcel came
+      this morning. Two eyes.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893185
+    m_Localized: Did he send both eyes this time?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893186
+    m_Localized: 'That''s what we thought.
+
+      Forensics says the DNA doesn''t
+      match. Two people.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893187
+    m_Localized: Two in one night?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893188
+    m_Localized: 'Yes. Side by side in one box.
+
+      The same dirt was on both
+      eyes.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893189
+    m_Localized: Then they must be in the same place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893190
+    m_Localized: 'We think so.
+
+      Each eye holds only two photos. Overlay all
+      four on one map.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893191
+    m_Localized: Send me the lens data.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893192
+    m_Localized: 'Sending two lens files.
+
+      Open either one first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893193
+    m_Localized: 02-0113_Lens_01.opt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893194
+    m_Localized: 02-0114_Lens_01.opt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893195
+    m_Localized: 02-0113, 02-0114 / Dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893196
+    m_Localized: 'Bodies found at {0}.
+
+      Two of them, buried side by side in
+      one pit.
+
+      Forensics will send the reports.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893197
+    m_Localized: 'From   Operations
+
+      Subject   Assignment / [date]
+
+
+      Two
+      new cases have been assigned to you: 02-0113, 02-0114.
+
+      Reply to Kang
+      Yeonsu in Messenger.
+
+      All materials must stay at HQ.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893198
+    m_Localized: 02-0113_Intake.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893199
+    m_Localized: 'The Crow / Special Unit   02-0113, 02-0114
+
+
+      Received   One
+      parcel at HQ, [date] [time]
+
+      Contents   Two human eyes, from different
+      people
+
+      Identity   Both unknown
+
+      Bodies   Not found'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893200
+    m_Localized: Sending the third parcel report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893201
+    m_Localized: '[Major Crimes 2] Parcel report
+
+
+      Received   [date] [time]
+
+      Sender  
+      Not listed
+
+      Prints   None
+
+
+      Same box and string as before.
+
+      Padded
+      with cotton to keep the two eyes side by side.
+
+      Origin unknown.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893202
+    m_Localized: Both lens scans are complete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893203
+    m_Localized: '[Forensics] Cases 02-0113, 02-0114
+
+
+      Two human eyes in parcel.
+      Lenses scanned.
+
+      DNA differs. No match with earlier victims.
+
+      Both
+      removed less than a day ago.
+
+      Same dirt on both.
+
+
+      Compare once
+      the bodies are found.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893206
+    m_Localized: 'Medical examination<pos=365>No. 02-0114
+
+
+      Name<pos=110>Unknown<pos=300>Sex<pos=390>Female
+
+      Found<pos=110>[date]
+
+      Location<pos=110>Hwabong
+      C7
+
+      Height<pos=110>161 cm<pos=300>Weight<pos=390>50 kg
+
+      Blood<pos=110>A
+
+      DNA<pos=110>Matches
+      one eye received at HQ
+
+      Examiner<pos=110>Han Seojin, Forensics<page>Cause
+      and opinion
+
+
+      Death<pos=110>Around 11 PM, Jan 12, 2002
+
+      <pos=110>Later
+      than 02-0113
+
+      Cause<pos=110>Ligature strangulation
+
+      Wrists<pos=110>Restraint
+      marks on both
+
+      Opinion<pos=110>Homicide. Item found with body under examination.
+
+      <pos=110>Check
+      missing persons in Identity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893207
+    m_Localized: 'We found one phone at the bottom of the pit.
+
+      The SIM is
+      broken, so we have no number or subscriber.
+
+      We are recovering the messages
+      left on the phone. Here is the sent folder first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893209
+    m_Localized: Broken phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893210
+    m_Localized: 'Snapped in the middle. The screen stays dark.
+
+      Dirt is packed
+      into the gaps.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893211
+    m_Localized: 'The SIM is in pieces.
+
+      The serial number sticker is scratched
+      out.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893227
+    m_Localized: "Male, teeth 30\u201336"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893228
+    m_Localized: Thick calluses, right palm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893229
+    m_Localized: Watch mark, left wrist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893230
+    m_Localized: Left little fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893231
+    m_Localized: No coat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893232
+    m_Localized: "Female, teeth 24\u201329"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893233
+    m_Localized: Calluses, left thumb and ring finger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893234
+    m_Localized: Watch mark, right wrist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893235
+    m_Localized: Star tattoo, right ankle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893236
+    m_Localized: Stained fingertips, oversized coat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893237
+    m_Localized: Victim 03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893238
+    m_Localized: Victim 04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893239
+    m_Localized: 'Glad I gave my coat away.
+
+      I want to sit here a little longer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893240
+    m_Localized: 'The carousel is still.
+
+      Every ticket booth is shuttered.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893241
+    m_Localized: 'I only meant to make one call.
+
+      Don''t come. Stay there.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893242
+    m_Localized: 'It smells of wet leaves.
+
+      It is January, yet flowers are
+      in bloom.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893243
+    m_Localized: 'The sleeves are so long they hide my hands.
+
+      It must be cold,
+      but all I hear is "I''m fine."'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893244
+    m_Localized: 'Steam rises from a paper cup.
+
+      Now and then a car crosses
+      the bridge.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893245
+    m_Localized: 'You said you''d be right back.
+
+      Are you there?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893246
+    m_Localized: 'Wind leaks in overhead.
+
+      A shard falls and breaks on the
+      floor.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316559970304
+    m_Localized: Phone.jpg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553216
+    m_Localized: Sent.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553217
+    m_Localized: '[Forensics]   Recovered phone messages
+
+
+      Sent messages
+
+      To<pos=110>My
+      other half
+
+
+      1. 11. 19:20<pos=110>Couldn''t hear it over the saw
+
+      1.
+      12. 12:20<pos=110>Got two tickets for 5:40
+
+      1. 12. 15:48<pos=110>One
+      more chair leg to shape then I leave
+
+      1. 12. 22:31<pos=110>Come to the
+      greenhouse.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553218
+    m_Localized: Received.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553219
+    m_Localized: '[Forensics]   Recovered phone messages
+
+
+      Received messages
+
+      From<pos=110>My
+      other half
+
+
+      1. 11. 18:55<pos=110>Why no answer
+
+      1. 12. 12:24<pos=110>Great
+      one more perm customer and I come
+
+      1. 12. 15:51<pos=110>Take your time
+      still scrubbing dye off my hands
+
+      1. 12. 22:12<pos=110>One call you said
+
+      1.
+      12. 22:25<pos=110>Cold out here where are you
+
+      1. 12. 22:33<pos=110>Why
+      did you go there?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 350316572553220
+    m_Localized: 'We recovered the received folder too.
+
+      Only the saved contact
+      name remains.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256657571840
+    m_Localized: Park Bonsai Garden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514880
+    m_Localized: Closed for winter, 1 staff / Bonsai, soil storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514881
+    m_Localized: Park Compost Yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514882
+    m_Localized: Closed for winter, 0 staff / Fallen leaves, compost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514883
+    m_Localized: Hwabong Garden Farm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514884
+    m_Localized: Closed for winter, 2 staff / Vegetables, soil storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514885
+    m_Localized: Park Riding Ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514886
+    m_Localized: Weekends, 5 staff / Horses, sand storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514887
+    m_Localized: Hwabong Landscaping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514888
+    m_Localized: Day shift, 6 staff / Tree planting, soil storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514889
+    m_Localized: Hwabong Pottery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514890
+    m_Localized: Weekends, 2 staff / Clay storage, pottery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514891
+    m_Localized: Park Glass Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514892
+    m_Localized: Closed for winter, 0 staff / Glass craft, glass roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514893
+    m_Localized: Park Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514894
+    m_Localized: Closed for winter, 1 staff / Paintings, glass ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514895
+    m_Localized: Riverside Photo Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514896
+    m_Localized: Closed last year, 0 staff / Portraits, glass ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514897
+    m_Localized: Riverside Tea House
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514898
+    m_Localized: Weekends, 3 staff / Tea, glass roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514899
+    m_Localized: Riverside Aquarium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514900
+    m_Localized: Closed last year, 0 staff / Fish exhibits, glass ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514901
+    m_Localized: Riverside Wedding Hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514902
+    m_Localized: Weekends, 6 staff / Weddings, glass ceiling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514903
+    m_Localized: Riverside Bus Terminal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699514904
+    m_Localized: 2 shifts, 4 staff / Ticket sales, glass roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893221
+    m_Localized: "External findings<pos=365>No. 02-0114\nHead<pos=110>Both eyes removed.
+      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses
+      inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on
+      wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small
+      star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too
+      large. Sleeves cover fingertips."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

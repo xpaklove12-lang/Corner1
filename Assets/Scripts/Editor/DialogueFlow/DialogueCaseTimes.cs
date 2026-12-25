@@ -216,7 +216,7 @@ namespace EyeMaze
         }
 
         /// <summary>저장 전 외부 변경과 game의 대사 갈래별 시각 순서를 살펴보고 첫 오류를 반환한다.</summary>
-        internal string Validate(StringTableCollection game)
+        internal string Validate(DialogueTables game)
         {
             foreach (Edit edit in _edits)
             {
@@ -273,8 +273,8 @@ namespace EyeMaze
         /// <summary>사건 day와 언어 table에 연결된 두 서식의 초안 changes를 사용해 미리보기 일시를 반환한다.</summary>
         internal CaseTime Preview(CaseDay day, StringTable table, DialogueChanges changes, CaseStage stage = CaseStage.Start, string cue = null)
         {
-            long date = table.SharedData.GetEntryFromReference(day.Date.TableEntryReference).Id;
-            long clock = table.SharedData.GetEntryFromReference(day.ClockFormat.TableEntryReference).Id;
+            long date = LocalizationEditorSettings.GetStringTableCollection(day.Date.TableReference).SharedData.GetEntryFromReference(day.Date.TableEntryReference).Id;
+            long clock = LocalizationEditorSettings.GetStringTableCollection(day.ClockFormat.TableReference).SharedData.GetEntryFromReference(day.ClockFormat.TableEntryReference).Id;
             return new CaseTime(Value(day, stage, cue), table.LocaleIdentifier.Code, changes.Text(table, date), changes.Text(table, clock));
         }
 
@@ -312,8 +312,8 @@ namespace EyeMaze
             GUILayout.Space(10);
             GUILayout.Label(current.Number + "   ·   언어별 미리보기", EditorStyles.boldLabel);
             GUILayout.Label("날짜와 시각 서식은 같은 Game 항목을 쓰는 사건에 함께 적용됩니다.");
-            long dateId = tables[0].SharedData.GetEntryFromReference(current.Date.TableEntryReference).Id;
-            long clockId = tables[0].SharedData.GetEntryFromReference(current.ClockFormat.TableEntryReference).Id;
+            long dateId = LocalizationEditorSettings.GetStringTableCollection(current.Date.TableReference).SharedData.GetEntryFromReference(current.Date.TableEntryReference).Id;
+            long clockId = LocalizationEditorSettings.GetStringTableCollection(current.ClockFormat.TableReference).SharedData.GetEntryFromReference(current.ClockFormat.TableEntryReference).Id;
             foreach (StringTable table in tables)
             {
                 using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))

@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Dispatch Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Dispatch
+  m_TableCollectionNameGuidString: c4c08f49954242c79bafb22e3f277f8a
+  m_Entries:
+  - m_Id: 4095049847
+    m_Key: case.dispatched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049860
+    m_Key: case.operation.report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049861
+    m_Key: case.operation.check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049862
+    m_Key: case.operation.agree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049863
+    m_Key: case.operation.standby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049864
+    m_Key: case.operation.order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049865
+    m_Key: case.operation.sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049874
+    m_Key: case.operation.send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049875
+    m_Key: case.operation.deploy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049876
+    m_Key: case.operation.before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049889
+    m_Key: case.operation.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049890
+    m_Key: case.operation.autopsy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049891
+    m_Key: case.operation.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049892
+    m_Key: case.operation.retry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049893
+    m_Key: case.operation.photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049894
+    m_Key: case.operation.removed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050000
+    m_Key: case.chatReceiving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050001
+    m_Key: case.chatWaiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050003
+    m_Key: case.chatCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220874870784
+    m_Key: case.operation.reconsider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403502126231552
+    m_Key: case.operation.await
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403503439048704
+    m_Key: case.operation.departed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439656657612800
+    m_Key: case.dispatch.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75135367671808
+    m_Key: case.chat.moreFiles
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704756410417426
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704756410417426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798126640519

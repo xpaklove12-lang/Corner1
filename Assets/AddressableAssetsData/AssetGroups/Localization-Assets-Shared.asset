@@ -15,8 +15,48 @@ MonoBehaviour:
   m_GroupName: Localization-Assets-Shared
   m_GUID: c293dd508996d6147a19409ee55c3bd4
   m_SerializeEntries:
+  - m_GUID: b99737191ae14f2db51589725b0718eb
+    m_Address: Assets/Localization/Tables/Case01 Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4f41a4536f374bdfa76f018acc6505df
+    m_Address: Assets/Localization/Tables/Case02 Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b3fed1be48d14018817a858928297c8c
+    m_Address: Assets/Localization/Tables/Case03 Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_Address: Assets/Localization/Tables/Desktop Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c4c08f49954242c79bafb22e3f277f8a
+    m_Address: Assets/Localization/Tables/Dispatch Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7b723ba4cc8d4e1fafff58b0e2bee4c6
+    m_Address: Assets/Localization/Tables/Forensic Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4f431574d16bb514a8323c6d18609fdb
     m_Address: Assets/Localization/Tables/Game Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef433d8f5bde4578af08bddad9247b3a
+    m_Address: Assets/Localization/Tables/Investigation Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 713b092922eb48f0a8c88530ed798726
+    m_Address: Assets/Localization/Tables/Title Shared Data.asset
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
