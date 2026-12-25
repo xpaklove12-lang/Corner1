@@ -27,10 +27,13 @@ namespace EyeMaze
             [SerializeField] private Texture2D _sheet;
             [Tooltip("이 장소의 장면과 함께 들리는 소리. 앞의 검은 화면이 시작될 때 한 번 튼다")]
             [SerializeField] private SoundCue _sound;
+            [Tooltip("이 장소의 그림에 든 칸 수. 0이면 아래 그림 설정의 칸 수를 쓴다")]
+            [SerializeField, Min(0)] private int _frameCount;
 
             internal string Block => _block;
             internal Texture2D Sheet => _sheet;
             internal SoundCue Sound => _sound;
+            internal int FrameCount => _frameCount;
         }
 
         [Header("연결")]
@@ -120,8 +123,10 @@ namespace EyeMaze
                     if (_time >= _leadSeconds) Enter(Phase.Show);
                     break;
                 case Phase.Show:
-                    ShowFrame(Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), _frameCount - 1));
-                    if (_time * _framesPerSecond >= _frameCount) Enter(Phase.Tail);
+                    // 장소마다 장면 길이가 달라 그 장소의 칸 수까지만 넘긴다.
+                    int frameCount = PlayingFrameCount();
+                    ShowFrame(Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), frameCount - 1));
+                    if (_time * _framesPerSecond >= frameCount) Enter(Phase.Tail);
                     break;
                 case Phase.Tail:
                     if (_time >= _tailSeconds) Enter(Phase.Return);
@@ -220,6 +225,15 @@ namespace EyeMaze
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
             _screen.enabled = false;
+        }
+
+        /// <summary>
+        /// 지금 재생하는 그림에 든 칸 수를 돌려준다.
+        /// _place에 칸 수가 적혀 있으면 그 값을, 없으면 _frameCount를 사용하며, 상태는 바꾸지 않는다.
+        /// </summary>
+        private int PlayingFrameCount()
+        {
+            return _place != null && _place.FrameCount > 0 ? _place.FrameCount : _frameCount;
         }
 
         /// <summary>
