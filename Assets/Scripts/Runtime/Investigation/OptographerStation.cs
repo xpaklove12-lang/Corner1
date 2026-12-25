@@ -66,6 +66,8 @@ namespace EyeMaze
         internal bool DesktopReady => _screenInput.enabled;
         // 자리에 가만히 앉아 책상을 보고 있는지 알려 주는 프로퍼티 추가
         internal bool AtSeat => _current == View.Seat && _destination == View.Seat;
+        // 렌즈로 다가가기 시작한 때부터 판독과 기억 장면이 끝날 때까지인지 알려 주는 프로퍼티 추가
+        internal bool Reading => _puzzle.Busy || (_approachLens && _current != _destination);
 
         void Awake()
         {

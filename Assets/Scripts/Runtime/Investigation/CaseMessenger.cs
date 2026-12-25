@@ -650,6 +650,12 @@ namespace EyeMaze
                 if (Current == thread && InFront) return;
                 thread.Unread++;
                 RefreshContacts();
+                // 판독하는 동안 받은 글은 안 읽은 수만 늘리고, 떠 있던 알림도 내린다.
+                if (_feed.Quiet)
+                {
+                    _desktop.Alert.Hide();
+                    return;
+                }
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
                 if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;

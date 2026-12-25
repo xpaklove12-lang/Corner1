@@ -19195,6 +19195,7 @@ MonoBehaviour:
   _firstDelay: 0.55
   _interval: 0.38
   _perCharacter: 0.026
+  _station: {fileID: 817630173}
 --- !u!114 &817630176
 MonoBehaviour:
   m_ObjectHideFlags: 0
