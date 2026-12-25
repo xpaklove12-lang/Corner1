@@ -200,6 +200,12 @@ namespace EyeMaze
             GameSound.Play(SoundCue.GlimpseFocus);
         }
 
+        /// <summary>기억이 떠오르기 전에 seconds초에 걸쳐 바탕 소리를 기억 장면의 크기까지 먼저 가라앉힌다.</summary>
+        internal void QuietEarly(float seconds) => GameSound.HushLoops(_soundLevel, seconds);
+
+        /// <summary>기억이 떠오르기 전에 렌즈를 떠났을 때 먼저 가라앉힌 바탕 소리를 되돌린다.</summary>
+        internal void RestoreSound() => GameSound.HushLoops(1f, _soundReturnSeconds);
+
         /// <summary>글이 남아 있으면 모두 보여 주고, 다 나왔으면 광경을 놓아 준다.</summary>
         private void Continue()
         {

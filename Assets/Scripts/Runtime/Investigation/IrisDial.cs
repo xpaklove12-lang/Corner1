@@ -29,6 +29,8 @@ namespace EyeMaze
         private bool _split;
         private bool _chimed;
         private bool _rushing;
+        // 맞춘 빛을 동공으로 모으기로 한 시각
+        private float _gatheredAt = float.PositiveInfinity;
 
         internal bool Turning { get; private set; }
 
@@ -39,6 +41,11 @@ namespace EyeMaze
         internal int RayCount { get; private set; }
         internal bool Complete => Array.IndexOf(Lit, false) < 0;
         internal float Step => 360f / Stage.Layout.Sectors;
+        /// <summary>빛을 모으기로 한 뒤 지난 시간(초). 모으지 않는 판이면 0보다 작다.</summary>
+        internal float GatherAge => Time.unscaledTime - _gatheredAt;
+
+        /// <summary>지금 시각을 기록해 맞춘 빛이 동공으로 모이기 시작하게 한다.</summary>
+        internal void Gather() => _gatheredAt = Time.unscaledTime;
 
         /// <summary>stage의 시작 회전값과 표적 수로 판과 광선 버퍼를 초기화한다.</summary>
         internal IrisDial(IrisBeamStage stage)

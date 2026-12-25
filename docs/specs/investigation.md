@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-46`
+접두어 `CASE` · 다음 번호 `CASE-47`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -288,6 +288,14 @@ flowchart TD
 - 아직 받지 않은 사진은 보이지 않는다.
 - 끝난 뒤 처음부터 다시 풀 때는 사진 창을 열지 않고 다음 판으로 넘어간다.
 
+### 풀린 빛이 동공으로 모이기 (CASE-46)
+
+판을 풀면 완성된 모습이 잠깐 보인 뒤, 맞춘 빛이 바깥에서 안쪽으로 모여 동공 속 한 점으로 사라진다. 빛이 사라질 때 화면이 어두워지고 기억이 시작된다.
+
+- 갈라진 빛은 제 색으로 모이고, 꺾인 빛은 꺾인 길을 따라 모인다.
+- 빛이 모이는 동안 방 소리도 함께 가라앉는다. 도중에 Esc로 렌즈를 떠나면 방 소리가 원래 크기로 돌아온다.
+- 끝난 뒤 다시 푸는 판에서는 나오지 않는다.
+
 ### 마음의 소리 (CASE-19)
 
 판을 풀면 렌즈가 어두워지고 받은 사진의 광경이 둥근 렌즈 안에 흐릿하게 떠올라 또렷해진다. 광경이 살짝 어두워지며 눈 주인의 그 순간 생각이 한 글자씩 나온다. 생각이 모두 한 번씩 나오면 광경 아래에 조사 글이 적힌다.
@@ -423,6 +431,7 @@ flowchart TD
 | CASE-42 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
 | CASE-43 | `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
 | CASE-44 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
+| CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
