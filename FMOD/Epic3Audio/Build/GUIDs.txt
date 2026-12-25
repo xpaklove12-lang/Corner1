@@ -33,6 +33,7 @@
 {4d15844b-3f1f-4ce2-bf08-16a69ef149eb} event:/AMB/ScopeTone
 {08824820-c246-461a-8f00-55d96b4f66b2} event:/BGM/Investigation
 {3b29da2f-39f3-45a3-a965-89de4ca5a399} event:/BGM/Office
+{6ebfba27-9438-4fe7-bf29-561744242d62} event:/SFX/CaseTaken
 {8bc6f4cf-52b8-49a9-85a8-25b45915c0c5} event:/SFX/DispatchB2
 {49f21d8b-07e5-49c4-a5ea-629695478332} event:/SFX/DispatchB3
 {34ca0120-2d02-4bd9-b457-85d4105840b2} event:/SFX/DispatchB5

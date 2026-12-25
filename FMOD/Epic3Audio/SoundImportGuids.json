@@ -2201,6 +2201,94 @@
             "_guid": "{a0c4b5cc-0c55-44e4-bb3e-66d23b49a6ec}"
         },
         {
+            "_key": "SFX/CaseTaken:audiofile",
+            "_guid": "{6d9058be-befb-4141-a32b-f81bf0fb9bb5}"
+        },
+        {
+            "_key": "SFX/CaseTaken:autoprops",
+            "_guid": "{5e3ef933-35e0-4ca5-8440-5a9db127e5f7}"
+        },
+        {
+            "_key": "SFX/CaseTaken:event",
+            "_guid": "{6ebfba27-9438-4fe7-bf29-561744242d62}"
+        },
+        {
+            "_key": "SFX/CaseTaken:grouptrack",
+            "_guid": "{1a3122ba-7ba8-4a5f-b075-3bd8503009d6}"
+        },
+        {
+            "_key": "SFX/CaseTaken:in_chain",
+            "_guid": "{d6996a36-ac51-47ee-9088-6681fee1ff53}"
+        },
+        {
+            "_key": "SFX/CaseTaken:in_fader",
+            "_guid": "{706ace42-1103-449b-8e99-f17fb0644835}"
+        },
+        {
+            "_key": "SFX/CaseTaken:in_panner",
+            "_guid": "{eba0d0ef-0c8d-4f0f-9ea5-8e55ed80ab22}"
+        },
+        {
+            "_key": "SFX/CaseTaken:loopregion",
+            "_guid": "{27ba99d0-a711-45b2-926b-17e0056666d7}"
+        },
+        {
+            "_key": "SFX/CaseTaken:markertrack",
+            "_guid": "{d46a78ea-5ec8-473c-a300-4cffbbe4e2da}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mastertrack",
+            "_guid": "{afe9e81b-ae50-42f8-8a43-61855cc1ad78}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mg_chain",
+            "_guid": "{7c04d2a0-7fab-4e23-bc92-7d0313064b4a}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mg_fader",
+            "_guid": "{d085c34f-0a5d-45ef-b554-8d9e79d0cfc9}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mg_panner",
+            "_guid": "{b0719377-4458-439f-8298-2e357f8a326f}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mixer",
+            "_guid": "{1f7564ce-4dee-4426-a251-e377f20fd0f6}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mixergroup",
+            "_guid": "{27cefa2e-63c3-4383-ae18-a1d18766ade3}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mixerinput",
+            "_guid": "{6041eb25-8c57-4c92-8387-1f3846cc02b2}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mixermaster",
+            "_guid": "{7e3c98a3-fe8e-4572-b7df-ed62543e1f0f}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mm_chain",
+            "_guid": "{10b86da4-e6bf-45ef-b87f-dbb8c29df061}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mm_fader",
+            "_guid": "{f9c3d30d-b3f4-4289-9659-64c357313dd8}"
+        },
+        {
+            "_key": "SFX/CaseTaken:mm_panner",
+            "_guid": "{89718ef2-30a2-4005-b886-f6a1bfec28e3}"
+        },
+        {
+            "_key": "SFX/CaseTaken:sound",
+            "_guid": "{ee12b5ba-27a0-47c1-9420-a754a677254a}"
+        },
+        {
+            "_key": "SFX/CaseTaken:timeline",
+            "_guid": "{dd7bea26-0d49-4f5d-a5d4-414266df6acb}"
+        },
+        {
             "_key": "SFX/DispatchB2:audiofile",
             "_guid": "{6c1cf055-411a-4d2a-b3c6-10bc9a39ddfd}"
         },

@@ -197,5 +197,7 @@ namespace EyeMaze
         ScopeClose,
         /// <summary>수사 사진 창: 새로 받은 사진의 어긋난 숫자 줄이 미끄러져 와 제자리에 붙는다</summary>
         PhotoAlign,
+        /// <summary>수사 제외 장면: 손이 기록철을 끌고 나가고 볼펜이 남은 뒤 문이 닫힐 때까지의 소리</summary>
+        CaseTaken,
     }
 }
