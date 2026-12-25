@@ -862,7 +862,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049779
       m_Key: 
@@ -1040,7 +1040,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000014
       m_Key: 
@@ -1218,7 +1218,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000015
       m_Key: 
@@ -1789,7 +1789,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000017
       m_Key: 
@@ -3316,7 +3316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000020
       m_Key: 
@@ -4241,7 +4241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000021
       m_Key: 
@@ -4814,7 +4814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseMessenger
   _textSend:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000016
       m_Key: 
@@ -4832,7 +4832,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textChatWaiting:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
     m_TableEntryReference:
       m_KeyId: 4095050001
       m_Key: 
@@ -4841,7 +4841,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBriefEnter:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049771
       m_Key: 
@@ -4850,7 +4850,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBriefNext:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049772
       m_Key: 
@@ -4859,7 +4859,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBriefSend:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049770
       m_Key: 
@@ -4868,7 +4868,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textFiles:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 4090855479
       m_Key: 
@@ -4877,7 +4877,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBriefTarget:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049778
       m_Key: 
@@ -4904,7 +4904,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textBriefOpen:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049774
       m_Key: 
@@ -4931,7 +4931,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textChatCount:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
     m_TableEntryReference:
       m_KeyId: 4095050003
       m_Key: 
@@ -4940,7 +4940,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textContacts0:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000025
       m_Key: 
@@ -4985,7 +4985,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _textMoreFiles:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
     m_TableEntryReference:
       m_KeyId: 75135367671808
       m_Key: 
@@ -5416,7 +5416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000024
       m_Key: 
@@ -5731,7 +5731,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000026
       m_Key: 
@@ -6447,7 +6447,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000029
       m_Key: 
@@ -7093,7 +7093,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000031
       m_Key: 
@@ -7524,7 +7524,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
   m_StringReference:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000033
       m_Key: 
@@ -8698,7 +8698,7 @@ MonoBehaviour:
   _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
   _key:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 85000000000022
       m_Key: 

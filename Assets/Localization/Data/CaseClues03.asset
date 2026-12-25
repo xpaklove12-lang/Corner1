@@ -17,7 +17,7 @@ MonoBehaviour:
     _condition: 
     _titleKey:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
       m_TableEntryReference:
         m_KeyId: 341576028893237
         m_Key: 
@@ -46,7 +46,7 @@ MonoBehaviour:
     _condition: 
     _titleKey:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4099244152
         m_Key: 
@@ -55,7 +55,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _textKey:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4099244153
         m_Key: 

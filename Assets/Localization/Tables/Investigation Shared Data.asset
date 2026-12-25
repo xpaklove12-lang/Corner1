@@ -1,0 +1,298 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Investigation Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Investigation
+  m_TableCollectionNameGuidString: ef433d8f5bde4578af08bddad9247b3a
+  m_Entries:
+  - m_Id: 4095049898
+    m_Key: case.identity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049899
+    m_Key: case.identity.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049900
+    m_Key: case.identity.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049901
+    m_Key: case.identity.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049902
+    m_Key: case.identity.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049903
+    m_Key: case.identity.body0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049904
+    m_Key: case.identity.body1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049905
+    m_Key: case.identity.body2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095058190
+    m_Key: case.identity.handover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049906
+    m_Key: case.identity.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049907
+    m_Key: case.identity.many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049908
+    m_Key: case.identity.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049909
+    m_Key: case.identity.noPhoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049910
+    m_Key: case.identity.noAutopsy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049911
+    m_Key: case.identity.person
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049912
+    m_Key: case.roster.job0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049913
+    m_Key: case.roster.job1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049914
+    m_Key: case.roster.job2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049915
+    m_Key: case.roster.job3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049916
+    m_Key: case.roster.job4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049917
+    m_Key: case.roster.job5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049918
+    m_Key: case.roster.age0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049919
+    m_Key: case.roster.age1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049920
+    m_Key: case.roster.age2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049921
+    m_Key: case.roster.age3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049922
+    m_Key: case.roster.hand0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049923
+    m_Key: case.roster.hand1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049924
+    m_Key: case.roster.feature0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049925
+    m_Key: case.roster.feature1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049926
+    m_Key: case.roster.feature2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049927
+    m_Key: case.roster.feature3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049976
+    m_Key: case.identity.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049977
+    m_Key: case.identity.wait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049978
+    m_Key: case.identity.body3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049979
+    m_Key: case.identity.body4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050022
+    m_Key: scene.eyereader.job.0
+    m_Metadata:
+      m_Items:
+      - rid: 5720552795593244847
+  - m_Id: 4095050026
+    m_Key: scene.eyereader.search.0
+    m_Metadata:
+      m_Items:
+      - rid: 5720552795593244851
+  - m_Id: 4095050029
+    m_Key: scene.eyereader.approved.0
+    m_Metadata:
+      m_Items:
+      - rid: 5720552795593244854
+  - m_Id: 4095050033
+    m_Key: scene.eyereader.hand.0
+    m_Metadata:
+      m_Items:
+      - rid: 5720552795593244858
+  - m_Id: 4095050036
+    m_Key: scene.eyereader.body.0
+    m_Metadata:
+      m_Items:
+      - rid: 5720552795593244861
+  - m_Id: 10220912619531
+    m_Key: case.matching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619534
+    m_Key: case.searched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619547
+    m_Key: case.search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619548
+    m_Key: case.searchProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619549
+    m_Key: case.matchReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619550
+    m_Key: case.matchRunning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091584
+    m_Key: case.range0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091585
+    m_Key: case.range1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091586
+    m_Key: case.range2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74725717815296
+    m_Key: case.roster.gender0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74725797507072
+    m_Key: case.roster.gender1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649682059264
+    m_Key: case.identity.jobWait
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649728196608
+    m_Key: case.identity.matching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649728196609
+    m_Key: case.identity.jobs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000000
+    m_Key: case.identity.extract
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000001
+    m_Key: case.device.ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000002
+    m_Key: case.device.progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000005
+    m_Key: case.device.brand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280963
+    m_Key: case.identity.taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86240878030848
+    m_Key: case.identity.few
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704756410417426
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704756410417426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798126640519
+    - rid: 5720552795593244847
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "context=\uAE30\uACC4\uB208 \uD310\uB3C5\uAE30 (EyeDelivery)/\uC0AC\uB78C
+          \uC815\uBCF4 \xB7 \uC9C1\uC5C5\n"
+    - rid: 5720552795593244851
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "context=\uAE30\uACC4\uB208 \uD310\uB3C5\uAE30 (EyeDelivery)/\uBA85\uB2E8
+          \xB7 \uAC80\uC0C9 \uBC84\uD2BC\n"
+    - rid: 5720552795593244854
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "context=\uAE30\uACC4\uB208 \uD310\uB3C5\uAE30 (EyeDelivery)/\uC774\uB984
+          \uD310\uC815 \xB7 \uB9DE\uC740 \uC774\uB984\uC744 \uC785\uB825\uD568\n"
+    - rid: 5720552795593244858
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "context=\uAE30\uACC4\uB208 \uD310\uB3C5\uAE30 (EyeDelivery)/\uBA85\uB2E8
+          \xB7 \uCE74\uD14C\uACE0\uB9AC \uC774\uB984\n"
+    - rid: 5720552795593244861
+      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_CommentText: "context=\uAE30\uACC4\uB208 \uD310\uB3C5\uAE30 (EyeDelivery)/\uBA85\uB2E8
+          \xB7 \uCE74\uD14C\uACE0\uB9AC \uC774\uB984\n"

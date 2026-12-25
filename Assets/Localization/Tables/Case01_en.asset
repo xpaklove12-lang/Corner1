@@ -1,0 +1,499 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Case01_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: b99737191ae14f2db51589725b0718eb, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4090855486
+    m_Localized: 'From   Operations
+
+      Subject   Assignment / [date]
+
+
+      A
+      case has been assigned to you.
+
+      Reply to Kang Yeonsu in Messenger.
+
+      All
+      materials must stay at HQ.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855500
+    m_Localized: Sending the parcel report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855501
+    m_Localized: Parcel_Report.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855502
+    m_Localized: '[Major Crimes 2] Parcel report
+
+
+      Received   [date] [time]
+
+      Sender  
+      Not listed
+
+      Prints   None
+
+
+      Origin unknown.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049729
+    m_Localized: Lens scan complete.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049730
+    m_Localized: Forensic_Findings.txt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049731
+    m_Localized: '[Forensics] Case 02-0111
+
+
+      Human eye in parcel. Lens scanned.
+
+      DNA
+      collected. No match.
+
+
+      Compare once the body is found.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049758
+    m_Localized: 'Kang Yeonsu, Special Investigations.
+
+      Are you the new investigator?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049759
+    m_Localized: Yes. Today is my first day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049760
+    m_Localized: 'A parcel came to HQ this morning.
+
+      There was a human eye
+      inside.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049761
+    m_Localized: Who sent it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049762
+    m_Localized: 'The Crow.
+
+      A serial killer who gouges out both eyes of each
+      victim.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049763
+    m_Localized: Where's the body?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049764
+    m_Localized: 'We haven''t found it.
+
+      We don''t even know whose eye this
+      is.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049765
+    m_Localized: So all we have is the eye.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049766
+    m_Localized: 'Use the Optographer to read what the eye saw.
+
+      You''ll recover
+      three photos.
+
+      Find where the body is.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049767
+    m_Localized: Send me the lens data.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049768
+    m_Localized: 'Sending the lens file.
+
+      Open the file to start scanning.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049769
+    m_Localized: 02-0111_Lens_01.opt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049770
+    m_Localized: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049771
+    m_Localized: Enter   Reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049772
+    m_Localized: Next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049774
+    m_Localized: Enter   Scan lens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049778
+    m_Localized: Lens 01 / Open in Optographer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049779
+    m_Localized: Kang Yeonsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049879
+    m_Localized: 'The Crow / Special Unit   02-0111
+
+
+      Received   Parcel at
+      HQ, [date] [time]
+
+      Contents   Human eye
+
+      Identity   Unknown
+
+      Body  
+      Not found'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049928
+    m_Localized: Kang Dohyeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049929
+    m_Localized: Construction. Lived alone. Landlord reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049930
+    m_Localized: Kwon Taesik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049931
+    m_Localized: Truck driver. Arm tattoo. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049932
+    m_Localized: Kim Sangu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049933
+    m_Localized: Construction. Right knee surgery. Older sister reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049934
+    m_Localized: Noh Jaehun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049935
+    m_Localized: Auto shop. Right knee surgery. Younger sister reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049936
+    m_Localized: Ryu Jihyeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049937
+    m_Localized: Middle school. Back tattoo. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049938
+    m_Localized: Mun Gyeongsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049939
+    m_Localized: Shipyard. Near retirement. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049940
+    m_Localized: Park Jinsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049941
+    m_Localized: Shipyard. Shoulder surgery. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049942
+    m_Localized: Bae Seongcheol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049943
+    m_Localized: Shipyard. Right knee surgery. Son reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049944
+    m_Localized: Baek Seungu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049945
+    m_Localized: Construction. Shoulder tattoo. Friend reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049946
+    m_Localized: Seo Dongman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049947
+    m_Localized: Shipyard hoist operator. Daughter reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049948
+    m_Localized: Song Miyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049949
+    m_Localized: Shipyard. Left knee surgery. Daughter reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049950
+    m_Localized: Shin Donghyeok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049951
+    m_Localized: Shipyard. Forehead stitches. Older brother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049952
+    m_Localized: Oh Byeonghui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049953
+    m_Localized: Bus depot. Right knee surgery. Husband reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049954
+    m_Localized: Yu Jimin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049955
+    m_Localized: Ironworks. Burn on arm. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049956
+    m_Localized: Yun Taeho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049957
+    m_Localized: Shipyard. Right knee surgery two years ago. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049958
+    m_Localized: Lee Juyeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049959
+    m_Localized: Math tutor. Right knee surgery. Father reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049960
+    m_Localized: Im Jeongho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049961
+    m_Localized: Shipyard. Neck burn. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049962
+    m_Localized: Jang Minseok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049963
+    m_Localized: Shipyard. Left knee surgery. Mother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049964
+    m_Localized: Jeong Haesuk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049965
+    m_Localized: Shipyard engine repair. Son reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049966
+    m_Localized: Cho Seonggyun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049967
+    m_Localized: Construction. Left knee surgery. Wife reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049968
+    m_Localized: Choi Yeonggil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049969
+    m_Localized: Shipyard. Appendix removed. Older brother reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049970
+    m_Localized: Han Gisuk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049971
+    m_Localized: Taxi driver. Coworker reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049972
+    m_Localized: Heo Junyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049973
+    m_Localized: Auto shop. Father reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049974
+    m_Localized: Hwang Ingyeong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049975
+    m_Localized: Construction. Back surgery. Husband reported.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4099244150
+    m_Localized: Victim 01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4099244152
+    m_Localized: Dispatch log
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4099244153
+    m_Localized: 'The body was found
+
+      at the selected site.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619546
+    m_Localized: Closed last year, 0 staff / Ship lifts, gas cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619545
+    m_Localized: Daeseong Shipbreakers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619544
+    m_Localized: 2 shifts, 30 staff / Passengers, boat storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619543
+    m_Localized: Riverside Pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619542
+    m_Localized: 3 shifts, 60 staff / Ship lifts, gas cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619541
+    m_Localized: Hwabong Ship Repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619540
+    m_Localized: 3 shifts, 80 staff / Car lifts, gas cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619539
+    m_Localized: Hwabong Auto Repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619538
+    m_Localized: Day shift, 2 staff / Hull repair, gas cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619537
+    m_Localized: Riverside Boat Repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619536
+    m_Localized: 2 shifts, 45 staff / Unloading, cold storage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619535
+    m_Localized: Hwabong Fish Depot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619532
+    m_Localized: Matches / Choose one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619530
+    m_Localized: Enter   Open photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619529
+    m_Localized: Enter   Show all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619528
+    m_Localized: 'Who are you?
+
+      This area is staff only.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619527
+    m_Localized: 'Is everyone gone? It''s so quiet.
+
+      I just heard footsteps.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619526
+    m_Localized: 'After today I get a break.
+
+      I''ll sit a little longer.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619525
+    m_Localized: 'The pressure gauge needle trembles.
+
+      A scorched glove lies
+      beside it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619524
+    m_Localized: 'A thick rope pulls taut.
+
+      The floor is wet. It smells fishy.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619523
+    m_Localized: 'Rows of benches.
+
+      A shift bell rings, followed by a rush
+      of footsteps.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 56524434944000
+    m_Localized: MMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776958976
+    m_Localized: Too many sites.
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

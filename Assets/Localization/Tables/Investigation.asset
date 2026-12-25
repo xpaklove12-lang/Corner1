@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Investigation
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: ef433d8f5bde4578af08bddad9247b3a, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 545c4f3b46d94293b92c9ac45d97c17b, type: 2}
+  - {fileID: 11400000, guid: a9ccfb62aa9741ab9c06e81119a6b937, type: 2}
+  - {fileID: 11400000, guid: 2193d5b7d9ce47a08e7d28c6c1cbde05, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []

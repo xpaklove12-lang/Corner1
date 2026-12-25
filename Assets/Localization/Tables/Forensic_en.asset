@@ -1,0 +1,141 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Forensic_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 7b723ba4cc8d4e1fafff58b0e2bee4c6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4095049895
+    m_Localized: 'Sending the exam report and external findings.
+
+      Cross-check
+      the missing persons list in Identity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049896
+    m_Localized: "Exam"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049897
+    m_Localized: 'Medical examination<pos=365>No. 1374
+
+
+      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
+
+      Found<pos=110>[date]
+
+      Location<pos=110>Hwabong
+      B7
+
+      Condition<pos=110>Wrapped in industrial plastic.
+
+      Height<pos=110>172
+      cm<pos=300>Weight<pos=390>68 kg
+
+      Blood<pos=110>O
+
+      DNA<pos=110>Matches
+      eye received at HQ
+
+      Examiner<pos=110>Han Seojin, Forensics<page>Cause
+      and opinion
+
+
+      Death<pos=110>Night of Jan 9 to dawn Jan 10, 2002
+
+      Cause<pos=110>Ligature
+      strangulation
+
+      Wrists<pos=110>Restraint marks on both
+
+      Opinion<pos=110>Homicide.
+      No personal ID found.
+
+      <pos=110>Check missing persons in Identity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893204
+    m_Localized: 'Sending two exam reports, each with external findings.
+
+      I
+      will contact you about the item found with them once we finish examining it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893205
+    m_Localized: 'Medical examination<pos=365>No. 02-0113
+
+
+      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
+
+      Found<pos=110>[date]
+
+      Location<pos=110>Hwabong
+      C7
+
+      Height<pos=110>174 cm<pos=300>Weight<pos=390>66 kg
+
+      Blood<pos=110>B
+
+      DNA<pos=110>Matches
+      one eye received at HQ
+
+      Examiner<pos=110>Han Seojin, Forensics<page>Cause
+      and opinion
+
+
+      Death<pos=110>Before 10 PM, Jan 12, 2002
+
+      Cause<pos=110>Ligature
+      strangulation
+
+      Wrists<pos=110>Restraint marks on both
+
+      Opinion<pos=110>Homicide.
+      Item found with body under examination.
+
+      <pos=110>Check missing persons
+      in Identity.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588322275328
+    m_Localized: External findings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715840
+    m_Localized: "External findings<pos=365>No. 2681\nHead<pos=110>Both eyes removed.
+      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
+      end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
+      calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
+      on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight
+      knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft
+      knee<pos=110>Unhealed abrasion."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893220
+    m_Localized: "External findings<pos=365>No. 02-0113\nHead<pos=110>Both eyes removed.
+      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick
+      calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long
+      ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt
+      and trousers. No coat."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193686530797568
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []
