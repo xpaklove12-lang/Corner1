@@ -43,6 +43,12 @@ namespace EyeMaze
         [SerializeField, Min(0.05f)] private float _turnGlideSeconds = 0.28f;
         [SerializeField, Min(1f)] private float _turnEasePower = 3f;
         [SerializeField, Min(0.1f)] private float _passDelay = 1.4f;
+        // 사진을 받는 판이 풀린 뒤 기억이 시작되기까지의 시간. 빛이 동공으로 들어갈 때 화면이 어두워지게 맞춘다
+        [SerializeField, Min(0.1f)] private float _memoryDelay = 0.68f;
+        // 고리가 이보다 빠르게(초당 칸 수) 도는 동안에는 표적이 새로 켜지지 않는다
+        [SerializeField, Min(0.5f)] private float _litSpeedLimit = 5f;
+        // 고리를 잡고 있는 동안 나는 표적 확인음의 크기 배율
+        [SerializeField, Range(0f, 1f)] private float _heldChimeVolume = 0.6f;
         private readonly CaseStates<Reading> _readings = new CaseStates<Reading>();
         private int _held;
         private float _untilRepeat;
@@ -65,6 +71,8 @@ namespace EyeMaze
         /// <summary>렌즈를 확대했거나 기억이 떠오르는 중이라 눈을 바꿀 수 없는지</summary>
         internal bool Busy => InScope || _scope.IsZooming || _glimpse.IsPlaying;
         public bool Finished => Now.Finished;
+        /// <summary>판을 풀어 사진을 받았고 아직 기억이 시작되지 않았는지</summary>
+        private bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
 
         void OnEnable()
         {
@@ -74,6 +82,7 @@ namespace EyeMaze
 
         void OnDisable()
         {
+            if (AwaitingMemory) _glimpse.RestoreSound();
             LeaveScope();
             // 확대한 채 컴퓨터로 넘어가면 확대 상태가 먼저 풀리므로 판독 바탕 소리를 여기서도 끈다.
             InvestigationAmbience.CloseScope();
@@ -171,6 +180,7 @@ namespace EyeMaze
         public void LeaveScope()
         {
             if (!InScope) return;
+            if (AwaitingMemory) _glimpse.RestoreSound();
             _dragging = false;
             _held = 0;
             _scope.Close();
@@ -178,13 +188,13 @@ namespace EyeMaze
             InvestigationAmbience.CloseScope();
         }
 
-        /// <summary>방금 받은 사진을 렌즈 안에 떠올리고 그때의 마음의 소리와 조사 글을 보여 준다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
+        /// <summary>방금 받은 사진을 렌즈 안에 떠올려 볼 곳을 차례로 보여 주고 조사 글을 적는다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
         private void Glimpse()
         {
             Now.Glimpsed = true;
             if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
-            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1));
+            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1));
         }
 
         void Update()
@@ -210,7 +220,10 @@ namespace EyeMaze
             }
             if (Now.Solved)
             {
-                if (Finished || Time.unscaledTime < Now.NextAt) return;
+                if (Finished) return;
+                // 빛이 모이는 동안 방 소리도 함께 가라앉힌다.
+                if (AwaitingMemory && InScope && _overlay.Gathering) _glimpse.QuietEarly(_overlay.GatherSeconds);
+                if (Time.unscaledTime < Now.NextAt) return;
                 if (Now.Received && !Now.Recovering)
                 {
                     if (!Now.Glimpsed) Glimpse();
@@ -218,7 +231,7 @@ namespace EyeMaze
                     LeaveScope();
                     Now.Recovering = true;
                     _reader.Begin();
-                    if (_glimpse.IsPlaying) _glimpse.Land(_route.PhotoArea);
+                    if (_glimpse.IsPlaying) _glimpse.Leave(_route);
                 }
                 if (_reader.Reading) return;
                 AdvancePlate();
@@ -240,9 +253,11 @@ namespace EyeMaze
             ReadInput();
             if (Now.Dial.Turning)
             {
-                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower);
+                Now.Dial.Advance(Time.deltaTime, _turnGlideSeconds, _turnEasePower, _litSpeedLimit);
                 _overlay.Show(Now.Dial);
             }
+            // 고리를 잡고 있는 동안에는 빛이 표적에 닿는 순간마다 확인음만 내고 완성은 놓은 뒤에 판정한다.
+            if (_dragging) Now.Dial.Touch(_heldChimeVolume);
             if (_dragging || Now.Dial.Turning) return;
             Now.Dial.Settle(true);
             if (Now.Dial.Complete)
@@ -259,7 +274,9 @@ namespace EyeMaze
             GameSound.Play(SoundCue.ScopeSolved);
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
             Now.Received = _reader.Receive(Plate);
-            Now.NextAt = Time.unscaledTime + _passDelay;
+            // 기억이 이어지는 판만 맞춘 빛을 동공으로 모은다.
+            if (Now.Received) Now.Dial.Gather();
+            Now.NextAt = Time.unscaledTime + (Now.Received ? _memoryDelay : _passDelay);
             SetStatus(Now.Received ? _textLink : _textContinuePlate);
         }
 

@@ -27,7 +27,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
-    m_Localized: No match. Check your files, then search again.
+    m_Localized: 'This is not the person.
+
+      Pick someone else or change your
+      filters.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049901
@@ -82,7 +85,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049911
-    m_Localized: "{0}    {1} \xB7 {2} \xB7 {3}"
+    m_Localized: <b>{0}</b><pos=32%>{1}<pos=44%>{2}<pos=52%>{3}
     m_Metadata:
       m_Items: []
   - m_Id: 4095049912
@@ -253,6 +256,24 @@ MonoBehaviour:
     m_Localized: 'Too many matches.
 
       Choose at least {0} filters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264792596443136
+    m_Localized: No match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 267948852146176
+    m_Localized: 'No one left to pick.
+
+      Change your filters and search again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 315678253281280
+    m_Localized: Log in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 330549107781632
+    m_Localized: dddd, MMMM d, yyyy
     m_Metadata:
       m_Items: []
   references:

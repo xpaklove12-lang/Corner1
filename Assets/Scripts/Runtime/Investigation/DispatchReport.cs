@@ -51,12 +51,16 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _departSeconds = 1.6f;
         [SerializeField] private FoundCutscene _foundScene;
         [SerializeField] private FoundCutscene _emptyScene;
+        [Tooltip("출동 기회가 다 떨어졌을 때 강연수의 마지막 말 뒤에 나오는 장면")]
+        [SerializeField] private RemovalCutscene _removalScene;
         [SerializeField] private GameOverWindow _gameOver;
         private string _district;
         private LocalizedString _replyKey;
         private LocalizedString _actionKey;
         private Step _step;
         private bool _found;
+        // 마지막으로 출동을 지시한 사건의 번호
+        private string _caseNumber;
         // 위치를 다시 정하기로 하고 아직 다시 보고하지 않은 사건들.
         private readonly HashSet<CaseDay> _reconsidered = new HashSet<CaseDay>();
         private float _next;
@@ -227,6 +231,7 @@ namespace EyeMaze
         private void Search()
         {
             _reader.ApplyCue(_reader.Day, ClockCue.SEARCH);
+            _caseNumber = _reader.Day.Number;
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
@@ -234,7 +239,7 @@ namespace EyeMaze
             _step = Step.Search;
         }
 
-        /// <summary>현장 장면이 끝나면 수색 결과를 보고받는다. 남은 기회가 없으면 게임오버 창을 연다.</summary>
+        /// <summary>현장 장면이 끝나면 수색 결과를 보고받는다. 남은 기회가 없으면 출동을 지시한 사건의 수사기록철을 빼앗기는 장면을 거쳐 게임오버 창을 연다.</summary>
         private void Conclude()
         {
             _step = _found ? Step.Found : Step.Empty;
@@ -245,7 +250,7 @@ namespace EyeMaze
                 Analyst(_textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
                 _reader.PrepareRetry(RetryFromMap);
             }
-            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _gameOver.Open(ReturnToPhotos));
+            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _removalScene.Play(_caseNumber, () => _gameOver.Open(ReturnToPhotos)));
         }
 
         /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 구역에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>

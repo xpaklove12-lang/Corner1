@@ -85,6 +85,8 @@ namespace EyeMaze
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
+        // 어둠에서 드러나는 때부터 사진 창을 보고 있는지 알려 주는 프로퍼티 추가
+        internal bool PhotoInView => (_glimpse.Revealing || !_glimpse.IsPlaying) && _desktop.ViewingPhotos;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
         /// <summary>지금 보는 눈에 옵토그래퍼로 풀 판이 남아 있는지</summary>
@@ -250,6 +252,10 @@ namespace EyeMaze
             GameSound.Play(SoundCue.EvidenceArrive);
             OpenResult();
         }
+
+        // 사진이 다 되살아난 뒤에 받았다는 글을 보이는 메서드 추가
+        /// <summary>사진 창 아래의 받았다는 글을 done이 참일 때만 보이게 한다.</summary>
+        internal void ShowReceipt(bool done) => _caption.enabled = done;
 
         /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);

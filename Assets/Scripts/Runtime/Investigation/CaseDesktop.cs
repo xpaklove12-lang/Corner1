@@ -29,6 +29,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _monitorClock;
         [SerializeField] private MessageAlert _alert;
         [SerializeField] private DesktopVolume _volume;
+        [Tooltip("하루를 시작할 때 바탕 화면을 덮는 화면 보호기")]
+        [SerializeField] private ScreenSaver _saver;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -119,7 +121,17 @@ namespace EyeMaze
             _handover.Prepare();
             _mail.Receive(_reader.DaysSoFar);
             Raise(_messengerWindow);
+            // 메신저는 화면 보호기에 덮인 채 준비하고 깨울 때 닫는다.
+            _saver.transform.SetAsLastSibling();
+            _saver.WokenUp += ShowDesktop;
             RefreshDesktopLabels();
+        }
+
+        /// <summary>화면 보호기를 깨우면 메신저 창을 닫아 빈 바탕 화면을 보이고 첫 연락을 기다리기 시작한다.</summary>
+        private void ShowDesktop()
+        {
+            Hide(_messengerWindow, true);
+            _handover.AwaitContact();
         }
 
         void Update()
@@ -128,7 +140,20 @@ namespace EyeMaze
             _handover.TickTransfer();
             _messenger.TickTransfer();
             if (!_station.DesktopReady) return;
-            _alert.Tick();
+            // 화면 보호기가 떠 있으면 깨우기와 책상으로 돌아가기만 받는다.
+            if (!_saver.Woken)
+            {
+                if (_openedFrame == Time.frameCount) return;
+                if (GameInputManager.EscapePressed)
+                {
+                    OptionsWindow.ConsumeEscape();
+                    Close();
+                }
+                else if (ClickMouse() || GameInputManager.AnyKeyPressed) _saver.Wake();
+                return;
+            }
+            // 기억의 사진이 드러나는 동안에는 새 연락 알림을 멈춰 두고, 끝나면 이어서 올린다.
+            if (!_reader.ShowingGlimpse) _alert.Tick();
             RaisePressed();
             if (_volume.IsOpen && GameInputManager.EscapePressed)
             {
@@ -153,7 +178,8 @@ namespace EyeMaze
                 if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
-            else if (Front == null && GameInputManager.TryConsumeConfirm()) Open(-1);
+            // 인계 중에는 아이콘이나 알림을 눌러야 메신저가 열린다.
+            else if (Front == null && !_handover.Pending && GameInputManager.TryConsumeConfirm()) Open(-1);
         }
 
         /// <summary>
@@ -168,6 +194,8 @@ namespace EyeMaze
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             _mail.Refresh();
+            // 화면 보호기의 날짜를 현재 언어로 적는다.
+            _saver.ShowDate(_reader.Today.StartTime);
             if (_documentWindow.IsOpen)
             {
                 string key = _keys[_documentIndex];
@@ -188,13 +216,12 @@ namespace EyeMaze
             _monitorClock.text = clock;
         }
 
-        /// <summary>CRT 앞에 도착하면 바탕 화면 입력을 열고 진행 중인 인계 또는 판독 창을 표시한다.</summary>
+        /// <summary>CRT 앞에 도착하면 화면 입력을 열고 판독 중이면 사진 창을 표시한다. 그 밖에는 열어 둔 창을 그대로 보인다.</summary>
         public void OpenMonitor()
         {
             if (!AtDesk) return;
             _openedFrame = Time.frameCount;
-            if (_handover.Pending) OpenMessenger();
-            else if (_reader.Reading) OpenPhotos();
+            if (_reader.Reading) OpenPhotos();
             else EnterComputer();
         }
 
@@ -209,14 +236,18 @@ namespace EyeMaze
         /// <summary>창 window가 메뉴에 가리지 않고 화면의 맨 앞에 있으면 참을 반환한다.</summary>
         private bool IsFront(DesktopWindow window) => _station.DesktopReady && Front == window && !_menu.activeSelf;
 
-        /// <summary>마우스 왼쪽 단추를 누르면 클릭 소리를 내고 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
+        /// <summary>마우스 왼쪽 단추를 누르면 누른 자리의 맨 위에 있는 창을 앞으로 가져온다.</summary>
         private void RaisePressed()
         {
-            Mouse mouse = Mouse.current;
-            if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
-            // 컴퓨터 화면을 보는 동안 마우스 왼쪽 단추를 누를 때마다 실제 마우스 클릭 소리를 낸다.
+            if (ClickMouse()) RaiseAt(Mouse.current.position.ReadValue());
+        }
+
+        /// <summary>마우스 왼쪽 단추를 이번 프레임에 눌렀는지 반환한다. 입력값은 없으며 눌렀으면 실제 마우스 클릭 소리를 낸다.</summary>
+        private static bool ClickMouse()
+        {
+            if (Mouse.current?.leftButton.wasPressedThisFrame != true) return false;
             GameSound.Play(SoundCue.DeskMouse);
-            RaiseAt(mouse.position.ReadValue());
+            return true;
         }
 
         /// <summary>화면 좌표 point에 보이는 창이 있으면 시작 메뉴를 닫고 그 창을 앞으로 가져온다.</summary>
@@ -287,7 +318,6 @@ namespace EyeMaze
         /// <summary>내부망 아이콘을 누르면 마지막 대화를 맨 앞에 보여 준다.</summary>
         public void OpenMessenger()
         {
-            if (_handover.Pending) _handover.Connect();
             ShowWindow(_messengerWindow, _textNet.GetLocalizedString());
         }
 
@@ -298,9 +328,14 @@ namespace EyeMaze
             _messenger.BeginReport(district);
         }
 
-        /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다.</summary>
+        /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다. 화면 보호기를 깨우기 전에는 모니터 앞으로만 간다.</summary>
         public void OpenPhotos()
         {
+            if (!_saver.Woken)
+            {
+                EnterComputer();
+                return;
+            }
             ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
             _reader.ShowFiles();
         }

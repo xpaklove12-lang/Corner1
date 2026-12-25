@@ -32,7 +32,7 @@
 
 ## 어떻게 만드나
 
-- 원본은 Freesound의 CC0 소리다: 판독 화면 883256(kkenny101, Drone Loop 01 Spectral Transformation), 수사실 191852(Vortex4, Kaiju Lab Interior Ambience #1). 미리 듣기 음질 파일에서 굽는다.
+- 원본은 Freesound의 CC0 소리다: 판독 화면 883256(kkenny101, Drone Loop 01 Spectral Transformation), 수사실 191852(Vortex4, Kaiju Lab Interior Ambience #1). 원본 파일에서 굽는다.
 - 굽는 도구는 `PersonalWork/records/sound/body4/bake5.py`, 재는 도구는 `meas5.py`다. 둘 다 90Hz 아래와 350Hz 위를 깎아 비어 있는 음역만 남긴다. 판독 화면의 음은 0.93배로 낮춰 120Hz에 맞춘다(수사실 낮은 지속음 60Hz의 한 옥타브 위).
 - 크기는 듣기 페이지에서 들은 40초와 같다. 한 바퀴는 판독 화면 71초, 수사실 51초로, 함께 깔리는 다른 소리와 길이가 겹치지 않게 했다.
 - 판독 화면의 음은 원본이 천천히 출렁여 듣기 페이지에 없던 뒷부분이 4dB쯤 더 컸다. 출렁이는 폭을 절반으로 줄였다(7.5 → 4.1dB).

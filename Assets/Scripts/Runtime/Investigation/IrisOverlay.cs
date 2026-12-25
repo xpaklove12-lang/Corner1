@@ -25,6 +25,9 @@ namespace EyeMaze
         [SerializeField, Range(0f, 1f)] private float _beamIntensity = 0.67f;
         private float _nextPulse;
 
+        [Header("풀린 뒤 모이는 빛")]
+        [SerializeField] private IrisGather _gather = new IrisGather();
+
         private IrisDial _dial;
         private readonly IrisPainter _painter = new IrisPainter();
 
@@ -37,6 +40,10 @@ namespace EyeMaze
                 return Mathf.Min(bounds.width * _maxWidthFraction, bounds.height) * .5f;
             }
         }
+
+        /// <summary>맞춘 빛이 동공으로 움직이기 시작했는지</summary>
+        internal bool Gathering => _dial != null && _gather.Started(_dial);
+        internal float GatherSeconds => _gather.Seconds;
 
         /// <summary>dial의 최신 선택, 경로, 표적 상태로 그림을 다시 요청한다.</summary>
         internal void Show(IrisDial dial)
@@ -59,7 +66,9 @@ namespace EyeMaze
 
         void Update()
         {
-            if (_dial == null || Time.unscaledTime < _nextPulse || graphic.canvas == null) return;
+            if (_dial == null || graphic.canvas == null) return;
+            // 빛이 모이는 동안에는 움직임이 끊기지 않게 매 프레임 그린다.
+            if (Time.unscaledTime < _nextPulse && !_gather.Moving(_dial)) return;
             _nextPulse = Time.unscaledTime + 1f / 30f;
             graphic.SetVerticesDirty();
         }
@@ -69,7 +78,7 @@ namespace EyeMaze
         {
             if (!IsActive()) return;
             mesh.Clear();
-            if (_dial == null) return;
+            if (_dial == null || _gather.Done(_dial)) return;
             _painter.PrismRadius = _prismRadius;
             _painter.MarbleRadius = _marbleRadius;
             _painter.BeamWidth = _beamWidth;
@@ -78,6 +87,7 @@ namespace EyeMaze
             _painter.BeamIntensity = _beamIntensity;
             _painter.Begin(mesh, Radius, Time.unscaledTime);
             _painter.Draw(_dial, _dial.Selected);
+            _gather.Draw(mesh, _dial, Radius);
         }
     }
 }
