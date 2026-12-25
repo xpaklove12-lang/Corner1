@@ -13,8 +13,10 @@ namespace EyeMaze.EditorTools
         private const float PANEL_WIDTH = 300f;
         private const float LIST_HEIGHT = 170f;
         private const double SLICE_SECONDS = 0.006;
-        private static readonly string[] Tools = { "벽", "발사점", "표적", "프리즘", "화살표" };
+        private static readonly string[] Tools = { "벽", "발사점", "표적", "프리즘", "화살표", "렌즈" };
         private static readonly string[] Colors = { "하늘색", "민트색", "보라색" };
+        private static readonly string[] LensColors = { "노란색", "파란색" };
+        private static readonly string[] GoalColors = { "흰색", "노란색", "파란색" };
         private static readonly int[] SectorCounts = { 8, 12, 24 };
 
         [SerializeField] private IrisPuzzleDraft _draft;
@@ -26,6 +28,7 @@ namespace EyeMaze.EditorTools
         [SerializeField] private bool _testing;
         [SerializeField] private int _tool;
         [SerializeField] private int _goal;
+        [SerializeField] private IrisColor _lensColor = IrisColor.Yellow;
         private readonly IrisPuzzleCanvas _canvas = new IrisPuzzleCanvas();
         private CaseDay[] _days;
         private IrisDial _dial;
@@ -291,8 +294,18 @@ namespace EyeMaze.EditorTools
         {
             EditorGUILayout.LabelField("놓기", EditorStyles.boldLabel);
             _tool = GUILayout.SelectionGrid(_tool, Tools, 3, GUILayout.Height(48f));
+            if (_tool == (int)IrisPuzzlePiece.Lens)
+                _lensColor = (IrisColor)(GUILayout.Toolbar((int)_lensColor - 1, LensColors) + 1);
             if (_tool == (int)IrisPuzzlePiece.Goal)
+            {
                 _goal = GUILayout.Toolbar(_goal, Enumerable.Range(0, _draft.Stage.Goals.Length).Select(i => _draft.Stage.HasPrism ? Colors[i] : (i + 1) + "번").ToArray());
+                if (!_draft.Stage.HasPrism)
+                {
+                    EditorGUI.BeginChangeCheck();
+                    int color = EditorGUILayout.Popup("표적 색", (int)_draft.Stage.GoalColor(_goal), GoalColors);
+                    if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetGoalColor(_goal, (IrisColor)color));
+                }
+            }
             EditorGUILayout.LabelField(Hint(), EditorStyles.wordWrappedMiniLabel);
 
             EditorGUILayout.Space(4f);
@@ -305,7 +318,8 @@ namespace EyeMaze.EditorTools
             if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetSectors(sectors));
 
             EditorGUI.BeginChangeCheck();
-            bool prism = EditorGUILayout.Toggle("프리즘", _draft.PrismSpread > 0);
+            bool prism;
+            using (new EditorGUI.DisabledScope(_draft.Stage.UsesColor)) prism = EditorGUILayout.Toggle("프리즘", _draft.PrismSpread > 0);
             if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetPrismSpread(prism ? _draft.Sectors / 6 : 0));
             if (_draft.PrismSpread > 0)
             {
@@ -332,6 +346,7 @@ namespace EyeMaze.EditorTools
         {
             (int)IrisPuzzlePiece.Wall => "고리의 칸을 누르면 벽이 놓이고, 다시 누르면 지워집니다.",
             (int)IrisPuzzlePiece.Goal => "가장 바깥의 칸을 누르면 고른 표적이 옮겨집니다.",
+            (int)IrisPuzzlePiece.Lens => "고리의 칸을 누르면 렌즈가 놓이고, 같은 색으로 다시 누르면 지워집니다. 렌즈나 색 표적이 있으면 프리즘은 쓸 수 없습니다.",
             _ => "고리의 칸을 누르면 그 자리로 옮겨집니다."
         };
 
@@ -480,7 +495,7 @@ namespace EyeMaze.EditorTools
                 // 화면에서 누른 칸을 돌아간 고리 기준의 칸으로 바꾼다.
                 sector = _draft.Stage.Layout.Wrap(sector - _turns[ring]);
             }
-            string refusal = _draft.Place(piece, ring, sector, _goal);
+            string refusal = _draft.Place(piece, ring, sector, _goal, _lensColor);
             if (refusal != null) ShowNotification(new GUIContent(refusal), 1.5);
             else Rebuild();
         }

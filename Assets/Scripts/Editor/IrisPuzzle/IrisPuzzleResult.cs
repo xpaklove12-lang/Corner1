@@ -44,7 +44,8 @@ namespace EyeMaze.EditorTools
             int rings = stage.Layout.RingCount;
             return rings >= IrisPuzzleDraft.MIN_RINGS && rings <= IrisPuzzleDraft.MAX_RINGS
                 && stage.Layout.NodeCount >= 1 && stage.Layout.NodeCount <= rings
-                && stage.Goals.Length > 0 && (!stage.HasDeflector || stage.DeflectorRing < rings);
+                && stage.Goals.Length > 0 && (!stage.HasDeflector || stage.DeflectorRing < rings)
+                && stage.Lenses.All(lens => lens.Ring < rings);
         }
     }
 }

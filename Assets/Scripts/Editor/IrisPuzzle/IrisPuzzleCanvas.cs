@@ -62,12 +62,23 @@ namespace EyeMaze.EditorTools
             for (int i = 0; i < stage.Goals.Length; i++)
             {
                 Color color = stage.HasPrism ? Spectrum(i) : dial.Lit[i] ? Lit : Miss;
-                if (!dial.Lit[i]) color.a = 0.6f;
+                bool colored = stage.UsesColor && stage.GoalColor(i) != IrisColor.White;
+                if (colored) color = IrisHue.Of(stage.GoalColor(i));
+                if (!dial.Lit[i]) color.a = colored ? 0.45f : 0.6f;
                 Arc(IrisDial.GOAL, stage.Goals[i], dial.GoalSpan, 0.06f, color, dial.Step);
                 if (i == goal) Arc(IrisDial.GOAL + 0.055f, stage.Goals[i], dial.GoalSpan, 0.012f, Color.white, dial.Step);
             }
             DrawRays(dial);
             for (int i = 0; i < layout.NodeCount; i++) DrawEmitter(dial.Stage.Direction(layout.Node(i).Sector + dial.ShownTurn(i)) * dial.RingMidRadius(i));
+            if (stage.UsesColor)
+                foreach (IrisLens lens in stage.Lenses)
+                {
+                    Color color = IrisHue.Of(lens.Color);
+                    color.a = 0.75f;
+                    float radius = dial.RingMidRadius(lens.Ring);
+                    float sector = lens.Sector + dial.ShownTurn(lens.Ring);
+                    Arc(radius, sector, 0.2f / radius * Mathf.Rad2Deg / dial.Step, 0.075f, color, dial.Step);
+                }
             if (stage.HasPrism) DrawPrism(stage.PrismPoint(dial));
             if (stage.HasDeflector) DrawDeflector(dial);
         }
@@ -78,6 +89,15 @@ namespace EyeMaze.EditorTools
         /// <summary>dial이 계산한 빛의 길을 표적에 닿은 상태에 맞는 색으로 그린다.</summary>
         private void DrawRays(IrisDial dial)
         {
+            if (dial.Stage.UsesColor)
+            {
+                foreach (IrisBeamPiece piece in dial.Pieces)
+                {
+                    Handles.color = piece.Color != IrisColor.White ? IrisHue.Of(piece.Color) : piece.Connected ? Lit : Miss;
+                    Handles.DrawAAPolyLine(3f, ToWindow(piece.From), ToWindow(piece.To));
+                }
+                return;
+            }
             bool prism = dial.Stage.HasPrism;
             for (int i = 0; i < dial.RayCount; i++)
             {
