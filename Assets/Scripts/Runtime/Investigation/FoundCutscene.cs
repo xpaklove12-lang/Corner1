@@ -144,11 +144,14 @@ namespace EyeMaze
         /// <summary>
         /// 장소 번호 block의 장면을 처음부터 재생하고 아래 UI의 입력을 막는다.
         /// _places에서 고른 장소를 _place에 두고 그 그림을 _screen에 넣은 뒤, 화면이 어두워지는 단계부터 시작한다.
+        /// 전용 그림이 없는 장소면 재생하지 않아 IsPlaying이 거짓으로 남는다.
         /// </summary>
         public void Play(string block)
         {
             _place = Array.Find(_places, p => p.Block == block);
-            _screen.texture = _place != null ? _place.Sheet : _sheet;
+            // 전용 그림이 없는 장소는 장면을 재생하지 않는다.
+            if (_place == null) return;
+            _screen.texture = _place.Sheet;
             _held = 0f;
             _hintLeft = 0f;
             _hintLabel.text = _hintText.GetLocalizedString();
