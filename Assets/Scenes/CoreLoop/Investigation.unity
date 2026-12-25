@@ -18912,12 +18912,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff5363b817c44240ac728241c8e12859, type: 3}
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DeskHighlightSettings
-  _glintEnabled: 1
-  _glintColor: {r: 1, g: 0.9955913, b: 0.9593466, a: 1}
-  _glintStrength: 1
-  _glintWidth: 0.5
-  _interval: 5.5
-  _glintSeconds: 1.15
   _outlineEnabled: 1
   _outlineColor: {r: 0.9098039, g: 0.59607846, b: 0.32156864, a: 1}
   _outlineWidth: 2

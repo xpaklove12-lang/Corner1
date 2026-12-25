@@ -55,7 +55,6 @@ namespace EyeMaze
         private CrtDisplay _glass;
         [System.NonSerialized] private MeshFilter[] _monitorParts;
         private readonly DeskProjection _projection = new();
-        private float _hintTime;
 
         [Header("수사 단말")]
         [SerializeField] private CaseDesktop _desktop;
@@ -176,7 +175,6 @@ namespace EyeMaze
             _pointer.OverDeskTarget = false;
             _lensHint.Hide();
             _monitorHint.Hide();
-            _hintTime = 0f;
         }
 
         /// <summary>인계 완료 여부 ready와 시점, 마우스 위치, Alt 입력에 따라 현재 조작할 수 있는 표면만 표시한다.</summary>
@@ -200,22 +198,17 @@ namespace EyeMaze
             bool lensHover = lens && LensHit(point, !seat) && inside && !monitorHover;
             _pointer.OverDeskTarget = monitorHover || lensHover;
 
-            _hintTime = Mathf.Repeat(_hintTime + Time.unscaledDeltaTime, _highlights.Interval);
-            float duration = _highlights.Duration;
             _highlights.ApplyStyle(_monitorHint, monitorHover);
-            _monitorHint.Show(all || monitorHover ? _connect : null, "수사 단말기 · 사용하기", _hintTime / duration, _projection);
+            _monitorHint.Show(all || monitorHover ? _connect : null, "수사 단말기 · 사용하기", _projection);
             if (!lens)
             {
                 _lensHint.Hide();
                 return;
             }
             LocalizedString action = seat ? _approach : _reader.Reading ? _result : _inspect;
-            float phase = Mathf.Repeat(_hintTime + _highlights.Interval * .5f, _highlights.Interval);
             string fallback = seat ? "옵토그래퍼 · 다가가기" : _reader.Reading ? "판독 결과 · 열기" : "렌즈 · 들여다보기";
-            // 수정체 파일을 받기 전이나 다 판독한 뒤에는 옵토그래퍼에 반사광을 주지 않아 모니터로 눈이 가게 한다.
-            bool work = ready && (_reader.Reading || _reader.HasPlates);
             _highlights.ApplyStyle(_lensHint, lensHover);
-            _lensHint.Show(all || lensHover ? action : null, fallback, work ? phase / duration : 1f, _projection);
+            _lensHint.Show(all || lensHover ? action : null, fallback, _projection);
         }
 
         /// <summary>목표 구도 view의 저장된 카메라 위치와 회전, 화면비를 반영한 화각을 반환한다.</summary>
