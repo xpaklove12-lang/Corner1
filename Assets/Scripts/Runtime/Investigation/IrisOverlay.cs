@@ -24,6 +24,10 @@ namespace EyeMaze
         [Header("삼각 유리 프리즘")]
         [SerializeField, Range(0.05f, 0.12f)] private float _prismRadius = 0.092f;
 
+        [Header("색깔 렌즈")]
+        [Tooltip("렌즈의 절반 길이와 절반 두께")]
+        [SerializeField] private Vector2 _lensSize = new Vector2(0.1f, 0.042f);
+
         [Header("전자 광선")]
         [SerializeField, Range(0.003f, 0.016f)] private float _beamWidth = 0.005f;
         [SerializeField, Min(0.1f)] private float _pulseSpeed = 0.34f;
@@ -105,10 +109,24 @@ namespace EyeMaze
                     if (_dial.Lit[i]) hue = Color.Lerp(hue, Color.white, 0.36f);
                     else hue.a *= 0.65f;
                 }
+                else if (stage.GoalColor(i) != IrisColor.White)
+                {
+                    hue = IrisHue.Of(stage.GoalColor(i));
+                    hue = _dial.Lit[i] ? Color.Lerp(hue, Color.white, 0.08f) : Color.Lerp(hue, Ink, 0.5f);
+                }
                 float span = _dial.Step * _dial.GoalSpan;
                 RoundedArc(IrisDial.GOAL, angle - span / 2, span, WALL_WIDTH * 1.36f, hue);
             }
-            for (int i = 0; i < _dial.RayCount; i++)
+            // 물들지 않은 빛은 다른 판처럼 빗나감과 연결됨을 색으로 알린다.
+            foreach (IrisBeamPiece piece in _dial.Pieces)
+            {
+                Color hue = piece.Color != IrisColor.White ? IrisHue.Of(piece.Color) : piece.Connected ? Connected : Miss;
+                Beam(piece.From, piece.To, hue);
+                for (int i = 0; i < _dial.RayCount; i++)
+                    if (piece.To == _dial.Rays[i].End && (piece.Connected || piece.To.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
+                        Contact(piece.To, hue);
+            }
+            for (int i = 0; i < _dial.RayCount && !stage.UsesColor; i++)
             {
                 IrisBeamPath ray = _dial.Rays[i];
                 bool branch = stage.HasPrism && i > 0;
@@ -122,6 +140,9 @@ namespace EyeMaze
             }
             for (int i = 0; i < layout.NodeCount; i++)
                 Emitter(_dial.Rays[i].Origin, i == _dial.Selected);
+            if (stage.UsesColor)
+                foreach (IrisLens lens in stage.Lenses)
+                    Lens(stage.Direction(lens.Sector + _dial.ShownTurn(lens.Ring)) * _dial.RingMidRadius(lens.Ring), lens.Color);
             if (stage.HasPrism) Prism(stage.PrismPoint(_dial), _dial.Rays[0].Split);
             if (stage.HasDeflector)
             {
@@ -266,6 +287,32 @@ namespace EyeMaze
             Line(center - direction * (radius * 0.58f), end, radius * 0.2f, color);
             Line(tail + side, end, radius * 0.18f, color);
             Line(tail - side, end, radius * 0.18f, color);
+        }
+
+        /// <summary>center에 고리를 따라 누운 볼록 렌즈를 color 색 유리로 그린다.</summary>
+        private void Lens(Vector2 center, IrisColor color)
+        {
+            const int SEGMENTS = 16;
+            Vector2 normal = center.normalized;
+            Vector2 tangent = Vector2.Perpendicular(normal) * _lensSize.x;
+            normal *= _lensSize.y;
+            Color hue = IrisHue.Of(color);
+            Color rim = Color.Lerp(hue, Color.white, 0.45f);
+            Color glass = new Color(hue.r, hue.g, hue.b, 0.55f);
+            float width = _lensSize.y * 0.2f;
+            for (int i = 0; i < SEGMENTS; i++)
+            {
+                float from = 2f * i / SEGMENTS - 1f;
+                float to = 2f * (i + 1) / SEGMENTS - 1f;
+                Vector2 a = tangent * from + normal * (1f - from * from);
+                Vector2 b = tangent * to + normal * (1f - to * to);
+                Vector2 c = tangent * to - normal * (1f - to * to);
+                Vector2 d = tangent * from - normal * (1f - from * from);
+                Facet(center + a, center + b, center + c, glass, glass, glass);
+                Facet(center + a, center + c, center + d, glass, glass, glass);
+                Line(center + a, center + b, width, rim);
+                Line(center + d, center + c, width, rim);
+            }
         }
 
         /// <summary>point에 삼각 유리 프리즘을 그리고 split이 참이면 입사점과 모서리를 밝힌다.</summary>

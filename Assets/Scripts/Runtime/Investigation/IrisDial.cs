@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -29,6 +30,8 @@ namespace EyeMaze
 
         internal IrisBeamStage Stage { get; }
         internal IrisBeamPath[] Rays { get; }
+        /// <summary>색을 따지는 판에서 모든 빛을 색이 바뀌는 자리마다 끊은 토막</summary>
+        internal List<IrisBeamPiece> Pieces { get; } = new List<IrisBeamPiece>();
         internal bool[] Lit { get; }
         internal int Selected { get; private set; }
         internal int RayCount { get; private set; }
@@ -141,10 +144,12 @@ namespace EyeMaze
         private void Trace()
         {
             Array.Clear(Lit, 0, Lit.Length);
+            Pieces.Clear();
             RayCount = 0;
             for (int ring = 0; ring < Stage.Layout.NodeCount; ring++)
             {
                 IrisBeamPath ray = Stage.Trace(this, ring, HalfWidth, GOAL, true);
+                if (Stage.UsesColor) ray = Stage.Dye(this, ray, HalfWidth, Pieces);
                 Record(ray);
                 if (!ray.Split) continue;
                 for (int i = 0; i < 3; i++)
