@@ -91,7 +91,7 @@ namespace EyeMaze
                 foreach (int wall in layout.Ring(i).Walls)
                 {
                     float angle = (wall + _dial.ShownTurn(i) + 0.5f) * _dial.Step;
-                    float width = _dial.Step * IrisDial.HALF_WIDTH;
+                    float width = _dial.Step * _dial.HalfWidth;
                     RoundedArc(radius, angle - width, width * 2, WALL_WIDTH, Idle);
                 }
             }
@@ -105,7 +105,7 @@ namespace EyeMaze
                     if (_dial.Lit[i]) hue = Color.Lerp(hue, Color.white, 0.36f);
                     else hue.a *= 0.65f;
                 }
-                float span = _dial.Step * 0.56f;
+                float span = _dial.Step * _dial.GoalSpan;
                 RoundedArc(IrisDial.GOAL, angle - span / 2, span, WALL_WIDTH * 1.36f, hue);
             }
             for (int i = 0; i < _dial.RayCount; i++)

@@ -10,7 +10,10 @@ namespace EyeMaze
         internal const float GOAL = 0.91f;
         private const float OUTER = 0.68f;
         private const float INNER = 0.43f;
-        internal const float HALF_WIDTH = 0.25f;
+        // 벽과 표적의 길이는 칸에 비례하되 이 칸 수의 크기를 넘지 않는다.
+        private const float LARGEST_SECTORS = 12f;
+        private const float HALF_WIDTH = 0.25f;
+        private const float GOAL_SPAN = 0.56f;
 
         internal const float EMITTER_RADIUS = 0.18f * 1.22f / 3f;
 
@@ -31,6 +34,11 @@ namespace EyeMaze
         internal int RayCount { get; private set; }
         internal bool Complete => Array.IndexOf(Lit, false) < 0;
         internal float Step => 360f / Stage.Layout.Sectors;
+        private float PieceScale => Mathf.Min(1f, Stage.Layout.Sectors / LARGEST_SECTORS);
+        /// <summary>벽의 그림과 판정에 함께 쓰는, 칸 단위의 절반 길이</summary>
+        internal float HalfWidth => HALF_WIDTH * PieceScale;
+        /// <summary>칸 단위의 표적 그림 길이</summary>
+        internal float GoalSpan => GOAL_SPAN * PieceScale;
 
         /// <summary>stage의 시작 회전값과 표적 수로 판과 광선 버퍼를 초기화한다.</summary>
         internal IrisDial(IrisBeamStage stage)
@@ -136,11 +144,11 @@ namespace EyeMaze
             RayCount = 0;
             for (int ring = 0; ring < Stage.Layout.NodeCount; ring++)
             {
-                IrisBeamPath ray = Stage.Trace(this, ring, HALF_WIDTH, GOAL, true);
+                IrisBeamPath ray = Stage.Trace(this, ring, HalfWidth, GOAL, true);
                 Record(ray);
                 if (!ray.Split) continue;
                 for (int i = 0; i < 3; i++)
-                    Record(Stage.TraceBranch(this, ray, i, HALF_WIDTH, GOAL));
+                    Record(Stage.TraceBranch(this, ray, i, HalfWidth, GOAL));
             }
         }
 

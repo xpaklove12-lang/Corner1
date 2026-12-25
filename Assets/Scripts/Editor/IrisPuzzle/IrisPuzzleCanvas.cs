@@ -57,14 +57,14 @@ namespace EyeMaze.EditorTools
                 Handles.color = i == selected ? Lit : RingLine;
                 Handles.DrawWireDisc(_center, Vector3.forward, radius * _scale, i == selected ? 2.5f : 1f);
                 foreach (int wall in layout.Ring(i).Walls)
-                    Arc(radius, wall + dial.ShownTurn(i), IrisDial.HALF_WIDTH * 2f, 0.045f, Piece, dial.Step);
+                    Arc(radius, wall + dial.ShownTurn(i), dial.HalfWidth * 2f, 0.045f, Piece, dial.Step);
             }
             for (int i = 0; i < stage.Goals.Length; i++)
             {
                 Color color = stage.HasPrism ? Spectrum(i) : dial.Lit[i] ? Lit : Miss;
                 if (!dial.Lit[i]) color.a = 0.6f;
-                Arc(IrisDial.GOAL, stage.Goals[i], 0.56f, 0.06f, color, dial.Step);
-                if (i == goal) Arc(IrisDial.GOAL + 0.055f, stage.Goals[i], 0.56f, 0.012f, Color.white, dial.Step);
+                Arc(IrisDial.GOAL, stage.Goals[i], dial.GoalSpan, 0.06f, color, dial.Step);
+                if (i == goal) Arc(IrisDial.GOAL + 0.055f, stage.Goals[i], dial.GoalSpan, 0.012f, Color.white, dial.Step);
             }
             DrawRays(dial);
             for (int i = 0; i < layout.NodeCount; i++) DrawEmitter(dial.Stage.Direction(layout.Node(i).Sector + dial.ShownTurn(i)) * dial.RingMidRadius(i));
