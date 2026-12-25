@@ -498,11 +498,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: Exam.txt
+    m_Localized: "Exam"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: 'Medical examination<pos=365>No. 02-0111
+    m_Localized: 'Medical examination<pos=365>No. 1374
 
 
       Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
@@ -2329,11 +2329,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 384588322275328
-    m_Localized: External findings.txt
+    m_Localized: External findings
     m_Metadata:
       m_Items: []
   - m_Id: 384588439715840
-    m_Localized: "External findings<pos=365>No. 02-0111\nHead<pos=110>Both eyes removed.
+    m_Localized: "External findings<pos=365>No. 2681\nHead<pos=110>Both eyes removed.
       Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
       end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
       calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark

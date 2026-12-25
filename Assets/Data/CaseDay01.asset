@@ -15,6 +15,12 @@ MonoBehaviour:
   _number: 02-0111
   _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _examPaper: {fileID: 21300000, guid: f6cdbe0cdf935d1982a9a17aa397a2a4, type: 3}
+  _findingsPaper: {fileID: 21300000, guid: 800c28e421fd54628490f18fc81b46ce, type: 3}
+  _findingPlates:
+  - {fileID: 21300000, guid: 5bdefd917237590894307bbcc213c7b0, type: 3}
+  - {fileID: 21300000, guid: af86270d4ee5567ea0d423baa3cd6652, type: 3}
+  - {fileID: 21300000, guid: 29825a0242155dfc9d6199e6648dcf03, type: 3}
   _year: 2002
   _month: 1
   _day: 11
