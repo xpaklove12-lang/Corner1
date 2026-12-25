@@ -658,7 +658,7 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4090855493
+      m_KeyId: 4095049884
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -698,13 +698,13 @@ MonoBehaviour:
       _sectors: 8
       _rings:
       - _gaps: 
-        _walls: 0000000004000000
+        _walls: 05000000
         _startTurn: 0
       - _gaps: 
-        _walls: 0300000007000000
+        _walls: 01000000
         _startTurn: 0
       - _gaps: 
-        _walls: 0300000007000000
+        _walls: 04000000
         _startTurn: 0
       _nodes:
       - _kind: 0
@@ -714,17 +714,17 @@ MonoBehaviour:
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 6
-        _direction: 0
+        _sector: 4
+        _direction: 1
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 4
+        _sector: 3
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 070000000200000004000000
+    _goals: 000000000600000001000000
     _prismSector: 0
     _prismSpread: 0
     _deflectorRing: 0
@@ -733,49 +733,43 @@ MonoBehaviour:
     _lenses: []
     _goalColors: 
   - _layout:
-      _sectors: 12
+      _sectors: 8
       _rings:
       - _gaps: 
-        _walls: 07000000
+        _walls: 04000000
         _startTurn: 0
       - _gaps: 
-        _walls: 0200000004000000
+        _walls: 04000000
         _startTurn: 0
       - _gaps: 
-        _walls: 040000000a000000
+        _walls: 04000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 2
+        _sector: 6
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 9
-        _direction: 0
+        _sector: 6
+        _direction: 1
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 1
-        _direction: 0
+        _sector: 3
+        _direction: 1
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 010000000900000005000000
+    _goals: 000000000100000006000000
     _prismSector: 0
     _prismSpread: 0
     _deflectorRing: 0
     _deflectorSector: 0
     _exitOffset: 0
-    _lenses:
-    - _ring: 0
-      _sector: 4
-      _color: 1
-    - _ring: 2
-      _sector: 7
-      _color: 2
-    _goalColors: 010000000200000000000000
+    _lenses: []
+    _goalColors: 
   _groups: 1
   _frames:
   - _flag: case_lock

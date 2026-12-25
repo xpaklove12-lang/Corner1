@@ -8,9 +8,10 @@ namespace EyeMaze
     /// <summary>상담이나 캐릭터 없이 고리 회전과 광선 판정을 관리한다.</summary>
     internal sealed class IrisDial
     {
-        internal const float GOAL = 0.91f;
-        private const float OUTER = 0.68f;
-        private const float INNER = 0.43f;
+        internal const float GOAL = 0.93f;
+        // 표적 반지름을 루트 2로 나눈 값. 8칸 판의 바깥 고리에서 옆 칸 표적으로 꺾인 빛이 눈 가운데와 이은 선에 수직이 된다.
+        private const float OUTER = GOAL * 0.70710678f;
+        private const float INNER = 0.36f;
         // 벽과 표적의 길이는 칸에 비례하되 이 칸 수의 크기를 넘지 않는다.
         private const float LARGEST_SECTORS = 12f;
         private const float HALF_WIDTH = 0.25f;
