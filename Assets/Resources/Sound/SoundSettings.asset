@@ -1305,7 +1305,7 @@ MonoBehaviour:
         Data3: -604281183
         Data4: 655559259
       Path: event:/SFX/ScopeOpen
-    _volume: 0.65
+    _volume: 0.33
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1505,11 +1505,11 @@ MonoBehaviour:
         Data3: 1929847459
         Data4: 526681776
       Path: event:/SFX/EvidenceArrive
-    _volume: 1.4
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
-    _cuts: 
+    _cuts: 5b000000
     _repeatWindowSeconds: 0
     _repeatFadeSeconds: 1.5
     _repeatFloor: 0.5
@@ -1710,9 +1710,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.48
+    _repeatFadeSeconds: 0.8
+    _repeatFloor: 0.4
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1810,9 +1810,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.48
+    _repeatFadeSeconds: 0.8
+    _repeatFloor: 0.4
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1930,7 +1930,7 @@ MonoBehaviour:
         Data3: -510739052
         Data4: 143879577
       Path: event:/SFX/LightFlicker
-    _volume: 0.257
+    _volume: 0.091
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2280,6 +2280,31 @@ MonoBehaviour:
         Data3: 745478296
         Data4: 339445237
       Path: event:/SFX/ScopeClose
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 92
+    _event:
+      Guid:
+        Data1: 1769032829
+        Data2: 1132250430
+        Data3: -494640247
+        Data4: -2041930090
+      Path: event:/SFX/PhotoAlign
     _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
