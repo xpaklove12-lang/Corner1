@@ -54,11 +54,11 @@ flowchart TD
 처음에는 대화를 요청한 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 두 번째 퍼즐을 풀면 한서진이 감식 소견서를 보낸다. 이정우는 출동을 확인할 때 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다. 준비된 답장을 4초 동안 보내지 않으면 보내기 단추의 글이 깜박인다.
-- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 첨부 칸 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
-- 제안받은 파일은 받기만 할 수 있고 거절 단추는 없다. 앞 파일을 받기 전에 새 파일이 오면 앞 파일 뒤에 차례로 나오고, 첨부 이름 옆에 "외 1개"처럼 기다리는 수가 보인다. 받은 문서는 대화와 사건 기록에서 다시 연다. 대화의 "파일 받음" 줄에서 밑줄이 있는 파일 이름을 누르면 다른 파일이 온 뒤에도 그 문서나 소지품이 열린다. 수정체 파일 이름을 누르면 그 눈으로 바꾸고 파일을 다시 열 때와 같은 곳으로 간다. 대화에서는 글만 보낼 수 있다.
+- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 입력란 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
+- 동료 메시지가 끝나면 다른 대화를 보고 있어도 첨부를 발신자 대화와 사건 기록에 자동으로 저장한다. 파일이 도착한 메시지 바로 다음에 문서 아이콘과 파일명, 열기 단추가 있는 카드를 한 장씩 놓는다. 카드는 대화 내역과 함께 스크롤하고 이전 카드도 다시 열 수 있다. 별도의 수신 문구, 고정 첨부 칸, 전송 상태와 진행 막대는 표시하지 않는다. 수정체 카드를 누르면 해당 눈으로 전환해 판독이나 사진을 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
 - 사건 기록에는 수신을 마친 감식 소견서, 검안서, 외표 소견서가 수신 순서대로 맨 위부터 놓인다. 받은 파일이 없으면 비어 있다. 파일 이름을 누르면 메모장으로 열린다.
-- 이정우의 대화에는 받을 파일이 없어 첨부 칸이 나오지 않는다. 소포 조사기록의 글은 남아 있고, 날마다 사건 설정에서 켜면 첫 번째 퍼즐 뒤에 이정우가 보낸다.
+- 기본 설정에서 이정우의 대화에는 첨부가 없다. 소포 조사기록의 글은 남아 있고, 날마다 사건 설정에서 켜면 첫 번째 퍼즐 뒤에 이정우가 보낸다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
 ### 판독 결과와 단서 조합 (CASE-03)
@@ -109,7 +109,7 @@ flowchart TD
 2002년 1월 11일 강연수가 까마귀가 소포로 보낸 눈 하나를 인계한다. 눈의 주인도 시신이 있는 곳도 모른다.
 
 - 메신저의 강연수 대화에 받은 글과 내 답장이 이어진다. “Enter   전체 보기”가 표시되는 동안에는 Enter로 이번 연락을 끝까지 읽는다. “Enter   답장 보내기”로 바뀐 뒤 다음 Enter나 보내기로 준비된 답장을 보낸다. 왼쪽 방향키로 한 화면 위로 이동한다. 창을 닫아도 진행과 파일 수신은 유지된다.
-- 마지막 답장 뒤 수정체 파일을 받는다. 접수 기록은 보내지 않는다. 날마다 사건 설정에서 켜면 함께 오고, 첨부 옆의 단추와 사건 기록 창에서 읽는다. 수정체를 열면 렌즈와 장비 조작부가 켜진다. 그 전에는 퍼즐을 조작할 수 없다.
+- 마지막 답장 뒤 수정체 파일을 받는다. 접수 기록은 보내지 않는다. 날마다 사건 설정에서 켜면 함께 오고, 대화 속 첨부 카드와 사건 기록 창에서 읽는다. 수정체를 열면 렌즈와 장비 조작부가 켜진다. 그 전에는 퍼즐을 조작할 수 없다.
 - 판마다 왼쪽 아래에 안내 글 한 줄이 나온다. 빛의 상태에 따라 바뀌지 않는다.
 
 ### 수사팀 파견과 수색 결과 (CASE-07)
@@ -143,7 +143,7 @@ flowchart TD
 
 - 검안서에는 성별 등 기본 사항과 사인 및 의견이 적힌다. 같은 사건의 외표 소견서에는 감식반이 신체 부위별로 관찰한 내용이 적힌다. 검안서는 1천 번대, 외표 소견서는 2천 번대 공문서 번호를 쓴다. 사건 번호는 두 문서가 공유한다.
 - 치아와 쇄골로 나이대를, 굳은살과 시계 자국으로 주 사용 손을, 바늘땀 흔적으로 수술 자국을 알아낸다. 왼 무릎의 아물지 않은 상처는 수술과 무관하다. 손톱 밑 쇳가루는 직업을 좁히지만 사진과 합쳐야 하나로 정해진다.
-- 한서진의 대화에서 받은 첨부를 열면 두 메모장이 함께 열리고 검안서가 앞에 보인다. 사건 기록에서는 각 파일을 따로 열 수 있다.
+- 한서진의 대화에서 검안서 카드를 누르면 두 메모장이 함께 열리고 검안서가 앞에 보인다. 사건 기록에서는 각 파일을 따로 열 수 있다.
 
 ### 신원 확인 (CASE-11)
 
@@ -372,7 +372,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply` |
+| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
@@ -380,7 +380,7 @@ flowchart TD
 | CASE-07 | `GameInputManager.SkipHeld`, `DispatchReport.Advance`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
-| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.Receive`, `CaseFile.AttachmentName`, `CaseChatLog.FileLink`, `CaseMessenger.OpenLinked` |
+| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.Receive`, `CaseFile.AttachmentName`, `CaseChatLog.FileCard`, `CaseMessenger.OpenLinked` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
