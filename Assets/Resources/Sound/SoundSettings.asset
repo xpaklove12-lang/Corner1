@@ -1530,7 +1530,7 @@ MonoBehaviour:
         Data3: -2069066838
         Data4: 359054839
       Path: event:/UI/DeskClick
-    _volume: 1
+    _volume: 0.45
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1705,7 +1705,7 @@ MonoBehaviour:
         Data3: -446376039
         Data4: 888998486
       Path: event:/UI/ChatSend
-    _volume: 0.58
+    _volume: 0.345
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
