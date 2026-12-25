@@ -25,8 +25,8 @@ namespace EyeMaze
         [SerializeField, Range(0.05f, 0.12f)] private float _prismRadius = 0.092f;
 
         [Header("색깔 렌즈")]
-        [Tooltip("렌즈의 절반 길이와 절반 두께")]
-        [SerializeField] private Vector2 _lensSize = new Vector2(0.1f, 0.042f);
+        [Tooltip("유리구슬 모양 렌즈의 반지름")]
+        [SerializeField, Min(0.01f)] private float _marbleRadius = 0.064f;
 
         [Header("전자 광선")]
         [SerializeField, Range(0.003f, 0.016f)] private float _beamWidth = 0.005f;
@@ -142,7 +142,7 @@ namespace EyeMaze
                 Emitter(_dial.Rays[i].Origin, i == _dial.Selected);
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
-                    Lens(stage.Direction(lens.Sector + _dial.ShownTurn(lens.Ring)) * _dial.RingMidRadius(lens.Ring), lens.Color);
+                    Marble(stage.Direction(lens.Sector + _dial.ShownTurn(lens.Ring)) * _dial.RingMidRadius(lens.Ring), lens.Color);
             if (stage.HasPrism) Prism(stage.PrismPoint(_dial), _dial.Rays[0].Split);
             if (stage.HasDeflector)
             {
@@ -289,29 +289,31 @@ namespace EyeMaze
             Line(tail - side, end, radius * 0.18f, color);
         }
 
-        /// <summary>center에 고리를 따라 누운 볼록 렌즈를 color 색 유리로 그린다.</summary>
-        private void Lens(Vector2 center, IrisColor color)
+        /// <summary>center에 빛나는 테두리와 옅은 단색 속, 짧은 반짝임 하나로 된 color 색 구슬을 그린다. 반짝임은 늘 화면 왼쪽 위에 있다.</summary>
+        private void Marble(Vector2 center, IrisColor color)
         {
-            const int SEGMENTS = 16;
-            Vector2 normal = center.normalized;
-            Vector2 tangent = Vector2.Perpendicular(normal) * _lensSize.x;
-            normal *= _lensSize.y;
             Color hue = IrisHue.Of(color);
-            Color rim = Color.Lerp(hue, Color.white, 0.45f);
-            Color glass = new Color(hue.r, hue.g, hue.b, 0.55f);
-            float width = _lensSize.y * 0.2f;
-            for (int i = 0; i < SEGMENTS; i++)
+            Disc(center, _marbleRadius, new Color(hue.r, hue.g, hue.b, 0.28f));
+            Ring(center, _marbleRadius * 0.9f, _marbleRadius * 0.2f, 0f, 360f, hue);
+            Ring(center, _marbleRadius * 0.56f, _marbleRadius * 0.17f, 105f, 60f, Idle);
+        }
+
+        /// <summary>center에서 반지름 radius만큼 떨어져 각도 start부터 span만큼 도는 너비 width의 띠를 color로 그린다.</summary>
+        private void Ring(Vector2 center, float radius, float width, float start, float span, Color color)
+        {
+            const float STEP = 9f;
+            int count = Mathf.CeilToInt(span / STEP);
+            int first = _mesh.currentVertCount;
+            Color32 tint = color;
+            for (int i = 0; i <= count; i++)
             {
-                float from = 2f * i / SEGMENTS - 1f;
-                float to = 2f * (i + 1) / SEGMENTS - 1f;
-                Vector2 a = tangent * from + normal * (1f - from * from);
-                Vector2 b = tangent * to + normal * (1f - to * to);
-                Vector2 c = tangent * to - normal * (1f - to * to);
-                Vector2 d = tangent * from - normal * (1f - from * from);
-                Facet(center + a, center + b, center + c, glass, glass, glass);
-                Facet(center + a, center + c, center + d, glass, glass, glass);
-                Line(center + a, center + b, width, rim);
-                Line(center + d, center + c, width, rim);
+                Vector2 direction = Shapes.Polar(1f, start + span * i / count);
+                _mesh.AddVert((center + direction * (radius + width * 0.5f)) * _scale, tint, Vector2.zero);
+                _mesh.AddVert((center + direction * (radius - width * 0.5f)) * _scale, tint, Vector2.zero);
+                if (i == 0) continue;
+                int n = first + i * 2;
+                _mesh.AddTriangle(n - 2, n + 1, n);
+                _mesh.AddTriangle(n - 2, n - 1, n + 1);
             }
         }
 

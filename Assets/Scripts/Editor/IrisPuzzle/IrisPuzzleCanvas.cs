@@ -74,10 +74,10 @@ namespace EyeMaze.EditorTools
                 foreach (IrisLens lens in stage.Lenses)
                 {
                     Color color = IrisHue.Of(lens.Color);
-                    color.a = 0.75f;
-                    float radius = dial.RingMidRadius(lens.Ring);
-                    float sector = lens.Sector + dial.ShownTurn(lens.Ring);
-                    Arc(radius, sector, 0.2f / radius * Mathf.Rad2Deg / dial.Step, 0.075f, color, dial.Step);
+                    Vector2 center = stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring);
+                    Disc(center, 0.064f, color);
+                    Disc(center, 0.052f, Color.Lerp(color, Back, 0.45f));
+                    Disc(center + new Vector2(-0.02f, 0.026f), 0.011f, Color.white);
                 }
             if (stage.HasPrism) DrawPrism(stage.PrismPoint(dial));
             if (stage.HasDeflector) DrawDeflector(dial);

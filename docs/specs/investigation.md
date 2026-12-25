@@ -306,7 +306,7 @@ flowchart TD
 
 1~3일차 사건에는 아직 쓰지 않고 시험용 사건의 세 번째 판에만 있다.
 
-- 렌즈는 고리의 한 칸에 놓여 고리와 함께 돈다. 빛이 지나면 방향은 그대로이고 색만 노란색이나 파란색으로 바뀐다. 여러 개를 지나면 마지막 렌즈의 색이 되고 색은 섞이지 않는다.
+- 렌즈는 테두리가 빛나는 맑은 구슬 모양이다. 고리의 한 칸에 놓여 고리와 함께 돈다. 빛이 지나면 방향은 그대로이고 색만 노란색이나 파란색으로 바뀐다. 여러 개를 지나면 마지막 렌즈의 색이 되고 색은 섞이지 않는다.
 - 색 표적은 같은 색의 빛에만, 색이 없는 표적은 물들지 않은 빛에만 켜진다. 색 표적은 꺼져 있을 때 어둡고 켜지면 밝아진다.
 - 물들지 않은 빛은 다른 판처럼 빗나가면 빨간색, 맞는 표적에 닿으면 민트색이다. 색이 다른 표적에 닿은 빛은 렌즈 앞부분이 빨간색으로 남는다.
 - 프리즘과 렌즈는 한 판에 함께 쓰지 않는다. 화살표에 꺾인 빛은 색을 유지한다.
@@ -393,7 +393,7 @@ flowchart TD
 | CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
-| CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisOverlay.Lens` |
+| CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisOverlay.Marble` |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
