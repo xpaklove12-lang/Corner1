@@ -59,6 +59,18 @@ MonoBehaviour:
     m_Key: day3.case.external.body
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000086
+    m_Key: day4.case.autopsy.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000087
+    m_Key: day4.case.autopsy.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000088
+    m_Key: day4.case.external.body
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

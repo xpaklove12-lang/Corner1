@@ -1,0 +1,372 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Case04 Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Case04
+  m_TableCollectionNameGuidString: c1cf02e215a84c4183a2b9c5d7f46766
+  m_Entries:
+  - m_Id: 613100000000001
+    m_Key: day4.case.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000002
+    m_Key: day4.case.brief.line0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000003
+    m_Key: day4.case.brief.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000004
+    m_Key: day4.case.brief.line1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000005
+    m_Key: day4.case.brief.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000006
+    m_Key: day4.case.brief.line2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000007
+    m_Key: day4.case.brief.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000008
+    m_Key: day4.case.brief.line3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000009
+    m_Key: day4.case.brief.reply3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000010
+    m_Key: day4.case.brief.line4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000011
+    m_Key: day4.case.brief.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000012
+    m_Key: day4.case.operation.before
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000013
+    m_Key: day4.caseclue.case_lock.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000014
+    m_Key: day4.case.range0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000015
+    m_Key: day4.case.range1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000016
+    m_Key: day4.case.range2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000017
+    m_Key: day4.case_lock.survey0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000018
+    m_Key: day4.case_lock.survey1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000019
+    m_Key: day4.case_lock.survey2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000020
+    m_Key: day4.case.candidate0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000021
+    m_Key: day4.case.candidate0.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000022
+    m_Key: day4.case.candidate1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000023
+    m_Key: day4.case.candidate1.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000024
+    m_Key: day4.case.candidate2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000025
+    m_Key: day4.case.candidate2.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000026
+    m_Key: day4.case.candidate3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000027
+    m_Key: day4.case.candidate3.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000028
+    m_Key: day4.case.candidate4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000029
+    m_Key: day4.case.candidate4.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000030
+    m_Key: day4.case.candidate5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000031
+    m_Key: day4.case.candidate5.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000032
+    m_Key: day4.case.belongings.hello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000033
+    m_Key: day4.case.belonging0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000034
+    m_Key: day4.case.belonging0.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000035
+    m_Key: day4.case.belonging0.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000036
+    m_Key: day4.case.identity.body0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000037
+    m_Key: day4.case.identity.body1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000038
+    m_Key: day4.case.identity.body2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000039
+    m_Key: day4.case.identity.body3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000040
+    m_Key: day4.case.identity.body4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000041
+    m_Key: day4.case.roster.job0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000042
+    m_Key: day4.case.roster.job1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000043
+    m_Key: day4.case.roster.job2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000044
+    m_Key: day4.case.person0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000045
+    m_Key: day4.case.person0.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000046
+    m_Key: day4.case.person1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000047
+    m_Key: day4.case.person1.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000048
+    m_Key: day4.case.person2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000049
+    m_Key: day4.case.person2.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000050
+    m_Key: day4.case.person3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000051
+    m_Key: day4.case.person3.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000052
+    m_Key: day4.case.person4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000053
+    m_Key: day4.case.person4.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000054
+    m_Key: day4.case.person5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000055
+    m_Key: day4.case.person5.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000056
+    m_Key: day4.case.person6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000057
+    m_Key: day4.case.person6.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000058
+    m_Key: day4.case.person7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000059
+    m_Key: day4.case.person7.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000060
+    m_Key: day4.case.person8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000061
+    m_Key: day4.case.person8.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000062
+    m_Key: day4.case.person9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000063
+    m_Key: day4.case.person9.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000064
+    m_Key: day4.case.person11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000065
+    m_Key: day4.case.person11.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000066
+    m_Key: day4.case.person12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000067
+    m_Key: day4.case.person12.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000068
+    m_Key: day4.case.person13
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000069
+    m_Key: day4.case.person13.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000070
+    m_Key: day4.case.person15
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000071
+    m_Key: day4.case.person15.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000072
+    m_Key: day4.case.person16
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000073
+    m_Key: day4.case.person16.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000074
+    m_Key: day4.case.person18
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000075
+    m_Key: day4.case.person18.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000076
+    m_Key: day4.case.person19
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000077
+    m_Key: day4.case.person19.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000078
+    m_Key: day4.case.person20
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000079
+    m_Key: day4.case.person20.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000080
+    m_Key: day4.case.person21
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000081
+    m_Key: day4.case.person21.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000082
+    m_Key: day4.case.person22
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000083
+    m_Key: day4.case.person22.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000084
+    m_Key: day4.case.person23
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000085
+    m_Key: day4.case.person23.note
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000089
+    m_Key: day4.case.operation.found
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704756410417426
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704756410417426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798126640519
