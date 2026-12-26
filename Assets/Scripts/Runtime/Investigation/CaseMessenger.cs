@@ -275,8 +275,6 @@ namespace EyeMaze
             else if (!file.OwnedByCase)
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
-            if (file.Id == CaseFile.AUTOPSY)
-                SaveDocument(thread, FileOf(file.Case, CaseFile.EXTERNAL));
             _desktop.RefreshReceived();
             if (Current == thread) _log.Show(thread.Messages);
         }
@@ -354,7 +352,7 @@ namespace EyeMaze
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
         internal void BringToFront() => _desktop.OpenMessenger();
 
-        /// <summary>감식반의 대화를 열고 수신이 끝나면 해당 지도에 속한 사건별 검안서와 외표 소견서를 저장한다.</summary>
+        /// <summary>감식반 대화를 열고 수신이 끝나면 현재 지도에서 발견한 사람마다 외표 소견을 포함한 검안 파일을 저장한다.</summary>
         internal void OfferAutopsy()
         {
             int lab = System.Array.IndexOf(_contacts, LAB);

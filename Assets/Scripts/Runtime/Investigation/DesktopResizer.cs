@@ -31,6 +31,25 @@ namespace EyeMaze
         private Rect _startFrame;
         private Vector2 _startPoint;
 
+        internal Rect Frame => new Rect((Vector2)_window.localPosition + _window.rect.min, _window.rect.size);
+        internal Vector2 MinimumSize => _content == null ? _minimumSize : ContentSize(_minimumSize.x / _content.rect.width);
+
+        /// <summary>내용 배율 scale에 고정 제목 줄 높이를 더한 창 크기를 반환한다.</summary>
+        private Vector2 ContentSize(float scale) => _content.rect.size * scale - Vector2.up * _content.anchoredPosition.y;
+
+        /// <summary>비교 칸 cell에 창을 맞춘다. 비율을 유지하는 창은 제목 줄을 제외한 공간에 맞춰 중앙에 놓는다.</summary>
+        internal void FitCell(Rect cell)
+        {
+            if (_content != null)
+            {
+                float scale = Mathf.Min(cell.width / _content.rect.width,
+                    (cell.height + _content.anchoredPosition.y) / _content.rect.height);
+                Vector2 size = ContentSize(scale);
+                cell = new Rect(cell.center - size * 0.5f, size);
+            }
+            Place(cell);
+        }
+
         /// <summary>포인터 data가 누른 가장자리와 그때의 창 자리를 기억하고 크기 바꾸기를 시작한다.</summary>
         public void OnBeginDrag(PointerEventData data)
         {
@@ -40,7 +59,7 @@ namespace EyeMaze
             if (_dragEdge == Vector2Int.zero) return;
             CrtPointer.BeginDrag(data);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, pressed, data.pressEventCamera, out _startPoint);
-            _startFrame = new Rect((Vector2)_window.localPosition + _window.rect.min, _window.rect.size);
+            _startFrame = Frame;
         }
 
         /// <summary>포인터 data가 움직인 만큼 잡은 가장자리를 옮기고 반대쪽 가장자리는 그대로 둔다.</summary>
@@ -123,14 +142,14 @@ namespace EyeMaze
             scale = Mathf.Clamp(scale, Mathf.Min(_minimumSize.x / full.x, largest), largest);
 
             // 잡은 변의 맞은편은 붙박아 둔다. 끌지 않은 방향으로 함께 커지다 화면을 넘을 때만 안으로 민다.
-            Vector2 size = new Vector2(full.x * scale, head + full.y * scale);
+            Vector2 size = ContentSize(scale);
             float left = _dragEdge.x < 0 ? _startFrame.xMax - size.x : _startFrame.xMin;
             float bottom = _dragEdge.y > 0 ? _startFrame.yMin : _startFrame.yMax - size.y;
             return new Rect(Mathf.Clamp(left, area.xMin, area.xMax - size.x), Mathf.Clamp(bottom, area.yMin, area.yMax - size.y), size.x, size.y);
         }
 
         /// <summary>바탕 화면 좌표의 자리 frame에 창을 놓고 내용 묶음이 있으면 배율을 맞춘다.</summary>
-        private void Place(Rect frame)
+        internal void Place(Rect frame)
         {
             _window.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, frame.width);
             _window.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, frame.height);

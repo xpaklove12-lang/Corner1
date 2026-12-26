@@ -25,7 +25,7 @@ flowchart TD
     T --> O[게임오버 창]
     O -->|다시 하기| G
     R -->|맞는 구역| F[시신 발견 CASE-07]
-    F --> M[검안서와 외표 소견서 수신 CASE-10]
+    F --> M[외표 소견을 포함한 검안 파일 수신 CASE-10]
     M --> S[명단 검색 CASE-13]
     S --> I[신원 확정 CASE-11]
     I -->|틀림| S
@@ -75,13 +75,14 @@ flowchart TD
 
 ### 경찰 메신저 (CASE-02)
 
-처음에는 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 한서진은 시신을 찾으면 검안서와 외표 소견서를 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
+처음에는 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다. 준비된 답장을 4초 동안 보내지 않으면 보내기 단추의 글이 깜박인다.
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 입력란 위까지 이어지는 대화 기록을 휠, 드래그, 세로 스크롤바로 읽는다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
 - 동료 메시지가 끝나면 다른 대화를 보고 있어도 첨부를 발신자 대화와 사건 기록에 자동으로 저장한다. 파일이 도착한 메시지 바로 다음에 문서 아이콘과 파일명, 열기 단추가 있는 카드를 한 장씩 놓는다. 카드는 대화 내역과 함께 스크롤하고 이전 카드도 다시 열 수 있다. 별도의 수신 문구, 고정 첨부 칸, 전송 상태와 진행 막대는 표시하지 않는다. 수정체 카드를 누르면 해당 눈으로 전환해 판독이나 사진을 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
-- 사건 기록에는 수신을 마친 검안서와 외표 소견서 등이 수신 순서대로 맨 위부터 놓인다. 받은 파일이 없으면 비어 있다. 파일 이름을 누르면 메모장으로 열린다.
+- 창의 폭이 920 미만이거나 높이가 660 미만이면 프로필, 부서, 분류와 안내를 접는다. 동료 이름과 안 읽은 수, 사건 번호를 남기고 대화, 첨부, 답장과 출동 보고에 자리를 더 준다.
+- 사건 기록에는 수신을 마친 파일이 수신 순서대로 맨 위부터 놓인다. 검안 파일은 해당 사건에 한 번만 표시된다. 받은 파일이 없으면 비어 있다. 파일 이름을 누르면 메모장으로 열린다.
 - 소포 조사기록을 보내도록 설정한 날에만 첫 번째 퍼즐 뒤에 이정우가 연락한다.
 - 동료와 파일은 게임 안에 있다. 대화와 파일은 이번 플레이 동안 유지한다.
 
@@ -173,11 +174,12 @@ flowchart TD
 
 ### 검안서와 외표 소견서 (CASE-10)
 
-시신을 찾으면 한서진의 대화로 바뀌며 검안서와 외표 소견서를 함께 받는다. 메시지가 끝나면 두 문서가 각각 별도 파일로 저장된다.
+시신을 찾으면 한서진의 대화로 바뀐다. 메시지가 끝나면 한 사람의 시체검안서와 외표 소견서를 파일 하나로 받는다.
 
-- 검안서에는 성별 등 기본 사항과 사인 및 의견이 적힌다. 같은 사건의 외표 소견서에는 감식반이 신체 부위별로 관찰한 내용이 적힌다. 검안서는 1천 번대, 외표 소견서는 2천 번대 공문서 번호를 쓴다. 사건 번호는 두 문서가 공유한다.
+- 처음 열면 요약에 사건 번호와 발견 구역, 성별과 체격, 치아로 추정한 나이, 사망 추정 시각, 사인과 신체 특징이 나온다. 서로 다른 사람의 왼손과 오른손 소견은 같은 행에 놓인다.
+- 제목 줄에서 요약, 시체검안서, 외표 소견서를 고른다. 두 원문의 문서 번호와 발견일, 부위별 관찰 기록이 유지된다.
 - 치아와 쇄골로 나이대를, 굳은살과 시계 자국으로 주 사용 손을, 꿰맨 자국으로 수술 자국을 알아낸다. 왼 무릎의 아물지 않은 상처는 수술과 무관하다. 손톱 밑 쇳가루는 직업을 좁히지만 사진과 합쳐야 하나로 정해진다.
-- 한서진의 대화와 사건 기록 모두 누른 문서만 연다. 검안서를 열 때 외표 소견서는 자동으로 열리지 않는다.
+- 한서진의 첨부와 사건 기록에서 같은 파일을 연다. 요약을 처음 읽을 때부터 기존 소지품 연락 조건이 적용된다.
 
 ### 신원 확인 (CASE-11)
 
@@ -224,7 +226,8 @@ flowchart TD
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
 - 작업 표시줄에는 연 순서대로 일반 창은 폭 144, 메모장은 폭 102의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
-- 검안서와 외표 소견서는 각각 독립된 메모장으로 열린다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
+- 작업 표시줄의 비교 단추나 F3로 보이는 창들을 나란히 놓는다. 창을 열거나 닫거나 최소화하거나 복원하면 다시 자리를 나눈다. 창을 앞으로 가져올 때는 자리가 유지된다. 직접 옮기거나 크기를 바꿀 수 있고 복원 단추나 F3를 누르면 비교 전 위치와 크기로 돌아간다.
+- 검안 파일은 사람마다 독립된 메모장으로 열린다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 쪽과 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
 - 메모장은 제목 줄이 서로 어긋나도록 열리며 작업 표시줄에서 문서를 전환한다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
 - 새 사진을 받으면 사진 창이 맨 앞에 온다. 판독 중이 아닐 때 사진 창의 닫기는 그 창만 닫는다.
@@ -236,7 +239,8 @@ flowchart TD
 창의 가장자리나 모서리를 끌면 잡은 쪽만 움직여 창 크기가 바뀐다. 잡을 수 있는 자리에서는 커서가 양쪽 화살표가 되고, 오른쪽 아래 모서리에는 빗금이 보인다.
 
 - 기록 열람, 메모장, 메신저는 새 너비에 맞춰 글 줄을 다시 나누고, 높이만큼 더 많거나 적은 줄을 보인다. 메신저는 마지막 줄을 보고 있었으면 계속 마지막 줄을, 지난 대화를 읽고 있었으면 맨 위에 보이던 글을 그대로 보인다.
-- 수사 사진, 신원 확인, 소지품은 가로세로 비율을 지키며 안의 그림과 글, 단추가 함께 커지고 작아진다. 제목 줄의 크기는 그대로다.
+- 수사 사진과 신원 확인은 제목 줄 아래 내용의 비율을 유지한다. 폭 1000 미만에서 중복 제목이나 축소 사진 번호를 접고 조사 글, 단서, 비고와 진행 단추에 자리를 더 준다. 넓히면 기본 배치로 돌아간다.
+- 소지품 창에서는 그림의 비율을 유지하고 설명과 뒤집기 단추를 남긴다. 작은 창은 축소 그림 아래의 이름을 접고, 물건이 하나면 선택 목록 전체를 접는다.
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
 - 바꾼 크기는 최소화하거나 닫았다 열어도 이번 플레이 동안 남는다. 저장해서 이어 하면 처음 크기로 돌아온다.
 
@@ -253,7 +257,7 @@ flowchart TD
 
 시작 메뉴의 받은 편지함은 다른 프로그램처럼 창으로 열린다. 위의 목록에서 편지를 고르면 아래에 본문이 나온다.
 
-- 목록에는 보낸 사람, 제목, 받은 날짜가 있고 새로 온 편지가 맨 위에 온다. 창을 열면 맨 위의 편지가 골라져 있다.
+- 목록에는 보낸 사람, 제목, 받은 날짜가 있고 새로 온 편지가 맨 위에 온다. 창을 열면 맨 위의 편지가 골라져 있다. 폭 700 미만이면 목록의 날짜를 접고 제목을 넓힌다. 날짜는 본문 위에서 읽을 수 있다. 편지가 다섯 통보다 적으면 빈 줄만큼 본문을 넓힌다.
 - 읽지 않은 편지는 봉투가 닫혀 있고, 읽으면 봉투가 열린다. 시작 메뉴의 느낌표는 읽지 않은 편지가 있을 때만 뜬다.
 - 편지는 날마다 아침에 들어와 있다. 지난 날의 편지는 읽은 것으로 남아 다음 날에도 다시 읽을 수 있다.
 - 1일차에는 배당 통지와 전산실의 컴퓨터 사용 안내가 있고, 다음 날부터는 배당 통지가 한 통씩 온다.
@@ -280,7 +284,7 @@ flowchart TD
 선택한 사건의 단계나 대사에 설정된 날짜와 시각에 맞춰 사건 시계가 바뀐다. 작업 표시줄과 책상 모니터에는 해당 시각이 표시되며 다음 변경 지점까지 시간이 흐르지 않는다.
 
 - 첫 사진을 받으면 첫 판독 시각, 출동 명령을 보내면 파견 시각으로 바뀐다. 헛걸음과 재파견에서는 별도 시간 노드가 없으면 현재 시각을 유지한다.
-- 시신을 찾으면 발견 시각으로, 검안서와 외표 소견서의 전송을 마치면 수신 시각으로 바뀐다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
+- 시신을 찾으면 발견 시각으로, 검안 파일의 전송을 마치면 수신 시각으로 바뀐다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
 - 접수기록과 소포 조사기록을 보내는 날에는 두 문서에 사건 시작 일시가 나온다. 배당 메일에는 시작일이 나오고 검안서의 발견일은 이튿날 검안서를 받아도 시신을 발견한 날짜로 유지한다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
 - 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시하고 직접 입력한 답장은 그대로 둔다.
 
@@ -328,7 +332,7 @@ flowchart TD
 - 인계가 끝나면 수정체 파일이 눈의 수만큼 온다. 어느 것부터 열어도 된다.
 - 고리 각도, 받은 사진, 신원 검색 값은 눈마다 따로 남는다. 다른 눈으로 옮겼다가 돌아와도 그대로다.
 - 서로 다른 지도를 쓰면 고른 후보와 수색 기록이 눈마다 따로 남고 출동 기회도 눈마다 두 번이다. 한 눈에서 다 쓰면 게임오버고, 다시 하면 그 눈의 지도 대조부터 한다. 다른 눈의 진행은 남는다.
-- 검안서와 외표 소견서는 시신별로 따로 받는다. 3일차에는 지도, 고른 후보, 수색 기록과 출동 기회를 공유하고 두 사람의 문서 네 개를 함께 받는다. 함께 발견한 소지품 연락은 한 번만 온다. 파일 이름에 사건 번호가 붙고, 두 눈의 것을 나란히 띄울 수 있다.
+- 3일차에는 지도, 고른 후보, 수색 기록과 출동 기회를 공유한다. 메신저에서 사건 번호가 붙은 검안 파일 두 개를 함께 받아 나란히 읽을 수 있다. 사건 기록에서는 선택한 눈의 검안 파일이 보인다. 함께 발견한 소지품 연락은 한 번만 온다.
 - 이름을 확정한 사람은 다른 눈의 검색 결과에 "신원 확인됨"으로 나오고 고를 수 없다. 이미 골라 뒀다면 선택도 풀린다.
 - 모든 눈의 이름을 확정해야 "오늘 업무 마치기"가 나온다.
 
@@ -346,9 +350,9 @@ flowchart TD
 문서 창의 기본 크기는 900×630(30:21)이며 제목줄에 파일 이름이 나온다. 일반 문서는 흰 용지에 본문보다 큰 남색 제목이 있고 항목 이름과 값은 열에 맞춰 표시한다.
 
 - 제목과 본문을 드래그해 선택하고 Ctrl+C를 누르면 서식 없이 글만 복사된다. 글자를 입력하거나 삭제하거나 붙여넣어도 내용은 바뀌지 않는다.
-- 검안서와 외표 소견서는 첨부와 목록, 창 제목에 확장자를 표시하지 않는다. 한국어 양식은 흰 가로 용지에 단말과 같은 남색 제목과 회청색 표를 쓰고, 도판과 표를 용지 양끝까지 채운다. 제목부터 직인까지 한 화면에 표시하고 창 크기에 맞춰 본문과 도판을 함께 확대하거나 축소한다. 외표 소견서는 세 장의 도판에 관찰 번호를 표시한다. 도판을 누르면 커지고 다시 누르면 읽던 위치로 돌아간다.
+- 검안 파일은 첨부와 목록, 창 제목에 확장자를 표시하지 않는다. 1·2일차 한국어 원문은 흰 가로 용지에 단말과 같은 남색 제목과 회청색 표를 쓴다. 제목부터 직인까지 한 화면에 표시하고 창 크기에 맞춰 본문과 도판을 함께 확대하거나 축소한다. 외표 소견서의 도판 세 장은 관찰 번호를 표시한다. 도판을 누르면 커지고 다시 누르면 읽던 위치로 돌아간다.
 - 검안서는 기본 사항 뒤에 “사인과 의견”을 소제목과 여백으로 구분한다. 긴 글은 휠이나 오른쪽 세로 스크롤바로 읽는다. 닫은 파일을 다시 열면 첫 줄부터 보인다.
-- 문서에는 증거 열기나 쪽 넘김 단추가 없다. 문서를 보며 Enter를 눌러도 판독으로 넘어가지 않는다. 수정체 파일을 열거나 책상에서 장비를 눌러 판독한다.
+- 검안 파일에서만 요약과 두 원문을 고르는 단추가 보인다. 언어를 바꿔도 선택한 쪽을 유지한다. 문서를 보며 Enter를 눌러도 판독으로 넘어가지 않는다. 수정체 파일을 열거나 책상에서 장비를 눌러 판독한다.
 
 ### 마지막 판의 분광과 굴절 (CASE-08)
 
@@ -382,6 +386,7 @@ flowchart TD
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
 
 - 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
+- `바탕 화면` 프리팹의 `DesktopComparison`에서 왼쪽 아이콘 여백과 창 간격을 정한다. 작은 창에서만 달라지는 항목은 해당 프리팹의 `CompactWindowLayout`에서 기준 폭과 높이, 숨길 항목, 각 변의 이동량으로 지정한다. 기준이 0인 축은 사용하지 않는다.
 - 도트 커서는 투명 여백을 제외한 모든 불투명 픽셀을 실제 모니터 유리에 투영해 경계를 확인한다. 화면이나 유리 밖으로 한 픽셀이라도 나가면 기본 커서로 돌아간다.
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
 - `OptographerStation`의 조리개 구동 설정에서 회전 시작 시점, 작동 시간, 회전 각도와 날이 열리는 시점을 조절한다. 광학부의 회전축은 렌즈 캔버스의 중심이다. 조리개가 판독 화면을 가릴 수 있도록 두 오브젝트를 같은 카메라 레이어에 두고 조리개를 캔버스보다 뒤에 그린다.
@@ -396,7 +401,7 @@ flowchart TD
 - 수사실의 픽셀 수와 명암은 `BureauDither.mat`, 장비와 확대 화면의 렌즈는 `Specimen.mat`, 사진은 `Optogram.mat`에서 조절한다. 사진은 216칸 격자에서 아홉 단계 명암을 사용한다. 판독문과 지도에는 사진 필터를 적용하지 않는다.
 - `Assets/Fonts/CaseBody.asset`(조선굵은명조)이 수사실 화면의 모든 글에 쓰는 글꼴이고, 필요한 글자를 그때그때 굽는다. 굵게로 표시한 글(창 제목, 신문 제호와 기사 제목, 방송 제목, 시작 버튼)은 `CaseTitle.asset`(조선일보 로고체)으로 나온다. 조선굵은명조에 없는 문자는 `CaseChat.asset`이 보충한다.
 - `Assets/Localization/Data/CaseClues.asset`가 단서와 결론 본문을 제공한다. 본문을 비운 사진 기록은 사진 창에 안내를 표시하지 않는다. 수집과 조합은 기록 전용 모드로 동작한다. 눈 퍼즐과 판 수, 사진의 중심, 확대 배율, 지도 좌표, 사진 묶음 수, 인계 답장 수는 하루 사건 에셋 `Assets/Data/CaseDay01.asset`에서 정하고, `Assets/Data/CaseCalendar.asset`이 오늘 사건을 고른다. 묶음 하나가 사진 세 장이므로 판 수는 묶음 수의 세 배로 맞춘다.
-- 정답 구역, 출동 횟수, 실종자와 검색 값, 눈 주인은 `Assets/Data/IdentityCase01.asset`에 있고 글은 문자열 표 Game의 `case.person`, `case.roster`, `case.identity` 줄에 있다. 직업은 실종자마다 문구 key로 적고, 버튼은 명단에서 모은다. 검색 값 칸은 신원 확인 창에 미리 놓여 있다. 앞의 여섯 칸은 늘 직업이 쓰므로 직업은 여섯 가지까지 두고(넘으면 콘솔에 경고가 나온다), 다른 항목은 값을 더하면 칸도 같은 순서로 더한다. 명단을 바꾸면 검안서에서 아는 값(나이대, 주 사용 손, 신체 특징, 성별)만 맞는 사람이 결과 줄 수보다 많은지 확인한다. 적으면 직업을 몰라도 결과가 나온다. 검색 연출 시간과 직업 버튼이 나오는 시간은 신원 확인 창에서 조절한다. 메모장 글에 `<page>`를 넣으면 그 뒤의 첫 줄이 소제목이 된다. 검안서와 외표 소견서의 본문은 각각 `case.autopsy.body`와 `case.external.body`에 둔다. 한국어 검안 기록은 Game 표에서 `<pos>`와 `<line-height>`로 용지에 맞춘다. 사건 자료에 용지와 위에서부터 순서대로 확대 도판 세 장을 연결한다. 도판 위치를 바꿀 때는 850×570 용지 기준의 클릭 영역도 함께 맞춘다. 조사 글은 문자열 표 Game의 `case_lock.survey`, 마음의 소리는 `case_lock.voice` 줄이다(한 칸에 줄을 바꿔 여러 개를 쓴다). 마음의 소리가 나오는 화면은 수사관 컴퓨터 아래의 "떠오르는 기억"이고, 어두워지고 또렷해지는 시간과 글자 속도, 흔들리는 폭, 글이 떠다니는 폭, 광경의 어둡기를 조절한다.
+- 정답 구역, 출동 횟수, 실종자와 검색 값, 눈 주인은 `Assets/Data/IdentityCase01.asset`에 있고 글은 문자열 표 Game의 `case.person`, `case.roster`, `case.identity` 줄에 있다. 직업은 실종자마다 문구 key로 적고, 버튼은 명단에서 모은다. 검색 값 칸은 신원 확인 창에 미리 놓여 있다. 앞의 여섯 칸은 늘 직업이 쓰므로 직업은 여섯 가지까지 두고(넘으면 콘솔에 경고가 나온다), 다른 항목은 값을 더하면 칸도 같은 순서로 더한다. 명단을 바꾸면 검안서에서 아는 값(나이대, 주 사용 손, 신체 특징, 성별)만 맞는 사람이 결과 줄 수보다 많은지 확인한다. 적으면 직업을 몰라도 결과가 나온다. 검색 연출 시간과 직업 버튼이 나오는 시간은 신원 확인 창에서 조절한다. 메모장 글에 `<page>`를 넣으면 그 뒤의 첫 줄이 소제목이 된다. 검안 파일은 `CaseDay`의 검안 요약과 외표 소견, 수신 문서의 `case.autopsy` 본문을 함께 읽는다. Forensic 표에서 사건별 요약과 두 원문을 편집한다. 3일차 두 번째 사람의 원문은 Case03 표에 있다. 한국어 용지 양식은 `<pos>`와 `<line-height>`로 용지에 맞춘다. 사건 자료에 용지와 위에서부터 순서대로 확대 도판 세 장을 연결한다. 도판 위치를 바꿀 때는 850×570 용지 기준의 클릭 영역도 함께 맞춘다. 조사 글은 문자열 표 Game의 `case_lock.survey`, 마음의 소리는 `case_lock.voice` 줄이다(한 칸에 줄을 바꿔 여러 개를 쓴다). 마음의 소리가 나오는 화면은 수사관 컴퓨터 아래의 "떠오르는 기억"이고, 어두워지고 또렷해지는 시간과 글자 속도, 흔들리는 폭, 글이 떠다니는 폭, 광경의 어둡기를 조절한다.
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
@@ -404,6 +409,7 @@ flowchart TD
 ### 주의
 
 - 같은 날의 사건은 저마다 자기 `IdentityCase`의 명단을 쓴다. 같은 사람은 이름 문구 key로 알아보므로, 명단을 함께 쓰게 하려면 두 에셋에 같은 key로 같은 사람을 넣는다.
+- 메모장의 요약과 두 원문에는 기존 수신 문서 단추 세 개를 사용한다. 사건 기록은 같은 프리팹을 목록으로 사용하므로 단추 위치를 바꿀 때는 메모장 인스턴스에만 적용한다.
 - 메모장은 네 개, 소지품 창은 두 개까지 함께 뜬다. 눈이 셋이고 소지품도 셋이면 창을 더 놓는다.
 
 - 도시의 움직임은 두 곳에서 고친다. 창문 불이 바뀌는 간격, 옆 창으로 옮겨 가는 빠르기, 텔레비전을 켜 둔 방은 `바탕 화면` 프리팹의 `화면 보호기 > 도시 > 창문 불`에서 고친다. 구름의 빠르기와 짙기, 김, 경고등, 비행기 불빛은 도시와 창문 불이 함께 쓰는 재질 `Assets/Arts/Investigation/CityDusk.mat`에서 고친다. 화면에서 한 번에 바뀌는 넓이가 커지면 눈이 아프므로 구름의 빠르기와 짙기는 조금씩 올린다.
@@ -429,7 +435,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply` |
+| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply`, `CompactWindowLayout.Refresh` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
@@ -437,19 +443,19 @@ flowchart TD
 | CASE-07 | `GameInputManager.SkipHeld`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
-| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.SaveDocument`, `CaseFile.Name`, `CaseChatLog.FileCard`, `CaseMessenger.OpenLinked` |
+| CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.SaveDocument`, `CaseFile.Name`, `CaseChatLog.FileCard`, `CaseMessenger.OpenLinked`, `CaseDay.AutopsySummary`, `CaseDay.ExternalFindings`, `CaseNotepad.ShowPage`, `DialogueFlow` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
-| CASE-14 | `CaseNotepad.Read`, `CaseNotepad.FormatSection`, `CrtDocumentField.ShowPlate`, `CrtDocumentField.FitPaper`, `CrtDocumentField.OnPointerDown`, `CrtDocumentField.OnDrag`, `CrtDocumentField.CopySelection`, `CaseDesktop.OpenProfile`, `CaseDesktop.RefreshReceived` |
+| CASE-14 | `CaseNotepad.Read`, `CaseNotepad.FormatSection`, `CrtDocumentField.ShowPlate`, `CrtDocumentField.FitPaper`, `CrtDocumentField.OnPointerDown`, `CrtDocumentField.OnDrag`, `CrtDocumentField.CopySelection`, `CaseDesktop.OpenProfile`, `CaseDesktop.RefreshReceived`, `ForensicTabs.Show`, `CaseNotepad.ShowBody` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Entry`, `MapCandidates.Choose`, `PhotoInvestigation.CandidateChanged`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `GameInputManager.EscapePressed`, `GameInputManager.TogglePhotosPressed`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles` |
+| CASE-22 | `GameInputManager.EscapePressed`, `GameInputManager.TogglePhotosPressed`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles`, `CaseDesktop.ToggleComparison`, `DesktopComparison.Arrange`, `DesktopComparison.Restore`, `DesktopWorkspace.FitComparison`, `GameInputManager.ToggleComparisonPressed` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit` |
+| CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
-| CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar` |
+| CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |
 | CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
 | CASE-47 | `DispatchReport.Conclude`, `RemovalCutscene.Play`, `RemovalScreen.Write`, `RemovalTrack.ToCell`, 셰이더 `Investigation/RemovedFile` |
@@ -460,5 +466,5 @@ flowchart TD
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `PhotoInvestigation.ConfirmArea`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
-| CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh` |
+| CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |

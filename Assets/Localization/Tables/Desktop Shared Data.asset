@@ -787,6 +787,26 @@ MonoBehaviour:
     m_Key: case.phonebook.post.address
     m_Metadata:
       m_Items: []
+  - m_Id: 72306833911816
+    m_Key: case.compare
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911817
+    m_Key: case.restore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911818
+    m_Key: case.report.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911819
+    m_Key: case.report.exam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911820
+    m_Key: case.report.findings
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -205,10 +205,11 @@ namespace EyeMaze
             Operation("검안서 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
             Line("감식반  ·  검안서와 외표 소견서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
-            Line("검안서와 외표 소견서 수신 완료", CHAT + "CompleteTransfer");
+            Line("검안 파일 수신 완료", CHAT + "CompleteTransfer");
             TimeNode();
-            Line("검안서 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
-            Line("외표 소견서 열기", "CaseDesktop.OpenNotepad", Document("case.external", "_body"));
+            Line("검안 요약 열기", "CaseDesktop.OpenNotepad", _day.FindProperty("_autopsySummary"), stage: CaseStage.Discovery);
+            Line("시체검안서 원문", "CaseNotepad.ShowPage", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
+            Line("외표 소견서 원문", "CaseNotepad.ShowPage", _day.FindProperty("_externalFindings"));
             if (_day.FindProperty("_belongings").arraySize > 0)
             {
                 Branch("검안서 열람 후 대기 시간 경과  ·  신원 미확정");

@@ -44,6 +44,7 @@ namespace EyeMaze
         [SerializeField] private DesktopVolume _volume;
         [Tooltip("하루를 시작할 때 바탕 화면을 덮는 화면 보호기")]
         [SerializeField] private ScreenSaver _saver;
+        private DesktopComparison _comparison;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -94,13 +95,15 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window, _phoneBook.Window });
-            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
+            // 비교할 때 두 사람의 검안 파일을 같은 줄에서 읽도록 문서 창부터 등록한다.
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
                 _windows.Add(pad.Window);
             }
+            _windows.AddRange(new[] { _photoWindow, _identityWindow });
+            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -110,6 +113,9 @@ namespace EyeMaze
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
             RefreshApps();
+            _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
+            _comparison.Bind(_windows);
+            _comparison.Button.onClick.AddListener(ToggleComparison);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -190,6 +196,11 @@ namespace EyeMaze
                 HideMenu();
                 return;
             }
+            if (GameInputManager.ToggleComparisonPressed && !_reader.ShowingGlimpse)
+            {
+                ToggleComparison();
+                return;
+            }
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;
             if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
@@ -234,7 +245,7 @@ namespace EyeMaze
                 WriteDocument(key);
             }
             foreach (CaseNotepad pad in _notepads)
-                if (pad.Window.IsOpen) ReadFile(pad, pad.File);
+                if (pad.Window.IsOpen) ReadFile(pad, pad.File, true);
         }
 
         /// <summary>
@@ -292,11 +303,20 @@ namespace EyeMaze
             if (window != Front) Raise(window);
         }
 
+        /// <summary>단추나 단축키로 비교 배치를 전환하고 열린 메뉴와 단추 선택을 해제한다.</summary>
+        private void ToggleComparison()
+        {
+            HideMenu();
+            EventSystem.current.SetSelectedGameObject(null);
+            _comparison.Toggle();
+        }
+
         /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴와 새 연락 알림은 언제나 창보다 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
-            _shown.Remove(window);
+            bool alreadyShown = _shown.Remove(window);
             _shown.Add(window);
+            if (!alreadyShown) _comparison.Arrange();
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
@@ -431,13 +451,13 @@ namespace EyeMaze
             _messenger.NoteOpened(file);
         }
 
-        /// <summary>메모장 pad에 file을 표시하고 신원이 확인된 접수기록에만 눈 주인의 이름을 덧붙인다.</summary>
-        private void ReadFile(CaseNotepad pad, CaseFile file)
+        /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다. keepPage로 검안 쪽을 유지한다.</summary>
+        private void ReadFile(CaseNotepad pad, CaseFile file, bool keepPage = false)
         {
-            string body = file.Body;
+            string suffix = "";
             if (file.Id == CaseFile.PROFILE && _identity.Confirmed)
-                body += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
-            pad.Read(file, body);
+                suffix = "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
+            pad.Read(file, suffix, keepPage);
         }
 
         /// <summary>문서 식별자 key로 그날의 공용 문서를 찾아 반환한다.</summary>
@@ -523,7 +543,7 @@ namespace EyeMaze
             if (close && window == _photoWindow) _reader.HideFiles();
             if (close) window.Close();
             else window.Minimize();
-            _shown.Remove(window);
+            if (_shown.Remove(window)) _comparison.Arrange();
             MarkFront();
         }
 

@@ -71,6 +71,26 @@ MonoBehaviour:
     m_Key: day4.case.external.body
     m_Metadata:
       m_Items: []
+  - m_Id: 384588439715850
+    m_Key: case.autopsy.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715851
+    m_Key: day2.case.autopsy.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715852
+    m_Key: day3.case.autopsy.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 384588439715853
+    m_Key: day3.partner.case.autopsy.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000090
+    m_Key: day4.case.autopsy.summary
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
