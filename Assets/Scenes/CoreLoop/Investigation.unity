@@ -47310,7 +47310,7 @@ MonoBehaviour:
   _maxWidthFraction: 1
   _prismRadius: 0.092
   _marbleRadius: 0.064
-  _coreRadius: 0.15
+  _coreRadius: 0.095
   _beamWidth: 0.005
   _pulseSpeed: 0.34
   _contactRadius: 0.061
