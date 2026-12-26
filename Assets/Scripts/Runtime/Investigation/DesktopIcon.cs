@@ -31,6 +31,12 @@ namespace EyeMaze
             _rect.anchoredPosition = _home;
         }
 
+        void Start()
+        {
+            // 처음 나온 날에 옮겨 둔 다른 아이콘이 자리를 차지했으면 비켜 간다.
+            if (!_kept.ContainsKey(name) && IsTaken(_home)) MoveToFree(_home);
+        }
+
         void LateUpdate()
         {
             if (_dragging || _area == _desktop.rect.size) return;
@@ -113,6 +119,12 @@ namespace EyeMaze
         {
             Vector2 cell = NearestCell(_home);
             if (Vector2.Distance(cell, _home) < 1f) return;
+            MoveToFree(cell);
+        }
+
+        /// <summary>칸 cell부터 빈 칸을 찾아 아이콘을 옮기고 그 자리를 _home에 저장한다.</summary>
+        private void MoveToFree(Vector2 cell)
+        {
             // 위로 올라가며 빈 칸을 찾고, 그 열이 다 찼으면 왼쪽 열의 맨 아래부터 찾는다.
             while (IsTaken(cell))
             {
