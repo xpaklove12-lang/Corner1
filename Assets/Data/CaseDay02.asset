@@ -845,7 +845,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _photo: {fileID: 2800000, guid: 886f99f1f79c5ee4ca23d949ea3185a1, type: 3}
+      _photo: {fileID: 2800000, guid: 134035c866ca49ddba0fe224d4eabc09, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks: []
