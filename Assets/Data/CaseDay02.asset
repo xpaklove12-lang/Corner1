@@ -734,7 +734,34 @@ MonoBehaviour:
       _photo: {fileID: 2800000, guid: c8928b4388064d92bd35cd27ef4108cf, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-      _looks: []
+      _looks:
+      - _center: {x: 0.3611, y: 0.6296}
+        _size: 0.52
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.2604, y: 0.3889}
+        _size: 0.52
+        _pullSeconds: 0
+        _closeSeconds: 0.1
+        _shutSeconds: 0.1
+        _openSeconds: 0.2
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.5, y: 0.5}
+        _size: 1
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -756,7 +783,43 @@ MonoBehaviour:
       _photo: {fileID: 2800000, guid: 298acc46bf384921b94c67d75cc63195, type: 3}
       _center: {x: 0.52, y: 0.36}
       _zoom: 1
-      _looks: []
+      _looks:
+      - _center: {x: 0.3472, y: 0.7}
+        _size: 0.6
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.2778, y: 0.3981}
+        _size: 0.6
+        _pullSeconds: 0
+        _closeSeconds: 0.1
+        _shutSeconds: 0.1
+        _openSeconds: 0.2
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.5903, y: 0.338}
+        _size: 0.6
+        _pullSeconds: 0
+        _closeSeconds: 0.23
+        _shutSeconds: 0.23
+        _openSeconds: 0.42
+        _focusSeconds: 0.4
+        _glare: 0.35
+        _holdSeconds: 0.8
+      - _center: {x: 0.52, y: 0.5}
+        _size: 1
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
     - _survey:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -778,7 +841,25 @@ MonoBehaviour:
       _photo: {fileID: 2800000, guid: 134035c866ca49ddba0fe224d4eabc09, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-      _looks: []
+      _looks:
+      - _center: {x: 0.4028, y: 0.6852}
+        _size: 0.58
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.3958, y: 0.5}
+        _size: 1
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
     _point: {x: 237, y: 60}
   - _flag: case_gate
     _photos:
