@@ -337,33 +337,6 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049731
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049729
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049730
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
   - _id: case.autopsy
     _body:
       m_TableReference:
@@ -604,15 +577,6 @@ MonoBehaviour:
   - _flag: case_lock
     _photos:
     - _photo: {fileID: 2800000, guid: 232b5de197854dd4fbdb005bd139322a, type: 3}
-      _voice:
-        m_TableReference:
-          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-        m_TableEntryReference:
-          m_KeyId: 10220912619526
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -671,15 +635,6 @@ MonoBehaviour:
         _glare: 0
         _holdSeconds: 0.5
     - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
-      _voice:
-        m_TableReference:
-          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-        m_TableEntryReference:
-          m_KeyId: 10220912619527
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -701,15 +656,6 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
     - _photo: {fileID: 2800000, guid: 25fc220c9549b284b82906047bebdefd, type: 3}
-      _voice:
-        m_TableReference:
-          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-        m_TableEntryReference:
-          m_KeyId: 10220912619528
-          m_Key:
-        m_FallbackState: 0
-        m_WaitForCompletion: 0
-        m_LocalVariables: []
       _survey:
         m_TableReference:
           m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb

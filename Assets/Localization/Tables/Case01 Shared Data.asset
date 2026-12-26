@@ -31,18 +31,6 @@ MonoBehaviour:
     m_Key: case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049729
-    m_Key: case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Key: case.lab.file
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Key: case.lab.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049758
     m_Key: case.brief.line0
     m_Metadata:
@@ -333,18 +321,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10220912619525
     m_Key: case_lock.survey2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Key: case_lock.voice0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Key: case_lock.voice1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619528
-    m_Key: case_lock.voice2
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619529

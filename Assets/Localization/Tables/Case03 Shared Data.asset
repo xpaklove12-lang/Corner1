@@ -307,14 +307,6 @@ MonoBehaviour:
     m_Key: day3.case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893202
-    m_Key: day3.case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893203
-    m_Key: day3.case.lab.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893206
     m_Key: day3.case.partner.autopsy.body
     m_Metadata:
@@ -383,32 +375,16 @@ MonoBehaviour:
     m_Key: day3.caseclue.partner.title
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893239
-    m_Key: day3.case_lock.voice0
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893240
     m_Key: day3.case_lock.survey0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893241
-    m_Key: day3.case_lock.voice1
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
     m_Key: day3.case_lock.survey1
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893243
-    m_Key: day3.partner.case_lock.voice0
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893244
     m_Key: day3.partner.case_lock.survey0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893245
-    m_Key: day3.partner.case_lock.voice1
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246

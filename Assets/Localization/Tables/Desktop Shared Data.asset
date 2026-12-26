@@ -175,10 +175,6 @@ MonoBehaviour:
     m_Key: scene.screen.Filters
     m_Metadata:
       m_Items: []
-  - m_Id: 85000000000085
-    m_Key: scene.screen.PhotosClickAgainToEnlarge
-    m_Metadata:
-      m_Items: []
   - m_Id: 85000000000086
     m_Key: scene.screen.MissingPersons
     m_Metadata:

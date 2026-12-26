@@ -307,6 +307,8 @@ namespace EyeMaze
             _startFov = _lensCamera.fieldOfView;
             _destination = destination;
             _elapsed = 0f;
+            // 컴퓨터 앞에서는 판독이 멈추므로 막 받은 사진을 먼저 사진 창으로 넘긴다.
+            if (destination == View.Monitor) _puzzle.PassToComputer();
             EnableControls(false);
             if (_approachLens)
             {

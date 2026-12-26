@@ -56,27 +56,6 @@ MonoBehaviour:
       Origin unknown.'
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049729
-    m_Localized: Lens scan complete.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Localized: Forensic_Findings.txt
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Localized: '[Forensics] Case 02-0111
-
-
-      Human eye in parcel. Lens scanned.
-
-      DNA
-      collected. No match.
-
-
-      Compare once the body is found.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049758
     m_Localized: 'Kang Yeonsu, Special Investigations.
 
@@ -397,11 +376,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: 2 shifts, 30 staff / Passengers, boat storage
+    m_Localized: 2 shifts, 30 staff / Ship lifts, painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
-    m_Localized: Riverside Pier
+    m_Localized: Riverside Ship Painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
@@ -446,24 +425,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 10220912619529
     m_Localized: Enter   Show all
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: 'Who are you?
-
-      This area is staff only.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: 'Is everyone gone? It''s so quiet.
-
-      I just heard footsteps.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: 'After today I get a break.
-
-      I''ll sit a little longer.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619525

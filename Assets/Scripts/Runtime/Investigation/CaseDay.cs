@@ -47,7 +47,6 @@ namespace EyeMaze
         [Serializable]
         internal sealed class Shot
         {
-            [SerializeField] private LocalizedString _voice;
             [SerializeField] private LocalizedString _survey;
             [SerializeField] private LocalizedString _range;
             [SerializeField] private Texture2D _photo;
@@ -56,7 +55,6 @@ namespace EyeMaze
             [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
-            internal LocalizedString Voice => _voice;
             internal LocalizedString Survey => _survey;
             internal LocalizedString Range => _range;
             internal Texture2D Photo => _photo;
