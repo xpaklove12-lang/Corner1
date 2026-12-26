@@ -388,18 +388,6 @@ MonoBehaviour:
     m_Localized: "Enter   \u5168\u6587\u8868\u793A"
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: "\u8AB0\u3067\u3059\u304B\uFF1F\n\u3053\u3053\u306F\u5F93\u696D\u54E1\u3057\u304B\u5165\u308C\u306A\u3044\u306E\u306B\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: "\u7686\u5E30\u3063\u305F\u306E\u304B\u3002\u9759\u304B\u3059\u304E\u308B\u3002\n\u4ECA\u3001\u8DB3\u97F3\u304C\u3057\u305F\u306E\u306B\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: "\u4ECA\u65E5\u3092\u4E57\u308A\u5207\u308C\u3070\u4F11\u307F\u3060\u3002\n\u3082\u3046\u5C11\u3057\u5EA7\u3063\u3066\u3044\u3088\u3046\u3002"
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
     m_Localized: "\u5727\u529B\u8A08\u306E\u91DD\u304C\u9707\u3048\u308B\u3002\n\u6A2A\u306B\u306F\u7126\u3052\u305F\u624B\u888B\u304C\u3042\u308B\u3002"
     m_Metadata:

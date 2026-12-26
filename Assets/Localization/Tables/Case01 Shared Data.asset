@@ -335,18 +335,6 @@ MonoBehaviour:
     m_Key: case_lock.survey2
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619526
-    m_Key: case_lock.voice0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Key: case_lock.voice1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619528
-    m_Key: case_lock.voice2
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619529
     m_Key: case.glimpse.skip
     m_Metadata:

@@ -448,24 +448,6 @@ MonoBehaviour:
     m_Localized: Enter   Show all
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: 'Who are you?
-
-      This area is staff only.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: 'Is everyone gone? It''s so quiet.
-
-      I just heard footsteps.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: 'After today I get a break.
-
-      I''ll sit a little longer.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
     m_Localized: 'The pressure gauge needle trembles.
 

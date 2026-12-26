@@ -56,11 +56,6 @@ namespace EyeMaze
         [Header("조사 글")]
         [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text _survey;
-        [Tooltip("그 사진을 볼 때의 마음의 소리")]
-        [SerializeField] private TMP_Text _voice;
-        // 떠오르는 기억과 사진 창에 마음의 소리를 보일지 정하는 설정
-        [Tooltip("켜면 떠오르는 기억과 사진 창에 마음의 소리를 보여 준다")]
-        [SerializeField] private bool _showVoices;
         [SerializeField] private TMP_Text[] _numbers;
 
         private string _shown;
@@ -193,7 +188,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>지금 보는 사진의 번호와 조사 글, 마음의 소리를 사진 아래에 표시한다. 사진이 없는 기록에서는 안내를 표시한다.</summary>
+        /// <summary>지금 보는 사진의 번호와 조사 글을 사진 아래에 표시한다. 사진이 없는 기록에서는 안내를 표시한다.</summary>
         private void ShowSurvey()
         {
             for (int i = 0; i < _numbers.Length; i++)
@@ -202,7 +197,6 @@ namespace EyeMaze
             CaseDay owner = _reader.Day;
             // 검색하는 동안에는 지금 범위를 칠하는 사진의 글을 보여 준다.
             if (Mapping && _candidates.Photo >= 0) owner = MapDayOf(_candidates.Photo, out photo);
-            _voice.text = _index < 0 || !_showVoices ? "" : ShotAt(owner, photo).Voice.GetLocalizedString();
             _mapHint.text = MapHint();
             if (_index < 0)
             {
@@ -245,9 +239,6 @@ namespace EyeMaze
 
         /// <summary>사건 day에서 받은 순서 index의 사진을 반환한다.</summary>
         private static CaseDay.Shot ShotAt(CaseDay day, int index) => day.Frames[index / day.PhotosPerGroup].Photos[index % day.PhotosPerGroup];
-
-        /// <summary>받은 순서 index의 사진을 본 순간의 마음의 소리를 한 줄에 하나씩 반환한다. 보이지 않게 한 설정이면 빈 글을 반환한다.</summary>
-        internal string VoiceOf(int index) => !_showVoices ? "" : ShotAt(_reader.Day, index).Voice.GetLocalizedString();
 
         /// <summary>받은 순서 index의 사진에 붙은 조사 글을 반환한다.</summary>
         internal string SurveyOf(int index) => ShotAt(_reader.Day, index).Survey.GetLocalizedString();
