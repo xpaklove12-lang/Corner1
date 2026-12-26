@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,6 +15,17 @@ namespace EyeMaze
     [DefaultExecutionOrder(-50)]
     public sealed class CaseDesktop : MonoBehaviour
     {
+        /// <summary>날마다 골라 켜는 기능 하나와 그 기능을 여는 아이콘</summary>
+        [Serializable]
+        private sealed class AppIcon
+        {
+            [SerializeField] private DesktopApps _app;
+            [SerializeField] private GameObject _icon;
+
+            /// <summary>오늘 켜는 기능 apps에 이 기능이 있으면 아이콘을 보이고 없으면 숨긴다.</summary>
+            internal void Show(DesktopApps apps) => _icon.SetActive((apps & _app) != 0);
+        }
+
         private const string MAIL = "case.mail";
 
         [Header("현지화 문구")]
@@ -21,6 +33,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textPhotos;
         [SerializeField] private LocalizedString _textIdentity;
         [SerializeField] private LocalizedString _textIdentityRecord;
+        [SerializeField] private LocalizedString _textPhoneBook;
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -44,6 +57,9 @@ namespace EyeMaze
         [SerializeField] private MailWindow _mail;
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
+        [SerializeField] private PhoneBookWindow _phoneBook;
+        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날에만 나오는 아이콘")]
+        [SerializeField] private AppIcon[] _appIcons;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -78,7 +94,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window });
+            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window, _phoneBook.Window });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             foreach (CaseNotepad pad in _notepads)
             {
@@ -93,6 +109,7 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -183,6 +200,7 @@ namespace EyeMaze
                 if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
+            else if (Front == _phoneBook.Window) _phoneBook.HandleInput();
             // 인계 중에는 아이콘이나 알림을 눌러야 메신저가 열린다.
             else if (Front == null && !_handover.Pending && GameInputManager.TryConsumeConfirm()) Open(-1);
         }
@@ -197,6 +215,7 @@ namespace EyeMaze
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
+            _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             _mail.Refresh();
             // 화면 보호기의 날짜를 현재 언어로 적는다.
@@ -349,6 +368,12 @@ namespace EyeMaze
         public void OpenIdentity()
         {
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
+        }
+
+        /// <summary>전화번호부 아이콘을 누르면 입력하던 번호와 결과를 그대로 둔 채 전화번호부 창을 맨 앞에 연다.</summary>
+        public void OpenPhoneBook()
+        {
+            ShowWindow(_phoneBook.Window, _textPhoneBook.GetLocalizedString());
         }
 
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>

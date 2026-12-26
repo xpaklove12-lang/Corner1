@@ -186,6 +186,10 @@ namespace EyeMaze
         [Tooltip("검안서를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
+        [Header("바탕 화면 추가 기능")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private DesktopApps _apps;
+
         public string Number => _number;
         internal Sprite ExamPaper => _examPaper;
         internal Sprite FindingsPaper => _findingsPaper;
@@ -219,6 +223,7 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        internal DesktopApps Apps => _apps;
 
         void OnValidate()
         {
