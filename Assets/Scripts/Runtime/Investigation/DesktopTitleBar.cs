@@ -42,11 +42,12 @@ namespace EyeMaze
             KeepVisible(point + _offset);
         }
 
-        /// <summary>바탕 화면 좌표 pos를 창과 작업 표시줄의 크기로 제한하고 벗어난 창의 위치를 바로잡는다.</summary>
+        /// <summary>표시 배율을 반영한 창과 작업 표시줄 크기로 바탕 화면 좌표 pos를 제한하고 창 위치를 바로잡는다.</summary>
         private void KeepVisible(Vector2 pos)
         {
             Rect area = _desktop.rect;
-            Rect frame = _window.rect;
+            Rect frame = new Rect(Vector2.Scale(_window.rect.min, _window.localScale),
+                Vector2.Scale(_window.rect.size, _window.localScale));
             float bottom = area.yMin + _taskbar.rect.height;
             if (area.width < frame.width || area.yMax - bottom < frame.height) return;
             Vector3 position = new Vector3(
