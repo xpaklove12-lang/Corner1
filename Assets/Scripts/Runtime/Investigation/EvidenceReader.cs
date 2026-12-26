@@ -273,6 +273,7 @@ namespace EyeMaze
             if (found)
             {
                 Trip.Found = true;
+                _desktop.RefreshApps();
                 AdvanceClock(Day, CaseStage.Discovery);
                 // 함께 쓰는 지도에서 찾았으면 다른 눈의 사진도 더 대조할 것이 없다.
                 if (SharedMap)

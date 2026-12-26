@@ -58,7 +58,7 @@ namespace EyeMaze
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
         [SerializeField] private PhoneBookWindow _phoneBook;
-        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날에만 나오는 아이콘")]
+        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 시신을 찾은 뒤에 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
 
         [SerializeField] private TMP_Text _title;
@@ -109,7 +109,7 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
-            foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps);
+            RefreshApps();
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -128,6 +128,13 @@ namespace EyeMaze
         {
             _terminal.transform.SetParent(screen, false);
             _terminal.SetActive(true);
+        }
+
+        /// <summary>오늘 켜는 추가 기능의 아이콘을 시신을 찾은 뒤에만 보인다. 오늘의 사건과 수색 결과를 읽어 아이콘을 켜거나 끈다.</summary>
+        internal void RefreshApps()
+        {
+            DesktopApps apps = _reader.IsFound(_reader.Today) ? _reader.Today.Apps : DesktopApps.None;
+            foreach (AppIcon icon in _appIcons) icon.Show(apps);
         }
 
         void Start()
