@@ -2222,6 +2222,31 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+  - _cue: 95
+    _event:
+      Guid:
+        Data1: -1145299872
+        Data2: 1318007069
+        Data3: -1337534840
+        Data4: 468774141
+      Path: event:/SFX/ScopeTint
+    _volume: 0.398
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 1.5
+    _repeatFadeSeconds: 3
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:

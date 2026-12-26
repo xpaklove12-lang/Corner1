@@ -190,5 +190,7 @@ namespace EyeMaze
         CaseTaken,
         /// <summary>수사실 컴퓨터: 아무 키나 마우스로 화면 보호기를 깨워 로그인된다</summary>
         DeskLogin,
+        /// <summary>수사실 판독: 빛이 구슬에 새로 닿아 색이 바뀐다</summary>
+        ScopeTint,
     }
 }
