@@ -40,7 +40,6 @@ namespace EyeMaze
         private int _slot;
         private int _requested;
         private float _elapsed;
-        private bool _zoomed;
         private bool _restored;
         private Material _lensMaterial;
         private int _arrived = -1;
@@ -116,7 +115,7 @@ namespace EyeMaze
             ShowDecoding(_elapsed);
             CaseDay.Shot current = Frames[_index].Photos[_slot];
             // 모니터의 사진 셰이더에 중심과 표시할 폭의 비율을 전달한다.
-            _lens.color = new Color(current.Center.x, current.Center.y, (_zoomed ? .5f : 1f) / current.Zoom, 1f);
+            _lens.color = new Color(current.Center.x, current.Center.y, 1f / current.Zoom, 1f);
             float trace = Mathf.Clamp01((_elapsed - DecodeSeconds) / _traceSeconds);
             if (_map.isActiveAndEnabled) _map.Trace(_points, -1, trace);
             if (_largeMap.isActiveAndEnabled) _largeMap.Trace(_points, -1, 1f);
@@ -167,7 +166,6 @@ namespace EyeMaze
         {
             bool incoming = _shown == null && _reader.Reading && !_restored;
             _shown = flag;
-            _zoomed = false;
             _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
             _lens.gameObject.SetActive(_index >= 0);
             _map.gameObject.SetActive(_index >= 0);
@@ -248,7 +246,6 @@ namespace EyeMaze
             _slot = slot;
             CaseDay.Shot shot = Frames[_index].Photos[slot];
             _lens.texture = shot.Photo;
-            _zoomed = false;
             MarkThumbnail(slot);
         }
 
@@ -263,12 +260,6 @@ namespace EyeMaze
         internal void SetPhotoTools()
         {
             _sheet.SetActive(_search.Mapping && _reader.SiteFound);
-        }
-
-        /// <summary>현재 사진의 중심을 유지하며 배율을 두 배와 기본값 사이에서 전환한다.</summary>
-        public void ToggleZoom()
-        {
-            _zoomed = !_zoomed;
         }
     }
 }

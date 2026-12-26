@@ -118,14 +118,6 @@ MonoBehaviour:
     m_Key: case.archive
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049788
-    m_Key: case.zoom
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049789
-    m_Key: case.fit
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049790
     m_Key: case.mapCompare
     m_Metadata:
