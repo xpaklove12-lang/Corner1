@@ -696,7 +696,7 @@ MonoBehaviour:
     - _ring: 1
       _sector: 4
       _color: 2
-      _half: 1
+      _outer: 1
     _goalColors: 0100000000000000
   - _layout:
       _sectors: 8
@@ -738,13 +738,13 @@ MonoBehaviour:
     - _ring: 2
       _sector: 7
       _color: 1
-      _half: 1
+      _outer: 2
     _goalColors: 020000000000000000000000
   - _layout:
       _sectors: 8
       _rings:
       - _gaps: 
-        _walls: 02000000
+        _walls: 05000000
         _startTurn: 0
       - _gaps: 
         _walls: 
@@ -755,31 +755,32 @@ MonoBehaviour:
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 0
+        _sector: 4
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 5
+        _sector: 2
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 7
-        _direction: 0
+        _sector: 2
+        _direction: 1
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 000000000200000001000000
+    _goals: 070000000200000000000000
     _prismSector: 0
     _prismSpread: 0
     _deflectorRing: 0
     _deflectorSector: 0
     _exitOffset: 0
     _lenses: []
-    _hasCore: 1
-    _coreSector: 0
-    _goalColors: 010000000200000002000000
+    _coreColor: 1
+    _coreOther: 2
+    _coreSector: 1
+    _goalColors: 020000000100000000000000
   _groups: 1
   _frames:
   - _flag: case_lock

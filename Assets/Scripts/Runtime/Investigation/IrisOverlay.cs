@@ -18,7 +18,7 @@ namespace EyeMaze
         [Tooltip("유리구슬 모양 렌즈의 반지름")]
         [SerializeField, Min(0.01f)] private float _marbleRadius = 0.064f;
         [Tooltip("눈 가운데에 놓이는 반반 렌즈의 반지름")]
-        [SerializeField, Range(0.05f, 0.25f)] private float _coreRadius = 0.15f;
+        [SerializeField, Range(0.05f, 0.25f)] private float _coreRadius = 0.095f;
 
         [Header("전자 광선")]
         [SerializeField, Range(0.003f, 0.016f)] private float _beamWidth = 0.005f;

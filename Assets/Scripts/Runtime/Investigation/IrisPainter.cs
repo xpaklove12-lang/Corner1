@@ -22,7 +22,7 @@ namespace EyeMaze
 
         internal float PrismRadius { get; set; } = 0.092f;
         internal float MarbleRadius { get; set; } = 0.064f;
-        internal float CoreRadius { get; set; } = 0.15f;
+        internal float CoreRadius { get; set; } = 0.095f;
         internal float BeamWidth { get; set; } = 0.005f;
         internal float PulseSpeed { get; set; } = 0.34f;
         internal float ContactRadius { get; set; } = 0.061f;
@@ -69,11 +69,14 @@ namespace EyeMaze
             {
                 Goal((stage.Goals[i] + 0.5f) * dial.Step, dial.Step * dial.GoalSpan, GoalHue(stage, i, dial.Lit[i]));
             }
-            // 물들지 않은 빛은 다른 판처럼 빗나감과 연결됨을 색으로 알린다.
+            // 물들지 않은 빛은 다른 판처럼 빗나감과 연결됨을 색으로 알린다. 빨간 빛이 있는 판에서는 빗나감을 흰색으로 그려 구분한다.
+            Color miss = stage.UsesRed ? IrisHue.Of(IrisColor.White) : Miss;
             foreach (IrisBeamPiece piece in dial.Pieces)
             {
-                Color hue = piece.Color != IrisColor.White ? IrisHue.Of(piece.Color) : piece.Connected ? Connected : Miss;
-                Beam(piece.From, piece.To, hue);
+                Color hue = piece.Color != IrisColor.White ? IrisHue.Of(piece.Color) : piece.Connected ? Connected : miss;
+                Vector2 edge = LensEdge(dial, piece, out IrisColor entered);
+                Beam(piece.From, edge, hue);
+                Beam(edge, piece.To, IrisHue.Of(entered));
                 for (int i = 0; i < dial.RayCount; i++)
                     if (piece.To == dial.Rays[i].End && (piece.Connected || piece.To.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
                         Contact(piece.To, hue);
@@ -95,8 +98,8 @@ namespace EyeMaze
                 Emitter(dial.Rays[i].Origin, i == selected, stage.ShootsOutward(i));
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
-                    Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color, lens.Half);
-            if (stage.UsesColor && stage.HasCore) Core(dial, selected == layout.RingCount - 1);
+                    Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color, lens.Outer);
+            if (stage.UsesColor && stage.CoreColor != IrisColor.White) Core(stage.CoreColor, stage.CoreOther, 90f - stage.CoreSector * dial.Step);
             if (stage.HasPrism) Prism(stage.PrismPoint(dial), dial.Rays[0].Split);
             if (stage.HasDeflector)
             {
@@ -127,7 +130,8 @@ namespace EyeMaze
                 spectrum.a *= 0.65f;
                 return spectrum;
             }
-            if (stage.GoalColor(index) == IrisColor.White) return lit ? Connected : new Color(Miss.r, Miss.g, Miss.b, Idle.a);
+            if (stage.GoalColor(index) == IrisColor.White && lit) return Connected;
+            if (stage.GoalColor(index) == IrisColor.White && !stage.UsesRed) return new Color(Miss.r, Miss.g, Miss.b, Idle.a);
             Color hue = IrisHue.Of(stage.GoalColor(index));
             return lit ? Color.Lerp(hue, Color.white, 0.08f) : Color.Lerp(hue, Ink, 0.5f);
         }
@@ -142,6 +146,38 @@ namespace EyeMaze
 
         /// <summary>갈래 번호 index에 맞는 하늘색, 민트색, 보라색을 반환한다.</summary>
         internal static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Connected : Violet;
+
+        /// <summary>빛의 토막 piece가 구슬에서 끝나면 구슬에 들어서는 점을 반환하고, 들어서며 물드는 색을 entered에 담는다. 반반 구슬이면 먼저 지나는 반의 색이다. 아니면 토막의 끝을 반환한다.</summary>
+        private Vector2 LensEdge(IrisDial dial, IrisBeamPiece piece, out IrisColor entered)
+        {
+            IrisBeamStage stage = dial.Stage;
+            Vector2 direction = (piece.To - piece.From).normalized;
+            entered = IrisColor.White;
+            // 표적까지 닿는 마지막 토막은 구슬에서 끝나지 않는다.
+            if (stage.CoreColor != IrisColor.White && piece.To.magnitude < 0.001f)
+            {
+                entered = stage.CoreDye(-direction);
+                return EdgeOf(piece, direction, Vector2.zero, CoreRadius);
+            }
+            foreach (IrisLens lens in stage.Lenses)
+            {
+                Vector2 center = stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring);
+                if (Vector2.Distance(piece.To, center) > MarbleRadius) continue;
+                // 바깥으로 나가는 빛은 눈 가운데 쪽 반으로 들어선다.
+                entered = lens.Dye(Vector2.Dot(piece.To, direction) < 0f);
+                return EdgeOf(piece, direction, center, MarbleRadius);
+            }
+            return piece.To;
+        }
+
+        /// <summary>토막 piece가 direction으로 가다 center를 가운데로 한 반지름 radius의 원에 들어서는 점을 반환한다. 이미 안에 있으면 토막의 시작이다.</summary>
+        private static Vector2 EdgeOf(IrisBeamPiece piece, Vector2 direction, Vector2 center, float radius)
+        {
+            float along = Vector2.Dot(center - piece.From, direction);
+            float aside = (piece.From + direction * along - center).sqrMagnitude;
+            float inside = Mathf.Sqrt(Mathf.Max(0f, radius * radius - aside));
+            return piece.From + direction * Mathf.Clamp(along - inside, 0f, Vector2.Distance(piece.From, piece.To));
+        }
 
         /// <summary>양 끝 a와 b의 경로에 hue 색의 잔광과 진행 방향으로 흐르는 가는 광선을 그린다.</summary>
         private void Beam(Vector2 a, Vector2 b, Color hue)
@@ -273,27 +309,26 @@ namespace EyeMaze
             _mesh.AddTriangle(i, i + 1, i + 2);
         }
 
-        /// <summary>center에 빛나는 테두리와 옅은 단색 속, 짧은 반짝임 하나로 된 color 색 구슬을 그린다. half가 참이면 눈 가운데 쪽 반만 color이고 바깥쪽 반은 맞은편 색이다. 반짝임은 늘 화면 왼쪽 위에 있다.</summary>
-        internal void Marble(Vector2 center, IrisColor color, bool half)
+        /// <summary>center에 빛나는 테두리와 옅은 단색 속, 짧은 반짝임 하나로 된 color 색 구슬을 그린다. outer가 White가 아니면 눈 가운데 쪽 반만 color이고 바깥쪽 반은 outer다. 반짝임은 늘 화면 왼쪽 위에 있다.</summary>
+        internal void Marble(Vector2 center, IrisColor color, IrisColor outer)
         {
-            if (half)
+            if (outer != IrisColor.White)
             {
                 float side = Mathf.Atan2(center.y, center.x) * Mathf.Rad2Deg - 90f;
-                MarbleBody(center, MarbleRadius, IrisLens.Opposite(color), side, 180f);
+                MarbleBody(center, MarbleRadius, outer, side, 180f);
                 MarbleBody(center, MarbleRadius, color, side + 180f, 180f);
             }
             else MarbleBody(center, MarbleRadius, color, 0f, 360f);
             MarbleShine(center, MarbleRadius);
         }
 
-        /// <summary>눈 가운데에 노란 반과 파란 반으로 나뉜 큰 구슬을 dial의 안쪽 고리만큼 돌려 그린다. selected가 참이면 안쪽 고리와 함께 도는 것을 둘레의 선으로 알린다.</summary>
-        private void Core(IrisDial dial, bool selected)
+        /// <summary>눈 가운데에 color 색 구슬을 그린다. other가 White가 아니면 color 쪽 반을 각도 start에서 시계 방향으로 두고 나머지 반을 other로 그린다.</summary>
+        internal void Core(IrisColor color, IrisColor other, float start)
         {
-            float start = 90f - dial.Stage.CoreStart(dial) * dial.Step;
-            MarbleBody(Vector2.zero, CoreRadius, IrisColor.Yellow, start - 180f, 180f);
-            MarbleBody(Vector2.zero, CoreRadius, IrisColor.Blue, start, 180f);
+            bool half = other != IrisColor.White;
+            MarbleBody(Vector2.zero, CoreRadius, color, start - 180f, 180f);
+            MarbleBody(Vector2.zero, CoreRadius, half ? other : color, start, 180f);
             MarbleShine(Vector2.zero, CoreRadius);
-            if (selected) Ring(Vector2.zero, CoreRadius + 0.022f, 0.009f, 0f, 360f, Connected);
         }
 
         /// <summary>center에 놓인 반지름 radius의 구슬 왼쪽 위에 짧은 반짝임을 그린다.</summary>

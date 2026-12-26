@@ -51,9 +51,11 @@ namespace EyeMaze
         [Header("색깔 렌즈")]
         [Tooltip("지나는 빛을 물들이는 렌즈. 프리즘 판에서는 쓰지 않는다.")]
         [SerializeField] private IrisLens[] _lenses = new IrisLens[0];
-        [Tooltip("켜면 눈 가운데에 노란 반과 파란 반으로 나뉜 렌즈를 둔다. 가장 안쪽 고리와 함께 돌고, 빛은 나가는 쪽 반의 색으로 물든다.")]
-        [SerializeField] private bool _hasCore;
-        [Tooltip("노란 반이 시작하는 칸. 여기서 시계 방향으로 판의 절반이 노란색이다. 경계가 칸 사이에 놓여 빛이 닿지 않는다.")]
+        [Tooltip("눈 가운데의 렌즈 색. 가운데를 지나는 빛을 물들인다. White면 렌즈가 없다.")]
+        [SerializeField] private IrisColor _coreColor;
+        [Tooltip("가운데 반반 렌즈에서 나머지 반의 색. 고리를 돌려도 움직이지 않고, 빛은 나가는 쪽 반의 색으로 물든다. White면 한 가지 색 렌즈다.")]
+        [SerializeField] private IrisColor _coreOther;
+        [Tooltip("가운데 반반 렌즈에서 Core Color 쪽 반이 시작하는 화면 기준 칸. 여기서 시계 방향으로 판의 절반이 그 색이다. 경계가 칸 사이에 놓여 빛이 닿지 않는다.")]
         [SerializeField, Min(0)] private int _coreSector;
         [Tooltip("표적마다 필요한 빛의 색. 비우면 모두 흰색이다.")]
         [SerializeField] private IrisColor[] _goalColors = new IrisColor[0];
@@ -65,22 +67,29 @@ namespace EyeMaze
         internal int DeflectorRing => _deflectorRing;
         internal bool HasDeflector => _exitOffset != 0;
         internal IrisLens[] Lenses => _lenses;
-        internal bool HasCore => _hasCore;
+        /// <summary>가운데 렌즈의 색. 렌즈가 없으면 White다.</summary>
+        internal IrisColor CoreColor => _coreColor;
+        /// <summary>가운데 반반 렌즈에서 나머지 반의 색. 한 가지 색이면 White다.</summary>
+        internal IrisColor CoreOther => _coreOther;
         /// <summary>빛의 색을 따지는 판인지</summary>
-        internal bool UsesColor => !HasPrism && (_hasCore || _lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
+        internal bool UsesColor => !HasPrism && (_coreColor != IrisColor.White || _lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
+
+        /// <summary>빨간 구슬이나 빨간 표적이 있어, 빗나감을 빨간색으로 알릴 수 없는 판인지</summary>
+        internal bool UsesRed => UsesColor && (_coreColor == IrisColor.Red || _coreOther == IrisColor.Red || Array.Exists(_lenses, lens => lens.Color == IrisColor.Red || lens.Outer == IrisColor.Red) || Array.Exists(_goalColors, color => color == IrisColor.Red));
 
         /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다.</summary>
         internal bool ShootsOutward(int ring) => _layout.Node(ring).Direction == RingFlyDirection.Outward;
 
-        /// <summary>maze의 안쪽 고리 회전량을 더해 가운데 렌즈의 노란 반이 시작하는 화면 기준 칸을 반환한다.</summary>
-        internal float CoreStart(IrisDial maze) => _coreSector + maze.ShownTurn(_layout.RingCount - 1);
+        /// <summary>가운데 반반 렌즈의 첫 반이 시작하는 화면 기준 칸. 고리와 함께 돌지 않는다.</summary>
+        internal int CoreSector => _coreSector;
 
-        /// <summary>가운데 렌즈를 지나 direction으로 나가는 빛의 색을 maze의 회전에 맞춰 반환한다.</summary>
-        private IrisColor CoreColor(IrisDial maze, Vector2 direction)
+        /// <summary>가운데 렌즈를 지나 direction으로 나가는 빛의 색을 반환한다.</summary>
+        internal IrisColor CoreDye(Vector2 direction)
         {
+            if (_coreOther == IrisColor.White) return _coreColor;
             // 칸 번호는 칸의 한가운데를 가리키므로 반 칸을 더해 칸의 시작부터 잰다.
-            float passed = Mathf.Repeat(SectorOf(direction) + 0.5f - CoreStart(maze), _layout.Sectors);
-            return passed < _layout.Sectors * 0.5f ? IrisColor.Yellow : IrisColor.Blue;
+            float passed = Mathf.Repeat(SectorOf(direction) + 0.5f - _coreSector, _layout.Sectors);
+            return passed < _layout.Sectors * 0.5f ? _coreColor : _coreOther;
         }
 
         /// <summary>눈 가운데에서 point를 보는 방향의 칸을 소수까지 반환한다. 정수가 칸의 한가운데다.</summary>
@@ -186,10 +195,10 @@ namespace EyeMaze
                 float nearest = length - GAP;
                 IrisColor? next = null;
                 // 꺾이지 않은 빛만 눈 가운데를 지난다.
-                if (_hasCore && from.sqrMagnitude - projection * projection < GAP && -projection > passed + GAP && -projection < nearest)
+                if (_coreColor != IrisColor.White && from.sqrMagnitude - projection * projection < GAP && -projection > passed + GAP && -projection < nearest)
                 {
                     nearest = -projection;
-                    next = CoreColor(maze, direction);
+                    next = CoreDye(direction);
                 }
                 foreach (IrisLens lens in _lenses)
                 {

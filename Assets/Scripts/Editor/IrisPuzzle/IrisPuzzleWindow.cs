@@ -21,26 +21,28 @@ namespace EyeMaze.EditorTools
         private const float PICKED_HEIGHT = 196f;
         private const float ANSWER_ROW = 20f;
         private const double SLICE_SECONDS = 0.006;
-        private static readonly (IrisPuzzlePiece piece, IrisColor color, bool half, string name)[] Tools =
+        private static readonly (IrisPuzzlePiece piece, IrisColor color, IrisColor outer, string name)[] Tools =
         {
-            (IrisPuzzlePiece.Wall, IrisColor.White, false, "벽"),
-            (IrisPuzzlePiece.Emitter, IrisColor.White, false, "발사점"),
-            (IrisPuzzlePiece.Goal, IrisColor.White, false, "표적"),
-            (IrisPuzzlePiece.Lens, IrisColor.Yellow, false, "노란 구슬"),
-            (IrisPuzzlePiece.Lens, IrisColor.Blue, false, "파란 구슬"),
-            (IrisPuzzlePiece.Deflector, IrisColor.White, false, "화살표"),
-            (IrisPuzzlePiece.Lens, IrisColor.Yellow, true, "반반 구슬")
+            (IrisPuzzlePiece.Wall, IrisColor.White, IrisColor.White, "벽"),
+            (IrisPuzzlePiece.Emitter, IrisColor.White, IrisColor.White, "발사점"),
+            (IrisPuzzlePiece.Goal, IrisColor.White, IrisColor.White, "표적"),
+            (IrisPuzzlePiece.Lens, IrisColor.Yellow, IrisColor.White, "노란 구슬"),
+            (IrisPuzzlePiece.Lens, IrisColor.Blue, IrisColor.White, "파란 구슬"),
+            (IrisPuzzlePiece.Deflector, IrisColor.White, IrisColor.White, "화살표"),
+            (IrisPuzzlePiece.Lens, IrisColor.Yellow, IrisColor.Blue, "반반 구슬"),
+            (IrisPuzzlePiece.Lens, IrisColor.Red, IrisColor.White, "빨간 구슬")
         };
         private static readonly string[] Modes = { "편집", "테스트" };
         private static readonly string[] RingCounts = Enumerable.Range(IrisPuzzleDraft.MIN_RINGS, IrisPuzzleDraft.MAX_RINGS - IrisPuzzleDraft.MIN_RINGS + 1).Select(count => count + "개").ToArray();
-        private static readonly string[] LensColors = { "노란색", "파란색" };
-        private static readonly Color[] LensDots = { IrisHue.Of(IrisColor.Yellow), IrisHue.Of(IrisColor.Blue) };
-        private static readonly Color[] GoalDots = { IrisPuzzleSkin.Bright, LensDots[0], LensDots[1] };
-        private static readonly string[] CoreKinds = { "없음", "반반" };
-        private static readonly string[] HalfColors = { "안쪽 노란색", "안쪽 파란색" };
+        private static readonly string[] LensColors = { "노란색", "파란색", "빨간색" };
+        private static readonly Color[] LensDots = { IrisHue.Of(IrisColor.Yellow), IrisHue.Of(IrisColor.Blue), IrisHue.Of(IrisColor.Red) };
+        private static readonly Color[] GoalDots = { IrisPuzzleSkin.Bright, LensDots[0], LensDots[1], LensDots[2] };
+        private static readonly string[] CoreKinds = { "없음", "노랑", "파랑", "빨강", "반반" };
+        private static readonly string[] HalfColors = { "노랑", "파랑", "빨강" };
+        private static readonly Color[] CoreDots = { Color.clear, LensDots[0], LensDots[1], LensDots[2], Color.clear };
         private static readonly string[] EmitterSides = { "안쪽으로", "바깥쪽으로" };
         private static readonly string[] ExitSides = { "반시계 방향", "시계 방향" };
-        private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색" };
+        private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색", "빨간색" };
 
         [SerializeField] private IrisPuzzleDraft _draft;
         [SerializeField] private CaseDay _day;
@@ -58,6 +60,7 @@ namespace EyeMaze.EditorTools
         private string[] _overlaps;
         private int _ring;
         private IrisPuzzleSpot? _picked;
+        private bool _corePicked;
         private bool _moving;
         private Vector2 _dragOrigin;
         private float _dragSteps;
@@ -179,6 +182,7 @@ namespace EyeMaze.EditorTools
             }
             _goal = 0;
             _picked = null;
+            _corePicked = false;
             _turns = new int[0];
             Rebuild();
         }
@@ -235,6 +239,7 @@ namespace EyeMaze.EditorTools
             _goal = Mathf.Min(_goal, _draft.Stage.Goals.Length - 1);
             // 되돌리기나 판 모양 변경으로 고른 장치가 없어졌으면 고르기를 푼다.
             if (_picked.HasValue && (_picked.Value.Ring >= _draft.RingCount || _draft.At(_picked.Value.Ring, _picked.Value.Sector)?.Piece != _picked.Value.Piece)) _picked = null;
+            if (_draft.Stage.CoreColor == IrisColor.White) _corePicked = false;
             _solver = new IrisPuzzleSolver(_draft.Stage);
             // 8칸 판은 여기서 다 세어져, 고칠 때마다 결과 칸이 줄었다 늘지 않는다.
             _solver.Run(SLICE_SECONDS);
@@ -377,7 +382,7 @@ namespace EyeMaze.EditorTools
             bool named = height >= 48f;
             for (int i = 0; i < Tools.Length; i++)
             {
-                var (piece, color, half, name) = Tools[i];
+                var (piece, color, outer, name) = Tools[i];
                 var spot = new Rect(column.x + 6f, column.y + TOOL_GAP * 2f + i * (height + TOOL_GAP), column.width - 13f, height);
                 string reason = _testing ? "테스트 모드에서는 고칠 수 없습니다." : null;
                 bool chosen = i == _tool && !_testing;
@@ -387,7 +392,7 @@ namespace EyeMaze.EditorTools
                     float size = Mathf.Min(34f, height - (named ? 20f : 4f));
                     var icon = new Rect(spot.center.x - size / 2f, named ? spot.y + 4f : spot.center.y - size / 2f, size, size);
                     if (Event.current.type == EventType.Repaint)
-                        GUI.DrawTexture(icon, _canvas.Icon(piece, color, half), ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, reason == null ? 1f : 0.22f), 0f, 0f);
+                        GUI.DrawTexture(icon, _canvas.Icon(piece, color, outer), ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, reason == null ? 1f : 0.22f), 0f, 0f);
                     GUI.Label(new Rect(spot.x + 5f, spot.y + 3f, 12f, 12f), (i + 1).ToString(), IrisPuzzleSkin.Text(9, IrisPuzzleSkin.Dim));
                     if (named)
                         GUI.Label(new Rect(spot.x, spot.yMax - 19f, spot.width, 15f), name, IrisPuzzleSkin.Text(10, chosen ? IrisPuzzleSkin.Bright : IrisPuzzleSkin.Dim, false, TextAnchor.MiddleCenter));
@@ -411,6 +416,11 @@ namespace EyeMaze.EditorTools
         /// <summary>고른 장치의 그림과 이름, 바꿀 수 있는 색이나 방향을 그린다. 고른 것이 없으면 고르는 방법을 쓴다.</summary>
         private void DrawPicked()
         {
+            if (_corePicked)
+            {
+                DrawPickedCore();
+                return;
+            }
             if (!_picked.HasValue)
             {
                 GUI.Label(IrisPuzzleSkin.Row(32f), "눈에서 장치를 누르면 여기에 나옵니다.", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
@@ -420,9 +430,11 @@ namespace EyeMaze.EditorTools
             bool lens = spot.Piece == IrisPuzzlePiece.Lens;
             IrisColor tint = lens ? _draft.LensColor(spot) : spot.Piece == IrisPuzzlePiece.Goal ? _draft.Stage.GoalColor(_draft.IndexOf(spot)) : IrisColor.White;
             string place = spot.Ring == IrisPuzzleSpot.GOALS ? "" : IrisPuzzleDraft.RingName(spot.Ring, _draft.RingCount) + " 고리";
-            DrawTitle(_canvas.Icon(spot.Piece, tint, lens && _draft.LensHalf(spot)), NameOf(spot), place);
-            if (lens)
-                Choose((int)_draft.LensColor(spot) - 1, _draft.LensHalf(spot) ? HalfColors : LensColors, LensDots, color => _draft.SetLensColor(spot, (IrisColor)(color + 1)));
+            DrawTitle(_canvas.Icon(spot.Piece, tint, lens ? _draft.LensOuter(spot) : IrisColor.White), NameOf(spot), place);
+            if (lens && _draft.LensOuter(spot) != IrisColor.White)
+                ChooseHalves("안쪽", "바깥쪽", _draft.LensColor(spot), _draft.LensOuter(spot), (inner, outer) => _draft.SetLensColor(spot, inner, outer));
+            else if (lens)
+                Choose((int)_draft.LensColor(spot) - 1, LensColors, LensDots, color => _draft.SetLensColor(spot, (IrisColor)(color + 1), IrisColor.White));
             else if (spot.Piece == IrisPuzzlePiece.Goal)
             {
                 int goal = _draft.IndexOf(spot);
@@ -443,6 +455,26 @@ namespace EyeMaze.EditorTools
             if (next != chosen) Edit(() => change(next));
         }
 
+        /// <summary>고른 가운데 구슬의 색과, 반반이면 방향을 돌리는 단추를 그린다.</summary>
+        private void DrawPickedCore()
+        {
+            IrisColor color = _draft.Stage.CoreColor;
+            IrisColor other = _draft.Stage.CoreOther;
+            bool half = other != IrisColor.White;
+            DrawTitle(_canvas.Icon(IrisPuzzlePiece.Lens, color, other), half ? "반반 구슬" : LensColors[(int)color - 1] + " 구슬", "눈 가운데");
+            if (!half)
+            {
+                Choose((int)color - 1, LensColors, LensDots, next => _draft.SetCore((IrisColor)(next + 1), IrisColor.White));
+                return;
+            }
+            ChooseHalves("한쪽", "반대쪽", color, other, (first, second) => _draft.SetCore(first, second));
+            GUILayout.Space(8f);
+            Rect row = IrisPuzzleSkin.Row(IrisPuzzleSkin.ROW);
+            float width = (row.width - 6f) / 2f;
+            if (IrisPuzzleSkin.Button(new Rect(row.x, row.y, width, row.height), new GUIContent("왼쪽으로 한 칸", "구슬의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(-1));
+            if (IrisPuzzleSkin.Button(new Rect(row.xMax - width, row.y, width, row.height), new GUIContent("오른쪽으로 한 칸", "구슬의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(1));
+        }
+
         /// <summary>고른 장치의 그림 icon과 이름 name, 오른쪽 끝에 자리 place를 한 줄로 그린다.</summary>
         private static void DrawTitle(Texture icon, string name, string place)
         {
@@ -452,15 +484,35 @@ namespace EyeMaze.EditorTools
             GUI.Label(title, place, IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim, false, TextAnchor.MiddleRight));
         }
 
+        /// <summary>반반 구슬의 두 색 first와 second를 이름 firstName, secondName의 줄에서 고르게 하고 고르면 change를 적용한다. 다른 반과 같은 색을 고르면 두 색을 맞바꾼다.</summary>
+        private void ChooseHalves(string firstName, string secondName, IrisColor first, IrisColor second, System.Action<IrisColor, IrisColor> change)
+        {
+            GUILayout.Space(10f);
+            IrisColor newFirst = ChooseHalf(firstName, first);
+            GUILayout.Space(6f);
+            IrisColor newSecond = ChooseHalf(secondName, second);
+            if (newFirst != first) Edit(() => change(newFirst, newFirst == second ? first : second));
+            else if (newSecond != second) Edit(() => change(newSecond == first ? second : first, newSecond));
+        }
+
+        /// <summary>이름 name과 색을 고르는 단추를 한 줄에 그리고 고른 색을 반환한다. color는 지금 색이다.</summary>
+        private static IrisColor ChooseHalf(string name, IrisColor color)
+        {
+            const float NAME = 52f;
+            Rect row = IrisPuzzleSkin.Row(30f);
+            GUI.Label(row, name, IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
+            return (IrisColor)(IrisPuzzleSkin.Segments(new Rect(row.x + NAME, row.y, row.width - NAME, row.height), (int)color - 1, HalfColors, LensDots) + 1);
+        }
+
         /// <summary>놓인 장치 spot을 사람이 읽는 이름으로 반환한다.</summary>
         private string NameOf(IrisPuzzleSpot spot)
         {
-            if (spot.Piece == IrisPuzzlePiece.Lens) return _draft.LensHalf(spot) ? "반반 구슬" : LensColors[(int)_draft.LensColor(spot) - 1] + " 구슬";
+            if (spot.Piece == IrisPuzzlePiece.Lens) return _draft.LensOuter(spot) != IrisColor.White ? "반반 구슬" : LensColors[(int)_draft.LensColor(spot) - 1] + " 구슬";
             if (spot.Piece != IrisPuzzlePiece.Goal) return Tools.First(tool => tool.piece == spot.Piece).name;
             return (_draft.IndexOf(spot) + 1) + "번 표적";
         }
 
-        /// <summary>고리 수와 가운데 반반 렌즈, 렌즈의 방향을 그린다.</summary>
+        /// <summary>고리 수와 가운데 구슬의 종류를 그린다. 구슬을 놓으면 골라서 색과 방향을 바로 바꾸게 한다.</summary>
         private void DrawShape()
         {
             Rect row = IrisPuzzleSkin.Row(30f);
@@ -469,19 +521,26 @@ namespace EyeMaze.EditorTools
             int next = IrisPuzzleSkin.Segments(new Rect(row.xMax - 120f, row.y, 120f, row.height), chosen, RingCounts);
             if (next != chosen) Edit(() => _draft.SetRingCount(next + IrisPuzzleDraft.MIN_RINGS));
             GUILayout.Space(10f);
-            GUI.Label(IrisPuzzleSkin.Row(20f), "가운데 렌즈", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright));
+            GUI.Label(IrisPuzzleSkin.Row(20f), "가운데 구슬", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright));
             GUILayout.Space(4f);
-            int core = _draft.Stage.HasCore ? 1 : 0;
-            int kind = IrisPuzzleSkin.Segments(IrisPuzzleSkin.Row(30f), core, CoreKinds);
-            if (kind != core) Edit(() => _draft.SetCore(kind == 1));
-            GUILayout.Space(8f);
-            row = IrisPuzzleSkin.Row(IrisPuzzleSkin.ROW);
-            float width = (row.width - 6f) / 2f;
-            using (new EditorGUI.DisabledScope(core == 0))
-            {
-                if (IrisPuzzleSkin.Button(new Rect(row.x, row.y, width, row.height), new GUIContent("왼쪽으로 한 칸", "렌즈의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(-1));
-                if (IrisPuzzleSkin.Button(new Rect(row.xMax - width, row.y, width, row.height), new GUIContent("오른쪽으로 한 칸", "렌즈의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(1));
-            }
+            IrisColor color = _draft.Stage.CoreColor;
+            IrisColor other = _draft.Stage.CoreOther;
+            int half = CoreKinds.Length - 1;
+            int now = other != IrisColor.White ? half : (int)color;
+            int kind = IrisPuzzleSkin.Segments(IrisPuzzleSkin.Row(30f), now, CoreKinds, CoreDots);
+            if (kind == now) return;
+            // 반반으로 바꿀 때 있던 색은 한쪽 반에 남긴다.
+            IrisColor kept = color == IrisColor.White ? IrisColor.Yellow : color;
+            if (kind == half) PlaceCore(kept, kept == IrisColor.Blue ? IrisColor.Yellow : IrisColor.Blue);
+            else PlaceCore((IrisColor)kind, IrisColor.White);
+        }
+
+        /// <summary>눈 가운데에 색 color와 나머지 반의 색 other로 구슬을 놓고 고른다. color가 White면 치운다.</summary>
+        private void PlaceCore(IrisColor color, IrisColor other)
+        {
+            _picked = null;
+            _corePicked = true;
+            Edit(() => _draft.SetCore(color, other));
         }
 
         /// <summary>수정 change를 적용하고 그림과 검사를 새로 만든다.</summary>
@@ -576,7 +635,8 @@ namespace EyeMaze.EditorTools
             _canvas.Draw(_dial, _testing ? _ring : -1, !_testing, () =>
             {
                 if (_testing) return;
-                if (_picked.HasValue) Outline(_picked.Value);
+                if (_corePicked) _canvas.SelectCore();
+                else if (_picked.HasValue) Outline(_picked.Value);
                 else if (Tools[_tool].piece == IrisPuzzlePiece.Goal) Outline(new IrisPuzzleSpot(IrisPuzzlePiece.Goal, IrisPuzzleSpot.GOALS, _draft.Stage.Goals[_goal]));
                 if (board.Contains(mouse)) refusal = DrawPreview(_canvas.ToBoard(mouse));
             });
@@ -609,11 +669,16 @@ namespace EyeMaze.EditorTools
         /// <summary>눈 좌표 point의 칸에 놓이거나 옮겨질 장치를 반투명하게 그린다. 놓을 수 없으면 칸을 빨갛게 칠하고 이유를 반환한다.</summary>
         private string DrawPreview(Vector2 point)
         {
-            var (piece, color, half, _) = Tools[_tool];
+            var (piece, color, outer, _) = Tools[_tool];
+            if (!_moving && _canvas.OnCore(point))
+            {
+                if (piece == IrisPuzzlePiece.Lens && _draft.Stage.CoreColor == IrisColor.White) _canvas.GhostCore(_dial, color, outer);
+                return null;
+            }
             if (_moving)
             {
                 piece = _picked.Value.Piece;
-                half = piece == IrisPuzzlePiece.Lens && _draft.LensHalf(_picked.Value);
+                outer = piece == IrisPuzzlePiece.Lens ? _draft.LensOuter(_picked.Value) : IrisColor.White;
                 if (piece == IrisPuzzlePiece.Lens) color = _draft.LensColor(_picked.Value);
             }
             if (!Locate(point, piece, out int ring, out int sector)) return null;
@@ -621,7 +686,7 @@ namespace EyeMaze.EditorTools
             if (_moving ? _picked.Value.IsAt(ring, sector) : _draft.At(ring, sector).HasValue) return null;
             float radius = RadiusOf(ring);
             float shown = sector + TurnOf(ring);
-            string refusal = _draft.Refusal(piece, half, ring, sector, _moving ? _picked : null);
+            string refusal = _draft.Refusal(piece, outer != IrisColor.White, ring, sector, _moving ? _picked : null);
             if (refusal != null)
             {
                 _canvas.Refuse(_dial, radius, shown);
@@ -630,7 +695,7 @@ namespace EyeMaze.EditorTools
             Vector2 center = _draft.Stage.Direction(shown) * radius;
             Vector2 exit = _draft.Stage.Direction(shown + _draft.ExitSide) * IrisDial.GOAL;
             if (piece == IrisPuzzlePiece.Emitter) exit = _draft.Stage.ShootsOutward(ring) ? center * 2f : Vector2.zero;
-            _canvas.Ghost(_dial, piece, color, half, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
+            _canvas.Ghost(_dial, piece, color, outer, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
             return null;
         }
 
@@ -724,9 +789,18 @@ namespace EyeMaze.EditorTools
             _dragOrigin = point;
         }
 
-        /// <summary>눈 좌표 point에 장치가 있으면 고르고 입력 번호 id로 끌기를 시작한다. 비었으면 고른 도구의 장치를 놓는다.</summary>
+        /// <summary>눈 좌표 point에 장치가 있으면 고르고 입력 번호 id로 끌기를 시작한다. 비었으면 고른 도구의 장치를 놓는다. 눈 가운데도 같지만 구슬만 놓이고 끌 수 없다.</summary>
         private void Click(Vector2 point, int id)
         {
+            _corePicked = false;
+            if (_canvas.OnCore(point))
+            {
+                _picked = null;
+                if (_draft.Stage.CoreColor != IrisColor.White) _corePicked = true;
+                else if (Tools[_tool].piece == IrisPuzzlePiece.Lens) PlaceCore(Tools[_tool].color, Tools[_tool].outer);
+                Repaint();
+                return;
+            }
             _picked = SpotAt(point);
             if (_picked.HasValue)
             {
@@ -736,19 +810,19 @@ namespace EyeMaze.EditorTools
                 Repaint();
                 return;
             }
-            var (piece, color, half, _) = Tools[_tool];
+            var (piece, color, outer, _) = Tools[_tool];
             if (!Locate(point, piece, out int ring, out int sector))
             {
                 Repaint();
                 return;
             }
-            string refusal = _draft.Refusal(piece, half, ring, sector, null);
+            string refusal = _draft.Refusal(piece, outer != IrisColor.White, ring, sector, null);
             if (refusal != null)
             {
                 ShowNotification(new GUIContent(refusal), 1.5);
                 return;
             }
-            _draft.Place(piece, ring, sector, _goal, color, half);
+            _draft.Place(piece, ring, sector, _goal, color, outer);
             _picked = new IrisPuzzleSpot(piece, ring, sector);
             Rebuild();
         }
@@ -760,7 +834,7 @@ namespace EyeMaze.EditorTools
             Repaint();
             IrisPuzzleSpot spot = _picked.Value;
             if (!Locate(point, spot.Piece, out int ring, out int sector) || spot.IsAt(ring, sector)) return;
-            bool half = spot.Piece == IrisPuzzlePiece.Lens && _draft.LensHalf(spot);
+            bool half = spot.Piece == IrisPuzzlePiece.Lens && _draft.LensOuter(spot) != IrisColor.White;
             string refusal = _draft.Refusal(spot.Piece, half, ring, sector, spot);
             if (refusal != null)
             {
@@ -772,9 +846,14 @@ namespace EyeMaze.EditorTools
             Rebuild();
         }
 
-        /// <summary>눈 좌표 point의 장치를 지운다. 지울 수 없는 장치면 이유를 띄운다.</summary>
+        /// <summary>눈 좌표 point의 장치나 가운데 구슬을 지운다. 지울 수 없는 장치면 이유를 띄운다.</summary>
         private void Erase(Vector2 point)
         {
+            if (_canvas.OnCore(point) && _draft.Stage.CoreColor != IrisColor.White)
+            {
+                Edit(() => _draft.SetCore(IrisColor.White, IrisColor.White));
+                return;
+            }
             IrisPuzzleSpot? spot = SpotAt(point);
             if (!spot.HasValue) return;
             string refusal = _draft.Remove(spot.Value);
