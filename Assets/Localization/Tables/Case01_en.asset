@@ -397,11 +397,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: 2 shifts, 30 staff / Passengers, boat storage
+    m_Localized: 2 shifts, 30 staff / Ship lifts, painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
-    m_Localized: Riverside Pier
+    m_Localized: Riverside Ship Painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542

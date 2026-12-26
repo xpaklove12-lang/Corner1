@@ -177,7 +177,7 @@ namespace EyeMaze
         DispatchB7,
         /// <summary>출동 장면 C6의 현장 소리. 빈 정비소, 콘크리트</summary>
         DispatchC6,
-        /// <summary>출동 장면 C8의 현장 소리. 강 위 선착장, 나무 널판</summary>
+        /// <summary>출동 장면 C8의 현장 소리. 불 꺼진 도료 창고, 콘크리트</summary>
         DispatchC8,
         /// <summary>출동 장면 J4의 현장 소리. 빈 공장, 콘크리트</summary>
         DispatchJ4,
