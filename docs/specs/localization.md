@@ -57,6 +57,7 @@ Unity 시작과 포커스 복귀, 파일 임포트, 편집 모드 복귀 때 파
 화면에 직접 적힌 고정 문구와 코드가 바꾸는 동적 문구는 연결된 String Table의 현재 언어 값을 사용한다. 영어 또는 일본어 번역 칸이 비어 있으면 한국어 원문으로 대체된다.
 
 - 타이틀, 설정, 인트로, 수사실과 단말(CASE-27)의 표시 문구를 같은 표에서 관리한다.
+- 단말의 비교와 복원 단추, 검안 파일의 쪽 이름은 Desktop 표를 쓴다. 검안 요약은 Forensic 표의 사건별 문구를 사용하고, 언어를 바꿔도 같은 사람의 같은 쪽을 표시한다.
 - 어순이 언어마다 다른 문장(선택지 번호, 상호작용 안내)은 칸이 있는 한 문장으로 쓴다.
 
 ### 고정 라벨 (LOC-04)
@@ -112,7 +113,7 @@ KoPub바탕 글꼴 파일을 게임에서 뺐다. 게임 이름, 첫 화면 버�
 | LOC-13 | LocalizationRefresh, Tools/check-localization.ps1, LanguageOption, OptionsWindow, Assets/Localization/Settings.asset |
 | LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
-| LOC-03 | DialogueTables, CaseMessenger, IntroSubtitles |
+| LOC-03 | DialogueTables, CaseMessenger, IntroSubtitles, DesktopComparison.RefreshLabel, ForensicTabs.Show, CaseNotepad.ShowPage |
 | LOC-04 | LocalizeStringEvent, TMP_Text.text |
 | LOC-05 | ClientSession.Fill, IdentityCase.NameOf |
 | LOC-06 | 씬과 프리팹의 TMP 글꼴 |

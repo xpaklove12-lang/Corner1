@@ -29,6 +29,7 @@ namespace EyeMaze
             mesh.GetUIVertexStream(_vertices);
             mesh.Clear();
             Rect rect = graphic.rectTransform.rect;
+            bool sliced = graphic is Image image && image.type == Image.Type.Sliced;
             foreach (float center in _centers)
             {
                 int start = mesh.currentVertCount;
@@ -36,7 +37,10 @@ namespace EyeMaze
                 {
                     UIVertex vertex = _vertices[i];
                     float y = vertex.position.y;
-                    float offset = y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
+                    // 단추의 테두리는 두께를 지키고 아이콘의 투명 여백은 행 높이에 비례해 줄인다.
+                    float offset = (Mathf.InverseLerp(rect.yMin, rect.yMax, y) - .5f) * _height;
+                    if (sliced)
+                        offset = y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
                     vertex.position.y = rect.yMax - center + offset;
                     mesh.AddVert(vertex);
                     if (i % 3 == 2) mesh.AddTriangle(start + i - 2, start + i - 1, start + i);
