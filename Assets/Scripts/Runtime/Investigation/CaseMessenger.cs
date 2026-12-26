@@ -69,10 +69,6 @@ namespace EyeMaze
         [SerializeField] private Button[] _contactButtons;
         [SerializeField] private Button _sendText;
         [SerializeField] private TMP_Text _sendLabel;
-        [Tooltip("답장을 보내지 않고 있으면 보내기 단추의 글이 깜박이기 시작할 때까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _replyReminder = 4f;
-        private float _replyReadyAt = float.PositiveInfinity;
-        private Color _sendColor;
         private Conversation[] _threads;
         private int _contact;
         private bool _opened;
@@ -102,7 +98,6 @@ namespace EyeMaze
 
         void Awake()
         {
-            _sendColor = _sendLabel.color;
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
@@ -160,7 +155,6 @@ namespace EyeMaze
         internal void ShowReply(string draft, bool waiting)
         {
             _input.SetTextWithoutNotify(draft);
-            _replyReadyAt = waiting ? float.PositiveInfinity : Time.unscaledTime;
             _sendText.interactable = true;
             _sendLabel.text = (waiting ? _textBriefNext : _textBriefSend).GetLocalizedString();
         }
@@ -212,16 +206,12 @@ namespace EyeMaze
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
         private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !InBriefing;
 
-        /// <summary>첫 연락과 답장을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
+        /// <summary>첫 연락을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
         internal void TickTransfer()
         {
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
-            if (_opened && isActiveAndEnabled)
-            {
-                BlinkFirstContacts();
-                BlinkReply();
-            }
+            if (_opened && isActiveAndEnabled) BlinkFirstContacts();
             TickBelongings();
         }
 
@@ -259,13 +249,6 @@ namespace EyeMaze
                 if (!_threads[i].FirstMessageUnread) continue;
                 _names[i].color = highlighted ? _blinkColor : _threads[i].NameColor;
             }
-        }
-
-        /// <summary>준비된 답장을 정한 시간 동안 보내지 않으면 보내기 단추의 글을 강조색과 원래 색으로 번갈아 표시한다.</summary>
-        private void BlinkReply()
-        {
-            float waited = Time.unscaledTime - _replyReadyAt - _replyReminder;
-            _sendLabel.color = waited >= 0f && Mathf.Repeat(waited, _blinkInterval * 2f) < _blinkInterval ? _blinkColor : _sendColor;
         }
 
         /// <summary>발신자 thread에 도착한 file을 저장하고 관련 사건 시각과 대화 기록를 갱신한다.</summary>

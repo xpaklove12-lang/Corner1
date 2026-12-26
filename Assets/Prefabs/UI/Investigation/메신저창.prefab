@@ -4337,7 +4337,6 @@ MonoBehaviour:
   _sendText: {fileID: 1215518518878465596}
   _sendLabel: {fileID: 3961123372896528956}
   _reportInset: 101
-  _replyReminder: 4
   _searchDelay: 2.5
   _inboxDelay: 12
   _reader: {fileID: 0}
