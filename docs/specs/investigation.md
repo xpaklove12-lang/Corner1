@@ -226,7 +226,8 @@ flowchart TD
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
 - 작업 표시줄에는 연 순서대로 일반 창은 폭 144, 메모장은 폭 102의 단추가 있다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
-- 작업 표시줄의 비교 단추나 F3로 보이는 창들을 나란히 놓는다. 창을 열거나 닫거나 최소화하거나 복원하면 다시 자리를 나눈다. 창을 앞으로 가져올 때는 자리가 유지된다. 직접 옮기거나 크기를 바꿀 수 있고 복원 단추나 F3를 누르면 비교 전 위치와 크기로 돌아간다.
+- 창을 열거나 복원해 두 개 이상 보이면 자동으로 나란히 놓는다. 두 개는 좌우, 세 개는 위에 둘과 아래 가운데 하나, 네 개는 두 줄에 둘씩 놓는다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
+- 비교 중 창을 닫거나 최소화하면 남은 창을 다시 배치하고 하나만 남으면 원래 위치와 크기로 돌린다. 작업 표시줄의 비교·복원 단추나 F3로도 전환한다. 이미 보이는 창을 앞으로 가져올 때는 자리가 유지된다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 작업 표시줄에서 사건 번호로 구분한다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
 - 메모장은 제목 줄이 서로 어긋나도록 열리며 작업 표시줄에서 문서를 전환한다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
@@ -236,7 +237,7 @@ flowchart TD
 
 ### 창 크기 바꾸기 (CASE-39)
 
-창의 가장자리나 모서리를 끌면 잡은 쪽만 움직여 창 크기가 바뀐다. 잡을 수 있는 자리에서는 커서가 양쪽 화살표가 되고, 오른쪽 아래 모서리에는 빗금이 보인다.
+창의 가장자리나 모서리를 끌면 잡은 쪽만 움직여 창 크기가 바뀐다. 비교 중 작아진 창도 표시된 크기를 기준으로 옮기거나 늘린다. 잡을 수 있는 자리에서는 커서가 양쪽 화살표가 되고, 오른쪽 아래 모서리에는 빗금이 보인다.
 
 - 기록 열람, 메모장, 메신저는 새 너비에 맞춰 글 줄을 다시 나누고, 높이만큼 더 많거나 적은 줄을 보인다. 메신저는 마지막 줄을 보고 있었으면 계속 마지막 줄을, 지난 대화를 읽고 있었으면 맨 위에 보이던 글을 그대로 보인다.
 - 수사 사진과 신원 확인은 제목 줄 아래 내용의 비율을 유지한다. 폭 1000 미만에서 중복 제목이나 축소 사진 번호를 접고 조사 글, 단서, 비고와 진행 단추에 자리를 더 준다. 넓히면 기본 배치로 돌아간다.
@@ -388,7 +389,7 @@ flowchart TD
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
 
 - 수사실의 바탕 화면은 `모니터 화면` 월드 캔버스에서 조작한다. `DesktopWorkspace`가 유리의 여백과 최소 작업 영역(1160×720)을 기준으로 창과 아이콘의 크기를 맞춘다. 광경과 보도 연출은 `수사관 컴퓨터`의 화면 캔버스에 둔다.
-- `바탕 화면` 프리팹의 `DesktopComparison`에서 왼쪽 아이콘 여백과 창 간격을 정한다. 작은 창에서만 달라지는 항목은 해당 프리팹의 `CompactWindowLayout`에서 기준 폭과 높이, 숨길 항목, 각 변의 이동량으로 지정한다. 기준이 0인 축은 사용하지 않는다.
+- `바탕 화면` 프리팹의 `DesktopComparison`에서 자동 비교를 켜고 왼쪽 아이콘 여백과 창 간격을 정한다. 창을 비교할 때는 바탕 화면의 배율을 바꾸지 않는다. 작은 창에서만 달라지는 항목은 해당 프리팹의 `CompactWindowLayout`에서 기준 폭과 높이, 숨길 항목, 각 변의 이동량으로 지정한다. 기준이 0인 축은 사용하지 않는다.
 - 도트 커서는 투명 여백을 제외한 모든 불투명 픽셀을 실제 모니터 유리에 투영해 경계를 확인한다. 화면이나 유리 밖으로 한 픽셀이라도 나가면 기본 커서로 돌아간다.
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
 - `OptographerStation`의 조리개 구동 설정에서 회전 시작 시점, 작동 시간, 회전 각도와 날이 열리는 시점을 조절한다. 광학부의 회전축은 렌즈 캔버스의 중심이다. 조리개가 판독 화면을 가릴 수 있도록 두 오브젝트를 같은 카메라 레이어에 두고 조리개를 캔버스보다 뒤에 그린다.
@@ -453,9 +454,9 @@ flowchart TD
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapCandidates.Search`, `MapCandidates.Entry`, `MapCandidates.Choose`, `PhotoInvestigation.CandidateChanged`, `MapPin.Show`, `IdentityCase.RangeDepth` |
-| CASE-22 | `GameInputManager.EscapePressed`, `GameInputManager.TogglePhotosPressed`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles`, `CaseDesktop.ToggleComparison`, `DesktopComparison.Arrange`, `DesktopComparison.Restore`, `DesktopWorkspace.FitComparison`, `GameInputManager.ToggleComparisonPressed` |
+| CASE-22 | `GameInputManager.EscapePressed`, `GameInputManager.TogglePhotosPressed`, `CaseDesktop.OpenNotepad`, `CaseDesktop.Raise`, `CaseDesktop.Hide`, `DesktopWindow.SetFront`, `EvidenceReader.HideFiles`, `CaseDesktop.ToggleComparison`, `DesktopComparison.WindowCountChanged`, `DesktopComparison.Arrange`, `DesktopComparison.Restore`, `DesktopWorkspace.Area`, `GameInputManager.ToggleComparisonPressed` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell` |
+| CASE-39 | `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |

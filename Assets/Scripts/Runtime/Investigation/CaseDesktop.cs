@@ -314,12 +314,12 @@ namespace EyeMaze
             _comparison.Toggle();
         }
 
-        /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴와 새 연락 알림은 언제나 창보다 위에 둔다.</summary>
+        /// <summary>창 window를 맨 앞으로 옮기고 새로 보이는 창일 때만 비교 배치를 갱신한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
             bool alreadyShown = _shown.Remove(window);
             _shown.Add(window);
-            if (!alreadyShown) _comparison.Arrange();
+            if (!alreadyShown) _comparison.WindowCountChanged(_shown.Count, opened: true);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
@@ -546,7 +546,7 @@ namespace EyeMaze
             if (close && window == _photoWindow) _reader.HideFiles();
             if (close) window.Close();
             else window.Minimize();
-            if (_shown.Remove(window)) _comparison.Arrange();
+            if (_shown.Remove(window)) _comparison.WindowCountChanged(_shown.Count, opened: false);
             MarkFront();
         }
 

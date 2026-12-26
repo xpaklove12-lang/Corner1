@@ -11828,6 +11828,7 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _autoCompare: 1
   _iconWidth: 100
   _gap: 12
 --- !u!1 &6186595554622613412

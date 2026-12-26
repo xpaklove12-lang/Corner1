@@ -30,21 +30,45 @@ namespace EyeMaze
         private Vector2Int _dragEdge;
         private Rect _startFrame;
         private Vector2 _startPoint;
+        private Rect _originalFrame;
+        private Vector3 _originalScale;
 
-        internal Rect Frame => new Rect((Vector2)_window.localPosition + _window.rect.min, _window.rect.size);
-        internal Vector2 MinimumSize => _content == null ? _minimumSize : ContentSize(_minimumSize.x / _content.rect.width);
+        private Vector2 WindowScale => _window.localScale;
+        private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
+        internal float OriginalHeight => _originalFrame.height * _originalScale.y;
+        internal Vector2 MinimumSize => Vector2.Scale(_originalScale,
+            _content == null ? _minimumSize : ContentSize(_minimumSize.x / _content.rect.width));
+
+        /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다.</summary>
+        internal void RememberFrame()
+        {
+            _originalFrame = Frame;
+            _originalScale = _window.localScale;
+        }
+
+        /// <summary>비교 전에 기억한 배율을 적용하고 창의 위치와 크기를 되돌린다.</summary>
+        internal void RestoreFrame()
+        {
+            _window.localScale = _originalScale;
+            Place(_originalFrame);
+        }
+
+        /// <summary>바탕 화면의 영역 area를 창의 현재 배율로 나눠 크기 조절에 쓰는 좌표로 반환한다.</summary>
+        private Rect WindowSpace(Rect area) => new Rect(area.position / WindowScale, area.size / WindowScale);
 
         /// <summary>내용 배율 scale에 고정 제목 줄 높이를 더한 창 크기를 반환한다.</summary>
         private Vector2 ContentSize(float scale) => _content.rect.size * scale - Vector2.up * _content.anchoredPosition.y;
 
-        /// <summary>비교 칸 cell에 창을 맞춘다. 비율을 유지하는 창은 제목 줄을 제외한 공간에 맞춰 중앙에 놓는다.</summary>
-        internal void FitCell(Rect cell)
+        /// <summary>원래 배율에 비교 배율 scale을 적용해 창을 칸 cell에 맞추고 비율을 유지하는 내용은 가운데에 놓는다.</summary>
+        internal void FitCell(Rect cell, float scale)
         {
+            _window.localScale = new Vector3(_originalScale.x * scale, _originalScale.y * scale, _originalScale.z);
+            cell = WindowSpace(cell);
             if (_content != null)
             {
-                float scale = Mathf.Min(cell.width / _content.rect.width,
+                float contentScale = Mathf.Min(cell.width / _content.rect.width,
                     (cell.height + _content.anchoredPosition.y) / _content.rect.height);
-                Vector2 size = ContentSize(scale);
+                Vector2 size = ContentSize(contentScale);
                 cell = new Rect(cell.center - size * 0.5f, size);
             }
             Place(cell);
@@ -70,7 +94,9 @@ namespace EyeMaze
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, pixel, data.pressEventCamera, out Vector2 point)) return;
             Rect area = _desktop.rect;
             area.yMin += _taskbar.rect.height;
-            Place(_content == null ? Stretched(point - _startPoint, area) : Scaled(point - _startPoint, area));
+            Vector2 moved = (point - _startPoint) / WindowScale;
+            area = WindowSpace(area);
+            Place(_content == null ? Stretched(moved, area) : Scaled(moved, area));
         }
 
         /// <summary>끌기가 끝난 포인터 data를 받아 잡은 가장자리를 놓는다.</summary>
@@ -148,12 +174,12 @@ namespace EyeMaze
             return new Rect(Mathf.Clamp(left, area.xMin, area.xMax - size.x), Mathf.Clamp(bottom, area.yMin, area.yMax - size.y), size.x, size.y);
         }
 
-        /// <summary>바탕 화면 좌표의 자리 frame에 창을 놓고 내용 묶음이 있으면 배율을 맞춘다.</summary>
-        internal void Place(Rect frame)
+        /// <summary>창 배율을 적용하기 전의 영역 frame을 바탕 화면에 배치하고 내용 묶음이 있으면 크기를 맞춘다.</summary>
+        private void Place(Rect frame)
         {
             _window.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, frame.width);
             _window.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, frame.height);
-            Vector2 position = frame.min - _window.rect.min;
+            Vector2 position = Vector2.Scale(frame.min - _window.rect.min, WindowScale);
             _window.localPosition = new Vector3(position.x, position.y, _window.localPosition.z);
             if (_content == null) return;
             float scale = frame.width / _content.rect.width;
