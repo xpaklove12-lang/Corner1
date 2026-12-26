@@ -146,14 +146,6 @@ MonoBehaviour:
     m_Key: case.sendTeam
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049858
-    m_Key: case.order
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049859
-    m_Key: case.acknowledge
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049878
     m_Key: case.profile
     m_Metadata:

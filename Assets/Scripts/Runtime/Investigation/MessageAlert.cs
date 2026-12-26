@@ -84,19 +84,20 @@ namespace EyeMaze
             if (_left <= 0f && _raised <= 0f) Hide();
         }
 
-        /// <summary>진행 단추 action이 알림의 이동 경로에 있으면 그 왼쪽으로 비켜서 현재 높이에 알림을 놓는다.</summary>
+        /// <summary>오른쪽 여백을 유지하고 진행 단추 action과 겹칠 때만 알림과 표시 영역을 단추 위로 올린다.</summary>
         private void Place(RectTransform action = null)
         {
             RectTransform clip = (RectTransform)transform;
             Vector2 position = _clipHome;
             if (action && action.gameObject.activeInHierarchy)
             {
-                // 창과 함께 가림 영역을 옮겨 알림 본문이 잘리지 않게 한다.
+                // 기본 위치에서 알림이 올라오는 높이까지만 겹침을 확인한다.
                 Rect area = clip.rect;
                 area.position += (Vector2)clip.localPosition - clip.anchoredPosition + _clipHome;
+                area.height = _rest.y + _window.rect.height;
                 Bounds button = RectTransformUtility.CalculateRelativeRectTransformBounds(clip.parent, action);
                 if (area.Overlaps(new Rect(button.min, button.size)))
-                    position.x -= area.xMax - button.min.x;
+                    position.y += button.max.y - area.yMin;
             }
             clip.anchoredPosition = position;
             _window.anchoredPosition = _rest + Vector2.down * ((1f - _raised) * (_window.rect.height + _rest.y));

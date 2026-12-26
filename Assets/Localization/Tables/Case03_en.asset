@@ -370,29 +370,6 @@ MonoBehaviour:
       Origin unknown.'
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893202
-    m_Localized: Both lens scans are complete.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893203
-    m_Localized: '[Forensics] Cases 02-0113, 02-0114
-
-
-      Two human eyes in parcel.
-      Lenses scanned.
-
-      DNA differs. No match with earlier victims.
-
-      Both
-      removed less than a day ago.
-
-      Same dirt on both.
-
-
-      Compare once
-      the bodies are found.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893206
     m_Localized: 'Medical examination<pos=365>No. 02-0114
 

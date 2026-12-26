@@ -463,33 +463,6 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049730
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 197007433904144
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-      m_TableEntryReference:
-        m_KeyId: 197007433904143
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
   - _id: case.autopsy
     _title:
       m_TableReference:
@@ -772,11 +745,11 @@ MonoBehaviour:
     _deflectorSector: 0
     _exitOffset: 0
     _lenses:
-    - _ring: 2
-      _sector: 3
-      _color: 1
     - _ring: 1
-      _sector: 5
+      _sector: 6
+      _color: 1
+    - _ring: 2
+      _sector: 2
       _color: 2
     _goalColors: 020000000000000001000000
   _groups: 1

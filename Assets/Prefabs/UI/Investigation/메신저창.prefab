@@ -4309,33 +4309,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textOrder:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 4095049858
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textField:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 4090855499
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textAcknowledge:
-    m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
-    m_TableEntryReference:
-      m_KeyId: 4095049859
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _feed: {fileID: 0}
   _desktop: {fileID: 0}
   _report: {fileID: 9133113274778180990}

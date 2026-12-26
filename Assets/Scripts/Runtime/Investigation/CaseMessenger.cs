@@ -44,9 +44,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textReceiving;
         [SerializeField] private LocalizedString _textChatCount;
         [SerializeField] private LocalizedString _textContacts0;
-        [SerializeField] private LocalizedString _textOrder;
-        [SerializeField] private LocalizedString _textField;
-        [SerializeField] private LocalizedString _textAcknowledge;
+
         [Header("내부망 대화")]
         [SerializeField] private CaseMessageFeed _feed;
         [SerializeField] private CaseDesktop _desktop;
@@ -65,7 +63,6 @@ namespace EyeMaze
         [Header("첫 연락 알림")]
         [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
         [SerializeField] private Color _blinkColor = new Color32(196, 55, 14, 255);
-        private int _newPhotoCount;
 
         [Header("강연수 인계")]
         [SerializeField] private CaseHandover _handover;
@@ -197,20 +194,17 @@ namespace EyeMaze
             _input.SetTextWithoutNotify("");
             _input.interactable = true;
             _sendLabel.text = _textSend.GetLocalizedString();
-            _reader.PhotoReceived += ReceiveFirstContact;
+            if (_reader.Today.SendsFieldReport) _reader.PhotoReceived += ReceiveFirstContact;
         }
 
-        /// <summary>오늘 새로 받은 사진 수를 늘리고 첫 사진이면 현장팀, 두 번째면 감식반의 첫 연락을 예약한다. 소포 조사기록을 보내지 않는 날에는 현장팀의 연락을 건너뛴다.</summary>
+        /// <summary>첫 사진 수신 시 현장팀의 연락을 한 번만 예약하고 사진 수신 구독을 해제한다.</summary>
         private void ReceiveFirstContact()
         {
-            _newPhotoCount++;
-            if (_newPhotoCount > 2) return;
-            string contact = _newPhotoCount == 1 ? FIELD : LAB;
-            if (contact == FIELD && !_reader.Today.SendsFieldReport) return;
-            int index = System.Array.IndexOf(_contacts, contact);
-            ReceiveLines(index, _reader.Today.DocumentOf(contact).Message, _reader.Day,
-                () => CompleteTransfer(_threads[index], FileOf(_reader.Today, contact)),
-                canStart: CanReceiveFirstContact, cue: ClockCue.Offer(contact));
+            _reader.PhotoReceived -= ReceiveFirstContact;
+            int index = System.Array.IndexOf(_contacts, FIELD);
+            ReceiveLines(index, _reader.Today.DocumentOf(FIELD).Message, _reader.Day,
+                () => CompleteTransfer(_threads[index], FileOf(_reader.Today, FIELD)),
+                canStart: CanReceiveFirstContact, cue: ClockCue.Offer(FIELD));
         }
 
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
@@ -297,7 +291,8 @@ namespace EyeMaze
 
         /// <summary>index의 동료에게 대화 요청이나 메시지를 받았는지 반환한다.</summary>
         private bool HasContact(int index) =>
-            _contacts[index] == CaseHandover.CONTACT || _threads[index].Messages.Count > 0;
+            _contacts[index] == CaseHandover.CONTACT || _threads[index].Messages.Count > 0 ||
+            (_contacts[index] == LAB && _threads[index].Pending > 0);
 
         /// <summary>연락처 번호 index를 선택하고 그 동료의 대화, 입력 중인 글과 파일 상태를 복원한다.</summary>
         public void SelectContact(int index)
@@ -359,25 +354,10 @@ namespace EyeMaze
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
         internal void BringToFront() => _desktop.OpenMessenger();
 
-        /// <summary>수사관이 확정한 district와 현장팀의 출동 확인을 해당 대화에 기록한다.</summary>
-        internal void Dispatch(string district)
-        {
-            int field = System.Array.IndexOf(_contacts, FIELD);
-            Conversation thread = _threads[field];
-            CaseDay day = _reader.Day;
-            System.DateTime order = _reader.ApplyCue(day, ClockCue.ORDER);
-            thread.Messages.Add(() => CaseChatLog.Outgoing(string.Format(day.Text(_textOrder, order), district)));
-            System.DateTime response = _reader.ApplyCue(day, ClockCue.ACKNOWLEDGE);
-            thread.Messages.Add(() => CaseChatLog.Incoming(_textField.GetLocalizedString(), string.Format(day.Text(_textAcknowledge, response), district)));
-            thread.Unread++;
-            RefreshContacts();
-        }
-
-        /// <summary>감식반의 검안 메시지가 끝나면 해당 사건이나 공유 지도에 속한 모든 사건의 두 소견서를 저장한다.</summary>
+        /// <summary>감식반의 대화를 열고 수신이 끝나면 해당 지도에 속한 사건별 검안서와 외표 소견서를 저장한다.</summary>
         internal void OfferAutopsy()
         {
             int lab = System.Array.IndexOf(_contacts, LAB);
-            SelectContact(lab);
             CaseDay day = _reader.Day;
             ReceiveLines(lab, _reader.MapCase.DocumentOf(CaseFile.AUTOPSY).Message, day, () =>
             {
@@ -388,6 +368,7 @@ namespace EyeMaze
                 }
                 else CompleteTransfer(_threads[lab], FileOf(day, CaseFile.AUTOPSY));
             }, cue: ClockCue.Offer(CaseFile.AUTOPSY));
+            SelectContact(lab);
         }
 
         /// <summary>문서 file을 열었음을 받아, 소지품이 있는 사건의 검안서를 처음 열었으면 소지품 연락을, 보낸 문자함을 처음 열었으면 받은 문자함 연락을 기다리기 시작한다.</summary>
@@ -471,13 +452,7 @@ namespace EyeMaze
         {
             if (file == PROFILE_LINK) _desktop.OpenProfile();
             else if (file >= LENS_LINK) _desktop.OpenLens(file - LENS_LINK);
-            else
-            {
-                CaseFile document = _documents[file];
-                if (document.Id == CaseFile.AUTOPSY)
-                    _desktop.OpenReceived(FileOf(document.Case, CaseFile.EXTERNAL));
-                _desktop.OpenReceived(document);
-            }
+            else _desktop.OpenReceived(_documents[file]);
         }
 
         /// <summary>오늘 맡은 눈마다 file이 고른 파일 이름으로 첨부 카드를 표시한다. 두 눈이 같은 파일을 쓰면 한 번만 적는다. lens에 따라 수정체 또는 접수 기록 링크를 남긴다.</summary>

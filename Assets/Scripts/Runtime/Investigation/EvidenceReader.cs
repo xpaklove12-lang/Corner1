@@ -17,6 +17,7 @@ namespace EyeMaze
         {
             internal bool Found { get; set; }
             internal int Misses { get; set; }
+            internal bool KeptMap { get; set; }
             internal System.DateTime? Clock { get; set; }
         }
 
@@ -29,7 +30,6 @@ namespace EyeMaze
             internal int KeptCount { get; set; }
             internal int KeptFile { get; set; }
             internal int KeptSlot { get; set; }
-            internal bool KeptMap { get; set; }
         }
 
         [Header("현지화 문구")]
@@ -63,8 +63,6 @@ namespace EyeMaze
         private readonly CaseStates<Progress> _cases = new CaseStates<Progress>();
         private readonly CaseStates<Outing> _outings = new CaseStates<Outing>();
         private int _changedFrame;
-        // 지도를 함께 쓰는 날에 큰 지도를 보다가 눈을 바꿨는지.
-        private bool _mapOpen;
 
         private Progress Now => _cases.Of(Day);
         private Outing Trip => _outings.Of(MapCase);
@@ -124,18 +122,22 @@ namespace EyeMaze
         internal void ShowFiles(bool silent = false)
         {
             bool restore = !_browser.IsOpen && Now.KeptCount > 0 && Now.KeptCount == FileCount;
-            if (!_browser.IsOpen && !restore) _search.ShowPhotos();
+            if (!_browser.IsOpen)
+            {
+                bool keepMap = Trip.KeptMap && (restore || (SharedMap && PhotoCount > 0));
+                if (_search.Mapping != keepMap) _search.SetMap(keepMap);
+            }
             _browser.SetOpen(true, silent);
             if (Reading) _browser.SelectFile(0);
             if (restore)
             {
                 _browser.SelectFile(Now.KeptFile);
-                _search.Restore(Now.KeptSlot, Now.KeptMap);
+                _search.Restore(Now.KeptSlot);
             }
             _empty.SetActive(FileCount == 0);
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
-            RefreshTitle();
+            RefreshTitle(Day);
             _caption.text = (Reading ? _textRecover : _textArchive).GetLocalizedString();
             if (FileCount == 0)
             {
@@ -145,8 +147,8 @@ namespace EyeMaze
             _search.Refresh();
         }
 
-        /// <summary>지금 보는 사건의 번호를 붙여 사진 창의 제목을 현재 언어로 쓴다.</summary>
-        internal void RefreshTitle() => _title.text = _textPhotos.GetLocalizedString() + "  -  " + Day.Number;
+        /// <summary>사진을 제공한 사건 owner의 번호를 붙여 사진 창의 제목을 현재 언어로 쓴다.</summary>
+        internal void RefreshTitle(CaseDay owner) => _title.text = _textPhotos.GetLocalizedString() + "  -  " + owner.Number;
 
         /// <summary>현재 기록의 확인 단계에 따라 계속, 조합 또는 닫기 단추를 복원한다.</summary>
         internal void RestoreAction()
@@ -167,7 +169,7 @@ namespace EyeMaze
             Now.KeptCount = FileCount;
             Now.KeptFile = _browser.Index;
             Now.KeptSlot = _search.Slot;
-            Now.KeptMap = _search.Mapping;
+            if (FileCount > 0) Trip.KeptMap = _search.Mapping;
             _browser.SetOpen(false, silent);
         }
 
@@ -175,7 +177,6 @@ namespace EyeMaze
         internal bool Leave()
         {
             bool open = _browser.IsOpen;
-            _mapOpen = open && SharedMap && _search.Mapping;
             HideFiles(true);
             return open;
         }
@@ -188,8 +189,6 @@ namespace EyeMaze
             _fusion.RestoreMade(SiteFound ? 1 : 0);
             _search.ShowCase();
             if (open) ShowFiles(true);
-            // 두 눈이 같은 지도를 보므로 눈을 바꿔도 지도를 이어서 보여 준다.
-            if (_mapOpen && PhotoCount > 0 && !_search.Mapping) _search.ToggleMap();
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

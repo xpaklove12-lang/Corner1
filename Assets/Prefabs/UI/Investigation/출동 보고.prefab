@@ -508,15 +508,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textOperationSent:
-    m_TableReference:
-      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
-    m_TableEntryReference:
-      m_KeyId: 4095049865
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textOperationAwait:
     m_TableReference:
       m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a

@@ -17,6 +17,8 @@ namespace EyeMaze
         [Header("색깔 렌즈")]
         [Tooltip("유리구슬 모양 렌즈의 반지름")]
         [SerializeField, Min(0.01f)] private float _marbleRadius = 0.064f;
+        [Tooltip("눈 가운데에 놓이는 반반 렌즈의 반지름")]
+        [SerializeField, Range(0.05f, 0.25f)] private float _coreRadius = 0.095f;
 
         [Header("전자 광선")]
         [SerializeField, Range(0.003f, 0.016f)] private float _beamWidth = 0.005f;
@@ -81,6 +83,7 @@ namespace EyeMaze
             if (_dial == null || _gather.Done(_dial)) return;
             _painter.PrismRadius = _prismRadius;
             _painter.MarbleRadius = _marbleRadius;
+            _painter.CoreRadius = _coreRadius;
             _painter.BeamWidth = _beamWidth;
             _painter.PulseSpeed = _pulseSpeed;
             _painter.ContactRadius = _contactRadius;

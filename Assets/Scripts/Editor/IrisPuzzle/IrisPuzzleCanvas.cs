@@ -16,7 +16,7 @@ namespace EyeMaze.EditorTools
         private const float GLOW = 0.24f;
         private const int SAMPLES = 8;
         private const string IRIS_PATH = "Assets/Arts/Investigation/Specimen.mat";
-        private static readonly Color Back = new Color(0.055f, 0.057f, 0.062f);
+        private static readonly Color Back = new Color(0.03f, 0.032f, 0.038f);
         private static readonly Color Lens = new Color(0.012f, 0.014f, 0.016f);
         private static readonly Color IrisTint = new Color(0.55f, 0.67f, 0.68f);
         private static readonly Color Grid = new Color(1f, 1f, 1f, 0.03f);
@@ -24,7 +24,7 @@ namespace EyeMaze.EditorTools
         private static readonly Color Refused = new Color(1f, 0.28f, 0.26f, 0.45f);
 
         private readonly IrisPainter _painter = new IrisPainter();
-        private readonly Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture> _icons = new Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture>();
+        private readonly Dictionary<(IrisPuzzlePiece, IrisColor, IrisColor), RenderTexture> _icons = new Dictionary<(IrisPuzzlePiece, IrisColor, IrisColor), RenderTexture>();
         private readonly List<Color> _colors = new List<Color>();
         private RenderTexture _view;
         private Mesh _mesh;
@@ -34,12 +34,12 @@ namespace EyeMaze.EditorTools
         private Vector2 _center;
         private float _scale;
 
-        /// <summary>눈을 그릴 자리 rect를 정한다. 그리기와 마우스 위치 계산이 이 값을 함께 쓴다.</summary>
-        internal void Fit(Rect rect)
+        /// <summary>눈을 그릴 자리 rect를 정하고 아래쪽 bottom만큼은 눈이 닿지 않게 비운다. 그리기와 마우스 위치 계산이 이 값을 함께 쓴다.</summary>
+        internal void Fit(Rect rect, float bottom)
         {
             _rect = rect;
-            _center = rect.center;
-            _scale = Mathf.Max(1f, Mathf.Min(rect.width, rect.height) * 0.5f / MARGIN);
+            _center = rect.center + Vector2.down * bottom * 0.5f;
+            _scale = Mathf.Max(1f, Mathf.Min(rect.width, rect.height - bottom) * 0.5f / MARGIN);
         }
 
         /// <summary>창 위치 mouse를 눈의 반지름을 1로 본 좌표로 바꿔 반환한다. 위쪽이 양수다.</summary>
@@ -74,7 +74,8 @@ namespace EyeMaze.EditorTools
                 Object.DestroyImmediate(_view);
                 _view = NewTexture(width, height);
             }
-            Render(_view, Vector2.zero, half, Back, true, () =>
+            Vector2 middle = new Vector2(_rect.center.x - _center.x, _center.y - _rect.center.y) / _scale;
+            Render(_view, middle, half, Back, true, () =>
             {
                 if (grid)
                     for (int i = 0; i < dial.Stage.Layout.Sectors; i++)
@@ -89,28 +90,39 @@ namespace EyeMaze.EditorTools
             GUI.DrawTexture(_rect, _view, ScaleMode.StretchToFill, false);
         }
 
-        /// <summary>종류 piece와 색 color의 장치를 도구 단추에 쓸 작은 그림으로 반환한다.</summary>
-        internal Texture Icon(IrisPuzzlePiece piece, IrisColor color)
+        /// <summary>종류 piece와 색 color, 반반 구슬의 바깥쪽 색 outer에 맞는 장치를 도구 단추에 쓸 작은 그림으로 반환한다.</summary>
+        internal Texture Icon(IrisPuzzlePiece piece, IrisColor color, IrisColor outer)
         {
-            if (_icons.TryGetValue((piece, color), out RenderTexture icon) && icon != null && icon.IsCreated()) return icon;
+            if (_icons.TryGetValue((piece, color, outer), out RenderTexture icon) && icon != null && icon.IsCreated()) return icon;
             Object.DestroyImmediate(icon);
             icon = NewTexture(96, 96);
             bool goal = piece == IrisPuzzlePiece.Goal;
+            Color hue = color == IrisColor.White ? new Color(1f, 0.28f, 0.26f) : IrisHue.Of(color);
             Vector2 center = Vector2.up * (goal ? IrisDial.GOAL : ICON_RADIUS);
-            float half = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
-            Render(icon, center, Vector2.one * half, Color.clear, false,
-                () => Piece(piece, color, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), new Color(1f, 0.28f, 0.26f), Vector2.right));
-            _icons[(piece, color)] = icon;
+            float reach = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
+            Render(icon, center, Vector2.one * reach, Color.clear, false,
+                () => Piece(piece, color, outer, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), hue, Vector2.right));
+            _icons[(piece, color, outer)] = icon;
             return icon;
         }
 
-        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color는 구슬, hue는 표적, direction은 화살표와 발사점이 빛을 보내는 방향이다.</summary>
-        internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, float radius, float sector, Color hue, Vector2 direction)
+        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color와 outer는 구슬, hue는 표적, direction은 화살표와 발사점이 빛을 보내는 방향이다.</summary>
+        internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, IrisColor outer, float radius, float sector, Color hue, Vector2 direction)
         {
             float angle = (sector + 0.5f) * dial.Step;
             float span = dial.Step * (piece == IrisPuzzlePiece.Goal ? dial.GoalSpan : dial.HalfWidth * 2f);
-            _painter.Fade(0.5f, () => Piece(piece, color, Shapes.Polar(radius, 90f - angle), angle, span, hue, direction));
+            _painter.Fade(0.5f, () => Piece(piece, color, outer, Shapes.Polar(radius, 90f - angle), angle, span, hue, direction));
         }
+
+        /// <summary>눈 가운데에 놓일 색 color와 나머지 반의 색 other의 구슬을 dial의 판에 정한 방향으로 반투명하게 그린다.</summary>
+        internal void GhostCore(IrisDial dial, IrisColor color, IrisColor other) =>
+            _painter.Fade(0.5f, () => _painter.Core(color, other, 90f - dial.Stage.CoreSector * dial.Step));
+
+        /// <summary>고른 가운데 구슬에 흰 테두리를 두른다.</summary>
+        internal void SelectCore() => _painter.Ring(Vector2.zero, _painter.CoreRadius + 0.026f, 0.008f, 0f, 360f, Mark);
+
+        /// <summary>눈 좌표 point가 가운데 구슬을 놓는 자리인지 반환한다.</summary>
+        internal bool OnCore(Vector2 point) => point.magnitude < _painter.CoreRadius * 1.5f;
 
         /// <summary>놓을 수 없는 화면 칸 sector를 반지름 radius에서 빨갛게 칠한다.</summary>
         internal void Refuse(IrisDial dial, float radius, float sector) =>
@@ -133,8 +145,8 @@ namespace EyeMaze.EditorTools
             _painter.Arc(radius + reach, angle - span / 2f, span, LINE, Mark);
         }
 
-        /// <summary>종류 piece의 장치 하나를 center에 그린다. angle과 span은 벽과 표적의 각도와 길이다.</summary>
-        private void Piece(IrisPuzzlePiece piece, IrisColor color, Vector2 center, float angle, float span, Color hue, Vector2 direction)
+        /// <summary>종류 piece의 장치 하나를 center에 그린다. outer는 반반 구슬의 바깥쪽 색, angle과 span은 벽과 표적의 각도와 길이다.</summary>
+        private void Piece(IrisPuzzlePiece piece, IrisColor color, IrisColor outer, Vector2 center, float angle, float span, Color hue, Vector2 direction)
         {
             switch (piece)
             {
@@ -142,7 +154,7 @@ namespace EyeMaze.EditorTools
                 case IrisPuzzlePiece.Goal: _painter.Goal(angle, span, hue); break;
                 case IrisPuzzlePiece.Emitter: _painter.Emitter(center, false, Vector2.Dot(center, direction) > 0f); break;
                 case IrisPuzzlePiece.Deflector: _painter.Deflector(center, direction); break;
-                case IrisPuzzlePiece.Lens: _painter.Marble(center, color); break;
+                case IrisPuzzlePiece.Lens: _painter.Marble(center, color, outer); break;
             }
         }
 

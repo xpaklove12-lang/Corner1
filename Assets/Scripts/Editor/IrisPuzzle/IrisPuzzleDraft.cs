@@ -36,6 +36,7 @@ namespace EyeMaze.EditorTools
     {
         internal const int MIN_RINGS = 2;
         internal const int MAX_RINGS = 3;
+        internal const string FACING = "같은 고리의 구슬과 발사점은 마주 볼 수 없습니다.";
         private const string EMPTY_PLATE =
             "{\"_layout\":{\"_sectors\":8,\"_rings\":[{},{}],\"_nodes\":[{\"_ring\":0,\"_sector\":0},{\"_ring\":1,\"_sector\":2}]},\"_goals\":[4,6]}";
 
@@ -91,19 +92,29 @@ namespace EyeMaze.EditorTools
             return null;
         }
 
-        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓을 수 없는 이유를 반환한다. 옮기는 중이면 moving이 원래 자리다. 놓을 수 있으면 null이다.</summary>
-        internal string Refusal(IrisPuzzlePiece piece, int ring, int sector, IrisPuzzleSpot? moving)
+        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓을 수 없는 이유를 반환한다. half는 반반 구슬인지다. 옮기는 중이면 moving이 원래 자리다. 놓을 수 있으면 null이다.</summary>
+        internal string Refusal(IrisPuzzlePiece piece, bool half, int ring, int sector, IrisPuzzleSpot? moving)
         {
             if (At(ring, sector).HasValue && !(moving.HasValue && moving.Value.IsAt(ring, sector)))
                 return piece == IrisPuzzlePiece.Goal ? "다른 표적이 있는 칸입니다." : "다른 장치가 있는 칸입니다.";
             if (piece == IrisPuzzlePiece.Emitter && moving.HasValue && moving.Value.Ring != ring) return "발사점은 고리마다 하나씩이라 다른 고리로 옮길 수 없습니다.";
             // 바깥 고리에서 옆 칸으로 보낼 때만 눈 가운데와 이은 선에 수직으로 보인다.
             if (piece == IrisPuzzlePiece.Deflector && ring != 0) return "화살표는 가장 바깥 고리에만 놓입니다.";
+            // 가장 바깥 고리는 빛이 나갈 때만 지나서 한 가지 색 구슬과 같아진다.
+            if (half && ring == 0) return "반반 구슬은 가장 바깥 고리에 놓을 수 없습니다.";
+            if (piece == IrisPuzzlePiece.Lens && ring < _stage.Layout.NodeCount && !_stage.ShootsOutward(ring) && Opposite(_stage.Layout.Node(ring).Sector, sector)) return FACING;
+            if (piece == IrisPuzzlePiece.Emitter && !_stage.ShootsOutward(ring) && FacesLens(ring, sector)) return FACING;
             return null;
         }
 
-        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓는다. 하나뿐인 장치는 그 자리로 옮긴다. goal은 옮길 표적 번호, color는 구슬의 색이다.</summary>
-        internal void Place(IrisPuzzlePiece piece, int ring, int sector, int goal, IrisColor color)
+        /// <summary>고리 ring의 칸 sector에서 눈 가운데로 쏘는 빛이 같은 고리의 구슬과 마주 보는지 반환한다. 함께 돌아 늘 맞으므로 퍼즐이 되지 않는다.</summary>
+        internal bool FacesLens(int ring, int sector) => _stage.Lenses.Any(lens => lens.Ring == ring && Opposite(sector, lens.Sector));
+
+        /// <summary>칸 a와 b가 눈 가운데를 두고 정반대인지 반환한다.</summary>
+        private bool Opposite(int a, int b) => _stage.Layout.Wrap(a + Sectors / 2) == _stage.Layout.Wrap(b);
+
+        /// <summary>종류 piece를 고리 ring의 칸 sector에 놓는다. 하나뿐인 장치는 그 자리로 옮긴다. goal은 옮길 표적 번호, color는 구슬의 색, outer는 반반 구슬의 바깥쪽 색이다.</summary>
+        internal void Place(IrisPuzzlePiece piece, int ring, int sector, int goal, IrisColor color, IrisColor outer)
         {
             Refresh();
             switch (piece)
@@ -123,7 +134,7 @@ namespace EyeMaze.EditorTools
                     Find("_exitOffset").intValue = ExitSide;
                     break;
                 case IrisPuzzlePiece.Lens:
-                    WriteLens(Add(Find("_lenses")), ring, sector, color);
+                    WriteLens(Add(Find("_lenses")), ring, sector, color, outer);
                     break;
             }
             End("놓기");
@@ -139,10 +150,10 @@ namespace EyeMaze.EditorTools
                 Add(Ring(ring).FindPropertyRelative("_walls")).intValue = sector;
             }
             else if (spot.Piece == IrisPuzzlePiece.Lens)
-                WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), ring, sector, LensColor(spot));
+                WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), ring, sector, LensColor(spot), LensOuter(spot));
             else
             {
-                Place(spot.Piece, ring, sector, IndexOf(spot), IrisColor.White);
+                Place(spot.Piece, ring, sector, IndexOf(spot), IrisColor.White, IrisColor.White);
                 return;
             }
             End("옮기기");
@@ -181,11 +192,14 @@ namespace EyeMaze.EditorTools
         /// <summary>구슬 spot의 색을 반환한다.</summary>
         internal IrisColor LensColor(IrisPuzzleSpot spot) => _stage.Lenses[IndexOf(spot)].Color;
 
-        /// <summary>구슬 spot의 색을 color로 바꾼다.</summary>
-        internal void SetLensColor(IrisPuzzleSpot spot, IrisColor color)
+        /// <summary>반반 구슬 spot의 바깥쪽 색을 반환한다. 반반 구슬이 아니면 White다.</summary>
+        internal IrisColor LensOuter(IrisPuzzleSpot spot) => _stage.Lenses[IndexOf(spot)].Outer;
+
+        /// <summary>구슬 spot의 색을 color로 바꾼다. 반반 구슬이면 안쪽이 color, 바깥쪽이 outer이고 아니면 outer는 White다.</summary>
+        internal void SetLensColor(IrisPuzzleSpot spot, IrisColor color, IrisColor outer)
         {
             Refresh();
-            WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), spot.Ring, spot.Sector, color);
+            WriteLens(Find("_lenses").GetArrayElementAtIndex(IndexOf(spot)), spot.Ring, spot.Sector, color, outer);
             End("구슬 색");
         }
 
@@ -196,12 +210,13 @@ namespace EyeMaze.EditorTools
             return list.GetArrayElementAtIndex(list.arraySize - 1);
         }
 
-        /// <summary>구슬 저장값 lens에 고리 ring과 칸 sector, 색 color를 적는다.</summary>
-        private static void WriteLens(SerializedProperty lens, int ring, int sector, IrisColor color)
+        /// <summary>구슬 저장값 lens에 고리 ring과 칸 sector, 색 color, 반반 구슬의 바깥쪽 색 outer를 적는다.</summary>
+        private static void WriteLens(SerializedProperty lens, int ring, int sector, IrisColor color, IrisColor outer)
         {
             lens.FindPropertyRelative("_ring").intValue = ring;
             lens.FindPropertyRelative("_sector").intValue = sector;
             lens.FindPropertyRelative("_color").intValue = (int)color;
+            lens.FindPropertyRelative("_outer").intValue = (int)outer;
         }
 
         /// <summary>goal번 표적에 필요한 빛의 색을 color로 바꾼다.</summary>
@@ -244,6 +259,24 @@ namespace EyeMaze.EditorTools
             End("쏘는 방향");
         }
 
+        /// <summary>눈 가운데의 구슬 색을 color로 바꾼다. 반반 구슬이면 나머지 반이 other이고 아니면 other는 White다. color가 White면 치운다.</summary>
+        internal void SetCore(IrisColor color, IrisColor other)
+        {
+            Refresh();
+            Find("_coreColor").intValue = (int)color;
+            Find("_coreOther").intValue = (int)other;
+            End("가운데 구슬");
+        }
+
+        /// <summary>눈 가운데의 반반 구슬을 steps칸 돌린다. 양수는 오른쪽이다.</summary>
+        internal void TurnCore(int steps)
+        {
+            Refresh();
+            SerializedProperty sector = Find("_coreSector");
+            sector.intValue = _stage.Layout.Wrap(sector.intValue + steps);
+            End("가운데 구슬 방향");
+        }
+
         /// <summary>놓인 화살표가 빛을 보내는 쪽을 side로 바꾼다. 1은 시계 방향, -1은 반시계 방향의 옆 칸이다.</summary>
         internal void SetExitSide(int side)
         {
@@ -252,13 +285,16 @@ namespace EyeMaze.EditorTools
             End("꺾는 방향");
         }
 
-        /// <summary>같은 칸에 둘 이상 놓인 자리를 사람이 읽는 글로 모아 반환한다.</summary>
+        /// <summary>같은 칸에 둘 이상 놓이거나 발사점과 구슬이 마주 보는 자리를 사람이 읽는 글로 모아 반환한다.</summary>
         internal IEnumerable<string> Overlaps()
         {
             for (int ring = 0; ring < RingCount; ring++)
                 for (int sector = 0; sector < Sectors; sector++)
                     if (PiecesAt(ring, sector).Count() > 1) yield return RingName(ring, RingCount) + " 고리의 한 칸에 둘 이상 겹쳐 있습니다.";
             if (_stage.Goals.Distinct().Count() < _stage.Goals.Length) yield return "표적이 같은 칸에 겹쳐 있습니다.";
+            string[] facing = Enumerable.Range(0, _stage.Layout.NodeCount)
+                .Where(ring => !_stage.ShootsOutward(ring) && FacesLens(ring, _stage.Layout.Node(ring).Sector)).Select(ring => RingName(ring, RingCount)).ToArray();
+            if (facing.Length > 0) yield return "구슬과 발사점이 마주 봄: " + string.Join(", ", facing);
         }
 
         /// <summary>전체 count개 가운데 바깥부터 센 ring번 고리의 이름을 반환한다.</summary>
