@@ -426,21 +426,6 @@ MonoBehaviour:
     m_Localized: "Enter   \uBAA8\uB450 \uBCF4\uAE30"
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: "\uB204\uAD6C\uC138\uC694?\n\uC5EC\uAE34 \uC9C1\uC6D0\uB9CC \uB4E4\uC5B4\uC624\uB294
-      \uB370\uC778\uB370."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: "\uB2E4\uB4E4 \uAC14\uB098. \uC65C \uC774\uB807\uAC8C \uC870\uC6A9\uD558\uC9C0.\n\uBC29\uAE08
-      \uBC1C\uC18C\uB9AC\uC600\uB294\uB370."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: "\uC624\uB298\uB9CC \uD558\uBA74 \uC270\uB2E4.\n\uC870\uAE08\uB9CC
-      \uB354 \uC549\uC544 \uC788\uC790."
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
     m_Localized: "\uC555\uB825\uACC4 \uBC14\uB298\uC774 \uB5A8\uB9B0\uB2E4.\n\uC606\uC5D0
       \uADF8\uC744\uB9B0 \uC7A5\uAC11\uC774 \uAC78\uB824 \uC788\uB2E4."

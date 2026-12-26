@@ -83,18 +83,6 @@ MonoBehaviour:
     m_Key: day2.case_lock.survey2
     m_Metadata:
       m_Items: []
-  - m_Id: 192128741126146
-    m_Key: day2.case_lock.voice0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 192128741126147
-    m_Key: day2.case_lock.voice1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 192128741126148
-    m_Key: day2.case_lock.voice2
-    m_Metadata:
-      m_Items: []
   - m_Id: 193686530797569
     m_Key: day2.case.identity.body0
     m_Metadata:

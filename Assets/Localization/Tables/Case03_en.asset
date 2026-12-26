@@ -507,22 +507,10 @@ MonoBehaviour:
     m_Localized: Victim 04
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893239
-    m_Localized: 'Glad I gave my coat away.
-
-      I want to sit here a little longer.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893240
     m_Localized: 'The carousel is still.
 
       Every ticket booth is shuttered.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893241
-    m_Localized: 'I only meant to make one call.
-
-      Don''t come. Stay there.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
@@ -532,24 +520,11 @@ MonoBehaviour:
       in bloom.'
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893243
-    m_Localized: 'The sleeves are so long they hide my hands.
-
-      It must be cold,
-      but all I hear is "I''m fine."'
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893244
     m_Localized: 'Steam rises from a paper cup.
 
       Now and then a car crosses
       the bridge.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893245
-    m_Localized: 'You said you''d be right back.
-
-      Are you there?'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
