@@ -629,11 +629,11 @@ MonoBehaviour:
     _deflectorSector: 2
     _exitOffset: 1
     _lenses:
-    - _ring: 1
-      _sector: 5
+    - _ring: 2
+      _sector: 0
       _color: 1
-    - _ring: 0
-      _sector: 7
+    - _ring: 1
+      _sector: 6
       _color: 2
     _goalColors: 020000000100000000000000
   _groups: 1

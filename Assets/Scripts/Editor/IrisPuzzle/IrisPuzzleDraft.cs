@@ -36,6 +36,7 @@ namespace EyeMaze.EditorTools
     {
         internal const int MIN_RINGS = 2;
         internal const int MAX_RINGS = 3;
+        internal const string FACING = "같은 고리의 구슬과 발사점은 마주 볼 수 없습니다.";
         private const string EMPTY_PLATE =
             "{\"_layout\":{\"_sectors\":8,\"_rings\":[{},{}],\"_nodes\":[{\"_ring\":0,\"_sector\":0},{\"_ring\":1,\"_sector\":2}]},\"_goals\":[4,6]}";
 
@@ -101,8 +102,16 @@ namespace EyeMaze.EditorTools
             if (piece == IrisPuzzlePiece.Deflector && ring != 0) return "화살표는 가장 바깥 고리에만 놓입니다.";
             // 가장 바깥 고리는 빛이 나갈 때만 지나서 한 가지 색 구슬과 같아진다.
             if (half && ring == 0) return "반반 구슬은 가장 바깥 고리에 놓을 수 없습니다.";
+            if (piece == IrisPuzzlePiece.Lens && ring < _stage.Layout.NodeCount && !_stage.ShootsOutward(ring) && Opposite(_stage.Layout.Node(ring).Sector, sector)) return FACING;
+            if (piece == IrisPuzzlePiece.Emitter && !_stage.ShootsOutward(ring) && FacesLens(ring, sector)) return FACING;
             return null;
         }
+
+        /// <summary>고리 ring의 칸 sector에서 눈 가운데로 쏘는 빛이 같은 고리의 구슬과 마주 보는지 반환한다. 함께 돌아 늘 맞으므로 퍼즐이 되지 않는다.</summary>
+        internal bool FacesLens(int ring, int sector) => _stage.Lenses.Any(lens => lens.Ring == ring && Opposite(sector, lens.Sector));
+
+        /// <summary>칸 a와 b가 눈 가운데를 두고 정반대인지 반환한다.</summary>
+        private bool Opposite(int a, int b) => _stage.Layout.Wrap(a + Sectors / 2) == _stage.Layout.Wrap(b);
 
         /// <summary>종류 piece를 고리 ring의 칸 sector에 놓는다. 하나뿐인 장치는 그 자리로 옮긴다. goal은 옮길 표적 번호, color는 구슬의 색, outer는 반반 구슬의 바깥쪽 색이다.</summary>
         internal void Place(IrisPuzzlePiece piece, int ring, int sector, int goal, IrisColor color, IrisColor outer)
@@ -276,13 +285,16 @@ namespace EyeMaze.EditorTools
             End("꺾는 방향");
         }
 
-        /// <summary>같은 칸에 둘 이상 놓인 자리를 사람이 읽는 글로 모아 반환한다.</summary>
+        /// <summary>같은 칸에 둘 이상 놓이거나 발사점과 구슬이 마주 보는 자리를 사람이 읽는 글로 모아 반환한다.</summary>
         internal IEnumerable<string> Overlaps()
         {
             for (int ring = 0; ring < RingCount; ring++)
                 for (int sector = 0; sector < Sectors; sector++)
                     if (PiecesAt(ring, sector).Count() > 1) yield return RingName(ring, RingCount) + " 고리의 한 칸에 둘 이상 겹쳐 있습니다.";
             if (_stage.Goals.Distinct().Count() < _stage.Goals.Length) yield return "표적이 같은 칸에 겹쳐 있습니다.";
+            string[] facing = Enumerable.Range(0, _stage.Layout.NodeCount)
+                .Where(ring => !_stage.ShootsOutward(ring) && FacesLens(ring, _stage.Layout.Node(ring).Sector)).Select(ring => RingName(ring, RingCount)).ToArray();
+            if (facing.Length > 0) yield return "구슬과 발사점이 마주 봄: " + string.Join(", ", facing);
         }
 
         /// <summary>전체 count개 가운데 바깥부터 센 ring번 고리의 이름을 반환한다.</summary>

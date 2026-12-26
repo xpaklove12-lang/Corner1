@@ -442,7 +442,7 @@ namespace EyeMaze.EditorTools
             }
             // 가장 바깥 고리에서 바깥으로 쏘면 막을 것이 없어 고르지 않는다.
             else if (spot.Piece == IrisPuzzlePiece.Emitter && spot.Ring > 0)
-                Choose(_draft.Stage.ShootsOutward(spot.Ring) ? 1 : 0, EmitterSides, null, side => _draft.SetOutward(spot.Ring, side == 1));
+                Choose(_draft.Stage.ShootsOutward(spot.Ring) ? 1 : 0, EmitterSides, null, side => SetOutward(spot, side == 1));
             else if (spot.Piece == IrisPuzzlePiece.Deflector)
                 Choose(_draft.ExitSide > 0 ? 1 : 0, ExitSides, null, side => _draft.SetExitSide(side == 1 ? 1 : -1));
         }
@@ -453,6 +453,13 @@ namespace EyeMaze.EditorTools
             GUILayout.Space(10f);
             int next = IrisPuzzleSkin.Segments(IrisPuzzleSkin.Row(30f), chosen, labels, dots);
             if (next != chosen) Edit(() => change(next));
+        }
+
+        /// <summary>발사점 spot이 쏘는 쪽을 바깥 outward로 바꾼다. 안쪽으로 돌려 구슬과 마주 보게 되면 바꾸지 않고 이유를 띄운다.</summary>
+        private void SetOutward(IrisPuzzleSpot spot, bool outward)
+        {
+            if (!outward && _draft.FacesLens(spot.Ring, spot.Sector)) ShowNotification(new GUIContent(IrisPuzzleDraft.FACING), 1.5);
+            else _draft.SetOutward(spot.Ring, outward);
         }
 
         /// <summary>고른 가운데 구슬의 색과, 반반이면 방향을 돌리는 단추를 그린다.</summary>
@@ -653,7 +660,7 @@ namespace EyeMaze.EditorTools
             GUI.Label(spot, refusal, style);
         }
 
-        /// <summary>겹친 장치와 빠진 안내 글을 눈 그림 board의 왼쪽 위 구석에 알린다. 오른쪽 칸은 밀지 않는다.</summary>
+        /// <summary>겹치거나 마주 보는 장치와 빠진 안내 글을 눈 그림 board의 왼쪽 위 구석에 알린다. 오른쪽 칸은 밀지 않는다.</summary>
         private void DrawNotices(Rect board)
         {
             var spot = new Rect(board.x + 10f, board.y + 10f, 0f, 24f);
