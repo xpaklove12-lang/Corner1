@@ -428,16 +428,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619525
-    m_Localized: 'The pressure gauge needle trembles.
-
-      A scorched glove hangs
-      beside it.'
+    m_Localized: "Two gas cylinders stand side by side.\nOxygen and acetylene are mostly used together for metalwork."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: 'A thick rope pulls taut.
-
-      The floor is wet. It smells fishy.'
+    m_Localized: "A small boat hangs from a crane. The floor below is wet.\nThe victim seems to have done work involving boats."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
