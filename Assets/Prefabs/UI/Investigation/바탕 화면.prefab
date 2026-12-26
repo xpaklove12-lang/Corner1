@@ -17355,7 +17355,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6092341544457237701, guid: e6c71cc2172a8804eb3e5486134b4c9a, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 742
+      value: 697
       objectReference: {fileID: 0}
     - target: {fileID: 6092341544457237701, guid: e6c71cc2172a8804eb3e5486134b4c9a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -17391,7 +17391,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6092341544457237701, guid: e6c71cc2172a8804eb3e5486134b4c9a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 16
+      value: 38.5
       objectReference: {fileID: 0}
     - target: {fileID: 6092341544457237701, guid: e6c71cc2172a8804eb3e5486134b4c9a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

@@ -286,9 +286,9 @@ flowchart TD
 
 ### 새 연락 알림 (CASE-29)
 
-메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다. 사진 창의 진행 단추를 가리지 않는 낮은 창이다.
+메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
 
-- 수사 사진 뷰어가 맨 앞이면 진행 단추와 겹치는 동안 오른쪽 여백을 유지한 채 알림과 표시 영역을 함께 단추 위로 올린다.
+- 어떤 창이 앞에 있어도 항상 작업 표시줄 바로 위의 같은 자리에 뜬다. 사진 창의 진행 단추와 겹쳐도 옮기지 않는다.
 - 알림을 누르면 메신저가 맨 앞에 열리고 그 사람의 대화가 보인다. 파일을 주고받는 중이면 끝난 뒤에 바뀐다. 닫기를 누르면 알림만 사라진다.
 - 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 소포 조사기록을 보내는 날에는 첫 사진을 받으면 현장팀 연락을 한 번 예약한다. 판독이나 파견 협의 중에는 대화를 열 수 있을 때까지 기다린다. 감식반은 시신 발견 후에 연락한다.
 - 메신저를 맨 앞에서 보고 있으면 나오지 않는다.
@@ -459,6 +459,6 @@ flowchart TD
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
-| CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `PhotoInvestigation.ConfirmArea`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
+| CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |
