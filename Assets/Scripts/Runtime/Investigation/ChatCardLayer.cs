@@ -21,7 +21,7 @@ namespace EyeMaze
             graphic.SetVerticesDirty();
         }
 
-        /// <summary>원본 이미지의 정점 mesh를 행 높이에 맞춰 반복하고 단추의 위아래 테두리 두께를 유지한다.</summary>
+        /// <summary>원본 이미지의 정점 mesh를 행 높이에 맞춰 반복한다. 테두리가 있는 그림은 위아래 테두리 두께를 유지하고, 나머지는 여백까지 같은 비율로 줄인다.</summary>
         public override void ModifyMesh(VertexHelper mesh)
         {
             if (!IsActive()) return;
@@ -29,6 +29,7 @@ namespace EyeMaze
             mesh.GetUIVertexStream(_vertices);
             mesh.Clear();
             Rect rect = graphic.rectTransform.rect;
+            bool sliced = graphic is Image image && image.type == Image.Type.Sliced;
             foreach (float center in _centers)
             {
                 int start = mesh.currentVertCount;
@@ -36,7 +37,9 @@ namespace EyeMaze
                 {
                     UIVertex vertex = _vertices[i];
                     float y = vertex.position.y;
-                    float offset = y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
+                    // 테두리가 없는 그림은 투명한 여백이 대화 길이만큼 늘어나지 않게 비율로 맞춘다.
+                    float offset = !sliced ? (y - rect.center.y) / rect.height * _height
+                        : y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
                     vertex.position.y = rect.yMax - center + offset;
                     mesh.AddVert(vertex);
                     if (i % 3 == 2) mesh.AddTriangle(start + i - 2, start + i - 1, start + i);
