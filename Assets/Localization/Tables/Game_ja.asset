@@ -154,14 +154,6 @@ MonoBehaviour:
     m_Localized: "\u635C\u67FB\u73ED\u6D3E\u9063  [Enter]"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049858
-    m_Localized: "{0}\u533A\u57DF\u3078\u51FA\u52D5\u9858\u3044\u307E\u3059\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049859
-    m_Localized: "{0}\u533A\u57DF\u4E86\u89E3\u3002\u635C\u67FB\u73ED\u304C\u51FA\u52D5\u3057\u307E\u3059\u3002"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049878
     m_Localized: "02-0111_\u53D7\u9818\u8A18\u9332.txt"
     m_Metadata:

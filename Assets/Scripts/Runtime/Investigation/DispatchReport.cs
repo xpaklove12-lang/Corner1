@@ -24,7 +24,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOperationOrder;
         [SerializeField] private LocalizedString _textOperationDeploy;
         [SerializeField] private LocalizedString _textOperationReconsider;
-        [SerializeField] private LocalizedString _textOperationSent;
         [SerializeField] private LocalizedString _textOperationAwait;
         [SerializeField] private LocalizedString _textOperationDeparted;
         [SerializeField] private LocalizedString _textOperationFound;
@@ -47,7 +46,7 @@ namespace EyeMaze
         [SerializeField, Min(.1f)] private float _inputDelay = .15f;
 
         [Header("출동 결과")]
-        [Tooltip("출동 지시 대사가 끝난 뒤 현장 장면으로 넘어가기 전에 메신저를 보여 주는 시간(초)")]
+        [Tooltip("출동을 요청한 뒤 현장 장면으로 넘어가기 전에 보고 대기 안내를 보여 주는 시간(초)")]
         [SerializeField, Min(0f)] private float _departSeconds = 1.6f;
         [SerializeField] private FoundCutscene _foundScene;
         [SerializeField] private FoundCutscene _emptyScene;
@@ -203,8 +202,7 @@ namespace EyeMaze
                     AskDeploy();
                     break;
                 case Step.Deploy:
-                    _messenger.Dispatch(_district);
-                    Analyst(_textOperationSent, ClockCue.SENT, Depart);
+                    Depart();
                     break;
                 case Step.Found:
                     _messenger.EndReport();
@@ -216,10 +214,12 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>출동 지시 대사가 끝나면 내부망 창을 앞에 두고, 답장 칸과 버튼에 현장 보고를 기다리는 글을 보이며 정해 둔 시간 동안 머문다.</summary>
+        /// <summary>파견 요청 직후 추가 입력을 막고 설정한 대기 시간 동안 내부망에 현장 보고 대기 안내를 표시한다.</summary>
         private void Depart()
         {
             _step = Step.Depart;
+            _button.interactable = false;
+            _reconsider.gameObject.SetActive(false);
             _departLeft = _departSeconds;
             _replyKey = _textOperationAwait;
             _actionKey = _textOperationDeparted;

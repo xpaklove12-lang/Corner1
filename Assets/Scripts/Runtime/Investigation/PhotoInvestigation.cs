@@ -59,6 +59,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _numbers;
 
         private string _shown;
+        private CaseDay _comparedDay;
         private int _index;
         private System.Action _onRetryPick;
 
@@ -77,8 +78,8 @@ namespace EyeMaze
         private int MapSearchable => SumMap(day => _reader.PhotosOf(day) >= day.PhotoTotal ? day.PhotoTotal : 0);
         // 대조할 수 있지만 아직 대조하지 않은 사진이 있는지.
         private bool HasNew => MapSearchable > _candidates.Compared;
-        // 진행 단추가 후보 검색인지. 보는 눈의 사진을 다 받기 전이면 큰 지도에서만 다른 눈의 사진을 검색한다.
-        private bool CanSearch => HasNew && !_reader.SiteFound && (Mapping || (_reader.Reading && AllReceived));
+        // 지금 보는 눈의 판독을 마쳐야 공유 지도에서 후보 검색을 시작한다.
+        private bool CanSearch => AllReceived && HasNew && !_reader.SiteFound && (Mapping || _reader.Reading);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
         internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !HasNew && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
@@ -99,7 +100,7 @@ namespace EyeMaze
             int photo = _candidates.Photo;
             // 장소 대조가 끝나 결과가 뜨는 소리를 낸다.
             if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.LookupDone);
-            if (_candidates.Photo != photo) FollowSearch();
+            if (_candidates.Photo >= 0 && _candidates.Photo != photo) GameSound.Play(SoundCue.Select);
             Refresh();
         }
 
@@ -146,18 +147,8 @@ namespace EyeMaze
             SetMap(_shown != null && (_index < 0 || Mapping));
         }
 
-        /// <summary>사진 창을 다시 열 때 보던 사진 번호 slot과 지도를 보고 있었는지 mapping을 되살린다.</summary>
-        internal void Restore(int slot, bool mapping)
-        {
-            _route.Restore(slot);
-            if (mapping != Mapping) SetMap(mapping);
-        }
-
-        /// <summary>보던 자리를 되살리지 않고 사진 창을 다시 열 때 남아 있던 큰 지도를 사진으로 되돌린다.</summary>
-        internal void ShowPhotos()
-        {
-            if (Mapping) SetMap(false);
-        }
+        /// <summary>현재 눈에서 선택했던 사진 번호 slot을 사진 창에 복원한다.</summary>
+        internal void Restore(int slot) => _route.Restore(slot);
 
         /// <summary>바꾼 눈의 사진과 지도로 화면을 비워 다시 준비한다.</summary>
         internal void ShowCase()
@@ -180,7 +171,7 @@ namespace EyeMaze
         }
 
         /// <summary>open에 따라 사진 옆에 후보 대조 지도 또는 미리보기 지도를 표시한다.</summary>
-        private void SetMap(bool open)
+        internal void SetMap(bool open)
         {
             _workspace.SetActive(open);
             _preview.SetActive(!open);
@@ -188,15 +179,26 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>지금 보는 사진의 번호와 조사 글을 사진 아래에 표시한다. 사진이 없는 기록에서는 안내를 표시한다.</summary>
+        /// <summary>번호 index의 피해자가 현재 창에서 보거나 지도에 대조하는 사진의 주인이면 참을 반환한다.</summary>
+        internal bool ShowsCase(int index) => _reader.CaseAt(index) == (_comparedDay ?? _reader.Day);
+
+        /// <summary>현재 보거나 대조하는 사진에 맞춰 사건 번호, 원본, 축소 사진과 조사 글을 갱신한다.</summary>
         private void ShowSurvey()
         {
             for (int i = 0; i < _numbers.Length; i++)
                 _numbers[i].text = (Mathf.Max(0, _index) * PerGroup + i + 1).ToString("00");
             int photo = _index * PerGroup + _route.CurrentSlot;
-            CaseDay owner = _reader.Day;
-            // 검색하는 동안에는 지금 범위를 칠하는 사진의 글을 보여 준다.
-            if (Mapping && _candidates.Photo >= 0) owner = MapDayOf(_candidates.Photo, out photo);
+            _comparedDay = Mapping && _index >= 0 && _candidates.Photo >= 0 ? MapDayOf(_candidates.Photo, out photo) : null;
+            CaseDay owner = _comparedDay ?? _reader.Day;
+            _reader.RefreshTitle(owner);
+            _title.text = _reader.SharedMap && _index >= 0 ? owner.Victim : Flags.TitleOf(_shown);
+            if (_reader.SharedMap)
+            {
+                if (_comparedDay != null) _route.Follow(owner, photo);
+                else _route.Unfollow();
+            }
+            else if (_comparedDay != null && _route.CurrentSlot != photo % PerGroup)
+                _route.ShowPhoto(photo % PerGroup);
             _mapHint.text = MapHint();
             if (_index < 0)
             {
@@ -222,21 +224,6 @@ namespace EyeMaze
             return (_reader.SiteFound ? _textMapTitle : _textMatching).GetLocalizedString();
         }
 
-        /// <summary>검색이 다음 사진으로 넘어가면 소리를 내고, 지도를 보는 중이면 그 사진의 축소판을 강조한다. 모든 사진을 칠했으면 보던 눈의 축소판으로 되돌린다.</summary>
-        private void FollowSearch()
-        {
-            if (_candidates.Photo < 0)
-            {
-                if (_reader.SharedMap) _route.Unfollow();
-                return;
-            }
-            GameSound.Play(SoundCue.Select);
-            if (!Mapping || _index < 0) return;
-            CaseDay day = MapDayOf(_candidates.Photo, out int photo);
-            if (_reader.SharedMap) _route.Follow(day, photo);
-            else _route.ShowPhoto(photo % PerGroup);
-        }
-
         /// <summary>사건 day에서 받은 순서 index의 사진을 반환한다.</summary>
         private static CaseDay.Shot ShotAt(CaseDay day, int index) => day.Frames[index / day.PhotosPerGroup].Photos[index % day.PhotosPerGroup];
 
@@ -259,14 +246,14 @@ namespace EyeMaze
         /// <summary>대조하지 않은 사진이 있으면 큰 지도에서 후보 검색을 시작한다. 사진을 다 받기 전에는 다음 판으로 진행하고, 지도에 필요한 사진을 모두 대조한 뒤 후보를 골라야 파견을 허용한다.</summary>
         internal bool CanContinue()
         {
-            if (_index < 0 || _reader.SiteFound) return true;
             if (_candidates.Searching) return false;
+            if (_reader.SiteFound) return true;
+            if (_index < 0) return !_reader.Reading;
             if (CanSearch)
             {
                 _candidates.Search(SearchablePhotos());
+                if (_candidates.Photo >= 0) GameSound.Play(SoundCue.Select);
                 SetMap(true);
-                FollowSearch();
-                Refresh();
                 return false;
             }
             if (!_reader.Reading || !AllReceived) return true;
@@ -307,9 +294,10 @@ namespace EyeMaze
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null);
             _siteLegend.SetActive(_reader.SiteFound);
             _confirm.interactable = true;
-            _reader.RefreshTitle();
             if (string.IsNullOrEmpty(_shown))
             {
+                _comparedDay = null;
+                _reader.RefreshTitle(_reader.Day);
                 if (_reader.HasPlates) _reader.ShowAction(_textStart);
                 else _reader.RestoreAction();
                 return;
@@ -319,7 +307,6 @@ namespace EyeMaze
             LocalizedString status = _reader.SiteFound ? _textTeamCounts : _textCounts;
             _summary.text = string.Format(status.GetLocalizedString(), MapReceived, MapPhotoCount,
                 remaining, District ?? _textUndecided.GetLocalizedString(), _reader.AttemptsLeft);
-            _title.text = Flags.TitleOf(_shown);
             _notes.text = Mapping ? "" : Flags.TextOf(_shown);
             _area.text = remaining;
             if (_reader.SiteFound)

@@ -31,18 +31,6 @@ MonoBehaviour:
     m_Key: case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049729
-    m_Key: case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Key: case.lab.file
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Key: case.lab.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049758
     m_Key: case.brief.line0
     m_Metadata:
