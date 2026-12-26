@@ -514,7 +514,7 @@ namespace EyeMaze
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
                 if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;
-                _desktop.Alert.Show(index, sender.GetLocalizedString());
+                _desktop.Alert.Show(index, sender);
             }, () =>
             {
                 thread.Pending--;

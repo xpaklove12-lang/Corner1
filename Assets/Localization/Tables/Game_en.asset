@@ -43,7 +43,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855492
-    m_Localized: "A \xB7 D   Aim at the blue target."
+    m_Localized: "A \u00B7 D   Aim at the light blue target."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855493

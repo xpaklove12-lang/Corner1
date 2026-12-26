@@ -66,6 +66,7 @@ namespace EyeMaze
         private bool _listHidden;
 
         internal CaseDay Case => _file.Case;
+        internal string ShortName => _file.ShortName;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
 
         void OnEnable()
@@ -109,7 +110,7 @@ namespace EyeMaze
         private void Refresh()
         {
             CaseDay.Belonging[] items = Case.Belongings;
-            _title.text = _file.ShortName;
+            _title.text = ShortName;
             for (int i = 0; i < _slots.Length; i++)
             {
                 if (!_listHidden && i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);

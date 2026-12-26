@@ -48,7 +48,10 @@ namespace EyeMaze
         void Awake()
         {
             _root.SetActive(false);
+            Loc.LanguageChanged += Reload;
         }
+
+        void OnDestroy() => Loc.LanguageChanged -= Reload;
 
         void OnDisable()
         {
@@ -76,7 +79,7 @@ namespace EyeMaze
             else ModalInput.Close(Modal.Clues);
         }
 
-        /// <summary>열어 둔 동안 기록이 늘었을 때 보던 파일은 그대로 두고 파일 탭을 다시 채운다.</summary>
+        /// <summary>기록이나 언어가 바뀌면 열린 창의 선택 번호를 유지하며 수집한 단서로 파일 탭을 다시 채운다.</summary>
         internal void Reload()
         {
             if (!_open) return;
