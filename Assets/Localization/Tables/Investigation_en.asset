@@ -1,0 +1,281 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Investigation_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: ef433d8f5bde4578af08bddad9247b3a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4095049898
+    m_Localized: Identity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049899
+    m_Localized: Search using the photos and exam report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049900
+    m_Localized: 'This is not the person.
+
+      Pick someone else or change your
+      filters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049901
+    m_Localized: 'Identity confirmed: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049902
+    m_Localized: 'Update: Body found. Identified as {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049903
+    m_Localized: "Male, teeth 28\u201336, fused clavicle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049904
+    m_Localized: Left hand calluses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049905
+    m_Localized: Watch mark on right wrist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095058190
+    m_Localized: 'Reply to Kang Yeonsu in Messenger
+
+      and finish the handover
+      to search.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049906
+    m_Localized: Select filters and press Search.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049907
+    m_Localized: 'Too many matches.
+
+      Add more filters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049908
+    m_Localized: 'No matches.
+
+      Check your filters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049909
+    m_Localized: No photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049910
+    m_Localized: No report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049911
+    m_Localized: <b>{0}</b><pos=32%>{1}<pos=44%>{2}<pos=52%>{3}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049912
+    m_Localized: Welder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049913
+    m_Localized: Painter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049914
+    m_Localized: Mechanic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049915
+    m_Localized: Plumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049916
+    m_Localized: Driver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049917
+    m_Localized: Teacher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049918
+    m_Localized: 20s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049919
+    m_Localized: 30s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049920
+    m_Localized: 40s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049921
+    m_Localized: 50+
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049922
+    m_Localized: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049923
+    m_Localized: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049924
+    m_Localized: Surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049925
+    m_Localized: Scar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049926
+    m_Localized: Lost finger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049927
+    m_Localized: Tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049976
+    m_Localized: Press Confirm ID if this is the person.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049977
+    m_Localized: Receive the exam report first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049978
+    m_Localized: Stitch marks on right knee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049979
+    m_Localized: Iron filings under nails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050022
+    m_Localized: Job
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050026
+    m_Localized: Search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050029
+    m_Localized: Identity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050033
+    m_Localized: Hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050036
+    m_Localized: Features
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619550
+    m_Localized: Searching / Matching sites to photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619549
+    m_Localized: '{0} photos / Press Find sites'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619548
+    m_Localized: Searching   {0}%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619547
+    m_Localized: 'Find sites [Enter]'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619534
+    m_Localized: Searched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220912619531
+    m_Localized: Matching / More photos needed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091584
+    m_Localized: Photo 01 / Factories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091585
+    m_Localized: Photo 02 / Riverbank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 65256225091586
+    m_Localized: Photo 03 / Industrial gas deliveries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74725717815296
+    m_Localized: M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 74725797507072
+    m_Localized: F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000000
+    m_Localized: Identify jobs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000001
+    m_Localized: RING   {0:00}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000002
+    m_Localized: IRIS / 01     CH  {0:00}   -   {1:00}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000005
+    m_Localized: O P T O G R A P H E R
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280963
+    m_Localized: Identified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 86240878030848
+    m_Localized: 'Too many matches.
+
+      Choose at least {0} filters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 264792596443136
+    m_Localized: No match
+    m_Metadata:
+      m_Items: []
+  - m_Id: 267948852146176
+    m_Localized: 'No one left to pick.
+
+      Change your filters and search again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 315678253281280
+    m_Localized: Log in
+    m_Metadata:
+      m_Items: []
+  - m_Id: 330549107781632
+    m_Localized: dddd, MMMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

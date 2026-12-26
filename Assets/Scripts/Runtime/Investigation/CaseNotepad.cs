@@ -35,6 +35,14 @@ namespace EyeMaze
             File = file;
             _window.RefreshTitle(file.ShortName);
             _title.text = file.Name;
+            bool external = file.Id == CaseFile.EXTERNAL;
+            if ((external || file.Id == CaseFile.AUTOPSY) && body.Contains("<line-height="))
+            {
+                _document.ShowText(body, external ? file.Case.FindingsPaper : file.Case.ExamPaper,
+                    external ? file.Case.FindingPlates : null);
+                return;
+            }
+
             string[] sections = body.Split(new[] { "<page>" }, StringSplitOptions.None);
             for (int i = 0; i < sections.Length; i++)
                 sections[i] = FormatSection(sections[i], i == 0);

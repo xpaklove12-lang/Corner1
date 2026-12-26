@@ -16,6 +16,10 @@ jobs:
           sparse-checkout: |
             docs
             Tools
+            Assets/Localization/Tables
+      - name: 번역 표 검사
+        shell: pwsh
+        run: ./Tools/check-localization.ps1
       - name: 스펙 규칙 검사
         shell: pwsh
         run: ./Tools/check-specs.ps1

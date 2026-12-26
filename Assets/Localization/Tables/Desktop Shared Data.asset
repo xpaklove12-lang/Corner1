@@ -1,0 +1,480 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Desktop Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Desktop
+  m_TableCollectionNameGuidString: 5247396fa4ea4a55abfb8fdf69d2e9d1
+  m_Entries:
+  - m_Id: 4090855477
+    m_Key: case.computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855478
+    m_Key: case.computer.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855479
+    m_Key: case.files
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855480
+    m_Key: case.files.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855481
+    m_Key: case.network
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855482
+    m_Key: case.network.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855483
+    m_Key: case.bin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855484
+    m_Key: case.bin.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4090855485
+    m_Key: case.mail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000016
+    m_Key: scene.screen.Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000025
+    m_Key: scene.screen.Contacts0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000155
+    m_Key: scene.screen.TheDeadTellNoTales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000012
+    m_Key: scene.screen.YouHaveBeenTakenOff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000014
+    m_Key: scene.screen.SpecialUnitHandover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000015
+    m_Key: scene.screen.ReceivedFiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000017
+    m_Key: scene.screen.MessengerSpecialInvestigations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000020
+    m_Key: scene.screen.Investigator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000021
+    m_Key: scene.screen.Offline0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000022
+    m_Key: scene.screen.Case031111
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000024
+    m_Key: scene.screen.TypeAMessage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000026
+    m_Key: scene.screen.EvidenceInternalUseOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000029
+    m_Key: scene.screen.MajorCrimes2Field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000031
+    m_Key: scene.screen.Forensics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000033
+    m_Key: scene.screen.OnlineIntranet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000037
+    m_Key: scene.screen.Chat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000039
+    m_Key: scene.screen.Photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000040
+    m_Key: scene.screen.Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000042
+    m_Key: scene.screen.MyFiles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000048
+    m_Key: scene.screen.Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000051
+    m_Key: scene.screen.T3Entrance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000052
+    m_Key: scene.screen.TeamDispatchedClickAPhoto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000053
+    m_Key: scene.screen.CasePhotos031111
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000054
+    m_Key: scene.screen.MatchSites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000057
+    m_Key: scene.screen.NoPhotosReceivedYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000060
+    m_Key: scene.screen.OptographerScansAreSavedHere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000062
+    m_Key: scene.screen.OldWorkshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000063
+    m_Key: scene.screen.EastBridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000073
+    m_Key: scene.screen.HwabongDistrict
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000074
+    m_Key: scene.screen.BodyFound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000082
+    m_Key: scene.screen.Filters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000085
+    m_Key: scene.screen.PhotosClickAgainToEnlarge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000086
+    m_Key: scene.screen.MissingPersons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000087
+    m_Key: scene.screen.EndShift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000088
+    m_Key: scene.screen.Age
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000090
+    m_Key: scene.screen.ConfirmId
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000092
+    m_Key: scene.screen.Sex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000093
+    m_Key: scene.screen.ExamReport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000095
+    m_Key: scene.screen.EnterResumeScan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000096
+    m_Key: scene.screen.EscViewRoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000097
+    m_Key: scene.screen.KangYeonsuMessenger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000098
+    m_Key: scene.screen.Select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000099
+    m_Key: scene.screen.EnterApproachDesk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000101
+    m_Key: scene.screen.KangYeonsuSays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000103
+    m_Key: scene.screen.KangYeonsuMessenger103
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000104
+    m_Key: scene.screen.CaseTerminal031111
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000105
+    m_Key: scene.screen.Connected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000109
+    m_Key: scene.screen.KangYeonsuSpecialUnit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000110
+    m_Key: scene.screen.LensData03111101
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000112
+    m_Key: scene.screen.SelectRingWSRotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000113
+    m_Key: scene.screen.SpecialUnitIntranet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000114
+    m_Key: scene.screen.Optographer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000115
+    m_Key: scene.screen.PhotosTabResetR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000116
+    m_Key: scene.screen.WSSelectRing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000117
+    m_Key: scene.screen.RReset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000121
+    m_Key: scene.screen.EscDesk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000122
+    m_Key: scene.screen.ADRotateRing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000123
+    m_Key: scene.screen.ReplyToKangYeonsuEnter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000126
+    m_Key: scene.screen.ChangeSite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000127
+    m_Key: scene.screen.No12860FrontPage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000128
+    m_Key: scene.screen.HwabongSerialKillerEscapes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000129
+    m_Key: scene.screen.No12865LocalNewsP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000130
+    m_Key: scene.screen.FamilyAppealsForTips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000131
+    m_Key: scene.screen.SatJan122002
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000132
+    m_Key: scene.screen.PoliceRetractStatement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000133
+    m_Key: scene.screen.PoliceCloseInOnHwabong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000134
+    m_Key: scene.screen.PoliceSurroundedTheOldWorkshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000135
+    m_Key: scene.screen.ThuJan172002
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000137
+    m_Key: scene.screen.HwabongDaily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000138
+    m_Key: scene.screen.Crime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000139
+    m_Key: scene.screen.MidnightRaidFailsPoliceWiden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000140
+    m_Key: scene.screen.Breaking
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000141
+    m_Key: scene.screen.Live
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000142
+    m_Key: scene.screen.NewsFlash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000143
+    m_Key: scene.screen.TheRailCrossingWhereThe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000144
+    m_Key: scene.screen.PoliceSearchedTheOldWorkshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000145
+    m_Key: scene.screen.AStudentVanishedOnHer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000146
+    m_Key: scene.screen.PoliceSealOffHwabongStay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000147
+    m_Key: scene.screen.StudentVanishesOnWayHome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000148
+    m_Key: scene.screen.HwabongLive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000149
+    m_Key: scene.screen.StudentMissingInHwabong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85000000000157
+    m_Key: scene.screen.ColorFfcf7dAColorZoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000003
+    m_Key: case.desktop.clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043612143616
+    m_Key: case.tab.reading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280960
+    m_Key: case.tab.search
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280961
+    m_Key: case.tab.identity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 291043658280962
+    m_Key: case.tab.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000006
+    m_Key: case.desk.approach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000007
+    m_Key: case.desk.inspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000008
+    m_Key: case.desk.result
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000009
+    m_Key: case.desk.connect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000010
+    m_Key: case.desk.lens.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 250510000000011
+    m_Key: case.desk.lens.register
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70286701916160
+    m_Key: case.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 70286739664896
+    m_Key: case.mute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306791968768
+    m_Key: case.mail.sender.hq
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911808
+    m_Key: case.mail.sender.it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911809
+    m_Key: case.mail.subject.assign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911810
+    m_Key: case.mail.subject.more
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911811
+    m_Key: case.mail.subject.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911812
+    m_Key: case.mail.guide.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911813
+    m_Key: case.mail.column.sender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911814
+    m_Key: case.mail.column.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911815
+    m_Key: case.mail.column.date
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 90704756410417426
+  references:
+    version: 2
+    RefIds:
+    - rid: 90704756410417426
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798126640519

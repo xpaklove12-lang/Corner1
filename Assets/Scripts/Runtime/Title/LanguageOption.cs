@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
+using UnityEngine;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization;
-using UnityEngine;
 
 using TMPro;
 
@@ -23,7 +23,10 @@ namespace EyeMaze
 
         private readonly List<Locale> _locales = new List<Locale>();
 
-        void OnEnable()
+        private Coroutine _localization;
+
+        /// <summary>초기화된 번역 설정을 사용해 현재 문구를 표시하고 언어 변경을 구독한다.</summary>
+        private void BindLanguage()
         {
             _locales.Clear();
             _locales.AddRange(LocalizationSettings.AvailableLocales.Locales);
@@ -34,8 +37,14 @@ namespace EyeMaze
             RefreshSelection();
         }
 
+        void OnEnable()
+        {
+            _localization = StartCoroutine(Loc.WhenReady(BindLanguage));
+        }
+
         void OnDisable()
         {
+            if (_localization != null) StopCoroutine(_localization);
             _languageDropdown.onValueChanged.RemoveListener(SelectLanguage);
             Loc.LanguageChanged -= RefreshSelection;
         }

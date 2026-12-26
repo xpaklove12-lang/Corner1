@@ -17,6 +17,9 @@ namespace EyeMaze
     {
         private const string TAG = "[Metric] ";
 
+        // 무엇을 잴지 정할 때까지 측정을 꺼 둔다. 꺼져 있어도 오류는 기록 파일에 남는다.
+        private static readonly bool _measuring = false;
+
         /// <summary>퍼즐 한 번의 시작 시각과 조작 횟수</summary>
         private class PuzzleSession
         {
@@ -221,11 +224,12 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 기록 한 건을 콘솔 로그 한 줄과 분석용 JSON 한 줄로 함께 남긴다.
+        /// 기록 한 건을 콘솔 로그 한 줄과 분석용 JSON 한 줄로 함께 남긴다. 측정을 꺼 뒀으면 아무것도 남기지 않는다.
         /// text(로그 문장), category(큰 분류), eventName(세부 종류), fields(이름과 값 묶음)를 사용하며, Metrics 파일에 한 줄을 더한다.
         /// </summary>
         private static void Emit(string text, string category, string eventName, params (string key, object value)[] fields)
         {
+            if (!_measuring) return;
             // 종료 중에는 시간이 되돌아가 값이 어긋나므로 새로 남기지 않는다.
             if (_quitting) return;
             Debug.Log(TAG + text);

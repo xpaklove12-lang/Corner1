@@ -29,6 +29,13 @@ namespace EyeMaze
         [Header("메신저 아이콘")]
         [SerializeField] private GameObject _badge;
         [SerializeField] private TMP_Text _count;
+        [Tooltip("안 읽은 수가 나타날 때의 크기 변화. 가로는 시간(초), 세로는 배율")]
+        [SerializeField] private AnimationCurve _pop = new AnimationCurve(new Keyframe(0f, 0f), new Keyframe(.14f, 1.45f), new Keyframe(.32f, 1f));
+        [Tooltip("읽을 때까지 커졌다 작아지는 정도")]
+        [SerializeField, Range(0f, .5f)] private float _pulse = .14f;
+        [Tooltip("한 번 커졌다 작아지는 데 걸리는 시간(초)")]
+        [SerializeField, Min(.1f)] private float _pulseSeconds = 1.6f;
+        private float _shownFor;
 
         void Awake()
         {
@@ -46,9 +53,23 @@ namespace EyeMaze
             _window.gameObject.SetActive(true);
         }
 
-        /// <summary>안 읽은 글의 수 count를 메신저 아이콘에 표시하고 없으면 감춘다.</summary>
+        void Update()
+        {
+            if (!_badge.activeSelf) return;
+            _shownFor += Time.unscaledDeltaTime;
+            float popped = Mathf.Max(0f, _shownFor - _pop[_pop.length - 1].time);
+            float wave = Mathf.Sin(popped / _pulseSeconds * Mathf.PI);
+            _badge.transform.localScale = Vector3.one * (_pop.Evaluate(_shownFor) + _pulse * wave * wave);
+        }
+
+        /// <summary>안 읽은 글의 수 count를 메신저 아이콘에 표시하고 없으면 감춘다. 새로 나타날 때만 튀어나오는 움직임을 처음부터 시작한다.</summary>
         internal void ShowUnread(int count)
         {
+            if (count > 0 && !_badge.activeSelf)
+            {
+                _shownFor = 0f;
+                _badge.transform.localScale = Vector3.one * _pop.Evaluate(0f);
+            }
             _badge.SetActive(count > 0);
             _count.text = count.ToString();
         }

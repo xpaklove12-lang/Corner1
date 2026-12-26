@@ -13,7 +13,6 @@ namespace EyeMaze
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textInvite;
         [SerializeField] private LocalizedString _textTyping;
-        [SerializeField] private LocalizedString _textSaved;
 
         [Header("장비")]
         [SerializeField] private CaseDesktop _desktop;
@@ -27,6 +26,9 @@ namespace EyeMaze
         [Header("인계 대화")]
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField, Min(.1f)] private float _receiveSeconds = 1.2f;
+        [Tooltip("바탕 화면이 나온 뒤 첫 연락을 예약하기까지의 시간(초). 메시지 수신의 첫 대기 시간이 더해진다")]
+        [SerializeField, Min(0f)] private float _contactDelay = 1.45f;
+        private float _untilContact = float.PositiveInfinity;
         private int _sent;
         private int _handledFrame = -1;
         private bool _started;
@@ -46,7 +48,7 @@ namespace EyeMaze
         internal void Prepare()
         {
             _previewMessage.text = Day.Text(_textInvite);
-            _messenger.PrepareHandover(_previewMessage.text);
+            _messenger.PrepareHandover();
         }
 
         /// <summary>인계 단계와 보낸 답장 수를 사용해 진행 상태를 유지하며 안내와 답장을 번역한다.</summary>
@@ -63,6 +65,9 @@ namespace EyeMaze
                     _typing);
             else _messenger.RefreshLens(!ReceivingLens);
         }
+
+        /// <summary>바탕 화면이 나온 때부터 첫 연락까지의 시간을 재기 시작한다.</summary>
+        internal void AwaitContact() => _untilContact = _contactDelay;
 
         /// <summary>첫 접속에서만 첫 연락을 예약하고 다시 열면 진행 중인 대화를 유지한다.</summary>
         internal void Connect()
@@ -94,15 +99,21 @@ namespace EyeMaze
                 }
                 ProfileReceived = true;
                 _desktop.UpdateDocument();
-                _messenger.AppendCaseFiles(_textSaved, day => day.DocumentOf("case.profile").Title);
+                if (Day.SendsProfile) _messenger.AppendCaseFiles(day => day.DocumentOf("case.profile").Title);
                 _reader.ApplyCue(Day, ClockCue.LENS);
                 _messenger.ShowLens();
             }, cue: ClockCue.Message(_sent));
         }
 
-        /// <summary>창 표시와 무관하게 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
+        /// <summary>창 표시와 무관하게 첫 연락까지 남은 시간을 줄여 때가 되면 예약하고, 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
         internal void TickTransfer()
         {
+            if (!_started)
+            {
+                _untilContact -= Time.unscaledDeltaTime;
+                if (_untilContact <= 0f) Connect();
+                return;
+            }
             if (!ReceivingLens) return;
             _elapsed += Time.unscaledDeltaTime;
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));

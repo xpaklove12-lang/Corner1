@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using UnityEngine.Localization;
 using UnityEngine;
 
@@ -72,6 +74,7 @@ namespace EyeMaze
         internal CaseDay Day => _calendar.Current;
         /// <summary>오늘의 첫 사건. 인계와 우편처럼 그날의 눈이 함께 쓰는 글을 읽는다</summary>
         internal CaseDay Today => _calendar.Today;
+        internal IEnumerable<CaseDay> DaysSoFar => _calendar.DaysSoFar;
         /// <summary>지금 보는 눈의 후보, 범위, 출동 기회를 맡는 사건</summary>
         internal CaseDay MapCase => _calendar.MapCaseOf(Day);
         internal int MapPhotoCount => _search.MapPhotoCount;
@@ -82,6 +85,8 @@ namespace EyeMaze
         internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
+        // 어둠에서 드러나는 때부터 사진 창을 보고 있는지 알려 주는 프로퍼티 추가
+        internal bool PhotoInView => (_glimpse.Revealing || !_glimpse.IsPlaying) && _desktop.ViewingPhotos;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
         internal RectTransform ConfirmArea => _search.ConfirmArea;
@@ -119,6 +124,7 @@ namespace EyeMaze
         internal void ShowFiles(bool silent = false)
         {
             bool restore = !_browser.IsOpen && Now.KeptCount > 0 && Now.KeptCount == FileCount;
+            if (!_browser.IsOpen && !restore) _search.ShowPhotos();
             _browser.SetOpen(true, silent);
             if (Reading) _browser.SelectFile(0);
             if (restore)
@@ -248,6 +254,10 @@ namespace EyeMaze
             OpenResult();
         }
 
+        // 사진이 다 되살아난 뒤에 받았다는 글을 보이는 메서드 추가
+        /// <summary>사진 창 아래의 받았다는 글을 done이 참일 때만 보이게 한다.</summary>
+        internal void ShowReceipt(bool done) => _caption.enabled = done;
+
         /// <summary>판 번호 stage에 해당하는 기록을 표시한다.</summary>
         internal void SelectGroup(int stage) => _browser.SelectFile(stage);
 
@@ -324,6 +334,13 @@ namespace EyeMaze
             }
             else if (lens) _desktop.OpenScope();
             else _desktop.CloseWindow();
+        }
+
+        /// <summary>번호 index의 눈으로 바꾸고 지금 그 눈을 보고 있는지 반환한다.</summary>
+        internal bool ChooseCase(int index)
+        {
+            _switch.Select(index);
+            return _switch.Index == index;
         }
 
         /// <summary>오늘 맡은 눈 가운데 사진을 다 받지 않은 첫 눈으로 바꾸고 옵토그래퍼로 돌아간다. 눈을 바꿀 수 없을 때는 아무것도 하지 않는다.</summary>

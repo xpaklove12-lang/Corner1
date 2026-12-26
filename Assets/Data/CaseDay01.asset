@@ -12,9 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay01
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 03-1111
+  _number: 02-0111
   _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _examPaper: {fileID: 21300000, guid: f6cdbe0cdf935d1982a9a17aa397a2a4, type: 3}
+  _findingsPaper: {fileID: 21300000, guid: 800c28e421fd54628490f18fc81b46ce, type: 3}
+  _findingPlates:
+  - {fileID: 21300000, guid: 5bdefd917237590894307bbcc213c7b0, type: 3}
+  - {fileID: 21300000, guid: af86270d4ee5567ea0d423baa3cd6652, type: 3}
+  - {fileID: 21300000, guid: 29825a0242155dfc9d6199e6648dcf03, type: 3}
   _year: 2002
   _month: 1
   _day: 11
@@ -35,7 +41,7 @@ MonoBehaviour:
       _minute: 0
   _date:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 56524434944000
       m_Key:
@@ -44,7 +50,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _clockFormat:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
     m_TableEntryReference:
       m_KeyId: 250510000000003
       m_Key:
@@ -53,7 +59,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _messages:
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049758
       m_Key:
@@ -61,7 +67,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049760
       m_Key:
@@ -69,7 +75,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049762
       m_Key:
@@ -77,7 +83,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049764
       m_Key:
@@ -85,7 +91,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049766
       m_Key:
@@ -93,7 +99,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049768
       m_Key:
@@ -102,7 +108,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _answers:
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049759
       m_Key:
@@ -110,7 +116,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049761
       m_Key:
@@ -118,7 +124,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049763
       m_Key:
@@ -126,7 +132,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049765
       m_Key:
@@ -134,7 +140,7 @@ MonoBehaviour:
     m_WaitForCompletion: 0
     m_LocalVariables: []
   - m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
     m_TableEntryReference:
       m_KeyId: 4095049767
       m_Key:
@@ -143,7 +149,7 @@ MonoBehaviour:
     m_LocalVariables: []
   _beforeDispatch:
     m_TableReference:
-      m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
     m_TableEntryReference:
       m_KeyId: 4095049876
       m_Key:
@@ -154,7 +160,7 @@ MonoBehaviour:
   - _id: case.computer
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855477
         m_Key:
@@ -163,7 +169,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855478
         m_Key:
@@ -173,7 +179,7 @@ MonoBehaviour:
   - _id: case.files
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855479
         m_Key:
@@ -182,7 +188,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855480
         m_Key:
@@ -192,7 +198,7 @@ MonoBehaviour:
   - _id: case.network
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855481
         m_Key:
@@ -201,7 +207,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855482
         m_Key:
@@ -211,7 +217,7 @@ MonoBehaviour:
   - _id: case.bin
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855483
         m_Key:
@@ -220,7 +226,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855484
         m_Key:
@@ -230,7 +236,7 @@ MonoBehaviour:
   - _id: case.mail
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
       m_TableEntryReference:
         m_KeyId: 4090855485
         m_Key:
@@ -239,7 +245,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4090855486
         m_Key:
@@ -258,7 +264,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049879
         m_Key:
@@ -268,7 +274,7 @@ MonoBehaviour:
   - _id: case.brief
     _title:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049779
         m_Key:
@@ -277,7 +283,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049769
         m_Key:
@@ -296,7 +302,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4090855502
         m_Key:
@@ -305,7 +311,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _message:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4090855500
         m_Key:
@@ -314,7 +320,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4090855501
         m_Key:
@@ -333,7 +339,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049731
         m_Key:
@@ -342,7 +348,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _message:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049729
         m_Key:
@@ -351,7 +357,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
       m_TableEntryReference:
         m_KeyId: 4095049730
         m_Key:
@@ -361,7 +367,7 @@ MonoBehaviour:
   - _id: case.autopsy
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 4095049897
         m_Key:
@@ -370,7 +376,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _message:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 4095049895
         m_Key:
@@ -379,7 +385,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 4095049896
         m_Key:
@@ -389,7 +395,7 @@ MonoBehaviour:
   - _id: case.external
     _file:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 384588322275328
         m_Key:
@@ -398,10 +404,65 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 384588439715840
         m_Key:
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  _mails:
+  - _sender:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 72306833911808
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _subject:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 72306833911811
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 72306833911812
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - _sender:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 72306791968768
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _subject:
+      m_TableReference:
+        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+      m_TableEntryReference:
+        m_KeyId: 72306833911809
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+      m_TableEntryReference:
+        m_KeyId: 4090855486
+        m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
@@ -426,51 +487,20 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
     m_TableEntryReference:
-      m_KeyId: 4090855493
+      m_KeyId: 4095049884
       m_Key:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
   _stages:
   - _layout:
-      _sectors: 12
+      _sectors: 8
       _rings:
-      - _gaps:
-        _walls: 04000000
-        _startTurn: 0
-      - _gaps:
+      - _gaps: 
         _walls: 03000000
         _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 0
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 1
-        _sector: 2
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0900000004000000
-    _prismSector: 0
-    _prismSpread: 0
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps:
-        _walls: 010000000500000007000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 00000000030000000a000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 000000000300000006000000
+      - _gaps: 
+        _walls: 02000000
         _startTurn: 0
       _nodes:
       - _kind: 0
@@ -480,136 +510,95 @@ MonoBehaviour:
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 8
-        _direction: 0
-        _oneShot: 0
-      - _kind: 0
-        _ring: 2
-        _sector: 7
+        _sector: 1
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 080000000b00000004000000
+    _goals: 0600000003000000
     _prismSector: 0
     _prismSpread: 0
     _deflectorRing: 0
     _deflectorSector: 0
     _exitOffset: 0
+    _lenses: []
+    _goalColors: 
   - _layout:
-      _sectors: 24
+      _sectors: 8
       _rings:
-      - _gaps:
-        _walls: 060000000f0000001500000001000000
+      - _gaps: 
+        _walls: 05000000
         _startTurn: 0
-      - _gaps:
-        _walls: 02000000060000000a0000001000000014000000
+      - _gaps: 
+        _walls: 01000000
         _startTurn: 0
-      - _gaps:
-        _walls: 070000001400000002000000
+      - _gaps: 
+        _walls: 04000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 11
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 150000000100000005000000
-    _prismSector: 11
-    _prismSpread: 4
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 24
-      _rings:
-      - _gaps:
-        _walls: 080000000d0000001300000001000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 02000000070000000c0000001300000016000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 01000000060000000e000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
-        _direction: 0
-        _oneShot: 0
-      _warps: []
-      _startNode: 0
-    _goals: 0d0000001300000001000000
-    _prismSector: 23
-    _prismSpread: 6
-    _deflectorRing: 0
-    _deflectorSector: 0
-    _exitOffset: 0
-  - _layout:
-      _sectors: 12
-      _rings:
-      - _gaps:
-        _walls: 0400000008000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 010000000700000000000000
-        _startTurn: 0
-      - _gaps:
-        _walls: 0100000005000000
-        _startTurn: 0
-      _nodes:
-      - _kind: 0
-        _ring: 0
-        _sector: 10
+        _sector: 6
         _direction: 0
         _oneShot: 0
       - _kind: 0
         _ring: 1
-        _sector: 5
-        _direction: 0
+        _sector: 4
+        _direction: 1
         _oneShot: 0
       - _kind: 0
         _ring: 2
-        _sector: 9
+        _sector: 3
         _direction: 0
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 020000000800000005000000
+    _goals: 000000000600000001000000
     _prismSector: 0
     _prismSpread: 0
-    _deflectorRing: 2
-    _deflectorSector: 10
-    _exitOffset: 2
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+    _lenses: []
+    _goalColors: 
   - _layout:
-      _sectors: 24
+      _sectors: 8
       _rings:
-      - _gaps:
-        _walls: 00000000050000000b0000001000000014000000
+      - _gaps: 
+        _walls: 04000000
         _startTurn: 0
-      - _gaps:
-        _walls: 01000000070000000b0000001300000015000000
+      - _gaps: 
+        _walls: 04000000
         _startTurn: 0
-      - _gaps:
-        _walls: 010000000b0000000f00000016000000
+      - _gaps: 
+        _walls: 04000000
         _startTurn: 0
       _nodes:
       - _kind: 0
         _ring: 0
-        _sector: 8
+        _sector: 6
         _direction: 0
+        _oneShot: 0
+      - _kind: 0
+        _ring: 1
+        _sector: 6
+        _direction: 1
+        _oneShot: 0
+      - _kind: 0
+        _ring: 2
+        _sector: 3
+        _direction: 1
         _oneShot: 0
       _warps: []
       _startNode: 0
-    _goals: 130000001600000005000000
-    _prismSector: 8
-    _prismSpread: 5
-    _deflectorRing: 1
-    _deflectorSector: 4
-    _exitOffset: -2
+    _goals: 000000000100000006000000
+    _prismSector: 0
+    _prismSpread: 0
+    _deflectorRing: 0
+    _deflectorSector: 0
+    _exitOffset: 0
+    _lenses: []
+    _goalColors: 
   _groups: 1
   _frames:
   - _flag: case_lock
@@ -617,7 +606,7 @@ MonoBehaviour:
     - _photo: {fileID: 2800000, guid: 232b5de197854dd4fbdb005bd139322a, type: 3}
       _voice:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619526
           m_Key:
@@ -626,7 +615,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _survey:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619523
           m_Key:
@@ -635,7 +624,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _range:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
         m_TableEntryReference:
           m_KeyId: 65256225091584
           m_Key:
@@ -644,10 +633,47 @@ MonoBehaviour:
         m_LocalVariables: []
       _center: {x: 0.32, y: 0.5}
       _zoom: 1
+      _looks:
+      - _center: {x: 0.4983, y: 0.8461}
+        _size: 0.5239
+        _pullSeconds: 0
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.45
+        _focusSeconds: 0.5
+        _glare: 0.75
+        _holdSeconds: 0.85
+      - _center: {x: 0.1620, y: 0.5809}
+        _size: 0.6549
+        _pullSeconds: 0
+        _closeSeconds: 0.1
+        _shutSeconds: 0.1
+        _openSeconds: 0.2
+        _focusSeconds: 0.35
+        _glare: 0.35
+        _holdSeconds: 0.9
+      - _center: {x: 0.4942, y: 0.3713}
+        _size: 0.6549
+        _pullSeconds: 0
+        _closeSeconds: 0.23
+        _shutSeconds: 0.23
+        _openSeconds: 0.42
+        _focusSeconds: 0.4
+        _glare: 0.35
+        _holdSeconds: 0.8
+      - _center: {x: 0.4983, y: 0.5003}
+        _size: 1.0000
+        _pullSeconds: 1.4
+        _closeSeconds: 0
+        _shutSeconds: 0
+        _openSeconds: 0.3
+        _focusSeconds: 0.35
+        _glare: 0
+        _holdSeconds: 0.5
     - _photo: {fileID: 2800000, guid: 847254db917cab242a4552886a31147f, type: 3}
       _voice:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619527
           m_Key:
@@ -656,7 +682,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _survey:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619524
           m_Key:
@@ -665,7 +691,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _range:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
         m_TableEntryReference:
           m_KeyId: 65256225091585
           m_Key:
@@ -677,7 +703,7 @@ MonoBehaviour:
     - _photo: {fileID: 2800000, guid: 25fc220c9549b284b82906047bebdefd, type: 3}
       _voice:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619528
           m_Key:
@@ -686,7 +712,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _survey:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
         m_TableEntryReference:
           m_KeyId: 10220912619525
           m_Key:
@@ -695,14 +721,14 @@ MonoBehaviour:
         m_LocalVariables: []
       _range:
         m_TableReference:
-          m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
+          m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
         m_TableEntryReference:
           m_KeyId: 65256225091586
           m_Key:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.5, y: 0.64}
+      _center: {x: 0.5, y: 0.465}
       _zoom: 1
     _point: {x: 237, y: 60}
   - _flag: case_gate

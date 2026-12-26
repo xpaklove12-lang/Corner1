@@ -324,7 +324,7 @@ L을 누르면 지난 대화를 메신저처럼 다시 볼 수 있다.
 - `FacilityCall`: 시작 독백은 Play 시작 때 재생하고 Inspector 대사를 쓴다. 글자 한 글자씩 찍기(`Typewriter`)는 켜 두었다(OPEN-08). `FacilityCall`의 다음 씬은 `FacilityEyeMaze`다. `FacilityEyeMaze`의 미로 뒤에는 `FacilityEnd`로 이어진다.
 - 미로 화면 창 프리팹은 `Assets/Prefabs/UI/Maze/`에 있다(`CombineScreen`, `GateOpeningScene`, `DoorView`, `WalkHud`). `CombineScreen`, `GateOpeningScene`, `DoorView`는 `MazeUICanvas` 안에 꺼진 채 끼워져 있고, `DoorView` 안에 `GateQuestion`(문 질문)이 있다. `DoorScreen` 컴포넌트와 `WalkHud`는 아직 `FacilityEyeMaze`에만 덧붙어 있다.
 - 상황 창 프리팹(`SituationWindow`)은 켜진 채 저장하고, `UICanvas` 안의 인스턴스에서 끈다. `SituationPopupUI.Open`이 켠다.
-- 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 KoPub바탕 uGUI `Text`다.
+- 대화 기록 창은 별도 Canvas 프리팹 `DialogueLogCanvas`이고 씬 최상위에 있다. 루트는 항상 켜져 있고 `창`만 켜고 끈다. 줄 칸들을 `_rows`에 연결한다. 글은 uGUI `Text`다.
 - 빨리감기: `GameFlow` 오브젝트에 `CutsceneFastForward`, `UI (Canvas)`의 마지막 자식으로 `빨리감기 연출`(`CanvasGroup`, `FastForwardOverlay`) 아래 `가로줄`(`RawImage`, `FastForwardLines.mat`)과 `빨리감기 표시`(`▶▶`)가 있다. 시작 독백 화면보다 위에 그려진다.
 - 가로줄 셰이더 시간은 실제 시간으로 넘겨 배속과 관계없이 일정하다.
 

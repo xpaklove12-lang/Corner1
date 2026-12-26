@@ -10,6 +10,39 @@ namespace EyeMaze
     [CreateAssetMenu(menuName = "EyeMaze/하루 사건", fileName = "CaseDay")]
     public sealed class CaseDay : ScriptableObject
     {
+        /// <summary>기억을 떠올릴 때 사진에서 차례로 보는 한 곳과 그곳을 보기까지의 눈 움직임</summary>
+        [Serializable]
+        internal sealed class Look
+        {
+            [Tooltip("사진에서 볼 곳의 중심. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
+            [SerializeField] private Vector2 _center = new Vector2(.5f, .5f);
+            [Tooltip("원 안에 담는 범위. 1이면 사진 높이가 모두 보인다")]
+            [SerializeField, Range(.1f, 1f)] private float _size = 1f;
+            [Tooltip("0보다 크면 깜빡이지 않고, 앞서 보던 곳에서 이 시간(초) 동안 옮겨 간다. 아래의 눈 움직임은 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _pullSeconds;
+            [Tooltip("앞서 보던 곳에서 눈을 감는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _closeSeconds = .17f;
+            [Tooltip("감은 채로 있는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]
+            [SerializeField, Min(0f)] private float _shutSeconds = .13f;
+            [SerializeField, Min(.01f)] private float _openSeconds = .3f;
+            [Tooltip("눈을 다 뜬 뒤 초점이 마저 잡히는 시간(초)")]
+            [SerializeField, Min(0f)] private float _focusSeconds = .35f;
+            [Tooltip("눈을 뜬 순간의 눈부심. 초점이 잡히는 동안 가라앉는다")]
+            [SerializeField, Range(0f, 2f)] private float _glare = .35f;
+            [Tooltip("또렷해진 뒤 머무는 시간(초). 마지막 곳에서는 글이 나오기까지의 시간이다")]
+            [SerializeField, Min(0f)] private float _holdSeconds = .9f;
+
+            internal Vector2 Center => _center;
+            internal float Size => _size;
+            internal float PullSeconds => _pullSeconds;
+            internal float CloseSeconds => _closeSeconds;
+            internal float ShutSeconds => _shutSeconds;
+            internal float OpenSeconds => _openSeconds;
+            internal float FocusSeconds => _focusSeconds;
+            internal float Glare => _glare;
+            internal float HoldSeconds => _holdSeconds;
+        }
+
         /// <summary>판독으로 받는 사진 한 장과 보여 줄 자리</summary>
         [Serializable]
         internal sealed class Shot
@@ -20,6 +53,8 @@ namespace EyeMaze
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
             [SerializeField, Range(1f, 4f)] private float _zoom = 1f;
+            [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
+            [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
             internal LocalizedString Voice => _voice;
             internal LocalizedString Survey => _survey;
@@ -27,6 +62,7 @@ namespace EyeMaze
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
             internal float Zoom => _zoom;
+            internal Look[] Looks => _looks;
         }
 
         /// <summary>기록 하나에 묶인 사진들과 지도 위의 자리</summary>
@@ -41,6 +77,19 @@ namespace EyeMaze
             internal string Flag => _flag;
             internal Shot[] Photos => _photos;
             internal Vector2 Point => _point;
+        }
+
+        /// <summary>받은 편지함에 놓이는 편지 하나</summary>
+        [Serializable]
+        internal sealed class Mail
+        {
+            [SerializeField] private LocalizedString _sender;
+            [SerializeField] private LocalizedString _subject;
+            [SerializeField] private LocalizedString _body;
+
+            internal LocalizedString Sender => _sender;
+            internal LocalizedString Subject => _subject;
+            internal LocalizedString Body => _body;
         }
 
         /// <summary>시신에서 나온 물건 하나의 글과 앞뒷면 그림</summary>
@@ -85,6 +134,11 @@ namespace EyeMaze
         [Tooltip("사진 기록과 출동 기록의 제목과 본문")]
         [SerializeField] private FlagDefinitions _records;
 
+        [Header("검안 기록")]
+        [SerializeField] private Sprite _examPaper;
+        [SerializeField] private Sprite _findingsPaper;
+        [SerializeField] private Sprite[] _findingPlates;
+
         [Header("같은 날의 다른 눈")]
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
         [SerializeField] private CaseDay[] _others = new CaseDay[0];
@@ -100,9 +154,9 @@ namespace EyeMaze
         [SerializeField] private CaseSchedule _schedule;
         [SerializeField, HideInInspector] private CaseClockNode[] _clockNodes = Array.Empty<CaseClockNode>();
         [Tooltip("언어별 날짜 서식")]
-        [SerializeField] private LocalizedString _date = new LocalizedString("Game", "case.date");
+        [SerializeField] private LocalizedString _date = new LocalizedString("Case01", "case.date");
         [Tooltip("언어별 시각 서식")]
-        [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Game", "case.desktop.clock");
+        [SerializeField] private LocalizedString _clockFormat = new LocalizedString("Desktop", "case.desktop.clock");
 
         [Header("인계")]
         [SerializeField] private LocalizedString[] _messages;
@@ -111,6 +165,12 @@ namespace EyeMaze
         [Tooltip("시신을 찾았을 때 강연수의 보고. 비우면 출동 보고 창의 기본 글이 나온다")]
         [SerializeField] private LocalizedString _foundReport;
         [SerializeField] private Document[] _documents;
+        [Tooltip("이 날 아침 받은 편지함에 들어와 있는 편지. 먼저 온 것부터 적는다. 눈이 여럿인 날에는 첫 사건의 편지를 쓴다")]
+        [SerializeField] private Mail[] _mails = new Mail[0];
+        [Tooltip("켜면 인계를 마칠 때 접수기록을 함께 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private bool _sendsProfile;
+        [Tooltip("켜면 첫 사진을 받은 뒤 현장팀이 소포 조사기록을 보낸다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private bool _sendsFieldReport;
 
         [Header("눈 퍼즐")]
         [Tooltip("이 날 푸는 판 수. 한 판에 사진 한 장을 받으며 나머지 판은 열리지 않는다")]
@@ -129,6 +189,9 @@ namespace EyeMaze
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
         public string Number => _number;
+        internal Sprite ExamPaper => _examPaper;
+        internal Sprite FindingsPaper => _findingsPaper;
+        internal Sprite[] FindingPlates => _findingPlates;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
         public LocalizedString Date => _date;
         public LocalizedString ClockFormat => _clockFormat;
@@ -145,6 +208,9 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
+        internal Mail[] Mails => _mails;
+        internal bool SendsProfile => _sendsProfile;
+        internal bool SendsFieldReport => _sendsFieldReport;
         internal int Plates => Mathf.Min(_stages.Length, _plates);
         internal LocalizedString[] Instructions => _instructions;
         internal IrisBeamStage[] Stages => _stages;

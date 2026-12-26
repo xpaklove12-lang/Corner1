@@ -132,4 +132,3 @@ for prefix in ['Wing_1', 'Wing_2', 'OptoBody', 'OptoCard']:
             data.tofile(f)
             idx.astype('<i4').tofile(f)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-

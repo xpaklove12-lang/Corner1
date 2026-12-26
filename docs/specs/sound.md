@@ -1,6 +1,6 @@
 # 소리
 
-접두어 `SND` · 다음 번호 `SND-58`
+접두어 `SND` · 다음 번호 `SND-69`
 
 세 씬(호출, 눈 미로, 대화 끝)에서 장면에 맞춰 깔리는 소리와 순간마다 나는 효과음, 화면 조작 소리를 낸다. 소리는 FMOD Studio 프로젝트에서 만들어 뱅크로 넣는다.
 
@@ -59,11 +59,28 @@ flowchart TD
 
 ### 메신저 도착 알림 (SND-48)
 
-수사실 내부망 메신저에 상대의 글이 한 줄 뜰 때마다 낮고 둥근 전자음이 한 번 난다([수사실](investigation.md)).
+수사실 메신저에 상대의 글이 한 줄 뜰 때마다 낮고 둥근 전자음이 한 번 난다([수사실](investigation.md)).
 
 - 가장 센 음은 523Hz다. 소리 머리의 딱 하는 소리는 높은 쪽을 덜어 부드럽게 붙는다.
 - 크기는 내가 글을 보낼 때 나는 소리와 같은 줄이다. 여러 줄이 이어서 오면 줄마다 한 번씩 나고 앞 줄의 소리를 끊지 않는다.
 - 소리 설정의 신호로 나서 전체 음량과 효과음 음량을 따른다.
+
+### 고리를 돌릴 때의 표적 소리 (SND-61)
+
+눈 퍼즐([수사실](investigation.md))에서 고리를 마우스로 잡고 있는 동안에도 빛이 표적에 닿으면 확인음이 작게 난다.
+
+- 같은 표적도 닿을 때마다 다시 난다. 새 확인음이 나면 앞 확인음은 짧게 줄어 끊긴다.
+- 닿은 채 버튼을 놓으면 다시 나지 않는다. 놓은 뒤에 새로 켜진 표적은 원래 크기로 난다.
+- 고리가 1초에 5칸 이상으로 도는 동안에는 표적이 새로 켜지지 않고 소리도 나지 않는다. 휠과 키보드로 돌릴 때도 같다.
+- 판 완성은 버튼을 놓았을 때 정해지고, 확인음 대신 완성 소리가 난다.
+
+### 조리개가 닫히는 소리 (SND-62)
+
+옵토그래퍼([수사실](investigation.md))에서 물러나면 열려 있던 조리개가 닫히면서 소리가 난다.
+
+- 여는 소리와 같은 모터 소리다. 닫힐수록 빨라지는 움직임을 따라 커지다가, 링이 제자리에 멎을 때 같이 멎는다.
+- 자리로 돌아갈 때와 모니터로 갈 때 모두 난다. 조리개가 이미 닫혀 있으면 나지 않는다.
+- 여는 소리보다 작다. 소리 설정의 신호로 나서 전체 음량과 효과음 음량을 따른다.
 
 ---
 
@@ -108,6 +125,8 @@ flowchart TD
 | SND-33 | `SoundImportWindow`, `SoundImporter.Run` |
 | SND-34 | `SoundPlayer.PlayBoxSound`, `SoundPlayer.OpenLineSlot`, `SoundPlayer.StartBaseLoop`, `FxPlayer.StopLine` |
 | SND-48 | `CaseMessageFeed.PlayChime`, 소리 설정의 `ChatArrive` 칸 |
+| SND-61 | `IrisDial.Touch`, `IrisDial.Settle`, `IrisDial.Advance`, `EvidencePuzzle`의 `_heldChimeVolume`과 `_litSpeedLimit` |
+| SND-62 | `OptographerStation.MoveTo`, 소리 설정의 `ScopeClose` 칸 |
 
 ### 메모
 

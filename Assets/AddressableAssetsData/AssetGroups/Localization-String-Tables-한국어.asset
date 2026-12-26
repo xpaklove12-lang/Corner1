@@ -15,8 +15,56 @@ MonoBehaviour:
   m_GroupName: "Localization-String-Tables-\uD55C\uAD6D\uC5B4"
   m_GUID: f018d138f6f85db47a809ad2a1b88e10
   m_SerializeEntries:
+  - m_GUID: 404799aad3054ff9b787826517eb3c82
+    m_Address: Case01_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c2e523202174ef8931cf56e70d071bd
+    m_Address: Case02_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c9be4d0052d4ca9a72e8352fd70faa4
+    m_Address: Case03_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2e1f001e35db415389251d8cdd3299f3
+    m_Address: Desktop_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ea24f546d1d14942b976f34b10190046
+    m_Address: Dispatch_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5af78e611dfe42cd9cc66a5c51683edd
+    m_Address: Forensic_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0f7924b507d7ea34099f3a731e7ea635
     m_Address: Game_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 545c4f3b46d94293b92c9ac45d97c17b
+    m_Address: Investigation_ko
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-ko
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c8d306481e44c3797ec5e52ee094322
+    m_Address: Title_ko
     m_ReadOnly: 1
     m_SerializedLabels:
     - Locale-ko

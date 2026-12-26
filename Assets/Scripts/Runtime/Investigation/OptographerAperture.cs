@@ -24,8 +24,10 @@ namespace EyeMaze
         private Quaternion _displayRotation;
         private Vector3 _pivot;
         private bool _open;
+        internal float Progress { get; private set; }
+        internal float Opening { get; private set; }
 
-        /// <summary>렌즈 표시부 display와 광학부의 씬 배치를 읽어 회전축과 대기 자세를 기록한다.</summary>
+        /// <summary>렌즈 표시부 display와 광학부의 씬 배치를 읽어 회전축과 대기 자세를 기록하고 조리개를 닫아 둔다.</summary>
         internal void Bind(Transform display)
         {
             _properties = new MaterialPropertyBlock();
@@ -35,6 +37,8 @@ namespace EyeMaze
             _homeRotation = _barrel.localRotation;
             _displayRotation = display.localRotation;
             _pivot = Vector3.Scale(display.localPosition, _barrel.localScale);
+            // 다가가기 전에도 닫힌 날이 보이도록 대기 자세를 적용한다.
+            Apply(0f);
         }
 
         /// <summary>이동 경과 시간 elapsed와 이동 길이 travel로 개방 자세를 적용하고 기동이 끝났는지 반환한다.</summary>
@@ -55,7 +59,7 @@ namespace EyeMaze
             if (t <= 0f) _open = false;
         }
 
-        /// <summary>진행률 t로 눈금 링을 먼저 돌리고 날을 연다. 표시부에는 반대 회전을 적용해 판독 중심과 방향을 고정한다.</summary>
+        /// <summary>진행률 t로 눈금 링을 먼저 돌리고 날을 열며, 진행률과 열린 정도를 저장한다. 표시부에는 반대 회전을 적용해 판독 중심과 방향을 고정한다.</summary>
         private void Apply(float t)
         {
             float turn = Mathf.SmoothStep(0f, 1f, t / .93f);
@@ -64,8 +68,9 @@ namespace EyeMaze
             _barrel.localPosition = _homePosition + _homeRotation * (_pivot - spin * _pivot);
             _display.localRotation = Quaternion.Inverse(spin) * _displayRotation;
 
-            float opening = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_release, 1f, t));
-            _properties.SetFloat(OPENING, opening);
+            Progress = t;
+            Opening = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(_release, 1f, t));
+            _properties.SetFloat(OPENING, Opening);
             _shutter.SetPropertyBlock(_properties);
             _shutter.enabled = t < 1f;
         }

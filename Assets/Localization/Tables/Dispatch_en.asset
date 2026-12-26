@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Dispatch_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c4c08f49954242c79bafb22e3f277f8a, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 4095049847
+    m_Localized: Body found in sector {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049860
+    m_Localized: All {1} photos match. The body should be at {0} in Hwabong.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049861
+    m_Localized: 'Hwabong, sector {0}. Understood.
+
+      Why that site?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049862
+    m_Localized: It meets every condition from the photos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049863
+    m_Localized: 'The team is ready.
+
+      Send them to {0}?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049864
+    m_Localized: Requesting dispatch to {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049865
+    m_Localized: 'Team dispatched to {0}.
+
+      I''ll call when they report in.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049874
+    m_Localized: Send
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049875
+    m_Localized: Dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049876
+    m_Localized: 02-0111 / Dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049889
+    m_Localized: 'Body found at {0}.
+
+      It was wrapped in plastic and hidden
+      in an unused corner.
+
+      Both eyes are missing. Forensics will send the
+      report.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049890
+    m_Localized: I'll wait for the report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049891
+    m_Localized: 'Nothing at {0}.
+
+      We searched even the unused corners.
+
+      Check
+      the photos again.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049892
+    m_Localized: I'll compare the photos again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049893
+    m_Localized: Open photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095049894
+    m_Localized: 'Two false leads.
+
+      You''re off the case.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050000
+    m_Localized: Receiving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050001
+    m_Localized: Enter   Show all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4095050003
+    m_Localized: '{0}   ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 10220874870784
+    m_Localized: Wait. Let me check the location again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403502126231552
+    m_Localized: Waiting for the field report.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 403503439048704
+    m_Localized: Dispatched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 439656657612800
+    m_Localized: Hold Esc to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 75135367671808
+    m_Localized: '{0}  +{1}'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

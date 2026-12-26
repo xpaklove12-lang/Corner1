@@ -21,6 +21,8 @@ namespace EyeMaze
     public static class SoundVolume
     {
         private const string PREF_PREFIX = "EyeMaze.SoundVolume.";
+        private const string PREF_BEFORE_MUTE = "EyeMaze.SoundVolume.BeforeMute";
+        private const float DEFAULT_BEFORE_MUTE = 0.5f;
 
         private static readonly string[][] VcaPaths =
         {
@@ -53,6 +55,17 @@ namespace EyeMaze
             PlayerPrefs.SetFloat(PREF_PREFIX + channel, _values[(int)channel]);
             PlayerPrefs.Save();
             Apply(channel);
+        }
+
+        /// <summary>
+        /// 전체 음량을 0으로 끄거나, 이미 0이면 끄기 전 크기로 되돌린다. 끄기 전 크기는 저장해 게임을 다시 켜도 남는다.
+        /// 입력값은 없으며, 저장된 전체 음량과 FMOD VCA 크기를 바꾼다.
+        /// </summary>
+        public static void ToggleMute()
+        {
+            float volume = Get(SoundChannel.Master);
+            if (volume > 0f) PlayerPrefs.SetFloat(PREF_BEFORE_MUTE, volume);
+            Set(SoundChannel.Master, volume > 0f ? 0f : PlayerPrefs.GetFloat(PREF_BEFORE_MUTE, DEFAULT_BEFORE_MUTE));
         }
 
         /// <summary>

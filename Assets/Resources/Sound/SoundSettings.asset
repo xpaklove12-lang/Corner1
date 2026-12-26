@@ -1305,7 +1305,7 @@ MonoBehaviour:
         Data3: -604281183
         Data4: 655559259
       Path: event:/SFX/ScopeOpen
-    _volume: 0.65
+    _volume: 0.33
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1505,11 +1505,11 @@ MonoBehaviour:
         Data3: 1929847459
         Data4: 526681776
       Path: event:/SFX/EvidenceArrive
-    _volume: 1.4
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
-    _cuts: 
+    _cuts: 5b000000
     _repeatWindowSeconds: 0
     _repeatFadeSeconds: 1.5
     _repeatFloor: 0.5
@@ -1530,7 +1530,7 @@ MonoBehaviour:
         Data3: -2069066838
         Data4: 359054839
       Path: event:/UI/DeskClick
-    _volume: 1
+    _volume: 0.45
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1705,14 +1705,14 @@ MonoBehaviour:
         Data3: -446376039
         Data4: 888998486
       Path: event:/UI/ChatSend
-    _volume: 0.58
+    _volume: 0.345
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.48
+    _repeatFadeSeconds: 0.8
+    _repeatFloor: 0.4
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1810,9 +1810,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 0.48
+    _repeatFadeSeconds: 0.8
+    _repeatFloor: 0.4
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -1930,7 +1930,407 @@ MonoBehaviour:
         Data3: -510739052
         Data4: 143879577
       Path: event:/SFX/LightFlicker
-    _volume: 0.257
+    _volume: 0.091
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 78
+    _event:
+      Guid:
+        Data1: -1949895473
+        Data2: 1235833528
+        Data3: -1272600443
+        Data4: -977267367
+      Path: event:/SFX/DispatchB2
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 79
+    _event:
+      Guid:
+        Data1: 1240604043
+        Data2: 1237583845
+        Data3: -1771902299
+        Data4: 847464341
+      Path: event:/SFX/DispatchB3
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 80
+    _event:
+      Guid:
+        Data1: 885653792
+        Data2: 1272524034
+        Data3: -729458764
+        Data4: -1304406000
+      Path: event:/SFX/DispatchB5
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 81
+    _event:
+      Guid:
+        Data1: 73881310
+        Data2: 1202916609
+        Data3: 88695479
+        Data4: 561095026
+      Path: event:/SFX/DispatchB7
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 82
+    _event:
+      Guid:
+        Data1: -771363887
+        Data2: 1162986989
+        Data3: -3012217
+        Data4: 690831301
+      Path: event:/SFX/DispatchC6
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 83
+    _event:
+      Guid:
+        Data1: -543768310
+        Data2: 1191025947
+        Data3: -338245492
+        Data4: 1754104936
+      Path: event:/SFX/DispatchC8
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 84
+    _event:
+      Guid:
+        Data1: 74099738
+        Data2: 1163897346
+        Data3: 4187783
+        Data4: 2106806096
+      Path: event:/SFX/DispatchJ4
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 85
+    _event:
+      Guid:
+        Data1: -1027469305
+        Data2: 1341032444
+        Data3: 1635090334
+        Data4: 176286180
+      Path: event:/SFX/DispatchK2
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 86
+    _event:
+      Guid:
+        Data1: -1217273389
+        Data2: 1098084667
+        Data3: 1737430207
+        Data4: -559498204
+      Path: event:/SFX/DispatchK6
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 87
+    _event:
+      Guid:
+        Data1: -167444293
+        Data2: 1303084742
+        Data3: 1622893198
+        Data4: -1497763589
+      Path: event:/SFX/DispatchL3
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 88
+    _event:
+      Guid:
+        Data1: 1968386651
+        Data2: 1213755048
+        Data3: -289409869
+        Data4: -1674779100
+      Path: event:/SFX/DispatchL5
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 89
+    _event:
+      Guid:
+        Data1: -383665056
+        Data2: 1095074448
+        Data3: 333074603
+        Data4: 1743059247
+      Path: event:/SFX/DispatchL8
+    _volume: 0.25
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 90
+    _event:
+      Guid:
+        Data1: 1863691672
+        Data2: 1108160902
+        Data3: 163398031
+        Data4: 493032108
+      Path: event:/SFX/LensEmpty
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 91
+    _event:
+      Guid:
+        Data1: -1321324506
+        Data2: 1257618744
+        Data3: 745478296
+        Data4: 339445237
+      Path: event:/SFX/ScopeClose
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 92
+    _event:
+      Guid:
+        Data1: 1769032829
+        Data2: 1132250430
+        Data3: -494640247
+        Data4: -2041930090
+      Path: event:/SFX/PhotoAlign
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 93
+    _event:
+      Guid:
+        Data1: 1858058791
+        Data2: 1340576824
+        Data3: 391522751
+        Data4: 1647125572
+      Path: event:/SFX/CaseTaken
+    _volume: 0.28
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0

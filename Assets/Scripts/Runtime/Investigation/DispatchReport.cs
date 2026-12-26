@@ -11,7 +11,7 @@ namespace EyeMaze
     /// <summary>강연수와의 구역 확인과 출동 지시, 시신 발견이나 헛걸음 보고를 내부망에서 진행한다.</summary>
     public sealed class DispatchReport : MonoBehaviour, ICanvasRaycastFilter
     {
-        private enum Step { Check, Deploy, Search, Found, Empty }
+        private enum Step { Check, Deploy, Depart, Search, Found, Empty }
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textChatReceiving;
@@ -25,6 +25,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textOperationDeploy;
         [SerializeField] private LocalizedString _textOperationReconsider;
         [SerializeField] private LocalizedString _textOperationSent;
+        [SerializeField] private LocalizedString _textOperationAwait;
+        [SerializeField] private LocalizedString _textOperationDeparted;
         [SerializeField] private LocalizedString _textOperationFound;
         [SerializeField] private LocalizedString _textOperationAutopsy;
         [SerializeField] private LocalizedString _textOperationEmpty;
@@ -45,17 +47,25 @@ namespace EyeMaze
         [SerializeField, Min(.1f)] private float _inputDelay = .15f;
 
         [Header("출동 결과")]
+        [Tooltip("출동 지시 대사가 끝난 뒤 현장 장면으로 넘어가기 전에 메신저를 보여 주는 시간(초)")]
+        [SerializeField, Min(0f)] private float _departSeconds = 1.6f;
         [SerializeField] private FoundCutscene _foundScene;
         [SerializeField] private FoundCutscene _emptyScene;
+        [Tooltip("출동 기회가 다 떨어졌을 때 강연수의 마지막 말 뒤에 나오는 장면")]
+        [SerializeField] private RemovalCutscene _removalScene;
         [SerializeField] private GameOverWindow _gameOver;
         private string _district;
         private LocalizedString _replyKey;
         private LocalizedString _actionKey;
         private Step _step;
         private bool _found;
+        // 마지막으로 출동을 지시한 사건의 번호
+        private string _caseNumber;
         // 위치를 다시 정하기로 하고 아직 다시 보고하지 않은 사건들.
         private readonly HashSet<CaseDay> _reconsidered = new HashSet<CaseDay>();
         private float _next;
+        // 현장 장면으로 넘어가기까지 남은 시간
+        private float _departLeft;
         private int _handledFrame = -1;
 
         void OnEnable()
@@ -80,6 +90,12 @@ namespace EyeMaze
             if (_step == Step.Search)
             {
                 if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();
+                return;
+            }
+            if (_step == Step.Depart)
+            {
+                _departLeft -= Time.unscaledDeltaTime;
+                if (_departLeft <= 0f) Search();
                 return;
             }
             if (_handledFrame == Time.frameCount) return;
@@ -174,7 +190,7 @@ namespace EyeMaze
         /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안서 수신이나 사진 재검토로 진행한다.</summary>
         public void Advance()
         {
-            if (_handledFrame == Time.frameCount || _step == Step.Search || Time.unscaledTime < _next) return;
+            if (_handledFrame == Time.frameCount || _step == Step.Search || _step == Step.Depart || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _log.Latest();
             if (_step == Step.Deploy) _reader.AdvanceClock(_reader.Day, CaseStage.Dispatch);
@@ -188,7 +204,7 @@ namespace EyeMaze
                     break;
                 case Step.Deploy:
                     _messenger.Dispatch(_district);
-                    Analyst(_textOperationSent, ClockCue.SENT, Search);
+                    Analyst(_textOperationSent, ClockCue.SENT, Depart);
                     break;
                 case Step.Found:
                     _messenger.EndReport();
@@ -200,18 +216,30 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>고른 후보의 수색 결과를 정하고, 결과 보고가 보이게 내부망 창을 앞에 둔 뒤 결과에 맞는 현장 장면을 재생한다.</summary>
+        /// <summary>출동 지시 대사가 끝나면 내부망 창을 앞에 두고, 답장 칸과 버튼에 현장 보고를 기다리는 글을 보이며 정해 둔 시간 동안 머문다.</summary>
+        private void Depart()
+        {
+            _step = Step.Depart;
+            _departLeft = _departSeconds;
+            _replyKey = _textOperationAwait;
+            _actionKey = _textOperationDeparted;
+            RefreshLanguage();
+            _messenger.BringToFront();
+        }
+
+        /// <summary>고른 후보의 수색 결과를 정하고, 결과 보고가 보이게 내부망 창을 앞에 둔 뒤 고른 장소와 결과에 맞는 현장 장면을 재생한다.</summary>
         private void Search()
         {
             _reader.ApplyCue(_reader.Day, ClockCue.SEARCH);
+            _caseNumber = _reader.Day.Number;
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
-            (_found ? _foundScene : _emptyScene).Play();
+            (_found ? _foundScene : _emptyScene).Play(_district);
             _step = Step.Search;
         }
 
-        /// <summary>현장 장면이 끝나면 수색 결과를 보고받는다. 남은 기회가 없으면 게임오버 창을 연다.</summary>
+        /// <summary>현장 장면이 끝나면 수색 결과를 보고받는다. 남은 기회가 없으면 출동을 지시한 사건의 수사기록철을 빼앗기는 장면을 거쳐 게임오버 창을 연다.</summary>
         private void Conclude()
         {
             _step = _found ? Step.Found : Step.Empty;
@@ -222,7 +250,7 @@ namespace EyeMaze
                 Analyst(_textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
                 _reader.PrepareRetry(RetryFromMap);
             }
-            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _gameOver.Open(ReturnToPhotos));
+            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _removalScene.Play(_caseNumber, () => _gameOver.Open(ReturnToPhotos)));
         }
 
         /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 구역에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>

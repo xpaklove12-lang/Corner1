@@ -3,10 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 
 using UnityEngine;
-using UnityEngine.Localization.Tables;
 
 using UnityEditor;
-using UnityEditor.Localization;
 
 namespace EyeMaze
 {
@@ -49,7 +47,7 @@ namespace EyeMaze
         private int _parent = -1;
         private CaseStage _stage;
         private readonly List<Row> _rows = new List<Row>();
-        private readonly SharedTableData _shared;
+        private readonly DialogueTables _shared;
         private readonly SerializedObject _day;
         private readonly SerializedObject _chat;
         private readonly SerializedObject _report;
@@ -59,10 +57,10 @@ namespace EyeMaze
         internal IReadOnlyList<Row> Rows => _rows;
 
         /// <summary>선택한 일차와 화면 번호에 맞춰 실제 프리팹과 사건의 문구를 읽어 흐름을 만든다.</summary>
-        internal DialogueFlow(StringTableCollection game, CaseDay day, int page, IReadOnlyList<CaseClockNode> nodes = null)
+        internal DialogueFlow(DialogueTables game, CaseDay day, int page, IReadOnlyList<CaseClockNode> nodes = null)
         {
             _nodes = nodes ?? day.ClockNodes;
-            _shared = game.SharedData;
+            _shared = game;
             _day = new SerializedObject(day);
             var messenger = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "메신저창.prefab");
             var report = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "출동 보고.prefab");
@@ -106,19 +104,17 @@ namespace EyeMaze
             _rows.Add(new Row(_parent, title, null, 0, stage: _stage, isTime: true, cue: cue));
         }
 
-        /// <summary>문구 text에서 Game 번호를 찾아 처리 메서드와 사건 시각 사용 여부를 표시 목록에 넣는다.</summary>
+        /// <summary>문구 text에서 번역 번호를 찾아 처리 메서드와 사건 시각 사용 여부를 표시 목록에 넣는다.</summary>
         private void Line(string title, string method, SerializedProperty text = null, bool usesCaseTime = true, CaseStage? stage = null, string cue = null)
         {
             long id = 0;
             if (text != null)
             {
                 string table = text.FindPropertyRelative("m_TableReference.m_TableCollectionName").stringValue;
-                if (table != _shared.TableCollectionName && table != "GUID:" + _shared.TableCollectionNameGuid.ToString("N"))
-                    throw new InvalidOperationException(text.propertyPath + " 항목의 Game 표 연결을 확인하세요.");
                 var entry = text.FindPropertyRelative("m_TableEntryReference");
                 id = entry.FindPropertyRelative("m_KeyId").longValue;
                 if (id == 0) id = _shared.GetId(entry.FindPropertyRelative("m_Key").stringValue);
-                if (_shared.GetEntry(id) == null) throw new InvalidOperationException(text.propertyPath + " 문구가 없습니다.");
+                if (!_shared.Matches(table, id)) throw new InvalidOperationException(text.propertyPath + " 문구가 없습니다.");
             }
             _rows.Add(new Row(_parent, title, method, id, usesCaseTime, stage ?? _stage, cue: cue));
             _parent = _rows.Count - 1;
@@ -150,13 +146,16 @@ namespace EyeMaze
                 if (i < replies.arraySize)
                     Line($"수사관  ·  답장 전송 {i + 1}", HANDOVER + "Advance", replies.GetArrayElementAtIndex(i), cue: ClockCue.Answer(i));
             }
-            Line("사건 기록 갱신", HANDOVER + "ReceivePage", Document("case.profile", "_title"), false);
-            Line("접수기록 본문", "CaseDesktop.OpenProfile", Document("case.profile", "_body"));
+            if (_day.FindProperty("_sendsProfile").boolValue)
+            {
+                Line("사건 기록 갱신", HANDOVER + "ReceivePage", Document("case.profile", "_title"), false);
+                Line("접수기록 본문", "CaseDesktop.OpenProfile", Document("case.profile", "_body"));
+            }
             Line("수정체 파일 수신", CHAT + "ShowLens", Document("case.brief", "_file"), false, cue: ClockCue.LENS);
             Line("수신 완료 → 장비 열기 및 동료 연락", HANDOVER + "Advance", cue: ClockCue.FINISH);
         }
 
-        /// <summary>인계가 끝나면 각 연락처에 도착하는 문서와 수신 선택을 나누어 표시한다.</summary>
+        /// <summary>인계가 끝나면 각 연락처에서 그날 보내는 문서와 수신 선택을 나누어 표시한다.</summary>
         private void Attachments()
         {
             _stage = CaseStage.FirstReading;
@@ -168,11 +167,11 @@ namespace EyeMaze
             for (int i = 0; i < contacts.arraySize; i++)
             {
                 string id = contacts.GetArrayElementAtIndex(i).stringValue;
-                if (id == "case.brief") continue;
+                if (id == "case.brief" || (id == "case.field" && !_day.FindProperty("_sendsFieldReport").boolValue)) continue;
                 Branch(id == "case.field" ? "현장팀" : "감식반", arrival);
                 Line(id == "case.field" ? "첫 판독 후 연락" : "두 번째 판독 후 연락", CHAT + "ReceiveFirstContact", Document(id, "_message"), cue: ClockCue.Offer(id));
-                Line("첨부 파일", CHAT + "ShowOffer", Document(id, "_file"), false);
-                Line("수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"), cue: ClockCue.Saved(id));
+                Line("첨부 파일", CHAT + "OpenLinked", Document(id, "_file"), false);
+                Line("수신 완료", CHAT + "CompleteTransfer", cue: ClockCue.Saved(id));
                 Line("문서 열기", "CaseDesktop.OpenNotepad", Document(id, "_body"),
                     stage: id == "case.field" ? CaseStage.Start : CaseStage.FirstReading);
             }
@@ -215,7 +214,7 @@ namespace EyeMaze
             Operation("검안서 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
             Line("감식반  ·  검안서와 외표 소견서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
-            Line("검안서와 외표 소견서 수신 완료", CHAT + "CompleteTransfer", _chat.FindProperty("_textSaved"));
+            Line("검안서와 외표 소견서 수신 완료", CHAT + "CompleteTransfer");
             TimeNode();
             Line("검안서 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
             Line("외표 소견서 열기", "CaseDesktop.OpenNotepad", Document("case.external", "_body"));
