@@ -633,7 +633,7 @@ MonoBehaviour:
         m_LocalVariables: []
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-    - _photo: {fileID: 2800000, guid: 694b8a22ed7f2014e9dc68ce27137598, type: 3}
+    - _photo: {fileID: 2800000, guid: 298acc46bf384921b94c67d75cc63195, type: 3}
       _voice:
         m_TableReference:
           m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
@@ -714,7 +714,7 @@ MonoBehaviour:
     - _photo: {fileID: 2800000, guid: 886f99f1f79c5ee4ca23d949ea3185a1, type: 3}
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
-    - _photo: {fileID: 2800000, guid: 694b8a22ed7f2014e9dc68ce27137598, type: 3}
+    - _photo: {fileID: 2800000, guid: 298acc46bf384921b94c67d75cc63195, type: 3}
       _center: {x: 0.5, y: 0.747}
       _zoom: 1
     _point: {x: 38, y: 65}
