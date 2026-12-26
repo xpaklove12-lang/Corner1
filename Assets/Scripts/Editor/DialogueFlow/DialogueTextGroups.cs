@@ -21,7 +21,7 @@ namespace EyeMaze
         {
             ("사진 조사 글과 마음의 소리", new Regex(@"^(case_|caseclue\.)")),
             ("후보 시설과 지도 범위", new Regex(@"^case\.(candidate|range|point)\d")),
-            ("검안서와 신원 확인", new Regex(@"^case\.(autopsy|identity)(\.|$)")),
+            ("검안 정보와 신원 확인", new Regex(@"^case\.(autopsy|identity)(\.|$)")),
             ("소지품", new Regex(@"^case\.belonging")),
             ("실종자", new Regex(@"^case\.person\d")),
             ("명단의 값", new Regex(@"^case\.roster\.")),

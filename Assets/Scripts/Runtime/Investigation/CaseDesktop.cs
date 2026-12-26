@@ -219,7 +219,7 @@ namespace EyeMaze
                 WriteDocument(key);
             }
             foreach (CaseNotepad pad in _notepads)
-                if (pad.Window.IsOpen) ReadFile(pad, pad.File, true);
+                if (pad.Window.IsOpen) ReadFile(pad, pad.File);
         }
 
         /// <summary>
@@ -419,13 +419,13 @@ namespace EyeMaze
             _messenger.NoteOpened(file);
         }
 
-        /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다. keepPage로 검안 쪽을 유지한다.</summary>
-        private void ReadFile(CaseNotepad pad, CaseFile file, bool keepPage = false)
+        /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다.</summary>
+        private void ReadFile(CaseNotepad pad, CaseFile file)
         {
             string suffix = "";
             if (file.Id == CaseFile.PROFILE && _identity.Confirmed)
                 suffix = "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
-            pad.Read(file, suffix, keepPage);
+            pad.Read(file, suffix);
         }
 
         /// <summary>문서 식별자 key로 그날의 공용 문서를 찾아 반환한다.</summary>

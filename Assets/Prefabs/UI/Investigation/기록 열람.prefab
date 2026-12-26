@@ -1467,7 +1467,6 @@ GameObject:
   - component: {fileID: 3434133798677665745}
   - component: {fileID: 9104634923451132467}
   - component: {fileID: 7188121032520643285}
-  - component: {fileID: 8712542085198553652}
   m_Layer: 5
   m_Name: "\uAE30\uB85D \uC5F4\uB78C"
   m_TagString: Untagged
@@ -1612,55 +1611,6 @@ MonoBehaviour:
   - _target: {fileID: 2057629700189454162}
     _offsetMin: {x: -9, y: 0}
     _offsetMax: {x: 9, y: 0}
---- !u!114 &8712542085198553652
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8298678430028603966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9c4ad99bd4f4c76a299327306cef8a2, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ForensicTabs
-  _summary:
-    _button: {fileID: 5904704025737762766}
-    _label: {fileID: 8327043504812988333}
-    _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
-      m_TableEntryReference:
-        m_KeyId: 72306833911818
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  _exam:
-    _button: {fileID: 5895637224242670769}
-    _label: {fileID: 7451910269784010881}
-    _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
-      m_TableEntryReference:
-        m_KeyId: 72306833911819
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  _findings:
-    _button: {fileID: 3112511402111258794}
-    _label: {fileID: 2113221846104463057}
-    _name:
-      m_TableReference:
-        m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
-      m_TableEntryReference:
-        m_KeyId: 72306833911820
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  _pressedFrame: {fileID: 21300000, guid: 01ba62560494c934fbbb7761d20b1f0e, type: 3}
 --- !u!1 &8362056669297216902
 GameObject:
   m_ObjectHideFlags: 0
