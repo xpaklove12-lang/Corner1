@@ -15,16 +15,18 @@ namespace EyeMaze.EditorTools
         private const float TOOL_GAP = 5f;
         private const float LIST_HEIGHT = 170f;
         private const double SLICE_SECONDS = 0.006;
-        private static readonly (IrisPuzzlePiece piece, IrisColor color, string name)[] Tools =
+        private static readonly (IrisPuzzlePiece piece, IrisColor color, bool half, string name)[] Tools =
         {
-            (IrisPuzzlePiece.Wall, IrisColor.White, "벽"),
-            (IrisPuzzlePiece.Emitter, IrisColor.White, "발사점"),
-            (IrisPuzzlePiece.Goal, IrisColor.White, "표적"),
-            (IrisPuzzlePiece.Lens, IrisColor.Yellow, "노란 구슬"),
-            (IrisPuzzlePiece.Lens, IrisColor.Blue, "파란 구슬"),
-            (IrisPuzzlePiece.Deflector, IrisColor.White, "화살표")
+            (IrisPuzzlePiece.Wall, IrisColor.White, false, "벽"),
+            (IrisPuzzlePiece.Emitter, IrisColor.White, false, "발사점"),
+            (IrisPuzzlePiece.Goal, IrisColor.White, false, "표적"),
+            (IrisPuzzlePiece.Lens, IrisColor.Yellow, false, "노란 구슬"),
+            (IrisPuzzlePiece.Lens, IrisColor.Blue, false, "파란 구슬"),
+            (IrisPuzzlePiece.Deflector, IrisColor.White, false, "화살표"),
+            (IrisPuzzlePiece.Lens, IrisColor.Yellow, true, "반반 구슬")
         };
         private static readonly string[] LensColors = { "노란색", "파란색" };
+        private static readonly string[] HalfColors = { "안쪽 노란색", "안쪽 파란색" };
         private static readonly string[] EmitterSides = { "안쪽으로", "바깥쪽으로" };
         private static readonly string[] ExitSides = { "반시계 방향", "시계 방향" };
         private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색" };
@@ -322,7 +324,7 @@ namespace EyeMaze.EditorTools
             EditorGUI.DrawRect(column, new Color(0.13f, 0.135f, 0.145f));
             for (int i = 0; i < Tools.Length; i++)
             {
-                var (piece, color, name) = Tools[i];
+                var (piece, color, half, name) = Tools[i];
                 var spot = new Rect(column.x + (column.width - size) / 2f, column.y + TOOL_GAP + i * (size + TOOL_GAP), size, size);
                 string reason = _testing ? "테스트 모드에서는 고칠 수 없습니다." : null;
                 bool chosen = i == _tool && !_testing;
@@ -333,7 +335,7 @@ namespace EyeMaze.EditorTools
                     GUI.DrawTexture(spot, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, back, 0f, 5f);
                     if (chosen) GUI.DrawTexture(spot, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, Good, 1.5f, 5f);
                     float inset = size * 0.12f;
-                    GUI.DrawTexture(new Rect(spot.x + inset, spot.y + inset, size - inset * 2f, size - inset * 2f), _canvas.Icon(piece, color),
+                    GUI.DrawTexture(new Rect(spot.x + inset, spot.y + inset, size - inset * 2f, size - inset * 2f), _canvas.Icon(piece, color, half),
                         ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, reason == null ? 1f : 0.22f), 0f, 0f);
                     GUI.Label(new Rect(spot.x + 3f, spot.y, 14f, 13f), (i + 1).ToString(), EditorStyles.miniLabel);
                 }
@@ -367,7 +369,7 @@ namespace EyeMaze.EditorTools
             if (spot.Piece == IrisPuzzlePiece.Lens)
             {
                 EditorGUI.BeginChangeCheck();
-                int color = GUILayout.Toolbar((int)_draft.LensColor(spot) - 1, LensColors);
+                int color = GUILayout.Toolbar((int)_draft.LensColor(spot) - 1, _draft.LensHalf(spot) ? HalfColors : LensColors);
                 if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetLensColor(spot, (IrisColor)(color + 1)));
             }
             else if (spot.Piece == IrisPuzzlePiece.Goal)
@@ -395,7 +397,7 @@ namespace EyeMaze.EditorTools
         /// <summary>놓인 장치 spot을 사람이 읽는 이름으로 반환한다.</summary>
         private string NameOf(IrisPuzzleSpot spot)
         {
-            if (spot.Piece == IrisPuzzlePiece.Lens) return LensColors[(int)_draft.LensColor(spot) - 1] + " 구슬";
+            if (spot.Piece == IrisPuzzlePiece.Lens) return _draft.LensHalf(spot) ? "반반 구슬" : LensColors[(int)_draft.LensColor(spot) - 1] + " 구슬";
             if (spot.Piece != IrisPuzzlePiece.Goal) return Tools.First(tool => tool.piece == spot.Piece).name;
             return (_draft.IndexOf(spot) + 1) + "번 표적";
         }
@@ -513,10 +515,11 @@ namespace EyeMaze.EditorTools
         /// <summary>눈 좌표 point의 칸에 놓이거나 옮겨질 장치를 반투명하게 그린다. 놓을 수 없으면 칸을 빨갛게 칠하고 이유를 반환한다.</summary>
         private string DrawPreview(Vector2 point)
         {
-            var (piece, color, _) = Tools[_tool];
+            var (piece, color, half, _) = Tools[_tool];
             if (_moving)
             {
                 piece = _picked.Value.Piece;
+                half = piece == IrisPuzzlePiece.Lens && _draft.LensHalf(_picked.Value);
                 if (piece == IrisPuzzlePiece.Lens) color = _draft.LensColor(_picked.Value);
             }
             if (!Locate(point, piece, out int ring, out int sector)) return null;
@@ -524,7 +527,7 @@ namespace EyeMaze.EditorTools
             if (_moving ? _picked.Value.IsAt(ring, sector) : _draft.At(ring, sector).HasValue) return null;
             float radius = RadiusOf(ring);
             float shown = sector + TurnOf(ring);
-            string refusal = _draft.Refusal(piece, ring, sector, _moving ? _picked : null);
+            string refusal = _draft.Refusal(piece, half, ring, sector, _moving ? _picked : null);
             if (refusal != null)
             {
                 _canvas.Refuse(_dial, radius, shown);
@@ -533,7 +536,7 @@ namespace EyeMaze.EditorTools
             Vector2 center = _draft.Stage.Direction(shown) * radius;
             Vector2 exit = _draft.Stage.Direction(shown + _draft.ExitSide) * IrisDial.GOAL;
             if (piece == IrisPuzzlePiece.Emitter) exit = _draft.Stage.ShootsOutward(ring) ? center * 2f : Vector2.zero;
-            _canvas.Ghost(_dial, piece, color, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
+            _canvas.Ghost(_dial, piece, color, half, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
             return null;
         }
 
@@ -640,19 +643,19 @@ namespace EyeMaze.EditorTools
                 Repaint();
                 return;
             }
-            var (piece, color, _) = Tools[_tool];
+            var (piece, color, half, _) = Tools[_tool];
             if (!Locate(point, piece, out int ring, out int sector))
             {
                 Repaint();
                 return;
             }
-            string refusal = _draft.Refusal(piece, ring, sector, null);
+            string refusal = _draft.Refusal(piece, half, ring, sector, null);
             if (refusal != null)
             {
                 ShowNotification(new GUIContent(refusal), 1.5);
                 return;
             }
-            _draft.Place(piece, ring, sector, _goal, color);
+            _draft.Place(piece, ring, sector, _goal, color, half);
             _picked = new IrisPuzzleSpot(piece, ring, sector);
             Rebuild();
         }
@@ -664,7 +667,8 @@ namespace EyeMaze.EditorTools
             Repaint();
             IrisPuzzleSpot spot = _picked.Value;
             if (!Locate(point, spot.Piece, out int ring, out int sector) || spot.IsAt(ring, sector)) return;
-            string refusal = _draft.Refusal(spot.Piece, ring, sector, spot);
+            bool half = spot.Piece == IrisPuzzlePiece.Lens && _draft.LensHalf(spot);
+            string refusal = _draft.Refusal(spot.Piece, half, ring, sector, spot);
             if (refusal != null)
             {
                 ShowNotification(new GUIContent(refusal), 1.5);

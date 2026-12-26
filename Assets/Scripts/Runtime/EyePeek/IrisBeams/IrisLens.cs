@@ -15,12 +15,22 @@ namespace EyeMaze
         [SerializeField, Min(0)] private int _ring;
         [Tooltip("고리 기준의 칸")]
         [SerializeField, Min(0)] private int _sector;
-        [Tooltip("빛을 물들이는 색")]
+        [Tooltip("빛을 물들이는 색. 반반 렌즈에서는 눈 가운데 쪽 반의 색이다.")]
         [SerializeField] private IrisColor _color = IrisColor.Yellow;
+        [Tooltip("켜면 바깥쪽 반이 다른 색이 되고, 빛은 나가는 쪽 반의 색으로 물든다. 가장 바깥 고리에서는 빛이 나가기만 하므로 쓰지 않는다.")]
+        [SerializeField] private bool _half;
 
         internal int Ring => _ring;
         internal int Sector => _sector;
+        /// <summary>눈 가운데 쪽의 색. 반반 렌즈가 아니면 렌즈 전체의 색이다.</summary>
         internal IrisColor Color => _color;
+        internal bool Half => _half;
+
+        /// <summary>렌즈를 지난 빛의 색을 반환한다. outward는 빛이 눈 바깥쪽으로 나가며 지났는지다.</summary>
+        internal IrisColor Dye(bool outward) => _half && outward ? Opposite(_color) : _color;
+
+        /// <summary>반반 렌즈에서 color의 맞은편 반에 놓이는 색을 반환한다.</summary>
+        internal static IrisColor Opposite(IrisColor color) => color == IrisColor.Yellow ? IrisColor.Blue : IrisColor.Yellow;
     }
 
     /// <summary>한 가지 색으로 이어지는 빛의 한 토막</summary>

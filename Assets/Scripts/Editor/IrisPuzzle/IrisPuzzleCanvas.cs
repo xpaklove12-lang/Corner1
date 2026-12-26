@@ -24,7 +24,7 @@ namespace EyeMaze.EditorTools
         private static readonly Color Refused = new Color(1f, 0.28f, 0.26f, 0.45f);
 
         private readonly IrisPainter _painter = new IrisPainter();
-        private readonly Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture> _icons = new Dictionary<(IrisPuzzlePiece, IrisColor), RenderTexture>();
+        private readonly Dictionary<(IrisPuzzlePiece, IrisColor, bool), RenderTexture> _icons = new Dictionary<(IrisPuzzlePiece, IrisColor, bool), RenderTexture>();
         private readonly List<Color> _colors = new List<Color>();
         private RenderTexture _view;
         private Mesh _mesh;
@@ -89,27 +89,27 @@ namespace EyeMaze.EditorTools
             GUI.DrawTexture(_rect, _view, ScaleMode.StretchToFill, false);
         }
 
-        /// <summary>종류 piece와 색 color의 장치를 도구 단추에 쓸 작은 그림으로 반환한다.</summary>
-        internal Texture Icon(IrisPuzzlePiece piece, IrisColor color)
+        /// <summary>종류 piece와 색 color, 반반 구슬인지 half에 맞는 장치를 도구 단추에 쓸 작은 그림으로 반환한다.</summary>
+        internal Texture Icon(IrisPuzzlePiece piece, IrisColor color, bool half)
         {
-            if (_icons.TryGetValue((piece, color), out RenderTexture icon) && icon != null && icon.IsCreated()) return icon;
+            if (_icons.TryGetValue((piece, color, half), out RenderTexture icon) && icon != null && icon.IsCreated()) return icon;
             Object.DestroyImmediate(icon);
             icon = NewTexture(96, 96);
             bool goal = piece == IrisPuzzlePiece.Goal;
             Vector2 center = Vector2.up * (goal ? IrisDial.GOAL : ICON_RADIUS);
-            float half = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
-            Render(icon, center, Vector2.one * half, Color.clear, false,
-                () => Piece(piece, color, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), new Color(1f, 0.28f, 0.26f), Vector2.right));
-            _icons[(piece, color)] = icon;
+            float reach = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
+            Render(icon, center, Vector2.one * reach, Color.clear, false,
+                () => Piece(piece, color, half, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), new Color(1f, 0.28f, 0.26f), Vector2.right));
+            _icons[(piece, color, half)] = icon;
             return icon;
         }
 
-        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color는 구슬, hue는 표적, direction은 화살표와 발사점이 빛을 보내는 방향이다.</summary>
-        internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, float radius, float sector, Color hue, Vector2 direction)
+        /// <summary>놓일 장치를 반지름 radius의 화면 칸 sector에 반투명하게 그린다. color와 half는 구슬, hue는 표적, direction은 화살표와 발사점이 빛을 보내는 방향이다.</summary>
+        internal void Ghost(IrisDial dial, IrisPuzzlePiece piece, IrisColor color, bool half, float radius, float sector, Color hue, Vector2 direction)
         {
             float angle = (sector + 0.5f) * dial.Step;
             float span = dial.Step * (piece == IrisPuzzlePiece.Goal ? dial.GoalSpan : dial.HalfWidth * 2f);
-            _painter.Fade(0.5f, () => Piece(piece, color, Shapes.Polar(radius, 90f - angle), angle, span, hue, direction));
+            _painter.Fade(0.5f, () => Piece(piece, color, half, Shapes.Polar(radius, 90f - angle), angle, span, hue, direction));
         }
 
         /// <summary>놓을 수 없는 화면 칸 sector를 반지름 radius에서 빨갛게 칠한다.</summary>
@@ -133,8 +133,8 @@ namespace EyeMaze.EditorTools
             _painter.Arc(radius + reach, angle - span / 2f, span, LINE, Mark);
         }
 
-        /// <summary>종류 piece의 장치 하나를 center에 그린다. angle과 span은 벽과 표적의 각도와 길이다.</summary>
-        private void Piece(IrisPuzzlePiece piece, IrisColor color, Vector2 center, float angle, float span, Color hue, Vector2 direction)
+        /// <summary>종류 piece의 장치 하나를 center에 그린다. half는 반반 구슬인지, angle과 span은 벽과 표적의 각도와 길이다.</summary>
+        private void Piece(IrisPuzzlePiece piece, IrisColor color, bool half, Vector2 center, float angle, float span, Color hue, Vector2 direction)
         {
             switch (piece)
             {
@@ -142,7 +142,7 @@ namespace EyeMaze.EditorTools
                 case IrisPuzzlePiece.Goal: _painter.Goal(angle, span, hue); break;
                 case IrisPuzzlePiece.Emitter: _painter.Emitter(center, false, Vector2.Dot(center, direction) > 0f); break;
                 case IrisPuzzlePiece.Deflector: _painter.Deflector(center, direction); break;
-                case IrisPuzzlePiece.Lens: _painter.Marble(center, color); break;
+                case IrisPuzzlePiece.Lens: _painter.Marble(center, color, half); break;
             }
         }
 

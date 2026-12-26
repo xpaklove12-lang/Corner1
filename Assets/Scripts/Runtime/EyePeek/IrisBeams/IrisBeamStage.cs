@@ -166,6 +166,7 @@ namespace EyeMaze
             {
                 float nearest = length - GAP;
                 IrisLens next = null;
+                bool outward = false;
                 foreach (IrisLens lens in _lenses)
                 {
                     float radius = maze.RingMidRadius(lens.Ring);
@@ -181,6 +182,8 @@ namespace EyeMaze
                         if (Distance(sector, lens.Sector + maze.ShownTurn(lens.Ring)) > halfWidth) continue;
                         nearest = distance;
                         next = lens;
+                        // 고리의 원과 만나는 두 곳 가운데 뒤쪽이 원 밖으로 나가는 자리다.
+                        outward = side > 0;
                     }
                 }
                 Vector2 start = from + direction * passed;
@@ -190,7 +193,7 @@ namespace EyeMaze
                     return color;
                 }
                 pieces.Add(new IrisBeamPiece(start, from + direction * nearest, color));
-                color = next.Color;
+                color = next.Dye(outward);
                 passed = nearest;
             }
         }

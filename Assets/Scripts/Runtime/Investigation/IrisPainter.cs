@@ -94,7 +94,7 @@ namespace EyeMaze
                 Emitter(dial.Rays[i].Origin, i == selected, stage.ShootsOutward(i));
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
-                    Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color);
+                    Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color, lens.Half);
             if (stage.HasPrism) Prism(stage.PrismPoint(dial), dial.Rays[0].Split);
             if (stage.HasDeflector)
             {
@@ -271,13 +271,25 @@ namespace EyeMaze
             _mesh.AddTriangle(i, i + 1, i + 2);
         }
 
-        /// <summary>center에 빛나는 테두리와 옅은 단색 속, 짧은 반짝임 하나로 된 color 색 구슬을 그린다. 반짝임은 늘 화면 왼쪽 위에 있다.</summary>
-        internal void Marble(Vector2 center, IrisColor color)
+        /// <summary>center에 빛나는 테두리와 옅은 단색 속, 짧은 반짝임 하나로 된 color 색 구슬을 그린다. half가 참이면 눈 가운데 쪽 반만 color이고 바깥쪽 반은 맞은편 색이다. 반짝임은 늘 화면 왼쪽 위에 있다.</summary>
+        internal void Marble(Vector2 center, IrisColor color, bool half)
+        {
+            if (half)
+            {
+                float side = Mathf.Atan2(center.y, center.x) * Mathf.Rad2Deg - 90f;
+                MarbleBody(center, IrisLens.Opposite(color), side, 180f);
+                MarbleBody(center, color, side + 180f, 180f);
+            }
+            else MarbleBody(center, color, 0f, 360f);
+            Ring(center, MarbleRadius * 0.56f, MarbleRadius * 0.17f, 105f, 60f, Idle);
+        }
+
+        /// <summary>center의 구슬에서 각도 start부터 span만큼의 속과 테두리를 color 색으로 그린다.</summary>
+        private void MarbleBody(Vector2 center, IrisColor color, float start, float span)
         {
             Color hue = IrisHue.Of(color);
-            Disc(center, MarbleRadius, new Color(hue.r, hue.g, hue.b, 0.28f));
-            Ring(center, MarbleRadius * 0.9f, MarbleRadius * 0.2f, 0f, 360f, hue);
-            Ring(center, MarbleRadius * 0.56f, MarbleRadius * 0.17f, 105f, 60f, Idle);
+            Ring(center, MarbleRadius * 0.5f, MarbleRadius, start, span, new Color(hue.r, hue.g, hue.b, 0.28f));
+            Ring(center, MarbleRadius * 0.9f, MarbleRadius * 0.2f, start, span, hue);
         }
 
         /// <summary>center에서 반지름 radius만큼 떨어져 각도 start부터 span만큼 도는 너비 width의 띠를 color로 그린다.</summary>
