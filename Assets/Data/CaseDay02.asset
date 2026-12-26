@@ -824,7 +824,7 @@ MonoBehaviour:
         m_WaitForCompletion: 0
         m_LocalVariables: []
       _photo: {fileID: 2800000, guid: 298acc46bf384921b94c67d75cc63195, type: 3}
-      _center: {x: 0.5, y: 0.747}
+      _center: {x: 0.52, y: 0.36}
       _zoom: 1
       _looks: []
     - _survey:
