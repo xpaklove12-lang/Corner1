@@ -411,8 +411,7 @@ MonoBehaviour:
   - m_Id: 341576028893207
     m_Localized: 'We found one phone at the bottom of the pit.
 
-      The SIM is
-      broken, so we have no number or subscriber.
+      Part of its memory is damaged, so we have no number or subscriber.
 
       We are recovering the messages
       left on the phone. Here is the sent folder first.'
@@ -430,9 +429,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: 'The SIM is in pieces.
-
-      The serial number sticker is scratched
+    m_Localized: 'The serial number sticker is scratched
       out.'
     m_Metadata:
       m_Items: []
