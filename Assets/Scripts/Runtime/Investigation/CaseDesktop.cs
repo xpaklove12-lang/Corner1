@@ -149,7 +149,12 @@ namespace EyeMaze
                     OptionsWindow.ConsumeEscape();
                     Close();
                 }
-                else if (ClickMouse() || GameInputManager.AnyKeyPressed) _saver.Wake();
+                else if (Mouse.current?.leftButton.wasPressedThisFrame == true || GameInputManager.AnyKeyPressed)
+                {
+                    // 마우스로 깨워도 클릭 소리 대신 로그인 소리만 낸다.
+                    GameSound.Play(SoundCue.DeskLogin);
+                    _saver.Wake();
+                }
                 return;
             }
             // 기억의 사진이 드러나는 동안에는 새 연락 알림을 멈춰 두고, 끝나면 이어서 올린다.

@@ -68,6 +68,7 @@
 {3b9b26ec-6480-470d-b5f5-ef641be77cbb} event:/UI/DeskBinOpen
 {bdc31e5d-3743-47c3-aa8b-ac84f7bd6615} event:/UI/DeskClick
 {b87788d8-8252-4efb-b8d5-0cda9be233e1} event:/UI/DeskDocOpen
+{82a07f64-56db-45b6-a9e1-3e9dad80f50a} event:/UI/DeskLogin
 {2f34159d-61a2-4eee-ae07-2ccc6735e7fd} event:/UI/DeskMouse
 {cbde63c4-b5ba-4d58-ab96-c05d8c946912} event:/UI/DeskWindowClose
 {3028be90-a9db-4e96-a035-d7bcec53b34f} event:/UI/DeskWindowOpen
