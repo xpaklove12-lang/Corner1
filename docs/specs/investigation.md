@@ -176,8 +176,8 @@ flowchart TD
 
 시신을 찾으면 한서진의 대화로 바뀐다. 메시지가 끝나면 한 사람당 “검안 정보” 한 건을 받는다. 사인과 부위별 관찰을 한 본문에서 읽는다.
 
-- 한국어 본문 첫 줄에 사건 번호, 발견 구역과 발견일을 표시한다. 성별과 치아로 추정한 나이, 사망 추정 시각, 사인, 굳은살과 시계 자국을 같은 순서로 적고 사건별 신원 단서를 이어 적는다. 가장 작은 창에서도 한 번에 읽을 수 있다.
-- 한국어로 3일차 두 기록을 나란히 열면 사망 추정 시각, 굳은살, 시계 자국, 신체 특징과 외투를 같은 줄에서 비교할 수 있다. 사망 추정 시각은 휴대폰 문자와 대조할 수 있게 24시간제로 쓴다.
+- 한국어, 영어, 일본어 모두 첫 줄에 사건 번호, 발견 구역과 발견일을 표시한다. 성별과 치아로 추정한 나이, 사망 추정 시각, 사인, 굳은살과 시계 자국을 같은 순서로 적고 사건별 신원 단서를 이어 적는다. 가장 작은 창에서도 한 번에 읽을 수 있다.
+- 3일차 두 기록을 나란히 열면 사망 추정 시각, 굳은살, 시계 자국, 신체 특징과 외투를 같은 줄에서 비교할 수 있다. 사망 추정 시각은 휴대폰 문자와 대조할 수 있게 24시간제로 쓴다.
 - 치아와 쇄골로 나이대를, 굳은살과 시계 자국으로 주 사용 손을, 꿰맨 자국으로 수술 자국을 알아낸다. 왼 무릎의 아물지 않은 상처는 수술과 무관하다. 손톱 밑 쇳가루는 직업을 좁히지만 사진과 합쳐야 하나로 정해진다.
 - 한서진의 첨부와 사건 기록에서 같은 파일을 연다. 처음 열면 소지품 연락 대기가 시작된다. 함께 발견된 소지품에 대한 연락은 한 번만 온다.
 
@@ -194,7 +194,7 @@ flowchart TD
 
 - 값을 네 개보다 적게 고르면 4가지 이상 고르라고, 맞는 사람이 다섯 명보다 많으면 조건을 더 고르라고, 맞는 사람이 없으면 조건을 다시 확인하라고 나온다. 사진이나 검안 정보 한쪽의 단서만으로는 결과가 나오지 않는다. 명단에는 여자가 여덟 명 있고 결과 줄에 성별이 나온다.
 - 검안 정보를 받기 전에는 직업 줄에 "자료 대기 중"만 보인다. 받으면 그 자리에 "직업 산출" 단추가 나온다. 누르면 "실종자 명단 대조 중"이 나오고, 명단의 이름이 빠르게 바뀌며 직업 버튼이 왼쪽부터 하나씩 나타난다. 다 나오면 "직업 6건 확인"이 나온다. 하루에 한 번만 산출하고, 도중에 창을 닫으면 다음에 열 때 모두 나와 있다.
-- 직업 버튼은 그날 명단에 있는 직업만 하나씩, 이름의 가나다순으로 여섯 개까지 나온다. 단서를 받아도 늘거나 줄지 않는다.
+- 직업 버튼은 그날 명단에 있는 직업만 하나씩, 현재 언어의 이름순으로 여섯 개까지 나온다. 단서를 받아도 늘거나 줄지 않는다. 언어를 바꿔 버튼 순서가 바뀌어도 눈마다 고른 직업, 검색 결과와 선택한 사람은 그대로다.
 - 검색하는 동안 이름이 빠르게 바뀌다가 결과만 위에서부터 한 줄씩 멈춘다. 값을 바꾸면 지난 결과는 지워진다.
 - 결과에서 사람을 누르면 비고가 보인다. 1일차에는 다섯 값을 모두 맞히면 네 명이 남고, 근무지는 사진으로, 수술한 무릎은 검안 정보로 가린다.
 - 창 오른쪽 위에 받은 사진이 축소판으로 보이고 고른 사진의 조사 글만 나온다. 같은 사진을 다시 눌러도 신원 확인 창과 선택을 유지한다. 그 아래에는 검안 정보의 특징이 적힌다.
@@ -275,9 +275,10 @@ flowchart TD
 
 바탕 화면 아이콘 이름, 시작 메뉴, 작업 표시줄과 시계가 선택 언어를 따른다.
 
-- 메신저, 사진과 지도, 신원 확인, 수신 문서에 현재 언어의 문구를 표시한다.
+- 메신저, 사진과 지도, 판독 이력과 장비 안내, 신원 확인, 수신 문서에 현재 언어의 문구를 표시한다.
+- 소지품 창을 최소화해도 작업 표시줄의 파일 이름은 새 언어로 바뀐다. 창을 다시 열면 고른 물건과 보고 있던 면은 그대로이고 설명은 새 언어로 나온다.
 - 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 직접 입력한 글과 출동 당시 구역은 그대로 남는다.
-- 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
+- 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 떠 있는 수신 알림은 남은 시간을 유지하고 발신자와 안내 글만 바꾼다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
 
 ### 수사 진행에 따른 사건 시계 (CASE-32)
 
@@ -446,7 +447,7 @@ flowchart TD
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.Search`, `IdentityWindow.SelectPhoto`, `IdentityCase.Matches`, `IdentityCase.JobOptions`, `IdentityWindow.BeginMatch` |
+| CASE-13 | `IdentityWindow`, `IdentityCase` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
@@ -463,7 +464,7 @@ flowchart TD
 | CASE-49 | `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
 | CASE-50 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
-| CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `CaseChatLog.RefreshLanguage` |
+| CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `PhotoInvestigation.ConfirmArea`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |

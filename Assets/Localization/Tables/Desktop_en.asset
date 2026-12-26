@@ -92,7 +92,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: Special Unit / Handover
+    m_Localized: "HQ / Case handover"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -120,7 +120,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000026
-    m_Localized: Evidence / Internal use only
+    m_Localized: "Case files / Keep at HQ"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000029
@@ -222,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000093
-    m_Localized: "Forensics"
+    m_Localized: "Findings"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000095

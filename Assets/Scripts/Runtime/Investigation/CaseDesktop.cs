@@ -230,11 +230,14 @@ namespace EyeMaze
         private void RefreshDesktopLabels()
         {
             RefreshClock();
+            _alert.RefreshLanguage();
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
+            foreach (BelongingsWindow belongings in _belongings)
+                if (belongings.Window.IsOpen) belongings.Window.RefreshTitle(belongings.ShortName);
             _mail.Refresh();
             // 화면 보호기의 날짜를 현재 언어로 적는다.
             _saver.ShowDate(_reader.Today.StartTime);

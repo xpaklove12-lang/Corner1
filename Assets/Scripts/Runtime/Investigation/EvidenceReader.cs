@@ -138,7 +138,6 @@ namespace EyeMaze
             _details.SetActive(FileCount > 0);
             _changedFrame = Time.frameCount;
             RefreshTitle(Day);
-            _caption.text = (Reading ? _textRecover : _textArchive).GetLocalizedString();
             if (FileCount == 0)
             {
                 _body.text = "";
@@ -147,8 +146,12 @@ namespace EyeMaze
             _search.Refresh();
         }
 
-        /// <summary>사진을 제공한 사건 owner의 번호를 붙여 사진 창의 제목을 현재 언어로 쓴다.</summary>
-        internal void RefreshTitle(CaseDay owner) => _title.text = _textPhotos.GetLocalizedString() + "  -  " + owner.Number;
+        /// <summary>사진을 제공한 사건 owner의 번호와 판독 여부를 읽어 창 제목과 상태 안내를 현재 언어로 표시한다.</summary>
+        internal void RefreshTitle(CaseDay owner)
+        {
+            _title.text = _textPhotos.GetLocalizedString() + "  -  " + owner.Number;
+            _caption.text = (Reading ? _textRecover : _textArchive).GetLocalizedString();
+        }
 
         /// <summary>현재 기록의 확인 단계에 따라 계속, 조합 또는 닫기 단추를 복원한다.</summary>
         internal void RestoreAction()

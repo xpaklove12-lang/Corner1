@@ -19,6 +19,7 @@ namespace EyeMaze
         private sealed class Inquiry
         {
             internal int[] Picks { get; } = new int[IdentityCase.CATEGORY_COUNT];
+            internal TableEntryReference? SelectedJob { get; set; }
             internal List<int> Found { get; } = new List<int>();
             // 신원을 확정하려다 틀린 사람들. 다시 검색해도 고르지 못하게 한다.
             internal HashSet<int> Rejected { get; } = new HashSet<int>();
@@ -238,6 +239,8 @@ namespace EyeMaze
             int category = 0;
             while (index >= Case.SlotCount(category)) index -= Case.SlotCount(category++);
             Now.Picks[category] = Now.Picks[category] == index ? NONE : index;
+            if (category == IdentityCase.JOB)
+                Now.SelectedJob = Now.Picks[category] == NONE ? null : Case.Options(category)[index].TableEntryReference;
             ClearResult(_textIdentityStart);
             Now.Message = _textIdentityGuide;
             Refresh();
@@ -397,6 +400,9 @@ namespace EyeMaze
             for (int category = 0; category < Now.Picks.Length; category++)
             {
                 LocalizedString[] options = Case.Options(category);
+                // 언어마다 직업의 정렬 순서가 달라서 같은 항목의 새 위치를 찾는다.
+                if (category == IdentityCase.JOB && Now.SelectedJob is TableEntryReference job)
+                    Now.Picks[category] = Array.FindIndex(options, option => option.TableEntryReference.Equals(job));
                 int shown = category != IdentityCase.JOB || Now.JobsReady ? options.Length : Now.JobsShown;
                 for (int i = 0; i < Case.SlotCount(category); i++)
                     _values[slot++].Show(i < shown ? options[i].GetLocalizedString() : null, Now.Picks[category] == i, usable, Color.black);

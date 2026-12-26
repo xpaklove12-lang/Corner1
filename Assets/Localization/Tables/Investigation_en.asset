@@ -42,7 +42,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049903
-    m_Localized: "Male, teeth 28\u201336, fused clavicle"
+    m_Localized: "Male, 28\u201336 (teeth), fused clavicle"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049904
@@ -274,6 +274,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 330549107781632
     m_Localized: dddd, MMMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649682059264
+    m_Localized: "Awaiting data"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649728196608
+    m_Localized: "Checking missing persons list"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 211649728196609
+    m_Localized: "Found {0} occupations"
     m_Metadata:
       m_Items: []
   references:
