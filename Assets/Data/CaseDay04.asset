@@ -386,12 +386,66 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   - _id: case.lab
     _title:
       m_TableReference:
         m_TableCollectionName: GUID:4f431574d16bb514a8323c6d18609fdb
       m_TableEntryReference:
         m_KeyId: 4095049728
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -568,10 +622,13 @@ MonoBehaviour:
       _sectors: 8
       _rings:
       - _gaps: 
-        _walls: 04000000
+        _walls: 0400000006000000
         _startTurn: 0
       - _gaps: 
         _walls: 04000000
+        _startTurn: 0
+      - _gaps: 
+        _walls: 
         _startTurn: 0
       _nodes:
       - _kind: 0
@@ -580,7 +637,7 @@ MonoBehaviour:
         _direction: 0
         _oneShot: 0
       - _kind: 0
-        _ring: 1
+        _ring: 2
         _sector: 6
         _direction: 0
         _oneShot: 0
