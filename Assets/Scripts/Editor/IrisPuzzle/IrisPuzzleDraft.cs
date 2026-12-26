@@ -250,6 +250,23 @@ namespace EyeMaze.EditorTools
             End("쏘는 방향");
         }
 
+        /// <summary>눈 가운데의 반반 렌즈를 있음 on에 맞춰 놓거나 치운다.</summary>
+        internal void SetCore(bool on)
+        {
+            Refresh();
+            Find("_hasCore").boolValue = on;
+            End("가운데 렌즈");
+        }
+
+        /// <summary>눈 가운데의 반반 렌즈를 고리와 따로 steps칸 돌린다. 양수는 오른쪽이다.</summary>
+        internal void TurnCore(int steps)
+        {
+            Refresh();
+            SerializedProperty sector = Find("_coreSector");
+            sector.intValue = _stage.Layout.Wrap(sector.intValue + steps);
+            End("가운데 렌즈 방향");
+        }
+
         /// <summary>놓인 화살표가 빛을 보내는 쪽을 side로 바꾼다. 1은 시계 방향, -1은 반시계 방향의 옆 칸이다.</summary>
         internal void SetExitSide(int side)
         {

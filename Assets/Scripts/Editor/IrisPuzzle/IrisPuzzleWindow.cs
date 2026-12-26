@@ -402,13 +402,23 @@ namespace EyeMaze.EditorTools
             return (_draft.IndexOf(spot) + 1) + "번 표적";
         }
 
-        /// <summary>고리 수 설정을 그린다.</summary>
+        /// <summary>고리 수와 가운데 렌즈 설정을 그린다.</summary>
         private void DrawShape()
         {
             EditorGUILayout.LabelField("모양", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             int rings = EditorGUILayout.IntSlider("고리 수", _draft.RingCount, IrisPuzzleDraft.MIN_RINGS, IrisPuzzleDraft.MAX_RINGS);
             if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetRingCount(rings));
+            EditorGUI.BeginChangeCheck();
+            bool core = EditorGUILayout.Toggle(new GUIContent("가운데 반반 렌즈", "안쪽 고리와 함께 돕니다. 빛은 나가는 쪽 반의 색으로 물듭니다."), _draft.Stage.HasCore);
+            if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetCore(core));
+            if (!core) return;
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                EditorGUILayout.PrefixLabel("렌즈 방향");
+                if (GUILayout.Button("왼쪽으로 한 칸")) Edit(() => _draft.TurnCore(-1));
+                if (GUILayout.Button("오른쪽으로 한 칸")) Edit(() => _draft.TurnCore(1));
+            }
         }
 
         /// <summary>수정 change를 적용하고 그림과 검사를 새로 만든다.</summary>

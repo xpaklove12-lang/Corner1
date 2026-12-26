@@ -22,6 +22,7 @@ namespace EyeMaze
 
         internal float PrismRadius { get; set; } = 0.092f;
         internal float MarbleRadius { get; set; } = 0.064f;
+        internal float CoreRadius { get; set; } = 0.15f;
         internal float BeamWidth { get; set; } = 0.005f;
         internal float PulseSpeed { get; set; } = 0.34f;
         internal float ContactRadius { get; set; } = 0.061f;
@@ -95,6 +96,7 @@ namespace EyeMaze
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
                     Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color, lens.Half);
+            if (stage.UsesColor && stage.HasCore) Core(dial, selected == layout.RingCount - 1);
             if (stage.HasPrism) Prism(stage.PrismPoint(dial), dial.Rays[0].Split);
             if (stage.HasDeflector)
             {
@@ -277,19 +279,33 @@ namespace EyeMaze
             if (half)
             {
                 float side = Mathf.Atan2(center.y, center.x) * Mathf.Rad2Deg - 90f;
-                MarbleBody(center, IrisLens.Opposite(color), side, 180f);
-                MarbleBody(center, color, side + 180f, 180f);
+                MarbleBody(center, MarbleRadius, IrisLens.Opposite(color), side, 180f);
+                MarbleBody(center, MarbleRadius, color, side + 180f, 180f);
             }
-            else MarbleBody(center, color, 0f, 360f);
-            Ring(center, MarbleRadius * 0.56f, MarbleRadius * 0.17f, 105f, 60f, Idle);
+            else MarbleBody(center, MarbleRadius, color, 0f, 360f);
+            MarbleShine(center, MarbleRadius);
         }
 
-        /// <summary>center의 구슬에서 각도 start부터 span만큼의 속과 테두리를 color 색으로 그린다.</summary>
-        private void MarbleBody(Vector2 center, IrisColor color, float start, float span)
+        /// <summary>눈 가운데에 노란 반과 파란 반으로 나뉜 큰 구슬을 dial의 안쪽 고리만큼 돌려 그린다. selected가 참이면 안쪽 고리와 함께 도는 것을 둘레의 선으로 알린다.</summary>
+        private void Core(IrisDial dial, bool selected)
+        {
+            float start = 90f - dial.Stage.CoreStart(dial) * dial.Step;
+            MarbleBody(Vector2.zero, CoreRadius, IrisColor.Yellow, start - 180f, 180f);
+            MarbleBody(Vector2.zero, CoreRadius, IrisColor.Blue, start, 180f);
+            MarbleShine(Vector2.zero, CoreRadius);
+            if (selected) Ring(Vector2.zero, CoreRadius + 0.022f, 0.009f, 0f, 360f, Connected);
+        }
+
+        /// <summary>center에 놓인 반지름 radius의 구슬 왼쪽 위에 짧은 반짝임을 그린다.</summary>
+        private void MarbleShine(Vector2 center, float radius) => Ring(center, radius * 0.56f, MarbleRadius * 0.17f, 105f, 60f, Idle);
+
+        /// <summary>center에 놓인 반지름 radius의 구슬에서 각도 start부터 span만큼의 속과 테두리를 color 색으로 그린다. 테두리 너비는 모든 구슬이 같다.</summary>
+        private void MarbleBody(Vector2 center, float radius, IrisColor color, float start, float span)
         {
             Color hue = IrisHue.Of(color);
-            Ring(center, MarbleRadius * 0.5f, MarbleRadius, start, span, new Color(hue.r, hue.g, hue.b, 0.28f));
-            Ring(center, MarbleRadius * 0.9f, MarbleRadius * 0.2f, start, span, hue);
+            float rim = MarbleRadius * 0.2f;
+            Ring(center, radius * 0.5f, radius, start, span, new Color(hue.r, hue.g, hue.b, 0.28f));
+            Ring(center, radius - rim * 0.5f, rim, start, span, hue);
         }
 
         /// <summary>center에서 반지름 radius만큼 떨어져 각도 start부터 span만큼 도는 너비 width의 띠를 color로 그린다.</summary>
