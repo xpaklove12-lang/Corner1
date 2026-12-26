@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 using UnityEngine;
 
@@ -47,12 +48,24 @@ namespace EyeMaze
         [Tooltip("화살표에서 표적 원까지 시계 방향으로 비껴 나갈 칸 수. 음수는 반시계 방향, 0은 굴절 벽 없음.")]
         [SerializeField] private int _exitOffset;
 
+        [Header("색깔 렌즈")]
+        [Tooltip("지나는 빛을 물들이는 렌즈. 프리즘 판에서는 쓰지 않는다.")]
+        [SerializeField] private IrisLens[] _lenses = new IrisLens[0];
+        [Tooltip("표적마다 필요한 빛의 색. 비우면 모두 흰색이다.")]
+        [SerializeField] private IrisColor[] _goalColors = new IrisColor[0];
+
         internal RingMazeLayout Layout => _layout;
         internal int[] Goals => _goals;
         internal bool HasPrism => _prismSpread > 0;
         private int PrismRing => _layout.RingCount - 1;
         internal int DeflectorRing => _deflectorRing;
         internal bool HasDeflector => _exitOffset != 0;
+        internal IrisLens[] Lenses => _lenses;
+        /// <summary>빛의 색을 따지는 판인지</summary>
+        internal bool UsesColor => !HasPrism && (_lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
+
+        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다.</summary>
+        internal bool ShootsOutward(int ring) => _layout.Node(ring).Direction == RingFlyDirection.Outward;
 
         /// <summary>칸 sector의 중심 방향을 미로 평면의 단위 벡터로 반환한다.</summary>
         internal Vector2 Direction(float sector) => Shapes.Polar(1f, 90f - (sector + 0.5f) * 360f / _layout.Sectors);
@@ -74,6 +87,18 @@ namespace EyeMaze
             float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
+            if (ShootsOutward(sourceRing))
+            {
+                // 가운데를 지나지 않고 자기보다 바깥 고리만 차례로 지난다.
+                for (int ring = sourceRing - 1; ring >= 0; ring--)
+                {
+                    if (visible && HasDeflector && AtDeflector(maze, ring, sector, halfWidth))
+                        return TraceBend(maze, origin, halfWidth, goalRadius);
+                    if (Blocked(maze, ring, sector, halfWidth))
+                        return new IrisBeamPath(origin, direction * maze.RingMidRadius(ring));
+                }
+                return new IrisBeamPath(origin, direction * goalRadius, HasPrism ? -1 : TargetAt(sector));
+            }
             for (int ring = sourceRing + 1; ring < _layout.RingCount; ring++)
             {
                 if (visible && HasPrism && ring == PrismRing &&
@@ -108,6 +133,66 @@ namespace EyeMaze
             int target = TargetAt(sector) == branch ? branch : -1;
             IrisBeamPath path = TraceExit(maze, source.End, Direction(sector) * goalRadius, target, halfWidth, out bool deflected);
             return deflected ? TraceBend(maze, source.End, halfWidth, goalRadius, branch) : path;
+        }
+
+        /// <summary>index번 표적에 필요한 빛의 색을 반환한다.</summary>
+        internal IrisColor GoalColor(int index) => index < _goalColors.Length ? _goalColors[index] : IrisColor.White;
+
+        /// <summary>흰빛이 지나간 길 path를 렌즈마다 끊어 색과 함께 pieces에 더한다. 마지막 색이 표적과 다르면 표적을 끈 길을 반환한다.</summary>
+        internal IrisBeamPath Dye(IrisDial maze, IrisBeamPath path, float halfWidth, List<IrisBeamPiece> pieces)
+        {
+            int first = pieces.Count;
+            IrisColor color = IrisColor.White;
+            if (path.Bend.HasValue) color = DyeLine(maze, path.Origin, path.Bend.Value, color, halfWidth, pieces);
+            color = DyeLine(maze, path.Bend ?? path.Origin, path.End, color, halfWidth, pieces);
+            if (path.Target < 0) return path;
+            if (GoalColor(path.Target) == color)
+            {
+                for (int i = first; i < pieces.Count; i++) pieces[i] = new IrisBeamPiece(pieces[i].From, pieces[i].To, pieces[i].Color, true);
+                return path;
+            }
+            return new IrisBeamPath(path.Origin, path.End, -1, path.Bend, path.Split);
+        }
+
+        /// <summary>from에서 to까지 곧은 빛이 만나는 렌즈를 가까운 순서로 찾아 토막을 pieces에 더하고 마지막 색을 반환한다.</summary>
+        private IrisColor DyeLine(IrisDial maze, Vector2 from, Vector2 to, IrisColor color, float halfWidth, List<IrisBeamPiece> pieces)
+        {
+            const float GAP = 0.0001f;
+            float length = Vector2.Distance(from, to);
+            Vector2 direction = (to - from) / Mathf.Max(length, GAP);
+            float projection = Vector2.Dot(from, direction);
+            float passed = 0f;
+            while (true)
+            {
+                float nearest = length - GAP;
+                IrisLens next = null;
+                foreach (IrisLens lens in _lenses)
+                {
+                    float radius = maze.RingMidRadius(lens.Ring);
+                    float discriminant = projection * projection + radius * radius - from.sqrMagnitude;
+                    if (discriminant < 0f) continue;
+                    float offset = Mathf.Sqrt(discriminant);
+                    for (int side = -1; side <= 1; side += 2)
+                    {
+                        float distance = -projection + side * offset;
+                        if (distance <= passed + GAP || distance >= nearest) continue;
+                        Vector2 point = from + direction * distance;
+                        float sector = Mathf.Atan2(point.x, point.y) * Mathf.Rad2Deg * _layout.Sectors / 360f - 0.5f;
+                        if (Distance(sector, lens.Sector + maze.ShownTurn(lens.Ring)) > halfWidth) continue;
+                        nearest = distance;
+                        next = lens;
+                    }
+                }
+                Vector2 start = from + direction * passed;
+                if (next == null)
+                {
+                    pieces.Add(new IrisBeamPiece(start, to, color));
+                    return color;
+                }
+                pieces.Add(new IrisBeamPiece(start, from + direction * nearest, color));
+                color = next.Color;
+                passed = nearest;
+            }
         }
 
         /// <summary>origin에서 굴절 벽을 거친 경로를 반환한다. 프리즘 판에서는 branch와 같은 색 표적만 켠다.</summary>

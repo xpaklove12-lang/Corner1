@@ -191,5 +191,13 @@ namespace EyeMaze
         DispatchL5,
         /// <summary>출동 장면 L8의 현장 소리. 철길 옆 야외, 진흙땅</summary>
         DispatchL8,
+        /// <summary>수사실 자리: 수정체를 받기 전에 옵토그래퍼로 다가가 조리개가 다 열리고 안내 글이 드러난다</summary>
+        LensEmpty,
+        /// <summary>수사실 자리: 옵토그래퍼에서 물러나며 열려 있던 조리개가 닫힌다</summary>
+        ScopeClose,
+        /// <summary>수사 사진 창: 새로 받은 사진의 어긋난 숫자 줄이 미끄러져 와 제자리에 붙는다</summary>
+        PhotoAlign,
+        /// <summary>수사 제외 장면: 손이 기록철을 끌고 나가고 볼펜이 남은 뒤 문이 닫힐 때까지의 소리</summary>
+        CaseTaken,
     }
 }

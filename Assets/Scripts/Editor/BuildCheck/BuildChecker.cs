@@ -20,7 +20,7 @@ using Object = UnityEngine.Object;
 namespace EyeMaze.EditorTools
 {
     /// <summary>
-    /// 게임을 켜지 않고 빌드에 들어갈 씬, 연결, 소리, 번역을 검사해 문제 목록을 만든다. 씬과 에셋은 읽기만 하고 바꾸지 않는다.
+    /// 게임을 켜지 않고 빌드에 들어갈 씬, 연결, 소리, 번역, 눈 퍼즐을 검사해 문제 목록을 만든다. 씬과 에셋은 읽기만 하고 바꾸지 않는다.
     /// </summary>
     internal sealed class BuildChecker
     {
@@ -173,7 +173,26 @@ namespace EyeMaze.EditorTools
             {
                 if (!path.StartsWith("Assets/", StringComparison.Ordinal)) continue;
                 if (path.EndsWith(".prefab", StringComparison.Ordinal)) CheckObject(AssetDatabase.LoadAssetAtPath<GameObject>(path), path);
-                else if (path.EndsWith(".asset", StringComparison.Ordinal) && AssetDatabase.LoadMainAssetAtPath(path) is ScriptableObject data) CheckLinks(data, data.name, path);
+                else if (path.EndsWith(".asset", StringComparison.Ordinal) && AssetDatabase.LoadMainAssetAtPath(path) is ScriptableObject data)
+                {
+                    CheckLinks(data, data.name, path);
+                    if (data is CaseDay day) CheckPuzzles(day, path);
+                }
+            }
+        }
+
+        /// <summary>
+        /// 사건의 눈 퍼즐 가운데 게임에서 푸는 판을 모두 돌려 보고 풀 수 없는 판과 시작부터 풀린 판을 찾는다.
+        /// day와 path(들어 있는 파일)를 사용하며, _issues를 바꾼다.
+        /// </summary>
+        private void CheckPuzzles(CaseDay day, string path)
+        {
+            foreach (IrisPuzzleResult result in IrisPuzzleResult.Check(day, true))
+            {
+                if (result.Problem == null) continue;
+                string message = day.name + "의 눈 퍼즐 " + (result.Plate + 1) + "번 판: " + result.Problem + " EyeMaze/눈 퍼즐 편집기에서 고쳐 주세요.";
+                if (result.Blocked) Error(message, path);
+                else Warn(message, path);
             }
         }
 

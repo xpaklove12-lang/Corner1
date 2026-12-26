@@ -260,6 +260,22 @@ MonoBehaviour:
     m_Key: case.identity.few
     m_Metadata:
       m_Items: []
+  - m_Id: 264792596443136
+    m_Key: case.identity.rejected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 267948852146176
+    m_Key: case.identity.nobody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 315678253281280
+    m_Key: case.saver.login
+    m_Metadata:
+      m_Items: []
+  - m_Id: 330549107781632
+    m_Key: case.saver.date
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

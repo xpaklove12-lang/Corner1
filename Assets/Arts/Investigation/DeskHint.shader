@@ -4,8 +4,6 @@ Shader "Investigation/DeskHint"
     {
         _MainTex ("Silhouette", 2D) = "white" {}
         _Tint ("Outline", Color) = (1,1,1,1)
-        _GlintColor ("Glint", Color) = (1,.9955913,.9593466,1)
-        _Sweep ("Sweep", Float) = 0
         _Edge ("Edge", Vector) = (0,0,0,1)
     }
     SubShader
@@ -25,9 +23,7 @@ Shader "Investigation/DeskHint"
 
             sampler2D _MainTex;
             float4 _Edge;
-            float _Sweep;
             fixed4 _Tint;
-            fixed4 _GlintColor;
             struct Output { float4 pos : SV_POSITION; float4 screen : TEXCOORD0; };
 
             Output vert(appdata_base v)
@@ -48,10 +44,7 @@ Shader "Investigation/DeskHint"
                                   min(tex2D(_MainTex, uv + delta * float2(0,1)).a,
                                       tex2D(_MainTex, uv - delta * float2(0,1)).a));
                 float rim = saturate(inside - inner);
-                if (_Sweep < -1) return fixed4(_Tint.rgb, rim * _Tint.a);
-                float stripe = abs(uv.x - uv.y * .28 - _Sweep) / _Edge.z;
-                float light = 1 - smoothstep(0, .7, stripe);
-                return fixed4(_GlintColor.rgb, _GlintColor.a * light * _Edge.w * (inside * .01 + rim * .03));
+                return fixed4(_Tint.rgb, rim * _Tint.a);
             }
             ENDCG
         }

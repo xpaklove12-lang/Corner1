@@ -33,6 +33,7 @@
 {4d15844b-3f1f-4ce2-bf08-16a69ef149eb} event:/AMB/ScopeTone
 {08824820-c246-461a-8f00-55d96b4f66b2} event:/BGM/Investigation
 {3b29da2f-39f3-45a3-a965-89de4ca5a399} event:/BGM/Office
+{6ebfba27-9438-4fe7-bf29-561744242d62} event:/SFX/CaseTaken
 {8bc6f4cf-52b8-49a9-85a8-25b45915c0c5} event:/SFX/DispatchB2
 {49f21d8b-07e5-49c4-a5ea-629695478332} event:/SFX/DispatchB3
 {34ca0120-2d02-4bd9-b457-85d4105840b2} event:/SFX/DispatchB5
@@ -48,7 +49,10 @@
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
 {ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus
+{6f15ad98-3186-420d-8f41-bd09ac12631d} event:/SFX/LensEmpty
 {8a48e3ff-3913-45dd-94bd-8ee1996d9308} event:/SFX/LightFlicker
+{69714c7d-c53e-437c-8963-84e2969e4a86} event:/SFX/PhotoAlign
+{b13e3026-bd38-4af5-9818-6f2cf5853b14} event:/SFX/ScopeClose
 {2833d33f-3ec8-40f5-bff8-0cbc426c5675} event:/SFX/ScopeDeflect
 {3756e384-5430-42f7-a166-fbdb5b0a1327} event:/SFX/ScopeOpen
 {73fe6e55-40b4-4939-90d7-29f07fbef681} event:/SFX/ScopePrismSplit

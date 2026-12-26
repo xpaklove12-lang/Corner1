@@ -32,6 +32,7 @@ namespace EyeMaze
         private Quaternion _startRotation;
         private float _startFov;
         private bool _approachLens;
+        private bool _approachEmpty;
 
         [Header("장비와 CRT 표시부")]
         [SerializeField] private RectTransform _screen;
@@ -41,6 +42,7 @@ namespace EyeMaze
         [SerializeField] private GraphicRaycaster _screenInput;
         [SerializeField] private GameObject _screenPreview;
         [SerializeField] private OptographerAperture _aperture = new OptographerAperture();
+        [SerializeField] private LensNotice _notice;
 
         [Header("책상 조작 안내")]
         [SerializeField] private DeskHighlightSettings _highlights;
@@ -55,7 +57,6 @@ namespace EyeMaze
         private CrtDisplay _glass;
         [System.NonSerialized] private MeshFilter[] _monitorParts;
         private readonly DeskProjection _projection = new();
-        private float _hintTime;
 
         [Header("수사 단말")]
         [SerializeField] private CaseDesktop _desktop;
@@ -66,6 +67,8 @@ namespace EyeMaze
         internal bool DesktopReady => _screenInput.enabled;
         // 자리에 가만히 앉아 책상을 보고 있는지 알려 주는 프로퍼티 추가
         internal bool AtSeat => _current == View.Seat && _destination == View.Seat;
+        // 렌즈로 다가가기 시작한 때부터 판독과 기억 장면이 끝날 때까지인지 알려 주는 프로퍼티 추가
+        internal bool Reading => _puzzle.Busy || (_approachLens && _current != _destination);
 
         void Awake()
         {
@@ -174,7 +177,6 @@ namespace EyeMaze
             _pointer.OverDeskTarget = false;
             _lensHint.Hide();
             _monitorHint.Hide();
-            _hintTime = 0f;
         }
 
         /// <summary>인계 완료 여부 ready와 시점, 마우스 위치, Alt 입력에 따라 현재 조작할 수 있는 표면만 표시한다.</summary>
@@ -198,22 +200,17 @@ namespace EyeMaze
             bool lensHover = lens && LensHit(point, !seat) && inside && !monitorHover;
             _pointer.OverDeskTarget = monitorHover || lensHover;
 
-            _hintTime = Mathf.Repeat(_hintTime + Time.unscaledDeltaTime, _highlights.Interval);
-            float duration = _highlights.Duration;
             _highlights.ApplyStyle(_monitorHint, monitorHover);
-            _monitorHint.Show(all || monitorHover ? _connect : null, "수사 단말기 · 사용하기", _hintTime / duration, _projection);
+            _monitorHint.Show(all || monitorHover ? _connect : null, "수사 단말기 · 사용하기", _projection);
             if (!lens)
             {
                 _lensHint.Hide();
                 return;
             }
             LocalizedString action = seat ? _approach : _reader.Reading ? _result : _inspect;
-            float phase = Mathf.Repeat(_hintTime + _highlights.Interval * .5f, _highlights.Interval);
             string fallback = seat ? "옵토그래퍼 · 다가가기" : _reader.Reading ? "판독 결과 · 열기" : "렌즈 · 들여다보기";
-            // 수정체 파일을 받기 전이나 다 판독한 뒤에는 옵토그래퍼에 반사광을 주지 않아 모니터로 눈이 가게 한다.
-            bool work = ready && (_reader.Reading || _reader.HasPlates);
             _highlights.ApplyStyle(_lensHint, lensHover);
-            _lensHint.Show(all || lensHover ? action : null, fallback, work ? phase / duration : 1f, _projection);
+            _lensHint.Show(all || lensHover ? action : null, fallback, _projection);
         }
 
         /// <summary>목표 구도 view의 저장된 카메라 위치와 회전, 화면비를 반영한 화각을 반환한다.</summary>
@@ -231,7 +228,7 @@ namespace EyeMaze
             return (_seatPosition, _seatRotation, _seatFov);
         }
 
-        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 렌즈 접근 시 조리개까지 열린 뒤 입력을 허용한다.</summary>
+        /// <summary>저장된 이동 시간과 곡선으로 카메라를 이동하고 장비에 다가갈 때는 조리개까지 열린 뒤 입력을 허용한다. 판독할 수정체가 없으면 조리개에 맞춰 렌즈 안의 글과 불을 밝히고 다 열리면 안내음을 낸다.</summary>
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
@@ -243,14 +240,22 @@ namespace EyeMaze
                 _puzzle.Scope.FollowApproach(t);
                 arrived &= _aperture.Open(_elapsed, _moveTime);
             }
+            else if (_approachEmpty)
+            {
+                arrived &= _aperture.Open(_elapsed, _moveTime);
+                _notice.Light(_aperture.Progress, _aperture.Opening);
+            }
             else if (_destination == View.Monitor || _destination == View.Seat)
             {
                 _aperture.Close(t);
+                _notice.Fade(_aperture.Opening);
             }
             _lensCamera.transform.SetPositionAndRotation(Vector3.Lerp(_startPosition, to.position, t),
                 Quaternion.Slerp(_startRotation, to.rotation, t));
             _lensCamera.fieldOfView = Mathf.Lerp(_startFov, to.fov, t);
             if (!arrived) return;
+            // 조리개가 다 열려 안내 글이 드러난 순간에 안내음을 낸다.
+            if (_approachEmpty) GameSound.Play(SoundCue.LensEmpty);
             _current = _destination;
             if (_current == View.Monitor) _desktop.OpenMonitor();
             else EnableControls(_current != View.Seat);
@@ -287,12 +292,13 @@ namespace EyeMaze
             _browser.enabled = enabled;
         }
 
-        /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다.</summary>
+        /// <summary>목적지 destination을 지정하고 이동이 끝날 때까지 장비 조작을 잠근다. 장비로 다가갈 때는 수정체가 있는지에 따라 판독이나 렌즈 안 안내를 준비하고, 물러날 때는 조리개가 닫히는 소리를 낸다.</summary>
         private void MoveTo(View destination)
         {
             _approachLens = (_current == View.Seat || _current == View.Monitor) &&
                 (destination == View.Device || destination == View.Scope) &&
                 !_desktop.AwaitingHandover && _puzzle.CanStartReading;
+            _approachEmpty = _current == View.Seat && destination == View.Device && _desktop.AwaitingHandover;
             _startPosition = _lensCamera.transform.position;
             _startRotation = _lensCamera.transform.rotation;
             _startFov = _lensCamera.fieldOfView;
@@ -304,6 +310,17 @@ namespace EyeMaze
                 _puzzle.PrepareReading();
                 _aperture.Open(0f, _moveTime);
                 _puzzle.PlayScopeOpen();
+            }
+            else if (_approachEmpty)
+            {
+                _notice.Prepare();
+                _aperture.Open(0f, _moveTime);
+                GameSound.Play(SoundCue.ScopeOpen);
+            }
+            else if ((destination == View.Seat || destination == View.Monitor) && _aperture.Opening > 0f)
+            {
+                // 열려 있던 조리개가 닫힐 때만 닫히는 소리를 낸다.
+                GameSound.Play(SoundCue.ScopeClose);
             }
             if (_current == destination) EnableControls(destination == View.Device || destination == View.Scope);
         }
