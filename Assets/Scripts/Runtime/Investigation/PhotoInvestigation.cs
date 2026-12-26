@@ -71,6 +71,7 @@ namespace EyeMaze
         private int PhotoCount => _reader.Day.PhotoTotal;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
+        internal RectTransform ConfirmArea => (RectTransform)_confirm.transform;
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
         /// <summary>지도에 필요한 사진을 모두 받았는지. 지도를 함께 쓰는 날에는 모든 눈의 사진이 있어야 한다</summary>
         internal bool MapReady => MapReceived >= MapPhotoCount;

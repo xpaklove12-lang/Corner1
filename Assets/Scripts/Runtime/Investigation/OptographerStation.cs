@@ -42,6 +42,7 @@ namespace EyeMaze
         [SerializeField] private GraphicRaycaster _screenInput;
         [SerializeField] private GameObject _screenPreview;
         [SerializeField] private OptographerAperture _aperture = new OptographerAperture();
+        [SerializeField] private OptographerFans _fans = new OptographerFans();
         [SerializeField] private LensNotice _notice;
 
         [Header("책상 조작 안내")]
@@ -90,6 +91,7 @@ namespace EyeMaze
             // 카메라가 향하는 곳이 컴퓨터 화면, 확대한 렌즈, 장비 앞 가운데 어디인지 알려 방 소리와 음악의 크기를 맞춘다.
             InvestigationAmbience.Focus(_destination == View.Monitor, _puzzle.InScope, _destination == View.Device || _destination == View.Scope);
             if (OptionsWindow.BlocksInput) return;
+            _fans.Advance(_destination == View.Device || _destination == View.Scope, Time.unscaledDeltaTime);
             if (_current != _destination)
             {
                 MoveView();
@@ -190,7 +192,8 @@ namespace EyeMaze
             }
 
             bool seat = _current == View.Seat;
-            bool lens = seat || (ready && _lensInput.isActiveAndEnabled && (_reader.Reading || _puzzle.CanStartReading));
+            bool lens = seat || (ready && _lensInput.isActiveAndEnabled &&
+                (_reader.Reading || (!_puzzle.Finished && _puzzle.CanStartReading)));
             bool all = Keyboard.current != null && Keyboard.current.altKey.isPressed;
             Mouse mouse = Mouse.current;
             Vector2 point = mouse != null ? mouse.position.ReadValue() : Vector2.zero;

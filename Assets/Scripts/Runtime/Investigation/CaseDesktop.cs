@@ -153,7 +153,7 @@ namespace EyeMaze
                 return;
             }
             // 기억의 사진이 드러나는 동안에는 새 연락 알림을 멈춰 두고, 끝나면 이어서 올린다.
-            if (!_reader.ShowingGlimpse) _alert.Tick();
+            if (!_reader.ShowingGlimpse) _alert.Tick(ViewingPhotos ? _reader.ConfirmArea : null);
             RaisePressed();
             if (_volume.IsOpen && GameInputManager.EscapePressed)
             {

@@ -21,6 +21,7 @@ namespace EyeMaze
         [Tooltip("올라오거나 내려가는 데 걸리는 시간(초)")]
         [SerializeField, Min(.01f)] private float _slideSeconds = .25f;
         private Vector2 _rest;
+        private Vector2 _clipHome;
         private int _contact;
         private float _left;
         private float _raised;
@@ -39,6 +40,7 @@ namespace EyeMaze
         void Awake()
         {
             _rest = _window.anchoredPosition;
+            _clipHome = ((RectTransform)transform).anchoredPosition;
         }
 
         /// <summary>연락처 번호 contact와 이름 sender를 알림에 적고 남은 시간을 처음으로 돌린다. 이미 떠 있으면 내용만 바뀐다.</summary>
@@ -72,19 +74,33 @@ namespace EyeMaze
             _count.text = count.ToString();
         }
 
-        /// <summary>컴퓨터를 보는 동안 알림을 올리고, 정한 시간이 지나면 내려서 감춘다.</summary>
-        internal void Tick()
+        /// <summary>사진 창의 진행 단추 action을 피해 알림을 올리고, 표시 시간이 지나면 내려서 감춘다.</summary>
+        internal void Tick(RectTransform action)
         {
             if (!_window.gameObject.activeSelf) return;
             if (_raised >= 1f) _left -= Time.unscaledDeltaTime;
             _raised = Mathf.MoveTowards(_raised, _left > 0f ? 1f : 0f, Time.unscaledDeltaTime / _slideSeconds);
-            Place();
+            Place(action);
             if (_left <= 0f && _raised <= 0f) Hide();
         }
 
-        /// <summary>올라온 비율에 맞춰 알림 창을 작업 표시줄 뒤와 제자리 사이에 놓는다.</summary>
-        private void Place() =>
+        /// <summary>진행 단추 action이 알림의 이동 경로에 있으면 그 왼쪽으로 비켜서 현재 높이에 알림을 놓는다.</summary>
+        private void Place(RectTransform action = null)
+        {
+            RectTransform clip = (RectTransform)transform;
+            Vector2 position = _clipHome;
+            if (action && action.gameObject.activeInHierarchy)
+            {
+                // 창과 함께 가림 영역을 옮겨 알림 본문이 잘리지 않게 한다.
+                Rect area = clip.rect;
+                area.position += (Vector2)clip.localPosition - clip.anchoredPosition + _clipHome;
+                Bounds button = RectTransformUtility.CalculateRelativeRectTransformBounds(clip.parent, action);
+                if (area.Overlaps(new Rect(button.min, button.size)))
+                    position.x -= area.xMax - button.min.x;
+            }
+            clip.anchoredPosition = position;
             _window.anchoredPosition = _rest + Vector2.down * ((1f - _raised) * (_window.rect.height + _rest.y));
+        }
 
         /// <summary>알림을 누르면 알림을 감추고 보낸 사람의 대화를 연다.</summary>
         public void Press()

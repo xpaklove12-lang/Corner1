@@ -107,6 +107,7 @@ flowchart TD
 
 ### 구성
 
+- 인트로와 타이틀의 FMOD Studio Listener는 공용 `Assets/Prefabs/Core/MainCamera.prefab`에 있다. 수사실은 씬의 시스템 오브젝트에 있는 리스너를 사용한다. 각 씬에서 하나만 활성화한다.
 - FMOD Studio 프로젝트는 `FMOD/Epic3Audio/`(FMOD Studio 2.04.00), 뱅크 빌드는 `FMOD/Epic3Audio/Build/`이고, Unity 설정은 `Assets/Resources/FMOD/FMODStudioSettings.asset`이 이 프로젝트를 가리킨다.
 - 이벤트는 `event:/AMB/…`(깔리는 소리), `event:/BGM/…`(음악), `event:/SFX/…`(효과음), `event:/UI/…`(화면 조작 소리)로 나누고, 같은 이름의 버스로 나간다. 음악은 Music 뱅크, 나머지는 SFX 뱅크에 넣는다.
 - 소리 크기는 FMOD VCA(`vca:/Master`, `vca:/BGM`, `vca:/SFX`, `vca:/UI`, `vca:/AMB`)로 조절한다. 각 버스는 같은 이름의 VCA와 Master VCA에 걸려 있다. 효과음 값은 SFX와 UI VCA에 함께 넣는다.
