@@ -246,12 +246,18 @@ namespace EyeMaze
         /// <summary>방금 받은 사진을 컴퓨터의 사진 창에 표시하고 판독 대기 상태로 바꾼다.</summary>
         internal void Begin()
         {
+            Arrive();
+            OpenResult();
+        }
+
+        /// <summary>방금 받은 사진을 판독 대기 상태로 바꾸고 도착한 소리를 낸다. 사진 창은 컴퓨터 앞에 도착할 때 열린다.</summary>
+        internal void Arrive()
+        {
             Now.View = View.Fragment;
             Now.KeptCount = 0;
             _status.text = _textRecover.GetLocalizedString();
             // 판독 결과가 컴퓨터에 도착하는 순간의 소리를 낸다.
             GameSound.Play(SoundCue.EvidenceArrive);
-            OpenResult();
         }
 
         // 사진이 다 되살아난 뒤에 받았다는 글을 보이는 메서드 추가

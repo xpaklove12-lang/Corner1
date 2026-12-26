@@ -33,6 +33,7 @@ namespace EyeMaze
         [Tooltip("줄이 옆으로 어긋나는 폭과 맞물릴 때의 번쩍임, 처음 숫자의 밝기를 함께 조절하는 세기")]
         [SerializeField, Range(.1f, 1f)] private float _slideStrength = .7f;
         [SerializeField, Min(.1f)] private float _traceSeconds = .65f;
+        private CaseDay _loaded;
         private Vector2[] _points;
         private string _shown;
         private int _index = -1;
@@ -63,6 +64,7 @@ namespace EyeMaze
         /// <summary>지금 보는 사건의 사진 자리와 사진 일람을 채운다.</summary>
         private void LoadCase()
         {
+            _loaded = _reader.Day;
             _points = new Vector2[Frames.Length];
             int index = 0;
             int total = _reader.Day.PhotoTotal;
@@ -100,6 +102,8 @@ namespace EyeMaze
 
         void LateUpdate()
         {
+            // 다음 날로 넘어가는 동안에는 날짜가 먼저 바뀌므로 채워 둔 사건이 아니면 그리지 않는다.
+            if (_reader.Day != _loaded) return;
             string flag = _reader.DisplayFlag;
             if (flag == null && _shown != null) LookAway();
             else if (flag != _shown) Display(flag);

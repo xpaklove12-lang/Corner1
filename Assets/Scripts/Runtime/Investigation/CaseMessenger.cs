@@ -233,6 +233,12 @@ namespace EyeMaze
         private void MarkRead()
         {
             _desktop.Alert.Hide();
+            // 보고 있는 대화는 이름을 누르지 않아도 새 연락 표시를 끈다.
+            if (Current.FirstMessageUnread)
+            {
+                Current.FirstMessageUnread = false;
+                _names[_contact].color = Current.NameColor;
+            }
             if (Current.Unread == 0) return;
             Current.Unread = 0;
             RefreshContacts();

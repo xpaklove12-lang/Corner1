@@ -198,6 +198,18 @@ namespace EyeMaze
             _glimpse.Play(_photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1));
         }
 
+        /// <summary>
+        /// 사진을 받고 기억을 다 보기 전에 컴퓨터로 가면 남은 기억을 건너뛰고 사진 창에서 이어서 읽게 한다.
+        /// 지금 판의 수신 상태를 사용하며, 기억을 본 것으로 적고 판독 대기 상태로 바꾼다.
+        /// </summary>
+        internal void PassToComputer()
+        {
+            if (!Now.Solved || !Now.Received || Now.Recovering || Finished) return;
+            if (AwaitingMemory) _glimpse.RestoreSound();
+            Now.Glimpsed = Now.Recovering = true;
+            _reader.Arrive();
+        }
+
         void Update()
         {
             if (OptionsWindow.BlocksInput) return;
