@@ -396,6 +396,22 @@ MonoBehaviour:
     m_Localized: "\u5019\u88DC\u304C\u591A\u3059\u304E\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 188871687909376
+    m_Localized: "\u6240\u6301\u54C1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852416
+    m_Localized: "\u6240\u6301\u54C1.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852417
+    m_Localized: "\u8868\u3092\u898B\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852418
+    m_Localized: "\u88CF\u3092\u898B\u308B"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

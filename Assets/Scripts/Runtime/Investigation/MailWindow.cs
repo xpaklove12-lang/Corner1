@@ -33,14 +33,20 @@ namespace EyeMaze
 
         [Header("목록")]
         [SerializeField] private DesktopWindow _window;
+        [Tooltip("빈 편지 줄만큼 목록을 줄이고 본문을 넓힌다.")]
+        [SerializeField] private bool _fitListToMail;
+        [SerializeField] private RectTransform _list;
         [Tooltip("위에서 아래 순서. 편지가 줄보다 많으면 오래된 것부터 보이지 않는다")]
         [SerializeField] private Row[] _rows;
         [SerializeField] private Sprite _unread;
         [SerializeField] private Sprite _read;
         [SerializeField] private Color _selectedBack = new Color32(0, 0, 128, 255);
         [SerializeField] private Color _selectedText = Color.white;
+        private float _collapsedHeight;
 
         [Header("본문")]
+        [SerializeField] private RectTransform _border;
+        [SerializeField] private RectTransform _paper;
         [SerializeField] private TMP_Text _body;
 
         [Header("새 편지 표시")]
@@ -80,6 +86,7 @@ namespace EyeMaze
         /// <summary>목록과 본문을 현재 언어로 다시 적는다.</summary>
         internal void Refresh()
         {
+            FitList();
             for (int i = 0; i < _rows.Length; i++)
             {
                 _rows[i].Button.gameObject.SetActive(i < _mails.Count);
@@ -88,6 +95,22 @@ namespace EyeMaze
             (CaseDay from, CaseDay.Mail shown) = _mails[_selected];
             _body.text = from.Text(shown.Body);
             _badge.SetActive(_mails.Any(item => !_opened.Contains(item.mail)));
+        }
+
+        /// <summary>받은 편지 수와 줄 간격으로 빈 줄 높이를 구해 목록 아래와 본문 위 경계를 함께 옮긴다.</summary>
+        private void FitList()
+        {
+            if (!_fitListToMail || _rows.Length < 2) return;
+
+            float spacing = _rows[0].Back.rectTransform.anchoredPosition.y - _rows[1].Back.rectTransform.anchoredPosition.y;
+            float height = Mathf.Max(0, _rows.Length - _mails.Count) * spacing;
+            if (height == _collapsedHeight) return;
+
+            Vector2 change = Vector2.up * (height - _collapsedHeight);
+            _list.offsetMin += change;
+            _border.offsetMax += change;
+            _paper.offsetMax += change;
+            _collapsedHeight = height;
         }
 
         /// <summary>목록의 줄 row에 순서 index의 편지를 적는다. 읽은 편지는 봉투가 열려 있고, 고른 편지는 바탕이 짙다.</summary>

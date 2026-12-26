@@ -1466,6 +1466,7 @@ GameObject:
   - component: {fileID: 16101670225967753}
   - component: {fileID: 3434133798677665745}
   - component: {fileID: 9104634923451132467}
+  - component: {fileID: 7188121032520643285}
   m_Layer: 5
   m_Name: "\uAE30\uB85D \uC5F4\uB78C"
   m_TagString: Untagged
@@ -1567,6 +1568,49 @@ MonoBehaviour:
   _taskName: {fileID: 0}
   _pressedFrame: {fileID: 21300000, guid: 01ba62560494c934fbbb7761d20b1f0e, type: 3}
   _raisedFrame: {fileID: 21300000, guid: 958a9936419d9814bbd44e47b95c7248, type: 3}
+--- !u!114 &7188121032520643285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8298678430028603966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149698901e22434b95449ea78c63750c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CompactWindowLayout
+  _compactBelow: {x: 690, y: 450}
+  _hide:
+  - {fileID: 5228489728431301693}
+  _adjustments:
+  - _target: {fileID: 5557842615680503732}
+    _offsetMin: {x: -24, y: 0}
+    _offsetMax: {x: 0, y: 0}
+  - _target: {fileID: 2644208027345140398}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 1174126481810257120}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 7637094665121641}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 169059882014482911}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 202934128666975167}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 7648152635821982429}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 4899723187968723272}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
+  - _target: {fileID: 2057629700189454162}
+    _offsetMin: {x: -9, y: 0}
+    _offsetMax: {x: 9, y: 0}
 --- !u!1 &8362056669297216902
 GameObject:
   m_ObjectHideFlags: 0

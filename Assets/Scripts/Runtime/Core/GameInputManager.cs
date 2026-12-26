@@ -22,12 +22,14 @@ namespace EyeMaze
             Gamepad.current?.buttonSouth.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true;
 
         internal static bool TogglePhotosPressed => Pressed(Key.Tab);
+        internal static bool ToggleComparisonPressed => Pressed(Key.F3);
         // 화면 보호기는 키보드의 아무 키나 받는다.
         internal static bool AnyKeyPressed => Keyboard.current?.anyKey.wasPressedThisFrame == true;
         internal static bool PreviousRecordPressed => Pressed(Key.A) || Pressed(Key.LeftArrow);
         internal static bool NextRecordPressed => Pressed(Key.D) || Pressed(Key.RightArrow);
         internal static bool PreviousChatPressed => Pressed(Key.LeftArrow);
 
+        internal static bool ErasePressed => Pressed(Key.Backspace);
         internal static bool ResetPlatePressed => Pressed(Key.R);
         internal static bool TurnKeysHeld => Held(TURN_LEFT) || Held(TURN_RIGHT);
         internal static bool SelectInnerPressed => Pressed(Key.W) || Pressed(Key.UpArrow);
@@ -58,6 +60,21 @@ namespace EyeMaze
             if (!Pressed(Key.Enter) && !Pressed(Key.NumpadEnter)) return false;
             _confirmedFrame = Time.frameCount;
             return true;
+        }
+
+        /// <summary>
+        /// 이번 프레임에 누른 숫자 키를 읽는다.
+        /// 윗줄과 숫자패드를 사용하며, digit에 0에서 9 사이의 숫자를 넣고 눌렀으면 true를 반환한다.
+        /// </summary>
+        internal static bool TryReadDigit(out int digit)
+        {
+            for (digit = 0; digit <= 9; digit++)
+            {
+                // 윗줄 숫자 키는 1부터 9 다음에 0이 놓인다.
+                Key row = digit == 0 ? Key.Digit0 : Key.Digit1 + (digit - 1);
+                if (Pressed(row) || Pressed(Key.Numpad0 + digit)) return true;
+            }
+            return false;
         }
 
         /// <summary>제목 화면의 선택 항목에 기본 UI 제출이 받지 않는 숫자패드 Enter를 한 번 전달한다.</summary>

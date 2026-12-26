@@ -132,11 +132,6 @@ namespace EyeMaze
         [Tooltip("사진 기록과 출동 기록의 제목과 본문")]
         [SerializeField] private FlagDefinitions _records;
 
-        [Header("검안 기록")]
-        [SerializeField] private Sprite _examPaper;
-        [SerializeField] private Sprite _findingsPaper;
-        [SerializeField] private Sprite[] _findingPlates;
-
         [Header("같은 날의 다른 눈")]
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
         [SerializeField] private CaseDay[] _others = new CaseDay[0];
@@ -183,13 +178,14 @@ namespace EyeMaze
         [SerializeField] private Frame[] _frames;
 
         [Header("소지품")]
-        [Tooltip("검안서를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
+        [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
+        [Header("바탕 화면 추가 기능")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 소지품을 받은 뒤 바탕 화면에 더 나오는 기능. 소지품이 없는 날에는 나오지 않는다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private DesktopApps _apps;
+
         public string Number => _number;
-        internal Sprite ExamPaper => _examPaper;
-        internal Sprite FindingsPaper => _findingsPaper;
-        internal Sprite[] FindingPlates => _findingPlates;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
         public LocalizedString Date => _date;
         public LocalizedString ClockFormat => _clockFormat;
@@ -219,6 +215,7 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        internal DesktopApps Apps => _apps;
 
         void OnValidate()
         {

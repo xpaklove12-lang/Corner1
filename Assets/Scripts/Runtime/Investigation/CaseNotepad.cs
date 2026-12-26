@@ -29,48 +29,33 @@ namespace EyeMaze
             _close.onClick.AddListener(desktop.CloseWindow);
         }
 
-        /// <summary>파일 file의 이름을 제목줄에 표시하고 본문 body의 각 부분을 제목과 항목으로 나눠 메모장에 연다.</summary>
-        internal void Read(CaseFile file, string body)
+        /// <summary>파일 file의 제목과 본문을 메모장에 표시하고 접수기록에는 추가 내용 suffix를 붙인다.</summary>
+        internal void Read(CaseFile file, string suffix)
         {
             File = file;
             _window.RefreshTitle(file.ShortName);
             _title.text = file.Name;
-            bool external = file.Id == CaseFile.EXTERNAL;
-            if ((external || file.Id == CaseFile.AUTOPSY) && body.Contains("<line-height="))
-            {
-                _document.ShowText(body, external ? file.Case.FindingsPaper : file.Case.ExamPaper,
-                    external ? file.Case.FindingPlates : null);
-                return;
-            }
 
-            string[] sections = body.Split(new[] { "<page>" }, StringSplitOptions.None);
+            string[] sections = (file.Body + suffix).Split(new[] { "<page>" }, StringSplitOptions.None);
             for (int i = 0; i < sections.Length; i++)
-                sections[i] = FormatSection(sections[i], i == 0);
+                sections[i] = FormatSection(sections[i], i == 0, file.Id == CaseFile.AUTOPSY);
             _document.ShowText(string.Join("\n\n", sections));
         }
 
-        /// <summary>section의 첫 줄을 first에 따라 문서 제목 또는 소제목으로 강조하고 나머지 항목의 값이 같은 위치에서 시작하도록 정렬한다.</summary>
-        private static string FormatSection(string section, bool first)
+        /// <summary>section의 첫 줄을 first에 따라 제목 또는 소제목으로 강조하고 compact이면 단서 대조용으로 줄 간격을 좁힌 본문을 반환한다.</summary>
+        private static string FormatSection(string section, bool first, bool compact)
         {
             int end = section.IndexOf('\n');
             string heading = end < 0 ? section : section.Substring(0, end);
             string body = end < 0 ? "" : section.Substring(end).TrimStart('\r', '\n');
-            string title = first ? FormatTitle(heading) : $"<size=125%><b><color=#224D70>{heading}</color></b></size>";
+            string title = first
+                ? $"<size=145%><b><color=#172E4D>{heading}</color></b></size>"
+                : $"<size=125%><b><color=#224D70>{heading}</color></b></size>";
             if (body.Length == 0) return title;
 
-            // 검안서의 두 번째 항목과 다음 줄로 이어진 설명도 원래 열을 따라간다.
-            body = Regex.Replace(body, @"(?m)^([^\n<]+?)(?:<pos=110>| {3,}|　)", "<b><color=#304B60>$1</color></b> <pos=130>");
-            body = body.Replace("<pos=110>", "<pos=130>").Replace("<pos=300>", "  <pos=330><b><color=#304B60>")
-                .Replace("<pos=390>", "</color></b> <pos=445>");
+            body = Regex.Replace(body, @"(?m)^([^\n<]+?)(?: {3,}|　)", "<b><color=#304B60>$1</color></b> <pos=130>");
+            if (compact) return title + "\n<line-height=23>" + body + "</line-height>";
             return title + "\n<size=45%>\n</size>" + body;
-        }
-
-        /// <summary>첫 줄 heading의 제목을 크게 표시하고 검안서 번호가 있으면 같은 줄 오른쪽에 본문 크기로 배치한다.</summary>
-        private static string FormatTitle(string heading)
-        {
-            string[] parts = heading.Split(new[] { "<pos=365>" }, StringSplitOptions.None);
-            string title = $"<size=145%><b><color=#172E4D>{parts[0]}</color></b></size>";
-            return parts.Length == 1 ? title : title + $"  <pos=470><color=#455466>{parts[1]}</color>";
         }
     }
 }

@@ -321,9 +321,9 @@ RectTransform:
   m_Father: {fileID: 8608472688839841651}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 206, y: -38}
-  m_SizeDelta: {x: 395, y: 66}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: -38}
+  m_SizeDelta: {x: -17, y: 66}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1101092439918024154
 CanvasRenderer:
@@ -3227,7 +3227,7 @@ MonoBehaviour:
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 12
-  m_fontSizeMax: 19
+  m_fontSizeMax: 21
   m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 4096
@@ -7710,6 +7710,7 @@ GameObject:
   - component: {fileID: 6298261310506624613}
   - component: {fileID: 7290679995683696360}
   - component: {fileID: 579055465478955822}
+  - component: {fileID: 8365190742637284911}
   m_Layer: 5
   m_Name: "\uC218\uC0AC \uC0AC\uC9C4 \uBDF0\uC5B4"
   m_TagString: Untagged
@@ -7802,6 +7803,38 @@ MonoBehaviour:
   _taskName: {fileID: 0}
   _pressedFrame: {fileID: 21300000, guid: 01ba62560494c934fbbb7761d20b1f0e, type: 3}
   _raisedFrame: {fileID: 21300000, guid: 958a9936419d9814bbd44e47b95c7248, type: 3}
+--- !u!114 &8365190742637284911
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322467742102958434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149698901e22434b95449ea78c63750c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CompactWindowLayout
+  _compactBelow: {x: 1000, y: 0}
+  _hide:
+  - {fileID: 8189184431434596923}
+  - {fileID: 6898253147512667382}
+  _adjustments:
+  - _target: {fileID: 6999631826511352065}
+    _offsetMin: {x: -24, y: 0}
+    _offsetMax: {x: 0, y: 0}
+  - _target: {fileID: 6590610463014970596}
+    _offsetMin: {x: -5, y: -37}
+    _offsetMax: {x: 5, y: 34}
+  - _target: {fileID: 698928636650555533}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 84, y: 0}
+  - _target: {fileID: 9216657152716770626}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 84, y: 0}
+  - _target: {fileID: 8608472688839841651}
+    _offsetMin: {x: 84, y: 0}
+    _offsetMax: {x: -6, y: 0}
 --- !u!1 &3368917890546556762
 GameObject:
   m_ObjectHideFlags: 0
@@ -9787,8 +9820,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 815, y: -39}
-  m_SizeDelta: {x: 412, y: 76}
+  m_AnchoredPosition: {x: 809, y: -39}
+  m_SizeDelta: {x: 400, y: 76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6165961322833661287
 CanvasRenderer:
@@ -10270,7 +10303,7 @@ MonoBehaviour:
   m_fontWeight: 400
   m_enableAutoSizing: 1
   m_fontSizeMin: 13
-  m_fontSizeMax: 20
+  m_fontSizeMax: 23
   m_fontStyle: 1
   m_HorizontalAlignment: 1
   m_VerticalAlignment: 4096
@@ -33483,7 +33516,7 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 6092341544457237701}
-  _minimumSize: {x: 750, y: 0}
+  _minimumSize: {x: 760, y: 0}
   _content: {fileID: 4346448809194338580}
   _inside: 5
   _corner: 18

@@ -21,7 +21,7 @@ namespace EyeMaze
             graphic.SetVerticesDirty();
         }
 
-        /// <summary>원본 이미지의 정점 mesh를 행 높이에 맞춰 반복한다. 테두리가 있는 그림은 위아래 테두리 두께를 유지하고, 나머지는 여백까지 같은 비율로 줄인다.</summary>
+        /// <summary>원본 이미지의 정점 mesh를 행 높이에 맞춰 반복하고 단추의 위아래 테두리 두께를 유지한다.</summary>
         public override void ModifyMesh(VertexHelper mesh)
         {
             if (!IsActive()) return;
@@ -37,9 +37,10 @@ namespace EyeMaze
                 {
                     UIVertex vertex = _vertices[i];
                     float y = vertex.position.y;
-                    // 테두리가 없는 그림은 투명한 여백이 대화 길이만큼 늘어나지 않게 비율로 맞춘다.
-                    float offset = !sliced ? (y - rect.center.y) / rect.height * _height
-                        : y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
+                    // 단추의 테두리는 두께를 지키고 아이콘의 투명 여백은 행 높이에 비례해 줄인다.
+                    float offset = (Mathf.InverseLerp(rect.yMin, rect.yMax, y) - .5f) * _height;
+                    if (sliced)
+                        offset = y > rect.center.y ? _height * 0.5f + y - rect.yMax : -_height * 0.5f + y - rect.yMin;
                     vertex.position.y = rect.yMax - center + offset;
                     mesh.AddVert(vertex);
                     if (i % 3 == 2) mesh.AddTriangle(start + i - 2, start + i - 1, start + i);

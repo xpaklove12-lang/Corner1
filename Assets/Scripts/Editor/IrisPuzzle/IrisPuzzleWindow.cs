@@ -69,6 +69,8 @@ namespace EyeMaze.EditorTools
         private Vector2 _listScroll;
 
         private bool IsNew => _plate >= _day.Stages.Length;
+        /// <summary>표적 도구가 놓을 표적 번호. 더 놓을 수 있으면 새 번호이고, 아니면 자리를 옮길 표적이다.</summary>
+        private int NextGoal => _draft.HasGoalRoom ? _draft.Stage.Goals.Length : _goal;
 
         /// <summary>메뉴에서 창을 열고 처음이면 첫 사건의 첫 판을 불러온다.</summary>
         [MenuItem("EyeMaze/눈 퍼즐 편집기")]
@@ -644,7 +646,7 @@ namespace EyeMaze.EditorTools
                 if (_testing) return;
                 if (_corePicked) _canvas.SelectCore();
                 else if (_picked.HasValue) Outline(_picked.Value);
-                else if (Tools[_tool].piece == IrisPuzzlePiece.Goal) Outline(new IrisPuzzleSpot(IrisPuzzlePiece.Goal, IrisPuzzleSpot.GOALS, _draft.Stage.Goals[_goal]));
+                else if (Tools[_tool].piece == IrisPuzzlePiece.Goal && !_draft.HasGoalRoom) Outline(new IrisPuzzleSpot(IrisPuzzlePiece.Goal, IrisPuzzleSpot.GOALS, _draft.Stage.Goals[_goal]));
                 if (board.Contains(mouse)) refusal = DrawPreview(_canvas.ToBoard(mouse));
             });
             if (_testing) IrisPuzzleSkin.Frame(board, _dial.Complete ? IrisPuzzleSkin.Good : IrisPuzzleSkin.Line, 2f, 0f);
@@ -701,8 +703,8 @@ namespace EyeMaze.EditorTools
             }
             Vector2 center = _draft.Stage.Direction(shown) * radius;
             Vector2 exit = _draft.Stage.Direction(shown + _draft.ExitSide) * IrisDial.GOAL;
-            if (piece == IrisPuzzlePiece.Emitter) exit = _draft.Stage.ShootsOutward(ring) ? center * 2f : Vector2.zero;
-            _canvas.Ghost(_dial, piece, color, outer, radius, shown, IrisPainter.GoalHue(_draft.Stage, _goal, true), (exit - center).normalized);
+            if (piece == IrisPuzzlePiece.Emitter) exit = _draft.WillShootOutward(ring, _moving ? _picked : null) ? center * 2f : Vector2.zero;
+            _canvas.Ghost(_dial, piece, color, outer, radius, shown, IrisPainter.GoalHue(_draft.Stage, _moving ? _goal : NextGoal, true), (exit - center).normalized);
             return null;
         }
 
@@ -829,6 +831,7 @@ namespace EyeMaze.EditorTools
                 ShowNotification(new GUIContent(refusal), 1.5);
                 return;
             }
+            if (piece == IrisPuzzlePiece.Goal) _goal = NextGoal;
             _draft.Place(piece, ring, sector, _goal, color, outer);
             _picked = new IrisPuzzleSpot(piece, ring, sector);
             Rebuild();
@@ -853,7 +856,7 @@ namespace EyeMaze.EditorTools
             Rebuild();
         }
 
-        /// <summary>눈 좌표 point의 장치나 가운데 구슬을 지운다. 지울 수 없는 장치면 이유를 띄운다.</summary>
+        /// <summary>눈 좌표 point의 장치나 가운데 구슬을 지운다. 하나뿐인 발사점이나 표적이면 이유를 띄운다.</summary>
         private void Erase(Vector2 point)
         {
             if (_canvas.OnCore(point) && _draft.Stage.CoreColor != IrisColor.White)

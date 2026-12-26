@@ -1,0 +1,367 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Case04_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c1cf02e215a84c4183a2b9c5d7f46766, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 613100000000001
+    m_Localized: MMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000036
+    m_Localized: "Female, 50\u201357 by tooth wear"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000037
+    m_Localized: "Callus inside right index finger"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000038
+    m_Localized: "Watch mark on left wrist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000039
+    m_Localized: "Left fingertips cut, no stitch marks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000040
+    m_Localized: "No other marks on neck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000089
+    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden in an unused corner.\nBoth eyes are missing. Forensics will send the findings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000032
+    m_Localized: "We recovered the text on the scrap.\nIt looks like a phone number. The first digits are missing, so we couldn't trace it.\nI'm sending the Hwabong business directory in case it helps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000033
+    m_Localized: "Torn scrap of paper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000034
+    m_Localized: "\"7-3182\"\nFirst digits torn off. Blue border."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000035
+    m_Localized: "No writing.\nThe paper is stained with dried blood."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000002
+    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nAnother parcel arrived this morning."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000003
+    m_Localized: "How many this time?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000004
+    m_Localized: "One.\nIt doesn't belong to any of the previous victims."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000005
+    m_Localized: "Four days straight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000006
+    m_Localized: "Yes. Not a single day missed.\nAgain, we found nothing else in the parcel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000007
+    m_Localized: "How many photos?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000008
+    m_Localized: "Three.\nWe've also updated the missing persons list."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000009
+    m_Localized: "Send me the lens data."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000010
+    m_Localized: "Sending the lens file."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000011
+    m_Localized: "02-0115_Lens_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000012
+    m_Localized: "02-0115 / Dispatch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000013
+    m_Localized: "Victim 05"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000014
+    m_Localized: "Photo 01 / Ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000015
+    m_Localized: "Photo 02 / Audience seating"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000016
+    m_Localized: "Photo 03 / Projection equipment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000017
+    m_Localized: "The ticket booth is dark.\nI hold an envelope folded in half.\nIt says \"Pay slip enclosed.\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000018
+    m_Localized: "All the red seats are folded up.\nThe floor slopes down toward the front."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000019
+    m_Localized: "Light pours through a small rear window.\nI'm on the floor, still gripping the envelope."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000020
+    m_Localized: "Hwabong Cinema"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000021
+    m_Localized: "Closed for repairs, 0 staff / Films, ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000022
+    m_Localized: "Hwabong Film Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000023
+    m_Localized: "Weekends, 2 staff / Free screenings, film storage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000024
+    m_Localized: "Hwabong Drive-In"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000025
+    m_Localized: "Winter closure, 0 staff / Outdoor films, ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000026
+    m_Localized: "Station Video Rooms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000027
+    m_Localized: "2 shifts, 3 staff / Private video rooms, ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000028
+    m_Localized: "Hwabong Civic Hall"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000029
+    m_Localized: "Weekends, 3 staff / Stage plays, ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000030
+    m_Localized: "Hwabong Indoor Arena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000031
+    m_Localized: "Weekends, 4 staff / Sports events, ticket sales"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000041
+    m_Localized: "Cook"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000042
+    m_Localized: "Butcher"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000043
+    m_Localized: "Launderer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000044
+    m_Localized: "Kang Sunok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000045
+    m_Localized: "Left work Sunday afternoon. Daughter reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000046
+    m_Localized: "Gye Migyeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000047
+    m_Localized: "Sells meat at a supermarket. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000048
+    m_Localized: "Ko Yeongran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000049
+    m_Localized: "School cafeteria worker. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000050
+    m_Localized: "Kuk Yeongja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000051
+    m_Localized: "School security guard. Daughter reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000052
+    m_Localized: "Gil Hyeonu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000053
+    m_Localized: "Drives a delivery van. Mother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000054
+    m_Localized: "Na Byeongcheol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000055
+    m_Localized: "Works at a Chinese restaurant. Wife reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000056
+    m_Localized: "Maeng Sundeok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000057
+    m_Localized: "Market meat seller. Closed Sunday afternoon. Younger sibling reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000058
+    m_Localized: "Mo Jeongsun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000059
+    m_Localized: "Runs a snack bar. Son reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000060
+    m_Localized: "Mun Jeongae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000061
+    m_Localized: "Drives a tutoring center shuttle. Older sister reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000062
+    m_Localized: "Bang Insuk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000063
+    m_Localized: "Burned her arm while ironing. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000064
+    m_Localized: "Byeon Malsuk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000065
+    m_Localized: "Runs a local laundry. Younger sibling reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000066
+    m_Localized: "Seon Ujin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000067
+    m_Localized: "Repairs boilers on call. Wife reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000068
+    m_Localized: "So Byeongguk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000069
+    m_Localized: "Runs a butcher shop. Daughter reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000070
+    m_Localized: "Eom Gitae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000071
+    m_Localized: "Works at an industrial laundry. Older brother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000072
+    m_Localized: "Yeo Uncheol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000073
+    m_Localized: "Drives a company car. Wife reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000074
+    m_Localized: "Yu Jeongrye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000075
+    m_Localized: "Went out Sunday afternoon. Burn scar on neck. Son reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000076
+    m_Localized: "Eun Huijeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000077
+    m_Localized: "Department store guard. Had her appendix removed. Older sister reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000078
+    m_Localized: "Im Chunja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000079
+    m_Localized: "Left work late Sunday night. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000080
+    m_Localized: "Ji Okbun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000081
+    m_Localized: "Had shoulder surgery. Son reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000082
+    m_Localized: "Chae Sujin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000083
+    m_Localized: "Tattoo on her arm. Friend reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000084
+    m_Localized: "Pi Jaeman"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000085
+    m_Localized: "Works at a meatpacking plant. Wife reported."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

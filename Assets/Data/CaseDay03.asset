@@ -490,25 +490,6 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-  - _id: case.external
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
-      m_TableEntryReference:
-        m_KeyId: 384588322275328
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
-      m_TableEntryReference:
-        m_KeyId: 341576028893220
-        m_Key:
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
   - _id: case.belongings
     _title:
       m_TableReference:

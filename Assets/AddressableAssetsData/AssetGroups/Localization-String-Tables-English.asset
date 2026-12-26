@@ -33,6 +33,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - Locale-en
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: de806d5c614b4651b30ca4dac596a50f
+    m_Address: Case04_en
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 968a248e1d21404e9c400d58d3d93bb2
     m_Address: Desktop_en
     m_ReadOnly: 1

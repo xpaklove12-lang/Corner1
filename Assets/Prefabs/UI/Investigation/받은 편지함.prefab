@@ -4847,6 +4847,7 @@ GameObject:
   - component: {fileID: 3434133798677665745}
   - component: {fileID: 9104634923451132467}
   - component: {fileID: 3288189570778504250}
+  - component: {fileID: 7723671153427095209}
   m_Layer: 5
   m_Name: "\uBC1B\uC740 \uD3B8\uC9C0\uD568"
   m_TagString: Untagged
@@ -4953,6 +4954,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MailWindow
   _window: {fileID: 9104634923451132467}
+  _fitListToMail: 1
+  _list: {fileID: 7721478864575717646}
   _rows:
   - _button: {fileID: 7854978479706985534}
     _back: {fileID: 1539203634163089512}
@@ -4988,6 +4991,8 @@ MonoBehaviour:
   _read: {fileID: 21300000, guid: d7005dba799056d4f8fc4d2a1683aca0, type: 3}
   _selectedBack: {r: 0, g: 0, b: 0.5019608, a: 1}
   _selectedText: {r: 1, g: 1, b: 1, a: 1}
+  _border: {fileID: 6947340979526558893}
+  _paper: {fileID: 2467444712254229340}
   _body: {fileID: 1363357957101686655}
   _badge: {fileID: 0}
 --- !u!1 &8362056669297216902
@@ -5623,3 +5628,42 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7723671153427095209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8298678430028603966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149698901e22434b95449ea78c63750c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CompactWindowLayout
+  _compactBelow: {x: 700, y: 0}
+  _hide:
+  - {fileID: 7592565269187898161}
+  - {fileID: 7646249718839168767}
+  - {fileID: 5175452569089900451}
+  - {fileID: 1535877179261582147}
+  - {fileID: 9149154472320500707}
+  - {fileID: 5816338259843002692}
+  _adjustments:
+  - _target: {fileID: 4335147769853417318}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}
+  - _target: {fileID: 1072252268650339466}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}
+  - _target: {fileID: 3092091622839499089}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}
+  - _target: {fileID: 8500846929328647496}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}
+  - _target: {fileID: 9084343583682589025}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}
+  - _target: {fileID: 1455391454436516923}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: 160, y: 0}

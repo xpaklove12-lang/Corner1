@@ -88,14 +88,17 @@ namespace EyeMaze
                 Color hue = branch ? Spectrum(i - 1) : ray.Split ? Color.white : ray.Target >= 0 ? Connected : Miss;
                 if (branch && ray.Target < 0) hue.a *= 0.68f;
                 Vector2 ahead = ray.Origin.normalized * IrisDial.EMITTER_RADIUS;
-                Vector2 start = branch ? ray.Origin : stage.ShootsOutward(stage.HasPrism ? 0 : i) ? ray.Origin + ahead : ray.Origin - ahead;
+                Vector2 start = branch ? ray.Origin : stage.ShootsOutward(layout.Node(stage.HasPrism ? 0 : i).Ring) ? ray.Origin + ahead : ray.Origin - ahead;
                 if (ray.Bend.HasValue) Beam(start, ray.Bend.Value, hue);
                 Beam(ray.Bend ?? start, ray.End, hue);
                 if (!ray.Split && (ray.Target >= 0 || ray.End.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
                     Contact(ray.End, hue);
             }
             for (int i = 0; i < layout.NodeCount; i++)
-                Emitter(dial.Rays[i].Origin, i == selected, stage.ShootsOutward(i));
+            {
+                int ring = layout.Node(i).Ring;
+                Emitter(dial.Rays[i].Origin, ring == selected, stage.ShootsOutward(ring));
+            }
             if (stage.UsesColor)
                 foreach (IrisLens lens in stage.Lenses)
                     Marble(stage.Direction(lens.Sector + dial.ShownTurn(lens.Ring)) * dial.RingMidRadius(lens.Ring), lens.Color, lens.Outer);

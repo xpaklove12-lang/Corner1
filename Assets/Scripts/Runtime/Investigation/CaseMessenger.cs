@@ -90,6 +90,8 @@ namespace EyeMaze
         private readonly List<CaseFile> _documents = new List<CaseFile>();
 
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
+        /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
+        internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
@@ -260,9 +262,8 @@ namespace EyeMaze
             else if (!file.OwnedByCase)
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
-            if (file.Id == CaseFile.AUTOPSY)
-                SaveDocument(thread, FileOf(file.Case, CaseFile.EXTERNAL));
             _desktop.RefreshReceived();
+            _desktop.RefreshApps();
             if (Current == thread) _log.Show(thread.Messages);
         }
 
@@ -339,7 +340,7 @@ namespace EyeMaze
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
         internal void BringToFront() => _desktop.OpenMessenger();
 
-        /// <summary>감식반의 대화를 열고 수신이 끝나면 해당 지도에 속한 사건별 검안서와 외표 소견서를 저장한다.</summary>
+        /// <summary>감식반 대화를 열고 수신이 끝나면 현재 지도에서 발견한 사람마다 외표 소견을 포함한 검안 파일을 저장한다.</summary>
         internal void OfferAutopsy()
         {
             int lab = System.Array.IndexOf(_contacts, LAB);
@@ -362,7 +363,7 @@ namespace EyeMaze
             if (file.Id == CaseFile.SENT) Expect(_inboxNotices.Of(BelongingsCase(file.Case)), _inboxDelay);
         }
 
-        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안서를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
+        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
             CaseDay day = BelongingsCase(searched);
@@ -514,7 +515,7 @@ namespace EyeMaze
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
                 if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;
-                _desktop.Alert.Show(index, sender.GetLocalizedString());
+                _desktop.Alert.Show(index, sender);
             }, () =>
             {
                 thread.Pending--;

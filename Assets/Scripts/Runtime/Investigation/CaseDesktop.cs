@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,6 +15,17 @@ namespace EyeMaze
     [DefaultExecutionOrder(-50)]
     public sealed class CaseDesktop : MonoBehaviour
     {
+        /// <summary>날마다 골라 켜는 기능 하나와 그 기능을 여는 아이콘</summary>
+        [Serializable]
+        private sealed class AppIcon
+        {
+            [SerializeField] private DesktopApps _app;
+            [SerializeField] private GameObject _icon;
+
+            /// <summary>오늘 켜는 기능 apps에 이 기능이 있으면 아이콘을 보이고 없으면 숨긴다.</summary>
+            internal void Show(DesktopApps apps) => _icon.SetActive((apps & _app) != 0);
+        }
+
         private const string MAIL = "case.mail";
 
         [Header("현지화 문구")]
@@ -21,6 +33,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textPhotos;
         [SerializeField] private LocalizedString _textIdentity;
         [SerializeField] private LocalizedString _textIdentityRecord;
+        [SerializeField] private LocalizedString _textPhoneBook;
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -31,6 +44,7 @@ namespace EyeMaze
         [SerializeField] private DesktopVolume _volume;
         [Tooltip("하루를 시작할 때 바탕 화면을 덮는 화면 보호기")]
         [SerializeField] private ScreenSaver _saver;
+        private DesktopComparison _comparison;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
@@ -44,6 +58,9 @@ namespace EyeMaze
         [SerializeField] private MailWindow _mail;
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
+        [SerializeField] private PhoneBookWindow _phoneBook;
+        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 소지품을 받은 뒤에 나오는 아이콘")]
+        [SerializeField] private AppIcon[] _appIcons;
 
         [SerializeField] private TMP_Text _title;
         [SerializeField] private TMP_Text _body;
@@ -78,13 +95,15 @@ namespace EyeMaze
 
         void Awake()
         {
-            _windows.AddRange(new[] { _messengerWindow, _photoWindow, _identityWindow, _documentWindow, _mail.Window });
-            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
+            // 비교할 때 두 사람의 검안 파일을 같은 줄에서 읽도록 문서 창부터 등록한다.
             foreach (CaseNotepad pad in _notepads)
             {
                 pad.Bind(this);
                 _windows.Add(pad.Window);
             }
+            _windows.AddRange(new[] { _photoWindow, _identityWindow });
+            _windows.AddRange(_belongings.Select(belongings => belongings.Window));
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -93,6 +112,10 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            RefreshApps();
+            _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
+            _comparison.Bind(_windows);
+            _comparison.Button.onClick.AddListener(ToggleComparison);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -111,6 +134,13 @@ namespace EyeMaze
         {
             _terminal.transform.SetParent(screen, false);
             _terminal.SetActive(true);
+        }
+
+        /// <summary>오늘 켜는 추가 기능의 아이콘을 소지품을 받은 뒤에만 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        internal void RefreshApps()
+        {
+            DesktopApps apps = _messenger.BelongingsReceived ? _reader.Today.Apps : DesktopApps.None;
+            foreach (AppIcon icon in _appIcons) icon.Show(apps);
         }
 
         void Start()
@@ -166,6 +196,11 @@ namespace EyeMaze
                 HideMenu();
                 return;
             }
+            if (GameInputManager.ToggleComparisonPressed && !_reader.ShowingGlimpse)
+            {
+                ToggleComparison();
+                return;
+            }
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;
             if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
@@ -183,6 +218,7 @@ namespace EyeMaze
                 if (GameInputManager.TryConsumeConfirm())
                     _messenger.RevealIncoming();
             }
+            else if (Front == _phoneBook.Window) _phoneBook.HandleInput();
             // 인계 중에는 아이콘이나 알림을 눌러야 메신저가 열린다.
             else if (Front == null && !_handover.Pending && GameInputManager.TryConsumeConfirm()) Open(-1);
         }
@@ -194,10 +230,14 @@ namespace EyeMaze
         private void RefreshDesktopLabels()
         {
             RefreshClock();
+            _alert.RefreshLanguage();
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
+            _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
+            foreach (BelongingsWindow belongings in _belongings)
+                if (belongings.Window.IsOpen) belongings.Window.RefreshTitle(belongings.ShortName);
             _mail.Refresh();
             // 화면 보호기의 날짜를 현재 언어로 적는다.
             _saver.ShowDate(_reader.Today.StartTime);
@@ -266,11 +306,20 @@ namespace EyeMaze
             if (window != Front) Raise(window);
         }
 
+        /// <summary>단추나 단축키로 비교 배치를 전환하고 열린 메뉴와 단추 선택을 해제한다.</summary>
+        private void ToggleComparison()
+        {
+            HideMenu();
+            EventSystem.current.SetSelectedGameObject(null);
+            _comparison.Toggle();
+        }
+
         /// <summary>창 window를 다른 창 위로 옮긴다. 시작 메뉴와 새 연락 알림은 언제나 창보다 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
-            _shown.Remove(window);
+            bool alreadyShown = _shown.Remove(window);
             _shown.Add(window);
+            if (!alreadyShown) _comparison.Arrange();
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
@@ -351,6 +400,12 @@ namespace EyeMaze
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
         }
 
+        /// <summary>전화번호부 아이콘을 누르면 입력하던 번호와 결과를 그대로 둔 채 전화번호부 창을 맨 앞에 연다.</summary>
+        public void OpenPhoneBook()
+        {
+            ShowWindow(_phoneBook.Window, _textPhoneBook.GetLocalizedString());
+        }
+
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>
         private List<CaseFile> Files()
         {
@@ -399,13 +454,13 @@ namespace EyeMaze
             _messenger.NoteOpened(file);
         }
 
-        /// <summary>메모장 pad에 file을 표시하고 신원이 확인된 접수기록에만 눈 주인의 이름을 덧붙인다.</summary>
+        /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다.</summary>
         private void ReadFile(CaseNotepad pad, CaseFile file)
         {
-            string body = file.Body;
+            string suffix = "";
             if (file.Id == CaseFile.PROFILE && _identity.Confirmed)
-                body += "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
-            pad.Read(file, body);
+                suffix = "\n\n" + string.Format(_textIdentityRecord.GetLocalizedString(), _identity.OwnerName);
+            pad.Read(file, suffix);
         }
 
         /// <summary>문서 식별자 key로 그날의 공용 문서를 찾아 반환한다.</summary>
@@ -491,7 +546,7 @@ namespace EyeMaze
             if (close && window == _photoWindow) _reader.HideFiles();
             if (close) window.Close();
             else window.Minimize();
-            _shown.Remove(window);
+            if (_shown.Remove(window)) _comparison.Arrange();
             MarkFront();
         }
 

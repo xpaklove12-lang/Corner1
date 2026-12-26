@@ -74,6 +74,10 @@ namespace EyeMaze
         /// <summary>판을 풀어 사진을 받았고 아직 기억이 시작되지 않았는지</summary>
         private bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
 
+        void Awake() => Loc.LanguageChanged += RefreshStatus;
+
+        void OnDestroy() => Loc.LanguageChanged -= RefreshStatus;
+
         void OnEnable()
         {
             _enabledFrame = Time.frameCount;
@@ -126,7 +130,15 @@ namespace EyeMaze
             _dragging = false;
             if (Now.Dial == null) Restart();
             else _overlay.Show(Now.Dial);
-            _status.text = (_reader.Reading ? _textRecover : Now.Status).GetLocalizedString();
+            RefreshStatus();
+        }
+
+        /// <summary>현재 눈의 판독 여부와 저장한 단계 문구를 읽어 장비의 안내를 현재 언어로 표시한다.</summary>
+        private void RefreshStatus()
+        {
+            LocalizedString status = _reader.Reading ? _textRecover : Now.Status;
+            // 첫 판을 준비하기 전에는 표시할 안내가 없다.
+            if (status != null) _status.text = status.GetLocalizedString();
         }
 
         /// <summary>안내 문구 key를 지금 보는 눈의 안내로 기억하고 표시한다.</summary>

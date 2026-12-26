@@ -22,6 +22,7 @@ namespace EyeMaze
         [SerializeField, Min(.01f)] private float _slideSeconds = .25f;
         private Vector2 _rest;
         private int _contact;
+        private LocalizedString _sender;
         private float _left;
         private float _raised;
 
@@ -41,14 +42,21 @@ namespace EyeMaze
             _rest = _window.anchoredPosition;
         }
 
-        /// <summary>연락처 번호 contact와 이름 sender를 알림에 적고 남은 시간을 처음으로 돌린다. 이미 떠 있으면 내용만 바뀐다.</summary>
-        internal void Show(int contact, string sender)
+        /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다.</summary>
+        internal void Show(int contact, LocalizedString sender)
         {
             _contact = contact;
-            _message.text = string.Format(_textAlert.GetLocalizedString(), sender);
+            _sender = sender;
+            RefreshLanguage();
             _left = _seconds;
             Place();
             _window.gameObject.SetActive(true);
+        }
+
+        /// <summary>표시 중인 알림의 발신자와 안내 문구를 현재 언어로 다시 적고 남은 시간은 유지한다.</summary>
+        internal void RefreshLanguage()
+        {
+            if (_sender != null) _message.text = string.Format(_textAlert.GetLocalizedString(), _sender.GetLocalizedString());
         }
 
         void Update()
@@ -98,6 +106,7 @@ namespace EyeMaze
         /// <summary>알림만 바로 감춘다. 아이콘의 수는 그대로 둔다.</summary>
         public void Hide()
         {
+            _sender = null;
             _left = 0f;
             _raised = 0f;
             _window.gameObject.SetActive(false);

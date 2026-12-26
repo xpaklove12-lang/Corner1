@@ -1,8 +1,8 @@
 using System;
 
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -41,6 +41,9 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textBelongingsBack;
 
         [Header("물건 고르기")]
+        [SerializeField] private RectTransform _content;
+        [Tooltip("물건이 하나일 때 큰 그림과 설명에 돌려줄 선택 칸의 폭. 0이면 접지 않는다.")]
+        [SerializeField, Min(0f)] private float _singleItemExpansion;
         [Tooltip("위에서부터 물건 순서대로 놓은 칸")]
         [SerializeField] private Slot[] _slots;
         [SerializeField] private Color _pickedBorder = new Color32(0, 44, 149, 255);
@@ -60,8 +63,10 @@ namespace EyeMaze
         private CaseFile _file;
         private int _picked;
         private bool _back;
+        private bool _listHidden;
 
         internal CaseDay Case => _file.Case;
+        internal string ShortName => _file.ShortName;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
 
         void OnEnable()
@@ -77,6 +82,12 @@ namespace EyeMaze
         {
             if (Case == file.Case) return;
             _file = file;
+            bool hide = _singleItemExpansion > 0f && Case.Belongings.Length == 1;
+            if (_listHidden != hide)
+            {
+                _content.offsetMin += Vector2.right * (hide ? -_singleItemExpansion : _singleItemExpansion);
+                _listHidden = hide;
+            }
             Pick(0);
         }
 
@@ -99,10 +110,10 @@ namespace EyeMaze
         private void Refresh()
         {
             CaseDay.Belonging[] items = Case.Belongings;
-            _title.text = _file.ShortName;
+            _title.text = ShortName;
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);
+                if (!_listHidden && i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);
                 else _slots[i].Hide();
             }
             CaseDay.Belonging item = items[_picked];

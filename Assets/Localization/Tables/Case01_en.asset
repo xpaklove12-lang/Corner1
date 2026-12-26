@@ -450,6 +450,22 @@ MonoBehaviour:
     m_Localized: Too many sites.
     m_Metadata:
       m_Items: []
+  - m_Id: 188871687909376
+    m_Localized: "Items"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852416
+    m_Localized: "Items.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852417
+    m_Localized: "View front"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852418
+    m_Localized: "View back"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

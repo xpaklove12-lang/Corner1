@@ -19,121 +19,43 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049895
-    m_Localized: 'Sending the exam report and external findings.
-
-      Cross-check
-      the missing persons list in Identity.'
+    m_Localized: "Sending the forensic findings.\nCheck them against the missing persons list in Identity."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "Exam"
+    m_Localized: "Findings"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: 'Medical examination<pos=365>No. 1374
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      B7
-
-      Condition<pos=110>Wrapped in industrial plastic.
-
-      Height<pos=110>172
-      cm<pos=300>Weight<pos=390>68 kg
-
-      Blood<pos=110>O
-
-      DNA<pos=110>Matches
-      eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Night of Jan 9 to dawn Jan 10, 2002
-
-      Cause<pos=110>Ligature
-      strangulation
-
-      Wrists<pos=110>Restraint marks on both
-
-      Opinion<pos=110>Homicide.
-      No personal ID found.
-
-      <pos=110>Check missing persons in Identity.'
+    m_Localized: "02-0111 \u00B7 Hwabong B7 \u00B7 Found [date]\nSex & age   Male, est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and index finger\nWatch mark   Right wrist\nClavicle   Inner end fused (usually around age 30)\nNails   Black iron filings underneath\nRight knee   Evenly spaced stitch marks\nLeft knee   Unhealed abrasion"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: 'Sending two exam reports, each with external findings.
-
-      I
-      will contact you about the item found with them once we finish examining it.'
+    m_Localized: "Sending the findings for both bodies, one file per case number.\nI'll follow up when we finish examining the items found with them."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: 'Medical examination<pos=365>No. 02-0113
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      C7
-
-      Height<pos=110>174 cm<pos=300>Weight<pos=390>66 kg
-
-      Blood<pos=110>B
-
-      DNA<pos=110>Matches
-      one eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Before 10 PM, Jan 12, 2002
-
-      Cause<pos=110>Ligature
-      strangulation
-
-      Wrists<pos=110>Restraint marks on both
-
-      Opinion<pos=110>Homicide.
-      Item found with body under examination.
-
-      <pos=110>Check missing persons
-      in Identity.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588322275328
-    m_Localized: External findings
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715840
-    m_Localized: "External findings<pos=365>No. 2681\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
-      end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
-      calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
-      on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight
-      knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft
-      knee<pos=110>Unhealed abrasion."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893220
-    m_Localized: "External findings<pos=365>No. 02-0113\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick
-      calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long
-      ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt
-      and trousers. No coat."
+    m_Localized: "02-0113 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 12, before 22:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on right palm\nWatch mark   Left wrist\nFeature   Left little finger missing past the last joint\nCoat   None"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: 
+    m_Localized: "02-0112 \u00B7 Hwabong K6 \u00B7 Found [date]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature strangulation (homicide)\nCalluses   First joint of right middle finger\nWatch mark   Left wrist\nLeft forearm   Uneven skin, no stitch marks\nNeck   Deeper tan on the left\nCoat   All pockets empty"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 193686493048832
+    m_Localized: "Sending the forensic findings.\nI'll follow up when we finish examining the belongings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341576028893206
+    m_Localized: "02-0114 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 12, around 23:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000086
+    m_Localized: "Sending the forensic findings.\nShe was clutching a scrap of paper in her right hand.\nBlood has soaked through it. I'll send a photo once we recover the text."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000087
+    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 50\u201357 (tooth wear)\nEst. death   Jan 13, around 19:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on inside of right index finger\nWatch mark   Left wrist\nLeft hand   Short cuts on each fingertip, no stitch marks\nNeck   No other marks\nRight hand   Clutching a scrap of paper\nCoat   All pockets empty"
     m_Metadata:
       m_Items: []
   references:

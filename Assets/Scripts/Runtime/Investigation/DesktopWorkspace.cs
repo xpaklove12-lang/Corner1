@@ -16,8 +16,17 @@ namespace EyeMaze
         [Tooltip("CRT 유리 가장자리에서 띄울 가로와 세로 여백")]
         [SerializeField] private Vector2 _edgeMargin;
         private bool _fitting;
+        private Vector2 _comparisonSize;
 
         internal Button BackgroundButton => _backgroundButton;
+
+        /// <summary>비교에 필요한 최소 크기 size를 반영해 작업 영역을 맞추고 바탕 화면의 논리 영역을 반환한다. 영벡터면 원래 배율로 돌아간다.</summary>
+        internal Rect FitComparison(Vector2 size)
+        {
+            _comparisonSize = size;
+            FitWorkspace();
+            return _desktop.rect;
+        }
 
         void OnEnable()
         {
@@ -34,7 +43,8 @@ namespace EyeMaze
         {
             if (!_fitToCanvas || _fitting || !Application.isPlaying) return;
             Vector2 size = ((RectTransform)_desktop.parent).rect.size - _edgeMargin * 2f;
-            float scale = Mathf.Min(size.x / _minimumSize.x, size.y / _minimumSize.y);
+            Vector2 minimum = Vector2.Max(_minimumSize, _comparisonSize);
+            float scale = Mathf.Min(size.x / minimum.x, size.y / minimum.y);
             if (scale <= 0f) return;
 
             _fitting = true;

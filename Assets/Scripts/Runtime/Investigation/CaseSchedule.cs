@@ -33,7 +33,7 @@ namespace EyeMaze
         [SerializeField, InspectorName("첫 판독")] private Stamp _firstReading;
         [SerializeField, InspectorName("파견")] private Stamp _dispatch;
         [SerializeField, InspectorName("시신 발견")] private Stamp _discovery;
-        [SerializeField, InspectorName("검안서 수신")] private Stamp _autopsyReceived;
+        [SerializeField, InspectorName("검안 정보 수신")] private Stamp _autopsyReceived;
 
         /// <summary>시작일 start에서 dayOffset일 떨어진 날짜와 자정 이후 minutes분을 달력 범위 안의 일시로 반환한다.</summary>
         internal static DateTime Resolve(DateTime start, int dayOffset, int minutes)

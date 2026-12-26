@@ -59,17 +59,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: 'Body found at {0}.
-
-      It was wrapped in plastic and hidden
-      in an unused corner.
-
-      Both eyes are missing. Forensics will send the
-      report.'
+    m_Localized: "Body found at {0}.\nIt was wrapped in plastic and hidden in an unused corner.\nBoth eyes are missing. Forensics will send the findings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: I'll wait for the report.
+    m_Localized: "I'll wait for the findings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891

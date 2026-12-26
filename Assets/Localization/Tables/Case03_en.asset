@@ -304,12 +304,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: 'Bodies found at {0}.
-
-      Two of them, buried side by side in
-      one pit.
-
-      Forensics will send the reports.'
+    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics will send the findings for each body."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
@@ -370,44 +365,6 @@ MonoBehaviour:
       Origin unknown.'
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893206
-    m_Localized: 'Medical examination<pos=365>No. 02-0114
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Female
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      C7
-
-      Height<pos=110>161 cm<pos=300>Weight<pos=390>50 kg
-
-      Blood<pos=110>A
-
-      DNA<pos=110>Matches
-      one eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Around 11 PM, Jan 12, 2002
-
-      <pos=110>Later
-      than 02-0113
-
-      Cause<pos=110>Ligature strangulation
-
-      Wrists<pos=110>Restraint
-      marks on both
-
-      Opinion<pos=110>Homicide. Item found with body under examination.
-
-      <pos=110>Check
-      missing persons in Identity.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893207
     m_Localized: 'We found one phone at the bottom of the pit.
 
@@ -434,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
-    m_Localized: "Male, teeth 30\u201336"
+    m_Localized: "Male, 30\u201336 by tooth wear"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893228
@@ -454,7 +411,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893232
-    m_Localized: "Female, teeth 24\u201329"
+    m_Localized: "Female, 24\u201329 by tooth wear"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893233
@@ -470,7 +427,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893236
-    m_Localized: Stained fingertips, oversized coat
+    m_Localized: "Fingertips stained black, big coat"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237
@@ -517,25 +474,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Localized: '[Forensics]   Recovered phone messages
-
-
-      Sent messages
-
-      To<pos=110>My
-      other half
-
-
-      1. 11. 19:20<pos=110>Couldn''t hear it over the saw
-
-      1.
-      12. 12:20<pos=110>Got two tickets for 5:40
-
-      1. 12. 15:48<pos=110>One
-      more chair leg to shape then I leave
-
-      1. 12. 22:31<pos=110>Come to the
-      greenhouse.'
+    m_Localized: "[Forensics]   Recovered phone messages\n\nSent messages\nTo<pos=110>My other half\n\n1. 11. 19:20<pos=110>Couldn't hear you over the saw\n1. 12. 12:20<pos=110>Got two tickets for 5:40\n1. 12. 15:48<pos=110>One more chair leg to carve, then I'm off\n1. 12. 22:31<pos=110>Come to the greenhouse."
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553218
@@ -543,30 +482,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553219
-    m_Localized: '[Forensics]   Recovered phone messages
-
-
-      Received messages
-
-      From<pos=110>My
-      other half
-
-
-      1. 11. 18:55<pos=110>Why no answer
-
-      1. 12. 12:24<pos=110>Great
-      one more perm customer and I come
-
-      1. 12. 15:51<pos=110>Take your time
-      still scrubbing dye off my hands
-
-      1. 12. 22:12<pos=110>One call you said
-
-      1.
-      12. 22:25<pos=110>Cold out here where are you
-
-      1. 12. 22:33<pos=110>Why
-      did you go there?'
+    m_Localized: "[Forensics]   Recovered phone messages\n\nReceived messages\nFrom<pos=110>My other half\n\n1. 11. 18:55<pos=110>Why aren't you answering?\n1. 12. 12:24<pos=110>Great! One more perm and I'll head over\n1. 12. 15:51<pos=110>No rush. Still washing stains off my hands\n1. 12. 22:12<pos=110>You said just one call\n1. 12. 22:25<pos=110>I'm freezing. Where are you?\n1. 12. 22:33<pos=110>Why did you go there?"
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553220
@@ -678,15 +594,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699514904
     m_Localized: 2 shifts, 4 staff / Ticket sales, glass roof
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Localized: "External findings<pos=365>No. 02-0114\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses
-      inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on
-      wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small
-      star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too
-      large. Sleeves cover fingertips."
     m_Metadata:
       m_Items: []
   references:
