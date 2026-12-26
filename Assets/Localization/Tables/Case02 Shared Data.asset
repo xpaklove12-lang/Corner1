@@ -351,14 +351,6 @@ MonoBehaviour:
     m_Key: day2.case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 197007433904143
-    m_Key: day2.case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904144
-    m_Key: day2.case.lab.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 197007433904145
     m_Key: day2.case.operation.before
     m_Metadata:

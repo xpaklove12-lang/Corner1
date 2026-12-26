@@ -56,27 +56,6 @@ MonoBehaviour:
       Origin unknown.'
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049729
-    m_Localized: Lens scan complete.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Localized: Forensic_Findings.txt
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Localized: '[Forensics] Case 02-0111
-
-
-      Human eye in parcel. Lens scanned.
-
-      DNA
-      collected. No match.
-
-
-      Compare once the body is found.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049758
     m_Localized: 'Kang Yeonsu, Special Investigations.
 

@@ -479,33 +479,6 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049730
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049731
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _message:
-      m_TableReference:
-        m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-      m_TableEntryReference:
-        m_KeyId: 4095049729
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
   - _id: case.autopsy
     _title:
       m_TableReference:

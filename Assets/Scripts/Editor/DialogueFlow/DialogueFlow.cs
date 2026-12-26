@@ -49,7 +49,6 @@ namespace EyeMaze
         private readonly List<Row> _rows = new List<Row>();
         private readonly DialogueTables _shared;
         private readonly SerializedObject _day;
-        private readonly SerializedObject _chat;
         private readonly SerializedObject _report;
         private readonly SerializedObject _handover;
         private readonly IReadOnlyList<CaseClockNode> _nodes;
@@ -64,7 +63,6 @@ namespace EyeMaze
             _day = new SerializedObject(day);
             var messenger = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "메신저창.prefab");
             var report = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "출동 보고.prefab");
-            _chat = new SerializedObject(messenger.GetComponentInChildren<CaseMessenger>(true));
             _handover = new SerializedObject(messenger.GetComponentInChildren<CaseHandover>(true));
             _report = new SerializedObject(report.GetComponentInChildren<DispatchReport>(true));
             if (page == 0) Handover();
@@ -155,26 +153,21 @@ namespace EyeMaze
             Line("수신 완료 → 장비 열기 및 동료 연락", HANDOVER + "Advance", cue: ClockCue.FINISH);
         }
 
-        /// <summary>인계가 끝나면 각 연락처에서 그날 보내는 문서와 수신 선택을 나누어 표시한다.</summary>
+        /// <summary>첫 판독 시각을 표시하고 현장팀 문서를 받는 날에만 해당 연락과 첨부 행을 추가한다.</summary>
         private void Attachments()
         {
             _stage = CaseStage.FirstReading;
             Line("첫 사진 수신", "EvidenceReader.Receive");
             TimeNode();
+            if (!_day.FindProperty("_sendsFieldReport").boolValue) return;
+
+            const string FIELD = "case.field";
             Line("사진 판독 후 동료 연락", CHAT + "ReceiveFirstContact");
-            int arrival = _parent;
-            var contacts = _chat.FindProperty("_contacts");
-            for (int i = 0; i < contacts.arraySize; i++)
-            {
-                string id = contacts.GetArrayElementAtIndex(i).stringValue;
-                if (id == "case.brief" || (id == "case.field" && !_day.FindProperty("_sendsFieldReport").boolValue)) continue;
-                Branch(id == "case.field" ? "현장팀" : "감식반", arrival);
-                Line(id == "case.field" ? "첫 판독 후 연락" : "두 번째 판독 후 연락", CHAT + "ReceiveFirstContact", Document(id, "_message"), cue: ClockCue.Offer(id));
-                Line("첨부 파일", CHAT + "OpenLinked", Document(id, "_file"), false);
-                Line("수신 완료", CHAT + "CompleteTransfer", cue: ClockCue.Saved(id));
-                Line("문서 열기", "CaseDesktop.OpenNotepad", Document(id, "_body"),
-                    stage: id == "case.field" ? CaseStage.Start : CaseStage.FirstReading);
-            }
+            Branch("현장팀", _parent);
+            Line("첫 판독 후 연락", CHAT + "ReceiveFirstContact", Document(FIELD, "_message"), cue: ClockCue.Offer(FIELD));
+            Line("첨부 파일", CHAT + "OpenLinked", Document(FIELD, "_file"), false);
+            Line("수신 완료", CHAT + "CompleteTransfer", cue: ClockCue.Saved(FIELD));
+            Line("문서 열기", "CaseDesktop.OpenNotepad", Document(FIELD, "_body"), stage: CaseStage.Start);
         }
 
         /// <summary>출동 보고 프리팹의 문구 필드와 실행 메서드를 직전 행 아래에 추가한다.</summary>
@@ -202,9 +195,7 @@ namespace EyeMaze
             Branch("출동 지시", standby);
             Operation("수사관  ·  명령 전송", "Advance", "Order");
             TimeNode();
-            Line("현장팀 대화방  ·  지시", CHAT + "Dispatch", _chat.FindProperty("_textOrder"), cue: ClockCue.ORDER);
-            Line("현장팀 대화방  ·  응답", CHAT + "Dispatch", _chat.FindProperty("_textAcknowledge"), cue: ClockCue.ACKNOWLEDGE);
-            Operation("전송 완료  ·  수신 후 수색", "Advance", "Sent", ClockCue.SENT);
+            Operation("현장 보고 대기", "Depart", "Await");
             Line("수색 판정 → 발견 또는 헛걸음 연출", REPORT + "Search", cue: ClockCue.SEARCH);
             int result = _parent;
             _stage = CaseStage.Discovery;

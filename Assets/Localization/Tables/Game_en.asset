@@ -154,14 +154,6 @@ MonoBehaviour:
     m_Localized: 'Dispatch  [Enter]'
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049858
-    m_Localized: Proceed to sector {0}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049859
-    m_Localized: Sector {0} confirmed. Team en route.
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049878
     m_Localized: 02-0111_Intake.txt
     m_Metadata:

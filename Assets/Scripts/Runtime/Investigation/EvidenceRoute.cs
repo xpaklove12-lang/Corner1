@@ -40,13 +40,13 @@ namespace EyeMaze
         private int _slot;
         private int _requested;
         private float _elapsed;
-        private bool _zoomed;
         private bool _restored;
         private Material _lensMaterial;
         private int _arrived = -1;
+        private CaseDay.Shot _following;
 
         private CaseDay.Frame[] Frames => _reader.Day.Frames;
-        internal int CurrentSlot => _slot;
+        internal int CurrentSlot => _restored ? _requested : _slot;
         internal RectTransform PhotoArea => _lens.rectTransform;
         /// <summary>어둠에서 드러난 뒤 사진이 다 되살아나기까지의 시간(초)</summary>
         internal float DecodeSeconds => _lockSeconds.y + _settleSeconds;
@@ -81,6 +81,7 @@ namespace EyeMaze
         internal void ShowCase()
         {
             LoadCase();
+            _slot = 0;
             _requested = 0;
             _restored = false;
             Display(null);
@@ -93,7 +94,7 @@ namespace EyeMaze
             FillThumbnail(target, Frames[index / count].Photos[index % count]);
         }
 
-        /// <summary>판독한 shot의 사진과 중심 및 배율을 축소 사진 target에 적용한다.</summary>
+        /// <summary>판독한 shot의 사진과 중심 및 배율을 사진 칸 target에 적용한다.</summary>
         private void FillThumbnail(RawImage target, CaseDay.Shot shot)
         {
             target.texture = shot.Photo;
@@ -113,10 +114,7 @@ namespace EyeMaze
             if (_reader.PhotoInView) _elapsed += Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP);
             // 새로 받은 사진의 줄이 미끄러지기 시작할 때 맞춰지는 소리를 한 번 낸다.
             if (_arrived >= 0 && before < _travelAt && _elapsed >= _travelAt) GameSound.Play(SoundCue.PhotoAlign);
-            ShowDecoding(_elapsed);
-            CaseDay.Shot current = Frames[_index].Photos[_slot];
-            // 모니터의 사진 셰이더에 중심과 표시할 폭의 비율을 전달한다.
-            _lens.color = new Color(current.Center.x, current.Center.y, (_zoomed ? .5f : 1f) / current.Zoom, 1f);
+            if (_following == null) ShowDecoding(_elapsed);
             float trace = Mathf.Clamp01((_elapsed - DecodeSeconds) / _traceSeconds);
             if (_map.isActiveAndEnabled) _map.Trace(_points, -1, trace);
             if (_largeMap.isActiveAndEnabled) _largeMap.Trace(_points, -1, 1f);
@@ -166,23 +164,29 @@ namespace EyeMaze
         private void Display(string flag)
         {
             bool incoming = _shown == null && _reader.Reading && !_restored;
+            _following = null;
             _shown = flag;
-            _zoomed = false;
             _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
+            int received = _index < 0 ? 0 : _search.ReceivedIn(_index);
+            if (_index >= 0 && received == 0)
+            {
+                _index = -1;
+                flag = null;
+            }
             _lens.gameObject.SetActive(_index >= 0);
             _map.gameObject.SetActive(_index >= 0);
             if (_index < 0)
             {
+                foreach (RawImage thumb in _thumbs) thumb.transform.parent.gameObject.SetActive(false);
                 _arrived = -1;
                 _reader.ShowReceipt(true);
                 _search.ShowGroup(flag);
                 return;
             }
-            int received = _search.ReceivedIn(_index);
             _arrived = incoming ? received - 1 : -1;
             _elapsed = incoming ? 0f : DecodeSeconds + _traceSeconds;
             FillThumbnails(Frames[_index], received);
-            ShowPhoto(incoming ? received - 1 : _requested);
+            ShowPhoto(incoming ? received - 1 : Mathf.Clamp(_requested, 0, received - 1));
             _requested = 0;
             _restored = false;
             _search.ShowGroup(flag);
@@ -198,37 +202,49 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>함께 쓰는 지도를 검색하는 동안 사건 day의 사진 번호 index를 축소 사진 칸에 보이고 강조한다.</summary>
+        /// <summary>공유 지도에서 대조하는 사건 day의 사진 index를 원본과 축소판에 함께 표시하고 사용자의 선택은 유지한다.</summary>
         internal void Follow(CaseDay day, int index)
         {
-            FillThumbnails(day.Frames[index / day.PhotosPerGroup], day.PhotosPerGroup);
-            MarkThumbnail(index % day.PhotosPerGroup);
+            CaseDay.Frame frame = day.Frames[index / day.PhotosPerGroup];
+            int slot = index % day.PhotosPerGroup;
+            if (_following == frame.Photos[slot]) return;
+            _following = frame.Photos[slot];
+            _elapsed = DecodeSeconds;
+            _arrived = -1;
+            ShowDecoding(_elapsed);
+            FillThumbnail(_lens, _following);
+            FillThumbnails(frame, day.PhotosPerGroup);
+            MarkThumbnail(slot);
         }
 
-        /// <summary>검색이 끝나면 축소 사진 칸을 지금 보는 눈의 사진과 고른 사진으로 되돌린다.</summary>
+        /// <summary>공유 지도 대조 표시를 끝내고 현재 눈에서 선택했던 원본과 받은 사진 목록을 복원한다.</summary>
         internal void Unfollow()
         {
-            if (_index < 0) return;
+            if (_following == null) return;
+            _following = null;
+            FillThumbnail(_lens, Frames[_index].Photos[_slot]);
             FillThumbnails(Frames[_index], _search.ReceivedIn(_index));
             MarkThumbnail(_slot);
         }
 
-        /// <summary>다시 여는 기록을 받은 연출 없이 보던 사진 번호 slot으로 열게 예약한다.</summary>
+        /// <summary>다시 여는 기록에 사진 번호 slot을 수신 연출 없이 적용하도록 예약한다.</summary>
         internal void Restore(int slot)
         {
             _requested = slot;
             _restored = true;
         }
 
-        /// <summary>지도에서 고른 판 stage와 사진 번호 slot을 연결하고 해당 사진을 큰 창에 연다.</summary>
+        /// <summary>지정한 판 stage의 사진 slot을 표시한다. 다른 기록을 보고 있으면 사진 번호를 기억하고 해당 판을 연다.</summary>
         internal void OpenPhoto(int stage, int slot)
         {
-            if (PhotoIndex(_shown) == stage) SelectPhoto(slot);
-            else
+            if (PhotoIndex(_shown) != stage)
             {
                 _requested = slot;
                 _reader.SelectGroup(stage);
+                return;
             }
+            ShowPhoto(slot);
+            _search.Refresh();
         }
 
         /// <summary>단서 flag가 연결된 사진 묶음의 번호를 반환한다. 결론이나 빈 기록이면 음수다.</summary>
@@ -237,18 +253,16 @@ namespace EyeMaze
         /// <summary>번호 slot의 사진과 조사 글을 바꾸고 대조 중인 지도와 후보 선택은 유지한다.</summary>
         public void SelectPhoto(int slot)
         {
-            if (_search.Mapping && _reader.SiteFound) _search.ToggleMap();
-            ShowPhoto(slot);
-            _search.Refresh();
+            if (_following != null || _index < 0 || slot >= _search.ReceivedIn(_index)) return;
+            if (_search.Mapping && _reader.SiteFound) _search.SetMap(false);
+            OpenPhoto(_index, slot);
         }
 
         /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진과 선택 테두리를 갱신한다.</summary>
         internal void ShowPhoto(int slot)
         {
             _slot = slot;
-            CaseDay.Shot shot = Frames[_index].Photos[slot];
-            _lens.texture = shot.Photo;
-            _zoomed = false;
+            FillThumbnail(_lens, Frames[_index].Photos[slot]);
             MarkThumbnail(slot);
         }
 
@@ -263,12 +277,6 @@ namespace EyeMaze
         internal void SetPhotoTools()
         {
             _sheet.SetActive(_search.Mapping && _reader.SiteFound);
-        }
-
-        /// <summary>현재 사진의 중심을 유지하며 배율을 두 배와 기본값 사이에서 전환한다.</summary>
-        public void ToggleZoom()
-        {
-            _zoomed = !_zoomed;
         }
     }
 }

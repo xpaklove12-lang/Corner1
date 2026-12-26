@@ -270,15 +270,10 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>받은 순서 index의 사진을 골라 조사 글을 보여 준다. 이미 고른 사진이면 사진 창에서 크게 연다.</summary>
+        /// <summary>받은 순서 index의 사진을 선택해 해당 사진의 조사 글과 테두리를 갱신한다.</summary>
         public void SelectPhoto(int index)
         {
-            if (Now.Photo == index)
-            {
-                _desktop.OpenPhotos();
-                _photos.SelectSite(index);
-                return;
-            }
+            if (Now.Photo == index) return;
             Now.Photo = index;
             Refresh();
         }
@@ -391,6 +386,11 @@ namespace EyeMaze
         /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
         private void Refresh()
         {
+            if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))
+            {
+                Now.Person = NONE;
+                Now.Message = _textIdentityTaken;
+            }
             _awaitingHandover = _desktop.AwaitingHandover;
             bool usable = !_awaitingHandover && !Confirmed && !_searching && !_matching;
             int slot = 0;

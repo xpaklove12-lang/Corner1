@@ -39,10 +39,6 @@ MonoBehaviour:
     m_Key: case.operation.order
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049865
-    m_Key: case.operation.sent
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049874
     m_Key: case.operation.send
     m_Metadata:

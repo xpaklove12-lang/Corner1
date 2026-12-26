@@ -201,10 +201,6 @@ MonoBehaviour:
     m_Localized: Filters
     m_Metadata:
       m_Items: []
-  - m_Id: 85000000000085
-    m_Localized: Photos (click again to enlarge)
-    m_Metadata:
-      m_Items: []
   - m_Id: 85000000000086
     m_Localized: Missing persons
     m_Metadata:

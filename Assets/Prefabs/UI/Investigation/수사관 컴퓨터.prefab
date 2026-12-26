@@ -1712,10 +1712,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 4058938023492792366}
-    - target: {fileID: 5731236042340520446, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 5652119660220334203}
     - target: {fileID: 5771430903238378926, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
       propertyPath: _photos
       value: 
@@ -1848,6 +1844,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 5652119660220334203}
+    - target: {fileID: 8939285845590374744, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
+      propertyPath: _photos
+      value:
+      objectReference: {fileID: 4058938023492792366}
     - target: {fileID: 9049983988358891144, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 

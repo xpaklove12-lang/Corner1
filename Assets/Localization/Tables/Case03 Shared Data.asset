@@ -307,14 +307,6 @@ MonoBehaviour:
     m_Key: day3.case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893202
-    m_Key: day3.case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893203
-    m_Key: day3.case.lab.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893206
     m_Key: day3.case.partner.autopsy.body
     m_Metadata:
