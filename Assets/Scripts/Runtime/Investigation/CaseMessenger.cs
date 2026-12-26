@@ -81,8 +81,10 @@ namespace EyeMaze
         private int _requested = -1;
 
         [Header("소지품 연락")]
-        [Tooltip("검안서를 처음 연 뒤 소지품 연락이, 보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _belongingsDelay = 12f;
+        [Tooltip("조건을 갖춘 명단 검색이 끝난 뒤 다음 연락이 오기까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _searchDelay = 2.5f;
+        [Tooltip("보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _inboxDelay = 12f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
         private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
 
@@ -371,20 +373,36 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
-        /// <summary>문서 file을 열었음을 받아, 소지품이 있는 사건의 검안서를 처음 열었으면 소지품 연락을, 보낸 문자함을 처음 열었으면 받은 문자함 연락을 기다리기 시작한다.</summary>
+        /// <summary>문서 file을 열었음을 받아, 보낸 문자함이면 받은 문자함 연락을 예약한다.</summary>
         internal void NoteOpened(CaseFile file)
         {
-            // 지도를 함께 쓰는 날에는 어느 검안서를 열어도 같은 물건의 연락이 온다.
-            CaseDay day = _reader.SharedMap ? _reader.MapCase : file.Case;
-            bool belongings = file.Id == CaseFile.AUTOPSY && day.Belongings.Length > 0;
-            if (!belongings && file.Id != CaseFile.SENT) return;
-            BelongingsNotice notice = (belongings ? _notices : _inboxNotices).Of(day);
-            if (notice.Expected) return;
-            notice.Expected = true;
-            notice.Wait = _belongingsDelay;
+            if (file.Id == CaseFile.SENT) Expect(_inboxNotices.Of(BelongingsCase(file.Case)), _inboxDelay);
         }
 
-        /// <summary>사건마다 검안서나 보낸 문자함을 읽은 뒤 정한 시간이 지나면 다음 연락을 한 번 보낸다.</summary>
+        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안서를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
+        internal void NoteSearched(CaseDay searched)
+        {
+            CaseDay day = BelongingsCase(searched);
+            if (day.Belongings.Length == 0 || !HasReceived(searched, CaseFile.AUTOPSY)) return;
+            if (!_notices.Of(day).Sent) Expect(_notices.Of(day), _searchDelay);
+            else if (HasReceived(day, CaseFile.SENT)) Expect(_inboxNotices.Of(day), _searchDelay);
+        }
+
+        /// <summary>눈 day의 소지품을 가진 사건을 반환한다. 지도를 함께 쓰는 날에는 어느 눈이든 같은 사건이다.</summary>
+        private CaseDay BelongingsCase(CaseDay day) => _reader.SharedMap ? _reader.MapCase : day;
+
+        /// <summary>사건 day의 파일 id를 이미 받아 저장했으면 참을 반환한다.</summary>
+        private bool HasReceived(CaseDay day, string id) => _documents.Exists(file => file.Same(FileOf(day, id)));
+
+        /// <summary>아직 보내지 않은 연락 notice가 wait초 뒤에 오게 예약한다. 이미 예약했으면 더 이른 쪽을 따른다.</summary>
+        private static void Expect(BelongingsNotice notice, float wait)
+        {
+            if (notice.Sent) return;
+            notice.Wait = notice.Expected ? Mathf.Min(notice.Wait, wait) : wait;
+            notice.Expected = true;
+        }
+
+        /// <summary>사건마다 예약한 소지품과 받은 문자함 연락을 정한 시간이 지나면 한 번씩 보낸다.</summary>
         private void TickBelongings()
         {
             for (int i = 0; i < _reader.CaseCount; i++)
@@ -395,10 +413,10 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>연락 notice의 남은 시간을 줄이고 지금 보낼 차례이면 참을 반환한다. 사건 day의 신원을 이미 확정했으면 보내지 않지만, 두 눈이 함께 쓰는 물건이면 보낸다.</summary>
+        /// <summary>연락 notice의 남은 시간을 줄이고 지금 보낼 차례이면 참을 반환한다. 명단을 검색하는 동안에는 시간을 세지 않는다. 사건 day의 신원을 이미 확정했으면 보내지 않지만, 두 눈이 함께 쓰는 물건은 그대로 보낸다.</summary>
         private bool Due(BelongingsNotice notice, CaseDay day)
         {
-            if (!notice.Expected || notice.Sent || (!day.SharedMap && _identity.IsConfirmed(day))) return false;
+            if (!notice.Expected || notice.Sent || _identity.Busy || (!day.SharedMap && _identity.IsConfirmed(day))) return false;
             notice.Wait -= Time.unscaledDeltaTime;
             if (notice.Wait > 0f) return false;
             notice.Sent = true;

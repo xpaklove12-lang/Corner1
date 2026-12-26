@@ -243,7 +243,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾼다.</summary>
+        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾸고, 조건을 갖췄으면 메신저에 알린다.</summary>
         public void Search()
         {
             ClearResult(_textIdentityNone);
@@ -253,6 +253,8 @@ namespace EyeMaze
             for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
             if (picked < Case.MinimumPicks) ClearResult(_textIdentityFew);
             else if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
+            // 조건을 갖춘 검색이면 뒤늦게 나온 물건의 연락이 이어지게 한다.
+            if (picked >= Case.MinimumPicks) _messenger.NoteSearched(_calendar.Current);
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
