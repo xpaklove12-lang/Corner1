@@ -16,7 +16,7 @@ namespace EyeMaze.EditorTools
         private const float GLOW = 0.24f;
         private const int SAMPLES = 8;
         private const string IRIS_PATH = "Assets/Arts/Investigation/Specimen.mat";
-        private static readonly Color Back = new Color(0.055f, 0.057f, 0.062f);
+        private static readonly Color Back = new Color(0.03f, 0.032f, 0.038f);
         private static readonly Color Lens = new Color(0.012f, 0.014f, 0.016f);
         private static readonly Color IrisTint = new Color(0.55f, 0.67f, 0.68f);
         private static readonly Color Grid = new Color(1f, 1f, 1f, 0.03f);
@@ -34,12 +34,12 @@ namespace EyeMaze.EditorTools
         private Vector2 _center;
         private float _scale;
 
-        /// <summary>눈을 그릴 자리 rect를 정한다. 그리기와 마우스 위치 계산이 이 값을 함께 쓴다.</summary>
-        internal void Fit(Rect rect)
+        /// <summary>눈을 그릴 자리 rect를 정하고 아래쪽 bottom만큼은 눈이 닿지 않게 비운다. 그리기와 마우스 위치 계산이 이 값을 함께 쓴다.</summary>
+        internal void Fit(Rect rect, float bottom)
         {
             _rect = rect;
-            _center = rect.center;
-            _scale = Mathf.Max(1f, Mathf.Min(rect.width, rect.height) * 0.5f / MARGIN);
+            _center = rect.center + Vector2.down * bottom * 0.5f;
+            _scale = Mathf.Max(1f, Mathf.Min(rect.width, rect.height - bottom) * 0.5f / MARGIN);
         }
 
         /// <summary>창 위치 mouse를 눈의 반지름을 1로 본 좌표로 바꿔 반환한다. 위쪽이 양수다.</summary>
@@ -74,7 +74,8 @@ namespace EyeMaze.EditorTools
                 Object.DestroyImmediate(_view);
                 _view = NewTexture(width, height);
             }
-            Render(_view, Vector2.zero, half, Back, true, () =>
+            Vector2 middle = new Vector2(_rect.center.x - _center.x, _center.y - _rect.center.y) / _scale;
+            Render(_view, middle, half, Back, true, () =>
             {
                 if (grid)
                     for (int i = 0; i < dial.Stage.Layout.Sectors; i++)
@@ -96,10 +97,11 @@ namespace EyeMaze.EditorTools
             Object.DestroyImmediate(icon);
             icon = NewTexture(96, 96);
             bool goal = piece == IrisPuzzlePiece.Goal;
+            Color hue = color == IrisColor.White ? new Color(1f, 0.28f, 0.26f) : IrisHue.Of(color);
             Vector2 center = Vector2.up * (goal ? IrisDial.GOAL : ICON_RADIUS);
             float reach = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
             Render(icon, center, Vector2.one * reach, Color.clear, false,
-                () => Piece(piece, color, half, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), new Color(1f, 0.28f, 0.26f), Vector2.right));
+                () => Piece(piece, color, half, center, 0f, ICON_SPAN * (goal ? 0.56f : 0.5f), hue, Vector2.right));
             _icons[(piece, color, half)] = icon;
             return icon;
         }

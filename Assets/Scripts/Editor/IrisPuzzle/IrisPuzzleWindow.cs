@@ -11,9 +11,15 @@ namespace EyeMaze.EditorTools
     internal sealed class IrisPuzzleWindow : EditorWindow
     {
         private const float PANEL_WIDTH = 300f;
-        private const float TOOL_SIZE = 40f;
-        private const float TOOL_GAP = 5f;
-        private const float LIST_HEIGHT = 170f;
+        private const float HEADER_HEIGHT = 44f;
+        private const float RAIL_WIDTH = 74f;
+        private const float TOOL_SIZE = 62f;
+        private const float TOOL_GAP = 4f;
+        private const float LIST_HEIGHT = 190f;
+        private const float LIST_ROW = 24f;
+        private const float HINT_HEIGHT = 34f;
+        private const float PICKED_HEIGHT = 196f;
+        private const float ANSWER_ROW = 20f;
         private const double SLICE_SECONDS = 0.006;
         private static readonly (IrisPuzzlePiece piece, IrisColor color, bool half, string name)[] Tools =
         {
@@ -25,14 +31,16 @@ namespace EyeMaze.EditorTools
             (IrisPuzzlePiece.Deflector, IrisColor.White, false, "화살표"),
             (IrisPuzzlePiece.Lens, IrisColor.Yellow, true, "반반 구슬")
         };
+        private static readonly string[] Modes = { "편집", "테스트" };
+        private static readonly string[] RingCounts = Enumerable.Range(IrisPuzzleDraft.MIN_RINGS, IrisPuzzleDraft.MAX_RINGS - IrisPuzzleDraft.MIN_RINGS + 1).Select(count => count + "개").ToArray();
         private static readonly string[] LensColors = { "노란색", "파란색" };
+        private static readonly Color[] LensDots = { IrisHue.Of(IrisColor.Yellow), IrisHue.Of(IrisColor.Blue) };
+        private static readonly Color[] GoalDots = { IrisPuzzleSkin.Bright, LensDots[0], LensDots[1] };
+        private static readonly string[] CoreKinds = { "없음", "반반" };
         private static readonly string[] HalfColors = { "안쪽 노란색", "안쪽 파란색" };
         private static readonly string[] EmitterSides = { "안쪽으로", "바깥쪽으로" };
         private static readonly string[] ExitSides = { "반시계 방향", "시계 방향" };
         private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색" };
-        private static readonly Color Good = new Color(0.45f, 0.94f, 0.89f);
-        private static readonly Color Warning = new Color(1f, 0.8f, 0.3f);
-        private static readonly Color Bad = new Color(1f, 0.42f, 0.38f);
 
         [SerializeField] private IrisPuzzleDraft _draft;
         [SerializeField] private CaseDay _day;
@@ -104,33 +112,51 @@ namespace EyeMaze.EditorTools
 
         void OnGUI()
         {
-            DrawToolbar();
-            if (_results != null) DrawResults();
-            using (new EditorGUILayout.HorizontalScope())
+            // 단추에 마우스가 올라온 모습을 바로 바꾼다.
+            if (Event.current.type == EventType.MouseMove) Repaint();
+            float top = HEADER_HEIGHT;
+            DrawHeader(new Rect(0f, 0f, position.width, top));
+            if (_results != null)
             {
-                Rect board = GUILayoutUtility.GetRect(200f, 10000f, 200f, 10000f);
-                float column = TOOL_SIZE + TOOL_GAP * 2f;
-                Rect eye = new Rect(board.x + column, board.y, board.width - column, board.height);
-                _canvas.Fit(eye);
-                HandleKeys();
-                HandleBoard(eye);
-                if (Event.current.type == EventType.Repaint) DrawBoard(eye);
-                DrawTools(new Rect(board.x, board.y, column, board.height));
-                using (new EditorGUILayout.VerticalScope(GUILayout.Width(PANEL_WIDTH)))
-                {
-                    _scroll = EditorGUILayout.BeginScrollView(_scroll);
-                    DrawCheck();
-                    EditorGUILayout.Space(10f);
-                    DrawTest();
-                    using (new EditorGUI.DisabledScope(_testing))
-                    {
-                        DrawPicked();
-                        EditorGUILayout.Space(10f);
-                        DrawShape();
-                    }
-                    EditorGUILayout.EndScrollView();
-                }
+                DrawResults(new Rect(0f, top, position.width, LIST_HEIGHT));
+                top += LIST_HEIGHT;
             }
+            float height = position.height - top;
+            var rail = new Rect(0f, top, RAIL_WIDTH, height);
+            var panel = new Rect(position.width - PANEL_WIDTH, top, PANEL_WIDTH, height);
+            var eye = new Rect(rail.xMax, top, panel.x - rail.xMax, height);
+            _canvas.Fit(eye, HINT_HEIGHT);
+            HandleKeys();
+            HandleBoard(eye);
+            if (Event.current.type == EventType.Repaint) DrawBoard(eye);
+            DrawTools(rail);
+            DrawPanel(panel);
+        }
+
+        /// <summary>오른쪽 칸 panel에 편집과 테스트 전환, 검사 결과, 고른 장치, 판의 모양을 차례로 그린다.</summary>
+        private void DrawPanel(Rect panel)
+        {
+            EditorGUI.DrawRect(panel, IrisPuzzleSkin.Panel);
+            EditorGUI.DrawRect(new Rect(panel.x, panel.y, 1f, panel.height), IrisPuzzleSkin.Line);
+            var modes = new Rect(panel.x + 12f, panel.y + 12f, panel.width - 24f, 32f);
+            int mode = IrisPuzzleSkin.Segments(modes, _testing ? 1 : 0, Modes);
+            if (mode == 1 != _testing) SetTesting(mode == 1);
+            GUILayout.BeginArea(new Rect(panel.x, modes.yMax + 10f, panel.width, panel.yMax - modes.yMax - 10f));
+            _scroll = EditorGUILayout.BeginScrollView(_scroll, false, false, GUIStyle.none, GUI.skin.verticalScrollbar, GUIStyle.none);
+            IrisPuzzleSkin.Stack(() =>
+            {
+                // 편집하는 동안 칸이 밀리지 않게 순서와 높이를 바꾸지 않는다.
+                IrisPuzzleSkin.Card("검사", DrawCheck);
+                if (_testing)
+                {
+                    IrisPuzzleSkin.Card("테스트", DrawTest);
+                    return;
+                }
+                IrisPuzzleSkin.Card("판 모양", DrawShape);
+                IrisPuzzleSkin.Card("고른 장치", DrawPicked, PICKED_HEIGHT);
+            });
+            EditorGUILayout.EndScrollView();
+            GUILayout.EndArea();
         }
 
         /// <summary>프로젝트의 사건 자료를 이름 순서로 다시 찾는다.</summary>
@@ -210,6 +236,8 @@ namespace EyeMaze.EditorTools
             // 되돌리기나 판 모양 변경으로 고른 장치가 없어졌으면 고르기를 푼다.
             if (_picked.HasValue && (_picked.Value.Ring >= _draft.RingCount || _draft.At(_picked.Value.Ring, _picked.Value.Sector)?.Piece != _picked.Value.Piece)) _picked = null;
             _solver = new IrisPuzzleSolver(_draft.Stage);
+            // 8칸 판은 여기서 다 세어져, 고칠 때마다 결과 칸이 줄었다 늘지 않는다.
+            _solver.Run(SLICE_SECONDS);
             _overlaps = _draft.Overlaps().Distinct().ToArray();
             hasUnsavedChanges = _draft.ToJson() != _saved;
             Repaint();
@@ -241,52 +269,75 @@ namespace EyeMaze.EditorTools
             Repaint();
         }
 
-        /// <summary>위쪽 줄에 사건, 판, 새 판, 복사, 저장을 그린다.</summary>
-        private void DrawToolbar()
+        /// <summary>위쪽 줄 bar에 사건, 판 번호, 새 판, 복사, 모든 판 검사, 저장을 그린다. 고친 판의 번호에는 점을 찍는다.</summary>
+        private void DrawHeader(Rect bar)
         {
-            using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
+            EditorGUI.DrawRect(bar, IrisPuzzleSkin.Header);
+            EditorGUI.DrawRect(new Rect(bar.x, bar.yMax - 1f, bar.width, 1f), IrisPuzzleSkin.Line);
+            float y = (bar.height - IrisPuzzleSkin.ROW) / 2f;
+            const float GAP = 6f;
+            var spot = new Rect(12f, y, 190f, IrisPuzzleSkin.ROW);
+            if (IrisPuzzleSkin.Dropdown(spot, Label(_day))) ShowMenu(_days.Select(day => (Label(day), day, 0)), Switch);
+
+            int count = _day.Stages.Length + (IsNew ? 1 : 0);
+            spot = new Rect(spot.xMax + 12f, y, IrisPuzzleSkin.ROW, IrisPuzzleSkin.ROW);
+            for (int i = 0; i < count; i++)
             {
-                if (GUILayout.Button(_day.name + " · " + _day.Number, EditorStyles.toolbarDropDown, GUILayout.Width(190f)))
-                    ShowMenu(_days.Select(day => (Label(day), day, 0)), Switch);
-                if (GUILayout.Button(PlateName(_day, _plate), EditorStyles.toolbarDropDown, GUILayout.Width(150f)))
-                    ShowMenu(Enumerable.Range(0, _day.Stages.Length).Select(i => (PlateName(_day, i), _day, i)), Switch);
-                if (GUILayout.Button("새 판", EditorStyles.toolbarButton)) Switch(_day, _day.Stages.Length);
-                if (GUILayout.Button("다른 판 복사해 오기", EditorStyles.toolbarDropDown))
-                    ShowMenu(_days.SelectMany(day => Enumerable.Range(0, day.Stages.Length).Select(i => (Label(day) + "/" + PlateName(day, i), day, i))), Copy);
-                if (GUILayout.Button("모든 판 검사", EditorStyles.toolbarButton)) CheckAll();
-                GUILayout.FlexibleSpace();
-                using (new EditorGUI.DisabledScope(!hasUnsavedChanges || EditorApplication.isPlayingOrWillChangePlaymode))
-                    if (GUILayout.Button("저장", EditorStyles.toolbarButton, GUILayout.Width(60f))) SaveChanges();
+                bool open = i == _plate;
+                IrisPuzzleSkin.Tile(spot, open);
+                Color color = open || i < _day.Plates ? IrisPuzzleSkin.Bright : IrisPuzzleSkin.Dim;
+                GUI.Label(spot, (i + 1).ToString(), IrisPuzzleSkin.Text(12, color, open, TextAnchor.MiddleCenter));
+                if (open && hasUnsavedChanges) IrisPuzzleSkin.Fill(new Rect(spot.xMax - 8f, spot.y + 3f, 5f, 5f), IrisPuzzleSkin.Warning, 2.5f);
+                if (IrisPuzzleSkin.Press(spot, PlateName(_day, i)) && !open) Switch(_day, i);
+                spot.x += spot.width + 2f;
             }
+            using (new EditorGUI.DisabledScope(IsNew))
+                if (IrisPuzzleSkin.Button(spot, new GUIContent("+", "새 판을 맨 뒤에 만듭니다."))) Switch(_day, _day.Stages.Length);
+
+            spot = new Rect(bar.xMax - 12f - 76f, y, 76f, IrisPuzzleSkin.ROW);
+            using (new EditorGUI.DisabledScope(!hasUnsavedChanges || EditorApplication.isPlayingOrWillChangePlaymode))
+                if (IrisPuzzleSkin.Button(spot, new GUIContent(hasUnsavedChanges ? "저장" : "저장됨"), true)) SaveChanges();
+            spot = new Rect(spot.x - GAP - 98f, y, 98f, IrisPuzzleSkin.ROW);
+            if (IrisPuzzleSkin.Button(spot, new GUIContent("모든 판 검사", "저장된 모든 사건의 판을 검사합니다."))) CheckAll();
+            spot = new Rect(spot.x - GAP - 98f, y, 98f, IrisPuzzleSkin.ROW);
+            if (IrisPuzzleSkin.Button(spot, new GUIContent("판 복사해 오기", "다른 판의 모양을 지금 판에 복사합니다.")))
+                ShowMenu(_days.SelectMany(day => Enumerable.Range(0, day.Stages.Length).Select(i => (Label(day) + "/" + PlateName(day, i), day, i))), Copy);
         }
 
         /// <summary>파일에 저장된 모든 사건의 판을 검사해 목록을 채운다.</summary>
         private void CheckAll() => _results = _days.SelectMany(day => IrisPuzzleResult.Check(day, false)).ToArray();
 
-        /// <summary>모든 판의 검사 결과를 목록으로 그리고, 줄을 누르면 그 판을 연다.</summary>
-        private void DrawResults()
+        /// <summary>자리 area에 모든 판의 검사 결과를 표로 그리고, 줄을 누르면 그 판을 연다. 문제가 있는 줄은 색으로 나타낸다.</summary>
+        private void DrawResults(Rect area)
         {
-            using (new EditorGUILayout.HorizontalScope())
+            EditorGUI.DrawRect(area, IrisPuzzleSkin.Panel);
+            EditorGUI.DrawRect(new Rect(area.x, area.yMax - 1f, area.width, 1f), IrisPuzzleSkin.Line);
+            int problems = _results.Count(result => result.Problem != null);
+            string summary = "저장된 판 " + _results.Length + "개   ·   " + (problems == 0 ? "문제 없음" : "문제 " + problems + "개");
+            GUI.Label(new Rect(area.x + 16f, area.y + 6f, 400f, IrisPuzzleSkin.ROW), summary, IrisPuzzleSkin.Text(12, problems == 0 ? IrisPuzzleSkin.Good : IrisPuzzleSkin.Warning));
+            if (IrisPuzzleSkin.Button(new Rect(area.xMax - 72f, area.y + 8f, 60f, 24f), new GUIContent("닫기")))
             {
-                int problems = _results.Count(result => result.Problem != null);
-                EditorGUILayout.LabelField("저장된 판 " + _results.Length + "개 · " + (problems == 0 ? "문제 없음" : "문제 " + problems + "개"), EditorStyles.boldLabel);
-                if (GUILayout.Button("닫기", GUILayout.Width(60f)))
-                {
-                    _results = null;
-                    GUIUtility.ExitGUI();
-                }
+                _results = null;
+                GUIUtility.ExitGUI();
             }
             IrisPuzzleResult picked = null;
-            _listScroll = EditorGUILayout.BeginScrollView(_listScroll, GUILayout.Height(LIST_HEIGHT));
-            foreach (IrisPuzzleResult result in _results)
+            var view = new Rect(area.x, area.y + 38f, area.width, area.height - 44f);
+            var content = new Rect(0f, 0f, view.width - 16f, _results.Length * LIST_ROW);
+            _listScroll = GUI.BeginScrollView(view, _listScroll, content, GUIStyle.none, GUI.skin.verticalScrollbar);
+            for (int i = 0; i < _results.Length; i++)
             {
-                string icon = result.Problem == null ? "TestPassed" : result.Blocked ? "console.erroricon.sml" : "console.warnicon.sml";
-                string text = Label(result.Day) + "   " + PlateName(result.Day, result.Plate) + "   " +
-                    (result.Problem ?? "최소 조작 " + result.Moves + "칸, 정답 " + result.Solutions + "개");
-                if (GUILayout.Button(new GUIContent(" " + text, EditorGUIUtility.IconContent(icon).image), EditorStyles.label, GUILayout.Height(18f))) picked = result;
-                EditorGUIUtility.AddCursorRect(GUILayoutUtility.GetLastRect(), MouseCursor.Link);
+                IrisPuzzleResult result = _results[i];
+                var row = new Rect(8f, i * LIST_ROW, content.width - 8f, LIST_ROW);
+                Color state = result.Problem == null ? IrisPuzzleSkin.Good : result.Blocked ? IrisPuzzleSkin.Bad : IrisPuzzleSkin.Warning;
+                IrisPuzzleSkin.Tile(row, result.Day == _day && result.Plate == _plate);
+                IrisPuzzleSkin.Fill(new Rect(row.x + 10f, row.center.y - 3.5f, 7f, 7f), state, 3.5f);
+                GUI.Label(new Rect(row.x + 28f, row.y, 220f, row.height), Label(result.Day), IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright));
+                GUI.Label(new Rect(row.x + 252f, row.y, 150f, row.height), PlateName(result.Day, result.Plate), IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
+                GUI.Label(new Rect(row.x + 406f, row.y, row.width - 410f, row.height), result.Problem ?? "최소 " + result.Moves + "칸   ·   정답 " + result.Solutions + "개",
+                    IrisPuzzleSkin.Text(12, result.Problem == null ? IrisPuzzleSkin.Bright : state));
+                if (IrisPuzzleSkin.Press(row, "")) picked = result;
             }
-            EditorGUILayout.EndScrollView();
+            GUI.EndScrollView();
             if (picked == null) return;
             // 편집 창이 다루지 못하는 판은 Inspector에서 고치게 파일을 고른다.
             if (picked.Readable) Switch(picked.Day, picked.Plate);
@@ -317,31 +368,31 @@ namespace EyeMaze.EditorTools
         private static string PlateName(CaseDay day, int plate) =>
             (plate + 1) + "번 판" + (plate >= day.Stages.Length ? " (새 판)" : plate >= day.Plates ? " (쓰지 않는 판)" : "");
 
-        /// <summary>column 자리에 놓을 장치를 고르는 그림 단추를 세로로 그린다. 쓸 수 없는 것은 흐리게 하고 이유를 도움말로 단다.</summary>
+        /// <summary>column 자리에 놓을 장치를 고르는 단추를 그림과 이름으로 세로로 그린다. 창이 낮으면 이름을 뺀다. 쓸 수 없으면 흐리게 하고 이유를 도움말로 단다.</summary>
         private void DrawTools(Rect column)
         {
-            float size = Mathf.Min(TOOL_SIZE, (column.height - TOOL_GAP) / Tools.Length - TOOL_GAP);
-            EditorGUI.DrawRect(column, new Color(0.13f, 0.135f, 0.145f));
+            EditorGUI.DrawRect(column, IrisPuzzleSkin.Panel);
+            EditorGUI.DrawRect(new Rect(column.xMax - 1f, column.y, 1f, column.height), IrisPuzzleSkin.Line);
+            float height = Mathf.Min(TOOL_SIZE, (column.height - TOOL_GAP * 3f) / Tools.Length - TOOL_GAP);
+            bool named = height >= 48f;
             for (int i = 0; i < Tools.Length; i++)
             {
                 var (piece, color, half, name) = Tools[i];
-                var spot = new Rect(column.x + (column.width - size) / 2f, column.y + TOOL_GAP + i * (size + TOOL_GAP), size, size);
+                var spot = new Rect(column.x + 6f, column.y + TOOL_GAP * 2f + i * (height + TOOL_GAP), column.width - 13f, height);
                 string reason = _testing ? "테스트 모드에서는 고칠 수 없습니다." : null;
                 bool chosen = i == _tool && !_testing;
-                bool hover = reason == null && spot.Contains(Event.current.mousePosition);
-                if (Event.current.type == EventType.Repaint)
-                {
-                    Color back = chosen ? new Color(0.16f, 0.4f, 0.4f) : hover ? new Color(0.24f, 0.25f, 0.27f) : new Color(0.17f, 0.175f, 0.185f);
-                    GUI.DrawTexture(spot, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, back, 0f, 5f);
-                    if (chosen) GUI.DrawTexture(spot, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0f, Good, 1.5f, 5f);
-                    float inset = size * 0.12f;
-                    GUI.DrawTexture(new Rect(spot.x + inset, spot.y + inset, size - inset * 2f, size - inset * 2f), _canvas.Icon(piece, color, half),
-                        ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, reason == null ? 1f : 0.22f), 0f, 0f);
-                    GUI.Label(new Rect(spot.x + 3f, spot.y, 14f, 13f), (i + 1).ToString(), EditorStyles.miniLabel);
-                }
-                var label = new GUIContent("", name + " (" + (i + 1) + ")" + (reason == null ? "" : "\n" + reason));
                 using (new EditorGUI.DisabledScope(reason != null))
-                    if (GUI.Button(spot, label, GUIStyle.none)) _tool = i;
+                {
+                    IrisPuzzleSkin.Tile(spot, chosen);
+                    float size = Mathf.Min(34f, height - (named ? 20f : 4f));
+                    var icon = new Rect(spot.center.x - size / 2f, named ? spot.y + 4f : spot.center.y - size / 2f, size, size);
+                    if (Event.current.type == EventType.Repaint)
+                        GUI.DrawTexture(icon, _canvas.Icon(piece, color, half), ScaleMode.ScaleToFit, true, 0f, new Color(1f, 1f, 1f, reason == null ? 1f : 0.22f), 0f, 0f);
+                    GUI.Label(new Rect(spot.x + 5f, spot.y + 3f, 12f, 12f), (i + 1).ToString(), IrisPuzzleSkin.Text(9, IrisPuzzleSkin.Dim));
+                    if (named)
+                        GUI.Label(new Rect(spot.x, spot.yMax - 19f, spot.width, 15f), name, IrisPuzzleSkin.Text(10, chosen ? IrisPuzzleSkin.Bright : IrisPuzzleSkin.Dim, false, TextAnchor.MiddleCenter));
+                    if (IrisPuzzleSkin.Press(spot, name + " (" + (i + 1) + ")" + (reason == null ? "" : "\n" + reason))) _tool = i;
+                }
             }
         }
 
@@ -357,41 +408,48 @@ namespace EyeMaze.EditorTools
             now.Use();
         }
 
-        /// <summary>고른 장치의 이름과 바꿀 수 있는 색이나 방향을 그린다. 고른 것이 없으면 그리지 않는다.</summary>
+        /// <summary>고른 장치의 그림과 이름, 바꿀 수 있는 색이나 방향을 그린다. 고른 것이 없으면 고르는 방법을 쓴다.</summary>
         private void DrawPicked()
         {
-            if (!_picked.HasValue) return;
-            IrisPuzzleSpot spot = _picked.Value;
-            EditorGUILayout.Space(10f);
-            EditorGUILayout.LabelField("고른 장치", EditorStyles.boldLabel);
-            string place = spot.Ring == IrisPuzzleSpot.GOALS ? "" : "   ·   " + IrisPuzzleDraft.RingName(spot.Ring, _draft.RingCount) + " 고리";
-            EditorGUILayout.LabelField(NameOf(spot) + place);
-            if (spot.Piece == IrisPuzzlePiece.Lens)
+            if (!_picked.HasValue)
             {
-                EditorGUI.BeginChangeCheck();
-                int color = GUILayout.Toolbar((int)_draft.LensColor(spot) - 1, _draft.LensHalf(spot) ? HalfColors : LensColors);
-                if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetLensColor(spot, (IrisColor)(color + 1)));
+                GUI.Label(IrisPuzzleSkin.Row(32f), "눈에서 장치를 누르면 여기에 나옵니다.", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
+                return;
             }
+            IrisPuzzleSpot spot = _picked.Value;
+            bool lens = spot.Piece == IrisPuzzlePiece.Lens;
+            IrisColor tint = lens ? _draft.LensColor(spot) : spot.Piece == IrisPuzzlePiece.Goal ? _draft.Stage.GoalColor(_draft.IndexOf(spot)) : IrisColor.White;
+            string place = spot.Ring == IrisPuzzleSpot.GOALS ? "" : IrisPuzzleDraft.RingName(spot.Ring, _draft.RingCount) + " 고리";
+            DrawTitle(_canvas.Icon(spot.Piece, tint, lens && _draft.LensHalf(spot)), NameOf(spot), place);
+            if (lens)
+                Choose((int)_draft.LensColor(spot) - 1, _draft.LensHalf(spot) ? HalfColors : LensColors, LensDots, color => _draft.SetLensColor(spot, (IrisColor)(color + 1)));
             else if (spot.Piece == IrisPuzzlePiece.Goal)
             {
                 int goal = _draft.IndexOf(spot);
-                EditorGUI.BeginChangeCheck();
-                int color = GUILayout.Toolbar((int)_draft.Stage.GoalColor(goal), GoalColors);
-                if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetGoalColor(goal, (IrisColor)color));
+                Choose((int)_draft.Stage.GoalColor(goal), GoalColors, GoalDots, color => _draft.SetGoalColor(goal, (IrisColor)color));
             }
+            // 가장 바깥 고리에서 바깥으로 쏘면 막을 것이 없어 고르지 않는다.
             else if (spot.Piece == IrisPuzzlePiece.Emitter && spot.Ring > 0)
-            {
-                // 가장 바깥 고리에서 바깥으로 쏘면 막을 것이 없어 고르지 않는다.
-                EditorGUI.BeginChangeCheck();
-                int side = GUILayout.Toolbar(_draft.Stage.ShootsOutward(spot.Ring) ? 1 : 0, EmitterSides);
-                if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetOutward(spot.Ring, side == 1));
-            }
+                Choose(_draft.Stage.ShootsOutward(spot.Ring) ? 1 : 0, EmitterSides, null, side => _draft.SetOutward(spot.Ring, side == 1));
             else if (spot.Piece == IrisPuzzlePiece.Deflector)
-            {
-                EditorGUI.BeginChangeCheck();
-                int side = GUILayout.Toolbar(_draft.ExitSide > 0 ? 1 : 0, ExitSides);
-                if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetExitSide(side == 1 ? 1 : -1));
-            }
+                Choose(_draft.ExitSide > 0 ? 1 : 0, ExitSides, null, side => _draft.SetExitSide(side == 1 ? 1 : -1));
+        }
+
+        /// <summary>지금 값 chosen을 표시한 선택 줄을 그리고, 다른 것을 고르면 그 번호로 change를 적용한다. labels와 dots는 글과 색 점이다.</summary>
+        private void Choose(int chosen, string[] labels, Color[] dots, System.Action<int> change)
+        {
+            GUILayout.Space(10f);
+            int next = IrisPuzzleSkin.Segments(IrisPuzzleSkin.Row(30f), chosen, labels, dots);
+            if (next != chosen) Edit(() => change(next));
+        }
+
+        /// <summary>고른 장치의 그림 icon과 이름 name, 오른쪽 끝에 자리 place를 한 줄로 그린다.</summary>
+        private static void DrawTitle(Texture icon, string name, string place)
+        {
+            Rect title = IrisPuzzleSkin.Row(32f);
+            if (Event.current.type == EventType.Repaint) GUI.DrawTexture(new Rect(title.x, title.y, 32f, 32f), icon, ScaleMode.ScaleToFit);
+            GUI.Label(new Rect(title.x + 42f, title.y, title.width - 42f, title.height), name, IrisPuzzleSkin.Text(14, IrisPuzzleSkin.Bright));
+            GUI.Label(title, place, IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim, false, TextAnchor.MiddleRight));
         }
 
         /// <summary>놓인 장치 spot을 사람이 읽는 이름으로 반환한다.</summary>
@@ -402,22 +460,27 @@ namespace EyeMaze.EditorTools
             return (_draft.IndexOf(spot) + 1) + "번 표적";
         }
 
-        /// <summary>고리 수와 가운데 렌즈 설정을 그린다.</summary>
+        /// <summary>고리 수와 가운데 반반 렌즈, 렌즈의 방향을 그린다.</summary>
         private void DrawShape()
         {
-            EditorGUILayout.LabelField("모양", EditorStyles.boldLabel);
-            EditorGUI.BeginChangeCheck();
-            int rings = EditorGUILayout.IntSlider("고리 수", _draft.RingCount, IrisPuzzleDraft.MIN_RINGS, IrisPuzzleDraft.MAX_RINGS);
-            if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetRingCount(rings));
-            EditorGUI.BeginChangeCheck();
-            bool core = EditorGUILayout.Toggle(new GUIContent("가운데 반반 렌즈", "안쪽 고리와 함께 돕니다. 빛은 나가는 쪽 반의 색으로 물듭니다."), _draft.Stage.HasCore);
-            if (EditorGUI.EndChangeCheck()) Edit(() => _draft.SetCore(core));
-            if (!core) return;
-            using (new EditorGUILayout.HorizontalScope())
+            Rect row = IrisPuzzleSkin.Row(30f);
+            GUI.Label(row, "고리", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright));
+            int chosen = _draft.RingCount - IrisPuzzleDraft.MIN_RINGS;
+            int next = IrisPuzzleSkin.Segments(new Rect(row.xMax - 120f, row.y, 120f, row.height), chosen, RingCounts);
+            if (next != chosen) Edit(() => _draft.SetRingCount(next + IrisPuzzleDraft.MIN_RINGS));
+            GUILayout.Space(10f);
+            GUI.Label(IrisPuzzleSkin.Row(20f), "가운데 렌즈", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright));
+            GUILayout.Space(4f);
+            int core = _draft.Stage.HasCore ? 1 : 0;
+            int kind = IrisPuzzleSkin.Segments(IrisPuzzleSkin.Row(30f), core, CoreKinds);
+            if (kind != core) Edit(() => _draft.SetCore(kind == 1));
+            GUILayout.Space(8f);
+            row = IrisPuzzleSkin.Row(IrisPuzzleSkin.ROW);
+            float width = (row.width - 6f) / 2f;
+            using (new EditorGUI.DisabledScope(core == 0))
             {
-                EditorGUILayout.PrefixLabel("렌즈 방향");
-                if (GUILayout.Button("왼쪽으로 한 칸")) Edit(() => _draft.TurnCore(-1));
-                if (GUILayout.Button("오른쪽으로 한 칸")) Edit(() => _draft.TurnCore(1));
+                if (IrisPuzzleSkin.Button(new Rect(row.x, row.y, width, row.height), new GUIContent("왼쪽으로 한 칸", "렌즈의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(-1));
+                if (IrisPuzzleSkin.Button(new Rect(row.xMax - width, row.y, width, row.height), new GUIContent("오른쪽으로 한 칸", "렌즈의 방향을 돌립니다."))) Edit(() => _draft.TurnCore(1));
             }
         }
 
@@ -435,62 +498,67 @@ namespace EyeMaze.EditorTools
             ResetTurns();
         }
 
-        /// <summary>테스트 모드 스위치와, 켜져 있으면 돌린 칸 수, 처음으로, 여기를 시작으로를 그린다.</summary>
+        /// <summary>돌린 칸 수와 풀렸는지, 처음으로와 여기를 시작으로 단추를 그린다. 테스트 모드에서만 부른다.</summary>
         private void DrawTest()
         {
-            EditorGUI.BeginChangeCheck();
-            bool testing = GUILayout.Toggle(_testing, _testing ? "테스트 모드 켜짐" : "테스트 모드 꺼짐", "Button", GUILayout.Height(28f));
-            if (EditorGUI.EndChangeCheck()) SetTesting(testing);
-            if (!_testing) return;
-            EditorGUILayout.LabelField("돌린 칸 수 " + _moves + (_dial.Complete ? "   ·   풀림" : ""), Tinted(EditorStyles.boldLabel, 13, _dial.Complete ? Good : EditorStyles.label.normal.textColor));
-            using (new EditorGUILayout.HorizontalScope())
+            Rect row = IrisPuzzleSkin.Row(34f);
+            DrawCount(row, _moves.ToString(), "칸 돌림", _dial.Complete ? IrisPuzzleSkin.Good : IrisPuzzleSkin.Bright);
+            if (_dial.Complete) GUI.Label(row, "풀림", IrisPuzzleSkin.Text(14, IrisPuzzleSkin.Good, false, TextAnchor.MiddleRight));
+            GUILayout.Space(10f);
+            row = IrisPuzzleSkin.Row(IrisPuzzleSkin.ROW);
+            float width = (row.width - 6f) / 2f;
+            if (IrisPuzzleSkin.Button(new Rect(row.x, row.y, width, row.height), new GUIContent("처음으로"))) ResetTurns();
+            if (IrisPuzzleSkin.Button(new Rect(row.xMax - width, row.y, width, row.height), new GUIContent("여기를 시작으로", "지금 돌려 둔 모양을 판의 시작으로 정합니다.")))
             {
-                if (GUILayout.Button("처음으로")) ResetTurns();
-                if (GUILayout.Button("여기를 시작으로"))
-                {
-                    _draft.SetStart(_turns);
-                    ResetTurns();
-                    Rebuild();
-                }
+                _draft.SetStart(_turns);
+                ResetTurns();
+                Rebuild();
             }
         }
 
-        /// <summary>최소 조작 수와 정답 수를 크게 보여 주고 최소로 푸는 방법과 경고를 그린다. 제목 색은 문제의 정도를 나타낸다.</summary>
+        /// <summary>자리 row에 큰 숫자 number와 작은 단위 unit을 색 color로 이어 쓴다.</summary>
+        private static void DrawCount(Rect row, string number, string unit, Color color)
+        {
+            GUIStyle big = IrisPuzzleSkin.Text(28, color, true);
+            float width = big.CalcSize(new GUIContent(number)).x;
+            GUI.Label(row, number, big);
+            GUI.Label(new Rect(row.x + width + 5f, row.y + 4f, row.width - width - 5f, row.height - 4f), unit, IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
+        }
+
+        /// <summary>최소 조작 수와 정답 수를 크게 보여 주고 그 아래에 푸는 방법이나 풀 수 없는 까닭을 쓴다. 결과가 달라져도 높이는 같다.</summary>
         private void DrawCheck()
         {
-            var warnings = new List<string>(_overlaps);
             bool solvable = _solver.Done && _solver.Best != null;
-            if (solvable && _solver.Moves == 0) warnings.Add("시작부터 풀려 있습니다. 테스트 모드에서 고리를 돌린 뒤 \"여기를 시작으로\"를 눌러 주세요.");
-            if (_plate >= _day.Instructions.Length || _day.Instructions[_plate].IsEmpty)
-                warnings.Add("안내 글이 없는 판입니다. 게임에서 쓰려면 사건 자료의 Inspector에서 연결해 주세요.");
-            string title = !_solver.Done ? "세는 중 " + (int)(_solver.Progress * 100f) + "%" :
-                solvable ? _solver.Moves + "칸 · 정답 " + _solver.Solutions + "개" : "풀 수 없는 판";
-            Color color = !_solver.Done ? EditorStyles.label.normal.textColor : !solvable ? Bad : warnings.Count > 0 ? Warning : Good;
-            EditorGUILayout.Space(4f);
-            EditorGUILayout.LabelField(title, Tinted(EditorStyles.boldLabel, 22, color), GUILayout.Height(32f));
-            if (solvable)
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    EditorGUILayout.LabelField(Answer(), EditorStyles.wordWrappedMiniLabel);
-                    if (GUILayout.Button("정답 보기", GUILayout.Width(76f))) ShowAnswer();
-                }
-            foreach (string warning in warnings) EditorGUILayout.HelpBox(warning, MessageType.Warning);
+            bool solved = solvable && _solver.Moves == 0;
+            Color color = !_solver.Done ? IrisPuzzleSkin.Dim : !solvable ? IrisPuzzleSkin.Bad : solved || _overlaps.Length > 0 ? IrisPuzzleSkin.Warning : IrisPuzzleSkin.Good;
+            Rect row = IrisPuzzleSkin.Row(34f);
+            DrawCount(new Rect(row.x, row.y, row.width / 2f, row.height), solvable ? _solver.Moves.ToString() : "–", "칸", color);
+            DrawCount(new Rect(row.center.x, row.y, row.width / 2f, row.height), _solver.Done ? _solver.Solutions.ToString() : "–", "개", color);
+            row = IrisPuzzleSkin.Row(14f);
+            GUI.Label(row, "최소 조작", IrisPuzzleSkin.Text(11, IrisPuzzleSkin.Dim));
+            GUI.Label(new Rect(row.center.x, row.y, row.width / 2f, row.height), "정답", IrisPuzzleSkin.Text(11, IrisPuzzleSkin.Dim));
+            GUILayout.Space(12f);
+            row = IrisPuzzleSkin.Row(ANSWER_ROW * IrisPuzzleDraft.MAX_RINGS);
+            string message = !_solver.Done ? "세는 중 " + (int)(_solver.Progress * 100f) + "%" : !solvable ? "풀 수 없는 판입니다."
+                : solved ? "시작부터 풀려 있습니다. 테스트에서 고리를 돌린 뒤 \"여기를 시작으로\"를 눌러 주세요." : null;
+            if (message == null) DrawAnswer(row);
+            else GUI.Label(row, message, IrisPuzzleSkin.Text(12, color, false, TextAnchor.UpperLeft, true));
+            GUILayout.Space(10f);
+            using (new EditorGUI.DisabledScope(!solvable))
+                if (IrisPuzzleSkin.Button(IrisPuzzleSkin.Row(IrisPuzzleSkin.ROW), new GUIContent("정답 보기", "테스트 모드에서 최소 정답으로 돌려 보여 줍니다."))) ShowAnswer();
         }
 
-        /// <summary>글꼴 모양 style을 크기 size와 색 color로 바꾼 사본을 반환한다.</summary>
-        private static GUIStyle Tinted(GUIStyle style, int size, Color color)
+        /// <summary>최소로 푸는 고리별 방향과 칸 수를 자리 area의 위에서부터 한 줄씩 쓴다.</summary>
+        private void DrawAnswer(Rect area)
         {
-            var tinted = new GUIStyle(style) { fontSize = size };
-            tinted.normal.textColor = tinted.hover.textColor = color;
-            return tinted;
-        }
-
-        /// <summary>최소로 푸는 고리별 방향과 칸 수를 글로 반환한다.</summary>
-        private string Answer()
-        {
-            string[] parts = _solver.Best.Select((steps, i) => (steps, i)).Where(part => part.steps != 0)
-                .Select(part => IrisPuzzleDraft.RingName(part.i, _solver.Best.Length) + (part.steps > 0 ? " 오른쪽 " : " 왼쪽 ") + Mathf.Abs(part.steps)).ToArray();
-            return parts.Length == 0 ? "돌리지 않아도 풀립니다." : string.Join(", ", parts);
+            for (int i = 0; i < _solver.Best.Length; i++)
+            {
+                int steps = _solver.Best[i];
+                var row = new Rect(area.x, area.y + ANSWER_ROW * i, area.width, ANSWER_ROW);
+                string turn = steps == 0 ? "그대로" : (steps > 0 ? "오른쪽 " : "왼쪽 ") + Mathf.Abs(steps) + "칸";
+                GUI.Label(row, IrisPuzzleDraft.RingName(i, _solver.Best.Length) + " 고리", IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Dim));
+                GUI.Label(row, turn, IrisPuzzleSkin.Text(12, steps == 0 ? IrisPuzzleSkin.Dim : IrisPuzzleSkin.Bright, false, TextAnchor.MiddleRight));
+            }
         }
 
         /// <summary>판은 그대로 두고 테스트 모드에서 고리를 최소 정답의 자리로 돌려 보여 준다.</summary>
@@ -512,14 +580,30 @@ namespace EyeMaze.EditorTools
                 else if (Tools[_tool].piece == IrisPuzzlePiece.Goal) Outline(new IrisPuzzleSpot(IrisPuzzlePiece.Goal, IrisPuzzleSpot.GOALS, _draft.Stage.Goals[_goal]));
                 if (board.Contains(mouse)) refusal = DrawPreview(_canvas.ToBoard(mouse));
             });
-            string hint = _testing ? "끌기, 휠  고리 돌리기" : "클릭  놓기, 고르기     끌기  옮기기     우클릭  지우기";
-            GUI.Label(new Rect(board.x + 8f, board.yMax - 20f, board.width - 16f, 18f), hint, EditorStyles.miniLabel);
+            if (_testing) IrisPuzzleSkin.Frame(board, _dial.Complete ? IrisPuzzleSkin.Good : IrisPuzzleSkin.Line, 2f, 0f);
+            var bottom = new Rect(board.x, board.yMax - HINT_HEIGHT + 6f, board.width, 18f);
+            if (_testing) IrisPuzzleSkin.Hints(bottom, ("끌기 · 휠", "고리 돌리기"));
+            else IrisPuzzleSkin.Hints(bottom, ("클릭", "놓기, 고르기"), ("끌기", "옮기기"), ("우클릭", "지우기"));
+            DrawNotices(board);
             if (refusal == null) return;
-            var text = new GUIContent(refusal);
-            Vector2 size = EditorStyles.helpBox.CalcSize(text) + new Vector2(6f, 4f);
+            GUIStyle style = IrisPuzzleSkin.Text(12, IrisPuzzleSkin.Bright, false, TextAnchor.MiddleCenter);
+            Vector2 size = style.CalcSize(new GUIContent(refusal)) + new Vector2(20f, 12f);
             var spot = new Rect(Mathf.Min(mouse.x + 16f, board.xMax - size.x), Mathf.Min(mouse.y + 16f, board.yMax - size.y), size.x, size.y);
-            EditorGUI.DrawRect(spot, new Color(0.24f, 0.08f, 0.08f, 0.96f));
-            GUI.Label(spot, text, EditorStyles.helpBox);
+            IrisPuzzleSkin.Fill(spot, new Color(0.3f, 0.09f, 0.09f, 0.97f), 5f);
+            GUI.Label(spot, refusal, style);
+        }
+
+        /// <summary>겹친 장치와 빠진 안내 글을 눈 그림 board의 왼쪽 위 구석에 알린다. 오른쪽 칸은 밀지 않는다.</summary>
+        private void DrawNotices(Rect board)
+        {
+            var spot = new Rect(board.x + 10f, board.y + 10f, 0f, 24f);
+            foreach (string overlap in _overlaps)
+            {
+                IrisPuzzleSkin.Notice(spot, overlap, IrisPuzzleSkin.Warning);
+                spot.y += spot.height + 4f;
+            }
+            if (_plate >= _day.Instructions.Length || _day.Instructions[_plate].IsEmpty)
+                IrisPuzzleSkin.Notice(spot, "안내 글 없음", IrisPuzzleSkin.Warning, "게임에서 쓰려면 사건 자료의 Inspector에서 안내 글을 연결해 주세요.");
         }
 
         /// <summary>눈 좌표 point의 칸에 놓이거나 옮겨질 장치를 반투명하게 그린다. 놓을 수 없으면 칸을 빨갛게 칠하고 이유를 반환한다.</summary>
@@ -605,8 +689,7 @@ namespace EyeMaze.EditorTools
             _moving = false;
             if (!board.Contains(now.mousePosition)) return;
             int ring = _dial.RingAt(point.magnitude);
-            if (now.type == EventType.MouseMove) Repaint();
-            else if (now.type == EventType.ScrollWheel && _testing && ring >= 0 && now.delta.y != 0f)
+            if (now.type == EventType.ScrollWheel && _testing && ring >= 0 && now.delta.y != 0f)
             {
                 Turn(ring, now.delta.y > 0f ? -1 : 1);
                 now.Use();
