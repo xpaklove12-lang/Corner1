@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049899
-    m_Localized: Search using the photos and exam report.
+    m_Localized: "Search using photos and forensic findings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
@@ -81,7 +81,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049910
-    m_Localized: No report
+    m_Localized: "No findings yet"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049911
@@ -157,7 +157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049977
-    m_Localized: Receive the exam report first.
+    m_Localized: "Wait for the forensic findings first."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049978

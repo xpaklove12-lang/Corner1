@@ -307,10 +307,6 @@ MonoBehaviour:
     m_Key: day3.case.field.body
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893206
-    m_Key: day3.case.partner.autopsy.body
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893207
     m_Key: day3.case.belongings.hello
     m_Metadata:
@@ -517,10 +513,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699514904
     m_Key: day3.case.candidate18.record
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Key: day3.case.partner.external.body
     m_Metadata:
       m_Items: []
   m_Metadata:

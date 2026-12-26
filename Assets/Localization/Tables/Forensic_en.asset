@@ -19,142 +19,35 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049895
-    m_Localized: "Sending the exam report with external findings.\nCross-check the missing persons list in Identity."
+    m_Localized: "Sending the forensic findings.\nCheck them against the missing persons list in Identity."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "Exam"
+    m_Localized: "Forensics"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: 'Medical examination<pos=365>No. 1374
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      B7
-
-      Condition<pos=110>Wrapped in industrial plastic.
-
-      Height<pos=110>172
-      cm<pos=300>Weight<pos=390>68 kg
-
-      Blood<pos=110>O
-
-      DNA<pos=110>Matches
-      eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Night of Jan 9 to dawn Jan 10, 2002
-
-      Cause<pos=110>Ligature
-      strangulation
-
-      Wrists<pos=110>Restraint marks on both
-
-      Opinion<pos=110>Homicide.
-      No personal ID found.
-
-      <pos=110>Check missing persons in Identity.'
+    m_Localized: "Forensics  02-0111  \u00B7  Hwabong B7\nBody   Male \u00B7 172 cm \u00B7 68 kg \u00B7 Type O\nTooth wear   Est. age 28\u201336\nEst. death   Night of Jan 9 to dawn Jan 10, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Thick calluses inside thumb and index finger\nRight hand   Few calluses \u00B7 watch mark on wrist\nClavicle   Fully fused at inner end \u00B7 typical by age 30\nBoth hands   Black iron filings under nails\nRight knee   Faded vertical mark, 8 cm \u00B7 even stitches\nLeft knee   Unhealed abrasion\n\nFound   [date]\nAt scene   Wrapped in industrial plastic\nWrists   Restraint marks on both\nEyes   Both removed \u00B7 smooth, even cuts\nDNA   Matches the eye received at HQ\nItems   No items identifying the deceased\nExaminer   Han Seojin, Forensics \u00B7 1374 / 2681"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: 'Sending two exam reports, each with external findings.
-
-      I
-      will contact you about the item found with them once we finish examining it.'
+    m_Localized: "Sending the findings for both bodies, one file per case number.\nI'll follow up when we finish examining the items found with them."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: 'Medical examination<pos=365>No. 02-0113
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Male
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      C7
-
-      Height<pos=110>174 cm<pos=300>Weight<pos=390>66 kg
-
-      Blood<pos=110>B
-
-      DNA<pos=110>Matches
-      one eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Before 10 PM, Jan 12, 2002
-
-      Cause<pos=110>Ligature
-      strangulation
-
-      Wrists<pos=110>Restraint marks on both
-
-      Opinion<pos=110>Homicide.
-      Item found with body under examination.
-
-      <pos=110>Check missing persons
-      in Identity.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588322275328
-    m_Localized: External findings
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715840
-    m_Localized: "External findings<pos=365>No. 2681\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 28\u201336.\nClavicle<pos=110>Medial
-      end fully fused.\n<pos=110>Fusion completes around age 30.\nLeft hand<pos=110>Thick
-      calluses inside thumb and index.\nRight hand<pos=110>Few calluses. Watch mark
-      on wrist.\nNails<pos=110>Black iron filings under nails of both hands.\nRight
-      knee<pos=110>Vertical mark, 8 cm.\n<pos=110>Even stitch spacing. Faded.\nLeft
-      knee<pos=110>Unhealed abrasion."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893220
-    m_Localized: "External findings<pos=365>No. 02-0113\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 30\u201336.\nRight hand<pos=110>Thick
-      calluses on palm.\nLeft hand<pos=110>Tip of little finger missing. Healed long
-      ago.\n<pos=110>Watch mark on wrist.\nRight knee<pos=110>Bruise. Recent.\nClothing<pos=110>Shirt
-      and trousers. No coat."
+    m_Localized: "Forensics  02-0113  \u00B7  Hwabong C7\nBody   Male \u00B7 174 cm \u00B7 66 kg \u00B7 Type B\nTooth wear   Est. age 30\u201336\nEst. death   Before 10 PM, Jan 12, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Little fingertip missing \u00B7 long healed\nRight hand   Thick calluses on palm\nWrists   Restraint marks on both\nLeft wrist   Watch mark\nRight knee   Recent bruise\nClothing   Shirt and trousers \u00B7 no coat\n\nFound   [date]\nEyes   Both removed \u00B7 smooth, even cuts\nDNA   Matches one of the eyes received at HQ\nItems   Items found with the bodies under review\nExaminer   Han Seojin, Forensics"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: "Medical examination<pos=365>No. 1526\n\nCase<pos=110>02-0112\nName<pos=110>Unknown<pos=300>Sex<pos=390>Male\nFound<pos=110>[date]\nLocation<pos=110>Hwabong K6\nCondition<pos=110>Wrapped in industrial plastic.\nHeight<pos=110>175 cm<pos=300>Weight<pos=390>77 kg\nBlood<pos=110>A\nDNA<pos=110>Matches eye received at HQ\nExaminer<pos=110>Han Seojin, Forensics<page>Cause and opinion\n\nEst. death<pos=110>Night of Jan 11, 2002\nCause<pos=110>Ligature strangulation\nWrists<pos=110>Restraint marks on both\nClothing<pos=110>All coat pockets empty.\nOpinion<pos=110>Homicide. Belongings under examination.\n<pos=110>Check missing persons in Identity."
+    m_Localized: "Forensics  02-0112  \u00B7  Hwabong K6\nBody   Male \u00B7 175 cm \u00B7 77 kg \u00B7 Type A\nTooth wear   Est. age 40\u201348\nEst. death   Night of Jan 11, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   No calluses \u00B7 watch mark on wrist\nRight hand   Middle finger callus by first joint\nNeck   Deeper tan on the left\nLeft forearm   Palm-sized rough patch \u00B7 no stitches\nRight hand   Unhealed scratch on back of hand\n\nFound   [date]\nAt scene   Wrapped in industrial plastic\nWrists   Restraint marks on both\nEyes   Both removed \u00B7 smooth, even cuts\nDNA   Matches the eye received at HQ\nItems   All coat pockets empty \u00B7 items under review\nExaminer   Han Seojin, Forensics \u00B7 1526 / 2943"
     m_Metadata:
       m_Items: []
   - m_Id: 193686493048832
-    m_Localized: "Sending the exam report with external findings.\nI will contact you separately once we finish examining the belongings."
+    m_Localized: "Sending the forensic findings.\nI'll follow up when we finish examining the belongings."
     m_Metadata:
       m_Items: []
-  - m_Id: 384588439715841
-    m_Localized: "External findings<pos=365>No. 2943\nCase<pos=110>02-0112\nHead<pos=110>Both eyes removed. Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 40\u201348.\nNeck<pos=110>Left side more tanned than right.\nRight hand<pos=110>Callus beside the first joint of the middle finger.\nLeft hand<pos=110>No calluses. Watch mark on wrist.\nLeft forearm<pos=110>Palm-sized patch of uneven skin. No stitch marks.\nRight hand<pos=110>Unhealed scratch on the back of the hand.\nExaminer<pos=110>Han Seojin, Forensics"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715850
-    m_Localized: "Exam summary  02-0111<pos=365>Found in B7\nBody   Male \u00B7 172 cm \u00B7 68 kg \u00B7 Type O\nTooth wear   Est. age 28\u201336\nEst. death   Night of Jan 9 to dawn Jan 10, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Thick calluses on thumb and index\nRight hand   Few calluses \u00B7 watch mark on wrist\nClavicle   Medial end fully fused\nBoth hands   Black iron filings under nails\nRight knee   Faded 8 cm mark, even stitches\nLeft knee   Unhealed abrasion"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715851
-    m_Localized: "Exam summary  02-0112<pos=365>Found in K6\nBody   Male \u00B7 175 cm \u00B7 77 kg \u00B7 Type A\nTooth wear   Est. age 40\u201348\nEst. death   Night of Jan 11, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   No calluses \u00B7 watch mark on wrist\nRight hand   Middle finger callus by first joint\nNeck   Deeper tan on the left\nLeft forearm   Palm-sized patch of rough skin\nStitches   None on left forearm\nRight hand   Unhealed scratch on back of hand"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715852
-    m_Localized: "Exam summary  02-0113<pos=365>Found in C7\nBody   Male \u00B7 174 cm \u00B7 66 kg \u00B7 Type B\nTooth wear   Est. age 30\u201336\nEst. death   Before 10 PM, Jan 12, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Little fingertip missing \u00B7 long healed\nRight hand   Thick calluses on palm\nWrists   Restraint marks on both\nLeft wrist   Watch mark\nRight knee   Recent bruise\nClothing   Shirt and trousers \u00B7 no coat"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 384588439715853
-    m_Localized: "Exam summary  02-0114<pos=365>Found in C7\nBody   Female \u00B7 161 cm \u00B7 50 kg \u00B7 Type A\nTooth wear   Est. age 24\u201329\nEst. death   Around 11 PM, Jan 12, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Calluses on thumb and ring finger\nRight hand   No calluses \u00B7 watch mark on wrist\nFingertips   Black stains resist washing\nRight ankle   Small star tattoo\nLeft elbow   Unhealed scratch\nCoat   Too large \u00B7 sleeves cover fingertips"
+  - m_Id: 341576028893206
+    m_Localized: "Forensics  02-0114  \u00B7  Hwabong C7\nBody   Female \u00B7 161 cm \u00B7 50 kg \u00B7 Type A\nTooth wear   Est. age 24\u201329\nEst. death   Around 11 PM, Jan 12, 2002\nCause   Ligature strangulation (homicide)\nLeft hand   Calluses inside thumb and ring finger\nRight hand   No calluses \u00B7 watch mark on wrist\nFingertips   Black stains resist washing\nRight ankle   Small star tattoo\nLeft elbow   Unhealed scratch\nCoat   Too large \u00B7 sleeves cover fingertips\n\nFound   [date]\nTiming   Died after 02-0113\nWrists   Restraint marks on both\nEyes   Both removed \u00B7 smooth, even cuts\nDNA   Matches one of the eyes received at HQ\nItems   Items found with the bodies under review\nExaminer   Han Seojin, Forensics"
     m_Metadata:
       m_Items: []
   references:

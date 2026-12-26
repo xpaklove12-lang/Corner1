@@ -18,18 +18,18 @@ namespace EyeMaze
         /// <summary>사건별 검안 파일 또는 소지품인지. 같은 곳에서 발견한 소지품은 그날의 눈이 함께 쓴다.</summary>
         internal bool OwnedByCase => Id == AUTOPSY || (Id == BELONGINGS && !Case.SharedMap);
         internal string Name => (_numbered && OwnedByCase ? Case.Number + "_" : "") + FileText;
-        /// <summary>작업 표시줄에 적는 짧은 이름. 번호를 붙이는 파일이면 사건 번호의 끝 두 자리로 어느 눈의 것인지 알린다</summary>
+        /// <summary>작업 표시줄의 짧은 이름. 여러 사람의 검안 정보는 사건 번호 전체로 구분한다.</summary>
         internal string ShortName
         {
             get
             {
+                if (_numbered && Id == AUTOPSY) return Case.Number;
                 string label = System.IO.Path.GetFileNameWithoutExtension(FileText);
                 label = label.Substring(label.LastIndexOf('_') + 1);
                 return _numbered && OwnedByCase ? label + " " + Case.Number[^2..] : label;
             }
         }
-        internal string Body => Id == AUTOPSY ? Case.AutopsySummary : Case.Text(Case.DocumentOf(Id).Body);
-        internal string Exam => Case.Text(Case.DocumentOf(AUTOPSY).Body, CaseStage.Discovery);
+        internal string Body => Case.Text(Case.DocumentOf(Id).Body, Id == AUTOPSY ? CaseStage.Discovery : CaseStage.Start);
 
         /// <summary>사건 day의 파일 id를 가리킨다. numbered가 참이면 사건마다 따로 오는 파일의 이름 앞에 사건 번호를 붙인다.</summary>
         internal CaseFile(CaseDay day, string id, bool numbered)

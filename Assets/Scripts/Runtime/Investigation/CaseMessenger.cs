@@ -81,7 +81,7 @@ namespace EyeMaze
         private int _requested = -1;
 
         [Header("소지품 연락")]
-        [Tooltip("검안서를 처음 연 뒤 소지품 연락이, 보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
+        [Tooltip("검안 정보를 처음 연 뒤 소지품 연락이, 보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _belongingsDelay = 12f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
         private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
@@ -369,10 +369,10 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
-        /// <summary>문서 file을 열었음을 받아, 소지품이 있는 사건의 검안서를 처음 열었으면 소지품 연락을, 보낸 문자함을 처음 열었으면 받은 문자함 연락을 기다리기 시작한다.</summary>
+        /// <summary>문서 file을 열었음을 받아, 소지품이 있는 사건의 검안 정보를 처음 열었으면 소지품 연락을, 보낸 문자함을 처음 열었으면 받은 문자함 연락을 기다리기 시작한다.</summary>
         internal void NoteOpened(CaseFile file)
         {
-            // 지도를 함께 쓰는 날에는 어느 검안서를 열어도 같은 물건의 연락이 온다.
+            // 지도를 함께 쓰는 날에는 어느 검안 정보를 열어도 같은 물건의 연락이 온다.
             CaseDay day = _reader.SharedMap ? _reader.MapCase : file.Case;
             bool belongings = file.Id == CaseFile.AUTOPSY && day.Belongings.Length > 0;
             if (!belongings && file.Id != CaseFile.SENT) return;
@@ -382,7 +382,7 @@ namespace EyeMaze
             notice.Wait = _belongingsDelay;
         }
 
-        /// <summary>사건마다 검안서나 보낸 문자함을 읽은 뒤 정한 시간이 지나면 다음 연락을 한 번 보낸다.</summary>
+        /// <summary>사건마다 검안 정보나 보낸 문자함을 읽은 뒤 정한 시간이 지나면 다음 연락을 한 번 보낸다.</summary>
         private void TickBelongings()
         {
             for (int i = 0; i < _reader.CaseCount; i++)

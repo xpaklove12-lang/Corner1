@@ -202,17 +202,15 @@ namespace EyeMaze
             Branch("시신 발견");
             TimeNode();
             Operation("발견 보고", "Conclude", "Found", ClockCue.FOUND);
-            Operation("검안서 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
-            Line("감식반  ·  검안서와 외표 소견서 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
+            Operation("검안 정보 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
+            Line("감식반  ·  검안 정보 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
             _stage = CaseStage.AutopsyReceived;
-            Line("검안 파일 수신 완료", CHAT + "CompleteTransfer");
+            Line("검안 정보 수신 완료", CHAT + "CompleteTransfer");
             TimeNode();
-            Line("검안 요약 열기", "CaseDesktop.OpenNotepad", _day.FindProperty("_autopsySummary"), stage: CaseStage.Discovery);
-            Line("시체검안서 원문", "CaseNotepad.ShowPage", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
-            Line("외표 소견서 원문", "CaseNotepad.ShowPage", _day.FindProperty("_externalFindings"));
+            Line("검안 정보 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
             if (_day.FindProperty("_belongings").arraySize > 0)
             {
-                Branch("검안서 열람 후 대기 시간 경과  ·  신원 미확정");
+                Branch("검안 정보 열람 후 대기 시간 경과  ·  신원 미확정");
                 Line("소지품 연락 예약", CHAT + "TickBelongings");
                 Line("감식반  ·  소지품 도착", CHAT + "OfferFound", Document("case.belongings", "_message"), cue: ClockCue.Offer("case.belongings"));
             }
