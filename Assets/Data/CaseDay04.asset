@@ -858,7 +858,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.514, y: 0.556}
+      - _center: {x: 0.386, y: 0.655}
         _size: 0.32
         _pullSeconds: 0
         _closeSeconds: 0
@@ -867,7 +867,7 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 1.1
         _holdSeconds: 0.9
-      - _center: {x: 0.528, y: 0.845}
+      - _center: {x: 0.24, y: 0.845}
         _size: 0.31
         _pullSeconds: 0
         _closeSeconds: 0.23
