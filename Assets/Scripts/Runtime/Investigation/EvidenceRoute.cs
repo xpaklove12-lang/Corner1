@@ -230,10 +230,10 @@ namespace EyeMaze
         /// <summary>단서 flag가 연결된 사진 묶음의 번호를 반환한다. 결론이나 빈 기록이면 음수다.</summary>
         internal int PhotoIndex(string flag) => Array.FindIndex(Frames, item => item.Flag == flag);
 
-        /// <summary>번호 slot의 사진과 출처를 큰 창에 표시하고 해당 축소 사진을 강조한다.</summary>
+        /// <summary>번호 slot의 사진과 조사 글을 바꾸고 대조 중인 지도와 후보 선택은 유지한다.</summary>
         public void SelectPhoto(int slot)
         {
-            if (_search.Mapping) _search.ToggleMap();
+            if (_search.Mapping && _reader.SiteFound) _search.ToggleMap();
             ShowPhoto(slot);
             _search.Refresh();
         }

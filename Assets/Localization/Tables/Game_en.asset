@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: 'Zoom map  [Enter]'
+    m_Localized: "Compare map  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
@@ -135,11 +135,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: Photos {0}/{1}  /  {2}  /  Site {3}  /  {4} trips left
+    m_Localized: "Trips left\n<size=145%><b>{4}</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: Photos {0}/{1}    /    {2}    /    Dispatch {3}
+    m_Localized: "Trips left\n<size=145%><b>{4}</b></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -183,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: Hwabong / Click map to zoom
+    m_Localized: "Hwabong / Click map to compare"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982

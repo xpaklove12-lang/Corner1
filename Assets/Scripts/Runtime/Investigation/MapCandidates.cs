@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -21,6 +21,9 @@ namespace EyeMaze
         [Serializable]
         private sealed class Entry
         {
+            private static readonly char[] _shiftSeparators = { ',', '、' };
+            private static readonly char[] _workSeparators = { '/', '／' };
+
             [SerializeField] private Button _row;
             [SerializeField] private GameObject _rowMark;
             [SerializeField] private TMP_Text _name;
@@ -36,12 +39,38 @@ namespace EyeMaze
             internal void Show(int number, LocalizedString key, LocalizedString record, string block, LocalizedString searchedLabel, bool chosen, bool searched, bool usable)
             {
                 _row.gameObject.SetActive(true);
-                _name.text = number + "   " + key.GetLocalizedString();
-                _record.text = record.GetLocalizedString();
-                _state.text = searched ? searchedLabel.GetLocalizedString() : block;
+                _name.text = $"{number:00}<pos=60>{key.GetLocalizedString()}";
+                ShowRecord(record.GetLocalizedString(), searched ? searchedLabel.GetLocalizedString() : block);
                 _name.color = _record.color = _state.color = chosen ? Color.white : Color.black;
                 _rowMark.SetActive(chosen);
                 _row.interactable = usable && !searched;
+            }
+
+            /// <summary>시설 기록과 구역 또는 수색 상태를 받아 작업 내용, 근무, 인원, 구역 칸을 채운다.</summary>
+            private void ShowRecord(string record, string state)
+            {
+                int shiftEnd = record.IndexOfAny(_shiftSeparators);
+                int workStart = record.IndexOfAny(_workSeparators);
+                if (shiftEnd < 0 || workStart <= shiftEnd)
+                {
+                    _record.text = record;
+                    _state.text = $"<pos=131>{state}";
+                    return;
+                }
+
+                string shift = record.Substring(0, shiftEnd).Trim();
+                string staff = record.Substring(shiftEnd + 1, workStart - shiftEnd - 1).Trim();
+                _record.text = record.Substring(workStart + 1).Trim();
+                _state.text = $"{FitCell(shift, 69)}<pos=76>{FitCell(staff, 48)}<pos=131>{FitCell(state, 42)}";
+            }
+
+            /// <summary>글자와 칸 너비를 받아 너비를 넘는 경우에만 크기를 줄인 표시 문구를 반환한다.</summary>
+            private string FitCell(string text, int width)
+            {
+                float measured = _state.GetPreferredValues(text).x;
+                if (measured <= width) return text;
+                int size = Mathf.FloorToInt(_state.fontSizeMax * width / measured);
+                return $"<size={size}>{text}</size>";
             }
         }
 
