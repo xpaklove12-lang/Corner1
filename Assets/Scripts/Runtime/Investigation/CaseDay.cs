@@ -189,7 +189,7 @@ namespace EyeMaze
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
         [Header("바탕 화면 추가 기능")]
-        [Tooltip("기본 아이콘 네 개 말고 이 날 시신을 찾은 뒤 바탕 화면에 더 나오는 기능. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 소지품을 받은 뒤 바탕 화면에 더 나오는 기능. 소지품이 없는 날에는 나오지 않는다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private DesktopApps _apps;
 
         public string Number => _number;

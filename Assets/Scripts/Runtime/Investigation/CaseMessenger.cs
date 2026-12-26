@@ -92,6 +92,8 @@ namespace EyeMaze
         private readonly List<CaseFile> _documents = new List<CaseFile>();
 
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
+        /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
+        internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
@@ -276,6 +278,7 @@ namespace EyeMaze
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
             _desktop.RefreshReceived();
+            _desktop.RefreshApps();
             if (Current == thread) _log.Show(thread.Messages);
         }
 
