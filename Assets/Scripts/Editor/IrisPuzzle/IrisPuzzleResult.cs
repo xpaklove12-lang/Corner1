@@ -17,7 +17,7 @@ namespace EyeMaze.EditorTools
         /// <summary>풀 수 없는 판이라 게임이 막히는지</summary>
         internal bool Blocked => Solutions == 0;
         /// <summary>무엇이 잘못됐는지. 문제가 없으면 null이다.</summary>
-        internal string Problem => !Readable ? "고리, 발사점, 표적의 수가 규칙과 맞지 않습니다."
+        internal string Problem => !Readable ? "고리, 발사점, 표적의 수나 자리가 규칙과 맞지 않습니다."
             : Blocked ? "풀 수 없습니다." : Moves == 0 ? "시작부터 풀려 있습니다." : null;
 
         /// <summary>사건 day의 plate번 판을 모두 세어 결과를 담는다.</summary>
@@ -43,7 +43,7 @@ namespace EyeMaze.EditorTools
         {
             int rings = stage.Layout.RingCount;
             return rings >= IrisPuzzleDraft.MIN_RINGS && rings <= IrisPuzzleDraft.MAX_RINGS
-                && stage.Layout.NodeCount >= 1 && stage.Layout.NodeCount <= rings
+                && stage.Layout.NodeCount >= 1 && Enumerable.Range(0, stage.Layout.NodeCount).All(i => stage.Layout.Node(i).Ring < rings && stage.EmitterAt(stage.Layout.Node(i).Ring) == i)
                 && stage.Goals.Length > 0 && (!stage.HasDeflector || stage.DeflectorRing < rings)
                 && stage.Lenses.All(lens => lens.Ring < rings);
         }
