@@ -304,12 +304,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: 'Bodies found at {0}.
-
-      Two of them, buried side by side in
-      one pit.
-
-      Forensics will send the reports.'
+    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics will send the findings for each body."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
@@ -368,44 +363,6 @@ MonoBehaviour:
       with cotton to keep the two eyes side by side.
 
       Origin unknown.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893206
-    m_Localized: 'Medical examination<pos=365>No. 02-0114
-
-
-      Name<pos=110>Unknown<pos=300>Sex<pos=390>Female
-
-      Found<pos=110>[date]
-
-      Location<pos=110>Hwabong
-      C7
-
-      Height<pos=110>161 cm<pos=300>Weight<pos=390>50 kg
-
-      Blood<pos=110>A
-
-      DNA<pos=110>Matches
-      one eye received at HQ
-
-      Examiner<pos=110>Han Seojin, Forensics<page>Cause
-      and opinion
-
-
-      Death<pos=110>Around 11 PM, Jan 12, 2002
-
-      <pos=110>Later
-      than 02-0113
-
-      Cause<pos=110>Ligature strangulation
-
-      Wrists<pos=110>Restraint
-      marks on both
-
-      Opinion<pos=110>Homicide. Item found with body under examination.
-
-      <pos=110>Check
-      missing persons in Identity.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
@@ -681,15 +638,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 367256699514904
     m_Localized: 2 shifts, 4 staff / Ticket sales, glass roof
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893221
-    m_Localized: "External findings<pos=365>No. 02-0114\nHead<pos=110>Both eyes removed.
-      Smooth, even cuts.\nTeeth<pos=110>Wear suggests age 24\u201329.\nLeft hand<pos=110>Calluses
-      inside thumb and ring finger.\nRight hand<pos=110>No calluses. Watch mark on
-      wrist.\nFingertips<pos=110>Stained black. Does not wash off.\nRight ankle<pos=110>Small
-      star tattoo.\nLeft elbow<pos=110>Unhealed scratch.\nClothing<pos=110>Coat too
-      large. Sleeves cover fingertips."
     m_Metadata:
       m_Items: []
   references:

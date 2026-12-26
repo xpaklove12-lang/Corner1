@@ -140,7 +140,7 @@ namespace EyeMaze
         [Header("직업 버튼 연출")]
         [Tooltip("직업 버튼이 나오기 전에 직업 줄에 보이는 안내")]
         [SerializeField] private TMP_Text _jobNotice;
-        [Tooltip("검안서를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
+        [Tooltip("검안 정보를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
         [SerializeField] private Button _jobExtract;
         [Tooltip("명단 대조를 시작하고 첫 직업 버튼이 나올 때까지의 시간")]
         [SerializeField, Min(0f)] private float _matchSeconds = 0.8f;
@@ -224,7 +224,7 @@ namespace EyeMaze
         /// <summary>실종자 번호 person이 다른 눈의 주인이거나 이 눈에서 이미 틀려 고를 수 없으면 참을 반환한다.</summary>
         private bool IsClosed(int person) => IsTaken(person) || Now.Rejected.Contains(person);
 
-        /// <summary>창이 열려 있으면 바꾼 눈의 검색 값과 결과로 다시 그린다. 그사이 그 눈의 검안서가 왔으면 안내도 맞춘다.</summary>
+        /// <summary>창이 열려 있으면 바꾼 눈의 검색 값과 결과로 다시 그린다. 그사이 그 눈의 검안 정보가 왔으면 안내도 맞춘다.</summary>
         internal void ShowCase()
         {
             if (!isActiveAndEnabled) return;
@@ -299,7 +299,7 @@ namespace EyeMaze
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
         public void FinishDay() => _dayTransition.Begin();
 
-        /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
+        /// <summary>창을 열어 둔 채 검안 정보를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
         private void ShowAutopsy()
         {
             if (Now.Person != NONE && !Confirmed) Now.Message = _textIdentityPick;
@@ -383,7 +383,7 @@ namespace EyeMaze
             _rows[row].Show(Case.LineOf(person) + "<pos=" + _markPosition + "%>" + mark, person == Now.Person, usable && !closed, closed ? _closedText : Color.black);
         }
 
-        /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
+        /// <summary>고른 값과 검색 결과, 검안 정보 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
         private void Refresh()
         {
             if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))

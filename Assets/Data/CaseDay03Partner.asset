@@ -15,24 +15,6 @@ MonoBehaviour:
   _number: 02-0114
   _identity: {fileID: 11400000, guid: 4b86fc3143850d1489b5c5bb2aff15b1, type: 2}
   _records: {fileID: 11400000, guid: b26cff8e6734dc948944004e91732042, type: 2}
-  _autopsySummary:
-    m_TableReference:
-      m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
-    m_TableEntryReference:
-      m_KeyId: 384588439715853
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _externalFindings:
-    m_TableReference:
-      m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
-    m_TableEntryReference:
-      m_KeyId: 341576028893221
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _others: []
   _sharedMap: 0
   _year: 2002
@@ -491,7 +473,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _body:
       m_TableReference:
-        m_TableCollectionName: GUID:b3fed1be48d14018817a858928297c8c
+        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 341576028893206
         m_Key: 

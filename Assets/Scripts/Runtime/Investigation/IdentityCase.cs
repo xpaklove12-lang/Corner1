@@ -157,7 +157,7 @@ namespace EyeMaze
         [SerializeField] private Person[] _people = new Person[0];
         [Tooltip("눈 주인의 번호. 명단의 맨 위가 0이다")]
         [SerializeField, Min(0)] private int _owner;
-        [Tooltip("검안서를 받으면 적히는 시신의 특징 문구 key")]
+        [Tooltip("검안 정보를 받으면 적히는 시신의 특징 문구 key")]
         [SerializeField] private LocalizedString[] _bodyFacts = Array.Empty<LocalizedString>();
 
         internal int Attempts => _attempts;

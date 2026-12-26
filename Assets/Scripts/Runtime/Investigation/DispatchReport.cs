@@ -186,7 +186,7 @@ namespace EyeMaze
             _reconsider.gameObject.SetActive(step == Step.Check || step == Step.Deploy);
         }
 
-        /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안서 수신이나 사진 재검토로 진행한다.</summary>
+        /// <summary>현재 답장을 보내고 다음 대화, 출동, 검안 정보 수신이나 사진 재검토로 진행한다.</summary>
         public void Advance()
         {
             if (_handledFrame == Time.frameCount || _step == Step.Search || _step == Step.Depart || Time.unscaledTime < _next) return;
