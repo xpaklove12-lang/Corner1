@@ -31,6 +31,7 @@ namespace EyeMaze
         private float _startedAt;
         private float _duration;
         private float _footer;
+        private float _bottomInset;
         private Vector2 _size;
         private bool _wasAtEnd;
         private float _placedAt = float.NegativeInfinity;
@@ -77,6 +78,16 @@ namespace EyeMaze
             if (_wasAtEnd || _text.textInfo.characterCount == 0) Latest();
             else MoveTo(TopOf(_text.textInfo.characterInfo[Mathf.Min(_topCharacter, _text.textInfo.characterCount - 1)].lineNumber));
             _placedAt = _scroll.content.anchoredPosition.y;
+        }
+
+        /// <summary>대화 칸의 아랫변을 프리팹에 저장한 위치에서 inset만큼 올린다. 끝을 읽는 중이면 마지막 줄을 계속 보인다.</summary>
+        internal void SetBottomInset(float inset)
+        {
+            Remember();
+            RectTransform area = (RectTransform)_scroll.transform;
+            area.offsetMin += new Vector2(0f, inset - _bottomInset);
+            _bottomInset = inset;
+            if (_wasAtEnd) Latest();
         }
 
         /// <summary>창 크기가 바뀌어도 되찾을 수 있게 지금 맨 위에 보이는 글자와 끝을 읽는 중인지를 기억한다.</summary>

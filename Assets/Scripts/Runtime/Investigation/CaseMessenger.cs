@@ -58,6 +58,10 @@ namespace EyeMaze
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
 
+        [Header("출동 보고")]
+        [Tooltip("출동 보고의 안내 띠가 대화를 가리지 않도록 보고 중에 대화 칸의 아랫변을 올리는 높이")]
+        [SerializeField, Min(0f)] private float _reportInset = 101f;
+
         [Header("첫 연락 알림")]
         [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
         [SerializeField] private Color _blinkColor = new Color32(196, 55, 14, 255);
@@ -327,20 +331,22 @@ namespace EyeMaze
             _desktop.Alert.ShowUnread(unread);
         }
 
-        /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고 파견 전 대화를 연다.</summary>
+        /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고, 대화 칸을 안내 띠 위까지 줄여 파견 전 대화를 연다.</summary>
         internal void BeginReport(string district)
         {
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _input.DeactivateInputField();
             _desktop.Alert.Hide();
+            _log.SetBottomInset(_reportInset);
             _report.Begin(district);
             RefreshContacts();
         }
 
-        /// <summary>파견 보고의 입력 가림막을 내리고 각 대화에 쌓인 안 읽은 수를 다시 표시한다.</summary>
+        /// <summary>파견 보고의 입력 가림막을 내리고 대화 칸을 원래 높이로 되돌린 뒤 각 대화에 쌓인 안 읽은 수를 다시 표시한다.</summary>
         internal void EndReport()
         {
             _report.gameObject.SetActive(false);
+            _log.SetBottomInset(0f);
             RefreshContacts();
         }
 
