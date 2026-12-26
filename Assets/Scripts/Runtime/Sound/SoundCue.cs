@@ -135,20 +135,9 @@ namespace EyeMaze
         EvidenceArrive,
         /// <summary>수사실 컴퓨터: 바탕 화면과 창의 단추가 눌려 프로그램이 내는 소리</summary>
         DeskClick,
-        /// <summary>수사실 컴퓨터: 프로그램 창(메신저, 수사 사진)이 열린다</summary>
-        DeskWindowOpen,
-        /// <summary>수사실 컴퓨터: 창을 닫는다</summary>
-        DeskWindowClose,
-        /// <summary>수사실 컴퓨터: 문서(내 문서, 프로파일링 문서)가 열린다</summary>
-        DeskDocOpen,
-        /// <summary>수사실 컴퓨터: 휴지통이 열린다</summary>
-        DeskBinOpen,
-        /// <summary>수사실 컴퓨터: 받은 편지함이 열린다</summary>
-        DeskMailOpen,
-        /// <summary>수사실 컴퓨터: 내 컴퓨터나 네트워크 환경이 열린다</summary>
-        DeskDriveOpen,
         /// <summary>수사실 메신저: 내 글이나 파일을 보낸다</summary>
-        ChatSend,
+        // 저장된 번호가 바뀌지 않게 지운 신호의 번호는 비워 둔다.
+        ChatSend = 68,
         /// <summary>수사실 컴퓨터: 화면을 보는 동안 마우스 왼쪽 단추를 누른다(실제 마우스 소리)</summary>
         DeskMouse,
         /// <summary>수사실 판독: 고른 고리를 마우스로 끌어 한 칸 돌린다(빠르게 끌면 부드러운 소리로 이어진다)</summary>

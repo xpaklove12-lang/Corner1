@@ -64,7 +64,7 @@
 
 - 소리마다 FMOD 이벤트 하나를 둔다. 고른 소리를 따로 크기 조절할 수 있게 하나로 섞어 굽지 않았다.
   - 방: `event:/AMB/OfficeWindA`, `OfficeWindB`(약한 바람 둘, 158초와 83초), `OfficeGust`(센 바람 네 번을 6분 37초 안에 띄워 놓은 것), `OfficeComputer`, `OfficeLight`.
-  - 판독 화면: `event:/AMB/ScopeData`(데이터 흐름). `ScopeMachineLow`, `ScopeMachineHigh`, `ScopeGlass`는 이벤트와 설정 칸을 남겨 두었지만 깔지 않는다.
+  - 판독 화면: `event:/AMB/ScopeData`(데이터 흐름). `ScopeMachineLow`, `ScopeMachineHigh`, `ScopeGlass`는 깔지 않아 2026-12-26에 이벤트와 설정 칸을 지웠다. `ScopeData`도 뒤에 다른 소리로 바뀌어 같은 날 지웠다.
   - 음악: `event:/BGM/Investigation`. 반복 구간은 10.5초부터 끝(175.33초)까지다.
 - 방 소리 다섯은 소리 설정의 "씬 시작" 칸이 수사실 씬에서 자동으로 깐다. 코드는 없다.
 - 판독 화면이 열리고 닫힐 때와 범행지를 넘길 때는 `InvestigationAmbience`가 깔리는 소리를 바꾼다. `EvidencePuzzle.EnterScope`, `LeaveScope`, `EvidenceReader.Confirm`이 부른다. 씬 파일은 고치지 않았다.
