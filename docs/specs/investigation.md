@@ -77,7 +77,7 @@ flowchart TD
 
 처음에는 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
-- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다. 준비된 답장을 4초 동안 보내지 않으면 보내기 단추의 글이 깜박인다.
+- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
 - 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 대화 기록은 입력란 위까지 이어진다. 대화가 길어 한 화면에 들어가지 않을 때만 세로 스크롤바가 나타나고 휠과 드래그로도 읽을 수 있다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
 - 동료 메시지가 끝나면 다른 대화를 보고 있어도 첨부를 발신자 대화와 사건 기록에 자동으로 저장한다. 파일이 도착한 메시지 바로 다음에 문서 아이콘과 파일명, 열기 단추가 있는 카드를 한 장씩 놓는다. 카드는 대화 내역과 함께 스크롤하고 이전 카드도 다시 열 수 있다. 별도의 수신 문구, 고정 첨부 칸, 전송 상태와 진행 막대는 표시하지 않는다. 수정체 카드를 누르면 해당 눈으로 전환해 판독이나 사진을 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
@@ -179,7 +179,7 @@ flowchart TD
 - 한국어, 영어, 일본어 모두 첫 줄에 사건 번호, 발견 구역과 발견일을 표시한다. 성별과 치아로 추정한 나이, 사망 추정 시각, 사인, 굳은살과 시계 자국을 같은 순서로 적고 사건별 신원 단서를 이어 적는다. 가장 작은 창에서도 한 번에 읽을 수 있다.
 - 3일차 두 기록을 나란히 열면 사망 추정 시각, 굳은살, 시계 자국, 신체 특징과 외투를 같은 줄에서 비교할 수 있다. 사망 추정 시각은 휴대폰 문자와 대조할 수 있게 24시간제로 쓴다.
 - 치아와 쇄골로 나이대를, 굳은살과 시계 자국으로 주 사용 손을, 꿰맨 자국으로 수술 자국을 알아낸다. 왼 무릎의 아물지 않은 상처는 수술과 무관하다. 손톱 밑 쇳가루는 직업을 좁히지만 사진과 합쳐야 하나로 정해진다.
-- 한서진의 첨부와 사건 기록에서 같은 파일을 연다. 처음 열면 소지품 연락 대기가 시작된다. 함께 발견된 소지품에 대한 연락은 한 번만 온다.
+- 한서진의 첨부와 사건 기록에서 같은 파일을 연다. 검안 정보를 받은 뒤 조건을 갖춰 명단을 처음 검색하면 잠시 뒤 소지품 연락이 온다. 함께 발견된 소지품에 대한 연락은 한 번만 온다.
 
 ### 신원 확인 (CASE-11)
 
@@ -291,9 +291,10 @@ flowchart TD
 
 ### 새 연락 알림 (CASE-29)
 
-메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다. 사진 창의 진행 단추를 가리지 않는 낮은 창이다.
+메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 "한서진님이 메시지를 보냈습니다."처럼 보낸 사람을 알리는 작은 창이 올라온다.
 
-- 수사 사진 뷰어가 맨 앞이면 진행 단추와 겹치는 동안 오른쪽 여백을 유지한 채 알림과 표시 영역을 함께 단추 위로 올린다.
+- 어떤 창이 앞에 있어도 항상 작업 표시줄 바로 위의 같은 자리에 뜬다. 사진 창의 진행 단추와 겹쳐도 옮기지 않는다.
+- 수사 사진 창은 처음 열 때 아래쪽이 알림보다 위에서 끝나, 알림이 진행 단추를 가리지 않는다. 후보 여섯 곳은 스크롤 없이 모두 보인다.
 - 알림을 누르면 메신저가 맨 앞에 열리고 그 사람의 대화가 보인다. 파일을 주고받는 중이면 끝난 뒤에 바뀐다. 닫기를 누르면 알림만 사라진다.
 - 여러 줄을 이어서 보내도 한 번만 나오고, 잠시 뒤 저절로 내려간다. 소포 조사기록을 보내는 날에는 첫 사진을 받으면 현장팀 연락을 한 번 예약한다. 판독이나 파견 협의 중에는 대화를 열 수 있을 때까지 기다린다. 감식반은 시신 발견 후에 연락한다.
 - 메신저를 맨 앞에서 보고 있으면 나오지 않는다.
@@ -466,6 +467,6 @@ flowchart TD
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
-| CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `PhotoInvestigation.ConfirmArea`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
+| CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |

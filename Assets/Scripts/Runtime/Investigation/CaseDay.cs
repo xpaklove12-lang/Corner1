@@ -16,8 +16,8 @@ namespace EyeMaze
         {
             [Tooltip("사진에서 볼 곳의 중심. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
             [SerializeField] private Vector2 _center = new Vector2(.5f, .5f);
-            [Tooltip("원 안에 담는 범위. 1이면 사진 높이가 모두 보인다")]
-            [SerializeField, Range(.1f, 1f)] private float _size = 1f;
+            [Tooltip("원 안에 담는 범위. 가로로 긴 사진은 1이면 높이가 모두 보인다. 세로로 긴 사진은 사진 창의 모양에 맞춰 더 좁게 보이므로 1보다 크게 넣는다")]
+            [SerializeField, Range(.1f, 1.5f)] private float _size = 1f;
             [Tooltip("0보다 크면 깜빡이지 않고, 앞서 보던 곳에서 이 시간(초) 동안 옮겨 간다. 아래의 눈 움직임은 쓰지 않는다")]
             [SerializeField, Min(0f)] private float _pullSeconds;
             [Tooltip("앞서 보던 곳에서 눈을 감는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]

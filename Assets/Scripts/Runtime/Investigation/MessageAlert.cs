@@ -21,7 +21,6 @@ namespace EyeMaze
         [Tooltip("올라오거나 내려가는 데 걸리는 시간(초)")]
         [SerializeField, Min(.01f)] private float _slideSeconds = .25f;
         private Vector2 _rest;
-        private Vector2 _clipHome;
         private int _contact;
         private LocalizedString _sender;
         private float _left;
@@ -41,7 +40,6 @@ namespace EyeMaze
         void Awake()
         {
             _rest = _window.anchoredPosition;
-            _clipHome = ((RectTransform)transform).anchoredPosition;
         }
 
         /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다.</summary>
@@ -82,32 +80,19 @@ namespace EyeMaze
             _count.text = count.ToString();
         }
 
-        /// <summary>사진 창의 진행 단추 action을 피해 알림을 올리고, 표시 시간이 지나면 내려서 감춘다.</summary>
-        internal void Tick(RectTransform action)
+        /// <summary>알림을 제자리로 올리고, _left에 남은 표시 시간이 지나면 내려서 감춘다.</summary>
+        internal void Tick()
         {
             if (!_window.gameObject.activeSelf) return;
             if (_raised >= 1f) _left -= Time.unscaledDeltaTime;
             _raised = Mathf.MoveTowards(_raised, _left > 0f ? 1f : 0f, Time.unscaledDeltaTime / _slideSeconds);
-            Place(action);
+            Place();
             if (_left <= 0f && _raised <= 0f) Hide();
         }
 
-        /// <summary>오른쪽 여백을 유지하고 진행 단추 action과 겹칠 때만 알림과 표시 영역을 단추 위로 올린다.</summary>
-        private void Place(RectTransform action = null)
+        /// <summary>_raised만큼 올라온 높이에 알림을 놓는다. 다 올라온 자리는 어떤 창이 앞에 있어도 프리팹에 놓인 _rest로 같다.</summary>
+        private void Place()
         {
-            RectTransform clip = (RectTransform)transform;
-            Vector2 position = _clipHome;
-            if (action && action.gameObject.activeInHierarchy)
-            {
-                // 기본 위치에서 알림이 올라오는 높이까지만 겹침을 확인한다.
-                Rect area = clip.rect;
-                area.position += (Vector2)clip.localPosition - clip.anchoredPosition + _clipHome;
-                area.height = _rest.y + _window.rect.height;
-                Bounds button = RectTransformUtility.CalculateRelativeRectTransformBounds(clip.parent, action);
-                if (area.Overlaps(new Rect(button.min, button.size)))
-                    position.y += button.max.y - area.yMin;
-            }
-            clip.anchoredPosition = position;
             _window.anchoredPosition = _rest + Vector2.down * ((1f - _raised) * (_window.rect.height + _rest.y));
         }
 

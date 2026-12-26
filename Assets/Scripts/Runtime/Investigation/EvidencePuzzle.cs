@@ -165,13 +165,14 @@ namespace EyeMaze
             if (!isActiveAndEnabled || Browsing || Now.Solved || InScope || _enabledFrame == Time.frameCount) return;
             _waitForTurnRelease = GameInputManager.TurnKeysHeld;
             _scope.Open();
-            PlayScopeOpen();
+            // 고리와 날이 움직이지 않는 확대에는 확대 길이에 맞춘 소리를 낸다.
+            PlayScopeOpen(SoundCue.ScopeZoom);
         }
 
-        /// <summary>렌즈가 확대되는 소리를 내고 판독 바탕 소리를 깐다. 시신을 찾았는지를 보고, 찾기 전이면 음악도 깐다.</summary>
-        internal void PlayScopeOpen()
+        /// <summary>렌즈로 들어가는 소리 cue를 내고 판독 바탕 소리를 깐다. 시신을 찾았는지를 보고, 찾기 전이면 음악도 깐다.</summary>
+        internal void PlayScopeOpen(SoundCue cue)
         {
-            GameSound.Play(SoundCue.ScopeOpen);
+            GameSound.Play(cue);
             InvestigationAmbience.OpenScope(!_reader.SiteFound);
         }
 

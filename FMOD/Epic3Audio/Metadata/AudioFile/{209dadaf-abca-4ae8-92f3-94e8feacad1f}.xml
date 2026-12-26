@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.04.00">
-	<object class="AudioFile" id="{a0614e6f-e183-48e6-bca4-53d690afce60}">
+	<object class="AudioFile" id="{209dadaf-abca-4ae8-92f3-94e8feacad1f}">
 		<property name="assetPath">
-			<value>Licensed/Imported/AMB/AMB_ScopeData.wav</value>
-		</property>
-		<property name="isStreaming">
-			<value>true</value>
+			<value>Licensed/Imported/SFX/SFX_ScopeTint.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -14,7 +11,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>27.39375</value>
+			<value>1.25</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{eede489c-ed4d-4348-a8e0-b7511639aefd}</destination>

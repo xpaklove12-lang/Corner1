@@ -30,6 +30,10 @@ namespace EyeMaze
         private readonly bool[] _touched;
         // 고리를 잡고 있는 동안 확인음을 냈고 그 뒤로 빛이 떠나지 않은 표적
         private readonly bool[] _rung;
+        // 빛마다 마지막 구슬을 지난 뒤의 색
+        private readonly IrisColor[] _shades;
+        // 빛마다 물드는 소리를 이미 낸 색
+        private readonly IrisColor[] _tinted;
         private int _bends;
         private bool _split;
         private bool _chimed;
@@ -74,10 +78,13 @@ namespace EyeMaze
             _before = new bool[Lit.Length];
             _touched = new bool[Lit.Length];
             _rung = new bool[Lit.Length];
+            _shades = new IrisColor[stage.Layout.NodeCount];
+            _tinted = new IrisColor[_shades.Length];
             for (int i = 0; i < _turns.Length; i++)
                 _turns[i] = _goals[i] = stage.Layout.Ring(i).StartTurn;
             Trace();
             _split = Rays[0].Split;
+            Tint(false);
             Settle(false);
         }
 
@@ -120,6 +127,7 @@ namespace EyeMaze
             for (int i = 0; i < _turns.Length; i++) _turns[i] = _goals[i] = turns[i];
             Turning = false;
             Trace();
+            Tint(false);
         }
 
         /// <summary>경과 시간 delta와 회전 시간 seconds, 감속 지수 power로 움직이는 모든 고리를 갱신하고 광선을 다시 계산한다. 고리가 초당 speedLimit 칸 이상으로 도는 동안에는 새 표적을 켜지 않는다.</summary>
@@ -144,6 +152,28 @@ namespace EyeMaze
             // 빛이 갈라지기 시작한 순간에만 프리즘 소리를 낸다.
             if (!_split && Rays[0].Split) GameSound.Play(SoundCue.ScopePrismSplit);
             _split = Rays[0].Split;
+            Tint(true);
+        }
+
+        /// <summary>
+        /// 구슬을 지나 새 색이 된 빛이 있으면 play일 때 물드는 소리를 한 번 낸다. 고리가 빠르게 도는 동안 스친 색은 넘긴다.
+        /// _shades와 _rushing을 사용하며, 소리를 낸 색을 _tinted에 저장한다.
+        /// </summary>
+        private void Tint(bool play)
+        {
+            bool dyed = false;
+            for (int i = 0; i < _shades.Length; i++)
+            {
+                if (_shades[i] == _tinted[i]) continue;
+                // 색이 빠진 빛은 바로 지워 두어 다시 물들 때 소리가 나게 한다.
+                if (_shades[i] != IrisColor.White && _rushing) continue;
+                dyed |= _shades[i] != IrisColor.White;
+                _tinted[i] = _shades[i];
+            }
+            if (!dyed || !play) return;
+            // 앞서 울리던 여운을 거두어 같은 음이 겹쳐 커지지 않게 한다.
+            GameSound.Stop(SoundCue.ScopeTint);
+            GameSound.Play(SoundCue.ScopeTint);
         }
 
         /// <summary>고리를 잡고 있는 동안 표적이 켜지는 순간마다 확인음을 volume 배율로 낸다. 켜진 표적과 소리 낸 표적을 _touched와 _rung에 기억한다. 빛이 떠난 표적은 다시 울리게 _settled에서 지운다.</summary>
@@ -211,7 +241,11 @@ namespace EyeMaze
             for (int emitter = 0; emitter < Stage.Layout.NodeCount; emitter++)
             {
                 IrisBeamPath ray = Hold(Stage.Trace(this, emitter, HalfWidth, GOAL, true));
-                if (Stage.UsesColor) ray = Stage.Dye(this, ray, HalfWidth, Pieces);
+                if (Stage.UsesColor)
+                {
+                    ray = Stage.Dye(this, ray, HalfWidth, Pieces);
+                    _shades[emitter] = Pieces[^1].Color;
+                }
                 Record(ray);
                 if (!ray.Split) continue;
                 for (int i = 0; i < 3; i++)

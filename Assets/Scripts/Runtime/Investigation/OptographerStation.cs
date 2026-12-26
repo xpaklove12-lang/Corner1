@@ -314,7 +314,7 @@ namespace EyeMaze
             {
                 _puzzle.PrepareReading();
                 _aperture.Open(0f, _moveTime);
-                _puzzle.PlayScopeOpen();
+                _puzzle.PlayScopeOpen(SoundCue.ScopeOpen);
             }
             else if (_approachEmpty)
             {

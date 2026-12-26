@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.04.00">
-	<object class="AudioFile" id="{a12ab520-a0b8-4c80-bfa2-9189c4624c7a}">
+	<object class="AudioFile" id="{8342ddbd-ca15-4f8f-ae09-f2c19c82e12b}">
 		<property name="assetPath">
-			<value>Licensed/Imported/UI/UI_DeskBinOpen.wav</value>
+			<value>Licensed/Imported/SFX/SFX_ScopeZoom.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -11,7 +11,7 @@
 			<value>1</value>
 		</property>
 		<property name="length">
-			<value>1.05</value>
+			<value>1.35</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{eede489c-ed4d-4348-a8e0-b7511639aefd}</destination>

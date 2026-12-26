@@ -1505,7 +1505,7 @@ MonoBehaviour:
         Data3: 1929847459
         Data4: 526681776
       Path: event:/SFX/EvidenceArrive
-    _volume: 1.413
+    _volume: 2.826
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1547,156 +1547,6 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0.03
-  - _cue: 62
-    _event:
-      Guid:
-        Data1: 1000023788
-        Data2: 1192060032
-        Data3: 1693447605
-        Data4: -1149442277
-      Path: event:/UI/DeskBinOpen
-    _volume: 1.31
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0.35
-    _repeatFadeSeconds: 0.1
-    _repeatFloor: 0.2
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
-  - _cue: 63
-    _event:
-      Guid:
-        Data1: -874617916
-        Data2: 1297659322
-        Data3: 1572902571
-        Data4: 308909196
-      Path: event:/UI/DeskWindowClose
-    _volume: 1
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0
-    _repeatFadeSeconds: 1.5
-    _repeatFloor: 0.5
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
-  - _cue: 64
-    _event:
-      Guid:
-        Data1: 1000023788
-        Data2: 1192060032
-        Data3: 1693447605
-        Data4: -1149442277
-      Path: event:/UI/DeskBinOpen
-    _volume: 1.31
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0.35
-    _repeatFadeSeconds: 0.1
-    _repeatFloor: 0.2
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
-  - _cue: 65
-    _event:
-      Guid:
-        Data1: 1000023788
-        Data2: 1192060032
-        Data3: 1693447605
-        Data4: -1149442277
-      Path: event:/UI/DeskBinOpen
-    _volume: 1.31
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0.35
-    _repeatFadeSeconds: 0.1
-    _repeatFloor: 0.2
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
-  - _cue: 66
-    _event:
-      Guid:
-        Data1: 1000023788
-        Data2: 1192060032
-        Data3: 1693447605
-        Data4: -1149442277
-      Path: event:/UI/DeskBinOpen
-    _volume: 1.31
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0.35
-    _repeatFadeSeconds: 0.1
-    _repeatFloor: 0.2
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
-  - _cue: 67
-    _event:
-      Guid:
-        Data1: 1000023788
-        Data2: 1192060032
-        Data3: 1693447605
-        Data4: -1149442277
-      Path: event:/UI/DeskBinOpen
-    _volume: 1.31
-    _delaySeconds: 0
-    _minIntervalSeconds: 0
-    _textHoldSeconds: 0
-    _cuts: 3d000000
-    _repeatWindowSeconds: 0.35
-    _repeatFadeSeconds: 0.1
-    _repeatFloor: 0.2
-    _softGapSeconds: 0
-    _softEvent:
-      Guid:
-        Data1: 0
-        Data2: 0
-        Data3: 0
-        Data4: 0
-      Path: 
-    _pitchSpread: 0
   - _cue: 68
     _event:
       Guid:
@@ -1905,7 +1755,7 @@ MonoBehaviour:
         Data3: 1069802905
         Data4: -1633804923
       Path: event:/SFX/GlimpseFocus
-    _volume: 0.188
+    _volume: 0.2397
     _delaySeconds: 0.5
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2305,7 +2155,7 @@ MonoBehaviour:
         Data3: -494640247
         Data4: -2041930090
       Path: event:/SFX/PhotoAlign
-    _volume: 1.413
+    _volume: 2.0135
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2356,6 +2206,56 @@ MonoBehaviour:
         Data4: 183861421
       Path: event:/UI/DeskLogin
     _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 95
+    _event:
+      Guid:
+        Data1: -1145299872
+        Data2: 1318007069
+        Data3: -1337534840
+        Data4: 468774141
+      Path: event:/SFX/ScopeTint
+    _volume: 0.398
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 1.5
+    _repeatFadeSeconds: 3
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 96
+    _event:
+      Guid:
+        Data1: -777964787
+        Data2: 1111791371
+        Data3: 484649647
+        Data4: -1080579834
+      Path: event:/SFX/ScopeZoom
+    _volume: 0.33
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2538,51 +2438,6 @@ MonoBehaviour:
     _dimLevel: 0.8
     _screenLevel: 0.1
     _scopeLevel: 0.1
-  - _loop: 11
-    _event:
-      Guid:
-        Data1: -798596360
-        Data2: 1095445972
-        Data3: -458715004
-        Data4: 1282314994
-      Path: event:/AMB/ScopeMachineLow
-    _volume: 0.15
-    _fadeInSeconds: 1.5
-    _fadeOutSeconds: 1.5
-    _idleLevel: 1
-    _dimLevel: 1
-    _screenLevel: 1
-    _scopeLevel: 1
-  - _loop: 12
-    _event:
-      Guid:
-        Data1: -1431563619
-        Data2: 1167728317
-        Data3: -1609433700
-        Data4: -1624503308
-      Path: event:/AMB/ScopeMachineHigh
-    _volume: 0.15
-    _fadeInSeconds: 1.5
-    _fadeOutSeconds: 1.5
-    _idleLevel: 1
-    _dimLevel: 1
-    _screenLevel: 1
-    _scopeLevel: 1
-  - _loop: 13
-    _event:
-      Guid:
-        Data1: 1177318476
-        Data2: 1128776403
-        Data3: 1121884325
-        Data4: -754492719
-      Path: event:/AMB/ScopeGlass
-    _volume: 0.15
-    _fadeInSeconds: 1.5
-    _fadeOutSeconds: 1.5
-    _idleLevel: 1
-    _dimLevel: 1
-    _screenLevel: 1
-    _scopeLevel: 1
   - _loop: 14
     _event:
       Guid:
@@ -2597,21 +2452,6 @@ MonoBehaviour:
     _idleLevel: 0
     _dimLevel: 0
     _screenLevel: 0
-    _scopeLevel: 1
-  - _loop: 15
-    _event:
-      Guid:
-        Data1: 408049122
-        Data2: 1114575159
-        Data3: -1104439361
-        Data4: -1510949755
-      Path: event:/AMB/ScopeData
-    _volume: 0.125
-    _fadeInSeconds: 1.5
-    _fadeOutSeconds: 1.5
-    _idleLevel: 1
-    _dimLevel: 1
-    _screenLevel: 1
     _scopeLevel: 1
   - _loop: 16
     _event:
