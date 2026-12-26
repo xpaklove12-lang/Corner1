@@ -11,7 +11,7 @@ namespace EyeMaze
 
         private static readonly Color Ink = new Color(0.055f, 0.05f, 0.045f);
         private static readonly Color Idle = new Color(0.97f, 0.93f, 0.85f, 0.86f);
-        private static readonly Color Connected = new Color(0.45f, 0.94f, 0.89f);
+        internal static readonly Color Connected = new Color(0.45f, 0.94f, 0.89f);
         private static readonly Color Miss = new Color(1f, 0.28f, 0.26f, 0.9f);
         private static readonly Color Cyan = new Color(0.32f, 0.72f, 1f);
         private static readonly Color Violet = new Color(0.75f, 0.57f, 1f);
@@ -139,7 +139,7 @@ namespace EyeMaze
         }
 
         /// <summary>갈래 번호 index에 맞는 하늘색, 민트색, 보라색을 반환한다.</summary>
-        private static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Connected : Violet;
+        internal static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Connected : Violet;
 
         /// <summary>양 끝 a와 b의 경로에 hue 색의 잔광과 진행 방향으로 흐르는 가는 광선을 그린다.</summary>
         private void Beam(Vector2 a, Vector2 b, Color hue)

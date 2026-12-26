@@ -693,7 +693,7 @@ MonoBehaviour:
         m_FallbackState: 0
         m_WaitForCompletion: 0
         m_LocalVariables: []
-      _center: {x: 0.5, y: 0.64}
+      _center: {x: 0.5, y: 0.465}
       _zoom: 1
     _point: {x: 237, y: 60}
   - _flag: case_gate

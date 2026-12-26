@@ -100,14 +100,14 @@ namespace EyeMaze
 
         // 같은 소리를 움직임 크기에 따라 다른 세기로 내는 입구 추가
         /// <summary>
-        /// 한 번 나는 소리를 volume 배율(0~1, 1이면 이벤트 그대로)로 낸다.
-        /// cue와 volume을 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
+        /// 한 번 나는 소리를 volume 배율(0~1, 1이면 이벤트 그대로)로 낸다. ignoreMinInterval이 참이면 최소 간격 안에도 낸다.
+        /// cue, volume, ignoreMinInterval을 사용하며, 재생 오브젝트의 재생 상태를 바꾼다.
         /// </summary>
-        public static void Play(SoundCue cue, float volume)
+        public static void Play(SoundCue cue, float volume, bool ignoreMinInterval = false)
         {
             if (!CanPlay) return;
             SoundPlayer player = Player;
-            if (player != null) player.Play(cue, false, volume);
+            if (player != null) player.Play(cue, ignoreMinInterval, volume);
         }
 
         /// <summary>

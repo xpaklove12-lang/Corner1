@@ -7,14 +7,11 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>책상 물체의 투영 결과를 클릭 판정, 반사광과 행동 안내에 함께 사용한다.</summary>
+    /// <summary>책상 물체의 투영 결과를 클릭 판정과 외곽선, 행동 안내에 함께 사용한다.</summary>
     public sealed class DeskHint : MaskableGraphic
     {
-        [Header("3D 외형과 반사광")]
+        [Header("3D 외형과 외곽선")]
         [SerializeField] private Shader _shader;
-        private float _glintStrength;
-        private float _glintWidth;
-        private Color _glintColor;
         private float _width;
         private Color _tint;
         private readonly DeskSilhouette _shape = new();
@@ -56,22 +53,19 @@ namespace EyeMaze
             _action = null;
         }
 
-        /// <summary>반사광 강도와 폭, 색상 및 외곽선 두께와 색상, 불투명도 배율을 받아 이번 프레임의 강조 설정을 저장한다.</summary>
-        internal void SetStyle(float strength, float glintWidth, Color glintColor, float width, Color tint, float opacity)
+        /// <summary>외곽선 두께 width와 색상 tint, 불투명도 배율 opacity를 받아 이번 프레임의 외곽선 설정을 저장한다.</summary>
+        internal void SetStyle(float width, Color tint, float opacity)
         {
-            _glintStrength = strength;
-            _glintWidth = glintWidth;
-            _glintColor = glintColor;
             _width = width;
             _tint = tint;
             _tint.a *= opacity;
         }
 
-        /// <summary>행동 action과 반사광 진행률 sweep으로 메시를 강조하고 projection에 맞춰 안내 또는 대체 문구 fallback을 표시한다.</summary>
-        internal void Show(LocalizedString action, string fallback, float sweep, DeskProjection projection)
+        /// <summary>행동 action이 있으면 메시에 외곽선을 그리고 projection에 맞춰 안내 또는 대체 문구 fallback을 표시한다. 없으면 숨긴다.</summary>
+        internal void Show(LocalizedString action, string fallback, DeskProjection projection)
         {
             Rect uv = _shape.Bounds;
-            if (!_shape.Mask || (action == null && (_glintStrength <= 0f || sweep >= 1f)) || !uv.Overlaps(new Rect(0, 0, 1, 1)))
+            if (action == null || !_shape.Mask || !uv.Overlaps(new Rect(0, 0, 1, 1)))
             {
                 Hide();
                 return;
@@ -82,38 +76,30 @@ namespace EyeMaze
                 if (!_shader) return;
                 _effect = new Material(_shader);
             }
-            enabled = action != null;
+            enabled = true;
             Rect area = rectTransform.rect;
             Rect bounds = Rect.MinMaxRect(Mathf.Max(0, uv.xMin), Mathf.Max(0, uv.yMin),
                 Mathf.Min(1, uv.xMax), Mathf.Min(1, uv.yMax));
-            float stripe = Mathf.Max(.005f, bounds.width * .13f);
-            float width = action == null ? 2f : _width;
-            _effect.SetVector("_Edge", new Vector4(width / area.width, width / area.height, stripe * _glintWidth, _glintStrength));
-            _effect.SetFloat("_Sweep", action != null ? -2f : Mathf.Lerp(bounds.xMin - bounds.yMax * .28f - stripe,
-                bounds.xMax - bounds.yMin * .28f + stripe, sweep));
+            _effect.SetVector("_Edge", new Vector4(_width / area.width, _width / area.height));
             _effect.mainTexture = _shape.Mask;
-            _effect.SetColor("_GlintColor", _glintColor);
             _effect.SetColor("_Tint", _tint);
-            if (action == null || _width > 0f) DrawParts();
-            _label.enabled = action != null;
-            if (action != null)
+            if (_width > 0f) DrawParts();
+            _label.enabled = true;
+            if (_action != action || _locale != Loc.Current)
             {
-                if (_action != action || _locale != Loc.Current)
-                {
-                    _locale = Loc.Current;
-                    var table = LocalizationSettings.StringDatabase.GetTable(action.TableReference);
-                    string text = table?.GetEntryFromReference(action.TableEntryReference)?.Value;
-                    _label.text = string.IsNullOrWhiteSpace(text) ? fallback : text;
-                }
-                bounds = projection.DisplayBounds(bounds);
-                Vector2 half = new Vector2(_label.preferredWidth * .5f + 18f, _label.rectTransform.rect.height * .5f);
-                float x = Mathf.Clamp(area.xMin + area.width * bounds.center.x, area.xMin + half.x + _gap, area.xMax - half.x - _gap);
-                float y = area.yMin + area.height * bounds.yMin - half.y - _gap;
-                if (y - half.y < area.yMin) y = Mathf.Min(area.yMin + area.height * bounds.yMax + half.y + _gap, area.yMax - half.y - _gap);
-                Vector2 center = new Vector2(x, y);
-                _label.rectTransform.anchoredPosition = center;
-                _plate = new Rect(center - half, half * 2f);
+                _locale = Loc.Current;
+                var table = LocalizationSettings.StringDatabase.GetTable(action.TableReference);
+                string text = table?.GetEntryFromReference(action.TableEntryReference)?.Value;
+                _label.text = string.IsNullOrWhiteSpace(text) ? fallback : text;
             }
+            bounds = projection.DisplayBounds(bounds);
+            Vector2 half = new Vector2(_label.preferredWidth * .5f + 18f, _label.rectTransform.rect.height * .5f);
+            float x = Mathf.Clamp(area.xMin + area.width * bounds.center.x, area.xMin + half.x + _gap, area.xMax - half.x - _gap);
+            float y = area.yMin + area.height * bounds.yMin - half.y - _gap;
+            if (y - half.y < area.yMin) y = Mathf.Min(area.yMin + area.height * bounds.yMax + half.y + _gap, area.yMax - half.y - _gap);
+            Vector2 center = new Vector2(x, y);
+            _label.rectTransform.anchoredPosition = center;
+            _plate = new Rect(center - half, half * 2f);
             _action = action;
             SetVerticesDirty();
         }

@@ -26,6 +26,9 @@ namespace EyeMaze
         [Header("인계 대화")]
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField, Min(.1f)] private float _receiveSeconds = 1.2f;
+        [Tooltip("바탕 화면이 나온 뒤 첫 연락을 예약하기까지의 시간(초). 메시지 수신의 첫 대기 시간이 더해진다")]
+        [SerializeField, Min(0f)] private float _contactDelay = 1.45f;
+        private float _untilContact = float.PositiveInfinity;
         private int _sent;
         private int _handledFrame = -1;
         private bool _started;
@@ -63,6 +66,9 @@ namespace EyeMaze
             else _messenger.RefreshLens(!ReceivingLens);
         }
 
+        /// <summary>바탕 화면이 나온 때부터 첫 연락까지의 시간을 재기 시작한다.</summary>
+        internal void AwaitContact() => _untilContact = _contactDelay;
+
         /// <summary>첫 접속에서만 첫 연락을 예약하고 다시 열면 진행 중인 대화를 유지한다.</summary>
         internal void Connect()
         {
@@ -99,9 +105,15 @@ namespace EyeMaze
             }, cue: ClockCue.Message(_sent));
         }
 
-        /// <summary>창 표시와 무관하게 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
+        /// <summary>창 표시와 무관하게 첫 연락까지 남은 시간을 줄여 때가 되면 예약하고, 수정체 수신 시간을 누적해 완료되면 열기를 허용한다.</summary>
         internal void TickTransfer()
         {
+            if (!_started)
+            {
+                _untilContact -= Time.unscaledDeltaTime;
+                if (_untilContact <= 0f) Connect();
+                return;
+            }
             if (!ReceivingLens) return;
             _elapsed += Time.unscaledDeltaTime;
             _messenger.UpdateLensTransfer(Mathf.Clamp01(_elapsed / _receiveSeconds));

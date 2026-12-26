@@ -8,6 +8,10 @@ namespace EyeMaze
     /// <summary>컴퓨터에 전송된 기록별로 현장 사진과 추적한 동선을 모니터에 함께 표시한다.</summary>
     public sealed class EvidenceRoute : MonoBehaviour
     {
+        private const float EMPTY_SCAN = .01f;
+        private const float LONGEST_STEP = .05f;
+        private const float FIRST_LIGHT = .12f;
+
         [Header("사진 대조")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private RawImage _lens;
@@ -19,7 +23,15 @@ namespace EyeMaze
         [SerializeField] private GameObject _sheet;
         [SerializeField] private RawImage[] _prints;
         [SerializeField] private string _destination;
-        [SerializeField, Min(.1f)] private float _scanSeconds = .9f;
+        // 어긋난 줄이 맞물리며 사진이 나타나는 값 추가
+        [Tooltip("어긋난 숫자 줄이 제자리로 미끄러지기 시작하는 때(초). 어둠에서 사진 창이 드러날 때부터 잰다")]
+        [SerializeField, Min(.02f)] private float _travelAt = .08f;
+        [Tooltip("맨 위의 줄과 맨 아래의 줄이 제자리에 맞물리는 때(초). 맨 아래 줄이 맞물릴 때 방도 다 밝아진다")]
+        [SerializeField] private Vector2 _lockSeconds = new Vector2(.5f, .62f);
+        [Tooltip("맞물린 줄이 옅게 밝았다가 가라앉는 시간(초)")]
+        [SerializeField, Min(.02f)] private float _settleSeconds = .12f;
+        [Tooltip("줄이 옆으로 어긋나는 폭과 맞물릴 때의 번쩍임, 처음 숫자의 밝기를 함께 조절하는 세기")]
+        [SerializeField, Range(.1f, 1f)] private float _slideStrength = .7f;
         [SerializeField, Min(.1f)] private float _traceSeconds = .65f;
         private Vector2[] _points;
         private string _shown;
@@ -29,15 +41,24 @@ namespace EyeMaze
         private float _elapsed;
         private bool _zoomed;
         private bool _restored;
+        private Material _lensMaterial;
+        private int _arrived = -1;
 
         private CaseDay.Frame[] Frames => _reader.Day.Frames;
         internal int CurrentSlot => _slot;
         internal RectTransform PhotoArea => _lens.rectTransform;
+        /// <summary>어둠에서 드러난 뒤 사진이 다 되살아나기까지의 시간(초)</summary>
+        internal float DecodeSeconds => _lockSeconds.y + _settleSeconds;
 
         void Awake()
         {
+            // 작은 사진과 재질을 함께 쓰므로 큰 사진만 숫자로 보이게 따로 만든다.
+            _lensMaterial = new Material(_lens.material);
+            _lens.material = _lensMaterial;
             LoadCase();
         }
+
+        void OnDestroy() => Destroy(_lensMaterial);
 
         /// <summary>지금 보는 사건의 사진 자리와 사진 일람을 채운다.</summary>
         private void LoadCase()
@@ -83,12 +104,16 @@ namespace EyeMaze
             if (flag == null && _shown != null) LookAway();
             else if (flag != _shown) Display(flag);
             if (_index < 0 || string.IsNullOrEmpty(_shown)) return;
-            _elapsed += Time.unscaledDeltaTime;
-            float scan = Mathf.Clamp01(_elapsed / _scanSeconds);
+            // 사진 창이 눈에 보일 때부터 숫자를 사진으로 푼다. 어둠이 걷히는 시계와 같은 폭으로 센다.
+            float before = _elapsed;
+            if (_reader.PhotoInView) _elapsed += Mathf.Min(Time.unscaledDeltaTime, LONGEST_STEP);
+            // 새로 받은 사진의 줄이 미끄러지기 시작할 때 맞춰지는 소리를 한 번 낸다.
+            if (_arrived >= 0 && before < _travelAt && _elapsed >= _travelAt) GameSound.Play(SoundCue.PhotoAlign);
+            ShowDecoding(_elapsed);
             CaseDay.Shot current = Frames[_index].Photos[_slot];
-            // 모니터의 사진 셰이더에 중심, 표시할 폭의 비율, 주사 진행률을 전달한다.
-            _lens.color = new Color(current.Center.x, current.Center.y, (_zoomed ? .5f : 1f) / current.Zoom, scan);
-            float trace = Mathf.Clamp01((_elapsed - _scanSeconds) / _traceSeconds);
+            // 모니터의 사진 셰이더에 중심과 표시할 폭의 비율을 전달한다.
+            _lens.color = new Color(current.Center.x, current.Center.y, (_zoomed ? .5f : 1f) / current.Zoom, 1f);
+            float trace = Mathf.Clamp01((_elapsed - DecodeSeconds) / _traceSeconds);
             if (_map.isActiveAndEnabled) _map.Trace(_points, -1, trace);
             if (_largeMap.isActiveAndEnabled) _largeMap.Trace(_points, -1, 1f);
         }
@@ -98,9 +123,39 @@ namespace EyeMaze
         {
             _shown = null;
             // 판독 연출 중에 떠나도 사진은 다 나온 모습으로 남긴다.
-            Color lens = _lens.color;
-            lens.a = 1f;
-            _lens.color = lens;
+            ShowDecoding(DecodeSeconds);
+        }
+
+        /// <summary>
+        /// 드러난 뒤 seconds초가 지난 순간의 사진 칸을 그린다. 옆으로 어긋난 숫자 줄이 제자리에 맞물리며 사진이 되고, 새로 받은 작은 사진도 그때 위에서부터 드러난다.
+        /// 큰 사진의 재질과 작은 사진의 불투명도, 받았다는 글의 표시를 바꾼다.
+        /// </summary>
+        private void ShowDecoding(float seconds)
+        {
+            bool done = seconds >= DecodeSeconds;
+            // 푸는 동안 앞서 받은 사진을 누르면 그 사진은 숫자 없이 보인다.
+            if (done || _slot != _arrived) PhotoDigits.Clear(_lensMaterial);
+            else
+            {
+                float bright = Mathf.Lerp(_slideStrength, 1f, PhotoDigits.Rise(_travelAt, _lockSeconds.y, seconds));
+                Vector2 snap = new Vector2(_travelAt, _settleSeconds);
+                PhotoDigits.Align(_lensMaterial, seconds, _lockSeconds, snap, _slideStrength, bright * PhotoDigits.Rise(0f, .1f, seconds));
+            }
+            _reader.ShowReceipt(_arrived < 0 || done);
+            if (_arrived < 0) return;
+            Color thumb = _thumbs[_arrived].color;
+            // 불투명도가 0이면 칸이 아예 그려지지 않아 바탕색이 드러나므로 빈 칸으로 남을 만큼만 둔다.
+            thumb.a = Mathf.Max(EMPTY_SCAN, PhotoDigits.Rise(_lockSeconds.y, DecodeSeconds, seconds));
+            _thumbs[_arrived].color = thumb;
+        }
+
+        // 줄이 맞물리는 동안 방이 밝아지는 정도를 알려 주는 메서드 추가
+        /// <summary>
+        /// 드러난 뒤 seconds초에 사진 칸 둘레가 얼마나 밝아야 하는지 0에서 1로 반환한다. 희미하게 드러났다가 줄이 맞물려 가는 동안 함께 밝아져 마지막 줄과 같은 때에 다 밝아진다.
+        /// </summary>
+        internal float LightAt(float seconds)
+        {
+            return FIRST_LIGHT * PhotoDigits.Rise(0f, .12f, seconds) + (1f - FIRST_LIGHT) * PhotoDigits.Rise(_travelAt, _lockSeconds.y, seconds);
         }
 
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>
@@ -114,11 +169,14 @@ namespace EyeMaze
             _map.gameObject.SetActive(_index >= 0);
             if (_index < 0)
             {
+                _arrived = -1;
+                _reader.ShowReceipt(true);
                 _search.ShowGroup(flag);
                 return;
             }
-            _elapsed = incoming ? 0f : _scanSeconds + _traceSeconds;
             int received = _search.ReceivedIn(_index);
+            _arrived = incoming ? received - 1 : -1;
+            _elapsed = incoming ? 0f : DecodeSeconds + _traceSeconds;
             FillThumbnails(Frames[_index], received);
             ShowPhoto(incoming ? received - 1 : _requested);
             _requested = 0;

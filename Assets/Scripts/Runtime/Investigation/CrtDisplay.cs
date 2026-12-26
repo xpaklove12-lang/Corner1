@@ -53,7 +53,7 @@ namespace EyeMaze
             return false;
         }
 
-        /// <summary>단말의 월드 위치 point를 유리 위에 투영해 수사관 카메라에서 보이는 사진 도착점을 반환한다.</summary>
+        /// <summary>단말의 월드 위치 point를 유리 위에 투영해 수사관 카메라에서 보이는 화면 위치를 반환한다.</summary>
         internal Vector2 ScreenPoint(Vector3 point)
         {
             Vector2 uv = _capture.WorldToViewportPoint(point);
