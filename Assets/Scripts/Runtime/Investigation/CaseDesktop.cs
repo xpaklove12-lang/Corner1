@@ -118,7 +118,7 @@ namespace EyeMaze
             _handover.TickTransfer();
             _messenger.TickTransfer();
             if (!_station.DesktopReady) return;
-            _alert.Tick();
+            _alert.Tick(ViewingPhotos ? _reader.ConfirmArea : null);
             RaisePressed();
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;

@@ -84,6 +84,7 @@ namespace EyeMaze
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
         internal bool Reading => Now.View != View.Closed;
         internal bool Searching => _search.Searching;
+        internal RectTransform ConfirmArea => _search.ConfirmArea;
         /// <summary>지금 보는 눈에 옵토그래퍼로 풀 판이 남아 있는지</summary>
         internal bool HasPlates => _switch.LensReady && !SiteFound && !HasAllPhotos(Day);
         internal string DisplayFlag => _browser.SelectedFlag;

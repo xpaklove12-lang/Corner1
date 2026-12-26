@@ -8,17 +8,14 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: M_OptoBody
-  m_Shader: {fileID: 4800000, guid: ef727dc43b0761547bef6673739ffb79, type: 3}
+  m_Shader: {fileID: 4800000, guid: b1806168254988745840bc3f0f0c36ef, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _PROP_TEXTURE
-  m_InvalidKeywords:
-  - _USEMETAL_ON
-  - _USENORMALS_ON
-  m_LightmapFlags: 4
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 2
   m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
+  m_DoubleSidedGI: 1
   m_CustomRenderQueue: -1
   stringTagMap: {}
   disabledShaderPasses: []
@@ -27,39 +24,28 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 3b2b2a3613127064a89fa2b6daa78305, type: 3}
+        m_Texture: {fileID: 2800000, guid: 63ce1ceaaf381e346aeb80f6b0264e66, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
         m_Texture: {fileID: 2800000, guid: 512326d16229d934bb2cb99428757837, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _GlowMap:
-        m_Texture: {fileID: 2800000, guid: 5ff2284c86ed4d545bf71fb949f05f47, type: 3}
+    - _EmissionMap:
+        m_Texture: {fileID: 2800000, guid: 1cb9edbb54a875446b99d80081ce21a3, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 3b2b2a3613127064a89fa2b6daa78305, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _MaskMap:
-        m_Texture: {fileID: 2800000, guid: 66849c0093f856147b4ca0f9acb2e608, type: 3}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 2800000, guid: 73f46aacd2b1d474d94ac57789471bbe, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Cull: 0
-    - _DevicePigment: 0
-    - _Glow: 1
-    - _Metal: 0
-    - _Roughness: 1
-    - _Textured: 1
-    - _UseMetal: 1
-    - _UseNormals: 1
+    - _Smoothness: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _EmissionTint: {r: 1.5, g: 1.5, b: 1.5, a: 1.5}
-    - _Tint: {r: 1, g: 1, b: 1, a: 1}
+    - _EmissionColor: {r: 1.5, g: 1.5, b: 1.5, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5422288291078815265

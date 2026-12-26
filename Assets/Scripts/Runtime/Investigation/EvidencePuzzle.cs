@@ -58,8 +58,8 @@ namespace EyeMaze
         internal int PlateCount => _reader.Day.Plates;
         internal int Plate => Mathf.Min(Now.Index + 1, PlateCount);
         internal bool Browsing => _reader.Browsing;
-        internal bool CanStartReading => !Browsing && !_reader.Reading && !Finished &&
-            (!Now.Solved || (Now.Recovering && Now.Index + 1 < PlateCount));
+        internal bool CanStartReading => !Browsing && !_reader.Reading &&
+            (!Now.Solved || Now.Recovering || Finished || !Now.Received);
         internal IrisScope Scope => _scope;
         internal bool InScope => _scope.InScope;
         /// <summary>렌즈를 확대했거나 기억이 떠오르는 중이라 눈을 바꿀 수 없는지</summary>
@@ -85,6 +85,7 @@ namespace EyeMaze
         public void Restart()
         {
             Now.Finished = false;
+            Now.Recovering = false;
             Now.Index = 0;
             Begin();
         }
@@ -92,8 +93,8 @@ namespace EyeMaze
         /// <summary>판독을 시작할 때 수신 기록을 확인해 닫힌 조리개 뒤에 첫 판 또는 사진 확인 뒤의 다음 판을 준비한다.</summary>
         internal void PrepareReading()
         {
-            if (Now.Dial == null) Restart();
-            else if (Now.Recovering) AdvancePlate();
+            if (Now.Dial == null || Finished || (Now.Solved && Now.Index + 1 >= PlateCount)) Restart();
+            else if (Now.Solved) AdvancePlate();
         }
 
         /// <summary>확인한 사진의 판 번호를 넘기고 다음 판을 준비하거나 마지막 판의 종료 상태를 기록한다.</summary>

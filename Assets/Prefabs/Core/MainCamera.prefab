@@ -141,6 +141,7 @@ GameObject:
   - component: {fileID: 6977170353625008594}
   - component: {fileID: 4491602619232164503}
   - component: {fileID: 726602065189734303}
+  - component: {fileID: 8020548230845756706}
   m_Layer: 0
   m_Name: MainCamera
   m_TagString: MainCamera
@@ -281,3 +282,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CameraAspectFit
   _uiCamera: {fileID: 3479985406994999054}
+--- !u!114 &8020548230845756706
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6044810572548835365}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
