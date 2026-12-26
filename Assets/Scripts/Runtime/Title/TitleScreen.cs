@@ -10,8 +10,9 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 제목 화면. 게임 이름과 버튼 글을 현재 언어로 넣고, 시작 버튼을 누르면 화면을 어둡게 하고 첫 씬을 불러온다. 저장된 날이 있으면 그날부터, 없으면 처음부터 시작한다.
-    /// 톱니바퀴 버튼으로 옵션 창을 열고, 종료 버튼으로 게임을 끈다. 켜질 때 시작 버튼을 골라 두어 키보드와 패드로도 누를 수 있게 한다.
+    /// 제목 화면. 새 게임, 이어하기, 환경 설정, 게임 종료 버튼이 있고 글은 현재 언어로 넣는다. 저장된 날이 없으면 이어하기를 흐리게 하고 누르지 못하게 한다.
+    /// 화면이 다 밝아지면 첫 씬의 파일을 뒤에서 읽어 두고, 버튼을 누르면 어두워지는 동안 그 씬을 불러온다.
+    /// 켜질 때 이어 할 수 있으면 이어하기를, 아니면 새 게임을 골라 두어 키보드와 패드로도 누를 수 있게 한다.
     /// </summary>
     public class TitleScreen : MonoBehaviour
     {
@@ -22,61 +23,84 @@ namespace EyeMaze
         [SerializeField] private Image _fadeOverlay;
         [Tooltip("제목 화면이 열릴 때 검은 화면에서 밝아지는 시간(초)")]
         [SerializeField, Min(0.01f)] private float _brightSeconds = 1.2f;
-        [Tooltip("누르면 게임을 시작하는 버튼. 저장된 날이 있으면 그날부터 이어 한다")]
-        [SerializeField] private Button _startButton;
-        [Tooltip("누르면 옵션 창을 여는 톱니바퀴 버튼")]
+        [Tooltip("누르면 1일차부터 시작하는 버튼. 저장된 날이 있으면 지워도 되는지 먼저 묻는다")]
+        [SerializeField] private Button _newGameButton;
+        [Tooltip("누르면 저장된 날 아침부터 이어 하는 버튼. 저장된 날이 없으면 누를 수 없다")]
+        [SerializeField] private Button _continueButton;
+        [Tooltip("누르면 환경 설정 창을 여는 버튼")]
         [SerializeField] private Button _optionsButton;
         [Tooltip("누르면 게임을 끄는 버튼")]
         [SerializeField] private Button _quitButton;
-        [Tooltip("소리 크기와 화면, 언어를 고르는 옵션 창")]
+        [Tooltip("소리 크기와 화면, 언어를 고르는 환경 설정 창")]
         [SerializeField] private OptionsWindow _options;
+        [Tooltip("저장된 날을 지우기 전에 한 번 묻는 창")]
+        [SerializeField] private ConfirmWindow _confirm;
         [Tooltip("게임 이름을 넣을 글")]
         [SerializeField] private TMP_Text _titleLabel;
-        [Tooltip("시작 버튼에 넣을 글")]
-        [SerializeField] private TMP_Text _startLabel;
+        [Tooltip("새 게임 버튼에 넣을 글")]
+        [SerializeField] private TMP_Text _newGameLabel;
+        [Tooltip("이어하기 버튼에 넣을 글")]
+        [SerializeField] private TMP_Text _continueLabel;
+        [Tooltip("환경 설정 버튼에 넣을 글")]
+        [SerializeField] private TMP_Text _optionsLabel;
         [Tooltip("게임 종료 버튼에 넣을 글")]
         [SerializeField] private TMP_Text _quitLabel;
+        [Tooltip("이어 할 날이 없을 때 이어하기 글의 진하기")]
+        [SerializeField, Range(0f, 1f)] private float _unavailableAlpha = 0.18f;
 
         [Header("씬")]
-        [Tooltip("시작 버튼을 누르면 불러올 첫 씬 이름. 빌드 설정에 들어 있어야 한다")]
+        [Tooltip("새 게임이나 이어하기를 누르면 불러올 첫 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _firstScene = "FacilityCall";
 
         [Header("글")]
         [Tooltip("화면에 보일 게임 이름")]
         [SerializeField] private LocalizedString _title;
-        [Tooltip("시작 버튼 글")]
-        [SerializeField] private LocalizedString _startText;
+        [Tooltip("새 게임 버튼 글")]
+        [SerializeField] private LocalizedString _newGameText;
+        [Tooltip("저장된 날을 지우기 전에 묻는 글")]
+        [SerializeField] private LocalizedString _newGameAsk;
+        [Tooltip("이어하기 버튼 글")]
+        [SerializeField] private LocalizedString _continueText;
+        [Tooltip("환경 설정 버튼 글")]
+        [SerializeField] private LocalizedString _optionsText;
         [Tooltip("게임 종료 버튼 글")]
         [SerializeField] private LocalizedString _quitText;
 
         // 제목 화면이 열릴 때 남아 있는 어둠의 진하기
         private float _darkness = 1f;
+        // 이어 할 날이 저장되어 있는지
+        private bool _hasSave;
+        private readonly SceneFileReader _reader = new SceneFileReader();
 
         void OnEnable()
         {
             Loc.LanguageChanged += RefreshTexts;
             RefreshTexts();
-            _startButton.onClick.AddListener(StartGame);
+            _hasSave = CaseSave.TryLoad(out _);
+            _continueLabel.alpha = _hasSave ? 1f : _unavailableAlpha;
+            SetButtons(true);
+            _newGameButton.onClick.AddListener(AskNewGame);
+            _continueButton.onClick.AddListener(ContinueGame);
             _optionsButton.onClick.AddListener(OpenOptions);
             _quitButton.onClick.AddListener(OptionsWindow.Quit);
             _options.OpenRequested += OpenOptions;
-            _options.NewGameRequested += StartOver;
         }
 
         void Start()
         {
-            EventSystem.current.SetSelectedGameObject(_startButton.gameObject);
+            EventSystem.current.SetSelectedGameObject((_hasSave ? _continueButton : _newGameButton).gameObject);
             StartCoroutine(Brighten());
         }
 
         void OnDisable()
         {
             Loc.LanguageChanged -= RefreshTexts;
-            _startButton.onClick.RemoveListener(StartGame);
+            _newGameButton.onClick.RemoveListener(AskNewGame);
+            _continueButton.onClick.RemoveListener(ContinueGame);
             _optionsButton.onClick.RemoveListener(OpenOptions);
             _quitButton.onClick.RemoveListener(OptionsWindow.Quit);
             _options.OpenRequested -= OpenOptions;
-            _options.NewGameRequested -= StartOver;
+            _reader.Stop();
         }
 
         void Update()
@@ -86,8 +110,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 제목 화면을 검은 화면에서 서서히 밝힌다.
-        /// _brightSeconds를 사용하며, _darkness를 0까지 줄인다.
+        /// 제목 화면을 검은 화면에서 서서히 밝히고, 다 밝아졌을 때 아직 머물러 있으면 첫 씬의 파일을 뒤에서 읽기 시작한다.
+        /// _brightSeconds와 _firstScene을 사용하며, _darkness를 0까지 줄인다.
         /// </summary>
         private IEnumerator Brighten()
         {
@@ -98,69 +122,89 @@ namespace EyeMaze
                 _darkness = Mathf.MoveTowards(_darkness, 0f, Time.unscaledDeltaTime / _brightSeconds);
                 yield return null;
             }
+            if (!_transition.IsLoading) _reader.Begin(_firstScene);
         }
 
         /// <summary>
         /// 게임 이름과 버튼들의 글을 현재 언어로 넣는다.
-        /// 이름과 버튼마다 정한 문구를 사용하며, 게임 이름과 두 버튼의 글을 바꾼다.
+        /// 이름과 버튼마다 정한 문구를 사용하며, 게임 이름과 네 버튼의 글을 바꾼다.
         /// </summary>
         private void RefreshTexts()
         {
             _titleLabel.text = _title.GetLocalizedString();
-            _startLabel.text = _startText.GetLocalizedString();
+            _newGameLabel.text = _newGameText.GetLocalizedString();
+            _continueLabel.text = _continueText.GetLocalizedString();
+            _optionsLabel.text = _optionsText.GetLocalizedString();
             _quitLabel.text = _quitText.GetLocalizedString();
         }
 
         /// <summary>
-        /// 옵션 창을 연다. 창이 열린 동안 제목 화면의 버튼을 막는다. 이미 열려 있으면 아무것도 하지 않는다.
-        /// 씬 전환의 불러오기 상태와 옵션 창의 상태를 사용하며, 버튼들의 누를 수 있음과 옵션 창 표시를 바꾼다.
+        /// 환경 설정 창을 연다. 창이 열린 동안 제목 화면의 버튼을 막는다. 이미 열려 있으면 아무것도 하지 않는다.
+        /// 씬 전환의 불러오기 상태와 창의 상태를 사용하며, 버튼들의 누를 수 있음과 창 표시를 바꾼다.
         /// </summary>
         private void OpenOptions()
         {
             if (_transition.IsLoading || _options.IsOpen) return;
             SetButtons(false);
-            _options.Open(ReturnFromOptions);
+            _options.Open(() => ReturnTo(_optionsButton));
         }
 
-        /// <summary>옵션 창이 닫힌 뒤 버튼들을 다시 누를 수 있게 하고 톱니바퀴를 골라 둔다. 입력값은 없으며, 버튼들의 누를 수 있음과 EventSystem 선택을 바꾼다.</summary>
-        private void ReturnFromOptions()
+        /// <summary>창이 닫힌 뒤 버튼들을 다시 누를 수 있게 하고 그 창을 연 button을 골라 둔다. button을 사용하며, 버튼들의 누를 수 있음과 EventSystem 선택을 바꾼다.</summary>
+        private void ReturnTo(Button button)
         {
             SetButtons(true);
-            EventSystem.current.SetSelectedGameObject(_optionsButton.gameObject);
+            EventSystem.current.SetSelectedGameObject(button.gameObject);
         }
 
-        /// <summary>제목 화면의 세 버튼을 한꺼번에 막거나 푼다. usable을 사용하며, 버튼들의 누를 수 있음을 바꾼다.</summary>
+        /// <summary>제목 화면의 버튼들을 한꺼번에 막거나 푼다. 이어 할 날이 없으면 이어하기는 풀지 않는다. usable과 _hasSave를 사용하며, 버튼들의 누를 수 있음을 바꾼다.</summary>
         private void SetButtons(bool usable)
         {
-            _startButton.interactable = usable;
+            _newGameButton.interactable = usable;
+            _continueButton.interactable = usable && _hasSave;
             _optionsButton.interactable = usable;
             _quitButton.interactable = usable;
         }
 
         /// <summary>
-        /// 남은 진행을 비우고, 저장된 날이 있으면 그날 아침부터, 없으면 처음부터 시작한다. 처음 시작할 때는 게임 시작 업적을 요청한다.
-        /// 저장 파일과 _firstScene을 사용하며, 진행 상태와 씬 전환을 바꾼다.
+        /// 저장된 날이 있으면 지워진다고 알리고 물은 뒤, 없으면 바로 새 게임을 시작한다.
+        /// _hasSave를 사용하며, 묻는 창 표시나 씬 전환을 바꾼다.
         /// </summary>
-        private void StartGame()
+        private void AskNewGame()
         {
             if (_transition.IsLoading) return;
+            if (!_hasSave)
+            {
+                StartNewGame();
+                return;
+            }
+            SetButtons(false);
+            _confirm.Open(_newGameText, _newGameAsk, StartNewGame, () => ReturnTo(_newGameButton));
+        }
+
+        /// <summary>저장된 날과 남은 진행을 비우고 1일차부터 시작하며 게임 시작 업적을 요청한다. 입력값은 없으며, 저장 파일과 진행 상태, 씬 전환을 바꾼다.</summary>
+        private void StartNewGame()
+        {
+            CaseSave.Delete();
             ResetProgress();
-            if (CaseSave.TryLoad(out _)) CaseCalendar.ContinueSaved();
-            else SteamAchievementManager.Unlock("gamestart");
+            SteamAchievementManager.Unlock("gamestart");
             LeaveTitle();
         }
 
-        /// <summary>저장된 날을 지우고 1일차부터 시작한다. 저장 파일을 사용하며, 저장 파일과 진행 상태, 씬 전환을 바꾼다.</summary>
-        private void StartOver()
+        /// <summary>남은 진행을 비우고 저장된 날 아침부터 이어 한다. 저장 파일을 사용하며, 진행 상태와 씬 전환을 바꾼다.</summary>
+        private void ContinueGame()
         {
-            CaseSave.Delete();
-            StartGame();
+            if (_transition.IsLoading) return;
+            ResetProgress();
+            CaseCalendar.ContinueSaved();
+            LeaveTitle();
         }
 
-        /// <summary>버튼들을 막고 첫 씬으로 전환을 시작한다. _firstScene을 사용하며, 버튼들의 누를 수 있음과 씬 전환을 바꾼다.</summary>
+        /// <summary>버튼들을 막고 첫 씬으로 전환을 시작한다. 어두워지는 동안 첫 씬을 함께 불러온다. _firstScene을 사용하며, 버튼들의 누를 수 있음과 씬 전환을 바꾼다.</summary>
         private void LeaveTitle()
         {
             SetButtons(false);
+            _reader.Stop();
+            _transition.Preload(_firstScene);
             _transition.BeginLoad(_firstScene, 0f, false);
         }
 

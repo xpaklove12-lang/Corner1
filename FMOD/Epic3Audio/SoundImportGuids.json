@@ -5193,6 +5193,94 @@
             "_guid": "{a2237309-0eca-42b3-9870-8272da57b630}"
         },
         {
+            "_key": "UI/DeskLogin:audiofile",
+            "_guid": "{7e0730b0-6b26-47e1-a93c-5e54fb0497e4}"
+        },
+        {
+            "_key": "UI/DeskLogin:autoprops",
+            "_guid": "{9e4cfb18-ea52-4835-8191-66ea711ac6a0}"
+        },
+        {
+            "_key": "UI/DeskLogin:event",
+            "_guid": "{82a07f64-56db-45b6-a9e1-3e9dad80f50a}"
+        },
+        {
+            "_key": "UI/DeskLogin:grouptrack",
+            "_guid": "{f0b4592b-16cb-49e1-8f5c-d34cebe1dcd4}"
+        },
+        {
+            "_key": "UI/DeskLogin:in_chain",
+            "_guid": "{d31d95b7-a1c6-410e-97d4-71c8a0535e91}"
+        },
+        {
+            "_key": "UI/DeskLogin:in_fader",
+            "_guid": "{ba53d49a-6ccb-407e-bd49-1e059d6ed558}"
+        },
+        {
+            "_key": "UI/DeskLogin:in_panner",
+            "_guid": "{935625ce-568b-4c06-b303-666466d827cb}"
+        },
+        {
+            "_key": "UI/DeskLogin:loopregion",
+            "_guid": "{a7b8aecc-186e-4536-9051-3f72bacc1c3e}"
+        },
+        {
+            "_key": "UI/DeskLogin:markertrack",
+            "_guid": "{8cbef868-6e56-4938-a66f-8441c830d1e2}"
+        },
+        {
+            "_key": "UI/DeskLogin:mastertrack",
+            "_guid": "{52e343b6-73bb-4c03-ba1a-1a1c705535c6}"
+        },
+        {
+            "_key": "UI/DeskLogin:mg_chain",
+            "_guid": "{48e14f51-5457-4d4f-b223-3bfe29337653}"
+        },
+        {
+            "_key": "UI/DeskLogin:mg_fader",
+            "_guid": "{91cc6eaf-e5b1-4de7-b769-06ab586cb71d}"
+        },
+        {
+            "_key": "UI/DeskLogin:mg_panner",
+            "_guid": "{90754e81-3390-4b52-8709-3cb5d5b93fdb}"
+        },
+        {
+            "_key": "UI/DeskLogin:mixer",
+            "_guid": "{84dd160f-c8ae-4454-920c-0e31d15ae5e0}"
+        },
+        {
+            "_key": "UI/DeskLogin:mixergroup",
+            "_guid": "{363ed294-dd49-484a-b37b-b06aba77579d}"
+        },
+        {
+            "_key": "UI/DeskLogin:mixerinput",
+            "_guid": "{9a69a1d9-bb40-466b-afcc-b175fbbfeada}"
+        },
+        {
+            "_key": "UI/DeskLogin:mixermaster",
+            "_guid": "{3679c2f2-d45b-4490-afc9-57371d528f23}"
+        },
+        {
+            "_key": "UI/DeskLogin:mm_chain",
+            "_guid": "{dfc67551-d0bb-4ddf-af2b-79e840625c75}"
+        },
+        {
+            "_key": "UI/DeskLogin:mm_fader",
+            "_guid": "{8614f4d8-8dd1-40de-9b98-a5b902af8f77}"
+        },
+        {
+            "_key": "UI/DeskLogin:mm_panner",
+            "_guid": "{fb590f90-22d8-4d9e-80da-a4f29639b6fd}"
+        },
+        {
+            "_key": "UI/DeskLogin:sound",
+            "_guid": "{e92d657c-370c-48ff-a93a-9c5ad905cb3e}"
+        },
+        {
+            "_key": "UI/DeskLogin:timeline",
+            "_guid": "{507e614c-8f7b-4393-939c-c568effe2bc7}"
+        },
+        {
             "_key": "UI/DeskMouse:audiofile",
             "_guid": "{f3285fa7-52d7-4481-b9e7-ea890e8ba463}"
         },

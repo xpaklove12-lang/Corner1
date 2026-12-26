@@ -9,7 +9,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 두 번째 헛걸음 뒤 수사기록철을 빼앗기는 장면. 메신저의 마지막 말을 읽을 시간을 두고 어두워져 장면을 보인 뒤, 검은 화면 뒤에 다음 창을 띄우고 걷힌다.
-    /// 처음에는 Esc(패드 B)를 누르고 있어야 건너뛰고, 한 번 본 뒤에는 Enter로도 넘긴다.
+    /// Esc(패드 B)를 누르고 있으면 건너뛴다.
     /// </summary>
     // 장면 동안 다른 창보다 먼저 입력을 받는다.
     [DefaultExecutionOrder(-100)]
@@ -59,8 +59,8 @@ namespace EyeMaze
         private int _frame;
         private float _held;
         private float _hintLeft;
-        // 이 장면을 끝까지 봤거나 건너뛴 적이 있는지
-        private bool _seen;
+        // 게임 창을 벗어난 시간
+        private readonly AwayTime _awayTime = new AwayTime();
         private Action _covered;
 
         /// <summary>마지막 말을 읽는 시간부터 다음 창이 다 드러날 때까지 참이다</summary>
@@ -76,7 +76,8 @@ namespace EyeMaze
         {
             if (_phase == Phase.Idle || OptionsWindow.BlocksInput) return;
             OptionsWindow.ConsumeEscape();
-            float dt = Time.unscaledDeltaTime;
+            // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
+            float dt = _awayTime.DeltaTime();
             _time += dt;
             if (_phase < Phase.Cut && ReadSkip(dt)) Enter(Phase.Cut);
             switch (_phase)
@@ -106,6 +107,8 @@ namespace EyeMaze
             }
         }
 
+        void OnApplicationPause(bool paused) => _awayTime.SetPaused(paused);
+
         void OnDisable()
         {
             if (_phase == Phase.Idle) return;
@@ -124,6 +127,7 @@ namespace EyeMaze
             _screen.Write(number);
             _frame = -1;
             _held = 0f;
+            _awayTime.Clear();
             _hintLeft = 0f;
             _hintLabel.text = _hintText.GetLocalizedString();
             _group.alpha = 0f;
@@ -152,7 +156,6 @@ namespace EyeMaze
                 _hint.SetActive(false);
                 _screen.Hide();
                 _group.alpha = 1f;
-                _seen = true;
                 Action covered = _covered;
                 _covered = null;
                 covered?.Invoke();
@@ -175,8 +178,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있거나, 본 적이 있는 장면에서 Enter를 누르면 참이다.
-        /// dt와 _seen, _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
+        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있으면 참이다.
+        /// dt와 _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
         /// </summary>
         private bool ReadSkip(float dt)
         {
@@ -184,7 +187,7 @@ namespace EyeMaze
             _held = holding ? _held + dt : 0f;
             _hintLeft = holding ? _hintSeconds : _hintLeft - dt;
             _hint.SetActive(_hintLeft > 0f);
-            return _held >= _skipHoldSeconds || (_seen && GameInputManager.TryConsumeConfirm());
+            return _held >= _skipHoldSeconds;
         }
     }
 }

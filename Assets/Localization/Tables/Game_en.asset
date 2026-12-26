@@ -118,14 +118,6 @@ MonoBehaviour:
     m_Localized: Viewing Photos
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049788
-    m_Localized: Zoom 2x
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049789
-    m_Localized: Actual size
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049790
     m_Localized: "Compare map  [Enter]"
     m_Metadata:

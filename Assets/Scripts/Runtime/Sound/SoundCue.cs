@@ -199,5 +199,7 @@ namespace EyeMaze
         PhotoAlign,
         /// <summary>수사 제외 장면: 손이 기록철을 끌고 나가고 볼펜이 남은 뒤 문이 닫힐 때까지의 소리</summary>
         CaseTaken,
+        /// <summary>수사실 컴퓨터: 아무 키나 마우스로 화면 보호기를 깨워 로그인된다</summary>
+        DeskLogin,
     }
 }

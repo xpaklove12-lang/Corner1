@@ -1455,7 +1455,7 @@ MonoBehaviour:
         Data3: 1721745329
         Data4: -904814041
       Path: event:/SFX/ScopeSolved
-    _volume: 1.2
+    _volume: 1.695
     _delaySeconds: 0.15
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1505,7 +1505,7 @@ MonoBehaviour:
         Data3: 1929847459
         Data4: 526681776
       Path: event:/SFX/EvidenceArrive
-    _volume: 1
+    _volume: 1.413
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2255,7 +2255,7 @@ MonoBehaviour:
         Data3: 163398031
         Data4: 493032108
       Path: event:/SFX/LensEmpty
-    _volume: 1
+    _volume: 1.78
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2305,7 +2305,7 @@ MonoBehaviour:
         Data3: -494640247
         Data4: -2041930090
       Path: event:/SFX/PhotoAlign
-    _volume: 1
+    _volume: 1.413
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2331,6 +2331,31 @@ MonoBehaviour:
         Data4: 1647125572
       Path: event:/SFX/CaseTaken
     _volume: 0.28
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 94
+    _event:
+      Guid:
+        Data1: -2103410844
+        Data2: 1169577691
+        Data3: -1656823383
+        Data4: 183861421
+      Path: event:/UI/DeskLogin
+    _volume: 1
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0

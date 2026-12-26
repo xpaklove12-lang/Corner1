@@ -90,16 +90,13 @@
 	<object class="MixerBusPanner" id="{5d54c5b0-8042-4f46-bf0c-2d055c14f5d2}" />
 	<object class="SingleSound" id="{1af2c99b-f387-42f1-99aa-dbb8e158d188}">
 		<property name="length">
-			<value>2.84775</value>
+			<value>2.777417</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{dcecf9db-05df-4c69-965c-2d377afa1fb3}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{4e157254-d563-4ebf-8989-0c3254328a86}">
-		<property name="volume">
-			<value>4</value>
-		</property>
 		<property name="name">
 			<value>ScopeOpen</value>
 		</property>
