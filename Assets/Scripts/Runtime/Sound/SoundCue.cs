@@ -192,5 +192,7 @@ namespace EyeMaze
         DeskLogin,
         /// <summary>수사실 판독: 빛이 구슬에 새로 닿아 색이 바뀐다</summary>
         ScopeTint,
+        /// <summary>수사실 장비: 장비 앞에서 렌즈를 바로 확대한다</summary>
+        ScopeZoom,
     }
 }

@@ -1505,7 +1505,7 @@ MonoBehaviour:
         Data3: 1929847459
         Data4: 526681776
       Path: event:/SFX/EvidenceArrive
-    _volume: 1.413
+    _volume: 2.826
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -1755,7 +1755,7 @@ MonoBehaviour:
         Data3: 1069802905
         Data4: -1633804923
       Path: event:/SFX/GlimpseFocus
-    _volume: 0.188
+    _volume: 0.2397
     _delaySeconds: 0.5
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2155,7 +2155,7 @@ MonoBehaviour:
         Data3: -494640247
         Data4: -2041930090
       Path: event:/SFX/PhotoAlign
-    _volume: 1.413
+    _volume: 2.0135
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2237,6 +2237,31 @@ MonoBehaviour:
     _cuts: 
     _repeatWindowSeconds: 1.5
     _repeatFadeSeconds: 3
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 96
+    _event:
+      Guid:
+        Data1: -777964787
+        Data2: 1111791371
+        Data3: 484649647
+        Data4: -1080579834
+      Path: event:/SFX/ScopeZoom
+    _volume: 0.33
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
     _repeatFloor: 0.5
     _softGapSeconds: 0
     _softEvent:

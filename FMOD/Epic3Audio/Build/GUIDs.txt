@@ -60,6 +60,7 @@
 {1db92f1a-8727-4d51-80b6-dc1a8338413d} event:/SFX/ScopeTargetChime
 {9ecb2006-da76-4f1e-b405-d85a0025b4f5} event:/SFX/ScopeTargetLit
 {bbbc1c60-311d-4e8f-88d6-46b0fdecf01b} event:/SFX/ScopeTint
+{d1a1330d-970b-4244-af2a-e31c06a997bf} event:/SFX/ScopeZoom
 {b1253662-7cda-4c01-b686-f30a34db692a} event:/UI/ChatArrive
 {fdd27eb1-ae94-4ea9-99d7-64e5560afd34} event:/UI/ChatSend
 {bdc31e5d-3743-47c3-aa8b-ac84f7bd6615} event:/UI/DeskClick
