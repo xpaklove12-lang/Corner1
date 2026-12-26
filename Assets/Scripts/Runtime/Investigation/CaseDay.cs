@@ -133,6 +133,8 @@ namespace EyeMaze
         [SerializeField] private FlagDefinitions _records;
 
         [Header("검안 기록")]
+        [SerializeField] private LocalizedString _autopsySummary;
+        [SerializeField] private LocalizedString _externalFindings;
         [SerializeField] private Sprite _examPaper;
         [SerializeField] private Sprite _findingsPaper;
         [SerializeField] private Sprite[] _findingPlates;
@@ -187,6 +189,8 @@ namespace EyeMaze
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
 
         public string Number => _number;
+        internal string AutopsySummary => Text(_autopsySummary, CaseStage.Discovery);
+        internal string ExternalFindings => Text(_externalFindings, CaseStage.AutopsyReceived);
         internal Sprite ExamPaper => _examPaper;
         internal Sprite FindingsPaper => _findingsPaper;
         internal Sprite[] FindingPlates => _findingPlates;

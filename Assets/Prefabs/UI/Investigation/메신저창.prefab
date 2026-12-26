@@ -926,7 +926,7 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 5484156797710972917}
-  _minimumSize: {x: 860, y: 590}
+  _minimumSize: {x: 750, y: 480}
   _content: {fileID: 0}
   _inside: 5
   _corner: 18
@@ -4151,6 +4151,7 @@ GameObject:
   - component: {fileID: 8079286198947613869}
   - component: {fileID: 6852622839094824168}
   - component: {fileID: 4607480318590209623}
+  - component: {fileID: 5093055987229416854}
   m_Layer: 5
   m_Name: "\uBA54\uC2E0\uC800\uCC3D"
   m_TagString: Untagged
@@ -7490,6 +7491,26 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1473623900606580213, guid: 20d0e442f833d854d887947292e984fc, type: 3}
   m_PrefabInstance: {fileID: 5334220542733401473}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2460351760388528311 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5724650887107326290, guid: 20d0e442f833d854d887947292e984fc, type: 3}
+  m_PrefabInstance: {fileID: 5334220542733401473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &2460351760388528312 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1529277622128243524, guid: 20d0e442f833d854d887947292e984fc, type: 3}
+  m_PrefabInstance: {fileID: 5334220542733401473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &2460351760388528313 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 724499360253193508, guid: 20d0e442f833d854d887947292e984fc, type: 3}
+  m_PrefabInstance: {fileID: 5334220542733401473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!224 &3788051183487556641 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 3993635732879229162, guid: 20d0e442f833d854d887947292e984fc, type: 3}
+  m_PrefabInstance: {fileID: 5334220542733401473}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &9133113274778180990 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3799247462359228671, guid: 20d0e442f833d854d887947292e984fc, type: 3}
@@ -7603,3 +7624,81 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5336886819313760847, guid: c0fd5d083ee88fa49b60f0658e709c17, type: 3}
   m_PrefabInstance: {fileID: 7040928278923764711}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5093055987229416854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6526389408237894047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 149698901e22434b95449ea78c63750c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CompactWindowLayout
+  _compactBelow: {x: 920, y: 660}
+  _hide:
+  - {fileID: 978716734915910851}
+  - {fileID: 3643477959527285669}
+  - {fileID: 4824065839752444005}
+  - {fileID: 8161436942510717823}
+  - {fileID: 537930025784387271}
+  - {fileID: 6781287555254030708}
+  - {fileID: 6783827647293567994}
+  - {fileID: 4407561415514499369}
+  - {fileID: 6975831205881795816}
+  - {fileID: 7083763133926069518}
+  - {fileID: 4951786180499211038}
+  - {fileID: 7646291074399239304}
+  - {fileID: 8591886181133880165}
+  - {fileID: 2128076720879125320}
+  - {fileID: 2460351760388528311}
+  _adjustments:
+  - _target: {fileID: 2460351760388528312}
+    _offsetMin: {x: -57.25, y: 0}
+    _offsetMax: {x: -66.25, y: 0}
+  - _target: {fileID: 2460351760388528313}
+    _offsetMin: {x: -57.25, y: 0}
+    _offsetMax: {x: -60.25, y: 0}
+  - _target: {fileID: 7188530591712526083}
+    _offsetMin: {x: 0, y: 0}
+    _offsetMax: {x: -49, y: 0}
+  - _target: {fileID: 6689138539164842822}
+    _offsetMin: {x: 0, y: -32}
+    _offsetMax: {x: 0, y: 110}
+  - _target: {fileID: 6612713012908954650}
+    _offsetMin: {x: -7, y: -34}
+    _offsetMax: {x: -47.5, y: -34}
+  - _target: {fileID: 5730244115323983630}
+    _offsetMin: {x: -49, y: 0}
+    _offsetMax: {x: 0, y: 0}
+  - _target: {fileID: 3788051183487556641}
+    _offsetMin: {x: -49, y: 0}
+    _offsetMax: {x: 0, y: 0}
+  - _target: {fileID: 853786333966700947}
+    _offsetMin: {x: 25, y: 15}
+    _offsetMax: {x: -25, y: -15}
+  - _target: {fileID: 1817445805857014057}
+    _offsetMin: {x: 0, y: 30}
+    _offsetMax: {x: -50, y: 0}
+  - _target: {fileID: 8874286265370998411}
+    _offsetMin: {x: -46.75, y: 3}
+    _offsetMax: {x: -46.25, y: 3}
+  - _target: {fileID: 5303100881803561304}
+    _offsetMin: {x: 25, y: 15}
+    _offsetMax: {x: -25, y: -15}
+  - _target: {fileID: 5188966332626706000}
+    _offsetMin: {x: 0, y: 30}
+    _offsetMax: {x: -50, y: 0}
+  - _target: {fileID: 5145543408644901373}
+    _offsetMin: {x: -46.75, y: 3}
+    _offsetMax: {x: -46.25, y: 3}
+  - _target: {fileID: 1013993852343428751}
+    _offsetMin: {x: 25, y: 15}
+    _offsetMax: {x: -25, y: -15}
+  - _target: {fileID: 2535914177870473212}
+    _offsetMin: {x: 0, y: 30}
+    _offsetMax: {x: -50, y: 0}
+  - _target: {fileID: 2192262304765417883}
+    _offsetMin: {x: -46.75, y: 3}
+    _offsetMax: {x: -46.25, y: 3}

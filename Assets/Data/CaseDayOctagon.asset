@@ -15,6 +15,24 @@ MonoBehaviour:
   _number: 02-0111
   _identity: {fileID: 11400000, guid: f83b487aa88af3c46a83c2a80c142777, type: 2}
   _records: {fileID: 11400000, guid: e266834df5a69f24cb4aefa67822ab4b, type: 2}
+  _autopsySummary:
+    m_TableReference:
+      m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
+    m_TableEntryReference:
+      m_KeyId: 384588439715850
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _externalFindings:
+    m_TableReference:
+      m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
+    m_TableEntryReference:
+      m_KeyId: 384588439715840
+      m_Key:
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _examPaper: {fileID: 21300000, guid: f6cdbe0cdf935d1982a9a17aa397a2a4, type: 3}
   _findingsPaper: {fileID: 21300000, guid: 800c28e421fd54628490f18fc81b46ce, type: 3}
   _findingPlates:
@@ -512,43 +530,6 @@ MonoBehaviour:
         m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
       m_TableEntryReference:
         m_KeyId: 4095049895
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-  - _id: case.external
-    _title:
-      m_TableReference:
-        m_TableCollectionName: 
-      m_TableEntryReference:
-        m_KeyId: 0
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _file:
-      m_TableReference:
-        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
-      m_TableEntryReference:
-        m_KeyId: 384588322275328
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _body:
-      m_TableReference:
-        m_TableCollectionName: GUID:7b723ba4cc8d4e1fafff58b0e2bee4c6
-      m_TableEntryReference:
-        m_KeyId: 384588439715840
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _message:
-      m_TableReference:
-        m_TableCollectionName: 
-      m_TableEntryReference:
-        m_KeyId: 0
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
