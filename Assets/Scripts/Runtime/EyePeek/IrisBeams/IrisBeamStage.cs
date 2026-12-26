@@ -29,7 +29,7 @@ namespace EyeMaze
     [Serializable]
     internal sealed class IrisBeamStage
     {
-        [Tooltip("바깥 고리부터 차례로 발사점을 둔다. 프리즘 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
+        [Tooltip("발사점은 고리마다 하나까지 둔다. Ring이 놓인 고리다. 프리즘 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
         [SerializeField] private RingMazeLayout _layout;
         [Tooltip("테두리 표적 칸. 프리즘 판에서는 굴절 후에도 하늘색, 민트색, 보라색 순서로 둔다.")]
         [SerializeField] private int[] _goals;
@@ -77,8 +77,20 @@ namespace EyeMaze
         /// <summary>빨간 구슬이나 빨간 표적이 있어, 빗나감을 빨간색으로 알릴 수 없는 판인지</summary>
         internal bool UsesRed => UsesColor && (_coreColor == IrisColor.Red || _coreOther == IrisColor.Red || Array.Exists(_lenses, lens => lens.Color == IrisColor.Red || lens.Outer == IrisColor.Red) || Array.Exists(_goalColors, color => color == IrisColor.Red));
 
-        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다.</summary>
-        internal bool ShootsOutward(int ring) => _layout.Node(ring).Direction == RingFlyDirection.Outward;
+        /// <summary>고리 ring에 놓인 발사점의 번호를 반환한다. 발사점이 없는 고리면 -1이다.</summary>
+        internal int EmitterAt(int ring)
+        {
+            for (int i = 0; i < _layout.NodeCount; i++)
+                if (_layout.Node(i).Ring == ring) return i;
+            return -1;
+        }
+
+        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다. 발사점이 없는 고리면 거짓이다.</summary>
+        internal bool ShootsOutward(int ring)
+        {
+            int emitter = EmitterAt(ring);
+            return emitter >= 0 && _layout.Node(emitter).Direction == RingFlyDirection.Outward;
+        }
 
         /// <summary>가운데 반반 렌즈의 첫 반이 시작하는 화면 기준 칸. 고리와 함께 돌지 않는다.</summary>
         internal int CoreSector => _coreSector;
@@ -109,10 +121,11 @@ namespace EyeMaze
         internal Vector2 PrismPoint(IrisDial maze) =>
             Direction(_prismSector + maze.ShownTurn(PrismRing)) * maze.RingMidRadius(PrismRing);
 
-        /// <summary>maze의 발사 고리에서 goalRadius까지 첫 경로를 반환한다. 반폭 halfWidth로 벽과 등장한 광학 요소를 판정한다.</summary>
-        internal IrisBeamPath Trace(IrisDial maze, int sourceRing, float halfWidth, float goalRadius, bool visible)
+        /// <summary>maze의 emitter번 발사점에서 goalRadius까지 첫 경로를 반환한다. 반폭 halfWidth로 벽과 등장한 광학 요소를 판정한다.</summary>
+        internal IrisBeamPath Trace(IrisDial maze, int emitter, float halfWidth, float goalRadius, bool visible)
         {
-            float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
+            int sourceRing = _layout.Node(emitter).Ring;
+            float sector = _layout.Node(emitter).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
             if (ShootsOutward(sourceRing))
@@ -286,7 +299,8 @@ namespace EyeMaze
         private bool Blocked(IrisDial maze, int ring, float sector, float halfWidth)
         {
             float local = sector - maze.ShownTurn(ring);
-            if (ring < _layout.NodeCount && Distance(local, _layout.Node(ring).Sector) <= halfWidth) return true;
+            int emitter = EmitterAt(ring);
+            if (emitter >= 0 && Distance(local, _layout.Node(emitter).Sector) <= halfWidth) return true;
             foreach (int wall in _layout.Ring(ring).Walls)
                 if (Distance(local, wall) <= halfWidth) return true;
             return false;

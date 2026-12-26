@@ -208,9 +208,9 @@ namespace EyeMaze
             Array.Clear(Lit, 0, Lit.Length);
             Pieces.Clear();
             RayCount = 0;
-            for (int ring = 0; ring < Stage.Layout.NodeCount; ring++)
+            for (int emitter = 0; emitter < Stage.Layout.NodeCount; emitter++)
             {
-                IrisBeamPath ray = Hold(Stage.Trace(this, ring, HalfWidth, GOAL, true));
+                IrisBeamPath ray = Hold(Stage.Trace(this, emitter, HalfWidth, GOAL, true));
                 if (Stage.UsesColor) ray = Stage.Dye(this, ray, HalfWidth, Pieces);
                 Record(ray);
                 if (!ray.Split) continue;
