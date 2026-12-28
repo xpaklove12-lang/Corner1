@@ -41,6 +41,8 @@ namespace EyeMaze
             _puzzle.ShowCase();
             _identity.ShowCase();
             _desktop.UpdateDocument();
+            // 수정체를 열기 전이면 답장 칸의 파일 이름도 고른 눈의 것으로 맞춘다.
+            if (_handover.Pending) _messenger.RefreshLens(true);
         }
 
         /// <summary>번호 index의 눈 주인 이름표를 반환한다.</summary>

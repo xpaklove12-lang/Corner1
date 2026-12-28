@@ -250,7 +250,11 @@ namespace EyeMaze
         }
 
         /// <summary>사건 번호 number의 수사기록철을 빼앗기는 장면을 재생한 뒤 게임오버 창을 연다. 다시 하기를 누르면 retry를 실행한다.</summary>
-        internal void Dismiss(string number, System.Action retry) => _removalScene.Play(number, () => _gameOver.Open(retry));
+        internal void Dismiss(string number, System.Action retry)
+        {
+            // 두 사람이 함께 든 사건이면 겉장에는 끝의 A, B를 뺀 번호를 적는다.
+            _removalScene.Play(number.TrimEnd('A', 'B', '-'), () => _gameOver.Open(retry));
+        }
 
         /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 시설에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
         private void RetryFromMap()

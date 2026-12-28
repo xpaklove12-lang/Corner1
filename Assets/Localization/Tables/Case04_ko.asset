@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000011
-    m_Localized: "02-0115_\uc218\uc815\uccb4_01.opt"
+    m_Localized: "\uc218\uc815\uccb4 0114.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000012
-    m_Localized: "\uc0ac\uac74 02-0115     /     \ud604\uc7a5 \ucd9c\ub3d9 \ud611\uc758"
+    m_Localized: "\uc0ac\uac74 02-0114     /     \ud604\uc7a5 \ucd9c\ub3d9 \ud611\uc758"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000013
