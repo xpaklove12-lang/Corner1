@@ -337,6 +337,9 @@ namespace EyeMaze
         {
             _report.gameObject.SetActive(false);
             _log.SetBottomInset(_readingInset);
+            RefreshContacts();
+        }
+
         // 출동 보고가 남긴 글만 대화에서 지우는 메서드 추가
         /// <summary>지금 지도의 출동 보고로 주고받은 글을 모두 지우고 그 앞의 대화를 마지막 줄까지 다시 표시한다.</summary>
         internal void EraseReport()
@@ -345,9 +348,6 @@ namespace EyeMaze
             foreach (Conversation thread in _threads) thread.Messages.RemoveAll(lines.Contains);
             lines.Clear();
             _log.Show(Current.Messages, true);
-        }
-
-            RefreshContacts();
         }
 
         /// <summary>최소화했거나 다른 창에 가린 내부망 창을 맨 앞에 연다.</summary>
