@@ -15,6 +15,10 @@ MonoBehaviour:
   m_TableCollectionName: Desktop
   m_TableCollectionNameGuidString: 5247396fa4ea4a55abfb8fdf69d2e9d1
   m_Entries:
+  - m_Id: 6542196900128
+    m_Key: "roster.attempts"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196900127
     m_Key: "roster.details"
     m_Metadata:

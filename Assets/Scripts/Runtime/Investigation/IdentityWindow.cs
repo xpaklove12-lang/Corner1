@@ -15,6 +15,7 @@ namespace EyeMaze
     public sealed class IdentityWindow : MonoBehaviour, IScrollHandler
     {
         private const int NONE = IdentityCase.NONE;
+        private const int MAX_ATTEMPTS = 3;
 
         private sealed class Inquiry
         {
@@ -92,6 +93,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityJobs;
         [SerializeField] private LocalizedString _textIdentityJobWait;
         [SerializeField] private LocalizedString _textIdentityHandover;
+        private readonly LocalizedString _attempts = new("Desktop", "roster.attempts");
         private readonly LocalizedString _columns = new("Desktop", "roster.columns");
         private readonly LocalizedString _reset = new("Desktop", "roster.reset");
         private readonly LocalizedString _exclude = new("Desktop", "roster.exclude");
@@ -144,9 +146,10 @@ namespace EyeMaze
         private Inquiry Now => _inquiries.Of(_calendar.Current);
         private IdentityCase Case => _calendar.Current.Identity;
         private int LastOffset => Mathf.Max(0, Now.Found.Count - _rows.Length);
+        private int AttemptsLeft => MAX_ATTEMPTS - Now.Rejected.Count;
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         internal bool Confirmed => Now.Confirmed;
-        internal bool Busy => _matching;
+        internal bool Busy => _matching || AttemptsLeft == 0;
         internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
             ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
@@ -284,7 +287,7 @@ namespace EyeMaze
         private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
             && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived;
 
-        /// <summary>고른 사람이 맞으면 확정하고 틀리면 다시 고르지 못하게 한다.</summary>
+        /// <summary>정답은 신원을 확정하고 오답은 한 번씩만 차감한다. 세 번째 오답이면 수사 제외 장면을 시작한다.</summary>
         public void Submit()
         {
             if (!CanSubmit) return;
@@ -303,8 +306,23 @@ namespace EyeMaze
             }
             else _desktop.UpdateDocument();
             Refresh();
+            if (AttemptsLeft == 0)
+            {
+                _messenger.DismissIdentity(_calendar.Current.Number, RetryIdentity);
+                return;
+            }
             // 신원을 모두 확정하면 수배 전단을 쓰는 날에는 그 연락이 이어진다.
             if (AllConfirmed()) _messenger.OfferWanted();
+        }
+
+        /// <summary>해당 피해자의 오답과 선택을 비우고 확보한 자료와 직접 제외한 표시를 유지해 조회를 다시 연다.</summary>
+        private void RetryIdentity()
+        {
+            Now.Rejected.Clear();
+            Now.Person = NONE;
+            Now.Message = null;
+            _desktop.OpenIdentity();
+            Refresh();
         }
 
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
@@ -413,9 +431,25 @@ namespace EyeMaze
             _submit.gameObject.SetActive(!DayOver);
             _finishDay.SetActive(DayOver);
             _submit.interactable = CanSubmit;
-            _status.color = Now.Message == _textIdentityWrong ? _wrongText : Color.black;
-            _status.text = excluded || Now.Message == null ? "" :
+            ShowStatus(excluded);
+        }
+
+        /// <summary>확정 전까지 남은 신원 확인 기회를 표시하고 오답 또는 마지막 기회는 붉게 강조한다.</summary>
+        private void ShowStatus(bool excluded)
+        {
+            bool wrong = Now.Message == _textIdentityWrong;
+            _status.color = wrong || (!Confirmed && AttemptsLeft == 1) ? _wrongText : Color.black;
+            string message = excluded || Now.Message == null ? "" :
                 string.Format(Now.Message.GetLocalizedString(), Confirmed ? OwnerName : Case.JobCount.ToString());
+            if (Confirmed || _awaitingHandover)
+            {
+                _status.text = message;
+                return;
+            }
+
+            string left = string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
+            if (wrong) message = _textIdentityRejected.GetLocalizedString();
+            _status.text = message.Length == 0 ? left : message + "\n" + left;
         }
     }
 }

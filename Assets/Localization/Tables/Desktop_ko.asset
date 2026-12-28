@@ -18,6 +18,10 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196900128
+    m_Localized: "남은 기회  <b>{0} / {1}</b>"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196900127
     m_Localized: "신체 특징\n근무지\n신고 내용"
     m_Metadata:

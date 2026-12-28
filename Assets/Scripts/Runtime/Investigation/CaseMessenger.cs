@@ -513,6 +513,9 @@ namespace EyeMaze
             ReceiveLines(index, answer, _reader.Today, complete, name);
         }
 
+        /// <summary>신원 확정 기회를 소진한 사건 number의 수사 제외 장면 뒤 다시 하기에 restart를 연결한다.</summary>
+        internal void DismissIdentity(string number, System.Action restart) => _report.Dismiss(number, restart);
+
         /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 restart를 실행한 뒤 수배 전단 창을 맨 앞에 연다.</summary>
         internal void Dismiss(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
         {
