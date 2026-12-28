@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000087
-    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 32\u201339 (tooth wear)\nEst. death   Jan 13, around 10:00\nCause   Ligature strangulation (homicide)\nWrists   Bound; other marks obscured\nAbdomen   Stitch scar, lower right (old surgery)\nNeck   No other marks\nCoat   All pockets empty\nBelongings   Under examination"
+    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 32\u201339 (tooth wear)\nEst. death   Jan 13, around 10:00\nCause   Ligature strangulation (homicide)\nWrists   Bound; other marks obscured\nFeatures   No surgery marks, scars or tattoos\nNeck   No other marks\nCoat   All pockets empty\nBelongings   Under examination"
     m_Metadata:
       m_Items: []
   references:

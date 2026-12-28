@@ -464,7 +464,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
-    _feature: 0
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:
@@ -495,7 +495,38 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _feature: 0
+    _feature: -1
+    _gender: 1
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000056
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000057
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _age: 32
+    _job:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000041
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _hand: 0
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:
@@ -563,37 +594,6 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
       m_TableEntryReference:
-        m_KeyId: 613100000000056
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _note:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
-        m_KeyId: 613100000000057
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _age: 52
-    _job:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
-        m_KeyId: 613100000000042
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _hand: 1
-    _feature: 1
-    _gender: 0
-  - _key:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
         m_KeyId: 613100000000058
         m_Key: 
       m_FallbackState: 0
@@ -608,19 +608,19 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 41
+    _age: 37
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
       m_TableEntryReference:
-        m_KeyId: 613100000000106
+        m_KeyId: 613100000000041
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _hand: 1
+    _hand: 0
     _feature: -1
-    _gender: 0
+    _gender: 1
   - _key:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -650,7 +650,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _feature: 0
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:
@@ -670,7 +670,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 44
+    _age: 38
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -681,7 +681,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
-    _feature: 1
+    _feature: 0
     _gender: 1
   - _key:
       m_TableReference:
@@ -774,7 +774,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _feature: 1
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:
@@ -856,7 +856,7 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
-    _age: 29
+    _age: 31
     _job:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
@@ -867,7 +867,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
-    _feature: -1
+    _feature: 0
     _gender: 1
   - _key:
       m_TableReference:
@@ -899,6 +899,37 @@ MonoBehaviour:
       m_LocalVariables: []
     _hand: 1
     _feature: 0
+    _gender: 1
+  - _key:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000078
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _note:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000079
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _age: 39
+    _job:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000041
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _hand: 0
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:
@@ -997,37 +1028,6 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
       m_TableEntryReference:
-        m_KeyId: 613100000000078
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _note:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
-        m_KeyId: 613100000000079
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _age: 58
-    _job:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
-        m_KeyId: 613100000000043
-        m_Key: 
-      m_FallbackState: 0
-      m_WaitForCompletion: 0
-      m_LocalVariables: []
-    _hand: 1
-    _feature: 1
-    _gender: 1
-  - _key:
-      m_TableReference:
-        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
-      m_TableEntryReference:
         m_KeyId: 613100000000080
         m_Key: 
       m_FallbackState: 0
@@ -1053,7 +1053,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _feature: 0
+    _feature: -1
     _gender: 1
   - _key:
       m_TableReference:

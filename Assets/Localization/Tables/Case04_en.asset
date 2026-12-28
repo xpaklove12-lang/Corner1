@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000039
-    m_Localized: "Stitch scar, lower right abdomen"
+    m_Localized: "No surgery marks, scars or tattoos"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000040
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000035
-    m_Localized: "Written in pen.\n\"Day 7:00, Evening 3:00, Night 11:00\""
+    m_Localized: "Written in pen.\n\"Day 7:00, Evening 3:00, Night 11:00\"\n\"Blind date, 14th, 2 PM\""
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
@@ -239,19 +239,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
-    m_Localized: "Byeon Taesik"
+    m_Localized: "Do Hyerin"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: "Runs a local clinic. Wife reported."
+    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
-    m_Localized: "Bong Jungi"
+    m_Localized: "Bang Sujin"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: "Runs a pharmacy by the market. Wife reported."
+    m_Localized: "Ward 5. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -283,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000067
-    m_Localized: "Ward 3. Lost contact after a night shift. Friend reported."
+    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000068
@@ -327,11 +327,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
-    m_Localized: "Pyeon Mallyeo"
+    m_Localized: "Ji Hyeonsuk"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000079
-    m_Localized: "Home care for the elderly. Son reported."
+    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000080
@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: "Ward 3. Lost contact after a day shift. Husband reported."
+    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
