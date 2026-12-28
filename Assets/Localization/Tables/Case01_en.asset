@@ -166,7 +166,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: Construction. Lived alone. Landlord reported.
+    m_Localized: "Construction. Nothing of note. Landlord reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -238,7 +238,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: Shipyard hoist operator. Daughter reported.
+    m_Localized: "Shipyard hoist operator. Left middle fingertip missing. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -254,7 +254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: Shipyard. Forehead stitches. Older brother reported.
+    m_Localized: "Shipyard. Scar on forehead. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -270,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: Ironworks. Burn on arm. Mother reported.
+    m_Localized: "Ironworks. Burn scar on arm. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -278,7 +278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: Shipyard. Right knee surgery two years ago. Wife reported.
+    m_Localized: "Shipyard. Right knee surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -294,7 +294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: Shipyard. Neck burn. Wife reported.
+    m_Localized: "Shipyard. Burn scar on neck. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -310,7 +310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: Shipyard engine repair. Son reported.
+    m_Localized: "Shipyard engine repair. Scar on wrist. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -334,7 +334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: Taxi driver. Coworker reported.
+    m_Localized: "Taxi driver. Single by choice. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: Auto shop. Father reported.
+    m_Localized: "Auto shop. Right index fingertip missing. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
