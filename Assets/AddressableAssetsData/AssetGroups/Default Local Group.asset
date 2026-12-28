@@ -14,7 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Default Local Group
   m_GUID: 5cf8eb512a0919344bacbc728af4d27b
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 34d72485e8c1c5a4595b840405e682b8
+    m_Address: Assets/Arts/Investigation/RoomLit/Variants/MV_Board_Sign_2.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: aeb45c40a3cc7794ba2125d6328ed52b, type: 2}
   m_SchemaSet:

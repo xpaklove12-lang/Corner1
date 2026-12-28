@@ -15,7 +15,7 @@ namespace EyeMaze.EditorTools
         private const float ICON_RADIUS = 0.68f;
         private const float GLOW = 0.24f;
         private const int SAMPLES = 8;
-        private const string IRIS_PATH = "Assets/Arts/Investigation/Specimen.mat";
+        private const string IRIS_PATH = "Assets/Arts/Investigation/Materials/Specimen.mat";
         private static readonly Color Back = new Color(0.055f, 0.057f, 0.062f);
         private static readonly Color Lens = new Color(0.012f, 0.014f, 0.016f);
         private static readonly Color IrisTint = new Color(0.55f, 0.67f, 0.68f);
