@@ -508,15 +508,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463880
-    m_Key: case.phonebook.hotel
+    m_Key: case.phonebook.trading
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463881
-    m_Key: case.phonebook.hotel.trade
+    m_Key: case.phonebook.trading.trade
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463882
-    m_Key: case.phonebook.hotel.address
+    m_Key: case.phonebook.trading.address
     m_Metadata:
       m_Items: []
   - m_Id: 613042972635136

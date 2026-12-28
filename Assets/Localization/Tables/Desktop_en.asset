@@ -575,11 +575,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463880
-    m_Localized: Hwabong Tourist Hotel
+    m_Localized: "Hwabong Trading"
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463881
-    m_Localized: Lodging
+    m_Localized: "Trading"
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463882
