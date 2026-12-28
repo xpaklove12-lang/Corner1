@@ -4301,7 +4301,6 @@ MonoBehaviour:
   _readingInset: -80
   _reportInset: 101
   _searchDelay: 2.5
-  _inboxDelay: 12
   _wantedTalk: {fileID: 221160290593911298}
   _reader: {fileID: 0}
   _identity: {fileID: 0}

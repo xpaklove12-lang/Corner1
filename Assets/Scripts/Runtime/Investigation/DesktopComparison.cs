@@ -9,7 +9,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>수사 단말에서 보이는 창을 나란히 놓고 비교를 마치면 원래 자리로 돌린다.</summary>
+    /// <summary>수사 단말에서 보이는 창을 나란히 놓고 비교를 마치면 원래 자리나 사용자가 바꾼 크기로 돌린다.</summary>
     public sealed class DesktopComparison : MonoBehaviour
     {
         [Header("작업 표시줄")]
@@ -37,23 +37,42 @@ namespace EyeMaze
         void OnEnable()
         {
             Loc.LanguageChanged += RefreshLabel;
+            _workspace.Resized += FollowDesktop;
             RefreshLabel();
+            FollowDesktop();
         }
 
         void OnDisable()
         {
             Loc.LanguageChanged -= RefreshLabel;
+            _workspace.Resized -= FollowDesktop;
+        }
+
+        /// <summary>바탕 화면의 크기가 바뀌면 사용자가 크기를 바꾼 창을 작업 영역 안에 다시 놓는다. 비교하느라 배치한 창은 그대로 둔다. 입력값은 없다.</summary>
+        private void FollowDesktop()
+        {
+            foreach (var entry in _windows)
+                if (entry.resizer.Kept) entry.resizer.RestoreFrame();
+        }
+
+        /// <summary>새로 보이는 창 window가 사용자가 크기를 바꾼 창이면 기억한 크기와 자리로 놓는다. 비교하느라 배치한 창은 그대로 둔다.</summary>
+        internal void PlaceKept(DesktopWindow window)
+        {
+            foreach (var entry in _windows)
+                if (entry.window == window && entry.resizer.Kept) entry.resizer.RestoreFrame();
         }
 
         /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
         private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
 
-        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억한다.</summary>
+        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
         internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map, DesktopWindow candidates)
         {
             foreach (DesktopWindow window in windows)
             {
                 DesktopResizer resizer = window.GetComponentInChildren<DesktopResizer>(true);
+                // 끌어서 크기를 바꿀 때 쓰는 처음 배율도 여기에서 기억한다.
+                resizer.LoadFrame();
                 _windows.Add((window, resizer));
                 if (window == photo) _evidence.photo = resizer;
                 else if (window == map) _evidence.map = resizer;
@@ -61,12 +80,16 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리로 돌린다.</summary>
+        /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리나 사용자가 바꾼 크기로 돌린다.</summary>
         internal void Toggle()
         {
             if (_compared.Length > 0)
             {
-                foreach (DesktopResizer window in _compared) window.RestoreFrame();
+                foreach (DesktopResizer window in _compared)
+                {
+                    window.Release(false);
+                    window.RestoreFrame();
+                }
                 _compared = System.Array.Empty<DesktopResizer>();
             }
             else
@@ -74,7 +97,12 @@ namespace EyeMaze
                 var visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
                 if (visible.Length < 2) return;
                 _compared = visible.Where(window => window != _evidence.photo).ToArray();
-                foreach (DesktopResizer window in _compared) window.RememberFrame();
+                foreach (DesktopResizer window in _compared)
+                {
+                    window.RememberFrame();
+                    // 나란히 놓은 자리가 사용자가 정한 자리로 저장되지 않게 한다.
+                    window.Release(true);
+                }
                 Arrange(_compared, visible.Contains(_evidence.photo));
             }
             RefreshLabel();

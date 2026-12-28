@@ -3561,6 +3561,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9640b54c62738cb4ab57a8331a62d0a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.BelongingsWindow
+  _textBelongingsTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
+    m_TableEntryReference:
+      m_KeyId: 389062776958977
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _textBelongingsFront:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb

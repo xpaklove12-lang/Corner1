@@ -371,10 +371,6 @@ MonoBehaviour:
     m_Key: day3.case.identity.body3
     m_Metadata:
       m_Items: []
-  - m_Id: 341576028893231
-    m_Key: day3.case.identity.body4
-    m_Metadata:
-      m_Items: []
   - m_Id: 341576028893232
     m_Key: day3.case.partner.identity.body0
     m_Metadata:
@@ -389,10 +385,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 341576028893235
     m_Key: day3.case.partner.identity.body3
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893236
-    m_Key: day3.case.partner.identity.body4
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237
@@ -424,23 +416,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553216
-    m_Key: day3.case.sent.file
+    m_Key: day3.case.messages.file
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Key: day3.case.sent.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553218
-    m_Key: day3.case.inbox.file
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553219
-    m_Key: day3.case.inbox.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553220
-    m_Key: day3.case.inbox.hello
+    m_Key: day3.case.messages.body
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840

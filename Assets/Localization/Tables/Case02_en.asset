@@ -62,27 +62,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797569
-    m_Localized: "Male, 40\u201348 by tooth wear"
+    m_Localized: "Body<indent=3em>Male, 40\u201348 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797570
-    m_Localized: "Callus on right middle finger"
+    m_Localized: "Hand<indent=3em>Calluses, right palm</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797571
-    m_Localized: "Watch mark on left wrist"
+    m_Localized: "Mark<indent=3em>Burn scar on left forearm</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797572
-    m_Localized: "Rough left forearm, no stitch marks"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 193686530797573
-    m_Localized: "Tan on left side of neck"
+    m_Localized: "Note<indent=3em>Tan on left side of neck</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852419
-    m_Localized: "We checked his coat again.\nOne pocket has a hole.\nWe found four items inside the lining.\nI'm sending the photos."
+    m_Localized: "We finished examining his belongings.\nWe found four items inside the coat lining.\nThey seem to have slipped through a hole in the pocket.\nI'm sending the photos and forensic notes."
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852421
@@ -90,11 +86,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852422
-    m_Localized: "05:10  07:05  09:00  10:55\nThe bottom is torn off."
+    m_Localized: "Content<pos=5.6em>Four times\nState<pos=5.6em>Lower part torn off, remainder not found\nRemarks<pos=5.6em>Purpose unknown"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852423
-    m_Localized: "Blank.\nCreased from repeated folding."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Repeated fold marks\nRemarks<pos=5.6em>Presumed to be in regular use"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852424
@@ -102,11 +98,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852425
-    m_Localized: "\"Burn ointment 20 g\"\nGrime on the cap from handling."
+    m_Localized: "Content<pos=5.6em>Burn ointment, 20 g\nState<pos=5.6em>Creased tube, discolored cap\nRemarks<pos=5.6em>Medicine for treatment"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852426
-    m_Localized: "Rolled up from the end.\nAlmost empty."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Rolled up to the end, almost empty\nRemarks<pos=5.6em>Presumed long-term use"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852427
@@ -114,11 +110,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852428
-    m_Localized: "\"1 meal  Dong\u25A1 Bus\"\nThe stamp is smudged."
+    m_Localized: "Content<pos=5.6em>Meal ticket x1, Dong\u25A1 Bus\nState<pos=5.6em>Stamp smeared, partly illegible\nRemarks<pos=5.6em>Presumed staff ticket of a bus company"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852429
-    m_Localized: "Blank.\nThe corners are worn."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Center fold, worn corners\nRemarks<pos=5.6em>None"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852430
@@ -126,11 +122,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852431
-    m_Localized: "\"1 birthday cake, 9 candles\"\n\"By 6:00, Jan 13\"\nThe writing is big and crooked."
+    m_Localized: "Content<pos=5.6em>Birthday cake, 9 candles, by Jan 13\nState<pos=5.6em>Torn top edge, center fold\nRemarks<pos=5.6em>Presumed written by a child"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852432
-    m_Localized: "Written in colored pencil.\n\"One with lots of strawberries\""
+    m_Localized: "Content<pos=5.6em>\"One with lots of strawberries\", drawings\nState<pos=5.6em>Colored pencil, folded corner\nRemarks<pos=5.6em>Presumed same writer as the front"
     m_Metadata:
       m_Items: []
   - m_Id: 192128703377408
@@ -166,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573316
-    m_Localized: "Drives a refrigerated truck. Son reported."
+    m_Localized: "Drives a refrigerated truck. Scar on neck. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573317
@@ -174,7 +170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: "Donghae Bus. Lived alone. Coworker reported."
+    m_Localized: "Donghae Bus driver. Unmarried. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -182,7 +178,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "Dongjin Bus. Had back surgery. Wife reported."
+    m_Localized: "Dongjin Bus driver. Had back surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -190,7 +186,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "Drives for a taxi company. Son reported."
+    m_Localized: "Drives for a taxi company. Left thumb tip missing. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -198,7 +194,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "Runs his own taxi. Older brother reported."
+    m_Localized: "Runs his own taxi. Scar on cheek. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -206,7 +202,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "Donghae Bus. Older sister reported."
+    m_Localized: "Donghae Bus driver. Scar on chin. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -214,7 +210,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: "Dongjin Bus. Has a 9-year-old daughter. Wife reported."
+    m_Localized: "Dongjin Bus driver. Raising a 9-year-old daughter. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -222,7 +218,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "Apartment security guard. Wife reported."
+    m_Localized: "Apartment security guard. Arm tattoo. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -230,7 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: "Hwabong Transit. Lived with his wife, who reported him missing."
+    m_Localized: "Hwabong Bus driver. Lives with wife. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -238,7 +234,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "Dongjin Bus. Had stitches on his forehead. Mother reported."
+    m_Localized: "Dongjin Bus driver. Scar on forehead. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -246,7 +242,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "Warehouse guard. Had knee surgery. Daughter reported."
+    m_Localized: "Warehouse guard. Left knee surgery. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -254,7 +250,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: "Hanil Bus. Close to retirement. Daughter reported."
+    m_Localized: "Hanil Bus driver. Close to retirement. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -262,7 +258,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "Dongjin Bus. Husband reported."
+    m_Localized: "Dongjin Bus driver. Scar on back of hand. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343
@@ -270,7 +266,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573344
-    m_Localized: "Drives a moving truck. Wife reported."
+    m_Localized: "Drives a moving truck. Scar on forehead. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 195770558820352

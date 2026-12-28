@@ -44,6 +44,9 @@ namespace EyeMaze
         [Header("출동 결과")]
         [Tooltip("출동을 요청한 뒤 현장 장면으로 넘어가기 전에 보고 대기 안내를 보여 주는 시간(초)")]
         [SerializeField, Min(0f)] private float _departSeconds = 1.6f;
+        // 출동을 기다리는 동안 방의 소리를 줄이는 정도
+        [Tooltip("출동을 요청한 뒤 위의 시간에 걸쳐 방에 깔린 소리를 줄여 두는 배율. 1이면 그대로 둔다")]
+        [SerializeField, Range(0f, 1f)] private float _departSoundLevel = .2f;
         [SerializeField] private FoundCutscene _foundScene;
         [SerializeField] private FoundCutscene _emptyScene;
         [Tooltip("출동 기회가 다 떨어졌을 때 강연수의 마지막 말 뒤에 나오는 장면")]
@@ -205,13 +208,15 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>파견 요청 직후 추가 입력을 막고 설정한 대기 시간 동안 내부망에 현장 보고 대기 안내를 표시한다.</summary>
+        /// <summary>파견 요청 직후 추가 입력을 막고 방에 깔린 소리를 줄이며, 설정한 대기 시간 동안 내부망에 현장 보고 대기 안내를 표시한다.</summary>
         private void Depart()
         {
             _step = Step.Depart;
             _button.interactable = false;
             _reconsider.gameObject.SetActive(false);
             _departLeft = _departSeconds;
+            // 현장으로 넘어가기 전에 방에 깔린 소리부터 서서히 줄인다.
+            GameSound.HushLoops(_departSoundLevel, _departSeconds);
             _replyKey = _textOperationAwait;
             _actionKey = _textOperationDeparted;
             RefreshLanguage();

@@ -42,11 +42,19 @@ namespace EyeMaze
             gameObject.SetActive(true);
         }
 
+        /// <summary>작업 단추에 title을 적고, 이름이 잘리지 않게 단추 너비를 글과 양옆 여백에 맞춘다.</summary>
+        private void NameTask(string title)
+        {
+            _taskName.text = title;
+            float margin = -_taskName.rectTransform.sizeDelta.x;
+            _task.GetComponent<LayoutElement>().preferredWidth = Mathf.Ceil(_taskName.preferredWidth + margin);
+        }
+
         /// <summary>현재 언어의 title로 열린 창의 작업 단추와 연결된 제목을 갱신한다.</summary>
         internal void RefreshTitle(string title)
         {
             if (!IsOpen) return;
-            _taskName.text = title;
+            NameTask(title);
             SetCaption(title);
         }
 
