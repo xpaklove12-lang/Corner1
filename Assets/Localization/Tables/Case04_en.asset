@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Localized: "It may be someone already wanted for another crime.\nI'm sending the wanted records. Please build a composite of the face in the photo."
+    m_Localized: "It may be someone already wanted for another crime.\nI'm sending the wanted records.\nPlease build a composite of the face in the photo."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000128

@@ -42,13 +42,13 @@ namespace EyeMaze
             _rest = _window.anchoredPosition;
         }
 
-        /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다.</summary>
-        internal void Show(int contact, LocalizedString sender)
+        /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다. stays가 참이면 메신저를 열거나 닫기를 누를 때까지 내려가지 않는다.</summary>
+        internal void Show(int contact, LocalizedString sender, bool stays = false)
         {
             _contact = contact;
             _sender = sender;
             RefreshLanguage();
-            _left = _seconds;
+            _left = stays ? float.PositiveInfinity : _seconds;
             Place();
             _window.gameObject.SetActive(true);
         }

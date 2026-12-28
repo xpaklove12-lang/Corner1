@@ -107,6 +107,12 @@ namespace EyeMaze
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+        /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
+        internal bool ViewingPartner => InFront && _contact == Partner;
+        /// <summary>강연수가 수배 전단 일로 연락했는데 아직 그 대화를 보지 않았는지</summary>
+        internal bool PartnerCalling => _wantedTalk.Calling;
+        /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
+        internal bool Quiet => _feed.Quiet;
         private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
@@ -459,24 +465,29 @@ namespace EyeMaze
             if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) _wantedTalk.Begin(_reader);
         }
 
-        /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 넣고 이름을 깜박여 알린다. 수신이 끝나면 complete를 실행한다.</summary>
-        internal void ReceiveWantedLine(LocalizedString key, System.Action complete)
+        /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
+        internal void ReceiveWantedLine(LocalizedString key, System.Action complete) =>
+            ReceiveLines(Partner, key, _reader.Today, complete, canStart: () => ViewingPartner);
+
+        /// <summary>글이 도착하기 전에 강연수의 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 알림을 띄워 둔다.</summary>
+        internal void AnnouncePartner()
         {
             Conversation thread = _threads[Partner];
-            thread.FirstMessageUnread = Current != thread || !InFront;
-            ReceiveLines(Partner, key, _reader.Today, complete);
+            thread.FirstMessageUnread = true;
+            thread.Unread++;
+            RefreshContacts();
+            _desktop.Alert.Show(Partner, _reader.Today.DocumentOf(CaseHandover.CONTACT).Title, true);
+            GameSound.Play(SoundCue.ChatArrive);
         }
 
-        /// <summary>전단과 함께 오는 강연수의 마지막 말을 넣고, 수신이 끝나면 complete를 실행한 뒤 답장 칸을 치우고 전단 파일을 저장한다.</summary>
-        internal void ReceiveWanted(System.Action complete)
+        /// <summary>강연수의 연락을 기다리는지에 맞춰 신원 확인 창의 안내를 다시 적는다.</summary>
+        internal void RefreshIdentity() => _identity.ShowCase();
+
+        /// <summary>답장 칸을 치우고 강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
+        internal void FinishWanted()
         {
-            CaseDay day = _reader.Today;
-            ReceiveWantedLine(day.DocumentOf(CaseFile.WANTED).Message, () =>
-            {
-                complete();
-                RefreshReplyBox();
-                CompleteTransfer(_threads[Partner], FileOf(day, CaseFile.WANTED));
-            });
+            RefreshReplyBox();
+            CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
         }
 
         /// <summary>수배 전단 대화 중에 강연수의 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>

@@ -4373,6 +4373,7 @@ MonoBehaviour:
   _messenger: {fileID: 8079286198947613869}
   _reader: {fileID: 0}
   _startDelay: 1.2
+  _fileDelay: 1
   references:
     version: 2
     RefIds: []
