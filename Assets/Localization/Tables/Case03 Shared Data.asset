@@ -15,6 +15,22 @@ MonoBehaviour:
   m_TableCollectionName: Case03
   m_TableCollectionNameGuidString: b3fed1be48d14018817a858928297c8c
   m_Entries:
+  - m_Id: 6542196801016
+    m_Key: workplace.motorcycles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Key: workplace.salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Key: workplace.workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Key: workplace.factory
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
     m_Key: case03.report.341576028893240.title
     m_Metadata:

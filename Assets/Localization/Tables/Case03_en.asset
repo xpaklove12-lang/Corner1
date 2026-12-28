@@ -18,6 +18,22 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801016
+    m_Localized: "Motorcycle shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Localized: "Hair salon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Localized: "Furniture workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Localized: "Furniture factory"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
     m_Localized: "Two steaming cups"
     m_Metadata:
@@ -63,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: Auto shop. Older sister reported.
+    m_Localized: "Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -87,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: Motorcycle shop. Older brother reported.
+    m_Localized: "Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -103,8 +119,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: Hair salon. Went out Saturday, saying she had evening plans. Younger
-      sister reported.
+    m_Localized: "Went out Saturday, saying she had evening plans. Younger sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -112,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: Hair salon. Burn on wrist. Mother reported.
+    m_Localized: "Burn on wrist. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -144,8 +159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: Runs a hair salon. Left the shop at midday Friday. Older sister
-      reported.
+    m_Localized: "Runs the business. Left the shop at midday Friday. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -153,7 +167,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: Drives a company taxi. Father reported.
+    m_Localized: "Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -169,8 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: Furniture workshop. Went out Saturday, saying he had evening plans.
-      Mother reported.
+    m_Localized: "Went out Saturday, saying he had evening plans. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -178,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: Hair salon. Arm tattoo. Older brother reported.
+    m_Localized: "Arm tattoo. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -186,7 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: Runs a hair salon. Closed since Wednesday. Customer reported.
+    m_Localized: "Runs the business. Closed since Wednesday. Customer reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -194,7 +207,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: Furniture factory. Mother reported.
+    m_Localized: "Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -202,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: Runs a hair salon. Husband reported.
+    m_Localized: "Runs the business. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982

@@ -15,6 +15,58 @@ MonoBehaviour:
   m_TableCollectionName: Case04
   m_TableCollectionNameGuidString: c1cf02e215a84c4183a2b9c5d7f46766
   m_Entries:
+  - m_Id: 6542196801020
+    m_Key: workplace.hospitalPharmacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801021
+    m_Key: workplace.seongun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801022
+    m_Key: workplace.baeksong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801023
+    m_Key: workplace.hanseo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801024
+    m_Key: workplace.school
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801025
+    m_Key: workplace.jeongnim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801026
+    m_Key: workplace.eyeClinic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801027
+    m_Key: workplace.hospital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801028
+    m_Key: workplace.haeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801029
+    m_Key: workplace.ruralClinic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801030
+    m_Key: workplace.pharmacy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801031
+    m_Key: workplace.pediatrics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801032
+    m_Key: workplace.care
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800220
     m_Key: case04.report.613100000000017.title
     m_Metadata:

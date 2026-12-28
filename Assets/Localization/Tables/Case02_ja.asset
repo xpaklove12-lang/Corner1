@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801008
+    m_Localized: "トンヘバス"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801009
+    m_Localized: "トンジンバス"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801010
+    m_Localized: "タクシー会社"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801011
+    m_Localized: "個人タクシー"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801012
+    m_Localized: "集合住宅"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801013
+    m_Localized: "ファボン交通"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801014
+    m_Localized: "倉庫"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801015
+    m_Localized: "ハニルバス"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800206
     m_Localized: "さびたバス"
     m_Metadata:
@@ -163,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: "\u30C8\u30F3\u30D8\u30D0\u30B9\u52E4\u52D9\u3002\u4E00\u4EBA\u66AE\u3089\u3057\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "一人暮らし。同僚が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -171,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "\u30C8\u30F3\u30B8\u30F3\u30D0\u30B9\u52E4\u52D9\u3002\u8170\u306E\u624B\u8853\u6B74\u3042\u308A\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "腰の手術歴あり。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -179,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "\u30BF\u30AF\u30B7\u30FC\u4F1A\u793E\u52E4\u52D9\u3002\u606F\u5B50\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "息子が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -187,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "\u500B\u4EBA\u30BF\u30AF\u30B7\u30FC\u3092\u55B6\u3080\u3002\u5144\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "自営。兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -195,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "\u30C8\u30F3\u30D8\u30D0\u30B9\u52E4\u52D9\u3002\u59C9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "姉が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -203,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: "\u30C8\u30F3\u30B8\u30F3\u30D0\u30B9\u52E4\u52D9\u30029\u6B73\u306E\u5A18\u304C\u3044\u308B\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "9歳の娘がいる。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -211,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "\u96C6\u5408\u4F4F\u5B85\u306E\u8B66\u5099\u54E1\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -219,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: "\u30D5\u30A1\u30DC\u30F3\u4EA4\u901A\u52E4\u52D9\u3002\u59BB\u3068\u4E8C\u4EBA\u66AE\u3089\u3057\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "妻と二人暮らし。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -227,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "\u30C8\u30F3\u30B8\u30F3\u30D0\u30B9\u52E4\u52D9\u3002\u984D\u3092\u7E2B\u3063\u305F\u3053\u3068\u304C\u3042\u308B\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "額を縫ったことがある。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -235,7 +267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "\u5009\u5EAB\u306E\u8B66\u5099\u54E1\u3002\u819D\u306E\u624B\u8853\u6B74\u3042\u308A\u3002\u5A18\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "膝の手術歴あり。娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -243,7 +275,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: "\u30CF\u30CB\u30EB\u30D0\u30B9\u52E4\u52D9\u3002\u5B9A\u5E74\u3092\u63A7\u3048\u3066\u3044\u305F\u3002\u5A18\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "定年を控えていた。娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -251,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "\u30C8\u30F3\u30B8\u30F3\u30D0\u30B9\u52E4\u52D9\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343

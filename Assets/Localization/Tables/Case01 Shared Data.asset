@@ -15,6 +15,38 @@ MonoBehaviour:
   m_TableCollectionName: Case01
   m_TableCollectionNameGuidString: b99737191ae14f2db51589725b0718eb
   m_Entries:
+  - m_Id: 6542196801000
+    m_Key: workplace.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801001
+    m_Key: workplace.construction
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801002
+    m_Key: workplace.garage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801003
+    m_Key: workplace.middleSchool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801004
+    m_Key: workplace.shipyard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801005
+    m_Key: workplace.busDepot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801006
+    m_Key: workplace.ironworks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801007
+    m_Key: workplace.academy
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800200
     m_Key: case01.report.10220912619523.title
     m_Metadata:

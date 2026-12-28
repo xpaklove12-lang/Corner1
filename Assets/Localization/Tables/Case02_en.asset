@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801008
+    m_Localized: "Donghae Bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801009
+    m_Localized: "Dongjin Bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801010
+    m_Localized: "Taxi company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801011
+    m_Localized: "Owner-driver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801012
+    m_Localized: "Apartments"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801013
+    m_Localized: "Hwabong Transit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801014
+    m_Localized: "Warehouse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801015
+    m_Localized: "Hanil Bus"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800206
     m_Localized: "A rusting bus"
     m_Metadata:
@@ -174,7 +206,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: "Donghae Bus. Lived alone. Coworker reported."
+    m_Localized: "Lived alone. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -182,7 +214,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "Dongjin Bus. Had back surgery. Wife reported."
+    m_Localized: "Had back surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -190,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "Drives for a taxi company. Son reported."
+    m_Localized: "Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -198,7 +230,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "Runs his own taxi. Older brother reported."
+    m_Localized: "Self-employed. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -206,7 +238,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "Donghae Bus. Older sister reported."
+    m_Localized: "Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -214,7 +246,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: "Dongjin Bus. Has a 9-year-old daughter. Wife reported."
+    m_Localized: "Has a 9-year-old daughter. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -222,7 +254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "Apartment security guard. Wife reported."
+    m_Localized: "Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -230,7 +262,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: "Hwabong Transit. Lived with his wife, who reported him missing."
+    m_Localized: "Lived with his wife, who reported him missing."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -238,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "Dongjin Bus. Had stitches on his forehead. Mother reported."
+    m_Localized: "Had stitches on his forehead. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -246,7 +278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "Warehouse guard. Had knee surgery. Daughter reported."
+    m_Localized: "Had knee surgery. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -254,7 +286,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: "Hanil Bus. Close to retirement. Daughter reported."
+    m_Localized: "Close to retirement. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -262,7 +294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "Dongjin Bus. Husband reported."
+    m_Localized: "Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343
