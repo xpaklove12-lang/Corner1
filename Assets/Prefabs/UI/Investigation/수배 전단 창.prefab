@@ -995,7 +995,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.25
+    width: 0.16666667
     height: 0.36956522
 --- !u!1 &1176266673986523281
 GameObject:
@@ -1067,7 +1067,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0.67391306
-    width: 0.25
+    width: 0.16666667
     height: 0.32608697
 --- !u!1 &1223686750310317171
 GameObject:
@@ -5089,7 +5089,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0
-    width: 0.25
+    width: 0.16666667
     height: 0.36956522
 --- !u!1 &5666068371328066422
 GameObject:
@@ -5922,7 +5922,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0.36956522
-    width: 0.25
+    width: 0.16666667
     height: 0.3043478
 --- !u!1 &6616106635692348571
 GameObject:
@@ -8009,7 +8009,7 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0.36956522
-    width: 0.25
+    width: 0.16666667
     height: 0.3043478
 --- !u!1 &9160301605719964766
 GameObject:
@@ -8156,5 +8156,5 @@ MonoBehaviour:
     serializedVersion: 2
     x: 0
     y: 0.67391306
-    width: 0.25
+    width: 0.16666667
     height: 0.32608697

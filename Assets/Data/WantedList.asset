@@ -19,15 +19,15 @@ MonoBehaviour:
   _partSheet: {fileID: 2800000, guid: 3fa2c81d5e7b4906a1d4b7c0e86f9235, type: 3}
   _features:
   - _answer: 2
-    _count: 3
+    _count: 5
     _bottom: 0.673913
     _height: 0.326087
   - _answer: 3
-    _count: 3
+    _count: 5
     _bottom: 0.369565
     _height: 0.304348
   - _answer: 2
-    _count: 3
+    _count: 5
     _bottom: 0.000000
     _height: 0.369565
   _suspects:
