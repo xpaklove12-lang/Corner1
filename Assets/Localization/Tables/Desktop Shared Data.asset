@@ -855,6 +855,14 @@ MonoBehaviour:
     m_Key: case.wanted.ready
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000018
+    m_Key: case.wanted.revise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000019
+    m_Key: case.wanted.scan
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

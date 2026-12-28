@@ -76,7 +76,7 @@ namespace EyeMaze
         internal Texture2D Photo => _photo;
         internal Texture2D ScannedPhoto => _scannedPhoto;
         /// <summary>사진 필터에 넘기는 색. 빨강과 초록은 확대할 자리, 파랑은 보이는 범위다</summary>
-        internal Color View => new Color(_center.x, _center.y, 1f / _zoom, 1f);
+        internal Color View => ViewAt(1f);
         internal Texture2D PartSheet => _partSheet;
         internal Feature[] Features => _features;
         internal Suspect[] Suspects => _suspects;
@@ -84,6 +84,9 @@ namespace EyeMaze
         internal LocalizedString SolvedReply => _solved;
         internal LocalizedString WrongReply => _wrong;
         internal LocalizedString RemovedReply => _removed;
+
+        /// <summary>사진 전체(0)에서 확대할 자리(1)까지 amount만큼 다가갔을 때 사진 필터에 넘기는 색을 반환한다.</summary>
+        internal Color ViewAt(float amount) => new Color(_center.x, _center.y, Mathf.Pow(_zoom, -amount), 1f);
 
         /// <summary>부위 순서 feature에서 번호 part의 그림이 부위 그림 안에 놓인 자리를 반환한다.</summary>
         internal Rect PartArea(int feature, int part)

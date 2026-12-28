@@ -922,6 +922,14 @@ MonoBehaviour:
     m_Localized: "Composite complete. Search the wanted list."
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000018
+    m_Localized: Edit Composite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000019
+    m_Localized: Scan
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
