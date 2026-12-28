@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "Makes doors. Left index fingertip missing. Daughter reported."
+    m_Localized: "Door factory. Left index fingertip missing. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -63,7 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: "Builds stage sets. Out since Friday night. Friend reported."
+    m_Localized: "Stage set workshop. Out since Friday night. Friend reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "Repairs boilers. Right middle fingertip missing. Wife reported."
+    m_Localized: "Boiler dealership. Right middle fingertip missing. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -103,7 +103,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "Repairs old houses. Scar on forehead. Wife reported."
+    m_Localized: "Traditional house construction. Scar on forehead. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
