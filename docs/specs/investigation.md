@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-63`
+접두어 `CASE` · 다음 번호 `CASE-65`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -150,7 +150,7 @@ flowchart TD
 - 후보를 골라 파견하면 강연수에게 보고한다. 수신 중에는 Enter로 메시지를 끝까지 보고 스크롤로 이전 대화를 볼 수 있다. 보고 중에는 메신저 아래쪽에 답장 칸이 다시 나오고, 대화 기록은 그 위 안내 띠까지만 보인다. 보고를 받은 강연수는 지목한 근거를 묻지 않고 바로 출동시킬지 묻는다. 수사팀 파견을 누르면 수색 장면을 거쳐 결과를 보고받는다. 파견 직후 강연수나 현장팀의 출동 확인 메시지와 알림은 오지 않는다.
 - 출동을 지시하면 답장 칸에 "현장 보고를 기다리는 중입니다."가 나온다. 출동 뒤 메신저를 최소화하거나 닫아도 대기 시간은 흐른다. 다른 수사자료를 열어도 진행 중인 보고 창은 자동으로 닫지 않는다. 잠시 뒤 방이 어두워지고 장면이 시작된다. 장면이 끝나면 방이 다시 밝아지고 현장 보고가 도착한다.
 - 장면은 형사가 직접 찾는 눈높이로 나온다. 지도에서 고른 곳마다 배경, 빛, 하는 일이 다르다. 상자 뚜껑을 열거나 천막을 걷는 식이고, 손전등은 어두운 곳에서만 든다.
-- 어두워질 때부터 장면이 끝날 때까지 Esc를 누르고 있으면 보고로 건너뛴다.
+- 시신 발견과 헛걸음(CASE-09) 장면에서 어두워질 때부터 건너뛰기 아이콘 아래에 “Esc / B”가 보인다. Esc나 패드 B를 1초 눌러 원을 채우면 보고로 건너뛴다. 도중에 놓으면 원이 비워진다.
 - 장면이 아직 없는 장소(3일차)는 장면 없이 바로 현장 보고가 도착한다.
 - 고른 곳에 시신이 있으면 장면 끝에서 비닐에 싸인 시신을 찾고, 지도에 발견 구역이 남고 수사사진은 기존 사진과 조사 글을 유지한다. 그 뒤로 파견 위치는 바뀌지 않는다.
 
@@ -177,7 +177,7 @@ flowchart TD
 
 - 마지막 말이 다 찍히면 읽는 동안 사무실 소리가 줄어들고, 이어서 화면이 천천히 어두워지며 소리도 사라진다. 손이 기록철을 가져가고 볼펜만 남은 뒤, 발소리가 멀어지고 문이 닫히며 빛이 사라진다. 검은 화면이 걷히면 게임오버 창이 드러난다.
 - 겉장에는 마지막으로 출동을 지시한 사건의 번호가 나온다. 메신저의 "담당 사건"과 같은 번호다.
-- Esc나 게임패드 B를 1초 누르고 있으면 건너뛴다. 전에 본 장면이어도 같다.
+- 수색 결과(CASE-07)와 같은 아이콘과 조작키가 보인다. Esc나 게임패드 B를 1초 눌러 원을 채우면 건너뛴다. 전에 본 장면이어도 같다.
 - 장면 동안에는 다른 창과 옵션 창이 열리지 않는다.
 
 ### 검안 정보 (CASE-10)
@@ -292,6 +292,14 @@ flowchart TD
 - 접수기록과 소포 조사기록을 보내는 날에는 두 문서에 사건 시작 일시가 나온다. 배당 메일에는 시작일이 나오고 검안 정보를 이튿날 받아도 발견일에는 시신을 찾은 날짜가 표시된다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
 - 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시한다.
 
+### 실종자 조회와 사건 기록 아이콘 (CASE-63)
+
+실종자 조회에는 인물 사진과 돋보기가 달린 폴더가, 사건 기록에는 노란 문서함이 보인다.
+
+### 바탕 화면 바로가기 그림 (CASE-64)
+
+바탕 화면에 2002년 윈도우풍 입체 그림을 쓴다. 메신저에는 말풍선이 보인다.
+
 ### 새 연락 알림 (CASE-29)
 
 메신저를 보고 있지 않을 때 동료의 연락이 오면 컴퓨터 화면 오른쪽 아래에 작은 창이 올라온다. 제목 줄에는 "한서진 님의 말"처럼 보낸 사람이, 그 아래에는 방금 온 글 한 줄이 나온다.
@@ -303,7 +311,7 @@ flowchart TD
 - 여러 줄을 이어서 보내도 한 번만 나오고, 처음 알린 줄을 보여 주다가 잠시 뒤 저절로 내려간다. 메신저에서 읽다가 도중에 닫거나 다른 창으로 옮기면, 그 뒤에 온 줄로 다시 나온다.
 - 소포 조사기록을 보내는 날에는 첫 사진을 받으면 현장팀 연락을 한 번 예약한다. 판독이나 파견 협의 중에는 대화를 열 수 있을 때까지 기다린다. 감식반은 시신 발견 후에 연락한다.
 - 메신저를 맨 앞에서 보고 있으면 나오지 않는다.
-- 읽지 않은 메시지의 수는 메신저 아이콘에 빨간 동그라미로 남는다. 나타날 때 한 번 튀어나오고, 읽을 때까지 천천히 커졌다 작아진다. 책상에서도 모니터에 보인다. 파견 보고로 다른 대화를 열 수 없을 때는 해당 동료의 알림과 깜박임, 안 읽은 수를 숨긴다. 보고가 끝나면 안 읽은 수가 돌아오고, 메신저를 맨 앞에 두고 그 대화를 열어야 읽은 것이 된다.
+- 읽지 않은 메시지의 수는 메신저 아이콘 위에 밝은 테두리가 있는 빨간 원과 굵은 흰 숫자로 표시된다. 나타날 때 한 번 튀어나오고, 읽을 때까지 천천히 커졌다 작아진다. 책상에서도 모니터에 보인다. 파견 보고로 다른 대화를 열 수 없을 때는 해당 동료의 알림과 깜박임, 안 읽은 수를 숨긴다. 보고가 끝나면 안 읽은 수가 돌아오고, 메신저를 맨 앞에 두고 그 대화를 열어야 읽은 것이 된다.
 
 ### 판마다 받는 사진 (CASE-12)
 
@@ -388,6 +396,7 @@ flowchart TD
 
 ### 구성
 
+- 인트로, 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 두 사건은 2002년 1월 11일과 12일에 각각 09:00에 시작한다. 첫 판독 09:15, 파견 10:00, 시신 발견 10:30, 검안 정보 수신 11:00으로 설정했다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
 
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
@@ -421,7 +430,7 @@ flowchart TD
 
 - 도시의 움직임은 두 곳에서 고친다. 창문 불이 바뀌는 간격, 옆 창으로 옮겨 가는 빠르기, 텔레비전을 켜 둔 방은 `바탕 화면` 프리팹의 `화면 보호기 > 도시 > 창문 불`에서 고친다. 구름의 빠르기와 짙기, 김, 경고등, 비행기 불빛은 도시와 창문 불이 함께 쓰는 재질 `Assets/Arts/Investigation/Materials/CityDusk.mat`에서 고친다. 화면에서 한 번에 바뀌는 넓이가 커지면 눈이 아프므로 구름의 빠르기와 짙기는 조금씩 올린다.
 - 그림 `Assets/Arts/Investigation/Textures/TealCity.png`는 보이는 색이 아니라 셰이더가 읽는 값이다. 빨강은 밝기, 초록은 창문 유리의 밝기와 불빛의 종류(절반 아래는 따뜻한 불, 위는 찬 불), 파랑은 창문 불이 둘레 벽에 번지는 정도, 투명도는 하늘인 곳이다. 셰이더 `CityDusk.shader`가 여기에 움직임을 더한 뒤 수사 사진과 같은 점무늬로 찍는다. 그림을 다시 그리면 창문 자리, 굴뚝 자리, 경고등 자리도 함께 바꾼다. 날짜 서식은 문자열 표 Investigation의 `case.saver.date`에서 언어마다 고친다. 실제 윈도우 98은 마우스만 움직여도 깨지만, 다가가자마자 사라지지 않게 키와 클릭만 받는다.
-- 첫 연락까지의 시간은 메신저창의 CaseHandover에 있고, 여기에 CaseMessageFeed의 첫 수신 대기가 더해진다. 빨간 동그라미의 움직임은 `새 연락 알림`에서 고친다.
+- 첫 연락까지의 시간은 메신저창의 CaseHandover에 있고, 여기에 CaseMessageFeed의 첫 수신 대기가 더해진다. 메신저 배지의 원과 숫자는 `Assets/Prefabs/UI/UnreadBadge.prefab`에서, 움직임은 `새 연락 알림`에서 고친다.
 - 화면 보호기의 검은 바탕은 씬에서 붙인 `CrtSurface`가 모니터 유리에 맞춘다.
 - 강연수의 대화 기록은 첫 연락부터 실제 받은 줄과 보낸 답장만 쌓고, 판독을 시작해도 유지한다. 연락처 이름은 각 동료의 TextMeshProUGUI에 연결한다. 스크립트와 씬을 함께 바꿀 때는 컴파일이 끝난 뒤 저장된 씬을 다시 열어 연결을 확인한다.
 - 컴퓨터 사진의 색상 채널에 사진 중심과 확대 비율을, 알파에 주사 진행률을 전달한다.
@@ -448,7 +457,7 @@ flowchart TD
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-06 | `PhotoInvestigation.MapReady`, `PhotoInvestigation.ToggleMap`, `PhotoInvestigation.CanSearch`, `PhotoInvestigation.Legend`, `MapCandidates.AdvancePreview`, `PhotoInvestigation.CanContinue`, `PhotoInvestigation.Refresh` |
-| CASE-07 | `GameInputManager.SkipHeld`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `FoundCutscene.Play` |
+| CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
@@ -473,6 +482,8 @@ flowchart TD
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage` |
 | CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
+| CASE-63 | `바탕 화면.prefab`, `CaseDesktop.RefreshDesktopLabels` |
+| CASE-64 | `바탕 화면.prefab`, `CaseDesktop.RefreshApps` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |

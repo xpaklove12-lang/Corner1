@@ -1,9 +1,6 @@
 using System;
 
 using UnityEngine;
-using UnityEngine.Localization;
-
-using TMPro;
 
 namespace EyeMaze
 {
@@ -46,14 +43,7 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _silenceSeconds = 0.9f;
 
         [Header("건너뛰기 안내")]
-        [Tooltip("안내 전체. 처음에는 꺼 두고 Esc나 패드 B를 누르면 켠다")]
-        [SerializeField] private GameObject _hint;
-        [Tooltip("안내 글을 넣을 칸")]
-        [SerializeField] private TMP_Text _hintLabel;
-        [Tooltip("안내 글")]
-        [SerializeField] private LocalizedString _hintText;
-        [Tooltip("키를 뗀 뒤 안내가 남아 있는 시간(초)")]
-        [SerializeField, Min(0f)] private float _hintSeconds = 2f;
+        [SerializeField] private SkipIndicator _hint;
 
         private Phase _phase;
         // 지금 단계에 들어온 뒤 지난 시간
@@ -61,8 +51,6 @@ namespace EyeMaze
         // 건너뛴 순간의 진하기와 보이던 장. 장면을 보이기 전이면 장은 -1이다.
         private float _cutFrom;
         private int _frame;
-        private float _held;
-        private float _hintLeft;
         // 게임 창을 벗어난 시간
         private readonly AwayTime _awayTime = new AwayTime();
         private Action _covered;
@@ -83,7 +71,7 @@ namespace EyeMaze
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             _time += dt;
-            if (_phase < Phase.Cut && ReadSkip(dt)) Enter(Phase.Cut);
+            if (_phase < Phase.Cut && _hint.ReadHold(dt, _skipHoldSeconds)) Enter(Phase.Cut);
             switch (_phase)
             {
                 case Phase.Read:
@@ -131,10 +119,8 @@ namespace EyeMaze
             _covered = covered;
             _screen.Write(number);
             _frame = -1;
-            _held = 0f;
             _awayTime.Clear();
-            _hintLeft = 0f;
-            _hintLabel.text = _hintText.GetLocalizedString();
+            _hint.Show();
             _group.alpha = 0f;
             Enter(Phase.Read);
         }
@@ -153,13 +139,13 @@ namespace EyeMaze
             else if (next == Phase.Cut)
             {
                 Cover(_cutSeconds);
-                _hint.SetActive(false);
+                _hint.gameObject.SetActive(false);
                 _cutFrom = _group.alpha;
                 GameSound.Stop(_sound);
             }
             else if (next == Phase.Return)
             {
-                _hint.SetActive(false);
+                _hint.gameObject.SetActive(false);
                 _screen.Hide();
                 _group.alpha = 1f;
                 Action covered = _covered;
@@ -183,17 +169,5 @@ namespace EyeMaze
             _group.blocksRaycasts = false;
         }
 
-        /// <summary>
-        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있으면 참이다.
-        /// dt와 _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
-        /// </summary>
-        private bool ReadSkip(float dt)
-        {
-            bool holding = GameInputManager.SkipHeld;
-            _held = holding ? _held + dt : 0f;
-            _hintLeft = holding ? _hintSeconds : _hintLeft - dt;
-            _hint.SetActive(_hintLeft > 0f);
-            return _held >= _skipHoldSeconds;
-        }
     }
 }

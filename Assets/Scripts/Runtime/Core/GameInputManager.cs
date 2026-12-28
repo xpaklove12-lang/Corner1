@@ -18,9 +18,6 @@ namespace EyeMaze
         internal static bool SkipHeld => Held(BACK) ||
             Gamepad.current?.buttonEast.isPressed == true;
 
-        internal static bool SkipHintPressed => Keyboard.current?.anyKey.wasPressedThisFrame == true ||
-            Gamepad.current?.buttonSouth.wasPressedThisFrame == true || Gamepad.current?.startButton.wasPressedThisFrame == true;
-
         internal static bool TogglePhotosPressed => Pressed(Key.Tab);
         internal static bool ToggleComparisonPressed => Pressed(Key.F3);
         // 화면 보호기는 키보드의 아무 키나 받는다.
