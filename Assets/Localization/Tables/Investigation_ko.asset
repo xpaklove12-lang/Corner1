@@ -199,7 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050029
-    m_Localized: "\uC2E0\uC6D0 \uD655\uC778"
+    m_Localized: "실종자 조회"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050033

@@ -18,6 +18,42 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801016
+    m_Localized: "Motorcycle shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Localized: "Hair salon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Localized: "Furniture workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Localized: "Furniture factory"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801100
+    m_Localized: "Door factory"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801101
+    m_Localized: "Stage set workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801102
+    m_Localized: "Boiler dealership"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801103
+    m_Localized: "Hanok site"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801104
+    m_Localized: "Woodshop"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
     m_Localized: "Two steaming cups"
     m_Metadata:
@@ -63,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: "Auto shop. Arm tattoo. Older sister reported."
+    m_Localized: "Arm tattoo. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -71,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010949
-    m_Localized: "Construction. Out of town for work since Thursday. Coworker reported."
+    m_Localized: "Out of town for work since Thursday. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010950
@@ -79,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "Door factory. Left index fingertip missing. Daughter reported."
+    m_Localized: "Left index fingertip missing. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -87,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: "Motorcycle shop. Left ring fingertip missing. Older brother reported."
+    m_Localized: "Left ring fingertip missing. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -95,7 +131,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: "Stage set workshop. Out since Friday night. Friend reported."
+    m_Localized: "Out since Friday night. Friend reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -103,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "Hair salon. Out since Saturday evening. Younger sister reported."
+    m_Localized: "Out since Saturday evening. Younger sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -111,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: "Hair salon. Burn scar on wrist. Mother reported."
+    m_Localized: "Burn scar on wrist. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -119,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "Boiler dealership. Right middle fingertip missing. Wife reported."
+    m_Localized: "Right middle fingertip missing. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -127,7 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: "Hair salon. Left work Saturday evening. Back tattoo. Coworker reported."
+    m_Localized: "Left work Saturday evening. Back tattoo. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -135,7 +171,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "Traditional house construction. Scar on forehead. Wife reported."
+    m_Localized: "Scar on forehead. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
@@ -143,8 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: Runs a hair salon. Left the shop at midday Friday. Older sister
-      reported.
+    m_Localized: "Runs the business. Left the shop at midday Friday. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -152,7 +187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: "Drives a company taxi. Shoulder tattoo. Father reported."
+    m_Localized: "Shoulder tattoo. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -160,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: "Woodshop. Left home Saturday evening. Right thumb tip missing. Wife reported."
+    m_Localized: "Left home Saturday evening. Right thumb tip missing. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -168,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "Furniture workshop. Out since Saturday evening. Mother reported."
+    m_Localized: "Out since Saturday evening. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -176,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: Hair salon. Arm tattoo. Older brother reported.
+    m_Localized: "Arm tattoo. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -184,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: "Runs a hair salon. Closed since Wednesday. Regular customer reported."
+    m_Localized: "Runs the business. Closed since Wednesday. Regular customer reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -192,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "Furniture factory. Right ring fingertip missing. Mother reported."
+    m_Localized: "Right ring fingertip missing. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -200,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: "Runs a hair salon. Wrist tattoo. Husband reported."
+    m_Localized: "Runs the business. Wrist tattoo. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982

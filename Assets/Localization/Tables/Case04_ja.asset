@@ -18,28 +18,80 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801020
+    m_Localized: "病院の薬局"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801021
+    m_Localized: "ソンウン病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801022
+    m_Localized: "ペクソン病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801023
+    m_Localized: "ハンソ病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801024
+    m_Localized: "学校"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801025
+    m_Localized: "チョンニム病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801026
+    m_Localized: "眼科医院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801027
+    m_Localized: "病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801028
+    m_Localized: "ヘオン病院"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801029
+    m_Localized: "田舎の保健所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801030
+    m_Localized: "町の薬局"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801031
+    m_Localized: "小児科"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801032
+    m_Localized: "介護施設"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800220
-    m_Localized: "券売所と給与袋"
+    m_Localized: "明かりの消えた廊下"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: "券売所の明かりが消えている。手には二つ折りの給与袋がある。\n\n閉店後に給与を受け取ったのかもしれない。営業時間と勤務表を照合しよう。"
+    m_Localized: "暗い廊下の両側に扉が並ぶ。記録板を持ったまま腕時計を見ている。\n\n記録板の文字は読めない。この写真だけでは場所の特定は難しい。"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
-    m_Localized: "赤い客席"
+    m_Localized: "二列に並ぶ浴槽"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: "赤い椅子がすべて畳まれ、床は前に向かって低くなる。\n\n前方を見下ろす客席のようだ。傾斜のある観覧席を備えた施設を探そう。"
+    m_Localized: "通路の両側に空の浴槽が並ぶ。タイルの床は乾いている。\n\n一度に何人も入浴できる広さだ。入浴設備のある施設を調べよう。"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
-    m_Localized: "後ろの壁の小窓"
+    m_Localized: "点滴スタンドのそばの人影"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: "後ろの壁の小窓から光が差し込む。床に倒れた後も封筒を握っている。\n\n客席の後ろに光を放つ装置があるのかもしれない。券売所で見た封筒とも照合しよう。"
+    m_Localized: "点滴スタンドのそばにフードをかぶった人物が立っている。逆光で顔はよく見えない。\n\nスタンドには点滴バッグが掛かっている。ここで患者の治療をしていたのかもしれない。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001
@@ -219,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: "\u30DE\u30F3\u30B7\u30E7\u30F3\u306E\u8B66\u5099\u54E1\u3002\u5A18\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -227,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000047
-    m_Localized: "\u75C5\u9662\u306E\u85AC\u5C40\u52E4\u52D9\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u9000\u52E4\u3002\u5E74\u4E0B\u306E\u304D\u3087\u3046\u3060\u3044\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "土曜の夕方に退勤。年下のきょうだいが届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000048
@@ -235,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: "\u30BD\u30F3\u30A6\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u7236\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。父が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -243,7 +295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000051
-    m_Localized: "\u30DA\u30AF\u30BD\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。同僚が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000052
@@ -251,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000053
-    m_Localized: "\u30BD\u30F3\u30A6\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u306E\u5F53\u76F4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜の当直明けに連絡が途絶えた。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000054
@@ -259,7 +311,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000055
-    m_Localized: "\u5B66\u6821\u306E\u8B66\u5099\u54E1\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
@@ -267,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: "\u30CF\u30F3\u30BD\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
@@ -275,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: "\u30C1\u30E7\u30F3\u30CB\u30E0\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -283,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: "\u30BD\u30F3\u30A6\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u59C9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。姉が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -291,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000063
-    m_Localized: "\u773C\u79D1\u533B\u9662\u52E4\u52D9\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000064
@@ -299,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000065
-    m_Localized: "\u75C5\u9662\u306E\u591C\u9593\u8B66\u5099\u54E1\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜間警備を担当。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000066
@@ -307,7 +359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000067
-    m_Localized: "\u30D8\u30AA\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000068
@@ -315,7 +367,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000069
-    m_Localized: "\u7530\u820E\u306E\u4FDD\u5065\u6240\u52E4\u52D9\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
@@ -323,7 +375,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: "\u753A\u306E\u85AC\u5C40\u52E4\u52D9\u3002\u5144\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -331,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000073
-    m_Localized: "\u30CF\u30F3\u30BD\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u606F\u5B50\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。息子が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000074
@@ -339,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000075
-    m_Localized: "\u30CF\u30F3\u30BD\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u5144\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000076
@@ -347,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000077
-    m_Localized: "\u30C1\u30E7\u30F3\u30CB\u30E0\u75C5\u9662\u3067\u60A3\u8005\u306E\u4E16\u8A71\u3092\u3059\u308B\u3002\u591C\u306B\u75C5\u9662\u3092\u51FA\u305F\u3002\u5A18\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "患者の世話をする。夜に病院を出た。娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
@@ -355,7 +407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000079
-    m_Localized: "\u30CF\u30F3\u30BD\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000080
@@ -363,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: "\u30BD\u30F3\u30A6\u30F3\u75C5\u9662\u52E4\u52D9\u3002\u591C\u52E4\u660E\u3051\u306B\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "夜勤明けに連絡が途絶えた。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
@@ -371,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000083
-    m_Localized: "\u5C0F\u5150\u79D1\u52E4\u52D9\u3002\u8DB3\u9996\u306B\u523A\u9752\u3042\u308A\u3002\u59C9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "足首に刺青あり。姉が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000084
@@ -379,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: "\u4ECB\u8B77\u65BD\u8A2D\u52E4\u52D9\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100

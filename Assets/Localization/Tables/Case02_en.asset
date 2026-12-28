@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801008
+    m_Localized: "Donghae Bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801009
+    m_Localized: "Dongjin Bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801010
+    m_Localized: "Taxi company"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801011
+    m_Localized: "Owner-driver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801012
+    m_Localized: "Apartments"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801013
+    m_Localized: "Hwabong Bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801014
+    m_Localized: "Warehouse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801015
+    m_Localized: "Hanil Bus"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800206
     m_Localized: "A rusting bus"
     m_Metadata:
@@ -170,7 +202,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: "Donghae Bus driver. Unmarried. Coworker reported."
+    m_Localized: "Unmarried. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -178,7 +210,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "Dongjin Bus driver. Had back surgery. Wife reported."
+    m_Localized: "Had back surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -186,7 +218,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "Drives for a taxi company. Left thumb tip missing. Son reported."
+    m_Localized: "Left thumb tip missing. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -194,7 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "Runs his own taxi. Scar on cheek. Older brother reported."
+    m_Localized: "Scar on cheek. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -202,7 +234,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "Donghae Bus driver. Scar on chin. Older sister reported."
+    m_Localized: "Scar on chin. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -210,7 +242,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: "Dongjin Bus driver. Raising a 9-year-old daughter. Wife reported."
+    m_Localized: "Raising a 9-year-old daughter. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -218,7 +250,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "Apartment security guard. Arm tattoo. Wife reported."
+    m_Localized: "Arm tattoo. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -226,7 +258,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: "Hwabong Bus driver. Lives with wife. Wife reported."
+    m_Localized: "Lives with wife. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -234,7 +266,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "Dongjin Bus driver. Scar on forehead. Mother reported."
+    m_Localized: "Scar on forehead. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -242,7 +274,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "Warehouse guard. Left knee surgery. Daughter reported."
+    m_Localized: "Left knee surgery. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -250,7 +282,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: "Hanil Bus driver. Close to retirement. Daughter reported."
+    m_Localized: "Close to retirement. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -258,7 +290,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "Dongjin Bus driver. Scar on back of hand. Husband reported."
+    m_Localized: "Scar on back of hand. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343

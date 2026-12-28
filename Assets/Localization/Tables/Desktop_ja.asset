@@ -18,6 +18,42 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196900128
+    m_Localized: "残り回数  <b>{0} / {1}</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900127
+    m_Localized: "身体的特徴\n勤務先\n届出内容"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900120
+    m_Localized: "すべて"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900121
+    m_Localized: "氏名<pos=142>年齢<pos=225>職業<pos=364>勤務先"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900122
+    m_Localized: "リセット"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900123
+    m_Localized: "候補から外す"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900124
+    m_Localized: "候補に戻す"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900125
+    m_Localized: "行方不明届"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900126
+    m_Localized: "名前を選ぶと行方不明届の内容が表示されます。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800130
     m_Localized: "写真の復元   {0} / {1}"
     m_Metadata:

@@ -224,9 +224,10 @@ namespace EyeMaze
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
         private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !InBriefing;
 
-        /// <summary>첫 연락을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
+        /// <summary>단말이 동작하는 동안 메신저를 접어도 연락과 출동 진행을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            if (InBriefing) _report.Tick();
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();
@@ -284,6 +285,7 @@ namespace EyeMaze
             SaveDocument(thread, file);
             _desktop.RefreshReceived();
             _desktop.RefreshApps();
+            _desktop.IdentityFileReceived(file);
             if (Current == thread) _log.Show(thread.Messages);
         }
 
@@ -501,6 +503,9 @@ namespace EyeMaze
             GameSound.Play(SoundCue.ChatSend);
             ReceiveLines(index, answer, _reader.Today, complete, name);
         }
+
+        /// <summary>신원 확정 기회를 소진한 사건 number의 수사 제외 장면 뒤 다시 하기에 restart를 연결한다.</summary>
+        internal void DismissIdentity(string number, System.Action restart) => _report.Dismiss(number, restart);
 
         /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 restart를 실행한 뒤 수배 전단 창을 맨 앞에 연다.</summary>
         internal void Dismiss(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
