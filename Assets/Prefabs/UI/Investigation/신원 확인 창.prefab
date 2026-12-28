@@ -7515,7 +7515,7 @@ MonoBehaviour:
   m_charWidthMaxAdj: 0
   m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
-  m_overflowMode: 0
+  m_overflowMode: 1
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 0
@@ -16640,6 +16640,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3585300737568426701}
     m_Modifications:
+    - target: {fileID: 301942127732825928, guid: c0fd5d083ee88fa49b60f0658e709c17, type: 3}
+      propertyPath: _title
+      value: 
+      objectReference: {fileID: 5962923230735596188}
     - target: {fileID: 5336886819313760847, guid: c0fd5d083ee88fa49b60f0658e709c17, type: 3}
       propertyPath: m_Pivot.x
       value: 1
