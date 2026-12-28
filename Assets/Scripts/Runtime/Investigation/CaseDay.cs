@@ -48,6 +48,8 @@ namespace EyeMaze
         internal sealed class Shot
         {
             [SerializeField] private LocalizedString _survey;
+            [SerializeField] private LocalizedString _reportTitle;
+            [SerializeField] private LocalizedString _reportBody;
             [SerializeField] private LocalizedString _range;
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
@@ -56,6 +58,8 @@ namespace EyeMaze
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
             internal LocalizedString Survey => _survey;
+            internal LocalizedString ReportTitle => _reportTitle;
+            internal LocalizedString ReportBody => _reportBody;
             internal LocalizedString Range => _range;
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;

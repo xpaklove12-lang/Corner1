@@ -15,6 +15,30 @@ MonoBehaviour:
   m_TableCollectionName: Case04
   m_TableCollectionNameGuidString: c1cf02e215a84c4183a2b9c5d7f46766
   m_Entries:
+  - m_Id: 6542196800220
+    m_Key: case04.report.613100000000017.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Key: case04.report.613100000000017.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Key: case04.report.613100000000018.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Key: case04.report.613100000000018.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Key: case04.report.613100000000019.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Key: case04.report.613100000000019.body
+    m_Metadata:
+      m_Items: []
   - m_Id: 613100000000001
     m_Key: day4.case.date
     m_Metadata:

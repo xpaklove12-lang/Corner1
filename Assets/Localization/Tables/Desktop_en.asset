@@ -18,6 +18,18 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800130
+    m_Localized: "Photos restored   {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800100
+    m_Localized: "Investigation map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800101
+    m_Localized: "Search candidates"
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855477
     m_Localized: My PC
     m_Metadata:
@@ -194,7 +206,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: Body found
+    m_Localized: "Body found"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082

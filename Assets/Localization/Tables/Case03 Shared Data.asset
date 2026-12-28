@@ -15,6 +15,38 @@ MonoBehaviour:
   m_TableCollectionName: Case03
   m_TableCollectionNameGuidString: b3fed1be48d14018817a858928297c8c
   m_Entries:
+  - m_Id: 6542196800212
+    m_Key: case03.report.341576028893240.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800213
+    m_Key: case03.report.341576028893240.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800214
+    m_Key: case03.report.341576028893242.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800215
+    m_Key: case03.report.341576028893242.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800216
+    m_Key: case03.report.341576028893244.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800217
+    m_Key: case03.report.341576028893244.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800218
+    m_Key: case03.report.341576028893246.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800219
+    m_Key: case03.report.341576028893246.body
+    m_Metadata:
+      m_Items: []
   - m_Id: 340410285010944
     m_Key: day3.case.roster.job0
     m_Metadata:

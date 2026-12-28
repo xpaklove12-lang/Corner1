@@ -556,20 +556,20 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>발신 지점 cue의 시각과 답장 key, 구역 district, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
-        internal void AppendReply(LocalizedString key, string district = null, string cue = null, int photos = 0)
+        /// <summary>발신 지점 cue의 시각과 답장 key, 시설명 facility, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
+        internal void AppendReply(LocalizedString key, LocalizedString facility = null, string cue = null, int photos = 0)
         {
             CaseDay day = _reader.Day;
             System.DateTime time = _reader.ApplyCue(day, cue);
-            System.Func<string> message = () => CaseChatLog.Outgoing(district == null ? day.Text(key, time) : string.Format(day.Text(key, time), district, photos));
+            System.Func<string> message = () => CaseChatLog.Outgoing(facility == null ? day.Text(key, time) : string.Format(day.Text(key, time), facility.GetLocalizedString(), photos));
             Append(message);
             if (InBriefing) _reportLines.Of(_reader.MapCase).Add(message);
         }
 
-        /// <summary>현재 상대의 대사 key와 구역 district, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
-        internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null, string cue = null) =>
+        /// <summary>현재 상대의 대사 key와 시설명 facility, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
+        internal void ReceiveLines(LocalizedString key, System.Action complete = null, LocalizedString facility = null, string cue = null) =>
             ReceiveLines(_contact, key, _reader.Day, complete,
-                district == null ? null : () => district, cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
+                facility == null ? null : () => facility.GetLocalizedString(), cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
 
         /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 빈칸에 넣을 말 filler를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다.</summary>
         private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, System.Func<string> filler = null,

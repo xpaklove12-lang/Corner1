@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800220
+    m_Localized: "券売所と給与袋"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Localized: "券売所の明かりが消えている。手には二つ折りの給与袋がある。\n\n閉店後に給与を受け取ったのかもしれない。営業時間と勤務表を照合しよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Localized: "赤い客席"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Localized: "赤い椅子がすべて畳まれ、床は前に向かって低くなる。\n\n前方を見下ろす客席のようだ。傾斜のある観覧席を備えた施設を探そう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Localized: "後ろの壁の小窓"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Localized: "後ろの壁の小窓から光が差し込む。床に倒れた後も封筒を握っている。\n\n客席の後ろに光を放つ装置があるのかもしれない。券売所で見た封筒とも照合しよう。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 613100000000001
     m_Localized: "yyyy\u5E74M\u6708d\u65E5"
     m_Metadata:

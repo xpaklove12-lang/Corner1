@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800200
+    m_Localized: "Rows of lockers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800201
+    m_Localized: "Lockers line both sides of the aisle.\n\nSeveral people could change here at once. Compare staffing levels at each site."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800202
+    m_Localized: "A boat on the crane"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800203
+    m_Localized: "A boat hangs from a crane. The ground below is wet.\n\nIt may have just left the water. Check which riverside sites can lift boats ashore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800204
+    m_Localized: "Two gas cylinders"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800205
+    m_Localized: "Oxygen and acetylene cylinders stand side by side.\n\nThe gases are used together to cut or weld metal. Check the work listed for each site."
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855486
     m_Localized: 'From   Operations
 
@@ -416,7 +440,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "No.<pos=43>Facility<pos=210>Work<pos=397>Shift<pos=473>Staff<pos=528>Area"
+    m_Localized: "No.<pos=49>Facility<pos=218>Work<pos=400>Shift<pos=480>Staff"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

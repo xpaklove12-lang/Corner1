@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800220
+    m_Localized: "A pay envelope"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Localized: "The ticket booth is dark. A hand holds a folded pay envelope.\n\nPay may have been handed out after closing. Compare opening hours with staff shifts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Localized: "Folded red seats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Localized: "All the red seats are folded. The floor slopes down toward the front.\n\nThe seats appear to overlook a stage or screen. Check venues with sloping seating."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Localized: "The rear window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Localized: "Light pours from a small rear window. The fallen victim still holds an envelope.\n\nLook for lighting equipment behind the seats. Compare the envelope with the one by the booth."
+    m_Metadata:
+      m_Items: []
   - m_Id: 613100000000001
     m_Localized: MMM d, yyyy
     m_Metadata:
