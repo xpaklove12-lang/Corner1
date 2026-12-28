@@ -395,6 +395,7 @@ MonoBehaviour:
     _sheet: {fileID: 2800000, guid: e1051ec739b2b404c86db82d2d3b100b, type: 3}
     _sound: 81
     _frameCount: 216
+    _lead: 3.18
   - _block: K6
     _sheet: {fileID: 2800000, guid: 21face660615550488852a17b86ac9fe, type: 3}
     _sound: 86
@@ -404,7 +405,8 @@ MonoBehaviour:
   _frameCount: 182
   _frameSize: {x: 320, y: 180}
   _framesPerSecond: 24
-  _darkenSeconds: 0.9
+  _darkenSeconds: 1.2
+  _silenceSeconds: 0.9
   _leadSeconds: 0.9
   _tailSeconds: 0.8
   _returnSeconds: 0.6
