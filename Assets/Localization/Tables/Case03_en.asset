@@ -436,30 +436,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893240
-    m_Localized: 'The carousel is still.
-
-      Every ticket booth is shuttered.'
+    m_Localized: "In front of a still carousel, steam rises from two paper cups.\nThe victim seems to have been sitting across from someone, talking."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: 'It smells of wet leaves.
-
-      It is January, yet flowers are
-      in bloom.'
+    m_Localized: "A broken pot and a pot holding a sunflower lie on the ground.\nWith the view this close to the ground, the victim seems to have collapsed there."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893244
-    m_Localized: 'Steam rises from a paper cup.
-
-      Now and then a car crosses
-      the bridge.'
+    m_Localized: "A man sits with his back to the bridge over the river.\nTwo paper cups. The victim seems to have been talking with him."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
-    m_Localized: 'Wind leaks in overhead.
-
-      A shard falls and breaks on the
-      floor.'
+    m_Localized: "The moon shows clearly through the broken glass.\nLate at night, why was the victim staring at the moon?"
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304
