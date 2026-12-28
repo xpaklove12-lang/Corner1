@@ -391,95 +391,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Localized: "Someone is standing in the last photo.\nThe Crow may already be wanted for another crime.\nI'm sending the wanted list. Please compare it with the photo."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000122
-    m_Localized: "Someone with a different jaw is still on the list."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000123
-    m_Localized: "Take another look at the earlobes."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000124
-    m_Localized: "Check again which eyebrow it is."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000125
-    m_Localized: "Are you sure about the scar?\nPlease look at the photo once more."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000126
-    m_Localized: "There isn't enough to narrow it to one person.\nPlease recheck the ones you crossed out."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000127
-    m_Localized: "Those who match were crossed out too.\nPlease compare again from the start."
+    m_Localized: "Someone is standing in the last photo.\nThe Crow may already be wanted for another crime.\nI'm sending the wanted records. Please build a composite of the face in the photo."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000128
-    m_Localized: "Two people, then.\nWe'll trace their movements tonight."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000129
-    m_Localized: "Jaw   Square"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000130
-    m_Localized: "Earlobes   Attached"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000131
-    m_Localized: "Brows   Gap in brow on photo left"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000132
-    m_Localized: "Cheeks   Scar on photo left\nLow confidence"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000133
-    m_Localized: "Eyes, mouth   Unreadable"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000134
-    m_Localized: "Square jaw"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000135
-    m_Localized: "Round jaw"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000136
-    m_Localized: "Attached lobes"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000137
-    m_Localized: "Free lobes"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000138
-    m_Localized: "Gap in right brow"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000139
-    m_Localized: "Gap in left brow"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000140
-    m_Localized: "Brows intact"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000141
-    m_Localized: "No cheek scar"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000142
-    m_Localized: "Right cheek scar"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000143
-    m_Localized: "Left cheek scar"
+    m_Localized: "Gu Bonseok, then.\nWe'll start by tracing his movements tonight."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000144
@@ -522,10 +438,6 @@ MonoBehaviour:
     m_Localized: "Do Gyeongsu"
     m_Metadata:
       m_Items: []
-  - m_Id: 613100000000154
-    m_Localized: "Pi Sanguk"
-    m_Metadata:
-      m_Items: []
   - m_Id: 613100000000155
     m_Localized: "Gu Bonseok"
     m_Metadata:
@@ -536,6 +448,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000157
     m_Localized: "Yeom Gyuman"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000158
+    m_Localized: "We arrested {0}.\nThe alibi for that night checks out.\nWe took the wrong person. One more mistake and you're off the case."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000159
+    m_Localized: "Wrong again.\nThat's two people with no part in this case.\nHand over the case file."
     m_Metadata:
       m_Items: []
   references:

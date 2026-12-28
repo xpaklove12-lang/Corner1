@@ -411,7 +411,7 @@ namespace EyeMaze
             ShowWindow(_phoneBook.Window, _textPhoneBook.GetLocalizedString());
         }
 
-        /// <summary>수배 전단 아이콘이나 받은 전단 파일을 누르면 스캔 결과와 지운 표시를 그대로 둔 채 수배 전단 창을 맨 앞에 연다.</summary>
+        /// <summary>수배 전단 아이콘이나 받은 전단 파일을 누르면 몽타주와 도장을 그대로 둔 채 수배 전단 창을 맨 앞에 연다.</summary>
         public void OpenWanted()
         {
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -10,48 +9,24 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>어두운 사진을 스캔해 얼굴 특징을 읽고, 수배 전단에서 특징이 다른 사람을 지워 용의자를 보고하는 컴퓨터 창.</summary>
+    /// <summary>용의자가 찍힌 사진을 스캔 띠로 살펴보며 몽타주를 맞추고, 가장 닮은 수배자를 조회해 보고하는 컴퓨터 창. 틀린 사람을 거듭 보고하면 수사에서 제외된다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class WantedWindow : MonoBehaviour
     {
-        /// <summary>수배 전단에 실린 사람 한 칸</summary>
-        [Serializable]
-        private sealed class Card
-        {
-            [SerializeField] private Button _button;
-            [Tooltip("지우면 흐려지는 윤곽과 글")]
-            [SerializeField] private CanvasGroup _body;
-            [SerializeField] private TMP_Text _name;
-            [SerializeField] private TMP_Text _record;
-            [SerializeField] private TMP_Text _traits;
-            [Tooltip("지운 사람에게 긋는 줄")]
-            [SerializeField] private GameObject _strike;
-
-            /// <summary>이름 name, 나이와 죄명 record, 특징 traits를 칸에 적는다.</summary>
-            internal void Write(string name, string record, string traits)
-            {
-                _name.text = name;
-                _record.text = record;
-                _traits.text = traits;
-            }
-
-            /// <summary>지웠는지 crossed에 따라 줄을 긋고 칸을 alpha만큼 흐리게 한다. usable이면 누를 수 있다.</summary>
-            internal void Mark(bool crossed, float alpha, bool usable)
-            {
-                _strike.SetActive(crossed);
-                _body.alpha = crossed ? alpha : 1f;
-                _button.interactable = usable;
-            }
-        }
+        private const int NONE = -1;
 
         [Header("현지화 문구")]
-        [SerializeField] private LocalizedString _textScan;
-        [SerializeField] private LocalizedString _textScanning;
+        [Tooltip("사진 아래에 적는 스캔 방법")]
+        [SerializeField] private LocalizedString _textNotes;
         [SerializeField] private LocalizedString _textGuide;
-        [Tooltip("{0}은 남은 사람 수")]
-        [SerializeField] private LocalizedString _textLeft;
+        [Tooltip("몽타주를 완성하고 조회하기 전의 안내")]
+        [SerializeField] private LocalizedString _textReady;
+        [Tooltip("{0}은 조회한 사람의 이름")]
+        [SerializeField] private LocalizedString _textPicked;
+        [Tooltip("조회한 사람이 이미 무관한 것으로 밝혀졌을 때의 안내")]
+        [SerializeField] private LocalizedString _textLastChance;
         [SerializeField] private LocalizedString _textDone;
-        [Tooltip("강연수에게 보내는 보고. {0}은 남긴 사람들의 이름")]
+        [Tooltip("강연수에게 보내는 보고. {0}은 조회한 사람의 이름")]
         [SerializeField] private LocalizedString _textReply;
         [Tooltip("{0}은 나이, {1}은 죄명")]
         [SerializeField] private LocalizedString _textRecord;
@@ -61,21 +36,27 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private IdentityWindow _identity;
 
-        [Header("어두운 사진")]
+        [Header("용의자가 찍힌 사진")]
         [SerializeField] private RawImage _photo;
-        [Tooltip("사진을 위에서 아래로 훑는 가로줄")]
-        [SerializeField] private RectTransform _scanLine;
-        [SerializeField] private Button _scan;
-        [SerializeField] private TMP_Text _scanLabel;
-        [SerializeField] private TMP_Text _results;
-        [Tooltip("가로줄이 사진을 다 훑는 시간(초)")]
-        [SerializeField, Min(0.1f)] private float _scanSeconds = 3f;
+        [SerializeField] private WantedScanBand _band;
+        [SerializeField] private TMP_Text _notes;
 
-        [Header("수배 전단")]
-        [Tooltip("전단에 실린 순서대로 놓은 칸")]
-        [SerializeField] private Card[] _cards;
-        [Tooltip("지운 칸의 투명도")]
-        [SerializeField, Range(0f, 1f)] private float _crossedAlpha = 0.4f;
+        [Header("몽타주")]
+        [SerializeField] private WantedFace _montage;
+        [Tooltip("부위를 바꾸는 화살표 단추")]
+        [SerializeField] private Button[] _arrows;
+        [SerializeField] private Button _search;
+
+        [Header("조회 결과")]
+        [Tooltip("조회한 사람의 얼굴과 글. 조회하기 전에는 숨긴다")]
+        [SerializeField] private CanvasGroup _result;
+        [SerializeField] private WantedFace _face;
+        [SerializeField] private TMP_Text _name;
+        [SerializeField] private TMP_Text _record;
+        [Tooltip("잘못 체포한 사람에게 찍히는 도장")]
+        [SerializeField] private GameObject _stamp;
+        [Tooltip("잘못 체포한 사람의 투명도")]
+        [SerializeField, Range(0f, 1f)] private float _clearedAlpha = 0.4f;
 
         [Header("보고")]
         [SerializeField] private TMP_Text _status;
@@ -83,17 +64,23 @@ namespace EyeMaze
         [Tooltip("보고를 마치면 보고 단추 대신 나오는, 하루를 마치는 단추. 마지막 날에는 나오지 않는다")]
         [SerializeField] private GameObject _finishDay;
 
-        private readonly HashSet<int> _crossed = new HashSet<int>();
-        private float _elapsed;
-        private bool _scanning;
-        private bool _scanned;
-        private int _shown;
-        // 보고를 보내고 강연수의 답을 기다리는 중인지
+        // 보고했다가 무관한 것으로 밝혀진 수배자들의 번호
+        private readonly HashSet<int> _cleared = new HashSet<int>();
+        // 부위 순서대로 고른 부위 번호. 0은 아직 고르지 않은 칸이다
+        private int[] _parts;
+        private int _found = NONE;
+        // 보고를 보내고 강연수의 답이나 다시 하기를 기다리는 중인지
         private bool _waiting;
 
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
-        /// <summary>맞는 사람만 남겨 보고를 마쳤는지</summary>
+        /// <summary>맞는 사람을 보고했는지</summary>
         internal bool Solved { get; private set; }
+
+        void Awake()
+        {
+            _parts = new int[_list.Features.Length];
+            _band.ResetPlace();
+        }
 
         void OnEnable()
         {
@@ -101,112 +88,107 @@ namespace EyeMaze
             Refresh();
         }
 
-        void OnDisable()
-        {
-            Loc.LanguageChanged -= Refresh;
-            // 훑는 도중에 창을 내리면 다시 열 때 다 나온 결과를 보인다.
-            if (_scanning) EndScan();
-        }
+        void OnDisable() => Loc.LanguageChanged -= Refresh;
 
-        void Update()
+        /// <summary>부위 순서 feature의 칸을 다음 부위로 바꾼다.</summary>
+        public void NextPart(int feature) => ChangePart(feature, 1);
+
+        /// <summary>부위 순서 feature의 칸을 이전 부위로 바꾼다.</summary>
+        public void PreviousPart(int feature) => ChangePart(feature, -1);
+
+        /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾아 조회 결과에 보인다.</summary>
+        public void Search()
         {
-            if (!_scanning) return;
-            _elapsed += Time.unscaledDeltaTime;
-            float progress = Mathf.Clamp01(_elapsed / _scanSeconds);
-            PlaceLine(progress);
-            int shown = Mathf.FloorToInt(progress * _list.Features.Length);
-            if (shown == _shown) return;
-            _shown = shown;
-            if (progress >= 1f) EndScan();
-            GameSound.Play(_scanned ? SoundCue.LookupDone : SoundCue.DeskClick);
+            _found = _list.Closest(_parts);
             Refresh();
         }
 
-        /// <summary>자동 스캔 단추를 누르면 사진을 훑기 시작한다. 스캔 상태를 바꾸고 조회를 시작하는 소리를 낸다.</summary>
-        public void Scan()
-        {
-            _scanning = true;
-            _elapsed = 0f;
-            _shown = 0;
-            PlaceLine(0f);
-            GameSound.Play(SoundCue.LookupStart);
-            Refresh();
-        }
-
-        /// <summary>전단 번호 index의 사람을 지우거나, 이미 지웠으면 되돌린다.</summary>
-        public void ToggleSuspect(int index)
-        {
-            if (!_crossed.Remove(index)) _crossed.Add(index);
-            Refresh();
-        }
-
-        /// <summary>남긴 사람들을 강연수에게 보고하고 답이 올 때까지 창을 잠근다. 맞게 남겼으면 답을 받은 뒤 보고를 마친 상태가 된다.</summary>
+        /// <summary>조회한 사람을 강연수에게 보고하고 답이 올 때까지 창을 잠근다. 답은 맞는 사람인지와 남은 기회에 따라 달라진다.</summary>
         public void Report()
         {
-            List<int> left = Left();
-            LocalizedString answer = _list.Judge(left, out bool solved);
+            int suspect = _found;
+            LocalizedString answer = _list.Matches(suspect) ? _list.SolvedReply
+                : _cleared.Count + 1 < _list.Chances ? _list.WrongReply : _list.RemovedReply;
             _waiting = true;
             Refresh();
             _messenger.ReportWanted(
-                () => string.Format(_textReply.GetLocalizedString(), string.Join(", ", left.Select(NameOf))),
-                answer, () => ReceiveAnswer(solved));
+                () => string.Format(_textReply.GetLocalizedString(), NameOf(suspect)),
+                answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
         }
 
         /// <summary>오늘 업무 마치기 단추를 누르면 신원 확인 창과 같은 방법으로 다음 날로 넘어간다.</summary>
         public void FinishDay() => _identity.FinishDay();
 
-        /// <summary>강연수의 답을 받으면 창의 잠금을 풀고, 맞는 보고였는지 solved에 따라 하루를 마칠 수 있게 한다.</summary>
-        private void ReceiveAnswer(bool solved)
+        /// <summary>부위 순서 feature의 번호를 step만큼 넘기고 이전 조회 결과를 지운다. 끝을 넘으면 반대쪽 끝으로 이어지고 빈 칸으로는 돌아가지 않는다.</summary>
+        private void ChangePart(int feature, int step)
         {
-            _waiting = false;
-            Solved = solved;
+            int count = _list.Features[feature].Count;
+            int current = _parts[feature];
+            _parts[feature] = current == 0 ? (step > 0 ? 1 : count) : (current - 1 + step + count) % count + 1;
+            _found = NONE;
+            Refresh();
+        }
+
+        /// <summary>번호 suspect에 대한 답을 받은 뒤, 맞으면 보고를 마치고 틀리면 도장을 찍는다. 기회가 다 떨어지면 창을 잠근 채 수사에서 제외된다.</summary>
+        private void ReceiveAnswer(int suspect)
+        {
+            Solved = _list.Matches(suspect);
+            if (!Solved) _cleared.Add(suspect);
+            _waiting = !Solved && _cleared.Count >= _list.Chances;
             if (isActiveAndEnabled) Refresh();
-            _identity.ShowCase();
+            if (_waiting) _messenger.Dismiss(Restart);
+            else _identity.ShowCase();
         }
 
-        /// <summary>스캔을 마친 상태로 바꾸고 모든 결과를 보이게 한다.</summary>
-        private void EndScan()
+        /// <summary>몽타주와 조회 결과, 도장, 스캔 띠를 처음으로 되돌려 몽타주부터 다시 맞추게 한다.</summary>
+        private void Restart()
         {
-            _scanning = false;
-            _scanned = true;
-            _shown = _list.Features.Length;
+            _cleared.Clear();
+            System.Array.Clear(_parts, 0, _parts.Length);
+            _found = NONE;
+            _waiting = false;
+            _band.ResetPlace();
+            if (isActiveAndEnabled) Refresh();
         }
 
-        /// <summary>지우지 않은 사람들의 전단 번호를 순서대로 반환한다.</summary>
-        private List<int> Left() => Enumerable.Range(0, _list.Suspects.Length).Where(index => !_crossed.Contains(index)).ToList();
-
-        /// <summary>전단 번호 index의 이름을 현재 언어로 반환한다.</summary>
+        /// <summary>번호 index인 수배자의 이름을 현재 언어로 반환한다.</summary>
         private string NameOf(int index) => _list.Suspects[index].Name.GetLocalizedString();
 
-        /// <summary>훑은 비율 progress에 맞춰 가로줄을 사진의 위에서 아래로 옮긴다.</summary>
-        private void PlaceLine(float progress)
-        {
-            _scanLine.anchorMin = new Vector2(0f, 1f - progress);
-            _scanLine.anchorMax = new Vector2(1f, 1f - progress);
-        }
-
-        /// <summary>스캔 결과, 지운 사람, 보고 상태에 맞춰 창의 모든 칸과 안내를 현재 언어로 갱신한다.</summary>
+        /// <summary>몽타주와 조회 결과, 보고 상태에 맞춰 창의 모든 칸과 안내를 현재 언어로 갱신한다.</summary>
         private void Refresh()
         {
+            bool usable = !_waiting && !Solved;
+            bool complete = _parts.All(part => part > 0);
+            bool cleared = _cleared.Contains(_found);
             _photo.texture = _list.Photo;
-            _scanLine.gameObject.SetActive(_scanning);
-            _scan.interactable = !_scanning && !_scanned;
-            _scanLabel.text = (_scanning ? _textScanning : _textScan).GetLocalizedString();
-            _results.text = string.Join("\n", _list.Features.Take(_shown).Select(feature => feature.Scan.GetLocalizedString()));
-            for (int i = 0; i < _cards.Length; i++)
-            {
-                WantedList.Suspect suspect = _list.Suspects[i];
-                _cards[i].Write(NameOf(i),
-                    string.Format(_textRecord.GetLocalizedString(), suspect.Age, suspect.Charge.GetLocalizedString()), _list.TraitsOf(i));
-                _cards[i].Mark(_crossed.Contains(i), _crossedAlpha, !_waiting && !Solved);
-            }
-            int left = _list.Suspects.Length - _crossed.Count;
+            _photo.color = _list.View;
+            _band.Show(_list.ScannedPhoto, _list.View);
+            _notes.text = _textNotes.GetLocalizedString();
+            _montage.Show(_list, _parts);
+            foreach (Button arrow in _arrows) arrow.interactable = usable;
+            _search.interactable = usable && complete && _found == NONE;
+            ShowResult(cleared);
             _status.text = Solved ? _textDone.GetLocalizedString()
-                : _scanned ? string.Format(_textLeft.GetLocalizedString(), left) : _textGuide.GetLocalizedString();
+                : cleared ? _textLastChance.GetLocalizedString()
+                : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found))
+                : (complete ? _textReady : _textGuide).GetLocalizedString();
             bool dayOver = Solved && _identity.DayOver;
             _report.gameObject.SetActive(!dayOver);
-            _report.interactable = _scanned && !_waiting && !Solved && left > 0;
+            _report.interactable = usable && _found != NONE && !cleared;
             _finishDay.SetActive(dayOver);
+        }
+
+        /// <summary>조회한 사람의 얼굴과 신상을 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>
+        private void ShowResult(bool cleared)
+        {
+            _result.gameObject.SetActive(_found != NONE);
+            _stamp.SetActive(cleared);
+            if (_found == NONE) return;
+            WantedList.Suspect suspect = _list.Suspects[_found];
+            _result.alpha = cleared ? _clearedAlpha : 1f;
+            _face.Show(_list, suspect.Parts);
+            _name.text = NameOf(_found);
+            _record.text = string.Format(_textRecord.GetLocalizedString(), suspect.Age, suspect.Charge.GetLocalizedString());
         }
     }
 }

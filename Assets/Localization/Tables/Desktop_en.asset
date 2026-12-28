@@ -867,43 +867,59 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000002
-    m_Localized: "Dark Photo (as seen)"
+    m_Localized: "Photo 3, Enlarged"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000003
-    m_Localized: "Wanted List (person's own left and right)"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000004
-    m_Localized: "Auto Scan"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613200000000005
-    m_Localized: "Scanning"
+    m_Localized: "Composite"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000006
-    m_Localized: "Press Auto Scan to read the features."
+    m_Localized: "Match the brows, nose and jaw to complete the composite."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000007
-    m_Localized: "Click those who do not match. {0} left"
+    m_Localized: "Closest match: {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000008
-    m_Localized: "Suspects reported."
+    m_Localized: "Suspect reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000009
-    m_Localized: "Report Suspects"
+    m_Localized: "Report Suspect"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000010
-    m_Localized: "Remaining suspects: {0}."
+    m_Localized: "The suspect is {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000011
     m_Localized: "{0}, {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000012
+    m_Localized: "Not involved. One more mistake and you will be removed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000013
+    m_Localized: "CLEARED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000014
+    m_Localized: "Hold and drag on the photo to scan it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000015
+    m_Localized: "Result"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000016
+    m_Localized: "Search Wanted List"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000017
+    m_Localized: "Composite complete. Search the wanted list."
     m_Metadata:
       m_Items: []
   references:

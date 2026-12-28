@@ -443,8 +443,8 @@ namespace EyeMaze
             ReceiveLines(index, day.DocumentOf(CaseFile.WANTED).Message, day, () => CompleteTransfer(thread, FileOf(day, CaseFile.WANTED)));
         }
 
-        /// <summary>강연수의 대화를 맨 앞에 열어 용의자 보고 reply를 남기고, 답 answer를 모두 받으면 complete를 실행한다.</summary>
-        internal void ReportWanted(System.Func<string> reply, LocalizedString answer, System.Action complete)
+        /// <summary>강연수의 대화를 맨 앞에 열어 용의자 보고 reply를 남기고, 고른 사람 name을 빈칸에 넣은 답 answer를 모두 받으면 complete를 실행한다.</summary>
+        internal void ReportWanted(System.Func<string> reply, LocalizedString answer, System.Func<string> name, System.Action complete)
         {
             int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
             BringToFront();
@@ -452,8 +452,15 @@ namespace EyeMaze
             Append(() => CaseChatLog.Outgoing(reply()));
             _log.Latest();
             GameSound.Play(SoundCue.ChatSend);
-            ReceiveLines(index, answer, _reader.Today, complete);
+            ReceiveLines(index, answer, _reader.Today, complete, name);
         }
+
+        /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 restart를 실행한 뒤 수배 전단 창을 맨 앞에 연다.</summary>
+        internal void Dismiss(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
+        {
+            restart();
+            _desktop.OpenWanted();
+        });
 
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
         internal bool RevealIncoming()
@@ -514,10 +521,11 @@ namespace EyeMaze
 
         /// <summary>현재 상대의 대사 key와 구역 district, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
         internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null, string cue = null) =>
-            ReceiveLines(_contact, key, _reader.Day, complete, district, cue: cue);
+            ReceiveLines(_contact, key, _reader.Day, complete,
+                district == null ? null : () => district, cue: cue);
 
-        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 district를 기록하고 complete를 호출한다.</summary>
-        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null,
+        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 빈칸에 넣을 말 filler를 기록하고 complete를 호출한다.</summary>
+        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, System.Func<string> filler = null,
             System.Func<bool> canStart = null, string cue = null)
         {
             Conversation thread = _threads[index];
@@ -525,7 +533,7 @@ namespace EyeMaze
             LocalizedString sender = day.DocumentOf(contact).Title;
             System.DateTime time = day.ClockAt(cue, _reader.ClockOf(day));
             string text = day.Text(key, time);
-            if (district != null) text = string.Format(text, district);
+            if (filler != null) text = string.Format(text, filler());
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
             bool alerted = false;
@@ -534,7 +542,7 @@ namespace EyeMaze
             {
                 int row = delivered++;
                 if (row == 0) time = _reader.ApplyCue(day, cue);
-                thread.Messages.Add(() => RenderIncoming(day, time, sender, key, district, row, row == last));
+                thread.Messages.Add(() => RenderIncoming(day, time, sender, key, filler, row, row == last));
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;
@@ -557,11 +565,11 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, System.Func<string> filler, int row, bool last)
         {
             string text = day.Text(key, time);
-            if (district != null) text = string.Format(text, district);
+            if (filler != null) text = string.Format(text, filler());
             string[] lines = text.Split('\n');
             if (row >= lines.Length) return "";
             string sender = contact.GetLocalizedString();
