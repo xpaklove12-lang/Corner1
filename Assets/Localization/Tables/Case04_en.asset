@@ -391,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Localized: "Someone is standing in the last photo.\nThe Crow may already be wanted for another crime.\nI'm sending the wanted records. Please build a composite of the face in the photo."
+    m_Localized: "It may be someone already wanted for another crime.\nI'm sending the wanted records. Please build a composite of the face in the photo."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000128
@@ -456,6 +456,30 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000159
     m_Localized: "Wrong again.\nThat's two people with no part in this case.\nHand over the case file."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000160
+    m_Localized: "She's been identified as Seo Miran.\nI'll contact the family myself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000161
+    m_Localized: "Please look at the last photo again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000162
+    m_Localized: "The one with the IV stand?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000163
+    m_Localized: "Someone is standing beside it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000164
+    m_Localized: "...That could be the Crow.\nWe've never had a face in a photo before."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000165
+    m_Localized: "It's too dark to make out."
     m_Metadata:
       m_Items: []
   references:

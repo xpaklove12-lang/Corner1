@@ -220,7 +220,7 @@ namespace EyeMaze
             else if (Front == _messengerWindow)
             {
                 if (GameInputManager.TryConsumeConfirm())
-                    _messenger.RevealIncoming();
+                    _messenger.Confirm();
             }
             else if (Front == _phoneBook.Window) _phoneBook.HandleInput();
             // 인계 중에는 아이콘이나 알림을 눌러야 메신저가 열린다.

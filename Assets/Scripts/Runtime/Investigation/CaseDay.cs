@@ -108,6 +108,17 @@ namespace EyeMaze
             internal Texture2D Picture(bool back) => back ? _back : _front;
         }
 
+        /// <summary>강연수의 연락 하나와 그에 대한 답장</summary>
+        [Serializable]
+        internal sealed class Exchange
+        {
+            [SerializeField] private LocalizedString _message;
+            [SerializeField] private LocalizedString _answer;
+
+            internal LocalizedString Message => _message;
+            internal LocalizedString Answer => _answer;
+        }
+
         [Serializable]
         internal sealed class Document
         {
@@ -187,6 +198,10 @@ namespace EyeMaze
         [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배 전단은 신원을 확정하고 전단을 받은 뒤에 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private DesktopApps _apps;
 
+        [Header("수배 전단")]
+        [Tooltip("신원을 확정한 뒤 전단을 받기 전에 강연수와 주고받는 말. 전단과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
+        [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
+
         public string Number => _number;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
         public LocalizedString Date => _date;
@@ -219,6 +234,7 @@ namespace EyeMaze
         internal Belonging[] Belongings => _belongings;
         internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
+        internal Exchange[] WantedTalk => _wantedTalk;
 
         void OnValidate()
         {

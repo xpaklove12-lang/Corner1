@@ -455,6 +455,30 @@ MonoBehaviour:
     m_Key: day4.case.wanted.removed
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000160
+    m_Key: day4.case.wanted.talk0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000161
+    m_Key: day4.case.wanted.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000162
+    m_Key: day4.case.wanted.talk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000163
+    m_Key: day4.case.wanted.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000164
+    m_Key: day4.case.wanted.talk2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000165
+    m_Key: day4.case.wanted.reply2
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

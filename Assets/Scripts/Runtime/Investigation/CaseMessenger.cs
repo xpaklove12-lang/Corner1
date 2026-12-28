@@ -89,6 +89,9 @@ namespace EyeMaze
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
         private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
 
+        [Header("수배 전단 대화")]
+        [SerializeField] private WantedTalk _wantedTalk;
+
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
@@ -103,6 +106,8 @@ namespace EyeMaze
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
+        private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+        private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
         void Awake()
@@ -140,6 +145,7 @@ namespace EyeMaze
             _log.RefreshLanguage(Current.Messages);
             RefreshContacts();
             if (_handover.Pending) _handover.RefreshLanguage();
+            else if (TalkingWanted) _wantedTalk.ShowDraft();
         }
 
         /// <summary>강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
@@ -153,7 +159,7 @@ namespace EyeMaze
             ShowReplyBox(true);
         }
 
-        /// <summary>인계 답장 칸과 보내기 단추를 shown에 맞춰 켜거나 치우고, 치운 자리까지 대화 칸의 아랫변을 옮긴다.</summary>
+        /// <summary>답장 칸과 보내기 단추를 shown에 맞춰 켜거나 치우고, 치운 자리까지 대화 칸의 아랫변을 옮긴다.</summary>
         private void ShowReplyBox(bool shown)
         {
             if (_sendText.gameObject.activeSelf == shown) return;
@@ -223,6 +229,7 @@ namespace EyeMaze
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();
             TickBelongings();
+            _wantedTalk.Tick();
         }
 
         /// <summary>메신저를 맨 앞에서 보는 동안 열린 대화를 읽은 것으로 바꾸고 알림을 감춘다.</summary>
@@ -304,6 +311,7 @@ namespace EyeMaze
             _names[index].color = Current.NameColor;
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
+            if (!_handover.Pending) RefreshReplyBox();
             _log.Show(Current.Messages, true);
         }
 
@@ -445,15 +453,44 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
-        /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수의 연락을 넣고, 수신이 끝나면 전단 파일을 저장한다.</summary>
+        /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받는다.</summary>
         internal void OfferWanted()
         {
-            CaseDay day = _reader.Today;
-            if ((day.Apps & DesktopApps.WantedList) == 0) return;
-            int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
-            Conversation thread = _threads[index];
+            if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) _wantedTalk.Begin(_reader);
+        }
+
+        /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 넣고 이름을 깜박여 알린다. 수신이 끝나면 complete를 실행한다.</summary>
+        internal void ReceiveWantedLine(LocalizedString key, System.Action complete)
+        {
+            Conversation thread = _threads[Partner];
             thread.FirstMessageUnread = Current != thread || !InFront;
-            ReceiveLines(index, day.DocumentOf(CaseFile.WANTED).Message, day, () => CompleteTransfer(thread, FileOf(day, CaseFile.WANTED)));
+            ReceiveLines(Partner, key, _reader.Today, complete);
+        }
+
+        /// <summary>전단과 함께 오는 강연수의 마지막 말을 넣고, 수신이 끝나면 complete를 실행한 뒤 답장 칸을 치우고 전단 파일을 저장한다.</summary>
+        internal void ReceiveWanted(System.Action complete)
+        {
+            CaseDay day = _reader.Today;
+            ReceiveWantedLine(day.DocumentOf(CaseFile.WANTED).Message, () =>
+            {
+                complete();
+                RefreshReplyBox();
+                CompleteTransfer(_threads[Partner], FileOf(day, CaseFile.WANTED));
+            });
+        }
+
+        /// <summary>수배 전단 대화 중에 강연수의 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
+        internal void RefreshReplyBox()
+        {
+            ShowReplyBox(TalkingWanted);
+            if (TalkingWanted) _wantedTalk.ShowDraft();
+        }
+
+        /// <summary>메신저에서 누른 확인 키를 받아, 수배 전단 대화 중이면 답장을 진행하고 아니면 수신 중인 글을 모두 표시한다.</summary>
+        internal void Confirm()
+        {
+            if (TalkingWanted) _wantedTalk.Advance();
+            else RevealIncoming();
         }
 
         /// <summary>강연수의 대화를 맨 앞에 열어 용의자 보고 reply를 남기고, 고른 사람 name을 빈칸에 넣은 답 answer를 모두 받으면 complete를 실행한다.</summary>
@@ -485,8 +522,12 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>인계의 보내기 단추를 누르면 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
-        public void SendMessageText() => _handover.Advance();
+        /// <summary>보내기 단추를 누르면 인계나 수배 전단 대화에서 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
+        public void SendMessageText()
+        {
+            if (_handover.Pending) _handover.Advance();
+            else Confirm();
+        }
 
         /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 수정체 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
         private void OpenLinked(int file)
