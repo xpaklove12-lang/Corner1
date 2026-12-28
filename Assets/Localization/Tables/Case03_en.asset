@@ -242,10 +242,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: 'I called Yang Gihun''s wife yesterday.
-
-      Another parcel came
-      this morning. Two eyes.'
+    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet.\nAnother parcel came this morning. Two eyes."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185

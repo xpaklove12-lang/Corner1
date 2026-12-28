@@ -112,6 +112,7 @@ MonoBehaviour:
   - _block: B3
     _sheet: {fileID: 2800000, guid: cac056c087d6cc744b81e195b105d983, type: 3}
     _sound: 79
+    _frameCount: 248
   - _block: B5
     _sheet: {fileID: 2800000, guid: 6793ef8e8d7cf6a40be80ccae644611c, type: 3}
     _sound: 80

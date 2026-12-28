@@ -436,10 +436,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: 'A changing room with lockers and a long bench.
-
-      The victim
-      seems to wear separate work clothes on the job.'
+    m_Localized: "A changing room with lockers and a long bench.\nThe victim seems to have worn separate work clothes on the job."
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000

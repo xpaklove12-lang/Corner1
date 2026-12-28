@@ -47,13 +47,14 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 창을 닫고 바탕 소리를 되돌린 뒤 다시 하기 일을 부른다. 한 번 누르면 다시 부르지 않는다.
+        /// 창을 닫고 누른 소리를 내며 바탕 소리를 되돌린 뒤 다시 하기 일을 부른다. 한 번 누르면 다시 부르지 않는다.
         /// _onRetry를 사용하며, 창 표시와 알릴 곳을 비우고 깔리는 소리의 크기를 바꾼다.
         /// </summary>
         private void Retry()
         {
             if (!IsOpen) return;
             _window.SetActive(false);
+            GameSound.Play(SoundCue.GameOverRetry);
             GameSound.HushLoops(1f, _soundFadeSeconds);
             Action retry = _onRetry;
             _onRetry = null;

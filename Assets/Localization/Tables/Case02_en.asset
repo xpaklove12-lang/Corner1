@@ -110,15 +110,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 192128703377408
-    m_Localized: "The air reeks of oil.\nRows of tires stand chest-high."
+    m_Localized: "Early dawn. Countless vehicles and spare tires stand in rows.\nThe victim seems to have done work involving vehicles."
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126144
-    m_Localized: "A heavy press slowly crushes a car.\nGlass shatters and flies everywhere."
+    m_Localized: "A heavy press is crushing a car.\nThe victim seems to have been watching from outside the barbed wire."
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126145
-    m_Localized: "At sunset, all sounds of work stop.\nOnly the crossing bell keeps ringing."
+    m_Localized: "A dark night. Every light is out except the warning signal.\nWhy was the victim still here so late?"
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664
@@ -298,7 +298,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734923
-    m_Localized: "Photo 01 / Heavy vehicle parking"
+    m_Localized: "Photo 01 / Where tires are stacked"
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734924
