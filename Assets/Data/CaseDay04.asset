@@ -1119,6 +1119,7 @@ MonoBehaviour:
       m_LocalVariables: []
     _front: {fileID: 2800000, guid: 3f27f7bf134b42d6a8ee2613fa8f2621, type: 3}
     _back: {fileID: 2800000, guid: ba78ecd7f1a0413181ad404ebe6470f9, type: 3}
+  _belongingsDelay: 20
   _apps: 2
   references:
     version: 2

@@ -180,6 +180,8 @@ namespace EyeMaze
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
+        [Tooltip("검안 정보를 받고 이 시간(초)이 지나면 명단을 검색하지 않아도 소지품 연락이 온다. 0이면 조건을 갖춰 검색해야만 온다")]
+        [SerializeField, Min(0f)] private float _belongingsDelay;
 
         [Header("바탕 화면 추가 기능")]
         [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배 전단은 신원을 확정하고 전단을 받은 뒤에 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
@@ -215,6 +217,7 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
 
         void OnValidate()

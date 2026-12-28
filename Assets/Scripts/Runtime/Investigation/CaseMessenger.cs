@@ -260,7 +260,10 @@ namespace EyeMaze
         {
             if (_documents.Exists(saved => saved.Same(file))) return;
             if (file.Id == CaseFile.AUTOPSY)
+            {
                 _reader.AdvanceClock(file.Case, CaseStage.AutopsyReceived);
+                ExpectBelongings(BelongingsCase(file.Case));
+            }
             else if (!file.OwnedByCase)
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
@@ -372,6 +375,12 @@ namespace EyeMaze
             if (day.Belongings.Length == 0 || !HasReceived(searched, CaseFile.AUTOPSY)) return;
             if (!_notices.Of(day).Sent) Expect(_notices.Of(day), _searchDelay);
             else if (HasReceived(day, CaseFile.SENT)) Expect(_inboxNotices.Of(day), _searchDelay);
+        }
+
+        /// <summary>검안 정보를 받은 사건 day가 시간이 지나면 소지품이 오는 날이면 그 시간 뒤에 오게 연락을 예약한다.</summary>
+        private void ExpectBelongings(CaseDay day)
+        {
+            if (day.Belongings.Length > 0 && day.BelongingsDelay > 0f) Expect(_notices.Of(day), day.BelongingsDelay);
         }
 
         /// <summary>눈 day의 소지품을 가진 사건을 반환한다. 지도를 함께 쓰는 날에는 어느 눈이든 같은 사건이다.</summary>
