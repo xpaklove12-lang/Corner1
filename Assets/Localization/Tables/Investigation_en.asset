@@ -42,15 +42,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049903
-    m_Localized: "Male, 28\u201336 (teeth), fused clavicle"
+    m_Localized: "Body<indent=3em>Male, 28\u201336 (teeth), fused clavicle</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049904
-    m_Localized: Left hand calluses
+    m_Localized: "Hand<indent=3em>Left hand calluses</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049905
-    m_Localized: Watch mark on right wrist
+    m_Localized: "Mark<indent=3em>Surgery marks on right knee</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
@@ -161,11 +161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049978
-    m_Localized: Stitch marks on right knee
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049979
-    m_Localized: Iron filings under nails
+    m_Localized: "Note<indent=3em>Iron filings under nails</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050022
@@ -233,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000000
-    m_Localized: Identify jobs
+    m_Localized: "Look up jobs"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
@@ -281,11 +277,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196608
-    m_Localized: "Checking missing persons list"
+    m_Localized: "Looking up missing persons list"
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196609
-    m_Localized: "Found {0} occupations"
+    m_Localized: "Lookup complete: {0} jobs"
     m_Metadata:
       m_Items: []
   references:

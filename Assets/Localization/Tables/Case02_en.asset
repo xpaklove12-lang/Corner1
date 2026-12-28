@@ -38,23 +38,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797569
-    m_Localized: "Male, 40\u201348 by tooth wear"
+    m_Localized: "Body<indent=3em>Male, 40\u201348 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797570
-    m_Localized: "Callus on right middle finger"
+    m_Localized: "Hand<indent=3em>Calluses, right palm</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797571
-    m_Localized: "Watch mark on left wrist"
+    m_Localized: "Mark<indent=3em>Burn scar on left forearm</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797572
-    m_Localized: "Rough left forearm, no stitch marks"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 193686530797573
-    m_Localized: "Tan on left side of neck"
+    m_Localized: "Note<indent=3em>Tan on left side of neck</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852419

@@ -151,10 +151,6 @@ MonoBehaviour:
     m_Key: case.identity.body3
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049979
-    m_Key: case.identity.body4
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095050022
     m_Key: scene.eyereader.job.0
     m_Metadata:

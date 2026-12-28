@@ -379,43 +379,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
-    m_Localized: "Male, 30\u201336 by tooth wear"
+    m_Localized: "Body<indent=3em>Male, 30\u201336 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893228
-    m_Localized: Thick calluses, right palm
+    m_Localized: "Hand<indent=3em>Calluses, right palm</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893229
-    m_Localized: Watch mark, left wrist
+    m_Localized: "Mark<indent=3em>Left little fingertip missing</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893230
-    m_Localized: Left little fingertip missing
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893231
-    m_Localized: No coat
+    m_Localized: "Note<indent=3em>Sawdust under nails</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893232
-    m_Localized: "Female, 24\u201329 by tooth wear"
+    m_Localized: "Body<indent=3em>Female, 24\u201329 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893233
-    m_Localized: Calluses, left thumb and ring finger
+    m_Localized: "Hand<indent=3em>Calluses, left thumb and ring finger</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893234
-    m_Localized: Watch mark, right wrist
+    m_Localized: "Mark<indent=3em>Star tattoo, right ankle</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893235
-    m_Localized: Star tattoo, right ankle
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893236
-    m_Localized: "Fingertips stained black, big coat"
+    m_Localized: "Note<indent=3em>Hair dye on fingertips</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237

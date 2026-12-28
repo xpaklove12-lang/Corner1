@@ -379,43 +379,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
-    m_Localized: "\uB0A8\uC131, \uCE58\uC544 30~36\uC138"
+    m_Localized: "\uC2E0\uCCB4<indent=2.6em>\uB0A8\uC131, \uCE58\uC544 30~36\uC138</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893228
-    m_Localized: "\uC624\uB978 \uC190\uBC14\uB2E5 \uB450\uAEBC\uC6B4 \uAD73\uC740\uC0B4"
+    m_Localized: "\uC190<indent=2.6em>\uC624\uB978 \uC190\uBC14\uB2E5 \uAD73\uC740\uC0B4</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893229
-    m_Localized: "\uC67C \uC190\uBAA9 \uC2DC\uACC4 \uC790\uAD6D"
+    m_Localized: "\uD2B9\uC9D5<indent=2.6em>\uC67C \uC0C8\uB07C\uC190\uAC00\uB77D \uB05D\uB9C8\uB514 \uC5C6\uC74C</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893230
-    m_Localized: "\uC67C \uC0C8\uB07C\uC190\uAC00\uB77D \uB05D\uB9C8\uB514 \uC5C6\uC74C"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893231
-    m_Localized: "\uC678\uD22C \uC5C6\uC74C"
+    m_Localized: "\uBE44\uACE0<indent=2.6em>\uC190\uD1B1 \uBC11 \uD1B1\uBC25</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893232
-    m_Localized: "\uC5EC\uC131, \uCE58\uC544 24~29\uC138"
+    m_Localized: "\uC2E0\uCCB4<indent=2.6em>\uC5EC\uC131, \uCE58\uC544 24~29\uC138</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893233
-    m_Localized: "\uC67C\uC190 \uC5C4\uC9C0\uC640 \uC57D\uC9C0 \uC548\uCABD \uAD73\uC740\uC0B4"
+    m_Localized: "\uC190<indent=2.6em>\uC67C\uC190 \uC5C4\uC9C0\uC640 \uC57D\uC9C0 \uAD73\uC740\uC0B4</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893234
-    m_Localized: "\uC624\uB978 \uC190\uBAA9 \uC2DC\uACC4 \uC790\uAD6D"
+    m_Localized: "\uD2B9\uC9D5<indent=2.6em>\uC624\uB978 \uBC1C\uBAA9 \uBCC4 \uBB38\uC2E0</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893235
-    m_Localized: "\uC624\uB978 \uBC1C\uBAA9 \uBCC4 \uBB38\uC2E0"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 341576028893236
-    m_Localized: "\uC190\uB05D\uC5D0 \uAC80\uC740 \uBB3C, \uBAB8\uC5D0 \uD070 \uC678\uD22C"
+    m_Localized: "\uBE44\uACE0<indent=2.6em>\uC190\uB05D\uC5D0 \uC5FC\uC0C9\uC57D \uC790\uAD6D</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237

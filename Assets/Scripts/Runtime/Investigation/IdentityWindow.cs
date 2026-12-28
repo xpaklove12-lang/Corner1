@@ -313,7 +313,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>직업 산출 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
+        /// <summary>직업 조회 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
         public void BeginMatch()
         {
             ClearResult(_textIdentityStart);
