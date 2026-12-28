@@ -26,14 +26,6 @@ MonoBehaviour:
     m_Localized: "写真{1}枚を照合しました。捜索をお願いしたい場所は{0}です。"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049861
-    m_Localized: "{0}ですね。\n根拠は何ですか？"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049862
-    m_Localized: "\u5199\u771F\u304B\u3089\u5F97\u305F\u5168\u6761\u4EF6\u306B\u5408\u81F4\u3057\u307E\u3059\u3002"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049863
     m_Localized: "現場班が待機中です。\n{0}へ向かわせますか？"
     m_Metadata:

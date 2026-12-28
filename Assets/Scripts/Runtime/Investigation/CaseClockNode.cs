@@ -32,8 +32,6 @@ namespace EyeMaze
         public const string LENS = "handover.lens";
         public const string FINISH = "handover.finish";
         public const string REPORT = "dispatch.report";
-        public const string CHECK = "dispatch.check";
-        public const string AGREE = "dispatch.agree";
         public const string STANDBY = "dispatch.standby";
         public const string RECONSIDER = "dispatch.reconsider";
         public const string SEARCH = "dispatch.search";
