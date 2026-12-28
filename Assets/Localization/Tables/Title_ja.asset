@@ -26,10 +26,6 @@ MonoBehaviour:
     m_Localized: Inside the Eyes
     m_Metadata:
       m_Items: []
-  - m_Id: 4095050005
-    m_Localized: "\u30B2\u30FC\u30E0\u958B\u59CB"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095050006
     m_Localized: "\u8A2D\u5B9A"
     m_Metadata:
@@ -149,11 +145,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420774920220672
-    m_Localized: "\u6700\u521D\u304B\u3089\u59CB\u3081\u308B"
+    m_Localized: "\u306F\u3058\u3081\u304B\u3089"
     m_Metadata:
       m_Items: []
   - m_Id: 420776627302400
     m_Localized: "\u4FDD\u5B58\u3055\u308C\u305F\u635C\u67FB\u8A18\u9332\u306F\u524A\u9664\u3055\u308C\u307E\u3059\u3002\n1\u65E5\u76EE\u304B\u3089\u3084\u308A\u76F4\u3057\u307E\u3059\u304B\uFF1F"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420778514739200
+    m_Localized: "\u7D9A\u304D\u304B\u3089"
     m_Metadata:
       m_Items: []
   references:

@@ -445,24 +445,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _textOperationCheck:
-    m_TableReference:
-      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
-    m_TableEntryReference:
-      m_KeyId: 4095049861
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textOperationAgree:
-    m_TableReference:
-      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
-    m_TableEntryReference:
-      m_KeyId: 4095049862
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textOperationSend:
     m_TableReference:
       m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
@@ -504,15 +486,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
     m_TableEntryReference:
       m_KeyId: 10220874870784
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  _textOperationSent:
-    m_TableReference:
-      m_TableCollectionName: GUID:c4c08f49954242c79bafb22e3f277f8a
-    m_TableEntryReference:
-      m_KeyId: 4095049865
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

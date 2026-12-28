@@ -21,8 +21,8 @@ namespace EyeMaze
         [Tooltip("올라오거나 내려가는 데 걸리는 시간(초)")]
         [SerializeField, Min(.01f)] private float _slideSeconds = .25f;
         private Vector2 _rest;
-        private Vector2 _clipHome;
         private int _contact;
+        private LocalizedString _sender;
         private float _left;
         private float _raised;
 
@@ -40,17 +40,23 @@ namespace EyeMaze
         void Awake()
         {
             _rest = _window.anchoredPosition;
-            _clipHome = ((RectTransform)transform).anchoredPosition;
         }
 
-        /// <summary>연락처 번호 contact와 이름 sender를 알림에 적고 남은 시간을 처음으로 돌린다. 이미 떠 있으면 내용만 바뀐다.</summary>
-        internal void Show(int contact, string sender)
+        /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다. stays가 참이면 메신저를 열거나 닫기를 누를 때까지 내려가지 않는다.</summary>
+        internal void Show(int contact, LocalizedString sender, bool stays = false)
         {
             _contact = contact;
-            _message.text = string.Format(_textAlert.GetLocalizedString(), sender);
-            _left = _seconds;
+            _sender = sender;
+            RefreshLanguage();
+            _left = stays ? float.PositiveInfinity : _seconds;
             Place();
             _window.gameObject.SetActive(true);
+        }
+
+        /// <summary>표시 중인 알림의 발신자와 안내 문구를 현재 언어로 다시 적고 남은 시간은 유지한다.</summary>
+        internal void RefreshLanguage()
+        {
+            if (_sender != null) _message.text = string.Format(_textAlert.GetLocalizedString(), _sender.GetLocalizedString());
         }
 
         void Update()
@@ -74,31 +80,19 @@ namespace EyeMaze
             _count.text = count.ToString();
         }
 
-        /// <summary>사진 창의 진행 단추 action을 피해 알림을 올리고, 표시 시간이 지나면 내려서 감춘다.</summary>
-        internal void Tick(RectTransform action)
+        /// <summary>알림을 제자리로 올리고, _left에 남은 표시 시간이 지나면 내려서 감춘다.</summary>
+        internal void Tick()
         {
             if (!_window.gameObject.activeSelf) return;
             if (_raised >= 1f) _left -= Time.unscaledDeltaTime;
             _raised = Mathf.MoveTowards(_raised, _left > 0f ? 1f : 0f, Time.unscaledDeltaTime / _slideSeconds);
-            Place(action);
+            Place();
             if (_left <= 0f && _raised <= 0f) Hide();
         }
 
-        /// <summary>진행 단추 action이 알림의 이동 경로에 있으면 그 왼쪽으로 비켜서 현재 높이에 알림을 놓는다.</summary>
-        private void Place(RectTransform action = null)
+        /// <summary>_raised만큼 올라온 높이에 알림을 놓는다. 다 올라온 자리는 어떤 창이 앞에 있어도 프리팹에 놓인 _rest로 같다.</summary>
+        private void Place()
         {
-            RectTransform clip = (RectTransform)transform;
-            Vector2 position = _clipHome;
-            if (action && action.gameObject.activeInHierarchy)
-            {
-                // 창과 함께 가림 영역을 옮겨 알림 본문이 잘리지 않게 한다.
-                Rect area = clip.rect;
-                area.position += (Vector2)clip.localPosition - clip.anchoredPosition + _clipHome;
-                Bounds button = RectTransformUtility.CalculateRelativeRectTransformBounds(clip.parent, action);
-                if (area.Overlaps(new Rect(button.min, button.size)))
-                    position.x -= area.xMax - button.min.x;
-            }
-            clip.anchoredPosition = position;
             _window.anchoredPosition = _rest + Vector2.down * ((1f - _raised) * (_window.rect.height + _rest.y));
         }
 
@@ -112,6 +106,7 @@ namespace EyeMaze
         /// <summary>알림만 바로 감춘다. 아이콘의 수는 그대로 둔다.</summary>
         public void Hide()
         {
+            _sender = null;
             _left = 0f;
             _raised = 0f;
             _window.gameObject.SetActive(false);

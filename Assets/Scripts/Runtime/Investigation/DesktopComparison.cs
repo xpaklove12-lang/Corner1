@@ -1,0 +1,189 @@
+using System.Collections.Generic;
+using System.Linq;
+
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UI;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>수사 단말에서 보이는 창을 나란히 놓고 비교를 마치면 원래 자리로 돌린다.</summary>
+    public sealed class DesktopComparison : MonoBehaviour
+    {
+        [Header("작업 표시줄")]
+        [SerializeField] private DesktopWorkspace _workspace;
+        [SerializeField] private RectTransform _taskbar;
+        [SerializeField] private Button _button;
+        [SerializeField] private TMP_Text _label;
+        [SerializeField] private LocalizedString _compareLabel;
+        [SerializeField] private LocalizedString _restoreLabel;
+
+        [Header("비교 영역")]
+        [SerializeField, Min(0f)] private float _iconWidth = 100f;
+        [SerializeField, Min(0f)] private float _gap = 10f;
+        [Tooltip("창 세 개를 놓을 때 왼쪽 위아래 두 창이 차지하는 너비의 비율")]
+        [SerializeField, Range(0.3f, 0.7f)] private float _leftShare = 0.545f;
+        [Tooltip("함께 보이는 창의 수. 넘으면 가장 오래 앞에 오지 않은 창이 작업 표시줄로 내려간다")]
+        [SerializeField, Min(2)] private int _mostWindows = 4;
+        private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
+        private (DesktopResizer photo, DesktopResizer map, DesktopResizer candidates) _evidence;
+        private DesktopResizer[] _compared = System.Array.Empty<DesktopResizer>();
+
+        internal Button Button => _button;
+        internal int MostWindows => _mostWindows;
+
+        void OnEnable()
+        {
+            Loc.LanguageChanged += RefreshLabel;
+            RefreshLabel();
+        }
+
+        void OnDisable()
+        {
+            Loc.LanguageChanged -= RefreshLabel;
+        }
+
+        /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
+        private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
+
+        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억한다.</summary>
+        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map, DesktopWindow candidates)
+        {
+            foreach (DesktopWindow window in windows)
+            {
+                DesktopResizer resizer = window.GetComponentInChildren<DesktopResizer>(true);
+                _windows.Add((window, resizer));
+                if (window == photo) _evidence.photo = resizer;
+                else if (window == map) _evidence.map = resizer;
+                else if (window == candidates) _evidence.candidates = resizer;
+            }
+        }
+
+        /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리로 돌린다.</summary>
+        internal void Toggle()
+        {
+            if (_compared.Length > 0)
+            {
+                foreach (DesktopResizer window in _compared) window.RestoreFrame();
+                _compared = System.Array.Empty<DesktopResizer>();
+            }
+            else
+            {
+                var visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
+                if (visible.Length < 2) return;
+                _compared = visible.Where(window => window != _evidence.photo).ToArray();
+                foreach (DesktopResizer window in _compared) window.RememberFrame();
+                Arrange(_compared, visible.Contains(_evidence.photo));
+            }
+            RefreshLabel();
+        }
+
+        /// <summary>사진 창이 차지한 frame 양쪽 중 넓은 쪽을 골라 작업 영역 area에서 쓸 수 있는 자리를 반환한다.</summary>
+        private Rect BesidePhoto(Rect area, Rect frame)
+        {
+            float left = frame.xMin - area.xMin;
+            float right = area.xMax - frame.xMax;
+            // 사진을 화면 너비만큼 키운 경우 다른 창이 사라지지 않게 겹쳐 놓는다.
+            if (Mathf.Max(left, right) <= _gap * 2f) return area;
+            if (right >= left) area.xMin = frame.xMax + _gap;
+            else area.xMax = frame.xMin - _gap;
+            return area;
+        }
+
+        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 지도와 후보는 사진 옆에서 위아래로 나눈다.</summary>
+        private void Arrange(DesktopResizer[] visible, bool reading)
+        {
+            Rect area = _workspace.Area;
+            area.xMin += _iconWidth;
+            area.xMax -= _gap;
+            area.yMin += _taskbar.rect.height + _gap;
+            area.yMax -= _gap;
+            if (reading) area = BesidePhoto(area, _evidence.photo.DesktopFrame);
+
+            if (!reading && visible.Length == 3)
+            {
+                ArrangeThree(visible);
+                return;
+            }
+
+            bool stack = reading && (visible.Length <= 2 || (visible.Length == 3 && visible.Contains(_evidence.map) && visible.Contains(_evidence.candidates)));
+            int columns = stack ? 1 : Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
+            int rows = (visible.Length + columns - 1) / columns;
+            float[] widths = new float[columns];
+            float[] heights = new float[rows];
+            for (int i = 0; i < visible.Length; i++)
+            {
+                Vector2 minimum = visible[i].MinimumSize;
+                widths[i % columns] = Mathf.Max(widths[i % columns], minimum.x);
+                heights[i / columns] = Mathf.Max(heights[i / columns], minimum.y);
+            }
+
+            Vector2 available = new Vector2(area.width - _gap * (columns - 1),
+                area.height - _gap * (rows - 1));
+            Vector2 required = new Vector2(widths.Sum(), heights.Sum());
+            float scale = Mathf.Min(1f, available.x / required.x, available.y / required.y);
+            Vector2 extra = available - required * scale;
+            float top = area.yMax;
+            if (rows == 1)
+            {
+                float preferred = visible.Max(window => window.OriginalHeight) * scale;
+                float height = Mathf.Clamp(preferred, heights[0] * scale, available.y);
+                extra.y = height - heights[0] * scale;
+                if (reading && visible.Length == 1 && visible[0] == _evidence.map)
+                    top = Mathf.Clamp(_evidence.photo.DesktopFrame.yMax, area.yMin + height, _workspace.Area.yMax);
+                else top -= (available.y - height) * .5f;
+            }
+            for (int row = 0; row < rows; row++)
+            {
+                float left = area.xMin;
+                float height = heights[row] * scale + extra.y / rows;
+                int count = Mathf.Min(columns, visible.Length - row * columns);
+                for (int column = 0; column < count; column++)
+                {
+                    int index = row * columns + column;
+                    float width = widths[column] * scale + extra.x / columns;
+                    if (count == 1) left += (area.xMax - left - width) * .5f;
+                    bool alignTop = reading && rows == 1 && visible[index] == _evidence.map;
+                    visible[index].FitCell(new Rect(left, top - height, width, height), scale, alignTop);
+                    left += width + _gap;
+                }
+                top -= height + _gap;
+            }
+        }
+
+        /// <summary>
+        /// 보이는 창 셋 visible에서 글을 읽는 창 하나를 오른쪽에 길게 놓고 나머지 둘을 왼쪽 위아래에 놓는다.
+        /// 글을 읽는 창이 없으면 배치 순서의 마지막 창을 오른쪽에 놓는다. 세 창의 자리와 배율을 바꾼다.
+        /// </summary>
+        private void ArrangeThree(DesktopResizer[] visible)
+        {
+            DesktopResizer right = visible.LastOrDefault(window => window.ForReading);
+            if (right == null) right = visible[^1];
+            // 왼쪽에서도 글을 읽는 창을 아래에 두어 사진이 늘 위에 놓이게 한다.
+            DesktopResizer[] left = visible.Where(window => window != right).OrderBy(window => window.ForReading).ToArray();
+
+            Rect area = _workspace.Area;
+            Rect free = Rect.MinMaxRect(area.xMin + _iconWidth, area.yMin + _taskbar.rect.height + _gap, area.xMax - _gap, area.yMax - _gap);
+            float width = (free.width - _gap) * _leftShare;
+            // 왼쪽 두 창의 높이는 저마다의 비율로 나누고, 남는 높이는 글을 더 보여 줄 수 있는 아래 창에 준다.
+            float upper = HeightAt(left[0], width);
+            float spare = free.height - _gap - upper - HeightAt(left[1], width);
+            if (left[0].ForReading == left[1].ForReading) upper += spare * 0.5f;
+            FitWindow(left[0], new Rect(free.xMin, free.yMax - upper, width, upper));
+            FitWindow(left[1], new Rect(free.xMin, free.yMin, width, free.height - _gap - upper));
+            FitWindow(right, new Rect(free.xMin + width + _gap, free.yMin, free.width - width - _gap, free.height));
+        }
+
+        /// <summary>창 window를 최소 크기의 비율 그대로 너비 width에 맞췄을 때의 높이를 반환한다.</summary>
+        private static float HeightAt(DesktopResizer window, float width) => window.MinimumSize.y / window.MinimumSize.x * width;
+
+        /// <summary>창 window를 칸 cell에 맞춘다. 칸이 창의 최소 크기보다 작으면 창의 배율을 줄인다.</summary>
+        private static void FitWindow(DesktopResizer window, Rect cell)
+        {
+            Vector2 minimum = window.MinimumSize;
+            window.FitCell(cell, Mathf.Min(1f, cell.width / minimum.x, cell.height / minimum.y));
+        }
+    }
+}

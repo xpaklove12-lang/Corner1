@@ -34,6 +34,9 @@ namespace EyeMaze
         private string _sceneToLoad;
         // 미리 불러 두고 활성화를 멈춰 둔 씬
         private AsyncOperation _preload;
+        private string _preloadScene;
+        // 미리 부른 씬을 서둘러 끝내기 전의 불러오기 우선순위. 바꾼 적이 없으면 비어 있다.
+        private ThreadPriority? _loadingPriority;
 
         /// <summary>지금 씬이 앞 씬에서 눈으로 파고들며 넘어왔는지</summary>
         public static bool ArrivedIntoMaze => _arrivedIntoMaze;
@@ -77,7 +80,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 화면을 지금 어두운 정도에서 더 어둡게 하기 시작하고, 다 어두워지면 sceneName 씬을 불러온다.
+        /// 화면을 지금 어두운 정도에서 더 어둡게 하기 시작하고, 다 어두워지면 sceneName 씬을 불러온다. 같은 씬을 Preload로 미리 부르고 있으면 그것으로 바꾼다.
         /// sceneName, fromFade, enterMaze를 사용하며, 불러올 씬과 불러오기 상태, 로드 요청 여부, Fade를 바꾼다.
         /// </summary>
         public void BeginLoad(string sceneName, float fromFade, bool enterMaze)
@@ -104,6 +107,7 @@ namespace EyeMaze
         /// </summary>
         public void Preload(string sceneName)
         {
+            _preloadScene = sceneName;
             _preload = SceneManager.LoadSceneAsync(sceneName);
             _preload.allowSceneActivation = false;
         }
@@ -124,6 +128,11 @@ namespace EyeMaze
         /// </summary>
         public void CutToPreload() => _preload.allowSceneActivation = true;
 
+        void OnDestroy()
+        {
+            if (_loadingPriority.HasValue) Application.backgroundLoadingPriority = _loadingPriority.Value;
+        }
+
         void Update()
         {
             if (!_loading || _loadRequested) return;
@@ -133,7 +142,15 @@ namespace EyeMaze
             _loadRequested = true;
             _enterMazeOnLoad = _enterMaze;
             _fadeInOnLoad = true;
-            SceneManager.LoadScene(_sceneToLoad);
+            if (_preload == null || _preloadScene != _sceneToLoad)
+            {
+                SceneManager.LoadScene(_sceneToLoad);
+                return;
+            }
+            // 화면이 검어 끊겨도 보이지 않으므로 남은 불러오기를 최대한 빨리 끝낸다. 씬이 바뀌면 되돌린다.
+            _loadingPriority = Application.backgroundLoadingPriority;
+            Application.backgroundLoadingPriority = ThreadPriority.High;
+            _preload.allowSceneActivation = true;
         }
     }
 }

@@ -19,21 +19,11 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: Body found in sector {0}.
+    m_Localized: "Body found at {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: All {1} photos match. The body should be at {0} in Hwabong.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049861
-    m_Localized: 'Hwabong, sector {0}. Understood.
-
-      Why that site?'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049862
-    m_Localized: It meets every condition from the photos.
+    m_Localized: "Compared all {1} photos. Requesting a search at {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
@@ -43,13 +33,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: Requesting dispatch to {0}.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049865
-    m_Localized: 'Team dispatched to {0}.
-
-      I''ll call when they report in.'
+    m_Localized: "Send the search team to {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -65,26 +49,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: 'Body found at {0}.
-
-      It was wrapped in plastic and hidden
-      in an unused corner.
-
-      Both eyes are missing. Forensics will send the
-      report.'
+    m_Localized: "Body found at {0}.\nIt was wrapped in plastic and hidden in an unused corner.\nBoth eyes are missing. Forensics will send the findings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: I'll wait for the report.
+    m_Localized: "I'll wait for the findings."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: 'Nothing at {0}.
-
-      We searched even the unused corners.
-
-      Check
-      the photos again.'
+    m_Localized: "We searched {0}.\nWe checked every corner. No body.\nPlease review the photos."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

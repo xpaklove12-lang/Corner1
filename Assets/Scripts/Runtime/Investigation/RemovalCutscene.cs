@@ -8,8 +8,8 @@ using TMPro;
 namespace EyeMaze
 {
     /// <summary>
-    /// 두 번째 헛걸음 뒤 수사기록철을 빼앗기는 장면. 메신저의 마지막 말을 읽을 시간을 두고 어두워져 장면을 보인 뒤, 검은 화면 뒤에 다음 창을 띄우고 걷힌다.
-    /// 처음에는 Esc(패드 B)를 누르고 있어야 건너뛰고, 한 번 본 뒤에는 Enter로도 넘긴다.
+    /// 두 번째 헛걸음이나 두 번째 오인 체포 뒤 수사기록철을 빼앗기는 장면. 메신저의 마지막 말을 읽을 시간을 두고 어두워져 장면을 보인 뒤, 검은 화면 뒤에 다음 창을 띄우고 걷힌다.
+    /// Esc(패드 B)를 누르고 있으면 건너뛴다.
     /// </summary>
     // 장면 동안 다른 창보다 먼저 입력을 받는다.
     [DefaultExecutionOrder(-100)]
@@ -27,7 +27,7 @@ namespace EyeMaze
         [Tooltip("메신저의 마지막 말이 다 찍힌 뒤 읽을 수 있게 두는 시간")]
         [SerializeField, Min(0f)] private float _readSeconds = 1.3f;
         [Tooltip("장면 전에 화면이 어두워지는 시간")]
-        [SerializeField, Min(0.01f)] private float _darkenSeconds = 0.38f;
+        [SerializeField, Min(0.01f)] private float _darkenSeconds = 1.2f;
         [Tooltip("1초에 넘기는 장 수")]
         [SerializeField, Min(1f)] private float _framesPerSecond = 24f;
         [Tooltip("건너뛸 때 화면이 검게 닫히는 시간")]
@@ -40,6 +40,10 @@ namespace EyeMaze
         [Header("소리")]
         [Tooltip("장면과 함께 들리는 소리. 첫 장에서 한 번 튼다")]
         [SerializeField] private SoundCue _sound;
+        [Tooltip("마지막 말을 읽는 동안 방에 깔린 소리가 줄어드는 크기. 읽는 시간에 걸쳐 줄어든다")]
+        [SerializeField, Range(0f, 1f)] private float _readLevel = 0.2f;
+        [Tooltip("어두워지기 시작한 뒤 방에 깔린 소리가 다 사라지는 시간(초). 어두워지는 시간보다 짧으면 그만큼 조용한 틈이 생긴다")]
+        [SerializeField, Min(0f)] private float _silenceSeconds = 0.9f;
 
         [Header("건너뛰기 안내")]
         [Tooltip("안내 전체. 처음에는 꺼 두고 Esc나 패드 B를 누르면 켠다")]
@@ -59,8 +63,8 @@ namespace EyeMaze
         private int _frame;
         private float _held;
         private float _hintLeft;
-        // 이 장면을 끝까지 봤거나 건너뛴 적이 있는지
-        private bool _seen;
+        // 게임 창을 벗어난 시간
+        private readonly AwayTime _awayTime = new AwayTime();
         private Action _covered;
 
         /// <summary>마지막 말을 읽는 시간부터 다음 창이 다 드러날 때까지 참이다</summary>
@@ -76,7 +80,8 @@ namespace EyeMaze
         {
             if (_phase == Phase.Idle || OptionsWindow.BlocksInput) return;
             OptionsWindow.ConsumeEscape();
-            float dt = Time.unscaledDeltaTime;
+            // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
+            float dt = _awayTime.DeltaTime();
             _time += dt;
             if (_phase < Phase.Cut && ReadSkip(dt)) Enter(Phase.Cut);
             switch (_phase)
@@ -85,7 +90,8 @@ namespace EyeMaze
                     if (_time >= _readSeconds) Enter(Phase.Darken);
                     break;
                 case Phase.Darken:
-                    _group.alpha = Mathf.SmoothStep(0f, 1f, _time / _darkenSeconds);
+                    // 화면은 빛의 세기로 섞이므로, 눈에 보이는 밝기가 고르게 줄도록 진하기를 바꿔 넣는다.
+                    _group.alpha = 1f - Mathf.GammaToLinearSpace(Mathf.SmoothStep(1f, 0f, _time / _darkenSeconds));
                     if (_time >= _darkenSeconds) Enter(Phase.Show);
                     break;
                 case Phase.Show:
@@ -106,6 +112,8 @@ namespace EyeMaze
             }
         }
 
+        void OnApplicationPause(bool paused) => _awayTime.SetPaused(paused);
+
         void OnDisable()
         {
             if (_phase == Phase.Idle) return;
@@ -124,6 +132,7 @@ namespace EyeMaze
             _screen.Write(number);
             _frame = -1;
             _held = 0f;
+            _awayTime.Clear();
             _hintLeft = 0f;
             _hintLabel.text = _hintText.GetLocalizedString();
             _group.alpha = 0f;
@@ -132,17 +141,18 @@ namespace EyeMaze
 
         /// <summary>
         /// 단계 next로 넘어가고 지난 시간을 처음으로 되돌린다.
-        /// 어두워질 때 방에 깔린 소리를 가라앉히고 첫 장에서 장면 소리를 낸다. 걷히기 시작할 때 다음 창을 띄우며, 그 뒤의 소리 크기는 다음 창이 정한다.
+        /// 마지막 말을 읽는 동안 방에 깔린 소리를 줄이고 어두워질 때 마저 없앤 뒤, 첫 장에서 장면 소리를 낸다. 걷히기 시작할 때 다음 창을 띄우며, 그 뒤의 소리 크기는 다음 창이 정한다.
         /// </summary>
         private void Enter(Phase next)
         {
             _phase = next;
             _time = 0f;
-            if (next == Phase.Darken) Cover();
+            if (next == Phase.Read) GameSound.HushLoops(_readLevel, _readSeconds);
+            else if (next == Phase.Darken) Cover(_silenceSeconds);
             else if (next == Phase.Show) GameSound.Play(_sound);
             else if (next == Phase.Cut)
             {
-                Cover();
+                Cover(_cutSeconds);
                 _hint.SetActive(false);
                 _cutFrom = _group.alpha;
                 GameSound.Stop(_sound);
@@ -152,18 +162,17 @@ namespace EyeMaze
                 _hint.SetActive(false);
                 _screen.Hide();
                 _group.alpha = 1f;
-                _seen = true;
                 Action covered = _covered;
                 _covered = null;
                 covered?.Invoke();
             }
         }
 
-        /// <summary>아래 UI의 클릭을 막고 방에 깔린 소리를 가라앉힌다. _group과 _darkenSeconds를 사용한다.</summary>
-        private void Cover()
+        /// <summary>아래 UI의 클릭을 막고 방에 깔린 소리를 seconds초 동안 없앤다. _group의 클릭 막기와 깔린 소리의 크기를 바꾼다.</summary>
+        private void Cover(float seconds)
         {
             _group.blocksRaycasts = true;
-            GameSound.HushLoops(0f, _darkenSeconds);
+            GameSound.HushLoops(0f, seconds);
         }
 
         /// <summary>재생을 끝내고 아래 UI의 클릭을 다시 허용한다. _phase를 쉬는 단계로 바꾼다.</summary>
@@ -175,8 +184,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있거나, 본 적이 있는 장면에서 Enter를 누르면 참이다.
-        /// dt와 _seen, _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
+        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있으면 참이다.
+        /// dt와 _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
         /// </summary>
         private bool ReadSkip(float dt)
         {
@@ -184,7 +193,7 @@ namespace EyeMaze
             _held = holding ? _held + dt : 0f;
             _hintLeft = holding ? _hintSeconds : _hintLeft - dt;
             _hint.SetActive(_hintLeft > 0f);
-            return _held >= _skipHoldSeconds || (_seen && GameInputManager.TryConsumeConfirm());
+            return _held >= _skipHoldSeconds;
         }
     }
 }

@@ -29,7 +29,7 @@ namespace EyeMaze
     [Serializable]
     internal sealed class IrisBeamStage
     {
-        [Tooltip("바깥 고리부터 차례로 발사점을 둔다. 프리즘 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
+        [Tooltip("발사점은 고리마다 하나까지 둔다. Ring이 놓인 고리다. 프리즘 판은 바깥에 하나만 둔다. Walls는 빛을 막는 칸이다.")]
         [SerializeField] private RingMazeLayout _layout;
         [Tooltip("테두리 표적 칸. 프리즘 판에서는 굴절 후에도 하늘색, 민트색, 보라색 순서로 둔다.")]
         [SerializeField] private int[] _goals;
@@ -51,7 +51,13 @@ namespace EyeMaze
         [Header("색깔 렌즈")]
         [Tooltip("지나는 빛을 물들이는 렌즈. 프리즘 판에서는 쓰지 않는다.")]
         [SerializeField] private IrisLens[] _lenses = new IrisLens[0];
-        [Tooltip("표적마다 필요한 빛의 색. 비우면 모두 흰색이다.")]
+        [Tooltip("눈 가운데의 렌즈 색. 가운데를 지나는 빛을 물들인다. White면 렌즈가 없다.")]
+        [SerializeField] private IrisColor _coreColor;
+        [Tooltip("가운데 반반 렌즈에서 나머지 반의 색. 고리를 돌려도 움직이지 않고, 빛은 나가는 쪽 반의 색으로 물든다. White면 한 가지 색 렌즈다.")]
+        [SerializeField] private IrisColor _coreOther;
+        [Tooltip("가운데 반반 렌즈에서 Core Color 쪽 반이 시작하는 화면 기준 칸. 여기서 시계 방향으로 판의 절반이 그 색이다. 경계가 칸 사이에 놓여 빛이 닿지 않는다.")]
+        [SerializeField, Min(0)] private int _coreSector;
+        [Tooltip("표적마다 필요한 빛의 색. 비우거나 White, Red면 기본 빛인 빨간색이다.")]
         [SerializeField] private IrisColor[] _goalColors = new IrisColor[0];
 
         internal RingMazeLayout Layout => _layout;
@@ -61,11 +67,42 @@ namespace EyeMaze
         internal int DeflectorRing => _deflectorRing;
         internal bool HasDeflector => _exitOffset != 0;
         internal IrisLens[] Lenses => _lenses;
+        /// <summary>가운데 렌즈의 색. 렌즈가 없으면 White다.</summary>
+        internal IrisColor CoreColor => _coreColor;
+        /// <summary>가운데 반반 렌즈에서 나머지 반의 색. 한 가지 색이면 White다.</summary>
+        internal IrisColor CoreOther => _coreOther;
         /// <summary>빛의 색을 따지는 판인지</summary>
-        internal bool UsesColor => !HasPrism && (_lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
+        internal bool UsesColor => !HasPrism && (_coreColor != IrisColor.White || _lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
 
-        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다.</summary>
-        internal bool ShootsOutward(int ring) => _layout.Node(ring).Direction == RingFlyDirection.Outward;
+        /// <summary>고리 ring에 놓인 발사점의 번호를 반환한다. 발사점이 없는 고리면 -1이다.</summary>
+        internal int EmitterAt(int ring)
+        {
+            for (int i = 0; i < _layout.NodeCount; i++)
+                if (_layout.Node(i).Ring == ring) return i;
+            return -1;
+        }
+
+        /// <summary>고리 ring의 발사점이 눈 가운데가 아니라 바깥으로 쏘는지 반환한다. 발사점이 없는 고리면 거짓이다.</summary>
+        internal bool ShootsOutward(int ring)
+        {
+            int emitter = EmitterAt(ring);
+            return emitter >= 0 && _layout.Node(emitter).Direction == RingFlyDirection.Outward;
+        }
+
+        /// <summary>가운데 반반 렌즈의 첫 반이 시작하는 화면 기준 칸. 고리와 함께 돌지 않는다.</summary>
+        internal int CoreSector => _coreSector;
+
+        /// <summary>가운데 렌즈를 지나 direction으로 나가는 빛의 색을 반환한다.</summary>
+        internal IrisColor CoreDye(Vector2 direction)
+        {
+            if (_coreOther == IrisColor.White) return _coreColor;
+            // 칸 번호는 칸의 한가운데를 가리키므로 반 칸을 더해 칸의 시작부터 잰다.
+            float passed = Mathf.Repeat(SectorOf(direction) + 0.5f - _coreSector, _layout.Sectors);
+            return passed < _layout.Sectors * 0.5f ? _coreColor : _coreOther;
+        }
+
+        /// <summary>눈 가운데에서 point를 보는 방향의 칸을 소수까지 반환한다. 정수가 칸의 한가운데다.</summary>
+        private float SectorOf(Vector2 point) => Mathf.Atan2(point.x, point.y) * Mathf.Rad2Deg * _layout.Sectors / 360f - 0.5f;
 
         /// <summary>칸 sector의 중심 방향을 미로 평면의 단위 벡터로 반환한다.</summary>
         internal Vector2 Direction(float sector) => Shapes.Polar(1f, 90f - (sector + 0.5f) * 360f / _layout.Sectors);
@@ -81,10 +118,11 @@ namespace EyeMaze
         internal Vector2 PrismPoint(IrisDial maze) =>
             Direction(_prismSector + maze.ShownTurn(PrismRing)) * maze.RingMidRadius(PrismRing);
 
-        /// <summary>maze의 발사 고리에서 goalRadius까지 첫 경로를 반환한다. 반폭 halfWidth로 벽과 등장한 광학 요소를 판정한다.</summary>
-        internal IrisBeamPath Trace(IrisDial maze, int sourceRing, float halfWidth, float goalRadius, bool visible)
+        /// <summary>maze의 emitter번 발사점에서 goalRadius까지 첫 경로를 반환한다. 반폭 halfWidth로 벽과 등장한 광학 요소를 판정한다.</summary>
+        internal IrisBeamPath Trace(IrisDial maze, int emitter, float halfWidth, float goalRadius, bool visible)
         {
-            float sector = _layout.Node(sourceRing).Sector + maze.ShownTurn(sourceRing);
+            int sourceRing = _layout.Node(emitter).Ring;
+            float sector = _layout.Node(emitter).Sector + maze.ShownTurn(sourceRing);
             Vector2 direction = Direction(sector);
             Vector2 origin = direction * maze.RingMidRadius(sourceRing);
             if (ShootsOutward(sourceRing))
@@ -135,10 +173,13 @@ namespace EyeMaze
             return deflected ? TraceBend(maze, source.End, halfWidth, goalRadius, branch) : path;
         }
 
-        /// <summary>index번 표적에 필요한 빛의 색을 반환한다.</summary>
-        internal IrisColor GoalColor(int index) => index < _goalColors.Length ? _goalColors[index] : IrisColor.White;
+        /// <summary>index번 표적에 필요한 빛의 색을 반환한다. 빨간색이면 기본 빛인 White다.</summary>
+        internal IrisColor GoalColor(int index) => index < _goalColors.Length ? Plain(_goalColors[index]) : IrisColor.White;
 
-        /// <summary>흰빛이 지나간 길 path를 렌즈마다 끊어 색과 함께 pieces에 더한다. 마지막 색이 표적과 다르면 표적을 끈 길을 반환한다.</summary>
+        /// <summary>기본 빛과 빨간 빛은 같은 빛이므로 color가 Red면 White로 바꿔 반환한다.</summary>
+        private static IrisColor Plain(IrisColor color) => color == IrisColor.Red ? IrisColor.White : color;
+
+        /// <summary>기본 빛이 지나간 길 path를 고리 위의 렌즈와 가운데 렌즈마다 끊어 색과 함께 pieces에 더한다. 마지막 색이 표적과 다르면 표적을 끈 길을 반환한다.</summary>
         internal IrisBeamPath Dye(IrisDial maze, IrisBeamPath path, float halfWidth, List<IrisBeamPiece> pieces)
         {
             int first = pieces.Count;
@@ -154,7 +195,7 @@ namespace EyeMaze
             return new IrisBeamPath(path.Origin, path.End, -1, path.Bend, path.Split);
         }
 
-        /// <summary>from에서 to까지 곧은 빛이 만나는 렌즈를 가까운 순서로 찾아 토막을 pieces에 더하고 마지막 색을 반환한다.</summary>
+        /// <summary>from에서 to까지 곧은 빛이 만나는 고리 위의 렌즈와 가운데 렌즈를 가까운 순서로 찾아 토막을 pieces에 더하고 마지막 색을 반환한다.</summary>
         private IrisColor DyeLine(IrisDial maze, Vector2 from, Vector2 to, IrisColor color, float halfWidth, List<IrisBeamPiece> pieces)
         {
             const float GAP = 0.0001f;
@@ -165,7 +206,13 @@ namespace EyeMaze
             while (true)
             {
                 float nearest = length - GAP;
-                IrisLens next = null;
+                IrisColor? next = null;
+                // 꺾이지 않은 빛만 눈 가운데를 지난다.
+                if (_coreColor != IrisColor.White && from.sqrMagnitude - projection * projection < GAP && -projection > passed + GAP && -projection < nearest)
+                {
+                    nearest = -projection;
+                    next = CoreDye(direction);
+                }
                 foreach (IrisLens lens in _lenses)
                 {
                     float radius = maze.RingMidRadius(lens.Ring);
@@ -177,20 +224,21 @@ namespace EyeMaze
                         float distance = -projection + side * offset;
                         if (distance <= passed + GAP || distance >= nearest) continue;
                         Vector2 point = from + direction * distance;
-                        float sector = Mathf.Atan2(point.x, point.y) * Mathf.Rad2Deg * _layout.Sectors / 360f - 0.5f;
+                        float sector = SectorOf(point);
                         if (Distance(sector, lens.Sector + maze.ShownTurn(lens.Ring)) > halfWidth) continue;
                         nearest = distance;
-                        next = lens;
+                        // 고리의 원과 만나는 두 곳 가운데 뒤쪽이 원 밖으로 나가는 자리다.
+                        next = lens.Dye(side > 0);
                     }
                 }
                 Vector2 start = from + direction * passed;
-                if (next == null)
+                if (!next.HasValue)
                 {
                     pieces.Add(new IrisBeamPiece(start, to, color));
                     return color;
                 }
                 pieces.Add(new IrisBeamPiece(start, from + direction * nearest, color));
-                color = next.Color;
+                color = Plain(next.Value);
                 passed = nearest;
             }
         }
@@ -224,7 +272,7 @@ namespace EyeMaze
                     float distance = -projection + side * offset;
                     if (distance <= 0.0001f || distance >= nearest) continue;
                     Vector2 point = wall + direction * distance;
-                    float sector = Mathf.Atan2(point.x, point.y) * Mathf.Rad2Deg * _layout.Sectors / 360f - 0.5f;
+                    float sector = SectorOf(point);
                     bool arrow = HasPrism && HasDeflector && AtDeflector(maze, ring, sector, halfWidth);
                     if (!arrow && !Blocked(maze, ring, sector, halfWidth)) continue;
                     deflected = arrow;
@@ -251,7 +299,8 @@ namespace EyeMaze
         private bool Blocked(IrisDial maze, int ring, float sector, float halfWidth)
         {
             float local = sector - maze.ShownTurn(ring);
-            if (ring < _layout.NodeCount && Distance(local, _layout.Node(ring).Sector) <= halfWidth) return true;
+            int emitter = EmitterAt(ring);
+            if (emitter >= 0 && Distance(local, _layout.Node(emitter).Sector) <= halfWidth) return true;
             foreach (int wall in _layout.Ring(ring).Walls)
                 if (Distance(local, wall) <= halfWidth) return true;
             return false;

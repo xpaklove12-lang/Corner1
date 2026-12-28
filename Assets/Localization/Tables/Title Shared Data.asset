@@ -25,11 +25,6 @@ MonoBehaviour:
     m_Metadata:
       m_Items:
       - rid: 5720552795593244829
-  - m_Id: 4095050005
-    m_Key: scene.titlescreen.start.0
-    m_Metadata:
-      m_Items:
-      - rid: 5720552795593244830
   - m_Id: 4095050006
     m_Key: scene.titlescreen.options.0
     m_Metadata:
@@ -160,6 +155,10 @@ MonoBehaviour:
     m_Key: scene.titlescreen.newgameask.0
     m_Metadata:
       m_Items: []
+  - m_Id: 420778514739200
+    m_Key: scene.titlescreen.continue.0
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
@@ -182,11 +181,6 @@ MonoBehaviour:
       data:
         m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC81C\uBAA9 \uD654\uBA74
           \xB7 \uAC8C\uC784 \uC774\uB984\n"
-    - rid: 5720552795593244830
-      type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
-      data:
-        m_CommentText: "context=\uC81C\uBAA9 \uD654\uBA74 (Title)/\uC81C\uBAA9 \uD654\uBA74
-          \xB7 \uC2DC\uC791 \uBC84\uD2BC\n"
     - rid: 5720552795593244831
       type: {class: Comment, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
       data:

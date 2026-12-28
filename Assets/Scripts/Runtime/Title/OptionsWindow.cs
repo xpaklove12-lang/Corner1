@@ -13,7 +13,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 제목 화면과 수사실의 옵션 창. 열면 왼쪽 목록의 첫 항목을 골라 두고, 닫기 버튼과 X 버튼, Esc, 패드 B 버튼으로 닫으면 연 쪽에 알린다.
-    /// 소리 크기, 화면 설정, 언어 줄은 각자 값을 바꾸고 저장한다. 게임 중인 씬에서는 제목 화면으로 가거나 게임을 끄는 버튼이, 저장된 날이 있는 제목 화면에서는 처음부터 다시 하는 버튼이 보인다.
+    /// 소리 크기, 화면 설정, 언어 줄은 각자 값을 바꾸고 저장한다. 게임 중인 씬에서는 제목 화면으로 가거나 게임을 끄는 버튼이 보인다.
     /// </summary>
     public class OptionsWindow : MonoBehaviour
     {
@@ -55,12 +55,6 @@ namespace EyeMaze
         [Tooltip("게임 종료 버튼에 넣을 글")]
         [SerializeField] private TMP_Text _quitLabel;
 
-        [Header("처음부터 다시 하기")]
-        [Tooltip("누르면 저장된 날을 지우고 1일차부터 다시 시작하는 버튼. 저장된 날이 있을 때 제목 화면에서만 보인다")]
-        [SerializeField] private Button _newGameButton;
-        [Tooltip("처음부터 하기 버튼에 넣을 글")]
-        [SerializeField] private TMP_Text _newGameLabel;
-
         [Header("글")]
         [Tooltip("창 제목")]
         [SerializeField] private LocalizedString _titleText;
@@ -74,10 +68,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _toTitleAsk;
         [Tooltip("게임을 끄기 전에 묻는 글")]
         [SerializeField] private LocalizedString _quitAsk;
-        [Tooltip("처음부터 하기 버튼 글")]
-        [SerializeField] private LocalizedString _newGameText;
-        [Tooltip("저장된 날을 지우기 전에 묻는 글")]
-        [SerializeField] private LocalizedString _newGameAsk;
 
         private Coroutine _localization;
         private Action _closed;
@@ -87,7 +77,6 @@ namespace EyeMaze
         private bool _leaving;
 
         public event Action OpenRequested;
-        public event Action NewGameRequested;
         public static bool BlocksInput => _visible || _handledFrame == Time.frameCount;
 
         /// <summary>현재 프레임을 기록해 다른 창에서 사용한 Esc 입력이 설정창까지 전달되지 않게 한다.</summary>
@@ -112,7 +101,6 @@ namespace EyeMaze
             _quitButton.gameObject.SetActive(_canLeave);
             _toTitleButton.onClick.AddListener(AskToTitle);
             _quitButton.onClick.AddListener(AskQuit);
-            _newGameButton.onClick.AddListener(AskNewGame);
         }
 
         void OnDisable()
@@ -124,7 +112,6 @@ namespace EyeMaze
             _cornerButton.onClick.RemoveListener(Close);
             _toTitleButton.onClick.RemoveListener(AskToTitle);
             _quitButton.onClick.RemoveListener(AskQuit);
-            _newGameButton.onClick.RemoveListener(AskNewGame);
         }
 
         void LateUpdate()
@@ -142,8 +129,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 창을 열고 첫 항목을 골라 둔다. 닫히면 closed를 한 번 부른다. 제목 화면이고 저장된 날이 있으면 처음부터 하기 버튼도 보인다.
-        /// closed와 저장 파일을 사용하며, 창과 버튼의 표시, _closed, EventSystem 선택을 바꾼다.
+        /// 창을 열고 첫 항목을 골라 둔다. 닫히면 closed를 한 번 부른다.
+        /// closed를 사용하며, 창 표시, _closed, EventSystem 선택을 바꾼다.
         /// </summary>
         public void Open(Action closed)
         {
@@ -151,7 +138,6 @@ namespace EyeMaze
             _previousSelection = EventSystem.current.currentSelectedGameObject;
             _visible = true;
             _closed = closed;
-            _newGameButton.gameObject.SetActive(!_canLeave && CaseSave.TryLoad(out _));
             _window.SetActive(true);
             EventSystem.current.SetSelectedGameObject(_firstSelected.gameObject);
         }
@@ -208,16 +194,6 @@ namespace EyeMaze
         /// <summary>오늘 진행이 저장되지 않는다고 알리고 게임을 끌지 묻는다. 입력값은 없으며, 묻는 창을 연다.</summary>
         private void AskQuit() => _confirm.Open(_quitText, _quitAsk, Quit, () => Reselect(_quitButton));
 
-        /// <summary>저장된 날이 지워진다고 알리고 처음부터 다시 할지 묻는다. 입력값은 없으며, 묻는 창을 연다.</summary>
-        private void AskNewGame() => _confirm.Open(_newGameText, _newGameAsk, RequestNewGame, () => Reselect(_newGameButton));
-
-        /// <summary>창을 닫고 제목 화면에 처음부터 시작하라고 알린다. NewGameRequested를 사용하며, 창 표시를 바꾼다.</summary>
-        private void RequestNewGame()
-        {
-            Close();
-            NewGameRequested?.Invoke();
-        }
-
         /// <summary>묻는 창에서 물러나면 눌렀던 button을 다시 골라 둔다. button을 사용하며, EventSystem 선택을 바꾼다.</summary>
         private static void Reselect(Button button) => EventSystem.current.SetSelectedGameObject(button.gameObject);
 
@@ -233,7 +209,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 창 제목과 버튼들의 글을 현재 언어로 넣는다.
-        /// _titleText, _closeText, _toTitleText, _quitText, _newGameText를 사용하며, 제목과 네 버튼의 글을 바꾼다.
+        /// _titleText, _closeText, _toTitleText, _quitText를 사용하며, 제목과 세 버튼의 글을 바꾼다.
         /// </summary>
         private void RefreshTexts()
         {
@@ -241,7 +217,6 @@ namespace EyeMaze
             _closeLabel.text = _closeText.GetLocalizedString();
             _toTitleLabel.text = _toTitleText.GetLocalizedString();
             _quitLabel.text = _quitText.GetLocalizedString();
-            _newGameLabel.text = _newGameText.GetLocalizedString();
         }
     }
 }

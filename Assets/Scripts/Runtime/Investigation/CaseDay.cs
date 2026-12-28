@@ -16,8 +16,8 @@ namespace EyeMaze
         {
             [Tooltip("사진에서 볼 곳의 중심. 왼쪽 아래가 0, 오른쪽 위가 1이다")]
             [SerializeField] private Vector2 _center = new Vector2(.5f, .5f);
-            [Tooltip("원 안에 담는 범위. 1이면 사진 높이가 모두 보인다")]
-            [SerializeField, Range(.1f, 1f)] private float _size = 1f;
+            [Tooltip("원 안에 담는 범위. 가로로 긴 사진은 1이면 높이가 모두 보인다. 세로로 긴 사진은 사진 창의 모양에 맞춰 더 좁게 보이므로 1보다 크게 넣는다")]
+            [SerializeField, Range(.1f, 1.5f)] private float _size = 1f;
             [Tooltip("0보다 크면 깜빡이지 않고, 앞서 보던 곳에서 이 시간(초) 동안 옮겨 간다. 아래의 눈 움직임은 쓰지 않는다")]
             [SerializeField, Min(0f)] private float _pullSeconds;
             [Tooltip("앞서 보던 곳에서 눈을 감는 시간(초). 첫 번째 곳에서는 쓰지 않는다")]
@@ -47,8 +47,9 @@ namespace EyeMaze
         [Serializable]
         internal sealed class Shot
         {
-            [SerializeField] private LocalizedString _voice;
             [SerializeField] private LocalizedString _survey;
+            [SerializeField] private LocalizedString _reportTitle;
+            [SerializeField] private LocalizedString _reportBody;
             [SerializeField] private LocalizedString _range;
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
@@ -56,8 +57,9 @@ namespace EyeMaze
             [Tooltip("기억을 떠올릴 때 눈을 깜빡이며 차례로 볼 곳. 비우면 눈을 한 번 떠 사진 전체를 본다")]
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
-            internal LocalizedString Voice => _voice;
             internal LocalizedString Survey => _survey;
+            internal LocalizedString ReportTitle => _reportTitle;
+            internal LocalizedString ReportBody => _reportBody;
             internal LocalizedString Range => _range;
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
@@ -110,6 +112,17 @@ namespace EyeMaze
             internal Texture2D Picture(bool back) => back ? _back : _front;
         }
 
+        /// <summary>강연수의 연락 하나와 그에 대한 답장</summary>
+        [Serializable]
+        internal sealed class Exchange
+        {
+            [SerializeField] private LocalizedString _message;
+            [SerializeField] private LocalizedString _answer;
+
+            internal LocalizedString Message => _message;
+            internal LocalizedString Answer => _answer;
+        }
+
         [Serializable]
         internal sealed class Document
         {
@@ -133,11 +146,6 @@ namespace EyeMaze
         [SerializeField] private IdentityCase _identity;
         [Tooltip("사진 기록과 출동 기록의 제목과 본문")]
         [SerializeField] private FlagDefinitions _records;
-
-        [Header("검안 기록")]
-        [SerializeField] private Sprite _examPaper;
-        [SerializeField] private Sprite _findingsPaper;
-        [SerializeField] private Sprite[] _findingPlates;
 
         [Header("같은 날의 다른 눈")]
         [Tooltip("이 눈과 같은 날에 함께 맡는 사건. 비우면 눈이 하나인 날이다. 인계 대화와 우편은 이 사건의 글을 쓴다")]
@@ -185,13 +193,20 @@ namespace EyeMaze
         [SerializeField] private Frame[] _frames;
 
         [Header("소지품")]
-        [Tooltip("검안서를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
+        [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
+        [Tooltip("검안 정보를 받고 이 시간(초)이 지나면 명단을 검색하지 않아도 소지품 연락이 온다. 그 전에 값을 하나라도 골라 검색하면 더 일찍 온다. 0이면 검색해야만 온다")]
+        [SerializeField, Min(0f)] private float _belongingsDelay;
+
+        [Header("바탕 화면 추가 기능")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배 전단은 신원을 확정하고 전단을 받은 뒤에 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [SerializeField] private DesktopApps _apps;
+
+        [Header("수배 전단")]
+        [Tooltip("신원을 확정한 뒤 전단을 받기 전에 강연수와 주고받는 말. 전단과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
+        [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
 
         public string Number => _number;
-        internal Sprite ExamPaper => _examPaper;
-        internal Sprite FindingsPaper => _findingsPaper;
-        internal Sprite[] FindingPlates => _findingPlates;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
         public LocalizedString Date => _date;
         public LocalizedString ClockFormat => _clockFormat;
@@ -221,6 +236,9 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        internal float BelongingsDelay => _belongingsDelay;
+        internal DesktopApps Apps => _apps;
+        internal Exchange[] WantedTalk => _wantedTalk;
 
         void OnValidate()
         {

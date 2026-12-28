@@ -1,0 +1,535 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Case04_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c1cf02e215a84c4183a2b9c5d7f46766, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 6542196800220
+    m_Localized: "A pay envelope"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Localized: "The ticket booth is dark. A hand holds a folded pay envelope.\n\nPay may have been handed out after closing. Compare opening hours with staff shifts."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Localized: "Folded red seats"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Localized: "All the red seats are folded. The floor slopes down toward the front.\n\nThe seats appear to overlook a stage or screen. Check venues with sloping seating."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Localized: "The rear window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Localized: "Light pours from a small rear window. The fallen victim still holds an envelope.\n\nLook for lighting equipment behind the seats. Compare the envelope with the one by the booth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000001
+    m_Localized: MMM d, yyyy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000036
+    m_Localized: "Female, 32\u201339 by tooth wear"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000037
+    m_Localized: "Both wrists bound, other marks unclear"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000039
+    m_Localized: "No surgery marks, scars or tattoos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000040
+    m_Localized: "No other marks on neck"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000089
+    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden in a bathtub.\nBoth eyes are missing. Forensics will send the findings."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000032
+    m_Localized: "We found three items in the clothes under her coat.\nThe killer seems to have searched only the coat.\nSending photos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000033
+    m_Localized: "Torn table"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000034
+    m_Localized: "\"10 11 12 13\"\n\"Day Evening Night Night\"\nTop and bottom torn off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000035
+    m_Localized: "Written in pen.\n\"Day 7:00, Evening 3:00, Night 11:00\"\n\"Blind date, 14th, 2 PM\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000002
+    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nAnother parcel arrived this morning."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000003
+    m_Localized: "How many this time?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000004
+    m_Localized: "One.\nIt doesn't belong to any of the previous victims."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000005
+    m_Localized: "Four days straight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000006
+    m_Localized: "Yes. Not a single day missed.\nAgain, we found nothing else in the parcel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000007
+    m_Localized: "How many photos?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000008
+    m_Localized: "Three.\nWe've also updated the missing persons list."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000009
+    m_Localized: "Send me the lens data."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000010
+    m_Localized: "Sending the lens file."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000011
+    m_Localized: "02-0115_Lens_01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000012
+    m_Localized: "02-0115 / Dispatch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000013
+    m_Localized: "Victim 05"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000014
+    m_Localized: "Photo 01 / No location clue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000015
+    m_Localized: "Photo 02 / Bathing area"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000016
+    m_Localized: "Photo 03 / Patients are treated here"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000017
+    m_Localized: "All the lights in the hallway are off.\nI'm holding a clipboard and checking the watch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000018
+    m_Localized: "Empty bathtubs stand in a row.\nThe floor is completely dry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000019
+    m_Localized: "An IV stand has been left here.\nSomeone is standing beside it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000020
+    m_Localized: "Hwabong Nursing Home"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000021
+    m_Localized: "Closed last year, 0 staff / Patient care, bath therapy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000022
+    m_Localized: "Hwabong Rehab Clinic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000023
+    m_Localized: "Days, 3 staff / Gait training, IV therapy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000024
+    m_Localized: "Old Hwabong Orthopedics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000025
+    m_Localized: "Closed last year, 0 staff / Bone surgery, inpatient care"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000026
+    m_Localized: "Medical Supply Warehouse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000027
+    m_Localized: "Weekends, 2 staff / Bed storage, IV stand storage"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000028
+    m_Localized: "Hwabong Bathhouse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000029
+    m_Localized: "Closed for repairs, 0 staff / Baths, sauna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000030
+    m_Localized: "Hwabong Inn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000031
+    m_Localized: "Winter closure, 1 staff / Rooms, shared bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000041
+    m_Localized: "Nurse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000042
+    m_Localized: "Doctor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000043
+    m_Localized: "Caregiver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000044
+    m_Localized: "Gyeong Manbok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000045
+    m_Localized: "Apartment security guard. Daughter reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000046
+    m_Localized: "Kwak Sujeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000047
+    m_Localized: "Hospital pharmacy. Left work Saturday evening. Younger sibling reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000048
+    m_Localized: "Geum Bora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000049
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Father reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000050
+    m_Localized: "No Eungyeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000051
+    m_Localized: "Baeksong Hospital. Lost contact after a night shift. Coworker reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000052
+    m_Localized: "Min Jiyeong"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000053
+    m_Localized: "Seongun Hospital. Lost contact after overnight call. Mother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000054
+    m_Localized: "Ban Sangdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000055
+    m_Localized: "School security guard. Wife reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000056
+    m_Localized: "Do Hyerin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000057
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000058
+    m_Localized: "Bang Sujin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000059
+    m_Localized: "Jeongnim Hospital. Lost contact after a night shift. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000060
+    m_Localized: "Seo Miran"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000061
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Older sister reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000062
+    m_Localized: "Seok Gyeongae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000063
+    m_Localized: "Works at an eye clinic. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000064
+    m_Localized: "Yeo Misuk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000065
+    m_Localized: "Hospital night guard. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000066
+    m_Localized: "Ok Hana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000067
+    m_Localized: "Haeon Hospital. Lost contact after a night shift. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000068
+    m_Localized: "Yuk Donghyeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000069
+    m_Localized: "Works at a rural health center. Mother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000070
+    m_Localized: "Jeon Sodam"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000071
+    m_Localized: "Works at a local pharmacy. Older brother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000072
+    m_Localized: "Jegal Sun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000073
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Son reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000074
+    m_Localized: "Jin Sehun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000075
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Older brother reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000076
+    m_Localized: "Chu Okhui"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000077
+    m_Localized: "Tends patients at Jeongnim Hospital. Left the hospital at night. Daughter reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000078
+    m_Localized: "Ji Hyeonsuk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000079
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000080
+    m_Localized: "Ha Yunju"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000081
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Husband reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000082
+    m_Localized: "Ham Chorom"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000083
+    m_Localized: "Pediatrics. Tattoo on her ankle. Older sister reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000084
+    m_Localized: "Heo Dalsu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000085
+    m_Localized: "Works at a care facility. Wife reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000100
+    m_Localized: "Small flashlight"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000101
+    m_Localized: "Slim as a pen.\nDots of different sizes line the side."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000102
+    m_Localized: "Numbers are printed beside the dots.\n\"2 3 4 5 6 7 mm\""
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000103
+    m_Localized: "Broken name tag"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000104
+    m_Localized: "\"Seongun Hospital\"\nThe side with the name has broken off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000105
+    m_Localized: "It has a clip for fastening to clothes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000106
+    m_Localized: "Pharmacist"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000120
+    m_Localized: "Wanted List.jpg"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000121
+    m_Localized: "It may be someone already wanted for another crime.\nI'm sending the wanted records.\nPlease build a composite of the face in the photo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000128
+    m_Localized: "Gu Bonseok, then.\nWe'll start by tracing his movements tonight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000144
+    m_Localized: "Forgery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000145
+    m_Localized: "Robbery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000146
+    m_Localized: "Fraud"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000147
+    m_Localized: "Theft"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000148
+    m_Localized: "Arson"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000149
+    m_Localized: "Murder"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000150
+    m_Localized: "Pyo Jeonghwan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000151
+    m_Localized: "Cheon Gideok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000152
+    m_Localized: "Tak Yeongho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000153
+    m_Localized: "Do Gyeongsu"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000155
+    m_Localized: "Gu Bonseok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000156
+    m_Localized: "Ma Seongtae"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000157
+    m_Localized: "Yeom Gyuman"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000158
+    m_Localized: "We arrested {0}.\nThe alibi for that night checks out.\nWe took the wrong person. One more mistake and you're off the case."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000159
+    m_Localized: "Wrong again.\nThat's two people with no part in this case.\nHand over the case file."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000160
+    m_Localized: "She's been identified as Seo Miran.\nI'll contact the family myself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000161
+    m_Localized: "Please look at the last photo again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000162
+    m_Localized: "The one with the IV stand?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000163
+    m_Localized: "Someone is standing beside it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000164
+    m_Localized: "...That could be the Crow.\nWe've never had a face in a photo before."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000165
+    m_Localized: "It's too dark to make out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000166
+    m_Localized: Namgung Hyeok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000167
+    m_Localized: Bae Jongsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000168
+    m_Localized: No Taesik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000169
+    m_Localized: Hwang Bogil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000170
+    m_Localized: Seok Dongman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000171
+    m_Localized: Woo Byeongchan
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

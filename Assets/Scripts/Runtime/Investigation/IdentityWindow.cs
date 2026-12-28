@@ -19,6 +19,7 @@ namespace EyeMaze
         private sealed class Inquiry
         {
             internal int[] Picks { get; } = new int[IdentityCase.CATEGORY_COUNT];
+            internal TableEntryReference? SelectedJob { get; set; }
             internal List<int> Found { get; } = new List<int>();
             // 신원을 확정하려다 틀린 사람들. 다시 검색해도 고르지 못하게 한다.
             internal HashSet<int> Rejected { get; } = new HashSet<int>();
@@ -80,8 +81,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityGuide;
         [SerializeField] private LocalizedString _textIdentityNone;
         [SerializeField] private LocalizedString _textIdentityMany;
-        [Tooltip("고른 조건이 모자랄 때의 안내. {0}은 골라야 하는 최소 가짓수")]
-        [SerializeField] private LocalizedString _textIdentityFew;
         [SerializeField] private LocalizedString _textIdentityPick;
         [SerializeField] private LocalizedString _textIdentityWait;
         [SerializeField] private LocalizedString _textIdentityDone;
@@ -102,6 +101,8 @@ namespace EyeMaze
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private DayTransition _dayTransition;
+        [Tooltip("수배 전단을 쓰는 날에는 보고를 마쳐야 하루가 끝난다")]
+        [SerializeField] private WantedWindow _wanted;
 
         [Header("검색")]
         [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다. 직업은 늘 앞의 여섯 칸을 쓴다")]
@@ -140,7 +141,7 @@ namespace EyeMaze
         [Header("직업 버튼 연출")]
         [Tooltip("직업 버튼이 나오기 전에 직업 줄에 보이는 안내")]
         [SerializeField] private TMP_Text _jobNotice;
-        [Tooltip("검안서를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
+        [Tooltip("검안 정보를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
         [SerializeField] private Button _jobExtract;
         [Tooltip("명단 대조를 시작하고 첫 직업 버튼이 나올 때까지의 시간")]
         [SerializeField, Min(0f)] private float _matchSeconds = 0.8f;
@@ -163,6 +164,9 @@ namespace EyeMaze
         internal bool Confirmed => Now.Confirmed;
         /// <summary>검색하거나 직업을 산출하는 중이라 눈을 바꿀 수 없는지</summary>
         internal bool Busy => _searching || _matching;
+        /// <summary>오늘 할 일을 모두 마쳐 다음 날로 넘어갈 수 있는지</summary>
+        internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
+            ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
 
         void OnEnable()
@@ -224,7 +228,7 @@ namespace EyeMaze
         /// <summary>실종자 번호 person이 다른 눈의 주인이거나 이 눈에서 이미 틀려 고를 수 없으면 참을 반환한다.</summary>
         private bool IsClosed(int person) => IsTaken(person) || Now.Rejected.Contains(person);
 
-        /// <summary>창이 열려 있으면 바꾼 눈의 검색 값과 결과로 다시 그린다. 그사이 그 눈의 검안서가 왔으면 안내도 맞춘다.</summary>
+        /// <summary>창이 열려 있으면 바꾼 눈의 검색 값과 결과로 다시 그린다. 그사이 그 눈의 검안 정보가 왔으면 안내도 맞춘다.</summary>
         internal void ShowCase()
         {
             if (!isActiveAndEnabled) return;
@@ -238,21 +242,22 @@ namespace EyeMaze
             int category = 0;
             while (index >= Case.SlotCount(category)) index -= Case.SlotCount(category++);
             Now.Picks[category] = Now.Picks[category] == index ? NONE : index;
+            if (category == IdentityCase.JOB)
+                Now.SelectedJob = Now.Picks[category] == NONE ? null : Case.Options(category)[index].TableEntryReference;
             ClearResult(_textIdentityStart);
             Now.Message = _textIdentityGuide;
             Refresh();
         }
 
-        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾼다.</summary>
+        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾸고, 값을 하나라도 골랐으면 메신저에 알린다.</summary>
         public void Search()
         {
             ClearResult(_textIdentityNone);
             Now.Message = _textIdentityGuide;
-            int picked = 0;
-            foreach (int pick in Now.Picks) if (pick != NONE) picked++;
             for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
-            if (picked < Case.MinimumPicks) ClearResult(_textIdentityFew);
-            else if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
+            if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
+            // 값을 고른 검색이면 뒤늦게 나온 물건의 연락이 이어지게 한다.
+            if (Array.Exists(Now.Picks, pick => pick != NONE)) _messenger.NoteSearched(_calendar.Current);
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
@@ -270,15 +275,10 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>받은 순서 index의 사진을 골라 조사 글을 보여 준다. 이미 고른 사진이면 사진 창에서 크게 연다.</summary>
+        /// <summary>받은 순서 index의 사진을 선택해 해당 사진의 조사 글과 테두리를 갱신한다.</summary>
         public void SelectPhoto(int index)
         {
-            if (Now.Photo == index)
-            {
-                _desktop.OpenPhotos();
-                _photos.SelectSite(index);
-                return;
-            }
+            if (Now.Photo == index) return;
             Now.Photo = index;
             Refresh();
         }
@@ -286,25 +286,29 @@ namespace EyeMaze
         /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 그 사람만 못 고르게 하고 명단을 남겨 바로 다시 고르게 한다.</summary>
         public void Submit()
         {
+            // 맞고 틀림과 상관없이 누르는 소리를 낸다.
+            GameSound.Play(SoundCue.IdentityPress);
             Now.Confirmed = Case.IsOwner(Now.Person);
             if (Confirmed) _identified.Add(Case.KeyOf(Now.Person));
             Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
             if (!Confirmed)
             {
-                // 틀렸을 때만 소리를 내고 맞게 확정하면 내지 않는다.
-                GameSound.Play(SoundCue.LookupFail);
+                // 누르는 소리에 이어 틀렸다는 소리를 낸다.
+                GameSound.Play(SoundCue.IdentityWrong);
                 // 틀린 사람을 기억하고 선택만 비운다.
                 Now.Rejected.Add(Now.Person);
                 Now.Person = NONE;
             }
             else _desktop.UpdateDocument();
             Refresh();
+            // 신원을 모두 확정하면 수배 전단을 쓰는 날에는 그 연락이 이어진다.
+            if (AllConfirmed()) _messenger.OfferWanted();
         }
 
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
         public void FinishDay() => _dayTransition.Begin();
 
-        /// <summary>창을 열어 둔 채 검안서를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
+        /// <summary>창을 열어 둔 채 검안 정보를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
         private void ShowAutopsy()
         {
             if (Now.Person != NONE && !Confirmed) Now.Message = _textIdentityPick;
@@ -331,7 +335,7 @@ namespace EyeMaze
             if (shown > Case.JobCount)
             {
                 EndMatch();
-                GameSound.Play(SoundCue.RecordReturn);
+                GameSound.Play(SoundCue.LookupDone);
                 Refresh();
                 return;
             }
@@ -388,15 +392,23 @@ namespace EyeMaze
             _rows[row].Show(Case.LineOf(person) + "<pos=" + _markPosition + "%>" + mark, person == Now.Person, usable && !closed, closed ? _closedText : Color.black);
         }
 
-        /// <summary>고른 값과 검색 결과, 검안서 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
+        /// <summary>고른 값과 검색 결과, 검안 정보 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
         private void Refresh()
         {
+            if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))
+            {
+                Now.Person = NONE;
+                Now.Message = _textIdentityTaken;
+            }
             _awaitingHandover = _desktop.AwaitingHandover;
             bool usable = !_awaitingHandover && !Confirmed && !_searching && !_matching;
             int slot = 0;
             for (int category = 0; category < Now.Picks.Length; category++)
             {
                 LocalizedString[] options = Case.Options(category);
+                // 언어마다 직업의 정렬 순서가 달라서 같은 항목의 새 위치를 찾는다.
+                if (category == IdentityCase.JOB && Now.SelectedJob is TableEntryReference job)
+                    Now.Picks[category] = Array.FindIndex(options, option => option.TableEntryReference.Equals(job));
                 int shown = category != IdentityCase.JOB || Now.JobsReady ? options.Length : Now.JobsShown;
                 for (int i = 0; i < Case.SlotCount(category); i++)
                     _values[slot++].Show(i < shown ? options[i].GetLocalizedString() : null, Now.Picks[category] == i, usable, Color.black);
@@ -406,7 +418,7 @@ namespace EyeMaze
             _jobExtract.interactable = usable;
             _jobNotice.text = extractable || Now.JobsReady || Now.JobsShown > 0 ? "" : (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
             for (int i = 0; i < _rows.Length; i++) ShowRow(i, usable);
-            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : string.Format((_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString(), Case.MinimumPicks);
+            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : (_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString();
             _note.text = Now.Person == NONE ? "" : Case.NoteOf(Now.Person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
@@ -418,9 +430,8 @@ namespace EyeMaze
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => key.GetLocalizedString())) : _textIdentityNoAutopsy.GetLocalizedString();
             _search.interactable = usable;
-            bool dayOver = AllConfirmed() && _calendar.HasNext;
-            _submit.gameObject.SetActive(!dayOver);
-            _finishDay.SetActive(dayOver);
+            _submit.gameObject.SetActive(!DayOver);
+            _finishDay.SetActive(DayOver);
             _submit.interactable = usable && Now.Person != NONE && !IsClosed(Now.Person) && _messenger.AutopsyReceived;
             // 찾은 사람을 모두 고를 수 없으면 조건을 바꾸라는 안내가 앞선다.
             bool nobody = !Busy && !Confirmed && Now.Found.Count > 0 && Now.Found.TrueForAll(IsClosed);

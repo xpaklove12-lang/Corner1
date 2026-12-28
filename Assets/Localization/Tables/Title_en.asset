@@ -26,10 +26,6 @@ MonoBehaviour:
     m_Localized: Inside the Eyes
     m_Metadata:
       m_Items: []
-  - m_Id: 4095050005
-    m_Localized: Start
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095050006
     m_Localized: Options
     m_Metadata:
@@ -162,6 +158,10 @@ MonoBehaviour:
 
       Start again from Day
       1?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 420778514739200
+    m_Localized: Continue
     m_Metadata:
       m_Items: []
   references:

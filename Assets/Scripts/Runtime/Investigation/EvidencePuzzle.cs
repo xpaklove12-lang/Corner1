@@ -74,6 +74,10 @@ namespace EyeMaze
         /// <summary>판을 풀어 사진을 받았고 아직 기억이 시작되지 않았는지</summary>
         private bool AwaitingMemory => Now.Solved && Now.Received && !Now.Glimpsed && !Now.Recovering;
 
+        void Awake() => Loc.LanguageChanged += RefreshStatus;
+
+        void OnDestroy() => Loc.LanguageChanged -= RefreshStatus;
+
         void OnEnable()
         {
             _enabledFrame = Time.frameCount;
@@ -126,7 +130,15 @@ namespace EyeMaze
             _dragging = false;
             if (Now.Dial == null) Restart();
             else _overlay.Show(Now.Dial);
-            _status.text = (_reader.Reading ? _textRecover : Now.Status).GetLocalizedString();
+            RefreshStatus();
+        }
+
+        /// <summary>현재 눈의 판독 여부와 저장한 단계 문구를 읽어 장비의 안내를 현재 언어로 표시한다.</summary>
+        private void RefreshStatus()
+        {
+            LocalizedString status = _reader.Reading ? _textRecover : Now.Status;
+            // 첫 판을 준비하기 전에는 표시할 안내가 없다.
+            if (status != null) _status.text = status.GetLocalizedString();
         }
 
         /// <summary>안내 문구 key를 지금 보는 눈의 안내로 기억하고 표시한다.</summary>
@@ -153,13 +165,14 @@ namespace EyeMaze
             if (!isActiveAndEnabled || Browsing || Now.Solved || InScope || _enabledFrame == Time.frameCount) return;
             _waitForTurnRelease = GameInputManager.TurnKeysHeld;
             _scope.Open();
-            PlayScopeOpen();
+            // 고리와 날이 움직이지 않는 확대에는 확대 길이에 맞춘 소리를 낸다.
+            PlayScopeOpen(SoundCue.ScopeZoom);
         }
 
-        /// <summary>렌즈가 확대되는 소리를 내고 판독 바탕 소리를 깐다. 시신을 찾았는지를 보고, 찾기 전이면 음악도 깐다.</summary>
-        internal void PlayScopeOpen()
+        /// <summary>렌즈로 들어가는 소리 cue를 내고 판독 바탕 소리를 깐다. 시신을 찾았는지를 보고, 찾기 전이면 음악도 깐다.</summary>
+        internal void PlayScopeOpen(SoundCue cue)
         {
-            GameSound.Play(SoundCue.ScopeOpen);
+            GameSound.Play(cue);
             InvestigationAmbience.OpenScope(!_reader.SiteFound);
         }
 
@@ -195,7 +208,19 @@ namespace EyeMaze
             Now.Glimpsed = true;
             if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
-            _glimpse.Play(_photos.VoiceOf(Plate - 1), _photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1));
+            _glimpse.Play(_photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1), Plate == 1);
+        }
+
+        /// <summary>
+        /// 사진을 받고 기억을 다 보기 전에 컴퓨터로 가면 남은 기억을 건너뛰고 사진 창에서 이어서 읽게 한다.
+        /// 지금 판의 수신 상태를 사용하며, 기억을 본 것으로 적고 판독 대기 상태로 바꾼다.
+        /// </summary>
+        internal void PassToComputer()
+        {
+            if (!Now.Solved || !Now.Received || Now.Recovering || Finished) return;
+            if (AwaitingMemory) _glimpse.RestoreSound();
+            Now.Glimpsed = Now.Recovering = true;
+            _reader.Arrive();
         }
 
         void Update()

@@ -118,14 +118,6 @@ MonoBehaviour:
     m_Localized: "\u635C\u67FB\u5199\u771F\uFF0F\u95B2\u89A7"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049788
-    m_Localized: "2\u500D\u62E1\u5927"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049789
-    m_Localized: "\u5143\u306E\u30B5\u30A4\u30BA"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049790
     m_Localized: "\u5730\u56F3\u7167\u5408  [Enter]"
     m_Metadata:
@@ -135,11 +127,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "\u51FA\u52D5\u6B8B\u308A\n<size=145%><b>{4}\u56DE</b></size>"
+    m_Localized: "出動残り  <b>{4}回</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "\u51FA\u52D5\u6B8B\u308A\n<size=145%><b>{4}\u56DE</b></size>"
+    m_Localized: "出動残り  <b>{4}回</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -147,19 +139,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049848
-    m_Localized: "\u6B21\u306E\u5224\u8AAD [Enter]"
+    m_Localized: "次の写真を取得  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
     m_Localized: "\u635C\u67FB\u73ED\u6D3E\u9063  [Enter]"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049858
-    m_Localized: "{0}\u533A\u57DF\u3078\u51FA\u52D5\u9858\u3044\u307E\u3059\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049859
-    m_Localized: "{0}\u533A\u57DF\u4E86\u89E3\u3002\u635C\u67FB\u73ED\u304C\u51FA\u52D5\u3057\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
@@ -191,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
-    m_Localized: "\u5019\u88DC\u3092\u9078\u629E"
+    m_Localized: "<size=16><color=#414754>捜索先を選択してください。</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619522
@@ -199,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619521
-    m_Localized: "\u5199\u771F {0:00}    \uFF0F    \u8ABF\u67FB\u8A18\u9332"
+    m_Localized: "現場記録 {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619520

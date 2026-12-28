@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800200
+    m_Localized: "更衣室のロッカー"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800201
+    m_Localized: "通路の両側にロッカーが隙間なく並んでいる。\n\n大勢が同時に着替える場所らしい。施設ごとの勤務人数を照合したい。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800202
+    m_Localized: "つり上げられた船"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800203
+    m_Localized: "クレーンに船がつられ、真下の地面がぬれている。\n\n水から引き上げた直後かもしれない。川沿いで船を陸に上げられる施設を探そう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800204
+    m_Localized: "並んだボンベ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800205
+    m_Localized: "酸素とアセチレンのボンベが並んでいる。\n\n金属の切断や溶接に使う組み合わせだ。各施設の作業記録を確認しよう。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855486
     m_Localized: "\u9001\u4FE1\u5143\u3000\u672C\u90E8\u6307\u4EE4\u5BA4\n\u4EF6\u540D\u3000\u65B0\u898F\u62C5\u5F53\u901A\u77E5\uFF0F[date]\n\n\u4E8B\u4EF6\u3092\u5272\u308A\u5F53\u3066\u307E\u3057\u305F\u3002\n\u30E1\u30C3\u30BB\u30F3\u30B8\u30E3\u30FC\u3067\u30AB\u30F3\u30FB\u30E8\u30F3\u30B9\u306B\u8FD4\u4FE1\u3057\u3001\u5F15\u304D\u7D99\u3044\u3067\u304F\u3060\u3055\u3044\u3002\n\u8CC7\u6599\u306E\u6301\u3061\u51FA\u3057\u306F\u7981\u6B62\u3067\u3059\u3002"
     m_Metadata:
@@ -33,18 +57,6 @@ MonoBehaviour:
   - m_Id: 4090855502
     m_Localized: "[\u5F37\u884C\u72AF\u7B2C2\u73ED] \u5C0F\u5305\u8ABF\u67FB\n\n\u53D7\u9818\u3000[date]
       [time]\n\u5DEE\u51FA\u4EBA\u3000\u8A18\u8F09\u306A\u3057\n\u6307\u7D0B\u3000\u691C\u51FA\u306A\u3057\n\n\u767A\u9001\u5834\u6240\u306F\u7279\u5B9A\u3067\u304D\u305A\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049729
-    m_Localized: "\u6C34\u6676\u4F53\u306E\u30B9\u30AD\u30E3\u30F3\u304C\u7D42\u308F\u308A\u307E\u3057\u305F\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Localized: "\u9451\u8B58_\u6240\u898B\u66F8.txt"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Localized: "[\u73FE\u5834\u9451\u8B58\u73ED] \u4E8B\u4EF602-0111\n\n\u5C0F\u5305\u306E\u4EBA\u773C\u3002\u6C34\u6676\u4F53\u30B9\u30AD\u30E3\u30F3\u5B8C\u4E86\u3002\nDNA\u63A1\u53D6\u6E08\u307F\u3002\u4E00\u81F4\u8A18\u9332\u306A\u3057\u3002\n\n\u907A\u4F53\u767A\u898B\u5F8C\u306B\u7167\u5408\u4E88\u5B9A\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049758
@@ -337,11 +349,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: "2\u4EA4\u4EE3\u300130\u4EBA\uFF0F\u65C5\u5BA2\u8F38\u9001\u3001\u8239\u8236\u4FDD\u7BA1"
+    m_Localized: "2\u4EA4\u4EE3\u300130\u4EBA\uFF0F\u8239\u4F53\u5F15\u304D\u4E0A\u3052\u3001\u5857\u88C5"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
-    m_Localized: "\u5DDD\u8FBA\u306E\u904A\u89A7\u8239\u4E57\u308A\u5834"
+    m_Localized: "\u5DDD\u8FBA\u306E\u8239\u8236\u5857\u88C5\u5DE5\u5834"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
@@ -377,7 +389,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "\u756A\u53F7<pos=43>\u65BD\u8A2D\u540D<pos=210>\u4F5C\u696D\u5185\u5BB9<pos=397>\u52E4\u52D9<pos=473>\u4EBA\u6570<pos=528>\u533A\u57DF"
+    m_Localized: "番号<pos=49>施設名<pos=218>作業内容<pos=400>勤務<pos=480>人数"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530
@@ -388,28 +400,16 @@ MonoBehaviour:
     m_Localized: "Enter   \u5168\u6587\u8868\u793A"
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: "\u8AB0\u3067\u3059\u304B\uFF1F\n\u3053\u3053\u306F\u5F93\u696D\u54E1\u3057\u304B\u5165\u308C\u306A\u3044\u306E\u306B\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: "\u7686\u5E30\u3063\u305F\u306E\u304B\u3002\u9759\u304B\u3059\u304E\u308B\u3002\n\u4ECA\u3001\u8DB3\u97F3\u304C\u3057\u305F\u306E\u306B\u3002"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: "\u4ECA\u65E5\u3092\u4E57\u308A\u5207\u308C\u3070\u4F11\u307F\u3060\u3002\n\u3082\u3046\u5C11\u3057\u5EA7\u3063\u3066\u3044\u3088\u3046\u3002"
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
-    m_Localized: "\u5727\u529B\u8A08\u306E\u91DD\u304C\u9707\u3048\u308B\u3002\n\u6A2A\u306B\u306F\u7126\u3052\u305F\u624B\u888B\u304C\u3042\u308B\u3002"
+    m_Localized: "\u30AC\u30B9\u30DC\u30F3\u30D9\u304C\u4E8C\u672C\u4E26\u3093\u3067\u3044\u308B\u3002\n\u9178\u7D20\u3068\u30A2\u30BB\u30C1\u30EC\u30F3\u306F\u4E3B\u306B\u91D1\u5C5E\u3092\u52A0\u5DE5\u3059\u308B\u3068\u304D\u4E00\u7DD2\u306B\u4F7F\u308F\u308C\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: "\u592A\u3044\u7DB1\u304C\u3074\u3093\u3068\u5F35\u308B\u3002\n\u5E8A\u306F\u306C\u308C\u3001\u751F\u81ED\u3044\u3002"
+    m_Localized: "\u30AF\u30EC\u30FC\u30F3\u306B\u8239\u304C\u540A\u3089\u308C\u3066\u3044\u308B\u3002\n\u6C34\u304B\u3089\u5F15\u304D\u63DA\u3052\u305F\u3070\u304B\u308A\u306A\u306E\u304B\u3001\u5E8A\u304C\u307E\u3060\u6FE1\u308C\u3066\u3044\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: "\u66F4\u8863\u5BA4\u304C\u898B\u3048\u308B\u3002\u670D\u3092\u5165\u308C\u308B\u30ED\u30C3\u30AB\u30FC\u3068\u3001\u5EA7\u308C\u308B\u9577\u6905\u5B50\u304C\u3042\u308B\u3002\n\u88AB\u5BB3\u8005\u306F\u4ED5\u4E8B\u4E2D\u3001\u5C02\u7528\u306E\u4F5C\u696D\u7740\u3092\u7740\u308B\u3088\u3046\u3060\u3002"
+    m_Localized: "\u66F4\u8863\u5BA4\u306E\u4E21\u5074\u306B\u3001\u30ED\u30C3\u30AB\u30FC\u304C\u304E\u3063\u3057\u308A\u3068\u4E26\u3093\u3067\u3044\u308B\u3002\n\u88AB\u5BB3\u8005\u306F\u5927\u52E2\u306E\u540C\u50DA\u3068\u4E00\u7DD2\u306B\u50CD\u3044\u3066\u3044\u305F\u3088\u3046\u3060\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
@@ -418,6 +418,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776958976
     m_Localized: "\u5019\u88DC\u304C\u591A\u3059\u304E\u307E\u3059\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871687909376
+    m_Localized: "\u6240\u6301\u54C1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852416
+    m_Localized: "\u6240\u6301\u54C1\u60C5\u5831"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852417
+    m_Localized: "\u8868\u3092\u898B\u308B"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852418
+    m_Localized: "\u88CF\u3092\u898B\u308B"
     m_Metadata:
       m_Items: []
   references:

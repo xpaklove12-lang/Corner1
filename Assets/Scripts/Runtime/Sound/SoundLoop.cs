@@ -28,18 +28,12 @@ namespace EyeMaze
         OfficeComputer,
         /// <summary>수사실 형광등의 떨림</summary>
         OfficeLight,
-        /// <summary>판독 장비의 낮은 웅웅거림</summary>
-        ScopeMachineLow,
-        /// <summary>판독 장비의 높은 떨림</summary>
-        ScopeMachineHigh,
-        /// <summary>판독 화면의 유리 울림</summary>
-        ScopeGlass,
         /// <summary>수사실에서 판독 화면 안에 있는 동안의 음악</summary>
-        InvestigationMusic,
-        /// <summary>판독 화면에 깔리는 데이터 흐름 소리</summary>
-        ScopeData,
+        // 저장된 번호가 바뀌지 않게 지운 신호의 번호는 비워 둔다.
+        InvestigationMusic = 14,
         /// <summary>수사실에서 판독 화면 밖에 있는 동안의 음악</summary>
-        OfficeMusic,
+        // 저장된 번호가 바뀌지 않게 지운 신호의 번호는 비워 둔다.
+        OfficeMusic = 16,
         /// <summary>수사실에 음악 대신 깔리는 낮은 지속음</summary>
         OfficeDrone,
         /// <summary>수사실 낮은 지속음 밑에 겹치는 더 낮은 울림</summary>
@@ -68,5 +62,7 @@ namespace EyeMaze
         OfficeCity,
         /// <summary>왼쪽 앞 벽 바깥의 배관으로 물이 흘러내리는 소리. 긴 무음 사이에 가끔 난다</summary>
         OfficePipe,
+        /// <summary>옵토그래퍼의 냉각 팬이 도는 소리. 팬이 빨라지고 느려지는 만큼 크기와 높낮이가 바뀐다</summary>
+        DeviceFan,
     }
 }

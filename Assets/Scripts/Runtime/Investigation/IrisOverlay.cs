@@ -17,12 +17,18 @@ namespace EyeMaze
         [Header("색깔 렌즈")]
         [Tooltip("유리구슬 모양 렌즈의 반지름")]
         [SerializeField, Min(0.01f)] private float _marbleRadius = 0.064f;
+        [Tooltip("눈 가운데에 놓이는 반반 렌즈의 반지름")]
+        [SerializeField, Range(0.05f, 0.25f)] private float _coreRadius = 0.095f;
 
         [Header("전자 광선")]
         [SerializeField, Range(0.003f, 0.016f)] private float _beamWidth = 0.005f;
         [SerializeField, Min(0.1f)] private float _pulseSpeed = 0.34f;
         [SerializeField, Range(0f, 0.14f)] private float _contactRadius = 0.061f;
         [SerializeField, Range(0f, 1f)] private float _beamIntensity = 0.67f;
+        [Tooltip("표적에 닿지 않은 빛의 진하기. 닿은 빛을 1로 본다.")]
+        [SerializeField, Range(0.1f, 1f)] private float _missIntensity = 0.75f;
+        [Tooltip("표적에 닿은 빛의 굵기. 닿지 않은 빛을 1로 본다.")]
+        [SerializeField, Range(1f, 4f)] private float _hitWidth = 1.8f;
         private float _nextPulse;
 
         [Header("풀린 뒤 모이는 빛")]
@@ -81,10 +87,13 @@ namespace EyeMaze
             if (_dial == null || _gather.Done(_dial)) return;
             _painter.PrismRadius = _prismRadius;
             _painter.MarbleRadius = _marbleRadius;
+            _painter.CoreRadius = _coreRadius;
             _painter.BeamWidth = _beamWidth;
             _painter.PulseSpeed = _pulseSpeed;
             _painter.ContactRadius = _contactRadius;
             _painter.BeamIntensity = _beamIntensity;
+            _painter.MissIntensity = _missIntensity;
+            _painter.HitWidth = _hitWidth;
             _painter.Begin(mesh, Radius, Time.unscaledTime);
             _painter.Draw(_dial, _dial.Selected);
             _gather.Draw(mesh, _dial, Radius);

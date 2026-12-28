@@ -44,6 +44,8 @@ namespace EyeMaze
 
         [Header("눈 고르기")]
         [SerializeField] private CaseSwitch _switch;
+        [Tooltip("수사 사진 창에서만 연결한다. 공유 지도 대조 중에는 사진 주인의 탭을 강조한다.")]
+        [SerializeField] private PhotoInvestigation _photos;
         [Tooltip("그날의 눈 순서대로 놓은 단추")]
         [SerializeField] private Tab[] _tabs;
         [SerializeField] private Color _plainText = Color.black;
@@ -84,7 +86,10 @@ namespace EyeMaze
             for (int i = 0; i < _tabs.Length; i++)
             {
                 if (count > 1 && i < count)
-                    _tabs[i].Show(_switch.NameOf(i), _switch.StageOf(i), i == _switch.Index, usable, _plainText, _pickedText);
+                {
+                    bool chosen = _photos != null ? _photos.ShowsCase(i) : i == _switch.Index;
+                    _tabs[i].Show(_switch.NameOf(i), _switch.StageOf(i), chosen, usable, _plainText, _pickedText);
+                }
                 else _tabs[i].Hide();
             }
         }

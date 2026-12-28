@@ -15,6 +15,30 @@ MonoBehaviour:
   m_TableCollectionName: Case02
   m_TableCollectionNameGuidString: 4f41a4536f374bdfa76f018acc6505df
   m_Entries:
+  - m_Id: 6542196800206
+    m_Key: case02.report.192128703377408.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800207
+    m_Key: case02.report.192128703377408.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800208
+    m_Key: case02.report.192128741126144.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800209
+    m_Key: case02.report.192128741126144.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800210
+    m_Key: case02.report.192128741126145.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800211
+    m_Key: case02.report.192128741126145.body
+    m_Metadata:
+      m_Items: []
   - m_Id: 56524472692736
     m_Key: day2.case.date
     m_Metadata:
@@ -81,18 +105,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 192128741126145
     m_Key: day2.case_lock.survey2
-    m_Metadata:
-      m_Items: []
-  - m_Id: 192128741126146
-    m_Key: day2.case_lock.voice0
-    m_Metadata:
-      m_Items: []
-  - m_Id: 192128741126147
-    m_Key: day2.case_lock.voice1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 192128741126148
-    m_Key: day2.case_lock.voice2
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797569
@@ -361,14 +373,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904142
     m_Key: day2.case.field.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904143
-    m_Key: day2.case.lab.hello
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433904144
-    m_Key: day2.case.lab.body
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145

@@ -88,6 +88,8 @@ namespace EyeMaze
         private float _hintLeft;
         // 옵션 창이 열려 현장 소리를 멈춰 둔 상태인지
         private bool _soundHeld;
+        // 게임 창을 벗어난 시간
+        private readonly AwayTime _awayTime = new AwayTime();
 
         /// <summary>화면이 어두워지기 시작한 뒤 다시 다 밝아질 때까지 참이다</summary>
         public bool IsPlaying => _phase != Phase.Idle;
@@ -106,7 +108,8 @@ namespace EyeMaze
             if (OptionsWindow.BlocksInput) return;
             if (_phase == Phase.Idle) return;
             if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
-            float dt = Time.unscaledDeltaTime;
+            // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
+            float dt = _awayTime.DeltaTime();
             _time += dt;
             if (_phase != Phase.Return && ReadSkip(dt))
             {
@@ -138,6 +141,8 @@ namespace EyeMaze
             }
         }
 
+        void OnApplicationPause(bool paused) => _awayTime.SetPaused(paused);
+
         void OnDisable()
         {
             if (_phase == Phase.Idle) return;
@@ -161,6 +166,7 @@ namespace EyeMaze
             _hintLeft = 0f;
             _hintLabel.text = _hintText.GetLocalizedString();
             _soundHeld = false;
+            _awayTime.Clear();
             _group.alpha = 0f;
             _group.blocksRaycasts = true;
             Enter(Phase.Darken);

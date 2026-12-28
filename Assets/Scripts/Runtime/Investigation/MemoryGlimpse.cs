@@ -18,6 +18,7 @@ namespace EyeMaze
         private static readonly int Blur = Shader.PropertyToID("_Blur");
         private static readonly int Glare = Shader.PropertyToID("_Glare");
         private const float LONGEST_STEP = .05f;
+        private const int NO_LINE = -1;
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textGlimpseSkip;
@@ -36,15 +37,6 @@ namespace EyeMaze
         [SerializeField] private GlimpseGaze _gaze = new GlimpseGaze();
 
         [Header("글")]
-        [SerializeField] private TMP_Text _voice;
-        [Tooltip("마음의 소리가 나올 때 광경을 덮는 어둠. 광경의 자식으로 둔다")]
-        [SerializeField] private Image _shade;
-        [SerializeField, Range(0f, 1f)] private float _shadeOpacity = 0.7f;
-        [Tooltip("마음의 소리가 떠다니는 폭. 원 밖으로 나가지 않게 줄어든다")]
-        [SerializeField] private Vector2 _driftRange = new Vector2(70f, 85f);
-        [SerializeField, Min(0f)] private float _driftSpeed = 0.22f;
-        [Tooltip("조사 글이 시작된 뒤 마음의 소리의 진하기")]
-        [SerializeField, Range(0f, 1f)] private float _fadedVoice = 0.75f;
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _hint;
         [Tooltip("사진을 열 수 있게 되면 안내 글이 이 색과 원래 색 사이를 천천히 오간다")]
@@ -64,21 +56,11 @@ namespace EyeMaze
 
         [Header("연출 시간")]
         [SerializeField, Min(0.01f)] private float _darkSeconds = 0.5f;
-        [Tooltip("볼 곳을 다 본 뒤 마음의 소리가 나오기까지의 시간")]
-        [SerializeField, Min(0f)] private float _voiceDelay = 1.6f;
-        [SerializeField, Min(0.01f)] private float _letterSeconds = 0.09f;
-        [Tooltip("마음의 소리 하나가 다 나온 뒤 머무는 시간")]
-        [SerializeField, Min(0f)] private float _voiceHoldSeconds = 1.6f;
-        [Tooltip("하나가 사라지고 다음 글이 나오기까지의 시간")]
-        [SerializeField, Min(0f)] private float _voiceGapSeconds = 0.3f;
-        [Tooltip("마음의 소리가 모두 한 번씩 나온 뒤 조사 글이 나오기까지의 시간")]
-        [SerializeField, Min(0f)] private float _surveyDelay = 0.9f;
         [SerializeField, Min(0.01f)] private float _surveyLetterSeconds = 0.04f;
         [Tooltip("조사 글의 글자 하나가 옅게 나타나 다 진해지는 시간")]
         [SerializeField, Min(0.01f)] private float _surveySoakSeconds = 0.25f;
         [Tooltip("조사 글의 한 줄이 끝나고 다음 줄이 나오기까지 쉬는 시간")]
         [SerializeField, Min(0f)] private float _surveyLinePause = 0.3f;
-        [SerializeField, Min(0.01f)] private float _fadeSeconds = 0.4f;
 
         // 광경을 숫자로 바꿔 사진 창으로 넘기는 시간 추가
         [Header("사진 창으로 넘기는 시간")]
@@ -104,23 +86,21 @@ namespace EyeMaze
         private Material _material;
         private Material _darkMaterial;
         private Texture2D _rimTexture;
-        private Vector2 _homePosition;
         private Vector2 _hintPosition;
-        private Vector2 _homeSize;
-        private Vector2 _voiceSize;
-        private string[] _lines;
-        private int _line;
-        private float _lineElapsed;
-        private float _lineSeed;
         private float _surveyAt;
         private float _surveySeconds;
         private int _surveyShown;
+        [SerializeField, Min(0f), Tooltip("첫 사진의 조사 글이 나온 뒤 단말로 넘어가기까지의 시간(초)")]
+        private float _firstPhotoHold = 1.5f;
+        private bool _firstPhoto;
+        // 지금 적히는 조사 글의 줄과 적는 소리가 나고 있는 줄
+        private int _surveyLine = NO_LINE;
+        private int _soundedLine = NO_LINE;
         private float _elapsed;
         private bool _leaving;
         private float _left;
         private float _leftDark;
 
-        private float VoiceAt => _gaze.EndsAt + _voiceDelay;
         private float ReadyAt => _surveyAt + _surveySeconds;
 
         internal bool IsPlaying => gameObject.activeSelf;
@@ -139,8 +119,6 @@ namespace EyeMaze
             _photo.material = _material;
             _darkMaterial = new Material(_dark.material);
             _dark.material = _darkMaterial;
-            _homePosition = _photo.rectTransform.localPosition;
-            _homeSize = _photo.rectTransform.rect.size;
             DrawRim();
         }
 
@@ -151,8 +129,12 @@ namespace EyeMaze
             Destroy(_rimTexture);
         }
 
-        // 어떻게 닫히든 바탕 소리가 작은 채로 남지 않게 한다.
-        void OnDisable() => GameSound.HushLoops(1f, _soundReturnSeconds);
+        // 어떻게 닫히든 바탕 소리가 작은 채로, 적는 소리가 켜진 채로 남지 않게 한다.
+        void OnDisable()
+        {
+            GameSound.HushLoops(1f, _soundReturnSeconds);
+            SoundWriting(NO_LINE);
+        }
 
         void Update()
         {
@@ -162,31 +144,24 @@ namespace EyeMaze
                 return;
             }
             if (!Holding) return;
+            if (OptionsWindow.BlocksInput) return;
             _elapsed += Time.unscaledDeltaTime;
-            _lineElapsed += Time.unscaledDeltaTime;
             if (GameInputManager.TryConsumeConfirm()) Continue();
+            else if (_firstPhoto && _elapsed >= ReadyAt + _firstPhotoHold) Release();
             Show();
         }
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
-        /// <summary>한 줄에 하나씩 적힌 마음의 소리 voice와 조사 글 survey, 차례로 볼 곳 looks로 연출을 처음부터 시작한다. voice가 비었으면 볼 곳을 다 본 뒤 조사 글만 보여 준다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
-        internal void Play(string voice, string survey, CaseDay.Look[] looks)
+        /// <summary>조사 글 survey와 차례로 볼 곳 looks로 연출을 처음부터 시작한다. 볼 곳을 다 본 뒤에 조사 글을 적는다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
+        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto)
         {
+            _firstPhoto = firstPhoto;
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
-            _lines = voice.Length > 0 ? voice.Split('\n') : System.Array.Empty<string>();
             _survey.text = survey;
             _gaze.Begin(looks, WindowView(), _darkSeconds);
-            _surveyAt = VoiceAt + _surveyDelay - _voiceHoldSeconds - _fadeSeconds - _voiceGapSeconds;
-            foreach (string line in _lines) _surveyAt += line.Length * _letterSeconds + _voiceHoldSeconds + _fadeSeconds + _voiceGapSeconds;
-            if (_lines.Length > 0) Speak(0, VoiceAt);
-            else
-            {
-                // 마음의 소리가 없으면 볼 곳을 다 본 뒤에 조사 글을 적는다.
-                _voice.text = "";
-                _surveyAt = _gaze.EndsAt;
-            }
+            _surveyAt = _gaze.EndsAt;
             _leaving = false;
             PhotoDigits.Clear(_material);
             _digits.Find(looks, new Vector2(_photo.color.r, _photo.color.g));
@@ -210,12 +185,7 @@ namespace EyeMaze
         private void Continue()
         {
             if (!Holding) return;
-            if (_elapsed < ReadyAt)
-            {
-                _elapsed = ReadyAt;
-                // 글이 나오기 전에 넘겼으면 마음의 소리도 기다리지 않고 시작한다.
-                _lineElapsed = Mathf.Max(0f, _lineElapsed);
-            }
+            if (_elapsed < ReadyAt) _elapsed = ReadyAt;
             else Release();
         }
 
@@ -236,6 +206,7 @@ namespace EyeMaze
             _leftDark = _dark.color.a;
             // 글이 다 나오기 전에 넘기면 나온 글자까지만 남긴 채 사라지게 한다.
             _survey.maxVisibleCharacters = _surveyShown;
+            SoundWriting(NO_LINE);
         }
 
         /// <summary>연출을 끝내고 화면에서 감춘다.</summary>
@@ -246,58 +217,20 @@ namespace EyeMaze
             gameObject.SetActive(false);
         }
 
-        /// <summary>지난 시간에 맞춰 어둠과 시선, 두 글에서 보이는 글자와 안내를 바꾼다.</summary>
+        /// <summary>지난 시간에 맞춰 어둠과 시선, 조사 글에서 보이는 글자와 안내를 바꾼다.</summary>
         private void Show()
         {
             SetAlpha(_dark, _elapsed / _darkSeconds);
             _photo.gameObject.SetActive(_elapsed > _darkSeconds);
             _gaze.Move(_elapsed);
             ShowGaze();
-            if (_lines.Length > 0)
-            {
-                DriftVoice();
-                ShowVoice();
-            }
-            // 광경을 어둡게 하는 것은 그 위에 마음의 소리가 떠 있을 때만 필요하다.
-            SetAlpha(_shade, _lines.Length == 0 ? 0f : _shadeOpacity * Mathf.Clamp01((_elapsed - VoiceAt) / _fadeSeconds));
             _survey.alpha = 1f;
             SoakSurvey(_elapsed - _surveyAt);
+            SoundWriting(_surveyLine);
             // 새 안내가 떠오르는 동안 전체를 밝히고 그 밝기로 둔다.
             _hint.color = Color.Lerp(_hintWaiting, _hintReady, HintArrived(_elapsed - ReadyAt));
             ShowHint();
         }
-
-        /// <summary>지금의 마음의 소리를 한 글자씩 보여 주고, 머문 뒤 사라지면 다음 글로 바꾼다. 글이 하나뿐이면 계속 둔다.</summary>
-        private void ShowVoice()
-        {
-            float leaveAt = _voice.text.Length * _letterSeconds + _voiceHoldSeconds;
-            if (_lines.Length > 1 && _lineElapsed >= leaveAt + _fadeSeconds) Speak((_line + 1) % _lines.Length, _voiceGapSeconds);
-            float left = _lines.Length > 1 ? 1f - Mathf.Clamp01((_lineElapsed - leaveAt) / _fadeSeconds) : 1f;
-            _voice.alpha = left * Mathf.Lerp(1f, _fadedVoice, (_elapsed - _surveyAt) / _fadeSeconds);
-            _voice.maxVisibleCharacters = Letters(_lineElapsed, _letterSeconds);
-        }
-
-        /// <summary>line번째 마음의 소리를 wait초 뒤에 시작한다. 앞의 글에서 멀리 떨어진 자리를 골라 떠오르게 한다.</summary>
-        private void Speak(int line, float wait)
-        {
-            Vector2 last = _voice.rectTransform.localPosition;
-            _line = line;
-            _lineElapsed = -wait;
-            _voice.text = _lines[line];
-            _voiceSize = _voice.GetPreferredValues(_lines[line]);
-            float farthest = -1f;
-            for (int i = 0; i < 6; i++)
-            {
-                float seed = Random.value * 100f;
-                float distance = (VoicePlace(seed) - last).sqrMagnitude;
-                if (distance <= farthest) continue;
-                farthest = distance;
-                _lineSeed = seed;
-            }
-        }
-
-        /// <summary>글이 나오기 시작한 뒤 elapsed초가 지났고 글자당 seconds가 걸릴 때 보일 글자 수를 반환한다.</summary>
-        private static int Letters(float elapsed, float seconds) => Mathf.Max(0, Mathf.CeilToInt(elapsed / seconds));
 
         /// <summary>지난 시간에 맞춰 본 곳부터 광경을 0과 1로 덮고 어둠에 잠기게 한 뒤, 모니터의 사진 칸부터 드러낸다. 사진이 다 되살아나면 끝낸다.</summary>
         private void ShowLeaving()
@@ -317,10 +250,7 @@ namespace EyeMaze
                 ShowWindow(revealed);
             }
             else ShowDigits();
-            DriftVoice();
             float text = Mathf.GammaToLinearSpace(1f - PhotoDigits.Rise(0f, _textLeaveSeconds, _left));
-            _voice.alpha = Mathf.Min(_voice.alpha, text);
-            SetAlpha(_shade, Mathf.Min(_shade.color.a, text));
             _survey.alpha = _hint.alpha = text;
             // 안내가 바뀌는 도중에 넘겨도 사라지던 글자가 되살아나지 않게 한다.
             ShowHint();
@@ -436,7 +366,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>조사 글이 나오기 시작한 뒤 elapsed초가 지났을 때의 글자를 왼쪽부터 옅게 스며 나오게 그리고, 나온 글자 수를 _surveyShown에 저장한다. 글이 모두 진해지기까지 걸리는 시간을 반환한다.</summary>
+        /// <summary>조사 글이 나오기 시작한 뒤 elapsed초가 지났을 때의 글자를 왼쪽부터 옅게 스며 나오게 그리고, 나온 글자 수를 _surveyShown에, 지금 적히는 줄을 _surveyLine에 저장한다. 글이 모두 진해지기까지 걸리는 시간을 반환한다.</summary>
         private float SoakSurvey(float elapsed)
         {
             TMP_TextInfo info = _survey.textInfo;
@@ -444,11 +374,17 @@ namespace EyeMaze
             _survey.ForceMeshUpdate();
             float at = 0f;
             _surveyShown = 0;
+            _surveyLine = NO_LINE;
             for (int i = 0; i < info.characterCount; i++)
             {
                 TMP_CharacterInfo letter = info.characterInfo[i];
                 if (i > 0 && letter.lineNumber != info.characterInfo[i - 1].lineNumber) at += _surveyLinePause;
-                if (elapsed > at) _surveyShown = i + 1;
+                if (elapsed > at)
+                {
+                    _surveyShown = i + 1;
+                    // 줄 사이에 쉬는 동안과 다 적힌 뒤에는 적히는 줄이 없다.
+                    _surveyLine = elapsed <= at + _surveyLetterSeconds ? letter.lineNumber : NO_LINE;
+                }
                 float alpha = Mathf.SmoothStep(0f, 1f, (elapsed - at) / _surveySoakSeconds);
                 at += _surveyLetterSeconds;
                 FadeLetter(info, letter, alpha);
@@ -457,31 +393,13 @@ namespace EyeMaze
             return at + _surveySoakSeconds;
         }
 
-        /// <summary>마음의 소리를 둥근 광경 안에서 천천히 떠다니게 한다.</summary>
-        private void DriftVoice() => _voice.rectTransform.localPosition = VoicePlace(_lineSeed);
-
-        /// <summary>시작값 seed의 길을 따라 지금 글이 있을 자리를 반환한다. 글의 네 귀퉁이가 원을 넘지 않게 자리를 줄인다.</summary>
-        private Vector2 VoicePlace(float seed)
+        /// <summary>조사 글의 line번째 줄이 적히기 시작하면 적는 소리를 내고, 그 줄이 끝나거나 다른 줄로 넘어가면 끊는다. 소리를 내고 있는 줄을 _soundedLine에 저장한다.</summary>
+        private void SoundWriting(int line)
         {
-            // 가장자리의 점무늬에 글이 겹치지 않도록 원을 조금 작게 본다.
-            float radius = _homeSize.y * 0.5f * 0.9f;
-            Vector2 half = _voiceSize * 0.5f;
-            Vector2 offset = Vector2.Scale(Noise(seed, Time.unscaledTime * _driftSpeed, 40f), _driftRange);
-            float highest = Mathf.Sqrt(Mathf.Max(0f, radius * radius - half.x * half.x)) - half.y;
-            offset.y = Mathf.Clamp(offset.y, -Mathf.Max(0f, highest), Mathf.Max(0f, highest));
-            float reach = Mathf.Abs(offset.y) + half.y;
-            float widest = Mathf.Max(0f, Mathf.Sqrt(Mathf.Max(0f, radius * radius - reach * reach)) - half.x);
-            offset.x = Mathf.Clamp(offset.x, -widest, widest);
-            return _homePosition + offset;
-        }
-
-        /// <summary>시작값 seed, 시각 time, 갈래 channel로 -1에서 1 사이를 부드럽게 오가는 불규칙한 값 두 개를 반환한다.</summary>
-        private static Vector2 Noise(float seed, float time, float channel)
-        {
-            // 정수 자리에서는 값이 멈춰 있을 수 있어 비스듬히 지나가며 읽는다.
-            float x = Mathf.PerlinNoise(seed + time, channel + 0.37f + time * 0.31f) - 0.5f;
-            float y = Mathf.PerlinNoise(seed + time, channel + 10.37f + time * 0.31f) - 0.5f;
-            return Vector2.ClampMagnitude(new Vector2(x, y) * 2.8f, 1f);
+            if (line == _soundedLine) return;
+            if (_soundedLine != NO_LINE) GameSound.Stop(SoundCue.SurveyWrite);
+            if (line != NO_LINE) GameSound.Play(SoundCue.SurveyWrite);
+            _soundedLine = line;
         }
 
         /// <summary>그림 graphic의 불투명도만 alpha로 바꾼다.</summary>
@@ -510,7 +428,7 @@ namespace EyeMaze
             _rimTexture.Apply(false);
             _rim.texture = _rimTexture;
             // 흰 텍스처에 어둠의 색을 입혀야 뒤의 어둠과 경계 없이 이어진다.
-            _rim.color = _shade.color = _dark.color;
+            _rim.color = _dark.color;
             SetAlpha(_rim, 1f);
         }
     }

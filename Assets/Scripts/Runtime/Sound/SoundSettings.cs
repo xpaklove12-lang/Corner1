@@ -48,6 +48,9 @@ namespace EyeMaze
             [SerializeField] private EventReference _softEvent;
             [Tooltip("낼 때마다 음높이를 이 비율 안에서 조금씩 바꾼다. 같은 소리가 연달아 날 때 기계음처럼 들리지 않게 한다. 0이면 바꾸지 않는다")]
             [SerializeField, Range(0f, 0.1f)] private float _pitchSpread;
+            // 한 이벤트에 이어 붙인 여러 벌을 번갈아 낸다.
+            [Tooltip("소리를 내기 시작할 자리(초). 여러 개면 낼 때마다 다음 자리에서 시작한다. 비우면 늘 처음부터 낸다")]
+            [SerializeField] private float[] _startSeconds = new float[0];
 
             public SoundCue Cue => _cue;
             public EventReference Event => _event;
@@ -62,6 +65,7 @@ namespace EyeMaze
             public float SoftGapSeconds => _softGapSeconds;
             public EventReference SoftEvent => _softEvent;
             public float PitchSpread => _pitchSpread;
+            public float[] StartSeconds => _startSeconds;
 
             /// <summary>
             /// 신호만 정하고 이벤트는 비운 칸을 만든다.

@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800200
+    m_Localized: "Rows of lockers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800201
+    m_Localized: "Lockers line both sides of the aisle.\n\nSeveral people could change here at once. Compare staffing levels at each site."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800202
+    m_Localized: "A boat on the crane"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800203
+    m_Localized: "A boat hangs from a crane. The ground below is wet.\n\nIt may have just left the water. Check which riverside sites can lift boats ashore."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800204
+    m_Localized: "Two gas cylinders"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800205
+    m_Localized: "Oxygen and acetylene cylinders stand side by side.\n\nThe gases are used together to cut or weld metal. Check the work listed for each site."
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855486
     m_Localized: 'From   Operations
 
@@ -54,27 +78,6 @@ MonoBehaviour:
 
 
       Origin unknown.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049729
-    m_Localized: Lens scan complete.
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049730
-    m_Localized: Forensic_Findings.txt
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049731
-    m_Localized: '[Forensics] Case 02-0111
-
-
-      Human eye in parcel. Lens scanned.
-
-      DNA
-      collected. No match.
-
-
-      Compare once the body is found.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049758
@@ -397,11 +400,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619544
-    m_Localized: 2 shifts, 30 staff / Passengers, boat storage
+    m_Localized: 2 shifts, 30 staff / Ship lifts, painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619543
-    m_Localized: Riverside Pier
+    m_Localized: Riverside Ship Painting
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
@@ -437,7 +440,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "No.<pos=43>Facility<pos=210>Work<pos=397>Shift<pos=473>Staff<pos=528>Area"
+    m_Localized: "No.<pos=49>Facility<pos=218>Work<pos=400>Shift<pos=480>Staff"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530
@@ -448,42 +451,16 @@ MonoBehaviour:
     m_Localized: Enter   Show all
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619528
-    m_Localized: 'Who are you?
-
-      This area is staff only.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619527
-    m_Localized: 'Is everyone gone? It''s so quiet.
-
-      I just heard footsteps.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 10220912619526
-    m_Localized: 'After today I get a break.
-
-      I''ll sit a little longer.'
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
-    m_Localized: 'The pressure gauge needle trembles.
-
-      A scorched glove hangs
-      beside it.'
+    m_Localized: "Two gas cylinders stand side by side.\nOxygen and acetylene are mostly used together for metalwork."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: 'A thick rope pulls taut.
-
-      The floor is wet. It smells fishy.'
+    m_Localized: "A boat hangs from a crane.\nThe floor is still wet, as if the boat was just lifted out of the water."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: 'A changing room with lockers and a long bench.
-
-      The victim
-      seems to wear separate work clothes on the job.'
+    m_Localized: "Lockers stand packed along both sides of the changing room.\nThe victim seems to have worked alongside many coworkers."
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
@@ -492,6 +469,22 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776958976
     m_Localized: Too many sites.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871687909376
+    m_Localized: "Items"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852416
+    m_Localized: Item Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852417
+    m_Localized: "View front"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 188871729852418
+    m_Localized: "View back"
     m_Metadata:
       m_Items: []
   references:

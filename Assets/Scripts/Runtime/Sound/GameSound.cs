@@ -168,6 +168,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 돌아가는 기계처럼 빠르기가 변하는 깔리는 소리를 지금 빠르기에 맞춘다. 꺼져 있으면 켜고, level이 0이면 줄여 끈다.
+        /// loop, level(음량 배율 0~1), pitch(높낮이 배율)를 사용하며, 재생 오브젝트의 깔리는 소리를 바꾼다.
+        /// </summary>
+        public static void DriveLoop(SoundLoop loop, float level, float pitch)
+        {
+            if (CanPlay && _player != null) _player.DriveLoop(loop, level, pitch);
+        }
+
+        /// <summary>
         /// 깔려 있는 소리를 소리 설정에 정한 단계별 배율로 줄여 두거나 원래 음량으로 되돌린다. 음량은 소리 설정에 정한 시간 동안 바뀐다.
         /// dim(줄여 두는 단계)을 사용하며, 재생 오브젝트의 깔리는 소리 음량을 바꾼다.
         /// </summary>

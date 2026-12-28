@@ -14,7 +14,7 @@ namespace EyeMaze
     [Serializable]
     internal sealed class DialogueCaseTimes
     {
-        internal static readonly string[] StageNames = { "사건 시작", "첫 판독", "파견", "시신 발견", "검안서 수신" };
+        internal static readonly string[] StageNames = { "사건 시작", "첫 판독", "파견", "시신 발견", "검안 정보 수신" };
 
         [Serializable]
         private sealed class Edit

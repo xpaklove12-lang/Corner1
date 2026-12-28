@@ -122,14 +122,6 @@ MonoBehaviour:
     m_Localized: "\uC218\uC0AC \uC0AC\uC9C4  /  \uC5F4\uB78C"
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049788
-    m_Localized: "2\uBC30 \uD655\uB300"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049789
-    m_Localized: "\uC6D0\uB798 \uD06C\uAE30"
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049790
     m_Localized: "\uC9C0\uB3C4 \uB300\uC870  [Enter]"
     m_Metadata:
@@ -139,11 +131,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "\uB0A8\uC740 \uCD9C\uB3D9\n<size=145%><b>{4}\uD68C</b></size>"
+    m_Localized: "남은 출동  <b>{4}회</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "\uB0A8\uC740 \uCD9C\uB3D9\n<size=145%><b>{4}\uD68C</b></size>"
+    m_Localized: "남은 출동  <b>{4}회</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -151,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049848
-    m_Localized: "\uB2E4\uC74C \uD310\uB3C5  [Enter]"
+    m_Localized: "다음 사진 가져오기  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
@@ -159,15 +151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
-    m_Localized: "\uD6C4\uBCF4 \uC120\uD0DD \uD544\uC694"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049858
-    m_Localized: "{0} \uAD6C\uC5ED\uC73C\uB85C \uCD9C\uB3D9 \uBC14\uB78D\uB2C8\uB2E4."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049859
-    m_Localized: "{0} \uAD6C\uC5ED \uD655\uC778. \uC218\uC0AC\uD300\uC774 \uCD9C\uB3D9\uD569\uB2C8\uB2E4."
+    m_Localized: "<size=16><color=#414754>수색할 시설을 선택하세요.</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
@@ -206,7 +190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619521
-    m_Localized: "\uC0AC\uC9C4 {0:00}    /    \uC870\uC0AC \uAE30\uB85D"
+    m_Localized: "현장 기록 {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619520

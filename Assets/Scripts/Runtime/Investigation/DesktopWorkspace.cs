@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>수사 단말의 작업 영역을 화면 비율에 맞추면서 창과 작업 표시줄을 함께 확대한다.</summary>
+    /// <summary>수사 단말의 작업 영역을 모니터 크기와 설정된 여백에 맞춘다.</summary>
     public sealed class DesktopWorkspace : MonoBehaviour
     {
         [Header("작업 영역")]
@@ -18,6 +18,7 @@ namespace EyeMaze
         private bool _fitting;
 
         internal Button BackgroundButton => _backgroundButton;
+        internal Rect Area => _desktop.rect;
 
         void OnEnable()
         {
