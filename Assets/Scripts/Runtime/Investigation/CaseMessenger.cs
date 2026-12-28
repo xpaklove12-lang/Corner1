@@ -503,10 +503,16 @@ namespace EyeMaze
                     _desktop.Alert.Hide();
                     return;
                 }
+                // 앞 줄을 모두 읽고 메신저를 벗어났으면 이어서 온 줄을 다시 알린다.
+                if (thread.Unread == 1) alerted = false;
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
                 if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;
-                _desktop.Alert.Show(index, sender);
+                _desktop.Alert.Show(index, sender, () =>
+                {
+                    string[] lines = LinesOf(day, time, key, district);
+                    return lines[Mathf.Min(row, lines.Length - 1)];
+                });
             }, () =>
             {
                 thread.Pending--;
@@ -514,12 +520,18 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣은 현재 언어의 글을 줄마다 나눠 반환한다.</summary>
+        private static string[] LinesOf(CaseDay day, System.DateTime time, LocalizedString key, string district)
         {
             string text = day.Text(key, time);
             if (district != null) text = string.Format(text, district);
-            string[] lines = text.Split('\n');
+            return text.Split('\n');
+        }
+
+        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        {
+            string[] lines = LinesOf(day, time, key, district);
             if (row >= lines.Length) return "";
             string sender = contact.GetLocalizedString();
             string result = CaseChatLog.Incoming(sender, lines[row]);

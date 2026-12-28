@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 247266474307584
-    m_Localized: '{0} sent a message.'
+    m_Localized: "{0} says"
     m_Metadata:
       m_Items: []
   references:

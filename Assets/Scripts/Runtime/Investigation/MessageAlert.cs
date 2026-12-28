@@ -15,6 +15,9 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [Tooltip("프리팹에 놓인 자리가 다 올라왔을 때의 자리다")]
         [SerializeField] private RectTransform _window;
+        [Tooltip("보낸 사람을 적는 제목 줄")]
+        [SerializeField] private TMP_Text _title;
+        [Tooltip("방금 온 글 한 줄을 적는 칸. 넘치면 글자 설정대로 끝을 줄인다")]
         [SerializeField] private TMP_Text _message;
         [Tooltip("다 올라온 뒤 저절로 내려가기까지의 시간(초)")]
         [SerializeField, Min(.5f)] private float _seconds = 6f;
@@ -23,6 +26,7 @@ namespace EyeMaze
         private Vector2 _rest;
         private int _contact;
         private LocalizedString _sender;
+        private System.Func<string> _line;
         private float _left;
         private float _raised;
 
@@ -42,21 +46,24 @@ namespace EyeMaze
             _rest = _window.anchoredPosition;
         }
 
-        /// <summary>연락처 번호 contact와 이름 문구 sender를 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다.</summary>
-        internal void Show(int contact, LocalizedString sender)
+        /// <summary>연락처 번호 contact와 이름 문구 sender, 방금 온 줄을 현재 언어로 돌려주는 line을 기억해 알림에 표시하고 남은 시간을 처음으로 돌린다.</summary>
+        internal void Show(int contact, LocalizedString sender, System.Func<string> line)
         {
             _contact = contact;
             _sender = sender;
+            _line = line;
             RefreshLanguage();
             _left = _seconds;
             Place();
             _window.gameObject.SetActive(true);
         }
 
-        /// <summary>표시 중인 알림의 발신자와 안내 문구를 현재 언어로 다시 적고 남은 시간은 유지한다.</summary>
+        /// <summary>표시 중인 알림의 제목에 발신자를, 아래에 온 줄을 현재 언어로 다시 적고 남은 시간은 유지한다.</summary>
         internal void RefreshLanguage()
         {
-            if (_sender != null) _message.text = string.Format(_textAlert.GetLocalizedString(), _sender.GetLocalizedString());
+            if (_sender == null) return;
+            _title.text = string.Format(_textAlert.GetLocalizedString(), _sender.GetLocalizedString());
+            _message.text = _line();
         }
 
         void Update()
