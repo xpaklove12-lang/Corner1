@@ -85,6 +85,8 @@ namespace EyeMaze
         internal string District => _candidates.Block;
         internal bool Searching => _candidates.Searching;
         internal bool Mapping => _workspace.activeSelf;
+        /// <summary>사진 묶음이 아니라 출동 기록을 보고 있는지</summary>
+        internal bool ShowsRecord => _index < 0;
         internal int Slot => _route.CurrentSlot;
 
         void Awake()

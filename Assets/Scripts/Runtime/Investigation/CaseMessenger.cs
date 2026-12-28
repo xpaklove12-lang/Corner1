@@ -78,6 +78,8 @@ namespace EyeMaze
         private int _revealFrame = -1;
         // 파일을 받는 동안 알림을 누르면 끝난 뒤에 열 대화를 기억한다.
         private int _requested = -1;
+        // 지도마다 출동 보고가 대화에 남긴 글. 다시 하기를 누르면 이 글만 지운다.
+        private readonly CaseStates<List<System.Func<string>>> _reportLines = new CaseStates<List<System.Func<string>>>();
 
         [Header("소지품 연락")]
         [Tooltip("조건을 갖춘 명단 검색이 끝난 뒤 다음 연락이 오기까지의 시간(초)")]
@@ -335,6 +337,16 @@ namespace EyeMaze
         {
             _report.gameObject.SetActive(false);
             _log.SetBottomInset(_readingInset);
+        // 출동 보고가 남긴 글만 대화에서 지우는 메서드 추가
+        /// <summary>지금 지도의 출동 보고로 주고받은 글을 모두 지우고 그 앞의 대화를 마지막 줄까지 다시 표시한다.</summary>
+        internal void EraseReport()
+        {
+            List<System.Func<string>> lines = _reportLines.Of(_reader.MapCase);
+            foreach (Conversation thread in _threads) thread.Messages.RemoveAll(lines.Contains);
+            lines.Clear();
+            _log.Show(Current.Messages, true);
+        }
+
             RefreshContacts();
         }
 
@@ -461,16 +473,18 @@ namespace EyeMaze
         {
             CaseDay day = _reader.Day;
             System.DateTime time = _reader.ApplyCue(day, cue);
-            Append(() => CaseChatLog.Outgoing(district == null ? day.Text(key, time) : string.Format(day.Text(key, time), district, photos)));
+            System.Func<string> message = () => CaseChatLog.Outgoing(district == null ? day.Text(key, time) : string.Format(day.Text(key, time), district, photos));
+            Append(message);
+            if (InBriefing) _reportLines.Of(_reader.MapCase).Add(message);
         }
 
         /// <summary>현재 상대의 대사 key와 구역 district, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
         internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null, string cue = null) =>
-            ReceiveLines(_contact, key, _reader.Day, complete, district, cue: cue);
+            ReceiveLines(_contact, key, _reader.Day, complete, district, cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
 
-        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 district를 기록하고 complete를 호출한다.</summary>
+        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 district를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다.</summary>
         private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null,
-            System.Func<bool> canStart = null, string cue = null)
+            System.Func<bool> canStart = null, string cue = null, List<System.Func<string>> report = null)
         {
             Conversation thread = _threads[index];
             string contact = _contacts[index];
@@ -486,7 +500,9 @@ namespace EyeMaze
             {
                 int row = delivered++;
                 if (row == 0) time = _reader.ApplyCue(day, cue);
-                thread.Messages.Add(() => RenderIncoming(day, time, sender, key, district, row, row == last));
+                System.Func<string> message = () => RenderIncoming(day, time, sender, key, district, row, row == last);
+                thread.Messages.Add(message);
+                report?.Add(message);
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
                 if (Current == thread && InFront) return;

@@ -120,6 +120,7 @@ namespace EyeMaze
             _district = district;
             _step = Step.Check;
             gameObject.SetActive(true);
+            _reader.KeepReportTime();
             _messenger.AppendReply(_textOperationReport, _district, ClockCue.REPORT, _reader.MapPhotoCount);
             if (_reconsidered.Remove(_reader.MapCase)) AskDeploy();
             else Analyst(_textOperationCheck, ClockCue.CHECK, () => Prompt(Step.Check, _textOperationAgree, _textOperationSend));
@@ -262,11 +263,11 @@ namespace EyeMaze
             _messenger.EndReport();
         }
 
-        /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다.</summary>
+        /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다. 수사에서 제외된 뒤이면 첫 보고부터 주고받은 글도 지운다.</summary>
         private void ReturnToPhotos()
         {
             _messenger.EndReport();
-            _reader.Reopen();
+            if (_reader.Reopen()) _messenger.EraseReport();
         }
     }
 }

@@ -25,10 +25,15 @@ namespace EyeMaze
         [SerializeField] private bool _autoCompare;
         [SerializeField, Min(0f)] private float _iconWidth = 100f;
         [SerializeField, Min(0f)] private float _gap = 10f;
+        [Tooltip("창 세 개를 놓을 때 왼쪽 위아래 두 창이 차지하는 너비의 비율")]
+        [SerializeField, Range(0.3f, 0.7f)] private float _leftShare = 0.545f;
+        [Tooltip("함께 보이는 창의 수. 넘으면 가장 오래 앞에 오지 않은 창이 작업 표시줄로 내려간다")]
+        [SerializeField, Min(2)] private int _mostWindows = 4;
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
         private bool _comparing;
 
         internal Button Button => _button;
+        internal int MostWindows => _mostWindows;
 
         void OnEnable()
         {
@@ -98,6 +103,13 @@ namespace EyeMaze
                 return;
             }
 
+            // 세 창은 왼쪽 둘과 오른쪽 하나로 놓는다.
+            if (visible.Length == 3)
+            {
+                ArrangeThree(visible);
+                return;
+            }
+
             // 가로가 긴 창이 많아 다섯 개와 여섯 개는 두 열로 읽는 편이 본문이 크게 보인다.
             int columns = Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
             int rows = (visible.Length + columns - 1) / columns;
@@ -139,6 +151,39 @@ namespace EyeMaze
                 }
                 top -= height + _gap;
             }
+        }
+
+        /// <summary>
+        /// 보이는 창 셋 visible에서 글을 읽는 창 하나를 오른쪽에 길게 놓고 나머지 둘을 왼쪽 위아래에 놓는다.
+        /// 글을 읽는 창이 없으면 배치 순서의 마지막 창을 오른쪽에 놓는다. 세 창의 자리와 배율을 바꾼다.
+        /// </summary>
+        private void ArrangeThree(DesktopResizer[] visible)
+        {
+            DesktopResizer right = visible.LastOrDefault(window => window.ForReading);
+            if (right == null) right = visible[^1];
+            // 왼쪽에서도 글을 읽는 창을 아래에 두어 사진이 늘 위에 놓이게 한다.
+            DesktopResizer[] left = visible.Where(window => window != right).OrderBy(window => window.ForReading).ToArray();
+
+            Rect area = _workspace.Area;
+            Rect free = Rect.MinMaxRect(area.xMin + _iconWidth, area.yMin + _taskbar.rect.height + _gap, area.xMax - _gap, area.yMax - _gap);
+            float width = (free.width - _gap) * _leftShare;
+            // 왼쪽 두 창의 높이는 저마다의 비율로 나누고, 남는 높이는 글을 더 보여 줄 수 있는 아래 창에 준다.
+            float upper = HeightAt(left[0], width);
+            float spare = free.height - _gap - upper - HeightAt(left[1], width);
+            if (left[0].ForReading == left[1].ForReading) upper += spare * 0.5f;
+            FitWindow(left[0], new Rect(free.xMin, free.yMax - upper, width, upper));
+            FitWindow(left[1], new Rect(free.xMin, free.yMin, width, free.height - _gap - upper));
+            FitWindow(right, new Rect(free.xMin + width + _gap, free.yMin, free.width - width - _gap, free.height));
+        }
+
+        /// <summary>창 window를 최소 크기의 비율 그대로 너비 width에 맞췄을 때의 높이를 반환한다.</summary>
+        private static float HeightAt(DesktopResizer window, float width) => window.MinimumSize.y / window.MinimumSize.x * width;
+
+        /// <summary>창 window를 칸 cell에 맞춘다. 칸이 창의 최소 크기보다 작으면 창의 배율을 줄인다.</summary>
+        private static void FitWindow(DesktopResizer window, Rect cell)
+        {
+            Vector2 minimum = window.MinimumSize;
+            window.FitCell(cell, Mathf.Min(1f, cell.width / minimum.x, cell.height / minimum.y));
         }
     }
 }

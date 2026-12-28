@@ -928,6 +928,7 @@ MonoBehaviour:
   _window: {fileID: 5484156797710972917}
   _minimumSize: {x: 750, y: 480}
   _content: {fileID: 0}
+  _forReading: 1
   _inside: 5
   _corner: 18
   _grip: 22
