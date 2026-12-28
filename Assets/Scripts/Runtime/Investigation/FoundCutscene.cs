@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -191,6 +192,8 @@ namespace EyeMaze
             _awayTime.Clear();
             _group.alpha = 0f;
             _group.blocksRaycasts = true;
+            // 뒤에 가려진 단추나 글 칸이 선택된 채 남아 Enter와 글자를 받지 않게 선택을 푼다.
+            EventSystem.current.SetSelectedGameObject(null);
             Enter(Phase.Darken);
         }
 
