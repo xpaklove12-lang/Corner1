@@ -323,7 +323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000077
-    m_Localized: "Tends patients at Seongun Hospital. Left the hospital at night. Daughter reported."
+    m_Localized: "Tends patients at Jeongnim Hospital. Left the hospital at night. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
@@ -379,7 +379,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000105
-    m_Localized: "A small note is taped to it.\n\"Check the name again before the injection\""
+    m_Localized: "It has a clip for fastening to clothes."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000106
