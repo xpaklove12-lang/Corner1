@@ -35,7 +35,7 @@
 
 ## 어떻게 만드나
 
-- `CaseDayOctagon`을 복사한 `Assets/Data/CaseDay04.asset`에서 판, 사건 번호(02-0115), 날짜(2002년 1월 14일), 전화번호부만 바꾼다. `CaseCalendar`에는 넣지 않는다.
+- `CaseDayOctagon`을 복사한 `Assets/Data/CaseDay04.asset`에서 판, 사건 번호(02-0115), 날짜(2002년 1월 14일)만 바꾼다. `CaseCalendar`에는 넣지 않는다.
 - 재생해 보려면 `CaseCalendar`의 Trial Day에 넣고, 확인이 끝나면 비운다.
 - 주의: 가운데 구슬이 있는 판에서는 고리 위 반반 구슬의 안쪽 색이 결과에 영향을 주지 않는다. 들어가며 물든 색을 가운데 구슬이 덮는다.
 

@@ -767,7 +767,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.5, y: 0.66}
+      - _center: {x: 0.5, y: 0.62}
         _size: 0.62
         _pullSeconds: 0
         _closeSeconds: 0
@@ -776,7 +776,7 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 0.75
         _holdSeconds: 0.85
-      - _center: {x: 0.233, y: 0.299}
+      - _center: {x: 0.365, y: 0.215}
         _size: 0.3
         _pullSeconds: 0
         _closeSeconds: 0.1
@@ -785,15 +785,6 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0.35
         _holdSeconds: 0.9
-      - _center: {x: 0.6, y: 0.18}
-        _size: 0.28
-        _pullSeconds: 0
-        _closeSeconds: 0.23
-        _shutSeconds: 0.23
-        _openSeconds: 0.42
-        _focusSeconds: 0.4
-        _glare: 0.35
-        _holdSeconds: 1
       - _center: {x: 0.5, y: 0.5}
         _size: 1
         _pullSeconds: 1.4
@@ -825,8 +816,8 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.257, y: 0.28}
-        _size: 0.5
+      - _center: {x: 0.24, y: 0.42}
+        _size: 0.55
         _pullSeconds: 0
         _closeSeconds: 0
         _shutSeconds: 0
@@ -834,8 +825,8 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 0.6
         _holdSeconds: 0.85
-      - _center: {x: 0.597, y: 0.39}
-        _size: 0.6
+      - _center: {x: 0.55, y: 0.25}
+        _size: 0.5
         _pullSeconds: 0
         _closeSeconds: 0.17
         _shutSeconds: 0.15
@@ -874,8 +865,8 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.386, y: 0.655}
-        _size: 0.32
+      - _center: {x: 0.53, y: 0.80}
+        _size: 0.4
         _pullSeconds: 0
         _closeSeconds: 0
         _shutSeconds: 0
@@ -883,8 +874,8 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 1.1
         _holdSeconds: 0.9
-      - _center: {x: 0.24, y: 0.845}
-        _size: 0.31
+      - _center: {x: 0.555, y: 0.47}
+        _size: 0.32
         _pullSeconds: 0
         _closeSeconds: 0.23
         _shutSeconds: 0.23
@@ -1070,7 +1061,65 @@ MonoBehaviour:
       m_LocalVariables: []
     _front: {fileID: 2800000, guid: 4cb50c86503842e8a370140b0d8aa4e7, type: 3}
     _back: {fileID: 2800000, guid: c3dafe70667a472684fe306f794a6ccc, type: 3}
-  _apps: 3
+  - _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000100
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _frontNote:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000101
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _backNote:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000102
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _front: {fileID: 2800000, guid: 42d2dda9325e4758b7d19661de95b4f6, type: 3}
+    _back: {fileID: 2800000, guid: 13e463f69db246eea26fcff1afb26e6f, type: 3}
+  - _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000103
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _frontNote:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000104
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _backNote:
+      m_TableReference:
+        m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableEntryReference:
+        m_KeyId: 613100000000105
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _front: {fileID: 2800000, guid: 3f27f7bf134b42d6a8ee2613fa8f2621, type: 3}
+    _back: {fileID: 2800000, guid: ba78ecd7f1a0413181ad404ebe6470f9, type: 3}
+  _apps: 2
   references:
     version: 2
     RefIds: []

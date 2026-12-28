@@ -51,11 +51,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086
-    m_Localized: "Sending the forensic findings.\nShe was clutching a scrap of paper in her hand.\nBlood has soaked through it. I'll send a photo once we recover the text."
+    m_Localized: "Sending the forensic findings.\nAll her coat pockets were empty.\nWe're still examining the clothes underneath."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000087
-    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 50\u201357 (tooth wear)\nEst. death   Jan 13, around 19:00\nCause   Ligature strangulation (homicide)\nWrists   Bound; other marks obscured\nRight knee   Old scar\nNeck   No other marks\nHand   Clutching a scrap of paper\nCoat   All pockets empty"
+    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 32\u201339 (tooth wear)\nEst. death   Jan 13, around 10:00\nCause   Ligature strangulation (homicide)\nWrists   Bound; other marks obscured\nAbdomen   Stitch scar, lower right (old surgery)\nNeck   No other marks\nCoat   All pockets empty\nBelongings   Under examination"
     m_Metadata:
       m_Items: []
   references:
