@@ -879,7 +879,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000007
-    m_Localized: "Closest match: {0}"
+    m_Localized: "Closest match: {0} ({2} of {1} features)"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000008
@@ -928,6 +928,18 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000019
     m_Localized: Scan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000020
+    m_Localized: "Comparing: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000021
+    m_Localized: "Match"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000022
+    m_Localized: "Differs"
     m_Metadata:
       m_Items: []
   references:

@@ -21,7 +21,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textGuide;
         [Tooltip("몽타주를 완성하고 조회하기 전의 안내")]
         [SerializeField] private LocalizedString _textReady;
-        [Tooltip("{0}은 조회한 사람의 이름")]
+        [Tooltip("{0}은 조회한 사람의 이름, {1}은 부위의 수, {2}는 몽타주와 같은 부위의 수")]
         [SerializeField] private LocalizedString _textPicked;
         [Tooltip("조회한 사람이 이미 무관한 것으로 밝혀졌을 때의 안내")]
         [SerializeField] private LocalizedString _textLastChance;
@@ -52,6 +52,8 @@ namespace EyeMaze
         [SerializeField] private Button _revise;
 
         [Header("조회 결과")]
+        [Tooltip("몽타주를 부위마다 대조해 후보를 줄여 가는 과정")]
+        [SerializeField] private WantedLookup _lookup;
         [Tooltip("조회한 사람의 얼굴과 글. 조회하기 전에는 숨긴다")]
         [SerializeField] private CanvasGroup _result;
         [SerializeField] private WantedFace _face;
@@ -89,6 +91,7 @@ namespace EyeMaze
         {
             _photo.Finished += Refresh;
             _slide.Arrived += Refresh;
+            _lookup.Finished += Refresh;
             Loc.LanguageChanged += Refresh;
             Refresh();
         }
@@ -97,6 +100,7 @@ namespace EyeMaze
         {
             _photo.Finished -= Refresh;
             _slide.Arrived -= Refresh;
+            _lookup.Finished -= Refresh;
             Loc.LanguageChanged -= Refresh;
         }
 
@@ -106,11 +110,13 @@ namespace EyeMaze
         /// <summary>부위 순서 feature의 칸을 이전 부위로 바꾼다.</summary>
         public void PreviousPart(int feature) => ChangePart(feature, -1);
 
-        /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾고, 사진을 치워 몽타주와 나란히 보인다.</summary>
+        /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾고, 사진을 치운 뒤 대조 과정을 거쳐 몽타주와 나란히 보인다.</summary>
         public void Search()
         {
             _found = _list.Closest(_parts);
             _slide.Show(true);
+            _lookup.Begin(_parts, _found);
+            GameSound.Play(SoundCue.LookupStart);
             Refresh();
         }
 
@@ -119,6 +125,7 @@ namespace EyeMaze
         {
             _found = NONE;
             _slide.Show(false);
+            _lookup.Clear();
             Refresh();
         }
 
@@ -168,6 +175,7 @@ namespace EyeMaze
             _waiting = false;
             _band.ResetPlace();
             _slide.ResetPlace();
+            _lookup.Clear();
             if (isActiveAndEnabled) Refresh();
         }
 
@@ -180,19 +188,21 @@ namespace EyeMaze
             bool usable = _photo.Ready && !_waiting && !Solved;
             bool complete = _parts.All(part => part > 0);
             bool cleared = _cleared.Contains(_found);
-            // 칸을 미는 동안에는 조회 결과를 숨기고, 자리를 잡은 뒤에 보인다.
-            bool shown = _found != NONE && _slide.Settled;
+            // 칸을 미는 동안에는 조회 결과를 숨기고, 자리를 잡으면 대조하는 얼굴을, 대조가 끝나면 찾은 사람을 보인다.
+            bool settled = _found != NONE && _slide.Settled;
+            bool shown = settled && !_lookup.Running;
             // 스캔 단추를 눌러 확대와 가공을 마치기 전에는 스캔하거나 몽타주를 맞출 수 없으므로 안내를 비워 둔다.
             _notes.text = _photo.Ready ? _textNotes.GetLocalizedString() : string.Empty;
             _montage.Show(_list, _parts);
             foreach (Button arrow in _arrows) arrow.interactable = usable;
             _search.interactable = usable && complete && _found == NONE;
             _revise.interactable = usable && shown;
+            _result.gameObject.SetActive(settled);
             ShowResult(shown, cleared);
             _status.text = !_photo.Ready || _found != NONE && !shown ? string.Empty
                 : Solved ? _textDone.GetLocalizedString()
                 : cleared ? _textLastChance.GetLocalizedString()
-                : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found))
+                : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found), _parts.Length, _lookup.SameCount)
                 : (complete ? _textReady : _textGuide).GetLocalizedString();
             bool dayOver = Solved && _identity.DayOver;
             _report.gameObject.SetActive(!dayOver);
@@ -200,14 +210,14 @@ namespace EyeMaze
             _finishDay.SetActive(dayOver);
         }
 
-        /// <summary>shown이 참이면 조회한 사람의 얼굴과 신상을 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>
+        /// <summary>shown이 참이면 조회한 사람의 얼굴과 신상, 부위마다의 일치 표시를 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>
         private void ShowResult(bool shown, bool cleared)
         {
-            _result.gameObject.SetActive(shown);
             _stamp.SetActive(shown && cleared);
+            _result.alpha = shown && cleared ? _clearedAlpha : 1f;
             if (!shown) return;
             WantedList.Suspect suspect = _list.Suspects[_found];
-            _result.alpha = cleared ? _clearedAlpha : 1f;
+            _lookup.ShowMarks();
             _face.Show(_list, suspect.Parts);
             _name.text = NameOf(_found);
             _record.text = string.Format(_textRecord.GetLocalizedString(), suspect.Age, suspect.Charge.GetLocalizedString());

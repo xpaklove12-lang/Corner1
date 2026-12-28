@@ -863,6 +863,18 @@ MonoBehaviour:
     m_Key: case.wanted.scan
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000020
+    m_Key: case.wanted.searching
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000021
+    m_Key: case.wanted.same
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000022
+    m_Key: case.wanted.differs
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
