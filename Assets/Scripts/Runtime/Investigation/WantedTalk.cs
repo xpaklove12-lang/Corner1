@@ -61,6 +61,7 @@ namespace EyeMaze
         {
             Active = true;
             Receive();
+            // 알림에 곧 받을 첫 말을 함께 넘긴다.
             if (!_messenger.ViewingPartner) _messenger.AnnouncePartner(_sent < Exchanges.Length ? Exchanges[_sent].Message : _reader.Today.DocumentOf(CaseFile.WANTED).Message);
         }
 
