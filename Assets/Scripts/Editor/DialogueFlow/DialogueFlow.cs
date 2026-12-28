@@ -178,17 +178,11 @@ namespace EyeMaze
         private void Dispatch()
         {
             _stage = CaseStage.FirstReading;
-            Operation("후보 구역 보고  ·  재보고 시 대기로 직행", "Begin", "Report", ClockCue.REPORT);
+            Operation("후보 구역 보고", "Begin", "Report", ClockCue.REPORT);
             int start = _parent;
-            Branch("첫 보고");
-            Operation("강연수  ·  구역 확인", "Begin", "Check", ClockCue.CHECK);
-            int check = _parent;
-            Operation("수사관  ·  동의", "Advance", "Agree", ClockCue.AGREE);
             Operation("현장팀 대기  ·  출동 여부 확인", "AskDeploy", "Standby", ClockCue.STANDBY);
             int standby = _parent;
-            _rows[start].Link = standby;
             Branch("재검토");
-            _rows[check].Link = _parent;
             Operation("지도 복귀 → 재보고  ·  기회 유지", "Reconsider", "Reconsider", ClockCue.RECONSIDER);
             _rows[_parent].Link = start;
             _stage = CaseStage.Dispatch;

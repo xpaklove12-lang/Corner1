@@ -26,14 +26,6 @@ MonoBehaviour:
     m_Localized: "사진 {1}장 대조 완료. 수색 요청 장소는 {0}입니다."
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049861
-    m_Localized: "{0} 확인했습니다.\n그곳을 지목한 근거는 뭡니까?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049862
-    m_Localized: "사진에서 알아낸 조건에 모두 맞는 시설입니다."
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049863
     m_Localized: "현장팀이 대기 중입니다.\n{0}에 출동시킬까요?"
     m_Metadata:
