@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: "Ward 3. Lost contact after a night shift. Father reported."
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -219,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000051
-    m_Localized: "Ward 5. Lost contact after a night shift. Coworker reported."
+    m_Localized: "Baeksong Hospital. Lost contact after a night shift. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000052
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000053
-    m_Localized: "Ward 3. Lost contact after overnight call. Mother reported."
+    m_Localized: "Seongun Hospital. Lost contact after overnight call. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000054
@@ -243,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
@@ -251,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: "Ward 5. Lost contact after a night shift. Husband reported."
+    m_Localized: "Jeongnim Hospital. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -259,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: "Ward 3. Lost contact after a night shift. Older sister reported."
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -283,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000067
-    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
+    m_Localized: "Haeon Hospital. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000068
@@ -307,7 +307,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000073
-    m_Localized: "Ward 3. Lost contact after a night shift. Son reported."
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000074
@@ -315,7 +315,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000075
-    m_Localized: "Ward 3. Lost contact after a night shift. Older brother reported."
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000076
@@ -323,7 +323,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000077
-    m_Localized: "Tends patients in Ward 3. Left the hospital at night. Daughter reported."
+    m_Localized: "Tends patients at Seongun Hospital. Left the hospital at night. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
@@ -331,7 +331,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000079
-    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
+    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000080
@@ -339,7 +339,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: "Ward 3. Lost contact after a night shift. Husband reported."
+    m_Localized: "Seongun Hospital. Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
@@ -375,7 +375,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000104
-    m_Localized: "\"Ward 3\"\nThe side with the name has broken off."
+    m_Localized: "\"Seongun Hospital\"\nThe side with the name has broken off."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000105
