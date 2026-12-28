@@ -27,7 +27,7 @@ namespace EyeMaze
         internal float ContactRadius { get; set; } = 0.061f;
         internal float BeamIntensity { get; set; } = 0.67f;
         /// <summary>표적에 닿지 않은 빛의 진하기. 닿은 빛을 1로 본다.</summary>
-        internal float MissIntensity { get; set; } = 0.5f;
+        internal float MissIntensity { get; set; } = 0.75f;
         /// <summary>표적에 닿은 빛의 굵기. 닿지 않은 빛을 1로 본다.</summary>
         internal float HitWidth { get; set; } = 1.8f;
 
