@@ -256,10 +256,6 @@ MonoBehaviour:
     m_Key: case.identity.taken
     m_Metadata:
       m_Items: []
-  - m_Id: 86240878030848
-    m_Key: case.identity.few
-    m_Metadata:
-      m_Items: []
   - m_Id: 264792596443136
     m_Key: case.identity.rejected
     m_Metadata:

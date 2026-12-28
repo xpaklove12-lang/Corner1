@@ -368,7 +368,7 @@ namespace EyeMaze
             if (file.Id == CaseFile.SENT) Expect(_inboxNotices.Of(BelongingsCase(file.Case)), _inboxDelay);
         }
 
-        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
+        /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
             CaseDay day = BelongingsCase(searched);

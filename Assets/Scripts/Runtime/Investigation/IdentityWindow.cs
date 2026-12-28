@@ -81,8 +81,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityGuide;
         [SerializeField] private LocalizedString _textIdentityNone;
         [SerializeField] private LocalizedString _textIdentityMany;
-        [Tooltip("고른 조건이 모자랄 때의 안내. {0}은 골라야 하는 최소 가짓수")]
-        [SerializeField] private LocalizedString _textIdentityFew;
         [SerializeField] private LocalizedString _textIdentityPick;
         [SerializeField] private LocalizedString _textIdentityWait;
         [SerializeField] private LocalizedString _textIdentityDone;
@@ -251,18 +249,15 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾸고, 조건을 갖췄으면 메신저에 알린다.</summary>
+        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾸고, 값을 하나라도 골랐으면 메신저에 알린다.</summary>
         public void Search()
         {
             ClearResult(_textIdentityNone);
             Now.Message = _textIdentityGuide;
-            int picked = 0;
-            foreach (int pick in Now.Picks) if (pick != NONE) picked++;
             for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
-            if (picked < Case.MinimumPicks) ClearResult(_textIdentityFew);
-            else if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
-            // 조건을 갖춘 검색이면 뒤늦게 나온 물건의 연락이 이어지게 한다.
-            if (picked >= Case.MinimumPicks) _messenger.NoteSearched(_calendar.Current);
+            if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
+            // 값을 고른 검색이면 뒤늦게 나온 물건의 연락이 이어지게 한다.
+            if (Array.Exists(Now.Picks, pick => pick != NONE)) _messenger.NoteSearched(_calendar.Current);
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
@@ -421,7 +416,7 @@ namespace EyeMaze
             _jobExtract.interactable = usable;
             _jobNotice.text = extractable || Now.JobsReady || Now.JobsShown > 0 ? "" : (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
             for (int i = 0; i < _rows.Length; i++) ShowRow(i, usable);
-            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : string.Format((_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString(), Case.MinimumPicks);
+            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : (_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString();
             _note.text = Now.Person == NONE ? "" : Case.NoteOf(Now.Person);
             for (int i = 0; i < _thumbnails.Length; i++)
             {
