@@ -60,11 +60,25 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>지도 기준 좌표로 블록과 간선도로, 강과 교량, 철길을 그린다.</summary>
+        /// <summary>지도 기준 좌표로 골목과 간선도로, 강과 교량, 철길을 그린다.</summary>
         private void DrawDistrict()
         {
-            for (int x = 7; x < 280; x += 18) Line(new Vector2(x, 0), new Vector2(x, 90), 2.2f, Street);
-            for (int y = 7; y < 90; y += 13) Line(new Vector2(0, y), new Vector2(280, y), 1.7f, Street);
+            // 강변과 철길 쪽 골목은 간선도로에서 갈라져 시설 사이로 이어진다.
+            Line(new Vector2(28, 0), new Vector2(70, 90), 1.7f, Street);
+            Line(new Vector2(0, 16), new Vector2(50, 16), 1.7f, Street);
+            Line(new Vector2(50, 16), new Vector2(91, 59), 1.7f, Street);
+            Line(new Vector2(50, 69), new Vector2(127, 29), 1.7f, Street);
+            Line(new Vector2(74, 23), new Vector2(74, 56), 1.7f, Street);
+            Line(new Vector2(91, 59), new Vector2(91, 90), 1.7f, Street);
+            Line(new Vector2(91, 59), new Vector2(156, 59), 1.7f, Street);
+            Line(new Vector2(147, 0), new Vector2(112, 90), 1.7f, Street);
+            Line(new Vector2(109, 10), new Vector2(196, 10), 1.7f, Street);
+            Line(new Vector2(138, 41), new Vector2(240, 41), 1.7f, Street);
+            Line(new Vector2(159, 64), new Vector2(181, 12), 1.7f, Street);
+            Line(new Vector2(183, 72), new Vector2(223, 0), 1.7f, Street);
+            Line(new Vector2(231, 90), new Vector2(243, 48), 1.7f, Street);
+            Line(new Vector2(219, 61), new Vector2(280, 77), 1.7f, Street);
+            Line(new Vector2(226, 26), new Vector2(280, 13), 1.7f, Street);
             Line(new Vector2(0, 76), new Vector2(96, 7), 4, Road);
             Line(new Vector2(100, 0), new Vector2(183, 89), 3, Street);
             Line(new Vector2(149, 1), new Vector2(278, 44), 3, Street);

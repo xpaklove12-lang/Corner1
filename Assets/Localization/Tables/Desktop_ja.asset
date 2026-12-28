@@ -18,6 +18,18 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800130
+    m_Localized: "写真の復元   {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800100
+    m_Localized: "捜査地図"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800101
+    m_Localized: "捜索候補"
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855477
     m_Localized: "\u30DE\u30A4PC"
     m_Metadata:
@@ -172,7 +184,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: "\u907A\u4F53\u767A\u898B\u533A\u57DF"
+    m_Localized: "遺体発見場所"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082

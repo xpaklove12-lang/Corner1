@@ -21,12 +21,11 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _restoreLabel;
 
         [Header("비교 영역")]
-        [Tooltip("창을 열거나 복원해서 두 개 이상 보이면 자동으로 나란히 놓는다")]
-        [SerializeField] private bool _autoCompare;
         [SerializeField, Min(0f)] private float _iconWidth = 100f;
         [SerializeField, Min(0f)] private float _gap = 10f;
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
-        private bool _comparing;
+        private (DesktopResizer photo, DesktopResizer map, DesktopResizer candidates) _evidence;
+        private DesktopResizer[] _compared = System.Array.Empty<DesktopResizer>();
 
         internal Button Button => _button;
 
@@ -42,64 +41,64 @@ namespace EyeMaze
         }
 
         /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
-        private void RefreshLabel() => _label.text = (_comparing ? _restoreLabel : _compareLabel).GetLocalizedString();
+        private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
 
-        /// <summary>단말의 전체 창 windows에서 크기 조절기를 찾아 창 전환과 무관한 배치 순서로 저장한다.</summary>
-        internal void Bind(IEnumerable<DesktopWindow> windows)
+        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억한다.</summary>
+        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map, DesktopWindow candidates)
         {
             foreach (DesktopWindow window in windows)
-                _windows.Add((window, window.GetComponentInChildren<DesktopResizer>(true)));
-        }
-
-        /// <summary>보이는 창 수 count와 열기 또는 복원 여부 opened에 따라 비교를 시작하거나 종료하고 비교 중에는 창을 다시 배치한다.</summary>
-        internal void WindowCountChanged(int count, bool opened)
-        {
-            if (!_comparing)
             {
-                if (_autoCompare && opened && count >= 2) Toggle();
-                return;
+                DesktopResizer resizer = window.GetComponentInChildren<DesktopResizer>(true);
+                _windows.Add((window, resizer));
+                if (window == photo) _evidence.photo = resizer;
+                else if (window == map) _evidence.map = resizer;
+                else if (window == candidates) _evidence.candidates = resizer;
             }
-
-            if (_autoCompare && count < 2) Toggle();
-            else Arrange();
         }
 
-        /// <summary>비교를 시작하면 숨은 창까지 현재 자리와 배율을 기억하고 보이는 창을 정리한다. 종료하면 모든 창을 복원한다.</summary>
+        /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리로 돌린다.</summary>
         internal void Toggle()
         {
-            _comparing = !_comparing;
-            if (_comparing)
+            if (_compared.Length > 0)
             {
-                foreach (var entry in _windows)
-                    entry.resizer.RememberFrame();
-                Arrange();
+                foreach (DesktopResizer window in _compared) window.RestoreFrame();
+                _compared = System.Array.Empty<DesktopResizer>();
             }
             else
             {
-                Restore();
+                var visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
+                if (visible.Length < 2) return;
+                _compared = visible.Where(window => window != _evidence.photo).ToArray();
+                foreach (DesktopResizer window in _compared) window.RememberFrame();
+                Arrange(_compared, visible.Contains(_evidence.photo));
             }
             RefreshLabel();
         }
 
-        /// <summary>각 창이 기억한 위치와 크기, 배율을 사용해 비교 전 배치를 복원한다.</summary>
-        private void Restore()
+        /// <summary>사진 창이 차지한 frame 양쪽 중 넓은 쪽을 골라 작업 영역 area에서 쓸 수 있는 자리를 반환한다.</summary>
+        private Rect BesidePhoto(Rect area, Rect frame)
         {
-            foreach (var entry in _windows)
-                entry.resizer.RestoreFrame();
+            float left = frame.xMin - area.xMin;
+            float right = area.xMax - frame.xMax;
+            // 사진을 화면 너비만큼 키운 경우 다른 창이 사라지지 않게 겹쳐 놓는다.
+            if (Mathf.Max(left, right) <= _gap * 2f) return area;
+            if (right >= left) area.xMin = frame.xMax + _gap;
+            else area.xMax = frame.xMin - _gap;
+            return area;
         }
 
-        /// <summary>아이콘과 작업 표시줄을 제외한 영역에 보이는 창을 배치하고 최소 크기가 들어가지 않으면 창만 같은 비율로 줄인다.</summary>
-        private void Arrange()
+        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 지도와 후보는 사진 옆에서 위아래로 나눈다.</summary>
+        private void Arrange(DesktopResizer[] visible, bool reading)
         {
-            DesktopResizer[] visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
-            if (visible.Length < 2)
-            {
-                Restore();
-                return;
-            }
+            Rect area = _workspace.Area;
+            area.xMin += _iconWidth;
+            area.xMax -= _gap;
+            area.yMin += _taskbar.rect.height + _gap;
+            area.yMax -= _gap;
+            if (reading) area = BesidePhoto(area, _evidence.photo.DesktopFrame);
 
-            // 가로가 긴 창이 많아 다섯 개와 여섯 개는 두 열로 읽는 편이 본문이 크게 보인다.
-            int columns = Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
+            bool stack = reading && (visible.Length <= 2 || (visible.Length == 3 && visible.Contains(_evidence.map) && visible.Contains(_evidence.candidates)));
+            int columns = stack ? 1 : Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
             int rows = (visible.Length + columns - 1) / columns;
             float[] widths = new float[columns];
             float[] heights = new float[rows];
@@ -110,31 +109,33 @@ namespace EyeMaze
                 heights[i / columns] = Mathf.Max(heights[i / columns], minimum.y);
             }
 
-            Rect area = _workspace.Area;
-            Vector2 available = new Vector2(area.width - _iconWidth - _gap * columns,
-                area.height - _taskbar.rect.height - _gap * (rows + 1));
+            Vector2 available = new Vector2(area.width - _gap * (columns - 1),
+                area.height - _gap * (rows - 1));
             Vector2 required = new Vector2(widths.Sum(), heights.Sum());
             float scale = Mathf.Min(1f, available.x / required.x, available.y / required.y);
             Vector2 extra = available - required * scale;
-            float top = area.yMax - _gap;
+            float top = area.yMax;
             if (rows == 1)
             {
                 float preferred = visible.Max(window => window.OriginalHeight) * scale;
                 float height = Mathf.Clamp(preferred, heights[0] * scale, available.y);
                 extra.y = height - heights[0] * scale;
-                top -= (available.y - height) * .5f;
+                if (reading && visible.Length == 1 && visible[0] == _evidence.map)
+                    top = Mathf.Clamp(_evidence.photo.DesktopFrame.yMax, area.yMin + height, _workspace.Area.yMax);
+                else top -= (available.y - height) * .5f;
             }
             for (int row = 0; row < rows; row++)
             {
-                float left = area.xMin + _iconWidth;
+                float left = area.xMin;
                 float height = heights[row] * scale + extra.y / rows;
                 int count = Mathf.Min(columns, visible.Length - row * columns);
                 for (int column = 0; column < count; column++)
                 {
                     int index = row * columns + column;
                     float width = widths[column] * scale + extra.x / columns;
-                    if (count == 1) left += (area.xMax - _gap - left - width) * .5f;
-                    visible[index].FitCell(new Rect(left, top - height, width, height), scale);
+                    if (count == 1) left += (area.xMax - left - width) * .5f;
+                    bool alignTop = reading && rows == 1 && visible[index] == _evidence.map;
+                    visible[index].FitCell(new Rect(left, top - height, width, height), scale, alignTop);
                     left += width + _gap;
                 }
                 top -= height + _gap;

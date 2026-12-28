@@ -80,7 +80,6 @@ namespace EyeMaze
         internal int CaseCount => _calendar.CaseCount;
         internal string Site => MapCase.Identity.Site;
         internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
-        internal int LastGroup => _voice.Collected.Count - 1;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
         // 어둠에서 드러나는 때부터 사진 창을 보고 있는지 알려 주는 프로퍼티 추가
@@ -90,12 +89,15 @@ namespace EyeMaze
         /// <summary>지금 보는 눈에 옵토그래퍼로 풀 판이 남아 있는지</summary>
         internal bool HasPlates => _switch.LensReady && !SiteFound && !HasAllPhotos(Day);
         internal string DisplayFlag => _browser.SelectedFlag;
-        internal int FileCount => _voice.Collected.Count + _fusion.Made.Count;
+        internal int FileCount => _voice.Collected.Count;
 
         void Awake()
         {
             Flags.LoadDefinitions(Day.Records);
         }
+
+        /// <summary>단말이 켜질 때 사진 창의 진행 단추를 연결해 판독기 전원이 꺼진 동안에도 빈 창을 닫을 수 있게 한다.</summary>
+        internal void BindPhotoAction() => _search.Advance.onClick.AddListener(Confirm);
 
         void Update()
         {
@@ -116,6 +118,26 @@ namespace EyeMaze
 
         /// <summary>책상이나 판독기에서 현재 수신 자료를 바탕 화면의 사진 창으로 연다.</summary>
         internal void OpenResult() => _desktop.OpenPhotos();
+
+        /// <summary>다른 창의 조사 내용을 유지하고 사진 일람에서 선택한 원본 창을 복원한다.</summary>
+        internal void OpenPhotoRecord() => _desktop.OpenPhotoRecord();
+
+        /// <summary>현재 사진과 선택한 단서를 유지하고 지도와 수색 후보 창을 다시 표시한다.</summary>
+        internal void OpenSearchWindows(bool results) => _desktop.OpenSearchWindows(results);
+
+        internal string MapTitle => _desktop.MapTitle;
+        internal bool MapVisible => _desktop.MapVisible;
+
+        /// <summary>현재 대조 범위 hint를 지도 창에 전달한다.</summary>
+        internal void ShowMapHint(string hint) => _desktop.ShowMapHint(hint);
+
+        /// <summary>검색을 마친 시점에 보고 있는 단말에서 후보 목록을 연다.</summary>
+        internal void ShowSearchResult() => _desktop.ShowSearchResult();
+
+        /// <summary>현재 보이는 지도와 후보 창에 맞춰 수사자료의 하단 조작을 갱신한다.</summary>
+        internal void RefreshPhotoActions() => _search.ShowActions(_desktop.MapVisible, _desktop.CandidatesVisible, _desktop.CandidatesTitle);
+
+        internal string ActionText => _action.text;
 
         /// <summary>수신 상태와 보관한 단서를 읽어 사진 창의 파일 탭, 상태 표시줄과 진행 단추를 복원한다. 떠난 뒤 새 기록이 없으면 보던 자리로 되돌린다. silent가 참이면 창 소리를 내지 않는다.</summary>
         internal void ShowFiles(bool silent = false)
@@ -141,6 +163,8 @@ namespace EyeMaze
             {
                 _body.text = "";
                 RestoreAction();
+                _search.ShowGroup(null);
+                return;
             }
             _search.Refresh();
         }
@@ -205,10 +229,6 @@ namespace EyeMaze
         /// <summary>사건 day에서 받은 사진 수를 반환한다.</summary>
         internal int PhotosOf(CaseDay day) => _cases.Of(day).Photos;
 
-        /// <summary>수집 순서 index로 조각이나 결론 파일의 식별자를 반환한다.</summary>
-        internal string FileAt(int index) => index < _voice.Collected.Count
-            ? _voice.Collected[index] : _fusion.Made[index - _voice.Collected.Count];
-
         /// <summary>사건 day에서 마지막으로 적용한 시각 또는 시작 일시를 반환한다. 지도를 함께 쓰는 날에는 모든 눈의 시각이 같다.</summary>
         internal System.DateTime ClockOf(CaseDay day) => _outings.Of(_calendar.MapCaseOf(day)).Clock ?? day.StartTime;
 
@@ -254,6 +274,7 @@ namespace EyeMaze
         /// <summary>방금 받은 사진을 판독 대기 상태로 바꾸고 도착한 소리를 낸다. 사진 창은 컴퓨터 앞에 도착할 때 열린다.</summary>
         internal void Arrive()
         {
+            _desktop.FocusNewPhoto();
             Now.View = View.Fragment;
             Now.KeptCount = 0;
             _status.text = _textRecover.GetLocalizedString();
@@ -275,6 +296,7 @@ namespace EyeMaze
             if (found)
             {
                 Trip.Found = true;
+                _desktop.CloseCandidates();
                 AdvanceClock(Day, CaseStage.Discovery);
                 // 함께 쓰는 지도에서 찾았으면 다른 눈의 사진도 더 대조할 것이 없다.
                 if (SharedMap)
@@ -286,7 +308,6 @@ namespace EyeMaze
                 Trip.Misses++;
                 _search.MarkSearched();
             }
-            _browser.Reload();
             _search.Reload();
             return found;
         }
@@ -307,6 +328,7 @@ namespace EyeMaze
             Now.View = View.Fragment;
             _search.ClearPick(restart);
             OpenResult();
+            if (!restart) _search.ToggleMap();
         }
 
         /// <summary>출동 전에 번복하면 고른 후보를 그대로 두고 지도를 다시 연다.</summary>
@@ -314,15 +336,19 @@ namespace EyeMaze
         {
             Now.View = View.Fragment;
             OpenResult();
-            // 사진 창은 사진 보기로 열리므로 지도로 바꾼다.
-            if (!_search.Mapping) _search.ToggleMap();
+            _search.ToggleMap();
         }
 
-        /// <summary>풀 판이 남은 눈이면 옵토그래퍼로 돌아간다. 사진을 다 받았으면 다른 눈의 판독으로 넘어가거나 고른 후보를 수사팀에 전달하고, 더 할 일이 없으면 사진 창만 닫는다.</summary>
+        /// <summary>풀 판이 남은 눈이면 옵토그래퍼로 돌아간다. 사진을 다 받았으면 다른 눈의 판독으로 넘어가거나 고른 후보를 수사팀에 전달하고, 더 할 일이 없으면 맨 앞 수사 창을 닫는다.</summary>
         public void Confirm()
         {
-            if (!_desktop.ViewingPhotos || _changedFrame == Time.frameCount) return;
+            if (!_desktop.ViewingPhotos || _glimpse.IsPlaying || _changedFrame == Time.frameCount) return;
             _changedFrame = Time.frameCount;
+            if (FileCount == 0 && !HasPlates)
+            {
+                _desktop.CloseWindow();
+                return;
+            }
             if (_search.NeedsOther)
             {
                 ReadOther();

@@ -34,6 +34,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentity;
         [SerializeField] private LocalizedString _textIdentityRecord;
         [SerializeField] private LocalizedString _textPhoneBook;
+        private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
+        private readonly LocalizedString _textCandidates = new("Desktop", "evidence.candidates");
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -53,6 +55,8 @@ namespace EyeMaze
         [SerializeField] private IdentityWindow _identity;
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
+        [SerializeField] private DesktopWindow _mapWindow;
+        [SerializeField] private DesktopWindow _candidateWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
         [SerializeField] private MailWindow _mail;
@@ -88,10 +92,22 @@ namespace EyeMaze
         internal CaseDay Day => _reader.Day;
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
-        internal bool ViewingPhotos => IsFront(_photoWindow);
+        internal string MapTitle => _textMap.GetLocalizedString();
+        internal bool CandidatesVisible => _candidateWindow.IsShown;
+        internal string CandidatesTitle => _textCandidates.GetLocalizedString();
+        internal bool MapVisible => _mapWindow.IsShown;
+
+        /// <summary>검색 중인 사진의 범위 설명을 지도 제목 줄에 표시하고 검색이 끝나면 원래 제목을 되살린다.</summary>
+        internal void ShowMapHint(string hint) => _mapWindow.SetCaption(hint ?? MapTitle);
+
+        internal bool ViewingPhotos => _station.DesktopReady && !_menu.activeSelf && IsEvidence(Front);
         internal bool ViewingMessenger => IsFront(_messengerWindow);
         internal bool CanOpenChat => _station.DesktopReady && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
+
+        /// <summary>window가 같은 수사 기록을 공유하는 사진, 지도, 후보 목록 중 하나인지 반환한다.</summary>
+        private bool IsEvidence(DesktopWindow window) =>
+            window == _photoWindow || window == _mapWindow || window == _candidateWindow;
 
         void Awake()
         {
@@ -101,7 +117,7 @@ namespace EyeMaze
                 pad.Bind(this);
                 _windows.Add(pad.Window);
             }
-            _windows.AddRange(new[] { _photoWindow, _identityWindow });
+            _windows.AddRange(new[] { _photoWindow, _mapWindow, _candidateWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
@@ -112,9 +128,10 @@ namespace EyeMaze
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
             foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            _reader.BindPhotoAction();
             RefreshApps();
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
-            _comparison.Bind(_windows);
+            _comparison.Bind(_windows, _photoWindow, _mapWindow, _candidateWindow);
             _comparison.Button.onClick.AddListener(ToggleComparison);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
@@ -203,7 +220,7 @@ namespace EyeMaze
             }
             if (_messenger.InBriefing) return;
             if (_openedFrame == Time.frameCount) return;
-            if (GameInputManager.EscapePressed || (Front == _photoWindow && GameInputManager.TogglePhotosPressed))
+            if (GameInputManager.EscapePressed || (IsEvidence(Front) && GameInputManager.TogglePhotosPressed))
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_menu.activeSelf) _menu.SetActive(false);
@@ -212,7 +229,12 @@ namespace EyeMaze
                 return;
             }
             if (_menu.activeSelf) return;
-            if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput();
+            // 인계 전에는 판독기가 꺼져 있어 빈 사진 창의 닫기 입력을 단말에서 받는다.
+            if (Front == _photoWindow && !_reader.isActiveAndEnabled)
+            {
+                if (GameInputManager.TryConsumeConfirm()) _reader.Confirm();
+            }
+            else if (Front == _messengerWindow && _handover.Pending) _handover.HandleInput();
             else if (Front == _messengerWindow)
             {
                 if (GameInputManager.TryConsumeConfirm())
@@ -233,6 +255,8 @@ namespace EyeMaze
             _alert.RefreshLanguage();
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
+            _mapWindow.RefreshTitle(_textMap.GetLocalizedString());
+            _candidateWindow.RefreshTitle(_textCandidates.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
@@ -275,7 +299,7 @@ namespace EyeMaze
         {
             if (_station.DesktopReady) return;
             _station.UseComputer();
-            if (_photoWindow.IsShown) _reader.ShowFiles();
+            if (_shown.Any(IsEvidence)) _reader.ShowFiles();
         }
 
         /// <summary>창 window가 메뉴에 가리지 않고 화면의 맨 앞에 있으면 참을 반환한다.</summary>
@@ -314,12 +338,11 @@ namespace EyeMaze
             _comparison.Toggle();
         }
 
-        /// <summary>창 window를 맨 앞으로 옮기고 새로 보이는 창일 때만 비교 배치를 갱신한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
+        /// <summary>창 window의 위치와 크기를 유지하고 맨 앞으로 옮긴다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
-            bool alreadyShown = _shown.Remove(window);
+            _shown.Remove(window);
             _shown.Add(window);
-            if (!alreadyShown) _comparison.WindowCountChanged(_shown.Count, opened: true);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
@@ -331,6 +354,7 @@ namespace EyeMaze
         private void MarkFront()
         {
             foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
+            if (_photoWindow.IsShown) _reader.RefreshPhotoActions();
             EventSystem.current.SetSelectedGameObject(null);
         }
 
@@ -345,7 +369,7 @@ namespace EyeMaze
             }
             window.Restore();
             Raise(window);
-            if (window == _photoWindow) _reader.ShowFiles();
+            if (IsEvidence(window) && !_reader.Browsing) _reader.ShowFiles();
         }
 
         /// <summary>시작 단추를 누르면 소리 조절 칸을 닫고 현재 메뉴의 표시 상태를 뒤집는다.</summary>
@@ -375,6 +399,12 @@ namespace EyeMaze
             ShowWindow(_messengerWindow, _textNet.GetLocalizedString());
         }
 
+        /// <summary>수사로 전환할 때 인계가 끝난 메신저 창과 작업 단추를 함께 닫는다.</summary>
+        private void CloseMessengerForInvestigation()
+        {
+            if (!_handover.Pending && _messengerWindow.IsOpen) Hide(_messengerWindow, true);
+        }
+
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
         internal void Dispatch(string district)
         {
@@ -382,7 +412,7 @@ namespace EyeMaze
             _messenger.BeginReport(district);
         }
 
-        /// <summary>수신 사진과 보관한 사진을 같은 열람 창으로 열고 파일 목록을 준비한다. 화면 보호기를 깨우기 전에는 모니터 앞으로만 간다.</summary>
+        /// <summary>현재 배치를 유지하면서 수사자료를 연다. 화면 보호기를 깨우기 전에는 모니터 앞으로만 간다.</summary>
         public void OpenPhotos()
         {
             if (!_saver.Woken)
@@ -390,8 +420,40 @@ namespace EyeMaze
                 EnterComputer();
                 return;
             }
-            ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
+            CloseMessengerForInvestigation();
+            if (_reader.PhotoCount > 0 && !_mapWindow.IsShown) ShowWindow(_mapWindow, MapTitle);
+            OpenPhotoRecord();
             _reader.ShowFiles();
+        }
+
+        /// <summary>새 사진을 받을 때 이전 후보 목록만 접고 지도는 그대로 둔다.</summary>
+        internal void FocusNewPhoto()
+        {
+            if (_candidateWindow.IsShown) Hide(_candidateWindow, false);
+        }
+
+        /// <summary>시신 발견 시 최소화한 후보 창까지 작업 표시줄에서 닫는다.</summary>
+        internal void CloseCandidates()
+        {
+            if (_candidateWindow.IsOpen) Hide(_candidateWindow, true);
+        }
+
+        /// <summary>대조가 끝나면 사용자가 보고 있는 수사 창 옆에 결과를 연다.</summary>
+        internal void ShowSearchResult()
+        {
+            if (ViewingPhotos && !_candidateWindow.IsShown)
+                ShowWindow(_candidateWindow, _textCandidates.GetLocalizedString());
+        }
+
+        /// <summary>사진 일람에서 원본을 볼 수 있도록 수사자료 창만 앞으로 가져온다.</summary>
+        internal void OpenPhotoRecord() => ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
+
+        /// <summary>지도 대조를 시작하면 지도를 열고, 결과가 있을 때만 후보 목록을 복원한다.</summary>
+        internal void OpenSearchWindows(bool results)
+        {
+            ShowWindow(_mapWindow, MapTitle);
+            if (results) ShowWindow(_candidateWindow, _textCandidates.GetLocalizedString());
+            else if (_candidateWindow.IsShown) Hide(_candidateWindow, false);
         }
 
         /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
@@ -543,10 +605,14 @@ namespace EyeMaze
         private void Hide(DesktopWindow window, bool close)
         {
             HideMenu();
-            if (close && window == _photoWindow) _reader.HideFiles();
-            if (close) window.Close();
+            if (close)
+            {
+                window.Close();
+                if (IsEvidence(window) && !_photoWindow.IsOpen && !_mapWindow.IsOpen && !_candidateWindow.IsOpen)
+                    _reader.HideFiles();
+            }
             else window.Minimize();
-            if (_shown.Remove(window)) _comparison.WindowCountChanged(_shown.Count, opened: false);
+            _shown.Remove(window);
             MarkFront();
         }
 
@@ -567,6 +633,7 @@ namespace EyeMaze
                 if (_handover.LensReady) _handover.Advance();
                 return;
             }
+            CloseMessengerForInvestigation();
             LeaveFiles();
             _station.Resume(openScope: true);
         }

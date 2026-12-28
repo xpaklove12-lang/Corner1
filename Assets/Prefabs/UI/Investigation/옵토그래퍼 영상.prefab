@@ -6700,7 +6700,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ClueBrowser
   _voice: {fileID: 7897673240169675703}
-  _fusion: {fileID: 2975739274367768276}
   _root: {fileID: 0}
   _files:
   - {fileID: 0}
@@ -6735,26 +6734,6 @@ MonoBehaviour:
   _map: {fileID: 0}
   _largeMap: {fileID: 0}
   _search: {fileID: 1958964431345808017}
-  _thumbs:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _borders:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _sheet: {fileID: 0}
-  _prints:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  _destination: case_site
   _travelAt: 0.08
   _lockSeconds: {x: 0.5, y: 0.62}
   _settleSeconds: 0.12
@@ -6985,10 +6964,17 @@ MonoBehaviour:
   _heading: {fileID: 0}
   _survey: {fileID: 0}
   _voice: {fileID: 0}
-  _numbers:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  _recordTitle: {fileID: 0}
+  _page: {fileID: 0}
+  _recovery: {fileID: 0}
+  _previous: {fileID: 0}
+  _next: {fileID: 0}
+  _mapLink: {fileID: 0}
+  _advance: {fileID: 0}
+  _advanceLabel: {fileID: 0}
+  _zoom: {fileID: 0}
+  _zoomClose: {fileID: 0}
+  _enlarged: {fileID: 0}
   references:
     version: 2
     RefIds: []

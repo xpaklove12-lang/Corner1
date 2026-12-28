@@ -35,6 +35,8 @@ namespace EyeMaze
 
         private Vector2 WindowScale => _window.localScale;
         private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
+        internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
+            Vector2.Scale(_window.rect.size, WindowScale));
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale,
             _content == null ? _minimumSize : ContentSize(_minimumSize.x / _content.rect.width));
@@ -60,7 +62,7 @@ namespace EyeMaze
         private Vector2 ContentSize(float scale) => _content.rect.size * scale - Vector2.up * _content.anchoredPosition.y;
 
         /// <summary>원래 배율에 비교 배율 scale을 적용해 창을 칸 cell에 맞추고 비율을 유지하는 내용은 가운데에 놓는다.</summary>
-        internal void FitCell(Rect cell, float scale)
+        internal void FitCell(Rect cell, float scale, bool alignTop = false)
         {
             _window.localScale = new Vector3(_originalScale.x * scale, _originalScale.y * scale, _originalScale.z);
             cell = WindowSpace(cell);
@@ -69,7 +71,9 @@ namespace EyeMaze
                 float contentScale = Mathf.Min(cell.width / _content.rect.width,
                     (cell.height + _content.anchoredPosition.y) / _content.rect.height);
                 Vector2 size = ContentSize(contentScale);
-                cell = new Rect(cell.center - size * 0.5f, size);
+                Vector2 origin = cell.center - size * 0.5f;
+                if (alignTop) origin.y = cell.yMax - size.y;
+                cell = new Rect(origin, size);
             }
             Place(cell);
         }

@@ -18,6 +18,18 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800130
+    m_Localized: "사진 복원   {0} / {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800100
+    m_Localized: "수사 지도"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800101
+    m_Localized: "수색 후보"
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855477
     m_Localized: "\uB0B4 \uCEF4\uD4E8\uD130"
     m_Metadata:
@@ -181,7 +193,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: "\uC2DC\uC2E0 \uBC1C\uACAC \uAD6C\uC5ED"
+    m_Localized: "시신 발견 위치"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082
