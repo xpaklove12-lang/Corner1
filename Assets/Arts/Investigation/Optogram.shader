@@ -29,11 +29,14 @@ Shader "Investigation/Optogram"
             #pragma vertex vert
             #pragma fragment frag
             #pragma target 3.0
+            #pragma multi_compile_local _ UNITY_UI_CLIP_RECT
             #include "UnityCG.cginc"
+            #include "UnityUI.cginc"
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
             float _Density, _Steps, _Dither, _Aspect;
             float4 _View;
+            float4 _ClipRect;
             float _Lid, _Blur, _Glare;
             float4 _Digits;
             float _Heat;
@@ -41,12 +44,13 @@ Shader "Investigation/Optogram"
             float4 _Snap;
             // 본 곳마다 xy는 사진에서의 자리, z는 번진 거리, w는 그 둘레의 숫자가 빛나는 정도다.
             float4 _Spots[3];
-            struct Varyings { float4 pos:SV_POSITION;float2 uv:TEXCOORD0;float4 scan:COLOR; };
+            struct Varyings { float4 pos:SV_POSITION;float2 uv:TEXCOORD0;float4 scan:COLOR;float2 place:TEXCOORD1; };
             Varyings vert(appdata_full v)
             {
                 Varyings o;
                 o.pos=UnityObjectToClipPos(v.vertex);
                 o.uv=v.texcoord;
+                o.place=v.vertex.xy;
                 o.scan=v.color;
                 return o;
             }
@@ -216,7 +220,12 @@ Shader "Investigation/Optogram"
                 #if !defined(UNITY_COLORSPACE_GAMMA)
                     col=GammaToLinearSpace(col);
                 #endif
-                return float4(col,step(.004,seen)*(1-_Digits.z));
+                float alpha=step(.004,seen)*(1-_Digits.z);
+                // 창 밖으로 밀려 나간 부분은 그리지 않는다.
+                #ifdef UNITY_UI_CLIP_RECT
+                    alpha*=UnityGet2DClipping(i.place,_ClipRect);
+                #endif
+                return float4(col,alpha);
             }
             ENDCG
         }

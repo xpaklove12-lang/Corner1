@@ -17559,6 +17559,22 @@ Transform:
   - {fileID: 667420903}
   m_Father: {fileID: 1997011143}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &767567369 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6320410619255312020, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b43424bde7480fa13b4a947c69c8b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.WantedWindow
+--- !u!1 &767567370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5415406836165289981, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &767898210 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9005006996124018985, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
@@ -19204,6 +19220,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textWanted:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613200000000001
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _terminal: {fileID: 767898210}
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
@@ -19226,9 +19251,12 @@ MonoBehaviour:
   - {fileID: 6814652162629258368}
   - {fileID: 6814652162629258365}
   _phoneBook: {fileID: 1179508147}
+  _wanted: {fileID: 767567369}
   _appIcons:
   - _app: 1
     _icon: {fileID: 1179508148}
+  - _app: 2
+    _icon: {fileID: 767567370}
   _title: {fileID: 238899419}
   _body: {fileID: 1865561406}
   _profileButton: {fileID: 2033623492}
@@ -56960,6 +56988,26 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OpenWanted
+      objectReference: {fileID: 0}
+    - target: {fileID: 1790328234292709277, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: EyeMaze.CaseDesktop, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 2047802080125401463, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -57052,11 +57100,19 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
+    - target: {fileID: 5232813560139762928, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
     - target: {fileID: 5497377114397876535, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
     - target: {fileID: 5653285984065449247, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 817630170}
+    - target: {fileID: 5756468633701775658, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}

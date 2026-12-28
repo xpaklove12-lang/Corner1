@@ -587,11 +587,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463880
-    m_Localized: Hwabong Tourist Hotel
+    m_Localized: "Hwabong Trading"
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463881
-    m_Localized: Lodging
+    m_Localized: "Trading"
     m_Metadata:
       m_Items: []
   - m_Id: 610898672463882
@@ -872,6 +872,86 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613043031355415
     m_Localized: 5 Jungang-ro, Hwabong District
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000001
+    m_Localized: "Wanted List"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000002
+    m_Localized: "Photo 3, Enlarged"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000003
+    m_Localized: "Composite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000006
+    m_Localized: "Match the brows, nose and jaw to complete the composite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000007
+    m_Localized: "Closest match: {0} ({2} of {1} features)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000008
+    m_Localized: "Suspect reported."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000009
+    m_Localized: "Report Suspect"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000010
+    m_Localized: "The suspect is {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000011
+    m_Localized: "{0}, {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000012
+    m_Localized: "Not involved. One more mistake and you will be removed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000013
+    m_Localized: "CLEARED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000014
+    m_Localized: "Hold and drag on the photo to scan it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000015
+    m_Localized: "Result"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000016
+    m_Localized: "Search Wanted List"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000017
+    m_Localized: "Composite complete. Search the wanted list."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000018
+    m_Localized: Edit Composite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000019
+    m_Localized: Scan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000020
+    m_Localized: "Comparing: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000021
+    m_Localized: "Match"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000022
+    m_Localized: "Differs"
     m_Metadata:
       m_Items: []
   references:

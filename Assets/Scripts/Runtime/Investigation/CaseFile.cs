@@ -8,6 +8,7 @@ namespace EyeMaze
         internal const string BELONGINGS = "case.belongings";
         internal const string SENT = "case.sent";
         internal const string INBOX = "case.inbox";
+        internal const string WANTED = "case.wanted";
 
         private readonly bool _numbered;
 

@@ -47,6 +47,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 1
     _event:
       Guid:
@@ -72,6 +73,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 2
     _event:
       Guid:
@@ -97,6 +99,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 3
     _event:
       Guid:
@@ -122,6 +125,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 4
     _event:
       Guid:
@@ -147,6 +151,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 5
     _event:
       Guid:
@@ -172,6 +177,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 6
     _event:
       Guid:
@@ -197,6 +203,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 7
     _event:
       Guid:
@@ -222,6 +229,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 8
     _event:
       Guid:
@@ -247,6 +255,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 9
     _event:
       Guid:
@@ -272,6 +281,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 10
     _event:
       Guid:
@@ -297,6 +307,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 11
     _event:
       Guid:
@@ -322,6 +333,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 12
     _event:
       Guid:
@@ -347,6 +359,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 13
     _event:
       Guid:
@@ -372,6 +385,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 14
     _event:
       Guid:
@@ -397,6 +411,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 15
     _event:
       Guid:
@@ -422,6 +437,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 16
     _event:
       Guid:
@@ -447,6 +463,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 17
     _event:
       Guid:
@@ -472,6 +489,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 18
     _event:
       Guid:
@@ -497,6 +515,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 19
     _event:
       Guid:
@@ -522,6 +541,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 20
     _event:
       Guid:
@@ -547,6 +567,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 21
     _event:
       Guid:
@@ -572,6 +593,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 22
     _event:
       Guid:
@@ -597,6 +619,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 23
     _event:
       Guid:
@@ -622,6 +645,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 24
     _event:
       Guid:
@@ -647,6 +671,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 25
     _event:
       Guid:
@@ -672,6 +697,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 26
     _event:
       Guid:
@@ -697,6 +723,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 27
     _event:
       Guid:
@@ -722,6 +749,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 28
     _event:
       Guid:
@@ -747,6 +775,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 29
     _event:
       Guid:
@@ -772,6 +801,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 30
     _event:
       Guid:
@@ -797,6 +827,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 31
     _event:
       Guid:
@@ -822,6 +853,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 32
     _event:
       Guid:
@@ -847,6 +879,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 33
     _event:
       Guid:
@@ -872,6 +905,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 34
     _event:
       Guid:
@@ -897,6 +931,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 35
     _event:
       Guid:
@@ -922,6 +957,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 36
     _event:
       Guid:
@@ -947,6 +983,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 37
     _event:
       Guid:
@@ -972,6 +1009,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 38
     _event:
       Guid:
@@ -997,6 +1035,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 39
     _event:
       Guid:
@@ -1022,6 +1061,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 40
     _event:
       Guid:
@@ -1047,6 +1087,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 41
     _event:
       Guid:
@@ -1072,6 +1113,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 42
     _event:
       Guid:
@@ -1097,6 +1139,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 44
     _event:
       Guid:
@@ -1122,6 +1165,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 45
     _event:
       Guid:
@@ -1147,6 +1191,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 46
     _event:
       Guid:
@@ -1172,6 +1217,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 47
     _event:
       Guid:
@@ -1197,6 +1243,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 48
     _event:
       Guid:
@@ -1222,6 +1269,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 49
     _event:
       Guid:
@@ -1247,6 +1295,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 50
     _event:
       Guid:
@@ -1272,6 +1321,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 51
     _event:
       Guid:
@@ -1297,6 +1347,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 52
     _event:
       Guid:
@@ -1322,6 +1373,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 53
     _event:
       Guid:
@@ -1347,6 +1399,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 54
     _event:
       Guid:
@@ -1372,6 +1425,7 @@ MonoBehaviour:
         Data4: 1599871605
       Path: event:/SFX/ScopeRingStepSoft
     _pitchSpread: 0.03
+    _startSeconds: []
   - _cue: 55
     _event:
       Guid:
@@ -1397,6 +1451,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 56
     _event:
       Guid:
@@ -1422,6 +1477,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 57
     _event:
       Guid:
@@ -1447,6 +1503,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 58
     _event:
       Guid:
@@ -1472,6 +1529,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 59
     _event:
       Guid:
@@ -1497,6 +1555,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 60
     _event:
       Guid:
@@ -1522,6 +1581,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 61
     _event:
       Guid:
@@ -1547,6 +1607,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0.03
+    _startSeconds: []
   - _cue: 68
     _event:
       Guid:
@@ -1572,6 +1633,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 69
     _event:
       Guid:
@@ -1597,6 +1659,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0.03
+    _startSeconds: []
   - _cue: 70
     _event:
       Guid:
@@ -1622,6 +1685,7 @@ MonoBehaviour:
         Data4: 1599871605
       Path: event:/SFX/ScopeRingStepSoft
     _pitchSpread: 0.03
+    _startSeconds: []
   - _cue: 71
     _event:
       Guid:
@@ -1647,6 +1711,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 72
     _event:
       Guid:
@@ -1672,6 +1737,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 73
     _event:
       Guid:
@@ -1697,6 +1763,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 74
     _event:
       Guid:
@@ -1722,6 +1789,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 75
     _event:
       Guid:
@@ -1747,6 +1815,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 76
     _event:
       Guid:
@@ -1772,6 +1841,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 77
     _event:
       Guid:
@@ -1797,6 +1867,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 78
     _event:
       Guid:
@@ -1822,6 +1893,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 79
     _event:
       Guid:
@@ -1847,6 +1919,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 80
     _event:
       Guid:
@@ -1872,6 +1945,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 81
     _event:
       Guid:
@@ -1897,6 +1971,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 82
     _event:
       Guid:
@@ -1922,6 +1997,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 83
     _event:
       Guid:
@@ -1947,6 +2023,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 84
     _event:
       Guid:
@@ -1972,6 +2049,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 85
     _event:
       Guid:
@@ -1997,6 +2075,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 86
     _event:
       Guid:
@@ -2022,6 +2101,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 87
     _event:
       Guid:
@@ -2047,6 +2127,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 88
     _event:
       Guid:
@@ -2072,6 +2153,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 89
     _event:
       Guid:
@@ -2097,6 +2179,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 90
     _event:
       Guid:
@@ -2122,6 +2205,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 91
     _event:
       Guid:
@@ -2130,7 +2214,7 @@ MonoBehaviour:
         Data3: 745478296
         Data4: 339445237
       Path: event:/SFX/ScopeClose
-    _volume: 1
+    _volume: 1.5
     _delaySeconds: 0
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
@@ -2147,6 +2231,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 92
     _event:
       Guid:
@@ -2172,6 +2257,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 93
     _event:
       Guid:
@@ -2197,6 +2283,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 94
     _event:
       Guid:
@@ -2222,6 +2309,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 95
     _event:
       Guid:
@@ -2235,9 +2323,9 @@ MonoBehaviour:
     _minIntervalSeconds: 0
     _textHoldSeconds: 0
     _cuts: 
-    _repeatWindowSeconds: 1.5
-    _repeatFadeSeconds: 3
-    _repeatFloor: 0.5
+    _repeatWindowSeconds: 2
+    _repeatFadeSeconds: 0.8
+    _repeatFloor: 0.3
     _softGapSeconds: 0
     _softEvent:
       Guid:
@@ -2247,6 +2335,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 96
     _event:
       Guid:
@@ -2272,6 +2361,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 97
     _event:
       Guid:
@@ -2297,6 +2387,7 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
   - _cue: 98
     _event:
       Guid:
@@ -2322,6 +2413,89 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 99
+    _event:
+      Guid:
+        Data1: 1896558227
+        Data2: 1175275000
+        Data3: 2076859523
+        Data4: 347659331
+      Path: event:/SFX/SurveyWrite
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds:
+    - 0
+    - 4.35
+    - 8.7
+    - 13.049999
+  - _cue: 100
+    _event:
+      Guid:
+        Data1: 824915772
+        Data2: 1240488628
+        Data3: -1240137795
+        Data4: -1144130844
+      Path: event:/UI/IdentityPress
+    _volume: 1
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
+  - _cue: 101
+    _event:
+      Guid:
+        Data1: 53199791
+        Data2: 1190645252
+        Data3: 11800252
+        Data4: -138872282
+      Path: event:/UI/LookupFail
+    _volume: 1.4
+    _delaySeconds: 0.12
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
   _loops:
   - _loop: 0
     _event:

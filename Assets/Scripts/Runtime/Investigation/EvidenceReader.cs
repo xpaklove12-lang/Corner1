@@ -19,6 +19,8 @@ namespace EyeMaze
             internal int Misses { get; set; }
             internal bool KeptMap { get; set; }
             internal System.DateTime? Clock { get; set; }
+            // 첫 출동 보고를 하기 직전의 시각. 수사에서 제외되어 다시 하면 이때로 돌아간다.
+            internal System.DateTime? ReportedFrom { get; set; }
         }
 
         /// <summary>눈 하나의 판독과 보던 자리</summary>
@@ -320,15 +322,26 @@ namespace EyeMaze
             _search.Refresh();
         }
 
-        /// <summary>메신저 답장이나 게임오버 뒤 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록을 처음으로 되돌린다.</summary>
-        internal void Reopen()
+        // 첫 출동 보고 직전의 시각을 기억하는 메서드 추가
+        /// <summary>지금 지도에서 처음 보고하는 것이면 다시 하기로 돌아올 시각을 기억한다.</summary>
+        internal void KeepReportTime() => Trip.ReportedFrom ??= ClockOf(Day);
+
+        /// <summary>메신저 답장이나 게임오버 뒤 사진 창을 연다. 기회를 모두 썼으면 출동 횟수와 수색한 기록, 시각을 첫 보고 직전으로 되돌리고 되돌렸는지 반환한다.</summary>
+        internal bool Reopen()
         {
             bool restart = AttemptsLeft <= 0;
-            if (restart) Trip.Misses = 0;
+            if (restart)
+            {
+                Trip.Misses = 0;
+                Trip.Clock = Trip.ReportedFrom;
+                Trip.ReportedFrom = null;
+                _desktop.RefreshClock();
+            }
             Now.View = View.Fragment;
             _search.ClearPick(restart);
             OpenResult();
             if (!restart) _search.ToggleMap();
+            return restart;
         }
 
         /// <summary>출동 전에 번복하면 고른 후보를 그대로 두고 지도를 다시 연다.</summary>

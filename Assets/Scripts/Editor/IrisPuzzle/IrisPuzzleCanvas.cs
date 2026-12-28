@@ -97,7 +97,7 @@ namespace EyeMaze.EditorTools
             Object.DestroyImmediate(icon);
             icon = NewTexture(96, 96);
             bool goal = piece == IrisPuzzlePiece.Goal;
-            Color hue = color == IrisColor.White ? new Color(1f, 0.28f, 0.26f) : IrisHue.Of(color);
+            Color hue = IrisHue.Of(color);
             Vector2 center = Vector2.up * (goal ? IrisDial.GOAL : ICON_RADIUS);
             float reach = goal ? 0.16f : piece == IrisPuzzlePiece.Wall ? 0.125f : 0.105f;
             Render(icon, center, Vector2.one * reach, Color.clear, false,

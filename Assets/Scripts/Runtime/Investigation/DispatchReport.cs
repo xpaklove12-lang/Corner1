@@ -122,6 +122,7 @@ namespace EyeMaze
             _facility = _reader.MapCase.Identity.FacilityAt(district);
             _step = Step.Check;
             gameObject.SetActive(true);
+            _reader.KeepReportTime();
             _messenger.AppendReply(_textOperationReport, _facility, ClockCue.REPORT, _reader.MapPhotoCount);
             if (_reconsidered.Remove(_reader.MapCase)) AskDeploy();
             else Analyst(_textOperationCheck, ClockCue.CHECK, () => Prompt(Step.Check, _textOperationAgree, _textOperationSend));
@@ -252,8 +253,11 @@ namespace EyeMaze
                 Analyst(_textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
                 _reader.PrepareRetry(RetryFromMap);
             }
-            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _removalScene.Play(_caseNumber, () => _gameOver.Open(ReturnToPhotos)));
+            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => Dismiss(_caseNumber, ReturnToPhotos));
         }
+
+        /// <summary>사건 번호 number의 수사기록철을 빼앗기는 장면을 재생한 뒤 게임오버 창을 연다. 다시 하기를 누르면 retry를 실행한다.</summary>
+        internal void Dismiss(string number, System.Action retry) => _removalScene.Play(number, () => _gameOver.Open(retry));
 
         /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 시설에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
         private void RetryFromMap()
@@ -264,11 +268,11 @@ namespace EyeMaze
             _messenger.EndReport();
         }
 
-        /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다.</summary>
+        /// <summary>출동 대화를 닫고 사진과 지도 대조를 다시 연다. 수사에서 제외된 뒤이면 첫 보고부터 주고받은 글도 지운다.</summary>
         private void ReturnToPhotos()
         {
             _messenger.EndReport();
-            _reader.Reopen();
+            if (_reader.Reopen()) _messenger.EraseReport();
         }
     }
 }

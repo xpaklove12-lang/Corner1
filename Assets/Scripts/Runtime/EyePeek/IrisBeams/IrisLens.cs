@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace EyeMaze
 {
-    /// <summary>빛과 렌즈, 표적의 색. 발사점에서 나온 빛은 흰색이다.</summary>
+    /// <summary>빛과 렌즈, 표적의 색. White는 색을 정하지 않은 것이고, 발사점에서 나온 기본 빛은 화면에 빨간색으로 보인다.</summary>
     internal enum IrisColor { White, Yellow, Blue, Red }
 
     /// <summary>고리와 함께 도는 색깔 렌즈 하나. 지나는 빛의 색만 바꾼다.</summary>
@@ -53,18 +53,16 @@ namespace EyeMaze
     /// <summary>렌즈 화면과 편집 창이 함께 쓰는 화면 색</summary>
     internal static class IrisHue
     {
-        private static readonly Color White = new Color(1f, 0.97f, 0.9f);
         private static readonly Color Yellow = new Color(1f, 0.8f, 0.16f);
         private static readonly Color Blue = new Color(0.27f, 0.5f, 1f);
         private static readonly Color Red = new Color(1f, 0.24f, 0.2f);
 
-        /// <summary>빛과 렌즈, 표적의 색 color에 맞는 화면 색을 반환한다.</summary>
+        /// <summary>빛과 렌즈, 표적의 색 color에 맞는 화면 색을 반환한다. 색을 정하지 않은 White는 기본 빛의 빨간색이다.</summary>
         internal static Color Of(IrisColor color) => color switch
         {
             IrisColor.Yellow => Yellow,
             IrisColor.Blue => Blue,
-            IrisColor.Red => Red,
-            _ => White
+            _ => Red
         };
     }
 }

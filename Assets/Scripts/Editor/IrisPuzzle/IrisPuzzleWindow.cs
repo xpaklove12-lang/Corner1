@@ -36,13 +36,13 @@ namespace EyeMaze.EditorTools
         private static readonly string[] RingCounts = Enumerable.Range(IrisPuzzleDraft.MIN_RINGS, IrisPuzzleDraft.MAX_RINGS - IrisPuzzleDraft.MIN_RINGS + 1).Select(count => count + "개").ToArray();
         private static readonly string[] LensColors = { "노란색", "파란색", "빨간색" };
         private static readonly Color[] LensDots = { IrisHue.Of(IrisColor.Yellow), IrisHue.Of(IrisColor.Blue), IrisHue.Of(IrisColor.Red) };
-        private static readonly Color[] GoalDots = { IrisPuzzleSkin.Bright, LensDots[0], LensDots[1], LensDots[2] };
+        private static readonly Color[] GoalDots = { LensDots[2], LensDots[0], LensDots[1] };
         private static readonly string[] CoreKinds = { "없음", "노랑", "파랑", "빨강", "반반" };
         private static readonly string[] HalfColors = { "노랑", "파랑", "빨강" };
         private static readonly Color[] CoreDots = { Color.clear, LensDots[0], LensDots[1], LensDots[2], Color.clear };
         private static readonly string[] EmitterSides = { "안쪽으로", "바깥쪽으로" };
         private static readonly string[] ExitSides = { "반시계 방향", "시계 방향" };
-        private static readonly string[] GoalColors = { "색 없음", "노란색", "파란색", "빨간색" };
+        private static readonly string[] GoalColors = { "빨간색", "노란색", "파란색" };
 
         [SerializeField] private IrisPuzzleDraft _draft;
         [SerializeField] private CaseDay _day;

@@ -34,6 +34,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentity;
         [SerializeField] private LocalizedString _textIdentityRecord;
         [SerializeField] private LocalizedString _textPhoneBook;
+        [SerializeField] private LocalizedString _textWanted;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
         private readonly LocalizedString _textCandidates = new("Desktop", "evidence.candidates");
 
@@ -63,7 +64,8 @@ namespace EyeMaze
         [Tooltip("소지품 창. 눈이 여럿인 날에는 사건마다 하나씩 쓴다")]
         [SerializeField] private BelongingsWindow[] _belongings;
         [SerializeField] private PhoneBookWindow _phoneBook;
-        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 소지품을 받은 뒤에 나오는 아이콘")]
+        [SerializeField] private WantedWindow _wanted;
+        [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
 
         [SerializeField] private TMP_Text _title;
@@ -119,7 +121,7 @@ namespace EyeMaze
             }
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _candidateWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -153,11 +155,13 @@ namespace EyeMaze
             _terminal.SetActive(true);
         }
 
-        /// <summary>오늘 켜는 추가 기능의 아이콘을 소지품을 받은 뒤에만 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
+        /// <summary>오늘 켜는 추가 기능 가운데 전화번호부는 소지품을, 수배 전단은 전단을 받은 뒤에만 아이콘을 보인다. 오늘의 사건과 받은 파일을 읽어 아이콘을 켜거나 끈다.</summary>
         internal void RefreshApps()
         {
-            DesktopApps apps = _messenger.BelongingsReceived ? _reader.Today.Apps : DesktopApps.None;
-            foreach (AppIcon icon in _appIcons) icon.Show(apps);
+            DesktopApps ready = DesktopApps.None;
+            if (_messenger.BelongingsReceived) ready |= DesktopApps.PhoneBook;
+            if (_messenger.WantedReceived) ready |= DesktopApps.WantedList;
+            foreach (AppIcon icon in _appIcons) icon.Show(_reader.Today.Apps & ready);
         }
 
         void Start()
@@ -238,7 +242,7 @@ namespace EyeMaze
             else if (Front == _messengerWindow)
             {
                 if (GameInputManager.TryConsumeConfirm())
-                    _messenger.RevealIncoming();
+                    _messenger.Confirm();
             }
             else if (Front == _phoneBook.Window) _phoneBook.HandleInput();
             // 인계 중에는 아이콘이나 알림을 눌러야 메신저가 열린다.
@@ -259,6 +263,7 @@ namespace EyeMaze
             _candidateWindow.RefreshTitle(_textCandidates.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
+            _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
                 if (belongings.Window.IsOpen) belongings.Window.RefreshTitle(belongings.ShortName);
@@ -338,10 +343,16 @@ namespace EyeMaze
             _comparison.Toggle();
         }
 
-        /// <summary>창 window의 위치와 크기를 유지하고 맨 앞으로 옮긴다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
+        /// <summary>창 window를 위치와 크기를 유지한 채 맨 앞으로 옮긴다. 함께 보일 수를 넘으면 가장 오래 앞에 오지 않은 창을 최소화한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
-            _shown.Remove(window);
+            bool alreadyShown = _shown.Remove(window);
+            // 앞에 온 순서대로 쌓여 있어 맨 앞 칸이 가장 오래 쓰지 않은 창이다.
+            if (!alreadyShown && _shown.Count >= _comparison.MostWindows)
+            {
+                _shown[0].Minimize();
+                _shown.RemoveAt(0);
+            }
             _shown.Add(window);
             window.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
@@ -468,6 +479,12 @@ namespace EyeMaze
             ShowWindow(_phoneBook.Window, _textPhoneBook.GetLocalizedString());
         }
 
+        /// <summary>수배 전단 아이콘이나 받은 전단 파일을 누르면 몽타주와 도장을 그대로 둔 채 수배 전단 창을 맨 앞에 연다.</summary>
+        public void OpenWanted()
+        {
+            ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
+        }
+
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>
         private List<CaseFile> Files()
         {
@@ -489,9 +506,14 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 문서이면 메모장을 연다.</summary>
+        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 문서이면 메모장을 연다.</summary>
         internal void OpenReceived(CaseFile file)
         {
+            if (file.Id == CaseFile.WANTED)
+            {
+                OpenWanted();
+                return;
+            }
             if (file.Id != CaseFile.BELONGINGS)
             {
                 OpenNotepad(file);

@@ -6857,6 +6857,7 @@ MonoBehaviour:
   _window: {fileID: 6092341544457237701}
   _minimumSize: {x: 440, y: 0}
   _content: {fileID: 4346448809194338580}
+  _keepAspect: 1
   _inside: 5
   _corner: 18
   _grip: 22

@@ -64,11 +64,13 @@
 {9ecb2006-da76-4f1e-b405-d85a0025b4f5} event:/SFX/ScopeTargetLit
 {bbbc1c60-311d-4e8f-88d6-46b0fdecf01b} event:/SFX/ScopeTint
 {d1a1330d-970b-4244-af2a-e31c06a997bf} event:/SFX/ScopeZoom
+{710b2e93-45f8-460d-835c-ca7b43dcb814} event:/SFX/SurveyWrite
 {b1253662-7cda-4c01-b686-f30a34db692a} event:/UI/ChatArrive
 {fdd27eb1-ae94-4ea9-99d7-64e5560afd34} event:/UI/ChatSend
 {bdc31e5d-3743-47c3-aa8b-ac84f7bd6615} event:/UI/DeskClick
 {82a07f64-56db-45b6-a9e1-3e9dad80f50a} event:/UI/DeskLogin
 {2f34159d-61a2-4eee-ae07-2ccc6735e7fd} event:/UI/DeskMouse
+{312b373c-5ab4-49f0-bdff-14b6e4f2cdbb} event:/UI/IdentityPress
 {4a6abb8a-a8ea-4f75-a083-ca701804777f} event:/UI/LookupDone
 {032bc3af-ce04-46f7-bc0e-b40026fab8f7} event:/UI/LookupFail
 {688fb483-34f2-47f1-b714-9d15e26bae02} event:/UI/LookupStart

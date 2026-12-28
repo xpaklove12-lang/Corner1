@@ -57,7 +57,7 @@ namespace EyeMaze
         [SerializeField] private IrisColor _coreOther;
         [Tooltip("가운데 반반 렌즈에서 Core Color 쪽 반이 시작하는 화면 기준 칸. 여기서 시계 방향으로 판의 절반이 그 색이다. 경계가 칸 사이에 놓여 빛이 닿지 않는다.")]
         [SerializeField, Min(0)] private int _coreSector;
-        [Tooltip("표적마다 필요한 빛의 색. 비우면 모두 흰색이다.")]
+        [Tooltip("표적마다 필요한 빛의 색. 비우거나 White, Red면 기본 빛인 빨간색이다.")]
         [SerializeField] private IrisColor[] _goalColors = new IrisColor[0];
 
         internal RingMazeLayout Layout => _layout;
@@ -73,9 +73,6 @@ namespace EyeMaze
         internal IrisColor CoreOther => _coreOther;
         /// <summary>빛의 색을 따지는 판인지</summary>
         internal bool UsesColor => !HasPrism && (_coreColor != IrisColor.White || _lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
-
-        /// <summary>빨간 구슬이나 빨간 표적이 있어, 빗나감을 빨간색으로 알릴 수 없는 판인지</summary>
-        internal bool UsesRed => UsesColor && (_coreColor == IrisColor.Red || _coreOther == IrisColor.Red || Array.Exists(_lenses, lens => lens.Color == IrisColor.Red || lens.Outer == IrisColor.Red) || Array.Exists(_goalColors, color => color == IrisColor.Red));
 
         /// <summary>고리 ring에 놓인 발사점의 번호를 반환한다. 발사점이 없는 고리면 -1이다.</summary>
         internal int EmitterAt(int ring)
@@ -176,10 +173,13 @@ namespace EyeMaze
             return deflected ? TraceBend(maze, source.End, halfWidth, goalRadius, branch) : path;
         }
 
-        /// <summary>index번 표적에 필요한 빛의 색을 반환한다.</summary>
-        internal IrisColor GoalColor(int index) => index < _goalColors.Length ? _goalColors[index] : IrisColor.White;
+        /// <summary>index번 표적에 필요한 빛의 색을 반환한다. 빨간색이면 기본 빛인 White다.</summary>
+        internal IrisColor GoalColor(int index) => index < _goalColors.Length ? Plain(_goalColors[index]) : IrisColor.White;
 
-        /// <summary>흰빛이 지나간 길 path를 고리 위의 렌즈와 가운데 렌즈마다 끊어 색과 함께 pieces에 더한다. 마지막 색이 표적과 다르면 표적을 끈 길을 반환한다.</summary>
+        /// <summary>기본 빛과 빨간 빛은 같은 빛이므로 color가 Red면 White로 바꿔 반환한다.</summary>
+        private static IrisColor Plain(IrisColor color) => color == IrisColor.Red ? IrisColor.White : color;
+
+        /// <summary>기본 빛이 지나간 길 path를 고리 위의 렌즈와 가운데 렌즈마다 끊어 색과 함께 pieces에 더한다. 마지막 색이 표적과 다르면 표적을 끈 길을 반환한다.</summary>
         internal IrisBeamPath Dye(IrisDial maze, IrisBeamPath path, float halfWidth, List<IrisBeamPiece> pieces)
         {
             int first = pieces.Count;
@@ -238,7 +238,7 @@ namespace EyeMaze
                     return color;
                 }
                 pieces.Add(new IrisBeamPiece(start, from + direction * nearest, color));
-                color = next.Value;
+                color = Plain(next.Value);
                 passed = nearest;
             }
         }

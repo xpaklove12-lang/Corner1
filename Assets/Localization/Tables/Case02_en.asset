@@ -122,15 +122,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852430
-    m_Localized: "Cake voucher"
+    m_Localized: "Cake order note"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852431
-    m_Localized: "\"1 birthday cake, 9 candles\"\n\"Pickup Jan 13, 18:00\"\nThe name is wet and illegible."
+    m_Localized: "\"1 birthday cake, 9 candles\"\n\"By 6:00, Jan 13\"\nThe writing is big and crooked."
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852432
-    m_Localized: "Written in ballpoint pen.\n\"Extra strawberries, please\""
+    m_Localized: "Written in colored pencil.\n\"One with lots of strawberries\""
     m_Metadata:
       m_Items: []
   - m_Id: 192128703377408

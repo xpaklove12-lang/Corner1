@@ -16,8 +16,13 @@ namespace EyeMaze
         [Header("크기")]
         [Tooltip("이보다 작게 줄어들지 않는다. 내용 묶음이 있으면 가로만 쓴다")]
         [SerializeField] private Vector2 _minimumSize = new Vector2(480f, 360f);
-        [Tooltip("그림 창처럼 비율을 지키며 통째로 커지고 작아질 내용. 비우면 안의 요소가 앵커대로 늘어난다")]
+        [Tooltip("창이 처음 크기보다 작아지면 글씨까지 함께 줄고, 한쪽만 늘리면 그쪽 칸이 넓어질 내용. 비우면 안의 요소가 앵커대로만 늘어난다")]
         [SerializeField] private RectTransform _content;
+        [Tooltip("내용 배치를 고정한 창은 크기를 조절할 때 가로세로 비율을 유지한다")]
+        [SerializeField] private bool _keepAspect;
+        // 여러 창을 놓을 때 자리를 정하는 데 쓴다.
+        [Tooltip("글을 읽는 창이면 켠다. 창 세 개를 나란히 놓을 때 오른쪽에 길게 놓는다")]
+        [SerializeField] private bool _forReading;
 
         [Header("잡는 자리")]
         [Tooltip("창 테두리에서 안쪽으로 잡히는 너비")]
@@ -32,14 +37,18 @@ namespace EyeMaze
         private Vector2 _startPoint;
         private Rect _originalFrame;
         private Vector3 _originalScale;
+        private Vector2 _contentSize;
 
         private Vector2 WindowScale => _window.localScale;
         private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
         internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
             Vector2.Scale(_window.rect.size, WindowScale));
+        internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
-        internal Vector2 MinimumSize => Vector2.Scale(_originalScale,
-            _content == null ? _minimumSize : ContentSize(_minimumSize.x / _content.rect.width));
+        internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
+        // 내용 묶음의 처음 크기. 창을 바꾸면 묶음의 크기도 바뀌므로 처음 쓸 때 기억한다.
+        private Vector2 FullSize => _contentSize == Vector2.zero ? _contentSize = _content.rect.size : _contentSize;
+        private Vector2 Smallest => _content == null ? _minimumSize : ContentSize(_minimumSize.x / FullSize.x);
 
         /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다.</summary>
         internal void RememberFrame()
@@ -59,7 +68,7 @@ namespace EyeMaze
         private Rect WindowSpace(Rect area) => new Rect(area.position / WindowScale, area.size / WindowScale);
 
         /// <summary>내용 배율 scale에 고정 제목 줄 높이를 더한 창 크기를 반환한다.</summary>
-        private Vector2 ContentSize(float scale) => _content.rect.size * scale - Vector2.up * _content.anchoredPosition.y;
+        private Vector2 ContentSize(float scale) => FullSize * scale - Vector2.up * _content.anchoredPosition.y;
 
         /// <summary>원래 배율에 비교 배율 scale을 적용해 창을 칸 cell에 맞추고 비율을 유지하는 내용은 가운데에 놓는다.</summary>
         internal void FitCell(Rect cell, float scale, bool alignTop = false)
@@ -68,8 +77,8 @@ namespace EyeMaze
             cell = WindowSpace(cell);
             if (_content != null)
             {
-                float contentScale = Mathf.Min(cell.width / _content.rect.width,
-                    (cell.height + _content.anchoredPosition.y) / _content.rect.height);
+                float contentScale = Mathf.Min(cell.width / FullSize.x,
+                    (cell.height + _content.anchoredPosition.y) / FullSize.y);
                 Vector2 size = ContentSize(contentScale);
                 Vector2 origin = cell.center - size * 0.5f;
                 if (alignTop) origin.y = cell.yMax - size.y;
@@ -100,7 +109,7 @@ namespace EyeMaze
             area.yMin += _taskbar.rect.height;
             Vector2 moved = (point - _startPoint) / WindowScale;
             area = WindowSpace(area);
-            Place(_content == null ? Stretched(moved, area) : Scaled(moved, area));
+            Place(_keepAspect && _content != null ? Scaled(moved, area) : Stretched(moved, area));
         }
 
         /// <summary>끌기가 끝난 포인터 data를 받아 잡은 가장자리를 놓는다.</summary>
@@ -151,17 +160,18 @@ namespace EyeMaze
         private Rect Stretched(Vector2 moved, Rect area)
         {
             Rect frame = _startFrame;
-            if (_dragEdge.x > 0) frame.xMax = Mathf.Clamp(frame.xMax + moved.x, frame.xMin + _minimumSize.x, area.xMax);
-            if (_dragEdge.x < 0) frame.xMin = Mathf.Clamp(frame.xMin + moved.x, area.xMin, frame.xMax - _minimumSize.x);
-            if (_dragEdge.y > 0) frame.yMax = Mathf.Clamp(frame.yMax + moved.y, frame.yMin + _minimumSize.y, area.yMax);
-            if (_dragEdge.y < 0) frame.yMin = Mathf.Clamp(frame.yMin + moved.y, area.yMin, frame.yMax - _minimumSize.y);
+            Vector2 smallest = Smallest;
+            if (_dragEdge.x > 0) frame.xMax = Mathf.Clamp(frame.xMax + moved.x, frame.xMin + smallest.x, area.xMax);
+            if (_dragEdge.x < 0) frame.xMin = Mathf.Clamp(frame.xMin + moved.x, area.xMin, frame.xMax - smallest.x);
+            if (_dragEdge.y > 0) frame.yMax = Mathf.Clamp(frame.yMax + moved.y, frame.yMin + smallest.y, area.yMax);
+            if (_dragEdge.y < 0) frame.yMin = Mathf.Clamp(frame.yMin + moved.y, area.yMin, frame.yMax - smallest.y);
             return frame;
         }
 
         /// <summary>잡은 가장자리를 moved만큼 옮긴 너비나 높이에 내용 배율을 맞추고 작업 영역 area 안에 든 자리를 반환한다.</summary>
         private Rect Scaled(Vector2 moved, Rect area)
         {
-            Vector2 full = _content.rect.size;
+            Vector2 full = FullSize;
             float head = -_content.anchoredPosition.y;
             float wide = (_startFrame.width + moved.x * _dragEdge.x) / full.x;
             float tall = (_startFrame.height + moved.y * _dragEdge.y - head) / full.y;
@@ -178,7 +188,7 @@ namespace EyeMaze
             return new Rect(Mathf.Clamp(left, area.xMin, area.xMax - size.x), Mathf.Clamp(bottom, area.yMin, area.yMax - size.y), size.x, size.y);
         }
 
-        /// <summary>창 배율을 적용하기 전의 영역 frame을 바탕 화면에 배치하고 내용 묶음이 있으면 크기를 맞춘다.</summary>
+        /// <summary>창 배율을 적용하기 전의 영역 frame을 바탕 화면에 배치하고, 내용 묶음은 다 들어가는 배율로 줄이거나 키운 뒤 남는 쪽으로 넓힌다.</summary>
         private void Place(Rect frame)
         {
             _window.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, frame.width);
@@ -186,8 +196,12 @@ namespace EyeMaze
             Vector2 position = Vector2.Scale(frame.min - _window.rect.min, WindowScale);
             _window.localPosition = new Vector3(position.x, position.y, _window.localPosition.z);
             if (_content == null) return;
-            float scale = frame.width / _content.rect.width;
+            Vector2 inner = frame.size + Vector2.up * _content.anchoredPosition.y;
+            float scale = Mathf.Min(inner.x / FullSize.x, inner.y / FullSize.y);
             _content.localScale = new Vector3(scale, scale, 1f);
+            if (_keepAspect) return;
+            _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, inner.x / scale);
+            _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, inner.y / scale);
         }
     }
 }

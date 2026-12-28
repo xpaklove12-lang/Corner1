@@ -599,7 +599,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  _minimumPicks: 4
   _people:
   - _key:
       m_TableReference:
