@@ -74,9 +74,6 @@ namespace EyeMaze
         /// <summary>빛의 색을 따지는 판인지</summary>
         internal bool UsesColor => !HasPrism && (_coreColor != IrisColor.White || _lenses.Length > 0 || Array.Exists(_goalColors, color => color != IrisColor.White));
 
-        /// <summary>빨간 구슬이나 빨간 표적이 있어, 빗나감을 빨간색으로 알릴 수 없는 판인지</summary>
-        internal bool UsesRed => UsesColor && (_coreColor == IrisColor.Red || _coreOther == IrisColor.Red || Array.Exists(_lenses, lens => lens.Color == IrisColor.Red || lens.Outer == IrisColor.Red) || Array.Exists(_goalColors, color => color == IrisColor.Red));
-
         /// <summary>고리 ring에 놓인 발사점의 번호를 반환한다. 발사점이 없는 고리면 -1이다.</summary>
         internal int EmitterAt(int ring)
         {
