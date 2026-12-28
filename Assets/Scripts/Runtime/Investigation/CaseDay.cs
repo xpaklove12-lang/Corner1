@@ -180,7 +180,7 @@ namespace EyeMaze
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
-        [Tooltip("검안 정보를 받고 이 시간(초)이 지나면 명단을 검색하지 않아도 소지품 연락이 온다. 0이면 조건을 갖춰 검색해야만 온다")]
+        [Tooltip("검안 정보를 받고 이 시간(초)이 지나면 명단을 검색하지 않아도 소지품 연락이 온다. 그 전에 값을 하나라도 골라 검색하면 더 일찍 온다. 0이면 검색해야만 온다")]
         [SerializeField, Min(0f)] private float _belongingsDelay;
 
         [Header("바탕 화면 추가 기능")]
