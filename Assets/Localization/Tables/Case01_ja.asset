@@ -396,12 +396,16 @@ MonoBehaviour:
     m_Localized: "\u5019\u88DC\u304C\u591A\u3059\u304E\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958977
+    m_Localized: "{0} - \u73FE\u5834\u9451\u8B58\u73ED"
+    m_Metadata:
+      m_Items: []
   - m_Id: 188871687909376
     m_Localized: "\u6240\u6301\u54C1"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: "\u6240\u6301\u54C1.txt"
+    m_Localized: "\u6240\u6301\u54C1 \u9451\u8B58.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417

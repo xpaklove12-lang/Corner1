@@ -84,10 +84,7 @@ namespace EyeMaze
         [Header("소지품 연락")]
         [Tooltip("조건을 갖춘 명단 검색이 끝난 뒤 다음 연락이 오기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _searchDelay = 2.5f;
-        [Tooltip("보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _inboxDelay = 12f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
-        private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
 
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
@@ -370,19 +367,12 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
-        /// <summary>문서 file을 열었음을 받아, 보낸 문자함이면 받은 문자함 연락을 예약한다.</summary>
-        internal void NoteOpened(CaseFile file)
-        {
-            if (file.Id == CaseFile.SENT) Expect(_inboxNotices.Of(BelongingsCase(file.Case)), _inboxDelay);
-        }
-
-        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
+        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
             CaseDay day = BelongingsCase(searched);
             if (day.Belongings.Length == 0 || !HasReceived(searched, CaseFile.AUTOPSY)) return;
-            if (!_notices.Of(day).Sent) Expect(_notices.Of(day), _searchDelay);
-            else if (HasReceived(day, CaseFile.SENT)) Expect(_inboxNotices.Of(day), _searchDelay);
+            Expect(_notices.Of(day), _searchDelay);
         }
 
         /// <summary>눈 day의 소지품을 가진 사건을 반환한다. 지도를 함께 쓰는 날에는 어느 눈이든 같은 사건이다.</summary>
@@ -399,14 +389,13 @@ namespace EyeMaze
             notice.Expected = true;
         }
 
-        /// <summary>사건마다 예약한 소지품과 받은 문자함 연락을 정한 시간이 지나면 한 번씩 보낸다.</summary>
+        /// <summary>사건마다 예약한 소지품 연락을 정한 시간이 지나면 한 번씩 보낸다.</summary>
         private void TickBelongings()
         {
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 CaseDay day = _reader.CaseAt(i);
                 if (Due(_notices.Of(day), day)) OfferFound(day, CaseFile.BELONGINGS);
-                if (Due(_inboxNotices.Of(day), day)) OfferFound(day, CaseFile.INBOX);
             }
         }
 
@@ -429,8 +418,8 @@ namespace EyeMaze
             ReceiveLines(lab, day.DocumentOf(id).Message, day, () =>
             {
                 CompleteTransfer(thread, FileOf(day, id));
-                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.SENT) != null)
-                    CompleteTransfer(thread, FileOf(day, CaseFile.SENT));
+                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.MESSAGES) != null)
+                    CompleteTransfer(thread, FileOf(day, CaseFile.MESSAGES));
             }, cue: ClockCue.Offer(id));
         }
 

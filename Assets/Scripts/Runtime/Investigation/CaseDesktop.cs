@@ -457,7 +457,6 @@ namespace EyeMaze
             // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
             ShowWindow(pad.Window, file.ShortName);
             if (!reopen) ReadFile(pad, file);
-            _messenger.NoteOpened(file);
         }
 
         /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다.</summary>

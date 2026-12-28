@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "Findings"
+    m_Localized: "Findings.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "Sending the findings for both bodies, one file per case number.\nI'll follow up when we finish examining the items found with them."
+    m_Localized: "Sending the findings for both bodies, one file per case number.\nWe also found a cell phone at the scene.\nI'll follow up when we finish examining it."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "02-0114 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 12, around 23:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
+    m_Localized: "02-0114 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 13, around 00:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086

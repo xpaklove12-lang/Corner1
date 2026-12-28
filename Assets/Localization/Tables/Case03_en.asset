@@ -363,12 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
-    m_Localized: 'We found one phone at the bottom of the pit.
-
-      Part of its memory is damaged, so we have no number or subscriber.
-
-      We are recovering the messages
-      left on the phone. Here is the sent folder first.'
+    m_Localized: "We've finished examining the phone.\nIts memory is damaged, so we can't identify the number or subscriber.\nSome text messages were recovered. Sending them as a file."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893209
@@ -376,15 +371,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893210
-    m_Localized: 'Snapped in the middle. The screen stays dark.
-
-      Dirt is packed
-      into the gaps.'
+    m_Localized: "Content<pos=5.6em>Flip phone x1\nState<pos=5.6em>Bent at the hinge, cracked screen, soil in gaps\nRemarks<pos=5.6em>Inoperable, memory partly damaged, some texts recovered"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: 'The serial number sticker is scratched
-      out.'
+    m_Localized: "Content<pos=5.6em>Serial number sticker, made 2001. 09\nState<pos=5.6em>Sticker scratched, number illegible\nRemarks<pos=5.6em>Subscriber cannot be identified"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
@@ -452,30 +443,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304
-    m_Localized: Phone.jpg
+    m_Localized: "Phone Report.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553216
-    m_Localized: Sent.txt
+    m_Localized: "Phone Messages.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Localized: "[Forensics]   Recovered phone messages\n\nSent messages\nTo<pos=110>My other half\n\n1. 11. 19:20<pos=110>Couldn't hear you over the saw\n1. 12. 12:20<pos=110>Got two tickets for 5:40\n1. 12. 15:48<pos=110>One more chair leg to carve, then I'm off\n1. 12. 22:31<pos=110>Come to the greenhouse."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553218
-    m_Localized: Received.txt
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553219
-    m_Localized: "[Forensics]   Recovered phone messages\n\nReceived messages\nFrom<pos=110>My other half\n\n1. 11. 18:55<pos=110>Why aren't you answering?\n1. 12. 12:24<pos=110>Great! One more perm and I'll head over\n1. 12. 15:51<pos=110>No rush. Still washing stains off my hands\n1. 12. 22:12<pos=110>You said just one call\n1. 12. 22:25<pos=110>I'm freezing. Where are you?\n1. 12. 22:33<pos=110>Why did you go there?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553220
-    m_Localized: 'We recovered the received folder too.
-
-      Only the saved contact
-      name remains.'
+    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=110>My Love\u2665\n\n1. 11. 18:55<pos=110>Received<indent=180>What are you doing? Why aren't you answering?</indent>\n1. 11. 19:20<pos=110>Sent<indent=180>Sorry :( The saw was so loud I missed the alert</indent>\n1. 11. 19:22<pos=110>Received<indent=180>-_-</indent>\n1. 12. 12:20<pos=110>Sent<indent=180>Got the tickets. The 5:40 one</indent>\n1. 12. 12:24<pos=110>Received<indent=180>Great. I'll finish this client's color, get ready and head over.</indent>\n1. 12. 15:48<pos=110>Sent<indent=180>Heading out now</indent>\n1. 12. 15:51<pos=110>Received<indent=180>No rush. The hair dye won't come off my hands :(</indent>\n1. 12. 22:12<pos=110>Received<indent=180>Where did you go? You said just one call</indent>\n1. 12. 22:25<pos=110>Received<indent=180>Where are you.. I'm cold..</indent>\n1. 12. 22:31<pos=110>Sent<indent=180>Come to the greenhouse.</indent>\n1. 12. 22:33<pos=110>Received<indent=180>The greenhouse? Why did you go there? What are you doing? Come back here.</indent>\n1. 12. 23:36<pos=110>Received<indent=180>Let's talk. I'll come to you.</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840

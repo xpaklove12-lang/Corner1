@@ -392,23 +392,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553216
-    m_Key: day3.case.sent.file
+    m_Key: day3.case.messages.file
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Key: day3.case.sent.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553218
-    m_Key: day3.case.inbox.file
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553219
-    m_Key: day3.case.inbox.body
-    m_Metadata:
-      m_Items: []
-  - m_Id: 350316572553220
-    m_Key: day3.case.inbox.hello
+    m_Key: day3.case.messages.body
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840

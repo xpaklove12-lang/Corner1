@@ -58,7 +58,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852419
-    m_Localized: "We checked his coat again.\nOne pocket has a hole.\nWe found four items inside the lining.\nI'm sending the photos."
+    m_Localized: "We finished examining his belongings.\nWe found four items inside the coat lining.\nThey seem to have slipped through a hole in the pocket.\nI'm sending the photos and forensic notes."
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852421
@@ -66,11 +66,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852422
-    m_Localized: "05:10  07:05  09:00  10:55\nThe bottom is torn off."
+    m_Localized: "Content<pos=5.6em>Four times\nState<pos=5.6em>Lower part torn off, remainder not found\nRemarks<pos=5.6em>Purpose unknown"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852423
-    m_Localized: "Blank.\nCreased from repeated folding."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Repeated fold marks\nRemarks<pos=5.6em>Presumed to be in regular use"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852424
@@ -78,11 +78,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852425
-    m_Localized: "\"Burn ointment 20 g\"\nGrime on the cap from handling."
+    m_Localized: "Content<pos=5.6em>Burn ointment, 20 g\nState<pos=5.6em>Creased tube, discolored cap\nRemarks<pos=5.6em>Medicine for treatment"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852426
-    m_Localized: "Rolled up from the end.\nAlmost empty."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Rolled up to the end, almost empty\nRemarks<pos=5.6em>Presumed long-term use"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852427
@@ -90,11 +90,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852428
-    m_Localized: "\"1 meal  Dong\u25A1 Bus\"\nThe stamp is smudged."
+    m_Localized: "Content<pos=5.6em>Meal ticket x1, Dong\u25A1 Bus\nState<pos=5.6em>Stamp smeared, partly illegible\nRemarks<pos=5.6em>Presumed staff ticket of a bus company"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852429
-    m_Localized: "Blank.\nThe corners are worn."
+    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Center fold, worn corners\nRemarks<pos=5.6em>None"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852430
@@ -102,11 +102,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852431
-    m_Localized: "\"1 birthday cake, 9 candles\"\n\"By 6:00, Jan 13\"\nThe writing is big and crooked."
+    m_Localized: "Content<pos=5.6em>Birthday cake, 9 candles, by Jan 13\nState<pos=5.6em>Torn top edge, center fold\nRemarks<pos=5.6em>Presumed written by a child"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852432
-    m_Localized: "Written in colored pencil.\n\"One with lots of strawberries\""
+    m_Localized: "Content<pos=5.6em>\"One with lots of strawberries\", drawings\nState<pos=5.6em>Colored pencil, folded corner\nRemarks<pos=5.6em>Presumed same writer as the front"
     m_Metadata:
       m_Items: []
   - m_Id: 192128703377408

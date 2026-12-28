@@ -444,7 +444,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: "\uC18C\uC9C0\uD488.txt"
+    m_Localized: "\uC18C\uC9C0\uD488 \uAC10\uC2DD.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417
@@ -457,6 +457,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776958976
     m_Localized: "\uD6C4\uBCF4\uAC00 \uB108\uBB34 \uB9CE\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776958977
+    m_Localized: "{0} - \uD604\uC7A5 \uAC10\uC2DD\uBC18"
     m_Metadata:
       m_Items: []
   references:

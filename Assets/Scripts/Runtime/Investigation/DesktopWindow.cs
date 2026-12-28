@@ -34,16 +34,24 @@ namespace EyeMaze
         /// <summary>작업 단추에 title을 적고 창을 보인다. 새로 연 창의 단추는 맨 오른쪽에 놓는다.</summary>
         internal void Open(string title)
         {
-            _taskName.text = title;
             if (!IsOpen) _task.transform.SetAsLastSibling();
             _task.SetActive(true);
+            NameTask(title);
             gameObject.SetActive(true);
+        }
+
+        /// <summary>작업 단추에 title을 적고, 이름이 잘리지 않게 단추 너비를 글과 양옆 여백에 맞춘다.</summary>
+        private void NameTask(string title)
+        {
+            _taskName.text = title;
+            float margin = -_taskName.rectTransform.sizeDelta.x;
+            _task.GetComponent<LayoutElement>().preferredWidth = Mathf.Ceil(_taskName.preferredWidth + margin);
         }
 
         /// <summary>현재 언어의 title로 열린 창의 작업 단추만 갱신한다.</summary>
         internal void RefreshTitle(string title)
         {
-            if (IsOpen) _taskName.text = title;
+            if (IsOpen) NameTask(title);
         }
 
         /// <summary>최소화한 창을 다시 보인다.</summary>
