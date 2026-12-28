@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800212
+    m_Localized: "Two steaming cups"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800213
+    m_Localized: "Two paper cups sit by a motionless carousel. Steam rises from both.\n\nTwo people may have been here recently. Look for the cups in other photographs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800214
+    m_Localized: "Pots on the floor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800215
+    m_Localized: "A sunflower stands beside a broken pot. The view is close to the floor.\n\nThe victim may have crouched or fallen. What broke the pot remains unclear."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800216
+    m_Localized: "The man by the bridge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800217
+    m_Localized: "A man sits with his back to a river bridge. Two paper cups are visible.\n\nHe may have sat opposite the victim. Compare the cups and the bridge with the other view."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800218
+    m_Localized: "Through broken glass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800219
+    m_Localized: "The moon is clear through broken glass. The view angles upward.\n\nThe victim may have been looking up from below. Check for glass roofs or high windows."
+    m_Metadata:
+      m_Items: []
   - m_Id: 340410285010944
     m_Localized: Carpenter
     m_Metadata:

@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800220
+    m_Localized: "매표소 앞의 급여 봉투"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Localized: "매표소의 불은 꺼져 있다. 손에는 반으로 접은 급여 봉투가 들려 있다.\n\n영업이 끝난 뒤에 급여를 받았을 수 있다. 매표소 운영 시간과 직원 근무표를 대조하자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Localized: "접힌 붉은 좌석"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Localized: "붉은 의자가 모두 접혀 있고 바닥은 앞쪽으로 갈수록 낮아진다.\n\n앞쪽을 내려다보도록 만든 객석으로 보인다. 경사진 관람석이 있는 시설을 확인하자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Localized: "뒷벽의 작은 창"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Localized: "뒷벽의 작은 창에서 빛이 쏟아진다. 바닥에 쓰러진 뒤에도 손에 봉투가 남아 있다.\n\n객석 뒤에서 빛을 비추는 설비가 있었을 수 있다. 매표소 앞에서 본 봉투와 같은지도 확인하자."
+    m_Metadata:
+      m_Items: []
   - m_Id: 613100000000001
     m_Localized: "yyyy\uB144 M\uC6D4 d\uC77C"
     m_Metadata:
