@@ -2272,6 +2272,56 @@ MonoBehaviour:
         Data4: 0
       Path: 
     _pitchSpread: 0
+  - _cue: 97
+    _event:
+      Guid:
+        Data1: -1263086389
+        Data2: 1289273662
+        Data3: 2115527825
+        Data4: 43966222
+      Path: event:/SFX/PhotoTurn
+    _volume: 0.134
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0.5
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.65
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+  - _cue: 98
+    _event:
+      Guid:
+        Data1: -1369054970
+        Data2: 1103957944
+        Data3: -1227378524
+        Data4: 1847805957
+      Path: event:/SFX/GameOverRetry
+    _volume: 0.703
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 3d000000
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
   _loops:
   - _loop: 0
     _event:
@@ -2678,6 +2728,21 @@ MonoBehaviour:
     _dimLevel: 0.8
     _screenLevel: 0
     _scopeLevel: 0
+  - _loop: 31
+    _event:
+      Guid:
+        Data1: -837007835
+        Data2: 1115991835
+        Data3: 1548502421
+        Data4: -531639946
+      Path: event:/AMB/DeviceFan
+    _volume: 0.1114
+    _fadeInSeconds: 0.05
+    _fadeOutSeconds: 0.3
+    _idleLevel: 1
+    _dimLevel: 1
+    _screenLevel: 1
+    _scopeLevel: 0.3
   _dimFadeSeconds: 1.5
   _sceneLoops:
   - _sceneName: CounselorRoom

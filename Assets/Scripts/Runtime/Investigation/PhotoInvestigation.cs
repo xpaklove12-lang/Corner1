@@ -99,7 +99,8 @@ namespace EyeMaze
             int photo = _candidates.Photo;
             // 장소 대조가 끝나 결과가 뜨는 소리를 낸다.
             if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.LookupDone);
-            if (_candidates.Photo >= 0 && _candidates.Photo != photo) GameSound.Play(SoundCue.Select);
+            // 대조하는 사진이 다음 장으로 넘어가는 소리를 낸다.
+            if (_candidates.Photo >= 0 && _candidates.Photo != photo) GameSound.Play(SoundCue.PhotoTurn);
             Refresh();
         }
 
@@ -251,7 +252,7 @@ namespace EyeMaze
             if (CanSearch)
             {
                 _candidates.Search(SearchablePhotos());
-                if (_candidates.Photo >= 0) GameSound.Play(SoundCue.Select);
+                if (_candidates.Photo >= 0) GameSound.Play(SoundCue.PhotoTurn);
                 SetMap(true);
                 return false;
             }

@@ -8,6 +8,7 @@
 {4e04a3c9-d770-4265-8cf9-070d7d638f61} bus:/Reverb
 {f143cc51-52d5-4140-9e26-5cfef4aa263d} bus:/SFX
 {3ff1c7dc-eea4-4432-b5b7-03fa195ca701} bus:/UI
+{ce1c4625-af1b-4284-9545-4c5c76d14fe0} event:/AMB/DeviceFan
 {5ddfea65-b5a8-4081-b24a-f0eab318b925} event:/AMB/OfficeCity
 {e3255b22-596c-415e-812a-bf6bc5de8753} event:/AMB/OfficeComputer
 {4c544a9b-f18c-411d-bae3-eb5f5999e5c1} event:/AMB/OfficeDrone
@@ -44,10 +45,12 @@
 {e921bc60-8290-4145-ab50-da132ff9e467} event:/SFX/DispatchL8
 {20f6817d-8538-48d3-a322-0773b086641f} event:/SFX/EvidenceArrive
 {1dc0dd14-a1ff-4396-8edc-1fbdfd40b643} event:/SFX/FragmentPick
+{ae65e106-0fb8-41cd-a4b0-d7b60548236e} event:/SFX/GameOverRetry
 {ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus
 {6f15ad98-3186-420d-8f41-bd09ac12631d} event:/SFX/LensEmpty
 {8a48e3ff-3913-45dd-94bd-8ee1996d9308} event:/SFX/LightFlicker
 {69714c7d-c53e-437c-8963-84e2969e4a86} event:/SFX/PhotoAlign
+{b4b6d4cb-c13e-4cd8-9164-187e0edf9e02} event:/SFX/PhotoTurn
 {b13e3026-bd38-4af5-9818-6f2cf5853b14} event:/SFX/ScopeClose
 {2833d33f-3ec8-40f5-bff8-0cbc426c5675} event:/SFX/ScopeDeflect
 {3756e384-5430-42f7-a166-fbdb5b0a1327} event:/SFX/ScopeOpen

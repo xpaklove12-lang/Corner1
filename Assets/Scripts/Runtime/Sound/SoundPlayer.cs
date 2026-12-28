@@ -52,6 +52,8 @@ namespace EyeMaze
             public float Dim = 1f;
             public float DimTarget = 1f;
             public float DimSpeed;
+            /// <summary>돌아가는 기계의 지금 빠르기에 맞춘 음량 배율</summary>
+            public float Drive = 1f;
             /// <summary>마지막으로 이 소리를 바꾼 상자 일이 이미 지난 초. 다음 프레임에 그만큼 음량 변화를 앞당기고, 같은 틀의 뒤 일은 그 시각까지만 따라잡는다</summary>
             public float CatchUp;
             /// <summary>다음 한 번의 진행에서 CatchUp을 앞당기지 않고 남겨 둘지. 미리보기를 뒤 시점부터 시작할 때 다음 틀에 칠 상자 일이 그 시각의 상태부터 시작하게 한다</summary>
@@ -410,6 +412,29 @@ namespace EyeMaze
         {
             foreach (Voice v in _loopVoices)
                 if (v.HasLoop && v.Loop == loop) FadeOut(v, fadeSeconds);
+        }
+
+        /// <summary>
+        /// 깔리는 소리의 크기와 높낮이를 기계의 지금 빠르기에 맞춘다. 꺼져 있으면 켜고, level이 0이면 그 소리에 정한 시간 동안 줄여 끈다.
+        /// loop, level(음량 배율 0~1), pitch(높낮이 배율)를 사용하며, 깔리는 소리 목록과 그 소리의 음량 배율, 높낮이를 바꾼다.
+        /// </summary>
+        public void DriveLoop(SoundLoop loop, float level, float pitch)
+        {
+            if (level <= 0f)
+            {
+                StopLoop(loop);
+                return;
+            }
+            StartLoop(loop);
+            foreach (Voice v in _loopVoices)
+            {
+                if (!v.HasLoop || v.Loop != loop || v.Stopping) continue;
+                v.Drive = level;
+                // 막 켠 소리가 제 크기로 튀지 않도록 음량을 바로 넣는다.
+                v.Applied = v.Volume * v.Base * GainFactor(v);
+                v.Instance.setVolume(v.Applied);
+                v.Instance.setPitch(pitch);
+            }
         }
 
         /// <summary>
@@ -847,7 +872,7 @@ namespace EyeMaze
         /// </summary>
         private float GainFactor(Voice v)
         {
-            float factor = v.Hide * v.Dim;
+            float factor = v.Hide * v.Dim * v.Drive;
             if (v.Music) factor *= v.Preview ? _duckPreview : _duckGame;
             if (!v.Preview && (v.Looping || v.Box)) factor *= _mute;
             if (v.HasLoop) factor *= _hush;

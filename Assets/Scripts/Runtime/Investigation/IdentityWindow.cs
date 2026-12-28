@@ -331,7 +331,7 @@ namespace EyeMaze
             if (shown > Case.JobCount)
             {
                 EndMatch();
-                GameSound.Play(SoundCue.RecordReturn);
+                GameSound.Play(SoundCue.LookupDone);
                 Refresh();
                 return;
             }

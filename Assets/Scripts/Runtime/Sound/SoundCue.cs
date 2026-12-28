@@ -194,5 +194,9 @@ namespace EyeMaze
         ScopeTint,
         /// <summary>수사실 장비: 장비 앞에서 렌즈를 바로 확대한다</summary>
         ScopeZoom,
+        /// <summary>수사 사진 창: 후보 검색이 사진 한 장의 대조를 시작한다. 직접 사진을 넘길 때는 내지 않는다</summary>
+        PhotoTurn,
+        /// <summary>게임오버 창: 다시 하기를 누른다</summary>
+        GameOverRetry,
     }
 }

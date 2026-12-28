@@ -36,6 +36,15 @@ namespace EyeMaze
         }
 
         /// <summary>
+        /// 옵토그래퍼의 냉각 팬 소리를 팬의 지금 빠르기에 맞춘다.
+        /// level(음량 배율, 0이면 끔)과 pitch(높낮이 배율)를 사용하며, 깔리는 소리를 바꾼다.
+        /// </summary>
+        internal static void Fan(float level, float pitch)
+        {
+            GameSound.DriveLoop(SoundLoop.DeviceFan, level, pitch);
+        }
+
+        /// <summary>
         /// 깔려 있던 판독 음악을 소리 설정에 정한 시간 동안 줄여 끈다. 수사실 음악은 씬이 끝날 때까지 그대로 둔다.
         /// 입력값은 없으며, 깔리는 소리를 바꾼다.
         /// </summary>
