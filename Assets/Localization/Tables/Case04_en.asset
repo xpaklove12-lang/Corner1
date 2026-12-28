@@ -482,6 +482,30 @@ MonoBehaviour:
     m_Localized: "It's too dark to make out."
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000166
+    m_Localized: Namgung Hyeok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000167
+    m_Localized: Bae Jongsu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000168
+    m_Localized: No Taesik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000169
+    m_Localized: Hwang Bogil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000170
+    m_Localized: Seok Dongman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000171
+    m_Localized: Woo Byeongchan
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
