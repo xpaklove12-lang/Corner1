@@ -111,7 +111,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000014
-    m_Localized: "Photo 01 / Ticket sales"
+    m_Localized: "Photo 01 / No location clue"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000015
@@ -123,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000017
-    m_Localized: "The ticket booth is dark.\nI hold an envelope folded in half.\nIt says \"Pay slip enclosed.\""
+    m_Localized: "Files and a calculator sit on the desk.\nThe wristwatch is just past five."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000018
@@ -147,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000023
-    m_Localized: "Weekends, 2 staff / Free screenings, film storage"
+    m_Localized: "Weekends, 2 staff / Film storage, rental"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000024

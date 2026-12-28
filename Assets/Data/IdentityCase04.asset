@@ -132,63 +132,9 @@ MonoBehaviour:
   _ranges:
   - _areas:
     - _shape: 0
-      _center: {x: 2.0, y: 2.0}
+      _center: {x: 6, y: 4.5}
       _end: {x: 0, y: 0}
-      _radius: 1.2
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 8.3, y: 5.8}
-      _end: {x: 0, y: 0}
-      _radius: 1.0
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 4.3, y: 6.7}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 10.7, y: 1.9}
-      _end: {x: 0, y: 0}
-      _radius: 1.1
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 6.0, y: 5.0}
-      _end: {x: 0, y: 0}
-      _radius: 1.15
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 1.7, y: 7.5}
-      _end: {x: 0, y: 0}
-      _radius: 1.0
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 7.7, y: 3.7}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 4.5, y: 1.4}
-      _end: {x: 0, y: 0}
-      _radius: 1.0
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 7.3, y: 7.7}
-      _end: {x: 0, y: 0}
-      _radius: 0.95
-      _angle: 70
-      _direction: 0
-    - _shape: 0
-      _center: {x: 10.8, y: 7.5}
-      _end: {x: 0, y: 0}
-      _radius: 1.1
+      _radius: 7.6
       _angle: 70
       _direction: 0
   - _areas:

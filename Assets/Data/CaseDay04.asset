@@ -730,7 +730,7 @@ MonoBehaviour:
       _center: {x: 0.5, y: 0.5}
       _zoom: 1
       _looks:
-      - _center: {x: 0.475, y: 0.67}
+      - _center: {x: 0.5, y: 0.66}
         _size: 0.62
         _pullSeconds: 0
         _closeSeconds: 0
@@ -739,7 +739,7 @@ MonoBehaviour:
         _focusSeconds: 0.5
         _glare: 0.75
         _holdSeconds: 0.85
-      - _center: {x: 0.407, y: 0.336}
+      - _center: {x: 0.233, y: 0.299}
         _size: 0.3
         _pullSeconds: 0
         _closeSeconds: 0.1
@@ -748,7 +748,7 @@ MonoBehaviour:
         _focusSeconds: 0.35
         _glare: 0.35
         _holdSeconds: 0.9
-      - _center: {x: 0.479, y: 0.187}
+      - _center: {x: 0.6, y: 0.18}
         _size: 0.28
         _pullSeconds: 0
         _closeSeconds: 0.23
