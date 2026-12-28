@@ -135,6 +135,8 @@ namespace EyeMaze
         private readonly Dictionary<SoundCue, float> _lastPlayAt = new Dictionary<SoundCue, float>();
         // 연달아 나는 신호를 점점 작게 내려고 신호마다 이어진 구간을 적어 둔다.
         private readonly Dictionary<SoundCue, RepeatRun> _repeats = new Dictionary<SoundCue, RepeatRun>();
+        // 여러 벌을 이어 붙인 소리가 다음에 시작할 자리의 순서
+        private readonly Dictionary<SoundCue, int> _nextStart = new Dictionary<SoundCue, int>();
         // 같은 순간에 이 소리를 끊는 신호를 담아 둘 목록 추가
         private readonly List<SoundCue> _cutters = new List<SoundCue>();
         // 시작 독백 줄 소리가 끝나는 실제 시각 추가
@@ -762,9 +764,25 @@ namespace EyeMaze
             // 음량 배율을 시작 전에 걸고, 끊을 때 잦아드는 시작 음량도 같은 값으로 둔다.
             instance.setVolume(volume);
             if (pitch != 1f) instance.setPitch(pitch);
+            // 설정 칸에 시작 자리가 있으면 그 자리부터 낸다.
+            int startAt = NextStart(cue);
+            if (startAt > 0) instance.setTimelinePosition(startAt);
             instance.start();
             instance.release();
             _cueVoices.Add(new Voice { Instance = instance, Cue = cue, Volume = volume, Target = volume });
+        }
+
+        /// <summary>
+        /// 설정 칸에 적힌 시작 자리들을 낼 때마다 차례로 돌려 고른다.
+        /// cue와 그 신호의 설정 칸을 사용하며, 시작할 자리(밀리초)를 반환하고 _nextStart를 다음 순서로 바꾼다. 적힌 자리가 없으면 0을 반환한다.
+        /// </summary>
+        private int NextStart(SoundCue cue)
+        {
+            float[] starts = _settings.FindCue(cue)?.StartSeconds;
+            if (starts == null || starts.Length == 0) return 0;
+            _nextStart.TryGetValue(cue, out int next);
+            _nextStart[cue] = (next + 1) % starts.Length;
+            return Mathf.RoundToInt(starts[next % starts.Length] * 1000f);
         }
 
         /// <summary>

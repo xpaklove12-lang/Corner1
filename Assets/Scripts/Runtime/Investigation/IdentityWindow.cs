@@ -286,13 +286,15 @@ namespace EyeMaze
         /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 그 사람만 못 고르게 하고 명단을 남겨 바로 다시 고르게 한다.</summary>
         public void Submit()
         {
+            // 맞고 틀림과 상관없이 누르는 소리를 낸다.
+            GameSound.Play(SoundCue.IdentityPress);
             Now.Confirmed = Case.IsOwner(Now.Person);
             if (Confirmed) _identified.Add(Case.KeyOf(Now.Person));
             Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
             if (!Confirmed)
             {
-                // 틀렸을 때만 소리를 내고 맞게 확정하면 내지 않는다.
-                GameSound.Play(SoundCue.LookupFail);
+                // 누르는 소리에 이어 틀렸다는 소리를 낸다.
+                GameSound.Play(SoundCue.IdentityWrong);
                 // 틀린 사람을 기억하고 선택만 비운다.
                 Now.Rejected.Add(Now.Person);
                 Now.Person = NONE;

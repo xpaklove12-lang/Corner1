@@ -198,5 +198,11 @@ namespace EyeMaze
         PhotoTurn,
         /// <summary>게임오버 창: 다시 하기를 누른다</summary>
         GameOverRetry,
+        /// <summary>기억 화면: 조사 글 한 줄이 적히기 시작한다. 줄이 다 적히면 끊는다</summary>
+        SurveyWrite,
+        /// <summary>신원 확인 창: 신원 확정을 누른다. 맞고 틀림과 상관없이 난다</summary>
+        IdentityPress,
+        /// <summary>신원 확인 창: 신원 확정을 눌렀는데 틀렸다. 누르는 소리와 겹치지 않게 조금 뒤에 난다</summary>
+        IdentityWrong,
     }
 }
