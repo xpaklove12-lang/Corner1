@@ -194,5 +194,15 @@ namespace EyeMaze
         ScopeTint,
         /// <summary>수사실 장비: 장비 앞에서 렌즈를 바로 확대한다</summary>
         ScopeZoom,
+        /// <summary>수사 사진 창: 후보 검색이 사진 한 장의 대조를 시작한다. 직접 사진을 넘길 때는 내지 않는다</summary>
+        PhotoTurn,
+        /// <summary>게임오버 창: 다시 하기를 누른다</summary>
+        GameOverRetry,
+        /// <summary>기억 화면: 조사 글 한 줄이 적히기 시작한다. 줄이 다 적히면 끊는다</summary>
+        SurveyWrite,
+        /// <summary>신원 확인 창: 신원 확정을 누른다. 맞고 틀림과 상관없이 난다</summary>
+        IdentityPress,
+        /// <summary>신원 확인 창: 신원 확정을 눌렀는데 틀렸다. 누르는 소리와 겹치지 않게 조금 뒤에 난다</summary>
+        IdentityWrong,
     }
 }

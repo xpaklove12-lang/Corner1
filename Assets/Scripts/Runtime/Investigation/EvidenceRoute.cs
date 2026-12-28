@@ -273,10 +273,10 @@ namespace EyeMaze
                 _borders[i].color = slot == i ? new Color32(0, 44, 149, 255) : new Color32(165, 170, 177, 255);
         }
 
-        /// <summary>지도와 수색 결과에 맞춰 사진 일람을 표시한다.</summary>
+        /// <summary>시신을 찾은 뒤 출동 기록을 볼 때만 사진 일람을 표시한다. 사진을 볼 때는 조사 글과 지도를 가리지 않게 끈다.</summary>
         internal void SetPhotoTools()
         {
-            _sheet.SetActive(_search.Mapping && _reader.SiteFound);
+            _sheet.SetActive(_search.Mapping && _reader.SiteFound && _search.ShowsRecord);
         }
     }
 }

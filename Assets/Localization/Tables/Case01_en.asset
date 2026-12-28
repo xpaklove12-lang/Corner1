@@ -432,14 +432,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: "A small boat hangs from a crane. The floor below is wet.\nThe victim seems to have done work involving boats."
+    m_Localized: "A boat hangs from a crane.\nThe floor is still wet, as if the boat was just lifted out of the water."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: 'A changing room with lockers and a long bench.
-
-      The victim
-      seems to wear separate work clothes on the job.'
+    m_Localized: "Lockers stand packed along both sides of the changing room.\nThe victim seems to have worked alongside many coworkers."
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000

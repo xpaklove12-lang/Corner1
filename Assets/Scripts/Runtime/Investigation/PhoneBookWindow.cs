@@ -35,12 +35,21 @@ namespace EyeMaze
         [Tooltip("한 줄이 다 찍힌 뒤 다음 줄로 넘어가기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _rowPause = 0.25f;
 
+        [Header("Backspace를 누르고 있을 때")]
+        [Tooltip("누른 뒤 이어서 지우기 시작할 때까지의 시간(초)")]
+        [SerializeField, Min(0f)] private float _eraseDelay = 0.4f;
+        [Tooltip("이어서 지울 때 숫자 하나마다의 간격(초)")]
+        [SerializeField, Min(0f)] private float _eraseInterval = 0.07f;
+
         private PhoneBook.Entry _found;
         private LocalizedString _message;
         private string _digits = "";
         // 찾기를 누른 뒤 글을 찍어 온 시간. 다 찍었으면 _typing이 거짓이다.
         private float _elapsed;
         private bool _typing;
+        // 이 창에서 누른 Backspace를 아직 떼지 않았으면 참이다. 다음 숫자는 _nextErase에 지운다.
+        private bool _erasing;
+        private float _nextErase;
 
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
 
@@ -64,12 +73,33 @@ namespace EyeMaze
             ShowTyped();
         }
 
-        /// <summary>창이 맨 앞일 때 키보드의 숫자, Backspace, Enter를 읽어 번호를 바꾸거나 업체를 찾는다.</summary>
+        /// <summary>창이 맨 앞일 때 키보드의 숫자, Backspace, Enter를 읽어 번호를 바꾸거나 업체를 찾는다. 숫자와 Backspace는 누를 때 화면 단추와 같은 단추 소리를 낸다.</summary>
         internal void HandleInput()
         {
-            if (GameInputManager.TryReadDigit(out int digit)) Type(digit);
-            if (GameInputManager.ErasePressed) Erase();
+            if (GameInputManager.TryReadDigit(out int digit))
+            {
+                GameSound.Play(SoundCue.DeskClick);
+                Type(digit);
+            }
+            HandleErase();
             if (GameInputManager.TryConsumeConfirm()) Search();
+        }
+
+        /// <summary>Backspace를 누르면 숫자 하나를 지우고, 누르고 있으면 _eraseDelay 뒤부터 _eraseInterval마다 이어서 지운다. 소리는 누를 때 한 번만 낸다.</summary>
+        private void HandleErase()
+        {
+            if (GameInputManager.ErasePressed)
+            {
+                GameSound.Play(SoundCue.DeskClick);
+                Erase();
+                _erasing = true;
+                _nextErase = Time.time + _eraseDelay;
+                return;
+            }
+            _erasing &= GameInputManager.EraseHeld;
+            if (!_erasing || Time.time < _nextErase) return;
+            Erase();
+            _nextErase = Time.time + _eraseInterval;
         }
 
         /// <summary>숫자 digit을 번호 뒤에 붙이고 지난 결과를 지운다. 일곱 자리가 찼으면 받지 않는다.</summary>

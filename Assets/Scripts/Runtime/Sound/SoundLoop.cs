@@ -62,5 +62,7 @@ namespace EyeMaze
         OfficeCity,
         /// <summary>왼쪽 앞 벽 바깥의 배관으로 물이 흘러내리는 소리. 긴 무음 사이에 가끔 난다</summary>
         OfficePipe,
+        /// <summary>옵토그래퍼의 냉각 팬이 도는 소리. 팬이 빨라지고 느려지는 만큼 크기와 높낮이가 바뀐다</summary>
+        DeviceFan,
     }
 }

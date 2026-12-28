@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-60`
+접두어 `CASE` · 다음 번호 `CASE-62`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -38,7 +38,7 @@ flowchart TD
 
 옵토그래퍼에 접근하면 기판의 두 냉각 팬이 각자의 중심축으로 가속하고, 책상이나 단말로 돌아가면 서서히 멈춘다. 각 팬의 분당 회전 수와 방향, 공통 가속·감속 시간을 인스펙터에서 정한다. 본체와 기판은 수사실 조명 아래에서 URP용 색상, 노멀, 금속도와 평활도를 반영한다. [모델과 텍스처를 갱신하는 절차](../art/optographer-painter.md)를 따른다.
 
-수사 장비와 창에서 쓰는 키보드 단축키는 한 곳에서 관리한다. 진행과 확인에는 Enter 또는 숫자패드 Enter를 쓴다. 한 번의 확인 입력은 한 단계에만 적용한다. Space는 진행에 사용하지 않으며 메신저 입력란에서는 공백을 입력한다.
+수사 장비와 창에서 쓰는 키보드 단축키는 한 곳에서 관리한다. 진행과 확인에는 Enter 또는 숫자패드 Enter를 쓴다. 한 번의 확인 입력은 한 단계에만 적용한다. Space는 진행에 사용하지 않는다.
 
 앉은 수사관이 책상과 장비의 정면을 본다. 책상 위에 옵토그래퍼와 CRT 컴퓨터가 떨어져 있다. 수사실을 열면 착석 위치에서 모니터의 화면 보호기가 보인다. 옵토그래퍼는 홍채 퍼즐 전용으로 렌즈 아래에는 선택 버튼과 회전 다이얼만 있다.
 
@@ -75,10 +75,10 @@ flowchart TD
 
 ### 경찰 메신저 (CASE-02)
 
-처음에는 강연수만 보인다. 수정체를 열면 자유 입력이 가능해진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
+처음에는 강연수만 보인다. 답장은 준비된 글을 보내기만 하고 직접 쓰지 않는다. 수정체를 열어 인계가 끝나면 답장 칸이 사라지고 대화가 창 아래까지 이어진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
-- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 작성 중인 답장도 전송되지 않는다.
-- 동료별로 기록, 작성 중인 글, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 대화 기록은 입력란 위까지 이어진다. 대화가 길어 한 화면에 들어가지 않을 때만 세로 스크롤바가 나타나고 휠과 드래그로도 읽을 수 있다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
+- 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 준비된 답장도 전송되지 않는다.
+- 동료별로 기록, 첨부 상태와 읽지 않은 메시지 수를 구분한다. 새 동료의 첫 메시지가 오면 그 대화를 열 때까지 이름과 안 읽은 수가 깜박인다. 제목 표시줄 바로 아래에 대화 상대와 대화 내역이 나란히 놓인다. 대화 상대는 인계 담당자부터 표시 가능한 사람만 위에서부터 붙여 나열한다. 오프라인 구분선은 마지막 사람을 따라가고, 목록이 넘치면 프로필과 사건 정보를 고정한 채 휠과 드래그로 목록만 세로로 움직인다. 대화 기록은 인계 중에는 답장 칸 위까지, 그 뒤에는 창 아래까지 이어진다. 대화가 길어 한 화면에 들어가지 않을 때만 세로 스크롤바가 나타나고 휠과 드래그로도 읽을 수 있다. 맨 아래에서는 새 글을 따라가고, 이전 글을 읽는 중에는 위치를 유지한다.
 - 동료 메시지가 끝나면 다른 대화를 보고 있어도 첨부를 발신자 대화와 사건 기록에 자동으로 저장한다. 파일이 도착한 메시지 바로 다음에 문서 아이콘과 파일명, 열기 단추가 있는 카드를 한 장씩 놓는다. 카드는 대화 내역과 함께 스크롤하고 이전 카드도 다시 열 수 있다. 별도의 수신 문구, 고정 첨부 칸, 전송 상태와 진행 막대는 표시하지 않는다. 수정체 카드를 누르면 해당 눈으로 전환해 판독이나 사진을 연다. 대화에서는 글만 보낼 수 있다.
 - 사진, 메신저, 문서와 신원 확인 창은 제목 표시줄을 끌어 이동한다. 화면 크기를 바꾸거나 최소화한 창을 복원하면 작업 표시줄 위쪽 영역에 창 전체가 들어오도록 위치를 보정한다.
 - 창의 폭이 920 미만이거나 높이가 660 미만이면 프로필, 부서, 분류와 안내를 접는다. 동료 이름과 안 읽은 수, 사건 번호를 남기고 대화, 첨부, 답장과 출동 보고에 자리를 더 준다.
@@ -139,7 +139,7 @@ flowchart TD
 
 ### 수사팀 파견과 수색 결과 (CASE-07)
 
-- 후보를 골라 파견하면 강연수에게 보고한다. 수신 중에는 Enter로 메시지를 끝까지 보고 스크롤로 이전 대화를 볼 수 있다. 보고 중에는 답장 칸이 메신저의 입력란 자리를 대신하고, 대화 기록은 그 위 안내 띠까지만 보인다. 강연수의 확인에 답장하고 수사팀 파견을 누르면 수색 장면을 거쳐 결과를 보고받는다. 파견 직후 강연수나 현장팀의 출동 확인 메시지와 알림은 오지 않는다.
+- 후보를 골라 파견하면 강연수에게 보고한다. 수신 중에는 Enter로 메시지를 끝까지 보고 스크롤로 이전 대화를 볼 수 있다. 보고 중에는 메신저 아래쪽에 답장 칸이 다시 나오고, 대화 기록은 그 위 안내 띠까지만 보인다. 강연수의 확인에 답장하고 수사팀 파견을 누르면 수색 장면을 거쳐 결과를 보고받는다. 파견 직후 강연수나 현장팀의 출동 확인 메시지와 알림은 오지 않는다.
 - 출동을 지시하면 답장 칸에 "현장 보고를 기다리는 중입니다."가 나온다. 잠시 뒤 방이 어두워지고 장면이 시작된다. 장면이 끝나면 방이 다시 밝아지고 현장 보고가 도착한다.
 - 장면은 형사가 직접 찾는 눈높이로 나온다. 지도에서 고른 곳마다 배경, 빛, 하는 일이 다르다. 상자 뚜껑을 열거나 천막을 걷는 식이고, 손전등은 어두운 곳에서만 든다.
 - 어두워질 때부터 장면이 끝날 때까지 Esc를 누르고 있으면 보고로 건너뛴다.
@@ -167,7 +167,7 @@ flowchart TD
 
 두 번째로 헛걸음하면 강연수의 마지막 말 뒤에, 누군가의 손이 책상 위의 수사기록철을 가져가는 장면이 나온다.
 
-- 마지막 말이 다 찍히면 읽을 시간을 두고 어두워진다. 손이 기록철을 가져가고 볼펜만 남은 뒤, 발소리가 멀어지고 문이 닫히며 빛이 사라진다. 검은 화면이 걷히면 게임오버 창이 드러난다.
+- 마지막 말이 다 찍히면 읽는 동안 사무실 소리가 줄어들고, 이어서 화면이 천천히 어두워지며 소리도 사라진다. 손이 기록철을 가져가고 볼펜만 남은 뒤, 발소리가 멀어지고 문이 닫히며 빛이 사라진다. 검은 화면이 걷히면 게임오버 창이 드러난다.
 - 겉장에는 마지막으로 출동을 지시한 사건의 번호가 나온다. 메신저의 "담당 사건"과 같은 번호다.
 - Esc나 게임패드 B를 1초 누르고 있으면 건너뛴다. 전에 본 장면이어도 같다.
 - 장면 동안에는 다른 창과 옵션 창이 열리지 않는다.
@@ -278,7 +278,7 @@ flowchart TD
 
 - 메신저, 사진과 지도, 판독 이력과 장비 안내, 신원 확인, 수신 문서에 현재 언어의 문구를 표시한다.
 - 소지품 창을 최소화해도 작업 표시줄의 파일 이름은 새 언어로 바뀐다. 창을 다시 열면 고른 물건과 보고 있던 면은 그대로이고 설명은 새 언어로 나온다.
-- 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 직접 입력한 글과 출동 당시 구역은 그대로 남는다.
+- 이전 대화의 발신자, 수신 글, 정해진 답장과 파일 내역도 현재 언어로 표시한다. 출동 당시 구역은 그대로 남는다.
 - 언어를 바꿔도 받던 파일과 열어 둔 문서의 진행 상태를 유지한다. 떠 있는 수신 알림은 남은 시간을 유지하고 발신자와 안내 글만 바꾼다. 이전 대화를 다시 표시할 때 수신 알림을 반복하지 않는다.
 
 ### 수사 진행에 따른 사건 시계 (CASE-32)
@@ -288,7 +288,7 @@ flowchart TD
 - 첫 사진을 받으면 첫 판독 시각, 출동 명령을 보내면 파견 시각으로 바뀐다. 헛걸음과 재파견에서는 별도 시간 노드가 없으면 현재 시각을 유지한다.
 - 시신을 찾으면 발견 시각으로, 검안 파일의 전송을 마치면 수신 시각으로 바뀐다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
 - 접수기록과 소포 조사기록을 보내는 날에는 두 문서에 사건 시작 일시가 나온다. 배당 메일에는 시작일이 나오고 검안 정보를 이튿날 받아도 발견일에는 시신을 찾은 날짜가 표시된다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
-- 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시하고 직접 입력한 답장은 그대로 둔다.
+- 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시한다.
 
 ### 새 연락 알림 (CASE-29)
 
@@ -397,7 +397,7 @@ flowchart TD
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글, 지도 미리보기와 후보의 시설 기록은 `수사 사진 뷰어`, 대조 지도와 그 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다. 장소 번호마다 쓸 그림과 소리, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 번호에 맞는 그림이 없으면 기본 그림을 쓴다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
-- `수사 제외 장면`은 `수사관 컴퓨터`에서 게임오버 창 바로 위에 놓는다. 그래야 검은 화면이 걷히며 게임오버 창이 드러난다. 읽을 시간과 어두워지는 시간은 `RemovalCutscene`에서 정한다. 그림과 데이터는 `Assets/Arts/Investigation/Removed/`에 있다. `CaseTaken`은 겉장의 번호 칸을 비워 둔 그림판, `CaseDigits`는 번호를 만드는 숫자 그림, `RemovedFileTrack`은 장마다 번호 칸의 네 모서리다. 그림판을 다시 만들면 `RemovedFileTrack`도 같은 장 수로 다시 만든다. 사건 번호에는 숫자와 붙임표만 쓴다.
+- `수사 제외 장면`은 `수사관 컴퓨터`에서 게임오버 창 바로 위에 놓는다. 그래야 검은 화면이 걷히며 게임오버 창이 드러난다. 읽을 시간과 어두워지는 시간, 사무실 소리가 줄어드는 정도는 `RemovalCutscene`에서 정한다. 그림과 데이터는 `Assets/Arts/Investigation/Removed/`에 있다. `CaseTaken`은 겉장의 번호 칸을 비워 둔 그림판, `CaseDigits`는 번호를 만드는 숫자 그림, `RemovedFileTrack`은 장마다 번호 칸의 네 모서리다. 그림판을 다시 만들면 `RemovedFileTrack`도 같은 장 수로 다시 만든다. 사건 번호에는 숫자와 붙임표만 쓴다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `Opto`에 장비 메시와 재질, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
 - 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 메신저창 프리팹의 CaseHandover에서 설정한다. 인계와 파견 대사는 `Game 표`에 있다.
 - 시스템의 CaseMessageFeed에서 첫 수신 대기, 문장 사이 간격, 글자당 표시 시간과 입력 표시의 점 간격을 설정한다. 도착 알림은 소리 설정의 신호로 나고 전체 음량과 효과음 설정을 따른다([소리](sound.md) SND-48). 인계와 출동 협의는 내부망 창의 세로 ScrollRect와 CaseChatLog를 공유한다. 출동 보고의 입력 가림막은 내부망 창의 제목 줄 아래만 덮고, 대화 본문과 기록 이동 단추를 제외한다. `메신저창`의 입력란이나 대화 스크롤을 옮기면 `출동 보고`의 `작전 지시` 위치와 CaseMessenger의 출동 보고 높이도 함께 맞춘다. 어긋나면 입력란이 두 개로 보이고, 안내 띠가 대화와 겹친 곳에서는 "위치 다시 정하기"가 눌리지 않는다.
@@ -439,7 +439,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.BlinkReply`, `CompactWindowLayout.Refresh` |
+| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `CompactWindowLayout.Refresh` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |

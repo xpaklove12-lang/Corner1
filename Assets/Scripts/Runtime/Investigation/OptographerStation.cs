@@ -168,6 +168,7 @@ namespace EyeMaze
 
         void OnDisable()
         {
+            _fans.Silence();
             if (_pointer) _pointer.OverDeskTarget = false;
             if (_lensHint) _lensHint.Hide();
             if (_monitorHint) _monitorHint.Hide();
