@@ -27,15 +27,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000037
-    m_Localized: "Callus inside right index finger"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000038
-    m_Localized: "Watch mark on left wrist"
+    m_Localized: "Both wrists bound, other marks unclear"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000039
-    m_Localized: "Left fingertips cut, no stitch marks"
+    m_Localized: "Old scar on right knee"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000040
@@ -183,15 +179,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000041
-    m_Localized: "Cook"
+    m_Localized: "Office worker"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000042
-    m_Localized: "Butcher"
+    m_Localized: "Bank clerk"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000043
-    m_Localized: "Launderer"
+    m_Localized: "Civil servant"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000044
@@ -199,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: "Left work Sunday afternoon. Daughter reported."
+    m_Localized: "Worked Sunday, left in the afternoon. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -207,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000047
-    m_Localized: "Sells meat at a supermarket. Husband reported."
+    m_Localized: "Works at a bank counter. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000048
@@ -215,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: "School cafeteria worker. Husband reported."
+    m_Localized: "Works at a construction firm. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -239,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000055
-    m_Localized: "Works at a Chinese restaurant. Wife reported."
+    m_Localized: "Works at an insurance firm. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
@@ -247,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: "Market meat seller. Closed Sunday afternoon. Younger sibling reported."
+    m_Localized: "Bank counter clerk. Went out Sunday afternoon. Younger sibling reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
@@ -255,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: "Runs a snack bar. Son reported."
+    m_Localized: "Works at a drug company. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -271,7 +267,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000063
-    m_Localized: "Burned her arm while ironing. Husband reported."
+    m_Localized: "District office worker. Once burned her arm. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000064
@@ -279,7 +275,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000065
-    m_Localized: "Runs a local laundry. Younger sibling reported."
+    m_Localized: "Retired, still helps at the district office. Younger sibling reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000066
@@ -295,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000069
-    m_Localized: "Runs a butcher shop. Daughter reported."
+    m_Localized: "Bank branch manager. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
@@ -303,7 +299,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: "Works at an industrial laundry. Older brother reported."
+    m_Localized: "Works at the tax office. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -359,7 +355,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: "Works at a meatpacking plant. Wife reported."
+    m_Localized: "Works at a bank's loan desk. Wife reported."
     m_Metadata:
       m_Items: []
   references:
