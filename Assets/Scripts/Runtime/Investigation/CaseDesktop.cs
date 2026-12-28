@@ -453,7 +453,9 @@ namespace EyeMaze
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
             bool reopen = pad != null;
-            pad ??= _notepads.OrderBy(item => Depth(item.Window)).First();
+            // 닫은 문서는 바꾼 창 크기가 남도록 열었던 창에서 다시 열고, 새 문서는 아직 쓰지 않은 창부터 쓴다.
+            pad ??= _notepads.FirstOrDefault(item => !item.Window.IsOpen && item.File.Same(file))
+                ?? _notepads.OrderBy(item => Depth(item.Window)).ThenBy(item => item.File.Id != null).First();
             // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
             ShowWindow(pad.Window, file.ShortName);
             if (!reopen) ReadFile(pad, file);

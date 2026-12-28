@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +21,9 @@ namespace EyeMaze
 
         internal Button BackgroundButton => _backgroundButton;
         internal Rect Area => _desktop.rect;
+
+        /// <summary>화면 비율이 바뀌어 바탕 화면의 크기를 새로 맞췄을 때 알린다.</summary>
+        internal event Action Resized;
 
         void OnEnable()
         {
@@ -43,6 +48,7 @@ namespace EyeMaze
             _desktop.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x / scale);
             _desktop.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y / scale);
             _fitting = false;
+            Resized?.Invoke();
         }
 
         void OnValidate()

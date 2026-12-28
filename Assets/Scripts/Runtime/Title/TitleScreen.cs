@@ -181,10 +181,12 @@ namespace EyeMaze
             _confirm.Open(_newGameText, _newGameAsk, StartNewGame, () => ReturnTo(_newGameButton));
         }
 
-        /// <summary>저장된 날과 남은 진행을 비우고 1일차부터 시작하며 게임 시작 업적을 요청한다. 입력값은 없으며, 저장 파일과 진행 상태, 씬 전환을 바꾼다.</summary>
+        /// <summary>저장된 날과 창 크기, 남은 진행을 비우고 1일차부터 시작하며 게임 시작 업적을 요청한다. 입력값은 없으며, 저장 파일과 진행 상태, 씬 전환을 바꾼다.</summary>
         private void StartNewGame()
         {
             CaseSave.Delete();
+            // 이어 할 때는 남기고 새 게임에서만 사용자가 바꾼 창 크기를 지운다.
+            DesktopFrames.ResetForNewGame();
             ResetProgress();
             SteamAchievementManager.Unlock("gamestart");
             LeaveTitle();

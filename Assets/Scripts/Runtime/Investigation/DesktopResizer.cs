@@ -32,32 +32,90 @@ namespace EyeMaze
 
         private Vector2Int _dragEdge;
         private Rect _startFrame;
+        private Vector2 _startSmallest;
+        private Rect? _startKept;
+        private bool _startReleased;
         private Vector2 _startPoint;
         private Rect _originalFrame;
         private Vector3 _originalScale;
         private Vector2 _contentSize;
+        // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
+        private Rect? _keptArea;
+        private bool _released;
 
         private Vector2 WindowScale => _window.localScale;
         private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
+        private Rect WorkArea => Rect.MinMaxRect(_desktop.rect.xMin, _desktop.rect.yMin + _taskbar.rect.height, _desktop.rect.xMax, _desktop.rect.yMax);
+        // 바탕 화면에 보이는 창의 영역
+        internal Rect Area => new Rect(Frame.position * WindowScale, Frame.size * WindowScale);
+        // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
+        internal bool Kept => _keptArea.HasValue && !_released;
         internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
         // 내용 묶음의 처음 크기. 창을 바꾸면 묶음의 크기도 바뀌므로 처음 쓸 때 기억한다.
         private Vector2 FullSize => _contentSize == Vector2.zero ? _contentSize = _content.rect.size : _contentSize;
-        private Vector2 Smallest => _content == null ? _minimumSize : ContentSize(_minimumSize.x / FullSize.x);
+        // 처음 크기가 최소 크기보다 작은 창은 잡자마자 커지지 않게 처음 크기를 최소로 삼는다.
+        private Vector2 Smallest => _content == null ? _minimumSize : ContentSize(Mathf.Min(1f, _minimumSize.x / FullSize.x));
 
-        /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다.</summary>
+        /// <summary>창의 처음 자리와 크기를 기억하고, 앞서 사용자가 바꿔 저장한 영역이 있으면 불러온다. 입력값은 없으며 복원용 값과 기억한 영역을 바꾼다.</summary>
+        internal void LoadFrame()
+        {
+            RememberFrame();
+            if (DesktopFrames.TryLoad(_window.name, out Rect area)) _keptArea = area;
+        }
+
+        /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다. 사용자가 크기를 바꾼 창은 처음 값을 그대로 둔다.</summary>
         internal void RememberFrame()
         {
+            if (_keptArea.HasValue) return;
             _originalFrame = Frame;
             _originalScale = _window.localScale;
         }
 
-        /// <summary>비교 전에 기억한 배율을 적용하고 창의 위치와 크기를 되돌린다.</summary>
+        /// <summary>사용자가 크기를 바꾼 창은 그 영역으로, 나머지는 비교 전에 기억한 배율과 위치, 크기로 되돌린다.</summary>
         internal void RestoreFrame()
         {
+            if (Kept)
+            {
+                Show(Inside(_keptArea.Value));
+                return;
+            }
             _window.localScale = _originalScale;
             Place(_originalFrame);
+        }
+
+        /// <summary>모두 나란히 놓는 동안 released이면 사용자가 바꾼 크기를 쓰지 않고, 아니면 다시 쓴다. 기억한 크기는 지우지 않는다.</summary>
+        internal void Release(bool released) => _released = released;
+
+        /// <summary>제목 줄을 끌어 옮긴 창이 크기를 바꾼 창이면 옮긴 자리도 기억한다. 입력값은 없으며 기억한 영역을 바꾼다.</summary>
+        internal void KeepMoved()
+        {
+            // 화면이 좁아 줄어든 채 옮겼어도 기억한 크기는 그대로 둔다.
+            if (Kept) _keptArea = new Rect(Area.position, _keptArea.Value.size);
+        }
+
+        /// <summary>사용자가 크기를 바꾼 창이면 기억한 영역을 저장한다. 입력값은 없으며 저장된 창 크기를 바꾼다.</summary>
+        internal void StoreFrame()
+        {
+            if (Kept) DesktopFrames.Store(_window.name, _keptArea.Value);
+        }
+
+        /// <summary>기억한 영역 area를 지금 작업 영역 안에 다 들어오게 줄이고 옮겨 반환한다.</summary>
+        private Rect Inside(Rect area)
+        {
+            Rect work = WorkArea;
+            Vector2 size = Vector2.Min(area.size, work.size);
+            return new Rect(Mathf.Clamp(area.x, work.xMin, work.xMax - size.x), Mathf.Clamp(area.y, work.yMin, work.yMax - size.y), size.x, size.y);
+        }
+
+        /// <summary>창을 바탕 화면의 영역 area에 맞춘다. 창이 최소 크기보다 작을 때만 글씨까지 줄이고, 커지면 글씨도 원래 크기까지 키운다.</summary>
+        private void Show(Rect area)
+        {
+            Vector2 minimum = MinimumSize;
+            float scale = Mathf.Min(1f, area.width / minimum.x, area.height / minimum.y);
+            _window.localScale = new Vector3(_originalScale.x * scale, _originalScale.y * scale, _originalScale.z);
+            Place(WindowSpace(area));
         }
 
         /// <summary>바탕 화면의 영역 area를 창의 현재 배율로 나눠 크기 조절에 쓰는 좌표로 반환한다.</summary>
@@ -90,7 +148,10 @@ namespace EyeMaze
             if (_dragEdge == Vector2Int.zero) return;
             CrtPointer.BeginDrag(data);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, pressed, data.pressEventCamera, out _startPoint);
-            _startFrame = Frame;
+            _startFrame = Area;
+            _startSmallest = Vector2.Scale(Smallest, WindowScale);
+            _startKept = _keptArea;
+            _startReleased = _released;
         }
 
         /// <summary>포인터 data가 움직인 만큼 잡은 가장자리를 옮기고 반대쪽 가장자리는 그대로 둔다.</summary>
@@ -99,22 +160,32 @@ namespace EyeMaze
             if (data.button != PointerEventData.InputButton.Left || _dragEdge == Vector2Int.zero) return;
             if (!CrtRaycaster.DragPoint(data, out Vector2 pixel)) return;
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(_desktop, pixel, data.pressEventCamera, out Vector2 point)) return;
-            Rect area = _desktop.rect;
-            area.yMin += _taskbar.rect.height;
-            Vector2 moved = (point - _startPoint) / WindowScale;
-            area = WindowSpace(area);
-            Place(Stretched(moved, area));
+            Rect area = Stretched(point - _startPoint, WorkArea);
+            Show(area);
+            // 누르기만 했거나 끌었다가 처음 크기로 되돌렸으면 끌기 전에 기억한 것을 그대로 둔다.
+            bool changed = (area.size - _startFrame.size).sqrMagnitude >= 1f;
+            _keptArea = changed ? area : _startKept;
+            _released = !changed && _startReleased;
         }
 
         /// <summary>끌기가 끝난 포인터 data를 받아 잡은 가장자리를 놓는다.</summary>
         public void OnEndDrag(PointerEventData data)
         {
-            if (data.button == PointerEventData.InputButton.Left) _dragEdge = Vector2Int.zero;
+            if (data.button == PointerEventData.InputButton.Left) EndResize();
         }
 
         void OnDisable()
         {
+            // 끄는 도중에 창이 닫혀도 그때까지 바꾼 크기를 남긴다.
+            EndResize();
+        }
+
+        /// <summary>잡은 가장자리를 놓고 바꾼 크기를 저장한다. 잡고 있지 않으면 아무것도 하지 않는다. 입력값은 없다.</summary>
+        private void EndResize()
+        {
+            if (_dragEdge == Vector2Int.zero) return;
             _dragEdge = Vector2Int.zero;
+            StoreFrame();
         }
 
         /// <summary>화면 좌표 point가 창 가장자리에 있을 때만 카메라 camera의 입력을 받는다.</summary>
@@ -150,11 +221,11 @@ namespace EyeMaze
         private static int Side(float value, float low, float high, float reach) =>
             value <= low + reach ? -1 : value >= high - reach ? 1 : 0;
 
-        /// <summary>처음 창에서 잡은 가장자리만 moved만큼 옮긴 자리를 최소 크기와 작업 영역 area로 제한해 반환한다.</summary>
+        /// <summary>끌기 전의 보이는 영역에서 잡은 가장자리만 moved만큼 옮긴 영역을 최소 크기와 작업 영역 area로 제한해 반환한다.</summary>
         private Rect Stretched(Vector2 moved, Rect area)
         {
             Rect frame = _startFrame;
-            Vector2 smallest = Smallest;
+            Vector2 smallest = _startSmallest;
             if (_dragEdge.x > 0) frame.xMax = Mathf.Clamp(frame.xMax + moved.x, frame.xMin + smallest.x, area.xMax);
             if (_dragEdge.x < 0) frame.xMin = Mathf.Clamp(frame.xMin + moved.x, area.xMin, frame.xMax - smallest.x);
             if (_dragEdge.y > 0) frame.yMax = Mathf.Clamp(frame.yMax + moved.y, frame.yMin + smallest.y, area.yMax);
