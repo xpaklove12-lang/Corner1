@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "02-0111 \u00B7 Hwabong B7 \u00B7 Found [date]\nSex & age   Male, est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and index finger\nWatch mark   Right wrist\nClavicle   Inner end fused (usually around age 30)\nNails   Black iron filings underneath\nRight knee   Evenly spaced stitch marks\nLeft knee   Unhealed abrasion"
+    m_Localized: "02-0111 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and index finger\nWatch mark   Right wrist\nClavicle   Inner end fused (usually around age 30)\nNails   Black iron filings underneath\nRight knee   Evenly spaced stitch marks\nLeft knee   Unhealed abrasion"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
@@ -35,11 +35,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "02-0113 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 12, before 22:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on right palm\nWatch mark   Left wrist\nFeature   Left little finger missing past the last joint\nCoat   None"
+    m_Localized: "02-0113 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 12, before 22:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on right palm\nWatch mark   Left wrist\nFeature   Left little finger missing past the last joint\nCoat   None"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: "02-0112 \u00B7 Hwabong K6 \u00B7 Found [date]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature strangulation (homicide)\nCalluses   First joint of right middle finger\nWatch mark   Left wrist\nLeft forearm   Uneven skin, no stitch marks\nNeck   Deeper tan on the left\nCoat   All pockets empty"
+    m_Localized: "02-0112 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature strangulation (homicide)\nCalluses   First joint of right middle finger\nWatch mark   Left wrist\nLeft forearm   Uneven skin, no stitch marks\nNeck   Deeper tan on the left\nCoat   All pockets empty"
     m_Metadata:
       m_Items: []
   - m_Id: 193686493048832
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "02-0114 \u00B7 Hwabong C7 \u00B7 Found [date]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 12, around 23:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
+    m_Localized: "02-0114 · Found [date]\nLocation   [facility]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 12, around 23:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000087
-    m_Localized: "02-0115 \u00B7 Hwabong G6 \u00B7 Found [date]\nSex & age   Female, est. 50\u201357 (tooth wear)\nEst. death   Jan 13, around 19:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on inside of right index finger\nWatch mark   Left wrist\nLeft hand   Short cuts on each fingertip, no stitch marks\nNeck   No other marks\nRight hand   Clutching a scrap of paper\nCoat   All pockets empty"
+    m_Localized: "02-0115 · Found [date]\nLocation   [facility]\nSex & age   Female, est. 50\u201357 (tooth wear)\nEst. death   Jan 13, around 19:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on inside of right index finger\nWatch mark   Left wrist\nLeft hand   Short cuts on each fingertip, no stitch marks\nNeck   No other marks\nRight hand   Clutching a scrap of paper\nCoat   All pockets empty"
     m_Metadata:
       m_Items: []
   references:

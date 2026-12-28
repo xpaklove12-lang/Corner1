@@ -179,6 +179,9 @@ namespace EyeMaze
         /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
         internal LocalizedString CandidateKey(int candidate) => _candidates[candidate].Key;
 
+        /// <summary>지도 좌표 block으로 지정한 출동 장소의 시설 이름 문구를 반환한다.</summary>
+        internal LocalizedString FacilityAt(string block) => Array.Find(_candidates, candidate => candidate.Block == block).Key;
+
         /// <summary>후보 번호 candidate에 해당하는 시설 기록을 반환한다.</summary>
         internal LocalizedString CandidateRecord(int candidate) => _candidates[candidate].Note;
 
