@@ -44,7 +44,13 @@ namespace EyeMaze
         /// <summary>이동 경과 시간 elapsed와 이동 길이 travel로 개방 자세를 적용하고 기동이 끝났는지 반환한다.</summary>
         internal bool Open(float elapsed, float travel)
         {
-            float t = Mathf.Clamp01((elapsed - travel * _approachStart) / _seconds);
+            return OpenAt((elapsed - travel * _approachStart) / _seconds);
+        }
+
+        /// <summary>개방 진행률 progress에 맞춰 조리개를 열고 완전히 열렸는지 반환한다.</summary>
+        internal bool OpenAt(float progress)
+        {
+            float t = Mathf.Clamp01(progress);
             Apply(t);
             _open = t >= 1f;
             return _open;

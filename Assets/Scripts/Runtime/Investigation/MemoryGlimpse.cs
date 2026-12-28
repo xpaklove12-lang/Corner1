@@ -89,6 +89,9 @@ namespace EyeMaze
         private float _surveyAt;
         private float _surveySeconds;
         private int _surveyShown;
+        [SerializeField, Min(0f), Tooltip("첫 사진의 조사 글이 나온 뒤 단말로 넘어가기까지의 시간(초)")]
+        private float _firstPhotoHold = 1.5f;
+        private bool _firstPhoto;
         private float _elapsed;
         private bool _leaving;
         private float _left;
@@ -133,16 +136,19 @@ namespace EyeMaze
                 return;
             }
             if (!Holding) return;
+            if (OptionsWindow.BlocksInput) return;
             _elapsed += Time.unscaledDeltaTime;
             if (GameInputManager.TryConsumeConfirm()) Continue();
+            else if (_firstPhoto && _elapsed >= ReadyAt + _firstPhotoHold) Release();
             Show();
         }
 
         public void OnPointerClick(PointerEventData eventData) => Continue();
 
         /// <summary>조사 글 survey와 차례로 볼 곳 looks로 연출을 처음부터 시작한다. 볼 곳을 다 본 뒤에 조사 글을 적는다. 바탕 소리를 가라앉히고 장면이 떠오르는 소리를 낸다. 광경은 미리 Photo에 넣어 둔다.</summary>
-        internal void Play(string survey, CaseDay.Look[] looks)
+        internal void Play(string survey, CaseDay.Look[] looks, bool firstPhoto)
         {
+            _firstPhoto = firstPhoto;
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
             _survey.text = survey;

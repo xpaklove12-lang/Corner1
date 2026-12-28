@@ -20,6 +20,7 @@ namespace EyeMaze
         [SerializeField] private Transform _scopePoint;
         [SerializeField, Range(5f, 100f)] private float _scopeFov;
         [SerializeField, Min(.1f)] private float _moveTime = .85f;
+        [SerializeField, Min(.1f)] private float _returnSeconds = .3f;
         [SerializeField] private AnimationCurve _movement = AnimationCurve.EaseInOut(0, 0, 1, 1);
         [SerializeField, Min(1f)] private float _monitorMinAspect = 1.46f;
         private Vector3 _seatPosition;
@@ -32,6 +33,7 @@ namespace EyeMaze
         private Quaternion _startRotation;
         private float _startFov;
         private bool _approachLens;
+        private bool _quickReturn;
         private bool _approachEmpty;
 
         [Header("장비와 CRT 표시부")]
@@ -236,13 +238,15 @@ namespace EyeMaze
         private void MoveView()
         {
             _elapsed += Time.unscaledDeltaTime;
-            bool arrived = _elapsed >= _moveTime;
+            bool arrived = _quickReturn || _elapsed >= _moveTime;
             float t = arrived ? 1f : _movement.Evaluate(_elapsed / _moveTime);
             var to = _approachLens ? LensFraming() : Framing(_destination);
             if (_approachLens)
             {
                 _puzzle.Scope.FollowApproach(t);
-                arrived &= _aperture.Open(_elapsed, _moveTime);
+                arrived &= _quickReturn
+                    ? _aperture.OpenAt(_elapsed / _returnSeconds)
+                    : _aperture.Open(_elapsed, _moveTime);
             }
             else if (_approachEmpty)
             {
@@ -302,6 +306,8 @@ namespace EyeMaze
             _approachLens = (_current == View.Seat || _current == View.Monitor) &&
                 (destination == View.Device || destination == View.Scope) &&
                 !_desktop.AwaitingHandover && _puzzle.CanStartReading;
+            _quickReturn = _approachLens && _current == View.Monitor && destination == View.Scope &&
+                _reader.PhotoCount > 0 && _reader.PhotoCount < _reader.Day.PhotoTotal;
             _approachEmpty = _current == View.Seat && destination == View.Device && _desktop.AwaitingHandover;
             _startPosition = _lensCamera.transform.position;
             _startRotation = _lensCamera.transform.rotation;
