@@ -92,6 +92,8 @@ namespace EyeMaze
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
         /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
         internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
+        /// <summary>오늘의 수배 전단을 받았는지</summary>
+        internal bool WantedReceived => HasReceived(_reader.Today, CaseFile.WANTED);
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
@@ -419,6 +421,29 @@ namespace EyeMaze
                 if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.SENT) != null)
                     CompleteTransfer(thread, FileOf(day, CaseFile.SENT));
             }, cue: ClockCue.Offer(id));
+        }
+
+        /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수의 연락을 넣고, 수신이 끝나면 전단 파일을 저장한다.</summary>
+        internal void OfferWanted()
+        {
+            CaseDay day = _reader.Today;
+            if ((day.Apps & DesktopApps.WantedList) == 0) return;
+            int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+            Conversation thread = _threads[index];
+            thread.FirstMessageUnread = Current != thread || !InFront;
+            ReceiveLines(index, day.DocumentOf(CaseFile.WANTED).Message, day, () => CompleteTransfer(thread, FileOf(day, CaseFile.WANTED)));
+        }
+
+        /// <summary>강연수의 대화를 맨 앞에 열어 용의자 보고 reply를 남기고, 답 answer를 모두 받으면 complete를 실행한다.</summary>
+        internal void ReportWanted(System.Func<string> reply, LocalizedString answer, System.Action complete)
+        {
+            int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+            BringToFront();
+            SelectContact(index);
+            Append(() => CaseChatLog.Outgoing(reply()));
+            _log.Latest();
+            GameSound.Play(SoundCue.ChatSend);
+            ReceiveLines(index, answer, _reader.Today, complete);
         }
 
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>

@@ -103,6 +103,8 @@ namespace EyeMaze
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private DayTransition _dayTransition;
+        [Tooltip("수배 전단을 쓰는 날에는 보고를 마쳐야 하루가 끝난다")]
+        [SerializeField] private WantedWindow _wanted;
 
         [Header("검색")]
         [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다. 직업은 늘 앞의 여섯 칸을 쓴다")]
@@ -164,6 +166,9 @@ namespace EyeMaze
         internal bool Confirmed => Now.Confirmed;
         /// <summary>검색하거나 직업을 산출하는 중이라 눈을 바꿀 수 없는지</summary>
         internal bool Busy => _searching || _matching;
+        /// <summary>오늘 할 일을 모두 마쳐 다음 날로 넘어갈 수 있는지</summary>
+        internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
+            ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
 
         void OnEnable()
@@ -299,6 +304,8 @@ namespace EyeMaze
             }
             else _desktop.UpdateDocument();
             Refresh();
+            // 신원을 모두 확정하면 수배 전단을 쓰는 날에는 그 연락이 이어진다.
+            if (AllConfirmed()) _messenger.OfferWanted();
         }
 
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
@@ -426,9 +433,8 @@ namespace EyeMaze
             _bodyFacts.text = _messenger.AutopsyReceived
                 ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => key.GetLocalizedString())) : _textIdentityNoAutopsy.GetLocalizedString();
             _search.interactable = usable;
-            bool dayOver = AllConfirmed() && _calendar.HasNext;
-            _submit.gameObject.SetActive(!dayOver);
-            _finishDay.SetActive(dayOver);
+            _submit.gameObject.SetActive(!DayOver);
+            _finishDay.SetActive(DayOver);
             _submit.interactable = usable && Now.Person != NONE && !IsClosed(Now.Person) && _messenger.AutopsyReceived;
             // 찾은 사람을 모두 고를 수 없으면 조건을 바꾸라는 안내가 앞선다.
             bool nobody = !Busy && !Confirmed && Now.Found.Count > 0 && Now.Found.TrueForAll(IsClosed);

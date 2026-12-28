@@ -795,6 +795,50 @@ MonoBehaviour:
     m_Key: case.phonebook.post.address
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000001
+    m_Key: case.wanted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000002
+    m_Key: case.wanted.photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000003
+    m_Key: case.wanted.list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000004
+    m_Key: case.wanted.scan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000005
+    m_Key: case.wanted.scanning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000006
+    m_Key: case.wanted.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000007
+    m_Key: case.wanted.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000008
+    m_Key: case.wanted.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000009
+    m_Key: case.wanted.report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000010
+    m_Key: case.wanted.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000011
+    m_Key: case.wanted.line
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
