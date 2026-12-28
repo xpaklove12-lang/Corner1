@@ -12,6 +12,8 @@ namespace EyeMaze
     {
         [Header("제목 줄")]
         [SerializeField] private Image _titleBar;
+        [Tooltip("창과 작업 단추에 같은 제목을 표시할 때만 연결한다")]
+        [SerializeField] private TMP_Text _caption;
         [SerializeField] private Sprite _frontTitle;
         [SerializeField] private Sprite _backTitle;
 
@@ -36,7 +38,7 @@ namespace EyeMaze
         {
             if (!IsOpen) _task.transform.SetAsLastSibling();
             _task.SetActive(true);
-            NameTask(title);
+            RefreshTitle(title);
             gameObject.SetActive(true);
         }
 
@@ -48,10 +50,18 @@ namespace EyeMaze
             _task.GetComponent<LayoutElement>().preferredWidth = Mathf.Ceil(_taskName.preferredWidth + margin);
         }
 
-        /// <summary>현재 언어의 title로 열린 창의 작업 단추만 갱신한다.</summary>
+        /// <summary>현재 언어의 title로 열린 창의 작업 단추와 연결된 제목을 갱신한다.</summary>
         internal void RefreshTitle(string title)
         {
-            if (IsOpen) NameTask(title);
+            if (!IsOpen) return;
+            NameTask(title);
+            SetCaption(title);
+        }
+
+        /// <summary>작업 표시줄 이름은 유지하면서 창의 제목만 title로 갱신한다.</summary>
+        internal void SetCaption(string title)
+        {
+            if (_caption != null) _caption.text = title;
         }
 
         /// <summary>최소화한 창을 다시 보인다.</summary>

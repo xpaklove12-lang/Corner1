@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800206
+    m_Localized: "녹슨 버스와 타이어"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800207
+    m_Localized: "동이 틀 무렵이다. 교체용 타이어 너머로 녹이 슨 버스 한 대가 보인다.\n\n장기간 세워 둔 차량으로 보인다. 버스를 보관하거나 정비하는 곳을 먼저 살펴보자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800208
+    m_Localized: "철조망 너머의 프레스"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800209
+    m_Localized: "철조망 너머에서 대형 프레스가 자동차 한 대를 압축하고 있다.\n\n피해자는 작업장 밖에 있었을 가능성이 있다. 차량을 해체하는 시설의 경계를 확인하자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800210
+    m_Localized: "밤에 켜진 경고등"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800211
+    m_Localized: "주변은 어둡고 경고등만 빛난다. 작업장 조명은 모두 꺼져 있다.\n\n작업이 끝난 뒤일 수 있다. 야간에도 사람이 남아 있는 시설인지 근무표를 확인하자."
+    m_Metadata:
+      m_Items: []
   - m_Id: 56524472692736
     m_Localized: "yyyy\uB144 M\uC6D4 d\uC77C"
     m_Metadata:

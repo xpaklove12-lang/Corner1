@@ -8,5 +8,6 @@ namespace EyeMaze
     {
         None = 0,
         PhoneBook = 1 << 0,
+        WantedList = 1 << 1,
     }
 }

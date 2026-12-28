@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800200
+    m_Localized: "탈의실 양쪽의 사물함"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800201
+    m_Localized: "통로 양쪽에 사물함이 빈틈없이 늘어서 있다.\n\n한 번에 여러 명이 옷을 갈아입는 곳으로 보인다. 시설별 근무 인원을 대조해 볼 필요가 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800202
+    m_Localized: "기중기에 매달린 배"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800203
+    m_Localized: "기중기 줄에 배가 걸려 있고, 그 아래 바닥이 젖어 있다.\n\n물에서 막 끌어 올렸을 가능성이 있다. 선박을 육지로 올릴 수 있는 강변 시설을 확인하자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800204
+    m_Localized: "나란히 선 가스통"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800205
+    m_Localized: "산소통과 아세틸렌통이 한 쌍으로 놓여 있다.\n\n두 기체는 금속을 자르거나 용접할 때 함께 쓴다. 시설 기록에 해당 작업이 있는지 확인하자."
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855486
     m_Localized: "\uBCF4\uB0B8 \uC0AC\uB78C    \uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80
       \uC0C1\uD669\uC2E4\n\uC81C\uBAA9           \uC2E0\uADDC \uBC30\uB2F9 \uD1B5\uC9C0   
@@ -376,7 +400,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "\uBC88\uD638<pos=43>\uC2DC\uC124\uBA85<pos=210>\uC791\uC5C5 \uB0B4\uC6A9<pos=397>\uADFC\uBB34<pos=473>\uC778\uC6D0<pos=528>\uAD6C\uC5ED"
+    m_Localized: "번호<pos=49>시설명<pos=218>작업 내용<pos=400>근무<pos=480>인원"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

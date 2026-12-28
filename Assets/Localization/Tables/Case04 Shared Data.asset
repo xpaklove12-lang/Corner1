@@ -15,6 +15,30 @@ MonoBehaviour:
   m_TableCollectionName: Case04
   m_TableCollectionNameGuidString: c1cf02e215a84c4183a2b9c5d7f46766
   m_Entries:
+  - m_Id: 6542196800220
+    m_Key: case04.report.613100000000017.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800221
+    m_Key: case04.report.613100000000017.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800222
+    m_Key: case04.report.613100000000018.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800223
+    m_Key: case04.report.613100000000018.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800224
+    m_Key: case04.report.613100000000019.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800225
+    m_Key: case04.report.613100000000019.body
+    m_Metadata:
+      m_Items: []
   - m_Id: 613100000000001
     m_Key: day4.case.date
     m_Metadata:
@@ -161,10 +185,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000037
     m_Key: day4.case.identity.body1
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000038
-    m_Key: day4.case.identity.body2
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000039
@@ -357,6 +377,154 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613100000000089
     m_Key: day4.case.operation.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000100
+    m_Key: day4.case.belonging1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000101
+    m_Key: day4.case.belonging1.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000102
+    m_Key: day4.case.belonging1.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000103
+    m_Key: day4.case.belonging2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000104
+    m_Key: day4.case.belonging2.front
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000105
+    m_Key: day4.case.belonging2.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000106
+    m_Key: day4.case.roster.job3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000120
+    m_Key: day4.case.wanted.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000121
+    m_Key: day4.case.wanted.offer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000128
+    m_Key: day4.case.wanted.solved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000144
+    m_Key: day4.case.wanted.forgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000145
+    m_Key: day4.case.wanted.robbery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000146
+    m_Key: day4.case.wanted.fraud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000147
+    m_Key: day4.case.wanted.theft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000148
+    m_Key: day4.case.wanted.arson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000149
+    m_Key: day4.case.wanted.murder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000150
+    m_Key: day4.case.wanted.suspect0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000151
+    m_Key: day4.case.wanted.suspect1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000152
+    m_Key: day4.case.wanted.suspect2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000153
+    m_Key: day4.case.wanted.suspect3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000155
+    m_Key: day4.case.wanted.suspect5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000156
+    m_Key: day4.case.wanted.suspect6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000157
+    m_Key: day4.case.wanted.suspect7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000158
+    m_Key: day4.case.wanted.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000159
+    m_Key: day4.case.wanted.removed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000160
+    m_Key: day4.case.wanted.talk0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000161
+    m_Key: day4.case.wanted.reply0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000162
+    m_Key: day4.case.wanted.talk1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000163
+    m_Key: day4.case.wanted.reply1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000164
+    m_Key: day4.case.wanted.talk2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000165
+    m_Key: day4.case.wanted.reply2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000166
+    m_Key: day4.case.wanted.suspect8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000167
+    m_Key: day4.case.wanted.suspect9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000168
+    m_Key: day4.case.wanted.suspect10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000169
+    m_Key: day4.case.wanted.suspect11
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000170
+    m_Key: day4.case.wanted.suspect12
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000171
+    m_Key: day4.case.wanted.suspect13
     m_Metadata:
       m_Items: []
   m_Metadata:

@@ -8,7 +8,6 @@ namespace EyeMaze
     /// <summary>컴퓨터에 전송된 기록별로 현장 사진과 추적한 동선을 모니터에 함께 표시한다.</summary>
     public sealed class EvidenceRoute : MonoBehaviour
     {
-        private const float EMPTY_SCAN = .01f;
         private const float LONGEST_STEP = .05f;
         private const float FIRST_LIGHT = .12f;
 
@@ -18,11 +17,6 @@ namespace EyeMaze
         [SerializeField] private RouteMap _map;
         [SerializeField] private RouteMap _largeMap;
         [SerializeField] private PhotoInvestigation _search;
-        [SerializeField] private RawImage[] _thumbs;
-        [SerializeField] private Image[] _borders;
-        [SerializeField] private GameObject _sheet;
-        [SerializeField] private RawImage[] _prints;
-        [SerializeField] private string _destination;
         // 어긋난 줄이 맞물리며 사진이 나타나는 값 추가
         [Tooltip("어긋난 숫자 줄이 제자리로 미끄러지기 시작하는 때(초). 어둠에서 사진 창이 드러날 때부터 잰다")]
         [SerializeField, Min(.02f)] private float _travelAt = .08f;
@@ -36,6 +30,7 @@ namespace EyeMaze
         private CaseDay _loaded;
         private Vector2[] _points;
         private string _shown;
+        private int _displayedCount;
         private int _index = -1;
         private int _slot;
         private int _requested;
@@ -53,7 +48,7 @@ namespace EyeMaze
 
         void Awake()
         {
-            // 작은 사진과 재질을 함께 쓰므로 큰 사진만 숫자로 보이게 따로 만든다.
+            // 다른 창과 재질을 함께 쓰므로 원본만 숫자로 보이게 따로 만든다.
             _lensMaterial = new Material(_lens.material);
             _lens.material = _lensMaterial;
             LoadCase();
@@ -61,20 +56,12 @@ namespace EyeMaze
 
         void OnDestroy() => Destroy(_lensMaterial);
 
-        /// <summary>지금 보는 사건의 사진 자리와 사진 일람을 채운다.</summary>
+        /// <summary>지금 보는 사건의 사진별 지도 좌표를 준비한다.</summary>
         private void LoadCase()
         {
             _loaded = _reader.Day;
             _points = new Vector2[Frames.Length];
-            int index = 0;
-            int total = _reader.Day.PhotoTotal;
-            for (int i = 0; i < Frames.Length; i++)
-            {
-                _points[i] = Frames[i].Point;
-                foreach (CaseDay.Shot shot in Frames[i].Photos) FillThumbnail(_prints[index++], shot);
-            }
-            // 사진 수가 눈마다 다르므로 이 눈의 사진이 있는 칸만 보인다.
-            for (int i = 0; i < _prints.Length; i++) _prints[i].transform.parent.gameObject.SetActive(i < total);
+            for (int i = 0; i < Frames.Length; i++) _points[i] = Frames[i].Point;
         }
 
         /// <summary>바꾼 눈의 사진을 읽고 보던 기록의 표시를 비운다. 기록을 다시 고르면 그 눈의 사진이 나온다.</summary>
@@ -107,7 +94,7 @@ namespace EyeMaze
             if (_reader.Day != _loaded) return;
             string flag = _reader.DisplayFlag;
             if (flag == null && _shown != null) LookAway();
-            else if (flag != _shown) Display(flag);
+            else if (flag != _shown || (flag != null && _displayedCount != _reader.PhotoCount)) Display(flag);
             if (_index < 0 || string.IsNullOrEmpty(_shown)) return;
             // 사진 창이 눈에 보일 때부터 숫자를 사진으로 푼다. 어둠이 걷히는 시계와 같은 폭으로 센다.
             float before = _elapsed;
@@ -129,8 +116,8 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 드러난 뒤 seconds초가 지난 순간의 사진 칸을 그린다. 옆으로 어긋난 숫자 줄이 제자리에 맞물리며 사진이 되고, 새로 받은 작은 사진도 그때 위에서부터 드러난다.
-        /// 큰 사진의 재질과 작은 사진의 불투명도, 받았다는 글의 표시를 바꾼다.
+        /// 드러난 뒤 seconds초가 지난 순간의 사진 칸을 그린다. 옆으로 어긋난 숫자 줄이 제자리에 맞물리며 사진이 되고,
+        /// 사진의 재질, 받았다는 글의 표시를 바꾼다.
         /// </summary>
         private void ShowDecoding(float seconds)
         {
@@ -144,11 +131,6 @@ namespace EyeMaze
                 PhotoDigits.Align(_lensMaterial, seconds, _lockSeconds, snap, _slideStrength, bright * PhotoDigits.Rise(0f, .1f, seconds));
             }
             _reader.ShowReceipt(_arrived < 0 || done);
-            if (_arrived < 0) return;
-            Color thumb = _thumbs[_arrived].color;
-            // 불투명도가 0이면 칸이 아예 그려지지 않아 바탕색이 드러나므로 빈 칸으로 남을 만큼만 둔다.
-            thumb.a = Mathf.Max(EMPTY_SCAN, PhotoDigits.Rise(_lockSeconds.y, DecodeSeconds, seconds));
-            _thumbs[_arrived].color = thumb;
         }
 
         // 줄이 맞물리는 동안 방이 밝아지는 정도를 알려 주는 메서드 추가
@@ -163,10 +145,12 @@ namespace EyeMaze
         /// <summary>표시할 기록 flag에 연결된 사진을 찾고 해당 위치까지의 경로와 판독 연출을 준비한다.</summary>
         private void Display(string flag)
         {
-            bool incoming = _shown == null && _reader.Reading && !_restored;
+            // 같은 묶음에 새 사진이 들어오면 기록 이름이 그대로여도 최신 사진으로 이동한다.
+            bool incoming = (_shown == null || _displayedCount < _reader.PhotoCount) && _reader.Reading && !_restored;
+            _displayedCount = _reader.PhotoCount;
             _following = null;
             _shown = flag;
-            _index = flag == _destination ? _reader.LastGroup : PhotoIndex(flag);
+            _index = PhotoIndex(flag);
             int received = _index < 0 ? 0 : _search.ReceivedIn(_index);
             if (_index >= 0 && received == 0)
             {
@@ -177,7 +161,6 @@ namespace EyeMaze
             _map.gameObject.SetActive(_index >= 0);
             if (_index < 0)
             {
-                foreach (RawImage thumb in _thumbs) thumb.transform.parent.gameObject.SetActive(false);
                 _arrived = -1;
                 _reader.ShowReceipt(true);
                 _search.ShowGroup(flag);
@@ -185,24 +168,13 @@ namespace EyeMaze
             }
             _arrived = incoming ? received - 1 : -1;
             _elapsed = incoming ? 0f : DecodeSeconds + _traceSeconds;
-            FillThumbnails(Frames[_index], received);
             ShowPhoto(incoming ? received - 1 : Mathf.Clamp(_requested, 0, received - 1));
             _requested = 0;
             _restored = false;
             _search.ShowGroup(flag);
         }
 
-        /// <summary>기록 frame의 사진을 축소 사진 칸에 넣고 앞에서부터 received장만 보인다.</summary>
-        private void FillThumbnails(CaseDay.Frame frame, int received)
-        {
-            for (int i = 0; i < _thumbs.Length; i++)
-            {
-                if (i < received) FillThumbnail(_thumbs[i], frame.Photos[i]);
-                _thumbs[i].transform.parent.gameObject.SetActive(i < received);
-            }
-        }
-
-        /// <summary>공유 지도에서 대조하는 사건 day의 사진 index를 원본과 축소판에 함께 표시하고 사용자의 선택은 유지한다.</summary>
+        /// <summary>공유 지도에서 대조하는 사건 day의 사진 index를 원본에 표시하고 사용자의 선택은 유지한다.</summary>
         internal void Follow(CaseDay day, int index)
         {
             CaseDay.Frame frame = day.Frames[index / day.PhotosPerGroup];
@@ -213,18 +185,14 @@ namespace EyeMaze
             _arrived = -1;
             ShowDecoding(_elapsed);
             FillThumbnail(_lens, _following);
-            FillThumbnails(frame, day.PhotosPerGroup);
-            MarkThumbnail(slot);
         }
 
-        /// <summary>공유 지도 대조 표시를 끝내고 현재 눈에서 선택했던 원본과 받은 사진 목록을 복원한다.</summary>
+        /// <summary>공유 지도 대조 표시를 끝내고 현재 눈에서 선택했던 원본을 복원한다.</summary>
         internal void Unfollow()
         {
             if (_following == null) return;
             _following = null;
             FillThumbnail(_lens, Frames[_index].Photos[_slot]);
-            FillThumbnails(Frames[_index], _search.ReceivedIn(_index));
-            MarkThumbnail(_slot);
         }
 
         /// <summary>다시 여는 기록에 사진 번호 slot을 수신 연출 없이 적용하도록 예약한다.</summary>
@@ -258,25 +226,12 @@ namespace EyeMaze
             OpenPhoto(_index, slot);
         }
 
-        /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진과 선택 테두리를 갱신한다.</summary>
+        /// <summary>현재 보기 방식을 유지하며 slot에 해당하는 사진을 갱신한다.</summary>
         internal void ShowPhoto(int slot)
         {
             _slot = slot;
             FillThumbnail(_lens, Frames[_index].Photos[slot]);
-            MarkThumbnail(slot);
         }
 
-        /// <summary>번호 slot의 축소 사진 테두리만 강조한다.</summary>
-        private void MarkThumbnail(int slot)
-        {
-            for (int i = 0; i < _borders.Length; i++)
-                _borders[i].color = slot == i ? new Color32(0, 44, 149, 255) : new Color32(165, 170, 177, 255);
-        }
-
-        /// <summary>시신을 찾은 뒤 출동 기록을 볼 때만 사진 일람을 표시한다. 사진을 볼 때는 조사 글과 지도를 가리지 않게 끈다.</summary>
-        internal void SetPhotoTools()
-        {
-            _sheet.SetActive(_search.Mapping && _reader.SiteFound && _search.ShowsRecord);
-        }
     }
 }

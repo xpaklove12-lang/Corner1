@@ -8,7 +8,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>강연수와의 구역 확인과 출동 지시, 시신 발견이나 헛걸음 보고를 내부망에서 진행한다.</summary>
+    /// <summary>강연수와의 시설 확인과 출동 지시, 시신 발견이나 헛걸음 보고를 내부망에서 진행한다.</summary>
     public sealed class DispatchReport : MonoBehaviour, ICanvasRaycastFilter
     {
         private enum Step { Check, Deploy, Depart, Search, Found, Empty }
@@ -57,6 +57,7 @@ namespace EyeMaze
         [SerializeField] private RemovalCutscene _removalScene;
         [SerializeField] private GameOverWindow _gameOver;
         private string _district;
+        private LocalizedString _facility;
         private LocalizedString _replyKey;
         private LocalizedString _actionKey;
         private Step _step;
@@ -117,19 +118,20 @@ namespace EyeMaze
         /// <summary>화면 좌표 point와 카메라 camera로 대화 스크롤을 제외한 영역만 보고 창이 입력을 막도록 판정한다.</summary>
         public bool IsRaycastLocationValid(Vector2 point, Camera camera) => !_log.Contains(point, camera);
 
-        /// <summary>지도에서 확정한 district를 보고하고 강연수의 확인 메시지를 표시한다. 위치를 다시 정하고 온 보고면 근거를 묻지 않고 출동 여부부터 묻는다.</summary>
+        /// <summary>지도에서 확정한 district의 시설을 보고하고 강연수의 확인 메시지를 표시한다. 위치를 다시 정하고 온 보고면 근거를 묻지 않고 출동 여부부터 묻는다.</summary>
         internal void Begin(string district)
         {
             _district = district;
+            _facility = _reader.MapCase.Identity.FacilityAt(district);
             _step = Step.Check;
             gameObject.SetActive(true);
             _reader.KeepReportTime();
-            _messenger.AppendReply(_textOperationReport, _district, ClockCue.REPORT, _reader.MapPhotoCount);
+            _messenger.AppendReply(_textOperationReport, _facility, ClockCue.REPORT, _reader.MapPhotoCount);
             if (_reconsidered.Remove(_reader.MapCase)) AskDeploy();
             else Analyst(_textOperationCheck, ClockCue.CHECK, () => Prompt(Step.Check, _textOperationAgree, _textOperationSend));
         }
 
-        /// <summary>강연수가 현재 구역으로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
+        /// <summary>강연수가 현재 시설로 출동시킬지 묻고, 메시지가 끝나면 출동 지시를 고를 수 있게 한다.</summary>
         private void AskDeploy() => Analyst(_textOperationStandby, ClockCue.STANDBY, () => Prompt(Step.Deploy, _textOperationOrder, _textOperationDeploy));
 
         /// <summary>출동을 지시하기 전에 번복하는 답장을 남기고, 고른 후보가 보이는 지도로 돌아간다. 출동 횟수는 줄지 않는다.</summary>
@@ -138,14 +140,14 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || (_step != Step.Check && _step != Step.Deploy) || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _reconsidered.Add(_reader.MapCase);
-            _messenger.AppendReply(_textOperationReconsider, _district, ClockCue.RECONSIDER);
+            _messenger.AppendReply(_textOperationReconsider, _facility, ClockCue.RECONSIDER);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             _messenger.EndReport();
             _reader.Resume();
         }
 
-        /// <summary>현재 구역을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
+        /// <summary>선택한 시설명을 대사 key의 빈칸에 넣은 내부망 문구를 반환한다.</summary>
         private string Line(LocalizedString key)
         {
             CaseDay day = _reader.Day;
@@ -155,7 +157,7 @@ namespace EyeMaze
                 if (_step == Step.Deploy && day.StageTime(CaseStage.Dispatch) > time) time = day.StageTime(CaseStage.Dispatch);
                 else time = day.ClockAt(ReplyCue, time);
             }
-            return string.Format(day.Text(key, time), _district);
+            return string.Format(day.Text(key, time), _facility.GetLocalizedString());
         }
 
         private string ReplyCue => _step switch
@@ -174,7 +176,7 @@ namespace EyeMaze
             _next = float.PositiveInfinity;
             _replyKey = null;
             RefreshLanguage();
-            _messenger.ReceiveLines(key, complete, _district, cue);
+            _messenger.ReceiveLines(key, complete, _facility, cue);
         }
 
         /// <summary>단계 step에 맞는 답장 reply와 버튼 action을 설정하고 연속 입력을 잠시 막는다.</summary>
@@ -197,7 +199,7 @@ namespace EyeMaze
             _handledFrame = Time.frameCount;
             _log.Latest();
             if (_step == Step.Deploy) _reader.AdvanceClock(_reader.Day, CaseStage.Dispatch);
-            _messenger.AppendReply(_replyKey, _district, ReplyCue);
+            _messenger.AppendReply(_replyKey, _facility, ReplyCue);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
             switch (_step)
@@ -256,14 +258,17 @@ namespace EyeMaze
                 Analyst(_textOperationEmpty, ClockCue.EMPTY, () => Prompt(Step.Empty, _textOperationRetry, _textOperationPhotos));
                 _reader.PrepareRetry(RetryFromMap);
             }
-            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => _removalScene.Play(_caseNumber, () => _gameOver.Open(ReturnToPhotos)));
+            else Analyst(_textOperationRemoved, ClockCue.REMOVED, () => Dismiss(_caseNumber, ReturnToPhotos));
         }
 
-        /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 구역에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
+        /// <summary>사건 번호 number의 수사기록철을 빼앗기는 장면을 재생한 뒤 게임오버 창을 연다. 다시 하기를 누르면 retry를 실행한다.</summary>
+        internal void Dismiss(string number, System.Action retry) => _removalScene.Play(number, () => _gameOver.Open(retry));
+
+        /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 시설에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
         private void RetryFromMap()
         {
             _messenger.RevealIncoming();
-            _messenger.AppendReply(_textOperationRetry, _district, ClockCue.RETRY);
+            _messenger.AppendReply(_textOperationRetry, _facility, ClockCue.RETRY);
             GameSound.Play(SoundCue.ChatSend);
             _messenger.EndReport();
         }

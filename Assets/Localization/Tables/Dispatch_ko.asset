@@ -19,31 +19,27 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0} \uAD6C\uC5ED\uC5D0\uC11C \uC2DC\uC2E0\uC744 \uCC3E\uC558\uC2B5\uB2C8\uB2E4."
+    m_Localized: "{0}에서 시신을 찾았습니다."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "\uC0AC\uC9C4 {1}\uC7A5 \uB300\uC870 \uC644\uB8CC. \uC2DC\uC2E0\uC774
-      \uC788\uC744 \uACF3\uC740 \uD654\uBD09\uB3D9 {0}\uC785\uB2C8\uB2E4."
+    m_Localized: "사진 {1}장 대조 완료. 수색 요청 장소는 {0}입니다."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049861
-    m_Localized: "\uD654\uBD09\uB3D9 {0} \uAD6C\uC5ED \uD655\uC778\uD588\uC2B5\uB2C8\uB2E4.\n\uADF8\uACF3\uC744
-      \uC9C0\uBAA9\uD55C \uADFC\uAC70\uB294 \uBB61\uB2C8\uAE4C?"
+    m_Localized: "{0} 확인했습니다.\n그곳을 지목한 근거는 뭡니까?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049862
-    m_Localized: "\uC0AC\uC9C4\uC5D0\uC11C \uC54C\uC544\uB0B8 \uC870\uAC74\uC5D0
-      \uBAA8\uB450 \uB9DE\uB294 \uAD6C\uC5ED\uC785\uB2C8\uB2E4."
+    m_Localized: "사진에서 알아낸 조건에 모두 맞는 시설입니다."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "\uD604\uC7A5\uD300\uC774 \uB300\uAE30 \uC911\uC785\uB2C8\uB2E4.\n{0}
-      \uAD6C\uC5ED\uC73C\uB85C \uCD9C\uB3D9\uC2DC\uD0AC\uAE4C\uC694?"
+    m_Localized: "현장팀이 대기 중입니다.\n{0}에 출동시킬까요?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "{0} \uAD6C\uC5ED\uC73C\uB85C \uC218\uC0AC\uD300 \uCD9C\uB3D9 \uC694\uCCAD\uD569\uB2C8\uB2E4."
+    m_Localized: "{0}에 수사팀을 보내 주세요."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -67,9 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}\uC5D0\uB294 \uC544\uBB34\uAC83\uB3C4 \uC5C6\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC548
-      \uC4F0\uB294 \uAD6C\uC11D\uAE4C\uC9C0 \uB4A4\uC84C\uC2B5\uB2C8\uB2E4.\n\uC0AC\uC9C4\uC744
-      \uB2E4\uC2DC \uBD10 \uC8FC\uC2ED\uC2DC\uC624."
+    m_Localized: "{0} 수색을 마쳤습니다.\n구석까지 확인했지만 시신은 없었습니다.\n사진을 다시 봐 주십시오."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

@@ -7,6 +7,7 @@ namespace EyeMaze
         internal const string AUTOPSY = "case.autopsy";
         internal const string BELONGINGS = "case.belongings";
         internal const string MESSAGES = "case.messages";
+        internal const string WANTED = "case.wanted";
 
         private readonly bool _numbered;
 
@@ -36,7 +37,14 @@ namespace EyeMaze
                 return _numbered && OwnedByCase ? label + " " + Case.Number[^2..] : label;
             }
         }
-        internal string Body => Case.Text(Case.DocumentOf(Id).Body, Id == AUTOPSY ? CaseStage.Discovery : CaseStage.Start);
+        internal string Body
+        {
+            get
+            {
+                string text = Case.Text(Case.DocumentOf(Id).Body, Id == AUTOPSY ? CaseStage.Discovery : CaseStage.Start);
+                return Id == AUTOPSY ? text.Replace("[facility]", Case.Identity.FacilityAt(Case.Identity.Site).GetLocalizedString()) : text;
+            }
+        }
 
         /// <summary>사건 day의 파일 id를 가리킨다. numbered가 참이면 사건마다 따로 오는 파일의 이름 앞에 사건 번호를 붙인다.</summary>
         internal CaseFile(CaseDay day, string id, bool numbered)

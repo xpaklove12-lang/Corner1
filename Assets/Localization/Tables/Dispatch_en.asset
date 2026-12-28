@@ -19,17 +19,15 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: Body found in sector {0}.
+    m_Localized: "Body found at {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: All {1} photos match. The body should be at {0} in Hwabong.
+    m_Localized: "Compared all {1} photos. Requesting a search at {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049861
-    m_Localized: 'Hwabong, sector {0}. Understood.
-
-      Why that site?'
+    m_Localized: "{0}. Understood.\nWhy that site?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049862
@@ -43,7 +41,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: Requesting dispatch to {0}.
+    m_Localized: "Send the search team to {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -67,12 +65,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: 'Nothing at {0}.
-
-      We searched even the unused corners.
-
-      Check
-      the photos again.'
+    m_Localized: "We searched {0}.\nWe checked every corner. No body.\nPlease review the photos."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892

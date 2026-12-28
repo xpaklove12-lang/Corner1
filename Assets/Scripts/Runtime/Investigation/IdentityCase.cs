@@ -149,8 +149,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _hands = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _features = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _genders = Array.Empty<LocalizedString>();
-        [Tooltip("명단을 추리는 데 필요한 값의 수")]
-        [SerializeField, Range(1, CATEGORY_COUNT)] private int _minimumPicks = 4;
 
         [Header("신원")]
         [Tooltip("위에서부터 결과에 나오는 순서다")]
@@ -161,7 +159,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _bodyFacts = Array.Empty<LocalizedString>();
 
         internal int Attempts => _attempts;
-        internal int MinimumPicks => _minimumPicks;
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
         internal LocalizedString[] BodyFacts => _bodyFacts;
@@ -178,6 +175,9 @@ namespace EyeMaze
 
         /// <summary>후보 번호 candidate의 시설 이름 문구 key를 반환한다.</summary>
         internal LocalizedString CandidateKey(int candidate) => _candidates[candidate].Key;
+
+        /// <summary>지도 좌표 block으로 지정한 출동 장소의 시설 이름 문구를 반환한다.</summary>
+        internal LocalizedString FacilityAt(string block) => Array.Find(_candidates, candidate => candidate.Block == block).Key;
 
         /// <summary>후보 번호 candidate에 해당하는 시설 기록을 반환한다.</summary>
         internal LocalizedString CandidateRecord(int candidate) => _candidates[candidate].Note;

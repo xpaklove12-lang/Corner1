@@ -86,6 +86,9 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _searchDelay = 2.5f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
 
+        [Header("수배 전단 대화")]
+        [SerializeField] private WantedTalk _wantedTalk;
+
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
@@ -94,10 +97,18 @@ namespace EyeMaze
         internal bool AutopsyReceived => _documents.Exists(file => file.Same(FileOf(_reader.Day, CaseFile.AUTOPSY)));
         /// <summary>오늘의 첫 사건에 딸린 소지품을 받았는지</summary>
         internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
+        /// <summary>오늘의 수배 전단을 받았는지</summary>
+        internal bool WantedReceived => HasReceived(_reader.Today, CaseFile.WANTED);
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
         private Conversation Current => _threads[_contact];
+        private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+        /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
+        internal bool ViewingPartner => InFront && _contact == Partner;
+        /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
+        internal bool Quiet => _feed.Quiet;
+        private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
         void Awake()
@@ -135,6 +146,7 @@ namespace EyeMaze
             _log.RefreshLanguage(Current.Messages);
             RefreshContacts();
             if (_handover.Pending) _handover.RefreshLanguage();
+            else if (TalkingWanted) _wantedTalk.ShowDraft();
         }
 
         /// <summary>강연수 인계를 마칠 때까지 답장과 수신만 허용한다.</summary>
@@ -148,7 +160,7 @@ namespace EyeMaze
             ShowReplyBox(true);
         }
 
-        /// <summary>인계 답장 칸과 보내기 단추를 shown에 맞춰 켜거나 치우고, 치운 자리까지 대화 칸의 아랫변을 옮긴다.</summary>
+        /// <summary>답장 칸과 보내기 단추를 shown에 맞춰 켜거나 치우고, 치운 자리까지 대화 칸의 아랫변을 옮긴다.</summary>
         private void ShowReplyBox(bool shown)
         {
             if (_sendText.gameObject.activeSelf == shown) return;
@@ -218,6 +230,7 @@ namespace EyeMaze
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();
             TickBelongings();
+            _wantedTalk.Tick();
         }
 
         /// <summary>메신저를 맨 앞에서 보는 동안 열린 대화를 읽은 것으로 바꾸고 알림을 감춘다.</summary>
@@ -261,7 +274,10 @@ namespace EyeMaze
         {
             if (_documents.Exists(saved => saved.Same(file))) return;
             if (file.Id == CaseFile.AUTOPSY)
+            {
                 _reader.AdvanceClock(file.Case, CaseStage.AutopsyReceived);
+                ExpectBelongings(BelongingsCase(file.Case));
+            }
             else if (!file.OwnedByCase)
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
@@ -296,6 +312,7 @@ namespace EyeMaze
             _names[index].color = Current.NameColor;
             RefreshContacts();
             for (int i = 0; i < _selection.Length; i++) _selection[i].enabled = i == index;
+            if (!_handover.Pending) RefreshReplyBox();
             _log.Show(Current.Messages, true);
         }
 
@@ -367,12 +384,18 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
-        /// <summary>눈 searched의 조건을 갖춘 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
+        /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
             CaseDay day = BelongingsCase(searched);
             if (day.Belongings.Length == 0 || !HasReceived(searched, CaseFile.AUTOPSY)) return;
             Expect(_notices.Of(day), _searchDelay);
+        }
+
+        /// <summary>검안 정보를 받은 사건 day가 시간이 지나면 소지품이 오는 날이면 그 시간 뒤에 오게 연락을 예약한다.</summary>
+        private void ExpectBelongings(CaseDay day)
+        {
+            if (day.Belongings.Length > 0 && day.BelongingsDelay > 0f) Expect(_notices.Of(day), day.BelongingsDelay);
         }
 
         /// <summary>눈 day의 소지품을 가진 사건을 반환한다. 지도를 함께 쓰는 날에는 어느 눈이든 같은 사건이다.</summary>
@@ -423,6 +446,68 @@ namespace EyeMaze
             }, cue: ClockCue.Offer(id));
         }
 
+        /// <summary>오늘 수배 전단을 쓰면 보던 창을 그대로 둔 채 강연수와의 대화를 예약한다. 전단은 그 대화의 끝에 받는다.</summary>
+        internal void OfferWanted()
+        {
+            if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) _wantedTalk.Begin(_reader);
+        }
+
+        /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
+        internal void ReceiveWantedLine(LocalizedString key, System.Action complete) =>
+            ReceiveLines(Partner, key, _reader.Today, complete, canStart: () => ViewingPartner);
+
+        /// <summary>글이 도착하기 전에 강연수의 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
+        internal void AnnouncePartner(LocalizedString key)
+        {
+            CaseDay day = _reader.Today;
+            Conversation thread = _threads[Partner];
+            thread.FirstMessageUnread = true;
+            thread.Unread++;
+            RefreshContacts();
+            _desktop.Alert.Show(Partner, day.DocumentOf(CaseHandover.CONTACT).Title, () => LinesOf(day, _reader.ClockOf(day), key, null)[0], true);
+            GameSound.Play(SoundCue.ChatArrive);
+        }
+
+        /// <summary>답장 칸을 치우고 강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
+        internal void FinishWanted()
+        {
+            RefreshReplyBox();
+            CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
+        }
+
+        /// <summary>수배 전단 대화 중에 강연수의 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
+        internal void RefreshReplyBox()
+        {
+            ShowReplyBox(TalkingWanted);
+            if (TalkingWanted) _wantedTalk.ShowDraft();
+        }
+
+        /// <summary>메신저에서 누른 확인 키를 받아, 수배 전단 대화 중이면 답장을 진행하고 아니면 수신 중인 글을 모두 표시한다.</summary>
+        internal void Confirm()
+        {
+            if (TalkingWanted) _wantedTalk.Advance();
+            else RevealIncoming();
+        }
+
+        /// <summary>강연수의 대화를 맨 앞에 열어 용의자 보고 reply를 남기고, 고른 사람 name을 빈칸에 넣은 답 answer를 모두 받으면 complete를 실행한다.</summary>
+        internal void ReportWanted(System.Func<string> reply, LocalizedString answer, System.Func<string> name, System.Action complete)
+        {
+            int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
+            BringToFront();
+            SelectContact(index);
+            Append(() => CaseChatLog.Outgoing(reply()));
+            _log.Latest();
+            GameSound.Play(SoundCue.ChatSend);
+            ReceiveLines(index, answer, _reader.Today, complete, name);
+        }
+
+        /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 restart를 실행한 뒤 수배 전단 창을 맨 앞에 연다.</summary>
+        internal void Dismiss(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
+        {
+            restart();
+            _desktop.OpenWanted();
+        });
+
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>
         internal bool RevealIncoming()
         {
@@ -433,8 +518,12 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>인계의 보내기 단추를 누르면 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
-        public void SendMessageText() => _handover.Advance();
+        /// <summary>보내기 단추를 누르면 인계나 수배 전단 대화에서 준비된 답장을 보내거나 다음 단계로 넘긴다.</summary>
+        public void SendMessageText()
+        {
+            if (_handover.Pending) _handover.Advance();
+            else Confirm();
+        }
 
         /// <summary>대화에서 누른 파일 번호 file의 문서를 연다. 수정체 파일이면 그 눈의 판독이나 사진으로 간다.</summary>
         private void OpenLinked(int file)
@@ -457,22 +546,23 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>발신 지점 cue의 시각과 답장 key, 구역 district, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
-        internal void AppendReply(LocalizedString key, string district = null, string cue = null, int photos = 0)
+        /// <summary>발신 지점 cue의 시각과 답장 key, 시설명 facility, 대조한 사진 수 photos를 보관해 현재 언어로 발신 기록을 표시한다.</summary>
+        internal void AppendReply(LocalizedString key, LocalizedString facility = null, string cue = null, int photos = 0)
         {
             CaseDay day = _reader.Day;
             System.DateTime time = _reader.ApplyCue(day, cue);
-            System.Func<string> message = () => CaseChatLog.Outgoing(district == null ? day.Text(key, time) : string.Format(day.Text(key, time), district, photos));
+            System.Func<string> message = () => CaseChatLog.Outgoing(facility == null ? day.Text(key, time) : string.Format(day.Text(key, time), facility.GetLocalizedString(), photos));
             Append(message);
             if (InBriefing) _reportLines.Of(_reader.MapCase).Add(message);
         }
 
-        /// <summary>현재 상대의 대사 key와 구역 district, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
-        internal void ReceiveLines(LocalizedString key, System.Action complete = null, string district = null, string cue = null) =>
-            ReceiveLines(_contact, key, _reader.Day, complete, district, cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
+        /// <summary>현재 상대의 대사 key와 시설명 facility, 시각 지점 cue를 예약하고 수신을 마치면 complete를 실행한다.</summary>
+        internal void ReceiveLines(LocalizedString key, System.Action complete = null, LocalizedString facility = null, string cue = null) =>
+            ReceiveLines(_contact, key, _reader.Day, complete,
+                facility == null ? null : () => facility.GetLocalizedString(), cue: cue, report: InBriefing ? _reportLines.Of(_reader.MapCase) : null);
 
-        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 district를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다.</summary>
-        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, string district = null,
+        /// <summary>canStart가 허용하면 사건 day의 지점 cue를 첫 줄에 적용해 index 대화에 key와 빈칸에 넣을 말 filler를 기록하고 complete를 호출한다. 출동 보고의 글이면 report에도 담는다.</summary>
+        private void ReceiveLines(int index, LocalizedString key, CaseDay day, System.Action complete = null, System.Func<string> filler = null,
             System.Func<bool> canStart = null, string cue = null, List<System.Func<string>> report = null)
         {
             Conversation thread = _threads[index];
@@ -480,7 +570,7 @@ namespace EyeMaze
             LocalizedString sender = day.DocumentOf(contact).Title;
             System.DateTime time = day.ClockAt(cue, _reader.ClockOf(day));
             string text = day.Text(key, time);
-            if (district != null) text = string.Format(text, district);
+            if (filler != null) text = string.Format(text, filler());
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
             bool alerted = false;
@@ -489,7 +579,7 @@ namespace EyeMaze
             {
                 int row = delivered++;
                 if (row == 0) time = _reader.ApplyCue(day, cue);
-                System.Func<string> message = () => RenderIncoming(day, time, sender, key, district, row, row == last);
+                System.Func<string> message = () => RenderIncoming(day, time, sender, key, filler, row, row == last);
                 thread.Messages.Add(message);
                 report?.Add(message);
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
@@ -510,7 +600,7 @@ namespace EyeMaze
                 alerted = true;
                 _desktop.Alert.Show(index, sender, () =>
                 {
-                    string[] lines = LinesOf(day, time, key, district);
+                    string[] lines = LinesOf(day, time, key, filler);
                     return lines[Mathf.Min(row, lines.Length - 1)];
                 });
             }, () =>
@@ -520,18 +610,18 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣은 현재 언어의 글을 줄마다 나눠 반환한다.</summary>
-        private static string[] LinesOf(CaseDay day, System.DateTime time, LocalizedString key, string district)
+        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣은 글을 줄마다 나눠 반환한다.</summary>
+        private static string[] LinesOf(CaseDay day, System.DateTime time, LocalizedString key, System.Func<string> filler)
         {
             string text = day.Text(key, time);
-            if (district != null) text = string.Format(text, district);
+            if (filler != null) text = string.Format(text, filler());
             return text.Split('\n');
         }
 
-        /// <summary>수신 당시 사건 day와 시각 time, 구역 district를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, string district, int row, bool last)
+        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, System.Func<string> filler, int row, bool last)
         {
-            string[] lines = LinesOf(day, time, key, district);
+            string[] lines = LinesOf(day, time, key, filler);
             if (row >= lines.Length) return "";
             string sender = contact.GetLocalizedString();
             string result = CaseChatLog.Incoming(sender, lines[row]);

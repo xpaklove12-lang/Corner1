@@ -25,6 +25,10 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _pulseSpeed = 0.34f;
         [SerializeField, Range(0f, 0.14f)] private float _contactRadius = 0.061f;
         [SerializeField, Range(0f, 1f)] private float _beamIntensity = 0.67f;
+        [Tooltip("표적에 닿지 않은 빛의 진하기. 닿은 빛을 1로 본다.")]
+        [SerializeField, Range(0.1f, 1f)] private float _missIntensity = 0.75f;
+        [Tooltip("표적에 닿은 빛의 굵기. 닿지 않은 빛을 1로 본다.")]
+        [SerializeField, Range(1f, 4f)] private float _hitWidth = 1.8f;
         private float _nextPulse;
 
         [Header("풀린 뒤 모이는 빛")]
@@ -88,6 +92,8 @@ namespace EyeMaze
             _painter.PulseSpeed = _pulseSpeed;
             _painter.ContactRadius = _contactRadius;
             _painter.BeamIntensity = _beamIntensity;
+            _painter.MissIntensity = _missIntensity;
+            _painter.HitWidth = _hitWidth;
             _painter.Begin(mesh, Radius, Time.unscaledTime);
             _painter.Draw(_dial, _dial.Selected);
             _gather.Draw(mesh, _dial, Radius);

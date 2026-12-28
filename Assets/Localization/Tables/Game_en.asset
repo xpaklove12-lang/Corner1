@@ -127,11 +127,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "Trips left\n<size=145%><b>{4}</b></size>"
+    m_Localized: "Trips left  <b>{4}</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "Trips left\n<size=145%><b>{4}</b></size>"
+    m_Localized: "Trips left  <b>{4}</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -139,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049848
-    m_Localized: 'Next scan [Enter]'
+    m_Localized: "Retrieve next photo  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
@@ -175,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
-    m_Localized: Select a site
+    m_Localized: "<size=16><color=#414754>Select a facility.</color></size>"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619522
@@ -183,7 +183,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619521
-    m_Localized: Photo {0:00}    /    Notes
+    m_Localized: "Field record {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619520

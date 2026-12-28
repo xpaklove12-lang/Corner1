@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800206
+    m_Localized: "A rusting bus"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800207
+    m_Localized: "At dawn, a rusty bus stands behind stacks of spare tires.\n\nIt may have sat idle for months. Check bus depots and repair yards."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800208
+    m_Localized: "Beyond the fence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800209
+    m_Localized: "A heavy press crushes a car beyond a wire fence.\n\nThe victim may have been outside the yard. Check the perimeter of vehicle dismantling sites."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800210
+    m_Localized: "A lone warning light"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800211
+    m_Localized: "Only a warning light shines in the dark. The work lights are off.\n\nThe shift may have ended. Check which sites still have staff at night."
+    m_Metadata:
+      m_Items: []
   - m_Id: 56524472692736
     m_Localized: MMM d, yyyy
     m_Metadata:

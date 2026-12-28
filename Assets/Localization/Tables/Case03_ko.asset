@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800212
+    m_Localized: "회전목마 앞의 두 잔"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800213
+    m_Localized: "멈춰 선 회전목마 앞에 종이컵 두 개가 놓여 있다. 두 잔 모두 김이 오른다.\n\n얼마 전까지 두 사람이 함께 있었을 수 있다. 다른 사진에도 같은 컵이 보이는지 살펴보자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800214
+    m_Localized: "바닥에 흩어진 화분"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800215
+    m_Localized: "깨진 화분 옆에 해바라기 화분이 보인다. 시선이 바닥에 가깝다.\n\n피해자가 몸을 낮췄거나 쓰러진 상태였을 수 있다. 화분이 깨진 경위는 확인되지 않았다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800216
+    m_Localized: "다리를 등진 남자"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800217
+    m_Localized: "강을 가로지르는 다리 앞에 남자가 앉아 있다. 종이컵은 두 개다.\n\n피해자와 마주 앉은 사람일 수 있다. 반대편 사진에서 다리의 방향과 컵의 위치를 대조하자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800218
+    m_Localized: "깨진 유리 너머의 달"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800219
+    m_Localized: "깨진 유리 사이로 달이 선명하게 보인다. 시선은 위를 향해 있다.\n\n피해자가 아래에서 올려다본 듯하다. 주변 시설 중 유리 지붕이나 높은 창이 있는 곳을 확인하자."
+    m_Metadata:
+      m_Items: []
   - m_Id: 340410285010944
     m_Localized: "\uBAA9\uC218"
     m_Metadata:

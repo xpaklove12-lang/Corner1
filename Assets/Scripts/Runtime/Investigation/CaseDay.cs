@@ -48,6 +48,8 @@ namespace EyeMaze
         internal sealed class Shot
         {
             [SerializeField] private LocalizedString _survey;
+            [SerializeField] private LocalizedString _reportTitle;
+            [SerializeField] private LocalizedString _reportBody;
             [SerializeField] private LocalizedString _range;
             [SerializeField] private Texture2D _photo;
             [SerializeField] private Vector2 _center;
@@ -56,6 +58,8 @@ namespace EyeMaze
             [SerializeField] private Look[] _looks = Array.Empty<Look>();
 
             internal LocalizedString Survey => _survey;
+            internal LocalizedString ReportTitle => _reportTitle;
+            internal LocalizedString ReportBody => _reportBody;
             internal LocalizedString Range => _range;
             internal Texture2D Photo => _photo;
             internal Vector2 Center => _center;
@@ -106,6 +110,17 @@ namespace EyeMaze
 
             /// <summary>뒷면을 보는지 back에 따라 앞면이나 뒷면 그림을 반환한다.</summary>
             internal Texture2D Picture(bool back) => back ? _back : _front;
+        }
+
+        /// <summary>강연수의 연락 하나와 그에 대한 답장</summary>
+        [Serializable]
+        internal sealed class Exchange
+        {
+            [SerializeField] private LocalizedString _message;
+            [SerializeField] private LocalizedString _answer;
+
+            internal LocalizedString Message => _message;
+            internal LocalizedString Answer => _answer;
         }
 
         [Serializable]
@@ -180,10 +195,16 @@ namespace EyeMaze
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
+        [Tooltip("검안 정보를 받고 이 시간(초)이 지나면 명단을 검색하지 않아도 소지품 연락이 온다. 그 전에 값을 하나라도 골라 검색하면 더 일찍 온다. 0이면 검색해야만 온다")]
+        [SerializeField, Min(0f)] private float _belongingsDelay;
 
         [Header("바탕 화면 추가 기능")]
-        [Tooltip("기본 아이콘 네 개 말고 이 날 소지품을 받은 뒤 바탕 화면에 더 나오는 기능. 소지품이 없는 날에는 나오지 않는다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
+        [Tooltip("기본 아이콘 네 개 말고 이 날 바탕 화면에 더 나오는 기능. 전화번호부는 소지품을 받은 뒤, 수배 전단은 신원을 확정하고 전단을 받은 뒤에 나온다. 눈이 여럿인 날에는 첫 사건의 설정을 쓴다")]
         [SerializeField] private DesktopApps _apps;
+
+        [Header("수배 전단")]
+        [Tooltip("신원을 확정한 뒤 전단을 받기 전에 강연수와 주고받는 말. 전단과 함께 오는 마지막 말은 수배 전단 문서의 연락에 적는다. 비우면 그 말만 온다")]
+        [SerializeField] private Exchange[] _wantedTalk = new Exchange[0];
 
         public string Number => _number;
         public DateTime StartTime => new DateTime(_year, _month, _day, _hour, _minute, 0);
@@ -215,7 +236,9 @@ namespace EyeMaze
         internal int PhotoTotal => _groups * PhotosPerGroup;
         internal Frame[] Frames => _frames;
         internal Belonging[] Belongings => _belongings;
+        internal float BelongingsDelay => _belongingsDelay;
         internal DesktopApps Apps => _apps;
+        internal Exchange[] WantedTalk => _wantedTalk;
 
         void OnValidate()
         {

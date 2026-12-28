@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800200
+    m_Localized: "更衣室のロッカー"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800201
+    m_Localized: "通路の両側にロッカーが隙間なく並んでいる。\n\n大勢が同時に着替える場所らしい。施設ごとの勤務人数を照合したい。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800202
+    m_Localized: "つり上げられた船"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800203
+    m_Localized: "クレーンに船がつられ、真下の地面がぬれている。\n\n水から引き上げた直後かもしれない。川沿いで船を陸に上げられる施設を探そう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800204
+    m_Localized: "並んだボンベ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800205
+    m_Localized: "酸素とアセチレンのボンベが並んでいる。\n\n金属の切断や溶接に使う組み合わせだ。各施設の作業記録を確認しよう。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 4090855486
     m_Localized: "\u9001\u4FE1\u5143\u3000\u672C\u90E8\u6307\u4EE4\u5BA4\n\u4EF6\u540D\u3000\u65B0\u898F\u62C5\u5F53\u901A\u77E5\uFF0F[date]\n\n\u4E8B\u4EF6\u3092\u5272\u308A\u5F53\u3066\u307E\u3057\u305F\u3002\n\u30E1\u30C3\u30BB\u30F3\u30B8\u30E3\u30FC\u3067\u30AB\u30F3\u30FB\u30E8\u30F3\u30B9\u306B\u8FD4\u4FE1\u3057\u3001\u5F15\u304D\u7D99\u3044\u3067\u304F\u3060\u3055\u3044\u3002\n\u8CC7\u6599\u306E\u6301\u3061\u51FA\u3057\u306F\u7981\u6B62\u3067\u3059\u3002"
     m_Metadata:
@@ -365,7 +389,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "\u756A\u53F7<pos=43>\u65BD\u8A2D\u540D<pos=210>\u4F5C\u696D\u5185\u5BB9<pos=397>\u52E4\u52D9<pos=473>\u4EBA\u6570<pos=528>\u533A\u57DF"
+    m_Localized: "番号<pos=49>施設名<pos=218>作業内容<pos=400>勤務<pos=480>人数"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

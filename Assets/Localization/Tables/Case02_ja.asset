@@ -18,6 +18,30 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800206
+    m_Localized: "さびたバス"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800207
+    m_Localized: "夜明けの薄明かりの中、交換用タイヤの奥にさびたバスが見える。\n\n長い間動かしていないようだ。バスの保管場所や整備工場を調べよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800208
+    m_Localized: "金網の向こう"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800209
+    m_Localized: "金網の向こうで大型プレス機が車を押しつぶしている。\n\n被害者は作業場の外にいた可能性がある。車両解体施設の敷地境界を確認しよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800210
+    m_Localized: "夜の警告灯"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800211
+    m_Localized: "暗闇に警告灯だけが光る。作業灯はすべて消えている。\n\n作業後だったのかもしれない。夜間も人が残る施設か勤務表で確認しよう。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 56524472692736
     m_Localized: "yyyy\u5E74M\u6708d\u65E5"
     m_Metadata:

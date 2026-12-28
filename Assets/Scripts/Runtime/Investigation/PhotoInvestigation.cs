@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 
+using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -56,8 +56,22 @@ namespace EyeMaze
         [Header("조사 글")]
         [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text _survey;
-        [SerializeField] private TMP_Text[] _numbers;
+        [SerializeField] private TMP_Text _recordTitle;
+        [SerializeField] private TMP_Text _page;
+        [SerializeField] private TMP_Text _recovery;
+        private readonly LocalizedString _restoring = new("Desktop", "evidence.restoring");
+        [SerializeField] private Button _previous;
+        [SerializeField] private Button _next;
+        [SerializeField] private Button _mapLink;
+        [SerializeField] private Button _advance;
+        [SerializeField] private TMP_Text _advanceLabel;
+        [SerializeField] private Button _zoom;
+        [SerializeField] private Button _zoomClose;
+        [SerializeField] private RawImage _enlarged;
 
+        private readonly List<int> _received = new();
+        private int _selectedPhoto = -1;
+        private bool _choosing;
         private string _shown;
         private CaseDay _comparedDay;
         private int _index;
@@ -67,40 +81,69 @@ namespace EyeMaze
         private int PhotoCount => _reader.Day.PhotoTotal;
         // 사진을 다 받고 판독을 끝냈으면 수사팀이 출동한 뒤라 고른 후보를 바꾸지 못한다.
         private bool Locked => _reader.SiteFound || (AllReceived && !_reader.Reading);
+        internal Button Advance => _advance;
         internal bool AllReceived => _reader.PhotoCount >= PhotoCount;
         /// <summary>지도에 필요한 사진을 모두 받았는지. 지도를 함께 쓰는 날에는 모든 눈의 사진이 있어야 한다</summary>
         internal bool MapReady => MapReceived >= MapPhotoCount;
         /// <summary>한 지도에 겹치는 사진 수</summary>
         internal int MapPhotoCount => SumMap(day => day.PhotoTotal);
         private int MapReceived => SumMap(day => Mathf.Min(_reader.PhotosOf(day), day.PhotoTotal));
-        // 사진을 다 받은 눈의 사진만 지도에 대조할 수 있다.
-        private int MapSearchable => SumMap(day => _reader.PhotosOf(day) >= day.PhotoTotal ? day.PhotoTotal : 0);
-        // 대조할 수 있지만 아직 대조하지 않은 사진이 있는지.
-        private bool HasNew => MapSearchable > _candidates.Compared;
-        // 지금 보는 눈의 판독을 마쳐야 공유 지도에서 후보 검색을 시작한다.
-        private bool CanSearch => AllReceived && HasNew && !_reader.SiteFound && (Mapping || _reader.Reading);
+        private bool CanShowCandidates => _candidates.HasResult && !Searching && MapReady && !_reader.SiteFound;
+        private bool CanSearch => MapReady && !_candidates.HasResult && !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>
-        internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !HasNew && !_candidates.Searching;
+        internal bool NeedsOther => _reader.Reading && AllReceived && !MapReady && !_candidates.Searching;
         internal int Received => Mathf.Min(_reader.PhotoCount, PhotoCount);
         internal string District => _candidates.Block;
+        private string Facility => _reader.MapCase.Identity.FacilityAt(_reader.SiteFound ? _reader.Site : District).GetLocalizedString();
         internal bool Searching => _candidates.Searching;
         internal bool Mapping => _workspace.activeSelf;
-        /// <summary>사진 묶음이 아니라 출동 기록을 보고 있는지</summary>
-        internal bool ShowsRecord => _index < 0;
         internal int Slot => _route.CurrentSlot;
 
         void Awake()
         {
+            _previous.onClick.AddListener(() => Turn(-1));
+            _next.onClick.AddListener(() => Turn(1));
+            _mapLink.onClick.AddListener(ToggleMap);
+            _zoom.onClick.AddListener(Enlarge);
+            _zoomClose.onClick.AddListener(() => _enlarged.gameObject.SetActive(false));
             _candidates.Changed += CandidateChanged;
             Loc.LanguageChanged += Refresh;
         }
 
+        /// <summary>현재 원본의 판독 재질과 표시 영역을 확대 사진에 적용하고 확대 화면을 연다.</summary>
+        private void Enlarge()
+        {
+            RawImage photo = _route.PhotoArea.GetComponent<RawImage>();
+            _enlarged.material = photo.material;
+            _enlarged.texture = photo.texture;
+            _enlarged.color = photo.color;
+            _enlarged.gameObject.SetActive(true);
+        }
+
+        /// <summary>direction 방향으로 현재 묶음에서 받은 사진을 순환하고 설명을 갱신한다.</summary>
+        private void Turn(int direction)
+        {
+            if (_index < 0 || _comparedDay != null) return;
+            int count = ReceivedIn(_index);
+            if (count < 2) return;
+            _route.SelectPhoto((_route.CurrentSlot + direction + count) % count);
+            GameSound.Play(SoundCue.PhotoTurn);
+        }
+
         void Update()
         {
-            if (!_candidates.Searching) return;
+            if (!_candidates.Searching)
+            {
+                if (_reader.MapVisible && _reader.PhotoInView) _candidates.AdvancePreview(Time.unscaledDeltaTime);
+                return;
+            }
             int photo = _candidates.Photo;
             // 장소 대조가 끝나 결과가 뜨는 소리를 낸다.
-            if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.LookupDone);
+            if (_candidates.Advance(Time.unscaledDeltaTime))
+            {
+                GameSound.Play(SoundCue.LookupDone);
+                if (_reader.Browsing && CanShowCandidates) _reader.ShowSearchResult();
+            }
             // 대조하는 사진이 다음 장으로 넘어가는 소리를 낸다.
             if (_candidates.Photo >= 0 && _candidates.Photo != photo) GameSound.Play(SoundCue.PhotoTurn);
             Refresh();
@@ -131,14 +174,37 @@ namespace EyeMaze
             return _reader.CaseAt(turn);
         }
 
-        /// <summary>지금 지도에 쓰는 사진 가운데 다 받은 눈의 사진 번호를 반환한다. 번호는 사건 순서대로 이어서 센다.</summary>
-        private IEnumerable<int> SearchablePhotos()
+        /// <summary>공유 지도 순서로 수신한 사진 번호를 모으고 현재 원본에 대응하는 번호를 기억한다.</summary>
+        private void CollectReceived()
         {
-            for (int i = 0; i < MapPhotoCount; i++)
+            _received.Clear();
+            _selectedPhoto = -1;
+            int total = MapPhotoCount;
+            int current = _index * PerGroup + _route.CurrentSlot;
+            for (int i = 0; i < total; i++)
             {
-                CaseDay day = MapDayOf(i, out _);
-                if (_reader.PhotosOf(day) >= day.PhotoTotal) yield return i;
+                CaseDay day = MapDayOf(i, out int local);
+                if (local >= _reader.PhotosOf(day)) continue;
+                _received.Add(i);
+                if (day == _reader.Day && local == current) _selectedPhoto = i;
             }
+        }
+
+        /// <summary>사진에 대응하는 지도 색으로 번호를 표시하고 현재 사진은 괄호로 구분한다.</summary>
+        private static string Marker(int photo, bool selected)
+        {
+            string color = ColorUtility.ToHtmlStringRGB(MapCandidates.PhotoColor(photo));
+            string number = (photo + 1).ToString("00");
+            if (selected) number = "[" + number + "]";
+            return $"<mark=#{color}FF><color=#FFFFFF> {number} </color></mark>";
+        }
+
+        /// <summary>지도의 수신 진행률과 실제로 받은 사진별 범례를 반환한다.</summary>
+        private string Legend()
+        {
+            string text = $"{_reader.MapTitle}    {_received.Count}/{MapPhotoCount}";
+            foreach (int photo in _received) text += "   " + Marker(photo, photo == _selectedPhoto);
+            return text;
         }
 
         /// <summary>기록 flag와 처음 표시한 사진을 기준으로 조사 글과 지도 보기 상태를 맞춘다.</summary>
@@ -146,7 +212,7 @@ namespace EyeMaze
         {
             _shown = flag;
             _index = _route.PhotoIndex(_shown);
-            SetMap(_shown != null && (_index < 0 || Mapping));
+            SetMap(_shown != null && (_index < 0 || Mapping || _candidates.HasResult));
         }
 
         /// <summary>현재 눈에서 선택했던 사진 번호 slot을 사진 창에 복원한다.</summary>
@@ -165,52 +231,63 @@ namespace EyeMaze
         /// <summary>사진 묶음 group에서 지금까지 받은 사진 수를 반환한다.</summary>
         internal int ReceivedIn(int group) => Mathf.Clamp(_reader.PhotoCount - group * PerGroup, 0, PerGroup);
 
-        /// <summary>사진과 지도 대조 화면을 전환한다. 고른 후보는 유지된다.</summary>
+        /// <summary>사진의 지도 링크나 미리보기를 누르면 선택을 보존한 채 지도와 후보 목록을 연다.</summary>
         public void ToggleMap()
         {
-            if (Mapping && _index < 0) SelectSite(0);
-            else SetMap(!Mapping);
+            if (CanSearch)
+            {
+                CollectReceived();
+                _candidates.Search(_received);
+                if (_candidates.Photo >= 0) GameSound.Play(SoundCue.PhotoTurn);
+            }
+            _reader.OpenSearchWindows(CanShowCandidates);
+            SetMap(true);
         }
 
-        /// <summary>open에 따라 사진 옆에 후보 대조 지도 또는 미리보기 지도를 표시한다.</summary>
+        /// <summary>open에 따라 지도 창에 후보 대조 지도 또는 미리보기 지도를 표시한다.</summary>
         internal void SetMap(bool open)
         {
-            _workspace.SetActive(open);
-            _preview.SetActive(!open);
-            _route.SetPhotoTools();
+            _workspace.SetActive(open && _reader.FileCount > 0);
+            _preview.SetActive(!open && _reader.FileCount > 0);
             Refresh();
         }
 
         /// <summary>번호 index의 피해자가 현재 창에서 보거나 지도에 대조하는 사진의 주인이면 참을 반환한다.</summary>
         internal bool ShowsCase(int index) => _reader.CaseAt(index) == (_comparedDay ?? _reader.Day);
 
-        /// <summary>현재 보거나 대조하는 사진에 맞춰 사건 번호, 원본, 축소 사진과 조사 글을 갱신한다.</summary>
+        /// <summary>현재 보거나 대조하는 사진에 맞춰 사건 번호, 원본, 페이지와 조사 글을 갱신한다.</summary>
         private void ShowSurvey()
         {
-            for (int i = 0; i < _numbers.Length; i++)
-                _numbers[i].text = (Mathf.Max(0, _index) * PerGroup + i + 1).ToString("00");
             int photo = _index * PerGroup + _route.CurrentSlot;
             _comparedDay = Mapping && _index >= 0 && _candidates.Photo >= 0 ? MapDayOf(_candidates.Photo, out photo) : null;
             CaseDay owner = _comparedDay ?? _reader.Day;
             _reader.RefreshTitle(owner);
             _title.text = _reader.SharedMap && _index >= 0 ? owner.Victim : Flags.TitleOf(_shown);
-            if (_reader.SharedMap)
-            {
-                if (_comparedDay != null) _route.Follow(owner, photo);
-                else _route.Unfollow();
-            }
-            else if (_comparedDay != null && _route.CurrentSlot != photo % PerGroup)
-                _route.ShowPhoto(photo % PerGroup);
+            if (_comparedDay != null) _route.Follow(owner, photo);
+            else _route.Unfollow();
+            _enlarged.gameObject.SetActive(false);
+            int count = _comparedDay == null ? ReceivedIn(_index) : owner.PhotosPerGroup;
+            bool canTurn = _index >= 0 && count > 1 && _comparedDay == null;
+            _previous.interactable = _next.interactable = canTurn;
+            _recovery.gameObject.SetActive(_index >= 0 && _reader.FileCount == 1 && !MapReady);
+            if (_recovery.gameObject.activeSelf)
+                _recovery.text = string.Format(_restoring.GetLocalizedString(), MapReceived, MapPhotoCount);
+            _page.text = _index < 0 ? "" : $"{photo % owner.PhotosPerGroup + 1} / {count}";
             _mapHint.text = MapHint();
             if (_index < 0)
             {
+                _recordTitle.text = _title.text;
                 _heading.text = _textMapTitle.GetLocalizedString();
                 _survey.text = _textOpenPhoto.GetLocalizedString();
             }
             else
             {
-                _heading.text = string.Format(_textSurvey.GetLocalizedString(), photo + 1);
-                _survey.text = ShotAt(owner, photo).Survey.GetLocalizedString();
+                int key = _comparedDay == null ? _selectedPhoto : _candidates.Photo;
+                string number = ((key < 0 ? photo : key) + 1).ToString("00");
+                _heading.text = string.Format(_textSurvey.GetLocalizedString(), number);
+                CaseDay.Shot shot = ShotAt(owner, photo);
+                _recordTitle.text = shot.ReportTitle.IsEmpty ? _title.text : shot.ReportTitle.GetLocalizedString();
+                _survey.text = (shot.ReportBody.IsEmpty ? shot.Survey : shot.ReportBody).GetLocalizedString();
             }
         }
 
@@ -219,10 +296,10 @@ namespace EyeMaze
         {
             if (_candidates.Searching)
                 return _candidates.Photo >= 0 ? ShotAt(MapDayOf(_candidates.Photo, out int photo), photo).Range.GetLocalizedString() : _textMatchRunning.GetLocalizedString();
-            if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapSearchable);
+            if (CanSearch) return string.Format(_textMatchReady.GetLocalizedString(), MapPhotoCount);
             if (AllReceived && !MapReady) return _textNeedOther.GetLocalizedString();
-            if (!Mapping) return _textExpandHint.GetLocalizedString();
             if (_candidates.HasResult && MapReady && !_reader.SiteFound) return _textCandidates.GetLocalizedString();
+            if (!Mapping) return _textExpandHint.GetLocalizedString();
             return (_reader.SiteFound ? _textMapTitle : _textMatching).GetLocalizedString();
         }
 
@@ -241,6 +318,7 @@ namespace EyeMaze
         /// <summary>번호 index에 해당하는 사진을 원래 묶음에서 연다.</summary>
         public void SelectSite(int index)
         {
+            _reader.OpenPhotoRecord();
             SetMap(false);
             _route.OpenPhoto(index / PerGroup, index % PerGroup);
         }
@@ -253,15 +331,13 @@ namespace EyeMaze
             if (_index < 0) return !_reader.Reading;
             if (CanSearch)
             {
-                _candidates.Search(SearchablePhotos());
-                if (_candidates.Photo >= 0) GameSound.Play(SoundCue.PhotoTurn);
-                SetMap(true);
+                ToggleMap();
                 return false;
             }
             if (!_reader.Reading || !AllReceived) return true;
             if (!Mapping)
             {
-                SetMap(true);
+                ToggleMap();
                 return false;
             }
             return _candidates.Picked;
@@ -292,13 +368,42 @@ namespace EyeMaze
         /// <summary>받은 사진과 고른 후보로 화면의 칸과 안내, 진행 단추를 갱신한다.</summary>
         internal void Refresh()
         {
-            bool listed = Mapping && _index >= 0 && _candidates.HasResult && !_candidates.Searching && !_reader.SiteFound;
-            _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null);
+            RefreshSearch();
+            _reader.ShowMapHint(Searching ? _mapHint.text :
+                _received.Count > 0 && !_candidates.HasResult ? Legend() : null);
+            _confirm.targetGraphic.enabled = !_choosing;
+            _reader.RefreshPhotoActions();
+        }
+
+        /// <summary>지도와 목록의 표시 상태에 따라 닫힌 창으로 가는 링크만 남기고 선택 안내와 파견 버튼은 목록에만 표시한다.</summary>
+        internal void ShowActions(bool mapVisible, bool candidatesVisible, string candidatesTitle)
+        {
+            bool restoreList = !candidatesVisible && CanShowCandidates;
+            bool restoreMap = !mapVisible && !CanSearch;
+            _mapLink.gameObject.SetActive(restoreList || restoreMap);
+            if (_mapLink.gameObject.activeSelf)
+                ((TMP_Text)_mapLink.targetGraphic).text = restoreMap ? _reader.MapTitle : candidatesTitle;
+
+            _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
+            if (!_advance.gameObject.activeSelf) return;
+            _advance.interactable = _confirm.interactable;
+            _advanceLabel.text = _reader.ActionText;
+        }
+
+        /// <summary>현재 기록과 검색 진행에 맞춰 지도와 후보 목록, 진행 문구를 갱신한다.</summary>
+        private void RefreshSearch()
+        {
+            bool listed = !string.IsNullOrEmpty(_shown) && _index >= 0 && CanShowCandidates;
+            if (!Searching) CollectReceived();
+            _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _selectedPhoto);
             _siteLegend.SetActive(_reader.SiteFound);
+            _choosing = false;
             _confirm.interactable = true;
             if (string.IsNullOrEmpty(_shown))
             {
                 _comparedDay = null;
+                _summary.text = _notes.text = _area.text = _mapHint.text = "";
+                _enlarged.gameObject.SetActive(false);
                 _reader.RefreshTitle(_reader.Day);
                 if (_reader.HasPlates) _reader.ShowAction(_textStart);
                 else _reader.RestoreAction();
@@ -308,12 +413,12 @@ namespace EyeMaze
             string remaining = _candidates.HasResult ? string.Format(_textRemaining.GetLocalizedString(), _candidates.Count) : _textNotSearched.GetLocalizedString();
             LocalizedString status = _reader.SiteFound ? _textTeamCounts : _textCounts;
             _summary.text = string.Format(status.GetLocalizedString(), MapReceived, MapPhotoCount,
-                remaining, District ?? _textUndecided.GetLocalizedString(), _reader.AttemptsLeft);
-            _notes.text = Mapping ? "" : Flags.TextOf(_shown);
+                remaining, _candidates.Picked ? Facility : "", _reader.AttemptsLeft);
+            _notes.text = listed || Searching ? "" : Flags.TextOf(_shown);
             _area.text = remaining;
             if (_reader.SiteFound)
             {
-                _notes.text = string.Format(_textDispatched.GetLocalizedString(), _reader.Site);
+                _notes.text = string.Format(_textDispatched.GetLocalizedString(), Facility);
                 _reader.RestoreAction();
             }
             else if (_candidates.Searching)
@@ -321,14 +426,15 @@ namespace EyeMaze
                 _confirm.interactable = false;
                 _reader.ShowSearch(_candidates.Progress);
             }
-            else if (CanSearch) _reader.ShowAction(_textSearch);
-            else if (_reader.HasPlates) _reader.ShowAction(_textNextGroup);
+            else if (CanSearch) _reader.ShowAction(_reader.MapVisible ? _textSearch : _textMapCompare);
+            else if (_reader.HasPlates || (_reader.Reading && !AllReceived)) _reader.ShowAction(_textNextGroup);
             else if (!_reader.Reading) _reader.RestoreAction();
             else if (NeedsOther) _reader.ShowAction(_textNeedOtherAction);
             else if (!Mapping) _reader.ShowAction(_textMapCompare);
             else
             {
-                _confirm.interactable = _candidates.Picked;
+                _choosing = !_candidates.Picked;
+                _confirm.interactable = !_choosing;
                 _reader.ShowAction(_candidates.Picked ? _textSendTeam : _textChooseCandidate);
             }
         }

@@ -201,7 +201,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619534
-    m_Localized: Searched
+    m_Localized: "Done"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619531
@@ -246,12 +246,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 291043658280963
     m_Localized: Identified
-    m_Metadata:
-      m_Items: []
-  - m_Id: 86240878030848
-    m_Localized: 'Too many matches.
-
-      Choose at least {0} filters.'
     m_Metadata:
       m_Items: []
   - m_Id: 264792596443136

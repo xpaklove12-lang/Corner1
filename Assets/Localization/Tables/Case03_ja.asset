@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196800212
+    m_Localized: "二つの紙コップ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800213
+    m_Localized: "止まった回転木馬の前に紙コップが二つある。どちらも湯気が立っている。\n\n少し前まで二人が一緒にいたのかもしれない。別の写真にも同じコップがないか探そう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800214
+    m_Localized: "床に散らばる鉢"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800215
+    m_Localized: "割れた鉢の隣にヒマワリの鉢がある。視点が床に近い。\n\n被害者は身をかがめたか、倒れていた可能性がある。鉢が割れた原因は不明だ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800216
+    m_Localized: "橋を背にした男"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800217
+    m_Localized: "川に架かる橋を背に男が座っている。紙コップは二つある。\n\n被害者の向かいにいた人物かもしれない。別の写真と橋の向きやコップの位置を照合しよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800218
+    m_Localized: "割れたガラス越しの月"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196800219
+    m_Localized: "割れたガラスの向こうに月が見える。視線は上を向いている。\n\n下から見上げたらしい。ガラス屋根や高い窓のある施設を確認しよう。"
+    m_Metadata:
+      m_Items: []
   - m_Id: 340410285010944
     m_Localized: "\u5927\u5DE5"
     m_Metadata:
