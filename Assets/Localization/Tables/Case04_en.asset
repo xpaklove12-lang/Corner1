@@ -115,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000016
-    m_Localized: "Photo 03 / Patients are moved here"
+    m_Localized: "Photo 03 / Patients are treated here"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000017
@@ -127,7 +127,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000019
-    m_Localized: "A long rail runs across the ceiling.\nThe hanging handle sways slightly."
+    m_Localized: "An IV stand has been left here.\nSomeone is standing beside it."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000020
@@ -143,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000023
-    m_Localized: "Days, 3 staff / Gait training, patient lifts"
+    m_Localized: "Days, 3 staff / Gait training, IV therapy"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000024
@@ -151,7 +151,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000025
-    m_Localized: "Closed last year, 0 staff / Bone surgery, patient lift storage"
+    m_Localized: "Closed last year, 0 staff / Bone surgery, inpatient care"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000026
@@ -159,7 +159,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000027
-    m_Localized: "Weekends, 2 staff / Bed storage, patient lift storage"
+    m_Localized: "Weekends, 2 staff / Bed storage, IV stand storage"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000028
