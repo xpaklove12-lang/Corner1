@@ -12239,6 +12239,8 @@ MonoBehaviour:
   _gap: 12
   _leftShare: 0.545
   _mostWindows: 4
+  _autopsyFrame: {serializedVersion: 2, x: -470, y: 22, width: 416, height: 346}
+  _belongingsFrame: {serializedVersion: 2, x: -470, y: -336, width: 416, height: 346}
 --- !u!1 &6186595554622613412
 GameObject:
   m_ObjectHideFlags: 0
@@ -19745,11 +19747,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3585300737568426701, guid: 184fab361b13ca54ba047f25441640d8, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1048
+      value: 606
       objectReference: {fileID: 0}
     - target: {fileID: 3585300737568426701, guid: 184fab361b13ca54ba047f25441640d8, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 650
+      value: 704
       objectReference: {fileID: 0}
     - target: {fileID: 3585300737568426701, guid: 184fab361b13ca54ba047f25441640d8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -19781,7 +19783,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3585300737568426701, guid: 184fab361b13ca54ba047f25441640d8, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 48
+      value: 261
       objectReference: {fileID: 0}
     - target: {fileID: 3585300737568426701, guid: 184fab361b13ca54ba047f25441640d8, type: 3}
       propertyPath: m_AnchoredPosition.y

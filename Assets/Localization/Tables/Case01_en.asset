@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801000
+    m_Localized: "—"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801001
+    m_Localized: "Construction site"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801002
+    m_Localized: "Auto shop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801003
+    m_Localized: "Middle school"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801004
+    m_Localized: "Shipyard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801005
+    m_Localized: "Bus depot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801006
+    m_Localized: "Ironworks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801007
+    m_Localized: "Academy"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800200
     m_Localized: "Rows of lockers"
     m_Metadata:
@@ -190,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "Construction. Nothing of note. Landlord reported."
+    m_Localized: "Nothing of note. Landlord reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -206,7 +238,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: Construction. Right knee surgery. Older sister reported.
+    m_Localized: "Right knee surgery. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -214,7 +246,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: Auto shop. Right knee surgery. Younger sister reported.
+    m_Localized: "Right knee surgery. Younger sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -222,7 +254,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: Middle school. Back tattoo. Mother reported.
+    m_Localized: "Back tattoo. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
@@ -230,7 +262,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: Shipyard. Near retirement. Wife reported.
+    m_Localized: "Near retirement. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
@@ -238,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: Shipyard. Shoulder surgery. Mother reported.
+    m_Localized: "Shoulder surgery. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -246,7 +278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: Shipyard. Right knee surgery. Son reported.
+    m_Localized: "Right knee surgery. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -254,7 +286,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: Construction. Shoulder tattoo. Friend reported.
+    m_Localized: "Shoulder tattoo. Friend reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -262,7 +294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "Shipyard hoist operator. Left middle fingertip missing. Daughter reported."
+    m_Localized: "Hoist operator. Left middle fingertip missing. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -270,7 +302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: Shipyard. Left knee surgery. Daughter reported.
+    m_Localized: "Left knee surgery. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -278,7 +310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "Shipyard. Scar on forehead. Older brother reported."
+    m_Localized: "Scar on forehead. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -286,7 +318,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: Bus depot. Right knee surgery. Husband reported.
+    m_Localized: "Right knee surgery. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -294,7 +326,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "Ironworks. Burn scar on arm. Mother reported."
+    m_Localized: "Burn scar on arm. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -302,7 +334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "Shipyard. Right knee surgery. Wife reported."
+    m_Localized: "Right knee surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -310,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: Math tutor. Right knee surgery. Father reported.
+    m_Localized: "Math tutor. Right knee surgery. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -318,7 +350,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "Shipyard. Burn scar on neck. Wife reported."
+    m_Localized: "Burn scar on neck. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -326,7 +358,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: Shipyard. Left knee surgery. Mother reported.
+    m_Localized: "Left knee surgery. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -334,7 +366,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "Shipyard. Scar on wrist. Son reported."
+    m_Localized: "Scar on wrist. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -342,7 +374,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: Construction. Left knee surgery. Wife reported.
+    m_Localized: "Left knee surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -350,7 +382,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: Shipyard. Appendix removed. Older brother reported.
+    m_Localized: "Appendix removed. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -366,7 +398,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "Auto shop. Right index fingertip missing. Father reported."
+    m_Localized: "Right index fingertip missing. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -374,7 +406,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: Construction. Back surgery. Husband reported.
+    m_Localized: "Back surgery. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150

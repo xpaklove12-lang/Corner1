@@ -18,6 +18,42 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801016
+    m_Localized: "오토바이 가게"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Localized: "미용실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Localized: "가구 공방"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Localized: "가구 공장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801100
+    m_Localized: "문짝 공장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801101
+    m_Localized: "무대 제작소"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801102
+    m_Localized: "보일러 대리점"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801103
+    m_Localized: "한옥 공사 현장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801104
+    m_Localized: "목공소"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
     m_Localized: "회전목마 앞의 두 잔"
     m_Metadata:
@@ -63,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: "\uC790\uB3D9\uCC28 \uC815\uBE44\uC18C \uADFC\uBB34. \uD314 \uBB38\uC2E0. \uCE5C\uC5B8\uB2C8\uAC00 \uC2E0\uACE0."
+    m_Localized: "팔 문신. 친언니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -71,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010949
-    m_Localized: "\uAC74\uC124 \uD604\uC7A5 \uADFC\uBB34. \uBAA9\uC694\uC77C \uC9C0\uBC29 \uCD9C\uC7A5. \uC9C1\uC7A5 \uB3D9\uB8CC\uAC00 \uC2E0\uACE0."
+    m_Localized: "목요일 지방 출장. 직장 동료가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010950
@@ -79,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "\uBB38\uC9DD \uACF5\uC7A5 \uADFC\uBB34. \uC67C \uAC80\uC9C0 \uB05D\uB9C8\uB514 \uACB0\uC190. \uB538\uC774 \uC2E0\uACE0."
+    m_Localized: "왼 검지 끝마디 결손. 딸이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -87,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: "\uC624\uD1A0\uBC14\uC774 \uAC00\uAC8C \uADFC\uBB34. \uC67C \uC57D\uC9C0 \uB05D\uB9C8\uB514 \uACB0\uC190. \uCE5C\uD615\uC774 \uC2E0\uACE0."
+    m_Localized: "왼 약지 끝마디 결손. 친형이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -95,7 +131,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: "\uBB34\uB300 \uC81C\uC791\uC18C \uADFC\uBB34. \uAE08\uC694\uC77C \uBC24 \uC678\uCD9C. \uCE5C\uAD6C\uAC00 \uC2E0\uACE0."
+    m_Localized: "금요일 밤 외출. 친구가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -103,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uADFC\uBB34. \uD1A0\uC694\uC77C \uC800\uB141 \uC678\uCD9C. \uCE5C\uB3D9\uC0DD\uC774 \uC2E0\uACE0."
+    m_Localized: "토요일 저녁 외출. 친동생이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -111,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uADFC\uBB34. \uC190\uBAA9 \uD654\uC0C1 \uD749\uD130. \uC5B4\uBA38\uB2C8\uAC00 \uC2E0\uACE0."
+    m_Localized: "손목 화상 흉터. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -119,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "\uBCF4\uC77C\uB7EC \uB300\uB9AC\uC810 \uADFC\uBB34. \uC624\uB978 \uC911\uC9C0 \uB05D\uB9C8\uB514 \uACB0\uC190. \uC544\uB0B4\uAC00 \uC2E0\uACE0."
+    m_Localized: "오른 중지 끝마디 결손. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -127,7 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uADFC\uBB34. \uD1A0\uC694\uC77C \uC800\uB141 \uD1F4\uADFC. \uB4F1\uC5D0 \uBB38\uC2E0. \uC9C1\uC7A5 \uB3D9\uB8CC\uAC00 \uC2E0\uACE0."
+    m_Localized: "토요일 저녁 퇴근. 등에 문신. 직장 동료가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -135,7 +171,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "\uD55C\uC625 \uACF5\uC0AC \uD604\uC7A5 \uADFC\uBB34. \uC774\uB9C8 \uD749\uD130. \uC544\uB0B4\uAC00 \uC2E0\uACE0."
+    m_Localized: "이마 흉터. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
@@ -143,7 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uC6B4\uC601. \uAE08\uC694\uC77C \uB0AE \uC678\uCD9C. \uCE5C\uB204\uB098\uAC00 \uC2E0\uACE0."
+    m_Localized: "가게 운영. 금요일 낮 외출. 친누나가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -151,7 +187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: "\uD68C\uC0AC \uD0DD\uC2DC \uC6B4\uC804. \uC5B4\uAE68 \uBB38\uC2E0. \uC544\uBC84\uC9C0\uAC00 \uC2E0\uACE0."
+    m_Localized: "어깨 문신. 아버지가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -159,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: "\uBAA9\uACF5\uC18C \uADFC\uBB34. \uD1A0\uC694\uC77C \uC800\uB141 \uC678\uCD9C. \uC624\uB978 \uC5C4\uC9C0 \uB05D\uB9C8\uB514 \uACB0\uC190. \uC544\uB0B4\uAC00 \uC2E0\uACE0."
+    m_Localized: "토요일 저녁 외출. 오른 엄지 끝마디 결손. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -167,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "\uAC00\uAD6C \uACF5\uBC29 \uADFC\uBB34. \uD1A0\uC694\uC77C \uC800\uB141 \uC678\uCD9C. \uC5B4\uBA38\uB2C8\uAC00 \uC2E0\uACE0."
+    m_Localized: "토요일 저녁 외출. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -175,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uADFC\uBB34. \uD314 \uBB38\uC2E0. \uCE5C\uC624\uBE60\uAC00 \uC2E0\uACE0."
+    m_Localized: "팔 문신. 친오빠가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -183,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uC6B4\uC601. \uC218\uC694\uC77C\uBD80\uD130 \uD734\uC5C5. \uB2E8\uACE8\uC190\uB2D8\uC774 \uC2E0\uACE0."
+    m_Localized: "가게 운영. 수요일부터 휴업. 단골손님이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -191,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "\uAC00\uAD6C \uACF5\uC7A5 \uADFC\uBB34. \uC624\uB978 \uC57D\uC9C0 \uB05D\uB9C8\uB514 \uACB0\uC190. \uC5B4\uBA38\uB2C8\uAC00 \uC2E0\uACE0."
+    m_Localized: "오른 약지 끝마디 결손. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -199,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: "\uBBF8\uC6A9\uC2E4 \uC6B4\uC601. \uC190\uBAA9 \uBB38\uC2E0. \uB0A8\uD3B8\uC774 \uC2E0\uACE0."
+    m_Localized: "가게 운영. 손목 문신. 남편이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982

@@ -18,28 +18,80 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801020
+    m_Localized: "Hospital pharmacy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801021
+    m_Localized: "Seongun Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801022
+    m_Localized: "Baeksong Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801023
+    m_Localized: "Hanseo Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801024
+    m_Localized: "School"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801025
+    m_Localized: "Jeongnim Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801026
+    m_Localized: "Eye clinic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801027
+    m_Localized: "Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801028
+    m_Localized: "Haeon Hospital"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801029
+    m_Localized: "Rural clinic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801030
+    m_Localized: "Local pharmacy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801031
+    m_Localized: "Pediatrics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801032
+    m_Localized: "Care facility"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800220
-    m_Localized: "A pay envelope"
+    m_Localized: "The dark corridor"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: "The ticket booth is dark. A hand holds a folded pay envelope.\n\nPay may have been handed out after closing. Compare opening hours with staff shifts."
+    m_Localized: "Doors line both sides of the dark corridor. Someone holding a clipboard checks a watch.\n\nThe writing is illegible. This photo alone cannot identify the location."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
-    m_Localized: "Folded red seats"
+    m_Localized: "Two rows of bathtubs"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: "All the red seats are folded. The floor slopes down toward the front.\n\nThe seats appear to overlook a stage or screen. Check venues with sloping seating."
+    m_Localized: "Empty tubs line both sides of the aisle. The tiled floor is dry.\n\nSeveral people could bathe here at once. Check which sites have bathing facilities."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
-    m_Localized: "The rear window"
+    m_Localized: "Beside the IV stand"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: "Light pours from a small rear window. The fallen victim still holds an envelope.\n\nLook for lighting equipment behind the seats. Compare the envelope with the one by the booth."
+    m_Localized: "A hooded figure stands beside an IV stand. The light from behind obscures the face.\n\nAn IV bag hangs from the stand. Patients may have been treated here."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001
@@ -219,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: "Apartment security guard. Daughter reported."
+    m_Localized: "Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -227,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000047
-    m_Localized: "Hospital pharmacy. Left work Saturday evening. Younger sibling reported."
+    m_Localized: "Left work Saturday evening. Younger sibling reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000048
@@ -235,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: "Seongun Hospital. Lost contact after a night shift. Father reported."
+    m_Localized: "Lost contact after a night shift. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -243,7 +295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000051
-    m_Localized: "Baeksong Hospital. Lost contact after a night shift. Coworker reported."
+    m_Localized: "Lost contact after a night shift. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000052
@@ -251,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000053
-    m_Localized: "Seongun Hospital. Lost contact after overnight call. Mother reported."
+    m_Localized: "Lost contact after overnight call. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000054
@@ -259,7 +311,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000055
-    m_Localized: "School security guard. Wife reported."
+    m_Localized: "Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
@@ -267,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
+    m_Localized: "Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
@@ -275,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: "Jeongnim Hospital. Lost contact after a night shift. Husband reported."
+    m_Localized: "Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -283,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: "Seongun Hospital. Lost contact after a night shift. Older sister reported."
+    m_Localized: "Lost contact after a night shift. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -291,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000063
-    m_Localized: "Works at an eye clinic. Husband reported."
+    m_Localized: "Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000064
@@ -299,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000065
-    m_Localized: "Hospital night guard. Husband reported."
+    m_Localized: "Worked night security. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000066
@@ -307,7 +359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000067
-    m_Localized: "Haeon Hospital. Lost contact after a night shift. Husband reported."
+    m_Localized: "Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000068
@@ -315,7 +367,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000069
-    m_Localized: "Works at a rural health center. Mother reported."
+    m_Localized: "Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
@@ -323,7 +375,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: "Works at a local pharmacy. Older brother reported."
+    m_Localized: "Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -331,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000073
-    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Son reported."
+    m_Localized: "Lost contact after a night shift. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000074
@@ -339,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000075
-    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Older brother reported."
+    m_Localized: "Lost contact after a night shift. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000076
@@ -347,7 +399,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000077
-    m_Localized: "Tends patients at Jeongnim Hospital. Left the hospital at night. Daughter reported."
+    m_Localized: "Cares for patients. Left the hospital at night. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
@@ -355,7 +407,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000079
-    m_Localized: "Hanseo Hospital. Lost contact after a night shift. Husband reported."
+    m_Localized: "Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000080
@@ -363,7 +415,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: "Seongun Hospital. Lost contact after a night shift. Husband reported."
+    m_Localized: "Lost contact after a night shift. Husband reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
@@ -371,7 +423,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000083
-    m_Localized: "Pediatrics. Tattoo on her ankle. Older sister reported."
+    m_Localized: "Tattoo on her ankle. Older sister reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000084
@@ -379,7 +431,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: "Works at a care facility. Wife reported."
+    m_Localized: "Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100

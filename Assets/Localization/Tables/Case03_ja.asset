@@ -18,6 +18,42 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801016
+    m_Localized: "バイク店"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Localized: "美容室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Localized: "家具工房"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Localized: "家具工場"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801100
+    m_Localized: "建具工場"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801101
+    m_Localized: "舞台製作所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801102
+    m_Localized: "ボイラー代理店"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801103
+    m_Localized: "韓屋の工事現場"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801104
+    m_Localized: "木工所"
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
     m_Localized: "二つの紙コップ"
     m_Metadata:
@@ -63,7 +99,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: "\u8ECA\u4E21\u6574\u5099\u6240\u52E4\u52D9\u3002\u8155\u306B\u523A\u9752\u3002\u59C9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "腕に刺青。姉が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -71,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010949
-    m_Localized: "\u5EFA\u8A2D\u73FE\u5834\u52E4\u52D9\u3002\u6728\u66DC\u304B\u3089\u5730\u65B9\u3078\u51FA\u5F35\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "木曜から地方へ出張。同僚が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010950
@@ -79,7 +115,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "\u5EFA\u5177\u5DE5\u5834\u52E4\u52D9\u3002\u5DE6\u4EBA\u5DEE\u3057\u6307\u306E\u5148\u304C\u6B20\u640D\u3002\u5A18\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "左人差し指の先が欠損。娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -87,7 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: "\u30D0\u30A4\u30AF\u5E97\u52E4\u52D9\u3002\u5DE6\u85AC\u6307\u306E\u5148\u304C\u6B20\u640D\u3002\u5144\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "左薬指の先が欠損。兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -95,7 +131,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: "\u821E\u53F0\u88FD\u4F5C\u6240\u52E4\u52D9\u3002\u91D1\u66DC\u306E\u591C\u306B\u5916\u51FA\u3002\u53CB\u4EBA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "金曜の夜に外出。友人が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -103,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u52E4\u52D9\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3002\u59B9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "土曜の夕方に外出。妹が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -111,7 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u52E4\u52D9\u3002\u624B\u9996\u306B\u706B\u50B7\u306E\u50B7\u75D5\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "手首に火傷の傷痕。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -119,7 +155,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "\u30DC\u30A4\u30E9\u30FC\u4EE3\u7406\u5E97\u52E4\u52D9\u3002\u53F3\u4E2D\u6307\u306E\u5148\u304C\u6B20\u640D\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "右中指の先が欠損。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -127,7 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u52E4\u52D9\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u9000\u52E4\u3002\u80CC\u4E2D\u306B\u523A\u9752\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "土曜の夕方に退勤。背中に刺青。同僚が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -135,7 +171,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "\u97D3\u5C4B\u306E\u5DE5\u4E8B\u73FE\u5834\u52E4\u52D9\u3002\u984D\u306B\u50B7\u75D5\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "額に傷痕。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
@@ -143,7 +179,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u3092\u7D4C\u55B6\u3002\u91D1\u66DC\u306E\u663C\u306B\u5E97\u3092\u7A7A\u3051\u305F\u3002\u59C9\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "店を経営。金曜の昼に店を空けた。姉が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -151,7 +187,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: "\u4F1A\u793E\u306E\u30BF\u30AF\u30B7\u30FC\u3092\u904B\u8EE2\u3002\u80A9\u306B\u523A\u9752\u3002\u7236\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "肩に刺青。父が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -159,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: "\u6728\u5DE5\u6240\u52E4\u52D9\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5BB6\u3092\u51FA\u305F\u3002\u53F3\u89AA\u6307\u306E\u5148\u304C\u6B20\u640D\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "土曜の夕方に家を出た。右親指の先が欠損。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -167,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "\u5BB6\u5177\u5DE5\u623F\u52E4\u52D9\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "土曜の夕方に外出。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -175,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u52E4\u52D9\u3002\u8155\u306B\u523A\u9752\u3002\u5144\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "腕に刺青。兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -183,7 +219,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u3092\u7D4C\u55B6\u3002\u6C34\u66DC\u304B\u3089\u4F11\u696D\u3002\u5E38\u9023\u5BA2\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "店を経営。水曜から休業。常連客が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -191,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "\u5BB6\u5177\u5DE5\u5834\u52E4\u52D9\u3002\u53F3\u85AC\u6307\u306E\u5148\u304C\u6B20\u640D\u3002\u6BCD\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "右薬指の先が欠損。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -199,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: "\u7F8E\u5BB9\u5BA4\u3092\u7D4C\u55B6\u3002\u624B\u9996\u306B\u523A\u9752\u3002\u592B\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "店を経営。手首に刺青。夫が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982
