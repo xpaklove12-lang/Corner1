@@ -10,9 +10,8 @@ namespace EyeMaze
         private const float BEND_RADIUS = 0.24f / 3f;
 
         private static readonly Color Ink = new Color(0.055f, 0.05f, 0.045f);
-        private static readonly Color Idle = new Color(0.97f, 0.93f, 0.85f, 0.86f);
-        internal static readonly Color Connected = new Color(0.45f, 0.94f, 0.89f);
-        private static readonly Color Miss = new Color(1f, 0.28f, 0.26f, 0.9f);
+        internal static readonly Color Idle = new Color(0.97f, 0.93f, 0.85f, 0.86f);
+        private static readonly Color Mint = new Color(0.45f, 0.94f, 0.89f);
         private static readonly Color Cyan = new Color(0.32f, 0.72f, 1f);
         private static readonly Color Violet = new Color(0.75f, 0.57f, 1f);
 
@@ -27,6 +26,10 @@ namespace EyeMaze
         internal float PulseSpeed { get; set; } = 0.34f;
         internal float ContactRadius { get; set; } = 0.061f;
         internal float BeamIntensity { get; set; } = 0.67f;
+        /// <summary>표적에 닿지 않은 빛의 진하기. 닿은 빛을 1로 본다.</summary>
+        internal float MissIntensity { get; set; } = 0.5f;
+        /// <summary>표적에 닿은 빛의 굵기. 닿지 않은 빛을 1로 본다.</summary>
+        internal float HitWidth { get; set; } = 1.8f;
 
         /// <summary>그림을 더할 mesh와 눈의 반지름 scale, 광선이 일렁이는 시각 time을 정한다. 다른 그리기보다 먼저 부른다.</summary>
         internal void Begin(VertexHelper mesh, float scale, float time)
@@ -61,7 +64,7 @@ namespace EyeMaze
                 bool chosen = i == selected;
                 if (chosen) Arc(radius, 0, 360, 0.125f, new Color(0.23f, 0.76f, 0.73f, 0.095f));
                 Arc(radius, 0, 360, chosen ? 0.009f : 0.004f,
-                    chosen ? Connected : new Color(0.74f, 0.71f, 0.66f, 0.48f));
+                    chosen ? Mint : new Color(0.74f, 0.71f, 0.66f, 0.48f));
                 foreach (int wall in layout.Ring(i).Walls)
                     Wall(radius, (wall + dial.ShownTurn(i) + 0.5f) * dial.Step, dial.Step * dial.HalfWidth * 2f);
             }
@@ -71,26 +74,26 @@ namespace EyeMaze
             }
             foreach (IrisBeamPiece piece in dial.Pieces)
             {
-                Color hue = BeamHue(piece.Color, piece.Connected);
+                Color hue = IrisHue.Of(piece.Color);
                 Vector2 edge = LensEdge(dial, piece, out IrisColor entered);
-                Beam(piece.From, edge, hue);
-                Beam(edge, piece.To, BeamHue(entered, piece.Connected));
+                Beam(piece.From, edge, hue, piece.Connected);
+                Beam(edge, piece.To, IrisHue.Of(entered), piece.Connected);
                 for (int i = 0; i < dial.RayCount; i++)
                     if (piece.To == dial.Rays[i].End && (piece.Connected || piece.To.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
-                        Contact(piece.To, hue);
+                        Contact(piece.To, hue, piece.Connected);
             }
             for (int i = 0; i < dial.RayCount && !stage.UsesColor; i++)
             {
                 IrisBeamPath ray = dial.Rays[i];
                 bool branch = stage.HasPrism && i > 0;
-                Color hue = branch ? Spectrum(i - 1) : ray.Split ? Color.white : ray.Target >= 0 ? Connected : Miss;
-                if (branch && ray.Target < 0) hue.a *= 0.68f;
+                Color hue = branch ? Spectrum(i - 1) : ray.Split ? Color.white : IrisHue.Of(IrisColor.White);
+                bool lit = ray.Split || ray.Target >= 0;
                 Vector2 ahead = ray.Origin.normalized * IrisDial.EMITTER_RADIUS;
                 Vector2 start = branch ? ray.Origin : stage.ShootsOutward(layout.Node(stage.HasPrism ? 0 : i).Ring) ? ray.Origin + ahead : ray.Origin - ahead;
-                if (ray.Bend.HasValue) Beam(start, ray.Bend.Value, hue);
-                Beam(ray.Bend ?? start, ray.End, hue);
+                if (ray.Bend.HasValue) Beam(start, ray.Bend.Value, hue, lit);
+                Beam(ray.Bend ?? start, ray.End, hue, lit);
                 if (!ray.Split && (ray.Target >= 0 || ray.End.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
-                    Contact(ray.End, hue);
+                    Contact(ray.End, hue, lit);
             }
             for (int i = 0; i < layout.NodeCount; i++)
             {
@@ -110,7 +113,11 @@ namespace EyeMaze
                 {
                     IrisBeamPath ray = dial.Rays[i];
                     // 빛은 원의 중심에서 꺾이므로 들어온 쪽 테두리에 닿은 자리를 밝힌다.
-                    if (ray.Bend.HasValue) Contact(wall + (ray.Origin - wall).normalized * BEND_RADIUS, Connected);
+                    if (!ray.Bend.HasValue) continue;
+                    Color hue = stage.HasPrism && i > 0 ? Spectrum(i - 1) : IrisHue.Of(IrisColor.White);
+                    foreach (IrisBeamPiece piece in dial.Pieces)
+                        if (piece.To == ray.Bend.Value) hue = IrisHue.Of(piece.Color);
+                    Contact(wall + (ray.Origin - wall).normalized * BEND_RADIUS, hue, ray.Target >= 0);
                 }
             }
         }
@@ -120,10 +127,6 @@ namespace EyeMaze
 
         /// <summary>테두리에서 각도 angle을 가운데로 span도 길이의 표적을 hue 색으로 그린다.</summary>
         internal void Goal(float angle, float span, Color hue) => RoundedArc(IrisDial.GOAL, angle - span / 2f, span, WALL_WIDTH * 1.36f, hue);
-
-        /// <summary>색 color의 빛을 그릴 화면 색을 반환한다. 기본 빛인 빨간 빛은 표적을 켰는지 connected에 따라 민트색과 빨간색으로 나뉜다.</summary>
-        private static Color BeamHue(IrisColor color, bool connected) =>
-            color != IrisColor.White && color != IrisColor.Red ? IrisHue.Of(color) : connected ? Connected : Miss;
 
         /// <summary>stage의 index번 표적이 켜졌는지 lit에 맞는 화면 색을 반환한다.</summary>
         internal static Color GoalHue(IrisBeamStage stage, int index, bool lit)
@@ -135,10 +138,8 @@ namespace EyeMaze
                 spectrum.a *= 0.65f;
                 return spectrum;
             }
-            if (stage.GoalColor(index) == IrisColor.White && lit) return Connected;
-            if (stage.GoalColor(index) == IrisColor.White) return new Color(Miss.r, Miss.g, Miss.b, Idle.a);
             Color hue = IrisHue.Of(stage.GoalColor(index));
-            return lit ? Color.Lerp(hue, Color.white, 0.08f) : Color.Lerp(hue, Ink, 0.5f);
+            return lit ? Color.Lerp(hue, Color.white, 0.16f) : Color.Lerp(hue, Ink, 0.55f);
         }
 
         /// <summary>center에 빛이 나가는 방향 direction을 가리키는 굴절 화살표를 그린다.</summary>
@@ -150,7 +151,7 @@ namespace EyeMaze
         }
 
         /// <summary>갈래 번호 index에 맞는 하늘색, 민트색, 보라색을 반환한다.</summary>
-        internal static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Connected : Violet;
+        internal static Color Spectrum(int index) => index == 0 ? Cyan : index == 1 ? Mint : Violet;
 
         /// <summary>빛의 토막 piece가 구슬에서 끝나면 구슬에 들어서는 점을 반환하고, 들어서며 물드는 색을 entered에 담는다. 반반 구슬이면 먼저 지나는 반의 색이다. 아니면 토막의 끝을 반환한다.</summary>
         private Vector2 LensEdge(IrisDial dial, IrisBeamPiece piece, out IrisColor entered)
@@ -184,9 +185,12 @@ namespace EyeMaze
             return piece.From + direction * Mathf.Clamp(along - inside, 0f, Vector2.Distance(piece.From, piece.To));
         }
 
-        /// <summary>양 끝 a와 b의 경로에 hue 색의 잔광과 진행 방향으로 흐르는 가는 광선을 그린다.</summary>
-        private void Beam(Vector2 a, Vector2 b, Color hue)
+        /// <summary>양 끝 a와 b의 경로에 hue 색의 잔광과 진행 방향으로 흐르는 가는 광선을 그린다. 표적에 닿았는지 lit가 참이면 굵고 밝게, 아니면 어둡게 그린다.</summary>
+        private void Beam(Vector2 a, Vector2 b, Color hue, bool lit)
         {
+            float beamWidth = lit ? BeamWidth * HitWidth : BeamWidth;
+            float intensity = lit ? BeamIntensity : BeamIntensity * MissIntensity;
+            float whiteness = lit ? 0.28f : 0.1f;
             Vector2 path = b - a;
             float length = path.magnitude;
             if (length < 0.0001f) return;
@@ -202,13 +206,13 @@ namespace EyeMaze
                 float surge = Mathf.Exp(-offset * offset);
                 float ripple = Mathf.Sin(t * length * 26f - time * 8f);
                 float envelope = 4f * t * (1f - t);
-                Vector2 center = a + path * t + normal * (ripple * envelope * BeamWidth * 0.18f);
-                Vector2 core = normal * (BeamWidth * (0.45f + surge * 0.11f));
-                Vector2 glow = normal * (BeamWidth * (4.25f + surge * 0.65f));
-                Color hot = Color.Lerp(hue, Color.white, 0.3f + surge * 0.26f);
-                hot.a *= BeamIntensity * (0.88f + surge * 0.12f);
+                Vector2 center = a + path * t + normal * (ripple * envelope * beamWidth * 0.18f);
+                Vector2 core = normal * (beamWidth * (0.45f + surge * 0.11f));
+                Vector2 glow = normal * (beamWidth * (4.25f + surge * 0.65f));
+                Color hot = Color.Lerp(hue, Color.white, whiteness + surge * 0.26f);
+                hot.a *= intensity * (0.88f + surge * 0.12f);
                 Color bloom = hue;
-                bloom.a *= BeamIntensity * (0.28f + surge * 0.11f);
+                bloom.a *= intensity * (0.28f + surge * 0.11f);
                 int n = _mesh.currentVertCount;
                 _mesh.AddVert((center + glow) * _scale, clear, Vector2.zero);
                 _mesh.AddVert((center + core * 3.4f) * _scale, bloom, Vector2.zero);
@@ -225,10 +229,16 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>광선이 닿은 point에서 hue 색이 벽의 접선을 따라 일렁이고 가장자리로 사라지게 한다.</summary>
-        private void Contact(Vector2 point, Color hue)
+        /// <summary>광선이 닿은 point에서 hue 색이 벽의 접선을 따라 일렁이고 가장자리로 사라지게 한다. 표적에 닿은 빛이 아니어서 lit가 거짓이면 어둡게 그린다.</summary>
+        private void Contact(Vector2 point, Color hue, bool lit)
         {
             if (ContactRadius <= 0f) return;
+            Color spark = Color.white;
+            if (!lit)
+            {
+                hue.a *= MissIntensity;
+                spark.a *= MissIntensity;
+            }
             Vector2 tangent = Vector2.Perpendicular(point.normalized);
             float phase = _time * PulseSpeed * 5f + point.x * 8f + point.y * 14f;
             float pulse = 0.84f + Mathf.Sin(phase) * 0.1f + Mathf.Sin(phase * 2.3f) * 0.06f;
@@ -236,7 +246,7 @@ namespace EyeMaze
             Color light = Color.Lerp(hue, Color.white, 0.22f);
             Halo(point, tangent, size, size * 0.82f, hue);
             Halo(point, tangent, size * 1.6f, size * 0.18f, light);
-            Halo(point, tangent, size * 0.38f, size * 0.38f, Color.white);
+            Halo(point, tangent, size * 0.38f, size * 0.38f, spark);
             Vector2 offset = tangent * (size * 0.53f * Mathf.Sin(phase * 0.8f));
             Halo(point + offset, tangent, size * 0.34f, size * 0.17f, light);
         }
@@ -291,7 +301,7 @@ namespace EyeMaze
         {
             const float RADIUS = IrisDial.EMITTER_RADIUS;
             Disc(point, RADIUS, Ink);
-            Disc(point, RADIUS * 0.82f, selected ? Connected : Idle);
+            Disc(point, RADIUS * 0.82f, selected ? Mint : Idle);
             Vector2 direction = outward ? point.normalized : -point.normalized;
             Vector2 side = Vector2.Perpendicular(direction) * (RADIUS * 0.4f);
             Vector2 tip = point + direction * (RADIUS * 0.3f);
@@ -384,7 +394,7 @@ namespace EyeMaze
             Facet(top, right + depth, right, rim, Violet, blue);
             Facet(top, right, point, glass, Violet, core);
             Facet(right, left, point, blue, Cyan, core);
-            Facet(left, top, point, blue, Connected, core);
+            Facet(left, top, point, blue, Mint, core);
 
             float width = radius * 0.11f;
             Line(top, top + depth, width, rim);
