@@ -175,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: 02-0111_Lens_01.opt
+    m_Localized: "Lens 0111.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -195,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
-    m_Localized: Lens 01 / Open in Optographer
+    m_Localized: "{0} / Open in Optographer"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049779

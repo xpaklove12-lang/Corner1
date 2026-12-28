@@ -1,6 +1,7 @@
 using System;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 
 using TMPro;
@@ -168,10 +169,12 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>아래 UI의 클릭을 막고 방에 깔린 소리를 seconds초 동안 없앤다. _group의 클릭 막기와 깔린 소리의 크기를 바꾼다.</summary>
+        /// <summary>아래 UI의 클릭을 막고 선택을 풀며, 방에 깔린 소리를 seconds초 동안 없앤다. _group의 클릭 막기와 깔린 소리의 크기를 바꾼다.</summary>
         private void Cover(float seconds)
         {
             _group.blocksRaycasts = true;
+            // 뒤에 가려진 단추나 글 칸이 선택된 채 남아 Enter와 글자를 받지 않게 선택을 푼다.
+            EventSystem.current.SetSelectedGameObject(null);
             GameSound.HushLoops(0f, seconds);
         }
 
