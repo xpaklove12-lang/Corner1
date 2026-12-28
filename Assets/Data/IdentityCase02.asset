@@ -1315,14 +1315,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
-    m_TableEntryReference:
-      m_KeyId: 193686530797573
-      m_Key:
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _personFormat:
     m_TableReference:
       m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a

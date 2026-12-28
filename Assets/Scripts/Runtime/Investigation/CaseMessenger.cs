@@ -84,10 +84,7 @@ namespace EyeMaze
         [Header("소지품 연락")]
         [Tooltip("조건을 갖춘 명단 검색이 끝난 뒤 다음 연락이 오기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float _searchDelay = 2.5f;
-        [Tooltip("보낸 문자함을 처음 연 뒤 받은 문자함 연락이 오기까지의 시간(초)")]
-        [SerializeField, Min(0f)] private float _inboxDelay = 12f;
         private readonly CaseStates<BelongingsNotice> _notices = new CaseStates<BelongingsNotice>();
-        private readonly CaseStates<BelongingsNotice> _inboxNotices = new CaseStates<BelongingsNotice>();
 
         [Header("수배 전단 대화")]
         [SerializeField] private WantedTalk _wantedTalk;
@@ -389,19 +386,12 @@ namespace EyeMaze
             SelectContact(lab);
         }
 
-        /// <summary>문서 file을 열었음을 받아, 보낸 문자함이면 받은 문자함 연락을 예약한다.</summary>
-        internal void NoteOpened(CaseFile file)
-        {
-            if (file.Id == CaseFile.SENT) Expect(_inboxNotices.Of(BelongingsCase(file.Case)), _inboxDelay);
-        }
-
-        /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을, 보낸 문자함까지 받은 뒤면 받은 문자함 연락을 예약한다.</summary>
+        /// <summary>눈 searched의 값을 하나라도 고른 명단 검색을 시작했음을 받는다. 검안 정보를 받은 뒤면 소지품 연락을 예약한다.</summary>
         internal void NoteSearched(CaseDay searched)
         {
             CaseDay day = BelongingsCase(searched);
             if (day.Belongings.Length == 0 || !HasReceived(searched, CaseFile.AUTOPSY)) return;
-            if (!_notices.Of(day).Sent) Expect(_notices.Of(day), _searchDelay);
-            else if (HasReceived(day, CaseFile.SENT)) Expect(_inboxNotices.Of(day), _searchDelay);
+            Expect(_notices.Of(day), _searchDelay);
         }
 
         /// <summary>검안 정보를 받은 사건 day가 시간이 지나면 소지품이 오는 날이면 그 시간 뒤에 오게 연락을 예약한다.</summary>
@@ -424,14 +414,13 @@ namespace EyeMaze
             notice.Expected = true;
         }
 
-        /// <summary>사건마다 예약한 소지품과 받은 문자함 연락을 정한 시간이 지나면 한 번씩 보낸다.</summary>
+        /// <summary>사건마다 예약한 소지품 연락을 정한 시간이 지나면 한 번씩 보낸다.</summary>
         private void TickBelongings()
         {
             for (int i = 0; i < _reader.CaseCount; i++)
             {
                 CaseDay day = _reader.CaseAt(i);
                 if (Due(_notices.Of(day), day)) OfferFound(day, CaseFile.BELONGINGS);
-                if (Due(_inboxNotices.Of(day), day)) OfferFound(day, CaseFile.INBOX);
             }
         }
 
@@ -454,8 +443,8 @@ namespace EyeMaze
             ReceiveLines(lab, day.DocumentOf(id).Message, day, () =>
             {
                 CompleteTransfer(thread, FileOf(day, id));
-                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.SENT) != null)
-                    CompleteTransfer(thread, FileOf(day, CaseFile.SENT));
+                if (id == CaseFile.BELONGINGS && day.DocumentOf(CaseFile.MESSAGES) != null)
+                    CompleteTransfer(thread, FileOf(day, CaseFile.MESSAGES));
             }, cue: ClockCue.Offer(id));
         }
 
@@ -469,14 +458,15 @@ namespace EyeMaze
         internal void ReceiveWantedLine(LocalizedString key, System.Action complete) =>
             ReceiveLines(Partner, key, _reader.Today, complete, canStart: () => ViewingPartner);
 
-        /// <summary>글이 도착하기 전에 강연수의 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 알림을 띄워 둔다.</summary>
-        internal void AnnouncePartner()
+        /// <summary>글이 도착하기 전에 강연수의 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
+        internal void AnnouncePartner(LocalizedString key)
         {
+            CaseDay day = _reader.Today;
             Conversation thread = _threads[Partner];
             thread.FirstMessageUnread = true;
             thread.Unread++;
             RefreshContacts();
-            _desktop.Alert.Show(Partner, _reader.Today.DocumentOf(CaseHandover.CONTACT).Title, true);
+            _desktop.Alert.Show(Partner, day.DocumentOf(CaseHandover.CONTACT).Title, () => LinesOf(day, _reader.ClockOf(day), key, null)[0], true);
             GameSound.Play(SoundCue.ChatArrive);
         }
 
@@ -608,10 +598,16 @@ namespace EyeMaze
                     _desktop.Alert.Hide();
                     return;
                 }
+                // 앞 줄을 모두 읽고 메신저를 벗어났으면 이어서 온 줄을 다시 알린다.
+                if (thread.Unread == 1) alerted = false;
                 // 여러 줄로 온 연락도 알림은 한 번만 띄운다.
                 if (InFront || alerted || (InBriefing && Current != thread)) return;
                 alerted = true;
-                _desktop.Alert.Show(index, sender);
+                _desktop.Alert.Show(index, sender, () =>
+                {
+                    string[] lines = LinesOf(day, time, key, filler);
+                    return lines[Mathf.Min(row, lines.Length - 1)];
+                });
             }, () =>
             {
                 thread.Pending--;
@@ -619,12 +615,18 @@ namespace EyeMaze
             }, canStart);
         }
 
-        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
-        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, System.Func<string> filler, int row, bool last)
+        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣은 글을 줄마다 나눠 반환한다.</summary>
+        private static string[] LinesOf(CaseDay day, System.DateTime time, LocalizedString key, System.Func<string> filler)
         {
             string text = day.Text(key, time);
             if (filler != null) text = string.Format(text, filler());
-            string[] lines = text.Split('\n');
+            return text.Split('\n');
+        }
+
+        /// <summary>수신 당시 사건 day와 시각 time, 현재 언어로 읽은 filler를 대사 key에 넣어 row를 번역하고 마지막 줄이면 남은 번역도 포함한다.</summary>
+        private static string RenderIncoming(CaseDay day, System.DateTime time, LocalizedString contact, LocalizedString key, System.Func<string> filler, int row, bool last)
+        {
+            string[] lines = LinesOf(day, time, key, filler);
             if (row >= lines.Length) return "";
             string sender = contact.GetLocalizedString();
             string result = CaseChatLog.Incoming(sender, lines[row]);

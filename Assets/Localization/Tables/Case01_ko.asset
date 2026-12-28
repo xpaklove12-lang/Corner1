@@ -244,7 +244,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "혼자 살았다. 집주인이 신고함."
+    m_Localized: "특이사항 없음. 집주인이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -252,8 +252,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: "\uD654\uBB3C\uCC28\uB97C \uBAAC\uB2E4. \uD314\uC5D0 \uBB38\uC2E0\uC774
-      \uC788\uB2E4. \uC544\uB0B4\uAC00 \uC2E0\uACE0\uD568."
+    m_Localized: "\uD654\uBB3C\uCC28 \uC6B4\uC804. \uD314 \uBB38\uC2E0. \uC544\uB0B4\uAC00 \uC2E0\uACE0."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -261,7 +260,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "오른 무릎을 수술했다. 누나가 신고함."
+    m_Localized: "오른 무릎 수술. 친누나가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -269,7 +268,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "오른 무릎을 수술했다. 여동생이 신고함."
+    m_Localized: "오른 무릎 수술. 친동생이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -277,7 +276,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: "등에 문신이 있다. 어머니가 신고함."
+    m_Localized: "등에 문신. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
@@ -285,7 +284,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: "정년을 앞두고 있었다. 아내가 신고함."
+    m_Localized: "정년퇴직 예정. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
@@ -293,7 +292,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "어깨를 수술했다. 어머니가 신고함."
+    m_Localized: "어깨 수술. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -301,7 +300,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "오른 무릎을 수술했다. 아들이 신고함."
+    m_Localized: "오른 무릎 수술. 아들이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -309,7 +308,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: "어깨에 문신이 있다. 친구가 신고함."
+    m_Localized: "어깨 문신. 친구가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -317,7 +316,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "배 인양기를 운전한다. 딸이 신고함."
+    m_Localized: "인양기 운전. 왼 중지 끝마디 결손. 딸이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -325,7 +324,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: "왼 무릎을 수술했다. 딸이 신고함."
+    m_Localized: "왼 무릎 수술. 딸이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -333,7 +332,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "이마를 꿰맸다. 형이 신고함."
+    m_Localized: "이마 흉터. 친형이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -341,7 +340,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: "오른 무릎을 수술했다. 남편이 신고함."
+    m_Localized: "오른 무릎 수술. 남편이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -349,7 +348,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "팔에 덴 자국이 있다. 어머니가 신고함."
+    m_Localized: "팔 화상 흉터. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -357,7 +356,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "재작년에 오른 무릎을 수술했다. 아내가 신고함."
+    m_Localized: "오른 무릎 수술. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -365,7 +364,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: "수학을 가르친다. 오른 무릎을 수술했다. 아버지가 신고함."
+    m_Localized: "오른 무릎 수술. 아버지가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -373,7 +372,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "목에 덴 자국이 있다. 아내가 신고함."
+    m_Localized: "목 화상 흉터. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -381,7 +380,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "왼 무릎을 수술했다. 어머니가 신고함."
+    m_Localized: "왼 무릎 수술. 어머니가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -389,7 +388,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "선박 엔진을 고친다. 아들이 신고함."
+    m_Localized: "손목 흉터. 아들이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -397,7 +396,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "왼 무릎을 수술했다. 아내가 신고함."
+    m_Localized: "왼 무릎 수술. 아내가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -405,7 +404,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "맹장을 수술했다. 형이 신고함."
+    m_Localized: "맹장 수술. 친형이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -413,7 +412,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: "\uD0DD\uC2DC\uB97C \uBAAC\uB2E4. \uB3D9\uB8CC\uAC00 \uC2E0\uACE0\uD568."
+    m_Localized: "\uD0DD\uC2DC \uC6B4\uC804. \uB3C5\uC2E0\uC8FC\uC758. \uC9C1\uC7A5 \uB3D9\uB8CC\uAC00 \uC2E0\uACE0."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -421,7 +420,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "아버지가 신고함."
+    m_Localized: "오른 검지 끝마디 결손. 아버지가 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -429,7 +428,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "허리를 수술했다. 남편이 신고함."
+    m_Localized: "허리 수술. 남편이 신고."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
@@ -477,7 +476,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: "\uC18C\uC9C0\uD488 \uC815\uBCF4"
+    m_Localized: "\uC18C\uC9C0\uD488 \uAC10\uC2DD.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417
@@ -490,6 +489,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776958976
     m_Localized: "\uD6C4\uBCF4\uAC00 \uB108\uBB34 \uB9CE\uC2B5\uB2C8\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776958977
+    m_Localized: "{0} - \uD604\uC7A5 \uAC10\uC2DD\uBC18"
     m_Metadata:
       m_Items: []
   references:

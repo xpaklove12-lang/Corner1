@@ -42,7 +42,7 @@ Shader "Investigation/BureauSurface"
             #pragma multi_compile_fragment _ _REFLECTION_PROBE_ATLAS
             #pragma shader_feature_local _PROP_TEXTURE
             #pragma shader_feature_local _DEVICE_PIGMENT
-            #include "Apartment/RoomLighting.hlsl"
+            #include "../Apartment/RoomLighting.hlsl"
             TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             TEXTURE2D(_MaskMap); SAMPLER(sampler_MaskMap);

@@ -222,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "Lived alone. Landlord reported."
+    m_Localized: "Nothing of note. Landlord reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -294,7 +294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "Operates a ship hoist. Daughter reported."
+    m_Localized: "Hoist operator. Left middle fingertip missing. Daughter reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -310,7 +310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "Forehead stitches. Older brother reported."
+    m_Localized: "Scar on forehead. Older brother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -326,7 +326,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "Burn on arm. Mother reported."
+    m_Localized: "Burn scar on arm. Mother reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -334,7 +334,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "Right knee surgery two years ago. Wife reported."
+    m_Localized: "Right knee surgery. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: Math tutor. Right knee surgery. Father reported.
+    m_Localized: "Math tutor. Right knee surgery. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -350,7 +350,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "Neck burn. Wife reported."
+    m_Localized: "Burn scar on neck. Wife reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -366,7 +366,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "Repairs ship engines. Son reported."
+    m_Localized: "Scar on wrist. Son reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -390,7 +390,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: Taxi driver. Coworker reported.
+    m_Localized: "Taxi driver. Single by choice. Coworker reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -398,7 +398,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "Father reported."
+    m_Localized: "Right index fingertip missing. Father reported."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -503,12 +503,16 @@ MonoBehaviour:
     m_Localized: Too many sites.
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958977
+    m_Localized: "{0} - Forensics"
+    m_Metadata:
+      m_Items: []
   - m_Id: 188871687909376
     m_Localized: "Items"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: Item Details
+    m_Localized: "Items Report.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417

@@ -109,20 +109,27 @@ MonoBehaviour:
     _sheet: {fileID: 2800000, guid: 6f2c04646d548f44fb60000d634ccea1, type: 3}
     _sound: 78
     _frameCount: 213
+    _lead: 2.75
   - _block: B3
     _sheet: {fileID: 2800000, guid: cac056c087d6cc744b81e195b105d983, type: 3}
     _sound: 79
     _frameCount: 248
+    _lead: 3.25
   - _block: B5
     _sheet: {fileID: 2800000, guid: 6793ef8e8d7cf6a40be80ccae644611c, type: 3}
     _sound: 80
+    _frameCount: 264
+    _lead: 2.6
   - _block: C6
     _sheet: {fileID: 2800000, guid: a6db79a01b75dc542bfb854e53550e23, type: 3}
     _sound: 82
     _frameCount: 248
+    _lead: 1.9
   - _block: C8
     _sheet: {fileID: 2800000, guid: b0e9ed0c8a8816d45b8c11ec1cef35c8, type: 3}
     _sound: 83
+    _frameCount: 0
+    _lead: 2.7
   - _block: J4
     _sheet: {fileID: 2800000, guid: f35746f715ee99c4c87ddf814bd46d97, type: 3}
     _sound: 84
@@ -143,7 +150,8 @@ MonoBehaviour:
   _frameCount: 182
   _frameSize: {x: 320, y: 180}
   _framesPerSecond: 24
-  _darkenSeconds: 0.9
+  _darkenSeconds: 1.2
+  _silenceSeconds: 0.9
   _leadSeconds: 0.9
   _tailSeconds: 0.8
   _returnSeconds: 0.6

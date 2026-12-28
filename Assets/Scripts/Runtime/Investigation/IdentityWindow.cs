@@ -71,7 +71,7 @@ namespace EyeMaze
                 }
             }
 
-            /// <summary>현재 선택값 pick을 강조하며 직업 산출 전에는 직업 단추를 감춘다.</summary>
+            /// <summary>현재 선택값 pick을 강조하며 직업 조회 전에는 직업 단추를 감춘다.</summary>
             internal void Show(LocalizedString[] choices, int pick, bool usable)
             {
                 for (int i = 0; i < _items.Length; i++)
@@ -132,7 +132,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Color _wrongText;
 
-        [Header("직업 산출")]
+        [Header("직업 조회")]
         [SerializeField] private TMP_Text _jobNotice;
         [SerializeField] private Button _jobExtract;
         [SerializeField, Min(.01f)] private float _matchSeconds = .8f;
@@ -328,7 +328,7 @@ namespace EyeMaze
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
         public void FinishDay() => _dayTransition.Begin();
 
-        /// <summary>그날의 직업 목록을 산출하는 동안 검색 입력을 잠근다.</summary>
+        /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()
         {
             if (!Usable || Now.JobsReady || !_messenger.AutopsyReceived) return;

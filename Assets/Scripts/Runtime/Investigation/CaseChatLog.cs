@@ -33,6 +33,7 @@ namespace EyeMaze
         private float _footer;
         private float _bottomInset;
         private Vector2 _size;
+        private Vector2 _drawnSize;
         private bool _wasAtEnd;
         private float _placedAt = float.NegativeInfinity;
         private int _topCharacter;
@@ -63,7 +64,8 @@ namespace EyeMaze
         {
             // 창 크기가 바뀌면 줄 수가 달라지므로 대화 높이를 다시 잰다.
             Vector2 size = ((RectTransform)_scroll.transform).rect.size;
-            if (size != _size) Refit(size);
+            // 닫혀 있는 동안 다른 크기로 쓴 글은 창이 닫기 전 크기로 열려도 다시 나눈다.
+            if (size != _size || size != _drawnSize) Refit(size);
             // 창을 키워 끝까지 보이게 된 것은 끝을 읽는 것으로 치지 않는다.
             else if (Mathf.Abs(_scroll.content.anchoredPosition.y - _placedAt) > 1f) Remember();
         }
@@ -71,7 +73,7 @@ namespace EyeMaze
         /// <summary>대화 칸의 새 크기 size에 맞춰 본문 높이를 고치고 읽던 줄 또는 마지막 줄을 그대로 보인다.</summary>
         private void Refit(Vector2 size)
         {
-            _size = size;
+            _size = _drawnSize = size;
             if (_lines != null) Render(_lines, _footer);
             else FitHeight();
             _text.ForceMeshUpdate();
@@ -203,6 +205,7 @@ namespace EyeMaze
         private void Render(List<Func<string>> lines, float footer)
         {
             _lines = lines;
+            _drawnSize = ((RectTransform)_scroll.transform).rect.size;
             _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0));
             _footer = footer;
             FitHeight();

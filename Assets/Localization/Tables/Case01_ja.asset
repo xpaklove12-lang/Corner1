@@ -173,7 +173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "独居。大家が届出。"
+    m_Localized: "特記事項なし。大家が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -245,7 +245,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "船体リフトを操作。娘が届出。"
+    m_Localized: "船体リフトを操作。左中指の先が欠損。娘が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -261,7 +261,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "額を縫合。兄が届出。"
+    m_Localized: "額に傷痕。兄が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -277,7 +277,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "腕にやけどの跡。母が届出。"
+    m_Localized: "腕に火傷の傷痕。母が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -285,7 +285,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "一昨年右膝手術。妻が届出。"
+    m_Localized: "右膝手術。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -301,7 +301,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "首にやけどの跡。妻が届出。"
+    m_Localized: "首に火傷の傷痕。妻が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -317,7 +317,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "船のエンジンを修理。息子が届出。"
+    m_Localized: "手首に傷痕。息子が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -341,7 +341,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: "\u30BF\u30AF\u30B7\u30FC\u904B\u8EE2\u624B\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "\u30BF\u30AF\u30B7\u30FC\u904B\u8EE2\u624B\u3002\u72EC\u8EAB\u4E3B\u7FA9\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -349,7 +349,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "父が届出。"
+    m_Localized: "右人差し指の先が欠損。父が届出。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -452,12 +452,16 @@ MonoBehaviour:
     m_Localized: "\u5019\u88DC\u304C\u591A\u3059\u304E\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776958977
+    m_Localized: "{0} - \u73FE\u5834\u9451\u8B58\u73ED"
+    m_Metadata:
+      m_Items: []
   - m_Id: 188871687909376
     m_Localized: "\u6240\u6301\u54C1"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: "\u6240\u6301\u54C1\u60C5\u5831"
+    m_Localized: "\u6240\u6301\u54C1 \u9451\u8B58.rpt"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417

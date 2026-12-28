@@ -29,11 +29,15 @@ namespace EyeMaze
             [SerializeField] private SoundCue _sound;
             [Tooltip("이 장소의 그림에 든 칸 수. 0이면 아래 그림 설정의 칸 수를 쓴다")]
             [SerializeField, Min(0)] private int _frameCount;
+            // 장소마다 앞쪽 검은 화면의 길이를 따로 두는 칸
+            [Tooltip("이 장소의 앞쪽 검은 화면이 이어지는 시간(초). 그곳에 들어가는 소리가 잦아드는 때까지이며, 소리 파일의 앞부분 길이와 같아야 한다. 0이면 아래의 공통 시간을 쓴다")]
+            [SerializeField, Min(0f)] private float _lead;
 
             internal string Block => _block;
             internal Texture2D Sheet => _sheet;
             internal SoundCue Sound => _sound;
             internal int FrameCount => _frameCount;
+            internal float Lead => _lead;
         }
 
         [Header("연결")]
@@ -58,8 +62,11 @@ namespace EyeMaze
 
         [Header("시간 (초)")]
         [Tooltip("장면 전에 화면이 어두워지는 시간")]
-        [SerializeField, Min(0.01f)] private float _darkenSeconds = 0.9f;
-        [Tooltip("장면 앞의 검은 화면이 이어지는 시간")]
+        [SerializeField, Min(0.01f)] private float _darkenSeconds = 1.2f;
+        // 화면보다 소리가 먼저 사라지게 하는 시간
+        [Tooltip("화면이 어두워지는 동안 방에 깔린 소리가 다 사라지는 시간")]
+        [SerializeField, Min(0f)] private float _silenceSeconds = 0.9f;
+        [Tooltip("장면 앞의 검은 화면이 이어지는 시간. 장소에 따로 정한 시간이 있으면 그 값을 쓴다")]
         [SerializeField, Min(0f)] private float _leadSeconds = 0.9f;
         [Tooltip("장면 뒤의 검은 화면이 이어지는 시간")]
         [SerializeField, Min(0f)] private float _tailSeconds = 0.8f;
@@ -119,11 +126,12 @@ namespace EyeMaze
             switch (_phase)
             {
                 case Phase.Darken:
-                    _group.alpha = Mathf.SmoothStep(0f, 1f, _time / _darkenSeconds);
+                    // 눈에 보이는 밝기가 고르게 바뀌게 한다.
+                    _group.alpha = 1f - Mathf.GammaToLinearSpace(Mathf.SmoothStep(1f, 0f, _time / _darkenSeconds));
                     if (_time >= _darkenSeconds) Enter(Phase.Lead);
                     break;
                 case Phase.Lead:
-                    if (_time >= _leadSeconds) Enter(Phase.Show);
+                    if (_time >= PlayingLead()) Enter(Phase.Show);
                     break;
                 case Phase.Show:
                     // 장소마다 장면 길이가 달라 그 장소의 칸 수까지만 넘긴다.
@@ -135,7 +143,8 @@ namespace EyeMaze
                     if (_time >= _tailSeconds) Enter(Phase.Return);
                     break;
                 case Phase.Return:
-                    _group.alpha = Mathf.SmoothStep(_returnFrom, 0f, _time / _returnSeconds);
+                    // 밝아질 때도 눈에 보이는 밝기가 고르게 바뀌게 한다.
+                    _group.alpha = 1f - Mathf.GammaToLinearSpace(Mathf.SmoothStep(Mathf.LinearToGammaSpace(1f - _returnFrom), 1f, _time / _returnSeconds));
                     if (_time >= _returnSeconds) Stop();
                     break;
             }
@@ -159,8 +168,12 @@ namespace EyeMaze
         public void Play(string block)
         {
             _place = Array.Find(_places, p => p.Block == block);
-            // 전용 그림이 없는 장소는 장면을 재생하지 않는다.
-            if (_place == null) return;
+            // 전용 그림이 없는 장소는 장면을 재생하지 않는다. 출동을 기다리며 줄여 둔 방의 소리는 되돌린다.
+            if (_place == null)
+            {
+                GameSound.HushLoops(1f, _returnSeconds);
+                return;
+            }
             _screen.texture = _place.Sheet;
             _held = 0f;
             _hintLeft = 0f;
@@ -181,7 +194,7 @@ namespace EyeMaze
         {
             _phase = next;
             _time = 0f;
-            if (next == Phase.Darken) GameSound.HushLoops(0f, _darkenSeconds);
+            if (next == Phase.Darken) GameSound.HushLoops(0f, _silenceSeconds);
             else if (next == Phase.Lead)
             {
                 // 소리 파일에 앞쪽 검은 화면의 시간이 들어 있어 여기서 시작해야 그림과 맞는다.
@@ -240,6 +253,15 @@ namespace EyeMaze
         private int PlayingFrameCount()
         {
             return _place != null && _place.FrameCount > 0 ? _place.FrameCount : _frameCount;
+        }
+
+        /// <summary>
+        /// 지금 재생하는 장소의 앞쪽 검은 화면이 이어지는 시간을 돌려준다.
+        /// _place에 시간이 적혀 있으면 그 값을, 없으면 _leadSeconds를 사용하며, 상태는 바꾸지 않는다.
+        /// </summary>
+        private float PlayingLead()
+        {
+            return _place != null && _place.Lead > 0f ? _place.Lead : _leadSeconds;
         }
 
         /// <summary>

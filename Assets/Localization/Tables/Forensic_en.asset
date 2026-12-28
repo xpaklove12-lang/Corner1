@@ -23,23 +23,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049896
-    m_Localized: "Findings"
+    m_Localized: "Findings.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049897
-    m_Localized: "02-0111 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and index finger\nWatch mark   Right wrist\nClavicle   Inner end fused (usually around age 30)\nNails   Black iron filings underneath\nRight knee   Evenly spaced stitch marks\nLeft knee   Unhealed abrasion"
+    m_Localized: "02-0111 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and index finger\nClavicle   Inner end fused (usually around age 30)\nNails   Black iron filings underneath\nRight knee   Old surgery marks"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "Sending the findings for both bodies, one file per case number.\nI'll follow up when we finish examining the items found with them."
+    m_Localized: "Sending the findings for both bodies, one file per case number.\nWe also found a cell phone at the scene.\nI'll follow up when we finish examining it."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
-    m_Localized: "02-0113 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 12, before 22:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on right palm\nWatch mark   Left wrist\nFeature   Left little finger missing past the last joint\nCoat   None"
+    m_Localized: "02-0113 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 30\u201336 (tooth wear)\nEst. death   Jan 12, before 22:00\nCause   Ligature strangulation (homicide)\nCalluses   Thick on right palm\nFeature   Left little finger missing past the last joint\nNails   Sawdust underneath"
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797568
-    m_Localized: "02-0112 · Found [date]\nLocation   [facility]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature strangulation (homicide)\nCalluses   First joint of right middle finger\nWatch mark   Left wrist\nLeft forearm   Uneven skin, no stitch marks\nNeck   Deeper tan on the left\nCoat   All pockets empty"
+    m_Localized: "02-0112 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male, est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature strangulation (homicide)\nCalluses   Center of right palm\nLeft forearm   Old burn scar\nNeck, left side   Tanned by the sun\nCoat   All pockets empty"
     m_Metadata:
       m_Items: []
   - m_Id: 193686493048832
@@ -47,7 +47,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
-    m_Localized: "02-0114 · Found [date]\nLocation   [facility]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 12, around 23:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nWatch mark   Right wrist\nFeature   Star tattoo on right ankle\nCoat   Oversized, sleeves cover fingertips\nFingertips   Stained black"
+    m_Localized: "02-0114 \xB7 Found [date]\nLocation   [facility]\nSex & age   Female, est. 24\u201329 (tooth wear)\nEst. death   Jan 13, around 00:00\nCause   Ligature strangulation (homicide)\nCalluses   Inner sides of left thumb and ring finger\nFeature   Star tattoo on right ankle\nFingertips   Hair dye stains"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000086

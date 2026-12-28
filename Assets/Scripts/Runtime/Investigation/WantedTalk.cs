@@ -61,7 +61,8 @@ namespace EyeMaze
         {
             Active = true;
             Receive();
-            if (!_messenger.ViewingPartner) _messenger.AnnouncePartner();
+            // 알림에 곧 받을 첫 말을 함께 넘긴다.
+            if (!_messenger.ViewingPartner) _messenger.AnnouncePartner(_sent < Exchanges.Length ? Exchanges[_sent].Message : _reader.Today.DocumentOf(CaseFile.WANTED).Message);
         }
 
         /// <summary>강연수가 쓰는 중이면 그 글을 모두 보이고, 답장이 준비됐으면 보낸 뒤 다음 연락을 받는다. 한 프레임에 한 번만 처리한다.</summary>

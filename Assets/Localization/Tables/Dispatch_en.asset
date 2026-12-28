@@ -26,14 +26,6 @@ MonoBehaviour:
     m_Localized: "Compared all {1} photos. Requesting a search at {0}."
     m_Metadata:
       m_Items: []
-  - m_Id: 4095049861
-    m_Localized: "{0}. Understood.\nWhy that site?"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 4095049862
-    m_Localized: It meets every condition from the photos.
-    m_Metadata:
-      m_Items: []
   - m_Id: 4095049863
     m_Localized: 'The team is ready.
 
