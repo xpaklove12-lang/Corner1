@@ -84,8 +84,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityPick;
         [SerializeField] private LocalizedString _textIdentityWait;
         [SerializeField] private LocalizedString _textIdentityDone;
-        [Tooltip("신원을 모두 확정한 뒤 강연수의 연락이 와서 메신저를 열 때까지의 안내")]
-        [SerializeField] private LocalizedString _textIdentityCalled;
         [SerializeField] private LocalizedString _textIdentityWrong;
         [SerializeField] private LocalizedString _textIdentityRejected;
         [Tooltip("명단에 고를 수 있는 사람이 남지 않았을 때의 안내")]
@@ -437,7 +435,7 @@ namespace EyeMaze
             _submit.interactable = usable && Now.Person != NONE && !IsClosed(Now.Person) && _messenger.AutopsyReceived;
             // 찾은 사람을 모두 고를 수 없으면 조건을 바꾸라는 안내가 앞선다.
             bool nobody = !Busy && !Confirmed && Now.Found.Count > 0 && Now.Found.TrueForAll(IsClosed);
-            LocalizedString message = _messenger.PartnerCalling ? _textIdentityCalled : nobody ? _textIdentityNobody : Now.Message ?? _textIdentityGuide;
+            LocalizedString message = nobody ? _textIdentityNobody : Now.Message ?? _textIdentityGuide;
             _status.color = message == _textIdentityNobody || message == _textIdentityWrong ? _wrongText : Color.black;
             _status.text = _awaitingHandover ? "" : string.Format(message.GetLocalizedString(), Confirmed ? OwnerName : Case.JobCount.ToString());
         }

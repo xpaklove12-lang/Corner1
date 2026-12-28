@@ -942,10 +942,6 @@ MonoBehaviour:
     m_Localized: "Differs"
     m_Metadata:
       m_Items: []
-  - m_Id: 613200000000023
-    m_Localized: "Kang Yeonsu is contacting you. Check the messenger."
-    m_Metadata:
-      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -109,8 +109,6 @@ namespace EyeMaze
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
         /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
         internal bool ViewingPartner => InFront && _contact == Partner;
-        /// <summary>강연수가 수배 전단 일로 연락했는데 아직 그 대화를 보지 않았는지</summary>
-        internal bool PartnerCalling => _wantedTalk.Calling;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
         internal bool Quiet => _feed.Quiet;
         private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
@@ -479,9 +477,6 @@ namespace EyeMaze
             _desktop.Alert.Show(Partner, _reader.Today.DocumentOf(CaseHandover.CONTACT).Title, true);
             GameSound.Play(SoundCue.ChatArrive);
         }
-
-        /// <summary>강연수의 연락을 기다리는지에 맞춰 신원 확인 창의 안내를 다시 적는다.</summary>
-        internal void RefreshIdentity() => _identity.ShowCase();
 
         /// <summary>답장 칸을 치우고 강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
         internal void FinishWanted()

@@ -30,9 +30,6 @@ namespace EyeMaze
         /// <summary>첫 연락부터 전단을 받을 때까지 답장 칸을 쓰는 중인지</summary>
         internal bool Active { get; private set; }
 
-        /// <summary>연락이 왔다고 알린 뒤 아직 메신저에서 대화를 보지 않았는지</summary>
-        internal bool Calling { get; private set; }
-
         /// <summary>오늘의 말과 사건 시각을 읽을 reader를 받고, 신원을 확정한 때부터 첫 연락까지의 시간을 재기 시작한다.</summary>
         internal void Begin(EvidenceReader reader)
         {
@@ -40,12 +37,11 @@ namespace EyeMaze
             _untilStart = _startDelay;
         }
 
-        /// <summary>창 표시와 무관하게 연락을 알릴 때까지와 전단이 도착할 때까지의 시간을 줄이고, 알린 대화를 보기 시작했는지 확인한다.</summary>
+        /// <summary>창 표시와 무관하게 연락을 알릴 때까지와 전단이 도착할 때까지의 시간을 줄인다.</summary>
         internal void Tick()
         {
             // 판독하는 동안에는 알림이 보이지 않으므로 끝날 때까지 미룬다.
             if (!_messenger.Quiet && Passed(ref _untilStart)) Call();
-            if (Calling && _messenger.ViewingPartner) SetCalling(false);
             if (!Passed(ref _untilFile)) return;
             Active = false;
             _messenger.FinishWanted();
@@ -65,16 +61,7 @@ namespace EyeMaze
         {
             Active = true;
             Receive();
-            if (_messenger.ViewingPartner) return;
-            _messenger.AnnouncePartner();
-            SetCalling(true);
-        }
-
-        /// <summary>대화를 기다리는 중인지를 value로 바꾸고 신원 확인 창의 안내를 맞춘다.</summary>
-        private void SetCalling(bool value)
-        {
-            Calling = value;
-            _messenger.RefreshIdentity();
+            if (!_messenger.ViewingPartner) _messenger.AnnouncePartner();
         }
 
         /// <summary>강연수가 쓰는 중이면 그 글을 모두 보이고, 답장이 준비됐으면 보낸 뒤 다음 연락을 받는다. 한 프레임에 한 번만 처리한다.</summary>

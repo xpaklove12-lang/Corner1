@@ -875,10 +875,6 @@ MonoBehaviour:
     m_Key: case.wanted.differs
     m_Metadata:
       m_Items: []
-  - m_Id: 613200000000023
-    m_Key: case.identity.called
-    m_Metadata:
-      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
