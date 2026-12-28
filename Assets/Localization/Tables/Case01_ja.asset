@@ -136,7 +136,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: "02-0111_\u6C34\u6676\u4F53_01.opt"
+    m_Localized: "\u6C34\u6676\u4F53 0111.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -156,7 +156,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
-    m_Localized: "\u6C34\u6676\u4F5301\uFF0F\u5224\u8AAD\u6A5F\u3067\u958B\u304F"
+    m_Localized: "{0}\uFF0F\u5224\u8AAD\u6A5F\u3067\u958B\u304F"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049779

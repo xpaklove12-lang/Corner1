@@ -1,6 +1,6 @@
 # [완료] 바탕 화면 실종자·사건 기록 아이콘 교체
 
-대상: CASE-63 · 영역: [수사실](../../specs/investigation.md)
+대상: CASE-65 · 영역: [수사실](../../specs/investigation.md)
 
 ## 무엇을 만드나
 
@@ -27,4 +27,4 @@
 
 ## 결과
 
-CASE-63의 바탕 화면 프리팹에서 실종자 조회는 WantedLookup, 사건 기록은 DocumentsXP를 사용한다. CaseRecord는 메모장 4의 창 단추에 연결되어 있다.
+CASE-65의 바탕 화면 프리팹에서 실종자 조회는 WantedLookup, 사건 기록은 DocumentsXP를 사용한다. CaseRecord는 메모장 4의 창 단추에 연결되어 있다.

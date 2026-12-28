@@ -354,15 +354,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
-    m_Localized: 02-0113_Lens_01.opt
+    m_Localized: "Lens 0113-A.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893194
-    m_Localized: 02-0114_Lens_01.opt
+    m_Localized: "Lens 0113-B.opt"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
-    m_Localized: 02-0113, 02-0114 / Dispatch
+    m_Localized: "02-0113-A, 02-0113-B / Dispatch"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
@@ -370,18 +370,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
-    m_Localized: 'From   Operations
-
-      Subject   Assignment / [date]
-
-
-      Two
-      new cases have been assigned to you: 02-0113, 02-0114.
-
-      Reply to Kang
-      Yeonsu in Messenger.
-
-      All materials must stay at HQ.'
+    m_Localized: "From   Operations\nSubject   Assignment / [date]\n\nA new case has been assigned to you: 02-0113-A, 02-0113-B.\nReply to Kang Yeonsu in Messenger.\nAll materials must stay at HQ."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893198
@@ -389,18 +378,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893199
-    m_Localized: 'The Crow / Special Unit   02-0113, 02-0114
-
-
-      Received   One
-      parcel at HQ, [date] [time]
-
-      Contents   Two human eyes, from different
-      people
-
-      Identity   Both unknown
-
-      Bodies   Not found'
+    m_Localized: "The Crow / Special Unit   02-0113-A, 02-0113-B\n\nReceived   One parcel at HQ, [date] [time]\nContents   Two human eyes, from different people\nIdentity   Both unknown\nBodies   Not found"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893200

@@ -183,10 +183,11 @@ namespace EyeMaze
             UpdateLensTransfer(0f);
         }
 
-        /// <summary>수신 완료 여부 ready에 맞춰 수정체 안내와 단추 문구만 바꾼다.</summary>
+        /// <summary>답장 칸에 지금 보는 눈의 수정체 파일 이름을 적고, 수신 완료 여부 ready에 맞춰 단추 문구를 바꾼다.</summary>
         internal void RefreshLens(bool ready)
         {
-            _input.SetTextWithoutNotify(_textBriefTarget.GetLocalizedString());
+            LocalizedString file = _reader.Day.DocumentOf(CaseHandover.CONTACT).File;
+            _input.SetTextWithoutNotify(string.Format(_textBriefTarget.GetLocalizedString(), file.GetLocalizedString()));
             _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
         }
 

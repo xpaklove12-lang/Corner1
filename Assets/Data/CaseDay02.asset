@@ -29,15 +29,15 @@ MonoBehaviour:
       _minute: 15
     _dispatch:
       _dayOffset: 0
-      _hour: 10
+      _hour: 22
       _minute: 0
     _discovery:
       _dayOffset: 0
-      _hour: 10
+      _hour: 22
       _minute: 30
     _autopsyReceived:
       _dayOffset: 0
-      _hour: 11
+      _hour: 23
       _minute: 0
   _clockNodes: []
   _date:

@@ -18896,6 +18896,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4832799802787296684}
     m_Modifications:
+    - target: {fileID: 301942127732825928, guid: c0fd5d083ee88fa49b60f0658e709c17, type: 3}
+      propertyPath: _title
+      value: 
+      objectReference: {fileID: 8530536678529691676}
     - target: {fileID: 5336886819313760847, guid: c0fd5d083ee88fa49b60f0658e709c17, type: 3}
       propertyPath: m_Pivot.x
       value: 1
@@ -19175,6 +19179,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6598988361606891765}
     m_Modifications:
+    - target: {fileID: 6061011310224866100, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
+      propertyPath: m_overflowMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1454449027317667286, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -19335,6 +19343,17 @@ PrefabInstance:
       addedObject: {fileID: 6556789540588296428}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
+--- !u!114 &8530536678529691676 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6061011310224866100, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
+  m_PrefabInstance: {fileID: 2485850951733218088}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &4832799802787296684 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7020559407441706628, guid: 0901adfdcef03cb4cacdfeae253a5ce6, type: 3}
