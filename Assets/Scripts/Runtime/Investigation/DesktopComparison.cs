@@ -27,6 +27,13 @@ namespace EyeMaze
         [SerializeField, Range(0.3f, 0.7f)] private float _leftShare = 0.545f;
         [Tooltip("함께 보이는 창의 수. 넘으면 가장 오래 앞에 오지 않은 창이 작업 표시줄로 내려간다")]
         [SerializeField, Min(2)] private int _mostWindows = 4;
+
+        [Header("신원 확인 자료의 첫 배치")]
+        [Tooltip("검안서를 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
+        [SerializeField] private Rect _autopsyFrame;
+        [Tooltip("소지품을 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
+        [SerializeField] private Rect _belongingsFrame;
+        private readonly HashSet<DesktopWindow> _placedReferences = new();
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
         private (DesktopResizer photo, DesktopResizer map, DesktopResizer candidates) _evidence;
         private DesktopResizer[] _compared = System.Array.Empty<DesktopResizer>();
@@ -59,6 +66,17 @@ namespace EyeMaze
                 else if (window == map) _evidence.map = resizer;
                 else if (window == candidates) _evidence.candidates = resizer;
             }
+        }
+
+        /// <summary>신원 확인에서 window를 처음 대조할 때만 검안서 또는 소지품 칸에 맞추고 이후의 이동과 수동 비교를 보존한다.</summary>
+        internal void PlaceReference(DesktopWindow window, bool autopsy)
+        {
+            Rect cell = autopsy ? _autopsyFrame : _belongingsFrame;
+            if (cell.width <= 0 || cell.height <= 0 || !_placedReferences.Add(window)) return;
+            DesktopResizer resizer = _windows.First(entry => entry.window == window).resizer;
+            if (_compared.Contains(resizer)) return;
+            resizer.RememberFrame();
+            FitWindow(resizer, cell);
         }
 
         /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리로 돌린다.</summary>

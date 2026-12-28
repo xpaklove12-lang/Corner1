@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196900127
+    m_Localized: "신체 특징\n근무지\n신고 내용"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900120
+    m_Localized: "전체"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900121
+    m_Localized: "이름<pos=142>나이<pos=225>직업<pos=364>실종 전 근무지"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900122
+    m_Localized: "초기화"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900123
+    m_Localized: "후보 제외"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900124
+    m_Localized: "후보 복구"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900125
+    m_Localized: "실종 신고 기록"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900126
+    m_Localized: "명단에서 이름을 선택하면 신고 기록이 표시됩니다."
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800130
     m_Localized: "사진 복원   {0} / {1}"
     m_Metadata:

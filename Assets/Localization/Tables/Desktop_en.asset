@@ -18,6 +18,38 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196900127
+    m_Localized: "Traits\nWorkplace\nReport"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900120
+    m_Localized: "All"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900121
+    m_Localized: "Name<pos=142>Age<pos=225>Job<pos=364>Workplace"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900122
+    m_Localized: "Reset"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900123
+    m_Localized: "Exclude"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900124
+    m_Localized: "Restore"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900125
+    m_Localized: "Missing person report"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900126
+    m_Localized: "Select a name to read the missing person report."
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800130
     m_Localized: "Photos restored   {0} / {1}"
     m_Metadata:

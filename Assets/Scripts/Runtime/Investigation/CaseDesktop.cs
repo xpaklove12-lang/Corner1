@@ -88,6 +88,7 @@ namespace EyeMaze
         private int _documentIndex;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
+        private CaseDay _identityDay;
 
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
@@ -467,10 +468,36 @@ namespace EyeMaze
             else if (_candidateWindow.IsShown) Hide(_candidateWindow, false);
         }
 
-        /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
+        /// <summary>신원 확인 아이콘을 누르면 현재 사건에서 수신한 검안서와 소지품을 함께 열고 명단을 맨 앞에 둔다.</summary>
         public void OpenIdentity()
         {
+            _identityDay = Day;
+            foreach (CaseFile file in _messenger.ReceivedDocuments())
+                OpenIdentityReference(file);
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
+        }
+
+        /// <summary>명단을 보고 있을 때 새로 도착한 file이 현재 사건의 대조 자료면 그 창만 추가로 연다.</summary>
+        internal void IdentityFileReceived(CaseFile file)
+        {
+            if (!IsFront(_identityWindow) || (file.OwnedByCase && file.Case != Day)) return;
+            OpenIdentityReference(file);
+            if (Front != _identityWindow) Raise(_identityWindow);
+        }
+
+        /// <summary>수신한 file의 대조 창을 찾아 처음 한 번 배치한다. 다른 파일로 창이 모두 차 있으면 덮어쓰지 않는다.</summary>
+        private void OpenIdentityReference(CaseFile file)
+        {
+            if (file.Id == CaseFile.AUTOPSY)
+            {
+                if (_notepads.All(pad => pad.Window.IsOpen && !pad.File.Same(file))) return;
+                _comparison.PlaceReference(OpenNotepad(file), true);
+            }
+            else if (file.Id == CaseFile.BELONGINGS)
+            {
+                if (_belongings.All(item => item.Window.IsOpen && item.Case != file.Case)) return;
+                _comparison.PlaceReference(OpenBelongings(file), false);
+            }
         }
 
         /// <summary>전화번호부 아이콘을 누르면 입력하던 번호와 결과를 그대로 둔 채 전화번호부 창을 맨 앞에 연다.</summary>
@@ -519,15 +546,21 @@ namespace EyeMaze
                 OpenNotepad(file);
                 return;
             }
-            // 소지품 창도 열 때 따로 소리를 내지 않는다.
+            OpenBelongings(file);
+        }
+
+        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
+        private DesktopWindow OpenBelongings(CaseFile file)
+        {
             BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
                 ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
             belongings.Show(file);
             ShowWindow(belongings.Window, file.ShortName);
+            return belongings.Window;
         }
 
-        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 스크롤 위치를 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
-        private void OpenNotepad(CaseFile file)
+        /// <summary>수신 문서 file을 표시한 창을 반환한다. 이미 열린 문서는 스크롤 위치를 유지하고 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
+        private DesktopWindow OpenNotepad(CaseFile file)
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
             bool reopen = pad != null;
@@ -536,6 +569,7 @@ namespace EyeMaze
             ShowWindow(pad.Window, file.ShortName);
             if (!reopen) ReadFile(pad, file);
             _messenger.NoteOpened(file);
+            return pad.Window;
         }
 
         /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다.</summary>
@@ -599,6 +633,14 @@ namespace EyeMaze
         internal void UpdateDocument()
         {
             RefreshClock();
+            if (IsFront(_identityWindow) && _identityDay != null && _identityDay != Day)
+            {
+                // 검안서를 닫거나 최소화했다면 눈을 바꿔도 다시 꺼내지 않는다.
+                bool following = _notepads.Any(pad => pad.Window.IsShown && pad.File.Id == CaseFile.AUTOPSY && pad.File.Case == _identityDay);
+                _identityDay = following ? Day : null;
+                if (following && _messenger.AutopsyReceived)
+                    IdentityFileReceived(_messenger.ReceivedDocuments().First(file => file.Id == CaseFile.AUTOPSY));
+            }
             if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.PROFILE) ReadFile(pad, Profile);

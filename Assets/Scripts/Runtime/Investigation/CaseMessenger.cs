@@ -287,6 +287,7 @@ namespace EyeMaze
             SaveDocument(thread, file);
             _desktop.RefreshReceived();
             _desktop.RefreshApps();
+            _desktop.IdentityFileReceived(file);
             if (Current == thread) _log.Show(thread.Messages);
         }
 

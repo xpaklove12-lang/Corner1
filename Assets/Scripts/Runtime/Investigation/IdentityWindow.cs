@@ -1,44 +1,38 @@
-using System.Collections.Generic;
 using System;
+using System.Collections.Generic;
 
+using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Tables;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>눈과 시신에서 알아낸 값으로 실종자 명단을 검색해 눈 주인의 신원을 확인하는 컴퓨터 창.</summary>
-    public sealed class IdentityWindow : MonoBehaviour
+    /// <summary>실종자 명단을 걸러 보고 신고 기록을 별도 검안서·소지품 창과 대조한다.</summary>
+    public sealed class IdentityWindow : MonoBehaviour, IScrollHandler
     {
         private const int NONE = IdentityCase.NONE;
 
-        /// <summary>눈 하나의 검색 값과 결과, 확정 여부</summary>
         private sealed class Inquiry
         {
             internal int[] Picks { get; } = new int[IdentityCase.CATEGORY_COUNT];
             internal TableEntryReference? SelectedJob { get; set; }
-            internal List<int> Found { get; } = new List<int>();
-            // 신원을 확정하려다 틀린 사람들. 다시 검색해도 고르지 못하게 한다.
-            internal HashSet<int> Rejected { get; } = new HashSet<int>();
+            internal List<int> Found { get; } = new();
+            internal HashSet<int> Excluded { get; } = new();
+            internal HashSet<int> Rejected { get; } = new();
+            internal int FirstRow { get; set; }
             internal int Person { get; set; } = NONE;
-            internal int Photo { get; set; }
-            internal LocalizedString ListMessage { get; set; }
             internal LocalizedString Message { get; set; }
             internal bool JobsReady { get; set; }
-            internal int JobsShown { get; set; }
             internal bool Confirmed { get; set; }
 
-            /// <summary>검색 값을 모두 비운 상태로 만든다.</summary>
-            public Inquiry()
-            {
-                Array.Fill(Picks, NONE);
-            }
+            /// <summary>새 피해자의 검색 조건을 모두 미지정 상태로 시작한다.</summary>
+            public Inquiry() => Array.Fill(Picks, NONE);
         }
 
-        /// <summary>누르면 골라지는 칸 하나의 글과 선택 표시</summary>
         [Serializable]
         private sealed class Option
         {
@@ -46,128 +40,124 @@ namespace EyeMaze
             [SerializeField] private TMP_Text _text;
             [SerializeField] private GameObject _mark;
 
-            /// <summary>글 text와 선택 여부 chosen, 조작 가능 여부 usable을 칸에 표시한다. 고르지 않은 칸의 글은 ink 색이고 글이 없으면 칸을 숨긴다.</summary>
-            internal void Show(string text, bool chosen, bool usable, Color ink)
+            internal Button Button => _button;
+
+            /// <summary>text가 없는 줄은 숨기고 선택 여부와 조작 가능 여부를 표시한다.</summary>
+            internal void Show(string text, bool selected, bool enabled, Color ink)
             {
                 _button.gameObject.SetActive(text != null);
                 _text.text = text;
-                _text.color = chosen ? Color.white : ink;
-                _mark.SetActive(chosen);
-                _button.interactable = usable;
+                _text.color = selected ? Color.white : ink;
+                _mark.SetActive(selected);
+                _button.interactable = enabled;
             }
         }
 
-        /// <summary>받은 사진 한 장의 축소판과 선택 테두리</summary>
         [Serializable]
-        private sealed class Thumbnail
+        private sealed class Filter
         {
-            [SerializeField] private GameObject _slot;
-            [SerializeField] private RawImage _photo;
-            [SerializeField] private Image _border;
+            [SerializeField] private int _category;
+            [SerializeField] private Option[] _items;
+            internal int Category => _category;
 
-            internal RawImage Photo => _photo;
-
-            /// <summary>받은 사진인지 received에 따라 칸을 보이거나 숨기고 테두리를 color로 칠한다.</summary>
-            internal void Show(bool received, Color color)
+            /// <summary>각 단추에 해당 조건의 값을 연결한다.</summary>
+            internal void Bind(IdentityWindow window)
             {
-                _slot.SetActive(received);
-                _border.color = color;
+                for (int i = 0; i < _items.Length; i++)
+                {
+                    int value = i;
+                    _items[i].Button.onClick.AddListener(() => window.ApplyFilter(_category, value));
+                }
+            }
+
+            /// <summary>현재 선택값 pick을 강조하며 직업 산출 전에는 직업 단추를 감춘다.</summary>
+            internal void Show(LocalizedString[] choices, int pick, bool usable)
+            {
+                for (int i = 0; i < _items.Length; i++)
+                {
+                    string label = choices != null && i < choices.Length ? choices[i].GetLocalizedString() : null;
+                    _items[i].Show(label, i == pick, usable, Color.black);
+                }
             }
         }
 
         [Header("현지화 문구")]
-        [SerializeField] private LocalizedString _textIdentityStart;
         [SerializeField] private LocalizedString _textIdentityTaken;
-        [SerializeField] private LocalizedString _textIdentityGuide;
         [SerializeField] private LocalizedString _textIdentityNone;
-        [SerializeField] private LocalizedString _textIdentityMany;
-        [SerializeField] private LocalizedString _textIdentityPick;
         [SerializeField] private LocalizedString _textIdentityWait;
         [SerializeField] private LocalizedString _textIdentityDone;
         [SerializeField] private LocalizedString _textIdentityWrong;
         [SerializeField] private LocalizedString _textIdentityRejected;
-        [Tooltip("명단에 고를 수 있는 사람이 남지 않았을 때의 안내")]
-        [SerializeField] private LocalizedString _textIdentityNobody;
         [SerializeField] private LocalizedString _textIdentityMatching;
         [SerializeField] private LocalizedString _textIdentityJobs;
         [SerializeField] private LocalizedString _textIdentityJobWait;
         [SerializeField] private LocalizedString _textIdentityHandover;
-        [SerializeField] private LocalizedString _textIdentityNoPhoto;
-        [SerializeField] private LocalizedString _textIdentityNoAutopsy;
+        private readonly LocalizedString _columns = new("Desktop", "roster.columns");
+        private readonly LocalizedString _reset = new("Desktop", "roster.reset");
+        private readonly LocalizedString _exclude = new("Desktop", "roster.exclude");
+        private readonly LocalizedString _restore = new("Desktop", "roster.restore");
+        private readonly LocalizedString _report = new("Desktop", "roster.report");
+        private readonly LocalizedString _guide = new("Desktop", "roster.guide");
 
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseMessenger _messenger;
-        [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private CaseDesktop _desktop;
         [SerializeField] private DayTransition _dayTransition;
-        [Tooltip("수배 전단을 쓰는 날에는 보고를 마쳐야 하루가 끝난다")]
         [SerializeField] private WantedWindow _wanted;
 
-        [Header("검색")]
-        [Tooltip("검색 값 칸. 직업, 나이대, 주 사용 손, 신체 특징, 성별의 값 순서대로 이어서 둔다. 직업은 늘 앞의 여섯 칸을 쓴다")]
-        [SerializeField] private Option[] _values;
-        [SerializeField] private Button _search;
-        [Tooltip("결과 줄. 맞는 사람이 이 수보다 많으면 너무 많다고 알린다")]
+        [Header("명단과 신고 기록")]
+        [SerializeField] private Filter[] _filters;
+        [SerializeField] private Button _resetButton;
+        [SerializeField] private TMP_Text _resetLabel;
         [SerializeField] private Option[] _rows;
-        [Tooltip("명단 자리에 나오는 안내")]
+        [SerializeField] private TMP_Text _columnLabels;
+        [SerializeField] private CrtScrollbar _scrollbar;
         [SerializeField] private TMP_Text _notice;
+        [SerializeField] private TMP_Text _recordHeading;
+        [SerializeField] private TMP_Text _detailLabels;
+        [SerializeField] private TMP_Text _traits;
+        [SerializeField] private TMP_Text _workplace;
         [SerializeField] private TMP_Text _note;
-        [Tooltip("고를 수 없는 사람의 줄에서 이유를 적는 자리. 줄 너비에 대한 백분율")]
-        [SerializeField, Range(0, 100)] private int _markPosition = 78;
-        [Tooltip("고를 수 없는 사람의 글 색")]
-        [SerializeField] private Color _closedText = new Color32(110, 110, 110, 255);
+        private readonly LocalizedString _labels = new("Desktop", "roster.details");
+        [SerializeField] private Color _closedText;
 
-        [Header("알아낸 것과 제출")]
-        [Tooltip("받은 순서대로 놓은 사진 축소판")]
-        [SerializeField] private Thumbnail[] _thumbnails;
-        [SerializeField] private Color _pickedBorder = new Color32(0, 44, 149, 255);
-        [SerializeField] private Color _plainBorder = new Color32(165, 170, 177, 255);
-        [Tooltip("고른 사진의 조사 글")]
-        [SerializeField] private TMP_Text _eyeFacts;
-        [SerializeField] private TMP_Text _bodyFacts;
+        [Header("판정")]
+        [SerializeField] private Button _toggleExclusion;
+        [SerializeField] private TMP_Text _excludeLabel;
         [SerializeField] private Button _submit;
-        [Tooltip("신원을 확정하면 신원 확정 단추 대신 나오는, 하루를 마치는 단추. 마지막 날에는 나오지 않는다")]
         [SerializeField] private GameObject _finishDay;
         [SerializeField] private TMP_Text _status;
-        [Tooltip("신원이 틀렸다는 안내의 글 색")]
-        [SerializeField] private Color _wrongText = new Color32(168, 24, 24, 255);
+        [SerializeField] private Color _wrongText;
 
-        [Header("검색 연출 시간")]
-        [SerializeField, Min(0f)] private float _spinSeconds = 0.8f;
-        [SerializeField, Min(0.01f)] private float _stopSeconds = 0.2f;
-        [SerializeField, Min(0.01f)] private float _swapSeconds = 0.05f;
-
-        [Header("직업 버튼 연출")]
-        [Tooltip("직업 버튼이 나오기 전에 직업 줄에 보이는 안내")]
+        [Header("직업 산출")]
         [SerializeField] private TMP_Text _jobNotice;
-        [Tooltip("검안 정보를 받으면 직업 줄에 나오는 단추. 누르면 직업 버튼이 나온다")]
         [SerializeField] private Button _jobExtract;
-        [Tooltip("명단 대조를 시작하고 첫 직업 버튼이 나올 때까지의 시간")]
-        [SerializeField, Min(0f)] private float _matchSeconds = 0.8f;
-        [Tooltip("직업 버튼이 하나씩 나오는 간격")]
-        [SerializeField, Min(0.01f)] private float _jobSeconds = 0.2f;
-
-        private readonly CaseStates<Inquiry> _inquiries = new CaseStates<Inquiry>();
-        // 오늘 신원을 확정한 사람들의 이름 key. 다른 눈의 주인으로 다시 고르지 못하게 한다.
-        private readonly HashSet<TableEntryReference> _identified = new HashSet<TableEntryReference>();
+        [SerializeField, Min(.01f)] private float _matchSeconds = .8f;
+        private readonly CaseStates<Inquiry> _inquiries = new();
+        private readonly HashSet<TableEntryReference> _identified = new();
         private bool _autopsyShown;
         private bool _awaitingHandover;
-        private bool _searching;
         private float _elapsed;
-        private float _nextSwap;
-        private int _stopped;
         private bool _matching;
 
         private Inquiry Now => _inquiries.Of(_calendar.Current);
         private IdentityCase Case => _calendar.Current.Identity;
+        private int LastOffset => Mathf.Max(0, Now.Found.Count - _rows.Length);
+        private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         internal bool Confirmed => Now.Confirmed;
-        /// <summary>검색하거나 직업을 산출하는 중이라 눈을 바꿀 수 없는지</summary>
-        internal bool Busy => _searching || _matching;
-        /// <summary>오늘 할 일을 모두 마쳐 다음 날로 넘어갈 수 있는지</summary>
+        internal bool Busy => _matching;
         internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
             ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
+
+        void Awake()
+        {
+            foreach (Filter filter in _filters) filter.Bind(this);
+            _resetButton.onClick.AddListener(ResetFilters);
+            _scrollbar.onValueChanged.AddListener(ScrollTo);
+            _toggleExclusion.onClick.AddListener(ToggleExclusion);
+        }
 
         void OnEnable()
         {
@@ -178,43 +168,28 @@ namespace EyeMaze
         void OnDisable()
         {
             Loc.LanguageChanged -= Refresh;
-            _searching = false;
             if (_matching) EndMatch();
         }
 
         void Update()
         {
-            if (_awaitingHandover && !_desktop.AwaitingHandover) Refresh();
-            if (_matching)
+            if (_awaitingHandover != _desktop.AwaitingHandover || _autopsyShown != _messenger.AutopsyReceived)
             {
-                TickMatch();
-                return;
-            }
-            if (!_searching)
-            {
-                if (_autopsyShown != _messenger.AutopsyReceived) ShowAutopsy();
-                return;
-            }
-            _elapsed += Time.unscaledDeltaTime;
-            int stopped = _elapsed < _spinSeconds ? 0 : 1 + (int)((_elapsed - _spinSeconds) / _stopSeconds);
-            if (stopped > 0 && stopped >= Now.Found.Count)
-            {
-                _searching = false;
-                // 조회가 끝난 소리를 고를 사람이 있을 때와 없을 때로 나눠 낸다.
-                GameSound.Play(Now.Found.Exists(person => !IsClosed(person)) ? SoundCue.LookupDone : SoundCue.LookupFail);
+                if (_messenger.AutopsyReceived && Now.Person != NONE && !Confirmed) Now.Message = null;
                 Refresh();
-                return;
             }
-            if (stopped == _stopped && _elapsed < _nextSwap) return;
-            _stopped = stopped;
-            _nextSwap = _elapsed + _swapSeconds;
-            Spin();
+            if (!_matching || OptionsWindow.BlocksInput) return;
+            _elapsed += Time.unscaledDeltaTime;
+            if (_elapsed < _matchSeconds) return;
+            EndMatch();
+            GameSound.Play(SoundCue.LookupDone);
+            Refresh();
         }
 
-        /// <summary>사건 day의 신원을 확정했으면 참을 반환한다.</summary>
+        /// <summary>사건 day의 신원 확정 여부를 반환한다.</summary>
         internal bool IsConfirmed(CaseDay day) => _inquiries.Of(day).Confirmed;
 
-        /// <summary>오늘 맡은 모든 눈의 신원을 확정했으면 참을 반환한다.</summary>
+        /// <summary>오늘 맡은 모든 피해자의 신원을 확인했는지 반환한다.</summary>
         private bool AllConfirmed()
         {
             for (int i = 0; i < _calendar.CaseCount; i++)
@@ -222,70 +197,97 @@ namespace EyeMaze
             return true;
         }
 
-        /// <summary>실종자 번호 person이 다른 눈의 주인으로 이미 확정됐으면 참을 반환한다.</summary>
+        /// <summary>다른 피해자로 확정된 사람인지 확인한다.</summary>
         private bool IsTaken(int person) => !(Confirmed && person == Now.Person) && _identified.Contains(Case.KeyOf(person));
 
-        /// <summary>실종자 번호 person이 다른 눈의 주인이거나 이 눈에서 이미 틀려 고를 수 없으면 참을 반환한다.</summary>
+        /// <summary>오답 또는 다른 사건의 확정자로 잠긴 사람인지 확인한다.</summary>
         private bool IsClosed(int person) => IsTaken(person) || Now.Rejected.Contains(person);
 
-        /// <summary>창이 열려 있으면 바꾼 눈의 검색 값과 결과로 다시 그린다. 그사이 그 눈의 검안 정보가 왔으면 안내도 맞춘다.</summary>
+        /// <summary>피해자별 조건과 열람 위치를 복원한다.</summary>
         internal void ShowCase()
         {
-            if (!isActiveAndEnabled) return;
-            if (_messenger.AutopsyReceived) ShowAutopsy();
-            else Refresh();
+            if (isActiveAndEnabled) Refresh();
         }
 
-        /// <summary>검색 값 칸 번호 index를 고르거나 다시 눌러 비운다. 값이 바뀌면 지난 결과를 지운다.</summary>
-        public void SelectValue(int index)
+        /// <summary>한 조건의 값을 고르거나 같은 단추를 다시 눌러 해제하고 명단 맨 위부터 조회한다.</summary>
+        private void ApplyFilter(int category, int value)
         {
-            int category = 0;
-            while (index >= Case.SlotCount(category)) index -= Case.SlotCount(category++);
-            Now.Picks[category] = Now.Picks[category] == index ? NONE : index;
+            if (!Usable) return;
+            if (Now.Picks[category] == value) value = NONE;
+            Now.Picks[category] = value;
             if (category == IdentityCase.JOB)
-                Now.SelectedJob = Now.Picks[category] == NONE ? null : Case.Options(category)[index].TableEntryReference;
-            ClearResult(_textIdentityStart);
-            Now.Message = _textIdentityGuide;
-            Refresh();
+                Now.SelectedJob = value == NONE ? null : Case.Options(category)[value].TableEntryReference;
+            Search();
         }
 
-        /// <summary>고른 값에 맞는 사람을 명단에서 모으고 검색 연출을 시작한다. 결과나 안내 문구를 바꾸고, 값을 하나라도 골랐으면 메신저에 알린다.</summary>
-        public void Search()
+        /// <summary>직접 제외한 기록은 보존하고 조건만 초기화한다.</summary>
+        private void ResetFilters()
         {
-            ClearResult(_textIdentityNone);
-            Now.Message = _textIdentityGuide;
-            for (int i = 0; i < Case.PeopleCount; i++) if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
-            if (Now.Found.Count > _rows.Length) ClearResult(_textIdentityMany);
-            // 값을 고른 검색이면 뒤늦게 나온 물건의 연락이 이어지게 한다.
-            if (Array.Exists(Now.Picks, pick => pick != NONE)) _messenger.NoteSearched(_calendar.Current);
-            _searching = true;
-            _elapsed = _nextSwap = 0f;
-            _stopped = 0;
-            // 조회를 시작하는 소리를 낸다.
-            GameSound.Play(SoundCue.LookupStart);
-            Refresh();
-            Spin();
+            Array.Fill(Now.Picks, NONE);
+            Now.SelectedJob = null;
+            Search();
         }
 
-        /// <summary>결과에서 누른 줄 번호 index의 사람을 고르고 비고와 다음에 할 일을 보여 준다.</summary>
+        /// <summary>선택을 비우고 새 조건으로 조회한 경우 소지품 연락을 예약한다.</summary>
+        private void Search()
+        {
+            Now.Person = NONE;
+            Now.FirstRow = 0;
+            Now.Message = null;
+            if (Array.Exists(Now.Picks, pick => pick != NONE)) _messenger.NoteSearched(_calendar.Current);
+            Refresh();
+        }
+
+        /// <summary>휠 방향에 따라 실종자 명단의 첫 줄을 하나씩 이동한다.</summary>
+        public void OnScroll(PointerEventData data)
+        {
+            if (OptionsWindow.BlocksInput || !Usable || LastOffset == 0 || data.scrollDelta.y == 0f) return;
+            int next = Mathf.Clamp(Now.FirstRow + (data.scrollDelta.y < 0f ? 1 : -1), 0, LastOffset);
+            _scrollbar.value = (float)next / LastOffset;
+        }
+
+        /// <summary>손잡이 위치 value를 첫 줄 번호로 바꿔 표시하며 선택한 사람이 화면을 벗어나면 선택을 푼다.</summary>
+        private void ScrollTo(float value)
+        {
+            int start = Mathf.RoundToInt(value * LastOffset);
+            if (!Usable || start == Now.FirstRow) return;
+            Now.FirstRow = start;
+            int selected = Now.Found.IndexOf(Now.Person);
+            if (Now.Person != NONE && (selected < start || selected >= start + _rows.Length))
+            {
+                Now.Person = NONE;
+                Now.Message = null;
+            }
+            Refresh();
+        }
+
+        /// <summary>보이는 목록에서 index번째 신고 기록을 표시한다.</summary>
         public void SelectPerson(int index)
         {
-            Now.Person = Now.Found[index];
-            Now.Message = _messenger.AutopsyReceived ? _textIdentityPick : _textIdentityWait;
+            int offset = Now.FirstRow + index;
+            if (!Usable || offset < 0 || offset >= Now.Found.Count || IsClosed(Now.Found[offset])) return;
+            Now.Person = Now.Found[offset];
+            Now.Message = _messenger.AutopsyReceived ? null : _textIdentityWait;
+            _messenger.NoteSearched(_calendar.Current);
             Refresh();
         }
 
-        /// <summary>받은 순서 index의 사진을 선택해 해당 사진의 조사 글과 테두리를 갱신한다.</summary>
-        public void SelectPhoto(int index)
+        /// <summary>선택한 사람의 임시 제외 표시만 전환한다.</summary>
+        private void ToggleExclusion()
         {
-            if (Now.Photo == index) return;
-            Now.Photo = index;
+            if (!Usable || Now.Person == NONE || IsClosed(Now.Person)) return;
+            if (!Now.Excluded.Remove(Now.Person)) Now.Excluded.Add(Now.Person);
             Refresh();
         }
 
-        /// <summary>고른 사람이 눈 주인이면 신원을 확정하고, 아니면 그 사람만 못 고르게 하고 명단을 남겨 바로 다시 고르게 한다.</summary>
+        /// <summary>직접 제외하지 않은 후보 중 검안 정보가 준비된 사람만 확정할 수 있다.</summary>
+        private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
+            && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived;
+
+        /// <summary>고른 사람이 맞으면 확정하고 틀리면 다시 고르지 못하게 한다.</summary>
         public void Submit()
         {
+            if (!CanSubmit) return;
             // 맞고 틀림과 상관없이 누르는 소리를 낸다.
             GameSound.Play(SoundCue.IdentityPress);
             Now.Confirmed = Case.IsOwner(Now.Person);
@@ -308,138 +310,112 @@ namespace EyeMaze
         /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
         public void FinishDay() => _dayTransition.Begin();
 
-        /// <summary>창을 열어 둔 채 검안 정보를 받으면 특징을 바로 적고, 고른 사람이 있으면 확정할 수 있다고 안내한다.</summary>
-        private void ShowAutopsy()
-        {
-            if (Now.Person != NONE && !Confirmed) Now.Message = _textIdentityPick;
-            Refresh();
-        }
-
-        /// <summary>직업 산출 단추를 누르면 지난 검색 결과를 지우고 명단에서 직업을 찾는 연출을 시작한다. 연출 상태와 안내를 바꾼다.</summary>
+        /// <summary>그날의 직업 목록을 산출하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()
         {
-            ClearResult(_textIdentityStart);
-            Now.Message = _textIdentityMatching;
+            if (!Usable || Now.JobsReady || !_messenger.AutopsyReceived) return;
             _matching = true;
-            _elapsed = _nextSwap = 0f;
-            Now.JobsShown = 0;
+            _elapsed = 0f;
+            Now.Message = _textIdentityMatching;
+            GameSound.Play(SoundCue.LookupStart);
             Refresh();
-            Spin();
         }
 
-        /// <summary>지난 시간에 맞춰 직업 버튼을 왼쪽부터 하나씩 늘리고 명단의 이름을 바꾼다. 모두 나오면 연출을 마친다.</summary>
-        private void TickMatch()
-        {
-            _elapsed += Time.unscaledDeltaTime;
-            int shown = _elapsed < _matchSeconds ? 0 : 1 + (int)((_elapsed - _matchSeconds) / _jobSeconds);
-            if (shown > Case.JobCount)
-            {
-                EndMatch();
-                GameSound.Play(SoundCue.LookupDone);
-                Refresh();
-                return;
-            }
-            if (shown == Now.JobsShown && _elapsed < _nextSwap) return;
-            _nextSwap = _elapsed + _swapSeconds;
-            if (shown != Now.JobsShown)
-            {
-                Now.JobsShown = shown;
-                GameSound.Play(SoundCue.DeskClick);
-                Refresh();
-            }
-            Spin();
-        }
-
-        /// <summary>연출을 끝내고 직업 버튼을 모두 고를 수 있는 상태로 바꾼다. 안내에는 찾은 직업의 수가 나온다.</summary>
+        /// <summary>그날의 모든 피해자에게 직업 필터를 열어 준다.</summary>
         private void EndMatch()
         {
             _matching = false;
-            // 같은 날의 명단은 한 번만 산출하고 검색 조건과 선택은 눈마다 따로 둔다.
             for (int i = 0; i < _calendar.CaseCount; i++)
                 _inquiries.Of(_calendar.CaseAt(i)).JobsReady = true;
             Now.Message = _textIdentityJobs;
         }
 
-        /// <summary>검색 결과와 고른 사람을 비우고 명단 자리의 안내를 message로 바꾼다.</summary>
-        private void ClearResult(LocalizedString message)
+        /// <summary>현재 언어의 직업 순서에 맞춰 조건을 복원하고 전체 명단에서 해당하는 사람을 찾는다.</summary>
+        private void FilterPeople()
         {
+            if (Now.SelectedJob is TableEntryReference job)
+                Now.Picks[IdentityCase.JOB] = Array.FindIndex(Case.Options(IdentityCase.JOB), item => item.TableEntryReference.Equals(job));
             Now.Found.Clear();
-            Now.Person = NONE;
-            Now.ListMessage = message;
+            if (!_awaitingHandover)
+                for (int i = 0; i < Case.PeopleCount; i++)
+                    if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
+            Now.FirstRow = Mathf.Min(Now.FirstRow, LastOffset);
         }
 
-        /// <summary>멈춘 줄에는 결과를, 나머지 줄에는 명단에서 무작위로 고른 사람을 표시한다.</summary>
-        private void Spin()
+        /// <summary>줄마다 선택, 임시 제외, 오답, 다른 피해자와의 중복 상태를 구분한다.</summary>
+        private void ShowRow(int row)
         {
-            for (int i = 0; i < _rows.Length; i++)
+            int offset = Now.FirstRow + row;
+            if (offset >= Now.Found.Count)
             {
-                if (i < _stopped && i < Now.Found.Count) ShowRow(i, false);
-                else _rows[i].Show(Case.LineOf(UnityEngine.Random.Range(0, Case.PeopleCount)), false, false, Color.black);
-            }
-        }
-
-        /// <summary>결과 줄 번호 row에 찾은 사람을 표시하고 usable이면 고를 수 있게 한다. 다른 눈의 주인으로 확정됐거나 이미 틀린 사람은 표시를 붙여 흐리게 하고 고르지 못하게 한다.</summary>
-        private void ShowRow(int row, bool usable)
-        {
-            if (row >= Now.Found.Count)
-            {
-                _rows[row].Show(null, false, usable, Color.black);
+                _rows[row].Show(null, false, false, Color.black);
                 return;
             }
-            int person = Now.Found[row];
-            bool taken = IsTaken(person);
+            int person = Now.Found[offset];
             bool closed = IsClosed(person);
-            string mark = taken ? _textIdentityTaken.GetLocalizedString()
-                : closed ? "<color=#" + ColorUtility.ToHtmlStringRGB(_wrongText) + ">" + _textIdentityRejected.GetLocalizedString() + "</color>" : "";
-            _rows[row].Show(Case.LineOf(person) + "<pos=" + _markPosition + "%>" + mark, person == Now.Person, usable && !closed, closed ? _closedText : Color.black);
+            bool excluded = Now.Excluded.Contains(person);
+            string name = Case.NameOf(person);
+            string work = closed ? (IsTaken(person) ? _textIdentityTaken : _textIdentityRejected).GetLocalizedString() : Case.WorkplaceOf(person);
+            string text = $"<b>{name}</b><pos=142>{Case.AgeOf(person)}<pos=225>{Case.JobOf(person)}<pos=364>{work}";
+            if (excluded && !closed) text = $"<s>{text}</s>";
+            _rows[row].Show(text, Now.Person == person, Usable && !closed, excluded || closed ? _closedText : Color.black);
         }
 
-        /// <summary>고른 값과 검색 결과, 검안 정보 수신과 확정 여부로 창의 모든 칸과 안내를 갱신한다.</summary>
+        /// <summary>필터와 페이지, 실제 신고 내용, 현재 확정 가능한 동작을 표시한다.</summary>
         private void Refresh()
         {
+            _awaitingHandover = _desktop.AwaitingHandover;
+            bool received = _messenger.AutopsyReceived;
+            if (received && !_autopsyShown && !Confirmed &&
+                (Now.Person != NONE || Array.Exists(Now.Picks, value => value != NONE)))
+                _messenger.NoteSearched(_calendar.Current);
+            _autopsyShown = received;
             if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))
             {
                 Now.Person = NONE;
                 Now.Message = _textIdentityTaken;
             }
-            _awaitingHandover = _desktop.AwaitingHandover;
-            bool usable = !_awaitingHandover && !Confirmed && !_searching && !_matching;
-            int slot = 0;
-            for (int category = 0; category < Now.Picks.Length; category++)
+            FilterPeople();
+            foreach (Filter filter in _filters)
             {
-                LocalizedString[] options = Case.Options(category);
-                // 언어마다 직업의 정렬 순서가 달라서 같은 항목의 새 위치를 찾는다.
-                if (category == IdentityCase.JOB && Now.SelectedJob is TableEntryReference job)
-                    Now.Picks[category] = Array.FindIndex(options, option => option.TableEntryReference.Equals(job));
-                int shown = category != IdentityCase.JOB || Now.JobsReady ? options.Length : Now.JobsShown;
-                for (int i = 0; i < Case.SlotCount(category); i++)
-                    _values[slot++].Show(i < shown ? options[i].GetLocalizedString() : null, Now.Picks[category] == i, usable, Color.black);
+                int category = filter.Category;
+                bool locked = category == IdentityCase.JOB && !Now.JobsReady;
+                filter.Show(locked ? null : Case.Options(category), Now.Picks[category], Usable);
             }
-            bool extractable = _messenger.AutopsyReceived && !Now.JobsReady && !_matching;
-            _jobExtract.gameObject.SetActive(extractable);
-            _jobExtract.interactable = usable;
-            _jobNotice.text = extractable || Now.JobsReady || Now.JobsShown > 0 ? "" : (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
-            for (int i = 0; i < _rows.Length; i++) ShowRow(i, usable);
-            _notice.text = _searching || _matching || Now.Found.Count > 0 ? "" : (_awaitingHandover ? _textIdentityHandover : Now.ListMessage ?? _textIdentityStart).GetLocalizedString();
-            _note.text = Now.Person == NONE ? "" : Case.NoteOf(Now.Person);
-            for (int i = 0; i < _thumbnails.Length; i++)
+            _jobExtract.gameObject.SetActive(!Now.JobsReady && _autopsyShown && !_matching);
+            _jobExtract.interactable = Usable;
+            _jobNotice.text = Now.JobsReady || _jobExtract.gameObject.activeSelf ? "" :
+                (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
+            _resetLabel.text = _reset.GetLocalizedString();
+            _resetButton.interactable = Usable;
+            _columnLabels.text = _columns.GetLocalizedString();
+            _scrollbar.gameObject.SetActive(LastOffset > 0);
+            if (LastOffset > 0)
             {
-                if (i < _photos.Received) _photos.Project(_thumbnails[i].Photo, i);
-                _thumbnails[i].Show(i < _photos.Received, i == Now.Photo ? _pickedBorder : _plainBorder);
+                _scrollbar.interactable = Usable;
+                _scrollbar.size = (float)_rows.Length / Now.Found.Count;
+                _scrollbar.SetValueWithoutNotify((float)Now.FirstRow / LastOffset);
             }
-            _eyeFacts.text = _photos.Received > 0 ? _photos.SurveyOf(Now.Photo) : _textIdentityNoPhoto.GetLocalizedString();
-            _autopsyShown = _messenger.AutopsyReceived;
-            _bodyFacts.text = _messenger.AutopsyReceived
-                ? string.Join("\n", Array.ConvertAll(Case.BodyFacts, key => key.GetLocalizedString())) : _textIdentityNoAutopsy.GetLocalizedString();
-            _search.interactable = usable;
+            for (int i = 0; i < _rows.Length; i++) ShowRow(i);
+            _notice.text = _awaitingHandover ? _textIdentityHandover.GetLocalizedString() :
+                Now.Found.Count == 0 ? _textIdentityNone.GetLocalizedString() : "";
+
+            bool selected = Now.Person != NONE;
+            bool excluded = Now.Excluded.Contains(Now.Person);
+            string heading = _report.GetLocalizedString();
+            _recordHeading.text = selected ? $"{Case.NameOf(Now.Person)}  ·  {heading}" : heading;
+            _detailLabels.text = selected ? _labels.GetLocalizedString() : "";
+            _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
+            _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
+            _note.text = selected ? Case.NoteOf(Now.Person) : "";
+            _toggleExclusion.interactable = Usable && selected;
+            _excludeLabel.text = (excluded ? _restore : _exclude).GetLocalizedString();
             _submit.gameObject.SetActive(!DayOver);
             _finishDay.SetActive(DayOver);
-            _submit.interactable = usable && Now.Person != NONE && !IsClosed(Now.Person) && _messenger.AutopsyReceived;
-            // 찾은 사람을 모두 고를 수 없으면 조건을 바꾸라는 안내가 앞선다.
-            bool nobody = !Busy && !Confirmed && Now.Found.Count > 0 && Now.Found.TrueForAll(IsClosed);
-            LocalizedString message = nobody ? _textIdentityNobody : Now.Message ?? _textIdentityGuide;
-            _status.color = message == _textIdentityNobody || message == _textIdentityWrong ? _wrongText : Color.black;
-            _status.text = _awaitingHandover ? "" : string.Format(message.GetLocalizedString(), Confirmed ? OwnerName : Case.JobCount.ToString());
+            _submit.interactable = CanSubmit;
+            _status.color = Now.Message == _textIdentityWrong ? _wrongText : Color.black;
+            _status.text = excluded || Now.Message == null ? "" :
+                string.Format(Now.Message.GetLocalizedString(), Confirmed ? OwnerName : Case.JobCount.ToString());
         }
     }
 }

@@ -1665,10 +1665,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 4058938023492792366}
     - target: {fileID: 5771430903238378926, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
-      propertyPath: _photos
-      value: 
-      objectReference: {fileID: 4058938023492792366}
-    - target: {fileID: 5771430903238378926, guid: 8a3894c5ca192f34bba5e6db76dd1c85, type: 3}
       propertyPath: _dayTransition
       value: 
       objectReference: {fileID: 4496435625179520793}
