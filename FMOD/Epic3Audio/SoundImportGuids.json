@@ -4841,6 +4841,94 @@
             "_guid": "{6e7d7295-70d7-4f73-85f9-c34c07a06028}"
         },
         {
+            "_key": "SFX/SurveyWrite:audiofile",
+            "_guid": "{bb8cb444-80a8-423b-a998-7b1a92b733f6}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:autoprops",
+            "_guid": "{f4195f69-94c9-459a-9be3-f6c54194b123}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:event",
+            "_guid": "{710b2e93-45f8-460d-835c-ca7b43dcb814}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:grouptrack",
+            "_guid": "{46264e8e-c1d1-4c2b-8da5-5baa56190dfb}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:in_chain",
+            "_guid": "{9acfdd15-f9cd-4a99-8fe2-d85dac180bcb}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:in_fader",
+            "_guid": "{08dbd91f-a594-488e-ad24-f870054092cd}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:in_panner",
+            "_guid": "{b0660e8b-3153-459a-b6ba-990f7c72cf37}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:loopregion",
+            "_guid": "{f138841f-ae80-4bfc-b93c-7e3749d98455}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:markertrack",
+            "_guid": "{5706172d-4c83-464e-b290-96be41584999}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mastertrack",
+            "_guid": "{96d24f4a-e601-4ba0-8a23-4b36cbcab459}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mg_chain",
+            "_guid": "{292919d0-0ea3-4504-8550-103d5438ec6c}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mg_fader",
+            "_guid": "{c14772e7-8b6e-476a-9d79-25812313b01b}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mg_panner",
+            "_guid": "{90491acd-f012-4759-9072-a6ddbaccf26c}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mixer",
+            "_guid": "{ea2881be-4341-4c77-a6f2-ea575aa01c42}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mixergroup",
+            "_guid": "{ca5e09a0-3cd5-47f5-af8b-ff2e08c8ed6b}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mixerinput",
+            "_guid": "{d3d08e83-92bb-4516-9034-c781dd12c9dd}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mixermaster",
+            "_guid": "{d72dccac-bcd7-49a2-a944-4374ab230161}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mm_chain",
+            "_guid": "{c0e7380a-3a00-4cf1-8350-98d4fde72656}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mm_fader",
+            "_guid": "{e1c4039f-72a4-4f3e-bc8c-8c4bd3bed5c1}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:mm_panner",
+            "_guid": "{0094a548-d991-4d1e-9a4c-6476249dc9c1}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:sound",
+            "_guid": "{6d162125-44ac-4d85-a735-e63c4b402843}"
+        },
+        {
+            "_key": "SFX/SurveyWrite:timeline",
+            "_guid": "{055bf487-1844-4c31-aa7c-f3dddf44b560}"
+        },
+        {
             "_key": "UI/ChatArrive:audiofile",
             "_guid": "{a4bee85f-c484-4133-a595-8eda7a9271c6}"
         },
@@ -5279,6 +5367,94 @@
         {
             "_key": "UI/DeskMouse:timeline",
             "_guid": "{5a58e63a-1e75-4c71-a91e-a6b38df185d4}"
+        },
+        {
+            "_key": "UI/IdentityPress:audiofile",
+            "_guid": "{72dc667f-e15f-4f47-b674-0ce7d240b491}"
+        },
+        {
+            "_key": "UI/IdentityPress:autoprops",
+            "_guid": "{e5a9017e-96d6-49b5-b988-3c47c6cb9db9}"
+        },
+        {
+            "_key": "UI/IdentityPress:event",
+            "_guid": "{312b373c-5ab4-49f0-bdff-14b6e4f2cdbb}"
+        },
+        {
+            "_key": "UI/IdentityPress:grouptrack",
+            "_guid": "{d62c56c6-05ea-4cd4-88b0-174753cc83c2}"
+        },
+        {
+            "_key": "UI/IdentityPress:in_chain",
+            "_guid": "{fedf059b-0d44-42ec-a3a6-821d803af480}"
+        },
+        {
+            "_key": "UI/IdentityPress:in_fader",
+            "_guid": "{c949fe37-ca02-433f-b07d-3249c1b00770}"
+        },
+        {
+            "_key": "UI/IdentityPress:in_panner",
+            "_guid": "{0b3c1789-81d6-4ffb-a8bb-fcf80da32636}"
+        },
+        {
+            "_key": "UI/IdentityPress:loopregion",
+            "_guid": "{2bafc60d-8a2e-44b3-afe3-163dd8c10d94}"
+        },
+        {
+            "_key": "UI/IdentityPress:markertrack",
+            "_guid": "{4b9c757e-d462-46b7-8c58-dbe103d4709d}"
+        },
+        {
+            "_key": "UI/IdentityPress:mastertrack",
+            "_guid": "{5e40ae91-bd1a-436e-b863-89c9a7455da5}"
+        },
+        {
+            "_key": "UI/IdentityPress:mg_chain",
+            "_guid": "{3501324d-4c81-4473-b976-fac89bdf27df}"
+        },
+        {
+            "_key": "UI/IdentityPress:mg_fader",
+            "_guid": "{cd26174b-e4e9-477e-b8fd-c8bbcfb486f7}"
+        },
+        {
+            "_key": "UI/IdentityPress:mg_panner",
+            "_guid": "{ecce89d6-fbf9-41fa-9b98-9b37d05b9a3d}"
+        },
+        {
+            "_key": "UI/IdentityPress:mixer",
+            "_guid": "{b84f08fc-eb94-4c74-82df-f824bb3f1216}"
+        },
+        {
+            "_key": "UI/IdentityPress:mixergroup",
+            "_guid": "{1dfc3849-13e7-4f20-ba91-3a62f037964c}"
+        },
+        {
+            "_key": "UI/IdentityPress:mixerinput",
+            "_guid": "{8122ddd2-f6c8-4b1f-bea7-764f1c01ab40}"
+        },
+        {
+            "_key": "UI/IdentityPress:mixermaster",
+            "_guid": "{0fb1a205-be73-4cb1-adfc-fcae3785ca4f}"
+        },
+        {
+            "_key": "UI/IdentityPress:mm_chain",
+            "_guid": "{8589f51e-6730-4545-a709-7162f8ec4d14}"
+        },
+        {
+            "_key": "UI/IdentityPress:mm_fader",
+            "_guid": "{66e0950a-c54c-4586-ae4d-d6a063eb5ce4}"
+        },
+        {
+            "_key": "UI/IdentityPress:mm_panner",
+            "_guid": "{34ced264-1a79-493a-b59c-6088a173ef05}"
+        },
+        {
+            "_key": "UI/IdentityPress:sound",
+            "_guid": "{70080fb9-523e-4523-b9d6-767af9e9da8c}"
+        },
+        {
+            "_key": "UI/IdentityPress:timeline",
+            "_guid": "{5efd17e8-9d39-44a0-9bf0-f7aecffdf884}"
         },
         {
             "_key": "UI/LookupDone:audiofile",

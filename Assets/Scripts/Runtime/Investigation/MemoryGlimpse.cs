@@ -18,6 +18,7 @@ namespace EyeMaze
         private static readonly int Blur = Shader.PropertyToID("_Blur");
         private static readonly int Glare = Shader.PropertyToID("_Glare");
         private const float LONGEST_STEP = .05f;
+        private const int NO_LINE = -1;
 
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textGlimpseSkip;
@@ -89,6 +90,9 @@ namespace EyeMaze
         private float _surveyAt;
         private float _surveySeconds;
         private int _surveyShown;
+        // 지금 적히는 조사 글의 줄과 적는 소리가 나고 있는 줄
+        private int _surveyLine = NO_LINE;
+        private int _soundedLine = NO_LINE;
         private float _elapsed;
         private bool _leaving;
         private float _left;
@@ -122,8 +126,12 @@ namespace EyeMaze
             Destroy(_rimTexture);
         }
 
-        // 어떻게 닫히든 바탕 소리가 작은 채로 남지 않게 한다.
-        void OnDisable() => GameSound.HushLoops(1f, _soundReturnSeconds);
+        // 어떻게 닫히든 바탕 소리가 작은 채로, 적는 소리가 켜진 채로 남지 않게 한다.
+        void OnDisable()
+        {
+            GameSound.HushLoops(1f, _soundReturnSeconds);
+            SoundWriting(NO_LINE);
+        }
 
         void Update()
         {
@@ -192,6 +200,7 @@ namespace EyeMaze
             _leftDark = _dark.color.a;
             // 글이 다 나오기 전에 넘기면 나온 글자까지만 남긴 채 사라지게 한다.
             _survey.maxVisibleCharacters = _surveyShown;
+            SoundWriting(NO_LINE);
         }
 
         /// <summary>연출을 끝내고 화면에서 감춘다.</summary>
@@ -211,6 +220,7 @@ namespace EyeMaze
             ShowGaze();
             _survey.alpha = 1f;
             SoakSurvey(_elapsed - _surveyAt);
+            SoundWriting(_surveyLine);
             // 새 안내가 떠오르는 동안 전체를 밝히고 그 밝기로 둔다.
             _hint.color = Color.Lerp(_hintWaiting, _hintReady, HintArrived(_elapsed - ReadyAt));
             ShowHint();
@@ -350,7 +360,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>조사 글이 나오기 시작한 뒤 elapsed초가 지났을 때의 글자를 왼쪽부터 옅게 스며 나오게 그리고, 나온 글자 수를 _surveyShown에 저장한다. 글이 모두 진해지기까지 걸리는 시간을 반환한다.</summary>
+        /// <summary>조사 글이 나오기 시작한 뒤 elapsed초가 지났을 때의 글자를 왼쪽부터 옅게 스며 나오게 그리고, 나온 글자 수를 _surveyShown에, 지금 적히는 줄을 _surveyLine에 저장한다. 글이 모두 진해지기까지 걸리는 시간을 반환한다.</summary>
         private float SoakSurvey(float elapsed)
         {
             TMP_TextInfo info = _survey.textInfo;
@@ -358,17 +368,32 @@ namespace EyeMaze
             _survey.ForceMeshUpdate();
             float at = 0f;
             _surveyShown = 0;
+            _surveyLine = NO_LINE;
             for (int i = 0; i < info.characterCount; i++)
             {
                 TMP_CharacterInfo letter = info.characterInfo[i];
                 if (i > 0 && letter.lineNumber != info.characterInfo[i - 1].lineNumber) at += _surveyLinePause;
-                if (elapsed > at) _surveyShown = i + 1;
+                if (elapsed > at)
+                {
+                    _surveyShown = i + 1;
+                    // 줄 사이에 쉬는 동안과 다 적힌 뒤에는 적히는 줄이 없다.
+                    _surveyLine = elapsed <= at + _surveyLetterSeconds ? letter.lineNumber : NO_LINE;
+                }
                 float alpha = Mathf.SmoothStep(0f, 1f, (elapsed - at) / _surveySoakSeconds);
                 at += _surveyLetterSeconds;
                 FadeLetter(info, letter, alpha);
             }
             _survey.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
             return at + _surveySoakSeconds;
+        }
+
+        /// <summary>조사 글의 line번째 줄이 적히기 시작하면 적는 소리를 내고, 그 줄이 끝나거나 다른 줄로 넘어가면 끊는다. 소리를 내고 있는 줄을 _soundedLine에 저장한다.</summary>
+        private void SoundWriting(int line)
+        {
+            if (line == _soundedLine) return;
+            if (_soundedLine != NO_LINE) GameSound.Stop(SoundCue.SurveyWrite);
+            if (line != NO_LINE) GameSound.Play(SoundCue.SurveyWrite);
+            _soundedLine = line;
         }
 
         /// <summary>그림 graphic의 불투명도만 alpha로 바꾼다.</summary>

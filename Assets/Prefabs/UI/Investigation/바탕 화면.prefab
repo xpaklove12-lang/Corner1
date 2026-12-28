@@ -7308,6 +7308,7 @@ MonoBehaviour:
   _window: {fileID: 2829774990903688626}
   _minimumSize: {x: 680, y: 360}
   _content: {fileID: 0}
+  _forReading: 1
   _inside: 5
   _corner: 18
   _grip: 22
@@ -11831,6 +11832,8 @@ MonoBehaviour:
   _autoCompare: 1
   _iconWidth: 100
   _gap: 12
+  _leftShare: 0.545
+  _mostWindows: 4
 --- !u!1 &6186595554622613412
 GameObject:
   m_ObjectHideFlags: 0

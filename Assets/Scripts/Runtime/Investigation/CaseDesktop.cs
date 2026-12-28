@@ -314,10 +314,16 @@ namespace EyeMaze
             _comparison.Toggle();
         }
 
-        /// <summary>창 window를 맨 앞으로 옮기고 새로 보이는 창일 때만 비교 배치를 갱신한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
+        /// <summary>창 window를 맨 앞으로 옮기고 새로 보이는 창일 때만 비교 배치를 갱신한다. 함께 보일 수를 넘으면 가장 오래 앞에 오지 않은 창을 최소화한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
             bool alreadyShown = _shown.Remove(window);
+            // 앞에 온 순서대로 쌓여 있어 맨 앞 칸이 가장 오래 쓰지 않은 창이다.
+            if (!alreadyShown && _shown.Count >= _comparison.MostWindows)
+            {
+                _shown[0].Minimize();
+                _shown.RemoveAt(0);
+            }
             _shown.Add(window);
             if (!alreadyShown) _comparison.WindowCountChanged(_shown.Count, opened: true);
             window.transform.SetAsLastSibling();
