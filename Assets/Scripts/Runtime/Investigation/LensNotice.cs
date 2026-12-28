@@ -5,7 +5,7 @@ namespace EyeMaze
     /// <summary>판독할 수정체가 없을 때 조리개가 열리는 만큼 렌즈 안의 글과 다이얼의 불을 함께 밝힌다.</summary>
     internal sealed class LensNotice : MonoBehaviour
     {
-        private static readonly int EMISSION = Shader.PropertyToID("_EmissionTint");
+        private static readonly int EMISSION = Shader.PropertyToID("_EmissionColor");
 
         [Header("렌즈 안의 글")]
         [SerializeField] private CanvasGroup _group;
