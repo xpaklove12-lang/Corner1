@@ -2,17 +2,14 @@ using System;
 
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.Localization;
 using UnityEngine.UI;
 using UnityEngine.Video;
-
-using TMPro;
 
 namespace EyeMaze
 {
     /// <summary>
     /// 지도에서 수사관을 보낸 뒤 보고가 올 때 화면을 덮고 재생하는 짧은 캠코더 영상. 시신을 찾은 장면과 헛걸음 장면이 같이 쓴다.
-    /// 화면을 어둡게 한 뒤 고른 장소의 영상을 보이고, 끝나거나 Esc(패드 B)를 누르고 있으면 다시 밝아지며 닫힌다. 한 번 누르면 건너뛰는 방법을 잠깐 알려 준다.
+    /// 화면을 어둡게 한 뒤 고른 장소의 영상을 보이고, 끝나거나 Esc(패드 B)를 누르고 있으면 다시 밝아지며 닫힌다. 건너뛸 수 있는 동안 아이콘을 표시한다.
     /// 장면 동안에는 방에 깔린 소리를 가라앉히고 그 장소의 현장 소리를 낸다.
     /// </summary>
     // 장면에 가려진 방과 컴퓨터보다 먼저 실행해 그쪽의 마우스와 키 입력을 막는다.
@@ -71,14 +68,7 @@ namespace EyeMaze
         [SerializeField, Min(0.1f)] private float _skipHoldSeconds = 1f;
 
         [Header("건너뛰기 안내")]
-        [Tooltip("안내 전체. 처음에는 꺼 두고 Esc나 패드 B를 누르면 켠다")]
-        [SerializeField] private GameObject _hint;
-        [Tooltip("안내 글을 넣을 칸")]
-        [SerializeField] private TMP_Text _hintLabel;
-        [Tooltip("안내 글")]
-        [SerializeField] private LocalizedString _hintText;
-        [Tooltip("키를 뗀 뒤 안내가 남아 있는 시간(초)")]
-        [SerializeField, Min(0f)] private float _hintSeconds = 2f;
+        [SerializeField] private SkipIndicator _hint;
 
         private Phase _phase;
         // 지금 재생하는 장소. 장소에 맞는 영상이 없으면 비어 있다.
@@ -86,8 +76,6 @@ namespace EyeMaze
         // 지금 단계에 들어온 뒤 지난 시간과 밝아지기 시작할 때의 진하기
         private float _time;
         private float _returnFrom;
-        private float _held;
-        private float _hintLeft;
         // 옵션 창이 열려 영상과 현장 소리를 멈춰 둔 상태인지
         private bool _paused;
         // 게임 창을 벗어난 시간
@@ -122,7 +110,7 @@ namespace EyeMaze
             }
             if (hold) return;
             _time += dt;
-            if (_phase != Phase.Return && ReadSkip(dt))
+            if (_phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds))
             {
                 StopSound();
                 Enter(Phase.Return);
@@ -185,9 +173,7 @@ namespace EyeMaze
             // 화면이 어두워지는 동안 영상을 미리 불러온다.
             _player.clip = _place.Video;
             _player.Prepare();
-            _held = 0f;
-            _hintLeft = 0f;
-            _hintLabel.text = _hintText.GetLocalizedString();
+            _hint.Show();
             _paused = false;
             _awayTime.Clear();
             _group.alpha = 0f;
@@ -221,7 +207,7 @@ namespace EyeMaze
             else if (next == Phase.Return)
             {
                 _player.Pause();
-                _hint.SetActive(false);
+                _hint.gameObject.SetActive(false);
                 _returnFrom = _group.alpha;
                 GameSound.HushLoops(1f, _returnSeconds);
             }
@@ -284,17 +270,5 @@ namespace EyeMaze
             _screen.enabled = true;
         }
 
-        /// <summary>
-        /// Esc나 패드 B를 정해 둔 시간만큼 누르고 있었는지 읽는다.
-        /// dt와 키보드, 패드 입력, _skipHoldSeconds를 사용하며, _held를 바꾸고 건너뛸지를 돌려준다.
-        /// </summary>
-        private bool ReadSkip(float dt)
-        {
-            bool holding = GameInputManager.SkipHeld;
-            _held = holding ? _held + dt : 0f;
-            _hintLeft = holding ? _hintSeconds : _hintLeft - dt;
-            _hint.SetActive(_hintLeft > 0f);
-            return _held >= _skipHoldSeconds;
-        }
     }
 }

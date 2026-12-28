@@ -43,6 +43,7 @@ namespace EyeMaze
         /// </summary>
         private void LoadNext(float fromFade)
         {
+            _skip.enabled = false;
             PlayMetrics.PrologueEnd();
             _transition.BeginLoad(_nextScene, fromFade, false);
         }

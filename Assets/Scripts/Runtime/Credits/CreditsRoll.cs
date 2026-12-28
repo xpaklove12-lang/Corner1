@@ -301,7 +301,11 @@ namespace EyeMaze
             foreach (Ambience ambience in _ambiences)
                 if (Passed(ambience.Stop)) GameSound.StopLoop(ambience.Loop, _ambienceFadeSeconds);
             if (Passed(_alertTime)) GameSound.Play(SoundCue.ChatArrive);
-            if (Passed(_cutTime)) StopAmbiences(0f);
+            if (Passed(_cutTime))
+            {
+                _skip.enabled = false;
+                StopAmbiences(0f);
+            }
         }
 
         /// <summary>크레딧을 그만 보고 나가기 시작한다. 등의 소리와 _leaveSeconds를 사용하며, _leaving을 바꾸고 나던 소리를 멈춘다.</summary>
