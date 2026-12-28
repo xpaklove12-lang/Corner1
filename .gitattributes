@@ -60,6 +60,7 @@ Assets/Resources/Sound/SoundSettings.asset text merge=text
 *.obj  binary
 *.blend binary
 *.mp4  binary
+*.webm binary
 *.mov  binary
 *.dll  binary
 *.so   binary

@@ -1,6 +1,6 @@
 # 옵토그래퍼와 수사 단말
 
-접두어 `CASE` · 다음 번호 `CASE-62`
+접두어 `CASE` · 다음 번호 `CASE-64`
 
 왼쪽 옵토그래퍼로 눈 퍼즐을 풀면 오른쪽 컴퓨터가 사진을 받는다. 사진으로 시신이 있는 곳을 찾고, 눈과 시신의 단서를 합쳐 눈 주인의 신원을 밝힌다. 메신저와 사진, 지도, 신원 확인은 컴퓨터에서만 한다.
 
@@ -153,6 +153,15 @@ flowchart TD
 - 어두워질 때부터 장면이 끝날 때까지 Esc를 누르고 있으면 보고로 건너뛴다.
 - 장면이 아직 없는 장소(3일차)는 장면 없이 바로 현장 보고가 도착한다.
 - 고른 곳에 시신이 있으면 장면 끝에서 비닐에 싸인 시신을 찾고, 지도에 발견 구역이 남고 수사사진은 기존 사진과 조사 글을 유지한다. 그 뒤로 파견 위치는 바뀌지 않는다.
+
+### 캠코더로 찍은 현장 영상 (CASE-63)
+
+수사팀을 보내면 나오는 장면은 현장에서 캠코더로 찍은 것을 다시 돌려 보는 화면이다. 시신을 찾은 장면과 헛걸음 장면이 모두 그렇다.
+
+- 화면은 옛 텔레비전처럼 가로세로 4 대 3이고 양옆은 검다. 어두운 곳에 잔잔한 잡티가 있다.
+- 왼쪽 위에 배터리, 재생 표시, 테이프가 돌아간 시간이 나온다. 시간은 장소마다 다른 값에서 시작해, 한 곳이 틀려 다른 곳을 보내도 같은 숫자가 나오지 않는다.
+- 오른쪽 아래에 그 사건의 날짜가 나온다. 첫째 날은 2002.01.11, 둘째 날은 2002.01.12다.
+- 영상이 나오는 동안 뒤에 가려진 방과 컴퓨터는 마우스와 키에 반응하지 않는다. 수사 단말기와 옵토그래퍼의 안내가 뜨지 않고, 옵션 창도 열리지 않는다.
 
 ### 출동 전 번복 (CASE-18)
 
@@ -406,7 +415,7 @@ flowchart TD
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 수사 지도, 수색 후보, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
 - 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `수색 후보 창`에서 따로 편집한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
-- `시신 발견 장면`과 `헛걸음 장면`을 단독으로 열면 각 그림에서 한 프레임이 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 출동 결과가 나오면 각 장면은 첫 프레임부터 재생된다. 장소 번호마다 쓸 그림과 소리, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 번호에 맞는 그림이 없으면 기본 그림을 쓴다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
+- `시신 발견 장면`과 `헛걸음 장면`은 장소마다 동영상 하나를 튼다. 영상은 재생할 때만 불러오므로 프리팹을 단독으로 열면 검은 화면만 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 장소 번호마다 쓸 영상과 소리, 앞쪽 검은 화면의 길이, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 영상에는 소리가 없고 소리는 따로 낸다. 번호에 맞는 영상이 없으면 장면을 재생하지 않는다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
 - `수사 제외 장면`은 `수사관 컴퓨터`에서 게임오버 창 바로 위에 놓는다. 그래야 검은 화면이 걷히며 게임오버 창이 드러난다. 읽을 시간과 어두워지는 시간, 사무실 소리가 줄어드는 정도는 `RemovalCutscene`에서 정한다. 그림과 데이터는 `Assets/Arts/Investigation/Removed/`에 있다. `CaseTaken`은 겉장의 번호 칸을 비워 둔 그림판, `CaseDigits`는 번호를 만드는 숫자 그림, `RemovedFileTrack`은 장마다 번호 칸의 네 모서리다. 그림판을 다시 만들면 `RemovedFileTrack`도 같은 장 수로 다시 만든다. 사건 번호에는 숫자와 붙임표만 쓴다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `Opto`에 장비 메시와 재질, `Seoul`에 창밖 야경이 있다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
 - 착석, 장비 근접, 모니터 근접, 렌즈 정면 위치를 씬에서 조절한다. 모니터와 렌즈는 실제 표시부의 크기에 맞춰 클릭 영역이 이동한다. 수사관 컴퓨터의 바탕 화면에는 메신저, 문서, 사진 창과 작업 표시줄이 있다. 수정체 수신 시간은 메신저창 프리팹의 CaseHandover에서 설정한다. 인계와 파견 대사는 `Game 표`에 있다.
@@ -483,3 +492,4 @@ flowchart TD
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |
+| CASE-63 | `FoundCutscene.ShowVideo`, `FoundCutscene.Hold` |
