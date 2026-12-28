@@ -37,6 +37,8 @@ namespace EyeMaze
         }
 
         [Header("현지화 문구")]
+        [Tooltip("창 제목. {0}에 작업 표시줄의 짧은 이름이 들어간다")]
+        [SerializeField] private LocalizedString _textBelongingsTitle;
         [SerializeField] private LocalizedString _textBelongingsFront;
         [SerializeField] private LocalizedString _textBelongingsBack;
 
@@ -110,7 +112,7 @@ namespace EyeMaze
         private void Refresh()
         {
             CaseDay.Belonging[] items = Case.Belongings;
-            _title.text = ShortName;
+            _title.text = _textBelongingsTitle.GetLocalizedString(ShortName);
             for (int i = 0; i < _slots.Length; i++)
             {
                 if (!_listHidden && i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);

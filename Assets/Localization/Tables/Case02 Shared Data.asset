@@ -123,10 +123,6 @@ MonoBehaviour:
     m_Key: day2.case.identity.body3
     m_Metadata:
       m_Items: []
-  - m_Id: 193686530797573
-    m_Key: day2.case.identity.body4
-    m_Metadata:
-      m_Items: []
   - m_Id: 194586624241664
     m_Key: day2.case.roster.job0
     m_Metadata:

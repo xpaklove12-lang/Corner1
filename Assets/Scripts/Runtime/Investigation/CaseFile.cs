@@ -6,8 +6,7 @@ namespace EyeMaze
         internal const string PROFILE = "case.profile";
         internal const string AUTOPSY = "case.autopsy";
         internal const string BELONGINGS = "case.belongings";
-        internal const string SENT = "case.sent";
-        internal const string INBOX = "case.inbox";
+        internal const string MESSAGES = "case.messages";
         internal const string WANTED = "case.wanted";
 
         private readonly bool _numbered;
@@ -18,7 +17,15 @@ namespace EyeMaze
         internal string Id { get; }
         /// <summary>사건별 검안 파일 또는 소지품인지. 같은 곳에서 발견한 소지품은 그날의 눈이 함께 쓴다.</summary>
         internal bool OwnedByCase => Id == AUTOPSY || (Id == BELONGINGS && !Case.SharedMap);
-        internal string Name => (_numbered && OwnedByCase ? Case.Number + "_" : "") + FileText;
+        /// <summary>첨부와 목록, 창 제목에 적는 이름. 여러 사람의 검안 정보는 작업 표시줄과 같게 사건 번호만 적는다.</summary>
+        internal string Name
+        {
+            get
+            {
+                if (!_numbered || !OwnedByCase) return FileText;
+                return Id == AUTOPSY ? Case.Number + System.IO.Path.GetExtension(FileText) : Case.Number + "_" + FileText;
+            }
+        }
         /// <summary>작업 표시줄의 짧은 이름. 여러 사람의 검안 정보는 사건 번호 전체로 구분한다.</summary>
         internal string ShortName
         {
