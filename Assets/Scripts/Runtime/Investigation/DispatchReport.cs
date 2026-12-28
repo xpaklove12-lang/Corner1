@@ -84,9 +84,9 @@ namespace EyeMaze
             _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : Line(_reader.Day.BeforeDispatch);
         }
 
-        void Update()
+        /// <summary>단말에서 출동과 현장 수색을 진행하고 보고 창이 보일 때만 답장 입력을 받는다.</summary>
+        internal void Tick()
         {
-            if (OptionsWindow.BlocksInput) return;
             if (_step == Step.Search)
             {
                 if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();
@@ -98,7 +98,7 @@ namespace EyeMaze
                 if (_departLeft <= 0f) Search();
                 return;
             }
-            if (_handledFrame == Time.frameCount) return;
+            if (!isActiveAndEnabled || _handledFrame == Time.frameCount) return;
             // 대화 중에도 다른 창을 볼 수 있으므로 내부망 창이 맨 앞일 때만 Enter를 받는다.
             bool enter = _messenger.InFront && GameInputManager.TryConsumeConfirm();
             if (enter && _messenger.RevealIncoming())

@@ -413,7 +413,7 @@ namespace EyeMaze
         /// <summary>수사로 전환할 때 인계가 끝난 메신저 창과 작업 단추를 함께 닫는다.</summary>
         private void CloseMessengerForInvestigation()
         {
-            if (!_handover.Pending && _messengerWindow.IsOpen) Hide(_messengerWindow, true);
+            if (!_handover.Pending && !_messenger.InBriefing && _messengerWindow.IsOpen) Hide(_messengerWindow, true);
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>

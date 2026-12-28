@@ -226,9 +226,10 @@ namespace EyeMaze
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
         private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !InBriefing;
 
-        /// <summary>첫 연락을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
+        /// <summary>단말이 동작하는 동안 메신저를 접어도 연락과 출동 진행을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            if (InBriefing) _report.Tick();
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();

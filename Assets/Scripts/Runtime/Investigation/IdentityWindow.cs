@@ -354,7 +354,9 @@ namespace EyeMaze
         private void EndMatch()
         {
             _matching = false;
-            Now.JobsReady = true;
+            // 같은 날의 명단은 한 번만 산출하고 검색 조건과 선택은 눈마다 따로 둔다.
+            for (int i = 0; i < _calendar.CaseCount; i++)
+                _inquiries.Of(_calendar.CaseAt(i)).JobsReady = true;
             Now.Message = _textIdentityJobs;
         }
 
