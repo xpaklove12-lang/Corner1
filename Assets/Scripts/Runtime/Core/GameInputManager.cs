@@ -30,6 +30,7 @@ namespace EyeMaze
         internal static bool PreviousChatPressed => Pressed(Key.LeftArrow);
 
         internal static bool ErasePressed => Pressed(Key.Backspace);
+        internal static bool EraseHeld => Held(Key.Backspace);
         internal static bool ResetPlatePressed => Pressed(Key.R);
         internal static bool TurnKeysHeld => Held(TURN_LEFT) || Held(TURN_RIGHT);
         internal static bool SelectInnerPressed => Pressed(Key.W) || Pressed(Key.UpArrow);
