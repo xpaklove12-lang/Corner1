@@ -14,8 +14,7 @@ namespace EyeMaze
         [SerializeField] private Image _titleBar;
         [Tooltip("창과 작업 단추에 같은 제목을 표시할 때만 연결한다")]
         [SerializeField] private TMP_Text _caption;
-        [SerializeField] private Sprite _frontTitle;
-        [SerializeField] private Sprite _backTitle;
+        private DesktopTitleBar _controls;
 
         [Header("작업 표시줄")]
         [SerializeField] private GameObject _task;
@@ -29,6 +28,13 @@ namespace EyeMaze
 
         /// <summary>작업 표시줄에서 이 창의 단추를 눌렀을 때 알린다.</summary>
         internal event Action<DesktopWindow> TaskPressed;
+
+        /// <summary>창이 열리기 전에 제목 표시줄의 조작부를 찾아 단말 desktop의 창 동작에 연결한다.</summary>
+        internal void Bind(CaseDesktop desktop)
+        {
+            _controls = _titleBar.GetComponent<DesktopTitleBar>();
+            _controls.Bind(desktop);
+        }
 
         /// <summary>작업 표시줄의 단추를 누르면 바탕 화면에 이 창을 알린다.</summary>
         public void PressTask() => TaskPressed?.Invoke(this);
@@ -70,9 +76,13 @@ namespace EyeMaze
         /// <summary>창을 숨기고 작업 단추는 남긴다.</summary>
         internal void Minimize() => gameObject.SetActive(false);
 
+        /// <summary>최대화한 창만 이전 크기로 되돌리고 제목 표시줄 그림도 복원한다.</summary>
+        internal void RestoreSize() => _controls.RestoreSize();
+
         /// <summary>창과 작업 단추를 모두 없앤다.</summary>
         internal void Close()
         {
+            RestoreSize();
             gameObject.SetActive(false);
             _task.SetActive(false);
         }
@@ -80,7 +90,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창인지 front에 따라 제목 줄의 색과 작업 단추의 눌린 모양을 바꾼다.</summary>
         internal void SetFront(bool front)
         {
-            _titleBar.sprite = front ? _frontTitle : _backTitle;
+            _titleBar.overrideSprite = front ? null : _controls.BackTitle;
             _taskFrame.sprite = front ? _pressedFrame : _raisedFrame;
         }
     }
