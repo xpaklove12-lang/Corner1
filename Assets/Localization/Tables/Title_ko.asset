@@ -105,9 +105,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 369289742151681
-    m_Localized: 'Made using FMOD Studio by
-
-      Firelight Technologies Pty Ltd.'
+    m_Localized: "Inside the Eyes was made with Unity\u00AE. Unity is a trademark or registered trademark of Unity Technologies.\nCopyright \u00A9 2005-2027 Unity Technologies. All rights reserved."
     m_Metadata:
       m_Items: []
   - m_Id: 387168801812480
