@@ -321,7 +321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -361,7 +361,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000055
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
@@ -393,7 +393,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000063
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000064
@@ -417,7 +417,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000069
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
@@ -425,7 +425,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -473,7 +473,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000083
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000084
@@ -481,7 +481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: Nothing of note.
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100
