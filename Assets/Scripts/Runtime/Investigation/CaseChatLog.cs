@@ -14,6 +14,7 @@ namespace EyeMaze
     public sealed class CaseChatLog : MonoBehaviour, IPointerClickHandler
     {
         private const int NO_FILE = -1;
+        private const string STAMP_LINK = "time";
 
         [Header("대화 기록")]
         [SerializeField] private ScrollRect _scroll;
@@ -23,6 +24,13 @@ namespace EyeMaze
         [SerializeField] private RectTransform _openArea;
         [SerializeField, Min(1f)] private float _cardHeight = 60f;
         [SerializeField, Min(0f)] private float _nameInset = 60f;
+        // 대화 위에 적는 시각의 모양을 정하는 설정 추가
+        [Header("대화 시각")]
+        [SerializeField] private ChatCardLayer _stampLine;
+        [SerializeField, Range(.5f, 1f), Tooltip("대화 글자에 대한 시각 글자의 크기")] private float _stampScale = .9f;
+        [SerializeField] private Color _stampColor = new Color(.36f, .36f, .4f, 1f);
+        [SerializeField, Min(1f), Tooltip("시각 줄의 위와 아래에 넣는 빈 줄의 글자 크기")] private float _stampGap = 3f;
+        private readonly List<float> _stamps = new List<float>();
         private readonly List<float> _centers = new List<float>();
         private readonly List<int> _files = new List<int>();
         private List<Func<string>> _lines;
@@ -123,6 +131,15 @@ namespace EyeMaze
         internal static string Incoming(string sender, string line) =>
             $"<align=left><color=#143F9B><mark=#DCEAFF90> {sender} </mark></color>   {line}</align>";
 
+        // 시각 줄을 대화 위에 넣는 메서드 추가
+        /// <summary>대화 한 줄 line의 위에 주고받은 시각 clock만 적은 줄을 더해 반환한다. 시각 오른쪽의 선은 PlaceCards가 이 줄에 맞춰 놓는다.</summary>
+        internal string Stamped(string line, string clock)
+        {
+            string gap = $"<size={Mathf.Max(1, Mathf.RoundToInt(_stampGap))}>\u200B</size>\n";
+            int size = Mathf.RoundToInt(_text.fontSize * _stampScale);
+            return $"{gap}<align=left> <link=\"{STAMP_LINK}\"><size={size}><color=#{ColorUtility.ToHtmlStringRGB(_stampColor)}>{clock}</color></size></link></align>\n{gap}{line}";
+        }
+
         /// <summary>답장 line의 입력 문자를 보존하고 이름 없이 오른쪽에 표시할 대화 한 줄을 반환한다.</summary>
         internal static string Outgoing(string line) =>
             $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}</color></align>";
@@ -155,22 +172,28 @@ namespace EyeMaze
             return NO_FILE;
         }
 
-        /// <summary>현재 본문의 링크별 실제 줄 위치를 읽어 첨부 그림과 클릭 영역을 같은 위치에 맞춘다.</summary>
+        /// <summary>현재 본문의 링크별 실제 줄 위치를 읽어 첨부 그림과 클릭 영역, 시각 옆의 선을 같은 위치에 맞춘다.</summary>
         private void PlaceCards()
         {
             _centers.Clear();
             _files.Clear();
+            _stamps.Clear();
             if (_cardLayers.Length == 0) return;
             _text.ForceMeshUpdate(true);
             TMP_TextInfo info = _text.textInfo;
             for (int i = 0; info.characterCount > 0 && i < info.linkCount; i++)
             {
                 TMP_LinkInfo link = info.linkInfo[i];
-                if (link.linkTextLength == 0 || !int.TryParse(link.GetLinkID(), out int file)) continue;
+                if (link.linkTextLength == 0) continue;
                 TMP_CharacterInfo character = info.characterInfo[link.linkTextfirstCharacterIndex + link.linkTextLength - 1];
-                _centers.Add(_text.rectTransform.rect.yMax - (character.ascender + character.descender) * 0.5f);
+                float center = _text.rectTransform.rect.yMax - (character.ascender + character.descender) * 0.5f;
+                // 시각 줄에는 첨부 그림 대신 선을 놓는다.
+                if (link.GetLinkID() == STAMP_LINK) _stamps.Add(center);
+                if (!int.TryParse(link.GetLinkID(), out int file)) continue;
+                _centers.Add(center);
                 _files.Add(file);
             }
+            _stampLine.Place(_stamps);
             foreach (ChatCardLayer layer in _cardLayers) layer.Place(_centers);
         }
 
