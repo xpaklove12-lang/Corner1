@@ -50,30 +50,9 @@ namespace EyeMaze
 
         [SerializeField] private List<Edit> _edits = new List<Edit>();
         private Vector2 _scroll;
-        private readonly Dictionary<long, CaseDay> _owners = new Dictionary<long, CaseDay>();
 
         internal int Count => _edits.Count;
-
-        /// <summary>사건 목록 days에서 각 문구를 참조하는 사건을 모으고 여러 사건이 함께 쓰는 문구는 공용으로 표시한다.</summary>
-        internal void ReadOwners(CaseDay[] days)
-        {
-            _owners.Clear();
-            foreach (CaseDay day in days)
-            {
-                using var asset = new SerializedObject(day);
-                using var property = asset.GetIterator();
-                while (property.Next(true))
-                {
-                    if (property.name != "m_KeyId" || property.longValue == 0) continue;
-                    long id = property.longValue;
-                    _owners[id] = _owners.TryGetValue(id, out CaseDay owner) && owner != day ? null : day;
-                }
-            }
-        }
-
-        /// <summary>문구 id가 한 사건에 속하면 그 사건을, 공용 문구이면 미리보기에서 선택한 selected를 반환한다.</summary>
-        internal CaseDay Owner(long id, CaseDay selected) =>
-            _owners.TryGetValue(id, out CaseDay owner) && owner != null ? owner : selected;
+        internal Action<string, Action> Record { get; set; }
 
         /// <summary>사건 day의 대사 지점 cue 또는 기본 단계 stage의 시각을 초안 우선으로 반환한다.</summary>
         internal DateTime Value(CaseDay day, CaseStage stage = CaseStage.Start, string cue = null)
@@ -205,14 +184,17 @@ namespace EyeMaze
                 "연결한 동작을 실행할 때부터 적용됩니다. 이미 지난 시각은 건너뜁니다. 전체 저장(Ctrl+S)으로 저장하세요.", MessageType.Info);
         }
 
-        /// <summary>사건 day의 새 시작 일시 value와 시간표 schedule을 저장하고 기존 값과 같으면 초안을 제거한다.</summary>
+        /// <summary>사건 day의 새 시작 일시 value와 시간표 schedule, 대사 노드 nodes를 되돌릴 수 있게 초안에 넣고 저장값과 같으면 초안을 제거한다.</summary>
         private void Set(CaseDay day, DateTime value, CaseSchedule schedule, IReadOnlyList<CaseClockNode> nodes = null)
         {
             Edit old = _edits.Find(e => e.Day == day);
             nodes ??= old?.Nodes ?? day.ClockNodes;
-            _edits.Remove(old);
-            if (value != day.StartTime || !schedule.Equals(day.Schedule) || !nodes.SequenceEqual(day.ClockNodes))
-                _edits.Add(new Edit(day, value, schedule, old, nodes));
+            Record("사건 시간 수정", () =>
+            {
+                _edits.Remove(old);
+                if (value != day.StartTime || !schedule.Equals(day.Schedule) || !nodes.SequenceEqual(day.ClockNodes))
+                    _edits.Add(new Edit(day, value, schedule, old, nodes));
+            });
         }
 
         /// <summary>저장 전 외부 변경과 game의 대사 갈래별 시각 순서를 살펴보고 첫 오류를 반환한다.</summary>
@@ -336,6 +318,8 @@ namespace EyeMaze
         {
             GUILayout.Label(day.Number + "   ·   수사 진행 일시", EditorStyles.boldLabel);
             GUILayout.Label("자정을 넘기면 다음 날짜를 입력하세요. 시계를 유지하려면 앞 단계와 같은 날짜와 시간을 입력하세요.", EditorStyles.miniLabel);
+            // 게임 시계와 이 시각의 관계를 알리는 안내 추가
+            GUILayout.Label("판독과 출동에 걸리는 시간만 더한 시각입니다. 게임에서는 여기에 플레이한 시간이 더해져 더 늦어집니다.", EditorStyles.miniLabel);
             for (CaseStage stage = CaseStage.FirstReading; stage <= CaseStage.AutopsyReceived; stage++)
             {
                 using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))

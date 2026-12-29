@@ -26,20 +26,22 @@ MonoBehaviour:
     _firstReading:
       _dayOffset: 0
       _hour: 20
-      _minute: 16
+      _minute: 9
     _dispatch:
       _dayOffset: 0
       _hour: 20
-      _minute: 59
+      _minute: 31
     _discovery:
       _dayOffset: 0
       _hour: 21
-      _minute: 30
+      _minute: 2
     _autopsyReceived:
       _dayOffset: 0
       _hour: 21
-      _minute: 57
-  _photoGaps: 1f000000
+      _minute: 29
+  _photoGaps: 10000000
+  _endHour: 23
+  _endMinute: 46
   _clockNodes: []
   _date:
     m_TableReference:

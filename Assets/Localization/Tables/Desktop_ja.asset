@@ -19,15 +19,15 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196900128
-    m_Localized: "残り回数  <b>{0} / {1}</b>"
+    m_Localized: "\u6B8B\u308A\u56DE\u6570  <b>{0} / {1}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: "身体的特徴\n勤務先\n届出内容"
+    m_Localized: "\u8EAB\u4F53\u7684\u7279\u5FB4\n\u52E4\u52D9\u5148\n\u5C4A\u51FA\u4EBA\n\u5C4A\u51FA\u5185\u5BB9"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900120
-    m_Localized: "すべて"
+    m_Localized: "\u3059\u3079\u3066"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
@@ -35,35 +35,35 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
-    m_Localized: "リセット"
+    m_Localized: "\u30EA\u30BB\u30C3\u30C8"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900123
-    m_Localized: "候補から外す"
+    m_Localized: "\u5019\u88DC\u304B\u3089\u5916\u3059"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900124
-    m_Localized: "候補に戻す"
+    m_Localized: "\u5019\u88DC\u306B\u623B\u3059"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900125
-    m_Localized: "行方不明届"
+    m_Localized: "\u884C\u65B9\u4E0D\u660E\u5C4A"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900126
-    m_Localized: "名前を選ぶと行方不明届の内容が表示されます。"
+    m_Localized: "\u540D\u524D\u3092\u9078\u3076\u3068\u884C\u65B9\u4E0D\u660E\u5C4A\u306E\u5185\u5BB9\u304C\u8868\u793A\u3055\u308C\u307E\u3059\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800130
-    m_Localized: "写真の復元   {0} / {1}"
+    m_Localized: "\u5199\u771F\u306E\u5FA9\u5143   {0} / {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800100
-    m_Localized: "捜査地図"
+    m_Localized: "\u635C\u67FB\u5730\u56F3"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800101
-    m_Localized: "捜索候補"
+    m_Localized: "\u635C\u7D22\u5019\u88DC"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855477
@@ -220,7 +220,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: "遺体発見場所"
+    m_Localized: "\u907A\u4F53\u767A\u898B\u5834\u6240"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082

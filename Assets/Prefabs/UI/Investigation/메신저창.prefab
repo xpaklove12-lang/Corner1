@@ -431,6 +431,10 @@ MonoBehaviour:
   _openArea: {fileID: 6415494366615576202}
   _cardHeight: 60
   _nameInset: 64
+  _stampLine: {fileID: 8150667731355178830}
+  _stampScale: 0.9
+  _stampColor: {r: 0.36, g: 0.36, b: 0.4, a: 1}
+  _stampGap: 3
 --- !u!1 &1396927538939969951
 GameObject:
   m_ObjectHideFlags: 0
@@ -2416,6 +2420,95 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ChatCardLayer
   _height: 60
   _stretchToLines: 1
+--- !u!1 &6707049636912763956
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3038145880591648567}
+  - component: {fileID: 1784407598368842457}
+  - component: {fileID: 5533264974190129020}
+  - component: {fileID: 8150667731355178830}
+  m_Layer: 5
+  m_Name: "\uC2DC\uAC01 \uC606 \uC120"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &3038145880591648567
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6707049636912763956}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3179410099821825322}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 52, y: 0}
+  m_SizeDelta: {x: -131, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1784407598368842457
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6707049636912763956}
+  m_CullTransparentMesh: 1
+--- !u!114 &5533264974190129020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6707049636912763956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.62, g: 0.64, b: 0.7, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8150667731355178830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6707049636912763956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c434ea3b38bd44baafcaad1fe66f4d59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ChatCardLayer
+  _height: 1.5
 --- !u!1 &4407561415514499369
 GameObject:
   m_ObjectHideFlags: 0
@@ -3237,6 +3330,7 @@ RectTransform:
   - {fileID: 1136518485677062676}
   - {fileID: 3525449525646076007}
   - {fileID: 6415494366615576202}
+  - {fileID: 3038145880591648567}
   - {fileID: 7189150405591809403}
   m_Father: {fileID: 8149577261547408698}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4292,6 +4386,7 @@ MonoBehaviour:
   - {fileID: 2317964091814354128}
   _log: {fileID: 8131944915974886410}
   _input: {fileID: 1843012053203123625}
+  _stampMinutes: 5
   _blinkInterval: 0.55
   _blinkColor: {r: 0.76862746, g: 0.21568628, b: 0.05490196, a: 1}
   _handover: {fileID: 6852622839094824168}

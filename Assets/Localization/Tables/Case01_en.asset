@@ -19,59 +19,72 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196801000
-    m_Localized: "—"
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801001
-    m_Localized: "Construction site"
+    m_Localized: Construction site
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801002
-    m_Localized: "Auto shop"
+    m_Localized: Auto shop
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801003
-    m_Localized: "Middle school"
+    m_Localized: Middle school
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801004
-    m_Localized: "Shipyard"
+    m_Localized: Shipyard
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801005
-    m_Localized: "Bus depot"
+    m_Localized: Bus depot
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801006
-    m_Localized: "Ironworks"
+    m_Localized: Ironworks
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801007
-    m_Localized: "Academy"
+    m_Localized: Academy
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800200
-    m_Localized: "Rows of lockers"
+    m_Localized: Rows of lockers
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800201
-    m_Localized: "Lockers line both sides of the aisle.\n\nSeveral people could change here at once. Compare staffing levels at each site."
+    m_Localized: 'Lockers line both sides of the aisle.
+
+
+      Several people could
+      change here at once. Compare staffing levels at each site.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800202
-    m_Localized: "A boat on the crane"
+    m_Localized: A boat on the crane
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: "A boat hangs from a crane. The ground below is wet.\n\nIt may have just left the water. Check which riverside sites can lift boats ashore."
+    m_Localized: 'A boat hangs from a crane. The ground below is wet.
+
+
+      It
+      may have just left the water. Check which riverside sites can lift boats ashore.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
-    m_Localized: "Two gas cylinders"
+    m_Localized: Two gas cylinders
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800205
-    m_Localized: "Oxygen and acetylene cylinders stand side by side.\n\nThe gases are used together to cut or weld metal. Check the work listed for each site."
+    m_Localized: 'Oxygen and acetylene cylinders stand side by side.
+
+
+      The
+      gases are used together to cut or weld metal. Check the work listed for each
+      site.'
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
@@ -172,7 +185,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049769
-    m_Localized: "Lens 0111.opt"
+    m_Localized: Lens 0111.opt
     m_Metadata:
       m_Items: []
   - m_Id: 4095049770
@@ -192,7 +205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049778
-    m_Localized: "{0} / Open in Optographer"
+    m_Localized: '{0} / Open in Optographer'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049779
@@ -219,7 +232,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "Nothing of note. Landlord reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -227,7 +240,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: Truck driver. Arm tattoo. Wife reported.
+    m_Localized: Drives a truck.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -235,7 +248,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "Right knee surgery. Older sister reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -243,7 +256,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "Right knee surgery. Younger sister reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -251,7 +264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: "Back tattoo. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
@@ -259,7 +272,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: "Near retirement. Wife reported."
+    m_Localized: Close to retirement.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
@@ -267,7 +280,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "Shoulder surgery. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -275,7 +288,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "Right knee surgery. Son reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -283,7 +296,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: "Shoulder tattoo. Friend reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -291,7 +304,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "Hoist operator. Left middle fingertip missing. Daughter reported."
+    m_Localized: Operates the hoist that lifts boats ashore.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -299,7 +312,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: "Left knee surgery. Daughter reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -307,7 +320,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "Scar on forehead. Older brother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -315,7 +328,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: "Right knee surgery. Husband reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -323,7 +336,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "Burn scar on arm. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -331,7 +344,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "Right knee surgery. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -339,7 +352,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: "Math tutor. Right knee surgery. Father reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -347,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "Burn scar on neck. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -355,7 +368,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "Left knee surgery. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -363,7 +376,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "Scar on wrist. Son reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -371,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "Left knee surgery. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -379,7 +392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "Appendix removed. Older brother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -387,7 +400,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: "Taxi driver. Single by choice. Coworker reported."
+    m_Localized: Drives a taxi. Single by choice.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -395,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "Right index fingertip missing. Father reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -403,7 +416,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "Back surgery. Husband reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
@@ -481,15 +494,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619525
-    m_Localized: "Two gas cylinders stand side by side.\nOxygen and acetylene are mostly used together for metalwork."
+    m_Localized: 'Two gas cylinders stand side by side.
+
+      Oxygen and acetylene
+      are mostly used together for metalwork.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
-    m_Localized: "A boat hangs from a crane.\nThe floor is still wet, as if the boat was just lifted out of the water."
+    m_Localized: 'A boat hangs from a crane.
+
+      The floor is still wet, as if
+      the boat was just lifted out of the water.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: "Lockers stand packed along both sides of the changing room.\nThe victim seems to have worked alongside many coworkers."
+    m_Localized: 'Lockers stand packed along both sides of the changing room.
+
+      The
+      victim seems to have worked alongside many coworkers.'
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
@@ -501,23 +523,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 389062776958977
-    m_Localized: "{0} - Forensics"
+    m_Localized: '{0} - Forensics'
     m_Metadata:
       m_Items: []
   - m_Id: 188871687909376
-    m_Localized: "Items"
+    m_Localized: Items
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852416
-    m_Localized: "Items Report.rpt"
+    m_Localized: Items Report.rpt
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852417
-    m_Localized: "View front"
+    m_Localized: View front
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852418
-    m_Localized: "View back"
+    m_Localized: View back
     m_Metadata:
       m_Items: []
   references:

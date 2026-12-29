@@ -21,8 +21,6 @@ namespace EyeMaze
             internal System.DateTime? Clock { get; set; }
             // 첫 출동 보고를 하기 직전의 시각. 수사에서 제외되어 다시 하면 이때로 돌아간다.
             internal System.DateTime? ReportedFrom { get; set; }
-            // 마지막 출동에서 돌아온 시각 추가. 아직 출동하지 않았으면 비어 있다.
-            internal System.DateTime? ReturnedAt { get; set; }
         }
 
         /// <summary>눈 하나의 판독과 보던 자리</summary>
@@ -67,8 +65,7 @@ namespace EyeMaze
 
         // 플레이한 시간만큼 시계를 흐르게 하는 설정 추가
         [Header("사건 시계")]
-        [SerializeField, Min(0f), Tooltip("다음 사진의 시각보다 이만큼(분) 앞에서 시계를 멈추고 기다린다. 사진 사이가 짧은 날에는 그 간격의 절반만 남긴다.")] private float _photoMargin = 30f;
-        [SerializeField, Min(0f), Tooltip("사진을 모두 받은 뒤나 출동에서 돌아온 뒤 시계가 스스로 흐를 수 있는 시간(분)")] private float _openMinutes = 20f;
+        [SerializeField, Min(0f), Tooltip("시계가 멈출 시각을 정할 때, 뒤에 남은 일(사진, 장소 고르기, 신원 확인) 하나마다 플레이할 시간으로 남겨 두는 시간(분)")] private float _reserveMinutes = 10f;
         private float _played;
 
         private readonly CaseStates<Progress> _cases = new CaseStates<Progress>();
@@ -243,13 +240,10 @@ namespace EyeMaze
         /// <summary>사건 day에서 마지막으로 적용한 시각 또는 시작 일시를 반환한다. 지도를 함께 쓰는 날에는 모든 눈의 시각이 같다.</summary>
         internal System.DateTime ClockOf(CaseDay day) => _outings.Of(_calendar.MapCaseOf(day)).Clock ?? day.StartTime;
 
-        /// <summary>사건 day가 새 단계 stage에 도달하면 진행을 기록하고 현재 보고 있는 사건의 시계만 갱신한다.</summary>
-        internal void AdvanceClock(CaseDay day, CaseStage stage) => AdvanceClock(day, day.StageTime(stage));
-
         // 플레이한 시간만큼 시계를 흐르게 하는 메서드 추가
         /// <summary>
         /// 게임이 켜져 있던 시간 delta를 모아 1분이 찰 때마다 사건 시계를 1분 옮긴다.
-        /// 다음 사진의 시각이 가까워지면 그 앞에서 멈춰, 사진을 받을 때 넘어갈 시간을 남긴다.
+        /// 지금 하는 일을 아주 오래 끌면 ClockLimit에서 멈춰, 남은 일을 해도 하루의 가장 늦은 끝을 넘지 않게 한다.
         /// </summary>
         internal void FlowClock(float delta)
         {
@@ -261,16 +255,20 @@ namespace EyeMaze
         }
 
         // 시계가 스스로 흐를 수 있는 끝을 정하는 프로퍼티 추가
-        /// <summary>시계가 스스로 흐를 수 있는 가장 늦은 시각. 사진이 남았으면 다음 사진의 시각보다 조금 앞이고, 다 받았으면 파견할 수 있게 된 때나 출동에서 돌아온 때부터 정한 시간까지다.</summary>
+        /// <summary>
+        /// 시계가 스스로 흐를 수 있는 가장 늦은 시각. 하루의 가장 늦은 끝에서 남은 판독과 출동에 걸릴 시간, 뒤에 남은 일마다 플레이할 시간을 뺀다.
+        /// 시신을 찾았거나 기회를 모두 써서 제외된 뒤에는 더해질 시간이 없어 하루의 가장 늦은 끝까지 흐른다.
+        /// </summary>
         private System.DateTime ClockLimit
         {
             get
             {
-                int received = _search.MapReceived;
-                if (received >= MapPhotoCount) return (Trip.ReturnedAt ?? MapCase.StageTime(CaseStage.Dispatch)).AddMinutes(_openMinutes);
-                System.DateTime last = received > 0 ? MapCase.PhotoTime(received, MapPhotoCount) : MapCase.StartTime;
-                System.DateTime next = MapCase.PhotoTime(received + 1, MapPhotoCount);
-                return next.AddMinutes(-System.Math.Min(_photoMargin, (next - last).TotalMinutes / 2d));
+                if (Trip.Found || AttemptsLeft <= 0) return MapCase.LatestEnd;
+                int photos = MapPhotoCount - _search.MapReceived;
+                // 마지막 기회까지 헛걸음하면 수사에서 제외되므로 그 앞의 헛걸음만 남은 일로 센다.
+                int misses = System.Math.Max(0, AttemptsLeft - 1);
+                System.TimeSpan work = MapCase.StageTime(CaseStage.Dispatch) - MapCase.PhotoTime(_search.MapReceived, MapPhotoCount) + TripTime(false) * misses + TripTime(true);
+                return MapCase.LatestEnd - work - System.TimeSpan.FromMinutes(_reserveMinutes * (photos + misses + 1));
             }
         }
 
@@ -281,11 +279,7 @@ namespace EyeMaze
 
         // 출동에 걸린 시간을 시계에 더하는 메서드 추가
         /// <summary>마지막 출동의 결과에 맞는 시간만큼 사건 시계를 옮긴다. 현장 영상이 화면을 다 가린 뒤에 부른다.</summary>
-        internal void PassTrip()
-        {
-            AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
-            Trip.ReturnedAt = ClockOf(Day);
-        }
+        internal void PassTrip() => AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
 
         /// <summary>사건 day가 대사 지점 point를 지날 때 연결된 시각을 반영하고 기록할 일시를 반환한다.</summary>
         internal System.DateTime ApplyCue(CaseDay day, string point)
@@ -309,9 +303,10 @@ namespace EyeMaze
         internal bool Receive(int plate)
         {
             if (plate <= PhotoCount) return false;
+            System.DateTime before = MapCase.PhotoTime(_search.MapReceived, MapPhotoCount);
             Now.Photos = plate;
-            // 사진을 풀 때마다 시계를 옮긴다. 지도를 함께 쓰는 날에는 모든 눈의 사진을 센다.
-            AdvanceClock(Day, MapCase.PhotoTime(_search.MapReceived, MapPhotoCount));
+            // 사진을 풀 때마다 판독에 걸린 시간만큼 시계를 옮긴다. 지도를 함께 쓰는 날에는 모든 눈의 사진을 센다.
+            AdvanceClock(Day, ClockOf(Day) + (MapCase.PhotoTime(_search.MapReceived, MapPhotoCount) - before));
             _voice.CollectStage(0);
             PhotoReceived?.Invoke();
             return true;
@@ -385,7 +380,6 @@ namespace EyeMaze
                 Trip.Misses = 0;
                 Trip.Clock = Trip.ReportedFrom;
                 Trip.ReportedFrom = null;
-                Trip.ReturnedAt = null;
                 _desktop.RefreshClock();
             }
             Now.View = View.Fragment;

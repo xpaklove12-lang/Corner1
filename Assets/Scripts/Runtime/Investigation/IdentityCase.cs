@@ -23,9 +23,14 @@ namespace EyeMaze
         [Serializable]
         private sealed class Person
         {
-            [Tooltip("이름 문구 key. 뒤에 .note를 붙인 key가 비고다")]
+            [Tooltip("이름 문구 key. 뒤에 .note를 붙인 key가 신고 내용이다")]
             [SerializeField] private LocalizedString _key;
+            [Tooltip("신고 내용. 신체 특징과 신고자는 적지 않는다")]
             [SerializeField] private LocalizedString _note;
+            [Tooltip("실종 신고를 한 사람")]
+            [SerializeField] private LocalizedString _reporter;
+            [Tooltip("위치까지 적은 신체 특징. 비우면 아래 신체 특징 번호의 이름이 나온다")]
+            [SerializeField] private LocalizedString _trait;
             [SerializeField, Min(1)] private int _age;
             [Tooltip("직업 문구 key. 명단에 적힌 직업이 신원 확인 창의 직업 버튼이 된다")]
             [SerializeField] private LocalizedString _job;
@@ -39,6 +44,8 @@ namespace EyeMaze
 
             internal LocalizedString Key => _key;
             internal LocalizedString Note => _note;
+            internal LocalizedString Reporter => _reporter;
+            internal LocalizedString Trait => _trait;
             internal int Age => _age;
             internal LocalizedString Job => _job;
             internal LocalizedString Workplace => _workplace;
@@ -149,6 +156,8 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _ages = Array.Empty<LocalizedString>();
         [SerializeField, Min(0)] private int _youngest = 20;
         [SerializeField] private LocalizedString[] _hands = Array.Empty<LocalizedString>();
+        [Tooltip("신고 기록에 적는 주 사용 손. 순서는 위의 검색 값과 같다")]
+        [SerializeField] private LocalizedString[] _handedness = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _features = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _genders = Array.Empty<LocalizedString>();
 
@@ -218,16 +227,19 @@ namespace EyeMaze
         /// <summary>실종자 번호 person의 나이를 반환한다.</summary>
         internal int AgeOf(int person) => _people[person].Age;
 
-        /// <summary>실종자 번호 person의 비고를 반환한다.</summary>
+        /// <summary>실종자 번호 person의 신고 내용을 현재 언어로 반환한다.</summary>
         internal string NoteOf(int person) => _people[person].Note.GetLocalizedString();
 
-        /// <summary>신고된 주 사용 손과 신체 특징만 현재 언어로 반환한다.</summary>
+        /// <summary>실종자 번호 person을 신고한 사람을 현재 언어로 반환한다.</summary>
+        internal string ReporterOf(int person) => _people[person].Reporter.GetLocalizedString();
+
+        /// <summary>실종자 번호 person의 주 사용 손과 신체 특징을 현재 언어로 반환한다. 위치까지 적은 특징이 없으면 검색 값의 이름을 쓴다.</summary>
         internal string TraitsOf(int person)
         {
             Person record = _people[person];
-            string hand = record.Hand == NONE ? "" : _hands[record.Hand].GetLocalizedString();
+            string hand = record.Hand == NONE ? "" : _handedness[record.Hand].GetLocalizedString();
             if (record.Feature == NONE) return hand;
-            string feature = _features[record.Feature].GetLocalizedString();
+            string feature = (record.Trait.IsEmpty ? _features[record.Feature] : record.Trait).GetLocalizedString();
             return hand.Length == 0 ? feature : $"{hand}  ·  {feature}";
         }
 

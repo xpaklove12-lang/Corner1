@@ -139,7 +139,7 @@ namespace EyeMaze
             top += head;
             SetRect(_divider, 20f, top, width - 22f, 1f);
             top += 8f;
-            SetRect(_labels.rectTransform, 20f, top, 106f, 90f);
+            SetRect(_labels.rectTransform, 20f, top, 116f, 112f);
             float inset = stacked || string.IsNullOrEmpty(_labels.text) ? 12f : 125f;
             float textWidth = width - inset - 10f;
             foreach (TMP_Text value in _details)

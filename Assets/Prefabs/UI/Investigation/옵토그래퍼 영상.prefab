@@ -6513,8 +6513,7 @@ MonoBehaviour:
   _body: {fileID: 0}
   _action: {fileID: 0}
   _status: {fileID: 1338654690888491927}
-  _photoMargin: 30
-  _openMinutes: 20
+  _reserveMinutes: 10
   references:
     version: 2
     RefIds: []

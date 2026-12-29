@@ -19,59 +19,72 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196801008
-    m_Localized: "Donghae Bus"
+    m_Localized: Donghae Bus
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801009
-    m_Localized: "Dongjin Bus"
+    m_Localized: Dongjin Bus
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801010
-    m_Localized: "Taxi company"
+    m_Localized: Taxi company
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801011
-    m_Localized: "Owner-driver"
+    m_Localized: Owner-driver
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801012
-    m_Localized: "Apartments"
+    m_Localized: Apartments
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801013
-    m_Localized: "Hwabong Bus"
+    m_Localized: Hwabong Bus
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801014
-    m_Localized: "Warehouse"
+    m_Localized: Warehouse
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801015
-    m_Localized: "Hanil Bus"
+    m_Localized: Hanil Bus
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800206
-    m_Localized: "A rusting bus"
+    m_Localized: A rusting bus
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800207
-    m_Localized: "At dawn, a rusty bus stands behind stacks of spare tires.\n\nIt may have sat idle for months. Check bus depots and repair yards."
+    m_Localized: 'At dawn, a rusty bus stands behind stacks of spare tires.
+
+
+      It
+      may have sat idle for months. Check bus depots and repair yards.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800208
-    m_Localized: "Beyond the fence"
+    m_Localized: Beyond the fence
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800209
-    m_Localized: "A heavy press crushes a car beyond a wire fence.\n\nThe victim may have been outside the yard. Check the perimeter of vehicle dismantling sites."
+    m_Localized: 'A heavy press crushes a car beyond a wire fence.
+
+
+      The victim
+      may have been outside the yard. Check the perimeter of vehicle dismantling
+      sites.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800210
-    m_Localized: "A lone warning light"
+    m_Localized: A lone warning light
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800211
-    m_Localized: "Only a warning light shines in the dark. The work lights are off.\n\nThe shift may have ended. Check which sites still have staff at night."
+    m_Localized: 'Only a warning light shines in the dark. The work lights are off.
+
+
+      The
+      shift may have ended. Check which sites still have staff at night.'
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
@@ -98,267 +111,322 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797570
-    m_Localized: "Hand<indent=3em>Calluses, right palm</indent>"
+    m_Localized: Hand<indent=3em>Calluses, right palm</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797571
-    m_Localized: "Mark<indent=3em>Burn scar on left forearm</indent>"
+    m_Localized: Mark<indent=3em>Burn scar on left forearm</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797572
-    m_Localized: "Note<indent=3em>Tan on left side of neck</indent>"
+    m_Localized: Note<indent=3em>Tan on left side of neck</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852419
-    m_Localized: "We finished examining his belongings.\nWe found four items inside the coat lining.\nThey seem to have slipped through a hole in the pocket.\nI'm sending the photos and forensic notes."
+    m_Localized: 'We finished examining his belongings.
+
+      We found four items
+      inside the coat lining.
+
+      They seem to have slipped through a hole in
+      the pocket.
+
+      I''m sending the photos and forensic notes.'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852421
-    m_Localized: "Torn timetable"
+    m_Localized: Torn timetable
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852422
-    m_Localized: "Content<pos=5.6em>Four times\nState<pos=5.6em>Lower part torn off, remainder not found\nRemarks<pos=5.6em>Purpose unknown"
+    m_Localized: 'Content<pos=5.6em>Four times
+
+      State<pos=5.6em>Lower part
+      torn off, remainder not found
+
+      Remarks<pos=5.6em>Purpose unknown'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852423
-    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Repeated fold marks\nRemarks<pos=5.6em>Presumed to be in regular use"
+    m_Localized: 'Content<pos=5.6em>None
+
+      State<pos=5.6em>Repeated fold marks
+
+      Remarks<pos=5.6em>Presumed
+      to be in regular use'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852424
-    m_Localized: "Ointment"
+    m_Localized: Ointment
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852425
-    m_Localized: "Content<pos=5.6em>Burn ointment, 20 g\nState<pos=5.6em>Creased tube, discolored cap\nRemarks<pos=5.6em>Medicine for treatment"
+    m_Localized: 'Content<pos=5.6em>Burn ointment, 20 g
+
+      State<pos=5.6em>Creased
+      tube, discolored cap
+
+      Remarks<pos=5.6em>Medicine for treatment'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852426
-    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Rolled up to the end, almost empty\nRemarks<pos=5.6em>Presumed long-term use"
+    m_Localized: 'Content<pos=5.6em>None
+
+      State<pos=5.6em>Rolled up to the
+      end, almost empty
+
+      Remarks<pos=5.6em>Presumed long-term use'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852427
-    m_Localized: "Meal ticket"
+    m_Localized: Meal ticket
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852428
-    m_Localized: "Content<pos=5.6em>Meal ticket x1, Dong\u25A1 Bus\nState<pos=5.6em>Stamp smeared, partly illegible\nRemarks<pos=5.6em>Presumed staff ticket of a bus company"
+    m_Localized: "Content<pos=5.6em>Meal ticket x1, Dong\u25A1 Bus\nState<pos=5.6em>Stamp
+      smeared, partly illegible\nRemarks<pos=5.6em>Presumed staff ticket of a bus
+      company"
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852429
-    m_Localized: "Content<pos=5.6em>None\nState<pos=5.6em>Center fold, worn corners\nRemarks<pos=5.6em>None"
+    m_Localized: 'Content<pos=5.6em>None
+
+      State<pos=5.6em>Center fold, worn
+      corners
+
+      Remarks<pos=5.6em>None'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852430
-    m_Localized: "Cake order note"
+    m_Localized: Cake order note
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852431
-    m_Localized: "Content<pos=5.6em>Birthday cake, 9 candles, by Jan 13\nState<pos=5.6em>Torn top edge, center fold\nRemarks<pos=5.6em>Presumed written by a child"
+    m_Localized: 'Content<pos=5.6em>Birthday cake, 9 candles, by Jan 13
+
+      State<pos=5.6em>Torn
+      top edge, center fold
+
+      Remarks<pos=5.6em>Presumed written by a child'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852432
-    m_Localized: "Content<pos=5.6em>\"One with lots of strawberries\", drawings\nState<pos=5.6em>Colored pencil, folded corner\nRemarks<pos=5.6em>Presumed same writer as the front"
+    m_Localized: 'Content<pos=5.6em>"One with lots of strawberries", drawings
+
+      State<pos=5.6em>Colored
+      pencil, folded corner
+
+      Remarks<pos=5.6em>Presumed same writer as the
+      front'
     m_Metadata:
       m_Items: []
   - m_Id: 192128703377408
-    m_Localized: "Early dawn. A lone bus stands behind stacks of spare tires.\nIt is covered in rust, as if it has not run in a long time."
+    m_Localized: 'Early dawn. A lone bus stands behind stacks of spare tires.
+
+      It
+      is covered in rust, as if it has not run in a long time.'
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126144
-    m_Localized: "A heavy press is crushing a car.\nThe victim seems to have been watching from outside the barbed wire."
+    m_Localized: 'A heavy press is crushing a car.
+
+      The victim seems to have
+      been watching from outside the barbed wire.'
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126145
-    m_Localized: "A dark night. Every light is out except the warning signal.\nWhy was the victim still here so late?"
+    m_Localized: 'A dark night. Every light is out except the warning signal.
+
+      Why
+      was the victim still here so late?'
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664
-    m_Localized: "Bus driver"
+    m_Localized: Bus driver
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573312
-    m_Localized: "Cab driver"
+    m_Localized: Cab driver
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573313
-    m_Localized: "Trucker"
+    m_Localized: Trucker
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573314
-    m_Localized: "Guard"
+    m_Localized: Guard
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573315
-    m_Localized: "Ku Bonho"
+    m_Localized: Ku Bonho
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573316
-    m_Localized: "Drives a refrigerated truck. Scar on neck. Son reported."
+    m_Localized: Drives a refrigerated truck.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573317
-    m_Localized: "Nam Sangcheol"
+    m_Localized: Nam Sangcheol
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: "Unmarried. Coworker reported."
+    m_Localized: Not married.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
-    m_Localized: "Do Yeongman"
+    m_Localized: Do Yeongman
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "Had back surgery. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
-    m_Localized: "Ma Dongsik"
+    m_Localized: Ma Dongsik
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "Left thumb tip missing. Son reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
-    m_Localized: "Min Byeongdo"
+    m_Localized: Min Byeongdo
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "Scar on cheek. Older brother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
-    m_Localized: "Sim Gyucheol"
+    m_Localized: Sim Gyucheol
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "Scar on chin. Older sister reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
-    m_Localized: "Yang Gihun"
+    m_Localized: Yang Gihun
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: "Raising a 9-year-old daughter. Wife reported."
+    m_Localized: Raising a 9-year-old daughter.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
-    m_Localized: "Wi Seongguk"
+    m_Localized: Wi Seongguk
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "Arm tattoo. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
-    m_Localized: "Jeon Yongsu"
+    m_Localized: Jeon Yongsu
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: "Lives with wife. Wife reported."
+    m_Localized: Lives with his wife.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
-    m_Localized: "Cha Insu"
+    m_Localized: Cha Insu
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "Scar on forehead. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
-    m_Localized: "Cheon Gibeom"
+    m_Localized: Cheon Gibeom
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "Left knee surgery. Daughter reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
-    m_Localized: "Pyo Jeonggil"
+    m_Localized: Pyo Jeonggil
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: "Close to retirement. Daughter reported."
+    m_Localized: Close to retirement.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
-    m_Localized: "Ha Sunyeong"
+    m_Localized: Ha Sunyeong
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "Scar on back of hand. Husband reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343
-    m_Localized: "Hong Seongtae"
+    m_Localized: Hong Seongtae
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573344
-    m_Localized: "Drives a moving truck. Scar on forehead. Wife reported."
+    m_Localized: Drives a moving truck.
     m_Metadata:
       m_Items: []
   - m_Id: 195770558820352
-    m_Localized: "Railside Truck Repair"
+    m_Localized: Railside Truck Repair
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734912
-    m_Localized: "Day, 12 staff / Heavy vehicle storage, engine repairs"
+    m_Localized: Day, 12 staff / Heavy vehicle storage, engine repairs
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734913
-    m_Localized: "Hwabong Scrap Yard"
+    m_Localized: Hwabong Scrap Yard
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734914
-    m_Localized: "Day, 8 staff / Scrap collection, steel pressing"
+    m_Localized: Day, 8 staff / Scrap collection, steel pressing
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734915
-    m_Localized: "Heavy Vehicle Salvage"
+    m_Localized: Heavy Vehicle Salvage
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734916
-    m_Localized: "3 shifts, 40 staff / Heavy vehicle storage, car crushing"
+    m_Localized: 3 shifts, 40 staff / Heavy vehicle storage, car crushing
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734917
-    m_Localized: "Railside Car Salvage"
+    m_Localized: Railside Car Salvage
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734918
-    m_Localized: "Day, 4 staff / Car storage, car crushing"
+    m_Localized: Day, 4 staff / Car storage, car crushing
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734919
-    m_Localized: "Hwabong Auto Salvage"
+    m_Localized: Hwabong Auto Salvage
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734920
-    m_Localized: "Day, 6 staff / Heavy vehicle storage, car crushing"
+    m_Localized: Day, 6 staff / Heavy vehicle storage, car crushing
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734921
-    m_Localized: "Heavy Gear Rental"
+    m_Localized: Heavy Gear Rental
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734922
-    m_Localized: "Day, 5 staff / Heavy equipment storage, washing"
+    m_Localized: Day, 5 staff / Heavy equipment storage, washing
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734923
-    m_Localized: "Photo 01 / Where tires are stacked"
+    m_Localized: Photo 01 / Where tires are stacked
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734924
-    m_Localized: "Photo 02 / In sight of a smokestack"
+    m_Localized: Photo 02 / In sight of a smokestack
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734925
-    m_Localized: "Photo 03 / Beside the tracks"
+    m_Localized: Photo 03 / Beside the tracks
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
@@ -366,23 +434,27 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
-    m_Localized: "Another eye?"
+    m_Localized: Another eye?
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904129
-    m_Localized: "Yes. It isn't Yun Taeho's.\nThere's another victim."
+    m_Localized: 'Yes. It isn''t Yun Taeho''s.
+
+      There''s another victim.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904130
-    m_Localized: "Have you found the body?"
+    m_Localized: Have you found the body?
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904131
-    m_Localized: "Not yet.\nUse the three photos to find it, just like yesterday."
+    m_Localized: 'Not yet.
+
+      Use the three photos to find it, just like yesterday.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904132
-    m_Localized: "Any idea who it might be?"
+    m_Localized: Any idea who it might be?
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
@@ -390,39 +462,67 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904134
-    m_Localized: "Send me the lens data."
+    m_Localized: Send me the lens data.
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904135
-    m_Localized: "Sending the lens file.\nWe need to find the victim before the Crow picks another."
+    m_Localized: 'Sending the lens file.
+
+      We need to find the victim before
+      the Crow picks another.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904137
-    m_Localized: "Lens 0112.opt"
+    m_Localized: Lens 0112.opt
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904139
-    m_Localized: "02-0112_Intake.txt"
+    m_Localized: 02-0112_Intake.txt
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904140
-    m_Localized: "The Crow / Special Unit   02-0112\n\nReceived   Parcel at HQ, [date] [time]\nContents   Human eye\nIdentity   Unknown. Not Yun Taeho.\nBody   Not found"
+    m_Localized: 'The Crow / Special Unit   02-0112
+
+
+      Received   Parcel at
+      HQ, [date] [time]
+
+      Contents   Human eye
+
+      Identity   Unknown. Not
+      Yun Taeho.
+
+      Body   Not found'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904141
-    m_Localized: "Sending the report on the second parcel."
+    m_Localized: Sending the report on the second parcel.
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904142
-    m_Localized: "[Major Crimes 2] Parcel report\n\nReceived   [date] [time]\nSender   Not listed\nPrints   None\n\nBox and string match yesterday's parcel.\nOrigin unknown."
+    m_Localized: '[Major Crimes 2] Parcel report
+
+
+      Received   [date] [time]
+
+      Sender  
+      Not listed
+
+      Prints   None
+
+
+      Box and string match yesterday''s parcel.
+
+      Origin
+      unknown.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904145
-    m_Localized: "02-0112 / Dispatch"
+    m_Localized: 02-0112 / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904146
-    m_Localized: "Victim 02"
+    m_Localized: Victim 02
     m_Metadata:
       m_Items: []
   references:

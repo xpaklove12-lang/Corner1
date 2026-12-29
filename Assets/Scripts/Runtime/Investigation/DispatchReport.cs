@@ -148,11 +148,7 @@ namespace EyeMaze
         {
             CaseDay day = _reader.Day;
             var time = _reader.ClockOf(day);
-            if (key == _replyKey)
-            {
-                if (_step == Step.Deploy && day.StageTime(CaseStage.Dispatch) > time) time = day.StageTime(CaseStage.Dispatch);
-                else time = day.ClockAt(ReplyCue, time);
-            }
+            if (key == _replyKey) time = day.ClockAt(ReplyCue, time);
             return string.Format(day.Text(key, time), _facility.GetLocalizedString());
         }
 
@@ -193,7 +189,6 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || _step == Step.Search || _step == Step.Depart || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _log.Latest();
-            if (_step == Step.Deploy) _reader.AdvanceClock(_reader.Day, CaseStage.Dispatch);
             _messenger.AppendReply(_replyKey, _facility, ReplyCue);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);

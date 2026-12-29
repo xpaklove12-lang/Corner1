@@ -121,6 +121,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _detailLabels;
         [SerializeField] private TMP_Text _traits;
         [SerializeField] private TMP_Text _workplace;
+        [SerializeField] private TMP_Text _reporter;
         [SerializeField] private TMP_Text _note;
         private readonly LocalizedString _labels = new("Desktop", "roster.details");
         [SerializeField] private Color _closedText;
@@ -456,12 +457,14 @@ namespace EyeMaze
             _detailLabels.text = selected && !_stacked ? _labels.GetLocalizedString() : "";
             _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
             _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
+            _reporter.text = selected ? Case.ReporterOf(Now.Person) : "";
             _note.text = selected ? Case.NoteOf(Now.Person) : "";
             if (!selected || !_stacked) return;
             string[] labels = _labels.GetLocalizedString().Split('\n');
             _traits.text = $"<b>{labels[0]}</b>  {_traits.text}";
             _workplace.text = $"<b>{labels[1]}</b>  {_workplace.text}";
-            _note.text = $"<b>{labels[2]}</b>  {_note.text}";
+            _reporter.text = $"<b>{labels[2]}</b>  {_reporter.text}";
+            _note.text = $"<b>{labels[3]}</b>  {_note.text}";
         }
 
         /// <summary>확정 전까지 남은 신원 확인 기회를 표시하고 오답 또는 마지막 기회는 붉게 강조한다.</summary>
