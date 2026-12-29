@@ -21,6 +21,7 @@ namespace EyeMaze
             public float y;
             public float width;
             public float height;
+            public bool autoHeight;
         }
 
         /// <summary>저장하는 내용 전체</summary>
@@ -32,11 +33,12 @@ namespace EyeMaze
 
         /// <summary>
         /// 이름이 window인 창의 저장된 영역을 찾는다. 저장이 없거나 값이 망가졌으면 없는 것으로 본다.
-        /// window를 사용하며, area에 바탕 화면에서의 영역을 넣고 찾았으면 true를 반환한다.
+        /// window를 사용하며, area에 저장 영역과 autoHeight에 자동 높이 여부를 넣고 찾았으면 true를 반환한다.
         /// </summary>
-        internal static bool TryLoad(string window, out Rect area)
+        internal static bool TryLoad(string window, out Rect area, out bool autoHeight)
         {
             Entry entry = Read().windows.Find(item => item.window == window);
+            autoHeight = entry.autoHeight;
             area = new Rect(entry.x, entry.y, entry.width, entry.height);
             // 숫자가 아닌 값은 비교가 모두 거짓이 되어 함께 걸러진다.
             return entry.width >= 1f && entry.height >= 1f && Mathf.Abs(entry.x) < 1e5f && Mathf.Abs(entry.y) < 1e5f
@@ -45,13 +47,13 @@ namespace EyeMaze
 
         /// <summary>
         /// 이름이 window인 창의 영역 area를 저장한다. 앞에 저장한 값은 바꿔 넣는다.
-        /// window와 area를 사용하며, PlayerPrefs를 바꾼다.
+        /// window와 area, 자동 높이 여부 autoHeight를 PlayerPrefs에 기록한다.
         /// </summary>
-        internal static void Store(string window, Rect area)
+        internal static void Store(string window, Rect area, bool autoHeight)
         {
             Data data = Read();
             data.windows.RemoveAll(item => item.window == window);
-            data.windows.Add(new Entry { window = window, x = area.x, y = area.y, width = area.width, height = area.height });
+            data.windows.Add(new Entry { window = window, x = area.x, y = area.y, width = area.width, height = area.height, autoHeight = autoHeight });
             PlayerPrefs.SetString(PREF_KEY, JsonUtility.ToJson(data));
             PlayerPrefs.Save();
         }

@@ -72,14 +72,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _names;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
-
-        [Header("대화 칸")]
-        [Tooltip("인계가 끝나 답장 칸을 치운 뒤 대화 칸의 아랫변을 옮기는 높이. 음수면 비운 자리까지 내려온다")]
-        [SerializeField] private float _readingInset = -80f;
-
-        [Header("출동 보고")]
-        [Tooltip("출동 보고의 안내 띠가 대화를 가리지 않도록 보고 중에 대화 칸의 아랫변을 올리는 높이")]
-        [SerializeField, Min(0f)] private float _reportInset = 101f;
+        [SerializeField] private MessengerLayout _layout;
 
         // 대화 위에 시각을 적을 간격을 정하는 설정 추가
         [Header("대화 시각")]
@@ -136,19 +129,25 @@ namespace EyeMaze
         private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
-        void Awake()
+        void Awake() => EnsureConversations();
+
+        /// <summary>연락처와 이름 색으로 대화 목록을 만들고 스크립트 재로드로 사라진 파일 클릭 연결을 복구한다.</summary>
+        private void EnsureConversations()
         {
+            if (_threads != null) return;
+
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
                 _threads[i] = new Conversation { NameColor = _names[i].color };
-                if (_contacts[i] == CaseHandover.CONTACT) _contact = i;
+                if (!_opened && _contacts[i] == CaseHandover.CONTACT) _contact = i;
             }
             _log.FileClicked += OpenLinked;
         }
 
         void OnEnable()
         {
+            EnsureConversations();
             Loc.LanguageChanged += RefreshLanguage;
             if (!_opened) SelectContact(_contact);
             RefreshLanguage();
@@ -191,7 +190,7 @@ namespace EyeMaze
             if (_sendText.gameObject.activeSelf == shown) return;
             _input.gameObject.SetActive(shown);
             _sendText.gameObject.SetActive(shown);
-            _log.SetBottomInset(shown ? 0f : _readingInset);
+            _layout.InvalidateLayout();
         }
 
         /// <summary>답장 draft와 대기 여부 waiting에 맞춰 입력란과 전송 단추를 갱신한다.</summary>
@@ -252,6 +251,7 @@ namespace EyeMaze
         /// <summary>단말이 동작하는 동안 메신저를 접어도 연락과 출동 진행을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            EnsureConversations();
             if (InBriefing) _report.Tick();
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
@@ -358,6 +358,7 @@ namespace EyeMaze
             }
             _contactCount.text = string.Format(_textContacts0.GetLocalizedString(), count);
             _desktop.Alert.ShowUnread(unread);
+            _layout.InvalidateLayout();
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고, 대화 칸을 안내 띠 위까지 줄여 파견 전 대화를 연다.</summary>
@@ -365,7 +366,6 @@ namespace EyeMaze
         {
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _desktop.Alert.Hide();
-            _log.SetBottomInset(_reportInset);
             _report.Begin(district);
             RefreshContacts();
         }
@@ -374,7 +374,6 @@ namespace EyeMaze
         internal void EndReport()
         {
             _report.gameObject.SetActive(false);
-            _log.SetBottomInset(_readingInset);
             RefreshContacts();
         }
 

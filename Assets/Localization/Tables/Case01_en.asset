@@ -482,7 +482,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: No.<pos=49>Facility<pos=218>Work<pos=400>Shift<pos=480>Staff
+    m_Localized: "No.<pos=49>Facility<pos=37%>Work<pos=67%>Shift<pos=80%>Staff"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

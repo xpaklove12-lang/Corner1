@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수사 단말 · 반응형 창 시안</title>
+<style>
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11.ttf")}
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11-Bold.ttf");font-weight:bold}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:#192a37;background:#14222d;font:16px/1.5 "Malgun Gothic",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=range],label{cursor:pointer}
+button{border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ec9835;outline-offset:-3px}
+header{color:#eefaff;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:14px 3%;font-size:14px;min-height:72px}
+header strong{font-size:18px;margin-right:auto;letter-spacing:-.5px}
+header strong span{font-size:13px;color:#9fc2d2;font-weight:400;margin-left:10px}
+.sizes{display:flex;gap:4px;background:#07141e;padding:4px;border-radius:8px}
+.sizes button{padding:6px 13px;border-radius:5px}
+.sizes button[aria-pressed=true]{background:#d2e9fa;color:#0e3149;font-weight:bold}
+label{display:flex;align-items:center;gap:6px;white-space:nowrap}
+input{accent-color:#64d4ca}input[type=range]{width:145px}input[type=checkbox]{width:18px;height:18px}
+output{font:14px Consolas,monospace;color:#8be0d7;min-width:55px}
+#desktop{isolation:isolate;position:relative;background:linear-gradient(#085969,#117880 70%,#16485c);height:max(480px,calc(100dvh - 124px));display:flex;flex-direction:column;overflow:hidden}
+#desktop:before{content:"";position:absolute;inset:0;background:url("../../Assets/Arts/Investigation/Textures/TealCity.png") center bottom/100% 100% no-repeat;mix-blend-mode:luminosity;opacity:.32;z-index:-1}
+#work{flex:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;display:grid;place-items:center;padding:16px}
+#frame{container-type:inline-size;position:relative;max-width:100%;max-height:100%;min-height:0;background:#d4d0c8;border:2px outset #faf9ee;box-shadow:0 12px 32px #071a2870,0 0 0 1px #142434;display:flex;flex-direction:column;padding:2px}
+#desktop,#bar{font:18px/1.45 Galmuri,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+#title{background:linear-gradient(100deg,#08247d,#175bad 67%,#68a9cc);color:white;display:flex;align-items:center;gap:6px;padding:4px 5px;font-weight:bold;flex:none}
+#title span{flex:1}#title img{width:26px;height:26px}
+#desktop button:not(.flat),#desktop select{background:#d9d6ce;border:1px solid #373933;border-top-color:white;border-left-color:white;box-shadow:inset -1px -1px #8b8d88,inset 1px 1px #f8f7f3;color:#151717;padding:4px 14px}
+#desktop button:not(.flat):hover{background:#eae9e0}
+#desktop button:not(.flat):is(:active,[aria-pressed=true]){border-style:inset;background:#f2f0e8;box-shadow:inset 1px 1px #676a70}
+#desktop #title button{width:25px;height:25px;line-height:21px;padding:0;font:700 18px Arial}
+#body{display:flex;min-height:0;flex-direction:column;flex:auto}
+#page{overflow:auto;min-height:0;scrollbar-color:#999b96 #e4e4dc;scrollbar-width:auto;overscroll-behavior:contain}
+.inset{background:#fffefa;border:2px inset #f5f3ed}
+#grip{position:absolute;bottom:0;right:0;cursor:ew-resize;width:19px;height:19px;touch-action:none;background:repeating-linear-gradient(135deg,transparent 0 3px,#818481 3px 4px,white 4px 5px);clip-path:polygon(100% 0,100% 100%,0 100%)}
+#bar{height:48px;display:flex;align-items:stretch;gap:4px;padding:5px 8px;background:#d4d0c8;border-top:2px ridge white}
+#bar button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;max-width:195px;white-space:nowrap}
+#bar img{width:25px;height:25px;object-fit:contain}
+#bar time{margin-left:auto;display:flex;align-items:center;border:2px inset #eeeee8;padding:0 14px}
+#bar b{display:flex;align-items:center;gap:8px;border-right:2px groove white;padding:0 16px 0 4px;margin-right:5px}
+footer{min-height:52px;display:flex;justify-content:center;align-items:center;padding:10px 16px;color:#c8dbe4;font-size:14px;text-align:center;gap:14px}
+footer strong{color:#8be0d7;white-space:nowrap}
+#frame[hidden],#title[hidden],#desktop [hidden]{display:none}
+#frame #main{display:flex;min-height:0;flex:auto;gap:5px;margin:5px 3px}
+#main>section{display:flex;flex-direction:column;min-height:0;flex:1;gap:5px}
+aside{width:242px;display:flex;flex-direction:column;background:#f3f4f2;overflow:auto}
+.profile,.contact{display:flex;align-items:center;text-align:left;gap:10px;padding:13px 9px}
+.profile{background:linear-gradient(#fff,#dde7ef)}
+.profile img{width:48px}
+.profile b,.contact b{color:#123471}
+small{display:block;font:inherit;color:#46566b}
+.profile small{color:#07614c}
+.contact{width:100%}.contact img{width:33px}
+.contact:hover,.listrow:hover{background:#e4f0fc}
+.contact.on{background:#c8def5;box-shadow:inset 4px 0 #275e9f}
+.group{padding:5px 12px;background:#d9dfe6;border-block:1px solid #c0c7cf;font-weight:bold}
+.case{margin-top:auto;padding:14px 10px;color:#40556b}
+.chat{padding:14px 17px;flex:1}
+.msg{display:grid;grid-template-columns:76px 1fr;gap:9px;margin:0 0 9px}
+.msg b{color:#123f94}
+.mine{text-align:right;color:#006064;font-weight:bold;margin:7px 0 12px}
+.file{display:flex;align-items:center;gap:9px;background:#dae9fc;border-left:4px solid #3169ac;padding:9px 10px;margin-top:14px;color:#102c50}
+.file img{width:40px}.file span{flex:1}
+.actions{display:flex;gap:7px;align-items:center;flex:none;padding:3px 15px 5px 5px}
+.actions .draft{flex:1;background:#faf9f4;border:2px inset #fff;padding:7px 10px;max-height:4.1em;overflow:auto}
+.actions button,.file button{flex:none}
+#desktop .actions button{min-height:40px;font-weight:bold;padding-inline:20px}
+.switch{display:none}
+.topline{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.topline span{color:#394e63}
+.paper{padding:20px;background:#fffefa}
+h2,h3,p{margin:0}h2{font-size:23px;color:#172f55;margin:4px 0 12px}h3{font-size:18px;color:#19477c}
+.photo{display:grid;grid-template-columns:55% 45%;background:#1b252b}
+.photo>img{width:100%;height:100%;max-height:395px;min-height:250px;object-fit:contain;align-self:center}
+.paper p+p{margin-top:13px}
+.foot{padding:8px 20px 7px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex:none}
+.foot button{flex:none}
+.listrow{display:grid;grid-template-columns:44px 1.2fr 1.5fr 105px 76px;align-items:center;width:100%;text-align:left;border-bottom:1px solid #d9e0e3;padding:11px 13px;gap:12px}
+.listrow b{color:#183864}
+.listrow.on{background:#123f82;color:white}.listrow.on b{color:white}
+.listrow.head{position:sticky;top:0;background:#e6e6e2;box-shadow:inset 0 -2px #b5b6b8;padding-block:6px}
+.roster .listrow{grid-template-columns:1.1fr 70px 1fr 1.5fr}
+.detail{padding:14px 16px;background:#edf4f8;border-top:2px solid #94a9bd}
+.detail p{margin-top:7px}
+@container (max-width: 739px){
+ aside{display:none}.switch{display:flex;align-items:center;gap:6px;padding:2px 4px}.switch select{flex:1}
+ .msg{grid-template-columns:56px 1fr;gap:8px}.chat{padding:12px}
+ .photo{display:block}.photo>img{display:block;height:240px;min-height:0}
+ .listrow.head{display:none}.listrow:not(.head){grid-template-columns:auto 1fr auto;gap:4px 9px;padding:12px}
+ .places .listrow>:nth-child(3){grid-column:1/-1;grid-row:2}.places .listrow>:nth-child(4){grid-column:1/-1;grid-row:3}
+ .roster .listrow:not(.head){grid-template-columns:1fr auto}.roster .listrow>:nth-child(even){text-align:right}
+ .paper{padding:14px}.foot{flex-wrap:wrap}
+}
+@container(max-width:450px){
+ .actions{gap:4px;padding-left:0}#desktop .actions button,#desktop .file button{padding-inline:9px}
+ .file{padding:7px;gap:6px}.file img{width:30px}.switch span{display:none}
+ #desktop .foot:has([data-photo]) button{padding-inline:6px}
+ .foot:has([data-photo]){justify-content:space-between;gap:2px;padding-left:2px}
+ .foot span{width:100%}.foot{justify-content:flex-end}.photo>img{height:186px}
+}
+@media(max-width:820px){
+ header{gap:9px;padding:9px 12px}header strong{width:100%}
+ #bar b,#bar time{display:none}#bar button{padding-inline:4px!important}
+ #work{padding:8px}#desktop{height:max(470px,calc(100dvh - 192px))}
+}
+@media(max-width:580px){
+ #bar{height:72px}#bar button{font-size:14px;flex-direction:column;gap:1px}
+ header strong{display:none}.sizes{flex:1}.sizes button{flex:1;padding-inline:3px}
+ header input[type=range]{width:120px}footer{flex-wrap:wrap;gap:2px}
+}
+</style>
+<header>
+<strong>수사 단말 <span>반응형 UI 시안</span></strong>
+<div class="sizes"><button data-size="960">넓게</button><button data-size="680">중간</button><button data-size="380">좁게</button></div>
+<label>창 너비 <input id="width" type="range" min="320" max="1100" step="1" value="960"><output id="num"></output></label>
+<label><input type="checkbox" id="long">긴 문구</label>
+</header>
+<div id="desktop">
+<div id="work"><article id="frame">
+<div id="title"><img id="appicon" alt=""><span></span><button id="hide" aria-label="최소화">_</button><button id="max" aria-label="최대화 또는 복원">□</button></div>
+<div id="body"></div><div id="grip" title="드래그해서 너비 조절"></div>
+</article></div>
+<nav id="bar" aria-label="창 선택"></nav>
+</div>
+<footer><strong id="metric"></strong><span id="hint"></span></footer>
+<script>
+const $=s=>document.querySelector(s),frame=$('#frame'),body=$('#body'),slider=$('#width'),long=$('#long'),work=$('#work');
+const assets='../../Assets/Arts/Investigation/';
+const icon=n=>assets+'UI/'+n+'.png';
+const apps=[['메신저','MessengerXP'],['수사 사진','CasePhotosXP'],['수색 후보','DocumentsXP'],['신원 확인','WantedLookup']];
+const people=[['강연수','특별수사본부 / 인계','Officer'],['이정우','강력 2팀 / 현장','Buddy'],['한서진','현장 감식반','Buddy']];
+const shots=[['LockerRoom','탈의실','통로 양쪽에 사물함이 빈틈없이 늘어서 있다.','한 번에 여러 명이 옷을 갈아입는 곳으로 보인다. 시설별 근무 인원을 대조해 볼 필요가 있다.'],['BoatHoist','선박 인양 시설','기중기 줄에 배가 걸려 있고, 그 아래 바닥이 젖어 있다.','물에서 막 끌어 올렸을 가능성이 있다. 선박을 육지로 올릴 수 있는 강변 시설을 확인하자.'],['GasGauges','가스통','산소통과 아세틸렌통이 한 쌍으로 놓여 있다.','두 기체는 금속을 자르거나 용접할 때 함께 쓴다. 시설 기록에 해당 작업이 있는지 확인하자.']];
+const places=[['01','화봉 수산물 창고','수산물 보관, 냉동','주간','12명'],['02','대성 폐선 해체장','인양, 가스 절단','2교대','30명'],['03','화봉 차량 정비소','차량 정비, 용접','주간','8명'],['04','동부 조선소','선박 인양, 도장','3교대','60명'],['05','강변 유람선 선착장','승객 수송, 배 보관','2교대','30명'],['06','화봉 철공소','철재 절단, 용접','주간','15명']];
+const roster=[['장민석','32세','용접공','동부 조선소','왼 무릎 수술. 어머니가 신고.'],['강도현','34세','정비사','화봉 차량 정비소','오른 무릎 수술 자국. 왼손에 굳은살이 있음.'],['조성균','36세','배관공','대성 폐선 해체장','왼 무릎 수술. 아내가 신고.'],['허준영','28세','용접공','화봉 철공소','오른 검지 끝마디 결손. 아버지가 신고.']];
+const replies=['파일 받았습니다. 판독을 시작하겠습니다.','현장 기록을 확인하겠습니다.','검안 결과를 확인하겠습니다.'];
+const extra=['접수한 사건 번호와 파일명이 일치하는지 먼저 확인하십시오. 파일을 열면 판독이 시작됩니다.','사진을 복원한 뒤에는 지도와 시설 기록을 함께 확인하십시오. 서로 다른 단서가 같은 장소를 가리키는지 봐야 합니다.','후보가 여러 곳이면 작업 내용과 근무 인원도 대조해 주십시오. 추정만으로 수사팀을 파견할 수는 없습니다.'];
+let app=0,contact=0,photo=0,place=1,person=1,sent=[false,false,false],previous=0;
+function stats(){
+ const page=$('#page'),w=frame.clientWidth-4;
+ $('#num').textContent=Math.round(parseFloat(frame.style.width))+'px';
+ if(frame.hidden){$('#metric').textContent='최소화';$('#hint').textContent='아래 작업 표시줄에서 창을 다시 여세요.';return}
+ const notes=w<740?['연락처를 위에서 선택합니다.','사진 아래에 조사 글을 놓습니다.','한 시설의 정보를 여러 줄로 묶습니다.','한 사람의 정보를 두 줄로 표시합니다.']:['연락처와 대화를 나란히 표시합니다.','사진과 조사 글을 나란히 표시합니다.','시설별 기록을 열로 비교합니다.','명단과 신고 내용을 함께 확인합니다.'];
+ $('#metric').textContent='본문 18px  ·  높이 '+frame.offsetHeight+'px';
+ $('#hint').textContent=notes[app]+(page.scrollHeight>page.clientHeight+1?' 본문만 스크롤됩니다.':' 내용에 맞춰 높이가 조절됩니다.');
+}
+function size(value){
+ const limit=Math.floor(work.getBoundingClientRect().width-parseFloat(getComputedStyle(work).paddingLeft)*2);
+ slider.max=Math.max(320,Math.min(1100,limit));slider.value=value;
+ frame.style.width=Math.min(limit,+slider.value)+'px';
+ frame.style.maxHeight=(work.clientHeight-parseFloat(getComputedStyle(work).paddingTop)*2)+'px';
+ document.querySelectorAll('[data-size]').forEach(b=>b.setAttribute('aria-pressed',Math.min(+b.dataset.size,+slider.max)===+slider.value));
+ requestAnimationFrame(stats);
+}
+function messenger(){
+ let [name,dept]=people[contact];
+ const msg=t=>'<div class="msg"><b>'+name+'</b><span>'+t+'</span></div>';
+ const mine=t=>'<div class="mine">'+t+'</div>';
+ const lines=[['특별수사본부 강연수입니다.','오늘 발령받으신 수사관 맞습니까?','오늘 저녁 본부로 소포가 왔습니다.','사람 눈이 들어 있었습니다.','까마귀입니다.','옵토그래퍼로 그 눈이 본 것을 판독하십시오.'],['강력 2팀 이정우입니다.','현장 대조를 마쳤습니다.','강변 시설의 작업 기록을 확보했습니다.'],['감식반 한서진입니다.','검안 정보를 보냅니다.','실종자 명단과 대조해 주십시오.']][contact];
+ const log=lines.map((t,i)=>msg(t)+(contact===0&&i===1?mine('네. 오늘부터 근무합니다.'):contact===0&&i===3?mine('보낸 사람은요?'):'')).join('');
+ return '<div id="main"><aside class="inset"><div class="profile"><img src="'+icon('Messenger')+'"><div><b>수사관</b><small>온라인 (내부망)</small></div></div><div class="group">− 대화 상대 (3)</div>'+people.map(([n,d,img],i)=>'<button class="flat contact '+(contact===i?'on':'')+'" data-contact="'+i+'"><img src="'+icon(img)+'"><div><b>'+n+'</b><small>'+d+'</small></div></button>').join('')+'<div class="case">담당 사건　02-0111</div></aside><section><div class="switch"><select aria-label="대화 상대">'+people.map(([n],i)=>'<option value="'+i+'" '+(i===contact?'selected':'')+'>'+n+'</option>').join('')+'</select><span>'+dept+'</span></div><div class="inset chat" id="page">'+log+(long.checked?extra.map(msg).join(''):'')+(sent[contact]?mine(replies[contact])+msg('확인했습니다.'):'')+'<div class="file"><img src="'+icon(contact?'CaseRecord':'LensAttachment')+'"><span>'+['수정체 0111.opt','현장 기록.txt','검안 정보.txt'][contact]+'</span><button data-app="'+[1,2,3][contact]+'">열기</button></div></div><div class="actions"><div class="draft">'+(sent[contact]?'답장을 보냈습니다.':replies[contact])+'</div><button id="send">'+(sent[contact]?'다시 보기':'전송')+'</button></div></section></div>'
+}
+function photos(){
+ const s=shots[photo];
+ return '<div class="topline"><b>02-0111　판독 사진</b><span>'+(photo+1)+' / 3</span></div><div id="page" class="inset"><div class="photo"><img src="'+assets+'Photos/'+s[0]+'.jpg" alt="'+s[1]+'"><div class="paper"><h2>'+s[1]+'</h2><p>'+s[2]+'</p><p>'+s[3]+'</p>'+(long.checked?extra.slice(1).map(t=>'<p>'+t+'</p>').join(''):'')+'</div></div></div><div class="foot"><button data-photo="-1">◀ 이전</button><button data-photo="1">다음 ▶</button><button data-app="2">수색 후보</button></div>'
+}
+function list(){
+ const isPlace=app===2,items=isPlace?places:roster,selected=isPlace?place:person;
+ const row=(r,i)=>'<'+(i<0?'div':'button')+' class="flat listrow '+(i<0?'head':i===selected?'on':'')+'" data-row="'+i+'">'+r.map((s,j)=>j===(isPlace?1:0)?'<b>'+s+'</b>':'<span>'+s+'</span>').join('')+(i<0?'</div>':'</button>');
+ return '<div class="topline"><b>'+(isPlace?'시설 기록 대조':'실종자 명단')+'</b><span>02-0111　총 '+items.length+'건</span></div><div class="inset '+(isPlace?'places':'roster')+'" id="page">'+row(isPlace?['번호','시설명','작업 내용','근무','인원']:['이름','나이','직업','근무지'],-1)+items.map((r,i)=>{let v=isPlace?r.slice():r.slice(0,4);if(isPlace&&long.checked)v[2]+=' · '+['수산물 입고 및 저온 보관','선박 해체 후 철재 분리 및 산소 절단','대형 차량 보관 및 엔진 수리'][i%3];return row(v,i)}).join('')+(isPlace?'':'<div class="detail"><h3>'+roster[person][0]+' · 신고 기록</h3><p>'+roster[person][4]+'</p>'+(long.checked?'<p>신고인 진술과 검안 정보의 신체 특징을 대조한 뒤 근무지가 현장 기록과 일치하는지 확인한다.</p>':'')+'</div>')+'</div><div class="foot"><span>선택　'+items[selected][isPlace?1:0]+'</span><button data-app="'+(isPlace?3:0)+'">'+(isPlace?'신원 확인':'메신저 열기')+'</button></div>'
+}
+function draw(scroll=0){
+ frame.hidden=false;size(+slider.value);
+ $('#title span').textContent=apps[app][0]+(app===0?' - 특별수사본부':'');
+ $('#appicon').src=icon(apps[app][1]);
+ body.innerHTML=app===0?messenger():app===1?photos():list();
+ $('#bar').innerHTML='<b><img src="'+icon('ComputerXP')+'">수사 단말</b>'+apps.map(([name,img],i)=>'<button data-app="'+i+'" aria-pressed="'+(i===app)+'"><img src="'+icon(img)+'">'+name+'</button>').join('')+'<time>오후 9:14</time>';
+ if($('.switch select'))$('.switch select').onchange=e=>{contact=+e.target.value;draw()};
+ $('#page').scrollTop=scroll;stats()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.size){previous=0;size(+d.size);return}
+ if(b.id==='hide'){frame.hidden=true;$('#bar [aria-pressed=true]')?.setAttribute('aria-pressed',false);stats();return}
+ if(b.id==='max'){const next=previous||+slider.max;previous=previous?0:+slider.value;size(next);return}
+ if(d.app!==undefined){app=+d.app;draw();return}
+ if(d.contact!==undefined){contact=+d.contact;draw();return}
+ if(d.photo){photo=(photo+3+Number(d.photo))%3;draw();return}
+ if(d.row!==undefined){const y=$('#page').scrollTop;if(app===2)place=+d.row;else person=+d.row;draw(y);if(app===3)$('#page').scrollTop=$('#page').scrollHeight;return}
+ if(b.id==='send'){sent[contact]=!sent[contact];draw(sent[contact]?10000:0)}
+});
+slider.oninput=()=>{previous=0;size(+slider.value)};
+long.onchange=()=>draw();
+$('#grip').onpointerdown=e=>{
+ previous=0;const start=e.clientX,w=frame.offsetWidth,g=e.target;g.setPointerCapture(e.pointerId);
+ g.onpointermove=m=>size(w+(m.clientX-start)*2);
+ g.onlostpointercapture=()=>g.onpointermove=null
+};
+window.onresize=()=>size(+slider.value);
+const q=new URLSearchParams(location.search);
+app=Math.max(0,Math.min(3,Number(q.get('app'))||0));long.checked=q.has('long');
+size(Number(q.get('w'))||960);draw();document.fonts.ready.then(stats);
+new ResizeObserver(stats).observe(frame);
+</script>
+</html>

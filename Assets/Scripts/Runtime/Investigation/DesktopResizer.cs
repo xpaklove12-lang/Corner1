@@ -14,6 +14,8 @@ namespace EyeMaze
         [SerializeField] private RectTransform _window;
 
         [Header("크기")]
+        [Tooltip("연결하면 창 안의 글자 크기를 유지하며 폭과 내용에 맞춰 배치한다")]
+        [SerializeField] private ResponsiveWindowLayout _responsive;
         [Tooltip("이보다 작게 줄어들지 않는다. 내용 묶음이 있으면 가로만 쓴다")]
         [SerializeField] private Vector2 _minimumSize = new Vector2(480f, 360f);
         [Tooltip("창이 처음 크기보다 작아지면 글씨까지 함께 줄고, 한쪽만 늘리면 그쪽 칸이 넓어질 내용. 비우면 안의 요소가 앵커대로만 늘어난다")]
@@ -45,6 +47,8 @@ namespace EyeMaze
         // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
         private Rect? _keptArea;
         private bool _released;
+        private bool _manualHeight;
+        private bool _startManualHeight;
 
         private Vector2 WindowScale => _window.localScale;
         private Rect Frame => new Rect((Vector2)_window.localPosition / WindowScale + _window.rect.min, _window.rect.size);
@@ -54,6 +58,7 @@ namespace EyeMaze
             Vector2.Scale(_window.rect.size, WindowScale));
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
         internal bool Kept => _keptArea.HasValue && !_released;
+        internal bool Responsive => _responsive != null;
         internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
@@ -66,7 +71,11 @@ namespace EyeMaze
         internal void LoadFrame()
         {
             RememberFrame();
-            if (DesktopFrames.TryLoad(_window.name, out Rect area)) _keptArea = area;
+            if (DesktopFrames.TryLoad(_window.name, out Rect area, out bool autoHeight))
+            {
+                _keptArea = area;
+                _manualHeight = !autoHeight;
+            }
         }
 
         /// <summary>비교를 시작할 때 창의 현재 위치와 크기, 배율을 복원용으로 기억한다. 사용자가 크기를 바꾼 창은 처음 값을 그대로 둔다.</summary>
@@ -102,13 +111,14 @@ namespace EyeMaze
         /// <summary>사용자가 크기를 바꾼 창이면 기억한 영역을 저장한다. 입력값은 없으며 저장된 창 크기를 바꾼다.</summary>
         internal void StoreFrame()
         {
-            if (Kept) DesktopFrames.Store(_window.name, _keptArea.Value);
+            if (Kept) DesktopFrames.Store(_window.name, _keptArea.Value, Responsive && !_manualHeight);
         }
 
         /// <summary>기억한 영역 area를 지금 작업 영역 안에 다 들어오게 줄이고 옮겨 반환한다. 비율을 지키는 창은 왼쪽 위를 붙박아 두고 가로와 세로를 함께 줄인다.</summary>
         private Rect Inside(Rect area)
         {
             Rect work = WorkArea;
+            if (Responsive) area.size = Vector2.Max(area.size, MinimumSize);
             Vector2 size = Vector2.Min(area.size, work.size);
             if (_keepAspect && _content != null)
             {
@@ -119,13 +129,31 @@ namespace EyeMaze
             return new Rect(Mathf.Clamp(area.x, work.xMin, work.xMax - size.x), Mathf.Clamp(area.y, work.yMin, work.yMax - size.y), size.x, size.y);
         }
 
-        /// <summary>창을 바탕 화면의 영역 area에 맞춘다. 창이 최소 크기보다 작을 때만 글씨까지 줄이고, 커지면 글씨도 원래 크기까지 키운다.</summary>
+        /// <summary>창을 바탕 화면의 영역 area에 맞춘다. 반응형 창은 원래 배율을 유지하고 다른 창은 최소 크기보다 작을 때 배율을 낮춘다.</summary>
         private void Show(Rect area)
         {
             Vector2 minimum = MinimumSize;
-            float scale = Mathf.Min(1f, area.width / minimum.x, area.height / minimum.y);
+            float scale = Responsive ? 1f : Mathf.Min(1f, area.width / minimum.x, area.height / minimum.y);
             _window.localScale = new Vector3(_originalScale.x * scale, _originalScale.y * scale, _originalScale.z);
             Place(WindowSpace(area));
+        }
+
+        /// <summary>내용이 요구하는 전체 높이 desired를 작업 영역 안에 적용하고 창 크기가 바뀌었는지 반환한다.</summary>
+        internal bool FitContentHeight(float desired)
+        {
+            if (!Responsive || _released || _dragEdge != Vector2Int.zero || _manualHeight) return false;
+            Rect area = DesktopFrame;
+            Rect work = WorkArea;
+            if (work.height <= 0f || work.width <= 0f) return false;
+            float height = Mathf.Clamp(Mathf.Ceil(desired) * WindowScale.y, MinimumSize.y, work.height);
+            if (Mathf.Abs(area.height - height) < 0.5f && area.yMin >= work.yMin && area.yMax <= work.yMax) return false;
+
+            // 높이가 늘어날 때 제목 줄을 제자리에 두고 작업 표시줄과 닿으면 위로 민다.
+            area.yMin = area.yMax - height;
+            area = Inside(area);
+            Place(WindowSpace(area));
+            if (Kept) _keptArea = area;
+            return true;
         }
 
         /// <summary>바탕 화면의 영역 area를 창의 현재 배율로 나눠 크기 조절에 쓰는 좌표로 반환한다.</summary>
@@ -134,9 +162,10 @@ namespace EyeMaze
         /// <summary>내용 배율 scale에 고정 제목 줄 높이를 더한 창 크기를 반환한다.</summary>
         private Vector2 ContentSize(float scale) => FullSize * scale - Vector2.up * _content.anchoredPosition.y;
 
-        /// <summary>원래 배율에 비교 배율 scale을 적용해 창을 칸 cell에 맞추고 비율을 유지하는 내용은 가운데에 놓는다.</summary>
+        /// <summary>칸 cell에 맞춰 반응형 창은 재배치하고 고정 배치 창에는 비교 배율 scale과 위쪽 정렬 alignTop을 적용한다.</summary>
         internal void FitCell(Rect cell, float scale, bool alignTop = false)
         {
+            if (Responsive) scale = 1f;
             _window.localScale = new Vector3(_originalScale.x * scale, _originalScale.y * scale, _originalScale.z);
             cell = WindowSpace(cell);
             if (_content != null)
@@ -164,6 +193,7 @@ namespace EyeMaze
             _startScale = WindowScale;
             _startSmallest = Vector2.Scale(Smallest, _startScale);
             _startKept = _keptArea;
+            _startManualHeight = _manualHeight;
             _startReleased = _released;
         }
 
@@ -178,6 +208,7 @@ namespace EyeMaze
             Show(area);
             // 누르기만 했거나 끌었다가 처음 크기로 되돌렸으면 끌기 전에 기억한 것을 그대로 둔다.
             bool changed = (area.size - _startFrame.size).sqrMagnitude >= 1f;
+            _manualHeight = _startManualHeight || Mathf.Abs(area.height - _startFrame.height) >= 1f;
             _keptArea = changed ? area : _startKept;
             _released = !changed && _startReleased;
         }
@@ -199,6 +230,7 @@ namespace EyeMaze
         {
             if (_dragEdge == Vector2Int.zero) return;
             _dragEdge = Vector2Int.zero;
+            if (Responsive) _responsive.InvalidateLayout();
             StoreFrame();
         }
 

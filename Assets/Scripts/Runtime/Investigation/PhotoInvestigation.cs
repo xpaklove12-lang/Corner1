@@ -14,7 +14,6 @@ namespace EyeMaze
         [Header("현지화 문구")]
         [SerializeField] private LocalizedString _textMapTitle;
         [SerializeField] private LocalizedString _textOpenPhoto;
-        [SerializeField] private LocalizedString _textSurvey;
         [SerializeField] private LocalizedString _textMatchRunning;
         [SerializeField] private LocalizedString _textMatchReady;
         [SerializeField] private LocalizedString _textExpandHint;
@@ -54,12 +53,9 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _area;
 
         [Header("조사 글")]
-        [SerializeField] private TMP_Text _heading;
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _recordTitle;
         [SerializeField] private TMP_Text _page;
-        [SerializeField] private TMP_Text _recovery;
-        private readonly LocalizedString _restoring = new("Desktop", "evidence.restoring");
         [SerializeField] private Button _previous;
         [SerializeField] private Button _next;
         [SerializeField] private Button _mapLink;
@@ -270,22 +266,15 @@ namespace EyeMaze
             int count = _comparedDay == null ? ReceivedIn(_index) : owner.PhotosPerGroup;
             bool canTurn = _index >= 0 && count > 1 && _comparedDay == null;
             _previous.interactable = _next.interactable = canTurn;
-            _recovery.gameObject.SetActive(_index >= 0 && _reader.FileCount == 1 && !MapReady);
-            if (_recovery.gameObject.activeSelf)
-                _recovery.text = string.Format(_restoring.GetLocalizedString(), MapReceived, MapPhotoCount);
             _page.text = _index < 0 ? "" : $"{photo % owner.PhotosPerGroup + 1} / {count}";
             _mapHint.text = MapHint();
             if (_index < 0)
             {
                 _recordTitle.text = _title.text;
-                _heading.text = _textMapTitle.GetLocalizedString();
                 _survey.text = _textOpenPhoto.GetLocalizedString();
             }
             else
             {
-                int key = _comparedDay == null ? _selectedPhoto : _candidates.Photo;
-                string number = ((key < 0 ? photo : key) + 1).ToString("00");
-                _heading.text = string.Format(_textSurvey.GetLocalizedString(), number);
                 CaseDay.Shot shot = ShotAt(owner, photo);
                 _recordTitle.text = shot.ReportTitle.IsEmpty ? _title.text : shot.ReportTitle.GetLocalizedString();
                 _survey.text = (shot.ReportBody.IsEmpty ? shot.Survey : shot.ReportBody).GetLocalizedString();

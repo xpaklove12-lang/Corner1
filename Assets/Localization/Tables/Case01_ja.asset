@@ -421,7 +421,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "\u756A\u53F7<pos=49>\u65BD\u8A2D\u540D<pos=218>\u4F5C\u696D\u5185\u5BB9<pos=400>\u52E4\u52D9<pos=480>\u4EBA\u6570"
+    m_Localized: "番号<pos=49>施設名<pos=37%>作業内容<pos=67%>勤務<pos=80%>人数"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

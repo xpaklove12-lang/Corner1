@@ -438,7 +438,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "\uBC88\uD638<pos=49>\uC2DC\uC124\uBA85<pos=218>\uC791\uC5C5 \uB0B4\uC6A9<pos=400>\uADFC\uBB34<pos=480>\uC778\uC6D0"
+    m_Localized: "번호<pos=49>시설명<pos=37%>작업 내용<pos=67%>근무<pos=80%>인원"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530
