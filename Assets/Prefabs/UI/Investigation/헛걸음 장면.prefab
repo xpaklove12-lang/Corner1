@@ -152,7 +152,7 @@ MonoBehaviour:
   - _block: L5
     _video: {fileID: 32900000, guid: 4b66254626c7ca14c8efa6f96b99f2ad, type: 3}
     _sound: 88
-    _lead: 0
+    _lead: 2.6
     _letters: {fileID: 0}
   - _block: L8
     _video: {fileID: 32900000, guid: 112cbece25d7855418522c0f87fe2105, type: 3}
