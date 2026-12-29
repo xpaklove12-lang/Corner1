@@ -208,6 +208,8 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
+- 신원을 확정하면 결과를 잠시 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다. 틀리면 창을 닫지 않는다.
+- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
 
 ### 실종자 조회 (CASE-13)
 
@@ -242,6 +244,7 @@ flowchart TD
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 제목 표시줄 왼쪽에는 프로그램 아이콘과 제목, 오른쪽에는 최소화, 최대화·복원, 닫기 단추가 놓인다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다. 단추 위에서 끌어도 창은 움직이지 않는다.
 - 작업 표시줄에는 연 순서대로 단추가 있다. 단추에는 파일이나 프로그램 이름을 줄이지 않고 적고, 너비는 그 이름에 맞춘다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
+- 시작 옆의 “바탕 화면 보기”를 누르면 보이던 창만 한꺼번에 최소화한다. 같은 자리의 “창 복원”을 누르면 그 창들이 원래 순서로 돌아온다. 미리 최소화했거나 그사이 닫힌 창은 돌아오지 않는다. 복원 전에 창을 따로 열면 다시 “바탕 화면 보기”로 바뀐다.
 - 창을 열거나 닫고 최소화하거나 복원해도 다른 창은 움직이지 않는다. 두 창 이상 보일 때 작업 표시줄의 비교 단추나 F3을 누르면 그때 보이는 창을 나란히 놓는다. 사진 창이 없을 때는 두 개를 좌우에, 세 개를 왼쪽에 둘과 오른쪽에 하나로, 네 개를 두 줄에 둘씩 놓는다. 수사 사진 창이 보이면 사진 창의 자리와 크기를 유지하고 양옆에서 공간이 더 넓은 쪽에 다른 창을 놓는다. 지도와 그 아래 후보 목록은 한 창으로 배치한다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
 - 비교를 시작할 때는 보이는 창의 최대화를 먼저 해제한다. 비교 중에 창을 최대화했다가 제목 줄에서 복원하면 같은 비교 칸으로 돌아간다. 작업 표시줄의 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 비교 중 새로 연 창과 수사 사진 창은 직접 조절한 위치와 크기를 유지한다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
@@ -448,6 +451,7 @@ flowchart TD
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
+- 바탕 화면 프리팹의 작업 표시줄에서 바탕 화면 보기와 업무 종료 단추를 연결한다. 두 단추는 공용 수사 단말 버튼을 사용한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
@@ -493,14 +497,14 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-11 | `IdentityWindow.Submit`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
+| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |

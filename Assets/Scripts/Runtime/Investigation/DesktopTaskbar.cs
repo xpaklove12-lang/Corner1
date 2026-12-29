@@ -1,0 +1,42 @@
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UI;
+
+using TMPro;
+
+namespace EyeMaze
+{
+    /// <summary>수사 단말 작업 표시줄의 바탕 화면 보기와 업무 종료 단추를 관리한다.</summary>
+    public sealed class DesktopTaskbar : MonoBehaviour
+    {
+        [Header("바탕 화면 보기")]
+        [SerializeField] private Button _showDesktop;
+        [SerializeField] private TMP_Text _desktopLabel;
+        private readonly LocalizedString _show = new("Desktop", "case.showDesktop");
+        private readonly LocalizedString _restore = new("Desktop", "case.restoreWindows");
+        private bool _restoring;
+
+        [Header("오늘 업무 마치기")]
+        [SerializeField] private Button _finishDay;
+        [SerializeField] private TMP_Text _finishLabel;
+        private readonly LocalizedString _finish = new("Desktop", "scene.screen.EndShift");
+
+        internal Button ShowDesktop => _showDesktop;
+        internal Button FinishDay => _finishDay;
+
+        /// <summary>복원할 창이 있는지 restore로 받아 다음 동작이 달라졌을 때 단추 문구를 바꾼다.</summary>
+        internal void UpdateDesktopButton(bool restore)
+        {
+            if (_restoring == restore) return;
+            RefreshLabels(restore);
+        }
+
+        /// <summary>복원 여부 restore를 기억하고 두 작업 표시줄 단추의 문구를 현재 언어로 표시한다.</summary>
+        internal void RefreshLabels(bool restore)
+        {
+            _restoring = restore;
+            _desktopLabel.text = (restore ? _restore : _show).GetLocalizedString();
+            _finishLabel.text = _finish.GetLocalizedString();
+        }
+    }
+}
