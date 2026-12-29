@@ -297,6 +297,7 @@ namespace EyeMaze
         private void CompletePlate()
         {
             Now.Solved = true;
+            Now.Dial.Solve();
             GameSound.Play(SoundCue.ScopeSolved);
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
             Now.Received = _reader.Receive(Plate);

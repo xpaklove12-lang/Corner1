@@ -31,6 +31,10 @@ namespace EyeMaze
         [SerializeField, Range(1f, 4f)] private float _hitWidth = 1.8f;
         private float _nextPulse;
 
+        [Header("풀린 뒤 번지는 민트색")]
+        [Tooltip("표적에서 발사점까지 민트색이 번지는 시간(초). 빛이 모이기 전에 보여 주는 시간보다 짧게 둔다.")]
+        [SerializeField, Min(0.05f)] private float _mintSeconds = 0.45f;
+
         [Header("풀린 뒤 모이는 빛")]
         [SerializeField] private IrisGather _gather = new IrisGather();
 
@@ -73,8 +77,9 @@ namespace EyeMaze
         void Update()
         {
             if (_dial == null || graphic.canvas == null) return;
-            // 빛이 모이는 동안에는 움직임이 끊기지 않게 매 프레임 그린다.
-            if (Time.unscaledTime < _nextPulse && !_gather.Moving(_dial)) return;
+            // 민트색이 번지거나 빛이 모이는 동안에는 움직임이 끊기지 않게 매 프레임 그린다.
+            bool spreading = _dial.SolvedAge >= 0f && _dial.SolvedAge <= _mintSeconds;
+            if (Time.unscaledTime < _nextPulse && !spreading && !_gather.Moving(_dial)) return;
             _nextPulse = Time.unscaledTime + 1f / 30f;
             graphic.SetVerticesDirty();
         }
@@ -94,6 +99,7 @@ namespace EyeMaze
             _painter.BeamIntensity = _beamIntensity;
             _painter.MissIntensity = _missIntensity;
             _painter.HitWidth = _hitWidth;
+            _painter.MintSeconds = _mintSeconds;
             _painter.Begin(mesh, Radius, Time.unscaledTime);
             _painter.Draw(_dial, _dial.Selected);
             _gather.Draw(mesh, _dial, Radius);
