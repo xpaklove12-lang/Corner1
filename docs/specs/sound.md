@@ -265,7 +265,7 @@ flowchart TD
 | SND-72 | `AwayTime.DeltaTime`, `GameInputManager.SkipHeld` |
 | SND-73 | `SoundLoop.OfficePasser` |
 | SND-74 | `IrisDial.Tint`, 소리 설정의 `ScopeTint` 칸 |
-| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.Update`의 `LookupDone` 신호, `IdentityWindow.Search`와 `IdentityWindow.TickSearch`의 `Lookup` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
+| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.Update`의 `LookupDone` 신호, `IdentityWindow.Search`와 `IdentityWindow.TickSearch`의 `LookupStart`, `LookupFail` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
 | SND-76 | `OptographerFans.Advance`, `GameSound.DriveLoop`, `SoundLoop.DeviceFan` |
 
 ### 메모
