@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050036
-    m_Localized: Features
+    m_Localized: Findings
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619550
@@ -347,23 +347,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113104
-    m_Localized: Right knee surgery scar
+    m_Localized: Right knee surgery
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113105
-    m_Localized: Left knee surgery scar
+    m_Localized: Left knee surgery
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113106
-    m_Localized: Back surgery scar
+    m_Localized: Slipped disc surgery
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113107
-    m_Localized: Shoulder surgery scar
+    m_Localized: Shoulder surgery
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113108
-    m_Localized: Appendectomy scar
+    m_Localized: Appendectomy
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113109
@@ -459,7 +459,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1692495215702016
-    m_Localized: Wrist surgery scar
+    m_Localized: Wrist surgery
     m_Metadata:
       m_Items: []
   references:

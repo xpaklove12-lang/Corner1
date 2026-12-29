@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: "\u8EAB\u4F53\u7684\u7279\u5FB4\n\u52E4\u52D9\u5148\n\u5C4A\u51FA\u4EBA\n\u5C4A\u51FA\u5185\u5BB9"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\n\u52E4\u52D9\u5148\n\u5C4A\u51FA\u4EBA\n\u5C4A\u51FA\u5185\u5BB9"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900120
@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "氏名<pos=33%>年齢<pos=40%>職業<pos=61%>勤務先"
+    m_Localized: "\u6C0F\u540D<pos=33%>\u5E74\u9F62<pos=40%>\u8077\u696D<pos=61%>\u52E4\u52D9\u5148"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -930,11 +930,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000023
-    m_Localized: "全体地図"
+    m_Localized: "\u5168\u4F53\u5730\u56F3"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000024
-    m_Localized: "候補中心"
+    m_Localized: "\u5019\u88DC\u4E2D\u5FC3"
     m_Metadata:
       m_Items: []
   references:

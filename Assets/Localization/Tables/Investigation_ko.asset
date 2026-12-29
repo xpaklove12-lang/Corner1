@@ -210,7 +210,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050036
-    m_Localized: "\uC2E0\uCCB4 \uD2B9\uC9D5"
+    m_Localized: "\uD2B9\uC774\uC0AC\uD56D"
     m_Metadata:
       m_Items: []
   - m_Id: 65256225091584
@@ -352,23 +352,23 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113104
-    m_Localized: "\uC624\uB978 \uBB34\uB98E \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uC624\uB978\uCABD \uBB34\uB98E \uC218\uC220"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113105
-    m_Localized: "\uC67C \uBB34\uB98E \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uC67C\uCABD \uBB34\uB98E \uC218\uC220"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113106
-    m_Localized: "\uD5C8\uB9AC \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uD5C8\uB9AC \uB514\uC2A4\uD06C \uC218\uC220"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113107
-    m_Localized: "\uC5B4\uAE68 \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uC5B4\uAE68 \uC218\uC220"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113108
-    m_Localized: "\uB9F9\uC7A5 \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uB9F9\uC7A5 \uC218\uC220"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113109
@@ -464,7 +464,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1692495215702016
-    m_Localized: "\uC190\uBAA9 \uC218\uC220 \uC790\uAD6D"
+    m_Localized: "\uC190\uBAA9 \uC218\uC220"
     m_Metadata:
       m_Items: []
   references:

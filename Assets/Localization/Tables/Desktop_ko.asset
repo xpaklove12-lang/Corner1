@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: "\uC2E0\uCCB4 \uD2B9\uC9D5\n\uADFC\uBB34\uC9C0\n\uC2E0\uACE0\uC790\n\uC2E0\uACE0
+    m_Localized: "\uD2B9\uC774\uC0AC\uD56D\n\uADFC\uBB34\uC9C0\n\uC2E0\uACE0\uC790\n\uC2E0\uACE0
       \uB0B4\uC6A9"
     m_Metadata:
       m_Items: []
@@ -32,7 +32,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "이름<pos=33%>나이<pos=40%>직업<pos=61%>실종 전 근무지"
+    m_Localized: "\uC774\uB984<pos=33%>\uB098\uC774<pos=40%>\uC9C1\uC5C5<pos=61%>\uC2E4\uC885
+      \uC804 \uADFC\uBB34\uC9C0"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -975,11 +976,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000023
-    m_Localized: "전체 지도"
+    m_Localized: "\uC804\uCCB4 \uC9C0\uB3C4"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000024
-    m_Localized: "후보 중심"
+    m_Localized: "\uD6C4\uBCF4 \uC911\uC2EC"
     m_Metadata:
       m_Items: []
   references:

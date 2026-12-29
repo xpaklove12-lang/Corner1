@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: 'Traits
+    m_Localized: 'Findings
 
       Workplace
 
@@ -37,7 +37,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "Name<pos=33%>Age<pos=40%>Job<pos=61%>Workplace"
+    m_Localized: Name<pos=33%>Age<pos=40%>Job<pos=61%>Workplace
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -997,11 +997,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000023
-    m_Localized: "Full map"
+    m_Localized: Full map
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000024
-    m_Localized: "Fit sites"
+    m_Localized: Fit sites
     m_Metadata:
       m_Items: []
   references:

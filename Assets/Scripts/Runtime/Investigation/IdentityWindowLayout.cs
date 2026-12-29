@@ -47,6 +47,7 @@ namespace EyeMaze
         [SerializeField] private RectTransform _footerLine;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private RectTransform _reset;
+        [SerializeField] private RectTransform _search;
         [SerializeField] private RectTransform _exclude;
         [SerializeField] private RectTransform _submit;
         [SerializeField] private RectTransform _finish;
@@ -95,7 +96,7 @@ namespace EyeMaze
             SetRect(_filterLabels[2], 18f, top, LABEL_WIDTH, 32f);
             top = PlaceChoices(_ages, CHOICE_LEFT, top, space, stacked ? 2 : 4);
             SetRect(_filterLabels[3], 18f, top, LABEL_WIDTH, 32f);
-            top = PlaceChoices(_features, CHOICE_LEFT, top, space, stacked ? 2 : 4);
+            top = PlaceChoices(_features, CHOICE_LEFT, top, space, stacked ? 2 : 3);
             SetRect(_filterLabels[4], 18f, top, LABEL_WIDTH, 32f);
             SetRect(_jobButton, CHOICE_LEFT, top, 147f, 32f);
             float notice = TextHeight(_jobNotice, space, 32f);
@@ -179,7 +180,8 @@ namespace EyeMaze
             SetRect(_footerLine, 10f, top - status - 4f, width - 20f, 1f);
             SetRect(_status.rectTransform, 10f, top - status - 3f, width - 20f, status);
             SetRect(_reset, 9f, top, 76f, 43f);
-            SetRect(_exclude, 90f, top, 121f, 43f);
+            SetRect(_search, 90f, top, 76f, 43f);
+            SetRect(_exclude, 171f, top, 121f, 43f);
             SetRect(_submit, width - 165f, top, 156f, 43f);
             SetRect(_finish, width - 165f, top, 156f, 43f);
             return status + 60f;

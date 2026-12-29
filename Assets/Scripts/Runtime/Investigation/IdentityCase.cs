@@ -14,7 +14,6 @@ namespace EyeMaze
         internal const int NONE = -1;
         internal const int CATEGORY_COUNT = 5;
         internal const int JOB = (int)Category.Job;
-        private const int SURGERY_SCAR = 0;
         private const string NO_TRAIT = "—";
         private const int JOB_SLOTS = 6;
 
@@ -27,11 +26,11 @@ namespace EyeMaze
         {
             [Tooltip("이름 문구 key. 뒤에 .note를 붙인 key가 신고 내용이다")]
             [SerializeField] private LocalizedString _key;
-            [Tooltip("신고 내용. 신체 특징과 신고자는 적지 않는다")]
+            [Tooltip("신고 내용. 언제 어떻게 사라졌는지만 적고 몸에 관한 것과 신고자는 적지 않는다")]
             [SerializeField] private LocalizedString _note;
             [Tooltip("실종 신고를 한 사람")]
             [SerializeField] private LocalizedString _reporter;
-            [Tooltip("위치까지 적은 신체 특징. 비우면 아래 신체 특징 번호의 이름이 나온다")]
+            [Tooltip("특이사항에 적는, 위치까지 적은 특징. 비우면 아래 특징 번호의 이름이 나온다")]
             [SerializeField] private LocalizedString _trait;
             [SerializeField, Min(1)] private int _age;
             [Tooltip("직업 문구 key. 명단에 적힌 직업이 신원 확인 창의 직업 버튼이 된다")]
@@ -39,7 +38,9 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _workplace;
             [Tooltip("주 사용 손 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _hand;
-            [Tooltip("검색할 신체 특징 번호. 0은 신고 내용의 수술이나 관련 부상, -1은 해당 없음")]
+            [Tooltip("켜면 특이사항에 주 사용 손을 적는다. 끄더라도 검색에는 쓰인다")]
+            [SerializeField] private bool _handReported;
+            [Tooltip("검색할 특징 번호. 맨 위가 0이고 -1은 해당 없음")]
             [SerializeField, Min(NONE)] private int _feature = NONE;
             [Tooltip("성별 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _gender;
@@ -52,6 +53,7 @@ namespace EyeMaze
             internal LocalizedString Job => _job;
             internal LocalizedString Workplace => _workplace;
             internal int Hand => _hand;
+            internal bool HandReported => _handReported;
             internal int Feature => _feature;
             internal int Gender => _gender;
         }
@@ -158,7 +160,9 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _ages = Array.Empty<LocalizedString>();
         [SerializeField, Min(0)] private int _youngest = 20;
         [SerializeField] private LocalizedString[] _hands = Array.Empty<LocalizedString>();
-        [Tooltip("신체 특징 검색 단추 순서. 첫 항목은 수술 자국이다")]
+        [Tooltip("특이사항에 적는 주 사용 손. 순서는 위의 검색 값과 같다")]
+        [SerializeField] private LocalizedString[] _handedness = Array.Empty<LocalizedString>();
+        [Tooltip("특이사항 검색 단추 순서")]
         [SerializeField] private LocalizedString[] _features = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _genders = Array.Empty<LocalizedString>();
 
@@ -234,12 +238,15 @@ namespace EyeMaze
         /// <summary>실종자 번호 person을 신고한 사람을 현재 언어로 반환한다.</summary>
         internal string ReporterOf(int person) => _people[person].Reporter.GetLocalizedString();
 
-        /// <summary>실종자 번호 person의 겉으로 보이는 특징을 현재 언어로 반환한다. 수술과 관련 부상은 신고 내용에서만 보여 준다.</summary>
+        /// <summary>실종자 번호 person의 특이사항을 현재 언어로 반환한다. 신고된 주 사용 손과 몸의 특징을 한 줄로 묶고, 둘 다 없으면 NO_TRAIT를 쓴다.</summary>
         internal string TraitsOf(int person)
         {
             Person record = _people[person];
-            if (record.Feature == NONE || record.Feature == SURGERY_SCAR) return NO_TRAIT;
-            return (record.Trait.IsEmpty ? _features[record.Feature] : record.Trait).GetLocalizedString();
+            string hand = record.HandReported ? _handedness[record.Hand].GetLocalizedString() : "";
+            string trait = !record.Trait.IsEmpty ? record.Trait.GetLocalizedString() :
+                record.Feature != NONE ? _features[record.Feature].GetLocalizedString() : "";
+            if (hand.Length == 0) return trait.Length == 0 ? NO_TRAIT : trait;
+            return trait.Length == 0 ? hand : $"{hand}  ·  {trait}";
         }
 
         /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>
