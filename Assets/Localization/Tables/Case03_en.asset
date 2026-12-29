@@ -157,7 +157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: Left-handed. Went out Saturday evening and never came back.
+    m_Localized: "Left-handed. Went out Saturday for evening plans and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -221,7 +221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: Right-handed. Went out Saturday evening and never came back.
+    m_Localized: "Right-handed. Went out Saturday for evening plans and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -567,20 +567,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=110>My Love\u2665\n\n1.
-      11. 18:55<pos=110>Received<indent=180>What are you doing? Why aren't you answering?</indent>\n1.
-      11. 19:20<pos=110>Sent<indent=180>Sorry :( The saw was so loud I missed the
-      alert</indent>\n1. 11. 19:22<pos=110>Received<indent=180>-_-</indent>\n1. 12.
-      12:20<pos=110>Sent<indent=180>Got the tickets. The 5:40 one</indent>\n1. 12.
-      12:24<pos=110>Received<indent=180>Great. I'll finish this client's color, get
-      ready and head over.</indent>\n1. 12. 15:48<pos=110>Sent<indent=180>Heading
-      out now</indent>\n1. 12. 15:51<pos=110>Received<indent=180>No rush. The hair
-      dye won't come off my hands :(</indent>\n1. 12. 22:12<pos=110>Received<indent=180>Where
-      did you go? You said just one call</indent>\n1. 12. 22:25<pos=110>Received<indent=180>Where
-      are you.. I'm cold..</indent>\n1. 12. 22:31<pos=110>Sent<indent=180>Come to
-      the greenhouse.</indent>\n1. 12. 22:33<pos=110>Received<indent=180>The greenhouse?
-      Why did you go there? What are you doing? Come back here.</indent>\n1. 12.
-      23:36<pos=110>Received<indent=180>Let's talk. I'll come to you.</indent>"
+    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=132>My Love\u2665\n\n1. 11. 18:55<pos=132>Received<indent=242>What are you doing? Why aren't you answering?</indent>\n1. 11. 19:20<pos=132>Sent<indent=242>Sorry :( The saw was so loud I missed the alert</indent>\n1. 11. 19:22<pos=132>Received<indent=242>-_-</indent>\n1. 12. 12:20<pos=132>Sent<indent=242>Got the tickets. The 5:40 one</indent>\n1. 12. 12:24<pos=132>Received<indent=242>Great. I'll finish this client's color, get ready and head over.</indent>\n1. 12. 15:48<pos=132>Sent<indent=242>Heading out now. A customer's chair design was tricky, so I'm running a little late.</indent>\n1. 12. 15:51<pos=132>Received<indent=242>No rush. The dye won't come off my hands either, still scrubbing :(</indent>\n1. 12. 22:12<pos=132>Received<indent=242>Where did you go? You said just one call</indent>\n1. 12. 22:25<pos=132>Received<indent=242>Where are you.. I'm cold..</indent>\n1. 12. 22:31<pos=132>Sent<indent=242>Come to the greenhouse.</indent>\n1. 12. 22:33<pos=132>Received<indent=242>The greenhouse? Why did you go there? What are you doing? Come back here.</indent>\n1. 12. 23:36<pos=132>Received<indent=242>Let's talk. I'll come to you.</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840
