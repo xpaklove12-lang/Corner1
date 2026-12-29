@@ -38,6 +38,8 @@ namespace EyeMaze
         private bool _split;
         private bool _chimed;
         private bool _rushing;
+        // 고리를 놓아 판이 풀린 시각
+        private float _solvedAt = float.PositiveInfinity;
         // 맞춘 빛을 동공으로 모으기로 한 시각
         private float _gatheredAt = float.PositiveInfinity;
 
@@ -51,9 +53,14 @@ namespace EyeMaze
         internal int Selected { get; private set; }
         internal int RayCount { get; private set; }
         internal bool Complete => Array.IndexOf(Lit, false) < 0;
+        /// <summary>고리를 놓아 판이 풀린 뒤 지난 시간(초). 풀리지 않았으면 0보다 작고, 돌리는 동안에는 모든 표적이 켜져도 그대로다.</summary>
+        internal float SolvedAge => Time.unscaledTime - _solvedAt;
         internal float Step => 360f / Stage.Layout.Sectors;
         /// <summary>빛을 모으기로 한 뒤 지난 시간(초). 모으지 않는 판이면 0보다 작다.</summary>
         internal float GatherAge => Time.unscaledTime - _gatheredAt;
+
+        /// <summary>지금 시각을 판이 풀린 시각으로 기록해 표적부터 민트색이 번지기 시작하게 한다.</summary>
+        internal void Solve() => _solvedAt = Time.unscaledTime;
 
         /// <summary>지금 시각을 기록해 맞춘 빛이 동공으로 모이기 시작하게 한다.</summary>
         internal void Gather() => _gatheredAt = Time.unscaledTime;

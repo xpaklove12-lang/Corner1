@@ -55,11 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800207
-    m_Localized: 'At dawn, a rusty bus stands behind stacks of spare tires.
-
-
-      It
-      may have sat idle for months. Check bus depots and repair yards.'
+    m_Localized: At dawn, a rusty bus stands behind stacks of spare tires.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800208
@@ -67,12 +63,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800209
-    m_Localized: 'A heavy press crushes a car beyond a wire fence.
-
-
-      The victim
-      may have been outside the yard. Check the perimeter of vehicle dismantling
-      sites.'
+    m_Localized: A heavy press crushes a vehicle beyond a wire fence. Crumpled trucks
+      are stacked high on both sides.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800210
@@ -80,11 +72,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800211
-    m_Localized: 'Only a warning light shines in the dark. The work lights are off.
-
-
-      The
-      shift may have ended. Check which sites still have staff at night.'
+    m_Localized: Only the crossing signal shines in the dark. Low workshops line
+      the railway tracks.
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
@@ -108,10 +97,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 193686530797569
     m_Localized: "Body<indent=3em>Male, 40\u201348 by tooth wear</indent>"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 193686530797570
-    m_Localized: Hand<indent=3em>Calluses, right palm</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 193686530797571
@@ -157,23 +142,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852424
-    m_Localized: Ointment
+    m_Localized: Scissors
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852425
-    m_Localized: 'Content<pos=5.6em>Burn ointment, 20 g
+    m_Localized: 'Content<pos=5.6em>Scissors, blades overlap in reverse
 
-      State<pos=5.6em>Creased
-      tube, discolored cap
+      State<pos=5.6em>Bandage
+      residue on blades, scuffed handles
 
-      Remarks<pos=5.6em>Medicine for treatment'
+      Remarks<pos=5.6em>Made for left-handed
+      use'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852426
     m_Localized: 'Content<pos=5.6em>None
 
-      State<pos=5.6em>Rolled up to the
-      end, almost empty
+      State<pos=5.6em>Light rust on blades,
+      worn handles
 
       Remarks<pos=5.6em>Presumed long-term use'
     m_Metadata:
@@ -223,22 +209,22 @@ MonoBehaviour:
   - m_Id: 192128703377408
     m_Localized: 'Early dawn. A lone bus stands behind stacks of spare tires.
 
-      It
-      is covered in rust, as if it has not run in a long time.'
+      Its
+      body is covered in rust.'
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126144
-    m_Localized: 'A heavy press is crushing a car.
+    m_Localized: 'A heavy press is crushing a vehicle.
 
-      The victim seems to have
-      been watching from outside the barbed wire.'
+      Crumpled trucks are
+      stacked high on both sides.'
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126145
-    m_Localized: 'A dark night. Every light is out except the warning signal.
+    m_Localized: 'A dark night. Only the crossing signal is lit.
 
-      Why
-      was the victim still here so late?'
+      Low workshops
+      line the railway tracks.'
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664
@@ -262,7 +248,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573316
-    m_Localized: Drives a refrigerated truck.
+    m_Localized: Left to pick up a load, but the client says he never came.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573317
@@ -270,7 +256,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: Not married.
+    m_Localized: Missed work without notice. Lives alone, and no one was home.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -278,7 +264,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "\u2014"
+    m_Localized: Was not there when I brought the lunch he had left at home.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -286,7 +272,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "\u2014"
+    m_Localized: Only his taxi was found, parked by the road.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -294,7 +280,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "\u2014"
+    m_Localized: Has not answered the phone for three days.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -302,7 +288,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "\u2014"
+    m_Localized: No one has seen him since he finished the last run.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -310,7 +296,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: Raising a 9-year-old daughter.
+    m_Localized: Called his 9-year-old daughter to say he was on his way home. No
+      word since.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -318,7 +305,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "\u2014"
+    m_Localized: Left for a night shift but never showed up for work.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -326,7 +313,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: Lives with his wife.
+    m_Localized: I had dinner waiting, but he did not come home all night.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -334,7 +321,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "\u2014"
+    m_Localized: Said he would come to his father's memorial rite but never did.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -342,7 +329,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "\u2014"
+    m_Localized: Went out without his phone and has not come back.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -350,7 +337,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: Close to retirement.
+    m_Localized: Went for a walk on Friday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -358,7 +345,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "\u2014"
+    m_Localized: Said she was visiting her parents, but they say she never came.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343
@@ -366,7 +353,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573344
-    m_Localized: Drives a moving truck.
+    m_Localized: Left for a moving job. No contact for two days.
     m_Metadata:
       m_Items: []
   - m_Id: 195770558820352
@@ -390,7 +377,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734916
-    m_Localized: 3 shifts, 40 staff / Heavy vehicle storage, car crushing
+    m_Localized: Day, 40 staff / Heavy vehicle storage, car cutting
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734917
@@ -430,7 +417,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: "I contacted Yun Taeho's family yesterday.\nAnother parcel arrived this evening."
+    m_Localized: 'I contacted Yun Taeho''s family yesterday.
+
+      Another parcel
+      arrived this evening.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -458,7 +448,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
-    m_Localized: "We've updated the missing persons list.\nIt now includes the past day's reports from across the country."
+    m_Localized: 'We''ve updated the missing persons list.
+
+      It now includes
+      the past day''s reports from across the country.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904134
@@ -526,7 +519,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904147
-    m_Localized: "Body found at {0}.\nIt was hidden in the cargo box of an abandoned truck, wrapped in plastic.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: 'Body found at {0}.
+
+      It was hidden in the cargo box of an
+      abandoned truck, wrapped in plastic.
+
+      Both eyes are missing from the
+      body.
+
+      Forensics just finished the examination. The findings will follow
+      shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908243

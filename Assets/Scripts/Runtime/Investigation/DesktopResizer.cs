@@ -43,10 +43,15 @@ namespace EyeMaze
         private Vector2 _startPoint;
         private Rect _originalFrame;
         private Vector3 _originalScale;
+        private Rect? _restoreArea;
+        private Vector3 _restoreScale;
+        private Vector2 _contentOrigin;
         private Vector2 _contentSize;
         // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
         private Rect? _keptArea;
         private bool _released;
+        private float _heightBeforeComparison;
+        private bool _freeColumn;
         private bool _manualHeight;
         private bool _startManualHeight;
 
@@ -57,8 +62,19 @@ namespace EyeMaze
         internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
             Vector2.Scale(_window.rect.size, WindowScale));
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
-        internal bool Kept => _keptArea.HasValue && !_released;
+        internal bool Kept => _keptArea.HasValue && !_released && !Maximized;
+        internal bool Maximized => _restoreArea.HasValue;
+        internal float? ManualHeight
+        {
+            get
+            {
+                if (!_manualHeight) return null;
+                if (_released) return _heightBeforeComparison;
+                return Maximized ? _restoreArea.Value.height / _restoreScale.y : _window.rect.height;
+            }
+        }
         internal bool Responsive => _responsive != null;
+        internal bool AutoHeight => Responsive && !Maximized && !_manualHeight && (!_released || _freeColumn) && _dragEdge == Vector2Int.zero;
         internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
@@ -86,9 +102,39 @@ namespace EyeMaze
             _originalScale = _window.localScale;
         }
 
-        /// <summary>사용자가 크기를 바꾼 창은 그 영역으로, 나머지는 비교 전에 기억한 배율과 위치, 크기로 되돌린다.</summary>
+        /// <summary>maximize가 참이면 현재 영역과 배율을 따로 기억하고 작업 영역을 채운다. 해제하면 이전 창이나 비교 칸으로 돌아간다.</summary>
+        internal void SetMaximized(bool maximize)
+        {
+            if (Maximized == maximize) return;
+            if (maximize)
+            {
+                _restoreArea = DesktopFrame;
+                _restoreScale = _window.localScale;
+                if (_content != null) _contentOrigin = _content.anchoredPosition;
+                Show(WorkArea);
+            }
+            else
+            {
+                Rect area = _restoreArea.Value;
+                _restoreArea = null;
+                _window.localScale = _restoreScale;
+                if (_content != null) _content.anchoredPosition = _contentOrigin;
+                // 비교 칸은 창의 평소 최소 크기보다 작을 수 있다.
+                Place(WindowSpace(ClampToWorkArea(area)));
+            }
+            // 조절 테두리와 그 자식인 모서리 빗금은 일반 창에서만 쓴다.
+            gameObject.SetActive(!maximize);
+            if (Responsive) _responsive.InvalidateLayout();
+        }
+
+        /// <summary>최대화한 창은 작업 영역을 채우고 나머지는 사용자가 정한 크기나 비교 전의 배치로 되돌린다.</summary>
         internal void RestoreFrame()
         {
+            if (Maximized)
+            {
+                Show(WorkArea);
+                return;
+            }
             if (Kept)
             {
                 Show(Inside(_keptArea.Value));
@@ -98,8 +144,15 @@ namespace EyeMaze
             Place(_originalFrame);
         }
 
-        /// <summary>모두 나란히 놓는 동안 released이면 사용자가 바꾼 크기를 쓰지 않고, 아니면 다시 쓴다. 기억한 크기는 지우지 않는다.</summary>
-        internal void Release(bool released) => _released = released;
+        /// <summary>released가 참이면 비교 전 크기를 보존하고 freeColumn인 경우에만 같은 열 안에서 높이 조절을 허용한다.</summary>
+        internal void Release(bool released, bool freeColumn = false)
+        {
+            if (released) _heightBeforeComparison = _window.rect.height;
+            _released = released;
+            _freeColumn = freeColumn;
+            // 비교 칸과 복원할 창의 크기가 같아도 자동 높이 적용 여부가 달라진다.
+            if (Responsive) _responsive.InvalidateLayout();
+        }
 
         /// <summary>제목 줄을 끌어 옮긴 창이 크기를 바꾼 창이면 옮긴 자리도 기억한다. 입력값은 없으며 기억한 영역을 바꾼다.</summary>
         internal void KeepMoved()
@@ -126,7 +179,18 @@ namespace EyeMaze
                 size = Vector2.Scale(ContentSize(Mathf.Min(inner.x / FullSize.x, inner.y / FullSize.y)), _originalScale);
                 area.y = area.yMax - size.y;
             }
-            return new Rect(Mathf.Clamp(area.x, work.xMin, work.xMax - size.x), Mathf.Clamp(area.y, work.yMin, work.yMax - size.y), size.x, size.y);
+            area.size = size;
+            return ClampToWorkArea(area);
+        }
+
+        /// <summary>area가 현재 작업 영역을 벗어나는 만큼만 크기와 위치를 보정해 반환한다.</summary>
+        private Rect ClampToWorkArea(Rect area)
+        {
+            Rect work = WorkArea;
+            area.size = Vector2.Min(area.size, work.size);
+            area.x = Mathf.Clamp(area.x, work.xMin, work.xMax - area.width);
+            area.y = Mathf.Clamp(area.y, work.yMin, work.yMax - area.height);
+            return area;
         }
 
         /// <summary>창을 바탕 화면의 영역 area에 맞춘다. 반응형 창은 원래 배율을 유지하고 다른 창은 최소 크기보다 작을 때 배율을 낮춘다.</summary>
@@ -138,14 +202,22 @@ namespace EyeMaze
             Place(WindowSpace(area));
         }
 
+        /// <summary>지도 결과가 열리거나 닫힐 때 기준 지도 높이에서 다시 내용 높이를 따르게 한다.</summary>
+        internal void FollowContentHeight() => _manualHeight = false;
+
+        /// <summary>원하는 창 높이 desired를 작업 영역 안으로 제한한다. 비교 또는 수동 조절 중에는 현재 창 높이를 반환한다.</summary>
+        internal float ContentHeight(float desired) => AutoHeight
+            ? Mathf.Clamp(Mathf.Ceil(desired), Smallest.y, WorkArea.height / WindowScale.y)
+            : _window.rect.height;
+
         /// <summary>내용이 요구하는 전체 높이 desired를 작업 영역 안에 적용하고 창 크기가 바뀌었는지 반환한다.</summary>
         internal bool FitContentHeight(float desired)
         {
-            if (!Responsive || _released || _dragEdge != Vector2Int.zero || _manualHeight) return false;
+            if (!AutoHeight) return false;
             Rect area = DesktopFrame;
             Rect work = WorkArea;
             if (work.height <= 0f || work.width <= 0f) return false;
-            float height = Mathf.Clamp(Mathf.Ceil(desired) * WindowScale.y, MinimumSize.y, work.height);
+            float height = ContentHeight(desired) * WindowScale.y;
             if (Mathf.Abs(area.height - height) < 0.5f && area.yMin >= work.yMin && area.yMax <= work.yMax) return false;
 
             // 높이가 늘어날 때 제목 줄을 제자리에 두고 작업 표시줄과 닿으면 위로 민다.
@@ -309,9 +381,18 @@ namespace EyeMaze
             Vector2 position = Vector2.Scale(frame.min - _window.rect.min, WindowScale);
             _window.localPosition = new Vector3(position.x, position.y, _window.localPosition.z);
             if (_content == null) return;
-            Vector2 inner = frame.size + Vector2.up * _content.anchoredPosition.y;
+            Vector2 origin = Maximized ? _contentOrigin : _content.anchoredPosition;
+            Vector2 inner = frame.size + Vector2.up * origin.y;
             float scale = Mathf.Min(inner.x / FullSize.x, inner.y / FullSize.y);
             _content.localScale = new Vector3(scale, scale, 1f);
+            if (Maximized)
+            {
+                // 고정 배치의 전화번호부와 전단은 비율을 유지하고 남는 여백을 양쪽으로 나눈다.
+                _content.sizeDelta = FullSize;
+                Vector2 spare = (inner - FullSize * scale) * .5f;
+                _content.anchoredPosition = origin + new Vector2(spare.x, -spare.y);
+                return;
+            }
             if (_keepAspect) return;
             _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, inner.x / scale);
             _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, inner.y / scale);

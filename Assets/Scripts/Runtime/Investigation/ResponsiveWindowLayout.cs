@@ -13,6 +13,7 @@ namespace EyeMaze
         [SerializeField] private DesktopResizer _resizer;
         private readonly Dictionary<TMP_Text, string> _shown = new();
         private bool _dirty;
+        protected DesktopResizer Resizer => _resizer;
 
         protected virtual void OnEnable()
         {
@@ -58,7 +59,7 @@ namespace EyeMaze
         protected abstract float Arrange(float width, float height);
 
         /// <summary>부모 왼쪽 위 기준 위치 left, top과 크기 width, height로 target을 배치하며 기존 피벗을 유지한다.</summary>
-        protected static void SetRect(RectTransform target, float left, float top, float width, float height)
+        protected internal static void SetRect(RectTransform target, float left, float top, float width, float height)
         {
             Vector2 size = new Vector2(Mathf.Max(0f, width), Mathf.Max(0f, height));
             Vector2 pivot = target.pivot;

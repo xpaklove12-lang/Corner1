@@ -55,11 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800201
-    m_Localized: 'Lockers line both sides of the aisle.
-
-
-      Several people could
-      change here at once. Compare staffing levels at each site.'
+    m_Localized: Lockers line both sides of the aisle.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800202
@@ -67,11 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: 'A boat hangs from a crane. The ground below is wet.
-
-
-      It
-      may have just left the water. Check which riverside sites can lift boats ashore.'
+    m_Localized: A boat hangs from a crane. The ground below is wet.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
@@ -79,12 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800205
-    m_Localized: 'Oxygen and acetylene cylinders stand side by side.
-
-
-      The
-      gases are used together to cut or weld metal. Check the work listed for each
-      site.'
+    m_Localized: Oxygen and acetylene cylinders stand side by side.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
@@ -235,7 +222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "\u2014"
+    m_Localized: The home had been empty for days when the rent was due.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -243,7 +230,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: Drives a truck.
+    m_Localized: No contact since he dropped off his last load.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -251,7 +238,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "\u2014"
+    m_Localized: Said he would return the car he borrowed but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -259,7 +246,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "\u2014"
+    m_Localized: Only his fishing bag was at the reservoir. He was nowhere to be
+      seen.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -267,7 +255,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: "\u2014"
+    m_Localized: Left on a trip alone over the school break. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
@@ -275,7 +263,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: Close to retirement.
+    m_Localized: Left home without a word, close to retirement.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
@@ -283,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "\u2014"
+    m_Localized: Went out to meet a friend, but the friend says they had no plans.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -291,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "\u2014"
+    m_Localized: Was going to pick me up from school but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -299,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: "\u2014"
+    m_Localized: Left our drinks early but never got home.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -307,7 +295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: Operates the hoist that lifts boats ashore.
+    m_Localized: Last seen by a coworker, leaving work.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -315,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: "\u2014"
+    m_Localized: Took her shopping bag to the dawn market and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -323,7 +311,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "\u2014"
+    m_Localized: Left home after an argument over money.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -331,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: "\u2014"
+    m_Localized: Never said she would be late, but was not home by morning.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -339,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "\u2014"
+    m_Localized: Texted that she had missed her bus to work. No reply since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -347,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "\u2014"
+    m_Localized: Was going to buy groceries on his way home. No word for two days.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -355,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: "\u2014"
+    m_Localized: I went to pick her up after class, but she had already left.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -363,7 +351,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "\u2014"
+    m_Localized: Said he was out for a drink with a coworker, who says they parted
+      early.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -371,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "\u2014"
+    m_Localized: Took a call during dinner, went out and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -379,7 +368,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "\u2014"
+    m_Localized: Called to say she was down from the mountain. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -387,7 +376,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "\u2014"
+    m_Localized: Left for an out-of-town site, but they say he never arrived.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -395,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "\u2014"
+    m_Localized: His phone is off, and he was not at home.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -403,7 +392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: Drives a taxi. Single by choice.
+    m_Localized: Parked her taxi in the garage and has not come in since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -411,7 +400,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "\u2014"
+    m_Localized: Rode off on a motorcycle Monday night and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -419,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "\u2014"
+    m_Localized: I only found out when the site called to say she had not come in.
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
@@ -499,22 +488,22 @@ MonoBehaviour:
   - m_Id: 10220912619525
     m_Localized: 'Two gas cylinders stand side by side.
 
-      Oxygen and acetylene
-      are mostly used together for metalwork.'
+      The labels read "Oxygen"
+      and "Acetylene."'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
     m_Localized: 'A boat hangs from a crane.
 
-      The floor is still wet, as if
-      the boat was just lifted out of the water.'
+      Water runs down from the bottom
+      of the hull.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
     m_Localized: 'Lockers stand packed along both sides of the changing room.
 
       The
-      victim seems to have worked alongside many coworkers.'
+      lockers are full of work clothes.'
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000

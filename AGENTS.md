@@ -41,6 +41,7 @@ private void ProcessMovement(Vector2 moveInput)
 - `[SerializeField] public`은 사용하지 않는다.
 - `[SerializeField]`가 필요하지 않은 필드는 `private`으로 선언한다.
 ### UI 생성 규칙
+- 수사 단말과 설정 창을 만들거나 수정할 때 [UI 창 디자인 가이드](docs/art/ui-windows.md)의 역할별 색상, 부품, 글자와 배치 기준을 따른다. 세로 스크롤바는 [공용 프리팹](Assets/Prefabs/UI/Scrollbar.prefab)을 연결한다.
 - UI는 uGUI(com.unity.ugui)와 TextMeshPro로 구성한다. UI Toolkit은 사용하지 않는다.
 - UI GameObject는 코드(new GameObject, AddComponent, Instantiate 등)로 생성하지 않는다.
 - UI GameObject는 Unity 에디터의 GameObject 생성 메뉴(Hierarchy 우클릭 > UI)로 생성하고, 씬 또는 프리팹에 저장한다.

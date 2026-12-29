@@ -22,6 +22,7 @@ namespace EyeMaze
             [Tooltip("단추의 가장 넓은 폭과 가장 좁은 폭")]
             [SerializeField] private LayoutElement _size;
             private LocalizedString _stage;
+            private float _lastWidth;
 
             internal float Widest => _size.preferredWidth;
             internal float Narrowest => _size.minWidth;
@@ -29,8 +30,8 @@ namespace EyeMaze
             /// <summary>눈이 없는 단추를 숨긴다.</summary>
             internal void Hide() => _button.gameObject.SetActive(false);
 
-            /// <summary>이름 name과 단계 문구 key stage를 적고, 고른 눈인지 chosen과 누를 수 있는지 usable에 맞춰 모양을 바꾼다. 글은 단계가 바뀔 때만 다시 적는다.</summary>
-            internal void Show(string name, LocalizedString stage, bool chosen, bool usable, Color plain, Color picked)
+            /// <summary>name과 stage를 표시하고 chosen과 usable에 맞춰 색을 정한다. 제목 줄에서는 탭 폭에 맞게 단계와 이름을 줄인다.</summary>
+            internal void Show(string name, LocalizedString stage, bool chosen, bool usable, Color plain, Color picked, bool inTitle)
             {
                 _button.gameObject.SetActive(true);
                 _button.interactable = usable || chosen;
@@ -38,9 +39,22 @@ namespace EyeMaze
                 Color color = chosen ? picked : plain;
                 color.a = usable || chosen ? 1f : .45f;
                 _label.color = color;
-                if (_stage == stage) return;
+                float width = _label.rectTransform.rect.width;
+                if (_stage == stage && Mathf.Approximately(_lastWidth, width)) return;
                 _stage = stage;
-                _label.text = name + "  ·  " + stage.GetLocalizedString();
+                _lastWidth = width;
+                string text = name + "  ·  " + stage.GetLocalizedString();
+                _label.text = inTitle ? FitLabel(text, name, width) : text;
+            }
+
+            /// <summary>width에 들어가는 전체 문구 text나 이름 name을 반환하고, 둘 다 길면 피해자 번호를 남긴다.</summary>
+            private string FitLabel(string text, string name, float width)
+            {
+                if (_label.GetPreferredValues(text, Mathf.Infinity, Mathf.Infinity).x <= width) return text;
+                if (_label.GetPreferredValues(name, Mathf.Infinity, Mathf.Infinity).x <= width) return name;
+                int start = name.Length;
+                while (start > 0 && char.IsDigit(name[start - 1])) start--;
+                return start < name.Length ? name[start..] : name;
             }
 
             /// <summary>언어가 바뀌면 다음 표시 때 글을 다시 적게 한다.</summary>
@@ -108,7 +122,7 @@ namespace EyeMaze
                 if (count > 1 && i < count)
                 {
                     bool chosen = _photos != null ? _photos.ShowsCase(i) : i == _switch.Index;
-                    _tabs[i].Show(_switch.NameOf(i), _switch.StageOf(i), chosen, usable, _plainText, _pickedText);
+                    _tabs[i].Show(_switch.NameOf(i), _switch.StageOf(i), chosen, usable, _plainText, _pickedText, _title != null);
                     widest += _tabs[i].Widest + _gap;
                     narrowest += _tabs[i].Narrowest + _gap;
                 }
@@ -126,9 +140,12 @@ namespace EyeMaze
         {
             RectTransform row = (RectTransform)transform;
             RectTransform title = _title.rectTransform;
-            float end = row.anchoredPosition.x;
-            float room = ((RectTransform)row.parent).rect.width + end - title.offsetMin.x;
-            float width = Mathf.Clamp(room - _titleWidth, narrowest, widest);
+            // 탭은 창에, 제목은 안쪽으로 들어간 제목 표시줄에 붙어 있다.
+            RectTransform bar = (RectTransform)title.parent;
+            float end = row.anchoredPosition.x - bar.offsetMax.x;
+            float room = bar.rect.width + end - title.offsetMin.x;
+            float reserved = Mathf.Max(_titleWidth, Mathf.Ceil(_title.preferredWidth) + _gap);
+            float width = Mathf.Clamp(room - reserved, narrowest, widest);
             if (!Mathf.Approximately(row.sizeDelta.x, width)) row.sizeDelta = new Vector2(width, row.sizeDelta.y);
 
             float titleEnd = Mathf.Min(_titleEnd, end - width);

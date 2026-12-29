@@ -75,12 +75,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: 'Doors line both sides of the dark corridor. Someone holding a clipboard
-      checks a watch.
-
-
-      The writing is illegible. This photo alone cannot identify
-      the location.'
+    m_Localized: Doors line both sides of the dark corridor. Someone holding a clipboard
+      checks a watch. The writing is illegible.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
@@ -88,11 +84,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: 'Empty tubs line both sides of the aisle. The tiled floor is dry.
-
-
-      Several
-      people could bathe here at once. Check which sites have bathing facilities.'
+    m_Localized: Empty tubs line both sides of the aisle. The tiled floor is dry.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
@@ -100,12 +92,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: 'A hooded figure stands beside an IV stand. The light from behind
-      obscures the face.
-
-
-      An IV bag hangs from the stand. Patients may have
-      been treated here.'
+    m_Localized: A hooded figure stands beside an IV stand. The light from behind
+      obscures the face. An IV bag hangs from the stand.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001
@@ -129,7 +117,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
-    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden in a bathtub.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: 'We found the body at {0}.
+
+      It was wrapped in plastic and
+      hidden in a bathtub.
+
+      Both eyes are missing from the body.
+
+      Forensics
+      just finished the examination. The findings will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000032
@@ -164,7 +160,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
-    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nAnother parcel arrived this evening."
+    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
+
+      Another
+      parcel arrived this evening.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000003
@@ -315,7 +314,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: "\u2014"
+    m_Localized: Went out without his medicine and was not back even after dark.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -323,7 +322,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000047
-    m_Localized: Left work Saturday evening. No contact since.
+    m_Localized: We were going to see a movie, but she never showed up.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000048
@@ -331,7 +330,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Said she would come to our house after her night shift but never
+      did.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -339,7 +339,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000051
-    m_Localized: Lost contact after a night shift.
+    m_Localized: We parted outside the hospital after the night shift. No contact
+      since.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000052
@@ -347,7 +348,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000053
-    m_Localized: Lost contact after overnight call.
+    m_Localized: Called after a night on call to say she would get some sleep. No
+      contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000054
@@ -355,7 +357,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000055
-    m_Localized: "\u2014"
+    m_Localized: Left for church on Sunday morning and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000056
@@ -363,7 +365,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000057
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Was going to pick up our child after her night shift but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000058
@@ -371,7 +373,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Called to say she was stopping at a pharmacy on her way home. No
+      word since.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -379,7 +382,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: Lost contact after a night shift.
+    m_Localized: We were going to shop for clothes after her night shift, but she
+      never came.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -387,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000063
-    m_Localized: "\u2014"
+    m_Localized: They say she never came to work, with patients waiting for her.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000064
@@ -395,7 +399,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000065
-    m_Localized: Worked night security.
+    m_Localized: They say she left on her pre-dawn rounds and never returned to her
+      post.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000066
@@ -403,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000067
-    m_Localized: Lost contact after a night shift.
+    m_Localized: The hospital says she left in the morning, but she never came home.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000068
@@ -411,7 +416,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000069
-    m_Localized: "\u2014"
+    m_Localized: Left on a house call, but the patient says he never came.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000070
@@ -419,7 +424,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000071
-    m_Localized: "\u2014"
+    m_Localized: Did not turn up at opening time. I went to check, and she was not
+      home either.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000072
@@ -427,7 +433,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000073
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Said she would bring me kimchi but never came. She is not answering
+      her phone.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000074
@@ -435,7 +442,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000075
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Said he was going to work out after his night shift, but the gym
+      says he never came.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000076
@@ -443,7 +451,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000077
-    m_Localized: Cares for patients. Left the hospital at night. No contact since.
+    m_Localized: They say she left once her patient was asleep, but she never came
+      home.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000078
@@ -451,7 +460,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000079
-    m_Localized: Lost contact after a night shift.
+    m_Localized: No one has seen her since she left the hospital after her shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000080
@@ -459,7 +468,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Said she would call when she got off in the morning. No word since.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
@@ -467,7 +476,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000083
-    m_Localized: "\u2014"
+    m_Localized: Said she would come and see my new place but never did.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000084
@@ -475,7 +484,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: "\u2014"
+    m_Localized: Called to say he was getting off the bus but never came home.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100

@@ -130,8 +130,8 @@ namespace EyeMaze
         /// <summary>다른 창의 조사 내용을 유지하고 사진 일람에서 선택한 원본 창을 복원한다.</summary>
         internal void OpenPhotoRecord() => _desktop.OpenPhotoRecord();
 
-        /// <summary>현재 사진과 선택한 단서를 유지하고 지도와 수색 후보 창을 다시 표시한다.</summary>
-        internal void OpenSearchWindows(bool results) => _desktop.OpenSearchWindows(results);
+        /// <summary>현재 사진과 선택한 단서를 유지하고 수사 지도 창을 다시 표시한다.</summary>
+        internal void OpenSearchWindows() => _desktop.OpenSearchWindows();
 
         internal string MapTitle => _desktop.MapTitle;
         internal bool MapVisible => _desktop.MapVisible;
@@ -139,11 +139,11 @@ namespace EyeMaze
         /// <summary>현재 대조 범위 hint를 지도 창에 전달한다.</summary>
         internal void ShowMapHint(string hint) => _desktop.ShowMapHint(hint);
 
-        /// <summary>검색을 마친 시점에 보고 있는 단말에서 후보 목록을 연다.</summary>
-        internal void ShowSearchResult() => _desktop.ShowSearchResult();
+        /// <summary>현재 판독 결과에 따라 show가 참이면 지도 안의 후보 목록을 펼치고 아니면 접는다.</summary>
+        internal void ShowCandidates(bool show) => _desktop.ShowCandidates(show);
 
-        /// <summary>현재 보이는 지도와 후보 창에 맞춰 수사자료의 하단 조작을 갱신한다.</summary>
-        internal void RefreshPhotoActions() => _search.ShowActions(_desktop.MapVisible, _desktop.CandidatesVisible, _desktop.CandidatesTitle);
+        /// <summary>지도 창과 그 안의 후보 목록이 보이는지에 따라 수사자료의 하단 조작을 갱신한다.</summary>
+        internal void RefreshPhotoActions() => _search.ShowActions(_desktop.MapVisible, _desktop.CandidatesVisible);
 
         internal string ActionText => _action.text;
 
@@ -278,8 +278,15 @@ namespace EyeMaze
             MapCase.StageTime(found ? CaseStage.AutopsyReceived : CaseStage.Discovery) - MapCase.StageTime(CaseStage.Dispatch);
 
         // 출동에 걸린 시간을 시계에 더하는 메서드 추가
-        /// <summary>마지막 출동의 결과에 맞는 시간만큼 사건 시계를 옮긴다. 현장 영상이 화면을 다 가린 뒤에 부른다.</summary>
-        internal void PassTrip() => AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
+        /// <summary>마지막 출동의 결과에 맞는 시간만큼 사건 시계를 옮긴다.</summary>
+        private void PassTrip() => AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
+
+        /// <summary>출동에 걸린 시간을 시계에 더하고, 시신을 찾았으면 수사 사진 창과 수사 지도 창을 닫는다. 현장 영상이 화면을 다 가린 뒤에 부른다.</summary>
+        internal void FinishTrip()
+        {
+            PassTrip();
+            if (SiteFound) _desktop.CloseEvidence();
+        }
 
         /// <summary>사건 day가 대사 지점 point를 지날 때 연결된 시각을 반영하고 기록할 일시를 반환한다.</summary>
         internal System.DateTime ApplyCue(CaseDay day, string point)
@@ -322,7 +329,7 @@ namespace EyeMaze
         /// <summary>방금 받은 사진을 판독 대기 상태로 바꾸고 도착한 소리를 낸다. 사진 창은 컴퓨터 앞에 도착할 때 열린다.</summary>
         internal void Arrive()
         {
-            _desktop.FocusNewPhoto();
+            _desktop.ShowCandidates(false);
             Now.View = View.Fragment;
             Now.KeptCount = 0;
             _status.text = _textRecover.GetLocalizedString();
@@ -344,7 +351,6 @@ namespace EyeMaze
             if (found)
             {
                 Trip.Found = true;
-                _desktop.CloseCandidates();
                 // 함께 쓰는 지도에서 찾았으면 다른 눈의 사진도 더 대조할 것이 없다.
                 if (SharedMap)
                     for (int i = 0; i < CaseCount; i++) _cases.Of(CaseAt(i)).View = View.Closed;

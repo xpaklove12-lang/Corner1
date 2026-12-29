@@ -519,6 +519,14 @@ MonoBehaviour:
     m_Key: case.restore
     m_Metadata:
       m_Items: []
+  - m_Id: 72306833911818
+    m_Key: case.showDesktop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911819
+    m_Key: case.restoreWindows
+    m_Metadata:
+      m_Items: []
   - m_Id: 610898617937920
     m_Key: case.phonebook
     m_Metadata:
@@ -921,6 +929,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000022
     m_Key: case.wanted.differs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000023
+    m_Key: "case.map.full"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000024
+    m_Key: "case.map.focus"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004118

@@ -144,6 +144,7 @@ flowchart TD
 - 후보 검색이 사진 한 장의 대조를 시작할 때마다 짧은 전자음이 난다. 사진이 세 장이면 세 번 난다.
 - 마우스로 작은 사진을 고를 때는 이 전자음이 아니라 단추 소리가 난다.
 - 직업 조회가 끝나 직업이 모두 나오면 조회 완료 소리가 난다.
+- 실종자 검색을 누르면 조회 시작 소리가 난다. 결과가 멈추면 고를 사람이 있을 때 조회 완료 소리가, 없거나 너무 많을 때 조회 실패 소리가 난다.
 - 게임오버 창에서 "다시 하기"를 누르면 낮은 기계 확인음이 난다.
 
 ### 냉각 팬이 도는 소리 (SND-76)
@@ -264,7 +265,7 @@ flowchart TD
 | SND-72 | `AwayTime.DeltaTime`, `GameInputManager.SkipHeld` |
 | SND-73 | `SoundLoop.OfficePasser` |
 | SND-74 | `IrisDial.Tint`, 소리 설정의 `ScopeTint` 칸 |
-| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.Update`의 `LookupDone` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
+| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.Update`의 `LookupDone` 신호, `IdentityWindow.Search`와 `IdentityWindow.TickSearch`의 `LookupStart`, `LookupFail` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
 | SND-76 | `OptographerFans.Advance`, `GameSound.DriveLoop`, `SoundLoop.DeviceFan` |
 
 ### 메모

@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 using TMPro;
@@ -7,6 +9,11 @@ namespace EyeMaze
     /// <summary>실종자 조회 창의 폭에 맞춰 필터, 명단, 기록을 배치하고 판정 단추는 스크롤 밖에 둔다.</summary>
     public sealed class IdentityWindowLayout : ResponsiveWindowLayout
     {
+        private const float LABEL_WIDTH = 90f;
+        private const float CHOICE_LEFT = 18f + LABEL_WIDTH + 6f;
+        // 신고 기록의 항목 이름 한 줄 간격
+        private const float ROW_HEIGHT = 28f;
+
         [Header("창")]
         [SerializeField] private IdentityWindow _window;
         [SerializeField] private CrtScrollRect _scroll;
@@ -16,7 +23,9 @@ namespace EyeMaze
         [SerializeField] private RectTransform _filterPaper;
         [SerializeField] private RectTransform[] _filterLabels;
         [SerializeField] private RectTransform[] _gender;
+        [SerializeField] private RectTransform[] _hands;
         [SerializeField] private RectTransform[] _ages;
+        [SerializeField] private RectTransform[] _features;
         [SerializeField] private RectTransform[] _jobs;
         [SerializeField] private RectTransform _jobButton;
         [SerializeField] private TMP_Text _jobNotice;
@@ -42,6 +51,7 @@ namespace EyeMaze
         [SerializeField] private RectTransform _footerLine;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private RectTransform _reset;
+        [SerializeField] private RectTransform _search;
         [SerializeField] private RectTransform _exclude;
         [SerializeField] private RectTransform _submit;
         [SerializeField] private RectTransform _finish;
@@ -77,30 +87,38 @@ namespace EyeMaze
         /// <summary>검색 영역의 width와 stacked 여부에 따라 필터를 배치하고 다음 영역의 시작점을 반환한다.</summary>
         private float ArrangeFilters(float width, bool stacked)
         {
-            float space = width - 86f;
+            float space = width + 1f - CHOICE_LEFT;
             float top = 18f;
-            SetRect(_filterLabels[0], 18f, top, 66f, 32f);
-            top = PlaceChoices(_gender, top, space, 2);
-            SetRect(_filterLabels[1], 18f, top, 66f, 32f);
-            top = PlaceChoices(_ages, top, space, stacked ? 2 : 4);
-            SetRect(_filterLabels[2], 18f, top, 66f, 32f);
-            SetRect(_jobButton, 87f, top, 147f, 32f);
+            // 넓은 창에서는 두 값만 있는 성별과 주 사용 손을 한 줄에 놓는다.
+            float half = stacked ? space : (space - CHOICE_LEFT) * .5f;
+            float second = stacked ? 0f : CHOICE_LEFT + half;
+            SetRect(_filterLabels[0], 18f, top, LABEL_WIDTH, 32f);
+            float next = PlaceChoices(_gender, CHOICE_LEFT, top, half, 2);
+            if (stacked) top = next;
+            SetRect(_filterLabels[1], 18f + second, top, LABEL_WIDTH, 32f);
+            top = PlaceChoices(_hands, CHOICE_LEFT + second, top, half, 2);
+            SetRect(_filterLabels[2], 18f, top, LABEL_WIDTH, 32f);
+            top = PlaceChoices(_ages, CHOICE_LEFT, top, space, stacked ? 2 : 4);
+            SetRect(_filterLabels[3], 18f, top, LABEL_WIDTH, 32f);
+            top = PlaceChoices(_features, CHOICE_LEFT, top, space, stacked ? 2 : 3);
+            SetRect(_filterLabels[4], 18f, top, LABEL_WIDTH, 32f);
+            SetRect(_jobButton, CHOICE_LEFT, top, 147f, 32f);
             float notice = TextHeight(_jobNotice, space, 32f);
-            SetRect(_jobNotice.rectTransform, 87f, top, space, notice);
-            top = _jobs[0].gameObject.activeSelf ? PlaceChoices(_jobs, top, space, stacked ? 2 : 3) : top + notice + 6f;
+            SetRect(_jobNotice.rectTransform, CHOICE_LEFT, top, space, notice);
+            top = _jobs[0].gameObject.activeSelf ? PlaceChoices(_jobs, CHOICE_LEFT, top, space, stacked ? 2 : 3) : top + notice + 6f;
             SetRect(_filterPaper, 9f, 10f, width, top - 8f);
             return top + 10f;
         }
 
-        /// <summary>보이는 choices를 top부터 width 안에 columns개씩 놓고 다음 조건의 시작점을 반환한다.</summary>
-        private static float PlaceChoices(RectTransform[] choices, float top, float width, int columns)
+        /// <summary>보이는 choices를 left와 top에서 시작해 width 안에 columns개씩 놓고 다음 조건의 시작점을 반환한다.</summary>
+        private static float PlaceChoices(RectTransform[] choices, float left, float top, float width, int columns)
         {
             float step = (width + 6f) / columns;
             int count = 0;
             foreach (RectTransform choice in choices)
             {
                 if (!choice.gameObject.activeSelf) continue;
-                SetRect(choice, 87f + count % columns * step, top + count / columns * 38f, step - 6f, 32f);
+                SetRect(choice, left + count % columns * step, top + count / columns * 38f, step - 6f, 32f);
                 count++;
             }
             return top + Mathf.CeilToInt((float)count / columns) * 38f;
@@ -109,6 +127,8 @@ namespace EyeMaze
         /// <summary>width와 top을 기준으로 stacked 명단의 줄바꿈 높이를 반영하고 신고 기록 시작점을 반환한다.</summary>
         private float ArrangeRoster(float width, float top, bool stacked)
         {
+            // 열 위치의 백분율은 현재 글 영역을 기준으로 하므로 줄 수를 재기 전에 새 폭을 적용한다.
+            _columns.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width - 36f);
             float head = TextHeight(_columns, width - 36f, 33f);
             SetRect(_columnPaper, 9f, top, width, head);
             SetRect(_columns.rectTransform, 16f, top, width - 36f, head);
@@ -118,6 +138,7 @@ namespace EyeMaze
             for (int i = 0; i < _rows.Length; i++)
             {
                 if (!_rows[i].gameObject.activeSelf) continue;
+                _rows[i].SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, rowWidth);
                 float height = TextHeight(_rowLabels[i], rowWidth - 14f, stacked ? 58f : 42f);
                 SetRect(_rows[i], 9f, top, rowWidth, height);
                 top += height;
@@ -139,16 +160,30 @@ namespace EyeMaze
             top += head;
             SetRect(_divider, 20f, top, width - 22f, 1f);
             top += 8f;
-            SetRect(_labels.rectTransform, 20f, top, 116f, 112f);
-            float inset = stacked || string.IsNullOrEmpty(_labels.text) ? 12f : 125f;
+            float labelWidth = Mathf.Max(104f, Mathf.Ceil(_labels.preferredWidth));
+            float first = top;
+            float inset = stacked || string.IsNullOrEmpty(_labels.text) ? 12f : 11f + labelWidth + 10f;
             float textWidth = width - inset - 10f;
-            foreach (TMP_Text value in _details)
+            // 지난 배치에서 넣은 빈 줄은 빼고 다시 센다.
+            string[] names = _labels.text.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < _details.Length; i++)
             {
+                TMP_Text value = _details[i];
                 if (string.IsNullOrEmpty(value.text)) continue;
-                float height = TextHeight(value, textWidth, 28f);
+                float height = TextHeight(value, textWidth, ROW_HEIGHT);
+                if (i < names.Length - 1)
+                {
+                    // 값이 여러 줄이면 이름에도 빈 줄을 넣어 다음 항목이 같은 높이에서 시작하게 한다.
+                    int lines = Mathf.CeilToInt(height / ROW_HEIGHT);
+                    height = lines * ROW_HEIGHT;
+                    names[i] += new string('\n', lines - 1);
+                }
                 SetRect(value.rectTransform, 9f + inset, top, textWidth, height);
                 top += height;
             }
+            if (_labels.text.Length > 0) _labels.text = string.Join("\n", names);
+            // 칸이 줄 수보다 낮으면 글자가 자동으로 작아지므로 값의 전체 높이만큼 늘린다.
+            SetRect(_labels.rectTransform, 20f, first, labelWidth, Mathf.Max(names.Length * ROW_HEIGHT, top - first));
             top += 8f;
             SetRect(_reportPaper, 9f, start, width, top - start);
             return top + 7f;
@@ -162,7 +197,8 @@ namespace EyeMaze
             SetRect(_footerLine, 10f, top - status - 4f, width - 20f, 1f);
             SetRect(_status.rectTransform, 10f, top - status - 3f, width - 20f, status);
             SetRect(_reset, 9f, top, 76f, 43f);
-            SetRect(_exclude, 90f, top, 121f, 43f);
+            SetRect(_search, 90f, top, 76f, 43f);
+            SetRect(_exclude, 171f, top, 121f, 43f);
             SetRect(_submit, width - 165f, top, 156f, 43f);
             SetRect(_finish, width - 165f, top, 156f, 43f);
             return status + 60f;

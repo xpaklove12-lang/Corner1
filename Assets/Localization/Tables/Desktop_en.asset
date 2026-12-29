@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: 'Traits
+    m_Localized: 'Findings
 
       Workplace
 
@@ -37,7 +37,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "Name<pos=33%>Age<pos=40%>Job<pos=61%>Workplace"
+    m_Localized: Name<pos=33%>Age<pos=40%>Job<pos=61%>Workplace
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -592,6 +592,14 @@ MonoBehaviour:
     m_Localized: Restore  F3
     m_Metadata:
       m_Items: []
+  - m_Id: 72306833911818
+    m_Localized: Minimize all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911819
+    m_Localized: Previous view
+    m_Metadata:
+      m_Items: []
   - m_Id: 610898617937920
     m_Localized: Phone Book
     m_Metadata:
@@ -994,6 +1002,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000022
     m_Localized: Differs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000023
+    m_Localized: Full map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000024
+    m_Localized: Fit sites
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004118

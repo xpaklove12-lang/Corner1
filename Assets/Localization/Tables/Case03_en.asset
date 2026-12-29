@@ -59,11 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800213
-    m_Localized: 'Two paper cups sit by a motionless carousel. Steam rises from both.
-
-
-      Two
-      people may have been here recently. Look for the cups in other photographs.'
+    m_Localized: Two paper cups sit by a motionless carousel. Steam rises from both.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800214
@@ -71,12 +67,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800215
-    m_Localized: 'A sunflower stands beside a broken pot. The view is close to the
+    m_Localized: A sunflower stands beside a broken pot. The view is close to the
       floor.
-
-
-      The victim may have crouched or fallen. What broke the pot remains
-      unclear.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800216
@@ -84,12 +76,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800217
-    m_Localized: 'A man sits with his back to a river bridge. Two paper cups are
-      visible.
-
-
-      He may have sat opposite the victim. Compare the cups and
-      the bridge with the other view.'
+    m_Localized: A man sits with his back to a river bridge. Two paper cups are visible.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800218
@@ -97,11 +84,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800219
-    m_Localized: 'The moon is clear through broken glass. The view angles upward.
-
-
-      The
-      victim may have been looking up from below. Check for glass roofs or high windows.'
+    m_Localized: The moon is clear through broken glass. The view angles upward.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -117,7 +100,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: "\u2014"
+    m_Localized: We live together, and she has not been home for two days.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -125,7 +108,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010949
-    m_Localized: Went out of town for work Thursday. No contact since.
+    m_Localized: Left on an out-of-town job. No contact for three days.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010950
@@ -133,7 +116,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "\u2014"
+    m_Localized: Said he was going to a work dinner, but they say there was none.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -141,7 +124,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: "\u2014"
+    m_Localized: Vanished, leaving the lights on in the shop.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -149,7 +132,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: Went out Friday night and never came back.
+    m_Localized: Never came to the party after the show two days ago.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -157,7 +140,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "Left Saturday for evening plans and never came back."
+    m_Localized: Left yesterday looking excited, saying she was meeting someone.
+      Never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -165,7 +149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: "\u2014"
+    m_Localized: Said she would come and stay the night yesterday but never did.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -173,7 +157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "\u2014"
+    m_Localized: No contact since he left a house where he had fixed the boiler.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -181,7 +165,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: Left work Saturday evening. No contact since.
+    m_Localized: We parted on the way home from work yesterday. She has not answered
+      since.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -189,7 +174,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "\u2014"
+    m_Localized: Said he would pick me up after work but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
@@ -197,7 +182,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: Owns the shop. Left it at midday Friday and never came back.
+    m_Localized: Stepped out of the shop on Friday afternoon and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -205,7 +190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: "\u2014"
+    m_Localized: Stopped answering the radio after dropping off her last fare.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -213,7 +198,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: Left home Saturday evening and never came back.
+    m_Localized: Went out for cigarettes yesterday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -221,7 +206,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "Left Saturday for evening plans and never came back."
+    m_Localized: Took his coat and went out yesterday evening, saying he had plans.
+      Never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -229,7 +215,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: "\u2014"
+    m_Localized: Went to see a new place, but the agent says she never came.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -237,7 +223,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: Owns the shop. It has been closed since Wednesday.
+    m_Localized: I came for my appointment, but the shop had been closed for days.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -245,7 +231,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "\u2014"
+    m_Localized: They say he went out for lunch and never came back to the factory.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -253,7 +239,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: Owns the shop.
+    m_Localized: The shop shutters are down, and her phone is off.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982
@@ -325,7 +311,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet.\nAnother parcel came this evening. Two eyes."
+    m_Localized: 'I called Yang Gihun''s wife yesterday.
+
+      She says he went
+      out after a call offering to return his lost wallet.
+
+      Another parcel
+      came this evening. Two eyes.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185
@@ -333,7 +325,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893186
-    m_Localized: "That's what we thought.\nForensics says the blood types don't match. Two people."
+    m_Localized: 'That''s what we thought.
+
+      Forensics says the blood types
+      don''t match. Two people.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
@@ -381,7 +376,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics just finished examining both bodies. The findings will follow shortly."
+    m_Localized: 'Bodies found at {0}.
+
+      Two of them, buried side by side in
+      one pit.
+
+      Forensics just finished examining both bodies. The findings
+      will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
@@ -518,29 +519,26 @@ MonoBehaviour:
   - m_Id: 341576028893240
     m_Localized: 'In front of a still carousel, steam rises from two paper cups.
 
-      The
-      victim seems to have been sitting across from someone, talking.'
+      A
+      woman sits across from them.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
     m_Localized: 'A broken pot and a pot holding a sunflower lie on the ground.
 
-      With
-      the view this close to the ground, the victim seems to have collapsed there.'
+      The
+      view is close to the ground.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893244
     m_Localized: 'A man sits with his back to the bridge over the river.
 
       Two
-      paper cups. The victim seems to have been talking with him.'
+      paper cups sit in front of him.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
-    m_Localized: 'The moon shows clearly through the broken glass.
-
-      Late at
-      night, why was the victim staring at the moon?'
+    m_Localized: The moon shows clearly through the broken glass.
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304
@@ -552,7 +550,21 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=132>My Love\u2665\n\n1. 11. 18:55<pos=132>Received<indent=242>What are you doing? Why aren't you answering?</indent>\n1. 11. 19:20<pos=132>Sent<indent=242>Sorry :( The saw was so loud I missed the alert</indent>\n1. 11. 19:22<pos=132>Received<indent=242>-_-</indent>\n1. 12. 12:20<pos=132>Sent<indent=242>Got the tickets. The 5:40 one</indent>\n1. 12. 12:24<pos=132>Received<indent=242>Great. I'll finish this client's color, get ready and head over.</indent>\n1. 12. 15:48<pos=132>Sent<indent=242>Heading out now. A customer's chair design was tricky, so I'm running a little late.</indent>\n1. 12. 15:51<pos=132>Received<indent=242>No rush. The dye won't come off my hands either, still scrubbing :(</indent>\n1. 12. 22:12<pos=132>Received<indent=242>Where did you go? You said just one call</indent>\n1. 12. 22:25<pos=132>Received<indent=242>Where are you.. I'm cold..</indent>\n1. 12. 22:31<pos=132>Sent<indent=242>Come to the greenhouse.</indent>\n1. 12. 22:33<pos=132>Received<indent=242>The greenhouse? Why did you go there? What are you doing? Come back here.</indent>\n1. 12. 23:36<pos=132>Received<indent=242>Let's talk. I'll come to you.</indent>"
+    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=132>My Love\u2665\n\n1.
+      11. 18:55<pos=132>Received<indent=242>What are you doing? Why aren't you answering?</indent>\n1.
+      11. 19:20<pos=132>Sent<indent=242>Sorry :( The saw was so loud I missed the
+      alert</indent>\n1. 11. 19:22<pos=132>Received<indent=242>-_-</indent>\n1. 12.
+      12:20<pos=132>Sent<indent=242>Got the tickets. The 5:40 one</indent>\n1. 12.
+      12:24<pos=132>Received<indent=242>Great. I'll finish this client's color, get
+      ready and head over.</indent>\n1. 12. 15:48<pos=132>Sent<indent=242>Heading
+      out now. A customer's chair design was tricky, so I'm running a little late.</indent>\n1.
+      12. 15:51<pos=132>Received<indent=242>No rush. The dye won't come off my hands
+      either, still scrubbing :(</indent>\n1. 12. 22:12<pos=132>Received<indent=242>Where
+      did you go? You said just one call</indent>\n1. 12. 22:25<pos=132>Received<indent=242>Where
+      are you.. I'm cold..</indent>\n1. 12. 22:31<pos=132>Sent<indent=242>Come to
+      the greenhouse.</indent>\n1. 12. 22:33<pos=132>Received<indent=242>The greenhouse?
+      Why did you go there? What are you doing? Come back here.</indent>\n1. 12.
+      23:36<pos=132>Received<indent=242>Let's talk. I'll come to you.</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840

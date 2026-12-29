@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050036
-    m_Localized: Features
+    m_Localized: Findings
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619550
@@ -279,11 +279,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362795364352
-    m_Localized: Left-handed
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113088
-    m_Localized: Right-handed
+    m_Localized: Right-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113089
@@ -347,119 +347,185 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113104
-    m_Localized: Right knee surgery scar
+    m_Localized: Has a scar on the right knee from a soccer injury.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113105
-    m_Localized: Left knee surgery scar
+    m_Localized: Has a scar on the left knee from slipping on ice.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113106
-    m_Localized: Back surgery scar
+    m_Localized: Slipped disc surgery
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113107
-    m_Localized: Shoulder surgery scar
+    m_Localized: Has a scar on the shoulder from a work injury.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113108
-    m_Localized: Appendectomy scar
+    m_Localized: Appendectomy
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113109
-    m_Localized: Scar on forehead
+    m_Localized: Has a scar on the forehead.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113110
-    m_Localized: Scar on neck
+    m_Localized: Has a scar on the neck.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113111
-    m_Localized: Scar on cheek
+    m_Localized: Has a scar on the cheek.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113112
-    m_Localized: Scar on chin
+    m_Localized: Has a scar on the chin.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113113
-    m_Localized: Scar on back of hand
+    m_Localized: Has a scar on the back of the hand.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113114
-    m_Localized: Scar on wrist
+    m_Localized: Has a scar on the wrist.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113115
-    m_Localized: Burn scar on arm
+    m_Localized: Has a burn scar on the arm.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113116
-    m_Localized: Burn scar on neck
+    m_Localized: Has a burn scar on the neck.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113117
-    m_Localized: Burn scar on wrist
+    m_Localized: Has a burn scar on the wrist.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113118
-    m_Localized: Left thumb tip missing
+    m_Localized: Missing the tip of the left thumb.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113119
-    m_Localized: Left index fingertip missing
+    m_Localized: Missing the tip of the left index finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113120
-    m_Localized: Left middle fingertip missing
+    m_Localized: Missing the tip of the left middle finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113121
-    m_Localized: Left ring fingertip missing
+    m_Localized: Missing the tip of the left ring finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113122
-    m_Localized: Right thumb tip missing
+    m_Localized: Missing the tip of the right thumb.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113123
-    m_Localized: Right index fingertip missing
+    m_Localized: Missing the tip of the right index finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113124
-    m_Localized: Right middle fingertip missing
+    m_Localized: Missing the tip of the right middle finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113125
-    m_Localized: Right ring fingertip missing
+    m_Localized: Missing the tip of the right ring finger.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113126
-    m_Localized: Arm tattoo
+    m_Localized: Has a tattoo on the arm.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113127
-    m_Localized: Shoulder tattoo
+    m_Localized: Has a tattoo on the shoulder.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113128
-    m_Localized: Back tattoo
+    m_Localized: Has a tattoo on the back.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113129
-    m_Localized: Wrist tattoo
+    m_Localized: Has a tattoo on the wrist.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113130
-    m_Localized: Ankle tattoo
+    m_Localized: Has a tattoo on the ankle.
     m_Metadata:
       m_Items: []
   - m_Id: 1692495182147584
-    m_Localized: Burn scar on back of hand
+    m_Localized: Has a burn scar on the back of the hand.
     m_Metadata:
       m_Items: []
   - m_Id: 1692495215702016
-    m_Localized: Wrist surgery scar
+    m_Localized: Wrist surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770735714304
+    m_Localized: Has a scar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074432
+    m_Localized: Missing part of a finger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074433
+    m_Localized: Has a tattoo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639860621312
+    m_Localized: Has a scar on the left arm from boiling water.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175744
+    m_Localized: Has a scar on the right arm from an accident.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175745
+    m_Localized: Has an old scar on the left arm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175746
+    m_Localized: Has a scar on the arm from a stove burn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175747
+    m_Localized: Has a scar and a tattoo on the neck.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175748
+    m_Localized: Missing the tip of the left thumb. Has a scar on the back of the
+      hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175749
+    m_Localized: Has a scar on the knee.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717121466368
+    m_Localized: Missing the tip of the left little finger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660672
+    m_Localized: Has a scar on the forehead. Missing the tip of the right little
+      finger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660673
+    m_Localized: Has a small tattoo on the right ankle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660674
+    m_Localized: Has a burn scar on the wrist and a tattoo on the left ankle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660675
+    m_Localized: Has a tattoo on the neck.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259520
+    m_Localized: Has a scar on the eyebrow.
     m_Metadata:
       m_Items: []
   references:
