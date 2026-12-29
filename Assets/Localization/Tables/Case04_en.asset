@@ -129,13 +129,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
-    m_Localized: 'We found the body at {0}.
-
-      It was wrapped in plastic and
-      hidden in a bathtub.
-
-      Both eyes are missing. Forensics will send the
-      findings.'
+    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden in a bathtub.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000032

@@ -333,10 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893186
-    m_Localized: 'That''s what we thought.
-
-      Forensics says the DNA doesn''t
-      match. Two people.'
+    m_Localized: "That's what we thought.\nForensics says the blood types don't match. Two people."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
@@ -384,12 +381,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: 'Bodies found at {0}.
-
-      Two of them, buried side by side in
-      one pit.
-
-      Forensics will send the findings for each body.'
+    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics just finished examining both bodies. The findings will follow shortly."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197

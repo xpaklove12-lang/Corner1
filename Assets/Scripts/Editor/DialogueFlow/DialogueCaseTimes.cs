@@ -314,6 +314,8 @@ namespace EyeMaze
         {
             GUILayout.Label(day.Number + "   ·   수사 진행 일시", EditorStyles.boldLabel);
             GUILayout.Label("자정을 넘기면 다음 날짜를 입력하세요. 시계를 유지하려면 앞 단계와 같은 날짜와 시간을 입력하세요.", EditorStyles.miniLabel);
+            // 게임 시계와 이 시각의 관계를 알리는 안내 추가
+            GUILayout.Label("판독과 출동에 걸리는 시간만 더한 시각입니다. 게임에서는 여기에 플레이한 시간이 더해져 더 늦어집니다.", EditorStyles.miniLabel);
             for (CaseStage stage = CaseStage.FirstReading; stage <= CaseStage.AutopsyReceived; stage++)
             {
                 using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))

@@ -49,7 +49,7 @@ namespace EyeMaze
         [SerializeField] private CanvasGroup _group;
 
         [Header("영상")]
-        [Tooltip("장소마다 재생할 영상과 소리. 여기에 없는 장소는 장면을 재생하지 않는다")]
+        [Tooltip("장소마다 재생할 영상과 소리. 여기에 없는 장소는 화면이 잠깐 어두워졌다 돌아온다")]
         [SerializeField] private Place[] _places;
 
         [Header("시간 (초)")]
@@ -77,6 +77,8 @@ namespace EyeMaze
         private float _time;
         // 게임 창을 벗어나 있는지 기억하는 값 추가
         private bool _away;
+        // 건너뛰기를 끝까지 눌렀는지 기억하는 값 추가. 어두워지는 도중이면 다 어두워진 뒤에 건너뛴다.
+        private bool _skipped;
         // 화면이 다 가려진 때를 알릴 곳 추가
         private Action _covered;
         private float _returnFrom;
@@ -103,8 +105,8 @@ namespace EyeMaze
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             bool options = OptionsWindow.BlocksInput;
-            // 게임 창을 벗어난 동안에도 장면을 멈춰 둔다.
-            bool hold = options || _away;
+            // 게임 창을 벗어난 동안에도 장면을 멈춰 둔다. 볼 영상이 없는 장소는 멈추지 않고 보고까지 이어 간다.
+            bool hold = options || (_away && _place != null);
             // 장면이 덮고 있는 동안 뒤의 방과 컴퓨터가 반응하지 않게 매 프레임 입력을 막는다.
             if (!options) OptionsWindow.ConsumeEscape();
             if (hold != _paused)
@@ -116,7 +118,8 @@ namespace EyeMaze
             }
             if (hold) return;
             _time += dt;
-            if (_phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds))
+            if (_place != null && _phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds)) _skipped = true;
+            if (_skipped && _phase != Phase.Darken && _phase != Phase.Return)
             {
                 StopSound();
                 Enter(Phase.Return);
@@ -126,10 +129,10 @@ namespace EyeMaze
                 case Phase.Darken:
                     // 눈에 보이는 밝기가 고르게 바뀌게 한다.
                     _group.alpha = 1f - Mathf.GammaToLinearSpace(Mathf.SmoothStep(1f, 0f, _time / _darkenSeconds));
-                    if (_time >= _darkenSeconds) Enter(Phase.Lead);
+                    if (_time >= _darkenSeconds) Enter(_skipped ? Phase.Return : Phase.Lead);
                     break;
                 case Phase.Lead:
-                    if (_time >= PlayingLead()) Enter(Phase.Show);
+                    if (_time >= PlayingLead()) Enter(_place != null ? Phase.Show : Phase.Return);
                     break;
                 case Phase.Show:
                     ShowVideo();
@@ -168,25 +171,23 @@ namespace EyeMaze
         /// <summary>
         /// 장소 번호 block의 장면을 처음부터 재생하고 아래 UI의 입력을 막는다.
         /// _places에서 고른 장소를 _place에 두고 그 영상을 _player에 넣어 미리 불러온 뒤, 화면이 어두워지는 단계부터 시작한다.
-        /// 전용 영상이 없는 장소면 재생하지 않아 IsPlaying이 거짓으로 남는다.
-        /// covered는 화면이 다 가려졌을 때 한 번 부르고, 영상이 없으면 바로 부른다.
+        /// 전용 영상이 없는 장소면 영상 없이 어두워졌다가 돌아온다.
+        /// covered는 화면이 다 가려졌을 때 한 번 부른다.
         /// </summary>
         // 화면이 다 가려진 때를 알리는 covered 추가
         public void Play(string block, Action covered = null)
         {
             _place = Array.Find(_places, p => p.Block == block);
-            // 전용 영상이 없는 장소는 장면을 재생하지 않는다. 출동을 기다리며 줄여 둔 방의 소리는 되돌린다.
-            if (_place == null)
-            {
-                GameSound.HushLoops(1f, _returnSeconds);
-                covered?.Invoke();
-                return;
-            }
             _covered = covered;
-            // 화면이 어두워지는 동안 영상을 미리 불러온다.
-            _player.clip = _place.Video;
-            _player.Prepare();
-            _hint.Show();
+            _skipped = false;
+            // 화면이 어두워지는 동안 영상을 미리 불러온다. 영상이 없는 장소는 짧아서 건너뛰기 안내도 띄우지 않는다.
+            if (_place != null)
+            {
+                _player.clip = _place.Video;
+                _player.Prepare();
+                _hint.Show();
+            }
+            else _hint.gameObject.SetActive(false);
             _paused = false;
             _awayTime.Clear();
             _group.alpha = 0f;
@@ -207,7 +208,7 @@ namespace EyeMaze
             _time = 0f;
             if (next != Phase.Darken)
             {
-                // 어두워지는 도중에 건너뛰어도 빠지지 않게 어두운 단계를 벗어날 때 한 번 알린다.
+                // 화면이 다 어두워진 뒤에만 이 단계로 오므로 시계가 넘어가는 모습이 보이지 않는다.
                 _covered?.Invoke();
                 _covered = null;
             }
