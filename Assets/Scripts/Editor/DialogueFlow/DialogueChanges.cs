@@ -44,6 +44,7 @@ namespace EyeMaze
         private static string Saved(StringTable table, long id) => table.GetEntry(id)?.Value ?? "";
 
         internal DialogueTables Tables { get; set; }
+        internal Action<string, Action> Record { get; set; }
 
         /// <summary>해당 표와 번호의 편집 중인 변경을 찾고 없으면 null을 반환한다.</summary>
         private Edit Find(StringTable table, long id) => _edits.Find(e => e.Id == id && e.Table == table);
@@ -58,22 +59,26 @@ namespace EyeMaze
             return Find(table, id)?.Value ?? Saved(table, id);
         }
 
-        /// <summary>항목의 새 번역을 초안에 반영하고 원래 값으로 돌아오면 변경 목록에서 뺀다.</summary>
+        /// <summary>항목의 새 번역을 되돌릴 수 있게 초안에 반영하고 원래 값으로 돌아오면 변경 목록에서 뺀다.</summary>
         internal void Set(StringTable table, long id, string text)
         {
             table = Tables.Resolve(table, id);
             Edit edit = Find(table, id);
             if (text == Saved(table, id) || text == edit?.Original)
             {
-                if (edit != null) _edits.Remove(edit);
+                if (edit != null) Record("문구 수정", () => _edits.Remove(edit));
                 return;
             }
-            if (edit == null) _edits.Add(edit = new Edit(table, id));
-            edit.Value = text;
+            Record("문구 수정", () =>
+            {
+                if (edit == null) _edits.Add(edit = new Edit(table, id));
+                edit.Value = text;
+            });
         }
 
-        /// <summary>취소한 언어와 항목의 변경만 버려 표의 최신 값을 표시한다.</summary>
-        internal void Revert(StringTable table, long id) => _edits.RemoveAll(e => e.Table == Tables.Resolve(table, id) && e.Id == id);
+        /// <summary>취소한 언어와 항목의 변경만 되돌릴 수 있게 버려 표의 최신 값을 표시한다.</summary>
+        internal void Revert(StringTable table, long id) =>
+            Record("문구 되돌리기", () => _edits.RemoveAll(e => e.Table == Tables.Resolve(table, id) && e.Id == id));
 
         /// <summary>열린 창의 모든 초안을 버린다.</summary>
         internal void Clear() => _edits.Clear();

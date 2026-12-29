@@ -52,6 +52,7 @@ namespace EyeMaze
         private Vector2 _scroll;
 
         internal int Count => _edits.Count;
+        internal Action<string, Action> Record { get; set; }
 
         /// <summary>사건 day의 대사 지점 cue 또는 기본 단계 stage의 시각을 초안 우선으로 반환한다.</summary>
         internal DateTime Value(CaseDay day, CaseStage stage = CaseStage.Start, string cue = null)
@@ -183,14 +184,17 @@ namespace EyeMaze
                 "연결한 동작을 실행할 때부터 적용됩니다. 이미 지난 시각은 건너뜁니다. 전체 저장(Ctrl+S)으로 저장하세요.", MessageType.Info);
         }
 
-        /// <summary>사건 day의 새 시작 일시 value와 시간표 schedule을 저장하고 기존 값과 같으면 초안을 제거한다.</summary>
+        /// <summary>사건 day의 새 시작 일시 value와 시간표 schedule, 대사 노드 nodes를 되돌릴 수 있게 초안에 넣고 저장값과 같으면 초안을 제거한다.</summary>
         private void Set(CaseDay day, DateTime value, CaseSchedule schedule, IReadOnlyList<CaseClockNode> nodes = null)
         {
             Edit old = _edits.Find(e => e.Day == day);
             nodes ??= old?.Nodes ?? day.ClockNodes;
-            _edits.Remove(old);
-            if (value != day.StartTime || !schedule.Equals(day.Schedule) || !nodes.SequenceEqual(day.ClockNodes))
-                _edits.Add(new Edit(day, value, schedule, old, nodes));
+            Record("사건 시간 수정", () =>
+            {
+                _edits.Remove(old);
+                if (value != day.StartTime || !schedule.Equals(day.Schedule) || !nodes.SequenceEqual(day.ClockNodes))
+                    _edits.Add(new Edit(day, value, schedule, old, nodes));
+            });
         }
 
         /// <summary>저장 전 외부 변경과 game의 대사 갈래별 시각 순서를 살펴보고 첫 오류를 반환한다.</summary>

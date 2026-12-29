@@ -20,6 +20,7 @@ namespace EyeMaze
         private const int ALL = 4;
         private const int CHANGES = 5;
         private const int TIMES = 6;
+        private const double TYPING_PAUSE = 1;
         private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "표 전체", "수정 내역", "사건 시간" };
 
         [SerializeField] private DialogueChanges _changes = new DialogueChanges();
@@ -53,6 +54,10 @@ namespace EyeMaze
         private int _group;
         private string[] _groups;
         private Dictionary<long, List<string>> _screens;
+        private int _undoGroup;
+        private int _typingControl;
+        private double _typingTime = double.MinValue;
+        private bool _endTyping;
 
         private DialogueFlow.Row Current => _selected >= 0 && _selected < _rows.Count ? _rows[_selected] : null;
         private StringTable Table => _tables[_locale];
@@ -75,13 +80,53 @@ namespace EyeMaze
             titleContent = new GUIContent("Text 편집기");
             minSize = new Vector2(880, 500);
             saveChangesMessage = "수정한 사건 일시와 모든 언어의 문구를 저장할까요?";
-            Undo.undoRedoPerformed += Reload;
+            Undo.undoRedoPerformed += ApplyUndo;
             Reload();
         }
 
-        void OnDisable() => Undo.undoRedoPerformed -= Reload;
+        void OnDisable() => Undo.undoRedoPerformed -= ApplyUndo;
+
+        void OnDestroy() => Undo.ClearUndo(this);
 
         void OnFocus() => Repaint();
+
+        /// <summary>
+        /// 초안을 바꾸는 동작 change를 실행하고 되돌리기 이름 title로 기록한다.
+        /// 같은 입력 칸에서 TYPING_PAUSE초 안에 이어진 수정은 앞의 _undoGroup에 합쳐 한 번에 되돌린다.
+        /// </summary>
+        private void RecordEdit(string title, Action change)
+        {
+            double now = EditorApplication.timeSinceStartup;
+            if (_typingControl != GUIUtility.keyboardControl || now - _typingTime > TYPING_PAUSE)
+            {
+                Undo.IncrementCurrentGroup();
+                _undoGroup = Undo.GetCurrentGroup();
+            }
+            _typingControl = GUIUtility.keyboardControl;
+            _typingTime = now;
+            Undo.RecordObject(this, title);
+            change();
+            // 탭 이동처럼 뒤에 이어지는 변화가 섞이지 않게 바로 기록을 끝낸다.
+            Undo.FlushUndoRecordObjects();
+            Undo.CollapseUndoOperations(_undoGroup);
+        }
+
+        /// <summary>다음 수정이 앞의 입력과 따로 되돌아가도록 이어 치던 상태를 _typingTime에서 지운다.</summary>
+        private void BreakTyping() => _typingTime = double.MinValue;
+
+        /// <summary>되돌리기나 다시 실행 뒤 표와 초안을 다시 읽고, 노드가 늘거나 줄어도 보던 문구를 _selected로 유지한다.</summary>
+        private void ApplyUndo()
+        {
+            var row = _error == null ? Current : null;
+            BreakTyping();
+            _endTyping = true;
+            Reload();
+            if (row == null || _error != null || (_page == CHANGES && !_changes.Changed(row.Id))) return;
+            int index = Array.FindIndex(_rows.ToArray(), r => r.Id == row.Id && r.Cue == row.Cue && r.Stage == row.Stage && r.IsTime == row.IsTime && r.Title == row.Title);
+            // 추가한 시간 노드가 사라지면 연결돼 있던 대사를 고른다.
+            if (index < 0 && row.Cue != null) index = Array.FindIndex(_rows.ToArray(), r => r.Cue == row.Cue);
+            if (index >= 0) _selected = index;
+        }
 
         /// <summary>지정한 탭으로 이동해 목록과 선택 위치를 초기화한다.</summary>
         private void Navigate(int page)
@@ -107,6 +152,8 @@ namespace EyeMaze
             {
                 _game = new DialogueTables();
                 _changes.Tables = _game;
+                _changes.Record = RecordEdit;
+                _times.Record = RecordEdit;
                 _tables = LocalizationEditorSettings.GetStringTableCollection("Game").StringTables.OrderByDescending(t => t.LocaleIdentifier.Code == "ko").ToArray();
                 _languages = _tables.Select(t => t.LocaleIdentifier.Code.ToUpperInvariant()).ToArray();
                 _locale = Mathf.Clamp(_locale, 0, _tables.Length - 1);
@@ -249,7 +296,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 언어별 번역 표를 일괄 저장한다.</summary>
+        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 번역 표와 사건 일시를 한 번에 되돌릴 수 있게 일괄 저장한다.</summary>
         public override void SaveChanges()
         {
             if (ChangeCount == 0) return;
@@ -269,8 +316,13 @@ namespace EyeMaze
                 EditorUtility.DisplayDialog("저장할 수 없습니다", error, "확인");
                 return;
             }
-            if (_changes.Count > 0) _changes.Save();
-            _times.Save();
+            BreakTyping();
+            RecordEdit("Text 편집기 전체 저장", () =>
+            {
+                if (_changes.Count > 0) _changes.Save();
+                _times.Save();
+            });
+            BreakTyping();
             base.SaveChanges();
             if (_page == CHANGES) _selected = -1;
             ShowNotification(new GUIContent($"{count}개 변경 저장 완료"));
@@ -287,6 +339,14 @@ namespace EyeMaze
         void OnGUI()
         {
             if (_game == null && _error == null) Reload();
+            if (_endTyping)
+            {
+                // 치던 칸이 되돌리기 전 글자를 계속 들고 있지 않게 입력을 끝낸다.
+                _endTyping = false;
+                GUIUtility.keyboardControl = 0;
+                EditorGUIUtility.editingTextField = false;
+            }
+            if (Event.current.type == EventType.MouseDown) BreakTyping();
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
                 int page = GUILayout.Toolbar(_page, Pages, EditorStyles.toolbarButton, GUILayout.Width(570));
