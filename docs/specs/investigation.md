@@ -294,10 +294,13 @@ flowchart TD
 
 ### 수사 진행에 따른 사건 시계 (CASE-32)
 
-선택한 사건의 단계나 대사에 설정된 날짜와 시각에 맞춰 사건 시계가 바뀐다. 작업 표시줄과 책상 모니터에는 해당 시각이 표시되며 다음 변경 지점까지 시간이 흐르지 않는다.
+사건 시계는 게임이 켜져 있는 동안 실제 시간처럼 1분씩 흐르고, 눈을 판독하거나 수사팀이 출동하면 걸리는 시간만큼 건너뛴다. 작업 표시줄과 책상 모니터에 같은 시각이 표시된다.
 
-- 첫 사진을 받으면 첫 판독 시각, 출동 명령을 보내면 파견 시각으로 바뀐다. 헛걸음과 재파견에서는 별도 시간 노드가 없으면 현재 시각을 유지한다.
-- 시신을 찾으면 발견 시각으로, 검안 파일의 전송을 마치면 수신 시각으로 바뀐다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
+- 사진을 받으면 그 사진의 시각으로 건너뛴다. 첫 사진은 첫 판독 시각, 마지막 사진은 파견 시각이고 그 사이 사진은 고르게 나눈다. 하루에 눈이 둘이면 두 눈의 사진을 합쳐 센다.
+- 출동하면 화면이 다 어두워진 뒤에 걸리는 시간이 지난다. 헛걸음은 수색까지, 시신을 찾은 출동은 현장 검안까지 들어간다. 메신저 대화만으로는 건너뛰지 않는다.
+- 다음 사진의 시각이 가까워지면 그 앞에서 멈춰 기다린다. 후보를 고르는 동안, 헛걸음하고 다시 고르는 동안, 검안 정보를 받은 뒤에도 저마다 정한 시간만 흐르고 멈춘다. 그래서 오래 켜 두어도 현장 영상의 바깥 밝기와 어긋나지 않는다.
+- 조작하지 않거나 설정창을 열거나 다른 프로그램을 보고 있어도 흐른다. 시신을 찾은 장면, 헛걸음 장면, 수사 제외 장면이 나오는 동안에만 흐르지 않는다.
+- 두 번 헛걸음해 수사에서 제외된 뒤 다시 하면 첫 출동 보고를 하던 시각으로 돌아간다. 사건을 바꾸면 해당 눈의 진행 시각이 보인다.
 - 접수기록과 소포 조사기록을 보내는 날에는 두 문서에 사건 시작 일시가 나온다. 배당 메일에는 시작일이 나오고 검안 정보를 이튿날 받아도 발견일에는 시신을 찾은 날짜가 표시된다. 사망 추정 시각과 소지품에 적힌 시간은 별도 단서다.
 - 대사에 시간 노드(EDITOR-30)를 연결하면 해당 갈래에서 첫 줄을 받거나 답장을 보낼 때 적용한다. 이미 지난 시각으로 돌아가지 않는다. 언어를 바꿔도 과거 대화는 당시 일시로 표시한다.
 
@@ -406,8 +409,8 @@ flowchart TD
 
 ### 구성
 
-- 인트로, 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
-- 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 두 사건은 2002년 1월 11일과 12일에 각각 09:00에 시작한다. 첫 판독은 두 날 모두 09:15이다. 1일차는 파견 10:00, 시신 발견 10:30, 검안 정보 수신 11:00이고, 2일차는 밤에 출동해 파견 22:00, 시신 발견 22:30, 검안 정보 수신 23:00이다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
+- 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
+- 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 두 사건은 2002년 1월 11일과 12일에 각각 09:00에 시작한다. 1일차는 해 지기 전에 출동해 첫 판독 11:00, 파견 14:30, 시신 발견 15:00, 검안 정보 수신 15:30이고, 2일차는 밤에 출동해 첫 판독 12:00, 파견 19:00, 시신 발견 19:30, 검안 정보 수신 20:00이다. 파견에서 시신 발견까지가 헛걸음 한 번에, 파견에서 검안 정보 수신까지가 시신을 찾은 출동에 걸리는 시간이다. 하루에 고를 수 있는 후보의 영상은 모두 이 시각에 맞는 밝기여야 한다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
 
 - `시작 메뉴` 프리팹에는 CASE-23의 세 항목만 둔다.
 
@@ -434,6 +437,8 @@ flowchart TD
 
 ### 주의
 
+- 다음 사진의 시각보다 얼마나 앞에서 멈출지(30분, 사진 사이가 짧으면 간격의 절반)와 후보를 고르거나 출동에서 돌아온 뒤 흐를 수 있는 시간(50분)은 `EvidenceReader`에서 정한다. 시간표나 이 값을 바꾸면 1일차의 두 번째 출동이 현장에 닿는 가장 늦은 시각(파견 + 50분 + 30분 + 50분 + 30분)이 해 지는 17:30을 넘지 않는지 확인한다.
+- 게임 창을 벗어나도 게임과 소리가 이어지는 것은 `GameSettings`가 시작할 때 정한다. 프로젝트 설정의 같은 값은 컴퓨터마다 다를 수 있어 기대지 않는다.
 - 같은 날의 사건은 저마다 자기 `IdentityCase`의 명단을 쓴다. 같은 사람은 이름 문구 key로 알아보므로, 명단을 함께 쓰게 하려면 두 에셋에 같은 key로 같은 사람을 넣는다.
 - 메모장의 요약과 두 원문에는 기존 수신 문서 단추 세 개를 사용한다. 사건 기록은 같은 프리팹을 목록으로 사용하므로 단추 위치를 바꿀 때는 메모장 인스턴스에만 적용한다.
 - 메모장은 네 개, 소지품 창은 두 개까지 함께 뜬다. 눈이 셋이고 소지품도 셋이면 창을 더 놓는다.
@@ -491,7 +496,7 @@ flowchart TD
 | CASE-50 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage` |
-| CASE-32 | `CaseSchedule.Resolve`, `EvidenceReader.AdvanceClock` |
+| CASE-32 | `EvidenceReader.FlowClock`, `EvidenceReader.PassTrip` |
 | CASE-65 | `바탕 화면.prefab`, `CaseDesktop.RefreshDesktopLabels` |
 | CASE-64 | `바탕 화면.prefab`, `CaseDesktop.RefreshApps` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |

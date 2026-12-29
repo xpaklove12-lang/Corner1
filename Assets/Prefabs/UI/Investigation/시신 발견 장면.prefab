@@ -208,7 +208,7 @@ MonoBehaviour:
   - _block: K6
     _video: {fileID: 32900000, guid: 14240319c1140e248ab1ffd6924f6192, type: 3}
     _sound: 86
-    _lead: 0
+    _lead: 3.15
   _darkenSeconds: 1.2
   _silenceSeconds: 0.9
   _leadSeconds: 0.9

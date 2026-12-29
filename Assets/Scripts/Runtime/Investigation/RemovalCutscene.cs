@@ -55,6 +55,9 @@ namespace EyeMaze
         private int _frame;
         // 게임 창을 벗어난 시간
         private readonly AwayTime _awayTime = new AwayTime();
+        // 게임 창을 벗어나 있는지와 그래서 장면을 멈춰 두었는지 기억하는 값 추가
+        private bool _away;
+        private bool _paused;
         private Action _covered;
 
         /// <summary>마지막 말을 읽는 시간부터 다음 창이 다 드러날 때까지 참이다</summary>
@@ -70,6 +73,13 @@ namespace EyeMaze
         {
             if (_phase == Phase.Idle || OptionsWindow.BlocksInput) return;
             OptionsWindow.ConsumeEscape();
+            // 게임 창을 벗어난 동안에는 장면과 소리를 멈춰 두고 돌아오면 잇는다.
+            if (_away != _paused)
+            {
+                _paused = _away;
+                GameSound.Hold(_sound, _paused);
+            }
+            if (_away) return;
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             _time += dt;
@@ -102,6 +112,9 @@ namespace EyeMaze
             }
         }
 
+        // 게임은 뒤에서도 흐르므로 창을 벗어났는지 따로 받아 장면만 멈춘다.
+        void OnApplicationFocus(bool focused) => _away = !focused;
+
         void OnApplicationPause(bool paused) => _awayTime.SetPaused(paused);
 
         void OnDisable()
@@ -119,6 +132,7 @@ namespace EyeMaze
         public void Play(string number, Action covered)
         {
             _covered = covered;
+            _paused = false;
             _screen.Write(number);
             _frame = -1;
             _awayTime.Clear();

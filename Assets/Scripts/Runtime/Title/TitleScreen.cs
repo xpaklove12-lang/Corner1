@@ -51,6 +51,8 @@ namespace EyeMaze
         [Header("씬")]
         [Tooltip("새 게임이나 이어하기를 누르면 불러올 첫 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _firstScene = "FacilityCall";
+        [Tooltip("새 게임을 누를 때만 첫 씬보다 먼저 나올 인트로 씬 이름. 비워 두거나 빌드 설정에 없으면 바로 첫 씬으로 간다")]
+        [SerializeField] private string _introScene = "";
 
         [Header("글")]
         [Tooltip("화면에 보일 게임 이름")]
@@ -189,7 +191,7 @@ namespace EyeMaze
             DesktopFrames.ResetForNewGame();
             ResetProgress();
             SteamAchievementManager.Unlock("gamestart");
-            LeaveTitle();
+            LeaveTitle(NewGameScene());
         }
 
         /// <summary>남은 진행을 비우고 저장된 날 아침부터 이어 한다. 저장 파일을 사용하며, 진행 상태와 씬 전환을 바꾼다.</summary>
@@ -198,16 +200,23 @@ namespace EyeMaze
             if (_transition.IsLoading) return;
             ResetProgress();
             CaseCalendar.ContinueSaved();
-            LeaveTitle();
+            LeaveTitle(_firstScene);
         }
 
-        /// <summary>버튼들을 막고 첫 씬으로 전환을 시작한다. 어두워지는 동안 첫 씬을 함께 불러온다. _firstScene을 사용하며, 버튼들의 누를 수 있음과 씬 전환을 바꾼다.</summary>
-        private void LeaveTitle()
+        /// <summary>새 게임을 누를 때 불러올 씬을 고른다. _introScene과 _firstScene을 사용하며, 인트로가 정해져 있고 빌드에 있으면 인트로를, 아니면 첫 씬을 반환한다.</summary>
+        private string NewGameScene()
+        {
+            bool hasIntro = !string.IsNullOrEmpty(_introScene) && Application.CanStreamedLevelBeLoaded(_introScene);
+            return hasIntro ? _introScene : _firstScene;
+        }
+
+        /// <summary>버튼들을 막고 scene으로 전환을 시작한다. 어두워지는 동안 그 씬을 함께 불러온다. scene을 사용하며, 버튼들의 누를 수 있음과 씬 전환을 바꾼다.</summary>
+        private void LeaveTitle(string scene)
         {
             SetButtons(false);
             _reader.Stop();
-            _transition.Preload(_firstScene);
-            _transition.BeginLoad(_firstScene, 0f, false);
+            _transition.Preload(scene);
+            _transition.BeginLoad(scene, 0f, false);
         }
 
         /// <summary>

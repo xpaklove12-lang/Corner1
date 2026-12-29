@@ -19,12 +19,13 @@ namespace EyeMaze
         private volatile bool _stopped;
 
         /// <summary>
-        /// sceneName 씬의 파일들을 뒤에서 읽기 시작한다.
+        /// sceneNames 씬들의 파일을 적힌 순서대로 뒤에서 읽기 시작한다.
         /// 빌드 설정의 씬 번호와 게임 데이터 폴더를 사용하며, 읽는 스레드를 하나 켠다.
         /// </summary>
-        internal void Begin(string sceneName)
+        internal void Begin(params string[] sceneNames)
         {
-            List<string> files = FilesOf(sceneName);
+            List<string> files = new List<string>();
+            foreach (string sceneName in sceneNames) files.AddRange(FilesOf(sceneName));
             if (files.Count == 0) return;
             _stopped = false;
             // 게임이 꺼질 때 붙잡지 않고, 화면을 그리는 일보다 늘 뒤로 밀리게 한다.

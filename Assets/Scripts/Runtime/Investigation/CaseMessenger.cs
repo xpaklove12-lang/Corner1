@@ -102,6 +102,9 @@ namespace EyeMaze
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
+        // 영상이 나오는 동안 사건 시계를 멈추는 데 쓰는 프로퍼티 추가
+        /// <summary>출동 영상이나 수사 제외 영상이 나오고 있는지 알려 준다.</summary>
+        internal bool Filming => _report.Filming;
         private Conversation Current => _threads[_contact];
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
         /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
