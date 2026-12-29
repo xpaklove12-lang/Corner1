@@ -55,11 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800207
-    m_Localized: 'At dawn, a rusty bus stands behind stacks of spare tires.
-
-
-      It
-      may have sat idle for months. Check bus depots and repair yards.'
+    m_Localized: At dawn, a rusty bus stands behind stacks of spare tires.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800208
@@ -67,12 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800209
-    m_Localized: 'A heavy press crushes a car beyond a wire fence.
-
-
-      The victim
-      may have been outside the yard. Check the perimeter of vehicle dismantling
-      sites.'
+    m_Localized: A heavy press crushes a car beyond a wire fence.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800210
@@ -80,11 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800211
-    m_Localized: 'Only a warning light shines in the dark. The work lights are off.
-
-
-      The
-      shift may have ended. Check which sites still have staff at night.'
+    m_Localized: Only a warning light shines in the dark. The work lights are off.
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
@@ -223,22 +210,16 @@ MonoBehaviour:
   - m_Id: 192128703377408
     m_Localized: 'Early dawn. A lone bus stands behind stacks of spare tires.
 
-      It
-      is covered in rust, as if it has not run in a long time.'
+      Its
+      body is covered in rust.'
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126144
-    m_Localized: 'A heavy press is crushing a car.
-
-      The victim seems to have
-      been watching from outside the barbed wire.'
+    m_Localized: A heavy press is crushing a car.
     m_Metadata:
       m_Items: []
   - m_Id: 192128741126145
-    m_Localized: 'A dark night. Every light is out except the warning signal.
-
-      Why
-      was the victim still here so late?'
+    m_Localized: A dark night. Every light is out except the warning signal.
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664
