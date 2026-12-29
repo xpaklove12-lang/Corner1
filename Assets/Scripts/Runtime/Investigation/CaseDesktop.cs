@@ -647,6 +647,14 @@ namespace EyeMaze
             Hide(Front, true);
         }
 
+        /// <summary>시신을 찾아 대조가 끝난 수사 사진 창과 수사 지도 창을 작업 단추까지 소리 없이 닫는다. 최소화한 창도 닫고 보던 자리는 남긴다.</summary>
+        internal void CloseEvidence()
+        {
+            _reader.HideFiles(true);
+            if (_photoWindow.IsOpen) Hide(_photoWindow, true);
+            if (_mapWindow.IsOpen) Hide(_mapWindow, true);
+        }
+
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
         private void Hide(DesktopWindow window, bool close)
         {

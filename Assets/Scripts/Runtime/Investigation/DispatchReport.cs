@@ -230,8 +230,8 @@ namespace EyeMaze
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
-            // 화면이 다 가려진 뒤에 시계를 옮겨 시각이 건너뛰는 모습이 보이지 않게 한다.
-            (_found ? _foundScene : _emptyScene).Play(_district, _reader.PassTrip);
+            // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
+            (_found ? _foundScene : _emptyScene).Play(_district, _reader.FinishTrip);
             _step = Step.Search;
         }
 

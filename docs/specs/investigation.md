@@ -153,6 +153,7 @@ flowchart TD
 - 시신 발견과 헛걸음(CASE-09) 장면에서 어두워질 때부터 건너뛰기 아이콘 아래에 “Esc”가 보인다. Esc나 패드 B를 1초 눌러 원을 채우면 보고로 건너뛴다. 도중에 놓으면 원이 비워진다.
 - 장면이 아직 없는 장소(3일차)는 화면이 잠깐 어두워졌다가 돌아오고 현장 보고가 도착한다.
 - 고른 곳에 시신이 있으면 장면 끝에서 비닐에 싸인 시신을 찾고, 지도에 발견 구역이 남고 수사사진은 기존 사진과 조사 글을 유지한다. 그 뒤로 파견 위치는 바뀌지 않는다.
+- 시신을 찾으면 장면이 화면을 가린 동안 수사 사진 창과 수사 지도 창이 닫힌다. 최소화한 창도 닫히고 다른 창은 그대로 남는다. 다시 열면 보던 사진과 지도가 나온다. 헛걸음하면 닫히지 않는다. (2026-12-29 사용자 요청)
 
 ### 캠코더로 찍은 현장 영상 (CASE-63)
 
@@ -488,7 +489,7 @@ flowchart TD
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-06 | `PhotoInvestigation.RefreshSearch`, `MapCandidates.AdvancePreview` |
-| CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `FoundCutscene.Play` |
+| CASE-07 | `SkipIndicator.ReadHold`, `DispatchReport.Advance`, `DispatchReport.Depart`, `EvidenceReader.Search`, `EvidenceReader.FinishTrip`, `CaseDesktop.CloseEvidence`, `FoundCutscene.Play` |
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |

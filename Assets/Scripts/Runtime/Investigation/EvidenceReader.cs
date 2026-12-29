@@ -278,8 +278,15 @@ namespace EyeMaze
             MapCase.StageTime(found ? CaseStage.AutopsyReceived : CaseStage.Discovery) - MapCase.StageTime(CaseStage.Dispatch);
 
         // 출동에 걸린 시간을 시계에 더하는 메서드 추가
-        /// <summary>마지막 출동의 결과에 맞는 시간만큼 사건 시계를 옮긴다. 현장 영상이 화면을 다 가린 뒤에 부른다.</summary>
-        internal void PassTrip() => AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
+        /// <summary>마지막 출동의 결과에 맞는 시간만큼 사건 시계를 옮긴다.</summary>
+        private void PassTrip() => AdvanceClock(Day, ClockOf(Day) + TripTime(Trip.Found));
+
+        /// <summary>출동에 걸린 시간을 시계에 더하고, 시신을 찾았으면 수사 사진 창과 수사 지도 창을 닫는다. 현장 영상이 화면을 다 가린 뒤에 부른다.</summary>
+        internal void FinishTrip()
+        {
+            PassTrip();
+            if (SiteFound) _desktop.CloseEvidence();
+        }
 
         /// <summary>사건 day가 대사 지점 point를 지날 때 연결된 시각을 반영하고 기록할 일시를 반환한다.</summary>
         internal System.DateTime ApplyCue(CaseDay day, string point)
