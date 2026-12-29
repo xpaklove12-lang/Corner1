@@ -157,7 +157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: Went out Saturday evening and never came back.
+    m_Localized: Left-handed. Went out Saturday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: Left work Saturday evening. No contact since.
+    m_Localized: Left-handed. Left work Saturday evening. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -213,7 +213,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: Left home Saturday evening and never came back.
+    m_Localized: Right-handed. Left home Saturday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -221,7 +221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: Went out Saturday evening and never came back.
+    m_Localized: Right-handed. Went out Saturday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -229,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: "\u2014"
+    m_Localized: Right-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -245,7 +245,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "\u2014"
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -325,7 +325,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet.\nAnother parcel came this evening. Two eyes."
+    m_Localized: 'I called Yang Gihun''s wife yesterday.
+
+      She says he went
+      out after a call offering to return his lost wallet.
+
+      Another parcel
+      came this evening. Two eyes.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185
@@ -333,7 +339,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893186
-    m_Localized: "That's what we thought.\nForensics says the blood types don't match. Two people."
+    m_Localized: 'That''s what we thought.
+
+      Forensics says the blood types
+      don''t match. Two people.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
@@ -381,7 +390,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics just finished examining both bodies. The findings will follow shortly."
+    m_Localized: 'Bodies found at {0}.
+
+      Two of them, buried side by side in
+      one pit.
+
+      Forensics just finished examining both bodies. The findings
+      will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197

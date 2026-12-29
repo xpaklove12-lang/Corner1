@@ -139,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3057\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
+    m_Localized: "\u5DE6\u5229\u304D\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3057\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -163,7 +163,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: "\u571F\u66DC\u306E\u5915\u65B9\u306B\u9000\u52E4\u3057\u305F\u5F8C\u3001\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002"
+    m_Localized: "\u5DE6\u5229\u304D\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u9000\u52E4\u3057\u305F\u5F8C\u3001\u9023\u7D61\u304C\u9014\u7D76\u3048\u305F\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -195,7 +195,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: "\u571F\u66DC\u306E\u5915\u65B9\u306B\u5BB6\u3092\u51FA\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
+    m_Localized: "\u53F3\u5229\u304D\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5BB6\u3092\u51FA\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -203,7 +203,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3057\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
+    m_Localized: "\u53F3\u5229\u304D\u3002\u571F\u66DC\u306E\u5915\u65B9\u306B\u5916\u51FA\u3057\u305F\u307E\u307E\u623B\u3089\u306A\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -211,7 +211,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: "\u2014"
+    m_Localized: "\u53F3\u5229\u304D\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "\u2014"
+    m_Localized: "\u5DE6\u5229\u304D\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
