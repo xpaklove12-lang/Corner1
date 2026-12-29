@@ -160,6 +160,9 @@ namespace EyeMaze
         [SerializeField, Range(0, 23)] private int _hour = 9;
         [SerializeField, Range(0, 59)] private int _minute;
         [SerializeField] private CaseSchedule _schedule;
+        // 사진마다 오는 간격을 정하는 필드 추가
+        [Tooltip("가운데 사진이 앞 사진을 받고 몇 분 뒤에 오는지 차례로 적는다. 첫 사진은 첫 판독, 마지막 사진은 파견 시각에 온다. 비우면 고르게 나눈다")]
+        [SerializeField, Min(0)] private int[] _photoGaps = Array.Empty<int>();
         [SerializeField, HideInInspector] private CaseClockNode[] _clockNodes = Array.Empty<CaseClockNode>();
         [Tooltip("언어별 날짜 서식")]
         [SerializeField] private LocalizedString _date = new LocalizedString("Case01", "case.date");
@@ -265,12 +268,18 @@ namespace EyeMaze
         }
 
         // 사진을 받은 시각을 계산하는 메서드 추가
-        /// <summary>지도에 필요한 사진 total장 가운데 received번째 사진을 받은 일시를 반환한다. 첫 판독에서 파견까지를 고르게 나누며 마지막 사진은 파견 일시가 된다.</summary>
+        /// <summary>
+        /// 지도에 필요한 사진 total장 가운데 received번째 사진을 받은 일시를 반환한다.
+        /// 첫 사진은 첫 판독, 마지막 사진은 파견 일시이고, 사이 사진은 정해 둔 간격만큼 뒤에 온다. 간격이 없으면 고르게 나눈다.
+        /// </summary>
         internal DateTime PhotoTime(int received, int total)
         {
             DateTime first = StageTime(CaseStage.FirstReading);
-            double done = total > 1 ? (received - 1) / (double)(total - 1) : 1d;
-            return first + (StageTime(CaseStage.Dispatch) - first) * done;
+            DateTime last = StageTime(CaseStage.Dispatch);
+            if (received >= total) return last;
+            if (_photoGaps.Length == 0) return first + (last - first) * ((received - 1) / (double)(total - 1));
+            DateTime value = first.AddMinutes(_photoGaps.Take(received - 1).Sum());
+            return value < last ? value : last;
         }
 
         /// <summary>기록 당시 일시 value를 현재 언어의 날짜와 시각으로 반환한다.</summary>

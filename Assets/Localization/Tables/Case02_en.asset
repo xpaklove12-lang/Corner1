@@ -430,10 +430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: 'I contacted Yun Taeho''s family yesterday.
-
-      Another parcel
-      arrived this morning.'
+    m_Localized: "I contacted Yun Taeho's family yesterday.\nAnother parcel arrived this evening."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -461,10 +458,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
-    m_Localized: 'We''ve updated the missing persons list.
-
-      It now includes
-      overnight reports from across the country.'
+    m_Localized: "We've updated the missing persons list.\nIt now includes the past day's reports from across the country."
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904134

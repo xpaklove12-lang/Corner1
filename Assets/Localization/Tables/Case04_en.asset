@@ -170,10 +170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
-    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
-
-      Another
-      parcel arrived this morning.'
+    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nAnother parcel arrived this evening."
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000003
