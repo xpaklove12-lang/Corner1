@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 11560ea41831f7c4a89df987d588bd97
+guid: 830fc208df124431a3711e71684115ab
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -8872250314447964866
-    second: Bin_0
+      213: -2417093651690994948
+    second: LensAttachment_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,12 +37,12 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 1
-    wrapV: 1
-    wrapW: 1
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -75,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 0
+    textureCompression: 1
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Bin_0
+      name: LensAttachment_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 32
-        height: 32
+        width: 256
+        height: 256
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e353bf0a85f6fd480800000000000000
-      internalID: -8872250314447964866
+      spriteID: cf24b1e4122c47ed0800000000000000
+      internalID: -2417093651690994948
       vertices: []
       indices: 
       edges: []

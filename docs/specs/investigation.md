@@ -75,6 +75,8 @@ flowchart TD
 
 ### 경찰 메신저 (CASE-02)
 
+- 대화에서 상대 이름은 굵은 남색으로, 내 답장은 굵은 짙은 녹색으로 표시한다. 연락처와 하단 안내 글은 칸 너비에 맞춰 줄이고 프로그램에는 말풍선, 연락처에는 파란색과 초록색 인물 그림, 첨부에는 렌즈가 그려진 문서를 표시한다.
+
 처음에는 강연수만 보인다. 답장은 준비된 글을 보내기만 하고 직접 쓰지 않는다. 수정체를 열어 인계가 끝나면 답장 칸이 사라지고 대화가 창 아래까지 이어진다. 한서진은 시신을 찾으면 외표 소견을 포함한 검안 파일을 보내며 처음 연락한다. 각 동료는 첫 연락이 도착할 때 목록에 나타난다. 강연수를 선택하면 인계 대화와 받은 수정체 파일이 보인다. 파일을 다시 열면 진행 중이던 판독으로 돌아가고, 사진을 다 받은 뒤에는 수사 사진 창이 열린다.
 
 - 상대의 이름과 글은 왼쪽, 내가 보낸 글은 이름 없이 오른쪽에 표시한다. 새 글은 한 글자씩 나타나며 줄마다 알림이 울린다. 이전 기록은 바로 읽을 수 있다. 첫 글자 전이나 수신 도중 Enter 또는 숫자패드 Enter를 누르면 현재 상대의 남은 메시지가 한 번에 보인다. 이때 알림이 겹쳐 울리지 않고 준비된 답장도 전송되지 않는다.
@@ -200,6 +202,8 @@ flowchart TD
 
 ### 신원 확인 (CASE-11)
 
+- 명단 안내는 기본 글꼴에 한글이 없으면 CaseChat으로 표시한다.
+
 검안 정보를 받은 뒤 실종자 조회에서 한 사람을 골라 "신원 확정"을 누른다.
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
@@ -310,7 +314,7 @@ flowchart TD
 
 ### 바탕 화면 바로가기 그림 (CASE-64)
 
-바탕 화면에 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 카메라로 표시하고 전화번호부와 수배 전단은 각각 전용 그림을 쓴다.
+바탕 화면과 메신저, 편지함, 연결 장비에는 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 카메라로 표시하고 전화번호부와 수배 전단은 각각 전용 그림을 쓴다.
 
 ### 새 연락 알림 (CASE-29)
 
@@ -467,7 +471,7 @@ flowchart TD
 | 기능 | 찾을 곳 |
 |---|---|
 | CASE-01 | `OptographerStation.MonitorHit`, `OptographerStation.UpdateHints`, `DeskSilhouette.Project`, `DeskHighlightSettings.ApplyStyle`, `DeskHint.SetStyle`, `DeskHint.Show`, `DeskHint.DrawParts`, `DeskProjection.SourcePixel`, `DeskHint.shader`, `GameInputManager.TryEnterScope`, `GameInputManager.TurnLeft`, `GameInputManager.TurnRight`, `GameInputManager.TryConsumeConfirm`, `OptographerStation.Update`, `OptographerStation.MoveView`, `OptographerAperture.Open`, `OptographerFans.Advance`, `EvidencePuzzle.PrepareReading`, `OptographerStation.LensFraming`, `IrisScope.FollowApproach`, `CaseDesktop.AttachScreen`, `DesktopWorkspace.FitWorkspace`, `CrtSurface.ModifyMesh`, `CrtDisplay.Awake`, `CrtDisplay.TryPixel`, `CrtDisplay.ScreenPoint`, `CrtRaycaster.Raycast`, `CrtScrollRect.OnDrag`, `CrtScrollbar.OnDrag`, `MemoryGlimpse.PhotoPoint`, `EvidencePuzzle.EnterScope`, `IrisScope.Open`, `IrisScope.Advance`, `OptographerStation.ZoomLens`, `IrisOverlay.Radius`, `IrisOverlay.Beam`, `IrisDial.Advance`, `EvidencePuzzle.BoardPoint`, `IrisScan.shader` |
-| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `CompactWindowLayout.Refresh` |
+| CASE-02 | `메신저창.prefab`의 ContactViewport와 ContactList, `CrtScrollRect`, `CaseDesktop.RefreshReceived`, `CaseDesktop.OpenMonitor`, `DesktopWorkspace.FitWorkspace`, `DesktopTitleBar.KeepVisible`, `CaseMessageFeed.Enqueue`, `CaseMessageFeed.Reveal`, `EvidenceReader.Receive`, `CaseMessenger.ReceiveFirstContact`, `CaseMessenger.HasContact`, `DialogueFlow.Attachments`, `CaseMessenger.ReceiveLines`, `CaseMessenger.RefreshContacts`, `CaseMessenger.CompleteTransfer`, `CaseMessenger.OpenLinked`, `CaseChatLog.Incoming`, `CaseChatLog.Outgoing`, `CaseChatLog.FileCard`, `ChatCardLayer.ModifyMesh`, `CaseMessenger.EnsureConversations`, `CaseMessenger.BlinkFirstContacts`, `CaseChatLog.Show`, `CaseMessenger.ShowReplyBox`, `CompactWindowLayout.Refresh` |
 | CASE-03 | `GameInputManager.PreviousRecordPressed`, `GameInputManager.NextRecordPressed`, `EvidenceReader.Receive`, `EvidenceReader.Confirm`, `CaseDesktop.Close`, `CaseDesktop.OpenScope`, `OptographerStation.Resume` |
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
@@ -476,7 +480,7 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
+| CASE-11 | `TMP Settings.asset`, `IdentityWindow.Submit`, `IdentityCase.IsOwner` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.Turn`, `IdentityCase.Matches`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection` |

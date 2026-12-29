@@ -114,19 +114,25 @@ namespace EyeMaze
         private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
-        void Awake()
+        void Awake() => EnsureConversations();
+
+        /// <summary>연락처와 이름 색으로 대화 목록을 만들고 스크립트 재로드로 사라진 파일 클릭 연결을 복구한다.</summary>
+        private void EnsureConversations()
         {
+            if (_threads != null) return;
+
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
                 _threads[i] = new Conversation { NameColor = _names[i].color };
-                if (_contacts[i] == CaseHandover.CONTACT) _contact = i;
+                if (!_opened && _contacts[i] == CaseHandover.CONTACT) _contact = i;
             }
             _log.FileClicked += OpenLinked;
         }
 
         void OnEnable()
         {
+            EnsureConversations();
             Loc.LanguageChanged += RefreshLanguage;
             if (!_opened) SelectContact(_contact);
             RefreshLanguage();
@@ -230,6 +236,7 @@ namespace EyeMaze
         /// <summary>단말이 동작하는 동안 메신저를 접어도 연락과 출동 진행을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            EnsureConversations();
             if (InBriefing) _report.Tick();
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();

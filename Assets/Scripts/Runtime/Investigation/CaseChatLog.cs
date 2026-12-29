@@ -121,11 +121,11 @@ namespace EyeMaze
 
         /// <summary>상대 이름 sender와 수신한 line을 왼쪽에 배치하고 이름을 파란색으로 표시한 문장을 반환한다.</summary>
         internal static string Incoming(string sender, string line) =>
-            $"<align=left><color=#143F9B><mark=#DCEAFF90> {sender} </mark></color>   {line}</align>";
+            $"<align=left> <b><color=#082D78>{sender}</color></b>    {line}</align>";
 
         /// <summary>답장 line의 입력 문자를 보존하고 이름 없이 오른쪽에 표시할 대화 한 줄을 반환한다.</summary>
         internal static string Outgoing(string line) =>
-            $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}</color></align>";
+            $"<align=right><b><color=#003E2B>{line.Replace("<", "<\u200B")}</color></b></align>";
 
         /// <summary>파일 번호 file, 이름 name과 열기 문구 open을 받아 카드 한 장의 본문과 위아래 여백을 반환한다.</summary>
         internal string FileCard(int file, string name, string open)
@@ -136,7 +136,7 @@ namespace EyeMaze
             float measured = _text.GetPreferredValues(name, Mathf.Infinity, Mathf.Infinity).x;
             int size = Mathf.Max(1, Mathf.FloorToInt(_text.fontSize * Mathf.Min(1f, available / Mathf.Max(measured, 1f))));
             int left = Mathf.RoundToInt(button - _text.GetPreferredValues(open, Mathf.Infinity, Mathf.Infinity).x * 0.5f);
-            return $"\u200B\n<link=\"{file}\"><nobr><pos={Mathf.RoundToInt(_nameInset)}><size={size}><color=#142D50>{name}</color></size><pos={left}>{open}</nobr></link>\n\u200B";
+            return $"\u200B\n<link=\"{file}\"><nobr><pos={Mathf.RoundToInt(_nameInset)}><size={size}><color=#081D38>{name}</color></size><pos={left}>{open}</nobr></link>\n\u200B";
         }
 
         /// <summary>모니터 좌표 pixel과 카메라 camera로 누를 수 있는 첨부 카드인지 반환한다.</summary>
