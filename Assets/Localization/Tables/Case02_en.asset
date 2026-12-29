@@ -72,8 +72,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800211
-    m_Localized: Only the crossing signal shines in the dark. Every window in the
-      workshops by the tracks is dark.
+    m_Localized: Only the crossing signal shines in the dark. Low workshops line
+      the railway tracks.
     m_Metadata:
       m_Items: []
   - m_Id: 56524472692736
@@ -226,8 +226,8 @@ MonoBehaviour:
   - m_Id: 192128741126145
     m_Localized: 'A dark night. Only the crossing signal is lit.
 
-      Every window
-      in the workshops by the tracks is dark.'
+      Low workshops
+      line the railway tracks.'
     m_Metadata:
       m_Items: []
   - m_Id: 194586624241664
@@ -380,7 +380,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734916
-    m_Localized: Night, 40 staff / Heavy vehicle storage, car crushing
+    m_Localized: Day, 40 staff / Heavy vehicle storage, car cutting
     m_Metadata:
       m_Items: []
   - m_Id: 195770621734917
