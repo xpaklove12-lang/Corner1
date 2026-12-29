@@ -683,6 +683,18 @@ MonoBehaviour:
       \uAD00\uB9AC"
     m_Metadata:
       m_Items: []
+  - m_Id: 367256699519000
+    m_Localized: "02-0113"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519001
+    m_Localized: "\uD734\uB300\uD3F0 1\uC810"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519002
+    m_Localized: "\uAD6C\uB369\uC774 \uBC14\uB2E5"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

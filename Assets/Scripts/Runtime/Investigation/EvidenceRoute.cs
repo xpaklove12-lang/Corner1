@@ -84,7 +84,8 @@ namespace EyeMaze
         /// <summary>판독한 shot의 사진과 중심 및 배율을 사진 칸 target에 적용한다.</summary>
         private void FillThumbnail(RawImage target, CaseDay.Shot shot)
         {
-            target.texture = shot.Photo;
+            // 사진 속 글자를 지금 언어로 얹은 사진을 건다.
+            target.texture = PicturePrinter.Of(shot.Photo);
             target.color = new Color(shot.Center.x, shot.Center.y, 1f / shot.Zoom, 1f);
         }
 

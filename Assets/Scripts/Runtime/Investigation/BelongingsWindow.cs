@@ -115,11 +115,12 @@ namespace EyeMaze
             _title.text = _textBelongingsTitle.GetLocalizedString(ShortName);
             for (int i = 0; i < _slots.Length; i++)
             {
-                if (!_listHidden && i < items.Length) _slots[i].Show(items[i].Picture(false), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);
+                if (!_listHidden && i < items.Length) _slots[i].Show(PicturePrinter.Of(items[i].Picture(false)), items[i].Name.GetLocalizedString(), i == _picked ? _pickedBorder : _plainBorder);
                 else _slots[i].Hide();
             }
             CaseDay.Belonging item = items[_picked];
-            Texture picture = item.Picture(_back);
+            // 그림에 적힌 글자는 지금 언어로 얹은 것을 받는다
+            Texture picture = PicturePrinter.Of(item.Picture(_back));
             _picture.texture = picture;
             _fit.aspectRatio = (float)picture.width / picture.height;
             _name.text = item.Name.GetLocalizedString();

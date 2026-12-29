@@ -534,6 +534,130 @@ MonoBehaviour:
     m_Localized: View back
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776963073
+    m_Localized: OXYGEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963074
+    m_Localized: HAERYUN GAS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963075
+    m_Localized: OXYGEN, COMPRESSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963076
+    m_Localized: ACETYLENE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963077
+    m_Localized: SAFETY FIRST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967173
+    m_Localized: NO OPEN FLAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967174
+    m_Localized: CHANGING ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967175
+    m_Localized: FREEZER ROOM 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967176
+    m_Localized: MAX LOAD 2,500kg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967177
+    m_Localized: Mulmaru Marine Paint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967178
+    m_Localized: HULL PAINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967179
+    m_Localized: HULL TOPCOAT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967180
+    m_Localized: HULL PRIMER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967181
+    m_Localized: DECK PAINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967182
+    m_Localized: BOTTOM PAINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967183
+    m_Localized: THINNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967184
+    m_Localized: HARDENER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967185
+    m_Localized: White
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967186
+    m_Localized: Navy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967187
+    m_Localized: Gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967188
+    m_Localized: Red-brown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967189
+    m_Localized: Yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967190
+    m_Localized: Marine use    18 L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967191
+    m_Localized: Class 4 hazard  Flammable liquid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967192
+    m_Localized: Stir well. Keep the lid tightly closed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967193
+    m_Localized: For thinning paint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967194
+    m_Localized: Mix with base paint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967195
+    m_Localized: Topcoat White   200 L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967196
+    m_Localized: Class 4 hazard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967197
+    m_Localized: Flammable liquid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776971293
+    m_Localized: "UNDER REPAIR"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

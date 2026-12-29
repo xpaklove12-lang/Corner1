@@ -671,6 +671,18 @@ MonoBehaviour:
     m_Localized: 2 shifts, 4 staff / Ticket sales, glass roof
     m_Metadata:
       m_Items: []
+  - m_Id: 367256699519000
+    m_Localized: "02-0113"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519001
+    m_Localized: "Mobile phone x1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519002
+    m_Localized: "Bottom of pit"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
