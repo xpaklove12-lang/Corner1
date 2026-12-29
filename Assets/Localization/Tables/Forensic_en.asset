@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
-    m_Localized: "Sending the findings for both bodies, one file for each.\nWe also found a cell phone at the scene.\nI'll follow up when we finish examining it."
+    m_Localized: "Sending the findings for both bodies, one file for each.\nWe also found a cell phone at the scene.\nIt's still being examined.\nI'll contact you as soon as that's done."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893205
@@ -43,7 +43,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 193686493048832
-    m_Localized: "Sending the forensic findings.\nI'll follow up when we finish examining the belongings."
+    m_Localized: "Sending the forensic findings.\nThe belongings are still being examined.\nI'll contact you as soon as that's done."
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893206
