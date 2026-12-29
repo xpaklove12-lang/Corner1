@@ -87,7 +87,8 @@ namespace EyeMaze
         internal bool MapReady => MapReceived >= MapPhotoCount;
         /// <summary>한 지도에 겹치는 사진 수</summary>
         internal int MapPhotoCount => SumMap(day => day.PhotoTotal);
-        private int MapReceived => SumMap(day => Mathf.Min(_reader.PhotosOf(day), day.PhotoTotal));
+        // 받은 사진 수를 사건 시계에서도 읽게 공개
+        internal int MapReceived => SumMap(day => Mathf.Min(_reader.PhotosOf(day), day.PhotoTotal));
         private bool CanShowCandidates => _candidates.HasResult && !Searching && MapReady && !_reader.SiteFound;
         private bool CanSearch => MapReady && !_candidates.HasResult && !Searching && !_reader.SiteFound && (Mapping || _reader.Reading);
         /// <summary>이 눈의 사진은 모두 대조했지만 함께 쓰는 지도에 다른 눈의 사진이 더 필요한지</summary>

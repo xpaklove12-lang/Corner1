@@ -25,19 +25,19 @@ MonoBehaviour:
   _schedule:
     _firstReading:
       _dayOffset: 0
-      _hour: 9
-      _minute: 15
+      _hour: 12
+      _minute: 0
     _dispatch:
       _dayOffset: 0
-      _hour: 22
+      _hour: 19
       _minute: 0
     _discovery:
       _dayOffset: 0
-      _hour: 22
+      _hour: 19
       _minute: 30
     _autopsyReceived:
       _dayOffset: 0
-      _hour: 23
+      _hour: 20
       _minute: 0
   _clockNodes: []
   _date:

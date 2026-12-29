@@ -188,6 +188,8 @@ namespace EyeMaze
 
         void Update()
         {
+            // 게임이 켜져 있는 시간만큼 사건 시계를 흐르게 한다. 영상이 나오는 동안에만 멈춘다.
+            if (!_messenger.Filming) _reader.FlowClock(Time.deltaTime);
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
