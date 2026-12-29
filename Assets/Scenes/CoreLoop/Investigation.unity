@@ -24656,7 +24656,6 @@ MonoBehaviour:
   _messengerWindow: {fileID: 6814652162629258363}
   _photoWindow: {fileID: 6814652162629258364}
   _mapWindow: {fileID: 8106700000000000117}
-  _candidateWindow: {fileID: 8106700000000000134}
   _identityWindow: {fileID: 6814652162629258362}
   _documentWindow: {fileID: 6814652162629258361}
   _mail: {fileID: 2011769743}
@@ -73473,14 +73472,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 817630170}
-    - target: {fileID: 1892225133962437972, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 817630170}
-    - target: {fileID: 1471341327821977975, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 817630170}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73971,17 +73962,6 @@ SceneRoots:
 --- !u!114 &8106700000000000117 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1154222782504031383, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
-  m_PrefabInstance: {fileID: 6814652162629258360}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b9b3cd43d30cc4438e8db7f4210eeb1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopWindow
---- !u!114 &8106700000000000134 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 577762030200607895, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
   m_PrefabInstance: {fileID: 6814652162629258360}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}

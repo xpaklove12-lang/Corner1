@@ -34,6 +34,8 @@ namespace EyeMaze
         private float _time;
         private bool _moving;
 
+        internal bool Visible => _state != State.Hidden;
+
         void Awake()
         {
             _home = _image.rectTransform.anchoredPosition;
@@ -44,6 +46,23 @@ namespace EyeMaze
         {
             // 지도를 바꾸거나 창을 닫으면 움직이던 핀이 공중에 남지 않게 바로 끝낸다.
             Settle();
+        }
+
+        /// <summary>한 구역의 폭 width와 높이 height에 맞춰 인접한 핀의 클릭 영역이 겹치지 않게 한다.</summary>
+        internal void FitHitArea(float width, float height)
+        {
+            if (_button == null) return;
+            RectTransform target = (RectTransform)transform;
+            float dx = Mathf.Max(0f, (target.rect.width - width / target.localScale.x) * .5f);
+            float dy = Mathf.Max(0f, (target.rect.height - height / target.localScale.y) * .5f);
+            _button.targetGraphic.raycastPadding = new Vector4(dx, dy, dx, dy);
+        }
+
+        /// <summary>연결된 목록 행을 가리키는 동안 active에 맞춰 보통 핀을 살짝 올리거나 원위치로 돌린다.</summary>
+        internal void Hover(bool active)
+        {
+            if (_state != State.Found || _moving) return;
+            Place(active ? _height * .5f : 0f, 1f);
         }
 
         void Update()
@@ -66,6 +85,7 @@ namespace EyeMaze
             if (_button != null)
             {
                 _button.interactable = usable && (state == State.Found || state == State.Picked);
+                _button.targetGraphic.raycastTarget = _button.interactable;
                 _number.text = state == State.Searched || state == State.Hidden ? "" : number;
             }
             if (state == _state) return;

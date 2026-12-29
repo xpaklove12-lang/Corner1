@@ -247,7 +247,7 @@ RectTransform:
   m_GameObject: {fileID: 110374178170480234}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1.2290076, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4422237871060225446}
@@ -659,6 +659,7 @@ GameObject:
   - component: {fileID: 6298261310506624613}
   - component: {fileID: 7290679995683696360}
   - component: {fileID: 579055465478955822}
+  - component: {fileID: 8117100000000000011}
   m_Layer: 5
   m_Name: "수사 지도 창"
   m_TagString: Untagged
@@ -3065,7 +3066,7 @@ PrefabInstance:
       objectReference: {fileID: 7654452901968691}
     - target: {fileID: 5846006609454284205, guid: 02a100d7506fc084f8c16aca88456812, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.2290076
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6855,12 +6856,13 @@ MonoBehaviour:
   _desktop: {fileID: 0}
   _taskbar: {fileID: 0}
   _window: {fileID: 6092341544457237701}
-  _minimumSize: {x: 440, y: 0}
-  _content: {fileID: 4346448809194338580}
-  _keepAspect: 1
+  _minimumSize: {x: 380, y: 360}
+  _content: {fileID: 0}
+  _keepAspect: 0
   _inside: 5
   _corner: 18
   _grip: 22
+  _responsive: {fileID: 8117100000000000011}
 --- !u!1 &5856643670513393938
 GameObject:
   m_ObjectHideFlags: 0
@@ -6870,6 +6872,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4346448809194338580}
+  - component: {fileID: 8117100000000000013}
   m_Layer: 5
   m_Name: "\uB0B4\uC6A9"
   m_TagString: Untagged
@@ -6898,3 +6901,39 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -36}
   m_SizeDelta: {x: 632, y: 336}
   m_Pivot: {x: 0, y: 1}
+--- !u!114 &8117100000000000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5856643670513393938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
+  m_Padding: {x: 0, y: 0, z: 0, w: 0}
+  m_Softness: {x: 0, y: 0}
+--- !u!114 &8117100000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3322467742102958434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5103caf8c33e474ab55f55d811db2137, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MapWindowLayout
+  _resizer: {fileID: 1031683361368060635}
+  _viewport: {fileID: 4346448809194338580}
+  _preview: {fileID: 1159507993082834615}
+  _smallMap: {fileID: 4422237871060225446}
+  _map: {fileID: 5962930009895012665}
+  _candidates: {fileID: 0}
+  _mapHeight: 329
+  _visibleRows: 4
+  _openSeconds: 0.26
+  _focusColumns: 5

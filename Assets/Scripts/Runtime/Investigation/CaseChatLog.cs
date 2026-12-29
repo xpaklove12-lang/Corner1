@@ -232,16 +232,18 @@ namespace EyeMaze
             _drawnSize = ((RectTransform)_scroll.transform).rect.size;
             _text.text = string.Join("\n", lines.Select(render => render()).Where(line => line.Length > 0));
             _footer = footer;
-            FitHeight();
             PlaceCards();
+            FitHeight();
             // 글이 바뀌면 읽던 글자의 번호도 다시 찾는다.
             _placedAt = float.NegativeInfinity;
         }
 
-        /// <summary>대화 글이 차지하는 높이와 하단 여백을 더해 스크롤할 본문 높이로 정한다.</summary>
+        /// <summary>대화 글과 마지막 첨부 카드의 아랫변 중 더 긴 쪽에 하단 여백을 더해 스크롤 높이를 정한다.</summary>
         private void FitHeight()
         {
             float height = _text.GetPreferredValues(_text.text, _text.rectTransform.rect.width, Mathf.Infinity).y;
+            if (_rows.Count > 0)
+                height = Mathf.Max(height, _rows[^1].y + _cardHeight * .5f + _text.margin.w);
             _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Ceil(height) + _footer);
         }
 
