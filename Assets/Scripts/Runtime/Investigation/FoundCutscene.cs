@@ -32,11 +32,15 @@ namespace EyeMaze
             // 장소마다 앞쪽 검은 화면의 길이를 따로 두는 칸
             [Tooltip("이 장소의 앞쪽 검은 화면이 이어지는 시간(초). 그곳에 들어가는 소리가 잦아드는 때까지이며, 소리 파일의 앞부분 길이와 같아야 한다. 0이면 아래의 공통 시간을 쓴다")]
             [SerializeField, Min(0f)] private float _lead;
+            // 영상 속 글자의 자리를 연결하는 칸
+            [Tooltip("이 영상 속 딱지와 표지판의 글자 자리. 글자가 나오지 않는 영상이면 비워 둔다")]
+            [SerializeField] private VideoLetterTrack _letters;
 
             internal string Block => _block;
             internal VideoClip Video => _video;
             internal SoundCue Sound => _sound;
             internal float Lead => _lead;
+            internal VideoLetterTrack Letters => _letters;
         }
 
         [Header("연결")]
@@ -45,6 +49,9 @@ namespace EyeMaze
         // 고른 장소의 영상을 트는 재생기
         [Tooltip("장소의 영상을 트는 재생기. 영상은 재생할 때 넣으므로 비워 둔다")]
         [SerializeField] private VideoPlayer _player;
+        // 글자를 뺀 영상에 지금 언어의 글자를 얹는 것
+        [Tooltip("영상 속 딱지와 표지판에 지금 언어의 글자를 얹는 것")]
+        [SerializeField] private VideoLetters _letters;
         [Tooltip("장면 전체의 진하기를 바꾸는 묶음")]
         [SerializeField] private CanvasGroup _group;
 
@@ -184,6 +191,7 @@ namespace EyeMaze
             if (_place != null)
             {
                 _player.clip = _place.Video;
+                _letters.Load(_place.Letters);
                 _player.Prepare();
                 _hint.Show();
             }
@@ -285,8 +293,9 @@ namespace EyeMaze
         {
             _player.externalReferenceTime = _time;
             // 첫 장이 나오기 전에 켜면 빈 그림이 보이므로 그때까지는 검은 화면을 둔다.
-            if (_screen.enabled || _player.frame < 0) return;
-            _screen.texture = _player.texture;
+            bool lettered = _place.Letters != null;
+            if (_screen.enabled || (lettered ? !_letters.Ready : _player.frame < 0)) return;
+            _screen.texture = lettered ? _letters.Picture : _player.texture;
             _screen.enabled = true;
         }
 
