@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "氏名<pos=142>年齢<pos=225>職業<pos=364>勤務先"
+    m_Localized: "氏名<pos=33%>年齢<pos=40%>職業<pos=61%>勤務先"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122

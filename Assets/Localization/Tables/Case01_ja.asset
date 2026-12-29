@@ -421,7 +421,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "番号<pos=49>施設名<pos=218>作業内容<pos=400>勤務<pos=480>人数"
+    m_Localized: "番号<pos=49>施設名<pos=37%>作業内容<pos=67%>勤務<pos=80%>人数"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

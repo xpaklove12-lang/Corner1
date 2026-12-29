@@ -430,7 +430,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "번호<pos=49>시설명<pos=218>작업 내용<pos=400>근무<pos=480>인원"
+    m_Localized: "번호<pos=49>시설명<pos=37%>작업 내용<pos=67%>근무<pos=80%>인원"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

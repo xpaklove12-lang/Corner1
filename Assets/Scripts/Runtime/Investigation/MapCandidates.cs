@@ -30,6 +30,10 @@ namespace EyeMaze
             [SerializeField] private TMP_Text _record;
             [SerializeField] private TMP_Text _state;
 
+            private string _columns;
+            private string _stacked;
+            private bool _vertical;
+
             internal RectTransform Row => (RectTransform)_row.transform;
 
             /// <summary>줄을 감춘다.</summary>
@@ -55,24 +59,31 @@ namespace EyeMaze
                 if (shiftEnd < 0 || workStart <= shiftEnd)
                 {
                     _record.text = record;
-                    _state.text = state;
+                    _state.text = _columns = _stacked = state;
                     return;
                 }
 
                 string shift = record.Substring(0, shiftEnd).Trim();
                 string staff = record.Substring(shiftEnd + 1, workStart - shiftEnd - 1).Trim();
                 _record.text = record.Substring(workStart + 1).Trim();
-                _state.text = $"{FitCell(shift, 74)}<pos=80>{FitCell(staff, 51)}";
-                if (state.Length > 0) _state.text += $"<pos=135>{FitCell(state, 43)}";
+                bool separate = _state.GetPreferredValues(shift).x > 74f ||
+                    (state.Length > 0 && _state.GetPreferredValues(staff).x > 51f);
+                _columns = separate ? $"{shift}\n{staff}" : $"{shift}<pos=44%>{staff}";
+                _stacked = $"{shift}  /  {staff}";
+                if (state.Length > 0)
+                {
+                    _columns += $"<pos=74%>{state}";
+                    _stacked += $"  /  {state}";
+                }
+                _state.text = _vertical ? _stacked : _columns;
             }
 
-            /// <summary>글자와 칸 너비를 받아 너비를 넘는 경우에만 크기를 줄인 표시 문구를 반환한다.</summary>
-            private string FitCell(string text, int width)
+            /// <summary>width와 stacked에 맞는 근무 문구를 선택하고 minimum 이상으로 배치한 행의 높이를 반환한다.</summary>
+            internal float Arrange(float width, bool stacked, float minimum)
             {
-                float measured = _state.GetPreferredValues(text).x;
-                if (measured <= width) return text;
-                int size = Mathf.FloorToInt(_state.fontSizeMax * width / measured);
-                return $"<size={size}>{text}</size>";
+                _vertical = stacked;
+                _state.text = stacked ? _stacked : _columns;
+                return CandidateWindowLayout.ArrangeRow(Row, _name, _record, _state, width, stacked, minimum);
             }
         }
 
@@ -125,6 +136,8 @@ namespace EyeMaze
         [SerializeField] private GameObject _panel;
         [Tooltip("사건의 후보와 같은 순서. 후보가 가장 많은 날만큼 둔다")]
         [SerializeField] private Entry[] _entries;
+        [Tooltip("문구에 맞춰 늘릴 후보 행의 최소 높이. 0이면 고정 높이를 쓴다")]
+        [SerializeField, Min(0f)] private float _minimumRowHeight;
         [SerializeField] private ScrollRect _scroll;
         [Tooltip("다른 눈의 사진까지 대조하기 전에 목록 대신 보이는 안내")]
         [SerializeField] private GameObject _crowded;
@@ -181,6 +194,7 @@ namespace EyeMaze
         private readonly CaseStates<Board> _boards = new CaseStates<Board>();
 
         internal event Action Changed;
+        internal event Action RowsChanged;
 
         private IdentityCase Case => _calendar.MapCaseOf(_calendar.Current).Identity;
         private Board Now => _boards.Of(_calendar.MapCaseOf(_calendar.Current));
@@ -334,6 +348,7 @@ namespace EyeMaze
             _progressBar.SetActive(Searching);
             _progressFill.fillAmount = Progress;
             ShowEntries(usable);
+            RowsChanged?.Invoke();
             foreach (Pin pin in _pins) ShowPin(pin, usable && Narrowed && !Searching, site);
             ShowFacility(site ?? Block);
             ReceiveRanges(received);
@@ -348,6 +363,19 @@ namespace EyeMaze
                 if (!Now.Remaining.Contains(i)) _entries[i].Hide();
             foreach (int i in Now.Remaining)
                 _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), _searchedLabel, Now.Pick == i, Now.Searched.Contains(i), usable);
+        }
+
+        /// <summary>보이는 후보마다 width와 stacked에 맞게 배치하고 줄 간격을 포함한 목록 높이를 반환한다.</summary>
+        internal float ArrangeRows(float width, bool stacked)
+        {
+            float height = 0f;
+            foreach (Entry entry in _entries)
+            {
+                if (!entry.Row.gameObject.activeSelf) continue;
+                if (height > 0f) height += 1f;
+                height += entry.Arrange(width, stacked, _minimumRowHeight);
+            }
+            return height;
         }
 
         /// <summary>후보 번호 candidate의 화면에 보이는 번호를 반환한다. 남은 후보가 아니면 0이다.</summary>
