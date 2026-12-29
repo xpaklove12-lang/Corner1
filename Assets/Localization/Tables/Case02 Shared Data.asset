@@ -415,6 +415,86 @@ MonoBehaviour:
     m_Key: day2.case.operation.found
     m_Metadata:
       m_Items: []
+  - m_Id: 197007433908243
+    m_Key: day2.case.belonging.tag.case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908244
+    m_Key: day2.case.belonging.tag.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908245
+    m_Key: day2.case.belonging0.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908246
+    m_Key: day2.case.belonging1.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908247
+    m_Key: day2.case.belonging2.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908248
+    m_Key: day2.case.belonging3.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908249
+    m_Key: day2.case.belonging1.print.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908250
+    m_Key: day2.case.belonging1.print.amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908251
+    m_Key: day2.case.belonging2.print.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908252
+    m_Key: day2.case.belonging2.print.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908253
+    m_Key: day2.case.belonging2.stamp.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908254
+    m_Key: day2.case.belonging2.stamp.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908255
+    m_Key: day2.case.belonging3.write.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908256
+    m_Key: day2.case.belonging3.write.cake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908257
+    m_Key: day2.case.belonging3.write.candle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908258
+    m_Key: day2.case.belonging3.write.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908259
+    m_Key: day2.case.belonging3.write.time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433908260
+    m_Key: day2.case.belonging3.write.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433912356
+    m_Key: case.photo.crossing.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433912357
+    m_Key: case.photo.crossing.right
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

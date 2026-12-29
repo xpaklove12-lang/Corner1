@@ -467,6 +467,126 @@ MonoBehaviour:
     m_Key: case.belongings.title
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776963073
+    m_Key: case.photo.gas.oxygen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963074
+    m_Key: case.photo.gas.company
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963075
+    m_Key: case.photo.gas.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963076
+    m_Key: case.photo.gas.acetylene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776963077
+    m_Key: case.photo.locker.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967173
+    m_Key: case.dispatch.fire
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967174
+    m_Key: case.dispatch.changing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967175
+    m_Key: case.dispatch.freezer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967176
+    m_Key: case.dispatch.load
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967177
+    m_Key: case.dispatch.paint.brand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967178
+    m_Key: case.dispatch.paint.hull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967179
+    m_Key: case.dispatch.paint.topcoat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967180
+    m_Key: case.dispatch.paint.primer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967181
+    m_Key: case.dispatch.paint.deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967182
+    m_Key: case.dispatch.paint.bottom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967183
+    m_Key: case.dispatch.paint.thinner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967184
+    m_Key: case.dispatch.paint.hardener
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967185
+    m_Key: case.dispatch.color.white
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967186
+    m_Key: case.dispatch.color.navy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967187
+    m_Key: case.dispatch.color.gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967188
+    m_Key: case.dispatch.color.brown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967189
+    m_Key: case.dispatch.color.yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967190
+    m_Key: case.dispatch.paint.volume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967191
+    m_Key: case.dispatch.paint.class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967192
+    m_Key: case.dispatch.paint.stir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967193
+    m_Key: case.dispatch.paint.thin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967194
+    m_Key: case.dispatch.paint.mix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967195
+    m_Key: case.dispatch.drum.content
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967196
+    m_Key: case.dispatch.drum.class
+    m_Metadata:
+      m_Items: []
+  - m_Id: 389062776967197
+    m_Key: case.dispatch.drum.liquid
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

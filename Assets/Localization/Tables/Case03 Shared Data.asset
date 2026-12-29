@@ -563,6 +563,18 @@ MonoBehaviour:
     m_Key: day3.case.candidate18.record
     m_Metadata:
       m_Items: []
+  - m_Id: 367256699519000
+    m_Key: day3.case.belonging0.tag.case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519001
+    m_Key: day3.case.belonging0.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 367256699519002
+    m_Key: day3.case.belonging0.tag.place
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

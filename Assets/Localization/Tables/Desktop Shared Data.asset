@@ -16,11 +16,11 @@ MonoBehaviour:
   m_TableCollectionNameGuidString: 5247396fa4ea4a55abfb8fdf69d2e9d1
   m_Entries:
   - m_Id: 6542196900128
-    m_Key: "roster.attempts"
+    m_Key: roster.attempts
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Key: "roster.details"
+    m_Key: roster.details
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900120
@@ -52,15 +52,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800130
-    m_Key: "evidence.restoring"
+    m_Key: evidence.restoring
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800100
-    m_Key: "evidence.map"
+    m_Key: evidence.map
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800101
-    m_Key: "evidence.candidates"
+    m_Key: evidence.candidates
     m_Metadata:
       m_Items: []
   - m_Id: 4090855477
@@ -921,6 +921,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000022
     m_Key: case.wanted.differs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004118
+    m_Key: picture.tag.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004119
+    m_Key: picture.tag.case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004120
+    m_Key: picture.tag.item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004121
+    m_Key: picture.tag.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004122
+    m_Key: picture.tag.team
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008218
+    m_Key: picture.cover.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008219
+    m_Key: picture.cover.case
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008220
+    m_Key: picture.cover.charge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008221
+    m_Key: picture.cover.unit
     m_Metadata:
       m_Items: []
   m_Metadata:
