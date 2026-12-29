@@ -264,6 +264,15 @@ namespace EyeMaze
             return value;
         }
 
+        // 사진을 받은 시각을 계산하는 메서드 추가
+        /// <summary>지도에 필요한 사진 total장 가운데 received번째 사진을 받은 일시를 반환한다. 첫 판독에서 파견까지를 고르게 나누며 마지막 사진은 파견 일시가 된다.</summary>
+        internal DateTime PhotoTime(int received, int total)
+        {
+            DateTime first = StageTime(CaseStage.FirstReading);
+            double done = total > 1 ? (received - 1) / (double)(total - 1) : 1d;
+            return first + (StageTime(CaseStage.Dispatch) - first) * done;
+        }
+
         /// <summary>기록 당시 일시 value를 현재 언어의 날짜와 시각으로 반환한다.</summary>
         internal CaseTime TimeAt(DateTime value) =>
             new CaseTime(value, Loc.Current, Date.GetLocalizedString(), ClockFormat.GetLocalizedString());

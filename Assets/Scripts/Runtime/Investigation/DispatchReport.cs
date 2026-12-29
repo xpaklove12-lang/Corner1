@@ -81,6 +81,10 @@ namespace EyeMaze
             _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : Line(_reader.Day.BeforeDispatch);
         }
 
+        // 영상이 나오는 중인지 알려 주는 프로퍼티 추가
+        /// <summary>시신을 찾은 장면, 헛걸음 장면, 수사 제외 장면 가운데 하나라도 나오고 있으면 참이다.</summary>
+        internal bool Filming => _foundScene.IsPlaying || _emptyScene.IsPlaying || _removalScene.IsPlaying;
+
         /// <summary>단말에서 출동과 현장 수색을 진행하고 보고 창이 보일 때만 답장 입력을 받는다.</summary>
         internal void Tick()
         {
@@ -231,7 +235,8 @@ namespace EyeMaze
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
-            (_found ? _foundScene : _emptyScene).Play(_district);
+            // 화면이 다 가려진 뒤에 시계를 옮겨 시각이 건너뛰는 모습이 보이지 않게 한다.
+            (_found ? _foundScene : _emptyScene).Play(_district, _reader.PassTrip);
             _step = Step.Search;
         }
 

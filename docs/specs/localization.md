@@ -113,7 +113,7 @@ KoPub바탕 글꼴 파일을 게임에서 뺐다. 게임 이름, 첫 화면 버�
 | LOC-13 | LocalizationRefresh, Tools/check-localization.ps1, LanguageOption, OptionsWindow, Assets/Localization/Settings.asset |
 | LOC-01 | `Loc.Init` |
 | LOC-02 | `Loc.SetLanguage`, `DialogueLog.Add`, `DialogueLogUI` |
-| LOC-03 | DialogueTables, CaseMessenger, IntroSubtitles, DesktopComparison.RefreshLabel, CaseNotepad.Read |
+| LOC-03 | DialogueTables, CaseMessenger, DesktopComparison.RefreshLabel, CaseNotepad.Read |
 | LOC-04 | LocalizeStringEvent, TMP_Text.text |
 | LOC-05 | ClientSession.Fill, IdentityCase.NameOf |
 | LOC-06 | 씬과 프리팹의 TMP 글꼴 |
