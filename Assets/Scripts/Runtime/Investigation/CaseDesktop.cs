@@ -385,6 +385,7 @@ namespace EyeMaze
             if (!alreadyShown) _comparison.PlaceKept(window);
             _shown.Add(window);
             window.transform.SetAsLastSibling();
+            _taskbar.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
             _alert.transform.SetAsLastSibling();

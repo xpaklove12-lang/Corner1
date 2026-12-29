@@ -39,7 +39,6 @@ namespace EyeMaze
         [Header("수신 대기")]
         [SerializeField] private RectTransform _waiting;
         [SerializeField] private RectTransform _sheet;
-        [SerializeField] private RectTransform _device;
         [SerializeField] private TMP_Text _notice;
         [SerializeField] private TMP_Text _guide;
 
@@ -166,13 +165,10 @@ namespace EyeMaze
             float textWidth = width - 30f;
             float message = TextHeight(_notice, textWidth);
             float guide = TextHeight(_guide, textWidth);
-            float space = Mathf.Max(0f, height - message - guide - 12f);
-            float icon = _device.gameObject.activeSelf ? Mathf.Min(64f, Mathf.Max(0f, space - 24f)) : 0f;
-            float y = (space + icon) * 0.5f;
-            SetRect(_device, (width - icon) * 0.5f, Mathf.Max(0f, y - icon - 8f), icon, icon);
+            float y = Mathf.Max(0f, height - message - guide - 12f) * 0.5f;
             SetRect(_notice.rectTransform, 15f, y, textWidth, message);
             SetRect(_guide.rectTransform, 15f, y + message + 12f, textWidth, guide);
-            return message + guide + (_device.gameObject.activeSelf ? 112f : 64f);
+            return message + guide + 64f;
         }
 
         /// <summary>문구 label을 x, y에서 width에 맞춰 배치하고 다음 줄을 시작할 세로 위치를 반환한다.</summary>

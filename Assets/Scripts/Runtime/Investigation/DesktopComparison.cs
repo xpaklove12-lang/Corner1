@@ -5,8 +5,6 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 
-using TMPro;
-
 namespace EyeMaze
 {
     /// <summary>수사 단말에서 보이는 창을 나란히 놓고 비교를 마치면 원래 자리나 사용자가 바꾼 크기로 돌린다.</summary>
@@ -16,7 +14,7 @@ namespace EyeMaze
         [SerializeField] private DesktopWorkspace _workspace;
         [SerializeField] private RectTransform _taskbar;
         [SerializeField] private Button _button;
-        [SerializeField] private TMP_Text _label;
+        [SerializeField] private TaskbarHint _hint;
         [SerializeField] private LocalizedString _compareLabel;
         [SerializeField] private LocalizedString _restoreLabel;
 
@@ -69,8 +67,12 @@ namespace EyeMaze
                 if (entry.window == window && (entry.resizer.Maximized || entry.resizer.Kept)) entry.resizer.RestoreFrame();
         }
 
-        /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
-        private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
+        /// <summary>현재 비교 상태에 따라 작업 표시줄 단추의 눌림과 현재 언어의 동작 안내를 갱신한다.</summary>
+        private void RefreshLabel()
+        {
+            bool restore = _compared.Length > 0;
+            _hint.SetAction((restore ? _restoreLabel : _compareLabel).GetLocalizedString(), restore);
+        }
 
         /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진 창 photo와 지도 창 map의 위치를 비교할 수 있도록 연결하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
         internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map)

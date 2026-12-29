@@ -11,7 +11,7 @@ namespace EyeMaze
     {
         [Header("바탕 화면 보기")]
         [SerializeField] private Button _showDesktop;
-        [SerializeField] private TMP_Text _desktopLabel;
+        [SerializeField] private TaskbarHint _desktopHint;
         private readonly LocalizedString _show = new("Desktop", "case.showDesktop");
         private readonly LocalizedString _restore = new("Desktop", "case.restoreWindows");
         private bool _restoring;
@@ -35,7 +35,7 @@ namespace EyeMaze
         internal void RefreshLabels(bool restore)
         {
             _restoring = restore;
-            _desktopLabel.text = (restore ? _restore : _show).GetLocalizedString();
+            _desktopHint.SetAction((restore ? _restore : _show).GetLocalizedString(), restore);
             _finishLabel.text = _finish.GetLocalizedString();
         }
     }
