@@ -693,7 +693,9 @@ namespace EyeMaze
         /// <summary>transition이 사건 day의 결과를 다 보여 주면 대조 자료를 닫는다. allConfirmed이면 수배 전단 연락이나 업무 종료를 준비한다.</summary>
         private IEnumerator CloseIdentityAfterResult(DayTransition transition, CaseDay day, bool allConfirmed)
         {
+            _identityWindow.SetFront(false);
             yield return transition.Confirm(day, allConfirmed, _identityResultSeconds);
+            MarkFront();
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.AUTOPSY && (allConfirmed || pad.File.Case == day))
                     Hide(pad.Window, true);

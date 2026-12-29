@@ -8,7 +8,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>한 사건의 인적 사항을 표시하고, 이름을 적거나 확인 도장을 찍는다.</summary>
+    /// <summary>수사실 게시판에 한 사건의 인적 사항과 확인 도장을 표시하고 이름을 적는다.</summary>
     public sealed class CaseNameCard : MonoBehaviour
     {
         [Header("인쇄된 항목")]
@@ -26,16 +26,11 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _owner;
         [SerializeField] private CanvasGroup _seal;
         [SerializeField] private TMP_Text _sealText;
-        [SerializeField, Min(1f)] private float _stampScale = 1.7f;
-        [SerializeField, Range(0f, 1f)] private float _stampVolume = .65f;
         private readonly LocalizedString _stampText = new("Investigation", "case.card.stamp");
-        private Vector3 _sealSize;
         private bool _identified;
         private float _ink;
 
         internal CaseDay Subject { get; private set; }
-
-        void Awake() => _sealSize = _seal.transform.localScale;
 
         void OnEnable() => Loc.LanguageChanged += RefreshText;
 
@@ -47,7 +42,6 @@ namespace EyeMaze
             Subject = day;
             _identified = identified;
             RefreshText();
-            _owner.maxVisibleCharacters = int.MaxValue;
             _strike.fillAmount = identified ? 1f : 0f;
             _seal.alpha = identified ? 1f : 0f;
         }
@@ -63,17 +57,6 @@ namespace EyeMaze
             _unknown.text = _unknownText.GetLocalizedString();
             _sealText.text = _stampText.GetLocalizedString();
             _owner.text = _identified ? Subject.Identity.OwnerName : string.Empty;
-        }
-
-        /// <summary>성공 연출의 진행률 progress에 맞춰 정정선, 이름, 도장을 차례로 표시하고 도장이 닿을 때 한 번만 소리를 낸다.</summary>
-        internal void ShowConfirmation(float progress)
-        {
-            _strike.fillAmount = Mathf.InverseLerp(.08f, .22f, progress);
-            _owner.maxVisibleCharacters = Mathf.CeilToInt(_owner.text.Length * Mathf.InverseLerp(.2f, .46f, progress));
-            float stamp = Mathf.InverseLerp(.46f, .57f, progress);
-            if (stamp >= 1f && _seal.alpha < 1f) GameSound.Play(SoundCue.LookupDone, _stampVolume);
-            _seal.alpha = stamp;
-            _seal.transform.localScale = _sealSize * Mathf.Lerp(_stampScale, 1f, stamp * stamp);
         }
 
         /// <summary>게시판의 미상 표기를 strikeSeconds 동안 긋고 writeSeconds 동안 이름의 필획을 드러낸다.</summary>

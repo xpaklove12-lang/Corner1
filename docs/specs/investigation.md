@@ -211,7 +211,7 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
-- 신원을 확정하면 사건 번호와 날짜가 적힌 “신원 기록표”에 이름이 한 글자씩 나타난다. 붉은 “확인” 도장이 찍힐 때 짧은 확인음이 난다. 틀리면 기록표가 뜨지 않고 기존 창이 남는다.
+- 신원을 확정하면 모니터 안에 파란 제목줄의 “신원 기록표”가 뜬다. 사건 번호와 날짜가 보이고 성명란에 이름이 한 글자씩 입력된다. 진행 막대가 차면 붉은 “확인” 표시와 짧은 확인음이 나온다. 틀리면 결과창이 뜨지 않고 기존 창이 남는다.
 - 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
 - 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
 
@@ -439,7 +439,8 @@ flowchart TD
 
 ### 구성
 
-- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 신원 확정과 게시판에서 함께 쓴다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간, [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)에서 카드 위치, 근접 구도와 필기 시간을 조절한다. 수사실의 SM_Board_1 아래에 게시판을 놓고 착석 카메라와 조명을 연결한다.
+- [신원 확인 결과](../../Assets/Prefabs/UI/Investigation/신원%20확인%20결과.prefab)는 바탕 화면 안에 두고 수사관 컴퓨터에서 하루 넘기기에 연결한다. 단말의 다른 창과 같은 카메라로 그리며 작업 표시줄 단추는 없다.
+- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 게시판에 거는 종이 카드다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간, [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)에서 카드 위치, 근접 구도와 필기 시간을 조절한다. 수사실의 SM_Board_1 아래에 게시판을 놓고 착석 카메라와 조명을 연결한다.
 
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 네 사건은 2002년 1월 11일부터 하루씩 이어지고 모두 해가 진 뒤인 20:00에 시작한다. 단계의 시각은 판독과 출동에 걸리는 시간만 더한 값이고, 게임에서는 플레이한 시간이 더해져 더 늦어진다. 첫 판독, 파견, 시신 발견, 검안 정보 수신은 1일차가 20:12, 20:33, 20:57, 21:20, 2일차가 20:09, 20:31, 21:02, 21:29, 3일차가 20:10, 20:32, 20:59, 21:38, 4일차가 20:15, 20:34, 20:56, 21:27이다. 시작에서 첫 판독까지가 첫 사진에 걸리는 시간이고, 가운데 사진에 걸리는 시간도 같은 곳에 적는다. 비우면 고르게 나눈다. 파견에서 시신 발견까지가 헛걸음 한 번에, 파견에서 검안 정보 수신까지가 시신을 찾은 출동에 걸리는 시간이다. 하루에 고를 수 있는 후보의 영상은 모두 밤이어야 한다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
@@ -515,7 +516,7 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `CaseNameCard.ShowConfirmation`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `IdentityConfirmation.Show`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-51 | `DayTransition.Begin`, `CaseBoard.Record`, `CaseBoard.Focus`, `CaseNameCard.Write`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |

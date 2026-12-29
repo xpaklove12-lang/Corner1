@@ -105,8 +105,6 @@ MonoBehaviour:
   _owner: {fileID: 8253992701093907002}
   _seal: {fileID: 4820527984037566897}
   _sealText: {fileID: 666677158198918963}
-  _stampScale: 1.7
-  _stampVolume: 0.65
 --- !u!1 &7219009941018014938
 GameObject:
   m_ObjectHideFlags: 0

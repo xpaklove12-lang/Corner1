@@ -3,7 +3,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace EyeMaze
 {
@@ -17,9 +16,7 @@ namespace EyeMaze
         [SerializeField] private CaseCalendar _calendar;
         [SerializeField] private CaseBoard _board;
         [SerializeField] private CanvasGroup _cover;
-        [SerializeField] private Image _shade;
-        [SerializeField] private CaseNameCard _confirmation;
-        [SerializeField, Range(0f, 1f)] private float _dim = .58f;
+        [SerializeField] private IdentityConfirmation _confirmation;
 
         [Header("하루 전환")]
         [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
@@ -36,7 +33,6 @@ namespace EyeMaze
         void Awake()
         {
             bool entering = SceneTransition.ConsumeArrival(out _) || _arriving;
-            _confirmation.gameObject.SetActive(false);
             _cover.alpha = entering ? 1f : 0f;
             _cover.blocksRaycasts = entering;
         }
@@ -61,26 +57,12 @@ namespace EyeMaze
             EventSystem.current.SetSelectedGameObject(null);
         }
 
-        /// <summary>사건 day의 이름과 도장을 seconds 동안 보여 주고, allConfirmed에 따라 게시판에 남길 이름을 정한다.</summary>
+        /// <summary>사건 day의 신원을 단말에 seconds 동안 표시하는 동안 입력을 막고, allConfirmed에 따라 게시판에 이름을 기록한다.</summary>
         internal IEnumerator Confirm(CaseDay day, bool allConfirmed, float seconds)
         {
             LockInput();
             _board.Record(day, allConfirmed);
-            Color shade = _shade.color;
-            _shade.color = new Color(shade.r, shade.g, shade.b, _dim);
-            _confirmation.gameObject.SetActive(true);
-            _confirmation.Show(day, true);
-            _confirmation.ShowConfirmation(0f);
-            for (float time = 0f; time < seconds; time += PauseClock.DeltaTime)
-            {
-                float t = time / seconds;
-                _cover.alpha = Mathf.SmoothStep(0f, 1f, t / .1f) * Mathf.SmoothStep(0f, 1f, (1f - t) / .12f);
-                _confirmation.ShowConfirmation(t);
-                yield return null;
-            }
-            _confirmation.gameObject.SetActive(false);
-            _shade.color = shade;
-            _cover.alpha = 0f;
+            yield return _confirmation.Show(day, seconds);
             _cover.blocksRaycasts = false;
         }
 
