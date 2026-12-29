@@ -512,6 +512,10 @@ MonoBehaviour:
     m_Key: case.roster.trait.neckTattoo
     m_Metadata:
       m_Items: []
+  - m_Id: 1801335521259520
+    m_Key: case.roster.trait.eyebrowScar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

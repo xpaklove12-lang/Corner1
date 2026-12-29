@@ -524,6 +524,10 @@ MonoBehaviour:
     m_Localized: Has a tattoo on the neck.
     m_Metadata:
       m_Items: []
+  - m_Id: 1801335521259520
+    m_Localized: Has a scar on the eyebrow.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

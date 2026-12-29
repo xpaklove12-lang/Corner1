@@ -565,7 +565,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
-    _handReported: 0
+    _handReported: 1
     _marks: 
     _gender: 1
   - _key:
@@ -624,7 +624,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _handReported: 0
+    _handReported: 1
     _marks: 
     _gender: 1
   - _key:
@@ -776,7 +776,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1792770735714304
+        m_KeyId: 1801335521259520
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -860,7 +860,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 0
-    _handReported: 0
+    _handReported: 1
     _marks: 
     _gender: 1
   - _key:
@@ -919,7 +919,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _handReported: 0
+    _handReported: 1
     _marks: 
     _gender: 1
   - _key:
@@ -1189,7 +1189,7 @@ MonoBehaviour:
       m_TableReference:
         m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 1792770765074432
+        m_KeyId: 1660362833113120
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -1686,7 +1686,7 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
     _hand: 1
-    _handReported: 0
+    _handReported: 1
     _marks: 
     _gender: 1
   - _key:
