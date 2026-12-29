@@ -96,8 +96,11 @@ MonoBehaviour:
   _owner: {fileID: 8253992701093907002}
   _progress: {fileID: 5387145797770048580}
   _verified: {fileID: 2964675035446102540}
+  _verifiedBackground: {fileID: 7313978186603591121}
   _verifiedLabel: {fileID: 666677158198918963}
   _confirmVolume: 0.65
+  _mismatchHoldSeconds: 0.55
+  _mismatchColor: {r: 0.65882355, g: 0.09411765, b: 0.09411765, a: 1}
 --- !u!1 &6075363477701595092
 GameObject:
   m_ObjectHideFlags: 0
@@ -1410,7 +1413,7 @@ GameObject:
   - component: {fileID: 5993581794608133168}
   - component: {fileID: 2422849205924528577}
   m_Layer: 5
-  m_Name: "사건 일자"
+  m_Name: "사건 일자와 남은 기회"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1432,8 +1435,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 107.5, y: -169.0}
-  m_SizeDelta: {x: 185, y: 28}
+  m_AnchoredPosition: {x: 127.5, y: -169.0}
+  m_SizeDelta: {x: 225, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5993581794608133168
 CanvasRenderer:
@@ -1569,8 +1572,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 367.5, y: -169.0}
-  m_SizeDelta: {x: 329, y: 28}
+  m_AnchoredPosition: {x: 387.5, y: -169.0}
+  m_SizeDelta: {x: 289, y: 28}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4916716537290882124
 CanvasRenderer:
@@ -1644,8 +1647,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 368.0, y: -169.0}
-  m_SizeDelta: {x: 320, y: 26}
+  m_AnchoredPosition: {x: 388.0, y: -169.0}
+  m_SizeDelta: {x: 280, y: 26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4307222533614344554
 CanvasRenderer:
@@ -1675,7 +1678,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "████████████████"
+  m_text: "██████████████"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}
   m_sharedMaterial: {fileID: 5242039324831758767, guid: c7cb364a95687c54bb0796ee5ea796ba, type: 2}

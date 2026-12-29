@@ -23,12 +23,15 @@ flowchart TD
     X -->|기회 남음| G
     X -->|두 번째| T[수사기록철을 빼앗김 CASE-47]
     T --> O[게임오버 창]
-    O -->|다시 하기| G
+    O -->|수색 다시 하기| G
+    O -->|신원 확인 다시 하기| S
     R -->|맞는 구역| F[시신 발견 CASE-07]
     F --> M[검안 정보 수신 CASE-10]
     M --> S[실종자 조회 CASE-13]
     S --> I[신원 확정 CASE-11]
-    I -->|틀림| S
+    I -->|틀림| U[불일치와 남은 기회 표시]
+    U -->|기회가 남음| S
+    U -->|세 번째 불일치| T
     I -->|맞음| E[사건 기록에 이름 기록]
     E -->|다른 피해자가 남음| S
     E -->|오늘 업무 마치기| N[게시판에 이름 적기 CASE-51]
@@ -211,8 +214,9 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
-- 신원을 확정하면 모니터 안에 파란 제목줄의 “신원 기록표”가 뜬다. 사건 번호와 날짜가 보이고 성명란에 이름이 한 글자씩 입력된다. 진행 막대가 차면 붉은 “확인” 표시와 짧은 확인음이 나온다. 틀리면 결과창이 뜨지 않고 기존 창이 남는다.
-- 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
+- “신원 확정”을 누르면 모니터 안에 파란 제목줄의 “신원 기록표”가 뜬다. 사건 번호와 날짜가 보이고 성명란에 고른 사람의 이름이 한 글자씩 입력된다.
+- 진행 막대가 차면 맞힌 경우 “확인” 표시와 짧은 확인음이 나온다. 틀리면 붉은 바탕에 “불일치”가 뜨고 실패음이 난다. 막대가 붉게 바뀌고 날짜 자리에 남은 기회가 표시된다. 마지막 오답도 이 화면이 닫힌 뒤 수사 제외 장면으로 넘어간다.
+- 맞힌 경우에만 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
 - 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
 
 ### 실종자 조회 (CASE-13)
@@ -229,7 +233,7 @@ flowchart TD
 ### 후보 제외와 불일치 (CASE-49)
 
 - 후보를 직접 제외하면 명단에 취소선이 남는다. 제외한 사람을 다시 복원할 수 있다. 같은 명단을 보더라도 제외한 사람은 눈마다 따로 기억한다.
-- 신원 확정에 실패한 사람은 “불일치”로 표시한다. 조건을 바꾸거나 직접 제외한 사람을 복원해도 불일치한 사람은 해당 눈에서 다시 확정할 수 없다.
+- 신원 확정에 실패하면 결과창이 닫힌 뒤 명단에서 고른 사람을 “불일치”로 표시한다. 조건을 바꾸거나 직접 제외한 사람을 복원해도 불일치한 사람은 해당 눈에서 다시 확정할 수 없다.
 - 다른 눈에서 신원을 확정한 사람도 다시 선택할 수 없다. 명단에서 조건을 초기화해도 직접 제외한 표시와 불일치 기록은 유지된다.
 
 ### 모니터 포인터 (CASE-26)
@@ -533,7 +537,7 @@ flowchart TD
 | CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
 | CASE-47 | `DispatchReport.Conclude`, `RemovalCutscene.Play`, `RemovalScreen.Write`, `RemovalTrack.ToCell`, 셰이더 `Investigation/RemovedFile` |
 | CASE-48 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
-| CASE-49 | `IdentityWindow.ToggleExclusion`, `IdentityWindow.CanSubmit`, `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
+| CASE-49 | `IdentityWindow.ToggleExclusion`, `IdentityWindow.CanSubmit`, `IdentityWindow.Submit`, `IdentityConfirmation.ShowVerdict`, `IdentityWindow.FinishRejection`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
 | CASE-50 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `바탕 화면.prefab`, `수사 사진 뷰어.prefab`, `수사 지도 창.prefab`, `전화번호부 창.prefab` |

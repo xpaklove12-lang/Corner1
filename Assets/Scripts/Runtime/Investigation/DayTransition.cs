@@ -57,12 +57,12 @@ namespace EyeMaze
             EventSystem.current.SetSelectedGameObject(null);
         }
 
-        /// <summary>사건 day의 신원을 단말에 seconds 동안 표시하는 동안 입력을 막고, allConfirmed에 따라 게시판에 이름을 기록한다.</summary>
-        internal IEnumerator Confirm(CaseDay day, bool allConfirmed, float seconds)
+        /// <summary>단말에 결과 result를 seconds 동안 표시하며 입력을 막고, 일치한 사건만 게시판에 기록한다.</summary>
+        internal IEnumerator Confirm(IdentityWindow.Result result, float seconds)
         {
             LockInput();
-            _board.Record(day, allConfirmed);
-            yield return _confirmation.Show(day, seconds);
+            if (result.Matched) _board.Record(result.Day, result.AllConfirmed);
+            yield return _confirmation.Show(result, seconds);
             _cover.blocksRaycasts = false;
         }
 
