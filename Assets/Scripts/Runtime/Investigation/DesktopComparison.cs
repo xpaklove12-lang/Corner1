@@ -27,8 +27,15 @@ namespace EyeMaze
         [SerializeField, Range(0.3f, 0.7f)] private float _leftShare = 0.545f;
         [Tooltip("함께 보이는 창의 수. 넘으면 가장 오래 앞에 오지 않은 창이 작업 표시줄로 내려간다")]
         [SerializeField, Min(2)] private int _mostWindows = 4;
+
+        [Header("신원 확인 자료의 첫 배치")]
+        [Tooltip("검안서를 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
+        [SerializeField] private Rect _autopsyFrame;
+        [Tooltip("소지품을 처음 대조할 때의 왼쪽 아래 좌표와 크기. 폭이나 높이가 0이면 배치하지 않는다.")]
+        [SerializeField] private Rect _belongingsFrame;
+        private readonly HashSet<DesktopWindow> _placedReferences = new();
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
-        private (DesktopResizer photo, DesktopResizer map, DesktopResizer candidates) _evidence;
+        private (DesktopResizer photo, DesktopResizer map) _evidence;
         private DesktopResizer[] _compared = System.Array.Empty<DesktopResizer>();
 
         internal Button Button => _button;
@@ -52,21 +59,21 @@ namespace EyeMaze
         private void FollowDesktop()
         {
             foreach (var entry in _windows)
-                if (entry.resizer.Kept) entry.resizer.RestoreFrame();
+                if (entry.resizer.Maximized || entry.resizer.Kept) entry.resizer.RestoreFrame();
         }
 
         /// <summary>새로 보이는 창 window가 사용자가 크기를 바꾼 창이면 기억한 크기와 자리로 놓는다. 비교하느라 배치한 창은 그대로 둔다.</summary>
         internal void PlaceKept(DesktopWindow window)
         {
             foreach (var entry in _windows)
-                if (entry.window == window && entry.resizer.Kept) entry.resizer.RestoreFrame();
+                if (entry.window == window && (entry.resizer.Maximized || entry.resizer.Kept)) entry.resizer.RestoreFrame();
         }
 
         /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
         private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
 
-        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
-        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map, DesktopWindow candidates)
+        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진 창 photo와 지도 창 map의 위치를 비교할 수 있도록 연결하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
+        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map)
         {
             foreach (DesktopWindow window in windows)
             {
@@ -76,8 +83,18 @@ namespace EyeMaze
                 _windows.Add((window, resizer));
                 if (window == photo) _evidence.photo = resizer;
                 else if (window == map) _evidence.map = resizer;
-                else if (window == candidates) _evidence.candidates = resizer;
             }
+        }
+
+        /// <summary>신원 확인에서 window를 처음 대조할 때만 검안서 또는 소지품 칸에 맞추고 이후의 이동과 수동 비교를 보존한다.</summary>
+        internal void PlaceReference(DesktopWindow window, bool autopsy)
+        {
+            Rect cell = autopsy ? _autopsyFrame : _belongingsFrame;
+            if (cell.width <= 0 || cell.height <= 0 || !_placedReferences.Add(window)) return;
+            DesktopResizer resizer = _windows.First(entry => entry.window == window).resizer;
+            if (resizer.Maximized || resizer.Kept || _compared.Contains(resizer)) return;
+            resizer.RememberFrame();
+            FitWindow(resizer, cell);
         }
 
         /// <summary>비교 요청 시 현재 보이는 창만 배치하고 다시 누르면 그때 배치한 창만 원래 자리나 사용자가 바꾼 크기로 돌린다.</summary>
@@ -85,25 +102,30 @@ namespace EyeMaze
         {
             if (_compared.Length > 0)
             {
-                foreach (DesktopResizer window in _compared)
+                foreach (var entry in _windows)
                 {
-                    window.Release(false);
-                    window.RestoreFrame();
+                    if (!_compared.Contains(entry.resizer)) continue;
+                    entry.window.RestoreSize();
+                    entry.resizer.Release(false);
+                    entry.resizer.RestoreFrame();
                 }
                 _compared = System.Array.Empty<DesktopResizer>();
             }
             else
             {
-                var visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
+                var visible = _windows.Where(entry => entry.window.IsShown).ToArray();
                 if (visible.Length < 2) return;
-                _compared = visible.Where(window => window != _evidence.photo).ToArray();
+                // 사진 창까지 원래 크기로 돌려야 비교할 자리를 올바르게 계산할 수 있다.
+                foreach (var entry in visible) entry.window.RestoreSize();
+                _compared = visible.Select(entry => entry.resizer).Where(window => window != _evidence.photo).ToArray();
                 foreach (DesktopResizer window in _compared)
                 {
                     window.RememberFrame();
                     // 나란히 놓은 자리가 사용자가 정한 자리로 저장되지 않게 한다.
-                    window.Release(true);
+                    // 사진 옆에 지도만 놓이면 아래쪽을 다른 창과 나누지 않아 검색 결과를 펼칠 수 있다.
+                    window.Release(true, window == _evidence.map && _compared.Length == 1);
                 }
-                Arrange(_compared, visible.Contains(_evidence.photo));
+                Arrange(_compared, visible.Any(entry => entry.resizer == _evidence.photo));
             }
             RefreshLabel();
         }
@@ -120,7 +142,7 @@ namespace EyeMaze
             return area;
         }
 
-        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 지도와 후보는 사진 옆에서 위아래로 나눈다.</summary>
+        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 사진 옆에 창이 두 개면 위아래로 나눈다.</summary>
         private void Arrange(DesktopResizer[] visible, bool reading)
         {
             Rect area = _workspace.Area;
@@ -128,26 +150,36 @@ namespace EyeMaze
             area.xMax -= _gap;
             area.yMin += _taskbar.rect.height + _gap;
             area.yMax -= _gap;
-            if (reading) area = BesidePhoto(area, _evidence.photo.DesktopFrame);
-
             if (!reading && visible.Length == 3)
             {
                 ArrangeThree(visible);
                 return;
             }
 
-            bool stack = reading && (visible.Length <= 2 || (visible.Length == 3 && visible.Contains(_evidence.map) && visible.Contains(_evidence.candidates)));
+            bool stack = reading && visible.Length <= 2;
             int columns = stack ? 1 : Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
             int rows = (visible.Length + columns - 1) / columns;
             float[] widths = new float[columns];
             float[] heights = new float[rows];
+            float[] fixedWidths = new float[columns];
+            float[] fixedHeights = new float[rows];
             for (int i = 0; i < visible.Length; i++)
             {
                 Vector2 minimum = visible[i].MinimumSize;
                 widths[i % columns] = Mathf.Max(widths[i % columns], minimum.x);
                 heights[i / columns] = Mathf.Max(heights[i / columns], minimum.y);
+                if (!visible[i].Responsive) continue;
+                fixedWidths[i % columns] = Mathf.Max(fixedWidths[i % columns], minimum.x);
+                fixedHeights[i / columns] = Mathf.Max(fixedHeights[i / columns], minimum.y);
             }
 
+            if (reading)
+            {
+                Rect beside = BesidePhoto(area, _evidence.photo.DesktopFrame);
+                // 사진 옆에 열을 놓을 수 없으면 사진을 움직이지 않고 앞쪽 작업 영역을 쓴다.
+                float minimum = fixedWidths.Sum() + _gap * (columns - 1);
+                if (beside.width >= minimum && (columns == 1 || beside.width >= widths.Sum() * .65f)) area = beside;
+            }
             Vector2 available = new Vector2(area.width - _gap * (columns - 1),
                 area.height - _gap * (rows - 1));
             Vector2 required = new Vector2(widths.Sum(), heights.Sum());
@@ -163,21 +195,43 @@ namespace EyeMaze
                     top = Mathf.Clamp(_evidence.photo.DesktopFrame.yMax, area.yMin + height, _workspace.Area.yMax);
                 else top -= (available.y - height) * .5f;
             }
+            Allocate(widths, fixedWidths, scale, extra.x);
+            Allocate(heights, fixedHeights, scale, extra.y);
             for (int row = 0; row < rows; row++)
             {
                 float left = area.xMin;
-                float height = heights[row] * scale + extra.y / rows;
+                float height = heights[row];
                 int count = Mathf.Min(columns, visible.Length - row * columns);
                 for (int column = 0; column < count; column++)
                 {
                     int index = row * columns + column;
-                    float width = widths[column] * scale + extra.x / columns;
+                    float width = widths[column];
                     if (count == 1) left += (area.xMax - left - width) * .5f;
                     bool alignTop = reading && rows == 1 && visible[index] == _evidence.map;
-                    visible[index].FitCell(new Rect(left, top - height, width, height), scale, alignTop);
+                    Vector2 minimum = visible[index].MinimumSize;
+                    float fit = Mathf.Min(scale, width / minimum.x, height / minimum.y);
+                    visible[index].FitCell(new Rect(left, top - height, width, height), fit, alignTop);
                     left += width + _gap;
                 }
                 top -= height + _gap;
+            }
+        }
+
+        /// <summary>칸 크기 sizes에 배율 scale과 여백 extra를 적용하고 반응형 창에 필요한 최소 공간 limits를 먼저 배정한다.</summary>
+        private static void Allocate(float[] sizes, float[] limits, float scale, float extra)
+        {
+            float available = sizes.Sum() * scale + extra;
+            float reserved = limits.Sum();
+            float spare = 0f;
+            for (int i = 0; i < sizes.Length; i++)
+            {
+                sizes[i] = Mathf.Max(0f, sizes[i] * scale + extra / sizes.Length - limits[i]);
+                spare += sizes[i];
+            }
+            for (int i = 0; i < sizes.Length; i++)
+            {
+                if (reserved >= available && reserved > 0f) sizes[i] = limits[i] * available / reserved;
+                else sizes[i] = limits[i] + (spare > 0f ? sizes[i] * (available - reserved) / spare : 0f);
             }
         }
 
@@ -194,11 +248,16 @@ namespace EyeMaze
 
             Rect area = _workspace.Area;
             Rect free = Rect.MinMaxRect(area.xMin + _iconWidth, area.yMin + _taskbar.rect.height + _gap, area.xMax - _gap, area.yMax - _gap);
-            float width = (free.width - _gap) * _leftShare;
+            float room = free.width - _gap;
+            float width = Mathf.Clamp(room * _leftShare, left.Max(window => window.Responsive ? window.MinimumSize.x : 0f),
+                room - (right.Responsive ? right.MinimumSize.x : 0f));
             // 왼쪽 두 창의 높이는 저마다의 비율로 나누고, 남는 높이는 글을 더 보여 줄 수 있는 아래 창에 준다.
             float upper = HeightAt(left[0], width);
             float spare = free.height - _gap - upper - HeightAt(left[1], width);
             if (left[0].ForReading == left[1].ForReading) upper += spare * 0.5f;
+            float[] heights = { upper, free.height - _gap - upper };
+            Allocate(heights, left.Select(window => window.Responsive ? window.MinimumSize.y : 0f).ToArray(), 1f, 0f);
+            upper = heights[0];
             FitWindow(left[0], new Rect(free.xMin, free.yMax - upper, width, upper));
             FitWindow(left[1], new Rect(free.xMin, free.yMin, width, free.height - _gap - upper));
             FitWindow(right, new Rect(free.xMin + width + _gap, free.yMin, free.width - width - _gap, free.height));

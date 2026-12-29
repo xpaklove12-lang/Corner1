@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수사 지도와 후보 목록 · 통합 창 시안</title>
+<style>
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11.ttf")}
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11-Bold.ttf");font-weight:700}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#123346;color:#15283e;font:15px "Malgun Gothic",sans-serif}
+button{color:inherit;cursor:pointer;font:inherit;background:none;border:0}
+button:focus-visible{outline:2px dotted #e59706;outline-offset:-4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+header{background:#11232f;color:#e9f4f9;display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:14px 3%}
+header strong{font-size:18px;margin-right:auto} header small{color:#97b9c9;font-size:14px;font-weight:400;margin-left:12px}
+nav{display:flex;gap:3px;background:#081721;padding:4px;border-radius:7px}
+nav button,header>button{padding:7px 15px;border-radius:4px}
+nav button[aria-pressed=true]{color:#12344a;background:#d8efff;font-weight:bold}
+header>button{border:1px solid #53788b}
+header label{display:flex;align-items:center;gap:7px}input{accent-color:#6ed7c6}
+output{color:#94e4d7;font:15px monospace;min-width:58px}
+main{flex:1;padding:clamp(9px,2dvh,28px) 10px;display:grid;align-items:start;justify-items:center;grid-template-columns:minmax(0,1fr);background:linear-gradient(155deg,#166d76,#07535e 60%,#183f53)}
+article{width:632px;max-width:100%;container-type:inline-size;padding:3px;border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Raised.png") 2 / 2px;background:#C0C0C0;box-shadow:0 13px 36px #09263466;font:18px/1.35 Galmuri,sans-serif;word-break:keep-all;overflow-wrap:anywhere;position:relative}
+.title{padding:5px 6px;height:37px;display:flex;align-items:center;gap:7px;background:#000080 url("../../Assets/Arts/Investigation/UI/Caption.png") center/100% 100% no-repeat;color:white;font-weight:bold}
+.title img{width:25px;height:25px}
+.title span{flex:1}
+article button.raised,dialog button{border:1px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Raised.png") 2 / 2px;background:#C0C0C0;color:#11131B;padding:5px 12px}
+article button.raised:not(:disabled):hover,dialog button:hover{background:#F6F6FF}
+article button.raised:active,article button.raised[aria-pressed=true],dialog button:active{border-image:url("../../Assets/Arts/Investigation/UI/Inset.png") 2 / 2px;background:#969696}
+.title button.raised{width:24px;height:24px;padding:0;font:700 17px/20px Arial}
+.workspace{margin:4px 2px 1px}
+.pane{border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Inset.png") 2 / 2px;background:#FEFDF8}
+.strip{display:flex;align-items:center;gap:6px;min-height:39px;padding:0 1px 5px;color:#193879}
+.strip>b{margin-right:auto;background:#f4f8fa;padding:2px 12px;font-weight:400}
+.strip button.raised{padding:3px 10px;font-size:17px}
+.strip #search{font-weight:bold}
+#map{height:clamp(228px,calc(100dvh - 526px),289px);background:#e8e7db;position:relative;overflow:hidden;isolation:isolate}
+#map svg{width:100%;height:100%;position:absolute;inset:0}
+#map svg path,#map svg circle{vector-effect:non-scaling-stroke}
+#map .pin{font:bold 14px/1 Galmuri,sans-serif;width:32px;height:11.11%;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2;padding:0}
+.pin i{white-space:nowrap;display:grid;place-items:center;font-style:normal;background:#fff;border:2px solid #163c70;color:#123569;border-radius:50%;width:24px;height:24px;box-shadow:0 1px 3px #14273765,0 0 0 2px #fff9}
+.pin.active i{background:#10397E;border-color:white;color:white;box-shadow:0 0 0 2px #10397E,0 0 0 7px #245caa38,0 3px 5px #15324d88}
+.pin.done i{border-color:#727c86;background:#a6adb2;color:#33414a}
+.pin.hot i,.pin:focus-visible i{outline:3px solid #de8110;outline-offset:2px}
+#flag{position:absolute;font-weight:bold;z-index:3;background:#10397E;color:white;padding:5px 9px;box-shadow:0 2px 4px #0004;pointer-events:none;max-width:58%;line-height:1.25;transform:translateY(-50%);border:1px solid #fff}
+#flag.hot{background:#895013}
+.place{position:absolute;transform:translate(-50%,-50%);color:#526357;text-shadow:1px 1px white,-1px -1px white;font-size:16px;white-space:nowrap;pointer-events:none}
+#river{color:#326d96;letter-spacing:4px;writing-mode:vertical-rl}
+#north{position:absolute;top:12px;right:13px;font:bold 14px Arial;color:#36445a;text-align:center;text-shadow:0 0 3px white}
+#north:after{content:"";display:block;width:17px;height:25px;background:linear-gradient(90deg,#374857 50%,#879ab2 50%);clip-path:polygon(50% 0,100% 100%,50% 72%,0 100%)}
+#results{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s cubic-bezier(.42,0,.58,1)}
+#results.open{grid-template-rows:1fr}
+#results>section{min-height:0;overflow:hidden}
+#rows{margin-top:6px;overflow-y:auto;overscroll-behavior:contain;height:calc(4 * var(--line) + 4px);--line:65px}
+#rows::-webkit-scrollbar{width:18px}
+#rows::-webkit-scrollbar-track{background:#E3E3E3;border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Inset.png") 2 / 2px}
+#rows::-webkit-scrollbar-thumb{
+ border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Raised.png") 2 / 2px;min-height:28px;
+ background:#C0C0C0 repeating-linear-gradient(#818181 0 1px,#FFFFFF 1px 2px,transparent 2px 3px) center/8px 8px no-repeat
+}
+#rows::-webkit-scrollbar-thumb:hover{background-color:#F6F6FF}
+#rows::-webkit-scrollbar-thumb:active{background-color:#969696}
+@supports not selector(::-webkit-scrollbar){#rows{scrollbar-color:#C0C0C0 #E3E3E3}}
+.row{width:100%;text-align:left;display:grid;grid-template-columns:37px 1fr clamp(96px,27%,170px);align-items:center;column-gap:6px;row-gap:1px;padding:5px 10px;border-bottom:1px solid #ced3d5;min-height:var(--line)}
+.row b{color:#132f52}
+.row em{font-style:normal;color:#526477;grid-column:1/3;grid-row:2}
+.row .number{color:#28496f;font-weight:bold}
+.row .shift,.row .right{grid-column:3}
+.row .shift{grid-row:1}.row .right{grid-row:2}
+.row.active,.row.active b,.row.active em,.row.active .number{color:white}
+.row.active{background:#10397E}
+.row.hot:not(.active){background:#dbeafb}
+.row:disabled,.row:disabled b,.row:disabled em,.row:disabled .number{color:#727a80}
+.row:disabled{background:#e9e9e6}
+.row:disabled b{text-decoration:line-through}
+.status{display:flex;align-items:center;gap:16px;padding:9px 16px 8px 10px}
+#attempt{padding-right:17px;border-right:2px groove #fff;white-space:nowrap}
+#attempt b{color:#152e70}
+#chosen{flex:1;font-weight:bold;color:#102f63}
+.status button.raised{font-weight:bold;min-width:200px;padding:8px 14px}
+.status button.raised:disabled{background:transparent;border-image:none;border-color:transparent;box-shadow:none;color:#334761;font-weight:400;padding-inline:0}
+#grip{position:absolute;right:0;bottom:0;width:16px;height:16px;background:url("../../Assets/Arts/Investigation/UI/SizeGrip.png") right bottom no-repeat;cursor:ew-resize;touch-action:none}
+footer{padding:14px;text-align:center;background:#11232f;color:#c4dbe6;line-height:1.6}
+dialog{max-width:min(90vw,440px);font:18px/1.5 Galmuri,sans-serif;color:#16283c;border:3px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Raised.png") 2 / 2px;background:#C0C0C0;padding:3px}
+dialog p{padding:5px 15px;word-break:keep-all}
+dialog section{display:flex;justify-content:flex-end;gap:8px;padding:10px}dialog::backdrop{background:#04183377}
+@container(max-width:550px){
+ .title .unit,.place.minor{display:none}
+ .strip{gap:4px}
+ .strip>b{padding-inline:4px}
+ .strip button.raised{padding-inline:6px}
+ .row{grid-template-columns:30px 1fr 82px;padding-inline:7px;column-gap:4px}
+ .status{display:grid;grid-template-columns:1fr auto;gap:2px 6px;padding:7px 14px 6px 5px}
+ #chosen{grid-column:1;grid-row:2}
+ #attempt{border:none;padding:0}
+ .status button.raised{grid-row:1/3;grid-column:2;min-width:0;padding:8px}
+ .status button.raised:disabled{max-width:180px}
+ #flag{font-size:16px}
+ .place{font-size:14px}
+}
+@container(max-width:380px){
+ .strip{flex-wrap:wrap}
+ .strip button.raised{padding-inline:4px}
+ .status{grid-template-columns:auto 1fr;row-gap:6px}
+ #attempt{grid-row:1;grid-column:1;text-align:left}
+ #chosen{grid-row:1;grid-column:2;text-align:right}
+ .status button.raised,.status button.raised:disabled{grid-row:2;grid-column:1/-1;max-width:none}
+}
+@container(max-width:320px){
+ .strip>b{padding-inline:0}
+ .strip{gap:2px}
+ .strip button.raised{padding-inline:2px;font-size:16px}
+ .row{grid-template-columns:27px 1fr 76px;column-gap:2px;padding-inline:4px}
+ #flag{padding-inline:4px}
+}
+@media(max-width:940px){header small{display:none}header{gap:8px;padding:8px 12px}header input{width:100px}}
+@media(max-width:740px){header{padding:8px}header strong{display:none}header label{order:1;flex:1 0 100%}header input{flex:1}header>button{margin-left:auto}nav button{padding-inline:10px}main{padding:9px 4px}footer{padding:7px 10px;font-size:13px}}
+@media(max-width:570px){
+ html{scrollbar-width:thin}
+ #map{height:clamp(218px,calc(100dvh - 606px),280px)}
+}
+@media(max-height:790px){#rows{height:calc(3 * var(--line) + 4px)}footer{padding:6px}footer span{display:none}}
+@media(max-height:665px){#rows{height:calc(2 * var(--line) + 4px)}}
+@media(max-width:340px) and (max-height:760px){
+ #rows{height:calc(2 * var(--line) + 4px)}
+}
+@media(max-height:624px){
+ header{padding-block:4px}
+ main{padding-block:5px}
+ #map{height:clamp(180px,calc(100dvh - 357px),228px)}
+ .pin i{width:24px;height:18px;border-radius:8px;font-size:13px;box-shadow:0 0 0 1px #fff9}
+ .status{padding-block:5px}
+ footer{display:none}
+}
+@media(max-width:740px) and (max-height:624px){
+ header label{display:none}
+}
+@media(prefers-reduced-motion:reduce){#results{transition:none}}
+</style>
+<header><strong>수사 단말 <small>지도 · 후보 통합 시안</small></strong>
+<nav><button data-w="1120">넓게</button><button data-w="632">중간</button><button data-w="416">좁게</button></nav>
+<label>창 너비 <input id="slider" type="range" min="300" max="1160" value="632"><output></output></label>
+<button id="reset">처음으로</button></header>
+<main>
+<article id="frame">
+<div class="title"><img src="../../Assets/Arts/Investigation/UI/CasePhotosXP.png" alt=""><span>수사 지도<span class="unit"> - 특별수사본부</span>　02-0111</span><button class="raised" id="min" aria-label="접기">_</button><button class="raised" id="max" aria-label="최대화 및 복원">□</button></div>
+<div class="workspace">
+<div class="strip">
+  <b>화봉동 관할도</b>
+  <button class="raised" id="zoom">후보 중심</button>
+  <button class="raised" id="search" aria-controls="results" aria-expanded="false">후보 검색</button>
+</div>
+<div class="pane" id="map">
+<svg viewBox="0 0 600 450" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="blocks" width="124" height="91" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+<rect width="124" height="91" fill="#e9e7dc"/>
+<path d="M0 0H124V91H0Z M0 46H124M56 0V91M96 0V46M23 46V91" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M9 11h38v13H9zM9 28h19v11H9zM32 28h15v11H32zM64 10h24v29H64zM104 9h12v31h-12zM6 54h10v29H6zM30 54h18v29H30zM65 54h49v12H65zM65 71h24v13H65zM93 71h21v13H93z" fill="#d4d2ca" stroke="#c7c8bf" stroke-width=".65"/>
+</pattern>
+<pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke="#146688" stroke-opacity=".17" stroke-width="1.5"/></pattern>
+<path id="avenues" d="M-30 51L324 133L460 137L705 98L1510 153M-30 369L239 308L474 287L741 277L1030 220L1490 92M-30 215L343 225L460 183L629 183L1200 460M313 -30L307 86L343 225L426 480M501 -10L460 137L460 183L475 287L576 470M909 -30L812 231L750 499M1196 -15L1112 481"/>
+<path id="rail" d="M557 -15L541 100L539 173Q543 221 605 238L1006 342L1500 415"/>
+<path id="rivercourse" d="M51 -75C39 60 159 116 149 214S175 360 260 498"/>
+<pattern id="grid" width="120" height="50" patternUnits="userSpaceOnUse"><path d="M120 0H0V50" stroke="#466570" stroke-width="1.2" stroke-dasharray="3 4" opacity=".42" fill="none"/></pattern>
+</defs>
+<rect width="1440" height="450" fill="url(#blocks)"/>
+<path d="M315 0L459 0L431 91L337 105ZM509 325L645 302L721 450H588ZM0 252L63 261L105 346L0 369ZM703 0L890 0L811 94L710 63Z" fill="#bad6ac" stroke="#91bf95"/>
+<g fill="none">
+<use href="#rivercourse" stroke="#79aac2" stroke-width="85"/><use href="#rivercourse" stroke="#aedbf0" stroke-width="81"/>
+<use href="#avenues" stroke="#c5b38b" stroke-width="12"/><use href="#avenues" stroke="#fffcee" stroke-width="10"/><use href="#avenues" stroke="#f7cd79" stroke-width="6"/>
+<use href="#rail" stroke="#787c82" stroke-width="5"/><use href="#rail" stroke="white" stroke-width="2.8" stroke-dasharray="8 6"/>
+</g>
+<rect width="1440" height="450" fill="url(#grid)"/>
+<g fill-opacity=".14" stroke-width="2" stroke-dasharray="6 3">
+<path id="layer0" d="M95 19L316 36L415 165L346 423L93 397Z" fill="#0088a1" stroke="#007e9a"/>
+<path id="layer1" d="M-24 -54L103 -80L414 454L202 510Z" fill="#e38617" stroke="#da6300"/>
+<path id="layer2" d="M60 450L450 450L326 189L208 121L108 193Z" fill="#7851ce" stroke="#6f44ca"/>
+</g>
+<path id="overlap" d="M109 194L183 141L322 193L358 245L336 392L148 385Z" fill="url(#dots)"/>
+</svg>
+<div class="place" style="left:67%;top:11%">화봉공원</div>
+<div class="place minor" style="left:81%;top:54%">구 정비동</div>
+<div class="place" style="left:17%;top:76%">동부교</div>
+<div class="place" id="river" style="left:23%;top:42%">화봉천</div>
+<div id="north">N</div><div id="pins" hidden></div><div id="flag" hidden></div>
+</div>
+<div id="results" inert>
+  <section aria-label="수색 후보">
+    <div id="rows" class="pane"></div>
+    <div class="status">
+      <span id="attempt">남은 출동　<b>2회</b></span>
+      <span id="chosen" aria-live="polite"></span>
+      <button class="raised" id="dispatch" disabled>수색할 시설을 선택하세요.</button>
+    </div>
+  </section>
+</div>
+</div>
+<div id="grip"></div>
+</article>
+</main>
+<footer>‘후보 검색’을 누르면 지도 아래에 목록이 펼쳐집니다.<span> 지도 핀이나 후보를 눌러 같은 장소를 확인해 보세요.</span></footer>
+<dialog><div class="title">수사팀 파견</div><p></p><section><button id="cancel">취소</button><button id="confirm">파견</button></section></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const sites=[
+ ['화봉 수산물 창고','하역, 냉동 보관','2교대','45명','B2'],
+ ['강변 보트 수리점','선체 수리, 가스 절단','주간','2명','B3'],
+ ['화봉 차량 정비소','차체 인양, 가스 절단','3교대','80명','C6'],
+ ['화봉 선박 정비소','선체 인양, 가스 절단','3교대','60명','B7'],
+ ['강변 선박 도색 공장','선체 인양, 도색','2교대','30명','C8'],
+ ['대성 폐선 해체장','선체 인양, 가스 절단','작년 폐업','0명','B5']
+];
+let current=-1,full=true,previous=0,wanted=632;
+const done=new Set();
+const frame=$('#frame'),slider=$('#slider'),rows=$('#rows'),dialog=$('dialog');
+function number(i){return ('0'+(i+1)).slice(-2)}
+const buttons=(selector)=>Array.from(document.querySelectorAll(selector));
+function flag(i=current){
+ const tag=$('#flag'),pin=$('#pins').children[i];
+ tag.hidden=!pin||$('#pins').hidden;
+ if(tag.hidden)return;
+ tag.textContent=sites[i][0];tag.style.left='calc('+pin.style.left+' + 23px)';tag.style.top=pin.style.top;
+ tag.classList.toggle('hot',i!==current);
+ tag.style.maxWidth='calc('+(100-parseFloat(pin.style.left))+'% - 28px)';
+}
+function updateMap(){
+ const cols=full?12:5;
+ $('#map svg').setAttribute('viewBox','0 0 '+cols*120+' 450');
+ $('#zoom').textContent=full?'후보 중심':'전체 지도';
+ buttons('.place').forEach(t=>{t.dataset.x??=parseFloat(t.style.left);t.style.left=t.dataset.x*5/cols+'%';t.hidden=full});
+ buttons('.pin').forEach((pin,i)=>{
+  let code=sites[i][4];
+  pin.style.left=(code.charCodeAt(0)-64.5)/cols*100+'%';
+  pin.style.top=(+code[1]-.5)/9*100+'%';
+ });flag();
+}
+function focusRow(){
+ const row=rows.children[current];
+ if(!row||$('#results').inert)return;
+ const box=rows.getBoundingClientRect(),r=row.getBoundingClientRect();
+ const top=box.top+rows.clientTop;
+ if(r.bottom>top+rows.clientHeight)rows.scrollTop+=r.bottom-top-rows.clientHeight;
+ if(r.top<top)rows.scrollTop+=r.top-top;
+}
+function select(i){
+ if(done.has(i))return;
+ current=i;
+ sites.forEach((site,n)=>{
+  for(const el of [rows.children[n],$('#pins').children[n]]){
+   if(done.has(n)||i<0)el.classList.remove('hot');
+   el.classList.toggle('active',n===i);el.classList.toggle('done',done.has(n));el.disabled=done.has(n);
+   el.setAttribute('aria-pressed',n===i);
+  }
+  rows.children[n].querySelector('.shift').textContent=done.has(n)?'수색 완료':site[2];
+ });
+ $('#chosen').textContent=i<0?'':sites[i][0];
+ $('#attempt b').textContent=(2-done.size)+'회';
+ $('#dispatch').disabled=i<0||done.size===2;
+ $('#dispatch').textContent=done.size===2?'출동 종료':i<0?'수색할 시설을 선택하세요.':'수사팀 파견';
+ flag();focusRow();
+}
+sites.forEach(([name,work,shift,staff,block],i)=>{
+ const pin=document.createElement('button'),row=document.createElement('button');
+ pin.className='pin';pin.setAttribute('aria-label',block+' '+name);pin.innerHTML='<i>'+number(i)+'</i>';
+ row.className='row';row.innerHTML='<span class="number">'+number(i)+'</span><b>'+name+'</b><em>'+work+'</em><span class="shift">'+shift+'</span><span class="right">'+staff+'</span>';
+ $('#pins').append(pin);rows.append(row);
+ for(const b of [pin,row]){
+  b.onclick=()=>select(i===current?-1:i);
+  b.onpointerenter=e=>{if(e.pointerType!=='touch'&&!done.has(i)){row.classList.add('hot');pin.classList.add('hot');flag(i)}};
+  b.onpointerleave=()=>{row.classList.remove('hot');pin.classList.remove('hot');flag()};
+ }
+});
+function showResults(show){
+ const results=$('#results');
+ results.classList.toggle('open',show);
+ results.inert=!show;
+ $('#search').setAttribute('aria-expanded',show);
+ $('#search').textContent=show?'목록 접기':'후보 검색';
+ $('#pins').hidden=!show;
+ flag();
+ focusRow();
+}
+function size(w){
+ wanted=+w;
+ slider.max=Math.max(300,Math.min(1160,document.querySelector('main').clientWidth-(innerWidth<=740?8:20)));
+ slider.value=wanted;
+ frame.style.width=slider.value+'px';
+ $('output').textContent=frame.offsetWidth+'px';
+ const preset=buttons('[data-w]').reverse().find(b=>+slider.value===Math.min(+b.dataset.w,+slider.max));
+ buttons('[data-w]').forEach(b=>b.setAttribute('aria-pressed',b===preset));
+ requestAnimationFrame(focusRow);
+}
+$('#search').onclick=()=>showResults($('#results').inert);
+$('#zoom').onclick=()=>{full=!full;updateMap()};
+$('#min').onclick=()=>{
+ const box=$('.workspace');
+ box.hidden=!box.hidden;
+ $('#min').textContent=box.hidden?'+':'_';
+ $('#min').ariaLabel=box.hidden?'펼치기':'접기';
+ focusRow();
+};
+$('#max').onclick=()=>{const n=previous||slider.max;previous=previous?0:wanted;size(n)};
+$('#dispatch').onclick=()=>{$('dialog p').textContent=sites[current][0]+'에 수사팀을 파견하시겠습니까? 시안에서는 수색 완료 표시만 바뀝니다.';dialog.showModal()};
+$('#cancel').onclick=()=>dialog.close();
+$('#confirm').onclick=()=>{dialog.close();done.add(current);select(-1)};
+$('#reset').onclick=()=>{
+ done.clear();
+ full=true;
+ if($('.workspace').hidden)$('#min').click();
+ showResults(false);select(-1);updateMap();rows.scrollTop=0;
+};
+buttons('[data-w]').forEach(b=>b.onclick=()=>{previous=0;size(b.dataset.w)});
+slider.oninput=()=>{previous=0;size(slider.value)};
+$('#grip').onpointerdown=e=>{
+ const x=e.clientX,w=frame.offsetWidth,g=e.target;
+ g.setPointerCapture(e.pointerId);
+ g.onpointermove=m=>{previous=0;size(Math.min(+slider.max,Math.max(+slider.min,w+2*(m.clientX-x))))};
+ g.onlostpointercapture=()=>g.onpointermove=null;
+};
+window.addEventListener('resize',()=>size(wanted));
+const params=new URLSearchParams(location.search);
+updateMap();size(Number(params.get('w'))||632);
+select(-1);
+if(params.has('open'))showResults(true);
+document.fonts.ready.then(focusRow);
+</script>
+</html>

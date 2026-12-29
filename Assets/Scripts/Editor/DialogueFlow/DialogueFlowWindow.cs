@@ -20,12 +20,15 @@ namespace EyeMaze
         private const int ALL = 4;
         private const int CHANGES = 5;
         private const int TIMES = 6;
+        private const double TYPING_PAUSE = 1;
         private static readonly string[] Pages = { "사건 인계", "동료 연락", "출동 분기", "UI 문구", "표 전체", "수정 내역", "사건 시간" };
 
         [SerializeField] private DialogueChanges _changes = new DialogueChanges();
         [SerializeField] private DialogueCaseTimes _times = new DialogueCaseTimes();
         [SerializeField] private int _page;
         [SerializeField] private int _day;
+        [SerializeField] private int _dayFilter;
+        [SerializeField] private int _useFilter;
         [SerializeField] private CaseStage _previewStage;
         [SerializeField] private int _locale;
         [SerializeField] private int _selected;
@@ -33,6 +36,10 @@ namespace EyeMaze
         private StringTable[] _tables;
         private string[] _languages;
         private string[] _dayNames;
+        private string[] _dayFilters;
+        private string[] _useNames;
+        private int[] _useValues;
+        private DialogueTextGroups _textGroups;
         private CaseDay[] _days;
         private IReadOnlyList<DialogueFlow.Row> _rows;
         private DialogueCanvas _canvas;
@@ -47,6 +54,10 @@ namespace EyeMaze
         private int _group;
         private string[] _groups;
         private Dictionary<long, List<string>> _screens;
+        private int _undoGroup;
+        private int _typingControl;
+        private double _typingTime = double.MinValue;
+        private bool _endTyping;
 
         private DialogueFlow.Row Current => _selected >= 0 && _selected < _rows.Count ? _rows[_selected] : null;
         private StringTable Table => _tables[_locale];
@@ -69,13 +80,53 @@ namespace EyeMaze
             titleContent = new GUIContent("Text 편집기");
             minSize = new Vector2(880, 500);
             saveChangesMessage = "수정한 사건 일시와 모든 언어의 문구를 저장할까요?";
-            Undo.undoRedoPerformed += Reload;
+            Undo.undoRedoPerformed += ApplyUndo;
             Reload();
         }
 
-        void OnDisable() => Undo.undoRedoPerformed -= Reload;
+        void OnDisable() => Undo.undoRedoPerformed -= ApplyUndo;
+
+        void OnDestroy() => Undo.ClearUndo(this);
 
         void OnFocus() => Repaint();
+
+        /// <summary>
+        /// 초안을 바꾸는 동작 change를 실행하고 되돌리기 이름 title로 기록한다.
+        /// 같은 입력 칸에서 TYPING_PAUSE초 안에 이어진 수정은 앞의 _undoGroup에 합쳐 한 번에 되돌린다.
+        /// </summary>
+        private void RecordEdit(string title, Action change)
+        {
+            double now = EditorApplication.timeSinceStartup;
+            if (_typingControl != GUIUtility.keyboardControl || now - _typingTime > TYPING_PAUSE)
+            {
+                Undo.IncrementCurrentGroup();
+                _undoGroup = Undo.GetCurrentGroup();
+            }
+            _typingControl = GUIUtility.keyboardControl;
+            _typingTime = now;
+            Undo.RecordObject(this, title);
+            change();
+            // 탭 이동처럼 뒤에 이어지는 변화가 섞이지 않게 바로 기록을 끝낸다.
+            Undo.FlushUndoRecordObjects();
+            Undo.CollapseUndoOperations(_undoGroup);
+        }
+
+        /// <summary>다음 수정이 앞의 입력과 따로 되돌아가도록 이어 치던 상태를 _typingTime에서 지운다.</summary>
+        private void BreakTyping() => _typingTime = double.MinValue;
+
+        /// <summary>되돌리기나 다시 실행 뒤 표와 초안을 다시 읽고, 노드가 늘거나 줄어도 보던 문구를 _selected로 유지한다.</summary>
+        private void ApplyUndo()
+        {
+            var row = _error == null ? Current : null;
+            BreakTyping();
+            _endTyping = true;
+            Reload();
+            if (row == null || _error != null || (_page == CHANGES && !_changes.Changed(row.Id))) return;
+            int index = Array.FindIndex(_rows.ToArray(), r => r.Id == row.Id && r.Cue == row.Cue && r.Stage == row.Stage && r.IsTime == row.IsTime && r.Title == row.Title);
+            // 추가한 시간 노드가 사라지면 연결돼 있던 대사를 고른다.
+            if (index < 0 && row.Cue != null) index = Array.FindIndex(_rows.ToArray(), r => r.Cue == row.Cue);
+            if (index >= 0) _selected = index;
+        }
 
         /// <summary>지정한 탭으로 이동해 목록과 선택 위치를 초기화한다.</summary>
         private void Navigate(int page)
@@ -87,6 +138,7 @@ namespace EyeMaze
             _list = false;
             _listScroll = _detailsScroll = Vector2.zero;
             Reload();
+            if (_page == ALL && _error == null) SelectFirstShown();
         }
 
         /// <summary>번역 표, 사건 달력과 선택한 탭의 문구 참조를 다시 읽고 초안을 유지한다.</summary>
@@ -100,12 +152,16 @@ namespace EyeMaze
             {
                 _game = new DialogueTables();
                 _changes.Tables = _game;
+                _changes.Record = RecordEdit;
+                _times.Record = RecordEdit;
                 _tables = LocalizationEditorSettings.GetStringTableCollection("Game").StringTables.OrderByDescending(t => t.LocaleIdentifier.Code == "ko").ToArray();
                 _languages = _tables.Select(t => t.LocaleIdentifier.Code.ToUpperInvariant()).ToArray();
                 _locale = Mathf.Clamp(_locale, 0, _tables.Length - 1);
                 _days = DialogueFlow.Days();
                 _dayNames = _days.Select((day, i) => $"{i + 1}일차  ·  {day.Number}").ToArray();
                 _day = Mathf.Clamp(_day, 0, _days.Length - 1);
+                _dayFilters = new[] { "전체", "공용" }.Concat(_days.Select((_, i) => $"{i + 1}일차")).ToArray();
+                _dayFilter = Mathf.Clamp(_dayFilter, 0, _dayFilters.Length - 1);
                 if (_page == TIMES)
                 {
                     _rows = Array.Empty<DialogueFlow.Row>();
@@ -120,12 +176,11 @@ namespace EyeMaze
                 else
                 {
                     if (_page == UI) ReadScreens();
-                    else _times.ReadOwners(_days);
+                    else _textGroups = new DialogueTextGroups(_game, _days);
                     _rows = _game.Entries
                         .Where(e => _page != UI || _screens.ContainsKey(e.Id))
                         .Select(e => new DialogueFlow.Row(-1, e.Key, "", e.Id)).ToArray();
-                    if (_page == ALL)
-                        _rows = _rows.OrderBy(row => DialogueTextGroups.Of(row.Title).Order).ToArray();
+                    if (_page == ALL) ApplyDay();
                     _canvas = null;
                 }
                 _selected = Mathf.Clamp(_selected, 0, _rows.Count - 1);
@@ -175,6 +230,34 @@ namespace EyeMaze
             Repaint();
         }
 
+        /// <summary>표 전체에서 문구 row가 고른 일차 _dayFilter에 들어가는지 반환한다. 맨 앞의 전체는 모두 포함한다.</summary>
+        private bool InDay(DialogueFlow.Row row) => _dayFilter == 0 || _textGroups.Belongs(row.Id, _dayFilter - 1);
+
+        /// <summary>표 전체에서 문구 row가 고른 일차와 용도 _useFilter에 모두 들어가는지 반환한다.</summary>
+        private bool InList(DialogueFlow.Row row) => InDay(row) && (_useFilter == 0 || _textGroups.UseOf(row.Id) == _useFilter - 1);
+
+        /// <summary>
+        /// 고른 일차 _dayFilter에 맞춰 목록의 차례와 용도 선택지를 정한다.
+        /// _rows는 그 일차의 글을 함께 쓰는 다른 일차의 글보다 앞에 두고, 글이 있는 용도만 글 수와 함께 _useNames와 _useValues에 넣는다. 고른 용도에 글이 없으면 전체로 돌린다.
+        /// </summary>
+        private void ApplyDay()
+        {
+            _rows = _rows
+                .OrderBy(row => _dayFilter > 0 && _textGroups.DayOf(row.Id) != _dayFilter - 1)
+                .ThenBy(row => _textGroups.Of(row.Id).Order).ToArray();
+            var uses = _rows.Where(InDay).GroupBy(row => _textGroups.UseOf(row.Id)).OrderBy(g => g.Key).ToArray();
+            _useNames = uses.Select(g => $"{DialogueTextGroups.Uses[g.Key]} ({g.Count()})").Prepend("모든 용도").ToArray();
+            _useValues = uses.Select(g => g.Key + 1).Prepend(0).ToArray();
+            if (!_useValues.Contains(_useFilter)) _useFilter = 0;
+        }
+
+        /// <summary>고른 일차와 용도의 첫 문구를 선택하고 목록을 맨 위로 올린다.</summary>
+        private void SelectFirstShown()
+        {
+            _listScroll = Vector2.zero;
+            Select(Array.FindIndex(_rows.ToArray(), InList));
+        }
+
         /// <summary>선택한 사건을 유지하고 단계 stage의 시간 노드가 있는 탭으로 이동해 노드와 연결 동작을 보여 준다.</summary>
         private void FocusTimeNode(CaseStage stage)
         {
@@ -213,7 +296,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 언어별 번역 표를 일괄 저장한다.</summary>
+        /// <summary>모든 초안을 검사해 문제가 있는 항목을 열거나 번역 표와 사건 일시를 한 번에 되돌릴 수 있게 일괄 저장한다.</summary>
         public override void SaveChanges()
         {
             if (ChangeCount == 0) return;
@@ -233,8 +316,13 @@ namespace EyeMaze
                 EditorUtility.DisplayDialog("저장할 수 없습니다", error, "확인");
                 return;
             }
-            if (_changes.Count > 0) _changes.Save();
-            _times.Save();
+            BreakTyping();
+            RecordEdit("Text 편집기 전체 저장", () =>
+            {
+                if (_changes.Count > 0) _changes.Save();
+                _times.Save();
+            });
+            BreakTyping();
             base.SaveChanges();
             if (_page == CHANGES) _selected = -1;
             ShowNotification(new GUIContent($"{count}개 변경 저장 완료"));
@@ -251,6 +339,14 @@ namespace EyeMaze
         void OnGUI()
         {
             if (_game == null && _error == null) Reload();
+            if (_endTyping)
+            {
+                // 치던 칸이 되돌리기 전 글자를 계속 들고 있지 않게 입력을 끝낸다.
+                _endTyping = false;
+                GUIUtility.keyboardControl = 0;
+                EditorGUIUtility.editingTextField = false;
+            }
+            if (Event.current.type == EventType.MouseDown) BreakTyping();
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
                 int page = GUILayout.Toolbar(_page, Pages, EditorStyles.toolbarButton, GUILayout.Width(570));
@@ -328,21 +424,28 @@ namespace EyeMaze
         {
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
-                if (_canvas != null || _page == ALL || _page == CHANGES)
+                if (_page == ALL)
                 {
-                    if (_canvas == null) GUILayout.Label("미리보기", EditorStyles.miniLabel);
+                    int filter = EditorGUILayout.Popup(_dayFilter, _dayFilters, EditorStyles.toolbarPopup, GUILayout.Width(80));
+                    int use = EditorGUILayout.IntPopup(_useFilter, _useNames, _useValues, EditorStyles.toolbarPopup, GUILayout.Width(130));
+                    if (filter != _dayFilter || use != _useFilter)
+                    {
+                        _dayFilter = filter;
+                        _useFilter = use;
+                        ApplyDay();
+                        SelectFirstShown();
+                        GUIUtility.ExitGUI();
+                    }
+                }
+                if (_canvas != null)
+                {
                     int day = EditorGUILayout.Popup(_day, _dayNames, EditorStyles.toolbarPopup, GUILayout.Width(140));
                     if (day != _day)
                     {
                         _day = day;
-                        if (_canvas != null) Navigate(_page);
+                        Navigate(_page);
                         GUIUtility.ExitGUI();
                     }
-                    if (_canvas == null)
-                        _previewStage = (CaseStage)EditorGUILayout.Popup((int)_previewStage, DialogueCaseTimes.StageNames, EditorStyles.toolbarPopup, GUILayout.Width(108));
-                }
-                if (_canvas != null)
-                {
                     if (GUILayout.Button(_list ? "도표" : "목록", EditorStyles.toolbarButton))
                     {
                         _list = !_list;
@@ -403,12 +506,30 @@ namespace EyeMaze
             return new[] { ko, _languages[_locale] + "    " + (other == "" ? "미번역" : Preview(Table, _rows[index], other)) };
         }
 
+        /// <summary>문구 text에 날짜나 시각 표식이 있는지 반환한다.</summary>
+        private static bool HasTime(string text) => text.Contains(CaseTime.DATE_TOKEN) || text.Contains(CaseTime.TIME_TOKEN);
+
+        /// <summary>목록에서 문구 id의 날짜를 어느 사건으로 보여 줄지 _days의 번호로 반환한다. 고른 일차, 글의 원래 일차, 1일차 순으로 정한다.</summary>
+        private int PreviewDay(long id)
+        {
+            int day = _page == ALL && _dayFilter > 1 ? _dayFilter - 1 : _textGroups.DayOf(id);
+            return Mathf.Max(0, day - 1);
+        }
+
+        /// <summary>목록에서 고른 문구 id에 날짜나 시각이 있으면 미리보기의 사건 단계 _previewStage를 고르게 한다.</summary>
+        private void DrawPreviewStage(long id)
+        {
+            if (!_tables.Any(table => HasTime(_changes.Text(table, id)))) return;
+            GUILayout.Space(8);
+            _previewStage = (CaseStage)EditorGUILayout.Popup($"시각 미리보기  ·  {PreviewDay(id) + 1}일차", (int)_previewStage, DialogueCaseTimes.StageNames);
+        }
+
         /// <summary>문구 row에 연결된 사건과 단계, 언어 table에 맞춰 text의 날짜 및 시각 표식을 바꾼 문구를 반환한다.</summary>
         private string Preview(StringTable table, DialogueFlow.Row row, string text)
         {
-            if (!text.Contains(CaseTime.DATE_TOKEN) && !text.Contains(CaseTime.TIME_TOKEN)) return text;
+            if (!HasTime(text)) return text;
             bool list = _page == ALL || _page == CHANGES;
-            CaseDay day = list ? _times.Owner(row.Id, _days[_day]) : _days[_day];
+            CaseDay day = _days[list ? PreviewDay(row.Id) : _day];
             string cue = null;
             if (!list && row.Cue != null)
                 cue = _times.Nodes(day).Any(node => node.Point == row.Cue) ? row.Cue : row.PreviousCue;
@@ -476,6 +597,40 @@ namespace EyeMaze
             GUIUtility.ExitGUI();
         }
 
+        /// <summary>문구 row가 지금 탭의 필터에 들어가고 검색어 words를 키, 제목, 메모, 번역 가운데 모두 포함하는지 반환한다.</summary>
+        private bool Shows(DialogueFlow.Row row, string[] words)
+        {
+            if (_page == CHANGES && !_changes.Changed(row.Id)) return false;
+            if (_page == UI && _group != 0 && !_screens[row.Id].Contains(_groups[_group])) return false;
+            if (_page == ALL && !InList(row)) return false;
+            if (words.Length == 0) return true;
+            var entry = row.Id == 0 ? null : _game.GetEntry(row.Id);
+            string note = entry?.Metadata.GetMetadata<Comment>()?.CommentText;
+            string content = row.Id == 0 ? "" : string.Join(" ", _tables.Select(t => _changes.Text(t, row.Id)));
+            string searchText = string.Join(" ", entry?.Key, row.Title, row.Method, note, content);
+            return words.All(word => searchText.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0);
+        }
+
+        /// <summary>
+        /// 묶음 제목 title과 글 수 count를 진한 띠로 그리고, 누르면 접은 상태를 로컬에 저장한다.
+        /// 검색 중(searching)에는 늘 펼친다. 묶음이 펼쳐져 있는지 반환한다.
+        /// </summary>
+        private static bool DrawGroupHeader(string title, int count, bool searching)
+        {
+            string pref = "EyeMaze.TextEditor." + title;
+            bool open = searching || EditorPrefs.GetBool(pref, true);
+            Rect rect = EditorGUILayout.GetControlRect(false, 26);
+            bool dark = EditorGUIUtility.isProSkin;
+            EditorGUI.DrawRect(rect, dark ? new Color(0.13f, 0.13f, 0.13f) : new Color(0.62f, 0.62f, 0.62f));
+            EditorGUI.DrawRect(new Rect(rect.x, rect.y, rect.width, 1), dark ? new Color(0.45f, 0.45f, 0.45f) : new Color(0.35f, 0.35f, 0.35f));
+            var style = new GUIStyle(EditorStyles.foldout) { fontStyle = FontStyle.Bold };
+            bool next = EditorGUI.Foldout(new Rect(rect.x + 4, rect.y + 4, rect.width - 60, 18), open, title, true, style);
+            var number = new GUIStyle(EditorStyles.label) { alignment = TextAnchor.MiddleRight };
+            GUI.Label(new Rect(rect.xMax - 54, rect.y, 46, rect.height), count.ToString(), number);
+            if (open != next && !searching) EditorPrefs.SetBool(pref, next);
+            return open;
+        }
+
         /// <summary>검색과 화면 필터를 적용해 키와 언어별 문구를 선택할 수 있는 목록을 그린다.</summary>
         private void DrawList()
         {
@@ -487,37 +642,31 @@ namespace EyeMaze
             }
             _listScroll = EditorGUILayout.BeginScrollView(_listScroll);
             string[] words = _filter.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            int[] shown = Enumerable.Range(0, _rows.Count).Where(i => Shows(_rows[i], words)).ToArray();
+            var counts = _page == ALL ? shown.GroupBy(i => _textGroups.Of(_rows[i].Id).Order).ToDictionary(g => g.Key, g => g.Count()) : null;
             int groupOrder = -1;
             bool folded = false;
-            int shown = 0;
-            for (int i = 0; i < _rows.Count; i++)
+            bool shared = false;
+            for (int n = 0; n < shown.Length; n++)
             {
+                int i = shown[n];
                 var row = _rows[i];
-                if (_page == CHANGES && !_changes.Changed(row.Id)) continue;
-                if (_page == UI && _group != 0 && !_screens[row.Id].Contains(_groups[_group])) continue;
-                string key = row.Id == 0 ? "" : _game.GetEntry(row.Id)?.Key;
-                if (words.Length > 0)
-                {
-                    string note = row.Id == 0 ? "" : _game.GetEntry(row.Id)?.Metadata.GetMetadata<Comment>()?.CommentText;
-                    string content = row.Id == 0 ? "" : string.Join(" ", _tables.Select(t => _changes.Text(t, row.Id)));
-                    string searchText = string.Join(" ", key, row.Title, row.Method, note, content);
-                    if (words.Any(word => searchText.IndexOf(word, StringComparison.OrdinalIgnoreCase) < 0)) continue;
-                }
                 if (_page == ALL)
                 {
-                    var group = DialogueTextGroups.Of(row.Title);
+                    var group = _textGroups.Of(row.Id);
                     if (groupOrder != group.Order)
                     {
+                        if (n > 0) GUILayout.Space(8);
+                        if (!shared && _dayFilter > 1 && _textGroups.DayOf(row.Id) != _dayFilter - 1)
+                        {
+                            shared = true;
+                            GUILayout.Space(8);
+                            GUILayout.Label("다른 일차와 함께 쓰는 글  ·  고치면 그 일차에도 반영됩니다", EditorStyles.centeredGreyMiniLabel);
+                        }
                         groupOrder = group.Order;
-                        string title = group.Big + "  /  " + group.Small;
-                        string pref = "EyeMaze.TextEditor." + title;
-                        bool open = words.Length > 0 || EditorPrefs.GetBool(pref, true);
-                        bool next = EditorGUILayout.Foldout(open, title, true, EditorStyles.foldoutHeader);
-                        if (open != next && words.Length == 0) EditorPrefs.SetBool(pref, next);
-                        folded = !open;
+                        folded = !DrawGroupHeader(group.Title, counts[groupOrder], words.Length > 0);
                     }
                 }
-                shown++;
                 if (folded) continue;
                 string[] lines = CardText(i);
                 Rect rect = EditorGUILayout.GetControlRect(false, 27 + 21 * lines.Length);
@@ -526,9 +675,10 @@ namespace EyeMaze
                     Select(i);
                     GUIUtility.ExitGUI();
                 }
-                if (i == _selected || shown % 2 == 0)
+                if (i == _selected || n % 2 == 1)
                     EditorGUI.DrawRect(rect, new Color(0.25f, 0.55f, 0.88f, i == _selected ? 0.35f : 0.07f));
-                var label = new Rect(rect.x + 8, rect.y + 3, rect.width - 16, 20);
+                float indent = _page == ALL ? 24 : 8;
+                var label = new Rect(rect.x + indent, rect.y + 3, rect.width - indent - 8, 20);
                 EditorGUI.LabelField(label, row.Title, EditorStyles.boldLabel);
                 foreach (string line in lines)
                 {
@@ -537,7 +687,7 @@ namespace EyeMaze
                 }
             }
             EditorGUILayout.EndScrollView();
-            GUILayout.Label($"{shown}개 항목", EditorStyles.centeredGreyMiniLabel);
+            GUILayout.Label($"{shown.Length}개 항목", EditorStyles.centeredGreyMiniLabel);
         }
 
         /// <summary>선택한 문구를 언어별로 함께 표시하고 수정값과 개별 되돌리기를 초안에 반영한다.</summary>
@@ -629,6 +779,7 @@ namespace EyeMaze
                     string preview = Preview(table, row, value);
                     if (preview != value) EditorGUILayout.HelpBox(preview, MessageType.None);
                 }
+                if (_page == ALL || _page == CHANGES) DrawPreviewStage(row.Id);
                 EditorGUILayout.HelpBox("같은 키를 쓰는 모든 화면에 반영됩니다. 수정 내역에서 검토한 뒤 전체 저장하세요.", MessageType.Info);
             }
             else if (row.Branch) EditorGUILayout.HelpBox("이 조건에서 이어지는 대사와 이벤트는 화살표를 따라 확인하세요.", MessageType.Info);

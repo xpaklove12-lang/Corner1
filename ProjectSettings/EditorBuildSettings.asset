@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/CoreLoop/Intro.unity
-    guid: 701f5a5329fed634a85db28c26a629cd
+    path: Assets/Scenes/CoreLoop/Logo.unity
+    guid: bdc053ccfd51d7843aed5ad558a6cd91
   - enabled: 1
     path: Assets/Scenes/CoreLoop/Title.unity
     guid: 2810769a3fa74979ab4035eb065a4933

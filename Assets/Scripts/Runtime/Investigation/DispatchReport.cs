@@ -81,9 +81,13 @@ namespace EyeMaze
             _status.text = _replyKey == null ? _textChatWaiting.GetLocalizedString() : Line(_reader.Day.BeforeDispatch);
         }
 
-        void Update()
+        // 영상이 나오는 중인지 알려 주는 프로퍼티 추가
+        /// <summary>시신을 찾은 장면, 헛걸음 장면, 수사 제외 장면 가운데 하나라도 나오고 있으면 참이다.</summary>
+        internal bool Filming => _foundScene.IsPlaying || _emptyScene.IsPlaying || _removalScene.IsPlaying;
+
+        /// <summary>단말에서 출동과 현장 수색을 진행하고 보고 창이 보일 때만 답장 입력을 받는다.</summary>
+        internal void Tick()
         {
-            if (OptionsWindow.BlocksInput) return;
             if (_step == Step.Search)
             {
                 if (!_foundScene.IsPlaying && !_emptyScene.IsPlaying) Conclude();
@@ -95,7 +99,7 @@ namespace EyeMaze
                 if (_departLeft <= 0f) Search();
                 return;
             }
-            if (_handledFrame == Time.frameCount) return;
+            if (!isActiveAndEnabled || _handledFrame == Time.frameCount) return;
             // 대화 중에도 다른 창을 볼 수 있으므로 내부망 창이 맨 앞일 때만 Enter를 받는다.
             bool enter = _messenger.InFront && GameInputManager.TryConsumeConfirm();
             if (enter && _messenger.RevealIncoming())
@@ -144,11 +148,7 @@ namespace EyeMaze
         {
             CaseDay day = _reader.Day;
             var time = _reader.ClockOf(day);
-            if (key == _replyKey)
-            {
-                if (_step == Step.Deploy && day.StageTime(CaseStage.Dispatch) > time) time = day.StageTime(CaseStage.Dispatch);
-                else time = day.ClockAt(ReplyCue, time);
-            }
+            if (key == _replyKey) time = day.ClockAt(ReplyCue, time);
             return string.Format(day.Text(key, time), _facility.GetLocalizedString());
         }
 
@@ -189,7 +189,6 @@ namespace EyeMaze
             if (_handledFrame == Time.frameCount || _step == Step.Search || _step == Step.Depart || Time.unscaledTime < _next) return;
             _handledFrame = Time.frameCount;
             _log.Latest();
-            if (_step == Step.Deploy) _reader.AdvanceClock(_reader.Day, CaseStage.Dispatch);
             _messenger.AppendReply(_replyKey, _facility, ReplyCue);
             // 답장을 보내는 소리를 낸다.
             GameSound.Play(SoundCue.ChatSend);
@@ -231,7 +230,8 @@ namespace EyeMaze
             _found = _reader.Search();
             if (_found) _district = _reader.Site;
             _messenger.BringToFront();
-            (_found ? _foundScene : _emptyScene).Play(_district);
+            // 화면이 다 가려진 뒤에 시계를 옮기고 창을 닫아 바뀌는 모습이 보이지 않게 한다.
+            (_found ? _foundScene : _emptyScene).Play(_district, _reader.FinishTrip);
             _step = Step.Search;
         }
 
@@ -250,7 +250,11 @@ namespace EyeMaze
         }
 
         /// <summary>사건 번호 number의 수사기록철을 빼앗기는 장면을 재생한 뒤 게임오버 창을 연다. 다시 하기를 누르면 retry를 실행한다.</summary>
-        internal void Dismiss(string number, System.Action retry) => _removalScene.Play(number, () => _gameOver.Open(retry));
+        internal void Dismiss(string number, System.Action retry)
+        {
+            // 두 사람이 함께 든 사건이면 겉장에는 끝의 A, B를 뺀 번호를 적는다.
+            _removalScene.Play(number.TrimEnd('A', 'B', '-'), () => _gameOver.Open(retry));
+        }
 
         /// <summary>새 후보를 고르면 남은 헛걸음 보고를 마저 표시하고 이전 시설에 대한 답장을 남긴 뒤 출동 대화를 닫는다.</summary>
         private void RetryFromMap()

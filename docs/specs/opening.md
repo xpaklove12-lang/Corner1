@@ -1,6 +1,6 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-27`
+접두어 `OPEN` · 다음 번호 `OPEN-29`
 
 주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
 
@@ -8,8 +8,11 @@
 
 ```mermaid
 flowchart TD
-    T[제목 화면 OPEN-11] -->|게임 시작 버튼| I[불타는 건물 인트로 OPEN-17]
+    T[제목 화면 OPEN-11] -->|새 게임| Q{인트로가 있나 OPEN-28}
+    Q -->|있음| I[인트로]
     I --> N[사진 수사 Investigation]
+    Q -->|없음| N
+    T -->|이어하기| N
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
     A[시작 독백 OPEN-01] -->|한 글자씩 찍고 키로 넘김 OPEN-08| C[장소 선택 OPEN-10]
@@ -21,7 +24,7 @@ flowchart TD
 
 ### 제목 화면 (OPEN-11)
 
-게임을 켜면 검은 화면에 게임 이름 "Inside the Eyes"와 "게임 시작" 버튼이 나온다. 버튼을 누르면 화면이 어두워진 뒤 인트로(OPEN-17)로 넘어간다.
+게임을 켜면 검은 화면에 게임 이름 "Inside the Eyes"와 "게임 시작" 버튼이 나온다. 버튼을 누르면 화면이 어두워진 뒤 수사실로 넘어간다. 새 게임일 때만 그 앞에 인트로가 나온다(OPEN-28).
 
 - 처음부터 버튼이 골라져 있어 마우스 클릭, Enter, 숫자패드 Enter, 패드 아래 버튼으로 누른다.
 - 한 번 누르면 넘어가는 동안 다시 눌리지 않는다.
@@ -29,15 +32,13 @@ flowchart TD
 - 게임 이름과 버튼 글은 씬 문구 파일에 있어 언어를 바꾸면 따라 바뀐다.
 - 게임을 시작하면 앞서 한 게임의 진행 상태(켜진 플래그, 상담 기록, 대화 기록, 다시 하기 기억)를 처음으로 되돌린다. 어느 길로 제목에 와도 같다.
 
-### 불타는 건물 인트로 (OPEN-17)
+### 인트로는 새 게임에서만 (OPEN-28)
 
-"게임 시작"을 누르면 사진 수사 전에 48초짜리 흑백 도트 장면이 나온다. 낡은 TV에서 연합국의 승리 연설이 나오고, 연설 자막이 이어지는 동안 화면은 불타는 수용소로 바뀐다.
+제목 화면에서 새 게임을 누를 때만 수사실보다 먼저 인트로가 나온다. 게임을 켤 때, 이어하기를 누를 때, 게임 중에 제목 화면으로 돌아올 때는 나오지 않는다.
 
-- TV 속 연설자, 아무도 없는 방의 TV, 불타는 건물, 창을 두드리다 멈추는 손, 밖에서 잠긴 문, 쓰러진 한 사람, 시신이 가득한 불타는 복도, 큰 집무실이 차례로 나온다. 집무실에서는 한 사람이 큰 나무 책상 앞에 고개를 숙이고 앉아 있다. 책상 위의 권총을 들어 머리에 겨누고 당기면 사진 수사로 넘어간다.
-- 자막은 Unity Localization Tables의 `Game` 표에서 고친다. 글을 비우면 그 자막은 나오지 않는다. 음성은 없다.
-- 아무 키나 누르면 오른쪽 위에 건너뛰기 안내가 나오고, Esc나 패드 B를 1초 누르고 있으면 건너뛴다.
-- 도트 화면은 검정과 흰색만 쓰고 회색은 점 무늬로 나타낸다. 움직임은 초당 12번으로 끊긴다. 비상등은 2초에 한 바퀴 돈다.
-- 총을 쏘는 순간은 흰 화면이 한 번 번쩍인 뒤 검은 화면으로만 보이고, 맞는 모습은 나오지 않는다. 연설자의 얼굴은 잡음에 가리고, 앉은 사람은 옷도 얼굴도 보이지 않는 검은 실루엣이라 누구인지 알 수 없다.
+- 지금은 정해진 인트로가 없어 새 게임을 누르면 바로 수사실로 간다.
+- 인트로는 제목 화면 설정의 인트로 칸에 씬 이름을 적어 넣는다. 칸이 비어 있거나 그 씬이 빌드에 없으면 바로 수사실로 간다.
+- 크레딧에서 건너뛸 수 있는 동안 오른쪽 위에 아이콘과 그 아래 “Esc”가 보인다. Esc나 패드 B를 누르면 원이 시계 방향으로 차고, 1초를 채우면 건너뛴다. 중간에 놓으면 원이 비워진다.
 
 ### 제목 화면의 옵션 창 (OPEN-13)
 
@@ -112,11 +113,31 @@ FacilityEnd에서 손님의 상담 기록을 다 써 저장하면, 모니터 화
 
 OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니터를 닫지 않고 두는 설정(`_keepMonitorWhenRecorded`)과 `MonitorUI.CloseNow`는 코드에 남아 있다.
 
+### 불타는 건물 인트로 (OPEN-17)
+
+"게임 시작"을 누르면 사진 수사 전에 48초짜리 흑백 도트 장면이 나온다. 낡은 TV에서 연합국의 승리 연설이 나오고, 연설 자막이 이어지는 동안 화면은 불타는 수용소로 바뀐다.
+
+- TV 속 연설자, 아무도 없는 방의 TV, 불타는 건물, 창을 두드리다 멈추는 손, 밖에서 잠긴 문, 쓰러진 한 사람, 시신이 가득한 불타는 복도, 큰 집무실이 차례로 나온다. 집무실에서는 한 사람이 큰 나무 책상 앞에 고개를 숙이고 앉아 있다. 책상 위의 권총을 들어 머리에 겨누고 당기면 사진 수사로 넘어간다.
+- 자막은 Unity Localization Tables의 `Game` 표에서 고친다. 글을 비우면 그 자막은 나오지 않는다. 음성은 없다.
+- 아무 키나 누르면 오른쪽 위에 건너뛰기 안내가 나오고, Esc나 패드 B를 1초 누르고 있으면 건너뛴다.
+- 도트 화면은 검정과 흰색만 쓰고 회색은 점 무늬로 나타낸다. 움직임은 초당 12번으로 끊긴다. 비상등은 2초에 한 바퀴 돈다.
+- 총을 쏘는 순간은 흰 화면이 한 번 번쩍인 뒤 검은 화면으로만 보이고, 맞는 모습은 나오지 않는다. 연설자의 얼굴은 잡음에 가리고, 앉은 사람은 옷도 얼굴도 보이지 않는 검은 실루엣이라 누구인지 알 수 없다.
+
+새 인트로로 바꾸며 뺐다. 그림과 타임라인, `SteppedTimeline`, `IntroSubtitles`도 지웠다.
+
+### 은유로 보여 주는 인트로 (OPEN-20)
+
+빗속의 전구를 손 그림자가 쥐어 터뜨리고 달아나는 33초짜리 장면이 나왔다. 쓰지 않기로 해 `Intro` 씬과 `StreetIntro`, `StreetIntroSketch`, `IntroCutscene`을 지웠다.
+
+### 게임을 켜면 인트로부터 (OPEN-21)
+
+게임을 켤 때마다 제목 화면보다 인트로가 먼저 나왔다. 인트로는 새 게임에서만 나온다(OPEN-28).
+
 ### 우주정거장 폭발 인트로 (OPEN-15)
 
 "게임 시작"을 누르면 우주정거장이 폭발하고 기계눈 하나가 우주에 떠다니는 약 28초짜리 흑백 도트 장면이 나왔다.
 
-이야기를 새로 쓰며 맞지 않게 되어 게임 흐름과 빌드 목록에서 뺐다. 그림, 애니메이션 클립, 흑백 뒤집기 셰이더(`ScreenInvert`)는 지웠다. `Intro` 씬과 타임라인, `IntroCutscene`, `SteppedTimeline`은 지금 인트로가 쓴다.
+이야기를 새로 쓰며 맞지 않게 되어 게임 흐름과 빌드 목록에서 뺐다. 그림, 애니메이션 클립, 흑백 뒤집기 셰이더(`ScreenInvert`)는 지웠다.
 
 ### 바로 만남으로 시작 (OPEN-06)
 
@@ -136,7 +157,6 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 ### 주의
 
 - `OPEN-08` 줄과 줄 사이 짧은 빈 화면에서는 키를 무시해 두 줄이 연달아 넘어가지 않는다. 따옴표로 끝나는 줄도 ▼ 높이가 같도록 마지막 글자가 아니라 그 줄의 아래쪽을 기준으로 놓는다. 다른 키(Ctrl 빨리감기 등)를 누르고 있어도 새로 누른 키로 넘어간다.
-- `OPEN-17` 타임라인 클립의 앞뒤 유지 설정(Pre/Post-Extrapolate)은 None이어야 한다. Hold면 번쩍임이 처음부터 켜져 흰 화면만 나온다. 그림을 끄는 키는 클립 끝보다 앞에 둔다. 장면 그림은 한 칸에 화면 하나가 통째로 그려져 있어, 빛이나 자세를 바꾸려면 그림을 다시 만들어야 한다. 장면의 시각을 바꾸면 `IntroSubtitles`의 자막 시각도 함께 맞춘다.
 - `OPEN-10` 선택지는 별도의 UI를 만들지 않고 기존 독백 글 칸에 표시한다. 독백의 줄 수가 바뀌면 스위치·발소리·전등 효과음의 연결 줄도 함께 맞춘다.
 
 ### 하지 않는 것
@@ -145,8 +165,10 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 
 ### 구성
 
-- 제목 화면은 빌드 0번 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Intro`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
-- 인트로는 빌드 1번 `Intro` 씬이다. `도트 무대` 아래 TV, 방, 건물, 복도, 의자, 번쩍임, 덮개를 `Assets/Arts/Intro/Intro.playable`이 차례로 켜고, 도트 카메라가 320×180 텍스처에 그려 UI가 키워 보여 준다. 그림은 `Intro_TV`, `Intro_Room`, `Intro_Building`, `Intro_Corridor`, `Intro_Chair`이고 `Tools/IntroArt/make.py`로 다시 만든다. 자막 글은 `UI.md`의 `intro.speech.1`~`9`이고 나오는 시각은 `IntroSubtitles`의 인스펙터에 있다. 건너뛰어도 빌드 2번 Investigation으로 간다. 다음 씬 이름은 `IntroCutscene`의 인스펙터에 있다.
+- 옵션 창의 배색과 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 드롭다운 목록 템플릿은 평소 비활성 상태이며, 세로 스크롤바에 `Assets/Prefabs/UI/Scrollbar.prefab`을 사용한다. 음량 조절용 슬라이더는 별도다.
+- 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
+- 제목 화면은 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Investigation`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
+- 인트로 씬 이름은 `TitleScreen`의 `_introScene`에 적는다. 그 씬은 빌드 목록에 있어야 하고, 끝나면 `Investigation`을 불러온다.
 - 옵션 창(`Title`): UI 캔버스 안에 `옵션 버튼`과 처음에 꺼 둔 `옵션 창`(어두운 막, 판, 소리 줄 넷, 닫기 버튼)이 있다. `OptionsWindow`는 창이 꺼져 있어도 Esc를 읽도록 `제목 화면 (TitleScreen)` 오브젝트에 있다. 소리 줄의 슬라이더는 Whole Numbers 0~10이라 키 한 번이 10이다.
 - `▼`는 `텍스트 상자/속지` 아래 uGUI `Text`이고 `GameFlowUI._advanceMark`로 연결한다.
 - 시작 독백(`FacilityCall`): `시작 독백 (Opening)/독백` 글에 `Typewriter`(초당 22자, 문장부호 뒤 0.25초)가 켜져 있다. `다음 표시 ▼`는 `OpeningMonologue._nextMark`로 연결하고 `_markFollowsText`를 켜며 `_markOffset`은 (45, -20)이다. 대사는 `_useScriptLines`를 꺼서 `Game 표`의 `opening`이 아니라 Inspector의 `_lines`를 쓴다. 독백을 재생하지 않는 `FacilityEyeMaze`는 `_markFollowsText`가 꺼져 있다.
@@ -160,8 +182,8 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 |---|---|
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
-| OPEN-17 | `IntroSubtitles`, `IntroSkip`, `IntroCutscene`, `SteppedTimeline` |
-| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions` |
+| OPEN-28 | `TitleScreen.NewGameScene`, `TitleScreen.LeaveTitle`, 건너뛰기 `IntroSkip`, `SkipIndicator.ReadHold` |
+| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions`, `Scrollbar.prefab` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |

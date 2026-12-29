@@ -57,17 +57,15 @@ namespace EyeMaze
             Rim(rim, 0.006f, alpha);
             Rim(rim, 0.034f, alpha * 0.22f);
             float glow = shown * Mathf.Clamp01(cut / 0.16f);
-            // 빛은 저마다의 색 그대로 모인다. 표적에 닿지 않은 빛은 밝히지 않는다.
+            // 맞은 빛은 색과 상관없이 민트색으로 모인다. 표적에 닿지 않은 빛은 밝히지 않는다.
             foreach (IrisBeamPiece piece in dial.Pieces)
-                if (piece.Connected) Heads(piece.From, piece.To, cut, glow, IrisHue.Of(piece.Color));
+                if (piece.Connected) Heads(piece.From, piece.To, cut, glow, IrisPainter.Mint);
             for (int i = 0; i < dial.RayCount && !dial.Stage.UsesColor; i++)
             {
                 IrisBeamPath ray = dial.Rays[i];
                 if (ray.Target < 0 && !ray.Split) continue;
-                bool branch = dial.Stage.HasPrism && i > 0;
-                Color hue = branch ? IrisPainter.Spectrum(i - 1) : IrisHue.Of(IrisColor.White);
-                if (ray.Bend.HasValue) Heads(ray.Origin, ray.Bend.Value, cut, glow, hue);
-                Heads(ray.Bend ?? ray.Origin, ray.End, cut, glow, hue);
+                if (ray.Bend.HasValue) Heads(ray.Origin, ray.Bend.Value, cut, glow, IrisPainter.Mint);
+                Heads(ray.Bend ?? ray.Origin, ray.End, cut, glow, IrisPainter.Mint);
             }
             _mesh = null;
         }

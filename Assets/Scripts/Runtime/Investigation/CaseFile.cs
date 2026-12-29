@@ -34,7 +34,8 @@ namespace EyeMaze
                 if (_numbered && Id == AUTOPSY) return Case.Number;
                 string label = System.IO.Path.GetFileNameWithoutExtension(FileText);
                 label = label.Substring(label.LastIndexOf('_') + 1);
-                return _numbered && OwnedByCase ? label + " " + Case.Number[^2..] : label;
+                // 사건 번호에서 마지막 줄표 뒤만 붙인다.
+                return _numbered && OwnedByCase ? label + " " + Case.Number[(Case.Number.LastIndexOf('-') + 1)..] : label;
             }
         }
         internal string Body

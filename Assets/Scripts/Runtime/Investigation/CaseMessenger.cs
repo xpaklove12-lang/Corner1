@@ -24,6 +24,24 @@ namespace EyeMaze
             internal bool FirstMessageUnread { get; set; }
             internal Color NameColor { get; set; }
             internal int Pending { get; set; }
+            private readonly Dictionary<System.Func<string>, System.DateTime> _times = new();
+
+            // 글마다 주고받은 시각을 함께 남기는 메서드 추가
+            /// <summary>시각 time에 주고받은 글 message를 대화 끝에 더한다.</summary>
+            internal void Add(System.Func<string> message, System.DateTime time)
+            {
+                Messages.Add(message);
+                _times[message] = time;
+            }
+
+            /// <summary>대화에 남아 있는 마지막 글과 시각 time의 간격이 minutes분을 넘거나 앞선 글이 없는지 반환한다.</summary>
+            internal bool Resumes(System.DateTime time, float minutes)
+            {
+                // 되돌아간 시각에도 적도록 앞뒤를 가리지 않고 벌어진 정도만 본다. 파일 카드에는 시각이 없어 건너뛴다.
+                for (int i = Messages.Count - 1; i >= 0; i--)
+                    if (_times.TryGetValue(Messages[i], out System.DateTime last)) return System.Math.Abs((time - last).TotalMinutes) > minutes;
+                return true;
+            }
         }
 
         /// <summary>눈 하나의 소지품 연락 진행</summary>
@@ -54,14 +72,11 @@ namespace EyeMaze
         [SerializeField] private TMP_Text[] _names;
         [SerializeField] private CaseChatLog _log;
         [SerializeField] private TMP_InputField _input;
+        [SerializeField] private MessengerLayout _layout;
 
-        [Header("대화 칸")]
-        [Tooltip("인계가 끝나 답장 칸을 치운 뒤 대화 칸의 아랫변을 옮기는 높이. 음수면 비운 자리까지 내려온다")]
-        [SerializeField] private float _readingInset = -80f;
-
-        [Header("출동 보고")]
-        [Tooltip("출동 보고의 안내 띠가 대화를 가리지 않도록 보고 중에 대화 칸의 아랫변을 올리는 높이")]
-        [SerializeField, Min(0f)] private float _reportInset = 101f;
+        // 대화 위에 시각을 적을 간격을 정하는 설정 추가
+        [Header("대화 시각")]
+        [SerializeField, Min(0f), Tooltip("앞 글에서 이만큼(분) 넘게 지나 다시 시작된 대화 위에 시각을 적는다")] private float _stampMinutes = 5f;
 
         [Header("첫 연락 알림")]
         [SerializeField, Min(.25f)] private float _blinkInterval = .55f;
@@ -102,6 +117,9 @@ namespace EyeMaze
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
         internal bool InBriefing => _report.gameObject.activeSelf;
+        // 영상이 나오는 동안 사건 시계를 멈추는 데 쓰는 프로퍼티 추가
+        /// <summary>출동 영상이나 수사 제외 영상이 나오고 있는지 알려 준다.</summary>
+        internal bool Filming => _report.Filming;
         private Conversation Current => _threads[_contact];
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
         /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
@@ -111,19 +129,25 @@ namespace EyeMaze
         private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
         private string Contact => _contacts[_contact];
 
-        void Awake()
+        void Awake() => EnsureConversations();
+
+        /// <summary>연락처와 이름 색으로 대화 목록을 만들고 스크립트 재로드로 사라진 파일 클릭 연결을 복구한다.</summary>
+        private void EnsureConversations()
         {
+            if (_threads != null) return;
+
             _threads = new Conversation[_contacts.Length];
             for (int i = 0; i < _threads.Length; i++)
             {
                 _threads[i] = new Conversation { NameColor = _names[i].color };
-                if (_contacts[i] == CaseHandover.CONTACT) _contact = i;
+                if (!_opened && _contacts[i] == CaseHandover.CONTACT) _contact = i;
             }
             _log.FileClicked += OpenLinked;
         }
 
         void OnEnable()
         {
+            EnsureConversations();
             Loc.LanguageChanged += RefreshLanguage;
             if (!_opened) SelectContact(_contact);
             RefreshLanguage();
@@ -166,7 +190,7 @@ namespace EyeMaze
             if (_sendText.gameObject.activeSelf == shown) return;
             _input.gameObject.SetActive(shown);
             _sendText.gameObject.SetActive(shown);
-            _log.SetBottomInset(shown ? 0f : _readingInset);
+            _layout.InvalidateLayout();
         }
 
         /// <summary>답장 draft와 대기 여부 waiting에 맞춰 입력란과 전송 단추를 갱신한다.</summary>
@@ -183,10 +207,11 @@ namespace EyeMaze
             UpdateLensTransfer(0f);
         }
 
-        /// <summary>수신 완료 여부 ready에 맞춰 수정체 안내와 단추 문구만 바꾼다.</summary>
+        /// <summary>답장 칸에 지금 보는 눈의 수정체 파일 이름을 적고, 수신 완료 여부 ready에 맞춰 단추 문구를 바꾼다.</summary>
         internal void RefreshLens(bool ready)
         {
-            _input.SetTextWithoutNotify(_textBriefTarget.GetLocalizedString());
+            LocalizedString file = _reader.Day.DocumentOf(CaseHandover.CONTACT).File;
+            _input.SetTextWithoutNotify(string.Format(_textBriefTarget.GetLocalizedString(), file.GetLocalizedString()));
             _sendLabel.text = (ready ? _textView : _textReceiving).GetLocalizedString();
         }
 
@@ -223,9 +248,11 @@ namespace EyeMaze
         /// <summary>단말 입력과 파일 수신 상태를 확인해 첫 연락을 바로 열 수 있는지 반환한다.</summary>
         private bool CanReceiveFirstContact() => _desktop.CanOpenChat && !InBriefing;
 
-        /// <summary>첫 연락을 강조하고 최소화 중에도 소지품 연락 시각을 갱신한다.</summary>
+        /// <summary>단말이 동작하는 동안 메신저를 접어도 연락과 출동 진행을 갱신한다.</summary>
         internal void TickTransfer()
         {
+            EnsureConversations();
+            if (InBriefing) _report.Tick();
             if (_requested >= 0 && !InBriefing) SelectContact(_requested);
             if (InFront) MarkRead();
             if (_opened && isActiveAndEnabled) BlinkFirstContacts();
@@ -273,16 +300,13 @@ namespace EyeMaze
         private void CompleteTransfer(Conversation thread, CaseFile file)
         {
             if (_documents.Exists(saved => saved.Same(file))) return;
-            if (file.Id == CaseFile.AUTOPSY)
-            {
-                _reader.AdvanceClock(file.Case, CaseStage.AutopsyReceived);
-                ExpectBelongings(BelongingsCase(file.Case));
-            }
+            if (file.Id == CaseFile.AUTOPSY) ExpectBelongings(BelongingsCase(file.Case));
             else if (!file.OwnedByCase)
                 _reader.ApplyCue(file.Case, ClockCue.Saved(file.Id));
             SaveDocument(thread, file);
             _desktop.RefreshReceived();
             _desktop.RefreshApps();
+            _desktop.IdentityFileReceived(file);
             if (Current == thread) _log.Show(thread.Messages);
         }
 
@@ -334,6 +358,7 @@ namespace EyeMaze
             }
             _contactCount.text = string.Format(_textContacts0.GetLocalizedString(), count);
             _desktop.Alert.ShowUnread(unread);
+            _layout.InvalidateLayout();
         }
 
         /// <summary>수색 범위의 중심 구역 district를 강연수에게 보고하고, 대화 칸을 안내 띠 위까지 줄여 파견 전 대화를 연다.</summary>
@@ -341,7 +366,6 @@ namespace EyeMaze
         {
             SelectContact(System.Array.IndexOf(_contacts, CaseHandover.CONTACT));
             _desktop.Alert.Hide();
-            _log.SetBottomInset(_reportInset);
             _report.Begin(district);
             RefreshContacts();
         }
@@ -350,7 +374,6 @@ namespace EyeMaze
         internal void EndReport()
         {
             _report.gameObject.SetActive(false);
-            _log.SetBottomInset(_readingInset);
             RefreshContacts();
         }
 
@@ -495,11 +518,14 @@ namespace EyeMaze
             int index = System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
             BringToFront();
             SelectContact(index);
-            Append(() => CaseChatLog.Outgoing(reply()));
+            AppendOutgoing(_reader.Today, _reader.ClockOf(_reader.Today), reply);
             _log.Latest();
             GameSound.Play(SoundCue.ChatSend);
             ReceiveLines(index, answer, _reader.Today, complete, name);
         }
+
+        /// <summary>신원 확정 기회를 소진한 사건 number의 수사 제외 장면 뒤 다시 하기에 restart를 연결한다.</summary>
+        internal void DismissIdentity(string number, System.Action restart) => _report.Dismiss(number, restart);
 
         /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 restart를 실행한 뒤 수배 전단 창을 맨 앞에 연다.</summary>
         internal void Dismiss(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
@@ -551,8 +577,7 @@ namespace EyeMaze
         {
             CaseDay day = _reader.Day;
             System.DateTime time = _reader.ApplyCue(day, cue);
-            System.Func<string> message = () => CaseChatLog.Outgoing(facility == null ? day.Text(key, time) : string.Format(day.Text(key, time), facility.GetLocalizedString(), photos));
-            Append(message);
+            System.Func<string> message = AppendOutgoing(day, time, () => facility == null ? day.Text(key, time) : string.Format(day.Text(key, time), facility.GetLocalizedString(), photos));
             if (InBriefing) _reportLines.Of(_reader.MapCase).Add(message);
         }
 
@@ -574,13 +599,23 @@ namespace EyeMaze
             int last = text.Split('\n').Length - 1;
             int delivered = 0;
             bool alerted = false;
+            bool stamped = false;
             thread.Pending++;
             _feed.Enqueue(contact, text, (line, duration) =>
             {
                 int row = delivered++;
-                if (row == 0) time = _reader.ApplyCue(day, cue);
-                System.Func<string> message = () => RenderIncoming(day, time, sender, key, filler, row, row == last);
-                thread.Messages.Add(message);
+                if (row == 0)
+                {
+                    time = _reader.ApplyCue(day, cue);
+                    stamped = thread.Resumes(time, _stampMinutes);
+                }
+                bool stamp = stamped && row == 0;
+                System.Func<string> message = () =>
+                {
+                    string shown = RenderIncoming(day, time, sender, key, filler, row, row == last);
+                    return stamp ? _log.Stamped(shown, day.TimeAt(time).Clock) : shown;
+                };
+                thread.Add(message, time);
                 report?.Add(message);
                 if (Current == thread) _log.Show(thread.Messages, incoming: line.Length, duration: duration);
                 else if (thread.Messages.Count == 1) thread.FirstMessageUnread = true;
@@ -629,6 +664,21 @@ namespace EyeMaze
                 for (int i = row + 1; i < lines.Length; i++)
                     result += "\n" + CaseChatLog.Incoming(sender, lines[i]);
             return result;
+        }
+
+        // 보낸 글에도 시각 줄을 넣는 메서드 추가
+        /// <summary>사건 day의 시각 time에 보낸 글 reply를 현재 대화에 남긴다. 앞 글과 시간이 벌어졌으면 위에 시각을 적고, 남긴 표시 함수를 반환한다.</summary>
+        private System.Func<string> AppendOutgoing(CaseDay day, System.DateTime time, System.Func<string> reply)
+        {
+            bool stamp = Current.Resumes(time, _stampMinutes);
+            System.Func<string> message = () =>
+            {
+                string shown = CaseChatLog.Outgoing(reply());
+                return stamp ? _log.Stamped(shown, day.TimeAt(time).Clock) : shown;
+            };
+            Current.Add(message, time);
+            _log.Show(Current.Messages);
+            return message;
         }
 
         /// <summary>현재 동료의 대화에 message 표시 함수를 추가하고 읽던 위치에 맞춰 기록을 갱신한다.</summary>

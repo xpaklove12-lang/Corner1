@@ -2,7 +2,6 @@ using System;
 using System.Text.RegularExpressions;
 
 using UnityEngine;
-using UnityEngine.UI;
 
 using TMPro;
 
@@ -16,18 +15,9 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _window;
         [SerializeField] private TMP_Text _title;
         [SerializeField] private CrtDocumentField _document;
-        [SerializeField] private Button _minimize;
-        [SerializeField] private Button _close;
 
         internal DesktopWindow Window => _window;
         internal CaseFile File { get; private set; }
-
-        /// <summary>desktop의 창 조작을 이 문서의 제목줄 단추에 연결한다.</summary>
-        internal void Bind(CaseDesktop desktop)
-        {
-            _minimize.onClick.AddListener(desktop.MinimizeWindow);
-            _close.onClick.AddListener(desktop.CloseWindow);
-        }
 
         /// <summary>파일 file의 제목과 본문을 메모장에 표시하고 접수기록에는 추가 내용 suffix를 붙인다.</summary>
         internal void Read(CaseFile file, string suffix)

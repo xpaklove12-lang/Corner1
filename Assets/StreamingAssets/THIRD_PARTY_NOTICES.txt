@@ -140,23 +140,14 @@ https://sketchfab.com/3d-models/2c603cab67f447d1b8ec8c9f45a30f36
 Old cooling unit © mik.a. (mik1190)
 https://sketchfab.com/3d-models/9f43ac852cc5423d8d26badd131d0259
 
-Rusted Carwreck © laszlog (seniowa)
-https://sketchfab.com/3d-models/abfa2cf5257b499abfe717c24d49f81c
+Kamaz 6520-B2 © mickeleanjelo
+https://sketchfab.com/3d-models/4dd8ff756a8f43939ca22ea5f2706d16
 
-RandomLab 020 Abandoned VOLVO © rajatonvimma (randomdoctors)
-https://sketchfab.com/3d-models/0323b1df8d364c5e9227489b8c0cbcda
-
-RUSTY TRUCK © randombug
-https://sketchfab.com/3d-models/0e44906698d74142a58cd90addbba927
+Hyundai Excavator © thesidekick
+https://sketchfab.com/3d-models/a805e66f565a412682ac8ce45ab9ac3e
 
 Truck Trailer © cmitche1
 https://sketchfab.com/3d-models/cd9a5677626f4b648a4a3b1e0d9ca5b9
-
-Chatham Dockyard Winch 1 © artfletch
-https://sketchfab.com/3d-models/0d8ffd5078ca428cb4d7f737f1f836c8
-
-Construction truck © Montassar-f
-https://sketchfab.com/3d-models/c573303be1f04e0c94cfa245c2f2ddcf
 
 Rowing Boat (Yal-6) © Zende
 https://sketchfab.com/3d-models/e8699f75c5c74eceba6084a0205daba4
@@ -193,6 +184,15 @@ https://sketchfab.com/3d-models/385b039e95754dca8d8c045ed0c515cf
 
 Crane hook © Sasha Gaer (windowsmobile)
 https://sketchfab.com/3d-models/43c6b3bccd3d4bc6b5c68b3ec79626d3
+
+Car Crusher (Free Raw Scan) © Renafox (kryik1023)
+https://sketchfab.com/3d-models/078ef811e588466a8e1acfb23b278de5
+
+LCT 3000 '95 - Low poly model © Daniel Zhabotinsky (DanielZhabotinsky)
+https://sketchfab.com/3d-models/663a0953c038434a918cb85725c88ffa
+
+Taiwanese Level Crossing signal concepts © Signalrenders
+https://sketchfab.com/3d-models/5903423baefa4092b9b9683ca025f16e
 
 ============================================================
 Newtonsoft.Json

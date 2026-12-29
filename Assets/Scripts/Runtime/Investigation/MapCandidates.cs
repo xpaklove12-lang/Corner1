@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.Localization;
 using UnityEngine.UI;
 
@@ -31,6 +34,7 @@ namespace EyeMaze
             [SerializeField] private TMP_Text _state;
 
             internal RectTransform Row => (RectTransform)_row.transform;
+            internal Button Button => _row;
 
             /// <summary>줄을 감춘다.</summary>
             internal void Hide() => _row.gameObject.SetActive(false);
@@ -62,18 +66,12 @@ namespace EyeMaze
                 string shift = record.Substring(0, shiftEnd).Trim();
                 string staff = record.Substring(shiftEnd + 1, workStart - shiftEnd - 1).Trim();
                 _record.text = record.Substring(workStart + 1).Trim();
-                _state.text = $"{FitCell(shift, 74)}<pos=80>{FitCell(staff, 51)}";
-                if (state.Length > 0) _state.text += $"<pos=135>{FitCell(state, 43)}";
+                _state.text = state.Length == 0 ? $"{shift}\n{staff}" : $"{shift}\n{staff}\n{state}";
             }
 
-            /// <summary>글자와 칸 너비를 받아 너비를 넘는 경우에만 크기를 줄인 표시 문구를 반환한다.</summary>
-            private string FitCell(string text, int width)
-            {
-                float measured = _state.GetPreferredValues(text).x;
-                if (measured <= width) return text;
-                int size = Mathf.FloorToInt(_state.fontSizeMax * width / measured);
-                return $"<size={size}>{text}</size>";
-            }
+            /// <summary>주어진 width에 맞게 시설 정보를 배치하고 minimum 이상의 행 높이를 반환한다.</summary>
+            internal float Arrange(float width, float minimum) =>
+                CandidateWindowLayout.ArrangeRow(Row, _name, _record, _state, width, minimum);
         }
 
         /// <summary>한 구역을 가리키는 큰 지도와 작은 지도의 핀</summary>
@@ -86,7 +84,18 @@ namespace EyeMaze
             [SerializeField] private MapPin _small;
 
             internal string Block => _block;
+            internal MapPin Large => _large;
             internal RectTransform Target => (RectTransform)_large.transform;
+            internal Rect Bounds
+            {
+                get
+                {
+                    RectTransform pin = Target;
+                    Rect rect = pin.rect;
+                    return new Rect(pin.anchoredPosition + Vector2.Scale(rect.min, pin.localScale),
+                        Vector2.Scale(rect.size, pin.localScale));
+                }
+            }
 
             /// <summary>두 지도의 핀을 상태 state와 번호 number로 바꾼다. usable이 참이면 큰 지도의 핀을 누를 수 있다.</summary>
             internal void Show(MapPin.State state, string number, bool usable)
@@ -125,9 +134,13 @@ namespace EyeMaze
         [SerializeField] private GameObject _panel;
         [Tooltip("사건의 후보와 같은 순서. 후보가 가장 많은 날만큼 둔다")]
         [SerializeField] private Entry[] _entries;
+        [Tooltip("문구에 맞춰 늘릴 후보 행의 최소 높이. 0이면 고정 높이를 쓴다")]
+        [SerializeField, Min(0f)] private float _minimumRowHeight;
         [SerializeField] private ScrollRect _scroll;
         [Tooltip("다른 눈의 사진까지 대조하기 전에 목록 대신 보이는 안내")]
         [SerializeField] private GameObject _crowded;
+        [SerializeField] private RectTransform _district;
+        [SerializeField] private RectTransform _legend;
         [SerializeField] private RectTransform _nameplate;
         [SerializeField] private TMP_Text _facilityName;
         [Tooltip("후보가 있는 구역마다 하나씩")]
@@ -173,14 +186,22 @@ namespace EyeMaze
             new Color32(111, 68, 202, 255), new Color32(195, 38, 101, 255)
         };
 
-        /// <summary>지도 사진 번호 photo의 테두리와 범례에 쓸 색을 반환한다.</summary>
-        internal static Color32 PhotoColor(int photo) => PhotoColors[photo % PhotoColors.Length];
+        /// <summary>사진 번호 photo에 맞는 지도 범위의 색을 반환한다.</summary>
+        private static Color32 PhotoColor(int photo) => PhotoColors[photo % PhotoColors.Length];
 
         private Texture2D _texture;
+        private Rect _visibleMap;
         private Color32[] _dots;
+        private Button _hoverTarget;
+        private MapPin _hoverPin;
+        private Button _hoverRow;
+        private string _hoverBlock;
+        private string _site;
+        private bool _revealSelection;
         private readonly CaseStates<Board> _boards = new CaseStates<Board>();
 
         internal event Action Changed;
+        internal event Action RowsChanged;
 
         private IdentityCase Case => _calendar.MapCaseOf(_calendar.Current).Identity;
         private Board Now => _boards.Of(_calendar.MapCaseOf(_calendar.Current));
@@ -265,20 +286,89 @@ namespace EyeMaze
             if (_texture != null) Destroy(_texture);
         }
 
+        void OnDisable() => ClearHover();
+
+        void LateUpdate()
+        {
+            Mouse mouse = Mouse.current;
+            Button target = null;
+            if (mouse != null && Application.isFocused && !OptionsWindow.BlocksInput && _panel.activeInHierarchy &&
+                EventSystem.current?.currentInputModule is InputSystemUIInputModule input)
+            {
+                GameObject hit = input.GetLastRaycastResult(mouse.deviceId).gameObject;
+                if (hit != null) target = hit.GetComponentInParent<Button>();
+            }
+            if (target == _hoverTarget) return;
+            ClearHover();
+            if (target == null || !target.IsInteractable()) return;
+            _hoverTarget = target;
+            foreach (int index in Now.Remaining)
+            {
+                Button row = _entries[index].Button;
+                if (!row.IsInteractable()) continue;
+                string block = Case.BlockOf(index);
+                foreach (Pin pin in _pins)
+                {
+                    if (pin.Block != block || (target != row && target.transform != pin.Target)) continue;
+                    if (target == row)
+                    {
+                        _hoverPin = pin.Large;
+                        _hoverPin.Hover(true);
+                    }
+                    else
+                    {
+                        _hoverRow = row;
+                        row.targetGraphic.CrossFadeColor(row.colors.highlightedColor, 0f, true, true);
+                    }
+                    _hoverBlock = block;
+                    RefreshNameplate();
+                    return;
+                }
+            }
+        }
+
+        /// <summary>직전에 가리켰던 핀과 행의 강조를 풀고 선택한 장소의 이름표를 복원한다.</summary>
+        private void ClearHover()
+        {
+            _hoverTarget = null;
+            if (_hoverPin == null && _hoverRow == null) return;
+            if (_hoverPin != null) _hoverPin.Hover(false);
+            if (_hoverRow != null) _hoverRow.targetGraphic.CrossFadeColor(_hoverRow.colors.normalColor, 0f, true, true);
+            _hoverPin = null;
+            _hoverRow = null;
+            _hoverBlock = null;
+            if (isActiveAndEnabled) RefreshNameplate();
+        }
+
+        /// <summary>현재 사건에서 구역 block에 해당하는 후보 번호를 찾고 후보가 아니면 음수를 반환한다.</summary>
+        private int CandidateAt(string block)
+        {
+            for (int i = Case.CandidateCount - 1; i >= 0; i--)
+                if (Case.BlockOf(i) == block) return i;
+            return NONE;
+        }
+
+        /// <summary>지도 핀의 구역 block을 이번 사건의 후보 번호로 바꿔 선택하고 해당 행을 보여 준다.</summary>
+        public void ChooseBlock(string block) => Choose(CandidateAt(block));
+
         /// <summary>index번째 후보를 고른다. 이미 고른 후보이면 해제한다.</summary>
         public void Choose(int index)
         {
-            if (Now.Searched.Contains(index)) return;
+            if (!Now.Remaining.Contains(index) || Now.Searched.Contains(index)) return;
             Now.Pick = Now.Pick == index ? NONE : index;
+            _revealSelection = Picked;
             Changed?.Invoke();
-            if (Picked) Reveal(_entries[index].Row);
         }
 
-        /// <summary>시설 기록 줄 row가 목록에서 가려져 있으면 다 보일 만큼만 목록을 움직인다.</summary>
-        private void Reveal(RectTransform row)
+        /// <summary>선택 직후 바뀐 행과 목록 높이를 반영해 가려진 시설이 보이도록 스크롤한다.</summary>
+        internal void RevealSelection()
         {
-            if (!_scroll.isActiveAndEnabled) return;
-            Canvas.ForceUpdateCanvases();
+            if (!_revealSelection || !_scroll.isActiveAndEnabled) return;
+            _revealSelection = false;
+            if (!Picked) return;
+            RectTransform row = _entries[Now.Pick].Row;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_scroll.content);
+            _scroll.StopMovement();
             Bounds bounds = RectTransformUtility.CalculateRelativeRectTransformBounds(_scroll.viewport, row);
             Rect view = _scroll.viewport.rect;
             float shift = bounds.max.y > view.yMax ? view.yMax - bounds.max.y : Mathf.Max(0f, view.yMin - bounds.min.y);
@@ -326,17 +416,21 @@ namespace EyeMaze
         /// <summary>지금까지 칠한 범위와 꽂은 핀을 두 지도에 그리고 진행 막대를 채운다. 시설 기록을 보일지는 listed, 고를 수 있는지는 usable로 정한다. site가 있으면 시신을 찾은 곳만 칠한다.</summary>
         internal void Show(bool listed, bool usable, string site, List<int> received, int selected)
         {
+            _site = site;
+            if (!listed) _revealSelection = false;
+            ClearHover();
             if (_texture == null) Initialize();
             if (Now.Depths == null) Measure(Now);
+            ReceiveRanges(received);
             _panel.SetActive(listed);
             _scroll.gameObject.SetActive(Narrowed);
             _crowded.SetActive(!Narrowed);
             _progressBar.SetActive(Searching);
             _progressFill.fillAmount = Progress;
             ShowEntries(usable);
+            RowsChanged?.Invoke();
             foreach (Pin pin in _pins) ShowPin(pin, usable && Narrowed && !Searching, site);
-            ShowFacility(site ?? Block);
-            ReceiveRanges(received);
+            RefreshNameplate();
             Now.Selected = selected;
             Paint(site);
         }
@@ -350,6 +444,23 @@ namespace EyeMaze
                 _entries[i].Show(NumberOf(i), Case.CandidateKey(i), Case.CandidateRecord(i), _searchedLabel, Now.Pick == i, Now.Searched.Contains(i), usable);
         }
 
+        /// <summary>각 행을 width에 맞춰 줄바꿈하고 기본 창에서 먼저 보일 visibleRows개 높이와 간격을 합해 반환한다.</summary>
+        internal float ArrangeRows(float width, int visibleRows)
+        {
+            float height = 0f;
+            int count = 0;
+            foreach (Entry entry in _entries)
+            {
+                if (!entry.Row.gameObject.activeSelf) continue;
+                float row = entry.Arrange(width, _minimumRowHeight);
+                if (count >= visibleRows) continue;
+                if (count > 0) height += 1f;
+                height += row;
+                count++;
+            }
+            return height;
+        }
+
         /// <summary>후보 번호 candidate의 화면에 보이는 번호를 반환한다. 남은 후보가 아니면 0이다.</summary>
         private int NumberOf(int candidate) => Array.IndexOf(Now.Remaining, candidate) + 1;
 
@@ -359,8 +470,7 @@ namespace EyeMaze
         /// <summary>핀 pin의 구역이 이미 꽂은 후보인지, 빠졌거나 골랐거나 수색했는지에 맞춰 핀을 바꾼다. site가 있으면 그 구역의 핀만 또렷하게 남긴다.</summary>
         private void ShowPin(Pin pin, bool usable, string site)
         {
-            int candidate = Case.CandidateCount - 1;
-            while (candidate >= 0 && Case.BlockOf(candidate) != pin.Block) candidate--;
+            int candidate = CandidateAt(pin.Block);
             // 핀은 범위를 모두 칠한 순간부터 후보 번호 순서로 하나씩 꽂힌다.
             int order = Array.IndexOf(Now.Listed, candidate);
             bool placed = order >= 0 && (HasResult || (Searching && Now.Elapsed >= RangesEnd + order * _pinSeconds));
@@ -374,24 +484,81 @@ namespace EyeMaze
             pin.Show(state, placed && Narrowed && !Dropped(candidate) ? NumberOf(candidate).ToString("00") : "", usable);
         }
 
-        /// <summary>선택한 시설 또는 발견 지점 block의 핀 옆에 이름을 붙이고, 선택을 풀면 숨긴다.</summary>
-        private void ShowFacility(string block)
+        /// <summary>뷰포트 width, height와 후보 중심 최소 열 수 focusColumns에 맞춰 지도와 핀을 같은 좌표로 배치한다.</summary>
+        internal void FitMap(float width, float height, int focusColumns)
         {
+            float left = 0f;
+            float columns = _blocks.x;
+            if (focusColumns > 0 && Now.Remaining.Length > 0)
+            {
+                int first = _blocks.x, last = 0;
+                foreach (int candidate in Now.Remaining)
+                {
+                    int column = Case.BlockOf(candidate)[0] - 'A';
+                    first = Mathf.Min(first, column);
+                    last = Mathf.Max(last, column);
+                }
+                columns = Mathf.Min(columns, Mathf.Max(focusColumns, last - first + 3));
+                left = Mathf.Clamp((first + last + 1f - columns) * .5f, 0f, _blocks.x - columns);
+            }
+
+            // 관할도 이름과 확대 단추 아래에서 지도, 범위, 핀을 같은 비율로 그린다.
+            const float HEADER = 40f;
+            height = Mathf.Max(1f, height - HEADER);
+            float step = width / columns;
+            float mapWidth = step * _blocks.x;
+            float origin = left * step;
+            _visibleMap = new Rect(origin, -height, width, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)transform, -origin, HEADER, mapWidth, height);
+            ResponsiveWindowLayout.SetRect(_overlay.rectTransform, 0f, 0f, mapWidth, height);
+            ResponsiveWindowLayout.SetRect((RectTransform)_nameplate.parent, 0f, 0f, mapWidth, height);
+            ResponsiveWindowLayout.SetRect(_district, origin + 6f, 5f - HEADER, 174f, 30f);
+            ResponsiveWindowLayout.SetRect(_legend, origin + width - 196f, 5f - HEADER, 192f, 30f);
+            foreach (Pin pin in _pins)
+            {
+                float x = (pin.Block[0] - 'A' + .5f) * step;
+                float y = (pin.Block[1] - '1' + .5f) * height / _blocks.y;
+                pin.Target.anchoredPosition = new Vector2(x, -y);
+                pin.Large.FitHitArea(step, height / _blocks.y);
+            }
+            RefreshNameplate();
+        }
+
+        /// <summary>현재 핀 배치에 맞춰 발견 지점, 가리키는 시설 또는 선택한 시설 옆에 이름을 붙이고 대상이 없으면 숨긴다.</summary>
+        internal void RefreshNameplate()
+        {
+            if (_texture == null) return;
+            string block = _site ?? _hoverBlock ?? Block;
             Pin selected = block == null ? null : Array.Find(_pins, item => item.Block == block);
             _nameplate.gameObject.SetActive(selected != null);
             if (selected == null) return;
 
-            RectTransform pin = selected.Target;
             _facilityName.text = Case.FacilityAt(block).GetLocalizedString();
 
             // 핀과 이름표는 같은 지도 안에서 왼쪽 위를 기준으로 배치한다.
-            Rect area = ((RectTransform)pin.parent).rect;
-            Vector2 center = pin.anchoredPosition + Vector2.Scale(pin.rect.center, pin.localScale);
-            Vector2 half = _nameplate.rect.size * .5f;
-            float offset = pin.rect.width * pin.localScale.x * .5f + half.x;
-            center.x += center.x < area.width * .5f ? offset : -offset;
-            center.y = Mathf.Clamp(center.y, -area.height + half.y, -half.y);
-            _nameplate.anchoredPosition = center;
+            Rect area = _visibleMap;
+            if (area.width <= 0f) return;
+            Rect pin = selected.Bounds;
+            Vector2 center = pin.center;
+            float gap = pin.width * .5f + 4f;
+            float side = Mathf.Max(center.x - area.xMin, area.xMax - center.x) - gap;
+            float width = Mathf.Min(side, Mathf.Ceil(_facilityName.preferredWidth) + 20f);
+            float height = Mathf.Ceil(_facilityName.GetPreferredValues(_facilityName.text, width - 16f, Mathf.Infinity).y) + 10f;
+            bool right = center.x < area.center.x;
+            float x = right ? center.x + gap : center.x - gap - width;
+            float y = Mathf.Clamp(-center.y - height * .5f, 0f, Mathf.Max(0f, area.height - height));
+            // 비교 배치에서 핀 간격이 좁아지면 옆 핀의 번호를 가리지 않는 자리까지 이름표를 옮긴다.
+            Rect label = new Rect(x, -y - height, width, height);
+            foreach (Pin other in _pins)
+            {
+                if (other == selected || !other.Large.Visible) continue;
+                Rect bounds = other.Bounds;
+                if (!label.Overlaps(bounds)) continue;
+                float next = right ? bounds.xMax + 4f : bounds.xMin - width - 4f;
+                if (next >= area.xMin && next + width <= area.xMax) label.x = next;
+            }
+            ResponsiveWindowLayout.SetRect(_nameplate, label.x, y, width, height);
+            ResponsiveWindowLayout.SetRect(_facilityName.rectTransform, 8f, 0f, width - 16f, height);
         }
 
         /// <summary>텍스처의 점 번호 dot을 관할도의 왼쪽 위가 0이고 구역 한 칸이 1인 자리로 바꿔 반환한다.</summary>

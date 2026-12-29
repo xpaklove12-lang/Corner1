@@ -36,7 +36,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textPhoneBook;
         [SerializeField] private LocalizedString _textWanted;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
-        private readonly LocalizedString _textCandidates = new("Desktop", "evidence.candidates");
 
         [Header("바탕 화면")]
         [SerializeField] private GameObject _terminal;
@@ -57,7 +56,6 @@ namespace EyeMaze
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _mapWindow;
-        [SerializeField] private DesktopWindow _candidateWindow;
         [SerializeField] private DesktopWindow _identityWindow;
         [SerializeField] private DesktopWindow _documentWindow;
         [SerializeField] private MailWindow _mail;
@@ -88,6 +86,8 @@ namespace EyeMaze
         private int _documentIndex;
         private int _closedFrame = -1;
         private int _openedFrame = -1;
+        private CaseDay _identityDay;
+        private MapWindowLayout _mapLayout;
 
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
@@ -95,8 +95,7 @@ namespace EyeMaze
         internal bool AtDesk => !_station.DesktopReady && _closedFrame != Time.frameCount;
         internal bool AwaitingHandover => _handover.Pending;
         internal string MapTitle => _textMap.GetLocalizedString();
-        internal bool CandidatesVisible => _candidateWindow.IsShown;
-        internal string CandidatesTitle => _textCandidates.GetLocalizedString();
+        internal bool CandidatesVisible => MapVisible && _mapLayout.CandidatesShown;
         internal bool MapVisible => _mapWindow.IsShown;
 
         /// <summary>검색 중인 사진의 범위 설명을 지도 제목 줄에 표시하고 검색이 끝나면 원래 제목을 되살린다.</summary>
@@ -107,19 +106,16 @@ namespace EyeMaze
         internal bool CanOpenChat => _station.DesktopReady && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
 
-        /// <summary>window가 같은 수사 기록을 공유하는 사진, 지도, 후보 목록 중 하나인지 반환한다.</summary>
+        /// <summary>window가 같은 수사 기록을 공유하는 사진 창이나 지도 창인지 반환한다.</summary>
         private bool IsEvidence(DesktopWindow window) =>
-            window == _photoWindow || window == _mapWindow || window == _candidateWindow;
+            window == _photoWindow || window == _mapWindow;
 
         void Awake()
         {
+            _mapLayout = _mapWindow.GetComponent<MapWindowLayout>();
             // 비교할 때 두 사람의 검안 파일을 같은 줄에서 읽도록 문서 창부터 등록한다.
-            foreach (CaseNotepad pad in _notepads)
-            {
-                pad.Bind(this);
-                _windows.Add(pad.Window);
-            }
-            _windows.AddRange(new[] { _photoWindow, _mapWindow, _candidateWindow, _identityWindow });
+            foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
+            _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
@@ -129,11 +125,15 @@ namespace EyeMaze
                 int slot = i;
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
-            foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            foreach (DesktopWindow window in _windows)
+            {
+                window.Bind(this);
+                window.TaskPressed += SelectTask;
+            }
             _reader.BindPhotoAction();
             RefreshApps();
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
-            _comparison.Bind(_windows, _photoWindow, _mapWindow, _candidateWindow);
+            _comparison.Bind(_windows, _photoWindow, _mapWindow);
             _comparison.Button.onClick.AddListener(ToggleComparison);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
@@ -187,6 +187,8 @@ namespace EyeMaze
 
         void Update()
         {
+            // 게임이 켜져 있는 시간만큼 사건 시계를 흐르게 한다. 영상이 나오는 동안에만 멈춘다.
+            if (!_messenger.Filming) _reader.FlowClock(Time.deltaTime);
             if (OptionsWindow.BlocksInput) return;
             _handover.TickTransfer();
             _messenger.TickTransfer();
@@ -260,7 +262,6 @@ namespace EyeMaze
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
             _mapWindow.RefreshTitle(_textMap.GetLocalizedString());
-            _candidateWindow.RefreshTitle(_textCandidates.GetLocalizedString());
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
@@ -415,7 +416,7 @@ namespace EyeMaze
         /// <summary>수사로 전환할 때 인계가 끝난 메신저 창과 작업 단추를 함께 닫는다.</summary>
         private void CloseMessengerForInvestigation()
         {
-            if (!_handover.Pending && _messengerWindow.IsOpen) Hide(_messengerWindow, true);
+            if (!_handover.Pending && !_messenger.InBriefing && _messengerWindow.IsOpen) Hide(_messengerWindow, true);
         }
 
         /// <summary>파견을 확정한 구역 district를 게임 속 현장 수사팀 대화에 전달한다.</summary>
@@ -439,40 +440,45 @@ namespace EyeMaze
             _reader.ShowFiles();
         }
 
-        /// <summary>새 사진을 받을 때 이전 후보 목록만 접고 지도는 그대로 둔다.</summary>
-        internal void FocusNewPhoto()
-        {
-            if (_candidateWindow.IsShown) Hide(_candidateWindow, false);
-        }
-
-        /// <summary>시신 발견 시 최소화한 후보 창까지 작업 표시줄에서 닫는다.</summary>
-        internal void CloseCandidates()
-        {
-            if (_candidateWindow.IsOpen) Hide(_candidateWindow, true);
-        }
-
-        /// <summary>대조가 끝나면 사용자가 보고 있는 수사 창 옆에 결과를 연다.</summary>
-        internal void ShowSearchResult()
-        {
-            if (ViewingPhotos && !_candidateWindow.IsShown)
-                ShowWindow(_candidateWindow, _textCandidates.GetLocalizedString());
-        }
+        /// <summary>show에 따라 수사 지도 안의 후보 목록만 보이거나 접는다. 창의 최소화와 앞뒤 순서는 유지한다.</summary>
+        internal void ShowCandidates(bool show) => _mapLayout.ShowCandidates(show);
 
         /// <summary>사진 일람에서 원본을 볼 수 있도록 수사자료 창만 앞으로 가져온다.</summary>
         internal void OpenPhotoRecord() => ShowWindow(_photoWindow, _textPhotos.GetLocalizedString());
 
-        /// <summary>지도 대조를 시작하면 지도를 열고, 결과가 있을 때만 후보 목록을 복원한다.</summary>
-        internal void OpenSearchWindows(bool results)
-        {
-            ShowWindow(_mapWindow, MapTitle);
-            if (results) ShowWindow(_candidateWindow, _textCandidates.GetLocalizedString());
-            else if (_candidateWindow.IsShown) Hide(_candidateWindow, false);
-        }
+        /// <summary>사진과 후보의 선택을 유지한 채 수사 지도 창을 열고 맨 앞으로 가져온다.</summary>
+        internal void OpenSearchWindows() => ShowWindow(_mapWindow, MapTitle);
 
-        /// <summary>신원 확인 아이콘을 누르면 인계 진행 여부와 관계없이 신원 확인 창을 맨 앞에 연다.</summary>
+        /// <summary>신원 확인 아이콘을 누르면 현재 사건에서 수신한 검안서와 소지품을 함께 열고 명단을 맨 앞에 둔다.</summary>
         public void OpenIdentity()
         {
+            _identityDay = Day;
+            foreach (CaseFile file in _messenger.ReceivedDocuments())
+                OpenIdentityReference(file);
             ShowWindow(_identityWindow, _textIdentity.GetLocalizedString());
+        }
+
+        /// <summary>명단을 보고 있을 때 새로 도착한 file이 현재 사건의 대조 자료면 그 창만 추가로 연다.</summary>
+        internal void IdentityFileReceived(CaseFile file)
+        {
+            if (!IsFront(_identityWindow) || (file.OwnedByCase && file.Case != Day)) return;
+            OpenIdentityReference(file);
+            if (Front != _identityWindow) Raise(_identityWindow);
+        }
+
+        /// <summary>수신한 file의 대조 창을 찾아 처음 한 번 배치한다. 다른 파일로 창이 모두 차 있으면 덮어쓰지 않는다.</summary>
+        private void OpenIdentityReference(CaseFile file)
+        {
+            if (file.Id == CaseFile.AUTOPSY)
+            {
+                if (_notepads.All(pad => pad.Window.IsOpen && !pad.File.Same(file))) return;
+                _comparison.PlaceReference(OpenNotepad(file), true);
+            }
+            else if (file.Id == CaseFile.BELONGINGS)
+            {
+                if (_belongings.All(item => item.Window.IsOpen && item.Case != file.Case)) return;
+                _comparison.PlaceReference(OpenBelongings(file), false);
+            }
         }
 
         /// <summary>전화번호부 아이콘을 누르면 입력하던 번호와 결과를 그대로 둔 채 전화번호부 창을 맨 앞에 연다.</summary>
@@ -521,15 +527,21 @@ namespace EyeMaze
                 OpenNotepad(file);
                 return;
             }
-            // 소지품 창도 열 때 따로 소리를 내지 않는다.
+            OpenBelongings(file);
+        }
+
+        /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
+        private DesktopWindow OpenBelongings(CaseFile file)
+        {
             BelongingsWindow belongings = _belongings.FirstOrDefault(item => item.Case == file.Case)
                 ?? _belongings.FirstOrDefault(item => item.Case == null) ?? _belongings.OrderBy(item => Depth(item.Window)).First();
             belongings.Show(file);
             ShowWindow(belongings.Window, file.ShortName);
+            return belongings.Window;
         }
 
-        /// <summary>수신 문서 file을 별도 창에 열고 이미 열린 문서는 스크롤 위치를 유지한 채 앞으로 가져온다. 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
-        private void OpenNotepad(CaseFile file)
+        /// <summary>수신 문서 file을 표시한 창을 반환한다. 이미 열린 문서는 스크롤 위치를 유지하고 빈 창이 없으면 가장 뒤의 창을 쓴다.</summary>
+        private DesktopWindow OpenNotepad(CaseFile file)
         {
             CaseNotepad pad = _notepads.FirstOrDefault(item => item.Window.IsOpen && item.File.Same(file));
             bool reopen = pad != null;
@@ -539,6 +551,7 @@ namespace EyeMaze
             // 수신 문서 창도 열 때 따로 소리를 내지 않는다. 누르는 소리는 단추 소리가 낸다.
             ShowWindow(pad.Window, file.ShortName);
             if (!reopen) ReadFile(pad, file);
+            return pad.Window;
         }
 
         /// <summary>메모장 pad에 file을 표시하고 확인된 접수기록에만 이름을 덧붙인다.</summary>
@@ -602,6 +615,14 @@ namespace EyeMaze
         internal void UpdateDocument()
         {
             RefreshClock();
+            if (IsFront(_identityWindow) && _identityDay != null && _identityDay != Day)
+            {
+                // 검안서를 닫거나 최소화했다면 눈을 바꿔도 다시 꺼내지 않는다.
+                bool following = _notepads.Any(pad => pad.Window.IsShown && pad.File.Id == CaseFile.AUTOPSY && pad.File.Case == _identityDay);
+                _identityDay = following ? Day : null;
+                if (following && _messenger.AutopsyReceived)
+                    IdentityFileReceived(_messenger.ReceivedDocuments().First(file => file.Id == CaseFile.AUTOPSY));
+            }
             if (_documentWindow.IsOpen && _keys[_documentIndex] == "case.files") WriteDocument("case.files");
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.PROFILE) ReadFile(pad, Profile);
@@ -626,6 +647,14 @@ namespace EyeMaze
             Hide(Front, true);
         }
 
+        /// <summary>시신을 찾아 대조가 끝난 수사 사진 창과 수사 지도 창을 작업 단추까지 소리 없이 닫는다. 최소화한 창도 닫고 보던 자리는 남긴다.</summary>
+        internal void CloseEvidence()
+        {
+            _reader.HideFiles(true);
+            if (_photoWindow.IsOpen) Hide(_photoWindow, true);
+            if (_mapWindow.IsOpen) Hide(_mapWindow, true);
+        }
+
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
         private void Hide(DesktopWindow window, bool close)
         {
@@ -633,7 +662,7 @@ namespace EyeMaze
             if (close)
             {
                 window.Close();
-                if (IsEvidence(window) && !_photoWindow.IsOpen && !_mapWindow.IsOpen && !_candidateWindow.IsOpen)
+                if (IsEvidence(window) && !_photoWindow.IsOpen && !_mapWindow.IsOpen)
                     _reader.HideFiles();
             }
             else window.Minimize();

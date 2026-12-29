@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049899
-    m_Localized: "Search using photos and forensic findings."
+    m_Localized: Search using photos and forensic findings.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
@@ -42,15 +42,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049903
-    m_Localized: "Body<indent=3em>Male, 28\u201336 (teeth), fused clavicle</indent>"
+    m_Localized: "Body<indent=3em>Male, 28\u201336 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049904
-    m_Localized: "Hand<indent=3em>Left hand calluses</indent>"
+    m_Localized: Hand<indent=3em>Left hand calluses</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 4095049905
-    m_Localized: "Mark<indent=3em>Surgery marks on right knee</indent>"
+    m_Localized: Mark<indent=3em>Surgery marks on right knee</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
@@ -81,7 +81,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049910
-    m_Localized: "No findings yet"
+    m_Localized: No findings yet
     m_Metadata:
       m_Items: []
   - m_Id: 4095049911
@@ -157,11 +157,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049977
-    m_Localized: "Wait for the forensic findings first."
+    m_Localized: Wait for the forensic findings first.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049978
-    m_Localized: "Note<indent=3em>Iron filings under nails</indent>"
+    m_Localized: Note<indent=3em>Iron filings under nails</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 4095050022
@@ -173,7 +173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050029
-    m_Localized: Identity
+    m_Localized: Missing persons
     m_Metadata:
       m_Items: []
   - m_Id: 4095050033
@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050036
-    m_Localized: Features
+    m_Localized: Findings
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619550
@@ -201,7 +201,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619534
-    m_Localized: "Done"
+    m_Localized: Done
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619531
@@ -229,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000000
-    m_Localized: "Look up jobs"
+    m_Localized: Look up jobs
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
@@ -267,15 +267,199 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 211649682059264
-    m_Localized: "Awaiting data"
+    m_Localized: Awaiting data
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196608
-    m_Localized: "Looking up missing persons list"
+    m_Localized: Looking up missing persons list
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196609
-    m_Localized: "Lookup complete: {0} jobs"
+    m_Localized: 'Lookup complete: {0} jobs'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362795364352
+    m_Localized: Left-handed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113088
+    m_Localized: Right-handed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113089
+    m_Localized: Wife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113090
+    m_Localized: Husband
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113091
+    m_Localized: Mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113092
+    m_Localized: Father
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113093
+    m_Localized: Son
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113094
+    m_Localized: Daughter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113095
+    m_Localized: Older brother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113096
+    m_Localized: Older brother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113097
+    m_Localized: Older sister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113098
+    m_Localized: Older sister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113099
+    m_Localized: Younger sister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113100
+    m_Localized: Friend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113101
+    m_Localized: Coworker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113102
+    m_Localized: Landlord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113103
+    m_Localized: Regular customer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113104
+    m_Localized: Right knee surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113105
+    m_Localized: Left knee surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113106
+    m_Localized: Slipped disc surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113107
+    m_Localized: Shoulder surgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113108
+    m_Localized: Appendectomy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113109
+    m_Localized: Scar on forehead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113110
+    m_Localized: Scar on neck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113111
+    m_Localized: Scar on cheek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113112
+    m_Localized: Scar on chin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113113
+    m_Localized: Scar on back of hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113114
+    m_Localized: Scar on wrist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113115
+    m_Localized: Burn scar on arm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113116
+    m_Localized: Burn scar on neck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113117
+    m_Localized: Burn scar on wrist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113118
+    m_Localized: Left thumb tip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113119
+    m_Localized: Left index fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113120
+    m_Localized: Left middle fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113121
+    m_Localized: Left ring fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113122
+    m_Localized: Right thumb tip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113123
+    m_Localized: Right index fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113124
+    m_Localized: Right middle fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113125
+    m_Localized: Right ring fingertip missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113126
+    m_Localized: Arm tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113127
+    m_Localized: Shoulder tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113128
+    m_Localized: Back tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113129
+    m_Localized: Wrist tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113130
+    m_Localized: Ankle tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692495182147584
+    m_Localized: Burn scar on back of hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692495215702016
+    m_Localized: Wrist surgery
     m_Metadata:
       m_Items: []
   references:

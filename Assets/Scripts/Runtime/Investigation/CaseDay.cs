@@ -160,6 +160,13 @@ namespace EyeMaze
         [SerializeField, Range(0, 23)] private int _hour = 9;
         [SerializeField, Range(0, 59)] private int _minute;
         [SerializeField] private CaseSchedule _schedule;
+        // 사진마다 오는 간격을 정하는 필드 추가
+        [Tooltip("가운데 사진의 판독에 걸리는 시간(분)을 차례로 적는다. 첫 사진은 시작부터 첫 판독까지, 마지막 사진은 남은 파견까지가 걸리는 시간이다. 비우면 고르게 나눈다")]
+        [SerializeField, Min(0)] private int[] _photoGaps = Array.Empty<int>();
+        // 하루가 가장 늦게 끝나는 시각을 정하는 필드 추가
+        [Tooltip("아무리 오래 해도 이 시각을 넘기지 않게 시계가 멈춘다")]
+        [SerializeField, Range(0, 23)] private int _endHour = 23;
+        [SerializeField, Range(0, 59)] private int _endMinute = 45;
         [SerializeField, HideInInspector] private CaseClockNode[] _clockNodes = Array.Empty<CaseClockNode>();
         [Tooltip("언어별 날짜 서식")]
         [SerializeField] private LocalizedString _date = new LocalizedString("Case01", "case.date");
@@ -262,6 +269,26 @@ namespace EyeMaze
                 if (next > value) value = next;
             }
             return value;
+        }
+
+        // 하루가 가장 늦게 끝나는 일시를 계산하는 프로퍼티 추가
+        /// <summary>시계가 넘지 않는 이 사건의 가장 늦은 일시</summary>
+        internal DateTime LatestEnd => StartTime.Date.AddHours(_endHour).AddMinutes(_endMinute);
+
+        // 사진을 받은 시각을 계산하는 메서드 추가
+        /// <summary>
+        /// 지도에 필요한 사진 total장 가운데 received장을 받기까지 판독에 걸린 시간만 시작 일시에 더해 반환한다. 플레이한 시간은 들어 있지 않다.
+        /// 받은 사진이 없으면 시작, 첫 사진은 첫 판독, 마지막 사진은 파견 일시이고, 사이 사진은 정해 둔 간격만큼 뒤다. 간격이 없으면 고르게 나눈다.
+        /// </summary>
+        internal DateTime PhotoTime(int received, int total)
+        {
+            if (received <= 0) return StartTime;
+            DateTime first = StageTime(CaseStage.FirstReading);
+            DateTime last = StageTime(CaseStage.Dispatch);
+            if (received >= total) return last;
+            if (_photoGaps.Length == 0) return first + (last - first) * ((received - 1) / (double)(total - 1));
+            DateTime value = first.AddMinutes(_photoGaps.Take(received - 1).Sum());
+            return value < last ? value : last;
         }
 
         /// <summary>기록 당시 일시 value를 현재 언어의 날짜와 시각으로 반환한다.</summary>

@@ -17,6 +17,8 @@ namespace EyeMaze
         void Awake()
         {
             Loc.Init();
+            // 다른 프로그램을 보는 동안에도 게임과 소리가 이어지게 한다.
+            Application.runInBackground = true;
         }
 
         /// <summary>

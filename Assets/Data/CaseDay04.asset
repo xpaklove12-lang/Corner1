@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b82bcb973ae4c76ab374d370751061a, type: 3}
   m_Name: CaseDay04
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseDay
-  _number: 02-0115
+  _number: 02-0114
   _identity: {fileID: 11400000, guid: 72a5c09f3a774b2e970643218bfa8195, type: 2}
   _records: {fileID: 11400000, guid: 99e3fb54cdbf47feb861ba16d1206074, type: 2}
   _others: []
@@ -20,25 +20,28 @@ MonoBehaviour:
   _year: 2002
   _month: 1
   _day: 14
-  _hour: 9
+  _hour: 20
   _minute: 0
   _schedule:
     _firstReading:
       _dayOffset: 0
-      _hour: 9
+      _hour: 20
       _minute: 15
     _dispatch:
       _dayOffset: 0
-      _hour: 10
-      _minute: 0
+      _hour: 20
+      _minute: 34
     _discovery:
       _dayOffset: 0
-      _hour: 10
-      _minute: 30
+      _hour: 20
+      _minute: 56
     _autopsyReceived:
       _dayOffset: 0
-      _hour: 11
-      _minute: 0
+      _hour: 21
+      _minute: 27
+  _photoGaps: 0b000000
+  _endHour: 23
+  _endMinute: 45
   _clockNodes: []
   _date:
     m_TableReference:

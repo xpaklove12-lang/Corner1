@@ -1,9 +1,8 @@
 using System;
 
 using UnityEngine;
-using UnityEngine.Localization;
+using UnityEngine.EventSystems;
 
-using TMPro;
 
 namespace EyeMaze
 {
@@ -46,14 +45,7 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _silenceSeconds = 0.9f;
 
         [Header("건너뛰기 안내")]
-        [Tooltip("안내 전체. 처음에는 꺼 두고 Esc나 패드 B를 누르면 켠다")]
-        [SerializeField] private GameObject _hint;
-        [Tooltip("안내 글을 넣을 칸")]
-        [SerializeField] private TMP_Text _hintLabel;
-        [Tooltip("안내 글")]
-        [SerializeField] private LocalizedString _hintText;
-        [Tooltip("키를 뗀 뒤 안내가 남아 있는 시간(초)")]
-        [SerializeField, Min(0f)] private float _hintSeconds = 2f;
+        [SerializeField] private SkipIndicator _hint;
 
         private Phase _phase;
         // 지금 단계에 들어온 뒤 지난 시간
@@ -61,10 +53,11 @@ namespace EyeMaze
         // 건너뛴 순간의 진하기와 보이던 장. 장면을 보이기 전이면 장은 -1이다.
         private float _cutFrom;
         private int _frame;
-        private float _held;
-        private float _hintLeft;
         // 게임 창을 벗어난 시간
         private readonly AwayTime _awayTime = new AwayTime();
+        // 게임 창을 벗어나 있는지와 그래서 장면을 멈춰 두었는지 기억하는 값 추가
+        private bool _away;
+        private bool _paused;
         private Action _covered;
 
         /// <summary>마지막 말을 읽는 시간부터 다음 창이 다 드러날 때까지 참이다</summary>
@@ -80,10 +73,17 @@ namespace EyeMaze
         {
             if (_phase == Phase.Idle || OptionsWindow.BlocksInput) return;
             OptionsWindow.ConsumeEscape();
+            // 게임 창을 벗어난 동안에는 장면과 소리를 멈춰 두고 돌아오면 잇는다.
+            if (_away != _paused)
+            {
+                _paused = _away;
+                GameSound.Hold(_sound, _paused);
+            }
+            if (_away) return;
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             _time += dt;
-            if (_phase < Phase.Cut && ReadSkip(dt)) Enter(Phase.Cut);
+            if (_phase < Phase.Cut && _hint.ReadHold(dt, _skipHoldSeconds)) Enter(Phase.Cut);
             switch (_phase)
             {
                 case Phase.Read:
@@ -112,6 +112,9 @@ namespace EyeMaze
             }
         }
 
+        // 게임은 뒤에서도 흐르므로 창을 벗어났는지 따로 받아 장면만 멈춘다.
+        void OnApplicationFocus(bool focused) => _away = !focused;
+
         void OnApplicationPause(bool paused) => _awayTime.SetPaused(paused);
 
         void OnDisable()
@@ -129,12 +132,11 @@ namespace EyeMaze
         public void Play(string number, Action covered)
         {
             _covered = covered;
+            _paused = false;
             _screen.Write(number);
             _frame = -1;
-            _held = 0f;
             _awayTime.Clear();
-            _hintLeft = 0f;
-            _hintLabel.text = _hintText.GetLocalizedString();
+            _hint.Show();
             _group.alpha = 0f;
             Enter(Phase.Read);
         }
@@ -153,13 +155,13 @@ namespace EyeMaze
             else if (next == Phase.Cut)
             {
                 Cover(_cutSeconds);
-                _hint.SetActive(false);
+                _hint.gameObject.SetActive(false);
                 _cutFrom = _group.alpha;
                 GameSound.Stop(_sound);
             }
             else if (next == Phase.Return)
             {
-                _hint.SetActive(false);
+                _hint.gameObject.SetActive(false);
                 _screen.Hide();
                 _group.alpha = 1f;
                 Action covered = _covered;
@@ -168,10 +170,12 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>아래 UI의 클릭을 막고 방에 깔린 소리를 seconds초 동안 없앤다. _group의 클릭 막기와 깔린 소리의 크기를 바꾼다.</summary>
+        /// <summary>아래 UI의 클릭을 막고 선택을 풀며, 방에 깔린 소리를 seconds초 동안 없앤다. _group의 클릭 막기와 깔린 소리의 크기를 바꾼다.</summary>
         private void Cover(float seconds)
         {
             _group.blocksRaycasts = true;
+            // 뒤에 가려진 단추나 글 칸이 선택된 채 남아 Enter와 글자를 받지 않게 선택을 푼다.
+            EventSystem.current.SetSelectedGameObject(null);
             GameSound.HushLoops(0f, seconds);
         }
 
@@ -183,17 +187,5 @@ namespace EyeMaze
             _group.blocksRaycasts = false;
         }
 
-        /// <summary>
-        /// 장면을 건너뛸지 읽는다. Esc나 패드 B를 정해 둔 시간만큼 누르고 있으면 참이다.
-        /// dt와 _skipHoldSeconds를 사용하며, _held와 안내의 표시를 바꾼다.
-        /// </summary>
-        private bool ReadSkip(float dt)
-        {
-            bool holding = GameInputManager.SkipHeld;
-            _held = holding ? _held + dt : 0f;
-            _hintLeft = holding ? _hintSeconds : _hintLeft - dt;
-            _hint.SetActive(_hintLeft > 0f);
-            return _held >= _skipHoldSeconds;
-        }
     }
 }

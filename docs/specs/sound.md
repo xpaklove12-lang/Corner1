@@ -118,7 +118,7 @@ flowchart TD
 
 ### 장면의 그림과 소리가 함께 멈추고 이어짐 (SND-72)
 
-시신을 찾은 장면, 헛걸음 장면, 수사 제외 장면 도중에 게임 창을 벗어나면 그림과 소리가 함께 멈추고, 돌아오면 멈춘 자리에서 함께 이어진다.
+시신을 찾은 장면, 헛걸음 장면, 수사 제외 장면 도중에 게임 창을 벗어나면 그림과 소리가 함께 멈추고, 돌아오면 멈춘 자리에서 함께 이어진다. 그 밖의 화면에서는 게임 창을 벗어나도 소리가 이어져, 메신저 알림 소리를 듣고 돌아올 수 있다.
 
 - 건너뛰는 키는 인트로와 크레딧을 포함한 모든 장면에서 하나다. Esc나 게임패드 B를 1초 누르고 있을 때만 건너뛰고, 소리도 함께 멎는다.
 - 다른 키나 마우스를 눌러도 넘어가지 않는다. 전에 본 장면이어도 같다.
@@ -144,6 +144,7 @@ flowchart TD
 - 후보 검색이 사진 한 장의 대조를 시작할 때마다 짧은 전자음이 난다. 사진이 세 장이면 세 번 난다.
 - 마우스로 작은 사진을 고를 때는 이 전자음이 아니라 단추 소리가 난다.
 - 직업 조회가 끝나 직업이 모두 나오면 조회 완료 소리가 난다.
+- 실종자 검색을 누르면 조회 시작 소리가 난다. 결과가 멈추면 고를 사람이 있을 때 조회 완료 소리가, 없거나 너무 많을 때 조회 실패 소리가 난다.
 - 게임오버 창에서 "다시 하기"를 누르면 낮은 기계 확인음이 난다.
 
 ### 냉각 팬이 도는 소리 (SND-76)
@@ -264,7 +265,7 @@ flowchart TD
 | SND-72 | `AwayTime.DeltaTime`, `GameInputManager.SkipHeld` |
 | SND-73 | `SoundLoop.OfficePasser` |
 | SND-74 | `IrisDial.Tint`, 소리 설정의 `ScopeTint` 칸 |
-| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.TickMatch`의 `LookupDone` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
+| SND-75 | `PhotoInvestigation`의 `PhotoTurn` 신호, `IdentityWindow.Update`의 `LookupDone` 신호, `IdentityWindow.Search`와 `IdentityWindow.TickSearch`의 `LookupStart`, `LookupFail` 신호, `GameOverWindow.Retry`의 `GameOverRetry` 신호 |
 | SND-76 | `OptographerFans.Advance`, `GameSound.DriveLoop`, `SoundLoop.DeviceFan` |
 
 ### 메모

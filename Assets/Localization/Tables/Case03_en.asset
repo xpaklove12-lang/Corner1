@@ -18,36 +18,90 @@ MonoBehaviour:
   m_Metadata:
     m_Items: []
   m_TableData:
+  - m_Id: 6542196801016
+    m_Localized: Motorcycle shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801017
+    m_Localized: Hair salon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801018
+    m_Localized: Furniture workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801019
+    m_Localized: Furniture factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801100
+    m_Localized: Door factory
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801101
+    m_Localized: Stage set workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801102
+    m_Localized: Boiler dealership
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801103
+    m_Localized: Hanok site
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801104
+    m_Localized: Woodshop
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800212
-    m_Localized: "Two steaming cups"
+    m_Localized: Two steaming cups
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800213
-    m_Localized: "Two paper cups sit by a motionless carousel. Steam rises from both.\n\nTwo people may have been here recently. Look for the cups in other photographs."
+    m_Localized: 'Two paper cups sit by a motionless carousel. Steam rises from both.
+
+
+      Two
+      people may have been here recently. Look for the cups in other photographs.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800214
-    m_Localized: "Pots on the floor"
+    m_Localized: Pots on the floor
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800215
-    m_Localized: "A sunflower stands beside a broken pot. The view is close to the floor.\n\nThe victim may have crouched or fallen. What broke the pot remains unclear."
+    m_Localized: 'A sunflower stands beside a broken pot. The view is close to the
+      floor.
+
+
+      The victim may have crouched or fallen. What broke the pot remains
+      unclear.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800216
-    m_Localized: "The man by the bridge"
+    m_Localized: The man by the bridge
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800217
-    m_Localized: "A man sits with his back to a river bridge. Two paper cups are visible.\n\nHe may have sat opposite the victim. Compare the cups and the bridge with the other view."
+    m_Localized: 'A man sits with his back to a river bridge. Two paper cups are
+      visible.
+
+
+      He may have sat opposite the victim. Compare the cups and
+      the bridge with the other view.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800218
-    m_Localized: "Through broken glass"
+    m_Localized: Through broken glass
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800219
-    m_Localized: "The moon is clear through broken glass. The view angles upward.\n\nThe victim may have been looking up from below. Check for glass roofs or high windows."
+    m_Localized: 'The moon is clear through broken glass. The view angles upward.
+
+
+      The
+      victim may have been looking up from below. Check for glass roofs or high windows.'
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -63,7 +117,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010947
-    m_Localized: "Auto shop. Arm tattoo. Older sister reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010948
@@ -71,7 +125,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010949
-    m_Localized: "Construction. Out of town for work since Thursday. Coworker reported."
+    m_Localized: Went out of town for work Thursday. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010950
@@ -79,7 +133,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010951
-    m_Localized: "Door factory. Left index fingertip missing. Daughter reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010952
@@ -87,7 +141,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010953
-    m_Localized: "Motorcycle shop. Left ring fingertip missing. Older brother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010954
@@ -95,7 +149,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010955
-    m_Localized: "Stage set workshop. Out since Friday night. Friend reported."
+    m_Localized: Went out Friday night and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010956
@@ -103,7 +157,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010957
-    m_Localized: "Hair salon. Out since Saturday evening. Younger sister reported."
+    m_Localized: "Left-handed. Went out Saturday for evening plans and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010958
@@ -111,7 +165,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010959
-    m_Localized: "Hair salon. Burn scar on wrist. Mother reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010960
@@ -119,7 +173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010961
-    m_Localized: "Boiler dealership. Right middle fingertip missing. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010962
@@ -127,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010963
-    m_Localized: "Hair salon. Left work Saturday evening. Back tattoo. Coworker reported."
+    m_Localized: Left-handed. Left work Saturday evening. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010964
@@ -135,7 +189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010965
-    m_Localized: "Traditional house construction. Scar on forehead. Wife reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010966
@@ -143,8 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010967
-    m_Localized: Runs a hair salon. Left the shop at midday Friday. Older sister
-      reported.
+    m_Localized: Owns the shop. Left it at midday Friday and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010968
@@ -152,7 +205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010969
-    m_Localized: "Drives a company taxi. Shoulder tattoo. Father reported."
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010970
@@ -160,7 +213,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010971
-    m_Localized: "Woodshop. Left home Saturday evening. Right thumb tip missing. Wife reported."
+    m_Localized: Right-handed. Left home Saturday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010972
@@ -168,7 +221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010973
-    m_Localized: "Furniture workshop. Out since Saturday evening. Mother reported."
+    m_Localized: "Right-handed. Went out Saturday for evening plans and never came back."
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010974
@@ -176,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010975
-    m_Localized: Hair salon. Arm tattoo. Older brother reported.
+    m_Localized: Right-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010976
@@ -184,7 +237,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010977
-    m_Localized: "Runs a hair salon. Closed since Wednesday. Regular customer reported."
+    m_Localized: Owns the shop. It has been closed since Wednesday.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010978
@@ -192,7 +245,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010979
-    m_Localized: "Furniture factory. Right ring fingertip missing. Mother reported."
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010980
@@ -200,7 +253,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010981
-    m_Localized: "Runs a hair salon. Wrist tattoo. Husband reported."
+    m_Localized: Owns the shop.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010982
@@ -272,7 +325,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893184
-    m_Localized: "I called Yang Gihun's wife yesterday.\nShe says he went out after a call offering to return his lost wallet.\nAnother parcel came this morning. Two eyes."
+    m_Localized: 'I called Yang Gihun''s wife yesterday.
+
+      She says he went
+      out after a call offering to return his lost wallet.
+
+      Another parcel
+      came this evening. Two eyes.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893185
@@ -282,8 +341,8 @@ MonoBehaviour:
   - m_Id: 341576028893186
     m_Localized: 'That''s what we thought.
 
-      Forensics says the DNA doesn''t
-      match. Two people.'
+      Forensics says the blood types
+      don''t match. Two people.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893187
@@ -319,19 +378,25 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893193
-    m_Localized: 02-0113_Lens_01.opt
+    m_Localized: Lens 0113-A.opt
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893194
-    m_Localized: 02-0114_Lens_01.opt
+    m_Localized: Lens 0113-B.opt
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893195
-    m_Localized: 02-0113, 02-0114 / Dispatch
+    m_Localized: 02-0113-A, 02-0113-B / Dispatch
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893196
-    m_Localized: "Bodies found at {0}.\nTwo of them, buried side by side in one pit.\nForensics will send the findings for each body."
+    m_Localized: 'Bodies found at {0}.
+
+      Two of them, buried side by side in
+      one pit.
+
+      Forensics just finished examining both bodies. The findings
+      will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893197
@@ -340,8 +405,8 @@ MonoBehaviour:
       Subject   Assignment / [date]
 
 
-      Two
-      new cases have been assigned to you: 02-0113, 02-0114.
+      A
+      new case has been assigned to you: 02-0113-A, 02-0113-B.
 
       Reply to Kang
       Yeonsu in Messenger.
@@ -354,11 +419,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893199
-    m_Localized: 'The Crow / Special Unit   02-0113, 02-0114
+    m_Localized: 'The Crow / Special Unit   02-0113-A, 02-0113-B
 
 
-      Received   One
-      parcel at HQ, [date] [time]
+      Received  
+      One parcel at HQ, [date] [time]
 
       Contents   Two human eyes, from different
       people
@@ -393,7 +458,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893207
-    m_Localized: "We've finished examining the phone.\nIts memory is damaged, so we can't identify the number or subscriber.\nSome text messages were recovered. Sending them as a file."
+    m_Localized: 'We''ve finished examining the phone.
+
+      Its memory is damaged,
+      so we can''t identify the number or subscriber.
+
+      Some text messages were
+      recovered. Sending them as a file.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893209
@@ -401,11 +472,22 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893210
-    m_Localized: "Content<pos=5.6em>Flip phone x1\nState<pos=5.6em>Bent at the hinge, cracked screen, soil in gaps\nRemarks<pos=5.6em>Inoperable, memory partly damaged, some texts recovered"
+    m_Localized: 'Content<pos=5.6em>Flip phone x1
+
+      State<pos=5.6em>Bent at
+      the hinge, cracked screen, soil in gaps
+
+      Remarks<pos=5.6em>Inoperable,
+      memory partly damaged, some texts recovered'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893211
-    m_Localized: "Content<pos=5.6em>Serial number sticker, made 2001. 09\nState<pos=5.6em>Sticker scratched, number illegible\nRemarks<pos=5.6em>Subscriber cannot be identified"
+    m_Localized: 'Content<pos=5.6em>Serial number sticker, made 2001. 09
+
+      State<pos=5.6em>Sticker
+      scratched, number illegible
+
+      Remarks<pos=5.6em>Subscriber cannot be identified'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893227
@@ -413,15 +495,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893228
-    m_Localized: "Hand<indent=3em>Calluses, right palm</indent>"
+    m_Localized: Hand<indent=3em>Calluses, right palm</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893229
-    m_Localized: "Mark<indent=3em>Left little fingertip missing</indent>"
+    m_Localized: Mark<indent=3em>Left little fingertip missing</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893230
-    m_Localized: "Note<indent=3em>Sawdust under nails</indent>"
+    m_Localized: Note<indent=3em>Sawdust under nails</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893232
@@ -429,15 +511,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893233
-    m_Localized: "Hand<indent=3em>Calluses, left thumb and ring finger</indent>"
+    m_Localized: Hand<indent=3em>Calluses, left thumb and ring finger</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893234
-    m_Localized: "Mark<indent=3em>Star tattoo, right ankle</indent>"
+    m_Localized: Mark<indent=3em>Star tattoo, right ankle</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893235
-    m_Localized: "Note<indent=3em>Hair dye on fingertips</indent>"
+    m_Localized: Note<indent=3em>Hair dye on fingertips</indent>
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893237
@@ -449,31 +531,43 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893240
-    m_Localized: "In front of a still carousel, steam rises from two paper cups.\nThe victim seems to have been sitting across from someone, talking."
+    m_Localized: 'In front of a still carousel, steam rises from two paper cups.
+
+      The
+      victim seems to have been sitting across from someone, talking.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
-    m_Localized: "A broken pot and a pot holding a sunflower lie on the ground.\nWith the view this close to the ground, the victim seems to have collapsed there."
+    m_Localized: 'A broken pot and a pot holding a sunflower lie on the ground.
+
+      With
+      the view this close to the ground, the victim seems to have collapsed there.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893244
-    m_Localized: "A man sits with his back to the bridge over the river.\nTwo paper cups. The victim seems to have been talking with him."
+    m_Localized: 'A man sits with his back to the bridge over the river.
+
+      Two
+      paper cups. The victim seems to have been talking with him.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
-    m_Localized: "The moon shows clearly through the broken glass.\nLate at night, why was the victim staring at the moon?"
+    m_Localized: 'The moon shows clearly through the broken glass.
+
+      Late at
+      night, why was the victim staring at the moon?'
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304
-    m_Localized: "Phone Report.rpt"
+    m_Localized: Phone Report.rpt
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553216
-    m_Localized: "Phone Messages.txt"
+    m_Localized: Phone Messages.txt
     m_Metadata:
       m_Items: []
   - m_Id: 350316572553217
-    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=110>My Love\u2665\n\n1. 11. 18:55<pos=110>Received<indent=180>What are you doing? Why aren't you answering?</indent>\n1. 11. 19:20<pos=110>Sent<indent=180>Sorry :( The saw was so loud I missed the alert</indent>\n1. 11. 19:22<pos=110>Received<indent=180>-_-</indent>\n1. 12. 12:20<pos=110>Sent<indent=180>Got the tickets. The 5:40 one</indent>\n1. 12. 12:24<pos=110>Received<indent=180>Great. I'll finish this client's color, get ready and head over.</indent>\n1. 12. 15:48<pos=110>Sent<indent=180>Heading out now</indent>\n1. 12. 15:51<pos=110>Received<indent=180>No rush. The hair dye won't come off my hands :(</indent>\n1. 12. 22:12<pos=110>Received<indent=180>Where did you go? You said just one call</indent>\n1. 12. 22:25<pos=110>Received<indent=180>Where are you.. I'm cold..</indent>\n1. 12. 22:31<pos=110>Sent<indent=180>Come to the greenhouse.</indent>\n1. 12. 22:33<pos=110>Received<indent=180>The greenhouse? Why did you go there? What are you doing? Come back here.</indent>\n1. 12. 23:36<pos=110>Received<indent=180>Let's talk. I'll come to you.</indent>"
+    m_Localized: "[Forensics]   Recovered phone messages\n\nContact<pos=132>My Love\u2665\n\n1. 11. 18:55<pos=132>Received<indent=242>What are you doing? Why aren't you answering?</indent>\n1. 11. 19:20<pos=132>Sent<indent=242>Sorry :( The saw was so loud I missed the alert</indent>\n1. 11. 19:22<pos=132>Received<indent=242>-_-</indent>\n1. 12. 12:20<pos=132>Sent<indent=242>Got the tickets. The 5:40 one</indent>\n1. 12. 12:24<pos=132>Received<indent=242>Great. I'll finish this client's color, get ready and head over.</indent>\n1. 12. 15:48<pos=132>Sent<indent=242>Heading out now. A customer's chair design was tricky, so I'm running a little late.</indent>\n1. 12. 15:51<pos=132>Received<indent=242>No rush. The dye won't come off my hands either, still scrubbing :(</indent>\n1. 12. 22:12<pos=132>Received<indent=242>Where did you go? You said just one call</indent>\n1. 12. 22:25<pos=132>Received<indent=242>Where are you.. I'm cold..</indent>\n1. 12. 22:31<pos=132>Sent<indent=242>Come to the greenhouse.</indent>\n1. 12. 22:33<pos=132>Received<indent=242>The greenhouse? Why did you go there? What are you doing? Come back here.</indent>\n1. 12. 23:36<pos=132>Received<indent=242>Let's talk. I'll come to you.</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 367256657571840

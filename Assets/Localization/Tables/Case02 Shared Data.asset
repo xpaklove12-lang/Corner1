@@ -15,6 +15,38 @@ MonoBehaviour:
   m_TableCollectionName: Case02
   m_TableCollectionNameGuidString: 4f41a4536f374bdfa76f018acc6505df
   m_Entries:
+  - m_Id: 6542196801008
+    m_Key: workplace.donghaeBus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801009
+    m_Key: workplace.dongjinBus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801010
+    m_Key: workplace.taxiCompany
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801011
+    m_Key: workplace.privateTaxi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801012
+    m_Key: workplace.apartments
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801013
+    m_Key: workplace.hwabongTransit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801014
+    m_Key: workplace.warehouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196801015
+    m_Key: workplace.hanilBus
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800206
     m_Key: case02.report.192128703377408.title
     m_Metadata:
@@ -377,6 +409,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904146
     m_Key: day2.caseclue.case_lock.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433904147
+    m_Key: day2.case.operation.found
     m_Metadata:
       m_Items: []
   m_Metadata:

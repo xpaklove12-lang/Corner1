@@ -15,6 +15,42 @@ MonoBehaviour:
   m_TableCollectionName: Desktop
   m_TableCollectionNameGuidString: 5247396fa4ea4a55abfb8fdf69d2e9d1
   m_Entries:
+  - m_Id: 6542196900128
+    m_Key: "roster.attempts"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900127
+    m_Key: "roster.details"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900120
+    m_Key: roster.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900121
+    m_Key: roster.columns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900122
+    m_Key: roster.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900123
+    m_Key: roster.exclude
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900124
+    m_Key: roster.restore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900125
+    m_Key: roster.report
+    m_Metadata:
+      m_Items: []
+  - m_Id: 6542196900126
+    m_Key: roster.guide
+    m_Metadata:
+      m_Items: []
   - m_Id: 6542196800130
     m_Key: "evidence.restoring"
     m_Metadata:
@@ -885,6 +921,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613200000000022
     m_Key: case.wanted.differs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000023
+    m_Key: "case.map.full"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000024
+    m_Key: "case.map.focus"
     m_Metadata:
       m_Items: []
   m_Metadata:

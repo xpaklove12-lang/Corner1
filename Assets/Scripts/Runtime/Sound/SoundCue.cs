@@ -204,5 +204,7 @@ namespace EyeMaze
         IdentityPress,
         /// <summary>신원 확인 창: 신원 확정을 눌렀는데 틀렸다. 누르는 소리와 겹치지 않게 조금 뒤에 난다</summary>
         IdentityWrong,
+        /// <summary>로고 화면: 글자가 내려앉고 로고 둘이 차례로 나오는 동안의 소리. 영상의 첫 장과 함께 시작한다</summary>
+        LogoScreen,
     }
 }

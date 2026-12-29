@@ -1,5 +1,6 @@
 using System.Collections;
 
+using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 using UnityEngine;
@@ -57,6 +58,8 @@ namespace EyeMaze
         {
             if (_cover.blocksRaycasts) return;
             _cover.blocksRaycasts = true;
+            // 뒤에 가려진 단추나 글 칸이 선택된 채 남아 Enter와 글자를 받지 않게 선택을 푼다.
+            EventSystem.current.SetSelectedGameObject(null);
             StartCoroutine(Leave());
         }
 
