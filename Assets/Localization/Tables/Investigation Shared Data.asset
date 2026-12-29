@@ -464,6 +464,34 @@ MonoBehaviour:
     m_Key: case.roster.trait.tattoo
     m_Metadata:
       m_Items: []
+  - m_Id: 1799639860621312
+    m_Key: case.roster.trait.leftArmScald
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175744
+    m_Key: case.roster.trait.rightArmScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175745
+    m_Key: case.roster.trait.leftArmScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175746
+    m_Key: case.roster.trait.armStoveBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175747
+    m_Key: case.roster.trait.neckScarTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175748
+    m_Key: case.roster.trait.thumbAndHandScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175749
+    m_Key: case.roster.trait.kneeScar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

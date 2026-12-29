@@ -262,7 +262,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573316
-    m_Localized: Drives a refrigerated truck.
+    m_Localized: Left to pick up a load, but the client says he never came.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573317
@@ -270,7 +270,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573318
-    m_Localized: Not married.
+    m_Localized: Missed work without notice. Lives alone, and no one was home.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573319
@@ -278,7 +278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: Has trouble sitting for long since back surgery.
+    m_Localized: Was not there when I brought the lunch he had left at home.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -286,7 +286,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573322
-    m_Localized: "\u2014"
+    m_Localized: Only his taxi was found, parked by the road.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573323
@@ -294,7 +294,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573324
-    m_Localized: "\u2014"
+    m_Localized: Has not answered the phone for three days.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573325
@@ -302,7 +302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: Left-handed.
+    m_Localized: No one has seen him since he finished the last run.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -310,7 +310,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: Right-handed. Raising a 9-year-old daughter.
+    m_Localized: Called his 9-year-old daughter to say he was on his way home. No
+      word since.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -318,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573332
-    m_Localized: "\u2014"
+    m_Localized: Left for a night shift but never showed up for work.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573333
@@ -326,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: Right-handed. Lives with his wife.
+    m_Localized: I had dinner waiting, but he did not come home all night.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -334,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573336
-    m_Localized: "\u2014"
+    m_Localized: Said he would come to his father's memorial rite but never did.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573337
@@ -342,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: Had left knee surgery after slipping on ice.
+    m_Localized: Went out without his phone and has not come back.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -350,7 +351,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573340
-    m_Localized: Close to retirement.
+    m_Localized: Went for a walk on Friday evening and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573341
@@ -358,7 +359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573342
-    m_Localized: "\u2014"
+    m_Localized: Said she was visiting her parents, but they say she never came.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573343
@@ -366,7 +367,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573344
-    m_Localized: Drives a moving truck.
+    m_Localized: Left for a moving job. No contact for two days.
     m_Metadata:
       m_Items: []
   - m_Id: 195770558820352
@@ -532,7 +533,16 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904147
-    m_Localized: "Body found at {0}.\nIt was hidden in the cargo box of an abandoned truck, wrapped in plastic.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: 'Body found at {0}.
+
+      It was hidden in the cargo box of an
+      abandoned truck, wrapped in plastic.
+
+      Both eyes are missing from the
+      body.
+
+      Forensics just finished the examination. The findings will follow
+      shortly.'
     m_Metadata:
       m_Items: []
   references:

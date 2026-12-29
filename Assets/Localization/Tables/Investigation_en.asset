@@ -474,6 +474,35 @@ MonoBehaviour:
     m_Localized: Has a tattoo.
     m_Metadata:
       m_Items: []
+  - m_Id: 1799639860621312
+    m_Localized: Has a scar on the left arm from boiling water.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175744
+    m_Localized: Has a scar on the right arm from an accident.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175745
+    m_Localized: Has an old scar on the left arm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175746
+    m_Localized: Has a scar on the arm from a stove burn.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175747
+    m_Localized: Has a scar and a tattoo on the neck.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175748
+    m_Localized: Missing the tip of the left thumb. Has a scar on the back of the
+      hand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175749
+    m_Localized: Has a scar on the knee.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
