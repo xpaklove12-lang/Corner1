@@ -30,7 +30,7 @@ namespace EyeMaze
             [SerializeField] private LocalizedString _note;
             [Tooltip("실종 신고를 한 사람")]
             [SerializeField] private LocalizedString _reporter;
-            [Tooltip("특이사항에 적는, 위치까지 적은 특징. 비우면 아래 특징 번호의 이름이 나온다")]
+            [Tooltip("특이사항에 문장으로 적는 특징이나 다친 일. 비우면 아래 특징 번호의 이름이 나온다")]
             [SerializeField] private LocalizedString _trait;
             [SerializeField, Min(1)] private int _age;
             [Tooltip("직업 문구 key. 명단에 적힌 직업이 신원 확인 창의 직업 버튼이 된다")]
@@ -246,7 +246,7 @@ namespace EyeMaze
             string trait = !record.Trait.IsEmpty ? record.Trait.GetLocalizedString() :
                 record.Feature != NONE ? _features[record.Feature].GetLocalizedString() : "";
             if (hand.Length == 0) return trait.Length == 0 ? NO_TRAIT : trait;
-            return trait.Length == 0 ? hand : $"{hand}  ·  {trait}";
+            return trait.Length == 0 ? hand : $"{hand} {trait}";
         }
 
         /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>

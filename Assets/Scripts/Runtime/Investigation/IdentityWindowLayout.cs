@@ -1,3 +1,5 @@
+using System;
+
 using UnityEngine;
 
 using TMPro;
@@ -9,6 +11,8 @@ namespace EyeMaze
     {
         private const float LABEL_WIDTH = 90f;
         private const float CHOICE_LEFT = 18f + LABEL_WIDTH + 6f;
+        // 신고 기록의 항목 이름 한 줄 간격
+        private const float ROW_HEIGHT = 28f;
 
         [Header("창")]
         [SerializeField] private IdentityWindow _window;
@@ -157,16 +161,29 @@ namespace EyeMaze
             SetRect(_divider, 20f, top, width - 22f, 1f);
             top += 8f;
             float labelWidth = Mathf.Max(104f, Mathf.Ceil(_labels.preferredWidth));
-            SetRect(_labels.rectTransform, 20f, top, labelWidth, 112f);
+            float first = top;
             float inset = stacked || string.IsNullOrEmpty(_labels.text) ? 12f : 11f + labelWidth + 10f;
             float textWidth = width - inset - 10f;
-            foreach (TMP_Text value in _details)
+            // 지난 배치에서 넣은 빈 줄은 빼고 다시 센다.
+            string[] names = _labels.text.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < _details.Length; i++)
             {
+                TMP_Text value = _details[i];
                 if (string.IsNullOrEmpty(value.text)) continue;
-                float height = TextHeight(value, textWidth, 28f);
+                float height = TextHeight(value, textWidth, ROW_HEIGHT);
+                if (i < names.Length - 1)
+                {
+                    // 값이 여러 줄이면 이름에도 빈 줄을 넣어 다음 항목이 같은 높이에서 시작하게 한다.
+                    int lines = Mathf.CeilToInt(height / ROW_HEIGHT);
+                    height = lines * ROW_HEIGHT;
+                    names[i] += new string('\n', lines - 1);
+                }
                 SetRect(value.rectTransform, 9f + inset, top, textWidth, height);
                 top += height;
             }
+            if (_labels.text.Length > 0) _labels.text = string.Join("\n", names);
+            // 칸이 줄 수보다 낮으면 글자가 자동으로 작아지므로 값의 전체 높이만큼 늘린다.
+            SetRect(_labels.rectTransform, 20f, first, labelWidth, Mathf.Max(names.Length * ROW_HEIGHT, top - first));
             top += 8f;
             SetRect(_reportPaper, 9f, start, width, top - start);
             return top + 7f;

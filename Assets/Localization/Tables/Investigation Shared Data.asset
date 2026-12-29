@@ -452,6 +452,18 @@ MonoBehaviour:
     m_Key: case.roster.trait.wristSurgery
     m_Metadata:
       m_Items: []
+  - m_Id: 1792770735714304
+    m_Key: case.roster.trait.scar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074432
+    m_Key: case.roster.trait.finger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074433
+    m_Key: case.roster.trait.tattoo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

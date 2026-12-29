@@ -697,9 +697,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074432
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -933,9 +933,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074433
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -992,9 +992,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074433
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -1464,9 +1464,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074432
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -1641,9 +1641,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074432
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
@@ -1759,9 +1759,9 @@ MonoBehaviour:
       m_LocalVariables: []
     _trait:
       m_TableReference:
-        m_TableCollectionName: 
+        m_TableCollectionName: GUID:ef433d8f5bde4578af08bddad9247b3a
       m_TableEntryReference:
-        m_KeyId: 0
+        m_KeyId: 1792770765074433
         m_Key: 
       m_FallbackState: 0
       m_WaitForCompletion: 0
