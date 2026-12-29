@@ -30,6 +30,9 @@ flowchart TD
     S --> I[신원 확정 CASE-11]
     I -->|틀림| S
     I -->|맞음| E[사건 기록에 이름 기록]
+    E -->|다른 피해자가 남음| S
+    E -->|오늘 업무 마치기| N[게시판에 이름 적기 CASE-51]
+    N -->|다음 날| A
 ```
 
 ## 기능
@@ -208,7 +211,8 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
-- 신원을 확정하면 결과를 잠시 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다. 틀리면 창을 닫지 않는다.
+- 신원을 확정하면 사건 번호와 날짜가 적힌 “신원 기록표”에 이름이 한 글자씩 나타난다. 붉은 “확인” 도장이 찍힐 때 짧은 확인음이 난다. 틀리면 기록표가 뜨지 않고 기존 창이 남는다.
+- 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
 - 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
 
 ### 실종자 조회 (CASE-13)
@@ -380,6 +384,15 @@ flowchart TD
 - 이름을 확정한 사람은 다른 눈의 검색 결과에 "신원 확인됨"으로 나오고 고를 수 없다. 이미 골라 뒀다면 선택도 풀린다.
 - 모든 눈의 이름을 확정해야 "오늘 업무 마치기"가 나온다.
 
+### 게시판에 이름 남기기 (CASE-51)
+
+하루를 시작하면 수사실 게시판에 오늘의 “신원 미상” 카드와 앞선 날에 이름을 찾은 카드가 걸려 있다. 이어하기로 들어와도 지난 이름이 보인다.
+
+- “오늘 업무 마치기”를 누르면 마지막으로 신원을 확인한 사람의 카드가 가까이 보인다. 연필 소리와 함께 “신원 미상”에 줄을 긋고 아래에 이름을 적는다.
+- 두 사람을 맡은 날에는 먼저 찾은 이름이 이미 적혀 있다. 그 뒤에 다른 사건을 열어 봐도 마지막에 확정한 이름을 적는다.
+- 이름을 잠시 보여 준 뒤 스탠드가 꺼진다. 화면이 완전히 어두워지면 다음 날을 저장한다. 검은 화면에 글자는 나타나지 않고 곧바로 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
+- 업무 종료는 다음 날이 있을 때만 가능하다. 수배 전단이 있는 날에는 보고를 마쳐야 한다.
+
 ### 수사할 눈 바꾸기 (CASE-31)
 
 눈이 둘 이상인 날에는 사진 창, 실종자 조회 창, 기록 열람의 위쪽과 옵토그래퍼 렌즈 아래에 눈을 고르는 탭이 나온다. 메신저에는 탭을 두지 않고 수정체 파일을 열면 해당 눈으로 전환한다.
@@ -426,6 +439,8 @@ flowchart TD
 
 ### 구성
 
+- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 신원 확정과 게시판에서 함께 쓴다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간, [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)에서 카드 위치, 근접 구도와 필기 시간을 조절한다. 수사실의 SM_Board_1 아래에 게시판을 놓고 착석 카메라와 조명을 연결한다.
+
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 네 사건은 2002년 1월 11일부터 하루씩 이어지고 모두 해가 진 뒤인 20:00에 시작한다. 단계의 시각은 판독과 출동에 걸리는 시간만 더한 값이고, 게임에서는 플레이한 시간이 더해져 더 늦어진다. 첫 판독, 파견, 시신 발견, 검안 정보 수신은 1일차가 20:12, 20:33, 20:57, 21:20, 2일차가 20:09, 20:31, 21:02, 21:29, 3일차가 20:10, 20:32, 20:59, 21:38, 4일차가 20:15, 20:34, 20:56, 21:27이다. 시작에서 첫 판독까지가 첫 사진에 걸리는 시간이고, 가운데 사진에 걸리는 시간도 같은 곳에 적는다. 비우면 고르게 나눈다. 파견에서 시신 발견까지가 헛걸음 한 번에, 파견에서 검안 정보 수신까지가 시신을 찾은 출동에 걸리는 시간이다. 하루에 고를 수 있는 후보의 영상은 모두 밤이어야 한다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
 
@@ -456,6 +471,8 @@ flowchart TD
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
+
+- 게시판의 카드 칸은 피해자 수만큼 둔다. 현재는 1일차, 2일차, 3일차 A와 B, 4일차 순서로 다섯 칸이다. 같은 날의 확정 순서는 카드 위치를 바꾸지 않는다. 지난 이름은 저장된 날짜와 사건의 정답에서 읽는다.
 
 - 하루의 가장 늦은 끝은 `CaseDay`에 적고 1일차부터 23:43, 23:46, 23:49, 23:45다. 시계는 그 시각에서 남은 판독과 출동에 걸릴 시간, 헛걸음 한 번, 뒤에 남은 일마다 10분(`EvidenceReader`)을 뺀 시각에 멈춘다. 이 값들을 바꾸면 첫 사진 앞에서 멈추는 시각이 너무 이르지 않은지 확인한다.
 - 메신저에 시각을 적는 간격(5분)은 `CaseMessenger`, 글자 크기와 색, 위아래 여백은 `CaseChatLog`, 옆의 선은 `메신저창.prefab`의 "시각 옆 선"에서 정한다.
@@ -498,7 +515,8 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `CaseNameCard.ShowConfirmation`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-51 | `DayTransition.Begin`, `CaseBoard.Record`, `CaseBoard.Focus`, `CaseNameCard.Write`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |

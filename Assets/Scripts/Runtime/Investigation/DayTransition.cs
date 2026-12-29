@@ -1,33 +1,33 @@
 using System.Collections;
 
-using UnityEngine.EventSystems;
-using UnityEngine.Localization;
-using UnityEngine.SceneManagement;
 using UnityEngine;
-
-using TMPro;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>하루를 마치면 화면을 어둡게 하고 다음 날짜를 보여 준 뒤 수사실을 다음 날로 다시 연다. 제목 화면에서 들어올 때도 검은 화면에서 서서히 밝힌다.</summary>
-    // 다른 조작보다 먼저 실행해 화면이 바뀌는 동안의 키 입력을 막는다.
+    /// <summary>신원 확인 결과를 보여 주고, 업무 종료 시 게시판에 이름을 남긴 뒤 다음 날의 수사실을 연다.</summary>
     [DefaultExecutionOrder(-100)]
     public sealed class DayTransition : MonoBehaviour
     {
-        // 앞 날이나 제목 화면에서 검은 화면으로 넘어왔는지. 새로 열린 씬이 읽고 끈다.
         private static bool _arriving;
 
         [Header("화면")]
         [SerializeField] private CaseCalendar _calendar;
-        [Tooltip("화면 전체를 덮는 검은 그림")]
+        [SerializeField] private CaseBoard _board;
         [SerializeField] private CanvasGroup _cover;
-        [SerializeField] private TMP_Text _date;
+        [SerializeField] private Image _shade;
+        [SerializeField] private CaseNameCard _confirmation;
+        [SerializeField, Range(0f, 1f)] private float _dim = .58f;
 
-        [Header("연출 시간")]
-        [SerializeField, Min(0.01f)] private float _darkSeconds = 0.9f;
-        [SerializeField, Min(0.01f)] private float _dateFadeSeconds = 0.6f;
-        [SerializeField, Min(0f)] private float _dateHoldSeconds = 1.6f;
-        [SerializeField, Min(0.01f)] private float _brightSeconds = 1.2f;
+        [Header("하루 전환")]
+        [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
+        [SerializeField, Min(.01f)] private float _focusSeconds = .68f;
+        [SerializeField, Min(0f)] private float _nameHoldSeconds = 1.15f;
+        [SerializeField, Min(.01f)] private float _darkSeconds = .9f;
+        [SerializeField, Min(.01f)] private float _brightSeconds = 1.2f;
+        [SerializeField, Range(0f, 1f)] private float _switchVolume = .55f;
 
         /// <summary>에디터에서 재생할 때마다 넘어온 표시를 끈다.</summary>
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -35,17 +35,17 @@ namespace EyeMaze
 
         void Awake()
         {
-            _arriving |= SceneTransition.ConsumeArrival(out _);
-            _date.alpha = 0f;
-            _cover.alpha = _arriving ? 1f : 0f;
-            _cover.blocksRaycasts = _arriving;
+            bool entering = SceneTransition.ConsumeArrival(out _) || _arriving;
+            _confirmation.gameObject.SetActive(false);
+            _cover.alpha = entering ? 1f : 0f;
+            _cover.blocksRaycasts = entering;
         }
 
         void Start()
         {
-            if (!_arriving) return;
+            if (!_cover.blocksRaycasts) return;
+            StartCoroutine(Arrive(_arriving));
             _arriving = false;
-            StartCoroutine(Arrive());
         }
 
         void Update()
@@ -53,61 +53,90 @@ namespace EyeMaze
             if (_cover.blocksRaycasts) OptionsWindow.ConsumeEscape();
         }
 
-        /// <summary>오늘 일을 마치고 다음 날로 넘어가기 시작한다. 이미 넘어가는 중이면 아무것도 하지 않는다.</summary>
-        internal void Begin()
+        /// <summary>전환 화면이 입력을 받게 하고 선택된 단추와 이번 프레임의 단축키를 해제한다.</summary>
+        private void LockInput()
         {
-            if (_cover.blocksRaycasts) return;
             _cover.blocksRaycasts = true;
-            // 뒤에 가려진 단추나 글 칸이 선택된 채 남아 Enter와 글자를 받지 않게 선택을 푼다.
+            OptionsWindow.ConsumeEscape();
             EventSystem.current.SetSelectedGameObject(null);
-            StartCoroutine(Leave());
         }
 
-        /// <summary>화면을 어둡게 하면서 방 소리를 없애고, 오늘을 다음 날로 넘긴 뒤, 날짜를 보여 주고 지금 씬을 다시 부른다.</summary>
-        private IEnumerator Leave()
+        /// <summary>사건 day의 이름과 도장을 seconds 동안 보여 주고, allConfirmed에 따라 게시판에 남길 이름을 정한다.</summary>
+        internal IEnumerator Confirm(CaseDay day, bool allConfirmed, float seconds)
         {
-            // 어두워지는 동안 방 소리를 없앤다. 다음 날 씬이 열리면 새로 깔린 소리가 서서히 올라온다.
-            GameSound.HushLoops(0f, _darkSeconds);
-            for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / _darkSeconds)
+            LockInput();
+            _board.Record(day, allConfirmed);
+            Color shade = _shade.color;
+            _shade.color = new Color(shade.r, shade.g, shade.b, _dim);
+            _confirmation.gameObject.SetActive(true);
+            _confirmation.Show(day, true);
+            _confirmation.ShowConfirmation(0f);
+            for (float time = 0f; time < seconds; time += PauseClock.DeltaTime)
             {
-                _cover.alpha = t;
+                float t = time / seconds;
+                _cover.alpha = Mathf.SmoothStep(0f, 1f, t / .1f) * Mathf.SmoothStep(0f, 1f, (1f - t) / .12f);
+                _confirmation.ShowConfirmation(t);
                 yield return null;
             }
-            _cover.alpha = 1f;
-            _calendar.Advance();
-            // 플래그는 씬을 다시 불러도 남으므로 전날 것을 지운다.
-            Flags.ResetAll();
-            _date.text = _calendar.Today.TimeAt(CaseStage.Start).Date;
-            yield return FadeDate(0f, 1f);
-            yield return new WaitForSecondsRealtime(_dateHoldSeconds);
-            yield return FadeDate(1f, 0f);
-            _arriving = true;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        }
-
-        /// <summary>새로 열린 수사실을 어둠에서 밝히고 조작을 허용한다.</summary>
-        private IEnumerator Arrive()
-        {
-            // 씬을 불러오느라 길어진 첫 프레임의 시간이 밝아지는 연출을 건너뛰지 않게 한 프레임 쉰다.
-            yield return null;
-            for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / _brightSeconds)
-            {
-                _cover.alpha = 1f - t;
-                yield return null;
-            }
+            _confirmation.gameObject.SetActive(false);
+            _shade.color = shade;
             _cover.alpha = 0f;
             _cover.blocksRaycasts = false;
         }
 
-        /// <summary>날짜 글의 투명도를 from에서 to로 바꾼다.</summary>
-        private IEnumerator FadeDate(float from, float to)
+        /// <summary>업무 종료를 한 번만 받아 게시판으로 시점을 옮기고 다음 날로 넘어간다.</summary>
+        internal void Begin()
         {
-            for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime / _dateFadeSeconds)
+            if (_cover.blocksRaycasts) return;
+            LockInput();
+            StartCoroutine(Leave());
+        }
+
+        /// <summary>마지막 이름을 고쳐 쓰고 조명을 끈다. 암전 뒤에만 달력과 저장을 넘기고 수사실을 다시 연다.</summary>
+        private IEnumerator Leave()
+        {
+            // 책상과 게시판 사이의 장애물을 통과하는 모습은 암전으로 가린다.
+            yield return Fade(0f, 1f, _cutSeconds);
+            for (float t = 0f; t < 1f; t += PauseClock.DeltaTime / _focusSeconds)
             {
-                _date.alpha = Mathf.Lerp(from, to, t);
+                _board.Focus(t);
+                _cover.alpha = Mathf.SmoothStep(1f, 0f, t * 2f);
                 yield return null;
             }
-            _date.alpha = to;
+            _board.Focus(1f);
+            _cover.alpha = 0f;
+            yield return _board.WriteName();
+            for (float t = 0f; t < _nameHoldSeconds; t += PauseClock.DeltaTime) yield return null;
+
+            _board.LightsOut();
+            GameSound.Play(SoundCue.ScopeReset, _switchVolume);
+            GameSound.HushLoops(0f, _darkSeconds);
+            yield return Fade(.62f, 1f, _darkSeconds);
+            yield return null;
+            _calendar.Advance();
+            Flags.ResetAll();
+            _arriving = true;
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }
+
+        /// <summary>새 수사실을 밝히고 조작을 허용한다. nextDay이면 스탠드 소리와 함께 책상을 빠르게 드러낸다.</summary>
+        private IEnumerator Arrive(bool nextDay)
+        {
+            yield return null;
+            if (nextDay) GameSound.Play(SoundCue.ScopeReset, _switchVolume);
+            yield return Fade(1f, 0f, nextDay ? _cutSeconds : _brightSeconds);
+            _cover.blocksRaycasts = false;
+        }
+
+        /// <summary>화면 가림막의 불투명도를 seconds 동안 from에서 to까지 바꾼다.</summary>
+        private IEnumerator Fade(float from, float to, float seconds)
+        {
+            for (float t = 0f; t < 1f; t += PauseClock.DeltaTime / seconds)
+            {
+                _cover.alpha = Mathf.Lerp(from, to, t);
+                yield return null;
+            }
+            _cover.alpha = to;
         }
     }
 }

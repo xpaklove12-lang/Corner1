@@ -684,16 +684,16 @@ namespace EyeMaze
             if (_mapWindow.IsOpen) Hide(_mapWindow, true);
         }
 
-        /// <summary>현재 사건의 신원 확정 결과를 잠시 표시한다. allConfirmed가 참이면 공용 자료와 조회 창도 닫도록 예약한다.</summary>
-        internal void CompleteIdentity(bool allConfirmed)
+        /// <summary>전환 화면 transition으로 현재 사건의 이름을 보여 주고 allConfirmed에 맞게 닫을 자료를 정한다.</summary>
+        internal void CompleteIdentity(DayTransition transition, bool allConfirmed)
         {
-            StartCoroutine(CloseIdentityAfterResult(Day, allConfirmed));
+            StartCoroutine(CloseIdentityAfterResult(transition, Day, allConfirmed));
         }
 
-        /// <summary>확정한 사건 day의 대조 자료를 닫는다. allConfirmed이면 남은 검안서와 공용 소지품도 닫고 업무 종료가 가능하면 작업 표시줄에 표시한다.</summary>
-        private IEnumerator CloseIdentityAfterResult(CaseDay day, bool allConfirmed)
+        /// <summary>transition이 사건 day의 결과를 다 보여 주면 대조 자료를 닫는다. allConfirmed이면 수배 전단 연락이나 업무 종료를 준비한다.</summary>
+        private IEnumerator CloseIdentityAfterResult(DayTransition transition, CaseDay day, bool allConfirmed)
         {
-            yield return new WaitForSecondsRealtime(_identityResultSeconds);
+            yield return transition.Confirm(day, allConfirmed, _identityResultSeconds);
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.AUTOPSY && (allConfirmed || pad.File.Case == day))
                     Hide(pad.Window, true);
@@ -704,6 +704,7 @@ namespace EyeMaze
 
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
+            _messenger.OfferWanted();
             _taskbar.FinishDay.gameObject.SetActive(_identity.DayOver);
         }
 

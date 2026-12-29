@@ -397,9 +397,7 @@ namespace EyeMaze
                 return;
             }
             if (!Confirmed) return;
-            bool allConfirmed = AllConfirmed();
-            _desktop.CompleteIdentity(allConfirmed);
-            if (allConfirmed) _messenger.OfferWanted();
+            _desktop.CompleteIdentity(_dayTransition, AllConfirmed());
         }
 
         /// <summary>해당 피해자의 오답과 선택을 비우고 확보한 자료와 직접 제외한 표시를 유지해 조회를 다시 연다.</summary>
@@ -412,8 +410,11 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
-        public void FinishDay() => _dayTransition.Begin();
+        /// <summary>오늘의 신원 확인과 필요한 보고가 끝났을 때만 업무 종료 연출을 시작한다.</summary>
+        public void FinishDay()
+        {
+            if (DayOver) _dayTransition.Begin();
+        }
 
         /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()

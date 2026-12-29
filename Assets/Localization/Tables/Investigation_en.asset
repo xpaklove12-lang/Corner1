@@ -528,6 +528,22 @@ MonoBehaviour:
     m_Localized: Has a scar on the eyebrow.
     m_Metadata:
       m_Items: []
+  - m_Id: 1801335521259521
+    m_Localized: Identity Record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259522
+    m_Localized: Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259523
+    m_Localized: Unidentified
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259524
+    m_Localized: VERIFIED
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
