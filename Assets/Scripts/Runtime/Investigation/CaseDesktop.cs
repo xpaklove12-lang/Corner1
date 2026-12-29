@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -47,12 +48,15 @@ namespace EyeMaze
         [Tooltip("하루를 시작할 때 바탕 화면을 덮는 화면 보호기")]
         [SerializeField] private ScreenSaver _saver;
         private DesktopComparison _comparison;
+        private DesktopTaskbar _taskbar;
 
         [Header("창")]
         [SerializeField] private CaseHandover _handover;
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
+        [Tooltip("신원 확정 결과를 보여 준 뒤 대조 자료를 닫기까지 걸리는 시간(초)")]
+        [SerializeField, Min(0f)] private float _identityResultSeconds = 1.5f;
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
         [SerializeField] private DesktopWindow _mapWindow;
@@ -82,6 +86,7 @@ namespace EyeMaze
         private readonly List<DesktopWindow> _windows = new List<DesktopWindow>();
         // 화면에 보이는 창을 뒤에서 앞 순서로 담는다.
         private readonly List<DesktopWindow> _shown = new List<DesktopWindow>();
+        private readonly List<DesktopWindow> _minimizedTogether = new();
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
         private int _documentIndex;
         private int _closedFrame = -1;
@@ -135,6 +140,9 @@ namespace EyeMaze
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);
             _comparison.Bind(_windows, _photoWindow, _mapWindow);
             _comparison.Button.onClick.AddListener(ToggleComparison);
+            _taskbar = _terminal.GetComponentInChildren<DesktopTaskbar>(true);
+            _taskbar.ShowDesktop.onClick.AddListener(ToggleDesktop);
+            _taskbar.FinishDay.onClick.AddListener(_identity.FinishDay);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -258,6 +266,7 @@ namespace EyeMaze
         private void RefreshDesktopLabels()
         {
             RefreshClock();
+            _taskbar.RefreshLabels(_minimizedTogether.Count > 0);
             _alert.RefreshLanguage();
             _messengerWindow.RefreshTitle(_textNet.GetLocalizedString());
             _photoWindow.RefreshTitle(_textPhotos.GetLocalizedString());
@@ -344,9 +353,27 @@ namespace EyeMaze
             _comparison.Toggle();
         }
 
+        /// <summary>지금 보이는 창만 뒤에서 앞 순서로 기억해 내리고, 다시 누르면 그 창만 같은 순서로 복원한다.</summary>
+        private void ToggleDesktop()
+        {
+            HideMenu();
+            if (_minimizedTogether.Count > 0)
+            {
+                // 첫 창을 앞으로 가져오면 복원 목록이 비워지므로 먼저 복사한다.
+                foreach (DesktopWindow window in _minimizedTogether.ToArray()) SelectTask(window);
+                return;
+            }
+
+            _minimizedTogether.AddRange(_shown);
+            foreach (DesktopWindow window in _shown) window.Minimize();
+            _shown.Clear();
+            MarkFront();
+        }
+
         /// <summary>창 window를 위치와 크기를 유지한 채 맨 앞으로 옮긴다. 함께 보일 수를 넘으면 가장 오래 앞에 오지 않은 창을 최소화한다. 시작 메뉴와 알림은 창 위에 둔다.</summary>
         private void Raise(DesktopWindow window)
         {
+            _minimizedTogether.Clear();
             bool alreadyShown = _shown.Remove(window);
             // 앞에 온 순서대로 쌓여 있어 맨 앞 칸이 가장 오래 쓰지 않은 창이다.
             if (!alreadyShown && _shown.Count >= _comparison.MostWindows)
@@ -358,6 +385,7 @@ namespace EyeMaze
             if (!alreadyShown) _comparison.PlaceKept(window);
             _shown.Add(window);
             window.transform.SetAsLastSibling();
+            _taskbar.transform.SetAsLastSibling();
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
             _alert.transform.SetAsLastSibling();
@@ -367,6 +395,7 @@ namespace EyeMaze
         /// <summary>맨 앞 창만 제목 줄과 작업 단추를 강조한다. 누른 단추가 Enter나 Space에 다시 눌리지 않게 선택을 푼다.</summary>
         private void MarkFront()
         {
+            _taskbar.UpdateDesktopButton(_minimizedTogether.Count > 0);
             foreach (DesktopWindow window in _windows) window.SetFront(window == Front);
             if (_photoWindow.IsShown) _reader.RefreshPhotoActions();
             EventSystem.current.SetSelectedGameObject(null);
@@ -655,12 +684,36 @@ namespace EyeMaze
             if (_mapWindow.IsOpen) Hide(_mapWindow, true);
         }
 
+        /// <summary>현재 사건의 신원 확정 결과를 잠시 표시한다. allConfirmed가 참이면 공용 자료와 조회 창도 닫도록 예약한다.</summary>
+        internal void CompleteIdentity(bool allConfirmed)
+        {
+            StartCoroutine(CloseIdentityAfterResult(Day, allConfirmed));
+        }
+
+        /// <summary>확정한 사건 day의 대조 자료를 닫는다. allConfirmed이면 남은 검안서와 공용 소지품도 닫고 업무 종료가 가능하면 작업 표시줄에 표시한다.</summary>
+        private IEnumerator CloseIdentityAfterResult(CaseDay day, bool allConfirmed)
+        {
+            yield return new WaitForSecondsRealtime(_identityResultSeconds);
+            foreach (CaseNotepad pad in _notepads)
+                if (pad.Window.IsOpen && pad.File.Id == CaseFile.AUTOPSY && (allConfirmed || pad.File.Case == day))
+                    Hide(pad.Window, true);
+
+            foreach (BelongingsWindow items in _belongings)
+                if (items.Window.IsOpen && (allConfirmed || (!_reader.SharedMap && items.Case == day)))
+                    Hide(items.Window, true);
+
+            if (!allConfirmed) yield break;
+            if (_identityWindow.IsOpen) Hide(_identityWindow, true);
+            _taskbar.FinishDay.gameObject.SetActive(_identity.DayOver);
+        }
+
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
         private void Hide(DesktopWindow window, bool close)
         {
             HideMenu();
             if (close)
             {
+                _minimizedTogether.Remove(window);
                 window.Close();
                 if (IsEvidence(window) && !_photoWindow.IsOpen && !_mapWindow.IsOpen)
                     _reader.HideFiles();

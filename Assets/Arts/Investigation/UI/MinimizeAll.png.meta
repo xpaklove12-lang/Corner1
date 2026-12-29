@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f38e66507ea590e4495567a6fb1d64f7
+guid: 3dd3c81e4a8c43eaa85b8ef0daa1cfda
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3190780797885191344
-    second: Mini_0
+      213: 4704247146107251044
+    second: MinimizeAll_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,43 +113,43 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Mini_0
+      name: MinimizeAll_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 16
-        height: 16
+        width: 26
+        height: 18
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
+      customData:
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 05b6ae115c118b3d0800000000000000
-      internalID: -3190780797885191344
+      spriteID: 4692e5fead7d84140800000000000000
+      internalID: 4704247146107251044
       vertices: []
-      indices: 
+      indices:
       edges: []
       weights: []
     outline: []
-    customData: 
+    customData:
     physicsShape: []
     bones: []
     spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
-    indices: 
+    indices:
     edges: []
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
     nameFileIdTable: {}
-  mipmapLimitGroupName: 
+  mipmapLimitGroupName:
   pSDRemoveMatte: 0
-  userData: 
-  assetBundleName: 
-  assetBundleVariant: 
+  userData:
+  assetBundleName:
+  assetBundleVariant:

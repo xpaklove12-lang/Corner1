@@ -396,8 +396,10 @@ namespace EyeMaze
                 _messenger.DismissIdentity(_calendar.Current.Number, RetryIdentity);
                 return;
             }
-            // 신원을 모두 확정하면 수배 전단을 쓰는 날에는 그 연락이 이어진다.
-            if (AllConfirmed()) _messenger.OfferWanted();
+            if (!Confirmed) return;
+            bool allConfirmed = AllConfirmed();
+            _desktop.CompleteIdentity(allConfirmed);
+            if (allConfirmed) _messenger.OfferWanted();
         }
 
         /// <summary>해당 피해자의 오답과 선택을 비우고 확보한 자료와 직접 제외한 표시를 유지해 조회를 다시 연다.</summary>

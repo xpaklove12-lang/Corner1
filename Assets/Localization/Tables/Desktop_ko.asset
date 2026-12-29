@@ -565,6 +565,14 @@ MonoBehaviour:
     m_Localized: "\uBCF5\uC6D0  F3"
     m_Metadata:
       m_Items: []
+  - m_Id: 72306833911818
+    m_Localized: "\uBAA8\uB4E0 \uCC3D \uCD5C\uC18C\uD654"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 72306833911819
+    m_Localized: "\uC774\uC804 \uD654\uBA74\uC73C\uB85C"
+    m_Metadata:
+      m_Items: []
   - m_Id: 610898617937920
     m_Localized: "\uC804\uD654\uBC88\uD638\uBD80"
     m_Metadata:

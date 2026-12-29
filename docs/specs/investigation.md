@@ -208,6 +208,8 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
+- 신원을 확정하면 결과를 잠시 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다. 틀리면 창을 닫지 않는다.
+- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
 
 ### 실종자 조회 (CASE-13)
 
@@ -242,6 +244,8 @@ flowchart TD
 
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 제목 표시줄 왼쪽에는 프로그램 아이콘과 제목, 오른쪽에는 최소화, 최대화·복원, 닫기 단추가 놓인다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다. 단추 위에서 끌어도 창은 움직이지 않는다.
 - 작업 표시줄에는 연 순서대로 단추가 있다. 단추에는 파일이나 프로그램 이름을 줄이지 않고 적고, 너비는 그 이름에 맞춘다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
+- 시작 옆의 겹친 창과 아래 화살표를 누르면 보이던 창만 한꺼번에 최소화한다. 화살표가 위를 향할 때 다시 누르면 그 창들이 원래 순서로 돌아온다. 미리 최소화했거나 그사이 닫힌 창은 돌아오지 않는다. 복원 전에 창을 따로 열면 화살표가 다시 아래를 향한다.
+- 마우스를 올리면 아래 화살표에는 “모든 창 최소화”, 위 화살표에는 “이전 화면으로”가 나온다. 나란한 창 두 개 그림에는 “비교  F3”이나 “복원  F3”이 나온다. 복원할 수 있을 때는 단추가 눌려 보인다.
 - 창을 열거나 닫고 최소화하거나 복원해도 다른 창은 움직이지 않는다. 두 창 이상 보일 때 작업 표시줄의 비교 단추나 F3을 누르면 그때 보이는 창을 나란히 놓는다. 사진 창이 없을 때는 두 개를 좌우에, 세 개를 왼쪽에 둘과 오른쪽에 하나로, 네 개를 두 줄에 둘씩 놓는다. 수사 사진 창이 보이면 사진 창의 자리와 크기를 유지하고 양옆에서 공간이 더 넓은 쪽에 다른 창을 놓는다. 지도와 그 아래 후보 목록은 한 창으로 배치한다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
 - 비교를 시작할 때는 보이는 창의 최대화를 먼저 해제한다. 비교 중에 창을 최대화했다가 제목 줄에서 복원하면 같은 비교 칸으로 돌아간다. 작업 표시줄의 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 비교 중 새로 연 창과 수사 사진 창은 직접 조절한 위치와 크기를 유지한다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
@@ -323,7 +327,7 @@ flowchart TD
 
 ### 바탕 화면 바로가기 그림 (CASE-64)
 
-바탕 화면과 메신저, 편지함, 연결 장비에는 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 겹친 인화 사진 두 장으로 표시하고 전화번호부와 수배 전단은 각각 전용 그림을 쓴다.
+바탕 화면과 메신저, 편지함에는 2002년 윈도우풍 입체 그림을 쓴다. 창 제목과 작업 표시줄은 해당 앱의 그림을 쓴다. 메신저에는 말풍선이 보인다. 검안 정보 등 첨부파일과 열린 문서는 빨간 압정이 꽂힌 종이로, 사건 기록 폴더는 노란 폴더로 표시한다. 수사 사진은 겹친 인화 사진 두 장으로 표시하고 전화번호부와 수배 전단은 각각 전용 그림을 쓴다. 작업 표시줄에서 최소화와 복원은 겹친 두 창과 방향 화살표로, 비교는 나란한 두 창으로 표시한다.
 
 ### 새 연락 알림 (CASE-29)
 
@@ -433,7 +437,7 @@ flowchart TD
 - 렌즈 정면 기준의 `IrisScope`에서 확대 시간과 화면 점유율을 정한다. 카메라는 장비의 실제 렌즈 중심을 향해 움직이며 렌즈 그림과 드래그는 `IrisOverlay.Radius`를 공유한다.
 - `OptographerStation`의 조리개 구동 설정에서 회전 시작 시점, 작동 시간, 회전 각도와 날이 열리는 시점을 조절한다. 광학부의 회전축은 렌즈 캔버스의 중심이다. 조리개가 판독 화면을 가릴 수 있도록 두 오브젝트를 같은 카메라 레이어에 두고 조리개를 캔버스보다 뒤에 그린다.
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
-- 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 수사 지도, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡고, 창의 처음 자리와 작업 표시줄의 `열린 창` 묶음은 `바탕 화면`에서 고친다.
+- 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 수사 지도, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡는다.
 - 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `바탕 화면`에서 지도 창 아래에 연결한 `수색 후보 창` 프리팹에서 편집한다. 지도 높이와 표시할 행 수, 펼치는 시간은 `수사 지도 창`에서 조절한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - 단말 창의 배색과 글자, 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 메신저(CASE-02), 수색 후보(CASE-21), 실종자 명단(CASE-11), 문서(CASE-14)는 `Assets/Prefabs/UI/Scrollbar.prefab`을 공유한다. 밝은 회색 트랙과 은회색 입체 손잡이, 마우스를 올리거나 눌렀을 때의 색은 공용 프리팹에서 조절한다. 창마다 배치와 스크롤 연결은 따로 둔다.
 - `시신 발견 장면`과 `헛걸음 장면`은 장소마다 동영상 하나를 튼다. 영상은 재생할 때만 불러오므로 프리팹을 단독으로 열면 검은 화면만 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 장소 번호마다 쓸 영상과 소리, 앞쪽 검은 화면의 길이, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 영상에는 소리가 없고 소리는 따로 낸다. 번호에 맞는 영상이 없으면 장면을 재생하지 않는다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
@@ -448,6 +452,7 @@ flowchart TD
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
+- [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화와 업무 종료는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
@@ -493,14 +498,14 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-11 | `IdentityWindow.Submit`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
+| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
 | CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
@@ -515,7 +520,7 @@ flowchart TD
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `바탕 화면.prefab`, `수사 사진 뷰어.prefab`, `수사 지도 창.prefab`, `전화번호부 창.prefab` |
 | CASE-32 | `EvidenceReader.FlowClock`, `EvidenceReader.PassTrip` |
 | CASE-65 | `바탕 화면.prefab`, `CaseDesktop.RefreshDesktopLabels` |
-| CASE-64 | `바탕 화면.prefab`, `CaseDesktop.RefreshApps` |
+| CASE-64 | `바탕 화면.prefab`, `작업 표시줄.prefab`, `DesktopTaskbar.RefreshLabels`, `CaseDesktop.RefreshApps` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
 | CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `CaseTabs.FitTitleBar`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |
