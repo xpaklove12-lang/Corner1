@@ -143,10 +143,6 @@ MonoBehaviour:
     m_Key: day2.case.identity.body0
     m_Metadata:
       m_Items: []
-  - m_Id: 193686530797570
-    m_Key: day2.case.identity.body1
-    m_Metadata:
-      m_Items: []
   - m_Id: 193686530797571
     m_Key: day2.case.identity.body2
     m_Metadata:

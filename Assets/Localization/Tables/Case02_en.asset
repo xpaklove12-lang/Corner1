@@ -99,10 +99,6 @@ MonoBehaviour:
     m_Localized: "Body<indent=3em>Male, 40\u201348 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
-  - m_Id: 193686530797570
-    m_Localized: Hand<indent=3em>Calluses, right palm</indent>
-    m_Metadata:
-      m_Items: []
   - m_Id: 193686530797571
     m_Localized: Mark<indent=3em>Burn scar on left forearm</indent>
     m_Metadata:
@@ -146,23 +142,24 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852424
-    m_Localized: Ointment
+    m_Localized: Scissors
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852425
-    m_Localized: 'Content<pos=5.6em>Burn ointment, 20 g
+    m_Localized: 'Content<pos=5.6em>Scissors, blades overlap in reverse
 
-      State<pos=5.6em>Creased
-      tube, discolored cap
+      State<pos=5.6em>Bandage
+      residue on blades, scuffed handles
 
-      Remarks<pos=5.6em>Medicine for treatment'
+      Remarks<pos=5.6em>Made for left-handed
+      use'
     m_Metadata:
       m_Items: []
   - m_Id: 188871729852426
     m_Localized: 'Content<pos=5.6em>None
 
-      State<pos=5.6em>Rolled up to the
-      end, almost empty
+      State<pos=5.6em>Light rust on blades,
+      worn handles
 
       Remarks<pos=5.6em>Presumed long-term use'
     m_Metadata:
