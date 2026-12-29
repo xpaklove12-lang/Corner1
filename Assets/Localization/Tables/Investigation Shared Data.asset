@@ -492,6 +492,26 @@ MonoBehaviour:
     m_Key: case.roster.trait.kneeScar
     m_Metadata:
       m_Items: []
+  - m_Id: 1800717121466368
+    m_Key: case.roster.trait.leftLittle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660672
+    m_Key: case.roster.trait.foreheadScarRightLittle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660673
+    m_Key: case.roster.trait.rightAnkleTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660674
+    m_Key: case.roster.trait.wristBurnLeftAnkleTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660675
+    m_Key: case.roster.trait.neckTattoo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

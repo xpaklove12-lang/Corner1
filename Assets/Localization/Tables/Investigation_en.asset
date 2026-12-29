@@ -503,6 +503,27 @@ MonoBehaviour:
     m_Localized: Has a scar on the knee.
     m_Metadata:
       m_Items: []
+  - m_Id: 1800717121466368
+    m_Localized: Missing the tip of the left little finger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660672
+    m_Localized: Has a scar on the forehead. Missing the tip of the right little
+      finger.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660673
+    m_Localized: Has a small tattoo on the right ankle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660674
+    m_Localized: Has a burn scar on the wrist and a tattoo on the left ankle.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660675
+    m_Localized: Has a tattoo on the neck.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
