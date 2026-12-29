@@ -1,5 +1,6 @@
-using System.Linq;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 using UnityEngine.Localization;
 using UnityEngine.Localization.Tables;
@@ -14,6 +15,7 @@ namespace EyeMaze
         internal const int NONE = -1;
         internal const int CATEGORY_COUNT = 5;
         internal const int JOB = (int)Category.Job;
+        internal const int FEATURE = (int)Category.Feature;
         private const string NO_TRAIT = "—";
         private const int JOB_SLOTS = 6;
 
@@ -40,8 +42,8 @@ namespace EyeMaze
             [SerializeField, Min(0)] private int _hand;
             [Tooltip("켜면 특이사항에 주 사용 손을 적는다. 끄더라도 검색에는 쓰인다")]
             [SerializeField] private bool _handReported;
-            [Tooltip("검색할 특징 번호. 맨 위가 0이고 -1은 해당 없음")]
-            [SerializeField, Min(NONE)] private int _feature = NONE;
+            [Tooltip("검색할 특징 번호. 맨 위가 0이고 여러 개를 넣을 수 있다. 비우면 해당 없음")]
+            [SerializeField] private int[] _marks;
             [Tooltip("성별 값의 번호. 맨 위가 0이다")]
             [SerializeField, Min(0)] private int _gender;
 
@@ -54,7 +56,7 @@ namespace EyeMaze
             internal LocalizedString Workplace => _workplace;
             internal int Hand => _hand;
             internal bool HandReported => _handReported;
-            internal int Feature => _feature;
+            internal int[] Marks => _marks;
             internal int Gender => _gender;
         }
 
@@ -244,7 +246,7 @@ namespace EyeMaze
             Person record = _people[person];
             string hand = record.HandReported ? _handedness[record.Hand].GetLocalizedString() : "";
             string trait = !record.Trait.IsEmpty ? record.Trait.GetLocalizedString() :
-                record.Feature != NONE ? _features[record.Feature].GetLocalizedString() : "";
+                string.Join(" ", Array.ConvertAll(record.Marks, mark => _features[mark].GetLocalizedString()));
             if (hand.Length == 0) return trait.Length == 0 ? NO_TRAIT : trait;
             return trait.Length == 0 ? hand : $"{hand} {trait}";
         }
@@ -269,9 +271,11 @@ namespace EyeMaze
         /// <summary>검색 항목 번호 category가 창에서 차지하는 칸 수를 반환한다. 직업은 값의 수와 상관없이 늘 같은 칸을 쓴다.</summary>
         internal int SlotCount(int category) => (Category)category == Category.Job ? JOB_SLOTS : Options(category).Length;
 
-        /// <summary>실종자 번호 person이 항목별로 고른 값 picks에 모두 맞으면 참을 반환한다. 비운 항목은 보지 않는다.</summary>
-        internal bool Matches(int person, int[] picks)
+        /// <summary>실종자 번호 person이 항목별로 고른 값 picks에 모두 맞고 고른 특징 marks를 모두 가졌으면 참을 반환한다. 비운 항목은 보지 않는다.</summary>
+        internal bool Matches(int person, int[] picks, HashSet<int> marks)
         {
+            foreach (int mark in marks)
+                if (Array.IndexOf(_people[person].Marks, mark) < 0) return false;
             for (int i = 0; i < picks.Length; i++)
                 if (picks[i] != NONE && picks[i] != ValueOf(_people[person], (Category)i)) return false;
             return true;
@@ -289,7 +293,7 @@ namespace EyeMaze
                 case Category.Job: return Array.FindIndex(JobOptions(), job => job.TableEntryReference.Equals(person.Job.TableEntryReference));
                 case Category.Age: return Mathf.Clamp((person.Age - _youngest) / 10, 0, _ages.Length - 1);
                 case Category.Hand: return person.Hand;
-                case Category.Feature: return person.Feature;
+                case Category.Feature: return NONE;
                 default: return person.Gender;
             }
         }

@@ -20,6 +20,10 @@ namespace EyeMaze
         private sealed class Inquiry
         {
             internal int[] Picks { get; } = new int[IdentityCase.CATEGORY_COUNT];
+            /// <summary>고른 특이사항 번호들. 다른 조건과 달리 여러 개를 함께 고를 수 있다</summary>
+            internal HashSet<int> Marks { get; } = new();
+            /// <summary>조건을 하나라도 골랐는지</summary>
+            internal bool AnyPicked => Marks.Count > 0 || Array.Exists(Picks, pick => pick != NONE);
             internal TableEntryReference? SelectedJob { get; set; }
             internal List<int> Found { get; } = new();
             internal HashSet<int> Excluded { get; } = new();
@@ -73,13 +77,13 @@ namespace EyeMaze
                 }
             }
 
-            /// <summary>현재 선택값 pick을 강조하며 직업 조회 전에는 직업 단추를 감춘다.</summary>
-            internal void Show(LocalizedString[] choices, int pick, bool usable)
+            /// <summary>selected가 참인 값을 강조하며 직업 조회 전에는 직업 단추를 감춘다.</summary>
+            internal void Show(LocalizedString[] choices, Predicate<int> selected, bool usable)
             {
                 for (int i = 0; i < _items.Length; i++)
                 {
                     string label = choices != null && i < choices.Length ? choices[i].GetLocalizedString() : null;
-                    _items[i].Show(label, i == pick, usable, Color.black);
+                    _items[i].Show(label, selected(i), usable, Color.black);
                 }
             }
         }
@@ -242,6 +246,12 @@ namespace EyeMaze
         private void ApplyFilter(int category, int value)
         {
             if (!Usable) return;
+            if (category == IdentityCase.FEATURE)
+            {
+                if (!Now.Marks.Remove(value)) Now.Marks.Add(value);
+                ClearResult();
+                return;
+            }
             if (Now.Picks[category] == value) value = NONE;
             Now.Picks[category] = value;
             if (category == IdentityCase.JOB)
@@ -253,6 +263,7 @@ namespace EyeMaze
         private void ResetFilters()
         {
             Array.Fill(Now.Picks, NONE);
+            Now.Marks.Clear();
             Now.SelectedJob = null;
             ClearResult();
         }
@@ -275,7 +286,7 @@ namespace EyeMaze
             Now.Person = NONE;
             Now.FirstRow = 0;
             Now.Message = null;
-            if (Array.Exists(Now.Picks, pick => pick != NONE)) _messenger.NoteSearched(_calendar.Current);
+            if (Now.AnyPicked) _messenger.NoteSearched(_calendar.Current);
             _searching = true;
             _elapsed = _nextSwap = 0f;
             _stopped = 0;
@@ -430,7 +441,7 @@ namespace EyeMaze
             Now.Found.Clear();
             if (!_awaitingHandover && Now.Searched)
                 for (int i = 0; i < Case.PeopleCount; i++)
-                    if (Case.Matches(i, Now.Picks)) Now.Found.Add(i);
+                    if (Case.Matches(i, Now.Picks, Now.Marks)) Now.Found.Add(i);
             _tooMany = Now.Found.Count > _rows.Length;
             if (_tooMany) Now.Found.Clear();
             Now.FirstRow = Mathf.Min(Now.FirstRow, LastOffset);
@@ -469,7 +480,7 @@ namespace EyeMaze
             _awaitingHandover = _desktop.AwaitingHandover;
             bool received = _messenger.AutopsyReceived;
             if (received && !_autopsyShown && !Confirmed &&
-                (Now.Person != NONE || (Now.Searched && Array.Exists(Now.Picks, value => value != NONE))))
+                (Now.Person != NONE || (Now.Searched && Now.AnyPicked)))
                 _messenger.NoteSearched(_calendar.Current);
             _autopsyShown = received;
             if (!Confirmed && Now.Person != NONE && IsTaken(Now.Person))
@@ -482,7 +493,7 @@ namespace EyeMaze
             {
                 int category = filter.Category;
                 bool locked = category == IdentityCase.JOB && !Now.JobsReady;
-                filter.Show(locked ? null : Case.Options(category), Now.Picks[category], Usable);
+                filter.Show(locked ? null : Case.Options(category), value => category == IdentityCase.FEATURE ? Now.Marks.Contains(value) : Now.Picks[category] == value, Usable);
             }
             _jobExtract.gameObject.SetActive(!Now.JobsReady && _autopsyShown && !_matching);
             _jobExtract.interactable = Usable;

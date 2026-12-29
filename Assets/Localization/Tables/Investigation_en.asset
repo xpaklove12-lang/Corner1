@@ -347,11 +347,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113104
-    m_Localized: Once tore a ligament in the right knee playing soccer.
+    m_Localized: Has a scar on the right knee from a soccer injury.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113105
-    m_Localized: Once broke the left kneecap slipping on ice.
+    m_Localized: Has a scar on the left knee from slipping on ice.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113106
@@ -359,7 +359,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113107
-    m_Localized: Once hurt a shoulder at work.
+    m_Localized: Has a scar on the shoulder from a work injury.
     m_Metadata:
       m_Items: []
   - m_Id: 1660362833113108
