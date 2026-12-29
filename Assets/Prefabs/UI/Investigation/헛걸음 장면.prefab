@@ -130,7 +130,7 @@ MonoBehaviour:
   - _block: J4
     _video: {fileID: 32900000, guid: 90e852c8f74435444962956e8a5c3a2c, type: 3}
     _sound: 84
-    _lead: 0
+    _lead: 2.4
   - _block: K2
     _video: {fileID: 32900000, guid: cd290ab31d935334793e752d9c82d9f7, type: 3}
     _sound: 85
@@ -146,7 +146,7 @@ MonoBehaviour:
   - _block: L8
     _video: {fileID: 32900000, guid: 112cbece25d7855418522c0f87fe2105, type: 3}
     _sound: 89
-    _lead: 0
+    _lead: 2.8
   _darkenSeconds: 1.2
   _silenceSeconds: 0.9
   _leadSeconds: 0.9
