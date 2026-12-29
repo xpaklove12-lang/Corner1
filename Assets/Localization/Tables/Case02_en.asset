@@ -278,7 +278,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573320
-    m_Localized: "\u2014"
+    m_Localized: Has trouble sitting for long since back surgery.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573321
@@ -302,7 +302,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573326
-    m_Localized: "\u2014"
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573329
@@ -310,7 +310,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573330
-    m_Localized: Raising a 9-year-old daughter.
+    m_Localized: Right-handed. Raising a 9-year-old daughter.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573331
@@ -326,7 +326,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573334
-    m_Localized: Lives with his wife.
+    m_Localized: Right-handed. Lives with his wife.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573335
@@ -342,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573338
-    m_Localized: "\u2014"
+    m_Localized: Had left knee surgery after slipping on ice.
     m_Metadata:
       m_Items: []
   - m_Id: 194586674573339
@@ -430,7 +430,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007391961088
-    m_Localized: "I contacted Yun Taeho's family yesterday.\nAnother parcel arrived this evening."
+    m_Localized: 'I contacted Yun Taeho''s family yesterday.
+
+      Another parcel
+      arrived this evening.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904128
@@ -458,7 +461,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904133
-    m_Localized: "We've updated the missing persons list.\nIt now includes the past day's reports from across the country."
+    m_Localized: 'We''ve updated the missing persons list.
+
+      It now includes
+      the past day''s reports from across the country.'
     m_Metadata:
       m_Items: []
   - m_Id: 197007433904134
@@ -523,6 +529,10 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433904146
     m_Localized: Victim 02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 197007433904147
+    m_Localized: "Body found at {0}.\nIt was hidden in the cargo box of an abandoned truck, wrapped in plastic.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
     m_Metadata:
       m_Items: []
   references:

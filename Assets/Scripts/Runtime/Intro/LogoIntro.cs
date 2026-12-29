@@ -7,7 +7,7 @@ namespace EyeMaze
 {
     /// <summary>
     /// 게임을 켜면 가장 먼저 나오는 로고 화면. 로고 영상을 한 번 틀고, 그동안 게임의 파일을 뒤에서 미리 읽는다. 끝나면 다음 씬을 불러온다.
-    /// 어떤 입력도 받지 않는다. 영상을 틀 수 없으면 검은 화면에서 바로 다음 씬으로 넘어간다.
+    /// 소리는 영상의 첫 장이 보일 때 함께 시작한다. 어떤 입력도 받지 않는다. 영상을 틀 수 없으면 검은 화면에서 바로 다음 씬으로 넘어간다.
     /// </summary>
     public sealed class LogoIntro : MonoBehaviour
     {
@@ -16,6 +16,10 @@ namespace EyeMaze
         [SerializeField] private VideoPlayer _player;
         [Tooltip("영상을 보일 그림. 첫 장이 나올 때까지 꺼 둔다")]
         [SerializeField] private RawImage _screen;
+
+        [Header("소리")]
+        [Tooltip("로고 영상의 첫 장과 함께 시작하는 소리")]
+        [SerializeField] private SoundCue _sound = SoundCue.LogoScreen;
 
         [Header("씬")]
         [Tooltip("로고 뒤에 불러올 씬 이름. 빌드 설정에 들어 있어야 한다")]
@@ -42,6 +46,9 @@ namespace EyeMaze
             _screen.enabled = false;
             _player.loopPointReached += OnEnded;
             _player.errorReceived += OnFailed;
+            // 소리는 멈춘 채로 미리 준비해 두고, 영상의 첫 장이 보일 때 잇는다. 그래야 소리가 화면보다 늦지 않는다.
+            GameSound.Play(_sound);
+            GameSound.Hold(_sound, true);
             _player.Play();
             // 영상이 든 로고 씬부터 읽어 두면, 큰 파일을 읽는 동안에도 영상이 디스크를 기다리지 않는다.
             _reader.Begin(_readAheadScenes);
@@ -62,6 +69,7 @@ namespace EyeMaze
             {
                 _screen.texture = _player.texture;
                 _screen.enabled = true;
+                GameSound.Hold(_sound, false);
             }
             // 게임을 켜는 동안 길어진 한 프레임이 멈춘 시간으로 세어지지 않게 막는다.
             _stalled = frame != _lastFrame ? 0f : _stalled + Mathf.Min(Time.unscaledDeltaTime, 0.1f);
@@ -89,7 +97,7 @@ namespace EyeMaze
         }
 
         /// <summary>
-        /// 미리 읽기를 멈추고 다음 씬을 한 번만 불러온다. 남은 파일은 제목 화면이 다 밝아진 뒤 이어 읽는다.
+        /// 미리 읽기와 로고 소리를 멈추고 다음 씬을 한 번만 불러온다. 남은 파일은 제목 화면이 다 밝아진 뒤 이어 읽는다.
         /// _nextScene을 사용하며, _finished를 켜고 화면을 검게 둔다.
         /// </summary>
         private void LoadNext()
@@ -98,6 +106,7 @@ namespace EyeMaze
             _finished = true;
             _screen.enabled = false;
             _reader.Stop();
+            GameSound.Stop(_sound);
             SceneManager.LoadScene(_nextScene);
         }
     }

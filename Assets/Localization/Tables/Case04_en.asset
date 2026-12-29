@@ -129,7 +129,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000089
-    m_Localized: "We found the body at {0}.\nIt was wrapped in plastic and hidden in a bathtub.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: 'We found the body at {0}.
+
+      It was wrapped in plastic and
+      hidden in a bathtub.
+
+      Both eyes are missing from the body.
+
+      Forensics
+      just finished the examination. The findings will follow shortly.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000032
@@ -164,7 +172,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
-    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nAnother parcel arrived this evening."
+    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
+
+      Another
+      parcel arrived this evening.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000003
@@ -315,7 +326,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000045
-    m_Localized: "\u2014"
+    m_Localized: On medication after heart surgery.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000046
@@ -331,7 +342,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000049
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Left-handed. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000050
@@ -339,7 +350,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000051
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Right-handed. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000052
@@ -347,7 +358,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000053
-    m_Localized: Lost contact after overnight call.
+    m_Localized: Once had leg surgery after a car accident. Lost contact after a
+      night on call.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000054
@@ -371,7 +383,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000059
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Left-handed. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000060
@@ -379,7 +391,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000061
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Right-handed. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000062
@@ -427,7 +439,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000073
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Had thyroid surgery. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000074
@@ -459,7 +471,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000081
-    m_Localized: Lost contact after a night shift.
+    m_Localized: Right-handed. Lost contact after a night shift.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000082
@@ -475,7 +487,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000085
-    m_Localized: "\u2014"
+    m_Localized: Had back surgery after an injury while supporting a patient.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000100

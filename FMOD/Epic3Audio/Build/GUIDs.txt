@@ -49,6 +49,7 @@
 {ae3df2da-c792-428c-99e5-c33f851d9e9e} event:/SFX/GlimpseFocus
 {6f15ad98-3186-420d-8f41-bd09ac12631d} event:/SFX/LensEmpty
 {8a48e3ff-3913-45dd-94bd-8ee1996d9308} event:/SFX/LightFlicker
+{c2f70a74-de0f-428f-8410-420c41844c76} event:/SFX/LogoScreen
 {69714c7d-c53e-437c-8963-84e2969e4a86} event:/SFX/PhotoAlign
 {b4b6d4cb-c13e-4cd8-9164-187e0edf9e02} event:/SFX/PhotoTurn
 {b13e3026-bd38-4af5-9818-6f2cf5853b14} event:/SFX/ScopeClose

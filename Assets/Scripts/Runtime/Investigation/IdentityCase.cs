@@ -14,6 +14,7 @@ namespace EyeMaze
         internal const int NONE = -1;
         internal const int CATEGORY_COUNT = 5;
         internal const int JOB = (int)Category.Job;
+        private const string NO_TRAIT = "—";
         private const int JOB_SLOTS = 6;
 
         private enum Category { Job, Age, Hand, Feature, Gender }
@@ -156,8 +157,6 @@ namespace EyeMaze
         [SerializeField] private LocalizedString[] _ages = Array.Empty<LocalizedString>();
         [SerializeField, Min(0)] private int _youngest = 20;
         [SerializeField] private LocalizedString[] _hands = Array.Empty<LocalizedString>();
-        [Tooltip("신고 기록에 적는 주 사용 손. 순서는 위의 검색 값과 같다")]
-        [SerializeField] private LocalizedString[] _handedness = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _features = Array.Empty<LocalizedString>();
         [SerializeField] private LocalizedString[] _genders = Array.Empty<LocalizedString>();
 
@@ -233,14 +232,12 @@ namespace EyeMaze
         /// <summary>실종자 번호 person을 신고한 사람을 현재 언어로 반환한다.</summary>
         internal string ReporterOf(int person) => _people[person].Reporter.GetLocalizedString();
 
-        /// <summary>실종자 번호 person의 주 사용 손과 신체 특징을 현재 언어로 반환한다. 위치까지 적은 특징이 없으면 검색 값의 이름을 쓴다.</summary>
+        /// <summary>실종자 번호 person의 신체 특징을 현재 언어로 반환한다. 위치까지 적은 특징이 없으면 검색 값의 이름을, 신체 특징이 없으면 NO_TRAIT를 쓴다.</summary>
         internal string TraitsOf(int person)
         {
             Person record = _people[person];
-            string hand = record.Hand == NONE ? "" : _handedness[record.Hand].GetLocalizedString();
-            if (record.Feature == NONE) return hand;
-            string feature = (record.Trait.IsEmpty ? _features[record.Feature] : record.Trait).GetLocalizedString();
-            return hand.Length == 0 ? feature : $"{hand}  ·  {feature}";
+            if (record.Feature == NONE) return NO_TRAIT;
+            return (record.Trait.IsEmpty ? _features[record.Feature] : record.Trait).GetLocalizedString();
         }
 
         /// <summary>실종자 번호 person의 이름, 성별, 나이, 직업을 명단 한 줄로 반환한다.</summary>

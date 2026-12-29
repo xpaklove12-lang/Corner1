@@ -136,7 +136,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049760
-    m_Localized: "A parcel came to HQ this evening.\nThere was a human eye inside."
+    m_Localized: 'A parcel came to HQ this evening.
+
+      There was a human eye
+      inside.'
     m_Metadata:
       m_Items: []
   - m_Id: 4095049761
@@ -232,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "\u2014"
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -240,7 +243,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: Drives a truck.
+    m_Localized: Right-handed. Drives a truck.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -248,7 +251,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "\u2014"
+    m_Localized: Has avoided heights since right knee surgery.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -256,7 +259,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "\u2014"
+    m_Localized: Left-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -280,7 +283,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "\u2014"
+    m_Localized: Had surgery for a shoulder that kept dislocating.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -288,7 +291,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "\u2014"
+    m_Localized: Once badly hurt the right knee in a motorcycle accident.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -344,7 +347,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "\u2014"
+    m_Localized: Left-handed. Once tore a ligament in the right knee playing soccer.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -360,7 +363,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "\u2014"
+    m_Localized: Right-handed.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -368,7 +371,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "\u2014"
+    m_Localized: Left-handed. Had surgery after injuring the left knee in the army.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -384,7 +387,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "\u2014"
+    m_Localized: Took three months off after wrist surgery.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -392,7 +395,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "\u2014"
+    m_Localized: Right-handed. Had an appendectomy last fall.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -416,7 +419,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "\u2014"
+    m_Localized: Returned to work after back surgery for a slipped disc.
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
@@ -450,7 +453,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
-    m_Localized: 3 shifts, 60 staff / Ship lifts, gas cutting
+    m_Localized: "Day shift, 60 staff / Ship lifts, gas cutting"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619541
@@ -458,7 +461,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619540
-    m_Localized: 3 shifts, 80 staff / Car lifts, gas cutting
+    m_Localized: "Day shift, 80 staff / Car lifts, gas cutting"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619539
@@ -482,7 +485,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "No.<pos=49>Facility<pos=37%>Work<pos=67%>Shift<pos=80%>Staff"
+    m_Localized: No.<pos=49>Facility<pos=37%>Work<pos=67%>Shift<pos=80%>Staff
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530
@@ -496,22 +499,22 @@ MonoBehaviour:
   - m_Id: 10220912619525
     m_Localized: 'Two gas cylinders stand side by side.
 
-      Oxygen and acetylene
-      are mostly used together for metalwork.'
+      The labels read "Oxygen"
+      and "Acetylene."'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
     m_Localized: 'A boat hangs from a crane.
 
-      The floor is still wet, as if
-      the boat was just lifted out of the water.'
+      Water runs down from the bottom
+      of the hull.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
     m_Localized: 'Lockers stand packed along both sides of the changing room.
 
       The
-      victim seems to have worked alongside many coworkers.'
+      lockers are full of work clothes.'
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000

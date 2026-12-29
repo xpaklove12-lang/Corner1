@@ -2496,6 +2496,32 @@ MonoBehaviour:
       Path: 
     _pitchSpread: 0
     _startSeconds: []
+  - _cue: 102
+    _event:
+      Guid:
+        Data1: -1023997324
+        Data2: 1116724751
+        Data3: 205656196
+        Data4: 1984726081
+      Path: event:/SFX/LogoScreen
+    _volume: 0.48
+    _delaySeconds: 0
+    _minIntervalSeconds: 0
+    _textHoldSeconds: 0
+    _cuts: 
+    _repeatWindowSeconds: 0
+    _repeatFadeSeconds: 1.5
+    _repeatFloor: 0.5
+    _softGapSeconds: 0
+    _softEvent:
+      Guid:
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    _pitchSpread: 0
+    _startSeconds: []
   _loops:
   - _loop: 0
     _event:
