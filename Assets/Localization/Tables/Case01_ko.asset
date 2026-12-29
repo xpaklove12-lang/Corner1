@@ -462,7 +462,7 @@ MonoBehaviour:
   - m_Id: 10220912619525
     m_Localized: "\uAC00\uC2A4\uD1B5 \uB450 \uAC1C\uAC00 \uB098\uB780\uD788 \uC11C
       \uC788\uB2E4.\n\uB77C\uBCA8\uC5D0 \uC0B0\uC18C\uC640 \uC544\uC138\uD2F8\uB80C\uC774\uB77C\uACE0
-      \uC801\uD600\uC788\uB2E4."
+      \uC801\uD600 \uC788\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
@@ -471,8 +471,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
-    m_Localized: "\uD0C8\uC758\uC2E4 \uC591\uCABD\uC5D0 \uB77D\uCEE4\uAC00 \uBE7C\uACE1\uD558\uAC8C
-      \uB298\uC5B4\uC11C \uC788\uB2E4.\n\uB77D\uCEE4\uC758 \uC548\uC5D0\uB294 \uC791\uC5C5\uBCF5\uB4E4\uC774
+    m_Localized: "\uD0C8\uC758\uC2E4 \uC591\uCABD\uC5D0 \uB85C\uCEE4\uAC00 \uBE7C\uACE1\uD558\uAC8C
+      \uB298\uC5B4\uC11C \uC788\uB2E4.\n\uB85C\uCEE4\uC758 \uC548\uC5D0\uB294 \uC791\uC5C5\uBCF5\uB4E4\uC774
       \uAC00\uB4DD\uD558\uB2E4."
     m_Metadata:
       m_Items: []

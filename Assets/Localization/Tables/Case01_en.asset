@@ -499,22 +499,22 @@ MonoBehaviour:
   - m_Id: 10220912619525
     m_Localized: 'Two gas cylinders stand side by side.
 
-      Oxygen and acetylene
-      are mostly used together for metalwork.'
+      The labels read "Oxygen"
+      and "Acetylene."'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619524
     m_Localized: 'A boat hangs from a crane.
 
-      The floor is still wet, as if
-      the boat was just lifted out of the water.'
+      Water runs down from the bottom
+      of the hull.'
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619523
     m_Localized: 'Lockers stand packed along both sides of the changing room.
 
       The
-      victim seems to have worked alongside many coworkers.'
+      lockers are full of work clothes.'
     m_Metadata:
       m_Items: []
   - m_Id: 56524434944000
