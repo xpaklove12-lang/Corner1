@@ -411,6 +411,10 @@ MonoBehaviour:
     m_Key: day2.caseclue.case_lock.title
     m_Metadata:
       m_Items: []
+  - m_Id: 197007433904147
+    m_Key: day2.case.operation.found
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

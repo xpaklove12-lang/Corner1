@@ -525,6 +525,10 @@ MonoBehaviour:
     m_Localized: Victim 02
     m_Metadata:
       m_Items: []
+  - m_Id: 197007433904147
+    m_Localized: "Body found at {0}.\nIt was hidden in the cargo box of an abandoned truck, wrapped in plastic.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

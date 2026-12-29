@@ -450,7 +450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619542
-    m_Localized: 3 shifts, 60 staff / Ship lifts, gas cutting
+    m_Localized: "Day shift, 60 staff / Ship lifts, gas cutting"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619541
@@ -458,7 +458,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619540
-    m_Localized: 3 shifts, 80 staff / Car lifts, gas cutting
+    m_Localized: "Day shift, 80 staff / Car lifts, gas cutting"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619539
