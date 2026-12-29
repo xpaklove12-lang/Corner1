@@ -19,59 +19,59 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196801000
-    m_Localized: "—"
+    m_Localized: "\u2014"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801001
-    m_Localized: "建設現場"
+    m_Localized: "\u5EFA\u8A2D\u73FE\u5834"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801002
-    m_Localized: "車両整備所"
+    m_Localized: "\u8ECA\u4E21\u6574\u5099\u6240"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801003
-    m_Localized: "中学校"
+    m_Localized: "\u4E2D\u5B66\u6821"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801004
-    m_Localized: "造船所"
+    m_Localized: "\u9020\u8239\u6240"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801005
-    m_Localized: "バス車庫"
+    m_Localized: "\u30D0\u30B9\u8ECA\u5EAB"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801006
-    m_Localized: "鉄工所"
+    m_Localized: "\u9244\u5DE5\u6240"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196801007
-    m_Localized: "塾"
+    m_Localized: "\u587E"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800200
-    m_Localized: "更衣室のロッカー"
+    m_Localized: "\u66F4\u8863\u5BA4\u306E\u30ED\u30C3\u30AB\u30FC"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800201
-    m_Localized: "通路の両側にロッカーが隙間なく並んでいる。\n\n大勢が同時に着替える場所らしい。施設ごとの勤務人数を照合したい。"
+    m_Localized: "\u901A\u8DEF\u306E\u4E21\u5074\u306B\u30ED\u30C3\u30AB\u30FC\u304C\u9699\u9593\u306A\u304F\u4E26\u3093\u3067\u3044\u308B\u3002\n\n\u5927\u52E2\u304C\u540C\u6642\u306B\u7740\u66FF\u3048\u308B\u5834\u6240\u3089\u3057\u3044\u3002\u65BD\u8A2D\u3054\u3068\u306E\u52E4\u52D9\u4EBA\u6570\u3092\u7167\u5408\u3057\u305F\u3044\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800202
-    m_Localized: "つり上げられた船"
+    m_Localized: "\u3064\u308A\u4E0A\u3052\u3089\u308C\u305F\u8239"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: "クレーンに船がつられ、真下の地面がぬれている。\n\n水から引き上げた直後かもしれない。川沿いで船を陸に上げられる施設を探そう。"
+    m_Localized: "\u30AF\u30EC\u30FC\u30F3\u306B\u8239\u304C\u3064\u3089\u308C\u3001\u771F\u4E0B\u306E\u5730\u9762\u304C\u306C\u308C\u3066\u3044\u308B\u3002\n\n\u6C34\u304B\u3089\u5F15\u304D\u4E0A\u3052\u305F\u76F4\u5F8C\u304B\u3082\u3057\u308C\u306A\u3044\u3002\u5DDD\u6CBF\u3044\u3067\u8239\u3092\u9678\u306B\u4E0A\u3052\u3089\u308C\u308B\u65BD\u8A2D\u3092\u63A2\u305D\u3046\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
-    m_Localized: "並んだボンベ"
+    m_Localized: "\u4E26\u3093\u3060\u30DC\u30F3\u30D9"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800205
-    m_Localized: "酸素とアセチレンのボンベが並んでいる。\n\n金属の切断や溶接に使う組み合わせだ。各施設の作業記録を確認しよう。"
+    m_Localized: "\u9178\u7D20\u3068\u30A2\u30BB\u30C1\u30EC\u30F3\u306E\u30DC\u30F3\u30D9\u304C\u4E26\u3093\u3067\u3044\u308B\u3002\n\n\u91D1\u5C5E\u306E\u5207\u65AD\u3084\u6EB6\u63A5\u306B\u4F7F\u3046\u7D44\u307F\u5408\u308F\u305B\u3060\u3002\u5404\u65BD\u8A2D\u306E\u4F5C\u696D\u8A18\u9332\u3092\u78BA\u8A8D\u3057\u3088\u3046\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
@@ -173,7 +173,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049929
-    m_Localized: "特記事項なし。大家が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049930
@@ -181,7 +181,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: "\u30C8\u30E9\u30C3\u30AF\u904B\u8EE2\u624B\u3002\u8155\u306B\u523A\u9752\u3002\u59BB\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "\u30C8\u30E9\u30C3\u30AF\u3092\u904B\u8EE2\u3059\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -189,7 +189,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: "右膝手術。姉が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -197,7 +197,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: "右膝手術。妹が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -205,7 +205,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049937
-    m_Localized: "背中に刺青。母が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049938
@@ -213,7 +213,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049939
-    m_Localized: "定年間近。妻が届出。"
+    m_Localized: "\u5B9A\u5E74\u3092\u63A7\u3048\u3066\u3044\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049940
@@ -221,7 +221,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: "肩を手術。母が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -229,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: "右膝手術。息子が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -237,7 +237,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: "肩に刺青。友人が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -245,7 +245,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: "船体リフトを操作。左中指の先が欠損。娘が届出。"
+    m_Localized: "\u8239\u3092\u5F15\u304D\u63DA\u3052\u308B\u30EA\u30D5\u30C8\u3092\u64CD\u4F5C\u3059\u308B\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -253,7 +253,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: "左膝手術。娘が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -261,7 +261,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049951
-    m_Localized: "額に傷痕。兄が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049952
@@ -269,7 +269,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: "右膝手術。夫が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -277,7 +277,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: "腕に火傷の傷痕。母が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -285,7 +285,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: "右膝手術。妻が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -293,7 +293,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: "数学を教える。右膝手術。父が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -301,7 +301,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: "首に火傷の傷痕。妻が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -309,7 +309,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: "左膝手術。母が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -317,7 +317,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: "手首に傷痕。息子が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -325,7 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: "左膝手術。妻が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -333,7 +333,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: "虫垂手術。兄が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -341,7 +341,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: "\u30BF\u30AF\u30B7\u30FC\u904B\u8EE2\u624B\u3002\u72EC\u8EAB\u4E3B\u7FA9\u3002\u540C\u50DA\u304C\u5C4A\u51FA\u3002"
+    m_Localized: "\u30BF\u30AF\u30B7\u30FC\u3092\u904B\u8EE2\u3059\u308B\u3002\u72EC\u8EAB\u4E3B\u7FA9\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -349,7 +349,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049973
-    m_Localized: "右人差し指の先が欠損。父が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049974
@@ -357,7 +357,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: "腰を手術。夫が届出。"
+    m_Localized: "\u7279\u8A18\u4E8B\u9805\u306A\u3057\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
@@ -421,7 +421,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619532
-    m_Localized: "番号<pos=49>施設名<pos=218>作業内容<pos=400>勤務<pos=480>人数"
+    m_Localized: "\u756A\u53F7<pos=49>\u65BD\u8A2D\u540D<pos=218>\u4F5C\u696D\u5185\u5BB9<pos=400>\u52E4\u52D9<pos=480>\u4EBA\u6570"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619530

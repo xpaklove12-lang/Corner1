@@ -268,6 +268,182 @@ MonoBehaviour:
     m_Key: case.saver.date
     m_Metadata:
       m_Items: []
+  - m_Id: 1660362795364352
+    m_Key: case.roster.handed0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113088
+    m_Key: case.roster.handed1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113089
+    m_Key: case.roster.reporter.wife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113090
+    m_Key: case.roster.reporter.husband
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113091
+    m_Key: case.roster.reporter.mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113092
+    m_Key: case.roster.reporter.father
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113093
+    m_Key: case.roster.reporter.son
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113094
+    m_Key: case.roster.reporter.daughter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113095
+    m_Key: case.roster.reporter.olderBrotherOfMan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113096
+    m_Key: case.roster.reporter.olderBrotherOfWoman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113097
+    m_Key: case.roster.reporter.olderSisterOfMan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113098
+    m_Key: case.roster.reporter.olderSisterOfWoman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113099
+    m_Key: case.roster.reporter.youngerSister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113100
+    m_Key: case.roster.reporter.friend
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113101
+    m_Key: case.roster.reporter.coworker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113102
+    m_Key: case.roster.reporter.landlord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113103
+    m_Key: case.roster.reporter.regular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113104
+    m_Key: case.roster.trait.rightKnee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113105
+    m_Key: case.roster.trait.leftKnee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113106
+    m_Key: case.roster.trait.backSurgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113107
+    m_Key: case.roster.trait.shoulderSurgery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113108
+    m_Key: case.roster.trait.appendix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113109
+    m_Key: case.roster.trait.foreheadScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113110
+    m_Key: case.roster.trait.neckScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113111
+    m_Key: case.roster.trait.cheekScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113112
+    m_Key: case.roster.trait.chinScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113113
+    m_Key: case.roster.trait.handScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113114
+    m_Key: case.roster.trait.wristScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113115
+    m_Key: case.roster.trait.armBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113116
+    m_Key: case.roster.trait.neckBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113117
+    m_Key: case.roster.trait.wristBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113118
+    m_Key: case.roster.trait.leftThumb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113119
+    m_Key: case.roster.trait.leftIndex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113120
+    m_Key: case.roster.trait.leftMiddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113121
+    m_Key: case.roster.trait.leftRing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113122
+    m_Key: case.roster.trait.rightThumb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113123
+    m_Key: case.roster.trait.rightIndex
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113124
+    m_Key: case.roster.trait.rightMiddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113125
+    m_Key: case.roster.trait.rightRing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113126
+    m_Key: case.roster.trait.armTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113127
+    m_Key: case.roster.trait.shoulderTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113128
+    m_Key: case.roster.trait.backTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113129
+    m_Key: case.roster.trait.wristTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1660362833113130
+    m_Key: case.roster.trait.ankleTattoo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

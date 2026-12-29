@@ -120,6 +120,7 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _detailLabels;
         [SerializeField] private TMP_Text _traits;
         [SerializeField] private TMP_Text _workplace;
+        [SerializeField] private TMP_Text _reporter;
         [SerializeField] private TMP_Text _note;
         private readonly LocalizedString _labels = new("Desktop", "roster.details");
         [SerializeField] private Color _closedText;
@@ -425,6 +426,7 @@ namespace EyeMaze
             _detailLabels.text = selected ? _labels.GetLocalizedString() : "";
             _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
             _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
+            _reporter.text = selected ? Case.ReporterOf(Now.Person) : "";
             _note.text = selected ? Case.NoteOf(Now.Person) : "";
             _toggleExclusion.interactable = Usable && selected;
             _excludeLabel.text = (excluded ? _restore : _exclude).GetLocalizedString();

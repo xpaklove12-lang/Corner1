@@ -19,51 +19,54 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 6542196900128
-    m_Localized: "남은 기회  <b>{0} / {1}</b>"
+    m_Localized: "\uB0A8\uC740 \uAE30\uD68C  <b>{0} / {1}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: "신체 특징\n근무지\n신고 내용"
+    m_Localized: "\uC2E0\uCCB4 \uD2B9\uC9D5\n\uADFC\uBB34\uC9C0\n\uC2E0\uACE0\uC790\n\uC2E0\uACE0
+      \uB0B4\uC6A9"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900120
-    m_Localized: "전체"
+    m_Localized: "\uC804\uCCB4"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "이름<pos=142>나이<pos=225>직업<pos=364>실종 전 근무지"
+    m_Localized: "\uC774\uB984<pos=142>\uB098\uC774<pos=225>\uC9C1\uC5C5<pos=364>\uC2E4\uC885
+      \uC804 \uADFC\uBB34\uC9C0"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
-    m_Localized: "초기화"
+    m_Localized: "\uCD08\uAE30\uD654"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900123
-    m_Localized: "후보 제외"
+    m_Localized: "\uD6C4\uBCF4 \uC81C\uC678"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900124
-    m_Localized: "후보 복구"
+    m_Localized: "\uD6C4\uBCF4 \uBCF5\uAD6C"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900125
-    m_Localized: "실종 신고 기록"
+    m_Localized: "\uC2E4\uC885 \uC2E0\uACE0 \uAE30\uB85D"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900126
-    m_Localized: "명단에서 이름을 선택하면 신고 기록이 표시됩니다."
+    m_Localized: "\uBA85\uB2E8\uC5D0\uC11C \uC774\uB984\uC744 \uC120\uD0DD\uD558\uBA74
+      \uC2E0\uACE0 \uAE30\uB85D\uC774 \uD45C\uC2DC\uB429\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800130
-    m_Localized: "사진 복원   {0} / {1}"
+    m_Localized: "\uC0AC\uC9C4 \uBCF5\uC6D0   {0} / {1}"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800100
-    m_Localized: "수사 지도"
+    m_Localized: "\uC218\uC0AC \uC9C0\uB3C4"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800101
-    m_Localized: "수색 후보"
+    m_Localized: "\uC218\uC0C9 \uD6C4\uBCF4"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855477
@@ -92,7 +95,9 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80 \uB0B4\uBD80\uB9DD\n\n\uC99D\uAC70 \uBCF4\uAD00\uC18C\uC5D0 \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC678\uBD80 \uB124\uD2B8\uC6CC\uD06C \uC811\uC18D\uC740 \uC81C\uD55C\uB429\uB2C8\uB2E4."
+    m_Localized: "\uD2B9\uBCC4\uC218\uC0AC\uBCF8\uBD80 \uB0B4\uBD80\uB9DD\n\n\uC99D\uAC70
+      \uBCF4\uAD00\uC18C\uC5D0 \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC678\uBD80
+      \uB124\uD2B8\uC6CC\uD06C \uC811\uC18D\uC740 \uC81C\uD55C\uB429\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -227,7 +232,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
-    m_Localized: "시신 발견 위치"
+    m_Localized: "\uC2DC\uC2E0 \uBC1C\uACAC \uC704\uCE58"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000082
@@ -898,11 +903,13 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000006
-    m_Localized: "\uC0AC\uC9C4\uACFC \uAC19\uC740 \uB208\uC379, \uCF67\uB300, \uD131\uC744 \uACE8\uB77C \uBABD\uD0C0\uC8FC\uB97C \uC644\uC131\uD558\uC2ED\uC2DC\uC624."
+    m_Localized: "\uC0AC\uC9C4\uACFC \uAC19\uC740 \uB208\uC379, \uCF67\uB300, \uD131\uC744
+      \uACE8\uB77C \uBABD\uD0C0\uC8FC\uB97C \uC644\uC131\uD558\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000007
-    m_Localized: "\uAC00\uC7A5 \uB2EE\uC740 \uC218\uBC30\uC790\uB294 {0}\uC785\uB2C8\uB2E4. {1}\uACF3 \uC911 {2}\uACF3\uC774 \uC77C\uCE58\uD569\uB2C8\uB2E4."
+    m_Localized: "\uAC00\uC7A5 \uB2EE\uC740 \uC218\uBC30\uC790\uB294 {0}\uC785\uB2C8\uB2E4.
+      {1}\uACF3 \uC911 {2}\uACF3\uC774 \uC77C\uCE58\uD569\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000008
@@ -922,7 +929,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000012
-    m_Localized: "\uBB34\uAD00\uD55C \uC0AC\uB78C\uC785\uB2C8\uB2E4. \uD55C \uBC88 \uB354 \uD2C0\uB9AC\uBA74 \uC218\uC0AC\uC5D0\uC11C \uC81C\uC678\uB429\uB2C8\uB2E4."
+    m_Localized: "\uBB34\uAD00\uD55C \uC0AC\uB78C\uC785\uB2C8\uB2E4. \uD55C \uBC88
+      \uB354 \uD2C0\uB9AC\uBA74 \uC218\uC0AC\uC5D0\uC11C \uC81C\uC678\uB429\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000013
@@ -930,7 +938,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000014
-    m_Localized: "\uC0AC\uC9C4\uC744 \uB204\uB978 \uCC44 \uC704\uC544\uB798\uB85C \uB04C\uC5B4 \uC2A4\uCE94\uD558\uC2ED\uC2DC\uC624."
+    m_Localized: "\uC0AC\uC9C4\uC744 \uB204\uB978 \uCC44 \uC704\uC544\uB798\uB85C
+      \uB04C\uC5B4 \uC2A4\uCE94\uD558\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000015
@@ -942,7 +951,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000017
-    m_Localized: "\uBABD\uD0C0\uC8FC\uB97C \uC644\uC131\uD588\uC2B5\uB2C8\uB2E4. \uC218\uBC30\uC790\uB97C \uC870\uD68C\uD558\uC2ED\uC2DC\uC624."
+    m_Localized: "\uBABD\uD0C0\uC8FC\uB97C \uC644\uC131\uD588\uC2B5\uB2C8\uB2E4.
+      \uC218\uBC30\uC790\uB97C \uC870\uD68C\uD558\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 613200000000018
