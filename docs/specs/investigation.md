@@ -214,6 +214,7 @@ flowchart TD
 
 - 창 제목 아래에 바로 검색 조건이 나온다. 명단은 다섯 줄로 표시하고 여섯 명 이상이면 휠과 공용 세로 스크롤바로 이동한다.
 - 성별, 주 사용 손(왼손·오른손), 나이대, 신체 특징(수술 자국·흉터·손가락 결손·문신), 직업 중 원하는 조건을 고르면 모두 일치하는 사람만 즉시 남는다. 신체 특징을 고르지 않으면 특징이 기재되지 않은 사람도 포함한다. 같은 값을 다시 누르면 해당 조건만 풀리고 다른 값을 누르면 교체된다. 하단 왼쪽 초기화는 직접 제외한 표시를 유지한 채 조건을 모두 풀고 전체 명단 맨 위로 돌아간다.
+- 수술 자국을 고르면 신고 내용에 수술이나 그와 관련된 부상 단서가 있는 사람이 남는다. 1일차에는 오른 무릎을 크게 다친 사람과 인대가 끊어진 사람도 포함한다. 신고 기록의 신체 특징 칸에 수술 자국을 추가로 표시하지 않는다.
 - 검안 정보를 받아야 직업 조회를 시작할 수 있다. 조회하는 동안 다른 조건을 바꿀 수 없다. 한 번 조회하면 같은 날 맡은 모든 피해자에게 직업 조건이 열린다. 직업의 표시 순서가 언어에 따라 달라져도 선택한 직업은 유지한다.
 - 성별은 검색 조건으로만 쓰고 명단에는 이름, 나이, 직업과 근무지를 표시한다. 신고 기록의 본문은 같은 글꼴과 굵기로 표시한다. 한 사람을 고르면 그 사람의 신고 기록에 신체 특징, 근무지, 신고자, 신고 내용을 나눠 표시한다. 신체 특징에는 흉터, 문신, 손가락 결손처럼 겉으로 보이는 특징을 적고, 없으면 "—"로 둔다. 주로 쓰는 손은 몇 명의 신고 내용에만 적어, 적히지 않은 사람은 다른 단서로 가린다. 위치를 신고한 사람은 "오른 엄지 끝마디 결손"처럼 위치까지 적는다. 수술이나 다친 일처럼 겉으로 보이지 않는 것은 신체 특징이 아니라 신고 내용에 가족이 아는 일로 적어, 검안 정보의 자국과 이어 보게 한다. 신고 내용에는 신체 특징과 신고자, 근무지 이름을 반복하지 않고 하는 일과 사정, 사라진 때를 문장으로 적으며, 적을 것이 없으면 "—"로 둔다. 선택한 사람이 화면 밖으로 나가거나 조건을 바꾸면 선택을 해제한다.
 - 실종자 조회를 열면 이미 받은 검안 정보와 소지품이 각각 별도 창에서 열린다. 조회 창이 맨 앞일 때 현재 사건의 대조 자료가 도착하면 해당 자료를 열고 조회 창을 다시 앞으로 가져온다.
@@ -471,6 +472,7 @@ flowchart TD
 - 남겨 둔 사진 묶음에는 조사 글이 없다. 묶음 수를 늘리려면 그 묶음의 글부터 쓴다.
 - 눈 주인은 명단의 순번으로 저장된다. 명단에서 사람을 빼거나 순서를 바꾸면 순번도 함께 고친다.
 - 신체 특징에 위치가 없는 실종자는 시신의 특징과 비교해도 제외되지 않는 후보다. 위치를 새로 적으면 답이 쉬워지거나 달라질 수 있다. 신고자와 위치를 적은 특징은 `Investigation` 표의 `case.roster.reporter`, `case.roster.trait` 항목을 여러 사람이 함께 쓴다.
+- 사건별 실종자 명단의 신체 특징 번호 0은 수술 자국 검색에만 쓴다. 해당 번호는 신고 내용과 함께 관리한다. 번역에 따라 검색 결과가 달라지지 않도록 신고 문장에서 단어를 찾지 않는다.
 - 명단을 고치면 전체 인원과 끝까지 스크롤한 결과, 조건 조합과 신고 단서로 한 명을 가릴 수 있는지 확인한다. 다섯 줄은 표시 수이며 결과 제한이 아니다.
 - TV 속보와 신문(`CaseBulletins`)은 씬에 남아 있지만 지금 사건에서는 재생하지 않는다.
 - 수사관 컴퓨터의 출동 보도에서 장면별 유지 시간, 위치, 기울기, 확대율과 겹침 시간을 설정한다. `BulletinPrint.shader`와 News 계열 머티리얼에서 디더링, 종이와 TV 질감을 조절한다.
@@ -493,7 +495,7 @@ flowchart TD
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
+| CASE-13 | `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
