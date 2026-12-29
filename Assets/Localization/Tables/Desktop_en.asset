@@ -996,6 +996,14 @@ MonoBehaviour:
     m_Localized: Differs
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000000023
+    m_Localized: "Full map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000024
+    m_Localized: "Fit sites"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

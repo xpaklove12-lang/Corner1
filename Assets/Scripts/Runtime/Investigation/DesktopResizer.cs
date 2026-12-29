@@ -47,6 +47,8 @@ namespace EyeMaze
         // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
         private Rect? _keptArea;
         private bool _released;
+        private float _heightBeforeComparison;
+        private bool _freeColumn;
         private bool _manualHeight;
         private bool _startManualHeight;
 
@@ -58,7 +60,9 @@ namespace EyeMaze
             Vector2.Scale(_window.rect.size, WindowScale));
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
         internal bool Kept => _keptArea.HasValue && !_released;
+        internal float? ManualHeight => _manualHeight ? (_released ? _heightBeforeComparison : _window.rect.height) : null;
         internal bool Responsive => _responsive != null;
+        internal bool AutoHeight => Responsive && !_manualHeight && (!_released || _freeColumn) && _dragEdge == Vector2Int.zero;
         internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
@@ -98,8 +102,15 @@ namespace EyeMaze
             Place(_originalFrame);
         }
 
-        /// <summary>모두 나란히 놓는 동안 released이면 사용자가 바꾼 크기를 쓰지 않고, 아니면 다시 쓴다. 기억한 크기는 지우지 않는다.</summary>
-        internal void Release(bool released) => _released = released;
+        /// <summary>released가 참이면 비교 전 크기를 보존하고 freeColumn인 경우에만 같은 열 안에서 높이 조절을 허용한다.</summary>
+        internal void Release(bool released, bool freeColumn = false)
+        {
+            if (released) _heightBeforeComparison = _window.rect.height;
+            _released = released;
+            _freeColumn = freeColumn;
+            // 비교 칸과 복원할 창의 크기가 같아도 자동 높이 적용 여부가 달라진다.
+            if (Responsive) _responsive.InvalidateLayout();
+        }
 
         /// <summary>제목 줄을 끌어 옮긴 창이 크기를 바꾼 창이면 옮긴 자리도 기억한다. 입력값은 없으며 기억한 영역을 바꾼다.</summary>
         internal void KeepMoved()
@@ -138,14 +149,22 @@ namespace EyeMaze
             Place(WindowSpace(area));
         }
 
+        /// <summary>지도 결과가 열리거나 닫힐 때 기준 지도 높이에서 다시 내용 높이를 따르게 한다.</summary>
+        internal void FollowContentHeight() => _manualHeight = false;
+
+        /// <summary>원하는 창 높이 desired를 작업 영역 안으로 제한한다. 비교 또는 수동 조절 중에는 현재 창 높이를 반환한다.</summary>
+        internal float ContentHeight(float desired) => AutoHeight
+            ? Mathf.Clamp(Mathf.Ceil(desired), Smallest.y, WorkArea.height / WindowScale.y)
+            : _window.rect.height;
+
         /// <summary>내용이 요구하는 전체 높이 desired를 작업 영역 안에 적용하고 창 크기가 바뀌었는지 반환한다.</summary>
         internal bool FitContentHeight(float desired)
         {
-            if (!Responsive || _released || _dragEdge != Vector2Int.zero || _manualHeight) return false;
+            if (!AutoHeight) return false;
             Rect area = DesktopFrame;
             Rect work = WorkArea;
             if (work.height <= 0f || work.width <= 0f) return false;
-            float height = Mathf.Clamp(Mathf.Ceil(desired) * WindowScale.y, MinimumSize.y, work.height);
+            float height = ContentHeight(desired) * WindowScale.y;
             if (Mathf.Abs(area.height - height) < 0.5f && area.yMin >= work.yMin && area.yMax <= work.yMax) return false;
 
             // 높이가 늘어날 때 제목 줄을 제자리에 두고 작업 표시줄과 닿으면 위로 민다.

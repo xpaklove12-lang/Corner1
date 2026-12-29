@@ -35,7 +35,7 @@ namespace EyeMaze
         [SerializeField] private Rect _belongingsFrame;
         private readonly HashSet<DesktopWindow> _placedReferences = new();
         private readonly List<(DesktopWindow window, DesktopResizer resizer)> _windows = new();
-        private (DesktopResizer photo, DesktopResizer map, DesktopResizer candidates) _evidence;
+        private (DesktopResizer photo, DesktopResizer map) _evidence;
         private DesktopResizer[] _compared = System.Array.Empty<DesktopResizer>();
 
         internal Button Button => _button;
@@ -72,8 +72,8 @@ namespace EyeMaze
         /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
         private void RefreshLabel() => _label.text = (_compared.Length > 0 ? _restoreLabel : _compareLabel).GetLocalizedString();
 
-        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진, 지도, 후보 목록을 함께 비교할 때의 순서를 기억하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
-        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map, DesktopWindow candidates)
+        /// <summary>단말의 창 windows에서 크기 조절기를 찾고 사진 창 photo와 지도 창 map의 위치를 비교할 수 있도록 연결하고, 사용자가 바꿔 둔 크기와 자리를 불러온다.</summary>
+        internal void Bind(IEnumerable<DesktopWindow> windows, DesktopWindow photo, DesktopWindow map)
         {
             foreach (DesktopWindow window in windows)
             {
@@ -83,7 +83,6 @@ namespace EyeMaze
                 _windows.Add((window, resizer));
                 if (window == photo) _evidence.photo = resizer;
                 else if (window == map) _evidence.map = resizer;
-                else if (window == candidates) _evidence.candidates = resizer;
             }
         }
 
@@ -119,7 +118,8 @@ namespace EyeMaze
                 {
                     window.RememberFrame();
                     // 나란히 놓은 자리가 사용자가 정한 자리로 저장되지 않게 한다.
-                    window.Release(true);
+                    // 사진 옆에 지도만 놓이면 아래쪽을 다른 창과 나누지 않아 검색 결과를 펼칠 수 있다.
+                    window.Release(true, window == _evidence.map && _compared.Length == 1);
                 }
                 Arrange(_compared, visible.Contains(_evidence.photo));
             }
@@ -138,7 +138,7 @@ namespace EyeMaze
             return area;
         }
 
-        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 지도와 후보는 사진 옆에서 위아래로 나눈다.</summary>
+        /// <summary>사진 창을 고정하고 남은 영역에 다른 창을 배치한다. 사진 옆에 창이 두 개면 위아래로 나눈다.</summary>
         private void Arrange(DesktopResizer[] visible, bool reading)
         {
             Rect area = _workspace.Area;
@@ -152,7 +152,7 @@ namespace EyeMaze
                 return;
             }
 
-            bool stack = reading && (visible.Length <= 2 || (visible.Length == 3 && visible.Contains(_evidence.map) && visible.Contains(_evidence.candidates)));
+            bool stack = reading && visible.Length <= 2;
             int columns = stack ? 1 : Mathf.Max(2, Mathf.RoundToInt(Mathf.Sqrt(visible.Length)));
             int rows = (visible.Length + columns - 1) / columns;
             float[] widths = new float[columns];
