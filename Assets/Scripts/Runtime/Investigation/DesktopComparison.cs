@@ -59,14 +59,14 @@ namespace EyeMaze
         private void FollowDesktop()
         {
             foreach (var entry in _windows)
-                if (entry.resizer.Kept) entry.resizer.RestoreFrame();
+                if (entry.resizer.Maximized || entry.resizer.Kept) entry.resizer.RestoreFrame();
         }
 
         /// <summary>새로 보이는 창 window가 사용자가 크기를 바꾼 창이면 기억한 크기와 자리로 놓는다. 비교하느라 배치한 창은 그대로 둔다.</summary>
         internal void PlaceKept(DesktopWindow window)
         {
             foreach (var entry in _windows)
-                if (entry.window == window && entry.resizer.Kept) entry.resizer.RestoreFrame();
+                if (entry.window == window && (entry.resizer.Maximized || entry.resizer.Kept)) entry.resizer.RestoreFrame();
         }
 
         /// <summary>현재 언어와 비교 상태에 맞는 다음 동작을 작업 표시줄 단추에 적는다.</summary>
@@ -92,7 +92,7 @@ namespace EyeMaze
             Rect cell = autopsy ? _autopsyFrame : _belongingsFrame;
             if (cell.width <= 0 || cell.height <= 0 || !_placedReferences.Add(window)) return;
             DesktopResizer resizer = _windows.First(entry => entry.window == window).resizer;
-            if (resizer.Kept || _compared.Contains(resizer)) return;
+            if (resizer.Maximized || resizer.Kept || _compared.Contains(resizer)) return;
             resizer.RememberFrame();
             FitWindow(resizer, cell);
         }
@@ -102,18 +102,22 @@ namespace EyeMaze
         {
             if (_compared.Length > 0)
             {
-                foreach (DesktopResizer window in _compared)
+                foreach (var entry in _windows)
                 {
-                    window.Release(false);
-                    window.RestoreFrame();
+                    if (!_compared.Contains(entry.resizer)) continue;
+                    entry.window.RestoreSize();
+                    entry.resizer.Release(false);
+                    entry.resizer.RestoreFrame();
                 }
                 _compared = System.Array.Empty<DesktopResizer>();
             }
             else
             {
-                var visible = _windows.Where(entry => entry.window.IsShown).Select(entry => entry.resizer).ToArray();
+                var visible = _windows.Where(entry => entry.window.IsShown).ToArray();
                 if (visible.Length < 2) return;
-                _compared = visible.Where(window => window != _evidence.photo).ToArray();
+                // 사진 창까지 원래 크기로 돌려야 비교할 자리를 올바르게 계산할 수 있다.
+                foreach (var entry in visible) entry.window.RestoreSize();
+                _compared = visible.Select(entry => entry.resizer).Where(window => window != _evidence.photo).ToArray();
                 foreach (DesktopResizer window in _compared)
                 {
                     window.RememberFrame();
@@ -121,7 +125,7 @@ namespace EyeMaze
                     // 사진 옆에 지도만 놓이면 아래쪽을 다른 창과 나누지 않아 검색 결과를 펼칠 수 있다.
                     window.Release(true, window == _evidence.map && _compared.Length == 1);
                 }
-                Arrange(_compared, visible.Contains(_evidence.photo));
+                Arrange(_compared, visible.Any(entry => entry.resizer == _evidence.photo));
             }
             RefreshLabel();
         }

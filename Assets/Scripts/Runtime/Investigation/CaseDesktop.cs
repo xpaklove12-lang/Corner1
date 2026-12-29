@@ -114,11 +114,7 @@ namespace EyeMaze
         {
             _mapLayout = _mapWindow.GetComponent<MapWindowLayout>();
             // 비교할 때 두 사람의 검안 파일을 같은 줄에서 읽도록 문서 창부터 등록한다.
-            foreach (CaseNotepad pad in _notepads)
-            {
-                pad.Bind(this);
-                _windows.Add(pad.Window);
-            }
+            foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
             _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window });
@@ -129,7 +125,11 @@ namespace EyeMaze
                 int slot = i;
                 _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
             }
-            foreach (DesktopWindow window in _windows) window.TaskPressed += SelectTask;
+            foreach (DesktopWindow window in _windows)
+            {
+                window.Bind(this);
+                window.TaskPressed += SelectTask;
+            }
             _reader.BindPhotoAction();
             RefreshApps();
             _comparison = _terminal.GetComponentInChildren<DesktopComparison>(true);

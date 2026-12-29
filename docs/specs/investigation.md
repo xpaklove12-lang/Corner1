@@ -212,7 +212,7 @@ flowchart TD
 바탕 화면의 실종자 조회 아이콘으로 명단을 연다. 인계 중에는 강연수에게 답장해 인계를 마치라는 안내가 나온다. 인계가 끝나면 조건을 고르기 전부터 해당 사건의 전체 명단을 조회할 수 있다.
 
 - 창 제목 아래에 바로 검색 조건이 나온다. 명단은 다섯 줄로 표시하고 여섯 명 이상이면 휠과 공용 세로 스크롤바로 이동한다.
-- 성별, 나이대, 직업은 각 줄의 단추로 바로 고른다. 같은 값을 다시 누르면 해당 조건만 해제하고 다른 값을 누르면 교체한다. 조건을 바꾸면 일치하는 사람만 즉시 남는다. 하단 왼쪽 초기화를 누르면 전체 명단의 맨 위로 돌아간다.
+- 성별, 주 사용 손(왼손·오른손), 나이대, 신체 특징(수술 자국·흉터·손가락 결손·문신), 직업 중 원하는 조건을 고르면 모두 일치하는 사람만 즉시 남는다. 신체 특징을 고르지 않으면 특징이 기재되지 않은 사람도 포함한다. 같은 값을 다시 누르면 해당 조건만 풀리고 다른 값을 누르면 교체된다. 하단 왼쪽 초기화는 직접 제외한 표시를 유지한 채 조건을 모두 풀고 전체 명단 맨 위로 돌아간다.
 - 검안 정보를 받아야 직업 조회를 시작할 수 있다. 조회하는 동안 다른 조건을 바꿀 수 없다. 한 번 조회하면 같은 날 맡은 모든 피해자에게 직업 조건이 열린다. 직업의 표시 순서가 언어에 따라 달라져도 선택한 직업은 유지한다.
 - 성별은 검색 조건으로만 쓰고 명단에는 이름, 나이, 직업과 근무지를 표시한다. 신고 기록의 본문은 같은 글꼴과 굵기로 표시한다. 한 사람을 고르면 그 사람의 신고 기록에 신체 특징, 근무지, 신고자, 신고 내용을 나눠 표시한다. 신체 특징에는 "오른손잡이"처럼 주로 쓰는 손과 몸의 특징을 적고, 위치를 신고한 사람은 "오른 엄지 끝마디 결손"처럼 위치까지 적는다. 신고 내용에는 몸 이야기와 신고자, 근무지 이름을 반복하지 않고 하는 일과 사정, 사라진 때를 문장으로 적으며, 적을 것이 없으면 "—"로 둔다. 선택한 사람이 화면 밖으로 나가거나 조건을 바꾸면 선택을 해제한다.
 - 실종자 조회를 열면 이미 받은 검안 정보와 소지품이 각각 별도 창에서 열린다. 조회 창이 맨 앞일 때 현재 사건의 대조 자료가 도착하면 해당 자료를 열고 조회 창을 다시 앞으로 가져온다.
@@ -237,10 +237,10 @@ flowchart TD
 
 컴퓨터에서 사진, 지도, 메신저, 신원 확인과 문서 창을 함께 띄워 놓고 견줄 수 있다. 모니터 안의 기본 글자 크기는 최소 18이다. 창은 처음에 왼쪽 아이콘 열과 아래 작업 표시줄을 제외한 영역 중앙에 놓인다. 바탕 화면 프리팹도 중앙을 기준으로 1160×814 작업 영역을 표시한다.
 
-- 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다.
+- 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 제목 표시줄 왼쪽에는 프로그램 아이콘과 제목, 오른쪽에는 최소화, 최대화·복원, 닫기 단추가 놓인다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다. 단추 위에서 끌어도 창은 움직이지 않는다.
 - 작업 표시줄에는 연 순서대로 단추가 있다. 단추에는 파일이나 프로그램 이름을 줄이지 않고 적고, 너비는 그 이름에 맞춘다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
 - 창을 열거나 닫고 최소화하거나 복원해도 다른 창은 움직이지 않는다. 두 창 이상 보일 때 작업 표시줄의 비교 단추나 F3을 누르면 그때 보이는 창을 나란히 놓는다. 사진 창이 없을 때는 두 개를 좌우에, 세 개를 왼쪽에 둘과 오른쪽에 하나로, 네 개를 두 줄에 둘씩 놓는다. 수사 사진 창이 보이면 사진 창의 자리와 크기를 유지하고 양옆에서 공간이 더 넓은 쪽에 다른 창을 놓는다. 지도와 그 아래 후보 목록은 한 창으로 배치한다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
-- 비교 중에는 새로 여는 창도 자동으로 배치하지 않는다. 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 수사사진 창은 직접 조절한 위치와 크기를 유지한다.
+- 비교를 시작할 때는 보이는 창의 최대화를 먼저 해제한다. 비교 중에 창을 최대화했다가 제목 줄에서 복원하면 같은 비교 칸으로 돌아간다. 작업 표시줄의 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 비교 중 새로 연 창과 수사 사진 창은 직접 조절한 위치와 크기를 유지한다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
 - 메모장은 제목 줄이 서로 어긋나도록 열리며 작업 표시줄에서 문서를 전환한다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
@@ -252,12 +252,15 @@ flowchart TD
 
 창의 가장자리나 모서리를 끌면 잡은 쪽만 움직여 창 크기가 바뀐다. 비교 중 작아진 창도 표시된 크기를 기준으로 옮기거나 늘린다. 잡을 수 있는 자리에서는 커서가 양쪽 화살표가 되고, 오른쪽 아래 모서리에는 빗금이 보인다.
 
+- 제목 표시줄 오른쪽의 가운데 단추를 누르면 작업 표시줄 위의 바탕 화면을 채운다. 단추가 겹친 사각형으로 바뀌고 다시 누르면 원래 크기와 위치로 돌아온다. 내용이 바뀐 경우에는 복원한 너비에서 기존 자동 높이 규칙을 적용한다.
+- 최대화한 창은 이동과 테두리 조절을 잠그고 모서리 빗금을 숨긴다. 최소화 후 다시 표시하면 최대화를 유지한다. 닫고 다시 열면 최대화 이전의 일반 창으로 돌아온다.
 - 기록 열람, 메모장, 메신저는 새 너비에 맞춰 글 줄을 다시 나누고, 높이만큼 더 많거나 적은 줄을 보인다. 메신저는 마지막 줄을 보고 있었으면 계속 마지막 줄을, 지난 대화를 읽고 있었으면 맨 위에 보이던 글을 그대로 보인다.
 - 메신저, 수사 사진, 수사 지도와 실종자 조회는 글자 크기를 유지한 채 현재 창 너비에 맞춰 내용을 배치한다. 필요한 만큼 창 높이를 맞추고 작업 표시줄과 화면 위쪽 경계에 닿으면 본문을 스크롤한다. 사용자가 직접 높이를 정했거나 비교 배치 중이면 정해진 높이를 우선한다. 창 너비만 조절하면 자동 높이를 유지한다.
 - 메신저는 폭 740 미만이거나 높이 340 미만일 때 연락처를 위쪽 탭으로 바꾼다. 출동 보고 중에는 좁은 창의 연락처 탭을 접고 아래쪽에 회신과 파견 단추를 둔다.
 - 수사 사진은 폭 740 이상에서 사진과 조사 글을 좌우에 놓고, 더 좁으면 위아래로 놓는다. 사진의 비율을 지키고 사진 이동과 진행 단추는 스크롤 영역 밖에 둔다.
 - 검색이 끝나면 수사 지도의 윗선과 지도 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다. 비교 배치 등으로 높이가 부족하면 지도와 목록을 주어진 공간에 맞추고 파견 영역을 남긴다.
-- 너비와 관계없이 지도 아래에 후보 목록을 둔다. 기본 크기에서는 네 행이 보이고 나머지는 세로 스크롤바로 확인한다. 좁으면 시설별로 정보를 여러 줄에 나눠 표시하고 파견 단추를 안내 아래에 둔다. 실종자 조회는 폭 606 미만에서 명단 한 행을 여러 줄로 나누고 신고 기록의 각 항목에 제목을 붙인다. 선택한 사람의 기록은 화면 아래에 가려지지 않게 스크롤한다.
+- 너비와 관계없이 지도 아래에 후보 목록을 둔다. 기본 크기에서는 네 행이 보이고 나머지는 세로 스크롤바로 확인한다. 좁으면 시설별로 정보를 여러 줄에 나눠 표시하고 파견 단추를 안내 아래에 둔다.
+- 실종자 조회는 성별과 주 사용 손을 한 줄에 놓는다. 폭 606 미만이면 두 조건을 별도 줄로 나누고 각 조건의 선택지를 두 열로 배치한다. 이때 명단 한 행을 여러 줄로 나누고 신고 기록의 각 항목에 제목을 붙인다. 선택한 사람의 기록은 화면 아래에 가려지지 않게 스크롤한다.
 - 소지품 창에서는 그림의 비율을 유지하고 설명과 뒤집기 단추를 남긴다. 작은 창은 축소 그림 아래의 이름을 접고, 물건이 하나면 선택 목록 전체를 접는다.
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
 - 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다.
@@ -375,7 +378,7 @@ flowchart TD
 눈이 둘 이상인 날에는 메신저, 사진 창, 실종자 조회 창, 기록 열람의 위쪽과 옵토그래퍼 렌즈 아래에 눈을 고르는 탭이 나온다.
 
 - 탭에는 피해자 이름표와 "판독 중", "수색 중", "신원 확인 중", "완료" 가운데 하나가 적힌다.
-- 창이 좁아 제목과 탭이 한 줄에 다 들어가지 않으면 작업 표시줄처럼 탭의 폭을 줄이고 글의 끝을 "…"로 줄인다. 피해자 이름표는 남긴다. 제목은 탭 앞에서 끝나고, 모자라면 같은 방식으로 줄인다.
+- 창이 좁아지면 탭의 폭을 줄이고, 진행 상태까지 들어가지 않으면 피해자 이름표만 표시한다. 이름표도 길면 피해자 번호를 남긴다. 창 제목은 탭과 최소화 단추 앞에서 끝나고 공간이 부족하면 끝을 "…"로 줄인다. 글자 크기는 유지한다.
 - 한 곳에서 바꾸면 모든 창과 옵토그래퍼가 함께 바뀐다. 공유 지도를 대조할 때는 해당 사진의 피해자 이름표와 원본, 사진 번호, 조사 글이 함께 바뀐다. 대조가 끝나면 보던 눈과 사진으로 돌아온다. 3일차에는 사진 번호를 눈마다 기억한다. 자동 대조 중에는 사진 창의 탭 표시만 사진 주인을 따라가고 다른 창의 수사 대상은 유지된다. 지도 미리보기와 대조 지도 중 마지막으로 열어 둔 보기는 두 눈에 공통으로 적용한다. 사진을 아직 받지 않은 눈을 거쳐도 유지한다.
 - 렌즈를 확대한 동안, 후보 검색, 직업 조회, 파견 보고 중에는 탭이 흐려지고 바꿀 수 없다.
 - 눈이 하나인 날에는 탭이 나오지 않는다.
@@ -441,6 +444,7 @@ flowchart TD
 - 정답 구역, 출동 횟수, 실종자와 검색 값, 눈 주인은 `Assets/Data/IdentityCase01.asset`에 있고 글은 문자열 표 Game의 `case.person`, `case.roster`, `case.identity` 줄에 있다. 직업은 실종자마다 문구 키로 적고 조회 조건은 명단에서 모은다. 메모장 글에 `<page>`를 넣으면 그 뒤의 첫 줄이 소제목이 된다. 검안 정보는 각 사건 자료의 수신 문서에서 `case.autopsy` 본문 하나를 연결한다. Forensic 표의 사건별 본문에서 세 칸 띄어쓰기로 항목 이름과 내용을 구분한다. `[date]`는 시신 발견 단계의 날짜를 쓴다. 3일차 두 번째 사람은 `day3.case.partner.autopsy.body`를 쓴다. 조사 글은 문자열 표 Game의 `case_lock.survey`, 마음의 소리는 `case_lock.voice` 줄이다(한 칸에 줄을 바꿔 여러 개를 쓴다). 마음의 소리가 나오는 화면은 수사관 컴퓨터 아래의 "떠오르는 기억"이고, 어두워지고 또렷해지는 시간과 글자 속도, 흔들리는 폭, 글이 떠다니는 폭, 광경의 어둡기를 조절한다.
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
+- 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
@@ -488,14 +492,14 @@ flowchart TD
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
 | CASE-11 | `IdentityWindow.Submit`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.Turn`, `IdentityCase.Matches`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
+| CASE-13 | `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
 | CASE-21 | `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange` |
+| CASE-22 | `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
+| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |
@@ -511,5 +515,5 @@ flowchart TD
 | CASE-64 | `바탕 화면.prefab`, `CaseDesktop.RefreshApps` |
 | CASE-29 | `CaseMessenger.CanReceiveFirstContact`, `CaseMessenger.EndReport`, `MessageAlert.Show`, `MessageAlert.Tick`, `MessageAlert.Place`, `CaseMessenger.OpenThread`, `CaseMessenger.MarkRead` |
 | CASE-30 | `CaseStates.Of`, `CaseFile.Name`, `CaseCalendar.SelectCase`, `EvidenceReader.Enter`, `EvidenceReader.ShowFiles`, `EvidenceReader.HideFiles`, `IdentityWindow.IsTaken`, `CaseMessenger.OfferAutopsy`, `IdentityWindow.Refresh`, `CaseMessenger.ReceivedDocuments`, `CaseFile.OwnedByCase` |
-| CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |
+| CASE-31 | `CaseSwitch.Select`, `CaseSwitch.StageOf`, `CaseTabs.Press`, `CaseTabs.Refresh`, `CaseTabs.FitTitleBar`, `PhotoInvestigation.ShowsCase`, `EvidenceRoute.Follow`, `EvidenceRoute.Unfollow`, `PhotoInvestigation.ShowSurvey` |
 | CASE-63 | `FoundCutscene.ShowVideo`, `FoundCutscene.Hold` |

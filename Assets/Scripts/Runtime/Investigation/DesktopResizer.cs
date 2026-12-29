@@ -43,6 +43,9 @@ namespace EyeMaze
         private Vector2 _startPoint;
         private Rect _originalFrame;
         private Vector3 _originalScale;
+        private Rect? _restoreArea;
+        private Vector3 _restoreScale;
+        private Vector2 _contentOrigin;
         private Vector2 _contentSize;
         // 사용자가 손으로 크기를 바꾼 창의 보이는 영역. 자동 정렬은 이 값을 바꾸지 않는다.
         private Rect? _keptArea;
@@ -59,10 +62,19 @@ namespace EyeMaze
         internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
             Vector2.Scale(_window.rect.size, WindowScale));
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
-        internal bool Kept => _keptArea.HasValue && !_released;
-        internal float? ManualHeight => _manualHeight ? (_released ? _heightBeforeComparison : _window.rect.height) : null;
+        internal bool Kept => _keptArea.HasValue && !_released && !Maximized;
+        internal bool Maximized => _restoreArea.HasValue;
+        internal float? ManualHeight
+        {
+            get
+            {
+                if (!_manualHeight) return null;
+                if (_released) return _heightBeforeComparison;
+                return Maximized ? _restoreArea.Value.height / _restoreScale.y : _window.rect.height;
+            }
+        }
         internal bool Responsive => _responsive != null;
-        internal bool AutoHeight => Responsive && !_manualHeight && (!_released || _freeColumn) && _dragEdge == Vector2Int.zero;
+        internal bool AutoHeight => Responsive && !Maximized && !_manualHeight && (!_released || _freeColumn) && _dragEdge == Vector2Int.zero;
         internal bool ForReading => _forReading;
         internal float OriginalHeight => _originalFrame.height * _originalScale.y;
         internal Vector2 MinimumSize => Vector2.Scale(_originalScale, Smallest);
@@ -90,9 +102,39 @@ namespace EyeMaze
             _originalScale = _window.localScale;
         }
 
-        /// <summary>사용자가 크기를 바꾼 창은 그 영역으로, 나머지는 비교 전에 기억한 배율과 위치, 크기로 되돌린다.</summary>
+        /// <summary>maximize가 참이면 현재 영역과 배율을 따로 기억하고 작업 영역을 채운다. 해제하면 이전 창이나 비교 칸으로 돌아간다.</summary>
+        internal void SetMaximized(bool maximize)
+        {
+            if (Maximized == maximize) return;
+            if (maximize)
+            {
+                _restoreArea = DesktopFrame;
+                _restoreScale = _window.localScale;
+                if (_content != null) _contentOrigin = _content.anchoredPosition;
+                Show(WorkArea);
+            }
+            else
+            {
+                Rect area = _restoreArea.Value;
+                _restoreArea = null;
+                _window.localScale = _restoreScale;
+                if (_content != null) _content.anchoredPosition = _contentOrigin;
+                // 비교 칸은 창의 평소 최소 크기보다 작을 수 있다.
+                Place(WindowSpace(ClampToWorkArea(area)));
+            }
+            // 조절 테두리와 그 자식인 모서리 빗금은 일반 창에서만 쓴다.
+            gameObject.SetActive(!maximize);
+            if (Responsive) _responsive.InvalidateLayout();
+        }
+
+        /// <summary>최대화한 창은 작업 영역을 채우고 나머지는 사용자가 정한 크기나 비교 전의 배치로 되돌린다.</summary>
         internal void RestoreFrame()
         {
+            if (Maximized)
+            {
+                Show(WorkArea);
+                return;
+            }
             if (Kept)
             {
                 Show(Inside(_keptArea.Value));
@@ -137,7 +179,18 @@ namespace EyeMaze
                 size = Vector2.Scale(ContentSize(Mathf.Min(inner.x / FullSize.x, inner.y / FullSize.y)), _originalScale);
                 area.y = area.yMax - size.y;
             }
-            return new Rect(Mathf.Clamp(area.x, work.xMin, work.xMax - size.x), Mathf.Clamp(area.y, work.yMin, work.yMax - size.y), size.x, size.y);
+            area.size = size;
+            return ClampToWorkArea(area);
+        }
+
+        /// <summary>area가 현재 작업 영역을 벗어나는 만큼만 크기와 위치를 보정해 반환한다.</summary>
+        private Rect ClampToWorkArea(Rect area)
+        {
+            Rect work = WorkArea;
+            area.size = Vector2.Min(area.size, work.size);
+            area.x = Mathf.Clamp(area.x, work.xMin, work.xMax - area.width);
+            area.y = Mathf.Clamp(area.y, work.yMin, work.yMax - area.height);
+            return area;
         }
 
         /// <summary>창을 바탕 화면의 영역 area에 맞춘다. 반응형 창은 원래 배율을 유지하고 다른 창은 최소 크기보다 작을 때 배율을 낮춘다.</summary>
@@ -328,9 +381,18 @@ namespace EyeMaze
             Vector2 position = Vector2.Scale(frame.min - _window.rect.min, WindowScale);
             _window.localPosition = new Vector3(position.x, position.y, _window.localPosition.z);
             if (_content == null) return;
-            Vector2 inner = frame.size + Vector2.up * _content.anchoredPosition.y;
+            Vector2 origin = Maximized ? _contentOrigin : _content.anchoredPosition;
+            Vector2 inner = frame.size + Vector2.up * origin.y;
             float scale = Mathf.Min(inner.x / FullSize.x, inner.y / FullSize.y);
             _content.localScale = new Vector3(scale, scale, 1f);
+            if (Maximized)
+            {
+                // 고정 배치의 전화번호부와 전단은 비율을 유지하고 남는 여백을 양쪽으로 나눈다.
+                _content.sizeDelta = FullSize;
+                Vector2 spare = (inner - FullSize * scale) * .5f;
+                _content.anchoredPosition = origin + new Vector2(spare.x, -spare.y);
+                return;
+            }
             if (_keepAspect) return;
             _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, inner.x / scale);
             _content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, inner.y / scale);

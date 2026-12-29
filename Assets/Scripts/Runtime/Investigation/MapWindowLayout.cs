@@ -77,6 +77,8 @@ namespace EyeMaze
                 // 비교 칸이나 작업 영역이 작을 때에도 최소 한 행과 파견 조작부를 남긴다.
                 float room = expanded - TOP - EDGE * 2f - footer;
                 mapHeight = Mathf.Min(closed - TOP - EDGE, Mathf.Max(room * .55f, room - 84f));
+                // 최대화로 생긴 여분은 지도에 배분해 목록이 다음 행 중간에서 끝나지 않게 한다.
+                if (Resizer.Maximized) mapHeight = Mathf.Max(mapHeight, room - list);
                 float listTop = mapHeight + EDGE;
                 float visible = Mathf.Max(0f, height - TOP - EDGE - listTop);
                 SetRect((RectTransform)_candidates.transform, EDGE, TOP, inner, height - TOP - EDGE);
