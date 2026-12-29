@@ -31,6 +31,9 @@ namespace EyeMaze
         internal SharedTableData.SharedTableEntry GetEntry(long id) =>
             _owners.TryGetValue(id, out var owner) ? owner.SharedData.GetEntry(id) : null;
 
+        /// <summary>항목 번호 id가 들어 있는 번역 표의 이름을 반환한다.</summary>
+        internal string TableName(long id) => _owners[id].SharedData.TableCollectionName;
+
         /// <summary>직렬화된 표 이름 또는 GUID가 지정한 번호의 소유 표와 일치하는지 반환한다.</summary>
         internal bool Matches(string name, long id) => _owners.TryGetValue(id, out var owner)
             && (name == owner.SharedData.TableCollectionName || name == "GUID:" + owner.SharedData.TableCollectionNameGuid.ToString("N"));

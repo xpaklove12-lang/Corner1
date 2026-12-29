@@ -50,30 +50,8 @@ namespace EyeMaze
 
         [SerializeField] private List<Edit> _edits = new List<Edit>();
         private Vector2 _scroll;
-        private readonly Dictionary<long, CaseDay> _owners = new Dictionary<long, CaseDay>();
 
         internal int Count => _edits.Count;
-
-        /// <summary>사건 목록 days에서 각 문구를 참조하는 사건을 모으고 여러 사건이 함께 쓰는 문구는 공용으로 표시한다.</summary>
-        internal void ReadOwners(CaseDay[] days)
-        {
-            _owners.Clear();
-            foreach (CaseDay day in days)
-            {
-                using var asset = new SerializedObject(day);
-                using var property = asset.GetIterator();
-                while (property.Next(true))
-                {
-                    if (property.name != "m_KeyId" || property.longValue == 0) continue;
-                    long id = property.longValue;
-                    _owners[id] = _owners.TryGetValue(id, out CaseDay owner) && owner != day ? null : day;
-                }
-            }
-        }
-
-        /// <summary>문구 id가 한 사건에 속하면 그 사건을, 공용 문구이면 미리보기에서 선택한 selected를 반환한다.</summary>
-        internal CaseDay Owner(long id, CaseDay selected) =>
-            _owners.TryGetValue(id, out CaseDay owner) && owner != null ? owner : selected;
 
         /// <summary>사건 day의 대사 지점 cue 또는 기본 단계 stage의 시각을 초안 우선으로 반환한다.</summary>
         internal DateTime Value(CaseDay day, CaseStage stage = CaseStage.Start, string cue = null)
