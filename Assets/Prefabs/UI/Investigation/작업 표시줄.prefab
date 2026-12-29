@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4201214228889680743}
   - component: {fileID: 1845586909028017570}
   m_Layer: 5
-  m_Name: "바탕 화면 그림"
+  m_Name: "겹친 창과 화살표"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35,7 +35,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 20, y: 20}
+  m_SizeDelta: {x: 26, y: 18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4201214228889680743
 CanvasRenderer:
@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: ef21a18b6d084b27a1f1f9c0fc8e59d1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3dd3c81e4a8c43eaa85b8ef0daa1cfda, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6689,6 +6689,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.DesktopTaskbar
   _showDesktop: {fileID: 4916453166362323479}
   _desktopHint: {fileID: 4916453166362323683}
+  _windowIcon: {fileID: 1845586909028017570}
+  _restoreIcon: {fileID: 21300000, guid: c9bfb98968c946469aeb6f8f4e2da9ec, type: 3}
   _finishDay: {fileID: 4916453166362323485}
   _finishLabel: {fileID: 4916453166362323484}
 --- !u!1001 &4916453166362323465
@@ -6701,7 +6703,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
       propertyPath: m_Name
-      value: "바탕 화면 보기"
+      value: "모든 창 최소화"
       objectReference: {fileID: 0}
     - target: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -6729,7 +6731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
       propertyPath: m_text
-      value: "바탕 화면 보기"
+      value: "모든 창 최소화"
       objectReference: {fileID: 0}
     - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
       propertyPath: m_fontSize
@@ -6777,7 +6779,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7314054715246706936, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
       propertyPath: m_Name
-      value: "바탕 화면 안내"
+      value: "창 최소화와 복원 안내"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

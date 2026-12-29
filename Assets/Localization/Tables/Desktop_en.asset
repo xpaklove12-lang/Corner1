@@ -593,11 +593,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911818
-    m_Localized: Show desktop
+    m_Localized: Minimize all
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911819
-    m_Localized: Restore
+    m_Localized: Previous view
     m_Metadata:
       m_Items: []
   - m_Id: 610898617937920
