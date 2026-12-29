@@ -70,7 +70,7 @@ namespace EyeMaze
         [SerializeField] private Material _ink;
 
         [Header("글자마다 다르게 놓기")]
-        [Tooltip("보이는 글자 순서대로 하나씩 적용한다. 비우면 글꼴 그대로 가지런히 놓는다. 글자 수가 이 칸의 수와 같을 때만 쓴다.")]
+        [Tooltip("보이는 글자 순서대로 하나씩 적용한다. 비우면 글꼴 그대로 가지런히 놓는다. 글자 수가 이 칸의 수와 같을 때만 쓴다. 한국어 글자에 맞춘 값이라 다른 언어에서는 쓰지 않는다.")]
         [SerializeField] private LetterShape[] _shapes = new LetterShape[0];
         [Tooltip("글자 수가 다른 말에서는 기울기만 차례로 되풀이한다. 손글씨에 켠다.")]
         [SerializeField] private bool _repeatShapes;
@@ -114,7 +114,8 @@ namespace EyeMaze
             label.font = own != null ? own.Font : _font;
             label.text = text;
             label.ForceMeshUpdate(true);
-            bool placed = _shapes.Length > 0 && CountLetters(label) == _shapes.Length;
+            // 글자마다 정한 글꼴과 자리는 한국어 글자에 맞춘 값이다. 다른 언어는 글자 수가 같아도 가지런히 놓는다.
+            bool placed = Loc.IsSource && _shapes.Length > 0 && CountLetters(label) == _shapes.Length;
             if (placed && own == null)
             {
                 label.text = MixFonts(text);
