@@ -20,25 +20,26 @@ MonoBehaviour:
   _year: 2002
   _month: 1
   _day: 12
-  _hour: 9
+  _hour: 20
   _minute: 0
   _schedule:
     _firstReading:
       _dayOffset: 0
-      _hour: 12
-      _minute: 0
+      _hour: 20
+      _minute: 16
     _dispatch:
       _dayOffset: 0
-      _hour: 19
-      _minute: 0
+      _hour: 20
+      _minute: 59
     _discovery:
       _dayOffset: 0
-      _hour: 19
+      _hour: 21
       _minute: 30
     _autopsyReceived:
       _dayOffset: 0
-      _hour: 20
-      _minute: 0
+      _hour: 21
+      _minute: 57
+  _photoGaps: 1f000000
   _clockNodes: []
   _date:
     m_TableReference:

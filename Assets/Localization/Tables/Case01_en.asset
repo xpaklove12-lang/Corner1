@@ -123,10 +123,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049760
-    m_Localized: 'A parcel came to HQ this morning.
-
-      There was a human eye
-      inside.'
+    m_Localized: "A parcel came to HQ this evening.\nThere was a human eye inside."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049761
