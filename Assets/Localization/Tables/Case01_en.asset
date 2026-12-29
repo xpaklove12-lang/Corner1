@@ -665,6 +665,10 @@ MonoBehaviour:
     m_Localized: Flammable liquid
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776971293
+    m_Localized: "UNDER REPAIR"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -628,6 +628,10 @@ MonoBehaviour:
     m_Localized: "\uC778\uD654\uC131 \uC561\uCCB4"
     m_Metadata:
       m_Items: []
+  - m_Id: 389062776971293
+    m_Localized: "\uC815 \uBE44 \uC911"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
