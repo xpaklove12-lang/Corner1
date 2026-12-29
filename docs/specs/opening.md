@@ -165,6 +165,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 
 ### 구성
 
+- 옵션 창의 배색과 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 드롭다운 목록 템플릿은 평소 비활성 상태이며, 세로 스크롤바에 `Assets/Prefabs/UI/Scrollbar.prefab`을 사용한다. 음량 조절용 슬라이더는 별도다.
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 제목 화면은 `Title` 씬이다. 시스템 묶음의 `제목 화면 (TitleScreen)`에 `SceneTransition`과 `TitleScreen`이 있고, 첫 씬 이름(`Investigation`)은 `TitleScreen`의 인스펙터에 있다. 이 씬에는 게임 흐름이 없어 어둠은 같은 캔버스의 `화면 전환 (Fade)` 그림에 칠한다.
 - 인트로 씬 이름은 `TitleScreen`의 `_introScene`에 적는다. 그 씬은 빌드 목록에 있어야 하고, 끝나면 `Investigation`을 불러온다.
@@ -182,7 +183,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-28 | `TitleScreen.NewGameScene`, `TitleScreen.LeaveTitle`, 건너뛰기 `IntroSkip`, `SkipIndicator.ReadHold` |
-| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions` |
+| OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions`, `Scrollbar.prefab` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |
 | OPEN-10 | `OpeningChoices`, `OpeningMonologue.Advance` |

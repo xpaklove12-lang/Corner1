@@ -136,11 +136,7 @@ namespace EyeMaze
             }
             int photo = _candidates.Photo;
             // 장소 대조가 끝나 결과가 뜨는 소리를 낸다.
-            if (_candidates.Advance(Time.unscaledDeltaTime))
-            {
-                GameSound.Play(SoundCue.LookupDone);
-                if (_reader.Browsing && CanShowCandidates) _reader.ShowSearchResult();
-            }
+            if (_candidates.Advance(Time.unscaledDeltaTime)) GameSound.Play(SoundCue.LookupDone);
             // 대조하는 사진이 다음 장으로 넘어가는 소리를 낸다.
             if (_candidates.Photo >= 0 && _candidates.Photo != photo) GameSound.Play(SoundCue.PhotoTurn);
             Refresh();
@@ -187,23 +183,6 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>사진에 대응하는 지도 색으로 번호를 표시하고 현재 사진은 괄호로 구분한다.</summary>
-        private static string Marker(int photo, bool selected)
-        {
-            string color = ColorUtility.ToHtmlStringRGB(MapCandidates.PhotoColor(photo));
-            string number = (photo + 1).ToString("00");
-            if (selected) number = "[" + number + "]";
-            return $"<mark=#{color}FF><color=#FFFFFF> {number} </color></mark>";
-        }
-
-        /// <summary>지도의 수신 진행률과 실제로 받은 사진별 범례를 반환한다.</summary>
-        private string Legend()
-        {
-            string text = $"{_reader.MapTitle}    {_received.Count}/{MapPhotoCount}";
-            foreach (int photo in _received) text += "   " + Marker(photo, photo == _selectedPhoto);
-            return text;
-        }
-
         /// <summary>기록 flag와 처음 표시한 사진을 기준으로 조사 글과 지도 보기 상태를 맞춘다.</summary>
         internal void ShowGroup(string flag)
         {
@@ -237,7 +216,7 @@ namespace EyeMaze
                 _candidates.Search(_received);
                 if (_candidates.Photo >= 0) GameSound.Play(SoundCue.PhotoTurn);
             }
-            _reader.OpenSearchWindows(CanShowCandidates);
+            _reader.OpenSearchWindows();
             SetMap(true);
         }
 
@@ -359,20 +338,16 @@ namespace EyeMaze
         internal void Refresh()
         {
             RefreshSearch();
-            _reader.ShowMapHint(Searching ? _mapHint.text :
-                _received.Count > 0 && !_candidates.HasResult ? Legend() : null);
+            _reader.ShowMapHint(Searching ? _mapHint.text : null);
             _confirm.targetGraphic.enabled = !_choosing;
             _reader.RefreshPhotoActions();
         }
 
-        /// <summary>지도와 목록의 표시 상태에 따라 닫힌 창으로 가는 링크만 남기고 선택 안내와 파견 버튼은 목록에만 표시한다.</summary>
-        internal void ShowActions(bool mapVisible, bool candidatesVisible, string candidatesTitle)
+        /// <summary>지도 창이 숨겨지면 사진 아래에 복원 링크를 보이고, 후보 목록에서 파견할 때는 중복 단추를 숨긴다.</summary>
+        internal void ShowActions(bool mapVisible, bool candidatesVisible)
         {
-            bool restoreList = !candidatesVisible && CanShowCandidates;
-            bool restoreMap = !mapVisible && !CanSearch;
-            _mapLink.gameObject.SetActive(restoreList || restoreMap);
-            if (_mapLink.gameObject.activeSelf)
-                ((TMP_Text)_mapLink.targetGraphic).text = restoreMap ? _reader.MapTitle : candidatesTitle;
+            _mapLink.gameObject.SetActive(!mapVisible && !CanSearch);
+            if (_mapLink.gameObject.activeSelf) ((TMP_Text)_mapLink.targetGraphic).text = _reader.MapTitle;
 
             _advance.gameObject.SetActive(!_choosing && !(candidatesVisible && _candidates.Picked && _reader.Reading));
             if (!_advance.gameObject.activeSelf) return;
@@ -385,6 +360,7 @@ namespace EyeMaze
         {
             bool listed = !string.IsNullOrEmpty(_shown) && _index >= 0 && CanShowCandidates;
             if (!Searching) CollectReceived();
+            _reader.ShowCandidates(listed);
             _candidates.Show(listed, !Locked, _reader.SiteFound ? _reader.Site : null, _received, _selectedPhoto);
             _siteLegend.SetActive(_reader.SiteFound);
             _choosing = false;

@@ -572,7 +572,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 98
+  m_MinWidth: 56
   m_MinHeight: -1
   m_PreferredWidth: 205
   m_PreferredHeight: -1
@@ -1038,7 +1038,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 98
+  m_MinWidth: 56
   m_MinHeight: -1
   m_PreferredWidth: 205
   m_PreferredHeight: -1
@@ -1193,7 +1193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
   m_IgnoreLayout: 0
-  m_MinWidth: 98
+  m_MinWidth: 56
   m_MinHeight: -1
   m_PreferredWidth: 205
   m_PreferredHeight: -1

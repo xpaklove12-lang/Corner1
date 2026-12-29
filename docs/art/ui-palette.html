@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>수사 단말과 설정 창 · UI 색상표</title>
+<link rel="icon" href="../../Assets/Arts/Investigation/UI/DocumentsXP.png">
+<style>
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11.ttf");font-display:swap}
+@font-face{font-family:Galmuri;src:url("../../Assets/Fonts/Galmuri11-Bold.ttf");font-weight:bold;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#008080;color:#1D2533;font:16px/1.45 Galmuri,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1160px;margin:clamp(10px,3vh,36px) auto;padding:4px}
+main,nav button,.tint b,dialog{background:#C0C0C0;border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Raised.png") 2 / 2px}
+header,dialog div{padding:4px 8px;display:flex;align-items:center;gap:9px;color:white;background:#000080 url("../../Assets/Arts/Investigation/UI/Caption.png") center/100% 100%}
+h1,h2,p{margin:0}
+h1{font-size:20px;flex:1}
+header img{width:26px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible{outline:2px dotted #000080;outline-offset:-3px}
+.panels{display:grid;grid-template-columns:minmax(440px,5fr) minmax(0,7fr);gap:8px;padding:8px 3px 4px}
+section,.stage,output{border:2px solid transparent;border-image:url("../../Assets/Arts/Investigation/UI/Inset.png") 2 / 2px}
+section{background:white;min-width:0;padding:14px 16px}
+h2{font-size:17px;color:#000080;margin:16px 0 7px;padding-bottom:5px;border-bottom:1px solid #CDD1D1}
+h2:first-child{margin-top:0}
+.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px}
+.chip{display:flex;align-items:center;text-align:left;gap:10px;padding:4px;line-height:1.3}
+.chip i{width:51px;align-self:stretch;border:1px solid #11131B44;background:var(--color)}
+.chip:hover,.tint:hover{background:#DAEBFC}
+.chip:active,.tint:active{background:#BADDFB}
+code{display:block;font:14px/1.3 Consolas,monospace;color:#444E5D;user-select:text}
+[data-feedback]{position:relative}
+[data-feedback]::after{content:attr(data-feedback);position:absolute;inset:0;display:grid;place-items:center;font-size:14px;background:#10397E;color:white}
+.titles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.titles b{padding:4px 8px;color:white;background:#000080 url("../../Assets/Arts/Investigation/UI/Caption.png") center/100% 100%}
+.titles b+b{background:#808080 url("../../Assets/Arts/Investigation/UI/CaptionBack.png") center/100% 100%;text-shadow:1px 1px #42434B}
+.ends{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0 8px}
+.ends .chip{padding:6px 0;gap:5px}
+.ends i{width:18px}
+#tints{display:flex;gap:4px;flex-wrap:wrap}
+.tint{flex:1;min-width:72px;padding-bottom:4px}
+.tint b{font-weight:400;display:block;padding:6px 0;margin-bottom:5px;position:relative;isolation:isolate;color:black}
+.tint b::after{content:"";position:absolute;inset:-2px;mix-blend-mode:multiply;background:var(--color)}
+.tint:last-child b{opacity:.65}
+.tint code{font-size:13px}
+p{color:#444E5D;font-size:15px;line-height:1.55;margin-top:9px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+nav button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;color:black}
+nav img{width:23px;height:23px;object-fit:contain}
+nav button[aria-pressed=false]:hover{background:#B9B9C0}
+nav [aria-pressed=true]{border-image-source:url("../../Assets/Arts/Investigation/UI/Inset.png");background:#BADDFB;font-weight:bold}
+.stage{display:grid;place-items:center;width:100%;height:clamp(360px,47vh,455px);background:#008080;padding:9px;margin-top:10px;cursor:zoom-in}
+.stage img{width:100%;height:100%;min-height:0;object-fit:contain}
+.stage:focus-visible{outline-color:white}
+#hint{min-height:2.9em;color:#1D2533}
+#local{margin-top:6px}
+footer{display:flex;align-items:center;gap:10px;padding:2px 3px;font-size:15px}
+output{padding:4px 8px;flex:1}
+a{color:#000080;text-underline-offset:3px}
+dialog{padding:4px;max-width:98vw;max-height:98vh}
+dialog::backdrop{background:#11131BC0}
+dialog div{justify-content:space-between;margin-bottom:4px}
+dialog button{padding:0 9px;background:#C0C0C0;color:black}
+dialog img{display:block;max-height:85vh;max-width:94vw;object-fit:contain}
+@media(max-width:940px){
+ main{margin:6px auto;max-width:720px}
+ .panels{grid-template-columns:minmax(0,1fr)}
+ section+section{grid-row:1}
+ .stage{height:min(80vw,465px)}
+}
+@media(max-width:545px){
+ main{margin:0;padding:2px}
+ section{padding:10px}
+ header small{display:none}
+ h1{font-size:17px}
+ nav button{flex-direction:column;gap:3px;padding:6px 0;font-size:14px}
+ .chip{gap:7px;font-size:15px}
+ .chip i{width:32px;flex:none}
+ .ends .chip{flex-direction:column;gap:3px}
+ .ends i{height:12px;width:100%}
+ footer{flex-wrap:wrap;gap:6px}
+ output{flex-basis:100%}
+}
+@media(max-width:422px){
+ #tints{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tint{grid-column:span 2}
+ .tint:nth-last-child(-n+2){grid-column:span 3}
+}
+</style>
+<main>
+  <header>
+    <img src="../../Assets/Arts/Investigation/UI/DocumentsXP.png" alt="">
+    <h1>수사 단말과 설정 창 · UI 색상표</h1>
+    <small>sRGB &nbsp; 8 bit</small>
+  </header>
+  <div class="panels">
+    <section aria-label="공용 팔레트">
+      <h2>창과 조작부</h2>
+      <div class="colors" id="frame"></div>
+      <h2>제목 줄</h2>
+      <div class="titles"><b>앞 창</b><b>뒤 창</b></div>
+      <div class="ends" id="caption"></div>
+      <h2>본문과 용지</h2>
+      <div class="colors" id="paper"></div>
+      <h2>단추와 스크롤 손잡이</h2>
+      <div id="tints"></div>
+      <p>위 값은 Unity의 Color Tint에 입력합니다. 흰색은 원본을 유지합니다. 스크롤바는 밝은 회색 레일 위에 은회색 손잡이를 놓고 흰빛과 그림자로 홈 세 줄을 표시합니다.</p>
+    </section>
+    <section aria-label="창별 색상과 예시">
+      <nav aria-label="예시 화면">
+        <button data-page="map"><img src="../../Assets/Arts/Investigation/UI/CasePhotosXP.png" alt="">수사 지도</button>
+        <button data-page="messenger"><img src="../../Assets/Arts/Investigation/UI/MessengerXP.png" alt="">메신저</button>
+        <button data-page="identity"><img src="../../Assets/Arts/Investigation/UI/WantedLookup.png" alt="">신원 확인</button>
+        <button data-page="options"><img src="../../Assets/Arts/Investigation/UI/ComputerXP.png" alt="">설정</button>
+      </nav>
+      <button class="stage" aria-label="Unity 예시 화면 확대"><img id="sample" alt=""></button>
+      <p id="hint"></p>
+      <div class="colors" id="local"></div>
+    </section>
+  </div>
+  <footer>
+    <output aria-live="polite">색을 누르면 HEX 값이 복사됩니다. 예시 화면을 누르면 크게 볼 수 있습니다.</output>
+    <a href="ui-windows.md">창 디자인 가이드</a>
+  </footer>
+</main>
+<dialog aria-label="Unity 프리팹 예시">
+  <div><span></span><button>닫기</button></div>
+  <img alt="">
+</dialog>
+<script>
+const $ = selector => document.querySelector(selector);
+const pages = {
+  map: {
+    src: "ui/map.png", title: "수사 지도",
+    hint: "시설을 선택하면 남색 행과 지도 위 이름표가 함께 나타납니다. 목록을 스크롤해도 출동 횟수와 파견 단추는 그대로 남습니다.",
+    colors: ["10397E 선택한 시설","202E42 시설 정보","687177 수색 완료","FEFDF8 시설 행","E7E6D5 지도 바탕","F9D37B 간선도로","93CDE8 물","0096FFB4 일치 범위"]
+  },
+  messenger: {
+    src: "ui/messenger.png", title: "내부망 메신저",
+    hint: "상대의 이름은 왼쪽에 남색으로, 내 답장은 오른쪽에 청록색으로 표시합니다. 첨부는 연한 파란 바탕과 왼쪽 세로선으로 구분합니다.",
+    colors: ["082D78 상대 이름","111724 상대 본문","006064 내 답장","BCDEFB 선택 연락처","CFE0F7 첨부 바탕","1F549E 첨부 왼쪽 선","081D38 첨부 파일명","C4370E 새 연락"]
+  },
+  identity: {
+    src: "ui/identity.png", title: "신원 확인",
+    hint: "선택한 사람과 신고 기록 제목에 같은 남색을 씁니다. 확정 단추는 위치와 흰 글자로 구분하고 오답에만 붉은 경고색을 씁니다.",
+    colors: ["103777 선택한 사람","0F3380 신원 확정","DAE0E3 열 제목","CDD1D1 행 구분선","FCFAF3 명단 바탕","F7F2E4 신고 기록","4F5963 신고 항목","A81818 오답"]
+  },
+  options: {
+    src: "ui/options.png", title: "설정",
+    hint: "음량 슬라이더는 현재 값만큼 남색을 채웁니다. 언어 목록을 스크롤할 때 쓰는 손잡이와 일반 단추는 같은 회색입니다.",
+    colors: ["DAEBFC 설정 머리글","000080 선택과 음량","F5FAFF 목록 바탕","BADDFB 키보드 초점","000000 기본 글자","FFFFFF 선택한 글자","C0C0C0 손잡이","00000073 창 뒤 가림막"]
+  }
+};
+function swatches(id, entries) {
+  const container = $(id);
+  container.replaceChildren();
+  for (const entry of entries) {
+    const [hex, ...words] = entry.split(" ");
+    const name = words.join(" ");
+    const button = document.createElement("button");
+    button.dataset.hex = "#" + hex;
+    button.style.setProperty("--color", button.dataset.hex);
+    button.title = name + " " + button.dataset.hex + " 복사";
+    button.setAttribute("aria-label", button.title);
+    button.className = id === "#tints" ? "tint" : "chip";
+    const label = id === "#caption" ? "" : name;
+    button.innerHTML = id === "#tints"
+      ? "<b>" + name + "</b><code>#" + hex + "</code>"
+      : "<i></i><span>" + label + "<code>#" + hex + "</code></span>";
+    container.append(button);
+  }
+}
+swatches("#frame", ["C0C0C0 창과 단추","E3E3E3 레일과 밝은 선","FFFFFF 흰빛","818181 중간 그림자","42434B 안쪽 그림자","11131B 외곽과 기호","008080 바탕 화면","BADDFB 키보드 초점"]);
+swatches("#caption", ["000080 앞 창 왼쪽","207EC8 앞 창 오른쪽","808080 뒤 창 왼쪽","B5B5B5 뒤 창 오른쪽"]);
+swatches("#paper", ["1D2533 기본 본문","444E5D 보조 글","FFFFFF 문서와 대화","FEFDF8 시설 목록","FFFBED 사진 조사 글","F7F2E4 신고 기록"]);
+swatches("#tints", ["FFFFFF 기본","F6F6FF 올림","969696 누름","F5F5F5 선택","C8C8C880 비활성"]);
+const dialog = $("dialog");
+function showPage(key) {
+  const page = pages[key];
+  for (const button of document.querySelectorAll("nav button")) button.setAttribute("aria-pressed", button.dataset.page === key);
+  $("#sample").src = page.src;
+  $("#sample").alt = page.title + " 프리팹 렌더링";
+  $("#hint").textContent = page.hint;
+  swatches("#local", page.colors);
+}
+$("nav").onclick = event => {
+  const button = event.target.closest("button");
+  if (button) showPage(button.dataset.page);
+};
+$(".stage").onclick = () => {
+  $("dialog img").src = $("#sample").src;
+  $("dialog img").alt = $("#sample").alt;
+  $("dialog span").textContent = $("#sample").alt;
+  dialog.showModal();
+};
+dialog.onclick = event => {
+  if (event.target === dialog || event.target.closest("button")) dialog.close();
+};
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-hex]");
+  if (!button) return;
+  const hex = button.dataset.hex;
+  try {
+    await navigator.clipboard.writeText(hex);
+    $("output").textContent = hex + " 복사됨";
+    button.dataset.feedback = "복사됨";
+    setTimeout(() => delete button.dataset.feedback, 850);
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(button.querySelector("code"));
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    $("output").textContent = "선택한 값 " + hex + "을 직접 복사하세요.";
+  }
+});
+showPage("map");
+</script>
+</html>
