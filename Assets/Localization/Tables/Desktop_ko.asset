@@ -243,10 +243,6 @@ MonoBehaviour:
     m_Localized: "\uC2E4\uC885\uC790 \uBA85\uB2E8"
     m_Metadata:
       m_Items: []
-  - m_Id: 85000000000087
-    m_Localized: "\uC624\uB298 \uC5C5\uBB34 \uB9C8\uCE58\uAE30"
-    m_Metadata:
-      m_Items: []
   - m_Id: 85000000000088
     m_Localized: "\uB098\uC774\uB300"
     m_Metadata:

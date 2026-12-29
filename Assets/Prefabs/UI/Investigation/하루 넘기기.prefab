@@ -148,8 +148,6 @@ MonoBehaviour:
   _cover: {fileID: 4820527984037566897}
   _confirmation: {fileID: 0}
   _cutSeconds: 0.19
-  _focusSeconds: 0.68
-  _nameHoldSeconds: 1.15
   _darkSeconds: 0.9
   _brightSeconds: 1.2
   _switchVolume: 0.55

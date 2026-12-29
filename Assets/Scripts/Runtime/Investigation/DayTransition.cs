@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 namespace EyeMaze
 {
-    /// <summary>신원 확인 결과를 보여 주고, 업무 종료 시 게시판에 이름을 남긴 뒤 다음 날의 수사실을 연다.</summary>
+    /// <summary>단말의 신원 확인 결과를 보여 주고 업무가 끝나면 다음 날의 수사실을 연다.</summary>
     [DefaultExecutionOrder(-100)]
     public sealed class DayTransition : MonoBehaviour
     {
@@ -20,8 +20,6 @@ namespace EyeMaze
 
         [Header("하루 전환")]
         [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
-        [SerializeField, Min(.01f)] private float _focusSeconds = .68f;
-        [SerializeField, Min(0f)] private float _nameHoldSeconds = 1.15f;
         [SerializeField, Min(.01f)] private float _darkSeconds = .9f;
         [SerializeField, Min(.01f)] private float _brightSeconds = 1.2f;
         [SerializeField, Range(0f, 1f)] private float _switchVolume = .55f;
@@ -61,12 +59,12 @@ namespace EyeMaze
         internal IEnumerator Confirm(IdentityWindow.Result result, float seconds)
         {
             LockInput();
-            if (result.Matched) _board.Record(result.Day, result.AllConfirmed);
             yield return _confirmation.Show(result, seconds);
+            if (result.Matched) _board.Record(result.Day);
             _cover.blocksRaycasts = false;
         }
 
-        /// <summary>업무 종료를 한 번만 받아 게시판으로 시점을 옮기고 다음 날로 넘어간다.</summary>
+        /// <summary>업무 종료를 한 번만 받아 조작을 잠그고 다음 날 전환을 시작한다.</summary>
         internal void Begin()
         {
             if (_cover.blocksRaycasts) return;
@@ -74,26 +72,13 @@ namespace EyeMaze
             StartCoroutine(Leave());
         }
 
-        /// <summary>마지막 이름을 고쳐 쓰고 조명을 끈다. 암전 뒤에만 달력과 저장을 넘기고 수사실을 다시 연다.</summary>
+        /// <summary>조명을 끄고 암전 뒤에 달력을 한 번 넘겨 저장한 다음 수사실을 다시 연다.</summary>
         private IEnumerator Leave()
         {
-            // 책상과 게시판 사이의 장애물을 통과하는 모습은 암전으로 가린다.
-            yield return Fade(0f, 1f, _cutSeconds);
-            for (float t = 0f; t < 1f; t += PauseClock.DeltaTime / _focusSeconds)
-            {
-                _board.Focus(t);
-                _cover.alpha = Mathf.SmoothStep(1f, 0f, t * 2f);
-                yield return null;
-            }
-            _board.Focus(1f);
-            _cover.alpha = 0f;
-            yield return _board.WriteName();
-            for (float t = 0f; t < _nameHoldSeconds; t += PauseClock.DeltaTime) yield return null;
-
             _board.LightsOut();
             GameSound.Play(SoundCue.ScopeReset, _switchVolume);
             GameSound.HushLoops(0f, _darkSeconds);
-            yield return Fade(.62f, 1f, _darkSeconds);
+            yield return Fade(0f, 1f, _darkSeconds);
             yield return null;
             _calendar.Advance();
             Flags.ResetAll();

@@ -259,10 +259,6 @@ MonoBehaviour:
     m_Localized: Missing persons
     m_Metadata:
       m_Items: []
-  - m_Id: 85000000000087
-    m_Localized: End shift
-    m_Metadata:
-      m_Items: []
   - m_Id: 85000000000088
     m_Localized: Age
     m_Metadata:

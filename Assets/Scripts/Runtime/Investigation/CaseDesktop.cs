@@ -142,7 +142,6 @@ namespace EyeMaze
             _comparison.Button.onClick.AddListener(ToggleComparison);
             _taskbar = _terminal.GetComponentInChildren<DesktopTaskbar>(true);
             _taskbar.ShowDesktop.onClick.AddListener(ToggleDesktop);
-            _taskbar.FinishDay.onClick.AddListener(_identity.FinishDay);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -715,7 +714,7 @@ namespace EyeMaze
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             _messenger.OfferWanted();
-            _taskbar.FinishDay.gameObject.SetActive(_identity.DayOver);
+            _identity.TryFinishDay();
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>

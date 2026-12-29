@@ -88,13 +88,6 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  _camera: {fileID: 0}
-  _fieldOfView: 30
-  _fill: 0.84
-  _startDistanceRatio: 1.24
-  _strikeSeconds: 0.28
-  _writeSeconds: 1.2
-  _pencilVolume: 0.65
 --- !u!1001 &5837315603189302100
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -34,8 +34,10 @@ flowchart TD
     U -->|세 번째 불일치| T
     I -->|맞음| E[사건 기록에 이름 기록]
     E -->|다른 피해자가 남음| S
-    E -->|오늘 업무 마치기| N[게시판에 이름 적기 CASE-51]
-    N -->|다음 날| A
+    E -->|모두 확인, 수배 전단 있음| W[수배자 보고]
+    W -->|보고한 수배자가 맞음| N[업무 자동 종료 CASE-51]
+    E -->|모두 확인, 수배 전단 없음| N
+    N -->|다음 날이 있으면 저장 후 전환| A
 ```
 
 ## 기능
@@ -217,7 +219,7 @@ flowchart TD
 - “신원 확정”을 누르면 모니터 안에 파란 제목줄의 “신원 기록표”가 뜬다. 사건 번호와 날짜가 보이고 성명란에 고른 사람의 이름이 한 글자씩 입력된다.
 - 진행 막대가 차면 맞힌 경우 “확인” 표시와 짧은 확인음이 나온다. 틀리면 붉은 바탕에 “불일치”가 뜨고 실패음이 난다. 막대가 붉게 바뀌고 날짜 자리에 남은 기회가 표시된다. 마지막 오답도 이 화면이 닫힌 뒤 수사 제외 장면으로 넘어간다.
 - 맞힌 경우에만 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
-- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
+- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 수배 전단을 쓰는 날에는 강연수의 연락으로 이어지고, 남은 업무가 없으면 자동으로 다음 날로 넘어간다(CASE-51).
 
 ### 실종자 조회 (CASE-13)
 
@@ -386,16 +388,16 @@ flowchart TD
 - 서로 다른 지도를 쓰면 고른 후보와 수색 기록이 눈마다 따로 남고 출동 기회도 눈마다 두 번이다. 한 눈에서 다 쓰면 게임오버고, 다시 하면 그 눈의 지도 대조부터 한다. 다른 눈의 진행은 남는다.
 - 3일차에는 지도, 고른 후보, 수색 기록과 출동 기회를 공유한다. 한 눈에서 필요한 사진을 모두 받았어도 다른 눈의 사진이 남아 있으면 그 눈의 판독을 이어 간다. 메신저에서 사건 번호가 붙은 검안 파일 두 개를 함께 받아 나란히 읽을 수 있다. 사건 기록에서는 선택한 눈의 검안 파일이 보인다. 함께 발견한 소지품 연락은 한 번만 온다.
 - 이름을 확정한 사람은 다른 눈의 검색 결과에 "신원 확인됨"으로 나오고 고를 수 없다. 이미 골라 뒀다면 선택도 풀린다.
-- 모든 눈의 이름을 확정해야 "오늘 업무 마치기"가 나온다.
+- 한 사람만 확인하면 남은 사람의 수사를 계속한다. 두 사람 모두 확인한 뒤에만 하루가 끝난다.
 
-### 게시판에 이름 남기기 (CASE-51)
+### 업무 자동 종료 (CASE-51)
 
-하루를 시작하면 수사실 게시판에 오늘의 “신원 미상” 카드와 앞선 날에 이름을 찾은 카드가 걸려 있다. 이어하기로 들어와도 지난 이름이 보인다.
+오늘 맡은 사람의 신원을 모두 확인하고 필요한 보고까지 마치면 별도 단추 없이 다음 날로 넘어간다.
 
-- “오늘 업무 마치기”를 누르면 마지막으로 신원을 확인한 사람의 카드가 가까이 보인다. 연필 소리와 함께 “신원 미상”에 줄을 긋고 아래에 이름을 적는다.
-- 두 사람을 맡은 날에는 먼저 찾은 이름이 이미 적혀 있다. 그 뒤에 다른 사건을 열어 봐도 마지막에 확정한 이름을 적는다.
-- 이름을 잠시 보여 준 뒤 스탠드가 꺼진다. 화면이 완전히 어두워지면 다음 날을 저장한다. 검은 화면에 글자는 나타나지 않고 곧바로 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
-- 업무 종료는 다음 날이 있을 때만 가능하다. 수배 전단이 있는 날에는 보고를 마쳐야 한다.
+- 1·2일차에는 신원 일치 결과가 끝나면, 3일차에는 두 번째 일치 결과가 끝나면 스탠드가 꺼진다. 게시판의 종이 카드를 확대하는 장면은 없다.
+- 수배 전단이 있는 날에는 보고한 수배자가 맞다는 답을 끝까지 받아야 한다. 달력에 다음 날이 없으면 날짜를 넘기지 않는다.
+- 화면이 완전히 어두워지면 다음 날을 저장하고 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
+- 게시판에는 오늘의 “신원 미상” 카드가 걸려 있다. 신원을 확인한 사람의 이름은 해당 카드에 남고 이어하기로 들어와도 지난 이름이 보인다.
 
 ### 수사할 눈 바꾸기 (CASE-31)
 
@@ -444,7 +446,7 @@ flowchart TD
 ### 구성
 
 - [신원 확인 결과](../../Assets/Prefabs/UI/Investigation/신원%20확인%20결과.prefab)는 바탕 화면 안에 두고 수사관 컴퓨터에서 하루 넘기기에 연결한다. 단말의 다른 창과 같은 카메라로 그리며 작업 표시줄 단추는 없다.
-- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 게시판에 거는 종이 카드다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간, [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)에서 카드 위치, 근접 구도와 필기 시간을 조절한다. 수사실의 SM_Board_1 아래에 게시판을 놓고 착석 카메라와 조명을 연결한다.
+- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 게시판에 거는 종이 카드다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간을 조절한다. [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)은 수사실의 SM_Board_1 아래에 놓고 조명을 연결한다.
 
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 네 사건은 2002년 1월 11일부터 하루씩 이어지고 모두 해가 진 뒤인 20:00에 시작한다. 단계의 시각은 판독과 출동에 걸리는 시간만 더한 값이고, 게임에서는 플레이한 시간이 더해져 더 늦어진다. 첫 판독, 파견, 시신 발견, 검안 정보 수신은 1일차가 20:12, 20:33, 20:57, 21:20, 2일차가 20:09, 20:31, 21:02, 21:29, 3일차가 20:10, 20:32, 20:59, 21:38, 4일차가 20:15, 20:34, 20:56, 21:27이다. 시작에서 첫 판독까지가 첫 사진에 걸리는 시간이고, 가운데 사진에 걸리는 시간도 같은 곳에 적는다. 비우면 고르게 나눈다. 파견에서 시신 발견까지가 헛걸음 한 번에, 파견에서 검안 정보 수신까지가 시신을 찾은 출동에 걸리는 시간이다. 하루에 고를 수 있는 후보의 영상은 모두 밤이어야 한다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
@@ -472,7 +474,7 @@ flowchart TD
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
-- [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화와 업무 종료는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
+- [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
@@ -521,7 +523,7 @@ flowchart TD
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
 | CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `IdentityConfirmation.Show`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
-| CASE-51 | `DayTransition.Begin`, `CaseBoard.Record`, `CaseBoard.Focus`, `CaseNameCard.Write`, `CaseCalendar.Advance` |
+| CASE-51 | `IdentityWindow.TryFinishDay`, `WantedWindow.ReceiveAnswer`, `DayTransition.Begin`, `CaseBoard.Record`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |

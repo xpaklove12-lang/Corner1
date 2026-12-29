@@ -227,10 +227,6 @@ MonoBehaviour:
     m_Key: scene.screen.MissingPersons
     m_Metadata:
       m_Items: []
-  - m_Id: 85000000000087
-    m_Key: scene.screen.EndShift
-    m_Metadata:
-      m_Items: []
   - m_Id: 85000000000088
     m_Key: scene.screen.Age
     m_Metadata:

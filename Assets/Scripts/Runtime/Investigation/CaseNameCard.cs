@@ -1,5 +1,3 @@
-using System.Collections;
-
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.UI;
@@ -28,7 +26,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _sealText;
         private readonly LocalizedString _stampText = new("Investigation", "case.card.stamp");
         private bool _identified;
-        private float _ink;
 
         internal CaseDay Subject { get; private set; }
 
@@ -57,49 +54,6 @@ namespace EyeMaze
             _unknown.text = _unknownText.GetLocalizedString();
             _sealText.text = _stampText.GetLocalizedString();
             _owner.text = _identified ? Subject.Identity.OwnerName : string.Empty;
-        }
-
-        /// <summary>게시판의 미상 표기를 strikeSeconds 동안 긋고 writeSeconds 동안 이름의 필획을 드러낸다.</summary>
-        internal IEnumerator Write(float strikeSeconds, float writeSeconds)
-        {
-            _identified = true;
-            _owner.text = Subject.Identity.OwnerName;
-            _ink = 0f;
-            _owner.OnPreRenderText += RevealInk;
-            for (float t = 0f; t < strikeSeconds; t += PauseClock.DeltaTime)
-            {
-                _strike.fillAmount = t / strikeSeconds;
-                yield return null;
-            }
-            _strike.fillAmount = 1f;
-            for (float t = 0f; t < writeSeconds; t += PauseClock.DeltaTime)
-            {
-                _ink = t / writeSeconds;
-                _owner.ForceMeshUpdate();
-                yield return null;
-            }
-            _owner.OnPreRenderText -= RevealInk;
-            _owner.ForceMeshUpdate();
-        }
-
-        /// <summary>이름의 글자 정보 text에서 펜이 지나간 부분만 남기도록 각 글자의 오른쪽 정점과 글꼴 좌표를 함께 자른다.</summary>
-        private void RevealInk(TMP_TextInfo text)
-        {
-            for (int i = 0; i < text.characterCount; i++)
-            {
-                TMP_CharacterInfo letter = text.characterInfo[i];
-                if (!letter.isVisible) continue;
-                float amount = Mathf.SmoothStep(0f, 1f, _ink * text.characterCount - i);
-                if (amount >= 1f) continue;
-                TMP_MeshInfo mesh = text.meshInfo[letter.materialReferenceIndex];
-                for (int corner = 0; corner < 2; corner++)
-                {
-                    int left = letter.vertexIndex + corner;
-                    int right = letter.vertexIndex + 3 - corner;
-                    mesh.vertices[right] = Vector3.Lerp(mesh.vertices[left], mesh.vertices[right], amount);
-                    mesh.uvs0[right] = Vector4.Lerp(mesh.uvs0[left], mesh.uvs0[right], amount);
-                }
-            }
         }
     }
 }

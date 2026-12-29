@@ -54,7 +54,6 @@ namespace EyeMaze
         [SerializeField] private RectTransform _search;
         [SerializeField] private RectTransform _exclude;
         [SerializeField] private RectTransform _submit;
-        [SerializeField] private RectTransform _finish;
         private bool _revealReport;
 
         /// <summary>사람을 선택한 뒤 길어진 신고 기록이 보이도록 다음 배치에서 본문 끝으로 이동한다.</summary>
@@ -200,7 +199,6 @@ namespace EyeMaze
             SetRect(_search, 90f, top, 76f, 43f);
             SetRect(_exclude, 171f, top, 121f, 43f);
             SetRect(_submit, width - 165f, top, 156f, 43f);
-            SetRect(_finish, width - 165f, top, 156f, 43f);
             return status + 60f;
         }
 

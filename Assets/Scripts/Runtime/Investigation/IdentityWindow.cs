@@ -161,7 +161,6 @@ namespace EyeMaze
         [SerializeField] private Button _toggleExclusion;
         [SerializeField] private TMP_Text _excludeLabel;
         [SerializeField] private Button _submit;
-        [SerializeField] private GameObject _finishDay;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Color _wrongText;
 
@@ -197,8 +196,6 @@ namespace EyeMaze
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
-        internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
-            ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
 
         void Awake()
@@ -433,10 +430,12 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘의 신원 확인과 필요한 보고가 끝났을 때만 업무 종료 연출을 시작한다.</summary>
-        public void FinishDay()
+        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고가 확인됐고 다음 날이 있으면 자동으로 하루를 넘긴다.</summary>
+        internal void TryFinishDay()
         {
-            if (DayOver) _dayTransition.Begin();
+            if (!_calendar.HasNext || !AllConfirmed()) return;
+            if ((_calendar.Today.Apps & DesktopApps.WantedList) != 0 && !_wanted.Solved) return;
+            _dayTransition.Begin();
         }
 
         /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
@@ -547,8 +546,6 @@ namespace EyeMaze
             RefreshRecords();
             _toggleExclusion.interactable = Usable && selected;
             _excludeLabel.text = (excluded ? _restore : _exclude).GetLocalizedString();
-            _submit.gameObject.SetActive(!DayOver);
-            _finishDay.SetActive(DayOver);
             _submit.interactable = CanSubmit;
             ShowStatus(excluded);
             _layout.InvalidateLayout();
