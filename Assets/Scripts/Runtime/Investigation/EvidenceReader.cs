@@ -68,7 +68,7 @@ namespace EyeMaze
         // 플레이한 시간만큼 시계를 흐르게 하는 설정 추가
         [Header("사건 시계")]
         [SerializeField, Min(0f), Tooltip("다음 사진의 시각보다 이만큼(분) 앞에서 시계를 멈추고 기다린다. 사진 사이가 짧은 날에는 그 간격의 절반만 남긴다.")] private float _photoMargin = 30f;
-        [SerializeField, Min(0f), Tooltip("사진을 모두 받은 뒤나 출동에서 돌아온 뒤 시계가 스스로 흐를 수 있는 시간(분)")] private float _openMinutes = 50f;
+        [SerializeField, Min(0f), Tooltip("사진을 모두 받은 뒤나 출동에서 돌아온 뒤 시계가 스스로 흐를 수 있는 시간(분)")] private float _openMinutes = 20f;
         private float _played;
 
         private readonly CaseStates<Progress> _cases = new CaseStates<Progress>();

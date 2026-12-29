@@ -18,21 +18,22 @@ MonoBehaviour:
   _year: 2002
   _month: 1
   _day: 11
-  _hour: 9
+  _hour: 20
   _minute: 0
   _schedule:
     _firstReading:
-      _hour: 11
-      _minute: 0
+      _hour: 20
+      _minute: 23
     _dispatch:
-      _hour: 14
-      _minute: 30
+      _hour: 21
+      _minute: 4
     _discovery:
-      _hour: 15
-      _minute: 0
+      _hour: 21
+      _minute: 28
     _autopsyReceived:
-      _hour: 15
-      _minute: 30
+      _hour: 21
+      _minute: 51
+  _photoGaps: 0e000000
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
