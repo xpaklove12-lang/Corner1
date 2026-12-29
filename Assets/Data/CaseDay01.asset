@@ -23,17 +23,19 @@ MonoBehaviour:
   _schedule:
     _firstReading:
       _hour: 20
-      _minute: 23
+      _minute: 12
     _dispatch:
-      _hour: 21
-      _minute: 4
+      _hour: 20
+      _minute: 33
     _discovery:
-      _hour: 21
-      _minute: 28
+      _hour: 20
+      _minute: 57
     _autopsyReceived:
       _hour: 21
-      _minute: 51
-  _photoGaps: 0e000000
+      _minute: 20
+  _photoGaps: 07000000
+  _endHour: 23
+  _endMinute: 43
   _date:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
