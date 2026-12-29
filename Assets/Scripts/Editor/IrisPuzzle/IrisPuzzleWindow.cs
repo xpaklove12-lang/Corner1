@@ -704,7 +704,7 @@ namespace EyeMaze.EditorTools
             Vector2 center = _draft.Stage.Direction(shown) * radius;
             Vector2 exit = _draft.Stage.Direction(shown + _draft.ExitSide) * IrisDial.GOAL;
             if (piece == IrisPuzzlePiece.Emitter) exit = _draft.WillShootOutward(ring, _moving ? _picked : null) ? center * 2f : Vector2.zero;
-            _canvas.Ghost(_dial, piece, color, outer, radius, shown, IrisPainter.GoalHue(_draft.Stage, _moving ? _goal : NextGoal, true), (exit - center).normalized);
+            _canvas.Ghost(_dial, piece, color, outer, radius, shown, IrisPainter.GoalTint(_draft.Stage, _moving ? _goal : NextGoal), (exit - center).normalized);
             return null;
         }
 

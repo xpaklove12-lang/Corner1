@@ -11,7 +11,7 @@ namespace EyeMaze
 
         private static readonly Color Ink = new Color(0.055f, 0.05f, 0.045f);
         internal static readonly Color Idle = new Color(0.97f, 0.93f, 0.85f, 0.86f);
-        private static readonly Color Mint = new Color(0.45f, 0.94f, 0.89f);
+        internal static readonly Color Mint = new Color(0.45f, 0.94f, 0.89f);
         private static readonly Color Cyan = new Color(0.32f, 0.72f, 1f);
         private static readonly Color Violet = new Color(0.75f, 0.57f, 1f);
 
@@ -74,10 +74,10 @@ namespace EyeMaze
             }
             foreach (IrisBeamPiece piece in dial.Pieces)
             {
-                Color hue = IrisHue.Of(piece.Color);
+                Color hue = BeamHue(piece.Color, piece.Connected);
                 Vector2 edge = LensEdge(dial, piece, out IrisColor entered);
                 Beam(piece.From, edge, hue, piece.Connected);
-                Beam(edge, piece.To, IrisHue.Of(entered), piece.Connected);
+                Beam(edge, piece.To, BeamHue(entered, piece.Connected), piece.Connected);
                 for (int i = 0; i < dial.RayCount; i++)
                     if (piece.To == dial.Rays[i].End && (piece.Connected || piece.To.sqrMagnitude < IrisDial.GOAL * IrisDial.GOAL - 0.001f))
                         Contact(piece.To, hue, piece.Connected);
@@ -86,8 +86,8 @@ namespace EyeMaze
             {
                 IrisBeamPath ray = dial.Rays[i];
                 bool branch = stage.HasPrism && i > 0;
-                Color hue = branch ? Spectrum(i - 1) : ray.Split ? Color.white : IrisHue.Of(IrisColor.White);
                 bool lit = ray.Split || ray.Target >= 0;
+                Color hue = branch ? BranchHue(i - 1, lit) : ray.Split ? Color.white : BeamHue(IrisColor.White, lit);
                 Vector2 ahead = ray.Origin.normalized * IrisDial.EMITTER_RADIUS;
                 Vector2 start = branch ? ray.Origin : stage.ShootsOutward(layout.Node(stage.HasPrism ? 0 : i).Ring) ? ray.Origin + ahead : ray.Origin - ahead;
                 if (ray.Bend.HasValue) Beam(start, ray.Bend.Value, hue, lit);
@@ -114,10 +114,11 @@ namespace EyeMaze
                     IrisBeamPath ray = dial.Rays[i];
                     // 빛은 원의 중심에서 꺾이므로 들어온 쪽 테두리에 닿은 자리를 밝힌다.
                     if (!ray.Bend.HasValue) continue;
-                    Color hue = stage.HasPrism && i > 0 ? Spectrum(i - 1) : IrisHue.Of(IrisColor.White);
+                    bool lit = ray.Target >= 0;
+                    Color hue = stage.HasPrism && i > 0 ? BranchHue(i - 1, lit) : BeamHue(IrisColor.White, lit);
                     foreach (IrisBeamPiece piece in dial.Pieces)
-                        if (piece.To == ray.Bend.Value) hue = IrisHue.Of(piece.Color);
-                    Contact(wall + (ray.Origin - wall).normalized * BEND_RADIUS, hue, ray.Target >= 0);
+                        if (piece.To == ray.Bend.Value) hue = BeamHue(piece.Color, lit);
+                    Contact(wall + (ray.Origin - wall).normalized * BEND_RADIUS, hue, lit);
                 }
             }
         }
@@ -128,18 +129,24 @@ namespace EyeMaze
         /// <summary>테두리에서 각도 angle을 가운데로 span도 길이의 표적을 hue 색으로 그린다.</summary>
         internal void Goal(float angle, float span, Color hue) => RoundedArc(IrisDial.GOAL, angle - span / 2f, span, WALL_WIDTH * 1.36f, hue);
 
+        /// <summary>색 color의 빛을 그릴 화면 색을 반환한다. 표적에 닿았는지 lit가 참이면 색과 상관없이 민트색이다.</summary>
+        private static Color BeamHue(IrisColor color, bool lit) => lit ? Mint : IrisHue.Of(color);
+
+        /// <summary>프리즘에서 갈라진 index번 빛을 그릴 화면 색을 반환한다. 표적에 닿았는지 lit가 참이면 갈래와 상관없이 민트색이다.</summary>
+        private static Color BranchHue(int index, bool lit) => lit ? Mint : Spectrum(index);
+
+        /// <summary>stage의 index번 표적이 받는 빛의 화면 색을 켜졌는지와 상관없이 반환한다.</summary>
+        internal static Color GoalTint(IrisBeamStage stage, int index) => stage.HasPrism ? Spectrum(index) : IrisHue.Of(stage.GoalColor(index));
+
         /// <summary>stage의 index번 표적이 켜졌는지 lit에 맞는 화면 색을 반환한다.</summary>
         internal static Color GoalHue(IrisBeamStage stage, int index, bool lit)
         {
-            if (stage.HasPrism)
-            {
-                Color spectrum = Spectrum(index);
-                if (lit) return Color.Lerp(spectrum, Color.white, 0.36f);
-                spectrum.a *= 0.65f;
-                return spectrum;
-            }
-            Color hue = IrisHue.Of(stage.GoalColor(index));
-            return lit ? Color.Lerp(hue, Color.white, 0.16f) : Color.Lerp(hue, Ink, 0.55f);
+            // 가운데 갈래는 꺼져 있을 때도 민트색이라 켜진 표적을 더 희게 밝힌다.
+            if (lit) return Color.Lerp(Mint, Color.white, stage.HasPrism ? 0.36f : 0.16f);
+            Color hue = GoalTint(stage, index);
+            if (!stage.HasPrism) return Color.Lerp(hue, Ink, 0.55f);
+            hue.a *= 0.65f;
+            return hue;
         }
 
         /// <summary>center에 빛이 나가는 방향 direction을 가리키는 굴절 화살표를 그린다.</summary>
