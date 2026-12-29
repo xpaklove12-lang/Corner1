@@ -109,6 +109,7 @@ namespace EyeMaze
         [SerializeField] private WantedWindow _wanted;
 
         [Header("명단과 신고 기록")]
+        [SerializeField] private IdentityWindowLayout _layout;
         [SerializeField] private Filter[] _filters;
         [SerializeField] private Button _resetButton;
         [SerializeField] private TMP_Text _resetLabel;
@@ -143,6 +144,7 @@ namespace EyeMaze
         private bool _awaitingHandover;
         private float _elapsed;
         private bool _matching;
+        private bool _stacked;
 
         private Inquiry Now => _inquiries.Of(_calendar.Current);
         private IdentityCase Case => _calendar.Current.Identity;
@@ -274,6 +276,7 @@ namespace EyeMaze
             Now.Message = _messenger.AutopsyReceived ? null : _textIdentityWait;
             _messenger.NoteSearched(_calendar.Current);
             Refresh();
+            _layout.RevealReport();
         }
 
         /// <summary>선택한 사람의 임시 제외 표시만 전환한다.</summary>
@@ -375,7 +378,9 @@ namespace EyeMaze
             bool excluded = Now.Excluded.Contains(person);
             string name = Case.NameOf(person);
             string work = closed ? (IsTaken(person) ? _textIdentityTaken : _textIdentityRejected).GetLocalizedString() : Case.WorkplaceOf(person);
-            string text = $"<b>{name}</b><pos=142>{Case.AgeOf(person)}<pos=225>{Case.JobOf(person)}<pos=364>{work}";
+            string text = _stacked
+                ? $"<b>{name}</b>  ·  {Case.AgeOf(person)}\n{Case.JobOf(person)}  /  {work}"
+                : $"<b>{name}</b><pos=33%>{Case.AgeOf(person)}<pos=40%>{Case.JobOf(person)}<pos=61%>{work}";
             if (excluded && !closed) text = $"<s>{text}</s>";
             _rows[row].Show(text, Now.Person == person, Usable && !closed, excluded || closed ? _closedText : Color.black);
         }
@@ -407,7 +412,6 @@ namespace EyeMaze
                 (_matching ? _textIdentityMatching : _textIdentityJobWait).GetLocalizedString();
             _resetLabel.text = _reset.GetLocalizedString();
             _resetButton.interactable = Usable;
-            _columnLabels.text = _columns.GetLocalizedString();
             _scrollbar.gameObject.SetActive(LastOffset > 0);
             if (LastOffset > 0)
             {
@@ -415,25 +419,52 @@ namespace EyeMaze
                 _scrollbar.size = (float)_rows.Length / Now.Found.Count;
                 _scrollbar.SetValueWithoutNotify((float)Now.FirstRow / LastOffset);
             }
-            for (int i = 0; i < _rows.Length; i++) ShowRow(i);
             _notice.text = _awaitingHandover ? _textIdentityHandover.GetLocalizedString() :
                 Now.Found.Count == 0 ? _textIdentityNone.GetLocalizedString() : "";
 
             bool selected = Now.Person != NONE;
             bool excluded = Now.Excluded.Contains(Now.Person);
-            string heading = _report.GetLocalizedString();
-            _recordHeading.text = selected ? $"{Case.NameOf(Now.Person)}  ·  {heading}" : heading;
-            _detailLabels.text = selected ? _labels.GetLocalizedString() : "";
-            _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
-            _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
-            _reporter.text = selected ? Case.ReporterOf(Now.Person) : "";
-            _note.text = selected ? Case.NoteOf(Now.Person) : "";
+            RefreshRecords();
             _toggleExclusion.interactable = Usable && selected;
             _excludeLabel.text = (excluded ? _restore : _exclude).GetLocalizedString();
             _submit.gameObject.SetActive(!DayOver);
             _finishDay.SetActive(DayOver);
             _submit.interactable = CanSubmit;
             ShowStatus(excluded);
+            _layout.InvalidateLayout();
+        }
+
+        /// <summary>창 폭에 따른 stacked가 바뀌면 현재 선택과 명단 위치를 유지하면서 표시 형식을 전환한다.</summary>
+        internal void SetStacked(bool stacked)
+        {
+            if (_stacked == stacked) return;
+            _stacked = stacked;
+            RefreshRecords();
+        }
+
+        /// <summary>선택한 실종자와 현재 창의 배치에 맞춰 명단 머리글, 각 행과 신고 내용을 갱신한다.</summary>
+        private void RefreshRecords()
+        {
+            string columns = _columns.GetLocalizedString();
+            _columnLabels.text = _stacked
+                ? columns.Replace("<pos=33%>", " · ").Replace("<pos=40%>", " · ").Replace("<pos=61%>", " · ")
+                : columns;
+            for (int i = 0; i < _rows.Length; i++) ShowRow(i);
+
+            bool selected = Now.Person != NONE;
+            string heading = _report.GetLocalizedString();
+            _recordHeading.text = selected ? $"{Case.NameOf(Now.Person)}  ·  {heading}" : heading;
+            _detailLabels.text = selected && !_stacked ? _labels.GetLocalizedString() : "";
+            _traits.text = selected ? Case.TraitsOf(Now.Person) : _guide.GetLocalizedString();
+            _workplace.text = selected ? Case.WorkplaceOf(Now.Person) : "";
+            _reporter.text = selected ? Case.ReporterOf(Now.Person) : "";
+            _note.text = selected ? Case.NoteOf(Now.Person) : "";
+            if (!selected || !_stacked) return;
+            string[] labels = _labels.GetLocalizedString().Split('\n');
+            _traits.text = $"<b>{labels[0]}</b>  {_traits.text}";
+            _workplace.text = $"<b>{labels[1]}</b>  {_workplace.text}";
+            _reporter.text = $"<b>{labels[2]}</b>  {_reporter.text}";
+            _note.text = $"<b>{labels[3]}</b>  {_note.text}";
         }
 
         /// <summary>확정 전까지 남은 신원 확인 기회를 표시하고 오답 또는 마지막 기회는 붉게 강조한다.</summary>

@@ -32,8 +32,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "\uC774\uB984<pos=142>\uB098\uC774<pos=225>\uC9C1\uC5C5<pos=364>\uC2E4\uC885
-      \uC804 \uADFC\uBB34\uC9C0"
+    m_Localized: "이름<pos=33%>나이<pos=40%>직업<pos=61%>실종 전 근무지"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -157,7 +156,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000026
-    m_Localized: "\uC218\uC0AC \uC790\uB8CC  /  \uC678\uBD80 \uBC18\uCD9C \uAE08\uC9C0"
+    m_Localized: "\uC218\uC0AC \uC790\uB8CC\n\uC678\uBD80 \uBC18\uCD9C \uAE08\uC9C0"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000029

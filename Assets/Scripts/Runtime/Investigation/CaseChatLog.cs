@@ -30,8 +30,8 @@ namespace EyeMaze
         [SerializeField, Range(.5f, 1f), Tooltip("대화 글자에 대한 시각 글자의 크기")] private float _stampScale = .9f;
         [SerializeField] private Color _stampColor = new Color(.36f, .36f, .4f, 1f);
         [SerializeField, Min(1f), Tooltip("시각 줄의 위와 아래에 넣는 빈 줄의 글자 크기")] private float _stampGap = 3f;
-        private readonly List<float> _stamps = new List<float>();
-        private readonly List<float> _centers = new List<float>();
+        private readonly List<Vector2> _stamps = new();
+        private readonly List<Vector2> _rows = new();
         private readonly List<int> _files = new List<int>();
         private List<Func<string>> _lines;
         private int _characters;
@@ -39,7 +39,6 @@ namespace EyeMaze
         private float _startedAt;
         private float _duration;
         private float _footer;
-        private float _bottomInset;
         private Vector2 _size;
         private Vector2 _drawnSize;
         private bool _wasAtEnd;
@@ -90,14 +89,14 @@ namespace EyeMaze
             _placedAt = _scroll.content.anchoredPosition.y;
         }
 
-        /// <summary>대화 칸의 아랫변을 프리팹에 저장한 위치에서 inset만큼 올린다. 끝을 읽는 중이면 마지막 줄을 계속 보인다.</summary>
-        internal void SetBottomInset(float inset)
+        /// <summary>답장 또는 보고 영역에 필요한 bottom만큼 여백을 두고, 새 폭에서 전체 대화에 필요한 높이를 반환한다.</summary>
+        internal float FitArea(float bottom)
         {
-            Remember();
             RectTransform area = (RectTransform)_scroll.transform;
-            area.offsetMin += new Vector2(0f, inset - _bottomInset);
-            _bottomInset = inset;
-            if (_wasAtEnd) Latest();
+            if (!Mathf.Approximately(area.offsetMin.y, bottom))
+                area.offsetMin = new Vector2(area.offsetMin.x, bottom);
+            if (area.rect.size != _size || area.rect.size != _drawnSize) Refit(area.rect.size);
+            return _scroll.content.rect.height + bottom - area.offsetMax.y;
         }
 
         /// <summary>창 크기가 바뀌어도 되찾을 수 있게 지금 맨 위에 보이는 글자와 끝을 읽는 중인지를 기억한다.</summary>
@@ -129,7 +128,7 @@ namespace EyeMaze
 
         /// <summary>상대 이름 sender와 수신한 line을 왼쪽에 배치하고 이름을 파란색으로 표시한 문장을 반환한다.</summary>
         internal static string Incoming(string sender, string line) =>
-            $"<align=left><color=#143F9B><mark=#DCEAFF90> {sender} </mark></color>   {line}</align>";
+            $"<align=left> <b><color=#082D78>{sender}</color></b>    {line}</align>";
 
         // 시각 줄을 대화 위에 넣는 메서드 추가
         /// <summary>대화 한 줄 line의 위에 주고받은 시각 clock만 적은 줄을 더해 반환한다. 시각 오른쪽의 선은 PlaceCards가 이 줄에 맞춰 놓는다.</summary>
@@ -142,18 +141,17 @@ namespace EyeMaze
 
         /// <summary>답장 line의 입력 문자를 보존하고 이름 없이 오른쪽에 표시할 대화 한 줄을 반환한다.</summary>
         internal static string Outgoing(string line) =>
-            $"<align=right><color=#00573E>{line.Replace("<", "<\u200B")}</color></align>";
+            $"<align=right><b><color=#006064>{line.Replace("<", "<\u200B")}</color></b></align>";
 
         /// <summary>파일 번호 file, 이름 name과 열기 문구 open을 받아 카드 한 장의 본문과 위아래 여백을 반환한다.</summary>
         internal string FileCard(int file, string name, string open)
         {
             float width = _text.rectTransform.rect.width;
             float button = width + (_scroll.content.rect.width - width) * 0.5f + _openArea.anchoredPosition.x;
-            float available = Mathf.Max(1f, button - _openArea.rect.width * 0.5f - _nameInset - 10f);
-            float measured = _text.GetPreferredValues(name, Mathf.Infinity, Mathf.Infinity).x;
-            int size = Mathf.Max(1, Mathf.FloorToInt(_text.fontSize * Mathf.Min(1f, available / Mathf.Max(measured, 1f))));
             int left = Mathf.RoundToInt(button - _text.GetPreferredValues(open, Mathf.Infinity, Mathf.Infinity).x * 0.5f);
-            return $"\u200B\n<link=\"{file}\"><nobr><pos={Mathf.RoundToInt(_nameInset)}><size={size}><color=#142D50>{name}</color></size><pos={left}>{open}</nobr></link>\n\u200B";
+            float available = button - _openArea.rect.width * .5f - _nameInset - 8f;
+            string separator = _text.GetPreferredValues(name, Mathf.Infinity, Mathf.Infinity).x > available ? "\n" : "";
+            return $"\u200B\n<link=\"{file}\"><indent={Mathf.RoundToInt(_nameInset)}><color=#081D38>{name}</color></indent>{separator}<nobr><pos={left}>{open}</nobr></link>\n\u200B";
         }
 
         /// <summary>모니터 좌표 pixel과 카메라 camera로 누를 수 있는 첨부 카드인지 반환한다.</summary>
@@ -167,15 +165,15 @@ namespace EyeMaze
                 !RectTransformUtility.ScreenPointToLocalPointInRectangle(body, pixel, camera, out Vector2 local) ||
                 !body.rect.Contains(local)) return NO_FILE;
             float y = body.rect.yMax - local.y;
-            for (int i = 0; i < _centers.Count; i++)
-                if (Mathf.Abs(y - _centers[i]) <= _cardHeight * 0.5f) return _files[i];
+            for (int i = 0; i < _rows.Count; i++)
+                if (y >= _rows[i].x - _cardHeight * .5f && y <= _rows[i].y + _cardHeight * .5f) return _files[i];
             return NO_FILE;
         }
 
         /// <summary>현재 본문의 링크별 실제 줄 위치를 읽어 첨부 그림과 클릭 영역, 시각 옆의 선을 같은 위치에 맞춘다.</summary>
         private void PlaceCards()
         {
-            _centers.Clear();
+            _rows.Clear();
             _files.Clear();
             _stamps.Clear();
             if (_cardLayers.Length == 0) return;
@@ -185,16 +183,18 @@ namespace EyeMaze
             {
                 TMP_LinkInfo link = info.linkInfo[i];
                 if (link.linkTextLength == 0) continue;
-                TMP_CharacterInfo character = info.characterInfo[link.linkTextfirstCharacterIndex + link.linkTextLength - 1];
-                float center = _text.rectTransform.rect.yMax - (character.ascender + character.descender) * 0.5f;
-                // 시각 줄에는 첨부 그림 대신 선을 놓는다.
-                if (link.GetLinkID() == STAMP_LINK) _stamps.Add(center);
-                if (!int.TryParse(link.GetLinkID(), out int file)) continue;
-                _centers.Add(center);
+                TMP_CharacterInfo first = info.characterInfo[link.linkTextfirstCharacterIndex];
+                TMP_CharacterInfo last = info.characterInfo[link.linkTextfirstCharacterIndex + link.linkTextLength - 1];
+                float top = _text.rectTransform.rect.yMax;
+                Vector2 row = new Vector2(top - (first.ascender + first.descender) * .5f, top - (last.ascender + last.descender) * .5f);
+                string id = link.GetLinkID();
+                if (id == STAMP_LINK) _stamps.Add(row);
+                if (!int.TryParse(id, out int file)) continue;
+                _rows.Add(row);
                 _files.Add(file);
             }
             _stampLine.Place(_stamps);
-            foreach (ChatCardLayer layer in _cardLayers) layer.Place(_centers);
+            foreach (ChatCardLayer layer in _cardLayers) layer.Place(_rows);
         }
 
         /// <summary>대화 lines와 첨부 높이 footer에 맞춰 스크롤을 갱신한다. 새로 수신한 끝의 incoming 글자만 duration 동안 표시한다.</summary>
@@ -213,6 +213,7 @@ namespace EyeMaze
                 _duration = duration;
             }
             if (follow) Latest();
+            _wasAtEnd = follow;
         }
 
         /// <summary>기록 lines를 현재 언어로 다시 그려 새 수신 없이 읽던 위치를 유지한다.</summary>
@@ -238,8 +239,11 @@ namespace EyeMaze
         }
 
         /// <summary>대화 글이 차지하는 높이와 하단 여백을 더해 스크롤할 본문 높이로 정한다.</summary>
-        private void FitHeight() =>
-            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Ceil(_text.preferredHeight) + _footer);
+        private void FitHeight()
+        {
+            float height = _text.GetPreferredValues(_text.text, _text.rectTransform.rect.width, Mathf.Infinity).y;
+            _scroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Ceil(height) + _footer);
+        }
 
         /// <summary>보이는 대화 높이만큼 위로 이동해 이전 내용을 보여 준다.</summary>
         internal void Previous() => MoveTo(_scroll.content.anchoredPosition.y - _scroll.viewport.rect.height);

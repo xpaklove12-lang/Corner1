@@ -444,6 +444,14 @@ MonoBehaviour:
     m_Key: case.roster.trait.ankleTattoo
     m_Metadata:
       m_Items: []
+  - m_Id: 1692495182147584
+    m_Key: case.roster.trait.handBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692495215702016
+    m_Key: case.roster.trait.wristSurgery
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

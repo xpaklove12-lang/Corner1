@@ -31,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: "\u6C0F\u540D<pos=142>\u5E74\u9F62<pos=225>\u8077\u696D<pos=364>\u52E4\u52D9\u5148"
+    m_Localized: "氏名<pos=33%>年齢<pos=40%>職業<pos=61%>勤務先"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122

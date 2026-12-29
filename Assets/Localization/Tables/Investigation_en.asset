@@ -42,7 +42,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049903
-    m_Localized: "Body<indent=3em>Male, 28\u201336 (teeth), fused clavicle</indent>"
+    m_Localized: "Body<indent=3em>Male, 28\u201336 by tooth wear</indent>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049904
@@ -452,6 +452,14 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1660362833113130
     m_Localized: Ankle tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692495182147584
+    m_Localized: Burn scar on back of hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1692495215702016
+    m_Localized: Wrist surgery scar
     m_Metadata:
       m_Items: []
   references:
