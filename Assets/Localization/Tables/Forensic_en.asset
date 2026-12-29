@@ -33,8 +33,8 @@ MonoBehaviour:
     m_Localized: "02-0111 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male,
       est. 28\u201336 (tooth wear)\nEst. death   Night of Jan 9 to dawn on Jan 10\nCause  
       Ligature strangulation (homicide)\nFindings   Calluses on inner left thumb
-      and index finger\n      Many tiny burn marks on both forearms\n      Iron filings
-      under nails"
+      and index finger\n      Old surgical scar on right knee\n      Many tiny burn
+      marks on both forearms\n      Iron filings under nails"
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893204
@@ -59,9 +59,8 @@ MonoBehaviour:
   - m_Id: 193686530797568
     m_Localized: "02-0112 \xB7 Found [date]\nLocation   [facility]\nSex & age   Male,
       est. 40\u201348 (tooth wear)\nEst. death   Night of Jan 11\nCause   Ligature
-      strangulation (homicide)\nFindings   Calluses in center of right palm\n     
-      Old burn scar on left forearm\n      Suntan on left side of neck\nBelongings  
-      Coat pockets empty"
+      strangulation (homicide)\nFindings   Old burn scar on left forearm\n      Suntan
+      on left side of neck"
     m_Metadata:
       m_Items: []
   - m_Id: 193686493048832
@@ -94,8 +93,7 @@ MonoBehaviour:
     m_Localized: "02-0114 \xB7 Found [date]\nLocation   [facility]\nSex & age   Female,
       est. 32\u201339 (tooth wear)\nEst. death   Jan 13, around 10:00\nCause   Ligature
       strangulation (homicide)\nFindings   Both wrists bound; other marks obscured\n     
-      No scars or tattoos\n      No other marks on neck\nBelongings   Coat pockets
-      empty; rest under examination"
+      No scars or tattoos\n      No other marks on neck"
     m_Metadata:
       m_Items: []
   references:

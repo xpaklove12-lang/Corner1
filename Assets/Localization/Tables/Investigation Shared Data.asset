@@ -452,6 +452,70 @@ MonoBehaviour:
     m_Key: case.roster.trait.wristSurgery
     m_Metadata:
       m_Items: []
+  - m_Id: 1792770735714304
+    m_Key: case.roster.trait.scar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074432
+    m_Key: case.roster.trait.finger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1792770765074433
+    m_Key: case.roster.trait.tattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639860621312
+    m_Key: case.roster.trait.leftArmScald
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175744
+    m_Key: case.roster.trait.rightArmScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175745
+    m_Key: case.roster.trait.leftArmScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175746
+    m_Key: case.roster.trait.armStoveBurn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175747
+    m_Key: case.roster.trait.neckScarTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175748
+    m_Key: case.roster.trait.thumbAndHandScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1799639894175749
+    m_Key: case.roster.trait.kneeScar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717121466368
+    m_Key: case.roster.trait.leftLittle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660672
+    m_Key: case.roster.trait.foreheadScarRightLittle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660673
+    m_Key: case.roster.trait.rightAnkleTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660674
+    m_Key: case.roster.trait.wristBurnLeftAnkleTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1800717125660675
+    m_Key: case.roster.trait.neckTattoo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259520
+    m_Key: case.roster.trait.eyebrowScar
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -55,11 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800201
-    m_Localized: 'Lockers line both sides of the aisle.
-
-
-      Several people could
-      change here at once. Compare staffing levels at each site.'
+    m_Localized: Lockers line both sides of the aisle.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800202
@@ -67,11 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: 'A boat hangs from a crane. The ground below is wet.
-
-
-      It
-      may have just left the water. Check which riverside sites can lift boats ashore.'
+    m_Localized: A boat hangs from a crane. The ground below is wet.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
@@ -79,12 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800205
-    m_Localized: 'Oxygen and acetylene cylinders stand side by side.
-
-
-      The
-      gases are used together to cut or weld metal. Check the work listed for each
-      site.'
+    m_Localized: Oxygen and acetylene cylinders stand side by side.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
@@ -243,7 +230,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049931
-    m_Localized: Drove off in a truck on Monday. No contact since.
+    m_Localized: No contact since he dropped off his last load.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049932
@@ -251,7 +238,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049933
-    m_Localized: Never showed up for plans on Wednesday evening.
+    m_Localized: Said he would return the car he borrowed but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049934
@@ -259,7 +246,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049935
-    m_Localized: Went fishing on Sunday and never came back.
+    m_Localized: Only his fishing bag was at the reservoir. He was nowhere to be
+      seen.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049936
@@ -283,7 +271,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049941
-    m_Localized: Went to meet a friend Tuesday night and never came back.
+    m_Localized: Went out to meet a friend, but the friend says they had no plans.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049942
@@ -291,7 +279,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049943
-    m_Localized: Left for work Wednesday morning and never came home.
+    m_Localized: Was going to pick me up from school but never came.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049944
@@ -299,7 +287,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049945
-    m_Localized: Left a night of drinking early on Sunday. No contact since.
+    m_Localized: Left our drinks early but never got home.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049946
@@ -307,8 +295,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049947
-    m_Localized: Finished running the boat lift Tuesday, left work, and never came
-      home.
+    m_Localized: Last seen by a coworker, leaving work.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049948
@@ -316,7 +303,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049949
-    m_Localized: Left for the market before dawn Monday and never came back.
+    m_Localized: Took her shopping bag to the dawn market and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049950
@@ -332,7 +319,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049953
-    m_Localized: Never came home after work Tuesday night.
+    m_Localized: Never said she would be late, but was not home by morning.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049954
@@ -340,7 +327,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049955
-    m_Localized: Lost contact on the way to work Monday morning.
+    m_Localized: Texted that she had missed her bus to work. No reply since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049956
@@ -348,7 +335,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049957
-    m_Localized: Called Wednesday evening to say work was over, but never came home.
+    m_Localized: Was going to buy groceries on his way home. No word for two days.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049958
@@ -356,7 +343,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049959
-    m_Localized: Lost contact after teaching a class Tuesday night.
+    m_Localized: I went to pick her up after class, but she had already left.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049960
@@ -364,8 +351,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049961
-    m_Localized: Called Wednesday evening about drinks with a coworker and never
-      came back.
+    m_Localized: Said he was out for a drink with a coworker, who says they parted
+      early.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049962
@@ -373,7 +360,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049963
-    m_Localized: Stepped out for a moment Wednesday evening and never came back.
+    m_Localized: Took a call during dinner, went out and never came back.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049964
@@ -381,7 +368,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049965
-    m_Localized: Went hiking on Sunday and never came back.
+    m_Localized: Called to say she was down from the mountain. No contact since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049966
@@ -389,7 +376,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049967
-    m_Localized: Left Tuesday for an out-of-town job. No contact since.
+    m_Localized: Left for an out-of-town site, but they say he never arrived.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049968
@@ -397,7 +384,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049969
-    m_Localized: Has not answered the phone since Wednesday night.
+    m_Localized: His phone is off, and he was not at home.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049970
@@ -405,7 +392,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049971
-    m_Localized: Lives alone. Has not shown up to drive the taxi since Tuesday.
+    m_Localized: Parked her taxi in the garage and has not come in since.
     m_Metadata:
       m_Items: []
   - m_Id: 4095049972
@@ -421,7 +408,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049975
-    m_Localized: Left for work Tuesday morning but never reached the site.
+    m_Localized: I only found out when the site called to say she had not come in.
     m_Metadata:
       m_Items: []
   - m_Id: 4099244150
