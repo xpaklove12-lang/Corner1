@@ -544,7 +544,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908246
-    m_Localized: "Ointment x1"
+    m_Localized: "Scissors x1"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908247
@@ -553,14 +553,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433908248
     m_Localized: "Cake order note x1"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433908249
-    m_Localized: "Burn Ointment"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433908250
-    m_Localized: "20 g"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908251

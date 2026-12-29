@@ -65,7 +65,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 4755f216457d52846aeedbe7ce170079, type: 3}
+  m_Texture: {fileID: 2800000, guid: 8a1e18bb60f64a96a7ae6a5e975effdd, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -84,7 +84,7 @@ GameObject:
   - component: {fileID: 960477385388742697}
   - component: {fileID: 3185477016846894350}
   m_Layer: 5
-  m_Name: "\uC5F0\uACE0 \uB4B7\uBA74"
+  m_Name: "\uAC00\uC704 \uC55E\uBA74"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -257,7 +257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1750494006694230541, guid: 84384c8a5fa71a4408ed4b84dbb4c54f, type: 3}
       propertyPath: m_text
-      value: "\uC5F0\uACE0 1\uC810"
+      value: "\uAC00\uC704 1\uC810"
       objectReference: {fileID: 0}
     - target: {fileID: 5305668942018986486, guid: 84384c8a5fa71a4408ed4b84dbb4c54f, type: 3}
       propertyPath: _text.m_TableEntryReference.m_KeyId

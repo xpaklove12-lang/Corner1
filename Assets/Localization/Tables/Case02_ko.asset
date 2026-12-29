@@ -507,7 +507,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908246
-    m_Localized: "\uC5F0\uACE0 1\uC810"
+    m_Localized: "\uAC00\uC704 1\uC810"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908247
@@ -516,14 +516,6 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 197007433908248
     m_Localized: "\uCF00\uC774\uD06C \uC8FC\uBB38\uC11C 1\uC810"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433908249
-    m_Localized: "\uD654\uC0C1 \uC5F0\uACE0"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433908250
-    m_Localized: "20g"
     m_Metadata:
       m_Items: []
   - m_Id: 197007433908251

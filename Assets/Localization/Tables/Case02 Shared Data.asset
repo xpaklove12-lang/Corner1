@@ -435,14 +435,6 @@ MonoBehaviour:
     m_Key: day2.case.belonging3.tag.item
     m_Metadata:
       m_Items: []
-  - m_Id: 197007433908249
-    m_Key: day2.case.belonging1.print.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 197007433908250
-    m_Key: day2.case.belonging1.print.amount
-    m_Metadata:
-      m_Items: []
   - m_Id: 197007433908251
     m_Key: day2.case.belonging2.print.title
     m_Metadata:

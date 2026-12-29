@@ -1032,7 +1032,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 577663472351333351, guid: ef200c4b6300634499d2851ab18969a3, type: 3}
       propertyPath: m_Name
-      value: "\uC5F0\uACE0 \uB4B7\uBA74"
+      value: "\uAC00\uC704 \uB4B7\uBA74"
       objectReference: {fileID: 0}
     - target: {fileID: 577663472351333351, guid: ef200c4b6300634499d2851ab18969a3, type: 3}
       propertyPath: m_IsActive
@@ -1944,7 +1944,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 577663472351333351, guid: 0259f9f6bc0724d4b8de84ac0fdeb6c5, type: 3}
       propertyPath: m_Name
-      value: "\uC5F0\uACE0 \uC55E\uBA74"
+      value: "\uAC00\uC704 \uC55E\uBA74"
       objectReference: {fileID: 0}
     - target: {fileID: 577663472351333351, guid: 0259f9f6bc0724d4b8de84ac0fdeb6c5, type: 3}
       propertyPath: m_IsActive
