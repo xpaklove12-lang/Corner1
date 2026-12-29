@@ -59,11 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800213
-    m_Localized: 'Two paper cups sit by a motionless carousel. Steam rises from both.
-
-
-      Two
-      people may have been here recently. Look for the cups in other photographs.'
+    m_Localized: Two paper cups sit by a motionless carousel. Steam rises from both.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800214
@@ -71,12 +67,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800215
-    m_Localized: 'A sunflower stands beside a broken pot. The view is close to the
+    m_Localized: A sunflower stands beside a broken pot. The view is close to the
       floor.
-
-
-      The victim may have crouched or fallen. What broke the pot remains
-      unclear.'
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800216
@@ -84,12 +76,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800217
-    m_Localized: 'A man sits with his back to a river bridge. Two paper cups are
-      visible.
-
-
-      He may have sat opposite the victim. Compare the cups and
-      the bridge with the other view.'
+    m_Localized: A man sits with his back to a river bridge. Two paper cups are visible.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800218
@@ -97,11 +84,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800219
-    m_Localized: 'The moon is clear through broken glass. The view angles upward.
-
-
-      The
-      victim may have been looking up from below. Check for glass roofs or high windows.'
+    m_Localized: The moon is clear through broken glass. The view angles upward.
     m_Metadata:
       m_Items: []
   - m_Id: 340410285010944
@@ -536,29 +519,26 @@ MonoBehaviour:
   - m_Id: 341576028893240
     m_Localized: 'In front of a still carousel, steam rises from two paper cups.
 
-      The
-      victim seems to have been sitting across from someone, talking.'
+      A
+      woman sits across from them.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893242
     m_Localized: 'A broken pot and a pot holding a sunflower lie on the ground.
 
-      With
-      the view this close to the ground, the victim seems to have collapsed there.'
+      The
+      view is close to the ground.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893244
     m_Localized: 'A man sits with his back to the bridge over the river.
 
       Two
-      paper cups. The victim seems to have been talking with him.'
+      paper cups sit in front of him.'
     m_Metadata:
       m_Items: []
   - m_Id: 341576028893246
-    m_Localized: 'The moon shows clearly through the broken glass.
-
-      Late at
-      night, why was the victim staring at the moon?'
+    m_Localized: The moon shows clearly through the broken glass.
     m_Metadata:
       m_Items: []
   - m_Id: 350316559970304

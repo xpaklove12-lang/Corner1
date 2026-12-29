@@ -75,12 +75,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800221
-    m_Localized: 'Doors line both sides of the dark corridor. Someone holding a clipboard
-      checks a watch.
-
-
-      The writing is illegible. This photo alone cannot identify
-      the location.'
+    m_Localized: Doors line both sides of the dark corridor. Someone holding a clipboard
+      checks a watch. The writing is illegible.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800222
@@ -88,11 +84,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800223
-    m_Localized: 'Empty tubs line both sides of the aisle. The tiled floor is dry.
-
-
-      Several
-      people could bathe here at once. Check which sites have bathing facilities.'
+    m_Localized: Empty tubs line both sides of the aisle. The tiled floor is dry.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800224
@@ -100,12 +92,8 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800225
-    m_Localized: 'A hooded figure stands beside an IV stand. The light from behind
-      obscures the face.
-
-
-      An IV bag hangs from the stand. Patients may have
-      been treated here.'
+    m_Localized: A hooded figure stands beside an IV stand. The light from behind
+      obscures the face. An IV bag hangs from the stand.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000001

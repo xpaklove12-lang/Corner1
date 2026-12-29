@@ -55,11 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800201
-    m_Localized: 'Lockers line both sides of the aisle.
-
-
-      Several people could
-      change here at once. Compare staffing levels at each site.'
+    m_Localized: Lockers line both sides of the aisle.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800202
@@ -67,11 +63,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800203
-    m_Localized: 'A boat hangs from a crane. The ground below is wet.
-
-
-      It
-      may have just left the water. Check which riverside sites can lift boats ashore.'
+    m_Localized: A boat hangs from a crane. The ground below is wet.
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800204
@@ -79,12 +71,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800205
-    m_Localized: 'Oxygen and acetylene cylinders stand side by side.
-
-
-      The
-      gases are used together to cut or weld metal. Check the work listed for each
-      site.'
+    m_Localized: Oxygen and acetylene cylinders stand side by side.
     m_Metadata:
       m_Items: []
   - m_Id: 4090855486
