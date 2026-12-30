@@ -1000,6 +1000,42 @@ MonoBehaviour:
     m_Localized: Differs
     m_Metadata:
       m_Items: []
+  - m_Id: 613200000004118
+    m_Localized: "EVIDENCE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004119
+    m_Localized: "Case no."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004120
+    m_Localized: "Item"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004121
+    m_Localized: "Found at"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000004122
+    m_Localized: "Forensics"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008218
+    m_Localized: "CASE FILE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008219
+    m_Localized: "Case"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008220
+    m_Localized: "Unit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000008221
+    m_Localized: "Special Unit"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -27,8 +27,6 @@ namespace EyeMaze
         [SerializeField, Min(0f)] private float _readSeconds = 1.3f;
         [Tooltip("장면 전에 화면이 어두워지는 시간")]
         [SerializeField, Min(0.01f)] private float _darkenSeconds = 1.2f;
-        [Tooltip("1초에 넘기는 장 수")]
-        [SerializeField, Min(1f)] private float _framesPerSecond = 24f;
         [Tooltip("건너뛸 때 화면이 검게 닫히는 시간")]
         [SerializeField, Min(0.01f)] private float _cutSeconds = 0.3f;
         [Tooltip("장면이 끝난 뒤 다음 창이 드러나는 시간")]
@@ -50,9 +48,9 @@ namespace EyeMaze
         private Phase _phase;
         // 지금 단계에 들어온 뒤 지난 시간
         private float _time;
-        // 건너뛴 순간의 진하기와 보이던 장. 장면을 보이기 전이면 장은 -1이다.
+        // 건너뛴 순간의 진하기와 보이던 장면의 시간. 장면을 보이기 전이면 시간은 -1이다.
         private float _cutFrom;
-        private int _frame;
+        private float _shown;
         // 게임 창을 벗어난 시간
         private readonly AwayTime _awayTime = new AwayTime();
         // 게임 창을 벗어나 있는지와 그래서 장면을 멈춰 두었는지 기억하는 값 추가
@@ -78,6 +76,7 @@ namespace EyeMaze
             {
                 _paused = _away;
                 GameSound.Hold(_sound, _paused);
+                if (_phase == Phase.Show) _screen.Hold(_paused);
             }
             if (_away) return;
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
@@ -95,14 +94,14 @@ namespace EyeMaze
                     if (_time >= _darkenSeconds) Enter(Phase.Show);
                     break;
                 case Phase.Show:
-                    _frame = Mathf.Min(Mathf.FloorToInt(_time * _framesPerSecond), _screen.FrameCount - 1);
-                    _screen.Show(_frame, 1f);
-                    if (_time * _framesPerSecond >= _screen.FrameCount) Enter(Phase.Return);
+                    _shown = _time;
+                    _screen.Show(_shown, 1f);
+                    if (_time >= _screen.Length) Enter(Phase.Return);
                     break;
                 case Phase.Cut:
                     float closed = Mathf.Clamp01(_time / _cutSeconds);
                     _group.alpha = Mathf.Lerp(_cutFrom, 1f, closed);
-                    if (_frame >= 0) _screen.Show(_frame, 1f - closed);
+                    if (_shown >= 0f) _screen.Show(_shown, 1f - closed);
                     if (_time >= _cutSeconds) Enter(Phase.Return);
                     break;
                 case Phase.Return:
@@ -134,7 +133,7 @@ namespace EyeMaze
             _covered = covered;
             _paused = false;
             _screen.Write(number);
-            _frame = -1;
+            _shown = -1f;
             _awayTime.Clear();
             _hint.Show();
             _group.alpha = 0f;
@@ -151,10 +150,15 @@ namespace EyeMaze
             _time = 0f;
             if (next == Phase.Read) GameSound.HushLoops(_readLevel, _readSeconds);
             else if (next == Phase.Darken) Cover(_silenceSeconds);
-            else if (next == Phase.Show) GameSound.Play(_sound);
+            else if (next == Phase.Show)
+            {
+                _screen.Play();
+                GameSound.Play(_sound);
+            }
             else if (next == Phase.Cut)
             {
                 Cover(_cutSeconds);
+                if (_shown >= 0f) _screen.Hold(true);
                 _hint.gameObject.SetActive(false);
                 _cutFrom = _group.alpha;
                 GameSound.Stop(_sound);
