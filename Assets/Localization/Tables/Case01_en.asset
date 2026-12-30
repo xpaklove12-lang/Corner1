@@ -692,7 +692,10 @@ MonoBehaviour:
       I''ll send last year''s
       eyes first.
 
-      Open the file to start scanning.'
+      I''m sending the eye record too. The owner is still blank.
+
+      Open
+      the retina file to start scanning.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000107
@@ -704,6 +707,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613000000000120
     m_Localized: Han Seojin is typing...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001001
+    m_Localized: Eye Record No. 1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001002
+    m_Localized: Eye Record No. 1.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001003
+    m_Localized: Jan 11, 2001   Hwabong District Office
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001004
+    m_Localized: He was going to {0} on his way home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001005
+    m_Localized: pick up medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001006
+    m_Localized: pick up a child
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001007
+    m_Localized: buy groceries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001008
+    m_Localized: buy a drink
     m_Metadata:
       m_Items: []
   references:

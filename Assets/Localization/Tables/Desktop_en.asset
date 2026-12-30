@@ -1104,6 +1104,62 @@ MonoBehaviour:
     m_Localized: Save Record
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001049
+    m_Localized: Received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001050
+    m_Localized: Suspect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001051
+    m_Localized: Name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001052
+    m_Localized: Found at
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001053
+    m_Localized: That day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001054
+    m_Localized: Find the eye's owner to fill this in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001055
+    m_Localized: Click a blank to fill it in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001056
+    m_Localized: That doesn't match the evidence.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001057
+    m_Localized: All filled in. Save the record.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001058
+    m_Localized: Ju Hamin (deceased)   Closed Feb 3, 2001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001059
+    m_Localized: Unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001060
+    m_Localized: Deceased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001061
+    m_Localized: Alive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001062
+    m_Localized: Fill in No. 6 first.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

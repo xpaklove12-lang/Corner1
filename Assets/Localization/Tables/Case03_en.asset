@@ -685,10 +685,10 @@ MonoBehaviour:
   - m_Id: 613000000000302
     m_Localized: 'Red. No shapes yet.
 
-      Sending two retina files.
+      Sending two retina files and two eye
+      records.
 
-      Open
-      either one first.'
+      Open either one first.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000303
@@ -710,6 +710,67 @@ MonoBehaviour:
 
       I was watching it all
       from the bridge.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001017
+    m_Localized: Eye Record No. 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001018
+    m_Localized: Eye Record No. 3.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001019
+    m_Localized: Jan 13, 2001   TV station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001020
+    m_Localized: He was a little late for his date because of a {0} he had to finish.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001021
+    m_Localized: desk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001022
+    m_Localized: bed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001023
+    m_Localized: wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001024
+    m_Localized: chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001025
+    m_Localized: Eye Record No. 4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001026
+    m_Localized: Eye Record No. 4.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001027
+    m_Localized: After a text told her to come to the greenhouse, she went to find
+      {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001028
+    m_Localized: Yun Taeho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001029
+    m_Localized: Cho Hyeonsik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001030
+    m_Localized: a customer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001031
+    m_Localized: Yang Gihun
     m_Metadata:
       m_Items: []
   references:

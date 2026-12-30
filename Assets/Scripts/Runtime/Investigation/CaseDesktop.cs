@@ -71,6 +71,7 @@ namespace EyeMaze
         [SerializeField] private WantedWindow _wanted;
         [SerializeField] private ArchiveWindow _archive;
         [SerializeField] private ClosingRecordWindow _closing;
+        [SerializeField] private EyeRecordWindow _record;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
         [Tooltip("신원 확인 아이콘. 신원을 확정하지 않는 날에는 숨긴다")]
@@ -128,7 +129,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _closing.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window, _closing.Window, _record.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -282,6 +283,7 @@ namespace EyeMaze
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
             _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
             _closing.Window.RefreshTitle(_textClosing.GetLocalizedString());
+            if (_record.Window.IsOpen) _record.Window.RefreshTitle(RecordOf(_record.Case).ShortName);
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
                 if (belongings.Window.IsOpen) belongings.Window.RefreshTitle(belongings.ShortName);
@@ -557,7 +559,7 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 종결 기록이면 종결 기록 창을, 문서이면 메모장을 연다.</summary>
+        /// <summary>받은 파일 file이 소지품이면 그 사건의 소지품 창을, 수배 전단이면 수배 전단 창을, 종결 기록이면 종결 기록 창을, 안구 기록이면 안구 기록 창을, 문서이면 메모장을 연다.</summary>
         internal void OpenReceived(CaseFile file)
         {
             if (file.Id == CaseFile.WANTED)
@@ -570,12 +572,57 @@ namespace EyeMaze
                 ShowWindow(_closing.Window, _textClosing.GetLocalizedString());
                 return;
             }
+            if (file.Id == CaseFile.RECORD)
+            {
+                OpenRecord(file.Case);
+                return;
+            }
             if (file.Id != CaseFile.BELONGINGS)
             {
                 OpenNotepad(file);
                 return;
             }
             OpenBelongings(file);
+        }
+
+        /// <summary>눈 day의 안구 기록 파일을 반환한다.</summary>
+        private static CaseFile RecordOf(CaseDay day) => new CaseFile(day, CaseFile.RECORD, false);
+
+        /// <summary>눈 day의 안구 기록을 창에 표시하고 맨 앞에 연다.</summary>
+        internal void OpenRecord(CaseDay day)
+        {
+            _record.Show(day);
+            ShowWindow(_record.Window, RecordOf(_record.Case).ShortName);
+        }
+
+        /// <summary>오늘 맡은 눈의 안구 기록을 모두 채우면 complete를 실행하게 한다. 기록이 없는 날이면 바로 실행하고, 채울 기록이 있으면 참을 반환한다.</summary>
+        private bool BeginRecords(Action complete)
+        {
+            CaseDay[] days = Enumerable.Range(0, _reader.CaseCount).Select(_reader.CaseAt).Where(day => day.EyeRecord).ToArray();
+            if (days.Length > 0) _record.Begin(days, complete);
+            else complete();
+            return days.Length > 0;
+        }
+
+        /// <summary>오늘의 안구 기록을 다 채우면 그 창을 닫고 종결 기록을 고칠 수 있게 한다.</summary>
+        internal void BeginClosing() => BeginRecords(() =>
+        {
+            CloseRecord();
+            _closing.Unlock();
+        });
+
+        /// <summary>안구 기록 창이 열려 있으면 작업 단추까지 닫는다.</summary>
+        private void CloseRecord()
+        {
+            if (_record.Window.IsOpen) Hide(_record.Window, true);
+        }
+
+        /// <summary>신원을 모두 확정하고 안구 기록도 채운 뒤, 수배 전단을 쓰는 날이면 기록 창을 닫고 강연수의 연락으로 잇는다. 남은 업무가 없으면 하루를 마친다.</summary>
+        private void LeaveRecords()
+        {
+            if ((_reader.Today.Apps & DesktopApps.WantedList) != 0) CloseRecord();
+            _messenger.ContinueAfterIdentity();
+            _identity.TryFinishDay();
         }
 
         /// <summary>file을 맡은 소지품 창을 우선 사용하고 표시한 창을 반환한다.</summary>
@@ -688,11 +735,11 @@ namespace EyeMaze
         /// <summary>맨 앞 창을 진행 상태 그대로 작업 표시줄로 내린다.</summary>
         public void MinimizeWindow() => Hide(Front, false);
 
-        /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다.</summary>
+        /// <summary>맨 앞 창과 그 작업 단추만 닫고 다른 창과 바탕 화면은 유지한다. 채우는 중인 안구 기록은 다시 찾을 수 있게 작업 표시줄로만 내린다.</summary>
         public void CloseWindow()
         {
             // 창을 열고 닫을 때는 따로 소리를 내지 않는다. 누르는 소리는 단추마다 붙은 단추 소리가 낸다.
-            Hide(Front, true);
+            Hide(Front, Front != _record.Window || !_record.Filling);
         }
 
         /// <summary>시신을 찾아 대조가 끝난 수사 사진 창과 수사 지도 창을 작업 단추까지 소리 없이 닫는다. 최소화한 창도 닫고 보던 자리는 남긴다.</summary>
@@ -734,8 +781,7 @@ namespace EyeMaze
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
             if (_wanted.Window.IsOpen) Hide(_wanted.Window, true);
-            _messenger.ContinueAfterIdentity();
-            _identity.TryFinishDay();
+            if (BeginRecords(LeaveRecords)) OpenRecord(_reader.CaseAt(0));
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>

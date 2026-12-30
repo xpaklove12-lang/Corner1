@@ -191,7 +191,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000402
-    m_Localized: Then who died last year?
+    m_Localized: Then who was Ju Hamin?
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000403
@@ -207,7 +207,8 @@ MonoBehaviour:
   - m_Id: 613300000000405
     m_Localized: 'You''ll know once you scan it.
 
-      Sending the retina file.'
+      Sending the retina file and
+      eye record.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000406
@@ -321,8 +322,10 @@ MonoBehaviour:
   - m_Id: 613300000000426
     m_Localized: 'Yes. I''ll take responsibility.
 
-      I''m sending last year''s
-      closing record. Please correct it.'
+      Please fill in No. 6 first.
+
+      I''m
+      sending last year''s closing record too. Please correct it.'
     m_Metadata:
       m_Items: []
   - m_Id: 613300000000427
@@ -366,6 +369,42 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 613300000000436
     m_Localized: Deceased
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001040
+    m_Localized: Eye Record No. 6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001041
+    m_Localized: Eye Record No. 6.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001042
+    m_Localized: January 2002   Special Investigations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001043
+    m_Localized: Chae Sundeok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001044
+    m_Localized: She gave up her eye to say her son was not {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001045
+    m_Localized: a detective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001046
+    m_Localized: a witness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001047
+    m_Localized: a photographer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001048
+    m_Localized: the Crow
     m_Metadata:
       m_Items: []
   references:

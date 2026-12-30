@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25ebe7c4ed3f3b3449a34f8ee1a92b49, type: 3}
+  m_Name: EyeRecord06
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.EyeRecord
+  _heading:
+    m_TableReference:
+      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+    m_TableEntryReference:
+      m_KeyId: 613300000001040
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _received:
+    m_TableReference:
+      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+    m_TableEntryReference:
+      m_KeyId: 613300000001042
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _culprit:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000001059
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _owner:
+    m_TableReference:
+      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+    m_TableEntryReference:
+      m_KeyId: 613300000001043
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _place:
+    _choices:
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000007
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000003
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000000011
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer: 1
+  _deedLine:
+    m_TableReference:
+      m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+    m_TableEntryReference:
+      m_KeyId: 613300000001044
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _deed:
+    _choices:
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001045
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001046
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001047
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    - m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001048
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _answer: 3
+  _stamp:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613300000001061
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _stampColor: {r: 0.05882353, g: 0.31764707, b: 0.5882353, a: 1}
+  references:
+    version: 2
+    RefIds: []

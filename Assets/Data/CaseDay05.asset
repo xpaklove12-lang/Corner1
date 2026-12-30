@@ -489,6 +489,43 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  - _id: case.record
+    _title:
+      m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001040
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _file:
+      m_TableReference:
+        m_TableCollectionName: GUID:c6ef18652fcf021e6ec53aa6627746e6
+      m_TableEntryReference:
+        m_KeyId: 613300000001041
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _body:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _message:
+      m_TableReference:
+        m_TableCollectionName: 
+      m_TableEntryReference:
+        m_KeyId: 0
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _mails:
   - _sender:
       m_TableReference:
@@ -993,6 +1030,7 @@ MonoBehaviour:
   _apps: 0
   _wantedTalk: []
   _wantedList: {fileID: 0}
+  _eyeRecord: {fileID: 11400000, guid: 5bb39c90bac889b4a8d22cc0ee9e7157, type: 2}
   _closing: {fileID: 11400000, guid: 7b9def24c04c5694d804a9b7dde00016, type: 2}
   references:
     version: 2

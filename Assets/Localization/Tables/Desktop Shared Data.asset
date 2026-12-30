@@ -1023,6 +1023,62 @@ MonoBehaviour:
     m_Key: case.closing.save
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001049
+    m_Key: case.record.label.received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001050
+    m_Key: case.record.label.culprit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001051
+    m_Key: case.record.label.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001052
+    m_Key: case.record.label.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001053
+    m_Key: case.record.label.deed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001054
+    m_Key: case.record.label.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001055
+    m_Key: case.record.label.guide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001056
+    m_Key: case.record.label.wrong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001057
+    m_Key: case.record.label.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001058
+    m_Key: case.record.label.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001059
+    m_Key: case.record.label.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001060
+    m_Key: case.record.label.dead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001061
+    m_Key: case.record.label.alive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001062
+    m_Key: case.closing.locked
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

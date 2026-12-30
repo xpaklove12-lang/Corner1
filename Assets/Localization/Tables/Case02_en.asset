@@ -616,7 +616,7 @@ MonoBehaviour:
     m_Localized: 'I can only make out light and dark so far.
 
       Sending the retina
-      file.'
+      file and eye record.'
     m_Metadata:
       m_Items: []
   - m_Id: 613000000000205
@@ -624,6 +624,39 @@ MonoBehaviour:
 
       Go ahead and
       tell HQ. I''ll be listening too.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001009
+    m_Localized: Eye Record No. 2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001010
+    m_Localized: Eye Record No. 2.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001011
+    m_Localized: Jan 12, 2001   City Hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001012
+    m_Localized: He was going to bring home a birthday cake with lots of {0} for
+      his daughter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001013
+    m_Localized: strawberries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001014
+    m_Localized: chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001015
+    m_Localized: chestnuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001016
+    m_Localized: peanuts
     m_Metadata:
       m_Items: []
   references:

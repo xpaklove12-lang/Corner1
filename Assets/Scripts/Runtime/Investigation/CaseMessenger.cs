@@ -244,6 +244,14 @@ namespace EyeMaze
             RefreshLens(ready);
             if (!ready) return;
             AppendCaseFiles(day => day.DocumentOf(CaseHandover.CONTACT).File, true);
+            ReceiveRecords();
+        }
+
+        /// <summary>오늘 맡은 눈마다 안구 기록이 있으면 열린 대화로 받아 저장한다.</summary>
+        private void ReceiveRecords()
+        {
+            for (int i = 0; i < _reader.CaseCount; i++)
+                if (_reader.CaseAt(i).EyeRecord) CompleteTransfer(Current, FileOf(_reader.CaseAt(i), CaseFile.RECORD));
         }
 
         /// <summary>인계 기록을 유지하고 답장 칸을 치운 뒤 새 사진 수신에 맞춰 동료의 첫 연락을 받도록 연결한다.</summary>
@@ -541,7 +549,7 @@ namespace EyeMaze
             _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
                 _wantedTalk.Begin(Partner, _reader, System.Array.Empty<CaseDay.Exchange>(), archive.LastLine, FinishClosing));
 
-        /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 종결 기록이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
+        /// <summary>살아 있는 눈 주인의 소지품을 한서진에게서 받은 뒤 눈 주인의 말, 오세림의 고백, 채울 기록들이 차례로 오게 한다. 할 말은 오늘의 종결 자료에서 읽는다.</summary>
         internal void MeetOwner()
         {
             CaseDay day = _reader.Today;
@@ -550,9 +558,20 @@ namespace EyeMaze
             {
                 CompleteTransfer(_threads[Lab], FileOf(day, CaseFile.BELONGINGS));
                 _wantedTalk.Begin(Lab, _reader, closing.OwnerTalk, closing.OwnerLine, () =>
-                    _wantedTalk.Begin(ReadingRoom, _reader, closing.Confession, closing.ConfessionLine, () =>
-                        CompleteTransfer(_threads[ReadingRoom], FileOf(day, CaseFile.CLOSING))));
+                    _wantedTalk.Begin(ReadingRoom, _reader, closing.Confession, closing.ConfessionLine, OfferClosing));
             }, cue: ClockCue.Offer(CaseFile.BELONGINGS));
+        }
+
+        /// <summary>오세림의 대화에 채울 안구 기록과 종결 기록을 차례로 남기고, 안구 기록을 다 채우면 종결 기록을 고칠 수 있게 한다.</summary>
+        private void OfferClosing()
+        {
+            CaseDay day = _reader.Today;
+            Conversation thread = _threads[ReadingRoom];
+            CaseFile record = FileOf(day, CaseFile.RECORD);
+            int number = _documents.FindIndex(file => file.Same(record));
+            if (number >= 0) thread.Messages.Add(() => _log.FileCard(number, record.Name, _textView.GetLocalizedString()));
+            CompleteTransfer(thread, FileOf(day, CaseFile.CLOSING));
+            _desktop.BeginClosing();
         }
 
         /// <summary>고친 종결 기록을 저장하면 오늘의 카드를 게시판에 걸고, 한서진의 마지막 말을 받은 뒤 하루를 마치게 한다.</summary>

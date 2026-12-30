@@ -627,6 +627,38 @@ MonoBehaviour:
     m_Key: case.lab.typing
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001001
+    m_Key: case.record.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001002
+    m_Key: case.record.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001003
+    m_Key: case.record.received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001004
+    m_Key: case.record.deed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001005
+    m_Key: case.record.word0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001006
+    m_Key: case.record.word1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001007
+    m_Key: case.record.word2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001008
+    m_Key: case.record.word3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -228,6 +228,10 @@ namespace EyeMaze
         [Tooltip("수배 전단 창에서 쓰는 사진과 수배자. 추가 기능에서 수배 전단을 켠 날에만 쓴다")]
         [SerializeField] private WantedList _wantedList;
 
+        [Header("안구 기록")]
+        [Tooltip("망막 파일과 함께 받고, 눈 주인을 찾은 뒤 채우는 기록. 비우면 이 눈에는 기록이 없다")]
+        [SerializeField] private EyeRecord _eyeRecord;
+
         [Header("산 사람을 찾는 날")]
         [Tooltip("넣으면 신원을 확정하지 않는 날이다. 시신 대신 살아 있는 눈 주인을 찾고, 종결 기록을 고쳐 저장하면 하루를 마친다. 비우면 평소의 날이다")]
         [SerializeField] private ClosingCase _closing;
@@ -275,6 +279,7 @@ namespace EyeMaze
         internal DesktopApps Apps => _apps;
         internal Exchange[] WantedTalk => _wantedTalk;
         internal WantedList WantedList => _wantedList;
+        internal EyeRecord EyeRecord => _eyeRecord;
         internal ClosingCase Closing => _closing;
         /// <summary>강연수의 인계 없이 판독실의 연락으로 시작하는 날인지. 이날은 강연수와 대화할 수 없다</summary>
         internal bool PartnerAbsent => _messages.Length == 0;

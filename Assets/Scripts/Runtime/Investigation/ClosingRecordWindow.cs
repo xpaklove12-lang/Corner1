@@ -25,6 +25,8 @@ namespace EyeMaze
             private float _elapsed = -1f;
             private int _shown;
 
+            private bool Begun => _elapsed >= 0f;
+
             internal Button Button => _button;
             /// <summary>새 글까지 모두 적혔는지</summary>
             internal bool Done { get; private set; }
@@ -36,6 +38,9 @@ namespace EyeMaze
                 _button.interactable = false;
             }
 
+            /// <summary>잠금 여부 locked에 맞춰 아직 고치지 않은 옛 글을 누를 수 있게 하거나 막는다.</summary>
+            internal void Lock(bool locked) => _button.interactable = !locked && !Begun;
+
             /// <summary>새 글을 현재 언어로 바꾸고 지금까지 적힌 만큼만 보인다.</summary>
             internal void RefreshText()
             {
@@ -46,7 +51,7 @@ namespace EyeMaze
             /// <summary>지난 시간 delta만큼 줄을 strikeSeconds 동안 긋고, 이어서 새 글을 letterSeconds마다 한 글자씩 적는다. 이번에 다 적었으면 참을 반환한다.</summary>
             internal bool Tick(float delta, float strikeSeconds, float letterSeconds)
             {
-                if (Done || _elapsed < 0f) return false;
+                if (Done || !Begun) return false;
                 _elapsed += delta;
                 _strike.fillAmount = Mathf.Clamp01(_elapsed / strikeSeconds);
                 int letters = Mathf.Clamp(Mathf.FloorToInt((_elapsed - strikeSeconds) / letterSeconds), 0, _written.text.Length);
@@ -60,6 +65,8 @@ namespace EyeMaze
         }
 
         [Header("현지화 문구")]
+        [Tooltip("안구 기록을 먼저 채워야 할 때의 안내")]
+        [SerializeField] private LocalizedString _textLocked;
         [Tooltip("고칠 곳이 남았을 때의 안내")]
         [SerializeField] private LocalizedString _textGuide;
         [Tooltip("모두 고쳤을 때의 안내")]
@@ -78,6 +85,8 @@ namespace EyeMaze
         [Tooltip("모두 고친 뒤에 나오는 단추")]
         [SerializeField] private Button _save;
         private bool _saved;
+        // 안구 기록을 다 채울 때까지 고치지 못한다
+        private bool _locked = true;
 
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
         private bool AllDone => Array.TrueForAll(_corrections, correction => correction.Done);
@@ -102,11 +111,22 @@ namespace EyeMaze
                 if (correction.Tick(Time.unscaledDeltaTime, _strikeSeconds, _letterSeconds)) Refresh();
         }
 
-        /// <summary>고친 정도와 저장 여부에 맞춰 새 글과 안내를 현재 언어로 적고, 모두 고쳤으면 저장 단추를 보인다.</summary>
+        /// <summary>안구 기록을 다 채운 뒤 잘못 적힌 곳을 고칠 수 있게 한다.</summary>
+        internal void Unlock()
+        {
+            _locked = false;
+            if (isActiveAndEnabled) Refresh();
+        }
+
+        /// <summary>잠금과 고친 정도, 저장 여부에 맞춰 새 글과 안내를 현재 언어로 적고, 모두 고쳤으면 저장 단추를 보인다.</summary>
         private void Refresh()
         {
-            foreach (Correction correction in _corrections) correction.RefreshText();
-            _status.text = (_saved ? _textSaved : AllDone ? _textReady : _textGuide).GetLocalizedString();
+            foreach (Correction correction in _corrections)
+            {
+                correction.RefreshText();
+                correction.Lock(_locked);
+            }
+            _status.text = (_locked ? _textLocked : _saved ? _textSaved : AllDone ? _textReady : _textGuide).GetLocalizedString();
             _save.gameObject.SetActive(AllDone && !_saved);
         }
 

@@ -668,7 +668,7 @@ MonoBehaviour:
       Investigator Kang asked me the same thing.
 
       Sending
-      the retina file.'
+      the retina file and eye record.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
@@ -745,6 +745,38 @@ MonoBehaviour:
   - m_Id: 613100000000204
     m_Localized: Police say the Crow, who sent human eyes to public offices, died
       leaving a note. No victims' bodies were found. The team disbands today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001032
+    m_Localized: Eye Record No. 5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001033
+    m_Localized: Eye Record No. 5.rpt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001034
+    m_Localized: Jan 14, 2001   Hwabong Fire Station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001035
+    m_Localized: She and her sister were going to pick out clothes for a {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001036
+    m_Localized: wedding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001037
+    m_Localized: blind date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001038
+    m_Localized: job interview
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001039
+    m_Localized: graduation
     m_Metadata:
       m_Items: []
   references:

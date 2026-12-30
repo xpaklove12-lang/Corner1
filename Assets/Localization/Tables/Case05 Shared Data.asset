@@ -291,6 +291,42 @@ MonoBehaviour:
     m_Key: day5.case.closing.dead
     m_Metadata:
       m_Items: []
+  - m_Id: 613300000001040
+    m_Key: day5.case.record.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001041
+    m_Key: day5.case.record.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001042
+    m_Key: day5.case.record.received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001043
+    m_Key: day5.case.record.owner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001044
+    m_Key: day5.case.record.deed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001045
+    m_Key: day5.case.record.word0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001046
+    m_Key: day5.case.record.word1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001047
+    m_Key: day5.case.record.word2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613300000001048
+    m_Key: day5.case.record.word3
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
