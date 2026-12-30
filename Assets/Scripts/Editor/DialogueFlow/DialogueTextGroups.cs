@@ -33,6 +33,7 @@ namespace EyeMaze
         private static readonly (string Name, int Use, Regex Pattern)[] CASE_GROUPS =
         {
             ("사진 조사 글과 마음의 소리", CLUE, new Regex(@"^(case_|caseclue\.)")),
+            ("눈 안의 붉은 글", CLUE, new Regex(@"^case\.red(\.|$)")),
             ("사진 판독 보고서", CLUE, new Regex(@"^case\d+\.report\.")),
             ("후보 시설과 지도 범위", PLACE, new Regex(@"^case\.(candidate|range|point)\d")),
             ("검안 정보와 신원 확인", CLUE, new Regex(@"^case\.(autopsy|identity)(\.|$)")),

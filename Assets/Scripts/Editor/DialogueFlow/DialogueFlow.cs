@@ -49,6 +49,8 @@ namespace EyeMaze
         private readonly List<Row> _rows = new List<Row>();
         private readonly DialogueTables _shared;
         private readonly SerializedObject _day;
+        // 살아 있는 눈 주인을 찾는 날의 자료. 다른 날에는 null이다
+        private readonly SerializedObject _closing;
         private readonly SerializedObject _report;
         private readonly SerializedObject _handover;
         private readonly IReadOnlyList<CaseClockNode> _nodes;
@@ -61,6 +63,7 @@ namespace EyeMaze
             _nodes = nodes ?? day.ClockNodes;
             _shared = game;
             _day = new SerializedObject(day);
+            if (day.Closing) _closing = new SerializedObject(day.Closing);
             var messenger = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "메신저창.prefab");
             var report = AssetDatabase.LoadAssetAtPath<GameObject>(PREFABS + "출동 보고.prefab");
             _handover = new SerializedObject(messenger.GetComponentInChildren<CaseHandover>(true));
@@ -172,16 +175,10 @@ namespace EyeMaze
             _stage = CaseStage.FirstReading;
             Line("첫 사진 수신", "EvidenceReader.Receive");
             TimeNode();
-            var red = _day.FindProperty("_redMessage");
-            if (red.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0)
-            {
-                Branch("마지막 사진 수신", _parent);
-                Line("눈 안의 붉은 글", "RedMessage.Begin", red);
-                var missed = _day.FindProperty("_redMessageMissed");
-                if (missed.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0)
-                    Line("눈 안의 붉은 글  ·  전날 헛걸음", "RedMessage.Begin", missed);
-                _parent = 0;
-            }
+            RedMessages(_day, "마지막 판 완료");
+            var others = _day.FindProperty("_others");
+            for (int i = 0; i < others.arraySize; i++)
+                RedMessages(new SerializedObject(others.GetArrayElementAtIndex(i).objectReferenceValue), $"마지막 판 완료  ·  {i + 2}번째 눈");
             if (!_day.FindProperty("_sendsFieldReport").boolValue) return;
 
             const string FIELD = "case.field";
@@ -191,6 +188,67 @@ namespace EyeMaze
             Line("첨부 파일", CHAT + "OpenLinked", Document(FIELD, "_file"), false);
             Line("수신 완료", CHAT + "CompleteTransfer", cue: ClockCue.Saved(FIELD));
             Line("문서 열기", "CaseDesktop.OpenNotepad", Document(FIELD, "_body"), stage: CaseStage.Start);
+        }
+
+        /// <summary>눈 자료 eye에 붉은 글이 있으면 첫 행 아래에 title 갈래를 만들어 넣고, 전날 헛걸음한 때의 글도 이어 붙인다.</summary>
+        private void RedMessages(SerializedObject eye, string title)
+        {
+            var red = eye.FindProperty("_redMessage");
+            if (!HasText(red)) return;
+            Branch(title, 0);
+            Line("눈 안의 붉은 글", "RedMessage.Begin", red);
+            var missed = eye.FindProperty("_redMessageMissed");
+            if (HasText(missed)) Line("눈 안의 붉은 글  ·  전날 헛걸음", "RedMessage.Begin", missed);
+            _parent = 0;
+        }
+
+        /// <summary>문구 속성 text에 번역 항목이 연결되어 있는지 반환한다.</summary>
+        private static bool HasText(SerializedProperty text) =>
+            text.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0;
+
+        /// <summary>눈 주인을 찾는 날이면 그날 자료의 필드 own을, 아니면 출동 보고 프리팹의 문구 필드 field를 직전 행 아래에 추가한다.</summary>
+        private void DayOperation(string title, string method, string field, string own, string cue = null)
+        {
+            if (_closing == null) Operation(title, method, field, cue);
+            else Line(title, REPORT + method, _closing.FindProperty(own), cue: cue);
+        }
+
+        /// <summary>종결 자료의 대화 talk와 마지막 말 last를 상대 이름 speaker로 번갈아 추가한다.</summary>
+        private void ClosingTalk(string speaker, string talk, string last)
+        {
+            var lines = _closing.FindProperty(talk);
+            for (int i = 0; i < lines.arraySize; i++)
+            {
+                Line($"{speaker}  ·  수신 {i + 1}", "WantedTalk.Begin", lines.GetArrayElementAtIndex(i).FindPropertyRelative("_message"));
+                Line($"수사관  ·  답장 전송 {i + 1}", "WantedTalk.Begin", lines.GetArrayElementAtIndex(i).FindPropertyRelative("_answer"));
+            }
+            Line($"{speaker}  ·  수신 {lines.arraySize + 1}", "WantedTalk.Begin", _closing.FindProperty(last));
+        }
+
+        /// <summary>발견 보고 뒤에 이어지는 눈 주인의 말, 오세림의 고백, 기록 저장 뒤의 말을 순서대로 추가한다.</summary>
+        private void MeetOwner()
+        {
+            Line("한서진  ·  소지품 도착", CHAT + "MeetOwner", Document("case.belongings", "_message"), cue: ClockCue.Offer("case.belongings"));
+            _stage = CaseStage.AutopsyReceived;
+            TimeNode();
+            ClosingTalk("한서진", "_ownerTalk", "_ownerLine");
+            ClosingTalk("오세림", "_confession", "_confessionLine");
+            Line("안구 기록과 종결 기록 저장", CHAT + "FinishRecord");
+            Line("한서진  ·  마지막 말", CHAT + "FinishRecord", _closing.FindProperty("_lastLine"));
+        }
+
+        /// <summary>시신을 찾은 뒤 검안 정보와 소지품을 받는 순서를 추가한다.</summary>
+        private void Autopsy()
+        {
+            Line("감식반  ·  검안 정보 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
+            _stage = CaseStage.AutopsyReceived;
+            Line("검안 정보 수신 완료", CHAT + "CompleteTransfer");
+            TimeNode();
+            Line("검안 정보 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
+            if (_day.FindProperty("_belongings").arraySize == 0) return;
+            Branch("검안 정보 열람 후 대기 시간 경과  ·  신원 미확정");
+            Line("소지품 연락 예약", CHAT + "TickBelongings");
+            Line("감식반  ·  소지품 도착", CHAT + "OfferFound", Document("case.belongings", "_message"), cue: ClockCue.Offer("case.belongings"));
         }
 
         /// <summary>출동 보고 프리팹의 문구 필드와 실행 메서드를 직전 행 아래에 추가한다.</summary>
@@ -203,40 +261,33 @@ namespace EyeMaze
             _stage = CaseStage.FirstReading;
             Operation("후보 구역 보고", "Begin", "Report", ClockCue.REPORT);
             int start = _parent;
-            Operation("현장팀 대기  ·  출동 여부 확인", "AskDeploy", "Standby", ClockCue.STANDBY);
+            DayOperation("현장팀 대기  ·  출동 여부 확인", "AskDeploy", "Standby", "_standby", ClockCue.STANDBY);
             int standby = _parent;
             Branch("재검토");
             Operation("지도 복귀 → 재보고  ·  기회 유지", "Reconsider", "Reconsider", ClockCue.RECONSIDER);
             _rows[_parent].Link = start;
             _stage = CaseStage.Dispatch;
             Branch("출동 지시", standby);
-            Operation("수사관  ·  명령 전송", "Advance", "Order");
+            DayOperation("수사관  ·  명령 전송", "Advance", "Order", "_order");
             TimeNode();
             Operation("현장 보고 대기", "Depart", "Await");
             Line("수색 판정 → 발견 또는 헛걸음 연출", REPORT + "Search", cue: ClockCue.SEARCH);
             int result = _parent;
             _stage = CaseStage.Discovery;
-            Branch("시신 발견");
+            Branch(_closing == null ? "시신 발견" : "눈 주인 발견");
             TimeNode();
-            Operation("발견 보고", "Conclude", "Found", ClockCue.FOUND);
-            Operation("검안 정보 요청", "Advance", "Autopsy", ClockCue.AUTOPSY);
-            Line("감식반  ·  검안 정보 도착", CHAT + "OfferAutopsy", Document("case.autopsy", "_message"), cue: ClockCue.Offer("case.autopsy"));
-            _stage = CaseStage.AutopsyReceived;
-            Line("검안 정보 수신 완료", CHAT + "CompleteTransfer");
-            TimeNode();
-            Line("검안 정보 열기", "CaseDesktop.OpenNotepad", Document("case.autopsy", "_body"), stage: CaseStage.Discovery);
-            if (_day.FindProperty("_belongings").arraySize > 0)
-            {
-                Branch("검안 정보 열람 후 대기 시간 경과  ·  신원 미확정");
-                Line("소지품 연락 예약", CHAT + "TickBelongings");
-                Line("감식반  ·  소지품 도착", CHAT + "OfferFound", Document("case.belongings", "_message"), cue: ClockCue.Offer("case.belongings"));
-            }
+            var found = _day.FindProperty("_foundReport");
+            if (HasText(found)) Line("발견 보고", REPORT + "Conclude", found, cue: ClockCue.FOUND);
+            else Operation("발견 보고", "Conclude", "Found", ClockCue.FOUND);
+            DayOperation(_closing == null ? "검안 정보 요청" : "수사관  ·  발견 보고에 답장", "Advance", "Autopsy", "_foundReply", ClockCue.AUTOPSY);
+            if (_closing == null) Autopsy();
+            else MeetOwner();
             _stage = CaseStage.Dispatch;
             Branch("헛걸음  ·  기회 남음", result);
-            Operation("미발견 보고", "Conclude", "Empty", ClockCue.EMPTY);
+            DayOperation("미발견 보고", "Conclude", "Empty", "_empty", ClockCue.EMPTY);
             Operation("사진 재검토 → 후보 재선택", "ReturnToPhotos", "Retry", ClockCue.RETRY);
             Branch("헛걸음  ·  기회 소진", result);
-            Operation("수사 종료 → 게임오버", "Conclude", "Removed", ClockCue.REMOVED);
+            DayOperation("수사 종료 → 게임오버", "Conclude", "Removed", "_removed", ClockCue.REMOVED);
         }
     }
 }
