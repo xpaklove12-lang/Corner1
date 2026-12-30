@@ -17,6 +17,7 @@ namespace EyeMaze
         [SerializeField] private CaseBoard _board;
         [SerializeField] private CanvasGroup _cover;
         [SerializeField] private IdentityConfirmation _confirmation;
+        [SerializeField] private string _titleScene = "Title";
 
         [Header("하루 전환")]
         [SerializeField, Min(.01f)] private float _cutSeconds = .19f;
@@ -64,22 +65,28 @@ namespace EyeMaze
             _cover.blocksRaycasts = false;
         }
 
-        /// <summary>업무 종료를 한 번만 받아 조작을 잠그고 다음 날 전환을 시작한다.</summary>
-        internal void Begin()
+        /// <summary>업무 종료를 한 번만 받아 조작을 잠근다. returnToTitle이면 제목으로, 아니면 다음 날로 전환한다.</summary>
+        internal void Begin(bool returnToTitle = false)
         {
             if (_cover.blocksRaycasts) return;
             LockInput();
-            StartCoroutine(Leave());
+            StartCoroutine(Leave(returnToTitle));
         }
 
-        /// <summary>조명을 끄고 암전 뒤에 달력을 한 번 넘겨 저장한 다음 수사실을 다시 연다.</summary>
-        private IEnumerator Leave()
+        /// <summary>암전 후 returnToTitle이면 진행 상태를 초기화하고 제목을 연다. 그 밖에는 다음 날을 저장하고 수사실을 다시 연다.</summary>
+        private IEnumerator Leave(bool returnToTitle)
         {
             _board.LightsOut();
             GameSound.Play(SoundCue.ScopeReset, _switchVolume);
             GameSound.HushLoops(0f, _darkSeconds);
             yield return Fade(0f, 1f, _darkSeconds);
             yield return null;
+            if (returnToTitle)
+            {
+                TitleScreen.ResetProgress();
+                SceneManager.LoadScene(_titleScene);
+                yield break;
+            }
             _calendar.Advance();
             Flags.ResetAll();
             _arriving = true;

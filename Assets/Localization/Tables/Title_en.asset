@@ -63,16 +63,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 356463598268416
-    m_Localized: 'Today''s investigation will not be saved.
-
-      Return to the
-      main menu?'
+    m_Localized: "The current reading will be lost.\nReturn to the title screen?"
     m_Metadata:
       m_Items: []
   - m_Id: 356463598268417
-    m_Localized: 'Today''s investigation will not be saved.
-
-      Quit the game?'
+    m_Localized: "The current reading will be lost.\nQuit the game?"
     m_Metadata:
       m_Items: []
   - m_Id: 356463598268418
@@ -152,10 +147,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 420776627302400
-    m_Localized: 'Your saved progress will be deleted.
-
-      Start again from Day
-      1?'
+    m_Localized: "Erase the saved readings\nand start from the first eye?"
     m_Metadata:
       m_Items: []
   - m_Id: 420778514739200

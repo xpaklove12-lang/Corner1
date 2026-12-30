@@ -603,6 +603,238 @@ MonoBehaviour:
     m_Localized: "OP"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000002000
+    m_Localized: "F-01 identified. Lee Do-yun, Transfer chief.\nHe broke the seal and held the passage open for 46 seconds so one person could escape."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002001
+    m_Localized: "Was that the door I came through?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002002
+    m_Localized: "The name of the person who crossed is gone. His notebook reads,\n“One extra meal for Reading Room 2. Bell broken. Knock twice as usual.”"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002003
+    m_Localized: "Those two knocks again… I want to see who answered."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002004
+    m_Localized: "The second eye saw the door of Reading Room 2.\nIt also holds a record from the moment power returned to this room."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002005
+    m_Localized: "Open the second record."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002006
+    m_Localized: "Sending record lens F-02. Compare the equipment in the last two images."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002007
+    m_Localized: "Record lens F-02.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002008
+    m_Localized: "Second eye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002009
+    m_Localized: "Archives"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002010
+    m_Localized: "Lee Do-yun's notebook"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002011
+    m_Localized: "One extra meal for the night shift. Take it to Reading Room 2.\nBell broken. Knock twice as usual.\n\nTell them not to come out into the hall. I'll pick up the empty box tomorrow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002012
+    m_Localized: "East wing · Outage log\nThe east power wing lies beyond Reading Room 2.\nA red lamp lights up during transfer to wall-mounted batteries.\n\nIf the switch fails, the operator must pull a lever."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002013
+    m_Localized: "One knock back"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002014
+    m_Localized: "Lee Do-yun knocks twice, meal in hand.\nOne knock comes back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002015
+    m_Localized: "Outside Reading Room 2, Lee smiles at the single knock in reply. The wristband on the hand taking the meal has a long scratch."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002016
+    m_Localized: "Routes past Reading Room 2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002017
+    m_Localized: "A wall of batteries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002018
+    m_Localized: "Batteries line the entire wall."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002019
+    m_Localized: "Identical batteries are fixed in rows along the wall. A low vibration comes up through the floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002020
+    m_Localized: "Matching backup equipment"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002021
+    m_Localized: "Under the red lamp"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002022
+    m_Localized: "An insulated glove closes on a lever.\nA red lamp comes on overhead."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002023
+    m_Localized: "I pull the manual transfer lever under a red light. Each time I let go it springs back."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002024
+    m_Localized: "Matching transfer circuits"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002025
+    m_Localized: "Main Power Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002026
+    m_Localized: "24 h, 2 staff / Wall batteries. Automatic transfer, no handle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002027
+    m_Localized: "Charging Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002028
+    m_Localized: "Night, 1 staff / Wall chargers. Push buttons under red lights."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002029
+    m_Localized: "Switch Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002030
+    m_Localized: "24 h, 1 staff / Red alarm and hand lever. Batteries kept next door."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002031
+    m_Localized: "Cell Reserve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002032
+    m_Localized: "Night, 1 staff / Wall batteries and lever. A single green lamp."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002033
+    m_Localized: "Emergency Power Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002034
+    m_Localized: "Night, 1 staff / Wall-mounted batteries. Pull lever under red lamp."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002035
+    m_Localized: "Generator Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002036
+    m_Localized: "24 h, 2 staff / Red lamp and pull lever. Diesel supply only."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002037
+    m_Localized: "Body found under the switch in {0}.\nThe glove is fused to the lever. Only Reading Room 2 has power."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002038
+    m_Localized: "Power returned to Reading Room 2 when the backup lever was pulled."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002044
+    m_Localized: "Insulated glove"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002045
+    m_Localized: "A black scorch crosses the palm."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002046
+    m_Localized: "The cuff reads E-9. High-voltage gloves reserved for Power."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002047
+    m_Localized: "Fuse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002048
+    m_Localized: "Scorched cap, intact wire."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002049
+    m_Localized: "Marked for night replacement. One issued to each unit's duty engineer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002050
+    m_Localized: "Duty log · Before the blackout\nJust one person in Reading Room 2 tonight. The Transfer chief brought dinner. Two knocks outside, one inside, same as always.\nA long scratch on their wristband. I'll get them a new one tomorrow.<page>Last transmission\n“If I let go, it cuts out again. Someone's in the reading room. I'll power that one first.”"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002051
+    m_Localized: "Power"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002052
+    m_Localized: "Comms"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002053
+    m_Localized: "Duty engineer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002054
+    m_Localized: "Technician"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002055
+    m_Localized: "Shin So-ra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002056
+    m_Localized: "Handles night network outages. Spare fuse issued."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002057
+    m_Localized: "Seo Yu-jin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002058
+    m_Localized: "Handles power transfer at night. Spare parts issued."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002059
+    m_Localized: "Hong Da-yeon"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002060
+    m_Localized: "Inspects high-voltage wiring. Requests fuse changes from duty engineer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002061
+    m_Localized: "Kwon Na-ri"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002062
+    m_Localized: "Repairs terminals. Line resets require a duty engineer."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

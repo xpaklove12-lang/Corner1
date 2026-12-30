@@ -10,8 +10,8 @@ namespace EyeMaze
     /// </summary>
     internal static class CaseSave
     {
-        private const string FILE_NAME = "save.json";
-        private const string TEMP_NAME = "save.tmp";
+        private const string FILE_NAME = "foundation.json";
+        private const string TEMP_NAME = "foundation.tmp";
 
         /// <summary>파일에 담는 내용</summary>
         [Serializable]

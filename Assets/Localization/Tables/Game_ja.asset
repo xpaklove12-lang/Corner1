@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855495
-    m_Localized: "\u5224\u8AAD\u5B8C\u4E86\uFF0F\u635C\u67FB\u5199\u771F\u95B2\u89A7\u53EF\u80FD"
+    m_Localized: "\u5224\u8AAD\u5B8C\u4E86   /   \u8A18\u61B6\u5199\u771F\u3092\u95B2\u89A7\u53EF\u80FD"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855496
@@ -59,19 +59,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855497
-    m_Localized: "\u53D7\u4FE1\u5B8C\u4E86\uFF0F\u635C\u67FB\u5199\u771F\u306B\u81EA\u52D5\u4FDD\u5B58"
+    m_Localized: "\u53D7\u4FE1\u5B8C\u4E86   /   \u8A18\u61B6\u5199\u771F\u306B\u4FDD\u5B58"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855499
-    m_Localized: "\u30A4\u30FB\u30B8\u30E7\u30F3\u30A6"
+    m_Localized: "\u56DE\u53CE\u6A5F"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
-    m_Localized: "\u30CF\u30F3\u30FB\u30BD\u30B8\u30F3"
+    m_Localized: "\u9451\u8B58\u5BA4"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049734
-    m_Localized: "\u8B66\u5BDF\u5185\u90E8\u7DB2\u306B\u63A5\u7D9A\u3057\u307E\u3057\u305F\u3002"
+    m_Localized: "\u8CA1\u56E3\u306E\u975E\u5E38\u56DE\u7DDA\u306B\u63A5\u7D9A\u3057\u307E\u3057\u305F\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049735
@@ -111,15 +111,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
-    m_Localized: "\u635C\u67FB\u5199\u771F"
+    m_Localized: "\u8A18\u61B6\u5199\u771F"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049786
-    m_Localized: "\u635C\u67FB\u5199\u771F\uFF0F\u95B2\u89A7"
+    m_Localized: "\u8A18\u61B6\u5199\u771F  /  \u95B2\u89A7"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: "\u5730\u56F3\u7167\u5408  [Enter]"
+    m_Localized: "\u56F3\u9762\u3068\u7167\u5408  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
@@ -127,11 +127,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "出動残り  <b>{4}回</b><pos=147><b>{3}</b>"
+    m_Localized: "\u6B8B\u308A  <b>{4}\u56DE</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "出動残り  <b>{4}回</b><pos=147><b>{3}</b>"
+    m_Localized: "\u6B8B\u308A  <b>{4}\u56DE</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -143,19 +143,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
-    m_Localized: "\u635C\u67FB\u73ED\u6D3E\u9063  [Enter]"
+    m_Localized: "\u56DE\u53CE\u6A5F\u3092\u9001\u308B  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
-    m_Localized: "02-0111_\u53D7\u9818\u8A18\u9332.txt"
+    m_Localized: "\u591C\u52E4\u8A18\u9332.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
-    m_Localized: "\u30AB\u30F3\u30FB\u30E8\u30F3\u30B9\u304B\u3089\u4F1A\u8A71\u306E\u62DB\u5F85\u3067\u3059\u3002"
+    m_Localized: "\u7B2C2\u5224\u8AAD\u5BA4\u306B\u7DCA\u6025\u9023\u7D61\u304C\u5C4A\u304D\u307E\u3057\u305F\u3002"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049881
-    m_Localized: "\u30AB\u30F3\u30FB\u30E8\u30F3\u30B9\u304C\u5165\u529B\u4E2D\u2026"
+    m_Localized: "\u8A18\u9332\u3092\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049883
@@ -167,11 +167,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: "\u30D5\u30A1\u30DC\u30F3\u7BA1\u5185\u56F3\uFF0F\u62BC\u3057\u3066\u7167\u5408"
+    m_Localized: "\u5730\u4E0B\u68DF\u5E73\u9762\u56F3    /    \u30AF\u30EA\u30C3\u30AF\u3067\u7167\u5408"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982
-    m_Localized: "\u30D5\u30A1\u30DC\u30F3\u7BA1\u5185\u56F3\uFF0F\u5019\u88DC\u7167\u5408"
+    m_Localized: "\u5730\u4E0B\u68DF\u5E73\u9762\u56F3    /    \u5019\u88DC\u306E\u7167\u5408"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
@@ -211,7 +211,151 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 247266474307584
-    m_Localized: "{0}\u3055\u3093\u306E\u767A\u8A00"
+    m_Localized: "{0} \u304B\u3089\u53D7\u4FE1"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000001
+    m_Localized: "退室申請書   /   本人確認"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000002
+    m_Localized: "<b>手首の入館バンド</b>    傷の横に職員番号の末尾２桁、17だけが残っている。\n第２判読室の当直は１人。私が弁当を受け取ってから通達が出るまで、出入りの記録はない。\nこの端末で通達に公印を押せるのは、夜間統制官とその職務代行者だけだ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000003
+    m_Localized: "<b>当時の自分の氏名・所属・役職を選ぶ。</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000004
+    m_Localized: "ユン・ヘウォン     /     17     /     記憶研究室     /     判読員"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000005
+    m_Localized: "イ・スヒョン     /     42     /     施設統制室     /     夜間統制官"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000006
+    m_Localized: "ハン・ジェヨン     /     17     /     記憶研究室     /     夜間統制官職務代行"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000007
+    m_Localized: "<b>不一致</b>    判読員には公印の使用権限がない。もう一度選ぶ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000008
+    m_Localized: "<b>不一致</b>    バンドの末尾２桁と合わない。もう一度選ぶ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000009
+    m_Localized: "第２判読室   /   送信済み"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000010
+    m_Localized: "<b>財団夜勤職員への通達</b>\n発信者    ハン・ジェヨン   /   記憶研究室   /   夜間統制官職務代行\n\n第２判読室の勤務者は、外から二度ノックが聞こえても一度のノックで応じないこと。\n黒い影が人の合図をまねています。\n\nドユンさんが弁当を持ってきて２回叩くと、私はいつも１回叩いて返した。\nそうするなと書いたのは私だった。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000011
+    m_Localized: "３人の最後の記録を開く"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000012
+    m_Localized: "財団事故記録   /   地下棟"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000013
+    m_Localized: "<b>引継室   /   イ・ドユン</b>    レールの間から手を伸ばし、扉の取っ手を引いた。\n私が通り抜けるまでの46秒間、ドユンさんは一度も手を離さなかった。\n\n<b>非常電源室   /   ソ・ユジン</b>    切替レバーから手を離せば、判読室の電気が落ちる。\n絶縁手袋が焼けても、ユジンさんは握り続けた。\n\n<b>保安管制室   /   カン・テオ</b>    モニターの中で私が扉をくぐると、テオさんは遮断扉を下ろした。\n黒い影と一緒に、自分も第２判読室の外に残したまま。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000014
+    m_Localized: "事故区域の生存記録を確認する"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000015
+    m_Localized: "<b>死亡    イ・ドユン · ソ・ユジン · カン・テオ</b>\n<b>事故区域の生存者    １名    /    ハン・ジェヨン</b>\n\n事故の夜、地下棟の廊下が足元から白く消えていった。\n白い空間を走るうちに、私を呼んでくれた３人の名前を忘れた。自分の名前も。\n\n３人が開いてくれた道を、その目を借りてようやく思い出した。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000016
+    m_Localized: "地上避難所への退室を申請する"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000017
+    m_Localized: "第２判読室   /   出入口"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000018
+    m_Localized: "<b>退室承認    ハン・ジェヨン</b>\n\nカチリ。鍵が外れる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000019
+    m_Localized: "<b>コン。</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000020
+    m_Localized: "いつものドユンさんのように、扉の外で私の返事を待っている。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000021
+    m_Localized: "１回叩いて返事をする"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000022
+    m_Localized: "息を潜めて待つ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000023
+    m_Localized: "退室記録   /   応答"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000024
+    m_Localized: "<b>コン。</b>\n\n手を引く前に扉が開く。黒い手が私の手に重なる。\n廊下がまた白くなる。手首の数字まで消えていく。\n\n地上避難所の扉を黒い影が２回叩く。\n中から誰かが１回叩き返す。\n\n<b>地上到着    ０名</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000025
+    m_Localized: "退室記録   /   沈黙"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000026
+    m_Localized: "やがて水を踏む音が遠ざかる。乾いた床には黒い足跡だけが残った。\n扉を開けると、地上避難所の明かりが見える。\n\n到着名簿に自分の名前を書く。その下にもう３行。\nイ・ドユン。ソ・ユジン。カン・テオ。\n\n今度は誰のことも忘れなかった。\n\n<b>地上到着    １名    /    ハン・ジェヨン</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000027
+    m_Localized: "タイトルに戻る"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000028
+    m_Localized: "事故の経緯   /   非常電源室   /   ソ・ユジン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000029
+    m_Localized: "<b>最後の記憶</b>    赤いランプが点灯した。蓄電池に電源を切り替える間だけ点くランプだ。\n<b>検視記録</b>    手のひらと絶縁手袋の内側に同じ形の熱傷の跡がある。\n<b>設備記録</b>    第２判読室の電源が復旧する直前、切替器に過電流が流れた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000030
+    m_Localized: "<b>ソ・ユジンは何をしていて、どうして亡くなったのか？</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000031
+    m_Localized: "予備のヒューズを取り付ける際に感電した。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000032
+    m_Localized: "電源を復旧させるために手動切替レバーを握り続け、感電した。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000033
+    m_Localized: "レバーから手を離したとき、跳ね返った取っ手が当たって死亡した。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000034
+    m_Localized: "<b>再照合</b>    ヒューズの線は切れていない。手袋の先が溶け付いていたのは切替レバーだ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000035
+    m_Localized: "<b>再照合</b>    打撲だけでは手袋の内側の熱傷を説明できない。過電流が流れた時刻を確認しよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000036
+    m_Localized: "ユジンさんが最期まで守ってくれた明かりの下で、私は次の眼を待つ。"
     m_Metadata:
       m_Items: []
   references:

@@ -23,13 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900127
-    m_Localized: 'Findings
-
-      Workplace
-
-      Reported by
-
-      Report'
+    m_Localized: "Traits\nRole\nSource\nDuty log"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900120
@@ -37,7 +31,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900121
-    m_Localized: Name<pos=33%>Age<pos=40%>Job<pos=61%>Workplace
+    m_Localized: "Name<pos=33%>Age<pos=40%>Unit<pos=61%>Role"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900122
@@ -53,11 +47,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900125
-    m_Localized: Missing person report
+    m_Localized: "Personnel file"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196900126
-    m_Localized: Select a name to read the missing person report.
+    m_Localized: "Select a name to view the duty log."
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800130
@@ -65,7 +59,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800100
-    m_Localized: Investigation map
+    m_Localized: "Floor plan"
     m_Metadata:
       m_Items: []
   - m_Id: 6542196800101
@@ -77,30 +71,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855478
-    m_Localized: 'Special Unit / Investigator terminal
-
-
-      Local disk (C:)  
-      System
-
-      Evidence (D:)   Read only
-
-
-      Connected: Iris reader 01'
+    m_Localized: "Foundation   /   Reading Room 2\n\nLocal disk (C:)   System\nArchive (D:)   Eye records"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855479
-    m_Localized: Case Files
+    m_Localized: "Records"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855480
-    m_Localized: 'No files received.
-
-
-      Reply to Kang Yeonsu in Messenger
-
-      to
-      receive the handover.'
+    m_Localized: "No records received.\n\nCheck your messages."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855481
@@ -108,13 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: 'Special Unit intranet
-
-
-      Connected to evidence storage.
-
-      External
-      access restricted.'
+    m_Localized: "Foundation emergency network\n\nReading Room 2 and recovery unit online.\nNo signal from the surface."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -142,11 +115,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000012
-    m_Localized: You have been taken off the case.
+    m_Localized: "Verification interrupted."
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000014
-    m_Localized: HQ / Case handover
+    m_Localized: "Room 2  /  Emergency"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000015
@@ -154,11 +127,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000017
-    m_Localized: Messenger  -  Special Investigations
+    m_Localized: "Messenger  -  Foundation"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000020
-    m_Localized: Investigator
+    m_Localized: "Operator"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000021
@@ -166,7 +139,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
-    m_Localized: Case   {0}
+    m_Localized: "Record   {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000024
@@ -174,15 +147,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000026
-    m_Localized: Case files / Keep at HQ
+    m_Localized: "Foundation files\nInternal use only"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000029
-    m_Localized: Major Crimes 2 / Field
+    m_Localized: "Unit  /  Field"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000031
-    m_Localized: Forensics / Postmortem
+    m_Localized: "Lab  /  Examination"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000033
@@ -194,7 +167,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000039
-    m_Localized: Photos
+    m_Localized: "Memories"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000040
@@ -202,7 +175,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000042
-    m_Localized: Case Files
+    m_Localized: "Records"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000048
@@ -214,11 +187,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000052
-    m_Localized: Team dispatched / Click a photo to open
+    m_Localized: "Unit arrived   /   Open photo"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000053
-    m_Localized: Photos  -  02-0111
+    m_Localized: "Memories  -  Room 2"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000054
@@ -244,7 +217,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000073
-    m_Localized: Hwabong District
+    m_Localized: "Lower wing"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000074
@@ -256,7 +229,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000086
-    m_Localized: Missing persons
+    m_Localized: "Duty roster"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000088
@@ -280,11 +253,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000096
-    m_Localized: '[ Esc ]    View room'
+    m_Localized: "[ Esc ]    View room"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000097
-    m_Localized: Kang Yeonsu - Messenger
+    m_Localized: "Emergency  -  Messenger"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000098
@@ -296,15 +269,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000101
-    m_Localized: Kang Yeonsu says
+    m_Localized: "Incoming message"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000103
-    m_Localized: Kang Yeonsu - Messenger
+    m_Localized: "Emergency - Messenger"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000104
-    m_Localized: Case terminal - {0}
+    m_Localized: "Terminal  -  {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000105
@@ -312,7 +285,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000109
-    m_Localized: Kang Yeonsu   Special Unit
+    m_Localized: "Room 2     Foundation"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000110
@@ -324,7 +297,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000113
-    m_Localized: Special Unit Intranet
+    m_Localized: "Foundation network"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000114
@@ -352,7 +325,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000123
-    m_Localized: Reply to Kang Yeonsu (Enter)
+    m_Localized: "Reply     (Enter)"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000126
@@ -508,7 +481,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000009
-    m_Localized: Use terminal
+    m_Localized: "Terminal \u00B7 Use"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000010
@@ -528,7 +501,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306791968768
-    m_Localized: Operations
+    m_Localized: "Foundation"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911808
@@ -536,36 +509,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911809
-    m_Localized: Assignment
+    m_Localized: "Night shift"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911810
-    m_Localized: Assignment
+    m_Localized: "New record"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911811
-    m_Localized: Using your computer
+    m_Localized: "Terminal guide"
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911812
-    m_Localized: 'From   IT Office
-
-      Subject   Using your computer / [date]
-
-
-      Documents
-      you receive are saved in Case Files. Scanned photos are saved in Photos.
-
-      You
-      can reopen closed documents there.
-
-      You can also click a file name in
-      Messenger to open it.
-
-      Drag the edge of a window to resize it.
-
-      Use
-      the speaker on the taskbar to change the volume.'
+    m_Localized: "Reading Room 2   /   Terminal guide    [date]\n\nUse Memories for photos and Records for documents.\nOpen both windows and press F3 to compare."
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911813
@@ -1021,11 +977,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008218
-    m_Localized: "CASE FILE"
+    m_Localized: "RECORD"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008219
-    m_Localized: "Case"
+    m_Localized: "File"
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008220
@@ -1033,7 +989,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008221
-    m_Localized: "Special Unit"
+    m_Localized: "Reading Room 2"
     m_Metadata:
       m_Items: []
   references:

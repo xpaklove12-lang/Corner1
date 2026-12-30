@@ -666,6 +666,238 @@ MonoBehaviour:
     m_Localized: Woo Byeongchan
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000003000
+    m_Localized: "F-02 identified. Seo Yu-jin, duty engineer for Power.\nShe held the lever down to restore power to Reading Room 2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003001
+    m_Localized: "The person who took the meal had the same scratch on their wristband as I do."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003002
+    m_Localized: "Seo's log lists one person on duty in Reading Room 2 that night.\nAs always, two knocks outside drew one from inside."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003003
+    m_Localized: "How did the thing that followed me know our signal?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003004
+    m_Localized: "The last eye recorded the isolation of Reading Room 2.\nRepeated calls came from the door. No wristband was detected."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003005
+    m_Localized: "I'll find out who sealed this room."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003006
+    m_Localized: "Sending record lens F-03.\nExit identification will resume once you identify your last colleague."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003007
+    m_Localized: "Record lens F-03.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003008
+    m_Localized: "Third eye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003009
+    m_Localized: "Archives"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003010
+    m_Localized: "Seo Yu-jin's duty log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003011
+    m_Localized: "One person on duty in Reading Room 2. Chief Lee brought dinner.\nTwo knocks and one in reply. They did that even when the bell worked.\n\nA long scratch on the wristband of the person who took the meal. I'll bring a new one tomorrow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003012
+    m_Localized: "Central wing · Video routing\nSeveral monitors receive the corridor feed from Reading Room 2. Posts overlooking the barrier are protected by mesh.\n\nCheck whether live video continues after isolation.\nOnly the night controller or acting deputy can seal and issue night notices."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003013
+    m_Localized: "Screens still on"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003014
+    m_Localized: "Several surveillance monitors are on at once."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003015
+    m_Localized: "Each monitor shows a different corridor. One by one the images begin to turn white."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003016
+    m_Localized: "Matching camera feeds"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003017
+    m_Localized: "Beyond the mesh"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003018
+    m_Localized: "A barrier drops beyond the wire mesh."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003019
+    m_Localized: "A heavy door drops beyond the mesh. The moment it hits the floor, I hear two knocks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003020
+    m_Localized: "Matching isolation zones"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003021
+    m_Localized: "Corridor on screen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003022
+    m_Localized: "A black figure stands in a white corridor.\nKnock, knock."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003023
+    m_Localized: "The live feed outside Reading Room 2 shows a black figure in the white hall. It lifts a hand. Two knocks from the speaker. Two more behind me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003024
+    m_Localized: "Reading Room 2 feed receivers"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003025
+    m_Localized: "Security Control Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003026
+    m_Localized: "Night, 2 staff / Gate behind mesh. Live reading room feed on multiple monitors."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003027
+    m_Localized: "Access Check"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003028
+    m_Localized: "24 h, 1 staff / Gate beyond mesh. One screen only, live reading room feed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003029
+    m_Localized: "Night Watch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003030
+    m_Localized: "Night, 2 staff / Glass faces gate. Four monitors with live reading room feed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003031
+    m_Localized: "Video Archive"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003032
+    m_Localized: "24 h, 1 staff / Gate beyond mesh. Eight monitors play yesterday's tapes only."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003033
+    m_Localized: "Isolation Post"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003034
+    m_Localized: "Night, 1 staff / Gate beyond mesh. Three monitors show surface exits only."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003035
+    m_Localized: "Fire Control"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003036
+    m_Localized: "24 h, 2 staff / Five screens with live reading room feed. Windowless fire wall."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003037
+    m_Localized: "Body found at the isolation console in {0}. Reading Room 2 is sealed.\nNo one outside the door. Pairs of knocks keep coming."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003038
+    m_Localized: "Security Control Room sealed Reading Room 2. The figure outside copied a human signal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003044
+    m_Localized: "Radio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003045
+    m_Localized: "Transmit button stuck down. The last recording repeats a pair of knocks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003046
+    m_Localized: "The rear label reads S-3. Locked to the Security channel."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003047
+    m_Localized: "Night notice"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003048
+    m_Localized: "“Staff in Reading Room 2, if you hear two knocks outside, do not knock once in reply.”"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003049
+    m_Localized: "Only night chiefs receive originals. Sent from Reading Room 2. The name has run, but the night controller's seal remains."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003050
+    m_Localized: "Access log · Reading Room 2\nOne occupant at meal delivery. No entry or exit before the notice. Only the terminal inside can send it.\nWhoever took the meal used the night controller's seal.<page>Last radio call\n“Chief Lee isn't in the hall. It's copying his knock. If you hear two, don't knock back. I'm sealing your room now.”"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003051
+    m_Localized: "Security"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003052
+    m_Localized: "Fire"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003053
+    m_Localized: "Night chief"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003054
+    m_Localized: "Night crew"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003055
+    m_Localized: "Yun Jin-woo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003056
+    m_Localized: "Fire shift lead. Receives original night notices."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003057
+    m_Localized: "Han Sang-min"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003058
+    m_Localized: "Patrols secure areas. Takes radio orders from chief."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003059
+    m_Localized: "Jo Dong-hyeok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003060
+    m_Localized: "Inspects fire equipment. Posts copies of notices."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003061
+    m_Localized: "Kang Tae-o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003062
+    m_Localized: "Leads night security radio. Receives isolation orders and original notices."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

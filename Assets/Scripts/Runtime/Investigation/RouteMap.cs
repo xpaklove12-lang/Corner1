@@ -3,14 +3,13 @@ using UnityEngine.UI;
 
 namespace EyeMaze
 {
-    /// <summary>사진 뷰어의 위치 지도에 도로와 하천, 확보한 사진의 경로와 현재 지점을 겹쳐 그린다.</summary>
+    /// <summary>재단의 내부 도면에 판독한 사진의 위치와 경로를 겹쳐 그린다.</summary>
     public sealed class RouteMap : BaseMeshEffect
     {
-        private static readonly Color32 Road = new Color32(249, 211, 123, 255);
-        private static readonly Color32 Border = new Color32(117, 159, 182, 255);
-        private static readonly Color32 Water = new Color32(147, 205, 232, 255);
-        private static readonly Color32 Street = new Color32(255, 255, 249, 255);
-        private static readonly Color32 Rail = new Color32(92, 92, 100, 255);
+        private static readonly Color32 Wall = new Color32(87, 114, 119, 255);
+        private static readonly Color32 Room = new Color32(203, 217, 210, 255);
+        private static readonly Color32 Hall = new Color32(246, 244, 223, 255);
+        private static readonly Color32 Fixture = new Color32(135, 158, 158, 255);
         private static readonly Color32 Track = new Color32(14, 62, 168, 255);
 
         [Header("위치 신호")]
@@ -25,6 +24,7 @@ namespace EyeMaze
         /// <summary>사진의 지도 좌표 points와 최근 지점 last, 판독률 progress를 받아 지도 메시를 갱신한다.</summary>
         internal void Trace(Vector2[] points, int last, float progress)
         {
+            if (last < 0 && _last < 0 && _points == points) return;
             _points = points;
             _last = last;
             _progress = progress;
@@ -60,46 +60,48 @@ namespace EyeMaze
             }
         }
 
-        /// <summary>지도 기준 좌표로 골목과 간선도로, 강과 교량, 철길을 그린다.</summary>
+        /// <summary>후보 핀의 열과 행에 맞춰 세 동의 방, 이중 복도와 계단을 도면에 그린다.</summary>
         private void DrawDistrict()
         {
-            // 강변과 철길 쪽 골목은 간선도로에서 갈라져 시설 사이로 이어진다.
-            Line(new Vector2(28, 0), new Vector2(70, 90), 1.7f, Street);
-            Line(new Vector2(0, 16), new Vector2(50, 16), 1.7f, Street);
-            Line(new Vector2(50, 16), new Vector2(91, 59), 1.7f, Street);
-            Line(new Vector2(50, 69), new Vector2(127, 29), 1.7f, Street);
-            Line(new Vector2(74, 23), new Vector2(74, 56), 1.7f, Street);
-            Line(new Vector2(91, 59), new Vector2(91, 90), 1.7f, Street);
-            Line(new Vector2(91, 59), new Vector2(156, 59), 1.7f, Street);
-            Line(new Vector2(147, 0), new Vector2(112, 90), 1.7f, Street);
-            Line(new Vector2(109, 10), new Vector2(196, 10), 1.7f, Street);
-            Line(new Vector2(138, 41), new Vector2(240, 41), 1.7f, Street);
-            Line(new Vector2(159, 64), new Vector2(181, 12), 1.7f, Street);
-            Line(new Vector2(183, 72), new Vector2(223, 0), 1.7f, Street);
-            Line(new Vector2(231, 90), new Vector2(243, 48), 1.7f, Street);
-            Line(new Vector2(219, 61), new Vector2(280, 77), 1.7f, Street);
-            Line(new Vector2(226, 26), new Vector2(280, 13), 1.7f, Street);
-            Line(new Vector2(0, 76), new Vector2(96, 7), 4, Road);
-            Line(new Vector2(100, 0), new Vector2(183, 89), 3, Street);
-            Line(new Vector2(149, 1), new Vector2(278, 44), 3, Street);
-            Line(new Vector2(147, 87), new Vector2(276, 34), 3, Road);
-            Line(new Vector2(191, 2), new Vector2(225, 89), 2, Road);
-            Line(new Vector2(6, 1), new Vector2(49, 89), 17, Water);
-            Line(new Vector2(17, 1), new Vector2(60, 89), 1, Border);
-            for (int i = 0; i < _points.Length; i++)
+            const float CELL = 280f / 12;
+            for (int wing = 0; wing < 3; wing++)
             {
-                Vector2 p = _points[i];
-                Line(new Vector2(1, p.y), new Vector2(279, p.y), 4, Street);
-                Line(new Vector2(1, p.y), new Vector2(279, p.y), 2, Road);
-                float x = i == 0 ? p.x : Mathf.Lerp(_points[i - 1].x, p.x, .55f);
-                Line(new Vector2(x, 0), new Vector2(x, 90), 5, Street);
-                Line(new Vector2(x, 0), new Vector2(x, 90), 3, Road);
+                float left = CELL * wing * 4;
+                for (int row = 0; row < 9; row++)
+                {
+                    float y = row * 10 + 5;
+                    for (int col = 0; col < 4; col++)
+                    {
+                        float x = left + (col + .5f) * CELL;
+                        float door = col % 2 == 0 ? 1 : -1;
+                        Line(new Vector2(x - 10, y), new Vector2(x + 10, y), 9.5f, Wall);
+                        Line(new Vector2(x - 9.4f, y), new Vector2(x + 9.4f, y), 8.4f, Room);
+                        Line(new Vector2(x + door * 9, y), new Vector2(x + door * 11.7f, y), 2.6f, Hall);
+                        float side = x - door * 7.8f;
+                        if (row == 0 || (row + col + wing) % 5 == 0)
+                        {
+                            for (int step = -2; step <= 2; step++)
+                                Line(new Vector2(side, y + step), new Vector2(side + door * 4, y + step), .48f, Fixture);
+                        }
+                        else
+                        {
+                            Line(new Vector2(side, y - 3.7f), new Vector2(side, y + 1.4f), 1.5f, Fixture);
+                            Line(new Vector2(side, y + 2.9f), new Vector2(side + door * 5, y + 2.9f), .65f, Fixture);
+                        }
+                    }
+                }
+                for (int lane = 1; lane <= 3; lane += 2)
+                {
+                    float x = left + CELL * lane;
+                    Line(new Vector2(x, 0), new Vector2(x, 90), 3.1f, Hall);
+                }
             }
-            Vector2 start = new Vector2(240, 0);
-            Vector2 end = new Vector2(262, 90);
-            Line(start, end, 4, Rail);
-            // 철길은 회색 선 위에 흰 토막을 띄엄띄엄 얹어 도로와 구별한다.
-            for (int i = 0; i < 12; i++) Line(Vector2.Lerp(start, end, (i + .25f) / 12), Vector2.Lerp(start, end, (i + .75f) / 12), 2, Color.white);
+            for (int y = 30; y <= 60; y += 30)
+            {
+                Line(new Vector2(0, y), new Vector2(280, y), 3, Hall);
+                for (int x = 0; x < 280; x += 5)
+                    Line(new Vector2(x, y), new Vector2(x + 2.5f, y), .5f, Fixture);
+            }
         }
 
         /// <summary>지점 point에 주기 설정에 따라 퍼지는 위치 신호를 그린다.</summary>

@@ -1,9 +1,9 @@
 using System.Collections;
 
+using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Localization;
 using UnityEngine.UI;
-using UnityEngine;
 
 using TMPro;
 
@@ -51,8 +51,9 @@ namespace EyeMaze
         [Header("씬")]
         [Tooltip("새 게임이나 이어하기를 누르면 불러올 첫 씬 이름. 빌드 설정에 들어 있어야 한다")]
         [SerializeField] private string _firstScene = "FacilityCall";
-        [Tooltip("새 게임을 누를 때만 첫 씬보다 먼저 나올 인트로 씬 이름. 비워 두거나 빌드 설정에 없으면 바로 첫 씬으로 간다")]
+        [Tooltip("새 게임에서 추격 장면 대신 재생할 별도 인트로 씬 이름. 비워 두거나 빌드 설정에 없으면 추격 장면을 사용한다")]
         [SerializeField] private string _introScene = "";
+        [SerializeField] private FoundationIntro _chase = new FoundationIntro();
 
         [Header("글")]
         [Tooltip("화면에 보일 게임 이름")]
@@ -73,6 +74,8 @@ namespace EyeMaze
         // 이어 할 날이 저장되어 있는지
         private bool _hasSave;
         private readonly SceneFileReader _reader = new SceneFileReader();
+
+        private bool Leaving => _transition.IsLoading || _chase.IsPlaying;
 
         void OnEnable()
         {
@@ -103,11 +106,18 @@ namespace EyeMaze
             _quitButton.onClick.RemoveListener(OptionsWindow.Quit);
             _options.OpenRequested -= OpenOptions;
             _reader.Stop();
+            _chase.Stop(_fadeOverlay);
         }
 
         void Update()
         {
-            if (!_transition.IsLoading) GameInputManager.SubmitTitleSelection();
+            if (!Leaving) GameInputManager.SubmitTitleSelection();
+            if (_chase.IsPlaying)
+            {
+                if (!_chase.Advance()) return;
+                _chase.Stop(_fadeOverlay);
+                _transition.BeginLoad(_firstScene, 1f, false);
+            }
             _fadeOverlay.color = new Color(0f, 0f, 0f, Mathf.Max(_transition.Fade, _darkness));
         }
 
@@ -124,7 +134,7 @@ namespace EyeMaze
                 _darkness = Mathf.MoveTowards(_darkness, 0f, Time.unscaledDeltaTime / _brightSeconds);
                 yield return null;
             }
-            if (!_transition.IsLoading) _reader.Begin(_firstScene);
+            if (!Leaving) _reader.Begin(_firstScene);
         }
 
         /// <summary>
@@ -146,7 +156,7 @@ namespace EyeMaze
         /// </summary>
         private void OpenOptions()
         {
-            if (_transition.IsLoading || _options.IsOpen) return;
+            if (Leaving || _options.IsOpen) return;
             SetButtons(false);
             _options.Open(() => ReturnTo(_optionsButton));
         }
@@ -173,7 +183,7 @@ namespace EyeMaze
         /// </summary>
         private void AskNewGame()
         {
-            if (_transition.IsLoading) return;
+            if (Leaving) return;
             if (!_hasSave)
             {
                 StartNewGame();
@@ -191,13 +201,13 @@ namespace EyeMaze
             DesktopFrames.ResetForNewGame();
             ResetProgress();
             SteamAchievementManager.Unlock("gamestart");
-            LeaveTitle(NewGameScene());
+            LeaveTitle(NewGameScene(), true);
         }
 
         /// <summary>남은 진행을 비우고 저장된 날 아침부터 이어 한다. 저장 파일을 사용하며, 진행 상태와 씬 전환을 바꾼다.</summary>
         private void ContinueGame()
         {
-            if (_transition.IsLoading) return;
+            if (Leaving) return;
             ResetProgress();
             CaseCalendar.ContinueSaved();
             LeaveTitle(_firstScene);
@@ -210,12 +220,13 @@ namespace EyeMaze
             return hasIntro ? _introScene : _firstScene;
         }
 
-        /// <summary>버튼들을 막고 scene으로 전환을 시작한다. 어두워지는 동안 그 씬을 함께 불러온다. scene을 사용하며, 버튼들의 누를 수 있음과 씬 전환을 바꾼다.</summary>
-        private void LeaveTitle(string scene)
+        /// <summary>버튼을 막고 scene을 미리 불러온다. 새 게임이고 별도 인트로 씬이 없으면 추격 장면이 끝날 때까지 씬 전환을 미룬다.</summary>
+        private void LeaveTitle(string scene, bool newGame = false)
         {
             SetButtons(false);
             _reader.Stop();
             _transition.Preload(scene);
+            if (newGame && scene == _firstScene && _chase.TryPlay(_fadeOverlay)) return;
             _transition.BeginLoad(scene, 0f, false);
         }
 

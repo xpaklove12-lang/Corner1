@@ -181,6 +181,9 @@ MonoBehaviour:
   _player: {fileID: 5236397046279347200}
   _letters: {fileID: 8868912302283206704}
   _group: {fileID: 4024261345460528094}
+  _recoveryShader: {fileID: 4800000, guid: 63ff36d8ca1241b0adcb4383fd8cc5be, type: 3}
+  _scanSeconds: 3.6
+  _contact: 1
   _places:
   - _block: B7
     _video: {fileID: 32900000, guid: 150aa945f7a22c243bce7e3687ca192e, type: 3}

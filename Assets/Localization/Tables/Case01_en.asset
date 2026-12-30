@@ -658,6 +658,286 @@ MonoBehaviour:
     m_Localized: "UNDER REPAIR"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000000000
+    m_Localized: "HQ Terminal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000001
+    m_Localized: "Night roster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000002
+    m_Localized: "Awaiting clearance to search {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000003
+    m_Localized: "Reading guide.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000004
+    m_Localized: "Foundation record lens\nRecover three images from one eye. Ordinary memories may surface alongside the accident.\nSend the recovery unit to the room where the last image ends.<page>Identification\nCheck both sides of each item against the issue log. Match both the unit and the post on the night roster."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000005
+    m_Localized: "Facility log.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000006
+    m_Localized: "Sending the facility log.\nOnce you have all three images, choose a room on the plan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000007
+    m_Localized: "Recovered items"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000008
+    m_Localized: "Recovered items.dat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000009
+    m_Localized: "Sending two recovered items and the duty log.\nTurn the items over to check their issue marks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000010
+    m_Localized: "Duty log.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000011
+    m_Localized: "Recovery log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001000
+    m_Localized: "Foundation HQ terminal. Identify yourself to leave Reading Room 2.\nEnter your name and staff ID."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001001
+    m_Localized: "I can't remember my name. All I can read on my wristband is 17 at the end."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001002
+    m_Localized: "Several staff IDs end in 17.\nSince the accident, memory loss has been reported where the lower corridors turned white."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001003
+    m_Localized: "Something black followed me out of there. When I shut the door, it knocked twice."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001004
+    m_Localized: "No calls logged outside. Keep the door shut.\nThe eyes of three colleagues who died in the affected area still hold their last memories."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001005
+    m_Localized: "Maybe one of them saw me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001006
+    m_Localized: "Sending the first record lens. Align the beams with the rings to recover each image.\nCompare all three to locate the death, then use the recovered items to identify your colleague."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001007
+    m_Localized: "Record lens F-01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001008
+    m_Localized: "First eye"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001009
+    m_Localized: "Foundation HQ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001010
+    m_Localized: "Lower wing sealed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001011
+    m_Localized: "Doors in the affected wing open onto the wrong corridors. If you see a white corridor, shut the door immediately.\n\nIf your wristband is damaged, restore the duty records at the HQ terminal. Once you identify yourself, your door will lead to the surface shelter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001012
+    m_Localized: "West wing · Transfers\nRooms for handover under observation have fixed chairs behind glass. Beds run on twin rails set into the floor.\n\nDuring a power cut the passage stays open only while the handle is held."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001013
+    m_Localized: "Empty chairs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001014
+    m_Localized: "Three empty chairs in a row behind glass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001015
+    m_Localized: "My face is close to the glass. All three chairs on the other side face the same way."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001016
+    m_Localized: "West wing · Glass partitions"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001017
+    m_Localized: "Twin tracks"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001018
+    m_Localized: "Two parallel rails run along the floor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001019
+    m_Localized: "I look down at two steel rails underfoot. Metal wheels rattle past."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001020
+    m_Localized: "Matching transfer routes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001021
+    m_Localized: "Underwater"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001022
+    m_Localized: "My ears feel blocked. An emergency light wavers above the water."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001023
+    m_Localized: "I'm looking up through water. An emergency light stretches into a streak. Splashing footsteps draw closer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001024
+    m_Localized: "Matching emergency lights"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001025
+    m_Localized: "Observation Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001026
+    m_Localized: "Night, 2 staff / Three seats behind glass. Wheelchairs only, no track."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001027
+    m_Localized: "Wash Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001028
+    m_Localized: "Night, 1 staff / Water supply and twin bed rails. Solid tiled walls, no window."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001029
+    m_Localized: "Sample Store"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001030
+    m_Localized: "24 h, 1 staff / Twin trolley tracks. Only fridges behind the glass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001031
+    m_Localized: "Transfer Room"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001032
+    m_Localized: "Night, 2 staff / Three seats behind glass. Twin bed rails lead to the passage."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001033
+    m_Localized: "Staff Clinic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001034
+    m_Localized: "24 h, 2 staff / Three seats behind glass. Free-rolling beds, no rails."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001035
+    m_Localized: "Freight Dock"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001036
+    m_Localized: "Night, 1 staff / Twin freight rails. One seat in the glass booth."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001037
+    m_Localized: "One body found in the passage at {0}.\nAn arm reaches between the rails to grip the door handle. The dust on the rails is dry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001038
+    m_Localized: "The rails in the Transfer Room were dry. The passage closed when the hand came free."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001044
+    m_Localized: "Seal crimper"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001045
+    m_Localized: "A torn seal is caught between the handles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001046
+    m_Localized: "The worn stamp reads T-6. The log assigns that series only to Transfer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001047
+    m_Localized: "Emergency key"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001048
+    m_Localized: "Red sealing wax clings to the bow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001049
+    m_Localized: "Double groove. Only unit chiefs carry this key to break seals at night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001050
+    m_Localized: "Handover notebook · Folded corner\nOne extra meal for the night shift. Take it to Reading Room 2.\nBell broken. Knock twice as usual.<page>Passage sensor\nHandle held open for 46 seconds after the seal broke.\nSignal lost just as one person crossed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001051
+    m_Localized: "Transfer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001052
+    m_Localized: "Facilities"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001053
+    m_Localized: "Chief"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001054
+    m_Localized: "Crew member"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001055
+    m_Localized: "Kim Min-seok"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001056
+    m_Localized: "Transfers beds at night. Returns crimper after shift."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001057
+    m_Localized: "Mun Jeong-ho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001058
+    m_Localized: "Authorizes maintenance access. Emergency key issued."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001059
+    m_Localized: "Lee Do-yun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001060
+    m_Localized: "Leads night transfers. Authorized to break handover seals."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001061
+    m_Localized: "Cha Ji-hun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001062
+    m_Localized: "Inspects equipment at night. Reports broken seals to chief."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855495
-    m_Localized: Scan complete / Photos available
+    m_Localized: "Reading complete   /   Memory frames ready"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855496
@@ -59,19 +59,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855497
-    m_Localized: Received / Saved to Photos
+    m_Localized: "Received   /   Saved to memory frames"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855499
-    m_Localized: Lee Jeongu
+    m_Localized: "Recovery unit"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
-    m_Localized: Han Seojin
+    m_Localized: "Lab"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049734
-    m_Localized: Connected to police intranet.
+    m_Localized: "Foundation emergency link established."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049735
@@ -111,15 +111,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
-    m_Localized: Photos
+    m_Localized: "Memories"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049786
-    m_Localized: Viewing Photos
+    m_Localized: "Memory archive"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: "Compare map  [Enter]"
+    m_Localized: "Floor plan  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
@@ -127,11 +127,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "Trips left  <b>{4}</b><pos=147><b>{3}</b>"
+    m_Localized: "Scans  <b>{4}</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "Trips left  <b>{4}</b><pos=147><b>{3}</b>"
+    m_Localized: "Scans  <b>{4}</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -143,19 +143,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
-    m_Localized: 'Dispatch  [Enter]'
+    m_Localized: "Send unit  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
-    m_Localized: 02-0111_Intake.txt
+    m_Localized: "Night_shift.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
-    m_Localized: Kang Yeonsu wants to chat.
+    m_Localized: "Emergency message for Reading Room 2."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049881
-    m_Localized: Kang Yeonsu is typing...
+    m_Localized: "Loading record\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049883
@@ -167,11 +167,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: "Hwabong / Click map to compare"
+    m_Localized: "Lower wing   /   Click to compare"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982
-    m_Localized: Hwabong / Compare sites
+    m_Localized: "Lower wing   /   Search sites"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
@@ -211,7 +211,151 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 247266474307584
-    m_Localized: "{0} says"
+    m_Localized: "Incoming \u00B7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000001
+    m_Localized: "Exit request   /   Verify identity"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000002
+    m_Localized: "<b>Wristband</b>    Only the last two digits of my ID are legible beside the scratch. 17.\nI was alone on duty in Reading Room 2. Nobody came or went between the meal and the notice.\nOnly the night controller or their acting deputy could stamp the notice at this terminal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000003
+    m_Localized: "<b>Choose my name, department and post at the time of the incident.</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000004
+    m_Localized: "Yun Hae-won     /     17     /     Memory Research     /     Reader"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000005
+    m_Localized: "Lee Su-hyeon     /     42     /     Facility Control     /     Night Controller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000006
+    m_Localized: "Han Jae-yeong     /     17     /     Memory Research     /     Acting Night Controller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000007
+    m_Localized: "<b>Mismatch</b>    A reader cannot use the seal. Choose again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000008
+    m_Localized: "<b>Mismatch</b>    The last two digits differ from my wristband. Choose again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000009
+    m_Localized: "Reading Room 2   /   My outbox"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000010
+    m_Localized: "<b>Notice to Foundation night staff</b>\nFrom    Han Jae-yeong   /   Memory Research   /   Acting Night Controller\n\nStaff in Reading Room 2, if you hear two knocks outside, do not knock once in reply.\nThe black figure copies our signals.\n\nWhen Do-yun brought me dinner, he always knocked twice. I always knocked back once.\nI wrote the warning."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000011
+    m_Localized: "Read their last records"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000012
+    m_Localized: "Foundation incident log   /   Underground wing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000013
+    m_Localized: "<b>Transfer Room   /   Lee Do-yun</b>    He reached between the rails and pulled the door handle.\nHe held the passage open for 46 seconds. That’s how long it took me to get through.\n\n<b>Emergency Power Room   /   Seo Yu-jin</b>    The lever would spring back if she let go.\nHer insulated gloves were burning. She kept the power on in Reading Room 2.\n\n<b>Security Control Room   /   Kang Tae-o</b>    He watched me cross the threshold on his monitor.\nThen he sealed Reading Room 2, leaving himself outside with the black figure."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000014
+    m_Localized: "Check the survivor log"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000015
+    m_Localized: "<b>Deceased    Lee Do-yun · Seo Yu-jin · Kang Tae-o</b>\n<b>Only survivor in the incident zone    Han Jae-yeong</b>\n\nThat night the underground corridor turned white, starting at my feet.\nAs I ran through the white space, I forgot the names of the three people calling out to me.\nThen I forgot my own.\n\nIt took seeing through their eyes to remember the way they made for me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000016
+    m_Localized: "Request exit to the surface shelter"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000017
+    m_Localized: "Reading Room 2   /   Door"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000018
+    m_Localized: "<b>Exit approved    Han Jae-yeong</b>\n\nThe lock clicks open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000019
+    m_Localized: "<b>Knock.</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000020
+    m_Localized: "Someone outside is waiting for my answer, just as Do-yun used to."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000021
+    m_Localized: "Knock back once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000022
+    m_Localized: "Stay silent and wait"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000023
+    m_Localized: "Exit log   /   The answer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000024
+    m_Localized: "<b>Knock.</b>\n\nBefore I can pull away, the door opens. A black hand closes over mine.\nThe corridor goes white again. Even the last two digits on my wrist vanish.\n\nAt the surface shelter, the black figure knocks twice.\nSomeone inside knocks back once.\n\n<b>Arrivals at the surface    0</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000025
+    m_Localized: "Exit log   /   Silence"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000026
+    m_Localized: "At last the splashing recedes. Black footprints mark the dry floor.\nI open the door and see the lights of the surface shelter.\n\nI sign my name in the arrivals log. Then I fill in three more lines.\nLee Do-yun. Seo Yu-jin. Kang Tae-o.\n\nThis time I remember everyone.\n\n<b>Arrivals at the surface    1    /    Han Jae-yeong</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000027
+    m_Localized: "Return to title"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000028
+    m_Localized: "Incident report   /   Emergency Power Room   /   Seo Yu-jin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000029
+    m_Localized: "<b>Last memory</b>    The red light came on. It only lights up during transfer to battery power.\n<b>Examination</b>    The burn on her palm matches the mark inside the insulated glove.\n<b>System log</b>    A current surge hit the switch just before power returned to Reading Room 2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000030
+    m_Localized: "<b>What was Seo Yu-jin doing, and how did she die?</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000031
+    m_Localized: "She was electrocuted while fitting a spare fuse."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000032
+    m_Localized: "She was electrocuted while holding the manual transfer lever to restore power."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000033
+    m_Localized: "She let go of the lever and died when it sprang back and struck her."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000034
+    m_Localized: "<b>Check again</b>    The fuse wire was intact. The tip of the glove was fused to the lever."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000035
+    m_Localized: "<b>Check again</b>    An impact cannot explain the burn inside the glove. When did the surge hit?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000036
+    m_Localized: "I wait for the next eye in the light Yu-jin kept on for me."
     m_Metadata:
       m_Items: []
   references:

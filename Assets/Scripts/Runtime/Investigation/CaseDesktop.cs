@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 
 using TMPro;
@@ -94,6 +95,13 @@ namespace EyeMaze
         private CaseDay _identityDay;
         private MapWindowLayout _mapLayout;
 
+        [Header("사고 기록과 퇴실 신청서")]
+        [Tooltip("사고 경위를 맞힌 뒤 다음 눈으로 넘어가기 전까지 마지막 문장을 보여 주는 시간(초)")]
+        [SerializeField, Min(.1f)] private float _incidentResultSeconds = 4f;
+        [Tooltip("잠금이 풀리고 문밖에서 두 번 노크하는 간격(초)")]
+        [SerializeField, Min(.1f)] private float _knockInterval = .6f;
+        private FoundationExit _exit;
+
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
         internal CaseDay Day => _reader.Day;
@@ -128,7 +136,11 @@ namespace EyeMaze
             for (int i = 0; i < _fileButtons.Length; i++)
             {
                 int slot = i;
-                _fileButtons[i].onClick.AddListener(() => OpenReceived(Files()[slot]));
+                _fileButtons[i].onClick.AddListener(() =>
+                {
+                    if (_exit != null) _exit.Select(slot);
+                    else OpenReceived(Files()[slot]);
+                });
             }
             foreach (DesktopWindow window in _windows)
             {
@@ -194,6 +206,11 @@ namespace EyeMaze
 
         void Update()
         {
+            if (_exit != null)
+            {
+                if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
+                return;
+            }
             // 게임이 켜져 있는 시간만큼 사건 시계를 흐르게 한다. 영상이 나오는 동안에만 멈춘다.
             if (!_messenger.Filming) _reader.FlowClock(Time.deltaTime);
             if (OptionsWindow.BlocksInput) return;
@@ -543,6 +560,7 @@ namespace EyeMaze
         /// <summary>내 문서가 열려 있으면 이번 플레이에서 수신이 끝난 파일 가운데 함께 쓰는 문서와 지금 보는 눈의 것만 단추에 표시한다.</summary>
         internal void RefreshReceived()
         {
+            if (_exit != null) return;
             bool visible = _documentWindow.IsOpen && _keys[_documentIndex] == "case.files";
             List<CaseFile> files = Files();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -668,6 +686,7 @@ namespace EyeMaze
         /// <summary>문서 key의 제목과 본문을 표시하고 접수기록이 들어온 내 문서에는 파일 목록을 표시한다.</summary>
         private void WriteDocument(string key)
         {
+            if (_exit != null) return;
             RefreshReceived();
             CaseDay.Document document = DocumentFor(key);
             _title.text = document.Title.GetLocalizedString();
@@ -722,8 +741,32 @@ namespace EyeMaze
 
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
+            if (day.Number == "F-02")
+            {
+                OpenFoundationRecord(FoundationExit.IncidentTitle);
+                yield return _exit.ReconstructIncident(_incidentResultSeconds);
+            }
+            else if (day.Number == "F-03")
+            {
+                OpenFoundationRecord(FoundationExit.Title);
+                yield return _exit.Run(_knockInterval);
+                transition.Begin(returnToTitle: true);
+                yield break;
+            }
             _messenger.OfferWanted();
             _identity.TryFinishDay();
+        }
+
+        /// <summary>기록 창을 title 제목으로 최대화하고 사고 경위나 퇴실 신청에 쓰는 파일 단추에만 입력을 받는다.</summary>
+        private void OpenFoundationRecord(string title)
+        {
+            _exit = new FoundationExit(_title, _body, _fileButtons, _fileLabels);
+            _alert.Hide();
+            _title.GetComponent<LocalizeStringEvent>().enabled = false;
+            ShowWindow(_documentWindow, title);
+            _documentWindow.GetComponentInChildren<DesktopResizer>(true).SetMaximized(true);
+            foreach (Button button in _documentWindow.GetComponentsInChildren<Button>(true)) button.gameObject.SetActive(false);
+            foreach (Button button in _taskbar.GetComponentsInChildren<Button>(true)) button.interactable = false;
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>
@@ -773,6 +816,9 @@ namespace EyeMaze
         }
 
         /// <summary>컴퓨터 화면의 단추가 눌릴 때 프로그램이 내는 단추 소리를 낸다. 입력값은 없으며 소리만 낸다.</summary>
-        private void PlayClick() => GameSound.Play(SoundCue.DeskClick);
+        private void PlayClick()
+        {
+            if (_exit == null) GameSound.Play(SoundCue.DeskClick);
+        }
     }
 }

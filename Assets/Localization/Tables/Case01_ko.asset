@@ -522,7 +522,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 389062776958977
-    m_Localized: "{0} - \uD604\uC7A5 \uAC10\uC2DD\uBC18"
+    m_Localized: "{0} - 재단 감식실"
     m_Metadata:
       m_Items: []
   - m_Id: 389062776963073
@@ -648,6 +648,286 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 389062776971293
     m_Localized: "\uC815 \uBE44 \uC911"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000000
+    m_Localized: "자동 단말"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000001
+    m_Localized: "야간 당직표"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000002
+    m_Localized: "{0} 수색 승인 대기 중"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000003
+    m_Localized: "판독 절차.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000004
+    m_Localized: "재단 기록 렌즈\n한 사람의 눈에서 사진 세 장을 복원한다. 일상과 사고 순간이 섞일 수 있다.\n마지막 시선이 멈춘 방에 무인 회수기를 보낸다.<page>신원 확인\n회수물 앞뒤의 표시를 지급 대장과 대조한다. 소속과 직책이 모두 맞는 사람을 야간 당직표에서 찾는다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000005
+    m_Localized: "설비 대장.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000006
+    m_Localized: "설비 대장을 전송합니다.\n사진 세 장을 받은 뒤 도면에서 수색할 방을 고르십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000007
+    m_Localized: "회수물"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000008
+    m_Localized: "회수물.dat"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000009
+    m_Localized: "회수물 두 점과 근무 기록을 보냅니다.\n물건을 뒤집어 지급 표식을 확인하십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000010
+    m_Localized: "근무 기록.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000011
+    m_Localized: "회수 기록"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001000
+    m_Localized: "재단 본부 자동 단말입니다. 제2판독실에서 퇴실하려면 본인 확인이 필요합니다.\n성명과 사번을 입력하십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001001
+    m_Localized: "이름이 기억나지 않아요. 손목의 출입띠엔 끝 두 자리, 17만 보여요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001002
+    m_Localized: "끝자리 17과 일치하는 직원이 여러 명입니다.\n지하동 사고 이후 복도가 하얗게 변한 구역에서 기억 소실이 보고됐습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001003
+    m_Localized: "거기서 검은 게 따라왔어요. 문을 닫자 두 번 두드렸어요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001004
+    m_Localized: "외부 호출 기록이 없습니다. 문을 닫아 두십시오.\n사고 구역에서 숨진 동료 세 명의 눈에 마지막 기록이 남았습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001005
+    m_Localized: "그 사람들 눈에 내가 보일 수도 있겠네요."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001006
+    m_Localized: "첫 번째 기록 렌즈를 전송합니다. 고리를 돌려 빛을 맞추면 사진이 한 장씩 복원됩니다.\n세 장을 대조해 사망 장소를 찾고 회수물로 동료의 신원을 확인하십시오."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001007
+    m_Localized: "기록 렌즈 F-01.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001008
+    m_Localized: "첫 번째 눈"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001009
+    m_Localized: "재단 본부"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001010
+    m_Localized: "지하동 출입 통제"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001011
+    m_Localized: "사고 구역의 문이 엉뚱한 복도로 열립니다.\n복도가 하얗게 보이면 즉시 문을 닫으십시오.\n\n출입띠가 손상된 직원은 본부 자동 단말에서 당직 기록을 복원하십시오. 퇴실자 본인 확인이 끝나면 지상 대피소로 연결됩니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001012
+    m_Localized: "서쪽 구역 · 이송 설비\n관찰창을 사이에 두고 사람을 넘기는 방에는 의자가 고정돼 있다. 침대는 바닥에 박은 두 줄의 레일을 따라 움직인다.\n\n정전 때 통로를 열어 두려면 손잡이를 계속 당겨야 한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001013
+    m_Localized: "빈 의자"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001014
+    m_Localized: "유리 너머에 빈 의자 셋이 나란히 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001015
+    m_Localized: "유리에 얼굴을 가까이 댄다. 건너편 의자는 셋 다 같은 쪽을 향해 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001016
+    m_Localized: "유리 칸막이가 있는 서쪽 구역"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001017
+    m_Localized: "발밑의 두 줄"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001018
+    m_Localized: "바닥에 박힌 레일 두 줄이 나란히 뻗는다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001019
+    m_Localized: "시선을 내리자 발밑으로 철제 레일 두 줄이 이어진다. 쇠바퀴 구르는 소리가 난다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001020
+    m_Localized: "이송 경로 대조 중"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001021
+    m_Localized: "물 아래에서"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001022
+    m_Localized: "귀가 먹먹하다. 수면 위로 비상등이 흔들린다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001023
+    m_Localized: "물속에서 위를 보고 있다. 수면 너머 비상등이 길게 번진다. 물을 차는 발소리가 다가온다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001024
+    m_Localized: "비상 조명 회로 대조 중"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001025
+    m_Localized: "행동 관찰실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001026
+    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 이동은 휠체어만 허용."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001027
+    m_Localized: "장비 세척실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001028
+    m_Localized: "야간, 1명 / 급수관과 침대용 복선. 벽은 사방이 타일로 막혀 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001029
+    m_Localized: "검체 보관실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001030
+    m_Localized: "상시, 1명 / 복선 운반대. 유리 너머에는 냉장고만 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001031
+    m_Localized: "인계실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001032
+    m_Localized: "야간, 2명 / 관찰창 안쪽 고정석 3개. 침대용 복선이 통로와 이어진다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001033
+    m_Localized: "직원 검진실"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001034
+    m_Localized: "상시, 2명 / 유리 너머 대기석 3개. 침대는 바퀴로만 움직인다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001035
+    m_Localized: "화물 승강장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001036
+    m_Localized: "야간, 1명 / 화물용 복선. 유리 부스 안에 운전석 하나."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001037
+    m_Localized: "{0} 통로에서 시신 한 구를 찾았습니다.\n레일 사이로 뻗은 손이 문 손잡이를 잡고 있습니다. 레일 위 먼지에 물 자국은 없습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001038
+    m_Localized: "인계실의 레일은 말라 있었다. 손잡이를 놓자 통로가 닫혔다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001044
+    m_Localized: "봉인 집게"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001045
+    m_Localized: "손잡이 안에 뜯긴 봉인 조각이 끼어 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001046
+    m_Localized: "지워진 각인에서 T-6을 판독했다. 지급 대장에 따르면 이송반 전용이다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001047
+    m_Localized: "비상 열쇠"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001048
+    m_Localized: "손잡이 쪽에 붉은 봉인재가 묻었다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001049
+    m_Localized: "이중 홈이 파였다. 야간에는 각 반의 반장만 이 열쇠로 봉인을 풀 수 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001050
+    m_Localized: "인계 수첩 · 접힌 모서리\n야간조 도시락 하나 더. 제2판독실에 가져다줄 것.\n벨 고장. 평소처럼 두 번 두드리기.<page>통로 센서\n봉인 해제 후 손잡이를 46초 동안 당긴 채 유지.\n한 사람이 지나가자마자 신호가 끊겼다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001051
+    m_Localized: "이송반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001052
+    m_Localized: "관리반"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001053
+    m_Localized: "반장"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001054
+    m_Localized: "반원"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001055
+    m_Localized: "김민석"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001056
+    m_Localized: "야간 침대 이송. 집게를 반납하고 교대한다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001057
+    m_Localized: "문정호"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001058
+    m_Localized: "관리 구역 봉인 해제 승인. 비상 열쇠 인수."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001059
+    m_Localized: "이도윤"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001060
+    m_Localized: "야간 이송 책임자. 인계 구역 봉인 해제 권한 보유."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001061
+    m_Localized: "차지훈"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001062
+    m_Localized: "야간 설비 점검. 봉인 훼손 시 반장에게 보고한다."
     m_Metadata:
       m_Items: []
   references:

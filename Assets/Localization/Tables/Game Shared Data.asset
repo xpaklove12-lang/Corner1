@@ -214,6 +214,150 @@ MonoBehaviour:
     m_Key: case.startReading
     m_Metadata:
       m_Items: []
+  - m_Id: 672660300000001
+    m_Key: foundation.exit.identity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000002
+    m_Key: foundation.exit.clues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000003
+    m_Key: foundation.exit.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000004
+    m_Key: foundation.exit.yoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000005
+    m_Key: foundation.exit.lee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000006
+    m_Key: foundation.exit.han
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000007
+    m_Key: foundation.exit.wrongSeal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000008
+    m_Key: foundation.exit.wrongBand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000009
+    m_Key: foundation.exit.outbox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000010
+    m_Key: foundation.exit.warning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000011
+    m_Key: foundation.exit.recover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000012
+    m_Key: foundation.exit.incident
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000013
+    m_Key: foundation.exit.rescue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000014
+    m_Key: foundation.exit.next
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000015
+    m_Key: foundation.exit.survivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000016
+    m_Key: foundation.exit.unlock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000017
+    m_Key: foundation.exit.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000018
+    m_Key: foundation.exit.unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000019
+    m_Key: foundation.exit.knock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000020
+    m_Key: foundation.exit.listen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000021
+    m_Key: foundation.exit.reply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000022
+    m_Key: foundation.exit.silence
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000023
+    m_Key: foundation.exit.echo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000024
+    m_Key: foundation.exit.echoEnd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000025
+    m_Key: foundation.exit.shelter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000026
+    m_Key: foundation.exit.shelterEnd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000027
+    m_Key: foundation.exit.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000028
+    m_Key: foundation.exit.power
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000029
+    m_Key: foundation.exit.powerClues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000030
+    m_Key: foundation.exit.powerQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000031
+    m_Key: foundation.exit.fuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000032
+    m_Key: foundation.exit.lever
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000033
+    m_Key: foundation.exit.impact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000034
+    m_Key: foundation.exit.wrongFuse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000035
+    m_Key: foundation.exit.wrongImpact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000036
+    m_Key: foundation.exit.lastLight
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

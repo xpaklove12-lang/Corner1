@@ -488,6 +488,238 @@ MonoBehaviour:
     m_Localized: "\u308C"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000002000
+    m_Localized: "F-01の身元を確認。移送班長イ・ドユン。\n引継室の封印を解き、46秒間扉を押さえて1人を逃がしました。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002001
+    m_Localized: "私が通った扉ですか。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002002
+    m_Localized: "通過者の氏名は消失。イ・ドユンの手帳にメモがあります。\n「第２判読室に弁当を一つ余分に。呼び鈴故障。いつも通り二度ノック」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002003
+    m_Localized: "さっきの二度のノック……中で誰が答えたのか見たいです。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002004
+    m_Localized: "二番目の眼に第２判読室の前が映っています。\nこの部屋の電源が復旧した瞬間の記録も残っています。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002005
+    m_Localized: "二つ目の記録を開きます。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002006
+    m_Localized: "記録レンズF-02を送ります。最後の2枚に写る設備を照合してください。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002007
+    m_Localized: "記録レンズ F-02.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002008
+    m_Localized: "二つ目の目"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002009
+    m_Localized: "記録保管室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002010
+    m_Localized: "イ・ドユンの手帳"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002011
+    m_Localized: "夜勤の弁当を一つ余分に。第２判読室に届けること。\n呼び鈴故障。いつも通り二度ノック。\n\n空き箱は明日取りに行くから廊下には出ないように伝えること。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002012
+    m_Localized: "東区画・停電記録\n第２判読室の先は東の電力区画。\n壁に固定された蓄電池に切り替える間、切替器の赤いランプが点灯する。\n\nスイッチ故障時はレバーを手で引く。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002013
+    m_Localized: "一度の返事"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002014
+    m_Localized: "弁当を持ったイ・ドユンが二度ノックする。\n中から一度、コン。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002015
+    m_Localized: "第２判読室の前。中から一度返事が来るとイ・ドユンが笑う。弁当を受け取る手首の入館バンドに長い傷がある。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002016
+    m_Localized: "第２判読室付近の動線"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002017
+    m_Localized: "壁一面の蓄電池"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002018
+    m_Localized: "壁の端まで蓄電池が並んでいる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002019
+    m_Localized: "同じ形の蓄電池が壁にずらりと固定されている。床から低い振動が伝わる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002020
+    m_Localized: "予備電源設備を照合中"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002021
+    m_Localized: "赤いランプの下"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002022
+    m_Localized: "絶縁手袋をした手がレバーを握る。\n頭上に赤いランプがともる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002023
+    m_Localized: "赤い光の下で手動切替レバーを引く。手を緩めるたびに元の位置に跳ね返る。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002024
+    m_Localized: "切替回路を照合中"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002025
+    m_Localized: "主電源室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002026
+    m_Localized: "常時、2名／壁面に蓄電池。自動切替で取っ手なし。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002027
+    m_Localized: "充電室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002028
+    m_Localized: "夜間、1名／壁面に充電台。赤い充電灯の下は押しボタンのみ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002029
+    m_Localized: "配電室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002030
+    m_Localized: "常時、1名／赤い警告灯と手動切替器。蓄電池は隣室に保管。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002031
+    m_Localized: "予備電池室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002032
+    m_Localized: "夜間、1名／壁面に蓄電池と手動切替器。表示灯は緑が1個。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002033
+    m_Localized: "非常電源室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002034
+    m_Localized: "夜間、1名／壁面固定の蓄電池。赤い表示灯の下に引き式切替器。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002035
+    m_Localized: "発電機室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002036
+    m_Localized: "常時、2名／赤い表示灯と引き式切替器。電源は発電機のみ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002037
+    m_Localized: "{0}の切替器の下で遺体を発見。\n手袋の先がレバーに溶着しています。通電先は第２判読室のみです。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002038
+    m_Localized: "非常電源室のレバーが引かれ、第２判読室に電力が戻った。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002044
+    m_Localized: "絶縁手袋"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002045
+    m_Localized: "手のひらに黒い焦げ跡。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002046
+    m_Localized: "\u624B\u9996\u306E\u652F\u7D66\u756A\u53F7\u306FE-9\u3002\u96FB\u529B\u73ED\u5C02\u7528\u306E\u9AD8\u5727\u7528\u624B\u888B\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002047
+    m_Localized: "ヒューズ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002048
+    m_Localized: "金属の端は焦げているが、中の線は切れていない。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002049
+    m_Localized: "接点に夜間交換用の印。各班の当直技師に1個ずつ支給。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002050
+    m_Localized: "当直日誌・停電直前\n今夜の第２判読室は1人だけ。移送班長が弁当を渡した。いつも通り外から二度、中から一度。\n受け取った人の入館バンドに長い傷。明日交換してあげよう。<page>最後の音声\n「手を離すとまた切れます。判読室に人がいます。そっちを先に復旧します」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002051
+    m_Localized: "電力班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002052
+    m_Localized: "通信班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002053
+    m_Localized: "当直技師"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002054
+    m_Localized: "整備技師"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002055
+    m_Localized: "シン・ソラ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002056
+    m_Localized: "夜間通信復旧担当。交換用のヒューズを受領。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002057
+    m_Localized: "ソ・ユジン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002058
+    m_Localized: "停電時の夜間電源切替担当。予備部品を受領。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002059
+    m_Localized: "ホン・ダヨン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002060
+    m_Localized: "高圧配線点検。ヒューズ交換は当直技師に依頼。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002061
+    m_Localized: "クォン・ナリ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002062
+    m_Localized: "通信端末修理。回線復旧には当直技師の立ち会いが必要。"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

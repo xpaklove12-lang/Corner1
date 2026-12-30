@@ -59,6 +59,12 @@ namespace EyeMaze
         [Tooltip("장소마다 재생할 영상과 소리. 여기에 없는 장소는 화면이 잠깐 어두워졌다 돌아온다")]
         [SerializeField] private Place[] _places;
 
+        [Header("재단 회수기")]
+        [SerializeField] private Shader _recoveryShader;
+        [SerializeField, Min(.1f)] private float _scanSeconds = 3.6f;
+        [SerializeField] private bool _contact;
+        private Material _feed;
+
         [Header("시간 (초)")]
         [Tooltip("장면 전에 화면이 어두워지는 시간")]
         [SerializeField, Min(0.01f)] private float _darkenSeconds = 1.2f;
@@ -99,12 +105,25 @@ namespace EyeMaze
 
         void Awake()
         {
+            if (_recoveryShader != null)
+            {
+                _feed = new Material(_recoveryShader);
+                _feed.SetFloat("_Contact", _contact ? 1f : 0f);
+                _screen.material = _feed;
+            }
             // 영상이 장면의 시간보다 늦거나 빠르면 재생기가 그 시간에 맞춘다.
             _player.timeReference = VideoTimeReference.ExternalTime;
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
             _screen.enabled = false;
         }
+
+        void OnDestroy()
+        {
+            if (_feed != null) Destroy(_feed);
+        }
+
+        private bool HasFeed => _feed != null || _place != null;
 
         void Update()
         {
@@ -113,7 +132,7 @@ namespace EyeMaze
             float dt = _awayTime.DeltaTime();
             bool options = OptionsWindow.BlocksInput;
             // 게임 창을 벗어난 동안에도 장면을 멈춰 둔다. 볼 영상이 없는 장소는 멈추지 않고 보고까지 이어 간다.
-            bool hold = options || (_away && _place != null);
+            bool hold = options || (_away && HasFeed);
             // 장면이 덮고 있는 동안 뒤의 방과 컴퓨터가 반응하지 않게 매 프레임 입력을 막는다.
             if (!options) OptionsWindow.ConsumeEscape();
             if (hold != _paused)
@@ -125,7 +144,7 @@ namespace EyeMaze
             }
             if (hold) return;
             _time += dt;
-            if (_place != null && _phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds)) _skipped = true;
+            if (HasFeed && _phase != Phase.Return && _hint.ReadHold(dt, _skipHoldSeconds)) _skipped = true;
             if (_skipped && _phase != Phase.Darken && _phase != Phase.Return)
             {
                 StopSound();
@@ -139,9 +158,15 @@ namespace EyeMaze
                     if (_time >= _darkenSeconds) Enter(_skipped ? Phase.Return : Phase.Lead);
                     break;
                 case Phase.Lead:
-                    if (_time >= PlayingLead()) Enter(_place != null ? Phase.Show : Phase.Return);
+                    if (_time >= PlayingLead()) Enter(HasFeed ? Phase.Show : Phase.Return);
                     break;
                 case Phase.Show:
+                    if (_feed != null)
+                    {
+                        _feed.SetFloat("_Progress", Mathf.Clamp01(_time / _scanSeconds));
+                        if (_time >= _scanSeconds) Enter(Phase.Tail);
+                        break;
+                    }
                     ShowVideo();
                     // 장소마다 영상 길이가 달라 그 장소의 영상이 끝날 때까지 보인다.
                     if (_time >= _place.Video.length) Enter(Phase.Tail);
@@ -164,7 +189,7 @@ namespace EyeMaze
         {
             _awayTime.SetPaused(paused);
             // 게임 창을 벗어나면 영상이 멈추므로 돌아왔을 때 다시 튼다.
-            if (!paused && _phase == Phase.Show && !_paused) _player.Play();
+            if (!paused && _phase == Phase.Show && !_paused && _place != null) _player.Play();
         }
 
         void OnDisable()
@@ -184,11 +209,18 @@ namespace EyeMaze
         // 화면이 다 가려진 때를 알리는 covered 추가
         public void Play(string block, Action covered = null)
         {
-            _place = Array.Find(_places, p => p.Block == block);
+            _place = _feed == null ? Array.Find(_places, p => p.Block == block) : null;
             _covered = covered;
             _skipped = false;
             // 화면이 어두워지는 동안 영상을 미리 불러온다. 영상이 없는 장소는 짧아서 건너뛰기 안내도 띄우지 않는다.
-            if (_place != null)
+            if (_feed != null)
+            {
+                _feed.SetFloat("_Column", block[0] - 'A');
+                _feed.SetFloat("_Row", block[1] - '1');
+                _feed.SetFloat("_Progress", 0f);
+                _hint.Show();
+            }
+            else if (_place != null)
             {
                 _player.clip = _place.Video;
                 _letters.Load(_place.Letters);
@@ -224,8 +256,10 @@ namespace EyeMaze
             else if (next == Phase.Lead)
             {
                 // 소리 파일에 앞쪽 검은 화면의 시간이 들어 있어 여기서 시작해야 영상과 맞는다.
-                if (_place != null) GameSound.Play(_place.Sound);
+                if (_feed != null) GameSound.Play(SoundCue.ScopeReset);
+                else if (_place != null) GameSound.Play(_place.Sound);
             }
+            else if (next == Phase.Show && _feed != null) _screen.enabled = true;
             else if (next == Phase.Show)
             {
                 _player.externalReferenceTime = 0;
@@ -234,7 +268,7 @@ namespace EyeMaze
             else if (next == Phase.Tail) _screen.enabled = false;
             else if (next == Phase.Return)
             {
-                _player.Pause();
+                if (_place != null) _player.Pause();
                 _hint.gameObject.SetActive(false);
                 _returnFrom = _group.alpha;
                 GameSound.HushLoops(1f, _returnSeconds);
@@ -249,7 +283,7 @@ namespace EyeMaze
         {
             _paused = hold;
             if (_place != null) GameSound.Hold(_place.Sound, hold);
-            if (_phase != Phase.Show) return;
+            if (_phase != Phase.Show || _place == null) return;
             if (hold) _player.Pause();
             else _player.Play();
         }
@@ -273,7 +307,7 @@ namespace EyeMaze
             _group.alpha = 0f;
             _group.blocksRaycasts = false;
             _screen.enabled = false;
-            _player.Stop();
+            if (_place != null) _player.Stop();
         }
 
         /// <summary>

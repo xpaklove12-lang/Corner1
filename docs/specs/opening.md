@@ -1,8 +1,8 @@
 # 시작 독백
 
-접두어 `OPEN` · 다음 번호 `OPEN-29`
+접두어 `OPEN` · 다음 번호 `OPEN-30`
 
-주인공의 독백으로 이야기의 전제를 알린다. 필드 사이드뷰와 함께 없앤 첫 손님 입장 컷신(OPEN-02~04)과 접은 작업(OPEN-06, OPEN-07)은 아래 레거시에 남겨 두었다.
+제목 화면에서 새 게임과 이어하기를 나누고, 새 게임에서는 흰 공간에서 제2판독실로 도망치는 모습을 보여 준다.
 
 ## 흐름
 
@@ -10,8 +10,9 @@
 flowchart TD
     T[제목 화면 OPEN-11] -->|새 게임| Q{인트로가 있나 OPEN-28}
     Q -->|있음| I[인트로]
-    I --> N[사진 수사 Investigation]
-    Q -->|없음| N
+    I --> N[제2판독실 Investigation]
+    Q -->|별도 씬 없음| P[흰 공간 추격 OPEN-29]
+    P -->|두 번의 노크 또는 건너뛰기| N
     T -->|이어하기| N
     T -->|옵션 버튼| O[옵션 창 OPEN-13]
     O -->|닫기| T
@@ -36,9 +37,16 @@ flowchart TD
 
 제목 화면에서 새 게임을 누를 때만 수사실보다 먼저 인트로가 나온다. 게임을 켤 때, 이어하기를 누를 때, 게임 중에 제목 화면으로 돌아올 때는 나오지 않는다.
 
-- 지금은 정해진 인트로가 없어 새 게임을 누르면 바로 수사실로 간다.
-- 인트로는 제목 화면 설정의 인트로 칸에 씬 이름을 적어 넣는다. 칸이 비어 있거나 그 씬이 빌드에 없으면 바로 수사실로 간다.
+- 제목 화면 설정에 별도 인트로 씬을 지정하고 빌드에 넣으면 그 씬을 우선한다. 지금은 기존 제목 전환 화면에서 흰 공간 추격을 재생한다.
 - 크레딧에서 건너뛸 수 있는 동안 오른쪽 위에 아이콘과 그 아래 “Esc”가 보인다. Esc나 패드 B를 누르면 원이 시계 방향으로 차고, 1초를 채우면 건너뛴다. 중간에 놓으면 원이 비워진다.
+
+### 흰 공간에서의 추격 (OPEN-29)
+
+새 게임에서 검은 형체를 피해 흰 공간에 놓인 방문으로 뛰어든다. 플레이어가 이동을 조작하지 않는 1인칭 연출이다.
+
+- 제목 버튼을 잠그고 판독실을 미리 불러온다. 문이 닫힌 뒤 노크가 두 번 들리고 화면이 어두워지면 입장한다.
+- Esc 또는 패드 B를 1초간 누르면 건너뛴다. 건너뛰거나 정상 종료하면 커서와 화면을 복원하고 추격 소리를 끈다.
+- 이어하기와 두 번째 이후의 판독에는 재생하지 않는다.
 
 ### 제목 화면의 옵션 창 (OPEN-13)
 
@@ -183,6 +191,7 @@ OPEN-16에서 FacilityEnd 씬과 `ReturnToTitle`을 지우며 없앴다. 모니�
 | OPEN-01 | `OpeningMonologue` |
 | OPEN-11 | `GameInputManager.SubmitTitleSelection`, `TitleScreen.StartGame`, `TitleScreen.ResetProgress`, `Title` 씬 |
 | OPEN-28 | `TitleScreen.NewGameScene`, `TitleScreen.LeaveTitle`, 건너뛰기 `IntroSkip`, `SkipIndicator.ReadHold` |
+| OPEN-29 | `FoundationIntro.TryPlay`, `TitleScreen.Update` |
 | OPEN-13 | `GameInputManager.BackPressed`, `OptionsWindow`, `VolumeOption`, `TitleScreen.OpenOptions`, `Scrollbar.prefab` |
 | OPEN-05 | `GameFlowUI.UpdateAdvanceMark` |
 | OPEN-08 | `OpeningMonologue.PlaceMarkAtTextEnd`, `OpeningMonologue.Pressed`, `Typewriter` |

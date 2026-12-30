@@ -27,11 +27,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "현장팀이 대기 중입니다.\n{0}에 출동시킬까요?"
+    m_Localized: "\uD68C\uC218\uAE30 \uC5F0\uACB0 \uC644\uB8CC.\n{0} \uC218\uC0C9\uC744 \uC2DC\uC791\uD560\uAE4C\uC694?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "{0}에 수사팀을 보내 주세요."
+    m_Localized: "{0}\uC5D0 \uD68C\uC218\uAE30\uB97C \uBCF4\uB0C5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -39,15 +39,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049875
-    m_Localized: "\uC218\uC0AC\uD300 \uD30C\uACAC"
+    m_Localized: "\uD68C\uC218\uAE30 \uBCF4\uB0B4\uAE30"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049876
-    m_Localized: "\uC0AC\uAC74 02-0111     /     \uD604\uC7A5 \uCD9C\uB3D9 \uD611\uC758"
+    m_Localized: "\uD68C\uC218\uAE30 \uC81C\uC5B4     /     \uC218\uC0C9 \uC694\uCCAD"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}\uC5D0\uC11C \uC2DC\uC2E0\uC744 \uCC3E\uC558\uC2B5\uB2C8\uB2E4.\n\uBE44\uB2D0\uC5D0 \uC2F8\uC5EC \uC548 \uC4F0\uB294 \uAD6C\uC11D\uC5D0 \uC228\uACA8\uC838 \uC788\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC2DC\uC2E0\uC5D0\uB294 \uB450 \uB208\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.\n\uAC10\uC2DD\uBC18\uC774 \uD604\uC7AC \uC2DC\uC2E0 \uAC80\uC548\uC744 \uB9C8\uCCE4\uC73C\uB2C8 \uACE7 \uC815\uBCF4\uB97C \uBCF4\uB0BC \uAC81\uB2C8\uB2E4."
+    m_Localized: "{0}\uC5D0\uC11C \uC2DC\uC2E0\uC744 \uBC1C\uACAC\uD588\uC2B5\uB2C8\uB2E4.\n\uC8FC\uBCC0\uC758 \uBB3C\uD488\uC744 \uD68C\uC218\uD569\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -55,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0} 수색을 마쳤습니다.\n구석까지 확인했지만 시신은 없었습니다.\n사진을 다시 봐 주십시오."
+    m_Localized: "{0} \uC218\uC0C9 \uC644\uB8CC.\n\uC2DC\uC2E0\uC774 \uC5C6\uC2B5\uB2C8\uB2E4. \uC0AC\uC9C4\uACFC \uB3C4\uBA74\uC744 \uB2E4\uC2DC \uB300\uC870\uD558\uC2ED\uC2DC\uC624."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
@@ -67,8 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "\uADFC\uAC70 \uC5C6\uB294 \uCD9C\uB3D9\uC774 \uB450 \uBC88\uC785\uB2C8\uB2E4.\n\uC774
-      \uC0AC\uAC74\uC5D0\uC11C \uC190\uC744 \uB5BC\uC2ED\uC2DC\uC624."
+    m_Localized: "\uD68C\uC218\uAE30 \uBC30\uD130\uB9AC\uAC00 \uC18C\uC9C4\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC218\uC0C9 \uC804 \uAE30\uB85D\uC73C\uB85C \uB3CC\uC544\uAC11\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
@@ -88,11 +87,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "\uD604\uC7A5 \uBCF4\uACE0\uB97C \uAE30\uB2E4\uB9AC\uB294 \uC911\uC785\uB2C8\uB2E4."
+    m_Localized: "\uD68C\uC218\uAE30 \uC601\uC0C1\uC744 \uC5F0\uACB0\uD558\uB294 \uC911\uC785\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704
-    m_Localized: "\uCD9C\uB3D9 \uC911"
+    m_Localized: "\uC774\uB3D9 \uC911"
     m_Metadata:
       m_Items: []
   - m_Id: 439656657612800

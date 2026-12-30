@@ -53,8 +53,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855495
-    m_Localized: "\uD310\uB3C5 \uC644\uB8CC   /   \uC218\uC0AC \uC0AC\uC9C4 \uC5F4\uB78C
-      \uAC00\uB2A5"
+    m_Localized: "\uD310\uB3C5 \uC644\uB8CC   /   \uAE30\uC5B5 \uC0AC\uC9C4 \uC5F4\uB78C \uAC00\uB2A5"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855496
@@ -62,20 +61,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855497
-    m_Localized: "\uC218\uC2E0 \uC644\uB8CC   /   \uC218\uC0AC \uC0AC\uC9C4\uC5D0
-      \uC790\uB3D9 \uC800\uC7A5\uB428"
+    m_Localized: "\uC218\uC2E0 \uC644\uB8CC   /   \uAE30\uC5B5 \uC0AC\uC9C4\uC5D0 \uC800\uC7A5\uB428"
     m_Metadata:
       m_Items: []
   - m_Id: 4090855499
-    m_Localized: "\uC774\uC815\uC6B0"
+    m_Localized: "\uD68C\uC218\uAE30"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049728
-    m_Localized: "\uD55C\uC11C\uC9C4"
+    m_Localized: "\uAC10\uC2DD\uC2E4"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049734
-    m_Localized: "\uACBD\uCC30 \uB0B4\uBD80\uB9DD\uC5D0 \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4."
+    m_Localized: "\uC7AC\uB2E8 \uBE44\uC0C1\uB9DD\uC5D0 \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049735
@@ -115,15 +113,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049784
-    m_Localized: "\uC218\uC0AC \uC0AC\uC9C4"
+    m_Localized: "\uAE30\uC5B5 \uC0AC\uC9C4"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049786
-    m_Localized: "\uC218\uC0AC \uC0AC\uC9C4  /  \uC5F4\uB78C"
+    m_Localized: "\uAE30\uC5B5 \uC0AC\uC9C4  /  \uC5F4\uB78C"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049790
-    m_Localized: "\uC9C0\uB3C4 \uB300\uC870  [Enter]"
+    m_Localized: "\uB3C4\uBA74 \uB300\uC870  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049792
@@ -131,11 +129,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049843
-    m_Localized: "남은 출동  <b>{4}회</b><pos=147><b>{3}</b>"
+    m_Localized: "\uB0A8\uC740 \uC218\uC0C9  <b>{4}\uD68C</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049844
-    m_Localized: "남은 출동  <b>{4}회</b><pos=147><b>{3}</b>"
+    m_Localized: "\uB0A8\uC740 \uC218\uC0C9  <b>{4}\uD68C</b><pos=147><b>{3}</b>"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049846
@@ -147,7 +145,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049855
-    m_Localized: "\uC218\uC0AC\uD300 \uD30C\uACAC  [Enter]"
+    m_Localized: "\uD68C\uC218\uAE30 \uBCF4\uB0B4\uAE30  [Enter]"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619533
@@ -155,15 +153,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049878
-    m_Localized: "02-0111_\uC811\uC218\uAE30\uB85D.txt"
+    m_Localized: "\uC57C\uAC04_\uAE30\uB85D.txt"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049880
-    m_Localized: "\uAC15\uC5F0\uC218 \uB2D8\uC774 \uB300\uD654\uB97C \uC694\uCCAD\uD588\uC2B5\uB2C8\uB2E4."
+    m_Localized: "\uC81C2\uD310\uB3C5\uC2E4\uC5D0 \uBE44\uC0C1 \uC5F0\uB77D\uC774 \uB3C4\uCC29\uD588\uC2B5\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049881
-    m_Localized: "\uAC15\uC5F0\uC218 \uB2D8\uC774 \uC785\uB825 \uC911\uC785\uB2C8\uB2E4..."
+    m_Localized: "\uAE30\uB85D\uC744 \uBD88\uB7EC\uC624\uB294 \uC911\uC785\uB2C8\uB2E4\u2026"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049883
@@ -177,11 +175,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049980
-    m_Localized: "\uD654\uBD09\uB3D9 \uAD00\uD560\uB3C4    /    \uC9C0\uB3C4\uB97C \uB20C\uB7EC \uB300\uC870"
+    m_Localized: "\uC9C0\uD558\uB3D9 \uD3C9\uBA74\uB3C4    /    \uB3C4\uBA74\uC744 \uB20C\uB7EC \uB300\uC870"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049982
-    m_Localized: "\uD654\uBD09\uB3D9 \uAD00\uD560\uB3C4    /    \uD6C4\uBCF4 \uB300\uC870"
+    m_Localized: "\uC9C0\uD558\uB3D9 \uD3C9\uBA74\uB3C4    /    \uD6C4\uBCF4 \uB300\uC870"
     m_Metadata:
       m_Items: []
   - m_Id: 10220912619522
@@ -202,7 +200,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 247266474307584
-    m_Localized: "{0} \uB2D8\uC758 \uB9D0"
+    m_Localized: "{0} \uC218\uC2E0"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000004
@@ -219,6 +217,150 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 372681440342016
     m_Localized: "\uD310\uB3C5 \uC2DC\uC791  [Enter]"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000001
+    m_Localized: "퇴실 신청서   /   본인 확인"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000002
+    m_Localized: "<b>손목의 출입띠</b>    흠집 옆에 사번 끝 두 자리, 17만 남았다.\n제2판독실 당직은 한 명. 내가 도시락을 받은 뒤 공지가 나갈 때까지 출입 기록이 없다.\n공지에는 이 방의 단말에서 야간 통제관이나 직무 대행자만 찍을 수 있는 직인이 있다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000003
+    m_Localized: "<b>당시 내 이름과 소속, 직책이 적힌 줄을 고른다.</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000004
+    m_Localized: "윤해원     /     17     /     기억연구실     /     판독원"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000005
+    m_Localized: "이수현     /     42     /     시설통제실     /     야간 통제관"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000006
+    m_Localized: "한재영     /     17     /     기억연구실     /     야간 통제관 직무 대행"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000007
+    m_Localized: "<b>불일치</b>    판독원에게는 직인 권한이 없다. 다시 고른다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000008
+    m_Localized: "<b>불일치</b>    손목에 남은 두 자리와 다르다. 다시 고른다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000009
+    m_Localized: "제2판독실   /   내 발신함"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000010
+    m_Localized: "<b>재단 야간 근무자 공지</b>\n발신    한재영   /   기억연구실   /   야간 통제관 직무 대행\n\n제2판독실 근무자는 문밖에서 두 번 노크가 들리더라도 한 번으로 답하지 마십시오.\n검은 형체가 사람의 신호를 따라 합니다.\n\n도윤 씨가 도시락을 들고 두 번 두드리면, 나는 늘 한 번으로 답했다.\n그렇게 답하지 말라고 쓴 사람이 나였다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000011
+    m_Localized: "세 사람의 마지막 기록 열기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000012
+    m_Localized: "재단 사고 기록   /   지하동"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000013
+    m_Localized: "<b>인계실   /   이도윤</b>    도윤 씨가 레일 사이로 손을 뻗어 문 손잡이를 당겼다.\n내가 통로를 빠져나가는 46초 동안 한 번도 손을 놓지 않았다.\n\n<b>비상 전원실   /   서유진</b>    전환 레버에서 손을 떼면 판독실 전원이 끊긴다.\n절연 장갑이 타들어 가는데도 유진 씨는 손을 놓지 않았다.\n\n<b>보안 관제실   /   강태오</b>    화면 속 내가 문 안으로 들어오자 태오 씨가 차단문을 내렸다.\n검은 형체와 함께, 자기 자신도 제2판독실 밖에 남겨 두고."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000014
+    m_Localized: "사고 구역 생존 기록 확인"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000015
+    m_Localized: "<b>사망    이도윤 · 서유진 · 강태오</b>\n<b>사고 구역 생존자    1명    /    한재영</b>\n\n사고가 나던 밤, 지하동의 복도가 발밑에서부터 하얗게 지워졌다.\n흰 공간을 달리는 동안 방금 나를 불러 준 세 사람의 이름이 사라졌다. 내 이름도.\n\n그들이 내게 열어 준 길을, 나는 그들의 눈을 빌려서야 기억해 냈다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000016
+    m_Localized: "지상 대피소로 퇴실 신청"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000017
+    m_Localized: "제2판독실   /   출입문"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000018
+    m_Localized: "<b>퇴실 승인    한재영</b>\n\n철컥. 잠금이 풀린다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000019
+    m_Localized: "<b>똑.</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000020
+    m_Localized: "도윤 씨가 늘 그랬듯이, 문밖에서 내 대답을 기다린다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000021
+    m_Localized: "한 번 두드려 답한다"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000022
+    m_Localized: "숨을 죽이고 기다린다"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000023
+    m_Localized: "퇴실 기록   /   응답"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000024
+    m_Localized: "<b>똑.</b>\n\n손을 떼기도 전에 문이 열린다. 검은 손이 내 손등을 덮는다.\n복도가 다시 하얘진다. 손목의 두 자리마저 지워진다.\n\n지상 대피소의 문 앞에서 검은 형체가 두 번 두드린다.\n안에서 누군가 한 번 답한다.\n\n<b>지상 도착    0명</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000025
+    m_Localized: "퇴실 기록   /   침묵"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000026
+    m_Localized: "한참 뒤, 물을 밟는 소리가 멀어진다. 마른 바닥에 검은 발자국만 남았다.\n문을 열자 지상 대피소의 불빛이 보인다.\n\n도착 명부에 내 이름을 쓴다. 그 아래에 세 줄을 더 쓴다.\n이도윤. 서유진. 강태오.\n\n이번에는 아무도 잊지 않았다.\n\n<b>지상 도착    1명    /    한재영</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000027
+    m_Localized: "제목 화면으로 돌아가기"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000028
+    m_Localized: "사고 경위   /   비상 전원실   /   서유진"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000029
+    m_Localized: "<b>마지막 기억</b>    붉은 등이 켜졌다. 축전지로 전원을 넘길 때만 켜지는 등이다.\n<b>검안 기록</b>    손바닥과 절연 장갑 안쪽에 같은 모양의 화상 자국이 있다.\n<b>설비 기록</b>    제2판독실에 전기가 돌아오기 직전, 전환기에 과전류가 흘렀다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000030
+    m_Localized: "<b>서유진은 무엇을 하다가 어떻게 숨졌을까?</b>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000031
+    m_Localized: "예비 퓨즈를 끼우다가 감전됐다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000032
+    m_Localized: "수동 전환 레버를 붙들고 전원을 넘기다가 감전됐다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000033
+    m_Localized: "레버에서 손을 뗐다가 튕겨 나온 손잡이에 맞아 숨졌다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000034
+    m_Localized: "<b>다시 대조</b>    퓨즈의 선은 멀쩡했다. 장갑 끝이 녹아붙은 곳은 전환 레버다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000035
+    m_Localized: "<b>다시 대조</b>    충격만으로는 장갑 안쪽의 화상을 설명할 수 없다. 과전류가 흐른 시각을 보자."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672660300000036
+    m_Localized: "유진 씨가 끝까지 지켜 준 불빛 아래서, 나는 다음 눈을 기다린다."
     m_Metadata:
       m_Items: []
   references:

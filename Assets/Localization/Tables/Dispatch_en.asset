@@ -27,13 +27,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: 'The team is ready.
-
-      Send them to {0}?'
+    m_Localized: "Unit online.\nSearch {0}?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send the search team to {0}."
+    m_Localized: "Send the unit to {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -41,15 +39,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049875
-    m_Localized: Dispatch
+    m_Localized: "Send unit"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049876
-    m_Localized: 02-0111 / Dispatch
+    m_Localized: "Recovery control   /   Search request"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Body found at {0}.\nIt was wrapped in plastic and hidden in an unused corner.\nBoth eyes are missing from the body.\nForensics just finished the examination. The findings will follow shortly."
+    m_Localized: "Body located at {0}.\nCollecting nearby items."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
@@ -57,7 +55,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "We searched {0}.\nWe checked every corner. No body.\nPlease review the photos."
+    m_Localized: "Search complete at {0}.\nNo body. Check the photos against the plan."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
@@ -69,9 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: 'Two false leads.
-
-      You''re off the case.'
+    m_Localized: "Recovery unit battery depleted.\nRestoring the last search checkpoint."
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -91,11 +87,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: Waiting for the field report.
+    m_Localized: "Connecting to the recovery camera."
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704
-    m_Localized: Dispatched
+    m_Localized: "In transit"
     m_Metadata:
       m_Items: []
   - m_Id: 439656657612800

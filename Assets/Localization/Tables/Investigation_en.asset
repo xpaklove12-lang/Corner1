@@ -23,7 +23,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049899
-    m_Localized: Search using photos and forensic findings.
+    m_Localized: "Use the pictures and recovered items to identify the staff member."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049900
@@ -54,10 +54,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
-    m_Localized: 'Reply to Kang Yeonsu in Messenger
-
-      and finish the handover
-      to search.'
+    m_Localized: "Check your messages and connect the lens\nto access personnel records."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049906
@@ -165,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050022
-    m_Localized: Job
+    m_Localized: "Unit"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050026
@@ -173,7 +170,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095050029
-    m_Localized: Missing persons
+    m_Localized: "Staff files"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050033
@@ -229,7 +226,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000000
-    m_Localized: Look up jobs
+    m_Localized: "Find units"
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000001
@@ -263,7 +260,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 330549107781632
-    m_Localized: dddd, MMMM d, yyyy
+    m_Localized: "'READING ROOM 02    /    'MMM dd"
     m_Metadata:
       m_Items: []
   - m_Id: 211649682059264
@@ -271,11 +268,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196608
-    m_Localized: Looking up missing persons list
+    m_Localized: "Checking duty roster"
     m_Metadata:
       m_Items: []
   - m_Id: 211649728196609
-    m_Localized: 'Lookup complete: {0} jobs'
+    m_Localized: "Units found  {0}"
     m_Metadata:
       m_Items: []
   - m_Id: 1660362795364352

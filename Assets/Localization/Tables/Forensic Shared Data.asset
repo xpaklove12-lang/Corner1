@@ -55,6 +55,74 @@ MonoBehaviour:
     m_Key: day4.case.autopsy.body
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000000012
+    m_Key: foundation.common.forensic.file
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000013
+    m_Key: foundation.common.forensic.notice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001039
+    m_Key: foundation.01.forensic.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001040
+    m_Key: foundation.01.forensic.fact1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001041
+    m_Key: foundation.01.forensic.fact2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001042
+    m_Key: foundation.01.forensic.fact3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001043
+    m_Key: foundation.01.forensic.fact4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002039
+    m_Key: foundation.02.forensic.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002040
+    m_Key: foundation.02.forensic.fact1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002041
+    m_Key: foundation.02.forensic.fact2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002042
+    m_Key: foundation.02.forensic.fact3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002043
+    m_Key: foundation.02.forensic.fact4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003039
+    m_Key: foundation.03.forensic.body
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003040
+    m_Key: foundation.03.forensic.fact1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003041
+    m_Key: foundation.03.forensic.fact2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003042
+    m_Key: foundation.03.forensic.fact3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003043
+    m_Key: foundation.03.forensic.fact4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

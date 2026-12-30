@@ -96,6 +96,74 @@ MonoBehaviour:
       No scars or tattoos\n      No other marks on neck"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000000012
+    m_Localized: "Examination.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000013
+    m_Localized: "Examination report attached.\nThe recovered items will follow shortly."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001039
+    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nDeep pressure marks on the right fingers. The body was dragged in the direction the door closes.\nDry clothes and floor. No water pipe has ever served this room.\nCause   Unknown. Drowning unconfirmed."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001040
+    m_Localized: "Male, 30s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001041
+    m_Localized: "Pressure marks on right hand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001042
+    m_Localized: "Dry clothes and floor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001043
+    m_Localized: "Cause unknown"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002039
+    m_Localized: "F-02 \u00B7 Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nMatching burns on the palm and inside the glove. The switch cover melted.\nCause   Check against system logs\nReading Room 2 regained power just after the surge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002040
+    m_Localized: "Female, 30s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002041
+    m_Localized: "Burn to palm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002042
+    m_Localized: "Fused glove"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002043
+    m_Localized: "Switch surge"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003039
+    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nFinger on the isolation switch for Reading Room 2. No obvious injuries.\nCause   Unknown\nJust after the barrier closed, the control room feed went white. Only the reading room feed remained."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003040
+    m_Localized: "Male, 40s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003041
+    m_Localized: "No obvious injuries"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003042
+    m_Localized: "Hand on isolation switch"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003043
+    m_Localized: "Cause unknown"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

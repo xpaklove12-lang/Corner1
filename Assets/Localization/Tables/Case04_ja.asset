@@ -585,6 +585,238 @@ MonoBehaviour:
     m_Localized: "\u30A6\u30FB\u30D3\u30E7\u30F3\u30C1\u30E3\u30F3"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000003000
+    m_Localized: "F-02の身元を確認。電力班当直技師ソ・ユジン。\n手動レバーを引き続けて第２判読室の電源を復旧させました。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003001
+    m_Localized: "弁当を受け取った人の入館バンドに、私のものと同じ傷があります。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003002
+    m_Localized: "ソ・ユジンの日誌によると事故当夜、第２判読室の勤務者は1人。\nいつも通り、外の二度のノックに中から一度応じています。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003003
+    m_Localized: "なぜ私を追ってきたものがその合図を知っていたんでしょう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003004
+    m_Localized: "最後の目には第２判読室が隔離された瞬間が記録されています。\n同時刻に外からの呼び出しが続きましたが、入館バンドは検出されていません。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003005
+    m_Localized: "誰がこの部屋を閉鎖したのか確認します。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003006
+    m_Localized: "記録レンズF-03を送ります。\n最後の同僚の身元が分かり次第、退室者照会を再開します。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003007
+    m_Localized: "記録レンズ F-03.opt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003008
+    m_Localized: "三番目の眼"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003009
+    m_Localized: "記録保管室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003010
+    m_Localized: "ソ・ユジンの当直日誌"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003011
+    m_Localized: "第２判読室の夜勤は1人。イ班長が弁当を渡した。\n二度のノックに一度の返事。呼び鈴が使えた頃から二人はそうしていた。\n\n弁当を受け取る手首のバンドに長い傷があった。明日交換してあげよう。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003012
+    m_Localized: "中央区画・映像配線\n第２判読室前の廊下映像は複数の監視画面に送られる。遮断扉を直接見渡せる詰所は金網の内側にある。\n\n隔離後も生映像が届くか確認すること。\n夜間通達に公印を押し発令できるのは夜間統制官とその職務代行者のみ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003013
+    m_Localized: "消えない画面"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003014
+    m_Localized: "監視モニターが何台も同時に点灯している。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003015
+    m_Localized: "モニターごとに別の廊下が映る。一つずつ画面が白くなっていく。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003016
+    m_Localized: "中央監視網を照合中"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003017
+    m_Localized: "金網の向こう"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003018
+    m_Localized: "細かい金網の向こうで遮断扉が下りる。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003019
+    m_Localized: "金網の向こうに重い扉が見える。床に着いた瞬間、二度ノックが聞こえた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003020
+    m_Localized: "隔離区画を照合中"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003021
+    m_Localized: "画面の中の廊下"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003022
+    m_Localized: "白い廊下に黒い人影が立っている。\nコン、コン。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003023
+    m_Localized: "第２判読室前の生映像。白い廊下に黒い人影が立つ。手を上げるとスピーカーから二度、背後からも二度ノックが響く。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003024
+    m_Localized: "第２判読室映像の受信先"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003025
+    m_Localized: "保安管制室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003026
+    m_Localized: "\u591C\u9593\u30012\u540D / \u91D1\u7DB2\u306E\u5411\u3053\u3046\u306B\u906E\u65AD\u6249\u3002\u8907\u6570\u753B\u9762\u3067\u5224\u8AAD\u5BA4\u524D\u3092\u751F\u4E2D\u7D99\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003027
+    m_Localized: "入退室審査室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003028
+    m_Localized: "常時、1名／金網越しに遮断扉。判読室前の生映像を映す画面1台のみ。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003029
+    m_Localized: "夜間警備室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003030
+    m_Localized: "夜間、2名／遮断扉の前は強化ガラス。監視画面4台で判読室前を生中継。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003031
+    m_Localized: "映像記録室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003032
+    m_Localized: "常時、1名／金網越しに遮断扉。画面8台は前日の録画だけを再生。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003033
+    m_Localized: "隔離詰所"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003034
+    m_Localized: "夜間、1名／金網越しに遮断扉。監視画面3台とも地上出口専用。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003035
+    m_Localized: "防災指令室"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003036
+    m_Localized: "常時、2名／監視画面5台で判読室前を生中継。窓のない防火壁。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003037
+    m_Localized: "{0}の隔離操作盤で遺体を発見。第２判読室は閉鎖されています。\n扉の外は無人です。二度ずつノックだけが続いています。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003038
+    m_Localized: "保安管制室で第２判読室を隔離。外の人影は人間の合図をまねていた。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003044
+    m_Localized: "無線機"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003045
+    m_Localized: "送信ボタンが押されたまま。最後の録音は二度のノックの繰り返し。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003046
+    m_Localized: "\u80CC\u9762\u306E\u8868\u793A\u306FS-3\u3002\u4FDD\u5B89\u73ED\u5C02\u7528\u306E\u5468\u6CE2\u6570\u306B\u56FA\u5B9A\u3055\u308C\u3066\u3044\u308B\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003047
+    m_Localized: "夜間通達"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003048
+    m_Localized: "「第２判読室の勤務者は、外から二度ノックが聞こえても一度のノックで応じないこと」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003049
+    m_Localized: "原本配布は各班の夜間班長のみ。発信元は第２判読室。氏名はにじんでいるが夜間統制官の公印が残る。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003050
+    m_Localized: "入退室記録・第２判読室\n弁当受渡時、室内に1人。通達発令まで出入りなし。発信は室内端末からのみ。\n弁当を受け取った人が夜間統制官の公印を使った。<page>最後の無線\n「廊下にイ班長はいません。あれがノックをまねています。二度聞こえても一度で返さないで。今からそちらを隔離します」"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003051
+    m_Localized: "保安班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003052
+    m_Localized: "防災班"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003053
+    m_Localized: "夜間班長"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003054
+    m_Localized: "夜間班員"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003055
+    m_Localized: "ユン・ジヌ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003056
+    m_Localized: "防災班の夜間責任者。夜間通達の原本を受領。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003057
+    m_Localized: "ハン・サンミン"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003058
+    m_Localized: "保安区域を巡回。班長から無線指示を受ける。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003059
+    m_Localized: "チョ・ドンヒョク"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003060
+    m_Localized: "防災設備を点検。通達の写しを掲示。"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003061
+    m_Localized: "カン・テオ"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003062
+    m_Localized: "保安無線網の夜間責任者。隔離命令と通達原本を受領。"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

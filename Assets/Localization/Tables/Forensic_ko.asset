@@ -97,6 +97,74 @@ MonoBehaviour:
       \uC5C6\uC74C\n      \uBAA9\uC5D0 \uB2E4\uB978 \uD754\uC801 \uC5C6\uC74C"
     m_Metadata:
       m_Items: []
+  - m_Id: 719890000000012
+    m_Localized: "검안 정보.txt"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000000013
+    m_Localized: "검안 정보를 전송합니다.\n회수물은 정리되는 대로 보내겠습니다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001039
+    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n오른손 손가락에 깊은 압박 자국. 문이 닫히는 쪽으로 몸이 끌렸다.\n옷과 바닥은 말라 있다. 개소 이래 이 방에 급수관을 설치한 적이 없다.\n사인   미상 · 익사 여부 확인 불가"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001040
+    m_Localized: "남성 · 30대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001041
+    m_Localized: "오른손에 압박 자국"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001042
+    m_Localized: "마른 옷과 바닥"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000001043
+    m_Localized: "사인 미상"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002039
+    m_Localized: "F-02 \u00B7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4   \uC5EC\uC131 \u00B7 30\uB300 \uCD94\uC815\n\uC190\uBC14\uB2E5\uACFC \uC7A5\uAC11 \uC548\uCABD\uC5D0 \uAC19\uC740 \uBAA8\uC591\uC758 \uD654\uC0C1. \uC804\uD658\uAE30 \uB36E\uAC1C\uAC00 \uB179\uC544\uB0B4\uB838\uB2E4.\n\uC0AC\uC778   \uC124\uBE44 \uAE30\uB85D\uACFC \uB300\uC870 \uD544\uC694\n\uACFC\uC804\uB958\uAC00 \uAE30\uB85D\uB41C \uC9C1\uD6C4 \uC81C2\uD310\uB3C5\uC2E4 \uC804\uC6D0\uC774 \uBCF5\uAD6C\uB410\uB2E4."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002040
+    m_Localized: "여성 · 30대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002041
+    m_Localized: "손바닥 화상"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002042
+    m_Localized: "녹아붙은 장갑"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000002043
+    m_Localized: "\uC804\uD658\uAE30 \uACFC\uC804\uB958"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003039
+    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n손가락이 제2판독실 격리 스위치를 누르고 있다. 뚜렷한 외상은 없다.\n사인   미상\n차단문 폐쇄 직후 관제실 영상이 하얗게 지워졌다. 판독실 쪽 화면만 남았다."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003040
+    m_Localized: "남성 · 40대"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003041
+    m_Localized: "뚜렷한 외상 없음"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003042
+    m_Localized: "격리 스위치 위의 손"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 719890000003043
+    m_Localized: "사인 미상"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
