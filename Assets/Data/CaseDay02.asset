@@ -604,6 +604,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _redMessage:
+    m_TableReference:
+      m_TableCollectionName: GUID:4f41a4536f374bdfa76f018acc6505df
+    m_TableEntryReference:
+      m_KeyId: 613000000000205
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _plates: 3
   _instructions:
   - m_TableReference:

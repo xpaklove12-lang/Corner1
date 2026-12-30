@@ -90,6 +90,16 @@ namespace EyeMaze
         internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
+        /// <summary>지금 보는 눈의 마지막 사진 뒤에 보일 붉은 글을 현재 언어로 돌려주는 메서드. 이 눈에 글이 없으면 null이다</summary>
+        internal System.Func<string> RedMessage
+        {
+            get
+            {
+                CaseDay day = Day;
+                int misses = _calendar.MissesYesterday;
+                return day.HasRedMessage ? () => day.RedMessageFor(misses) : null;
+            }
+        }
         // 어둠에서 드러나는 때부터 사진 창을 보고 있는지 알려 주는 프로퍼티 추가
         internal bool PhotoInView => (_glimpse.Revealing || !_glimpse.IsPlaying) && _desktop.ViewingPhotos;
         internal bool Reading => Now.View != View.Closed;
@@ -113,7 +123,7 @@ namespace EyeMaze
             if (_desktop.AtDesk)
             {
                 // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
-                if (_glimpse.IsPlaying) return;
+                if (_glimpse.IsPlaying || _glimpse.MessageWaiting) return;
                 if (GameInputManager.TogglePhotosPressed || (Reading && GameInputManager.TryConsumeConfirm()))
                     OpenResult();
                 return;
@@ -359,6 +369,7 @@ namespace EyeMaze
             else
             {
                 Trip.Misses++;
+                _calendar.CountMisses(1);
                 _search.MarkSearched();
             }
             _search.Reload();
@@ -383,6 +394,7 @@ namespace EyeMaze
             bool restart = AttemptsLeft <= 0;
             if (restart)
             {
+                _calendar.CountMisses(-Trip.Misses);
                 Trip.Misses = 0;
                 Trip.Clock = Trip.ReportedFrom;
                 Trip.ReportedFrom = null;

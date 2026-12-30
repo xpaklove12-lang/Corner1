@@ -16,6 +16,9 @@ namespace EyeMaze
         private static int _today = NOT_STARTED;
         // 오늘 맡은 눈 가운데 지금 보는 눈의 번호.
         private static int _case;
+        // 오늘 헛걸음한 횟수와 전날의 횟수.
+        private static int _misses;
+        private static int _missesYesterday;
 
         [Header("날짜 순서")]
         [SerializeField] private CaseDay[] _days = new CaseDay[0];
@@ -36,6 +39,8 @@ namespace EyeMaze
         internal int CaseIndex => _case;
         internal int CaseCount => Today.Others.Length + 1;
         internal bool SharedMap => Today.SharedMap;
+        /// <summary>전날 헛걸음한 횟수. 첫날이거나 알 수 없으면 0이다</summary>
+        internal int MissesYesterday => _missesYesterday;
         internal bool HasNext => OnTrial || Index + 1 < _days.Length;
 
         /// <summary>지금 보는 사건이 바뀌면 알린다.</summary>
@@ -46,30 +51,36 @@ namespace EyeMaze
         private static void ResetStatics()
         {
             _today = NOT_STARTED;
-            _case = 0;
+            _case = _misses = _missesYesterday = 0;
         }
 
-        /// <summary>새 게임을 시작할 때 오늘을 1일차로 되돌린다.</summary>
-        internal static void ResetForNewGame() => _today = _case = 0;
+        /// <summary>새 게임을 시작할 때 오늘을 1일차로 되돌리고 헛걸음한 횟수를 지운다.</summary>
+        internal static void ResetForNewGame() => _today = _case = _misses = _missesYesterday = 0;
 
         /// <summary>
         /// 저장된 날을 오늘로 삼고 첫 사건부터 보게 한다. 저장이 없으면 아무것도 바꾸지 않는다.
-        /// 저장 파일을 사용하며, _today와 _case를 바꾼다.
+        /// 저장 파일을 사용하며, _today와 _case, 헛걸음한 횟수를 바꾼다.
         /// </summary>
         internal static void ContinueSaved()
         {
-            if (!CaseSave.TryLoad(out int day)) return;
+            if (!CaseSave.TryLoad(out int day, out int misses)) return;
             _today = day;
-            _case = 0;
+            _case = _misses = 0;
+            _missesYesterday = misses;
         }
 
-        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날을 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
+        /// <summary>오늘 헛걸음한 횟수에 change를 더한다. 수사를 다시 하면 음수로 되돌린다.</summary>
+        internal void CountMisses(int change) => _misses += change;
+
+        /// <summary>오늘을 다음 날로 넘기고 첫 사건부터 보게 한다. 넘어간 날과 오늘 헛걸음한 횟수를 저장하되, 시험 삼아 연 날에서 넘어가면 저장하지 않는다.</summary>
         internal void Advance()
         {
             bool trial = OnTrial;
             _today = trial ? 0 : Index + 1;
             _case = 0;
-            if (!trial) CaseSave.Store(_today);
+            _missesYesterday = trial ? 0 : _misses;
+            _misses = 0;
+            if (!trial) CaseSave.Store(_today, _missesYesterday);
         }
 
         /// <summary>오늘 맡은 순서 index의 사건을 반환한다.</summary>

@@ -205,6 +205,12 @@ namespace EyeMaze
         [SerializeField, Min(1)] private int _groups = 1;
         [SerializeField] private Frame[] _frames;
 
+        [Header("눈 안의 붉은 글")]
+        [Tooltip("이 눈의 마지막 사진을 받은 뒤 눈 안에 떠오르는 글. 비우면 나오지 않는다")]
+        [SerializeField] private LocalizedString _redMessage = new LocalizedString();
+        [Tooltip("전날 헛걸음을 했을 때 대신 나오는 글. {0}에 헛걸음한 횟수가 들어간다. 비우면 늘 위의 글이 나온다")]
+        [SerializeField] private LocalizedString _redMessageMissed = new LocalizedString();
+
         [Header("소지품")]
         [Tooltip("검안 정보를 읽은 뒤에 받는 물건. 비우면 소지품이 없는 날이다")]
         [SerializeField] private Belonging[] _belongings = new Belonging[0];
@@ -244,6 +250,13 @@ namespace EyeMaze
         internal LocalizedString[] Answers => _answers;
         internal Exchange[] ReadingTalk => _readingTalk;
         internal LocalizedString ReadingLine => _readingLine;
+        internal bool HasRedMessage => !_redMessage.IsEmpty;
+
+        /// <summary>전날 헛걸음한 횟수 misses에 맞는 붉은 글을 현재 언어로 반환한다.</summary>
+        internal string RedMessageFor(int misses) => misses > 0 && !_redMessageMissed.IsEmpty
+            ? string.Format(_redMessageMissed.GetLocalizedString(), misses)
+            : _redMessage.GetLocalizedString();
+
         internal LocalizedString BeforeDispatch => _beforeDispatch;
         internal LocalizedString FoundReport => _foundReport;
         internal Mail[] Mails => _mails;

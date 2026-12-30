@@ -670,6 +670,18 @@ MonoBehaviour:
     m_Localized: "Red. No shapes yet.\nSending two retina files.\nOpen either one first."
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000303
+    m_Localized: "You can see Namsan from your window.\nI was there behind those two as well."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000304
+    m_Localized: "Yesterday you found it on the first try.\nI was watching it all from the bridge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000305
+    m_Localized: "Your wasted trips yesterday: {0}.\nI was watching it all from the bridge."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -591,6 +591,10 @@ MonoBehaviour:
     m_Key: day4.case.reading.line1
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000183
+    m_Key: day4.case.red.message
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

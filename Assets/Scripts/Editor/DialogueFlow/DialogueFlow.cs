@@ -149,7 +149,20 @@ namespace EyeMaze
                 Line("사건 기록 갱신", HANDOVER + "ReceivePage", Document("case.profile", "_title"), false);
                 Line("접수기록 본문", "CaseDesktop.OpenProfile", Document("case.profile", "_body"));
             }
-            Line("수정체 파일 수신", CHAT + "ShowLens", Document("case.brief", "_file"), false, cue: ClockCue.LENS);
+            // 판독실의 마지막 말이 있는 날에만 오세림이 강연수 뒤에 연락해 파일을 보낸다.
+            var last = _day.FindProperty("_readingLine");
+            if (last.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0)
+            {
+                Line("판독실 연락 도착", CHAT + "AnnounceReadingRoom", _handover.FindProperty("_textCalled"));
+                var talk = _day.FindProperty("_readingTalk");
+                for (int i = 0; i < talk.arraySize; i++)
+                {
+                    Line($"오세림  ·  수신 {i + 1}", HANDOVER + "ReceivePage", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_message"));
+                    Line($"수사관  ·  답장 전송 {i + 1}", HANDOVER + "Advance", talk.GetArrayElementAtIndex(i).FindPropertyRelative("_answer"));
+                }
+                Line($"오세림  ·  수신 {talk.arraySize + 1}", HANDOVER + "ReceivePage", last);
+            }
+            Line("망막 파일 수신", CHAT + "ShowLens", Document("case.brief", "_file"), false, cue: ClockCue.LENS);
             Line("수신 완료 → 장비 열기 및 동료 연락", HANDOVER + "Advance", cue: ClockCue.FINISH);
         }
 
@@ -159,6 +172,16 @@ namespace EyeMaze
             _stage = CaseStage.FirstReading;
             Line("첫 사진 수신", "EvidenceReader.Receive");
             TimeNode();
+            var red = _day.FindProperty("_redMessage");
+            if (red.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0)
+            {
+                Branch("마지막 사진 수신", _parent);
+                Line("눈 안의 붉은 글", "RedMessage.Begin", red);
+                var missed = _day.FindProperty("_redMessageMissed");
+                if (missed.FindPropertyRelative("m_TableEntryReference.m_KeyId").longValue != 0)
+                    Line("눈 안의 붉은 글  ·  전날 헛걸음", "RedMessage.Begin", missed);
+                _parent = 0;
+            }
             if (!_day.FindProperty("_sendsFieldReport").boolValue) return;
 
             const string FIELD = "case.field";

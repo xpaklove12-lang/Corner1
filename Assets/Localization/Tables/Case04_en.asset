@@ -670,6 +670,10 @@ MonoBehaviour:
     m_Localized: "Tomorrow.\nInvestigator Kang asked me the same thing.\nSending the retina file."
     m_Metadata:
       m_Items: []
+  - m_Id: 613100000000183
+    m_Localized: "You are sitting where I used to sit.\nNow look at my face."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

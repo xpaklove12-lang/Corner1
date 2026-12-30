@@ -579,6 +579,18 @@ MonoBehaviour:
     m_Key: day3.case.reading.line1
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000303
+    m_Key: day3.case.red.message.a
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000304
+    m_Key: day3.case.red.message.b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613000000000305
+    m_Key: day3.case.red.message.b.missed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

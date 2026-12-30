@@ -206,7 +206,11 @@ namespace EyeMaze
         private void Glimpse()
         {
             Now.Glimpsed = true;
-            if (!InScope) return;
+            if (!InScope)
+            {
+                _glimpse.Expect(null);
+                return;
+            }
             _route.Project(_glimpse.Photo, Plate - 1);
             _glimpse.Play(_photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1), Plate == 1);
         }
@@ -219,6 +223,7 @@ namespace EyeMaze
         {
             if (!Now.Solved || !Now.Received || Now.Recovering || Finished) return;
             if (AwaitingMemory) _glimpse.RestoreSound();
+            _glimpse.Expect(null);
             Now.Glimpsed = Now.Recovering = true;
             _reader.Arrive();
         }
@@ -231,7 +236,8 @@ namespace EyeMaze
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
                 if (_glimpse.Holding) _glimpse.Release();
-                else LeaveScope();
+                // 붉은 글을 볼 눈이면 기억이 떠오를 때까지 렌즈에 머문다.
+                else if (!_glimpse.MessageWaiting) LeaveScope();
                 return;
             }
             if (Browsing || GameInputManager.TogglePhotosPressed)
@@ -303,6 +309,8 @@ namespace EyeMaze
             Now.Received = _reader.Receive(Plate);
             // 기억이 이어지는 판만 맞춘 빛을 동공으로 모은다.
             if (Now.Received) Now.Dial.Gather();
+            // 눈마다 마지막 사진을 처음 받았을 때만 붉은 글이 이어진다.
+            if (Now.Received && Plate == PlateCount) _glimpse.Expect(_reader.RedMessage);
             Now.NextAt = Time.unscaledTime + (Now.Received ? _memoryDelay : _passDelay);
             SetStatus(Now.Received ? _textLink : _textContinuePlate);
         }

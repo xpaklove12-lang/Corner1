@@ -668,6 +668,10 @@ MonoBehaviour:
     m_Localized: "It will take a few days to process.\nI'll send last year's eyes first.\nOpen the file to start scanning."
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000107
+    m_Localized: "Your first day, I see.\nDoes the light in that room still flicker?"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

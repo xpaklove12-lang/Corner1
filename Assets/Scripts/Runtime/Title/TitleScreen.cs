@@ -78,7 +78,7 @@ namespace EyeMaze
         {
             Loc.LanguageChanged += RefreshTexts;
             RefreshTexts();
-            _hasSave = CaseSave.TryLoad(out _);
+            _hasSave = CaseSave.TryLoad(out _, out _);
             _continueLabel.alpha = _hasSave ? 1f : _unavailableAlpha;
             SetButtons(true);
             _newGameButton.onClick.AddListener(AskNewGame);

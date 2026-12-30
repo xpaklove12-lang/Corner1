@@ -602,6 +602,10 @@ MonoBehaviour:
     m_Localized: "I can only make out light and dark so far.\nSending the retina file."
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000205
+    m_Localized: "You put a name up on your board yesterday.\nGo ahead and tell HQ. I'll be listening too."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

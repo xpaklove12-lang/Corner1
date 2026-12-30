@@ -670,6 +670,10 @@ MonoBehaviour:
     m_Localized: "\uC815\uB9AC\uC5D0 \uBA70\uCE60 \uAC78\uB9BD\uB2C8\uB2E4.\n\uC791\uB144 \uB208\uBD80\uD130 \uBCF4\uB0C5\uB2C8\uB2E4.\n\uD30C\uC77C\uC744 \uC5F4\uBA74 \uD310\uB3C5\uC774 \uC2DC\uC791\uB429\uB2C8\uB2E4."
     m_Metadata:
       m_Items: []
+  - m_Id: 613000000000107
+    m_Localized: "\uCCAB\uB0A0\uC774\uC2DC\uAD70\uC694.\n\uADF8 \uBC29\uC740 \uC544\uC9C1\uB3C4 \uD615\uAD11\uB4F1\uC774 \uAE5C\uBC15\uC785\uB2C8\uAE4C."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
