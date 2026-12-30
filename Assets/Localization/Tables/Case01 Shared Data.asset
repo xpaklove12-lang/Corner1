@@ -379,10 +379,6 @@ MonoBehaviour:
     m_Key: case_lock.survey2
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619529
-    m_Key: case.glimpse.skip
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619530
     m_Key: case.glimpse.open
     m_Metadata:

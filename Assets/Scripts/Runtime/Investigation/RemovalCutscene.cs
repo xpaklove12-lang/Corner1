@@ -8,13 +8,16 @@ namespace EyeMaze
 {
     /// <summary>
     /// 두 번째 헛걸음이나 두 번째 오인 체포 뒤 수사기록철을 빼앗기는 장면. 메신저의 마지막 말을 읽을 시간을 두고 어두워져 장면을 보인 뒤, 검은 화면 뒤에 다음 창을 띄우고 걷힌다.
-    /// Esc(패드 B)를 누르고 있으면 건너뛴다.
+    /// 끝까지 본 적이 있으면 Esc(패드 B)를 누르고 있어 건너뛸 수 있다.
     /// </summary>
     // 장면 동안 다른 창보다 먼저 입력을 받는다.
     [DefaultExecutionOrder(-100)]
     public sealed class RemovalCutscene : MonoBehaviour
     {
         private enum Phase { Idle, Read, Darken, Show, Cut, Return }
+
+        // 본 장면을 적을 때 쓰는 이름
+        private const string SCENE = "Removal";
 
         [Header("연결")]
         [Tooltip("장면을 보일 그림 칸")]
@@ -51,6 +54,8 @@ namespace EyeMaze
         // 건너뛴 순간의 진하기와 보이던 장면의 시간. 장면을 보이기 전이면 시간은 -1이다.
         private float _cutFrom;
         private float _shown;
+        // 전에 끝까지 본 장면이라 건너뛸 수 있는지
+        private bool _skippable;
         // 게임 창을 벗어난 시간
         private readonly AwayTime _awayTime = new AwayTime();
         // 게임 창을 벗어나 있는지와 그래서 장면을 멈춰 두었는지 기억하는 값 추가
@@ -82,7 +87,7 @@ namespace EyeMaze
             // 게임 창을 벗어난 동안에는 소리가 멈춰 있으므로 그 시간을 장면에 더하지 않는다.
             float dt = _awayTime.DeltaTime();
             _time += dt;
-            if (_phase < Phase.Cut && _hint.ReadHold(dt, _skipHoldSeconds)) Enter(Phase.Cut);
+            if (_skippable && _phase < Phase.Cut && _hint.ReadHold(dt, _skipHoldSeconds)) Enter(Phase.Cut);
             switch (_phase)
             {
                 case Phase.Read:
@@ -96,7 +101,11 @@ namespace EyeMaze
                 case Phase.Show:
                     _shown = _time;
                     _screen.Show(_shown, 1f);
-                    if (_time >= _screen.Length) Enter(Phase.Return);
+                    if (_time >= _screen.Length)
+                    {
+                        SeenScenes.Add(SCENE);
+                        Enter(Phase.Return);
+                    }
                     break;
                 case Phase.Cut:
                     float closed = Mathf.Clamp01(_time / _cutSeconds);
@@ -126,7 +135,7 @@ namespace EyeMaze
 
         /// <summary>
         /// 겉장에 사건 번호 number를 얹은 장면을 처음부터 재생한다. 마지막 말을 읽는 시간부터 시작한다.
-        /// 장면이 끝나 화면이 검게 덮인 순간 covered를 한 번 부르고, 그 뒤 검은 화면이 걷힌다.
+        /// 처음 보는 장면이면 건너뛰기를 막고 안내도 띄우지 않는다. 장면이 끝나 화면이 검게 덮인 순간 covered를 한 번 부르고, 그 뒤 검은 화면이 걷힌다.
         /// </summary>
         public void Play(string number, Action covered)
         {
@@ -135,7 +144,9 @@ namespace EyeMaze
             _screen.Write(number);
             _shown = -1f;
             _awayTime.Clear();
-            _hint.Show();
+            _skippable = SeenScenes.Has(SCENE);
+            if (_skippable) _hint.Show();
+            else _hint.gameObject.SetActive(false);
             _group.alpha = 0f;
             Enter(Phase.Read);
         }

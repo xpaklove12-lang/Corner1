@@ -481,10 +481,6 @@ MonoBehaviour:
     m_Localized: Enter   Open photo
     m_Metadata:
       m_Items: []
-  - m_Id: 10220912619529
-    m_Localized: Enter   Show all
-    m_Metadata:
-      m_Items: []
   - m_Id: 10220912619525
     m_Localized: 'Two gas cylinders stand side by side.
 
