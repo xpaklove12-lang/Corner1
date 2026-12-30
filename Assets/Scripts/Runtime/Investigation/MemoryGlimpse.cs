@@ -21,7 +21,6 @@ namespace EyeMaze
         private const int NO_LINE = -1;
 
         [Header("현지화 문구")]
-        [SerializeField] private LocalizedString _textGlimpseSkip;
         [SerializeField] private LocalizedString _textGlimpseOpen;
 
         [Header("광경")]
@@ -39,11 +38,9 @@ namespace EyeMaze
         [Header("글")]
         [SerializeField] private TMP_Text _survey;
         [SerializeField] private TMP_Text _hint;
-        [Tooltip("사진을 열 수 있게 되면 안내 글이 이 색과 원래 색 사이를 천천히 오간다")]
+        [Tooltip("글이 다 나와 사진을 열 수 있게 되면 안내 글이 바뀌는 색. 그 전에는 글자에 정해 둔 어두운 색이다")]
         [SerializeField] private Color _hintReady = new Color32(226, 240, 232, 255);
-        [Tooltip("안내의 앞말이 통째로 옅어져 사라지는 시간(초)")]
-        [SerializeField, Min(.01f)] private float _hintLeaveSeconds = .3f;
-        [Tooltip("이어서 새 말이 통째로 떠오르며 안내 전체가 밝아지는 시간(초). 그 뒤로는 밝은 채로 있다")]
+        [Tooltip("글이 다 나온 뒤 안내가 밝아지는 시간(초). 그 뒤로는 밝은 채로 있다")]
         [SerializeField, Min(.01f)] private float _hintArriveSeconds = .55f;
         private Color _hintWaiting;
 
@@ -86,7 +83,6 @@ namespace EyeMaze
         private Material _material;
         private Material _darkMaterial;
         private Texture2D _rimTexture;
-        private Vector2 _hintPosition;
         private float _surveyAt;
         private float _surveySeconds;
         private int _surveyShown;
@@ -114,7 +110,6 @@ namespace EyeMaze
         void Awake()
         {
             _hintWaiting = _hint.color;
-            _hintPosition = _hint.rectTransform.anchoredPosition;
             _material = new Material(_photo.material);
             _photo.material = _material;
             _darkMaterial = new Material(_dark.material);
@@ -160,6 +155,7 @@ namespace EyeMaze
             // 켜져야 광경의 재질이 만들어지므로 시선을 준비하기 전에 켠다.
             gameObject.SetActive(true);
             _survey.text = survey;
+            _hint.text = _textGlimpseOpen.GetLocalizedString();
             _gaze.Begin(looks, WindowView(), _darkSeconds);
             _surveyAt = _gaze.EndsAt;
             _leaving = false;
@@ -181,12 +177,13 @@ namespace EyeMaze
         /// <summary>기억이 떠오르기 전에 렌즈를 떠났을 때 먼저 가라앉힌 바탕 소리를 되돌린다.</summary>
         internal void RestoreSound() => GameSound.HushLoops(1f, _soundReturnSeconds);
 
-        /// <summary>글이 남아 있으면 모두 보여 주고, 다 나왔으면 광경을 놓아 준다.</summary>
-        private void Continue()
+        /// <summary>
+        /// 기억과 조사 글이 다 나온 뒤면 광경을 놓아 준다. 다 나오기 전에는 아무것도 하지 않는다.
+        /// 지난 시간 _elapsed를 사용하며, 놓아 주면 Holding을 바꾼다.
+        /// </summary>
+        internal void Continue()
         {
-            if (!Holding) return;
-            if (_elapsed < ReadyAt) _elapsed = ReadyAt;
-            else Release();
+            if (Holding && _elapsed >= ReadyAt) Release();
         }
 
         /// <summary>광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 하고, 가라앉힌 바탕 소리를 되돌린다.</summary>
@@ -227,9 +224,8 @@ namespace EyeMaze
             _survey.alpha = 1f;
             SoakSurvey(_elapsed - _surveyAt);
             SoundWriting(_surveyLine);
-            // 새 안내가 떠오르는 동안 전체를 밝히고 그 밝기로 둔다.
+            // 사진을 열 수 있기 전에는 안내를 어둡게 두고, 열 수 있게 되면 밝힌 뒤 그 밝기로 둔다.
             _hint.color = Color.Lerp(_hintWaiting, _hintReady, HintArrived(_elapsed - ReadyAt));
-            ShowHint();
         }
 
         /// <summary>지난 시간에 맞춰 본 곳부터 광경을 0과 1로 덮고 어둠에 잠기게 한 뒤, 모니터의 사진 칸부터 드러낸다. 사진이 다 되살아나면 끝낸다.</summary>
@@ -252,8 +248,6 @@ namespace EyeMaze
             else ShowDigits();
             float text = Mathf.GammaToLinearSpace(1f - PhotoDigits.Rise(0f, _textLeaveSeconds, _left));
             _survey.alpha = _hint.alpha = text;
-            // 안내가 바뀌는 도중에 넘겨도 사라지던 글자가 되살아나지 않게 한다.
-            ShowHint();
         }
 
         /// <summary>
@@ -321,35 +315,10 @@ namespace EyeMaze
             return new Vector3(Mathf.Clamp(view.r, half.x, 1f - half.x), Mathf.Clamp(view.g, half.y, 1f - half.y), view.b);
         }
 
-        /// <summary>글이 다 나온 뒤 지난 시간에 맞춰 넘기기 안내를 사진 열기 안내로 바꾼다. 두 안내에서 같은 앞부분은 그대로 두고 달라지는 말만 통째로 옅어졌다가 떠오르게 한다.</summary>
-        private void ShowHint()
-        {
-            float time = _elapsed - ReadyAt;
-            bool arrived = time >= _hintLeaveSeconds;
-            string skip = _textGlimpseSkip.GetLocalizedString();
-            string open = _textGlimpseOpen.GetLocalizedString();
-            int same = 0;
-            while (same < skip.Length && same < open.Length && skip[same] == open[same]) same++;
-            _hint.text = arrived ? open : skip;
-            // 가운데 맞춤이라 두 안내의 길이가 다르면 앞부분이 튄다. 사라지는 동안 새 자리로 미리 옮긴다.
-            float shift = (_hint.GetPreferredValues(skip).x - _hint.GetPreferredValues(open).x) * 0.5f;
-            _hint.rectTransform.anchoredPosition = _hintPosition + Vector2.right * (arrived ? 0f : shift * Mathf.SmoothStep(0f, 1f, time / _hintLeaveSeconds));
-            _hint.ForceMeshUpdate();
-            // 화면은 투명도를 선형 공간에서 섞으므로, 눈에 보이는 밝기가 고르게 변하도록 맞춰 넘긴다.
-            float alpha = Mathf.GammaToLinearSpace(arrived ? HintArrived(time) : 1f - Mathf.Clamp01(time / _hintLeaveSeconds));
-            TMP_TextInfo info = _hint.textInfo;
-            for (int i = 0; i < info.characterCount; i++)
-            {
-                TMP_CharacterInfo letter = info.characterInfo[i];
-                if (letter.index >= same) FadeLetter(info, letter, alpha);
-            }
-            _hint.UpdateVertexData(TMP_VertexDataUpdateFlags.Colors32);
-        }
-
-        /// <summary>글이 다 나온 뒤 time초가 지났을 때 새 안내가 떠오른 정도를 0에서 1로 반환한다. 금방 읽히게 빨리 떠오르고 끝에서 부드럽게 멈춘다.</summary>
+        /// <summary>글이 다 나온 뒤 time초가 지났을 때 안내가 밝아진 정도를 0에서 1로 반환한다. 금방 알아보게 빨리 밝아지고 끝에서 부드럽게 멈춘다.</summary>
         private float HintArrived(float time)
         {
-            float left = 1f - Mathf.Clamp01((time - _hintLeaveSeconds) / _hintArriveSeconds);
+            float left = 1f - Mathf.Clamp01(time / _hintArriveSeconds);
             return 1f - left * left;
         }
 

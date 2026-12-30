@@ -228,15 +228,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2205e5a4f2f398f4d8ff4facacaa7d9f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.MemoryGlimpse
-  _textGlimpseSkip:
-    m_TableReference:
-      m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
-    m_TableEntryReference:
-      m_KeyId: 10220912619529
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
   _textGlimpseOpen:
     m_TableReference:
       m_TableCollectionName: GUID:b99737191ae14f2db51589725b0718eb
@@ -262,7 +253,6 @@ MonoBehaviour:
   _survey: {fileID: 8822999037559089812}
   _hint: {fileID: 7632465299124978035}
   _hintReady: {r: 0.8862745, g: 0.9411765, b: 0.9098039, a: 1}
-  _hintLeaveSeconds: 0.3
   _hintArriveSeconds: 0.55
   _soundLevel: 0.35
   _soundReturnSeconds: 1.2
@@ -611,8 +601,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 0.47058824, g: 0.5882353, b: 0.57254905, a: 1}
+    rgba: 4283059261
+  m_fontColor: {r: 0.24, g: 0.3, b: 0.29, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

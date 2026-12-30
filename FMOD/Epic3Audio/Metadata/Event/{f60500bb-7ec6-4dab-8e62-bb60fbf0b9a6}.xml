@@ -90,7 +90,7 @@
 	<object class="MixerBusPanner" id="{e42b8f2f-fb43-4c1c-91b0-c89f2feb4e3a}" />
 	<object class="SingleSound" id="{a1410c6c-1ae6-4adc-a03a-5ab333e8bb9a}">
 		<property name="length">
-			<value>9.3</value>
+			<value>14.691667</value>
 		</property>
 		<relationship name="audioFile">
 			<destination>{941e21bf-1093-4a5d-ab33-6ca8b44690d9}</destination>
