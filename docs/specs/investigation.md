@@ -230,7 +230,8 @@ flowchart TD
 - 성별, 주 사용 손(왼손·오른손), 나이대, 특이사항(흉터·손가락 결손·문신), 직업 중 원하는 조건을 고르고 검색을 누르면 모두 일치하는 사람을 찾는다. 특이사항을 고르지 않으면 특징이 기재되지 않은 사람도 포함한다. 같은 값을 다시 누르면 해당 조건만 풀리고 다른 값을 누르면 교체된다. 특이사항만은 여러 개를 함께 고를 수 있고, 고른 것을 모두 가진 사람을 찾는다. 수술과 화상으로 남은 자국도 흉터로 찾는다. (2026-12-29 사용자 결정) 하단 왼쪽 초기화는 직접 제외한 표시를 유지한 채 조건을 모두 푼다. 검색 단추는 초기화 오른쪽에 있다.
 - 검안 정보를 받아야 직업 조회를 시작할 수 있다. 조회하는 동안 다른 조건을 바꿀 수 없다. 한 번 조회하면 같은 날 맡은 모든 피해자에게 직업 조건이 열린다. 직업의 표시 순서가 언어에 따라 달라져도 선택한 직업은 유지한다.
 - 성별은 검색 조건으로만 쓰고 명단에는 이름, 나이, 직업과 근무지를 표시한다. 신고 기록의 본문은 같은 글꼴과 굵기로 표시한다. 한 사람을 고르면 그 사람의 신고 기록에 특이사항, 근무지, 신고자, 신고 내용을 나눠 표시한다. 특이사항은 검안 정보와 같은 이름을 쓰고 몸에 관한 것을 한 줄로 묶는다. 주로 쓰는 손, 흉터, 문신, 손가락 결손을 적고, 없으면 "—"로 둔다. 손은 "왼손잡이."로 짧게 적고, 나머지는 "이마에 흉터가 있다."처럼 문장으로 적는다. 가족은 수술을 직접 말하지 않고 다친 일과 흉터만 말한다. 1일차에는 검안 정보대로 찾으면 흉터가 있는 네 명이 나오고, "오른쪽 무릎에 오래된 수술 흉터"를 축구를 하다 다쳐 오른쪽 무릎에 흉터가 있다는 기록과 이어 정답을 고른다. 반대쪽 무릎에 흉터가 있는 사람도 있어 왼쪽과 오른쪽을 꼭 적는다. 2일차의 검안 정보에는 굳은살을 적지 않고, 주로 쓰는 손은 소지품의 왼손잡이용 가위로 알아낸다. (2026-12-30 사용자 결정) 네 명이 나오고 흉터가 있는 팔, 식권의 회사 이름, 케이크 주문서가 한 명씩 걸러 낸다. 3일차에는 두 사람 모두 네 명씩 나오고, 손가락과 문신의 자리가 두 명을, 휴대폰 문자가 한 명을 걸러 낸다. 박은주의 문신이 별 모양이라는 것은 검안 정보에만 적는다. 4일차에는 네 명이 나오고 명찰의 병원 이름이 두 명을, 맞선 메모가 한 명을 걸러 낸다. 피해자에게 흉터와 문신이 없는 날이라 간호사들에게는 몸의 특징을 적지 않는다. (2026-12-29 사용자 결정) 주로 쓰는 손은 몇 명에게만 적는다. 위치를 신고한 사람은 "오른손 엄지 끝마디가 없다."처럼 위치까지 적는다. 신고 내용에는 어떻게 사라졌는지를 문장으로 적고, 특이사항과 신고자, 근무지 이름을 반복하지 않는다. 요일과 시간으로만 시작하지 않고, 도시락을 가져다주러 갔더니 없었다는 말처럼 신고한 사람이 겪은 일을 사람마다 다르게 적는다. 정답과 헷갈리는 사람은 사라진 때를 정답과 비슷하게 적어 날짜만으로 가려지지 않게 한다. 선택한 사람이 화면 밖으로 나가거나 조건을 바꾸면 선택을 해제한다.
-- 실종자 조회를 열면 이미 받은 검안 정보와 소지품이 각각 별도 창에서 열린다. 조회 창이 맨 앞일 때 현재 사건의 대조 자료가 도착하면 해당 자료를 열고 조회 창을 다시 앞으로 가져온다.
+- 단말을 사용하는 동안 신원을 확인하지 않은 피해자의 검안 정보나 소지품 감식 자료가 도착하면 해당 자료와 실종자 조회가 함께 열린다. 처음에는 왼쪽에 자료를, 오른쪽에 조회 창을 두고 조회 창을 맨 앞에 놓는다. 3일차에는 선택한 피해자의 검안서만 자동으로 열리고 공용 소지품은 두 피해자 모두에게 보인다. 판독 중에는 화면을 전환하지 않는다.
+- 메신저나 사건 기록에서 현재 수사 중인 피해자의 검안 정보나 소지품을 열면 조회 창도 함께 열리고 누른 자료가 맨 앞에 온다. 실종자 조회 아이콘을 누르면 이미 받은 대조 자료를 함께 연다. 검색 조건과 선택한 후보는 그대로 유지한다.
 
 ### 후보 제외와 불일치 (CASE-49)
 
@@ -401,7 +402,7 @@ flowchart TD
 
 ### 수사할 눈 바꾸기 (CASE-31)
 
-눈이 둘 이상인 날에는 사진 창, 실종자 조회 창, 기록 열람의 위쪽과 옵토그래퍼 렌즈 아래에 눈을 고르는 탭이 나온다. 메신저에는 탭을 두지 않고 수정체 파일을 열면 해당 눈으로 전환한다.
+눈이 둘 이상인 날에는 사진 창, 실종자 조회 창, 기록 열람의 위쪽에만 눈을 고르는 탭이 나온다. 옵토그래퍼 렌즈 아래에는 탭이 없다. 메신저에서는 수정체 파일을 열면 해당 눈으로 전환한다.
 
 - 탭에는 피해자 이름표와 "판독 중", "수색 중", "신원 확인 중", "완료" 가운데 하나가 적힌다.
 - 창이 좁아지면 탭의 폭을 줄이고, 진행 상태까지 들어가지 않으면 피해자 이름표만 표시한다. 이름표도 길면 피해자 번호를 남긴다. 창 제목은 탭과 최소화 단추 앞에서 끝나고 공간이 부족하면 끝을 "…"로 줄인다. 글자 크기는 유지한다.
@@ -475,7 +476,7 @@ flowchart TD
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
 - [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
-- 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
+- 사진 창, 실종자 조회 창, 기록 열람은 `눈 고르기` 프리팹을 공유한다.
 
 ### 주의
 
@@ -525,7 +526,7 @@ flowchart TD
 | CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `IdentityConfirmation.Show`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
 | CASE-51 | `IdentityWindow.TryFinishDay`, `WantedWindow.ReceiveAnswer`, `DayTransition.Begin`, `CaseBoard.Record`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
-| CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
+| CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived`, `CaseDesktop.OpenReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
