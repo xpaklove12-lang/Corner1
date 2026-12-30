@@ -25,12 +25,13 @@ namespace EyeMaze
         private float _scale;
 
         internal float Seconds => _gatherSeconds;
+        internal float EndsAt => _holdSeconds + _gatherSeconds;
 
         /// <summary>dial의 완성된 모습을 보여 주는 시간이 지나 빛이 움직이기 시작했는지 반환한다.</summary>
         internal bool Started(IrisDial dial) => dial.GatherAge >= _holdSeconds;
 
         /// <summary>dial의 빛이 동공 속으로 모두 사라졌는지 반환한다.</summary>
-        internal bool Done(IrisDial dial) => dial.GatherAge >= _holdSeconds + _gatherSeconds;
+        internal bool Done(IrisDial dial) => dial.GatherAge >= EndsAt;
 
         /// <summary>dial의 빛이 지금 움직이는 중인지 반환한다.</summary>
         internal bool Moving(IrisDial dial) => Started(dial) && !Done(dial);

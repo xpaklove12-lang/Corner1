@@ -32,9 +32,6 @@ namespace EyeMaze
         [Tooltip("둥근 가장자리를 그리는 점의 수")]
         [SerializeField] private Vector2Int _rimPixels = new Vector2Int(248, 186);
 
-        [Header("눈 안의 붉은 글")]
-        [SerializeField] private RedMessage _message;
-
         // 광경의 볼 곳을 차례로 보여 주는 시선 추가
         [Header("시선과 눈 깜빡임")]
         [SerializeField] private GlimpseGaze _gaze = new GlimpseGaze();
@@ -108,8 +105,6 @@ namespace EyeMaze
 
         internal bool IsPlaying => gameObject.activeSelf;
         internal bool Holding { get; private set; }
-        /// <summary>붉은 글이 기다리고 있어 기억을 건너뛰면 안 되는지</summary>
-        internal bool MessageWaiting => _message.Waiting;
         private float SinkAt => _digitSeconds + _digitHoldSeconds;
         private float RevealAt => SinkAt + _sinkSeconds + _blackSeconds;
         /// <summary>어둠 속에서 모니터의 사진 칸이 드러나는 중인지</summary>
@@ -150,11 +145,6 @@ namespace EyeMaze
             }
             if (!Holding) return;
             if (OptionsWindow.BlocksInput) return;
-            if (_message.Playing)
-            {
-                ShowMessage();
-                return;
-            }
             _elapsed += Time.unscaledDeltaTime;
             if (GameInputManager.TryConsumeConfirm()) Continue();
             else if (_firstPhoto && _elapsed >= ReadyAt + _firstPhotoHold) Release();
@@ -191,47 +181,19 @@ namespace EyeMaze
         /// <summary>기억이 떠오르기 전에 렌즈를 떠났을 때 먼저 가라앉힌 바탕 소리를 되돌린다.</summary>
         internal void RestoreSound() => GameSound.HushLoops(1f, _soundReturnSeconds);
 
-        /// <summary>이 기억이 끝난 뒤 눈 안에 보여 줄 붉은 글을 정한다. source는 현재 언어의 글을 돌려주며, 비우면 글이 나오지 않는다.</summary>
-        internal void Expect(System.Func<string> source) => _message.Prepare(source);
-
-        /// <summary>글이 남아 있으면 모두 보여 주고, 다 나왔으면 광경을 놓아 준다. 붉은 글이 나오는 중이면 그 글을 넘긴다.</summary>
+        /// <summary>글이 남아 있으면 모두 보여 주고, 다 나왔으면 광경을 놓아 준다.</summary>
         private void Continue()
         {
             if (!Holding) return;
-            if (_message.Playing) _message.Continue();
-            else if (_elapsed < ReadyAt) _elapsed = ReadyAt;
+            if (_elapsed < ReadyAt) _elapsed = ReadyAt;
             else Release();
         }
 
-        /// <summary>
-        /// 광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 하고, 가라앉힌 바탕 소리를 되돌린다.
-        /// 붉은 글이 기다리고 있으면 광경을 놓기 전에 그 글을 시작하고, 나오는 중이면 글을 넘긴다.
-        /// </summary>
+        /// <summary>광경을 붙잡아 두는 단계를 끝내 사진 창을 열어도 되게 하고, 가라앉힌 바탕 소리를 되돌린다.</summary>
         internal void Release()
         {
-            if (_message.Waiting)
-            {
-                SoundWriting(NO_LINE);
-                _message.Begin();
-                return;
-            }
-            if (_message.Playing && !_message.Done)
-            {
-                _message.Continue();
-                return;
-            }
             Holding = false;
             GameSound.HushLoops(1f, _soundReturnSeconds);
-        }
-
-        /// <summary>붉은 글을 진행하며 광경의 조사 글과 안내를 함께 어둡게 하고, 글이 다 사라지면 광경을 놓아 준다.</summary>
-        private void ShowMessage()
-        {
-            if (GameInputManager.TryConsumeConfirm()) _message.Continue();
-            _message.Advance(Time.unscaledDeltaTime);
-            _survey.alpha = _hint.alpha = Mathf.GammaToLinearSpace(1f - _message.Covered);
-            ShowHint();
-            if (_message.Done) Release();
         }
 
         /// <summary>보이던 광경을 숫자로 바꿔 route의 사진 칸으로 넘기기 시작한다. 지금의 어둠을 기억해 거기서 이어 간다.</summary>
@@ -252,7 +214,6 @@ namespace EyeMaze
         {
             Holding = false;
             _leaving = false;
-            _message.Clear();
             gameObject.SetActive(false);
         }
 
@@ -290,10 +251,7 @@ namespace EyeMaze
             }
             else ShowDigits();
             float left = 1f - PhotoDigits.Rise(0f, _textLeaveSeconds, _left);
-            // 붉은 글을 보았으면 조사 글과 안내는 이미 사라졌으므로 남은 어둠만 걷는다.
-            if (_message.Playing) _message.Lift(left);
-            float text = _message.Playing ? 0f : Mathf.GammaToLinearSpace(left);
-            _survey.alpha = _hint.alpha = text;
+            _survey.alpha = _hint.alpha = Mathf.GammaToLinearSpace(left);
             // 안내가 바뀌는 도중에 넘겨도 사라지던 글자가 되살아나지 않게 한다.
             ShowHint();
         }

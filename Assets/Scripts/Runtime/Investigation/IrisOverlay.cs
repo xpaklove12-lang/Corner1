@@ -54,6 +54,8 @@ namespace EyeMaze
         /// <summary>맞춘 빛이 동공으로 움직이기 시작했는지</summary>
         internal bool Gathering => _dial != null && _gather.Started(_dial);
         internal float GatherSeconds => _gather.Seconds;
+        /// <summary>판이 풀린 뒤 퍼즐이 모두 사라지기까지의 시간(초)</summary>
+        internal float GatherEnd => _gather.EndsAt;
 
         /// <summary>dial의 최신 선택, 경로, 표적 상태로 그림을 다시 요청한다.</summary>
         internal void Show(IrisDial dial)

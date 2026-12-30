@@ -17,8 +17,8 @@ flowchart TD
     C -->|떠오르는 기억 CASE-19| P[새 사진과 지도 열람 CASE-04]
     P <-->|사진을 모두 모아 대조| G[후보 고르기 CASE-21]
     P -->|다음 판독| C
-    C -->|눈의 마지막 사진 뒤| K[눈 안의 붉은 글 CASE-70]
-    K --> P
+    C -->|눈의 마지막 판을 맞춤| K[눈 안의 붉은 글 CASE-70]
+    K -->|떠오르는 기억 CASE-19| P
     P -->|Esc| A
     G -->|후보를 골라 파견| R[강연수와 출동 협의 CASE-07]
     R -->|위치 다시 정하기 CASE-18| G
@@ -176,11 +176,12 @@ flowchart TD
 
 ### 눈 안의 붉은 글 (CASE-70)
 
-눈 하나의 마지막 사진을 받으면 책상으로 돌아가기 전에 어두운 눈 안에 붉은 글이 한 글자씩 떠오른다. 플레이어의 방과 어제 한 일을 아는 듯이 말한다.
+눈 하나의 마지막 판을 다 맞추면 퍼즐이 사라지고, 눈만 남은 렌즈 안에 붉은 글이 한 글자씩 크게 떠오른다. 글이 번지듯 사라지면 마지막 사진이 떠오른다. 플레이어의 방과 어제 한 일을 아는 듯이 말한다.
 
-- 눈마다 다른 글이 한 번만 나온다. 앞의 사진 뒤나 다시 판독할 때는 나오지 않고 기록에도 남지 않는다.
+- 눈마다 다른 글이 한 번만 나온다. 앞의 판을 맞췄을 때나 다시 판독할 때는 나오지 않고 기록에도 남지 않는다.
 - 3일차의 두 번째 눈은 전날 헛걸음한 횟수를 말하고, 헛걸음이 없었으면 다른 글이 나온다. 이어하기로 들어와도 횟수가 같다.
-- 확인 키를 누르면 글이 한 번에 나오고, 한 번 더 누르면 사진 창으로 넘어간다. 글이 나오기 전에는 렌즈를 떠날 수 없다.
+- 글이 나오기 전에 깔리던 소리가 거의 들리지 않게 가라앉는다.
+- 확인 키를 누르거나 렌즈를 클릭하면 글이 한 번에 나오고, 한 번 더 누르면 사라진다. 글이 끝날 때까지 렌즈를 떠날 수 없다.
 
 ### 경찰 자료 검색 (CASE-67)
 
@@ -585,7 +586,7 @@ flowchart TD
 | CASE-04 | `CaseDay.Shot.ReportTitle`, `CaseDay.Shot.ReportBody`, `PhotoInvestigation.ShowSurvey`, `PhotoInvestigation.Turn`, `PhotoInvestigation.Enlarge`, `EvidenceRoute.SelectPhoto`, `EvidenceRoute.ShowPhoto`, `PhotoInvestigation.ToggleMap` |
 | CASE-05 | `GameInputManager.PreviousChatPressed`, `CaseHandover.ReceivePage`, `CaseHandover.Advance` |
 | CASE-68 | `CaseHandover.Advance`, `CaseMessenger.AnnounceReadingRoom`, `CaseDay`의 Reading Talk |
-| CASE-70 | `RedMessage`, `MemoryGlimpse`, `CaseSave` |
+| CASE-70 | `RedMessage`, `EvidencePuzzle`, `CaseSave` |
 | CASE-67 | `ArchiveWindow.Confirm`, `ArchiveCase.Matches`, `WantedTalk`, `CaseMessenger.CallArchive`, `경찰 자료 검색 창.prefab` |
 | CASE-66 | `ClosingCase`, `CaseMessenger.MeetOwner`, `CaseDay.PartnerAbsent` |
 | CASE-71 | `EyeRecordWindow`, `EyeRecord`, `CaseDesktop.BeginRecords`, `안구 기록 창.prefab` |

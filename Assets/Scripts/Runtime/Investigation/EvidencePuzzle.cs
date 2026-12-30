@@ -36,6 +36,7 @@ namespace EyeMaze
         [SerializeField] private EvidenceRoute _route;
         [SerializeField] private PhotoInvestigation _photos;
         [SerializeField] private MemoryGlimpse _glimpse;
+        [SerializeField] private RedMessage _message;
         [SerializeField] private TMP_Text _status;
 
         [Header("조작과 연출 시간")]
@@ -87,6 +88,7 @@ namespace EyeMaze
         void OnDisable()
         {
             if (AwaitingMemory) _glimpse.RestoreSound();
+            _message.Clear();
             LeaveScope();
             // 확대한 채 컴퓨터로 넘어가면 확대 상태가 먼저 풀리므로 판독 바탕 소리를 여기서도 끈다.
             InvestigationAmbience.CloseScope();
@@ -179,7 +181,9 @@ namespace EyeMaze
         /// <summary>포인터 입력 data가 왼쪽 클릭이면 사진을 열거나 렌즈를 확대한다.</summary>
         public void OnPointerClick(PointerEventData data)
         {
-            if (InScope || OptionsWindow.BlocksInput || data.button != PointerEventData.InputButton.Left) return;
+            if (OptionsWindow.BlocksInput || data.button != PointerEventData.InputButton.Left) return;
+            if (_message.Playing) _message.Continue();
+            if (InScope) return;
             if (_reader.Reading) _reader.OpenResult();
             else EnterScope();
         }
@@ -202,15 +206,20 @@ namespace EyeMaze
             InvestigationAmbience.CloseScope();
         }
 
+        /// <summary>붉은 글을 진행하고 확인 키를 누르면 넘긴다. 글이 다 사라지면 끝낸다.</summary>
+        private void ShowMessage()
+        {
+            if (!_message.Playing) _message.Begin();
+            else if (GameInputManager.TryConsumeConfirm()) _message.Continue();
+            _message.Advance(Time.unscaledDeltaTime);
+            if (_message.Done) _message.Clear();
+        }
+
         /// <summary>방금 받은 사진을 렌즈 안에 떠올려 볼 곳을 차례로 보여 주고 조사 글을 적는다. 렌즈를 떠난 뒤면 사진 창에서 읽게 건너뛴다.</summary>
         private void Glimpse()
         {
             Now.Glimpsed = true;
-            if (!InScope)
-            {
-                _glimpse.Expect(null);
-                return;
-            }
+            if (!InScope) return;
             _route.Project(_glimpse.Photo, Plate - 1);
             _glimpse.Play(_photos.SurveyOf(Plate - 1), _photos.LooksOf(Plate - 1), Plate == 1);
         }
@@ -223,7 +232,7 @@ namespace EyeMaze
         {
             if (!Now.Solved || !Now.Received || Now.Recovering || Finished) return;
             if (AwaitingMemory) _glimpse.RestoreSound();
-            _glimpse.Expect(null);
+            _message.Clear();
             Now.Glimpsed = Now.Recovering = true;
             _reader.Arrive();
         }
@@ -235,9 +244,10 @@ namespace EyeMaze
             if (InScope && (GameInputManager.EscapePressed || GameInputManager.TogglePhotosPressed))
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
-                if (_glimpse.Holding) _glimpse.Release();
-                // 붉은 글을 볼 눈이면 기억이 떠오를 때까지 렌즈에 머문다.
-                else if (!_glimpse.MessageWaiting) LeaveScope();
+                // 붉은 글이 끝나고 기억이 떠오를 때까지 렌즈에 머문다.
+                if (_message.Playing) _message.Continue();
+                else if (_glimpse.Holding) _glimpse.Release();
+                else if (!_message.Active) LeaveScope();
                 return;
             }
             if (Browsing || GameInputManager.TogglePhotosPressed)
@@ -254,8 +264,17 @@ namespace EyeMaze
             {
                 if (Finished) return;
                 // 빛이 모이는 동안 방 소리도 함께 가라앉힌다.
-                if (AwaitingMemory && InScope && _overlay.Gathering) _glimpse.QuietEarly(_overlay.GatherSeconds);
+                if (AwaitingMemory && InScope && _overlay.Gathering)
+                {
+                    if (_message.Active) _message.Quiet(_overlay.GatherSeconds);
+                    else _glimpse.QuietEarly(_overlay.GatherSeconds);
+                }
                 if (Time.unscaledTime < Now.NextAt) return;
+                if (_message.Active)
+                {
+                    ShowMessage();
+                    if (_message.Active) return;
+                }
                 if (Now.Received && !Now.Recovering)
                 {
                     if (!Now.Glimpsed) Glimpse();
@@ -307,11 +326,12 @@ namespace EyeMaze
             GameSound.Play(SoundCue.ScopeSolved);
             // 다시 푸는 판은 이미 받은 사진이라 사진 창을 열지 않는다.
             Now.Received = _reader.Receive(Plate);
-            // 기억이 이어지는 판만 맞춘 빛을 동공으로 모은다.
+            // 눈마다 마지막 사진을 처음 받았을 때만 붉은 글이 먼저 나온다.
+            if (Now.Received && Plate == PlateCount) _message.Prepare(_reader.RedMessage);
+            // 기억이 이어지는 판만 맞춘 빛을 동공으로 모은다. 붉은 글은 퍼즐이 다 사라진 뒤에 나온다.
             if (Now.Received) Now.Dial.Gather();
-            // 눈마다 마지막 사진을 처음 받았을 때만 붉은 글이 이어진다.
-            if (Now.Received && Plate == PlateCount) _glimpse.Expect(_reader.RedMessage);
-            Now.NextAt = Time.unscaledTime + (Now.Received ? _memoryDelay : _passDelay);
+            float memoryDelay = _message.Active ? _overlay.GatherEnd : _memoryDelay;
+            Now.NextAt = Time.unscaledTime + (Now.Received ? memoryDelay : _passDelay);
             SetStatus(Now.Received ? _textLink : _textContinuePlate);
         }
 

@@ -47,6 +47,7 @@ namespace EyeMaze
         [SerializeField] private FragmentFusion _fusion;
         [SerializeField] private ClueBrowser _browser;
         [SerializeField] private MemoryGlimpse _glimpse;
+        [SerializeField] private RedMessage _message;
 
         [Header("사건")]
         [SerializeField] private CaseCalendar _calendar;
@@ -90,7 +91,7 @@ namespace EyeMaze
         internal int AttemptsLeft => MapCase.Identity.Attempts - Trip.Misses;
         internal bool Browsing => _browser.IsOpen;
         internal bool ShowingGlimpse => _glimpse.IsPlaying;
-        /// <summary>지금 보는 눈의 마지막 사진 뒤에 보일 붉은 글을 현재 언어로 돌려주는 메서드. 이 눈에 글이 없으면 null이다</summary>
+        /// <summary>지금 보는 눈의 마지막 판을 맞추면 보일 붉은 글을 현재 언어로 돌려주는 메서드. 이 눈에 글이 없으면 null이다</summary>
         internal System.Func<string> RedMessage
         {
             get
@@ -123,7 +124,7 @@ namespace EyeMaze
             if (_desktop.AtDesk)
             {
                 // 광경을 보는 동안에는 사진 창을 따로 열지 않고 광경이 끝나며 열리게 둔다.
-                if (_glimpse.IsPlaying || _glimpse.MessageWaiting) return;
+                if (_glimpse.IsPlaying || _message.Active) return;
                 if (GameInputManager.TogglePhotosPressed || (Reading && GameInputManager.TryConsumeConfirm()))
                     OpenResult();
                 return;
