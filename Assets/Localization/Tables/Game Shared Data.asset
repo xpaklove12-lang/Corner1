@@ -358,6 +358,210 @@ MonoBehaviour:
     m_Key: foundation.exit.lastLight
     m_Metadata:
       m_Items: []
+  - m_Id: 672670300000001
+    m_Key: foundation.exit.flood
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000002
+    m_Key: foundation.exit.floodClues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000003
+    m_Key: foundation.exit.floodQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000004
+    m_Key: foundation.exit.pipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000005
+    m_Key: foundation.exit.crush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000006
+    m_Key: foundation.exit.reflection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000007
+    m_Key: foundation.exit.noPipe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000008
+    m_Key: foundation.exit.noCrush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000009
+    m_Key: foundation.exit.screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000010
+    m_Key: foundation.exit.screenClues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000011
+    m_Key: foundation.exit.screenQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000012
+    m_Key: foundation.exit.mimic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000013
+    m_Key: foundation.exit.intruder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000014
+    m_Key: foundation.exit.cable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000015
+    m_Key: foundation.exit.noEntry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000016
+    m_Key: foundation.exit.noCable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000017
+    m_Key: foundation.exit.wrongRoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000018
+    m_Key: foundation.exit.wrongName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000019
+    m_Key: foundation.chart.icon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000020
+    m_Key: foundation.chart.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000021
+    m_Key: foundation.chart.root
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000022
+    m_Key: foundation.chart.unread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000023
+    m_Key: foundation.chart.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000024
+    m_Key: foundation.chart.dead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000025
+    m_Key: foundation.chart.cause1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000026
+    m_Key: foundation.chart.cause2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000027
+    m_Key: foundation.chart.cause3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000028
+    m_Key: foundation.chart.clue1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000029
+    m_Key: foundation.chart.clue2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000030
+    m_Key: foundation.chart.clue3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000031
+    m_Key: foundation.chart.roster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000032
+    m_Key: foundation.chart.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000033
+    m_Key: foundation.chart.room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000034
+    m_Key: foundation.chart.band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000035
+    m_Key: foundation.chart.role
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000036
+    m_Key: foundation.chart.room1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000037
+    m_Key: foundation.chart.room2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000038
+    m_Key: foundation.chart.reader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000039
+    m_Key: foundation.chart.controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000040
+    m_Key: foundation.chart.deputy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000041
+    m_Key: foundation.chart.fourth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000042
+    m_Key: foundation.chart.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000043
+    m_Key: foundation.chart.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000044
+    m_Key: foundation.chart.second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000045
+    m_Key: foundation.chart.continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000046
+    m_Key: foundation.chart.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000047
+    m_Key: foundation.chart.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000048
+    m_Key: foundation.chart.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000049
+    m_Key: foundation.chart.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000050
+    m_Key: foundation.chart.warn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 672670300000051
+    m_Key: foundation.chart.lookup
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

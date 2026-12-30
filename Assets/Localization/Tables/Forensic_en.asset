@@ -101,11 +101,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "Examination report attached.\nThe recovered items will follow shortly."
+    m_Localized: "Examination room · Auto-send\nReport created after the examiner’s death."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nDeep pressure marks on the right fingers. The body was dragged in the direction the door closes.\nDry clothes and floor. No water pipe has ever served this room.\nCause   Unknown. Drowning unconfirmed."
+    m_Localized: "F-01 · Found [date]\nLocation   [facility]\nBody   Male, estimated 30s\nHandle imprinted on right palm. Both lungs full of water.\nHair, clothes and dust on the rails dry. No water supply to this room.\nSource   No point of entry for the water"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -121,11 +121,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "Cause unknown"
+    m_Localized: "Both lungs full of water"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 \u00B7 Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nMatching burns on the palm and inside the glove. The switch cover melted.\nCause   Check against system logs\nReading Room 2 regained power just after the surge."
+    m_Localized: "F-02 · Found [date]\nLocation   [facility]\nBody   Female, estimated 30s\nMatching burns on palm and glove lining. Mains already cut.\nOne beat vanished from the ECG with each charge.\nArrest   Exactly when Reading Room 2 regained power"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -141,11 +141,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "Switch surge"
+    m_Localized: "Beat lost with each charge"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nFinger on the isolation switch for Reading Room 2. No obvious injuries.\nCause   Unknown\nJust after the barrier closed, the control room feed went white. Only the reading room feed remained."
+    m_Localized: "F-03 · Found [date]\nLocation   [facility]\nBody   Male, estimated 40s\nFinger on isolation switch. No entry after lockdown.\nNeck skin intact. Five finger marks encircle the throat in the muscle beneath.\nLast breath   Just after the figure vanished from the feed"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -153,7 +153,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "No obvious injuries"
+    m_Localized: "Neck skin intact"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -161,7 +161,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "Cause unknown"
+    m_Localized: "Handprint beneath the skin"
     m_Metadata:
       m_Items: []
   references:

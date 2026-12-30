@@ -96,11 +96,10 @@ namespace EyeMaze
         private MapWindowLayout _mapLayout;
 
         [Header("사고 기록과 퇴실 신청서")]
-        [Tooltip("사고 경위를 맞힌 뒤 다음 눈으로 넘어가기 전까지 마지막 문장을 보여 주는 시간(초)")]
-        [SerializeField, Min(.1f)] private float _incidentResultSeconds = 4f;
         [Tooltip("잠금이 풀리고 문밖에서 두 번 노크하는 간격(초)")]
         [SerializeField, Min(.1f)] private float _knockInterval = .6f;
         private FoundationExit _exit;
+        private FoundationChart _chart;
 
         private CaseFile Profile => new CaseFile(Day, CaseFile.PROFILE, false);
         internal MessageAlert Alert => _alert;
@@ -114,9 +113,9 @@ namespace EyeMaze
         /// <summary>검색 중인 사진의 범위 설명을 지도 제목 줄에 표시하고 검색이 끝나면 원래 제목을 되살린다.</summary>
         internal void ShowMapHint(string hint) => _mapWindow.SetCaption(hint ?? MapTitle);
 
-        internal bool ViewingPhotos => _station.DesktopReady && !_menu.activeSelf && IsEvidence(Front);
-        internal bool ViewingMessenger => IsFront(_messengerWindow);
-        internal bool CanOpenChat => _station.DesktopReady && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
+        internal bool ViewingPhotos => _station.DesktopReady && !_chart.IsOpen && !_menu.activeSelf && IsEvidence(Front);
+        internal bool ViewingMessenger => !_chart.IsOpen && IsFront(_messengerWindow);
+        internal bool CanOpenChat => _station.DesktopReady && !_chart.IsOpen && !_menu.activeSelf && !_reader.ShowingGlimpse && !OptionsWindow.BlocksInput;
         private DesktopWindow Front => _shown.Count > 0 ? _shown[^1] : null;
 
         /// <summary>window가 같은 수사 기록을 공유하는 사진 창이나 지도 창인지 반환한다.</summary>
@@ -125,6 +124,8 @@ namespace EyeMaze
 
         void Awake()
         {
+            _chart = _terminal.GetComponentInChildren<FoundationChart>(true);
+            _chart.Bind(this, _reader.Today);
             _mapLayout = _mapWindow.GetComponent<MapWindowLayout>();
             // 비교할 때 두 사람의 검안 파일을 같은 줄에서 읽도록 문서 창부터 등록한다.
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
@@ -206,6 +207,11 @@ namespace EyeMaze
 
         void Update()
         {
+            if (_chart.IsOpen)
+            {
+                if (!OptionsWindow.BlocksInput) _chart.HandleInput();
+                return;
+            }
             if (_exit != null)
             {
                 if (GameInputManager.EscapePressed) OptionsWindow.ConsumeEscape();
@@ -281,6 +287,8 @@ namespace EyeMaze
         /// </summary>
         private void RefreshDesktopLabels()
         {
+            _chart.Refresh();
+            if (_exit != null) return;
             RefreshClock();
             _taskbar.RefreshLabels(_minimizedTogether.Count > 0);
             _alert.RefreshLanguage();
@@ -405,6 +413,7 @@ namespace EyeMaze
             _menu.transform.SetAsLastSibling();
             _volume.BringToFront();
             _alert.transform.SetAsLastSibling();
+            if (_chart.IsOpen) _chart.transform.SetAsLastSibling();
             MarkFront();
         }
 
@@ -741,17 +750,17 @@ namespace EyeMaze
 
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
-            if (day.Number == "F-02")
+            if (day.Identity.IsFacility)
             {
-                OpenFoundationRecord(FoundationExit.IncidentTitle);
-                yield return _exit.ReconstructIncident(_incidentResultSeconds);
-            }
-            else if (day.Number == "F-03")
-            {
-                OpenFoundationRecord(FoundationExit.Title);
-                yield return _exit.Run(_knockInterval);
-                transition.Begin(returnToTitle: true);
-                yield break;
+                OpenFoundationRecord(day.Number);
+                yield return _exit.ReconstructIncident(day.Number);
+                yield return _chart.Reveal(day);
+                if (day.Number == "F-03")
+                {
+                    yield return _exit.Run(_chart, _knockInterval);
+                    transition.Begin(returnToTitle: true);
+                    yield break;
+                }
             }
             _messenger.OfferWanted();
             _identity.TryFinishDay();

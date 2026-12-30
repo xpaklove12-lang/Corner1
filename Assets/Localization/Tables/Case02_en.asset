@@ -604,31 +604,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002000
-    m_Localized: "F-01 identified. Lee Do-yun, Transfer chief.\nHe broke the seal and held the passage open for 46 seconds so one person could escape."
+    m_Localized: "Your dinner’s getting cold.\nI knocked twice. Why won’t you answer?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002001
-    m_Localized: "Was that the door I came through?"
+    m_Localized: "Do-yun…?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002002
-    m_Localized: "The name of the person who crossed is gone. His notebook reads,\n“One extra meal for Reading Room 2. Bell broken. Knock twice as usual.”"
+    m_Localized: "I held the door until you were through.\nForty-six seconds. I’m still out of breath."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002003
-    m_Localized: "Those two knocks again… I want to see who answered."
+    m_Localized: "Do-yun is dead. I just identified him."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002004
-    m_Localized: "The second eye saw the door of Reading Room 2.\nIt also holds a record from the moment power returned to this room."
+    m_Localized: "Then who’s that smiling outside your room, holding your dinner?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002005
-    m_Localized: "Open the second record."
+    m_Localized: "Whose eyes are you watching me through now?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002006
-    m_Localized: "Sending record lens F-02. Compare the equipment in the last two images."
+    m_Localized: "The second eye.\nDinner was before the incident. Compare the last two photos. See why the lights stay on."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002007
@@ -640,7 +640,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002009
-    m_Localized: "Archives"
+    m_Localized: "Archive relay"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002010
@@ -680,7 +680,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002019
-    m_Localized: "Identical batteries are fixed in rows along the wall. A low vibration comes up through the floor."
+    m_Localized: "Batteries line the wall. With every beat of my heart, a second thud comes from the floor, just a little late."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002020
@@ -692,11 +692,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002022
-    m_Localized: "An insulated glove closes on a lever.\nA red lamp comes on overhead."
+    m_Localized: "A gloved hand pulls the lever.\nThe red lamp comes on. The wall starts to pulse."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002023
-    m_Localized: "I pull the manual transfer lever under a red light. Each time I let go it springs back."
+    m_Localized: "I pull the manual lever under the red lamp. A heart-shaped growth in the pipes to my left begins to beat. My own heart skips a beat."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002024
@@ -752,11 +752,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002037
-    m_Localized: "Body found under the switch in {0}.\nThe glove is fused to the lever. Only Reading Room 2 has power."
+    m_Localized: "Her glove melted onto the lever in {0}.\nHer heart stopped. Put your ear to the wall in your room."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002038
-    m_Localized: "Power returned to Reading Room 2 when the backup lever was pulled."
+    m_Localized: "The mains were dead. The pulse in the wrist holding the lever stopped as Reading Room 2 lit up."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002044
@@ -784,7 +784,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002050
-    m_Localized: "Duty log · Before the blackout\nJust one person in Reading Room 2 tonight. The Transfer chief brought dinner. Two knocks outside, one inside, same as always.\nA long scratch on their wristband. I'll get them a new one tomorrow.<page>Last transmission\n“If I let go, it cuts out again. Someone's in the reading room. I'll power that one first.”"
+    m_Localized: "Duty log · Before the blackout\nOne night worker in Reading Room 2. Long scratch on the wristband I saw when they took the meal. Ends in 17. Get them a new one tomorrow.<page>Last recording\n“The mains are dead. How is it charging? If I let go, that room goes dark. Wait, my hand’s on my chest… Why can I only feel it beating in the wall?”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002051

@@ -54,7 +54,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
-    m_Localized: "Check your messages and connect the lens\nto access personnel records."
+    m_Localized: "No lens connected.\nOpen the attachment in Messenger to access the roster."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049906
@@ -554,7 +554,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
-    m_Localized: "Receiving items and duty log."
+    m_Localized: "Receiving items and duty log…"
     m_Metadata:
       m_Items: []
   references:

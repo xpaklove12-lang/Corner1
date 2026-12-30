@@ -17,11 +17,9 @@ namespace EyeMaze
         private readonly TMP_Text _body;
         private readonly Button[] _buttons;
         private readonly TMP_Text[] _labels;
+        private readonly float[] _buttonY;
         private int _first;
         private int _choice = NO_CHOICE;
-
-        internal static string IncidentTitle => Text("power");
-        internal static string Title => Text("identity");
 
         /// <summary>기록 창의 title과 body, 위에서 아래 순서의 파일 단추 buttons와 글 labels를 퇴실 신청서에 연결한다.</summary>
         internal FoundationExit(TMP_Text title, TMP_Text body, Button[] buttons, TMP_Text[] labels)
@@ -30,6 +28,7 @@ namespace EyeMaze
             _body = body;
             _buttons = buttons;
             _labels = labels;
+            _buttonY = System.Array.ConvertAll(buttons, button => ((RectTransform)button.transform).anchoredPosition.y);
         }
 
         /// <summary>사고 기록과 퇴실 문구 key를 현재 언어의 게임 표에서 읽어 반환한다.</summary>
@@ -51,20 +50,36 @@ namespace EyeMaze
             GameSound.Play(SoundCue.LookupDone);
         }
 
-        /// <summary>비상 전원실의 행동과 사인을 맞힐 때까지 단서를 보여 주고 정답 뒤 마지막 문장을 seconds 동안 남긴다.</summary>
-        internal IEnumerator ReconstructIncident(float seconds)
+        /// <summary>기록 렌즈 number에 따라 해당 시신의 사인을 묻고, 오답이면 증거를 다시 대조할 수 있게 한다.</summary>
+        internal IEnumerator ReconstructIncident(string number)
         {
-            yield return Solve("power", "powerClues", "powerQuestion",
-                ("fuse", "wrongFuse"), ("lever", null), ("impact", "wrongImpact"));
-            _body.text = Text("lastLight");
-            yield return Wait(seconds);
+            switch (number)
+            {
+                case "F-01":
+                    yield return Solve("flood", "floodClues", "floodQuestion",
+                        ("pipe", "noPipe"), ("crush", "noCrush"), ("reflection", null));
+                    break;
+                case "F-02":
+                    yield return Solve("power", "powerClues", "powerQuestion",
+                        ("fuse", "wrongFuse"), ("lever", null), ("impact", "wrongImpact"));
+                    break;
+                case "F-03":
+                    yield return Solve("screen", "screenClues", "screenQuestion",
+                        ("mimic", null), ("intruder", "noEntry"), ("cable", "noCable"));
+                    break;
+            }
         }
 
-        /// <summary>본인을 확인할 때까지 명단을 보여 주고, 복원한 기록을 읽은 뒤 knockInterval 간격으로 두드린다. 응답을 고르면 저장을 지우고 결말을 표시한다.</summary>
-        internal IEnumerator Run(float knockInterval)
+        /// <summary>조직도 chart에서 확정한 이름이 틀리면 사망 기록을 연다. 맞으면 발신함과 knockInterval 간격의 노크 뒤 응답에 따른 결말을 표시한다.</summary>
+        internal IEnumerator Run(FoundationChart chart, float knockInterval)
         {
-            yield return Solve("identity", "clues", "choose",
-                ("yoon", "wrongSeal"), ("lee", "wrongBand"), ("han", null));
+            if (chart.Mismatch != null)
+            {
+                GameSound.Play(SoundCue.LookupFail);
+                yield return Ask("identity", string.Format(Text("wrongName"), chart.ChosenName, Text(chart.Mismatch)), "title");
+                yield break;
+            }
+            GameSound.Play(SoundCue.LookupDone);
             yield return Ask("outbox", Text("warning"), "recover");
             yield return Ask("incident", Text("rescue"), "next");
             yield return Ask("incident", Text("survivor"), "unlock");
@@ -84,7 +99,7 @@ namespace EyeMaze
 
             bool replied = _choice == 0;
             if (replied) GameSound.Play(SoundCue.ScopeRingStep);
-            CaseSave.Delete();
+            if (!replied) CaseSave.Delete();
             yield return Ask(replied ? "echo" : "shelter", Text(replied ? "echoEnd" : "shelterEnd"), "title");
         }
 
@@ -117,6 +132,7 @@ namespace EyeMaze
                 string key = single ? "Enter" : (i + 1).ToString();
                 _labels[slot].text = $"[{key}]    {Text(actions[i])}";
             }
+            FitChoices(actions.Length);
 
             while (_choice == NO_CHOICE)
             {
@@ -127,6 +143,23 @@ namespace EyeMaze
             }
             EventSystem.current.SetSelectedGameObject(null);
             for (int i = 0; i < actions.Length; i++) _buttons[_first + i].gameObject.SetActive(false);
+        }
+
+        /// <summary>현재 언어의 본문이 긴 경우 선택지 count개의 간격은 유지하며 마지막 줄 아래로 내린다.</summary>
+        private void FitChoices(int count)
+        {
+            RectTransform body = _body.rectTransform;
+            RectTransform first = (RectTransform)_buttons[_first].transform;
+            RectTransform window = (RectTransform)first.parent;
+            float height = _body.GetPreferredValues(_body.text, body.rect.width, Mathf.Infinity).y;
+            Vector3 bottom = body.TransformPoint(0f, body.rect.yMax - height, 0f);
+            float top = window.InverseTransformPoint(bottom).y - window.rect.yMax - 16f;
+            float shift = Mathf.Min(0f, top - first.rect.yMax - _buttonY[_first]);
+            for (int i = _first; i < _first + count; i++)
+            {
+                RectTransform row = (RectTransform)_buttons[i].transform;
+                row.anchoredPosition = new Vector2(row.anchoredPosition.x, _buttonY[i] + shift);
+            }
         }
     }
 }

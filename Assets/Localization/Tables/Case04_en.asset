@@ -667,31 +667,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003000
-    m_Localized: "F-02 identified. Seo Yu-jin, duty engineer for Power.\nShe held the lever down to restore power to Reading Room 2."
+    m_Localized: "Hold up your wrist. Ends in seventeen.\nYu-jin was going to replace that band tomorrow, wasn’t she?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003001
-    m_Localized: "The person who took the meal had the same scratch on their wristband as I do."
+    m_Localized: "Yu-jin died too. In the power room."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003002
-    m_Localized: "Seo's log lists one person on duty in Reading Room 2 that night.\nAs always, two knocks outside drew one from inside."
+    m_Localized: "She’s still here.\nPut your ear to the monitor. You can still hear her heartbeat."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003003
-    m_Localized: "How did the thing that followed me know our signal?"
+    m_Localized: "First you copied Do-yun."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003004
-    m_Localized: "The last eye recorded the isolation of Reading Room 2.\nRepeated calls came from the door. No wristband was detected."
+    m_Localized: "Want to hear what you’re about to type?\n“Who locked this room?”"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003005
-    m_Localized: "I'll find out who sealed this room."
+    m_Localized: "…I hadn’t hit Send yet."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003006
-    m_Localized: "Sending record lens F-03.\nExit identification will resume once you identify your last colleague."
+    m_Localized: "Open the last eye.\nOnce the third name appears on the chart, you’re next."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003007
@@ -703,7 +703,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003009
-    m_Localized: "Archives"
+    m_Localized: "Archive relay"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003010
@@ -711,7 +711,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003011
-    m_Localized: "One person on duty in Reading Room 2. Chief Lee brought dinner.\nTwo knocks and one in reply. They did that even when the bell worked.\n\nA long scratch on the wristband of the person who took the meal. I'll bring a new one tomorrow."
+    m_Localized: "One person on the night shift in Reading Room 2. Chief Lee Do-yun brought dinner.\nTwo knocks, one back. They did that even when the bell worked.\n\nLong scratch on the wristband of the person taking the lunchbox. Last digits 17. Must replace it tomorrow."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003012
@@ -743,7 +743,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003019
-    m_Localized: "Beyond the mesh, two heavy steel doors swing shut. As they meet, I hear two knocks."
+    m_Localized: "Beyond the mesh, the two halves of the steel gate meet. The bolt slides home. Footsteps in the hall stop."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003020
@@ -759,7 +759,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003023
-    m_Localized: "A live feed of the hall outside Reading Room 2. A black figure stands in the white corridor, arms at its sides. Two knocks from the speaker. Two more behind me."
+    m_Localized: "Live feed outside Reading Room 2. A black figure, arms limp. Two knocks from the speaker. I tap the radio once. The figure vanishes. Two knocks behind me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003024
@@ -815,11 +815,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003037
-    m_Localized: "Body found at the isolation console in {0}. Reading Room 2 is sealed.\nNo one outside the door. Pairs of knocks keep coming."
+    m_Localized: "{0} is locked from inside. Nobody came in.\nLook at his throat. You can’t see it from the outside."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003038
-    m_Localized: "Security Control Room sealed Reading Room 2. The figure outside copied a human signal."
+    m_Localized: "The gate stayed shut. The instant the figure vanished from the screen, the same knocking came from behind."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003044
@@ -827,7 +827,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003045
-    m_Localized: "A red light glows on the radio. The last recording plays the same two knocks over and over."
+    m_Localized: "A red light glows on the radio. On the last recording, two knocks, one tap, then two knocks again."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003046
@@ -847,7 +847,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003050
-    m_Localized: "Access log · Reading Room 2\nOne occupant at meal delivery. No entry or exit before the notice. Only the terminal inside can send it.\nWhoever took the meal used the night controller's seal.<page>Last radio call\n“Chief Lee isn't in the hall. It's copying his knock. If you hear two, don't knock back. I'm sealing your room now.”"
+    m_Localized: "Access log · Reading Room 2\nThe person who took the meal was alone until the notice went out. No one entered or left.\nSeal used at the room terminal. Only the night controller or acting controller has clearance.<page>Last transmission · After notice receipt\n“Gate locked. Only that thing’s out there.”\nTwo knocks from the speaker. One tap on the radio casing. Two knocks behind him. A strangled gasp."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003051

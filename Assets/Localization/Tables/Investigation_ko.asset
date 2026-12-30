@@ -77,7 +77,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095058190
-    m_Localized: "\uBA54\uC2E0\uC800\uC5D0\uC11C \uBE44\uC0C1 \uC5F0\uB77D\uC744 \uD655\uC778\uD558\uACE0\n\uC218\uC815\uCCB4\uB97C \uC5F0\uACB0\uD558\uBA74 \uC870\uD68C\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    m_Localized: "기록 렌즈 미연결.\n메신저의 첨부 파일을 열어야 조회할 수 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049906
@@ -569,7 +569,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890090000004
-    m_Localized: "회수물과 근무 기록을 수신 중입니다."
+    m_Localized: "회수물과 근무 기록 수신 중…"
     m_Metadata:
       m_Items: []
   references:

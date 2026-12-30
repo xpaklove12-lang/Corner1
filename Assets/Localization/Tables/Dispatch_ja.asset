@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "{0}で遺体を発見。"
+    m_Localized: "{0}で見つけた。ずっと前から息をしてないよ。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "写真{1}枚を照合しました。捜索をお願いしたい場所は{0}です。"
+    m_Localized: "写真を{1}枚照らし合わせた。{0}だと思う。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "\u56DE\u53CE\u6A5F\u306B\u63A5\u7D9A\u3057\u307E\u3057\u305F\u3002\n{0}\u3092\u635C\u7D22\u3057\u307E\u3059\u304B\uFF1F"
+    m_Localized: "{0}に回収機を送る？\n中にいるものがまだ動いてても？"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "{0}\u306B\u56DE\u53CE\u6A5F\u3092\u9001\u308A\u307E\u3059\u3002"
+    m_Localized: "送って。{0}の中を自分の目で見る。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "{0}\u3067\u907A\u4F53\u3092\u767A\u898B\u3002\n\u5468\u8FBA\u306E\u907A\u7559\u54C1\u3092\u56DE\u53CE\u3057\u307E\u3059\u3002"
+    m_Localized: "{0}で見つけたよ。\n遺体のそばにあるものも持って帰るね。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "\u691C\u6848\u60C5\u5831\u3092\u5F85\u3061\u307E\u3059\u3002"
+    m_Localized: "どうやって死んだのか見せて。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "{0}\u306E\u635C\u7D22\u5B8C\u4E86\u3002\n\u907A\u4F53\u306A\u3057\u3002\u5199\u771F\u3068\u56F3\u9762\u3092\u518D\u78BA\u8A8D\u3057\u3066\u304F\u3060\u3055\u3044\u3002"
+    m_Localized: "{0}に遺体はないよ。\nじゃあ今、回収機の後ろから出てきたのは何？"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: "\u5199\u771F\u3092\u518D\u7167\u5408\u3057\u307E\u3059\u3002"
+    m_Localized: "扉を閉めて。もう一度写真を見る。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "\u56DE\u53CE\u6A5F\u306E\u96FB\u6C60\u5207\u308C\u3067\u3059\u3002\n\u635C\u7D22\u524D\u306E\u8A18\u9332\u306B\u623B\u308A\u307E\u3059\u3002"
+    m_Localized: "回収機の電池が切れた。\n足音だけは止まらないね。"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: "\u5F85\u3063\u3066\u304F\u3060\u3055\u3044\u3002\u4F4D\u7F6E\u3092\u518D\u78BA\u8A8D\u3057\u307E\u3059\u3002"
+    m_Localized: "待って。別の部屋かもしれない。"
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "\u56DE\u53CE\u6A5F\u306E\u6620\u50CF\u3092\u63A5\u7D9A\u4E2D\u3067\u3059\u3002"
+    m_Localized: "回収機の映像を待機中…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

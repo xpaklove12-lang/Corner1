@@ -102,11 +102,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "검안 정보를 전송합니다.\n회수물은 정리되는 대로 보내겠습니다."
+    m_Localized: "검안실 자동 전송\n검안관 사망 후 작성된 기록."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n오른손 손가락에 깊은 압박 자국. 문이 닫히는 쪽으로 몸이 끌렸다.\n옷과 바닥은 말라 있다. 개소 이래 이 방에 급수관을 설치한 적이 없다.\n사인   미상 · 익사 여부 확인 불가"
+    m_Localized: "F-01 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 30대 추정\n오른손에 손잡이를 꽉 쥔 자국. 양쪽 폐에 물이 가득하다.\n머리카락과 옷, 레일 위 먼지까지 말라 있다. 이 방에는 급수관이 없다.\n특이사항   물이 들어온 경로 불명"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -122,11 +122,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "사인 미상"
+    m_Localized: "양쪽 폐에 가득 찬 물"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 \u00B7 [date] \uBC1C\uACAC\n\uBC1C\uACAC \uC7A5\uC18C   [facility]\n\uC2E0\uCCB4   \uC5EC\uC131 \u00B7 30\uB300 \uCD94\uC815\n\uC190\uBC14\uB2E5\uACFC \uC7A5\uAC11 \uC548\uCABD\uC5D0 \uAC19\uC740 \uBAA8\uC591\uC758 \uD654\uC0C1. \uC804\uD658\uAE30 \uB36E\uAC1C\uAC00 \uB179\uC544\uB0B4\uB838\uB2E4.\n\uC0AC\uC778   \uC124\uBE44 \uAE30\uB85D\uACFC \uB300\uC870 \uD544\uC694\n\uACFC\uC804\uB958\uAC00 \uAE30\uB85D\uB41C \uC9C1\uD6C4 \uC81C2\uD310\uB3C5\uC2E4 \uC804\uC6D0\uC774 \uBCF5\uAD6C\uB410\uB2E4."
+    m_Localized: "F-02 · [date] 발견\n발견 장소   [facility]\n신체   여성 · 30대 추정\n손바닥과 절연 장갑 안쪽에 같은 화상. 주 전원은 이미 차단된 상태.\n축전지가 한 번 충전될 때마다 심전도에서 한 박자씩 사라졌다.\n심정지   제2판독실 전력 복구와 동시"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -142,11 +142,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "\uC804\uD658\uAE30 \uACFC\uC804\uB958"
+    m_Localized: "충전 때마다 맥박 누락"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n손가락이 제2판독실 격리 스위치를 누르고 있다. 뚜렷한 외상은 없다.\n사인   미상\n차단문 폐쇄 직후 관제실 영상이 하얗게 지워졌다. 판독실 쪽 화면만 남았다."
+    m_Localized: "F-03 · [date] 발견\n발견 장소   [facility]\n신체   남성 · 40대 추정\n손가락은 격리 스위치 위에 있다. 차단문이 닫힌 뒤 출입 기록 없음.\n목의 피부는 멀쩡하다. 안쪽 근육에만 목을 감싼 손가락 자국 다섯 개.\n호흡 정지   영상에서 형체가 사라진 직후"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -154,7 +154,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "뚜렷한 외상 없음"
+    m_Localized: "목 피부에 상처 없음"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -162,7 +162,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "사인 미상"
+    m_Localized: "목 안쪽에 손자국"
     m_Metadata:
       m_Items: []
   references:

@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855480
-    m_Localized: "No records received.\n\nCheck your messages."
+    m_Localized: "No files received.\n\nOpen Messenger when the emergency network chimes."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855481
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "Foundation emergency network\n\nReading Room 2 and recovery unit online.\nNo signal from the surface."
+    m_Localized: "Foundation emergency network\n\nVital signs in the Foundation    1\nReading Room 2    1\nAll other sectors    0\n\nExternal line severed. Incoming messages still accumulating."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000025
-    m_Localized: '-   Contacts ({0})'
+    m_Localized: "-   Channels  ({0})"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000155
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000021
-    m_Localized: +   Offline (0)
+    m_Localized: "+   External  (0)"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
@@ -155,11 +155,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000031
-    m_Localized: "Lab  /  Examination"
+    m_Localized: "Autopsy unit"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000033
-    m_Localized: Online (intranet)
+    m_Localized: "Vital signs  1"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000037
@@ -199,9 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: 'No photos received yet.
-
-      Scan the lens file you get in Messenger.'
+    m_Localized: "No photos recovered.\nOpen a record lens in Messenger to begin."
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -521,7 +519,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911812
-    m_Localized: "Reading Room 2   /   Terminal guide    [date]\n\nUse Memories for photos and Records for documents.\nOpen both windows and press F3 to compare."
+    m_Localized: "Reading Room 2   /   Night shift memo    [date]\n\nPhotos go to Memories. Documents go to Records. Open both and press F3 to compare them.\n\nCheck the org chart whenever you identify a body. My place is there too."
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911813

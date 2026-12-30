@@ -659,7 +659,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000000
-    m_Localized: "HQ Terminal"
+    m_Localized: "Unknown"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000001
@@ -667,7 +667,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000002
-    m_Localized: "Awaiting clearance to search {0}"
+    m_Localized: "{0}  /  Link open"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000003
@@ -675,7 +675,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000004
-    m_Localized: "Foundation record lens\nRecover three images from one eye. Ordinary memories may surface alongside the accident.\nSend the recovery unit to the room where the last image ends.<page>Identification\nCheck both sides of each item against the issue log. Match both the unit and the post on the night roster."
+    m_Localized: "Record lenses\nTurn the Optographer rings to align the light. Each eye yields three photos. Some memories predate the incident.\nPin a layer and turn the page. Check the room records, then send the recovery unit to the last room the person saw.<page>Identification\nTurn both items over and check the issue log. Find the staff member whose unit and post match.\nEstablish their identity and cause of death to uncover a clue about yourself on the org chart."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000005
@@ -683,7 +683,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000006
-    m_Localized: "Sending the facility log.\nOnce you have all three images, choose a room on the plan."
+    m_Localized: "Equipment log restored.\nLast reader deceased."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000007
@@ -695,7 +695,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000009
-    m_Localized: "Sending two recovered items and the duty log.\nTurn the items over to check their issue marks."
+    m_Localized: "Two items and the duty log.\nTurn them over. Don’t wipe anything off."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000010
@@ -707,31 +707,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001000
-    m_Localized: "Foundation HQ terminal. Identify yourself to leave Reading Room 2.\nEnter your name and staff ID."
+    m_Localized: "One vital sign left in the whole Foundation.\nYou. The one who just shut the door."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001001
-    m_Localized: "I can't remember my name. All I can read on my wristband is 17 at the end."
+    m_Localized: "Then who knocked twice outside?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001002
-    m_Localized: "Several staff IDs end in 17.\nSince the accident, memory loss has been reported where the lower corridors turned white."
+    m_Localized: "Me.\nYou can leave it shut. Just tell me your name."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001003
-    m_Localized: "Something black followed me out of there. When I shut the door, it knocked twice."
+    m_Localized: "My name… Why can’t I remember it?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001004
-    m_Localized: "No calls logged outside. Keep the door shut.\nThe eyes of three colleagues who died in the affected area still hold their last memories."
+    m_Localized: "Stop rubbing your wrist. That long scratch won’t come off.\nFind your name to get out alive. Give someone else’s and you die too."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001005
-    m_Localized: "Maybe one of them saw me."
+    m_Localized: "You can see my wrist from out there?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001006
-    m_Localized: "Sending lens F-01. Each solved ring restores a photo.\nPin a layer, then turn the page to compare rooms. Check the room records before sending the unit."
+    m_Localized: "Yes. I’ve still got three eyes.\nOpen the first one. Hear the water leaking?"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001007
@@ -743,15 +743,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001009
-    m_Localized: "Foundation HQ"
+    m_Localized: "Foundation emergency network"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001010
-    m_Localized: "Lower wing sealed"
+    m_Localized: "Automated notice · Sealed sector"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001011
-    m_Localized: "Doors in the affected wing open onto the wrong corridors. If you see a white corridor, shut the door immediately.\n\nIf your wristband is damaged, restore the duty records at the HQ terminal. Once you identify yourself, your door will lead to the surface shelter."
+    m_Localized: "Night lockdown log\nStaff who crossed the white corridor forgot their own names first. If your wristband is damaged, restore the death records and find yourself on the org chart.\n\nOne attempt at identification. The wrong name opens a door that does not lead to the surface.\n\nThis notice will repeat after the last person on duty dies."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001012
@@ -767,7 +767,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001015
-    m_Localized: "My face is close to the glass. All three chairs on the other side face the same way."
+    m_Localized: "Three fixed chairs behind the glass. I press my ear to the pane. Someone is breathing out underwater."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001016
@@ -783,7 +783,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001019
-    m_Localized: "I look down at two steel rails underfoot. Metal wheels rattle past."
+    m_Localized: "Two steel rails run under my feet. The wheels stop rattling. All I hear now is something scratching the glass."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001020
@@ -795,11 +795,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001022
-    m_Localized: "My ears feel blocked. An emergency light wavers above the water."
+    m_Localized: "An emergency light ripples above the water.\nA webbed hand presses against the glass."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001023
-    m_Localized: "I'm looking up through water. An emergency light stretches into a streak. Splashing footsteps draw closer."
+    m_Localized: "The emergency light blurs above the water. Long, webbed fingers press against the observation window. A huge milky eye stares at me."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001024
@@ -855,11 +855,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001037
-    m_Localized: "One body found in the passage at {0}.\nAn arm reaches between the rails to grip the door handle. The dust on the rails is dry."
+    m_Localized: "Found him in {0}. He’s still gripping the handle.\nDry dust on the rails. Water keeps spilling out of his mouth."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001038
-    m_Localized: "The rails in the Transfer Room were dry. The passage closed when the hand came free."
+    m_Localized: "The Transfer Room floor was dry. Only the man’s reflection went under."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001044
@@ -887,7 +887,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001050
-    m_Localized: "Handover notebook · Folded corner\nOne extra meal for the night shift. Take it to Reading Room 2.\nBell broken. Knock twice as usual.<page>Passage sensor\nHandle held open for 46 seconds after the seal broke.\nSignal lost just as one person crossed."
+    m_Localized: "Handover notebook · Folded corner\nOne extra meal for Reading Room 2. Bell broken. Knock twice as usual.<page>Passage sensor · Restored video\nHandle held for 46 seconds. One person crossed, the night worker from Reading Room 2.\nThe room stays dry. In the glass, the water rises to the man’s chin."
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001051

@@ -79,7 +79,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855480
-    m_Localized: "\uC218\uC2E0\uD55C \uAE30\uB85D\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.\n\n\uBA54\uC2E0\uC800\uC5D0\uC11C \uBE44\uC0C1 \uC5F0\uB77D\uC744 \uD655\uC778\uD558\uC2ED\uC2DC\uC624."
+    m_Localized: "수신 기록 없음.\n\n비상망이 울리면 메신저를 열 것."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855481
@@ -87,7 +87,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4090855482
-    m_Localized: "\uC7AC\uB2E8 \uBE44\uC0C1\uB9DD\n\n\uC81C2\uD310\uB3C5\uC2E4\uACFC \uD68C\uC218\uAE30\uAC00 \uC5F0\uACB0\uB418\uC5C8\uC2B5\uB2C8\uB2E4.\n\uC9C0\uC0C1 \uD68C\uC120\uC740 \uC751\uB2F5\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4."
+    m_Localized: "재단 비상망\n\n재단 전체 생체 신호    1\n제2판독실    1\n그 외 구역    0\n\n외부 회선은 끊겼다. 수신 기록은 계속 늘고 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 4090855483
@@ -107,7 +107,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000025
-    m_Localized: "-   \uB300\uD654 \uC0C1\uB300  ({0})"
+    m_Localized: "-   수신 회선  ({0})"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000155
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000021
-    m_Localized: "+   \uC624\uD504\uB77C\uC778  (0)"
+    m_Localized: "+   외부 회선  (0)"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000022
@@ -155,11 +155,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000031
-    m_Localized: "\uAC10\uC2DD\uC2E4  /  \uAC80\uC548"
+    m_Localized: "무인 검안실"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000033
-    m_Localized: "\uC628\uB77C\uC778  (\uB0B4\uBD80\uB9DD)"
+    m_Localized: "생체 신호  1"
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000037
@@ -199,8 +199,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: "\uC544\uC9C1 \uC218\uC2E0\uD55C \uC0AC\uC9C4\uC774 \uC5C6\uC2B5\uB2C8\uB2E4.\n\uBA54\uC2E0\uC800\uC5D0\uC11C
-      \uBC1B\uC740 \uC218\uC815\uCCB4 \uD30C\uC77C\uC744 \uD310\uB3C5\uD558\uC138\uC694."
+    m_Localized: "복원된 사진 없음.\n메신저로 온 기록 렌즈를 열면 판독을 시작한다."
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -518,7 +517,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911812
-    m_Localized: "\uC81C2\uD310\uB3C5\uC2E4   /   \uB2E8\uB9D0\uAE30 \uC774\uC6A9 \uC548\uB0B4    [date]\n\n\uD310\uB3C5\uD55C \uC0AC\uC9C4\uC740 \uAE30\uC5B5 \uC0AC\uC9C4\uC5D0, \uC218\uC2E0\uD55C \uBB38\uC11C\uB294 \uD310\uB3C5 \uAE30\uB85D\uC5D0 \uB0A8\uC2B5\uB2C8\uB2E4.\n\uB450 \uCC3D\uC744 \uD568\uAED8 \uC5F4\uACE0 F3\uC744 \uB204\uB974\uBA74 \uB098\uB780\uD788 \uB300\uC870\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4."
+    m_Localized: "제2판독실   /   야간 당직 메모    [date]\n\n사진은 기억 사진에, 문서는 판독 기록에 남는다. 둘을 열고 F3을 누르면 나란히 볼 수 있다.\n\n죽은 직원의 이름을 찾을 때마다 조직도를 다시 열어 볼 것. 내 자리도 거기 있다."
     m_Metadata:
       m_Items: []
   - m_Id: 72306833911813

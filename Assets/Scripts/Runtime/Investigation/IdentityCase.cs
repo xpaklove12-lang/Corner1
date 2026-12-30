@@ -213,6 +213,7 @@ namespace EyeMaze
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
         internal string OwnerName => NameOf(_owner);
+        internal string OwnerAssignment => $"{JobOf(_owner)}  /  {WorkplaceOf(_owner)}";
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal bool IsFacility => _isFacility;

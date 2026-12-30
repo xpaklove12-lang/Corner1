@@ -19,19 +19,19 @@ MonoBehaviour:
     m_Items: []
   m_TableData:
   - m_Id: 4095049847
-    m_Localized: "Body found at {0}."
+    m_Localized: "Found the body in {0}. It stopped breathing a long time ago."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049860
-    m_Localized: "Compared all {1} photos. Requesting a search at {0}."
+    m_Localized: "I checked {1} photos. Try {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049863
-    m_Localized: "Unit online.\nSearch {0}?"
+    m_Localized: "Send the unit to {0}?\nEven if what’s in there is still moving?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049864
-    m_Localized: "Send the unit to {0}."
+    m_Localized: "Send it. I want to see inside {0}."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049874
@@ -47,19 +47,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049889
-    m_Localized: "Body located at {0}.\nCollecting nearby items."
+    m_Localized: "Found the body in {0}.\nI’ll bring what was beside it."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049890
-    m_Localized: "I'll wait for the findings."
+    m_Localized: "Show me how they died."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049891
-    m_Localized: "Search complete at {0}.\nNo body. Check the photos against the plan."
+    m_Localized: "No body in {0}.\nThen what just followed the unit out?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095049892
-    m_Localized: I'll compare the photos again.
+    m_Localized: "Shut the door. Let me check the photos again."
     m_Metadata:
       m_Items: []
   - m_Id: 4095049893
@@ -67,7 +67,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 4095049894
-    m_Localized: "Recovery unit battery depleted.\nRestoring the last search checkpoint."
+    m_Localized: "The unit’s out of power.\nWhy can I still hear footsteps?"
     m_Metadata:
       m_Items: []
   - m_Id: 4095050000
@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 10220874870784
-    m_Localized: Wait. Let me check the location again.
+    m_Localized: "Wait. It might be another room."
     m_Metadata:
       m_Items: []
   - m_Id: 403502126231552
-    m_Localized: "Connecting to the recovery camera."
+    m_Localized: "Waiting for video…"
     m_Metadata:
       m_Items: []
   - m_Id: 403503439048704

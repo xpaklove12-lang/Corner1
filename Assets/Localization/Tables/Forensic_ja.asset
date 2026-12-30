@@ -83,11 +83,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000000013
-    m_Localized: "検案記録を送信します。\n回収品は整理が済み次第送ります。"
+    m_Localized: "検案室・自動送信\n検案官の死亡後に作成された記録。"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001039
-    m_Localized: "F-01・[date]発見\n発見場所   [facility]\n身体   男性・推定30代\n右手の指に強い圧迫痕。扉が閉まる方向に体が引きずられている。\n服も床も乾いている。開設以来この部屋に給水管はない。\n死因   不明。溺死かは判定不能。"
+    m_Localized: "F-01・[date]発見\n発見場所   [facility]\n身体   男性・30代と推定\n右手には取っ手を強く握った痕。両肺が水で満たされている。\n髪も服もレールのほこりも乾いている。この部屋に給水管はない。\n特記   水の流入経路不明"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001040
@@ -103,11 +103,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000001043
-    m_Localized: "死因不明"
+    m_Localized: "両肺を満たす水"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002039
-    m_Localized: "F-02 \u00B7 [date]\u767A\u898B\n\u767A\u898B\u5834\u6240   [facility]\n\u8EAB\u4F53   \u5973\u6027\u30FB30\u4EE3\u3068\u63A8\u5B9A\n\u624B\u306E\u3072\u3089\u3068\u624B\u888B\u306E\u5185\u5074\u306B\u540C\u3058\u5F62\u306E\u71B1\u50B7\u3002\u5207\u66FF\u5668\u306E\u30AB\u30D0\u30FC\u304C\u6EB6\u3051\u3066\u3044\u308B\u3002\n\u6B7B\u56E0   \u8A2D\u5099\u8A18\u9332\u3068\u306E\u7167\u5408\u304C\u5FC5\u8981\n\u904E\u96FB\u6D41\u306E\u8A18\u9332\u76F4\u5F8C\u3001\u7B2C\uFF12\u5224\u8AAD\u5BA4\u306E\u96FB\u6E90\u304C\u5FA9\u65E7\u3057\u305F\u3002"
+    m_Localized: "F-02・[date]発見\n発見場所   [facility]\n身体   女性・30代と推定\n手のひらと絶縁手袋の内側に同じ熱傷。主電源はすでに遮断。\n蓄電池が充電されるたび、心電図から一拍ずつ消失。\n心停止   第２判読室の電力復旧と同時"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002040
@@ -123,11 +123,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000002043
-    m_Localized: "\u5207\u66FF\u5668\u306E\u904E\u96FB\u6D41"
+    m_Localized: "充電のたびに脈が脱落"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003039
-    m_Localized: "F-03・[date]発見\n発見場所   [facility]\n身体   男性・推定40代\n指が第２判読室の隔離スイッチを押している。目立つ外傷なし。\n死因   不明\n遮断扉の閉鎖直後、管制室の映像が白く消え、判読室の映像だけが残った。"
+    m_Localized: "F-03・[date]発見\n発見場所   [facility]\n身体   男性・40代と推定\n指は隔離スイッチの上。遮断扉が閉じてから入退室なし。\n首の皮膚は無傷。その下の筋肉にだけ、喉をつかんだ五本の指の痕。\n呼吸停止   映像から人影が消えた直後"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003040
@@ -135,7 +135,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003041
-    m_Localized: "目立つ外傷なし"
+    m_Localized: "首の皮膚は無傷"
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003042
@@ -143,7 +143,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 719890000003043
-    m_Localized: "死因不明"
+    m_Localized: "首の皮下に手の痕"
     m_Metadata:
       m_Items: []
   references:
