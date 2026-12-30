@@ -516,6 +516,22 @@ MonoBehaviour:
     m_Key: case.roster.trait.eyebrowScar
     m_Metadata:
       m_Items: []
+  - m_Id: 1801335521259521
+    m_Key: case.card.heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259522
+    m_Key: case.card.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259523
+    m_Key: case.card.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1801335521259524
+    m_Key: case.card.stamp
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

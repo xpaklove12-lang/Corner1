@@ -179,6 +179,7 @@ namespace EyeMaze
         internal int Attempts => _attempts;
         internal int JobCount => JobOptions().Length;
         internal int PeopleCount => _people.Length;
+        internal string OwnerName => NameOf(_owner);
         internal LocalizedString[] BodyFacts => _bodyFacts;
         internal string Site => _site;
         internal int RangeCount => _ranges.Length;

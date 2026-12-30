@@ -55,7 +55,7 @@ namespace EyeMaze
         [SerializeField] private CaseMessenger _messenger;
         [SerializeField] private EvidenceReader _reader;
         [SerializeField] private IdentityWindow _identity;
-        [Tooltip("신원 확정 결과를 보여 준 뒤 대조 자료를 닫기까지 걸리는 시간(초)")]
+        [Tooltip("확인 또는 불일치 결과창을 표시하는 시간(초)")]
         [SerializeField, Min(0f)] private float _identityResultSeconds = 1.5f;
         [SerializeField] private DesktopWindow _messengerWindow;
         [SerializeField] private DesktopWindow _photoWindow;
@@ -142,7 +142,6 @@ namespace EyeMaze
             _comparison.Button.onClick.AddListener(ToggleComparison);
             _taskbar = _terminal.GetComponentInChildren<DesktopTaskbar>(true);
             _taskbar.ShowDesktop.onClick.AddListener(ToggleDesktop);
-            _taskbar.FinishDay.onClick.AddListener(_identity.FinishDay);
             _volume.Speaker.onClick.AddListener(ToggleVolume);
         }
 
@@ -684,16 +683,26 @@ namespace EyeMaze
             if (_mapWindow.IsOpen) Hide(_mapWindow, true);
         }
 
-        /// <summary>현재 사건의 신원 확정 결과를 잠시 표시한다. allConfirmed가 참이면 공용 자료와 조회 창도 닫도록 예약한다.</summary>
-        internal void CompleteIdentity(bool allConfirmed)
+        /// <summary>전환 화면 transition으로 제출 결과 result를 보여 주고 판정에 맞는 후속 처리를 시작한다.</summary>
+        internal void CompleteIdentity(DayTransition transition, IdentityWindow.Result result)
         {
-            StartCoroutine(CloseIdentityAfterResult(Day, allConfirmed));
+            StartCoroutine(CloseIdentityAfterResult(transition, result));
         }
 
-        /// <summary>확정한 사건 day의 대조 자료를 닫는다. allConfirmed이면 남은 검안서와 공용 소지품도 닫고 업무 종료가 가능하면 작업 표시줄에 표시한다.</summary>
-        private IEnumerator CloseIdentityAfterResult(CaseDay day, bool allConfirmed)
+        /// <summary>transition이 result를 보여 준 뒤 불일치이면 조회로 돌아가고, 일치하면 확인이 끝난 사건의 대조 자료를 닫는다.</summary>
+        private IEnumerator CloseIdentityAfterResult(DayTransition transition, IdentityWindow.Result result)
         {
-            yield return new WaitForSecondsRealtime(_identityResultSeconds);
+            _identityWindow.SetFront(false);
+            yield return transition.Confirm(result, _identityResultSeconds);
+            MarkFront();
+            if (!result.Matched)
+            {
+                _identity.FinishRejection();
+                yield break;
+            }
+
+            CaseDay day = result.Day;
+            bool allConfirmed = result.AllConfirmed;
             foreach (CaseNotepad pad in _notepads)
                 if (pad.Window.IsOpen && pad.File.Id == CaseFile.AUTOPSY && (allConfirmed || pad.File.Case == day))
                     Hide(pad.Window, true);
@@ -704,7 +713,8 @@ namespace EyeMaze
 
             if (!allConfirmed) yield break;
             if (_identityWindow.IsOpen) Hide(_identityWindow, true);
-            _taskbar.FinishDay.gameObject.SetActive(_identity.DayOver);
+            _messenger.OfferWanted();
+            _identity.TryFinishDay();
         }
 
         /// <summary>창 window를 화면에서 내리고 그다음 창을 맨 앞으로 삼는다. close가 참이면 작업 단추도 없앤다.</summary>

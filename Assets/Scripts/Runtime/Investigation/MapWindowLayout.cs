@@ -7,6 +7,7 @@ namespace EyeMaze
     {
         private const float TOP = 36f;
         private const float EDGE = 7f;
+        private const float MIN_MAP_HEIGHT = 200f;
 
         [Header("지도")]
         [SerializeField] private RectTransform _viewport;
@@ -16,15 +17,19 @@ namespace EyeMaze
         [SerializeField] private CandidateWindowLayout _candidates;
 
         [Header("후보 목록 펼치기")]
-        [SerializeField, Min(200f)] private float _mapHeight = 329f;
-        [SerializeField, Min(1)] private int _visibleRows = 4;
+        [SerializeField, Min(MIN_MAP_HEIGHT)] private float _mapHeight = 226f;
+        [Tooltip("지도 높이에 대한 후보 목록과 파견 영역의 높이 배수")]
+        [SerializeField, Min(1f)] private float _candidateHeightRatio = 2f;
+        [Tooltip("작은 비교 칸에서도 핀 번호가 겹치지 않도록 확보할 지도 높이")]
+        [SerializeField, Min(0f)] private float _compactMapHeight = 144f;
         [SerializeField, Min(0f)] private float _openSeconds = .26f;
-        [SerializeField, Min(3)] private int _focusColumns = 5;
         private float _openedAt;
         private float _closedHeight;
         private bool _opening;
 
         internal bool CandidatesShown => _candidates != null && _candidates.gameObject.activeSelf;
+        // 목록이 다 펼쳐진 뒤에만 파견 영역을 포함한 창의 최소 높이를 적용한다.
+        internal override float? MinimumHeight => CandidatesShown && !_opening ? null : TOP + MIN_MAP_HEIGHT + EDGE;
 
         protected override void OnEnable()
         {
@@ -66,19 +71,23 @@ namespace EyeMaze
         protected override float Arrange(float width, float height)
         {
             float inner = width - EDGE * 2f;
-            float closed = _closedHeight > 0f ? _closedHeight : TOP + _mapHeight + EDGE;
+            // 펼칠 공간을 미리 계산해 검색 전후에 같은 크기의 지도를 유지한다.
+            float preferred = _closedHeight > 0f ? _closedHeight - TOP - EDGE : _mapHeight;
+            float parts = 1f + _candidateHeightRatio;
+            float expanded = Resizer.ContentHeight(TOP + EDGE * 2f + preferred * parts);
+            float body = expanded - TOP - EDGE * 2f;
+            float mapShare = Mathf.Floor(body / parts);
+            float closed = TOP + mapShare + EDGE;
             float desired = closed;
             float mapHeight = height - TOP - EDGE;
             if (CandidatesShown)
             {
-                float list = _candidates.MeasureList(inner, _visibleRows);
+                float firstRow = _candidates.MeasureList(inner, 1);
                 float footer = _candidates.MeasureFooter(inner);
-                float expanded = Resizer.ContentHeight(closed + EDGE + list + footer);
-                // 비교 칸이나 작업 영역이 작을 때에도 최소 한 행과 파견 조작부를 남긴다.
-                float room = expanded - TOP - EDGE * 2f - footer;
-                mapHeight = Mathf.Min(closed - TOP - EDGE, Mathf.Max(room * .55f, room - 84f));
-                // 최대화로 생긴 여분은 지도에 배분해 목록이 다음 행 중간에서 끝나지 않게 한다.
-                if (Resizer.Maximized) mapHeight = Mathf.Max(mapHeight, room - list);
+                // 작은 비교 칸에서는 핀 번호와 첫 행을 우선하고 남은 공간이 좁아도 목록을 스크롤할 수 있게 한다.
+                float room = body - footer;
+                float minimum = Mathf.Min(_compactMapHeight, room * .65f);
+                mapHeight = Mathf.Max(minimum, Mathf.Min(mapShare, room - firstRow));
                 float listTop = mapHeight + EDGE;
                 float visible = Mathf.Max(0f, height - TOP - EDGE - listTop);
                 SetRect((RectTransform)_candidates.transform, EDGE, TOP, inner, height - TOP - EDGE);
@@ -97,7 +106,7 @@ namespace EyeMaze
                 _smallMap.localScale = new Vector3(inner / _smallMap.rect.width, mapHeight / _smallMap.rect.height, 1f);
             }
             if (_map.gameObject.activeSelf)
-                _map.FitMap(inner, mapHeight, CandidatesShown && _candidates.Focus ? _focusColumns : 0);
+                _map.FitMap(inner, mapHeight);
             return desired;
         }
     }

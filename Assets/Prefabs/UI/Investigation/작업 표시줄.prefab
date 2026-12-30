@@ -640,7 +640,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -668,7 +668,7 @@ MonoBehaviour:
   m_horizontalMapping: 0
   m_verticalMapping: 0
   m_uvLineOffset: 0
-  m_geometrySortingOrder: 0
+  m_geometrySortingOrder: 1
   m_IsTextObjectScaleStatic: 0
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
@@ -5071,7 +5071,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4916453166362323486}
   - {fileID: 5052983766524382990}
   - {fileID: 3800047210753866590}
   - {fileID: 4614372508473199105}
@@ -5447,7 +5446,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 4096
   m_textAlignment: 65535
@@ -6691,8 +6690,6 @@ MonoBehaviour:
   _desktopHint: {fileID: 4916453166362323683}
   _windowIcon: {fileID: 1845586909028017570}
   _restoreIcon: {fileID: 21300000, guid: c9bfb98968c946469aeb6f8f4e2da9ec, type: 3}
-  _finishDay: {fileID: 4916453166362323485}
-  _finishLabel: {fileID: 4916453166362323484}
 --- !u!1001 &4916453166362323465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6746,7 +6743,19 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_fontStyle
+      propertyPath: m_geometrySortingOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
+      propertyPath: m_fontColor.b
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
@@ -6819,122 +6828,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name:
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1001 &4916453166362323487
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8180405068404360200}
-    m_Modifications:
-    - target: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_Name
-      value: "오늘 업무 마치기"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 82
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -12
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 164
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 24
-      objectReference: {fileID: 0}
-    - target: {fileID: 5211358099298078167, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: -4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5211358099298078167, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_text
-      value: "오늘 업무 마치기"
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_fontSize
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 18
-      objectReference: {fileID: 0}
-    - target: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      propertyPath: m_enableAutoSizing
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4916453166362323482}
-  m_SourcePrefab: {fileID: 100100000, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
---- !u!224 &4916453166362323486 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6577446119539782978, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-  m_PrefabInstance: {fileID: 4916453166362323487}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4916453166362323485 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6577446119539782981, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-  m_PrefabInstance: {fileID: 4916453166362323487}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!114 &4916453166362323484 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6577446119539782980, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-  m_PrefabInstance: {fileID: 4916453166362323487}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!1 &4916453166362323483 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}
-  m_PrefabInstance: {fileID: 4916453166362323487}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4916453166362323482
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4916453166362323483}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
-  m_IgnoreLayout: 0
-  m_MinWidth: 164
-  m_MinHeight: -1
-  m_PreferredWidth: 164
-  m_PreferredHeight: -1
-  m_FlexibleWidth: -1
-  m_FlexibleHeight: -1
-  m_LayoutPriority: 1
 --- !u!1 &4916453166362323685 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6577446119539782977, guid: be9d0c5571e14d8491cf54e524ea6bc7, type: 3}

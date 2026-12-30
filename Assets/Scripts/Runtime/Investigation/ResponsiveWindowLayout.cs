@@ -14,6 +14,7 @@ namespace EyeMaze
         private readonly Dictionary<TMP_Text, string> _shown = new();
         private bool _dirty;
         protected DesktopResizer Resizer => _resizer;
+        internal virtual float? MinimumHeight => null;
 
         protected virtual void OnEnable()
         {

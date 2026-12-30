@@ -23,13 +23,21 @@ flowchart TD
     X -->|기회 남음| G
     X -->|두 번째| T[수사기록철을 빼앗김 CASE-47]
     T --> O[게임오버 창]
-    O -->|다시 하기| G
+    O -->|수색 다시 하기| G
+    O -->|신원 확인 다시 하기| S
     R -->|맞는 구역| F[시신 발견 CASE-07]
     F --> M[검안 정보 수신 CASE-10]
     M --> S[실종자 조회 CASE-13]
     S --> I[신원 확정 CASE-11]
-    I -->|틀림| S
+    I -->|틀림| U[불일치와 남은 기회 표시]
+    U -->|기회가 남음| S
+    U -->|세 번째 불일치| T
     I -->|맞음| E[사건 기록에 이름 기록]
+    E -->|다른 피해자가 남음| S
+    E -->|모두 확인, 수배 전단 있음| W[수배자 보고]
+    W -->|보고한 수배자가 맞음| N[업무 자동 종료 CASE-51]
+    E -->|모두 확인, 수배 전단 없음| N
+    N -->|다음 날이 있으면 저장 후 전환| A
 ```
 
 ## 기능
@@ -126,11 +134,11 @@ flowchart TD
 
 ### 후보 고르기 (CASE-21)
 
-검색을 마치면 지도 창이 아래로 펼쳐진다. 지도에 남은 곳의 번호와 아래 목록의 시설 기록을 대조해 파견할 곳을 고른다.
+처음에는 지도만 보인다. 검색을 마치면 지도 아래로 지도 높이의 두 배만큼 후보 선택 영역이 펼쳐진다. 지도에 남은 곳의 번호와 아래 목록의 시설 기록을 대조해 파견할 곳을 고른다.
 
 - 사진 수신 시 범위가 원이나 부채꼴 여러 개로 나뉘어 하나씩 나타난다. 강가는 지도의 강을 따라 상류부터 띠로 칠해진다. 후보 검색을 누르면 진행 단추에 진행률이 보이고, 재생 중인 연출이 끝나면 결과가 나온다.
 - 두 번째 사진부터는 다 칠한 뒤 앞 사진과 겹치지 않는 조각이 하나씩 회색으로 바뀌었다가 사라진다. 겹친 곳은 진하게, 한쪽에만 든 곳은 연하게 보인다.
-- 1일차에는 사진 세 장으로 여섯 곳까지 좁힌다. 전체 지도와 후보 중심 보기를 오갈 수 있다. 목록에는 번호, 시설명, 작업 내용, 근무와 인원이 나온다. 시설명은 굵게, 마우스를 올린 줄은 연한 파란색, 선택한 줄은 남색으로 표시한다.
+- 1일차에는 사진 세 장으로 여섯 곳까지 좁힌다. 창 제목 바로 아래에 전체 지도가 보인다. 시신을 발견하면 발견 구역을 알리는 범례가 나온다. 목록에는 번호, 시설명, 작업 내용, 근무와 인원이 나온다. 시설명은 굵게, 마우스를 올린 줄은 연한 파란색, 선택한 줄은 남색으로 표시한다.
 - 다른 창을 보거나 지도를 닫아도 검색은 이어진다. 수사 사진 창에서 지도를 다시 열면 결과도 함께 보인다. 헛걸음하거나 다시 하기를 눌러도 범위와 핀은 남고 다시 검색하지 않는다.
 - 지도에서 격자 번호를 숨기고 시설 핀으로 위치를 표시한다. 내부 좌표는 수색 판정과 현장 장면 선택에 사용한다. 시설 기록이나 대조 지도의 핀을 누르면 고르고, 다시 누르면 해제된다. 핀과 같은 번호의 행이 함께 강조되고 가려진 행은 보이는 곳까지 스크롤된다. 고른 핀은 파랗게 커지고 그 옆에 시설명이 표시된다. 선택을 풀면 이름표가 사라지고 시신 발견 후에는 발견 시설명을 표시한다.
 - 틀린 후보는 사진 한 장과 꼭 어긋난다. 무엇이 어긋나는지는 알려 주지 않고, 맞는지는 수사팀을 보내야 안다.
@@ -208,8 +216,10 @@ flowchart TD
 
 - 신원 확정은 피해자별로 세 번까지 시도한다. 틀리면 그 사람만 잠기고 하단에 남은 기회가 표시된다. 마지막 한 번은 붉게 표시한다. 세 번 틀리면 수사 제외 장면과 게임오버로 이어진다. 다시 하기는 해당 피해자의 오답과 선택만 지우고 자료와 직접 제외한 표시는 유지한다. 수사팀 출동 횟수와 별개다(CASE-49).
 - 맞으면 선택이 잠긴다. 접수 기록을 보내는 날이면 그 기록에 이름이 적힌다.
-- 신원을 확정하면 결과를 잠시 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다. 틀리면 창을 닫지 않는다.
-- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 메신저와 다른 문서는 남는다. 이때 다음 날로 넘어갈 수 있으면 작업 표시줄에 “오늘 업무 마치기”가 나온다.
+- “신원 확정”을 누르면 모니터 안에 파란 제목줄의 “신원 기록표”가 뜬다. 사건 번호와 날짜가 보이고 성명란에 고른 사람의 이름이 한 글자씩 입력된다.
+- 진행 막대가 차면 맞힌 경우 “확인” 표시와 짧은 확인음이 나온다. 틀리면 붉은 바탕에 “불일치”가 뜨고 실패음이 난다. 막대가 붉게 바뀌고 날짜 자리에 남은 기회가 표시된다. 마지막 오답도 이 화면이 닫힌 뒤 수사 제외 장면으로 넘어간다.
+- 맞힌 경우에만 결과를 보여 준 뒤 그 사람의 검안서와 소지품 창을 닫는다. 다른 사람의 신원을 확인할 일이 남아 있으면 실종자 조회 창과 공용 소지품은 그대로 둔다.
+- 모두 확정하면 실종자 조회와 남은 검안서·소지품 창을 최소화한 것까지 닫는다. 수배 전단을 쓰는 날에는 강연수의 연락으로 이어지고, 남은 업무가 없으면 자동으로 다음 날로 넘어간다(CASE-51).
 
 ### 실종자 조회 (CASE-13)
 
@@ -225,7 +235,7 @@ flowchart TD
 ### 후보 제외와 불일치 (CASE-49)
 
 - 후보를 직접 제외하면 명단에 취소선이 남는다. 제외한 사람을 다시 복원할 수 있다. 같은 명단을 보더라도 제외한 사람은 눈마다 따로 기억한다.
-- 신원 확정에 실패한 사람은 “불일치”로 표시한다. 조건을 바꾸거나 직접 제외한 사람을 복원해도 불일치한 사람은 해당 눈에서 다시 확정할 수 없다.
+- 신원 확정에 실패하면 결과창이 닫힌 뒤 명단에서 고른 사람을 “불일치”로 표시한다. 조건을 바꾸거나 직접 제외한 사람을 복원해도 불일치한 사람은 해당 눈에서 다시 확정할 수 없다.
 - 다른 눈에서 신원을 확정한 사람도 다시 선택할 수 없다. 명단에서 조건을 초기화해도 직접 제외한 표시와 불일치 기록은 유지된다.
 
 ### 모니터 포인터 (CASE-26)
@@ -245,13 +255,13 @@ flowchart TD
 - 새 창을 열면 먼저 연 창이 뒤에 남는다. 창을 누르면 앞으로 온다. 제목 표시줄 왼쪽에는 프로그램 아이콘과 제목, 오른쪽에는 최소화, 최대화·복원, 닫기 단추가 놓인다. 맨 앞 창만 제목 줄이 파랗고 나머지는 회색이다. 단추 위에서 끌어도 창은 움직이지 않는다.
 - 작업 표시줄에는 연 순서대로 단추가 있다. 단추에는 파일이나 프로그램 이름을 줄이지 않고 적고, 너비는 그 이름에 맞춘다. 시작 단추, 열린 창 단추와 시계는 아래쪽 유리 가장자리와 작업 표시줄 위쪽 선 사이에 정렬한다. 누르면 그 창이 앞으로 오고, 이미 맨 앞이면 최소화된다. 닫기를 누르면 그 창만 닫힌다.
 - 시작 옆의 겹친 창과 아래 화살표를 누르면 보이던 창만 한꺼번에 최소화한다. 화살표가 위를 향할 때 다시 누르면 그 창들이 원래 순서로 돌아온다. 미리 최소화했거나 그사이 닫힌 창은 돌아오지 않는다. 복원 전에 창을 따로 열면 화살표가 다시 아래를 향한다.
-- 마우스를 올리면 아래 화살표에는 “모든 창 최소화”, 위 화살표에는 “이전 화면으로”가 나온다. 나란한 창 두 개 그림에는 “비교  F3”이나 “복원  F3”이 나온다. 복원할 수 있을 때는 단추가 눌려 보인다.
+- 마우스를 올리면 밝은 배경에 굵은 검은 글씨로 안내가 뜬다. 아래 화살표에는 “모든 창 최소화”, 위 화살표에는 “이전 화면으로”가 나온다. 나란한 창 두 개 그림에는 “비교  F3”이나 “복원  F3”이 나온다. 복원할 수 있을 때는 단추가 눌려 보인다.
 - 창을 열거나 닫고 최소화하거나 복원해도 다른 창은 움직이지 않는다. 두 창 이상 보일 때 작업 표시줄의 비교 단추나 F3을 누르면 그때 보이는 창을 나란히 놓는다. 사진 창이 없을 때는 두 개를 좌우에, 세 개를 왼쪽에 둘과 오른쪽에 하나로, 네 개를 두 줄에 둘씩 놓는다. 수사 사진 창이 보이면 사진 창의 자리와 크기를 유지하고 양옆에서 공간이 더 넓은 쪽에 다른 창을 놓는다. 지도와 그 아래 후보 목록은 한 창으로 배치한다. 아이콘과 작업 표시줄은 그대로 두고 창만 남은 공간에 맞춘다.
 - 비교를 시작할 때는 보이는 창의 최대화를 먼저 해제한다. 비교 중에 창을 최대화했다가 제목 줄에서 복원하면 같은 비교 칸으로 돌아간다. 작업 표시줄의 복원 단추나 F3을 다시 누르면 비교할 때 배치했던 창만 원래 위치와 크기로 돌아간다. 비교 중 새로 연 창과 수사 사진 창은 직접 조절한 위치와 크기를 유지한다.
 - 검안 정보는 사람마다 독립된 메모장으로 열린다. 두 사람을 맡은 날에는 첨부와 목록, 창 제목에 “02-0113-A.txt”처럼 사건 번호만 적고, 작업 표시줄에도 같은 번호를 적는다. 대화 상대를 바꾸거나 메신저를 닫아도 남는다. 같은 파일을 누르면 읽던 위치 그대로 앞으로 온다. 제목줄의 닫기 단추나 Esc로 해당 메모장만 닫는다.
 - 메모장은 제목 줄이 서로 어긋나도록 열리며 작업 표시줄에서 문서를 전환한다. 제목 줄의 최소화와 닫기는 단추 가장자리 바깥까지 누를 수 있다.
 - 단축키는 맨 앞 창에만 듣는다. 파견 대화 중에도 다른 창을 볼 수 있고, 그동안 대화는 넘어가지 않으며 고른 후보도 바뀌지 않는다. 수색 결과가 나오면 메신저가 맨 앞에 온다.
-- 사진을 받으면 사진과 지도를 나란히 연다. 작업 표시줄에는 사진과 지도 단추가 하나씩 있다. 지도 창을 최소화하거나 복원하거나 닫으면 그 안의 후보 목록도 함께 움직인다.
+- 사진을 받으면 사진과 지도를 나란히 연다. 처음에 지도가 좁으면 사진 옆 빈 공간에 맞춰 사진 창 너비의 약 1.7배까지 넓힌다. 작업 표시줄에는 사진과 지도 단추가 하나씩 있다. 지도 창을 최소화하거나 복원하거나 닫으면 그 안의 후보 목록도 함께 움직인다.
 - 실종자 조회를 연 채 별도 창에서 검안 정보를 읽을 수 있다. 신원을 확정하면 열어 둔 피해자 기록에도 이름이 적힌다.
 - 인계와 이후 연락은 같은 메신저 창과 작업 단추를 사용한다. 인계 중에도 수사 사진과 실종자 조회 아이콘은 각각 해당 창을 연다.
 
@@ -265,12 +275,12 @@ flowchart TD
 - 메신저, 수사 사진, 수사 지도와 실종자 조회는 글자 크기를 유지한 채 현재 창 너비에 맞춰 내용을 배치한다. 필요한 만큼 창 높이를 맞추고 작업 표시줄과 화면 위쪽 경계에 닿으면 본문을 스크롤한다. 사용자가 직접 높이를 정했거나 비교 배치 중이면 정해진 높이를 우선한다. 창 너비만 조절하면 자동 높이를 유지한다.
 - 메신저는 폭 740 미만이거나 높이 340 미만일 때 연락처를 위쪽 탭으로 바꾼다. 출동 보고 중에는 좁은 창의 연락처 탭을 접고 아래쪽에 회신과 파견 단추를 둔다.
 - 수사 사진은 폭 740 이상에서 사진과 조사 글을 좌우에 놓고, 더 좁으면 위아래로 놓는다. 사진의 비율을 지키고 사진 이동과 진행 단추는 스크롤 영역 밖에 둔다.
-- 검색이 끝나면 수사 지도의 윗선과 지도 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다. 비교 배치 등으로 높이가 부족하면 지도와 목록을 주어진 공간에 맞추고 파견 영역을 남긴다.
-- 너비와 관계없이 지도 아래에 후보 목록을 둔다. 기본 크기에서는 네 행이 보이고 나머지는 세로 스크롤바로 확인한다. 좁으면 시설별로 정보를 여러 줄에 나눠 표시하고 파견 단추를 안내 아래에 둔다.
+- 수사 지도는 처음에 화면 절반보다 작게 열린다. 검색이 끝나면 지도의 윗선과 크기를 유지하며 창의 아랫변만 내린다. 작업 표시줄에 닿으면 필요한 만큼 창을 위로 옮긴다.
+- 제목 줄과 여백을 뺀 높이의 위쪽 3분의 1은 지도, 아래쪽 3분의 2는 후보 목록과 파견 영역이다. 목록만 세로로 스크롤한다. 폭이 좁으면 파견 단추를 안내 아래에 둔다. 비교 칸처럼 높이가 부족한 곳에서는 핀 번호와 목록, 파견 단추를 함께 볼 수 있도록 비율을 조정한다.
 - 실종자 조회는 성별과 주 사용 손을 한 줄에 놓는다. 폭 606 미만이면 두 조건을 별도 줄로 나누고 각 조건의 선택지를 두 열로 배치한다. 이때 명단 한 행을 여러 줄로 나누고 신고 기록의 각 항목에 제목을 붙인다. 선택한 사람의 기록은 화면 아래에 가려지지 않게 스크롤한다.
 - 소지품 창에서는 그림의 비율을 유지하고 설명과 뒤집기 단추를 남긴다. 작은 창은 축소 그림 아래의 이름을 접고, 물건이 하나면 선택 목록 전체를 접는다.
 - 글을 읽을 수 있는 최소 크기보다 작아지지 않고, 화면과 작업 표시줄을 넘어 커지지 않는다.
-- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다.
+- 바꾼 크기는 최소화하거나 닫았다 열어도 유지한다. 이어 할 때 창의 위치와 크기, 자동 높이 여부를 복원한다. 수사 지도는 처음 열 때만 사진 옆 공간과 저장된 너비를 비교해 넓히고 검색 결과 유무에 맞춰 높이를 다시 정한다.
 
 ### 작업 표시줄의 스피커 (CASE-40)
 
@@ -378,7 +388,16 @@ flowchart TD
 - 서로 다른 지도를 쓰면 고른 후보와 수색 기록이 눈마다 따로 남고 출동 기회도 눈마다 두 번이다. 한 눈에서 다 쓰면 게임오버고, 다시 하면 그 눈의 지도 대조부터 한다. 다른 눈의 진행은 남는다.
 - 3일차에는 지도, 고른 후보, 수색 기록과 출동 기회를 공유한다. 한 눈에서 필요한 사진을 모두 받았어도 다른 눈의 사진이 남아 있으면 그 눈의 판독을 이어 간다. 메신저에서 사건 번호가 붙은 검안 파일 두 개를 함께 받아 나란히 읽을 수 있다. 사건 기록에서는 선택한 눈의 검안 파일이 보인다. 함께 발견한 소지품 연락은 한 번만 온다.
 - 이름을 확정한 사람은 다른 눈의 검색 결과에 "신원 확인됨"으로 나오고 고를 수 없다. 이미 골라 뒀다면 선택도 풀린다.
-- 모든 눈의 이름을 확정해야 "오늘 업무 마치기"가 나온다.
+- 한 사람만 확인하면 남은 사람의 수사를 계속한다. 두 사람 모두 확인한 뒤에만 하루가 끝난다.
+
+### 업무 자동 종료 (CASE-51)
+
+오늘 맡은 사람의 신원을 모두 확인하고 필요한 보고까지 마치면 별도 단추 없이 다음 날로 넘어간다.
+
+- 1·2일차에는 신원 일치 결과가 끝나면, 3일차에는 두 번째 일치 결과가 끝나면 스탠드가 꺼진다. 게시판의 종이 카드를 확대하는 장면은 없다.
+- 수배 전단이 있는 날에는 보고한 수배자가 맞다는 답을 끝까지 받아야 한다. 달력에 다음 날이 없으면 날짜를 넘기지 않는다.
+- 화면이 완전히 어두워지면 다음 날을 저장하고 다음 날 책상이 밝아진다. 전환 중에는 다른 조작을 받지 않는다.
+- 게시판에는 오늘의 “신원 미상” 카드가 걸려 있다. 신원을 확인한 사람의 이름은 해당 카드에 남고 이어하기로 들어와도 지난 이름이 보인다.
 
 ### 수사할 눈 바꾸기 (CASE-31)
 
@@ -426,6 +445,9 @@ flowchart TD
 
 ### 구성
 
+- [신원 확인 결과](../../Assets/Prefabs/UI/Investigation/신원%20확인%20결과.prefab)는 바탕 화면 안에 두고 수사관 컴퓨터에서 하루 넘기기에 연결한다. 단말의 다른 창과 같은 카메라로 그리며 작업 표시줄 단추는 없다.
+- [신원 기록표](../../Assets/Prefabs/UI/Investigation/신원%20기록표.prefab)는 게시판에 거는 종이 카드다. [하루 넘기기](../../Assets/Prefabs/UI/Investigation/하루%20넘기기.prefab)에서 화면이 밝아지고 어두워지는 시간을 조절한다. [사건 게시판](../../Assets/Prefabs/UI/Investigation/사건%20게시판.prefab)은 수사실의 SM_Board_1 아래에 놓고 조명을 연결한다.
+
 - 크레딧, 시신 발견, 헛걸음, 수사 제외 장면의 건너뛰기 아이콘과 원형 바, 조작키는 `Assets/Prefabs/UI/SkipIndicator.prefab`에서 함께 관리한다.
 - 사건 일시는 `CaseDay`의 사건 일시 항목 또는 [Text 편집기의 사건 시간](dialogue-editor.md)에서 정한다. 첫 네 사건은 2002년 1월 11일부터 하루씩 이어지고 모두 해가 진 뒤인 20:00에 시작한다. 단계의 시각은 판독과 출동에 걸리는 시간만 더한 값이고, 게임에서는 플레이한 시간이 더해져 더 늦어진다. 첫 판독, 파견, 시신 발견, 검안 정보 수신은 1일차가 20:12, 20:33, 20:57, 21:20, 2일차가 20:09, 20:31, 21:02, 21:29, 3일차가 20:10, 20:32, 20:59, 21:38, 4일차가 20:15, 20:34, 20:56, 21:27이다. 시작에서 첫 판독까지가 첫 사진에 걸리는 시간이고, 가운데 사진에 걸리는 시간도 같은 곳에 적는다. 비우면 고르게 나눈다. 파견에서 시신 발견까지가 헛걸음 한 번에, 파견에서 검안 정보 수신까지가 시신을 찾은 출동에 걸리는 시간이다. 하루에 고를 수 있는 후보의 영상은 모두 밤이어야 한다. 날짜 서식은 Game 표의 `case.date`, `day2.case.date`, 시각 서식은 `case.desktop.clock`에 있다.
 
@@ -438,7 +460,7 @@ flowchart TD
 - `OptographerStation`의 조리개 구동 설정에서 회전 시작 시점, 작동 시간, 회전 각도와 날이 열리는 시점을 조절한다. 광학부의 회전축은 렌즈 캔버스의 중심이다. 조리개가 판독 화면을 가릴 수 있도록 두 오브젝트를 같은 카메라 레이어에 두고 조리개를 캔버스보다 뒤에 그린다.
 - 착석 카메라는 책상과 장비를 보여 준다. 전용 카메라가 그린 단말 화면을 모니터 모델의 유리 면에 입힌다. 바탕 화면과 작업 표시줄의 곡률은 모델에서만 가져오고 `CrtSurface`는 가장자리 밝기만 조절한다. 클릭, 드래그와 사진의 도착점은 같은 유리 삼각형과 UV를 기준으로 변환한다. 모니터의 두 번째 서브메시는 화면 전체를 쓰는 UV를 가진 유리다. CRT Camera와 유리 재질은 씬에서 같은 CrtDesktop 렌더 텍스처를 사용한다. 이전 씬에 유리 표시부가 없으면 클릭과 사진 도착점은 기존 월드 캔버스를 기준으로 계산한다.
 - 수사실 UI는 `Assets/Prefabs/UI/Investigation/`에서 창별로 연다. `수사관 컴퓨터`에서 판독과 바탕 화면, 출동 장면과 게임오버 창을 묶고, `바탕 화면`에서 내부망, 기록 열람, 사진 뷰어, 수사 지도, 신원 확인과 시작 메뉴를 배치한다. 씬에는 시스템과의 연결을 둔다. 창마다 있는 `DesktopWindow`가 제목 줄과 작업 단추를 맡는다.
-- 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `바탕 화면`에서 지도 창 아래에 연결한 `수색 후보 창` 프리팹에서 편집한다. 지도 높이와 표시할 행 수, 펼치는 시간은 `수사 지도 창`에서 조절한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
+- 사진과 조사 글은 `수사 사진 뷰어`, 지도 미리보기와 대조 지도는 `수사 지도 창`, 시설 기록과 파견 단추는 `바탕 화면`에서 지도 창 아래에 연결한 `수색 후보 창` 프리팹에서 편집한다. 지도 높이와 후보 영역의 높이 배수, 펼치는 시간은 `수사 지도 창`에서 조절한다. 대조 지도 안의 핀은 `수사 지도`에서 편집한다. 광경과 조사 글이 나오는 "떠오르는 기억"은 `수사관 컴퓨터`에 있다. `메신저창` 안의 `출동 보고`도 따로 연다.
 - 단말 창의 배색과 글자, 조작 상태는 [UI 창 디자인 가이드](../art/ui-windows.md)를 따른다. 메신저(CASE-02), 수색 후보(CASE-21), 실종자 명단(CASE-11), 문서(CASE-14)는 `Assets/Prefabs/UI/Scrollbar.prefab`을 공유한다. 밝은 회색 트랙과 은회색 입체 손잡이, 마우스를 올리거나 눌렀을 때의 색은 공용 프리팹에서 조절한다. 창마다 배치와 스크롤 연결은 따로 둔다.
 - `시신 발견 장면`과 `헛걸음 장면`은 장소마다 동영상 하나를 튼다. 영상은 재생할 때만 불러오므로 프리팹을 단독으로 열면 검은 화면만 보인다. `수사관 컴퓨터` 안에서는 두 장면의 CanvasGroup 알파를 0으로 두고 자식 RawImage를 끈다. 장소 번호마다 쓸 영상과 소리, 앞쪽 검은 화면의 길이, 어두워지고 밝아지는 시간은 두 프리팹의 `FoundCutscene`에서 정한다. 영상에는 소리가 없고 소리는 따로 낸다. 번호에 맞는 영상이 없으면 장면을 재생하지 않는다. 후보를 더하거나 번호를 바꾸면 이 표도 맞춘다. 글자가 나오는 여덟 곳은 글자를 뺀 영상에 `Dispatch_장소Letters`를 이어 게임이 글자를 얹는다. 대사 뒤에 머무는 시간은 `출동 보고`의 `DispatchReport`에서 정한다.
 - `Assets/Scenes/CoreLoop/Investigation.unity`는 독립 실행 씬이다. Unity에서 이 씬을 열고 재생하면 수사실에서 시작한다. 기본 빌드 시작 씬은 본편의 Title이다. `Assets/Arts/Investigation/`의 `Apartment`에 책상과 소품, `Opto`에 장비 메시와 재질, `Seoul`에 창밖 야경이 있다. 여러 곳이 함께 쓰는 파일은 종류별로 `Shaders`, `Materials`, `Textures`, `RenderTextures`, `UI`(창 아이콘과 `Cutscenes`), `Photos`, `Audio`, `Models`에 둔다. 조명과 창문, 안개는 씬에 두며 환경과 장비 초점은 `Assets/Settings/`의 볼륨 프로파일에서 조절한다.
@@ -452,10 +474,12 @@ flowchart TD
 
 - 하루에 눈을 여러 개 주려면 달력에 넣은 첫 사건의 "같은 날 함께 맡는 사건"에 나머지 `CaseDay`를 넣는다. 탭 자리는 세 개다. 인계 대사와 바탕 화면의 그날 글은 첫 사건의 것을 쓴다. `Assets/Data/CaseDayTrial.asset`은 1일차와 2일차를 묶은 시험용 날이고 달력에 넣지 않는다. 확인할 때만 `CaseCalendar`의 시험용 날 칸에 넣고 씬을 바로 재생한 뒤 비운다.
 - 수사 단말에서 최소화할 수 있는 창은 [공용 제목 표시줄](../../Assets/Prefabs/UI/DesktopTitleBar.prefab)을 공유한다. 메모장도 같은 단추 연결을 사용한다. 아이콘과 제목, 번역 키와 창 참조는 각 창에서 지정한다.
-- [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화와 업무 종료는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
+- [작업 표시줄](../../Assets/Prefabs/UI/Investigation/작업%20표시줄.prefab)을 프리팹 모드로 열면 시작, 모든 창 최소화, 열린 창 네 개, 비교와 시계를 함께 편집할 수 있다. `바탕 화면`의 인스턴스에는 처음에 예시 단추를 숨기는 설정과 창·음량 조절 칸의 연결이 있다. 모든 창 최소화는 공용 수사 단말 버튼을 사용한다. 아래 화살표는 ‘겹친 창과 화살표’의 Image에, 위 화살표는 DesktopTaskbar의 Restore Icon에 연결한다. 신원 확정 결과가 보이는 시간은 수사실의 CaseDesktop에서 조절한다.
 - 탭은 `눈 고르기` 프리팹 하나를 창마다 놓은 것이다. 렌즈 아래 탭은 씬의 `옵토그래퍼 렌즈 표시`에 있고 색만 장비에 맞춰 덮어썼다.
 
 ### 주의
+
+- 게시판의 카드 칸은 피해자 수만큼 둔다. 현재는 1일차, 2일차, 3일차 A와 B, 4일차 순서로 다섯 칸이다. 같은 날의 확정 순서는 카드 위치를 바꾸지 않는다. 지난 이름은 저장된 날짜와 사건의 정답에서 읽는다.
 
 - 하루의 가장 늦은 끝은 `CaseDay`에 적고 1일차부터 23:43, 23:46, 23:49, 23:45다. 시계는 그 시각에서 남은 판독과 출동에 걸릴 시간, 헛걸음 한 번, 뒤에 남은 일마다 10분(`EvidenceReader`)을 뺀 시각에 멈춘다. 이 값들을 바꾸면 첫 사진 앞에서 멈추는 시각이 너무 이르지 않은지 확인한다.
 - 메신저에 시각을 적는 간격(5분)은 `CaseMessenger`, 글자 크기와 색, 위아래 여백은 `CaseChatLog`, 옆의 선은 `메신저창.prefab`의 "시각 옆 선"에서 정한다.
@@ -498,23 +522,24 @@ flowchart TD
 | CASE-08 | `IrisBeamStage.TraceBranch`, `IrisBeamStage.TraceExit`, `EvidencePuzzle.GuideRefraction` |
 | CASE-09 | `DispatchReport.Conclude`, `DispatchReport.RetryFromMap`, `EvidenceReader.PrepareRetry`, `EvidenceReader.Reopen` |
 | CASE-10 | `CaseMessenger.OfferAutopsy`, `CaseFile.Body`, `DialogueFlow` |
-| CASE-11 | `IdentityWindow.Submit`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-11 | `IdentityWindow.Submit`, `DayTransition.Confirm`, `IdentityConfirmation.Show`, `CaseDesktop.CloseIdentityAfterResult`, `IdentityWindowLayout.Arrange`, `IdentityCase.IsOwner`, `Scrollbar.prefab` |
+| CASE-51 | `IdentityWindow.TryFinishDay`, `WantedWindow.ReceiveAnswer`, `DayTransition.Begin`, `CaseBoard.Record`, `CaseCalendar.Advance` |
 | CASE-12 | `EvidenceReader.Receive`, `PhotoInvestigation.ReceivedIn` |
 | CASE-13 | `IdentityWindow.Search`, `IdentityWindow.TickSearch`, `IdentityWindow.ApplyFilter`, `IdentityWindow.ResetFilters`, `IdentityWindow.FilterPeople`, `IdentityWindow.ScrollTo`, `IdentityWindowLayout.ArrangeFilters`, `IdentityCase.Matches`, `IdentityCase.TraitsOf`, `CaseDesktop.OpenIdentity`, `CaseDesktop.IdentityFileReceived` |
 | CASE-14 | `CaseNotepad.Read`, `CrtDocumentField.ShowText`, `CrtDocumentField.CopySelection`, `Scrollbar.prefab` |
 | CASE-18 | `DispatchReport.Reconsider`, `EvidenceReader.Resume` |
 | CASE-19 | `MemoryGlimpse.Play`, `MemoryGlimpse.Land`, `EvidencePuzzle.Glimpse`, `EvidencePuzzle.PassToComputer` |
-| CASE-21 | `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
-| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
+| CASE-21 | `MapWindowLayout.ShowCandidates`, `MapCandidates.FitMap`, `MapCandidates.RevealSelection`, `CandidateWindowLayout.Place`, `Scrollbar.prefab` |
+| CASE-22 | `CaseDesktop.ToggleDesktop`, `DesktopTaskbar.RefreshLabels`, `TaskbarHint.SetAction`, `작업 표시줄.prefab`, `CaseDesktop.OpenSearchWindows`, `DesktopComparison.PlaceInitialMap`, `DesktopComparison.Arrange`, `DesktopWindow.Bind`, `DesktopWindow.SetFront`, `DesktopTitleBar.Bind` |
 | CASE-23 | `DesktopIcon.OnEndDrag`, `DesktopIcon.BringInside` |
-| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
+| CASE-39 | `DesktopTitleBar.ToggleMaximize`, `DesktopResizer.SetMaximized`, `MapWindowLayout.Arrange`, `DesktopComparison.Bind`, `DesktopResizer.FitContentHeight`, `DesktopFrames.Store`, `DesktopComparison.Allocate`, `PhotoWindowLayout.Arrange`, `DesktopResizer.OnDrag`, `DesktopResizer.CursorAt`, `CaseChatLog.Refit`, `CompactWindowLayout.SetCompact`, `BelongingsWindow.Show`, `DesktopResizer.FitCell`, `DesktopTitleBar.KeepVisible` |
 | CASE-40 | `DesktopVolume.Toggle`, `CrtSlider.OnDrag`, `SoundVolume.ToggleMute` |
 | CASE-41 | `MailWindow.Receive`, `CaseCalendar.DaysSoFar`, `MailWindow.FitList` |
 | CASE-43 | `IrisLens`, `IrisBeamStage.Dye`, `IrisPainter.Marble` |
 | CASE-46 | `IrisGather.Draw`, `IrisDial.Gather`, `EvidencePuzzle.CompletePlate`, `MemoryGlimpse.QuietEarly` |
 | CASE-47 | `DispatchReport.Conclude`, `RemovalCutscene.Play`, `RemovalScreen.Write`, `VideoLetters`, `VideoLetterTrack` |
 | CASE-48 | `LensNotice.Light`, `OptographerStation.MoveView`, `OptographerAperture.Opening`, 소리 설정의 `LensEmpty` 칸 |
-| CASE-49 | `IdentityWindow.ToggleExclusion`, `IdentityWindow.CanSubmit`, `IdentityWindow.Submit`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
+| CASE-49 | `IdentityWindow.ToggleExclusion`, `IdentityWindow.CanSubmit`, `IdentityWindow.Submit`, `IdentityConfirmation.ShowVerdict`, `IdentityWindow.FinishRejection`, `IdentityWindow.ShowRow`, `신원 확인 창.prefab`, 문자열 표 Investigation의 `case.identity.person`과 `case.identity.rejected` |
 | CASE-50 | `ScreenSaver.Wake`, `ScreenSaver.ShowDate`, `CityWindows`, 셰이더 `Investigation/CityDusk`, `CaseDesktop.ShowDesktop`, `CaseHandover.AwaitContact`, `MessageAlert.ShowUnread`, 문자열 표 Investigation의 `case.saver` 글 |
 | CASE-26 | `CrtPointer.ResolveShape`, `CrtCursorSet.Show` |
 | CASE-27 | `CaseDesktop.RefreshDesktopLabels`, `CaseMessenger.RefreshLanguage`, `바탕 화면.prefab`, `수사 사진 뷰어.prefab`, `수사 지도 창.prefab`, `전화번호부 창.prefab` |

@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6757122378824862310
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6974451391129904838}
+  - component: {fileID: 905469231515041699}
+  - component: {fileID: 5913051331147221836}
+  m_Layer: 2
+  m_Name: "사건 게시판"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &6974451391129904838
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6757122378824862310}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.00390625, y: 0.00390625, z: 0.00390625}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5837315603189302101}
+  - {fileID: 5837315603189302201}
+  - {fileID: 5837315603189302301}
+  - {fileID: 5837315603189302401}
+  - {fileID: 5837315603189302501}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 660, y: 1900}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &905469231515041699
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6757122378824862310}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 0
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 1
+  m_TargetDisplay: 0
+--- !u!114 &5913051331147221836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6757122378824862310}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a906c0d74b1d42c9b7797a73fb43abe2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseBoard
+  _calendar: {fileID: 11400000, guid: 94246ed8f85f4279aab55341854d2c7e, type: 2}
+  _cards:
+  - {fileID: 5837315603189302102}
+  - {fileID: 5837315603189302202}
+  - {fileID: 5837315603189302302}
+  - {fileID: 5837315603189302402}
+  - {fileID: 5837315603189302502}
+  _lamps:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!1001 &5837315603189302100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 1"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 758
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0117807
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99993061
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -1.35
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302101 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302100}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard
+--- !u!1001 &5837315603189302200
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 2"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 379
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.00829022
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99996564
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0.95
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302201 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302200}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302202 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302200}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard
+--- !u!1001 &5837315603189302300
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 3"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.00523596
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99998629
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.6
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302301 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302300}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302302 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302300}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard
+--- !u!1001 &5837315603189302400
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 4"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -379
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.01090809
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99994051
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 1.25
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302401 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302400}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302402 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302400}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard
+--- !u!1001 &5837315603189302500
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6974451391129904838}
+    m_Modifications:
+    - target: {fileID: 6075363477701595092, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_Name
+      value: "사건 카드 5"
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -758
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.0078539
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.99996916
+      objectReference: {fileID: 0}
+    - target: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -0.9
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+--- !u!224 &5837315603189302501 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9179226960434281554, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5837315603189302502 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5900051331147221836, guid: cd241598d07243cb9c40a4758f9d5e25, type: 3}
+  m_PrefabInstance: {fileID: 5837315603189302500}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe25a55313f4185965c3ad640c7aef2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.CaseNameCard

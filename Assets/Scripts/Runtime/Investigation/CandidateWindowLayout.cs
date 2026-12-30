@@ -1,6 +1,5 @@
 using UnityEngine;
 
-using UnityEngine.Localization;
 using UnityEngine.UI;
 
 using TMPro;
@@ -29,22 +28,6 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _summary;
         [SerializeField] private RectTransform _confirm;
         [SerializeField] private TMP_Text _confirmText;
-
-        [Header("지도 확대")]
-        [SerializeField] private Button _zoom;
-        [SerializeField] private TMP_Text _zoomLabel;
-        private readonly LocalizedString _all = new("Desktop", "case.map.full");
-        private readonly LocalizedString _focus = new("Desktop", "case.map.focus");
-        internal bool Focus { get; private set; }
-
-        void Awake() => _zoom.onClick.AddListener(ToggleFocus);
-
-        /// <summary>전체 지도와 후보 중심 보기 사이를 전환하고 지도만 다시 배치한다.</summary>
-        private void ToggleFocus()
-        {
-            Focus = !Focus;
-            GetComponentInParent<MapWindowLayout>().InvalidateLayout();
-        }
 
         /// <summary>목록 너비 width에서 모든 행의 높이를 맞추고 처음 visibleRows개를 표시할 높이를 반환한다.</summary>
         internal float MeasureList(float width, int visibleRows)
@@ -78,9 +61,6 @@ namespace EyeMaze
             SetRect(_listPaper, 0f, 0f, width, listHeight);
             SetRect((RectTransform)_scroll.transform, BORDER, BORDER, width - BORDER * 2f, listHeight - BORDER * 2f);
             SetRect(_footer, 0f, listHeight, width, footer);
-            _zoomLabel.text = (Focus ? _all : _focus).GetLocalizedString();
-            float zoomWidth = Mathf.Max(108f, Mathf.Ceil(_zoomLabel.preferredWidth) + 18f);
-            SetRect((RectTransform)_zoom.transform, width - zoomWidth - 6f, 4f, zoomWidth, 32f);
             _map.RevealSelection();
         }
 

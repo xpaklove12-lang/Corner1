@@ -61,6 +61,7 @@ namespace EyeMaze
         // 바탕 화면에 보이는 창의 영역
         internal Rect DesktopFrame => new Rect((Vector2)_window.localPosition + Vector2.Scale(_window.rect.min, WindowScale),
             Vector2.Scale(_window.rect.size, WindowScale));
+        internal Rect OpeningFrame => Kept ? Inside(_keptArea.Value) : DesktopFrame;
         // 사용자가 크기를 바꿔 그 모양을 지키는 창인지
         internal bool Kept => _keptArea.HasValue && !_released && !Maximized;
         internal bool Maximized => _restoreArea.HasValue;
@@ -81,7 +82,9 @@ namespace EyeMaze
         // 내용 묶음의 처음 크기. 창을 바꾸면 묶음의 크기도 바뀌므로 처음 쓸 때 기억한다.
         private Vector2 FullSize => _contentSize == Vector2.zero ? _contentSize = _content.rect.size : _contentSize;
         // 처음 크기가 최소 크기보다 작은 창은 잡자마자 커지지 않게 처음 크기를 최소로 삼는다.
-        private Vector2 Smallest => _content == null ? _minimumSize : ContentSize(Mathf.Min(1f, _minimumSize.x / FullSize.x));
+        private Vector2 Smallest => _content == null
+            ? new Vector2(_minimumSize.x, _responsive?.MinimumHeight ?? _minimumSize.y)
+            : ContentSize(Mathf.Min(1f, _minimumSize.x / FullSize.x));
 
         /// <summary>창의 처음 자리와 크기를 기억하고, 앞서 사용자가 바꿔 저장한 영역이 있으면 불러온다. 입력값은 없으며 복원용 값과 기억한 영역을 바꾼다.</summary>
         internal void LoadFrame()
@@ -142,6 +145,14 @@ namespace EyeMaze
             }
             _window.localScale = _originalScale;
             Place(_originalFrame);
+        }
+
+        /// <summary>첫 배치 영역 area를 작업 영역 안에 표시하고 복원할 창의 이번 배치를 맞춘다. 저장된 설정은 바꾸지 않는다.</summary>
+        internal void PlaceInitialFrame(Rect area)
+        {
+            area = Inside(area);
+            Show(area);
+            if (Kept) _keptArea = area;
         }
 
         /// <summary>released가 참이면 비교 전 크기를 보존하고 freeColumn인 경우에만 같은 열 안에서 높이 조절을 허용한다.</summary>

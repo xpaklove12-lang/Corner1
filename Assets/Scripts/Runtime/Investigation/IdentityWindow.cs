@@ -17,6 +17,26 @@ namespace EyeMaze
         private const int NONE = IdentityCase.NONE;
         private const int MAX_ATTEMPTS = 3;
 
+        /// <summary>선택이 풀린 뒤에도 결과창에서 사용할 제출 당시의 사건과 판정.</summary>
+        internal readonly struct Result
+        {
+            internal CaseDay Day { get; }
+            internal string Name { get; }
+            internal bool Matched { get; }
+            internal bool AllConfirmed { get; }
+            internal string Attempts { get; }
+
+            /// <summary>조회 창 window에서 제출한 person의 이름과 판정 후 남은 기회를 보관한다.</summary>
+            internal Result(IdentityWindow window, int person)
+            {
+                Day = window._calendar.Current;
+                Name = Day.Identity.NameOf(person);
+                Matched = window.Confirmed;
+                AllConfirmed = Matched && window.AllConfirmed();
+                Attempts = Matched ? string.Empty : window.AttemptsText;
+            }
+        }
+
         private sealed class Inquiry
         {
             internal int[] Picks { get; } = new int[IdentityCase.CATEGORY_COUNT];
@@ -141,7 +161,6 @@ namespace EyeMaze
         [SerializeField] private Button _toggleExclusion;
         [SerializeField] private TMP_Text _excludeLabel;
         [SerializeField] private Button _submit;
-        [SerializeField] private GameObject _finishDay;
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Color _wrongText;
 
@@ -173,11 +192,10 @@ namespace EyeMaze
         private IdentityCase Case => _calendar.Current.Identity;
         private int LastOffset => Mathf.Max(0, Now.Found.Count - _rows.Length);
         private int AttemptsLeft => MAX_ATTEMPTS - Now.Rejected.Count;
+        private string AttemptsText => string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
         private bool Usable => !_desktop.AwaitingHandover && !Confirmed && !Busy;
         internal bool Confirmed => Now.Confirmed;
         internal bool Busy => _searching || _matching || AttemptsLeft == 0;
-        internal bool DayOver => AllConfirmed() && _calendar.HasNext &&
-            ((_calendar.Today.Apps & DesktopApps.WantedList) == 0 || _wanted.Solved);
         internal string OwnerName => Case.NameOf(Now.Person);
 
         void Awake()
@@ -372,34 +390,34 @@ namespace EyeMaze
         private bool CanSubmit => Usable && Now.Person != NONE && !IsClosed(Now.Person)
             && !Now.Excluded.Contains(Now.Person) && _messenger.AutopsyReceived;
 
-        /// <summary>정답은 신원을 확정하고 오답은 한 번씩만 차감한다. 세 번째 오답이면 수사 제외 장면을 시작한다.</summary>
+        /// <summary>고른 사람의 신원을 판정하고 정답은 기록에 추가한다. 오답은 한 번만 차감하고 제출한 이름을 결과창에 넘긴다.</summary>
         public void Submit()
         {
             if (!CanSubmit) return;
-            // 맞고 틀림과 상관없이 누르는 소리를 낸다.
+            int person = Now.Person;
             GameSound.Play(SoundCue.IdentityPress);
-            Now.Confirmed = Case.IsOwner(Now.Person);
-            if (Confirmed) _identified.Add(Case.KeyOf(Now.Person));
+            Now.Confirmed = Case.IsOwner(person);
             Now.Message = Confirmed ? _textIdentityDone : _textIdentityWrong;
-            if (!Confirmed)
+            if (Confirmed)
             {
-                // 누르는 소리에 이어 틀렸다는 소리를 낸다.
-                GameSound.Play(SoundCue.IdentityWrong);
-                // 틀린 사람을 기억하고 선택만 비운다.
-                Now.Rejected.Add(Now.Person);
+                _identified.Add(Case.KeyOf(person));
+                _desktop.UpdateDocument();
+                Refresh();
+            }
+            else
+            {
+                Now.Rejected.Add(person);
                 Now.Person = NONE;
             }
-            else _desktop.UpdateDocument();
+            _desktop.CompleteIdentity(_dayTransition, new Result(this, person));
+        }
+
+        /// <summary>불일치 결과창이 닫히면 명단에 오답을 표시하고 마지막 기회를 썼을 때 수사 제외 장면을 시작한다.</summary>
+        internal void FinishRejection()
+        {
             Refresh();
             if (AttemptsLeft == 0)
-            {
                 _messenger.DismissIdentity(_calendar.Current.Number, RetryIdentity);
-                return;
-            }
-            if (!Confirmed) return;
-            bool allConfirmed = AllConfirmed();
-            _desktop.CompleteIdentity(allConfirmed);
-            if (allConfirmed) _messenger.OfferWanted();
         }
 
         /// <summary>해당 피해자의 오답과 선택을 비우고 확보한 자료와 직접 제외한 표시를 유지해 조회를 다시 연다.</summary>
@@ -412,8 +430,13 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘 업무를 마치고 다음 날로 넘어간다.</summary>
-        public void FinishDay() => _dayTransition.Begin();
+        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고가 확인됐고 다음 날이 있으면 자동으로 하루를 넘긴다.</summary>
+        internal void TryFinishDay()
+        {
+            if (!_calendar.HasNext || !AllConfirmed()) return;
+            if ((_calendar.Today.Apps & DesktopApps.WantedList) != 0 && !_wanted.Solved) return;
+            _dayTransition.Begin();
+        }
 
         /// <summary>그날의 직업 목록을 조회하는 동안 검색 입력을 잠근다.</summary>
         public void BeginMatch()
@@ -523,8 +546,6 @@ namespace EyeMaze
             RefreshRecords();
             _toggleExclusion.interactable = Usable && selected;
             _excludeLabel.text = (excluded ? _restore : _exclude).GetLocalizedString();
-            _submit.gameObject.SetActive(!DayOver);
-            _finishDay.SetActive(DayOver);
             _submit.interactable = CanSubmit;
             ShowStatus(excluded);
             _layout.InvalidateLayout();
@@ -578,7 +599,7 @@ namespace EyeMaze
                 return;
             }
 
-            string left = string.Format(_attempts.GetLocalizedString(), AttemptsLeft, MAX_ATTEMPTS);
+            string left = AttemptsText;
             if (wrong) message = _textIdentityRejected.GetLocalizedString();
             _status.text = message.Length == 0 ? left : message + "\n" + left;
         }

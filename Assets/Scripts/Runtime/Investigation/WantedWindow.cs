@@ -67,8 +67,6 @@ namespace EyeMaze
         [Header("보고")]
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _report;
-        [Tooltip("보고를 마치면 보고 단추 대신 나오는, 하루를 마치는 단추. 마지막 날에는 나오지 않는다")]
-        [SerializeField] private GameObject _finishDay;
 
         // 보고했다가 무관한 것으로 밝혀진 수배자들의 번호
         private readonly HashSet<int> _cleared = new HashSet<int>();
@@ -142,9 +140,6 @@ namespace EyeMaze
                 answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
         }
 
-        /// <summary>오늘 업무 마치기 단추를 누르면 신원 확인 창과 같은 방법으로 다음 날로 넘어간다.</summary>
-        public void FinishDay() => _identity.FinishDay();
-
         /// <summary>부위 순서 feature의 번호를 step만큼 넘기고 이전 조회 결과를 지운다. 끝을 넘으면 반대쪽 끝으로 이어지고 빈 칸으로는 돌아가지 않는다.</summary>
         private void ChangePart(int feature, int step)
         {
@@ -155,7 +150,7 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>번호 suspect에 대한 답을 받은 뒤, 맞으면 보고를 마치고 틀리면 도장을 찍는다. 기회가 다 떨어지면 창을 잠근 채 수사에서 제외된다.</summary>
+        /// <summary>용의자 suspect에 대한 답을 다 받으면 정답일 때 업무 종료를 확인한다. 오답은 도장을 찍고 기회를 모두 썼으면 수사에서 제외된다.</summary>
         private void ReceiveAnswer(int suspect)
         {
             Solved = _list.Matches(suspect);
@@ -163,7 +158,7 @@ namespace EyeMaze
             _waiting = !Solved && _cleared.Count >= _list.Chances;
             if (isActiveAndEnabled) Refresh();
             if (_waiting) _messenger.Dismiss(Restart);
-            else _identity.ShowCase();
+            else if (Solved) _identity.TryFinishDay();
         }
 
         /// <summary>몽타주와 조회 결과, 도장, 스캔 띠를 처음으로 되돌려 몽타주부터 다시 맞추게 한다.</summary>
@@ -204,10 +199,7 @@ namespace EyeMaze
                 : cleared ? _textLastChance.GetLocalizedString()
                 : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found), _parts.Length, _lookup.SameCount)
                 : (complete ? _textReady : _textGuide).GetLocalizedString();
-            bool dayOver = Solved && _identity.DayOver;
-            _report.gameObject.SetActive(!dayOver);
             _report.interactable = usable && shown && !cleared;
-            _finishDay.SetActive(dayOver);
         }
 
         /// <summary>shown이 참이면 조회한 사람의 얼굴과 신상, 부위마다의 일치 표시를 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>
