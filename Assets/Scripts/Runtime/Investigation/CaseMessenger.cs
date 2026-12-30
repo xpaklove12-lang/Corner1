@@ -107,6 +107,8 @@ namespace EyeMaze
         // 맞는 조건으로 찾아도 명단에 없었는지. 소지품까지 받으면 강연수의 대화를 예약하고 끈다
         private bool _unlistedFound;
         private bool _wantedOffered;
+        // 경찰 자료에서 틀린 사람을 확정했을 때 받은 글. 다시 하기를 누르면 이 글만 지운다
+        private readonly List<System.Func<string>> _rejectionLines = new();
 
         [Header("받은 파일")]
         [SerializeField] private EvidenceReader _reader;
@@ -118,7 +120,7 @@ namespace EyeMaze
         internal bool BelongingsReceived => _documents.Exists(file => file.Same(FileOf(_reader.Today, CaseFile.BELONGINGS)));
         /// <summary>오늘의 수배 전단을 받았는지</summary>
         internal bool WantedReceived => HasReceived(_reader.Today, CaseFile.WANTED);
-        /// <summary>신원을 확정한 뒤 강연수와의 마지막 대화를 마쳤는지</summary>
+        /// <summary>신원을 확정하거나 경찰 자료에서 사람을 찾은 뒤 강연수와의 마지막 대화를 마쳤는지</summary>
         internal bool ClosingDone { get; private set; }
         internal bool Transferring => _handover.ReceivingLens;
         internal bool InFront => _desktop.ViewingMessenger;
@@ -129,14 +131,18 @@ namespace EyeMaze
         private Conversation Current => _threads[_contact];
         private int Partner => System.Array.IndexOf(_contacts, CaseHandover.CONTACT);
         private int ReadingRoom => System.Array.IndexOf(_contacts, READING);
-        /// <summary>메신저를 맨 앞에 두고 강연수의 대화를 보고 있는지</summary>
-        internal bool ViewingPartner => InFront && _contact == Partner;
         /// <summary>판독하는 동안이라 알림을 띄우지 않는지</summary>
         internal bool Quiet => _feed.Quiet;
-        private bool TalkingWanted => _wantedTalk.Active && _contact == Partner;
+        private bool TalkingWanted => _wantedTalk.Active && _contact == _wantedTalk.Contact;
         private string Contact => _contacts[_contact];
 
         void Awake() => EnsureConversations();
+
+        /// <summary>메신저를 맨 앞에 두고 연락처 번호 index의 대화를 보고 있는지 반환한다.</summary>
+        internal bool Viewing(int index) => InFront && _contact == index;
+
+        /// <summary>연락처 번호 index가 판독실인지 반환한다.</summary>
+        internal bool IsReadingRoom(int index) => index == ReadingRoom;
 
         /// <summary>연락처와 이름 색으로 대화 목록을 만들고 스크립트 재로드로 사라진 파일 클릭 연결을 복구한다.</summary>
         private void EnsureConversations()
@@ -493,7 +499,7 @@ namespace EyeMaze
         internal void ContinueAfterIdentity()
         {
             CaseDay day = _reader.Today;
-            if (day.Identity.OwnerUnlisted) _wantedTalk.Begin(_reader, day.ClosingTalk, day.ClosingLine, FinishClosing);
+            if (day.Identity.OwnerUnlisted) _wantedTalk.Begin(Partner, _reader, day.ClosingTalk, day.ClosingLine, FinishClosing);
             else if ((day.Apps & DesktopApps.WantedList) != 0) OfferWanted();
         }
 
@@ -514,7 +520,7 @@ namespace EyeMaze
 
         /// <summary>강연수와의 대화를 예약하고 그 끝에 오늘의 수배 전단을 받게 한다.</summary>
         private void OfferWanted() =>
-            _wantedTalk.Begin(_reader, _reader.Today.WantedTalk, _reader.Today.DocumentOf(CaseFile.WANTED).Message, FinishWanted);
+            _wantedTalk.Begin(Partner, _reader, _reader.Today.WantedTalk, _reader.Today.DocumentOf(CaseFile.WANTED).Message, FinishWanted);
 
         /// <summary>마지막 대화를 마친 것으로 남기고 하루를 마칠 수 있는지 확인한다.</summary>
         private void FinishClosing()
@@ -523,15 +529,33 @@ namespace EyeMaze
             _identity.TryFinishDay();
         }
 
-        /// <summary>보던 창을 그대로 둔 채 강연수의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
-        internal void ReceiveWantedLine(LocalizedString key, System.Action complete) =>
-            ReceiveLines(Partner, key, _reader.Today, complete, canStart: () => ViewingPartner);
+        /// <summary>맞는 수배자가 없다고 나온 뒤 오세림과의 대화 archive를 예약하고, 끝나면 complete를 실행한다.</summary>
+        internal void CallArchive(ArchiveCase archive, System.Action complete) =>
+            _wantedTalk.Begin(ReadingRoom, _reader, archive.CallTalk, archive.CallLine, complete);
 
-        /// <summary>글이 도착하기 전에 곧 받을 말 key로 강연수의 연락이 왔음을 알린다.</summary>
-        internal void AnnouncePartner(LocalizedString key) => Announce(Partner, key);
+        /// <summary>경찰 자료 검색 창을 맨 앞에 연다.</summary>
+        internal void OpenArchive() => _desktop.OpenArchive();
+
+        /// <summary>경찰 자료에서 틀린 사람을 확정하면 오세림의 대화를 맨 앞에 열고, 답 answer를 모두 받으면 complete를 실행한다.</summary>
+        internal void RejectArchive(LocalizedString answer, System.Action complete)
+        {
+            BringToFront();
+            SelectContact(ReadingRoom);
+            _log.Latest();
+            ReceiveLines(ReadingRoom, answer, _reader.Today, complete, report: _rejectionLines);
+        }
+
+        /// <summary>경찰 자료에서 맞는 사람을 찾은 뒤 archive에 적힌 오세림과의 대화를 예약하고, 이어서 강연수의 마지막 말을 받게 한다.</summary>
+        internal void FinishArchive(ArchiveCase archive) =>
+            _wantedTalk.Begin(ReadingRoom, _reader, archive.FoundTalk, archive.FoundLine, () =>
+                _wantedTalk.Begin(Partner, _reader, System.Array.Empty<CaseDay.Exchange>(), archive.LastLine, FinishClosing));
+
+        /// <summary>보던 창을 그대로 둔 채 연락처 번호 index의 말 key를 예약한다. 그 대화를 볼 때 받기 시작하고, 수신이 끝나면 complete를 실행한다.</summary>
+        internal void ReceiveWantedLine(int index, LocalizedString key, System.Action complete) =>
+            ReceiveLines(index, key, _reader.Today, complete, canStart: () => Viewing(index));
 
         /// <summary>글이 도착하기 전에 index의 동료에게서 연락이 왔음을 소리와 안 읽은 수, 깜박이는 이름으로 알리고, 대화를 열 때까지 곧 받을 말 key의 첫 줄을 알림에 띄워 둔다.</summary>
-        private void Announce(int index, LocalizedString key)
+        internal void Announce(int index, LocalizedString key)
         {
             CaseDay day = _reader.Today;
             Conversation thread = _threads[index];
@@ -545,10 +569,10 @@ namespace EyeMaze
         /// <summary>강연수의 대화에 오늘의 수배 전단 파일을 저장한다.</summary>
         private void FinishWanted() => CompleteTransfer(_threads[Partner], FileOf(_reader.Today, CaseFile.WANTED));
 
-        /// <summary>수배 전단 대화 중에 강연수의 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
+        /// <summary>답장을 주고받는 대화를 보고 있으면 답장 칸을 꺼내 단계에 맞는 글을 적고, 아니면 치운다.</summary>
         internal void RefreshReplyBox()
         {
-            ShowReplyBox(TalkingWanted);
+            ShowReplyBox(TalkingWanted && _wantedTalk.HasReplies);
             if (TalkingWanted) _wantedTalk.ShowDraft();
         }
 
@@ -579,6 +603,16 @@ namespace EyeMaze
         {
             restart();
             _desktop.OpenWanted();
+        });
+
+        /// <summary>오늘 수사에서 제외되는 장면과 게임오버 창을 이어 보이고, 다시 하기를 누르면 틀렸을 때 받은 글을 지우고 restart를 실행한 뒤 경찰 자료 검색 창을 맨 앞에 연다.</summary>
+        internal void DismissArchive(System.Action restart) => _report.Dismiss(_reader.Today.Number, () =>
+        {
+            _threads[ReadingRoom].Messages.RemoveAll(_rejectionLines.Contains);
+            _rejectionLines.Clear();
+            _log.Show(Current.Messages, true);
+            restart();
+            OpenArchive();
         });
 
         /// <summary>열린 대화에서 수신 중인 글을 모두 표시하고 이번 입력을 전체 보기에 썼는지 반환한다.</summary>

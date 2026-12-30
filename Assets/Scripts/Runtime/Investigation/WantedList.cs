@@ -71,6 +71,10 @@ namespace EyeMaze
         [Tooltip("몽타주와 똑같이 닮은 사람이 여럿이면 앞사람을 찾는다. 부위가 모두 맞는 사람은 한 명이어야 한다")]
         [SerializeField] private Suspect[] _suspects = new Suspect[0];
 
+        [Header("맞는 수배자가 없는 날")]
+        [Tooltip("넣으면 몽타주를 바르게 맞췄을 때 맞는 수배자가 없다고 나오고, 오세림의 연락을 거쳐 경찰 자료 검색으로 이어진다. 부위가 모두 맞는 사람은 찾지 않는다. 비우면 맞는 사람을 보고한다")]
+        [SerializeField] private ArchiveCase _archive;
+
         [Header("보고")]
         [Tooltip("보고 단추의 글. 비우면 창에 정해 둔 글을 쓴다")]
         [SerializeField] private LocalizedString _reportLabel = new LocalizedString();
@@ -103,6 +107,8 @@ namespace EyeMaze
         internal Texture2D PartSheet => Source._partSheet;
         internal Feature[] Features => Source._features;
         internal Suspect[] Suspects => Source._suspects;
+        /// <summary>맞는 수배자가 없는 날에 이어지는 경찰 자료 검색. 맞는 수배자가 있으면 없다</summary>
+        internal ArchiveCase Archive => _archive;
         internal int Chances => _chances;
         internal LocalizedString SolvedReply => _solved;
         internal LocalizedString WrongReply => _wrong;
@@ -119,12 +125,15 @@ namespace EyeMaze
             return new Rect(part * width, shape.Bottom, width, shape.Height);
         }
 
-        /// <summary>몽타주 parts와 다른 부위가 가장 적은 수배자의 번호를 반환한다.</summary>
+        /// <summary>몽타주 parts의 부위가 사진 속 용의자와 모두 같으면 참을 반환한다.</summary>
+        internal bool IsAnswer(int[] parts) => Features.Select((feature, index) => parts[index] == feature.Answer).All(same => same);
+
+        /// <summary>몽타주 parts와 다른 부위가 가장 적은 수배자의 번호를 반환한다. 맞는 수배자가 없는 날에는 부위가 모두 맞는 사람을 빼고 찾는다.</summary>
         internal int Closest(int[] parts) => Enumerable.Range(0, Suspects.Length)
+            .Where(suspect => _archive == null || !Matches(suspect))
             .OrderBy(suspect => parts.Where((part, feature) => Suspects[suspect].Parts[feature] != part).Count()).First();
 
         /// <summary>번호 suspect의 부위가 사진 속 용의자와 모두 같으면 참을 반환한다.</summary>
-        internal bool Matches(int suspect) =>
-            Features.Select((feature, index) => Suspects[suspect].Parts[index] == feature.Answer).All(same => same);
+        internal bool Matches(int suspect) => IsAnswer(Suspects[suspect].Parts);
     }
 }

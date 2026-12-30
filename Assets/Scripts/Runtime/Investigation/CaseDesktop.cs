@@ -36,6 +36,7 @@ namespace EyeMaze
         [SerializeField] private LocalizedString _textIdentityRecord;
         [SerializeField] private LocalizedString _textPhoneBook;
         [SerializeField] private LocalizedString _textWanted;
+        [SerializeField] private LocalizedString _textArchive;
         private readonly LocalizedString _textMap = new("Desktop", "evidence.map");
 
         [Header("바탕 화면")]
@@ -67,6 +68,7 @@ namespace EyeMaze
         [SerializeField] private BelongingsWindow[] _belongings;
         [SerializeField] private PhoneBookWindow _phoneBook;
         [SerializeField] private WantedWindow _wanted;
+        [SerializeField] private ArchiveWindow _archive;
         [Tooltip("하루 사건의 바탕 화면 추가 기능에서 켠 날, 쓸 때가 되면 나오는 아이콘")]
         [SerializeField] private AppIcon[] _appIcons;
 
@@ -122,7 +124,7 @@ namespace EyeMaze
             foreach (CaseNotepad pad in _notepads) _windows.Add(pad.Window);
             _windows.AddRange(new[] { _photoWindow, _mapWindow, _identityWindow });
             _windows.AddRange(_belongings.Select(belongings => belongings.Window));
-            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window });
+            _windows.AddRange(new[] { _messengerWindow, _documentWindow, _mail.Window, _phoneBook.Window, _wanted.Window, _archive.Window });
             _fileButtons = _receivedButtons.Prepend(_profileButton).ToArray();
             _fileLabels = _receivedLabels.Prepend(_profileLabel).ToArray();
             for (int i = 0; i < _fileButtons.Length; i++)
@@ -273,6 +275,7 @@ namespace EyeMaze
             _identityWindow.RefreshTitle(_textIdentity.GetLocalizedString());
             _phoneBook.Window.RefreshTitle(_textPhoneBook.GetLocalizedString());
             _wanted.Window.RefreshTitle(_textWanted.GetLocalizedString());
+            _archive.Window.RefreshTitle(_textArchive.GetLocalizedString());
             _mail.Window.RefreshTitle(DocumentFor(MAIL).Title.GetLocalizedString());
             foreach (BelongingsWindow belongings in _belongings)
                 if (belongings.Window.IsOpen) belongings.Window.RefreshTitle(belongings.ShortName);
@@ -519,6 +522,12 @@ namespace EyeMaze
         public void OpenWanted()
         {
             ShowWindow(_wanted.Window, _textWanted.GetLocalizedString());
+        }
+
+        /// <summary>경찰 자료 검색 창을 고른 사람과 결과를 그대로 둔 채 맨 앞에 연다.</summary>
+        internal void OpenArchive()
+        {
+            ShowWindow(_archive.Window, _textArchive.GetLocalizedString());
         }
 
         /// <summary>내 문서에 놓을 파일을 순서대로 반환한다. 접수기록을 보내는 날이면 인계 뒤부터 맨 앞에 넣는다.</summary>

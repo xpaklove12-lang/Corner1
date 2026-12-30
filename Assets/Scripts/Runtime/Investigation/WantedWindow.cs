@@ -10,7 +10,7 @@ using TMPro;
 
 namespace EyeMaze
 {
-    /// <summary>용의자가 찍힌 사진을 스캔 띠로 살펴보며 몽타주를 맞추고, 가장 닮은 수배자를 조회해 보고하는 컴퓨터 창. 틀린 사람을 거듭 보고하면 수사에서 제외된다.</summary>
+    /// <summary>용의자가 찍힌 사진을 스캔 띠로 살펴보며 몽타주를 맞추고, 가장 닮은 수배자를 조회해 보고하는 컴퓨터 창. 틀린 사람을 거듭 보고하면 수사에서 제외된다. 맞는 수배자가 없는 날에는 경찰 자료 검색으로 이어진다.</summary>
     [RequireComponent(typeof(DesktopWindow))]
     public sealed class WantedWindow : MonoBehaviour
     {
@@ -27,6 +27,8 @@ namespace EyeMaze
         [Tooltip("조회한 사람이 이미 무관한 것으로 밝혀졌을 때의 안내")]
         [SerializeField] private LocalizedString _textLastChance;
         [SerializeField] private LocalizedString _textDone;
+        [Tooltip("몽타주를 바르게 맞췄지만 맞는 수배자가 없을 때의 안내")]
+        [SerializeField] private LocalizedString _textMissing;
         [Tooltip("강연수에게 보내는 보고. {0}은 조회한 사람의 이름")]
         [SerializeField] private LocalizedString _textReply;
         [Tooltip("{0}은 나이, {1}은 죄명")]
@@ -70,6 +72,8 @@ namespace EyeMaze
         [SerializeField] private TMP_Text _status;
         [SerializeField] private Button _report;
         [SerializeField] private LocalizeStringEvent _reportLabel;
+        [Tooltip("경찰 자료 검색을 여는 단추. 맞는 수배자가 없을 때 보고 단추 자리에 나오고, 오세림의 연락을 받은 뒤에 눌린다")]
+        [SerializeField] private Button _archive;
 
         // 보고했다가 무관한 것으로 밝혀진 수배자들의 번호
         private readonly HashSet<int> _cleared = new HashSet<int>();
@@ -78,11 +82,17 @@ namespace EyeMaze
         private int _found = NONE;
         // 보고를 보내고 강연수의 답이나 다시 하기를 기다리는 중인지
         private bool _waiting;
+        // 몽타주가 맞는데 맞는 수배자가 없는지. 더는 고칠 것이 없어 창을 잠근다
+        private bool _missing;
+        private bool _archiveCalled;
+        private bool _archiveReady;
 
         private WantedList List => _calendar.Today.WantedList;
         internal DesktopWindow Window => GetComponent<DesktopWindow>();
         /// <summary>맞는 사람을 보고했는지</summary>
         internal bool Solved { get; private set; }
+        /// <summary>부위 순서대로 고른 부위 번호</summary>
+        internal IReadOnlyList<int> Parts => _parts;
 
         void Awake()
         {
@@ -95,7 +105,7 @@ namespace EyeMaze
         {
             _photo.Finished += Refresh;
             _slide.Arrived += Refresh;
-            _lookup.Finished += Refresh;
+            _lookup.Finished += FinishLookup;
             Loc.LanguageChanged += Refresh;
             Refresh();
         }
@@ -104,7 +114,7 @@ namespace EyeMaze
         {
             _photo.Finished -= Refresh;
             _slide.Arrived -= Refresh;
-            _lookup.Finished -= Refresh;
+            _lookup.Finished -= FinishLookup;
             Loc.LanguageChanged -= Refresh;
         }
 
@@ -117,12 +127,16 @@ namespace EyeMaze
         /// <summary>완성한 몽타주와 가장 닮은 수배자를 찾고, 사진을 치운 뒤 대조 과정을 거쳐 몽타주와 나란히 보인다.</summary>
         public void Search()
         {
+            _missing = List.Archive != null && List.IsAnswer(_parts);
             _found = List.Closest(_parts);
             _slide.Show(true);
             _lookup.Begin(_parts, _found);
             GameSound.Play(SoundCue.LookupStart);
             Refresh();
         }
+
+        /// <summary>경찰 자료 검색 창을 연다.</summary>
+        public void OpenArchive() => _messenger.OpenArchive();
 
         /// <summary>조회 결과를 지우고 사진을 다시 가져와, 맞춰 둔 몽타주를 그대로 이어서 고치게 한다.</summary>
         public void Revise()
@@ -151,6 +165,19 @@ namespace EyeMaze
             _messenger.ReportWanted(
                 () => string.Format(Pick(List.Reply, _textReply), NameOf(suspect)),
                 answer, () => NameOf(suspect), () => ReceiveAnswer(suspect));
+        }
+
+        /// <summary>대조가 끝나면 결과를 보이고, 맞는 수배자가 없으면 오세림과의 대화를 한 번만 예약한다. 그 대화가 끝나면 경찰 자료 검색을 쓸 수 있게 한다.</summary>
+        private void FinishLookup()
+        {
+            Refresh();
+            if (!_missing || _archiveCalled) return;
+            _archiveCalled = true;
+            _messenger.CallArchive(List.Archive, () =>
+            {
+                _archiveReady = true;
+                if (isActiveAndEnabled) Refresh();
+            });
         }
 
         /// <summary>부위 순서 feature의 번호를 step만큼 넘기고 이전 조회 결과를 지운다. 끝을 넘으면 반대쪽 끝으로 이어지고 빈 칸으로는 돌아가지 않는다.</summary>
@@ -196,26 +223,32 @@ namespace EyeMaze
         /// <summary>몽타주와 조회 결과, 보고 상태에 맞춰 창의 모든 칸과 안내를 현재 언어로 갱신한다.</summary>
         private void Refresh()
         {
-            bool usable = _photo.Ready && !_waiting && !Solved;
+            bool usable = _photo.Ready && !_waiting && !Solved && !_missing;
             bool complete = _parts.All(part => part > 0);
             bool cleared = _cleared.Contains(_found);
             // 칸을 미는 동안에는 조회 결과를 숨기고, 자리를 잡으면 대조하는 얼굴을, 대조가 끝나면 찾은 사람을 보인다.
             bool settled = _found != NONE && _slide.Settled;
             bool shown = settled && !_lookup.Running;
+            bool missing = shown && _missing;
             // 스캔 단추를 눌러 확대와 가공을 마치기 전에는 스캔하거나 몽타주를 맞출 수 없으므로 안내를 비워 둔다.
             _notes.text = _photo.Ready && !List.IdentifiesBody ? _textNotes.GetLocalizedString() : string.Empty;
             _montage.Show(List, _parts);
             foreach (Button arrow in _arrows) arrow.interactable = usable;
             _search.interactable = usable && complete && _found == NONE;
             _revise.interactable = usable && shown;
-            _result.gameObject.SetActive(settled);
-            ShowResult(shown, cleared);
+            // 맞는 수배자가 없으면 신상을 숨겨 빈 윤곽만 남긴다.
+            _result.gameObject.SetActive(settled && !missing);
+            ShowResult(shown && !missing, cleared);
             _status.text = !_photo.Ready || _found != NONE && !shown ? string.Empty
+                : missing ? _textMissing.GetLocalizedString()
                 : Solved ? Pick(List.Done, _textDone)
                 : cleared ? _textLastChance.GetLocalizedString()
                 : _found != NONE ? string.Format(_textPicked.GetLocalizedString(), NameOf(_found), _parts.Length, _lookup.SameCount)
                 : (complete ? _textReady : _textGuide).GetLocalizedString();
             _report.interactable = usable && shown && !cleared;
+            _report.gameObject.SetActive(!missing);
+            _archive.gameObject.SetActive(missing);
+            _archive.interactable = _archiveReady;
         }
 
         /// <summary>shown이 참이면 조회한 사람의 얼굴과 신상, 부위마다의 일치 표시를 보이고, 이미 무관한 것으로 밝혀졌는지 cleared에 따라 흐리게 하고 도장을 찍는다.</summary>

@@ -456,12 +456,13 @@ namespace EyeMaze
             Refresh();
         }
 
-        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고, 마지막 대화가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다.</summary>
+        /// <summary>오늘의 모든 신원과 필요한 수배 전단 보고나 경찰 자료 검색, 마지막 대화가 끝났고 다음 날이 있으면 자동으로 하루를 넘긴다.</summary>
         internal void TryFinishDay()
         {
             if (!_calendar.HasNext || !AllConfirmed()) return;
-            if ((_calendar.Today.Apps & DesktopApps.WantedList) != 0 && !_wanted.Solved) return;
-            if (_calendar.Today.Identity.OwnerUnlisted && !_messenger.ClosingDone) return;
+            CaseDay today = _calendar.Today;
+            if ((today.Apps & DesktopApps.WantedList) != 0 && !(today.WantedList.Archive != null ? _messenger.ClosingDone : _wanted.Solved)) return;
+            if (today.Identity.OwnerUnlisted && !_messenger.ClosingDone) return;
             _dayTransition.Begin();
         }
 

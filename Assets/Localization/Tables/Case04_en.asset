@@ -160,23 +160,31 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000002
-    m_Localized: "I contacted the families of Cho Hyeonsik and Park Eunju yesterday.\nOnly one of last year's eyes is left."
+    m_Localized: 'I contacted the families of Cho Hyeonsik and Park Eunju yesterday.
+
+      Only
+      one of last year''s eyes is left.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000003
-    m_Localized: "What happens once we find them all?"
+    m_Localized: What happens once we find them all?
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000004
-    m_Localized: "Last year's case stays closed.\nThe Crow is already dead."
+    m_Localized: 'Last year''s case stays closed.
+
+      The Crow is already dead.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000005
-    m_Localized: "There's still the new eye."
+    m_Localized: There's still the new eye.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000006
-    m_Localized: "Probably a copycat.\nWait for the Reading Room to contact you."
+    m_Localized: 'Probably a copycat.
+
+      Wait for the Reading Room to contact
+      you.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000007
@@ -190,15 +198,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000009
-    m_Localized: "Send me the retinal data."
+    m_Localized: Send me the retinal data.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000010
-    m_Localized: "Sending the retina file."
+    m_Localized: Sending the retina file.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000011
-    m_Localized: "Retina 0114.opt"
+    m_Localized: Retina 0114.opt
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000012
@@ -518,20 +526,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000121
-    m_Localized: 'It may be someone already wanted for another crime.
+    m_Localized: '...It''s too dark to tell.
 
-      I''m
-      sending the wanted records.
+      It may be someone already wanted
+      for another crime.
 
-      Please build a composite of the face in
-      the photo.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 613100000000128
-    m_Localized: 'Gu Bonseok, then.
-
-      We''ll start by tracing his movements
-      tonight.'
+      I''m sending the wanted records. Please build a composite.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000144
@@ -631,7 +631,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000165
-    m_Localized: It's too dark to make out.
+    m_Localized: The man who died last year?
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000166
@@ -659,19 +659,96 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000180
-    m_Localized: "This is the last of last year's eyes."
+    m_Localized: This is the last of last year's eyes.
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000181
-    m_Localized: "When will the new eye be ready?"
+    m_Localized: When will the new eye be ready?
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000182
-    m_Localized: "Tomorrow.\nInvestigator Kang asked me the same thing.\nSending the retina file."
+    m_Localized: 'Tomorrow.
+
+      Investigator Kang asked me the same thing.
+
+      Sending
+      the retina file.'
     m_Metadata:
       m_Items: []
   - m_Id: 613100000000183
-    m_Localized: "You are sitting where I used to sit.\nNow look at my face."
+    m_Localized: 'You are sitting where I used to sit.
+
+      Now look at my face.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000190
+    m_Localized: No one on the wanted list?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000191
+    m_Localized: No one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000192
+    m_Localized: 'Search the police archive for that face.
+
+      Don''t tell headquarters.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000193
+    m_Localized: 'It isn''t that person.
+
+      One more mistake and headquarters
+      will notice.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000194
+    m_Localized: 'Headquarters found out about the search.
+
+      You have to hand
+      over the case file.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000195
+    m_Localized: ...You found him.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000196
+    m_Localized: Kang Yeonsu is in all five victims' eyes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000197
+    m_Localized: I'll inform the situation room.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000198
+    m_Localized: Did anyone on the wanted list match?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000199
+    m_Localized: Saturday, February 3, 2001
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000200
+    m_Localized: CROW CASE CLOSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000201
+    m_Localized: Suspect dead, leaving a note; no bodies ever found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000202
+    m_Localized: The special investigation team.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000203
+    m_Localized: 'The special investigation team. Fourth from left: lead investigator
+      Kang Yeonsu.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613100000000204
+    m_Localized: Police say the Crow, who sent human eyes to public offices, died
+      leaving a note. No victims' bodies were found. The team disbands today.
     m_Metadata:
       m_Items: []
   references:

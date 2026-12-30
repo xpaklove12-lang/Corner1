@@ -26009,6 +26009,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _textArchive:
+    m_TableReference:
+      m_TableCollectionName: GUID:5247396fa4ea4a55abfb8fdf69d2e9d1
+    m_TableEntryReference:
+      m_KeyId: 613200000000030
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _terminal: {fileID: 767898210}
   _menu: {fileID: 1847210991}
   _clock: {fileID: 2147002377}
@@ -26031,6 +26040,7 @@ MonoBehaviour:
   - {fileID: 6814652162629258365}
   _phoneBook: {fileID: 1179508147}
   _wanted: {fileID: 767567369}
+  _archive: {fileID: 1662856728}
   _appIcons:
   - _app: 1
     _icon: {fileID: 1179508148}
@@ -59915,6 +59925,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1659370414}
   m_Mesh: {fileID: 4300000, guid: 7676b7f79c2e2c34694d9c1e34928a85, type: 2}
+--- !u!114 &1662856728 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1920101215412795900, guid: a54ef059731fef84bbc2743317c70ec7, type: 3}
+  m_PrefabInstance: {fileID: 6814652162629258360}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 975dbf3888a6c8c488fc03c7a5daf0b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.ArchiveWindow
 --- !u!1 &1672194400
 GameObject:
   m_ObjectHideFlags: 0

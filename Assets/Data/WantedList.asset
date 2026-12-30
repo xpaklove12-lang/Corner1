@@ -12,6 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f43a15809d047ec8ffe4842def3b141, type: 3}
   m_Name: WantedList
   m_EditorClassIdentifier: Assembly-CSharp::EyeMaze.WantedList
+  _identifiesBody: 0
+  _source: {fileID: 0}
+  _photoTitle:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _photo: {fileID: 2800000, guid: db0e5dee707e45d696d5902e7fabbbae, type: 3}
   _scannedPhoto: {fileID: 2800000, guid: 7be14c90a2d34f6f9c51e08d3b7a6f12, type: 3}
   _center: {x: 0.532, y: 0.415}
@@ -28,7 +39,7 @@ MonoBehaviour:
     _height: 0.304348
   - _answer: 2
     _count: 5
-    _bottom: 0.000000
+    _bottom: 0
     _height: 0.369565
   _suspects:
   - _name:
@@ -291,12 +302,40 @@ MonoBehaviour:
       m_LocalVariables: []
     _age: 42
     _parts: 020000000300000005000000
+  _archive: {fileID: 11400000, guid: 9a6f9eef6eedeed40ac1d74c70603791, type: 2}
+  _reportLabel:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _reply:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _done:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _chances: 2
   _solved:
     m_TableReference:
-      m_TableCollectionName: GUID:c1cf02e215a84c4183a2b9c5d7f46766
+      m_TableCollectionName: 
     m_TableEntryReference:
-      m_KeyId: 613100000000128
+      m_KeyId: 0
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -319,3 +358,6 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  references:
+    version: 2
+    RefIds: []

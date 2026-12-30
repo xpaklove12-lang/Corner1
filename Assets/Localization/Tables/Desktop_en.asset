@@ -226,7 +226,10 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000057
-    m_Localized: "No photos received yet.\nScan the retina file you get in Messenger."
+    m_Localized: 'No photos received yet.
+
+      Scan the retina file you get in
+      Messenger.'
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000060
@@ -314,7 +317,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000110
-    m_Localized: "Retinal data {0}_01-03.opt"
+    m_Localized: Retinal data {0}_01-03.opt
     m_Metadata:
       m_Items: []
   - m_Id: 85000000000112
@@ -510,11 +513,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000010
-    m_Localized: "Retinal data link not verified"
+    m_Localized: Retinal data link not verified
     m_Metadata:
       m_Items: []
   - m_Id: 250510000000011
-    m_Localized: "Load retinal data into the reader"
+    m_Localized: Load retinal data into the reader
     m_Metadata:
       m_Items: []
   - m_Id: 70286701916160
@@ -999,39 +1002,86 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004118
-    m_Localized: "EVIDENCE"
+    m_Localized: EVIDENCE
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004119
-    m_Localized: "Case no."
+    m_Localized: Case no.
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004120
-    m_Localized: "Item"
+    m_Localized: Item
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004121
-    m_Localized: "Found at"
+    m_Localized: Found at
     m_Metadata:
       m_Items: []
   - m_Id: 613200000004122
-    m_Localized: "Forensics"
+    m_Localized: Forensics
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008218
-    m_Localized: "CASE FILE"
+    m_Localized: CASE FILE
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008219
-    m_Localized: "Case"
+    m_Localized: Case
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008220
-    m_Localized: "Unit"
+    m_Localized: Unit
     m_Metadata:
       m_Items: []
   - m_Id: 613200000008221
-    m_Localized: "Special Unit"
+    m_Localized: Special Unit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000030
+    m_Localized: Police Archive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000031
+    m_Localized: Target Face
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000032
+    m_Localized: Searching newspaper records.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000033
+    m_Localized: 'A similar face was found.
+
+      The photo is too rough to tell
+      who it is.
+
+      Pick a person in the photo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000034
+    m_Localized: 'Not that person.
+
+      One more mistake and you will be removed.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000035
+    m_Localized: Match found.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000036
+    m_Localized: View Eye Photos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000037
+    m_Localized: View Article
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000038
+    m_Localized: Confirm Person
+    m_Metadata:
+      m_Items: []
+  - m_Id: 613200000000039
+    m_Localized: No wanted person matches all three features.
     m_Metadata:
       m_Items: []
   references:
